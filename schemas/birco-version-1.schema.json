@@ -1,0 +1,53 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://birco/modelforge/schemas/birco-version-1.schema.json",
+ "title": "birco-version/1",
+ "type": "object",
+ "required": [
+  "component",
+  "label",
+  "gHash",
+  "mHash",
+  "at",
+  "by"
+ ],
+ "properties": {
+  "component": {
+   "type": "string"
+  },
+  "label": {
+   "type": "string",
+   "pattern": "^g\\d+\\.m\\d+$"
+  },
+  "gHash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "mHash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "gChanged": {
+   "type": "boolean"
+  },
+  "mChanged": {
+   "type": "boolean"
+  },
+  "note": {
+   "type": "string"
+  },
+  "gate": {
+   "type": "array"
+  },
+  "state": {
+   "type": "object"
+  },
+  "at": {
+   "type": "string",
+   "format": "date-time"
+  },
+  "by": {
+   "type": "string"
+  }
+ }
+}

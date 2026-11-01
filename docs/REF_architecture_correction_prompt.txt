@@ -1,0 +1,143 @@
+                                          BIRCO GAME 3D MODELER
+ Claude correction prompt - architecture V1 to intended target outcome
+
+ Source: Game 3D Modeler - Architecture Assessment and Development Plan - V1 (2026-11-01). This is a proposed
+ instruction, not evidence of implementation.
+
+
+ MANDATE
+ Revise the attached GAME 3D MODELER - ARCHITECTURE ASSESSMENT AND DEVELOPMENT PLAN - V1 to align
+ with the actual target: a proprietary BIRCO modeling and asset-assembly application that creates accurate, high-quality,
+ stylized-realistic game assets across vehicles, scenery, buildings, creatures and props. Do not treat this as authorization to
+ deploy or incur expenses. Preserve verified existing work and document proposed versus implemented features.
+
+
+ 1. CORRECT THE DEVELOPMENT ORDER
+ Perform the short viability/technology assessment first, retain its evidence, then deliver a working interactive prototype
+ Edgar can manipulate immediately. Run market/legal/technical research and interface refinement alongside later iterations.
+ Do not postpone all interaction until the entire engine is built. Keep explicit owner gates for costs, releases, licenses, and
+ production changes.
+
+
+ 2. USE PROVEN GEOMETRY TOOLS, OWN THE PRODUCT
+ BIRCO owns the workflow, interface, component/assembly schema, approvals, measurements, learning records, asset
+ library and export contracts. Compare three.js versus Babylon.js in a small measurable spike; use a proven geometry
+ engine such as Blender headless for subdivision, bevels, UV, baking and complex edits. Evaluate Manifold only where
+ needed. Do not create a new subdivision/boolean kernel merely to claim proprietary software. Confirm license and
+ deployment implications before selection.
+
+
+ 3. FIRST TEST: DRIVER-SIDE F350 FENDER
+ Replace the proposed hood-first milestone with the driver-side front fender. Stage 0: verify model year, trim, dually
+ configuration, reference images, dimensions and camera calibration. Separate trusted measured/manufacturer dimensions
+ from AI-rendered reference sheets. Build a clean, editable quad/subdivision master of this one fender with wheel arch,
+ curvature, panel edges, mounting/socket coordinates and physically plausible thickness where visible. No entire-truck
+ regeneration. Require six-view comparisons and a live in-game render.
+
+
+ 4. ACCURACY AND VISUAL QUALITY ARE TWO INDEPENDENT GATES
+ Geometry gate: dimensions, landmarks, silhouette, panel curvature, topology, wheel-arch fit, mating seams and collision
+ envelopes. Material gate: paint, metallic-roughness, clear coat, glass/rubber/metal where applicable, normal/AO maps,
+ UV/baking, lighting and game-renderer fidelity. Store independent geometry and material versions. A finish change must not
+ alter geometry hash; editing one fender must not alter any approved neighboring component.
+
+
+ 5. FIX THE INCONSISTENT QUALITY METRIC FIRST
+ The assessment reports that the F350 passes a floor-band-excluded silhouette measure but fails raw overlap. Define one
+ versioned, documented, reproducible gate with approved masks and per-view thresholds. Run both measures during
+ migration but do not silently choose whichever passes. Front/rear checks must not be represented as verified until reliable
+ width references exist. Preserve known failures as regression tests.
+
+
+
+
+BIRCO | Modeler architecture correction                                                                                           1
+ 6. COMPONENT AND ASSEMBLY SYSTEM
+ Provide a full hierarchy for vehicles: fenders, hood, grille, bumpers, headlights, doors, body/cab, glass, mirrors, wheels, bed,
+ tailgate, camper shell and other externally visible pieces. Each component has independent editable geometry, materials,
+ attachment sockets, versions, hashes and approvals. Add exploded/assembled view, isolate, lock, swap, mirror, fit, numeric
+ edits and undo/redo. Use category-appropriate decomposition for scenery and organic assets; do not force rocks or terrain
+ into arbitrary vehicle-style parts.
+
+
+ 7. HIDDEN PARTS AND OPTIONAL UPGRADES
+ Do not model hidden interiors, mechanical assemblies or tanks in visual detail unless visible, animated, damaged, inspected
+ or necessary for gameplay. Support gameplay-only records and collision envelopes for hidden fuel upgrades. Model visible
+ auxiliary tanks or racing cells only when they are selected and approved. Preserve slot compatibility, mass/size,
+ performance effects and version compatibility.
+
+
+ 8. ACTUAL APPRENTICE LEARNING LOOP
+ Replace the misleading claim that a corrections list is learning with a defined evidence-backed learning system. For each
+ asset: capture original candidate, independent automatic audit, owner corrections, root cause, accepted rule, code/test
+ change, and subsequent blind retest on an unseen asset. Use deterministic rules and retrieval of verified examples initially;
+ label statistical model training as a future optional phase requiring separate evidence and approval. Show repeated errors
+ and generalization rates without invented percentages.
+
+
+ 9. GAME RENDERER PARITY AND MOBILE TESTS
+ Build a same-camera review comparison between the authoring viewport and the actual game. Upgrade only the renderer
+ features necessary to show approved PBR assets; evaluate whether the current WebGL2 renderer or another engine
+ performs better with evidence. Test frame time, memory, loading and touch behavior on real phones before declaring
+ mobile-ready. Support quality tiers and LODs without changing the master asset.
+
+
+ 10. INTERACTIVE WORKSPACE
+ Desktop: large viewport, docked component tree, references, orthographic views, property inspector, snapping and gizmos.
+ Phone: touch orbit/pan/zoom, select, isolate, move/rotate, parameter adjustment, material preview and approve/reject. Keep
+ advanced topology edits server-side or desktop-oriented if mobile precision is inadequate. All editing must save durably
+ beyond one browser.
+
+
+ 11. STORAGE, JOBS AND PROVENANCE
+ Design durable asset/version storage and a persistent geometry-worker queue. Obtain an actual infrastructure cost quote
+ before requesting approval for paid capacity. Every operation records source reference, parameter set, tool version,
+ geometry hash, material version, tests, screenshots, errors, rollback target and approval. Do not silently overwrite approved
+ assets or publish unapproved community content.
+
+
+ 12. TARGET CATEGORIES AND VALIDATION
+ Use distinct production recipes for vehicles, accessories, buildings, roads, terrain, vegetation, creatures, collectibles, and
+ interactive props. Specify the appropriate modeling method, visible component depth, rigging/collision needs, reference
+ source, quality gate and game budget per category. Validate the platform after the F350 fender using a building module, a
+ terrain/cliff piece and a creature. A shared schema must not imply identical modeling techniques.
+
+
+
+
+BIRCO | Modeler architecture correction                                                                                             2
+ 13. IMPLEMENTATION ACCEPTANCE ORDER
+ A: evidence-backed technology spike and license/cost register. B: working interactive viewport with durable save/load. C:
+ driver-side F350 fender geometry passes one agreed dimensional/topology gate. D: materials independently approved, with
+ unchanged geometry hash. E: assemble fender with adjacent approved components and demonstrate no collateral edits. F:
+ game render matches approved design within documented tolerance. G: mobile performance measured. H: repeat on
+ unseen asset and verify apprentice catches known defects. Each gate requires logs, visual evidence and owner review.
+
+
+ 14. STATUS, TRACKER AND EXECUTION RULES
+ For every phase and lane display a progress bar and one-line plain-English status; only evidence-supported acceptance
+ items contribute to percentages. Undefined work displays Not started - items being defined. Keep interactive prototype
+ progress separate from research. Preserve source/production distinctions. Respect owner release gates. Do not claim built,
+ tested, deployed, approved or learned without readback evidence. Coordinate authorized research and coding work through
+ existing channels and record exact artifacts, blockers and next actions.
+
+
+ 15. REVISE THE V1 DOCUMENT
+ Produce V2 with a change log explicitly mapping every V1 section to retain/revise/remove, the new dependency diagram,
+ technology decisions with alternatives, costs/unknowns, a first-fender acceptance checklist, a category-based asset
+ roadmap, and a practical prototype demo specification. Identify any decisions truly requiring Edgar and do not manufacture
+ additional owner gates.
+
+
+ FINAL DIRECTIVE
+ First deliver the revised architecture and a short implementation plan. Proceed with safe, authorized prototype work that
+ does not require new spend or production release. Stop only at genuine owner gates; do not merge/deploy or buy services
+ without approval. Demonstrate the first component in the live interactive modeler with reproducible proof, then request
+ staged geometry/material approval. The objective is accurate geometry AND premium visual finish, component by
+ component, reusable across the full game asset library.
+
+
+
+
+BIRCO | Modeler architecture correction                                                                                       3
+

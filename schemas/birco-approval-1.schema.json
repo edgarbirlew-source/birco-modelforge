@@ -1,0 +1,74 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://birco/modelforge/schemas/birco-approval-1.schema.json",
+ "title": "birco-approval/1",
+ "type": "object",
+ "required": [
+  "component",
+  "versionId",
+  "stage",
+  "decision",
+  "at",
+  "by"
+ ],
+ "properties": {
+  "component": {
+   "type": "string"
+  },
+  "versionId": {
+   "type": "string"
+  },
+  "label": {
+   "type": "string"
+  },
+  "stage": {
+   "enum": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ]
+  },
+  "decision": {
+   "enum": [
+    "approve",
+    "reject"
+   ]
+  },
+  "reason": {
+   "type": "string"
+  },
+  "gHash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "mHash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "evidence": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "at": {
+   "type": "string"
+  },
+  "by": {
+   "type": "string"
+  }
+ },
+ "if": {
+  "properties": {
+   "decision": {
+    "const": "reject"
+   }
+  }
+ },
+ "then": {
+  "required": [
+   "reason"
+  ]
+ }
+}

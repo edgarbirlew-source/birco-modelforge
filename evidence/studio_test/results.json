@@ -1,0 +1,85 @@
+{
+ "at": "2026-11-01T19:23:50.375Z",
+ "results": [
+  {
+   "name": "geometry gate passes at defaults (vs unverified blueprint)",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "six-view layout renders",
+   "pass": true,
+   "detail": "screenshot desktop_six_view.png"
+  },
+  {
+   "name": "reference overlay toggles on",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "material change keeps geometry hash",
+   "pass": true,
+   "detail": "geom e2913f5b=e2913f5b, mat 396fbc77→740ba7d6"
+  },
+  {
+   "name": "geometry edit changes hash and undo restores it",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "redo re-applies the edit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "placement move keeps geometry hash",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "two versions saved with distinct geometry hashes",
+   "pass": true,
+   "detail": "[[\"g1.m1\",\"e2913f5b\"],[\"g2.m1\",\"0d5b14d8\"]]"
+  },
+  {
+   "name": "restore returns to version 1 geometry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "approval is bound to the hash; edits after it become a draft",
+   "pass": true,
+   "detail": "geometry approved → draft (edited after approval)"
+  },
+  {
+   "name": "approved record not overwritten by later edit",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "GLB export and reimport keep component identity",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "no page errors (desktop)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: no horizontal scroll",
+   "pass": true,
+   "detail": "overflow 0px"
+  },
+  {
+   "name": "phone: touch targets at least 36 px tall",
+   "pass": true,
+   "detail": "0 small"
+  },
+  {
+   "name": "no page errors (phone)",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

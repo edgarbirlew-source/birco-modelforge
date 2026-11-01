@@ -1,0 +1,49 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://birco/modelforge/schemas/birco-rule-1.schema.json",
+ "title": "birco-rule/1",
+ "type": "object",
+ "required": [
+  "id",
+  "title",
+  "check",
+  "test"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^MF-R\\d{3}$"
+  },
+  "title": {
+   "type": "string"
+  },
+  "origin_correction": {
+   "type": "string"
+  },
+  "check": {
+   "type": "string",
+   "description": "code reference"
+  },
+  "test": {
+   "type": "string",
+   "description": "file#test name"
+  },
+  "evidence": {
+   "type": "string"
+  },
+  "generalisation": {
+   "type": "object",
+   "properties": {
+    "unseen_assets_tested": {
+     "type": "integer"
+    },
+    "caught": {
+     "type": "integer"
+    },
+    "missed": {
+     "type": "integer"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://birco/modelforge/schemas/birco-correction-1.schema.json",
+ "title": "birco-correction/1",
+ "type": "object",
+ "required": [
+  "component",
+  "category",
+  "note",
+  "gHash",
+  "at"
+ ],
+ "properties": {
+  "component": {
+   "type": "string"
+  },
+  "category": {
+   "type": "string"
+  },
+  "note": {
+   "type": "string"
+  },
+  "gHash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "mHash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "evidence": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "root_cause": {
+   "type": "string"
+  },
+  "rule_id": {
+   "type": "string"
+  },
+  "at": {
+   "type": "string"
+  },
+  "by": {
+   "type": "string"
+  }
+ }
+}
