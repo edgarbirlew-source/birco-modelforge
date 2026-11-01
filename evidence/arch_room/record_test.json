@@ -1,0 +1,132 @@
+{
+ "test": "arch_room (record level)",
+ "at": "2026-11-01T19:44:19.826Z",
+ "node": "v22.23.4",
+ "results": [
+  {
+   "name": "sample room validates (A-R001..R007)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sample has 4 walls, a door, a window, a cabinet",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "first save is g1.m1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resize keeps every component id",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resize keeps door, window and cabinet dimensions and offsets",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resize changes the room only",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resized room validates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "move snaps to 1 in and keeps the cabinet on its wall",
+   "ok": true,
+   "detail": "offset 6"
+  },
+  {
+   "name": "cabinet in the door swing is reported, not silently moved",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the rejected try left the working record unchanged",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "move keeps the cabinet size",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "finish change keeps the geometry hash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "finish change changes the material hash",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "second save is a new geometry label",
+   "ok": true,
+   "detail": "g2.m1"
+  },
+  {
+   "name": "reopen restores every id",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reopen restores every dimension",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reopen restores finishes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reopened hashes recompute identically",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "restore appends (3 versions) and reuses the g1.m1 label",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "earlier versions are untouched",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "approval without a verified human is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rejection without a reason is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "construction-ready claim without a human record fails A-R007",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "plan ft <-> ModelForge m round trip",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ProPorMit exchange carries ids, units ft and the disclaimer",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

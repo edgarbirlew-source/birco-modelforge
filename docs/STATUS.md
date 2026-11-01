@@ -1,9 +1,18 @@
-# BIRCO ModelForge — setup status (2026-11-01)
+# BIRCO ModelForge: status (updated 2026-11-01, V3)
 
-STATUS → ModelForge exists as its own product with a deployed private prototype and a first component master.
-BLOCKER → GitHub repo not created (needs Edgar); no trusted F-350 measurements (needs Edgar).
-NEXT ACTION → Edgar: create repo + send fender measurements. Claude: push scaffold, update fender to measured values, request stage B approval.
+STATUS: Shared core in `core/`.
+- Vehicle Studio (Test 1): 16/16 browser test.
+- ProPorMit Design screen (Test 2): record test 25/25, browser test 26/26, private prototype https://claude.ai/artifact/8dQ4Ar8cX9wJhFudzzZSzg
+- ProPorMit and the game are unchanged.
 
+BLOCKER: Edgar to:
+- create the repo;
+- send the F-350 VIN or door-jamb label and fender measurements F1-F6;
+- authorise any ProPorMit change (contract C.3).
+
+NEXT ACTION: see `docs/ARCHITECTURE_V3.md` §G tracker.
+
+---
 ## Identifiers (verified by readback)
 
 | Item | Identifier | State |

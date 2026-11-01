@@ -1,0 +1,415 @@
+<title>ProPorMit Design Prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* ProPorMit IQ look (navy #16325c, Inter) so this reads as a ProPorMit screen; the engine underneath is ModelForge core. */
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --line:#d5dce6; --fg:#14213a; --muted:#5b6880; --navy:#16325c; --navy-fg:#ffffff;
+  --sky:#2563eb; --sky-soft:#e3ecfd; --ok:#17784a; --bad:#b42318; --warn:#9a5b00; --chip:#eef2f7; --sheet:#ffffff;
+  --ink:#1d2a40; --wall:#33415a; --dim:#2563eb; --sel:#e8590c; --swing:#8b97ab;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1626; --panel:#152036; --line:#2a3953; --fg:#e4e9f2; --muted:#9aa8bf; --navy:#0b1830; --navy-fg:#e4e9f2;
+  --sky:#7aa7ff; --sky-soft:#1d2d4d; --ok:#4cc38a; --bad:#f2716a; --warn:#e3a33b; --chip:#1c2a44; --sheet:#101a2c;
+  --ink:#d6deeb; --wall:#b8c4d8; --dim:#7aa7ff; --sel:#ff8a3d; --swing:#6d7b93; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1626; --panel:#152036; --line:#2a3953; --fg:#e4e9f2; --muted:#9aa8bf; --navy:#0b1830; --navy-fg:#e4e9f2;
+  --sky:#7aa7ff; --sky-soft:#1d2d4d; --ok:#4cc38a; --bad:#f2716a; --warn:#e3a33b; --chip:#1c2a44; --sheet:#101a2c;
+  --ink:#d6deeb; --wall:#b8c4d8; --dim:#7aa7ff; --sel:#ff8a3d; --swing:#6d7b93; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 var(--f);overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+.app{height:100%;display:grid;grid-template-rows:auto auto 1fr}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy);color:var(--navy-fg);padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header h1{margin:0;font-size:16px;font-weight:650;letter-spacing:.01em}
+header h1 small{font-weight:500;opacity:.75;margin-left:6px}
+.sp{flex:1}
+.chip{font:500 11.5px var(--mono);padding:4px 8px;border-radius:6px;background:#ffffff1f;color:var(--navy-fg)}
+.btn{height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:550;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--sky);border-color:var(--sky);color:#fff}
+header .btn{border-color:#ffffff40;background:#ffffff14;color:var(--navy-fg)}
+header .btn.pri{background:#fff;color:#16325c;border-color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.banner{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--warn);background:var(--panel);border-bottom:1px solid var(--line);padding-block:7px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.banner span{white-space:nowrap}
+.main{min-height:0;display:grid;grid-template-columns:230px minmax(0,1fr) 340px}
+.col{min-height:0;overflow:auto;background:var(--panel);border-right:1px solid var(--line)}
+.col.r{border-right:0;border-left:1px solid var(--line)}
+h2{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 14px 8px;font-weight:650}
+.list button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;border:0;background:none;padding:9px 14px;min-height:40px;cursor:pointer;border-left:3px solid transparent}
+.list button:hover{background:var(--chip)}
+.list button.on{background:var(--sky-soft);border-left-color:var(--sky)}
+.list .k{font:500 11px var(--mono);color:var(--muted);margin-left:auto}
+.view{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
+.tabs{display:flex;gap:4px;padding:10px 12px;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--panel)}
+.tabs button{height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:550}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:var(--navy-fg)}
+.tabs select{height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel);padding:0 8px}
+.canvas{flex:1;min-height:0;position:relative}
+.canvas svg{position:absolute;inset:0;width:100%;height:100%;background:var(--sheet);touch-action:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;left:12px;bottom:10px;font:500 11.5px var(--mono);color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px;pointer-events:none;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec{padding:0 14px 6px}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0}
+.row label{width:96px;flex:none;font-size:12.5px;color:var(--muted)}
+.row input,.row select{flex:1;min-width:0;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 8px}
+.row input[type=number]{font-family:var(--mono)}
+.ftin{font:500 12px var(--mono);color:var(--muted);width:62px;text-align:right}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.pill{font-size:11px;font-weight:600;padding:3px 7px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.pill.w{color:var(--warn)}
+.note{font-size:12px;color:var(--muted);margin:4px 0 8px}
+.chk{display:flex;gap:8px;font-size:12.5px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.chk b{font:600 11px var(--mono);width:52px;flex:none}
+.chk .s{font-weight:700;width:34px;flex:none}
+.chk.ok .s{color:var(--ok)} .chk.no .s{color:var(--bad)}
+.ver{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:12.5px}
+.ver .m{font:500 11px var(--mono);color:var(--muted);word-break:break-all}
+.ver .row{margin:6px 0 0}
+.mono{font:500 11.5px var(--mono);word-break:break-all;color:var(--muted)}
+.sw{width:14px;height:14px;border-radius:3px;border:1px solid var(--line);flex:none}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:var(--navy-fg);padding:9px 14px;border-radius:10px;font-size:13px;z-index:9;display:none;max-width:calc(100% - 32px)}
+@media (max-width:900px){
+  header h1 small{display:block;margin:2px 0 0}
+  body{overflow:auto}
+  .app{height:auto;min-height:100%}
+  .main{grid-template-columns:1fr}
+  .view{height:58vh;order:-1}
+  .col,.col.r{border:0;border-top:1px solid var(--line);overflow:visible}
+  .list{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px}
+  .list button{width:auto;border:1px solid var(--line);border-radius:8px;min-height:40px}
+  .list .k{display:none}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+
+<div class="app">
+  <header>
+    <h1>ProPorMit IQ · Design<small>powered by ModelForge core (prototype)</small></h1>
+    <span class="sp"></span>
+    <span class="chip" id="store">Saved in this browser only</span>
+    <button class="btn" id="undo" title="Undo">Undo</button>
+    <button class="btn" id="redo" title="Redo">Redo</button>
+    <button class="btn pri" id="save">Save version</button>
+  </header>
+  <div class="banner" id="banner"><span>Sample project (fictional)</span><span>Conceptual design intent</span><span>Proposed</span><span>Dimensions assumed</span><span>Architectural only, not structural</span><span>Not engineered</span><span>Not for construction</span><span>Not permit-ready</span></div>
+  <div class="main">
+    <aside class="col">
+      <h2>Components</h2>
+      <div class="list" id="list"></div>
+      <h2>Library (shared, generic)</h2>
+      <div class="sec" id="lib"></div>
+    </aside>
+    <section class="view">
+      <div class="tabs" id="tabs">
+        <button data-v="plan" class="on">Plan</button><button data-v="elev">Elevation</button><button data-v="sect">Section</button><button data-v="3d">3D</button>
+        <select id="elevWall" aria-label="Elevation wall" hidden></select>
+      </div>
+      <div class="canvas" id="cv"><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg><canvas id="gl" hidden></canvas><div class="hud" id="hud"></div></div>
+    </section>
+    <section class="col r">
+      <h2>Room</h2>
+      <div class="sec">
+        <div class="row"><label for="rW">Width (x)</label><input id="rW" type="number" step="0.25" min="6" max="40"><span class="ftin" id="rWf"></span></div>
+        <div class="row"><label for="rD">Depth (y)</label><input id="rD" type="number" step="0.25" min="6" max="40"><span class="ftin" id="rDf"></span></div>
+        <div class="row"><label for="rH">Ceiling ht</label><input id="rH" type="number" step="0.25" min="7.5" max="14"><span class="ftin" id="rHf"></span></div>
+        <p class="note" id="meas"></p>
+      </div>
+      <h2>Selected</h2>
+      <div class="sec" id="selp"></div>
+      <h2>Finishes</h2>
+      <div class="sec" id="fin"></div>
+      <h2>Checks</h2>
+      <div class="sec" id="checks"></div>
+      <h2>Versions</h2>
+      <div class="sec">
+        <div class="row"><label for="vnote">Note</label><input id="vnote" placeholder="What changed"></div>
+        <div class="row"><button class="btn" id="reopen">Reopen last saved</button><button class="btn" id="export">Exchange JSON</button></div>
+        <p class="mono" id="hash"></p>
+        <div id="vers"></div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { VersionStore, planToMF, FT } from '../core/mf-core.mjs';
+import * as A from '../domains/arch/room.mjs';
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ftin = (v) => { const t = Math.round(v * 12 * 4) / 4, f = Math.floor(t / 12), i = t - f * 12; return `${f}'-${i % 1 ? i.toFixed(2).replace(/0$/, '') : i}"`; };
+const toast = (m) => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2600); };
+const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+// ---------------------------------------------------------------- state
+let R = null, H = null, sel = null, view = 'plan', elevSide = 'N';
+const undo = [], redo = [];
+const KIND = { room: 'Room', wall: 'Wall', door: 'Door', window: 'Window', cabinet: 'Base cabinet' };
+const STATUS_TXT = { proposed: 'Proposed', existing: 'Existing', assumed: 'Assumed', measured: 'Measured', verified: 'Verified', conceptual: 'Conceptual', architectural: 'Architectural', design_intent: 'Design intent', unapproved: 'Unapproved' };
+
+// ---------------------------------------------------------------- storage: shared db when granted, else this browser
+let db = null; const CACHE = { versions: [], approvals: [] };
+const LKEY = (k) => 'ppd_' + k;
+const lget = (k) => { try { return JSON.parse(localStorage.getItem(LKEY(k)) || '[]'); } catch { return []; } };
+const lput = (k, v) => { try { localStorage.setItem(LKEY(k), JSON.stringify(v)); } catch {} };
+const backend = {
+  list: async (k) => (db ? CACHE[k] : lget(k)).slice(),
+  add: async (k, rec) => {
+    if (db) { await db.collection(k).add(rec); CACHE[k] = [...CACHE[k], rec]; return; }
+    const a = lget(k); a.push(rec); lput(k, a);
+  },
+};
+let store = null;
+async function initStore() {
+  const cl = window.claude;
+  if (!cl?.use) return;
+  const timer = new Promise((r) => setTimeout(() => r(null), 10000));
+  const d = await Promise.race([cl.use('db'), timer]);
+  if (!d) return;
+  try {
+    const snap = await d.collection('versions').get();
+    CACHE.versions = snap.docs.map((x) => x.data());
+    db = d; $('#store').textContent = 'Saved to shared store';
+  } catch { /* keep browser storage */ }
+}
+
+// ---------------------------------------------------------------- edits
+async function apply(next, why, { push = true } = {}) {
+  if (push) { undo.push(JSON.stringify(R)); redo.length = 0; }
+  R = next; H = await A.hashes(R); render(); if (why) $('#hud').dataset.last = why;
+}
+$('#undo').onclick = () => { if (!undo.length) return; redo.push(JSON.stringify(R)); apply(JSON.parse(undo.pop()), 'undo', { push: false }); };
+$('#redo').onclick = () => { if (!redo.length) return; undo.push(JSON.stringify(R)); apply(JSON.parse(redo.pop()), 'redo', { push: false }); };
+for (const k of ['W', 'D', 'H']) $('#r' + k).onchange = (e) => { const v = +e.target.value; if (!(v > 0)) return; apply(A.setRoom(R, { [k]: v }), 'room ' + k); };
+
+// ---------------------------------------------------------------- render: lists, inspector, checks
+function elements() {
+  return [{ id: R.room.id, kind: 'room', name: R.room.name }, ...R.walls.map((w) => ({ id: w.id, kind: 'wall', name: A.SIDE_LABEL[w.side] })),
+    ...R.openings.map((o) => ({ id: o.id, kind: o.kind, name: A.LIBRARY[o.asset].name })), ...R.items.map((i) => ({ id: i.id, kind: i.kind, name: A.LIBRARY[i.asset].name }))];
+}
+const find = (id) => [R.room, ...R.walls, ...R.openings, ...R.items].find((e) => e.id === id);
+function select(id) { sel = id; render(); }
+
+function render() {
+  $('#list').innerHTML = elements().map((e) => `<button data-id="${e.id}" class="${e.id === sel ? 'on' : ''}"><span>${esc(KIND[e.kind])}</span><span class="k">${esc(e.id.slice(-6))}</span></button>`).join('');
+  $('#list').querySelectorAll('button').forEach((b) => b.onclick = () => select(b.dataset.id));
+  for (const k of ['W', 'D', 'H']) { const i = $('#r' + k); if (document.activeElement !== i) i.value = R.room[k]; $('#r' + k + 'f').textContent = ftin(R.room[k]); }
+  const M = A.measure(R), it = R.items[0], mi = it && M.items[it.id];
+  $('#meas').textContent = `${M.area_sf} sf · cabinet ${mi ? `on ${mi.wall} wall at ${ftin(mi.offset_ft)}` : 'none'} · clear to door swing ${mi && mi.clear_to_door_swing_ft != null ? ftin(mi.clear_to_door_swing_ft) : 'n/a'}`;
+  renderSel(); renderFin(); renderChecks(); renderVers(); renderLib();
+  $('#hash').textContent = `geometry ${H.geometry.slice(0, 16)} · material ${H.material.slice(0, 16)}`;
+  $('#undo').disabled = !undo.length; $('#redo').disabled = !redo.length;
+  $('#elevWall').hidden = view !== 'elev';
+  draw();
+}
+function statusPills(s) { return `<div class="pills">${['phase', 'basis', 'maturity', 'discipline', 'intent', 'approval'].map((k) => `<span class="pill ${k === 'basis' || k === 'approval' ? 'w' : ''}">${esc(STATUS_TXT[s[k]] || s[k])}</span>`).join('')}</div>`; }
+function renderSel() {
+  const e = sel && find(sel), P = $('#selp');
+  if (!e) { P.innerHTML = '<p class="note">Tap a component in the list, the plan or the 3D view. Drag the cabinet in the plan to move it along a wall.</p>'; return; }
+  const kind = e.kind || (R.room.id === e.id ? 'room' : 'wall');
+  let h = `<div class="row"><b>${esc(KIND[kind])}</b><span class="sp"></span><span class="mono">${esc(e.id)}</span></div>${statusPills(e.status)}`;
+  if (e.host) {
+    const side = A.hostSide(R, e), L = A.wallLength(R, side);
+    h += `<div class="row"><label for="sHost">Wall</label><select id="sHost" ${kind !== 'cabinet' ? 'disabled' : ''}>${R.walls.map((w) => `<option value="${w.id}" ${w.id === e.host ? 'selected' : ''}>${A.SIDE_LABEL[w.side]}</option>`).join('')}</select></div>
+      <div class="row"><label for="sOff">From wall start</label><input id="sOff" type="number" step="${(1 / 12).toFixed(4)}" min="0" max="${L - e.width}" value="${+e.offset.toFixed(4)}"><span class="ftin">${ftin(e.offset)}</span></div>
+      <p class="note">${esc(A.LIBRARY[e.asset].name)} · ${ftin(e.width)} wide${e.depth ? ` · ${ftin(e.depth)} deep` : ''} · ${ftin(e.height)} high${e.kind === 'window' ? ` · sill ${ftin(e.sill)}` : ''}. Size from the library: ${esc(A.LIBRARY[e.asset].provenance.source)}, not verified.</p>`;
+  } else if (kind === 'wall') h += `<p class="note">${ftin(A.wallLength(R, e.side))} long · ${ftin(R.room.wall_t)} thick (assumed partition) · ${ftin(R.room.H)} high. Walls are re-derived from the room size; their ids never change.</p>`;
+  else h += `<p class="note">${esc(R.room.name)} · interior ${ftin(R.room.W)} x ${ftin(R.room.D)}.</p>`;
+  P.innerHTML = h;
+  const sh = $('#sHost'), so = $('#sOff');
+  if (sh) sh.onchange = () => apply(A.moveHosted(R, e.id, { host: sh.value, offset: Math.min(e.offset, A.wallLength(R, R.walls.find((w) => w.id === sh.value).side) - e.width) }), 'move wall');
+  if (so) so.onchange = () => apply(A.moveHosted(R, e.id, { offset: +so.value }), 'move');
+}
+function renderFin() {
+  $('#fin').innerHTML = Object.entries(A.FINISHES).map(([g, opts]) => `<div class="row"><label for="f_${g}">${g[0].toUpperCase() + g.slice(1)}</label><span class="sw" style="background:${opts[R.finishes[g]][1]}"></span><select id="f_${g}">${Object.entries(opts).map(([k, v]) => `<option value="${k}" ${k === R.finishes[g] ? 'selected' : ''}>${esc(v[0])}</option>`).join('')}</select></div>`).join('') + '<p class="note">Finish changes move the material hash only. The geometry hash stays the same.</p>';
+  for (const g of Object.keys(A.FINISHES)) $('#f_' + g).onchange = (ev) => apply(A.setFinish(R, g, ev.target.value), 'finish');
+}
+function renderChecks() {
+  const V = A.validate(R);
+  $('#checks').innerHTML = V.map((c) => `<div class="chk ${c.ok ? 'ok' : 'no'}" data-rule="${c.rule}"><b>${c.rule}</b><span class="s">${c.ok ? 'Pass' : 'Fail'}</span><span>${esc(c.msg)}</span></div>`).join('') + '<p class="note">Prototype layout rules only. These are not building-code checks. Code compliance needs the verified jurisdiction rules and a licensed professional.</p>';
+}
+async function renderVers() {
+  const vs = store ? (await store.versions()).slice().reverse() : [];
+  $('#vers').innerHTML = vs.length ? vs.map((v) => `<div class="ver"><div class="row" style="margin:0"><b>${esc(v.label)}</b><span class="sp"></span><span class="mono">#${v.seq}</span></div><div>${esc(v.note)}</div><div class="m">geom ${v.hashes.geometry.slice(0, 12)} · mat ${v.hashes.material.slice(0, 12)} · ${esc(v.at.slice(0, 16).replace('T', ' '))}</div><div class="row"><button class="btn" data-restore="${v.seq}">Restore</button></div></div>`).join('') : '<p class="note">Nothing saved yet. Versions are append-only. Restoring one adds a new version, so nothing is ever overwritten.</p>';
+  document.querySelectorAll('[data-restore]').forEach((b) => b.onclick = async () => { const v = await store.restore(+b.dataset.restore, 'prototype-user'); await apply(v.record, 'restore'); toast(`Restored as #${v.seq} (${v.label})`); });
+}
+function renderLib() {
+  $('#lib').innerHTML = Object.values(A.LIBRARY).map((a) => `<div class="ver"><b>${esc(a.name)}</b><div class="m">${esc(a.id)} · ${esc(a.ifc)} · ${a.dims_ft.map(ftin).join(' x ')}</div><div class="note" style="margin:2px 0 0">${esc(a.provenance.source)} · ${a.approval}</div></div>`).join('');
+}
+$('#save').onclick = async () => {
+  const last = await store.latest();
+  if (last && last.hashes.geometry === H.geometry && last.hashes.material === H.material) { toast('Nothing changed since the last saved version.'); return; }
+  const v = await store.commit(R, H, $('#vnote').value.trim() || 'saved', 'prototype-user'); $('#vnote').value = ''; toast(`Saved ${v.label} (#${v.seq})`); renderVers();
+};
+$('#reopen').onclick = async () => { const v = await store.latest(); if (!v) { toast('Nothing saved yet.'); return; } undo.length = 0; redo.length = 0; await apply(v.record, 'reopen', { push: false }); toast(`Reopened ${v.label} (#${v.seq})`); };
+$('#export').onclick = async () => {
+  const data = JSON.stringify(A.toPPMExchange(R), null, 1);
+  const dl = await window.claude?.use?.('downloads');
+  if (dl) { try { await dl.save({ filename: 'sample-room.ppm-exchange.json', data }); return; } catch { /* declined */ } }
+  try { await navigator.clipboard.writeText(data); toast('Exchange JSON copied'); } catch { toast('Download not available here'); }
+};
+
+// ---------------------------------------------------------------- tabs
+$('#tabs').querySelectorAll('button').forEach((b) => b.onclick = () => { view = b.dataset.v; $('#tabs').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); render(); });
+$('#elevWall').innerHTML = A.SIDES.map((s) => `<option value="${s}" ${s === elevSide ? 'selected' : ''}>${A.SIDE_LABEL[s]}</option>`).join('');
+$('#elevWall').onchange = (e) => { elevSide = e.target.value; draw(); };
+
+// ---------------------------------------------------------------- 2D drawings (SVG, drawn from the record)
+const svg = $('#svg');
+let xf = null;     // plan ft -> svg px
+function fit(w, h, pad = 56) { const r = svg.getBoundingClientRect(), s = Math.min((r.width - 2 * pad) / w, (r.height - 2 * pad) / h); return { s, ox: (r.width - w * s) / 2, oy: (r.height - h * s) / 2, W: r.width, H: r.height }; }
+const ln = (x1, y1, x2, y2, c, w = 1, extra = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
+const tx = (x, y, s, c, a = 'middle', size = 12, extra = '') => `<text x="${x}" y="${y}" fill="${c}" font-family="JetBrains Mono,monospace" font-size="${size}" text-anchor="${a}" ${extra}>${esc(s)}</text>`;
+function dimH(x1, x2, y, label, c) { return ln(x1, y, x2, y, c) + ln(x1, y - 5, x1, y + 5, c) + ln(x2, y - 5, x2, y + 5, c) + tx((x1 + x2) / 2, y - 6, label, c); }
+function dimV(x, y1, y2, label, c) { return ln(x, y1, x, y2, c) + ln(x - 5, y1, x + 5, y1, c) + ln(x - 5, y2, x + 5, y2, c) + tx(x + 8, (y1 + y2) / 2 + 4, label, c, 'start'); }
+
+function drawPlan() {
+  const { W, D, wall_t: t } = R.room, ink = css('--ink'), wall = css('--wall'), dim = css('--dim'), selc = css('--sel'), sheet = css('--sheet'), sw = css('--swing');
+  xf = fit(W + 2 * t, D + 2 * t, 70);
+  const P = (x, y) => [xf.ox + (x + t) * xf.s, xf.oy + (D + t - y) * xf.s];    // plan y up (road face at the bottom)
+  const box = ([x0, y0, x1, y1], fill, stroke = 'none', sw2 = 0, extra = '') => { const [a, b] = P(x0, y1), [c, d] = P(x1, y0); return `<rect x="${a}" y="${b}" width="${c - a}" height="${d - b}" fill="${fill}" stroke="${stroke}" stroke-width="${sw2}" ${extra}/>`; };
+  let h = box([-t, -t, W + t, D + t], wall) + box([0, 0, W, D], sheet, sel === R.room.id ? selc : 'none', 2);
+  for (const w of R.walls) if (w.id === sel) { const L = A.wallLength(R, w.side); h += box(A.spanRect(R, w.side, -t, L + t, 0, -t), selc, 'none', 0, 'opacity="0.8"'); }
+  for (const o of R.openings) {
+    const side = A.hostSide(R, o), g = A.spanRect(R, side, o.offset, o.offset + o.width, 0.02, -t - 0.02), on = o.id === sel;
+    h += box(g, sheet, 'none', 0, `data-id="${o.id}" style="cursor:pointer"`);
+    const a = A.along(R, side, o.offset), b = A.along(R, side, o.offset + o.width);
+    if (o.kind === 'door') {
+      const [hx, hy] = P(...a.p), [lx, ly] = P(a.p[0] + a.n[0] * o.width, a.p[1] + a.n[1] * o.width), [ex, ey] = P(...b.p), r = o.width * xf.s;
+      h += ln(hx, hy, lx, ly, on ? selc : ink, 2.5, `data-id="${o.id}"`) + `<path d="M ${lx} ${ly} A ${r} ${r} 0 0 ${side === 'S' || side === 'N' ? 1 : 0} ${ex} ${ey}" fill="none" stroke="${sw}" stroke-dasharray="4 3" data-id="${o.id}"/>`;
+    } else {
+      for (const f of [-0.15, -0.5, -0.85]) { const [x1, y1] = P(a.p[0] + a.n[0] * f * t, a.p[1] + a.n[1] * f * t), [x2, y2] = P(b.p[0] + b.n[0] * f * t, b.p[1] + b.n[1] * f * t); h += ln(x1, y1, x2, y2, on ? selc : ink, 1.4, `data-id="${o.id}"`); }
+    }
+    const li = o.kind === 'door' ? o.width + 0.7 : 0.9, [mx, my] = P((a.p[0] + b.p[0]) / 2 + a.n[0] * li, (a.p[1] + b.p[1]) / 2 + a.n[1] * li);
+    h += tx(mx, my + 4, `${o.kind === 'door' ? 'D' : 'W'} ${ftin(o.width)}`, dim, 'middle', 11);
+  }
+  for (const it of R.items) {
+    const fp = A.footprint(R, it), on = it.id === sel;
+    h += box(fp, on ? css('--sky-soft') : sheet, on ? selc : ink, on ? 2.5 : 1.4, `data-id="${it.id}" data-drag="1" style="cursor:grab"`);
+    const [c1, c2] = P(fp[0], fp[3]), [c3, c4] = P(fp[2], fp[1]);
+    h += ln(c1, c2, c3, c4, on ? selc : ink, 0.8, 'pointer-events="none"') + tx((c1 + c3) / 2, (c2 + c4) / 2 + 4, 'B-36', ink, 'middle', 11, 'pointer-events="none"');
+    // offset dimension from the host wall's start
+    const side = A.hostSide(R, it), a = A.along(R, side, 0), b = A.along(R, side, it.offset), off = it.depth + 0.8;
+    const [p1x, p1y] = P(a.p[0] + a.n[0] * off, a.p[1] + a.n[1] * off), [p2x, p2y] = P(b.p[0] + b.n[0] * off, b.p[1] + b.n[1] * off);
+    if (it.offset > 0.01) h += ln(p1x, p1y, p2x, p2y, selc, 1, 'stroke-dasharray="3 3"') + tx((p1x + p2x) / 2, (p1y + p2y) / 2 - 5, ftin(it.offset), selc, 'middle', 11);
+  }
+  for (const d of R.openings.filter((o) => o.kind === 'door')) for (const it of R.items) { const s = A.doorSwing(R, d), f = A.footprint(R, it); if (f[0] < s[2] && s[0] < f[2] && f[1] < s[3] && s[1] < f[3]) h += box(s, css('--bad'), 'none', 0, 'opacity="0.18" pointer-events="none"'); }
+  const [bx0, by] = P(-t, -t), [bx1] = P(W + t, -t), [rx, ry0] = P(W + t, D + t), [, ry1] = P(W + t, -t);
+  h += dimH(P(0, 0)[0], P(W, 0)[0], by + 30, ftin(W) + ' clear', dim) + dimV(rx + 22, P(W, D)[1], P(W, 0)[1], ftin(D), dim);
+  h += tx(P(W / 2, D / 2)[0], P(W / 2, D / 2)[1], R.room.name.toUpperCase(), ink, 'middle', 13, 'font-weight="600" pointer-events="none"') + tx(P(W / 2, D / 2)[0], P(W / 2, D / 2)[1] + 16, `${A.measure(R).area_sf} SF`, css('--muted'), 'middle', 11, 'pointer-events="none"');
+  h += tx(xf.W / 2, 18, 'Road side at the bottom (plan y = 0) · feet · drawn from the record', css('--muted'), 'middle', 10.5);
+  svg.innerHTML = h;
+}
+function drawElev(side = elevSide, title) {
+  const L = A.wallLength(R, side), Hh = R.room.H, ink = css('--ink'), dim = css('--dim'), selc = css('--sel'), wall = css('--wall');
+  const f = fit(L, Hh, 70), X = (s) => f.ox + (L - s) * f.s, Y = (z) => f.oy + (Hh - z) * f.s;   // seen from inside: wall start on the right
+  const wid = R.walls.find((w) => w.id && w.side === side).id;
+  let h = `<rect x="${X(L)}" y="${Y(Hh)}" width="${L * f.s}" height="${Hh * f.s}" fill="${A.FINISHES.walls[R.finishes.walls][1]}" stroke="${wid === sel ? selc : wall}" stroke-width="${wid === sel ? 3 : 2}" data-id="${wid}"/>`;
+  for (const o of R.openings.filter((o) => o.host === wid)) h += `<rect x="${X(o.offset + o.width)}" y="${Y(o.sill + o.height)}" width="${o.width * f.s}" height="${o.height * f.s}" fill="${o.kind === 'door' ? '#8a6a4a' : '#9cc3dc'}" stroke="${o.id === sel ? selc : ink}" stroke-width="${o.id === sel ? 3 : 1.4}" data-id="${o.id}"/>` + tx(X(o.offset + o.width / 2), Y(o.sill + o.height) - 6, `${o.kind === 'door' ? 'D' : 'W'} ${ftin(o.width)} x ${ftin(o.height)}${o.sill ? ' · sill ' + ftin(o.sill) : ''}`, dim, 'middle', 11);
+  for (const it of R.items.filter((i) => i.host === wid)) h += `<rect x="${X(it.offset + it.width)}" y="${Y(it.height)}" width="${it.width * f.s}" height="${it.height * f.s}" fill="${A.FINISHES.cabinet[R.finishes.cabinet][1]}" stroke="${it.id === sel ? selc : ink}" stroke-width="${it.id === sel ? 3 : 1.4}" data-id="${it.id}"/>` + ln(X(it.offset + it.width), Y(it.height - 0.125), X(it.offset), Y(it.height - 0.125), ink, 1) + tx(X(it.offset + it.width / 2), Y(it.height / 2), 'B-36', ink, 'middle', 11, 'pointer-events="none"');
+  h += ln(X(L) - 20, Y(0), X(0) + 20, Y(0), ink, 2.5) + dimH(X(L), X(0), Y(Hh) - 18, ftin(L), dim) + dimV(X(0) + 22, Y(Hh), Y(0), ftin(Hh) + ' clg', dim);
+  h += tx(f.W / 2, 18, title || `INTERIOR ELEVATION · ${A.SIDE_LABEL[side].toUpperCase()} · seen from inside`, css('--muted'), 'middle', 10.5);
+  svg.innerHTML = h;
+}
+function drawSect() {
+  // cut at y = D/2 looking toward the rear (north): x runs left to right, north wall beyond, east / west walls cut
+  const { W, D, H: Hh, wall_t: t } = R.room, ink = css('--ink'), dim = css('--dim'), wall = css('--wall'), selc = css('--sel');
+  const f = fit(W + 2 * t, Hh + 1.2, 70), X = (x) => f.ox + (x + t) * f.s, Y = (z) => f.oy + (Hh + 0.6 - z) * f.s, yc = D / 2;
+  const north = R.walls.find((w) => w.side === 'N');
+  let h = `<rect x="${X(0)}" y="${Y(Hh)}" width="${W * f.s}" height="${Hh * f.s}" fill="${A.FINISHES.walls[R.finishes.walls][1]}" opacity="0.55" data-id="${north.id}"/>`;
+  for (const o of R.openings.filter((o) => o.host === north.id)) h += `<rect x="${X(W - o.offset - o.width)}" y="${Y(o.sill + o.height)}" width="${o.width * f.s}" height="${o.height * f.s}" fill="none" stroke="${ink}" data-id="${o.id}"/>`;
+  for (const it of R.items.filter((i) => i.host === north.id)) h += `<rect x="${X(W - it.offset - it.width)}" y="${Y(it.height)}" width="${it.width * f.s}" height="${it.height * f.s}" fill="${A.FINISHES.cabinet[R.finishes.cabinet][1]}" stroke="${it.id === sel ? selc : ink}" stroke-width="${it.id === sel ? 3 : 1.2}" data-id="${it.id}"/>`;
+  for (const [side, x0] of [['W', -t], ['E', W]]) {
+    const w = R.walls.find((v) => v.side === side), s = side === 'E' ? yc : D - yc;
+    const cut = R.openings.filter((o) => o.host === w.id && o.offset <= s && s <= o.offset + o.width);
+    let z = 0; const segs = [];
+    for (const o of cut.sort((a, b) => a.sill - b.sill)) { segs.push([z, o.sill]); z = o.sill + o.height; }
+    segs.push([z, Hh]);
+    for (const [z0, z1] of segs) if (z1 > z0) h += `<rect x="${X(x0)}" y="${Y(z1)}" width="${t * f.s}" height="${(z1 - z0) * f.s}" fill="${wall}" data-id="${w.id}"/>`;
+    for (const o of cut) h += `<rect x="${X(x0) + t * f.s * 0.42}" y="${Y(o.sill + o.height)}" width="${t * f.s * 0.16}" height="${o.height * f.s}" fill="#9cc3dc" data-id="${o.id}"/>`;
+  }
+  h += `<rect x="${X(-t) - 16}" y="${Y(0)}" width="${(W + 2 * t) * f.s + 32}" height="${0.33 * f.s}" fill="${wall}" opacity="0.85"/>` + ln(X(-t), Y(Hh), X(W + t), Y(Hh), ink, 1.2, 'stroke-dasharray="6 4"') + tx(X(W / 2), Y(Hh) - 6, 'CEILING (assumed, not modelled)', css('--muted'), 'middle', 10.5);
+  h += dimH(X(0), X(W), Y(0) + 34, ftin(W) + ' clear', dim) + dimV(X(W + t) + 20, Y(Hh), Y(0), ftin(Hh), dim);
+  h += tx(f.W / 2, 18, `SECTION A · cut at y = ${ftin(yc)} looking north · walls cut, north wall beyond`, css('--muted'), 'middle', 10.5);
+  svg.innerHTML = h;
+}
+
+// plan picking + cabinet drag (pointer events: mouse, pen and touch)
+let drag = null;
+svg.addEventListener('pointerdown', (e) => {
+  const id = e.target.dataset && e.target.dataset.id; if (!id) { return; }
+  sel = id;
+  if (view === 'plan' && e.target.dataset.drag) { drag = { id, base: JSON.stringify(R), moved: false }; svg.setPointerCapture(e.pointerId); }
+  render();
+});
+function planPt(e) { const r = svg.getBoundingClientRect(), t = R.room.wall_t; return [(e.clientX - r.left - xf.ox) / xf.s - t, R.room.D + t - (e.clientY - r.top - xf.oy) / xf.s]; }
+svg.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const [x, y] = planPt(e), { W, D } = R.room, it = R.items.find((i) => i.id === drag.id);
+  const cand = [['S', Math.abs(y), x], ['N', Math.abs(D - y), W - x], ['E', Math.abs(W - x), y], ['W', Math.abs(x), D - y]].sort((a, b) => a[1] - b[1])[0];
+  const wall = R.walls.find((w) => w.side === cand[0]);
+  R = A.moveHosted(R, drag.id, { host: wall.id, offset: cand[2] - it.width / 2 }); drag.moved = true; drawPlan(); renderChecks();
+});
+svg.addEventListener('pointerup', async () => { if (!drag) return; const d = drag; drag = null; if (d.moved) { const now = R; R = JSON.parse(d.base); await apply(now, 'drag'); } });
+
+// ---------------------------------------------------------------- 3D (three.js; boxes from the same solids, plan ft -> metres Y up)
+const gl = $('#gl'); let three = null;
+function init3D() {
+  const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, 0.05, 200);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 1.6)); const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(4, 8, 6); scene.add(sun);
+  const ctl = new OrbitControls(cam, gl); ctl.enableDamping = true;
+  const group = new THREE.Group(); scene.add(group); scene.background = new THREE.Color(css('--sheet'));
+  three = { renderer, scene, cam, ctl, group, ray: new THREE.Raycaster(), placed: false };
+  const tick = () => { if (!gl.hidden) { const r = gl.getBoundingClientRect(); if (r.width && (gl.width !== Math.round(r.width * renderer.getPixelRatio()))) { renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); } ctl.update(); renderer.render(scene, cam); } requestAnimationFrame(tick); };
+  tick();
+  let down = null;
+  gl.addEventListener('pointerdown', (e) => down = [e.clientX, e.clientY]);
+  gl.addEventListener('pointerup', (e) => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+    const r = gl.getBoundingClientRect(); three.ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), cam);
+    const hit = three.ray.intersectObjects(group.children)[0]; if (hit) select(hit.object.userData.id);
+  });
+}
+function draw3D() {
+  if (!three) init3D();
+  const { group, cam, ctl } = three; group.clear(); three.scene.background.set(css('--sheet'));
+  const { W, D, H: Hh } = R.room, selc = new THREE.Color(css('--sel'));
+  for (const s of A.solids(R)) {
+    const [x0, y0, z0, x1, y1, z1] = s.box, c = planToMF([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2]);
+    const isSouth = s.kind === 'wall' && R.walls.find((w) => w.id === s.id).side === 'S';
+    const m = new THREE.Mesh(new THREE.BoxGeometry((x1 - x0) * FT, (z1 - z0) * FT, (y1 - y0) * FT),
+      new THREE.MeshStandardMaterial({ color: s.color, roughness: 0.85, transparent: (s.alpha ?? 1) < 1 || isSouth, opacity: isSouth ? 0.25 : (s.alpha ?? 1), emissive: s.id === sel ? selc : 0x000000, emissiveIntensity: s.id === sel ? 0.35 : 0 }));
+    m.position.set(...c); m.userData.id = s.id; group.add(m);
+  }
+  if (!three.placed) { const c = planToMF([W / 2, D / 2, 0]); cam.position.set(c[0] + W * FT * 0.9, Hh * FT * 2.1, c[2] + D * FT * 1.4); ctl.target.set(c[0], Hh * FT * 0.35, c[2]); three.placed = true; }
+}
+function draw() {
+  gl.hidden = view !== '3d'; svg.style.display = view === '3d' ? 'none' : '';
+  if (view === 'plan') drawPlan(); else if (view === 'elev') drawElev(); else if (view === 'sect') drawSect(); else draw3D();
+  $('#hud').textContent = `${view} · ${R.room.W} x ${R.room.D} x ${R.room.H} ft · geom ${H.geometry.slice(0, 8)} · mat ${H.material.slice(0, 8)}${sel ? ' · ' + sel : ''}`;
+}
+addEventListener('resize', () => { if (R) draw(); });
+
+// ---------------------------------------------------------------- boot: last saved version, else the fictional sample
+(async () => {
+  await initStore();
+  const probe = A.sampleRoom();
+  store = new VersionStore(backend, probe.project.id);
+  const last = await store.latest();
+  R = last ? last.record : probe; H = await A.hashes(R);
+  render();
+  if (last) toast(`Opened ${last.label} (#${last.seq})`);
+  window.__pd = { get R() { return R; }, get H() { return H; }, A, store, apply, select, setView: (v) => document.querySelector(`#tabs [data-v="${v}"]`).click(), ready: true };
+})();
+</script>
