@@ -1,16 +1,28 @@
-# BIRCO ModelForge: status (updated 2026-11-01, V3)
+# BIRCO ModelForge: status (updated 2026-11-01, V3 + C2 prototype v2)
 
-STATUS: Shared core in `core/`.
+STATUS:
+- C2 integration approved by Edgar on 2026-11-01, for prototype work only. It is not approved for production.
+- Shared core 0.2.0 in `core/`:
+  - stable ids;
+  - IFC GlobalIds derived from the ids;
+  - hash-chained, append-only versions with verify().
 - Vehicle Studio (Test 1): 16/16 browser test.
-- ProPorMit Design screen (Test 2): record test 25/25, browser test 26/26, private prototype https://claude.ai/artifact/8dQ4Ar8cX9wJhFudzzZSzg
-- ProPorMit and the game are unchanged.
+- ProPorMit Design prototype v2 (Test 2):
+  - record test 37/37;
+  - full sample-room browser workflow 37/37, which includes phone checks and view-consistency checks to 1/16 in;
+  - evidence in `evidence/arch_room/browser_v2/`;
+  - private prototype at https://claude.ai/artifact/8dQ4Ar8cX9wJhFudzzZSzg (version 2).
+- ProPorMit production and the game are unchanged.
+- These results are prototype tests only. They are not evidence of production readiness.
 
 BLOCKER: Edgar to:
 - create the repo;
-- send the F-350 VIN or door-jamb label and fender measurements F1-F6;
-- authorise any ProPorMit change (contract C.3).
+- send the F-350 VIN or door-jamb label, fender measurements F1-F6 and photos;
+- authorise production integration later. Not requested yet.
 
-NEXT ACTION: see `docs/ARCHITECTURE_V3.md` §G tracker.
+NEXT ACTION:
+- Vehicle track B1 (direct cage-face editing in the Studio). It is independent of the measurements.
+- Then run ProPorMit's own test suite against a prototype branch before any production integration request.
 
 ---
 ## Identifiers (verified by readback)

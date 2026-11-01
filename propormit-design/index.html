@@ -1,415 +1,746 @@
 <title>ProPorMit Design Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
-/* ProPorMit IQ look (navy #16325c, Inter) so this reads as a ProPorMit screen; the engine underneath is ModelForge core. */
+/* ProPorMit IQ look (navy #16325c, Inter): this is a ProPorMit screen; the engine underneath is ModelForge core.
+   Drawing sheets keep a paper look in both themes; chrome follows the theme. */
 :root{
-  --bg:#f3f5f8; --panel:#ffffff; --line:#d5dce6; --fg:#14213a; --muted:#5b6880; --navy:#16325c; --navy-fg:#ffffff;
-  --sky:#2563eb; --sky-soft:#e3ecfd; --ok:#17784a; --bad:#b42318; --warn:#9a5b00; --chip:#eef2f7; --sheet:#ffffff;
-  --ink:#1d2a40; --wall:#33415a; --dim:#2563eb; --sel:#e8590c; --swing:#8b97ab;
+  --bg:#eef1f5; --panel:#ffffff; --panel2:#f6f8fb; --line:#d7dee8; --fg:#14213a; --muted:#5b6880; --navy:#16325c; --navy-fg:#ffffff;
+  --sky:#2563eb; --sky-soft:#e6eefc; --ok:#17784a; --ok-soft:#e5f4ec; --bad:#b42318; --bad-soft:#fdecea; --warn:#8a5100; --warn-soft:#fff4e0; --chip:#eef2f7;
+  --sheet:#fbfbf8; --ink:#1d2a40; --wall:#2b3a52; --dim:#1f5fd6; --sel:#e8590c; --swing:#8b97ab; --grid:#e8ebe6;
   --f:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e1626; --panel:#152036; --line:#2a3953; --fg:#e4e9f2; --muted:#9aa8bf; --navy:#0b1830; --navy-fg:#e4e9f2;
-  --sky:#7aa7ff; --sky-soft:#1d2d4d; --ok:#4cc38a; --bad:#f2716a; --warn:#e3a33b; --chip:#1c2a44; --sheet:#101a2c;
-  --ink:#d6deeb; --wall:#b8c4d8; --dim:#7aa7ff; --sel:#ff8a3d; --swing:#6d7b93; color-scheme:dark}}
+  --bg:#0d1524; --panel:#141f33; --panel2:#18253c; --line:#2a3953; --fg:#e4e9f2; --muted:#9aa8bf; --navy:#0a172d; --navy-fg:#e4e9f2;
+  --sky:#7aa7ff; --sky-soft:#1d2d4d; --ok:#4cc38a; --ok-soft:#14301f; --bad:#f2716a; --bad-soft:#3a1716; --warn:#e8ad4c; --warn-soft:#33240c; --chip:#1c2a44;
+  --sheet:#f4f3ee; --ink:#1d2a40; --wall:#2b3a52; --dim:#1f5fd6; --sel:#d9480f; --swing:#7b879b; --grid:#e3e5df; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0e1626; --panel:#152036; --line:#2a3953; --fg:#e4e9f2; --muted:#9aa8bf; --navy:#0b1830; --navy-fg:#e4e9f2;
-  --sky:#7aa7ff; --sky-soft:#1d2d4d; --ok:#4cc38a; --bad:#f2716a; --warn:#e3a33b; --chip:#1c2a44; --sheet:#101a2c;
-  --ink:#d6deeb; --wall:#b8c4d8; --dim:#7aa7ff; --sel:#ff8a3d; --swing:#6d7b93; color-scheme:dark}
+  --bg:#0d1524; --panel:#141f33; --panel2:#18253c; --line:#2a3953; --fg:#e4e9f2; --muted:#9aa8bf; --navy:#0a172d; --navy-fg:#e4e9f2;
+  --sky:#7aa7ff; --sky-soft:#1d2d4d; --ok:#4cc38a; --ok-soft:#14301f; --bad:#f2716a; --bad-soft:#3a1716; --warn:#e8ad4c; --warn-soft:#33240c; --chip:#1c2a44;
+  --sheet:#f4f3ee; --ink:#1d2a40; --wall:#2b3a52; --dim:#1f5fd6; --sel:#d9480f; --swing:#7b879b; --grid:#e3e5df; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font:14px/1.45 var(--f);overflow:hidden}
 button,input,select{font:inherit;color:inherit}
-.app{height:100%;display:grid;grid-template-rows:auto auto 1fr}
-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy);color:var(--navy-fg);padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header h1{margin:0;font-size:16px;font-weight:650;letter-spacing:.01em}
-header h1 small{font-weight:500;opacity:.75;margin-left:6px}
+.app{height:100%;display:grid;grid-template-rows:auto auto 1fr;grid-template-columns:minmax(0,1fr)}
+header{display:flex;align-items:center;gap:10px;background:var(--navy);color:var(--navy-fg);padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0}
+.brand{display:flex;flex-direction:column;min-width:0}
+.brand b{font-size:15px;font-weight:650;white-space:nowrap}
+.brand span{font-size:11.5px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sp{flex:1}
-.chip{font:500 11.5px var(--mono);padding:4px 8px;border-radius:6px;background:#ffffff1f;color:var(--navy-fg)}
-.btn{height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:550;display:inline-flex;align-items:center;gap:6px}
-.btn.pri{background:var(--sky);border-color:var(--sky);color:#fff}
-header .btn{border-color:#ffffff40;background:#ffffff14;color:var(--navy-fg)}
-header .btn.pri{background:#fff;color:#16325c;border-color:#fff}
-.btn:disabled{opacity:.45;cursor:default}
-.banner{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--warn);background:var(--panel);border-bottom:1px solid var(--line);padding-block:7px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.banner span{white-space:nowrap}
-.main{min-height:0;display:grid;grid-template-columns:230px minmax(0,1fr) 340px}
-.col{min-height:0;overflow:auto;background:var(--panel);border-right:1px solid var(--line)}
-.col.r{border-right:0;border-left:1px solid var(--line)}
-h2{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 14px 8px;font-weight:650}
-.list button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;border:0;background:none;padding:9px 14px;min-height:40px;cursor:pointer;border-left:3px solid transparent}
-.list button:hover{background:var(--chip)}
-.list button.on{background:var(--sky-soft);border-left-color:var(--sky)}
-.list .k{font:500 11px var(--mono);color:var(--muted);margin-left:auto}
-.view{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--bg)}
-.tabs{display:flex;gap:4px;padding:10px 12px;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--panel)}
-.tabs button{height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:550}
-.tabs button.on{background:var(--navy);border-color:var(--navy);color:var(--navy-fg)}
-.tabs select{height:34px;border-radius:8px;border:1px solid var(--line);background:var(--panel);padding:0 8px}
-.canvas{flex:1;min-height:0;position:relative}
-.canvas svg{position:absolute;inset:0;width:100%;height:100%;background:var(--sheet);touch-action:none}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.hud{position:absolute;left:12px;bottom:10px;font:500 11.5px var(--mono);color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px;pointer-events:none;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sec{padding:0 14px 6px}
-.row{display:flex;gap:8px;align-items:center;margin:6px 0}
-.row label{width:96px;flex:none;font-size:12.5px;color:var(--muted)}
-.row input,.row select{flex:1;min-width:0;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 8px}
-.row input[type=number]{font-family:var(--mono)}
-.ftin{font:500 12px var(--mono);color:var(--muted);width:62px;text-align:right}
+.hb{height:36px;min-width:36px;padding:0 12px;border-radius:8px;border:1px solid #ffffff38;background:#ffffff12;color:var(--navy-fg);cursor:pointer;font-weight:550;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.hb.pri{background:#fff;color:#16325c;border-color:#fff}
+.hb:disabled{opacity:.4;cursor:default}
+.hb svg{width:16px;height:16px}
+/* compact project status */
+.status-bar{background:var(--panel);border-bottom:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.st-toggle{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;border:0;background:none;cursor:pointer;padding:6px 0;text-align:left}
+.st-badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.st-sum{font-size:12.5px;color:var(--muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-live{font:600 11.5px var(--mono);white-space:nowrap}
+.st-live.ok{color:var(--ok)} .st-live.no{color:var(--bad)}
+.chev{transition:transform .15s;width:16px;height:16px;flex:none;color:var(--muted)}
+.st-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.st-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 18px;padding:2px 0 12px}
+.st-group h4{margin:0 0 4px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.st-group ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+.st-group li{font-size:12.5px;display:flex;gap:6px;align-items:baseline}
+.st-group li b{color:var(--warn);font-weight:650;white-space:nowrap}
+.st-group li span{color:var(--muted)}
+.main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 360px}
+/* views */
+.views{min-width:0;min-height:0;display:flex;flex-direction:column}
+.vbar{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{height:34px;padding:0 12px;border:0;background:none;cursor:pointer;font-weight:550;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--navy);color:var(--navy-fg)}
+.panes{flex:1;min-height:0;display:grid;gap:1px;background:var(--line)}
+.panes.m1{grid-template-columns:1fr}
+.panes.m2{grid-template-columns:1fr 1fr}
+.panes.m4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.pane{position:relative;min-width:0;min-height:0;background:var(--sheet);display:flex;flex-direction:column}
+.ph{position:absolute;left:8px;top:8px;right:8px;display:flex;gap:6px;align-items:center;z-index:2;pointer-events:none}
+.ph b{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#4a5670;background:#ffffffd9;border-radius:6px;padding:3px 7px}
+.ph select,.ph button{pointer-events:auto;height:30px;border:1px solid #d5dce6;border-radius:7px;background:#fff;color:#1d2a40;font-size:12.5px;padding:0 8px}
+.pane svg{flex:1;width:100%;min-height:0;touch-action:none;display:block;user-select:none;-webkit-user-select:none}
+.pane canvas{flex:1;width:100%;min-height:0;display:block;touch-action:none}
+.pane.d3{background:#dfe5ea}
+.hud{position:absolute;left:8px;bottom:8px;font:500 11px var(--mono);color:#4a5670;background:#ffffffd9;border-radius:6px;padding:3px 7px;pointer-events:none;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* inspector */
+.insp{min-height:0;display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--line)}
+.itabs{display:flex;gap:2px;padding:8px 10px 0;border-bottom:1px solid var(--line);overflow-x:auto;flex:none}
+.itabs button{height:38px;padding:0 11px;border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;font-weight:600;color:var(--muted);white-space:nowrap}
+.itabs button.on{color:var(--fg);border-bottom-color:var(--sky)}
+.itabs .n{font:600 10.5px var(--mono);margin-left:4px;padding:1px 5px;border-radius:999px;background:var(--bad-soft);color:var(--bad)}
+.ibody{flex:1;min-height:0;overflow:auto;padding:12px 14px 24px}
+h3{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px;font-weight:650}
+h3:first-child{margin-top:2px}
+.f{display:grid;grid-template-columns:104px 1fr;gap:6px 8px;align-items:center;margin:6px 0}
+.f label{font-size:12.5px;color:var(--muted)}
+.f input,.f select{height:38px;min-width:0;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 10px}
+.f input.num{font-family:var(--mono);font-size:13px}
+.f input.bad{border-color:var(--bad);background:var(--bad-soft)}
+.f .ro{font:500 13px var(--mono);padding:8px 0}
+.note{font-size:12px;color:var(--muted);margin:6px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-size:13px}
+.chips button.on{border-color:var(--sky);background:var(--sky-soft)}
+.chips button .k{font:500 10.5px var(--mono);color:var(--muted)}
 .pills{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
 .pill{font-size:11px;font-weight:600;padding:3px 7px;border-radius:999px;background:var(--chip);color:var(--muted)}
-.pill.w{color:var(--warn)}
-.note{font-size:12px;color:var(--muted);margin:4px 0 8px}
-.chk{display:flex;gap:8px;font-size:12.5px;padding:5px 0;border-bottom:1px dashed var(--line)}
-.chk b{font:600 11px var(--mono);width:52px;flex:none}
-.chk .s{font-weight:700;width:34px;flex:none}
+.pill.w{color:var(--warn);background:var(--warn-soft)}
+.btn{height:38px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:550;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--sky);border-color:var(--sky);color:#fff}
+.btn.dan{color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.chk{display:grid;grid-template-columns:54px 40px 1fr;gap:6px;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line);align-items:baseline}
+.chk b{font:600 11px var(--mono)}
+.chk .s{font-weight:700}
 .chk.ok .s{color:var(--ok)} .chk.no .s{color:var(--bad)}
+.chk.no{cursor:pointer}
 .ver{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:12.5px}
 .ver .m{font:500 11px var(--mono);color:var(--muted);word-break:break-all}
-.ver .row{margin:6px 0 0}
 .mono{font:500 11.5px var(--mono);word-break:break-all;color:var(--muted)}
-.sw{width:14px;height:14px;border-radius:3px;border:1px solid var(--line);flex:none}
+.fins{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:6px}
+.fin{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0;cursor:pointer;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.fin canvas{width:100%;height:56px;display:block}
+.fin span{font-size:11.5px;padding:5px 7px;line-height:1.25;min-height:36px}
+.fin.on{border-color:var(--sky);box-shadow:0 0 0 2px var(--sky-soft)}
+.add{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.add button{min-height:44px;text-align:left;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;font-size:12.5px}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl td,.tbl th{padding:4px 4px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono)}
+.tbl td:first-child,.tbl th:first-child{text-align:left;font-family:var(--f)}
+.tbl .ok{color:var(--ok)} .tbl .no{color:var(--bad)}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy);color:var(--navy-fg);padding:9px 14px;border-radius:10px;font-size:13px;z-index:9;display:none;max-width:calc(100% - 32px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:900px){
-  header h1 small{display:block;margin:2px 0 0}
   body{overflow:auto}
   .app{height:auto;min-height:100%}
-  .main{grid-template-columns:1fr}
-  .view{height:58vh;order:-1}
-  .col,.col.r{border:0;border-top:1px solid var(--line);overflow:visible}
-  .list{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px}
-  .list button{width:auto;border:1px solid var(--line);border-radius:8px;min-height:40px}
-  .list .k{display:none}
+  .brand span{display:none}
+  .hb .lbl{display:none}
+  .hb{padding:0 10px}
+  .main{grid-template-columns:minmax(0,1fr)}
+  .views{height:62vh;min-height:360px}
+  .panes.m2,.panes.m4{grid-template-columns:1fr;grid-template-rows:none}
+  #layoutSeg{display:none}
+  .insp{border-left:0;border-top:1px solid var(--line)}
+  .itabs{position:sticky;top:0;background:var(--panel);z-index:3}
+  .ibody{overflow:visible}
 }
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 
 <div class="app">
   <header>
-    <h1>ProPorMit IQ · Design<small>powered by ModelForge core (prototype)</small></h1>
+    <div class="brand"><b>ProPorMit IQ · Design</b><span id="projName">Sample project · powered by ModelForge core (prototype)</span></div>
     <span class="sp"></span>
-    <span class="chip" id="store">Saved in this browser only</span>
-    <button class="btn" id="undo" title="Undo">Undo</button>
-    <button class="btn" id="redo" title="Redo">Redo</button>
-    <button class="btn pri" id="save">Save version</button>
+    <button class="hb" id="undo" aria-label="Undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span class="lbl">Undo</span></button>
+    <button class="hb" id="redo" aria-label="Redo" title="Redo (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg><span class="lbl">Redo</span></button>
+    <button class="hb pri" id="save">Save<span class="lbl">&nbsp;version</span></button>
   </header>
-  <div class="banner" id="banner"><span>Sample project (fictional)</span><span>Conceptual design intent</span><span>Proposed</span><span>Dimensions assumed</span><span>Architectural only, not structural</span><span>Not engineered</span><span>Not for construction</span><span>Not permit-ready</span></div>
+  <div class="status-bar">
+    <button class="st-toggle" id="stToggle" aria-expanded="false" aria-controls="stPanel">
+      <span class="st-badge">Conceptual · not permit-ready</span>
+      <span class="st-sum" id="stSum">8 project notices · sample data · dimensions assumed</span>
+      <span class="st-live" id="stLive"></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="st-panel" id="stPanel" hidden>
+      <div class="st-group"><h4>Project</h4><ul><li data-warn><b>Sample project (fictional)</b><span>No client or production data.</span></li><li><b id="stStore">Saved in this browser only</b><span></span></li></ul></div>
+      <div class="st-group"><h4>Design status</h4><ul><li data-warn><b>Conceptual design intent</b><span>For layout studies.</span></li><li data-warn><b>Proposed</b><span>Nothing here is existing construction.</span></li><li data-warn><b>Dimensions assumed</b><span>Generic library sizes; nothing field verified.</span></li></ul></div>
+      <div class="st-group"><h4>Discipline and use</h4><ul><li data-warn><b>Architectural only, not structural</b><span>No structure, MEP or code review.</span></li><li data-warn><b>Not engineered</b><span>No licensed professional has reviewed this.</span></li><li data-warn><b>Not for construction</b><span></span></li><li data-warn><b>Not permit-ready</b><span>Code compliance needs verified jurisdiction rules and professional review.</span></li></ul></div>
+      <div class="st-group"><h4>Live</h4><ul><li><b id="stChecks">Checks</b><span id="stChecksTxt"></span></li><li><b id="stChain">Version chain</b><span id="stChainTxt"></span></li></ul></div>
+    </div>
+  </div>
   <div class="main">
-    <aside class="col">
-      <h2>Components</h2>
-      <div class="list" id="list"></div>
-      <h2>Library (shared, generic)</h2>
-      <div class="sec" id="lib"></div>
+    <section class="views">
+      <div class="vbar">
+        <div class="seg" id="viewSeg" role="tablist"><button data-v="plan" class="on">Plan</button><button data-v="elev">Elevation</button><button data-v="sect">Section</button><button data-v="3d">3D</button></div>
+        <div class="seg" id="layoutSeg" title="How many views at once"><button data-l="1">1</button><button data-l="2" class="on">2</button><button data-l="4">4</button></div>
+        <span class="sp"></span>
+      </div>
+      <div class="panes m2" id="panes">
+        <div class="pane" data-pane="plan"><div class="ph"><b>Plan</b></div><svg id="svPlan" xmlns="http://www.w3.org/2000/svg" aria-label="Floor plan"></svg><div class="hud" id="hudPlan"></div></div>
+        <div class="pane" data-pane="elev"><div class="ph"><b>Interior elevation</b><select id="elevWall" aria-label="Elevation wall"></select></div><svg id="svElev" xmlns="http://www.w3.org/2000/svg" aria-label="Interior elevation"></svg><div class="hud" id="hudElev"></div></div>
+        <div class="pane" data-pane="sect"><div class="ph"><b>Section</b><select id="sectCut" aria-label="Section cut"><option value="A">A: looking north</option><option value="B">B: looking east</option></select></div><svg id="svSect" xmlns="http://www.w3.org/2000/svg" aria-label="Section"></svg><div class="hud" id="hudSect"></div></div>
+        <div class="pane d3" data-pane="3d"><div class="ph"><b>3D</b><button id="resetCam">Reset view</button></div><canvas id="gl" aria-label="3D model"></canvas><div class="hud" id="hud3d"></div></div>
+      </div>
+    </section>
+    <aside class="insp">
+      <div class="itabs" role="tablist" id="itabs"><button data-t="edit" class="on">Edit</button><button data-t="add">Add</button><button data-t="fin">Finishes</button><button data-t="chk">Checks<span class="n" id="nFail" hidden></span></button><button data-t="ver">Versions</button></div>
+      <div class="ibody" id="ibody"></div>
     </aside>
-    <section class="view">
-      <div class="tabs" id="tabs">
-        <button data-v="plan" class="on">Plan</button><button data-v="elev">Elevation</button><button data-v="sect">Section</button><button data-v="3d">3D</button>
-        <select id="elevWall" aria-label="Elevation wall" hidden></select>
-      </div>
-      <div class="canvas" id="cv"><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg><canvas id="gl" hidden></canvas><div class="hud" id="hud"></div></div>
-    </section>
-    <section class="col r">
-      <h2>Room</h2>
-      <div class="sec">
-        <div class="row"><label for="rW">Width (x)</label><input id="rW" type="number" step="0.25" min="6" max="40"><span class="ftin" id="rWf"></span></div>
-        <div class="row"><label for="rD">Depth (y)</label><input id="rD" type="number" step="0.25" min="6" max="40"><span class="ftin" id="rDf"></span></div>
-        <div class="row"><label for="rH">Ceiling ht</label><input id="rH" type="number" step="0.25" min="7.5" max="14"><span class="ftin" id="rHf"></span></div>
-        <p class="note" id="meas"></p>
-      </div>
-      <h2>Selected</h2>
-      <div class="sec" id="selp"></div>
-      <h2>Finishes</h2>
-      <div class="sec" id="fin"></div>
-      <h2>Checks</h2>
-      <div class="sec" id="checks"></div>
-      <h2>Versions</h2>
-      <div class="sec">
-        <div class="row"><label for="vnote">Note</label><input id="vnote" placeholder="What changed"></div>
-        <div class="row"><button class="btn" id="reopen">Reopen last saved</button><button class="btn" id="export">Exchange JSON</button></div>
-        <p class="mono" id="hash"></p>
-        <div id="vers"></div>
-      </div>
-    </section>
   </div>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { VersionStore, planToMF, FT } from '../core/mf-core.mjs';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import * as C from '../core/mf-core.mjs';
 import * as A from '../domains/arch/room.mjs';
+const { VersionStore, planToMF, mfToPlan, FT, parseFtIn, fmtFtIn } = C;
 
 const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const ftin = (v) => { const t = Math.round(v * 12 * 4) / 4, f = Math.floor(t / 12), i = t - f * 12; return `${f}'-${i % 1 ? i.toFixed(2).replace(/0$/, '') : i}"`; };
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ft = (v) => fmtFtIn(v);
 const toast = (m) => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = 'none', 2600); };
 const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
-// ---------------------------------------------------------------- state
-let R = null, H = null, sel = null, view = 'plan', elevSide = 'N';
+// ================================================================ state
+let R = null, H = null, sel = null, view = 'plan', layout = innerWidth > 900 ? '2' : '1', tab = 'edit', elevSide = 'N', cut = 'A', chainState = null;
 const undo = [], redo = [];
 const KIND = { room: 'Room', wall: 'Wall', door: 'Door', window: 'Window', cabinet: 'Base cabinet' };
 const STATUS_TXT = { proposed: 'Proposed', existing: 'Existing', assumed: 'Assumed', measured: 'Measured', verified: 'Verified', conceptual: 'Conceptual', architectural: 'Architectural', design_intent: 'Design intent', unapproved: 'Unapproved' };
+const find = (id) => [R.room, ...R.walls, ...R.openings, ...R.items].find((e) => e.id === id);
+const kindOf = (e) => e.kind || (e.id === R.room.id ? 'room' : 'wall');
 
-// ---------------------------------------------------------------- storage: shared db when granted, else this browser
-let db = null; const CACHE = { versions: [], approvals: [] };
-const LKEY = (k) => 'ppd_' + k;
-const lget = (k) => { try { return JSON.parse(localStorage.getItem(LKEY(k)) || '[]'); } catch { return []; } };
-const lput = (k, v) => { try { localStorage.setItem(LKEY(k), JSON.stringify(v)); } catch {} };
+// ================================================================ storage: shared db when granted, else this browser
+let db = null; const CACHE = { versions: [] };
+const lget = (k) => { try { return JSON.parse(localStorage.getItem('ppd_' + k) || '[]'); } catch { return []; } };
+const lput = (k, v) => { try { localStorage.setItem('ppd_' + k, JSON.stringify(v)); } catch {} };
 const backend = {
-  list: async (k) => (db ? CACHE[k] : lget(k)).slice(),
-  add: async (k, rec) => {
-    if (db) { await db.collection(k).add(rec); CACHE[k] = [...CACHE[k], rec]; return; }
-    const a = lget(k); a.push(rec); lput(k, a);
-  },
+  list: async (k) => (db ? (CACHE[k] || []) : lget(k)).slice(),
+  add: async (k, rec) => { if (db) { await db.collection(k).add(rec); (CACHE[k] = CACHE[k] || []).push(rec); return; } const a = lget(k); a.push(rec); lput(k, a); },
 };
 let store = null;
 async function initStore() {
-  const cl = window.claude;
-  if (!cl?.use) return;
-  const timer = new Promise((r) => setTimeout(() => r(null), 10000));
-  const d = await Promise.race([cl.use('db'), timer]);
+  const cl = window.claude; if (!cl?.use) return;
+  const d = await Promise.race([cl.use('db'), new Promise((r) => setTimeout(() => r(null), 10000))]);
   if (!d) return;
-  try {
-    const snap = await d.collection('versions').get();
-    CACHE.versions = snap.docs.map((x) => x.data());
-    db = d; $('#store').textContent = 'Saved to shared store';
-  } catch { /* keep browser storage */ }
+  try { const s = await d.collection('versions').get(); CACHE.versions = s.docs.map((x) => x.data()); db = d; } catch { /* stay in this browser */ }
 }
 
-// ---------------------------------------------------------------- edits
+// ================================================================ edits
 async function apply(next, why, { push = true } = {}) {
-  if (push) { undo.push(JSON.stringify(R)); redo.length = 0; }
-  R = next; H = await A.hashes(R); render(); if (why) $('#hud').dataset.last = why;
+  if (push) { undo.push(JSON.stringify(R)); if (undo.length > 200) undo.shift(); redo.length = 0; }
+  R = next; H = await A.hashes(R); if (sel && !find(sel)) sel = null; render();
 }
-$('#undo').onclick = () => { if (!undo.length) return; redo.push(JSON.stringify(R)); apply(JSON.parse(undo.pop()), 'undo', { push: false }); };
-$('#redo').onclick = () => { if (!redo.length) return; undo.push(JSON.stringify(R)); apply(JSON.parse(redo.pop()), 'redo', { push: false }); };
-for (const k of ['W', 'D', 'H']) $('#r' + k).onchange = (e) => { const v = +e.target.value; if (!(v > 0)) return; apply(A.setRoom(R, { [k]: v }), 'room ' + k); };
+const doUndo = () => { if (!undo.length) return; redo.push(JSON.stringify(R)); apply(JSON.parse(undo.pop()), 'undo', { push: false }); };
+const doRedo = () => { if (!redo.length) return; undo.push(JSON.stringify(R)); apply(JSON.parse(redo.pop()), 'redo', { push: false }); };
+$('#undo').onclick = doUndo; $('#redo').onclick = doRedo;
+function select(id) { sel = id || null; render(); }
 
-// ---------------------------------------------------------------- render: lists, inspector, checks
-function elements() {
-  return [{ id: R.room.id, kind: 'room', name: R.room.name }, ...R.walls.map((w) => ({ id: w.id, kind: 'wall', name: A.SIDE_LABEL[w.side] })),
-    ...R.openings.map((o) => ({ id: o.id, kind: o.kind, name: A.LIBRARY[o.asset].name })), ...R.items.map((i) => ({ id: i.id, kind: i.kind, name: A.LIBRARY[i.asset].name }))];
+// ================================================================ status panel
+$('#stToggle').onclick = () => { const b = $('#stToggle'), open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(open)); $('#stPanel').hidden = !open; };
+function renderStatus(V) {
+  const fails = V.filter((c) => !c.ok).length;
+  $('#stLive').textContent = fails ? `${fails} check${fails > 1 ? 's' : ''} failing` : 'checks pass';
+  $('#stLive').className = 'st-live ' + (fails ? 'no' : 'ok');
+  $('#stSum').textContent = `${document.querySelectorAll('#stPanel [data-warn]').length} project notices · sample data · dimensions assumed · not engineered`;
+  $('#stChecksTxt').textContent = fails ? V.filter((c) => !c.ok).map((c) => c.rule).join(', ') + ' failing' : `all ${V.length} layout rules pass`;
+  $('#stChainTxt').textContent = chainState ? (chainState.ok ? `${chainState.versions} saved, chain verified${chainState.legacy.length ? ` (${chainState.legacy.length} from before chaining)` : ''}` : chainState.problems[0]) : 'nothing saved yet';
+  $('#stStore').textContent = db ? 'Saved to the shared store' : 'Saved in this browser only';
 }
-const find = (id) => [R.room, ...R.walls, ...R.openings, ...R.items].find((e) => e.id === id);
-function select(id) { sel = id; render(); }
 
+// ================================================================ render all
 function render() {
-  $('#list').innerHTML = elements().map((e) => `<button data-id="${e.id}" class="${e.id === sel ? 'on' : ''}"><span>${esc(KIND[e.kind])}</span><span class="k">${esc(e.id.slice(-6))}</span></button>`).join('');
-  $('#list').querySelectorAll('button').forEach((b) => b.onclick = () => select(b.dataset.id));
-  for (const k of ['W', 'D', 'H']) { const i = $('#r' + k); if (document.activeElement !== i) i.value = R.room[k]; $('#r' + k + 'f').textContent = ftin(R.room[k]); }
-  const M = A.measure(R), it = R.items[0], mi = it && M.items[it.id];
-  $('#meas').textContent = `${M.area_sf} sf · cabinet ${mi ? `on ${mi.wall} wall at ${ftin(mi.offset_ft)}` : 'none'} · clear to door swing ${mi && mi.clear_to_door_swing_ft != null ? ftin(mi.clear_to_door_swing_ft) : 'n/a'}`;
-  renderSel(); renderFin(); renderChecks(); renderVers(); renderLib();
-  $('#hash').textContent = `geometry ${H.geometry.slice(0, 16)} · material ${H.material.slice(0, 16)}`;
-  $('#undo').disabled = !undo.length; $('#redo').disabled = !redo.length;
-  $('#elevWall').hidden = view !== 'elev';
-  draw();
-}
-function statusPills(s) { return `<div class="pills">${['phase', 'basis', 'maturity', 'discipline', 'intent', 'approval'].map((k) => `<span class="pill ${k === 'basis' || k === 'approval' ? 'w' : ''}">${esc(STATUS_TXT[s[k]] || s[k])}</span>`).join('')}</div>`; }
-function renderSel() {
-  const e = sel && find(sel), P = $('#selp');
-  if (!e) { P.innerHTML = '<p class="note">Tap a component in the list, the plan or the 3D view. Drag the cabinet in the plan to move it along a wall.</p>'; return; }
-  const kind = e.kind || (R.room.id === e.id ? 'room' : 'wall');
-  let h = `<div class="row"><b>${esc(KIND[kind])}</b><span class="sp"></span><span class="mono">${esc(e.id)}</span></div>${statusPills(e.status)}`;
-  if (e.host) {
-    const side = A.hostSide(R, e), L = A.wallLength(R, side);
-    h += `<div class="row"><label for="sHost">Wall</label><select id="sHost" ${kind !== 'cabinet' ? 'disabled' : ''}>${R.walls.map((w) => `<option value="${w.id}" ${w.id === e.host ? 'selected' : ''}>${A.SIDE_LABEL[w.side]}</option>`).join('')}</select></div>
-      <div class="row"><label for="sOff">From wall start</label><input id="sOff" type="number" step="${(1 / 12).toFixed(4)}" min="0" max="${L - e.width}" value="${+e.offset.toFixed(4)}"><span class="ftin">${ftin(e.offset)}</span></div>
-      <p class="note">${esc(A.LIBRARY[e.asset].name)} · ${ftin(e.width)} wide${e.depth ? ` · ${ftin(e.depth)} deep` : ''} · ${ftin(e.height)} high${e.kind === 'window' ? ` · sill ${ftin(e.sill)}` : ''}. Size from the library: ${esc(A.LIBRARY[e.asset].provenance.source)}, not verified.</p>`;
-  } else if (kind === 'wall') h += `<p class="note">${ftin(A.wallLength(R, e.side))} long · ${ftin(R.room.wall_t)} thick (assumed partition) · ${ftin(R.room.H)} high. Walls are re-derived from the room size; their ids never change.</p>`;
-  else h += `<p class="note">${esc(R.room.name)} · interior ${ftin(R.room.W)} x ${ftin(R.room.D)}.</p>`;
-  P.innerHTML = h;
-  const sh = $('#sHost'), so = $('#sOff');
-  if (sh) sh.onchange = () => apply(A.moveHosted(R, e.id, { host: sh.value, offset: Math.min(e.offset, A.wallLength(R, R.walls.find((w) => w.id === sh.value).side) - e.width) }), 'move wall');
-  if (so) so.onchange = () => apply(A.moveHosted(R, e.id, { offset: +so.value }), 'move');
-}
-function renderFin() {
-  $('#fin').innerHTML = Object.entries(A.FINISHES).map(([g, opts]) => `<div class="row"><label for="f_${g}">${g[0].toUpperCase() + g.slice(1)}</label><span class="sw" style="background:${opts[R.finishes[g]][1]}"></span><select id="f_${g}">${Object.entries(opts).map(([k, v]) => `<option value="${k}" ${k === R.finishes[g] ? 'selected' : ''}>${esc(v[0])}</option>`).join('')}</select></div>`).join('') + '<p class="note">Finish changes move the material hash only. The geometry hash stays the same.</p>';
-  for (const g of Object.keys(A.FINISHES)) $('#f_' + g).onchange = (ev) => apply(A.setFinish(R, g, ev.target.value), 'finish');
-}
-function renderChecks() {
   const V = A.validate(R);
-  $('#checks').innerHTML = V.map((c) => `<div class="chk ${c.ok ? 'ok' : 'no'}" data-rule="${c.rule}"><b>${c.rule}</b><span class="s">${c.ok ? 'Pass' : 'Fail'}</span><span>${esc(c.msg)}</span></div>`).join('') + '<p class="note">Prototype layout rules only. These are not building-code checks. Code compliance needs the verified jurisdiction rules and a licensed professional.</p>';
+  renderStatus(V); renderInspector(V); draw();
+  $('#undo').disabled = !undo.length; $('#redo').disabled = !redo.length;
+  $('#projName').textContent = `${R.room.name} · ${R.project.name}`;
+  const n = V.filter((c) => !c.ok).length; $('#nFail').hidden = !n; $('#nFail').textContent = n;
 }
+
+// ================================================================ inspector
+$('#itabs').querySelectorAll('button').forEach((b) => b.onclick = () => { tab = b.dataset.t; $('#itabs').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); render(); });
+const fld = (id, label, val, extra = '') => `<label for="${id}">${label}</label><input id="${id}" class="num" inputmode="decimal" autocomplete="off" value="${esc(val)}" ${extra}>`;
+const pills = (s) => `<div class="pills">${['phase', 'basis', 'maturity', 'discipline', 'intent', 'approval'].map((k) => `<span class="pill ${k === 'basis' || k === 'approval' ? 'w' : ''}">${esc(STATUS_TXT[s[k]] || s[k])}</span>`).join('')}</div>`;
+function bindFt(id, fn) {
+  const i = document.getElementById(id); if (!i) return;
+  const go = () => { const v = parseFtIn(i.value); if (!Number.isFinite(v) || v < 0) { i.classList.add('bad'); toast(`Use feet-inches like 12'-6" or 12 6, or decimal feet`); return; } i.classList.remove('bad'); fn(v); };
+  i.addEventListener('change', go); i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+}
+function renderInspector(V) {
+  const B = $('#ibody');
+  if (tab === 'edit') B.innerHTML = editTab(); else if (tab === 'add') B.innerHTML = addTab(); else if (tab === 'fin') B.innerHTML = finTab(); else if (tab === 'chk') B.innerHTML = chkTab(V); else B.innerHTML = '<p class="note">Loading versions…</p>';
+  if (tab === 'edit') bindEdit(); else if (tab === 'add') bindAdd(); else if (tab === 'fin') bindFin(); else if (tab === 'chk') bindChk(); else renderVers();
+}
+function compChips() {
+  const els = [{ id: R.room.id, k: 'room', n: 'Room' }, ...R.walls.map((w) => ({ id: w.id, k: 'wall', n: w.side + ' wall' })), ...R.openings.map((o) => ({ id: o.id, k: o.kind, n: KIND[o.kind] })), ...R.items.map((i) => ({ id: i.id, k: 'cabinet', n: `Cabinet ${ft(i.width).replace(/'-0"$/, "'")}` }))];
+  return `<div class="chips" id="comps">${els.map((e) => `<button data-id="${e.id}" class="${e.id === sel ? 'on' : ''}" title="${esc(e.id)}">${esc(e.n)}<span class="k">${esc(e.id.slice(-4))}</span></button>`).join('')}</div>`;
+}
+function editTab() {
+  const r = R.room, M = A.measure(R);
+  let h = `<h3>Components</h3>${compChips()}
+  <h3>Room</h3><div class="f"><label for="rName">Name</label><input id="rName" value="${esc(r.name)}" maxlength="60">
+  ${fld('rW', 'Width (x)', ft(r.W))}${fld('rD', 'Depth (y)', ft(r.D))}${fld('rH', 'Ceiling height', ft(r.H))}
+  <label>Area</label><div class="ro">${M.area_sf} sf</div></div>
+  <p class="note">${esc(A.DIM_NOTE)} Walls: ${esc(A.WALL_TYPES.P1.label)} = ${ft(r.wall_t)} (assumed type). Drag the east or north wall in the plan to resize.</p>`;
+  const e = sel && find(sel);
+  if (!e) return h + '<h3>Selected</h3><p class="note">Tap any component in a view or in the list. Drag doors, windows and cabinets along their wall in the plan or elevation; arrow keys nudge 1 in (Shift: 1 ft).</p>';
+  const k = kindOf(e);
+  h += `<h3>Selected · ${esc(KIND[k])}</h3><div class="mono">${esc(e.id)}</div>${pills(e.status)}`;
+  if (e.host) {
+    const side = A.hostSide(R, e), L = A.wallLength(R, side), from = side === 'S' || side === 'N' ? 'west' : 'south', to = side === 'S' || side === 'N' ? 'east' : 'north';
+    h += `<div class="f"><label for="sHost">Wall</label><select id="sHost">${R.walls.map((w) => `<option value="${w.id}" ${w.id === e.host ? 'selected' : ''}>${A.SIDE_LABEL[w.side]}</option>`).join('')}</select>
+      ${fld('sOff', `From ${from} face`, ft(e.offset))}${fld('sFar', `To ${to} face`, ft(L - e.offset - e.width))}${fld('sW', 'Width', ft(e.width))}
+      ${e.kind === 'cabinet' ? fld('sDp', 'Depth', ft(e.depth)) : ''}${fld('sHt', e.kind === 'window' ? 'Height' : 'Height', ft(e.height))}
+      ${e.kind === 'window' ? fld('sSill', 'Sill height', ft(e.sill)) + `<label>Head height</label><div class="ro">${ft(e.sill + e.height)}</div>` : ''}
+      ${e.kind === 'door' ? `<label for="sHinge">Hinge</label><select id="sHinge"><option value="start" ${e.hinge !== 'end' ? 'selected' : ''}>${from} jamb</option><option value="end" ${e.hinge === 'end' ? 'selected' : ''}>${to} jamb</option></select>` : ''}
+      </div><p class="note">${esc(A.LIBRARY[e.asset].name)} · ${esc(e.size_source || 'library default (generic)')} · ${esc(A.LIBRARY[e.asset].provenance.source)}, not verified.</p>
+      <div class="row"><button class="btn dan" id="sDel">Remove</button></div>`;
+  } else if (k === 'wall') {
+    const L = A.wallLength(R, e.side);
+    h += `<div class="f"><label>Clear length</label><div class="ro">${ft(L)}</div><label>Type</label><div class="ro">${esc(e.type || 'P1')} · ${ft(R.room.wall_t)}</div>
+      ${A.MOVABLE_WALLS.includes(e.side) ? fld('sWall', e.side === 'E' ? 'Room width' : 'Room depth', ft(e.side === 'E' ? R.room.W : R.room.D)) : ''}</div>
+      <p class="note">${A.MOVABLE_WALLS.includes(e.side) ? 'Drag this wall in the plan, or type the room size. Openings and cabinets keep their plan positions.' : 'This wall carries the plan origin (the corner shared with ProPorMit’s plan), so it does not move. Resize with the east or north wall.'} Its id never changes.</p>`;
+  }
+  return h;
+}
+function bindEdit() {
+  document.querySelectorAll('#comps button').forEach((b) => b.onclick = () => select(b.dataset.id));
+  const n = $('#rName'); if (n) n.onchange = () => apply(A.setRoom(R, { name: n.value.trim() || 'Room' }), 'name');
+  bindFt('rW', (v) => apply(A.setRoom(R, { W: v }), 'W')); bindFt('rD', (v) => apply(A.setRoom(R, { D: v }), 'D')); bindFt('rH', (v) => apply(A.setRoom(R, { H: v }), 'H'));
+  const e = sel && find(sel); if (!e) return;
+  if (e.host) {
+    $('#sHost').onchange = () => { const w = R.walls.find((x) => x.id === $('#sHost').value); apply(A.moveHosted(R, e.id, { host: w.id, offset: Math.min(e.offset, A.wallLength(R, w.side) - e.width) }, 0), 'host'); };
+    bindFt('sOff', (v) => apply(A.moveHosted(R, e.id, { offset: v }, 0), 'offset'));
+    bindFt('sFar', (v) => apply(A.moveHosted(R, e.id, { offset: A.wallLength(R, A.hostSide(R, e)) - e.width - v }, 0), 'far'));
+    bindFt('sW', (v) => apply(A.resizeHosted(R, e.id, { width: v }), 'width'));
+    bindFt('sHt', (v) => apply(A.resizeHosted(R, e.id, { height: v }), 'height'));
+    bindFt('sSill', (v) => apply(A.resizeHosted(R, e.id, { sill: v }), 'sill'));
+    bindFt('sDp', (v) => apply(A.resizeHosted(R, e.id, { depth: v }), 'depth'));
+    const hg = $('#sHinge'); if (hg) hg.onchange = () => apply(A.resizeHosted(R, e.id, { hinge: hg.value }), 'hinge');
+    $('#sDel').onclick = () => { const id = e.id; sel = null; apply(A.removeHosted(R, id), 'remove'); toast(`Removed ${KIND[e.kind].toLowerCase()} ${id.slice(-4)}. Undo brings it back with the same id.`); };
+  } else if (kindOf(e) === 'wall') bindFt('sWall', (v) => apply(A.setRoom(R, e.side === 'E' ? { W: v } : { D: v }), 'wall'));
+}
+function addTab() {
+  const selWall = sel && (R.walls.find((w) => w.id === sel) || (find(sel)?.host && R.walls.find((w) => w.id === find(sel).host)));
+  const ws = selWall ? selWall.side : 'N';
+  return `<h3>Add to wall</h3><div class="f"><label for="aWall">Wall</label><select id="aWall">${R.walls.map((w) => `<option value="${w.id}" ${w.side === ws ? 'selected' : ''}>${A.SIDE_LABEL[w.side]}</option>`).join('')}</select></div>
+  <h3>Shared library (generic, unverified)</h3><div class="add">${Object.values(A.LIBRARY).map((a) => `<button data-asset="${a.id}"><b>${esc(a.name)}</b><br><span class="mono">${esc(a.ifc)} · ${a.dims_ft.map(ft).join(' x ')}</span></button>`).join('')}</div>
+  <p class="note">A new element gets a new id; nothing else is renumbered. It lands centred on the wall; the checks report any clash so you can move it.</p>`;
+}
+function bindAdd() {
+  document.querySelectorAll('[data-asset]').forEach((b) => b.onclick = () => { const { record, id } = A.addHosted(R, b.dataset.asset, $('#aWall').value); sel = id; apply(record, 'add'); toast(`Added ${A.LIBRARY[b.dataset.asset].name}`); });
+}
+const FIN_LABEL = { floor: 'Floor', walls: 'Walls', cabinet: 'Cabinet fronts', counter: 'Countertop' };
+function finTab() {
+  return Object.entries(A.FINISHES).map(([g, opts]) => `<h3>${FIN_LABEL[g]}</h3><div class="fins">${Object.entries(opts).map(([k, v]) => `<button class="fin ${R.finishes[g] === k ? 'on' : ''}" data-g="${g}" data-k="${k}" aria-pressed="${R.finishes[g] === k}"><canvas width="160" height="80" data-tex="${g}:${k}"></canvas><span>${esc(v.name)}</span></button>`).join('')}</div>`).join('')
+    + '<p class="note">Finish changes move the material hash only; the geometry hash stays the same. Finishes are basis-of-design placeholders, not specified products.</p>';
+}
+function bindFin() {
+  document.querySelectorAll('.fin').forEach((b) => b.onclick = () => apply(A.setFinish(R, b.dataset.g, b.dataset.k), 'finish'));
+  document.querySelectorAll('canvas[data-tex]').forEach((c) => { const [g, k] = c.dataset.tex.split(':'); const src = texCanvas(A.finish(g, k)); c.getContext('2d').drawImage(src, 0, 0, 512, 256, 0, 0, c.width, c.height); });
+}
+function chkTab(V) {
+  const M = A.measure(R), con = lastConsistency;
+  let h = `<h3>Layout rules</h3>${V.map((c) => `<div class="chk ${c.ok ? 'ok' : 'no'}" data-rule="${c.rule}" data-ids="${esc(c.ids.join(','))}"><b>${c.rule}</b><span class="s">${c.ok ? 'Pass' : 'Fail'}</span><span>${esc(c.msg)}</span></div>`).join('')}
+  <p class="note">Prototype layout rules only, not building-code checks. Code compliance needs the verified jurisdiction rules and a licensed professional.</p>`;
+  h += `<h3>View consistency</h3>` + (con ? `<table class="tbl"><tr><th>Quantity</th><th>Record</th><th>Worst view</th><th>Δ in</th></tr>${con.rows.map((x) => `<tr><td>${esc(x.q)}</td><td>${ft(x.rec)}</td><td>${esc(x.worst)}</td><td class="${x.ok ? 'ok' : 'no'}">${(x.err * 12).toFixed(3)}</td></tr>`).join('')}</table><p class="note">Measured back from what each visible view actually drew (SVG geometry and 3D meshes), against the record. Tolerance 1/16 in.</p>` : '<p class="note">Open two or four views to compare them.</p>');
+  h += `<h3>Clearances</h3><table class="tbl"><tr><th>Element</th><th>Wall</th><th>From origin</th><th>Clear to swing</th></tr>${R.items.map((i) => `<tr><td>Cabinet ${esc(i.id.slice(-4))}</td><td>${M.items[i.id].wall}</td><td>${ft(i.offset)}</td><td>${M.items[i.id].clear_to_door_swing_ft == null ? '—' : ft(M.items[i.id].clear_to_door_swing_ft)}</td></tr>`).join('')}</table>`;
+  return h;
+}
+function bindChk() { document.querySelectorAll('.chk.no').forEach((d) => d.onclick = () => { const id = d.dataset.ids.split(',')[0]; if (id) { tab = 'edit'; $('#itabs').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.t === 'edit')); select(id); } }); }
 async function renderVers() {
   const vs = store ? (await store.versions()).slice().reverse() : [];
-  $('#vers').innerHTML = vs.length ? vs.map((v) => `<div class="ver"><div class="row" style="margin:0"><b>${esc(v.label)}</b><span class="sp"></span><span class="mono">#${v.seq}</span></div><div>${esc(v.note)}</div><div class="m">geom ${v.hashes.geometry.slice(0, 12)} · mat ${v.hashes.material.slice(0, 12)} · ${esc(v.at.slice(0, 16).replace('T', ' '))}</div><div class="row"><button class="btn" data-restore="${v.seq}">Restore</button></div></div>`).join('') : '<p class="note">Nothing saved yet. Versions are append-only. Restoring one adds a new version, so nothing is ever overwritten.</p>';
-  document.querySelectorAll('[data-restore]').forEach((b) => b.onclick = async () => { const v = await store.restore(+b.dataset.restore, 'prototype-user'); await apply(v.record, 'restore'); toast(`Restored as #${v.seq} (${v.label})`); });
+  if (tab !== 'ver') return;
+  $('#ibody').innerHTML = `<h3>Save</h3><div class="f"><label for="vnote">Note</label><input id="vnote" placeholder="What changed"></div>
+    <div class="row"><button class="btn pri" id="save2">Save version</button><button class="btn" id="reopen">Reopen last saved</button><button class="btn" id="export">Exchange JSON</button></div>
+    <p class="mono">geometry ${H.geometry.slice(0, 16)} · material ${H.material.slice(0, 16)}</p>
+    <h3>Integrity</h3><p class="note" id="chainNote">${chainState ? (chainState.ok ? `Chain verified across ${chainState.versions} version(s). Every record hash and link recomputed.${chainState.legacy.length ? ` ${chainState.legacy.length} version(s) were saved before chaining and are listed as legacy.` : ''}` : 'Problem: ' + esc(chainState.problems.join('; '))) : 'Nothing saved yet.'}</p>
+    <h3>History (append-only)</h3>${vs.length ? vs.map((v) => `<div class="ver"><div class="row" style="margin:0;justify-content:space-between"><b>${esc(v.label)}</b><span class="mono">#${v.seq}${v.parent_seq ? ' ← #' + v.parent_seq : ''}</span></div><div>${esc(v.note)}</div><div class="m">geom ${v.hashes.geometry.slice(0, 12)} · mat ${v.hashes.material.slice(0, 12)} · ${v.chain ? 'chain ' + v.chain.slice(0, 10) : 'legacy (pre-chain)'} · ${esc(v.at.slice(0, 16).replace('T', ' '))}</div><div class="row"><button class="btn" data-restore="${v.seq}">Restore as new version</button></div></div>`).join('') : '<p class="note">Versions are append-only. Restoring adds a new version; nothing is overwritten.</p>'}`;
+  $('#save2').onclick = saveVersion;
+  $('#reopen').onclick = reopen;
+  $('#export').onclick = exportJSON;
+  document.querySelectorAll('[data-restore]').forEach((b) => b.onclick = async () => { const v = await store.restore(+b.dataset.restore, 'prototype-user'); chainState = await store.verify(A.hashes); await apply(A.migrate(v.record), 'restore'); toast(`Restored as #${v.seq} (${v.label})`); });
 }
-function renderLib() {
-  $('#lib').innerHTML = Object.values(A.LIBRARY).map((a) => `<div class="ver"><b>${esc(a.name)}</b><div class="m">${esc(a.id)} · ${esc(a.ifc)} · ${a.dims_ft.map(ftin).join(' x ')}</div><div class="note" style="margin:2px 0 0">${esc(a.provenance.source)} · ${a.approval}</div></div>`).join('');
-}
-$('#save').onclick = async () => {
+async function saveVersion() {
   const last = await store.latest();
   if (last && last.hashes.geometry === H.geometry && last.hashes.material === H.material) { toast('Nothing changed since the last saved version.'); return; }
-  const v = await store.commit(R, H, $('#vnote').value.trim() || 'saved', 'prototype-user'); $('#vnote').value = ''; toast(`Saved ${v.label} (#${v.seq})`); renderVers();
-};
-$('#reopen').onclick = async () => { const v = await store.latest(); if (!v) { toast('Nothing saved yet.'); return; } undo.length = 0; redo.length = 0; await apply(v.record, 'reopen', { push: false }); toast(`Reopened ${v.label} (#${v.seq})`); };
-$('#export').onclick = async () => {
-  const data = JSON.stringify(A.toPPMExchange(R), null, 1);
+  const note = ($('#vnote') && $('#vnote').value.trim()) || 'saved';
+  const v = await store.commit(R, H, note, 'prototype-user'); chainState = await store.verify(A.hashes);
+  toast(`Saved ${v.label} (#${v.seq})`); render();
+}
+async function reopen() { const v = await store.latest(); if (!v) { toast('Nothing saved yet.'); return; } undo.length = 0; redo.length = 0; await apply(A.migrate(v.record), 'reopen', { push: false }); toast(`Reopened ${v.label} (#${v.seq})`); }
+async function exportJSON() {
+  const data = JSON.stringify(await A.toPPMExchange(R), null, 1);
   const dl = await window.claude?.use?.('downloads');
   if (dl) { try { await dl.save({ filename: 'sample-room.ppm-exchange.json', data }); return; } catch { /* declined */ } }
   try { await navigator.clipboard.writeText(data); toast('Exchange JSON copied'); } catch { toast('Download not available here'); }
-};
+}
+$('#save').onclick = saveVersion;
 
-// ---------------------------------------------------------------- tabs
-$('#tabs').querySelectorAll('button').forEach((b) => b.onclick = () => { view = b.dataset.v; $('#tabs').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); render(); });
+// ================================================================ views + layout
+$('#viewSeg').querySelectorAll('button').forEach((b) => b.onclick = () => setView(b.dataset.v));
+$('#layoutSeg').querySelectorAll('button').forEach((b) => b.onclick = () => setLayout(b.dataset.l));
+function setView(v) { view = v; $('#viewSeg').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.v === v)); draw(); }
+function setLayout(l) { layout = l; $('#layoutSeg').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.l === l)); draw(); }
+function visiblePanes() {
+  const L = innerWidth <= 900 ? '1' : layout;
+  if (L === '4') return ['plan', '3d', 'elev', 'sect'];
+  if (L === '2') return view === 'plan' ? ['plan', '3d'] : ['plan', view];
+  return [view];
+}
 $('#elevWall').innerHTML = A.SIDES.map((s) => `<option value="${s}" ${s === elevSide ? 'selected' : ''}>${A.SIDE_LABEL[s]}</option>`).join('');
 $('#elevWall').onchange = (e) => { elevSide = e.target.value; draw(); };
+$('#sectCut').onchange = (e) => { cut = e.target.value; draw(); };
 
-// ---------------------------------------------------------------- 2D drawings (SVG, drawn from the record)
-const svg = $('#svg');
-let xf = null;     // plan ft -> svg px
-function fit(w, h, pad = 56) { const r = svg.getBoundingClientRect(), s = Math.min((r.width - 2 * pad) / w, (r.height - 2 * pad) / h); return { s, ox: (r.width - w * s) / 2, oy: (r.height - h * s) / 2, W: r.width, H: r.height }; }
-const ln = (x1, y1, x2, y2, c, w = 1, extra = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
-const tx = (x, y, s, c, a = 'middle', size = 12, extra = '') => `<text x="${x}" y="${y}" fill="${c}" font-family="JetBrains Mono,monospace" font-size="${size}" text-anchor="${a}" ${extra}>${esc(s)}</text>`;
-function dimH(x1, x2, y, label, c) { return ln(x1, y, x2, y, c) + ln(x1, y - 5, x1, y + 5, c) + ln(x2, y - 5, x2, y + 5, c) + tx((x1 + x2) / 2, y - 6, label, c); }
-function dimV(x, y1, y2, label, c) { return ln(x, y1, x, y2, c) + ln(x - 5, y1, x + 5, y1, c) + ln(x - 5, y2, x + 5, y2, c) + tx(x + 8, (y1 + y2) / 2 + 4, label, c, 'start'); }
+let lastConsistency = null;
+function draw() {
+  const vis = visiblePanes(), P = $('#panes');
+  P.className = 'panes m' + (vis.length === 4 ? 4 : vis.length);
+  document.querySelectorAll('.pane').forEach((p) => { p.hidden = !vis.includes(p.dataset.pane); p.style.order = vis.indexOf(p.dataset.pane); });
+  if (vis.includes('plan')) drawPlan();
+  if (vis.includes('elev')) drawElev();
+  if (vis.includes('sect')) drawSect();
+  if (vis.includes('3d')) build3D();
+  const hud = `${ft(R.room.W)} x ${ft(R.room.D)} x ${ft(R.room.H)} · geom ${H.geometry.slice(0, 8)} · mat ${H.material.slice(0, 8)}${sel ? ' · ' + sel.slice(-6) : ''}`;
+  for (const k of ['Plan', 'Elev', 'Sect', '3d']) $('#hud' + k).textContent = hud;
+  lastConsistency = vis.length > 1 ? consistency() : null;
+}
 
+// ================================================================ 2D drawing kit (screen-space dimensions, architectural ticks)
+const NS = 'http://www.w3.org/2000/svg';
+function sheet(svg, wFt, hFt, pad = 64) {
+  // The bottom band (BAND px) holds the drawing caption and, below it, the hash HUD, so neither overlaps the drawing or each other.
+  const BAND = 46, r = svg.getBoundingClientRect(), s = Math.max(1, Math.min((r.width - 2 * pad) / wFt, (r.height - BAND - 2 * pad - 10) / hFt));
+  return { s, W: r.width, H: r.height, ox: (r.width - wFt * s) / 2, oy: (r.height - BAND - hFt * s) / 2 + 10, capY: r.height - 38 };
+}
+const L = (x1, y1, x2, y2, c, w = 1, ex = '') => `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="${c}" stroke-width="${w}" ${ex}/>`;
+const T = (x, y, s, c, a = 'middle', size = 11, ex = '') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" fill="${c}" font-family="JetBrains Mono,ui-monospace,monospace" font-size="${size}" text-anchor="${a}" ${ex}>${esc(s)}</text>`;
+const Rc = (x, y, w, h, fill, ex = '') => `<rect x="${Math.min(x, x + w).toFixed(2)}" y="${Math.min(y, y + h).toFixed(2)}" width="${Math.abs(w).toFixed(2)}" height="${Math.abs(h).toFixed(2)}" fill="${fill}" ${ex}/>`;
+// chain dimension between screen points along a line; nrm = unit normal (screen) pointing to where the text goes
+function dimChain(pts, nrm, gap, c, minPx = 30) {
+  if (pts.length < 2) return '';
+  const off = (p, k) => [p[0] + nrm[0] * k, p[1] + nrm[1] * k];
+  let h = '';
+  const a = off(pts[0], gap), b = off(pts[pts.length - 1], gap);
+  h += L(a[0], a[1], b[0], b[1], c, 0.9);
+  for (const p of pts) { const q1 = off(p, 4), q2 = off(p, gap + 5), t = off(p, gap); h += L(q1[0], q1[1], q2[0], q2[1], c, 0.6) + L(t[0] - 4, t[1] + 4, t[0] + 4, t[1] - 4, c, 1.4); }
+  const vertical = Math.abs(pts[1][0] - pts[0][0]) < 0.5;
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const p = pts[i], q = pts[i + 1], len = Math.hypot(q[0] - p[0], q[1] - p[1]); if (len < 1) continue;
+    const m = off([(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], gap + 5), lab = pts[i].lab;
+    if (len < minPx) continue;
+    h += vertical ? T(m[0] + (nrm[0] >= 0 ? 4 : -4), m[1], lab, c, 'middle', 10.5, `transform="rotate(-90 ${m[0].toFixed(1)} ${m[1].toFixed(1)})" dy="${nrm[0] >= 0 ? 0 : 8}"`) : T(m[0], m[1] + (nrm[1] > 0 ? 9 : -2), lab, c, 'middle', 10.5);
+  }
+  return h;
+}
+const labelled = (vals, toScreen) => { const pts = vals.map(toScreen); for (let i = 0; i + 1 < vals.length; i++) pts[i].lab = ft(vals[i + 1] - vals[i]); return pts; };
+
+// ---------------------------------------------------------------- plan
+let PL = null;   // last plan transform
 function drawPlan() {
-  const { W, D, wall_t: t } = R.room, ink = css('--ink'), wall = css('--wall'), dim = css('--dim'), selc = css('--sel'), sheet = css('--sheet'), sw = css('--swing');
-  xf = fit(W + 2 * t, D + 2 * t, 70);
-  const P = (x, y) => [xf.ox + (x + t) * xf.s, xf.oy + (D + t - y) * xf.s];    // plan y up (road face at the bottom)
-  const box = ([x0, y0, x1, y1], fill, stroke = 'none', sw2 = 0, extra = '') => { const [a, b] = P(x0, y1), [c, d] = P(x1, y0); return `<rect x="${a}" y="${b}" width="${c - a}" height="${d - b}" fill="${fill}" stroke="${stroke}" stroke-width="${sw2}" ${extra}/>`; };
-  let h = box([-t, -t, W + t, D + t], wall) + box([0, 0, W, D], sheet, sel === R.room.id ? selc : 'none', 2);
-  for (const w of R.walls) if (w.id === sel) { const L = A.wallLength(R, w.side); h += box(A.spanRect(R, w.side, -t, L + t, 0, -t), selc, 'none', 0, 'opacity="0.8"'); }
+  const svg = $('#svPlan'), { W, D, wall_t: t } = R.room, ink = css('--ink'), wall = css('--wall'), dim = css('--dim'), selc = css('--sel'), paper = css('--sheet'), sw = css('--swing');
+  const pad = 3.4;
+  const k = sheet(svg, W + 2 * t + 2 * pad, D + 2 * t + 2 * pad, 8);
+  const P = (x, y) => [k.ox + (x + t + pad) * k.s, k.oy + (D + t + pad - y) * k.s];
+  PL = { k, P, t, pad, inv: (sx, sy) => [(sx - k.ox) / k.s - t - pad, D + t + pad - (sy - k.oy) / k.s] };
+  const box = ([x0, y0, x1, y1], fill, ex = '') => { const [a, b] = P(x0, y1), [c, d] = P(x1, y0); return Rc(a, b, c - a, d - b, fill, ex); };
+  let h = `<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="${wall}" stroke-width="1.2"/></pattern></defs>`;
+  h += box([-t, -t, W + t, D + t], wall, 'id="pl-outer"') + box([0, 0, W, D], paper, `id="pl-room" data-id="${R.room.id}"`);
+  // floor finish hint (light) inside the room
+  const fk = A.finish('floor', R.finishes.floor);
+  if (fk.tex === 'plank') for (let y = 0.6042; y < D; y += 0.6042) { const [a, b] = P(0, y), [c] = P(W, y); h += L(a, b, c, b, css('--grid'), 0.6, 'pointer-events="none"'); }
+  if (fk.tex === 'tile' || fk.tex === 'carpet') { for (let x = 2; x < W; x += 2) { const [a, b] = P(x, 0), [, d] = P(x, D); h += L(a, b, a, d, css('--grid'), 0.6, 'pointer-events="none"'); } for (let y = 2; y < D; y += 2) { const [a, b] = P(0, y), [c] = P(W, y); h += L(a, b, c, b, css('--grid'), 0.6, 'pointer-events="none"'); } }
+  // walls: hit areas (selection + E/N drag), selected highlight
+  for (const w of R.walls) {
+    const Lw = A.wallLength(R, w.side), g = A.spanRect(R, w.side, -t, Lw + t, 0, -t);
+    const drag = A.MOVABLE_WALLS.includes(w.side);
+    h += box(g, w.id === sel ? selc : 'transparent', `data-id="${w.id}" ${drag ? `data-wall="${w.side}" style="cursor:${w.side === 'E' ? 'ew' : 'ns'}-resize"` : ''}`);
+  }
   for (const o of R.openings) {
-    const side = A.hostSide(R, o), g = A.spanRect(R, side, o.offset, o.offset + o.width, 0.02, -t - 0.02), on = o.id === sel;
-    h += box(g, sheet, 'none', 0, `data-id="${o.id}" style="cursor:pointer"`);
-    const a = A.along(R, side, o.offset), b = A.along(R, side, o.offset + o.width);
+    const side = A.hostSide(R, o), on = o.id === sel, a = A.along(R, side, o.offset), b = A.along(R, side, o.offset + o.width);
+    h += box(A.spanRect(R, side, o.offset, o.offset + o.width, 0.02, -t - 0.02), paper, `data-id="${o.id}" data-drag="1" style="cursor:grab"`);
     if (o.kind === 'door') {
-      const [hx, hy] = P(...a.p), [lx, ly] = P(a.p[0] + a.n[0] * o.width, a.p[1] + a.n[1] * o.width), [ex, ey] = P(...b.p), r = o.width * xf.s;
-      h += ln(hx, hy, lx, ly, on ? selc : ink, 2.5, `data-id="${o.id}"`) + `<path d="M ${lx} ${ly} A ${r} ${r} 0 0 ${side === 'S' || side === 'N' ? 1 : 0} ${ex} ${ey}" fill="none" stroke="${sw}" stroke-dasharray="4 3" data-id="${o.id}"/>`;
+      const hs = o.hinge === 'end' ? b : a, sgn = o.hinge === 'end' ? -1 : 1, pts = [];
+      for (let i = 0; i <= 18; i++) { const th = (i / 18) * Math.PI / 2; pts.push(P(hs.p[0] + o.width * (a.n[0] * Math.cos(th) + a.d[0] * sgn * Math.sin(th)), hs.p[1] + o.width * (a.n[1] * Math.cos(th) + a.d[1] * sgn * Math.sin(th)))); }
+      const hp = P(...hs.p);
+      h += L(hp[0], hp[1], pts[0][0], pts[0][1], on ? selc : ink, 2.4, `data-id="${o.id}" data-drag="1"`) + `<polyline points="${pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${on ? selc : sw}" stroke-width="1" stroke-dasharray="4 3" pointer-events="none" data-arc="${o.id}"/>`;
     } else {
-      for (const f of [-0.15, -0.5, -0.85]) { const [x1, y1] = P(a.p[0] + a.n[0] * f * t, a.p[1] + a.n[1] * f * t), [x2, y2] = P(b.p[0] + b.n[0] * f * t, b.p[1] + b.n[1] * f * t); h += ln(x1, y1, x2, y2, on ? selc : ink, 1.4, `data-id="${o.id}"`); }
+      for (const f of [0.18, 0.5, 0.82]) { const p1 = P(a.p[0] - a.n[0] * f * t, a.p[1] - a.n[1] * f * t), p2 = P(b.p[0] - b.n[0] * f * t, b.p[1] - b.n[1] * f * t); h += L(p1[0], p1[1], p2[0], p2[1], on ? selc : ink, f === 0.5 ? 1.6 : 1, `data-id="${o.id}" data-drag="1" style="cursor:grab"`); }
     }
-    const li = o.kind === 'door' ? o.width + 0.7 : 0.9, [mx, my] = P((a.p[0] + b.p[0]) / 2 + a.n[0] * li, (a.p[1] + b.p[1]) / 2 + a.n[1] * li);
-    h += tx(mx, my + 4, `${o.kind === 'door' ? 'D' : 'W'} ${ftin(o.width)}`, dim, 'middle', 11);
+    const tagAt = P((a.p[0] + b.p[0]) / 2 + a.n[0] * (o.kind === 'door' ? o.width + 0.6 : 0.8), (a.p[1] + b.p[1]) / 2 + a.n[1] * (o.kind === 'door' ? o.width + 0.6 : 0.8));
+    h += T(tagAt[0], tagAt[1] + 4, o.kind === 'door' ? 'D' : 'W', on ? selc : css('--muted'), 'middle', 10.5, 'font-weight="600" pointer-events="none"');
   }
   for (const it of R.items) {
     const fp = A.footprint(R, it), on = it.id === sel;
-    h += box(fp, on ? css('--sky-soft') : sheet, on ? selc : ink, on ? 2.5 : 1.4, `data-id="${it.id}" data-drag="1" style="cursor:grab"`);
+    h += box(fp, on ? '#fde9dc' : '#ffffff', `data-id="${it.id}" data-drag="1" stroke="${on ? selc : ink}" stroke-width="${on ? 2.4 : 1.3}" style="cursor:grab"`);
     const [c1, c2] = P(fp[0], fp[3]), [c3, c4] = P(fp[2], fp[1]);
-    h += ln(c1, c2, c3, c4, on ? selc : ink, 0.8, 'pointer-events="none"') + tx((c1 + c3) / 2, (c2 + c4) / 2 + 4, 'B-36', ink, 'middle', 11, 'pointer-events="none"');
-    // offset dimension from the host wall's start
-    const side = A.hostSide(R, it), a = A.along(R, side, 0), b = A.along(R, side, it.offset), off = it.depth + 0.8;
-    const [p1x, p1y] = P(a.p[0] + a.n[0] * off, a.p[1] + a.n[1] * off), [p2x, p2y] = P(b.p[0] + b.n[0] * off, b.p[1] + b.n[1] * off);
-    if (it.offset > 0.01) h += ln(p1x, p1y, p2x, p2y, selc, 1, 'stroke-dasharray="3 3"') + tx((p1x + p2x) / 2, (p1y + p2y) / 2 - 5, ftin(it.offset), selc, 'middle', 11);
+    h += L(c1, c2, c3, c4, on ? selc : ink, 0.7, 'pointer-events="none" stroke-dasharray="3 3"') + T((c1 + c3) / 2, (c2 + c4) / 2 + 4, 'B-' + Math.round(it.width * 12), ink, 'middle', 10.5, 'pointer-events="none"');
   }
-  for (const d of R.openings.filter((o) => o.kind === 'door')) for (const it of R.items) { const s = A.doorSwing(R, d), f = A.footprint(R, it); if (f[0] < s[2] && s[0] < f[2] && f[1] < s[3] && s[1] < f[3]) h += box(s, css('--bad'), 'none', 0, 'opacity="0.18" pointer-events="none"'); }
-  const [bx0, by] = P(-t, -t), [bx1] = P(W + t, -t), [rx, ry0] = P(W + t, D + t), [, ry1] = P(W + t, -t);
-  h += dimH(P(0, 0)[0], P(W, 0)[0], by + 30, ftin(W) + ' clear', dim) + dimV(rx + 22, P(W, D)[1], P(W, 0)[1], ftin(D), dim);
-  h += tx(P(W / 2, D / 2)[0], P(W / 2, D / 2)[1], R.room.name.toUpperCase(), ink, 'middle', 13, 'font-weight="600" pointer-events="none"') + tx(P(W / 2, D / 2)[0], P(W / 2, D / 2)[1] + 16, `${A.measure(R).area_sf} SF`, css('--muted'), 'middle', 11, 'pointer-events="none"');
-  h += tx(xf.W / 2, 18, 'Road side at the bottom (plan y = 0) · feet · drawn from the record', css('--muted'), 'middle', 10.5);
+  // door swing conflicts
+  for (const d of R.openings.filter((o) => o.kind === 'door')) for (const it of R.items) { const s = A.doorSwing(R, d), f = A.footprint(R, it); if (f[0] < s[2] && s[0] < f[2] && f[1] < s[3] && s[1] < f[3]) h += box(s, css('--bad'), 'opacity="0.16" pointer-events="none"'); }
+  // dimensions: per wall a chain of hosted elements, plus the overall clear size
+  const chainFor = (side) => { const Lw = A.wallLength(R, side), xs = [0]; for (const e of [...R.openings, ...R.items].filter((e) => A.hostSide(R, e) === side).sort((p, q) => p.offset - q.offset)) xs.push(e.offset, e.offset + e.width); xs.push(Lw); return [...new Set(xs.map((v) => Math.round(v * 192) / 192))].sort((p, q) => p - q); };
+  const out = (t + 0.9) * k.s, out2 = (t + 2.0) * k.s;
+  const S = chainFor('S'); h += dimChain(labelled(S, (x) => P(x, 0)), [0, 1], out, dim) + (S.length > 2 ? dimChain(labelled([0, W], (x) => P(x, 0)), [0, 1], out2, dim) : '');
+  const N = chainFor('N'); h += N.length > 2 ? dimChain(labelled(N, (x) => P(x, D)), [0, -1], out, dim) : dimChain(labelled([0, W], (x) => P(x, D)), [0, -1], out, dim);
+  const E = chainFor('E'); h += dimChain(labelled(E, (y) => P(W, y)), [1, 0], out, dim) + (E.length > 2 ? dimChain(labelled([0, D], (y) => P(W, y)), [1, 0], out2, dim) : '');
+  const Wc = chainFor('W'); h += Wc.length > 2 ? dimChain(labelled(Wc, (y) => P(0, y)), [-1, 0], out, dim) : '';
+  const [cx, cy] = P(W / 2, D / 2);
+  h += T(cx, cy - 2, R.room.name.toUpperCase(), ink, 'middle', 12.5, 'font-weight="600" pointer-events="none" font-family="Inter,system-ui,sans-serif"') + T(cx, cy + 14, `${A.measure(R).area_sf} SF`, css('--muted'), 'middle', 10.5, 'pointer-events="none"');
+  h += T(k.W - 10, k.capY, 'N ↑  ·  road side at the bottom  ·  dims clear, face of finish', '#6a7690', 'end', 10);
   svg.innerHTML = h;
 }
-function drawElev(side = elevSide, title) {
-  const L = A.wallLength(R, side), Hh = R.room.H, ink = css('--ink'), dim = css('--dim'), selc = css('--sel'), wall = css('--wall');
-  const f = fit(L, Hh, 70), X = (s) => f.ox + (L - s) * f.s, Y = (z) => f.oy + (Hh - z) * f.s;   // seen from inside: wall start on the right
-  const wid = R.walls.find((w) => w.id && w.side === side).id;
-  let h = `<rect x="${X(L)}" y="${Y(Hh)}" width="${L * f.s}" height="${Hh * f.s}" fill="${A.FINISHES.walls[R.finishes.walls][1]}" stroke="${wid === sel ? selc : wall}" stroke-width="${wid === sel ? 3 : 2}" data-id="${wid}"/>`;
-  for (const o of R.openings.filter((o) => o.host === wid)) h += `<rect x="${X(o.offset + o.width)}" y="${Y(o.sill + o.height)}" width="${o.width * f.s}" height="${o.height * f.s}" fill="${o.kind === 'door' ? '#8a6a4a' : '#9cc3dc'}" stroke="${o.id === sel ? selc : ink}" stroke-width="${o.id === sel ? 3 : 1.4}" data-id="${o.id}"/>` + tx(X(o.offset + o.width / 2), Y(o.sill + o.height) - 6, `${o.kind === 'door' ? 'D' : 'W'} ${ftin(o.width)} x ${ftin(o.height)}${o.sill ? ' · sill ' + ftin(o.sill) : ''}`, dim, 'middle', 11);
-  for (const it of R.items.filter((i) => i.host === wid)) h += `<rect x="${X(it.offset + it.width)}" y="${Y(it.height)}" width="${it.width * f.s}" height="${it.height * f.s}" fill="${A.FINISHES.cabinet[R.finishes.cabinet][1]}" stroke="${it.id === sel ? selc : ink}" stroke-width="${it.id === sel ? 3 : 1.4}" data-id="${it.id}"/>` + ln(X(it.offset + it.width), Y(it.height - 0.125), X(it.offset), Y(it.height - 0.125), ink, 1) + tx(X(it.offset + it.width / 2), Y(it.height / 2), 'B-36', ink, 'middle', 11, 'pointer-events="none"');
-  h += ln(X(L) - 20, Y(0), X(0) + 20, Y(0), ink, 2.5) + dimH(X(L), X(0), Y(Hh) - 18, ftin(L), dim) + dimV(X(0) + 22, Y(Hh), Y(0), ftin(Hh) + ' clg', dim);
-  h += tx(f.W / 2, 18, title || `INTERIOR ELEVATION · ${A.SIDE_LABEL[side].toUpperCase()} · seen from inside`, css('--muted'), 'middle', 10.5);
+
+// ---------------------------------------------------------------- interior elevation (seen from inside)
+const MIRROR = { S: true, E: true, N: false, W: false };   // inside, facing the wall: does +s run to the viewer's left?
+let EL = null;
+function drawElev() {
+  const svg = $('#svElev'), side = elevSide, Lw = A.wallLength(R, side), Hh = R.room.H, ink = css('--ink'), dim = css('--dim'), selc = css('--sel'), wall = css('--wall');
+  const k = sheet(svg, Lw + 5, Hh + 3.5, 10), mir = MIRROR[side];
+  const X = (s) => k.ox + (2.5 + (mir ? Lw - s : s)) * k.s, Y = (z) => k.oy + (Hh + 1 - z) * k.s;
+  EL = { k, X, Y, mir, side, Lw };
+  const wid = R.walls.find((w) => w.side === side).id, wc = A.finish('walls', R.finishes.walls).color;
+  let h = Rc(X(mir ? Lw : 0), Y(Hh), Lw * k.s, Hh * k.s, wc, `id="el-wall" data-id="${wid}" stroke="${wid === sel ? selc : wall}" stroke-width="${wid === sel ? 3 : 1.6}"`);
+  h += Rc(X(mir ? Lw : 0), Y(1 / 3), Lw * k.s, (1 / 3) * k.s, '#3a3a3a', 'pointer-events="none"');
+  // cut walls at each end (poché) and floor / ceiling lines
+  h += Rc(X(mir ? Lw : 0) - R.room.wall_t * k.s, Y(Hh), R.room.wall_t * k.s, Hh * k.s, wall, 'pointer-events="none"') + Rc(X(mir ? 0 : Lw), Y(Hh), R.room.wall_t * k.s, Hh * k.s, wall, 'pointer-events="none"');
+  h += L(X(mir ? Lw : 0) - 30, Y(0), X(mir ? 0 : Lw) + 30, Y(0), ink, 2.2) + L(X(mir ? Lw : 0), Y(Hh), X(mir ? 0 : Lw), Y(Hh), ink, 1.2);
+  for (const o of R.openings.filter((o) => o.host === wid)) {
+    const on = o.id === sel, x0 = X(mir ? o.offset + o.width : o.offset);
+    h += Rc(x0, Y(o.sill + o.height), o.width * k.s, o.height * k.s, o.kind === 'door' ? '#a5835e' : '#c9dde8', `data-id="${o.id}" data-drag="1" stroke="${on ? selc : ink}" stroke-width="${on ? 3 : 1.3}" style="cursor:grab" data-el="${o.id}"`);
+    if (o.kind === 'door') { const hx = (o.hinge === 'end') !== mir ? x0 + o.width * k.s : x0, fx = hx === x0 ? x0 + o.width * k.s : x0; h += L(fx, Y(o.height), hx, Y(o.height / 2), ink, 0.7, 'stroke-dasharray="5 3" pointer-events="none"') + L(hx, Y(o.height / 2), fx, Y(0), ink, 0.7, 'stroke-dasharray="5 3" pointer-events="none"'); }
+    else h += L(x0, Y(o.sill), x0 + o.width * k.s, Y(o.sill + o.height), '#7d9fb5', 0.6, 'pointer-events="none"');
+  }
+  for (const it of R.items.filter((i) => i.host === wid)) {
+    const on = it.id === sel, x0 = X(mir ? it.offset + it.width : it.offset), cc = A.finish('cabinet', R.finishes.cabinet).color;
+    h += Rc(x0, Y(it.height), it.width * k.s, it.height * k.s, cc, `data-id="${it.id}" data-drag="1" stroke="${on ? selc : ink}" stroke-width="${on ? 3 : 1.3}" style="cursor:grab" data-el="${it.id}"`);
+    h += Rc(x0, Y(it.height), it.width * k.s, 0.125 * k.s, A.finish('counter', R.finishes.counter).color, `stroke="${ink}" stroke-width="0.8" pointer-events="none"`) + Rc(x0, Y(0.375), it.width * k.s, 0.375 * k.s, '#2b2b2b', 'pointer-events="none"');
+    const doors = Math.max(1, Math.round(it.width / 1.5)); for (let i = 1; i < doors; i++) h += L(x0 + (i * it.width / doors) * k.s, Y(it.height - 0.125), x0 + (i * it.width / doors) * k.s, Y(0.375), ink, 0.8, 'pointer-events="none"');
+  }
+  // dimensions: horizontal chain along the floor, vertical sill / head chains, ceiling height
+  const xs = [0]; for (const e of [...R.openings, ...R.items].filter((e) => e.host === wid)) xs.push(e.offset, e.offset + e.width); xs.push(Lw);
+  const sx = [...new Set(xs.map((v) => Math.round(v * 192) / 192))].sort((a, b) => a - b);
+  h += dimChain(labelled(sx, (s) => [X(s), Y(0)]), [0, 1], 0.9 * k.s, dim);
+  for (const o of R.openings.filter((o) => o.host === wid)) { const zs = o.sill > 0 ? [0, o.sill, o.sill + o.height] : [0, o.height]; const xe = X(mir ? o.offset : o.offset + o.width); h += dimChain(labelled(zs, (z) => [xe, Y(z)]), [1, 0], 0.55 * k.s, dim, 24); }
+  h += dimChain(labelled([0, Hh], (z) => [X(mir ? 0 : Lw), Y(z)]), [1, 0], (R.room.wall_t + 1.1) * k.s, dim);
+  h += T(k.W / 2, k.capY, `INTERIOR ELEVATION · ${A.SIDE_LABEL[side].toUpperCase()} · seen from inside`, '#6a7690', 'middle', 10);
   svg.innerHTML = h;
 }
+
+// ---------------------------------------------------------------- section
+let SC = null;
 function drawSect() {
-  // cut at y = D/2 looking toward the rear (north): x runs left to right, north wall beyond, east / west walls cut
-  const { W, D, H: Hh, wall_t: t } = R.room, ink = css('--ink'), dim = css('--dim'), wall = css('--wall'), selc = css('--sel');
-  const f = fit(W + 2 * t, Hh + 1.2, 70), X = (x) => f.ox + (x + t) * f.s, Y = (z) => f.oy + (Hh + 0.6 - z) * f.s, yc = D / 2;
-  const north = R.walls.find((w) => w.side === 'N');
-  let h = `<rect x="${X(0)}" y="${Y(Hh)}" width="${W * f.s}" height="${Hh * f.s}" fill="${A.FINISHES.walls[R.finishes.walls][1]}" opacity="0.55" data-id="${north.id}"/>`;
-  for (const o of R.openings.filter((o) => o.host === north.id)) h += `<rect x="${X(W - o.offset - o.width)}" y="${Y(o.sill + o.height)}" width="${o.width * f.s}" height="${o.height * f.s}" fill="none" stroke="${ink}" data-id="${o.id}"/>`;
-  for (const it of R.items.filter((i) => i.host === north.id)) h += `<rect x="${X(W - it.offset - it.width)}" y="${Y(it.height)}" width="${it.width * f.s}" height="${it.height * f.s}" fill="${A.FINISHES.cabinet[R.finishes.cabinet][1]}" stroke="${it.id === sel ? selc : ink}" stroke-width="${it.id === sel ? 3 : 1.2}" data-id="${it.id}"/>`;
-  for (const [side, x0] of [['W', -t], ['E', W]]) {
-    const w = R.walls.find((v) => v.side === side), s = side === 'E' ? yc : D - yc;
-    const cut = R.openings.filter((o) => o.host === w.id && o.offset <= s && s <= o.offset + o.width);
+  const svg = $('#svSect'), { W, D, H: Hh, wall_t: t } = R.room, ink = css('--ink'), dim = css('--dim'), wall = css('--wall'), selc = css('--sel');
+  // A: cut at y = D/2 looking north (x runs left to right). B: cut at x = W/2 looking east (y runs right to left).
+  const isA = cut === 'A', span = isA ? W : D, beyond = isA ? 'N' : 'E', cutWalls = isA ? [['W', 'start'], ['E', 'end']] : [['N', 'start'], ['S', 'end']], cutAt = isA ? D / 2 : W / 2;
+  const k = sheet(svg, span + 2 * t + 5, Hh + 3.6, 10);
+  const X = (u) => k.ox + (2.5 + t + u) * k.s, Y = (z) => k.oy + (Hh + 1.1 - z) * k.s;
+  const U = (s) => isA ? s : D - s;          // along-wall s of the beyond wall -> section u
+  SC = { k, X, Y, span };
+  const bw = R.walls.find((w) => w.side === beyond);
+  let h = Rc(X(0), Y(Hh), span * k.s, Hh * k.s, A.finish('walls', R.finishes.walls).color, `id="sc-room" data-id="${bw.id}" opacity="0.75"`);
+  for (const o of R.openings.filter((o) => o.host === bw.id)) h += Rc(X(Math.min(U(o.offset), U(o.offset + o.width))), Y(o.sill + o.height), o.width * k.s, o.height * k.s, o.kind === 'door' ? '#bba184' : '#d6e4ec', `data-id="${o.id}" stroke="${o.id === sel ? selc : ink}" stroke-width="${o.id === sel ? 2.6 : 1}"`);
+  for (const it of R.items.filter((i) => i.host === bw.id)) h += Rc(X(Math.min(U(it.offset), U(it.offset + it.width))), Y(it.height), it.width * k.s, it.height * k.s, A.finish('cabinet', R.finishes.cabinet).color, `data-id="${it.id}" stroke="${it.id === sel ? selc : ink}" stroke-width="${it.id === sel ? 2.6 : 1}"`);
+  // cut walls with any opening the cut passes through, and cabinets cut on those walls (shown as cut profiles)
+  for (const [side, end] of cutWalls) {
+    const w = R.walls.find((v) => v.side === side), u0 = end === 'start' ? -t : span;
+    const cuts = R.openings.filter((o) => o.host === w.id && o.offset <= cutAt && cutAt <= o.offset + o.width).sort((a, b) => a.sill - b.sill);
     let z = 0; const segs = [];
-    for (const o of cut.sort((a, b) => a.sill - b.sill)) { segs.push([z, o.sill]); z = o.sill + o.height; }
+    for (const o of cuts) { segs.push([z, o.sill]); z = o.sill + o.height; }
     segs.push([z, Hh]);
-    for (const [z0, z1] of segs) if (z1 > z0) h += `<rect x="${X(x0)}" y="${Y(z1)}" width="${t * f.s}" height="${(z1 - z0) * f.s}" fill="${wall}" data-id="${w.id}"/>`;
-    for (const o of cut) h += `<rect x="${X(x0) + t * f.s * 0.42}" y="${Y(o.sill + o.height)}" width="${t * f.s * 0.16}" height="${o.height * f.s}" fill="#9cc3dc" data-id="${o.id}"/>`;
+    for (const [z0, z1] of segs) if (z1 - z0 > 1e-6) h += Rc(X(u0), Y(z1), t * k.s, (z1 - z0) * k.s, `url(#hs)`, `data-id="${w.id}" stroke="${w.id === sel ? selc : wall}" stroke-width="1.2" data-cut="${side}"`);
+    for (const o of cuts) h += Rc(X(u0) + t * k.s * 0.42, Y(o.sill + o.height), t * k.s * 0.16, o.height * k.s, o.kind === 'door' ? '#a5835e' : '#9cc3dc', `data-id="${o.id}" data-cutopen="${o.id}"`);
+    for (const it of R.items.filter((i) => i.host === w.id && i.offset <= cutAt && cutAt <= i.offset + i.width)) {
+      const ui = end === 'start' ? 0 : span - it.depth;
+      h += Rc(X(ui), Y(it.height), it.depth * k.s, it.height * k.s, A.finish('cabinet', R.finishes.cabinet).color, `data-id="${it.id}" stroke="${it.id === sel ? selc : ink}" stroke-width="1.6"`);
+    }
   }
-  h += `<rect x="${X(-t) - 16}" y="${Y(0)}" width="${(W + 2 * t) * f.s + 32}" height="${0.33 * f.s}" fill="${wall}" opacity="0.85"/>` + ln(X(-t), Y(Hh), X(W + t), Y(Hh), ink, 1.2, 'stroke-dasharray="6 4"') + tx(X(W / 2), Y(Hh) - 6, 'CEILING (assumed, not modelled)', css('--muted'), 'middle', 10.5);
-  h += dimH(X(0), X(W), Y(0) + 34, ftin(W) + ' clear', dim) + dimV(X(W + t) + 20, Y(Hh), Y(0), ftin(Hh), dim);
-  h += tx(f.W / 2, 18, `SECTION A · cut at y = ${ftin(yc)} looking north · walls cut, north wall beyond`, css('--muted'), 'middle', 10.5);
+  h = `<defs><pattern id="hs" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="${wall}"/><line x1="0" y1="0" x2="0" y2="5" stroke="#5b6b85" stroke-width="1"/></pattern></defs>` + h;
+  h += Rc(X(-t) - 20, Y(0), (span + 2 * t) * k.s + 40, 0.33 * k.s, '#6f7a8c', 'pointer-events="none"') + L(X(-t), Y(Hh), X(span + t), Y(Hh), ink, 1, 'stroke-dasharray="7 4"') + T(X(span / 2), Y(Hh) - 6, 'CEILING (height assumed, not modelled)', '#6a7690', 'middle', 10);
+  h += dimChain(labelled([0, span], (u) => [X(u), Y(0)]), [0, 1], 0.9 * k.s, dim) + dimChain(labelled([0, Hh], (z) => [X(span + t), Y(z)]), [1, 0], 0.9 * k.s, dim);
+  h += T(k.W / 2, k.capY, `SECTION ${cut} · cut at ${isA ? 'y' : 'x'} = ${ft(cutAt)} looking ${isA ? 'north' : 'east'}`, '#6a7690', 'middle', 10);
   svg.innerHTML = h;
 }
 
-// plan picking + cabinet drag (pointer events: mouse, pen and touch)
+// ---------------------------------------------------------------- pointer editing on the drawings
 let drag = null;
-svg.addEventListener('pointerdown', (e) => {
-  const id = e.target.dataset && e.target.dataset.id; if (!id) { return; }
-  sel = id;
-  if (view === 'plan' && e.target.dataset.drag) { drag = { id, base: JSON.stringify(R), moved: false }; svg.setPointerCapture(e.pointerId); }
-  render();
+function svgPt(svg, e) { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+for (const id of ['svPlan', 'svElev', 'svSect']) {
+  const svg = document.getElementById(id);
+  svg.addEventListener('pointerdown', (e) => {
+    const tgt = e.target.closest('[data-id]'); if (!tgt) { select(null); return; }
+    const eid = tgt.dataset.id; sel = eid;
+    if (id === 'svPlan' && tgt.dataset.wall) drag = { kind: 'wall', side: tgt.dataset.wall, base: JSON.stringify(R), moved: false, start: svgPt(svg, e), v0: tgt.dataset.wall === 'E' ? R.room.W : R.room.D };
+    else if (id !== 'svSect' && tgt.dataset.drag) { const el = find(eid); const [sx, sy] = svgPt(svg, e); drag = { kind: id === 'svPlan' ? 'plan' : 'elev', id: eid, base: JSON.stringify(R), moved: false, start: [sx, sy], off0: el.offset, sill0: el.sill }; }
+    if (drag) { svg.setPointerCapture(e.pointerId); e.preventDefault(); }
+    render();
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const [sx, sy] = svgPt(svg, e);
+    if (drag.kind === 'wall') { const d = drag.side === 'E' ? (sx - drag.start[0]) / PL.k.s : -(sy - drag.start[1]) / PL.k.s; try { R = A.moveWall(R, drag.side, drag.v0 + d); } catch { return; } drag.moved = true; }
+    else if (drag.kind === 'plan') {
+      const [x, y] = PL.inv(sx, sy), { W, D } = R.room, el = find(drag.id);
+      let host = el.host;
+      if (el.kind === 'cabinet') { const c = [['S', Math.abs(y)], ['N', Math.abs(D - y)], ['E', Math.abs(W - x)], ['W', Math.abs(x)]].sort((a, b) => a[1] - b[1])[0]; host = R.walls.find((w) => w.side === c[0]).id; }
+      const side = R.walls.find((w) => w.id === host).side, s = side === 'S' || side === 'N' ? x : y;
+      R = A.moveHosted(R, drag.id, { host, offset: s - el.width / 2 }); drag.moved = true;
+    } else if (drag.kind === 'elev') {
+      const dx = (sx - drag.start[0]) / EL.k.s * (EL.mir ? -1 : 1), dz = -(sy - drag.start[1]) / EL.k.s, el = find(drag.id);
+      R = A.moveHosted(R, drag.id, { offset: drag.off0 + dx });
+      if (el.kind === 'window') R = A.resizeHosted(R, drag.id, { sill: Math.max(0, Math.round((drag.sill0 + dz) * 12) / 12) });
+      drag.moved = true;
+    }
+    draw();
+  });
+  const end = async () => { if (!drag) return; const d = drag; drag = null; if (d.moved) { const now = R; R = JSON.parse(d.base); await apply(now, 'drag'); } };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+}
+addEventListener('keydown', (e) => {
+  if (e.target.matches('input,select,textarea')) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? doRedo() : doUndo(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); doRedo(); return; }
+  const el = sel && find(sel); if (!el || !el.host) return;
+  const step = e.shiftKey ? 1 : 1 / 12;
+  if (['ArrowLeft', 'ArrowDown', 'ArrowRight', 'ArrowUp'].includes(e.key)) { e.preventDefault(); const dir = e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 1; apply(A.moveHosted(R, el.id, { offset: el.offset + dir * step }, 0), 'nudge'); }
+  if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); sel = null; apply(A.removeHosted(R, el.id), 'remove'); }
 });
-function planPt(e) { const r = svg.getBoundingClientRect(), t = R.room.wall_t; return [(e.clientX - r.left - xf.ox) / xf.s - t, R.room.D + t - (e.clientY - r.top - xf.oy) / xf.s]; }
-svg.addEventListener('pointermove', (e) => {
-  if (!drag) return;
-  const [x, y] = planPt(e), { W, D } = R.room, it = R.items.find((i) => i.id === drag.id);
-  const cand = [['S', Math.abs(y), x], ['N', Math.abs(D - y), W - x], ['E', Math.abs(W - x), y], ['W', Math.abs(x), D - y]].sort((a, b) => a[1] - b[1])[0];
-  const wall = R.walls.find((w) => w.side === cand[0]);
-  R = A.moveHosted(R, drag.id, { host: wall.id, offset: cand[2] - it.width / 2 }); drag.moved = true; drawPlan(); renderChecks();
-});
-svg.addEventListener('pointerup', async () => { if (!drag) return; const d = drag; drag = null; if (d.moved) { const now = R; R = JSON.parse(d.base); await apply(now, 'drag'); } });
 
-// ---------------------------------------------------------------- 3D (three.js; boxes from the same solids, plan ft -> metres Y up)
+// ================================================================ procedural materials (also used for the finish swatches)
+function rng(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+const shade = (hex, f) => { const n = parseInt(hex.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.max(0, Math.min(255, Math.round(v * f)))); return `rgb(${c.join(',')})`; };
+const TEXC = new Map();
+function texCanvas(F) {
+  const key = F.tex + F.color; if (TEXC.has(key)) return TEXC.get(key);
+  const c = document.createElement('canvas'), g = c.getContext('2d'), r = rng([...key].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7));
+  c.width = 512; c.height = 512; g.fillStyle = F.color; g.fillRect(0, 0, 512, 512);
+  const noise = (n, a, sz = 1) => { for (let i = 0; i < n; i++) { g.fillStyle = r() < 0.5 ? `rgba(0,0,0,${a * r()})` : `rgba(255,255,255,${a * r()})`; g.fillRect(r() * 512, r() * 512, sz, sz); } };
+  if (F.tex === 'plank') {              // 4 rows of 7-1/4 in planks, 48 in long (texture = 8 ft x 29 in, see unit)
+    const rows = 4, rh = 512 / rows;
+    for (let j = 0; j < rows; j++) { let x = -r() * 256; while (x < 512) { const f = 0.9 + r() * 0.2; g.fillStyle = shade(F.color, f); g.fillRect(x, j * rh, 256, rh); for (let s = 0; s < 14; s++) { g.strokeStyle = `rgba(80,50,20,${0.05 + r() * 0.08})`; g.lineWidth = 0.6 + r(); g.beginPath(); const yy = j * rh + r() * rh; g.moveTo(x, yy); g.bezierCurveTo(x + 80, yy + (r() - 0.5) * 8, x + 170, yy + (r() - 0.5) * 8, x + 256, yy + (r() - 0.5) * 6); g.stroke(); } g.fillStyle = 'rgba(40,25,10,.35)'; g.fillRect(x, j * rh, 1.5, rh); x += 256; } g.fillStyle = 'rgba(40,25,10,.35)'; g.fillRect(0, j * rh, 512, 1.5); }
+  } else if (F.tex === 'concrete') { noise(26000, 0.12); noise(2400, 0.1, 2); for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(${r() < 0.5 ? 0 : 255},${r() < 0.5 ? 0 : 255},${r() < 0.5 ? 0 : 255},0.025)`; g.beginPath(); g.arc(r() * 512, r() * 512, 20 + r() * 80, 0, 7); g.fill(); } }
+  else if (F.tex === 'carpet') { noise(60000, 0.22); g.strokeStyle = 'rgba(0,0,0,.18)'; g.strokeRect(0.5, 0.5, 511, 511); }
+  else if (F.tex === 'tile') { noise(12000, 0.06); g.strokeStyle = '#ebe8e2'; g.lineWidth = 4; g.strokeRect(2, 2, 508, 508); }
+  else if (F.tex === 'paint') noise(30000, 0.035);
+  else if (F.tex === 'grain') { for (let i = 0; i < 220; i++) { g.strokeStyle = `rgba(${r() < 0.6 ? '30,15,5' : '160,120,80'},${0.05 + r() * 0.12})`; g.lineWidth = 0.6 + r() * 2; g.beginPath(); const x = r() * 512; g.moveTo(x, 0); g.bezierCurveTo(x + (r() - 0.5) * 30, 170, x + (r() - 0.5) * 30, 340, x + (r() - 0.5) * 20, 512); g.stroke(); } }
+  else if (F.tex === 'stone') { noise(9000, 0.12, 1.5); for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(120,115,105,${0.1 + r() * 0.2})`; g.fillRect(r() * 512, r() * 512, 1 + r() * 2.5, 1 + r() * 2.5); } }
+  else noise(8000, 0.03);
+  TEXC.set(key, c); return c;
+}
+
+// ================================================================ 3D (three.js): same solids, plan ft -> metres Y up
 const gl = $('#gl'); let three = null;
 function init3D() {
   const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, 0.05, 200);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 1.6)); const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(4, 8, 6); scene.add(sun);
-  const ctl = new OrbitControls(cam, gl); ctl.enableDamping = true;
-  const group = new THREE.Group(); scene.add(group); scene.background = new THREE.Color(css('--sheet'));
-  three = { renderer, scene, cam, ctl, group, ray: new THREE.Raycaster(), placed: false };
-  const tick = () => { if (!gl.hidden) { const r = gl.getBoundingClientRect(); if (r.width && (gl.width !== Math.round(r.width * renderer.getPixelRatio()))) { renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); } ctl.update(); renderer.render(scene, cam); } requestAnimationFrame(tick); };
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#dfe5ea');
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+  const cam = new THREE.PerspectiveCamera(42, 1, 0.05, 200);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9488, 0.35));
+  const sun = new THREE.DirectionalLight(0xfff4e6, 1.4); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; scene.add(sun); scene.add(sun.target);
+  const ctl = new OrbitControls(cam, gl); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49;
+  const group = new THREE.Group(); scene.add(group);
+  three = { renderer, scene, cam, ctl, group, sun, ray: new THREE.Raycaster(), placed: false, mats: new Map() };
+  const tick = () => {
+    if (!gl.closest('.pane').hidden) {
+      const r = gl.getBoundingClientRect(), pr = renderer.getPixelRatio();
+      if (r.width && (gl.width !== Math.round(r.width * pr) || gl.height !== Math.round(r.height * pr))) { renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); }
+      ctl.update(); cutaway(); renderer.render(scene, cam);
+    }
+    requestAnimationFrame(tick);
+  };
   tick();
   let down = null;
   gl.addEventListener('pointerdown', (e) => down = [e.clientX, e.clientY]);
   gl.addEventListener('pointerup', (e) => {
     if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
     const r = gl.getBoundingClientRect(); three.ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), cam);
-    const hit = three.ray.intersectObjects(group.children)[0]; if (hit) select(hit.object.userData.id);
+    const hit = three.ray.intersectObjects(group.children.filter((m) => m.isMesh && m.visible))[0]; select(hit ? hit.object.userData.id : null);
   });
+  $('#resetCam').onclick = () => { three.placed = false; build3D(); };
 }
-function draw3D() {
+function matFor(s) {
+  const key = s.mat.group ? s.mat.group + ':' + s.mat.key : 'c:' + s.mat.color + ':' + (s.alpha ?? 1);
+  if (three.mats.has(key)) return three.mats.get(key);
+  let m;
+  if (s.mat.group) {
+    const F = A.finish(s.mat.group, s.mat.key), tx = new THREE.CanvasTexture(texCanvas(F));
+    tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4;
+    m = new THREE.MeshStandardMaterial({ map: tx, roughness: F.rough, metalness: 0, envMapIntensity: 0.6 });
+    m.userData.unit = F.unit;
+  } else if ((s.alpha ?? 1) < 1) m = new THREE.MeshPhysicalMaterial({ color: s.mat.color, roughness: 0.05, transmission: 0.6, transparent: true, opacity: s.alpha, envMapIntensity: 1 });
+  else m = new THREE.MeshStandardMaterial({ color: s.mat.color, roughness: 0.6, metalness: s.mat.color === '#5f6670' || s.mat.color === '#2f3338' ? 0.4 : 0 });
+  three.mats.set(key, m); return m;
+}
+// world-scaled UVs from plan coordinates, so a 7-1/4 in plank is 7-1/4 in wide on every face
+function planUV(geo, unit) {
+  const p = geo.attributes.position, n = geo.attributes.normal, uv = geo.attributes.uv;
+  for (let i = 0; i < p.count; i++) {
+    const [px, py, pz] = mfToPlan([p.getX(i), p.getY(i), p.getZ(i)]), ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i));
+    const [u, v] = ay > 0.5 ? [px, py] : ax > 0.5 ? [py, pz] : [px, pz];
+    uv.setXY(i, u / unit[0], v / unit[1]);
+  }
+  uv.needsUpdate = true;
+}
+function build3D() {
   if (!three) init3D();
-  const { group, cam, ctl } = three; group.clear(); three.scene.background.set(css('--sheet'));
-  const { W, D, H: Hh } = R.room, selc = new THREE.Color(css('--sel'));
+  const { group, cam, ctl, sun } = three;
+  for (const c of [...group.children]) { group.remove(c); c.geometry?.dispose(); }
+  const { W, D, H: Hh } = R.room;
   for (const s of A.solids(R)) {
     const [x0, y0, z0, x1, y1, z1] = s.box, c = planToMF([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2]);
-    const isSouth = s.kind === 'wall' && R.walls.find((w) => w.id === s.id).side === 'S';
-    const m = new THREE.Mesh(new THREE.BoxGeometry((x1 - x0) * FT, (z1 - z0) * FT, (y1 - y0) * FT),
-      new THREE.MeshStandardMaterial({ color: s.color, roughness: 0.85, transparent: (s.alpha ?? 1) < 1 || isSouth, opacity: isSouth ? 0.25 : (s.alpha ?? 1), emissive: s.id === sel ? selc : 0x000000, emissiveIntensity: s.id === sel ? 0.35 : 0 }));
-    m.position.set(...c); m.userData.id = s.id; group.add(m);
+    const geo = new THREE.BoxGeometry((x1 - x0) * FT, (z1 - z0) * FT, (y1 - y0) * FT); geo.translate(...c);
+    const mat = matFor(s); if (mat.userData.unit) planUV(geo, mat.userData.unit);
+    const m = new THREE.Mesh(geo, mat); m.userData = { id: s.id, side: s.side, kind: s.kind, part: s.part };
+    m.castShadow = s.kind !== 'floor' && s.part !== 'glass'; m.receiveShadow = true;
+    group.add(m);
+    if (s.id === sel && s.part !== 'base') { const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: css('--sel') || '#e8590c' })); e.userData = { side: s.side, kind: s.kind, edge: true }; group.add(e); }
   }
-  if (!three.placed) { const c = planToMF([W / 2, D / 2, 0]); cam.position.set(c[0] + W * FT * 0.9, Hh * FT * 2.1, c[2] + D * FT * 1.4); ctl.target.set(c[0], Hh * FT * 0.35, c[2]); three.placed = true; }
+  const ctr = planToMF([W / 2, D / 2, 0]);
+  sun.position.set(ctr[0] - 3, Hh * FT * 2.6, ctr[2] + 4); sun.target.position.set(...ctr);
+  const ext = Math.max(W, D) * FT; Object.assign(sun.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 0.1, far: 30 }); sun.shadow.camera.updateProjectionMatrix();
+  if (!three.placed) { cam.position.set(ctr[0] + W * FT * 0.95, Hh * FT * 2.2, ctr[2] + D * FT * 1.25); ctl.target.set(ctr[0], Hh * FT * 0.32, ctr[2]); three.placed = true; }
 }
-function draw() {
-  gl.hidden = view !== '3d'; svg.style.display = view === '3d' ? 'none' : '';
-  if (view === 'plan') drawPlan(); else if (view === 'elev') drawElev(); else if (view === 'sect') drawSect(); else draw3D();
-  $('#hud').textContent = `${view} · ${R.room.W} x ${R.room.D} x ${R.room.H} ft · geom ${H.geometry.slice(0, 8)} · mat ${H.material.slice(0, 8)}${sel ? ' · ' + sel : ''}`;
+// hide the walls between the camera and the room (and what they host), so the room reads from any angle
+function cutaway() {
+  const [cx, cy] = mfToPlan([three.cam.position.x, three.cam.position.y, three.cam.position.z]), { W, D } = R.room;
+  const hide = { S: cy < 0, N: cy > D, E: cx > W, W: cx < 0 };
+  for (const m of three.group.children) if (m.userData.side && m.userData.kind !== 'cabinet') m.visible = !hide[m.userData.side];
 }
+
+// ================================================================ view consistency: measure each view's drawn geometry back
+function consistency() {
+  const rows = [], tol = 1 / 16 / 12;
+  const add = (q, rec, vals) => { const errs = Object.entries(vals).filter(([, v]) => Number.isFinite(v)).map(([k, v]) => [k, Math.abs(v - rec)]); if (!errs.length) return; const w = errs.sort((a, b) => b[1] - a[1])[0]; rows.push({ q, rec, worst: w[0], err: w[1], ok: w[1] <= tol, vals }); };
+  const vis = visiblePanes();
+  const bbox = (sel_) => { const e = document.querySelector(sel_); if (!e) return null; const b = e.getBBox(); return b; };
+  const { W, D, H: Hh } = R.room;
+  // plan
+  let pW, pD; if (vis.includes('plan')) { const b = bbox('#pl-room'); pW = b.width / PL.k.s; pD = b.height / PL.k.s; }
+  // elevation (width of the shown wall, height)
+  let eL, eH; if (vis.includes('elev')) { const b = bbox('#el-wall'); eL = b.width / EL.k.s; eH = b.height / EL.k.s; }
+  let sS, sH; if (vis.includes('sect')) { const b = bbox('#sc-room'); sS = b.width / SC.k.s; sH = b.height / SC.k.s; }
+  let mW, mD, mH; if (vis.includes('3d') && three) { const fl = three.group.children.find((m) => m.userData.part === 'floor'); const bb = new THREE.Box3().setFromObject(fl); mW = (bb.max.x - bb.min.x) / FT; mD = (bb.max.z - bb.min.z) / FT; const wl = three.group.children.filter((m) => m.userData.part === 'wall'); const wb = new THREE.Box3(); wl.forEach((m) => wb.expandByObject(m)); mH = (wb.max.y - wb.min.y) / FT; }
+  const elevIsW = elevSide === 'S' || elevSide === 'N';
+  add('Room width', W, { plan: pW, elevation: elevIsW ? eL : NaN, section: cut === 'A' ? sS : NaN, '3D': mW });
+  add('Room depth', D, { plan: pD, elevation: elevIsW ? NaN : eL, section: cut === 'B' ? sS : NaN, '3D': mD });
+  add('Ceiling height', Hh, { elevation: eH, section: sH, '3D': mH });
+  for (const it of R.items) {
+    const side = A.hostSide(R, it); let pv, ev;
+    if (vis.includes('plan')) { const b = document.querySelector(`#svPlan rect[data-id="${it.id}"]`).getBBox(); pv = (side === 'S' || side === 'N' ? b.width : b.height) / PL.k.s; }
+    if (vis.includes('elev') && side === elevSide) ev = document.querySelector(`#svElev rect[data-el="${it.id}"]`).getBBox().width / EL.k.s;
+    let mv; if (vis.includes('3d') && three) { const ms = three.group.children.filter((m) => m.userData.id === it.id && m.userData.part === 'counter'); if (ms.length) { const bb = new THREE.Box3().setFromObject(ms[0]); mv = (side === 'S' || side === 'N' ? bb.max.x - bb.min.x : bb.max.z - bb.min.z) / FT; } }
+    add(`Cabinet ${it.id.slice(-4)} width`, it.width, { plan: pv, elevation: ev, '3D': mv });
+  }
+  for (const o of R.openings) { if (!(vis.includes('elev') && A.hostSide(R, o) === elevSide)) continue; const b = document.querySelector(`#svElev rect[data-el="${o.id}"]`).getBBox(); add(`${KIND[o.kind]} ${o.id.slice(-4)} height`, o.height, { elevation: b.height / EL.k.s }); add(`${KIND[o.kind]} ${o.id.slice(-4)} width`, o.width, { elevation: b.width / EL.k.s }); }
+  return { ok: rows.every((r) => r.ok), rows, views: vis };
+}
+
 addEventListener('resize', () => { if (R) draw(); });
 
-// ---------------------------------------------------------------- boot: last saved version, else the fictional sample
+// ================================================================ boot: last saved version, else the fictional sample
 (async () => {
   await initStore();
   const probe = A.sampleRoom();
   store = new VersionStore(backend, probe.project.id);
   const last = await store.latest();
-  R = last ? last.record : probe; H = await A.hashes(R);
-  render();
-  if (last) toast(`Opened ${last.label} (#${last.seq})`);
-  window.__pd = { get R() { return R; }, get H() { return H; }, A, store, apply, select, setView: (v) => document.querySelector(`#tabs [data-v="${v}"]`).click(), ready: true };
+  R = last ? A.migrate(last.record) : probe; H = await A.hashes(R);
+  if (last) chainState = await store.verify(A.hashes);
+  setLayout(layout); render();
+  if (last) toast(`Opened ${last.label} (#${last.seq})${R.migrated_from ? ' · updated to record v2' : ''}`);
+  window.__pd = { get R() { return R; }, get H() { return H; }, get sel() { return sel; }, A, C, store, apply, select, setView, setLayout, consistency: () => { draw(); return lastConsistency; }, setTab: (t) => document.querySelector(`#itabs [data-t="${t}"]`).click(), ready: true };
 })();
 </script>

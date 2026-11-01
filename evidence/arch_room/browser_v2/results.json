@@ -1,0 +1,193 @@
+{
+ "test": "ppm_design v2 (browser, Test 2 full workflow)",
+ "at": "2026-11-01T20:59:12.498Z",
+ "passed": 37,
+ "total": 37,
+ "results": [
+  {
+   "name": "sample opens: room, 4 walls, door, window, cabinet; record v2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "all 8 layout rules pass at start",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "status panel keeps all 8 warnings",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "status panel is collapsed to one compact row by default",
+   "pass": true,
+   "detail": "bar 41 px"
+  },
+  {
+   "name": "status panel expands on demand",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "4 views drawn; plan, elevation, section and 3D agree with the record within 1/16 in",
+   "pass": true,
+   "detail": "[[\"Room width\",\"elevation\",0.0025],[\"Room depth\",\"plan\",0.0022],[\"Ceiling height\",\"elevation\",0.0019],[\"Cabinet 4990 width\",\"plan\",0.0017]]"
+  },
+  {
+   "name": "typed 14'-0\" and \"15 6\": room is 14 x 15.5 ft",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "resize keeps all ids and every opening/cabinet size and position",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "views still agree after resize",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "dragging the east wall 1 ft widens the room to 15 ft (1 in snap) and moves nothing else",
+   "pass": true,
+   "detail": "W=15"
+  },
+  {
+   "name": "cabinet dragged 4 ft west along the north wall, snapped to whole inches",
+   "pass": true,
+   "detail": "offset 8 -> 4"
+  },
+  {
+   "name": "cabinet keeps its id and size after the drag",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "cabinet dropped in the door swing fails A-R004, the Checks tab shows the count, and it stays put",
+   "pass": true,
+   "detail": "[{\"A-R001\":true,\"A-R002\":true,\"A-R003\":true,\"A-R004\":false,\"A-R005\":false,\"A-R006\":true,\"A-R007\":true,\"A-R008\":true},{\"side\":\"S\",\"off\":1.5,\"n\":\"2\"}]"
+  },
+  {
+   "name": "undo puts it back and every rule passes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "dragging the window up 6 in in the elevation raises the sill to 3'-6\"",
+   "pass": true,
+   "detail": "sill 3.5"
+  },
+  {
+   "name": "typed width 5'-0\" and sill 3'-0\": window 5 ft wide, sill 3 ft, same id, marked modified from library",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "typed 4'-6\" to the north face: offset = 15.5 - 5 - 4.5 = 6 ft",
+   "pass": true,
+   "detail": "offset 6"
+  },
+  {
+   "name": "views agree after the elevation and numeric edits (window size checked in elevation)",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "adding a 24 in cabinet mints exactly one new id and keeps all others",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Delete removes it and the geometry hash returns to the previous value",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "finish changes keep the geometry hash and change the material hash",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "reopen in a new page: same ids",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "reopen: same dimensions (room, openings, cabinet)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "reopen: same finishes and hashes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "one chained version saved (g1.m1)",
+   "pass": true,
+   "detail": "[[1,\"g1.m1\",true]]"
+  },
+  {
+   "name": "restore of #1 appends #3 (g1.m1), keeps #2 (g2.m1), and the chain verifies",
+   "pass": true,
+   "detail": "[[[1,\"g1.m1\",null,null],[2,\"g2.m1\",null,1],[3,\"g1.m1\",1,2]],[]]"
+  },
+  {
+   "name": "restored room is back to 9 ft ceiling with the original ids",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Versions tab reports the verified chain",
+   "pass": true,
+   "detail": "Chain verified across 3 version(s). Every record hash and link recomputed."
+  },
+  {
+   "name": "3D click selects a component by its id",
+   "pass": true,
+   "detail": "room_3daf6a672a0d427f"
+  },
+  {
+   "name": "selecting the cabinet highlights it in the plan and in the component list",
+   "pass": true,
+   "detail": "{\"plan\":\"2.4\",\"chip\":true}"
+  },
+  {
+   "name": "final state: all four views agree with the record",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "phone: no horizontal page scroll and nothing wider than the screen",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: status is one compact row (warnings one tap away)",
+   "pass": true,
+   "detail": "41 px"
+  },
+  {
+   "name": "phone: controls are at least 34 px high",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: tapping the cabinet selects it",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: dragging the cabinet moves it about 2 ft",
+   "pass": true,
+   "detail": "8 -> 6"
+  },
+  {
+   "name": "no page errors",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}
