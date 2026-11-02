@@ -1,0 +1,45 @@
+// Headless browser check of the ModelForge Workbench (studio/workbench). Serve that folder on :8767 and put three@0.160.0
+// in $WB_DIR/cdn/package (offline copy of the CDN build). usage: WB_DIR=/tmp/wb node tests/workbench_check.js
+const {chromium}=require('playwright');const P=(process.env.WB_DIR||'/tmp/wb')+'/';require('fs').mkdirSync(P+'shots',{recursive:true});const fs=require('fs');
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']});
+const ctx=await b.newContext({viewport:{width:1360,height:1000}});const p=await ctx.newPage();const errs=[];const R=[];
+const ok=(n,c,d='',kd=null)=>{const st=c?'PASS':(kd?'KNOWN-DEFECT':'FAIL');R.push({name:n,pass:!!c,status:st,detail:String(d).slice(0,300),known_defect:kd});console.log(st,n,d)};
+p.on('console',m=>{if(m.type()=='error')errs.push(m.text())});p.on('pageerror',e=>errs.push('PAGE '+e.message));
+await p.route('https://cdn.jsdelivr.net/npm/three@0.160.0/**',r=>{const u=r.request().url().replace('https://cdn.jsdelivr.net/npm/three@0.160.0/','');r.fulfill({path:P+'cdn/package/'+u,contentType:'application/javascript'})});
+await p.route('https://fonts.googleapis.com/**',r=>r.fulfill({body:'',contentType:'text/css'}));
+await p.goto('http://127.0.0.1:8767/index.html');
+await p.waitForFunction(()=>window.__wb&&window.__wb.P&&window.__wb.P.parts.length>40,null,{timeout:90000});
+let n=await p.evaluate(()=>__wb.P.parts.length);ok('open: F-350 loads with its components',n>=60,n);
+await p.waitForTimeout(800);await p.screenshot({path:P+'shots/wb_f350.png'});
+// edit isolation
+const iso=await p.evaluate(()=>{const W=__wb,P=W.P;const f=P.parts.find(q=>q.name==='fender_FL');W.select(f);const others=P.parts.filter(q=>q!==f).map(W.hashPart);const h0=W.hashPart(f);
+ W.edit(f,{off:25});const h1=W.hashPart(f);const same=P.parts.filter(q=>q!==f).map(W.hashPart).every((h,i)=>h===others[i]);W.undo();const h2=W.hashPart(f);W.redo();const h3=W.hashPart(f);
+ return {h0,h1,h2,h3,same,msg:document.getElementById('iso').textContent}});
+ok('edit: surface offset on fender_FL changes only fender_FL',iso.h0!==iso.h1&&iso.same,iso.msg);
+ok('undo/redo: undo restores the exact hash, redo re-applies it',iso.h2===iso.h0&&iso.h3===iso.h1,JSON.stringify(iso));
+await p.evaluate(()=>{const W=__wb,P=W.P;const h=P.parts.find(q=>q.name==='hood');W.edit(h,{col:'#8a1c1c'});W.edit(P.parts.find(q=>q.name==='bullbar'),{t:[0,0,-0.1]});});
+await p.waitForTimeout(500);await p.screenshot({path:P+'shots/wb_edited.png'});
+// save -> reopen
+await p.fill('#pname','acceptance-f350');await p.evaluate(()=>__wb.saveProject());await p.waitForTimeout(500);
+const saved=await p.evaluate(()=>document.getElementById('saved').textContent);ok('save: project stored in this browser',saved.includes('acceptance-f350'),saved);
+await p.reload();await p.waitForFunction(()=>window.__wb&&window.__wb.P&&window.__wb.P.parts.length>40,null,{timeout:90000});
+await p.evaluate(()=>__wb.reopen('acceptance-f350'));await p.waitForTimeout(500);
+const ro=await p.evaluate(()=>{const P=__wb.P;const f=P.parts.find(q=>q.name==='fender_FL'),h=P.parts.find(q=>q.name==='hood'),bb=P.parts.find(q=>q.name==='bullbar');return {n:P.parts.length,off:f.st.off,col:h.st.col,t:bb.st.t,name:P.name}});
+ok('reopen: after a page reload the saved project comes back with its edits',ro.n===n&&ro.off===25&&ro.col==='#8a1c1c'&&Math.abs(ro.t[2]+0.1)<1e-9,JSON.stringify(ro));
+// export
+await p.evaluate(()=>__wb.exportGLB());const ex=await p.evaluate(()=>{const e=window.__lastExport;const dv=new DataView(e.glb);const len=dv.getUint32(12,true);const js=JSON.parse(new TextDecoder().decode(new Uint8Array(e.glb,20,len)));return {glb:e.glbBytes,zip:e.zipBytes,magic:dv.getUint32(0,true)===0x46546c67,nodes:js.nodes.length,meshes:js.meshes.length,names:js.nodes.map(x=>x.name).slice(0,5)}});
+ok('export: a valid GLB with one node per component',ex.magic&&ex.nodes===n,JSON.stringify(ex));
+// photos -> quick reconstruction
+await p.click('#newPhotos');await p.click('#sampleTable');await p.waitForTimeout(200);await p.waitForFunction(()=>!__wb.loading&&!document.getElementById('recon').disabled,null,{timeout:60000});
+await p.evaluate(()=>__wb.reconstruct());const tb=await p.evaluate(()=>({n:__wb.P.parts.length,names:__wb.P.parts.map(q=>q.name),note:document.getElementById('reconNote').textContent}));
+ok('photos: synthetic table photos reconstruct into top + 4 legs in the browser',tb.n===5,JSON.stringify(tb));
+await p.waitForTimeout(500);await p.screenshot({path:P+'shots/wb_table.png'});
+await p.click('#sampleTruck');await p.waitForTimeout(200);await p.waitForFunction(()=>!__wb.loading&&!document.getElementById('recon').disabled,null,{timeout:60000});await p.evaluate(()=>__wb.reconstruct());
+const tr=await p.evaluate(()=>({n:__wb.P.parts.length,names:__wb.P.parts.map(q=>q.name),note:document.getElementById('reconNote').textContent}));
+ok('photos: vehicle sheet views reconstruct with wheels split off',tr.names.filter(x=>x.startsWith('wheel')).length>=2,JSON.stringify(tr),'in-browser quick carve: the ground shadow under the sheet views joins the tyres into one band, so wheels do not separate; the Python loft pipeline models wheels separately');
+await p.waitForTimeout(500);await p.screenshot({path:P+'shots/wb_truck_quick.png'});
+await p.click('[data-tab=tracks]');await p.screenshot({path:P+'shots/wb_full.png',fullPage:true});
+await p.setViewportSize({width:400,height:900});await p.waitForTimeout(400);const sw=await p.evaluate(()=>document.documentElement.scrollWidth);ok('layout: no horizontal scroll at phone width',sw<=400,sw);
+await p.screenshot({path:P+'shots/wb_phone.png',fullPage:false});
+ok('no page errors',errs.length===0,errs.join(' | '));
+fs.writeFileSync(P+'wb_results.json',JSON.stringify(R,null,1));console.log(R.filter(r=>r.pass).length+'/'+R.length+' passed, '+R.filter(r=>r.status==='KNOWN-DEFECT').length+' known defect(s), '+R.filter(r=>r.status==='FAIL').length+' failed');await b.close();})();

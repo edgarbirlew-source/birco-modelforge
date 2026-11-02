@@ -1,0 +1,85 @@
+{
+ "real_photo": {
+  "loft": {
+   "iou": 0.9203,
+   "camera": {
+    "yaw_deg": 38.672,
+    "pitch_deg": 6.41,
+    "roll_deg": -0.15,
+    "distance_m": 9.582,
+    "focal_px": 1263.14,
+    "du_px": -84.392,
+    "dv_px": -35.836,
+    "target_y_m": 1.012
+   },
+   "photo_only_px": 4525,
+   "model_only_px": 11518
+  },
+  "hull": {
+   "iou": 0.8926,
+   "camera": {
+    "yaw_deg": 43.781,
+    "pitch_deg": 10.837,
+    "roll_deg": 1.624,
+    "distance_m": 9.971,
+    "focal_px": 1340.278,
+    "du_px": -96.158,
+    "dv_px": 9.232,
+    "target_y_m": 0.619
+   },
+   "photo_only_px": 4706,
+   "model_only_px": 17557
+  }
+ },
+ "tracks": [
+  {
+   "track": "Interactive prototype (workbench)",
+   "status": "Working, not production",
+   "cls": "warn",
+   "evidence": "Browser check: open F-350 (64 parts), per-part edit leaves other parts unchanged (hash check), undo/redo, save, reopen after reload, GLB export (valid, 64 nodes), synthetic table photos -> top + 4 legs, phone layout",
+   "defects": "Quick in-browser carve does not split vehicle wheels (ground shadow joins them); carving is coarse (120 cells); no real-photo object test yet"
+  },
+  {
+   "track": "Reconstruction research",
+   "status": "Improving, not approved",
+   "cls": "warn",
+   "evidence": "Real owner photo outline overlap: lofted model 92.0% vs previous hull 89.3%; symmetric to 0.3 mm; 64 named parts; inference client tested end to end against local mocks (13/13)",
+   "defects": "Hood sits too high and too flat at the nose; grille opening and headlamps undersized vs the photo; side panels wavy; bed cap shape approximate; dually rear outer wheel only visible from behind; landmarks marked by eye; no AI guide mesh run this round (providers blocked or unfunded)"
+  },
+  {
+   "track": "Production readiness",
+   "status": "Not ready",
+   "cls": "bad",
+   "evidence": "No asset approved. F-350 is not released to the game. No paid inference enabled; spend cap is $0",
+   "defects": "Needs owner geometry review, real-photo views from more angles (already on file), provider access, texture/UV pass, LODs and game-engine import test"
+  }
+ ],
+ "ops": {
+  "automated": [
+   "background removal",
+   "silhouette carving and scale from one dimension",
+   "vehicle wheel detection and wheelbase scale",
+   "door seam detection",
+   "body loft and boolean detail cuts",
+   "component split and naming",
+   "camera solve against a real photo",
+   "save and reopen",
+   "GLB export",
+   "inference submit, poll, download and pipeline continue (once a provider is reachable)"
+  ],
+  "manual": [
+   "choose the category",
+   "tag which view each photo shows",
+   "one known dimension or published spec",
+   "vehicle feature landmarks (grille, lamps, arches, windows) marked by eye in the config",
+   "enable a provider: network allow-list plus token, or a $0 Hugging Face Space"
+  ],
+  "unavailable": [
+   "scenery reconstruction",
+   "learned part segmentation",
+   "photo-accurate textures on modelled parts",
+   "AI guide mesh in this environment (all inference hosts time out)",
+   "approval of a final asset (owner only)"
+  ]
+ }
+}

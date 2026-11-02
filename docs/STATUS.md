@@ -1,27 +1,67 @@
-# BIRCO ModelForge: status (updated 2026-11-01, V3 + C2 prototype v2)
+# BIRCO ModelForge: status (updated 2026-11-02, photo-to-3D proof of concept)
 
 STATUS:
-- C2 integration approved by Edgar on 2026-11-01, for prototype work only. It is not approved for production.
-- Shared core 0.2.0 in `core/`:
-  - stable ids;
-  - IFC GlobalIds derived from the ids;
-  - hash-chained, append-only versions with verify().
-- Vehicle Studio (Test 1): 16/16 browser test.
-- ProPorMit Design prototype v2 (Test 2):
-  - record test 37/37;
-  - full sample-room browser workflow 37/37, which includes phone checks and view-consistency checks to 1/16 in;
-  - evidence in `evidence/arch_room/browser_v2/`;
-  - private prototype at https://claude.ai/artifact/8dQ4Ar8cX9wJhFudzzZSzg (version 2).
+- Direction (Edgar, 2026-11-02): ModelForge is an automated image-to-3D platform. Manual measurements and extra photos are
+  no longer prerequisites; the fender measurement request F1-F6 is withdrawn.
+- Photo-to-3D proof of concept on branch `photo-to-3d-poc` (prototype only, not a release, not an approved master):
+  - Technology evaluation: docs/RECONSTRUCTION_EVAL.md (TRELLIS.2 MIT as the guide-mesh generator, Hunyuan3D-2mv second
+    opinion, SF3D CPU fallback; non-commercial models excluded).
+  - F-350 pipeline `recon/`: an existing AI mesh (TRELLIS, from the earlier approved Replicate run) is scaled from the
+    published wheelbase, corrected by render-and-compare against the owner's 5 reference views (mean silhouette IoU
+    89.1% -> 90.3%), split into 21 parts, given PBR materials. Driver front fender separated, rebuilt as a clean panel
+    (12.6 mm RMS to the AI surface, exact 591 mm arch) and edited with a parametric 30 mm flare; other parts hash-identical.
+    Evidence: evidence/f350_recon/. Viewer: https://claude.ai/artifact/2hPkiRrA2J5hxMqDj2tL4K
+  - Quality, honestly: still lumpy overall; hood and front are rough; part boundaries are planes set by eye. Not Tripo-equivalent.
+  - Room from photos `tools/arch/photo_to_room.py` + `domains/arch/photo_room.mjs`: 3 of 3 SYNTHETIC rooms within
+    tolerance (exact, because renders match the method's assumptions); the cluttered stress room FAILS. Real photos untested.
+    `node tests/photo_room.test.mjs` 61/62 (the 1 failure is that stress room, by design).
+  - ProPorMit Design prototype: "Room from photos" import in the Add tab; browser test 45/45; prototype artifact version 3.
+- Shared core 0.2.0, Vehicle Studio 16/16, ProPorMit Design prototype record test 37/37 unchanged.
 - ProPorMit production and the game are unchanged.
-- These results are prototype tests only. They are not evidence of production readiness.
 
-BLOCKER: Edgar to:
-- send fender measurements F1-F6 and photos (VIN received 2026-11-02, see docs/VEHICLE_IDENTITY.md);
-- authorise production integration later. Not requested yet.
+- 2026-11-02 PM, photo-first vehicle reconstruction (`recon/hull_recon.py`, CPU, no AI service, $0):
+  shape carved from the 5 reference outlines as signed-distance fields, scaled from the published wheelbase,
+  parametric wheels with dual rear tyres sized from the photo, photo texture projected per face, 24 components with
+  stable ids. Outline match vs photos (clean, mean): previous AI model 89.9%, new 92.2% (driver side 92.9% -> 98.2%,
+  passenger 92.1% -> 96.6%, rear 84.5% -> 91.5%; front 89.4% -> 87.2% and top 90.9% -> 87.3% are worse because
+  the sheet's views disagree). Fender flare edit: 23 other components byte-identical. `tests/recon_hull_test.py` 14/14.
+  Viewer with photo overlays and A/B selection: https://claude.ai/artifact/2hPkiRrA2J5hxMqDj2tL4K (v2).
+  Still wrong: hood and front-fender tops uneven; lights/grille are texture not relief; wells/underbody generic.
+- 2026-11-02 evening, owner directive P1-P5 (F-350 corrections, automated inference, all categories, real photos):
+  - P1 automated inference `recon/inference.py`: submit, poll, download and continue the pipeline for Replicate, fal,
+    Hugging Face Space and an own GPU worker; spend cap default $0 (paid runs refused before any request).
+    Mock test 13/13. Cost/quality comparison: docs/INFERENCE_PROVIDERS.md. Real services untested: hosts blocked here.
+  - P2 lofted F-350 `recon/loft_recon.py`: body lofted from the sheet views, symmetric (0.1 mm); grille recessed 9 cm
+    with surround, mesh and bars; headlamp pockets with housings, projectors, lenses, DRL; hood louvres cut through and
+    scoop; fender flares; dually rims (deep-dish outer, inner) with hand holes, hubs, lugs; 64 parts.
+    `tests/recon_loft_test.py` 15/15. Real owner photo outline overlap 92.0% (previous hull 89.3%).
+    Still wrong (visible in evidence/real_photo/photo_view_loft.jpg): hood too high and flat at the nose, grille and
+    headlamps undersized, side panels wavy, cap shape approximate. NOT APPROVED, NOT RELEASED to the game.
+  - P3 one workflow `recon/workflow.py`: vehicle (loft), room (vanishing points), object/furniture/equipment/prop
+    (silhouette carving + slab/member split), scenery reported unavailable. `tests/workflow_test.py` 8/9 + 1 known
+    defect (3-legged stool gets phantom legs). Object photos are SYNTHETIC.
+  - P4 workbench prototype https://claude.ai/artifact/43noZQ8s7DW4XjiMZ14SQV (source studio/workbench): photo upload,
+    in-browser reconstruction, component pick and edit, undo/redo, save, reopen, GLB export. Browser check 9/10 + 1 known
+    defect (vehicle wheels not split by the quick in-browser carve). `tests/workbench_check.js`.
+- `recon/providers.py`: provider-independent backends (built-in hull, file, Replicate, self-hosted TRELLIS.2, SF3D);
+  only the built-in one can run here.
+
+Tracks:
+- Interactive prototype: ModelForge Workbench v1, F-350 viewer v2, ProPorMit Design prototype v3.
+- Reconstruction research: docs/RECONSTRUCTION_EVAL.md, docs/INFERENCE_PROVIDERS.md; lofted F-350 92.0% real-photo outline.
+- Architectural integration: synthetic rooms only; real-photo validation set not collected.
+- Production readiness: none; nothing deployed or authorised.
+
+BLOCKER:
+- Automated AI inference cannot reach any provider from this environment (api.replicate.com, huggingface.co, fal and
+  tripo time out), there is no GPU, and no provider token. Spend cap is $0, so paid runs are refused by design.
+- AgentBridge has no ModelForge entry; this work used in-session subagents.
 
 NEXT ACTION:
-- Vehicle track B1 (direct cage-face editing in the Studio). It is independent of the measurements.
-- Then run ProPorMit's own test suite against a prototype branch before any production integration request.
+- Owner: either (a) allow api.replicate.com + replicate.delivery, add REPLICATE_API_TOKEN, set MODELFORGE_SPEND_CAP_USD
+  (e.g. 2 = about 25 TRELLIS runs at $0.07), or (b) allow huggingface.co + *.hf.space for the free Space route.
+- Then: run multi-view TRELLIS on the real owner photos, use it as the guide for the loft (hood and grille heights),
+  re-score on the real photo, owner geometry review. Rooms: real-photo test set.
 
 ---
 ## Identifiers (verified by readback)

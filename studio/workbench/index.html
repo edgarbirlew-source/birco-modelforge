@@ -1,0 +1,548 @@
+<title>ModelForge Workbench</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3f2ef;--panel:#fbfaf8;--ink:#1d1f22;--mute:#61656b;--line:#d9d6cf;--accent:#c9561a;--accent-ink:#fff;--ok:#2f7d4f;--warn:#a46a00;--bad:#b23a32;--view:#d7d9dc;--chip:#ece9e3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181b;--panel:#1d2024;--ink:#e7e5e1;--mute:#9a9ea4;--line:#33373d;--accent:#e57a3c;--accent-ink:#1a0d05;--ok:#5fb884;--warn:#d9a441;--bad:#e0716a;--view:#24272b;--chip:#2a2e33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16181b;--panel:#1d2024;--ink:#e7e5e1;--mute:#9a9ea4;--line:#33373d;--accent:#e57a3c;--accent-ink:#1a0d05;--ok:#5fb884;--warn:#d9a441;--bad:#e0716a;--view:#24272b;--chip:#2a2e33;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 28px}
+h1{font-size:20px;margin:0;font-weight:600;text-wrap:balance}
+h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px;font-weight:600}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px}
+header{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-bottom:12px}
+header p{margin:0;color:var(--mute);max-width:70ch}
+.grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+select,input[type=number],input[type=text]{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 7px;min-width:0}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.slot{border:1px dashed var(--line);border-radius:6px;padding:4px;display:flex;flex-direction:column;gap:3px;align-items:center;font-size:12px;color:var(--mute);min-width:0}
+.slot canvas{width:100%;height:64px;object-fit:contain;background:var(--view);border-radius:4px}
+.slot label{cursor:pointer;color:var(--accent)}
+.slot input{display:none}
+#view{position:relative;height:min(64vh,600px);min-height:340px;background:var(--view);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+#view canvas{display:block;width:100%;height:100%}
+#hud{position:absolute;left:10px;top:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+#hud span{background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);border-radius:5px;padding:3px 7px;font-size:12px}
+.parts{max-height:250px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.parts div{display:flex;gap:6px;align-items:center;padding:3px 7px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px}
+.parts div.sel{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.parts div i{width:10px;height:10px;border-radius:2px;flex:none;border:1px solid var(--line)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:12.5px}
+.kv b{font-weight:500;color:var(--mute)}
+.ctl{display:grid;grid-template-columns:74px minmax(0,1fr) 64px;gap:4px 8px;align-items:center;font-size:12.5px}
+.ctl input[type=range]{width:100%}
+.note{font-size:12.5px;color:var(--mute)}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-top:12px}
+.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tabpanel{margin-top:8px}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.photos figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}
+.photos img{width:100%;border-radius:4px;display:block}
+.photos figcaption{font-size:12.5px;margin-top:6px;color:var(--mute)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600}
+#log{white-space:pre-wrap;max-height:200px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px}
+.saved{display:flex;flex-direction:column;gap:4px;max-height:140px;overflow:auto}
+.saved div{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:12.5px}
+</style>
+
+<header>
+  <h1>ModelForge Workbench</h1>
+  <p>Photos in, components out. Open the F-350 reconstruction or build a model from your own photos, then edit components, save, reopen and export a GLB. Every number below comes from a run in this session.</p>
+</header>
+
+<div class="grid">
+  <div class="side">
+    <section class="card">
+      <h2>1 · Open</h2>
+      <div class="row"><button class="primary" id="openF350">F-350 (full vehicle method)</button><button id="newPhotos">New from photos</button></div>
+      <div class="note">The F-350 model was built by the Python vehicle method (lofted body, cut details, modelled parts). Photos you add here are reconstructed in your browser with the quick method.</div>
+    </section>
+
+    <section class="card" id="photoCard" hidden>
+      <h2>2 · Photos</h2>
+      <div class="row"><label for="cat" class="note">Category</label>
+        <select id="cat"><option value="vehicle">Vehicle</option><option value="object" selected>Furniture, equipment, prop</option><option value="room">Room (interior)</option><option value="scenery">Scenery</option></select></div>
+      <div class="slots" id="slots"></div>
+      <div class="row"><button id="sampleTable">Sample: table (synthetic)</button><button id="sampleTruck">Sample: F-350 sheet (AI-made)</button></div>
+      <div class="row"><span class="note">Known size</span><select id="dimKind"><option value="height">height</option><option value="length">length</option><option value="width">width</option></select><input id="dimVal" type="number" step="0.01" min="0.01" value="0.75" style="width:80px"><span class="note">m</span></div>
+      <button class="primary" id="recon" disabled>Reconstruct</button>
+      <div class="note" id="reconNote">Side view is required; front and top improve the shape. Photos should be taken square-on with a plain background.</div>
+    </section>
+
+    <section class="card">
+      <h2>3 · Components</h2>
+      <div class="parts" id="parts"><div class="note" style="cursor:default">Open a model first.</div></div>
+      <div id="selPanel" hidden>
+        <div class="kv" id="selInfo"></div>
+        <div class="ctl" style="margin-top:8px">
+          <span>Move X</span><input type="range" id="tx" min="-0.5" max="0.5" step="0.005"><span class="mono" id="txv"></span>
+          <span>Move Y</span><input type="range" id="ty" min="-0.5" max="0.5" step="0.005"><span class="mono" id="tyv"></span>
+          <span>Move Z</span><input type="range" id="tz" min="-0.5" max="0.5" step="0.005"><span class="mono" id="tzv"></span>
+          <span>Scale</span><input type="range" id="sc" min="0.5" max="1.5" step="0.01"><span class="mono" id="scv"></span>
+          <span>Surface</span><input type="range" id="off" min="-40" max="40" step="1"><span class="mono" id="offv"></span>
+          <span>Colour</span><input type="color" id="col"><span></span>
+        </div>
+        <div class="row" style="margin-top:6px"><button id="hide">Hide</button><button id="undo">Undo</button><button id="redo">Redo</button></div>
+        <div class="note" id="iso"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4 · Save, reopen, export</h2>
+      <div class="row"><input type="text" id="pname" placeholder="Project name" style="flex:1"><button id="save" disabled>Save</button></div>
+      <div class="saved" id="saved"></div>
+      <div class="row"><button class="primary" id="export" disabled>Export GLB (.zip)</button></div>
+      <div class="note" id="saveNote">Saves are kept in this browser. Export asks you before saving the file.</div>
+    </section>
+  </div>
+
+  <div style="min-width:0">
+    <div id="view"><div id="hud"><span id="hudL">No model</span><span id="hudR"></span></div></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="real">Real-photo check</button>
+      <button role="tab" aria-selected="false" data-tab="tracks">Status by track</button>
+      <button role="tab" aria-selected="false" data-tab="log">Run log</button>
+    </div>
+    <div class="tabpanel" id="tab-real"></div>
+    <div class="tabpanel" id="tab-tracks" hidden></div>
+    <div class="tabpanel" id="tab-log" hidden><div id="log" class="mono"></div></div>
+  </div>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const $ = (id) => document.getElementById(id);
+const logEl = $('log');
+function log(s) { logEl.textContent += new Date().toISOString().slice(11, 19) + '  ' + s + '\n'; logEl.scrollTop = 1e9; }
+const EVID = await fetch('evidence.json').then((r) => r.json()).catch(() => null);
+
+// ---------------------------------------------------------------- viewport
+const view = $('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(4, 8, -3); scene.add(sun, new THREE.HemisphereLight(0xffffff, 0x445566, 0.5));
+const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 200);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+const ground = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshStandardMaterial({ color: 0x8a8d91, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; scene.add(ground);
+const root = new THREE.Group(); scene.add(root);
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(view); resize();
+(function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+function frame() {
+  const b = new THREE.Box3().setFromObject(root); if (b.isEmpty()) return;
+  const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()).length();
+  controls.target.copy(c); camera.position.set(c.x + s * 0.75, c.y + s * 0.38, c.z - s * 0.7); camera.near = s / 200; camera.far = s * 20; camera.updateProjectionMatrix();
+  ground.position.y = b.min.y - 0.002;
+}
+
+// ---------------------------------------------------------------- project model: components with editable state
+let P = null;            // {name, asset, method, parts: [{name, id, mesh, base, nrm, st}]}
+let sel = null, hist = [], redoS = [];
+const fnv = (arr, seed = 2166136261) => { const u = new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength); let h = seed >>> 0; for (let i = 0; i < u.length; i += 3) { h ^= u[i]; h = Math.imul(h, 16777619); } return h; };
+function hashPart(p) { let h = fnv(p.mesh.geometry.attributes.position.array); h = fnv(new Float32Array([...p.st.t, p.st.s, p.st.off, p.st.vis ? 1 : 0]), h); return (h >>> 0).toString(16).padStart(8, '0') + '·' + p.st.col.slice(1); }
+function applyState(p) {
+  const s = p.st; p.mesh.position.set(...s.t); p.mesh.scale.setScalar(s.s); p.mesh.visible = s.vis; p.mesh.material.color.set(s.col);
+  const pos = p.mesh.geometry.attributes.position, k = s.off / 1000;
+  for (let i = 0; i < pos.array.length; i++) pos.array[i] = p.base[i] + p.nrm[i] * k;
+  pos.needsUpdate = true; p.mesh.geometry.computeBoundingSphere();
+  // scale about the component's own centre so a scaled part stays in place
+  const c = p.centre; p.mesh.position.x += c[0] * (1 - s.s); p.mesh.position.y += c[1] * (1 - s.s); p.mesh.position.z += c[2] * (1 - s.s);
+}
+function addPart(name, geom, mat, asset) {
+  if (!geom.attributes.normal) geom.computeVertexNormals();
+  const mesh = new THREE.Mesh(geom, mat); mesh.name = name; root.add(mesh);
+  geom.computeBoundingBox(); const c = geom.boundingBox.getCenter(new THREE.Vector3());
+  const p = { name, id: asset + ':' + name, mesh, base: geom.attributes.position.array.slice(), nrm: geom.attributes.normal.array.slice(), centre: [c.x, c.y, c.z],
+    st: { t: [0, 0, 0], s: 1, off: 0, col: '#' + mat.color.getHexString(), vis: true } };
+  P.parts.push(p); return p;
+}
+function clearProject() { root.clear(); P = null; sel = null; hist = []; redoS = []; }
+function partsList() {
+  const el = $('parts'); el.innerHTML = '';
+  for (const p of P.parts) {
+    const d = document.createElement('div'); d.dataset.n = p.name; if (sel === p) d.className = 'sel';
+    const sw = document.createElement('i'); sw.style.background = p.st.col; d.append(sw);
+    const t = document.createElement('span'); t.textContent = p.name + (p.st.vis ? '' : ' (hidden)'); t.style.flex = '1'; d.append(t);
+    const f = document.createElement('span'); f.className = 'mono'; f.textContent = (p.mesh.geometry.index ? p.mesh.geometry.index.count / 3 : p.mesh.geometry.attributes.position.count / 3) + ' f'; f.style.color = 'var(--mute)'; d.append(f);
+    d.onclick = () => select(p); el.append(d);
+  }
+  $('hudL').textContent = `${P.name} · ${P.parts.length} components`;
+  for (const id of ['save', 'export']) $(id).disabled = false;
+}
+const ctl = [['tx', 0], ['ty', 1], ['tz', 2]];
+function select(p) {
+  sel = p; $('selPanel').hidden = !p; partsList(); if (!p) return;
+  for (const q of P.parts) q.mesh.material.emissive?.setHex(q === p ? 0x331100 : 0x000000);
+  const g = p.mesh.geometry; g.computeBoundingBox(); const s = g.boundingBox.getSize(new THREE.Vector3());
+  $('selInfo').innerHTML = '';
+  for (const [k, v] of [['id', p.id], ['size', `${s.x.toFixed(3)} × ${s.y.toFixed(3)} × ${s.z.toFixed(3)} m`], ['hash', hashPart(p)]]) {
+    const b = document.createElement('b'); b.textContent = k; const v_ = document.createElement('span'); v_.className = 'mono'; v_.textContent = v; $('selInfo').append(b, v_);
+  }
+  for (const [id, i] of ctl) { $(id).value = p.st.t[i]; $(id + 'v').textContent = p.st.t[i].toFixed(3); }
+  $('sc').value = p.st.s; $('scv').textContent = p.st.s.toFixed(2); $('off').value = p.st.off; $('offv').textContent = p.st.off + ' mm'; $('col').value = p.st.col;
+  $('hide').textContent = p.st.vis ? 'Hide' : 'Show';
+}
+function edit(p, change) {
+  const before = structuredClone(p.st), others = P.parts.filter((q) => q !== p).map(hashPart);
+  Object.assign(p.st, change); if (change.t) p.st.t = [...change.t]; applyState(p);
+  hist.push({ n: p.name, before, after: structuredClone(p.st) }); redoS = [];
+  const same = P.parts.filter((q) => q !== p).map(hashPart).every((h, i) => h === others[i]);
+  $('iso').innerHTML = `Edited <b>${p.name}</b>. Other ${P.parts.length - 1} components unchanged: <span class="${same ? 'ok' : 'bad'}">${same ? 'yes (hashes identical)' : 'NO'}</span>`;
+  select(p);
+}
+function undoRedo(from, to, key) {
+  const op = from.pop(); if (!op) return; const p = P.parts.find((q) => q.name === op.n);
+  p.st = structuredClone(op[key]); applyState(p); to.push(op); select(p); log(`${key === 'before' ? 'undo' : 'redo'} ${op.n}`);
+}
+let dragBase = null;
+for (const [id, i] of ctl) {
+  $(id).oninput = () => { if (!sel) return; const t = [...sel.st.t]; t[i] = +$(id).value; sel.st.t = t; applyState(sel); $(id + 'v').textContent = t[i].toFixed(3); };
+  $(id).onpointerdown = () => { dragBase = structuredClone(sel?.st); };
+  $(id).onchange = () => { if (!sel) return; const t = [...sel.st.t]; sel.st = structuredClone(dragBase || sel.st); edit(sel, { t }); };
+}
+$('sc').oninput = () => { if (!sel) return; sel.st.s = +$('sc').value; applyState(sel); $('scv').textContent = sel.st.s.toFixed(2); };
+$('sc').onpointerdown = $('off').onpointerdown = () => { dragBase = structuredClone(sel?.st); };
+$('sc').onchange = () => { if (!sel) return; const s = sel.st.s; sel.st = structuredClone(dragBase || sel.st); edit(sel, { s }); };
+$('off').oninput = () => { if (!sel) return; sel.st.off = +$('off').value; applyState(sel); $('offv').textContent = sel.st.off + ' mm'; };
+$('off').onchange = () => { if (!sel) return; const off = sel.st.off; sel.st = structuredClone(dragBase || sel.st); edit(sel, { off }); };
+$('col').onchange = () => sel && edit(sel, { col: $('col').value });
+$('hide').onclick = () => sel && edit(sel, { vis: !sel.st.vis });
+$('undo').onclick = () => undoRedo(hist, redoS, 'before');
+$('redo').onclick = () => undoRedo(redoS, hist, 'after');
+// click to pick a component
+const ray = new THREE.Raycaster(); let down = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!P || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+  const r = renderer.domElement.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), camera);
+  const hit = ray.intersectObjects(P.parts.filter((p) => p.mesh.visible).map((p) => p.mesh))[0];
+  if (hit) select(P.parts.find((p) => p.mesh === hit.object));
+});
+
+// ---------------------------------------------------------------- open the F-350 (Python vehicle method)
+const b64 = (t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0));
+async function openF350() {
+  log('loading F-350 (lofted body, boolean-cut details, modelled components)');
+  const t = await (await fetch('m/f350_loft.glb.txt')).text(); const buf = b64(t).buffer;
+  const g = await new Promise((res, rej) => new GLTFLoader().parse(buf, '', res, rej));
+  clearProject(); P = { name: 'F-350 2013 crew cab DRW', asset: 'f350_2013_crewcab_drw_owner', method: 'Python vehicle method (loft_recon.py)', parts: [] };
+  const meshes = []; g.scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
+  for (const o of meshes) {
+    o.updateWorldMatrix(true, false); const geom = o.geometry.clone(); geom.applyMatrix4(o.matrixWorld);
+    const m = o.material.clone(); if (m.transparent) m.depthWrite = false;
+    addPart(o.name || o.parent?.name, geom, m, P.asset);
+  }
+  partsList(); frame(); $('pname').value = 'F-350 edit'; log(`opened ${P.parts.length} components`);
+}
+$('openF350').onclick = () => openF350().catch((e) => log('ERROR ' + e.message));
+
+// ---------------------------------------------------------------- photos -> quick in-browser reconstruction
+const VIEWS = ['side', 'front', 'top'];
+const imgs = {};
+$('newPhotos').onclick = () => { $('photoCard').hidden = false; $('photoCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+const slots = $('slots');
+for (const v of VIEWS) {
+  const d = document.createElement('div'); d.className = 'slot';
+  d.innerHTML = `<span>${v}${v === 'side' ? ' *' : ''}</span><canvas id="cv_${v}" width="160" height="96"></canvas><label>choose<input type="file" accept="image/*" id="in_${v}"></label>`;
+  slots.append(d);
+}
+for (const v of VIEWS) $('in_' + v).onchange = async (e) => { const f = e.target.files[0]; if (f) await setImage(v, await createImageBitmap(f), f.name); };
+async function setImage(v, bmp, label) {
+  const s = Math.min(1, 420 / Math.max(bmp.width, bmp.height)); const w = Math.round(bmp.width * s), h = Math.round(bmp.height * s);
+  const c = new OffscreenCanvas(w, h), x = c.getContext('2d'); x.drawImage(bmp, 0, 0, w, h);
+  imgs[v] = { data: x.getImageData(0, 0, w, h), label }; imgs[v].mask = maskOf(imgs[v].data);
+  const cv = $('cv_' + v), cx = cv.getContext('2d'); cv.width = w; cv.height = h; cx.putImageData(imgs[v].data, 0, 0);
+  const o = cx.getImageData(0, 0, w, h); const m = imgs[v].mask.m;
+  for (let i = 0; i < w * h; i++) if (!m[i]) { o.data[i * 4] *= 0.35; o.data[i * 4 + 1] *= 0.35; o.data[i * 4 + 2] = o.data[i * 4 + 2] * 0.35 + 90; }
+  cx.putImageData(o, 0, 0);
+  log(`${v}: ${label} ${w}×${h}, object ${(imgs[v].mask.area / (w * h) * 100).toFixed(0)}% of frame (${imgs[v].mask.how})`);
+  $('recon').disabled = !imgs.side || loading;
+}
+let loading = false;
+async function loadSet(cat, kind, val, list) {
+  loading = true; $('recon').disabled = true; $('cat').value = cat; $('dimKind').value = kind; $('dimVal').value = val;
+  for (const v of VIEWS) delete imgs[v];
+  try { for (const [v, f, label] of list) await setImage(v, await urlBitmap(`img/${f}`), label); } finally { loading = false; $('recon').disabled = !imgs.side; }
+}
+async function urlBitmap(u) { return createImageBitmap(await (await fetch(u)).blob()); }
+$('sampleTable').onclick = () => loadSet('object', 'height', 0.75, VIEWS.map((v) => [v, `SYNTHETIC_table_${v}.png`, `SYNTHETIC_table_${v}.png`]));
+$('sampleTruck').onclick = () => loadSet('vehicle', 'length', 6.52, [['side', 'ref_left.png', 'ref_left.png (AI-generated sheet)'], ['front', 'ref_front.png', 'ref_front.png (AI-generated sheet)'], ['top', 'ref_top.png', 'ref_top.png (AI-generated sheet)']]);
+
+function maskOf(id) {
+  const { width: w, height: h, data: d } = id; const n = w * h; const m = new Uint8Array(n);
+  let transp = 0; for (let i = 0; i < n; i++) if (d[i * 4 + 3] < 128) transp++;
+  let how;
+  if (transp > n * 0.05) { for (let i = 0; i < n; i++) m[i] = d[i * 4 + 3] >= 128; how = 'alpha channel'; }
+  else {
+    const B = []; for (let x = 0; x < w; x++) for (const y of [0, 1, h - 2, h - 1]) B.push(y * w + x); for (let y = 0; y < h; y++) for (const x of [0, 1, w - 2, w - 1]) B.push(y * w + x);
+    const med = [0, 1, 2].map((k) => { const a = B.map((i) => d[i * 4 + k]).sort((p, q) => p - q); return a[a.length >> 1]; });
+    const dist = new Float32Array(n); const hist = new Uint32Array(442);
+    for (let i = 0; i < n; i++) { const v = Math.hypot(d[i * 4] - med[0], d[i * 4 + 1] - med[1], d[i * 4 + 2] - med[2]); dist[i] = v; hist[v | 0]++; }
+    let sum = 0, sumB = 0, wB = 0, best = 0, thr = 30; for (let t = 0; t < 442; t++) sum += t * hist[t];
+    for (let t = 0; t < 442; t++) { wB += hist[t]; if (!wB) continue; const wF = n - wB; if (!wF) break; sumB += t * hist[t]; const mB = sumB / wB, mF = (sum - sumB) / wF, b = wB * wF * (mB - mF) ** 2; if (b > best) { best = b; thr = t; } }
+    thr = Math.max(thr, 22); for (let i = 0; i < n; i++) m[i] = dist[i] > thr; how = `background colour model, threshold ${thr}`;
+  }
+  morph(m, w, h, 2, true); morph(m, w, h, 2, false); morph(m, w, h, 1, false); morph(m, w, h, 1, true);
+  largest(m, w, h); fillHoles(m, w, h);
+  let x0 = w, y0 = h, x1 = 0, y1 = 0, area = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (m[y * w + x]) { area++; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  return { m, w, h, bbox: [x0, y0, x1, y1], area, how };
+}
+function morph(m, w, h, r, dilate) {         // square structuring element; dilate-then-erode = close
+  const src = m.slice();
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let v = dilate ? 0 : 1;
+    for (let dy = -r; dy <= r && (dilate ? !v : v); dy++) for (let dx = -r; dx <= r; dx++) {
+      const xx = x + dx, yy = y + dy; const s = xx < 0 || yy < 0 || xx >= w || yy >= h ? 0 : src[yy * w + xx];
+      if (dilate && s) { v = 1; break; } if (!dilate && !s) { v = 0; break; }
+    }
+    m[y * w + x] = v;
+  }
+}
+function largest(m, w, h) {
+  const lab = new Int32Array(w * h); let best = 0, bestN = 0, cur = 0; const st = [];
+  for (let i = 0; i < w * h; i++) if (m[i] && !lab[i]) {
+    cur++; let cnt = 0; st.push(i); lab[i] = cur;
+    while (st.length) { const j = st.pop(); cnt++; const x = j % w, y = (j / w) | 0; for (const k of [x > 0 ? j - 1 : -1, x < w - 1 ? j + 1 : -1, y > 0 ? j - w : -1, y < h - 1 ? j + w : -1]) if (k >= 0 && m[k] && !lab[k]) { lab[k] = cur; st.push(k); } }
+    if (cnt > bestN) { bestN = cnt; best = cur; }
+  }
+  for (let i = 0; i < w * h; i++) m[i] = lab[i] === best ? 1 : 0;
+}
+function fillHoles(m, w, h) {
+  const bg = new Uint8Array(w * h), st = [];
+  for (let x = 0; x < w; x++) for (const y of [0, h - 1]) if (!m[y * w + x]) { bg[y * w + x] = 1; st.push(y * w + x); }
+  for (let y = 0; y < h; y++) for (const x of [0, w - 1]) if (!m[y * w + x] && !bg[y * w + x]) { bg[y * w + x] = 1; st.push(y * w + x); }
+  while (st.length) { const j = st.pop(); const x = j % w, y = (j / w) | 0; for (const k of [x > 0 ? j - 1 : -1, x < w - 1 ? j + 1 : -1, y > 0 ? j - w : -1, y < h - 1 ? j + w : -1]) if (k >= 0 && !m[k] && !bg[k]) { bg[k] = 1; st.push(k); } }
+  for (let i = 0; i < w * h; i++) m[i] = bg[i] ? 0 : 1;
+}
+
+function sampler(mk) {   // bilinear sample of a softened mask over its bounding box, u, v in [0, 1]
+  const [x0, y0, x1, y1] = mk.bbox, W = x1 - x0 + 1, H = y1 - y0 + 1; const f = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) f[y * W + x] = mk.m[(y + y0) * mk.w + x + x0];
+  for (let pass = 0; pass < 2; pass++) { const g = f.slice(); for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { let s = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) s += g[(y + dy) * W + x + dx]; f[y * W + x] = s / 9; } }
+  return { W, H, at(u, v) { if (u < 0 || v < 0 || u > 1 || v > 1) return 0; const x = u * (W - 1), y = v * (H - 1), xi = Math.min(W - 2, x | 0), yi = Math.min(H - 2, y | 0), fx = x - xi, fy = y - yi;
+    return f[yi * W + xi] * (1 - fx) * (1 - fy) + f[yi * W + xi + 1] * fx * (1 - fy) + f[(yi + 1) * W + xi] * (1 - fx) * fy + f[(yi + 1) * W + xi + 1] * fx * fy; } };
+}
+
+async function reconstruct() {
+  const cat = $('cat').value;
+  if (cat === 'room') { $('reconNote').innerHTML = 'Rooms use the interior-photo method in the ProPorMit design prototype (photo import), not silhouette carving.'; return; }
+  if (cat === 'scenery') { $('reconNote').innerHTML = '<span class="warn">Scenery reconstruction is not implemented yet.</span> It needs a depth or terrain method; nothing is faked here.'; return; }
+  const t0 = performance.now();
+  const S = sampler(imgs.side.mask), F = imgs.front && sampler(imgs.front.mask), T = imgs.top && sampler(imgs.top.mask);
+  // width: a vehicle's front view is measured across the body (rows 40-65 % up), so tow mirrors do not count
+  const bodyW = (mk) => { const [x0, y0, x1, y1] = mk.bbox, r = []; for (let f = 0.40; f <= 0.65; f += 0.025) { const y = Math.round(y1 - f * (y1 - y0)); let a = -1, b = -1; for (let x = x0; x <= x1; x++) if (mk.m[y * mk.w + x]) { if (a < 0) a = x; b = x; } if (a >= 0) r.push(b - a + 1); } r.sort((p, q) => p - q); return r[r.length >> 1]; };
+  const Lp = S.W, Hp = S.H, Wp = F ? (cat === 'vehicle' ? bodyW(imgs.front.mask) : F.W) * Hp / F.H : T ? T.H * Lp / T.W : 0.45 * Lp;
+  const kind = $('dimKind').value, val = +$('dimVal').value, mpp = val / { length: Lp, height: Hp, width: Wp }[kind];
+  const L = Lp * mpp, H = Hp * mpp, W = Wp * mpp, N = 120, vox = Math.max(L, H, W) / N;
+  const nx = Math.ceil(W / vox) + 2, ny = Math.ceil(H / vox) + 2, nz = Math.ceil(L / vox) + 2;
+  const fxs = F && cat === 'vehicle' ? bodyW(imgs.front.mask) / F.W : 1, fx0 = (1 - fxs) / 2;   // body columns of the front view
+  const fld = new Float32Array(nx * ny * nz); const I = (i, j, k) => (k * ny + j) * nx + i;
+  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const x = (i - 0.5) * vox, y = (j - 0.5) * vox, z = (k - 0.5) * vox; let v = S.at(z / L, 1 - y / H);
+    if (F && v > 0) v = Math.min(v, F.at(fx0 + x / W * fxs, 1 - y / H)); if (T && v > 0) v = Math.min(v, T.at(z / L, x / W));
+    fld[I(i, j, k)] = v;
+  }
+  // components
+  const occ = new Uint8Array(fld.length); for (let q = 0; q < fld.length; q++) occ[q] = fld[q] > 0.5;
+  const lab = new Int32Array(fld.length); const names = [];
+  if (cat === 'object') {
+    const area = new Float32Array(ny); for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) area[j] += occ[I(i, j, k)];
+    const amax = Math.max(...area); const slab = (j) => area[j] > 0.15 * amax;   // soft slab edges count as slab, so legs do not join through them
+    let n = label3(occ, lab, nx, ny, nz, (q, j) => slab(j), 0, 'slab'); const n1 = n; n = label3(occ, lab, nx, ny, nz, (q, j) => !slab(j), n, 'member');
+    mergeSmall(lab, occ, nx, ny, nz, 0.01);
+    for (let l = 1; l <= n; l++) names[l] = l <= n1 ? (n1 > 1 ? 'slab_' + l : 'top') : 'member_' + (l - n1);
+  } else {
+    const band = Math.round(ny * 0.17);   // below the running boards and body sills
+    const floor = Math.round(ny * 0.04);   // skip the ground-shadow band that links the tyres in the side photo
+    let n = label3(occ, lab, nx, ny, nz, (q, j) => j >= floor && j < band, 0); const wheelL = [];
+    const cnt = new Uint32Array(n + 1); for (let q = 0; q < lab.length; q++) cnt[lab[q]]++;
+    const total = occ.reduce((a, b) => a + b, 0);
+    for (let l = 1; l <= n; l++) if (cnt[l] > total * 0.004) wheelL.push(l);
+    const map = new Int32Array(n + 1); wheelL.forEach((l, i) => { map[l] = i + 1; names[i + 1] = 'wheel_' + (i + 1); });
+    const nb = wheelL.length; for (let s = 0; s < 3; s++) names[nb + 1 + s] = ['body_front', 'body_cab', 'body_rear'][s];
+    for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const q = I(i, j, k); if (!occ[q]) continue;
+      lab[q] = lab[q] && map[lab[q]] ? map[lab[q]] : nb + 1 + (k < nz * 0.3 ? 0 : k < nz * 0.6 ? 1 : 2);
+    }
+  }
+  clearProject(); P = { name: (imgs.side.label || 'photos').replace(/\.[a-z]+$/i, ''), asset: 'photo_' + Date.now().toString(36), method: 'quick in-browser method: silhouette carving + ' + (cat === 'object' ? 'slab/member split' : 'wheel band + length split'), parts: [] };
+  const pal = [0x4f6d8a, 0xc9561a, 0x6b8f5a, 0x8a5a7a, 0x9a8a4a, 0x4a8a8a, 0x7a6a5a, 0x5a5a8a];
+  const used = [...new Set(lab.filter((v) => v > 0))].sort((a, b) => a - b);
+  for (const l of used) {
+    const g = surfaceNets(fld, lab, l, nx, ny, nz, vox); if (!g) continue;
+    addPart(names[l] || 'part_' + l, g, new THREE.MeshStandardMaterial({ color: pal[(l - 1) % pal.length], roughness: 0.55, metalness: 0.05 }), P.asset);
+  }
+  root.position.set(-W / 2, 0, -L / 2); // centre the photo model
+  partsList(); frame(); $('pname').value = P.name;
+  const ms = performance.now() - t0;
+  $('reconNote').innerHTML = `Built ${P.parts.length} components in ${(ms / 1000).toFixed(1)} s · ${L.toFixed(2)} × ${H.toFixed(2)} × ${W.toFixed(2)} m (length × height × width; ${kind} given, the rest estimated from the photos). Voxel ${(vox * 100).toFixed(1)} cm.`;
+  log(`reconstructed ${P.parts.length} components (${cat}) in ${ms.toFixed(0)} ms`);
+}
+$('recon').onclick = () => reconstruct().catch((e) => log('ERROR ' + e.stack));
+function label3(occ, lab, nx, ny, nz, keep, start) {
+  let cur = start; const st = [];
+  for (let q = 0; q < occ.length; q++) {
+    const j = Math.floor(q / nx) % ny; if (!occ[q] || lab[q] || !keep(q, j)) continue;
+    cur++; lab[q] = cur; st.push(q);
+    while (st.length) { const a = st.pop(); const i = a % nx, jj = Math.floor(a / nx) % ny, k = Math.floor(a / (nx * ny));
+      for (const [di, dj, dk] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) {
+        const ii = i + di, j2 = jj + dj, kk = k + dk; if (ii < 0 || j2 < 0 || kk < 0 || ii >= nx || j2 >= ny || kk >= nz) continue;
+        const b = (kk * ny + j2) * nx + ii; if (occ[b] && !lab[b] && keep(b, j2)) { lab[b] = cur; st.push(b); } } }
+  }
+  return cur;
+}
+function mergeSmall(lab, occ, nx, ny, nz, frac) {
+  const total = occ.reduce((a, b) => a + b, 0); const cnt = new Map(); for (const l of lab) if (l) cnt.set(l, (cnt.get(l) || 0) + 1);
+  for (const [l, c] of [...cnt].sort((a, b) => a[1] - b[1])) {
+    if (c > total * frac) continue; const nb = new Map();
+    for (let q = 0; q < lab.length; q++) if (lab[q] === l) for (const d of [1, -1, nx, -nx, nx * ny, -nx * ny]) { const v = lab[q + d]; if (v && v !== l) nb.set(v, (nb.get(v) || 0) + 1); }
+    if (!nb.size) continue; const to = [...nb].sort((a, b) => b[1] - a[1])[0][0];
+    for (let q = 0; q < lab.length; q++) if (lab[q] === l) lab[q] = to;
+  }
+}
+function surfaceNets(fld, lab, l, nx, ny, nz, vox) {
+  // naive surface nets on this component's share of the field (other components count as outside)
+  const val = (i, j, k) => { if (i < 0 || j < 0 || k < 0 || i >= nx || j >= ny || k >= nz) return 0; const q = (k * ny + j) * nx + i; return lab[q] === l ? fld[q] : Math.min(fld[q], 0.3); };
+  const vid = new Int32Array((nx + 1) * (ny + 1) * (nz + 1)).fill(-1); const C = (i, j, k) => ((k + 1) * (ny + 1) + j + 1) * (nx + 1) + i + 1;
+  const pos = [], idx = [];
+  for (let k = -1; k < nz; k++) for (let j = -1; j < ny; j++) for (let i = -1; i < nx; i++) {
+    let inside = 0, sx = 0, sy = 0, sz = 0, n = 0; const c = [];
+    for (let b = 0; b < 8; b++) { const v = val(i + (b & 1), j + ((b >> 1) & 1), k + (b >> 2)) - 0.5; c.push(v); if (v > 0) inside++; }
+    if (inside === 0 || inside === 8) continue;
+    for (const [a, b] of [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]]) {
+      if ((c[a] > 0) === (c[b] > 0)) continue; const t = c[a] / (c[a] - c[b]);
+      const pa = [a & 1, (a >> 1) & 1, a >> 2], pb = [b & 1, (b >> 1) & 1, b >> 2];
+      sx += pa[0] + t * (pb[0] - pa[0]); sy += pa[1] + t * (pb[1] - pa[1]); sz += pa[2] + t * (pb[2] - pa[2]); n++;
+    }
+    vid[C(i, j, k)] = pos.length / 3; pos.push((i + sx / n + 0.5) * vox, (j + sy / n + 0.5) * vox - 0.5 * vox, (k + sz / n + 0.5) * vox);
+  }
+  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const v0 = val(i, j, k) > 0.5;
+    for (const [ax, di, dj, dk] of [[0, 1, 0, 0], [1, 0, 1, 0], [2, 0, 0, 1]]) {
+      const v1 = val(i + di, j + dj, k + dk) > 0.5; if (v0 === v1) continue;
+      const q = ax === 0 ? [C(i, j - 1, k - 1), C(i, j, k - 1), C(i, j, k), C(i, j - 1, k)] : ax === 1 ? [C(i - 1, j, k - 1), C(i - 1, j, k), C(i, j, k), C(i, j, k - 1)] : [C(i - 1, j - 1, k), C(i, j - 1, k), C(i, j, k), C(i - 1, j, k)];
+      const v = q.map((c) => vid[c]); if (v.some((x) => x < 0)) continue;
+      if (v0) idx.push(v[0], v[1], v[2], v[0], v[2], v[3]); else idx.push(v[0], v[2], v[1], v[0], v[3], v[2]);
+    }
+  }
+  if (!idx.length) return null;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+  // two passes of Laplacian smoothing (vertex positions only) for a cleaner surface
+  const nbr = Array.from({ length: pos.length / 3 }, () => new Set()); for (let t = 0; t < idx.length; t += 3) for (let a = 0; a < 3; a++) { nbr[idx[t + a]].add(idx[t + (a + 1) % 3]); nbr[idx[t + a]].add(idx[t + (a + 2) % 3]); }
+  const p = g.attributes.position.array;
+  for (let it = 0; it < 2; it++) { const o = p.slice(); for (let v = 0; v < nbr.length; v++) { let sx = 0, sy = 0, sz = 0; for (const u of nbr[v]) { sx += o[u * 3]; sy += o[u * 3 + 1]; sz += o[u * 3 + 2]; } const n = nbr[v].size || 1; p[v * 3] = o[v * 3] * 0.5 + sx / n * 0.5; p[v * 3 + 1] = o[v * 3 + 1] * 0.5 + sy / n * 0.5; p[v * 3 + 2] = o[v * 3 + 2] * 0.5 + sz / n * 0.5; } }
+  g.computeVertexNormals(); return g;
+}
+
+// ---------------------------------------------------------------- save / reopen (IndexedDB, this browser)
+function db() { return new Promise((res, rej) => { const r = indexedDB.open('modelforge-workbench', 1); r.onupgradeneeded = () => r.result.createObjectStore('projects', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function tx(mode, fn) { const d = await db(); return new Promise((res, rej) => { const t = d.transaction('projects', mode); const s = t.objectStore('projects'); const r = fn(s); t.oncomplete = () => res(r?.result); t.onerror = () => rej(t.error); }); }
+function serialise() {
+  return { id: ($('pname').value || P.name).trim(), name: ($('pname').value || P.name).trim(), savedAt: new Date().toISOString(), asset: P.asset, method: P.method, rootPos: root.position.toArray(),
+    parts: P.parts.map((p) => { const m = p.mesh.material; return { name: p.name, base: p.base, nrm: p.nrm, index: p.mesh.geometry.index ? p.mesh.geometry.index.array.slice() : null, st: p.st, centre: p.centre,
+      mat: { color: '#' + m.color.getHexString(), metalness: m.metalness, roughness: m.roughness, opacity: m.opacity, transparent: m.transparent, emissive: '#' + (m.emissive ? m.emissive.getHexString() : '000000') } }; }) };
+}
+async function saveProject() {
+  try { const s = serialise(); await tx('readwrite', (st) => st.put(s)); log(`saved "${s.name}" (${s.parts.length} components) in this browser`); hist = []; redoS = []; await listSaved(); }
+  catch (e) { $('saveNote').innerHTML = '<span class="bad">This browser refused storage here.</span> Export the GLB instead.'; log('save failed: ' + e.message); }
+}
+async function reopen(id) {
+  const s = await tx('readonly', (st) => st.get(id)); if (!s) return;
+  clearProject(); P = { name: s.name, asset: s.asset, method: s.method, parts: [] }; root.position.fromArray(s.rootPos || [0, 0, 0]);
+  for (const q of s.parts) {
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(q.base), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(q.nrm), 3)); if (q.index) g.setIndex(new THREE.BufferAttribute(q.index, 1));
+    const m = new THREE.MeshStandardMaterial({ color: q.mat.color, metalness: q.mat.metalness, roughness: q.mat.roughness, opacity: q.mat.opacity, transparent: q.mat.transparent, emissive: q.mat.emissive });
+    const p = addPart(q.name, g, m, s.asset); p.st = q.st; p.centre = q.centre; applyState(p);
+  }
+  partsList(); frame(); $('pname').value = s.name; log(`reopened "${s.name}" saved ${s.savedAt.slice(0, 16).replace('T', ' ')} UTC: ${s.parts.length} components, edits restored`);
+}
+async function listSaved() {
+  const el = $('saved'); el.innerHTML = '';
+  let all = []; try { all = await tx('readonly', (st) => st.getAll()); } catch { return; }
+  for (const s of (all || []).sort((a, b) => b.savedAt.localeCompare(a.savedAt))) {
+    const d = document.createElement('div'); const t = document.createElement('span'); t.textContent = `${s.name} · ${s.parts.length} parts · ${s.savedAt.slice(5, 16).replace('T', ' ')}`;
+    const b = document.createElement('button'); b.textContent = 'Reopen'; b.onclick = () => reopen(s.id).catch((e) => log('ERROR ' + e.message)); d.append(t, b); el.append(d);
+  }
+}
+$('save').onclick = saveProject; listSaved();
+
+// ---------------------------------------------------------------- export GLB (in a .zip: the save dialog accepts zip, not glb)
+function crc32(b) { let c, crc = 0xffffffff; for (let n = 0; n < b.length; n++) { c = (crc ^ b[n]) & 0xff; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; crc = (crc >>> 8) ^ c; } return (crc ^ 0xffffffff) >>> 0; }
+function zip(files) {    // stored (no compression) zip
+  const enc = new TextEncoder(); const chunks = []; const cent = []; let off = 0;
+  for (const [name, data] of files) {
+    const nm = enc.encode(name), crc = crc32(data), h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, nm.length, true);
+    chunks.push(new Uint8Array(h.buffer), nm, data);
+    const c = new DataView(new ArrayBuffer(46)); c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    cent.push(new Uint8Array(c.buffer), nm); off += 30 + nm.length + data.length;
+  }
+  const cs = cent.reduce((a, b) => a + b.length, 0); const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
+  return new Blob([...chunks, ...cent, new Uint8Array(e.buffer)]);
+}
+async function exportGLB() {
+  const out = new THREE.Scene();
+  for (const p of P.parts) { if (!p.mesh.visible) continue; const m = p.mesh.clone(); m.material = p.mesh.material.clone(); m.material.emissive?.setHex(0); m.geometry = p.mesh.geometry.clone(); m.name = p.name; p.mesh.updateWorldMatrix(true, false); m.matrix.copy(p.mesh.matrixWorld); m.matrix.decompose(m.position, m.quaternion, m.scale); out.add(m); }
+  const glb = await new GLTFExporter().parseAsync(out, { binary: true });
+  const name = (($('pname').value || P.name).trim().replace(/[^\w.-]+/g, '_') || 'model');
+  const manifest = JSON.stringify({ asset: P.asset, method: P.method, exported: new Date().toISOString(), components: P.parts.filter((p) => p.mesh.visible).map((p) => ({ id: p.id, hash: hashPart(p), state: p.st })) }, null, 1);
+  const blob = zip([[name + '.glb', new Uint8Array(glb)], [name + '.components.json', new TextEncoder().encode(manifest)]]);
+  window.__lastExport = { glbBytes: glb.byteLength, zipBytes: blob.size, glb };
+  log(`exported ${name}.glb (${(glb.byteLength / 1024).toFixed(0)} KB, ${out.children.length} components) + manifest`);
+  const dl = await window.claude?.use?.('downloads').catch(() => null);
+  if (!dl) { $('saveNote').innerHTML = `GLB built (${(glb.byteLength / 1024).toFixed(0)} KB) but this view cannot save files. Open the artifact in claude.ai to download.`; return; }
+  try { await dl.save({ filename: name + '.zip', data: blob }); $('saveNote').textContent = `Saved ${name}.zip (GLB + component manifest).`; }
+  catch (e) { $('saveNote').textContent = e.code === 'declined' ? 'Export cancelled.' : 'Export unavailable here: ' + (e.code || e.message); }
+}
+$('export').onclick = () => exportGLB().catch((e) => log('ERROR ' + e.message));
+
+// ---------------------------------------------------------------- evidence tabs
+for (const b of document.querySelectorAll('[role=tab]')) b.onclick = () => { for (const c of document.querySelectorAll('[role=tab]')) { c.setAttribute('aria-selected', c === b); $('tab-' + c.dataset.tab).hidden = c !== b; } };
+function realTab() {
+  const el = $('tab-real'); if (!EVID) { el.textContent = 'Evidence file missing.'; return; }
+  const r = EVID.real_photo; const f = (x) => (x * 100).toFixed(1) + '%';
+  el.innerHTML = `<p class="note" style="max-width:75ch">Owner photo 20241127 (real, passenger side, three-quarter front). For each model a camera was solved to match the photo, then outlines compared. <b>Grey</b> both, <b style="color:#28c828">green</b> photo only (model missing), <b style="color:#c828c8">magenta</b> model only (model too big). The photo is a derived crop; the truck then had silver wheels.</p>
+  <div class="photos">
+   <figure><img src="img/owner_photo.png" alt="Owner photograph of the truck"><figcaption>Real owner photo (cut-out)</figcaption></figure>
+   <figure><img src="img/fit_loft_overlay.png" alt="New model outline over the photo"><figcaption><b>New lofted model</b>: outline overlap ${f(r.loft.iou)} · camera yaw ${r.loft.camera.yaw_deg.toFixed(0)}°, pitch ${r.loft.camera.pitch_deg.toFixed(0)}°</figcaption></figure>
+   <figure><img src="img/fit_hull_overlay.png" alt="Previous model outline over the photo"><figcaption>Previous voxel-hull model: ${f(r.hull.iou)}</figcaption></figure>
+   <figure><img src="img/photo_view_loft.jpg" alt="New model rendered from the photo's viewpoint"><figcaption>New model rendered from the solved camera</figcaption></figure>
+  </div>
+  <p class="note">Outline overlap is necessary, not sufficient: it says nothing about surface quality inside the outline. Compare the render with the photo for that.</p>`;
+}
+function tracksTab() {
+  const el = $('tab-tracks'); if (!EVID) return; const rows = EVID.tracks;
+  el.innerHTML = '<div class="tbl"><table><thead><tr><th>Track</th><th>Status</th><th>Evidence</th><th>Open defects</th></tr></thead><tbody></tbody></table></div><p class="note" id="opsNote"></p>';
+  const tb = el.querySelector('tbody');
+  for (const r of rows) { const tr = document.createElement('tr'); for (const k of ['track', 'status', 'evidence', 'defects']) { const td = document.createElement('td'); td.textContent = r[k]; if (k === 'status') td.className = r.cls; tr.append(td); } tb.append(tr); }
+  const ops = el.querySelector('#opsNote'); ops.innerHTML = '<b>Automated:</b> ' + EVID.ops.automated.join('; ') + '.<br><b>Manual:</b> ' + EVID.ops.manual.join('; ') + '.<br><b>Unavailable:</b> ' + EVID.ops.unavailable.join('; ') + '.';
+}
+realTab(); tracksTab();
+window.__wb = { imgs, sampler, loadSet, get loading() { return loading; },  openF350, reconstruct, setImage, urlBitmap, saveProject, reopen, exportGLB, edit, select, get P() { return P; }, hashPart, undo: () => undoRedo(hist, redoS, 'before'), redo: () => undoRedo(redoS, hist, 'after') };
+openF350().catch((e) => log('ERROR ' + e.message));
+</script>

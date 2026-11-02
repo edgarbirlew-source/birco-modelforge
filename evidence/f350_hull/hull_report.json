@@ -1,0 +1,391 @@
+{
+ "method": "silhouette hull (CPU) + parametric wheels + projected photo texture",
+ "config": {
+  "asset": "f350_2013_crewcab_drw_owner",
+  "backend": "TRELLIS (firtoz/trellis multi-image, Replicate run from car-game branch vehicle-assets-f350, raw/multiview/trellis1_mv_s090_steps25)",
+  "mesh": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/trellis1_mv_s090_steps25.glb",
+  "refs": {
+   "left": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/left.png",
+   "right": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/right.png",
+   "front": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/front.png",
+   "rear": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/rear.png",
+   "top": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/top.png"
+  },
+  "spec": {
+   "wheelbase_m": {
+    "value": 4.369,
+    "confidence": "published, secondary source",
+    "source": "motormatchup.com 2013 F-350 Lariat 4x4 Crew Cab 8ft box 172 in WB DRW: wheelbase 172 in"
+   },
+   "check_length_m": {
+    "value": 6.68,
+    "source": "same page: 263 in (stock bumpers; owner truck has aftermarket bumper)"
+   },
+   "check_width_m": {
+    "value": 2.438,
+    "source": "same page: 96 in (body, without tow mirrors)"
+   },
+   "check_height_m": {
+    "value": 2.029,
+    "source": "same page: 79.9 in (stock; owner truck is lifted on larger tyres)"
+   },
+   "vin": "1FT8W3DT2DEA15681 (2013, crew cab DRW 4x4 per pattern decode)"
+  },
+  "part_defaults": {
+   "beltline_v": 0.64,
+   "hood_rear_u": 0.29,
+   "bumper_depth_u": 0.04,
+   "rear_bumper_u": 0.965,
+   "bumper_top_v": 0.47,
+   "_basis": "estimated by eye from the side reference photo (not yet automated); seams and wheels are detected automatically"
+  },
+  "edit": {
+   "flare_m": 0.03
+  }
+ },
+ "scale": {
+  "length_m": {
+   "value": 6.522,
+   "confidence": "medium",
+   "basis": "published wheelbase 4.369 m between the photo wheel centres"
+  },
+  "height_m": {
+   "value": 2.203,
+   "confidence": "medium",
+   "basis": "side view at the same scale (orthographic sheet)"
+  },
+  "width_front_axle_m": {
+   "value": 2.111,
+   "confidence": "medium",
+   "basis": "plan view at the length scale"
+  },
+  "width_rear_axle_m": {
+   "value": 2.502,
+   "confidence": "medium",
+   "basis": "plan view at the length scale; published body width 2.438 m"
+  },
+  "tyre_diameter_m": {
+   "value": 0.958,
+   "confidence": "medium",
+   "basis": "front axle height in the side view (aftermarket tyres; not the factory size)"
+  },
+  "front_view": "width at 0.30 H set to plan width 2.111 m",
+  "rear_view": "width at 0.30 H set to plan width 2.502 m"
+ },
+ "carve": {
+  "voxel_m": 0.025,
+  "occupied": 1156816,
+  "method": "intersection of per-view signed distance fields",
+  "body_bottom_m_median": 0.485
+ },
+ "body_mesh": {
+  "faces": 140000,
+  "watertight": true
+ },
+ "landmarks": {
+  "front_wheel_u": 0.13891295404050383,
+  "rear_wheel_u": 0.8076517449280826,
+  "fender_door_seam_u": 0.2414448669201521,
+  "front_rear_door_seam_u": 0.4429657794676806,
+  "cab_bed_gap_u": 0.7167300380228137,
+  "beltline_v": 0.64,
+  "hood_rear_u": 0.29,
+  "bumper_depth_u": 0.04,
+  "rear_bumper_u": 0.965,
+  "bumper_top_v": 0.47
+ },
+ "landmark_confidence": {
+  "fender_door_seam_u": "photo-detected",
+  "front_rear_door_seam_u": "photo-detected",
+  "cab_bed_gap_u": "photo-detected",
+  "wheels": "photo-detected (Hough)",
+  "beltline_v": "typical-proportion default",
+  "hood_rear_u": "typical-proportion default",
+  "bumpers": "typical-proportion default"
+ },
+ "texture_views_per_part": {
+  "bed_cap": {
+   "left": 3589,
+   "right": 4631,
+   "front": 0,
+   "rear": 3122,
+   "top": 6506
+  },
+  "bed_side_L": {
+   "left": 7341,
+   "right": 19,
+   "front": 187,
+   "rear": 1719,
+   "top": 8
+  },
+  "bed_side_R": {
+   "left": 6,
+   "right": 8807,
+   "front": 103,
+   "rear": 1946,
+   "top": 6
+  },
+  "bumper_front": {
+   "left": 587,
+   "right": 690,
+   "front": 2537,
+   "rear": 0,
+   "top": 0
+  },
+  "bumper_rear": {
+   "left": 282,
+   "right": 316,
+   "front": 0,
+   "rear": 3347,
+   "top": 0
+  },
+  "cab_upper": {
+   "left": 10651,
+   "right": 12154,
+   "front": 15,
+   "rear": 621,
+   "top": 10035
+  },
+  "door_FL": {
+   "left": 3463,
+   "right": 0,
+   "front": 24,
+   "rear": 246,
+   "top": 0
+  },
+  "door_FR": {
+   "left": 0,
+   "right": 5314,
+   "front": 3,
+   "rear": 212,
+   "top": 1
+  },
+  "door_RL": {
+   "left": 4813,
+   "right": 1,
+   "front": 565,
+   "rear": 15,
+   "top": 32
+  },
+  "door_RR": {
+   "left": 0,
+   "right": 7245,
+   "front": 581,
+   "rear": 6,
+   "top": 0
+  },
+  "fender_FL": {
+   "left": 5093,
+   "right": 2,
+   "front": 563,
+   "rear": 507,
+   "top": 5
+  },
+  "fender_FR": {
+   "left": 0,
+   "right": 6300,
+   "front": 601,
+   "rear": 414,
+   "top": 0
+  },
+  "grille_lamps": {
+   "left": 288,
+   "right": 243,
+   "front": 964,
+   "rear": 0,
+   "top": 682
+  },
+  "hood": {
+   "left": 319,
+   "right": 305,
+   "front": 385,
+   "rear": 27,
+   "top": 9150
+  },
+  "mirror_L": {
+   "left": 337,
+   "right": 0,
+   "front": 0,
+   "rear": 0,
+   "top": 0
+  },
+  "underbody": {
+   "left": 533,
+   "right": 1707,
+   "front": 7915,
+   "rear": 15816,
+   "top": 0
+  }
+ },
+ "parts": {
+  "bed_cap": {
+   "faces": 17848,
+   "hash": "ccba9640ca763dd1",
+   "class": "paint",
+   "id": "f350_2013_crewcab_drw_owner:bed_cap"
+  },
+  "bed_side_L": {
+   "faces": 9274,
+   "hash": "2e036f73ec72d0df",
+   "class": "paint",
+   "id": "f350_2013_crewcab_drw_owner:bed_side_L"
+  },
+  "bed_side_R": {
+   "faces": 10868,
+   "hash": "2ec9b4b5b6483027",
+   "class": "paint",
+   "id": "f350_2013_crewcab_drw_owner:bed_side_R"
+  },
+  "bumper_front": {
+   "faces": 3814,
+   "hash": "d95f3d24258cd423",
+   "class": "trim",
+   "id": "f350_2013_crewcab_drw_owner:bumper_front"
+  },
+  "bumper_rear": {
+   "faces": 3945,
+   "hash": "9ee7175bc9463f7a",
+   "class": "trim",
+   "id": "f350_2013_crewcab_drw_owner:bumper_rear"
+  },
+  "cab_upper": {
+   "faces": 33476,
+   "hash": "ddab514ce58cb675",
+   "class": "glass",
+   "id": "f350_2013_crewcab_drw_owner:cab_upper"
+  },
+  "door_FL": {
+   "faces": 3733,
+   "hash": "ec7f4d02d815c55b",
+   "class": "paint",
+   "id": "f350_2013_crewcab_drw_owner:door_FL"
+  },
+  "door_FR": {
+   "faces": 5530,
+   "hash": "5ad460273949d0fb",
+   "class": "paint",
+   "id": "f350_2013_crewcab_drw_owner:door_FR"
+  },
+  "door_RL": {
+   "faces": 5426,
+   "hash": "2a0e966c8cac1312",
+   "class": "paint",
+   "id": "f350_2013_crewcab_drw_owner:door_RL"
+  },
+  "door_RR": {
+   "faces": 7832,
+   "hash": "545645d3270ddd20",
+   "class": "paint",
+   "id": "f350_2013_crewcab_drw_owner:door_RR"
+  },
+  "fender_FL": {
+   "faces": 6170,
+   "hash": "ca1b88a2a2410b75",
+   "class": "paint",
+   "id": "f350_2013_crewcab_drw_owner:fender_FL"
+  },
+  "fender_FR": {
+   "faces": 7315,
+   "hash": "9543f51be5793a03",
+   "class": "paint",
+   "id": "f350_2013_crewcab_drw_owner:fender_FR"
+  },
+  "grille_lamps": {
+   "faces": 2177,
+   "hash": "9e71d957a431e742",
+   "class": "trim",
+   "id": "f350_2013_crewcab_drw_owner:grille_lamps"
+  },
+  "hood": {
+   "faces": 10186,
+   "hash": "ab7f71a1e65539f5",
+   "class": "paint",
+   "id": "f350_2013_crewcab_drw_owner:hood"
+  },
+  "mirror_L": {
+   "faces": 337,
+   "hash": "24b3dd24fcc35139",
+   "class": "trim",
+   "id": "f350_2013_crewcab_drw_owner:mirror_L"
+  },
+  "rim_FL": {
+   "faces": 936,
+   "hash": "7a82fe46fe01a41f",
+   "class": "rim",
+   "id": "f350_2013_crewcab_drw_owner:rim_FL"
+  },
+  "rim_FR": {
+   "faces": 936,
+   "hash": "6d1cff574769a4dc",
+   "class": "rim",
+   "id": "f350_2013_crewcab_drw_owner:rim_FR"
+  },
+  "rim_RL": {
+   "faces": 1872,
+   "hash": "ffacc909419ca439",
+   "class": "rim",
+   "id": "f350_2013_crewcab_drw_owner:rim_RL"
+  },
+  "rim_RR": {
+   "faces": 1872,
+   "hash": "c98881d3124b8749",
+   "class": "rim",
+   "id": "f350_2013_crewcab_drw_owner:rim_RR"
+  },
+  "tyre_FL": {
+   "faces": 1728,
+   "hash": "0f2e469184fc9309",
+   "class": "rubber",
+   "id": "f350_2013_crewcab_drw_owner:tyre_FL"
+  },
+  "tyre_FR": {
+   "faces": 1728,
+   "hash": "27d6b9c6c38f253d",
+   "class": "rubber",
+   "id": "f350_2013_crewcab_drw_owner:tyre_FR"
+  },
+  "tyre_RL": {
+   "faces": 3456,
+   "hash": "8127af5b3404e683",
+   "class": "rubber",
+   "id": "f350_2013_crewcab_drw_owner:tyre_RL"
+  },
+  "tyre_RR": {
+   "faces": 3456,
+   "hash": "9fdfc6eaf1d878c8",
+   "class": "rubber",
+   "id": "f350_2013_crewcab_drw_owner:tyre_RR"
+  },
+  "underbody": {
+   "faces": 25971,
+   "hash": "585a2201d1dd3885",
+   "class": "steel",
+   "id": "f350_2013_crewcab_drw_owner:underbody"
+  }
+ },
+ "iou_vs_photos": {
+  "left": 0.9781,
+  "right": 0.9647,
+  "front": 0.8713,
+  "rear": 0.9053,
+  "top": 0.8722
+ },
+ "edit": {
+  "part": "fender_FL",
+  "flare_m": 0.03,
+  "vertices_moved": 1477,
+  "of": 3399,
+  "max_move_mm": 25.11,
+  "seam_vertices_frozen": 619,
+  "other_parts_unchanged": true,
+  "hash_before": "ca1b88a2a2410b75",
+  "hash_after": "ea2cb99c8d9f983f"
+ },
+ "uncertain": [
+  "concave detail no reference view shows (windshield rake vs. hood seam, recessed grille, mirror arms) is flat or filled",
+  "headlamps, grille and badges are photo texture on the correct outline, not modelled relief",
+  "wheel wells and the underbody are generic cavities sized from the tyres, not seen in any view",
+  "rim design is generic (14 spokes); tyre width front 0.32 m / rear duals 0.27 m are assumed",
+  "beltline, hood and bumper heights are proportion defaults, not detected"
+ ]
+}
