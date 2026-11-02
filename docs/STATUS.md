@@ -73,3 +73,10 @@ AGENTBRIDGE_CONFIG.txt is the single source of truth and its rule 5 forbids unre
 
 ## Owner decisions
 D0 create repo · D1 libraries (already in use, confirm) · D2 get worker/storage quotes · D6 F-350 reference source (measurements) · D7 vehicle silhouette measure · D5 artist quote (later).
+
+---
+## 2026-11-02 D1 contract tests (modelforge-lead)
+- `tests/contract_d1.test.mjs`: 63/63 pass (unit round trip, 8 frame vectors with hand-written expected values, ID/GlobalId stability, hash separation, save/reload + tamper detection, validation rejects). `core/mf-validate.mjs` is new; `core/mf-core.mjs` unchanged.
+- Spec gap found: contract v1 draft §3 says IFC GlobalId = uuid5; core 0.2.0 derives it from SHA-256 of `birco-ifc:<mf_id>`. Tests assert determinism and 22-char IFC form only. Contract text to be corrected in v1.1 (core behaviour is the tested one).
+- `tests/studio.test.mjs` NOT re-run this session: needs three@0.170.0 from npm, and the sandbox proxy returns 403 for registry.npmjs.org. This change touches no studio or geometry code.
+- Frame vectors still need D6 independent review before they count as reviewed expected values.
