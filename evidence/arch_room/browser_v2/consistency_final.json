@@ -1,0 +1,61 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "q": "Room width",
+   "rec": 15,
+   "worst": "section",
+   "err": 0.00017656127642950992,
+   "ok": true,
+   "vals": {
+    "plan": 15.00004836210696,
+    "elevation": 15.000156770017618,
+    "section": 15.00017656127643,
+    "3D": 15.000000131411817
+   }
+  },
+  {
+   "q": "Room depth",
+   "rec": 15.5,
+   "worst": "plan",
+   "err": 0.00002642466934688059,
+   "ok": true,
+   "vals": {
+    "plan": 15.499973575330653,
+    "elevation": null,
+    "section": null,
+    "3D": 15.500000214013529
+   }
+  },
+  {
+   "q": "Ceiling height",
+   "rec": 9,
+   "worst": "elevation",
+   "err": 0.00015638765172276692,
+   "ok": true,
+   "vals": {
+    "elevation": 8.999843612348277,
+    "section": 8.999853355031323,
+    "3D": 9.000000313511041
+   }
+  },
+  {
+   "q": "Cabinet 4990 width",
+   "rec": 3,
+   "worst": "plan",
+   "err": 0.0003143956745979004,
+   "ok": true,
+   "vals": {
+    "plan": 3.000314395674598,
+    "elevation": 2.999947870782759,
+    "3D": 2.9999999393002565
+   }
+  }
+ ],
+ "views": [
+  "plan",
+  "3d",
+  "elev",
+  "sect"
+ ]
+}

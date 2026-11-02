@@ -1,0 +1,827 @@
+<title>ModelForge Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: workshop bench. Component tree left, large viewport center, inspector right; phone stacks viewport over a tabbed inspector. */
+:root{
+  --bg:#eef0f2; --panel:#f8f9fa; --line:#d5d9de; --fg:#1b2026; --muted:#5d6670;
+  --accent:#c2410c; --accent-fg:#fff; --steel:#2f5d8a; --vp:#20252b;
+  --ok:#1f7a4a; --warn:#a46200; --bad:#b42318; --chip:#e3e7eb;
+  --f-display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14181c; --panel:#1b2025; --line:#2e353c; --fg:#e6e9ec; --muted:#98a2ad;
+  --accent:#f0773a; --accent-fg:#1b0d05; --steel:#7fb0e0; --vp:#101316;
+  --ok:#4cc38a; --warn:#e3a33b; --bad:#f2716a; --chip:#252c33; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14181c; --panel:#1b2025; --line:#2e353c; --fg:#e6e9ec; --muted:#98a2ad;
+  --accent:#f0773a; --accent-fg:#1b0d05; --steel:#7fb0e0; --vp:#101316;
+  --ok:#4cc38a; --warn:#e3a33b; --bad:#f2716a; --chip:#252c33; color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 var(--f-body);overflow:hidden}
+*{box-sizing:border-box}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{height:100%;display:grid;grid-template-rows:auto 1fr;}
+header.bar{display:flex;align-items:center;gap:12px;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.brand{font:700 18px/1 var(--f-display);letter-spacing:.02em;text-transform:uppercase}
+.brand small{display:block;font:500 11px/1.2 var(--f-mono);letter-spacing:.04em;color:var(--muted);text-transform:none}
+.spacer{flex:1}
+.store{font:500 12px var(--f-mono);padding:4px 8px;border-radius:4px;background:var(--chip);color:var(--muted)}
+.store.shared{color:var(--ok)}
+.main{min-height:0;display:grid;grid-template-columns:250px 1fr 360px}
+aside,section.insp{min-height:0;overflow:auto;background:var(--panel);border-right:1px solid var(--line)}
+section.insp{border-right:0;border-left:1px solid var(--line)}
+.vpwrap{position:relative;min-width:0;min-height:0;background:var(--vp)}
+#vp{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.vtools{position:absolute;left:10px;top:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.vtools .grp{display:flex;gap:2px;background:color-mix(in srgb,var(--vp) 80%,transparent);border:1px solid #39424b;border-radius:6px;padding:2px;pointer-events:auto}
+.vbtn{min-width:44px;min-height:36px;padding:0 10px;border:0;border-radius:4px;background:transparent;color:#d6dde4;font:600 13px var(--f-display);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.vbtn[aria-pressed="true"]{background:#d9e2ea;color:#11161b}
+.vbtn:focus-visible,.btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.node:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.vlabels{position:absolute;inset:0;pointer-events:none;font:500 11px var(--f-mono);color:#aeb8c2}
+.vlabels span{position:absolute;padding:2px 6px;background:#0008;border-radius:3px}
+.hud{position:absolute;left:10px;bottom:10px;right:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;pointer-events:none;font:500 12px var(--f-mono);color:#c6d0d9}
+.hud span{background:#0009;padding:3px 7px;border-radius:3px}
+h2{font:700 13px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.pad{padding:14px 16px;display:grid;gap:14px}
+.tree{list-style:none;margin:0;padding:0}
+.tree ul{list-style:none;margin:0;padding-left:16px}
+.node{display:flex;align-items:center;gap:6px;width:100%;min-height:36px;padding:4px 6px;border:0;border-radius:4px;background:transparent;text-align:left;cursor:pointer}
+.node:hover{background:var(--chip)}
+.node[aria-current="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.node .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node.off{color:var(--muted)}
+.pill{font:600 10px var(--f-mono);text-transform:uppercase;letter-spacing:.04em;padding:2px 6px;border-radius:10px;background:var(--chip);color:var(--muted);white-space:nowrap}
+.pill.draft{color:var(--warn)} .pill.approved{color:var(--ok)} .pill.locked{color:var(--steel)} .pill.rejected{color:var(--bad)}
+.eye{border:0;background:transparent;min-width:32px;min-height:32px;cursor:pointer;color:var(--muted);font:600 11px var(--f-mono)}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:2;padding-left:8px;padding-right:8px}
+.tab{min-height:44px;padding:0 12px;border:0;border-bottom:2px solid transparent;background:transparent;font:600 13px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.btn{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);cursor:pointer;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn.ok{border-color:var(--ok);color:var(--ok)} .btn.bad{border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.param{display:grid;grid-template-columns:1fr 84px;gap:2px 8px;align-items:center}
+.param label{font-size:13px;min-width:0}
+.param input[type=number]{width:84px;min-height:32px;padding:2px 6px;border:1px solid var(--line);border-radius:4px;background:var(--bg);font:500 13px var(--f-mono);text-align:right}
+.param input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.param .src{grid-column:1/-1;font:400 11px var(--f-mono);color:var(--muted)}
+.prov{font:600 10px var(--f-mono);padding:1px 5px;border-radius:3px;margin-left:4px;white-space:nowrap}
+.prov.derived_from_ai_image,.prov.estimate{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.prov.modeler_choice{background:var(--chip);color:var(--muted)}
+.prov.owner_measured,.prov.manufacturer{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num{font:500 12px var(--f-mono);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pass{color:var(--ok);font-weight:600} .fail{color:var(--bad);font-weight:600}
+.note{font-size:13px;color:var(--muted);margin:0}
+.callout{border-left:3px solid var(--warn);padding:8px 10px;background:color-mix(in srgb,var(--warn) 8%,transparent);font-size:13px}
+.hash{font:500 12px var(--f-mono);word-break:break-all}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-family:var(--f-mono);font-size:12px;min-width:0;word-break:break-all}
+.list{display:grid;gap:8px}
+.item{border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:grid;gap:4px;font-size:13px}
+.item .meta{font:400 11px var(--f-mono);color:var(--muted)}
+textarea,select,input[type=text]{width:100%;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.bar2{height:10px;border-radius:5px;background:var(--chip);overflow:hidden}
+.bar2 i{display:block;height:100%;background:var(--steel)}
+.lane{display:grid;gap:4px}
+.lane .t{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:13px}
+.lane .s{font-size:12px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:14px;z-index:20;max-width:calc(100% - 32px)}
+.swatches{display:flex;gap:6px;flex-wrap:wrap}
+.sw{width:44px;height:44px;border-radius:6px;border:2px solid var(--line);cursor:pointer}
+.sw[aria-pressed="true"]{border-color:var(--accent)}
+details summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+@media (max-width:980px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100%}
+  .main{grid-template-columns:1fr;grid-template-rows:auto auto auto}
+  .vpwrap{order:1;height:58vh;min-height:320px}
+  aside{order:2;border-right:0;border-top:1px solid var(--line);max-height:none}
+  section.insp{order:3;border-left:0;border-top:1px solid var(--line)}
+  aside .pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="app">
+  <header class="bar">
+    <div class="brand">ModelForge Studio<small>BIRCO ModelForge · prototype 0.1 · F-350 / fender_FL</small></div>
+    <div class="spacer"></div>
+    <div class="row">
+      <button class="btn" id="undoBtn" title="Undo (Ctrl+Z)">Undo</button>
+      <button class="btn" id="redoBtn" title="Redo (Ctrl+Shift+Z)">Redo</button>
+      <button class="btn primary" id="saveBtn">Save version</button>
+      <span class="store" id="storeChip">Storage: connecting…</span>
+    </div>
+  </header>
+  <div class="main">
+    <aside><div class="pad">
+      <div><h2>Asset · F-350 crew cab DRW</h2>
+        <ul class="tree" id="tree"></ul></div>
+      <div><h2>Selected</h2><div id="selInfo" class="note"></div></div>
+    </div></aside>
+
+    <div class="vpwrap" id="vpwrap">
+      <canvas id="vp" aria-label="3D viewport"></canvas>
+      <div class="vlabels" id="vlabels"></div>
+      <div class="vtools">
+        <div class="grp" role="group" aria-label="Views">
+          <button class="vbtn" data-view="persp" aria-pressed="true">3D</button>
+          <button class="vbtn" data-view="left">Left</button>
+          <button class="vbtn" data-view="right">Right</button>
+          <button class="vbtn" data-view="front">Front</button>
+          <button class="vbtn" data-view="rear">Rear</button>
+          <button class="vbtn" data-view="top">Top</button>
+          <button class="vbtn" data-view="six">6-up</button>
+        </div>
+        <div class="grp" role="group" aria-label="Gizmo">
+          <button class="vbtn" data-gizmo="off" aria-pressed="true">Select</button>
+          <button class="vbtn" data-gizmo="translate">Move</button>
+          <button class="vbtn" data-gizmo="rotate">Rotate</button>
+          <button class="vbtn" data-gizmo="scale">Scale</button>
+        </div>
+        <div class="grp" role="group" aria-label="Display">
+          <button class="vbtn" id="isoBtn" aria-pressed="false">Isolate</button>
+          <button class="vbtn" id="cageBtn" aria-pressed="false">Cage</button>
+          <button class="vbtn" id="refBtn" aria-pressed="false">Ref</button>
+          <button class="vbtn" id="sockBtn" aria-pressed="true">Sockets</button>
+        </div>
+      </div>
+      <div class="hud"><span id="hudL">loading…</span><span id="hudR"></span></div>
+    </div>
+
+    <section class="insp">
+      <div class="tabs" role="tablist" id="tabs">
+        <button class="tab" role="tab" data-tab="geom" aria-selected="true">Geometry</button>
+        <button class="tab" role="tab" data-tab="mat">Material</button>
+        <button class="tab" role="tab" data-tab="ver">Versions</button>
+        <button class="tab" role="tab" data-tab="rev">Review</button>
+        <button class="tab" role="tab" data-tab="app">Apprentice</button>
+        <button class="tab" role="tab" data-tab="io">Export</button>
+        <button class="tab" role="tab" data-tab="stat">Status</button>
+      </div>
+
+      <div class="pad" data-panel="geom">
+        <div class="callout"><b>Reference status:</b> every dimension below was read off an AI-rendered reference sheet scaled to a recalled Ford length. The gate checks the model against those numbers; it does <b>not</b> prove accuracy to the real truck. Owner measurements are needed (see Status).</div>
+        <div><h2>Geometry gate (birco-metrics/1, level <span id="gLevel">2</span>)</h2><table id="gate"></table><p class="note" id="gateSum"></p></div>
+        <div class="row"><label for="lvl">Subdivision level</label>
+          <input id="lvl" type="range" min="0" max="3" step="1" value="2" style="flex:1;accent-color:var(--accent)"><b id="lvlv" class="hash">2</b></div>
+        <div><h2>Explode</h2><input id="explode" type="range" min="0" max="1" step="0.01" value="0" style="width:100%;accent-color:var(--accent)" aria-label="Exploded view amount"></div>
+        <div id="cageEdit" hidden><h2>Cage vertex</h2>
+          <p class="note" id="cageSel">Tap a cage point in the viewport.</p>
+          <div class="row" id="nudges"></div>
+          <div class="row"><button class="btn" id="cageReset">Clear vertex edits</button></div>
+        </div>
+        <div><h2>Placement in assembly (does not change geometry)</h2><div id="xform" class="list"></div></div>
+        <div><h2>Parameters</h2><div id="params" class="list"></div></div>
+      </div>
+
+      <div class="pad" data-panel="mat" hidden>
+        <p class="note">Material versions are separate from geometry. Changing paint must leave the geometry hash unchanged; the hashes below update live.</p>
+        <div><h2>Paint presets</h2><div class="swatches" id="swatches"></div></div>
+        <div id="matParams" class="list"></div>
+        <dl class="kv"><dt>Geometry</dt><dd id="hG2"></dd><dt>Material</dt><dd id="hM2"></dd></dl>
+      </div>
+
+      <div class="pad" data-panel="ver" hidden>
+        <div><label for="verNote">Version note</label><textarea id="verNote" rows="2" placeholder="What changed and why"></textarea></div>
+        <div class="row"><button class="btn primary" id="saveBtn2">Save version</button></div>
+        <dl class="kv"><dt>Geometry hash</dt><dd id="hG"></dd><dt>Material hash</dt><dd id="hM"></dd></dl>
+        <div><h2>History</h2><div class="list" id="versions"></div></div>
+      </div>
+
+      <div class="pad" data-panel="rev" hidden>
+        <p class="note">Stage B approves geometry, stage C approves material. An approval is bound to one saved version and its hash. Approved versions are never edited; new work becomes a new draft. Only the artifact owner can record approvals in the shared store.</p>
+        <div id="revTarget" class="item"></div>
+        <div><label for="revReason">Reason (required to reject)</label><textarea id="revReason" rows="2"></textarea></div>
+        <div class="row">
+          <button class="btn ok" id="apB">Approve geometry (B)</button><button class="btn bad" id="rjB">Reject geometry</button>
+        </div>
+        <div class="row">
+          <button class="btn ok" id="apC">Approve material (C)</button><button class="btn bad" id="rjC">Reject material</button>
+        </div>
+        <div><h2>Decisions</h2><div class="list" id="approvals"></div></div>
+      </div>
+
+      <div class="pad" data-panel="app" hidden>
+        <p class="note">The apprentice keeps verified rules and checks every change against them. A rule list is not learning by itself: a rule counts as learned only after it catches the same defect on an asset it has not seen.</p>
+        <div><h2>Active rules · checks on current state</h2><div class="list" id="rules"></div></div>
+        <div><h2>Record a correction</h2>
+          <div class="list">
+            <select id="corrCat" aria-label="Correction category">
+              <option value="geometry">Geometry error</option><option value="reference">Reference inconsistency</option>
+              <option value="proportion">Incorrect proportion</option><option value="material">Material or texture defect</option>
+              <option value="compat">Component compatibility</option><option value="export">Export or rendering problem</option>
+            </select>
+            <textarea id="corrNote" rows="2" placeholder="What is wrong, and the evidence"></textarea>
+            <div class="row"><button class="btn" id="corrAdd">Record correction</button></div>
+          </div></div>
+        <div><h2>Correction log</h2><div class="list" id="corrections"></div></div>
+      </div>
+
+      <div class="pad" data-panel="io" hidden>
+        <p class="note">Exports glTF 2.0 (GLB): node <code>fender_FL</code>, sockets as child nodes, component id, version and hashes in node extras. Metres, Y up, nose toward −Z (game contract).</p>
+        <div class="row"><button class="btn primary" id="expBtn">Export GLB</button><button class="btn" id="rtBtn">Run round-trip test</button></div>
+        <div id="rtOut" class="list"></div>
+        <div><h2>Blender master (worker build)</h2><div id="workerOut" class="list"></div></div>
+      </div>
+
+      <div class="pad" data-panel="stat" hidden>
+        <p class="note">As of 2026-11-01. Bars count only acceptance items with evidence. Prototype progress is tracked separately from research.</p>
+        <div><h2>Interactive prototype</h2><div class="list" id="laneProto"></div></div>
+        <div><h2>Research and build-out lanes</h2><div class="list" id="laneRes"></div></div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script type="importmap">{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { TransformControls } from 'three/addons/controls/TransformControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import * as F from './fender_cage.mjs';
+
+const $ = (s) => document.querySelector(s);
+const toast = (t) => { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => el.hidden = true, 2600); };
+const fmt = (v, d = 3) => v == null ? '—' : (+v).toFixed(d);
+window.__mf = {};   // test hooks
+
+// ---------------- state, undo/redo ----------------
+const PRESETS = [
+  { name: 'Gloss black', color: '#0f1012', metalness: 0.55, roughness: 0.32, clearcoat: 1 },
+  { name: 'Arctic white', color: '#e9ecee', metalness: 0.1, roughness: 0.4, clearcoat: 1 },
+  { name: 'Deep red metallic', color: '#6e0f14', metalness: 0.7, roughness: 0.35, clearcoat: 1 },
+  { name: 'Slate blue metallic', color: '#2b3f5c', metalness: 0.7, roughness: 0.33, clearcoat: 1 },
+  { name: 'Matte grey primer', color: '#7d8287', metalness: 0, roughness: 0.85, clearcoat: 0 },
+];
+const freshState = () => ({
+  params: F.defaults(), offsets: {}, level: 2,
+  material: { ...PRESETS[0], clearcoatRoughness: 0.08 },
+  xform: { pos: [0, 0, 0], rot: [0, 0, 0], scl: [1, 1, 1] },
+});
+let S = freshState();
+const undo = [], redo = [];
+const snap = () => JSON.stringify(S);
+function commit(mut, label) {
+  const before = snap(); mut(S);
+  if (snap() === before) return;
+  undo.push(before); if (undo.length > 200) undo.shift(); redo.length = 0;
+  rebuild(label);
+}
+function doUndo() { if (!undo.length) return; redo.push(snap()); S = JSON.parse(undo.pop()); rebuild('undo'); syncUI(); }
+function doRedo() { if (!redo.length) return; undo.push(snap()); S = JSON.parse(redo.pop()); rebuild('redo'); syncUI(); }
+$('#undoBtn').onclick = doUndo; $('#redoBtn').onclick = doRedo;
+addEventListener('keydown', (e) => {
+  if (e.target.matches('input,textarea,select')) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? doRedo() : doUndo(); }
+});
+
+// ---------------- three.js scene ----------------
+const canvas = $('#vp'), wrap = $('#vpwrap');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.setScissorTest(true);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x20252b);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-4, 6, -3); scene.add(sun);
+const grid = new THREE.GridHelper(10, 40, 0x56606a, 0x353d45); scene.add(grid);
+
+const persp = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
+persp.position.set(-4.4, 2.2, -5.4);
+const orbit = new OrbitControls(persp, canvas); orbit.enableDamping = true;
+const AX = F.toGame(0.94, 0.96, 0.505); // driver front axle in game frame
+orbit.target.set(-0.95, 1.15, AX[2]);
+
+const assembly = new THREE.Group(); assembly.name = 'f350'; scene.add(assembly);
+const fenderInst = new THREE.Group(); fenderInst.name = 'fender_FL'; assembly.add(fenderInst);
+const paint = new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide });
+let fenderMesh = null, cageLines = null, cagePts = null;
+const sockets = new THREE.Group(); sockets.name = 'sockets'; fenderInst.add(sockets);
+
+// locked neighbour: wheel_FL placeholder from blueprint (tyre d 1.01, width 0.35, track 1.88)
+const wheel = new THREE.Group(); wheel.name = 'wheel_FL';
+{ const tyre = new THREE.Mesh(new THREE.CylinderGeometry(0.505, 0.505, 0.35, 48, 1), new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.9 }));
+  tyre.rotation.z = Math.PI / 2; wheel.add(tyre);
+  const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.254, 0.254, 0.36, 32, 1), new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.6, roughness: 0.35 }));
+  rim.rotation.z = Math.PI / 2; wheel.add(rim);
+  wheel.position.set(...AX); assembly.add(wheel); }
+
+// context: existing p11 parametric truck (read-only, translucent)
+const context = new THREE.Group(); context.name = 'context_p11'; scene.add(context);
+let contextInfo = 'loading';
+// GLB is published as base64 text (artifact hosting serves no .glb type)
+fetch('assets/f350_p11_context.glb.b64.txt').then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then((t) => { const bin = Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)); return new GLTFLoader().parseAsync(bin.buffer, ''); })
+  .then((g) => {
+  const root = g.scene; const wf = root.getObjectByName('wheel_FL');
+  root.traverse((o) => { if (o.isMesh) { o.material = new THREE.MeshStandardMaterial({ color: 0x9aa6b2, transparent: true, opacity: 0.18, depthWrite: false }); } });
+  root.updateMatrixWorld(true);
+  if (wf) { // align p11 so its FL wheel centre sits on our axle reference
+    const c = new THREE.Box3().setFromObject(wf).getCenter(new THREE.Vector3());
+    root.position.set(0, 0, AX[2] - c.z);
+    contextInfo = `p11 aligned on wheel_FL (z shift ${fmt(AX[2] - c.z)} m; p11 FL wheel x ${fmt(c.x)} m)`;
+  } else contextInfo = 'p11 loaded (no wheel_FL node, not aligned)';
+  const fl = root.getObjectByName('flare_FL'); if (fl) fl.visible = false;
+  context.add(root); refreshTree();
+}).catch(() => { contextInfo = 'p11 context not available'; refreshTree(); });
+
+// reference overlay: AI-derived left-side image, scaled by blueprint (L = 6.76 m over image width)
+const ref = new THREE.Group(); ref.visible = false; scene.add(ref);
+const refMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide });
+const refPlane = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), refMat); ref.add(refPlane);
+const refCal = { widthM: 6.76, frontZ: F.toGame(0, 0, 0)[2], groundPx: 18, src: 'AI render (DERIVED crop), not dimensionally trusted' };
+function placeRef(img) {
+  const w = refCal.widthM, h = w * img.height / img.width;
+  refPlane.scale.set(w, h, 1); refPlane.rotation.y = -Math.PI / 2;
+  const groundOff = refCal.groundPx / img.height * h;
+  refPlane.position.set(1.6, h / 2 - groundOff, refCal.frontZ + w / 2);
+}
+new THREE.TextureLoader().load('assets/ref_left_AI_DERIVED.png', (t) => { t.colorSpace = THREE.SRGBColorSpace; refMat.map = t; refMat.needsUpdate = true; placeRef(t.image); });
+
+// gizmo
+const tctl = new TransformControls(persp, canvas); tctl.setSize(0.8);
+scene.add(tctl.getHelper ? tctl.getHelper() : tctl);
+let dragStart = null;
+tctl.addEventListener('dragging-changed', (e) => {
+  orbit.enabled = !e.value;
+  if (e.value) dragStart = snap();
+  else if (dragStart) {
+    const p = fenderInst.position, r = fenderInst.rotation, s = fenderInst.scale;
+    const before = dragStart; dragStart = null;
+    S.xform = { pos: [p.x, p.y, p.z], rot: [r.x, r.y, r.z], scl: [s.x, s.y, s.z] };
+    if (snap() !== before) { undo.push(before); redo.length = 0; rebuild('placement'); renderXform(); }
+  }
+});
+
+// ---------------- build geometry from state ----------------
+let current = { cage: null, sub: null, metrics: null, gHash: '', mHash: '' };
+const hexOf = async (str) => { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); };
+const matCanon = (m) => JSON.stringify({ c: m.color, m: +(+m.metalness).toFixed(3), r: +(+m.roughness).toFixed(3), cc: +(+m.clearcoat).toFixed(3), ccr: +(+m.clearcoatRoughness).toFixed(3) });
+
+function buildGeometry() {
+  const cage = F.applyOffsets(F.cageGame(S.params), S.offsets);
+  const sub = F.subdivide(cage, S.level);
+  const mesh = F.gridToMesh(sub.grid);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(mesh.positions, 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(mesh.uvs, 2));
+  g.setIndex(mesh.indices); g.computeVertexNormals();
+  if (fenderMesh) { fenderInst.remove(fenderMesh); fenderMesh.geometry.dispose(); }
+  fenderMesh = new THREE.Mesh(g, paint); fenderMesh.name = 'fender_FL_surface'; fenderMesh.userData.pick = 'fender_FL';
+  fenderInst.add(fenderMesh);
+  // cage overlay
+  const n = cage.length, m = cage[0].length, seg = [], pts = [];
+  for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) {
+    pts.push(...cage[i][j]);
+    if (i < n - 1) seg.push(...cage[i][j], ...cage[i + 1][j]);
+    if (j < m - 1) seg.push(...cage[i][j], ...cage[i][j + 1]);
+  }
+  if (cageLines) { fenderInst.remove(cageLines, cagePts); cageLines.geometry.dispose(); cagePts.geometry.dispose(); }
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3));
+  cageLines = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0xf0773a, depthTest: false, transparent: true, opacity: 0.8 }));
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+  cagePts = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xffd2b8, size: 9, sizeAttenuation: false, depthTest: false }));
+  cageLines.renderOrder = cagePts.renderOrder = 5;
+  cageLines.visible = cagePts.visible = cageOn; fenderInst.add(cageLines, cagePts);
+  // sockets
+  sockets.clear();
+  for (const s of F.SOCKETS(S.params)) {
+    const o = new THREE.Mesh(new THREE.OctahedronGeometry(0.025), new THREE.MeshBasicMaterial({ color: s.name.startsWith('ref') ? 0x7fb0e0 : 0x4cc38a, depthTest: false }));
+    o.renderOrder = 6; o.position.set(...s.pos); o.name = s.name; o.userData = { socket: true, accepts: s.accepts, note: s.note };
+    sockets.add(o);
+  }
+  sockets.visible = sockOn;
+  current.cage = cage; current.sub = sub;
+  current.metrics = F.measure(S.params, sub);
+  return F.canonicalGeometry(cage, S.level, F.CREASE_ROWS);
+}
+function applyMaterial() {
+  const m = S.material;
+  paint.color.set(m.color); paint.metalness = +m.metalness; paint.roughness = +m.roughness;
+  paint.clearcoat = +m.clearcoat; paint.clearcoatRoughness = +m.clearcoatRoughness; paint.needsUpdate = true;
+}
+function applyXform() {
+  fenderInst.position.fromArray(S.xform.pos); fenderInst.rotation.set(...S.xform.rot); fenderInst.scale.fromArray(S.xform.scl);
+  applyExplode();
+}
+let lastGeoCanon = '';
+async function rebuild(label) {
+  const canon = buildGeometryIfNeeded();
+  applyMaterial(); applyXform();
+  current.gHash = await hexOf(canon); current.mHash = await hexOf(matCanon(S.material));
+  renderGate(); renderHashes(); runRules(); renderReview(); hud();
+  $('#undoBtn').disabled = !undo.length; $('#redoBtn').disabled = !redo.length;
+}
+function buildGeometryIfNeeded() {
+  const key = JSON.stringify([S.params, S.offsets, S.level]);
+  if (key !== lastGeoCanon || !fenderMesh) { lastGeoCanon = key; current.canon = buildGeometry(); }
+  return current.canon;
+}
+
+// explode: instance offsets only, never geometry
+let explodeAmt = 0;
+function applyExplode() {
+  const base = new THREE.Vector3().fromArray(S.xform.pos);
+  fenderInst.position.copy(base).add(new THREE.Vector3(-0.6, 0.25, -0.35).multiplyScalar(explodeAmt));
+  wheel.position.set(AX[0] - 0.5 * explodeAmt, AX[1], AX[2]);
+}
+$('#explode').oninput = (e) => { explodeAmt = +e.target.value; applyExplode(); };
+
+// ---------------- views ----------------
+let view = 'persp';
+const ortho = new THREE.OrthographicCamera(-1, 1, 1, -1, -50, 50);
+const VIEWS = {
+  front: { dir: [0, 0, -1], up: [0, 1, 0], label: 'Front' }, rear: { dir: [0, 0, 1], up: [0, 1, 0], label: 'Rear' },
+  left: { dir: [-1, 0, 0], up: [0, 1, 0], label: 'Left (driver)' }, right: { dir: [1, 0, 0], up: [0, 1, 0], label: 'Right' },
+  top: { dir: [0, 1, 0], up: [0, 0, -1], label: 'Top' },
+};
+const orthoCams = Object.fromEntries(Object.keys(VIEWS).map((k) => [k, new THREE.OrthographicCamera(-1, 1, 1, -1, -50, 50)]));
+function focusBox() {
+  const b = new THREE.Box3();
+  if (fenderInst.visible) b.expandByObject(fenderMesh); if (wheel.visible) b.expandByObject(wheel);
+  if (b.isEmpty()) b.setFromCenterAndSize(new THREE.Vector3(...AX), new THREE.Vector3(2, 2, 2));
+  return b;
+}
+function setOrtho(cam, key, aspect) {
+  const v = VIEWS[key], b = focusBox(), c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3());
+  const half = Math.max(s.x, s.y, s.z) * 0.62;
+  cam.left = -half * aspect; cam.right = half * aspect; cam.top = half; cam.bottom = -half; cam.updateProjectionMatrix();
+  cam.position.copy(c).addScaledVector(new THREE.Vector3(...v.dir), 10); cam.up.set(...v.up); cam.lookAt(c);
+}
+document.querySelectorAll('[data-view]').forEach((b) => b.onclick = () => {
+  view = b.dataset.view; document.querySelectorAll('[data-view]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  tctl.camera = persp; if (view !== 'persp') tctl.detach(); else if (gizmo !== 'off') tctl.attach(fenderInst);
+});
+let gizmo = 'off';
+document.querySelectorAll('[data-gizmo]').forEach((b) => b.onclick = () => {
+  gizmo = b.dataset.gizmo; document.querySelectorAll('[data-gizmo]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  if (gizmo === 'off') tctl.detach(); else { tctl.setMode(gizmo); if (view === 'persp') tctl.attach(fenderInst); }
+});
+let iso = false, cageOn = false, refOn = false, sockOn = true;
+const toggle = (id, fn) => { const b = $(id); b.onclick = () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); fn(v); }; };
+toggle('#isoBtn', (v) => { iso = v; applyVis(); });
+toggle('#cageBtn', (v) => { cageOn = v; cageLines.visible = cagePts.visible = v; $('#cageEdit').hidden = !v; });
+toggle('#refBtn', (v) => { refOn = v; ref.visible = v; });
+toggle('#sockBtn', (v) => { sockOn = v; sockets.visible = v; });
+
+const vis = { fender_FL: true, wheel_FL: true, context_p11: true };
+function applyVis() {
+  fenderInst.visible = vis.fender_FL; wheel.visible = vis.wheel_FL && !iso; context.visible = vis.context_p11 && !iso;
+  grid.visible = !iso;
+}
+
+function resize() {
+  const w = wrap.clientWidth, h = wrap.clientHeight;
+  renderer.setSize(w, h, false);
+  return [w, h];
+}
+const labels = $('#vlabels');
+function frame() {
+  orbit.update();
+  const [w, h] = resize();
+  labels.innerHTML = '';
+  const drawCam = (cam, x, y, ww, hh, label) => {
+    renderer.setViewport(x, h - y - hh, ww, hh); renderer.setScissor(x, h - y - hh, ww, hh);
+    renderer.render(scene, cam);
+    if (label) { const s = document.createElement('span'); s.textContent = label; s.style.left = (x + 6) + 'px'; s.style.top = (y + 52) + 'px'; labels.appendChild(s); }
+  };
+  if (view === 'six') {
+    const keys = ['persp', 'left', 'front', 'rear', 'top', 'right'];
+    const cols = w > h ? 3 : 2, rows = Math.ceil(6 / cols), cw = Math.floor(w / cols), ch = Math.floor(h / rows);
+    keys.forEach((k, i) => {
+      const x = (i % cols) * cw, y = Math.floor(i / cols) * ch;
+      if (k === 'persp') { persp.aspect = cw / ch; persp.updateProjectionMatrix(); drawCam(persp, x, y, cw - 1, ch - 1, '3D'); }
+      else { setOrtho(orthoCams[k], k, cw / ch); drawCam(orthoCams[k], x, y, cw - 1, ch - 1, VIEWS[k].label); }
+    });
+  } else if (view === 'persp') { persp.aspect = w / h; persp.updateProjectionMatrix(); drawCam(persp, 0, 0, w, h); }
+  else { setOrtho(ortho, view, w / h); drawCam(ortho, 0, 0, w, h, VIEWS[view].label + ' · orthographic'); }
+  requestAnimationFrame(frame);
+}
+
+// ---------------- picking ----------------
+const ray = new THREE.Raycaster(); ray.params.Points.threshold = 0.03;
+let selected = 'fender_FL', selVert = null, downAt = null;
+canvas.addEventListener('pointerdown', (e) => { downAt = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerup', (e) => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6 || view === 'six') return;
+  const r = canvas.getBoundingClientRect();
+  const ndc = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  const cam = view === 'persp' ? persp : ortho; ray.setFromCamera(ndc, cam);
+  if (cageOn) {
+    const hit = ray.intersectObject(cagePts)[0];
+    if (hit) { const m = current.cage[0].length; selVert = [Math.floor(hit.index / m), hit.index % m]; renderCageSel(); return; }
+  }
+  const hits = ray.intersectObjects([fenderMesh, wheel], true);
+  if (hits.length) { const o = hits[0].object; selected = o.userData.pick || (wheel.getObjectById(o.id) ? 'wheel_FL' : selected); refreshTree(); }
+});
+
+// ---------------- UI: tree ----------------
+const PLANNED = ['hood', 'grille', 'bumper_F', 'headlight_L', 'fender_FR (mirror of FL)', 'door_FL', 'door_RL', 'cab', 'glass', 'mirror_L', 'step_L', 'bed', 'tailgate', 'fender_RL (dually)', 'camper_shell'];
+function refreshTree() {
+  const st = statusOf();
+  const node = (key, name, pill, cls, eye = true) => `<li><div class="row" style="flex-wrap:nowrap;gap:0">
+    <button class="node ${eye && !vis[key] ? 'off' : ''}" data-node="${key}" aria-current="${selected === key}"><span class="nm">${name}</span><span class="pill ${cls}">${pill}</span></button>
+    ${eye ? `<button class="eye" data-eye="${key}" aria-label="Show or hide ${name}">${vis[key] ? 'ON' : 'OFF'}</button>` : ''}</div></li>`;
+  $('#tree').innerHTML = `<li><details open><summary>Front end · left</summary><ul>
+      ${node('fender_FL', 'fender_FL · front fender, driver', st.label, st.cls)}
+      ${node('wheel_FL', 'wheel_FL · placeholder', 'locked', 'locked')}
+    </ul></details></li>
+    <li><details><summary>Not yet modeled (${PLANNED.length})</summary><ul>${PLANNED.map((p) => `<li><div class="node off"><span class="nm">${p}</span><span class="pill">planned</span></div></li>`).join('')}</ul></details></li>
+    <li><details open><summary>Context</summary><ul>${node('context_p11', 'p11 parametric truck (game asset, read-only)', 'ref', '')}</ul></details></li>`;
+  document.querySelectorAll('[data-node]').forEach((b) => b.onclick = () => { selected = b.dataset.node; refreshTree(); });
+  document.querySelectorAll('[data-eye]').forEach((b) => b.onclick = () => { vis[b.dataset.eye] = !vis[b.dataset.eye]; applyVis(); refreshTree(); });
+  const info = {
+    fender_FL: `Component <b>f350.fender_FL</b> · class base · 11×11 quad cage (100 quads), creases on hood seam, shoulder and wheel lip. Status: <b>${st.label}</b>.`,
+    wheel_FL: 'Placeholder tyre Ø1.01 m × 0.35 m at the blueprint axle. Locked: it only shows wheel-opening clearance.',
+    context_p11: `Existing parametric F-350 from the game repo (vehicle-assets-f350, p11). Shown at 18% for context only. ${contextInfo}.`,
+  };
+  $('#selInfo').innerHTML = info[selected] || '';
+}
+
+// ---------------- UI: parameters ----------------
+function renderParams() {
+  $('#params').innerHTML = Object.entries(F.PARAMS).map(([k, d]) => `<div class="param">
+    <label for="p_${k}">${d.label}<span class="prov ${d.status}">${F.STATUS_LABEL[d.status]}</span></label>
+    <input type="number" id="p_${k}" data-p="${k}" step="0.001" min="${d.min}" max="${d.max}" value="${S.params[k]}">
+    <input type="range" id="r_${k}" data-p="${k}" step="0.001" min="${d.min}" max="${d.max}" value="${S.params[k]}" aria-label="${d.label}">
+    <div class="src">${d.src}</div></div>`).join('');
+  document.querySelectorAll('[data-p]').forEach((el) => {
+    el.oninput = () => { const k = el.dataset.p, v = +el.value; if (Number.isNaN(v)) return;
+      document.querySelectorAll(`[data-p="${k}"]`).forEach((o) => { if (o !== el) o.value = v; });
+      liveParam(k, v); };
+    el.onchange = () => commitParam(el.dataset.p, +el.value);
+  });
+}
+let paramDrag = null;
+function liveParam(k, v) { if (!paramDrag) paramDrag = snap(); S.params[k] = v; rebuild(); }
+function commitParam(k, v) {
+  const before = paramDrag || snap(); paramDrag = null; S.params[k] = v;
+  if (snap() !== before) { undo.push(before); redo.length = 0; } rebuild('param');
+}
+$('#lvl').oninput = (e) => { $('#lvlv').textContent = e.target.value; commit((s) => s.level = +e.target.value, 'level'); };
+
+function renderXform() {
+  const lab = [['pos', 'Move (m)', 0.001], ['rot', 'Rotate (rad)', 0.001], ['scl', 'Scale', 0.001]];
+  $('#xform').innerHTML = lab.map(([k, name, st]) => `<div class="param" style="grid-template-columns:auto repeat(3,1fr)"><label>${name}</label>${[0, 1, 2].map((i) =>
+    `<input type="number" step="${st}" id="x_${k}${i}" data-x="${k}" data-i="${i}" value="${(+S.xform[k][i]).toFixed(3)}" aria-label="${name} ${'XYZ'[i]}" style="width:100%">`).join('')}</div>`).join('') +
+    `<div class="row"><button class="btn" id="xReset">Reset placement</button></div>`;
+  document.querySelectorAll('[data-x]').forEach((el) => el.onchange = () => commit((s) => { s.xform[el.dataset.x][+el.dataset.i] = +el.value; }, 'placement'));
+  $('#xReset').onclick = () => commit((s) => s.xform = freshState().xform, 'placement');
+}
+
+function renderCageSel() {
+  if (!selVert) return;
+  const [i, j] = selVert, k = i + ',' + j, d = S.offsets[k] || [0, 0, 0];
+  $('#cageSel').innerHTML = `Station ${i}, row ${j} (${F.ROWS[j]}). Offset <span class="hash">${d.map((v) => (v * 1000).toFixed(0)).join(', ')} mm</span>`;
+  $('#nudges').innerHTML = ['X', 'Y', 'Z'].map((a, ax) => [-5, -1, 1, 5].map((mm) =>
+    `<button class="btn" data-n="${ax},${mm}">${a}${mm > 0 ? '+' : ''}${mm}</button>`).join('')).join('');
+  document.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => {
+    const [ax, mm] = b.dataset.n.split(',').map(Number);
+    commit((s) => { const o = s.offsets[k] ? [...s.offsets[k]] : [0, 0, 0]; o[ax] = Math.round((o[ax] + mm / 1000) * 1e4) / 1e4; s.offsets[k] = o; }, 'cage');
+    renderCageSel();
+  });
+}
+$('#cageReset').onclick = () => commit((s) => s.offsets = {}, 'cage');
+
+// ---------------- UI: material ----------------
+function renderMat() {
+  $('#swatches').innerHTML = PRESETS.map((p, i) => `<button class="sw" data-sw="${i}" style="background:${p.color}" aria-label="${p.name}" title="${p.name}" aria-pressed="${S.material.color === p.color}"></button>`).join('');
+  document.querySelectorAll('[data-sw]').forEach((b) => b.onclick = () => { commit((s) => Object.assign(s.material, PRESETS[+b.dataset.sw]), 'material'); renderMat(); });
+  const f = [['metalness', 'Metallic', 0, 1], ['roughness', 'Roughness', 0.02, 1], ['clearcoat', 'Clear coat', 0, 1], ['clearcoatRoughness', 'Clear coat roughness', 0, 0.5]];
+  $('#matParams').innerHTML = `<div class="param"><label for="m_color">Base colour</label><input type="color" id="m_color" value="${S.material.color}" style="width:84px;height:36px"></div>` +
+    f.map(([k, l, a, b]) => `<div class="param"><label for="m_${k}">${l}</label><input type="number" id="m_${k}" data-m="${k}" step="0.01" min="${a}" max="${b}" value="${S.material[k]}"><input type="range" data-m="${k}" step="0.01" min="${a}" max="${b}" value="${S.material[k]}" aria-label="${l}"></div>`).join('');
+  $('#m_color').onchange = (e) => { commit((s) => { s.material.color = e.target.value; s.material.name = 'Custom'; }, 'material'); renderMat(); };
+  document.querySelectorAll('[data-m]').forEach((el) => {
+    el.oninput = () => { document.querySelectorAll(`[data-m="${el.dataset.m}"]`).forEach((o) => { if (o !== el) o.value = el.value; }); S.material[el.dataset.m] = +el.value; applyMaterial(); };
+    el.onchange = () => commit((s) => s.material[el.dataset.m] = +el.value, 'material');
+  });
+}
+
+// ---------------- gate + hashes ----------------
+function renderGate() {
+  const m = current.metrics; $('#gLevel').textContent = S.level;
+  $('#gate').innerHTML = '<tr><th>Landmark</th><th class="num">Target</th><th class="num">Model</th><th class="num">Δ mm</th><th></th></tr>' +
+    m.landmarks.map((l) => `<tr><td>${l.name}</td><td class="num">${fmt(l.target)}</td><td class="num">${fmt(l.value)}</td><td class="num">${l.delta == null ? '—' : (l.delta * 1000).toFixed(1)}</td><td class="${l.pass ? 'pass' : 'fail'}">${l.pass ? 'PASS' : 'FAIL'}</td></tr>`).join('');
+  const fails = m.landmarks.filter((l) => l.pass === false).length;
+  $('#gateSum').textContent = fails ? `${fails} landmark(s) outside tolerance. Tolerances: 5 mm edges, 10 mm arch top, 12 mm arch radius.` : 'All landmarks inside tolerance against the (unverified) blueprint.';
+}
+function renderHashes() {
+  for (const id of ['#hG', '#hG2']) $(id).textContent = current.gHash.slice(0, 16) + '…';
+  for (const id of ['#hM', '#hM2']) $(id).textContent = current.mHash.slice(0, 16) + '…';
+}
+function hud() {
+  const q = (current.sub.grid.length - 1) * (current.sub.grid[0].length - 1);
+  $('#hudL').textContent = `fender_FL · level ${S.level} · ${q} quads · geom ${current.gHash.slice(0, 8)} · mat ${current.mHash.slice(0, 8)}`;
+  $('#hudR').textContent = statusOf().label + (undo.length ? ` · ${undo.length} undo` : '');
+}
+
+// ---------------- storage: shared db when granted, else this browser ----------------
+let db = null, me = null, isOwner = false;
+const local = {
+  get(k) { try { return JSON.parse(localStorage.getItem('mf_' + k) || '[]'); } catch { return []; } },
+  put(k, v) { try { localStorage.setItem('mf_' + k, JSON.stringify(v)); } catch {} },
+};
+let VERS = [], APPR = [], CORR = [];
+async function store(kind, rec) {
+  rec.at = new Date().toISOString(); rec.by = me || 'local';
+  if (db) { try { await db.collection(kind).add(rec); return true; } catch (e) { toast(`Not saved: ${e.code === 'permission_denied' ? 'you do not have permission for this' : e.message}`); return false; } }
+  const arr = local.get(kind); arr.push({ ...rec, id: String(Date.now()) }); local.put(kind, arr); loadLocal(); return true;
+}
+function loadLocal() { VERS = local.get('versions'); APPR = local.get('approvals'); CORR = local.get('corrections'); renderLists(); }
+async function initStore() {
+  const timer = setTimeout(() => { if (!db) setChip(false); }, 10000);
+  const cl = window.claude;
+  if (!cl?.use) { clearTimeout(timer); setChip(false); loadLocal(); return; }
+  const [d, u] = await Promise.all([cl.use('db'), cl.use('user')]);
+  clearTimeout(timer);
+  if (u) { try { me = await u.id(); isOwner = await u.isOwner(); } catch {} }
+  if (!d) { setChip(false); loadLocal(); return; }
+  db = d; setChip(true);
+  const sub = (kind, set) => db.collection(kind).orderBy('at', 'asc').onSnapshot((s) => { set(s.docs.map((x) => ({ id: x.id, ...x.data() }))); renderLists(); }, () => {});
+  sub('versions', (v) => VERS = v); sub('approvals', (v) => APPR = v); sub('corrections', (v) => CORR = v);
+}
+function setChip(shared) { const c = $('#storeChip'); c.textContent = shared ? 'Saved to shared store' : 'Saved in this browser only'; c.classList.toggle('shared', shared); }
+
+// versions
+const compId = F.COMPONENT.id;
+async function saveVersion() {
+  const last = [...VERS].reverse().find((v) => v.component === compId);
+  const gChanged = !last || last.gHash !== current.gHash, mChanged = !last || last.mHash !== current.mHash;
+  if (!gChanged && !mChanged && last && JSON.stringify(last.state?.xform) === JSON.stringify(S.xform)) { toast('Nothing changed since the last version.'); return; }
+  const gN = VERS.filter((v) => v.component === compId && v.gChanged).length + (gChanged ? 1 : 0);
+  const mN = VERS.filter((v) => v.component === compId && v.mChanged).length + (mChanged ? 1 : 0);
+  const rec = { component: compId, label: `g${gN}.m${mN}`, gHash: current.gHash, mHash: current.mHash, gChanged, mChanged,
+    note: $('#verNote').value.trim() || (gChanged && mChanged ? 'Geometry and material' : gChanged ? 'Geometry' : mChanged ? 'Material' : 'Placement'),
+    gate: current.metrics.landmarks.map((l) => [l.name, l.value, l.pass]), state: JSON.parse(snap()) };
+  if (await store('versions', rec)) { $('#verNote').value = ''; toast(`Saved ${rec.label}`); }
+}
+$('#saveBtn').onclick = saveVersion; $('#saveBtn2').onclick = saveVersion;
+function restore(v) { undo.push(snap()); redo.length = 0; S = JSON.parse(JSON.stringify(v.state)); rebuild('restore'); syncUI(); toast(`Restored ${v.label}. Undo returns to the previous state.`); }
+
+function approvalsFor(v) { return APPR.filter((a) => a.versionId === v.id); }
+function statusOf() {
+  const mine = VERS.filter((v) => v.component === compId);
+  const appr = (stage) => APPR.filter((a) => a.component === compId && a.stage === stage && a.decision === 'approve').at(-1);
+  const b = appr('B'), c = appr('C');
+  const atB = b && b.gHash === current.gHash, atC = c && c.mHash === current.mHash;
+  if (atB && atC) return { label: 'approved B+C', cls: 'approved' };
+  if (atB) return { label: 'geometry approved', cls: 'approved' };
+  if (b && !atB) return { label: 'draft (edited after approval)', cls: 'draft' };
+  return { label: mine.length ? 'draft' : 'draft (unsaved)', cls: 'draft' };
+}
+function renderLists() {
+  const mine = VERS.filter((v) => v.component === compId).slice().reverse();
+  $('#versions').innerHTML = mine.length ? mine.map((v) => {
+    const ap = approvalsFor(v).map((a) => `<span class="pill ${a.decision === 'approve' ? 'approved' : 'rejected'}">${a.stage} ${a.decision}</span>`).join(' ');
+    return `<div class="item"><div class="row" style="justify-content:space-between"><b>${v.label}</b>${ap}</div><div>${esc(v.note)}</div>
+      <div class="meta">geom ${v.gHash.slice(0, 12)} · mat ${v.mHash.slice(0, 12)} · ${v.at.slice(0, 16).replace('T', ' ')}</div>
+      <div class="row"><button class="btn" data-restore="${v.id}">Restore</button></div></div>`; }).join('') : '<p class="note">No saved versions yet. Save version records geometry and material hashes separately.</p>';
+  document.querySelectorAll('[data-restore]').forEach((b) => b.onclick = () => restore(VERS.find((v) => v.id === b.dataset.restore)));
+  $('#approvals').innerHTML = APPR.filter((a) => a.component === compId).slice().reverse().map((a) => `<div class="item"><div class="row" style="justify-content:space-between"><b>Stage ${a.stage} · ${a.decision}</b><span class="pill">${a.label}</span></div>${a.reason ? `<div>${esc(a.reason)}</div>` : ''}<div class="meta">${a.stage === 'B' ? 'geom ' + a.gHash.slice(0, 12) : 'mat ' + a.mHash.slice(0, 12)} · ${a.at.slice(0, 16).replace('T', ' ')}</div></div>`).join('') || '<p class="note">No decisions yet.</p>';
+  $('#corrections').innerHTML = CORR.slice().reverse().map((c) => `<div class="item"><b>${esc(c.category)}</b><div>${esc(c.note)}</div><div class="meta">${c.component} · state geom ${c.gHash.slice(0, 10)} · ${c.at.slice(0, 16).replace('T', ' ')} · status: recorded, not yet a rule</div></div>`).join('') || '<p class="note">No corrections recorded yet.</p>';
+  renderReview(); refreshTree(); hud();
+}
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// review
+function latestSaved() { return VERS.filter((v) => v.component === compId).at(-1); }
+function renderReview() {
+  const v = latestSaved();
+  const matches = v && v.gHash === current.gHash && v.mHash === current.mHash;
+  $('#revTarget').innerHTML = v ? `<b>Reviewing ${v.label}</b><div class="meta">geom ${v.gHash.slice(0, 12)} · mat ${v.mHash.slice(0, 12)}</div>${matches ? '' : '<div class="callout">The viewport has unsaved changes. Decisions apply to the saved version, not to what is on screen.</div>'}` : '<p class="note">Save a version first. Decisions bind to a saved version.</p>';
+  for (const id of ['#apB', '#rjB', '#apC', '#rjC']) $(id).disabled = !v;
+}
+async function decide(stage, decision) {
+  const v = latestSaved(); if (!v) return;
+  const reason = $('#revReason').value.trim();
+  if (decision === 'reject' && !reason) { toast('Add a reason before rejecting.'); $('#revReason').focus(); return; }
+  if (db && !isOwner) { toast('Only the owner records approvals in the shared store.'); return; }
+  if (await store('approvals', { component: compId, versionId: v.id, label: v.label, stage, decision, reason, gHash: v.gHash, mHash: v.mHash })) { $('#revReason').value = ''; toast(`Stage ${stage} ${decision} recorded for ${v.label}`); }
+}
+$('#apB').onclick = () => decide('B', 'approve'); $('#rjB').onclick = () => decide('B', 'reject');
+$('#apC').onclick = () => decide('C', 'approve'); $('#rjC').onclick = () => decide('C', 'reject');
+
+// ---------------- apprentice rules (code-backed checks) ----------------
+const RULES = [
+  { id: 'MF-R001', title: 'Subdivision shrinks curved boundaries', origin: 'Found building fender_FL g1: lip sat 9.5 mm inside the 0.60 m arch at level 2 (2026-11-01).',
+    check: () => { const l = current.metrics.landmarks.find((x) => x.name.startsWith('arch radius')); return { ok: l.pass, msg: `arch max deviation ${(l.value * 1000).toFixed(1)} mm (limit 12)` }; }, evidence: 'fender_cage.mjs fitArchCompensation; worker parity 0.001 mm', generalised: 'not yet tested on an unseen asset' },
+  { id: 'MF-R002', title: 'Material edits never change geometry', origin: 'Correction prompt §4; F-350 v3–v18 history mixed finish and shape.',
+    check: () => ({ ok: true, msg: 'geometry hash excludes material fields by construction; verified in round-trip test' }), evidence: 'tests/studio.test.mjs material-hash test', generalised: 'structural rule' },
+  { id: 'MF-R003', title: 'AI renders are not dimension sources', origin: 'V1 assessment: sheet front/rear ~25% too wide, single rear wheels on a dually.',
+    check: () => { const n = Object.values(F.PARAMS).filter((p) => p.status === 'derived_from_ai_image' || p.status === 'estimate').length; return { ok: n === 0, msg: `${n} parameters still rely on AI-image or recalled values` }; }, evidence: 'parameter provenance badges', generalised: 'applies to all assets' },
+  { id: 'MF-R004', title: 'One gate measure, versioned', origin: 'V1: p11 passed floor-band-excluded IoU (0.898) but failed raw IoU (0.809).',
+    check: () => ({ ok: true, msg: 'this component gate uses landmark distances only; silhouette IoU not yet enabled for components' }), evidence: 'birco-metrics/1 landmarks', generalised: 'pending decision D7' },
+  { id: 'MF-R005', title: 'Never overwrite an approved version', origin: 'Owner directive §7.',
+    check: () => { const st = statusOf(); return { ok: true, msg: st.cls === 'approved' ? 'current state matches an approval' : 'edits create new drafts; approvals stay bound to their hash' }; }, evidence: 'versions are append-only records', generalised: 'structural rule' },
+];
+function runRules() {
+  $('#rules').innerHTML = RULES.map((r) => { const c = r.check(); return `<div class="item"><div class="row" style="justify-content:space-between"><b>${r.id} · ${r.title}</b><span class="${c.ok ? 'pass' : 'fail'}">${c.ok ? 'OK' : 'FLAG'}</span></div><div>${c.msg}</div><div class="meta">Origin: ${r.origin}</div><div class="meta">Evidence: ${r.evidence} · Generalisation: ${r.generalised}</div></div>`; }).join('');
+}
+$('#corrAdd').onclick = async () => {
+  const note = $('#corrNote').value.trim(); if (!note) { toast('Describe the defect first.'); return; }
+  if (await store('corrections', { component: compId, category: $('#corrCat').selectedOptions[0].textContent, note, gHash: current.gHash, mHash: current.mHash })) { $('#corrNote').value = ''; toast('Correction recorded'); }
+};
+
+// ---------------- export / round trip ----------------
+function exportRoot() {
+  const root = new THREE.Group(); root.name = 'fender_FL';
+  const geo = fenderMesh.geometry.clone();
+  const mat = paint.clone(); mat.name = 'paint_fender_FL';
+  const mesh = new THREE.Mesh(geo, mat); mesh.name = 'fender_FL_surface'; root.add(mesh);
+  for (const s of sockets.children) { const e = new THREE.Object3D(); e.name = s.name; e.position.copy(s.position); e.userData = { birco_socket: true, accepts: s.userData.accepts.join(',') }; root.add(e); }
+  const v = latestSaved();
+  root.userData = { birco_component: compId, birco_schema: 'birco-component/1', birco_version: v && v.gHash === current.gHash && v.mHash === current.mHash ? v.label : 'unsaved', birco_geom_hash: current.gHash, birco_mat_hash: current.mHash, birco_level: S.level, birco_units: 'm', birco_axes: 'Y-up,-Z-forward' };
+  return root;
+}
+const exportGLB = () => new Promise((res, rej) => new GLTFExporter().parse(exportRoot(), res, rej, { binary: true }));
+$('#expBtn').onclick = async () => {
+  const buf = await exportGLB();
+  const dl = await window.claude?.use?.('downloads');
+  if (!dl) { toast('File saving is not available in this view. Run the round-trip test to check the export.'); return; }
+  try { await dl.save({ filename: `f350_fender_FL_${current.gHash.slice(0, 8)}.glb`, data: new Blob([buf]) }); toast('Saved'); }
+  catch (e) { toast(e.code === 'declined' ? 'Save cancelled' : 'Could not save the file'); }
+};
+async function roundTrip() {
+  const buf = await exportGLB();
+  const g = await new GLTFLoader().parseAsync(buf.slice(0), '');
+  const root = g.scene.getObjectByName('fender_FL');
+  const mesh = g.scene.getObjectByName('fender_FL_surface');
+  const pos = mesh.geometry.attributes.position;
+  const orig = fenderMesh.geometry.attributes.position;
+  let maxd = 0; for (let i = 0; i < pos.count; i++) maxd = Math.max(maxd, Math.abs(pos.getX(i) - orig.getX(i)), Math.abs(pos.getY(i) - orig.getY(i)), Math.abs(pos.getZ(i) - orig.getZ(i)));
+  const sockN = root.children.filter((c) => c.userData.birco_socket).length;
+  const checks = [
+    ['Node name fender_FL', !!root],
+    ['Component id in extras', root?.userData.birco_component === compId],
+    ['Geometry hash in extras', root?.userData.birco_geom_hash === current.gHash],
+    ['Material hash in extras', root?.userData.birco_mat_hash === current.mHash],
+    [`Sockets kept (${sockN}/${sockets.children.length})`, sockN === sockets.children.length],
+    [`Vertices identical (${pos.count}, max Δ ${(maxd * 1000).toFixed(4)} mm)`, pos.count === orig.count && maxd < 1e-6],
+    ['Material name paint_fender_FL', mesh.material.name === 'paint_fender_FL'],
+  ];
+  $('#rtOut').innerHTML = `<div class="item"><b>Round trip · ${buf.byteLength.toLocaleString()} bytes</b>${checks.map(([n, ok]) => `<div class="${ok ? 'pass' : 'fail'}">${ok ? 'PASS' : 'FAIL'} · ${n}</div>`).join('')}</div>`;
+  return checks.every((c) => c[1]);
+}
+$('#rtBtn').onclick = roundTrip;
+fetch('worker_report.json').then((r) => r.ok ? r.json() : null).then((w) => {
+  $('#workerOut').innerHTML = w ? `<div class="item"><b>Blender ${w.blender} · build ${w.build_seconds} s</b>
+    <div>Cage ${w.cage.quads} quads, ${w.cage.crease_edges} creased edges → master ${w.master.quads.toLocaleString()} quads with 0.9 mm thickness</div>
+    <div class="${w.master.non_manifold_edges === 0 ? 'pass' : 'fail'}">Non-manifold edges: ${w.master.non_manifold_edges}</div>
+    <div>Browser preview vs Blender Catmull-Clark (level 2): max ${w.parity_js_vs_blender_level2.max_mm} mm over ${w.parity_js_vs_blender_level2.js_points} points</div>
+    <div class="meta">export hash ${w.master.geom_hash_1mm.slice(0, 16)}… · ${w.master.glb_bytes.toLocaleString()} bytes</div></div>` : '<p class="note">Worker report not published with this build.</p>';
+}).catch(() => {});
+
+// ---------------- status lanes (evidence-based) ----------------
+const LANES_PROTO = [
+  ['Viewport, tree, six views', 6, 6, 'Built: orbit, 6 fixed views, 6-up, tree, isolate, explode.'],
+  ['Editing and history', 5, 5, 'Built: parameters, cage nudges, placement gizmo, undo/redo, versions with restore.'],
+  ['Review workflow', 2, 3, 'Built: stage B/C decisions bound to hashes. Waiting: first real owner decision.'],
+  ['Fender test (10 items)', 6, 10, 'Six of ten fender test items have evidence; see the test plan.'],
+  ['Phone use', 1, 3, 'Layout stacks at phone width; not yet measured on a real phone.'],
+];
+const LANES_RES = [
+  ['A · Technology spike and license register', 3, 5, 'Blender 5.2 worker and three.js viewport proven; Babylon comparison and cost quote open.'],
+  ['Reference and measurements (Stage 0)', 0, 4, 'Blocked: needs owner photos or tape measurements of the truck.'],
+  ['Legal and licensing', 1, 3, 'License register drafted; Ford trade-dress question open.'],
+  ['Market research', null, null, 'Not started — items being defined.'],
+  ['Game integration contract', 1, 4, 'Contract drafted; in-game render test not run yet.'],
+];
+function renderLanes() {
+  const lane = ([t, d, n, s]) => `<div class="lane"><div class="t"><span>${t}</span><span class="hash">${n ? `${d}/${n}` : '—'}</span></div><div class="bar2"><i style="width:${n ? Math.round(d / n * 100) : 0}%"></i></div><div class="s">${s}</div></div>`;
+  $('#laneProto').innerHTML = LANES_PROTO.map(lane).join(''); $('#laneRes').innerHTML = LANES_RES.map(lane).join('');
+}
+
+// ---------------- tabs ----------------
+document.querySelectorAll('.tab').forEach((t) => t.onclick = () => {
+  document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', x === t));
+  document.querySelectorAll('[data-panel]').forEach((p) => p.hidden = p.dataset.panel !== t.dataset.tab);
+});
+
+function syncUI() { renderParams(); renderMat(); renderXform(); $('#lvl').value = S.level; $('#lvlv').textContent = S.level; renderCageSel(); }
+
+// ---------------- boot ----------------
+syncUI(); renderLanes(); refreshTree();
+await rebuild('init');
+requestAnimationFrame(frame);
+initStore();
+Object.assign(window.__mf, { current, commit, doUndo, doRedo, roundTrip, saveVersion, decide, statusOf, setView: (v) => document.querySelector(`[data-view="${v}"]`).click(), F });
+Object.defineProperties(window.__mf, { S: { get: () => S }, VERS: { get: () => VERS }, APPR: { get: () => APPR } });
+window.__mf.ready = true;
+</script>

@@ -1,0 +1,108 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://birco/modelforge/schemas/birco-component-1.schema.json",
+ "title": "birco-component/1",
+ "type": "object",
+ "required": [
+  "id",
+  "version",
+  "class",
+  "params",
+  "geom_hash",
+  "sockets",
+  "status"
+ ],
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "version": {
+   "type": "string"
+  },
+  "class": {
+   "enum": [
+    "base",
+    "upgrade",
+    "hidden"
+   ]
+  },
+  "params": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "v",
+     "status"
+    ],
+    "properties": {
+     "v": {
+      "type": "number"
+     },
+     "unit": {
+      "type": "string"
+     },
+     "src": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "owner_measured",
+       "manufacturer",
+       "derived_from_ai_image",
+       "estimate",
+       "modeler_choice",
+       "unknown"
+      ]
+     }
+    }
+   }
+  },
+  "cage_file": {
+   "type": "string"
+  },
+  "geom_hash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "material_set": {
+   "type": "string"
+  },
+  "sockets": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "pos"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "pos": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "accepts": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "status": {
+   "enum": [
+    "draft",
+    "candidate",
+    "approved",
+    "locked"
+   ]
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "modelforge-worker-report/1",
+ "component": "f350.fender_FL",
+ "blender": "5.2.3 LTS",
+ "cage": {
+  "quads": 100,
+  "verts": 121,
+  "crease_edges": 30
+ },
+ "master": {
+  "tris": 6720,
+  "quads": 3360,
+  "non_manifold_edges": 0,
+  "extent_m": {
+   "x": 0.112,
+   "z_len": 1.5302,
+   "height": 1.0479
+  },
+  "geom_hash_1mm": "88c7743679b9887d7fed33358698f54916c2bd4e9b2cb07e41b6b71a1d8b69d6",
+  "glb_bytes": 123596
+ },
+ "parity_js_vs_blender_level2": {
+  "js_points": 1681,
+  "blender_points": 1681,
+  "max_mm": 0.001,
+  "mean_mm": 0.0002
+ },
+ "build_seconds": 0.11,
+ "render_seconds": 7.9
+}
