@@ -1,6 +1,13 @@
 # BIRCO ModelForge: status (updated 2026-11-02, photo-to-3D proof of concept)
 
 STATUS:
+- 2026-11-02 night, V2 review (not approved) -> hood benchmark (docs/HOOD_BENCHMARK.md, evidence/hood_bench/):
+  hood rebuilt as one parametric surface (12 named parameters) fitted to BOTH real photos through a joint camera solve with
+  left/right symmetry; scale from published body width (wheelbase alone cannot fix it: 14% swing). Front width 121 +/- 5 cm
+  (V2: 76), length 108 +/- 4 cm, rear width 188 cm (least certain). Lands on the marked hood edges within 0.1-0.9 cm median
+  (V2: 2-19 cm); photo A's seam predicted within 0.7 cm when held out. Edit inside the 64-part assembly changes the hood
+  only. `tests/hood_bench_test.py` 8/8. Unresolved: absolute scale source, rear width, length/profile rest on one curve
+  each, raised centre/scoop/louvres not modelled. Not approved; not released.
 - Direction (Edgar, 2026-11-02): ModelForge is an automated image-to-3D platform. Manual measurements and extra photos are
   no longer prerequisites; the fender measurement request F1-F6 is withdrawn.
 - Photo-to-3D proof of concept on branch `photo-to-3d-poc` (prototype only, not a release, not an approved master):

@@ -114,6 +114,9 @@
     "outline 0.8 points lower than v1",
     "not approved"
    ]
+  },
+  "hood": {
+   "note": "<b>Hood benchmark (not approved).</b> Fitted to both real photos (2024 passenger front, 2026 driver side) through a joint camera solve with left/right symmetry. Front width 121 \u00b1 5 cm, length 108 \u00b1 4 cm, rear width 188 cm (least certain: 181\u2013238), crown 11.5 \u00b1 1.8 cm. Lands on the marked hood edges within 0.1\u20130.9 cm median; photo A's seam predicted within 0.7 cm when left out of the fit. Scale rests on the published 79.9 in body width (wheelbase alone would make it 14% smaller). Not modelled yet: raised centre, scoop, louvres. Use Display \u2192 clay / wireframe to judge the geometry. Details: docs/HOOD_BENCHMARK.md."
   }
  }
 }
