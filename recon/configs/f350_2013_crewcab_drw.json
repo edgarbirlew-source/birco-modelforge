@@ -2,15 +2,183 @@
  "asset": "f350_2013_crewcab_drw_owner",
  "backend": "TRELLIS (firtoz/trellis multi-image, Replicate run from car-game branch vehicle-assets-f350, raw/multiview/trellis1_mv_s090_steps25)",
  "mesh": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/trellis1_mv_s090_steps25.glb",
- "refs": {"left": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/left.png", "right": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/right.png", "front": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/front.png", "rear": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/rear.png", "top": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/top.png"},
+ "refs": {
+  "left": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/left.png",
+  "right": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/right.png",
+  "front": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/front.png",
+  "rear": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/rear.png",
+  "top": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/top.png"
+ },
  "spec": {
-  "wheelbase_m": {"value": 4.369, "confidence": "published, secondary source", "source": "motormatchup.com 2013 F-350 Lariat 4x4 Crew Cab 8ft box 172 in WB DRW: wheelbase 172 in"},
-  "check_length_m": {"value": 6.680, "source": "same page: 263 in (stock bumpers; owner truck has aftermarket bumper)"},
-  "check_width_m": {"value": 2.438, "source": "same page: 96 in (body, without tow mirrors)"},
-  "check_height_m": {"value": 2.029, "source": "same page: 79.9 in (stock; owner truck is lifted on larger tyres)"},
+  "wheelbase_m": {
+   "value": 4.369,
+   "confidence": "published, secondary source",
+   "source": "motormatchup.com 2013 F-350 Lariat 4x4 Crew Cab 8ft box 172 in WB DRW: wheelbase 172 in"
+  },
+  "check_length_m": {
+   "value": 6.68,
+   "source": "same page: 263 in (stock bumpers; owner truck has aftermarket bumper)"
+  },
+  "check_width_m": {
+   "value": 2.438,
+   "source": "same page: 96 in (body, without tow mirrors)"
+  },
+  "check_height_m": {
+   "value": 2.029,
+   "source": "same page: 79.9 in (stock; owner truck is lifted on larger tyres)"
+  },
   "vin": "1FT8W3DT2DEA15681 (2013, crew cab DRW 4x4 per pattern decode)"
  },
- "part_defaults": {"beltline_v": 0.64, "hood_rear_u": 0.29, "bumper_depth_u": 0.04, "rear_bumper_u": 0.965, "bumper_top_v": 0.47,
-                   "_basis": "estimated by eye from the side reference photo (not yet automated); seams and wheels are detected automatically"},
- "edit": {"flare_m": 0.030}
+ "part_defaults": {
+  "beltline_v": 0.64,
+  "hood_rear_u": 0.29,
+  "bumper_depth_u": 0.04,
+  "rear_bumper_u": 0.965,
+  "bumper_top_v": 0.47,
+  "_basis": "estimated by eye from the side reference photo (not yet automated); seams and wheels are detected automatically"
+ },
+ "edit": {
+  "flare_m": 0.03
+ },
+ "landmarks_px": {
+  "_basis": "marked by eye on the reference sheet views front.png and left.png (estimated, not detected); pixel coordinates of the original crops",
+  "grille_open_front": [
+   163,
+   100,
+   312,
+   148
+  ],
+  "grille_outer_front": [
+   155,
+   94,
+   320,
+   154
+  ],
+  "grille_bars_row_front": [
+   114,
+   131
+  ],
+  "badge_centre_front": [
+   238,
+   125
+  ],
+  "badge_size_px_front": [
+   46,
+   20
+  ],
+  "headlamp_front": [
+   114,
+   94,
+   145,
+   151
+  ],
+  "bullbar_front": [
+   [
+    155,
+    166
+   ],
+   [
+    172,
+    142
+   ],
+   [
+    303,
+    142
+   ],
+   [
+    320,
+    166
+   ]
+  ],
+  "roof_lights_cols_front": [
+   179,
+   215,
+   238,
+   261,
+   296
+  ],
+  "mirror_cols_front": [
+   [
+    80,
+    110
+   ],
+   [
+    367,
+    396
+   ]
+  ],
+  "mirror_rows_front": [
+   54,
+   89
+  ],
+  "mirror_cols_side": [
+   148,
+   165
+  ],
+  "cowl_side": [
+   121,
+   88
+  ],
+  "roof_front_side": [
+   179,
+   49
+  ],
+  "beltline_row_side": 99,
+  "arch_top_row_side": [
+   128,
+   124
+  ],
+  "cap_window_cols_side": [
+   345,
+   488
+  ],
+  "cap_window_rows_side": [
+   56,
+   86
+  ],
+  "taillamp_rows_side": [
+   104,
+   135
+  ],
+  "step_cols_side": [
+   135,
+   320
+  ],
+  "step_row_side": 178,
+  "handle_cols_side": [
+   227,
+   300
+  ],
+  "handle_row_side": 111,
+  "front_row_anchors": [
+   [
+    76.5,
+    92
+   ],
+   [
+    151,
+    136
+   ]
+  ],
+  "rear_bumper_cols_side": [
+   505,
+   527
+  ],
+  "rear_bumper_rows_side": [
+   147,
+   167
+  ],
+  "front_bumper_cols_side": [
+   3,
+   40
+  ],
+  "front_bumper_rows_side": [
+   136,
+   174
+  ],
+  "front_bumper_cols_front": [
+   100,
+   375
+  ]
+ }
 }

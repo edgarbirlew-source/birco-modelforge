@@ -156,3 +156,16 @@ Unverified tool names: the Rodin API host, and whether Rodin, Tripo or Meshy are
 [45] https://github.com/DepthAnything/Depth-Anything-V2 · [46] https://github.com/YvanYin/Metric3D ·
 [47] https://github.com/apple/ml-depth-pro/blob/main/LICENSE · [48] https://github.com/apple/ml-depth-pro ·
 [49] https://github.com/sunset1995/HorizonNet · [50] https://github.com/zhigangjiang/LGT-Net · [51] https://github.com/ywyue/RoomFormer
+
+## Real-photo check (2026-11-02 evening)
+
+Owner photo 20241127 (real, passenger side, three-quarter front; derived cut-out from car-game branch
+vehicle-assets-f350). `recon/photo_fit.py` solves a camera per model to maximise outline overlap, then scores it.
+
+| Model | Outline overlap | Evidence |
+|---|---|---|
+| Lofted body + modelled parts (`recon/loft_recon.py`) | 92.0% | evidence/real_photo/loft_fit.json, loft_overlay.jpg, photo_view_loft.jpg |
+| Silhouette hull (`recon/hull_recon.py`) | 89.3% | evidence/real_photo/hull_fit.json, hull_overlay.jpg |
+
+Outline overlap is necessary, not sufficient. The side-by-side render shows what the number hides: the lofted hood sits
+too high and flat at the nose, grille and headlamps are undersized, and the side panels are wavy. Not approved.

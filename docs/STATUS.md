@@ -27,24 +27,41 @@ STATUS:
   the sheet's views disagree). Fender flare edit: 23 other components byte-identical. `tests/recon_hull_test.py` 14/14.
   Viewer with photo overlays and A/B selection: https://claude.ai/artifact/2hPkiRrA2J5hxMqDj2tL4K (v2).
   Still wrong: hood and front-fender tops uneven; lights/grille are texture not relief; wells/underbody generic.
+- 2026-11-02 evening, owner directive P1-P5 (F-350 corrections, automated inference, all categories, real photos):
+  - P1 automated inference `recon/inference.py`: submit, poll, download and continue the pipeline for Replicate, fal,
+    Hugging Face Space and an own GPU worker; spend cap default $0 (paid runs refused before any request).
+    Mock test 13/13. Cost/quality comparison: docs/INFERENCE_PROVIDERS.md. Real services untested: hosts blocked here.
+  - P2 lofted F-350 `recon/loft_recon.py`: body lofted from the sheet views, symmetric (0.1 mm); grille recessed 9 cm
+    with surround, mesh and bars; headlamp pockets with housings, projectors, lenses, DRL; hood louvres cut through and
+    scoop; fender flares; dually rims (deep-dish outer, inner) with hand holes, hubs, lugs; 64 parts.
+    `tests/recon_loft_test.py` 15/15. Real owner photo outline overlap 92.0% (previous hull 89.3%).
+    Still wrong (visible in evidence/real_photo/photo_view_loft.jpg): hood too high and flat at the nose, grille and
+    headlamps undersized, side panels wavy, cap shape approximate. NOT APPROVED, NOT RELEASED to the game.
+  - P3 one workflow `recon/workflow.py`: vehicle (loft), room (vanishing points), object/furniture/equipment/prop
+    (silhouette carving + slab/member split), scenery reported unavailable. `tests/workflow_test.py` 8/9 + 1 known
+    defect (3-legged stool gets phantom legs). Object photos are SYNTHETIC.
+  - P4 workbench prototype https://claude.ai/artifact/43noZQ8s7DW4XjiMZ14SQV (source studio/workbench): photo upload,
+    in-browser reconstruction, component pick and edit, undo/redo, save, reopen, GLB export. Browser check 9/10 + 1 known
+    defect (vehicle wheels not split by the quick in-browser carve). `tests/workbench_check.js`.
 - `recon/providers.py`: provider-independent backends (built-in hull, file, Replicate, self-hosted TRELLIS.2, SF3D);
   only the built-in one can run here.
 
 Tracks:
-- Interactive prototype: F-350 viewer v2, ProPorMit Design prototype v3.
-- Reconstruction research: docs/RECONSTRUCTION_EVAL.md; GPU-host price comparison not done yet.
+- Interactive prototype: ModelForge Workbench v1, F-350 viewer v2, ProPorMit Design prototype v3.
+- Reconstruction research: docs/RECONSTRUCTION_EVAL.md, docs/INFERENCE_PROVIDERS.md; lofted F-350 92.0% real-photo outline.
 - Architectural integration: synthetic rooms only; real-photo validation set not collected.
 - Production readiness: none; nothing deployed or authorised.
 
 BLOCKER:
-- Image-to-3D inference cannot run from this environment: huggingface.co and api.replicate.com are blocked, there is no
-  GPU, and no REPLICATE_API_TOKEN / HF_TOKEN secret. New photos cannot be turned into new meshes until one is opened.
+- Automated AI inference cannot reach any provider from this environment (api.replicate.com, huggingface.co, fal and
+  tripo time out), there is no GPU, and no provider token. Spend cap is $0, so paid runs are refused by design.
 - AgentBridge has no ModelForge entry; this work used in-session subagents.
 
 NEXT ACTION:
-- Open network access to Replicate (or Hugging Face) plus a token, then run multi-view TRELLIS.2 on the F-350 photos and
-  feed it through the same pipeline; learned part segmentation to replace hand-set cut planes.
-- Rooms: reject furniture/rug lines, lens-distortion correction, test on real photos.
+- Owner: either (a) allow api.replicate.com + replicate.delivery, add REPLICATE_API_TOKEN, set MODELFORGE_SPEND_CAP_USD
+  (e.g. 2 = about 25 TRELLIS runs at $0.07), or (b) allow huggingface.co + *.hf.space for the free Space route.
+- Then: run multi-view TRELLIS on the real owner photos, use it as the guide for the loft (hood and grille heights),
+  re-score on the real photo, owner geometry review. Rooms: real-photo test set.
 
 ---
 ## Identifiers (verified by readback)

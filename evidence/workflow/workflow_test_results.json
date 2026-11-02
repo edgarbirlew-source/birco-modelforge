@@ -1,0 +1,71 @@
+{
+ "test": "category-independent workflow",
+ "passed": 8,
+ "known_defects": 1,
+ "total": 9,
+ "results": [
+  {
+   "name": "object/SYNTHETIC_table: dimensions within 3% of the true size",
+   "pass": true,
+   "status": "PASS",
+   "detail": "{'width_m': np.float64(0.003), 'height_m': np.float64(0.0), 'depth_m': np.float64(0.0)}",
+   "known_defect": null
+  },
+  {
+   "name": "object/SYNTHETIC_table: split into 5 components (top/seat + legs)",
+   "pass": true,
+   "status": "PASS",
+   "detail": "['body', 'leg_1', 'leg_2', 'leg_3', 'leg_4']",
+   "known_defect": null
+  },
+  {
+   "name": "object/SYNTHETIC_table: GLB reopens with every component",
+   "pass": true,
+   "status": "PASS",
+   "detail": "",
+   "known_defect": null
+  },
+  {
+   "name": "object/SYNTHETIC_stool: dimensions within 3% of the true size",
+   "pass": true,
+   "status": "PASS",
+   "detail": "{'width_m': np.float64(0.006), 'height_m': np.float64(0.0), 'depth_m': np.float64(0.006)}",
+   "known_defect": null
+  },
+  {
+   "name": "object/SYNTHETIC_stool: split into 4 components (top/seat + legs)",
+   "pass": false,
+   "status": "KNOWN-DEFECT",
+   "detail": "['body', 'leg_1', 'leg_2', 'leg_3', 'leg_4', 'leg_5', 'leg_6']",
+   "known_defect": "silhouette carving from 3 orthogonal views leaves phantom legs where an odd number of legs is not resolved by any view; needs more views or an AI guide mesh"
+  },
+  {
+   "name": "object/SYNTHETIC_stool: GLB reopens with every component",
+   "pass": true,
+   "status": "PASS",
+   "detail": "",
+   "known_defect": null
+  },
+  {
+   "name": "scenery: reported as unavailable, nothing faked",
+   "pass": true,
+   "status": "PASS",
+   "detail": "",
+   "known_defect": null
+  },
+  {
+   "name": "room: same workflow entry runs the room method",
+   "pass": true,
+   "status": "PASS",
+   "detail": "",
+   "known_defect": null
+  },
+  {
+   "name": "vehicle: same workflow entry runs the lofted vehicle method",
+   "pass": true,
+   "status": "PASS",
+   "detail": "64",
+   "known_defect": null
+  }
+ ]
+}
