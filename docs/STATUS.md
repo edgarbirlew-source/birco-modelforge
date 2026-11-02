@@ -19,6 +19,23 @@ STATUS:
 - Shared core 0.2.0, Vehicle Studio 16/16, ProPorMit Design prototype record test 37/37 unchanged.
 - ProPorMit production and the game are unchanged.
 
+- 2026-11-02 PM, photo-first vehicle reconstruction (`recon/hull_recon.py`, CPU, no AI service, $0):
+  shape carved from the 5 reference outlines as signed-distance fields, scaled from the published wheelbase,
+  parametric wheels with dual rear tyres sized from the photo, photo texture projected per face, 24 components with
+  stable ids. Outline match vs photos (clean, mean): previous AI model 89.9%, new 92.2% (driver side 92.9% -> 98.2%,
+  passenger 92.1% -> 96.6%, rear 84.5% -> 91.5%; front 89.4% -> 87.2% and top 90.9% -> 87.3% are worse because
+  the sheet's views disagree). Fender flare edit: 23 other components byte-identical. `tests/recon_hull_test.py` 14/14.
+  Viewer with photo overlays and A/B selection: https://claude.ai/artifact/2hPkiRrA2J5hxMqDj2tL4K (v2).
+  Still wrong: hood and front-fender tops uneven; lights/grille are texture not relief; wells/underbody generic.
+- `recon/providers.py`: provider-independent backends (built-in hull, file, Replicate, self-hosted TRELLIS.2, SF3D);
+  only the built-in one can run here.
+
+Tracks:
+- Interactive prototype: F-350 viewer v2, ProPorMit Design prototype v3.
+- Reconstruction research: docs/RECONSTRUCTION_EVAL.md; GPU-host price comparison not done yet.
+- Architectural integration: synthetic rooms only; real-photo validation set not collected.
+- Production readiness: none; nothing deployed or authorised.
+
 BLOCKER:
 - Image-to-3D inference cannot run from this environment: huggingface.co and api.replicate.com are blocked, there is no
   GPU, and no REPLICATE_API_TOKEN / HF_TOKEN secret. New photos cannot be turned into new meshes until one is opened.

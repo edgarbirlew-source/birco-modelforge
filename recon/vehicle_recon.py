@@ -253,7 +253,7 @@ def seam_fractions(ref_left, wf):
     return sorted(peaks), {'band_rows': [band.start, band.stop], 'search_u': [round(lo, 3), round(hi, 3)]}
 
 
-def segment(m, wf, seams, spec_parts):
+def segment(m, wf, seams, spec_parts, wheels=True, shell_test=True):
     """Cut the body with planes at photo-detected landmarks. Returns {part_id: Trimesh}. Confidence per seam reported."""
     V = m.vertices; zmin, zmax = V[:, 2].min(), V[:, 2].max(); L = zmax - zmin; Ht = V[:, 1].max()
     zf = lambda u: zmin + u * L                                       # u = 0 front .. 1 rear  (front is -Z)
@@ -280,7 +280,7 @@ def segment(m, wf, seams, spec_parts):
         if sel.sum() == 0: return
         sub = m.submesh([np.nonzero(sel)[0]], append=True); parts[name] = sub
     rem = np.ones(len(m.faces), bool)
-    for nm, c, side in [('wheel_FL', cF, -1), ('wheel_FR', cF, 1), ('wheel_RL', cR, -1), ('wheel_RR', cR, 1)]:
+    for nm, c, side in ([('wheel_FL', cF, -1), ('wheel_FR', cF, 1), ('wheel_RL', cR, -1), ('wheel_RR', cR, 1)] if wheels else []):
         d = np.hypot(face_c[:, 2] - c[0], face_c[:, 1] - c[1])
         sel = rem & (d < R) & (np.sign(face_c[:, 0]) == side) & (np.abs(face_c[:, 0]) > 0.45 * halfW)
         take(sel, nm); rem &= ~sel
@@ -300,7 +300,7 @@ def segment(m, wf, seams, spec_parts):
     bu = np.floor(u / 0.02).astype(int); bv = np.floor(v / 0.03).astype(int); key = bu * 1000 + bv
     ax = np.abs(fc[:, 0]); mx = {}
     for k, a in zip(key, ax): mx[k] = max(mx.get(k, 0.0), a)
-    outer = np.array([a > mx[k] - 0.18 for k, a in zip(key, ax)])
+    outer = np.array([a > mx[k] - 0.18 for k, a in zip(key, ax)]) if shell_test else np.ones(len(fc), bool)
     label = np.empty(len(fc), object)
     for i in range(len(fc)):
         ui, vi, si = u[i], v[i], side[i]
