@@ -1,6 +1,6 @@
 // D1 contract v1 tests (INTEGRATION-CONTRACTS-MODELFORGE-v1 §6). Run: node tests/contract_d1.test.mjs
 import { planToMF, mfToPlan, mintId, ifcGuid, canonical, sha256, VersionStore, memoryBackend } from '../core/mf-core.mjs';
-import { toMeters, fromMeters, validateGeometryRecord } from '../core/mf-validate.mjs';
+import { toMeters, fromMeters, validateGeometryRecord, toleranceMm, DEFAULT_TOLERANCE_MM } from '../core/mf-validate.mjs';
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
 const near = (a, b, t = 1e-9) => Math.abs(a - b) <= t;
@@ -61,4 +61,17 @@ const { frame, ...nof } = rec; ok(validateGeometryRecord(nof).length > 0, 'missi
 ok(validateGeometryRecord({ ...rec, frame: 'c3-unknown' }).length > 0, 'unknown frame rejected');
 ok(validateGeometryRecord({ ...rec, units: 'yd' }).length > 0, 'unknown units rejected');
 
+// 7 v1.1: documented GlobalId rule (SHA-256 of 'birco-ifc:'+mf_id, first 16 bytes, IFC base64) and tolerance defaults
+{
+  const IFC64 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
+  const dig = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('birco-ifc:cmp_test0001'))).slice(0, 16);
+  let n = 0n; for (const x of dig) n = (n << 8n) | BigInt(x);
+  let exp = IFC64[Number(n >> 126n)]; for (let i = 20; i >= 0; i--) exp += IFC64[Number((n >> BigInt(i * 6)) & 63n)];
+  ok(await ifcGuid('cmp_test0001') === exp, 'GlobalId equals documented SHA-256 derivation');
+  ok('0123'.includes((await ifcGuid('cmp_test0001'))[0]), 'GlobalId first char in 0-3 (128-bit IFC encoding)');
+  ok([...await ifcGuid('x')].every((c) => IFC64.includes(c)), 'GlobalId uses IFC base64 alphabet only');
+  ok(await ifcGuid('a') !== await ifcGuid('b'), 'different mf_id gives different GlobalId');
+  ok(toleranceMm({}) === 0.1 && toleranceMm({ tolerance_mm: 0.25 }) === 0.25 && toleranceMm({ tolerance_mm: -1 }) === 0.1, 'tolerance default 0.1 mm, explicit honoured, invalid falls back');
+  ok(DEFAULT_TOLERANCE_MM.architectural === 1.0 && DEFAULT_TOLERANCE_MM.vehicle === 0.5 && DEFAULT_TOLERANCE_MM.game === 1.0, 'domain tolerance defaults as documented');
+}
 console.log(`${pass}/${pass + fail} passed`); process.exit(fail ? 1 : 0);
