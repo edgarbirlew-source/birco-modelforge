@@ -1,0 +1,16 @@
+{
+ "asset": "f350_2013_crewcab_drw_owner",
+ "backend": "TRELLIS (firtoz/trellis multi-image, Replicate run from car-game branch vehicle-assets-f350, raw/multiview/trellis1_mv_s090_steps25)",
+ "mesh": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/trellis1_mv_s090_steps25.glb",
+ "refs": {"left": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/left.png", "right": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/right.png", "front": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/front.png", "rear": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/rear.png", "top": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/top.png"},
+ "spec": {
+  "wheelbase_m": {"value": 4.369, "confidence": "published, secondary source", "source": "motormatchup.com 2013 F-350 Lariat 4x4 Crew Cab 8ft box 172 in WB DRW: wheelbase 172 in"},
+  "check_length_m": {"value": 6.680, "source": "same page: 263 in (stock bumpers; owner truck has aftermarket bumper)"},
+  "check_width_m": {"value": 2.438, "source": "same page: 96 in (body, without tow mirrors)"},
+  "check_height_m": {"value": 2.029, "source": "same page: 79.9 in (stock; owner truck is lifted on larger tyres)"},
+  "vin": "1FT8W3DT2DEA15681 (2013, crew cab DRW 4x4 per pattern decode)"
+ },
+ "part_defaults": {"beltline_v": 0.64, "hood_rear_u": 0.29, "bumper_depth_u": 0.04, "rear_bumper_u": 0.965, "bumper_top_v": 0.47,
+                   "_basis": "estimated by eye from the side reference photo (not yet automated); seams and wheels are detected automatically"},
+ "edit": {"flare_m": 0.030}
+}

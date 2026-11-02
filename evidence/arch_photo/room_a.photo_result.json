@@ -1,0 +1,193 @@
+{
+ "schema": "birco-photo-room-0.1",
+ "method": "single-view metrology (LSD, Manhattan vanishing points, box fit to image gradients, wall rectification)",
+ "units": "ft",
+ "frame": "ppm-plan-ft",
+ "offset_ref": "plan-origin",
+ "rounding": "values rounded to 1 in; err_in is a 1-sigma estimate from a 1 px edge error and the scale-reference error",
+ "W": {
+  "ft": 11,
+  "in": 132,
+  "err_in": 1,
+  "confidence": "high",
+  "basis": "estimated_from_photo"
+ },
+ "D": {
+  "ft": 13,
+  "in": 156,
+  "err_in": 1,
+  "confidence": "high",
+  "basis": "estimated_from_photo"
+ },
+ "H": {
+  "ft": 8.5,
+  "in": 102,
+  "err_in": 1,
+  "confidence": "high",
+  "basis": "estimated_from_photo"
+ },
+ "openings": [
+  {
+   "kind": "window",
+   "wall": "E",
+   "source": "SYNTHETIC_room_a_SW.jpg",
+   "offset": {
+    "ft": 4.5,
+    "in": 54,
+    "err_in": 2,
+    "confidence": "medium",
+    "basis": "estimated_from_photo"
+   },
+   "width": {
+    "ft": 4,
+    "in": 48,
+    "err_in": 1,
+    "confidence": "medium",
+    "basis": "estimated_from_photo"
+   },
+   "height": {
+    "ft": 4,
+    "in": 48,
+    "err_in": 1,
+    "confidence": "medium",
+    "basis": "estimated_from_photo"
+   },
+   "sill": {
+    "ft": 3,
+    "in": 36,
+    "err_in": 1,
+    "confidence": "medium",
+    "basis": "estimated_from_photo"
+   }
+  },
+  {
+   "kind": "door",
+   "wall": "N",
+   "source": "SYNTHETIC_room_a_SW.jpg",
+   "offset": {
+    "ft": 2,
+    "in": 24,
+    "err_in": 2,
+    "confidence": "low",
+    "basis": "estimated_from_photo"
+   },
+   "width": {
+    "ft": 3,
+    "in": 36,
+    "err_in": 1,
+    "confidence": "medium",
+    "basis": "estimated_from_photo"
+   },
+   "height": {
+    "ft": 6.666666666666667,
+    "in": 80,
+    "err_in": 1,
+    "confidence": "high",
+    "basis": "assumed",
+    "note": "scale reference: standard 6'-8\" door height"
+   },
+   "sill": {
+    "ft": 0,
+    "in": 0,
+    "err_in": 0,
+    "confidence": "high",
+    "basis": "assumed",
+    "note": "door bottom at the floor"
+   }
+  }
+ ],
+ "scale_basis": {
+  "reference": "door height",
+  "value_ft": 6.666666666666667,
+  "value": "6'-8\"",
+  "basis": "assumed",
+  "confidence": "medium",
+  "note": "Standard US interior door height, ASSUMED. If the door is really 7'-0\", every dimension is about 5% too small.",
+  "ft_per_unit": [
+   4.9919589786821055,
+   5.001486275362655
+  ],
+  "rel_sigma": [
+   0.002844775695444138,
+   0.006817177625204271
+  ],
+  "cross_check_8ft_ceiling": {
+   "assumption": "ceiling height 8'-0\" (ASSUMED, cross-check only)",
+   "W_ft": 10.317025574562823,
+   "D_ft": 12.199558035818221,
+   "H_ft": 8,
+   "door_height_ft": [
+    6.249230982869295
+   ],
+   "ratio_to_door_basis": 0.9382745885023943
+  }
+ },
+ "assumptions": [
+  "rectangular room, walls plumb and square (Manhattan world)",
+  "principal point at the image centre, square pixels, no lens distortion",
+  "photo taken from the stated corner with both far walls in frame",
+  "openings are the regions that differ from the wall paint; trim and casing are not modelled"
+ ],
+ "views": [
+  {
+   "file": "SYNTHETIC_room_a_SW.jpg",
+   "corner": "SW",
+   "image_size": [
+    1600,
+    1200
+   ],
+   "vp": {
+    "f_px": 533.8838452538126,
+    "inliers": [
+     36,
+     14,
+     10
+    ],
+    "segments": 63
+   },
+   "box_score": 57.76215698592883,
+   "W": 2.2030199209718466,
+   "D": 2.6032726657435474,
+   "H": 1.7096261134572326,
+   "sig": {
+    "W": 0.00802957640485894,
+    "D": 0.010446582836699959,
+    "H": 0.003886756406867059
+   },
+   "visible": {
+    "W": true,
+    "D": true
+   }
+  },
+  {
+   "file": "SYNTHETIC_room_a_NE.jpg",
+   "corner": "NE",
+   "image_size": [
+    1600,
+    1200
+   ],
+   "vp": {
+    "f_px": 533.8930188771492,
+    "inliers": [
+     10,
+     13,
+     12
+    ],
+    "segments": 39
+   },
+   "box_score": 55.25675141299955,
+   "W": 2.1981671083170364,
+   "D": 2.600985914243871,
+   "H": 1.7031355879078256,
+   "sig": {
+    "W": 0.007995315153693807,
+    "D": 0.010426222541484375,
+    "H": 0.0038769305278901385
+   },
+   "visible": {
+    "W": true,
+    "D": true
+   }
+  }
+ ]
+}

@@ -1,27 +1,33 @@
-# BIRCO ModelForge: status (updated 2026-11-01, V3 + C2 prototype v2)
+# BIRCO ModelForge: status (updated 2026-11-02, photo-to-3D proof of concept)
 
 STATUS:
-- C2 integration approved by Edgar on 2026-11-01, for prototype work only. It is not approved for production.
-- Shared core 0.2.0 in `core/`:
-  - stable ids;
-  - IFC GlobalIds derived from the ids;
-  - hash-chained, append-only versions with verify().
-- Vehicle Studio (Test 1): 16/16 browser test.
-- ProPorMit Design prototype v2 (Test 2):
-  - record test 37/37;
-  - full sample-room browser workflow 37/37, which includes phone checks and view-consistency checks to 1/16 in;
-  - evidence in `evidence/arch_room/browser_v2/`;
-  - private prototype at https://claude.ai/artifact/8dQ4Ar8cX9wJhFudzzZSzg (version 2).
+- Direction (Edgar, 2026-11-02): ModelForge is an automated image-to-3D platform. Manual measurements and extra photos are
+  no longer prerequisites; the fender measurement request F1-F6 is withdrawn.
+- Photo-to-3D proof of concept on branch `photo-to-3d-poc` (prototype only, not a release, not an approved master):
+  - Technology evaluation: docs/RECONSTRUCTION_EVAL.md (TRELLIS.2 MIT as the guide-mesh generator, Hunyuan3D-2mv second
+    opinion, SF3D CPU fallback; non-commercial models excluded).
+  - F-350 pipeline `recon/`: an existing AI mesh (TRELLIS, from the earlier approved Replicate run) is scaled from the
+    published wheelbase, corrected by render-and-compare against the owner's 5 reference views (mean silhouette IoU
+    89.1% -> 90.3%), split into 21 parts, given PBR materials. Driver front fender separated, rebuilt as a clean panel
+    (12.6 mm RMS to the AI surface, exact 591 mm arch) and edited with a parametric 30 mm flare; other parts hash-identical.
+    Evidence: evidence/f350_recon/. Viewer: https://claude.ai/artifact/2hPkiRrA2J5hxMqDj2tL4K
+  - Quality, honestly: still lumpy overall; hood and front are rough; part boundaries are planes set by eye. Not Tripo-equivalent.
+  - Room from photos `tools/arch/photo_to_room.py` + `domains/arch/photo_room.mjs`: 3 of 3 SYNTHETIC rooms within
+    tolerance (exact, because renders match the method's assumptions); the cluttered stress room FAILS. Real photos untested.
+    `node tests/photo_room.test.mjs` 61/62 (the 1 failure is that stress room, by design).
+  - ProPorMit Design prototype: "Room from photos" import in the Add tab; browser test 45/45; prototype artifact version 3.
+- Shared core 0.2.0, Vehicle Studio 16/16, ProPorMit Design prototype record test 37/37 unchanged.
 - ProPorMit production and the game are unchanged.
-- These results are prototype tests only. They are not evidence of production readiness.
 
-BLOCKER: Edgar to:
-- send fender measurements F1-F6 and photos (VIN received 2026-11-02, see docs/VEHICLE_IDENTITY.md);
-- authorise production integration later. Not requested yet.
+BLOCKER:
+- Image-to-3D inference cannot run from this environment: huggingface.co and api.replicate.com are blocked, there is no
+  GPU, and no REPLICATE_API_TOKEN / HF_TOKEN secret. New photos cannot be turned into new meshes until one is opened.
+- AgentBridge has no ModelForge entry; this work used in-session subagents.
 
 NEXT ACTION:
-- Vehicle track B1 (direct cage-face editing in the Studio). It is independent of the measurements.
-- Then run ProPorMit's own test suite against a prototype branch before any production integration request.
+- Open network access to Replicate (or Hugging Face) plus a token, then run multi-view TRELLIS.2 on the F-350 photos and
+  feed it through the same pipeline; learned part segmentation to replace hand-set cut planes.
+- Rooms: reject furniture/rug lines, lens-distortion correction, test on real photos.
 
 ---
 ## Identifiers (verified by readback)

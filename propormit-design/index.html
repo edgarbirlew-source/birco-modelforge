@@ -112,6 +112,7 @@ h3:first-child{margin-top:2px}
 .fin span{font-size:11.5px;padding:5px 7px;line-height:1.25;min-height:36px}
 .fin.on{border-color:var(--sky);box-shadow:0 0 0 2px var(--sky-soft)}
 .add{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.photos{display:grid;grid-template-columns:1fr;gap:8px}.photos button{display:flex;flex-direction:column;gap:4px;text-align:left;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;font-size:12.5px;color:inherit}.photos .pp{display:grid;grid-template-columns:1fr 1fr;gap:4px}.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}.pnote{font-size:12px;margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:8px}
 .add button{min-height:44px;text-align:left;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);cursor:pointer;font-size:12.5px}
 .tbl{width:100%;border-collapse:collapse;font-size:12px}
 .tbl td,.tbl th{padding:4px 4px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono)}
@@ -186,6 +187,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import * as C from '../core/mf-core.mjs';
 import * as A from '../domains/arch/room.mjs';
+import * as PR from '../domains/arch/photo_room.mjs';
+const PHOTO_JSON = '../evidence/arch_photo/', PHOTO_IMG = '../fixtures/arch_photos/';
 const { VersionStore, planToMF, mfToPlan, FT, parseFtIn, fmtFtIn } = C;
 
 const $ = (s) => document.querySelector(s);
@@ -317,10 +320,30 @@ function addTab() {
   const ws = selWall ? selWall.side : 'N';
   return `<h3>Add to wall</h3><div class="f"><label for="aWall">Wall</label><select id="aWall">${R.walls.map((w) => `<option value="${w.id}" ${w.side === ws ? 'selected' : ''}>${A.SIDE_LABEL[w.side]}</option>`).join('')}</select></div>
   <h3>Shared library (generic, unverified)</h3><div class="add">${Object.values(A.LIBRARY).map((a) => `<button data-asset="${a.id}"><b>${esc(a.name)}</b><br><span class="mono">${esc(a.ifc)} · ${a.dims_ft.map(ft).join(' x ')}</span></button>`).join('')}</div>
-  <p class="note">A new element gets a new id; nothing else is renumbered. It lands centred on the wall; the checks report any clash so you can move it.</p>`;
+  <p class="note">A new element gets a new id; nothing else is renumbered. It lands centred on the wall; the checks report any clash so you can move it.</p>
+  <h3>Room from photos (ModelForge prototype)</h3>
+  <p class="note">Each sample is two photos from opposite corners, measured offline by the ModelForge photo pipeline. These photos are SYNTHETIC renders; the room box and openings are estimated from them, the metric scale rests on an assumed 6'-8" door. Importing replaces the room as one undoable edit.</p>
+  <div class="photos">${PHOTO_ROOMS.map((r) => `<button data-photo="${r.id}"><span class="pp">${r.views.map((v) => `<img src="${PHOTO_IMG}SYNTHETIC_${r.id}_${v}.jpg" alt="Synthetic photo of ${esc(r.name)} from the ${v} corner" loading="lazy">`).join('')}</span><b>${esc(r.name)}</b></button>`).join('')}</div>
+  ${photoNote ? `<div class="pnote">${photoNote}</div>` : ''}`;
 }
 function bindAdd() {
+  document.querySelectorAll('[data-photo]').forEach((b) => b.onclick = () => importPhoto(b.dataset.photo));
   document.querySelectorAll('[data-asset]').forEach((b) => b.onclick = () => { const { record, id } = A.addHosted(R, b.dataset.asset, $('#aWall').value); sel = id; apply(record, 'add'); toast(`Added ${A.LIBRARY[b.dataset.asset].name}`); });
+}
+const PHOTO_ROOMS = [{ id: 'room_a', name: 'Sample room A', views: ['SW', 'NE'] }, { id: 'room_b', name: 'Sample room B', views: ['SW', 'NE'] }, { id: 'room_c', name: 'Sample room C', views: ['SW', 'NE'] }];
+let photoNote = '';
+async function importPhoto(id) {
+  const meta = PHOTO_ROOMS.find((r) => r.id === id);
+  try {
+    const res = await fetch(`${PHOTO_JSON}${id}.photo_result.json`); if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    const rec = PR.roomFromPhotoResult(json, { synthetic: true, projectId: R.project.id, name: `${meta.name} (from synthetic photos)`, roomName: meta.name });
+    if (!rec.import_check.ok) throw new Error('record failed checks: ' + rec.import_check.failed.map((f) => f.rule).join(', '));
+    sel = null; await apply(rec, 'photo import');
+    const q = (k) => `${ft(rec.room[k])} ±${json[k].err_in} in`;
+    photoNote = `<b>Imported ${esc(meta.name)}</b>: ${q('W')} × ${q('D')}, ceiling ${q('H')}; ${rec.openings.length} openings found. Basis: estimated from photo; scale from an assumed 6'-8" door (${esc(json.scale_basis.confidence)} confidence). Every value is editable; Save version to keep it.`;
+    toast(`Imported ${meta.name} from photos · estimated, not measured`); render();
+  } catch (e) { photoNote = `<b>Import failed</b>: ${esc(e.message)}`; render(); }
 }
 const FIN_LABEL = { floor: 'Floor', walls: 'Walls', cabinet: 'Cabinet fronts', counter: 'Countertop' };
 function finTab() {
