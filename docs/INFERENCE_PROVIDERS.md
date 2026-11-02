@@ -22,7 +22,7 @@ Prices: only values recorded from real runs or the provider's model page on 2026
 
 | Route | Model | Cost per run | Quality evidence we have | Status here |
 |---|---|---|---|---|
-| Replicate | TRELLIS (multi-view, firtoz/trellis) | about $0.07 (2 earlier F-350 runs) | Earlier F-350 mesh: outline match to the AI sheet 89.9% mean; lumpy surfaces; see real-photo row below | Blocked: api.replicate.com times out, no token |
+| Replicate | TRELLIS (multi-view, firtoz/trellis) | about $0.07 (2 earlier F-350 runs) | Earlier F-350 mesh (scaled and corrected): real owner photo outline overlap 90.7%; lumpy surfaces | Blocked: api.replicate.com times out, no token |
 | Replicate | TRELLIS.2 (single image, fishwowater/trellis2) | $0.88 list (one earlier run, 298 s) | One earlier single-image run on file; not scored on the real photo | Blocked, same reason |
 | fal | TRELLIS | not priced (unverified) | none | Blocked; price null, so never submitted |
 | Hugging Face Space | TRELLIS (public Space, ZeroGPU) | $0 (free quota; queue and daily limits) | same model family as Replicate TRELLIS | Blocked: huggingface.co and *.hf.space time out; endpoint name unverified |

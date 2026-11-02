@@ -165,6 +165,7 @@ vehicle-assets-f350). `recon/photo_fit.py` solves a camera per model to maximise
 | Model | Outline overlap | Evidence |
 |---|---|---|
 | Lofted body + modelled parts (`recon/loft_recon.py`) | 92.0% | evidence/real_photo/loft_fit.json, loft_overlay.jpg, photo_view_loft.jpg |
+| Earlier AI mesh (Replicate TRELLIS multi-view, scaled and corrected by vehicle_recon.py) | 90.7% | evidence/real_photo/trellis_fit.json, trellis_overlay.jpg |
 | Silhouette hull (`recon/hull_recon.py`) | 89.3% | evidence/real_photo/hull_fit.json, hull_overlay.jpg |
 
 Outline overlap is necessary, not sufficient. The side-by-side render shows what the number hides: the lofted hood sits
