@@ -1,6 +1,9 @@
 # BIRCO ModelForge: status (updated 2026-11-02, photo-to-3D proof of concept)
 
 STATUS:
+- 2026-11-02 21:25Z directive, whole-object architecture: Phase 1 viability report docs/WHOLE_OBJECT_ARCHITECTURE.md
+  (research only). COLMAP sparse runs on CPU (30-view control 30/30, 0.27 px, evidence/sfm_control/); dense needs CUDA;
+  real photos A+B give 0 verified matches. Plan: global landmark solve -> global template -> shared-curve segmentation.
 - 2026-11-02 night, V2 review (not approved) -> hood benchmark (docs/HOOD_BENCHMARK.md, evidence/hood_bench/):
   hood rebuilt as one parametric surface (12 named parameters) fitted to BOTH real photos through a joint camera solve with
   left/right symmetry; scale from published body width (wheelbase alone cannot fix it: 14% swing). Front width 121 +/- 5 cm
