@@ -29,6 +29,9 @@
    },
    "photo_only_px": 4706,
    "model_only_px": 17557
+  },
+  "v2": {
+   "iou": 0.912
   }
  },
  "tracks": [
@@ -81,5 +84,36 @@
    "AI guide mesh in this environment (all inference hosts time out)",
    "approval of a final asset (owner only)"
   ]
+ },
+ "versions": {
+  "v1": {
+   "iou": 0.92,
+   "lm_median_m": 0.128,
+   "lm_max_m": 0.301,
+   "wavy_mm": 2.1,
+   "penetrations": 5,
+   "warnings": [
+    "panels ripple (2-2.5 mm local waviness on doors and fenders)",
+    "rear bumper buried 12 cm in the tailgate",
+    "mirror heads pass through the door glass",
+    "nose corner about 30 cm from the photo",
+    "not approved"
+   ]
+  },
+  "v2": {
+   "iou": 0.912,
+   "lm_median_m": 0.076,
+   "lm_max_m": 0.304,
+   "wavy_mm": 0.69,
+   "penetrations": 0,
+   "warnings": [
+    "nose still a rounded box: front-top corner about 30 cm from the photo",
+    "hood narrower than the real full-width hood",
+    "grille width unresolved (one oblique photo)",
+    "rear wheel centre and rear door line 15-17 cm off (photo points near the image edge, uncertain)",
+    "outline 0.8 points lower than v1",
+    "not approved"
+   ]
+  }
  }
 }

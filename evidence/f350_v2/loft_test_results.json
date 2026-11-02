@@ -1,0 +1,92 @@
+{
+ "test": "lofted F-350 acceptance (not an approval)",
+ "passed": 17,
+ "total": 17,
+ "results": [
+  {
+   "name": "modelled front-end and body parts exist as separate components",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "wheel FL: tyre, rim and hub are separate",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "wheel FR: tyre, rim and hub are separate",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "wheel RL: tyre, rim and hub are separate",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "wheel RR: tyre, rim and hub are separate",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "rear wheels are duals (2 tyres per side), fronts single",
+   "pass": true,
+   "detail": "{'tyre_FL': 1, 'tyre_RL': 2, 'tyre_RR': 2}"
+  },
+  {
+   "name": "rear dual track is wider than the front track",
+   "pass": true,
+   "detail": "(np.float64(-1.194), np.float64(-0.995))"
+  },
+  {
+   "name": "body is symmetric left/right within 2 mm",
+   "pass": true,
+   "detail": "0.1"
+  },
+  {
+   "name": "paired left/right parts mirror each other within 10 mm",
+   "pass": true,
+   "detail": "{'fender_F': 0.0, 'door_F': 0.0, 'door_R': 0.0, 'bed_': 0.0, 'headlamp_': 0.0, 'flare_F': 0.0, 'flare_R': 0.0, 'mirror_': 0.0}"
+  },
+  {
+   "name": "hood is centred (|xmin + xmax| < 10 mm)",
+   "pass": true,
+   "detail": "[-0.59  0.59]"
+  },
+  {
+   "name": "windshield is centred (|xmin + xmax| < 10 mm)",
+   "pass": true,
+   "detail": "[-0.761  0.761]"
+  },
+  {
+   "name": "cab_upper is centred (|xmin + xmax| < 10 mm)",
+   "pass": true,
+   "detail": "[-0.931  0.931]"
+  },
+  {
+   "name": "underbody is centred (|xmin + xmax| < 10 mm)",
+   "pass": true,
+   "detail": "[-1.104  1.104]"
+  },
+  {
+   "name": "edit (fender_FL flare) leaves every other component unchanged",
+   "pass": true,
+   "detail": "{'part': 'fender_FL', 'flare_m': 0.03, 'vertices_moved': 162, 'of': 1600, 'max_move_mm': 27.34, 'seam_vertices_frozen': 286, 'other_parts_unchanged': True, 'hash_before': 'df81680a61c5fc21', 'hash_after': '9c0f3a1f7f65dff1'}"
+  },
+  {
+   "name": "GLB reopens with every component by name",
+   "pass": true,
+   "detail": "64"
+  },
+  {
+   "name": "no component penetrates another beyond its declared attachment",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "panels are fair: median 12 cm patch residual <= 1.0 mm on doors, fenders, bed sides, hood (clean dome: 0.14 mm)",
+   "pass": true,
+   "detail": "{'door_FL': 0.55, 'door_FR': 0.56, 'door_RL': 0.39, 'door_RR': 0.41, 'fender_FL': 0.91, 'fender_FR': 0.85, 'bed_L': 0.84, 'bed_R': 0.84, 'hood': 0.59}"
+  }
+ ]
+}

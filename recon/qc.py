@@ -57,6 +57,19 @@ def waviness(m, radius=0.12, centres=400, seed=0):
     return {'patch_rms_median_mm': round(float(np.median(res)), 2), 'patch_rms_p95_mm': round(float(np.percentile(res, 95)), 2), 'patches': int(len(res))}
 
 
+# declared attachments: a mounted part may sit into its host up to the stated depth (fasteners, arms, flanges)
+ATTACH = [(('rim_', 'hub_'), 0.04), (('marker_', 'drl_'), 0.01), (('hood', 'hood_scoop'), 0.03),
+          (('grille_surround', 'front_fascia'), 0.03), (('grille_surround', 'bumper_front'), 0.03), (('grille_surround', 'hood'), 0.01),
+          (('grille_surround', 'fender_F'), 0.01), (('flare_', 'door_F'), 0.02), (('flare_', 'fender_F'), 0.02), (('flare_', 'bed_'), 0.02),
+          (('mirror_', 'cab_glass'), 0.01), (('mirror_', 'door_F'), 0.02), (('roof_lights', 'cab_upper'), 0.006)]
+
+
+def allowed(a, b, depth_m):
+    for (p, q), lim in ATTACH:
+        if ((a.startswith(p) and b.startswith(q)) or (a.startswith(q) and b.startswith(p))) and depth_m <= lim: return True
+    return False
+
+
 def contacts(parts, samples=400, tol=0.004):
     names = [n for n, m in parts.items() if m.is_watertight and len(m.faces) > 20]
     bounds = {n: parts[n].bounds for n in parts}
@@ -122,6 +135,8 @@ def run(glb, photo=None, fitp=None):
     rep['fairness'] = {n: v for n, v in pan.items() if v}
     if rep['fairness']: rep['fairness_median_mm'] = float(np.median([v['patch_rms_median_mm'] for v in rep['fairness'].values()]))
     rep['penetrations'] = contacts(parts)
+    for x in rep['penetrations']: x['declared_attachment'] = allowed(x['part'], x['inside'], x['max_depth_mm'] / 1000)
+    rep['unintended_penetrations'] = [x for x in rep['penetrations'] if not x['declared_attachment']]
     if photo:
         rgba = cv2.imread(photo, cv2.IMREAD_UNCHANGED); fit = json.load(open(fitp))
         fa = feature_alignment(parts, rgba, fit)

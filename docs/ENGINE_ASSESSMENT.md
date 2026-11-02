@@ -40,6 +40,7 @@ Measurements below come from runs in this session; files are under `evidence/ass
    - Measured on the real 2024 photo, the lofted model has 92.0% outline overlap.
    - The same model puts 13 hand-marked features a **median of 12 cm** from where they are in the photo (worst 18 cm), even with the camera re-solved on those features.
    - The hood front corner sits **12 to 17 cm too high**.
+   - **Correction (later the same evening):** the hood-corner figure came from a vertex rule that did not find the body's true front corner. Measured on the body's actual front-top-outer corner, the error is about **30 cm, mostly sideways and forward rather than vertical**: the loft nose is rounded and the hood is narrower than the real full-width hood. The other 12 landmarks are unaffected.
    - `recon/landmark_check.py` → evidence/assessment/loft_landmarks.json.
 2. **Overlap is an area score.** A 15 cm error along the hood edge is a few hundred pixels out of 190,000 (about 0.2%). Big errors in small features barely move it.
 3. **The views were not real.** The five views come from an AI-generated sheet. Its views disagree with each other (the front view has perspective the side view lacks), and it does not show the owner's exact truck. Lofting reconciles views that disagree, and the disagreement comes out as ripples.

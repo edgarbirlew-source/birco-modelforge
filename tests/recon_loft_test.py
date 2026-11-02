@@ -37,6 +37,12 @@ for c in ('hood', 'windshield', 'cab_upper', 'underbody'):
 ok('edit (fender_FL flare) leaves every other component unchanged', R['edit']['other_parts_unchanged'], R['edit'])
 sc = trimesh.load(os.path.join(out, 'f350_loft_parts.glb'), force='scene')
 ok('GLB reopens with every component by name', set(sc.graph.nodes_geometry) == names, len(sc.graph.nodes_geometry))
+from qc import parts_of, contacts, allowed, waviness
+P = parts_of(os.path.join(out, 'f350_loft_parts.glb'))
+pen = [x for x in contacts(P) if not allowed(x['part'], x['inside'], x['max_depth_mm'] / 1000)]
+ok('no component penetrates another beyond its declared attachment', not pen, pen[:4])
+wv = {k: waviness(P[k])['patch_rms_median_mm'] for k in ('door_FL', 'door_FR', 'door_RL', 'door_RR', 'fender_FL', 'fender_FR', 'bed_L', 'bed_R', 'hood')}
+ok('panels are fair: median 12 cm patch residual <= 1.0 mm on doors, fenders, bed sides, hood (clean dome: 0.14 mm)', max(wv.values()) <= 1.0, wv)
 failed = sum(not r['pass'] for r in results)
 json.dump({'test': 'lofted F-350 acceptance (not an approval)', 'passed': len(results) - failed, 'total': len(results), 'results': results},
           open(os.path.join(out, 'loft_test_results.json'), 'w'), indent=1)

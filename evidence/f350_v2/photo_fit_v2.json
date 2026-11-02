@@ -1,0 +1,44 @@
+{
+ "photo": "ref_cutout.png",
+ "model": "f350_loft_parts.glb (v2)",
+ "iou": 0.912,
+ "photo_only_px": 5498,
+ "model_only_px": 12284,
+ "photo_px": 189670,
+ "camera": {
+  "yaw_deg": 38.672,
+  "pitch_deg": 6.41,
+  "roll_deg": -0.15,
+  "distance_m": 9.582,
+  "focal_px": 1263.14,
+  "du_px": -84.392,
+  "dv_px": -35.836,
+  "target_y_m": 1.012
+ },
+ "blender": {
+  "location": [
+   5.949730878562999,
+   7.4340014195772195,
+   2.081916005742713
+  ],
+  "forward": [
+   -0.6209511153079096,
+   -0.7758588694018321,
+   -0.11163658525937571
+  ],
+  "up": [
+   -0.07179490421478855,
+   -0.08552747773683277,
+   0.9937457130879938
+  ],
+  "lens_mm": 59.209689045170876,
+  "sensor_mm": 36.0,
+  "shift_x": 0.1098849479082303,
+  "shift_y": -0.04666147945426998,
+  "resolution": [
+   768,
+   404
+  ]
+ },
+ "_note": "best of two solved cameras: own Nelder-Mead solve reached 0.8956 (local optimum); the v1 solve camera gives this higher value"
+}
