@@ -1,6 +1,12 @@
 # BIRCO ModelForge: status (updated 2026-11-02, photo-to-3D proof of concept)
 
 STATUS:
+- 2026-11-02 late, Phase 2 directive (G1/G2 whole-truck prototype, NOT APPROVED): docs/WHOLE_TRUCK_PROTOTYPE.md,
+  evidence/whole_truck/. One camera/landmark solve over both real photos (45 points, object record g1-2026-11-02-6adb00e1)
+  and one 50-part body in that frame with 43 shared seams (<= 0.83 mm), per-vertex measured/inferred/unknown layers,
+  hood edits validated against neighbours, scoop and louvres as hood children. Tests 14 pass, 1 FAIL (T1 synthetic
+  recovery 2.7 cm vs 2 cm target), 2 failures pre-existing on main. Workbench v5 has the G2 versions. AgentBridge still
+  has no ModelForge or Grok route (config read-only to Claude; owner must add). Owner visual review pending.
 - 2026-11-02 21:25Z directive, whole-object architecture: Phase 1 viability report docs/WHOLE_OBJECT_ARCHITECTURE.md
   (research only). COLMAP sparse runs on CPU (30-view control 30/30, 0.27 px, evidence/sfm_control/); dense needs CUDA;
   real photos A+B give 0 verified matches. Plan: global landmark solve -> global template -> shared-curve segmentation.
