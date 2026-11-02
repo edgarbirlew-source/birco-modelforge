@@ -42,4 +42,16 @@ await p.click('[data-tab=tracks]');await p.screenshot({path:P+'shots/wb_full.png
 await p.setViewportSize({width:400,height:900});await p.waitForTimeout(400);const sw=await p.evaluate(()=>document.documentElement.scrollWidth);ok('layout: no horizontal scroll at phone width',sw<=400,sw);
 await p.screenshot({path:P+'shots/wb_phone.png',fullPage:false});
 ok('no page errors',errs.length===0,errs.join(' | '));
+// hood benchmark: loads on its own, and the clay / wireframe / material display modes switch without touching geometry
+const hb=await p.evaluate(async()=>{const W=__wb;const sel=document.getElementById('ver');sel.value='hood';sel.dispatchEvent(new Event('change'));
+ for(let i=0;i<200&&!(W.P&&W.P.version==='hood');i++)await new Promise(r=>setTimeout(r,100));
+ const P=W.P;const h0=P.parts.map(W.hashPart).join();const d=document.getElementById('dmode');const modes={};
+ for(const m of ['clay','wire','material']){d.value=m;d.dispatchEvent(new Event('change'));modes[m]=P.parts[0].mesh.material.wireframe+'/'+P.parts[0].mesh.material.color.getHexString();}
+ d.value='clay';d.dispatchEvent(new Event('change'));
+ return {n:P.parts.length,names:P.parts.map(q=>q.name),same:P.parts.map(W.hashPart).join()===h0,modes,note:document.getElementById('qcNote').textContent.slice(0,80)}});
+ok('hood benchmark opens on its own (one component)',hb.n===1&&hb.names[0]==='hood',JSON.stringify(hb.names));
+ok('display modes: clay, wireframe and material switch, geometry unchanged',hb.same&&hb.modes.wire.startsWith('true')&&hb.modes.clay.startsWith('false')&&hb.modes.clay!==hb.modes.material,JSON.stringify(hb.modes));
+await p.waitForTimeout(800);await p.screenshot({path:P+'shots/wb_hood_clay.png'});
+await p.evaluate(()=>{const d=document.getElementById('dmode');d.value='wire';d.dispatchEvent(new Event('change'));});await p.waitForTimeout(500);await p.screenshot({path:P+'shots/wb_hood_wire.png'});
+ok('no console errors after the hood steps',errs.length===0,errs.join(' | '));
 fs.writeFileSync(P+'wb_results.json',JSON.stringify(R,null,1));console.log(R.filter(r=>r.pass).length+'/'+R.length+' passed, '+R.filter(r=>r.status==='KNOWN-DEFECT').length+' known defect(s), '+R.filter(r=>r.status==='FAIL').length+' failed');await b.close();})();

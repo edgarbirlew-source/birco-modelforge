@@ -69,7 +69,8 @@ th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
     <section class="card">
       <h2>1 · Open</h2>
       <div class="row"><button class="primary" id="openF350">F-350 (full vehicle method)</button><button id="newPhotos">New from photos</button></div>
-      <div class="row"><label for="ver">Version</label><select id="ver"><option value="v2">v2: photo-corrected front, faired panels</option><option value="v1">v1: lofted (780afc9)</option></select></div>
+      <div class="row"><label for="ver">Version</label><select id="ver"><option value="v2">v2: photo-corrected front, faired panels</option><option value="v1">v1: lofted (780afc9)</option><option value="hood">hood benchmark: fitted to both real photos (hood only)</option></select></div>
+      <div class="row"><label for="dmode">Display</label><select id="dmode"><option value="material">material</option><option value="clay">clay (geometry only)</option><option value="wire">wireframe</option></select></div>
       <div class="note" id="qcNote"></div>
       <div class="note">The F-350 model was built by the Python vehicle method (lofted body, cut details, modelled parts). Photos you add here are reconstructed in your browser with the quick method.</div>
     </section>
@@ -167,7 +168,7 @@ let sel = null, hist = [], redoS = [];
 const fnv = (arr, seed = 2166136261) => { const u = new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength); let h = seed >>> 0; for (let i = 0; i < u.length; i += 3) { h ^= u[i]; h = Math.imul(h, 16777619); } return h; };
 function hashPart(p) { let h = fnv(p.mesh.geometry.attributes.position.array); h = fnv(new Float32Array([...p.st.t, p.st.s, p.st.off, p.st.vis ? 1 : 0]), h); return (h >>> 0).toString(16).padStart(8, '0') + '·' + p.st.col.slice(1); }
 function applyState(p) {
-  const s = p.st; p.mesh.position.set(...s.t); p.mesh.scale.setScalar(s.s); p.mesh.visible = s.vis; p.mesh.material.color.set(s.col);
+  const s = p.st; p.mesh.position.set(...s.t); p.mesh.scale.setScalar(s.s); p.mesh.visible = s.vis; p.mat0?.color?.set(s.col); if (!document.getElementById('dmode') || $('dmode').value === 'material') p.mesh.material.color.set(s.col);
   const pos = p.mesh.geometry.attributes.position, k = s.off / 1000;
   for (let i = 0; i < pos.array.length; i++) pos.array[i] = p.base[i] + p.nrm[i] * k;
   pos.needsUpdate = true; p.mesh.geometry.computeBoundingSphere();
@@ -249,7 +250,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
 const b64 = (t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0));
 async function openF350() {
   log('loading F-350 (lofted body, boolean-cut details, modelled components)');
-  const ver = $('ver').value; const t = await (await fetch(ver === 'v1' ? 'm/f350_loft.glb.txt' : 'm/f350_loft_v2.glb.txt')).text(); const buf = b64(t).buffer;
+  const ver = $('ver').value; const t = await (await fetch({ v1: 'm/f350_loft.glb.txt', v2: 'm/f350_loft_v2.glb.txt', hood: 'm/hood_bench.glb.txt' }[ver])).text(); const buf = b64(t).buffer;
   const g = await new Promise((res, rej) => new GLTFLoader().parse(buf, '', res, rej));
   clearProject(); P = { name: 'F-350 2013 crew cab DRW', asset: 'f350_2013_crewcab_drw_owner', method: 'Python vehicle method (loft_recon.py)', parts: [] };
   const meshes = []; g.scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
@@ -258,12 +259,25 @@ async function openF350() {
     const m = o.material.clone(); if (m.transparent) m.depthWrite = false;
     addPart(o.name || o.parent?.name, geom, m, P.asset);
   }
-  P.version = ver; partsList(); frame(); $('pname').value = 'F-350 ' + ver + ' edit'; log(`opened ${ver}: ${P.parts.length} components`); qcNote(ver);
+  for (const p of P.parts) p.mat0 = p.mesh.material;
+  P.version = ver; partsList(); frame(); applyMode(); $('pname').value = 'F-350 ' + ver + ' edit'; log(`opened ${ver}: ${P.parts.length} components`); qcNote(ver);
 }
 function qcNote(ver) {
   const q = EVID?.versions?.[ver]; const el = $('qcNote'); if (!q) { el.textContent = ''; return; }
+  if (q.note) { el.innerHTML = q.note; return; }
   el.innerHTML = `<b>Quality checks (${ver}), each measured separately:</b><br>Outline overlap on the real photo ${(q.iou * 100).toFixed(1)}% · feature placement median ${(q.lm_median_m * 100).toFixed(0)} cm, worst ${(q.lm_max_m * 100).toFixed(0)} cm · panel waviness median ${q.wavy_mm.toFixed(2)} mm (clean reference 0.14 mm) · unintended penetrations ${q.penetrations}.<br><b>Warnings:</b> ${q.warnings.join('; ')}.`;
 }
+// display mode: clay and wireframe judge geometry without paint or texture
+const CLAY = new THREE.MeshStandardMaterial({ color: 0x9e9e99, roughness: 0.55, metalness: 0 });
+function applyMode() {
+  if (!P) return; const mode = $('dmode').value;
+  for (const p of P.parts) {
+    if (!p.mat0) p.mat0 = p.mesh.material;
+    const m = mode === 'material' ? p.mat0.clone() : CLAY.clone(); m.wireframe = mode === 'wire'; m.color && mode !== 'material' && m.color.set(mode === 'wire' ? 0x23262e : 0x9e9e99);
+    p.mesh.material = m;
+  }
+}
+$('dmode').onchange = applyMode;
 $('ver').onchange = () => openF350().catch((e) => log('ERROR ' + e.message));
 $('openF350').onclick = () => openF350().catch((e) => log('ERROR ' + e.message));
 
