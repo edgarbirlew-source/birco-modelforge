@@ -21,7 +21,7 @@ RULES = {
     'grille_top_near': ('grille_surround', (1, 1, -0.3)), 'grille_top_far': ('grille_surround', (-1, 1, -0.3)),
     'grille_bottom_near': ('grille_surround', (1, -1, -0.3)),
     'headlamp_top_outer': ('headlamp_R', (1, 1, 0.2)), 'headlamp_bottom_inner': ('headlamp_R', (-1, -1, -0.3)),
-    'headlamp_bottom_outer': ('headlamp_R', (1, -1, -0.3)), 'hood_front_corner': ('hood', (1, 0.2, -1)),
+    'headlamp_bottom_outer': ('headlamp_R', (1, -1, -0.3)), 'hood_front_corner': (('hood', 'fender_FR'), 'front_outer'),   # the real hood is full width; measure the body corner
     'front_wheel_centre': ('tyre_FR', None), 'rear_wheel_centre': ('tyre_RR', None), 'mirror_centre': ('mirror_R', None),
     'front_door_front_top': ('door_FR', (1, 1, -1)), 'rear_door_rear_top': ('door_RR', (1, 1, 1)),
     'cap_window_front_bottom': ('cap_glass', (1, -1, -1)),
@@ -29,11 +29,19 @@ RULES = {
 
 
 def model_point(parts, part, d):
-    m = parts.get(part)
+    if isinstance(part, tuple):
+        ms = [parts[p] for p in part if p in parts]
+        if not ms: return None
+        m = trimesh.util.concatenate(ms)
+    else:
+        m = parts.get(part)
     if m is None: return None
     if d is None:
         c = m.bounds.mean(0); c[0] = m.bounds[1, 0]; return c                         # outer face centre (wheels, mirror)
-    d = np.asarray(d, float); v = m.vertices
+    v = m.vertices
+    if d == 'front_outer':                                                          # the leading edge's outer end
+        f = v[v[:, 2] < v[:, 2].min() + 0.10]; f = f[f[:, 1] > f[:, 1].max() - 0.08]; return f[np.argmax(f[:, 0])]
+    d = np.asarray(d, float)
     return v[np.argmax(v @ d)]
 
 

@@ -176,12 +176,16 @@ def build_body(side, plan, front, rear, z_split, lm):
     zc0, yc0 = lm['cowl']; zr0, yr0 = lm['roof_front']
     s = (zs >= zc0) & (zs <= zr0); top[s] = np.interp(zs[s], [zc0, zr0], [yc0, yr0])   # windshield: straight in the side view
     top = smooth_steps(top, 6.0)
+    d = lm.get('hood_nose_drop', 0)
+    if d:                                                               # hood line lowered toward the nose (real-photo correction)
+        h = zs < zc0; top[h] -= d * np.clip((zc0 - zs[h]) / max(zc0 - z0, 1e-3), 0, 1) ** 1.5
     bot = ndimage.gaussian_filter1d(body_bottom(side, zs), 4.0, mode='nearest')
     hw = plan_halfwidth(plan, zs)
     hw = ndimage.median_filter(np.nan_to_num(hw, nan=np.nanmedian(hw)), 25, mode='nearest')     # tow mirrors (<0.5 m long) out of the plan width
     hw = ndimage.gaussian_filter1d(hw, 6.0, mode='nearest')
     ygrid = np.linspace(0, side['H'] + 0.05, 300)
-    wf, wr = ndimage.gaussian_filter1d(end_halfwidth(front, ygrid), 5), ndimage.gaussian_filter1d(end_halfwidth(rear, ygrid), 5)
+    ps = lm.get('profile_sigma', 5)
+    wf, wr = ndimage.gaussian_filter1d(end_halfwidth(front, ygrid), ps), ndimage.gaussian_filter1d(end_halfwidth(rear, ygrid), ps)
     belt = lm['belt_y']
     nb, ns1, ns2, nsh, nt1, nt2 = 5, 10, 10, 5, 4, 6
     rings, segs, meta = [], None, []
@@ -213,6 +217,11 @@ def build_body(side, plan, front, rear, z_split, lm):
         rings.append(np.c_[ring, np.full(len(ring), z)])
         meta.append({'z': float(z), 'top': float(yt), 'bot': float(yb), 'hw': float(hw[k]), 'belt': yB, 'xh': float(xh), 'xt': float(xt)})
     R = np.array(rings); K, M, _ = R.shape
+    fs = lm.get('fair_sigma', 0)
+    if fs:                                                              # fairing along the length: each ring vertex's track is
+        for j in range(M):                                              # smoothed, never across a deliberate step (windshield
+            for c in (0, 1):                                            # base, cab/cap gap, bumper face)
+                R[:, j, c] = smooth_steps(R[:, j, c], fs, jump=0.03)
     V = R.reshape(-1, 3); F = []; Q = []                              # Q: quad (k, j) of each triangle
     for k in range(K - 1):
         for j in range(M):
@@ -337,7 +346,7 @@ def details(body, labels, meta, side, lm):
     parts['bumper_front'] = trimesh.convex.convex_hull(np.array(pts))
     parts['bullbar'] = tube([[x, y, bz0 - 0.03] for x, y in lm['bullbar']], 0.032)
     (rz0, rz1), (ry0, ry1) = lm['rear_bumper_zz'], lm['rear_bumper_y']; rhw = hwz(rz0 - 0.2) - 0.02
-    parts['bumper_rear'] = trimesh.util.concatenate([box([-rhw, ry0, rz0 - 0.15], [rhw, ry1, rz1]), box([-0.35, ry0 + 0.02, rz1 - 0.01], [0.35, ry0 + 0.06, rz1 + 0.05])])
+    parts['bumper_rear'] = trimesh.util.concatenate([box([-rhw, ry0, rz0 - 0.005], [rhw, ry1, rz1]), box([-0.35, ry0 + 0.02, rz1 - 0.01], [0.35, ry0 + 0.06, rz1 + 0.05])])
     for zc, Ra, ax in ((w['front_z'], lm['arch_r_front'], 'F'), (w['rear_z'], lm['arch_r_rear'], 'R')):
         hx = hwz(zc) - 0.03; ang = np.linspace(np.deg2rad(4), np.deg2rad(176), 40)
         for sg, nm in ((-1, 'L'), (1, 'R')):
@@ -345,6 +354,9 @@ def details(body, labels, meta, side, lm):
             nout = np.c_[np.zeros(len(ang)), np.sin(ang), np.cos(ang)]
             parts[f'flare_{ax}{nm}'] = sweep_rect(path, nout, 0.12, sg * 0.035)
     (mz0, mz1), (my0, my1), (mx0, mx1) = lm['mirror_z'], lm['mirror_y'], lm['mirror_x']
+    hwm = max(float(np.max(np.abs(body.vertices[(np.abs(body.vertices[:, 2] - z) < 0.02) & (body.vertices[:, 1] > my0 - 0.05) & (body.vertices[:, 1] < my1 + 0.05), 0])))
+              for z in np.linspace(mz0, mz1, 5) if ((np.abs(body.vertices[:, 2] - z) < 0.02) & (body.vertices[:, 1] > my0 - 0.05)).any())
+    if mx0 < hwm + 0.05: mx1 += hwm + 0.05 - mx0; mx0 = hwm + 0.05   # tow-mirror head stands clear of the door glass
     for sg, nm in ((-1, 'L'), (1, 'R')):
         xa, xb = sorted((sg * mx0, sg * mx1))
         head = box([xa, my0, mz0], [xb, my1, mz1])
@@ -495,6 +507,14 @@ def landmarks(cfg, side, front, seams_z):
     lm['handles_z'] = [sp(c, 0)[0] for c in P['handle_cols_side']]; lm['handle_y'] = sp(0, P['handle_row_side'])[1]
     lm['seams'] = list(seams_z)
     lm['station_z'] = list(seams_z) + [lm['cowl'][0], lm['roof_front'][0]]
+    # corrections fitted against real photographs (recon/fit_landmarks.py); provenance and values live in the config
+    c = cfg.get('corrections', {}).get('values', {})
+    for k in ('grille_open', 'grille_outer'):
+        lm[k][3] += c.get('grille_top_dy_m', 0); lm[k][1] += c.get('grille_bottom_dy_m', 0); lm[k][2] *= c.get('grille_hw_scale', 1)
+    lm['headlamp'][2] += c.get('headlamp_outer_dx_m', 0); lm['headlamp'][3] += c.get('headlamp_top_dy_m', 0); lm['headlamp'][1] += c.get('headlamp_bottom_dy_m', 0)
+    lm['headlamp'][0] = max(lm['headlamp'][0], lm['grille_outer'][2] + 0.02)          # lamp never overlaps the grille surround
+    lm['hood_nose_drop'] = c.get('hood_nose_drop_m', 0)
+    lm['fair_sigma'] = cfg.get('surface', {}).get('fair_sigma', 0); lm['profile_sigma'] = cfg.get('surface', {}).get('profile_sigma', 5)
     return lm
 
 

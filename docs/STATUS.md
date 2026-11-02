@@ -43,6 +43,11 @@ STATUS:
   - P4 workbench prototype https://claude.ai/artifact/43noZQ8s7DW4XjiMZ14SQV (source studio/workbench): photo upload,
     in-browser reconstruction, component pick and edit, undo/redo, save, reopen, GLB export. Browser check 9/10 + 1 known
     defect (vehicle wheels not split by the quick in-browser carve). `tests/workbench_check.js`.
+- 2026-11-02 night, master engine directive: assessment docs/ENGINE_ASSESSMENT.md; QC suite recon/qc.py (integrity,
+  declared attachments, panel waviness) and recon/landmark_check.py (feature placement on a real photo, metres);
+  F-350 v2 (config f350_2013_crewcab_drw_v2.json): faired panels 2.1 -> 0.69 mm, feature median 12.8 -> 7.6 cm,
+  0 unintended penetrations, outline 92.0 -> 91.2%. Review sheets via recon/render_views.py. Evidence evidence/f350_v2/.
+  Benchmark (owner, 18:20Z): Nov 2024 configuration with camper shell. NOT APPROVED.
 - `recon/providers.py`: provider-independent backends (built-in hull, file, Replicate, self-hosted TRELLIS.2, SF3D);
   only the built-in one can run here.
 

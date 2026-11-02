@@ -1,0 +1,357 @@
+{
+ "model": "f350_loft_parts.glb",
+ "photo_basis": "marked by eye on a 2x enlarged, gridded copy; estimated uncertainty about 3 px; NOT measured, NOT detected",
+ "landmarks": 13,
+ "cameras": {
+  "silhouette": {
+   "median_err_m": 0.121,
+   "max_err_m": 0.301,
+   "points": {
+    "grille_top_near": {
+     "model_px": [
+      589.0,
+      138.8
+     ],
+     "photo_px": [
+      610.0,
+      130.0
+     ],
+     "err_px": 22.7,
+     "err_m": 0.121,
+     "vertical_m": -0.047
+    },
+    "grille_top_far": {
+     "model_px": [
+      716.0,
+      127.2
+     ],
+     "photo_px": [
+      727.0,
+      115.0
+     ],
+     "err_px": 16.4,
+     "err_m": 0.096,
+     "vertical_m": -0.072
+    },
+    "grille_bottom_near": {
+     "model_px": [
+      586.9,
+      232.5
+     ],
+     "photo_px": [
+      612.0,
+      235.0
+     ],
+     "err_px": 25.2,
+     "err_m": 0.135,
+     "vertical_m": 0.013
+    },
+    "headlamp_top_outer": {
+     "model_px": [
+      522.5,
+      143.8
+     ],
+     "photo_px": [
+      512.0,
+      152.0
+     ],
+     "err_px": 13.3,
+     "err_m": 0.068,
+     "vertical_m": 0.042
+    },
+    "headlamp_bottom_inner": {
+     "model_px": [
+      570.4,
+      217.8
+     ],
+     "photo_px": [
+      600.0,
+      235.0
+     ],
+     "err_px": 34.3,
+     "err_m": 0.183,
+     "vertical_m": 0.092
+    },
+    "headlamp_bottom_outer": {
+     "model_px": [
+      523.3,
+      224.9
+     ],
+     "photo_px": [
+      552.0,
+      232.0
+     ],
+     "err_px": 29.6,
+     "err_m": 0.153,
+     "vertical_m": 0.037
+    },
+    "hood_front_corner": {
+     "model_px": [
+      565.9,
+      154.5
+     ],
+     "photo_px": [
+      510.0,
+      150.0
+     ],
+     "err_px": 56.1,
+     "err_m": 0.301,
+     "vertical_m": -0.024
+    },
+    "front_wheel_centre": {
+     "model_px": [
+      422.4,
+      307.1
+     ],
+     "photo_px": [
+      425.0,
+      320.0
+     ],
+     "err_px": 13.2,
+     "err_m": 0.075,
+     "vertical_m": 0.073
+    },
+    "rear_wheel_centre": {
+     "model_px": [
+      35.5,
+      219.7
+     ],
+     "photo_px": [
+      27.0,
+      210.0
+     ],
+     "err_px": 12.9,
+     "err_m": 0.107,
+     "vertical_m": -0.08
+    },
+    "mirror_centre": {
+     "model_px": [
+      282.4,
+      94.7
+     ],
+     "photo_px": [
+      265.0,
+      97.0
+     ],
+     "err_px": 17.6,
+     "err_m": 0.107,
+     "vertical_m": 0.014
+    },
+    "front_door_front_top": {
+     "model_px": [
+      355.8,
+      113.0
+     ],
+     "photo_px": [
+      345.0,
+      125.0
+     ],
+     "err_px": 16.1,
+     "err_m": 0.097,
+     "vertical_m": 0.072
+    },
+    "rear_door_rear_top": {
+     "model_px": [
+      146.3,
+      90.5
+     ],
+     "photo_px": [
+      131.0,
+      117.0
+     ],
+     "err_px": 30.6,
+     "err_m": 0.229,
+     "vertical_m": 0.198
+    },
+    "cap_window_front_bottom": {
+     "model_px": [
+      126.6,
+      74.1
+     ],
+     "photo_px": [
+      102.0,
+      80.0
+     ],
+     "err_px": 25.3,
+     "err_m": 0.194,
+     "vertical_m": 0.045
+    }
+   }
+  },
+  "landmarks": {
+   "median_err_m": 0.076,
+   "max_err_m": 0.304,
+   "points": {
+    "grille_top_near": {
+     "model_px": [
+      593.2,
+      138.5
+     ],
+     "photo_px": [
+      610.0,
+      130.0
+     ],
+     "err_px": 18.8,
+     "err_m": 0.094,
+     "vertical_m": -0.043
+    },
+    "grille_top_far": {
+     "model_px": [
+      725.8,
+      107.4
+     ],
+     "photo_px": [
+      727.0,
+      115.0
+     ],
+     "err_px": 7.7,
+     "err_m": 0.043,
+     "vertical_m": 0.042
+    },
+    "grille_bottom_near": {
+     "model_px": [
+      597.0,
+      236.5
+     ],
+     "photo_px": [
+      612.0,
+      235.0
+     ],
+     "err_px": 15.1,
+     "err_m": 0.076,
+     "vertical_m": -0.008
+    },
+    "headlamp_top_outer": {
+     "model_px": [
+      523.1,
+      151.9
+     ],
+     "photo_px": [
+      512.0,
+      152.0
+     ],
+     "err_px": 11.1,
+     "err_m": 0.054,
+     "vertical_m": 0.001
+    },
+    "headlamp_bottom_inner": {
+     "model_px": [
+      578.7,
+      222.2
+     ],
+     "photo_px": [
+      600.0,
+      235.0
+     ],
+     "err_px": 24.9,
+     "err_m": 0.126,
+     "vertical_m": 0.065
+    },
+    "headlamp_bottom_outer": {
+     "model_px": [
+      529.5,
+      236.7
+     ],
+     "photo_px": [
+      552.0,
+      232.0
+     ],
+     "err_px": 23.0,
+     "err_m": 0.112,
+     "vertical_m": -0.023
+    },
+    "hood_front_corner": {
+     "model_px": [
+      569.7,
+      155.8
+     ],
+     "photo_px": [
+      510.0,
+      150.0
+     ],
+     "err_px": 60.0,
+     "err_m": 0.304,
+     "vertical_m": -0.029
+    },
+    "front_wheel_centre": {
+     "model_px": [
+      429.5,
+      320.9
+     ],
+     "photo_px": [
+      425.0,
+      320.0
+     ],
+     "err_px": 4.6,
+     "err_m": 0.025,
+     "vertical_m": -0.005
+    },
+    "rear_wheel_centre": {
+     "model_px": [
+      25.7,
+      231.8
+     ],
+     "photo_px": [
+      27.0,
+      210.0
+     ],
+     "err_px": 21.8,
+     "err_m": 0.175,
+     "vertical_m": -0.174
+    },
+    "mirror_centre": {
+     "model_px": [
+      267.3,
+      104.0
+     ],
+     "photo_px": [
+      265.0,
+      97.0
+     ],
+     "err_px": 7.4,
+     "err_m": 0.043,
+     "vertical_m": -0.041
+    },
+    "front_door_front_top": {
+     "model_px": [
+      345.7,
+      118.2
+     ],
+     "photo_px": [
+      345.0,
+      125.0
+     ],
+     "err_px": 6.8,
+     "err_m": 0.039,
+     "vertical_m": 0.039
+    },
+    "rear_door_rear_top": {
+     "model_px": [
+      127.5,
+      95.9
+     ],
+     "photo_px": [
+      131.0,
+      117.0
+     ],
+     "err_px": 21.4,
+     "err_m": 0.153,
+     "vertical_m": 0.151
+    },
+    "cap_window_front_bottom": {
+     "model_px": [
+      106.1,
+      78.7
+     ],
+     "photo_px": [
+      102.0,
+      80.0
+     ],
+     "err_px": 4.3,
+     "err_m": 0.031,
+     "vertical_m": 0.009
+    }
+   }
+  }
+ }
+}

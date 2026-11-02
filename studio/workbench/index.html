@@ -69,6 +69,8 @@ th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
     <section class="card">
       <h2>1 · Open</h2>
       <div class="row"><button class="primary" id="openF350">F-350 (full vehicle method)</button><button id="newPhotos">New from photos</button></div>
+      <div class="row"><label for="ver">Version</label><select id="ver"><option value="v2">v2: photo-corrected front, faired panels</option><option value="v1">v1: lofted (780afc9)</option></select></div>
+      <div class="note" id="qcNote"></div>
       <div class="note">The F-350 model was built by the Python vehicle method (lofted body, cut details, modelled parts). Photos you add here are reconstructed in your browser with the quick method.</div>
     </section>
 
@@ -247,7 +249,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
 const b64 = (t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0));
 async function openF350() {
   log('loading F-350 (lofted body, boolean-cut details, modelled components)');
-  const t = await (await fetch('m/f350_loft.glb.txt')).text(); const buf = b64(t).buffer;
+  const ver = $('ver').value; const t = await (await fetch(ver === 'v1' ? 'm/f350_loft.glb.txt' : 'm/f350_loft_v2.glb.txt')).text(); const buf = b64(t).buffer;
   const g = await new Promise((res, rej) => new GLTFLoader().parse(buf, '', res, rej));
   clearProject(); P = { name: 'F-350 2013 crew cab DRW', asset: 'f350_2013_crewcab_drw_owner', method: 'Python vehicle method (loft_recon.py)', parts: [] };
   const meshes = []; g.scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
@@ -256,8 +258,13 @@ async function openF350() {
     const m = o.material.clone(); if (m.transparent) m.depthWrite = false;
     addPart(o.name || o.parent?.name, geom, m, P.asset);
   }
-  partsList(); frame(); $('pname').value = 'F-350 edit'; log(`opened ${P.parts.length} components`);
+  P.version = ver; partsList(); frame(); $('pname').value = 'F-350 ' + ver + ' edit'; log(`opened ${ver}: ${P.parts.length} components`); qcNote(ver);
 }
+function qcNote(ver) {
+  const q = EVID?.versions?.[ver]; const el = $('qcNote'); if (!q) { el.textContent = ''; return; }
+  el.innerHTML = `<b>Quality checks (${ver}), each measured separately:</b><br>Outline overlap on the real photo ${(q.iou * 100).toFixed(1)}% · feature placement median ${(q.lm_median_m * 100).toFixed(0)} cm, worst ${(q.lm_max_m * 100).toFixed(0)} cm · panel waviness median ${q.wavy_mm.toFixed(2)} mm (clean reference 0.14 mm) · unintended penetrations ${q.penetrations}.<br><b>Warnings:</b> ${q.warnings.join('; ')}.`;
+}
+$('ver').onchange = () => openF350().catch((e) => log('ERROR ' + e.message));
 $('openF350').onclick = () => openF350().catch((e) => log('ERROR ' + e.message));
 
 // ---------------------------------------------------------------- photos -> quick in-browser reconstruction
@@ -529,10 +536,14 @@ function realTab() {
   el.innerHTML = `<p class="note" style="max-width:75ch">Owner photo 20241127 (real, passenger side, three-quarter front). For each model a camera was solved to match the photo, then outlines compared. <b>Grey</b> both, <b style="color:#28c828">green</b> photo only (model missing), <b style="color:#c828c8">magenta</b> model only (model too big). The photo is a derived crop; the truck then had silver wheels.</p>
   <div class="photos">
    <figure><img src="img/owner_photo.png" alt="Owner photograph of the truck"><figcaption>Real owner photo (cut-out)</figcaption></figure>
-   <figure><img src="img/fit_loft_overlay.png" alt="New model outline over the photo"><figcaption><b>New lofted model</b>: outline overlap ${f(r.loft.iou)} · camera yaw ${r.loft.camera.yaw_deg.toFixed(0)}°, pitch ${r.loft.camera.pitch_deg.toFixed(0)}°</figcaption></figure>
+   <figure><img src="img/fit_loft_overlay.png" alt="New model outline over the photo"><figcaption><b>v1 lofted model</b>: outline overlap ${f(r.loft.iou)} · camera yaw ${r.loft.camera.yaw_deg.toFixed(0)}°, pitch ${r.loft.camera.pitch_deg.toFixed(0)}°</figcaption></figure>
    <figure><img src="img/fit_hull_overlay.png" alt="Previous model outline over the photo"><figcaption>Previous voxel-hull model: ${f(r.hull.iou)}</figcaption></figure>
-   <figure><img src="img/photo_view_loft.jpg" alt="New model rendered from the photo's viewpoint"><figcaption>New model rendered from the solved camera</figcaption></figure>
+   <figure><img src="img/photo_view_loft.jpg" alt="v1 model rendered from the photo's viewpoint"><figcaption>v1 rendered from the solved camera</figcaption></figure>
+   <figure><img src="img/fit_v2_overlay.png" alt="v2 outline over the photo"><figcaption><b>v2</b> (photo-corrected front, faired panels): outline overlap ${f(r.v2 ? r.v2.iou : 0)}</figcaption></figure>
+   <figure><img src="img/photo_view_v2.jpg" alt="v2 rendered from the photo's viewpoint"><figcaption>v2 rendered from the solved camera</figcaption></figure>
   </div>
+  <p class="note"><b>Review sheets</b> (front, rear, both sides, top, both three-quarters; clay = geometry only; material; exploded components):</p>
+  <div class="photos"><figure><img src="img/sheet_v1.jpg" alt="v1 review sheet"><figcaption>v1</figcaption></figure><figure><img src="img/sheet_v2.jpg" alt="v2 review sheet"><figcaption>v2</figcaption></figure></div>
   <p class="note">Outline overlap is necessary, not sufficient: it says nothing about surface quality inside the outline. Compare the render with the photo for that.</p>`;
 }
 function tracksTab() {
