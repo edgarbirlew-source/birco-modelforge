@@ -1,0 +1,21 @@
+{
+ "source": "FICTIONAL sample plan for ModelForge tests (ProPorMit floorplan.json format; not a real project or client)",
+ "units": "ft",
+ "origin": "x along road frontage from west exterior face; y from road-side exterior face toward rear",
+ "footprint": {"W": 40.0, "D": 30.0},
+ "levels": {
+  "L1": {
+   "name": "Level 1",
+   "ff_ft": 0.0,
+   "spaces": [
+    {"name": "OFFICE 101", "x0": 0.75, "y0": 0.75, "x1": 12.75, "y1": 14.75, "label": true},
+    {"name": "OFFICE 102", "x0": 13.15625, "y0": 0.75, "x1": 25.15625, "y1": 14.75, "label": true},
+    {"name": "CORRIDOR", "x0": 0.75, "y0": 15.15625, "x1": 39.25, "y1": 20.0, "label": true}
+   ],
+   "doors": [
+    {"axis": "h", "at": 14.953125, "start": 2.25, "end": 5.25, "swing": -1, "hinge": "a", "kind": "door"},
+    {"axis": "h", "at": 14.953125, "start": 15.0, "end": 18.0, "swing": -1, "hinge": "a", "kind": "door"}
+   ]
+  }
+ }
+}

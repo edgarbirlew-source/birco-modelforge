@@ -1,0 +1,1258 @@
+GAME 3D MODELER — ARCHITECTURE
+ASSESSMENT AND DEVELOPMENT PLAN — V1
+Date: 2026-11-01. Owner: Edgar (BIRCO, Inc.). Prepared by Claude at Edgar's request (18:20
+UTC). This is a review document only. No assets were modeled, nothing was merged, deployed
+or changed in production.
+
+Status labels used: VERIFIED WORKING (I ran it today), PARTIALLY WORKING, NOT
+IMPLEMENTED, BLOCKED, NOT VERIFIED (exists or was reported by another thread, not
+re-run today). Proposals are marked PROPOSED. No percentages are used anywhere.
+
+Short viability summary (separate file, same folder): "Game 3D Modeler - Viability Summary V1
+(2026-11-01)".
+
+
+
+
+STATUS / BLOCKER / NEXT ACTION
+
+
+ STATUS                                         Assessment complete. Verdict: viable only
+                                                with significant architecture changes. Nothing
+                                                in this document is built unless it is labelled
+                                                VERIFIED WORKING or PARTIALLY
+                                                WORKING.
+
+ BLOCKER                                        Owner decisions D1 (use established
+                                                open-source libraries) and D2 (persistent
+                                                Blender worker machine). See "Open
+                                                technical decisions".
+
+ NEXT ACTION                                    Edgar critiques this V1. After approval, Phase
+                                                1 starts in the new modeling project with a
+                                                single-component test (one F350
+                                                component), not a whole vehicle.
+Executive summary
+What we actually have. Four separate things, not one modeling program:
+
+   1.​ BIRCO Model Studio (browser, src/studio/*, about 215 KB of our own JavaScript,
+       merged in main). It loads GLB files, shows a part tree,
+       moves/rotates/scales/mirrors/duplicates/replaces whole parts, repairs meshes,
+       measures silhouettes against reference images, runs a quality gate and exports GLB. It
+       cannot edit vertices, edges or faces, and has no subdivision surfaces, bevel tool,
+       booleans, UV unwrapping or baking.
+   2.​ Per-asset Blender Python scripts (branch vehicle-assets-f350): a parametric
+       F350 builder (build_f350.py, 662 lines) that assembles 31 named parts from boxes,
+       prisms, cylinders, tubes and lofted cross-sections. It hits the measurements but has no
+       subdivision-surface modeling (0 uses in the file).
+   3.​ An AI shape pipeline: TRELLIS / TRELLIS.2 on rented GPUs (Replicate), followed by
+       about 20 Python cleanup scripts (denoise, cleanup, material guessing, texture
+       projection, wheel rebuild).
+   4.​ The game renderer (src/gl.js, custom WebGL2, 37 KB). It has a sun shadow map,
+       an analytic sky for reflections, tone mapping and bloom. It has no normal maps, no
+       environment/cube-map reflections, no real clear-coat layer (only on unmerged branch
+       gfx/car-shading), no ambient occlusion. The loader caps metal at 0.7, clamps gloss
+       to 0.15-0.92 and ignores metallic-roughness textures.
+
+Why the F350 flipped between "right shape, bad finish" and "nice finish, wrong shape".
+Each pipeline delivers only one kind of quality. The AI pipeline copies the photo's surface look
+but has no dimensional control (wheelbase 4.28 m vs 4.51 m, silhouette match about 0.83) and
+produces one fused triangle mesh (42.6k triangles, 0 quads, 2,294 non-manifold edges). The
+parametric pipeline measures right (landmarks 0-3 cm off) but is built from primitives without
+curvature modeling, so Edgar called it "too square, like a Jeep". Geometry and finish were never
+stored or approved separately, approvals were given on screenshots, and the game renderer
+makes any finish look flatter than a Blender render.
+
+Recommendation (PROPOSED).
+
+   -​   Keep our own orchestration program: asset and component data model, references
+        and measurements, versioning and approvals, upgrade slots, validation gate, game
+        export. This is where BIRCO's ownership and value sit.
+   -​   Do not build a geometry kernel from scratch. Use established, commercially usable
+        engines for geometry: Blender (headless, as a server worker) for subdivision surfaces,
+        bevels, UVs and baking; Manifold (Apache-2.0) for robust booleans in the browser;
+        OpenCASCADE (LGPL-2.1) only if exact CAD-style surfaces are needed later.
+   -​   Replace the hand-made modeling viewport with a proven web 3D library (three.js MIT or
+        Babylon.js Apache-2.0), which gives real PBR materials, normal maps and environment
+        reflections today. Whether the game itself also moves is a separate, measured decision.
+   -​   Change the method for every hard-surface asset: measured reference → quad
+        subdivision-surface master per component → baked textures → validated game
+        asset, with geometry and materials versioned and approved separately.
+   -​   AI stays a helper: cleaning references, cutting parts out of photos, rough guide shapes,
+        textures and suggestions. It never ships as the measured surface.
+
+Viability. VIABLE with significant changes. The current architecture cannot reach professional
+quality without them (evidence in Part 1, Q8).
+
+
+
+
+PART 1 — CURRENT SOFTWARE AUDIT
+Evidence base: repo edgarbirlew-source/car-game main cc43d44 (2026-11-01 17:07
+UTC) plus branches studio/prototype, vehicle-assets-f350 (d30f072),
+fleet/f350-p12 (22c2730), fleet/t2-shapes (3793167), gfx/car-shading (3754546),
+worlds/builder (a16b87f), feat/expanded-view (3281d5e); project files
+/mnt/project-files/vehicles/ (f350/, fleet_tools/, fleet_t2/, f350/evidence/); Drive
+reports (Studio Audit v3, Research 1, Phase 0, Expanded-View viability, F350 diagnosis).
+
+Tests re-run today in this sandbox (headless Chromium, software GL):
+
+
+ Test                                            Result today
+
+ ./build.sh                                      VERIFIED WORKING: builds, dist/index.html
+                                                 583,881 bytes
+
+ node test/smoke.js                              VERIFIED WORKING: no page errors
+
+ node test/glb.js (game model loader)            6 PASS, 1 FAIL ("remove goes back to the
+                                                 built-in shape": supercar now has a built-in
+                                                 model; same failure recorded on main before)
+
+ node test/parts.mjs (Studio                     11 of 11 PASS
+ mirror/replace/repair)
+
+ node test/studio_parts.js (Studio 0.2           28 of 28 PASS: part tree, per-part
+ in the browser)                                 move/rotate/size, undo/redo, duplicate,
+                                                 mirror, delete, repair, replace one part, ortho,
+Test                                       Result today
+
+                                           measure, gate, corrections, export + reimport
+                                           with named nodes
+
+Package registries                         npm registry and raw GitHub return HTTP
+                                           200 today (the 2026-10-29 block no longer
+                                           applies from this sandbox)
+
+
+1. What modeling software have we actually built?
+Component                 What it really is                   Where
+
+Model Studio 0.2          Browser page: load GLB /            main: src/studio/*,
+                          reference images, part tree,        studio.html (private build
+                          whole-part                          only)
+                          transform/mirror/duplicate/del
+                          ete/replace, mesh repair,
+                          smooth/subdivide/decimate
+                          whole parts, paint/gloss/metal
+                          per part, silhouette
+                          comparison, quality gate,
+                          keyword-based text
+                          commands (not AI), versions
+                          in browser storage, GLB
+                          export, "send to garage"
+
+Studio generators         Procedural rocks, arches,           gen.js, hull.js, kit.js,
+                          columns, jungle trees, a            vkit.js, rig.js
+                          generic vehicle, visual hull
+                          from 2-4 silhouettes
+                          (dinosaurs), relief from one
+                          picture (jungle kit), volcano kit
+                          builders
+
+F350 parametric builder   Blender Python script +             vehicle-assets-f350:
+                          JSON blueprint, 31 named            assets/vehicles/f350/p
+                          parts, about 50k triangles;         aram/
+                          landmarks/silhouette metrics;
+                          gate script
+
+AI shape pipeline         TRELLIS (multi-view) and            vehicle-assets-f350/to
+                          TRELLIS.2 (single image) on         ols/*,
+Component                 What it really is               Where
+
+                          Replicate, then Blender         /mnt/project-files/veh
+                          cleanup scripts                 icles/fleet_tools/
+
+Expanded-view WIP         Asset catalog, part            feat/expanded-view
+                          breakdown (named parts →       (unmerged)
+                          islands → regions),
+                          upgrade-slot data incl. 4 F350
+                          fuel options; no UI, no tests,
+                          not wired
+
+
+2. Technologies, libraries, renderers, geometry systems in use
+Layer                     Technology                      Note
+
+Language/build            Plain JavaScript modules,       No npm packages (decision
+                          bundled by bun into one         of 2026-10-29)
+                          HTML file
+
+Renderer                  Own WebGL2 forward              Shadow map, analytic sky,
+                          renderer (src/gl.js)            ACES-style tone curve,
+                                                          bloom; no normal maps, cube
+                                                          maps, AO
+
+Model format              glTF 2.0 binary (GLB); own      Rejects Draco/KTX2; 15 MB
+                          reader (src/glb.js) and         cap; body 60k / wheel 7k
+                          writer                          triangle budgets
+                          (src/studio/gltf.js)
+
+Mesh data                 Triangle lists, 11 floats per   No quads, no half-edge
+                          vertex (position, normal,       topology, no creases
+                          colour, metal, gloss) +
+                          optional UV
+
+Geometry ops              Own JS: midpoint subdivide,     Not a modeling kernel
+                          Laplacian smooth, cluster
+                          decimate, weld, repair, loft,
+                          visual hull
+
+Offline geometry          Blender 4.2 Python (bpy         Installed per container; NOT
+                          wheel)                          present in this container
+                                                          today (/root/bpyenv
+                                                          missing)
+Layer                                Technology                       Note
+
+AI                                   TRELLIS / TRELLIS.2 via          GPU rental, about $0.40-0.50
+                                     Replicate through Composio       per TRELLIS.2 run; total
+                                                                      spend about $8.5 of the $20
+                                                                      cap
+
+Storage                              Git (assets as GLB in repo),     No shared asset server
+                                     /mnt/project-files,
+                                     browser
+                                     IndexedDB/localStorage for
+                                     Studio versions and
+                                     corrections
+
+Tests                                Node + headless Chromium         No real phone measurements
+                                     (SwiftShader)
+
+
+3. Implemented and functional (VERIFIED WORKING by tests run today)
+     -​   Game builds and loads with no errors.
+     -​   GLB import into the game: validation, decimation to budget, wheel detection, Draco
+          rejection (glb.js, 6 of 7 pass).
+     -​   Studio part operations on mesh data: mirror, replace keeping name/parent, fit
+          replacement to bounds, repair (degenerate, duplicate, islands, holes) (parts.mjs, 11 of
+          11).
+     -​   Studio 0.2 in the browser on the F350: component tree, whole-part move/rotate/exact
+          size, undo/redo, duplicate, mirror, delete, repair, replace one part, orthographic view,
+          birco-metrics/1 measurement (reports unknown reference values as unknown), quality
+          gate, corrections store, GLB export and reimport keeping named nodes (studio_parts.js,
+          28 of 28).
+     -​   Note from the same run: the p11 parametric F350 FAILS the approved gate inside Studio
+          on raw silhouette overlap (left 80.9%) while the fleet thread's floor-band-excluded
+          measure passes it. The gate gives different answers depending on which overlap is
+          used; this must be fixed before gates decide approvals.
+
+
+4. Partially implemented (PARTIALLY WORKING)
+     -​   Studio part tree and per-part transforms work on whole parts only.
+     -​   Quality gate (validate.js, birco-metrics/1): silhouette IoU and landmarks; preset
+          exists only for the F350; front/rear views excluded until a real width is given; inconsistent
+          overlap measure (above).
+     -​   Versions/approvals: stored in one browser's IndexedDB, not shared, not server-side;
+          approvals in practice were given on screenshots and decision cards.
+   -​   Corrections store ("Learn" tab): records accepted/rejected edits by component name; it
+        is a saved list, not machine learning.
+   -​   F350 parametric builder: accurate landmarks, primitive-level shapes, opaque glass in
+        game, interior deferred.
+   -​   AI shape chain: reproduces "look", fails measurement; wheels fused (A3 FAIL in the first
+        test), shapes about 15% too wide, school bus 4.1 m tall.
+   -​   Materials: assigned by colour/height rules (materials.py, clean_materials.py),
+        causing blotches and wrong assignments.
+   -​   Car shader: improved fresnel/clear coat on branch gfx/car-shading, NOT merged
+        and NOT verified on all cars.
+   -​   Upgrade slots: data only (feat/expanded-view). The gameplay parts shop
+        (src/parts.js, 12 slots) is merged and reported working (NOT VERIFIED today).
+
+
+5. Planned only (NOT IMPLEMENTED)
+Vertex/edge/face editing; subdivision surfaces; edge loops; bevel tool; booleans in Studio;
+symmetry modeling; UV unwrapping and packing in Studio; texture baking
+(normal/AO/curvature); normal maps and roughness maps in game; environment reflections;
+LOD chain authoring; collision mesh authoring; exploded view UI; camera calibration of
+reference photos; shared asset server; approval records stored with the asset; marketplace;
+per-component damage; skinned animation.
+
+
+6. Current technical limitations
+   1.​ No modeling kernel. Triangle-list data cannot hold quads, creases or edge loops, so
+       clean panels and controlled bevels are impossible in Studio.
+   2.​ The parametric builder has no curvature tools. It composes primitives and lofts; 1
+       bevel modifier and 1 boolean in 662 lines; 0 subdivision surfaces.
+   3.​ AI generators work on a coarse grid. TRELLIS v1 resolves about 10 cm cells over a
+       6.8 m truck (F350 diagnosis); TRELLIS.2 at 1536 is finer but still produces fused,
+       unmeasured shells of about 570k triangles that must be decimated.
+   4.​ Materials are guessed from baked photo colour, not authored per component.
+   5.​ Renderer gaps listed in Q2; one GPU texture per part, the rest baked to vertex colours.
+   6.​ References are AI renders, not blueprints. The F350 sheet's front/rear views are
+       about 25% too wide and the side views show single rear wheels on a dually.
+   7.​ No persistent geometry worker. Blender is reinstalled per container; GPU jobs go
+       through Composio/Replicate with 55-second tool timeouts and file-transfer workarounds.
+   8.​ No shared, durable asset store for versions, approvals and components.
+   9.​ Mobile performance unknown: no phone has been measured.
+7. Why geometry and graphics quality are inconsistent
+ Cause                          Effect seen                       Evidence
+
+ Two pipelines, each good at    AI path: right look, wrong        F350 diagnosis (Drive
+ one thing                      measurements; parametric          1Tzk7Vzo...);
+                                path: right measurements,         f350_stageA_3_candidat
+                                blocky look                       es.jpg;
+                                                                  f350_p12_hero_p11_p12_
+                                                                  ingame.jpg; Edgar's p11
+                                                                  note "looks like a Jeep truck"
+
+ Geometry and finish stored     A finish pass could replace       Phase 0 doc section 2
+ as one file                    an approved shape
+
+ Approvals on screenshots,      No way to prove approved          First geometry hash
+ not on stored geometry         geometry was preserved            (geomhash.py 08c7b782)
+ hashes                                                           only created 2026-11-01
+                                                                  16:25
+
+ Whole-asset regeneration       Every fix risks the whole truck   F350 versions v1-v19 and
+ instead of per-component                                         p6-p12 in 3 days
+ editing
+
+ Material guessing from         Blotchy paint, "plastic wrap",    f350-asset-log v10-v18
+ photos                         "cellophane"
+
+ Renderer simplifications       Finish flatter in game than in    src/glb.js metal cap 0.7,
+                                Blender                           gloss clamp, ignored
+                                                                  roughness texture; no normal
+                                                                  maps in gl.js
+
+ Inconsistent references        Distortion when all views are     Sheet W/H 1.30-1.41 vs truck
+                                treated as equal                  about 1.1
+
+
+8. Can the existing architecture achieve professional-quality 3D assets?
+No, not without significant changes. Specific reasons:
+
+   -​   Professional hard-surface assets need quad/subdivision modeling with creases and
+        bevels, UV layouts and baked normal/AO maps. None of that exists in Studio, and the
+        parametric builder does not use it.
+   -​   Professional look in game needs normal maps, environment reflections and correct PBR
+        inputs. The game renderer lacks them.
+   -​   Professional workflow needs per-component masters with history and locks. Studio
+        versions live in one browser.
+
+What can stay: the data contract (GLB with named parts, metres, Y up, -Z forward), the
+measurement gate, the repair/part tools and the test harness.
+
+
+9. Capabilities to preserve
+ Keep                                            Why
+
+ GLB contract (named parts, wheel_*,             Game already depends on it; tested
+ metres, Y-up, nose -Z, budgets)
+
+ Studio part operations + repair (parts.js)      Tested today (11 of 11 and 28 of 28); reusable
+                                                 in any new viewport
+
+ birco-metrics/1 and the measured F350 gate      The only objective accuracy check we have
+ (Edgar-approved 2026-11-01 01:27)               (needs the overlap fix)
+
+ F350 blueprint (blueprint_f350.json)            Real measured data; reusable as constraints
+ and landmark tools
+
+ Visual hull / relief generators                 Useful for rocks, cliffs, creature block-outs
+
+ Upgrade-slot data (feat/expanded-view)          Gameplay side of upgrades already exists
+ and parts shop (src/parts.js)
+
+ Test harness (headless Chromium)                Objective evidence
+
+ AI chain as an optional "guide shape" source    Reference look, not final surface
+
+
+10. Evidence per assessment
+   -​   Code: src/gl.js, src/glb.js line 69 (metal/gloss clamps), src/geom.js (STRIDE
+        11, triangle lists), src/studio/mesh.js (midpoint subdivide),
+        src/studio/parts.js, src/studio/validate.js.
+   -​   Branch diffs: gfx/car-shading changes 3 files (gl.js, glb.js, a screenshot test);
+        feat/expanded-view adds 3 JS files + 7 reference crops; worlds/builder adds
+        src/builder.js + test; fleet/t2-shapes swaps 5 GLB files.
+   -​   Measurements: /mnt/project-files/vehicles/f350/metrics.json (p11:
+        wheelbase 4.51 m measured vs 4.51 reference; IoU left 0.898 excluding floor band; front
+        0.781, rear 0.76), metrics_v19_baseline.json, F350_diagnosis.md,
+        gate.json.
+   -​   Visual: f350/evidence/f350_stageA_3_candidates.jpg (AI candidates read as
+        the truck but with blobby detail), f350_p12_hero_p11_p12_ingame.jpg (parametric:
+        clean but blocky; in game low-resolution and opaque glass).
+
+
+
+
+PART 2 — PROPOSED MODELING
+ARCHITECTURE (all PROPOSED)
+The principle: one measured master per component, edited by a real geometry engine,
+finished on a separate material layer, checked by an automatic gate, approved by Edgar,
+exported to optimized game assets.
+
+
+A. Geometry modeling
+Capability                     How (proposed)                     Engine
+
+Polygonal mesh                 Quad-based edit mesh with          Simple edits in the browser;
+creation/editing               half-edge topology;                heavy operations sent to the
+                               vertex/edge/face select,           Blender worker (bmesh)
+                               extrude, inset, loop cut, slide,
+                               merge, dissolve
+
+Parametric,                    Every hard-surface                 Our parameter schema +
+dimension-controlled           component is generated from        Blender geometry scripts
+                               a parameter file (lengths,         (extends
+                               radii, section curves,             blueprint_f350.json)
+                               constraints) and rebuilt on
+                               change
+
+Subdivision surfaces           Catmull-Clark on a low-poly        Blender Subdivision Surface
+                               quad cage, with edge               (OpenSubdiv inside Blender)
+                               creases and support loops
+
+Curved surfaces                Section curves + lofts feeding     Blender curves;
+                               the subdivision cage; NURBS        OpenCASCADE optional
+                               only if CAD-exact parts are        later
+                               required
+
+Booleans                       Robust mesh booleans for           Manifold (Apache-2.0,
+                               arches, vents, cut-outs            WebAssembly) in browser;
+Capability                      How (proposed)                   Engine
+
+                                                                 Blender Exact boolean on the
+                                                                 worker
+
+Edge loops, bevels,             Bevel with angle/weight          Blender
+smoothing                       limits; support loops;
+                                weighted normals
+
+Symmetry/mirroring              Mirror on the cage; symmetric Blender + our mirror tool
+                                components edited once        (exists for whole parts)
+
+Topology validation             Manifold check, non-manifold     Our validator + Blender
+                                edges, poles, n-gons, flipped    checks
+                                normals, self-intersection,
+                                minimum edge length
+
+Repair/optimization             Weld, fill holes, remove         Existing repair();
+                                islands, decimate, remesh        meshoptimizer (MIT); Instant
+                                                                 Meshes (BSD) for quad
+                                                                 remesh of scans
+
+Import and reconstruct          Import AI/scan meshes as         Blender shrinkwrap/snap; our
+reference geometry              locked guide layers; snap        guide-layer concept
+                                new cage vertices to them;
+                                never ship them
+
+
+B. Component-based modeling
+  -​   Component = one master geometry (cage + parameters) + material binding + attach
+       points + metadata. Stored as its own versioned record.
+  -​   Assembly = a tree of component instances with transforms in a shared asset coordinate
+       system (metres, Y up, nose -Z, origin at ground centre between axles for vehicles).
+  -​   Attachment: named sockets (mount_roof, mount_hitch, axle_F, fuel_tank) with
+       position, orientation and allowed slot types. Components snap socket-to-socket.
+  -​   Isolation/exploded views: exploded view moves instance transforms only, never
+       geometry (the renderer already supports per-mesh matrices).
+  -​   Independent editing: a component edit creates a new component version; the
+       assembly keeps pointing to the approved version until Edgar approves the new one.
+  -​   Locking: approved component versions are immutable and identified by a geometry
+       hash (extends geomhash.py: unique vertices at 1 mm).
+  -​   History/rollback: every version kept; rollback = re-point the assembly.
+  -​   Libraries: reusable components (wheels, tyres, lights, mirrors, steps, roof racks, rails,
+       rocks) referenced by id, not copied.
+C. Reference accuracy
+  -​   Reference set per asset: several images per view (front, rear, left, right, top, 3/4,
+       details), each tagged with view, source, date and trust level (owner photo, manufacturer
+       drawing, AI render).
+  -​   Calibration: for each image, a camera estimate (orthographic or perspective, focal
+       length, horizon, vanishing points) and a scale from at least one known dimension. AI
+       renders are flagged "not dimensionally trusted".
+  -​   Verified dimensions table: each dimension has a value, unit, source and status
+       (owner-measured, published spec, derived from image, unknown). Unknowns stay
+       unknown; they are never filled in silently.
+  -​   Overlays: reference image behind the orthographic viewport, aligned by calibration.
+  -​   Comparisons: silhouette IoU per view (exists), landmark distances (exists for F350),
+       plus section profiles (new).
+  -​   Proportion detection: ratios checked against the dimension table (wheelbase/length,
+       height/width, wheel diameter/height).
+  -​   Master reference approval: Edgar approves the reference set and the dimension table
+       before modeling starts (Stage 0). Conflicts (for example single vs dual rear wheels) are
+       resolved by Edgar, not by the generator.
+
+
+D. Graphics and rendering
+  -​   Two renderers, one material definition. (1) Review renderer: high-quality render for
+       approval (Blender Cycles/EEVEE, or three.js/Babylon PBR with image-based lighting).
+       (2) Game renderer: whatever engine ships. Both read the same glTF PBR material.
+  -​   Materials: a material library (paint with clear coat, glass, chrome, brushed metal, rubber,
+       plastics, lenses, rock, bark, soil) as glTF PBR with extensions
+       (KHR_materials_clearcoat, transmission, ior, emissive_strength).
+  -​   Maps: base colour, normal, metallic-roughness, ambient occlusion; baked from the high
+       master to the game mesh.
+  -​   UV: automatic unwrap and packing (Blender or xatlas MIT), texel-density targets per
+       category.
+  -​   Separation: geometry version and material version are separate records; a material
+       change can never alter a geometry hash (test).
+  -​   Game optimization: texture atlases per asset, KTX2/Basis texture compression once
+       the loader supports it, LODs, instancing.
+  -​   Game renderer upgrade needed for any of this to show in game: normal maps,
+       image-based (cube-map) reflections, clear coat, AO. Branch gfx/car-shading is a
+       partial start.
+E. Interactive workspace
+Need                         Proposed
+
+Large desktop viewport       Full-window 3D view with docked panels
+                             (tree, properties, references)
+
+Mobile/touch                 One-finger orbit, two-finger pan/zoom,
+                             long-press select, 44 px minimum buttons,
+                             precision steppers; on phones, geometry
+                             editing limited to parameters, transforms and
+                             approvals
+
+Orbit/pan/zoom/select        Library camera controls; GPU picking
+
+Fixed views                  Front, rear, left, right, top, bottom
+                             (orthographic) and perspective
+
+Component tree               Assembly → subassembly → component;
+                             visibility, isolate, lock icons, status badges
+
+Move/rotate/scale            Gizmos with numeric entry in metres/degrees
+
+Snapping                     Grid, socket-to-socket, vertex/edge, surface
+
+Undo/redo                    Command history (exists in Studio, 15 steps);
+                             unlimited per session plus versions
+
+Exploded/assembled           Toggle with animated transition
+
+Real-time material preview   PBR viewport with image-based lighting
+
+Owner review                 "Review" mode: reference vs model side by
+                             side, same cameras, gate results,
+                             Approve/Reject per stage with a reason on
+                             reject
+F. AI-assisted modeling (what AI can and cannot do)
+Capability        What it does        Realistic now?    Tools               Human review
+
+Image             Makes pictures      Yes               Image models        Always; never a
+generation        (concepts,                                                dimension
+                  missing views)                                            source
+
+Image-to-3D       Rough mesh          Yes, rough        TRELLIS.2           Always; output is
+reconstruction    from 1-4 images                       (MIT), multi-view   a guide layer
+                                                        TRELLIS             only
+
+Procedural        Rules make          Yes               Our generators, Art direction and
+geometry          rocks, terrain,                       noise, L-systems scale
+                  foliage, roads
+
+Parametric        Parameters +        Yes,              Our schema +        Approve
+modeling          scripts make        deterministic     Blender             parameters and
+                  exact parts                                               result
+
+AI-assisted       AI proposes         Partly; must      Vision/language     Approve every
+mesh generation   parameter           pass the gate     model + our         accepted
+                  values or cage                        builder             change
+                  edits from
+                  references; the
+                  deterministic
+                  builder makes
+                  the mesh
+
+Geometry          Automatic repair,   Repair yes;       Our repair +        Review fit
+correction        remesh,             fitting needs a   optimizer           results
+                  decimate; fit       measured
+                  parameters to       research test
+                  silhouettes by
+                  optimization
+
+Texture           Tileable            Yes, with care    Image models,       Look and
+generation        materials,                            procedural          licensing
+                  decals,                               textures
+                  weathering
+ Capability         What it does        Realistic now?     Tools             Human review
+
+ Reference          Silhouette IoU,     Yes                Existing gate +   Edgar decides
+ matching           landmarks,                             SAM 2             visual identity
+                    section profiles,                      (Apache-2.0)
+                    part masks
+
+
+An image-generation model alone cannot produce dimensionally accurate, editable geometry.
+Image-to-3D output is a fused surface with unknown scale and approximate proportions
+(measured on the F350: wheelbase -0.23 m, front overhang +0.20 m). It is used only as a visual
+guide or for organic forms after measurement.
+
+
+
+
+PART 3 — UNIVERSAL ASSET SYSTEM
+(PROPOSED)
+Every asset type declares a modeling method, so nothing is forced through the wrong one:
+
+
+ Category                Primary method           Secondary              Component depth
+
+ Vehicles                Parametric +             AI/scan guide layer    Full (body panels,
+                         subdivision-surface                             glass, lights, wheels,
+                         cage per component                              mounts)
+
+ Vehicle                 Parametric               Library parts          Full for visible parts;
+ accessories/mods        component with                                  envelope box for
+                         sockets                                         hidden ones
+
+ Buildings/structures    Modular kit pieces       Booleans for           Kit-level
+                         (walls, roofs, arches)   openings
+                         on a grid
+
+ Roads/tracks            Spline-driven road       Terrain blending       Segment-level
+                         generator (exists in
+                         track.js) + kit
+                         pieces
+
+ Terrain/environments    Heightfield +            Hero rock meshes       Tile/chunk-level
+                         procedural erosion +
+                         scatter rules
+ Category                 Primary method           Secondary                Component depth
+
+ Vegetation/natural       Procedural               Card LODs                Species/prefab-level
+                          generators (trees,
+                          ferns) + AI-guided
+                          hero rocks
+
+ Characters/creatures     Sculpted organic         Jointed parts (current   Rig-level
+                          mesh (visual hull/AI     dinosaurs)
+                          guide) + retopology +
+                          skeleton
+
+ Collectibles/artifacts   Small parametric or      AI guide                 Single or few parts
+                          sculpted props
+
+ Interactive props        Kit or parametric with                            Pivot-level
+                          pivots and colliders
+
+ User-created assets      Restricted templates     Moderation               Template-defined
+                          (paint, decals, kit
+                          assembly, parameter
+                          ranges) first; free
+                          mesh import later
+
+
+One common record format (birco-asset, Part 8) works for all categories; only the builder and
+the validation preset differ.
+
+
+
+
+PART 4 — MODULAR UPGRADES AND
+MARKETPLACE (PROPOSED)
+ Need                                              Design
+
+ Base asset definition                             Assembly of approved base components
+
+ Optional components                               Upgrade options stored as components with
+                                                   their own versions
+
+ Upgrade slots                                     Named slot on the base assembly: kind (fuel,
+                                                   wheels, suspension, roof, bed, armor,
+ Need                                           Design
+
+                                                weapon_mount), socket, size envelope, max
+                                                mass
+
+ Compatibility                                  Rules: required tags (truck, dually), conflicts
+                                                (camper shell vs bed tank), socket size fit,
+                                                envelope collision test
+
+ Attachment points                              Sockets with position/orientation; one socket
+                                                hosts one option
+
+ Gameplay attributes                            Effects as numbers (fuelCap, refuel, massKg,
+                                                grip, armor), clamped by balance limits; reuse
+                                                src/parts.js and src/tuning.js
+
+ Visual changes                                 Visible options add/replace component
+                                                instances; hidden options change nothing
+                                                visible
+
+ Performance changes                            Effects applied by the game's existing tuning
+                                                code
+
+ Inventory                                      Player owns option ids + version; stored per
+                                                player (server needed later)
+
+ Marketplace                                    Only approved option versions can be listed;
+                                                payments stay OFF until owner and legal
+                                                approval
+
+ Version compatibility                          Option declares which base asset major
+                                                versions and socket versions it fits
+
+
+Hidden components are not modeled in detail. Each component is classed base, upgrade
+or hidden (Edgar's addendum). Hidden components get a simple envelope (box/cylinder) for fit
+and collision, plus a gameplay record. Example: the F350 fuel slot (standard, extended-range,
+auxiliary in-bed, racing cell) already exists as data on feat/expanded-view. Only the two
+visible options (auxiliary in-bed tank, racing cell) would ever need detailed models, and only
+when approved for production.
+PART 5 — GAME INTEGRATION AND
+PERFORMANCE (PROPOSED unless noted)
+   1.​ Export: master → game exporter → GLB per asset (or per component for upgrade
+       options), named nodes, sockets as empty nodes, materials as glTF PBR. Validated by
+       the Khronos glTF-Validator and our contract checks.
+   2.​ Preserving geometry, materials, animation, collision: node names and sockets are
+       the contract; collision meshes are separate nodes named col_* (convex hulls or
+       boxes); animation as node transforms (current) and later skins.
+   3.​ Master vs game asset: master = subdivision cage + parameters + high-resolution
+       textures, never decimated; game asset = baked low-poly LOD0-LOD2 + compressed
+       textures, regenerated whenever the master changes.
+   4.​ LODs: automatic simplification (meshoptimizer) from LOD0 with per-category ratios;
+       screen-size switching in the game; checked by silhouette difference against LOD0.
+   5.​ Memory/GPU control: per-category budgets (current: body 60k triangles, wheel 7k, 15
+       MB file); texture size caps; instancing for scenery; budgets reported by the gate. Real
+       phone budgets must be measured first (UNKNOWN today).
+   6.​ Safe updates: scenes reference asset id + major version + socket names;
+       minor versions must keep sockets and dimensions within tolerance (contract test); old
+       versions stay available; the game uses a manifest pinned per release.
+   7.​ Mobile vs desktop: quality tiers (low/medium/high) set texture size, LOD bias, shadow
+       resolution and reflection quality; the master is the same for all tiers.
+   8.​ Community assets: automatic checks (schema, GLB validator, budgets, scale, no
+       scripts), template limits, then human moderation (photo-import stage 5 design: review
+       queue, report button, privacy) before publication. Nothing public without approval.
+
+
+
+
+PART 6 — DEVELOPMENT PLAN AND
+CHECKLIST (all phases PROPOSED)
+Each phase ends only with its evidence and Edgar's acceptance.
+
+
+Phase 0 — Viability and existing software assessment
+   -​   Objective: honest audit and viability (this document).
+   -​   Required: code audit, test re-runs, evidence index, viability summary.
+   -​   Existing: Studio Audit v3, Research 1, Phase 0 doc, F350 diagnosis.
+   -​   Missing: Edgar's critique.
+  -​   Approach: this report. Dependencies: none. Risks: none technical.
+  -​   Acceptance tests: summary saved in the product folder; every claim has evidence; no
+       invented progress.
+  -​   Evidence to complete: both Drive docs; Edgar's review reply.
+
+
+Phase 1 — Architecture and technology selection
+  -​   Objective: decide engines, libraries, data formats.
+  -​   Required: decisions D1-D6; license register; Blender worker spike; viewport spike.
+  -​   Existing: Research 1 licenses; GLB contract.
+  -​   Missing: owner decisions; measured spikes.
+  -​   Approach: two short spikes: (a) three.js vs Babylon viewport loading the F350 with PBR,
+       a normal map and image-based lighting; (b) Blender worker builds one subdivision
+       component from parameters via an HTTP call and returns a GLB.
+  -​   Dependencies: D1, D2.
+  -​   Risks: worker hosting cost; GPL handling (Blender as a separate process only).
+  -​   Acceptance tests: spike (a) renders the F350 with a visible normal map; spike (b)
+       returns a valid GLB, time measured; license register reviewed.
+  -​   Evidence: screenshots, timings, logs, register file.
+
+
+Phase 2 — Interactive modeling workspace prototype
+  -​   Objective: new workspace shell on the chosen viewport.
+  -​   Required: orbit/pan/zoom, ortho views, component tree, gizmos, snapping, undo/redo,
+       phone layout.
+  -​   Existing: Studio 0.2 behaviours and tests to port (28 + 11 tests passing today).
+  -​   Missing: PBR viewport, socket snapping, review mode.
+  -​   Approach: port Studio part logic (parts.js, validate.js) unchanged; new UI.
+  -​   Dependencies: Phase 1. Risks: touch usability on small screens.
+  -​   Acceptance tests: Studio's existing part tests ported and passing; phone and desktop
+       screenshots; 44 px buttons; no page errors.
+  -​   Evidence: test logs, screenshots at 3 screen sizes.
+
+
+Phase 3 — Geometry creation and component editing
+  -​   Objective: real modeling: quad edit, subdivision, bevel, booleans, mirror, parameters.
+  -​   Required: Part 2A list.
+  -​   Existing: repair, whole-part mirror, F350 parameter blueprint.
+  -​   Missing: everything else in Part 2A.
+  -​   Approach: parametric components rebuilt by the Blender worker; simple direct edits in
+       the browser; Manifold booleans.
+  -​   Dependencies: Phases 1-2.
+  -​   Risks: quality of a cage built by scripts vs by an artist (Part 9).
+  -​   Acceptance tests: single-component test: build one F350 component (proposed: the
+       hood) as a subdivision master; landmarks within the gate; manifold; editing one
+       parameter changes only that component (other components' geometry hashes
+       unchanged); time to build measured.
+  -​   Evidence: metrics.json, hash report, six-view renders vs reference.
+
+
+Phase 4 — Materials, textures and rendering
+  -​   Objective: separate material layer; PBR library; UVs and baking; game renderer
+       upgrade.
+  -​   Required: Part 2D list.
+  -​   Existing: material names (paint/glass/lens) on gfx/car-shading (unmerged).
+  -​   Missing: normal/roughness maps, UV pipeline, baking, cube-map reflections in game.
+  -​   Approach: Blender bake; glTF PBR with clear coat; review renderer and game renderer
+       compared with the same camera.
+  -​   Dependencies: Phase 3. Risks: phone GPU cost of reflections.
+  -​   Acceptance tests: material change leaves geometry hash unchanged; same-camera
+       review vs game screenshot pair accepted by Edgar; texture budget met.
+  -​   Evidence: hash test, screenshot pairs, budget report.
+
+
+Phase 5 — Assembly, references and dimensional validation
+  -​   Objective: assemblies, sockets, calibrated references, verified dimension tables, gate
+       per category.
+  -​   Existing: F350 gate and landmarks.
+  -​   Missing: calibration, dimension table with status, section profiles, presets for other
+       categories, consistent overlap measure.
+  -​   Approach: reference set + Edgar approval (Stage 0) before modeling.
+  -​   Dependencies: Phases 3-4. Risks: references that disagree with each other.
+  -​   Acceptance tests: F350 assembly passes the gate on side/top/under with one agreed
+       overlap measure; unknown dimensions shown as unknown; exploded view leaves
+       geometry untouched.
+  -​   Evidence: metrics, overlays, approval records.
+
+
+Phase 6 — Modular upgrades and compatibility
+  -​   Objective: slots, options, compatibility, effects.
+  -​   Existing: upgrade data (feat/expanded-view), parts shop and tuning limits (main).
+  -​   Missing: socket fit tests, inventory, UI.
+  -​   Approach: options as components; rules engine; reuse tuning code.
+  -​   Dependencies: Phase 5. Risks: balance; option combinations multiply.
+  -​   Acceptance tests: fit the 4 F350 fuel options; incompatible combinations rejected;
+       gameplay effect clamped; base geometry hashes unchanged.
+  -​   Evidence: test log, screenshots of fitted envelopes.
+Phase 7 — Game integration and optimization
+    -​   Objective: export, LODs, collision, budgets, safe updates, phone measurement.
+    -​   Existing: GLB import tests; budgets.
+    -​   Missing: LOD switching, collision nodes, KTX2 support, release manifest, phone
+         numbers.
+    -​   Approach: exporter + contract tests + manifest.
+    -​   Dependencies: Phases 4-6; real phones (BLOCKED today).
+    -​   Risks: frame rate on low-end phones.
+    -​   Acceptance tests: F350 races in game with LODs, no errors; frame time measured on
+         at least 2 real phones; older scenes still load.
+    -​   Evidence: test logs, device measurements.
+
+
+Phase 8 — Quality assurance and owner acceptance
+    -​   Objective: final acceptance of the system on 4 asset types.
+    -​   Approach: F350, then one building (outpost_hut), one environment piece (basalt_cliff),
+         one creature (T-rex), as Edgar specified.
+    -​   Acceptance tests: each passes its gate and Edgar's staged approval (A design, B
+         geometry, C materials, D renders); no approved component changed without approval.
+    -​   Evidence: approval records with hashes, six-view and in-game screenshots.
+
+
+Checklist (status today)
+#                                 Item                            Status
+
+1                                 Game build                      VERIFIED WORKING
+
+2                                 Game loads without errors       VERIFIED WORKING
+
+3                                 GLB import with budgets,        VERIFIED WORKING (6 of 7;
+                                  wheel detection, Draco          1 known old test failure)
+                                  rejection
+
+4                                 Studio mirror/replace/repair    VERIFIED WORKING (11 of
+                                  on parts                        11)
+
+5                                 Studio part tree and            VERIFIED WORKING (28 of
+                                  whole-part editing in the       28)
+                                  browser
+
+6                                 Named-part GLB export and       VERIFIED WORKING (in the
+                                  reimport                        28)
+#    Item                            Status
+
+7    F350 measurement gate           PARTIALLY WORKING
+                                     (F350 only; front/rear not
+                                     gated; overlap measure
+                                     inconsistent)
+
+8    Versions and approvals          PARTIALLY WORKING (one
+                                     browser, not shared)
+
+9    Corrections store               PARTIALLY WORKING
+                                     (saved list, not learning)
+
+10   Parametric vehicle builder      PARTIALLY WORKING
+                                     (accurate, blocky)
+
+11   AI shape pipeline               PARTIALLY WORKING (look
+                                     only, not measured)
+
+12   Car shader clear coat/fresnel   NOT VERIFIED (unmerged
+                                     branch)
+
+13   Upgrade slot data               PARTIALLY WORKING (data
+                                     only, unmerged)
+
+14   Parts shop gameplay             NOT VERIFIED today
+                                     (merged, reported working)
+
+15   Vertex/edge/face editing        NOT IMPLEMENTED
+
+16   Subdivision surfaces,           NOT IMPLEMENTED
+     creases, bevel tool
+
+17   Booleans in workspace           NOT IMPLEMENTED
+
+18   UV unwrap and texture           NOT IMPLEMENTED
+     baking
+
+19   Normal/roughness maps in        NOT IMPLEMENTED
+     game
+
+20   Environment reflections in      NOT IMPLEMENTED
+     game
+
+21   Reference calibration and       NOT IMPLEMENTED
+     dimension table
+ #                               Item                             Status
+
+ 22                              Exploded view UI                 NOT IMPLEMENTED
+
+ 23                              LOD chain and collision          NOT IMPLEMENTED
+                                 authoring                        (decimate exists)
+
+ 24                              Shared asset server and          NOT IMPLEMENTED
+                                 approval records
+
+ 25                              Persistent Blender worker        BLOCKED (needs D2)
+
+ 26                              GPU AI runs                      BLOCKED (cost-gated; about
+                                                                  $11.5 left of the $20 cap)
+
+ 27                              Phone frame rate                 BLOCKED (no device)
+
+ 28                              Marketplace/payments             NOT IMPLEMENTED
+                                                                  (payments OFF by rule)
+
+
+
+
+PART 7 — TECHNOLOGY RECOMMENDATIONS
+License facts: npm-published license fields checked today for three.js, Babylon.js, Manifold,
+opencascade.js, glTF-Transform, meshoptimizer and xatlas-web; others from Research 1
+(2026-11-01) or marked "to verify". Not legal advice.
+
+
+Geometry kernel
+ Option             Strengths           Limits             License / cost      Verdict
+
+ Write our own      Full ownership      Years of work for Free, very high      Do not for core
+ from scratch                           subdivision,      maintenance          operations
+ (current path)                         robust booleans,
+                                        bevels, UVs;
+                                        none built so far
+
+ Blender            Professional        Server process,    Program is GPL;     Use as
+ headless worker    SubD, bevel,        not in the         our models and      master-geometr
+                    boolean, UV,        browser;           our separate        y engine
+                    bake, glTF          per-operation      scripts/app are
+                    export; Python      latency; needs a   ours; do not ship
+Option            Strengths           Limits             License / cost     Verdict
+
+                  scripting already   persistent         modified Blender
+                  used                machine            to players
+                                                         without GPL
+                                                         source
+
+Manifold          Robust, fast        Booleans/solids    Apache-2.0         Use in browser
+                  booleans;           only               (npm 3.5.4)
+                  WebAssembly
+
+OpenCASCADE       Exact               Large WASM,        LGPL-2.1 (npm      Later, only if
+(opencascade.js   B-rep/NURBS,        steep learning     1.1.1)             CAD-exact parts
+)                 CAD-precise         curve, not                            are needed
+                                      game-mesh
+                                      oriented
+
+OpenSubdiv        Industry            C++ library;       Modified Apache    Via Blender now
+                  subdivision         needs a WASM       2.0 (to verify)
+                                      build for the
+                                      browser
+
+CGAL              Strong geometry     Commercial         GPL /              Avoid
+                  algorithms          license for        commercial
+                                      closed products
+
+meshoptimizer,    Decimation/LOD      Single-purpose     MIT, MIT, BSD-3    Use
+xatlas, Instant   , UV packing,
+Meshes            quad remesh
+
+
+Viewport / rendering
+Option            Strengths           Limits             License            Verdict
+
+Keep own          Works now;          Missing normal     Ours               Not for the new
+gl.js for the     same look as        maps, IBL, clear                      modeler
+workspace         game                coat; we must
+                                      build each
+
+three.js          Mature PBR          We manage our      MIT (npm           Recommended
+                  (normal maps,       own app            0.187.0)           for the modeler
+                  IBL, clear coat,    structure                             viewport
+                  transmission),
+ Option            Strengths            Limits              License             Verdict
+
+                   glTF loader,
+                   large ecosystem
+
+ Babylon.js        Full PBR, built-in   Larger bundle       Apache-2.0          Equal
+                   inspector and                            (npm 9.33.1)        alternative;
+                   gizmos                                                       decide by spike
+
+ Blender           Reference-qualit     Offline             GPL program         Use for owner
+ Cycles/EEVEE      y review renders                                             review renders
+
+ UE5 / Unity /     See Phase 0          Engine change       Royalty/tiers per   Separate
+ Godot (for the    doc                  is a game           Phase 0 doc         decision; content
+ game)                                  decision                                stays glTF either
+                                                                                way
+
+
+Pipeline
+glTF-Transform (MIT, npm 4.5.1) for processing; Khronos glTF-Validator (to verify license) for
+checks; KTX2/Basis and Draco/meshopt compression (to verify licenses) once the game loader
+supports them.
+
+
+Operational costs (where evidence exists)
+ Item                            Cost                              Evidence
+
+ TRELLIS.2 run (rented GPU)      about $0.40-0.50 per run          image-to-3d-pipeline log
+                                 (266-342 GPU seconds)
+
+ Multi-view TRELLIS              about $0.06 per run               f350-asset-log
+
+ Blender worker                  NOT QUOTED yet (CPU
+                                 machine; needs D2)
+
+ Libraries above                 $0 license cost                   license fields
+
+ Human 3D artist (option, Part   NOT QUOTED
+ 9)
+
+
+Do not replace working systems without reason. The game renderer and GLB loader stay
+for the game until the measured engine decision. The new workspace uses a library viewport
+because the modeler's needs (PBR review, gizmos, picking) are exactly what such libraries
+already do well.
+PART 8 — RECOMMENDED FINAL
+ARCHITECTURE (PROPOSED)
+1. System diagram
+ None‎
+                 +-------------------- BIRCO MODELER (our own app)
+ ---------------------+
+  Edgar (phone / | Workspace UI (three.js or Babylon viewport, touch + desktop)
+ |
+  desktop) <--->|     tree | gizmos | ortho views | reference overlays |
+ review/approve     |
+
+ |------------------------------------------------------------------------|
+                 | Asset Service (our code)
+ |
+                 |   assets, components, versions, hashes, approvals, slots,
+ references   |
+
+ |------------------------------------------------------------------------|
+                 | Validation Gate (our code: birco-metrics, contract, budgets)
+ |
+
+ +------+---------------------+-------------------+---------------------+-+
+                        |                     |                   |
+ |
+             Geometry Worker          AI Helpers (optional)   Exporter
+ Storage
+             Blender headless         TRELLIS.2 guide meshes glTF-Transform,
+ files + records
+             + Manifold (browser)     SAM 2 part masks        meshoptimizer,
+ (Cloudflare R2 +
+             SubD, bevel, UV, bake    texture generation      LODs, KTX2
+ D1, proposed)
+                                      parameter suggestions
+                                                                   |
+                                                                   v
+                                                       Game (current WebGL2 engine
+                                                       or a future engine): GLB +
+ manifest
+2. Major modules
+Workspace UI; Asset Service; Reference & Calibration; Parametric Builder library (per
+category); Geometry Worker; Material Library; Bake & Export; Validation Gate; Approval &
+Versioning; Upgrade/Slot engine; AI Helper adapters; Game Manifest.
+
+
+3. Technology stack
+JavaScript/TypeScript web app; three.js or Babylon.js; Manifold WASM; Blender 4.x headless
+with Python on a persistent worker; glTF 2.0 + PBR extensions; glTF-Transform, meshoptimizer,
+xatlas; Cloudflare Workers/R2/D1 (Cloudflare already hosts the game) for records and files;
+headless Chromium tests (existing).
+
+
+4. Data structures (sketch)
+  None‎
+  birco-asset/1      { id, category, name, version, units:"m",
+  axes:"Y-up,-Z-forward",
+                       method:"parametric|kit|procedural|sculpt|template",
+                       reference_set, dimensions:[{name,value,unit,source,status}],
+                       assembly: [{ instance, component@version, transform,
+  socket_parent }],
+                       slots: [{ id, kind, socket, envelope, max_mass }],
+                       approvals: [...], status }
+  birco-component/1 { id, version, class:"base|upgrade|hidden", params, cage_file,
+  geom_hash,
+                       material_set@version, sockets:[{name,pos,rot,accepts}],
+  collision, lod_rules,
+                       status:"draft|candidate|approved|locked" }
+  birco-material/1   { id, version,
+  pbr:{base,metal,rough,normal,ao,clearcoat,transmission,ior}, textures }
+  birco-reference/1 { id, view, file, source, trust:"owner|manufacturer|ai_render",
+  camera, scale, approved }
+  birco-approval/1   { target(id@version), stage:"A|B|C|D", decision, reason, by,
+  at, geom_hash, evidence[] }
+  birco-upgrade/1    { id, slot_kind, compat:{need,conflicts,base_versions},
+  effects, balance, component@version }
+  birco-metrics/1    (existing)
+
+
+
+5. Modeling and assembly workflow
+   1.​ Edgar approves the reference set and dimension table (Stage 0).
+   2.​ Assembly skeleton: wheelbase, track, ride height, sockets.
+   3.​ Each component: parameters → Geometry Worker builds the SubD master → gate →
+       Stage B (geometry) approval → lock with hash.
+   4.​ Material set per component → bake → Stage C (materials) approval; hash test proves
+       geometry unchanged.
+   5.​ Review renders and in-game screenshots, same cameras → Stage D approval.
+   6.​ Exporter makes LODs/collision → contract tests → manifest entry.
+
+
+6. AI-assisted workflow
+AI proposes; deterministic tools build; the gate measures; Edgar approves. AI outputs are guide
+layers, masks, textures or parameter suggestions, each logged with its source and never
+auto-approved.
+
+
+7. Approval and versioning
+Immutable versions; geometry and material versions separate; approvals bound to hashes;
+rollback = re-point; the game manifest only references approved versions.
+
+
+8. Upgrade and marketplace architecture
+Slots on base assemblies; options as components with compatibility rules and clamped effects;
+inventory and marketplace list only approved options; payments OFF until owner and legal
+approval.
+
+
+9. Phases and dependencies
+0 → 1 (decisions D1, D2) → 2 → 3 → 4 → 5 → 6 → 7 (needs phones) → 8. Phases 4 and 5
+can overlap after the single-component test passes.
+
+
+10. Known risks and unresolved decisions
+See Part 9 and "Open technical decisions".
+
+Verified vs proposed: everything in Part 8 is PROPOSED. Verified pieces it reuses: GLB
+contract, part tools, birco-metrics/1 gate, test harness.
+
+
+
+
+PART 9 — QUESTIONS AND CRITICAL REVIEW
+   1.​ "Our own modeling program" built from scratch is unrealistic and would produce
+       poor results. Subdivision, robust booleans, bevels, UV unwrapping and baking are each
+       large, solved problems. Our home-made geometry so far produced primitive or melted
+       results. Owning the orchestration layer and the data gives BIRCO the ownership it
+       wants; the geometry engine should be established software.
+2.​ AI-only accurate geometry is unrealistic today. Measured: TRELLIS shapes miss the
+    wheelbase by 0.23 m, come out about 15% too wide, fuse wheels and produce
+    non-manifold meshes. They can't be the master.
+3.​ Script-built hard-surface models may not reach "professional" without a skilled
+    artist. The parametric F350 is accurate but blocky. Even with subdivision tools, a
+    convincing truck body needs artistic surface judgment. Challenge: consider contracting
+    a human 3D artist for hero vehicle masters, working inside our component and approval
+    system, while our system handles measurement, components, upgrades, approvals and
+    export. This does not conflict with "no Tripo": it is a person using our pipeline, not an
+    outside generator. Owner decision D5.
+4.​ "Photorealistic" and "hyperrealistic" conflict with a mobile web game at 50-60k
+    triangles per car. Realistic target: premium stylized-realistic (the Master Directive
+    wording) on phones, with a higher tier on desktop. Phone frame rate has never been
+    measured.
+5.​ Reference sheets are AI renders and contradict themselves (single vs dual rear
+    wheels, front/rear about 25% too wide). Owner-measured dimensions or manufacturer
+    drawings must become the master source, with Edgar approving the reference set first.
+    The rear reference view should also be checked for model-year consistency with a 2013
+    truck (NOT VERIFIED).
+6.​ "Expanded View for every asset" is unnecessary for some assets. One-surface
+    rocks, cliffs and terrain do not have meaningful components; splitting them by region
+    adds work without value. Use component depth per category (Part 3).
+7.​ Universal "rebuild every asset piece by piece" is expensive. Per-component
+    modeling time has never been measured. Measure on one component before
+    committing to a fleet.
+8.​ The custom engine is now a choice, not a constraint. The 2026-10-29 package block
+    that forced it is gone in this sandbox today (npm and GitHub HTTP 200). The rule "do
+    not work around the block" should be replaced by an explicit owner decision (D1).
+9.​ Branded vehicles are a store blocker regardless of model quality. The F350 (Ford
+    marks and trade dress) and the movie/TV cars need permission or replacement before
+    any store release; the live site already uses a no-logo version.
+10.​Operating cost of AI-heavy and UGC features: GPU runs, storage and human
+    moderation are recurring costs; UGC should start with templates (paint, decals, kit
+    assembly) rather than free-form mesh upload.
+11.​Infrastructure fragility: Blender is reinstalled per container (absent in this container
+    today); GPU jobs go through workbench timeouts and presigned-URL workarounds. A
+    persistent worker is required before any production modeling.
+12.​The quality gate needs one agreed measurement. Today the same F350 passes with
+    the floor band excluded and fails on raw overlap. A gate that can disagree with itself
+    should not decide approvals.
+13.​Learning from corrections is a saved list, not AI training. It is useful, but it should be
+    described that way; fine-tuning needs data, rights and cost review first.
+Open technical decisions (owner)
+#                                Decision                        Recommendation
+
+D1                               Allow established               Yes
+                                 open-source libraries
+                                 (three.js/Babylon, Manifold,
+                                 glTF-Transform,
+                                 meshoptimizer) in the
+                                 modeler
+
+D2                               Approve a persistent Blender    Yes, after the quote
+                                 worker machine (cost quoted
+                                 before any spend)
+
+D3                               Viewport library: three.js vs   Decide after the Phase 1
+                                 Babylon.js                      spike
+
+D4                               Game engine (keep WebGL2        Keep for now; measured
+                                 + upgrade, or move)             bake-off later (Phase 0 doc)
+
+D5                               Human 3D artist for hero        Get a quote; decide after the
+                                 vehicle masters                 single-component test
+
+D6                               Master reference source for     Owner measurements or
+                                 the F350 (owner                 manufacturer figures; AI
+                                 measurements vs                 sheet for details only
+                                 manufacturer figures vs AI
+                                 sheet)
+
+
+
+
+Evidence index
+    -​   Repo: main cc43d44; branches listed in Part 1.
+    -​   Tests today (2026-11-01 18:22-18:55 UTC): build OK (583,881 bytes); smoke no errors;
+         glb.js 6 PASS 1 FAIL; parts.mjs 11 PASS; studio_parts.js 28 of 28 PASS.
+    -​   Registry check today: npm registry 200, raw GitHub 200, PyPI 200.
+    -​   Measurements: /mnt/project-files/vehicles/f350/{metrics.json,
+         metrics_v19_baseline.json, gate.json, F350_diagnosis.md,
+         overlays/}.
+-​   Visual boards:
+     /mnt/project-files/vehicles/f350/evidence/f350_stageA_3_candidate
+     s.jpg, f350_p12_hero_p11_p12_ingame.jpg.
+-​   Drive: Studio Audit v3 (1Ts_mmeh3ubhXbwKJh2-3eIBC7kO3O-KQHITaLLl3T_4),
+     Research 1 (1WlPSd71L66crsmVpzzcTCTYqg9ZIo2lRMT8pa04ighs), Phase 0
+     (1do4UalgaWRuMb7Bb5Bk4rglKdVwctQmelzGphTsskkE), Expanded-View viability
+     (1s2DOZ5yYX-jxe12ihWkk2W88IZwUsPBJTIN235Ur5iE), F350 diagnosis
+     (1Tzk7VzoqmqSbgxbqp4g4G61yvrHh_fiGtKGRMtvSv5c).
+-​   Copy of this report:
+     /mnt/project-files/plans/modeler-v1/architecture-assessment-v1.md.
+-​   Not measured: per-component modeling time; phone frame rate; Blender worker cost.
+

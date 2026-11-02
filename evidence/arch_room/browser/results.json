@@ -1,0 +1,138 @@
+{
+ "test": "ppm_design (browser, Test 2)",
+ "at": "2026-11-01T19:49:59.713Z",
+ "passed": 26,
+ "total": 26,
+ "results": [
+  {
+   "name": "sample opens: 4 walls, door, window, cabinet",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "all layout checks pass at start",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "status banner says conceptual, not engineered, not permit-ready",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "resize: room is 14 x 15.5 ft",
+   "pass": true,
+   "detail": "[14,15.5,9,0.375]"
+  },
+  {
+   "name": "resize keeps all 8 component ids",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "resize keeps door, window and cabinet sizes and offsets",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "drag moved the cabinet along the north wall",
+   "pass": true,
+   "detail": "offset 1 -> 4.166666666666666"
+  },
+  {
+   "name": "drag snapped to whole inches",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "drag keeps ids and cabinet size",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "cabinet dropped in the door swing fails A-R004 and stays where it was dropped",
+   "pass": true,
+   "detail": "[\"cab_afd2c2bdf50d4235\",\"wall_a81b886cb3ca4fcf\",1.5,3,2,3]"
+  },
+  {
+   "name": "undo returns the cabinet and the checks pass again",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "finish change keeps the geometry hash and changes the material hash",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "reopen: every component id is the same",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "reopen: every dimension is the same",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "reopen: finishes are the same",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "reopen: geometry and material hashes are the same",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "two versions saved (g1.m1, g2.m1)",
+   "pass": true,
+   "detail": "g1.m1,g2.m1"
+  },
+  {
+   "name": "restore of #1 appends #3 labelled g1.m1 and keeps #2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "restored room is 12 x 14 with the original ids",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "elevation shows the window on the east wall",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "section cuts the east window",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "3D click selects a component by its id",
+   "pass": true,
+   "detail": "wall_a81b886cb3ca4fcf"
+  },
+  {
+   "name": "phone: no horizontal page scroll",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: controls are at least 34 px high",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: tapping the cabinet selects it",
+   "pass": true,
+   "detail": "56x38 px"
+  },
+  {
+   "name": "no page errors",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}
