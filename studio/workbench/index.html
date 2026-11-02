@@ -69,8 +69,8 @@ th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
     <section class="card">
       <h2>1 · Open</h2>
       <div class="row"><button class="primary" id="openF350">F-350 (full vehicle method)</button><button id="newPhotos">New from photos</button></div>
-      <div class="row"><label for="ver">Version</label><select id="ver"><option value="v2">v2: photo-corrected front, faired panels</option><option value="v1">v1: lofted (780afc9)</option><option value="hood">hood benchmark: fitted to both real photos (hood only)</option></select></div>
-      <div class="row"><label for="dmode">Display</label><select id="dmode"><option value="material">material</option><option value="clay">clay (geometry only)</option><option value="wire">wireframe</option></select></div>
+      <div class="row"><label for="ver">Version</label><select id="ver"><option value="v2">v2: photo-corrected front, faired panels</option><option value="v1">v1: lofted (780afc9)</option><option value="hood">hood benchmark: fitted to both real photos (hood only)</option><option value="g2">whole truck G2: one frame, shared panel edges (Nov 2024 config)</option><option value="g2_2026">whole truck G2: same body, May 2026 config (no shell)</option></select></div>
+      <div class="row"><label for="dmode">Display</label><select id="dmode"><option value="material">material</option><option value="clay">clay (geometry only)</option><option value="wire">wireframe</option><option value="evidence">evidence: measured / inferred / unknown</option></select></div>
       <div class="note" id="qcNote"></div>
       <div class="note">The F-350 model was built by the Python vehicle method (lofted body, cut details, modelled parts). Photos you add here are reconstructed in your browser with the quick method.</div>
     </section>
@@ -250,7 +250,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
 const b64 = (t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0));
 async function openF350() {
   log('loading F-350 (lofted body, boolean-cut details, modelled components)');
-  const ver = $('ver').value; const t = await (await fetch({ v1: 'm/f350_loft.glb.txt', v2: 'm/f350_loft_v2.glb.txt', hood: 'm/hood_bench.glb.txt' }[ver])).text(); const buf = b64(t).buffer;
+  const ver = $('ver').value; const t = await (await fetch({ v1: 'm/f350_loft.glb.txt', v2: 'm/f350_loft_v2.glb.txt', hood: 'm/hood_bench.glb.txt', g2: 'm/f350_g2_2024.glb.txt', g2_2026: 'm/f350_g2_2026.glb.txt' }[ver])).text(); const buf = b64(t).buffer;
   const g = await new Promise((res, rej) => new GLTFLoader().parse(buf, '', res, rej));
   clearProject(); P = { name: 'F-350 2013 crew cab DRW', asset: 'f350_2013_crewcab_drw_owner', method: 'Python vehicle method (loft_recon.py)', parts: [] };
   const meshes = []; g.scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
@@ -260,7 +260,7 @@ async function openF350() {
     addPart(o.name || o.parent?.name, geom, m, P.asset);
   }
   for (const p of P.parts) p.mat0 = p.mesh.material;
-  P.version = ver; partsList(); frame(); applyMode(); $('pname').value = 'F-350 ' + ver + ' edit'; log(`opened ${ver}: ${P.parts.length} components`); qcNote(ver);
+  P.version = ver; if (ver.startsWith('g2') && $('dmode').value === 'material') $('dmode').value = 'evidence'; partsList(); frame(); applyMode(); $('pname').value = 'F-350 ' + ver + ' edit'; log(`opened ${ver}: ${P.parts.length} components`); qcNote(ver);
 }
 function qcNote(ver) {
   const q = EVID?.versions?.[ver]; const el = $('qcNote'); if (!q) { el.textContent = ''; return; }
@@ -269,11 +269,18 @@ function qcNote(ver) {
 }
 // display mode: clay and wireframe judge geometry without paint or texture
 const CLAY = new THREE.MeshStandardMaterial({ color: 0x9e9e99, roughness: 0.55, metalness: 0 });
+// whole-truck G2 parts carry evidence as vertex colours (green measured, amber inferred, red unknown); 'material'
+// paints them by part type instead
+const G2PAINT = [[/glass|windshield/, 0x2a3846], [/tyre/, 0x141414], [/step_bar|rear_bumper/, 0xb9bcc2], [/headlamp/, 0xb4b6bd], [/grille|louvre|scoop|front_bumper|flare|mirror/, 0x1b1b1d]];
+const g2paint = (n) => (G2PAINT.find(([r]) => r.test(n)) || [0, 0x0d0e10])[1];
 function applyMode() {
-  if (!P) return; const mode = $('dmode').value;
+  if (!P) return; const mode = $('dmode').value; const g2 = String(P.version || '').startsWith('g2');
   for (const p of P.parts) {
     if (!p.mat0) p.mat0 = p.mesh.material;
-    const m = mode === 'material' ? p.mat0.clone() : CLAY.clone(); m.wireframe = mode === 'wire'; m.color && mode !== 'material' && m.color.set(mode === 'wire' ? 0x23262e : 0x9e9e99);
+    let m;
+    if (mode === 'evidence') m = new THREE.MeshStandardMaterial({ vertexColors: !!p.mesh.geometry.attributes.color, color: p.mesh.geometry.attributes.color ? 0xffffff : 0x9e9e99, roughness: 0.6 });
+    else if (mode === 'material' && g2) m = new THREE.MeshStandardMaterial({ color: g2paint(p.name), roughness: /glass/.test(p.name) ? 0.1 : 0.35, metalness: /step_bar|rear_bumper/.test(p.name) ? 0.8 : 0.3 });
+    else { m = mode === 'material' ? p.mat0.clone() : CLAY.clone(); m.wireframe = mode === 'wire'; m.color && mode !== 'material' && m.color.set(mode === 'wire' ? 0x23262e : 0x9e9e99); if (mode !== 'material') m.vertexColors = false; }
     p.mesh.material = m;
   }
 }

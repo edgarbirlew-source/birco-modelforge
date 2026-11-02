@@ -54,4 +54,20 @@ ok('display modes: clay, wireframe and material switch, geometry unchanged',hb.s
 await p.waitForTimeout(800);await p.screenshot({path:P+'shots/wb_hood_clay.png'});
 await p.evaluate(()=>{const d=document.getElementById('dmode');d.value='wire';d.dispatchEvent(new Event('change'));});await p.waitForTimeout(500);await p.screenshot({path:P+'shots/wb_hood_wire.png'});
 ok('no console errors after the hood steps',errs.length===0,errs.join(' | '));
+// whole truck G2: one frame, shared panel edges; evidence layer from vertex colours; editing one part leaves the rest
+await p.setViewportSize({width:1360,height:1000});
+for(const v of ['g2','g2_2026']){
+const g=await p.evaluate(async(v)=>{const W=__wb;const sel=document.getElementById('ver');sel.value=v;sel.dispatchEvent(new Event('change'));
+ for(let i=0;i<300&&!(W.P&&W.P.version===v);i++)await new Promise(r=>setTimeout(r,100));
+ const P=W.P;const names=P.parts.map(q=>q.name);const h0=P.parts.map(W.hashPart).join();const d=document.getElementById('dmode');
+ d.value='evidence';d.dispatchEvent(new Event('change'));const hood=P.parts.find(q=>q.name==='hood');const ev=!!hood.mesh.material.vertexColors&&!!hood.mesh.geometry.attributes.color;
+ const modes={};for(const m of ['clay','wire','material','evidence']){d.value=m;d.dispatchEvent(new Event('change'));modes[m]=hood.mesh.material.wireframe+'/'+(hood.mesh.material.vertexColors?'vc':hood.mesh.material.color.getHexString());}
+ return {n:P.parts.length,names,ev,modes,same:P.parts.map(W.hashPart).join()===h0,note:document.getElementById('qcNote').textContent.slice(0,120)}},v);
+ok(v+': whole truck opens as separate components (hood, fenders, doors, glass, bed'+(v==='g2'?', camper shell':'')+')',g.n>40&&['hood','fender_R','fender_L','front_door_R','windshield','bed_side_R'].every(x=>g.names.includes(x))&&(v==='g2')===g.names.includes('camper_shell'),g.n+' parts');
+ok(v+': evidence layer shows vertex colours; clay, wireframe and material still switch; geometry unchanged',g.ev&&g.same&&g.modes.wire.startsWith('true')&&g.modes.evidence.endsWith('vc'),JSON.stringify(g.modes));
+await p.waitForTimeout(900);await p.screenshot({path:P+'shots/wb_'+v+'_evidence.png'});
+}
+await p.evaluate(()=>{const d=document.getElementById('dmode');d.value='material';d.dispatchEvent(new Event('change'));});await p.waitForTimeout(500);await p.screenshot({path:P+'shots/wb_g2_2026_material.png'});
+await p.setViewportSize({width:400,height:900});await p.waitForTimeout(400);await p.screenshot({path:P+'shots/wb_g2_phone.png'});
+ok('no console errors after the whole-truck steps',errs.length===0,errs.join(' | '));
 fs.writeFileSync(P+'wb_results.json',JSON.stringify(R,null,1));console.log(R.filter(r=>r.pass).length+'/'+R.length+' passed, '+R.filter(r=>r.status==='KNOWN-DEFECT').length+' known defect(s), '+R.filter(r=>r.status==='FAIL').length+' failed');await b.close();})();

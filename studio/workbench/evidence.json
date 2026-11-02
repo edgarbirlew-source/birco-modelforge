@@ -50,6 +50,13 @@
    "defects": "Hood sits too high and too flat at the nose; grille opening and headlamps undersized vs the photo; side panels wavy; bed cap shape approximate; dually rear outer wheel only visible from behind; landmarks marked by eye; no AI guide mesh run this round (providers blocked or unfunded)"
   },
   {
+   "track": "Whole-truck geometry (G1/G2)",
+   "status": "Prototype, not approved",
+   "cls": "warn",
+   "evidence": "One camera/landmark solve over both real photos (45 points; 176 observations); 50-part body in one frame with 43 shared seams (all within 0.83 mm); held-out landmarks land inside the stated 90% region 98-99% of the time (median miss about 1.3 cm); hood edits that open a seam are refused",
+   "defects": "Synthetic recovery test fails its 2 cm target (2.7 cm median); rear and roof only loosely constrained (rear points 12-33 cm front-to-back uncertainty); shell top, scoop and bumpers are rough shapes; 2026 rear track unreliable; owner visual review not yet done"
+  },
+  {
    "track": "Production readiness",
    "status": "Not ready",
    "cls": "bad",
@@ -116,7 +123,13 @@
    ]
   },
   "hood": {
-   "note": "<b>Hood benchmark (not approved).</b> Fitted to both real photos (2024 passenger front, 2026 driver side) through a joint camera solve with left/right symmetry. Front width 121 \u00b1 5 cm, length 108 \u00b1 4 cm, rear width 188 cm (least certain: 181\u2013238), crown 11.5 \u00b1 1.8 cm. Lands on the marked hood edges within 0.1\u20130.9 cm median; photo A's seam predicted within 0.7 cm when left out of the fit. Scale rests on the published 79.9 in body width (wheelbase alone would make it 14% smaller). Not modelled yet: raised centre, scoop, louvres. Use Display \u2192 clay / wireframe to judge the geometry. Details: docs/HOOD_BENCHMARK.md."
+   "note": "<b>Hood benchmark (not approved).</b> Fitted to both real photos (2024 passenger front, 2026 driver side) through a joint camera solve with left/right symmetry. Front width 121 ± 5 cm, length 108 ± 4 cm, rear width 188 cm (least certain: 181–238), crown 11.5 ± 1.8 cm. Lands on the marked hood edges within 0.1–0.9 cm median; photo A's seam predicted within 0.7 cm when left out of the fit. Scale rests on the published 79.9 in body width (wheelbase alone would make it 14% smaller). Not modelled yet: raised centre, scoop, louvres. Use Display → clay / wireframe to judge the geometry. Details: docs/HOOD_BENCHMARK.md."
+  },
+  "g2": {
+   "note": "<b>Whole-truck prototype G2, 2024 configuration (not approved).</b> Fitted to both real photos (A: Nov 2024 passenger front, with camper shell; B: May 2026 driver side) through one shared camera/landmark solve (45 named points; 19 more that neither photo shows are listed, not invented). Colours: <b style='color:#3a3'>green</b> measured from a photo, <b style='color:#c80'>amber</b> inferred (symmetry, one view or stated assumption), <b style='color:#c33'>red</b> unknown (roof top, underside, hidden rear). Panels share 43 named seam curves (all within 0.83 mm); a hood edit that would open a seam by more than 2 mm is refused. <b>This is not a scan and not dimensionally certified.</b> Known weak spots: rear points ±12–33 cm front-to-back, the 2026 rear track, the shell top, crude scoop and bumper boxes. Tests: synthetic recovery T1 FAILS (2.7 cm median against a 2 cm target); hold-outs, seams, edit checks and configuration checklist pass; owner visual approval still required. <br><img src='img/g2_overlay_A.jpg' style='width:100%;margin-top:6px'><img src='img/g2_overlay_B.jpg' style='width:100%;margin-top:6px'><img src='img/g2_sheet_evidence.jpg' style='width:100%;margin-top:6px'>"
+  },
+  "g2_2026": {
+   "note": "<b>Whole-truck prototype G2, 2026 configuration (not approved).</b> Same body record, no camper shell, 2026 wheels. Fitted to both real photos (A: Nov 2024 passenger front, with camper shell; B: May 2026 driver side) through one shared camera/landmark solve (45 named points; 19 more that neither photo shows are listed, not invented). Colours: <b style='color:#3a3'>green</b> measured from a photo, <b style='color:#c80'>amber</b> inferred (symmetry, one view or stated assumption), <b style='color:#c33'>red</b> unknown (roof top, underside, hidden rear). Panels share 43 named seam curves (all within 0.83 mm); a hood edit that would open a seam by more than 2 mm is refused. <b>This is not a scan and not dimensionally certified.</b> Known weak spots: rear points ±12–33 cm front-to-back, the 2026 rear track, the shell top, crude scoop and bumper boxes. Tests: synthetic recovery T1 FAILS (2.7 cm median against a 2 cm target); hold-outs, seams, edit checks and configuration checklist pass; owner visual approval still required. <br><img src='img/g2_overlay_A.jpg' style='width:100%;margin-top:6px'><img src='img/g2_overlay_B.jpg' style='width:100%;margin-top:6px'><img src='img/g2_sheet_evidence.jpg' style='width:100%;margin-top:6px'>"
   }
  }
 }
