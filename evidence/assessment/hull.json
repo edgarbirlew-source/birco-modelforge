@@ -1,0 +1,303 @@
+{
+ "model": "f350_hull_parts.glb",
+ "components": 24,
+ "integrity": {
+  "underbody": {
+   "faces": 25971,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 228,
+   "small_pieces": 197
+  },
+  "tyre_RR": {
+   "faces": 3456,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 2,
+   "small_pieces": 0
+  },
+  "tyre_RL": {
+   "faces": 3456,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 2,
+   "small_pieces": 0
+  },
+  "tyre_FR": {
+   "faces": 1728,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 1,
+   "small_pieces": 0
+  },
+  "tyre_FL": {
+   "faces": 1728,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 1,
+   "small_pieces": 0
+  },
+  "rim_RR": {
+   "faces": 1872,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 34,
+   "small_pieces": 0
+  },
+  "rim_RL": {
+   "faces": 1872,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 34,
+   "small_pieces": 0
+  },
+  "rim_FR": {
+   "faces": 936,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 17,
+   "small_pieces": 0
+  },
+  "rim_FL": {
+   "faces": 936,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 17,
+   "small_pieces": 0
+  },
+  "mirror_L": {
+   "faces": 337,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 2,
+   "small_pieces": 0
+  },
+  "hood": {
+   "faces": 10186,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 11,
+   "pieces": 49,
+   "small_pieces": 41
+  },
+  "grille_lamps": {
+   "faces": 2177,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 24,
+   "small_pieces": 20
+  },
+  "fender_FR": {
+   "faces": 7315,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 4,
+   "pieces": 26,
+   "small_pieces": 18
+  },
+  "fender_FL": {
+   "faces": 6170,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 64,
+   "small_pieces": 57
+  },
+  "door_RR": {
+   "faces": 7832,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 10,
+   "small_pieces": 8
+  },
+  "door_RL": {
+   "faces": 5426,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 25,
+   "small_pieces": 22
+  },
+  "door_FR": {
+   "faces": 5530,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 7,
+   "small_pieces": 5
+  },
+  "door_FL": {
+   "faces": 3733,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 27,
+   "small_pieces": 23
+  },
+  "cab_upper": {
+   "faces": 33476,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 267,
+   "small_pieces": 256
+  },
+  "bumper_rear": {
+   "faces": 3945,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 4,
+   "small_pieces": 1
+  },
+  "bumper_front": {
+   "faces": 3814,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 1,
+   "pieces": 5,
+   "small_pieces": 2
+  },
+  "bed_side_R": {
+   "faces": 10868,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 34,
+   "small_pieces": 27
+  },
+  "bed_side_L": {
+   "faces": 9274,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 1,
+   "pieces": 42,
+   "small_pieces": 34
+  },
+  "bed_cap": {
+   "faces": 17848,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 21,
+   "small_pieces": 14
+  }
+ },
+ "integrity_summary": {
+  "not_watertight": [
+   "bed_cap",
+   "bed_side_L",
+   "bed_side_R",
+   "bumper_front",
+   "bumper_rear",
+   "cab_upper",
+   "door_FL",
+   "door_FR",
+   "door_RL",
+   "door_RR",
+   "fender_FL",
+   "fender_FR",
+   "grille_lamps",
+   "hood",
+   "mirror_L",
+   "rim_FL",
+   "rim_FR",
+   "rim_RL",
+   "rim_RR",
+   "tyre_FL",
+   "tyre_FR",
+   "tyre_RL",
+   "tyre_RR",
+   "underbody"
+  ],
+  "inconsistent_winding": [],
+  "with_stray_pieces": [
+   "bed_cap",
+   "bed_side_L",
+   "bed_side_R",
+   "bumper_front",
+   "bumper_rear",
+   "cab_upper",
+   "door_FL",
+   "door_FR",
+   "door_RL",
+   "door_RR",
+   "fender_FL",
+   "fender_FR",
+   "grille_lamps",
+   "hood",
+   "underbody"
+  ]
+ },
+ "fairness": {
+  "hood": {
+   "patch_rms_median_mm": 1.44,
+   "patch_rms_p95_mm": 5.68,
+   "patches": 375
+  },
+  "fender_FR": {
+   "patch_rms_median_mm": 4.81,
+   "patch_rms_p95_mm": 17.6,
+   "patches": 398
+  },
+  "fender_FL": {
+   "patch_rms_median_mm": 3.48,
+   "patch_rms_p95_mm": 13.47,
+   "patches": 399
+  },
+  "door_RR": {
+   "patch_rms_median_mm": 1.9,
+   "patch_rms_p95_mm": 7.34,
+   "patches": 400
+  },
+  "door_RL": {
+   "patch_rms_median_mm": 1.62,
+   "patch_rms_p95_mm": 5.66,
+   "patches": 400
+  },
+  "door_FR": {
+   "patch_rms_median_mm": 1.97,
+   "patch_rms_p95_mm": 8.46,
+   "patches": 387
+  },
+  "door_FL": {
+   "patch_rms_median_mm": 1.83,
+   "patch_rms_p95_mm": 7.18,
+   "patches": 390
+  },
+  "cab_upper": {
+   "patch_rms_median_mm": 27.15,
+   "patch_rms_p95_mm": 36.14,
+   "patches": 35
+  },
+  "bed_cap": {
+   "patch_rms_median_mm": 3.46,
+   "patch_rms_p95_mm": 25.37,
+   "patches": 377
+  }
+ },
+ "fairness_median_mm": 1.97,
+ "penetrations": [],
+ "features": {
+  "model_edge_px": 15925,
+  "photo_edge_px": 21454,
+  "precision_within_4px": 0.661,
+  "model_to_photo_mean_px": 4.54,
+  "recall_within_4px": 0.526,
+  "photo_to_model_mean_px": 6.46,
+  "note": "photo edges include reflections and texture, so recall is low for every model; compare models against each other, not against 100%"
+ },
+ "silhouette_iou": 0.8926
+}
