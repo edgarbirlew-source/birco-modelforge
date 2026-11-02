@@ -1,6 +1,7 @@
 # BIRCO ModelForge: status (updated 2026-11-01, V3 + C2 prototype v2)
 
 STATUS:
+- D1 contract v1.1 draft (GlobalId rule matches core; tolerance defaults): contract tests 69/69 on branch claude/modelforge-d1-contract-v1-1 (2026-11-02).
 - C2 integration approved by Edgar on 2026-11-01, for prototype work only. It is not approved for production.
 - Shared core 0.2.0 in `core/`:
   - stable ids;
