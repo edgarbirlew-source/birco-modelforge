@@ -162,7 +162,7 @@ def main():
         if os.path.isfile(mp) and not FORCE and json.load(open(mp)).get('status') == 'done':
             continue
         job = json.load(open(jp))
-        if job.get('model', 'triposr') not in allowed:
+        if job.get('model', 'triposr') not in allowed or job.get('hold'):
             continue
         os.makedirs(out, exist_ok=True)
         t0 = time.time()
