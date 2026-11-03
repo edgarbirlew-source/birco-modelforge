@@ -8,10 +8,15 @@ A job folder holds job.json and its input image(s). Outputs go to jobs/<id>/out/
   meta.json         model, weights, licence, timings, mesh statistics
 
 Models:
+  hunyuan3d_2    tencent/Hunyuan3D-2 shape DiT (flow matching, 3D VAE latents). Single image.
+  hunyuan3d_2mv  tencent/Hunyuan3D-2mv: the same family conditioned on up to 4 views
+                 (front, left, back, right). Tencent Hunyuan 3D 2.0 Community License: not
+                 licensed in the EU, UK or South Korea; separate licence above 1M MAU.
   triposr  VAST-AI-Research/TripoSR + stabilityai/TripoSR weights (MIT). Single image, feed-forward
            (transformer -> triplane NeRF -> marching cubes). Runs on CPU.
 
-usage: python engine/gen3d/run_job.py JOBS_DIR [--force]
+usage: MODELS=triposr python engine/gen3d/run_job.py JOBS_DIR [--force]
+MODELS limits which job models this run handles (each workflow installs one model family).
 """
 import json, os, sys, time, traceback, hashlib
 import numpy as np
@@ -99,22 +104,69 @@ def run_triposr(job, d, out):
     return meta
 
 
+def run_hunyuan(job, d, out):
+    import torch, trimesh
+    from hy3dgen.shapegen import Hunyuan3DDiTFlowMatchingPipeline
+    from hy3dgen.rembg import BackgroundRemover
+    mv = job['model'] == 'hunyuan3d_2mv'
+    repo, sub = ('tencent/Hunyuan3D-2mv', 'hunyuan3d-dit-v2-mv') if mv else ('tencent/Hunyuan3D-2', 'hunyuan3d-dit-v2-0')
+    key = repo + sub
+    t = time.time()
+    if key not in _model:
+        _model[key] = Hunyuan3DDiTFlowMatchingPipeline.from_pretrained(repo, subfolder=sub, device='cpu', dtype=torch.float32)
+    pipe = _model[key]
+    meta = {'model': repo + '/' + sub, 'code': 'pypi hy3dgen==2.0.2 (github.com/Tencent/Hunyuan3D-2)',
+            'licence': 'Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)',
+            'device': 'cpu', 'model_load_s': round(time.time() - t, 1)}
+    rm = _model.setdefault('hyrembg', BackgroundRemover())
+    t = time.time()
+    def load(f):
+        im = Image.open(os.path.join(d, f))
+        if job.get('mirror', {}).get(f):
+            im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        im = rm(im.convert('RGB')) if im.mode != 'RGBA' else im
+        return im
+    if mv:
+        imgs = {v: load(f) for v, f in job['views'].items()}
+        for v, im in imgs.items():
+            im.save(os.path.join(out, 'input_seen_%s.png' % v))
+        cond = imgs
+    else:
+        cond = load(job['images'][0]); cond.save(os.path.join(out, 'input_seen.png'))
+    meta['preprocess_s'] = round(time.time() - t, 1)
+    t = time.time()
+    mesh = pipe(image=cond, num_inference_steps=job.get('steps', 30), octree_resolution=job.get('octree_resolution', 256),
+                num_chunks=job.get('num_chunks', 20000), generator=torch.manual_seed(job.get('seed', 1234)),
+                output_type='trimesh')[0]
+    meta['inference_s'] = round(time.time() - t, 1)
+    meta['steps'] = job.get('steps', 30); meta['octree_resolution'] = job.get('octree_resolution', 256)
+    mesh.export(os.path.join(out, 'mesh.glb'))
+    meta['mesh'] = {'vertices': int(len(mesh.vertices)), 'faces': int(len(mesh.faces)),
+                    'watertight': bool(mesh.is_watertight), 'bbox_extent': [round(float(x), 4) for x in mesh.extents],
+                    'components': int(len(mesh.split(only_watertight=False)))}
+    return meta
+
+
 def main():
+    allowed = os.environ.get('MODELS', 'triposr').split(',')
     for jid in sorted(os.listdir(JOBS)):
         d = os.path.join(JOBS, jid)
         jp = os.path.join(d, 'job.json')
         out = os.path.join(d, 'out')
         if not os.path.isfile(jp) or (os.path.isdir(out) and not FORCE):
             continue
-        os.makedirs(out, exist_ok=True)
         job = json.load(open(jp))
+        if job.get('model', 'triposr') not in allowed:
+            continue
+        os.makedirs(out, exist_ok=True)
         t0 = time.time()
         try:
-            meta = {'triposr': run_triposr}[job.get('model', 'triposr')](job, d, out)
+            meta = {'triposr': run_triposr, 'hunyuan3d_2': run_hunyuan,
+                    'hunyuan3d_2mv': run_hunyuan}[job.get('model', 'triposr')](job, d, out)
             meta['status'] = 'done'
         except Exception:
             meta = {'status': 'failed', 'error': traceback.format_exc()[-3000:]}
-        meta.update({'job': job, 'inputs_sha256': {f: sha(os.path.join(d, f)) for f in job['images']},
+        meta.update({'job': job, 'inputs_sha256': {f: sha(os.path.join(d, f)) for f in (job.get('images') or list(job['views'].values()))},
                      'total_s': round(time.time() - t0, 1), 'runner': os.environ.get('RUNNER_NAME', 'local'),
                      'finished_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())})
         json.dump(meta, open(os.path.join(out, 'meta.json'), 'w'), indent=1)

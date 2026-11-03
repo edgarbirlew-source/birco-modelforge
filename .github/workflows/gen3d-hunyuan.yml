@@ -1,0 +1,46 @@
+name: gen3d-hunyuan (image-to-3D jobs, CPU)
+
+# Hunyuan3D-2 / 2mv shape generation on CPU for job folders on mf-gen-jobs.
+# Free GitHub-hosted runner minutes only; no paid service, no secrets.
+on:
+  push:
+    branches: [mf-gen-jobs]
+    paths: ['jobs/**/job.json', 'engine/gen3d/**', '.github/workflows/gen3d-hunyuan.yml']
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gen3d-hunyuan
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Cache model weights
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/hy3dgen
+          key: hy3dgen-weights-v1
+      - name: Install (CPU torch + hy3dgen 2.0.2)
+        run: |
+          python -m pip install --upgrade pip wheel setuptools
+          pip install torch==2.4.1 torchvision==0.19.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install hy3dgen==2.0.2 "numpy<2" scikit-image
+      - name: Generate
+        run: MODELS=hunyuan3d_2,hunyuan3d_2mv python engine/gen3d/run_job.py jobs
+      - name: Commit outputs
+        if: always()
+        run: |
+          git config user.name "modelforge-gen3d"
+          git config user.email "modelforge-gen3d@users.noreply.github.com"
+          git add jobs
+          git commit -m "gen3d-hunyuan outputs (run ${{ github.run_id }})" || echo "nothing to commit"
+          git pull --rebase origin mf-gen-jobs && git push origin HEAD:mf-gen-jobs
