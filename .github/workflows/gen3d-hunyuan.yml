@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: gen3d-hunyuan
+  group: gen3d-hunyuan-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
