@@ -30,7 +30,12 @@ select,input[type=number],input[type=text]{background:var(--bg);border:1px solid
 .slot label{cursor:pointer;color:var(--accent)}
 .slot input{display:none}
 #view{position:relative;height:min(64vh,600px);min-height:340px;background:var(--view);border-radius:8px;overflow:hidden;border:1px solid var(--line)}
-#view canvas{display:block;width:100%;height:100%}
+#view canvas{display:block;width:100%;height:100%;position:relative}
+#view.match{height:auto;min-height:0}
+#photoBg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:none}
+#view.match #photoBg{display:block}
+#unkLegend{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.62);color:#fff;font-size:11.5px;padding:4px 7px;border-radius:5px;display:none}
+#view.match #unkLegend{display:block}
 #hud{position:absolute;left:10px;top:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
 #hud span{background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);border-radius:5px;padding:3px 7px;font-size:12px}
 .parts{max-height:250px;overflow:auto;border:1px solid var(--line);border-radius:6px}
@@ -69,10 +74,19 @@ th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
     <section class="card">
       <h2>1 · Open</h2>
       <div class="row"><button class="primary" id="openF350">F-350 (full vehicle method)</button><button id="newPhotos">New from photos</button></div>
-      <div class="row"><label for="ver">Version</label><select id="ver"><option value="v2">v2: photo-corrected front, faired panels</option><option value="v1">v1: lofted (780afc9)</option><option value="hood">hood benchmark: fitted to both real photos (hood only)</option><option value="g2">whole truck G2: one frame, shared panel edges (Nov 2024 config)</option><option value="g2_2026">whole truck G2: same body, May 2026 config (no shell)</option></select></div>
+      <div class="row"><label for="ver">Version</label><select id="ver"><option value="v2">v2: photo-corrected front, faired panels</option><option value="v1">v1: lofted (780afc9)</option><option value="hood">hood benchmark: fitted to both real photos (hood only)</option><option value="g2">whole truck G2: one frame, shared panel edges (Nov 2024 config)</option><option value="g2_2026">whole truck G2: same body, May 2026 config (no shell)</option><option value="g3">whole truck G3: visual-fidelity pass (Nov 2024 config)</option><option value="g3_2026">whole truck G3: May 2026 config (no shell)</option></select></div>
       <div class="row"><label for="dmode">Display</label><select id="dmode"><option value="material">material</option><option value="clay">clay (geometry only)</option><option value="wire">wireframe</option><option value="evidence">evidence: measured / inferred / unknown</option></select></div>
       <div class="note" id="qcNote"></div>
       <div class="note">The F-350 model was built by the Python vehicle method (lofted body, cut details, modelled parts). Photos you add here are reconstructed in your browser with the quick method.</div>
+    </section>
+
+    <section class="card" id="reviewCard">
+      <h2>Owner review: compare with a real photo</h2>
+      <div class="row"><label for="rvPhoto">Photo</label><select id="rvPhoto"><option value="A">A: Nov 2024, passenger front (camper shell)</option><option value="B">B: May 2026, driver side (no shell)</option></select></div>
+      <div class="row"><label for="rvModel">Model</label><select id="rvModel"><option value="g3">after: G3 visual-fidelity pass</option><option value="g2">before: G2</option></select></div>
+      <div class="row"><label for="rvOp">Model opacity</label><input type="range" id="rvOp" min="0" max="1" step="0.05" value="0.6"><span class="mono" id="rvOpV">0.60</span></div>
+      <div class="row"><button class="primary" id="rvGo">Match the photo's camera</button><button id="rvExit" disabled>Free orbit</button></div>
+      <div class="note" id="rvNote">Puts the model in the solved camera of that photo, over the original picture. Click any component to select it. Display → evidence shows measured / inferred / unknown. The photo decides the configuration: A loads the 2024 model, B the 2026 one.</div>
     </section>
 
     <section class="card" id="photoCard" hidden>
@@ -114,7 +128,7 @@ th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu
   </div>
 
   <div style="min-width:0">
-    <div id="view"><div id="hud"><span id="hudL">No model</span><span id="hudR"></span></div></div>
+    <div id="view"><img id="photoBg" alt="original owner photo"><div id="unkLegend">green measured · amber inferred · <b style="color:#ff8a8a">red UNKNOWN (never seen in a photo)</b></div><div id="hud"><span id="hudL">No model</span><span id="hudR"></span></div></div>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="real">Real-photo check</button>
       <button role="tab" aria-selected="false" data-tab="tracks">Status by track</button>
@@ -141,20 +155,21 @@ const EVID = await fetch('evidence.json').then((r) => r.json()).catch(() => null
 
 // ---------------------------------------------------------------- viewport
 const view = $('view');
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true });
 renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
 view.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(4, 8, -3); scene.add(sun, new THREE.HemisphereLight(0xffffff, 0x445566, 0.5));
 const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 200);
+let matched = null;   // owner-review photo match (see 'owner review' below)
 const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
 const ground = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshStandardMaterial({ color: 0x8a8d91, roughness: 1 }));
 ground.rotation.x = -Math.PI / 2; scene.add(ground);
 const root = new THREE.Group(); scene.add(root);
-function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
-new ResizeObserver(resize).observe(view); resize();
-(function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+let resize = function () { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+new ResizeObserver(() => resize()).observe(view); resize();
+(function loop() { requestAnimationFrame(loop); if (!matched) controls.update(); renderer.render(scene, camera); })();
 function frame() {
   const b = new THREE.Box3().setFromObject(root); if (b.isEmpty()) return;
   const c = b.getCenter(new THREE.Vector3()), s = b.getSize(new THREE.Vector3()).length();
@@ -183,7 +198,8 @@ function addPart(name, geom, mat, asset) {
     st: { t: [0, 0, 0], s: 1, off: 0, col: '#' + mat.color.getHexString(), vis: true } };
   P.parts.push(p); return p;
 }
-function clearProject() { root.clear(); P = null; sel = null; hist = []; redoS = []; }
+function clearProject() { root.clear(); root.position.set(0, 0, 0); P = null;   // a photo build offsets root; reset it so the next model sits in its own frame
+  sel = null; hist = []; redoS = []; }
 function partsList() {
   const el = $('parts'); el.innerHTML = '';
   for (const p of P.parts) {
@@ -250,7 +266,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
 const b64 = (t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0));
 async function openF350() {
   log('loading F-350 (lofted body, boolean-cut details, modelled components)');
-  const ver = $('ver').value; const t = await (await fetch({ v1: 'm/f350_loft.glb.txt', v2: 'm/f350_loft_v2.glb.txt', hood: 'm/hood_bench.glb.txt', g2: 'm/f350_g2_2024.glb.txt', g2_2026: 'm/f350_g2_2026.glb.txt' }[ver])).text(); const buf = b64(t).buffer;
+  const ver = $('ver').value; const t = await (await fetch({ v1: 'm/f350_loft.glb.txt', v2: 'm/f350_loft_v2.glb.txt', hood: 'm/hood_bench.glb.txt', g2: 'm/f350_g2_2024.glb.txt', g2_2026: 'm/f350_g2_2026.glb.txt', g3: 'm/f350_g3_2024.glb.txt', g3_2026: 'm/f350_g3_2026.glb.txt' }[ver])).text(); const buf = b64(t).buffer;
   const g = await new Promise((res, rej) => new GLTFLoader().parse(buf, '', res, rej));
   clearProject(); P = { name: 'F-350 2013 crew cab DRW', asset: 'f350_2013_crewcab_drw_owner', method: 'Python vehicle method (loft_recon.py)', parts: [] };
   const meshes = []; g.scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
@@ -260,7 +276,7 @@ async function openF350() {
     addPart(o.name || o.parent?.name, geom, m, P.asset);
   }
   for (const p of P.parts) p.mat0 = p.mesh.material;
-  P.version = ver; if (ver.startsWith('g2') && $('dmode').value === 'material') $('dmode').value = 'evidence'; partsList(); frame(); applyMode(); $('pname').value = 'F-350 ' + ver + ' edit'; log(`opened ${ver}: ${P.parts.length} components`); qcNote(ver);
+  P.version = ver; if (/^g[23]/.test(ver) && $('dmode').value === 'material') $('dmode').value = 'evidence'; partsList(); frame(); applyMode(); $('pname').value = 'F-350 ' + ver + ' edit'; log(`opened ${ver}: ${P.parts.length} components`); qcNote(ver);
 }
 function qcNote(ver) {
   const q = EVID?.versions?.[ver]; const el = $('qcNote'); if (!q) { el.textContent = ''; return; }
@@ -271,10 +287,10 @@ function qcNote(ver) {
 const CLAY = new THREE.MeshStandardMaterial({ color: 0x9e9e99, roughness: 0.55, metalness: 0 });
 // whole-truck G2 parts carry evidence as vertex colours (green measured, amber inferred, red unknown); 'material'
 // paints them by part type instead
-const G2PAINT = [[/glass|windshield/, 0x2a3846], [/tyre/, 0x141414], [/step_bar|rear_bumper/, 0xb9bcc2], [/headlamp/, 0xb4b6bd], [/grille|louvre|scoop|front_bumper|flare|mirror/, 0x1b1b1d]];
+const G2PAINT = [[/glass|windshield/, 0x2a3846], [/tyre/, 0x141414], [/step_bar|rear_bumper/, 0xb9bcc2], [/headlamp/, 0xb4b6bd], [/rim/, 0x9a9da3], [/grille|louvre|scoop|front_bumper|bullbar|flare|mirror/, 0x1b1b1d]];
 const g2paint = (n) => (G2PAINT.find(([r]) => r.test(n)) || [0, 0x0d0e10])[1];
 function applyMode() {
-  if (!P) return; const mode = $('dmode').value; const g2 = String(P.version || '').startsWith('g2');
+  if (!P) return; const mode = $('dmode').value; const g2 = /^g[23]/.test(String(P.version || ''));
   for (const p of P.parts) {
     if (!p.mat0) p.mat0 = p.mesh.material;
     let m;
@@ -287,6 +303,43 @@ function applyMode() {
 $('dmode').onchange = applyMode;
 $('ver').onchange = () => openF350().catch((e) => log('ERROR ' + e.message));
 $('openF350').onclick = () => openF350().catch((e) => log('ERROR ' + e.message));
+
+
+// ---------------------------------------------------------------- owner review: the model in a photo's solved camera
+// OpenCV camera (x right, y down, z forward; u = f x/z + cx) -> three.js camera (x right, y up, looks down -z)
+function setOpacity() { const o = +$('rvOp').value; $('rvOpV').textContent = o.toFixed(2); renderer.domElement.style.opacity = matched ? o : 1; }
+function rodrigues(r) {
+  const th = Math.hypot(...r); if (th < 1e-12) return new THREE.Matrix3().identity();
+  const [x, y, z] = r.map((v) => v / th), c = Math.cos(th), s = Math.sin(th), C = 1 - c;
+  return new THREE.Matrix3().set(c + x * x * C, x * y * C - z * s, x * z * C + y * s, y * x * C + z * s, c + y * y * C, y * z * C - x * s, z * x * C - y * s, z * y * C + x * s, c + z * z * C);
+}
+async function matchPhoto() {
+  const ph = $('rvPhoto').value, kind = $('rvModel').value, cam = EVID?.cameras?.[kind]?.[ph];
+  if (!cam) { $('rvNote').textContent = 'No solved camera for this photo in evidence.json.'; return; }
+  const ver = kind + (ph === 'B' ? '_2026' : ''); if ($('ver').value !== ver || !P || P.version !== ver) { $('ver').value = ver; await openF350(); }
+  matched = { ph, kind, cam };
+  const [W, H] = cam.image_size; view.classList.add('match'); view.style.aspectRatio = W + ' / ' + H; $('photoBg').src = cam.img;
+  ground.visible = false; scene.background = null; renderer.setClearColor(0x000000, 0); controls.enabled = false;
+  const R = rodrigues(cam.r).elements; // column-major: R[col*3+row]
+  const Rm = new THREE.Matrix4().set(R[0], R[3], R[6], 0, R[1], R[4], R[7], 0, R[2], R[5], R[8], 0, 0, 0, 0, 1);   // world -> camera (OpenCV)
+  const t = new THREE.Vector3(...cam.t), Rt = Rm.clone().transpose();
+  const C = t.clone().applyMatrix4(Rt).multiplyScalar(-1);                                                       // camera centre = -R^T t
+  const flip = new THREE.Matrix4().makeScale(1, -1, -1);
+  const M = Rt.clone().multiply(flip); M.setPosition(C);
+  M.decompose(camera.position, camera.quaternion, camera.scale); camera.updateMatrixWorld(true);
+  camera.fov = 2 * Math.atan(H / 2 / cam.f) * 180 / Math.PI; camera.aspect = W / H; camera.near = 0.3; camera.far = 80; camera.updateProjectionMatrix();
+  setTimeout(resize, 0); setOpacity(); $('rvExit').disabled = false;
+  $('rvNote').innerHTML = `Camera of photo ${ph} from the ${kind.toUpperCase()} solve: f ${cam.f.toFixed(0)} px, position ${cam.position_m.map((v) => v.toFixed(2)).join(', ')} m. Click a component to select it; lower the opacity to compare edges.`;
+  log(`review: ${kind} in photo ${ph} camera`);
+}
+function exitMatch() {
+  matched = null; view.classList.remove('match'); view.style.aspectRatio = ''; ground.visible = true; renderer.setClearColor(0x000000, 0); controls.enabled = true;
+  renderer.domElement.style.opacity = 1; $('rvExit').disabled = true; resize(); frame();
+}
+const _resize = resize;
+resize = function () { _resize(); if (matched) { const [W, H] = matched.cam.image_size; camera.aspect = W / H; camera.updateProjectionMatrix(); } };
+$('rvGo').onclick = () => matchPhoto().catch((e) => log('ERROR ' + e.message));
+$('rvExit').onclick = exitMatch; $('rvOp').oninput = setOpacity;
 
 // ---------------------------------------------------------------- photos -> quick in-browser reconstruction
 const VIEWS = ['side', 'front', 'top'];
@@ -575,6 +628,6 @@ function tracksTab() {
   const ops = el.querySelector('#opsNote'); ops.innerHTML = '<b>Automated:</b> ' + EVID.ops.automated.join('; ') + '.<br><b>Manual:</b> ' + EVID.ops.manual.join('; ') + '.<br><b>Unavailable:</b> ' + EVID.ops.unavailable.join('; ') + '.';
 }
 realTab(); tracksTab();
-window.__wb = { imgs, sampler, loadSet, get loading() { return loading; },  openF350, reconstruct, setImage, urlBitmap, saveProject, reopen, exportGLB, edit, select, get P() { return P; }, hashPart, undo: () => undoRedo(hist, redoS, 'before'), redo: () => undoRedo(redoS, hist, 'after') };
+window.__wb = { matchPhoto, exitMatch, get matched() { return matched; }, camera, imgs, sampler, loadSet, get loading() { return loading; },  openF350, reconstruct, setImage, urlBitmap, saveProject, reopen, exportGLB, edit, select, get P() { return P; }, hashPart, undo: () => undoRedo(hist, redoS, 'before'), redo: () => undoRedo(redoS, hist, 'after') };
 openF350().catch((e) => log('ERROR ' + e.message));
 </script>

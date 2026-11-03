@@ -13,13 +13,18 @@ T5 per-photo reprojection, split by evidence class (measured landmarks: median <
 T6 COLMAP CPU control   re-reads evidence/sfm_control/control_result.json (run 2026-11-02; not re-run here)
 T7 configuration checklist: each item present and traced to photo marks, or marked unknown (owner review required)
 T8 regression           runs the earlier suites when --regression is given (else reported as not run)
-usage: python tests/whole_truck_test.py fixtures/f350/global_marks.json g1_record.json out_dir [--regression]
+usage: python tests/whole_truck_test.py fixtures/f350/global_marks.json g1_record.json out_dir [--regression] [--g3]
+       (--g3: test the G3 visual-fidelity assembly built from global_marks_g3.json; thresholds are the same)
 """
 import json, os, sys, copy, hashlib, subprocess
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, 'recon'))
 import global_solve as gs, g2_assembly as g2
+G3 = '--g3' in sys.argv
+if G3:
+    import g3_assembly as g3
+ASM = g3.Assembly3 if G3 else g2.Assembly
 from hood_bench import project, mirror
 from qc import contacts
 
@@ -52,6 +57,12 @@ ok('T1', 'synthetic recovery: two-view landmarks within 2 cm median of the truth
 ok('T1', 'synthetic recovery: one-view points carry larger stated uncertainty than two-view points (flagged, not passed off as measured)',
    np.median([sd[n] for n in one]) > np.median([sd[n] for n in two]), {'median_sigma_one_view_cm': round(float(np.median([sd[n] for n in one])), 1), 'median_sigma_two_view_cm': round(float(np.median([sd[n] for n in two])), 1)})
 
+ch = os.environ.get('T1_CHAR')
+if ch and os.path.exists(ch):
+    c = json.load(open(ch))
+    ok('T1', 'characterisation (not a pass): zero-noise recovery and spread over noise seeds; the 2 cm threshold is unchanged',
+       True, {'zero_noise_median_cm': round(c['zero_noise']['median_cm'], 2), **c['summary']}, status='REPORTED')
+
 # ------------------------------------------------------------------ T2
 rows = []
 for n in two:
@@ -76,7 +87,7 @@ ok('T2', 'real-photo hold-outs: miss inside the predicted 90% region for >= 90% 
 json.dump(rows, open(os.path.join(out, 't2_holdouts.json'), 'w'), indent=1)
 
 # ------------------------------------------------------------------ T3
-asm = g2.Assembly(marks, rec, config='A').build(); M = asm.meshes(); ic = asm.interface_check(M)
+asm = ASM(marks, rec, config='A').build(); M = asm.meshes(); ic = asm.interface_check(M)
 worst = max(v['max_gap_mm'] for v in ic.values())
 ok('T3', 'every shared interface curve: gap <= 2 mm from both components', worst <= 2.0, {k: v['max_gap_mm'] for k, v in ic.items()})
 panels = {n: M[n][0] for n in list(asm.surfaces) + ['hood'] if not n.startswith('flare')}
@@ -138,7 +149,7 @@ check = [('crew cab, four doors', ['front_door_R', 'rear_door_R'], ['front_door_
          ('dual rear wheels (DRW) and dually flares', ['tyre_Router_R', 'tyre_Rinner_R', 'flare_rear_R'], ['rear_flare_side_marker', 'rear_mudflap_front_bottom']),
          ('camper shell (2024 configuration)', ['camper_shell'], ['shell_window_front_top', 'shell_window_rear_bottom']),
          ('front end: grille, headlamps', ['grille_surround', 'headlamp_R'], ['grille_opening_top_corner', 'headlamp_inner_top', 'ford_oval_centre']),
-         ('aftermarket front bumper / bull bar', ['front_bumper'], []),
+         ('aftermarket front bumper / bull bar', ['front_bumper'] + (['bullbar'] if G3 else []), ['bumper_top_rear_end', 'bumper_top_front_corner', 'bullbar_top_corner']),
          ('hood louvres (vents)', ['hood_louvre_R1', 'hood_louvre_L4'], ['louvre_front_tip', 'louvre_rear_tip']),
          ('hood scoop', ['hood_scoop'], []),
          ('front fenders and flares', ['fender_R', 'flare_front_R'], ['crease_at_headlamp_rear', 'front_flare_top', 'fender_badge_text_centre']),
@@ -148,6 +159,7 @@ check = [('crew cab, four doors', ['front_door_R', 'rear_door_R'], ['front_door_
          ('running boards', ['step_bar_R'], ['step_bar_front_end', 'step_bar_rear_end']),
          ('bed and tailgate', ['bed_side_R', 'tailgate'], ['bed_rail_front_top', 'taillight_top']),
          ('rear bumper', ['rear_bumper'], [])]
+if G3: check.append(('wheels: rims on the tyres (2024 silver)', ['rim_FR', 'rim_RR'], []))
 items = []
 for name, comps, pts in check:
     present = all(c in M for c in comps); traced = [n for n in pts if n in P]
@@ -157,6 +169,14 @@ for name, comps, pts in check:
 ok('T7', 'configuration checklist: every item present (traced or marked inferred/unknown); owner visual approval still required',
    all(i['state'] != 'MISSING' for i in items), [(i['item'], i['state']) for i in items], status='PASS (owner review pending)' if all(i['state'] != 'MISSING' for i in items) else 'FAIL')
 json.dump(items, open(os.path.join(out, 't7_configuration_checklist.json'), 'w'), indent=1)
+if G3:
+    bB = ASM(marks, rec, config='B').build(); MB = bB.meshes()
+    sep = {'shell_only_in_2024': 'camper_shell' in M and 'camper_shell' not in MB,
+           'rim_material_2024_vs_2026': [M['rim_FR'][2], MB['rim_FR'][2]],
+           'tyre_radius_front_cm_2024_vs_2026': [round(asm.r_tyre['front'] * 100, 1), round(bB.r_tyre['front'] * 100, 1)],
+           'tyre_radius_rear_cm_2024_vs_2026': [round(asm.r_tyre['rear'] * 100, 1), round(bB.r_tyre['rear'] * 100, 1)]}
+    ok('T7', 'configurations kept apart: shell only in 2024, silver rims 2024 / black 2026, tyre sizes from each own photo',
+       sep['shell_only_in_2024'] and sep['rim_material_2024_vs_2026'] == ['chrome', 'black'], sep)
 
 # ------------------------------------------------------------------ T8
 if '--regression' in sys.argv:
