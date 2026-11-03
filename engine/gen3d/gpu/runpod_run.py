@@ -132,6 +132,20 @@ def main():
         call('GET', '/pods'); KEY_CHECK += 'GET /pods accepted'
     except Exception as e:
         KEY_CHECK += 'GET /pods failed: ' + str(e)[:300]
+        # second opinion from RunPod's GraphQL API, to tell a bad key from a REST-only problem
+        for label, url, hdr in [('graphql bearer', 'https://api.runpod.io/graphql', {'Authorization': 'Bearer ' + KEY}),
+                                ('graphql api_key', 'https://api.runpod.io/graphql?api_key=' + KEY, {})]:
+            try:
+                h = {'Content-Type': 'application/json', 'User-Agent': UA}; h.update(hdr)
+                r = urllib.request.Request(url, method='POST', headers=h,
+                                           data=json.dumps({'query': 'query { myself { id clientBalance } }'}).encode())
+                with urllib.request.urlopen(r, timeout=60) as x:
+                    t = x.read().decode()
+                KEY_CHECK += '; %s: %s' % (label, t[:200].replace(KEY, '***'))
+            except urllib.error.HTTPError as e2:
+                KEY_CHECK += '; %s: HTTP %d %s' % (label, e2.code, e2.read().decode()[:200].replace(KEY, '***'))
+            except Exception as e2:
+                KEY_CHECK += '; %s: %s' % (label, str(e2)[:200].replace(KEY, '***'))
     print(KEY_CHECK)
     root = sys.argv[1]
     for jid in sorted(os.listdir(root)):
