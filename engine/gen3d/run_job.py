@@ -113,11 +113,11 @@ def run_hunyuan(job, d, out):
     key = repo + sub
     t = time.time()
     if key not in _model:
-        _model[key] = Hunyuan3DDiTFlowMatchingPipeline.from_pretrained(repo, subfolder=sub, device='cpu', dtype=torch.float32)
+        _model[key] = Hunyuan3DDiTFlowMatchingPipeline.from_pretrained(repo, subfolder=sub, device='cpu', dtype=torch.bfloat16)
     pipe = _model[key]
     meta = {'model': repo + '/' + sub, 'code': 'pypi hy3dgen==2.0.2 (github.com/Tencent/Hunyuan3D-2)',
             'licence': 'Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)',
-            'device': 'cpu', 'model_load_s': round(time.time() - t, 1)}
+            'device': 'cpu (bfloat16)', 'model_load_s': round(time.time() - t, 1)}
     rm = _model.setdefault('hyrembg', BackgroundRemover())
     t = time.time()
     def load(f):
