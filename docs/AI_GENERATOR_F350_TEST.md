@@ -77,8 +77,14 @@ Reading:
 
 ## Results: Hunyuan3D-2 and multi-view
 
-See the section appended below when the runs finish. **Acceptance test 2 (more photos improve accuracy) is not yet
-shown.** Photos A and B show different configurations (2024 with shell, 2026 without), so a multi-view job from them
-mixes two states of the truck; it is run to test the mechanism, and its comparison is read with that caveat. A clean
-test needs two or more photos of one configuration. The owner photo set has only photo A for the 2024 benchmark, and
-new photos are not requested.
+First attempt (run 41568214042, 30 steps, bfloat16, CPU runner): the model loaded and the inputs were processed, but
+diffusion sampling took **about 80 minutes per step** (2 of 30 steps in 2 h 40 min) and the run hit its 5-hour limit.
+Hunyuan3D-2 at full settings is not practical on the free CPU runner.
+
+Second attempt (in progress): the 5-step turbo variants (`hunyuan3d-dit-v2-0-turbo`, `hunyuan3d-dit-v2-mv-turbo`) in
+float32, installed from Tencent's source. Results are added here when the run finishes.
+
+**Acceptance test 2 (more photos improve accuracy) is not yet shown.** Photos A and B show different configurations
+(2024 with shell, 2026 without), so a multi-view job from them mixes two states of the truck; it is run to test the
+mechanism, and its comparison is read with that caveat. A clean test needs two or more photos of one configuration.
+The owner photo set has only photo A for the 2024 benchmark, and new photos are not requested.
