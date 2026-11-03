@@ -10,11 +10,13 @@ for (const u of ['m', 'mm', 'ft', 'in']) for (const v of [0, 1, 12.5, 0.0625, 12
 ok(toMeters(1, 'ft') === 0.3048 && toMeters(1, 'in') === 0.0254 && toMeters(1, 'mm') === 0.001, 'exact conversion factors');
 let threw = false; try { toMeters(1, 'yd'); } catch { threw = true; } ok(threw, 'unknown units throw');
 
-// 2 frame round trip, 8 vectors; expected values written by hand from (x,y,z)ft -> (0.3048x, 0.3048z, -0.3048y)m
+// 2 frame round trip, 11 vectors; expected values written by hand from (x,y,z)ft -> (0.3048x, 0.3048z, -0.3048y)m
 const V = [
   [[0, 0, 0], [0, 0, 0]], [[1, 0, 0], [0.3048, 0, 0]], [[0, 1, 0], [0, 0, -0.3048]], [[0, 0, 1], [0, 0.3048, 0]],
   [[10, 20, 8], [3.048, 2.4384, -6.096]], [[-5, 2.5, 1], [-1.524, 0.3048, -0.762]],
   [[30, 100, 9], [9.144, 2.7432, -30.48]], [[0.5, 0.25, 0.125], [0.1524, 0.0381, -0.0762]],
+  // MF-T17: negative y/z and 1000 ft; expected values computed independently with Python Decimal
+  [[-3, -4, -2], [-0.9144, -0.6096, 1.2192]], [[0, -7.5, -10], [0, -3.048, 2.286]], [[1000, 1000, 1000], [304.8, 304.8, -304.8]],
 ];
 V.forEach(([ft, m], i) => {
   const a = planToMF(ft); ok(a.every((x, k) => near(x, m[k], 1e-9)), `vector ${i} plan->mf`);
