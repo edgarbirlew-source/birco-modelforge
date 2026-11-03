@@ -1,0 +1,40 @@
+{
+ "model": "TripoSR",
+ "code": "github.com/VAST-AI-Research/TripoSR@107cefdc244c39106fa830359024f6a2f1c78871",
+ "weights": "huggingface.co/stabilityai/TripoSR model.ckpt",
+ "licence": "MIT (code and weights)",
+ "device": "cpu",
+ "model_load_s": 20.6,
+ "preprocess_s": 3.6,
+ "inference_s": 37.6,
+ "mesh_s": 109.3,
+ "mesh": {
+  "vertices": 69394,
+  "faces": 138628,
+  "watertight": false,
+  "bbox_extent": [
+   0.8203,
+   0.4631,
+   0.9306
+  ],
+  "components": 11
+ },
+ "render_s": 201.4,
+ "status": "done",
+ "job": {
+  "id": "f350_A_single",
+  "model": "triposr",
+  "images": [
+   "input.png"
+  ],
+  "source": "REAL owner photo A, 20241127_081836 (Nov 2024, passenger front 3/4, background already removed), downscaled",
+  "mc_resolution": 320,
+  "foreground_ratio": 0.85
+ },
+ "inputs_sha256": {
+  "input.png": "922c3e78150a809e0e45ea96af18627d3c62a3468a3eed692d971f1a71e55b8d"
+ },
+ "total_s": 417.9,
+ "runner": "GitHub Actions 1000002182",
+ "finished_utc": "2026-11-03T02:41:47Z"
+}
