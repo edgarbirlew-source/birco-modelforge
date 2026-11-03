@@ -56,17 +56,31 @@ await p.evaluate(()=>{const d=document.getElementById('dmode');d.value='wire';d.
 ok('no console errors after the hood steps',errs.length===0,errs.join(' | '));
 // whole truck G2: one frame, shared panel edges; evidence layer from vertex colours; editing one part leaves the rest
 await p.setViewportSize({width:1360,height:1000});
-for(const v of ['g2','g2_2026']){
+for(const v of ['g2','g2_2026','g3','g3_2026']){
 const g=await p.evaluate(async(v)=>{const W=__wb;const sel=document.getElementById('ver');sel.value=v;sel.dispatchEvent(new Event('change'));
  for(let i=0;i<300&&!(W.P&&W.P.version===v);i++)await new Promise(r=>setTimeout(r,100));
  const P=W.P;const names=P.parts.map(q=>q.name);const h0=P.parts.map(W.hashPart).join();const d=document.getElementById('dmode');
  d.value='evidence';d.dispatchEvent(new Event('change'));const hood=P.parts.find(q=>q.name==='hood');const ev=!!hood.mesh.material.vertexColors&&!!hood.mesh.geometry.attributes.color;
  const modes={};for(const m of ['clay','wire','material','evidence']){d.value=m;d.dispatchEvent(new Event('change'));modes[m]=hood.mesh.material.wireframe+'/'+(hood.mesh.material.vertexColors?'vc':hood.mesh.material.color.getHexString());}
  return {n:P.parts.length,names,ev,modes,same:P.parts.map(W.hashPart).join()===h0,note:document.getElementById('qcNote').textContent.slice(0,120)}},v);
-ok(v+': whole truck opens as separate components (hood, fenders, doors, glass, bed'+(v==='g2'?', camper shell':'')+')',g.n>40&&['hood','fender_R','fender_L','front_door_R','windshield','bed_side_R'].every(x=>g.names.includes(x))&&(v==='g2')===g.names.includes('camper_shell'),g.n+' parts');
+ok(v+': whole truck opens as separate components (hood, fenders, doors, glass, bed'+(/_2026/.test(v)?'':', camper shell')+')',g.n>40&&['hood','fender_R','fender_L','front_door_R','windshield','bed_side_R'].every(x=>g.names.includes(x))&&(!/_2026/.test(v))===g.names.includes('camper_shell'),g.n+' parts');
 ok(v+': evidence layer shows vertex colours; clay, wireframe and material still switch; geometry unchanged',g.ev&&g.same&&g.modes.wire.startsWith('true')&&g.modes.evidence.endsWith('vc'),JSON.stringify(g.modes));
 await p.waitForTimeout(900);await p.screenshot({path:P+'shots/wb_'+v+'_evidence.png'});
 }
+// owner review: the model in each photo's solved camera, over the original photo; click-to-select still works
+for(const [ph,kind] of [['A','g3'],['B','g3'],['A','g2']]){
+await p.evaluate(()=>window.scrollTo(0,0));
+const r=await p.evaluate(async([ph,kind])=>{const W=__wb;document.getElementById('view').scrollIntoView({block:'start'});document.getElementById('rvPhoto').value=ph;document.getElementById('rvModel').value=kind;await W.matchPhoto();
+ await new Promise(r=>setTimeout(r,800));document.getElementById('view').scrollIntoView({block:'start'});await new Promise(r=>setTimeout(r,400));const img=document.getElementById('photoBg');for(let i=0;i<50&&!img.complete;i++)await new Promise(r=>setTimeout(r,100));
+ const want=kind+(ph==='B'?'_2026':'');const v=document.getElementById('view').getBoundingClientRect();
+ // pick at the screen point where the hood's centre projects: the hood must be the selected component
+ const hood=W.P.parts.find(q=>q.name==='hood');hood.mesh.geometry.computeBoundingBox();const c=hood.mesh.geometry.boundingBox.getCenter(new hood.mesh.position.constructor());c.y=hood.mesh.geometry.boundingBox.max.y-0.02;
+ const s=c.clone().project(W.camera);return {ver:W.P.version,want,matched:!!W.matched,photo:img.naturalWidth>0,ar:+(v.width/v.height).toFixed(3),sx:v.left+(s.x+1)/2*v.width,sy:v.top+(1-s.y)/2*v.height,vr:[v.left,v.top,v.width,v.height].map(Math.round),sxy:[s.x,s.y],shell:W.P.parts.some(q=>q.name==='camper_shell')}},[ph,kind]);
+ await p.mouse.click(r.sx,r.sy);await p.waitForTimeout(300);const picked=await p.evaluate(()=>document.querySelector('#parts .sel')?.dataset.n||null);
+ ok('owner review '+kind+' in photo '+ph+': photo shown, camera matched, right configuration, a click on the hood in the photo selects the hood (or a part on it)',r.matched&&r.photo&&r.ver===r.want&&(ph==='A')===r.shell&&/^hood/.test(picked||''),JSON.stringify({ver:r.ver,aspect:r.ar,picked,click:[Math.round(r.sx),Math.round(r.sy)],vr:r.vr}));
+ await (await p.$('#view')).screenshot({path:P+'shots/wb_review_'+kind+'_'+ph+'.png'});await p.screenshot({path:P+'shots/wb_review_'+kind+'_'+ph+'_page.png'});
+}
+await p.evaluate(()=>__wb.exitMatch());
 await p.evaluate(()=>{const d=document.getElementById('dmode');d.value='material';d.dispatchEvent(new Event('change'));});await p.waitForTimeout(500);await p.screenshot({path:P+'shots/wb_g2_2026_material.png'});
 await p.setViewportSize({width:400,height:900});await p.waitForTimeout(400);await p.screenshot({path:P+'shots/wb_g2_phone.png'});
 ok('no console errors after the whole-truck steps',errs.length===0,errs.join(' | '));

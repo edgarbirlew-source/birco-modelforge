@@ -39,7 +39,7 @@
    "track": "Interactive prototype (workbench)",
    "status": "Working, not production",
    "cls": "warn",
-   "evidence": "Browser check: open F-350 (64 parts), per-part edit leaves other parts unchanged (hash check), undo/redo, save, reopen after reload, GLB export (valid, 64 nodes), synthetic table photos -> top + 4 legs, phone layout",
+   "evidence": "Browser check: open F-350 (64 parts), per-part edit leaves other parts unchanged (hash check), undo/redo, save, reopen after reload, GLB export (valid, 64 nodes), synthetic table photos -> top + 4 legs, phone layout; owner-review mode: real photo behind the model through the solved camera, opacity, evidence colours, clickable parts, G3 vs G2",
    "defects": "Quick in-browser carve does not split vehicle wheels (ground shadow joins them); carving is coarse (120 cells); no real-photo object test yet"
   },
   {
@@ -50,11 +50,11 @@
    "defects": "Hood sits too high and too flat at the nose; grille opening and headlamps undersized vs the photo; side panels wavy; bed cap shape approximate; dually rear outer wheel only visible from behind; landmarks marked by eye; no AI guide mesh run this round (providers blocked or unfunded)"
   },
   {
-   "track": "Whole-truck geometry (G1/G2)",
+   "track": "Whole-truck geometry (G3)",
    "status": "Prototype, not approved",
    "cls": "warn",
-   "evidence": "One camera/landmark solve over both real photos (45 points; 176 observations); 50-part body in one frame with 43 shared seams (all within 0.83 mm); held-out landmarks land inside the stated 90% region 98-99% of the time (median miss about 1.3 cm); hood edits that open a seam are refused",
-   "defects": "Synthetic recovery test fails its 2 cm target (2.7 cm median); rear and roof only loosely constrained (rear points 12-33 cm front-to-back uncertainty); shell top, scoop and bumpers are rough shapes; 2026 rear track unreliable; owner visual review not yet done"
+   "evidence": "58 photo marks, one camera/landmark solve over both real photos (216 observations); 57-part 2024 body and 55-part 2026 body in one frame, 45 shared seams within 0.94 mm; held-out marks land inside the stated 90% region 81/81 (median miss 1.8 cm); per-photo residuals and side-by-side overlays published",
+   "defects": "Synthetic recovery T1 fails its 2 cm target (4.4 cm; characterised: not reachable from two opposite-side photos at the stated marking noise); rear points 19-33 cm front-to-back uncertainty; shell back, bed floor, cab back, roof crown and underside UNKNOWN; scoop length assumed; 2026 front/rear tyre radii disagree ~6%; owner visual review not yet done"
   },
   {
    "track": "Production readiness",
@@ -123,13 +123,121 @@
    ]
   },
   "hood": {
-   "note": "<b>Hood benchmark (not approved).</b> Fitted to both real photos (2024 passenger front, 2026 driver side) through a joint camera solve with left/right symmetry. Front width 121 ± 5 cm, length 108 ± 4 cm, rear width 188 cm (least certain: 181–238), crown 11.5 ± 1.8 cm. Lands on the marked hood edges within 0.1–0.9 cm median; photo A's seam predicted within 0.7 cm when left out of the fit. Scale rests on the published 79.9 in body width (wheelbase alone would make it 14% smaller). Not modelled yet: raised centre, scoop, louvres. Use Display → clay / wireframe to judge the geometry. Details: docs/HOOD_BENCHMARK.md."
+   "note": "<b>Hood benchmark (not approved).</b> Fitted to both real photos (2024 passenger front, 2026 driver side) through a joint camera solve with left/right symmetry. Front width 121 \u00b1 5 cm, length 108 \u00b1 4 cm, rear width 188 cm (least certain: 181\u2013238), crown 11.5 \u00b1 1.8 cm. Lands on the marked hood edges within 0.1\u20130.9 cm median; photo A's seam predicted within 0.7 cm when left out of the fit. Scale rests on the published 79.9 in body width (wheelbase alone would make it 14% smaller). Not modelled yet: raised centre, scoop, louvres. Use Display \u2192 clay / wireframe to judge the geometry. Details: docs/HOOD_BENCHMARK.md."
   },
   "g2": {
-   "note": "<b>Whole-truck prototype G2, 2024 configuration (not approved).</b> Fitted to both real photos (A: Nov 2024 passenger front, with camper shell; B: May 2026 driver side) through one shared camera/landmark solve (45 named points; 19 more that neither photo shows are listed, not invented). Colours: <b style='color:#3a3'>green</b> measured from a photo, <b style='color:#c80'>amber</b> inferred (symmetry, one view or stated assumption), <b style='color:#c33'>red</b> unknown (roof top, underside, hidden rear). Panels share 43 named seam curves (all within 0.83 mm); a hood edit that would open a seam by more than 2 mm is refused. <b>This is not a scan and not dimensionally certified.</b> Known weak spots: rear points ±12–33 cm front-to-back, the 2026 rear track, the shell top, crude scoop and bumper boxes. Tests: synthetic recovery T1 FAILS (2.7 cm median against a 2 cm target); hold-outs, seams, edit checks and configuration checklist pass; owner visual approval still required. <br><img src='img/g2_overlay_A.jpg' style='width:100%;margin-top:6px'><img src='img/g2_overlay_B.jpg' style='width:100%;margin-top:6px'><img src='img/g2_sheet_evidence.jpg' style='width:100%;margin-top:6px'>"
+   "note": "<b>Whole-truck prototype G2, 2024 configuration (not approved).</b> Fitted to both real photos (A: Nov 2024 passenger front, with camper shell; B: May 2026 driver side) through one shared camera/landmark solve (45 named points; 19 more that neither photo shows are listed, not invented). Colours: <b style='color:#3a3'>green</b> measured from a photo, <b style='color:#c80'>amber</b> inferred (symmetry, one view or stated assumption), <b style='color:#c33'>red</b> unknown (roof top, underside, hidden rear). Panels share 43 named seam curves (all within 0.83 mm); a hood edit that would open a seam by more than 2 mm is refused. <b>This is not a scan and not dimensionally certified.</b> Known weak spots: rear points \u00b112\u201333 cm front-to-back, the 2026 rear track, the shell top, crude scoop and bumper boxes. Tests: synthetic recovery T1 FAILS (2.7 cm median against a 2 cm target); hold-outs, seams, edit checks and configuration checklist pass; owner visual approval still required. <br><img src='img/g2_overlay_A.jpg' style='width:100%;margin-top:6px'><img src='img/g2_overlay_B.jpg' style='width:100%;margin-top:6px'><img src='img/g2_sheet_evidence.jpg' style='width:100%;margin-top:6px'>"
   },
   "g2_2026": {
-   "note": "<b>Whole-truck prototype G2, 2026 configuration (not approved).</b> Same body record, no camper shell, 2026 wheels. Fitted to both real photos (A: Nov 2024 passenger front, with camper shell; B: May 2026 driver side) through one shared camera/landmark solve (45 named points; 19 more that neither photo shows are listed, not invented). Colours: <b style='color:#3a3'>green</b> measured from a photo, <b style='color:#c80'>amber</b> inferred (symmetry, one view or stated assumption), <b style='color:#c33'>red</b> unknown (roof top, underside, hidden rear). Panels share 43 named seam curves (all within 0.83 mm); a hood edit that would open a seam by more than 2 mm is refused. <b>This is not a scan and not dimensionally certified.</b> Known weak spots: rear points ±12–33 cm front-to-back, the 2026 rear track, the shell top, crude scoop and bumper boxes. Tests: synthetic recovery T1 FAILS (2.7 cm median against a 2 cm target); hold-outs, seams, edit checks and configuration checklist pass; owner visual approval still required. <br><img src='img/g2_overlay_A.jpg' style='width:100%;margin-top:6px'><img src='img/g2_overlay_B.jpg' style='width:100%;margin-top:6px'><img src='img/g2_sheet_evidence.jpg' style='width:100%;margin-top:6px'>"
+   "note": "<b>Whole-truck prototype G2, 2026 configuration (not approved).</b> Same body record, no camper shell, 2026 wheels. Fitted to both real photos (A: Nov 2024 passenger front, with camper shell; B: May 2026 driver side) through one shared camera/landmark solve (45 named points; 19 more that neither photo shows are listed, not invented). Colours: <b style='color:#3a3'>green</b> measured from a photo, <b style='color:#c80'>amber</b> inferred (symmetry, one view or stated assumption), <b style='color:#c33'>red</b> unknown (roof top, underside, hidden rear). Panels share 43 named seam curves (all within 0.83 mm); a hood edit that would open a seam by more than 2 mm is refused. <b>This is not a scan and not dimensionally certified.</b> Known weak spots: rear points \u00b112\u201333 cm front-to-back, the 2026 rear track, the shell top, crude scoop and bumper boxes. Tests: synthetic recovery T1 FAILS (2.7 cm median against a 2 cm target); hold-outs, seams, edit checks and configuration checklist pass; owner visual approval still required. <br><img src='img/g2_overlay_A.jpg' style='width:100%;margin-top:6px'><img src='img/g2_overlay_B.jpg' style='width:100%;margin-top:6px'><img src='img/g2_sheet_evidence.jpg' style='width:100%;margin-top:6px'>"
+  },
+  "g3": {
+   "note": "<b>Whole-truck prototype G3, Nov 2024 configuration (not approved).</b> Visual-fidelity pass on the G2 body, refitted with 58 photo marks (13 new: bumper corners, bull-bar, headlamp outer edge, shell roof, rear flares, mirror heads, tyre bottoms, rim tops, scoop opening). Rebuilt: front bumper as a surface traced to its corners, bull-bar tubes, headlamps sharing the grille edge, scoop from photo A, rear flare arcs, mirror heads, tyres sized and centred from each photo, chrome rims, camper shell with its roof from photo A. Colours: <b style='color:#3a3'>green</b> measured from a photo, <b style='color:#c80'>amber</b> inferred (symmetry, one view or stated assumption), <b style='color:#c33'>red</b> UNKNOWN (not seen in either photo: shell back, bed floor, cab back, roof crown, underside). <b>This is not a scan and not dimensionally certified.</b> Tests: T1 synthetic recovery still FAILS its 2 cm target (4.4 cm median with the new marks; over 20 noise seeds the median is 4.9 cm and no seed reaches 2 cm, so with two opposite-side photos and the stated marking noise 2 cm is not reachable; threshold unchanged). T2 hold-outs 81/81 inside the predicted 90% region (median miss 1.8 cm); T3 45 shared seams all within 0.94 mm, no penetration; T4 hood edit checks pass; T5 two-view reprojection passes; T7 configuration items present and the two configurations kept apart. Owner visual approval still required. Use <b>Owner review</b> below to lay this model over the real photo through the solved camera and compare with G2 (before). <br><img src='img/g3_sbs_A.jpg' style='width:100%;margin-top:6px'><img src='img/g3_sbs_B.jpg' style='width:100%;margin-top:6px'><img src='img/g3_sheet_evidence.jpg' style='width:100%;margin-top:6px'>"
+  },
+  "g3_2026": {
+   "note": "<b>Whole-truck prototype G3, May 2026 configuration (not approved).</b> Same body as G3 2024 with photo B's own wheels: black rims, larger tyres (front 41.6 cm, rear 44.4 cm radius), no camper shell. Front and rear 2026 tyre radii disagree by about 6% although they are probably the same tyre; this is a known open issue. Proportions only: the benchmark is the 2024 configuration. Colours: <b style='color:#3a3'>green</b> measured from a photo, <b style='color:#c80'>amber</b> inferred (symmetry, one view or stated assumption), <b style='color:#c33'>red</b> UNKNOWN (not seen in either photo: shell back, bed floor, cab back, roof crown, underside). <b>This is not a scan and not dimensionally certified.</b> Use <b>Owner review</b> below to lay this model over the real photo through the solved camera and compare with G2 (before). <br><img src='img/g3_sbs_B.jpg' style='width:100%;margin-top:6px'>"
+  }
+ },
+ "cameras": {
+  "g2": {
+   "A": {
+    "r": [
+     -1.2226679948159365,
+     -0.269205525468026,
+     2.7585967456993368
+    ],
+    "t": [
+     0.9065525399934689,
+     0.3637566459079188,
+     4.142955876013729
+    ],
+    "f": 2697.679943537109,
+    "image_size": [
+     2916,
+     1590
+    ],
+    "position_m": [
+     3.538,
+     1.239,
+     -2.017
+    ],
+    "img": "img/photo_A.jpg",
+    "record": "g1-2026-11-02-6adb00e1"
+   },
+   "B": {
+    "r": [
+     -1.6635981429761757,
+     0.2879205134744208,
+     -2.511491691928048
+    ],
+    "t": [
+     -1.7231519890281632,
+     0.2424532010458499,
+     4.365005519859196
+    ],
+    "f": 2693.3539895644835,
+    "image_size": [
+     4000,
+     3000
+    ],
+    "position_m": [
+     -4.547,
+     1.185,
+     -0.048
+    ],
+    "img": "img/photo_B.jpg",
+    "record": "g1-2026-11-02-6adb00e1"
+   }
+  },
+  "g3": {
+   "A": {
+    "r": [
+     -1.213690053312958,
+     -0.2792811627284345,
+     2.7570261339128366
+    ],
+    "t": [
+     0.927032093205271,
+     0.3570190185372941,
+     4.0191109662272355
+    ],
+    "f": 2569.569496816611,
+    "image_size": [
+     2916,
+     1590
+    ],
+    "position_m": [
+     3.445,
+     1.239,
+     -1.933
+    ],
+    "img": "img/photo_A.jpg",
+    "record": "g1-2026-11-02-b88c101a"
+   },
+   "B": {
+    "r": [
+     -1.668481030028583,
+     0.2907342377818524,
+     -2.5089935760688076
+    ],
+    "t": [
+     -1.761557746041937,
+     0.23321865817515502,
+     4.484724986061742
+    ],
+    "f": 2707.320056395114,
+    "image_size": [
+     4000,
+     3000
+    ],
+    "position_m": [
+     -4.672,
+     1.202,
+     -0.04
+    ],
+    "img": "img/photo_B.jpg",
+    "record": "g1-2026-11-02-b88c101a"
+   }
   }
  }
 }

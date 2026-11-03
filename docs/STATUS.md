@@ -1,6 +1,12 @@
-# BIRCO ModelForge: status (updated 2026-11-02, photo-to-3D proof of concept)
+# BIRCO ModelForge: status (updated 2026-11-03, Phase 2 correction G3)
 
 STATUS:
+- 2026-11-03, Phase 2 correction (G3 whole-truck prototype, NOT APPROVED): docs/PHASE2_CORRECTION.md,
+  evidence/whole_truck_g3/. 58 photo marks, 216 observations; 57-part 2024 body and 55-part 2026 body, 45 shared seams
+  <= 0.94 mm; bumper, bull-bar, headlamps, scoop, rear flares, mirrors, tyres and rims rebuilt from photo marks; unknown
+  surfaces (shell back, bed floor, cab back, roof crown, underside) coloured red. T1 still FAILS (4.4 cm; characterised:
+  2 cm not reachable from two opposite-side photos at the stated marking noise; threshold unchanged). Workbench v6 adds
+  an owner-review photo comparison. Owner visual review pending. AgentBridge routes still proposed only.
 - 2026-11-02 late, Phase 2 directive (G1/G2 whole-truck prototype, NOT APPROVED): docs/WHOLE_TRUCK_PROTOTYPE.md,
   evidence/whole_truck/. One camera/landmark solve over both real photos (45 points, object record g1-2026-11-02-6adb00e1)
   and one 50-part body in that frame with 43 shared seams (<= 0.83 mm), per-vertex measured/inferred/unknown layers,
@@ -111,6 +117,8 @@ AGENTBRIDGE_CONFIG.txt is the single source of truth and its rule 5 forbids unre
  ModelForge_Work_Orders ..... folder 1xcmU1OZDrcQ7ZLMEzM1aNpPhBN-IJUZR
  inbox 1eTBPgxkUBHvEn26IzqZw21BhxpQRVwWB | processing 1Kzl9GL-6teCJ0xBeZ4fzb32_NdPKjn8s | blocked 1HYB0id-0aqdR5KAtReKD_gwj8icMAVoc | done 1GFl4ur0owRUKMmYVOgCi3u5B6xToz-yQ | status 1Iqx2Rec6NhMqcZdaNy7T7Z7QXiq4aARo
  Subsidiaries > Birco ModelForge ........ 1sh9ALN1gvsjZNNYywTzXZuW0vODmdHk7
+ Route: ModelForge research -> Perplexity (scoped software/geometry questions; answers land in ModelForge_Work_Orders/done)
+ Route: ModelForge coding -> Grok Bot (work orders in ModelForge_Work_Orders/inbox; return receipt in status; Claude runs acceptance checks)
 ```
 
 ## Created / tested / deployed / proposed / blocked
