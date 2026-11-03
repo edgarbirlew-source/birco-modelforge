@@ -170,3 +170,34 @@ the model reproduced that. A straight-on view removes perspective, but only help
 Next test (job `f350_SHEET4L_hy2mv`): the same sheet with its side views stretched horizontally (x1.174 left, x1.184
 right) to the G3 ratio. The stretch uses one number from the real truck; it is input normalisation, not hand-placed
 geometry, and it is recorded in the job's `view_scale_x`.
+
+### Reference sheet with corrected side views (job `f350_SHEET4L_hy2mv`)
+
+115 min on the runner; 155,845 vertices, watertight, 9 components (fewer loose fragments than the other runs).
+
+| Check vs G3 2024 | Sheet, corrected | Sheet, as drawn | Photos A + B |
+|---|---|---|---|
+| Length after one uniform fit (G3 6.73 m) | 6.10 m | 5.87 m | 6.54 m |
+| Height / length, raw (G3 0.288) | 0.327 | 0.365 | 0.330 |
+| Front bumper / grille / headlights | 32.7 / 24.5 / 29.4 cm | 51.0 / 44.9 / 47 to 48 cm | 6.8 / 5.3 / 6 to 12.5 cm |
+| Hood / cab | 4.3 / 6.3 cm | 6.6 / 11.4 cm | 8.2 / 8.9 cm |
+| Bed / camper shell | 7.3 / 7.5 cm | 9.7 / 9.9 cm | 7.8 / 9.5 cm |
+| Doors / fenders / wheels | 7.9 to 8.4 / 6.5 / 7.0 to 7.6 cm | 5.4 to 6.3 / 8.6 to 9.1 / 6.4 to 8.9 cm | 4.7 to 8.0 / 6.9 to 8.6 / 5.5 to 11.7 cm |
+| Surface distance G3 to gen, median / p90 | 7.6 / 23.5 cm | 9.0 / 30.1 cm | 8.0 / 21.9 cm |
+
+Reading: correcting the sheet's ratio halved the front-end error and gives the closest cab, hood, bed and shell of any
+run, but the model still compresses length (6.10 m) and the front stays 25 to 33 cm off. The closest front end still
+comes from the two real photos. Neither result is approved; all are prototypes for the owner's visual review.
+
+## Summary of the F-350 runs
+
+| Run | Inputs | Front end vs G3 | Body panels vs G3 | Runtime (free CPU) |
+|---|---|---|---|---|
+| TripoSR | REAL photo A | 70 to 90 cm | 16 to 32 cm | 7 min |
+| TripoSR | REAL photo B | 6 to 12 cm | 4 to 13 cm; roof 41 cm narrow | 6 min |
+| Hunyuan3D-2 turbo | REAL photo A | 19 to 26 cm | 8 to 15 cm | 80 min |
+| Hunyuan3D-2mv turbo | REAL photos A + B | 5 to 13 cm | 5 to 9 cm | 92 min |
+| Hunyuan3D-2mv turbo | AI sheet, as drawn | 45 to 51 cm | 5 to 11 cm | 165 min (shared pool) |
+| Hunyuan3D-2mv turbo | AI sheet, side ratio corrected | 25 to 33 cm | 4 to 8 cm | 115 min |
+
+Distances are per-part medians after one uniform scale, measured against G3, itself a prototype.
