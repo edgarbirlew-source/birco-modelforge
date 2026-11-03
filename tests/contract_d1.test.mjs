@@ -1,6 +1,6 @@
 // D1 contract v1 tests (INTEGRATION-CONTRACTS-MODELFORGE-v1 §6). Run: node tests/contract_d1.test.mjs
 import { planToMF, mfToPlan, mintId, ifcGuid, canonical, sha256, VersionStore, memoryBackend } from '../core/mf-core.mjs';
-import { toMeters, fromMeters, validateGeometryRecord } from '../core/mf-validate.mjs';
+import { toMeters, fromMeters, validateGeometryRecord, toleranceMm, DEFAULT_TOLERANCE_MM } from '../core/mf-validate.mjs';
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) pass++; else { fail++; console.log('FAIL', m); } };
 const near = (a, b, t = 1e-9) => Math.abs(a - b) <= t;
@@ -10,11 +10,13 @@ for (const u of ['m', 'mm', 'ft', 'in']) for (const v of [0, 1, 12.5, 0.0625, 12
 ok(toMeters(1, 'ft') === 0.3048 && toMeters(1, 'in') === 0.0254 && toMeters(1, 'mm') === 0.001, 'exact conversion factors');
 let threw = false; try { toMeters(1, 'yd'); } catch { threw = true; } ok(threw, 'unknown units throw');
 
-// 2 frame round trip, 8 vectors; expected values written by hand from (x,y,z)ft -> (0.3048x, 0.3048z, -0.3048y)m
+// 2 frame round trip, 11 vectors; expected values written by hand from (x,y,z)ft -> (0.3048x, 0.3048z, -0.3048y)m
 const V = [
   [[0, 0, 0], [0, 0, 0]], [[1, 0, 0], [0.3048, 0, 0]], [[0, 1, 0], [0, 0, -0.3048]], [[0, 0, 1], [0, 0.3048, 0]],
   [[10, 20, 8], [3.048, 2.4384, -6.096]], [[-5, 2.5, 1], [-1.524, 0.3048, -0.762]],
   [[30, 100, 9], [9.144, 2.7432, -30.48]], [[0.5, 0.25, 0.125], [0.1524, 0.0381, -0.0762]],
+  // MF-T17: negative y/z and 1000 ft; expected values computed independently with Python Decimal
+  [[-3, -4, -2], [-0.9144, -0.6096, 1.2192]], [[0, -7.5, -10], [0, -3.048, 2.286]], [[1000, 1000, 1000], [304.8, 304.8, -304.8]],
 ];
 V.forEach(([ft, m], i) => {
   const a = planToMF(ft); ok(a.every((x, k) => near(x, m[k], 1e-9)), `vector ${i} plan->mf`);
@@ -61,4 +63,17 @@ const { frame, ...nof } = rec; ok(validateGeometryRecord(nof).length > 0, 'missi
 ok(validateGeometryRecord({ ...rec, frame: 'c3-unknown' }).length > 0, 'unknown frame rejected');
 ok(validateGeometryRecord({ ...rec, units: 'yd' }).length > 0, 'unknown units rejected');
 
+// 7 v1.1: documented GlobalId rule (SHA-256 of 'birco-ifc:'+mf_id, first 16 bytes, IFC base64) and tolerance defaults
+{
+  const IFC64 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_$';
+  const dig = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('birco-ifc:cmp_test0001'))).slice(0, 16);
+  let n = 0n; for (const x of dig) n = (n << 8n) | BigInt(x);
+  let exp = IFC64[Number(n >> 126n)]; for (let i = 20; i >= 0; i--) exp += IFC64[Number((n >> BigInt(i * 6)) & 63n)];
+  ok(await ifcGuid('cmp_test0001') === exp, 'GlobalId equals documented SHA-256 derivation');
+  ok('0123'.includes((await ifcGuid('cmp_test0001'))[0]), 'GlobalId first char in 0-3 (128-bit IFC encoding)');
+  ok([...await ifcGuid('x')].every((c) => IFC64.includes(c)), 'GlobalId uses IFC base64 alphabet only');
+  ok(await ifcGuid('a') !== await ifcGuid('b'), 'different mf_id gives different GlobalId');
+  ok(toleranceMm({}) === 0.1 && toleranceMm({ tolerance_mm: 0.25 }) === 0.25 && toleranceMm({ tolerance_mm: -1 }) === 0.1, 'tolerance default 0.1 mm, explicit honoured, invalid falls back');
+  ok(DEFAULT_TOLERANCE_MM.architectural === 1.0 && DEFAULT_TOLERANCE_MM.vehicle === 0.5 && DEFAULT_TOLERANCE_MM.game === 1.0, 'domain tolerance defaults as documented');
+}
 console.log(`${pass}/${pass + fail} passed`); process.exit(fail ? 1 : 0);
