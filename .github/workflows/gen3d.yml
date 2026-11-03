@@ -1,0 +1,51 @@
+name: gen3d (image-to-3D jobs, CPU)
+
+# Runs open-source image-to-3D models on job folders pushed to the mf-gen-jobs branch.
+# Free GitHub-hosted runner minutes only; no paid service, no secrets.
+on:
+  push:
+    branches: [mf-gen-jobs]
+    paths: ['jobs/**/job.json', 'engine/gen3d/**', '.github/workflows/gen3d.yml']
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gen3d
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Fetch TripoSR (MIT)
+        run: |
+          git clone --depth 1 https://github.com/VAST-AI-Research/TripoSR third_party/TripoSR
+          echo "TSR_COMMIT=$(git -C third_party/TripoSR rev-parse HEAD)" >> $GITHUB_ENV
+      - name: Cache model weights
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-triposr-v1
+      - name: Install (CPU torch)
+        run: |
+          python -m pip install --upgrade pip wheel setuptools
+          pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu
+          pip install omegaconf==2.3.0 Pillow==10.1.0 einops==0.7.0 transformers==4.35.0 trimesh==4.0.5 \
+            rembg==2.0.56 onnxruntime huggingface-hub==0.23.4 imageio[ffmpeg] scikit-image "numpy<2"
+          pip install git+https://github.com/tatsy/torchmcubes.git
+      - name: Generate
+        run: python engine/gen3d/run_job.py jobs
+      - name: Commit outputs
+        run: |
+          git config user.name "modelforge-gen3d"
+          git config user.email "modelforge-gen3d@users.noreply.github.com"
+          git add jobs
+          git commit -m "gen3d outputs (run ${{ github.run_id }})" || echo "nothing to commit"
+          git push origin HEAD:mf-gen-jobs
