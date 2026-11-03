@@ -1,0 +1,52 @@
+{
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv-turbo",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "device": "cpu (float32)",
+ "model_load_s": 299.6,
+ "preprocess_s": 2.8,
+ "inference_s": 6580.5,
+ "steps": 5,
+ "octree_resolution": 256,
+ "mesh": {
+  "vertices": 155845,
+  "faces": 312062,
+  "watertight": true,
+  "bbox_extent": [
+   0.9746,
+   0.65,
+   1.9882
+  ],
+  "components": 9
+ },
+ "status": "done",
+ "job": {
+  "id": "f350_SHEET4L_hy2mv",
+  "model": "hunyuan3d_2mv",
+  "views": {
+   "front": "sheet_front.png",
+   "back": "sheet_back.png",
+   "left": "sheet_left.png",
+   "right": "sheet_right.png"
+  },
+  "source": "AI-GENERATED reference sheet supplied by the owner 2026-11-03 (intact front, rear, left, right panels). The sheet draws the truck about 18% short for its height (side silhouette height/length 0.34 vs 0.288 for G3, which is built from the real photos and the published 79.9 in width), while its front view agrees with G3 (0.70 vs 0.71). Side views here are stretched horizontally x1.174 (left) and x1.184 (right) to the G3 ratio. Not photographs.",
+  "subfolder": "hunyuan3d-dit-v2-mv-turbo",
+  "steps": 5,
+  "octree_resolution": 256,
+  "dtype": "float32",
+  "seed": 1234,
+  "view_scale_x": {
+   "left": 1.174,
+   "right": 1.184
+  }
+ },
+ "inputs_sha256": {
+  "sheet_front.png": "6bd1739746a0c2393cf72c3b0461ab06a198b67fc1fb59d0ace404c2ee6e0ee0",
+  "sheet_back.png": "ef0d57294cd08cf30e498cc1bfead02edf7c9fa1c0acbfbcfdeb386fbafc22b1",
+  "sheet_left.png": "481d64a65dab0e2bdcce5202f52656012b6995611a9a844dc4cd0d0f304bb04c",
+  "sheet_right.png": "068c94eeb236d44ddcd785404e2a8a2bb6afd73be2aa2af46a37cca4144d844f"
+ },
+ "total_s": 6918.5,
+ "runner": "GitHub Actions 1000002232",
+ "finished_utc": "2026-11-03T20:40:22Z"
+}
