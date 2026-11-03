@@ -1,0 +1,8522 @@
+{
+ "base": {
+  "chi2": 14.3,
+  "dof": 19,
+  "rms_sigma": 0.45,
+  "cameras": {
+   "A": {
+    "f_px": 2683.9,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     1458,
+     795
+    ],
+    "position_m": [
+     3.509,
+     1.226,
+     -2.017
+    ],
+    "r": [
+     -1.2137935378415572,
+     -0.26770511986512147,
+     2.7646171374693895
+    ],
+    "t": [
+     0.9133854776866487,
+     0.36437253706012557,
+     4.112842166148189
+    ],
+    "cx": 1458.0,
+    "cy": 795.0,
+    "f": 2683.8567792159574
+   },
+   "B": {
+    "f_px": 2677.3,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     2000,
+     1500
+    ],
+    "position_m": [
+     -4.541,
+     1.184,
+     -0.095
+    ],
+    "r": [
+     -1.6430447408360531,
+     0.28633916973519447,
+     -2.5221922778291668
+    ],
+    "t": [
+     -1.7448000861382122,
+     0.23438205468275924,
+     4.351219151677855
+    ],
+    "cx": 2000.0,
+    "cy": 1500.0,
+    "f": 2677.3187231698203
+   }
+  },
+  "points": {
+   "hood_front_corner_top": {
+    "xyz_m": [
+     0.605,
+     0.878,
+     -0.667
+    ],
+    "sigma_cm": [
+     4.3,
+     5.4,
+     2.9
+    ]
+   },
+   "hood_front_corner_bottom": {
+    "xyz_m": [
+     0.647,
+     0.793,
+     -0.664
+    ],
+    "sigma_cm": [
+     4.8,
+     4.8,
+     2.8
+    ]
+   },
+   "crease_at_headlamp_rear": {
+    "xyz_m": [
+     0.922,
+     0.803,
+     -0.368
+    ],
+    "sigma_cm": [
+     4.7,
+     4.5,
+     1.6
+    ]
+   },
+   "louvre_front_tip": {
+    "xyz_m": [
+     0.487,
+     0.983,
+     -0.119
+    ],
+    "sigma_cm": [
+     4.3,
+     5.2,
+     2.1
+    ]
+   },
+   "louvre_rear_tip": {
+    "xyz_m": [
+     0.72,
+     0.969,
+     0.203
+    ],
+    "sigma_cm": [
+     4.1,
+     4.7,
+     2.9
+    ]
+   },
+   "ford_oval_centre": {
+    "xyz_m": [
+     0.0,
+     0.584,
+     -0.87
+    ],
+    "sigma_cm": [
+     0.0,
+     5.2,
+     4.1
+    ]
+   },
+   "powerstroke_badge_centre": {
+    "xyz_m": [
+     0.986,
+     0.526,
+     0.799
+    ],
+    "sigma_cm": [
+     3.2,
+     2.3,
+     4.8
+    ]
+   },
+   "front_door_handle": {
+    "xyz_m": [
+     0.981,
+     0.727,
+     1.752
+    ],
+    "sigma_cm": [
+     3.1,
+     2.8,
+     9.8
+    ]
+   },
+   "b_pillar_gap_at_handle": {
+    "xyz_m": [
+     0.983,
+     0.722,
+     1.853
+    ],
+    "sigma_cm": [
+     3.2,
+     2.8,
+     10.3
+    ]
+   },
+   "rear_door_handle": {
+    "xyz_m": [
+     0.97,
+     0.738,
+     2.645
+    ],
+    "sigma_cm": [
+     3.2,
+     3.4,
+     14.5
+    ]
+   },
+   "rear_door_rear_edge": {
+    "xyz_m": [
+     0.997,
+     0.736,
+     2.746
+    ],
+    "sigma_cm": [
+     3.2,
+     3.5,
+     15.2
+    ]
+   },
+   "roof_light_outer": {
+    "xyz_m": [
+     0.506,
+     1.512,
+     1.24
+    ],
+    "sigma_cm": [
+     1.9,
+     6.0,
+     7.4
+    ]
+   },
+   "roof_light_inner": {
+    "xyz_m": [
+     0.196,
+     1.523,
+     1.202
+    ],
+    "sigma_cm": [
+     0.9,
+     6.0,
+     7.1
+    ]
+   },
+   "roof_light_centre": {
+    "xyz_m": [
+     0.0,
+     1.525,
+     1.195
+    ],
+    "sigma_cm": [
+     0.0,
+     6.0,
+     7.1
+    ]
+   }
+  },
+  "wheels": {
+   "A": {
+    "front": [
+     1.107,
+     0.0,
+     0.0
+    ],
+    "rear": [
+     1.252,
+     0.0,
+     4.379
+    ]
+   },
+   "B": {
+    "front": [
+     1.08,
+     -0.009,
+     0.0
+    ],
+    "rear": [
+     1.106,
+     -0.009,
+     4.379
+    ]
+   }
+  },
+  "residuals": [
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "R",
+    "marked_px": [
+     2312,
+     522
+    ],
+    "model_px": [
+     2311.5,
+     519.5
+    ],
+    "err_px": 2.6,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 6,
+    "depth_m": 3.06
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     2690,
+     443
+    ],
+    "model_px": [
+     2680.3,
+     439.0
+    ],
+    "err_px": 10.5,
+    "err_cm_at_depth": 1.5,
+    "sigma_px": 12,
+    "depth_m": 3.92
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     322,
+     1135
+    ],
+    "model_px": [
+     312.7,
+     1150.2
+    ],
+    "err_px": 17.8,
+    "err_cm_at_depth": 2.2,
+    "sigma_px": 12,
+    "depth_m": 3.35
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_bottom",
+    "side": "R",
+    "marked_px": [
+     2290,
+     598
+    ],
+    "model_px": [
+     2290.0,
+     598.2
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 3.04
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_bottom",
+    "side": "L",
+    "marked_px": [
+     320,
+     1222
+    ],
+    "model_px": [
+     320.0,
+     1221.7
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.34
+   },
+   {
+    "photo": "A",
+    "point": "crease_at_headlamp_rear",
+    "side": "R",
+    "marked_px": [
+     1934,
+     598
+    ],
+    "model_px": [
+     1934.0,
+     600.1
+    ],
+    "err_px": 2.1,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 8,
+    "depth_m": 3.04
+   },
+   {
+    "photo": "B",
+    "point": "crease_at_headlamp_rear",
+    "side": "L",
+    "marked_px": [
+     570,
+     1227
+    ],
+    "model_px": [
+     570.1,
+     1224.8
+    ],
+    "err_px": 2.2,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 8,
+    "depth_m": 3.21
+   },
+   {
+    "photo": "A",
+    "point": "louvre_front_tip",
+    "side": "R",
+    "marked_px": [
+     1954,
+     407
+    ],
+    "model_px": [
+     1954.1,
+     409.6
+    ],
+    "err_px": 2.6,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 8,
+    "depth_m": 3.48
+   },
+   {
+    "photo": "B",
+    "point": "louvre_front_tip",
+    "side": "L",
+    "marked_px": [
+     782,
+     1055
+    ],
+    "model_px": [
+     782.1,
+     1048.9
+    ],
+    "err_px": 6.1,
+    "err_cm_at_depth": 0.8,
+    "sigma_px": 12,
+    "depth_m": 3.65
+   },
+   {
+    "photo": "A",
+    "point": "louvre_rear_tip",
+    "side": "R",
+    "marked_px": [
+     1648,
+     434
+    ],
+    "model_px": [
+     1647.8,
+     426.8
+    ],
+    "err_px": 7.2,
+    "err_cm_at_depth": 0.9,
+    "sigma_px": 8,
+    "depth_m": 3.53
+   },
+   {
+    "photo": "B",
+    "point": "louvre_rear_tip",
+    "side": "L",
+    "marked_px": [
+     1047,
+     1045
+    ],
+    "model_px": [
+     1046.7,
+     1061.4
+    ],
+    "err_px": 16.4,
+    "err_cm_at_depth": 2.2,
+    "sigma_px": 12,
+    "depth_m": 3.57
+   },
+   {
+    "photo": "A",
+    "point": "ford_oval_centre",
+    "side": "C",
+    "marked_px": [
+     2667,
+     712
+    ],
+    "model_px": [
+     2667.0,
+     712.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.41
+   },
+   {
+    "photo": "A",
+    "point": "powerstroke_badge_centre",
+    "side": "R",
+    "marked_px": [
+     1207,
+     739
+    ],
+    "model_px": [
+     1207.5,
+     742.6
+    ],
+    "err_px": 3.6,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 4,
+    "depth_m": 3.83
+   },
+   {
+    "photo": "B",
+    "point": "powerstroke_badge_centre",
+    "side": "L",
+    "marked_px": [
+     1549,
+     1392
+    ],
+    "model_px": [
+     1549.7,
+     1386.5
+    ],
+    "err_px": 5.5,
+    "err_cm_at_depth": 0.8,
+    "sigma_px": 5,
+    "depth_m": 3.67
+   },
+   {
+    "photo": "A",
+    "point": "front_door_handle",
+    "side": "R",
+    "marked_px": [
+     814,
+     562
+    ],
+    "model_px": [
+     813.4,
+     562.4
+    ],
+    "err_px": 0.7,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.42
+   },
+   {
+    "photo": "B",
+    "point": "front_door_handle",
+    "side": "L",
+    "marked_px": [
+     2168,
+     1205
+    ],
+    "model_px": [
+     2167.7,
+     1204.7
+    ],
+    "err_px": 0.5,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.0
+   },
+   {
+    "photo": "A",
+    "point": "b_pillar_gap_at_handle",
+    "side": "R",
+    "marked_px": [
+     778,
+     562
+    ],
+    "model_px": [
+     777.7,
+     562.1
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 4.49
+   },
+   {
+    "photo": "B",
+    "point": "b_pillar_gap_at_handle",
+    "side": "L",
+    "marked_px": [
+     2228,
+     1205
+    ],
+    "model_px": [
+     2227.8,
+     1204.9
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 4.04
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_handle",
+    "side": "R",
+    "marked_px": [
+     547,
+     529
+    ],
+    "model_px": [
+     541.9,
+     528.1
+    ],
+    "err_px": 5.2,
+    "err_cm_at_depth": 1.0,
+    "sigma_px": 5,
+    "depth_m": 5.02
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_handle",
+    "side": "L",
+    "marked_px": [
+     2655,
+     1169
+    ],
+    "model_px": [
+     2652.2,
+     1170.1
+    ],
+    "err_px": 3.0,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 5,
+    "depth_m": 4.36
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_rear_edge",
+    "side": "R",
+    "marked_px": [
+     494,
+     529
+    ],
+    "model_px": [
+     501.5,
+     527.6
+    ],
+    "err_px": 7.6,
+    "err_cm_at_depth": 1.4,
+    "sigma_px": 6,
+    "depth_m": 5.07
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_rear_edge",
+    "side": "L",
+    "marked_px": [
+     2709,
+     1169
+    ],
+    "model_px": [
+     2713.0,
+     1169.7
+    ],
+    "err_px": 4.1,
+    "err_cm_at_depth": 0.7,
+    "sigma_px": 6,
+    "depth_m": 4.38
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "R",
+    "marked_px": [
+     1213.4,
+     57.9
+    ],
+    "model_px": [
+     1213.8,
+     56.6
+    ],
+    "err_px": 1.3,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 4.26
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1615.4,
+     70.9
+    ],
+    "model_px": [
+     1615.9,
+     71.1
+    ],
+    "err_px": 0.6,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.99
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1726.8,
+     670.1
+    ],
+    "model_px": [
+     1727.3,
+     671.1
+    ],
+    "err_px": 1.2,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 4.05
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1366.4,
+     53.4
+    ],
+    "model_px": [
+     1366.5,
+     53.4
+    ],
+    "err_px": 0.1,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.46
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1521.4,
+     59.1
+    ],
+    "model_px": [
+     1521.9,
+     59.6
+    ],
+    "err_px": 0.6,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.74
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1644.6,
+     677.9
+    ],
+    "model_px": [
+     1644.5,
+     678.1
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.31
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1579.1,
+     695.9
+    ],
+    "model_px": [
+     1580.0,
+     694.6
+    ],
+    "err_px": 1.6,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 4,
+    "depth_m": 4.66
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1449.8,
+     55.2
+    ],
+    "model_px": [
+     1449.5,
+     55.4
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.6
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1607.1,
+     685.7
+    ],
+    "model_px": [
+     1606.9,
+     685.6
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.48
+   },
+   {
+    "photo": "A",
+    "point": "front_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     1593,
+     1243
+    ],
+    "model_px": [
+     1593.0,
+     1243.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.32
+   },
+   {
+    "photo": "B",
+    "point": "front_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     967,
+     1863
+    ],
+    "model_px": [
+     967.0,
+     1863.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.39
+   },
+   {
+    "photo": "A",
+    "point": "rear_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     72,
+     825
+    ],
+    "model_px": [
+     72.0,
+     825.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 15,
+    "depth_m": 6.12
+   },
+   {
+    "photo": "B",
+    "point": "rear_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     3424,
+     1529
+    ],
+    "model_px": [
+     3424.0,
+     1529.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 10,
+    "depth_m": 5.09
+   }
+  ]
+ },
+ "A_principal_point_free": {
+  "chi2": 9.9,
+  "dof": 19,
+  "rms_sigma": 0.38,
+  "cameras": {
+   "A": {
+    "f_px": 2673.9,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     1048,
+     1226
+    ],
+    "position_m": [
+     3.807,
+     1.252,
+     -1.926
+    ],
+    "r": [
+     -1.0812141291039123,
+     -0.47168933357085385,
+     2.743340304957319
+    ],
+    "t": [
+     1.4835223048925537,
+     -0.24699644123971304,
+     4.183906849360836
+    ],
+    "cx": 1047.6490027424259,
+    "cy": 1225.5722146733458,
+    "f": 2673.9181640688776
+   },
+   "B": {
+    "f_px": 2658.3,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     2000,
+     1500
+    ],
+    "position_m": [
+     -4.359,
+     1.204,
+     -0.012
+    ],
+    "r": [
+     -1.6680594992469335,
+     0.2901972940290934,
+     -2.503799088387812
+    ],
+    "t": [
+     -1.6625535330941208,
+     0.2835160493641673,
+     4.195714705895929
+    ],
+    "cx": 2000.0,
+    "cy": 1500.0,
+    "f": 2658.3336400125695
+   }
+  },
+  "points": {
+   "hood_front_corner_top": {
+    "xyz_m": [
+     0.634,
+     0.918,
+     -0.634
+    ],
+    "sigma_cm": [
+     6.2,
+     8.3,
+     3.0
+    ]
+   },
+   "hood_front_corner_bottom": {
+    "xyz_m": [
+     0.678,
+     0.835,
+     -0.639
+    ],
+    "sigma_cm": [
+     6.0,
+     7.8,
+     2.9
+    ]
+   },
+   "crease_at_headlamp_rear": {
+    "xyz_m": [
+     0.948,
+     0.843,
+     -0.35
+    ],
+    "sigma_cm": [
+     6.1,
+     7.4,
+     2.0
+    ]
+   },
+   "louvre_front_tip": {
+    "xyz_m": [
+     0.524,
+     1.018,
+     -0.123
+    ],
+    "sigma_cm": [
+     5.6,
+     7.8,
+     2.2
+    ]
+   },
+   "louvre_rear_tip": {
+    "xyz_m": [
+     0.745,
+     1.004,
+     0.188
+    ],
+    "sigma_cm": [
+     5.3,
+     7.3,
+     3.1
+    ]
+   },
+   "ford_oval_centre": {
+    "xyz_m": [
+     0.0,
+     0.638,
+     -0.848
+    ],
+    "sigma_cm": [
+     0.0,
+     8.6,
+     4.3
+    ]
+   },
+   "powerstroke_badge_centre": {
+    "xyz_m": [
+     0.985,
+     0.57,
+     0.758
+    ],
+    "sigma_cm": [
+     3.2,
+     4.9,
+     5.0
+    ]
+   },
+   "front_door_handle": {
+    "xyz_m": [
+     0.983,
+     0.767,
+     1.654
+    ],
+    "sigma_cm": [
+     3.2,
+     4.9,
+     9.9
+    ]
+   },
+   "b_pillar_gap_at_handle": {
+    "xyz_m": [
+     0.984,
+     0.762,
+     1.749
+    ],
+    "sigma_cm": [
+     3.2,
+     4.9,
+     10.5
+    ]
+   },
+   "rear_door_handle": {
+    "xyz_m": [
+     0.971,
+     0.778,
+     2.486
+    ],
+    "sigma_cm": [
+     3.2,
+     4.8,
+     14.7
+    ]
+   },
+   "rear_door_rear_edge": {
+    "xyz_m": [
+     0.996,
+     0.776,
+     2.582
+    ],
+    "sigma_cm": [
+     3.2,
+     4.8,
+     15.4
+    ]
+   },
+   "roof_light_outer": {
+    "xyz_m": [
+     0.525,
+     1.514,
+     1.169
+    ],
+    "sigma_cm": [
+     3.7,
+     7.4,
+     7.6
+    ]
+   },
+   "roof_light_inner": {
+    "xyz_m": [
+     0.204,
+     1.525,
+     1.135
+    ],
+    "sigma_cm": [
+     1.5,
+     7.4,
+     7.3
+    ]
+   },
+   "roof_light_centre": {
+    "xyz_m": [
+     0.0,
+     1.527,
+     1.128
+    ],
+    "sigma_cm": [
+     0.0,
+     7.4,
+     7.2
+    ]
+   }
+  },
+  "wheels": {
+   "A": {
+    "front": [
+     1.055,
+     0.0,
+     0.0
+    ],
+    "rear": [
+     1.156,
+     0.0,
+     4.379
+    ]
+   },
+   "B": {
+    "front": [
+     0.878,
+     -0.003,
+     0.0
+    ],
+    "rear": [
+     0.864,
+     -0.003,
+     4.379
+    ]
+   }
+  },
+  "residuals": [
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "R",
+    "marked_px": [
+     2312,
+     522
+    ],
+    "model_px": [
+     2312.0,
+     519.6
+    ],
+    "err_px": 2.4,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 6,
+    "depth_m": 3.03
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     2690,
+     443
+    ],
+    "model_px": [
+     2689.0,
+     442.0
+    ],
+    "err_px": 1.4,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 12,
+    "depth_m": 3.83
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     322,
+     1135
+    ],
+    "model_px": [
+     321.2,
+     1146.5
+    ],
+    "err_px": 11.5,
+    "err_cm_at_depth": 1.4,
+    "sigma_px": 12,
+    "depth_m": 3.18
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_bottom",
+    "side": "R",
+    "marked_px": [
+     2290,
+     598
+    ],
+    "model_px": [
+     2290.0,
+     599.1
+    ],
+    "err_px": 1.1,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 5,
+    "depth_m": 3.02
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_bottom",
+    "side": "L",
+    "marked_px": [
+     320,
+     1222
+    ],
+    "model_px": [
+     320.0,
+     1220.3
+    ],
+    "err_px": 1.7,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 6,
+    "depth_m": 3.16
+   },
+   {
+    "photo": "A",
+    "point": "crease_at_headlamp_rear",
+    "side": "R",
+    "marked_px": [
+     1934,
+     598
+    ],
+    "model_px": [
+     1934.0,
+     599.3
+    ],
+    "err_px": 1.3,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 8,
+    "depth_m": 3.05
+   },
+   {
+    "photo": "B",
+    "point": "crease_at_headlamp_rear",
+    "side": "L",
+    "marked_px": [
+     570,
+     1227
+    ],
+    "model_px": [
+     570.0,
+     1225.7
+    ],
+    "err_px": 1.3,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 8,
+    "depth_m": 3.02
+   },
+   {
+    "photo": "A",
+    "point": "louvre_front_tip",
+    "side": "R",
+    "marked_px": [
+     1954,
+     407
+    ],
+    "model_px": [
+     1954.1,
+     411.3
+    ],
+    "err_px": 4.3,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 8,
+    "depth_m": 3.42
+   },
+   {
+    "photo": "B",
+    "point": "louvre_front_tip",
+    "side": "L",
+    "marked_px": [
+     782,
+     1055
+    ],
+    "model_px": [
+     782.1,
+     1045.0
+    ],
+    "err_px": 10.0,
+    "err_cm_at_depth": 1.3,
+    "sigma_px": 12,
+    "depth_m": 3.45
+   },
+   {
+    "photo": "A",
+    "point": "louvre_rear_tip",
+    "side": "R",
+    "marked_px": [
+     1648,
+     434
+    ],
+    "model_px": [
+     1647.9,
+     428.1
+    ],
+    "err_px": 5.9,
+    "err_cm_at_depth": 0.8,
+    "sigma_px": 8,
+    "depth_m": 3.49
+   },
+   {
+    "photo": "B",
+    "point": "louvre_rear_tip",
+    "side": "L",
+    "marked_px": [
+     1047,
+     1045
+    ],
+    "model_px": [
+     1046.9,
+     1058.3
+    ],
+    "err_px": 13.3,
+    "err_cm_at_depth": 1.7,
+    "sigma_px": 12,
+    "depth_m": 3.37
+   },
+   {
+    "photo": "A",
+    "point": "ford_oval_centre",
+    "side": "C",
+    "marked_px": [
+     2667,
+     712
+    ],
+    "model_px": [
+     2667.0,
+     712.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.38
+   },
+   {
+    "photo": "A",
+    "point": "powerstroke_badge_centre",
+    "side": "R",
+    "marked_px": [
+     1207,
+     739
+    ],
+    "model_px": [
+     1207.2,
+     739.4
+    ],
+    "err_px": 0.4,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 3.88
+   },
+   {
+    "photo": "B",
+    "point": "powerstroke_badge_centre",
+    "side": "L",
+    "marked_px": [
+     1549,
+     1392
+    ],
+    "model_px": [
+     1549.2,
+     1391.4
+    ],
+    "err_px": 0.6,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 5,
+    "depth_m": 3.47
+   },
+   {
+    "photo": "A",
+    "point": "front_door_handle",
+    "side": "R",
+    "marked_px": [
+     814,
+     562
+    ],
+    "model_px": [
+     813.8,
+     562.3
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.43
+   },
+   {
+    "photo": "B",
+    "point": "front_door_handle",
+    "side": "L",
+    "marked_px": [
+     2168,
+     1205
+    ],
+    "model_px": [
+     2167.9,
+     1204.7
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 4,
+    "depth_m": 3.76
+   },
+   {
+    "photo": "A",
+    "point": "b_pillar_gap_at_handle",
+    "side": "R",
+    "marked_px": [
+     778,
+     562
+    ],
+    "model_px": [
+     778.2,
+     562.0
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 4.5
+   },
+   {
+    "photo": "B",
+    "point": "b_pillar_gap_at_handle",
+    "side": "L",
+    "marked_px": [
+     2228,
+     1205
+    ],
+    "model_px": [
+     2228.1,
+     1205.0
+    ],
+    "err_px": 0.1,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 3.79
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_handle",
+    "side": "R",
+    "marked_px": [
+     547,
+     529
+    ],
+    "model_px": [
+     541.1,
+     528.9
+    ],
+    "err_px": 5.9,
+    "err_cm_at_depth": 1.1,
+    "sigma_px": 5,
+    "depth_m": 5.01
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_handle",
+    "side": "L",
+    "marked_px": [
+     2655,
+     1169
+    ],
+    "model_px": [
+     2651.8,
+     1169.4
+    ],
+    "err_px": 3.3,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 5,
+    "depth_m": 4.08
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_rear_edge",
+    "side": "R",
+    "marked_px": [
+     494,
+     529
+    ],
+    "model_px": [
+     502.0,
+     528.3
+    ],
+    "err_px": 8.0,
+    "err_cm_at_depth": 1.5,
+    "sigma_px": 6,
+    "depth_m": 5.06
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_rear_edge",
+    "side": "L",
+    "marked_px": [
+     2709,
+     1169
+    ],
+    "model_px": [
+     2713.3,
+     1169.2
+    ],
+    "err_px": 4.3,
+    "err_cm_at_depth": 0.7,
+    "sigma_px": 6,
+    "depth_m": 4.09
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "R",
+    "marked_px": [
+     1213.4,
+     57.9
+    ],
+    "model_px": [
+     1213.8,
+     58.1
+    ],
+    "err_px": 0.4,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.13
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1615.4,
+     70.9
+    ],
+    "model_px": [
+     1615.8,
+     71.1
+    ],
+    "err_px": 0.4,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.8
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1726.8,
+     670.1
+    ],
+    "model_px": [
+     1727.2,
+     669.8
+    ],
+    "err_px": 0.5,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 3.82
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1366.4,
+     53.4
+    ],
+    "model_px": [
+     1366.3,
+     53.5
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.31
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1521.4,
+     59.1
+    ],
+    "model_px": [
+     1521.6,
+     59.1
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.57
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1644.6,
+     677.9
+    ],
+    "model_px": [
+     1644.3,
+     677.8
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.1
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1579.1,
+     695.9
+    ],
+    "model_px": [
+     1579.8,
+     695.8
+    ],
+    "err_px": 0.7,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.46
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1449.8,
+     55.2
+    ],
+    "model_px": [
+     1449.3,
+     54.9
+    ],
+    "err_px": 0.6,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.44
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1607.1,
+     685.7
+    ],
+    "model_px": [
+     1606.7,
+     686.0
+    ],
+    "err_px": 0.5,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.28
+   },
+   {
+    "photo": "A",
+    "point": "front_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     1593,
+     1243
+    ],
+    "model_px": [
+     1593.0,
+     1243.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.51
+   },
+   {
+    "photo": "B",
+    "point": "front_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     967,
+     1863
+    ],
+    "model_px": [
+     967.0,
+     1863.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.41
+   },
+   {
+    "photo": "A",
+    "point": "rear_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     72,
+     825
+    ],
+    "model_px": [
+     72.0,
+     825.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 15,
+    "depth_m": 6.47
+   },
+   {
+    "photo": "B",
+    "point": "rear_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     3424,
+     1529
+    ],
+    "model_px": [
+     3424.0,
+     1529.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 10,
+    "depth_m": 5.06
+   }
+  ]
+ },
+ "focal_priors_loose": {
+  "chi2": 13.8,
+  "dof": 19,
+  "rms_sigma": 0.44,
+  "cameras": {
+   "A": {
+    "f_px": 2750.2,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     1458,
+     795
+    ],
+    "position_m": [
+     3.595,
+     1.241,
+     -2.076
+    ],
+    "r": [
+     -1.220217247079044,
+     -0.2653749073275861,
+     2.7652069103037067
+    ],
+    "t": [
+     0.9119834649843954,
+     0.37117633660637056,
+     4.219870861499539
+    ],
+    "cx": 1458.0,
+    "cy": 795.0,
+    "f": 2750.152072091436
+   },
+   "B": {
+    "f_px": 2808.3,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     2000,
+     1500
+    ],
+    "position_m": [
+     -4.708,
+     1.178,
+     -0.131
+    ],
+    "r": [
+     -1.6603681450322667,
+     0.2744700736243663,
+     -2.523357237402594
+    ],
+    "t": [
+     -1.7366513275466768,
+     0.2503758543268549,
+     4.5271467640321434
+    ],
+    "cx": 2000.0,
+    "cy": 1500.0,
+    "f": 2808.330063249397
+   }
+  },
+  "points": {
+   "hood_front_corner_top": {
+    "xyz_m": [
+     0.607,
+     0.886,
+     -0.675
+    ],
+    "sigma_cm": [
+     4.6,
+     6.0,
+     3.2
+    ]
+   },
+   "hood_front_corner_bottom": {
+    "xyz_m": [
+     0.65,
+     0.8,
+     -0.673
+    ],
+    "sigma_cm": [
+     5.2,
+     5.4,
+     3.2
+    ]
+   },
+   "crease_at_headlamp_rear": {
+    "xyz_m": [
+     0.93,
+     0.81,
+     -0.375
+    ],
+    "sigma_cm": [
+     5.0,
+     4.9,
+     2.0
+    ]
+   },
+   "louvre_front_tip": {
+    "xyz_m": [
+     0.487,
+     0.991,
+     -0.121
+    ],
+    "sigma_cm": [
+     4.4,
+     5.8,
+     2.2
+    ]
+   },
+   "louvre_rear_tip": {
+    "xyz_m": [
+     0.722,
+     0.976,
+     0.202
+    ],
+    "sigma_cm": [
+     4.2,
+     5.2,
+     3.1
+    ]
+   },
+   "ford_oval_centre": {
+    "xyz_m": [
+     0.0,
+     0.592,
+     -0.879
+    ],
+    "sigma_cm": [
+     0.0,
+     5.9,
+     4.6
+    ]
+   },
+   "powerstroke_badge_centre": {
+    "xyz_m": [
+     0.987,
+     0.531,
+     0.8
+    ],
+    "sigma_cm": [
+     3.2,
+     2.5,
+     5.2
+    ]
+   },
+   "front_door_handle": {
+    "xyz_m": [
+     0.981,
+     0.731,
+     1.746
+    ],
+    "sigma_cm": [
+     3.1,
+     2.9,
+     10.4
+    ]
+   },
+   "b_pillar_gap_at_handle": {
+    "xyz_m": [
+     0.983,
+     0.726,
+     1.846
+    ],
+    "sigma_cm": [
+     3.2,
+     2.9,
+     11.0
+    ]
+   },
+   "rear_door_handle": {
+    "xyz_m": [
+     0.97,
+     0.742,
+     2.621
+    ],
+    "sigma_cm": [
+     3.2,
+     3.3,
+     15.7
+    ]
+   },
+   "rear_door_rear_edge": {
+    "xyz_m": [
+     0.997,
+     0.74,
+     2.72
+    ],
+    "sigma_cm": [
+     3.2,
+     3.4,
+     16.5
+    ]
+   },
+   "roof_light_outer": {
+    "xyz_m": [
+     0.507,
+     1.517,
+     1.239
+    ],
+    "sigma_cm": [
+     2.0,
+     6.4,
+     7.9
+    ]
+   },
+   "roof_light_inner": {
+    "xyz_m": [
+     0.197,
+     1.528,
+     1.201
+    ],
+    "sigma_cm": [
+     0.9,
+     6.4,
+     7.6
+    ]
+   },
+   "roof_light_centre": {
+    "xyz_m": [
+     0.0,
+     1.53,
+     1.194
+    ],
+    "sigma_cm": [
+     0.0,
+     6.4,
+     7.5
+    ]
+   }
+  },
+  "wheels": {
+   "A": {
+    "front": [
+     1.108,
+     0.0,
+     0.0
+    ],
+    "rear": [
+     1.215,
+     -0.0,
+     4.379
+    ]
+   },
+   "B": {
+    "front": [
+     1.068,
+     -0.009,
+     0.0
+    ],
+    "rear": [
+     1.022,
+     -0.009,
+     4.379
+    ]
+   }
+  },
+  "residuals": [
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "R",
+    "marked_px": [
+     2312,
+     522
+    ],
+    "model_px": [
+     2311.5,
+     519.2
+    ],
+    "err_px": 2.8,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 6,
+    "depth_m": 3.16
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     2690,
+     443
+    ],
+    "model_px": [
+     2682.0,
+     440.1
+    ],
+    "err_px": 8.5,
+    "err_cm_at_depth": 1.2,
+    "sigma_px": 12,
+    "depth_m": 4.03
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     322,
+     1135
+    ],
+    "model_px": [
+     313.9,
+     1150.2
+    ],
+    "err_px": 17.3,
+    "err_cm_at_depth": 2.2,
+    "sigma_px": 12,
+    "depth_m": 3.54
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_bottom",
+    "side": "R",
+    "marked_px": [
+     2290,
+     598
+    ],
+    "model_px": [
+     2290.0,
+     598.1
+    ],
+    "err_px": 0.1,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 3.14
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_bottom",
+    "side": "L",
+    "marked_px": [
+     320,
+     1222
+    ],
+    "model_px": [
+     320.0,
+     1221.9
+    ],
+    "err_px": 0.1,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.52
+   },
+   {
+    "photo": "A",
+    "point": "crease_at_headlamp_rear",
+    "side": "R",
+    "marked_px": [
+     1934,
+     598
+    ],
+    "model_px": [
+     1934.1,
+     600.5
+    ],
+    "err_px": 2.5,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 8,
+    "depth_m": 3.14
+   },
+   {
+    "photo": "B",
+    "point": "crease_at_headlamp_rear",
+    "side": "L",
+    "marked_px": [
+     570,
+     1227
+    ],
+    "model_px": [
+     570.1,
+     1224.3
+    ],
+    "err_px": 2.7,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 8,
+    "depth_m": 3.38
+   },
+   {
+    "photo": "A",
+    "point": "louvre_front_tip",
+    "side": "R",
+    "marked_px": [
+     1954,
+     407
+    ],
+    "model_px": [
+     1954.1,
+     409.4
+    ],
+    "err_px": 2.4,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 8,
+    "depth_m": 3.59
+   },
+   {
+    "photo": "B",
+    "point": "louvre_front_tip",
+    "side": "L",
+    "marked_px": [
+     782,
+     1055
+    ],
+    "model_px": [
+     782.2,
+     1049.3
+    ],
+    "err_px": 5.7,
+    "err_cm_at_depth": 0.8,
+    "sigma_px": 12,
+    "depth_m": 3.84
+   },
+   {
+    "photo": "A",
+    "point": "louvre_rear_tip",
+    "side": "R",
+    "marked_px": [
+     1648,
+     434
+    ],
+    "model_px": [
+     1647.7,
+     426.8
+    ],
+    "err_px": 7.2,
+    "err_cm_at_depth": 0.9,
+    "sigma_px": 8,
+    "depth_m": 3.63
+   },
+   {
+    "photo": "B",
+    "point": "louvre_rear_tip",
+    "side": "L",
+    "marked_px": [
+     1047,
+     1045
+    ],
+    "model_px": [
+     1046.6,
+     1061.3
+    ],
+    "err_px": 16.3,
+    "err_cm_at_depth": 2.2,
+    "sigma_px": 12,
+    "depth_m": 3.75
+   },
+   {
+    "photo": "A",
+    "point": "ford_oval_centre",
+    "side": "C",
+    "marked_px": [
+     2667,
+     712
+    ],
+    "model_px": [
+     2667.0,
+     712.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.52
+   },
+   {
+    "photo": "A",
+    "point": "powerstroke_badge_centre",
+    "side": "R",
+    "marked_px": [
+     1207,
+     739
+    ],
+    "model_px": [
+     1207.6,
+     742.4
+    ],
+    "err_px": 3.5,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 4,
+    "depth_m": 3.93
+   },
+   {
+    "photo": "B",
+    "point": "powerstroke_badge_centre",
+    "side": "L",
+    "marked_px": [
+     1549,
+     1392
+    ],
+    "model_px": [
+     1549.8,
+     1386.8
+    ],
+    "err_px": 5.2,
+    "err_cm_at_depth": 0.7,
+    "sigma_px": 5,
+    "depth_m": 3.84
+   },
+   {
+    "photo": "A",
+    "point": "front_door_handle",
+    "side": "R",
+    "marked_px": [
+     814,
+     562
+    ],
+    "model_px": [
+     813.4,
+     562.4
+    ],
+    "err_px": 0.7,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.52
+   },
+   {
+    "photo": "B",
+    "point": "front_door_handle",
+    "side": "L",
+    "marked_px": [
+     2168,
+     1205
+    ],
+    "model_px": [
+     2167.7,
+     1204.7
+    ],
+    "err_px": 0.5,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.17
+   },
+   {
+    "photo": "A",
+    "point": "b_pillar_gap_at_handle",
+    "side": "R",
+    "marked_px": [
+     778,
+     562
+    ],
+    "model_px": [
+     777.7,
+     562.0
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 5,
+    "depth_m": 4.59
+   },
+   {
+    "photo": "B",
+    "point": "b_pillar_gap_at_handle",
+    "side": "L",
+    "marked_px": [
+     2228,
+     1205
+    ],
+    "model_px": [
+     2227.8,
+     1205.0
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 4.21
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_handle",
+    "side": "R",
+    "marked_px": [
+     547,
+     529
+    ],
+    "model_px": [
+     541.9,
+     528.0
+    ],
+    "err_px": 5.2,
+    "err_cm_at_depth": 1.0,
+    "sigma_px": 5,
+    "depth_m": 5.11
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_handle",
+    "side": "L",
+    "marked_px": [
+     2655,
+     1169
+    ],
+    "model_px": [
+     2652.2,
+     1170.2
+    ],
+    "err_px": 3.0,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 5,
+    "depth_m": 4.51
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_rear_edge",
+    "side": "R",
+    "marked_px": [
+     494,
+     529
+    ],
+    "model_px": [
+     501.5,
+     527.5
+    ],
+    "err_px": 7.6,
+    "err_cm_at_depth": 1.4,
+    "sigma_px": 6,
+    "depth_m": 5.15
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_rear_edge",
+    "side": "L",
+    "marked_px": [
+     2709,
+     1169
+    ],
+    "model_px": [
+     2713.0,
+     1169.8
+    ],
+    "err_px": 4.1,
+    "err_cm_at_depth": 0.7,
+    "sigma_px": 6,
+    "depth_m": 4.53
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "R",
+    "marked_px": [
+     1213.4,
+     57.9
+    ],
+    "model_px": [
+     1213.8,
+     57.0
+    ],
+    "err_px": 1.0,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 4.37
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1615.4,
+     70.9
+    ],
+    "model_px": [
+     1615.9,
+     71.0
+    ],
+    "err_px": 0.5,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 5.1
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1726.8,
+     670.1
+    ],
+    "model_px": [
+     1727.3,
+     670.9
+    ],
+    "err_px": 0.9,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.23
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1366.4,
+     53.4
+    ],
+    "model_px": [
+     1366.5,
+     53.5
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.56
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1521.4,
+     59.1
+    ],
+    "model_px": [
+     1521.8,
+     59.5
+    ],
+    "err_px": 0.6,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.85
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1644.6,
+     677.9
+    ],
+    "model_px": [
+     1644.5,
+     678.0
+    ],
+    "err_px": 0.1,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.49
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1579.1,
+     695.9
+    ],
+    "model_px": [
+     1580.0,
+     694.9
+    ],
+    "err_px": 1.4,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 4,
+    "depth_m": 4.85
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1449.8,
+     55.2
+    ],
+    "model_px": [
+     1449.5,
+     55.3
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.7
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1607.1,
+     685.7
+    ],
+    "model_px": [
+     1606.9,
+     685.6
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.67
+   },
+   {
+    "photo": "A",
+    "point": "front_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     1593,
+     1243
+    ],
+    "model_px": [
+     1593.0,
+     1243.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.42
+   },
+   {
+    "photo": "B",
+    "point": "front_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     967,
+     1863
+    ],
+    "model_px": [
+     967.0,
+     1863.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.57
+   },
+   {
+    "photo": "A",
+    "point": "rear_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     72,
+     825
+    ],
+    "model_px": [
+     72.0,
+     825.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 15,
+    "depth_m": 6.24
+   },
+   {
+    "photo": "B",
+    "point": "rear_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     3424,
+     1529
+    ],
+    "model_px": [
+     3424.0,
+     1529.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 10,
+    "depth_m": 5.3
+   }
+  ]
+ },
+ "A_pp_shift_+400x": {
+  "chi2": 43.5,
+  "dof": 19,
+  "rms_sigma": 0.79,
+  "cameras": {
+   "A": {
+    "f_px": 2579.2,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     1858,
+     795
+    ],
+    "position_m": [
+     3.404,
+     1.322,
+     -2.176
+    ],
+    "r": [
+     -1.3396064990959156,
+     -0.30245638198975555,
+     2.7001601490561935
+    ],
+    "t": [
+     0.33635222196516584,
+     0.3699635258833554,
+     4.221662375048066
+    ],
+    "cx": 1858.0,
+    "cy": 795.0,
+    "f": 2579.2477739753244
+   },
+   "B": {
+    "f_px": 2769.5,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     2000,
+     1500
+    ],
+    "position_m": [
+     -4.931,
+     1.331,
+     -0.173
+    ],
+    "r": [
+     -1.6276313324169789,
+     0.31748951870944436,
+     -2.5278976107710327
+    ],
+    "t": [
+     -1.8719068409112518,
+     0.23087614934785855,
+     4.749667649949941
+    ],
+    "cx": 2000.0,
+    "cy": 1500.0,
+    "f": 2769.469517372205
+   }
+  },
+  "points": {
+   "hood_front_corner_top": {
+    "xyz_m": [
+     0.582,
+     0.931,
+     -0.721
+    ],
+    "sigma_cm": [
+     4.1,
+     5.6,
+     2.9
+    ]
+   },
+   "hood_front_corner_bottom": {
+    "xyz_m": [
+     0.586,
+     0.833,
+     -0.699
+    ],
+    "sigma_cm": [
+     4.5,
+     5.1,
+     2.8
+    ]
+   },
+   "crease_at_headlamp_rear": {
+    "xyz_m": [
+     0.894,
+     0.845,
+     -0.383
+    ],
+    "sigma_cm": [
+     4.5,
+     4.6,
+     1.7
+    ]
+   },
+   "louvre_front_tip": {
+    "xyz_m": [
+     0.445,
+     1.029,
+     -0.098
+    ],
+    "sigma_cm": [
+     4.1,
+     5.3,
+     2.4
+    ]
+   },
+   "louvre_rear_tip": {
+    "xyz_m": [
+     0.698,
+     1.01,
+     0.245
+    ],
+    "sigma_cm": [
+     4.0,
+     4.8,
+     3.2
+    ]
+   },
+   "ford_oval_centre": {
+    "xyz_m": [
+     0.0,
+     0.623,
+     -0.968
+    ],
+    "sigma_cm": [
+     0.0,
+     5.6,
+     4.2
+    ]
+   },
+   "powerstroke_badge_centre": {
+    "xyz_m": [
+     0.99,
+     0.532,
+     0.882
+    ],
+    "sigma_cm": [
+     3.2,
+     2.3,
+     5.2
+    ]
+   },
+   "front_door_handle": {
+    "xyz_m": [
+     0.981,
+     0.725,
+     1.92
+    ],
+    "sigma_cm": [
+     3.1,
+     2.8,
+     10.2
+    ]
+   },
+   "b_pillar_gap_at_handle": {
+    "xyz_m": [
+     0.982,
+     0.717,
+     2.03
+    ],
+    "sigma_cm": [
+     3.2,
+     2.8,
+     10.8
+    ]
+   },
+   "rear_door_handle": {
+    "xyz_m": [
+     0.967,
+     0.717,
+     2.891
+    ],
+    "sigma_cm": [
+     3.2,
+     3.5,
+     15.1
+    ]
+   },
+   "rear_door_rear_edge": {
+    "xyz_m": [
+     0.995,
+     0.714,
+     3.0
+    ],
+    "sigma_cm": [
+     3.2,
+     3.6,
+     15.8
+    ]
+   },
+   "roof_light_outer": {
+    "xyz_m": [
+     0.494,
+     1.564,
+     1.37
+    ],
+    "sigma_cm": [
+     1.9,
+     5.9,
+     7.8
+    ]
+   },
+   "roof_light_inner": {
+    "xyz_m": [
+     0.193,
+     1.572,
+     1.327
+    ],
+    "sigma_cm": [
+     0.9,
+     6.0,
+     7.5
+    ]
+   },
+   "roof_light_centre": {
+    "xyz_m": [
+     0.0,
+     1.573,
+     1.319
+    ],
+    "sigma_cm": [
+     0.0,
+     6.0,
+     7.5
+    ]
+   }
+  },
+  "wheels": {
+   "A": {
+    "front": [
+     1.127,
+     0.0,
+     0.0
+    ],
+    "rear": [
+     1.367,
+     0.0,
+     4.379
+    ]
+   },
+   "B": {
+    "front": [
+     1.16,
+     -0.013,
+     0.0
+    ],
+    "rear": [
+     1.418,
+     -0.013,
+     4.379
+    ]
+   }
+  },
+  "residuals": [
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "R",
+    "marked_px": [
+     2312,
+     522
+    ],
+    "model_px": [
+     2309.5,
+     519.5
+    ],
+    "err_px": 3.6,
+    "err_cm_at_depth": 0.4,
+    "sigma_px": 6,
+    "depth_m": 3.13
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     2690,
+     443
+    ],
+    "model_px": [
+     2658.0,
+     441.2
+    ],
+    "err_px": 32.0,
+    "err_cm_at_depth": 5.0,
+    "sigma_px": 12,
+    "depth_m": 4.04
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     322,
+     1135
+    ],
+    "model_px": [
+     290.1,
+     1150.9
+    ],
+    "err_px": 35.6,
+    "err_cm_at_depth": 4.8,
+    "sigma_px": 12,
+    "depth_m": 3.72
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_bottom",
+    "side": "R",
+    "marked_px": [
+     2290,
+     598
+    ],
+    "model_px": [
+     2290.0,
+     597.9
+    ],
+    "err_px": 0.1,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 3.17
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_bottom",
+    "side": "L",
+    "marked_px": [
+     320,
+     1222
+    ],
+    "model_px": [
+     320.0,
+     1222.2
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.75
+   },
+   {
+    "photo": "A",
+    "point": "crease_at_headlamp_rear",
+    "side": "R",
+    "marked_px": [
+     1934,
+     598
+    ],
+    "model_px": [
+     1934.0,
+     599.7
+    ],
+    "err_px": 1.7,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 8,
+    "depth_m": 3.11
+   },
+   {
+    "photo": "B",
+    "point": "crease_at_headlamp_rear",
+    "side": "L",
+    "marked_px": [
+     570,
+     1227
+    ],
+    "model_px": [
+     570.0,
+     1225.2
+    ],
+    "err_px": 1.8,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 8,
+    "depth_m": 3.6
+   },
+   {
+    "photo": "A",
+    "point": "louvre_front_tip",
+    "side": "R",
+    "marked_px": [
+     1954,
+     407
+    ],
+    "model_px": [
+     1954.0,
+     409.6
+    ],
+    "err_px": 2.6,
+    "err_cm_at_depth": 0.4,
+    "sigma_px": 8,
+    "depth_m": 3.59
+   },
+   {
+    "photo": "B",
+    "point": "louvre_front_tip",
+    "side": "L",
+    "marked_px": [
+     782,
+     1055
+    ],
+    "model_px": [
+     782.0,
+     1048.9
+    ],
+    "err_px": 6.1,
+    "err_cm_at_depth": 0.9,
+    "sigma_px": 12,
+    "depth_m": 4.07
+   },
+   {
+    "photo": "A",
+    "point": "louvre_rear_tip",
+    "side": "R",
+    "marked_px": [
+     1648,
+     434
+    ],
+    "model_px": [
+     1647.9,
+     426.4
+    ],
+    "err_px": 7.6,
+    "err_cm_at_depth": 1.1,
+    "sigma_px": 8,
+    "depth_m": 3.6
+   },
+   {
+    "photo": "B",
+    "point": "louvre_rear_tip",
+    "side": "L",
+    "marked_px": [
+     1047,
+     1045
+    ],
+    "model_px": [
+     1047.0,
+     1062.7
+    ],
+    "err_px": 17.7,
+    "err_cm_at_depth": 2.6,
+    "sigma_px": 12,
+    "depth_m": 3.99
+   },
+   {
+    "photo": "A",
+    "point": "ford_oval_centre",
+    "side": "C",
+    "marked_px": [
+     2667,
+     712
+    ],
+    "model_px": [
+     2667.0,
+     712.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.51
+   },
+   {
+    "photo": "A",
+    "point": "powerstroke_badge_centre",
+    "side": "R",
+    "marked_px": [
+     1207,
+     739
+    ],
+    "model_px": [
+     1208.2,
+     745.2
+    ],
+    "err_px": 6.3,
+    "err_cm_at_depth": 0.9,
+    "sigma_px": 4,
+    "depth_m": 3.85
+   },
+   {
+    "photo": "B",
+    "point": "powerstroke_badge_centre",
+    "side": "L",
+    "marked_px": [
+     1549,
+     1392
+    ],
+    "model_px": [
+     1550.5,
+     1382.3
+    ],
+    "err_px": 9.8,
+    "err_cm_at_depth": 1.5,
+    "sigma_px": 5,
+    "depth_m": 4.1
+   },
+   {
+    "photo": "A",
+    "point": "front_door_handle",
+    "side": "R",
+    "marked_px": [
+     814,
+     562
+    ],
+    "model_px": [
+     813.5,
+     563.8
+    ],
+    "err_px": 1.9,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 4,
+    "depth_m": 4.43
+   },
+   {
+    "photo": "B",
+    "point": "front_door_handle",
+    "side": "L",
+    "marked_px": [
+     2168,
+     1205
+    ],
+    "model_px": [
+     2167.7,
+     1203.4
+    ],
+    "err_px": 1.7,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 4,
+    "depth_m": 4.48
+   },
+   {
+    "photo": "A",
+    "point": "b_pillar_gap_at_handle",
+    "side": "R",
+    "marked_px": [
+     778,
+     562
+    ],
+    "model_px": [
+     777.8,
+     563.6
+    ],
+    "err_px": 1.6,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 5,
+    "depth_m": 4.5
+   },
+   {
+    "photo": "B",
+    "point": "b_pillar_gap_at_handle",
+    "side": "L",
+    "marked_px": [
+     2228,
+     1205
+    ],
+    "model_px": [
+     2227.9,
+     1203.6
+    ],
+    "err_px": 1.5,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 5,
+    "depth_m": 4.52
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_handle",
+    "side": "R",
+    "marked_px": [
+     547,
+     529
+    ],
+    "model_px": [
+     541.6,
+     529.5
+    ],
+    "err_px": 5.5,
+    "err_cm_at_depth": 1.1,
+    "sigma_px": 5,
+    "depth_m": 5.02
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_handle",
+    "side": "L",
+    "marked_px": [
+     2655,
+     1169
+    ],
+    "model_px": [
+     2652.0,
+     1169.1
+    ],
+    "err_px": 3.0,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 5,
+    "depth_m": 4.88
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_rear_edge",
+    "side": "R",
+    "marked_px": [
+     494,
+     529
+    ],
+    "model_px": [
+     499.9,
+     528.9
+    ],
+    "err_px": 5.9,
+    "err_cm_at_depth": 1.2,
+    "sigma_px": 6,
+    "depth_m": 5.06
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_rear_edge",
+    "side": "L",
+    "marked_px": [
+     2709,
+     1169
+    ],
+    "model_px": [
+     2712.2,
+     1168.6
+    ],
+    "err_px": 3.2,
+    "err_cm_at_depth": 0.6,
+    "sigma_px": 6,
+    "depth_m": 4.9
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "R",
+    "marked_px": [
+     1213.4,
+     57.9
+    ],
+    "model_px": [
+     1213.4,
+     52.6
+    ],
+    "err_px": 5.3,
+    "err_cm_at_depth": 0.9,
+    "sigma_px": 3,
+    "depth_m": 4.29
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1615.4,
+     70.9
+    ],
+    "model_px": [
+     1615.5,
+     70.3
+    ],
+    "err_px": 0.6,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 5.06
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1726.8,
+     670.1
+    ],
+    "model_px": [
+     1727.1,
+     675.5
+    ],
+    "err_px": 5.4,
+    "err_cm_at_depth": 0.9,
+    "sigma_px": 3,
+    "depth_m": 4.49
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1366.4,
+     53.4
+    ],
+    "model_px": [
+     1367.2,
+     53.1
+    ],
+    "err_px": 0.8,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.5
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1521.4,
+     59.1
+    ],
+    "model_px": [
+     1522.9,
+     60.3
+    ],
+    "err_px": 2.0,
+    "err_cm_at_depth": 0.4,
+    "sigma_px": 3,
+    "depth_m": 4.8
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1644.6,
+     677.9
+    ],
+    "model_px": [
+     1644.9,
+     679.8
+    ],
+    "err_px": 1.9,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 3,
+    "depth_m": 4.74
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1579.1,
+     695.9
+    ],
+    "model_px": [
+     1581.4,
+     690.5
+    ],
+    "err_px": 5.9,
+    "err_cm_at_depth": 1.1,
+    "sigma_px": 4,
+    "depth_m": 5.08
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1449.8,
+     55.2
+    ],
+    "model_px": [
+     1450.7,
+     56.1
+    ],
+    "err_px": 1.3,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 4.64
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1607.1,
+     685.7
+    ],
+    "model_px": [
+     1607.7,
+     684.7
+    ],
+    "err_px": 1.1,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 4.9
+   },
+   {
+    "photo": "A",
+    "point": "front_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     1593,
+     1243
+    ],
+    "model_px": [
+     1593.0,
+     1243.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.35
+   },
+   {
+    "photo": "B",
+    "point": "front_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     967,
+     1863
+    ],
+    "model_px": [
+     967.0,
+     1863.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.73
+   },
+   {
+    "photo": "A",
+    "point": "rear_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     72,
+     825
+    ],
+    "model_px": [
+     72.0,
+     825.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 15,
+    "depth_m": 5.75
+   },
+   {
+    "photo": "B",
+    "point": "rear_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     3424,
+     1529
+    ],
+    "model_px": [
+     3424.0,
+     1529.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 10,
+    "depth_m": 5.25
+   }
+  ]
+ },
+ "A_pp_shift_-400x": {
+  "chi2": 17.7,
+  "dof": 19,
+  "rms_sigma": 0.5,
+  "cameras": {
+   "A": {
+    "f_px": 2953.2,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     1058,
+     795
+    ],
+    "position_m": [
+     3.933,
+     1.272,
+     -2.27
+    ],
+    "r": [
+     -1.0679421901722295,
+     -0.2476265936821795,
+     2.84396425685046
+    ],
+    "t": [
+     1.4922358032323821,
+     0.4142065885197684,
+     4.454413755912001
+    ],
+    "cx": 1058.0,
+    "cy": 795.0,
+    "f": 2953.194556810928
+   },
+   "B": {
+    "f_px": 2620.9,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     2000,
+     1500
+    ],
+    "position_m": [
+     -4.448,
+     1.146,
+     -0.05
+    ],
+    "r": [
+     -1.6568993861340997,
+     0.27637421453051986,
+     -2.5279400362688103
+    ],
+    "t": [
+     -1.721395033574527,
+     0.28105182164404996,
+     4.249347430608511
+    ],
+    "cx": 2000.0,
+    "cy": 1500.0,
+    "f": 2620.934235277096
+   }
+  },
+  "points": {
+   "hood_front_corner_top": {
+    "xyz_m": [
+     0.576,
+     0.913,
+     -0.647
+    ],
+    "sigma_cm": [
+     3.8,
+     5.4,
+     2.9
+    ]
+   },
+   "hood_front_corner_bottom": {
+    "xyz_m": [
+     0.648,
+     0.826,
+     -0.66
+    ],
+    "sigma_cm": [
+     4.5,
+     4.9,
+     2.9
+    ]
+   },
+   "crease_at_headlamp_rear": {
+    "xyz_m": [
+     0.915,
+     0.831,
+     -0.364
+    ],
+    "sigma_cm": [
+     4.6,
+     4.5,
+     1.7
+    ]
+   },
+   "louvre_front_tip": {
+    "xyz_m": [
+     0.495,
+     1.02,
+     -0.123
+    ],
+    "sigma_cm": [
+     4.2,
+     5.2,
+     2.2
+    ]
+   },
+   "louvre_rear_tip": {
+    "xyz_m": [
+     0.722,
+     1.004,
+     0.198
+    ],
+    "sigma_cm": [
+     4.2,
+     4.8,
+     3.0
+    ]
+   },
+   "ford_oval_centre": {
+    "xyz_m": [
+     0.0,
+     0.629,
+     -0.837
+    ],
+    "sigma_cm": [
+     0.0,
+     5.0,
+     4.1
+    ]
+   },
+   "powerstroke_badge_centre": {
+    "xyz_m": [
+     0.984,
+     0.553,
+     0.787
+    ],
+    "sigma_cm": [
+     3.2,
+     2.2,
+     5.0
+    ]
+   },
+   "front_door_handle": {
+    "xyz_m": [
+     0.983,
+     0.757,
+     1.729
+    ],
+    "sigma_cm": [
+     3.2,
+     2.8,
+     10.1
+    ]
+   },
+   "b_pillar_gap_at_handle": {
+    "xyz_m": [
+     0.985,
+     0.752,
+     1.83
+    ],
+    "sigma_cm": [
+     3.2,
+     2.9,
+     10.7
+    ]
+   },
+   "rear_door_handle": {
+    "xyz_m": [
+     0.971,
+     0.768,
+     2.612
+    ],
+    "sigma_cm": [
+     3.2,
+     3.4,
+     15.1
+    ]
+   },
+   "rear_door_rear_edge": {
+    "xyz_m": [
+     0.996,
+     0.766,
+     2.715
+    ],
+    "sigma_cm": [
+     3.2,
+     3.5,
+     15.8
+    ]
+   },
+   "roof_light_outer": {
+    "xyz_m": [
+     0.513,
+     1.55,
+     1.225
+    ],
+    "sigma_cm": [
+     2.0,
+     6.2,
+     7.7
+    ]
+   },
+   "roof_light_inner": {
+    "xyz_m": [
+     0.199,
+     1.563,
+     1.186
+    ],
+    "sigma_cm": [
+     0.9,
+     6.2,
+     7.4
+    ]
+   },
+   "roof_light_centre": {
+    "xyz_m": [
+     0.0,
+     1.566,
+     1.178
+    ],
+    "sigma_cm": [
+     0.0,
+     6.2,
+     7.4
+    ]
+   }
+  },
+  "wheels": {
+   "A": {
+    "front": [
+     1.081,
+     0.0,
+     0.0
+    ],
+    "rear": [
+     1.215,
+     -0.0,
+     4.379
+    ]
+   },
+   "B": {
+    "front": [
+     1.037,
+     0.017,
+     0.0
+    ],
+    "rear": [
+     1.06,
+     0.017,
+     4.379
+    ]
+   }
+  },
+  "residuals": [
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "R",
+    "marked_px": [
+     2312,
+     522
+    ],
+    "model_px": [
+     2312.4,
+     517.6
+    ],
+    "err_px": 4.4,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 6,
+    "depth_m": 3.43
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     2690,
+     443
+    ],
+    "model_px": [
+     2700.7,
+     449.6
+    ],
+    "err_px": 12.6,
+    "err_cm_at_depth": 1.8,
+    "sigma_px": 12,
+    "depth_m": 4.18
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     322,
+     1135
+    ],
+    "model_px": [
+     332.0,
+     1147.2
+    ],
+    "err_px": 15.8,
+    "err_cm_at_depth": 2.0,
+    "sigma_px": 12,
+    "depth_m": 3.29
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_bottom",
+    "side": "R",
+    "marked_px": [
+     2290,
+     598
+    ],
+    "model_px": [
+     2290.0,
+     598.2
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 3.4
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_bottom",
+    "side": "L",
+    "marked_px": [
+     320,
+     1222
+    ],
+    "model_px": [
+     320.0,
+     1221.6
+    ],
+    "err_px": 0.4,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.24
+   },
+   {
+    "photo": "A",
+    "point": "crease_at_headlamp_rear",
+    "side": "R",
+    "marked_px": [
+     1934,
+     598
+    ],
+    "model_px": [
+     1934.0,
+     599.7
+    ],
+    "err_px": 1.7,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 8,
+    "depth_m": 3.44
+   },
+   {
+    "photo": "B",
+    "point": "crease_at_headlamp_rear",
+    "side": "L",
+    "marked_px": [
+     570,
+     1227
+    ],
+    "model_px": [
+     570.0,
+     1225.3
+    ],
+    "err_px": 1.7,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 8,
+    "depth_m": 3.11
+   },
+   {
+    "photo": "A",
+    "point": "louvre_front_tip",
+    "side": "R",
+    "marked_px": [
+     1954,
+     407
+    ],
+    "model_px": [
+     1954.2,
+     410.4
+    ],
+    "err_px": 3.4,
+    "err_cm_at_depth": 0.4,
+    "sigma_px": 8,
+    "depth_m": 3.86
+   },
+   {
+    "photo": "B",
+    "point": "louvre_front_tip",
+    "side": "L",
+    "marked_px": [
+     782,
+     1055
+    ],
+    "model_px": [
+     782.3,
+     1047.2
+    ],
+    "err_px": 7.8,
+    "err_cm_at_depth": 1.1,
+    "sigma_px": 12,
+    "depth_m": 3.54
+   },
+   {
+    "photo": "A",
+    "point": "louvre_rear_tip",
+    "side": "R",
+    "marked_px": [
+     1648,
+     434
+    ],
+    "model_px": [
+     1647.7,
+     427.6
+    ],
+    "err_px": 6.4,
+    "err_cm_at_depth": 0.9,
+    "sigma_px": 8,
+    "depth_m": 3.95
+   },
+   {
+    "photo": "B",
+    "point": "louvre_rear_tip",
+    "side": "L",
+    "marked_px": [
+     1047,
+     1045
+    ],
+    "model_px": [
+     1046.5,
+     1059.1
+    ],
+    "err_px": 14.1,
+    "err_cm_at_depth": 1.9,
+    "sigma_px": 12,
+    "depth_m": 3.47
+   },
+   {
+    "photo": "A",
+    "point": "ford_oval_centre",
+    "side": "C",
+    "marked_px": [
+     2667,
+     712
+    ],
+    "model_px": [
+     2667.0,
+     712.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.72
+   },
+   {
+    "photo": "A",
+    "point": "powerstroke_badge_centre",
+    "side": "R",
+    "marked_px": [
+     1207,
+     739
+    ],
+    "model_px": [
+     1207.0,
+     739.8
+    ],
+    "err_px": 0.8,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.3
+   },
+   {
+    "photo": "B",
+    "point": "powerstroke_badge_centre",
+    "side": "L",
+    "marked_px": [
+     1549,
+     1392
+    ],
+    "model_px": [
+     1549.0,
+     1390.8
+    ],
+    "err_px": 1.2,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 5,
+    "depth_m": 3.56
+   },
+   {
+    "photo": "A",
+    "point": "front_door_handle",
+    "side": "R",
+    "marked_px": [
+     814,
+     562
+    ],
+    "model_px": [
+     813.9,
+     561.3
+    ],
+    "err_px": 0.7,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.96
+   },
+   {
+    "photo": "B",
+    "point": "front_door_handle",
+    "side": "L",
+    "marked_px": [
+     2168,
+     1205
+    ],
+    "model_px": [
+     2167.9,
+     1205.6
+    ],
+    "err_px": 0.6,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 3.88
+   },
+   {
+    "photo": "A",
+    "point": "b_pillar_gap_at_handle",
+    "side": "R",
+    "marked_px": [
+     778,
+     562
+    ],
+    "model_px": [
+     778.2,
+     560.9
+    ],
+    "err_px": 1.1,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 5,
+    "depth_m": 5.04
+   },
+   {
+    "photo": "B",
+    "point": "b_pillar_gap_at_handle",
+    "side": "L",
+    "marked_px": [
+     2228,
+     1205
+    ],
+    "model_px": [
+     2228.1,
+     1205.9
+    ],
+    "err_px": 0.9,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 5,
+    "depth_m": 3.92
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_handle",
+    "side": "R",
+    "marked_px": [
+     547,
+     529
+    ],
+    "model_px": [
+     541.2,
+     527.0
+    ],
+    "err_px": 6.2,
+    "err_cm_at_depth": 1.2,
+    "sigma_px": 5,
+    "depth_m": 5.62
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_handle",
+    "side": "L",
+    "marked_px": [
+     2655,
+     1169
+    ],
+    "model_px": [
+     2651.8,
+     1170.8
+    ],
+    "err_px": 3.7,
+    "err_cm_at_depth": 0.6,
+    "sigma_px": 5,
+    "depth_m": 4.23
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_rear_edge",
+    "side": "R",
+    "marked_px": [
+     494,
+     529
+    ],
+    "model_px": [
+     501.9,
+     526.7
+    ],
+    "err_px": 8.2,
+    "err_cm_at_depth": 1.6,
+    "sigma_px": 6,
+    "depth_m": 5.69
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_rear_edge",
+    "side": "L",
+    "marked_px": [
+     2709,
+     1169
+    ],
+    "model_px": [
+     2713.2,
+     1170.7
+    ],
+    "err_px": 4.6,
+    "err_cm_at_depth": 0.7,
+    "sigma_px": 6,
+    "depth_m": 4.25
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "R",
+    "marked_px": [
+     1213.4,
+     57.9
+    ],
+    "model_px": [
+     1214.2,
+     61.2
+    ],
+    "err_px": 3.4,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 3,
+    "depth_m": 4.75
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1615.4,
+     70.9
+    ],
+    "model_px": [
+     1615.9,
+     70.3
+    ],
+    "err_px": 0.8,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 5.41
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1726.8,
+     670.1
+    ],
+    "model_px": [
+     1727.5,
+     667.3
+    ],
+    "err_px": 2.9,
+    "err_cm_at_depth": 0.4,
+    "sigma_px": 3,
+    "depth_m": 3.94
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1366.4,
+     53.4
+    ],
+    "model_px": [
+     1365.9,
+     54.2
+    ],
+    "err_px": 1.0,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 4.92
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1521.4,
+     59.1
+    ],
+    "model_px": [
+     1521.2,
+     58.2
+    ],
+    "err_px": 0.9,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 5.17
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1644.6,
+     677.9
+    ],
+    "model_px": [
+     1643.6,
+     676.7
+    ],
+    "err_px": 1.6,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 3,
+    "depth_m": 4.2
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1579.1,
+     695.9
+    ],
+    "model_px": [
+     1580.0,
+     698.3
+    ],
+    "err_px": 2.5,
+    "err_cm_at_depth": 0.4,
+    "sigma_px": 4,
+    "depth_m": 4.56
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1449.8,
+     55.2
+    ],
+    "model_px": [
+     1448.6,
+     54.6
+    ],
+    "err_px": 1.3,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 5.04
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1607.1,
+     685.7
+    ],
+    "model_px": [
+     1606.2,
+     686.3
+    ],
+    "err_px": 1.1,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 4.38
+   },
+   {
+    "photo": "A",
+    "point": "front_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     1593,
+     1243
+    ],
+    "model_px": [
+     1593.0,
+     1243.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.76
+   },
+   {
+    "photo": "B",
+    "point": "front_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     967,
+     1863
+    ],
+    "model_px": [
+     967.0,
+     1863.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.32
+   },
+   {
+    "photo": "A",
+    "point": "rear_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     72,
+     825
+    ],
+    "model_px": [
+     72.0,
+     825.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 15,
+    "depth_m": 6.92
+   },
+   {
+    "photo": "B",
+    "point": "rear_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     3424,
+     1529
+    ],
+    "model_px": [
+     3424.0,
+     1529.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 10,
+    "depth_m": 5.0
+   }
+  ]
+ },
+ "A_pp_shift_+400y": {
+  "chi2": 25.0,
+  "dof": 19,
+  "rms_sigma": 0.6,
+  "cameras": {
+   "A": {
+    "f_px": 2640.2,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     1458,
+     1195
+    ],
+    "position_m": [
+     3.546,
+     1.24,
+     -1.988
+    ],
+    "r": [
+     -1.2036674991733165,
+     -0.46750847108177557,
+     2.684292605031143
+    ],
+    "t": [
+     0.8849612915142994,
+     -0.23027405476795249,
+     4.1510713807112
+    ],
+    "cx": 1458.0,
+    "cy": 1195.0,
+    "f": 2640.217868550759
+   },
+   "B": {
+    "f_px": 2729.0,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     2000,
+     1500
+    ],
+    "position_m": [
+     -4.471,
+     1.257,
+     -0.078
+    ],
+    "r": [
+     -1.6503322960932036,
+     0.307453002903522,
+     -2.505618569441923
+    ],
+    "t": [
+     -1.6881581767539993,
+     0.25092635215818726,
+     4.319698791111476
+    ],
+    "cx": 2000.0,
+    "cy": 1500.0,
+    "f": 2728.967673087249
+   }
+  },
+  "points": {
+   "hood_front_corner_top": {
+    "xyz_m": [
+     0.593,
+     0.9,
+     -0.664
+    ],
+    "sigma_cm": [
+     4.3,
+     5.4,
+     2.8
+    ]
+   },
+   "hood_front_corner_bottom": {
+    "xyz_m": [
+     0.604,
+     0.811,
+     -0.653
+    ],
+    "sigma_cm": [
+     4.6,
+     4.8,
+     2.7
+    ]
+   },
+   "crease_at_headlamp_rear": {
+    "xyz_m": [
+     0.897,
+     0.823,
+     -0.36
+    ],
+    "sigma_cm": [
+     4.6,
+     4.4,
+     1.6
+    ]
+   },
+   "louvre_front_tip": {
+    "xyz_m": [
+     0.471,
+     0.996,
+     -0.116
+    ],
+    "sigma_cm": [
+     4.2,
+     5.2,
+     2.1
+    ]
+   },
+   "louvre_rear_tip": {
+    "xyz_m": [
+     0.708,
+     0.981,
+     0.198
+    ],
+    "sigma_cm": [
+     4.1,
+     4.7,
+     3.0
+    ]
+   },
+   "ford_oval_centre": {
+    "xyz_m": [
+     0.0,
+     0.619,
+     -0.898
+    ],
+    "sigma_cm": [
+     0.0,
+     5.2,
+     3.9
+    ]
+   },
+   "powerstroke_badge_centre": {
+    "xyz_m": [
+     0.987,
+     0.551,
+     0.77
+    ],
+    "sigma_cm": [
+     3.2,
+     2.2,
+     5.0
+    ]
+   },
+   "front_door_handle": {
+    "xyz_m": [
+     0.982,
+     0.74,
+     1.683
+    ],
+    "sigma_cm": [
+     3.1,
+     2.8,
+     10.0
+    ]
+   },
+   "b_pillar_gap_at_handle": {
+    "xyz_m": [
+     0.984,
+     0.734,
+     1.779
+    ],
+    "sigma_cm": [
+     3.2,
+     2.8,
+     10.5
+    ]
+   },
+   "rear_door_handle": {
+    "xyz_m": [
+     0.969,
+     0.743,
+     2.531
+    ],
+    "sigma_cm": [
+     3.2,
+     3.3,
+     14.7
+    ]
+   },
+   "rear_door_rear_edge": {
+    "xyz_m": [
+     0.996,
+     0.742,
+     2.626
+    ],
+    "sigma_cm": [
+     3.2,
+     3.4,
+     15.4
+    ]
+   },
+   "roof_light_outer": {
+    "xyz_m": [
+     0.496,
+     1.485,
+     1.202
+    ],
+    "sigma_cm": [
+     1.9,
+     6.1,
+     7.6
+    ]
+   },
+   "roof_light_inner": {
+    "xyz_m": [
+     0.193,
+     1.493,
+     1.166
+    ],
+    "sigma_cm": [
+     0.9,
+     6.1,
+     7.3
+    ]
+   },
+   "roof_light_centre": {
+    "xyz_m": [
+     0.0,
+     1.494,
+     1.159
+    ],
+    "sigma_cm": [
+     0.0,
+     6.1,
+     7.2
+    ]
+   }
+  },
+  "wheels": {
+   "A": {
+    "front": [
+     1.073,
+     0.0,
+     0.0
+    ],
+    "rear": [
+     1.191,
+     0.0,
+     4.379
+    ]
+   },
+   "B": {
+    "front": [
+     0.845,
+     -0.044,
+     0.0
+    ],
+    "rear": [
+     0.929,
+     -0.044,
+     4.379
+    ]
+   }
+  },
+  "residuals": [
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "R",
+    "marked_px": [
+     2312,
+     522
+    ],
+    "model_px": [
+     2310.5,
+     519.3
+    ],
+    "err_px": 3.1,
+    "err_cm_at_depth": 0.4,
+    "sigma_px": 6,
+    "depth_m": 3.01
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     2690,
+     443
+    ],
+    "model_px": [
+     2667.3,
+     443.0
+    ],
+    "err_px": 22.7,
+    "err_cm_at_depth": 3.3,
+    "sigma_px": 12,
+    "depth_m": 3.84
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     322,
+     1135
+    ],
+    "model_px": [
+     299.6,
+     1147.2
+    ],
+    "err_px": 25.5,
+    "err_cm_at_depth": 3.1,
+    "sigma_px": 12,
+    "depth_m": 3.32
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_bottom",
+    "side": "R",
+    "marked_px": [
+     2290,
+     598
+    ],
+    "model_px": [
+     2290.0,
+     598.9
+    ],
+    "err_px": 0.9,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 5,
+    "depth_m": 3.04
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_bottom",
+    "side": "L",
+    "marked_px": [
+     320,
+     1222
+    ],
+    "model_px": [
+     320.0,
+     1220.5
+    ],
+    "err_px": 1.5,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 6,
+    "depth_m": 3.34
+   },
+   {
+    "photo": "A",
+    "point": "crease_at_headlamp_rear",
+    "side": "R",
+    "marked_px": [
+     1934,
+     598
+    ],
+    "model_px": [
+     1934.0,
+     598.8
+    ],
+    "err_px": 0.8,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 8,
+    "depth_m": 3.01
+   },
+   {
+    "photo": "B",
+    "point": "crease_at_headlamp_rear",
+    "side": "L",
+    "marked_px": [
+     570,
+     1227
+    ],
+    "model_px": [
+     570.0,
+     1226.2
+    ],
+    "err_px": 0.8,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 8,
+    "depth_m": 3.19
+   },
+   {
+    "photo": "A",
+    "point": "louvre_front_tip",
+    "side": "R",
+    "marked_px": [
+     1954,
+     407
+    ],
+    "model_px": [
+     1954.0,
+     411.2
+    ],
+    "err_px": 4.2,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 8,
+    "depth_m": 3.4
+   },
+   {
+    "photo": "B",
+    "point": "louvre_front_tip",
+    "side": "L",
+    "marked_px": [
+     782,
+     1055
+    ],
+    "model_px": [
+     781.9,
+     1045.1
+    ],
+    "err_px": 9.9,
+    "err_cm_at_depth": 1.3,
+    "sigma_px": 12,
+    "depth_m": 3.62
+   },
+   {
+    "photo": "A",
+    "point": "louvre_rear_tip",
+    "side": "R",
+    "marked_px": [
+     1648,
+     434
+    ],
+    "model_px": [
+     1648.1,
+     427.5
+    ],
+    "err_px": 6.5,
+    "err_cm_at_depth": 0.8,
+    "sigma_px": 8,
+    "depth_m": 3.44
+   },
+   {
+    "photo": "B",
+    "point": "louvre_rear_tip",
+    "side": "L",
+    "marked_px": [
+     1047,
+     1045
+    ],
+    "model_px": [
+     1047.2,
+     1059.8
+    ],
+    "err_px": 14.8,
+    "err_cm_at_depth": 1.9,
+    "sigma_px": 12,
+    "depth_m": 3.53
+   },
+   {
+    "photo": "A",
+    "point": "ford_oval_centre",
+    "side": "C",
+    "marked_px": [
+     2667,
+     712
+    ],
+    "model_px": [
+     2667.0,
+     712.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.37
+   },
+   {
+    "photo": "A",
+    "point": "powerstroke_badge_centre",
+    "side": "R",
+    "marked_px": [
+     1207,
+     739
+    ],
+    "model_px": [
+     1207.4,
+     742.1
+    ],
+    "err_px": 3.1,
+    "err_cm_at_depth": 0.4,
+    "sigma_px": 4,
+    "depth_m": 3.75
+   },
+   {
+    "photo": "B",
+    "point": "powerstroke_badge_centre",
+    "side": "L",
+    "marked_px": [
+     1549,
+     1392
+    ],
+    "model_px": [
+     1549.6,
+     1387.4
+    ],
+    "err_px": 4.6,
+    "err_cm_at_depth": 0.6,
+    "sigma_px": 5,
+    "depth_m": 3.6
+   },
+   {
+    "photo": "A",
+    "point": "front_door_handle",
+    "side": "R",
+    "marked_px": [
+     814,
+     562
+    ],
+    "model_px": [
+     813.6,
+     563.7
+    ],
+    "err_px": 1.7,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 4,
+    "depth_m": 4.26
+   },
+   {
+    "photo": "B",
+    "point": "front_door_handle",
+    "side": "L",
+    "marked_px": [
+     2168,
+     1205
+    ],
+    "model_px": [
+     2167.8,
+     1203.5
+    ],
+    "err_px": 1.5,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 4,
+    "depth_m": 3.91
+   },
+   {
+    "photo": "A",
+    "point": "b_pillar_gap_at_handle",
+    "side": "R",
+    "marked_px": [
+     778,
+     562
+    ],
+    "model_px": [
+     778.0,
+     563.5
+    ],
+    "err_px": 1.5,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 5,
+    "depth_m": 4.33
+   },
+   {
+    "photo": "B",
+    "point": "b_pillar_gap_at_handle",
+    "side": "L",
+    "marked_px": [
+     2228,
+     1205
+    ],
+    "model_px": [
+     2228.0,
+     1203.6
+    ],
+    "err_px": 1.4,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 5,
+    "depth_m": 3.95
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_handle",
+    "side": "R",
+    "marked_px": [
+     547,
+     529
+    ],
+    "model_px": [
+     541.4,
+     530.4
+    ],
+    "err_px": 5.8,
+    "err_cm_at_depth": 1.0,
+    "sigma_px": 5,
+    "depth_m": 4.8
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_handle",
+    "side": "L",
+    "marked_px": [
+     2655,
+     1169
+    ],
+    "model_px": [
+     2652.0,
+     1168.3
+    ],
+    "err_px": 3.1,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 5,
+    "depth_m": 4.25
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_rear_edge",
+    "side": "R",
+    "marked_px": [
+     494,
+     529
+    ],
+    "model_px": [
+     500.8,
+     529.6
+    ],
+    "err_px": 6.8,
+    "err_cm_at_depth": 1.3,
+    "sigma_px": 6,
+    "depth_m": 4.84
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_rear_edge",
+    "side": "L",
+    "marked_px": [
+     2709,
+     1169
+    ],
+    "model_px": [
+     2712.6,
+     1167.8
+    ],
+    "err_px": 3.8,
+    "err_cm_at_depth": 0.6,
+    "sigma_px": 6,
+    "depth_m": 4.26
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "R",
+    "marked_px": [
+     1213.4,
+     57.9
+    ],
+    "model_px": [
+     1213.7,
+     54.0
+    ],
+    "err_px": 3.9,
+    "err_cm_at_depth": 0.6,
+    "sigma_px": 3,
+    "depth_m": 4.04
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1615.4,
+     70.9
+    ],
+    "model_px": [
+     1615.9,
+     70.3
+    ],
+    "err_px": 0.8,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.74
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1726.8,
+     670.1
+    ],
+    "model_px": [
+     1727.4,
+     674.2
+    ],
+    "err_px": 4.1,
+    "err_cm_at_depth": 0.6,
+    "sigma_px": 3,
+    "depth_m": 3.98
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1366.4,
+     53.4
+    ],
+    "model_px": [
+     1366.9,
+     53.2
+    ],
+    "err_px": 0.5,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.23
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1521.4,
+     59.1
+    ],
+    "model_px": [
+     1522.4,
+     59.9
+    ],
+    "err_px": 1.3,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 4.5
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1644.6,
+     677.9
+    ],
+    "model_px": [
+     1644.8,
+     679.5
+    ],
+    "err_px": 1.6,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 4.24
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1579.1,
+     695.9
+    ],
+    "model_px": [
+     1580.6,
+     691.7
+    ],
+    "err_px": 4.4,
+    "err_cm_at_depth": 0.7,
+    "sigma_px": 4,
+    "depth_m": 4.58
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1449.8,
+     55.2
+    ],
+    "model_px": [
+     1450.1,
+     55.8
+    ],
+    "err_px": 0.6,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.36
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1607.1,
+     685.7
+    ],
+    "model_px": [
+     1607.3,
+     685.1
+    ],
+    "err_px": 0.6,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.41
+   },
+   {
+    "photo": "A",
+    "point": "front_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     1593,
+     1243
+    ],
+    "model_px": [
+     1593.0,
+     1243.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.4
+   },
+   {
+    "photo": "B",
+    "point": "front_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     967,
+     1863
+    ],
+    "model_px": [
+     967.0,
+     1863.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.58
+   },
+   {
+    "photo": "A",
+    "point": "rear_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     72,
+     825
+    ],
+    "model_px": [
+     72.0,
+     825.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 15,
+    "depth_m": 6.06
+   },
+   {
+    "photo": "B",
+    "point": "rear_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     3424,
+     1529
+    ],
+    "model_px": [
+     3424.0,
+     1529.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 10,
+    "depth_m": 5.18
+   }
+  ]
+ },
+ "cab_side_flat_to_4cm": {
+  "chi2": 10.9,
+  "dof": 19,
+  "rms_sigma": 0.39,
+  "cameras": {
+   "A": {
+    "f_px": 2681.1,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     1458,
+     795
+    ],
+    "position_m": [
+     3.51,
+     1.224,
+     -2.008
+    ],
+    "r": [
+     -1.2163105999718282,
+     -0.2673508476218023,
+     2.763079398697359
+    ],
+    "t": [
+     0.9141585452766297,
+     0.3624821918029681,
+     4.109026302615697
+    ],
+    "cx": 1458.0,
+    "cy": 795.0,
+    "f": 2681.0775459116
+   },
+   "B": {
+    "f_px": 2678.2,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     2000,
+     1500
+    ],
+    "position_m": [
+     -4.542,
+     1.183,
+     -0.094
+    ],
+    "r": [
+     -1.6437254170645852,
+     0.28586730669654076,
+     -2.5213297509482526
+    ],
+    "t": [
+     -1.7440228383491463,
+     0.23268235673449567,
+     4.351836371680662
+    ],
+    "cx": 2000.0,
+    "cy": 1500.0,
+    "f": 2678.2078133751525
+   }
+  },
+  "points": {
+   "hood_front_corner_top": {
+    "xyz_m": [
+     0.609,
+     0.876,
+     -0.667
+    ],
+    "sigma_cm": [
+     5.0,
+     5.4,
+     2.9
+    ]
+   },
+   "hood_front_corner_bottom": {
+    "xyz_m": [
+     0.652,
+     0.791,
+     -0.664
+    ],
+    "sigma_cm": [
+     5.5,
+     4.9,
+     2.8
+    ]
+   },
+   "crease_at_headlamp_rear": {
+    "xyz_m": [
+     0.927,
+     0.802,
+     -0.368
+    ],
+    "sigma_cm": [
+     5.8,
+     4.5,
+     1.6
+    ]
+   },
+   "louvre_front_tip": {
+    "xyz_m": [
+     0.491,
+     0.981,
+     -0.12
+    ],
+    "sigma_cm": [
+     4.9,
+     5.3,
+     2.1
+    ]
+   },
+   "louvre_rear_tip": {
+    "xyz_m": [
+     0.723,
+     0.968,
+     0.202
+    ],
+    "sigma_cm": [
+     4.9,
+     4.8,
+     2.9
+    ]
+   },
+   "ford_oval_centre": {
+    "xyz_m": [
+     0.0,
+     0.582,
+     -0.869
+    ],
+    "sigma_cm": [
+     0.0,
+     5.2,
+     4.2
+    ]
+   },
+   "powerstroke_badge_centre": {
+    "xyz_m": [
+     0.99,
+     0.526,
+     0.797
+    ],
+    "sigma_cm": [
+     4.1,
+     2.3,
+     4.9
+    ]
+   },
+   "front_door_handle": {
+    "xyz_m": [
+     0.979,
+     0.726,
+     1.752
+    ],
+    "sigma_cm": [
+     3.3,
+     2.8,
+     9.9
+    ]
+   },
+   "b_pillar_gap_at_handle": {
+    "xyz_m": [
+     0.981,
+     0.721,
+     1.853
+    ],
+    "sigma_cm": [
+     3.3,
+     2.8,
+     10.6
+    ]
+   },
+   "rear_door_handle": {
+    "xyz_m": [
+     0.952,
+     0.735,
+     2.66
+    ],
+    "sigma_cm": [
+     3.8,
+     3.4,
+     15.4
+    ]
+   },
+   "rear_door_rear_edge": {
+    "xyz_m": [
+     1.017,
+     0.738,
+     2.722
+    ],
+    "sigma_cm": [
+     3.9,
+     3.5,
+     15.9
+    ]
+   },
+   "roof_light_outer": {
+    "xyz_m": [
+     0.506,
+     1.511,
+     1.238
+    ],
+    "sigma_cm": [
+     2.2,
+     6.1,
+     7.5
+    ]
+   },
+   "roof_light_inner": {
+    "xyz_m": [
+     0.197,
+     1.521,
+     1.201
+    ],
+    "sigma_cm": [
+     1.0,
+     6.1,
+     7.2
+    ]
+   },
+   "roof_light_centre": {
+    "xyz_m": [
+     0.0,
+     1.523,
+     1.194
+    ],
+    "sigma_cm": [
+     0.0,
+     6.1,
+     7.2
+    ]
+   }
+  },
+  "wheels": {
+   "A": {
+    "front": [
+     1.111,
+     0.0,
+     0.0
+    ],
+    "rear": [
+     1.247,
+     0.0,
+     4.379
+    ]
+   },
+   "B": {
+    "front": [
+     1.085,
+     -0.009,
+     0.0
+    ],
+    "rear": [
+     1.102,
+     -0.009,
+     4.379
+    ]
+   }
+  },
+  "residuals": [
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "R",
+    "marked_px": [
+     2312,
+     522
+    ],
+    "model_px": [
+     2311.6,
+     519.5
+    ],
+    "err_px": 2.5,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 6,
+    "depth_m": 3.05
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     2690,
+     443
+    ],
+    "model_px": [
+     2680.6,
+     438.5
+    ],
+    "err_px": 10.5,
+    "err_cm_at_depth": 1.5,
+    "sigma_px": 12,
+    "depth_m": 3.93
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     322,
+     1135
+    ],
+    "model_px": [
+     313.2,
+     1150.3
+    ],
+    "err_px": 17.7,
+    "err_cm_at_depth": 2.2,
+    "sigma_px": 12,
+    "depth_m": 3.35
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_bottom",
+    "side": "R",
+    "marked_px": [
+     2290,
+     598
+    ],
+    "model_px": [
+     2290.0,
+     598.2
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 3.04
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_bottom",
+    "side": "L",
+    "marked_px": [
+     320,
+     1222
+    ],
+    "model_px": [
+     320.0,
+     1221.8
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.33
+   },
+   {
+    "photo": "A",
+    "point": "crease_at_headlamp_rear",
+    "side": "R",
+    "marked_px": [
+     1934,
+     598
+    ],
+    "model_px": [
+     1934.0,
+     600.1
+    ],
+    "err_px": 2.1,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 8,
+    "depth_m": 3.03
+   },
+   {
+    "photo": "B",
+    "point": "crease_at_headlamp_rear",
+    "side": "L",
+    "marked_px": [
+     570,
+     1227
+    ],
+    "model_px": [
+     570.1,
+     1224.8
+    ],
+    "err_px": 2.2,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 8,
+    "depth_m": 3.2
+   },
+   {
+    "photo": "A",
+    "point": "louvre_front_tip",
+    "side": "R",
+    "marked_px": [
+     1954,
+     407
+    ],
+    "model_px": [
+     1954.1,
+     409.6
+    ],
+    "err_px": 2.6,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 8,
+    "depth_m": 3.48
+   },
+   {
+    "photo": "B",
+    "point": "louvre_front_tip",
+    "side": "L",
+    "marked_px": [
+     782,
+     1055
+    ],
+    "model_px": [
+     782.1,
+     1048.9
+    ],
+    "err_px": 6.1,
+    "err_cm_at_depth": 0.8,
+    "sigma_px": 12,
+    "depth_m": 3.65
+   },
+   {
+    "photo": "A",
+    "point": "louvre_rear_tip",
+    "side": "R",
+    "marked_px": [
+     1648,
+     434
+    ],
+    "model_px": [
+     1647.8,
+     426.8
+    ],
+    "err_px": 7.2,
+    "err_cm_at_depth": 0.9,
+    "sigma_px": 8,
+    "depth_m": 3.52
+   },
+   {
+    "photo": "B",
+    "point": "louvre_rear_tip",
+    "side": "L",
+    "marked_px": [
+     1047,
+     1045
+    ],
+    "model_px": [
+     1046.7,
+     1061.4
+    ],
+    "err_px": 16.4,
+    "err_cm_at_depth": 2.2,
+    "sigma_px": 12,
+    "depth_m": 3.57
+   },
+   {
+    "photo": "A",
+    "point": "ford_oval_centre",
+    "side": "C",
+    "marked_px": [
+     2667,
+     712
+    ],
+    "model_px": [
+     2667.0,
+     712.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.41
+   },
+   {
+    "photo": "A",
+    "point": "powerstroke_badge_centre",
+    "side": "R",
+    "marked_px": [
+     1207,
+     739
+    ],
+    "model_px": [
+     1207.1,
+     742.6
+    ],
+    "err_px": 3.6,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 4,
+    "depth_m": 3.82
+   },
+   {
+    "photo": "B",
+    "point": "powerstroke_badge_centre",
+    "side": "L",
+    "marked_px": [
+     1549,
+     1392
+    ],
+    "model_px": [
+     1549.3,
+     1386.5
+    ],
+    "err_px": 5.5,
+    "err_cm_at_depth": 0.8,
+    "sigma_px": 5,
+    "depth_m": 3.67
+   },
+   {
+    "photo": "A",
+    "point": "front_door_handle",
+    "side": "R",
+    "marked_px": [
+     814,
+     562
+    ],
+    "model_px": [
+     813.8,
+     562.4
+    ],
+    "err_px": 0.4,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.42
+   },
+   {
+    "photo": "B",
+    "point": "front_door_handle",
+    "side": "L",
+    "marked_px": [
+     2168,
+     1205
+    ],
+    "model_px": [
+     2167.9,
+     1204.6
+    ],
+    "err_px": 0.4,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.01
+   },
+   {
+    "photo": "A",
+    "point": "b_pillar_gap_at_handle",
+    "side": "R",
+    "marked_px": [
+     778,
+     562
+    ],
+    "model_px": [
+     777.9,
+     562.1
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 4.48
+   },
+   {
+    "photo": "B",
+    "point": "b_pillar_gap_at_handle",
+    "side": "L",
+    "marked_px": [
+     2228,
+     1205
+    ],
+    "model_px": [
+     2227.9,
+     1204.9
+    ],
+    "err_px": 0.1,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 4.04
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_handle",
+    "side": "R",
+    "marked_px": [
+     547,
+     529
+    ],
+    "model_px": [
+     545.2,
+     527.9
+    ],
+    "err_px": 2.1,
+    "err_cm_at_depth": 0.4,
+    "sigma_px": 5,
+    "depth_m": 5.04
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_handle",
+    "side": "L",
+    "marked_px": [
+     2655,
+     1169
+    ],
+    "model_px": [
+     2654.0,
+     1170.0
+    ],
+    "err_px": 1.4,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 5,
+    "depth_m": 4.38
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_rear_edge",
+    "side": "R",
+    "marked_px": [
+     494,
+     529
+    ],
+    "model_px": [
+     496.5,
+     527.9
+    ],
+    "err_px": 2.7,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 6,
+    "depth_m": 5.03
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_rear_edge",
+    "side": "L",
+    "marked_px": [
+     2709,
+     1169
+    ],
+    "model_px": [
+     2710.3,
+     1169.8
+    ],
+    "err_px": 1.5,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 6,
+    "depth_m": 4.35
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "R",
+    "marked_px": [
+     1213.4,
+     57.9
+    ],
+    "model_px": [
+     1213.7,
+     56.6
+    ],
+    "err_px": 1.3,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 4.26
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1615.4,
+     70.9
+    ],
+    "model_px": [
+     1615.9,
+     71.2
+    ],
+    "err_px": 0.6,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.99
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1726.8,
+     670.1
+    ],
+    "model_px": [
+     1727.3,
+     671.2
+    ],
+    "err_px": 1.2,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 4.05
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1366.4,
+     53.4
+    ],
+    "model_px": [
+     1366.5,
+     53.4
+    ],
+    "err_px": 0.1,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.45
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1521.4,
+     59.1
+    ],
+    "model_px": [
+     1521.9,
+     59.6
+    ],
+    "err_px": 0.7,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.74
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1644.6,
+     677.9
+    ],
+    "model_px": [
+     1644.5,
+     678.1
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.31
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1579.1,
+     695.9
+    ],
+    "model_px": [
+     1580.0,
+     694.6
+    ],
+    "err_px": 1.6,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 4,
+    "depth_m": 4.66
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1449.8,
+     55.2
+    ],
+    "model_px": [
+     1449.6,
+     55.4
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.59
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1607.1,
+     685.7
+    ],
+    "model_px": [
+     1606.9,
+     685.5
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.48
+   },
+   {
+    "photo": "A",
+    "point": "front_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     1593,
+     1243
+    ],
+    "model_px": [
+     1593.0,
+     1243.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.31
+   },
+   {
+    "photo": "B",
+    "point": "front_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     967,
+     1863
+    ],
+    "model_px": [
+     967.0,
+     1863.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.39
+   },
+   {
+    "photo": "A",
+    "point": "rear_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     72,
+     825
+    ],
+    "model_px": [
+     72.0,
+     825.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 15,
+    "depth_m": 6.12
+   },
+   {
+    "photo": "B",
+    "point": "rear_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     3424,
+     1529
+    ],
+    "model_px": [
+     3424.0,
+     1529.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 10,
+    "depth_m": 5.09
+   }
+  ]
+ },
+ "body_rake_+1deg_rear_high": {
+  "chi2": 14.3,
+  "dof": 19,
+  "rms_sigma": 0.45,
+  "cameras": {
+   "A": {
+    "f_px": 2683.8,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     1458,
+     795
+    ],
+    "position_m": [
+     3.508,
+     1.191,
+     -2.039
+    ],
+    "r": [
+     -1.209730578013321,
+     -0.24303689192367353,
+     2.761017496355742
+    ],
+    "t": [
+     0.9132685445709955,
+     0.3644479447126142,
+     4.112955973404586
+    ],
+    "cx": 1458.0,
+    "cy": 795.0,
+    "f": 2683.84964871948
+   },
+   "B": {
+    "f_px": 2677.3,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     2000,
+     1500
+    ],
+    "position_m": [
+     -4.541,
+     1.182,
+     -0.116
+    ],
+    "r": [
+     -1.6367505720298021,
+     0.2635474101724128,
+     -2.5174074657209404
+    ],
+    "t": [
+     -1.7446490236627936,
+     0.23446174756712493,
+     4.3512986223517
+    ],
+    "cx": 2000.0,
+    "cy": 1500.0,
+    "f": 2677.3187942368118
+   }
+  },
+  "points": {
+   "hood_front_corner_top": {
+    "xyz_m": [
+     0.605,
+     0.866,
+     -0.682
+    ],
+    "sigma_cm": [
+     4.3,
+     5.4,
+     2.9
+    ]
+   },
+   "hood_front_corner_bottom": {
+    "xyz_m": [
+     0.647,
+     0.781,
+     -0.678
+    ],
+    "sigma_cm": [
+     4.8,
+     4.8,
+     2.8
+    ]
+   },
+   "crease_at_headlamp_rear": {
+    "xyz_m": [
+     0.922,
+     0.797,
+     -0.382
+    ],
+    "sigma_cm": [
+     4.7,
+     4.4,
+     1.6
+    ]
+   },
+   "louvre_front_tip": {
+    "xyz_m": [
+     0.487,
+     0.981,
+     -0.137
+    ],
+    "sigma_cm": [
+     4.3,
+     5.2,
+     2.1
+    ]
+   },
+   "louvre_rear_tip": {
+    "xyz_m": [
+     0.72,
+     0.973,
+     0.185
+    ],
+    "sigma_cm": [
+     4.1,
+     4.7,
+     2.9
+    ]
+   },
+   "ford_oval_centre": {
+    "xyz_m": [
+     0.0,
+     0.569,
+     -0.881
+    ],
+    "sigma_cm": [
+     0.0,
+     5.2,
+     4.2
+    ]
+   },
+   "powerstroke_badge_centre": {
+    "xyz_m": [
+     0.986,
+     0.54,
+     0.79
+    ],
+    "sigma_cm": [
+     3.2,
+     2.3,
+     4.8
+    ]
+   },
+   "front_door_handle": {
+    "xyz_m": [
+     0.981,
+     0.758,
+     1.739
+    ],
+    "sigma_cm": [
+     3.1,
+     2.9,
+     9.8
+    ]
+   },
+   "b_pillar_gap_at_handle": {
+    "xyz_m": [
+     0.983,
+     0.754,
+     1.84
+    ],
+    "sigma_cm": [
+     3.2,
+     2.9,
+     10.3
+    ]
+   },
+   "rear_door_handle": {
+    "xyz_m": [
+     0.97,
+     0.784,
+     2.631
+    ],
+    "sigma_cm": [
+     3.2,
+     3.4,
+     14.5
+    ]
+   },
+   "rear_door_rear_edge": {
+    "xyz_m": [
+     0.997,
+     0.784,
+     2.732
+    ],
+    "sigma_cm": [
+     3.2,
+     3.5,
+     15.2
+    ]
+   },
+   "roof_light_outer": {
+    "xyz_m": [
+     0.506,
+     1.534,
+     1.213
+    ],
+    "sigma_cm": [
+     1.9,
+     6.1,
+     7.3
+    ]
+   },
+   "roof_light_inner": {
+    "xyz_m": [
+     0.196,
+     1.544,
+     1.175
+    ],
+    "sigma_cm": [
+     0.9,
+     6.1,
+     7.1
+    ]
+   },
+   "roof_light_centre": {
+    "xyz_m": [
+     0.0,
+     1.545,
+     1.168
+    ],
+    "sigma_cm": [
+     0.0,
+     6.1,
+     7.0
+    ]
+   }
+  },
+  "wheels": {
+   "A": {
+    "front": [
+     1.107,
+     0.0,
+     0.0
+    ],
+    "rear": [
+     1.252,
+     0.076,
+     4.379
+    ]
+   },
+   "B": {
+    "front": [
+     1.08,
+     -0.009,
+     0.0
+    ],
+    "rear": [
+     1.106,
+     0.068,
+     4.379
+    ]
+   }
+  },
+  "residuals": [
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "R",
+    "marked_px": [
+     2312,
+     522
+    ],
+    "model_px": [
+     2311.5,
+     519.5
+    ],
+    "err_px": 2.6,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 6,
+    "depth_m": 3.06
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     2690,
+     443
+    ],
+    "model_px": [
+     2680.3,
+     439.0
+    ],
+    "err_px": 10.5,
+    "err_cm_at_depth": 1.5,
+    "sigma_px": 12,
+    "depth_m": 3.92
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     322,
+     1135
+    ],
+    "model_px": [
+     312.7,
+     1150.2
+    ],
+    "err_px": 17.8,
+    "err_cm_at_depth": 2.2,
+    "sigma_px": 12,
+    "depth_m": 3.35
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_bottom",
+    "side": "R",
+    "marked_px": [
+     2290,
+     598
+    ],
+    "model_px": [
+     2290.0,
+     598.2
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 3.04
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_bottom",
+    "side": "L",
+    "marked_px": [
+     320,
+     1222
+    ],
+    "model_px": [
+     320.0,
+     1221.7
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.34
+   },
+   {
+    "photo": "A",
+    "point": "crease_at_headlamp_rear",
+    "side": "R",
+    "marked_px": [
+     1934,
+     598
+    ],
+    "model_px": [
+     1934.0,
+     600.1
+    ],
+    "err_px": 2.1,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 8,
+    "depth_m": 3.04
+   },
+   {
+    "photo": "B",
+    "point": "crease_at_headlamp_rear",
+    "side": "L",
+    "marked_px": [
+     570,
+     1227
+    ],
+    "model_px": [
+     570.1,
+     1224.8
+    ],
+    "err_px": 2.2,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 8,
+    "depth_m": 3.21
+   },
+   {
+    "photo": "A",
+    "point": "louvre_front_tip",
+    "side": "R",
+    "marked_px": [
+     1954,
+     407
+    ],
+    "model_px": [
+     1954.1,
+     409.6
+    ],
+    "err_px": 2.6,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 8,
+    "depth_m": 3.48
+   },
+   {
+    "photo": "B",
+    "point": "louvre_front_tip",
+    "side": "L",
+    "marked_px": [
+     782,
+     1055
+    ],
+    "model_px": [
+     782.1,
+     1048.9
+    ],
+    "err_px": 6.1,
+    "err_cm_at_depth": 0.8,
+    "sigma_px": 12,
+    "depth_m": 3.65
+   },
+   {
+    "photo": "A",
+    "point": "louvre_rear_tip",
+    "side": "R",
+    "marked_px": [
+     1648,
+     434
+    ],
+    "model_px": [
+     1647.8,
+     426.8
+    ],
+    "err_px": 7.2,
+    "err_cm_at_depth": 0.9,
+    "sigma_px": 8,
+    "depth_m": 3.53
+   },
+   {
+    "photo": "B",
+    "point": "louvre_rear_tip",
+    "side": "L",
+    "marked_px": [
+     1047,
+     1045
+    ],
+    "model_px": [
+     1046.7,
+     1061.4
+    ],
+    "err_px": 16.4,
+    "err_cm_at_depth": 2.2,
+    "sigma_px": 12,
+    "depth_m": 3.57
+   },
+   {
+    "photo": "A",
+    "point": "ford_oval_centre",
+    "side": "C",
+    "marked_px": [
+     2667,
+     712
+    ],
+    "model_px": [
+     2667.0,
+     712.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.41
+   },
+   {
+    "photo": "A",
+    "point": "powerstroke_badge_centre",
+    "side": "R",
+    "marked_px": [
+     1207,
+     739
+    ],
+    "model_px": [
+     1207.5,
+     742.6
+    ],
+    "err_px": 3.6,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 4,
+    "depth_m": 3.83
+   },
+   {
+    "photo": "B",
+    "point": "powerstroke_badge_centre",
+    "side": "L",
+    "marked_px": [
+     1549,
+     1392
+    ],
+    "model_px": [
+     1549.7,
+     1386.5
+    ],
+    "err_px": 5.5,
+    "err_cm_at_depth": 0.8,
+    "sigma_px": 5,
+    "depth_m": 3.67
+   },
+   {
+    "photo": "A",
+    "point": "front_door_handle",
+    "side": "R",
+    "marked_px": [
+     814,
+     562
+    ],
+    "model_px": [
+     813.4,
+     562.4
+    ],
+    "err_px": 0.7,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.42
+   },
+   {
+    "photo": "B",
+    "point": "front_door_handle",
+    "side": "L",
+    "marked_px": [
+     2168,
+     1205
+    ],
+    "model_px": [
+     2167.7,
+     1204.7
+    ],
+    "err_px": 0.5,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.0
+   },
+   {
+    "photo": "A",
+    "point": "b_pillar_gap_at_handle",
+    "side": "R",
+    "marked_px": [
+     778,
+     562
+    ],
+    "model_px": [
+     777.7,
+     562.1
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 4.49
+   },
+   {
+    "photo": "B",
+    "point": "b_pillar_gap_at_handle",
+    "side": "L",
+    "marked_px": [
+     2228,
+     1205
+    ],
+    "model_px": [
+     2227.8,
+     1204.9
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 4.04
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_handle",
+    "side": "R",
+    "marked_px": [
+     547,
+     529
+    ],
+    "model_px": [
+     541.9,
+     528.1
+    ],
+    "err_px": 5.2,
+    "err_cm_at_depth": 1.0,
+    "sigma_px": 5,
+    "depth_m": 5.02
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_handle",
+    "side": "L",
+    "marked_px": [
+     2655,
+     1169
+    ],
+    "model_px": [
+     2652.2,
+     1170.1
+    ],
+    "err_px": 3.0,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 5,
+    "depth_m": 4.36
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_rear_edge",
+    "side": "R",
+    "marked_px": [
+     494,
+     529
+    ],
+    "model_px": [
+     501.5,
+     527.6
+    ],
+    "err_px": 7.6,
+    "err_cm_at_depth": 1.4,
+    "sigma_px": 6,
+    "depth_m": 5.07
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_rear_edge",
+    "side": "L",
+    "marked_px": [
+     2709,
+     1169
+    ],
+    "model_px": [
+     2713.0,
+     1169.7
+    ],
+    "err_px": 4.1,
+    "err_cm_at_depth": 0.7,
+    "sigma_px": 6,
+    "depth_m": 4.38
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "R",
+    "marked_px": [
+     1213.4,
+     57.9
+    ],
+    "model_px": [
+     1213.8,
+     56.6
+    ],
+    "err_px": 1.3,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 4.26
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1615.4,
+     70.9
+    ],
+    "model_px": [
+     1615.9,
+     71.1
+    ],
+    "err_px": 0.6,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.99
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1726.8,
+     670.1
+    ],
+    "model_px": [
+     1727.3,
+     671.1
+    ],
+    "err_px": 1.2,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 4.05
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1366.4,
+     53.4
+    ],
+    "model_px": [
+     1366.5,
+     53.4
+    ],
+    "err_px": 0.1,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.46
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1521.4,
+     59.1
+    ],
+    "model_px": [
+     1521.9,
+     59.6
+    ],
+    "err_px": 0.6,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.74
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1644.6,
+     677.9
+    ],
+    "model_px": [
+     1644.5,
+     678.1
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.31
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1579.1,
+     695.9
+    ],
+    "model_px": [
+     1580.0,
+     694.6
+    ],
+    "err_px": 1.6,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 4,
+    "depth_m": 4.66
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1449.8,
+     55.2
+    ],
+    "model_px": [
+     1449.5,
+     55.4
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.6
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1607.1,
+     685.7
+    ],
+    "model_px": [
+     1606.9,
+     685.6
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.48
+   },
+   {
+    "photo": "A",
+    "point": "front_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     1593,
+     1243
+    ],
+    "model_px": [
+     1593.0,
+     1243.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.32
+   },
+   {
+    "photo": "B",
+    "point": "front_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     967,
+     1863
+    ],
+    "model_px": [
+     967.0,
+     1863.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.39
+   },
+   {
+    "photo": "A",
+    "point": "rear_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     72,
+     825
+    ],
+    "model_px": [
+     72.0,
+     825.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 15,
+    "depth_m": 6.12
+   },
+   {
+    "photo": "B",
+    "point": "rear_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     3424,
+     1529
+    ],
+    "model_px": [
+     3424.0,
+     1529.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 10,
+    "depth_m": 5.09
+   }
+  ]
+ },
+ "body_rake_-1deg": {
+  "chi2": 14.3,
+  "dof": 19,
+  "rms_sigma": 0.45,
+  "cameras": {
+   "A": {
+    "f_px": 2683.8,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     1458,
+     795
+    ],
+    "position_m": [
+     3.508,
+     1.261,
+     -1.996
+    ],
+    "r": [
+     -1.217776400507834,
+     -0.2923765418345162,
+     2.76801941369665
+    ],
+    "t": [
+     0.9134951464212354,
+     0.36429589867516726,
+     4.11269765730267
+    ],
+    "cx": 1458.0,
+    "cy": 795.0,
+    "f": 2683.8448739179776
+   },
+   "B": {
+    "f_px": 2677.3,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     2000,
+     1500
+    ],
+    "position_m": [
+     -4.541,
+     1.185,
+     -0.075
+    ],
+    "r": [
+     -1.649240655569131,
+     0.3091637255819444,
+     -2.526811891616736
+    ],
+    "t": [
+     -1.7449364216297032,
+     0.23430366234141103,
+     4.3511278772752435
+    ],
+    "cx": 2000.0,
+    "cy": 1500.0,
+    "f": 2677.3188167214407
+   }
+  },
+  "points": {
+   "hood_front_corner_top": {
+    "xyz_m": [
+     0.605,
+     0.89,
+     -0.652
+    ],
+    "sigma_cm": [
+     4.3,
+     5.4,
+     2.8
+    ]
+   },
+   "hood_front_corner_bottom": {
+    "xyz_m": [
+     0.647,
+     0.804,
+     -0.65
+    ],
+    "sigma_cm": [
+     4.8,
+     4.9,
+     2.7
+    ]
+   },
+   "crease_at_headlamp_rear": {
+    "xyz_m": [
+     0.922,
+     0.809,
+     -0.354
+    ],
+    "sigma_cm": [
+     4.7,
+     4.5,
+     1.6
+    ]
+   },
+   "louvre_front_tip": {
+    "xyz_m": [
+     0.487,
+     0.985,
+     -0.102
+    ],
+    "sigma_cm": [
+     4.3,
+     5.2,
+     2.2
+    ]
+   },
+   "louvre_rear_tip": {
+    "xyz_m": [
+     0.72,
+     0.966,
+     0.22
+    ],
+    "sigma_cm": [
+     4.1,
+     4.7,
+     3.0
+    ]
+   },
+   "ford_oval_centre": {
+    "xyz_m": [
+     0.0,
+     0.599,
+     -0.86
+    ],
+    "sigma_cm": [
+     0.0,
+     5.3,
+     4.0
+    ]
+   },
+   "powerstroke_badge_centre": {
+    "xyz_m": [
+     0.986,
+     0.512,
+     0.808
+    ],
+    "sigma_cm": [
+     3.2,
+     2.2,
+     4.9
+    ]
+   },
+   "front_door_handle": {
+    "xyz_m": [
+     0.981,
+     0.696,
+     1.764
+    ],
+    "sigma_cm": [
+     3.1,
+     2.7,
+     9.8
+    ]
+   },
+   "b_pillar_gap_at_handle": {
+    "xyz_m": [
+     0.983,
+     0.689,
+     1.865
+    ],
+    "sigma_cm": [
+     3.2,
+     2.8,
+     10.3
+    ]
+   },
+   "rear_door_handle": {
+    "xyz_m": [
+     0.97,
+     0.691,
+     2.657
+    ],
+    "sigma_cm": [
+     3.2,
+     3.4,
+     14.5
+    ]
+   },
+   "rear_door_rear_edge": {
+    "xyz_m": [
+     0.997,
+     0.688,
+     2.758
+    ],
+    "sigma_cm": [
+     3.2,
+     3.5,
+     15.2
+    ]
+   },
+   "roof_light_outer": {
+    "xyz_m": [
+     0.506,
+     1.49,
+     1.266
+    ],
+    "sigma_cm": [
+     1.9,
+     5.9,
+     7.5
+    ]
+   },
+   "roof_light_inner": {
+    "xyz_m": [
+     0.196,
+     1.502,
+     1.229
+    ],
+    "sigma_cm": [
+     0.9,
+     5.9,
+     7.2
+    ]
+   },
+   "roof_light_centre": {
+    "xyz_m": [
+     0.0,
+     1.503,
+     1.222
+    ],
+    "sigma_cm": [
+     0.0,
+     6.0,
+     7.2
+    ]
+   }
+  },
+  "wheels": {
+   "A": {
+    "front": [
+     1.107,
+     0.0,
+     0.0
+    ],
+    "rear": [
+     1.252,
+     -0.076,
+     4.379
+    ]
+   },
+   "B": {
+    "front": [
+     1.08,
+     -0.009,
+     0.0
+    ],
+    "rear": [
+     1.106,
+     -0.085,
+     4.379
+    ]
+   }
+  },
+  "residuals": [
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "R",
+    "marked_px": [
+     2312,
+     522
+    ],
+    "model_px": [
+     2311.5,
+     519.5
+    ],
+    "err_px": 2.6,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 6,
+    "depth_m": 3.05
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     2690,
+     443
+    ],
+    "model_px": [
+     2680.3,
+     439.0
+    ],
+    "err_px": 10.5,
+    "err_cm_at_depth": 1.5,
+    "sigma_px": 12,
+    "depth_m": 3.92
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     322,
+     1135
+    ],
+    "model_px": [
+     312.7,
+     1150.2
+    ],
+    "err_px": 17.8,
+    "err_cm_at_depth": 2.2,
+    "sigma_px": 12,
+    "depth_m": 3.35
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_bottom",
+    "side": "R",
+    "marked_px": [
+     2290,
+     598
+    ],
+    "model_px": [
+     2290.0,
+     598.2
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 3.04
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_bottom",
+    "side": "L",
+    "marked_px": [
+     320,
+     1222
+    ],
+    "model_px": [
+     320.0,
+     1221.7
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.34
+   },
+   {
+    "photo": "A",
+    "point": "crease_at_headlamp_rear",
+    "side": "R",
+    "marked_px": [
+     1934,
+     598
+    ],
+    "model_px": [
+     1934.0,
+     600.1
+    ],
+    "err_px": 2.1,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 8,
+    "depth_m": 3.04
+   },
+   {
+    "photo": "B",
+    "point": "crease_at_headlamp_rear",
+    "side": "L",
+    "marked_px": [
+     570,
+     1227
+    ],
+    "model_px": [
+     570.1,
+     1224.8
+    ],
+    "err_px": 2.2,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 8,
+    "depth_m": 3.21
+   },
+   {
+    "photo": "A",
+    "point": "louvre_front_tip",
+    "side": "R",
+    "marked_px": [
+     1954,
+     407
+    ],
+    "model_px": [
+     1954.1,
+     409.6
+    ],
+    "err_px": 2.6,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 8,
+    "depth_m": 3.48
+   },
+   {
+    "photo": "B",
+    "point": "louvre_front_tip",
+    "side": "L",
+    "marked_px": [
+     782,
+     1055
+    ],
+    "model_px": [
+     782.1,
+     1048.9
+    ],
+    "err_px": 6.1,
+    "err_cm_at_depth": 0.8,
+    "sigma_px": 12,
+    "depth_m": 3.65
+   },
+   {
+    "photo": "A",
+    "point": "louvre_rear_tip",
+    "side": "R",
+    "marked_px": [
+     1648,
+     434
+    ],
+    "model_px": [
+     1647.8,
+     426.8
+    ],
+    "err_px": 7.2,
+    "err_cm_at_depth": 0.9,
+    "sigma_px": 8,
+    "depth_m": 3.53
+   },
+   {
+    "photo": "B",
+    "point": "louvre_rear_tip",
+    "side": "L",
+    "marked_px": [
+     1047,
+     1045
+    ],
+    "model_px": [
+     1046.7,
+     1061.4
+    ],
+    "err_px": 16.4,
+    "err_cm_at_depth": 2.2,
+    "sigma_px": 12,
+    "depth_m": 3.57
+   },
+   {
+    "photo": "A",
+    "point": "ford_oval_centre",
+    "side": "C",
+    "marked_px": [
+     2667,
+     712
+    ],
+    "model_px": [
+     2667.0,
+     712.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.41
+   },
+   {
+    "photo": "A",
+    "point": "powerstroke_badge_centre",
+    "side": "R",
+    "marked_px": [
+     1207,
+     739
+    ],
+    "model_px": [
+     1207.5,
+     742.6
+    ],
+    "err_px": 3.6,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 4,
+    "depth_m": 3.83
+   },
+   {
+    "photo": "B",
+    "point": "powerstroke_badge_centre",
+    "side": "L",
+    "marked_px": [
+     1549,
+     1392
+    ],
+    "model_px": [
+     1549.7,
+     1386.5
+    ],
+    "err_px": 5.5,
+    "err_cm_at_depth": 0.8,
+    "sigma_px": 5,
+    "depth_m": 3.67
+   },
+   {
+    "photo": "A",
+    "point": "front_door_handle",
+    "side": "R",
+    "marked_px": [
+     814,
+     562
+    ],
+    "model_px": [
+     813.4,
+     562.4
+    ],
+    "err_px": 0.7,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.42
+   },
+   {
+    "photo": "B",
+    "point": "front_door_handle",
+    "side": "L",
+    "marked_px": [
+     2168,
+     1205
+    ],
+    "model_px": [
+     2167.7,
+     1204.7
+    ],
+    "err_px": 0.5,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.0
+   },
+   {
+    "photo": "A",
+    "point": "b_pillar_gap_at_handle",
+    "side": "R",
+    "marked_px": [
+     778,
+     562
+    ],
+    "model_px": [
+     777.7,
+     562.1
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 4.49
+   },
+   {
+    "photo": "B",
+    "point": "b_pillar_gap_at_handle",
+    "side": "L",
+    "marked_px": [
+     2228,
+     1205
+    ],
+    "model_px": [
+     2227.8,
+     1204.9
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 4.04
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_handle",
+    "side": "R",
+    "marked_px": [
+     547,
+     529
+    ],
+    "model_px": [
+     541.9,
+     528.1
+    ],
+    "err_px": 5.2,
+    "err_cm_at_depth": 1.0,
+    "sigma_px": 5,
+    "depth_m": 5.02
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_handle",
+    "side": "L",
+    "marked_px": [
+     2655,
+     1169
+    ],
+    "model_px": [
+     2652.2,
+     1170.1
+    ],
+    "err_px": 3.0,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 5,
+    "depth_m": 4.36
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_rear_edge",
+    "side": "R",
+    "marked_px": [
+     494,
+     529
+    ],
+    "model_px": [
+     501.5,
+     527.6
+    ],
+    "err_px": 7.6,
+    "err_cm_at_depth": 1.4,
+    "sigma_px": 6,
+    "depth_m": 5.07
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_rear_edge",
+    "side": "L",
+    "marked_px": [
+     2709,
+     1169
+    ],
+    "model_px": [
+     2713.0,
+     1169.7
+    ],
+    "err_px": 4.1,
+    "err_cm_at_depth": 0.7,
+    "sigma_px": 6,
+    "depth_m": 4.38
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "R",
+    "marked_px": [
+     1213.4,
+     57.9
+    ],
+    "model_px": [
+     1213.8,
+     56.6
+    ],
+    "err_px": 1.3,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 4.26
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1615.4,
+     70.9
+    ],
+    "model_px": [
+     1615.9,
+     71.1
+    ],
+    "err_px": 0.6,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.99
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1726.8,
+     670.1
+    ],
+    "model_px": [
+     1727.3,
+     671.1
+    ],
+    "err_px": 1.2,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 4.05
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1366.4,
+     53.4
+    ],
+    "model_px": [
+     1366.5,
+     53.4
+    ],
+    "err_px": 0.1,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.46
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1521.4,
+     59.1
+    ],
+    "model_px": [
+     1521.9,
+     59.6
+    ],
+    "err_px": 0.6,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.74
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1644.6,
+     677.9
+    ],
+    "model_px": [
+     1644.5,
+     678.1
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.31
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1579.1,
+     695.9
+    ],
+    "model_px": [
+     1580.0,
+     694.6
+    ],
+    "err_px": 1.6,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 4,
+    "depth_m": 4.66
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1449.8,
+     55.2
+    ],
+    "model_px": [
+     1449.5,
+     55.4
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.6
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1607.1,
+     685.7
+    ],
+    "model_px": [
+     1606.9,
+     685.6
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 4.48
+   },
+   {
+    "photo": "A",
+    "point": "front_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     1593,
+     1243
+    ],
+    "model_px": [
+     1593.0,
+     1243.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.32
+   },
+   {
+    "photo": "B",
+    "point": "front_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     967,
+     1863
+    ],
+    "model_px": [
+     967.0,
+     1863.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.39
+   },
+   {
+    "photo": "A",
+    "point": "rear_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     72,
+     825
+    ],
+    "model_px": [
+     72.0,
+     825.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 15,
+    "depth_m": 6.12
+   },
+   {
+    "photo": "B",
+    "point": "rear_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     3424,
+     1529
+    ],
+    "model_px": [
+     3424.0,
+     1529.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 10,
+    "depth_m": 5.09
+   }
+  ]
+ },
+ "scale_from_wheelbase_only": {
+  "chi2": 13.8,
+  "dof": 18,
+  "rms_sigma": 0.44,
+  "cameras": {
+   "A": {
+    "f_px": 2685.8,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     1458,
+     795
+    ],
+    "position_m": [
+     3.031,
+     1.017,
+     -1.776
+    ],
+    "r": [
+     -1.207373404956841,
+     -0.23141377360217985,
+     2.759773382669786
+    ],
+    "t": [
+     0.7852214891105057,
+     0.31748418643166626,
+     3.55773383845835
+    ],
+    "cx": 1458.0,
+    "cy": 795.0,
+    "f": 2685.8129415746207
+   },
+   "B": {
+    "f_px": 2675.1,
+    "f_prior_px": 2657.7,
+    "principal_point": [
+     2000,
+     1500
+    ],
+    "position_m": [
+     -3.921,
+     1.024,
+     -0.114
+    ],
+    "r": [
+     -1.6330345295155488,
+     0.2535263122937879,
+     -2.515198408366514
+    ],
+    "t": [
+     -1.5031745514532204,
+     0.2045499525909681,
+     3.75940305579265
+    ],
+    "cx": 2000.0,
+    "cy": 1500.0,
+    "f": 2675.0553195503394
+   }
+  },
+  "points": {
+   "hood_front_corner_top": {
+    "xyz_m": [
+     0.522,
+     0.747,
+     -0.6
+    ],
+    "sigma_cm": [
+     61.8,
+     97.1,
+     51.6
+    ]
+   },
+   "hood_front_corner_bottom": {
+    "xyz_m": [
+     0.558,
+     0.673,
+     -0.596
+    ],
+    "sigma_cm": [
+     66.0,
+     88.2,
+     52.5
+    ]
+   },
+   "crease_at_headlamp_rear": {
+    "xyz_m": [
+     0.796,
+     0.688,
+     -0.341
+    ],
+    "sigma_cm": [
+     94.2,
+     85.2,
+     21.9
+    ]
+   },
+   "louvre_front_tip": {
+    "xyz_m": [
+     0.42,
+     0.849,
+     -0.13
+    ],
+    "sigma_cm": [
+     49.8,
+     100.3,
+     6.5
+    ]
+   },
+   "louvre_rear_tip": {
+    "xyz_m": [
+     0.621,
+     0.844,
+     0.149
+    ],
+    "sigma_cm": [
+     73.5,
+     94.4,
+     39.3
+    ]
+   },
+   "ford_oval_centre": {
+    "xyz_m": [
+     0.0,
+     0.488,
+     -0.769
+    ],
+    "sigma_cm": [
+     0.0,
+     69.8,
+     76.7
+    ]
+   },
+   "powerstroke_badge_centre": {
+    "xyz_m": [
+     0.852,
+     0.475,
+     0.674
+    ],
+    "sigma_cm": [
+     100.8,
+     40.4,
+     94.6
+    ]
+   },
+   "front_door_handle": {
+    "xyz_m": [
+     0.846,
+     0.669,
+     1.493
+    ],
+    "sigma_cm": [
+     100.5,
+     47.9,
+     195.4
+    ]
+   },
+   "b_pillar_gap_at_handle": {
+    "xyz_m": [
+     0.848,
+     0.667,
+     1.58
+    ],
+    "sigma_cm": [
+     100.7,
+     46.0,
+     205.8
+    ]
+   },
+   "rear_door_handle": {
+    "xyz_m": [
+     0.835,
+     0.698,
+     2.267
+    ],
+    "sigma_cm": [
+     100.1,
+     36.7,
+     287.0
+    ]
+   },
+   "rear_door_rear_edge": {
+    "xyz_m": [
+     0.863,
+     0.699,
+     2.349
+    ],
+    "sigma_cm": [
+     101.4,
+     35.0,
+     298.9
+    ]
+   },
+   "roof_light_outer": {
+    "xyz_m": [
+     0.436,
+     1.336,
+     1.033
+    ],
+    "sigma_cm": [
+     51.7,
+     135.9,
+     153.7
+    ]
+   },
+   "roof_light_inner": {
+    "xyz_m": [
+     0.17,
+     1.345,
+     1.0
+    ],
+    "sigma_cm": [
+     20.1,
+     137.5,
+     149.9
+    ]
+   },
+   "roof_light_centre": {
+    "xyz_m": [
+     0.0,
+     1.346,
+     0.994
+    ],
+    "sigma_cm": [
+     0.0,
+     137.7,
+     149.2
+    ]
+   }
+  },
+  "wheels": {
+   "A": {
+    "front": [
+     0.95,
+     0.0,
+     0.0
+    ],
+    "rear": [
+     0.87,
+     0.0,
+     4.379
+    ]
+   },
+   "B": {
+    "front": [
+     0.795,
+     -0.052,
+     0.0
+    ],
+    "rear": [
+     0.5,
+     -0.052,
+     4.379
+    ]
+   }
+  },
+  "residuals": [
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "R",
+    "marked_px": [
+     2312,
+     522
+    ],
+    "model_px": [
+     2311.5,
+     519.4
+    ],
+    "err_px": 2.6,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 6,
+    "depth_m": 2.64
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     2690,
+     443
+    ],
+    "model_px": [
+     2680.5,
+     439.2
+    ],
+    "err_px": 10.3,
+    "err_cm_at_depth": 1.3,
+    "sigma_px": 12,
+    "depth_m": 3.39
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     322,
+     1135
+    ],
+    "model_px": [
+     312.9,
+     1150.2
+    ],
+    "err_px": 17.7,
+    "err_cm_at_depth": 1.9,
+    "sigma_px": 12,
+    "depth_m": 2.9
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_bottom",
+    "side": "R",
+    "marked_px": [
+     2290,
+     598
+    ],
+    "model_px": [
+     2290.0,
+     598.2
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 2.63
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_bottom",
+    "side": "L",
+    "marked_px": [
+     320,
+     1222
+    ],
+    "model_px": [
+     320.0,
+     1221.7
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 2.88
+   },
+   {
+    "photo": "A",
+    "point": "crease_at_headlamp_rear",
+    "side": "R",
+    "marked_px": [
+     1934,
+     598
+    ],
+    "model_px": [
+     1934.0,
+     600.0
+    ],
+    "err_px": 2.0,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 8,
+    "depth_m": 2.63
+   },
+   {
+    "photo": "B",
+    "point": "crease_at_headlamp_rear",
+    "side": "L",
+    "marked_px": [
+     570,
+     1227
+    ],
+    "model_px": [
+     570.1,
+     1224.9
+    ],
+    "err_px": 2.1,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 8,
+    "depth_m": 2.77
+   },
+   {
+    "photo": "A",
+    "point": "louvre_front_tip",
+    "side": "R",
+    "marked_px": [
+     1954,
+     407
+    ],
+    "model_px": [
+     1954.1,
+     409.6
+    ],
+    "err_px": 2.6,
+    "err_cm_at_depth": 0.3,
+    "sigma_px": 8,
+    "depth_m": 3.01
+   },
+   {
+    "photo": "B",
+    "point": "louvre_front_tip",
+    "side": "L",
+    "marked_px": [
+     782,
+     1055
+    ],
+    "model_px": [
+     782.1,
+     1048.9
+    ],
+    "err_px": 6.1,
+    "err_cm_at_depth": 0.7,
+    "sigma_px": 12,
+    "depth_m": 3.15
+   },
+   {
+    "photo": "A",
+    "point": "louvre_rear_tip",
+    "side": "R",
+    "marked_px": [
+     1648,
+     434
+    ],
+    "model_px": [
+     1647.8,
+     426.8
+    ],
+    "err_px": 7.2,
+    "err_cm_at_depth": 0.8,
+    "sigma_px": 8,
+    "depth_m": 3.05
+   },
+   {
+    "photo": "B",
+    "point": "louvre_rear_tip",
+    "side": "L",
+    "marked_px": [
+     1047,
+     1045
+    ],
+    "model_px": [
+     1046.7,
+     1061.4
+    ],
+    "err_px": 16.4,
+    "err_cm_at_depth": 1.9,
+    "sigma_px": 12,
+    "depth_m": 3.09
+   },
+   {
+    "photo": "A",
+    "point": "ford_oval_centre",
+    "side": "C",
+    "marked_px": [
+     2667,
+     712
+    ],
+    "model_px": [
+     2667.0,
+     712.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 2.95
+   },
+   {
+    "photo": "A",
+    "point": "powerstroke_badge_centre",
+    "side": "R",
+    "marked_px": [
+     1207,
+     739
+    ],
+    "model_px": [
+     1207.5,
+     742.6
+    ],
+    "err_px": 3.7,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 4,
+    "depth_m": 3.31
+   },
+   {
+    "photo": "B",
+    "point": "powerstroke_badge_centre",
+    "side": "L",
+    "marked_px": [
+     1549,
+     1392
+    ],
+    "model_px": [
+     1549.6,
+     1386.5
+    ],
+    "err_px": 5.5,
+    "err_cm_at_depth": 0.7,
+    "sigma_px": 5,
+    "depth_m": 3.17
+   },
+   {
+    "photo": "A",
+    "point": "front_door_handle",
+    "side": "R",
+    "marked_px": [
+     814,
+     562
+    ],
+    "model_px": [
+     813.5,
+     562.4
+    ],
+    "err_px": 0.6,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 3.83
+   },
+   {
+    "photo": "B",
+    "point": "front_door_handle",
+    "side": "L",
+    "marked_px": [
+     2168,
+     1205
+    ],
+    "model_px": [
+     2167.7,
+     1204.6
+    ],
+    "err_px": 0.4,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 3.46
+   },
+   {
+    "photo": "A",
+    "point": "b_pillar_gap_at_handle",
+    "side": "R",
+    "marked_px": [
+     778,
+     562
+    ],
+    "model_px": [
+     777.8,
+     562.1
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 3.88
+   },
+   {
+    "photo": "B",
+    "point": "b_pillar_gap_at_handle",
+    "side": "L",
+    "marked_px": [
+     2228,
+     1205
+    ],
+    "model_px": [
+     2227.9,
+     1204.9
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 5,
+    "depth_m": 3.49
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_handle",
+    "side": "R",
+    "marked_px": [
+     547,
+     529
+    ],
+    "model_px": [
+     542.4,
+     528.1
+    ],
+    "err_px": 4.7,
+    "err_cm_at_depth": 0.8,
+    "sigma_px": 5,
+    "depth_m": 4.35
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_handle",
+    "side": "L",
+    "marked_px": [
+     2655,
+     1169
+    ],
+    "model_px": [
+     2652.5,
+     1170.1
+    ],
+    "err_px": 2.7,
+    "err_cm_at_depth": 0.4,
+    "sigma_px": 5,
+    "depth_m": 3.77
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_rear_edge",
+    "side": "R",
+    "marked_px": [
+     494,
+     529
+    ],
+    "model_px": [
+     500.8,
+     527.7
+    ],
+    "err_px": 6.9,
+    "err_cm_at_depth": 1.1,
+    "sigma_px": 6,
+    "depth_m": 4.38
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_rear_edge",
+    "side": "L",
+    "marked_px": [
+     2709,
+     1169
+    ],
+    "model_px": [
+     2712.6,
+     1169.7
+    ],
+    "err_px": 3.7,
+    "err_cm_at_depth": 0.5,
+    "sigma_px": 6,
+    "depth_m": 3.78
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "R",
+    "marked_px": [
+     1213.4,
+     57.9
+    ],
+    "model_px": [
+     1213.8,
+     56.6
+    ],
+    "err_px": 1.4,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 3.69
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1615.4,
+     70.9
+    ],
+    "model_px": [
+     1615.9,
+     71.1
+    ],
+    "err_px": 0.6,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 4,
+    "depth_m": 4.31
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1726.8,
+     670.1
+    ],
+    "model_px": [
+     1727.3,
+     671.2
+    ],
+    "err_px": 1.2,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 3,
+    "depth_m": 3.5
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1366.4,
+     53.4
+    ],
+    "model_px": [
+     1366.5,
+     53.4
+    ],
+    "err_px": 0.1,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 3.85
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1521.4,
+     59.1
+    ],
+    "model_px": [
+     1521.8,
+     59.6
+    ],
+    "err_px": 0.7,
+    "err_cm_at_depth": 0.1,
+    "sigma_px": 3,
+    "depth_m": 4.1
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1644.6,
+     677.9
+    ],
+    "model_px": [
+     1644.5,
+     678.1
+    ],
+    "err_px": 0.2,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 3.72
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1579.1,
+     695.9
+    ],
+    "model_px": [
+     1580.0,
+     694.5
+    ],
+    "err_px": 1.6,
+    "err_cm_at_depth": 0.2,
+    "sigma_px": 4,
+    "depth_m": 4.03
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1449.8,
+     55.2
+    ],
+    "model_px": [
+     1449.5,
+     55.4
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 3.97
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1607.1,
+     685.7
+    ],
+    "model_px": [
+     1606.9,
+     685.5
+    ],
+    "err_px": 0.3,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 3,
+    "depth_m": 3.87
+   },
+   {
+    "photo": "A",
+    "point": "front_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     1593,
+     1243
+    ],
+    "model_px": [
+     1593.0,
+     1243.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 2.88
+   },
+   {
+    "photo": "B",
+    "point": "front_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     967,
+     1863
+    ],
+    "model_px": [
+     967.0,
+     1863.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 6,
+    "depth_m": 3.06
+   },
+   {
+    "photo": "A",
+    "point": "rear_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     72,
+     825
+    ],
+    "model_px": [
+     72.0,
+     825.0
+    ],
+    "err_px": 0.0,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 15,
+    "depth_m": 5.87
+   },
+   {
+    "photo": "B",
+    "point": "rear_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     3424,
+     1529
+    ],
+    "model_px": [
+     3424.1,
+     1529.0
+    ],
+    "err_px": 0.1,
+    "err_cm_at_depth": 0.0,
+    "sigma_px": 10,
+    "depth_m": 5.07
+   }
+  ]
+ }
+}

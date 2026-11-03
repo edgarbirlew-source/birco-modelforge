@@ -1,0 +1,31 @@
+FAIL T1 synthetic recovery: two-view landmarks within 2 cm median of the truth {"median_two_view_cm": 4.39, "max_two_view_cm": 13.0, "median_one_view_cm": 10.35, "share_within_2.5_sigma": 1.0}
+PASS T1 synthetic recovery: one-view points carry larger stated uncertainty than two-view points (flagged, not passed off as measured) {"median_sigma_one_view_cm": 25.5, "median_sigma_two_view_cm": 7.9}
+REPORTED T1 characterisation (not a pass): zero-noise recovery and spread over noise seeds; the 2 cm threshold is unchanged {"zero_noise_median_cm": 0.82, "n_seeds": 20, "median_two_view_cm": {"p10": 3.3, "median": 4.89, "p90": 7.67}, "share_of_seeds_meeting_2cm": 0.0, "after_removing_common_shift_cm": 4.38, "after_shift_and_size_cm": 3.43, "size_error_pct_abs_median": 1.66}
+PASS T2 real-photo hold-outs: miss inside the predicted 90% region for >= 90% of informative held-out observations (90% radius <= 150 px) {"share_inside_informative": 1.0, "informative_cases": 81, "uninformative_cases": 3, "share_inside_all": 1.0, "median_miss_cm_informative": 1.8, "worst": [{"point": "bed_rail_front_top", "photo": "B", "side": "L", "miss_px": 143.7, "miss_cm": 26.4, "inside_90": true, "r90_px": 186.2}, {"point": "rea
+PASS T3 every shared interface curve: gap <= 2 mm from both components {"a_pillar_L|cowl": 0.0, "a_pillar_L|fender_L": 0.0, "a_pillar_L|front_door_L": 0.0, "a_pillar_L|front_door_glass_L": 0.0, "a_pillar_R|cowl": 0.0, "a_pillar_R|fender_R": 0.0, "a_pillar_R|front_door_R": 0.0, "a_pillar_R|front_door_glass_R": 0.0, "bed_side_L|camper_shell": 0.0, "bed_side_R|camper_shel
+/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/bpyenv/lib/python3.13/site-packages/trimesh/triangles.py:550: RuntimeWarning: divide by zero encountered in divide
+  inverse_denominator = 1.0 / (dot00 * dot11 - dot01 * dot01)
+/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/bpyenv/lib/python3.13/site-packages/trimesh/triangles.py:553: RuntimeWarning: invalid value encountered in multiply
+  barycentric[:, 2] = (dot00 * dot12 - dot01 * dot02) * inverse_denominator
+/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/bpyenv/lib/python3.13/site-packages/trimesh/triangles.py:554: RuntimeWarning: invalid value encountered in multiply
+  barycentric[:, 1] = (dot11 * dot02 - dot01 * dot12) * inverse_denominator
+PASS T3 every pair of touching body panels shares a named interface curve (corner-only contacts listed, not counted) {"touching_pairs": 63, "named_interfaces": 45, "corner_contacts": ["a_pillar_L|windshield", "a_pillar_R|windshield", "bed_front|bed_side_L", "bed_front|bed_side_R", "bed_side_L|shell_back", "bed_side_L|tailgate", "bed_side_R|shell_back", "bed_side_R|tailgate", "cowl|front_door_glass_L", "cowl|front_
+PASS T3 no penetration deeper than the 4 mm panel-thickness tolerance between body panels []
+PASS T4 in-tolerance hood edit (front centre +1.5 mm) is accepted {"hood|fender_R": 0.0, "hood|grille": 1.5, "hood|cowl": 1.5}
+PASS T4 seam-widening hood edit (+5 cm) is refused with the violated interfaces named [{"interface": "hood|fender_R", "moved_mm": 50.0, "neighbour_evidence": "measured", "action": "refused; neighbour not moved"}, {"interface": "hood|cowl", "moved_mm": 50.0, "neighbour_evidence": "measured", "action": "refused; neighbour not moved"}]
+PASS T4 after the accepted edit every shared curve still meets the edited hood within 2 mm {"cowl|hood": 0.35, "fender_L|hood": 0.94, "fender_R|hood": 0.94, "grille_surround|hood": 0.59}
+PASS T4 the accepted edit changes the hood (and its children) only; photo-verified neighbours do not move ["hood", "hood_louvre_L1", "hood_louvre_L2", "hood_louvre_L3", "hood_louvre_L4", "hood_louvre_R1", "hood_louvre_R2", "hood_louvre_R3", "hood_louvre_R4", "hood_scoop"]
+PASS T4 the refused edit leaves the hood itself unchanged ""
+PASS T5 landmarks seen in both photos reproject with median <= 1.5 cm on each photo {"A/one_view_assumption": {"n": 9, "median_px": 0.0, "median_cm": 0.0, "max_cm": 0.0}, "A/one_view_centreline": {"n": 1, "median_px": 0.0, "median_cm": 0.0, "max_cm": 0.0}, "A/one_view_symmetric": {"n": 2, "median_px": 7.6, "median_cm": 1.04, "max_cm": 1.59}, "A/two_views": {"n": 44, "median_px": 4.
+REPORTED T5 one-view (inferred) landmarks reported separately, not counted as measured; a single observation fits itself exactly, so its zero error is not evidence {"A/one_view_assumption": {"n": 9, "median_px": 0.0, "median_cm": 0.0, "max_cm": 0.0}, "A/one_view_centreline": {"n": 1, "median_px": 0.0, "median_cm": 0.0, "max_cm": 0.0}, "A/one_view_symmetric": {"n": 2, "median_px": 7.6, "median_cm": 1.04, "max_cm": 1.59}, "B/one_view_assumption": {"n": 8, "media
+PASS T6 COLMAP CPU control (synthetic; not real-truck validation): 30/30, < 0.5 px, < 2 cm {"registered": 30, "points": 4850, "reproj_px": 0.2716040311286703, "cam_err_median_m": 0.006144519839272954, "cam_err_max_m": 0.0110828530536446}
+PASS (owner review pending) T7 configuration checklist: every item present (traced or marked inferred/unknown); owner visual approval still required [["crew cab, four doors", "present, traced to photo marks"], ["dual rear wheels (DRW) and dually flares", "present, traced to photo marks"], ["camper shell (2024 configuration)", "present, traced to photo marks"], ["front end: grille, headlamps", "present, traced to photo marks"], ["aftermarket fron
+PASS T7 configurations kept apart: shell only in 2024, silver rims 2024 / black 2026, tyre sizes from each own photo {"shell_only_in_2024": true, "rim_material_2024_vs_2026": ["chrome", "black"], "tyre_radius_front_cm_2024_vs_2026": [40.5, 41.6], "tyre_radius_rear_cm_2024_vs_2026": [41.5, 44.4]}
+PASS T8 no new regression: every earlier suite passes or fails exactly as on origin/main {"recon_loft_test.py": {"exit": 1, "summary": "15/17 passed", "pre_existing_on_main": true}, "recon_hull_test.py": {"exit": 0, "summary": "14/14 passed", "pre_existing_on_main": false}, "workflow_test.py": {"exit": 0, "summary": "8/9 passed, 1 known defect(s), 0 failed", "pre_existing_on_main": fals
+REPORTED T8 pre-existing failures on main (not fixed by this work) {"recon_loft_test.py": "15/17 passed", "photo_room.test.mjs": "61/62 passed"}
+
+15 pass, 1 fail, 3 reported/not run
+
+real	9m29.260s
+user	10m18.972s
+sys	0m9.761s
