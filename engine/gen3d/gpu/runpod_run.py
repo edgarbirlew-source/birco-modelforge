@@ -8,12 +8,13 @@ Cost is recorded from the pod's own hourly price and its lifetime.
 import base64, io, json, os, sys, tarfile, time, urllib.request, urllib.error
 
 API = 'https://rest.runpod.io/v1'
-KEY = os.environ.get('RUNPOD_API_KEY', '')
+KEY = os.environ.get('RUNPOD_API_KEY', '').strip()   # a pasted secret can carry a newline or spaces
 IMAGE = 'runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04'
 GPUS = ['NVIDIA RTX A5000', 'NVIDIA L4', 'NVIDIA RTX A6000', 'NVIDIA L40S', 'NVIDIA GeForce RTX 4090']
 HY_COMMIT = 'f8db63096c8282cb27354314d896feba5ba6ff8a'   # same Hunyuan3D-2 source as the CPU runs
 MAX_POD_S = 5400                                           # hard lifetime: 90 min, then the pod removes itself
 UA = 'birco-modelforge-gen3d/1.0'   # Cloudflare in front of RunPod rejects the default Python-urllib agent (error 1010)
+KEY_CHECK = ''
 SPEND_GUARD_USD = float(os.environ.get('SPEND_GUARD_USD', '2.0'))   # never start a job priced above this
 
 
@@ -62,7 +63,7 @@ def pack(d):
 def run(jid, d):
     out = os.path.join(d, 'out_gpu'); os.makedirs(out, exist_ok=True)
     job = json.load(open(os.path.join(d, 'job.json')))
-    pod = None; t0 = time.time(); meta = {'job': job}
+    pod = None; t0 = time.time(); meta = {'job': job, 'key_check': KEY_CHECK}
     try:
         code = base64.b64encode(open(os.path.join(os.path.dirname(__file__), 'pod_job.py'), 'rb').read()).decode()
         # one environment string must stay under Linux's 128 KiB limit, so the job travels in 60 kB pieces
@@ -124,6 +125,14 @@ def run(jid, d):
 def main():
     if not KEY:
         print('RUNPOD_API_KEY secret is not set; nothing started.'); return
+    # Describe the key's shape only (never its value) so a rejected key can be diagnosed.
+    global KEY_CHECK
+    KEY_CHECK = 'key: %d chars, starts with rpa_: %s; ' % (len(KEY), KEY.startswith('rpa_'))
+    try:
+        call('GET', '/pods'); KEY_CHECK += 'GET /pods accepted'
+    except Exception as e:
+        KEY_CHECK += 'GET /pods failed: ' + str(e)[:300]
+    print(KEY_CHECK)
     root = sys.argv[1]
     for jid in sorted(os.listdir(root)):
         d = os.path.join(root, jid); jp = os.path.join(d, 'job.json')
