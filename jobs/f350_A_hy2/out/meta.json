@@ -1,0 +1,21 @@
+{
+ "status": "failed",
+ "error": "Traceback (most recent call last):\n  File \"/home/runner/work/birco-modelforge/birco-modelforge/engine/gen3d/run_job.py\", line 164, in main\n    meta = {'triposr': run_triposr, 'hunyuan3d_2': run_hunyuan,\n  File \"/home/runner/work/birco-modelforge/birco-modelforge/engine/gen3d/run_job.py\", line 109, in run_hunyuan\n    from hy3dgen.shapegen import Hunyuan3DDiTFlowMatchingPipeline\n  File \"/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/hy3dgen/shapegen/__init__.py\", line 15, in <module>\n    from .pipelines import Hunyuan3DDiTPipeline, Hunyuan3DDiTFlowMatchingPipeline\n  File \"/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/hy3dgen/shapegen/pipelines.py\", line 26, in <module>\n    from diffusers.utils.torch_utils import randn_tensor\n  File \"/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/diffusers/__init__.py\", line 5, in <module>\n    from .utils import (\n  File \"/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/diffusers/utils/__init__.py\", line 137, in <module>\n    from .peft_utils import (\n  File \"/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/diffusers/utils/peft_utils.py\", line 26, in <module>\n    from .torch_utils import empty_device_cache\n  File \"/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/diffusers/utils/torch_utils.py\", line 413, in <module>\n    torch_device = get_device()\n  File \"/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/diffusers/utils/torch_utils.py\", line 319, in get_device\n    return TorchDeviceBackend._detect_device_type()\n  File \"/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/diffusers/utils/torch_utils.py\", line 245, in _detect_device_type\n    if torch.accelerator.is_available():\n  File \"/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/torch/__init__.py\", line 2216, in __getattr__\n    raise AttributeError(f\"module '{__name__}' has no attribute '{name}'\")\nAttributeError: module 'torch' has no attribute 'accelerator'\n",
+ "job": {
+  "id": "f350_A_hy2",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photoA.png"
+  ],
+  "source": "REAL owner photo A (Nov 2024, passenger front 3/4, background removed), downscaled",
+  "steps": 30,
+  "octree_resolution": 256,
+  "seed": 1234
+ },
+ "inputs_sha256": {
+  "photoA.png": "922c3e78150a809e0e45ea96af18627d3c62a3468a3eed692d971f1a71e55b8d"
+ },
+ "total_s": 0.0,
+ "runner": "GitHub Actions 1000002179",
+ "finished_utc": "2026-11-03T02:32:40Z"
+}
