@@ -23,6 +23,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Add swap (runner has about 7 GB RAM)
         run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          df -h /
           sudo swapoff -a || true
           sudo fallocate -l 12G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 && sudo swapon /swapfile2
           free -g; nproc
@@ -32,8 +34,8 @@ jobs:
       - name: Cache model weights
         uses: actions/cache@v4
         with:
-          path: ~/.cache/hy3dgen
-          key: hy3dgen-weights-v1
+          path: ~/.cache/huggingface
+          key: hf-hunyuan3d-v1
       - name: Install (CPU torch + hy3dgen 2.0.2)
         run: |
           python -m pip install --upgrade pip wheel setuptools
