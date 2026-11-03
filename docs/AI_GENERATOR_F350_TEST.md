@@ -113,8 +113,31 @@ Reading:
   must remove.
 - The model inferred a shell, so the result reads as the 2024 configuration. Because B is a 2026 photo, this run
   mixes configurations and the closeness to both G3 versions is within a few centimetres of each other.
-- This is a different model from the TripoSR runs, so it does not by itself prove that more photos help. The
-  like-for-like check is Hunyuan3D-2 turbo on photo A alone at the same settings (queued as `f350_A_hy2`).
+- Like-for-like check, below: the same model family and settings on photo A alone.
+
+### Hunyuan3D-2 turbo, photo A alone (same settings), and what the second photo changed
+
+Run 41663049890: 80 min in total; 142,991 vertices, 286,070 faces, watertight, 7 components. The automatic fit chose
+the wrong end as the front (lower ICP residual, 10.1 vs 11.7 cm, because the foreshortened mesh is nearly symmetric
+in length); the comparison below uses the correct orientation, chosen by eye from the ortho views with `--flip 0`.
+Production needs an automatic orientation check (for example the photo camera direction) instead of this override.
+
+| Check vs G3 2024 | Photo A alone | Photos A + B | Change |
+|---|---|---|---|
+| Length after one uniform fit (G3 6.73 m) | 6.15 m | 6.54 m | closer |
+| Height / length, raw (G3 0.288) | 0.359 | 0.330 | closer |
+| Front bumper / grille / headlights | 19.0 / 18.8 / 26 cm | 6.8 / 5.3 / 6 to 12.5 cm | closer |
+| Hood / cab | 9.3 / 15.3 cm | 8.2 / 8.9 cm | closer |
+| Doors / fenders | 8.1 to 8.7 / 8.6 to 8.7 cm | 4.7 to 8.0 / 6.9 to 8.6 cm | closer |
+| Bed / camper shell | 13.5 / 12.4 cm | 7.8 / 9.5 cm | closer |
+| Rear bumper / mirrors | 23.0 / 17 to 18 cm | 30.2 / 15 to 20 cm | rear bumper worse |
+| Surface distance G3 to gen, median / p90 | 11.2 / 24.0 cm | 8.0 / 21.9 cm | closer |
+
+**Acceptance test 2 (more photos improve accuracy): shown for this pair**, with one caveat: photo B is the 2026
+configuration, so the second view adds the true side profile but from a different state of the truck. The single 3/4
+photo is still foreshortened (too short, too tall), which is the perspective effect the owner pointed out: the far end
+of a 3/4 photo looks smaller and the model copies it. The straight-on views of the owner's reference sheet are the
+next test (job `f350_SHEET4_hy2mv`, AI-generated inputs, labelled as such).
 - The AI-sheet job (`f350_AIREF_hy2mv`) is on hold to save runner minutes. Its inputs are AI-generated images and its
   output would be labelled as such.
 
@@ -122,3 +145,28 @@ Reading:
 (2024 with shell, 2026 without), so a multi-view job from them mixes two states of the truck; it is run to test the
 mechanism, and its comparison is read with that caveat. A clean test needs two or more photos of one configuration.
 The owner photo set has only photo A for the 2024 benchmark, and new photos are not requested.
+
+### Owner's reference sheet (AI-GENERATED), four straight-on views
+
+The owner pointed out that a 3/4 photo makes the far end of the truck look smaller and the model copies that. He
+supplied a 12-panel AI-generated reference sheet; the intact front, rear, left and right panels were cropped and given
+to Hunyuan3D-2mv turbo as the four named views (job `f350_SHEET4_hy2mv`, run 41667393526, 165 min while sharing the
+runner pool with another run).
+
+| Check vs G3 2024 | Sheet, 4 views | Photos A + B | Photo A alone |
+|---|---|---|---|
+| Length after one uniform fit (G3 6.73 m) | 5.87 m | 6.54 m | 6.15 m |
+| Height / length, raw (G3 0.288) | 0.365 | 0.330 | 0.359 |
+| Front bumper / grille / headlights | 51.0 / 44.9 / 47 to 48 cm | 6.8 / 5.3 / 6 to 12.5 cm | 19.0 / 18.8 / 26 cm |
+| Hood / cab | 6.6 / 11.4 cm | 8.2 / 8.9 cm | 9.3 / 15.3 cm |
+| Doors / wheels | 5.4 to 6.3 / 6.4 to 8.9 cm | 4.7 to 8.0 / 5.5 to 11.7 cm | 8.1 to 8.7 / 7.2 to 9.1 cm |
+| Rear bumper / mirrors | 19.7 / 20 to 22 cm | 30.2 / 15 to 20 cm | 23.0 / 17 to 18 cm |
+
+Why the sheet came out short: measured on its own silhouettes, the sheet's side views have height/length 0.34 (left
+0.338, right 0.341), against 0.288 for G3, which is built from the real photos and scaled from the published 79.9 in
+width. Its front view agrees with G3 (height/width 0.70 vs 0.71). So the sheet draws the truck about 18% too short, and
+the model reproduced that. A straight-on view removes perspective, but only helps if its proportions are right.
+
+Next test (job `f350_SHEET4L_hy2mv`): the same sheet with its side views stretched horizontally (x1.174 left, x1.184
+right) to the G3 ratio. The stretch uses one number from the real truck; it is input normalisation, not hand-placed
+geometry, and it is recorded in the job's `view_scale_x`.

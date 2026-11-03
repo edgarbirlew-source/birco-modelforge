@@ -116,6 +116,8 @@ def main():
         a = np.arctan2(rdir[0], rdir[2]) - np.arctan2(gdir[0], gdir[2])
         ca, sa = np.cos(a), np.sin(a)
         cands = [(2, np.array([[ca, 0, sa], [0, 1, 0], [-sa, 0, ca]]))]
+    if '--flip' in sys.argv:   # operator fixes which end is the front when the fit picks the wrong one (checked visually)
+        want = int(sys.argv[sys.argv.index('--flip') + 1]); cands = [c for c in cands if c[0] == want]
     best = None
     for flip, F in cands:
         P = ((gen_pts - gen.vertices.mean(0)) @ Ry.T @ F.T) * k + off

@@ -82,14 +82,16 @@ for jid in sorted(os.listdir(jobs)):
         pj = json.load(open(os.path.join(a, 'parts.json'))); r['parts_info'] = {'count': len(pj['parts']), 'edit_test': pj['edit_test']}
     src = job['source']
     r['title'] = {'f350_A_single': 'F-350 from photo A', 'f350_B_single': 'F-350 from photo B'}.get(jid, jid.replace('_', ' '))
-    if 'hy2mv' in jid: r['title'] = 'F-350 multi-view' + (' (AI sheets)' if r['input_kind'] == 'ai' else ' (photos A + B)')
+    if 'SHEET4L' in jid: r['title'] = 'F-350 from AI reference sheet, side views length-corrected'
+    elif 'SHEET4' in jid: r['title'] = 'F-350 from AI reference sheet (4 views)'
+    elif 'hy2mv' in jid: r['title'] = 'F-350 multi-view' + (' (AI sheets)' if r['input_kind'] == 'ai' else ' (photos A + B)')
     elif 'hy2' in jid: r['title'] = 'F-350 from photo A (Hunyuan3D-2)'
     r['meta'] = {'source': src, 'model': meta.get('model'), 'licence': meta.get('licence'), 'code': meta.get('code'),
                  'device': meta.get('device'), 'model load (s)': meta.get('model_load_s'), 'inference (s)': meta.get('inference_s'),
                  'mesh extraction (s)': meta.get('mesh_s'), 'total (s)': meta.get('total_s'), 'mesh': meta.get('mesh'),
                  'finished': meta.get('finished_utc'), 'inputs sha256': meta.get('inputs_sha256')}
     results.append(r)
-order = ['f350_A_hy2', 'f350_A_single', 'f350_AB_hy2mv', 'f350_B_single', 'f350_AIREF_hy2mv']
+order = ['f350_AB_hy2mv', 'f350_SHEET4L_hy2mv', 'f350_SHEET4_hy2mv', 'f350_A_hy2', 'f350_A_single', 'f350_B_single', 'f350_AIREF_hy2mv']
 results.sort(key=lambda r: order.index(r['id']) if r['id'] in order else 99)
 json.dump({'results': results}, open(os.path.join(pub, 'data', 'results_partial.json'), 'w'), indent=1)
 print(len(results), 'results')
