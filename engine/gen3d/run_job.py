@@ -153,7 +153,10 @@ def main():
         d = os.path.join(JOBS, jid)
         jp = os.path.join(d, 'job.json')
         out = os.path.join(d, 'out')
-        if not os.path.isfile(jp) or (os.path.isdir(out) and not FORCE):
+        if not os.path.isfile(jp):
+            continue
+        mp = os.path.join(out, 'meta.json')
+        if os.path.isfile(mp) and not FORCE and json.load(open(mp)).get('status') == 'done':
             continue
         job = json.load(open(jp))
         if job.get('model', 'triposr') not in allowed:
