@@ -1,1 +1,1 @@
-{"id":"f350_A_hy2","model":"hunyuan3d_2","images":["photoA.png"],"source":"REAL owner photo A (Nov 2024, passenger front 3/4, background removed), downscaled","steps":30,"octree_resolution":256,"seed":1234}
+{"id": "f350_A_hy2", "model": "hunyuan3d_2", "images": ["photoA.png"], "source": "REAL owner photo A (Nov 2024, passenger front 3/4, background removed), downscaled", "steps": 5, "octree_resolution": 256, "seed": 1234, "subfolder": "hunyuan3d-dit-v2-0-turbo", "dtype": "float32"}

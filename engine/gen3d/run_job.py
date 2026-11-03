@@ -110,14 +110,17 @@ def run_hunyuan(job, d, out):
     from hy3dgen.rembg import BackgroundRemover
     mv = job['model'] == 'hunyuan3d_2mv'
     repo, sub = ('tencent/Hunyuan3D-2mv', 'hunyuan3d-dit-v2-mv') if mv else ('tencent/Hunyuan3D-2', 'hunyuan3d-dit-v2-0')
+    sub = job.get('subfolder', sub)
+    dt = {'float32': torch.float32, 'bfloat16': torch.bfloat16}[job.get('dtype', 'float32')]
+    torch.set_num_threads(os.cpu_count() or 2)
     key = repo + sub
     t = time.time()
     if key not in _model:
-        _model[key] = Hunyuan3DDiTFlowMatchingPipeline.from_pretrained(repo, subfolder=sub, device='cpu', dtype=torch.bfloat16)
+        _model[key] = Hunyuan3DDiTFlowMatchingPipeline.from_pretrained(repo, subfolder=sub, device='cpu', dtype=dt)
     pipe = _model[key]
-    meta = {'model': repo + '/' + sub, 'code': 'pypi hy3dgen==2.0.2 (github.com/Tencent/Hunyuan3D-2)',
+    meta = {'model': repo + '/' + sub, 'code': 'github.com/Tencent/Hunyuan3D-2@' + os.environ.get('HY_COMMIT', '?'),
             'licence': 'Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)',
-            'device': 'cpu (bfloat16)', 'model_load_s': round(time.time() - t, 1)}
+            'device': 'cpu (%s)' % job.get('dtype', 'float32'), 'model_load_s': round(time.time() - t, 1)}
     rm = _model.setdefault('hyrembg', BackgroundRemover())
     t = time.time()
     def load(f):

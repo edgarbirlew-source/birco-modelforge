@@ -61,15 +61,17 @@ def umeyama(src, dst, scale=True):
     return c, R, mu_d - c * R @ mu_s
 
 
-def icp(P, Q, iters=40, scale=True):
-    tree = cKDTree(Q); c, R, t = 1.0, np.eye(3), np.zeros(3)
+def icp(P, Q, iters=60, scale=True):
+    """symmetric trimmed ICP with one uniform scale: pairs both ways so the fit cannot shrink into the reference"""
+    tq = cKDTree(Q); c, R, t = 1.0, np.eye(3), np.zeros(3)
     for _ in range(iters):
-        X = c * P @ R.T + t; d, j = tree.query(X)
-        keep = d < np.percentile(d, 85)                   # trim outliers (blobs, ground, missing parts)
-        c2, R2, t2 = umeyama(X[keep], Q[j[keep]], scale)
+        X = c * P @ R.T + t; d1, j1 = tq.query(X); d2, j2 = cKDTree(X).query(Q)
+        k1 = d1 < np.percentile(d1, 90); k2 = d2 < np.percentile(d2, 90)
+        src = np.vstack([X[k1], X[j2[k2]]]); dst = np.vstack([Q[j1[k1]], Q[k2]])
+        c2, R2, t2 = umeyama(src, dst, scale)
         c, R, t = c2 * c, R2 @ R, c2 * R2 @ t + t2
-    d, _ = tree.query(c * P @ R.T + t)
-    return c, R, t, float(np.median(d))
+    X = c * P @ R.T + t; d1, _ = tq.query(X); d2, _ = cKDTree(X).query(Q)
+    return c, R, t, float(np.median(np.concatenate([d1, d2])))
 
 
 def initial(gen, ref_pts):
@@ -104,15 +106,25 @@ def main():
     refp = {'W_over_L': round(rext[0] / rext[2], 4), 'H_over_L': round(rext[1] / rext[2], 4)}
 
     gen_pts, _ = trimesh.sample.sample_surface(gen, 20000, seed=2)
+    cands = [(0, np.eye(3)), (1, np.diag([-1, 1, -1]))]   # front could be either end of the long axis
+    if '--cam' in sys.argv:
+        # the generator's input camera direction is known (TripoSR: +X in its frame, after our Z-up -> Y-up turn).
+        # Put that direction onto the horizontal direction from the reference centre to the photo's solved camera.
+        cam = np.array([float(x) for x in sys.argv[sys.argv.index('--cam') + 1].split(',')])
+        gdir = np.array([1.0, 0, 0]) @ Ry.T
+        rdir = cam - ref_pts.mean(0)
+        a = np.arctan2(rdir[0], rdir[2]) - np.arctan2(gdir[0], gdir[2])
+        ca, sa = np.cos(a), np.sin(a)
+        cands = [(2, np.array([[ca, 0, sa], [0, 1, 0], [-sa, 0, ca]]))]
     best = None
-    for flip in (0, 1):                                   # front could be either end of the long axis
-        F = np.diag([-1, 1, -1]) if flip else np.eye(3)
+    for flip, F in cands:
         P = ((gen_pts - gen.vertices.mean(0)) @ Ry.T @ F.T) * k + off
+        P += np.array([ref_pts[:, 0].mean() - P[:, 0].mean(), ref_pts[:, 1].min() - P[:, 1].min(), ref_pts[:, 2].mean() - P[:, 2].mean()])
         c, R, t, med = icp(P, ref_pts)
         if best is None or med < best[-1]:
-            best = (flip, F, c, R, t, med)
-    flip, F, c, R, t, med = best
-    M = lambda X: c * (((X - gen.vertices.mean(0)) @ Ry.T @ F.T) * k + off) @ R.T + t
+            best = (flip, F, c, R, t, med, P.mean(0) - (((gen_pts - gen.vertices.mean(0)) @ Ry.T @ F.T) * k + off).mean(0))
+    flip, F, c, R, t, med, shift = best
+    M = lambda X: c * ((((X - gen.vertices.mean(0)) @ Ry.T @ F.T) * k + off) + shift) @ R.T + t
     A = gen.copy(); A.vertices = M(gen.vertices); A.fix_normals()
     A.export(os.path.join(out, 'aligned.glb'))
     scale_total = c * k
@@ -130,7 +142,7 @@ def main():
         top = P[P[:, 1] > P[:, 1].max() - 0.15]
         cab = top[(top[:, 2] > 1.2) & (top[:, 2] < 3.0)] if len(top) else top
         return float(np.ptp(cab[:, 0])) if len(cab) > 10 else None
-    cmp_ = {'alignment': {'front_flipped': bool(flip), 'uniform_scale_applied': round(float(scale_total), 4),
+    cmp_ = {'alignment': {'orientation': {0: 'pca', 1: 'pca, front flipped', 2: 'from the photo camera'}[flip], 'uniform_scale_applied': round(float(scale_total), 4),
                           'icp_median_residual_cm': round(100 * med, 1)},
             'proportions_scale_free': {'generated': raw, 'reference': refp},
             'extent_after_fit_m': {'generated_LxWxH': [round(float(aext[2]), 3), round(float(aext[0]), 3), round(float(aext[1]), 3)],

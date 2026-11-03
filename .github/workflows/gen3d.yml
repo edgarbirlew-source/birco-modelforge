@@ -56,4 +56,4 @@ jobs:
           git config user.email "modelforge-gen3d@users.noreply.github.com"
           git add jobs
           git commit -m "gen3d outputs (run ${{ github.run_id }})" || echo "nothing to commit"
-          git pull --rebase origin mf-gen-jobs && git push origin HEAD:mf-gen-jobs
+          for i in 1 2 3 4; do git pull --rebase -X theirs origin mf-gen-jobs && git push origin HEAD:mf-gen-jobs && break; git rebase --abort 2>/dev/null || true; sleep $((i*10)); done
