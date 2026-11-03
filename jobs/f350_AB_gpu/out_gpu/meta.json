@@ -10,11 +10,11 @@
   "seed": 1234,
   "device": "gpu",
   "texture": true,
-  "gpu_attempt": 3
+  "gpu_attempt": 4
  },
- "key_check": "key: 106 chars, starts with rpa_: False; GET /pods failed: GET /pods -> HTTP 401: ",
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: GET /pods -> HTTP 401: ",
  "status": "failed",
  "error": "POST /pods -> HTTP 401: ",
- "pod_lifetime_s": 0.9,
- "finished_utc": "2026-11-03T23:30:12Z"
+ "pod_lifetime_s": 0.6,
+ "finished_utc": "2026-11-03T23:41:45Z"
 }
