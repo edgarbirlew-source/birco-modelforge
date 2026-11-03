@@ -10,11 +10,11 @@
   "seed": 1234,
   "device": "gpu",
   "texture": true,
-  "gpu_attempt": 4
+  "gpu_attempt": 5
  },
- "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: GET /pods -> HTTP 401: ",
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: GET /pods -> HTTP 401: ; graphql bearer: HTTP 401 {\"error\":{}}; graphql api_key: HTTP 401 {\"error\":{}}",
  "status": "failed",
  "error": "POST /pods -> HTTP 401: ",
- "pod_lifetime_s": 0.6,
- "finished_utc": "2026-11-03T23:41:45Z"
+ "pod_lifetime_s": 0.8,
+ "finished_utc": "2026-11-03T23:42:21Z"
 }
