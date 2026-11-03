@@ -1,6 +1,11 @@
-# BIRCO ModelForge: status (updated 2026-11-03, Phase 2 correction G3)
+# BIRCO ModelForge: status (updated 2026-11-03, AI image-to-3D generator core)
 
 STATUS:
+- 2026-11-03, CORE REBUILT AS AN AI IMAGE-TO-3D GENERATOR (prototype, NOT APPROVED, nothing released to the game):
+  docs/AI_GENERATOR_ENGINE.md (research, design, production plan, owner gates) and docs/AI_GENERATOR_F350_TEST.md.
+  Engine: engine/gen3d/. Free CPU inference on GitHub Actions: push jobs/<id>/ to branch mf-gen-jobs. Generator page:
+  studio/generator/ (published privately at https://claude.ai/artifact/3RJEM315J2J7PLxAq5HDvK). TripoSR (MIT) makes a
+  complete F-350 from one photo; Hunyuan3D-2 needs the turbo models or a GPU. G1-G3 are now supporting tools.
 - 2026-11-03, Phase 2 correction (G3 whole-truck prototype, NOT APPROVED): docs/PHASE2_CORRECTION.md,
   evidence/whole_truck_g3/. 58 photo marks, 216 observations; 57-part 2024 body and 55-part 2026 body, 45 shared seams
   <= 0.94 mm; bumper, bull-bar, headlamps, scoop, rear flares, mirrors, tyres and rims rebuilt from photo marks; unknown
