@@ -39,6 +39,7 @@ jobs:
           pip install torch==2.2.2 --index-url https://download.pytorch.org/whl/cpu
           pip install omegaconf==2.3.0 Pillow==10.1.0 einops==0.7.0 transformers==4.35.0 trimesh==4.0.5 \
             rembg==2.0.56 onnxruntime imageio[ffmpeg] scikit-image "numpy<2"
+          pip install scikit-build-core cmake ninja pybind11
           pip install --no-build-isolation git+https://github.com/tatsy/torchmcubes.git
       - name: Generate
         run: MODELS=triposr python engine/gen3d/run_job.py jobs
