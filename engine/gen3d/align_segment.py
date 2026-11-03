@@ -121,7 +121,7 @@ def main():
         P = ((gen_pts - gen.vertices.mean(0)) @ Ry.T @ F.T) * k + off
         P += np.array([ref_pts[:, 0].mean() - P[:, 0].mean(), ref_pts[:, 1].min() - P[:, 1].min(), ref_pts[:, 2].mean() - P[:, 2].mean()])
         c, R, t, med = icp(P, ref_pts)
-        if best is None or med < best[-1]:
+        if best is None or med < best[5]:
             best = (flip, F, c, R, t, med, P.mean(0) - (((gen_pts - gen.vertices.mean(0)) @ Ry.T @ F.T) * k + off).mean(0))
     flip, F, c, R, t, med, shift = best
     M = lambda X: c * ((((X - gen.vertices.mean(0)) @ Ry.T @ F.T) * k + off) + shift) @ R.T + t
