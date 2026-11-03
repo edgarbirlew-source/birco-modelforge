@@ -1,0 +1,48 @@
+{
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv-turbo",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "device": "cpu (float32)",
+ "model_load_s": 124.2,
+ "preprocess_s": 7.2,
+ "inference_s": 9708.5,
+ "steps": 5,
+ "octree_resolution": 256,
+ "mesh": {
+  "vertices": 169243,
+  "faces": 338694,
+  "watertight": false,
+  "bbox_extent": [
+   0.9998,
+   0.7253,
+   1.9879
+  ],
+  "components": 25
+ },
+ "status": "done",
+ "job": {
+  "id": "f350_SHEET4_hy2mv",
+  "model": "hunyuan3d_2mv",
+  "views": {
+   "front": "sheet_front.png",
+   "back": "sheet_back.png",
+   "left": "sheet_left.png",
+   "right": "sheet_right.png"
+  },
+  "source": "AI-GENERATED reference sheet supplied by the owner 2026-11-03 (intact front, rear, left, right panels cropped from a 12-panel sheet). Not photographs of this truck; near-orthographic views used to avoid perspective distortion. Proportions are the sheet's, which may differ from the real truck (e.g. wheels).",
+  "subfolder": "hunyuan3d-dit-v2-mv-turbo",
+  "steps": 5,
+  "octree_resolution": 256,
+  "dtype": "float32",
+  "seed": 1234
+ },
+ "inputs_sha256": {
+  "sheet_front.png": "6bd1739746a0c2393cf72c3b0461ab06a198b67fc1fb59d0ace404c2ee6e0ee0",
+  "sheet_back.png": "ef0d57294cd08cf30e498cc1bfead02edf7c9fa1c0acbfbcfdeb386fbafc22b1",
+  "sheet_left.png": "fa8f1b0e192e3793795eff32db8099670e7113db1d57a5bec2b44138c35bc6ca",
+  "sheet_right.png": "47028d6c745a51fc217d21e405584e31b35556b4c794efcd319177e4d90ff51d"
+ },
+ "total_s": 9896.7,
+ "runner": "GitHub Actions 1000002226",
+ "finished_utc": "2026-11-03T18:35:04Z"
+}
