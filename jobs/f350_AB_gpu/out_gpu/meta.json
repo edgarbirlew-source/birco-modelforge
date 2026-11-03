@@ -10,10 +10,10 @@
   "seed": 1234,
   "device": "gpu",
   "texture": true,
-  "gpu_attempt": 1
+  "gpu_attempt": 2
  },
  "status": "failed",
- "error": "POST /pods -> HTTP 403: error code: 1010\n",
- "pod_lifetime_s": 0.4,
- "finished_utc": "2026-11-03T23:27:22Z"
+ "error": "POST /pods -> HTTP 401: ",
+ "pod_lifetime_s": 0.6,
+ "finished_utc": "2026-11-03T23:28:52Z"
 }
