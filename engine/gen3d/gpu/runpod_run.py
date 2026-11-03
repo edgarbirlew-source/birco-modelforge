@@ -1,0 +1,144 @@
+"""Runs in the GitHub Action. For each pending GPU job: start a RunPod GPU pod, poll it, download results, delete the pod.
+
+usage: python engine/gen3d/gpu/runpod_run.py JOBS_DIR
+A job is a GPU job when job.json has "device": "gpu". Results go to jobs/<id>/out_gpu/.
+The API key comes only from the RUNPOD_API_KEY secret and is never printed. The pod is deleted in every case.
+Cost is recorded from the pod's own hourly price and its lifetime.
+"""
+import base64, io, json, os, sys, tarfile, time, urllib.request, urllib.error
+
+API = 'https://rest.runpod.io/v1'
+KEY = os.environ.get('RUNPOD_API_KEY', '')
+IMAGE = 'runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04'
+GPUS = ['NVIDIA RTX A5000', 'NVIDIA L4', 'NVIDIA RTX A6000', 'NVIDIA L40S', 'NVIDIA GeForce RTX 4090']
+HY_COMMIT = 'f8db63096c8282cb27354314d896feba5ba6ff8a'   # same Hunyuan3D-2 source as the CPU runs
+MAX_POD_S = 5400                                           # hard lifetime: 90 min, then the pod removes itself
+SPEND_GUARD_USD = float(os.environ.get('SPEND_GUARD_USD', '2.0'))   # never start a job priced above this
+
+
+def call(method, path, body=None):
+    req = urllib.request.Request(API + path, method=method, data=json.dumps(body).encode() if body is not None else None,
+                                 headers={'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            t = r.read().decode()
+            return json.loads(t) if t else {}
+    except urllib.error.HTTPError as e:
+        raise RuntimeError('%s %s -> HTTP %d: %s' % (method, path, e.code, e.read().decode()[:500]))
+
+
+def fetch(url, timeout=60):
+    with urllib.request.urlopen(url, timeout=timeout) as r:
+        return r.read()
+
+
+def pack(d):
+    # Images are re-encoded as WebP (alpha kept) at most 768 px on the long side; the models condition on ~518 px.
+    # This keeps the job small enough to travel in the pod's environment. job.json is rewritten to the new names.
+    from PIL import Image
+    job = json.load(open(os.path.join(d, 'job.json')))
+    ren = {}
+    b = io.BytesIO()
+    with tarfile.open(fileobj=b, mode='w:gz') as tf:
+        def add(name, data):
+            ti = tarfile.TarInfo(name); ti.size = len(data); tf.addfile(ti, io.BytesIO(data))
+        for f in sorted(os.listdir(d)):
+            p = os.path.join(d, f)
+            if f.startswith('out') or f == 'job.json' or not os.path.isfile(p):
+                continue
+            if f.lower().endswith(('.png', '.jpg', '.jpeg', '.webp')):
+                im = Image.open(p); im.thumbnail((768, 768))
+                bb = io.BytesIO(); im.save(bb, format='WEBP', quality=90)
+                nf = os.path.splitext(f)[0] + '.webp'; ren[f] = nf; add(nf, bb.getvalue())
+        if 'images' in job:
+            job['images'] = [ren.get(f, f) for f in job['images']]
+        if 'views' in job:
+            job['views'] = {k: ren.get(f, f) for k, f in job['views'].items()}
+        add('job.json', json.dumps(job).encode())
+    return base64.b64encode(b.getvalue()).decode()
+
+
+def run(jid, d):
+    out = os.path.join(d, 'out_gpu'); os.makedirs(out, exist_ok=True)
+    job = json.load(open(os.path.join(d, 'job.json')))
+    pod = None; t0 = time.time(); meta = {'job': job}
+    try:
+        code = base64.b64encode(open(os.path.join(os.path.dirname(__file__), 'pod_job.py'), 'rb').read()).decode()
+        # one environment string must stay under Linux's 128 KiB limit, so the job travels in 60 kB pieces
+        blob = pack(d); parts = [blob[i:i + 60000] for i in range(0, len(blob), 60000)]
+        env = {'JOB_PARTS': str(len(parts)), 'HY_COMMIT': HY_COMMIT, 'MAX_POD_S': str(MAX_POD_S), 'POD_PY_B64': code}
+        env.update({'JOB_TGZ_B64_%d' % i: x for i, x in enumerate(parts)})
+        body = {'name': 'modelforge-' + jid[:40], 'imageName': IMAGE, 'gpuTypeIds': GPUS, 'gpuCount': 1,
+                'cloudType': os.environ.get('RUNPOD_CLOUD', 'SECURE'), 'containerDiskInGb': 60, 'allowedCudaVersions': ['12.4', '12.5', '12.6', '12.7', '12.8', '12.9', '13.0'], 'volumeInGb': 0,
+                'ports': ['8000/http'],
+                'env': env,
+                'dockerStartCmd': ['bash', '-c', 'echo "$POD_PY_B64" | base64 -d > /pod_job.py && python /pod_job.py']}
+        pod = call('POST', '/pods', body)
+        pid = pod['id']; price = float(pod.get('costPerHr') or 0)
+        meta.update(pod_id=pid, gpu=pod.get('machine', {}).get('gpuTypeId') or pod.get('gpuTypeId'), usd_per_hour=price)
+        print(jid, 'pod', pid, 'price/h', price, flush=True)
+        if price and price * MAX_POD_S / 3600 > SPEND_GUARD_USD:
+            raise RuntimeError('pod price %.2f/h could exceed the per-job guard of $%.2f' % (price, SPEND_GUARD_USD))
+        base = 'https://%s-8000.proxy.runpod.net/' % pid
+        st = {}
+        while time.time() - t0 < MAX_POD_S:
+            time.sleep(30)
+            try:
+                st = json.loads(fetch(base + 'status.json', 20))
+            except Exception:
+                continue
+            print(jid, round(time.time() - t0), st.get('state'), st.get('step'), flush=True)
+            if st.get('state') in ('done', 'failed'):
+                break
+        for f in ['status.json', 'log.txt', 'meta.json', 'mesh.glb', 'textured.glb', 'input_seen.png',
+                  'input_seen_front.png', 'input_seen_left.png', 'input_seen_back.png', 'input_seen_right.png']:
+            try:
+                open(os.path.join(out, f), 'wb').write(fetch(base + f, 300))
+            except Exception:
+                pass
+        pm = os.path.join(out, 'meta.json')
+        if os.path.isfile(pm):
+            meta.update(json.load(open(pm)))
+        meta['status'] = 'done' if st.get('state') == 'done' else 'failed'
+        if meta['status'] == 'failed':
+            meta['error'] = st.get('error') or 'pod did not finish within %d s' % MAX_POD_S
+    except Exception as e:
+        meta['status'] = 'failed'; meta['error'] = str(e)[:2000]
+    finally:
+        if pod and pod.get('id'):
+            for _ in range(5):
+                try:
+                    call('DELETE', '/pods/' + pod['id']); meta['pod_deleted'] = True; break
+                except Exception as e:
+                    meta['pod_delete_error'] = str(e)[:300]; time.sleep(10)
+        secs = time.time() - t0
+        meta['pod_lifetime_s'] = round(secs, 1)
+        if meta.get('usd_per_hour'):
+            meta['cost_usd_estimate'] = round(meta['usd_per_hour'] * secs / 3600, 4)
+        meta['finished_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+        json.dump(meta, open(os.path.join(out, 'meta.json'), 'w'), indent=1)
+        print(jid, meta['status'], meta.get('cost_usd_estimate'), meta.get('error', '')[:300], flush=True)
+
+
+def main():
+    if not KEY:
+        print('RUNPOD_API_KEY secret is not set; nothing started.'); return
+    root = sys.argv[1]
+    for jid in sorted(os.listdir(root)):
+        d = os.path.join(root, jid); jp = os.path.join(d, 'job.json')
+        if not os.path.isfile(jp):
+            continue
+        job = json.load(open(jp))
+        if job.get('device') != 'gpu' or job.get('hold'):
+            continue
+        mp = os.path.join(d, 'out_gpu', 'meta.json')
+        if os.path.isfile(mp):
+            # one paid attempt per job: a failed job is retried only when job.json raises "gpu_attempt"
+            prev = json.load(open(mp))
+            if prev.get('status') == 'done' or prev.get('job', {}).get('gpu_attempt', 1) >= job.get('gpu_attempt', 1):
+                continue
+        run(jid, d)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,13 @@
+{
+ "id": "f350_AB_gpu",
+ "model": "hunyuan3d_2mv",
+ "views": {
+  "front": "photoA.png",
+  "left": "photoB.jpg"
+ },
+ "source": "REAL owner photos: A (Nov 2024, passenger front 3/4, given as the front view although it is oblique) and B (May 2026, driver side, given as the left view). Different configurations (shell / no shell).",
+ "seed": 1234,
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1
+}

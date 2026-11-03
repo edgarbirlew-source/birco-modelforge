@@ -1,0 +1,40 @@
+name: gen3d-gpu (image-to-3D jobs on a RunPod GPU)
+
+# Paid GPU, approved by the owner on 2026-11-03 with a $10/month cap (prepaid RunPod credit, no auto-reload).
+# Only jobs with "device": "gpu" run here. Each job gets one paid attempt; the pod is deleted when the job ends
+# and removes itself after 90 minutes if the Action never deletes it.
+on:
+  push:
+    branches: [mf-gen-jobs]
+    paths: ['jobs/**/job.json', 'engine/gen3d/gpu/**', '.github/workflows/gen3d-gpu.yml']
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gen3d-gpu
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q Pillow
+      - name: Generate on RunPod
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+        run: python engine/gen3d/gpu/runpod_run.py jobs
+      - name: Commit outputs
+        if: always()
+        run: |
+          git config user.name "modelforge-gen3d"
+          git config user.email "modelforge-gen3d@users.noreply.github.com"
+          git add jobs/*/out_gpu 2>/dev/null || true
+          git commit -m "gen3d-gpu outputs (run ${{ github.run_id }})" || echo "nothing to commit"
+          for i in 1 2 3 4; do git pull --rebase -X theirs origin mf-gen-jobs && git push origin HEAD:mf-gen-jobs && break; git rebase --abort 2>/dev/null || true; sleep $((i*10)); done
