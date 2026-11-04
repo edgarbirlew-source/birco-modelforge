@@ -124,12 +124,17 @@ def run(jid, d):
         for f in ['status.json', 'log.txt', 'meta.json', 'mesh.glb', 'textured.glb', 'input_seen.png',
                   'input_seen_front.png', 'input_seen_left.png', 'input_seen_back.png', 'input_seen_right.png']:
             try:
-                open(os.path.join(out, f), 'wb').write(fetch(base + f, 300))
+                data = fetch(base + f, 300)
+                if data:                      # the proxy can answer an absent file with an empty 200
+                    open(os.path.join(out, f), 'wb').write(data)
             except Exception:
                 pass
         pm = os.path.join(out, 'meta.json')
         if os.path.isfile(pm):
-            meta.update(json.load(open(pm)))
+            try:
+                meta.update(json.load(open(pm)))
+            except ValueError:
+                pass
         meta['status'] = 'done' if st.get('state') == 'done' else 'failed'
         if meta['status'] == 'failed':
             meta['error'] = st.get('error') or 'pod did not finish within %d s' % MAX_POD_S

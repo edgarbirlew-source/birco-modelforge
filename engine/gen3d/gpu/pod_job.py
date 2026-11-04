@@ -89,7 +89,9 @@ def main():
     if texture:
         status('building texture renderer (CUDA)')
         sh('pip install -q --no-build-isolation .', cwd='/hy/hy3dgen/texgen/custom_rasterizer')
-        sh('bash compile_mesh_painter.sh', cwd='/hy/hy3dgen/texgen/differentiable_renderer')
+        dr = '/hy/hy3dgen/texgen/differentiable_renderer'
+        # older Hunyuan3D-2 commits ship compile_mesh_painter.sh; the pinned one builds with setup.py (as its README says)
+        sh('bash compile_mesh_painter.sh' if os.path.exists(dr + '/compile_mesh_painter.sh') else 'python setup.py install', cwd=dr)
 
     import torch
     from PIL import Image
