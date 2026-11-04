@@ -1,0 +1,106 @@
+{
+ "tyre_r": {
+  "value": 0.405,
+  "evidence": "M photo A tyre top/bottom"
+ },
+ "tyre_w": {
+  "value": 0.245,
+  "evidence": "P LT245/75R17 class"
+ },
+ "rim_r": {
+  "value": 0.216,
+  "evidence": "P 17 in DRW"
+ },
+ "front_axle_z": {
+  "value": 0.0,
+  "evidence": "M frame origin"
+ },
+ "rear_axle_z": {
+  "value": 4.379,
+  "evidence": "P 172.4 in wheelbase"
+ },
+ "front_tyre_x": {
+  "value": 0.95,
+  "evidence": "I under the measured flare (x 1.16) and the photo wheel face"
+ },
+ "rear_outer_x": {
+  "value": 1.05,
+  "evidence": "I published 2437 mm width over the rear fenders"
+ },
+ "rear_inner_x": {
+  "value": 0.775,
+  "evidence": "I dual spacing"
+ },
+ "grille_hw": {
+  "value": 0.6,
+  "evidence": "M1 grille corner x 0.574 + surround"
+ },
+ "grille_y": {
+  "value": [
+   0.385,
+   0.8
+  ],
+  "evidence": "M1 grille corners 0.40/0.78, hood edge 0.806"
+ },
+ "grille_z": {
+  "value": -0.8,
+  "evidence": "M1 grille opening z -0.787/-0.804"
+ },
+ "oval": {
+  "value": [
+   0.0,
+   0.584,
+   -0.835
+  ],
+  "evidence": "M1 Ford oval centre"
+ },
+ "lamp_inner": {
+  "value": [
+   0.625,
+   0.48,
+   0.775,
+   -0.79
+  ],
+  "evidence": "I x beside the grille surround; z of the grille plane"
+ },
+ "lamp_outer": {
+  "value": [
+   1.037,
+   0.4645,
+   0.757,
+   -0.6
+  ],
+  "evidence": "M headlamp outer top/bottom"
+ },
+ "bumper_top": {
+  "value": 0.479,
+  "evidence": "M bumper top front corner"
+ },
+ "bumper_bottom": {
+  "value": 0.148,
+  "evidence": "M1 bumper bottom corner"
+ },
+ "bumper_corner": {
+  "value": [
+   1.165,
+   -0.7
+  ],
+  "evidence": "M bumper front corner x, z"
+ },
+ "bumper_rear_end": {
+  "value": [
+   1.0225,
+   0.414,
+   -0.371
+  ],
+  "evidence": "M"
+ },
+ "bullbar_top": {
+  "value": [
+   0.3085,
+   0.466,
+   -1.049
+  ],
+  "evidence": "M bull-bar top corner"
+ }
+}

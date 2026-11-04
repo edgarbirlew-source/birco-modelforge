@@ -1,6 +1,11 @@
 # BIRCO ModelForge: status (updated 2026-11-03, AI image-to-3D generator core)
 
 STATUS:
+- 2026-11-04, F-350 QUALITY CORRECTION (candidate C prototype, NOT APPROVED, game unchanged): docs/F350_CORRECTION.md,
+  evidence/f350_correction/, prototype https://claude.ai/artifact/V1vRdtpDgeb7nQ8dPfnDR6. Root causes shown with clay renders through the
+  solved photo cameras (game = AI-sheet blueprint + 2023 specs; Hunyuan melted at generation; TRELLIS.2 invents hidden sides).
+  C = game parts warped to photo proportions + new hard-surface front, bumper, hood and dually wheels: landmark median 1.8 cm
+  (game 5.4), game LOD0 47,705 tris accepted by the game's loader. Reusable QC tools engine/qc/, part library engine/hardsurface/.
 - 2026-11-03, CORE REBUILT AS AN AI IMAGE-TO-3D GENERATOR (prototype, NOT APPROVED, nothing released to the game):
   docs/AI_GENERATOR_ENGINE.md (research, design, production plan, owner gates) and docs/AI_GENERATOR_F350_TEST.md.
   Engine: engine/gen3d/. Free CPU inference on GitHub Actions: push jobs/<id>/ to branch mf-gen-jobs. Generator page:

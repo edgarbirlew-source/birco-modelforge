@@ -1,0 +1,1 @@
+{"T": [[1.0, 0.0, 0.0, -0.0], [0.0, 1.0, 0.0, -0.5049999952316284], [0.0, 0.0, 1.0, 2.4200000762939453], [0.0, 0.0, 0.0, 1.0]], "why": "game frame -> record frame: translate front hub centre to origin (axes already match: x+ passenger, y up, z+ rear)"}
