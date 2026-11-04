@@ -1,47 +1,209 @@
 [    0.0] STATUS running unpacking job
 [    0.0] STATUS running waiting for job upload
-[   22.0] STATUS running unpacking job
-[   22.0] STATUS running checking TRELLIS.2 weights
-[   22.0] $ pip install -q "huggingface_hub>=0.34,<1.0" safetensors
-[   28.7] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[   14.0] STATUS running unpacking job
+[   14.0] STATUS running checking TRELLIS.2 weights
+[   14.0] $ pip install -q "huggingface_hub>=0.34,<1.0" safetensors
+[   20.2] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
 
 [notice] A new release of pip is available: 24.2 -> 26.3
 [notice] To update, run: python -m pip install --upgrade pip
 
-[   28.7] $ python /job/pod_trellis2.py check
-[  298.3] 
+[   20.2] $ python /job/pod_trellis2.py check
+[  171.7] 
 Fetching 22 files:   0%|          | 0/22 [00:00<?, ?it/s]
-Fetching 22 files:  36%|███▋      | 8/22 [00:00<00:01, 13.39it/s]
-Fetching 22 files:  45%|████▌     | 10/22 [00:19<00:23,  2.00s/it]
-Fetching 22 files:  50%|█████     | 11/22 [01:23<01:23,  7.61s/it]
-Fetching 22 files:  55%|█████▍    | 12/22 [01:23<01:09,  6.99s/it]
-Fetching 22 files:  59%|█████▉    | 13/22 [01:24<00:58,  6.47s/it]
-Fetching 22 files:  64%|██████▎   | 14/22 [01:24<00:48,  6.04s/it]
-Fetching 22 files:  68%|██████▊   | 15/22 [01:24<00:39,  5.64s/it]
-Fetching 22 files:  73%|███████▎  | 16/22 [01:46<00:39,  6.66s/it]
-Fetching 22 files:  77%|███████▋  | 17/22 [02:14<00:39,  7.88s/it]
-Fetching 22 files:  82%|████████▏ | 18/22 [02:17<00:30,  7.66s/it]
-Fetching 22 files:  86%|████████▋ | 19/22 [02:31<00:23,  7.98s/it]
-Fetching 22 files:  91%|█████████ | 20/22 [02:56<00:17,  8.82s/it]
-Fetching 22 files:  95%|█████████▌| 21/22 [03:18<00:09,  9.47s/it]
-Fetching 22 files: 100%|██████████| 22/22 [03:28<00:00,  9.48s/it]
-Fetching 22 files: 100%|██████████| 22/22 [03:28<00:00,  9.48s/it]
+Fetching 22 files:  36%|███▋      | 8/22 [00:00<00:01, 10.29it/s]
+Fetching 22 files:  45%|████▌     | 10/22 [00:20<00:24,  2.00s/it]
+Fetching 22 files:  50%|█████     | 11/22 [01:50<01:50, 10.09s/it]
+Fetching 22 files:  55%|█████▍    | 12/22 [01:51<01:32,  9.27s/it]
+Fetching 22 files:  59%|█████▉    | 13/22 [01:52<01:18,  8.67s/it]
+Fetching 22 files:  64%|██████▎   | 14/22 [01:53<01:04,  8.10s/it]
+Fetching 22 files:  68%|██████▊   | 15/22 [01:53<00:53,  7.58s/it]
+Fetching 22 files:  73%|███████▎  | 16/22 [01:58<00:44,  7.43s/it]
+Fetching 22 files:  77%|███████▋  | 17/22 [02:10<00:38,  7.65s/it]
+Fetching 22 files:  82%|████████▏ | 18/22 [02:10<00:28,  7.24s/it]
+Fetching 22 files:  86%|████████▋ | 19/22 [02:12<00:20,  7.00s/it]
+Fetching 22 files:  91%|█████████ | 20/22 [02:13<00:13,  6.65s/it]
+Fetching 22 files:  95%|█████████▌| 21/22 [02:13<00:06,  6.35s/it]
+Fetching 22 files: 100%|██████████| 22/22 [02:14<00:00,  6.13s/it]
+Fetching 22 files: 100%|██████████| 22/22 [02:14<00:00,  6.13s/it]
 
-[  298.3] model choice: {'image_encoder': 'camenduru/dinov3-vitl16-pretrain-lvd1689m', 'background_remover': 'ZhengPeng7/BiRefNet', 'image_encoder_upstream': 'facebook/dinov3-vitl16-pretrain-lvd1689m', 'background_remover_upstream': 'briaai/RMBG-2.0'}
-[  298.3] STATUS running installing TRELLIS.2
-[  298.3] $ git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout 75fbf0183001ed9876c8dbb35de6b68552ee08bd
-[  302.4] Cloning into '/t2'...
-fatal: unable to access 'https://github.com/microsoft/TRELLIS.2/': Could not resolve host: github.com
+[  171.7] model choice: {'image_encoder': 'camenduru/dinov3-vitl16-pretrain-lvd1689m', 'background_remover': 'ZhengPeng7/BiRefNet', 'image_encoder_upstream': 'facebook/dinov3-vitl16-pretrain-lvd1689m', 'background_remover_upstream': 'briaai/RMBG-2.0'}
+[  171.7] STATUS running installing TRELLIS.2
+[  171.7] $ rm -rf /t2 && git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout 75fbf0183001ed9876c8dbb35de6b68552ee08bd
+[  316.8] Cloning into '/t2'...
+Note: switching to '75fbf0183001ed9876c8dbb35de6b68552ee08bd'.
 
-[  302.4] Traceback (most recent call last):
-  File "/pod_job.py", line 189, in <module>
-    main()
-  File "/pod_job.py", line 88, in main
-    pod_trellis2.run(job, jd, OUT, status, log, sh, meta)
-  File "/job/pod_trellis2.py", line 72, in run
-    sh('git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout %s' % T2_COMMIT)
-  File "/pod_job.py", line 57, in sh
-    raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))
-RuntimeError: command failed (128): git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout 75fbf0183001ed9876c8dbb35de6b68552ee08bd
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
 
-[  302.4] STATUS failed error
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 75fbf01 Merge pull request #166 from microsoft/copilot/fix-failing-github-actions-job
+
+[  316.8] $ git -C /t2 submodule update --init --recursive
+[  323.2] Submodule 'o-voxel/third_party/eigen' (https://gitlab.com/libeigen/eigen.git) registered for path 'o-voxel/third_party/eigen'
+Cloning into '/t2/o-voxel/third_party/eigen'...
+Submodule path 'o-voxel/third_party/eigen': checked out '21e4582d1739107337a03460c81412981130373e'
+
+[  323.2] $ pip install -q torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+[  413.6] ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+torchaudio 2.4.1+cu124 requires torch==2.4.1, but you have torch 2.6.0+cu124 which is incompatible.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+
+[  413.6] $ pip install -q imageio imageio-ffmpeg tqdm easydict opencv-python-headless ninja trimesh "transformers>=4.56,<5" pandas lpips zstandard kornia timm "numpy<2.3" "huggingface_hub>=0.34,<1.0" https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.3/flash_attn-2.7.3+cu12torch2.6cxx11abiFALSE-cp311-cp311-linux_x86_64.whl
+[  557.6] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+
+[  557.6] $ pip install -q git+https://github.com/EasternJournalist/utils3d.git@9a4eb15e4021b67b12c460c7057d642626897ec8
+[  565.3] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+
+[  567.3] STATUS running building CuMesh (CUDA)
+[  567.3] $ rm -rf /ext/CuMesh && git clone https://github.com/JeffreyXiang/CuMesh /ext/CuMesh && git -C /ext/CuMesh checkout 12289e1062f0603f2f0d0771b02e1395d247f26f && git -C /ext/CuMesh submodule update --init --recursive
+[  575.8] Cloning into '/ext/CuMesh'...
+Note: switching to '12289e1062f0603f2f0d0771b02e1395d247f26f'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 12289e1 Merge pull request #29 from cuzelac/fix/blackwell-stream-sync-upstream
+Submodule 'third_party/cubvh' (https://github.com/JeffreyXiang/cubvh.git) registered for path 'third_party/cubvh'
+Cloning into '/ext/CuMesh/third_party/cubvh'...
+Submodule path 'third_party/cubvh': checked out 'ce92267a24ef6ad7d2c8ccbc2ae2c021a6597e70'
+Submodule 'third_party/eigen' (https://gitlab.com/libeigen/eigen) registered for path 'third_party/cubvh/third_party/eigen'
+Cloning into '/ext/CuMesh/third_party/cubvh/third_party/eigen'...
+warning: redirecting to https://gitlab.com/libeigen/eigen.git/
+Submodule path 'third_party/cubvh/third_party/eigen': checked out 'e63d9f6ccb7f6f29f31241b87c542f3f0ab3112b'
+
+[  575.8] $ pip install -q --no-build-isolation /ext/CuMesh
+[  720.6] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+
+[  720.6] STATUS running building FlexGEMM (CUDA)
+[  720.6] $ rm -rf /ext/FlexGEMM && git clone https://github.com/JeffreyXiang/FlexGEMM /ext/FlexGEMM && git -C /ext/FlexGEMM checkout 6dd94a859c26ee8246888502eada3dd8ad85532e && git -C /ext/FlexGEMM submodule update --init --recursive
+[  741.2] Cloning into '/ext/FlexGEMM'...
+Note: switching to '6dd94a859c26ee8246888502eada3dd8ad85532e'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 6dd94a8 Merge autotune cache on install instead of overwriting
+
+[  741.2] $ pip install -q --no-build-isolation /ext/FlexGEMM
+[  789.3] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+
+[  789.3] STATUS running building nvdiffrec (CUDA)
+[  789.3] $ rm -rf /ext/nvdiffrec && git clone https://github.com/JeffreyXiang/nvdiffrec /ext/nvdiffrec && git -C /ext/nvdiffrec checkout b296927cc7fd01c2ac1087c8065c4d7248f72da4 && git -C /ext/nvdiffrec submodule update --init --recursive
+[  965.6] Cloning into '/ext/nvdiffrec'...
+Note: switching to 'b296927cc7fd01c2ac1087c8065c4d7248f72da4'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at b296927 Improve rough lighting
+
+[  965.6] $ pip install -q --no-build-isolation /ext/nvdiffrec
+[  992.2] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+
+[  992.2] STATUS running building nvdiffrast (CUDA)
+[  992.2] $ rm -rf /ext/nvdiffrast && git clone https://github.com/NVlabs/nvdiffrast /ext/nvdiffrast && git -C /ext/nvdiffrast checkout v0.4.0 && git -C /ext/nvdiffrast submodule update --init --recursive
+[ 1002.9] Cloning into '/ext/nvdiffrast'...
+Note: switching to 'v0.4.0'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 253ac4f Major update to documentation
+
+[ 1002.9] $ pip install -q --no-build-isolation /ext/nvdiffrast
+[ 1037.1] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+
+[ 1037.1] STATUS running building o-voxel (CUDA)
+[ 1037.1] $ pip install -q --no-build-isolation /t2/o-voxel
+[ 1101.8] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+
+[ 1106.3] STATUS running loading TRELLIS.2
+[ 1214.0] STATUS running generating 1/2 (photoA.webp)
+[ 1349.7] STATUS running exporting 1/2
+[ 1422.2] STATUS running generating 2/2 (sheet_left_AI.webp)
+[ 1539.6] STATUS running exporting 2/2
+[ 1603.4] STATUS done finished

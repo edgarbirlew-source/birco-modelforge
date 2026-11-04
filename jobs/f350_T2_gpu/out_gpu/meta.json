@@ -12,29 +12,47 @@
   "t2_texture_size": 2048,
   "seed": 1234,
   "device": "gpu",
-  "gpu_attempt": 3
+  "gpu_attempt": 4
  },
  "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted",
- "create_tries": [
-  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
-  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
-  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
-  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n"
- ],
+ "create_tries": [],
  "cloud": "COMMUNITY",
- "pod_id": "rmhv3jbf96ilxe",
- "gpu": "NVIDIA A100 80GB PCIe",
- "usd_per_hour": 1.19,
- "job_uploaded_s": 156.9,
+ "pod_id": "wi10zv2roaycq8",
+ "gpu": "NVIDIA L40S",
+ "usd_per_hour": 0.79,
+ "job_uploaded_s": 19.3,
  "image_encoder": "camenduru/dinov3-vitl16-pretrain-lvd1689m",
  "background_remover": "ZhengPeng7/BiRefNet",
  "image_encoder_upstream": "facebook/dinov3-vitl16-pretrain-lvd1689m",
  "background_remover_upstream": "briaai/RMBG-2.0",
- "pod_total_s": 302.4,
- "status": "failed",
- "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 189, in <module>\n    main()\n  File \"/pod_job.py\", line 88, in main\n    pod_trellis2.run(job, jd, OUT, status, log, sh, meta)\n  File \"/job/pod_trellis2.py\", line 72, in run\n    sh('git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout %s' % T2_COMMIT)\n  File \"/pod_job.py\", line 57, in sh\n    raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))\nRuntimeError: command failed (128): git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout 75fbf0183001ed9876c8dbb35de6b68552ee08bd\n",
+ "cuda_arch": "8.9",
+ "device": "NVIDIA L40S",
+ "code": "github.com/microsoft/TRELLIS.2@75fbf0183001ed9876c8dbb35de6b68552ee08bd",
+ "model": "microsoft/TRELLIS.2-4B",
+ "licence": "MIT (TRELLIS.2 code and weights); DINOv3 encoder under the DINOv3 licence",
+ "model_load_s": 107.7,
+ "trellis2": [
+  {
+   "input": "photoA.webp",
+   "pipeline_type": "1536_cascade",
+   "generate_s": 135.3,
+   "raw_faces": 10280494,
+   "export_s": 72.2,
+   "faces": 388309
+  },
+  {
+   "input": "sheet_left_AI.webp",
+   "pipeline_type": "1536_cascade",
+   "generate_s": 115.5,
+   "raw_faces": 25881846,
+   "export_s": 63.4,
+   "faces": 398003
+  }
+ ],
+ "pod_total_s": 1603.4,
+ "status": "done",
  "pod_deleted": true,
- "pod_lifetime_s": 450.7,
- "cost_usd_estimate": 0.149,
- "finished_utc": "2026-11-04T11:47:27Z"
+ "pod_lifetime_s": 1692.3,
+ "cost_usd_estimate": 0.3714,
+ "finished_utc": "2026-11-04T12:17:06Z"
 }
