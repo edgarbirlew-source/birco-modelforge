@@ -62,7 +62,9 @@ def pack(d):
 
 
 def run(jid, d):
-    out = os.path.join(d, 'out_gpu'); os.makedirs(out, exist_ok=True)
+    out = os.path.join(d, 'out_gpu')
+    import shutil; shutil.rmtree(out, ignore_errors=True)   # a previous attempt's files must not mix into this one
+    os.makedirs(out, exist_ok=True)
     job = json.load(open(os.path.join(d, 'job.json')))
     pod = None; t0 = time.time(); meta = {'job': job, 'key_check': KEY_CHECK}
     try:
@@ -153,6 +155,11 @@ def run(jid, d):
             meta['cost_usd_estimate'] = round(meta['usd_per_hour'] * secs / 3600, 4)
         meta['finished_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
         json.dump(meta, open(os.path.join(out, 'meta.json'), 'w'), indent=1)
+        # running ledger of every paid attempt, kept outside out_gpu so the monthly spend can be totalled
+        rec = {k: meta.get(k) for k in ('pod_id', 'gpu', 'cloud', 'usd_per_hour', 'pod_lifetime_s', 'cost_usd_estimate', 'status', 'finished_utc')}
+        rec.update(attempt=job.get('gpu_attempt', 1), error=(meta.get('error') or '')[:200])
+        with open(os.path.join(d, 'gpu_attempts.jsonl'), 'a') as f:
+            f.write(json.dumps(rec) + '\n')
         print(jid, meta['status'], meta.get('cost_usd_estimate'), meta.get('error', '')[:300], flush=True)
 
 

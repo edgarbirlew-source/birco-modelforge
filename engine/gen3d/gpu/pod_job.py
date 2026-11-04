@@ -91,8 +91,9 @@ def main():
         sh('pip install -q --no-build-isolation .', cwd='/hy/hy3dgen/texgen/custom_rasterizer')
         dr = '/hy/hy3dgen/texgen/differentiable_renderer'
         # older Hunyuan3D-2 commits ship compile_mesh_painter.sh; the pinned one builds with setup.py (as its README says)
-        sh('bash compile_mesh_painter.sh' if os.path.exists(dr + '/compile_mesh_painter.sh') else 'python setup.py install', cwd=dr)
+        sh('bash compile_mesh_painter.sh' if os.path.exists(dr + '/compile_mesh_painter.sh') else 'python setup.py build_ext --inplace', cwd=dr)   # mesh_render imports .mesh_processor from the package folder
 
+    sys.path.insert(0, '/hy')   # the legacy editable install is not always on the path
     import torch
     from PIL import Image
     from hy3dgen.rembg import BackgroundRemover
