@@ -66,14 +66,29 @@ def r006_open(parts, **_):
     return out
 
 
+def _knives(m):
+    if len(m.faces) < 2: return 0
+    return int((m.face_adjacency_angles > np.radians(KNIFE_DEG)).sum())
+
+
 def fix_r006(parts, issues):
+    """fill small holes, one welded piece at a time. Transfer-test lesson (Chevy, unseen): a small boundary loop on a
+    single-sided panel is the panel's outline, not a hole, and filling it folds a cap back onto the panel (128 new
+    knife edges). So a piece is filled only if the fill adds no knife edge and leaves fewer loops."""
     log = []
     for n in sorted({i['parts'][0] for i in issues if i['repairable']}):
-        p = parts[n]; w = p.welded.copy(); before = len(boundary_loops(w))
-        trimesh.repair.fill_holes(w)
-        after = len(boundary_loops(w))
-        if after < before:
-            p.set_mesh(with_material(w, p.mesh)); log.append(dict(rule='MF-R006', part=n, loops_before=before, loops_after=after))
+        p = parts[n]; pieces = p.welded.split(only_watertight=False, repair=False); out = []; filled = 0; refused = 0
+        for c in pieces:
+            lb = boundary_loops(c)
+            if not lb or min(x[1] for x in lb) > HOLE_PERIM: out.append(c); continue
+            w = c.copy(); trimesh.repair.fill_holes(w)
+            if len(boundary_loops(w)) < len(lb) and _knives(w) <= _knives(c):
+                out.append(w); filled += len(lb) - len(boundary_loops(w))
+            else:
+                out.append(c); refused += 1
+        if filled:
+            p.set_mesh(with_material(trimesh.util.concatenate(out), p.mesh))
+        log.append(dict(rule='MF-R006', part=n, loops_filled=filled, pieces_refused=refused))
     return log
 
 
@@ -117,7 +132,7 @@ def r008_floating(parts, **_):
     tb = allm.triangles.min(1), allm.triangles.max(1)
     for n, p in parts.items():
         if n.startswith(WHEEL_PREFIX): continue
-        cs = p.welded.split(only_watertight=False)
+        cs = p.welded.split(only_watertight=False, repair=False)
         if len(cs) < 2: continue
         tot = sum(c.area for c in cs)
         pi = names.index(n)
@@ -144,7 +159,7 @@ def fix_r008(parts, issues):
     for i in issues:
         if i['repairable']: by[i['parts'][0]].append(np.array(i['where']))
     for n, cents in by.items():
-        p = parts[n]; cs = p.welded.split(only_watertight=False)
+        p = parts[n]; cs = p.welded.split(only_watertight=False, repair=False)
         keep = [c for c in cs if not any(np.linalg.norm(c.centroid - w) < 1e-3 for w in cents)]
         if len(keep) < len(cs):
             p.set_mesh(with_material(trimesh.util.concatenate(keep), p.mesh)); log.append(dict(rule='MF-R008', part=n, removed=len(cs) - len(keep)))

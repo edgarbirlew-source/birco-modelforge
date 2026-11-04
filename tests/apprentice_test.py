@@ -37,7 +37,7 @@ tri_touch = trimesh.Trimesh([[0.25, 0, 0], [0.27, 0, 0], [0.25, 0.02, 0]], [[0, 
 parts = {'trim': Part('trim', trimesh.util.concatenate([big, tri_far, tri_touch]))}
 iss = R.r008_floating(parts)
 ok('R008 flags only the free-floating piece', len(iss) == 1 and abs(iss[0]['where'][0] - 0.357) < 0.01, [i['where'] for i in iss])
-R.fix_r008(parts, iss); ok('R008 removes it, keeps the touching piece', len(parts['trim'].welded.split(only_watertight=False)) == 2)
+R.fix_r008(parts, iss); ok('R008 removes it, keeps the touching piece', len(parts['trim'].welded.split(only_watertight=False, repair=False)) == 2)
 
 # MF-R009 overlap, both directions; the hidden part gives way
 cover = box([0.6, 0.04, 0.6], [0, 0.30, 0], 'cover', 2)        # visible panel on top
