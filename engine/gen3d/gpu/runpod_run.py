@@ -10,8 +10,8 @@ import base64, io, json, os, secrets, sys, tarfile, time, urllib.request, urllib
 API = 'https://rest.runpod.io/v1'
 KEY = os.environ.get('RUNPOD_API_KEY', '').strip()   # a pasted secret can carry a newline or spaces
 IMAGE = 'runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04'
-GPUS = ['NVIDIA RTX A5000', 'NVIDIA L4', 'NVIDIA RTX A4500', 'NVIDIA RTX 4000 Ada Generation', 'NVIDIA GeForce RTX 3090',
-        'NVIDIA RTX A6000', 'NVIDIA A40', 'NVIDIA L40S', 'NVIDIA GeForce RTX 4090']   # all >= 20 GB (shape + texture needs ~16 GB)
+GPUS = ['NVIDIA GeForce RTX 3090', 'NVIDIA RTX A5000', 'NVIDIA RTX 4000 Ada Generation', 'NVIDIA RTX A4500', 'NVIDIA L4',
+        'NVIDIA GeForce RTX 4090', 'NVIDIA RTX A6000', 'NVIDIA A40', 'NVIDIA L40S']   # cheapest first; all >= 20 GB (shape + texture needs ~16 GB)
 HY_COMMIT = 'f8db63096c8282cb27354314d896feba5ba6ff8a'   # same Hunyuan3D-2 source as the CPU runs
 MAX_POD_S = 5400                                           # hard lifetime: 90 min, then the pod removes itself
 UA = 'birco-modelforge-gen3d/1.0'   # Cloudflare in front of RunPod rejects the default Python-urllib agent (error 1010)
