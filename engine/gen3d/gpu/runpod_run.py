@@ -10,7 +10,8 @@ import base64, io, json, os, secrets, sys, tarfile, time, urllib.request, urllib
 API = 'https://rest.runpod.io/v1'
 KEY = os.environ.get('RUNPOD_API_KEY', '').strip()   # a pasted secret can carry a newline or spaces
 IMAGE = 'runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04'
-GPUS = ['NVIDIA RTX A5000', 'NVIDIA L4', 'NVIDIA RTX A6000', 'NVIDIA L40S', 'NVIDIA GeForce RTX 4090']
+GPUS = ['NVIDIA RTX A5000', 'NVIDIA L4', 'NVIDIA RTX A4500', 'NVIDIA RTX 4000 Ada Generation', 'NVIDIA GeForce RTX 3090',
+        'NVIDIA RTX A6000', 'NVIDIA A40', 'NVIDIA L40S', 'NVIDIA GeForce RTX 4090']   # all >= 20 GB (shape + texture needs ~16 GB)
 HY_COMMIT = 'f8db63096c8282cb27354314d896feba5ba6ff8a'   # same Hunyuan3D-2 source as the CPU runs
 MAX_POD_S = 5400                                           # hard lifetime: 90 min, then the pod removes itself
 UA = 'birco-modelforge-gen3d/1.0'   # Cloudflare in front of RunPod rejects the default Python-urllib agent (error 1010)
@@ -74,7 +75,25 @@ def run(jid, d):
                 'ports': ['8000/http'],
                 'env': env,
                 'dockerStartCmd': ['bash', '-c', 'echo "$POD_PY_B64" | base64 -d > /pod_job.py && python /pod_job.py']}
-        pod = call('POST', '/pods', body)
+        # GPUs come and go: try secure then community cloud, three rounds a minute apart
+        clouds = [body['cloudType']] + [c for c in ('SECURE', 'COMMUNITY') if c != body['cloudType']]
+        tries = []
+        for rnd in range(3):
+            for c in clouds:
+                body['cloudType'] = c
+                try:
+                    pod = call('POST', '/pods', body); break
+                except RuntimeError as e:
+                    tries.append('%s: %s' % (c, str(e)[:160]))
+                    if 'no instances' not in str(e).lower():
+                        raise
+            if pod:
+                break
+            time.sleep(60)
+        meta['create_tries'] = tries
+        if not pod:
+            raise RuntimeError('no GPU available after %d tries' % len(tries))
+        meta['cloud'] = body['cloudType']
         pid = pod['id']; price = float(pod.get('costPerHr') or 0)
         meta.update(pod_id=pid, gpu=pod.get('machine', {}).get('gpuTypeId') or pod.get('gpuTypeId'), usd_per_hour=price)
         print(jid, 'pod', pid, 'price/h', price, flush=True)
