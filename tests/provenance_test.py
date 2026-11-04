@@ -33,6 +33,15 @@ for ap, op in pairs:
     def flux(a, o): a['parameters'][k]['evidence'] = 'inferred'; a['parameters'][k]['source'] = 'scaled from a Flux render of the truck'
     def chat(a, o): a['parameters'][k]['evidence'] = 'inferred'; a['parameters'][k]['source'] = 'ChatGPT estimated 3.2 m'
     def depth(a, o): o['points'][pt]['what'] = 'corner from a neural monocular depth map'
+    hidden = ['read off the 3D model', 'scale taken from the reference image', 'estimated at 3.2 m', 'from the sheet', 'looks about right',
+              'the viewer shows 3.1 m', 'copied from the downloaded file', 'per the picture of the truck', 'typical for this class', 'from the preview']
+    for i, h in enumerate(hidden):
+        def hid(a, o, h=h): a['parameters'][k]['evidence'] = 'inferred'; a['parameters'][k]['source'] = h
+        seeded(f'MF-T26 hidden provenance {i+1}: {h!r}', hid, 'allow-list')
+    def asm_measured(a, o): a['parameters'][k]['evidence'] = 'measured'; a['parameters'][k]['source'] = 'assumed 1.9 m'
+    seeded('MF-T26 assumption cannot back a measured value', asm_measured, 'allow-list')
+    def owner_ok(a, o): a['parameters'][k]['evidence'] = 'measured'; a['parameters'][k]['source'] = 'owner tape measure, 2026-11-04'
+    a2, o2 = copy.deepcopy(A), copy.deepcopy(O); owner_ok(a2, o2); t(f'{tag}: owner measurement passes the allow-list', not check(a2, o2)[0])
     seeded('MF-T25 Flux render as a dimension source', flux, k)
     seeded('MF-T25 chat assistant estimate as a dimension source', chat, k)
     seeded('MF-T25 neural depth map in landmark text', depth, pt)

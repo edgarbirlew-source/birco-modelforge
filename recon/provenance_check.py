@@ -6,6 +6,8 @@ Pure JSON, no mesh libraries. Input: the assembly record (record()['parameters']
   - AI-derived (the source text names an AI generator, AI render or generated reference sheet),
   - labelled 'measured' without any traceable source, or
   - a landmark whose evidence class does not match its photo observations.
+MF-T26: sources must also pass an allow-list (see BASIS): name a photo mark, published spec or owner measurement
+(or, for 'inferred' only, a declared assumption). The deny-list above is kept as a second net.
 Allowed evidence classes for parameters: measured | inferred | unknown. 'inferred' and 'unknown' are fine (they are
 flagged, not passed off as measured) but must still not rest on an AI-derived basis.
 """
@@ -19,12 +21,50 @@ AI_MARK = re.compile(r'(\bai\b|\ba\.i\.|artificial|trellis|hunyuan|triposr|tripo
                      r'text[- ]to[- ]3d|image[- ]to[- ]3d|\bgan\b|hallucinat|\bml model)', re.I)
 
 
+# MF-T26 allow-list: a dimension source must NAME a traceable basis, not merely avoid naming an AI tool.
+#   photo_mark  - a mark/landmark/observation on a listed source photo (photo A/B, "(A, both sides)", "two views", "G1 hub")
+#   published   - a published specification (manufacturer spec, VIN decode, published width/length)
+#   owner       - a measurement taken by the owner (tape measure etc.)
+#   assumption  - an explicitly declared assumption; allowed ONLY on 'inferred' dimensions, never on 'measured'
+BASIS = {
+    'photo_mark': re.compile(r'(\bphotos?\s+[A-Z]\b|\(\s*[A-Z]\s*[,)]|\(\s*[A-Z],|\b(one|two|both) views?\b|\bviews?\s*\(|\bmarks?\b|\bG[123]\s+(hub|plane|solve)|\bG1\b|\b[A-Z] only\b)'),
+    'published': re.compile(r'\bpublished\b|\bmanufacturer spec|\bOEM spec|\bVIN decode'),
+    'owner': re.compile(r'\bowner[- ](measure|tape)|\bmeasured by (the )?owner|\btape[- ]measure'),
+    'assumption': re.compile(r'\bassum(ed|ption)\b'),
+}
+
+
+# Media that are never a basis on their own (a source that names one of these and no photo mark/spec/owner measurement fails).
+UNSOURCED_MEDIUM = re.compile(r'\b(model|mesh|render|image|picture|sheet|preview|viewer|file|typical|estimat\w*|looks?|guess\w*|about)\b', re.I)
+STOP = {'the', 'and', 'with', 'from', 'one', 'two', 'both', 'view', 'views', 'mark', 'marks', 'at', 'of', 'a', 'to', 'in', 'on', 'x', 'y', 'z'}
+
+
+def _words(t):
+    return {w[:-1] if w.endswith('s') and len(w) > 4 else w for w in re.findall(r'[a-z]+', (t or '').lower())} - STOP
+
+
+def landmark_match(text, points):
+    """a legacy free-text source counts as a photo mark when it shares >= 2 content words with one named landmark
+    (name + 'what' text) and names no unsourced medium"""
+    if UNSOURCED_MEDIUM.search(text or ''): return None
+    tw = _words(text)
+    for n, p in (points or {}).items():
+        if len(tw & _words(n.replace('_', ' ') + ' ' + (p.get('what') or ''))) >= 2: return n
+    return None
+
+
+def basis_kinds(text, points=None):
+    k = [k for k, rx in BASIS.items() if rx.search(text or '')]
+    if 'photo_mark' not in k and landmark_match(text, points): k.append('photo_mark')
+    return sorted(k)
+
+
 def ai_basis(text):
     m = AI_MARK.search(text or '')
     return m.group(0) if m else None
 
 
-def check_parameters(params):
+def check_parameters(params, points=None):
     v = []
     for name, p in params.items():
         ev = p.get('evidence'); src = (p.get('source') or '').strip()
@@ -32,6 +72,11 @@ def check_parameters(params):
         if ev != 'unknown' and not src: v.append({'item': name, 'problem': f'{ev} dimension has no stated source'})
         hit = ai_basis(src)
         if hit: v.append({'item': name, 'problem': f'AI-derived basis ({hit!r}) in source: {src[:80]}'})
+        if ev != 'unknown' and src:
+            kinds = basis_kinds(src, points)
+            ok = [k for k in kinds if k != 'assumption'] or (['assumption'] if ev == 'inferred' and 'assumption' in kinds else [])
+            if not ok: v.append({'item': name, 'problem': f'allow-list: source names no photo mark, published spec or owner measurement'
+                                 + (' (an assumption cannot back a measured value)' if ev == 'measured' and 'assumption' in kinds else '') + f': {src[:80]}'})
     return v
 
 
@@ -62,7 +107,7 @@ def check_points(points, photos):
 def check(assembly_record, object_record):
     """returns (violations, summary)"""
     photos = object_record.get('sources', {}).get('photos', {})
-    v = check_parameters(assembly_record.get('parameters', {})) + check_components(assembly_record.get('components', {})) \
+    v = check_parameters(assembly_record.get('parameters', {}), object_record.get('points', {})) + check_components(assembly_record.get('components', {})) \
         + check_points(object_record.get('points', {}), photos)
     for ph, d in photos.items():
         if not d.get('drive_id') and not d.get('file'): v.append({'item': 'photo ' + ph, 'problem': 'source photo has no file or drive id'})
