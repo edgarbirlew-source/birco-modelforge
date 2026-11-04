@@ -10,11 +10,11 @@
   "seed": 1234,
   "device": "gpu",
   "texture": true,
-  "gpu_attempt": 6
+  "gpu_attempt": 7
  },
  "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted",
  "status": "failed",
- "error": "POST /pods -> HTTP 500: {\"error\":\"create pod: unmarshal to struct { Errors []struct { Message string }; Data json.RawMessage }: invalid character 'I' looking for beginning of value\",\"status\":500}\n",
- "pod_lifetime_s": 1.0,
- "finished_utc": "2026-11-04T00:28:40Z"
+ "error": "POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\",\"status\":500}\n",
+ "pod_lifetime_s": 0.9,
+ "finished_utc": "2026-11-04T00:30:04Z"
 }
