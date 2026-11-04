@@ -1,0 +1,20 @@
+{
+ "id": "f350_SHEET4L_gpu",
+ "model": "hunyuan3d_2mv",
+ "views": {
+  "front": "sheet_front.png",
+  "back": "sheet_back.png",
+  "left": "sheet_left.png",
+  "right": "sheet_right.png"
+ },
+ "source": "AI-GENERATED reference sheet supplied by the owner 2026-11-03 (intact front, rear, left, right panels). The sheet draws the truck about 18% short for its height (side silhouette height/length 0.34 vs 0.288 for G3, which is built from the real photos and the published 79.9 in width), while its front view agrees with G3 (0.70 vs 0.71). Side views here are stretched horizontally x1.174 (left) and x1.184 (right) to the G3 ratio. Not photographs.",
+ "seed": 1234,
+ "view_scale_x": {
+  "left": 1.174,
+  "right": 1.184
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 150000
+}
