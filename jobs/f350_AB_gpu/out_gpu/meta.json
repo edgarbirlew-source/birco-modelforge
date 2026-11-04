@@ -10,11 +10,11 @@
   "seed": 1234,
   "device": "gpu",
   "texture": true,
-  "gpu_attempt": 5
+  "gpu_attempt": 6
  },
- "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: GET /pods -> HTTP 401: ; graphql bearer: HTTP 401 {\"error\":{}}; graphql api_key: HTTP 401 {\"error\":{}}",
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted",
  "status": "failed",
- "error": "POST /pods -> HTTP 401: ",
- "pod_lifetime_s": 0.8,
- "finished_utc": "2026-11-03T23:42:21Z"
+ "error": "POST /pods -> HTTP 500: {\"error\":\"create pod: unmarshal to struct { Errors []struct { Message string }; Data json.RawMessage }: invalid character 'I' looking for beginning of value\",\"status\":500}\n",
+ "pod_lifetime_s": 1.0,
+ "finished_utc": "2026-11-04T00:28:40Z"
 }
