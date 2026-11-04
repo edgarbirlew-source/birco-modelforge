@@ -85,7 +85,7 @@ def main():
     sh('git clone https://github.com/Tencent/Hunyuan3D-2 /hy && git -C /hy checkout %s' % commit)
     # same library versions as the CPU runs; newer diffusers needs a newer torch than the pod image has
     open('/constraints.txt', 'w').write('diffusers==0.31.0\ntransformers==4.48.3\naccelerate==1.2.1\n'
-                                        'huggingface-hub==0.27.1\nnumpy<2\ntorch==2.4.1\ntorchvision==0.19.1\n')
+                                        'huggingface-hub==0.27.1\nnumpy<2\npymeshlab==2023.12.post3\ntorch==2.4.1\ntorchvision==0.19.1\n')
     sh('pip install -q -r requirements.txt -c /constraints.txt', cwd='/hy')
     sh('pip install -q -e .', cwd='/hy')
     texture = job.get('texture', True)
@@ -132,7 +132,17 @@ def main():
     octree = job.get('gpu_octree_resolution', 384)
     mesh = pipe(image=cond, num_inference_steps=steps, octree_resolution=octree, num_chunks=200000,
                 generator=torch.manual_seed(job.get('seed', 1234)), output_type='trimesh')[0]
-    mesh = DegenerateFaceRemover()(FloaterRemover()(mesh))
+    mesh.export(os.path.join(OUT, 'mesh_raw.glb'))   # keep the raw result whatever happens next
+    try:
+        mesh = DegenerateFaceRemover()(FloaterRemover()(mesh))
+        meta['cleanup'] = 'pymeshlab floater + degenerate-face removal'
+    except Exception as e:
+        # fallback: keep the large connected parts with trimesh only
+        parts = mesh.split(only_watertight=False)
+        big = max(len(p.faces) for p in parts)
+        import trimesh
+        mesh = trimesh.util.concatenate([p for p in parts if len(p.faces) >= 0.01 * big])
+        meta['cleanup'] = 'trimesh fallback (pymeshlab failed: %s)' % str(e)[:120]
     meta.update(shape_s=round(time.time() - t, 1), steps=steps, octree_resolution=octree)
     mesh.export(os.path.join(OUT, 'mesh.glb'))
     meta['mesh'] = {'vertices': int(len(mesh.vertices)), 'faces': int(len(mesh.faces)),
