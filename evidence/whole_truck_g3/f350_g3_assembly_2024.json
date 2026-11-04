@@ -1550,137 +1550,387 @@
   "cab_half_width": {
    "value": 1.0135,
    "evidence": "measured",
-   "source": "mean x of the cab-side plane points (G1), scaled by the published 79.9 in width prior"
+   "source": "mean x of the cab-side plane points (G1), scaled by the published 79.9 in width prior",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "mean x of the cab-side plane points (G1), scaled by the published 79.9 in width prior"
+    },
+    {
+     "kind": "published",
+     "ref": "mean x of the cab-side plane points (G1), scaled by the published 79.9 in width prior"
+    }
+   ]
   },
   "belt_y": {
    "value": 0.9423,
    "evidence": "measured",
-   "source": "front/rear door glass bottom corners"
+   "source": "front/rear door glass bottom corners",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "front/rear door glass bottom corners"
+    }
+   ]
   },
   "lower_crease_y_front": {
    "value": 0.4134,
    "evidence": "measured",
-   "source": "front door gap at the lower crease"
+   "source": "front door gap at the lower crease",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "front door gap at the lower crease"
+    }
+   ]
   },
   "lower_crease_y_rear": {
    "value": 0.445,
    "evidence": "measured",
-   "source": "rear door gap at the lower crease"
+   "source": "rear door gap at the lower crease",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "rear door gap at the lower crease"
+    }
+   ]
   },
   "rocker_y": {
    "value": 0.0713,
    "evidence": "inferred",
-   "source": "assumed 10 cm above the running-board ends (rocker not marked)"
+   "source": "assumed 10 cm above the running-board ends (rocker not marked)",
+   "basis": [
+    {
+     "kind": "assumption",
+     "ref": "assumed 10 cm above the running-board ends (rocker not marked)"
+    }
+   ]
   },
   "front_face_z": {
    "value": -0.7867,
    "evidence": "measured",
-   "source": "grille opening corners (A, both sides)"
+   "source": "grille opening corners (A, both sides)",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "grille opening corners (A, both sides)"
+    }
+   ]
   },
   "grille_bottom_y": {
    "value": 0.3996,
    "evidence": "inferred",
-   "source": "grille opening bottom corner (A, one side + assumption)"
+   "source": "grille opening bottom corner (A, one side + assumption)",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "grille opening bottom corner (A, one side + assumption)"
+    },
+    {
+     "kind": "assumption",
+     "ref": "grille opening bottom corner (A, one side + assumption)"
+    }
+   ]
   },
   "front_door_front_z": {
    "value": 0.6692,
    "evidence": "measured",
-   "source": "front door front gap"
+   "source": "front door front gap",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "front door front gap"
+    }
+   ]
   },
   "b_pillar_z": {
    "value": 1.8704,
    "evidence": "measured",
-   "source": "B-pillar gap at handle height"
+   "source": "B-pillar gap at handle height",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "B-pillar gap at handle height"
+    }
+   ]
   },
   "cab_rear_z": {
    "value": 2.8217,
    "evidence": "inferred",
-   "source": "midway between the rear door rear edge and the bed front (cab back not visible)"
+   "source": "midway between the rear door rear edge and the bed front (cab back not visible)",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "midway between the rear door rear edge and the bed front (cab back not visible)"
+    }
+   ]
   },
   "roof_y": {
    "value": 1.5192,
    "evidence": "measured",
-   "source": "cab roof lights (two views), lights taken as 2 cm proud of the roof"
+   "source": "cab roof lights (two views), lights taken as 2 cm proud of the roof",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "cab roof lights (two views), lights taken as 2 cm proud of the roof"
+    }
+   ]
   },
   "roof_edge_half_width": {
    "value": 0.8096,
    "evidence": "measured",
-   "source": "door glass top rear corners"
+   "source": "door glass top rear corners",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "door glass top rear corners"
+    }
+   ]
   },
   "bed_front_z": {
    "value": 2.8908,
    "evidence": "measured",
-   "source": "bed rail at the cab gap (two views)"
+   "source": "bed rail at the cab gap (two views)",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "bed rail at the cab gap (two views)"
+    }
+   ]
   },
   "bed_rear_z": {
    "value": 5.4396,
    "evidence": "inferred",
-   "source": "bed rail rear corner, one view (B) + bed-side-plane assumption"
+   "source": "bed rail rear corner, one view (B) + bed-side-plane assumption",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "B"
+     ],
+     "ref": "bed rail rear corner, one view (B) + bed-side-plane assumption"
+    },
+    {
+     "kind": "assumption",
+     "ref": "bed rail rear corner, one view (B) + bed-side-plane assumption"
+    }
+   ]
   },
   "bed_half_width": {
    "value": 0.9567,
    "evidence": "measured",
-   "source": "bed rail at the cab gap (two views)"
+   "source": "bed rail at the cab gap (two views)",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "bed rail at the cab gap (two views)"
+    }
+   ]
   },
   "bed_rail_y": {
    "value": 0.9685,
    "evidence": "measured",
-   "source": "bed rail front (two views) and rear (one view)"
+   "source": "bed rail front (two views) and rear (one view)",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "bed rail front (two views) and rear (one view)"
+    }
+   ]
   },
   "bed_bottom_y": {
    "value": 0.1491,
    "evidence": "inferred",
-   "source": "assumed 10 cm above the rear mud-flap bottom (bed sill not marked)"
+   "source": "assumed 10 cm above the rear mud-flap bottom (bed sill not marked)",
+   "basis": [
+    {
+     "kind": "assumption",
+     "ref": "assumed 10 cm above the rear mud-flap bottom (bed sill not marked)"
+    }
+   ]
   },
   "shell_roof_y": {
    "value": 1.4924,
    "evidence": "inferred",
-   "source": "shell roof edge marks (A only) + bed-side-plane assumption; crown above the edge unknown"
+   "source": "shell roof edge marks (A only) + bed-side-plane assumption; crown above the edge unknown",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "shell roof edge marks (A only) + bed-side-plane assumption; crown above the edge unknown"
+    },
+    {
+     "kind": "assumption",
+     "ref": "shell roof edge marks (A only) + bed-side-plane assumption; crown above the edge unknown"
+    }
+   ]
   },
   "tyre_radius_front_2024": {
    "value": 0.4047,
    "evidence": "measured",
-   "source": "mean of hub-to-tyre-top and hub-to-tyre-bottom in photo A at the solved hub depth (2 marks)"
+   "source": "mean of hub-to-tyre-top and hub-to-tyre-bottom in photo A at the solved hub depth (2 marks)",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "mean of hub-to-tyre-top and hub-to-tyre-bottom in photo A at the solved hub depth (2 marks)"
+    }
+   ]
   },
   "tyre_radius_rear_2024": {
    "value": 0.4147,
    "evidence": "measured",
-   "source": "mean of hub-to-tyre-top and hub-to-tyre-bottom in photo A at the solved hub depth (2 marks)"
+   "source": "mean of hub-to-tyre-top and hub-to-tyre-bottom in photo A at the solved hub depth (2 marks)",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "mean of hub-to-tyre-top and hub-to-tyre-bottom in photo A at the solved hub depth (2 marks)"
+    }
+   ]
   },
   "wheelbase": {
    "value": 4.379,
    "evidence": "inferred",
-   "source": "published 172.4 in (secondary source, not measured on the truck)"
+   "source": "published 172.4 in (secondary source, not measured on the truck)",
+   "basis": [
+    {
+     "kind": "published",
+     "ref": "published 172.4 in (secondary source, not measured on the truck)"
+    }
+   ]
   },
   "front_track_half_2024": {
    "value": 1.1279,
    "evidence": "measured",
-   "source": "G1 hub (A)"
+   "source": "G1 hub (A)",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "G1 hub (A)"
+    }
+   ]
   },
   "rear_track_half_2024": {
    "value": 1.3411,
    "evidence": "measured",
-   "source": "G1 hub (A), outer dual"
+   "source": "G1 hub (A), outer dual",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "G1 hub (A), outer dual"
+    }
+   ]
   },
   "tyre_centre_dy_front_2024": {
    "value": 0.0313,
    "evidence": "measured",
-   "source": "tyre centre height from the top/bottom midpoint, relative to the marked wheel-face centre"
+   "source": "tyre centre height from the top/bottom midpoint, relative to the marked wheel-face centre",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "tyre centre height from the top/bottom midpoint, relative to the marked wheel-face centre"
+    }
+   ]
   },
   "tyre_centre_dy_rear_2024": {
    "value": 0.0118,
    "evidence": "measured",
-   "source": "tyre centre height from the top/bottom midpoint, relative to the marked wheel-face centre"
+   "source": "tyre centre height from the top/bottom midpoint, relative to the marked wheel-face centre",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "tyre centre height from the top/bottom midpoint, relative to the marked wheel-face centre"
+    }
+   ]
   },
   "rim_radius_front_2024": {
    "value": 0.2197,
    "evidence": "measured",
-   "source": "hub to rim lip in photo A"
+   "source": "hub to rim lip in photo A",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "hub to rim lip in photo A"
+    }
+   ]
   },
   "shell_roof_edge_half_width": {
    "value": 0.9567,
    "evidence": "inferred",
-   "source": "same marks, x tied to the bed side"
+   "source": "same marks, x tied to the bed side",
+   "basis": [
+    {
+     "kind": "photo_mark",
+     "photos": [
+      "A"
+     ],
+     "ref": "same marks, x tied to the bed side"
+    }
+   ]
   }
  },
  "hood_parameters": {

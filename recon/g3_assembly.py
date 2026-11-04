@@ -209,6 +209,7 @@ if __name__ == '__main__':
         R['hood_fit_residual_medians'] = {k: round(float(np.median(np.abs(v))), 2) for k, v in asm.hood_res.items()}
         R['edit_tests'] = {'crown_only': {k: v for k, v in edit_hood(asm, {'crown_p': 1.0}).items() if k != 'hood'},
                            'widen_seam': {k: v for k, v in edit_hood(asm, {'seam_x1': 0.05}).items() if k != 'hood'}}
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from provenance_check import attach_basis; attach_basis(R['parameters'], cfg)  # MF-T27
         R['children_sources'] = {k: v['source'] for k, v in asm.children.items()}
         json.dump(R, open(os.path.join(out, f'f350_g3_assembly_{yr}.json'), 'w'), indent=1)
         print(cfg, len(R['components']), 'components;', len(R['interface_check']), 'interfaces; max gap',

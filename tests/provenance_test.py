@@ -19,8 +19,8 @@ for ap, op in pairs:
     A = json.load(open(ap)); O = json.load(open(op)); tag = os.path.basename(ap)
     v, s = check(A, O); t(f'{tag}: current record has no provenance violations', not v, v[:5]); print('  ', s)
 
-    def seeded(name, mutate, expect):
-        a, o = copy.deepcopy(A), copy.deepcopy(O); mutate(a, o); vv, _ = check(a, o)
+    def seeded(name, mutate, expect, strict=True):
+        a, o = copy.deepcopy(A), copy.deepcopy(O); mutate(a, o); vv, _ = check(a, o, strict)
         t(f'{tag}: seeded case fails - {name}', any(expect in x['item'] or expect in x['problem'] for x in vv), vv[:3])
     k = next(iter(A['parameters'])); pt = next(n for n, p in O['points'].items() if p['evidence'] == 'two_views')
     def ai_src(a, o): a['parameters'][k]['source'] = 'height read from the AI-generated reference sheet'
@@ -36,12 +36,26 @@ for ap, op in pairs:
     hidden = ['read off the 3D model', 'scale taken from the reference image', 'estimated at 3.2 m', 'from the sheet', 'looks about right',
               'the viewer shows 3.1 m', 'copied from the downloaded file', 'per the picture of the truck', 'typical for this class', 'from the preview']
     for i, h in enumerate(hidden):
-        def hid(a, o, h=h): a['parameters'][k]['evidence'] = 'inferred'; a['parameters'][k]['source'] = h
-        seeded(f'MF-T26 hidden provenance {i+1}: {h!r}', hid, 'allow-list')
-    def asm_measured(a, o): a['parameters'][k]['evidence'] = 'measured'; a['parameters'][k]['source'] = 'assumed 1.9 m'
-    seeded('MF-T26 assumption cannot back a measured value', asm_measured, 'allow-list')
+        def hid(a, o, h=h): a['parameters'][k]['evidence'] = 'inferred'; a['parameters'][k]['source'] = h; a['parameters'][k].pop('basis', None)
+        seeded(f'MF-T26 hidden provenance {i+1}: {h!r} (legacy heuristic path)', hid, 'allow-list', strict=False)
+        seeded(f'MF-T27 hidden provenance {i+1}: {h!r} (no basis, strict)', hid, 'basis')
+    def asm_measured(a, o): a['parameters'][k]['evidence'] = 'measured'; a['parameters'][k]['source'] = 'assumed 1.9 m'; a['parameters'][k].pop('basis', None)
+    seeded('MF-T26 assumption cannot back a measured value (legacy)', asm_measured, 'allow-list', strict=False)
     def owner_ok(a, o): a['parameters'][k]['evidence'] = 'measured'; a['parameters'][k]['source'] = 'owner tape measure, 2026-11-04'
     a2, o2 = copy.deepcopy(A), copy.deepcopy(O); owner_ok(a2, o2); t(f'{tag}: owner measurement passes the allow-list', not check(a2, o2)[0])
+    def setb(b, ev='measured'):
+        def f(a, o): a['parameters'][k]['evidence'] = ev; a['parameters'][k]['basis'] = b
+        return f
+    seeded('MF-T27 measured value with assumption-only basis', setb([{'kind': 'assumption', 'ref': 'assumed 1.9 m'}]), 'basis')
+    seeded('MF-T27 photo_mark naming an unlisted photo', setb([{'kind': 'photo_mark', 'photos': ['Z']}]), 'unknown photo')
+    seeded('MF-T27 photo_mark naming a landmark that does not exist', setb([{'kind': 'photo_mark', 'landmarks': ['no_such_point']}]), 'unknown photo')
+    seeded('MF-T27 photo_mark naming nothing', setb([{'kind': 'photo_mark'}]), 'names no photo')
+    seeded('MF-T27 published basis with empty ref', setb([{'kind': 'published', 'ref': ''}]), 'needs a ref')
+    seeded('MF-T27 AI generator in basis ref', setb([{'kind': 'published', 'ref': 'scaled from a TRELLIS mesh'}]), 'AI-derived')
+    seeded('MF-T27 invalid basis kind', setb([{'kind': 'vibes', 'ref': 'looks right'}]), 'kind')
+    seeded('MF-T27 empty basis list', setb([]), 'no structured basis')
+    def ok_lm(a, o): a['parameters'][k]['evidence'] = 'measured'; a['parameters'][k]['basis'] = [{'kind': 'photo_mark', 'landmarks': [pt], 'photos': ['A']}]
+    a3, o3 = copy.deepcopy(A), copy.deepcopy(O); ok_lm(a3, o3); t(f'{tag}: basis naming an existing landmark and photo passes', not check(a3, o3)[0], check(a3, o3)[0][:2])
     seeded('MF-T25 Flux render as a dimension source', flux, k)
     seeded('MF-T25 chat assistant estimate as a dimension source', chat, k)
     seeded('MF-T25 neural depth map in landmark text', depth, pt)
