@@ -58,7 +58,16 @@ def check():
               open(WD + '/check.json', 'w'))
 
 
-def run(job, jd, OUT, status, log, sh, meta):
+def run(job, jd, OUT, status, log, sh0, meta):
+    def sh(cmd, tries=4):
+        # community-cloud hosts sometimes lose DNS or drop downloads for a minute: retry network steps
+        for k in range(tries):
+            try:
+                return sh0(cmd)
+            except RuntimeError as e:
+                if k == tries - 1:
+                    raise
+                log('retrying in %d s after: %s' % (30 * (k + 1), str(e)[:200])); time.sleep(30 * (k + 1))
     status('checking TRELLIS.2 weights')
     sh('pip install -q "huggingface_hub>=0.34,<1.0" safetensors')
     sh('python %s check' % os.path.abspath(__file__))
@@ -69,12 +78,12 @@ def run(job, jd, OUT, status, log, sh, meta):
     meta.update(c)
 
     status('installing TRELLIS.2')
-    sh('git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout %s' % T2_COMMIT)
+    sh('rm -rf /t2 && git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout %s' % T2_COMMIT)
     # o-voxel's Eigen submodule lives on gitlab.com, whose clones sometimes die midway: retry, then fall back to the
     # Eigen 3.4.0 release archive (header-only, same major version)
     for k in range(3):
         try:
-            sh('git -C /t2 submodule update --init --recursive'); break
+            sh('git -C /t2 submodule update --init --recursive', tries=1); break
         except RuntimeError as e:
             log('submodule fetch failed (try %d): %s' % (k + 1, str(e)[:200])); time.sleep(20)
     else:
@@ -95,7 +104,7 @@ def run(job, jd, OUT, status, log, sh, meta):
     for name, (url, ref) in EXT.items():
         status('building %s (CUDA)' % name)
         d = '/ext/' + name
-        sh('git clone %s %s && git -C %s checkout %s && git -C %s submodule update --init --recursive' % (url, d, d, ref, d))
+        sh('rm -rf %s && git clone %s %s && git -C %s checkout %s && git -C %s submodule update --init --recursive' % (d, url, d, d, ref, d))
         sh('pip install -q --no-build-isolation %s' % d)
     status('building o-voxel (CUDA)')
     sh('pip install -q --no-build-isolation /t2/o-voxel')
