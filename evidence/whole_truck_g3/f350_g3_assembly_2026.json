@@ -1513,7 +1513,11 @@
      "photos": [
       "B"
      ],
-     "ref": "front/rear door glass bottom corners"
+     "ref": "front/rear door glass bottom corners",
+     "landmarks": [
+      "front_window_rear_bottom",
+      "rear_window_rear_bottom"
+     ]
     }
    ]
   },
@@ -1527,7 +1531,10 @@
      "photos": [
       "B"
      ],
-     "ref": "front door gap at the lower crease"
+     "ref": "front door gap at the lower crease",
+     "landmarks": [
+      "front_door_front_gap_at_crease"
+     ]
     }
    ]
   },
@@ -1541,7 +1548,10 @@
      "photos": [
       "B"
      ],
-     "ref": "rear door gap at the lower crease"
+     "ref": "rear door gap at the lower crease",
+     "landmarks": [
+      "rear_door_rear_gap_at_crease"
+     ]
     }
    ]
   },
@@ -1566,7 +1576,11 @@
      "photos": [
       "A"
      ],
-     "ref": "grille opening corners (A, both sides)"
+     "ref": "grille opening corners (A, both sides)",
+     "landmarks": [
+      "grille_opening_top_corner",
+      "grille_opening_bottom_corner"
+     ]
     }
    ]
   },
@@ -1580,7 +1594,10 @@
      "photos": [
       "A"
      ],
-     "ref": "grille opening bottom corner (A, one side + assumption)"
+     "ref": "grille opening bottom corner (A, one side + assumption)",
+     "landmarks": [
+      "grille_opening_bottom_corner"
+     ]
     },
     {
      "kind": "assumption",
@@ -1598,7 +1615,10 @@
      "photos": [
       "B"
      ],
-     "ref": "front door front gap"
+     "ref": "front door front gap",
+     "landmarks": [
+      "front_door_front_gap_at_crease"
+     ]
     }
    ]
   },
@@ -1612,7 +1632,10 @@
      "photos": [
       "B"
      ],
-     "ref": "B-pillar gap at handle height"
+     "ref": "B-pillar gap at handle height",
+     "landmarks": [
+      "b_pillar_gap_at_handle"
+     ]
     }
    ]
   },
@@ -1640,7 +1663,12 @@
      "photos": [
       "B"
      ],
-     "ref": "cab roof lights (two views), lights taken as 2 cm proud of the roof"
+     "ref": "cab roof lights (two views), lights taken as 2 cm proud of the roof",
+     "landmarks": [
+      "roof_light_outer",
+      "roof_light_inner",
+      "roof_light_centre"
+     ]
     }
    ]
   },
@@ -1654,7 +1682,11 @@
      "photos": [
       "B"
      ],
-     "ref": "door glass top rear corners"
+     "ref": "door glass top rear corners",
+     "landmarks": [
+      "front_window_rear_top",
+      "rear_window_rear_top"
+     ]
     }
    ]
   },
@@ -1668,7 +1700,10 @@
      "photos": [
       "B"
      ],
-     "ref": "bed rail at the cab gap (two views)"
+     "ref": "bed rail at the cab gap (two views)",
+     "landmarks": [
+      "bed_rail_front_top"
+     ]
     }
    ]
   },
@@ -1682,7 +1717,10 @@
      "photos": [
       "B"
      ],
-     "ref": "bed rail rear corner, one view (B) + bed-side-plane assumption"
+     "ref": "bed rail rear corner, one view (B) + bed-side-plane assumption",
+     "landmarks": [
+      "bed_rail_rear_top"
+     ]
     },
     {
      "kind": "assumption",
@@ -1700,7 +1738,10 @@
      "photos": [
       "B"
      ],
-     "ref": "bed rail at the cab gap (two views)"
+     "ref": "bed rail at the cab gap (two views)",
+     "landmarks": [
+      "bed_rail_front_top"
+     ]
     }
    ]
   },
@@ -1714,7 +1755,11 @@
      "photos": [
       "B"
      ],
-     "ref": "bed rail front (two views) and rear (one view)"
+     "ref": "bed rail front (two views) and rear (one view)",
+     "landmarks": [
+      "bed_rail_front_top",
+      "bed_rail_rear_top"
+     ]
     }
    ]
   },
@@ -1739,7 +1784,11 @@
      "photos": [
       "B"
      ],
-     "ref": "shell roof edge marks (A only) + bed-side-plane assumption; crown above the edge unknown"
+     "ref": "shell roof edge marks (A only) + bed-side-plane assumption; crown above the edge unknown",
+     "landmarks": [
+      "shell_roof_front_top",
+      "shell_roof_rear_top"
+     ]
     },
     {
      "kind": "assumption",
@@ -1866,7 +1915,11 @@
      "photos": [
       "B"
      ],
-     "ref": "same marks, x tied to the bed side"
+     "ref": "same marks, x tied to the bed side",
+     "landmarks": [
+      "shell_roof_front_top",
+      "shell_roof_rear_top"
+     ]
     }
    ]
   }
