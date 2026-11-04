@@ -5,7 +5,7 @@ A job is a GPU job when job.json has "device": "gpu". Results go to jobs/<id>/ou
 The API key comes only from the RUNPOD_API_KEY secret and is never printed. The pod is deleted in every case.
 Cost is recorded from the pod's own hourly price and its lifetime.
 """
-import base64, io, json, os, sys, tarfile, time, urllib.request, urllib.error
+import base64, io, json, os, secrets, sys, tarfile, time, urllib.request, urllib.error
 
 API = 'https://rest.runpod.io/v1'
 KEY = os.environ.get('RUNPOD_API_KEY', '').strip()   # a pasted secret can carry a newline or spaces
@@ -66,10 +66,9 @@ def run(jid, d):
     pod = None; t0 = time.time(); meta = {'job': job, 'key_check': KEY_CHECK}
     try:
         code = base64.b64encode(open(os.path.join(os.path.dirname(__file__), 'pod_job.py'), 'rb').read()).decode()
-        # one environment string must stay under Linux's 128 KiB limit, so the job travels in 60 kB pieces
-        blob = pack(d); parts = [blob[i:i + 60000] for i in range(0, len(blob), 60000)]
-        env = {'JOB_PARTS': str(len(parts)), 'HY_COMMIT': HY_COMMIT, 'MAX_POD_S': str(MAX_POD_S), 'POD_PY_B64': code}
-        env.update({'JOB_TGZ_B64_%d' % i: x for i, x in enumerate(parts)})
+        # RunPod's create call fails on large env values, so the job is uploaded to the pod once it is up
+        blob = base64.b64decode(pack(d)); token = secrets.token_urlsafe(24)
+        env = {'JOB_TOKEN': token, 'HY_COMMIT': HY_COMMIT, 'MAX_POD_S': str(MAX_POD_S), 'POD_PY_B64': code}
         body = {'name': 'modelforge-' + jid[:40], 'imageName': IMAGE, 'gpuTypeIds': GPUS, 'gpuCount': 1,
                 'cloudType': os.environ.get('RUNPOD_CLOUD', 'SECURE'), 'containerDiskInGb': 60, 'allowedCudaVersions': ['12.4', '12.5', '12.6', '12.7', '12.8', '12.9', '13.0'], 'volumeInGb': 0,
                 'ports': ['8000/http'],
@@ -82,7 +81,18 @@ def run(jid, d):
         if price and price * MAX_POD_S / 3600 > SPEND_GUARD_USD:
             raise RuntimeError('pod price %.2f/h could exceed the per-job guard of $%.2f' % (price, SPEND_GUARD_USD))
         base = 'https://%s-8000.proxy.runpod.net/' % pid
-        st = {}
+        st = {}; sent = False
+        while time.time() - t0 < MAX_POD_S and not sent:
+            time.sleep(15)
+            try:
+                r = urllib.request.Request(base + 'job.tgz?t=' + token, method='PUT', data=blob,
+                                           headers={'User-Agent': UA, 'Content-Type': 'application/gzip'})
+                with urllib.request.urlopen(r, timeout=120) as x:
+                    sent = x.status == 200
+                print(jid, round(time.time() - t0), 'job uploaded', flush=True)
+            except Exception as e:
+                print(jid, round(time.time() - t0), 'waiting for pod:', str(e)[:120], flush=True)
+        meta['job_uploaded_s'] = round(time.time() - t0, 1) if sent else None
         while time.time() - t0 < MAX_POD_S:
             time.sleep(30)
             try:

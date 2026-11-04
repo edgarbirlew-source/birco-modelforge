@@ -1,7 +1,7 @@
 """Runs INSIDE a RunPod GPU pod. Installs Hunyuan3D-2, generates shape (+ texture) for one job, serves results on :8000.
 
 Inputs (env):
-  JOB_PARTS, JOB_TGZ_B64_<i>   base64 of a tar.gz holding job.json and its images, split in pieces
+  JOB_TOKEN     one-time token; the Action uploads the job (tar.gz of job.json + images) with PUT /job.tgz?t=<token>
   HY_COMMIT     Tencent/Hunyuan3D-2 commit to install
 Outputs (served at http://<pod>:8000/): status.json (step, done/failed), log.txt, mesh.glb, textured.glb, meta.json.
 The pod never holds credentials: the GitHub Action polls this server, downloads the files and deletes the pod.
@@ -25,9 +25,28 @@ def log(msg):
         f.write('[%7.1f] %s\n' % (time.time() - T0, msg))
 
 
+JOB_TGZ = '/job.tgz'
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *a, **k):
+        super().__init__(*a, directory=OUT, **k)
+
+    def do_PUT(self):
+        # the job arrives here after the pod starts (RunPod rejects large env values), guarded by a one-time token
+        ok = self.path == '/job.tgz?t=' + os.environ.get('JOB_TOKEN', '') and os.environ.get('JOB_TOKEN') and not os.path.exists(JOB_TGZ)
+        if not ok:
+            self.send_response(403); self.end_headers(); return
+        n = int(self.headers.get('Content-Length', '0'))
+        data = self.rfile.read(n) if 0 < n < 50_000_000 else b''
+        if not data:
+            self.send_response(400); self.end_headers(); return
+        open(JOB_TGZ + '.part', 'wb').write(data); os.replace(JOB_TGZ + '.part', JOB_TGZ)
+        self.send_response(200); self.end_headers(); self.wfile.write(b'ok')
+
+
 def serve():
-    h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=OUT)
-    http.server.ThreadingHTTPServer(('0.0.0.0', 8000), h).serve_forever()
+    http.server.ThreadingHTTPServer(('0.0.0.0', 8000), Handler).serve_forever()
 
 
 def sh(cmd, cwd=None):
@@ -51,7 +70,14 @@ def main():
     status('unpacking job')
     jd = '/job'
     os.makedirs(jd, exist_ok=True)
-    tarfile.open(fileobj=io.BytesIO(base64.b64decode(''.join(os.environ['JOB_TGZ_B64_%d' % i] for i in range(int(os.environ['JOB_PARTS']))))), mode='r:gz').extractall(jd)
+    status('waiting for job upload')
+    t = time.time()
+    while not os.path.exists(JOB_TGZ):
+        if time.time() - t > 1200:
+            raise RuntimeError('no job was uploaded within 20 minutes')
+        time.sleep(2)
+    status('unpacking job')
+    tarfile.open(JOB_TGZ, mode='r:gz').extractall(jd)
     job = json.load(open(os.path.join(jd, 'job.json')))
     commit = os.environ.get('HY_COMMIT', 'main')
 
