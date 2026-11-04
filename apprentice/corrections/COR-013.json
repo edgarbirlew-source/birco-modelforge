@@ -1,0 +1,41 @@
+{
+ "id": "COR-013",
+ "title": "C4 drifted toward a Defender/generic SUV",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "C4",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Edgar 19:13Z \"STOP FRONT-END DESIGN DRIFT\"",
+ "requested_result": "Keep the truck identity; change only what the photos support",
+ "defect_category": "unwanted_changes",
+ "affected_geometry": [
+  "grille surround",
+  "headlights"
+ ],
+ "root_cause": {
+  "text": "lamps set 14 cm back and grille surround deepened 16 cm to fit a new component",
+  "established": true
+ },
+ "before_after": {
+  "lamp_setback_cm": 14,
+  "surround_deepened_cm": 16
+ },
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R013"
+ ],
+ "rule_change": "every pass declares a change set; any other part that differs from the baseline is restored",
+ "test_f350": "R013 tests; transfer test",
+ "test_unseen": null,
+ "confidence": "high",
+ "applicability": "any revision of any asset",
+ "limitations": "cannot judge whether a change inside the set is good",
+ "sources": [
+  "docs/F350_C4.md",
+  "memory: identity lock"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

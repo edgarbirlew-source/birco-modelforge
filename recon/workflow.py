@@ -112,6 +112,22 @@ def run_object(job, out):
             'unavailable': ['concave detail no view shows (drawer recesses, seat dish)', 'materials (geometry only)', 'perspective correction (photos must be near-orthographic)']}
 
 
+def apprentice_pass(out, job):
+    """step 3-7 of the generation loop: apply the validated Apprentice rules to every model this run wrote, repair what
+    is safe, and keep the rest as the owner's review list. The original GLB is left as it is; the checked one is
+    written next to it as <name>_apprentice.glb with <name>_apprentice.json."""
+    sys.path.insert(0, os.path.join(HERE, '..'))
+    from engine.apprentice.pipeline import run as arun
+    res = {}
+    for f in sorted(os.listdir(out)):
+        if not f.endswith('.glb') or f.endswith('_apprentice.glb'): continue
+        src = os.path.join(out, f); stem = src[:-4]
+        r = arun(src, stem + '_apprentice.glb', stem + '_apprentice.json', repair=job.get('apprentice_repair', True))
+        res[f] = dict(output=os.path.basename(stem) + '_apprentice.glb', engine_commit=r['engine_commit'], counts=r['counts'],
+                      repairs=len(r['repairs']), owner_review=len(r['owner_review']))
+    return res
+
+
 def run(job, out):
     os.makedirs(out, exist_ok=True); cat = job['category']
     if cat == 'vehicle':
@@ -138,6 +154,8 @@ def run(job, out):
     else:
         raise ValueError(f'unknown category {cat}')
     rep = dict(category=cat, asset=job.get('asset'), **rep)
+    if job.get('apprentice', True) and cat != 'room' and cat != 'scenery':
+        rep['apprentice'] = apprentice_pass(out, job)
     json.dump(rep, open(os.path.join(out, 'workflow_report.json'), 'w'), indent=1, default=float)
     return rep
 

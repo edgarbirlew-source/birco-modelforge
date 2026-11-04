@@ -1,0 +1,38 @@
+{
+ "id": "COR-025",
+ "title": "Fragments removed before welding opened 6 holes",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "C6 draft",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "n/a",
+ "requested_result": "judge after the weld",
+ "defect_category": "mesh_validity",
+ "affected_geometry": [
+  "window_frames"
+ ],
+ "root_cause": {
+  "text": "connectivity judged on the unwelded mesh",
+  "established": true
+ },
+ "before_after": {
+  "holes_opened": 6
+ },
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R008"
+ ],
+ "rule_change": "floating = welded component, small, and clear of everything",
+ "test_f350": "tests F350: window frames not flagged",
+ "test_unseen": null,
+ "confidence": "high",
+ "applicability": "any",
+ "limitations": "",
+ "sources": [
+  "docs/F350_C6.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

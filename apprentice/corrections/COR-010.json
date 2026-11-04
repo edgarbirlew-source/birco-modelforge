@@ -1,0 +1,39 @@
+{
+ "id": "COR-010",
+ "title": "Ten closed parts with inverted normals",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "Candidate C",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "mesh audit",
+ "requested_result": "outward normals",
+ "defect_category": "mesh_validity",
+ "affected_geometry": [
+  "10 parts"
+ ],
+ "root_cause": {
+  "text": "double flip after mirroring",
+  "established": true
+ },
+ "before_after": {
+  "before": 10,
+  "after": 0
+ },
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R010"
+ ],
+ "rule_change": "negative volume -> invert",
+ "test_f350": "R010 tests",
+ "test_unseen": null,
+ "confidence": "high",
+ "applicability": "closed parts",
+ "limitations": "open sheets cannot be judged",
+ "sources": [
+  "docs/F350_CLEANUP.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

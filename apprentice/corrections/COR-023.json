@@ -1,0 +1,42 @@
+{
+ "id": "COR-023",
+ "title": "Mirror arms at the wrong height; old mark was the foot",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "C5",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Edgar 20:45Z \"very close, but not approved\", eight items (6)",
+ "requested_result": "mirrors from photos",
+ "defect_category": "mirrors",
+ "affected_geometry": [
+  "mirror_L/R"
+ ],
+ "root_cause": {
+  "text": "mark on the foot, not the head",
+  "established": true
+ },
+ "before_after": {
+  "arm_root_y": [
+   0.86,
+   0.75
+  ]
+ },
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R014",
+  "MF-R016"
+ ],
+ "rule_change": "symmetry and attachment checks; the mirror shape itself is traced per vehicle",
+ "test_f350": "R014/R016 tests",
+ "test_unseen": null,
+ "confidence": "medium",
+ "applicability": "paired parts",
+ "limitations": "head depth inferred",
+ "sources": [
+  "docs/F350_C6.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

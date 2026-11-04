@@ -1,0 +1,39 @@
+{
+ "id": "COR-004",
+ "title": "Open strip between hood and fenders",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "Candidate C",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Owner review of C: open seams",
+ "requested_result": "Closed hood-to-fender shut lines",
+ "defect_category": "intersecting_or_disconnected_panels",
+ "affected_geometry": [
+  "hood",
+  "fender_top_L/R"
+ ],
+ "root_cause": {
+  "text": "photo-fitted hood narrower than the game hood it replaced",
+  "established": true
+ },
+ "before_after": {
+  "gap_cm": "15-20"
+ },
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R011"
+ ],
+ "rule_change": "detect: grid ray probes find slots and see-through gaps between panels; fix stays manual (new panel)",
+ "test_f350": "tests/apprentice_test.py F350 origin R011",
+ "test_unseen": null,
+ "confidence": "medium",
+ "applicability": "any multi-part body",
+ "limitations": "detection only; wheel arches excluded",
+ "sources": [
+  "docs/F350_CLEANUP.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

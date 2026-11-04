@@ -1,0 +1,41 @@
+{
+ "id": "COR-009",
+ "title": "Collapsed faces and touching CSG vertices",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "Candidate C",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "mesh audit",
+ "requested_result": "clean mesh",
+ "defect_category": "mesh_validity",
+ "affected_geometry": [
+  "wheels",
+  "steps",
+  "mirrors"
+ ],
+ "root_cause": {
+  "text": "CSG output not welded",
+  "established": true
+ },
+ "before_after": {
+  "zero_area_before": 1344,
+  "after": 24
+ },
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R007"
+ ],
+ "rule_change": "weld, drop collapsed faces only if no hole opens",
+ "test_f350": "R007 tests",
+ "test_unseen": null,
+ "confidence": "high",
+ "applicability": "any",
+ "limitations": "needle slivers are warnings, not removed",
+ "sources": [
+  "docs/F350_CLEANUP.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

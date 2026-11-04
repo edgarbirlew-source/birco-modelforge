@@ -1,0 +1,37 @@
+{
+ "id": "COR-017",
+ "title": "Flare rear leg hanging in free air, see-through gap to the door",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "C5",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Edgar 20:45Z \"very close, but not approved\", eight items (2)",
+ "requested_result": "flare attached",
+ "defect_category": "intersecting_or_disconnected_panels",
+ "affected_geometry": [
+  "flare_FL/FR",
+  "body"
+ ],
+ "root_cause": {
+  "text": "fender corner missing under the leg",
+  "established": true
+ },
+ "before_after": {},
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R011"
+ ],
+ "rule_change": "see-through probe",
+ "test_f350": "R011 on C5 vs C6",
+ "test_unseen": null,
+ "confidence": "medium",
+ "applicability": "any",
+ "limitations": "restoration shape inferred",
+ "sources": [
+  "docs/F350_C6.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

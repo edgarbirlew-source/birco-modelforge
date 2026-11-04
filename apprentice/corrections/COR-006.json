@@ -1,0 +1,36 @@
+{
+ "id": "COR-006",
+ "title": "Hood front lip folded into shards",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "Candidate C",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "crumple at the front right",
+ "requested_result": "clean hood front edge",
+ "defect_category": "panel_edges",
+ "affected_geometry": [
+  "hood"
+ ],
+ "root_cause": {
+  "text": "fit folded the surface back on itself",
+  "established": true
+ },
+ "before_after": {},
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R012"
+ ],
+ "rule_change": "knife-edge detector (dihedral > 160\u00b0)",
+ "test_f350": "synthetic fold test",
+ "test_unseen": null,
+ "confidence": "medium",
+ "applicability": "any surface",
+ "limitations": "warning only; fix is a re-skin",
+ "sources": [
+  "docs/F350_CLEANUP.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

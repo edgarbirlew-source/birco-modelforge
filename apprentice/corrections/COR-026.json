@@ -1,0 +1,36 @@
+{
+ "id": "COR-026",
+ "title": "Large housing faces could not follow a local clamp",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "C6 draft",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "n/a",
+ "requested_result": "refine before deforming",
+ "defect_category": "mesh_validity",
+ "affected_geometry": [
+  "light_head_L/R"
+ ],
+ "root_cause": {
+  "text": "faces bigger than the clamp region",
+  "established": true
+ },
+ "before_after": {},
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R009"
+ ],
+ "rule_change": "conforming refinement of the region before any push",
+ "test_f350": "R009 tests",
+ "test_unseen": null,
+ "confidence": "high",
+ "applicability": "any",
+ "limitations": "adds triangles",
+ "sources": [
+  "docs/F350_C6.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

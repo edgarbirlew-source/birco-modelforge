@@ -1,0 +1,41 @@
+{
+ "id": "COR-030",
+ "title": "Mesh validation checklist (floating, overlaps, open, normals, slivers, broken edges, unintended changes)",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "C6",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Edgar 21:42Z \"C6 IS NOT APPROVED\", priorities 1-5 (marked screenshots not received) P4",
+ "requested_result": "all checked, no surface over defects",
+ "defect_category": "mesh_validity",
+ "affected_geometry": [
+  "affected parts"
+ ],
+ "root_cause": {
+  "text": "n/a",
+  "established": true
+ },
+ "before_after": {},
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R006",
+  "MF-R007",
+  "MF-R008",
+  "MF-R009",
+  "MF-R010",
+  "MF-R013"
+ ],
+ "rule_change": "the Apprentice pass runs this list on every model",
+ "test_f350": "pipeline report",
+ "test_unseen": null,
+ "confidence": "high",
+ "applicability": "any",
+ "limitations": "",
+ "sources": [
+  "docs/F350_C7.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

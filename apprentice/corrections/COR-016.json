@@ -1,0 +1,43 @@
+{
+ "id": "COR-016",
+ "title": "Windshield flat and 12-15 cm off its marks",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "C5",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Edgar 20:45Z \"very close, but not approved\", eight items (1)",
+ "requested_result": "windshield on the two-view corners with curvature",
+ "defect_category": "windshield_and_pillars",
+ "affected_geometry": [
+  "windshield_*",
+  "body",
+  "window_frames"
+ ],
+ "root_cause": {
+  "text": "built flat from old body",
+  "established": true
+ },
+ "before_after": {
+  "top_corner_cm": [
+   6.2,
+   0.8
+  ]
+ },
+ "classification": "f350_specific",
+ "rule_ids": [
+  "MF-R015"
+ ],
+ "rule_change": "facet detector flags coarse faces on curved panels; the curvature fit itself is not general yet",
+ "test_f350": "C6 doc",
+ "test_unseen": null,
+ "confidence": "medium",
+ "applicability": "curved glass",
+ "limitations": "plan sag inferred",
+ "sources": [
+  "docs/F350_C6.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

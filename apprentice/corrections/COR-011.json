@@ -1,0 +1,39 @@
+{
+ "id": "COR-011",
+ "title": "Door trim buried 26 mm in the rear bumper",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "Candidate C",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "mesh audit",
+ "requested_result": "no hidden overlap",
+ "defect_category": "intersecting_or_disconnected_panels",
+ "affected_geometry": [
+  "door_trim",
+  "bumper_R"
+ ],
+ "root_cause": {
+  "text": "placed on old body",
+  "established": true
+ },
+ "before_after": {
+  "depth_mm": 26
+ },
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R009"
+ ],
+ "rule_change": "overlap check both ways",
+ "test_f350": "R009 tests",
+ "test_unseen": null,
+ "confidence": "high",
+ "applicability": "closed parts",
+ "limitations": "removal was a design call",
+ "sources": [
+  "docs/F350_CLEANUP.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

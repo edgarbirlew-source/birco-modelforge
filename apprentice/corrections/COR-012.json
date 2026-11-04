@@ -1,0 +1,39 @@
+{
+ "id": "COR-012",
+ "title": "Shell rear window hidden 2 cm inside the shell",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "Candidate C",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "mesh audit",
+ "requested_result": "window on the surface",
+ "defect_category": "intersecting_or_disconnected_panels",
+ "affected_geometry": [
+  "shell_glass",
+  "camper_shell"
+ ],
+ "root_cause": {
+  "text": "offset sign",
+  "established": true
+ },
+ "before_after": {
+  "depth_mm": 22
+ },
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R009"
+ ],
+ "rule_change": "overlap check; lift repair",
+ "test_f350": "R009 tests",
+ "test_unseen": null,
+ "confidence": "high",
+ "applicability": "closed parts",
+ "limitations": "",
+ "sources": [
+  "docs/F350_CLEANUP.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

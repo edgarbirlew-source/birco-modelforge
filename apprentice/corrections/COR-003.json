@@ -1,0 +1,39 @@
+{
+ "id": "COR-003",
+ "title": "TRELLIS.2 invents the hidden side and comes out short",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "AI generator output",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Rejected",
+ "requested_result": "Correct size and hidden side",
+ "defect_category": "proportions",
+ "affected_geometry": [
+  "rear duals",
+  "shell"
+ ],
+ "root_cause": {
+  "text": "single-photo generator; scaled \u00d71.34",
+  "established": true
+ },
+ "before_after": {
+  "length_short_pct": 25
+ },
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R003"
+ ],
+ "rule_change": "scale from published specs, mark unseen surfaces as inferred",
+ "test_f350": "overlay ov_t2_B.jpg",
+ "test_unseen": null,
+ "confidence": "high",
+ "applicability": "image-to-3D outputs",
+ "limitations": "does not fix invented geometry",
+ "sources": [
+  "docs/F350_CORRECTION.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

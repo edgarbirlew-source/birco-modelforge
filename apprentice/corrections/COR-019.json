@@ -1,0 +1,39 @@
+{
+ "id": "COR-019",
+ "title": "Black frame filling the cab-to-shell gap, 25 mm into the cab glass",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "C5",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Edgar 20:45Z \"very close, but not approved\", eight items (4)",
+ "requested_result": "gap open again",
+ "defect_category": "intersecting_or_disconnected_panels",
+ "affected_geometry": [
+  "light_brake3_af910c",
+  "cab_glass"
+ ],
+ "root_cause": {
+  "text": "a wrong part",
+  "established": true
+ },
+ "before_after": {
+  "depth_mm": 24.7
+ },
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R009"
+ ],
+ "rule_change": "detected; the automatic repair cannot tell a wrong part from a misplaced one (it clears the overlap by shrinking the frame)",
+ "test_f350": "tests F350 origin R009",
+ "test_unseen": null,
+ "confidence": "medium",
+ "applicability": "closed parts",
+ "limitations": "removal needs the owner",
+ "sources": [
+  "docs/F350_C6.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}
