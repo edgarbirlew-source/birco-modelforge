@@ -10,21 +10,21 @@
   "seed": 1234,
   "device": "gpu",
   "texture": true,
-  "gpu_attempt": 8
+  "gpu_attempt": 10
  },
  "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted",
  "create_tries": [
   "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n"
  ],
  "cloud": "COMMUNITY",
- "pod_id": "plm4z1vmomld9h",
- "gpu": "NVIDIA GeForce RTX 4090",
- "usd_per_hour": 0.34,
- "job_uploaded_s": 34.3,
+ "pod_id": "64oeip6xb56wcg",
+ "gpu": "NVIDIA L40S",
+ "usd_per_hour": 0.79,
+ "job_uploaded_s": 34.1,
  "status": "failed",
- "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 156, in <module>\n    main()\n  File \"/pod_job.py\", line 98, in main\n    from hy3dgen.rembg import BackgroundRemover\nModuleNotFoundError: No module named 'hy3dgen'\n",
+ "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 157, in <module>\n    main()\n  File \"/pod_job.py\", line 100, in main\n    from hy3dgen.shapegen import Hunyuan3DDiTFlowMatchingPipeline, FloaterRemover, DegenerateFaceRemover\n  File \"/hy/hy3dgen/shapegen/__init__.py\", line 15, in <module>\n    from .pipelines import Hunyuan3DDiTPipeline, Hunyuan3DDiTFlowMatchingPipeline\n  File \"/hy/hy3dgen/shapegen/pipelines.py\", line 26, in <module>\n    from diffusers.utils.torch_utils import randn_tensor\n  File \"/usr/local/lib/python3.11/dist-packages/diffusers/__init__.py\", line 5, in <module>\n    from .utils import (\n  File \"/usr/local/lib/python3.11/dist-packages/diffusers/utils/__init__.py\", line 139, in <module>\n    from .peft_utils import (\n  File \"/usr/local/lib/python3.11/dist-packages/diffusers/utils/peft_utils.py\", line 26, in <module>\n    from .torch_utils import empty_device_cache\n  File \"/usr/local/lib/python3.11/dist-packages/diffusers/utils/torch_utils.py\", line 413, in <module>\n    torch_device = get_device()\n                   ^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/dist-packages/diffusers/utils/torch_utils.py\", line 319, in get_device\n    return TorchDeviceBackend._detect_device_type()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/dist-packages/diffusers/utils/torch_utils.py\", line 245, in _detect_device_type\n    if torch.accelerator.is_available():\n       ^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/dist-packages/torch/__init__.py\", line 2216, in __getattr__\n    raise AttributeError(f\"module '{__name__}' has no attribute '{name}'\")\nAttributeError: module 'torch' has no attribute 'accelerator'\n",
  "pod_deleted": true,
- "pod_lifetime_s": 194.7,
- "cost_usd_estimate": 0.0184,
- "finished_utc": "2026-11-04T00:45:05Z"
+ "pod_lifetime_s": 221.8,
+ "cost_usd_estimate": 0.0487,
+ "finished_utc": "2026-11-04T00:49:49Z"
 }
