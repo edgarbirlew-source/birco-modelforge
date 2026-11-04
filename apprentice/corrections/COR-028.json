@@ -1,0 +1,70 @@
+{
+ "id": "COR-028",
+ "title": "Oversized triangles and interior-looking faces at the A-pillars",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "C6",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Edgar 21:42Z \"C6 IS NOT APPROVED\", priorities 1-5 (marked screenshots not received) P2",
+ "requested_result": "clean pillar surfaces",
+ "defect_category": "windshield_and_pillars",
+ "affected_geometry": [
+  "body",
+  "window_frames",
+  "windshield_*"
+ ],
+ "root_cause": {
+  "text": "C6 moved the cab front with a field over coarse faces",
+  "established": false
+ },
+ "before_after": {},
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R015",
+  "MF-R012"
+ ],
+ "rule_change": "facet and knife detectors; refine-before-deform",
+ "test_f350": "see C7 report",
+ "test_unseen": [
+  {
+   "rule": "MF-R015",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  },
+  {
+   "rule": "MF-R012",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
+ "confidence": "medium",
+ "applicability": "any",
+ "limitations": "",
+ "sources": [
+  "docs/F350_C7.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

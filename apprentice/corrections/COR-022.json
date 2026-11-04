@@ -1,0 +1,36 @@
+{
+ "id": "COR-022",
+ "title": "Fascia corner 4-8 cm ahead of the bumper face",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "C5",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Edgar 20:45Z \"very close, but not approved\", eight items (5a)",
+ "requested_result": "behind the bumper",
+ "defect_category": "protrusions_around_lights",
+ "affected_geometry": [
+  "body"
+ ],
+ "root_cause": {
+  "text": "old game body vertices",
+  "established": true
+ },
+ "before_after": {
+  "cm": "4-8"
+ },
+ "classification": "f350_specific",
+ "rule_ids": [],
+ "rule_change": "vertices pulled back",
+ "test_f350": "C6 doc",
+ "test_unseen": null,
+ "confidence": "n/a",
+ "applicability": "F-350",
+ "limitations": "",
+ "sources": [
+  "docs/F350_C6.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

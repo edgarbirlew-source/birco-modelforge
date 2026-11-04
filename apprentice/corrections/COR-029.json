@@ -1,0 +1,68 @@
+{
+ "id": "COR-029",
+ "title": "Mirror housings, arms and brackets must attach to the doors",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "C6",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Edgar 21:42Z \"C6 IS NOT APPROVED\", priorities 1-5 (marked screenshots not received) P3",
+ "requested_result": "attached assemblies",
+ "defect_category": "mirrors",
+ "affected_geometry": [
+  "mirror_L/R"
+ ],
+ "root_cause": {
+  "text": "not established",
+  "established": false
+ },
+ "before_after": {},
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R016",
+  "MF-R014"
+ ],
+ "rule_change": "attachment and symmetry checks",
+ "test_f350": "see C7 report",
+ "test_unseen": [
+  {
+   "rule": "MF-R016",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  },
+  {
+   "rule": "MF-R014",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
+ "confidence": "medium",
+ "applicability": "any",
+ "limitations": "",
+ "sources": [
+  "docs/F350_C7.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

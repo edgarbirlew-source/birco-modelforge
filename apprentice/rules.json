@@ -1,7 +1,342 @@
 [
- {"id":"MF-R001","title":"Subdivision shrinks curved boundaries; compensate the cage","origin_correction":"fender_FL g1 build 2026-11-01: lip 9.5 mm inside 0.60 m arch at level 2","check":"studio/fender_cage.mjs#fitArchCompensation + measure() arch landmarks","test":"tests/studio.test.mjs#geometry gate passes at defaults","evidence":"arch max deviation 6.8 mm after compensation","generalisation":{"unseen_assets_tested":0,"caught":0,"missed":0}},
- {"id":"MF-R002","title":"Material edits never change geometry","origin_correction":"Correction prompt §4; F-350 v3-v18 history","check":"geometry hash excludes material by construction","test":"tests/studio.test.mjs#material change keeps geometry hash","evidence":"geom e2913f5b unchanged across paint change","generalisation":{"unseen_assets_tested":0,"caught":0,"missed":0}},
- {"id":"MF-R003","title":"AI renders are not dimension sources","origin_correction":"V1: sheet front/rear ~25% too wide; single rear wheels on a dually","check":"parameter provenance status","test":"Studio Apprentice tab (flags 13 parameters today)","evidence":"blueprint_f350.json sources block","generalisation":{"unseen_assets_tested":0,"caught":0,"missed":0}},
- {"id":"MF-R004","title":"One versioned gate measure","origin_correction":"V1: p11 IoU 0.898 excl. floor band vs 0.809 raw","check":"component gate uses landmarks only; vehicle silhouette measure pending D7","test":"pending","evidence":"metrics.json p11","generalisation":{"unseen_assets_tested":0,"caught":0,"missed":0}},
- {"id":"MF-R005","title":"Never overwrite an approved version","origin_correction":"Owner directive §7","check":"append-only versions; owner-only approvals rule","test":"tests/studio.test.mjs#approved record not overwritten by later edit","evidence":"Editor write to approvals refused (store rule check)","generalisation":{"unseen_assets_tested":0,"caught":0,"missed":0}}
+ {
+  "id": "MF-R001",
+  "title": "Subdivision shrinks curved boundaries; compensate the cage",
+  "origin_correction": "fender_FL g1 build 2026-11-01: lip 9.5 mm inside 0.60 m arch at level 2",
+  "check": "studio/fender_cage.mjs#fitArchCompensation + measure() arch landmarks",
+  "test": "tests/studio.test.mjs#geometry gate passes at defaults",
+  "evidence": "arch max deviation 6.8 mm after compensation",
+  "generalisation": {
+   "unseen_assets_tested": 0,
+   "caught": 0,
+   "missed": 0
+  }
+ },
+ {
+  "id": "MF-R002",
+  "title": "Material edits never change geometry",
+  "origin_correction": "Correction prompt \u00a74; F-350 v3-v18 history",
+  "check": "geometry hash excludes material by construction",
+  "test": "tests/studio.test.mjs#material change keeps geometry hash",
+  "evidence": "geom e2913f5b unchanged across paint change",
+  "generalisation": {
+   "unseen_assets_tested": 0,
+   "caught": 0,
+   "missed": 0
+  }
+ },
+ {
+  "id": "MF-R003",
+  "title": "AI renders are not dimension sources",
+  "origin_correction": "V1: sheet front/rear ~25% too wide; single rear wheels on a dually",
+  "check": "parameter provenance status",
+  "test": "Studio Apprentice tab (flags 13 parameters today)",
+  "evidence": "blueprint_f350.json sources block",
+  "generalisation": {
+   "unseen_assets_tested": 0,
+   "caught": 0,
+   "missed": 0
+  }
+ },
+ {
+  "id": "MF-R004",
+  "title": "One versioned gate measure",
+  "origin_correction": "V1: p11 IoU 0.898 excl. floor band vs 0.809 raw",
+  "check": "component gate uses landmarks only; vehicle silhouette measure pending D7",
+  "test": "pending",
+  "evidence": "metrics.json p11",
+  "generalisation": {
+   "unseen_assets_tested": 0,
+   "caught": 0,
+   "missed": 0
+  }
+ },
+ {
+  "id": "MF-R005",
+  "title": "Never overwrite an approved version",
+  "origin_correction": "Owner directive \u00a77",
+  "check": "append-only versions; owner-only approvals rule",
+  "test": "tests/studio.test.mjs#approved record not overwritten by later edit",
+  "evidence": "Editor write to approvals refused (store rule check)",
+  "generalisation": {
+   "unseen_assets_tested": 0,
+   "caught": 0,
+   "missed": 0
+  }
+ },
+ {
+  "id": "MF-R006",
+  "title": "Open boundaries judged after a position weld; small holes filled only where the fill adds no fold",
+  "origin_correction": "COR-008 rear fenders/arches; v2 from the Chevy transfer test",
+  "check": "engine/apprentice/rules.py (MF-R006)",
+  "repair": "automatic, guarded",
+  "test": "tests/apprentice_test.py",
+  "evidence": "evidence/apprentice_transfer/",
+  "generalisation": {
+   "unseen_assets_tested": 5,
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 1567,
+   "repaired": 29,
+   "new_defects": 0,
+   "new_warnings": 4,
+   "missed": "unknown: no owner review of these assets yet",
+   "note": "chevy excluded: it was used to make rules v2 (see docs/APPRENTICE_ENGINE.md)"
+  }
+ },
+ {
+  "id": "MF-R007",
+  "title": "Collapsed faces removed only if no hole opens; needle triangles reported",
+  "origin_correction": "COR-009 CSG faces",
+  "check": "engine/apprentice/rules.py (MF-R007)",
+  "repair": "automatic, guarded",
+  "test": "tests/apprentice_test.py",
+  "evidence": "evidence/apprentice_transfer/",
+  "generalisation": {
+   "unseen_assets_tested": 5,
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "missed": "unknown: no owner review of these assets yet",
+   "note": "chevy excluded: it was used to make rules v2 (see docs/APPRENTICE_ENGINE.md)"
+  }
+ },
+ {
+  "id": "MF-R008",
+  "title": "Floating fragments judged after welding and only when clear of everything",
+  "origin_correction": "COR-025 window frames",
+  "check": "engine/apprentice/rules.py (MF-R008)",
+  "repair": "automatic, guarded",
+  "test": "tests/apprentice_test.py",
+  "evidence": "evidence/apprentice_transfer/",
+  "generalisation": {
+   "unseen_assets_tested": 5,
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "missed": "unknown: no owner review of these assets yet",
+   "note": "chevy excluded: it was used to make rules v2 (see docs/APPRENTICE_ENGINE.md)"
+  }
+ },
+ {
+  "id": "MF-R009",
+  "title": "Overlaps sampled both ways; the less visible part gives way (lift or axis compression), guarded against mesh damage",
+  "origin_correction": "COR-011/012/019/021/024/026",
+  "check": "engine/apprentice/rules.py (MF-R009)",
+  "repair": "automatic, guarded",
+  "test": "tests/apprentice_test.py",
+  "evidence": "evidence/apprentice_transfer/",
+  "generalisation": {
+   "unseen_assets_tested": 5,
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "missed": "unknown: no owner review of these assets yet",
+   "note": "chevy excluded: it was used to make rules v2 (see docs/APPRENTICE_ENGINE.md)"
+  }
+ },
+ {
+  "id": "MF-R010",
+  "title": "Closed parts with negative volume are flipped",
+  "origin_correction": "COR-010 double flip",
+  "check": "engine/apprentice/rules.py (MF-R010)",
+  "repair": "automatic, guarded",
+  "test": "tests/apprentice_test.py",
+  "evidence": "evidence/apprentice_transfer/",
+  "generalisation": {
+   "unseen_assets_tested": 5,
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "missed": "unknown: no owner review of these assets yet",
+   "note": "chevy excluded: it was used to make rules v2 (see docs/APPRENTICE_ENGINE.md)"
+  }
+ },
+ {
+  "id": "MF-R011",
+  "title": "Ray probes find slots, pockets and see-through gaps between panels",
+  "origin_correction": "COR-004/005/017/020",
+  "check": "engine/apprentice/rules.py (MF-R011)",
+  "repair": "none: reported to the owner",
+  "test": "tests/apprentice_test.py",
+  "evidence": "evidence/apprentice_transfer/",
+  "generalisation": {
+   "unseen_assets_tested": 5,
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 275,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "missed": "unknown: no owner review of these assets yet",
+   "note": "chevy excluded: it was used to make rules v2 (see docs/APPRENTICE_ENGINE.md)"
+  }
+ },
+ {
+  "id": "MF-R012",
+  "title": "Knife edges: a sheet folded back on itself (projecting strips, flaps)",
+  "origin_correction": "COR-006, COR-027",
+  "check": "engine/apprentice/rules.py (MF-R012)",
+  "repair": "none: reported to the owner",
+  "test": "tests/apprentice_test.py",
+  "evidence": "evidence/apprentice_transfer/",
+  "generalisation": {
+   "unseen_assets_tested": 5,
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "missed": "unknown: no owner review of these assets yet",
+   "note": "chevy excluded: it was used to make rules v2 (see docs/APPRENTICE_ENGINE.md)"
+  }
+ },
+ {
+  "id": "MF-R013",
+  "title": "Parts outside the declared change set must not change; restored from the baseline",
+  "origin_correction": "COR-013 C4 drift",
+  "check": "engine/apprentice/rules.py (MF-R013)",
+  "repair": "automatic, guarded",
+  "test": "tests/apprentice_test.py",
+  "evidence": "evidence/apprentice_transfer/",
+  "generalisation": {
+   "unseen_assets_tested": 5,
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "missed": "unknown: no owner review of these assets yet",
+   "note": "chevy excluded: it was used to make rules v2 (see docs/APPRENTICE_ENGINE.md)"
+  }
+ },
+ {
+  "id": "MF-R014",
+  "title": "Left/right pairs must mirror",
+  "origin_correction": "COR-023 mirrors",
+  "check": "engine/apprentice/rules.py (MF-R014)",
+  "repair": "none: reported to the owner",
+  "test": "tests/apprentice_test.py",
+  "evidence": "evidence/apprentice_transfer/",
+  "generalisation": {
+   "unseen_assets_tested": 5,
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "missed": "unknown: no owner review of these assets yet",
+   "note": "chevy excluded: it was used to make rules v2 (see docs/APPRENTICE_ENGINE.md)"
+  }
+ },
+ {
+  "id": "MF-R015",
+  "title": "Coarse facets on curved panels",
+  "origin_correction": "COR-016, COR-028 A-pillars",
+  "check": "engine/apprentice/rules.py (MF-R015)",
+  "repair": "none: reported to the owner",
+  "test": "tests/apprentice_test.py",
+  "evidence": "evidence/apprentice_transfer/",
+  "generalisation": {
+   "unseen_assets_tested": 5,
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "missed": "unknown: no owner review of these assets yet",
+   "note": "chevy excluded: it was used to make rules v2 (see docs/APPRENTICE_ENGINE.md)"
+  }
+ },
+ {
+  "id": "MF-R016",
+  "title": "Every part must touch another part (mirrors, trim, liners)",
+  "origin_correction": "COR-029 mirror mounts",
+  "check": "engine/apprentice/rules.py (MF-R016)",
+  "repair": "none: reported to the owner",
+  "test": "tests/apprentice_test.py",
+  "evidence": "evidence/apprentice_transfer/",
+  "generalisation": {
+   "unseen_assets_tested": 5,
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "missed": "unknown: no owner review of these assets yet",
+   "note": "chevy excluded: it was used to make rules v2 (see docs/APPRENTICE_ENGINE.md)"
+  }
+ }
 ]

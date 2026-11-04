@@ -1,0 +1,56 @@
+{
+ "id": "COR-008",
+ "title": "Rear fenders and body arches were single-sided sheets with open edges",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "Candidate C",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "paper-thin",
+ "requested_result": "closed parts",
+ "defect_category": "mesh_validity",
+ "affected_geometry": [
+  "fender_RR/RL",
+  "body"
+ ],
+ "root_cause": {
+  "text": "generator made single sheets",
+  "established": true
+ },
+ "before_after": {
+  "open_edges_before": 739,
+  "after": 0
+ },
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R006"
+ ],
+ "rule_change": "open boundaries after a position weld; small holes filled automatically",
+ "test_f350": "R006 tests",
+ "test_unseen": [
+  {
+   "rule": "MF-R006",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 1567,
+   "repaired": 29,
+   "new_defects": 0,
+   "new_warnings": 4,
+   "improved": true
+  }
+ ],
+ "confidence": "high",
+ "applicability": "any",
+ "limitations": "large openings go to the owner",
+ "sources": [
+  "docs/F350_CLEANUP.md"
+ ],
+ "at": "2026-11-04",
+ "learned": true
+}
