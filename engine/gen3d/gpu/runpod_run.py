@@ -80,12 +80,12 @@ def run(jid, d):
         env = {'JOB_TOKEN': token, 'HY_COMMIT': HY_COMMIT, 'MAX_POD_S': str(MAX_POD_S), 'POD_PY_B64': code}
         t2 = job.get('model') == 'trellis2'
         body = {'name': 'modelforge-' + jid[:40], 'imageName': IMAGE, 'gpuTypeIds': GPUS_LARGE if t2 else GPUS, 'gpuCount': 1,
-                'cloudType': os.environ.get('RUNPOD_CLOUD', 'SECURE'), 'containerDiskInGb': 100 if t2 else 60, 'allowedCudaVersions': ['12.4', '12.5', '12.6', '12.7', '12.8', '12.9', '13.0'], 'volumeInGb': 0,
+                'cloudType': os.environ.get('RUNPOD_CLOUD', 'COMMUNITY'), 'containerDiskInGb': 100 if t2 else 60, 'allowedCudaVersions': ['12.4', '12.5', '12.6', '12.7', '12.8', '12.9', '13.0'], 'volumeInGb': 0,
                 'ports': ['8000/http'],
                 'env': env,
                 'dockerStartCmd': ['bash', '-c', 'echo "$POD_PY_B64" | base64 -d > /pod_job.py && python /pod_job.py']}
         # GPUs come and go: try secure then community cloud, three rounds a minute apart
-        clouds = [body['cloudType']] + [c for c in ('SECURE', 'COMMUNITY') if c != body['cloudType']]
+        clouds = [body['cloudType']] + [c for c in ('COMMUNITY', 'SECURE') if c != body['cloudType']]
         tries = []
         for rnd in range(3):
             for c in clouds:
