@@ -6,6 +6,8 @@ Run inside Blender's Python (pip bpy):
 XFORM.json   {"T": 4x4} maps the GLB's own glTF frame (y up, metres) into the record frame
              (x+ passenger, y up, z+ rear, origin at the front axle centreline, y=0 at the front hub centre).
 RECORD.json  object record with solved photo cameras (cameras.<id>: f_px, cx, cy, r, t, image_size); may be '-'.
+Env: CLOSE=1 adds close-ups (close_<name>); WIRE=1 draws every edge on the clay (wireframe on clay); ONLY_CLOSE=1
+skips the 7 views and the photo cameras.
 Writes OUT_DIR/LABEL_<view>.png for the 7 review views (front, rear, driver, passenger, top, front34, rear34) and
 OUT_DIR/LABEL_cam<id>.png (transparent background, the photo's exact size) for each solved photo camera.
 """
@@ -64,7 +66,7 @@ views = {
     'front34': ((ctr[0] + 0.62 * L, ctr[1] + 0.75 * L, ctr[2] + 0.30 * L), 'P'),
     'rear34': ((ctr[0] - 0.62 * L, ctr[1] - 0.75 * L, ctr[2] + 0.30 * L), 'P'),
 }
-for n, (p, kind) in views.items():
+for n, (p, kind) in ({} if os.environ.get('ONLY_CLOSE') else views).items():
     scn.render.resolution_x, scn.render.resolution_y = W, int(W * 0.62)
     cd.shift_x = cd.shift_y = 0
     if kind == 'O':
@@ -77,7 +79,22 @@ for n, (p, kind) in views.items():
 CLOSE = {'grille': ((0.7, 0.75, -3.4), (0.0, 0.6, -0.85)), 'headlamp': ((1.7, 0.85, -2.3), (0.85, 0.65, -0.7)),
          'hood': ((1.9, 2.3, -1.9), (0.2, 0.95, -0.2)), 'door_side': ((2.2, 0.9, -1.4), (1.0, 0.7, 1.9)),
          'roof': ((1.6, 2.9, 0.1), (0.0, 1.5, 1.6)), 'shell': ((2.6, 1.9, 6.8), (0.6, 1.2, 3.8)),
-         'rear_duals': ((2.7, 0.35, 6.1), (1.2, 0.0, 4.38)), 'front_arch': ((2.5, 0.55, -0.4), (1.1, 0.3, 0.0))}
+         'rear_duals': ((2.7, 0.35, 6.1), (1.2, 0.0, 4.38)), 'front_arch': ((2.5, 0.55, -0.4), (1.1, 0.3, 0.0)),
+         'front_corner': ((-2.0, 1.1, -2.6), (-0.8, 0.55, -0.75)), 'bumper': ((0.9, 0.25, -3.3), (0.0, 0.35, -1.0)),
+         'rear_arch': ((3.0, 0.8, 4.0), (1.0, 0.25, 4.38)), 'windshield': ((0.9, 2.6, -1.8), (0.0, 1.35, 0.7))}
+if os.environ.get('WIRE'):
+    # wireframe on clay: a Wireframe modifier keeps the clay faces and adds every edge as a thin dark strip
+    # (second material slot), so faceting and edge flow show
+    sh.color_type = 'MATERIAL'
+    clay = bpy.data.materials.new('qc_clay'); clay.diffuse_color = (0.62, 0.60, 0.56, 1)
+    ink = bpy.data.materials.new('qc_ink'); ink.diffuse_color = (0.06, 0.06, 0.08, 1)
+    for d in {o.data for o in meshes}:
+        d.materials.clear(); d.materials.append(clay); d.materials.append(ink)
+        for pl in d.polygons: pl.material_index = 0
+    for o in meshes:
+        md = o.modifiers.new('wire', 'WIREFRAME'); md.thickness = float(os.environ.get('WIRE_T', '0.0025'))
+        md.use_replace = False; md.material_offset = 1; md.use_even_offset = False   # even offset spikes at needle triangles
+    sh.show_object_outline = False
 if os.environ.get('CLOSE'):
     rb = lambda p: (p[0], -p[2], p[1])
     for n, (p, t) in CLOSE.items():
@@ -86,7 +103,7 @@ if os.environ.get('CLOSE'):
         look(rb(p), rb(t)); shoot('close_' + n)
 
 # solved photo cameras
-if recp != '-':
+if recp != '-' and not os.environ.get('ONLY_CLOSE'):
     cams = json.load(open(recp)).get('cameras', {})
     for cid, c in cams.items():
         w, h = c['image_size']

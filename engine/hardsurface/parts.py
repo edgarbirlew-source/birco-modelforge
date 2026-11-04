@@ -11,7 +11,7 @@ def M(mesh):
 
 
 def T(man):
-    m = man.to_mesh(); return trimesh.Trimesh(np.asarray(m.vert_properties)[:, :3], np.asarray(m.tri_verts), process=True)
+    m = man.to_mesh(); return trimesh.Trimesh(np.asarray(m.vert_properties)[:, :3], np.asarray(m.tri_verts), process=False)   # keep manifold output as is (merging creates non-manifold edges)
 
 
 def hull(points):
@@ -130,3 +130,36 @@ def dually_wheel(rim_r, w, dish, outward=True, holes=5, lugs=8, bolt_r=0.10, hub
         n.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [0, 1, 0]))
         n.apply_translation([xd + s * 0.015, bolt_r * np.cos(a), bolt_r * np.sin(a)]); add.append(M(n))
     return T(mf.Manifold.batch_boolean(add, mf.OpType.Add))
+
+
+def slab(top, bot):
+    """closed mesh between two (N, M, 3) point grids (top and bottom skins of a panel); the four rims are walled.
+    Used for panels that follow measured edges on both sides (fender tops, shrouds)."""
+    top = np.asarray(top, float); bot = np.asarray(bot, float); N, Mm = top.shape[:2]
+    V = np.r_[top.reshape(-1, 3), bot.reshape(-1, 3)]; o = N * Mm; F = []
+    idx = lambda i, j: i * Mm + j
+    for i in range(N - 1):
+        for j in range(Mm - 1):
+            a, b, c, d = idx(i, j), idx(i + 1, j), idx(i + 1, j + 1), idx(i, j + 1)
+            F += [[a, b, c], [a, c, d], [o + a, o + c, o + b], [o + a, o + d, o + c]]
+    rim = [idx(i, 0) for i in range(N)] + [idx(N - 1, j) for j in range(1, Mm)] + [idx(i, Mm - 1) for i in range(N - 2, -1, -1)] + [idx(0, j) for j in range(Mm - 2, 0, -1)]
+    for k in range(len(rim)):
+        a, b = rim[k], rim[(k + 1) % len(rim)]
+        F += [[a, o + a, o + b], [a, o + b, b]]
+    m = trimesh.Trimesh(V, np.array(F), process=False); m.fix_normals(); return m
+
+
+def solidify(m, t):
+    """gives a single-sided sheet a real thickness t (inward, against its normals) and walls its open rims, so a
+    panel edge reads as a crisp lip instead of a paper-thin edge and the mesh becomes closed. Vertices are welded
+    first; the outer skin keeps its exact positions."""
+    m = trimesh.Trimesh(np.asarray(m.vertices), np.asarray(m.faces), process=False); m.merge_vertices(digits_vertex=6)
+    m.remove_unreferenced_vertices()
+    n = m.vertex_normals; V = m.vertices; F = m.faces; o = len(V)
+    inner = V - n * t
+    Fi = F[:, ::-1] + o
+    e = np.c_[F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]].reshape(-1, 2)   # directed edges in face order
+    es = np.sort(e, 1); _, inv, cnt = np.unique(es, axis=0, return_inverse=True, return_counts=True)
+    b = e[cnt[inv.ravel()] == 1]
+    W = np.r_[np.c_[b[:, 1], b[:, 0], b[:, 0] + o], np.c_[b[:, 1], b[:, 0] + o, b[:, 1] + o]]
+    return trimesh.Trimesh(np.r_[V, inner], np.r_[F, Fi, W], process=False)

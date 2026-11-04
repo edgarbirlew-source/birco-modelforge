@@ -1,6 +1,10 @@
 # BIRCO ModelForge: status (updated 2026-11-03, AI image-to-3D generator core)
 
 STATUS:
+- 2026-11-04, F-350 CANDIDATE C GEOMETRY CLEANUP (prototype, NOT APPROVED, game unchanged): docs/F350_CLEANUP.md,
+  evidence/f350_correction/cleanup/. New audit tool engine/qc/mesh_audit.py; clay_render.py gains WIRE=1 and more close-ups.
+  Open edges 739 -> 0, non-manifold 1,304 -> 75 (explained), inverted parts 10 -> 0, deep intersections 2 -> 0. Hood/fender and
+  hood/grille gaps closed, hood re-skinned, lamps flush, dually fenders solid. Landmarks unchanged (median 1.8 cm). Baseline kept.
 - 2026-11-04, F-350 QUALITY CORRECTION (candidate C prototype, NOT APPROVED, game unchanged): docs/F350_CORRECTION.md,
   evidence/f350_correction/, prototype https://claude.ai/artifact/V1vRdtpDgeb7nQ8dPfnDR6. Root causes shown with clay renders through the
   solved photo cameras (game = AI-sheet blueprint + 2023 specs; Hunyuan melted at generation; TRELLIS.2 invents hidden sides).
