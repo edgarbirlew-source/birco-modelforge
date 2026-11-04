@@ -1,0 +1,164 @@
+{
+ "schema": "birco-blueprint/1",
+ "vehicle": "f350",
+ "units": "m",
+ "frame": "yff = metres back from the front bumper face, z = metres above ground, x = metres right of centre (truck's right = +x)",
+ "sources": {
+  "photos": "G3 object record g1-2026-11-02-b88c101a: 58 landmarks marked on owner photos A (2024-11) and B (2026-05), solved cameras. Conversion: yff = z_record + 1.06 (bull-bar front face), z = y_record + 0.40 (ground under the hubs, tyre radius 0.405 measured in photo A).",
+  "published": "2013 F-350 XL 4x4 crew cab long bed DRW: length 6680 mm, width 2437 mm, height 2029 mm, wheelbase 4368 mm (auto123.com); 172.4 in wheelbase (edmunds). The old blueprint used 2023 (5th gen) figures: 6.76 m, 4.47 m.",
+  "status": "APPROACH B TRIAL: values marked M are photo-measured (two views), I inferred (one view, published spec or proportion). Not approved."
+ },
+ "overall": {
+  "L": 6.81,
+  "H_roof": 1.94,
+  "H_markers": 1.97
+ },
+ "wheels": {
+  "front_axle_yff": 1.06,
+  "rear_axle_yff": 5.439,
+  "axle_z": 0.405,
+  "tyre_d": 0.81,
+  "front_track": 1.9,
+  "rear_dual_centres_x": [
+   0.76,
+   1.05
+  ],
+  "front_tyre_w": 0.245,
+  "rear_tyre_w": 0.245,
+  "rim_d": 0.432
+ },
+ "body": {
+  "half_w": 1.0,
+  "rocker_z": 0.56,
+  "bed_bottom_z": 0.66,
+  "fender_front_bottom_z": 0.8,
+  "beltline_z": 1.34,
+  "fender_top_front_z": 1.22,
+  "cowl_z": 1.4,
+  "fender_front_yff": 0.42,
+  "cab_front_yff": 1.72,
+  "cab_rear_yff": 3.88,
+  "bed_rear_yff": 6.55,
+  "front_arch_r": 0.5,
+  "rear_arch_r": 0.52,
+  "rear_fender_half_w": 1.218,
+  "front_flare_half_w": 1.16
+ },
+ "greenhouse": {
+  "windshield_base_yff": 1.756,
+  "windshield_top_yff": 2.21,
+  "roof_z": 1.91,
+  "roof_half_w": 0.82,
+  "front_door_yff": [
+   1.73,
+   2.93
+  ],
+  "rear_door_yff": [
+   2.93,
+   3.81
+  ]
+ },
+ "camper_shell": {
+  "yff": [
+   3.95,
+   6.5
+  ],
+  "top_z": 1.89,
+  "bottom_z": 1.36,
+  "window_z": [
+   1.48,
+   1.79
+  ]
+ },
+ "front": {
+  "grille_half_w": 0.574,
+  "grille_z": [
+   0.8,
+   1.18
+  ],
+  "headlight_x": [
+   0.62,
+   1.0
+  ],
+  "headlight_z": [
+   0.86,
+   1.2
+  ],
+  "bumper_z": [
+   0.55,
+   0.88
+  ],
+  "grille_yff": 0.27,
+  "note": "grille fills bumper top to hood edge and headlights sit flush beside it, wrapping onto the fenders (sheet front view, hero photo)"
+ },
+ "rear": {
+  "bumper_z": [
+   0.52,
+   0.8
+  ],
+  "taillight_z": [
+   0.94,
+   1.24
+  ],
+  "hitch_z": 0.5,
+  "exhaust_x": 0.5
+ },
+ "mirrors": {
+  "head_x": [
+   1.06,
+   1.31
+  ],
+  "head_yff": [
+   1.69,
+   2.07
+  ],
+  "head_z": [
+   1.28,
+   1.56
+  ]
+ },
+ "steps": {
+  "yff": [
+   1.84,
+   3.93
+  ],
+  "x": [
+   0.9,
+   1.05
+  ],
+  "z": [
+   0.34,
+   0.39
+  ]
+ },
+ "owner_measurements_wanted": [
+  "tyre size from sidewall",
+  "overall height with shell",
+  "mirror-to-mirror width, mirrors extended"
+ ],
+ "hood": {
+  "front_lift": 0.07,
+  "note": "sheet side view: hood leading edge 1.66 m; fender top 1.58 m + crown leaves it 0.03 m low",
+  "half_w": 0.93
+ },
+ "badges": {
+  "fender_plate": {
+   "text": "F-350",
+   "yff": 1.59,
+   "z": 1.27,
+   "w": 0.3,
+   "h": 0.075
+  },
+  "door_disc": {
+   "yff": 1.87,
+   "z": 0.93,
+   "r": 0.075
+  },
+  "tyre_text": {
+   "top": "BIRCO TRAILGRIP A/T",
+   "bottom": "LT245/75R17",
+   "size": 0.022,
+   "radius": 0.3
+  }
+ }
+}

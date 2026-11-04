@@ -1,0 +1,106 @@
+"""Clay QC renders of any GLB (Blender workbench engine: one flat clay colour, cavity shading, no textures, no gloss).
+Geometry only: materials, textures and vertex colours are ignored, so paint and reflections cannot hide or fake shape.
+
+Run inside Blender's Python (pip bpy):
+  python clay_render.py -- GLB XFORM.json RECORD.json OUT_DIR LABEL [W]
+XFORM.json   {"T": 4x4} maps the GLB's own glTF frame (y up, metres) into the record frame
+             (x+ passenger, y up, z+ rear, origin at the front axle centreline, y=0 at the front hub centre).
+RECORD.json  object record with solved photo cameras (cameras.<id>: f_px, cx, cy, r, t, image_size); may be '-'.
+Writes OUT_DIR/LABEL_<view>.png for the 7 review views (front, rear, driver, passenger, top, front34, rear34) and
+OUT_DIR/LABEL_cam<id>.png (transparent background, the photo's exact size) for each solved photo camera.
+"""
+import bpy, sys, json, math, os
+import numpy as np, mathutils
+
+a = sys.argv[sys.argv.index('--') + 1:]
+glb, xf, recp, out, label = a[:5]; W = int(a[5]) if len(a) > 5 else 1400
+os.makedirs(out, exist_ok=True)
+C = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1.]])   # record/glTF (y up) -> Blender (z up)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=glb)
+T = np.array(json.load(open(xf))['T'], float)
+Mb = C @ T @ np.linalg.inv(C)            # importer already did C; apply T in record terms
+root = bpy.data.objects.new('qc_root', None); bpy.context.scene.collection.objects.link(root)
+for o in list(bpy.context.scene.objects):
+    if o.parent is None and o is not root:
+        o.parent = root
+root.matrix_world = mathutils.Matrix(Mb.tolist())
+bpy.context.view_layer.update()
+meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH']
+V = np.concatenate([np.array([o.matrix_world @ v.co for v in o.data.vertices]) for o in meshes])
+lo, hi = V.min(0), V.max(0); ctr = (lo + hi) / 2; ext = hi - lo
+print('BOUNDS_BLENDER', lo.round(3).tolist(), hi.round(3).tolist())
+
+scn = bpy.context.scene
+scn.render.engine = 'BLENDER_WORKBENCH'
+sh = scn.display.shading
+sh.light = 'STUDIO'; sh.color_type = 'SINGLE'; sh.single_color = (0.62, 0.60, 0.56)
+sh.show_cavity = True; sh.cavity_type = 'BOTH'; sh.cavity_ridge_factor = 1.0; sh.cavity_valley_factor = 1.0
+sh.show_object_outline = True; sh.object_outline_color = (0.1, 0.1, 0.1)
+sh.show_specular_highlight = False
+scn.display.render_aa = '8'
+scn.render.image_settings.file_format = 'PNG'; scn.render.image_settings.color_mode = 'RGBA'
+cd = bpy.data.cameras.new('qc_cam'); co = bpy.data.objects.new('qc_cam', cd); scn.collection.objects.link(co); scn.camera = co
+
+
+def look(pos, tgt):
+    co.location = mathutils.Vector(pos)
+    co.rotation_euler = (mathutils.Vector(tgt) - mathutils.Vector(pos)).to_track_quat('-Z', 'Y').to_euler()
+
+
+def shoot(name, transparent=False):
+    scn.render.film_transparent = transparent
+    scn.render.filepath = os.path.join(out, f'{label}_{name}.png')
+    bpy.ops.render.render(write_still=True)
+
+
+# 7 review views. Blender axes: x = record x (passenger +), y = -record z (front +y), z = up.
+L = max(ext) * 1.15
+views = {
+    'front': ((ctr[0], hi[1] + 12, ctr[2]), 'O'), 'rear': ((ctr[0], lo[1] - 12, ctr[2]), 'O'),
+    'driver': ((lo[0] - 12, ctr[1], ctr[2]), 'O'), 'passenger': ((hi[0] + 12, ctr[1], ctr[2]), 'O'),
+    'top': ((ctr[0], ctr[1] + 1e-3, hi[2] + 12), 'O'),
+    'front34': ((ctr[0] + 0.62 * L, ctr[1] + 0.75 * L, ctr[2] + 0.30 * L), 'P'),
+    'rear34': ((ctr[0] - 0.62 * L, ctr[1] - 0.75 * L, ctr[2] + 0.30 * L), 'P'),
+}
+for n, (p, kind) in views.items():
+    scn.render.resolution_x, scn.render.resolution_y = W, int(W * 0.62)
+    cd.shift_x = cd.shift_y = 0
+    if kind == 'O':
+        cd.type = 'ORTHO'; cd.ortho_scale = max(ext) * 1.08
+    else:
+        cd.type = 'PERSP'; cd.lens = 50; cd.sensor_width = 36; cd.sensor_fit = 'HORIZONTAL'
+    look(p, ctr); shoot(n)
+
+# close-ups (record frame: camera position -> target), perspective 35 mm; light grazes panels so waviness shows
+CLOSE = {'grille': ((0.7, 0.75, -3.4), (0.0, 0.6, -0.85)), 'headlamp': ((1.7, 0.85, -2.3), (0.85, 0.65, -0.7)),
+         'hood': ((1.9, 2.3, -1.9), (0.2, 0.95, -0.2)), 'door_side': ((2.2, 0.9, -1.4), (1.0, 0.7, 1.9)),
+         'roof': ((1.6, 2.9, 0.1), (0.0, 1.5, 1.6)), 'shell': ((2.6, 1.9, 6.8), (0.6, 1.2, 3.8)),
+         'rear_duals': ((2.7, 0.35, 6.1), (1.2, 0.0, 4.38)), 'front_arch': ((2.5, 0.55, -0.4), (1.1, 0.3, 0.0))}
+if os.environ.get('CLOSE'):
+    rb = lambda p: (p[0], -p[2], p[1])
+    for n, (p, t) in CLOSE.items():
+        scn.render.resolution_x, scn.render.resolution_y = W, int(W * 0.66)
+        cd.type = 'PERSP'; cd.lens = 35; cd.sensor_width = 36; cd.shift_x = cd.shift_y = 0
+        look(rb(p), rb(t)); shoot('close_' + n)
+
+# solved photo cameras
+if recp != '-':
+    cams = json.load(open(recp)).get('cameras', {})
+    for cid, c in cams.items():
+        w, h = c['image_size']
+        rv = np.array(c['r'], float); th = np.linalg.norm(rv)
+        k = rv / th if th else rv
+        K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+        R = np.eye(3) + math.sin(th) * K + (1 - math.cos(th)) * K @ K           # Rodrigues, world(record) -> OpenCV cam
+        o = -R.T @ np.array(c['t'], float)
+        Mrec = R.T @ np.diag([1, -1, -1])                                        # Blender cam axes in record frame
+        M = np.eye(4); M[:3, :3] = C[:3, :3] @ Mrec; M[:3, 3] = C[:3, :3] @ o
+        co.matrix_world = mathutils.Matrix(M.tolist())
+        cd.type = 'PERSP'; cd.sensor_fit = 'HORIZONTAL'; cd.sensor_width = 36
+        cd.lens = c['f_px'] * 36 / w
+        cd.shift_x = -(c['cx'] - w / 2) / w; cd.shift_y = (c['cy'] - h / 2) / w
+        scn.render.resolution_x, scn.render.resolution_y = int(w), int(h)
+        shoot('cam' + cid, transparent=True)
+print('DONE', out, label)
