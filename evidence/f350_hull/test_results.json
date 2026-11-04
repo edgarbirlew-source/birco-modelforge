@@ -1,0 +1,85 @@
+{
+ "test": "vehicle reconstruction (photo-first)",
+ "passed": 14,
+ "total": 14,
+ "scores_clean": {
+  "left": 0.9822,
+  "right": 0.9656,
+  "front": 0.8724,
+  "rear": 0.9147,
+  "top": 0.8733,
+  "mean": 0.9216
+ },
+ "results": [
+  {
+   "name": "components: every expected vehicle component is a separate part",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "components: every part has a stable id",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "scale: every dimension carries a value, a confidence and a basis",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "scale: length within 3% of the published 263 in (6.68 m)",
+   "pass": true,
+   "detail": "6.522"
+  },
+  {
+   "name": "scale: rear width within 5% of the published 96 in (2.438 m)",
+   "pass": true,
+   "detail": "2.502"
+  },
+  {
+   "name": "edit: flaring fender_FL changes it",
+   "pass": true,
+   "detail": "{'part': 'fender_FL', 'flare_m': 0.03, 'vertices_moved': 1477, 'of': 3399, 'max_move_mm': 25.11, 'seam_vertices_frozen': 619, 'other_parts_unchanged': True, 'hash_before': 'ca1b88a2a2410b75', 'hash_after': 'ea2cb99c8d9f983f'}"
+  },
+  {
+   "name": "edit: every other component is byte-identical",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "photos: driver-side outline match >= 95%",
+   "pass": true,
+   "detail": "{'left': 0.9822, 'right': 0.9656, 'front': 0.8724, 'rear': 0.9147, 'top': 0.8733, 'mean': 0.9216}"
+  },
+  {
+   "name": "photos: passenger-side outline match >= 93%",
+   "pass": true,
+   "detail": "{'left': 0.9822, 'right': 0.9656, 'front': 0.8724, 'rear': 0.9147, 'top': 0.8733, 'mean': 0.9216}"
+  },
+  {
+   "name": "photos: no view below 85%",
+   "pass": true,
+   "detail": "{'left': 0.9822, 'right': 0.9656, 'front': 0.8724, 'rear': 0.9147, 'top': 0.8733, 'mean': 0.9216}"
+  },
+  {
+   "name": "export: reopened GLB holds every exported component",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "export: textured parts carry UVs and the photo atlas",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "determinism: second run reproduces every component hash",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "providers: the built-in provider is available and chosen when inference is blocked",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

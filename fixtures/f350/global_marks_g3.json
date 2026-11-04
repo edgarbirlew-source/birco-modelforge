@@ -1,0 +1,1676 @@
+{
+ "_about": "Whole-truck landmark marks for the G1 global solve. Pixel coordinates in the ORIGINAL photo files, marked by eye on gridded crops (sigma_px = stated marking uncertainty). Hood points and curves are carried over unchanged from hood_bench_marks.json. A = real owner photo 2024-11 (shell, silver dually wheels), B = real owner photo 2026-05 (no shell, black wheels, bigger tyres). No synthetic or manufacturer images are used as observations. g3-marks-1 (2026-11-02 late) adds 13 points and tyre-bottom / rim-top marks for the visual-fidelity pass; g1-marks-1 is kept unchanged in global_marks.json.",
+ "version": "g3-marks-1",
+ "photos": {
+  "A": {
+   "file": "20241127_081836.png",
+   "drive_id": "1zm0tuR_8cwYWiDd9EcNw1QngBbI9AiIs",
+   "size": [
+    2916,
+    1590
+   ],
+   "config": "2024-11: camper shell, silver dually wheels",
+   "camera": "Galaxy S23, 23 mm-equivalent (EXIF). Cut-out PNG; ExifImageWidth 2916 implies a crop of a 4000x3000 frame, so the pixel scale is probably the original one but the principal point is unknown.",
+   "view": "front three-quarter, passenger side visible",
+   "frame": [
+    4000,
+    3000
+   ]
+  },
+  "B": {
+   "file": "20260501_065024.jpg",
+   "drive_id": "1PTdjyvvi1JsJJ8SlntAYMBGo0ERbNjUp",
+   "size": [
+    4000,
+    3000
+   ],
+   "config": "2026-05: no shell, black wheels, larger tyres (ride height differs from A)",
+   "camera": "Galaxy S25 Ultra, 23 mm-equivalent (EXIF), full frame",
+   "view": "near broadside, driver side visible"
+  }
+ },
+ "points": {
+  "hood_front_corner_top": {
+   "what": "hood front edge (gap above the grille top bar) where it turns down at the outer corner",
+   "A": {
+    "R": [
+     2312,
+     522,
+     6
+    ],
+    "L": [
+     2690,
+     443,
+     12
+    ]
+   },
+   "B": {
+    "L": [
+     322,
+     1135,
+     12
+    ]
+   }
+  },
+  "hood_front_corner_bottom": {
+   "what": "lowest front point of the hood side edge, on the headlamp top",
+   "A": {
+    "R": [
+     2290,
+     598,
+     5
+    ]
+   },
+   "B": {
+    "L": [
+     320,
+     1222,
+     6
+    ]
+   }
+  },
+  "crease_at_headlamp_rear": {
+   "what": "body crease line (headlamp top / fender character line) above the headlamp's rear end",
+   "A": {
+    "R": [
+     1934,
+     598,
+     8
+    ]
+   },
+   "B": {
+    "L": [
+     570,
+     1227,
+     8
+    ]
+   }
+  },
+  "louvre_front_tip": {
+   "what": "front tip of the front louvre slot opening",
+   "A": {
+    "R": [
+     1954,
+     407,
+     8
+    ]
+   },
+   "B": {
+    "L": [
+     782,
+     1055,
+     12
+    ]
+   }
+  },
+  "louvre_rear_tip": {
+   "what": "rear tip of the rear louvre slot opening",
+   "A": {
+    "R": [
+     1648,
+     434,
+     8
+    ]
+   },
+   "B": {
+    "L": [
+     1047,
+     1045,
+     12
+    ]
+   }
+  },
+  "ford_oval_centre": {
+   "what": "grille badge centre (on the centreline)",
+   "A": {
+    "C": [
+     2667,
+     712,
+     6
+    ]
+   }
+  },
+  "powerstroke_badge_centre": {
+   "what": "front door badge, centre of the round emblem",
+   "A": {
+    "R": [
+     1207,
+     739,
+     4
+    ]
+   },
+   "B": {
+    "L": [
+     1549,
+     1392,
+     5
+    ]
+   }
+  },
+  "front_door_handle": {
+   "what": "centre of the front door handle recess",
+   "A": {
+    "R": [
+     814,
+     562,
+     4
+    ]
+   },
+   "B": {
+    "L": [
+     2168,
+     1205,
+     4
+    ]
+   }
+  },
+  "b_pillar_gap_at_handle": {
+   "what": "front door rear gap at the handle's height",
+   "A": {
+    "R": [
+     778,
+     562,
+     5
+    ]
+   },
+   "B": {
+    "L": [
+     2228,
+     1205,
+     5
+    ]
+   }
+  },
+  "rear_door_handle": {
+   "what": "centre of the rear door handle recess",
+   "A": {
+    "R": [
+     547,
+     529,
+     5
+    ]
+   },
+   "B": {
+    "L": [
+     2655,
+     1169,
+     5
+    ]
+   }
+  },
+  "rear_door_rear_edge": {
+   "what": "rear door rear edge at the handle's height",
+   "A": {
+    "R": [
+     494,
+     529,
+     6
+    ]
+   },
+   "B": {
+    "L": [
+     2709,
+     1169,
+     6
+    ]
+   }
+  },
+  "roof_light_outer": {
+   "what": "outer amber cab-roof light, blob centroid (automatic amber-colour detection)",
+   "A": {
+    "R": [
+     1213.4,
+     57.9,
+     3
+    ],
+    "L": [
+     1615.4,
+     70.9,
+     4
+    ]
+   },
+   "B": {
+    "L": [
+     1726.8,
+     670.1,
+     3
+    ]
+   }
+  },
+  "roof_light_inner": {
+   "what": "inner amber cab-roof light, blob centroid (automatic)",
+   "A": {
+    "R": [
+     1366.4,
+     53.4,
+     3
+    ],
+    "L": [
+     1521.4,
+     59.1,
+     3
+    ]
+   },
+   "B": {
+    "L": [
+     1644.6,
+     677.9,
+     3
+    ],
+    "R": [
+     1579.1,
+     695.9,
+     4
+    ]
+   }
+  },
+  "roof_light_centre": {
+   "what": "centre amber cab-roof light, blob centroid (automatic)",
+   "A": {
+    "C": [
+     1449.8,
+     55.2,
+     3
+    ]
+   },
+   "B": {
+    "C": [
+     1607.1,
+     685.7,
+     3
+    ]
+   }
+  },
+  "grille_opening_top_corner": {
+   "what": "top outer corner of the grille opening (black mesh area)",
+   "config": "body",
+   "A": {
+    "R": [
+     2423,
+     609,
+     10
+    ],
+    "L": [
+     2745,
+     522,
+     14
+    ]
+   },
+   "init": [
+    0.45,
+    0.75,
+    -0.85
+   ]
+  },
+  "grille_opening_bottom_corner": {
+   "what": "bottom outer corner of the grille opening",
+   "config": "body",
+   "A": {
+    "R": [
+     2423,
+     939,
+     12
+    ]
+   },
+   "init": [
+    0.45,
+    0.4,
+    -0.88
+   ]
+  },
+  "headlamp_inner_top": {
+   "what": "headlamp housing top corner next to the grille surround",
+   "config": "body",
+   "A": {
+    "R": [
+     2286,
+     624,
+     10
+    ]
+   },
+   "init": [
+    0.55,
+    0.75,
+    -0.8
+   ]
+  },
+  "headlamp_inner_bottom": {
+   "what": "headlamp housing bottom corner next to the grille surround",
+   "config": "body",
+   "A": {
+    "R": [
+     2291,
+     944,
+     12
+    ]
+   },
+   "init": [
+    0.55,
+    0.45,
+    -0.82
+   ]
+  },
+  "windshield_top_corner": {
+   "what": "windshield glass top outer corner (A-pillar top)",
+   "config": "body",
+   "A": {
+    "R": [
+     1177,
+     105,
+     12
+    ],
+    "L": [
+     1702,
+     109,
+     15
+    ]
+   },
+   "B": {
+    "L": [
+     1682,
+     717,
+     12
+    ]
+   },
+   "init": [
+    0.7,
+    1.55,
+    0.95
+   ]
+  },
+  "windshield_base_corner": {
+   "what": "windshield glass bottom outer corner at the cowl (A-pillar base)",
+   "config": "body",
+   "A": {
+    "R": [
+     1331,
+     406,
+     12
+    ],
+    "L": [
+     1940,
+     322,
+     15
+    ]
+   },
+   "B": {
+    "L": [
+     1405,
+     1020,
+     15
+    ]
+   },
+   "init": [
+    0.8,
+    1.05,
+    0.35
+   ]
+  },
+  "fender_badge_text_centre": {
+   "what": "centre of the F350 lettering on the front fender badge",
+   "config": "body",
+   "A": {
+    "R": [
+     1373,
+     515,
+     8
+    ]
+   },
+   "B": {
+    "L": [
+     1314,
+     1144,
+     8
+    ]
+   },
+   "init": [
+    0.98,
+    0.85,
+    0.25
+   ]
+  },
+  "mirror_head_top_rear": {
+   "what": "tow-mirror head, top rear outer corner",
+   "config": "body",
+   "A": {
+    "R": [
+     939,
+     300,
+     8
+    ]
+   },
+   "B": {
+    "L": [
+     1727,
+     922,
+     8
+    ]
+   },
+   "init": [
+    1.25,
+    1.15,
+    0.85
+   ]
+  },
+  "mirror_head_bottom_rear": {
+   "what": "tow-mirror head, bottom rear outer corner",
+   "config": "body",
+   "A": {
+    "R": [
+     936,
+     514,
+     8
+    ]
+   },
+   "B": {
+    "L": [
+     1732,
+     1147,
+     8
+    ]
+   },
+   "init": [
+    1.25,
+    0.85,
+    0.85
+   ]
+  },
+  "front_window_rear_top": {
+   "what": "front door glass, top rear corner",
+   "config": "body",
+   "A": {
+    "R": [
+     870,
+     142,
+     14
+    ]
+   },
+   "B": {
+    "L": [
+     2110,
+     735,
+     12
+    ]
+   },
+   "init": [
+    0.9,
+    1.5,
+    1.8
+   ]
+  },
+  "front_window_rear_bottom": {
+   "what": "front door glass, bottom rear corner",
+   "config": "body",
+   "A": {
+    "R": [
+     841,
+     441,
+     10
+    ]
+   },
+   "B": {
+    "L": [
+     2137,
+     1058,
+     10
+    ]
+   },
+   "init": [
+    0.95,
+    1.02,
+    1.85
+   ]
+  },
+  "rear_window_rear_top": {
+   "what": "rear door glass, top rear corner",
+   "config": "body",
+   "A": {
+    "R": [
+     615,
+     137,
+     14
+    ]
+   },
+   "B": {
+    "L": [
+     2590,
+     720,
+     12
+    ]
+   },
+   "init": [
+    0.9,
+    1.5,
+    2.65
+   ]
+  },
+  "rear_window_rear_bottom": {
+   "what": "rear door glass, bottom rear corner",
+   "config": "body",
+   "A": {
+    "R": [
+     569,
+     419,
+     10
+    ]
+   },
+   "B": {
+    "L": [
+     2627,
+     1038,
+     10
+    ]
+   },
+   "init": [
+    0.95,
+    1.02,
+    2.7
+   ]
+  },
+  "front_door_front_gap_at_crease": {
+   "what": "front door front gap where the lower body-side crease crosses it",
+   "config": "body",
+   "A": {
+    "R": [
+     1295,
+     825,
+     10
+    ]
+   },
+   "B": {
+    "L": [
+     1445,
+     1474,
+     10
+    ]
+   },
+   "init": [
+    1.0,
+    0.35,
+    0.7
+   ]
+  },
+  "rear_door_rear_gap_at_crease": {
+   "what": "rear door rear gap where the lower body-side crease crosses it",
+   "config": "body",
+   "A": {
+    "R": [
+     504,
+     681,
+     10
+    ]
+   },
+   "B": {
+    "L": [
+     2710,
+     1357,
+     10
+    ]
+   },
+   "init": [
+    1.0,
+    0.45,
+    2.78
+   ]
+  },
+  "step_bar_front_end": {
+   "what": "running-board front end cap",
+   "config": "aftermarket (assumed the same part in 2024 and 2026)",
+   "A": {
+    "R": [
+     1293,
+     1080,
+     10
+    ]
+   },
+   "B": {
+    "L": [
+     1525,
+     1762,
+     10
+    ]
+   },
+   "init": [
+    1.05,
+    -0.35,
+    0.75
+   ]
+  },
+  "step_bar_rear_end": {
+   "what": "running-board rear end cap",
+   "config": "aftermarket (assumed the same part in 2024 and 2026)",
+   "A": {
+    "R": [
+     513,
+     902,
+     10
+    ]
+   },
+   "B": {
+    "L": [
+     2755,
+     1608,
+     10
+    ]
+   },
+   "init": [
+    1.05,
+    -0.3,
+    2.85
+   ]
+  },
+  "front_flare_top": {
+   "what": "front wheel-arch flare, highest point of the outer edge",
+   "config": "body",
+   "A": {
+    "R": [
+     1540,
+     628,
+     20
+    ]
+   },
+   "B": {
+    "L": [
+     938,
+     1276,
+     15
+    ]
+   },
+   "init": [
+    1.05,
+    0.7,
+    0.0
+   ]
+  },
+  "front_flare_front_bottom": {
+   "what": "front flare lower front end, at the bumper",
+   "config": "body",
+   "A": {
+    "R": [
+     2048,
+     932,
+     12
+    ]
+   },
+   "B": {
+    "L": [
+     469,
+     1547,
+     12
+    ]
+   },
+   "init": [
+    1.0,
+    0.25,
+    -0.55
+   ]
+  },
+  "rear_mudflap_front_bottom": {
+   "what": "rear dually flare mud flap, bottom front corner",
+   "config": "body",
+   "A": {
+    "R": [
+     420,
+     819,
+     12
+    ]
+   },
+   "B": {
+    "L": [
+     3013,
+     1506,
+     12
+    ]
+   },
+   "init": [
+    1.15,
+    -0.15,
+    3.85
+   ]
+  },
+  "rear_flare_side_marker": {
+   "what": "amber side marker on the rear dually flare",
+   "config": "body",
+   "A": {
+    "R": [
+     262,
+     646,
+     10
+    ]
+   },
+   "B": {
+    "L": [
+     3188,
+     1304,
+     8
+    ]
+   },
+   "init": [
+    1.2,
+    0.3,
+    3.9
+   ]
+  },
+  "fx4_decal_centre": {
+   "what": "FX4 bed-side decal, centre of the lettering",
+   "config": "body",
+   "A": {
+    "R": [
+     65,
+     452,
+     15
+    ]
+   },
+   "B": {
+    "L": [
+     3719,
+     1065,
+     8
+    ]
+   },
+   "init": [
+    1.0,
+    0.75,
+    5.0
+   ]
+  },
+  "bed_rail_front_top": {
+   "what": "bed side top rail at the cab gap",
+   "config": "body",
+   "A": {
+    "R": [
+     486,
+     422,
+     12
+    ]
+   },
+   "B": {
+    "L": [
+     2756,
+     1025,
+     10
+    ]
+   },
+   "init": [
+    1.0,
+    0.95,
+    3.0
+   ]
+  },
+  "bed_rail_rear_top": {
+   "what": "bed side top rail at the tailgate (rear corner)",
+   "config": "body; covered by the shell in 2024",
+   "B": {
+    "L": [
+     3781,
+     975,
+     10
+    ]
+   },
+   "init": [
+    1.0,
+    0.95,
+    5.3
+   ]
+  },
+  "taillight_top": {
+   "what": "tail lamp top rear corner",
+   "config": "body",
+   "B": {
+    "L": [
+     3794,
+     1050,
+     10
+    ]
+   },
+   "init": [
+    1.0,
+    0.85,
+    5.35
+   ]
+  },
+  "taillight_bottom": {
+   "what": "tail lamp bottom rear corner",
+   "config": "body",
+   "B": {
+    "L": [
+     3788,
+     1200,
+     10
+    ]
+   },
+   "init": [
+    1.0,
+    0.55,
+    5.35
+   ]
+  },
+  "fuel_door_centre": {
+   "what": "fuel filler door centre (driver side only, no mirror twin)",
+   "config": "body, asymmetric",
+   "B": {
+    "L": [
+     2898,
+     1237,
+     10
+    ]
+   },
+   "init": [
+    1.0,
+    0.55,
+    3.3
+   ]
+  },
+  "shell_window_front_top": {
+   "what": "camper shell side window corner (front top)",
+   "config": "2024 only (camper shell)",
+   "A": {
+    "R": [
+     437,
+     190,
+     10
+    ]
+   },
+   "init": [
+    0.98,
+    1.5,
+    3.15
+   ]
+  },
+  "shell_window_front_bottom": {
+   "what": "camper shell side window corner (front bottom)",
+   "config": "2024 only (camper shell)",
+   "A": {
+    "R": [
+     395,
+     346,
+     10
+    ]
+   },
+   "init": [
+    1.0,
+    1.15,
+    3.15
+   ]
+  },
+  "shell_window_rear_top": {
+   "what": "camper shell side window corner (rear top)",
+   "config": "2024 only (camper shell)",
+   "A": {
+    "R": [
+     125,
+     205,
+     12
+    ]
+   },
+   "init": [
+    0.98,
+    1.45,
+    5.0
+   ]
+  },
+  "shell_window_rear_bottom": {
+   "what": "camper shell side window corner (rear bottom)",
+   "config": "2024 only (camper shell)",
+   "A": {
+    "R": [
+     95,
+     335,
+     12
+    ]
+   },
+   "init": [
+    1.0,
+    1.15,
+    5.0
+   ]
+  },
+  "bumper_top_rear_end": {
+   "what": "aftermarket plate bumper: top edge at its rear end beside the wheel opening",
+   "config": "aftermarket (assumed the same part in 2024 and 2026)",
+   "A": {
+    "R": [
+     1894,
+     953,
+     12
+    ]
+   },
+   "B": {
+    "L": [
+     610,
+     1557,
+     10
+    ]
+   },
+   "init": [
+    0.95,
+    0.45,
+    -0.55
+   ]
+  },
+  "bumper_top_front_corner": {
+   "what": "aftermarket bumper: top edge where the side wrap turns onto the front face",
+   "config": "aftermarket (assumed the same part in 2024 and 2026)",
+   "A": {
+    "R": [
+     2077,
+     985,
+     15
+    ]
+   },
+   "B": {
+    "L": [
+     288,
+     1549,
+     12
+    ]
+   },
+   "init": [
+    0.85,
+    0.45,
+    -0.95
+   ]
+  },
+  "bumper_bottom_front_corner": {
+   "what": "aftermarket bumper: lowest front outer corner (photo A mark dropped: 53 px off in the first solve, corner not clearly visible there)",
+   "config": "aftermarket (assumed the same part in 2024 and 2026)",
+   "B": {
+    "L": [
+     303,
+     1837,
+     12
+    ]
+   },
+   "init": [
+    0.75,
+    0.0,
+    -0.98
+   ]
+  },
+  "bullbar_top_corner": {
+   "what": "bull-bar hoop: top outer corner (driver side seen in BOTH photos, no symmetry needed)",
+   "config": "aftermarket (assumed the same part in 2024 and 2026)",
+   "A": {
+    "L": [
+     2878,
+     776,
+     12
+    ]
+   },
+   "B": {
+    "L": [
+     97,
+     1456,
+     10
+    ]
+   },
+   "init": [
+    0.45,
+    0.85,
+    -1.15
+   ]
+  },
+  "headlamp_front_outer_top": {
+   "what": "headlamp lens frame: top of its outer front edge (where the lamp wraps round the corner)",
+   "config": "body",
+   "A": {
+    "R": [
+     2090,
+     690,
+     15
+    ]
+   },
+   "B": {
+    "L": [
+     334,
+     1285,
+     15
+    ]
+   },
+   "init": [
+    0.85,
+    0.75,
+    -0.75
+   ]
+  },
+  "headlamp_front_outer_bottom": {
+   "what": "headlamp lens frame: bottom of its outer front edge",
+   "config": "body",
+   "A": {
+    "R": [
+     2093,
+     915,
+     15
+    ]
+   },
+   "B": {
+    "L": [
+     424,
+     1526,
+     15
+    ]
+   },
+   "init": [
+    0.85,
+    0.47,
+    -0.72
+   ]
+  },
+  "shell_roof_front_top": {
+   "what": "camper shell roof edge at its front (2024 only)",
+   "config": "2024 only (camper shell)",
+   "A": {
+    "R": [
+     498,
+     128,
+     15
+    ]
+   },
+   "init": [
+    0.85,
+    1.5,
+    2.9
+   ]
+  },
+  "shell_roof_rear_top": {
+   "what": "camper shell roof edge at its rear (2024 only; image edge, rough)",
+   "config": "2024 only (camper shell)",
+   "A": {
+    "R": [
+     102,
+     164,
+     20
+    ]
+   },
+   "init": [
+    0.85,
+    1.45,
+    5.2
+   ]
+  },
+  "rear_flare_top": {
+   "what": "rear dually flare: top of its outer edge above the rear hub",
+   "config": "body",
+   "A": {
+    "R": [
+     169,
+     454,
+     12
+    ]
+   },
+   "B": {
+    "L": [
+     3373,
+     1057,
+     12
+    ]
+   },
+   "init": [
+    1.15,
+    0.55,
+    4.38
+   ]
+  },
+  "rear_flare_front_bottom": {
+   "what": "rear dually flare: lower end of its front edge",
+   "config": "body",
+   "A": {
+    "R": [
+     404,
+     722,
+     15
+    ]
+   },
+   "B": {
+    "L": [
+     3100,
+     1387,
+     15
+    ]
+   },
+   "init": [
+    1.12,
+    0.05,
+    3.7
+   ]
+  },
+  "rear_flare_rear_bottom": {
+   "what": "rear dually flare: lower end of its rear edge (B only)",
+   "config": "body",
+   "B": {
+    "L": [
+     3707,
+     1380,
+     15
+    ]
+   },
+   "init": [
+    1.12,
+    0.05,
+    5.0
+   ]
+  },
+  "mirror_head_front_top": {
+   "what": "tow-mirror head: top front corner (B only)",
+   "config": "body",
+   "B": {
+    "L": [
+     1570,
+     926,
+     8
+    ]
+   },
+   "init": [
+    1.26,
+    1.15,
+    0.75
+   ]
+  },
+  "mirror_head_front_bottom": {
+   "what": "tow-mirror head: lowest front corner of the lower lamp housing (B only)",
+   "config": "body",
+   "B": {
+    "L": [
+     1452,
+     1150,
+     10
+    ]
+   },
+   "init": [
+    1.28,
+    0.85,
+    0.6
+   ]
+  }
+ },
+ "wheels": {
+  "_about": "Hub centres (outer face). Body-fixed only along the length (z); height and track depend on tyres and lift, so each photo gets its own.",
+  "front": {
+   "A": [
+    1593,
+    1243,
+    6
+   ],
+   "B": [
+    967,
+    1863,
+    6
+   ]
+  },
+  "rear": {
+   "A": [
+    72,
+    825,
+    15
+   ],
+   "B": [
+    3424,
+    1529,
+    10
+   ]
+  },
+  "tyre_top_A": {
+   "front": [
+    1644,
+    896,
+    8
+   ],
+   "rear": [
+    76,
+    646,
+    15
+   ],
+   "_about": "top of the tyre tread directly above the hub, photo A; used only for the 2024 tyre radius"
+  },
+  "tyre_top_B": {
+   "front": [
+    964,
+    1501,
+    8
+   ],
+   "rear": [
+    3469,
+    1300,
+    10
+   ]
+  },
+  "tyre_bottom_A": {
+   "front": [
+    1606,
+    1540,
+    10
+   ],
+   "rear": [
+    133,
+    993,
+    12
+   ],
+   "_about": "lowest point of the tyre outline below the hub (loaded tyre: 1-3 cm flattened)"
+  },
+  "tyre_bottom_B": {
+   "front": [
+    939,
+    2142,
+    10
+   ],
+   "rear": [
+    3493,
+    1753,
+    10
+   ]
+  },
+  "rim_top_A": {
+   "front": [
+    1610,
+    1068,
+    8
+   ],
+   "_about": "top of the rim lip directly above the hub (outer face)"
+  },
+  "rim_top_B": {
+   "front": [
+    983,
+    1657,
+    8
+   ]
+  }
+ },
+ "curves": {
+  "hood_side_seam": {
+   "what": "hood-to-fender gap, front (on the headlamp) to rear (at the cowl). B points from the thin-dark-line detector, A points weaker (black paint, grazing view)",
+   "A": {
+    "R": [
+     [
+      2290,
+      598
+     ],
+     [
+      2190,
+      557
+     ],
+     [
+      2010,
+      515
+     ],
+     [
+      1830,
+      467
+     ],
+     [
+      1710,
+      453
+     ],
+     [
+      1590,
+      438
+     ],
+     [
+      1410,
+      442
+     ]
+    ],
+    "sigma": 10
+   },
+   "B": {
+    "L": [
+     [
+      320,
+      1222
+     ],
+     [
+      400,
+      1183
+     ],
+     [
+      470,
+      1162
+     ],
+     [
+      540,
+      1146
+     ],
+     [
+      680,
+      1137
+     ],
+     [
+      750,
+      1123
+     ],
+     [
+      820,
+      1115
+     ],
+     [
+      890,
+      1106
+     ],
+     [
+      960,
+      1102
+     ],
+     [
+      1030,
+      1092
+     ],
+     [
+      1100,
+      1086
+     ],
+     [
+      1170,
+      1075
+     ],
+     [
+      1240,
+      1077
+     ]
+    ],
+    "sigma": 6
+   }
+  },
+  "hood_front_edge": {
+   "what": "front edge gap above the grille top bar, near corner to far corner",
+   "A": {
+    "pts": [
+     [
+      2312,
+      522
+     ],
+     [
+      2350,
+      515
+     ],
+     [
+      2400,
+      503
+     ],
+     [
+      2450,
+      491
+     ],
+     [
+      2500,
+      480
+     ],
+     [
+      2550,
+      469
+     ],
+     [
+      2600,
+      459
+     ],
+     [
+      2650,
+      450
+     ],
+     [
+      2690,
+      443
+     ]
+    ],
+    "sigma": 5
+   }
+  },
+  "hood_top_contour_B": {
+   "what": "upper outline of the hood against the background in B (occluding contour), front part only (the scoop and louvres break it further back)",
+   "B": {
+    "pts": [
+     [
+      330,
+      1147
+     ],
+     [
+      380,
+      1113
+     ],
+     [
+      430,
+      1090
+     ],
+     [
+      505,
+      1062
+     ],
+     [
+      580,
+      1045
+     ],
+     [
+      680,
+      1029
+     ]
+    ],
+    "sigma": 5
+   }
+  }
+ },
+ "scale": {
+  "wheelbase_m": 4.379,
+  "source": "172.4 in, edmunds.com 2013 F-350 Super Duty Lariat specs (secondary source; motormatchup.com lists 172 in). Not verified on the owner truck."
+ },
+ "priors": {
+  "cab_side_plane": [
+   "powerstroke_badge_centre",
+   "front_door_handle",
+   "b_pillar_gap_at_handle",
+   "rear_door_handle",
+   "rear_door_rear_edge"
+  ],
+  "_about": "Structural prior, not a measurement: the crew-cab door skins at handle height are close to one vertical plane along the length. Weight: 1.5 cm (sensitivity run at 4 cm).",
+  "cab_side_half_width_m": {
+   "value": 0.985,
+   "sigma": 0.03,
+   "basis": "Published overall width without mirrors 79.9 in (2.029 m, edmunds.com, 2013 F-350 Lariat SRW listing; DRW shares the cab and front fenders), half = 1.015 m; the door skin at handle height assumed 3 +/- 3 cm inside the widest point. Secondary source, not measured on the owner truck."
+  },
+  "assumptions": [
+   {
+    "point": "headlamp_inner_top",
+    "axis": 2,
+    "same_as": "grille_opening_top_corner",
+    "sigma_m": 0.08,
+    "why": "headlamp front face sits near the grille-opening plane (seen in one photo only)"
+   },
+   {
+    "point": "headlamp_inner_bottom",
+    "axis": 2,
+    "same_as": "grille_opening_bottom_corner",
+    "sigma_m": 0.08,
+    "why": "same, lower corner"
+   },
+   {
+    "point": "grille_opening_bottom_corner",
+    "axis": 0,
+    "same_as": "grille_opening_top_corner",
+    "sigma_m": 0.04,
+    "why": "grille opening sides near vertical (one side visible)"
+   },
+   {
+    "point": "bed_rail_rear_top",
+    "axis": 0,
+    "same_as": "bed_rail_front_top",
+    "sigma_m": 0.04,
+    "why": "bed side is a vertical flat panel along its length (seen in one photo only)"
+   },
+   {
+    "point": "taillight_top",
+    "axis": 0,
+    "same_as": "bed_rail_front_top",
+    "sigma_m": 0.06,
+    "why": "tail lamp sits in the bed side plane at the rear corner"
+   },
+   {
+    "point": "taillight_bottom",
+    "axis": 0,
+    "same_as": "bed_rail_front_top",
+    "sigma_m": 0.06,
+    "why": "same"
+   },
+   {
+    "point": "taillight_top",
+    "axis": 2,
+    "same_as": "bed_rail_rear_top",
+    "sigma_m": 0.05,
+    "why": "tail lamp sits at the bed rear corner"
+   },
+   {
+    "point": "taillight_bottom",
+    "axis": 2,
+    "same_as": "bed_rail_rear_top",
+    "sigma_m": 0.05,
+    "why": "same"
+   },
+   {
+    "point": "fuel_door_centre",
+    "axis": 0,
+    "same_as": "bed_rail_front_top",
+    "sigma_m": 0.05,
+    "why": "fuel door is in the bed side plane"
+   },
+   {
+    "point": "shell_window_front_top",
+    "axis": 0,
+    "same_as": "bed_rail_front_top",
+    "sigma_m": 0.08,
+    "why": "shell side is roughly over the bed side (shell seen in one photo only)"
+   },
+   {
+    "point": "shell_window_front_bottom",
+    "axis": 0,
+    "same_as": "bed_rail_front_top",
+    "sigma_m": 0.06,
+    "why": "same"
+   },
+   {
+    "point": "shell_window_rear_top",
+    "axis": 0,
+    "same_as": "bed_rail_front_top",
+    "sigma_m": 0.08,
+    "why": "same"
+   },
+   {
+    "point": "shell_window_rear_bottom",
+    "axis": 0,
+    "same_as": "bed_rail_front_top",
+    "sigma_m": 0.06,
+    "why": "same"
+   },
+   {
+    "point": "shell_roof_front_top",
+    "axis": 0,
+    "same_as": "bed_rail_front_top",
+    "sigma_m": 0.08,
+    "why": "shell roof edge sits above the bed side, inset by its rounded top edge (seen in one photo only)"
+   },
+   {
+    "point": "shell_roof_rear_top",
+    "axis": 0,
+    "same_as": "bed_rail_front_top",
+    "sigma_m": 0.08,
+    "why": "same, rear"
+   },
+   {
+    "point": "rear_flare_rear_bottom",
+    "axis": 0,
+    "same_as": "rear_flare_top",
+    "sigma_m": 0.05,
+    "why": "flare outer edge in one vertical plane (rear end seen in one photo only)"
+   },
+   {
+    "point": "mirror_head_front_top",
+    "axis": 0,
+    "same_as": "mirror_head_top_rear",
+    "sigma_m": 0.05,
+    "why": "mirror head outer face near one plane (front corner seen in one photo only)"
+   },
+   {
+    "point": "mirror_head_front_bottom",
+    "axis": 0,
+    "same_as": "mirror_head_bottom_rear",
+    "sigma_m": 0.05,
+    "why": "same, lower"
+   },
+   {
+    "point": "bumper_bottom_front_corner",
+    "axis": 0,
+    "same_as": "bumper_top_front_corner",
+    "sigma_m": 0.06,
+    "why": "bumper end plate near vertical (bottom corner clear in one photo only)"
+   },
+   {
+    "point": "rear_flare_top",
+    "axis": 0,
+    "value": 1.3,
+    "sigma_m": 0.06,
+    "why": "dually flare outer edge covers the outer rear tyre: solved outer hub x 1.22 (2024) + about 0.08 m; silhouette points alone leave x free (first solve put it at 0.98, inside the tyre)"
+   },
+   {
+    "point": "rear_flare_front_bottom",
+    "axis": 0,
+    "same_as": "bed_rail_front_top",
+    "sigma_m": 0.06,
+    "why": "the flare front edge meets the bed side panel"
+   }
+  ]
+ },
+ "candidates_not_visible": [
+  "tailgate_top_centre",
+  "rear_bumper_corner",
+  "rear_bumper_centre",
+  "cab_back_window_centre",
+  "shell_rear_door_top",
+  "shell_rear_door_bottom",
+  "shell_roof_rear_corner",
+  "roof_rear_corner",
+  "b_pillar_top",
+  "cab_rear_bottom_corner",
+  "rocker_front",
+  "rocker_rear",
+  "front_bumper_lower_corner",
+  "tow_hook",
+  "front_axle_centre_underside",
+  "rear_axle_differential",
+  "spare_tyre",
+  "exhaust_tip",
+  "hood_cowl_centre"
+ ],
+ "hood_children": {
+  "scoop_front_corners_A": [
+   [
+    2267,
+    412,
+    8
+   ],
+   [
+    2622,
+    440,
+    10
+   ]
+  ],
+  "_about": "ends of the scoop front opening (mesh) in photo A; ray-cast onto the fitted hood",
+  "scoop_opening_A": {
+   "_about": "mesh-covered scoop opening in photo A (px, sigma); the left edge runs from top_left to bottom_left",
+   "top_left": [
+    2272,
+    406,
+    8
+   ],
+   "top_right": [
+    2467,
+    378,
+    8
+   ],
+   "bottom_left": [
+    2367,
+    456,
+    8
+   ],
+   "bottom_right": [
+    2622,
+    444,
+    10
+   ]
+  }
+ }
+}
