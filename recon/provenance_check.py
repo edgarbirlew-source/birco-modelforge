@@ -13,7 +13,10 @@ import re
 PARAM_CLASSES = {'measured', 'inferred', 'unknown'}
 POINT_CLASSES = {'two_views', 'one_view_assumption', 'one_view_symmetric', 'one_view_centreline'}
 AI_MARK = re.compile(r'(\bai\b|\ba\.i\.|artificial|trellis|hunyuan|triposr|tripo\b|sf3d|stable[- ]?diffusion|midjourney|dall[- ]?e|'
-                     r'openart|replicate|generat(ed|or)|reference sheet|synthetic render|ai render)', re.I)
+                     r'openart|replicate|generat(ed|or)|reference sheet|synthetic render|ai render|'
+                     r'tripo3d|flux|\bsora\b|gemini|\bgpt|chatgpt|\bgrok\b|\bllm\b|claude|copilot|nano banana|meshy|luma (ai|genie|dream)|\brodin\b|'
+                     r'\bkling\b|imagen|ideogram|firefly|zero123|wonder3d|instantmesh|dreamgaussian|diffusion|neural|machine[- ]learning|'
+                     r'text[- ]to[- ]3d|image[- ]to[- ]3d|\bgan\b|hallucinat|\bml model)', re.I)
 
 
 def ai_basis(text):

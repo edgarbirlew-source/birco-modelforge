@@ -30,6 +30,12 @@ for ap, op in pairs:
     def noobs(a, o): o['points'][pt]['observations'] = {}
     def twoview1(a, o): o['points'][pt]['observations'] = dict(list(o['points'][pt]['observations'].items())[:1])
     def aiwhy(a, o): o['points'][pt]['what'] = 'corner taken from Hunyuan3D output'
+    def flux(a, o): a['parameters'][k]['evidence'] = 'inferred'; a['parameters'][k]['source'] = 'scaled from a Flux render of the truck'
+    def chat(a, o): a['parameters'][k]['evidence'] = 'inferred'; a['parameters'][k]['source'] = 'ChatGPT estimated 3.2 m'
+    def depth(a, o): o['points'][pt]['what'] = 'corner from a neural monocular depth map'
+    seeded('MF-T25 Flux render as a dimension source', flux, k)
+    seeded('MF-T25 chat assistant estimate as a dimension source', chat, k)
+    seeded('MF-T25 neural depth map in landmark text', depth, pt)
     seeded('AI reference sheet as a dimension source', ai_src, k)
     seeded('AI mesh scale in an inferred dimension', trellis, k)
     seeded('measured dimension with no source', nosrc, k)
