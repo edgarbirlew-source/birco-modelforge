@@ -87,7 +87,12 @@ CLOSE = {'grille': ((0.7, 0.75, -3.4), (0.0, 0.6, -0.85)), 'headlamp': ((1.7, 0.
          'rear34_L': ((-3.6, 2.3, 9.0), (0.0, 0.8, 3.4)), 'shell_top': ((0.01, 4.6, 4.1), (0.0, 1.0, 4.1)),
          'lamp_L': ((-1.5, 0.75, -1.9), (-0.85, 0.62, -0.62)), 'lamp_top_R': ((1.7, 1.35, -1.7), (0.8, 0.78, -0.55)),
          'rail_R': ((2.4, 1.3, 4.1), (0.95, 0.97, 4.1)), 'rail_L': ((-2.4, 1.3, 4.1), (-0.95, 0.97, 4.1)),
-         'shell_front_R': ((2.0, 1.4, 1.9), (0.9, 1.05, 2.9)), 'shell_front_L': ((-2.0, 1.4, 1.9), (-0.9, 1.05, 2.9))}
+         'shell_front_R': ((2.0, 1.4, 1.9), (0.9, 1.05, 2.9)), 'shell_front_L': ((-2.0, 1.4, 1.9), (-0.9, 1.05, 2.9)),
+         # fixed whole-truck validation cameras (record frame, not fitted to each model's bounding box), so
+         # different candidates are compared through exactly the same camera
+         'v_front': ((0.0, 0.95, -7.2), (0.0, 0.8, -0.6)), 'v_front34': ((5.6, 2.4, -5.2), (0.0, 0.8, 1.4)),
+         'v_side': ((11.5, 1.0, 2.25), (0.0, 0.9, 2.25)), 'v_rear34': ((-5.6, 2.6, 10.6), (0.0, 0.8, 2.6)),
+         'v_top': ((0.01, 13.5, 2.25), (0.0, 0.0, 2.25))}
 if os.environ.get('CLOSE_ONLY'):   # comma list: render only these close-ups
     CLOSE = {k: v for k, v in CLOSE.items() if k in os.environ['CLOSE_ONLY'].split(',')}
 if os.environ.get('HIDE_MAT'):
