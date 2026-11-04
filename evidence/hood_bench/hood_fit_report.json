@@ -1,0 +1,445 @@
+{
+ "parameters": {
+  "front_centre_dy": -0.0042,
+  "front_centre_dz": 0.0034,
+  "seam_x1": -0.0777,
+  "seam_x2": 0.3697,
+  "seam_x3": 0.0016,
+  "seam_y1": 0.3476,
+  "seam_y2": -0.2652,
+  "seam_y3": 0.0801,
+  "seam_len": 1.0857,
+  "profile_slope": 0.4167,
+  "profile_curv": -0.2802,
+  "crown_p": 2.795
+ },
+ "parameters_at_search_bounds": [],
+ "fit_residuals_sigma_units": {
+  "seam_A": [
+   0.01,
+   0.17,
+   0.75,
+   0.84,
+   0.91,
+   1.53,
+   0.41
+  ],
+  "seam_B": [
+   0.04,
+   2.13,
+   2.36,
+   2.14,
+   1.06,
+   0.64,
+   0.93,
+   0.8,
+   1.27,
+   0.55,
+   0.33,
+   0.85,
+   0.03
+  ],
+  "seam_ends": [
+   0.12
+  ],
+  "front_edge_A": [
+   0.52,
+   0.53,
+   0.13,
+   0.15,
+   0.17,
+   0.17,
+   0.07,
+   0.63,
+   2.1
+  ],
+  "top_outline_B": [
+   -1.5,
+   0.22,
+   -0.23,
+   1.64,
+   0.28,
+   -0.93
+  ],
+  "louvre_tips_on_surface": [
+   -0.24,
+   -0.1
+  ],
+  "smooth": [
+   0.03,
+   1.6
+  ]
+ },
+ "dimensions": {
+  "front_width_at_top_corners_m": 1.21,
+  "front_width_at_bottom_corners_m": 1.293,
+  "rear_width_m": 1.881,
+  "max_width_m": 1.881,
+  "length_centreline_m": 1.085,
+  "front_corner_top_height_m": 0.878,
+  "front_corner_drop_to_headlamp_m": 0.085,
+  "front_centre_height_m": 0.874,
+  "rear_centre_height_m": 0.996,
+  "rear_corner_height_m": 0.955,
+  "front_crown_m": -0.004,
+  "mid_crown_m": 0.115,
+  "centre_rise_front_to_rear_m": 0.122,
+  "front_centre_ahead_of_corners_m": -0.003,
+  "crown_exponent_p": 2.795,
+  "front_z_m": -0.664,
+  "rear_z_m": 0.421
+ },
+ "image_errors": {
+  "side_seam_A": {
+   "median_px": 7.5,
+   "max_px": 15.2,
+   "median_cm": 0.9,
+   "max_cm": 1.9,
+   "n_marks": 7
+  },
+  "side_seam_B": {
+   "median_px": 5.1,
+   "max_px": 14.2,
+   "median_cm": 0.7,
+   "max_cm": 1.8,
+   "n_marks": 13
+  },
+  "front_edge_A": {
+   "median_px": 0.9,
+   "max_px": 10.5,
+   "median_cm": 0.1,
+   "max_cm": 1.4,
+   "n_marks": 9
+  },
+  "top_outline_B": {
+   "median_px": 5.7,
+   "max_px": 7.5,
+   "median_cm": 0.9,
+   "max_cm": 1.1,
+   "n_marks": 6
+  }
+ },
+ "mesh": {
+  "faces": 9020,
+  "watertight": true
+ },
+ "v2": {
+  "alignment": "V2 roof-light bar centre on the solved roof-light centre",
+  "dimensions": {
+   "front_width_at_top_corners_m": 0.764,
+   "rear_width_m": 1.138,
+   "max_width_m": 1.181,
+   "length_centreline_m": 1.35,
+   "front_centre_height_m": 0.798,
+   "rear_centre_height_m": 1.066,
+   "front_z_m": -0.937,
+   "rear_z_m": 0.413
+  },
+  "image_errors": {
+   "side_seam_A": {
+    "median_px": 99.0,
+    "max_px": 215.8,
+    "median_cm": 12.2,
+    "max_cm": 26.6,
+    "n_marks": 7
+   },
+   "side_seam_B": {
+    "median_px": 79.5,
+    "max_px": 106.8,
+    "median_cm": 10.4,
+    "max_cm": 14.0,
+    "n_marks": 13
+   },
+   "front_edge_A": {
+    "median_px": 153.8,
+    "max_px": 300.5,
+    "median_cm": 19.1,
+    "max_cm": 37.3,
+    "n_marks": 9
+   },
+   "top_outline_B": {
+    "median_px": 13.9,
+    "max_px": 29.6,
+    "median_cm": 2.1,
+    "max_cm": 4.5,
+    "n_marks": 6
+   }
+  }
+ },
+ "v2_hub_aligned": {
+  "alignment": "V2 front hub on the 2024 front hub",
+  "image_errors": {
+   "side_seam_A": {
+    "median_px": 204.1,
+    "max_px": 231.5,
+    "median_cm": 25.7,
+    "max_cm": 29.1,
+    "n_marks": 7
+   },
+   "side_seam_B": {
+    "median_px": 193.5,
+    "max_px": 201.4,
+    "median_cm": 25.5,
+    "max_cm": 26.5,
+    "n_marks": 13
+   },
+   "front_edge_A": {
+    "median_px": 36.3,
+    "max_px": 180.2,
+    "median_cm": 4.6,
+    "max_cm": 22.8,
+    "n_marks": 9
+   },
+   "top_outline_B": {
+    "median_px": 90.6,
+    "max_px": 101.3,
+    "median_cm": 13.7,
+    "max_cm": 15.4,
+    "n_marks": 6
+   }
+  }
+ },
+ "holdout_checks": {
+  "top_outline_B": {
+   "fitted_without_it": {
+    "median_px": 46.2,
+    "max_px": 95.4,
+    "median_cm": 6.9,
+    "max_cm": 14.3,
+    "n_marks": 6
+   },
+   "dims": {
+    "front_width_at_top_corners_m": 1.21,
+    "front_width_at_bottom_corners_m": 1.293,
+    "rear_width_m": 1.885,
+    "max_width_m": 1.885,
+    "length_centreline_m": 1.332,
+    "front_corner_top_height_m": 0.878,
+    "front_corner_drop_to_headlamp_m": 0.085,
+    "front_centre_height_m": 0.935,
+    "rear_centre_height_m": 1.051,
+    "rear_corner_height_m": 0.956,
+    "front_crown_m": 0.057,
+    "mid_crown_m": 0.128,
+    "centre_rise_front_to_rear_m": 0.116,
+    "front_centre_ahead_of_corners_m": 0.245,
+    "crown_exponent_p": 2.1,
+    "front_z_m": -0.912,
+    "rear_z_m": 0.421
+   }
+  },
+  "side_seam_A": {
+   "fitted_without_it": {
+    "median_px": 5.6,
+    "max_px": 18.0,
+    "median_cm": 0.7,
+    "max_cm": 2.2,
+    "n_marks": 7
+   },
+   "dims": {
+    "front_width_at_top_corners_m": 1.21,
+    "front_width_at_bottom_corners_m": 1.293,
+    "rear_width_m": 1.935,
+    "max_width_m": 1.935,
+    "length_centreline_m": 1.075,
+    "front_corner_top_height_m": 0.878,
+    "front_corner_drop_to_headlamp_m": 0.085,
+    "front_centre_height_m": 0.873,
+    "rear_centre_height_m": 0.962,
+    "rear_corner_height_m": 0.955,
+    "front_crown_m": -0.005,
+    "mid_crown_m": 0.084,
+    "centre_rise_front_to_rear_m": 0.089,
+    "front_centre_ahead_of_corners_m": -0.01,
+    "crown_exponent_p": 8.79,
+    "front_z_m": -0.658,
+    "rear_z_m": 0.417
+   }
+  },
+  "front_edge_A": {
+   "fitted_without_it": {
+    "median_px": 37.5,
+    "max_px": 95.5,
+    "median_cm": 4.6,
+    "max_cm": 11.6,
+    "n_marks": 9
+   },
+   "dims": {
+    "front_width_at_top_corners_m": 1.21,
+    "front_width_at_bottom_corners_m": 1.293,
+    "rear_width_m": 1.883,
+    "max_width_m": 1.883,
+    "length_centreline_m": 1.444,
+    "front_corner_top_height_m": 0.878,
+    "front_corner_drop_to_headlamp_m": 0.085,
+    "front_centre_height_m": 0.795,
+    "rear_centre_height_m": 1.251,
+    "rear_corner_height_m": 0.955,
+    "front_crown_m": -0.083,
+    "mid_crown_m": 0.089,
+    "centre_rise_front_to_rear_m": 0.455,
+    "front_centre_ahead_of_corners_m": 0.356,
+    "crown_exponent_p": 3.459,
+    "front_z_m": -1.023,
+    "rear_z_m": 0.421
+   }
+  }
+ },
+ "assumption_runs": {
+  "A_principal_point_free": {
+   "front_width_at_top_corners_m": 1.268,
+   "front_width_at_bottom_corners_m": 1.356,
+   "rear_width_m": 1.94,
+   "max_width_m": 1.94,
+   "length_centreline_m": 1.024,
+   "front_corner_top_height_m": 0.918,
+   "front_corner_drop_to_headlamp_m": 0.083,
+   "front_centre_height_m": 0.917,
+   "rear_centre_height_m": 0.989,
+   "rear_corner_height_m": 0.988,
+   "front_crown_m": -0.001,
+   "mid_crown_m": 0.087,
+   "centre_rise_front_to_rear_m": 0.072,
+   "front_centre_ahead_of_corners_m": -0.007,
+   "crown_exponent_p": 7.7,
+   "front_z_m": -0.627,
+   "rear_z_m": 0.397
+  },
+  "focal_priors_loose": {
+   "front_width_at_top_corners_m": 1.213,
+   "front_width_at_bottom_corners_m": 1.301,
+   "rear_width_m": 1.888,
+   "max_width_m": 1.888,
+   "length_centreline_m": 1.089,
+   "front_corner_top_height_m": 0.886,
+   "front_corner_drop_to_headlamp_m": 0.086,
+   "front_centre_height_m": 0.882,
+   "rear_centre_height_m": 0.961,
+   "rear_corner_height_m": 0.961,
+   "front_crown_m": -0.004,
+   "mid_crown_m": 0.098,
+   "centre_rise_front_to_rear_m": 0.079,
+   "front_centre_ahead_of_corners_m": -0.007,
+   "crown_exponent_p": 5.412,
+   "front_z_m": -0.668,
+   "rear_z_m": 0.421
+  },
+  "cab_side_flat_to_4cm": {
+   "front_width_at_top_corners_m": 1.218,
+   "front_width_at_bottom_corners_m": 1.304,
+   "rear_width_m": 1.885,
+   "max_width_m": 1.885,
+   "length_centreline_m": 1.086,
+   "front_corner_top_height_m": 0.876,
+   "front_corner_drop_to_headlamp_m": 0.085,
+   "front_centre_height_m": 0.872,
+   "rear_centre_height_m": 0.996,
+   "rear_corner_height_m": 0.954,
+   "front_crown_m": -0.004,
+   "mid_crown_m": 0.115,
+   "centre_rise_front_to_rear_m": 0.123,
+   "front_centre_ahead_of_corners_m": -0.001,
+   "crown_exponent_p": 2.773,
+   "front_z_m": -0.665,
+   "rear_z_m": 0.421
+  },
+  "body_rake_+1deg": {
+   "front_width_at_top_corners_m": 1.21,
+   "front_width_at_bottom_corners_m": 1.293,
+   "rear_width_m": 1.879,
+   "max_width_m": 1.879,
+   "length_centreline_m": 1.083,
+   "front_corner_top_height_m": 0.866,
+   "front_corner_drop_to_headlamp_m": 0.085,
+   "front_centre_height_m": 0.862,
+   "rear_centre_height_m": 1.025,
+   "rear_corner_height_m": 0.963,
+   "front_crown_m": -0.005,
+   "mid_crown_m": 0.125,
+   "centre_rise_front_to_rear_m": 0.163,
+   "front_centre_ahead_of_corners_m": -0.004,
+   "crown_exponent_p": 2.363,
+   "front_z_m": -0.679,
+   "rear_z_m": 0.405
+  },
+  "scale_from_wheelbase_only": {
+   "front_width_at_top_corners_m": 1.044,
+   "front_width_at_bottom_corners_m": 1.116,
+   "rear_width_m": 1.626,
+   "max_width_m": 1.626,
+   "length_centreline_m": 0.927,
+   "front_corner_top_height_m": 0.747,
+   "front_corner_drop_to_headlamp_m": 0.074,
+   "front_centre_height_m": 0.742,
+   "rear_centre_height_m": 0.835,
+   "rear_corner_height_m": 0.838,
+   "front_crown_m": -0.005,
+   "mid_crown_m": 0.074,
+   "centre_rise_front_to_rear_m": 0.093,
+   "front_centre_ahead_of_corners_m": -0.011,
+   "crown_exponent_p": 9.732,
+   "front_z_m": -0.59,
+   "rear_z_m": 0.337
+  }
+ },
+ "monte_carlo": {
+  "runs": 40,
+  "sd": {
+   "front_width_at_top_corners_m": 0.048,
+   "front_width_at_bottom_corners_m": 0.051,
+   "rear_width_m": 0.165,
+   "max_width_m": 0.165,
+   "length_centreline_m": 0.038,
+   "front_corner_top_height_m": 0.03,
+   "front_corner_drop_to_headlamp_m": 0.008,
+   "front_centre_height_m": 0.03,
+   "rear_centre_height_m": 0.034,
+   "rear_corner_height_m": 0.027,
+   "front_crown_m": 0.009,
+   "mid_crown_m": 0.018,
+   "centre_rise_front_to_rear_m": 0.026,
+   "front_centre_ahead_of_corners_m": 0.028,
+   "crown_exponent_p": 2.189,
+   "front_z_m": 0.031,
+   "rear_z_m": 0.023
+  },
+  "p05": {
+   "front_width_at_top_corners_m": 1.137,
+   "front_width_at_bottom_corners_m": 1.193,
+   "rear_width_m": 1.806,
+   "max_width_m": 1.806,
+   "length_centreline_m": 1.018,
+   "front_corner_top_height_m": 0.833,
+   "front_corner_drop_to_headlamp_m": 0.074,
+   "front_centre_height_m": 0.833,
+   "rear_centre_height_m": 0.928,
+   "rear_corner_height_m": 0.929,
+   "front_crown_m": -0.02,
+   "mid_crown_m": 0.076,
+   "centre_rise_front_to_rear_m": 0.065,
+   "front_centre_ahead_of_corners_m": -0.043,
+   "crown_exponent_p": 2.726,
+   "front_z_m": -0.704,
+   "rear_z_m": 0.373
+  },
+  "p95": {
+   "front_width_at_top_corners_m": 1.29,
+   "front_width_at_bottom_corners_m": 1.353,
+   "rear_width_m": 2.382,
+   "max_width_m": 2.382,
+   "length_centreline_m": 1.142,
+   "front_corner_top_height_m": 0.94,
+   "front_corner_drop_to_headlamp_m": 0.101,
+   "front_centre_height_m": 0.922,
+   "rear_centre_height_m": 1.029,
+   "rear_corner_height_m": 1.018,
+   "front_crown_m": 0.009,
+   "mid_crown_m": 0.127,
+   "centre_rise_front_to_rear_m": 0.148,
+   "front_centre_ahead_of_corners_m": 0.041,
+   "crown_exponent_p": 9.767,
+   "front_z_m": -0.614,
+   "rear_z_m": 0.449
+  }
+ }
+}

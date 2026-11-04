@@ -1,0 +1,758 @@
+[
+ {
+  "point": "hood_front_corner_top",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 28.7,
+  "miss_cm": 3.2,
+  "inside_90": true,
+  "r90_px": 98.5
+ },
+ {
+  "point": "hood_front_corner_top",
+  "photo": "A",
+  "side": "L",
+  "miss_px": 39.0,
+  "miss_cm": 5.8,
+  "inside_90": true,
+  "r90_px": 81.1
+ },
+ {
+  "point": "hood_front_corner_top",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 28.6,
+  "miss_cm": 3.6,
+  "inside_90": true,
+  "r90_px": 98.6
+ },
+ {
+  "point": "hood_front_corner_bottom",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 4.7,
+  "miss_cm": 0.5,
+  "inside_90": true,
+  "r90_px": 84.2
+ },
+ {
+  "point": "hood_front_corner_bottom",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 4.2,
+  "miss_cm": 0.5,
+  "inside_90": true,
+  "r90_px": 75.4
+ },
+ {
+  "point": "crease_at_headlamp_rear",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 2.5,
+  "miss_cm": 0.3,
+  "inside_90": true,
+  "r90_px": 72.4
+ },
+ {
+  "point": "crease_at_headlamp_rear",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 2.4,
+  "miss_cm": 0.3,
+  "inside_90": true,
+  "r90_px": 65.0
+ },
+ {
+  "point": "louvre_front_tip",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 3.5,
+  "miss_cm": 0.5,
+  "inside_90": true,
+  "r90_px": 75.5
+ },
+ {
+  "point": "louvre_front_tip",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 3.3,
+  "miss_cm": 0.5,
+  "inside_90": true,
+  "r90_px": 73.1
+ },
+ {
+  "point": "louvre_rear_tip",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 28.8,
+  "miss_cm": 3.8,
+  "inside_90": true,
+  "r90_px": 72.7
+ },
+ {
+  "point": "louvre_rear_tip",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 28.1,
+  "miss_cm": 3.8,
+  "inside_90": true,
+  "r90_px": 71.8
+ },
+ {
+  "point": "powerstroke_badge_centre",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 17.7,
+  "miss_cm": 2.5,
+  "inside_90": true,
+  "r90_px": 69.8
+ },
+ {
+  "point": "powerstroke_badge_centre",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 26.5,
+  "miss_cm": 3.6,
+  "inside_90": true,
+  "r90_px": 96.4
+ },
+ {
+  "point": "front_door_handle",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 4.7,
+  "miss_cm": 0.8,
+  "inside_90": true,
+  "r90_px": 84.1
+ },
+ {
+  "point": "front_door_handle",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 8.0,
+  "miss_cm": 1.2,
+  "inside_90": true,
+  "r90_px": 121.2
+ },
+ {
+  "point": "b_pillar_gap_at_handle",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 2.1,
+  "miss_cm": 0.4,
+  "inside_90": true,
+  "r90_px": 84.5
+ },
+ {
+  "point": "b_pillar_gap_at_handle",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 3.0,
+  "miss_cm": 0.5,
+  "inside_90": true,
+  "r90_px": 123.5
+ },
+ {
+  "point": "rear_door_handle",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 3.4,
+  "miss_cm": 0.6,
+  "inside_90": true,
+  "r90_px": 87.0
+ },
+ {
+  "point": "rear_door_handle",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 6.5,
+  "miss_cm": 1.1,
+  "inside_90": true,
+  "r90_px": 140.1
+ },
+ {
+  "point": "rear_door_rear_edge",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 34.1,
+  "miss_cm": 6.6,
+  "inside_90": true,
+  "r90_px": 85.2
+ },
+ {
+  "point": "rear_door_rear_edge",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 68.9,
+  "miss_cm": 11.5,
+  "inside_90": true,
+  "r90_px": 144.2
+ },
+ {
+  "point": "roof_light_outer",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 4.5,
+  "miss_cm": 0.7,
+  "inside_90": true,
+  "r90_px": 98.2
+ },
+ {
+  "point": "roof_light_outer",
+  "photo": "A",
+  "side": "L",
+  "miss_px": 5.7,
+  "miss_cm": 1.1,
+  "inside_90": true,
+  "r90_px": 66.1
+ },
+ {
+  "point": "roof_light_outer",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 7.4,
+  "miss_cm": 1.1,
+  "inside_90": true,
+  "r90_px": 105.8
+ },
+ {
+  "point": "roof_light_inner",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 7.4,
+  "miss_cm": 1.2,
+  "inside_90": true,
+  "r90_px": 86.5
+ },
+ {
+  "point": "roof_light_inner",
+  "photo": "A",
+  "side": "L",
+  "miss_px": 13.9,
+  "miss_cm": 2.5,
+  "inside_90": true,
+  "r90_px": 70.8
+ },
+ {
+  "point": "roof_light_inner",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 1.6,
+  "miss_cm": 0.3,
+  "inside_90": true,
+  "r90_px": 94.5
+ },
+ {
+  "point": "roof_light_inner",
+  "photo": "B",
+  "side": "R",
+  "miss_px": 9.3,
+  "miss_cm": 1.6,
+  "inside_90": true,
+  "r90_px": 84.7
+ },
+ {
+  "point": "roof_light_centre",
+  "photo": "A",
+  "side": "C",
+  "miss_px": 0.9,
+  "miss_cm": 0.1,
+  "inside_90": true,
+  "r90_px": 75.6
+ },
+ {
+  "point": "roof_light_centre",
+  "photo": "B",
+  "side": "C",
+  "miss_px": 1.0,
+  "miss_cm": 0.2,
+  "inside_90": true,
+  "r90_px": 87.8
+ },
+ {
+  "point": "windshield_top_corner",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 14.3,
+  "miss_cm": 2.2,
+  "inside_90": true,
+  "r90_px": 100.2
+ },
+ {
+  "point": "windshield_top_corner",
+  "photo": "A",
+  "side": "L",
+  "miss_px": 14.9,
+  "miss_cm": 2.9,
+  "inside_90": true,
+  "r90_px": 71.2
+ },
+ {
+  "point": "windshield_top_corner",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 22.0,
+  "miss_cm": 3.2,
+  "inside_90": true,
+  "r90_px": 110.6
+ },
+ {
+  "point": "windshield_base_corner",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 25.5,
+  "miss_cm": 3.6,
+  "inside_90": true,
+  "r90_px": 81.1
+ },
+ {
+  "point": "windshield_base_corner",
+  "photo": "A",
+  "side": "L",
+  "miss_px": 23.5,
+  "miss_cm": 4.4,
+  "inside_90": true,
+  "r90_px": 65.1
+ },
+ {
+  "point": "windshield_base_corner",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 31.4,
+  "miss_cm": 4.4,
+  "inside_90": true,
+  "r90_px": 87.4
+ },
+ {
+  "point": "fender_badge_text_centre",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 5.6,
+  "miss_cm": 0.8,
+  "inside_90": true,
+  "r90_px": 64.9
+ },
+ {
+  "point": "fender_badge_text_centre",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 5.7,
+  "miss_cm": 0.8,
+  "inside_90": true,
+  "r90_px": 70.5
+ },
+ {
+  "point": "mirror_head_top_rear",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 8.9,
+  "miss_cm": 1.2,
+  "inside_90": true,
+  "r90_px": 97.9
+ },
+ {
+  "point": "mirror_head_top_rear",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 13.0,
+  "miss_cm": 1.7,
+  "inside_90": true,
+  "r90_px": 116.9
+ },
+ {
+  "point": "mirror_head_bottom_rear",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 3.4,
+  "miss_cm": 0.5,
+  "inside_90": true,
+  "r90_px": 82.9
+ },
+ {
+  "point": "mirror_head_bottom_rear",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 3.9,
+  "miss_cm": 0.5,
+  "inside_90": true,
+  "r90_px": 109.4
+ },
+ {
+  "point": "front_window_rear_top",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 3.1,
+  "miss_cm": 0.5,
+  "inside_90": true,
+  "r90_px": 111.2
+ },
+ {
+  "point": "front_window_rear_top",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 3.5,
+  "miss_cm": 0.5,
+  "inside_90": true,
+  "r90_px": 102.4
+ },
+ {
+  "point": "front_window_rear_bottom",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 9.9,
+  "miss_cm": 1.7,
+  "inside_90": true,
+  "r90_px": 95.9
+ },
+ {
+  "point": "front_window_rear_bottom",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 11.0,
+  "miss_cm": 1.7,
+  "inside_90": true,
+  "r90_px": 87.6
+ },
+ {
+  "point": "rear_window_rear_top",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 5.6,
+  "miss_cm": 1.1,
+  "inside_90": true,
+  "r90_px": 120.3
+ },
+ {
+  "point": "rear_window_rear_top",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 7.1,
+  "miss_cm": 1.2,
+  "inside_90": true,
+  "r90_px": 104.9
+ },
+ {
+  "point": "rear_window_rear_bottom",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 1.5,
+  "miss_cm": 0.3,
+  "inside_90": true,
+  "r90_px": 112.4
+ },
+ {
+  "point": "rear_window_rear_bottom",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 1.8,
+  "miss_cm": 0.3,
+  "inside_90": true,
+  "r90_px": 94.7
+ },
+ {
+  "point": "front_door_front_gap_at_crease",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 5.2,
+  "miss_cm": 0.7,
+  "inside_90": true,
+  "r90_px": 51.1
+ },
+ {
+  "point": "front_door_front_gap_at_crease",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 5.4,
+  "miss_cm": 0.8,
+  "inside_90": true,
+  "r90_px": 60.3
+ },
+ {
+  "point": "rear_door_rear_gap_at_crease",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 9.4,
+  "miss_cm": 1.8,
+  "inside_90": true,
+  "r90_px": 111.7
+ },
+ {
+  "point": "rear_door_rear_gap_at_crease",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 11.3,
+  "miss_cm": 1.8,
+  "inside_90": true,
+  "r90_px": 92.1
+ },
+ {
+  "point": "step_bar_front_end",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 29.4,
+  "miss_cm": 4.5,
+  "inside_90": true,
+  "r90_px": 53.6
+ },
+ {
+  "point": "step_bar_front_end",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 29.8,
+  "miss_cm": 4.4,
+  "inside_90": true,
+  "r90_px": 55.3
+ },
+ {
+  "point": "step_bar_rear_end",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 0.9,
+  "miss_cm": 0.2,
+  "inside_90": true,
+  "r90_px": 110.5
+ },
+ {
+  "point": "step_bar_rear_end",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 1.0,
+  "miss_cm": 0.2,
+  "inside_90": true,
+  "r90_px": 87.7
+ },
+ {
+  "point": "front_flare_top",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 21.0,
+  "miss_cm": 2.5,
+  "inside_90": true,
+  "r90_px": 75.6
+ },
+ {
+  "point": "front_flare_top",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 21.8,
+  "miss_cm": 2.7,
+  "inside_90": true,
+  "r90_px": 78.9
+ },
+ {
+  "point": "front_flare_front_bottom",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 20.1,
+  "miss_cm": 2.3,
+  "inside_90": true,
+  "r90_px": 61.1
+ },
+ {
+  "point": "front_flare_front_bottom",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 18.5,
+  "miss_cm": 2.3,
+  "inside_90": true,
+  "r90_px": 55.7
+ },
+ {
+  "point": "rear_mudflap_front_bottom",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 13.9,
+  "miss_cm": 3.1,
+  "inside_90": true,
+  "r90_px": 115.4
+ },
+ {
+  "point": "rear_mudflap_front_bottom",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 16.5,
+  "miss_cm": 3.0,
+  "inside_90": true,
+  "r90_px": 91.6
+ },
+ {
+  "point": "rear_flare_side_marker",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 8.1,
+  "miss_cm": 1.8,
+  "inside_90": true,
+  "r90_px": 124.8
+ },
+ {
+  "point": "rear_flare_side_marker",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 10.2,
+  "miss_cm": 1.8,
+  "inside_90": true,
+  "r90_px": 101.1
+ },
+ {
+  "point": "fx4_decal_centre",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 6.7,
+  "miss_cm": 1.8,
+  "inside_90": true,
+  "r90_px": 131.6
+ },
+ {
+  "point": "fx4_decal_centre",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 10.2,
+  "miss_cm": 2.1,
+  "inside_90": true,
+  "r90_px": 113.6
+ },
+ {
+  "point": "bed_rail_front_top",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 75.8,
+  "miss_cm": 15.9,
+  "inside_90": true,
+  "r90_px": 96.6
+ },
+ {
+  "point": "bed_rail_front_top",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 143.7,
+  "miss_cm": 26.4,
+  "inside_90": true,
+  "r90_px": 186.2
+ },
+ {
+  "point": "bumper_top_rear_end",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 0.4,
+  "miss_cm": 0.0,
+  "inside_90": true,
+  "r90_px": 52.6
+ },
+ {
+  "point": "bumper_top_rear_end",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 0.4,
+  "miss_cm": 0.0,
+  "inside_90": true,
+  "r90_px": 48.7
+ },
+ {
+  "point": "bumper_top_front_corner",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 24.5,
+  "miss_cm": 2.5,
+  "inside_90": true,
+  "r90_px": 81.2
+ },
+ {
+  "point": "bumper_top_front_corner",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 22.3,
+  "miss_cm": 2.5,
+  "inside_90": true,
+  "r90_px": 84.2
+ },
+ {
+  "point": "bullbar_top_corner",
+  "photo": "A",
+  "side": "L",
+  "miss_px": 19.1,
+  "miss_cm": 2.6,
+  "inside_90": true,
+  "r90_px": 91.5
+ },
+ {
+  "point": "bullbar_top_corner",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 20.2,
+  "miss_cm": 2.7,
+  "inside_90": true,
+  "r90_px": 101.8
+ },
+ {
+  "point": "headlamp_front_outer_top",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 22.6,
+  "miss_cm": 2.4,
+  "inside_90": true,
+  "r90_px": 91.2
+ },
+ {
+  "point": "headlamp_front_outer_top",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 20.5,
+  "miss_cm": 2.4,
+  "inside_90": true,
+  "r90_px": 77.0
+ },
+ {
+  "point": "headlamp_front_outer_bottom",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 15.8,
+  "miss_cm": 1.8,
+  "inside_90": true,
+  "r90_px": 70.1
+ },
+ {
+  "point": "headlamp_front_outer_bottom",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 14.4,
+  "miss_cm": 1.8,
+  "inside_90": true,
+  "r90_px": 63.5
+ },
+ {
+  "point": "rear_flare_top",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 75.7,
+  "miss_cm": 15.4,
+  "inside_90": true,
+  "r90_px": 98.2
+ },
+ {
+  "point": "rear_flare_top",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 167.7,
+  "miss_cm": 26.4,
+  "inside_90": true,
+  "r90_px": 269.4
+ },
+ {
+  "point": "rear_flare_front_bottom",
+  "photo": "A",
+  "side": "R",
+  "miss_px": 67.1,
+  "miss_cm": 14.9,
+  "inside_90": true,
+  "r90_px": 99.5
+ },
+ {
+  "point": "rear_flare_front_bottom",
+  "photo": "B",
+  "side": "L",
+  "miss_px": 133.2,
+  "miss_cm": 23.8,
+  "inside_90": true,
+  "r90_px": 177.6
+ }
+]

@@ -1,0 +1,3712 @@
+{
+ "components": {
+  "fender_R": {
+   "id": "f350.fender_R",
+   "material": "paint",
+   "evidence_share": {
+    "inferred": 0.25,
+    "measured": 0.75
+   },
+   "bounds_m": [
+    [
+     0.608,
+     0.087,
+     -0.674
+    ],
+    [
+     0.986,
+     1.008,
+     0.651
+    ]
+   ],
+   "interfaces": [
+    "a_pillar_R|fender_R",
+    "cowl|fender_R",
+    "fender_R|front_door_R",
+    "fender_R|headlamp_R",
+    "fender_R|hood"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "fender_L": {
+   "id": "f350.fender_L",
+   "material": "paint",
+   "evidence_share": {
+    "inferred": 0.25,
+    "measured": 0.75
+   },
+   "bounds_m": [
+    [
+     -0.986,
+     0.087,
+     -0.674
+    ],
+    [
+     -0.608,
+     1.008,
+     0.65
+    ]
+   ],
+   "interfaces": [
+    "a_pillar_L|fender_L",
+    "cowl|fender_L",
+    "fender_L|front_door_L",
+    "fender_L|headlamp_L",
+    "fender_L|hood"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "grille_surround": {
+   "id": "f350.grille_surround",
+   "material": "grille",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.608,
+     0.395,
+     -0.808
+    ],
+    [
+     0.608,
+     0.882,
+     -0.673
+    ]
+   ],
+   "interfaces": [
+    "grille_surround|headlamp_L",
+    "grille_surround|headlamp_R",
+    "grille_surround|hood"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "headlamp_R": {
+   "id": "f350.headlamp_R",
+   "material": "lamp",
+   "evidence_share": {
+    "inferred": 1.0
+   },
+   "bounds_m": [
+    [
+     0.608,
+     0.27,
+     -0.809
+    ],
+    [
+     0.983,
+     0.882,
+     -0.673
+    ]
+   ],
+   "interfaces": [
+    "fender_R|headlamp_R",
+    "grille_surround|headlamp_R"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "headlamp_L": {
+   "id": "f350.headlamp_L",
+   "material": "lamp",
+   "evidence_share": {
+    "inferred": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.983,
+     0.27,
+     -0.809
+    ],
+    [
+     -0.608,
+     0.882,
+     -0.673
+    ]
+   ],
+   "interfaces": [
+    "fender_L|headlamp_L",
+    "grille_surround|headlamp_L"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "cowl": {
+   "id": "f350.cowl",
+   "material": "paint",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.938,
+     0.959,
+     0.419
+    ],
+    [
+     0.938,
+     1.044,
+     0.68
+    ]
+   ],
+   "interfaces": [
+    "a_pillar_L|cowl",
+    "a_pillar_R|cowl",
+    "cowl|fender_L",
+    "cowl|fender_R",
+    "cowl|hood",
+    "cowl|windshield"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "windshield": {
+   "id": "f350.windshield",
+   "material": "glass",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.809,
+     1.012,
+     0.677
+    ],
+    [
+     0.809,
+     1.505,
+     1.12
+    ]
+   ],
+   "interfaces": [
+    "cowl|windshield",
+    "front_door_glass_L|windshield",
+    "front_door_glass_R|windshield",
+    "roof|windshield"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "roof": {
+   "id": "f350.roof",
+   "material": "paint",
+   "evidence_share": {
+    "inferred": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.78,
+     1.433,
+     1.12
+    ],
+    [
+     0.78,
+     1.506,
+     2.756
+    ]
+   ],
+   "interfaces": [
+    "cab_back|roof",
+    "front_door_glass_L|roof",
+    "front_door_glass_R|roof",
+    "rear_door_glass_L|roof",
+    "rear_door_glass_R|roof",
+    "roof|windshield"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "a_pillar_R": {
+   "id": "f350.a_pillar_R",
+   "material": "paint",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     0.808,
+     0.938,
+     0.65
+    ],
+    [
+     0.984,
+     1.014,
+     0.68
+    ]
+   ],
+   "interfaces": [
+    "a_pillar_R|cowl",
+    "a_pillar_R|fender_R",
+    "a_pillar_R|front_door_R",
+    "a_pillar_R|front_door_glass_R"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "a_pillar_L": {
+   "id": "f350.a_pillar_L",
+   "material": "paint",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.984,
+     0.938,
+     0.65
+    ],
+    [
+     -0.808,
+     1.014,
+     0.68
+    ]
+   ],
+   "interfaces": [
+    "a_pillar_L|cowl",
+    "a_pillar_L|fender_L",
+    "a_pillar_L|front_door_L",
+    "a_pillar_L|front_door_glass_L"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "front_door_glass_R": {
+   "id": "f350.front_door_glass_R",
+   "material": "glass",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     0.667,
+     0.938,
+     0.679
+    ],
+    [
+     0.986,
+     1.454,
+     1.831
+    ]
+   ],
+   "interfaces": [
+    "a_pillar_R|front_door_glass_R",
+    "front_door_R|front_door_glass_R",
+    "front_door_glass_R|rear_door_glass_R",
+    "front_door_glass_R|roof",
+    "front_door_glass_R|windshield"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "front_door_glass_L": {
+   "id": "f350.front_door_glass_L",
+   "material": "glass",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.986,
+     0.938,
+     0.678
+    ],
+    [
+     -0.667,
+     1.454,
+     1.831
+    ]
+   ],
+   "interfaces": [
+    "a_pillar_L|front_door_glass_L",
+    "front_door_L|front_door_glass_L",
+    "front_door_glass_L|rear_door_glass_L",
+    "front_door_glass_L|roof",
+    "front_door_glass_L|windshield"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "front_door_R": {
+   "id": "f350.front_door_R",
+   "material": "paint",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     0.963,
+     0.087,
+     0.65
+    ],
+    [
+     0.986,
+     0.938,
+     1.831
+    ]
+   ],
+   "interfaces": [
+    "a_pillar_R|front_door_R",
+    "fender_R|front_door_R",
+    "front_door_R|front_door_glass_R",
+    "front_door_R|rear_door_R"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "front_door_L": {
+   "id": "f350.front_door_L",
+   "material": "paint",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.986,
+     0.087,
+     0.65
+    ],
+    [
+     -0.963,
+     0.938,
+     1.831
+    ]
+   ],
+   "interfaces": [
+    "a_pillar_L|front_door_L",
+    "fender_L|front_door_L",
+    "front_door_L|front_door_glass_L",
+    "front_door_L|rear_door_L"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "rear_door_glass_R": {
+   "id": "f350.rear_door_glass_R",
+   "material": "glass",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     0.78,
+     0.938,
+     1.831
+    ],
+    [
+     0.986,
+     1.454,
+     2.756
+    ]
+   ],
+   "interfaces": [
+    "cab_back|rear_door_glass_R",
+    "front_door_glass_R|rear_door_glass_R",
+    "rear_door_R|rear_door_glass_R",
+    "rear_door_glass_R|roof"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "rear_door_glass_L": {
+   "id": "f350.rear_door_glass_L",
+   "material": "glass",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.986,
+     0.938,
+     1.831
+    ],
+    [
+     -0.78,
+     1.454,
+     2.756
+    ]
+   ],
+   "interfaces": [
+    "cab_back|rear_door_glass_L",
+    "front_door_glass_L|rear_door_glass_L",
+    "rear_door_L|rear_door_glass_L",
+    "rear_door_glass_L|roof"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "rear_door_R": {
+   "id": "f350.rear_door_R",
+   "material": "paint",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     0.963,
+     0.087,
+     1.831
+    ],
+    [
+     0.986,
+     0.938,
+     2.756
+    ]
+   ],
+   "interfaces": [
+    "cab_back|rear_door_R",
+    "front_door_R|rear_door_R",
+    "rear_door_R|rear_door_glass_R"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "rear_door_L": {
+   "id": "f350.rear_door_L",
+   "material": "paint",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.986,
+     0.087,
+     1.831
+    ],
+    [
+     -0.963,
+     0.938,
+     2.756
+    ]
+   ],
+   "interfaces": [
+    "cab_back|rear_door_L",
+    "front_door_L|rear_door_L",
+    "rear_door_L|rear_door_glass_L"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "cab_back": {
+   "id": "f350.cab_back",
+   "material": "paint",
+   "evidence_share": {
+    "unknown": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.983,
+     0.087,
+     2.756
+    ],
+    [
+     0.983,
+     1.493,
+     2.759
+    ]
+   ],
+   "interfaces": [
+    "cab_back|rear_door_L",
+    "cab_back|rear_door_R",
+    "cab_back|rear_door_glass_L",
+    "cab_back|rear_door_glass_R",
+    "cab_back|roof"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "bed_side_R": {
+   "id": "f350.bed_side_R",
+   "material": "paint",
+   "evidence_share": {
+    "inferred": 0.833,
+    "measured": 0.167
+   },
+   "bounds_m": [
+    [
+     0.938,
+     0.142,
+     2.811
+    ],
+    [
+     0.951,
+     0.97,
+     5.328
+    ]
+   ],
+   "interfaces": [
+    "bed_side_R|camper_shell"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "bed_side_L": {
+   "id": "f350.bed_side_L",
+   "material": "paint",
+   "evidence_share": {
+    "inferred": 0.833,
+    "measured": 0.167
+   },
+   "bounds_m": [
+    [
+     -0.951,
+     0.142,
+     2.811
+    ],
+    [
+     -0.938,
+     0.97,
+     5.328
+    ]
+   ],
+   "interfaces": [
+    "bed_side_L|camper_shell"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "bed_front": {
+   "id": "f350.bed_front",
+   "material": "paint",
+   "evidence_share": {
+    "unknown": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.938,
+     0.142,
+     2.811
+    ],
+    [
+     0.938,
+     0.97,
+     2.814
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "tailgate": {
+   "id": "f350.tailgate",
+   "material": "paint",
+   "evidence_share": {
+    "unknown": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.938,
+     0.142,
+     5.325
+    ],
+    [
+     0.938,
+     0.97,
+     5.328
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "camper_shell": {
+   "id": "f350.camper_shell",
+   "material": "shell",
+   "evidence_share": {
+    "inferred": 0.571,
+    "unknown": 0.429
+   },
+   "bounds_m": [
+    [
+     -0.951,
+     0.97,
+     2.811
+    ],
+    [
+     0.951,
+     1.471,
+     5.328
+    ]
+   ],
+   "interfaces": [
+    "bed_side_L|camper_shell",
+    "bed_side_R|camper_shell"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "flare_front_R": {
+   "id": "f350.flare_front_R",
+   "material": "trim",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     0.953,
+     -0.0,
+     -0.759
+    ],
+    [
+     1.142,
+     0.757,
+     0.759
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "flare_front_L": {
+   "id": "f350.flare_front_L",
+   "material": "trim",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     -1.142,
+     -0.0,
+     -0.759
+    ],
+    [
+     -0.953,
+     0.757,
+     0.759
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "flare_rear_R": {
+   "id": "f350.flare_rear_R",
+   "material": "trim",
+   "evidence_share": {
+    "inferred": 1.0
+   },
+   "bounds_m": [
+    [
+     0.928,
+     -0.001,
+     3.802
+    ],
+    [
+     1.378,
+     0.575,
+     4.956
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "flare_rear_L": {
+   "id": "f350.flare_rear_L",
+   "material": "trim",
+   "evidence_share": {
+    "inferred": 1.0
+   },
+   "bounds_m": [
+    [
+     -1.378,
+     -0.001,
+     3.802
+    ],
+    [
+     -0.928,
+     0.575,
+     4.956
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "hood": {
+   "id": "f350.hood",
+   "material": "paint",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.937,
+     0.796,
+     -0.682
+    ],
+    [
+     0.937,
+     1.036,
+     0.42
+    ]
+   ],
+   "interfaces": [
+    "cowl|hood",
+    "fender_L|hood",
+    "fender_R|hood",
+    "grille_surround|hood"
+   ],
+   "parent": null,
+   "attachment": {
+    "type": "shared_curves"
+   }
+  },
+  "tyre_FR": {
+   "id": "f350.tyre_FR",
+   "material": "tyre",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     0.96,
+     -0.435,
+     -0.435
+    ],
+    [
+     1.25,
+     0.435,
+     0.435
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "mounted",
+    "host": "body"
+   }
+  },
+  "tyre_FL": {
+   "id": "f350.tyre_FL",
+   "material": "tyre",
+   "evidence_share": {
+    "inferred": 1.0
+   },
+   "bounds_m": [
+    [
+     -1.25,
+     -0.435,
+     -0.435
+    ],
+    [
+     -0.96,
+     0.435,
+     0.435
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "mounted",
+    "host": "body"
+   }
+  },
+  "tyre_Router_R": {
+   "id": "f350.tyre_Router_R",
+   "material": "tyre",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     1.078,
+     -0.409,
+     3.972
+    ],
+    [
+     1.358,
+     0.406,
+     4.786
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "mounted",
+    "host": "body"
+   }
+  },
+  "tyre_Router_L": {
+   "id": "f350.tyre_Router_L",
+   "material": "tyre",
+   "evidence_share": {
+    "inferred": 1.0
+   },
+   "bounds_m": [
+    [
+     -1.358,
+     -0.409,
+     3.972
+    ],
+    [
+     -1.078,
+     0.406,
+     4.786
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "mounted",
+    "host": "body"
+   }
+  },
+  "tyre_Rinner_R": {
+   "id": "f350.tyre_Rinner_R",
+   "material": "tyre",
+   "evidence_share": {
+    "inferred": 1.0
+   },
+   "bounds_m": [
+    [
+     0.768,
+     -0.409,
+     3.972
+    ],
+    [
+     1.048,
+     0.406,
+     4.786
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "mounted",
+    "host": "body"
+   }
+  },
+  "tyre_Rinner_L": {
+   "id": "f350.tyre_Rinner_L",
+   "material": "tyre",
+   "evidence_share": {
+    "inferred": 1.0
+   },
+   "bounds_m": [
+    [
+     -1.048,
+     -0.409,
+     3.972
+    ],
+    [
+     -0.768,
+     0.406,
+     4.786
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "mounted",
+    "host": "body"
+   }
+  },
+  "mirror_R": {
+   "id": "f350.mirror_R",
+   "material": "trim",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     1.193,
+     0.876,
+     0.821
+    ],
+    [
+     1.293,
+     1.155,
+     0.981
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "mounted",
+    "host": "body"
+   }
+  },
+  "mirror_L": {
+   "id": "f350.mirror_L",
+   "material": "trim",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     -1.293,
+     0.876,
+     0.821
+    ],
+    [
+     -1.193,
+     1.155,
+     0.981
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "mounted",
+    "host": "body"
+   }
+  },
+  "step_bar_R": {
+   "id": "f350.step_bar_R",
+   "material": "chrome",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     0.832,
+     -0.063,
+     0.756
+    ],
+    [
+     1.027,
+     0.038,
+     2.852
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "mounted",
+    "host": "body"
+   }
+  },
+  "step_bar_L": {
+   "id": "f350.step_bar_L",
+   "material": "chrome",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     -1.027,
+     -0.063,
+     0.756
+    ],
+    [
+     -0.832,
+     0.038,
+     2.852
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "mounted",
+    "host": "body"
+   }
+  },
+  "front_bumper": {
+   "id": "f350.front_bumper",
+   "material": "black",
+   "evidence_share": {
+    "inferred": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.944,
+     0.126,
+     -1.028
+    ],
+    [
+     0.944,
+     0.426,
+     -0.828
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "mounted",
+    "host": "body"
+   }
+  },
+  "rear_bumper": {
+   "id": "f350.rear_bumper",
+   "material": "chrome",
+   "evidence_share": {
+    "unknown": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.9,
+     -0.018,
+     5.358
+    ],
+    [
+     0.9,
+     0.202,
+     5.538
+    ]
+   ],
+   "interfaces": [],
+   "parent": null,
+   "attachment": {
+    "type": "mounted",
+    "host": "body"
+   }
+  },
+  "hood_louvre_R1": {
+   "id": "f350.hood_louvre_R1",
+   "material": "black",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     0.414,
+     0.989,
+     -0.109
+    ],
+    [
+     0.614,
+     1.005,
+     -0.059
+    ]
+   ],
+   "interfaces": [],
+   "parent": "hood",
+   "attachment": {
+    "type": "on_surface",
+    "hood_xz": [
+     0.514,
+     -0.084
+    ]
+   }
+  },
+  "hood_louvre_R2": {
+   "id": "f350.hood_louvre_R2",
+   "material": "black",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     0.471,
+     0.987,
+     -0.028
+    ],
+    [
+     0.671,
+     1.003,
+     0.022
+    ]
+   ],
+   "interfaces": [],
+   "parent": "hood",
+   "attachment": {
+    "type": "on_surface",
+    "hood_xz": [
+     0.571,
+     -0.003
+    ]
+   }
+  },
+  "hood_louvre_R3": {
+   "id": "f350.hood_louvre_R3",
+   "material": "black",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     0.529,
+     0.983,
+     0.053
+    ],
+    [
+     0.729,
+     0.999,
+     0.103
+    ]
+   ],
+   "interfaces": [],
+   "parent": "hood",
+   "attachment": {
+    "type": "on_surface",
+    "hood_xz": [
+     0.629,
+     0.078
+    ]
+   }
+  },
+  "hood_louvre_R4": {
+   "id": "f350.hood_louvre_R4",
+   "material": "black",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     0.587,
+     0.977,
+     0.134
+    ],
+    [
+     0.787,
+     0.993,
+     0.184
+    ]
+   ],
+   "interfaces": [],
+   "parent": "hood",
+   "attachment": {
+    "type": "on_surface",
+    "hood_xz": [
+     0.687,
+     0.159
+    ]
+   }
+  },
+  "hood_louvre_L1": {
+   "id": "f350.hood_louvre_L1",
+   "material": "black",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.614,
+     0.989,
+     -0.109
+    ],
+    [
+     -0.414,
+     1.005,
+     -0.059
+    ]
+   ],
+   "interfaces": [],
+   "parent": "hood",
+   "attachment": {
+    "type": "on_surface",
+    "hood_xz": [
+     -0.514,
+     -0.084
+    ]
+   }
+  },
+  "hood_louvre_L2": {
+   "id": "f350.hood_louvre_L2",
+   "material": "black",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.671,
+     0.987,
+     -0.028
+    ],
+    [
+     -0.471,
+     1.003,
+     0.022
+    ]
+   ],
+   "interfaces": [],
+   "parent": "hood",
+   "attachment": {
+    "type": "on_surface",
+    "hood_xz": [
+     -0.571,
+     -0.003
+    ]
+   }
+  },
+  "hood_louvre_L3": {
+   "id": "f350.hood_louvre_L3",
+   "material": "black",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.729,
+     0.983,
+     0.053
+    ],
+    [
+     -0.529,
+     0.999,
+     0.103
+    ]
+   ],
+   "interfaces": [],
+   "parent": "hood",
+   "attachment": {
+    "type": "on_surface",
+    "hood_xz": [
+     -0.629,
+     0.078
+    ]
+   }
+  },
+  "hood_louvre_L4": {
+   "id": "f350.hood_louvre_L4",
+   "material": "black",
+   "evidence_share": {
+    "measured": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.787,
+     0.977,
+     0.134
+    ],
+    [
+     -0.587,
+     0.993,
+     0.184
+    ]
+   ],
+   "interfaces": [],
+   "parent": "hood",
+   "attachment": {
+    "type": "on_surface",
+    "hood_xz": [
+     -0.687,
+     0.159
+    ]
+   }
+  },
+  "hood_scoop": {
+   "id": "f350.hood_scoop",
+   "material": "black",
+   "evidence_share": {
+    "inferred": 1.0
+   },
+   "bounds_m": [
+    [
+     -0.198,
+     1.018,
+     -0.425
+    ],
+    [
+     0.198,
+     1.118,
+     0.025
+    ]
+   ],
+   "interfaces": [],
+   "parent": "hood",
+   "attachment": {
+    "type": "on_surface",
+    "hood_xz": [
+     0.0,
+     -0.2
+    ]
+   }
+  }
+ },
+ "parameters": {
+  "cab_half_width": {
+   "value": 0.9833,
+   "evidence": "measured",
+   "source": "mean x of the cab-side plane points (G1), scaled by the published 79.9 in width prior"
+  },
+  "belt_y": {
+   "value": 0.9379,
+   "evidence": "measured",
+   "source": "front/rear door glass bottom corners"
+  },
+  "lower_crease_y_front": {
+   "value": 0.4196,
+   "evidence": "measured",
+   "source": "front door gap at the lower crease"
+  },
+  "lower_crease_y_rear": {
+   "value": 0.4463,
+   "evidence": "measured",
+   "source": "rear door gap at the lower crease"
+  },
+  "rocker_y": {
+   "value": 0.0874,
+   "evidence": "inferred",
+   "source": "assumed 10 cm above the running-board ends (rocker not marked)"
+  },
+  "front_face_z": {
+   "value": -0.7882,
+   "evidence": "measured",
+   "source": "grille opening corners (A, both sides)"
+  },
+  "grille_bottom_y": {
+   "value": 0.3956,
+   "evidence": "inferred",
+   "source": "grille opening bottom corner (A, one side + assumption)"
+  },
+  "front_door_front_z": {
+   "value": 0.6505,
+   "evidence": "measured",
+   "source": "front door front gap"
+  },
+  "b_pillar_z": {
+   "value": 1.831,
+   "evidence": "measured",
+   "source": "B-pillar gap at handle height"
+  },
+  "cab_rear_z": {
+   "value": 2.7564,
+   "evidence": "inferred",
+   "source": "midway between the rear door rear edge and the bed front (cab back not visible)"
+  },
+  "roof_y": {
+   "value": 1.5029,
+   "evidence": "measured",
+   "source": "cab roof lights (two views), lights taken as 2 cm proud of the roof"
+  },
+  "roof_edge_half_width": {
+   "value": 0.7797,
+   "evidence": "measured",
+   "source": "door glass top rear corners"
+  },
+  "bed_front_z": {
+   "value": 2.8114,
+   "evidence": "measured",
+   "source": "bed rail at the cab gap (two views)"
+  },
+  "bed_rear_z": {
+   "value": 5.3277,
+   "evidence": "inferred",
+   "source": "bed rail rear corner, one view (B) + bed-side-plane assumption"
+  },
+  "bed_half_width": {
+   "value": 0.9477,
+   "evidence": "measured",
+   "source": "bed rail at the cab gap (two views)"
+  },
+  "bed_rail_y": {
+   "value": 0.9705,
+   "evidence": "measured",
+   "source": "bed rail front (two views) and rear (one view)"
+  },
+  "bed_bottom_y": {
+   "value": 0.1424,
+   "evidence": "inferred",
+   "source": "assumed 10 cm above the rear mud-flap bottom (bed sill not marked)"
+  },
+  "shell_roof_y": {
+   "value": 1.4684,
+   "evidence": "inferred",
+   "source": "shell window tops (A only) + assumed 10 cm to the shell roof"
+  },
+  "tyre_radius_front_2024": {
+   "value": 0.4348,
+   "evidence": "measured",
+   "source": "hub to tyre-top distance in photo A at the solved hub depth"
+  },
+  "tyre_radius_rear_2024": {
+   "value": 0.4074,
+   "evidence": "measured",
+   "source": "same, rear"
+  },
+  "wheelbase": {
+   "value": 4.379,
+   "evidence": "inferred",
+   "source": "published 172.4 in (secondary source, not measured on the truck)"
+  },
+  "front_track_half_2024": {
+   "value": 1.105,
+   "evidence": "measured",
+   "source": "G1 hub (A)"
+  },
+  "rear_track_half_2024": {
+   "value": 1.2179,
+   "evidence": "measured",
+   "source": "G1 hub (A), outer dual"
+  }
+ },
+ "hood_parameters": {
+  "front_centre_dy": -0.0042,
+  "front_centre_dz": -0.0079,
+  "seam_x1": -0.0155,
+  "seam_x2": 0.3081,
+  "seam_x3": -0.0007,
+  "seam_y1": 0.3615,
+  "seam_y2": -0.2846,
+  "seam_y3": 0.0848,
+  "seam_len": 1.0881,
+  "profile_slope": 0.4307,
+  "profile_curv": -0.2926,
+  "crown_p": 2.9138
+ },
+ "interfaces": {
+  "a_pillar_L|cowl": {
+   "components": [
+    "a_pillar_L",
+    "cowl"
+   ],
+   "curve_m": [
+    [
+     -0.8228,
+     1.0056,
+     0.6505
+    ],
+    [
+     -0.8084,
+     1.0115,
+     0.6795
+    ]
+   ]
+  },
+  "a_pillar_L|fender_L": {
+   "components": [
+    "a_pillar_L",
+    "fender_L"
+   ],
+   "curve_m": [
+    [
+     -0.9833,
+     0.9379,
+     0.6505
+    ],
+    [
+     -0.8228,
+     1.0056,
+     0.6505
+    ]
+   ]
+  },
+  "a_pillar_L|front_door_L": {
+   "components": [
+    "a_pillar_L",
+    "front_door_L"
+   ],
+   "curve_m": [
+    [
+     -0.9833,
+     0.9379,
+     0.6505
+    ],
+    [
+     -0.9833,
+     0.9379,
+     0.6795
+    ]
+   ]
+  },
+  "a_pillar_L|front_door_glass_L": {
+   "components": [
+    "a_pillar_L",
+    "front_door_glass_L"
+   ],
+   "curve_m": [
+    [
+     -0.9833,
+     0.9379,
+     0.6795
+    ],
+    [
+     -0.8084,
+     1.0115,
+     0.6795
+    ]
+   ]
+  },
+  "a_pillar_R|cowl": {
+   "components": [
+    "a_pillar_R",
+    "cowl"
+   ],
+   "curve_m": [
+    [
+     0.8228,
+     1.0056,
+     0.6505
+    ],
+    [
+     0.8084,
+     1.0115,
+     0.6795
+    ]
+   ]
+  },
+  "a_pillar_R|fender_R": {
+   "components": [
+    "a_pillar_R",
+    "fender_R"
+   ],
+   "curve_m": [
+    [
+     0.9833,
+     0.9379,
+     0.6505
+    ],
+    [
+     0.8228,
+     1.0056,
+     0.6505
+    ]
+   ]
+  },
+  "a_pillar_R|front_door_R": {
+   "components": [
+    "a_pillar_R",
+    "front_door_R"
+   ],
+   "curve_m": [
+    [
+     0.9833,
+     0.9379,
+     0.6505
+    ],
+    [
+     0.9833,
+     0.9379,
+     0.6795
+    ]
+   ]
+  },
+  "a_pillar_R|front_door_glass_R": {
+   "components": [
+    "a_pillar_R",
+    "front_door_glass_R"
+   ],
+   "curve_m": [
+    [
+     0.9833,
+     0.9379,
+     0.6795
+    ],
+    [
+     0.8084,
+     1.0115,
+     0.6795
+    ]
+   ]
+  },
+  "bed_side_L|camper_shell": {
+   "components": [
+    "bed_side_L",
+    "camper_shell"
+   ],
+   "curve_m": [
+    [
+     -0.9477,
+     0.9705,
+     2.8114
+    ],
+    [
+     -0.9477,
+     0.9705,
+     3.3147
+    ],
+    [
+     -0.9477,
+     0.9705,
+     3.8179
+    ],
+    [
+     -0.9477,
+     0.9705,
+     4.3212
+    ],
+    [
+     -0.9477,
+     0.9705,
+     4.8244
+    ],
+    [
+     -0.9477,
+     0.9705,
+     5.3277
+    ]
+   ]
+  },
+  "bed_side_R|camper_shell": {
+   "components": [
+    "bed_side_R",
+    "camper_shell"
+   ],
+   "curve_m": [
+    [
+     0.9477,
+     0.9705,
+     2.8114
+    ],
+    [
+     0.9477,
+     0.9705,
+     3.3147
+    ],
+    [
+     0.9477,
+     0.9705,
+     3.8179
+    ],
+    [
+     0.9477,
+     0.9705,
+     4.3212
+    ],
+    [
+     0.9477,
+     0.9705,
+     4.8244
+    ],
+    [
+     0.9477,
+     0.9705,
+     5.3277
+    ]
+   ]
+  },
+  "cab_back|rear_door_L": {
+   "components": [
+    "cab_back",
+    "rear_door_L"
+   ],
+   "curve_m": [
+    [
+     -0.9633,
+     0.0874,
+     2.7564
+    ],
+    [
+     -0.9833,
+     0.4463,
+     2.7564
+    ],
+    [
+     -0.9833,
+     0.9379,
+     2.7564
+    ]
+   ]
+  },
+  "cab_back|rear_door_R": {
+   "components": [
+    "cab_back",
+    "rear_door_R"
+   ],
+   "curve_m": [
+    [
+     0.9633,
+     0.0874,
+     2.7564
+    ],
+    [
+     0.9833,
+     0.4463,
+     2.7564
+    ],
+    [
+     0.9833,
+     0.9379,
+     2.7564
+    ]
+   ]
+  },
+  "cab_back|rear_door_glass_L": {
+   "components": [
+    "cab_back",
+    "rear_door_glass_L"
+   ],
+   "curve_m": [
+    [
+     -0.9833,
+     0.9379,
+     2.7564
+    ],
+    [
+     -0.7797,
+     1.4429,
+     2.7564
+    ]
+   ]
+  },
+  "cab_back|rear_door_glass_R": {
+   "components": [
+    "cab_back",
+    "rear_door_glass_R"
+   ],
+   "curve_m": [
+    [
+     0.9833,
+     0.9379,
+     2.7564
+    ],
+    [
+     0.7797,
+     1.4429,
+     2.7564
+    ]
+   ]
+  },
+  "cab_back|roof": {
+   "components": [
+    "cab_back",
+    "roof"
+   ],
+   "curve_m": [
+    [
+     -0.7797,
+     1.4429,
+     2.7564
+    ],
+    [
+     0.7797,
+     1.4429,
+     2.7564
+    ],
+    [
+     -0.7088,
+     1.4553,
+     2.7564
+    ],
+    [
+     0.7088,
+     1.4553,
+     2.7564
+    ],
+    [
+     -0.6379,
+     1.4655,
+     2.7564
+    ],
+    [
+     0.6379,
+     1.4655,
+     2.7564
+    ],
+    [
+     -0.5671,
+     1.4737,
+     2.7564
+    ],
+    [
+     0.5671,
+     1.4737,
+     2.7564
+    ],
+    [
+     -0.4962,
+     1.48,
+     2.7564
+    ],
+    [
+     0.4962,
+     1.48,
+     2.7564
+    ],
+    [
+     -0.4253,
+     1.4848,
+     2.7564
+    ],
+    [
+     0.4253,
+     1.4848,
+     2.7564
+    ],
+    [
+     -0.3544,
+     1.4882,
+     2.7564
+    ],
+    [
+     0.3544,
+     1.4882,
+     2.7564
+    ],
+    [
+     -0.2835,
+     1.4905,
+     2.7564
+    ],
+    [
+     0.2835,
+     1.4905,
+     2.7564
+    ],
+    [
+     -0.2126,
+     1.4919,
+     2.7564
+    ],
+    [
+     0.2126,
+     1.4919,
+     2.7564
+    ],
+    [
+     -0.1418,
+     1.4926,
+     2.7564
+    ],
+    [
+     0.1418,
+     1.4926,
+     2.7564
+    ],
+    [
+     -0.0709,
+     1.4929,
+     2.7564
+    ],
+    [
+     0.0709,
+     1.4929,
+     2.7564
+    ],
+    [
+     -0.0,
+     1.4929,
+     2.7564
+    ]
+   ]
+  },
+  "cowl|fender_L": {
+   "components": [
+    "cowl",
+    "fender_L"
+   ],
+   "curve_m": [
+    [
+     -0.9373,
+     0.9587,
+     0.4195
+    ],
+    [
+     -0.8228,
+     1.0056,
+     0.6505
+    ]
+   ]
+  },
+  "cowl|fender_R": {
+   "components": [
+    "cowl",
+    "fender_R"
+   ],
+   "curve_m": [
+    [
+     0.9373,
+     0.9587,
+     0.4195
+    ],
+    [
+     0.8228,
+     1.0056,
+     0.6505
+    ]
+   ]
+  },
+  "cowl|hood": {
+   "components": [
+    "cowl",
+    "hood"
+   ],
+   "curve_m": [
+    [
+     -0.9373,
+     0.9587,
+     0.4195
+    ],
+    [
+     0.9373,
+     0.9587,
+     0.4195
+    ],
+    [
+     -0.852,
+     0.968,
+     0.4195
+    ],
+    [
+     0.852,
+     0.968,
+     0.4195
+    ],
+    [
+     -0.7668,
+     0.9756,
+     0.4195
+    ],
+    [
+     0.7668,
+     0.9756,
+     0.4195
+    ],
+    [
+     -0.6816,
+     0.9818,
+     0.4195
+    ],
+    [
+     0.6816,
+     0.9818,
+     0.4195
+    ],
+    [
+     -0.5964,
+     0.9867,
+     0.4195
+    ],
+    [
+     0.5964,
+     0.9867,
+     0.4195
+    ],
+    [
+     -0.5112,
+     0.9903,
+     0.4195
+    ],
+    [
+     0.5112,
+     0.9903,
+     0.4195
+    ],
+    [
+     -0.426,
+     0.993,
+     0.4195
+    ],
+    [
+     0.426,
+     0.993,
+     0.4195
+    ],
+    [
+     -0.3408,
+     0.9949,
+     0.4195
+    ],
+    [
+     0.3408,
+     0.9949,
+     0.4195
+    ],
+    [
+     -0.2556,
+     0.996,
+     0.4195
+    ],
+    [
+     0.2556,
+     0.996,
+     0.4195
+    ],
+    [
+     -0.1704,
+     0.9966,
+     0.4195
+    ],
+    [
+     0.1704,
+     0.9966,
+     0.4195
+    ],
+    [
+     -0.0852,
+     0.9968,
+     0.4195
+    ],
+    [
+     0.0852,
+     0.9968,
+     0.4195
+    ],
+    [
+     -0.0,
+     0.9969,
+     0.4195
+    ]
+   ]
+  },
+  "cowl|windshield": {
+   "components": [
+    "cowl",
+    "windshield"
+   ],
+   "curve_m": [
+    [
+     -0.8084,
+     1.0115,
+     0.6795
+    ],
+    [
+     0.8084,
+     1.0115,
+     0.6795
+    ],
+    [
+     -0.7349,
+     1.019,
+     0.6795
+    ],
+    [
+     0.7349,
+     1.019,
+     0.6795
+    ],
+    [
+     -0.6614,
+     1.0251,
+     0.6795
+    ],
+    [
+     0.6614,
+     1.0251,
+     0.6795
+    ],
+    [
+     -0.5879,
+     1.03,
+     0.6795
+    ],
+    [
+     0.5879,
+     1.03,
+     0.6795
+    ],
+    [
+     -0.5144,
+     1.0338,
+     0.6795
+    ],
+    [
+     0.5144,
+     1.0338,
+     0.6795
+    ],
+    [
+     -0.4409,
+     1.0366,
+     0.6795
+    ],
+    [
+     0.4409,
+     1.0366,
+     0.6795
+    ],
+    [
+     -0.3675,
+     1.0387,
+     0.6795
+    ],
+    [
+     0.3675,
+     1.0387,
+     0.6795
+    ],
+    [
+     -0.294,
+     1.0401,
+     0.6795
+    ],
+    [
+     0.294,
+     1.0401,
+     0.6795
+    ],
+    [
+     -0.2205,
+     1.0409,
+     0.6795
+    ],
+    [
+     0.2205,
+     1.0409,
+     0.6795
+    ],
+    [
+     -0.147,
+     1.0413,
+     0.6795
+    ],
+    [
+     0.147,
+     1.0413,
+     0.6795
+    ],
+    [
+     -0.0735,
+     1.0415,
+     0.6795
+    ],
+    [
+     0.0735,
+     1.0415,
+     0.6795
+    ],
+    [
+     -0.0,
+     1.0415,
+     0.6795
+    ]
+   ]
+  },
+  "fender_L|front_door_L": {
+   "components": [
+    "fender_L",
+    "front_door_L"
+   ],
+   "curve_m": [
+    [
+     -0.9633,
+     0.0874,
+     0.6505
+    ],
+    [
+     -0.9833,
+     0.4196,
+     0.6505
+    ],
+    [
+     -0.9833,
+     0.9379,
+     0.6505
+    ]
+   ]
+  },
+  "fender_L|headlamp_L": {
+   "components": [
+    "fender_L",
+    "headlamp_L"
+   ],
+   "curve_m": [
+    [
+     -0.9633,
+     0.3,
+     -0.674
+    ],
+    [
+     -0.9833,
+     0.4196,
+     -0.674
+    ],
+    [
+     -0.9833,
+     0.8316,
+     -0.674
+    ],
+    [
+     -0.6083,
+     0.8816,
+     -0.674
+    ]
+   ]
+  },
+  "fender_L|hood": {
+   "components": [
+    "fender_L",
+    "hood"
+   ],
+   "curve_m": [
+    [
+     -0.6083,
+     0.8816,
+     -0.674
+    ],
+    [
+     -0.6232,
+     0.8476,
+     -0.6718
+    ],
+    [
+     -0.6437,
+     0.801,
+     -0.6689
+    ],
+    [
+     -0.6452,
+     0.809,
+     -0.6318
+    ],
+    [
+     -0.6462,
+     0.8249,
+     -0.5792
+    ],
+    [
+     -0.6486,
+     0.8396,
+     -0.5267
+    ],
+    [
+     -0.6525,
+     0.8531,
+     -0.4741
+    ],
+    [
+     -0.6577,
+     0.8655,
+     -0.4215
+    ],
+    [
+     -0.6645,
+     0.8768,
+     -0.369
+    ],
+    [
+     -0.6726,
+     0.8871,
+     -0.3164
+    ],
+    [
+     -0.6822,
+     0.8965,
+     -0.2638
+    ],
+    [
+     -0.6932,
+     0.905,
+     -0.2113
+    ],
+    [
+     -0.7057,
+     0.9127,
+     -0.1587
+    ],
+    [
+     -0.7196,
+     0.9196,
+     -0.1061
+    ],
+    [
+     -0.7349,
+     0.9258,
+     -0.0536
+    ],
+    [
+     -0.7517,
+     0.9313,
+     -0.001
+    ],
+    [
+     -0.7699,
+     0.9362,
+     0.0516
+    ],
+    [
+     -0.7895,
+     0.9406,
+     0.1041
+    ],
+    [
+     -0.8105,
+     0.9445,
+     0.1567
+    ],
+    [
+     -0.833,
+     0.948,
+     0.2093
+    ],
+    [
+     -0.8569,
+     0.9511,
+     0.2618
+    ],
+    [
+     -0.8823,
+     0.9539,
+     0.3144
+    ],
+    [
+     -0.9091,
+     0.9564,
+     0.367
+    ],
+    [
+     -0.9373,
+     0.9587,
+     0.4195
+    ]
+   ]
+  },
+  "fender_R|front_door_R": {
+   "components": [
+    "fender_R",
+    "front_door_R"
+   ],
+   "curve_m": [
+    [
+     0.9633,
+     0.0874,
+     0.6505
+    ],
+    [
+     0.9833,
+     0.4196,
+     0.6505
+    ],
+    [
+     0.9833,
+     0.9379,
+     0.6505
+    ]
+   ]
+  },
+  "fender_R|headlamp_R": {
+   "components": [
+    "fender_R",
+    "headlamp_R"
+   ],
+   "curve_m": [
+    [
+     0.9633,
+     0.3,
+     -0.674
+    ],
+    [
+     0.9833,
+     0.4196,
+     -0.674
+    ],
+    [
+     0.9833,
+     0.8316,
+     -0.674
+    ],
+    [
+     0.6083,
+     0.8816,
+     -0.674
+    ]
+   ]
+  },
+  "fender_R|hood": {
+   "components": [
+    "fender_R",
+    "hood"
+   ],
+   "curve_m": [
+    [
+     0.6083,
+     0.8816,
+     -0.674
+    ],
+    [
+     0.6232,
+     0.8476,
+     -0.6718
+    ],
+    [
+     0.6437,
+     0.801,
+     -0.6689
+    ],
+    [
+     0.6452,
+     0.809,
+     -0.6318
+    ],
+    [
+     0.6462,
+     0.8249,
+     -0.5792
+    ],
+    [
+     0.6486,
+     0.8396,
+     -0.5267
+    ],
+    [
+     0.6525,
+     0.8531,
+     -0.4741
+    ],
+    [
+     0.6577,
+     0.8655,
+     -0.4215
+    ],
+    [
+     0.6645,
+     0.8768,
+     -0.369
+    ],
+    [
+     0.6726,
+     0.8871,
+     -0.3164
+    ],
+    [
+     0.6822,
+     0.8965,
+     -0.2638
+    ],
+    [
+     0.6932,
+     0.905,
+     -0.2113
+    ],
+    [
+     0.7057,
+     0.9127,
+     -0.1587
+    ],
+    [
+     0.7196,
+     0.9196,
+     -0.1061
+    ],
+    [
+     0.7349,
+     0.9258,
+     -0.0536
+    ],
+    [
+     0.7517,
+     0.9313,
+     -0.001
+    ],
+    [
+     0.7699,
+     0.9362,
+     0.0516
+    ],
+    [
+     0.7895,
+     0.9406,
+     0.1041
+    ],
+    [
+     0.8105,
+     0.9445,
+     0.1567
+    ],
+    [
+     0.833,
+     0.948,
+     0.2093
+    ],
+    [
+     0.8569,
+     0.9511,
+     0.2618
+    ],
+    [
+     0.8823,
+     0.9539,
+     0.3144
+    ],
+    [
+     0.9091,
+     0.9564,
+     0.367
+    ],
+    [
+     0.9373,
+     0.9587,
+     0.4195
+    ]
+   ]
+  },
+  "front_door_L|front_door_glass_L": {
+   "components": [
+    "front_door_L",
+    "front_door_glass_L"
+   ],
+   "curve_m": [
+    [
+     -0.9833,
+     0.9379,
+     0.6795
+    ],
+    [
+     -0.9833,
+     0.9379,
+     1.1203
+    ],
+    [
+     -0.9833,
+     0.9379,
+     1.831
+    ]
+   ]
+  },
+  "front_door_L|rear_door_L": {
+   "components": [
+    "front_door_L",
+    "rear_door_L"
+   ],
+   "curve_m": [
+    [
+     -0.9633,
+     0.0874,
+     1.831
+    ],
+    [
+     -0.9833,
+     0.4346,
+     1.831
+    ],
+    [
+     -0.9833,
+     0.9379,
+     1.831
+    ]
+   ]
+  },
+  "front_door_R|front_door_glass_R": {
+   "components": [
+    "front_door_R",
+    "front_door_glass_R"
+   ],
+   "curve_m": [
+    [
+     0.9833,
+     0.9379,
+     0.6795
+    ],
+    [
+     0.9833,
+     0.9379,
+     1.1203
+    ],
+    [
+     0.9833,
+     0.9379,
+     1.831
+    ]
+   ]
+  },
+  "front_door_R|rear_door_R": {
+   "components": [
+    "front_door_R",
+    "rear_door_R"
+   ],
+   "curve_m": [
+    [
+     0.9633,
+     0.0874,
+     1.831
+    ],
+    [
+     0.9833,
+     0.4346,
+     1.831
+    ],
+    [
+     0.9833,
+     0.9379,
+     1.831
+    ]
+   ]
+  },
+  "front_door_glass_L|rear_door_glass_L": {
+   "components": [
+    "front_door_glass_L",
+    "rear_door_glass_L"
+   ],
+   "curve_m": [
+    [
+     -0.9833,
+     0.9379,
+     1.831
+    ],
+    [
+     -0.7797,
+     1.4529,
+     1.831
+    ]
+   ]
+  },
+  "front_door_glass_L|roof": {
+   "components": [
+    "front_door_glass_L",
+    "roof"
+   ],
+   "curve_m": [
+    [
+     -0.6668,
+     1.433,
+     1.1203
+    ],
+    [
+     -0.7797,
+     1.4529,
+     1.831
+    ]
+   ]
+  },
+  "front_door_glass_L|windshield": {
+   "components": [
+    "front_door_glass_L",
+    "windshield"
+   ],
+   "curve_m": [
+    [
+     -0.8084,
+     1.0115,
+     0.6795
+    ],
+    [
+     -0.6668,
+     1.433,
+     1.1203
+    ]
+   ]
+  },
+  "front_door_glass_R|rear_door_glass_R": {
+   "components": [
+    "front_door_glass_R",
+    "rear_door_glass_R"
+   ],
+   "curve_m": [
+    [
+     0.9833,
+     0.9379,
+     1.831
+    ],
+    [
+     0.7797,
+     1.4529,
+     1.831
+    ]
+   ]
+  },
+  "front_door_glass_R|roof": {
+   "components": [
+    "front_door_glass_R",
+    "roof"
+   ],
+   "curve_m": [
+    [
+     0.6668,
+     1.433,
+     1.1203
+    ],
+    [
+     0.7797,
+     1.4529,
+     1.831
+    ]
+   ]
+  },
+  "front_door_glass_R|windshield": {
+   "components": [
+    "front_door_glass_R",
+    "windshield"
+   ],
+   "curve_m": [
+    [
+     0.8084,
+     1.0115,
+     0.6795
+    ],
+    [
+     0.6668,
+     1.433,
+     1.1203
+    ]
+   ]
+  },
+  "grille_surround|headlamp_L": {
+   "components": [
+    "grille_surround",
+    "headlamp_L"
+   ],
+   "curve_m": [
+    [
+     -0.6083,
+     0.3956,
+     -0.8082
+    ],
+    [
+     -0.6083,
+     0.5576,
+     -0.7982
+    ],
+    [
+     -0.6083,
+     0.8516,
+     -0.7882
+    ],
+    [
+     -0.6083,
+     0.8816,
+     -0.674
+    ]
+   ]
+  },
+  "grille_surround|headlamp_R": {
+   "components": [
+    "grille_surround",
+    "headlamp_R"
+   ],
+   "curve_m": [
+    [
+     0.6083,
+     0.3956,
+     -0.8082
+    ],
+    [
+     0.6083,
+     0.5576,
+     -0.7982
+    ],
+    [
+     0.6083,
+     0.8516,
+     -0.7882
+    ],
+    [
+     0.6083,
+     0.8816,
+     -0.674
+    ]
+   ]
+  },
+  "grille_surround|hood": {
+   "components": [
+    "grille_surround",
+    "hood"
+   ],
+   "curve_m": [
+    [
+     -0.0,
+     0.8774,
+     -0.6819
+    ],
+    [
+     -0.0553,
+     0.8774,
+     -0.6819
+    ],
+    [
+     0.0553,
+     0.8774,
+     -0.6819
+    ],
+    [
+     -0.1106,
+     0.8774,
+     -0.6817
+    ],
+    [
+     0.1106,
+     0.8774,
+     -0.6817
+    ],
+    [
+     -0.1659,
+     0.8775,
+     -0.6813
+    ],
+    [
+     0.1659,
+     0.8775,
+     -0.6813
+    ],
+    [
+     -0.2212,
+     0.8776,
+     -0.6809
+    ],
+    [
+     0.2212,
+     0.8776,
+     -0.6809
+    ],
+    [
+     -0.2765,
+     0.8778,
+     -0.6803
+    ],
+    [
+     0.2765,
+     0.8778,
+     -0.6803
+    ],
+    [
+     -0.3318,
+     0.8781,
+     -0.6796
+    ],
+    [
+     0.3318,
+     0.8781,
+     -0.6796
+    ],
+    [
+     -0.3871,
+     0.8785,
+     -0.6787
+    ],
+    [
+     0.3871,
+     0.8785,
+     -0.6787
+    ],
+    [
+     -0.4424,
+     0.8791,
+     -0.6777
+    ],
+    [
+     0.4424,
+     0.8791,
+     -0.6777
+    ],
+    [
+     -0.4977,
+     0.8797,
+     -0.6766
+    ],
+    [
+     0.4977,
+     0.8797,
+     -0.6766
+    ],
+    [
+     -0.553,
+     0.8806,
+     -0.6754
+    ],
+    [
+     0.553,
+     0.8806,
+     -0.6754
+    ],
+    [
+     -0.6083,
+     0.8816,
+     -0.674
+    ],
+    [
+     0.6083,
+     0.8816,
+     -0.674
+    ]
+   ]
+  },
+  "rear_door_L|rear_door_glass_L": {
+   "components": [
+    "rear_door_L",
+    "rear_door_glass_L"
+   ],
+   "curve_m": [
+    [
+     -0.9833,
+     0.9379,
+     1.831
+    ],
+    [
+     -0.9833,
+     0.9379,
+     2.7564
+    ]
+   ]
+  },
+  "rear_door_R|rear_door_glass_R": {
+   "components": [
+    "rear_door_R",
+    "rear_door_glass_R"
+   ],
+   "curve_m": [
+    [
+     0.9833,
+     0.9379,
+     1.831
+    ],
+    [
+     0.9833,
+     0.9379,
+     2.7564
+    ]
+   ]
+  },
+  "rear_door_glass_L|roof": {
+   "components": [
+    "rear_door_glass_L",
+    "roof"
+   ],
+   "curve_m": [
+    [
+     -0.7797,
+     1.4529,
+     1.831
+    ],
+    [
+     -0.7797,
+     1.4429,
+     2.7564
+    ]
+   ]
+  },
+  "rear_door_glass_R|roof": {
+   "components": [
+    "rear_door_glass_R",
+    "roof"
+   ],
+   "curve_m": [
+    [
+     0.7797,
+     1.4529,
+     1.831
+    ],
+    [
+     0.7797,
+     1.4429,
+     2.7564
+    ]
+   ]
+  },
+  "roof|windshield": {
+   "components": [
+    "roof",
+    "windshield"
+   ],
+   "curve_m": [
+    [
+     -0.6668,
+     1.433,
+     1.1203
+    ],
+    [
+     0.6668,
+     1.433,
+     1.1203
+    ],
+    [
+     -0.6062,
+     1.4504,
+     1.1203
+    ],
+    [
+     0.6062,
+     1.4504,
+     1.1203
+    ],
+    [
+     -0.5456,
+     1.4646,
+     1.1203
+    ],
+    [
+     0.5456,
+     1.4646,
+     1.1203
+    ],
+    [
+     -0.4849,
+     1.476,
+     1.1203
+    ],
+    [
+     0.4849,
+     1.476,
+     1.1203
+    ],
+    [
+     -0.4243,
+     1.4849,
+     1.1203
+    ],
+    [
+     0.4243,
+     1.4849,
+     1.1203
+    ],
+    [
+     -0.3637,
+     1.4916,
+     1.1203
+    ],
+    [
+     0.3637,
+     1.4916,
+     1.1203
+    ],
+    [
+     -0.3031,
+     1.4963,
+     1.1203
+    ],
+    [
+     0.3031,
+     1.4963,
+     1.1203
+    ],
+    [
+     -0.2425,
+     1.4995,
+     1.1203
+    ],
+    [
+     0.2425,
+     1.4995,
+     1.1203
+    ],
+    [
+     -0.1819,
+     1.5015,
+     1.1203
+    ],
+    [
+     0.1819,
+     1.5015,
+     1.1203
+    ],
+    [
+     -0.1212,
+     1.5025,
+     1.1203
+    ],
+    [
+     0.1212,
+     1.5025,
+     1.1203
+    ],
+    [
+     -0.0606,
+     1.5028,
+     1.1203
+    ],
+    [
+     0.0606,
+     1.5028,
+     1.1203
+    ],
+    [
+     -0.0,
+     1.5029,
+     1.1203
+    ]
+   ]
+  }
+ },
+ "interface_check": {
+  "a_pillar_L|cowl": {
+   "components": [
+    "a_pillar_L",
+    "cowl"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "a_pillar_L|fender_L": {
+   "components": [
+    "a_pillar_L",
+    "fender_L"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "a_pillar_L|front_door_L": {
+   "components": [
+    "a_pillar_L",
+    "front_door_L"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "a_pillar_L|front_door_glass_L": {
+   "components": [
+    "a_pillar_L",
+    "front_door_glass_L"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "a_pillar_R|cowl": {
+   "components": [
+    "a_pillar_R",
+    "cowl"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "a_pillar_R|fender_R": {
+   "components": [
+    "a_pillar_R",
+    "fender_R"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "a_pillar_R|front_door_R": {
+   "components": [
+    "a_pillar_R",
+    "front_door_R"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "a_pillar_R|front_door_glass_R": {
+   "components": [
+    "a_pillar_R",
+    "front_door_glass_R"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "bed_side_L|camper_shell": {
+   "components": [
+    "bed_side_L",
+    "camper_shell"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 6
+  },
+  "bed_side_R|camper_shell": {
+   "components": [
+    "bed_side_R",
+    "camper_shell"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 6
+  },
+  "cab_back|rear_door_L": {
+   "components": [
+    "cab_back",
+    "rear_door_L"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 3
+  },
+  "cab_back|rear_door_R": {
+   "components": [
+    "cab_back",
+    "rear_door_R"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 3
+  },
+  "cab_back|rear_door_glass_L": {
+   "components": [
+    "cab_back",
+    "rear_door_glass_L"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "cab_back|rear_door_glass_R": {
+   "components": [
+    "cab_back",
+    "rear_door_glass_R"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "cab_back|roof": {
+   "components": [
+    "cab_back",
+    "roof"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 23
+  },
+  "cowl|fender_L": {
+   "components": [
+    "cowl",
+    "fender_L"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "cowl|fender_R": {
+   "components": [
+    "cowl",
+    "fender_R"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "cowl|hood": {
+   "components": [
+    "cowl",
+    "hood"
+   ],
+   "max_gap_mm": 0.03,
+   "per_component_mm": [
+    0.0,
+    0.03
+   ],
+   "points": 23
+  },
+  "cowl|windshield": {
+   "components": [
+    "cowl",
+    "windshield"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 23
+  },
+  "fender_L|front_door_L": {
+   "components": [
+    "fender_L",
+    "front_door_L"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 3
+  },
+  "fender_L|headlamp_L": {
+   "components": [
+    "fender_L",
+    "headlamp_L"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 4
+  },
+  "fender_L|hood": {
+   "components": [
+    "fender_L",
+    "hood"
+   ],
+   "max_gap_mm": 0.83,
+   "per_component_mm": [
+    0.0,
+    0.83
+   ],
+   "points": 24
+  },
+  "fender_R|front_door_R": {
+   "components": [
+    "fender_R",
+    "front_door_R"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 3
+  },
+  "fender_R|headlamp_R": {
+   "components": [
+    "fender_R",
+    "headlamp_R"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 4
+  },
+  "fender_R|hood": {
+   "components": [
+    "fender_R",
+    "hood"
+   ],
+   "max_gap_mm": 0.82,
+   "per_component_mm": [
+    0.0,
+    0.82
+   ],
+   "points": 24
+  },
+  "front_door_L|front_door_glass_L": {
+   "components": [
+    "front_door_L",
+    "front_door_glass_L"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 3
+  },
+  "front_door_L|rear_door_L": {
+   "components": [
+    "front_door_L",
+    "rear_door_L"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 3
+  },
+  "front_door_R|front_door_glass_R": {
+   "components": [
+    "front_door_R",
+    "front_door_glass_R"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 3
+  },
+  "front_door_R|rear_door_R": {
+   "components": [
+    "front_door_R",
+    "rear_door_R"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 3
+  },
+  "front_door_glass_L|rear_door_glass_L": {
+   "components": [
+    "front_door_glass_L",
+    "rear_door_glass_L"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "front_door_glass_L|roof": {
+   "components": [
+    "front_door_glass_L",
+    "roof"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "front_door_glass_L|windshield": {
+   "components": [
+    "front_door_glass_L",
+    "windshield"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "front_door_glass_R|rear_door_glass_R": {
+   "components": [
+    "front_door_glass_R",
+    "rear_door_glass_R"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "front_door_glass_R|roof": {
+   "components": [
+    "front_door_glass_R",
+    "roof"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "front_door_glass_R|windshield": {
+   "components": [
+    "front_door_glass_R",
+    "windshield"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "grille_surround|headlamp_L": {
+   "components": [
+    "grille_surround",
+    "headlamp_L"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 4
+  },
+  "grille_surround|headlamp_R": {
+   "components": [
+    "grille_surround",
+    "headlamp_R"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 4
+  },
+  "grille_surround|hood": {
+   "components": [
+    "grille_surround",
+    "hood"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 23
+  },
+  "rear_door_L|rear_door_glass_L": {
+   "components": [
+    "rear_door_L",
+    "rear_door_glass_L"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "rear_door_R|rear_door_glass_R": {
+   "components": [
+    "rear_door_R",
+    "rear_door_glass_R"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "rear_door_glass_L|roof": {
+   "components": [
+    "rear_door_glass_L",
+    "roof"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "rear_door_glass_R|roof": {
+   "components": [
+    "rear_door_glass_R",
+    "roof"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 2
+  },
+  "roof|windshield": {
+   "components": [
+    "roof",
+    "windshield"
+   ],
+   "max_gap_mm": 0.0,
+   "per_component_mm": [
+    0.0,
+    0.0
+   ],
+   "points": 23
+  }
+ },
+ "hood_fit_at_bounds": [],
+ "hood_fit_residual_medians": {
+  "seam_A": 0.7,
+  "seam_B": 0.89,
+  "seam_ends": 0.05,
+  "front_edge_A": 0.27,
+  "top_outline_B": 0.69,
+  "louvre_tips_on_surface": 0.16,
+  "smooth": 0.86
+ },
+ "edit_tests": {
+  "crown_only": {
+   "changes": {
+    "crown_p": 1.0
+   },
+   "interface_motion_mm": {
+    "hood|fender_R": 0.0,
+    "hood|grille": 0.45,
+    "hood|cowl": 4.11
+   },
+   "violations": [
+    {
+     "interface": "hood|cowl",
+     "moved_mm": 4.1,
+     "neighbour_evidence": "measured",
+     "action": "refused; neighbour not moved"
+    }
+   ],
+   "accepted": false
+  },
+  "widen_seam": {
+   "changes": {
+    "seam_x1": 0.05
+   },
+   "interface_motion_mm": {
+    "hood|fender_R": 50.0,
+    "hood|grille": 0.0,
+    "hood|cowl": 50.0
+   },
+   "violations": [
+    {
+     "interface": "hood|fender_R",
+     "moved_mm": 50.0,
+     "neighbour_evidence": "measured",
+     "action": "refused; neighbour not moved"
+    },
+    {
+     "interface": "hood|cowl",
+     "moved_mm": 50.0,
+     "neighbour_evidence": "measured",
+     "action": "refused; neighbour not moved"
+    }
+   ],
+   "accepted": false
+  }
+ }
+}

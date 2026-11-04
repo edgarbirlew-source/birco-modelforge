@@ -1,0 +1,4318 @@
+{
+ "record": "modelforge.object/f350",
+ "version": "g1-2026-11-02-6adb00e1",
+ "status": "prototype (not approved)",
+ "frame": "x+ passenger, y up, z+ rear; origin centreline at front axle, y=0 at the 2024 front hub centre; metres",
+ "sources": {
+  "photos": {
+   "A": {
+    "file": "20241127_081836.png",
+    "drive_id": "1zm0tuR_8cwYWiDd9EcNw1QngBbI9AiIs",
+    "size": [
+     2916,
+     1590
+    ],
+    "config": "2024-11: camper shell, silver dually wheels",
+    "camera": "Galaxy S23, 23 mm-equivalent (EXIF). Cut-out PNG; ExifImageWidth 2916 implies a crop of a 4000x3000 frame, so the pixel scale is probably the original one but the principal point is unknown.",
+    "view": "front three-quarter, passenger side visible",
+    "frame": [
+     4000,
+     3000
+    ]
+   },
+   "B": {
+    "file": "20260501_065024.jpg",
+    "drive_id": "1PTdjyvvi1JsJJ8SlntAYMBGo0ERbNjUp",
+    "size": [
+     4000,
+     3000
+    ],
+    "config": "2026-05: no shell, black wheels, larger tyres (ride height differs from A)",
+    "camera": "Galaxy S25 Ultra, 23 mm-equivalent (EXIF), full frame",
+    "view": "near broadside, driver side visible"
+   }
+  },
+  "marks_file": "fixtures/f350/global_marks.json",
+  "synthetic_or_manufacturer_images_used": false
+ },
+ "cameras": {
+  "A": {
+   "f_px": 2697.679943537109,
+   "f_prior_px": 2657.7305292350356,
+   "cx": 1458.0,
+   "cy": 795.0,
+   "r": [
+    -1.2226679948159365,
+    -0.269205525468026,
+    2.7585967456993368
+   ],
+   "t": [
+    0.9065525399934689,
+    0.3637566459079188,
+    4.142955876013729
+   ],
+   "position_m": [
+    3.538,
+    1.239,
+    -2.017
+   ],
+   "image_size": [
+    2916,
+    1590
+   ],
+   "photo": "20241127_081836.png",
+   "drive_id": "1zm0tuR_8cwYWiDd9EcNw1QngBbI9AiIs",
+   "configuration": "2024-11: camper shell, silver dually wheels"
+  },
+  "B": {
+   "f_px": 2693.3539895644835,
+   "f_prior_px": 2657.7305292350356,
+   "cx": 2000.0,
+   "cy": 1500.0,
+   "r": [
+    -1.6635981429761757,
+    0.2879205134744208,
+    -2.511491691928048
+   ],
+   "t": [
+    -1.7231519890281632,
+    0.2424532010458499,
+    4.365005519859196
+   ],
+   "position_m": [
+    -4.547,
+    1.185,
+    -0.048
+   ],
+   "image_size": [
+    4000,
+    3000
+   ],
+   "photo": "20260501_065024.jpg",
+   "drive_id": "1PTdjyvvi1JsJJ8SlntAYMBGo0ERbNjUp",
+   "configuration": "2026-05: no shell, black wheels, larger tyres (ride height differs from A)"
+  }
+ },
+ "points": {
+  "hood_front_corner_top": {
+   "xyz_m": [
+    0.6083,
+    0.8816,
+    -0.674
+   ],
+   "cov_m2": [
+    [
+     0.0015705,
+     0.000242,
+     -0.0002758
+    ],
+    [
+     0.000242,
+     0.0021927,
+     -0.0009255
+    ],
+    [
+     -0.0002758,
+     -0.0009255,
+     0.0007223
+    ]
+   ],
+   "sigma_cm": [
+    4.0,
+    4.7,
+    2.7
+   ],
+   "assumption_sensitivity_cm": 8.7,
+   "scale_source_swing_cm": 14.6,
+   "evidence": "two_views",
+   "what": "hood front edge (gap above the grille top bar) where it turns down at the outer corner",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      2312,
+      522,
+      6
+     ],
+     "L": [
+      2690,
+      443,
+      12
+     ]
+    },
+    "B": {
+     "L": [
+      322,
+      1135,
+      12
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "hood_front_corner_bottom": {
+   "xyz_m": [
+    0.6454,
+    0.7971,
+    -0.6686
+   ],
+   "cov_m2": [
+    [
+     0.001899,
+     0.0002143,
+     -0.0002969
+    ],
+    [
+     0.0002143,
+     0.0017792,
+     -0.0008166
+    ],
+    [
+     -0.0002969,
+     -0.0008166,
+     0.0006686
+    ]
+   ],
+   "sigma_cm": [
+    4.4,
+    4.2,
+    2.6
+   ],
+   "assumption_sensitivity_cm": 9.4,
+   "scale_source_swing_cm": 14.1,
+   "evidence": "two_views",
+   "what": "lowest front point of the hood side edge, on the headlamp top",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      2290,
+      598,
+      5
+     ]
+    },
+    "B": {
+     "L": [
+      320,
+      1222,
+      6
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "crease_at_headlamp_rear": {
+   "xyz_m": [
+    0.9182,
+    0.8075,
+    -0.3688
+   ],
+   "cov_m2": [
+    [
+     0.0020602,
+     0.0006076,
+     -0.0002703
+    ],
+    [
+     0.0006076,
+     0.001532,
+     -0.0002928
+    ],
+    [
+     -0.0002703,
+     -0.0002928,
+     0.0002661
+    ]
+   ],
+   "sigma_cm": [
+    4.5,
+    3.9,
+    1.6
+   ],
+   "assumption_sensitivity_cm": 6.0,
+   "scale_source_swing_cm": 14.8,
+   "evidence": "two_views",
+   "what": "body crease line (headlamp top / fender character line) above the headlamp's rear end",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      1934,
+      598,
+      8
+     ]
+    },
+    "B": {
+     "L": [
+      570,
+      1227,
+      8
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "louvre_front_tip": {
+   "xyz_m": [
+    0.4849,
+    0.9862,
+    -0.1248
+   ],
+   "cov_m2": [
+    [
+     0.0016836,
+     0.0002584,
+     -0.0003997
+    ],
+    [
+     0.0002584,
+     0.0020579,
+     9.67e-05
+    ],
+    [
+     -0.0003997,
+     9.67e-05,
+     0.0004258
+    ]
+   ],
+   "sigma_cm": [
+    4.1,
+    4.5,
+    2.1
+   ],
+   "assumption_sensitivity_cm": 7.0,
+   "scale_source_swing_cm": 12.8,
+   "evidence": "two_views",
+   "what": "front tip of the front louvre slot opening",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      1954,
+      407,
+      8
+     ]
+    },
+    "B": {
+     "L": [
+      782,
+      1055,
+      12
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "louvre_rear_tip": {
+   "xyz_m": [
+    0.7157,
+    0.9724,
+    0.1994
+   ],
+   "cov_m2": [
+    [
+     0.0016549,
+     0.0005704,
+     -0.000158
+    ],
+    [
+     0.0005704,
+     0.0017244,
+     0.0005681
+    ],
+    [
+     -0.000158,
+     0.0005681,
+     0.0007032
+    ]
+   ],
+   "sigma_cm": [
+    4.1,
+    4.2,
+    2.7
+   ],
+   "assumption_sensitivity_cm": 5.9,
+   "scale_source_swing_cm": 14.3,
+   "evidence": "two_views",
+   "what": "rear tip of the rear louvre slot opening",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      1648,
+      434,
+      8
+     ]
+    },
+    "B": {
+     "L": [
+      1047,
+      1045,
+      12
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "ford_oval_centre": {
+   "xyz_m": [
+    0.0,
+    0.5848,
+    -0.8802
+   ],
+   "cov_m2": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.001897,
+     -0.0012952
+    ],
+    [
+     0.0,
+     -0.0012952,
+     0.0013943
+    ]
+   ],
+   "sigma_cm": [
+    0.0,
+    4.4,
+    3.7
+   ],
+   "assumption_sensitivity_cm": 11.7,
+   "scale_source_swing_cm": 12.1,
+   "evidence": "one_view_centreline",
+   "what": "grille badge centre (on the centreline)",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "C": [
+      2667,
+      712,
+      6
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": true
+  },
+  "powerstroke_badge_centre": {
+   "xyz_m": [
+    0.9849,
+    0.5302,
+    0.7928
+   ],
+   "cov_m2": [
+    [
+     0.001042,
+     0.0003439,
+     0.0008307
+    ],
+    [
+     0.0003439,
+     0.000454,
+     0.0004739
+    ],
+    [
+     0.0008307,
+     0.0004739,
+     0.0016237
+    ]
+   ],
+   "sigma_cm": [
+    3.2,
+    2.1,
+    4.0
+   ],
+   "assumption_sensitivity_cm": 6.2,
+   "scale_source_swing_cm": 16.1,
+   "evidence": "two_views",
+   "what": "front door badge, centre of the round emblem",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      1207,
+      739,
+      4
+     ]
+    },
+    "B": {
+     "L": [
+      1549,
+      1392,
+      5
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "front_door_handle": {
+   "xyz_m": [
+    0.9802,
+    0.73,
+    1.732
+   ],
+   "cov_m2": [
+    [
+     0.0009861,
+     0.0003771,
+     0.0017169
+    ],
+    [
+     0.0003771,
+     0.0007527,
+     0.0009549
+    ],
+    [
+     0.0017169,
+     0.0009549,
+     0.0062617
+    ]
+   ],
+   "sigma_cm": [
+    3.1,
+    2.7,
+    7.9
+   ],
+   "assumption_sensitivity_cm": 11.8,
+   "scale_source_swing_cm": 25.0,
+   "evidence": "two_views",
+   "what": "centre of the front door handle recess",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      814,
+      562,
+      4
+     ]
+    },
+    "B": {
+     "L": [
+      2168,
+      1205,
+      4
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "b_pillar_gap_at_handle": {
+   "xyz_m": [
+    0.9824,
+    0.7247,
+    1.831
+   ],
+   "cov_m2": [
+    [
+     0.0010018,
+     0.0003513,
+     0.0017535
+    ],
+    [
+     0.0003513,
+     0.0007795,
+     0.0009122
+    ],
+    [
+     0.0017535,
+     0.0009122,
+     0.0069933
+    ]
+   ],
+   "sigma_cm": [
+    3.2,
+    2.8,
+    8.4
+   ],
+   "assumption_sensitivity_cm": 12.4,
+   "scale_source_swing_cm": 26.0,
+   "evidence": "two_views",
+   "what": "front door rear gap at the handle's height",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      778,
+      562,
+      5
+     ]
+    },
+    "B": {
+     "L": [
+      2228,
+      1205,
+      5
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "rear_door_handle": {
+   "xyz_m": [
+    0.9711,
+    0.7398,
+    2.6032
+   ],
+   "cov_m2": [
+    [
+     0.0010231,
+     0.0002226,
+     0.0023111
+    ],
+    [
+     0.0002226,
+     0.0011237,
+     0.000562
+    ],
+    [
+     0.0023111,
+     0.000562,
+     0.0132948
+    ]
+   ],
+   "sigma_cm": [
+    3.2,
+    3.4,
+    11.5
+   ],
+   "assumption_sensitivity_cm": 16.5,
+   "scale_source_swing_cm": 33.8,
+   "evidence": "two_views",
+   "what": "centre of the rear door handle recess",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      547,
+      529,
+      5
+     ]
+    },
+    "B": {
+     "L": [
+      2655,
+      1169,
+      5
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "rear_door_rear_edge": {
+   "xyz_m": [
+    0.998,
+    0.7382,
+    2.7014
+   ],
+   "cov_m2": [
+    [
+     0.001047,
+     0.0002048,
+     0.0024066
+    ],
+    [
+     0.0002048,
+     0.0011985,
+     0.0004626
+    ],
+    [
+     0.0024066,
+     0.0004626,
+     0.0145235
+    ]
+   ],
+   "sigma_cm": [
+    3.2,
+    3.5,
+    12.1
+   ],
+   "assumption_sensitivity_cm": 16.9,
+   "scale_source_swing_cm": 35.2,
+   "evidence": "two_views",
+   "what": "rear door rear edge at the handle's height",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      494,
+      529,
+      6
+     ]
+    },
+    "B": {
+     "L": [
+      2709,
+      1169,
+      6
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "roof_light_outer": {
+   "xyz_m": [
+    0.5075,
+    1.5104,
+    1.2245
+   ],
+   "cov_m2": [
+    [
+     0.0003677,
+     0.0007665,
+     0.0008382
+    ],
+    [
+     0.0007665,
+     0.0028019,
+     0.0026339
+    ],
+    [
+     0.0008382,
+     0.0026339,
+     0.0038364
+    ]
+   ],
+   "sigma_cm": [
+    1.9,
+    5.3,
+    6.2
+   ],
+   "assumption_sensitivity_cm": 10.8,
+   "scale_source_swing_cm": 23.7,
+   "evidence": "two_views",
+   "what": "outer amber cab-roof light, blob centroid (automatic amber-colour detection)",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      1213.4,
+      57.9,
+      3
+     ],
+     "L": [
+      1615.4,
+      70.9,
+      4
+     ]
+    },
+    "B": {
+     "L": [
+      1726.8,
+      670.1,
+      3
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "roof_light_inner": {
+   "xyz_m": [
+    0.1981,
+    1.5212,
+    1.1845
+   ],
+   "cov_m2": [
+    [
+     8.21e-05,
+     0.0003217,
+     0.0003195
+    ],
+    [
+     0.0003217,
+     0.0028542,
+     0.0025128
+    ],
+    [
+     0.0003195,
+     0.0025128,
+     0.0035721
+    ]
+   ],
+   "sigma_cm": [
+    0.9,
+    5.3,
+    6.0
+   ],
+   "assumption_sensitivity_cm": 10.2,
+   "scale_source_swing_cm": 22.9,
+   "evidence": "two_views",
+   "what": "inner amber cab-roof light, blob centroid (automatic)",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      1366.4,
+      53.4,
+      3
+     ],
+     "L": [
+      1521.4,
+      59.1,
+      3
+     ]
+    },
+    "B": {
+     "L": [
+      1644.6,
+      677.9,
+      3
+     ],
+     "R": [
+      1579.1,
+      695.9,
+      4
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "roof_light_centre": {
+   "xyz_m": [
+    0.0,
+    1.5229,
+    1.1772
+   ],
+   "cov_m2": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0028705,
+     0.002494
+    ],
+    [
+     0.0,
+     0.002494,
+     0.003542
+    ]
+   ],
+   "sigma_cm": [
+    0.0,
+    5.4,
+    6.0
+   ],
+   "assumption_sensitivity_cm": 10.1,
+   "scale_source_swing_cm": 22.7,
+   "evidence": "two_views",
+   "what": "centre amber cab-roof light, blob centroid (automatic)",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "C": [
+      1449.8,
+      55.2,
+      3
+     ]
+    },
+    "B": {
+     "C": [
+      1607.1,
+      685.7,
+      3
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": true
+  },
+  "grille_opening_top_corner": {
+   "xyz_m": [
+    0.5573,
+    0.7769,
+    -0.7882
+   ],
+   "cov_m2": [
+    [
+     0.0018222,
+     0.0002569,
+     -0.0004127
+    ],
+    [
+     0.0002569,
+     0.0021504,
+     -0.001191
+    ],
+    [
+     -0.0004127,
+     -0.001191,
+     0.0011553
+    ]
+   ],
+   "sigma_cm": [
+    4.3,
+    4.6,
+    3.4
+   ],
+   "assumption_sensitivity_cm": 11.6,
+   "scale_source_swing_cm": 14.3,
+   "evidence": "one_view_symmetric",
+   "what": "top outer corner of the grille opening (black mesh area)",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      2423,
+      609,
+      10
+     ],
+     "L": [
+      2745,
+      522,
+      14
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "grille_opening_bottom_corner": {
+   "xyz_m": [
+    0.5573,
+    0.3956,
+    -0.8042
+   ],
+   "cov_m2": [
+    [
+     0.0034222,
+     0.0007991,
+     -0.0012525
+    ],
+    [
+     0.0007991,
+     0.0013491,
+     -0.001167
+    ],
+    [
+     -0.0012525,
+     -0.001167,
+     0.001805
+    ]
+   ],
+   "sigma_cm": [
+    5.8,
+    3.7,
+    4.2
+   ],
+   "assumption_sensitivity_cm": 10.6,
+   "scale_source_swing_cm": 12.1,
+   "evidence": "one_view_assumption",
+   "what": "bottom outer corner of the grille opening",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      2423,
+      939,
+      12
+     ]
+    }
+   },
+   "assumptions": [
+    {
+     "point": "grille_opening_bottom_corner",
+     "axis": 0,
+     "same_as": "grille_opening_top_corner",
+     "sigma_m": 0.04,
+     "why": "grille opening sides near vertical (one side visible)"
+    }
+   ],
+   "centreline": false
+  },
+  "headlamp_inner_top": {
+   "xyz_m": [
+    0.9093,
+    0.8083,
+    -0.7882
+   ],
+   "cov_m2": [
+    [
+     0.0326715,
+     0.0056109,
+     -0.014445
+    ],
+    [
+     0.0056109,
+     0.0027814,
+     -0.0034099
+    ],
+    [
+     -0.014445,
+     -0.0034099,
+     0.0075553
+    ]
+   ],
+   "sigma_cm": [
+    18.1,
+    5.3,
+    8.7
+   ],
+   "assumption_sensitivity_cm": 12.1,
+   "scale_source_swing_cm": 16.9,
+   "evidence": "one_view_assumption",
+   "what": "headlamp housing top corner next to the grille surround",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      2286,
+      624,
+      10
+     ]
+    }
+   },
+   "assumptions": [
+    {
+     "point": "headlamp_inner_top",
+     "axis": 2,
+     "same_as": "grille_opening_top_corner",
+     "sigma_m": 0.08,
+     "why": "headlamp front face sits near the grille-opening plane (seen in one photo only)"
+    }
+   ],
+   "centreline": false
+  },
+  "headlamp_inner_bottom": {
+   "xyz_m": [
+    0.906,
+    0.4665,
+    -0.8042
+   ],
+   "cov_m2": [
+    [
+     0.0360044,
+     0.0104057,
+     -0.0157515
+    ],
+    [
+     0.0104057,
+     0.0040028,
+     -0.005318
+    ],
+    [
+     -0.0157515,
+     -0.005318,
+     0.008205
+    ]
+   ],
+   "sigma_cm": [
+    19.0,
+    6.3,
+    9.1
+   ],
+   "assumption_sensitivity_cm": 11.1,
+   "scale_source_swing_cm": 15.3,
+   "evidence": "one_view_assumption",
+   "what": "headlamp housing bottom corner next to the grille surround",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      2291,
+      944,
+      12
+     ]
+    }
+   },
+   "assumptions": [
+    {
+     "point": "headlamp_inner_bottom",
+     "axis": 2,
+     "same_as": "grille_opening_bottom_corner",
+     "sigma_m": 0.08,
+     "why": "same, lower corner"
+    }
+   ],
+   "centreline": false
+  },
+  "windshield_top_corner": {
+   "xyz_m": [
+    0.6668,
+    1.433,
+    1.1203
+   ],
+   "cov_m2": [
+    [
+     0.0011437,
+     0.0009303,
+     0.000832
+    ],
+    [
+     0.0009303,
+     0.0027116,
+     0.002396
+    ],
+    [
+     0.000832,
+     0.002396,
+     0.0035863
+    ]
+   ],
+   "sigma_cm": [
+    3.4,
+    5.2,
+    6.0
+   ],
+   "assumption_sensitivity_cm": 10.3,
+   "scale_source_swing_cm": 22.8,
+   "evidence": "two_views",
+   "what": "windshield glass top outer corner (A-pillar top)",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      1177,
+      105,
+      12
+     ],
+     "L": [
+      1702,
+      109,
+      15
+     ]
+    },
+    "B": {
+     "L": [
+      1682,
+      717,
+      12
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "windshield_base_corner": {
+   "xyz_m": [
+    0.8084,
+    1.0115,
+    0.6795
+   ],
+   "cov_m2": [
+    [
+     0.0014775,
+     0.0008038,
+     0.0005327
+    ],
+    [
+     0.0008038,
+     0.0016574,
+     0.0011312
+    ],
+    [
+     0.0005327,
+     0.0011312,
+     0.0016668
+    ]
+   ],
+   "sigma_cm": [
+    3.8,
+    4.1,
+    4.1
+   ],
+   "assumption_sensitivity_cm": 6.8,
+   "scale_source_swing_cm": 17.2,
+   "evidence": "two_views",
+   "what": "windshield glass bottom outer corner at the cowl (A-pillar base)",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      1331,
+      406,
+      12
+     ],
+     "L": [
+      1940,
+      322,
+      15
+     ]
+    },
+    "B": {
+     "L": [
+      1405,
+      1020,
+      15
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "fender_badge_text_centre": {
+   "xyz_m": [
+    0.9217,
+    0.8644,
+    0.5093
+   ],
+   "cov_m2": [
+    [
+     0.0016034,
+     0.0007147,
+     0.0004048
+    ],
+    [
+     0.0007147,
+     0.0011969,
+     0.0008006
+    ],
+    [
+     0.0004048,
+     0.0008006,
+     0.0011077
+    ]
+   ],
+   "sigma_cm": [
+    4.0,
+    3.5,
+    3.3
+   ],
+   "assumption_sensitivity_cm": 6.0,
+   "scale_source_swing_cm": 16.0,
+   "evidence": "two_views",
+   "what": "centre of the F350 lettering on the front fender badge",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      1373,
+      515,
+      8
+     ]
+    },
+    "B": {
+     "L": [
+      1314,
+      1144,
+      8
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "mirror_head_top_rear": {
+   "xyz_m": [
+    1.2618,
+    1.1552,
+    0.9786
+   ],
+   "cov_m2": [
+    [
+     0.0022838,
+     0.0014273,
+     0.0015334
+    ],
+    [
+     0.0014273,
+     0.0017871,
+     0.0018016
+    ],
+    [
+     0.0015334,
+     0.0018016,
+     0.0030366
+    ]
+   ],
+   "sigma_cm": [
+    4.8,
+    4.2,
+    5.5
+   ],
+   "assumption_sensitivity_cm": 11.0,
+   "scale_source_swing_cm": 23.1,
+   "evidence": "two_views",
+   "what": "tow-mirror head, top rear outer corner",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      939,
+      300,
+      8
+     ]
+    },
+    "B": {
+     "L": [
+      1727,
+      922,
+      8
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "mirror_head_bottom_rear": {
+   "xyz_m": [
+    1.3033,
+    0.8764,
+    0.963
+   ],
+   "cov_m2": [
+    [
+     0.0023561,
+     0.0010704,
+     0.0014634
+    ],
+    [
+     0.0010704,
+     0.0010436,
+     0.0011647
+    ],
+    [
+     0.0014634,
+     0.0011647,
+     0.0027295
+    ]
+   ],
+   "sigma_cm": [
+    4.9,
+    3.2,
+    5.2
+   ],
+   "assumption_sensitivity_cm": 9.5,
+   "scale_source_swing_cm": 21.6,
+   "evidence": "two_views",
+   "what": "tow-mirror head, bottom rear outer corner",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      936,
+      514,
+      8
+     ]
+    },
+    "B": {
+     "L": [
+      1732,
+      1147,
+      8
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "front_window_rear_top": {
+   "xyz_m": [
+    0.8199,
+    1.4046,
+    1.7133
+   ],
+   "cov_m2": [
+    [
+     0.0029571,
+     0.000845,
+     0.0003236
+    ],
+    [
+     0.000845,
+     0.0024203,
+     0.0030412
+    ],
+    [
+     0.0003236,
+     0.0030412,
+     0.0078101
+    ]
+   ],
+   "sigma_cm": [
+    5.4,
+    4.9,
+    8.8
+   ],
+   "assumption_sensitivity_cm": 14.1,
+   "scale_source_swing_cm": 27.8,
+   "evidence": "two_views",
+   "what": "front door glass, top rear corner",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      870,
+      142,
+      14
+     ]
+    },
+    "B": {
+     "L": [
+      2110,
+      735,
+      12
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "front_window_rear_bottom": {
+   "xyz_m": [
+    0.9241,
+    0.9343,
+    1.7082
+   ],
+   "cov_m2": [
+    [
+     0.0020358,
+     0.0006661,
+     0.0009694
+    ],
+    [
+     0.0006661,
+     0.001169,
+     0.0014858
+    ],
+    [
+     0.0009694,
+     0.0014858,
+     0.0068426
+    ]
+   ],
+   "sigma_cm": [
+    4.5,
+    3.4,
+    8.3
+   ],
+   "assumption_sensitivity_cm": 12.2,
+   "scale_source_swing_cm": 25.4,
+   "evidence": "two_views",
+   "what": "front door glass, bottom rear corner",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      841,
+      441,
+      10
+     ]
+    },
+    "B": {
+     "L": [
+      2137,
+      1058,
+      10
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "rear_window_rear_top": {
+   "xyz_m": [
+    0.7395,
+    1.447,
+    2.6126
+   ],
+   "cov_m2": [
+    [
+     0.0039023,
+     0.0004964,
+     -0.0006746
+    ],
+    [
+     0.0004964,
+     0.0025171,
+     0.0036904
+    ],
+    [
+     -0.0006746,
+     0.0036904,
+     0.0163547
+    ]
+   ],
+   "sigma_cm": [
+    6.2,
+    5.0,
+    12.8
+   ],
+   "assumption_sensitivity_cm": 18.0,
+   "scale_source_swing_cm": 36.2,
+   "evidence": "two_views",
+   "what": "rear door glass, top rear corner",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      615,
+      137,
+      14
+     ]
+    },
+    "B": {
+     "L": [
+      2590,
+      720,
+      12
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "rear_window_rear_bottom": {
+   "xyz_m": [
+    0.8992,
+    0.9415,
+    2.5955
+   ],
+   "cov_m2": [
+    [
+     0.0025259,
+     0.0005002,
+     0.0007812
+    ],
+    [
+     0.0005002,
+     0.0014232,
+     0.0013033
+    ],
+    [
+     0.0007812,
+     0.0013033,
+     0.0147336
+    ]
+   ],
+   "sigma_cm": [
+    5.0,
+    3.8,
+    12.1
+   ],
+   "assumption_sensitivity_cm": 16.8,
+   "scale_source_swing_cm": 34.2,
+   "evidence": "two_views",
+   "what": "rear door glass, bottom rear corner",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      569,
+      419,
+      10
+     ]
+    },
+    "B": {
+     "L": [
+      2627,
+      1038,
+      10
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "front_door_front_gap_at_crease": {
+   "xyz_m": [
+    0.9566,
+    0.4196,
+    0.6505
+   ],
+   "cov_m2": [
+    [
+     0.0019483,
+     0.000434,
+     0.0003005
+    ],
+    [
+     0.000434,
+     0.0004691,
+     0.0002082
+    ],
+    [
+     0.0003005,
+     0.0002082,
+     0.0013312
+    ]
+   ],
+   "sigma_cm": [
+    4.4,
+    2.2,
+    3.6
+   ],
+   "assumption_sensitivity_cm": 5.0,
+   "scale_source_swing_cm": 14.5,
+   "evidence": "two_views",
+   "what": "front door front gap where the lower body-side crease crosses it",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      1295,
+      825,
+      10
+     ]
+    },
+    "B": {
+     "L": [
+      1445,
+      1474,
+      10
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "rear_door_rear_gap_at_crease": {
+   "xyz_m": [
+    1.0364,
+    0.4463,
+    2.6835
+   ],
+   "cov_m2": [
+    [
+     0.0027636,
+     0.0002923,
+     0.0008568
+    ],
+    [
+     0.0002923,
+     0.0013536,
+     -0.0011707
+    ],
+    [
+     0.0008568,
+     -0.0011707,
+     0.0156422
+    ]
+   ],
+   "sigma_cm": [
+    5.3,
+    3.7,
+    12.5
+   ],
+   "assumption_sensitivity_cm": 16.3,
+   "scale_source_swing_cm": 34.3,
+   "evidence": "two_views",
+   "what": "rear door rear gap where the lower body-side crease crosses it",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      504,
+      681,
+      10
+     ]
+    },
+    "B": {
+     "L": [
+      2710,
+      1357,
+      10
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "step_bar_front_end": {
+   "xyz_m": [
+    0.8815,
+    -0.0126,
+    0.758
+   ],
+   "cov_m2": [
+    [
+     0.0019252,
+     0.0001766,
+     0.000127
+    ],
+    [
+     0.0001766,
+     0.0004896,
+     -0.0004159
+    ],
+    [
+     0.000127,
+     -0.0004159,
+     0.0014605
+    ]
+   ],
+   "sigma_cm": [
+    4.4,
+    2.2,
+    3.8
+   ],
+   "assumption_sensitivity_cm": 5.4,
+   "scale_source_swing_cm": 13.8,
+   "evidence": "two_views",
+   "what": "running-board front end cap",
+   "configuration": "aftermarket (assumed the same part in 2024 and 2026)",
+   "observations": {
+    "A": {
+     "R": [
+      1293,
+      1080,
+      10
+     ]
+    },
+    "B": {
+     "L": [
+      1525,
+      1762,
+      10
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "step_bar_rear_end": {
+   "xyz_m": [
+    0.9773,
+    -0.0118,
+    2.8493
+   ],
+   "cov_m2": [
+    [
+     0.0031183,
+     0.0003144,
+     -0.0002152
+    ],
+    [
+     0.0003144,
+     0.0023389,
+     -0.0039997
+    ],
+    [
+     -0.0002152,
+     -0.0039997,
+     0.017853
+    ]
+   ],
+   "sigma_cm": [
+    5.6,
+    4.8,
+    13.4
+   ],
+   "assumption_sensitivity_cm": 14.1,
+   "scale_source_swing_cm": 35.5,
+   "evidence": "two_views",
+   "what": "running-board rear end cap",
+   "configuration": "aftermarket (assumed the same part in 2024 and 2026)",
+   "observations": {
+    "A": {
+     "R": [
+      513,
+      902,
+      10
+     ]
+    },
+    "B": {
+     "L": [
+      2755,
+      1608,
+      10
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "front_flare_top": {
+   "xyz_m": [
+    1.1416,
+    0.7586,
+    0.0308
+   ],
+   "cov_m2": [
+    [
+     0.0036217,
+     0.0010272,
+     -0.0001711
+    ],
+    [
+     0.0010272,
+     0.0013018,
+     0.0002039
+    ],
+    [
+     -0.0001711,
+     0.0002039,
+     0.0004886
+    ]
+   ],
+   "sigma_cm": [
+    6.0,
+    3.6,
+    2.2
+   ],
+   "assumption_sensitivity_cm": 4.1,
+   "scale_source_swing_cm": 15.9,
+   "evidence": "two_views",
+   "what": "front wheel-arch flare, highest point of the outer edge",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      1540,
+      628,
+      20
+     ]
+    },
+    "B": {
+     "L": [
+      938,
+      1276,
+      15
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "front_flare_front_bottom": {
+   "xyz_m": [
+    0.9153,
+    0.4332,
+    -0.5195
+   ],
+   "cov_m2": [
+    [
+     0.0026148,
+     0.0004979,
+     -0.0004477
+    ],
+    [
+     0.0004979,
+     0.0007914,
+     -0.0004305
+    ],
+    [
+     -0.0004477,
+     -0.0004305,
+     0.000531
+    ]
+   ],
+   "sigma_cm": [
+    5.1,
+    2.8,
+    2.3
+   ],
+   "assumption_sensitivity_cm": 5.1,
+   "scale_source_swing_cm": 13.1,
+   "evidence": "two_views",
+   "what": "front flare lower front end, at the bumper",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      2048,
+      932,
+      12
+     ]
+    },
+    "B": {
+     "L": [
+      469,
+      1547,
+      12
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "rear_mudflap_front_bottom": {
+   "xyz_m": [
+    0.7824,
+    0.0424,
+    3.5895
+   ],
+   "cov_m2": [
+    [
+     0.0057512,
+     0.0013321,
+     -0.0047801
+    ],
+    [
+     0.0013321,
+     0.0036542,
+     -0.0068056
+    ],
+    [
+     -0.0047801,
+     -0.0068056,
+     0.0328108
+    ]
+   ],
+   "sigma_cm": [
+    7.6,
+    6.0,
+    18.1
+   ],
+   "assumption_sensitivity_cm": 22.0,
+   "scale_source_swing_cm": 43.2,
+   "evidence": "two_views",
+   "what": "rear dually flare mud flap, bottom front corner",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      420,
+      819,
+      12
+     ]
+    },
+    "B": {
+     "L": [
+      3013,
+      1506,
+      12
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "rear_flare_side_marker": {
+   "xyz_m": [
+    1.0232,
+    0.4489,
+    3.7228
+   ],
+   "cov_m2": [
+    [
+     0.0042564,
+     0.0004597,
+     -0.0010258
+    ],
+    [
+     0.0004597,
+     0.0025493,
+     -0.0035274
+    ],
+    [
+     -0.0010258,
+     -0.0035274,
+     0.0327101
+    ]
+   ],
+   "sigma_cm": [
+    6.5,
+    5.0,
+    18.1
+   ],
+   "assumption_sensitivity_cm": 22.0,
+   "scale_source_swing_cm": 45.7,
+   "evidence": "two_views",
+   "what": "amber side marker on the rear dually flare",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      262,
+      646,
+      10
+     ]
+    },
+    "B": {
+     "L": [
+      3188,
+      1304,
+      8
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "fx4_decal_centre": {
+   "xyz_m": [
+    0.6942,
+    0.7914,
+    5.5079
+   ],
+   "cov_m2": [
+    [
+     0.0162963,
+     0.0016782,
+     -0.0245784
+    ],
+    [
+     0.0016782,
+     0.005191,
+     -0.0069586
+    ],
+    [
+     -0.0245784,
+     -0.0069586,
+     0.1097261
+    ]
+   ],
+   "sigma_cm": [
+    12.8,
+    7.2,
+    33.1
+   ],
+   "assumption_sensitivity_cm": 34.3,
+   "scale_source_swing_cm": 65.6,
+   "evidence": "two_views",
+   "what": "FX4 bed-side decal, centre of the lettering",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      65,
+      452,
+      15
+     ]
+    },
+    "B": {
+     "L": [
+      3719,
+      1065,
+      8
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "bed_rail_front_top": {
+   "xyz_m": [
+    0.9477,
+    0.9509,
+    2.8114
+   ],
+   "cov_m2": [
+    [
+     0.0032955,
+     0.0005275,
+     0.0004393
+    ],
+    [
+     0.0005275,
+     0.0015724,
+     0.0012066
+    ],
+    [
+     0.0004393,
+     0.0012066,
+     0.0176792
+    ]
+   ],
+   "sigma_cm": [
+    5.7,
+    4.0,
+    13.3
+   ],
+   "assumption_sensitivity_cm": 18.9,
+   "scale_source_swing_cm": 36.7,
+   "evidence": "two_views",
+   "what": "bed side top rail at the cab gap",
+   "configuration": "body",
+   "observations": {
+    "A": {
+     "R": [
+      486,
+      422,
+      12
+     ]
+    },
+    "B": {
+     "L": [
+      2756,
+      1025,
+      10
+     ]
+    }
+   },
+   "assumptions": [],
+   "centreline": false
+  },
+  "bed_rail_rear_top": {
+   "xyz_m": [
+    0.9266,
+    0.9901,
+    5.3277
+   ],
+   "cov_m2": [
+    [
+     0.0043619,
+     4.31e-05,
+     -7.08e-05
+    ],
+    [
+     4.31e-05,
+     0.0046804,
+     -0.0014935
+    ],
+    [
+     -7.08e-05,
+     -0.0014935,
+     0.0658616
+    ]
+   ],
+   "sigma_cm": [
+    6.6,
+    6.8,
+    25.7
+   ],
+   "assumption_sensitivity_cm": 29.5,
+   "scale_source_swing_cm": 64.2,
+   "evidence": "one_view_assumption",
+   "what": "bed side top rail at the tailgate (rear corner)",
+   "configuration": "body; covered by the shell in 2024",
+   "observations": {
+    "B": {
+     "L": [
+      3781,
+      975,
+      10
+     ]
+    }
+   },
+   "assumptions": [
+    {
+     "point": "bed_rail_rear_top",
+     "axis": 0,
+     "same_as": "bed_rail_front_top",
+     "sigma_m": 0.04,
+     "why": "bed side is a vertical flat panel along its length (seen in one photo only)"
+    }
+   ],
+   "centreline": false
+  },
+  "taillight_top": {
+   "xyz_m": [
+    0.9616,
+    0.8457,
+    5.3341
+   ],
+   "cov_m2": [
+    [
+     0.0049156,
+     0.0001428,
+     -0.0005273
+    ],
+    [
+     0.0001428,
+     0.0048006,
+     -0.0032948
+    ],
+    [
+     -0.0005273,
+     -0.0032948,
+     0.0669537
+    ]
+   ],
+   "sigma_cm": [
+    7.0,
+    6.9,
+    25.9
+   ],
+   "assumption_sensitivity_cm": 29.6,
+   "scale_source_swing_cm": 64.3,
+   "evidence": "one_view_assumption",
+   "what": "tail lamp top rear corner",
+   "configuration": "body",
+   "observations": {
+    "B": {
+     "L": [
+      3794,
+      1050,
+      10
+     ]
+    }
+   },
+   "assumptions": [
+    {
+     "point": "taillight_top",
+     "axis": 0,
+     "same_as": "bed_rail_front_top",
+     "sigma_m": 0.06,
+     "why": "tail lamp sits in the bed side plane at the rear corner"
+    },
+    {
+     "point": "taillight_top",
+     "axis": 2,
+     "same_as": "bed_rail_rear_top",
+     "sigma_m": 0.05,
+     "why": "tail lamp sits at the bed rear corner"
+    }
+   ],
+   "centreline": false
+  },
+  "taillight_bottom": {
+   "xyz_m": [
+    0.9821,
+    0.5502,
+    5.3435
+   ],
+   "cov_m2": [
+    [
+     0.0048765,
+     0.0002817,
+     -0.0003491
+    ],
+    [
+     0.0002817,
+     0.0053786,
+     -0.0069595
+    ],
+    [
+     -0.0003491,
+     -0.0069595,
+     0.067133
+    ]
+   ],
+   "sigma_cm": [
+    7.0,
+    7.3,
+    25.9
+   ],
+   "assumption_sensitivity_cm": 29.9,
+   "scale_source_swing_cm": 64.4,
+   "evidence": "one_view_assumption",
+   "what": "tail lamp bottom rear corner",
+   "configuration": "body",
+   "observations": {
+    "B": {
+     "L": [
+      3788,
+      1200,
+      10
+     ]
+    }
+   },
+   "assumptions": [
+    {
+     "point": "taillight_bottom",
+     "axis": 0,
+     "same_as": "bed_rail_front_top",
+     "sigma_m": 0.06,
+     "why": "same"
+    },
+    {
+     "point": "taillight_bottom",
+     "axis": 2,
+     "same_as": "bed_rail_rear_top",
+     "sigma_m": 0.05,
+     "why": "same"
+    }
+   ],
+   "centreline": false
+  },
+  "fuel_door_centre": {
+   "xyz_m": [
+    0.9477,
+    0.5981,
+    3.1309
+   ],
+   "cov_m2": [
+    [
+     0.0057955,
+     0.0007845,
+     -0.0013797
+    ],
+    [
+     0.0007845,
+     0.0019169,
+     -0.00136
+    ],
+    [
+     -0.0013797,
+     -0.00136,
+     0.0222917
+    ]
+   ],
+   "sigma_cm": [
+    7.6,
+    4.4,
+    14.9
+   ],
+   "assumption_sensitivity_cm": 20.0,
+   "scale_source_swing_cm": 39.1,
+   "evidence": "one_view_assumption",
+   "what": "fuel filler door centre (driver side only, no mirror twin)",
+   "configuration": "body, asymmetric",
+   "observations": {
+    "B": {
+     "L": [
+      2898,
+      1237,
+      10
+     ]
+    }
+   },
+   "assumptions": [
+    {
+     "point": "fuel_door_centre",
+     "axis": 0,
+     "same_as": "bed_rail_front_top",
+     "sigma_m": 0.05,
+     "why": "fuel door is in the bed side plane"
+    }
+   ],
+   "centreline": false
+  },
+  "shell_window_front_top": {
+   "xyz_m": [
+    0.9477,
+    1.3629,
+    2.9069
+   ],
+   "cov_m2": [
+    [
+     0.0096955,
+     0.0003345,
+     -0.0135695
+    ],
+    [
+     0.0003345,
+     0.0024166,
+     0.0038869
+    ],
+    [
+     -0.0135695,
+     0.0038869,
+     0.0503071
+    ]
+   ],
+   "sigma_cm": [
+    9.8,
+    4.9,
+    22.4
+   ],
+   "assumption_sensitivity_cm": 16.9,
+   "scale_source_swing_cm": 39.4,
+   "evidence": "one_view_assumption",
+   "what": "camper shell side window corner (front top)",
+   "configuration": "2024 only (camper shell)",
+   "observations": {
+    "A": {
+     "R": [
+      437,
+      190,
+      10
+     ]
+    }
+   },
+   "assumptions": [
+    {
+     "point": "shell_window_front_top",
+     "axis": 0,
+     "same_as": "bed_rail_front_top",
+     "sigma_m": 0.08,
+     "why": "shell side is roughly over the bed side (shell seen in one photo only)"
+    }
+   ],
+   "centreline": false
+  },
+  "shell_window_front_bottom": {
+   "xyz_m": [
+    0.9477,
+    1.0704,
+    3.1388
+   ],
+   "cov_m2": [
+    [
+     0.0068955,
+     0.0008183,
+     -0.0085273
+    ],
+    [
+     0.0008183,
+     0.0020879,
+     0.0007393
+    ],
+    [
+     -0.0085273,
+     0.0007393,
+     0.0434573
+    ]
+   ],
+   "sigma_cm": [
+    8.3,
+    4.6,
+    20.8
+   ],
+   "assumption_sensitivity_cm": 19.5,
+   "scale_source_swing_cm": 40.6,
+   "evidence": "one_view_assumption",
+   "what": "camper shell side window corner (front bottom)",
+   "configuration": "2024 only (camper shell)",
+   "observations": {
+    "A": {
+     "R": [
+      395,
+      346,
+      10
+     ]
+    }
+   },
+   "assumptions": [
+    {
+     "point": "shell_window_front_bottom",
+     "axis": 0,
+     "same_as": "bed_rail_front_top",
+     "sigma_m": 0.06,
+     "why": "same"
+    }
+   ],
+   "centreline": false
+  },
+  "shell_window_rear_top": {
+   "xyz_m": [
+    0.9477,
+    1.3739,
+    4.3167
+   ],
+   "cov_m2": [
+    [
+     0.0096955,
+     8.96e-05,
+     -0.0164397
+    ],
+    [
+     8.96e-05,
+     0.0037389,
+     0.0033199
+    ],
+    [
+     -0.0164397,
+     0.0033199,
+     0.0912273
+    ]
+   ],
+   "sigma_cm": [
+    9.8,
+    6.1,
+    30.2
+   ],
+   "assumption_sensitivity_cm": 19.8,
+   "scale_source_swing_cm": 54.3,
+   "evidence": "one_view_assumption",
+   "what": "camper shell side window corner (rear top)",
+   "configuration": "2024 only (camper shell)",
+   "observations": {
+    "A": {
+     "R": [
+      125,
+      205,
+      12
+     ]
+    }
+   },
+   "assumptions": [
+    {
+     "point": "shell_window_rear_top",
+     "axis": 0,
+     "same_as": "bed_rail_front_top",
+     "sigma_m": 0.08,
+     "why": "same"
+    }
+   ],
+   "centreline": false
+  },
+  "shell_window_rear_bottom": {
+   "xyz_m": [
+    0.9477,
+    1.0866,
+    4.5748
+   ],
+   "cov_m2": [
+    [
+     0.0068955,
+     0.000547,
+     -0.0098456
+    ],
+    [
+     0.000547,
+     0.0038712,
+     -0.0009413
+    ],
+    [
+     -0.0098456,
+     -0.0009413,
+     0.0807231
+    ]
+   ],
+   "sigma_cm": [
+    8.3,
+    6.2,
+    28.4
+   ],
+   "assumption_sensitivity_cm": 22.2,
+   "scale_source_swing_cm": 56.3,
+   "evidence": "one_view_assumption",
+   "what": "camper shell side window corner (rear bottom)",
+   "configuration": "2024 only (camper shell)",
+   "observations": {
+    "A": {
+     "R": [
+      95,
+      335,
+      12
+     ]
+    }
+   },
+   "assumptions": [
+    {
+     "point": "shell_window_rear_bottom",
+     "axis": 0,
+     "same_as": "bed_rail_front_top",
+     "sigma_m": 0.06,
+     "why": "same"
+    }
+   ],
+   "centreline": false
+  }
+ },
+ "wheels_per_configuration": {
+  "A": {
+   "front": [
+    1.105,
+    0.0,
+    0.0
+   ],
+   "rear": [
+    1.2179,
+    -0.0012,
+    4.379
+   ]
+  },
+  "B": {
+   "front": [
+    1.0133,
+    -0.0219,
+    0.0
+   ],
+   "rear": [
+    1.0183,
+    -0.0219,
+    4.379
+   ]
+  }
+ },
+ "scale_priors": {
+  "wheelbase_m": {
+   "wheelbase_m": 4.379,
+   "source": "172.4 in, edmunds.com 2013 F-350 Super Duty Lariat specs (secondary source; motormatchup.com lists 172 in). Not verified on the owner truck."
+  },
+  "cab_side_half_width_m": {
+   "value": 0.985,
+   "sigma": 0.03,
+   "basis": "Published overall width without mirrors 79.9 in (2.029 m, edmunds.com, 2013 F-350 Lariat SRW listing; DRW shares the cab and front fenders), half = 1.015 m; the door skin at handle height assumed 3 +/- 3 cm inside the widest point. Secondary source, not measured on the owner truck."
+  }
+ },
+ "structural_priors": {
+  "cab_side_plane": [
+   "powerstroke_badge_centre",
+   "front_door_handle",
+   "b_pillar_gap_at_handle",
+   "rear_door_handle",
+   "rear_door_rear_edge"
+  ],
+  "cab_side_plane_sigma_cm": 1.5,
+  "body_rake_deg": 0.0,
+  "rake_sigma_cm": 4.0
+ },
+ "assumptions": [
+  {
+   "point": "headlamp_inner_top",
+   "axis": 2,
+   "same_as": "grille_opening_top_corner",
+   "sigma_m": 0.08,
+   "why": "headlamp front face sits near the grille-opening plane (seen in one photo only)"
+  },
+  {
+   "point": "headlamp_inner_bottom",
+   "axis": 2,
+   "same_as": "grille_opening_bottom_corner",
+   "sigma_m": 0.08,
+   "why": "same, lower corner"
+  },
+  {
+   "point": "grille_opening_bottom_corner",
+   "axis": 0,
+   "same_as": "grille_opening_top_corner",
+   "sigma_m": 0.04,
+   "why": "grille opening sides near vertical (one side visible)"
+  },
+  {
+   "point": "bed_rail_rear_top",
+   "axis": 0,
+   "same_as": "bed_rail_front_top",
+   "sigma_m": 0.04,
+   "why": "bed side is a vertical flat panel along its length (seen in one photo only)"
+  },
+  {
+   "point": "taillight_top",
+   "axis": 0,
+   "same_as": "bed_rail_front_top",
+   "sigma_m": 0.06,
+   "why": "tail lamp sits in the bed side plane at the rear corner"
+  },
+  {
+   "point": "taillight_bottom",
+   "axis": 0,
+   "same_as": "bed_rail_front_top",
+   "sigma_m": 0.06,
+   "why": "same"
+  },
+  {
+   "point": "taillight_top",
+   "axis": 2,
+   "same_as": "bed_rail_rear_top",
+   "sigma_m": 0.05,
+   "why": "tail lamp sits at the bed rear corner"
+  },
+  {
+   "point": "taillight_bottom",
+   "axis": 2,
+   "same_as": "bed_rail_rear_top",
+   "sigma_m": 0.05,
+   "why": "same"
+  },
+  {
+   "point": "fuel_door_centre",
+   "axis": 0,
+   "same_as": "bed_rail_front_top",
+   "sigma_m": 0.05,
+   "why": "fuel door is in the bed side plane"
+  },
+  {
+   "point": "shell_window_front_top",
+   "axis": 0,
+   "same_as": "bed_rail_front_top",
+   "sigma_m": 0.08,
+   "why": "shell side is roughly over the bed side (shell seen in one photo only)"
+  },
+  {
+   "point": "shell_window_front_bottom",
+   "axis": 0,
+   "same_as": "bed_rail_front_top",
+   "sigma_m": 0.06,
+   "why": "same"
+  },
+  {
+   "point": "shell_window_rear_top",
+   "axis": 0,
+   "same_as": "bed_rail_front_top",
+   "sigma_m": 0.08,
+   "why": "same"
+  },
+  {
+   "point": "shell_window_rear_bottom",
+   "axis": 0,
+   "same_as": "bed_rail_front_top",
+   "sigma_m": 0.06,
+   "why": "same"
+  }
+ ],
+ "curves": {
+  "hood_side_seam": {
+   "what": "hood-to-fender gap, front (on the headlamp) to rear (at the cowl). B points from the thin-dark-line detector, A points weaker (black paint, grazing view)",
+   "A": {
+    "R": [
+     [
+      2290,
+      598
+     ],
+     [
+      2190,
+      557
+     ],
+     [
+      2010,
+      515
+     ],
+     [
+      1830,
+      467
+     ],
+     [
+      1710,
+      453
+     ],
+     [
+      1590,
+      438
+     ],
+     [
+      1410,
+      442
+     ]
+    ],
+    "sigma": 10
+   },
+   "B": {
+    "L": [
+     [
+      320,
+      1222
+     ],
+     [
+      400,
+      1183
+     ],
+     [
+      470,
+      1162
+     ],
+     [
+      540,
+      1146
+     ],
+     [
+      680,
+      1137
+     ],
+     [
+      750,
+      1123
+     ],
+     [
+      820,
+      1115
+     ],
+     [
+      890,
+      1106
+     ],
+     [
+      960,
+      1102
+     ],
+     [
+      1030,
+      1092
+     ],
+     [
+      1100,
+      1086
+     ],
+     [
+      1170,
+      1075
+     ],
+     [
+      1240,
+      1077
+     ]
+    ],
+    "sigma": 6
+   }
+  },
+  "hood_front_edge": {
+   "what": "front edge gap above the grille top bar, near corner to far corner",
+   "A": {
+    "pts": [
+     [
+      2312,
+      522
+     ],
+     [
+      2350,
+      515
+     ],
+     [
+      2400,
+      503
+     ],
+     [
+      2450,
+      491
+     ],
+     [
+      2500,
+      480
+     ],
+     [
+      2550,
+      469
+     ],
+     [
+      2600,
+      459
+     ],
+     [
+      2650,
+      450
+     ],
+     [
+      2690,
+      443
+     ]
+    ],
+    "sigma": 5
+   }
+  },
+  "hood_top_contour_B": {
+   "what": "upper outline of the hood against the background in B (occluding contour), front part only (the scoop and louvres break it further back)",
+   "B": {
+    "pts": [
+     [
+      330,
+      1147
+     ],
+     [
+      380,
+      1113
+     ],
+     [
+      430,
+      1090
+     ],
+     [
+      505,
+      1062
+     ],
+     [
+      580,
+      1045
+     ],
+     [
+      680,
+      1029
+     ]
+    ],
+    "sigma": 5
+   }
+  }
+ },
+ "candidates_not_visible": [
+  "tailgate_top_centre",
+  "rear_bumper_corner",
+  "rear_bumper_centre",
+  "cab_back_window_centre",
+  "shell_rear_door_top",
+  "shell_rear_door_bottom",
+  "shell_roof_rear_corner",
+  "roof_rear_corner",
+  "b_pillar_top",
+  "cab_rear_bottom_corner",
+  "rocker_front",
+  "rocker_rear",
+  "front_bumper_lower_corner",
+  "tow_hook",
+  "front_axle_centre_underside",
+  "rear_axle_differential",
+  "spare_tyre",
+  "exhaust_tip",
+  "hood_cowl_centre"
+ ],
+ "fit": {
+  "chi2": 31.4,
+  "n_obs_px": 176,
+  "n_params": 154,
+  "residuals": [
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "R",
+    "marked_px": [
+     2312,
+     522
+    ],
+    "model_px": [
+     2311.5,
+     519.1
+    ],
+    "err_px": 3.0,
+    "err_cm": 0.34,
+    "sigma_px": 6
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     2690,
+     443
+    ],
+    "model_px": [
+     2676.7,
+     436.5
+    ],
+    "err_px": 14.8,
+    "err_cm": 2.17,
+    "sigma_px": 12
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_top",
+    "side": "L",
+    "marked_px": [
+     322,
+     1135
+    ],
+    "model_px": [
+     310.0,
+     1154.2
+    ],
+    "err_px": 22.6,
+    "err_cm": 2.83,
+    "sigma_px": 12
+   },
+   {
+    "photo": "A",
+    "point": "hood_front_corner_bottom",
+    "side": "R",
+    "marked_px": [
+     2290,
+     598
+    ],
+    "model_px": [
+     2290.0,
+     596.3
+    ],
+    "err_px": 1.7,
+    "err_cm": 0.19,
+    "sigma_px": 5
+   },
+   {
+    "photo": "B",
+    "point": "hood_front_corner_bottom",
+    "side": "L",
+    "marked_px": [
+     320,
+     1222
+    ],
+    "model_px": [
+     319.9,
+     1224.6
+    ],
+    "err_px": 2.6,
+    "err_cm": 0.33,
+    "sigma_px": 6
+   },
+   {
+    "photo": "A",
+    "point": "crease_at_headlamp_rear",
+    "side": "R",
+    "marked_px": [
+     1934,
+     598
+    ],
+    "model_px": [
+     1934.0,
+     598.3
+    ],
+    "err_px": 0.3,
+    "err_cm": 0.03,
+    "sigma_px": 8
+   },
+   {
+    "photo": "B",
+    "point": "crease_at_headlamp_rear",
+    "side": "L",
+    "marked_px": [
+     570,
+     1227
+    ],
+    "model_px": [
+     570.0,
+     1226.7
+    ],
+    "err_px": 0.3,
+    "err_cm": 0.04,
+    "sigma_px": 8
+   },
+   {
+    "photo": "A",
+    "point": "louvre_front_tip",
+    "side": "R",
+    "marked_px": [
+     1954,
+     407
+    ],
+    "model_px": [
+     1954.1,
+     408.7
+    ],
+    "err_px": 1.7,
+    "err_cm": 0.22,
+    "sigma_px": 8
+   },
+   {
+    "photo": "B",
+    "point": "louvre_front_tip",
+    "side": "L",
+    "marked_px": [
+     782,
+     1055
+    ],
+    "model_px": [
+     782.1,
+     1051.0
+    ],
+    "err_px": 4.0,
+    "err_cm": 0.54,
+    "sigma_px": 12
+   },
+   {
+    "photo": "A",
+    "point": "louvre_rear_tip",
+    "side": "R",
+    "marked_px": [
+     1648,
+     434
+    ],
+    "model_px": [
+     1647.7,
+     426.2
+    ],
+    "err_px": 7.8,
+    "err_cm": 1.03,
+    "sigma_px": 8
+   },
+   {
+    "photo": "B",
+    "point": "louvre_rear_tip",
+    "side": "L",
+    "marked_px": [
+     1047,
+     1045
+    ],
+    "model_px": [
+     1046.6,
+     1062.7
+    ],
+    "err_px": 17.7,
+    "err_cm": 2.36,
+    "sigma_px": 12
+   },
+   {
+    "photo": "A",
+    "point": "ford_oval_centre",
+    "side": "C",
+    "marked_px": [
+     2667,
+     712
+    ],
+    "model_px": [
+     2667.0,
+     712.0
+    ],
+    "err_px": 0.0,
+    "err_cm": 0.0,
+    "sigma_px": 6
+   },
+   {
+    "photo": "A",
+    "point": "powerstroke_badge_centre",
+    "side": "R",
+    "marked_px": [
+     1207,
+     739
+    ],
+    "model_px": [
+     1207.3,
+     741.7
+    ],
+    "err_px": 2.7,
+    "err_cm": 0.39,
+    "sigma_px": 4
+   },
+   {
+    "photo": "B",
+    "point": "powerstroke_badge_centre",
+    "side": "L",
+    "marked_px": [
+     1549,
+     1392
+    ],
+    "model_px": [
+     1549.4,
+     1387.9
+    ],
+    "err_px": 4.1,
+    "err_cm": 0.56,
+    "sigma_px": 5
+   },
+   {
+    "photo": "A",
+    "point": "front_door_handle",
+    "side": "R",
+    "marked_px": [
+     814,
+     562
+    ],
+    "model_px": [
+     813.3,
+     562.6
+    ],
+    "err_px": 0.9,
+    "err_cm": 0.14,
+    "sigma_px": 4
+   },
+   {
+    "photo": "B",
+    "point": "front_door_handle",
+    "side": "L",
+    "marked_px": [
+     2168,
+     1205
+    ],
+    "model_px": [
+     2167.6,
+     1204.5
+    ],
+    "err_px": 0.6,
+    "err_cm": 0.09,
+    "sigma_px": 4
+   },
+   {
+    "photo": "A",
+    "point": "b_pillar_gap_at_handle",
+    "side": "R",
+    "marked_px": [
+     778,
+     562
+    ],
+    "model_px": [
+     777.7,
+     562.4
+    ],
+    "err_px": 0.5,
+    "err_cm": 0.08,
+    "sigma_px": 5
+   },
+   {
+    "photo": "B",
+    "point": "b_pillar_gap_at_handle",
+    "side": "L",
+    "marked_px": [
+     2228,
+     1205
+    ],
+    "model_px": [
+     2227.8,
+     1204.7
+    ],
+    "err_px": 0.3,
+    "err_cm": 0.05,
+    "sigma_px": 5
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_handle",
+    "side": "R",
+    "marked_px": [
+     547,
+     529
+    ],
+    "model_px": [
+     542.3,
+     528.9
+    ],
+    "err_px": 4.7,
+    "err_cm": 0.87,
+    "sigma_px": 5
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_handle",
+    "side": "L",
+    "marked_px": [
+     2655,
+     1169
+    ],
+    "model_px": [
+     2652.5,
+     1169.3
+    ],
+    "err_px": 2.5,
+    "err_cm": 0.41,
+    "sigma_px": 5
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_rear_edge",
+    "side": "R",
+    "marked_px": [
+     494,
+     529
+    ],
+    "model_px": [
+     502.0,
+     528.5
+    ],
+    "err_px": 8.0,
+    "err_cm": 1.5,
+    "sigma_px": 6
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_rear_edge",
+    "side": "L",
+    "marked_px": [
+     2709,
+     1169
+    ],
+    "model_px": [
+     2713.2,
+     1168.9
+    ],
+    "err_px": 4.2,
+    "err_cm": 0.68,
+    "sigma_px": 6
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "R",
+    "marked_px": [
+     1213.4,
+     57.9
+    ],
+    "model_px": [
+     1212.8,
+     57.7
+    ],
+    "err_px": 0.7,
+    "err_cm": 0.11,
+    "sigma_px": 3
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1615.4,
+     70.9
+    ],
+    "model_px": [
+     1614.6,
+     70.8
+    ],
+    "err_px": 0.8,
+    "err_cm": 0.14,
+    "sigma_px": 4
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_outer",
+    "side": "L",
+    "marked_px": [
+     1726.8,
+     670.1
+    ],
+    "model_px": [
+     1726.1,
+     670.4
+    ],
+    "err_px": 0.8,
+    "err_cm": 0.12,
+    "sigma_px": 3
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1366.4,
+     53.4
+    ],
+    "model_px": [
+     1366.2,
+     53.8
+    ],
+    "err_px": 0.5,
+    "err_cm": 0.08,
+    "sigma_px": 3
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1521.4,
+     59.1
+    ],
+    "model_px": [
+     1522.2,
+     59.5
+    ],
+    "err_px": 0.9,
+    "err_cm": 0.15,
+    "sigma_px": 3
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "L",
+    "marked_px": [
+     1644.6,
+     677.9
+    ],
+    "model_px": [
+     1643.8,
+     677.7
+    ],
+    "err_px": 0.9,
+    "err_cm": 0.14,
+    "sigma_px": 3
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_inner",
+    "side": "R",
+    "marked_px": [
+     1579.1,
+     695.9
+    ],
+    "model_px": [
+     1581.4,
+     694.8
+    ],
+    "err_px": 2.6,
+    "err_cm": 0.45,
+    "sigma_px": 4
+   },
+   {
+    "photo": "A",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1449.8,
+     55.2
+    ],
+    "model_px": [
+     1449.7,
+     55.5
+    ],
+    "err_px": 0.3,
+    "err_cm": 0.05,
+    "sigma_px": 3
+   },
+   {
+    "photo": "B",
+    "point": "roof_light_centre",
+    "side": "C",
+    "marked_px": [
+     1607.1,
+     685.7
+    ],
+    "model_px": [
+     1607.0,
+     685.4
+    ],
+    "err_px": 0.3,
+    "err_cm": 0.05,
+    "sigma_px": 3
+   },
+   {
+    "photo": "A",
+    "point": "grille_opening_top_corner",
+    "side": "R",
+    "marked_px": [
+     2423,
+     609
+    ],
+    "model_px": [
+     2423.8,
+     611.8
+    ],
+    "err_px": 2.9,
+    "err_cm": 0.33,
+    "sigma_px": 10
+   },
+   {
+    "photo": "A",
+    "point": "grille_opening_top_corner",
+    "side": "L",
+    "marked_px": [
+     2745,
+     522
+    ],
+    "model_px": [
+     2742.9,
+     515.1
+    ],
+    "err_px": 7.3,
+    "err_cm": 1.04,
+    "sigma_px": 14
+   },
+   {
+    "photo": "A",
+    "point": "grille_opening_bottom_corner",
+    "side": "R",
+    "marked_px": [
+     2423,
+     939
+    ],
+    "model_px": [
+     2423.0,
+     939.0
+    ],
+    "err_px": 0.0,
+    "err_cm": 0.0,
+    "sigma_px": 12
+   },
+   {
+    "photo": "A",
+    "point": "headlamp_inner_top",
+    "side": "R",
+    "marked_px": [
+     2286,
+     624
+    ],
+    "model_px": [
+     2286.0,
+     624.0
+    ],
+    "err_px": 0.0,
+    "err_cm": 0.0,
+    "sigma_px": 10
+   },
+   {
+    "photo": "A",
+    "point": "headlamp_inner_bottom",
+    "side": "R",
+    "marked_px": [
+     2291,
+     944
+    ],
+    "model_px": [
+     2291.0,
+     944.0
+    ],
+    "err_px": 0.0,
+    "err_cm": 0.0,
+    "sigma_px": 12
+   },
+   {
+    "photo": "A",
+    "point": "windshield_top_corner",
+    "side": "R",
+    "marked_px": [
+     1177,
+     105
+    ],
+    "model_px": [
+     1185.1,
+     103.4
+    ],
+    "err_px": 8.3,
+    "err_cm": 1.26,
+    "sigma_px": 12
+   },
+   {
+    "photo": "A",
+    "point": "windshield_top_corner",
+    "side": "L",
+    "marked_px": [
+     1702,
+     109
+    ],
+    "model_px": [
+     1711.9,
+     111.8
+    ],
+    "err_px": 10.3,
+    "err_cm": 1.93,
+    "sigma_px": 15
+   },
+   {
+    "photo": "B",
+    "point": "windshield_top_corner",
+    "side": "L",
+    "marked_px": [
+     1682,
+     717
+    ],
+    "model_px": [
+     1691.5,
+     716.4
+    ],
+    "err_px": 9.5,
+    "err_cm": 1.36,
+    "sigma_px": 12
+   },
+   {
+    "photo": "A",
+    "point": "windshield_base_corner",
+    "side": "R",
+    "marked_px": [
+     1331,
+     406
+    ],
+    "model_px": [
+     1337.5,
+     394.3
+    ],
+    "err_px": 13.4,
+    "err_cm": 1.89,
+    "sigma_px": 12
+   },
+   {
+    "photo": "A",
+    "point": "windshield_base_corner",
+    "side": "L",
+    "marked_px": [
+     1940,
+     322
+    ],
+    "model_px": [
+     1953.3,
+     336.2
+    ],
+    "err_px": 19.5,
+    "err_cm": 3.59,
+    "sigma_px": 15
+   },
+   {
+    "photo": "B",
+    "point": "windshield_base_corner",
+    "side": "L",
+    "marked_px": [
+     1405,
+     1020
+    ],
+    "model_px": [
+     1420.4,
+     1026.0
+    ],
+    "err_px": 16.5,
+    "err_cm": 2.25,
+    "sigma_px": 15
+   },
+   {
+    "photo": "A",
+    "point": "fender_badge_text_centre",
+    "side": "R",
+    "marked_px": [
+     1373,
+     515
+    ],
+    "model_px": [
+     1372.9,
+     512.3
+    ],
+    "err_px": 2.7,
+    "err_cm": 0.37,
+    "sigma_px": 8
+   },
+   {
+    "photo": "B",
+    "point": "fender_badge_text_centre",
+    "side": "L",
+    "marked_px": [
+     1314,
+     1144
+    ],
+    "model_px": [
+     1313.9,
+     1146.6
+    ],
+    "err_px": 2.6,
+    "err_cm": 0.35,
+    "sigma_px": 8
+   },
+   {
+    "photo": "A",
+    "point": "mirror_head_top_rear",
+    "side": "R",
+    "marked_px": [
+     939,
+     300
+    ],
+    "model_px": [
+     939.3,
+     305.0
+    ],
+    "err_px": 5.0,
+    "err_cm": 0.68,
+    "sigma_px": 8
+   },
+   {
+    "photo": "B",
+    "point": "mirror_head_top_rear",
+    "side": "L",
+    "marked_px": [
+     1727,
+     922
+    ],
+    "model_px": [
+     1727.1,
+     917.4
+    ],
+    "err_px": 4.6,
+    "err_cm": 0.57,
+    "sigma_px": 8
+   },
+   {
+    "photo": "A",
+    "point": "mirror_head_bottom_rear",
+    "side": "R",
+    "marked_px": [
+     936,
+     514
+    ],
+    "model_px": [
+     936.0,
+     515.2
+    ],
+    "err_px": 1.2,
+    "err_cm": 0.16,
+    "sigma_px": 8
+   },
+   {
+    "photo": "B",
+    "point": "mirror_head_bottom_rear",
+    "side": "L",
+    "marked_px": [
+     1732,
+     1147
+    ],
+    "model_px": [
+     1732.0,
+     1145.9
+    ],
+    "err_px": 1.1,
+    "err_cm": 0.14,
+    "sigma_px": 8
+   },
+   {
+    "photo": "A",
+    "point": "front_window_rear_top",
+    "side": "R",
+    "marked_px": [
+     870,
+     142
+    ],
+    "model_px": [
+     869.8,
+     139.6
+    ],
+    "err_px": 2.4,
+    "err_cm": 0.4,
+    "sigma_px": 14
+   },
+   {
+    "photo": "B",
+    "point": "front_window_rear_top",
+    "side": "L",
+    "marked_px": [
+     2110,
+     735
+    ],
+    "model_px": [
+     2110.0,
+     736.6
+    ],
+    "err_px": 1.6,
+    "err_cm": 0.24,
+    "sigma_px": 12
+   },
+   {
+    "photo": "A",
+    "point": "front_window_rear_bottom",
+    "side": "R",
+    "marked_px": [
+     841,
+     441
+    ],
+    "model_px": [
+     840.8,
+     435.2
+    ],
+    "err_px": 5.8,
+    "err_cm": 0.95,
+    "sigma_px": 10
+   },
+   {
+    "photo": "B",
+    "point": "front_window_rear_bottom",
+    "side": "L",
+    "marked_px": [
+     2137,
+     1058
+    ],
+    "model_px": [
+     2136.9,
+     1063.3
+    ],
+    "err_px": 5.3,
+    "err_cm": 0.78,
+    "sigma_px": 10
+   },
+   {
+    "photo": "A",
+    "point": "rear_window_rear_top",
+    "side": "R",
+    "marked_px": [
+     615,
+     137
+    ],
+    "model_px": [
+     615.0,
+     137.5
+    ],
+    "err_px": 0.5,
+    "err_cm": 0.1,
+    "sigma_px": 14
+   },
+   {
+    "photo": "B",
+    "point": "rear_window_rear_top",
+    "side": "L",
+    "marked_px": [
+     2590,
+     720
+    ],
+    "model_px": [
+     2590.0,
+     719.7
+    ],
+    "err_px": 0.3,
+    "err_cm": 0.05,
+    "sigma_px": 12
+   },
+   {
+    "photo": "A",
+    "point": "rear_window_rear_bottom",
+    "side": "R",
+    "marked_px": [
+     569,
+     419
+    ],
+    "model_px": [
+     568.9,
+     416.8
+    ],
+    "err_px": 2.2,
+    "err_cm": 0.41,
+    "sigma_px": 10
+   },
+   {
+    "photo": "B",
+    "point": "rear_window_rear_bottom",
+    "side": "L",
+    "marked_px": [
+     2627,
+     1038
+    ],
+    "model_px": [
+     2627.0,
+     1039.9
+    ],
+    "err_px": 1.9,
+    "err_cm": 0.31,
+    "sigma_px": 10
+   },
+   {
+    "photo": "A",
+    "point": "front_door_front_gap_at_crease",
+    "side": "R",
+    "marked_px": [
+     1295,
+     825
+    ],
+    "model_px": [
+     1295.0,
+     826.2
+    ],
+    "err_px": 1.2,
+    "err_cm": 0.16,
+    "sigma_px": 10
+   },
+   {
+    "photo": "B",
+    "point": "front_door_front_gap_at_crease",
+    "side": "L",
+    "marked_px": [
+     1445,
+     1474
+    ],
+    "model_px": [
+     1445.0,
+     1472.9
+    ],
+    "err_px": 1.1,
+    "err_cm": 0.15,
+    "sigma_px": 10
+   },
+   {
+    "photo": "A",
+    "point": "rear_door_rear_gap_at_crease",
+    "side": "R",
+    "marked_px": [
+     504,
+     681
+    ],
+    "model_px": [
+     504.1,
+     686.2
+    ],
+    "err_px": 5.2,
+    "err_cm": 0.97,
+    "sigma_px": 10
+   },
+   {
+    "photo": "B",
+    "point": "rear_door_rear_gap_at_crease",
+    "side": "L",
+    "marked_px": [
+     2710,
+     1357
+    ],
+    "model_px": [
+     2710.1,
+     1352.6
+    ],
+    "err_px": 4.4,
+    "err_cm": 0.72,
+    "sigma_px": 10
+   },
+   {
+    "photo": "A",
+    "point": "step_bar_front_end",
+    "side": "R",
+    "marked_px": [
+     1293,
+     1080
+    ],
+    "model_px": [
+     1292.6,
+     1091.8
+    ],
+    "err_px": 11.8,
+    "err_cm": 1.75,
+    "sigma_px": 10
+   },
+   {
+    "photo": "B",
+    "point": "step_bar_front_end",
+    "side": "L",
+    "marked_px": [
+     1525,
+     1762
+    ],
+    "model_px": [
+     1525.4,
+     1750.6
+    ],
+    "err_px": 11.4,
+    "err_cm": 1.63,
+    "sigma_px": 10
+   },
+   {
+    "photo": "A",
+    "point": "step_bar_rear_end",
+    "side": "R",
+    "marked_px": [
+     513,
+     902
+    ],
+    "model_px": [
+     513.0,
+     903.5
+    ],
+    "err_px": 1.5,
+    "err_cm": 0.3,
+    "sigma_px": 10
+   },
+   {
+    "photo": "B",
+    "point": "step_bar_rear_end",
+    "side": "L",
+    "marked_px": [
+     2755,
+     1608
+    ],
+    "model_px": [
+     2755.0,
+     1606.7
+    ],
+    "err_px": 1.3,
+    "err_cm": 0.22,
+    "sigma_px": 10
+   },
+   {
+    "photo": "A",
+    "point": "front_flare_top",
+    "side": "R",
+    "marked_px": [
+     1540,
+     628
+    ],
+    "model_px": [
+     1540.2,
+     639.2
+    ],
+    "err_px": 11.2,
+    "err_cm": 1.33,
+    "sigma_px": 20
+   },
+   {
+    "photo": "B",
+    "point": "front_flare_top",
+    "side": "L",
+    "marked_px": [
+     938,
+     1276
+    ],
+    "model_px": [
+     938.2,
+     1269.7
+    ],
+    "err_px": 6.3,
+    "err_cm": 0.75,
+    "sigma_px": 15
+   },
+   {
+    "photo": "A",
+    "point": "front_flare_front_bottom",
+    "side": "R",
+    "marked_px": [
+     2048,
+     932
+    ],
+    "model_px": [
+     2047.9,
+     935.9
+    ],
+    "err_px": 3.9,
+    "err_cm": 0.44,
+    "sigma_px": 12
+   },
+   {
+    "photo": "B",
+    "point": "front_flare_front_bottom",
+    "side": "L",
+    "marked_px": [
+     469,
+     1547
+    ],
+    "model_px": [
+     469.1,
+     1542.9
+    ],
+    "err_px": 4.1,
+    "err_cm": 0.5,
+    "sigma_px": 12
+   },
+   {
+    "photo": "A",
+    "point": "rear_mudflap_front_bottom",
+    "side": "R",
+    "marked_px": [
+     420,
+     819
+    ],
+    "model_px": [
+     420.0,
+     813.7
+    ],
+    "err_px": 5.3,
+    "err_cm": 1.17,
+    "sigma_px": 12
+   },
+   {
+    "photo": "B",
+    "point": "rear_mudflap_front_bottom",
+    "side": "L",
+    "marked_px": [
+     3013,
+     1506
+    ],
+    "model_px": [
+     3012.9,
+     1510.5
+    ],
+    "err_px": 4.5,
+    "err_cm": 0.84,
+    "sigma_px": 12
+   },
+   {
+    "photo": "A",
+    "point": "rear_flare_side_marker",
+    "side": "R",
+    "marked_px": [
+     262,
+     646
+    ],
+    "model_px": [
+     261.9,
+     640.5
+    ],
+    "err_px": 5.5,
+    "err_cm": 1.17,
+    "sigma_px": 10
+   },
+   {
+    "photo": "B",
+    "point": "rear_flare_side_marker",
+    "side": "L",
+    "marked_px": [
+     3188,
+     1304
+    ],
+    "model_px": [
+     3187.9,
+     1306.9
+    ],
+    "err_px": 2.9,
+    "err_cm": 0.51,
+    "sigma_px": 8
+   },
+   {
+    "photo": "A",
+    "point": "fx4_decal_centre",
+    "side": "R",
+    "marked_px": [
+     65,
+     452
+    ],
+    "model_px": [
+     64.6,
+     442.3
+    ],
+    "err_px": 9.7,
+    "err_cm": 2.55,
+    "sigma_px": 15
+   },
+   {
+    "photo": "B",
+    "point": "fx4_decal_centre",
+    "side": "L",
+    "marked_px": [
+     3719,
+     1065
+    ],
+    "model_px": [
+     3719.0,
+     1067.2
+    ],
+    "err_px": 2.2,
+    "err_cm": 0.46,
+    "sigma_px": 8
+   },
+   {
+    "photo": "A",
+    "point": "bed_rail_front_top",
+    "side": "R",
+    "marked_px": [
+     486,
+     422
+    ],
+    "model_px": [
+     485.4,
+     410.9
+    ],
+    "err_px": 11.1,
+    "err_cm": 2.1,
+    "sigma_px": 12
+   },
+   {
+    "photo": "B",
+    "point": "bed_rail_front_top",
+    "side": "L",
+    "marked_px": [
+     2756,
+     1025
+    ],
+    "model_px": [
+     2755.8,
+     1031.6
+    ],
+    "err_px": 6.6,
+    "err_cm": 1.06,
+    "sigma_px": 10
+   },
+   {
+    "photo": "B",
+    "point": "bed_rail_rear_top",
+    "side": "L",
+    "marked_px": [
+     3781,
+     975
+    ],
+    "model_px": [
+     3783.6,
+     975.4
+    ],
+    "err_px": 2.7,
+    "err_cm": 0.53,
+    "sigma_px": 10
+   },
+   {
+    "photo": "B",
+    "point": "taillight_top",
+    "side": "L",
+    "marked_px": [
+     3794,
+     1050
+    ],
+    "model_px": [
+     3793.2,
+     1049.9
+    ],
+    "err_px": 0.8,
+    "err_cm": 0.15,
+    "sigma_px": 10
+   },
+   {
+    "photo": "B",
+    "point": "taillight_bottom",
+    "side": "L",
+    "marked_px": [
+     3788,
+     1200
+    ],
+    "model_px": [
+     3786.1,
+     1199.7
+    ],
+    "err_px": 1.9,
+    "err_cm": 0.39,
+    "sigma_px": 10
+   },
+   {
+    "photo": "B",
+    "point": "fuel_door_centre",
+    "side": "L",
+    "marked_px": [
+     2898,
+     1237
+    ],
+    "model_px": [
+     2898.0,
+     1237.0
+    ],
+    "err_px": 0.0,
+    "err_cm": 0.0,
+    "sigma_px": 10
+   },
+   {
+    "photo": "A",
+    "point": "shell_window_front_top",
+    "side": "R",
+    "marked_px": [
+     437,
+     190
+    ],
+    "model_px": [
+     437.0,
+     190.0
+    ],
+    "err_px": 0.0,
+    "err_cm": 0.0,
+    "sigma_px": 10
+   },
+   {
+    "photo": "A",
+    "point": "shell_window_front_bottom",
+    "side": "R",
+    "marked_px": [
+     395,
+     346
+    ],
+    "model_px": [
+     395.0,
+     346.0
+    ],
+    "err_px": 0.0,
+    "err_cm": 0.0,
+    "sigma_px": 10
+   },
+   {
+    "photo": "A",
+    "point": "shell_window_rear_top",
+    "side": "R",
+    "marked_px": [
+     125,
+     205
+    ],
+    "model_px": [
+     125.0,
+     205.0
+    ],
+    "err_px": 0.0,
+    "err_cm": 0.0,
+    "sigma_px": 12
+   },
+   {
+    "photo": "A",
+    "point": "shell_window_rear_bottom",
+    "side": "R",
+    "marked_px": [
+     95,
+     335
+    ],
+    "model_px": [
+     95.0,
+     335.0
+    ],
+    "err_px": 0.0,
+    "err_cm": 0.0,
+    "sigma_px": 12
+   },
+   {
+    "photo": "A",
+    "point": "front_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     1593,
+     1243
+    ],
+    "model_px": [
+     1593.0,
+     1243.0
+    ],
+    "err_px": 0.0,
+    "err_cm": 0.0,
+    "sigma_px": 6
+   },
+   {
+    "photo": "B",
+    "point": "front_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     967,
+     1863
+    ],
+    "model_px": [
+     967.0,
+     1863.0
+    ],
+    "err_px": 0.0,
+    "err_cm": 0.0,
+    "sigma_px": 6
+   },
+   {
+    "photo": "A",
+    "point": "rear_wheel_hub",
+    "side": "R",
+    "marked_px": [
+     72,
+     825
+    ],
+    "model_px": [
+     71.9,
+     824.6
+    ],
+    "err_px": 0.4,
+    "err_cm": 0.09,
+    "sigma_px": 15
+   },
+   {
+    "photo": "B",
+    "point": "rear_wheel_hub",
+    "side": "L",
+    "marked_px": [
+     3424,
+     1529
+    ],
+    "model_px": [
+     3424.0,
+     1529.0
+    ],
+    "err_px": 0.0,
+    "err_cm": 0.0,
+    "sigma_px": 10
+   }
+  ],
+  "parameters_at_search_bounds": []
+ },
+ "sensitivity_runs": {
+  "focal_priors_loose": {
+   "chi2": 30.4
+  },
+  "A_pp_shift_+400x": {
+   "chi2": 67.6
+  },
+  "A_pp_shift_-400x": {
+   "chi2": 37.9
+  },
+  "cab_side_flat_to_4cm": {
+   "chi2": 28.0
+  },
+  "body_rake_+1deg": {
+   "chi2": 31.5
+  },
+  "body_rake_-1deg": {
+   "chi2": 31.3
+  },
+  "scale_from_wheelbase_only": {
+   "chi2": 30.9
+  },
+  "assumptions_x2_looser": {
+   "chi2": 30.8
+  },
+  "without_step_bars": {
+   "chi2": 28.1
+  }
+ },
+ "evidence_summary": {
+  "two_views": [
+   "b_pillar_gap_at_handle",
+   "bed_rail_front_top",
+   "crease_at_headlamp_rear",
+   "fender_badge_text_centre",
+   "front_door_front_gap_at_crease",
+   "front_door_handle",
+   "front_flare_front_bottom",
+   "front_flare_top",
+   "front_window_rear_bottom",
+   "front_window_rear_top",
+   "fx4_decal_centre",
+   "hood_front_corner_bottom",
+   "hood_front_corner_top",
+   "louvre_front_tip",
+   "louvre_rear_tip",
+   "mirror_head_bottom_rear",
+   "mirror_head_top_rear",
+   "powerstroke_badge_centre",
+   "rear_door_handle",
+   "rear_door_rear_edge",
+   "rear_door_rear_gap_at_crease",
+   "rear_flare_side_marker",
+   "rear_mudflap_front_bottom",
+   "rear_window_rear_bottom",
+   "rear_window_rear_top",
+   "roof_light_centre",
+   "roof_light_inner",
+   "roof_light_outer",
+   "step_bar_front_end",
+   "step_bar_rear_end",
+   "windshield_base_corner",
+   "windshield_top_corner"
+  ],
+  "one_view_centreline": [
+   "ford_oval_centre"
+  ],
+  "one_view_symmetric": [
+   "grille_opening_top_corner"
+  ],
+  "one_view_assumption": [
+   "bed_rail_rear_top",
+   "fuel_door_centre",
+   "grille_opening_bottom_corner",
+   "headlamp_inner_bottom",
+   "headlamp_inner_top",
+   "shell_window_front_bottom",
+   "shell_window_front_top",
+   "shell_window_rear_bottom",
+   "shell_window_rear_top",
+   "taillight_bottom",
+   "taillight_top"
+  ]
+ }
+}
