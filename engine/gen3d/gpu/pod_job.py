@@ -79,6 +79,18 @@ def main():
     status('unpacking job')
     tarfile.open(JOB_TGZ, mode='r:gz').extractall(jd)
     job = json.load(open(os.path.join(jd, 'job.json')))
+    if job.get('model') == 'trellis2':
+        # TRELLIS.2 path: its code travels in the job archive (pod_trellis2.py), not in the pod's environment
+        sys.path.insert(0, jd)
+        import pod_trellis2
+        meta = {}
+        try:
+            pod_trellis2.run(job, jd, OUT, status, log, sh, meta)
+        finally:
+            meta['pod_total_s'] = round(time.time() - T0, 1)
+            json.dump(meta, open(os.path.join(OUT, 'meta.json'), 'w'), indent=1)
+        status('finished', 'done')
+        return
     commit = os.environ.get('HY_COMMIT', 'main')
 
     status('installing Hunyuan3D-2')
