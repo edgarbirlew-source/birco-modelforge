@@ -1,6 +1,11 @@
 # BIRCO ModelForge: status (updated 2026-11-03, AI image-to-3D generator core)
 
 STATUS:
+- 2026-11-04, F-350 CANDIDATE C4 FINAL ACCURACY PASS (prototype, NOT APPROVED, game unchanged): docs/F350_C4.md,
+  evidence/f350_correction/c4/. Cleaned kept byte-identical as rollback. Headlamps rebuilt from photo A (C-shaped LED guide,
+  projector, LED bar, side wrap + amber; inner edge 14 cm behind the grille by the photo A ray). Shell seated on the bed rails
+  (gap 5-11 mm -> 0.6-2.5 mm). Restrained bevels on mirrors/scoop/housings. Landmarks unchanged (median 1.8 cm), audit clean,
+  game LOD0 49,927 tris accepted by car-game's loader (read-only).
 - 2026-11-04, F-350 CANDIDATE C GEOMETRY CLEANUP (prototype, NOT APPROVED, game unchanged): docs/F350_CLEANUP.md,
   evidence/f350_correction/cleanup/. New audit tool engine/qc/mesh_audit.py; clay_render.py gains WIRE=1 and more close-ups.
   Open edges 739 -> 0, non-manifold 1,304 -> 75 (explained), inverted parts 10 -> 0, deep intersections 2 -> 0. Hood/fender and

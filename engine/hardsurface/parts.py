@@ -163,3 +163,14 @@ def solidify(m, t):
     b = e[cnt[inv.ravel()] == 1]
     W = np.r_[np.c_[b[:, 1], b[:, 0], b[:, 0] + o], np.c_[b[:, 1], b[:, 0] + o, b[:, 1] + o]]
     return trimesh.Trimesh(np.r_[V, inner], np.r_[F, Fi, W], process=False)
+
+
+def round_hull(points, r, sub=None):
+    """convex part with every edge rounded to radius r (a bevel, not a smoothing): the hull is shrunk by r along its
+    vertex normals and the hull of small spheres at the shrunk vertices is taken (a Minkowski sum). Flat faces stay
+    flat and in place; only edges and corners turn round."""
+    import os
+    sub = int(os.environ.get('RSUB', '2')) if sub is None else sub   # game builds: RSUB=1 (coarser rounding)
+    h = hull(points); n = h.vertex_normals; inner = h.vertices - n * r
+    sph = trimesh.creation.icosphere(sub, r).vertices
+    return hull((inner[:, None, :] + sph[None, :, :]).reshape(-1, 3))

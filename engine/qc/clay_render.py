@@ -66,7 +66,7 @@ views = {
     'front34': ((ctr[0] + 0.62 * L, ctr[1] + 0.75 * L, ctr[2] + 0.30 * L), 'P'),
     'rear34': ((ctr[0] - 0.62 * L, ctr[1] - 0.75 * L, ctr[2] + 0.30 * L), 'P'),
 }
-for n, (p, kind) in ({} if os.environ.get('ONLY_CLOSE') else views).items():
+for n, (p, kind) in ({} if (os.environ.get('ONLY_CLOSE') or os.environ.get('ONLY_VIEWS')) else views).items():
     scn.render.resolution_x, scn.render.resolution_y = W, int(W * 0.62)
     cd.shift_x = cd.shift_y = 0
     if kind == 'O':
@@ -81,7 +81,20 @@ CLOSE = {'grille': ((0.7, 0.75, -3.4), (0.0, 0.6, -0.85)), 'headlamp': ((1.7, 0.
          'roof': ((1.6, 2.9, 0.1), (0.0, 1.5, 1.6)), 'shell': ((2.6, 1.9, 6.8), (0.6, 1.2, 3.8)),
          'rear_duals': ((2.7, 0.35, 6.1), (1.2, 0.0, 4.38)), 'front_arch': ((2.5, 0.55, -0.4), (1.1, 0.3, 0.0)),
          'front_corner': ((-2.0, 1.1, -2.6), (-0.8, 0.55, -0.75)), 'bumper': ((0.9, 0.25, -3.3), (0.0, 0.35, -1.0)),
-         'rear_arch': ((3.0, 0.8, 4.0), (1.0, 0.25, 4.38)), 'windshield': ((0.9, 2.6, -1.8), (0.0, 1.35, 0.7))}
+         'rear_arch': ((3.0, 0.8, 4.0), (1.0, 0.25, 4.38)), 'windshield': ((0.9, 2.6, -1.8), (0.0, 1.35, 0.7)),
+         'lamps_front': ((0.0, 0.75, -3.6), (0.0, 0.62, -0.7)), 'lamp_R': ((1.5, 0.75, -1.9), (0.85, 0.62, -0.62)),
+         'front34_R': ((4.2, 2.0, -3.9), (0.2, 0.7, 1.0)), 'front34_L': ((-4.2, 2.0, -3.9), (-0.2, 0.7, 1.0)),
+         'rear34_L': ((-3.6, 2.3, 9.0), (0.0, 0.8, 3.4)), 'shell_top': ((0.01, 4.6, 4.1), (0.0, 1.0, 4.1)),
+         'lamp_L': ((-1.5, 0.75, -1.9), (-0.85, 0.62, -0.62)), 'lamp_top_R': ((1.7, 1.35, -1.7), (0.8, 0.78, -0.55)),
+         'rail_R': ((2.4, 1.3, 4.1), (0.95, 0.97, 4.1)), 'rail_L': ((-2.4, 1.3, 4.1), (-0.95, 0.97, 4.1)),
+         'shell_front_R': ((2.0, 1.4, 1.9), (0.9, 1.05, 2.9)), 'shell_front_L': ((-2.0, 1.4, 1.9), (-0.9, 1.05, 2.9))}
+if os.environ.get('CLOSE_ONLY'):   # comma list: render only these close-ups
+    CLOSE = {k: v for k, v in CLOSE.items() if k in os.environ['CLOSE_ONLY'].split(',')}
+if os.environ.get('HIDE_MAT'):
+    # e.g. HIDE_MAT=lens_clear,glass: hide clear covers to inspect what is behind them (labelled as such)
+    keys = os.environ['HIDE_MAT'].split(',')
+    for o in meshes:
+        if any(k in (sl.material.name if sl.material else '') for sl in o.material_slots for k in keys): o.hide_render = True
 if os.environ.get('WIRE'):
     # wireframe on clay: a Wireframe modifier keeps the clay faces and adds every edge as a thin dark strip
     # (second material slot), so faceting and edge flow show
