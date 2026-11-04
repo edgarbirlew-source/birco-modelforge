@@ -1,0 +1,915 @@
+{
+ "test": "photo_room (photo -> room record v2, SYNTHETIC fixtures)",
+ "at": "2026-11-02T12:19:41.585Z",
+ "node": "v22.23.4",
+ "tolerance": "max(3% of the true value, 3 in)",
+ "synthetic_inputs": true,
+ "passed": 61,
+ "total": 62,
+ "failures": [
+  "room_d_clutter [stress]: pipeline runs: no door found in any photo: no metric scale reference (the 6'-8\" door height is the only one used). Unscaled cross-check only: SYNTHETIC_room_d_clutter_SW.jpg: W 6.7 ft, D 4.6 ft if the ceiling were 8 ft; SYNTHETIC_room_d_clutter_NE.jpg: W 11.2 ft, D 2.6 ft if the ceiling were 8 ft"
+ ],
+ "table": [
+  {
+   "room": "room_a",
+   "what": "W",
+   "truth_in": 132,
+   "got_in": 132,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "high",
+   "basis": "estimated_from_photo",
+   "tol_in": 3.96,
+   "pass": true
+  },
+  {
+   "room": "room_a",
+   "what": "D",
+   "truth_in": 156,
+   "got_in": 156,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "high",
+   "basis": "estimated_from_photo",
+   "tol_in": 4.68,
+   "pass": true
+  },
+  {
+   "room": "room_a",
+   "what": "H",
+   "truth_in": 102,
+   "got_in": 102,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "high",
+   "basis": "estimated_from_photo",
+   "tol_in": 3.06,
+   "pass": true
+  },
+  {
+   "room": "room_a",
+   "what": "door found on N wall",
+   "truth_in": null,
+   "got_in": "N",
+   "pass": true
+  },
+  {
+   "room": "room_a",
+   "what": "door.offset",
+   "truth_in": 24,
+   "got_in": 24,
+   "err_in": 0,
+   "est_err_in": 2,
+   "confidence": "low",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_a",
+   "what": "door.width",
+   "truth_in": 36,
+   "got_in": 36,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "medium",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_a",
+   "what": "door.height",
+   "truth_in": 80,
+   "got_in": 80,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "high",
+   "basis": "assumed",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_a",
+   "what": "door.sill",
+   "truth_in": 0,
+   "got_in": 0,
+   "err_in": 0,
+   "est_err_in": 0,
+   "confidence": "high",
+   "basis": "assumed",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_a",
+   "what": "window found on E wall",
+   "truth_in": null,
+   "got_in": "E",
+   "pass": true
+  },
+  {
+   "room": "room_a",
+   "what": "window.offset",
+   "truth_in": 54,
+   "got_in": 54,
+   "err_in": 0,
+   "est_err_in": 2,
+   "confidence": "medium",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_a",
+   "what": "window.width",
+   "truth_in": 48,
+   "got_in": 48,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "medium",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_a",
+   "what": "window.height",
+   "truth_in": 48,
+   "got_in": 48,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "medium",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_a",
+   "what": "window.sill",
+   "truth_in": 36,
+   "got_in": 36,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "medium",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_a",
+   "what": "no spurious openings",
+   "truth_in": null,
+   "got_in": 0,
+   "pass": true
+  },
+  {
+   "room": "room_b",
+   "what": "W",
+   "truth_in": 168,
+   "got_in": 168,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "high",
+   "basis": "estimated_from_photo",
+   "tol_in": 5.04,
+   "pass": true
+  },
+  {
+   "room": "room_b",
+   "what": "D",
+   "truth_in": 192,
+   "got_in": 192,
+   "err_in": 0,
+   "est_err_in": 2,
+   "confidence": "high",
+   "basis": "estimated_from_photo",
+   "tol_in": 5.76,
+   "pass": true
+  },
+  {
+   "room": "room_b",
+   "what": "H",
+   "truth_in": 108,
+   "got_in": 108,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "high",
+   "basis": "estimated_from_photo",
+   "tol_in": 3.24,
+   "pass": true
+  },
+  {
+   "room": "room_b",
+   "what": "door found on E wall",
+   "truth_in": null,
+   "got_in": "E",
+   "pass": true
+  },
+  {
+   "room": "room_b",
+   "what": "door.offset",
+   "truth_in": 114,
+   "got_in": 114,
+   "err_in": 0,
+   "est_err_in": 3,
+   "confidence": "medium",
+   "basis": "estimated_from_photo",
+   "tol_in": 3.42,
+   "pass": true
+  },
+  {
+   "room": "room_b",
+   "what": "door.width",
+   "truth_in": 36,
+   "got_in": 36,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "medium",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_b",
+   "what": "door.height",
+   "truth_in": 80,
+   "got_in": 80,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "high",
+   "basis": "assumed",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_b",
+   "what": "door.sill",
+   "truth_in": 0,
+   "got_in": 0,
+   "err_in": 0,
+   "est_err_in": 0,
+   "confidence": "high",
+   "basis": "assumed",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_b",
+   "what": "window found on N wall",
+   "truth_in": null,
+   "got_in": "N",
+   "pass": true
+  },
+  {
+   "room": "room_b",
+   "what": "window.offset",
+   "truth_in": 60,
+   "got_in": 60,
+   "err_in": 0,
+   "est_err_in": 2,
+   "confidence": "medium",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_b",
+   "what": "window.width",
+   "truth_in": 60,
+   "got_in": 60,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "medium",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_b",
+   "what": "window.height",
+   "truth_in": 54,
+   "got_in": 54,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "medium",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_b",
+   "what": "window.sill",
+   "truth_in": 33,
+   "got_in": 33,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "medium",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_b",
+   "what": "no spurious openings",
+   "truth_in": null,
+   "got_in": 0,
+   "pass": true
+  },
+  {
+   "room": "room_c",
+   "what": "W",
+   "truth_in": 120,
+   "got_in": 120,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "high",
+   "basis": "estimated_from_photo",
+   "tol_in": 3.6,
+   "pass": true
+  },
+  {
+   "room": "room_c",
+   "what": "D",
+   "truth_in": 144,
+   "got_in": 144,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "high",
+   "basis": "estimated_from_photo",
+   "tol_in": 4.32,
+   "pass": true
+  },
+  {
+   "room": "room_c",
+   "what": "H",
+   "truth_in": 96,
+   "got_in": 96,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "high",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_c",
+   "what": "door found on S wall",
+   "truth_in": null,
+   "got_in": "S",
+   "pass": true
+  },
+  {
+   "room": "room_c",
+   "what": "door.offset",
+   "truth_in": 18,
+   "got_in": 18,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "low",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_c",
+   "what": "door.width",
+   "truth_in": 36,
+   "got_in": 36,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "medium",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_c",
+   "what": "door.height",
+   "truth_in": 80,
+   "got_in": 80,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "high",
+   "basis": "assumed",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_c",
+   "what": "door.sill",
+   "truth_in": 0,
+   "got_in": 0,
+   "err_in": 0,
+   "est_err_in": 0,
+   "confidence": "high",
+   "basis": "assumed",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_c",
+   "what": "window found on W wall",
+   "truth_in": null,
+   "got_in": "W",
+   "pass": true
+  },
+  {
+   "room": "room_c",
+   "what": "window.offset",
+   "truth_in": 48,
+   "got_in": 48,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "medium",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_c",
+   "what": "window.width",
+   "truth_in": 36,
+   "got_in": 36,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "medium",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_c",
+   "what": "window.height",
+   "truth_in": 48,
+   "got_in": 48,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "medium",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_c",
+   "what": "window.sill",
+   "truth_in": 36,
+   "got_in": 36,
+   "err_in": 0,
+   "est_err_in": 1,
+   "confidence": "medium",
+   "basis": "estimated_from_photo",
+   "tol_in": 3,
+   "pass": true
+  },
+  {
+   "room": "room_c",
+   "what": "no spurious openings",
+   "truth_in": null,
+   "got_in": 0,
+   "pass": true
+  }
+ ],
+ "rooms": [
+  {
+   "id": "room_a",
+   "stress": false,
+   "seconds": 12.136,
+   "photos": [
+    "SYNTHETIC_room_a_SW.jpg",
+    "SYNTHETIC_room_a_NE.jpg"
+   ],
+   "scale_basis": {
+    "reference": "door height",
+    "value_ft": 6.666666666666667,
+    "value": "6'-8\"",
+    "basis": "assumed",
+    "confidence": "medium",
+    "note": "Standard US interior door height, ASSUMED. If the door is really 7'-0\", every dimension is about 5% too small.",
+    "ft_per_unit": [
+     4.9919589786821055,
+     5.001486275362655
+    ],
+    "rel_sigma": [
+     0.002844775695444138,
+     0.006817177625204271
+    ],
+    "cross_check_8ft_ceiling": {
+     "assumption": "ceiling height 8'-0\" (ASSUMED, cross-check only)",
+     "W_ft": 10.317025574562823,
+     "D_ft": 12.199558035818221,
+     "H_ft": 8,
+     "door_height_ft": [
+      6.249230982869295
+     ],
+     "ratio_to_door_basis": 0.9382745885023943
+    }
+   },
+   "record_validates": true,
+   "record_room": {
+    "W": 11,
+    "D": 13,
+    "H": 8.5
+   }
+  },
+  {
+   "id": "room_b",
+   "stress": false,
+   "seconds": 12.34,
+   "photos": [
+    "SYNTHETIC_room_b_SW.jpg",
+    "SYNTHETIC_room_b_NE.jpg"
+   ],
+   "scale_basis": {
+    "reference": "door height",
+    "value_ft": 6.666666666666667,
+    "value": "6'-8\"",
+    "basis": "assumed",
+    "confidence": "medium",
+    "note": "Standard US interior door height, ASSUMED. If the door is really 7'-0\", every dimension is about 5% too small.",
+    "ft_per_unit": [
+     5.004565481751085,
+     5.000952067835908
+    ],
+    "rel_sigma": [
+     0.0045559345330160395,
+     0.007513858545448938
+    ],
+    "cross_check_8ft_ceiling": {
+     "assumption": "ceiling height 8'-0\" (ASSUMED, cross-check only)",
+     "W_ft": 12.40164708850009,
+     "D_ft": 14.180774332093154,
+     "H_ft": 8,
+     "door_height_ft": [
+      5.9011247907571756
+     ],
+     "ratio_to_door_basis": 0.885790634935538
+    }
+   },
+   "record_validates": true,
+   "record_room": {
+    "W": 14,
+    "D": 16,
+    "H": 9
+   }
+  },
+  {
+   "id": "room_c",
+   "stress": false,
+   "seconds": 12.842,
+   "photos": [
+    "SYNTHETIC_room_c_NE.jpg",
+    "SYNTHETIC_room_c_SW.jpg"
+   ],
+   "scale_basis": {
+    "reference": "door height",
+    "value_ft": 6.666666666666667,
+    "value": "6'-8\"",
+    "basis": "assumed",
+    "confidence": "medium",
+    "note": "Standard US interior door height, ASSUMED. If the door is really 7'-0\", every dimension is about 5% too small.",
+    "ft_per_unit": [
+     5.006130866688772,
+     5.003045236158706
+    ],
+    "rel_sigma": [
+     0.0033513923789080303,
+     0.006300294125862783
+    ],
+    "cross_check_8ft_ceiling": {
+     "assumption": "ceiling height 8'-0\" (ASSUMED, cross-check only)",
+     "W_ft": 9.96293809972461,
+     "D_ft": 11.956054716842896,
+     "H_ft": 8,
+     "door_height_ft": [
+      6.637097760434678
+     ],
+     "ratio_to_door_basis": 0.9953755491873499
+    }
+   },
+   "record_validates": true,
+   "record_room": {
+    "W": 10,
+    "D": 12,
+    "H": 8
+   }
+  },
+  {
+   "id": "room_d_clutter",
+   "stress": true,
+   "error": "no door found in any photo: no metric scale reference (the 6'-8\" door height is the only one used). Unscaled cross-check only: SYNTHETIC_room_d_clutter_SW.jpg: W 6.7 ft, D 4.6 ft if the ceiling were 8 ft; SYNTHETIC_room_d_clutter_NE.jpg: W 11.2 ft, D 2.6 ft if the ceiling were 8 ft\n"
+  }
+ ],
+ "results": [
+  {
+   "name": "fixtures are labelled SYNTHETIC",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "room_a: W",
+   "ok": true,
+   "detail": "got 132 in, truth 132 in, error 0 in (est. ±1), tol 3.96 in"
+  },
+  {
+   "name": "room_a: D",
+   "ok": true,
+   "detail": "got 156 in, truth 156 in, error 0 in (est. ±1), tol 4.68 in"
+  },
+  {
+   "name": "room_a: H",
+   "ok": true,
+   "detail": "got 102 in, truth 102 in, error 0 in (est. ±1), tol 3.06 in"
+  },
+  {
+   "name": "room_a: door found on N wall",
+   "ok": true,
+   "detail": "got N"
+  },
+  {
+   "name": "room_a: door.offset",
+   "ok": true,
+   "detail": "got 24 in, truth 24 in, error 0 in (est. ±2), tol 3 in"
+  },
+  {
+   "name": "room_a: door.width",
+   "ok": true,
+   "detail": "got 36 in, truth 36 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_a: door.height",
+   "ok": true,
+   "detail": "got 80 in, truth 80 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_a: door.sill",
+   "ok": true,
+   "detail": "got 0 in, truth 0 in, error 0 in (est. ±0), tol 3 in"
+  },
+  {
+   "name": "room_a: window found on E wall",
+   "ok": true,
+   "detail": "got E"
+  },
+  {
+   "name": "room_a: window.offset",
+   "ok": true,
+   "detail": "got 54 in, truth 54 in, error 0 in (est. ±2), tol 3 in"
+  },
+  {
+   "name": "room_a: window.width",
+   "ok": true,
+   "detail": "got 48 in, truth 48 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_a: window.height",
+   "ok": true,
+   "detail": "got 48 in, truth 48 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_a: window.sill",
+   "ok": true,
+   "detail": "got 36 in, truth 36 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_a: no spurious openings",
+   "ok": true,
+   "detail": "got 0"
+  },
+  {
+   "name": "room_a: record validates (A-R001..R008)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "room_a: every value is basis assumed or estimated_from_photo",
+   "ok": true,
+   "detail": "24 values"
+  },
+  {
+   "name": "room_a: every element status says reconstructed from photo",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "room_a: scale basis recorded as an assumption",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "room_a: imports (version store, migrate no-op, geometry, ProPorMit exchange)",
+   "ok": true,
+   "detail": "25 solids"
+  },
+  {
+   "name": "room_a: editable (widen by 1 ft keeps openings in place, still validates)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "room_b: W",
+   "ok": true,
+   "detail": "got 168 in, truth 168 in, error 0 in (est. ±1), tol 5.04 in"
+  },
+  {
+   "name": "room_b: D",
+   "ok": true,
+   "detail": "got 192 in, truth 192 in, error 0 in (est. ±2), tol 5.76 in"
+  },
+  {
+   "name": "room_b: H",
+   "ok": true,
+   "detail": "got 108 in, truth 108 in, error 0 in (est. ±1), tol 3.24 in"
+  },
+  {
+   "name": "room_b: door found on E wall",
+   "ok": true,
+   "detail": "got E"
+  },
+  {
+   "name": "room_b: door.offset",
+   "ok": true,
+   "detail": "got 114 in, truth 114 in, error 0 in (est. ±3), tol 3.42 in"
+  },
+  {
+   "name": "room_b: door.width",
+   "ok": true,
+   "detail": "got 36 in, truth 36 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_b: door.height",
+   "ok": true,
+   "detail": "got 80 in, truth 80 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_b: door.sill",
+   "ok": true,
+   "detail": "got 0 in, truth 0 in, error 0 in (est. ±0), tol 3 in"
+  },
+  {
+   "name": "room_b: window found on N wall",
+   "ok": true,
+   "detail": "got N"
+  },
+  {
+   "name": "room_b: window.offset",
+   "ok": true,
+   "detail": "got 60 in, truth 60 in, error 0 in (est. ±2), tol 3 in"
+  },
+  {
+   "name": "room_b: window.width",
+   "ok": true,
+   "detail": "got 60 in, truth 60 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_b: window.height",
+   "ok": true,
+   "detail": "got 54 in, truth 54 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_b: window.sill",
+   "ok": true,
+   "detail": "got 33 in, truth 33 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_b: no spurious openings",
+   "ok": true,
+   "detail": "got 0"
+  },
+  {
+   "name": "room_b: record validates (A-R001..R008)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "room_b: every value is basis assumed or estimated_from_photo",
+   "ok": true,
+   "detail": "24 values"
+  },
+  {
+   "name": "room_b: every element status says reconstructed from photo",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "room_b: scale basis recorded as an assumption",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "room_b: imports (version store, migrate no-op, geometry, ProPorMit exchange)",
+   "ok": true,
+   "detail": "25 solids"
+  },
+  {
+   "name": "room_b: editable (widen by 1 ft keeps openings in place, still validates)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "room_c: W",
+   "ok": true,
+   "detail": "got 120 in, truth 120 in, error 0 in (est. ±1), tol 3.6 in"
+  },
+  {
+   "name": "room_c: D",
+   "ok": true,
+   "detail": "got 144 in, truth 144 in, error 0 in (est. ±1), tol 4.32 in"
+  },
+  {
+   "name": "room_c: H",
+   "ok": true,
+   "detail": "got 96 in, truth 96 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_c: door found on S wall",
+   "ok": true,
+   "detail": "got S"
+  },
+  {
+   "name": "room_c: door.offset",
+   "ok": true,
+   "detail": "got 18 in, truth 18 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_c: door.width",
+   "ok": true,
+   "detail": "got 36 in, truth 36 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_c: door.height",
+   "ok": true,
+   "detail": "got 80 in, truth 80 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_c: door.sill",
+   "ok": true,
+   "detail": "got 0 in, truth 0 in, error 0 in (est. ±0), tol 3 in"
+  },
+  {
+   "name": "room_c: window found on W wall",
+   "ok": true,
+   "detail": "got W"
+  },
+  {
+   "name": "room_c: window.offset",
+   "ok": true,
+   "detail": "got 48 in, truth 48 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_c: window.width",
+   "ok": true,
+   "detail": "got 36 in, truth 36 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_c: window.height",
+   "ok": true,
+   "detail": "got 48 in, truth 48 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_c: window.sill",
+   "ok": true,
+   "detail": "got 36 in, truth 36 in, error 0 in (est. ±1), tol 3 in"
+  },
+  {
+   "name": "room_c: no spurious openings",
+   "ok": true,
+   "detail": "got 0"
+  },
+  {
+   "name": "room_c: record validates (A-R001..R008)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "room_c: every value is basis assumed or estimated_from_photo",
+   "ok": true,
+   "detail": "24 values"
+  },
+  {
+   "name": "room_c: every element status says reconstructed from photo",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "room_c: scale basis recorded as an assumption",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "room_c: imports (version store, migrate no-op, geometry, ProPorMit exchange)",
+   "ok": true,
+   "detail": "25 solids"
+  },
+  {
+   "name": "room_c: editable (widen by 1 ft keeps openings in place, still validates)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "room_d_clutter [stress]: pipeline runs",
+   "ok": false,
+   "detail": "no door found in any photo: no metric scale reference (the 6'-8\" door height is the only one used). Unscaled cross-check only: SYNTHETIC_room_d_clutter_SW.jpg: W 6.7 ft, D 4.6 ft if the ceiling were 8 ft; SYNTHETIC_room_d_clutter_NE.jpg: W 11.2 ft, D 2.6 ft if the ceiling were 8 ft"
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "test": "automated inference (mock providers)",
+ "passed": 13,
+ "total": 13,
+ "results": [
+  {
+   "name": "spend: a paid run is refused while no cap is approved, before any request",
+   "pass": true,
+   "detail": "replicate/trellis-mv: paid run (~$0.070) but no spending cap is approved (MODELFORGE_SPEND_CAP_USD=0)"
+  },
+  {
+   "name": "spend: a model with no configured price is refused even with a cap",
+   "pass": true,
+   "detail": "fal/trellis: no list price configured; a job with an unknown price is not submitted"
+  },
+  {
+   "name": "replicate: submit -> poll -> download completes without manual steps",
+   "pass": true,
+   "detail": "{'provider': 'replicate', 'model': 'trellis-mv', 'job': 'rep0', 'images': ['front.png', 'left.png', 'rear.png', 'right.png'], 'estimate_usd': 0.07, 'state': 'done', 'seconds': 0.2, 'mesh': 'replicate_trellis-mv_rep0.glb', 'bytes': 5459016}"
+  },
+  {
+   "name": "replicate: all four reference views are sent in one multi-image job",
+   "pass": true,
+   "detail": "{'polls': 3, 'fail': False, 'n_images': 4}"
+  },
+  {
+   "name": "replicate: the API token is sent as a bearer header",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "ledger: the run is recorded with its estimate",
+   "pass": true,
+   "detail": "{'provider': 'replicate', 'model': 'trellis-mv', 'job': 'rep0', 'images': ['front.png', 'left.png', 'rear.png', 'right.png'], 'estimate_usd': 0.07, 'state': 'done', 'seconds': 0.2, 'mesh': 'replicate_trellis-mv_rep0.glb', 'bytes': 5459016, 'time': '2026-11-02T17:07:47Z'}"
+  },
+  {
+   "name": "spend: a run that would exceed the cap is refused",
+   "pass": true,
+   "detail": "replicate/trellis-mv: ~$0.070 would exceed the cap ($0.070 of $0.10 used)"
+  },
+  {
+   "name": "hf-space: free Space runs at cap 0 (upload, call, event stream, file download)",
+   "pass": true,
+   "detail": "{'provider': 'hf-space', 'model': 'trellis', 'job': 'ev1', 'images': ['front.png'], 'estimate_usd': 0.0, 'state': 'done', 'seconds': 0.0, 'mesh': 'hf-space_trellis_ev1.glb', 'bytes': 5459016}"
+  },
+  {
+   "name": "worker: own GPU worker protocol runs at cap 0",
+   "pass": true,
+   "detail": "{'provider': 'worker', 'model': 'trellis2', 'job': 'w1', 'images': ['front.png', 'left.png', 'rear.png', 'right.png'], 'estimate_usd': 0.0, 'state': 'done', 'seconds': 0.1, 'mesh': 'worker_trellis2_w1.glb', 'bytes': 5459016}"
+  },
+  {
+   "name": "failure: a failed job raises with the provider error and is logged",
+   "pass": true,
+   "detail": "replicate job rep2 failed: CUDA out of memory"
+  },
+  {
+   "name": "secrets: a missing token stops the job before any request",
+   "pass": true,
+   "detail": "replicate: no REPLICATE_API_TOKEN secret in the environment"
+  },
+  {
+   "name": "network: an unreachable host is reported by name, nothing else is tried",
+   "pass": true,
+   "detail": "127.0.0.1 unreachable (<urlopen error [Errno 111] Connection refused>); if the network policy blocks it, allow that host"
+  },
+  {
+   "name": "pipeline: the downloaded mesh is scaled, corrected and split into components automatically",
+   "pass": true,
+   "detail": "{'glbs': ['f350_parts.glb', 'f350_parts_fenderFL_flare.glb', 'f350_parts_refitFL.glb', 'f350_parts_refitFL_flare.glb', 'fender_FL_ai.glb', 'fender_FL_refit.glb'], 'seconds': 14.7, 'iou_final': {'left': 0.9325, 'right': 0.9223, 'front': 0.9036, 'rear': 0.8539, 'top': 0.9093}}"
+  }
+ ]
+}

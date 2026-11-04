@@ -1,0 +1,20 @@
+{
+ "photo": "ref_20241127_081836_cutout_768_DERIVED.webp (car-game branch vehicle-assets-f350), 768x404, real owner photo, passenger-side front three-quarter",
+ "basis": "marked by eye on a 2x enlarged, gridded copy; estimated uncertainty about 3 px; NOT measured, NOT detected",
+ "truck_configuration": "Nov 2024: camper shell, silver dually wheels, aftermarket bull-bar bumper",
+ "points_px": {
+  "grille_top_near":      [610, 130],
+  "grille_top_far":       [727, 115],
+  "grille_bottom_near":   [612, 235],
+  "headlamp_top_outer":   [512, 152],
+  "headlamp_bottom_inner":[600, 235],
+  "headlamp_bottom_outer":[552, 232],
+  "hood_front_corner":    [510, 150],
+  "front_wheel_centre":   [425, 320],
+  "rear_wheel_centre":    [27, 210],
+  "mirror_centre":        [265, 97],
+  "front_door_front_top": [345, 125],
+  "rear_door_rear_top":   [131, 117],
+  "cap_window_front_bottom": [102, 80]
+ }
+}
