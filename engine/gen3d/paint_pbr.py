@@ -29,6 +29,9 @@ print('label match median cm', round(float(np.median(d)) * 100, 2))
 im = j['images'][j['textures'][j['materials'][0]['pbrMetallicRoughness']['baseColorTexture']['index']]['source']]
 bv = j['bufferViews'][im['bufferView']]; o = bv.get('byteOffset', 0)
 C = np.asarray(Image.open(io.BytesIO(bytes(binb[o:o + bv['byteLength']]))).convert('RGB')).astype(np.int16); N = C.shape[0]
+# optional 7th argument: a texture (same UV layout) to classify finishes from, e.g. the generated texture when the colours
+# come from projected reference views whose windows carry baked reflections
+CC = np.asarray(Image.open(sys.argv[7]).convert('RGB')).astype(np.int16) if len(sys.argv) > 7 else C
 # rasterise part labels into UV space (255 = empty), then fill empty texels from nearest labelled texel
 lm = Image.new('L', (N, N), 255); dr = ImageDraw.Draw(lm)
 uvp = np.c_[UV[:, 0] * N, UV[:, 1] * N]
@@ -37,7 +40,7 @@ lm = np.asarray(lm).copy(); empty = lm == 255
 _, (iy, ix) = ndimage.distance_transform_edt(empty, return_indices=True); lm = lm[iy, ix]
 nm = {i: n for i, n in enumerate(names)}
 pn = np.array([n.split('_')[0] if not n.startswith(('door', 'step', 'front', 'rear', 'camper')) else '_'.join(n.split('_')[:2]) for n in names], object); part = pn[lm]
-r, g, bb = C[..., 0], C[..., 1], C[..., 2]; lum = (r + g + bb) / 3; sat = C.max(-1) - C.min(-1)
+r, g, bb = CC[..., 0], CC[..., 1], CC[..., 2]; lum = (r + g + bb) / 3; sat = CC.max(-1) - CC.min(-1)
 cls = np.full(lm.shape, 'paint', object)
 trim = np.isin(part, ['grille', 'front_bumper', 'rear_bumper', 'step_bar'])
 cls[trim] = 'trim'
@@ -63,11 +66,6 @@ ORM = np.zeros((N, N, 3), np.uint8)
 for c, (cc, ro, me) in FIN.items():
     m = cls == c; ORM[m] = (int(cc * 255), int(ro * 255), int(me * 255))
     print(c, round(float(m.mean()) * 100, 1), '% of texture')
-# black paint reads as black only when its diffuse colour is dark and the colour comes from reflections: darken paint texels
-Cn = C.astype(np.float32); pm = ndimage.gaussian_filter((cls == 'paint').astype(np.float32), 2)[..., None]
-Cn = Cn * (1 - pm * (1 - PAINT_DARKEN)); bufc = io.BytesIO(); Image.fromarray(np.clip(Cn, 0, 255).astype(np.uint8)).save(bufc, 'PNG', optimize=True)
-NEWC = bufc.getvalue()
-buf = io.BytesIO(); Image.fromarray(ORM).save(buf, 'PNG', optimize=True); orm = buf.getvalue()
 prevc = {'paint': (40, 40, 60), 'trim': (120, 90, 40), 'rubber': (10, 10, 10), 'glass': (60, 160, 200), 'chrome': (230, 230, 230), 'lens': (240, 90, 20)}
 pv = np.zeros((N, N, 3), np.uint8)
 for c, col in prevc.items(): pv[cls == c] = col
@@ -77,21 +75,41 @@ key = np.round(P, 6); _, inv = np.unique(key, axis=0, return_inverse=True); inv 
 fn = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])
 vn = np.zeros((inv.max() + 1, 3)); np.add.at(vn, inv[F].ravel(), np.repeat(fn, 3, 0))
 Nn = vn[inv]; Nn /= np.linalg.norm(Nn, axis=1, keepdims=True) + 1e-12; Nn = Nn.astype(np.float32)
-def add_blob(data):
-    while len(binb) % 4: binb.append(0)
-    off = len(binb); binb.extend(data); j['bufferViews'].append({'buffer': 0, 'byteOffset': off, 'byteLength': len(data)}); return len(j['bufferViews']) - 1
-nb = add_blob(Nn.tobytes()); j['bufferViews'][nb]['target'] = 34962
-j['accessors'].append({'bufferView': nb, 'componentType': 5126, 'count': len(Nn), 'type': 'VEC3'}); prim['attributes']['NORMAL'] = len(j['accessors']) - 1
-cb = add_blob(NEWC); im['bufferView'] = cb
-ib = add_blob(orm); j['images'].append({'bufferView': ib, 'mimeType': 'image/png'}); j['textures'].append({'source': len(j['images']) - 1}); t = len(j['textures']) - 1
-mat = j['materials'][0]; pbr = mat['pbrMetallicRoughness']
-pbr.update({'metallicFactor': 1.0, 'roughnessFactor': 1.0, 'metallicRoughnessTexture': {'index': t}})
-mat['extensions'] = {'KHR_materials_clearcoat': {'clearcoatFactor': 1.0, 'clearcoatTexture': {'index': t}, 'clearcoatRoughnessFactor': 0.04}}
-mat['name'] = 'paint_glass_chrome_rubber'
-j.setdefault('extensionsUsed', []).append('KHR_materials_clearcoat')
-j['buffers'][0]['byteLength'] = len(binb)
-while len(binb) % 4: binb.append(0)
-js = json.dumps(j, separators=(',', ':')).encode();
-while len(js) % 4: js += b' '
-glb = b'glTF' + struct.pack('<II', 2, 12 + 8 + len(js) + 8 + len(binb)) + struct.pack('<I', len(js)) + b'JSON' + js + struct.pack('<I', len(binb)) + b'BIN\x00' + bytes(binb)
-open(out, 'wb').write(glb); print('WROTE', out, len(glb) // 1024, 'KB')
+# paint faces (texel class at the face's UV centre) get their own material, so a viewer can change colour and finish.
+# Its colour texture is the paint's shading detail normalised to mid grey; colour = material colour x detail.
+uvc = UV[F].mean(1); fx = np.clip((uvc[:, 0] * N).astype(int), 0, N - 1); fy = np.clip((uvc[:, 1] * N).astype(int), 0, N - 1)
+fpaint = cls[fy, fx] == 'paint'
+pmask = cls == 'paint'; pm_rgb = C[pmask].mean(0).astype(np.float32)          # mean paint colour (sRGB 0-255)
+DET = np.clip(C.astype(np.float32) / np.maximum(pm_rgb, 1) * 200, 0, 255)      # 200 = the paint's mean (linear 0.58)
+DET = np.repeat(DET.mean(-1, keepdims=True), 3, -1)                            # luminance only, so any colour works
+base_paint = '#16171a'   # Agate Black; the viewer sets colour = picked colour / 0.58 so the detail map's mean shows the picked colour
+# non-paint colour texture unchanged
+def jpg(a, q=90):
+    bb = io.BytesIO(); Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(bb, 'JPEG', quality=q, optimize=True); return bb.getvalue()
+def png(a):
+    bb = io.BytesIO(); Image.fromarray(a).save(bb, 'PNG', optimize=True); return bb.getvalue()
+blobs = []; bvs = []; accs = []
+def blob(data, target=None):
+    off = sum(len(x) for x in blobs); blobs.append(data + b'\0' * (-len(data) % 4))
+    bvs.append(dict(buffer=0, byteOffset=off, byteLength=len(data), **({'target': target} if target else {}))); return len(bvs) - 1
+def accessor(arr, typ, ctype, target):
+    a = dict(bufferView=blob(arr.tobytes(), target), componentType=ctype, count=len(arr), type=typ)
+    if typ == 'VEC3' and ctype == 5126: a.update(min=arr.min(0).tolist(), max=arr.max(0).tolist())
+    accs.append(a); return len(accs) - 1
+aP = accessor(P.astype(np.float32), 'VEC3', 5126, 34962); aN = accessor(Nn, 'VEC3', 5126, 34962); aT = accessor(UV.astype(np.float32), 'VEC2', 5126, 34962)
+aI0 = accessor(F[~fpaint].astype(np.uint32).ravel(), 'SCALAR', 5125, 34963); aI1 = accessor(F[fpaint].astype(np.uint32).ravel(), 'SCALAR', 5125, 34963)
+imgs = [dict(bufferView=blob(jpg(C)), mimeType='image/jpeg'), dict(bufferView=blob(png(ORM)), mimeType='image/png'),
+        dict(bufferView=blob(jpg(DET[::2, ::2], 88)), mimeType='image/jpeg')]
+attrs = dict(POSITION=aP, NORMAL=aN, TEXCOORD_0=aT)
+mats = [dict(name='paint_glass_chrome_rubber', pbrMetallicRoughness=dict(baseColorTexture=dict(index=0), metallicFactor=1.0, roughnessFactor=1.0, metallicRoughnessTexture=dict(index=1)),
+             extensions=dict(KHR_materials_clearcoat=dict(clearcoatFactor=1.0, clearcoatTexture=dict(index=1), clearcoatRoughnessFactor=0.04))),
+        dict(name='car_paint', pbrMetallicRoughness=dict(baseColorTexture=dict(index=2), baseColorFactor=[min(1.0, (int(base_paint[i:i + 2], 16) / 255) ** 2.2 / 0.58) for i in (1, 3, 5)] + [1.0],
+             metallicFactor=FIN['paint'][2], roughnessFactor=FIN['paint'][1]), extensions=dict(KHR_materials_clearcoat=dict(clearcoatFactor=1.0, clearcoatRoughnessFactor=0.03)))]
+G = dict(asset=dict(version='2.0', generator='ModelForge paint_pbr'), extensionsUsed=['KHR_materials_clearcoat'], scene=0, scenes=[dict(nodes=[1])],
+         nodes=[dict(name='generated_mesh', mesh=0), dict(name=j['nodes'][1].get('name', 'root'), matrix=j['nodes'][1]['matrix'], children=[0])],
+         meshes=[dict(name='truck', primitives=[dict(attributes=attrs, indices=aI0, material=0), dict(attributes=attrs, indices=aI1, material=1)])],
+         materials=mats, textures=[dict(source=0), dict(source=1), dict(source=2)], images=imgs, accessors=accs, bufferViews=bvs)
+binb = b''.join(blobs); G['buffers'] = [dict(byteLength=len(binb))]
+js = json.dumps(G, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
+glb = b'glTF' + struct.pack('<II', 2, 28 + len(js) + len(binb)) + struct.pack('<I', len(js)) + b'JSON' + js + struct.pack('<I', len(binb)) + b'BIN\0' + binb
+open(out, 'wb').write(glb); print('paint faces', int(fpaint.sum()), 'default paint colour', base_paint); print('WROTE', out, len(glb) // 1024, 'KB')
