@@ -69,7 +69,19 @@ def run(job, jd, OUT, status, log, sh, meta):
     meta.update(c)
 
     status('installing TRELLIS.2')
-    sh('git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout %s && git -C /t2 submodule update --init --recursive' % T2_COMMIT)
+    sh('git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout %s' % T2_COMMIT)
+    # o-voxel's Eigen submodule lives on gitlab.com, whose clones sometimes die midway: retry, then fall back to the
+    # Eigen 3.4.0 release archive (header-only, same major version)
+    for k in range(3):
+        try:
+            sh('git -C /t2 submodule update --init --recursive'); break
+        except RuntimeError as e:
+            log('submodule fetch failed (try %d): %s' % (k + 1, str(e)[:200])); time.sleep(20)
+    else:
+        e3 = '/t2/o-voxel/third_party/eigen'
+        sh('rm -rf %s && mkdir -p %s && curl -fsSL --retry 5 https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz'
+           ' | tar xz --strip-components=1 -C %s' % (e3, e3, e3))
+        meta['eigen'] = '3.4.0 release archive (submodule clone failed)'
     sh('pip install -q torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124')
     sh('pip install -q imageio imageio-ffmpeg tqdm easydict opencv-python-headless ninja trimesh "transformers>=4.56,<5" '
        'pandas lpips zstandard kornia timm "numpy<2.3" "huggingface_hub>=0.34,<1.0" ' + FLASH_WHL)
