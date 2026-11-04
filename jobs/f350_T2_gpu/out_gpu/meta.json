@@ -1,0 +1,40 @@
+{
+ "job": {
+  "id": "f350_T2_gpu",
+  "model": "trellis2",
+  "images": [
+   "photoA.png",
+   "sheet_left_AI.png"
+  ],
+  "source": "photoA.png: REAL owner photo (Nov 2024, passenger front 3/4, camper shell, background already removed). sheet_left_AI.png: AI-GENERATED reference sheet left panel (stretched x1.174 to the G3 ratio), not a photograph. Each image gives its own mesh (t2_0, t2_1).",
+  "t2_pipeline_type": "1536_cascade",
+  "t2_decimation": 400000,
+  "t2_texture_size": 2048,
+  "seed": 1234,
+  "device": "gpu",
+  "gpu_attempt": 1
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted",
+ "create_tries": [
+  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n"
+ ],
+ "cloud": "COMMUNITY",
+ "pod_id": "p2wjmj7wxzmece",
+ "gpu": "NVIDIA A100 80GB PCIe",
+ "usd_per_hour": 1.19,
+ "job_uploaded_s": 232.1,
+ "image_encoder": "camenduru/dinov3-vitl16-pretrain-lvd1689m",
+ "background_remover": "ZhengPeng7/BiRefNet",
+ "image_encoder_upstream": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+ "cuda_arch": "8.0",
+ "pod_total_s": 2081.1,
+ "status": "failed",
+ "error": "module>\n    from . import samplers, rembg\n  File \"/t2/trellis2/pipelines/__init__.py\", line 19, in __getattr__\n    module = importlib.import_module(f\".{name}\", __name__)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/importlib/__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/t2/trellis2/pipelines/rembg/__init__.py\", line 1, in <module>\n    from .BiRefNet import *\n  File \"/t2/trellis2/pipelines/rembg/BiRefNet.py\", line 2, in <module>\n    from transformers import AutoModelForImageSegmentation\n  File \"/usr/local/lib/python3.11/dist-packages/transformers/__init__.py\", line 27, in <module>\n    from . import dependency_versions_check\n  File \"/usr/local/lib/python3.11/dist-packages/transformers/dependency_versions_check.py\", line 16, in <module>\n    from .utils.versions import require_version, require_version_core\n  File \"/usr/local/lib/python3.11/dist-packages/transformers/utils/__init__.py\", line 82, in <module>\n    from .hub import (\n  File \"/usr/local/lib/python3.11/dist-packages/transformers/utils/hub.py\", line 32, in <module>\n    from huggingface_hub import (\n  File \"/usr/local/lib/python3.11/dist-packages/huggingface_hub/__init__.py\", line 1236, in __getattr__\n    get_discussion_details,  # noqa: F401\n                     ^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.11/importlib/__init__.py\", line 126, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/dist-packages/huggingface_hub/_commit_api.py\", line 19, in <module>\n    from .errors import EntryNotFoundError, HfHubHTTPError, XetAuthorizationError, XetRefreshTokenError\nImportError: cannot import name 'XetAuthorizationError' from 'huggingface_hub.errors' (/usr/local/lib/python3.11/dist-packages/huggingface_hub/errors.py)\n",
+ "pod_deleted": true,
+ "pod_lifetime_s": 2226.7,
+ "cost_usd_estimate": 0.736,
+ "finished_utc": "2026-11-04T11:29:07Z"
+}
