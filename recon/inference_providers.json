@@ -1,0 +1,36 @@
+{
+ "_note": "Endpoints and list prices for automated image-to-3D. Prices are list prices recorded 2026-11-02 (Replicate model pages and the actual costs of the earlier F-350 runs in car-game branch vehicle-assets-f350); verify before raising the cap. A model with price null is never submitted. Entries marked unverified have not been called from this environment (their hosts are blocked here).",
+ "poll_seconds": 5,
+ "timeout_seconds": 1800,
+ "providers": {
+  "replicate": {
+   "base": "https://api.replicate.com",
+   "models": {
+    "trellis-mv": {"model_path": "firtoz/trellis", "multi_image": true, "image_input": "images", "licence": "MIT (TRELLIS)",
+                   "defaults": {"seed": 42, "generate_model": true, "generate_color": true, "mesh_simplify": 0.9, "ss_sampling_steps": 25, "slat_sampling_steps": 25, "texture_size": 1024},
+                   "price_usd_per_run": 0.07, "price_basis": "earlier runs p2bgd6p7z1rna0d1hs3ba69j5r and yb6rfr90ysrne0d1hzys3tmjcc cost about $0.06-0.07"},
+    "trellis2": {"model_path": "fishwowater/trellis2", "version": "52e1ad6852599ea10ce8e257635a3c11485cba51c181ea5173e34d9b2955b226", "multi_image": false, "image_input": "image", "licence": "MIT (TRELLIS.2)",
+                 "defaults": {"seed": 42}, "price_usd_per_run": 0.88, "price_basis": "Replicate model page list price (~11 min/run); earlier run 6zrcs6tgvnrne0d1hgzv3k1fsg predict_time 298 s"}
+   }
+  },
+  "fal": {
+   "base": "https://queue.fal.run",
+   "models": {
+    "trellis": {"model_path": "fal-ai/trellis", "multi_image": false, "image_input": "image_url", "licence": "MIT (TRELLIS)", "price_usd_per_run": null, "price_basis": "unverified: not priced from this environment", "unverified": true}
+   }
+  },
+  "hf-space": {
+   "base": "https://trellis-community-trellis.hf.space",
+   "models": {
+    "trellis": {"space_path": "", "api_name": "image_to_3d", "multi_image": false, "licence": "MIT (TRELLIS)", "price_usd_per_run": 0, "price_basis": "free ZeroGPU quota of a public Space", "unverified": true,
+                "note": "endpoint name must be checked against GET /gradio_api/info once the host is reachable"}
+   }
+  },
+  "worker": {
+   "base": "http://localhost:8800",
+   "models": {
+    "trellis2": {"licence": "MIT (TRELLIS.2)", "price_usd_per_run": 0, "price_basis": "own GPU (hardware cost only)"}
+   }
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "test": "hood benchmark (not an approval)",
+ "passed": 8,
+ "total": 8,
+ "results": [
+  {
+   "name": "hood is one closed (watertight) solid with consistent winding",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "hood is left/right symmetric within 1 mm",
+   "pass": true,
+   "detail": "0.40 mm"
+  },
+  {
+   "name": "hood outer surface is fair: median 12 cm patch residual <= 0.5 mm (clean dome 0.14 mm; V2 hood solid 0.69 mm)",
+   "pass": true,
+   "detail": "{'patch_rms_median_mm': 0.1, 'patch_rms_p95_mm': 3.62, 'patches': 400}"
+  },
+  {
+   "name": "fitted hood lands on its marked edges in both photos: median error <= 1.5 cm on every curve",
+   "pass": true,
+   "detail": "{'side_seam_A': 0.9, 'side_seam_B': 0.7, 'front_edge_A': 0.1, 'top_outline_B': 0.9}"
+  },
+  {
+   "name": "no fit parameter is stuck at its search bound",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "editing the hood (crown +1, front centre +2 cm) changes the hood and nothing else in the 60+ part assembly",
+   "pass": true,
+   "detail": "['hood']"
+  },
+  {
+   "name": "the edit leaves the hood corners measured from the photos where they were",
+   "pass": true,
+   "detail": "0.0"
+  },
+  {
+   "name": "the edit actually moved the hood surface",
+   "pass": true,
+   "detail": "max 29.1 mm"
+  }
+ ],
+ "reported_not_tested": {
+  "hood_vs_v2_neighbours_penetrations": [
+   {
+    "part": "hood",
+    "inside": "hood_scoop",
+    "share": 0.052,
+    "max_depth_mm": 27.8
+   }
+  ],
+  "note": "V2 fenders, grille, scoop and louvres were shaped around V2 hood; they must be rebuilt with the same method before the assembly can be clean."
+ }
+}

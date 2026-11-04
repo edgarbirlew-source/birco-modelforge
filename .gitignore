@@ -1,0 +1,5 @@
+__pycache__/
+node_modules
+
+# local spend ledger of recon/inference.py (per machine, never committed)
+recon/.spend_ledger.json

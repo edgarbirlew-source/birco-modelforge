@@ -1,0 +1,148 @@
+{
+ "_note": "MF-T29 PROPOSED mapping (owner review pending). Only parameters whose source text names a landmark present in evidence/whole_truck_g3/f350_object_g3.json points are mapped. Everything else stays photo-only/published/assumption: no guessing.",
+ "mapped": {
+  "belt_y": {
+   "landmarks": [
+    "front_window_rear_bottom",
+    "rear_window_rear_bottom"
+   ],
+   "confidence": "partial",
+   "why": "source says 'front/rear door glass bottom corners'; only the rear-bottom corner of each window is a landmark"
+  },
+  "lower_crease_y_front": {
+   "landmarks": [
+    "front_door_front_gap_at_crease"
+   ],
+   "confidence": "clear"
+  },
+  "lower_crease_y_rear": {
+   "landmarks": [
+    "rear_door_rear_gap_at_crease"
+   ],
+   "confidence": "clear"
+  },
+  "front_face_z": {
+   "landmarks": [
+    "grille_opening_top_corner",
+    "grille_opening_bottom_corner"
+   ],
+   "confidence": "clear"
+  },
+  "grille_bottom_y": {
+   "landmarks": [
+    "grille_opening_bottom_corner"
+   ],
+   "confidence": "clear"
+  },
+  "front_door_front_z": {
+   "landmarks": [
+    "front_door_front_gap_at_crease"
+   ],
+   "confidence": "clear"
+  },
+  "b_pillar_z": {
+   "landmarks": [
+    "b_pillar_gap_at_handle"
+   ],
+   "confidence": "clear"
+  },
+  "roof_y": {
+   "landmarks": [
+    "roof_light_outer",
+    "roof_light_inner",
+    "roof_light_centre"
+   ],
+   "confidence": "clear"
+  },
+  "roof_edge_half_width": {
+   "landmarks": [
+    "front_window_rear_top",
+    "rear_window_rear_top"
+   ],
+   "confidence": "partial",
+   "why": "source says 'door glass top rear corners'"
+  },
+  "bed_front_z": {
+   "landmarks": [
+    "bed_rail_front_top"
+   ],
+   "confidence": "clear"
+  },
+  "bed_half_width": {
+   "landmarks": [
+    "bed_rail_front_top"
+   ],
+   "confidence": "clear"
+  },
+  "bed_rear_z": {
+   "landmarks": [
+    "bed_rail_rear_top"
+   ],
+   "confidence": "clear"
+  },
+  "bed_rail_y": {
+   "landmarks": [
+    "bed_rail_front_top",
+    "bed_rail_rear_top"
+   ],
+   "confidence": "clear"
+  },
+  "shell_roof_y": {
+   "landmarks": [
+    "shell_roof_front_top",
+    "shell_roof_rear_top"
+   ],
+   "confidence": "clear"
+  },
+  "shell_roof_edge_half_width": {
+   "landmarks": [
+    "shell_roof_front_top",
+    "shell_roof_rear_top"
+   ],
+   "confidence": "partial",
+   "why": "'same marks' as shell_roof_y; x tied to bed side"
+  }
+ },
+ "unmapped": {
+  "cab_half_width": "source names a plane-point set (G1), not one landmark",
+  "cab_rear_z": "derived midway; no landmark at the cab back",
+  "rocker_y": "assumption",
+  "bed_bottom_y": "assumption",
+  "wheelbase": "published spec",
+  "tyre_radius_front_*": "hub and tyre marks live in wheels_per_configuration, not points",
+  "tyre_radius_rear_*": "same",
+  "tyre_centre_dy_front_*": "same",
+  "tyre_centre_dy_rear_*": "same",
+  "rim_radius_front_*": "hub to rim lip, not in points"
+ },
+ "mapped_by_year": {
+  "front_track_half_2024": {
+   "landmarks": [
+    "front_wheel_hub_2024"
+   ],
+   "confidence": "clear",
+   "why": "MF-T31: source \"G1 hub\" is the solved hub centre now present in points"
+  },
+  "rear_track_half_2024": {
+   "landmarks": [
+    "rear_wheel_hub_2024"
+   ],
+   "confidence": "clear",
+   "why": "MF-T31: source \"G1 hub\" is the solved hub centre now present in points"
+  },
+  "front_track_half_2026": {
+   "landmarks": [
+    "front_wheel_hub_2026"
+   ],
+   "confidence": "clear",
+   "why": "MF-T31: source \"G1 hub\" is the solved hub centre now present in points"
+  },
+  "rear_track_half_2026": {
+   "landmarks": [
+    "rear_wheel_hub_2026"
+   ],
+   "confidence": "clear",
+   "why": "MF-T31: source \"G1 hub\" is the solved hub centre now present in points"
+  }
+ }
+}
