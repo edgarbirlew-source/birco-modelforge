@@ -1,0 +1,12 @@
+{
+ "id": "f350_T2_gpu",
+ "model": "trellis2",
+ "images": ["photoA.png", "sheet_left_AI.png"],
+ "source": "photoA.png: REAL owner photo (Nov 2024, passenger front 3/4, camper shell, background already removed). sheet_left_AI.png: AI-GENERATED reference sheet left panel (stretched x1.174 to the G3 ratio), not a photograph. Each image gives its own mesh (t2_0, t2_1).",
+ "t2_pipeline_type": "1536_cascade",
+ "t2_decimation": 400000,
+ "t2_texture_size": 2048,
+ "seed": 1234,
+ "device": "gpu",
+ "gpu_attempt": 1
+}

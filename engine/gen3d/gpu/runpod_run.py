@@ -12,6 +12,9 @@ KEY = os.environ.get('RUNPOD_API_KEY', '').strip()   # a pasted secret can carry
 IMAGE = 'runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04'
 GPUS = ['NVIDIA GeForce RTX 3090', 'NVIDIA RTX A5000', 'NVIDIA RTX 4000 Ada Generation', 'NVIDIA RTX A4500', 'NVIDIA L4',
         'NVIDIA GeForce RTX 4090', 'NVIDIA RTX A6000', 'NVIDIA A40', 'NVIDIA L40S']   # cheapest first; all >= 20 GB (shape + texture needs ~16 GB)
+# TRELLIS.2 needs at least 24 GB and runs its 1536 cascade comfortably in 48 GB; 48 GB cards first, then 80 GB
+GPUS_LARGE = ['NVIDIA A40', 'NVIDIA RTX A6000', 'NVIDIA L40S', 'NVIDIA RTX 6000 Ada Generation', 'NVIDIA L40',
+              'NVIDIA A100 80GB PCIe']   # all priced under the per-job guard ($2 over 90 min)
 HY_COMMIT = 'f8db63096c8282cb27354314d896feba5ba6ff8a'   # same Hunyuan3D-2 source as the CPU runs
 MAX_POD_S = 5400                                           # hard lifetime: 90 min, then the pod removes itself
 UA = 'birco-modelforge-gen3d/1.0'   # Cloudflare in front of RunPod rejects the default Python-urllib agent (error 1010)
@@ -50,13 +53,16 @@ def pack(d):
             if f.startswith('out') or f == 'job.json' or not os.path.isfile(p):
                 continue
             if f.lower().endswith(('.png', '.jpg', '.jpeg', '.webp')):
-                im = Image.open(p); im.thumbnail((768, 768))
+                side = 1536 if job.get('model') == 'trellis2' else 768   # TRELLIS.2 conditions on 1024 px crops
+                im = Image.open(p); im.thumbnail((side, side))
                 bb = io.BytesIO(); im.save(bb, format='WEBP', quality=90)
                 nf = os.path.splitext(f)[0] + '.webp'; ren[f] = nf; add(nf, bb.getvalue())
         if 'images' in job:
             job['images'] = [ren.get(f, f) for f in job['images']]
         if 'views' in job:
             job['views'] = {k: ren.get(f, f) for k, f in job['views'].items()}
+        if job.get('model') == 'trellis2':
+            add('pod_trellis2.py', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pod_trellis2.py'), 'rb').read())
         add('job.json', json.dumps(job).encode())
     return base64.b64encode(b.getvalue()).decode()
 
@@ -72,8 +78,9 @@ def run(jid, d):
         # RunPod's create call fails on large env values, so the job is uploaded to the pod once it is up
         blob = base64.b64decode(pack(d)); token = secrets.token_urlsafe(24)
         env = {'JOB_TOKEN': token, 'HY_COMMIT': HY_COMMIT, 'MAX_POD_S': str(MAX_POD_S), 'POD_PY_B64': code}
-        body = {'name': 'modelforge-' + jid[:40], 'imageName': IMAGE, 'gpuTypeIds': GPUS, 'gpuCount': 1,
-                'cloudType': os.environ.get('RUNPOD_CLOUD', 'COMMUNITY'), 'containerDiskInGb': 60, 'allowedCudaVersions': ['12.4', '12.5', '12.6', '12.7', '12.8', '12.9', '13.0'], 'volumeInGb': 0,
+        t2 = job.get('model') == 'trellis2'
+        body = {'name': 'modelforge-' + jid[:40], 'imageName': IMAGE, 'gpuTypeIds': GPUS_LARGE if t2 else GPUS, 'gpuCount': 1,
+                'cloudType': os.environ.get('RUNPOD_CLOUD', 'COMMUNITY'), 'containerDiskInGb': 100 if t2 else 60, 'allowedCudaVersions': ['12.4', '12.5', '12.6', '12.7', '12.8', '12.9', '13.0'], 'volumeInGb': 0,
                 'ports': ['8000/http'],
                 'env': env,
                 'dockerStartCmd': ['bash', '-c', 'echo "$POD_PY_B64" | base64 -d > /pod_job.py && python /pod_job.py']}
@@ -124,7 +131,8 @@ def run(jid, d):
             if st.get('state') in ('done', 'failed'):
                 break
         for f in ['status.json', 'log.txt', 'meta.json', 'mesh.glb', 'mesh_raw.glb', 'mesh_reduced.glb', 'textured.glb', 'input_seen.png',
-                  'input_seen_front.png', 'input_seen_left.png', 'input_seen_back.png', 'input_seen_right.png']:
+                  'input_seen_front.png', 'input_seen_left.png', 'input_seen_back.png', 'input_seen_right.png', 't2_results.json'] + \
+                 ['t2_%d%s' % (i, s) for i in range(len(job.get('images', []))) for s in ('.glb', '_input_seen.png')]:
             try:
                 data = fetch(base + f, 300)
                 if data:                      # the proxy can answer an absent file with an empty 200
