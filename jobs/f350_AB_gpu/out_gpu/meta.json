@@ -10,11 +10,21 @@
   "seed": 1234,
   "device": "gpu",
   "texture": true,
-  "gpu_attempt": 7
+  "gpu_attempt": 8
  },
  "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted",
+ "create_tries": [
+  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n"
+ ],
+ "cloud": "COMMUNITY",
+ "pod_id": "plm4z1vmomld9h",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "usd_per_hour": 0.34,
+ "job_uploaded_s": 34.3,
  "status": "failed",
- "error": "POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\",\"status\":500}\n",
- "pod_lifetime_s": 0.9,
- "finished_utc": "2026-11-04T00:30:04Z"
+ "error": "Expecting value: line 1 column 1 (char 0)",
+ "pod_deleted": true,
+ "pod_lifetime_s": 600.9,
+ "cost_usd_estimate": 0.0568,
+ "finished_utc": "2026-11-04T00:40:36Z"
 }
