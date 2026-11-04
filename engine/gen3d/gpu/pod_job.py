@@ -147,6 +147,13 @@ def main():
     mesh.export(os.path.join(OUT, 'mesh.glb'))
     meta['mesh'] = {'vertices': int(len(mesh.vertices)), 'faces': int(len(mesh.faces)),
                     'watertight': bool(mesh.is_watertight), 'components': int(len(mesh.split(only_watertight=False)))}
+    nf = job.get('gpu_max_faces')
+    if nf and len(mesh.faces) > nf:
+        # lighter mesh for painting and for the game: Hunyuan's own reducer (pymeshlab quadric edge collapse)
+        from hy3dgen.shapegen import FaceReducer
+        mesh = FaceReducer()(mesh, max_facenum=int(nf))
+        mesh.export(os.path.join(OUT, 'mesh_reduced.glb'))
+        meta['reduced_faces'] = int(len(mesh.faces))
     del pipe
     torch.cuda.empty_cache()
 

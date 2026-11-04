@@ -123,7 +123,7 @@ def run(jid, d):
             print(jid, round(time.time() - t0), st.get('state'), st.get('step'), flush=True)
             if st.get('state') in ('done', 'failed'):
                 break
-        for f in ['status.json', 'log.txt', 'meta.json', 'mesh.glb', 'mesh_raw.glb', 'textured.glb', 'input_seen.png',
+        for f in ['status.json', 'log.txt', 'meta.json', 'mesh.glb', 'mesh_raw.glb', 'mesh_reduced.glb', 'textured.glb', 'input_seen.png',
                   'input_seen_front.png', 'input_seen_left.png', 'input_seen_back.png', 'input_seen_right.png']:
             try:
                 data = fetch(base + f, 300)
