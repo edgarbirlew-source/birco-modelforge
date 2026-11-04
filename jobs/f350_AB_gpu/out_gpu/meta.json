@@ -10,25 +10,38 @@
   "seed": 1234,
   "device": "gpu",
   "texture": true,
-  "gpu_attempt": 11
+  "gpu_attempt": 12
  },
  "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted",
  "create_tries": [
-  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
-  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
-  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
-  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
   "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n"
  ],
  "cloud": "COMMUNITY",
- "pod_id": "8nz0x6j5wca61d",
+ "pod_id": "9xyuzrmyk8fpju",
  "gpu": "NVIDIA GeForce RTX 3090",
  "usd_per_hour": 0.22,
- "job_uploaded_s": 157.8,
- "status": "failed",
- "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 160, in <module>\n    main()\n  File \"/pod_job.py\", line 135, in main\n    mesh = DegenerateFaceRemover()(FloaterRemover()(mesh))\n                                   ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/hy/hy3dgen/shapegen/utils.py\", line 83, in wrapper\n    result = func(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/hy/hy3dgen/shapegen/postprocessors.py\", line 137, in __call__\n    ms = import_mesh(mesh)\n         ^^^^^^^^^^^^^^^^^\n  File \"/hy/hy3dgen/shapegen/postprocessors.py\", line 113, in import_mesh\n    mesh = trimesh2pymeshlab(mesh)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/hy/hy3dgen/shapegen/postprocessors.py\", line 87, in trimesh2pymeshlab\n    mesh.load_new_mesh(temp_file.name)\npymeshlab.pmeshlab.PyMeshLabException: Unknown format for load: ply\n",
+ "job_uploaded_s": 40.5,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 111.4,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 64.4,
+ "steps": 50,
+ "octree_resolution": 384,
+ "mesh": {
+  "vertices": 374609,
+  "faces": 749470,
+  "watertight": true,
+  "components": 1
+ },
+ "texture_s": 543.1,
+ "texture_from": "front view",
+ "pod_total_s": 1010.9,
+ "status": "done",
  "pod_deleted": true,
- "pod_lifetime_s": 529.5,
- "cost_usd_estimate": 0.0324,
- "finished_utc": "2026-11-04T00:59:26Z"
+ "pod_lifetime_s": 1041.1,
+ "cost_usd_estimate": 0.0636,
+ "finished_utc": "2026-11-04T01:17:34Z"
 }
