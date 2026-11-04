@@ -1,6 +1,6 @@
 # F-350 quality correction (2026-11-04): root causes, approach selection, candidate C
 
-Status: **candidate C prototype. NOT APPROVED. Nothing released to the game; car-game is unchanged.** Gates A to D wait for Edgar.
+Status: **candidate C prototype. NOT APPROVED. Nothing released to the game; car-game is unchanged.** Gates A to D wait for Edgar. Cleanup pass on 2026-11-04: see `docs/F350_CLEANUP.md`.
 Prototype page: https://claude.ai/artifact/V1vRdtpDgeb7nQ8dPfnDR6 (private). Evidence: `evidence/f350_correction/`.
 
 ## Rules read before work

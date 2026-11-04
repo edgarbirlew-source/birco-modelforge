@@ -42,7 +42,7 @@ def build(ratio):
 
 
 rep = {'source': src, 'frame': 'Y up, metres, front -Z, ground y=0, length centred', 'lods': {}}
-for lod, ratio in (('LOD0', 1.0), ('LOD1', 0.45), ('LOD2', 0.18)):
+for lod, ratio in (('LOD0', float(os.environ.get('LOD0', '1.0'))), ('LOD1', 0.45), ('LOD2', 0.18)):   # LOD0=0.83 keeps a 50k total
     sc, info, wc = build(ratio); p = os.path.join(out, f'{name}_{lod}.glb'); sc.export(p)
     tris = sum(info.values()); wt = {w: sum(v for k, v in info.items() if k.startswith(w)) for w in WHEELS}
     body = tris - sum(wt.values())
