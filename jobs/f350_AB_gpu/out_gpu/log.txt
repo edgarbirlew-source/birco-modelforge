@@ -1,9 +1,9 @@
 [    0.0] STATUS running unpacking job
 [    0.0] STATUS running waiting for job upload
-[   32.0] STATUS running unpacking job
-[   32.0] STATUS running installing Hunyuan3D-2
-[   32.0] $ git clone https://github.com/Tencent/Hunyuan3D-2 /hy && git -C /hy checkout f8db63096c8282cb27354314d896feba5ba6ff8a
-[   44.4] Cloning into '/hy'...
+[   30.0] STATUS running unpacking job
+[   30.0] STATUS running installing Hunyuan3D-2
+[   30.0] $ git clone https://github.com/Tencent/Hunyuan3D-2 /hy && git -C /hy checkout f8db63096c8282cb27354314d896feba5ba6ff8a
+[   34.4] Cloning into '/hy'...
 Note: switching to 'f8db63096c8282cb27354314d896feba5ba6ff8a'.
 
 You are in 'detached HEAD' state. You can look around, make experimental
@@ -23,36 +23,95 @@ Turn off this advice by setting config variable advice.detachedHead to false
 
 HEAD is now at f8db630 Update LICENSE
 
-[   44.4] $ pip install -q -r requirements.txt
-[  509.3] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[   34.4] $ pip install -q -r requirements.txt
+[   85.2] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
 
 [notice] A new release of pip is available: 24.2 -> 26.3
 [notice] To update, run: python -m pip install --upgrade pip
 
-[  509.3] $ pip install -q -e .
-[  510.8]   DEPRECATION: Legacy editable install of hy3dgen==2.0.2 from file:///hy (setup.py develop) is deprecated. pip 25.0 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+[   85.2] $ pip install -q -e .
+[   86.9]   DEPRECATION: Legacy editable install of hy3dgen==2.0.2 from file:///hy (setup.py develop) is deprecated. pip 25.0 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
 
 [notice] A new release of pip is available: 24.2 -> 26.3
 [notice] To update, run: python -m pip install --upgrade pip
 
-[  510.8] STATUS running building texture renderer (CUDA)
-[  510.8] $ pip install -q --no-build-isolation .
-[  563.1] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[   86.9] STATUS running building texture renderer (CUDA)
+[   86.9] $ pip install -q --no-build-isolation .
+[  145.9] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
 
 [notice] A new release of pip is available: 24.2 -> 26.3
 [notice] To update, run: python -m pip install --upgrade pip
 
-[  563.1] $ bash compile_mesh_painter.sh
-[  563.1] bash: compile_mesh_painter.sh: No such file or directory
+[  145.9] $ python setup.py install
+[  155.4] n3.11/dist-packages/setuptools/_distutils/cmd.py:66: EasyInstallDeprecationWarning: easy_install command is deprecated.
+!!
 
-[  563.1] Traceback (most recent call last):
-  File "/pod_job.py", line 154, in <module>
+        ********************************************************************************
+        Please avoid running ``setup.py`` and ``easy_install``.
+        Instead, use pypa/build, pypa/installer or other
+        standards-based tools.
+
+        See https://github.com/pypa/setuptools/issues/917 for details.
+        ********************************************************************************
+
+!!
+  self.initialize_options()
+running bdist_egg
+running egg_info
+creating mesh_processor.egg-info
+writing mesh_processor.egg-info/PKG-INFO
+writing dependency_links to mesh_processor.egg-info/dependency_links.txt
+writing requirements to mesh_processor.egg-info/requires.txt
+writing top-level names to mesh_processor.egg-info/top_level.txt
+writing manifest file 'mesh_processor.egg-info/SOURCES.txt'
+reading manifest file 'mesh_processor.egg-info/SOURCES.txt'
+writing manifest file 'mesh_processor.egg-info/SOURCES.txt'
+installing library code to build/bdist.linux-x86_64/egg
+running install_lib
+running build_ext
+building 'mesh_processor' extension
+creating build/temp.linux-x86_64-cpython-311
+x86_64-linux-gnu-g++ -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fstack-protector-strong -Wformat -Werror=format-security -g -fwrapv -O2 -fPIC -I/usr/local/lib/python3.11/dist-packages/pybind11/include -I/usr/local/lib/python3.11/dist-packages/pybind11/include -I/usr/include/python3.11 -c mesh_processor.cpp -o build/temp.linux-x86_64-cpython-311/mesh_processor.o -O3 -std=c++14 -fPIC -Wall -Wextra -pthread
+creating build/lib.linux-x86_64-cpython-311
+x86_64-linux-gnu-g++ -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fstack-protector-strong -Wformat -Werror=format-security -g -fwrapv -O2 -shared -Wl,-O1 -Wl,-Bsymbolic-functions build/temp.linux-x86_64-cpython-311/mesh_processor.o -L/usr/lib/x86_64-linux-gnu -o build/lib.linux-x86_64-cpython-311/mesh_processor.cpython-311-x86_64-linux-gnu.so -fPIC -pthread
+creating build/bdist.linux-x86_64/egg
+copying build/lib.linux-x86_64-cpython-311/mesh_processor.cpython-311-x86_64-linux-gnu.so -> build/bdist.linux-x86_64/egg
+creating stub loader for mesh_processor.cpython-311-x86_64-linux-gnu.so
+byte-compiling build/bdist.linux-x86_64/egg/mesh_processor.py to mesh_processor.cpython-311.pyc
+creating build/bdist.linux-x86_64/egg/EGG-INFO
+copying mesh_processor.egg-info/PKG-INFO -> build/bdist.linux-x86_64/egg/EGG-INFO
+copying mesh_processor.egg-info/SOURCES.txt -> build/bdist.linux-x86_64/egg/EGG-INFO
+copying mesh_processor.egg-info/dependency_links.txt -> build/bdist.linux-x86_64/egg/EGG-INFO
+copying mesh_processor.egg-info/requires.txt -> build/bdist.linux-x86_64/egg/EGG-INFO
+copying mesh_processor.egg-info/top_level.txt -> build/bdist.linux-x86_64/egg/EGG-INFO
+writing build/bdist.linux-x86_64/egg/EGG-INFO/native_libs.txt
+zip_safe flag not set; analyzing archive contents...
+__pycache__.mesh_processor.cpython-311: module references __file__
+creating dist
+creating 'dist/mesh_processor-0.0.0-py3.11-linux-x86_64.egg' and adding 'build/bdist.linux-x86_64/egg' to it
+removing 'build/bdist.linux-x86_64/egg' (and everything under it)
+Processing mesh_processor-0.0.0-py3.11-linux-x86_64.egg
+creating /usr/local/lib/python3.11/dist-packages/mesh_processor-0.0.0-py3.11-linux-x86_64.egg
+Extracting mesh_processor-0.0.0-py3.11-linux-x86_64.egg to /usr/local/lib/python3.11/dist-packages
+Adding mesh-processor 0.0.0 to easy-install.pth file
+
+Installed /usr/local/lib/python3.11/dist-packages/mesh_processor-0.0.0-py3.11-linux-x86_64.egg
+Processing dependencies for mesh-processor==0.0.0
+Searching for pybind11==3.1.0
+Best match: pybind11 3.1.0
+Adding pybind11 3.1.0 to easy-install.pth file
+detected new path './mesh_processor-0.0.0-py3.11-linux-x86_64.egg'
+Installing pybind11-config script to /usr/local/bin
+
+Using /usr/local/lib/python3.11/dist-packages
+Finished processing dependencies for mesh-processor==0.0.0
+
+[  156.9] Traceback (most recent call last):
+  File "/pod_job.py", line 156, in <module>
     main()
-  File "/pod_job.py", line 92, in main
-    sh('bash compile_mesh_painter.sh', cwd='/hy/hy3dgen/texgen/differentiable_renderer')
-  File "/pod_job.py", line 57, in sh
-    raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))
-RuntimeError: command failed (127): bash compile_mesh_painter.sh
+  File "/pod_job.py", line 98, in main
+    from hy3dgen.rembg import BackgroundRemover
+ModuleNotFoundError: No module named 'hy3dgen'
 
-[  563.1] STATUS failed error
+[  156.9] STATUS failed error
