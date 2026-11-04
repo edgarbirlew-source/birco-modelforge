@@ -1,0 +1,98 @@
+{
+ "record": "evidence/whole_truck_g3/f350_object_g3.json",
+ "note": "C6 mirror trace: passenger mirror picked in photo A (from behind), driver mirror in photo B (from the front); the mirrors are symmetric, so each pair is triangulated with x -> -x.",
+ "points": {
+  "mirror_arm_door_upper": {
+   "xyz_m": [
+    1.0872,
+    1.0411,
+    0.7528
+   ],
+   "evidence": "M",
+   "residual_px": {
+    "A": 3.1,
+    "B": 2.9
+   },
+   "px": {
+    "A": [
+     1170,
+     392
+    ],
+    "B": [
+     1500,
+     1013
+    ]
+   },
+   "what": "upper mirror arm where it meets the door-mounted foot"
+  },
+  "mirror_arm_door_lower": {
+   "xyz_m": [
+    1.0898,
+    0.8998,
+    0.7515
+   ],
+   "evidence": "M",
+   "residual_px": {
+    "A": 4.4,
+    "B": 4.2
+   },
+   "px": {
+    "A": [
+     1175,
+     497
+    ],
+    "B": [
+     1505,
+     1120
+    ]
+   },
+   "what": "lower mirror arm where it meets the door-mounted foot"
+  },
+  "mirror_head_inner_upper": {
+   "xyz_m": [
+    1.146,
+    1.0421,
+    0.8453
+   ],
+   "evidence": "M",
+   "residual_px": {
+    "A": 2.0,
+    "B": 1.9
+   },
+   "px": {
+    "A": [
+     1093,
+     392
+    ],
+    "B": [
+     1580,
+     1013
+    ]
+   },
+   "what": "head inner (door-side) face at the upper arm"
+  },
+  "mirror_head_inner_bottom": {
+   "xyz_m": [
+    1.1457,
+    0.85,
+    0.8637
+   ],
+   "evidence": "M",
+   "residual_px": {
+    "A": 3.7,
+    "B": 3.5
+   },
+   "px": {
+    "A": [
+     1093,
+     525
+    ],
+    "B": [
+     1600,
+     1165
+    ]
+   },
+   "what": "head inner face, bottom"
+  }
+ }
+}

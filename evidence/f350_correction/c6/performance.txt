@@ -1,0 +1,4 @@
+f350_C6.glb 4.36 MB nodes 159 meshes 155 primitives(draw calls) 155 materials 28 tris 160992 verts 165667
+f350_C6_LOD0.glb 1.11 MB nodes 159 meshes 155 primitives(draw calls) 155 materials 28 tris 48798 verts 37083
+f350_C6_LOD1.glb 0.92 MB nodes 159 meshes 155 primitives(draw calls) 155 materials 28 tris 37741 verts 32075
+f350_C6_LOD2.glb 0.52 MB nodes 159 meshes 155 primitives(draw calls) 155 materials 28 tris 18225 verts 17820

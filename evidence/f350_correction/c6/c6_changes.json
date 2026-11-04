@@ -1,0 +1,158 @@
+{
+ "roof_lights": {
+  "x_z_seat_y": [
+   [
+    -0.46,
+    1.248,
+    1.51
+   ],
+   [
+    -0.23,
+    1.217,
+    1.503
+   ],
+   [
+    0.0,
+    1.206,
+    1.5
+   ],
+   [
+    0.23,
+    1.217,
+    1.503
+   ],
+   [
+    0.46,
+    1.248,
+    1.51
+   ]
+  ],
+  "marks": {
+   "roof_light_centre": [
+    0.0,
+    1.5392,
+    1.2059
+   ],
+   "roof_light_inner": [
+    0.2019,
+    1.5376,
+    1.2135
+   ],
+   "roof_light_outer": [
+    0.5162,
+    1.5266,
+    1.2552
+   ]
+  }
+ },
+ "windshield": {
+  "top_corner": [
+   0.6784,
+   1.4475,
+   1.1483
+  ],
+  "base_corner": [
+   0.8228,
+   1.0172,
+   0.6961
+  ],
+  "crown": 0.02,
+  "sag": 0.05,
+  "rake": 0.122,
+  "glass_area_m2": 0.648
+ },
+ "wipers": {
+  "passenger": {
+   "blade": [
+    [
+     0.785,
+     1.079,
+     0.642
+    ],
+    [
+     0.231,
+     1.063,
+     0.565
+    ]
+   ],
+   "length_m": 0.56,
+   "pivot": [
+    0.785,
+    1.005,
+    0.62
+   ]
+  },
+  "driver": {
+   "blade": [
+    [
+     0.449,
+     1.075,
+     0.604
+    ],
+    [
+     -0.102,
+     0.997,
+     0.539
+    ]
+   ],
+   "length_m": 0.56,
+   "pivot": [
+    -0.025,
+    1.005,
+    0.62
+   ]
+  }
+ },
+ "flares": {
+  "flare_FR": {
+   "kept_from_C5": true,
+   "leg_bottom_y": 0.178,
+   "body_under_leg_x_at_z056": [
+    0.987,
+    0.991,
+    0.983
+   ]
+  },
+  "flare_FL": {
+   "kept_from_C5": true,
+   "leg_bottom_y": 0.178,
+   "body_under_leg_x_at_z056": [
+    0.987,
+    0.983,
+    0.991
+   ]
+  }
+ },
+ "headlight_area": {
+  "old_fascia_vertices_pulled_back": 64,
+  "housing_top_vertices_lowered": {
+   "R": 139,
+   "L": 146
+  },
+  "deck_upstand": {
+   "x": [
+    0.6,
+    0.937
+   ],
+   "gap_closed_m": [
+    0.01,
+    0.05
+   ]
+  },
+  "fender_closing_panel": {
+   "x": [
+    0.935,
+    0.99
+   ],
+   "y": [
+    0.405,
+    0.585
+   ],
+   "z": [
+    -0.55,
+    -0.34
+   ]
+  }
+ },
+ "cab_shell_frame_removed": "light_brake3_af910c"
+}

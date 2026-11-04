@@ -1,0 +1,307 @@
+{
+ "source": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/apB/f350_C6_game.glb",
+ "frame": "Y up, metres, front -Z, ground y=0, length centred",
+ "lods": {
+  "LOD0": {
+   "file": "f350_C6_LOD0.glb",
+   "bytes": 1105852,
+   "tris": 48798,
+   "body_tris": 37301,
+   "wheel_tris": {
+    "wheel_FL": 1982,
+    "wheel_FR": 1983,
+    "wheel_RL": 3766,
+    "wheel_RR": 3766
+   },
+   "wheel_centres": {
+    "wheel_FL": [
+     -0.95,
+     0.407,
+     -2.289
+    ],
+    "wheel_FR": [
+     0.95,
+     0.407,
+     -2.289
+    ],
+    "wheel_RL": [
+     -0.913,
+     0.407,
+     2.09
+    ],
+    "wheel_RR": [
+     0.913,
+     0.407,
+     2.09
+    ]
+   },
+   "size_m": [
+    2.644,
+    1.951,
+    6.723
+   ],
+   "y_min": 0.016,
+   "checks": {
+    "total_le_50000": true,
+    "body_le_60000": true,
+    "wheels_le_7000": true,
+    "wheel_nodes": true,
+    "size_le_15MB": true,
+    "front_is_minus_z": true
+   },
+   "parts_with_open_edges": {
+    "mirror_R_6": 15,
+    "mirror_R_5": 17,
+    "mirror_R_4": 24,
+    "mirror_R_3": 24,
+    "mirror_R_2": 24,
+    "mirror_R_1": 24,
+    "mirror_R_0": 3,
+    "mirror_L_6": 15,
+    "mirror_L_5": 17,
+    "mirror_L_4": 24,
+    "mirror_L_3": 24,
+    "mirror_L_2": 24,
+    "mirror_L_1": 24,
+    "mirror_L_0": 4,
+    "light_brake3_cab": 96,
+    "body_fender_close_L": 24,
+    "bumper_F_upstand_L": 64,
+    "body_fender_close_R": 24,
+    "bumper_F_upstand_R": 64,
+    "body_fender_rear_L": 30,
+    "body_fender_rear_R": 30,
+    "wiper_5": 64,
+    "wiper_4": 125,
+    "wiper_3": 24,
+    "wiper_2": 64,
+    "wiper_1": 137,
+    "wiper_0": 24,
+    "windshield_seal": 1706,
+    "windshield_glass": 579,
+    "antenna": 36,
+    "badges_47c197": 204,
+    "badges_176e7b": 280,
+    "badges_39df7a": 827,
+    "body_a74ea7": 393,
+    "body_3cd43a": 1524,
+    "bumper_R_6f4b45": 104,
+    "bumper_R_9c9ef7": 69,
+    "cab_glass": 120,
+    "camper_shell": 138,
+    "door_trim": 524,
+    "exhaust_484f0c": 34,
+    "exhaust_ee0daf": 128,
+    "fender_RL_de5720": 143,
+    "fender_RL_dbbb7a": 364,
+    "fender_RR_c7d997": 171,
+    "fender_RR_bb1218": 349,
+    "flare_FL": 64,
+    "flare_FR": 55,
+    "light_brake3_0227b1": 104,
+    "light_tail_1f99d5": 92,
+    "light_tail_7a6bf4": 93,
+    "shell_glass": 120,
+    "step_L_d3fd6a": 140,
+    "step_L_cc120f": 88,
+    "step_R_b69783": 140,
+    "step_R_d3750b": 88,
+    "underside": 887,
+    "window_frames": 339,
+    "well_liner_L_0": 163,
+    "well_liner_R_0": 182,
+    "fender_top_L_0": 230,
+    "fender_top_R_0": 236,
+    "grille_shroud_0": 152,
+    "hood_0": 339,
+    "hood_1": 96,
+    "hood_2": 96,
+    "hood_3": 96,
+    "hood_4": 96,
+    "hood_5": 96,
+    "hood_6": 96,
+    "hood_7": 96,
+    "hood_8": 96,
+    "hood_9": 20,
+    "hood_10": 96,
+    "grille_0": 181,
+    "grille_1": 96,
+    "grille_2": 96,
+    "grille_3": 96,
+    "grille_4": 96,
+    "grille_5": 96,
+    "grille_6": 96,
+    "grille_7": 96,
+    "grille_8": 128,
+    "grille_10": 347,
+    "light_head_L_0": 96,
+    "light_head_L_1": 178,
+    "light_head_L_2": 162,
+    "light_head_L_3": 230,
+    "light_head_L_5": 56,
+    "light_head_L_6": 24,
+    "light_head_L_7": 24,
+    "light_head_L_8": 24,
+    "light_head_L_9": 24,
+    "light_head_L_10": 24,
+    "light_head_L_11": 24,
+    "light_head_L_12": 24,
+    "light_head_L_13": 24,
+    "light_head_L_14": 24,
+    "light_head_L_15": 24,
+    "light_head_L_16": 24,
+    "light_head_L_17": 24,
+    "light_head_L_18": 24,
+    "light_head_L_19": 48,
+    "light_head_L_20": 24,
+    "light_head_L_21": 24,
+    "light_head_L_22": 24,
+    "light_head_R_0": 104,
+    "light_head_R_1": 166,
+    "light_head_R_2": 175,
+    "light_head_R_3": 200,
+    "light_head_R_5": 56,
+    "light_head_R_6": 24,
+    "light_head_R_7": 24,
+    "light_head_R_8": 24,
+    "light_head_R_9": 24,
+    "light_head_R_10": 24,
+    "light_head_R_11": 24,
+    "light_head_R_12": 24,
+    "light_head_R_13": 24,
+    "light_head_R_14": 24,
+    "light_head_R_15": 24,
+    "light_head_R_16": 24,
+    "light_head_R_17": 24,
+    "light_head_R_18": 24,
+    "light_head_R_19": 48,
+    "light_head_R_20": 24,
+    "light_head_R_21": 24,
+    "light_head_R_22": 24,
+    "bumper_F_0": 422,
+    "bumper_F_1": 31,
+    "bumper_F_2": 96,
+    "bumper_F_3": 96,
+    "lamp_surround_L_0": 56,
+    "lamp_surround_L_1": 60,
+    "lamp_surround_R_0": 56,
+    "lamp_surround_R_1": 60,
+    "wheel_FL_0": 107,
+    "wheel_FL_1": 1545,
+    "wheel_FR_0": 107,
+    "wheel_FR_1": 1468,
+    "wheel_RL_0": 107,
+    "wheel_RL_1": 1869,
+    "wheel_RL_2": 107,
+    "wheel_RL_3": 857,
+    "wheel_RR_0": 107,
+    "wheel_RR_1": 1826,
+    "wheel_RR_2": 107,
+    "wheel_RR_3": 857
+   }
+  },
+  "LOD1": {
+   "file": "f350_C6_LOD1.glb",
+   "bytes": 917588,
+   "tris": 37741,
+   "body_tris": 29116,
+   "wheel_tris": {
+    "wheel_FL": 1487,
+    "wheel_FR": 1487,
+    "wheel_RL": 2825,
+    "wheel_RR": 2826
+   },
+   "wheel_centres": {
+    "wheel_FL": [
+     -0.95,
+     0.407,
+     -2.289
+    ],
+    "wheel_FR": [
+     0.95,
+     0.407,
+     -2.289
+    ],
+    "wheel_RL": [
+     -0.913,
+     0.407,
+     2.09
+    ],
+    "wheel_RR": [
+     0.913,
+     0.407,
+     2.09
+    ]
+   },
+   "size_m": [
+    2.644,
+    1.951,
+    6.723
+   ],
+   "y_min": 0.016,
+   "checks": {
+    "total_le_50000": true,
+    "body_le_60000": true,
+    "wheels_le_7000": true,
+    "wheel_nodes": true,
+    "size_le_15MB": true,
+    "front_is_minus_z": true
+   }
+  },
+  "LOD2": {
+   "file": "f350_C6_LOD2.glb",
+   "bytes": 520544,
+   "tris": 18225,
+   "body_tris": 14782,
+   "wheel_tris": {
+    "wheel_FL": 594,
+    "wheel_FR": 594,
+    "wheel_RL": 1128,
+    "wheel_RR": 1127
+   },
+   "wheel_centres": {
+    "wheel_FL": [
+     -0.951,
+     0.405,
+     -2.289
+    ],
+    "wheel_FR": [
+     0.951,
+     0.405,
+     -2.289
+    ],
+    "wheel_RL": [
+     -0.914,
+     0.405,
+     2.09
+    ],
+    "wheel_RR": [
+     0.914,
+     0.405,
+     2.09
+    ]
+   },
+   "size_m": [
+    2.644,
+    1.951,
+    6.723
+   ],
+   "y_min": 0.016,
+   "checks": {
+    "total_le_50000": true,
+    "body_le_60000": true,
+    "wheels_le_7000": true,
+    "wheel_nodes": true,
+    "size_le_15MB": true,
+    "front_is_minus_z": true
+   }
+  }
+ },
+ "axles": {
+  "front_z": -2.289,
+  "rear_z": 2.09,
+  "wheelbase": 4.379,
+  "hub_y": 0.407,
+  "front_track": 1.9
+ }
+}
