@@ -404,6 +404,14 @@ def r012_knife(parts, **_):
 
 
 # ------------------------------------------------------------------ MF-R013 unchanged parts stay unchanged
+def _same_shape(a, b, tol=1e-5):
+    """hash rounding can flip on float noise from a file round trip (C7: wheels under a parent frame moved 0.2 um and
+    changed hash); equal topology and every vertex within 10 um counts as unchanged"""
+    va, vb = np.asarray(a.mesh.vertices), np.asarray(b.mesh.vertices)
+    if va.shape != vb.shape or len(a.mesh.faces) != len(b.mesh.faces): return False
+    return bool(np.abs(va - vb).max() < tol and np.array_equal(np.asarray(a.mesh.faces), np.asarray(b.mesh.faces)))
+
+
 def r013_unchanged(parts, baseline=None, change_set=None, **_):
     """C4 lesson (design drift) and the owner's 'unwanted changes to previously correct geometry': any part outside the
     declared change set whose geometry hash differs from the baseline is an unwanted change. Repair = restore it."""
@@ -415,7 +423,7 @@ def r013_unchanged(parts, baseline=None, change_set=None, **_):
         if inset(n): continue
         if n not in baseline:
             out.append(_issue('MF-R013', 'unexpected_new_part', [n], p.welded.centroid, {}, severity='defect'))
-        elif baseline[n].ghash() != p.ghash():
+        elif baseline[n].ghash() != p.ghash() and not _same_shape(baseline[n], p):
             out.append(_issue('MF-R013', 'unwanted_change', [n], p.welded.centroid, {}, repairable=True))
     for n in baseline:
         if n not in parts and not inset(n):
