@@ -12,24 +12,29 @@
   "t2_texture_size": 2048,
   "seed": 1234,
   "device": "gpu",
-  "gpu_attempt": 2
+  "gpu_attempt": 3
  },
  "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted",
- "create_tries": [],
+ "create_tries": [
+  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n"
+ ],
  "cloud": "COMMUNITY",
- "pod_id": "6o4xwxa3z0g8ng",
+ "pod_id": "rmhv3jbf96ilxe",
  "gpu": "NVIDIA A100 80GB PCIe",
  "usd_per_hour": 1.19,
- "job_uploaded_s": 33.8,
+ "job_uploaded_s": 156.9,
  "image_encoder": "camenduru/dinov3-vitl16-pretrain-lvd1689m",
  "background_remover": "ZhengPeng7/BiRefNet",
  "image_encoder_upstream": "facebook/dinov3-vitl16-pretrain-lvd1689m",
  "background_remover_upstream": "briaai/RMBG-2.0",
- "pod_total_s": 419.6,
+ "pod_total_s": 302.4,
  "status": "failed",
- "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 189, in <module>\n    main()\n  File \"/pod_job.py\", line 88, in main\n    pod_trellis2.run(job, jd, OUT, status, log, sh, meta)\n  File \"/job/pod_trellis2.py\", line 72, in run\n    sh('git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout %s && git -C /t2 submodule update --init --recursive' % T2_COMMIT)\n  File \"/pod_job.py\", line 57, in sh\n    raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))\nRuntimeError: command failed (137): git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout 75fbf0183001ed9876c8dbb35de6b68552ee08bd && git -C /t2 submodule update --init --recursive\n",
+ "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 189, in <module>\n    main()\n  File \"/pod_job.py\", line 88, in main\n    pod_trellis2.run(job, jd, OUT, status, log, sh, meta)\n  File \"/job/pod_trellis2.py\", line 72, in run\n    sh('git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout %s' % T2_COMMIT)\n  File \"/pod_job.py\", line 57, in sh\n    raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))\nRuntimeError: command failed (128): git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout 75fbf0183001ed9876c8dbb35de6b68552ee08bd\n",
  "pod_deleted": true,
- "pod_lifetime_s": 436.8,
- "cost_usd_estimate": 0.1444,
- "finished_utc": "2026-11-04T11:38:18Z"
+ "pod_lifetime_s": 450.7,
+ "cost_usd_estimate": 0.149,
+ "finished_utc": "2026-11-04T11:47:27Z"
 }

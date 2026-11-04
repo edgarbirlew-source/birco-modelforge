@@ -1,68 +1,47 @@
 [    0.0] STATUS running unpacking job
 [    0.0] STATUS running waiting for job upload
-[   28.0] STATUS running unpacking job
-[   28.0] STATUS running checking TRELLIS.2 weights
-[   28.0] $ pip install -q "huggingface_hub>=0.34,<1.0" safetensors
-[   34.7] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[   22.0] STATUS running unpacking job
+[   22.0] STATUS running checking TRELLIS.2 weights
+[   22.0] $ pip install -q "huggingface_hub>=0.34,<1.0" safetensors
+[   28.7] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
 
 [notice] A new release of pip is available: 24.2 -> 26.3
 [notice] To update, run: python -m pip install --upgrade pip
 
-[   34.7] $ python /job/pod_trellis2.py check
-[  174.5] 
+[   28.7] $ python /job/pod_trellis2.py check
+[  298.3] 
 Fetching 22 files:   0%|          | 0/22 [00:00<?, ?it/s]
-Fetching 22 files:  36%|███▋      | 8/22 [00:00<00:01,  9.38it/s]
-Fetching 22 files:  45%|████▌     | 10/22 [00:20<00:24,  2.00s/it]
-Fetching 22 files:  50%|█████     | 11/22 [01:22<01:22,  7.50s/it]
-Fetching 22 files:  55%|█████▍    | 12/22 [01:22<01:08,  6.89s/it]
-Fetching 22 files:  59%|█████▉    | 13/22 [01:28<01:01,  6.84s/it]
-Fetching 22 files:  68%|██████▊   | 15/22 [01:29<00:41,  5.94s/it]
-Fetching 22 files:  73%|███████▎  | 16/22 [01:40<00:37,  6.25s/it]
-Fetching 22 files:  77%|███████▋  | 17/22 [01:45<00:31,  6.20s/it]
-Fetching 22 files:  82%|████████▏ | 18/22 [01:59<00:26,  6.64s/it]
-Fetching 22 files:  86%|████████▋ | 19/22 [02:02<00:19,  6.44s/it]
-Fetching 22 files:  91%|█████████ | 20/22 [02:05<00:12,  6.26s/it]
-Fetching 22 files:  95%|█████████▌| 21/22 [02:06<00:06,  6.02s/it]
-Fetching 22 files: 100%|██████████| 22/22 [02:06<00:00,  5.76s/it]
-Fetching 22 files: 100%|██████████| 22/22 [02:06<00:00,  5.76s/it]
+Fetching 22 files:  36%|███▋      | 8/22 [00:00<00:01, 13.39it/s]
+Fetching 22 files:  45%|████▌     | 10/22 [00:19<00:23,  2.00s/it]
+Fetching 22 files:  50%|█████     | 11/22 [01:23<01:23,  7.61s/it]
+Fetching 22 files:  55%|█████▍    | 12/22 [01:23<01:09,  6.99s/it]
+Fetching 22 files:  59%|█████▉    | 13/22 [01:24<00:58,  6.47s/it]
+Fetching 22 files:  64%|██████▎   | 14/22 [01:24<00:48,  6.04s/it]
+Fetching 22 files:  68%|██████▊   | 15/22 [01:24<00:39,  5.64s/it]
+Fetching 22 files:  73%|███████▎  | 16/22 [01:46<00:39,  6.66s/it]
+Fetching 22 files:  77%|███████▋  | 17/22 [02:14<00:39,  7.88s/it]
+Fetching 22 files:  82%|████████▏ | 18/22 [02:17<00:30,  7.66s/it]
+Fetching 22 files:  86%|████████▋ | 19/22 [02:31<00:23,  7.98s/it]
+Fetching 22 files:  91%|█████████ | 20/22 [02:56<00:17,  8.82s/it]
+Fetching 22 files:  95%|█████████▌| 21/22 [03:18<00:09,  9.47s/it]
+Fetching 22 files: 100%|██████████| 22/22 [03:28<00:00,  9.48s/it]
+Fetching 22 files: 100%|██████████| 22/22 [03:28<00:00,  9.48s/it]
 
-[  174.5] model choice: {'image_encoder': 'camenduru/dinov3-vitl16-pretrain-lvd1689m', 'background_remover': 'ZhengPeng7/BiRefNet', 'image_encoder_upstream': 'facebook/dinov3-vitl16-pretrain-lvd1689m', 'background_remover_upstream': 'briaai/RMBG-2.0'}
-[  174.5] STATUS running installing TRELLIS.2
-[  174.5] $ git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout 75fbf0183001ed9876c8dbb35de6b68552ee08bd && git -C /t2 submodule update --init --recursive
-[  419.6] Cloning into '/t2'...
-Note: switching to '75fbf0183001ed9876c8dbb35de6b68552ee08bd'.
+[  298.3] model choice: {'image_encoder': 'camenduru/dinov3-vitl16-pretrain-lvd1689m', 'background_remover': 'ZhengPeng7/BiRefNet', 'image_encoder_upstream': 'facebook/dinov3-vitl16-pretrain-lvd1689m', 'background_remover_upstream': 'briaai/RMBG-2.0'}
+[  298.3] STATUS running installing TRELLIS.2
+[  298.3] $ git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout 75fbf0183001ed9876c8dbb35de6b68552ee08bd
+[  302.4] Cloning into '/t2'...
+fatal: unable to access 'https://github.com/microsoft/TRELLIS.2/': Could not resolve host: github.com
 
-You are in 'detached HEAD' state. You can look around, make experimental
-changes and commit them, and you can discard any commits you make in this
-state without impacting any branches by switching back to a branch.
-
-If you want to create a new branch to retain commits you create, you may
-do so (now or later) by using -c with the switch command. Example:
-
-  git switch -c <new-branch-name>
-
-Or undo this operation with:
-
-  git switch -
-
-Turn off this advice by setting config variable advice.detachedHead to false
-
-HEAD is now at 75fbf01 Merge pull request #166 from microsoft/copilot/fix-failing-github-actions-job
-Submodule 'o-voxel/third_party/eigen' (https://gitlab.com/libeigen/eigen.git) registered for path 'o-voxel/third_party/eigen'
-Cloning into '/t2/o-voxel/third_party/eigen'...
-error: clone died of signal 9
-fatal: clone of 'https://gitlab.com/libeigen/eigen.git' into submodule path '/t2/o-voxel/third_party/eigen' failed
-Killed
-
-[  419.6] Traceback (most recent call last):
+[  302.4] Traceback (most recent call last):
   File "/pod_job.py", line 189, in <module>
     main()
   File "/pod_job.py", line 88, in main
     pod_trellis2.run(job, jd, OUT, status, log, sh, meta)
   File "/job/pod_trellis2.py", line 72, in run
-    sh('git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout %s && git -C /t2 submodule update --init --recursive' % T2_COMMIT)
+    sh('git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout %s' % T2_COMMIT)
   File "/pod_job.py", line 57, in sh
     raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))
-RuntimeError: command failed (137): git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout 75fbf0183001ed9876c8dbb35de6b68552ee08bd && git -C /t2 submodule update --init --recursive
+RuntimeError: command failed (128): git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout 75fbf0183001ed9876c8dbb35de6b68552ee08bd
 
-[  419.6] STATUS failed error
+[  302.4] STATUS failed error
