@@ -38,9 +38,9 @@ def readable(repo, files=('config.json',)):
         return False
 
 
-def run(job, jd, OUT, status, log, sh, meta):
-    status('checking TRELLIS.2 weights')
-    sh('pip install -q "huggingface_hub>=0.34" safetensors')
+def check():
+    """Downloads the weights and picks readable copies of the gated models. Runs in its own Python process: the
+    later installs upgrade huggingface_hub, and a copy already imported here would then break transformers."""
     from huggingface_hub import snapshot_download
     snapshot_download('microsoft/TRELLIS.2-4B', local_dir=WD)
     cfg = json.load(open(WD + '/pipeline.json'))
@@ -49,20 +49,30 @@ def run(job, jd, OUT, status, log, sh, meta):
     want_r = a['rembg_model']['args'].get('model_name')
     dino = next((m for m in [want_d] + [m for m in DINO if m != want_d] if readable(m, ('config.json', 'model.safetensors'))), None)
     rembg = next((m for m in [want_r] + [m for m in REMBG if m != want_r] if m and readable(m)), None)
-    log('image encoder: wanted %s, using %s; background remover: wanted %s, using %s' % (want_d, dino, want_r, rembg))
-    if not dino:
-        raise RuntimeError('no readable copy of the DINOv3 image encoder (%s)' % ', '.join(DINO))
-    a['image_cond_model']['args']['model_name'] = dino
+    if dino:
+        a['image_cond_model']['args']['model_name'] = dino
     if rembg:
         a['rembg_model']['args']['model_name'] = rembg
     json.dump(cfg, open(WD + '/pipeline.json', 'w'), indent=1)
-    meta.update(image_encoder=dino, background_remover=rembg, image_encoder_upstream=want_d)
+    json.dump(dict(image_encoder=dino, background_remover=rembg, image_encoder_upstream=want_d, background_remover_upstream=want_r),
+              open(WD + '/check.json', 'w'))
+
+
+def run(job, jd, OUT, status, log, sh, meta):
+    status('checking TRELLIS.2 weights')
+    sh('pip install -q "huggingface_hub>=0.34,<1.0" safetensors')
+    sh('python %s check' % os.path.abspath(__file__))
+    c = json.load(open(WD + '/check.json'))
+    log('model choice: %s' % c)
+    if not c['image_encoder']:
+        raise RuntimeError('no readable copy of the DINOv3 image encoder (%s)' % ', '.join(DINO))
+    meta.update(c)
 
     status('installing TRELLIS.2')
     sh('git clone https://github.com/microsoft/TRELLIS.2 /t2 && git -C /t2 checkout %s && git -C /t2 submodule update --init --recursive' % T2_COMMIT)
     sh('pip install -q torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124')
     sh('pip install -q imageio imageio-ffmpeg tqdm easydict opencv-python-headless ninja trimesh "transformers>=4.56,<5" '
-       'pandas lpips zstandard kornia timm "numpy<2.3" ' + FLASH_WHL)
+       'pandas lpips zstandard kornia timm "numpy<2.3" "huggingface_hub>=0.34,<1.0" ' + FLASH_WHL)
     sh('pip install -q git+https://github.com/EasternJournalist/utils3d.git@9a4eb15e4021b67b12c460c7057d642626897ec8')
     import subprocess
     cap = subprocess.run('python -c "import torch;print(\'%d.%d\' % torch.cuda.get_device_capability(0))"', shell=True,
@@ -137,3 +147,9 @@ def run(job, jd, OUT, status, log, sh, meta):
     meta['trellis2'] = results
     if not any('error' not in r for r in results):
         raise RuntimeError('TRELLIS.2 produced no mesh')
+
+
+if __name__ == '__main__':
+    import sys
+    if sys.argv[1:] == ['check']:
+        check()
