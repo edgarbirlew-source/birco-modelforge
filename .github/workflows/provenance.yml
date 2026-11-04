@@ -1,0 +1,23 @@
+name: provenance (MF-R003)
+
+# Runs the provenance test on every PR into integration or main: no dimension may rest on an AI-derived basis.
+# Pure Python, standard library only, no secrets, no paid service.
+on:
+  pull_request:
+    branches: [integration, main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  provenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: provenance_test.py
+        run: python tests/provenance_test.py

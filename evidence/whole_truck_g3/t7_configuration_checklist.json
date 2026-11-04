@@ -1,0 +1,291 @@
+[
+ {
+  "item": "crew cab, four doors",
+  "components": [
+   "front_door_R",
+   "rear_door_R"
+  ],
+  "traced_landmarks": {
+   "front_door_handle": "two_views",
+   "rear_door_handle": "two_views",
+   "b_pillar_gap_at_handle": "two_views"
+  },
+  "state": "present, traced to photo marks",
+  "component_evidence": {
+   "front_door_R": {
+    "measured": 1.0
+   },
+   "rear_door_R": {
+    "measured": 1.0
+   }
+  }
+ },
+ {
+  "item": "dual rear wheels (DRW) and dually flares",
+  "components": [
+   "tyre_Router_R",
+   "tyre_Rinner_R",
+   "flare_rear_R"
+  ],
+  "traced_landmarks": {
+   "rear_flare_side_marker": "two_views",
+   "rear_mudflap_front_bottom": "two_views"
+  },
+  "state": "present, traced to photo marks",
+  "component_evidence": {
+   "tyre_Router_R": {
+    "measured": 1.0
+   },
+   "tyre_Rinner_R": {
+    "inferred": 1.0
+   },
+   "flare_rear_R": {
+    "inferred": 0.5,
+    "measured": 0.5
+   }
+  }
+ },
+ {
+  "item": "camper shell (2024 configuration)",
+  "components": [
+   "camper_shell"
+  ],
+  "traced_landmarks": {
+   "shell_window_front_top": "one_view_assumption",
+   "shell_window_rear_bottom": "one_view_assumption"
+  },
+  "state": "present, traced to photo marks",
+  "component_evidence": {
+   "camper_shell": {
+    "inferred": 0.778,
+    "unknown": 0.222
+   }
+  }
+ },
+ {
+  "item": "front end: grille, headlamps",
+  "components": [
+   "grille_surround",
+   "headlamp_R"
+  ],
+  "traced_landmarks": {
+   "grille_opening_top_corner": "one_view_symmetric",
+   "headlamp_inner_top": "one_view_assumption",
+   "ford_oval_centre": "one_view_centreline"
+  },
+  "state": "present, traced to photo marks",
+  "component_evidence": {
+   "grille_surround": {
+    "measured": 1.0
+   },
+   "headlamp_R": {
+    "inferred": 0.605,
+    "measured": 0.395
+   }
+  }
+ },
+ {
+  "item": "aftermarket front bumper / bull bar",
+  "components": [
+   "front_bumper",
+   "bullbar"
+  ],
+  "traced_landmarks": {
+   "bumper_top_rear_end": "two_views",
+   "bumper_top_front_corner": "two_views",
+   "bullbar_top_corner": "two_views"
+  },
+  "state": "present, traced to photo marks",
+  "component_evidence": {
+   "front_bumper": {
+    "inferred": 0.667,
+    "measured": 0.333
+   },
+   "bullbar": {
+    "measured": 1.0
+   }
+  }
+ },
+ {
+  "item": "hood louvres (vents)",
+  "components": [
+   "hood_louvre_R1",
+   "hood_louvre_L4"
+  ],
+  "traced_landmarks": {
+   "louvre_front_tip": "two_views",
+   "louvre_rear_tip": "two_views"
+  },
+  "state": "present, traced to photo marks",
+  "component_evidence": {
+   "hood_louvre_R1": {
+    "measured": 1.0
+   },
+   "hood_louvre_L4": {
+    "measured": 1.0
+   }
+  }
+ },
+ {
+  "item": "hood scoop",
+  "components": [
+   "hood_scoop"
+  ],
+  "traced_landmarks": {},
+  "state": "present, NOT traced (inferred or unknown)",
+  "component_evidence": {
+   "hood_scoop": {
+    "inferred": 1.0
+   }
+  }
+ },
+ {
+  "item": "front fenders and flares",
+  "components": [
+   "fender_R",
+   "flare_front_R"
+  ],
+  "traced_landmarks": {
+   "crease_at_headlamp_rear": "two_views",
+   "front_flare_top": "two_views",
+   "fender_badge_text_centre": "two_views"
+  },
+  "state": "present, traced to photo marks",
+  "component_evidence": {
+   "fender_R": {
+    "inferred": 0.25,
+    "measured": 0.75
+   },
+   "flare_front_R": {
+    "measured": 1.0
+   }
+  }
+ },
+ {
+  "item": "roof and cab roof lights",
+  "components": [
+   "roof"
+  ],
+  "traced_landmarks": {
+   "roof_light_centre": "two_views",
+   "roof_light_outer": "two_views"
+  },
+  "state": "present, traced to photo marks",
+  "component_evidence": {
+   "roof": {
+    "inferred": 1.0
+   }
+  }
+ },
+ {
+  "item": "windshield and side glass",
+  "components": [
+   "windshield",
+   "front_door_glass_R",
+   "rear_door_glass_R"
+  ],
+  "traced_landmarks": {
+   "windshield_top_corner": "two_views",
+   "front_window_rear_top": "two_views"
+  },
+  "state": "present, traced to photo marks",
+  "component_evidence": {
+   "windshield": {
+    "measured": 1.0
+   },
+   "front_door_glass_R": {
+    "measured": 1.0
+   },
+   "rear_door_glass_R": {
+    "measured": 1.0
+   }
+  }
+ },
+ {
+  "item": "tow mirrors",
+  "components": [
+   "mirror_R",
+   "mirror_L"
+  ],
+  "traced_landmarks": {
+   "mirror_head_top_rear": "two_views",
+   "mirror_head_bottom_rear": "two_views"
+  },
+  "state": "present, traced to photo marks",
+  "component_evidence": {
+   "mirror_R": {
+    "inferred": 1.0
+   },
+   "mirror_L": {
+    "measured": 1.0
+   }
+  }
+ },
+ {
+  "item": "running boards",
+  "components": [
+   "step_bar_R"
+  ],
+  "traced_landmarks": {
+   "step_bar_front_end": "two_views",
+   "step_bar_rear_end": "two_views"
+  },
+  "state": "present, traced to photo marks",
+  "component_evidence": {
+   "step_bar_R": {
+    "measured": 1.0
+   }
+  }
+ },
+ {
+  "item": "bed and tailgate",
+  "components": [
+   "bed_side_R",
+   "tailgate"
+  ],
+  "traced_landmarks": {
+   "bed_rail_front_top": "two_views",
+   "taillight_top": "one_view_assumption"
+  },
+  "state": "present, traced to photo marks",
+  "component_evidence": {
+   "bed_side_R": {
+    "inferred": 0.833,
+    "measured": 0.167
+   },
+   "tailgate": {
+    "unknown": 1.0
+   }
+  }
+ },
+ {
+  "item": "rear bumper",
+  "components": [
+   "rear_bumper"
+  ],
+  "traced_landmarks": {},
+  "state": "present, NOT traced (inferred or unknown)",
+  "component_evidence": {
+   "rear_bumper": {
+    "unknown": 1.0
+   }
+  }
+ },
+ {
+  "item": "wheels: rims on the tyres (2024 silver)",
+  "components": [
+   "rim_FR",
+   "rim_RR"
+  ],
+  "traced_landmarks": {},
+  "state": "present, NOT traced (inferred or unknown)",
+  "component_evidence": {
+   "rim_FR": {
+    "measured": 1.0
+   },
+   "rim_RR": {
+    "inferred": 1.0
+   }
+  }
+ }
+]
