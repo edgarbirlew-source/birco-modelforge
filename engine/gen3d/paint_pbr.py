@@ -47,7 +47,9 @@ cls[trim] = 'trim'
 wheel = part == 'wheel'; cls[wheel] = 'rubber'
 glassy = (bb - r > 10) & (g - r > 4) & (lum > 35) & (lum < 150) & np.isin(part, ['cab', 'door_front', 'door_rear', 'camper_shell', 'hood', 'bed'])
 cls[glassy] = 'glass'
-cls[(lum > 150) & (sat < 45)] = 'chrome'
+# chrome only on parts that carry bright metal (rims, bumpers, grille, mirrors, steps, lamps): elsewhere a bright grey
+# texel is a baked sky reflection on paint
+cls[(lum > 150) & (sat < 45) & np.isin(part, ['wheel', 'front_bumper', 'rear_bumper', 'grille', 'mirror', 'step_bar', 'headlight'])] = 'chrome'
 cls[(r > 140) & (r - bb > 70)] = 'lens'
 cls[np.isin(part, ['headlight']) & (lum > 90)] = 'lens'
 # open the masks a little so single noisy texels don't flicker between finishes
@@ -74,7 +76,16 @@ Image.fromarray(pv).resize((1024, 1024)).save(prev + '_classes.png')
 key = np.round(P, 6); _, inv = np.unique(key, axis=0, return_inverse=True); inv = inv.ravel()
 fn = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])
 vn = np.zeros((inv.max() + 1, 3)); np.add.at(vn, inv[F].ravel(), np.repeat(fn, 3, 0))
-Nn = vn[inv]; Nn /= np.linalg.norm(Nn, axis=1, keepdims=True) + 1e-12; Nn = Nn.astype(np.float32)
+vn /= np.linalg.norm(vn, axis=1, keepdims=True) + 1e-12
+# Bilateral normal smoothing (env NORMAL_SMOOTH passes, default 0): averages each normal with its neighbours that
+# face within ~35 degrees, so small surface ripples stop breaking up reflections while creases and panel edges stay.
+for _ in range(int(os.environ.get('NORMAL_SMOOTH', '0'))):
+    ei = np.r_[inv[F][:, [0, 1]], inv[F][:, [1, 2]], inv[F][:, [2, 0]]]
+    w = ((vn[ei[:, 0]] * vn[ei[:, 1]]).sum(1) > 0.82).astype(float)
+    acc_ = vn.copy()
+    np.add.at(acc_, ei[:, 0], vn[ei[:, 1]] * w[:, None]); np.add.at(acc_, ei[:, 1], vn[ei[:, 0]] * w[:, None])
+    vn = acc_ / (np.linalg.norm(acc_, axis=1, keepdims=True) + 1e-12)
+Nn = vn[inv].astype(np.float32)
 # Faces are split into three materials: paint (colour and finish picked in the viewer), glass (one clean tinted
 # glass material) and everything else (the textured material). A face's class is a vote over seven points of its
 # UV triangle, then smoothed over neighbouring faces on the mesh, then islands under ISLAND faces are absorbed by
@@ -87,6 +98,39 @@ fcls = cls[py, px]                                                              
 score = {c: (fcls == c).mean(1) for c in ('paint', 'glass')}
 # The windshield is hard to tell from black paint by colour, so it is also found by shape: cab faces above the
 # hood line that face forward and up (G3 frame: y up, front toward -z).
+# Optional reference assembly (env GLASS_REF, e.g. G3): side faces inside the outline of the reference's door glass,
+# seen from the side, are glass whatever their colour (the outline is matched in height and length only, so a
+# window that sits a few cm in or out still counts). Generators bake sky reflections into windows and paint alike.
+if os.environ.get('GLASS_REF'):
+    from PIL import ImageDraw as _D
+    ref = trimesh.load(os.environ['GLASS_REF'])
+    fnr = np.cross(Pw[F[:, 1]] - Pw[F[:, 0]], Pw[F[:, 2]] - Pw[F[:, 0]]); fnr /= np.linalg.norm(fnr, axis=1, keepdims=True) + 1e-12
+    cw = Pw[F].mean(1); on = np.zeros(len(F), bool); RES = 0.01
+    flum = CC[py, px].astype(float).mean(-1).mean(1)                 # face brightness: mean over its seven sample texels
+    for nn in ref.graph.nodes_geometry:
+        T_, gname = ref.graph[nn]
+        if 'door_glass' not in nn and 'door_glass' not in gname:
+            continue
+        mm = ref.geometry[gname].copy(); mm.apply_transform(T_)
+        lo2 = mm.vertices[:, [2, 1]].min(0) - 0.05; hi2 = mm.vertices[:, [2, 1]].max(0) + 0.05
+        W_, H_ = np.ceil((hi2 - lo2) / RES).astype(int) + 1
+        im_ = Image.new('L', (int(W_), int(H_)), 0); dr_ = _D.Draw(im_)
+        for t in mm.vertices[mm.faces][:, :, [2, 1]]:
+            dr_.polygon([tuple((q - lo2) / RES) for q in t], fill=255)
+        m0 = np.asarray(im_) > 0
+        core = ndimage.binary_erosion(m0, iterations=2)          # 2 cm inside the reference outline: glass
+        wide = ndimage.binary_dilation(m0, iterations=5)         # up to 5 cm outside it: glass if brighter than the paint
+        side = np.sign(mm.vertices[:, 0].mean())
+        q = ((cw[:, [2, 1]] - lo2) / RES).astype(int); ok = (q[:, 0] >= 0) & (q[:, 0] < W_) & (q[:, 1] >= 0) & (q[:, 1] < H_)
+        sel = (np.sign(cw[:, 0]) == side) & (fnr[:, 0] * side > 0.5)
+        hc = np.zeros(len(F), bool); hc[ok] = core[q[ok, 1], q[ok, 0]]
+        hw = np.zeros(len(F), bool); hw[ok] = wide[q[ok, 1], q[ok, 0]]
+        below = sel & ~hw & (cw[:, 1] < cw[hc & sel, 1].min() if (hc & sel).any() else False) & (np.abs(cw[:, 2] - cw[hc & sel, 2].mean()) < 0.5 if (hc & sel).any() else False)
+        paint_lum = np.median(flum[below]) if below.sum() > 50 else np.median(flum[hc & sel]) if (hc & sel).any() else 0
+        on |= sel & (hc | (hw & (flum > paint_lum + 12)))
+    score['glass'] = np.where(on, 1.0, np.where(lab == names.index('camper_shell'), score['glass'], 0.0)) if 'camper_shell' in names else np.where(on, 1.0, 0.0)
+    score['paint'][on] = 0.0
+    print('door glass faces from the reference outline', int(on.sum()))
 if 'cab' in names and 'hood' in names:
     fnw = np.cross(Pw[F[:, 1]] - Pw[F[:, 0]], Pw[F[:, 2]] - Pw[F[:, 0]]); fnw /= np.linalg.norm(fnw, axis=1, keepdims=True) + 1e-12
     cw = Pw[F].mean(1); hood_top = np.percentile(cw[lab == names.index('hood'), 1], 95)
@@ -127,7 +171,8 @@ pmask = cls == 'paint'; pm_rgb = C[pmask].mean(0).astype(np.float32)          # 
 lum = C.astype(np.float32).mean(-1)
 wsum = ndimage.gaussian_filter(pmask.astype(np.float32), 24) + 1e-3
 low = ndimage.gaussian_filter(np.where(pmask, lum, 0), 24) / wsum                # paint-only large-scale shading
-DET = 200 + np.clip((lum - low) * 0.8, -70, 30) + np.clip(low - pm_rgb.mean(), -30, 30) * 0.25
+DK = float(os.environ.get('DETAIL', '0.8'))   # how much of the texture's small shading detail the paint keeps
+DET = 200 + np.clip((lum - low) * DK, -70, 30) + np.clip(low - pm_rgb.mean(), -30, 30) * 0.25 * DK
 DET = np.repeat(DET[..., None], 3, -1)                                           # luminance only, so any colour works
 base_paint = '#16171a'   # Agate Black; the viewer sets colour = picked colour / 0.58 so the detail map's mean shows the picked colour
 # non-paint colour texture unchanged
@@ -139,11 +184,26 @@ blobs = []; bvs = []; accs = []
 def blob(data, target=None):
     off = sum(len(x) for x in blobs); blobs.append(data + b'\0' * (-len(data) % 4))
     bvs.append(dict(buffer=0, byteOffset=off, byteLength=len(data), **({'target': target} if target else {}))); return len(bvs) - 1
-def accessor(arr, typ, ctype, target):
-    a = dict(bufferView=blob(arr.tobytes(), target), componentType=ctype, count=len(arr), type=typ)
-    if typ == 'VEC3' and ctype == 5126: a.update(min=arr.min(0).tolist(), max=arr.max(0).tolist())
+def accessor(arr, typ, ctype, target, normalized=False):
+    data = arr.tobytes()
+    if target == 34962 and arr.itemsize * arr.shape[1] % 4:          # vertex attributes need 4-byte strides
+        pad = np.zeros((len(arr), (4 - arr.itemsize * arr.shape[1] % 4) // arr.itemsize), arr.dtype); arr = np.c_[arr, pad]
+        a = dict(bufferView=blob(arr.tobytes(), target), componentType=ctype, count=len(arr), type=typ)
+        bvs[a['bufferView']]['byteStride'] = arr.itemsize * arr.shape[1]
+    else:
+        a = dict(bufferView=blob(data, target), componentType=ctype, count=len(arr), type=typ)
+    if normalized: a['normalized'] = True
+    if typ == 'VEC3' and target == 34962 and not normalized or (typ == 'VEC3' and ctype == 5122):
+        a.update(min=arr[:, :3].min(0).tolist(), max=arr[:, :3].max(0).tolist())
     accs.append(a); return len(accs) - 1
-aP = accessor(P.astype(np.float32), 'VEC3', 5126, 34962); aN = accessor(Nn, 'VEC3', 5126, 34962); aT = accessor(UV.astype(np.float32), 'VEC2', 5126, 34962)
+# KHR_mesh_quantization keeps the file small enough for the page: positions as 16-bit integers (dequantised by the
+# mesh node's matrix, under 0.1 mm here), normals as 8-bit, texture coordinates as 16-bit (1/65535 of the texture).
+plo, phi = P.min(0), P.max(0); pscale = np.maximum(phi - plo, 1e-9) / 65534.0
+Pq = np.round((P - plo) / pscale - 32767).astype(np.int16)
+DQ = np.eye(4); DQ[:3, :3] = np.diag(pscale); DQ[:3, 3] = plo + 32767 * pscale
+aP = accessor(Pq, 'VEC3', 5122, 34962)
+aN = accessor(np.round(Nn * 127).astype(np.int8), 'VEC3', 5120, 34962, normalized=True)
+aT = accessor(np.round(np.clip(UV, 0, 1) * 65535).astype(np.uint16), 'VEC2', 5123, 34962, normalized=True)
 aI0, aI1, aI2 = [accessor(F[fclass == k].astype(np.uint32).ravel(), 'SCALAR', 5125, 34963) for k in (0, 1, 2)]
 imgs = [dict(bufferView=blob(jpg(C)), mimeType='image/jpeg'), dict(bufferView=blob(png(ORM)), mimeType='image/png'),
         dict(bufferView=blob(jpg(DET[::2, ::2], 88)), mimeType='image/jpeg')]
@@ -154,8 +214,8 @@ mats = [dict(name='paint_glass_chrome_rubber', pbrMetallicRoughness=dict(baseCol
              metallicFactor=FIN['paint'][2], roughnessFactor=FIN['paint'][1]), extensions=dict(KHR_materials_clearcoat=dict(clearcoatFactor=1.0, clearcoatRoughnessFactor=0.03))),
         dict(name='glass', pbrMetallicRoughness=dict(baseColorFactor=[0.012, 0.016, 0.022, 1.0], metallicFactor=0.0, roughnessFactor=0.05),
              extensions=dict(KHR_materials_clearcoat=dict(clearcoatFactor=1.0, clearcoatRoughnessFactor=0.02)))]
-G = dict(asset=dict(version='2.0', generator='ModelForge paint_pbr'), extensionsUsed=['KHR_materials_clearcoat'], scene=0, scenes=[dict(nodes=[1])],
-         nodes=[dict(name='generated_mesh', mesh=0), dict(name=j['nodes'][1].get('name', 'root'), matrix=j['nodes'][1]['matrix'], children=[0])],
+G = dict(asset=dict(version='2.0', generator='ModelForge paint_pbr'), extensionsUsed=['KHR_materials_clearcoat', 'KHR_mesh_quantization'], extensionsRequired=['KHR_mesh_quantization'], scene=0, scenes=[dict(nodes=[1])],
+         nodes=[dict(name='generated_mesh', mesh=0, matrix=DQ.T.ravel().tolist()), dict(name=j['nodes'][1].get('name', 'root'), matrix=j['nodes'][1]['matrix'], children=[0])],
          meshes=[dict(name='truck', primitives=[dict(attributes=attrs, indices=aI0, material=0), dict(attributes=attrs, indices=aI1, material=1),
                                                     dict(attributes=attrs, indices=aI2, material=2)])],
          materials=mats, textures=[dict(source=0), dict(source=1), dict(source=2)], images=imgs, accessors=accs, bufferViews=bvs)
