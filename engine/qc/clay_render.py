@@ -92,7 +92,17 @@ CLOSE = {'grille': ((0.7, 0.75, -3.4), (0.0, 0.6, -0.85)), 'headlamp': ((1.7, 0.
          # different candidates are compared through exactly the same camera
          'v_front': ((0.0, 0.95, -7.2), (0.0, 0.8, -0.6)), 'v_front34': ((5.6, 2.4, -5.2), (0.0, 0.8, 1.4)),
          'v_side': ((11.5, 1.0, 2.25), (0.0, 0.9, 2.25)), 'v_rear34': ((-5.6, 2.6, 10.6), (0.0, 0.8, 2.6)),
-         'v_top': ((0.01, 13.5, 2.25), (0.0, 0.0, 2.25))}
+         'v_top': ((0.01, 13.5, 2.25), (0.0, 0.0, 2.25)),
+         # C6 close-ups of the owner-marked areas (windshield, A-pillars, roof trim, cab/shell gap, flare ends, mirrors)
+         'ws_front': ((0.0, 1.75, -2.2), (0.0, 1.22, 0.8)), 'ws_34_R': ((2.0, 1.9, -1.0), (0.35, 1.22, 0.85)),
+         'ws_34_L': ((-2.0, 1.9, -1.0), (-0.35, 1.22, 0.85)), 'ws_top': ((0.01, 3.6, 0.6), (0.0, 1.2, 0.8)),
+         'roof_R': ((2.3, 2.3, 0.4), (0.7, 1.45, 1.6)), 'cab_shell_R': ((2.3, 1.7, 2.85), (0.6, 1.2, 2.85)),
+         'cab_shell_top': ((0.01, 3.6, 2.85), (0.0, 1.2, 2.85)), 'cab_shell_L': ((-2.3, 1.7, 2.85), (-0.6, 1.2, 2.85)),
+         'flare_R_rear': ((2.4, 0.75, 1.3), (1.05, 0.40, 0.45)), 'flare_L_rear': ((-2.4, 0.75, 1.3), (-1.05, 0.40, 0.45)),
+         'mirror_R': ((2.4, 1.45, -0.3), (1.12, 1.0, 0.85)), 'mirror_R_back': ((2.2, 1.6, 2.6), (1.12, 1.0, 0.85)),
+         'mirror_L': ((-2.4, 1.45, -0.3), (-1.12, 1.0, 0.85)), 'lamp_top_L': ((-1.7, 1.35, -1.7), (-0.8, 0.78, -0.55)),
+         'lamp_low_R': ((1.6, 0.42, -1.9), (0.82, 0.45, -0.6)), 'lamp_low_L': ((-1.6, 0.42, -1.9), (-0.82, 0.45, -0.6)),
+         'apillar_R': ((1.9, 1.7, 0.25), (0.86, 1.33, 1.0)), 'apillar_L': ((-1.9, 1.7, 0.25), (-0.86, 1.33, 1.0))}
 if os.environ.get('CLOSE_ONLY'):   # comma list: render only these close-ups
     CLOSE = {k: v for k, v in CLOSE.items() if k in os.environ['CLOSE_ONLY'].split(',')}
 if os.environ.get('HIDE_MAT'):

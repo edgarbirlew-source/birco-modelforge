@@ -1,7 +1,12 @@
 # BIRCO ModelForge: status (updated 2026-11-03, AI image-to-3D generator core)
 
 STATUS:
-- 2026-11-04, F-350 CANDIDATE C5, IDENTITY-LOCKED FRONT END (prototype, NOT APPROVED, game unchanged): docs/F350_C5.md,
+- 2026-11-04, F-350 CANDIDATE C6, OWNER-MARKED CORRECTIONS ON C5 (prototype, NOT APPROVED, game unchanged): docs/F350_C6.md,
+  evidence/f350_correction/c6/. Built from the C5 file by engine/hardsurface/f350_c6.py (reversible). Windshield moved to its
+  two-view corners with plan curvature, seal and wipers; mirrors from two-view traces; cab-shell frame removed; roof lights
+  on their marks; headlight-area gaps closed; flare leg seated on a restored fender corner. Landmarks over 10 cm 10 -> 6,
+  deep overlaps 3 -> 1 (mesh_audit now checks both directions), 0 open edges, LOD0 48,798 accepted by car-game's loader.
+- 2026-11-04, F-350 CANDIDATE C5 (owner: very close, not approved 20:45Z), IDENTITY-LOCKED FRONT END (prototype, NOT APPROVED, game unchanged): docs/F350_C5.md,
   evidence/f350_correction/c5/. Owner rejected C4 (Defender/generic-SUV drift). C5 is built on Candidate C Cleaned; C4 is kept
   only for comparison (evidence/f350_correction/c4/, code at ac30a01). Hood, grille, cab, wheels, fenders and bed locked.
   Headlamps and bumper rebuilt from points traced on both photos (engine/qc/photo_trace.py). Photo A IoU 0.927 (Cleaned 0.894),

@@ -68,16 +68,20 @@ for i, (ka, na, ma) in enumerate(closed):
     for kb, nb, mb in closed[i + 1:]:
         if ka == kb: continue
         if not np.all(ma.bounds[0] < mb.bounds[1]) or not np.all(mb.bounds[0] < ma.bounds[1]): continue
-        p, _ = trimesh.sample.sample_surface_even(ma, 300, seed=1)
-        try:
-            inside = mb.contains(p)
-        except Exception:
-            continue
-        frac = float(inside.mean())
-        if frac > 0.02:
-            _, d, _ = trimesh.proximity.closest_point(mb, p[inside])   # how deep the inside samples sit
-            pen.append(dict(a=na, b=nb, frac_a_inside_b=round(frac, 3), max_depth_mm=round(float(d.max()) * 1000, 1),
-                            kind='seated contact (<= 12 mm)' if d.max() <= 0.012 else 'intersection'))
+        best = None
+        for (xa, ya, mx), (xb, yb, my) in (((ka, na, ma), (kb, nb, mb)), ((kb, nb, mb), (ka, na, ma))):   # both directions:
+            p, _ = trimesh.sample.sample_surface_even(mx, 300, seed=1)                                        # the result does not
+            try:                                                                                              # depend on part order
+                inside = my.contains(p)
+            except Exception:
+                continue
+            frac = float(inside.mean())
+            if frac > 0.02:
+                _, d, _ = trimesh.proximity.closest_point(my, p[inside])   # how deep the inside samples sit
+                r = dict(a=ya, b=yb, frac_a_inside_b=round(frac, 3), max_depth_mm=round(float(d.max()) * 1000, 1),
+                         kind='seated contact (<= 12 mm)' if d.max() <= 0.012 else 'intersection')
+                if best is None or r['max_depth_mm'] > best['max_depth_mm']: best = r
+        if best: pen.append(best)
 json.dump(dict(source=src, parts=rep, interpenetrations=pen), open(outp + '.json', 'w'), indent=1)
 with open(outp + '.csv', 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
