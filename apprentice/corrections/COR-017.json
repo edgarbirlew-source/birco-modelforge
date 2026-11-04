@@ -25,7 +25,23 @@
  ],
  "rule_change": "see-through probe",
  "test_f350": "R011 on C5 vs C6",
- "test_unseen": null,
+ "test_unseen": [
+  {
+   "rule": "MF-R011",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 275,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
  "confidence": "medium",
  "applicability": "any",
  "limitations": "restoration shape inferred",

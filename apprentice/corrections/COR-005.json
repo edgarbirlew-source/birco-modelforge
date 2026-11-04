@@ -25,7 +25,23 @@
  ],
  "rule_change": "same gap probe",
  "test_f350": "covered by R011 tests",
- "test_unseen": null,
+ "test_unseen": [
+  {
+   "rule": "MF-R011",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 275,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
  "confidence": "medium",
  "applicability": "any",
  "limitations": "detection only",

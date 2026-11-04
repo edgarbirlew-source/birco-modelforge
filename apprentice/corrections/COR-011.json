@@ -27,7 +27,23 @@
  ],
  "rule_change": "overlap check both ways",
  "test_f350": "R009 tests",
- "test_unseen": null,
+ "test_unseen": [
+  {
+   "rule": "MF-R009",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
  "confidence": "high",
  "applicability": "closed parts",
  "limitations": "removal was a design call",

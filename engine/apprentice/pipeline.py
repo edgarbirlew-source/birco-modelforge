@@ -49,6 +49,10 @@ def run(src, dst=None, report=None, baseline=None, change=None, locked=(), repai
             if not mine: continue
             # re-detect just before repairing: an earlier repair may have changed this rule's findings
             cur = [i for i in dets[rid](parts, **ctx) if i['repairable']]
+            if change and rid != 'MF-R013':
+                # with a declared change set, repairs touch only parts inside it; the rest is reported, not edited
+                inset = lambda n: any(fnmatch.fnmatch(n, p) for p in change)
+                cur = [i for i in cur if inset(i.get('mover') or i['parts'][0])]
             if cur: log += fixers[rid](parts, cur, **({'baseline': base} if rid == 'MF-R013' else {}))
     after = inspect(parts, ctx, only) if repair else before
     if dst and repair: geom.save(parts, scene, dst)

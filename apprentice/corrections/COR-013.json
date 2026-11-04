@@ -28,7 +28,23 @@
  ],
  "rule_change": "every pass declares a change set; any other part that differs from the baseline is restored",
  "test_f350": "R013 tests; transfer test",
- "test_unseen": null,
+ "test_unseen": [
+  {
+   "rule": "MF-R013",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
  "confidence": "high",
  "applicability": "any revision of any asset",
  "limitations": "cannot judge whether a change inside the set is good",

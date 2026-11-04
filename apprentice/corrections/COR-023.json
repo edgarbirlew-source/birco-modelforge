@@ -30,7 +30,38 @@
  ],
  "rule_change": "symmetry and attachment checks; the mirror shape itself is traced per vehicle",
  "test_f350": "R014/R016 tests",
- "test_unseen": null,
+ "test_unseen": [
+  {
+   "rule": "MF-R014",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  },
+  {
+   "rule": "MF-R016",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
  "confidence": "medium",
  "applicability": "paired parts",
  "limitations": "head depth inferred",

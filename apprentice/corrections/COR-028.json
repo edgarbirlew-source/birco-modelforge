@@ -27,7 +27,38 @@
  ],
  "rule_change": "facet and knife detectors; refine-before-deform",
  "test_f350": "see C7 report",
- "test_unseen": null,
+ "test_unseen": [
+  {
+   "rule": "MF-R015",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  },
+  {
+   "rule": "MF-R012",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
  "confidence": "medium",
  "applicability": "any",
  "limitations": "",

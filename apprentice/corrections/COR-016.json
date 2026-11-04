@@ -31,7 +31,23 @@
  ],
  "rule_change": "facet detector flags coarse faces on curved panels; the curvature fit itself is not general yet",
  "test_f350": "C6 doc",
- "test_unseen": null,
+ "test_unseen": [
+  {
+   "rule": "MF-R015",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
  "confidence": "medium",
  "applicability": "curved glass",
  "limitations": "plan sag inferred",

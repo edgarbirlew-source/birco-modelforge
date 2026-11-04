@@ -9390,5 +9390,68 @@
  "triangles": {
   "A": 24793,
   "B": 25276
- }
+ },
+ "mesh_metrics": {
+  "open_edges": {
+   "A": 4660,
+   "B": 3589
+  },
+  "knife_edges": {
+   "A": 283,
+   "B": 547
+  },
+  "degenerate": {
+   "A": 0,
+   "B": 0
+  },
+  "needles": {
+   "A": 398,
+   "B": 408
+  }
+ },
+ "parts_worse_by_metric": [
+  {
+   "part": "body_b16008",
+   "metric": "knife_edges",
+   "A": 2,
+   "B": 118
+  },
+  {
+   "part": "body_b16008",
+   "metric": "needles",
+   "A": 14,
+   "B": 19
+  },
+  {
+   "part": "body_99cfde",
+   "metric": "knife_edges",
+   "A": 214,
+   "B": 278
+  },
+  {
+   "part": "body_99cfde",
+   "metric": "needles",
+   "A": 227,
+   "B": 230
+  },
+  {
+   "part": "body_91af5b",
+   "metric": "knife_edges",
+   "A": 1,
+   "B": 47
+  },
+  {
+   "part": "body_dd079a",
+   "metric": "knife_edges",
+   "A": 66,
+   "B": 104
+  },
+  {
+   "part": "body_dd079a",
+   "metric": "needles",
+   "A": 86,
+   "B": 88
+  }
+ ],
+ "note": "rules v1 (7231c89), first unseen run; metrics added afterwards from the saved A/B files"
 }

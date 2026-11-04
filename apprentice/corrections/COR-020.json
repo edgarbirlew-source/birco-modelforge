@@ -29,7 +29,23 @@
  ],
  "rule_change": "pocket and see-through probes",
  "test_f350": "tests F350 origin R011 (6 cells on C5, 0 on C6)",
- "test_unseen": null,
+ "test_unseen": [
+  {
+   "rule": "MF-R011",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 275,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
  "confidence": "medium",
  "applicability": "any",
  "limitations": "closing panel shapes inferred",

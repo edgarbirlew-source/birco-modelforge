@@ -1,0 +1,8135 @@
+{
+ "source": "evidence/apprentice_transfer/hotrod_A.glb",
+ "output": "evidence/apprentice_transfer/hotrod_B.glb",
+ "baseline": null,
+ "change_set": null,
+ "repair": true,
+ "engine_commit": "7672a5e",
+ "seconds": 9.6,
+ "before": [
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "severity": "defect",
+   "count": 347
+  },
+  {
+   "rule": "MF-R007",
+   "category": "stretched_triangles",
+   "severity": "warning",
+   "count": 8
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "severity": "defect",
+   "count": 59
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "severity": "note",
+   "count": 25
+  },
+  {
+   "rule": "MF-R011",
+   "category": "see_through",
+   "severity": "defect",
+   "count": 5
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "severity": "warning",
+   "count": 149
+  }
+ ],
+ "repairs": [
+  {
+   "rule": "MF-R006",
+   "part": "body_53ea69",
+   "loops_filled": 0,
+   "pieces_refused": 33
+  },
+  {
+   "rule": "MF-R006",
+   "part": "body_6760c8",
+   "loops_filled": 5,
+   "pieces_refused": 14
+  },
+  {
+   "rule": "MF-R006",
+   "part": "body_bfd1e6",
+   "loops_filled": 1,
+   "pieces_refused": 9
+  },
+  {
+   "rule": "MF-R006",
+   "part": "body_d50729",
+   "loops_filled": 0,
+   "pieces_refused": 36
+  },
+  {
+   "rule": "MF-R006",
+   "part": "wheel_FL_ed6aac",
+   "loops_filled": 40,
+   "pieces_refused": 1
+  },
+  {
+   "rule": "MF-R006",
+   "part": "wheel_FR_4b8025",
+   "loops_filled": 40,
+   "pieces_refused": 1
+  },
+  {
+   "rule": "MF-R006",
+   "part": "wheel_RL_af4ea1",
+   "loops_filled": 40,
+   "pieces_refused": 1
+  },
+  {
+   "rule": "MF-R006",
+   "part": "wheel_RR_0598e4",
+   "loops_filled": 40,
+   "pieces_refused": 1
+  }
+ ],
+ "after": [
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "severity": "defect",
+   "count": 190
+  },
+  {
+   "rule": "MF-R007",
+   "category": "stretched_triangles",
+   "severity": "warning",
+   "count": 8
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "severity": "defect",
+   "count": 59
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "severity": "note",
+   "count": 25
+  },
+  {
+   "rule": "MF-R011",
+   "category": "see_through",
+   "severity": "defect",
+   "count": 5
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "severity": "warning",
+   "count": 149
+  }
+ ],
+ "owner_review": [
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.681,
+    0.244,
+    -0.571
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.29
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.194,
+    0.405,
+    -1.972
+   ],
+   "measure": {
+    "edges": 19,
+    "perimeter_m": 1.577
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.215,
+    0.404,
+    -1.972
+   ],
+   "measure": {
+    "edges": 15,
+    "perimeter_m": 0.542
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.524,
+    1.182,
+    -0.204
+   ],
+   "measure": {
+    "edges": 8,
+    "perimeter_m": 0.306
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.339,
+    0.729,
+    -1.016
+   ],
+   "measure": {
+    "edges": 8,
+    "perimeter_m": 0.443
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.042,
+    0.303,
+    -1.203
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.168
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.024,
+    1.05,
+    -1.682
+   ],
+   "measure": {
+    "edges": 14,
+    "perimeter_m": 0.779
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.384,
+    0.697,
+    -1.789
+   ],
+   "measure": {
+    "edges": 16,
+    "perimeter_m": 0.619
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.061,
+    1.012,
+    -0.945
+   ],
+   "measure": {
+    "edges": 23,
+    "perimeter_m": 1.022
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.597,
+    1.11,
+    0.13
+   ],
+   "measure": {
+    "edges": 4,
+    "perimeter_m": 0.294
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.038,
+    0.287,
+    -0.323
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.045
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.304,
+    0.466,
+    -0.888
+   ],
+   "measure": {
+    "edges": 11,
+    "perimeter_m": 0.294
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.328,
+    0.468,
+    -0.91
+   ],
+   "measure": {
+    "edges": 5,
+    "perimeter_m": 0.119
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.115,
+    1.251,
+    0.912
+   ],
+   "measure": {
+    "edges": 4,
+    "perimeter_m": 0.749
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.542,
+    1.278,
+    -0.12
+   ],
+   "measure": {
+    "edges": 30,
+    "perimeter_m": 1.584
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.141,
+    0.829,
+    -1.205
+   ],
+   "measure": {
+    "edges": 5,
+    "perimeter_m": 0.124
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.149,
+    0.764,
+    -0.873
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.099
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.37,
+    0.697,
+    -1.791
+   ],
+   "measure": {
+    "edges": 19,
+    "perimeter_m": 0.755
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.021,
+    0.887,
+    -1.521
+   ],
+   "measure": {
+    "edges": 4,
+    "perimeter_m": 0.145
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.013,
+    0.312,
+    -1.788
+   ],
+   "measure": {
+    "edges": 5,
+    "perimeter_m": 0.389
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.296,
+    0.238,
+    -1.789
+   ],
+   "measure": {
+    "edges": 5,
+    "perimeter_m": 0.103
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.047,
+    0.807,
+    -1.771
+   ],
+   "measure": {
+    "edges": 6,
+    "perimeter_m": 0.491
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.461,
+    0.182,
+    0.725
+   ],
+   "measure": {
+    "edges": 8,
+    "perimeter_m": 0.498
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.341,
+    0.514,
+    -1.059
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.061
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.165,
+    0.846,
+    -1.377
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.128
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.307,
+    0.735,
+    -1.279
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.057
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.315,
+    0.734,
+    -1.274
+   ],
+   "measure": {
+    "edges": 4,
+    "perimeter_m": 0.119
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.131,
+    0.826,
+    -1.252
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.18
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.253,
+    0.736,
+    -1.351
+   ],
+   "measure": {
+    "edges": 8,
+    "perimeter_m": 0.31
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.624,
+    1.281,
+    -0.349
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.064
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.362,
+    0.529,
+    -1.785
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.086
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.01,
+    0.689,
+    1.848
+   ],
+   "measure": {
+    "edges": 8,
+    "perimeter_m": 0.221
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.31,
+    0.542,
+    -0.865
+   ],
+   "measure": {
+    "edges": 4,
+    "perimeter_m": 0.139
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.053,
+    0.292,
+    -0.351
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.167
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.02,
+    1.036,
+    -1.264
+   ],
+   "measure": {
+    "edges": 26,
+    "perimeter_m": 1.318
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.198,
+    1.003,
+    -0.971
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.09
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.578,
+    1.305,
+    0.016
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.415
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.594,
+    1.326,
+    0.156
+   ],
+   "measure": {
+    "edges": 4,
+    "perimeter_m": 0.446
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.427,
+    0.697,
+    -1.68
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.07
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.364,
+    0.491,
+    -1.825
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.122
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.014,
+    0.305,
+    -0.685
+   ],
+   "measure": {
+    "edges": 4,
+    "perimeter_m": 0.142
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.013,
+    0.33,
+    -1.603
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.114
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.05,
+    0.317,
+    -1.606
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.2
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.45,
+    0.268,
+    -0.69
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.1
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.318,
+    0.706,
+    -1.236
+   ],
+   "measure": {
+    "edges": 14,
+    "perimeter_m": 0.46
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    -0.259,
+    0.712,
+    -1.42
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.124
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.318,
+    1.387,
+    -0.46
+   ],
+   "measure": {
+    "edges": 5,
+    "perimeter_m": 0.368
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.035,
+    0.345,
+    -0.423
+   ],
+   "measure": {
+    "edges": 65,
+    "perimeter_m": 3.353
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.103,
+    0.42,
+    0.676
+   ],
+   "measure": {
+    "edges": 317,
+    "perimeter_m": 18.227
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.681,
+    0.244,
+    -0.571
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.29
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.194,
+    0.405,
+    -1.972
+   ],
+   "measure": {
+    "edges": 19,
+    "perimeter_m": 1.577
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.215,
+    0.404,
+    -1.972
+   ],
+   "measure": {
+    "edges": 15,
+    "perimeter_m": 0.542
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.054,
+    0.822,
+    -1.218
+   ],
+   "measure": {
+    "edges": 107,
+    "perimeter_m": 3.917
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.115,
+    1.01,
+    -1.185
+   ],
+   "measure": {
+    "edges": 40,
+    "perimeter_m": 1.837
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.546,
+    1.286,
+    -0.128
+   ],
+   "measure": {
+    "edges": 65,
+    "perimeter_m": 3.492
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.018,
+    0.464,
+    -1.717
+   ],
+   "measure": {
+    "edges": 97,
+    "perimeter_m": 5.121
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.038,
+    0.35,
+    -0.295
+   ],
+   "measure": {
+    "edges": 38,
+    "perimeter_m": 1.664
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.339,
+    0.729,
+    -1.016
+   ],
+   "measure": {
+    "edges": 8,
+    "perimeter_m": 0.443
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.726,
+    0.399,
+    1.379
+   ],
+   "measure": {
+    "edges": 57,
+    "perimeter_m": 2.816
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.181,
+    0.441,
+    -0.714
+   ],
+   "measure": {
+    "edges": 21,
+    "perimeter_m": 0.875
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.042,
+    0.303,
+    -1.203
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.168
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.024,
+    1.061,
+    -1.697
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.175
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.317,
+    0.451,
+    -1.821
+   ],
+   "measure": {
+    "edges": 33,
+    "perimeter_m": 1.318
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.384,
+    0.697,
+    -1.789
+   ],
+   "measure": {
+    "edges": 16,
+    "perimeter_m": 0.619
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.119,
+    1.003,
+    -1.205
+   ],
+   "measure": {
+    "edges": 26,
+    "perimeter_m": 1.077
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.19,
+    0.975,
+    -0.947
+   ],
+   "measure": {
+    "edges": 5,
+    "perimeter_m": 0.195
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.103,
+    0.838,
+    -1.431
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.21
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.047,
+    0.912,
+    -0.865
+   ],
+   "measure": {
+    "edges": 10,
+    "perimeter_m": 0.369
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.083,
+    0.987,
+    -0.886
+   ],
+   "measure": {
+    "edges": 4,
+    "perimeter_m": 0.119
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.569,
+    1.122,
+    -0.362
+   ],
+   "measure": {
+    "edges": 7,
+    "perimeter_m": 0.221
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.304,
+    0.466,
+    -0.888
+   ],
+   "measure": {
+    "edges": 11,
+    "perimeter_m": 0.294
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.328,
+    0.468,
+    -0.91
+   ],
+   "measure": {
+    "edges": 5,
+    "perimeter_m": 0.119
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.152,
+    0.833,
+    -1.435
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.118
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.312,
+    0.507,
+    -1.753
+   ],
+   "measure": {
+    "edges": 20,
+    "perimeter_m": 0.702
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.525,
+    1.164,
+    -0.15
+   ],
+   "measure": {
+    "edges": 4,
+    "perimeter_m": 0.192
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.585,
+    1.308,
+    0.075
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.404
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.149,
+    0.764,
+    -0.873
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.099
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.15,
+    0.804,
+    -1.297
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.101
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.37,
+    0.697,
+    -1.791
+   ],
+   "measure": {
+    "edges": 19,
+    "perimeter_m": 0.755
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.119,
+    0.842,
+    -1.363
+   ],
+   "measure": {
+    "edges": 6,
+    "perimeter_m": 0.308
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.013,
+    0.312,
+    -1.788
+   ],
+   "measure": {
+    "edges": 5,
+    "perimeter_m": 0.389
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.296,
+    0.238,
+    -1.789
+   ],
+   "measure": {
+    "edges": 5,
+    "perimeter_m": 0.103
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.048,
+    1.04,
+    -1.709
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.172
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.461,
+    0.182,
+    0.725
+   ],
+   "measure": {
+    "edges": 8,
+    "perimeter_m": 0.498
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.551,
+    1.308,
+    -0.155
+   ],
+   "measure": {
+    "edges": 55,
+    "perimeter_m": 2.685
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.341,
+    0.514,
+    -1.059
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.061
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.121,
+    0.821,
+    -1.521
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.166
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.307,
+    0.735,
+    -1.279
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.057
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.315,
+    0.734,
+    -1.274
+   ],
+   "measure": {
+    "edges": 4,
+    "perimeter_m": 0.119
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.253,
+    0.736,
+    -1.351
+   ],
+   "measure": {
+    "edges": 8,
+    "perimeter_m": 0.31
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.613,
+    1.282,
+    -0.352
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.062
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.585,
+    1.16,
+    -0.366
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.126
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.362,
+    0.529,
+    -1.785
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.086
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.31,
+    0.542,
+    -0.865
+   ],
+   "measure": {
+    "edges": 4,
+    "perimeter_m": 0.139
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.028,
+    0.529,
+    0.99
+   ],
+   "measure": {
+    "edges": 27,
+    "perimeter_m": 1.997
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.198,
+    1.003,
+    -0.971
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.09
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.053,
+    1.006,
+    -0.9
+   ],
+   "measure": {
+    "edges": 4,
+    "perimeter_m": 0.164
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.042,
+    1.032,
+    -1.326
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.109
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.582,
+    1.129,
+    -0.356
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.091
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.578,
+    1.305,
+    0.016
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.415
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.594,
+    1.326,
+    0.156
+   ],
+   "measure": {
+    "edges": 4,
+    "perimeter_m": 0.446
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.608,
+    1.159,
+    -0.347
+   ],
+   "measure": {
+    "edges": 6,
+    "perimeter_m": 0.206
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.646,
+    1.243,
+    -0.335
+   ],
+   "measure": {
+    "edges": 5,
+    "perimeter_m": 0.107
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.427,
+    0.697,
+    -1.68
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.07
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.364,
+    0.491,
+    -1.825
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.122
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.013,
+    0.33,
+    -1.603
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.114
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.05,
+    0.317,
+    -1.606
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.2
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.175,
+    0.806,
+    -1.502
+   ],
+   "measure": {
+    "edges": 6,
+    "perimeter_m": 0.206
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.197,
+    0.811,
+    -1.39
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.134
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.318,
+    0.706,
+    -1.236
+   ],
+   "measure": {
+    "edges": 14,
+    "perimeter_m": 0.46
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.259,
+    0.712,
+    -1.42
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.124
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.027,
+    0.816,
+    -1.576
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.156
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.457,
+    0.166,
+    1.512
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.103
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.556,
+    1.189,
+    -0.357
+   ],
+   "measure": {
+    "edges": 38,
+    "perimeter_m": 1.341
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.645,
+    1.225,
+    -0.333
+   ],
+   "measure": {
+    "edges": 8,
+    "perimeter_m": 0.216
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.54,
+    1.23,
+    -0.116
+   ],
+   "measure": {
+    "edges": 30,
+    "perimeter_m": 1.085
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.582,
+    1.385,
+    0.05
+   ],
+   "measure": {
+    "edges": 36,
+    "perimeter_m": 2.427
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    0.528,
+    1.281,
+    -0.29
+   ],
+   "measure": {
+    "edges": 32,
+    "perimeter_m": 1.138
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    0.733,
+    0.821,
+    1.355
+   ],
+   "measure": {
+    "edges": 9,
+    "perimeter_m": 0.47
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.764,
+    0.822,
+    1.357
+   ],
+   "measure": {
+    "edges": 6,
+    "perimeter_m": 0.364
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    0.554,
+    1.186,
+    -0.369
+   ],
+   "measure": {
+    "edges": 12,
+    "perimeter_m": 0.361
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.019,
+    0.825,
+    -1.244
+   ],
+   "measure": {
+    "edges": 87,
+    "perimeter_m": 3.158
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    0.022,
+    0.988,
+    -1.078
+   ],
+   "measure": {
+    "edges": 56,
+    "perimeter_m": 2.141
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    0.047,
+    0.912,
+    -0.865
+   ],
+   "measure": {
+    "edges": 10,
+    "perimeter_m": 0.369
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    0.119,
+    0.842,
+    -1.363
+   ],
+   "measure": {
+    "edges": 6,
+    "perimeter_m": 0.308
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    0.2,
+    0.808,
+    -1.367
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.123
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.198,
+    0.801,
+    -0.912
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.113
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.202,
+    0.798,
+    -0.915
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.11
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.203,
+    0.806,
+    -1.056
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.113
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.15,
+    0.804,
+    -1.297
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.101
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.042,
+    1.021,
+    -1.337
+   ],
+   "measure": {
+    "edges": 13,
+    "perimeter_m": 0.517
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.154,
+    0.83,
+    -1.332
+   ],
+   "measure": {
+    "edges": 12,
+    "perimeter_m": 0.468
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.197,
+    0.811,
+    -1.39
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.134
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.175,
+    0.806,
+    -1.502
+   ],
+   "measure": {
+    "edges": 6,
+    "perimeter_m": 0.206
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.121,
+    0.821,
+    -1.521
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.166
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.029,
+    0.884,
+    -1.604
+   ],
+   "measure": {
+    "edges": 16,
+    "perimeter_m": 1.514
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    0.597,
+    1.361,
+    0.164
+   ],
+   "measure": {
+    "edges": 34,
+    "perimeter_m": 2.047
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.318,
+    1.387,
+    -0.46
+   ],
+   "measure": {
+    "edges": 5,
+    "perimeter_m": 0.368
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.021,
+    0.549,
+    0.505
+   ],
+   "measure": {
+    "edges": 209,
+    "perimeter_m": 13.585
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.564,
+    1.243,
+    -0.113
+   ],
+   "measure": {
+    "edges": 50,
+    "perimeter_m": 3.167
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.576,
+    1.308,
+    0.005
+   ],
+   "measure": {
+    "edges": 35,
+    "perimeter_m": 2.158
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.549,
+    1.176,
+    -0.37
+   ],
+   "measure": {
+    "edges": 13,
+    "perimeter_m": 0.429
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.01,
+    0.689,
+    1.848
+   ],
+   "measure": {
+    "edges": 8,
+    "perimeter_m": 0.221
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.181,
+    0.441,
+    -0.714
+   ],
+   "measure": {
+    "edges": 21,
+    "perimeter_m": 0.875
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.038,
+    0.351,
+    -0.294
+   ],
+   "measure": {
+    "edges": 37,
+    "perimeter_m": 1.639
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.028,
+    0.529,
+    0.99
+   ],
+   "measure": {
+    "edges": 27,
+    "perimeter_m": 1.997
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.034,
+    0.345,
+    -0.423
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 3.223
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.533,
+    1.16,
+    -0.144
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.054
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.643,
+    1.227,
+    -0.334
+   ],
+   "measure": {
+    "edges": 7,
+    "perimeter_m": 0.208
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.599,
+    1.148,
+    -0.348
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.089
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.091,
+    0.959,
+    -0.874
+   ],
+   "measure": {
+    "edges": 7,
+    "perimeter_m": 0.261
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.009,
+    1.036,
+    -1.132
+   ],
+   "measure": {
+    "edges": 24,
+    "perimeter_m": 1.284
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.199,
+    0.997,
+    -1.03
+   ],
+   "measure": {
+    "edges": 14,
+    "perimeter_m": 0.492
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.046,
+    0.852,
+    -1.522
+   ],
+   "measure": {
+    "edges": 6,
+    "perimeter_m": 0.201
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.025,
+    0.483,
+    -1.715
+   ],
+   "measure": {
+    "edges": 99,
+    "perimeter_m": 5.232
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.029,
+    1.045,
+    -1.673
+   ],
+   "measure": {
+    "edges": 9,
+    "perimeter_m": 0.596
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.317,
+    0.451,
+    -1.821
+   ],
+   "measure": {
+    "edges": 33,
+    "perimeter_m": 1.318
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.312,
+    0.507,
+    -1.753
+   ],
+   "measure": {
+    "edges": 20,
+    "perimeter_m": 0.702
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.076,
+    0.983,
+    -1.224
+   ],
+   "measure": {
+    "edges": 8,
+    "perimeter_m": 0.279
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.018,
+    1.007,
+    -1.363
+   ],
+   "measure": {
+    "edges": 6,
+    "perimeter_m": 0.244
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.055,
+    0.816,
+    -1.534
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.115
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.049,
+    1.062,
+    -1.699
+   ],
+   "measure": {
+    "edges": 3,
+    "perimeter_m": 0.147
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_FL_ed6aac"
+   ],
+   "where": [
+    -0.504,
+    0.461,
+    -1.133
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.738
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_FL_ed6aac"
+   ],
+   "where": [
+    -0.781,
+    0.461,
+    -1.133
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.612
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_FL_ed6aac"
+   ],
+   "where": [
+    -0.514,
+    0.461,
+    -1.133
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.738
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_FL_ed6aac"
+   ],
+   "where": [
+    -0.711,
+    0.461,
+    -1.133
+   ],
+   "measure": {
+    "edges": 16,
+    "perimeter_m": 0.488
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_FL_ed6aac"
+   ],
+   "where": [
+    -0.776,
+    0.461,
+    -1.133
+   ],
+   "measure": {
+    "edges": 16,
+    "perimeter_m": 0.006
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_FL_c2861e"
+   ],
+   "where": [
+    -0.484,
+    0.461,
+    -1.133
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.791
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_FL_c2861e"
+   ],
+   "where": [
+    -0.821,
+    0.461,
+    -1.133
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.791
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_FR_4b8025"
+   ],
+   "where": [
+    0.513,
+    0.461,
+    -1.133
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.738
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_FR_4b8025"
+   ],
+   "where": [
+    0.777,
+    0.461,
+    -1.133
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.612
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_FR_4b8025"
+   ],
+   "where": [
+    0.523,
+    0.461,
+    -1.133
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.738
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_FR_4b8025"
+   ],
+   "where": [
+    0.707,
+    0.461,
+    -1.133
+   ],
+   "measure": {
+    "edges": 16,
+    "perimeter_m": 0.488
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_FR_4b8025"
+   ],
+   "where": [
+    0.772,
+    0.461,
+    -1.133
+   ],
+   "measure": {
+    "edges": 16,
+    "perimeter_m": 0.006
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_FR_9ad992"
+   ],
+   "where": [
+    0.493,
+    0.461,
+    -1.133
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.791
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_FR_9ad992"
+   ],
+   "where": [
+    0.815,
+    0.461,
+    -1.133
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.791
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_RL_af4ea1"
+   ],
+   "where": [
+    -0.499,
+    0.46,
+    0.885
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.738
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_RL_af4ea1"
+   ],
+   "where": [
+    -0.843,
+    0.46,
+    0.885
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.612
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_RL_af4ea1"
+   ],
+   "where": [
+    -0.509,
+    0.46,
+    0.885
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.738
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_RL_af4ea1"
+   ],
+   "where": [
+    -0.773,
+    0.46,
+    0.885
+   ],
+   "measure": {
+    "edges": 16,
+    "perimeter_m": 0.488
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_RL_af4ea1"
+   ],
+   "where": [
+    -0.838,
+    0.46,
+    0.885
+   ],
+   "measure": {
+    "edges": 16,
+    "perimeter_m": 0.006
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_RL_f0fce3"
+   ],
+   "where": [
+    -0.479,
+    0.46,
+    0.885
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.791
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_RL_f0fce3"
+   ],
+   "where": [
+    -0.896,
+    0.46,
+    0.885
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.791
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_RR_0598e4"
+   ],
+   "where": [
+    0.496,
+    0.46,
+    0.885
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.738
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_RR_0598e4"
+   ],
+   "where": [
+    0.843,
+    0.46,
+    0.885
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.612
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_RR_0598e4"
+   ],
+   "where": [
+    0.506,
+    0.46,
+    0.885
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.738
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_RR_0598e4"
+   ],
+   "where": [
+    0.773,
+    0.46,
+    0.885
+   ],
+   "measure": {
+    "edges": 16,
+    "perimeter_m": 0.488
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_RR_0598e4"
+   ],
+   "where": [
+    0.838,
+    0.46,
+    0.885
+   ],
+   "measure": {
+    "edges": 16,
+    "perimeter_m": 0.006
+   },
+   "severity": "defect",
+   "repairable": true,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_RR_4eb52e"
+   ],
+   "where": [
+    0.476,
+    0.46,
+    0.885
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.791
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_RR_4eb52e"
+   ],
+   "where": [
+    0.896,
+    0.46,
+    0.885
+   ],
+   "measure": {
+    "edges": 64,
+    "perimeter_m": 1.791
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 0.05
+  },
+  {
+   "rule": "MF-R007",
+   "category": "stretched_triangles",
+   "parts": [
+    "body_d50729"
+   ],
+   "where": [
+    0.043,
+    0.751,
+    -1.823
+   ],
+   "measure": {
+    "count": 3,
+    "worst_aspect": 46.5
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.03
+  },
+  {
+   "rule": "MF-R007",
+   "category": "stretched_triangles",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.007,
+    0.355,
+    -0.321
+   ],
+   "measure": {
+    "count": 260,
+    "worst_aspect": 915.8
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.03
+  },
+  {
+   "rule": "MF-R007",
+   "category": "stretched_triangles",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.073,
+    1.045,
+    -0.873
+   ],
+   "measure": {
+    "count": 15,
+    "worst_aspect": 549.1
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.03
+  },
+  {
+   "rule": "MF-R007",
+   "category": "stretched_triangles",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.044,
+    0.758,
+    0.43
+   ],
+   "measure": {
+    "count": 84,
+    "worst_aspect": 484.8
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.03
+  },
+  {
+   "rule": "MF-R007",
+   "category": "stretched_triangles",
+   "parts": [
+    "wheel_FL_ed6aac"
+   ],
+   "where": [
+    -0.774,
+    0.461,
+    -1.133
+   ],
+   "measure": {
+    "count": 16,
+    "worst_aspect": 141.4
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.03
+  },
+  {
+   "rule": "MF-R007",
+   "category": "stretched_triangles",
+   "parts": [
+    "wheel_FR_4b8025"
+   ],
+   "where": [
+    0.77,
+    0.461,
+    -1.133
+   ],
+   "measure": {
+    "count": 16,
+    "worst_aspect": 141.4
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.03
+  },
+  {
+   "rule": "MF-R007",
+   "category": "stretched_triangles",
+   "parts": [
+    "wheel_RL_af4ea1"
+   ],
+   "where": [
+    -0.837,
+    0.46,
+    0.885
+   ],
+   "measure": {
+    "count": 16,
+    "worst_aspect": 141.4
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.03
+  },
+  {
+   "rule": "MF-R007",
+   "category": "stretched_triangles",
+   "parts": [
+    "wheel_RR_0598e4"
+   ],
+   "where": [
+    0.836,
+    0.46,
+    0.885
+   ],
+   "measure": {
+    "count": 16,
+    "worst_aspect": 141.4
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.03
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_6760c8",
+    "body_bfd1e6",
+    "body_d50729"
+   ],
+   "where": [
+    -0.588,
+    1.231,
+    -1.995
+   ],
+   "measure": {
+    "view": "front",
+    "cells": 10,
+    "area_cm2": 90.0,
+    "extra_depth_m": 0.321
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_6760c8",
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.57,
+    1.084,
+    -1.995
+   ],
+   "measure": {
+    "view": "front",
+    "cells": 4,
+    "area_cm2": 36.0,
+    "extra_depth_m": 0.225
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6",
+    "body_d50729"
+   ],
+   "where": [
+    -0.525,
+    1.294,
+    -1.995
+   ],
+   "measure": {
+    "view": "front",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.036
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.39,
+    0.304,
+    -1.995
+   ],
+   "measure": {
+    "view": "front",
+    "cells": 6,
+    "area_cm2": 54.0,
+    "extra_depth_m": 0.714
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6",
+    "body_d50729"
+   ],
+   "where": [
+    -0.425,
+    0.749,
+    -1.995
+   ],
+   "measure": {
+    "view": "front",
+    "cells": 3,
+    "area_cm2": 27.0,
+    "extra_depth_m": 0.509
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.39,
+    0.439,
+    -1.995
+   ],
+   "measure": {
+    "view": "front",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.899
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6",
+    "body_d50729"
+   ],
+   "where": [
+    -0.3,
+    0.775,
+    -1.995
+   ],
+   "measure": {
+    "view": "front",
+    "cells": 10,
+    "area_cm2": 90.0,
+    "extra_depth_m": 0.442
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.27,
+    0.319,
+    -1.995
+   ],
+   "measure": {
+    "view": "front",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.224
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6",
+    "body_d50729"
+   ],
+   "where": [
+    -0.24,
+    0.409,
+    -1.995
+   ],
+   "measure": {
+    "view": "front",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.034
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6",
+    "body_d50729"
+   ],
+   "where": [
+    0.21,
+    0.409,
+    -1.995
+   ],
+   "measure": {
+    "view": "front",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.01
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.285,
+    0.589,
+    -1.995
+   ],
+   "measure": {
+    "view": "front",
+    "cells": 1,
+    "area_cm2": 9.0,
+    "extra_depth_m": 0.436
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6",
+    "body_d50729"
+   ],
+   "where": [
+    0.326,
+    0.75,
+    -1.995
+   ],
+   "measure": {
+    "view": "front",
+    "cells": 14,
+    "area_cm2": 126.0,
+    "extra_depth_m": 0.53
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.425,
+    0.309,
+    -1.995
+   ],
+   "measure": {
+    "view": "front",
+    "cells": 9,
+    "area_cm2": 81.0,
+    "extra_depth_m": 0.941
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.575,
+    1.089,
+    -1.995
+   ],
+   "measure": {
+    "view": "front",
+    "cells": 3,
+    "area_cm2": 27.0,
+    "extra_depth_m": 0.169
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_6760c8",
+    "body_bfd1e6",
+    "body_d50729"
+   ],
+   "where": [
+    0.565,
+    1.319,
+    -1.995
+   ],
+   "measure": {
+    "view": "front",
+    "cells": 3,
+    "area_cm2": 27.0,
+    "extra_depth_m": 0.234
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "see_through",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.9,
+    0.289,
+    -1.62
+   ],
+   "measure": {
+    "view": "left",
+    "cells": 1,
+    "area_cm2": 9.0,
+    "extra_depth_m": null
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.9,
+    0.304,
+    1.44
+   ],
+   "measure": {
+    "view": "left",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.002
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.9,
+    0.334,
+    1.68
+   ],
+   "measure": {
+    "view": "left",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.014
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.9,
+    0.419,
+    -1.87
+   ],
+   "measure": {
+    "view": "left",
+    "cells": 3,
+    "area_cm2": 27.0,
+    "extra_depth_m": 0.688
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.9,
+    0.454,
+    1.47
+   ],
+   "measure": {
+    "view": "left",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.061
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.9,
+    0.529,
+    -1.8
+   ],
+   "measure": {
+    "view": "left",
+    "cells": 1,
+    "area_cm2": 9.0,
+    "extra_depth_m": 0.691
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_6760c8",
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.9,
+    0.769,
+    -1.59
+   ],
+   "measure": {
+    "view": "left",
+    "cells": 3,
+    "area_cm2": 27.0,
+    "extra_depth_m": 0.069
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.9,
+    0.909,
+    0.64
+   ],
+   "measure": {
+    "view": "left",
+    "cells": 3,
+    "area_cm2": 27.0,
+    "extra_depth_m": 0.001
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "see_through",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.903,
+    0.289,
+    -1.62
+   ],
+   "measure": {
+    "view": "right",
+    "cells": 1,
+    "area_cm2": 9.0,
+    "extra_depth_m": null
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.903,
+    0.319,
+    -1.68
+   ],
+   "measure": {
+    "view": "right",
+    "cells": 1,
+    "area_cm2": 9.0,
+    "extra_depth_m": 0.421
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.903,
+    0.349,
+    1.785
+   ],
+   "measure": {
+    "view": "right",
+    "cells": 4,
+    "area_cm2": 36.0,
+    "extra_depth_m": 0.813
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.903,
+    0.409,
+    1.47
+   ],
+   "measure": {
+    "view": "right",
+    "cells": 1,
+    "area_cm2": 9.0,
+    "extra_depth_m": 0.315
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.903,
+    0.424,
+    1.89
+   ],
+   "measure": {
+    "view": "right",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.047
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.903,
+    0.574,
+    1.44
+   ],
+   "measure": {
+    "view": "right",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.007
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_6760c8",
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.903,
+    0.763,
+    -1.578
+   ],
+   "measure": {
+    "view": "right",
+    "cells": 5,
+    "area_cm2": 45.0,
+    "extra_depth_m": 0.062
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.675,
+    1.642,
+    0.285
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.0
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.645,
+    1.642,
+    0.045
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.001
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.615,
+    1.642,
+    -0.165
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.001
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.615,
+    1.642,
+    0.225
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.004
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_6760c8",
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.585,
+    1.642,
+    -0.315
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.733
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.585,
+    1.642,
+    0.015
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.007
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.555,
+    1.642,
+    -0.165
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.003
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.525,
+    1.642,
+    -0.6
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 3,
+    "area_cm2": 27.0,
+    "extra_depth_m": 0.008
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_6760c8",
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.525,
+    1.642,
+    -0.36
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 1,
+    "area_cm2": 9.0,
+    "extra_depth_m": 0.064
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.367,
+    1.642,
+    -0.84
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 4,
+    "area_cm2": 36.0,
+    "extra_depth_m": 0.035
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "see_through",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.255,
+    1.642,
+    -1.71
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 1,
+    "area_cm2": 9.0,
+    "extra_depth_m": null
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.235,
+    1.642,
+    -1.57
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 3,
+    "area_cm2": 27.0,
+    "extra_depth_m": 0.003
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_6760c8",
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.195,
+    1.642,
+    -1.095
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.026
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.09,
+    1.642,
+    -1.59
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.041
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_6760c8",
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.075,
+    1.642,
+    -1.582
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 4,
+    "area_cm2": 36.0,
+    "extra_depth_m": 0.034
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.225,
+    1.642,
+    -1.575
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 4,
+    "area_cm2": 36.0,
+    "extra_depth_m": 0.01
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.345,
+    1.642,
+    -0.84
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 1,
+    "area_cm2": 9.0,
+    "extra_depth_m": 0.258
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "see_through",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.375,
+    1.642,
+    -1.2
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 1,
+    "area_cm2": 9.0,
+    "extra_depth_m": null
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "see_through",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.405,
+    1.642,
+    -1.89
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 1,
+    "area_cm2": 9.0,
+    "extra_depth_m": null
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_6760c8",
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.57,
+    1.642,
+    -0.39
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.75
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_6760c8",
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.567,
+    1.642,
+    -0.306
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 5,
+    "area_cm2": 45.0,
+    "extra_depth_m": 0.818
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.585,
+    1.642,
+    -0.045
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.006
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.615,
+    1.642,
+    -0.135
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.001
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.615,
+    1.642,
+    0.285
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.003
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.645,
+    1.642,
+    0.075
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.0
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.675,
+    1.642,
+    0.345
+   ],
+   "measure": {
+    "view": "top",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.0
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.475,
+    0.489,
+    1.997
+   ],
+   "measure": {
+    "view": "rear",
+    "cells": 3,
+    "area_cm2": 27.0,
+    "extra_depth_m": 0.085
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.435,
+    0.334,
+    1.997
+   ],
+   "measure": {
+    "view": "rear",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.104
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.33,
+    0.249,
+    1.997
+   ],
+   "measure": {
+    "view": "rear",
+    "cells": 6,
+    "area_cm2": 54.0,
+    "extra_depth_m": 1.427
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.225,
+    0.229,
+    1.997
+   ],
+   "measure": {
+    "view": "rear",
+    "cells": 1,
+    "area_cm2": 9.0,
+    "extra_depth_m": 0.277
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.195,
+    0.259,
+    1.997
+   ],
+   "measure": {
+    "view": "rear",
+    "cells": 5,
+    "area_cm2": 45.0,
+    "extra_depth_m": 0.959
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.368,
+    0.24,
+    1.997
+   ],
+   "measure": {
+    "view": "rear",
+    "cells": 8,
+    "area_cm2": 72.0,
+    "extra_depth_m": 2.121
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.495,
+    0.454,
+    1.997
+   ],
+   "measure": {
+    "view": "rear",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.026
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_53ea69",
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.585,
+    0.514,
+    1.997
+   ],
+   "measure": {
+    "view": "rear",
+    "cells": 2,
+    "area_cm2": 18.0,
+    "extra_depth_m": 0.077
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 1.4
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.033,
+    0.31,
+    -0.083
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.02
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.045,
+    0.454,
+    -0.234
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.052
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.672,
+    0.247,
+    -0.616
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.066
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.194,
+    0.298,
+    -0.375
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.071
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.488,
+    0.294,
+    -0.069
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.099
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.4,
+    0.347,
+    -0.186
+   ],
+   "measure": {
+    "edges": 3,
+    "length_m": 0.095
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.41,
+    0.321,
+    -0.317
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.069
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.348,
+    0.229,
+    -0.321
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.062
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.299,
+    0.241,
+    -0.815
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.096
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.285,
+    0.209,
+    -0.586
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.033
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.41,
+    0.285,
+    -0.6
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.028
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.313,
+    0.337,
+    -1.883
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.056
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.386,
+    0.448,
+    -1.874
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.049
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.477,
+    0.107,
+    -1.321
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.051
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.441,
+    0.141,
+    -1.25
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.044
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.509,
+    0.209,
+    -1.539
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.101
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.365,
+    0.281,
+    -1.582
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.083
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.49,
+    0.384,
+    -1.504
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.027
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.341,
+    0.281,
+    -1.844
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.057
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.397,
+    0.476,
+    -1.877
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.073
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.16,
+    0.278,
+    -1.994
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.022
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.707,
+    0.206,
+    -0.424
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.448
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.177,
+    0.345,
+    -1.389
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.025
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.088,
+    0.212,
+    -1.414
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.083
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.081,
+    0.322,
+    -1.167
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.064
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.151,
+    0.276,
+    -1.157
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.043
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.174,
+    0.383,
+    -1.18
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.021
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.253,
+    0.49,
+    -0.882
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.048
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.343,
+    0.579,
+    -0.998
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.085
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.4,
+    0.467,
+    -1.007
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.05
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.189,
+    0.566,
+    -1.193
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.079
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.208,
+    0.646,
+    -1.157
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.028
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.286,
+    0.75,
+    -1.004
+   ],
+   "measure": {
+    "edges": 6,
+    "length_m": 0.212
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.322,
+    0.691,
+    -1.227
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.071
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.344,
+    0.689,
+    -1.108
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.087
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.258,
+    0.741,
+    -1.152
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.036
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.114,
+    0.362,
+    -0.921
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.062
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.038,
+    0.342,
+    -0.789
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.034
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.333,
+    0.334,
+    -0.136
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.139
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.473,
+    0.302,
+    -0.162
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.072
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.47,
+    0.264,
+    -0.232
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.025
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.409,
+    0.266,
+    -0.108
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.033
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.377,
+    0.336,
+    -0.245
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.054
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.385,
+    0.256,
+    -0.366
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.113
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.176,
+    0.184,
+    -0.724
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.043
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.117,
+    0.185,
+    -0.844
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.039
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.014,
+    0.15,
+    -0.777
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.025
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.109,
+    0.204,
+    -0.358
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.07
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.199,
+    0.218,
+    -0.366
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.093
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.22,
+    0.197,
+    -0.43
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.051
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.429,
+    0.176,
+    -0.596
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.089
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.416,
+    0.181,
+    -0.681
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.049
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.418,
+    0.19,
+    -0.732
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.056
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.385,
+    0.338,
+    -0.648
+   ],
+   "measure": {
+    "edges": 3,
+    "length_m": 0.112
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.316,
+    0.259,
+    -0.643
+   ],
+   "measure": {
+    "edges": 3,
+    "length_m": 0.068
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.318,
+    0.334,
+    -0.643
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.104
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.292,
+    0.273,
+    -0.543
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.063
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.575,
+    0.206,
+    -0.63
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.052
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.554,
+    0.397,
+    -1.46
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.15
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.425,
+    0.145,
+    -1.23
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.092
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.437,
+    0.147,
+    -1.408
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.043
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.415,
+    0.164,
+    -1.345
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.044
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.351,
+    0.18,
+    -1.344
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.04
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.309,
+    0.222,
+    -1.374
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.028
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.51,
+    0.261,
+    -1.504
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.064
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.498,
+    0.176,
+    -1.511
+   ],
+   "measure": {
+    "edges": 4,
+    "length_m": 0.167
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.397,
+    0.209,
+    -1.598
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.092
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.281,
+    0.21,
+    -1.601
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.14
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.357,
+    0.724,
+    -1.201
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.034
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.32,
+    0.735,
+    -1.257
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.025
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.325,
+    0.776,
+    -0.979
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.026
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.337,
+    0.723,
+    -0.849
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.054
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.338,
+    0.489,
+    -0.959
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.048
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.319,
+    0.538,
+    -0.962
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.059
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.267,
+    0.348,
+    -1.13
+   ],
+   "measure": {
+    "edges": 6,
+    "length_m": 0.241
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.164,
+    0.359,
+    -1.118
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.037
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.355,
+    0.45,
+    -1.258
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.039
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.189,
+    0.515,
+    -1.494
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.055
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.417,
+    0.735,
+    -1.694
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.044
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.057,
+    0.985,
+    -1.301
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.046
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.389,
+    0.342,
+    1.222
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.081
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.368,
+    0.28,
+    1.188
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.043
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.173,
+    0.305,
+    1.967
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.056
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.227,
+    0.305,
+    1.966
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.055
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.308,
+    0.431,
+    1.679
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.065
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.244,
+    0.461,
+    1.614
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.059
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.26,
+    0.428,
+    1.552
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.035
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.396,
+    0.349,
+    1.728
+   ],
+   "measure": {
+    "edges": 3,
+    "length_m": 0.087
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.365,
+    0.285,
+    1.713
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.037
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.439,
+    0.447,
+    1.652
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.061
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.483,
+    0.37,
+    1.645
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.025
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.482,
+    0.3,
+    1.777
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.078
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.216,
+    0.283,
+    1.717
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.26
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.597,
+    0.615,
+    1.5
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.034
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.007,
+    0.305,
+    0.401
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.162
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.068,
+    0.242,
+    0.607
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.074
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.145,
+    0.227,
+    0.619
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.046
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    -0.023,
+    0.261,
+    0.675
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.077
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.046,
+    0.232,
+    0.623
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.055
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.143,
+    0.23,
+    0.628
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.139
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.005,
+    0.351,
+    0.7
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.028
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.417,
+    0.457,
+    0.99
+   ],
+   "measure": {
+    "edges": 3,
+    "length_m": 0.077
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.473,
+    0.317,
+    0.697
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.038
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.434,
+    0.312,
+    0.373
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.077
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.053,
+    0.435,
+    1.075
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.03
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.453,
+    0.145,
+    1.428
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.069
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.453,
+    0.119,
+    1.283
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.079
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.453,
+    0.114,
+    1.14
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.053
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.372,
+    0.304,
+    1.963
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.062
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.3,
+    0.34,
+    1.976
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.071
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.237,
+    0.265,
+    1.778
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.16
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.296,
+    0.441,
+    1.535
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.051
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.255,
+    0.394,
+    1.535
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.028
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.166,
+    0.497,
+    1.556
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.082
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.39,
+    0.367,
+    1.765
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.081
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.417,
+    0.309,
+    1.694
+   ],
+   "measure": {
+    "edges": 3,
+    "length_m": 0.149
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.493,
+    0.397,
+    1.572
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.05
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.436,
+    0.495,
+    1.577
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.043
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_53ea69"
+   ],
+   "where": [
+    0.613,
+    0.777,
+    1.408
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.04
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    0.518,
+    1.307,
+    -0.327
+   ],
+   "measure": {
+    "edges": 4,
+    "length_m": 0.151
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    0.639,
+    1.238,
+    -0.347
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.101
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.55,
+    1.341,
+    -0.077
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.066
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.621,
+    1.201,
+    -0.348
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.036
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.13,
+    0.991,
+    -1.091
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.097
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.187,
+    0.983,
+    -0.936
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.043
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.279,
+    0.828,
+    -0.974
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.037
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_6760c8"
+   ],
+   "where": [
+    -0.057,
+    0.842,
+    -1.455
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.021
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.524,
+    0.241,
+    -0.722
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.094
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.575,
+    0.239,
+    -0.676
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.092
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.533,
+    0.237,
+    -0.616
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.097
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.503,
+    0.32,
+    -0.381
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.173
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.483,
+    0.312,
+    -0.542
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.1
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.492,
+    0.318,
+    -0.463
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.093
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.004,
+    0.357,
+    -0.576
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.046
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.343,
+    1.112,
+    -0.5
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.166
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.512,
+    1.116,
+    -0.488
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.074
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.553,
+    1.39,
+    -0.261
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.039
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.584,
+    1.12,
+    -0.345
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.027
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.66,
+    1.249,
+    -0.325
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.023
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.301,
+    1.058,
+    -0.7
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.041
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.678,
+    0.915,
+    0.356
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.024
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.682,
+    0.899,
+    0.379
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.026
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.593,
+    0.485,
+    1.919
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.098
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.533,
+    0.474,
+    1.981
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.022
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.446,
+    0.452,
+    1.971
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.051
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    0.417,
+    0.459,
+    1.89
+   ],
+   "measure": {
+    "edges": 1,
+    "length_m": 0.026
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.519,
+    0.367,
+    1.863
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.048
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.655,
+    0.408,
+    1.945
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.068
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  },
+  {
+   "rule": "MF-R012",
+   "category": "knife_edge",
+   "parts": [
+    "body_bfd1e6"
+   ],
+   "where": [
+    -0.626,
+    0.358,
+    1.985
+   ],
+   "measure": {
+    "edges": 2,
+    "length_m": 0.078
+   },
+   "severity": "warning",
+   "repairable": false,
+   "t_s": 0.01
+  }
+ ],
+ "counts": {
+  "before": 593,
+  "after": 436,
+  "defects_before": 411,
+  "defects_after": 254
+ }
+}

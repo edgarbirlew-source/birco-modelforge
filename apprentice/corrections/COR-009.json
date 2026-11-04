@@ -29,7 +29,23 @@
  ],
  "rule_change": "weld, drop collapsed faces only if no hole opens",
  "test_f350": "R007 tests",
- "test_unseen": null,
+ "test_unseen": [
+  {
+   "rule": "MF-R007",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
  "confidence": "high",
  "applicability": "any",
  "limitations": "needle slivers are warnings, not removed",

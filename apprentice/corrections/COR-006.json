@@ -24,7 +24,23 @@
  ],
  "rule_change": "knife-edge detector (dihedral > 160\u00b0)",
  "test_f350": "synthetic fold test",
- "test_unseen": null,
+ "test_unseen": [
+  {
+   "rule": "MF-R012",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
  "confidence": "medium",
  "applicability": "any surface",
  "limitations": "warning only; fix is a re-skin",

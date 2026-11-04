@@ -27,7 +27,23 @@
  ],
  "rule_change": "negative volume -> invert",
  "test_f350": "R010 tests",
- "test_unseen": null,
+ "test_unseen": [
+  {
+   "rule": "MF-R010",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
  "confidence": "high",
  "applicability": "closed parts",
  "limitations": "open sheets cannot be judged",

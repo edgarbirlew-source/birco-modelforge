@@ -27,7 +27,23 @@
  ],
  "rule_change": "detect: grid ray probes find slots and see-through gaps between panels; fix stays manual (new panel)",
  "test_f350": "tests/apprentice_test.py F350 origin R011",
- "test_unseen": null,
+ "test_unseen": [
+  {
+   "rule": "MF-R011",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 275,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
  "confidence": "medium",
  "applicability": "any multi-part body",
  "limitations": "detection only; wheel arches excluded",

@@ -29,7 +29,98 @@
  ],
  "rule_change": "the Apprentice pass runs this list on every model",
  "test_f350": "pipeline report",
- "test_unseen": null,
+ "test_unseen": [
+  {
+   "rule": "MF-R006",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 1567,
+   "repaired": 29,
+   "new_defects": 0,
+   "new_warnings": 4,
+   "improved": true
+  },
+  {
+   "rule": "MF-R007",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  },
+  {
+   "rule": "MF-R008",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  },
+  {
+   "rule": "MF-R009",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  },
+  {
+   "rule": "MF-R010",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  },
+  {
+   "rule": "MF-R013",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
  "confidence": "high",
  "applicability": "any",
  "limitations": "",
@@ -37,5 +128,5 @@
   "docs/F350_C7.md"
  ],
  "at": "2026-11-04",
- "learned": false
+ "learned": true
 }

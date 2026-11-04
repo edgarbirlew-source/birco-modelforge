@@ -28,7 +28,23 @@
  ],
  "rule_change": "open boundaries after a position weld; small holes filled automatically",
  "test_f350": "R006 tests",
- "test_unseen": null,
+ "test_unseen": [
+  {
+   "rule": "MF-R006",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 1567,
+   "repaired": 29,
+   "new_defects": 0,
+   "new_warnings": 4,
+   "improved": true
+  }
+ ],
  "confidence": "high",
  "applicability": "any",
  "limitations": "large openings go to the owner",
@@ -36,5 +52,5 @@
   "docs/F350_CLEANUP.md"
  ],
  "at": "2026-11-04",
- "learned": false
+ "learned": true
 }

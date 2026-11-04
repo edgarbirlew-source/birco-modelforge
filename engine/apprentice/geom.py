@@ -66,7 +66,7 @@ def scene_mesh(parts, skip=()):
     names, ms = [], []
     for n, p in parts.items():
         if n.startswith(skip): continue
-        names.append(n); ms.append(p.mesh)
+        names.append(n); ms.append(trimesh.Trimesh(np.asarray(p.mesh.vertices), np.asarray(p.mesh.faces), process=False))   # geometry only: concatenating textures repacks images (minutes)
     idx = np.concatenate([np.full(len(m.faces), i) for i, m in enumerate(ms)])
     return trimesh.util.concatenate(ms), idx, names
 

@@ -27,7 +27,23 @@
  ],
  "rule_change": "detected; the automatic repair cannot tell a wrong part from a misplaced one (it clears the overlap by shrinking the frame)",
  "test_f350": "tests F350 origin R009",
- "test_unseen": null,
+ "test_unseen": [
+  {
+   "rule": "MF-R009",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
  "confidence": "medium",
  "applicability": "closed parts",
  "limitations": "removal needs the owner",

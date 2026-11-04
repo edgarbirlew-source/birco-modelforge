@@ -1,0 +1,167 @@
+{
+ "MF-R006": {
+  "rule": "MF-R006",
+  "assets": [
+   "hotrod",
+   "monster",
+   "mopar",
+   "police",
+   "supercar"
+  ],
+  "caught": 1567,
+  "repaired": 29,
+  "new_defects": 0,
+  "new_warnings": 4,
+  "improved": true
+ },
+ "MF-R007": {
+  "rule": "MF-R007",
+  "assets": [
+   "hotrod",
+   "monster",
+   "mopar",
+   "police",
+   "supercar"
+  ],
+  "caught": 0,
+  "repaired": 0,
+  "new_defects": 0,
+  "new_warnings": 0,
+  "improved": false
+ },
+ "MF-R008": {
+  "rule": "MF-R008",
+  "assets": [
+   "hotrod",
+   "monster",
+   "mopar",
+   "police",
+   "supercar"
+  ],
+  "caught": 0,
+  "repaired": 0,
+  "new_defects": 0,
+  "new_warnings": 0,
+  "improved": false
+ },
+ "MF-R009": {
+  "rule": "MF-R009",
+  "assets": [
+   "hotrod",
+   "monster",
+   "mopar",
+   "police",
+   "supercar"
+  ],
+  "caught": 0,
+  "repaired": 0,
+  "new_defects": 0,
+  "new_warnings": 0,
+  "improved": false
+ },
+ "MF-R010": {
+  "rule": "MF-R010",
+  "assets": [
+   "hotrod",
+   "monster",
+   "mopar",
+   "police",
+   "supercar"
+  ],
+  "caught": 0,
+  "repaired": 0,
+  "new_defects": 0,
+  "new_warnings": 0,
+  "improved": false
+ },
+ "MF-R011": {
+  "rule": "MF-R011",
+  "assets": [
+   "hotrod",
+   "monster",
+   "mopar",
+   "police",
+   "supercar"
+  ],
+  "caught": 275,
+  "repaired": 0,
+  "new_defects": 0,
+  "new_warnings": 0,
+  "improved": false
+ },
+ "MF-R012": {
+  "rule": "MF-R012",
+  "assets": [
+   "hotrod",
+   "monster",
+   "mopar",
+   "police",
+   "supercar"
+  ],
+  "caught": 0,
+  "repaired": 0,
+  "new_defects": 0,
+  "new_warnings": 0,
+  "improved": false
+ },
+ "MF-R013": {
+  "rule": "MF-R013",
+  "assets": [
+   "hotrod",
+   "monster",
+   "mopar",
+   "police",
+   "supercar"
+  ],
+  "caught": 0,
+  "repaired": 0,
+  "new_defects": 0,
+  "new_warnings": 0,
+  "improved": false
+ },
+ "MF-R014": {
+  "rule": "MF-R014",
+  "assets": [
+   "hotrod",
+   "monster",
+   "mopar",
+   "police",
+   "supercar"
+  ],
+  "caught": 0,
+  "repaired": 0,
+  "new_defects": 0,
+  "new_warnings": 0,
+  "improved": false
+ },
+ "MF-R015": {
+  "rule": "MF-R015",
+  "assets": [
+   "hotrod",
+   "monster",
+   "mopar",
+   "police",
+   "supercar"
+  ],
+  "caught": 0,
+  "repaired": 0,
+  "new_defects": 0,
+  "new_warnings": 0,
+  "improved": false
+ },
+ "MF-R016": {
+  "rule": "MF-R016",
+  "assets": [
+   "hotrod",
+   "monster",
+   "mopar",
+   "police",
+   "supercar"
+  ],
+  "caught": 0,
+  "repaired": 0,
+  "new_defects": 0,
+  "new_warnings": 0,
+  "improved": false
+ }
+}
