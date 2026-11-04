@@ -1,0 +1,6 @@
+f350_C3_frozen.glb 3.66 MB nodes 99 meshes 95 primitives(draw calls) 95 materials 24 tris 134636 verts 146115
+f350_candidate_C4.glb 4.00 MB nodes 129 meshes 125 primitives(draw calls) 125 materials 25 tris 148928 verts 154920
+f350_C3_LOD0.glb 1.00 MB nodes 99 meshes 95 primitives(draw calls) 95 materials 24 tris 49831 verts 31061
+f350_C4_LOD0.glb 1.05 MB nodes 129 meshes 125 primitives(draw calls) 125 materials 25 tris 49927 verts 33559
+f350_C4_LOD1.glb 0.77 MB nodes 129 meshes 125 primitives(draw calls) 125 materials 25 tris 31677 verts 27760
+f350_C4_LOD2.glb 0.44 MB nodes 129 meshes 125 primitives(draw calls) 125 materials 25 tris 15591 verts 15592

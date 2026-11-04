@@ -17,7 +17,8 @@ D = {  # value, evidence
  'grille_hw': (0.60, 'M1 grille corner x 0.574 + surround'), 'grille_y': ((0.385, 0.80), 'M1 grille corners 0.40/0.78, hood edge 0.806'),
  'grille_z': (-0.80, 'M1 grille opening z -0.787/-0.804'),
  'oval': ((0.0, 0.584, -0.835), 'M1 Ford oval centre'),
- 'lamp_inner': ((0.625, 0.48, 0.775, -0.79), 'I x beside the grille surround; z of the grille plane'),
+ 'lamp_inner': ((0.632, 0.48, 0.775, -0.65), 'M1 photo A: the lamp inner edge (marked at px 2286) lies on the camera ray through x 0.636 / z -0.65 at y 0.80, i.e. beside the grille surround and 14 cm behind the grille face (photo A shows the surround side between them); was I at the grille plane'),
+ 'lamp_crease': ((0.949, 0.815, -0.375), 'M crease at headlamp rear (two views): top-rear corner of the side wrap'),
  'lamp_outer': ((1.000, 0.4645, 0.757, -0.60), 'M headlamp outer top/bottom (x 1.037 +/- 0.056 marked; set flush with the fender side, 1.00, 0.7 sigma, so the lamp corner no longer stands 4 cm proud)'),
  'bumper_top': (0.479, 'M bumper top front corner'), 'bumper_bottom': (0.148, 'M1 bumper bottom corner'),
  'bumper_corner': ((1.165, -0.70), 'M bumper front corner x, z'), 'bumper_rear_end': ((1.0225, 0.414, -0.371), 'M'),
@@ -36,6 +37,7 @@ MAT = dict(trim=mat('trim_black_textured', (0.03, 0.03, 0.032), 0.0, 0.85), chro
            mesh=mat('grille_mesh_black', (0.012, 0.012, 0.013), 0.3, 0.6), blue=mat('emblem_blue', (0.03, 0.08, 0.40), 0.5, 0.15),
            lamp=mat('headlamp_housing_smoked', (0.02, 0.02, 0.025), 0.9, 0.15), lens=mat('lens_clear', (0.7, 0.72, 0.75), 0.0, 0.03, alpha=0.25),
            drl=mat('led_drl', (0.95, 0.97, 1.0), 0.0, 0.2, emit=[0.9, 0.95, 1.0]), amber=mat('lens_amber', (1.0, 0.5, 0.04), 0.0, 0.15, emit=[0.5, 0.25, 0.02]),
+           projlens=mat('projector_lens', (0.04, 0.045, 0.05), 0.2, 0.05),
            powder=mat('bumper_powdercoat', (0.035, 0.035, 0.037), 0.1, 0.7))
 
 
@@ -46,7 +48,7 @@ def paint(m, k):
 def grille():
     hw = V('grille_hw'); y0, y1 = V('grille_y'); z = V('grille_z'); out = []
     outer = P.rounded_rect(hw, y0, y1, 0.07); inner = P.rounded_rect(hw - 0.07, y0 + 0.04, y1 - 0.085, 0.035)
-    out.append(paint(P.ring_xy(outer, inner, z, z + 0.10), 'trim'))
+    out.append(paint(P.ring_xy(outer, inner, z, z + 0.16), 'trim'))   # surround runs back to the lamps (photo A shows its side face)
     yi0, yi1 = y0 + 0.04, y1 - 0.085; hb = hw - 0.07
     for yc, hh in ((0.59, 0.045), (0.47, 0.03)):        # two horizontal bars, the upper one carries the oval
         out.append(paint(P.chamfer_box([-hb, yc - hh, z - 0.012], [hb, yc + hh, z + 0.06], 0.012), 'trim'))
@@ -67,27 +69,93 @@ def lamp_face_z(ax):
     return zi + (zo - zi) * t ** 1.4
 
 
-def headlamp(side):
-    """curved lens patch (bulges 2.5 cm, rolls back at the edges) on a housing that stays inside the fender"""
+def lamp_top_line_z(ax):
+    """z of the lamp/fender/hood shut line over the lamp, from the hood front corner (0.66, z -0.665) to the crease
+    at the headlamp rear (0.949, z -0.375) (M: both marks two-view); the lamp's top cap fills everything in front"""
+    return -0.665 + (np.asarray(ax, float) - 0.66) / 0.289 * 0.29
+
+
+def lamp_top_line_y(ax):
+    return 0.806 + np.clip((np.asarray(ax, float) - 0.66) / 0.289, 0, 1) * 0.009
+
+
+def headlamp(side, body=None):
+    """aftermarket smoked projector headlamp, read off photo A (Nov 2024 close-up of the passenger lamp):
+    - front face: smoked housing framed by a white LED light guide in a C shape (top bar, outboard upright, bottom bar,
+      open towards the grille); upper projector (round lens in a chrome ring) in the upper middle; a full-width LED bar
+      with chrome fins across the middle; a small lower reflector at the lower middle; two small chrome tabs inboard
+    - top: a smoked cap sweeps back from the face to the hood lip / fender top
+    - side: the housing wraps round the fender corner back to the crease mark (z -0.375) with the amber marker in its
+      upper half; its rear edge slants down and forward along the fender arch
+    Feature positions are fractions of the face read from the photo (u from the grille side, v from the bottom), so the
+    layout scales with the marked outline (M: outer top/bottom marks; I: inner edge beside the grille, depths)."""
     xi, yi0, yi1, zi = V('lamp_inner'); xo, yo0, yo1, zo = V('lamp_outer')
-    def face(u, v, bulge=0.025):
-        x = xi + u * (xo - xi); ylo = yi0 + u * (yo0 - yi0) + 0.01 * np.sin(np.pi * u); yhi = yi1 + u * (yo1 - yi1) + 0.02 * np.sin(np.pi * u)
-        y = ylo + v * (yhi - ylo); z = lamp_face_z(x) - bulge * np.sin(np.pi * u) ** 0.5 * np.sin(np.pi * v) ** 0.5
-        return np.array([x, y, z])
-    U, Vv = np.linspace(0, 1, 14), np.linspace(0, 1, 9)
-    front = np.array([face(u, v) for u in U for v in Vv])
-    back = np.array([[min(p[0], 0.95), p[1], lamp_face_z(min(p[0], 0.95)) + 0.14] for p in front])   # housing tucks inside the fender side (x 0.97-1.00)
-    house = P.hull(np.r_[np.array([face(u, v, 0.0) for u in U for v in Vv]) + [0, 0, 0.004], back])
-    lens = P.hull(np.r_[front, np.array([face(u, v, 0.0) for u in U for v in Vv]) + [0, 0, 0.002]])
-    parts = [paint(house, 'lamp'), paint(lens, 'lens')]
-    for u, v in ((0.33, 0.70), (0.33, 0.26)):          # two projector bowls behind the lens
-        p = face(u, v, 0.0); c = trimesh.creation.cylinder(radius=0.045, height=0.03, sections=32); c.apply_translation(p + [0, 0, 0.012]); parts.append(paint(c, 'chrome'))
-    a, b = face(0.08, 0.47, 0.0), face(0.62, 0.47, 0.0)   # DRL light bar
-    parts.append(paint(P.hull([a + [0, -0.008, 0.002], a + [0, 0.008, 0.002], b + [0, -0.008, 0.002], b + [0, 0.008, 0.002], a + [0, 0, 0.012], b + [0, 0, 0.012]]), 'drl'))
-    am = np.array([face(u, v, 0.0) for u in (0.80, 0.97) for v in (0.25, 0.9)]) + [0, 0, 0.003]
-    parts.append(paint(P.hull(np.r_[am, am + [0, 0, 0.01]]), 'amber'))
+    def face(u, v, fwd=0.0):
+        x = xi + u * (xo - xi); ylo = yi0 + u * (yo0 - yi0); yhi = yi1 + u * (yo1 - yi1)
+        return np.array([x, ylo + v * (yhi - ylo), lamp_face_z(x) - fwd])
+    def nrm(u, v):
+        e = 0.01; du = face(min(u + e, 1), v) - face(max(u - e, 0), v); dv = face(u, min(v + e, 1)) - face(u, max(v - e, 0))
+        n = np.cross(du, dv); n = n / np.linalg.norm(n); return n if n[2] < 0 else -n
+    def at(u, v, off):
+        return face(u, v) + nrm(u, v) * off
+    def patch(u0, u1, v0, v1, o0, o1, nu=8, nv=4, dome=0.0):
+        U, Vv = np.linspace(u0, u1, nu), np.linspace(v0, v1, nv)
+        top = np.array([[at(u, v, o1 + dome * np.sin(np.pi * (u - u0) / (u1 - u0)) * np.sin(np.pi * (v - v0) / (v1 - v0))) for v in Vv] for u in U])
+        bot = np.array([[at(u, v, o0) for v in Vv] for u in U])
+        return P.slab(top, bot)
+    parts = []
+    # housing: face + top cap rising to the hood lip, tucked inside the fender side (hull: the face is its front)
+    U, Vv = np.linspace(0, 1, 15), np.linspace(0, 1, 9)
+    fr = np.array([face(u, v) for u in U for v in Vv])
+    xl = np.linspace(xi + 0.03, 0.949, 12)   # top cap reaches back to the shut line (2 mm under it)
+    cap = np.c_[xl, lamp_top_line_y(xl) - 0.006, np.maximum(lamp_top_line_z(xl) - 0.012, lamp_face_z(xl) + 0.02)]   # never in front of the face (the hood lip overhangs)
+    back = np.array([[min(q[0], 0.95), q[1], max(lamp_face_z(min(q[0], 0.95)) + 0.14, lamp_top_line_z(min(q[0], 0.95)) - 0.012 if q[1] > 0.7 else -9)] for q in fr])
+    parts.append(paint(P.round_hull(np.r_[fr, cap, back], 0.006), 'lamp'))   # housing edges rounded (r 6 mm)
+    # lens: a 2 mm clear shell 18 mm in front of the face with a slight dome (internals sit in the gap)
+    UL, VL = np.linspace(0, 1, 16), np.linspace(0, 1, 10)
+    dome = lambda u, v: 0.006 * np.sin(np.pi * u) * np.sin(np.pi * v)
+    parts.append(paint(P.slab(np.array([[at(u, v, 0.020 + dome(u, v)) for v in VL] for u in UL]),
+                              np.array([[at(u, v, 0.018 + dome(u, v)) for v in VL] for u in UL])), 'lens'))
+    # C-shaped LED light guide
+    path = [at(u, 0.965, 0.008) for u in np.linspace(0.06, 0.965, 10)] + [at(0.965, v, 0.008) for v in np.linspace(0.93, 0.07, 8)] + \
+           [at(u, 0.035, 0.008) for u in np.linspace(0.93, 0.16, 9)]
+    LO = os.environ.get('LAMP_LO') == '1'   # game builds: coarser internals, same outlines
+    parts.append(paint(P.tube(path, 0.0055, sections=8 if LO else 12, smooth=1 if LO else 2), 'drl'))
+    # upper projector: chrome ring + dark glass lens
+    c, n = at(0.57, 0.76, 0.0), nrm(0.57, 0.76)
+    R = trimesh.geometry.align_vectors([0, 0, 1], n)
+    ring = trimesh.creation.torus(0.040, 0.007, major_sections=24 if LO else 40, minor_sections=6 if LO else 10); ring.apply_transform(R); ring.apply_translation(c + n * 0.006)
+    lensp = trimesh.creation.icosphere(2 if LO else 3, 1.0); lensp.apply_scale([0.034, 0.034, 0.012]); lensp.apply_transform(R); lensp.apply_translation(c + n * 0.004)
+    parts += [paint(ring, 'chrome'), paint(lensp, 'projlens')]
+    # full-width LED bar with chrome fins
+    parts.append(paint(patch(0.17, 0.94, 0.445, 0.565, 0.002, 0.007, 12, 3), 'drl'))
+    for u in np.linspace(0.21, 0.90, 10):
+        parts.append(paint(patch(u - 0.012, u + 0.012, 0.45, 0.56, 0.006, 0.012, 2, 3), 'chrome'))
+    parts.append(paint(patch(0.60, 0.70, 0.17, 0.37, 0.001, 0.008, 4, 5, dome=0.004), 'chrome'))   # lower reflector
+    parts.append(paint(patch(0.27, 0.43, 0.78, 0.85, 0.001, 0.005, 4, 2), 'chrome'))              # upper tab
+    parts.append(paint(patch(0.31, 0.49, 0.27, 0.35, 0.001, 0.005, 4, 2), 'chrome'))              # lower tab
+    # side wrap on the fender corner (+ amber marker), laid 1-7 mm proud of the fender side
+    if body is not None:
+        br = trimesh.ray.ray_triangle.RayMeshIntersector(body)
+        def sx(y, z):
+            loc, _, _ = br.intersects_location([[2.0, y, z]], [[-1, 0, 0]]); loc = loc[loc[:, 0] > 0.8] if len(loc) else loc
+            return float(loc[:, 0].max()) if len(loc) else xo + (0.949 - xo) * np.clip((y - yo0) / (0.815 - yo0), 0, 1)   # no fender skin here (top cap zone): follow the cap's side
+        ztop0, ztop1, ytop0, ytop1 = lamp_face_z(xo), V('lamp_crease')[2], yo1, V('lamp_crease')[1]
+        Y = np.linspace(yo0, 1.0, 9)
+        def pt(t, w):   # t: 0 bottom .. 1 top, w: 0 front edge .. 1 rear edge -> (y, z)
+            zf = ztop0 + 0.004; zr = zf + 0.035 + t * (ztop1 - zf - 0.035); z = zf + w * (zr - zf)
+            ytop = yo1 + np.clip((z - zf) / (ztop1 - zf), 0, 1) * (ytop1 - yo1)   # top edge rises from the face's outer top to the crease
+            return yo0 + t * (ytop - yo0), z
+        def wrap(t0, t1, w0, w1, o0, o1, nt=9, nw=8):
+            T, W = np.linspace(t0, t1, nt), np.linspace(w0, w1, nw); top = np.zeros((nt, nw, 3)); bot = np.zeros_like(top)
+            for i, t in enumerate(T):
+                for j, w in enumerate(W):
+                    y, z = pt(t, w); x = sx(y, z); top[i, j] = [x + o1, y, z]; bot[i, j] = [x + o0, y, z]
+            return P.slab(top, bot)
+        parts.append(paint(wrap(0.0, 1.0, 0.0, 1.0, 0.001, 0.007), 'lamp'))
+        parts.append(paint(wrap(0.52, 0.86, 0.08, 0.80, 0.007, 0.010, 5, 6), 'amber'))
     if side < 0:
-        for p in parts: p.apply_transform(np.diag([-1, 1, 1, 1]))
+        for q in parts: q.apply_transform(np.diag([-1, 1, 1, 1]))
     return parts
 
 
@@ -95,7 +163,7 @@ def mirror(side):
     """tow mirror: head from the four mirror-head marks (front/rear x top/bottom), two arms to the door"""
     xt, xb = 1.27, 1.314; F = [(xt, 1.158, 0.8065), (xb, 0.890, 0.634)]; Rr = [(xt, 1.164, 1.0115), (xb, 0.879, 0.995)]
     outer = np.array([F[0], F[1], Rr[0], Rr[1]]); inner = outer - [0.13, 0, 0]
-    head = P.hull(np.r_[outer, inner]); out = [paint(head, 'trim')]
+    head = P.round_hull(np.r_[outer, inner], 0.014); out = [paint(head, 'trim')]   # tow-mirror head with rounded edges (r 14 mm)
     g = np.array([[xt - 0.005, 1.14, 1.016], [xb - 0.005, 0.90, 1.0], [xt - 0.11, 1.14, 1.016], [xb - 0.11, 0.90, 1.0]])
     out.append(paint(P.hull(np.r_[g, g + [0, 0, 0.006]]), 'chrome'))   # mirror glass faces rearward
     for y0, y1 in ((0.98, 1.08), (0.80, 0.86)):
@@ -212,7 +280,7 @@ def hood():
         lift = 0.065 * (1 - (z + 0.58) / 0.5) ** 0.7 + 0.008
         for x in (-0.30, 0.30):
             y = top(x * 0.95, z) or 1.0; pts += [[x, y - 0.01, z], [x * (0.92 if lift > 0.02 else 1), y + lift, z]]
-    out.append(paint(P.hull(pts), 'paint'))
+    out.append(paint(P.round_hull(pts, 0.008), 'paint'))   # scoop: rounded edges (r 8 mm)
     yf = (top(0, -0.58) or 0.95)
     out.append(paint(P.chamfer_box([-0.27, yf + 0.004, -0.588], [0.27, yf + 0.058, -0.575], 0.003), 'mesh'))
     return out
@@ -237,7 +305,9 @@ def fender_tops(hoodm, bodym):
         xi = max(hx) if hx else 0.62; yi = hit(hr, xi, z) or 0.88
         bx = [x for x in xs if x > xi + 0.02 and (hit(br, x, z, 0.70) or 0) > 0.70]
         xo = min(bx) if bx else xi + 0.05; yo = hit(br, xo + 0.01, z, 0.70) or yi
-        E.append((xi + 0.005, yi - 0.006, xo + 0.012, yo - 0.004))
+        if z < -0.375:   # in front of the crease the lamp's top cap is the outer neighbour: end on the shut line
+            xo = min(xo, float(np.clip(0.66 + (z + 0.665) / 0.29 * 0.289, xi + 0.02, 1.0))); yo = float(lamp_top_line_y(xo)) + 0.004
+        E.append((xi + 0.005, yi - 0.006, xo + (0.0 if z < -0.375 else 0.012), yo - 0.004))   # 6 mm shut line to the lamp cap (rounded hull adds 6 mm)
     E = np.array(E); E = np.c_[[_smooth(E[:, k], 7) for k in range(4)]].T
     out = []
     for side in (-1, 1):
@@ -246,7 +316,7 @@ def fender_tops(hoodm, bodym):
             for j, t in enumerate(T):
                 x = xi + t * (xo - xi); y = yi + (yo - yi) * (3 * t * t - 2 * t ** 3) + 0.006 * np.sin(np.pi * t)
                 top[i, j] = [side * x, y, z]
-                bot[i, j] = [side * x, (0.775 if i == 0 else y - 0.03), z + (0.0 if i else 0.0)]
+                bot[i, j] = [side * x, y - 0.03, z]
         out.append(paint(P.slab(top, bot) if side > 0 else P.slab(top, bot), 'paint'))
     return out
 
@@ -269,14 +339,48 @@ def well_liners(under):
     return out
 
 
-def grille_shroud():
+def grille_shroud(hoodm=None):
     """upper radiator-support shroud between the grille surround top and the hood's front edge (was an open
     slot into the engine bay); top follows the grille top (photo mark) back to just under the hood lip"""
     hw = V('grille_hw'); y0, y1 = V('grille_y'); z = V('grille_z')
-    X = np.linspace(-0.66, 0.66, 23); Z = np.linspace(z + 0.10, -0.60, 6)   # starts behind the surround ring, flush with its top
-    top = np.array([[[x, y1 - 0.004 + 0.035 * ((zz - Z[0]) / (Z[-1] - Z[0])) ** 1.5, zz] for zz in Z] for x in X])
+    X = np.linspace(-0.66, 0.66, 23); Z = np.linspace(z + 0.16, -0.58, 5)   # starts behind the surround ring, flush with its top
+    yb = np.full(len(X), y1 + 0.031)
+    if hoodm is not None:   # back edge tucks 6 cm under the hood's top at its front (the lip hangs over it; no open slot)
+        r = trimesh.ray.ray_triangle.RayMeshIntersector(hoodm)
+        for k, x in enumerate(X):
+            loc, _, _ = r.intersects_location([[x, 3, -0.655]], [[0, -1, 0]])
+            if len(loc): yb[k] = loc[:, 1].max() - 0.062
+    top = np.array([[[x, y1 - 0.004 + (yb[k] - y1 + 0.004) * ((zz - Z[0]) / (Z[-1] - Z[0])) ** 1.5, zz] for zz in Z] for k, x in enumerate(X)])
     bot = top - [0, 0.025, 0]
     return [paint(P.slab(top, bot), 'trim')]
+
+
+def seat_shell(sc):
+    """camper shell on the bed rails: its lower rail sat 5-11 mm above the bed-rail tops (z 2.9-3.5 worst). The shell's
+    bottom band is lowered onto the rail top measured under it (rays at x +/-0.95, every 5 cm) plus a 2 mm seal;
+    the shift fades out by 12 cm up, so roof height (1.487, marks 1.487/1.498) and window lines are unchanged."""
+    names = [n for n in sc.graph.nodes_geometry if n.startswith('camper_shell')]
+    bodies = [sc.geometry[sc.graph[n][1]] for n in sc.graph.nodes_geometry if n.startswith('body')]
+    if not names or not bodies: return
+    br = trimesh.ray.ray_triangle.RayMeshIntersector(trimesh.util.concatenate(bodies))
+    g = sc.geometry[sc.graph[names[0]][1]]; v = g.vertices.copy(); lo = v[:, 1].min()
+    zs = np.arange(v[:, 2].min() - 0.05, v[:, 2].max() + 0.05, 0.05); top = []
+    for z in zs:
+        ys = []
+        for x in (-0.95, 0.95):
+            loc, _, _ = br.intersects_location([[x, 1.2, z]], [[0, -1, 0]]); loc = loc[loc[:, 1] < 1.1] if len(loc) else loc
+            if len(loc): ys.append(loc[:, 1].max())
+        top.append(np.mean(ys) if ys else np.nan)
+    top = np.array(top); ok = ~np.isnan(top); top = np.interp(zs, zs[ok], top[ok])
+    sr = trimesh.ray.ray_triangle.RayMeshIntersector(g); bot = []
+    for z in zs:   # the shell's own lower edge over the rail at this z
+        loc, _, _ = sr.intersects_location([[0.95, 0.5, z]], [[0, 1, 0]]); bot.append(loc[:, 1].min() if len(loc) else np.nan)
+    bot = np.array(bot); ok = ~np.isnan(bot); bot = np.interp(zs, zs[ok], bot[ok])
+    shift = np.interp(v[:, 2], zs, top + 0.002 - bot); b0 = np.interp(v[:, 2], zs, bot)
+    w = np.clip(1 - (v[:, 1] - b0) / 0.12, 0, 1)
+    v[:, 1] += shift * w
+    g.vertices = v
+    sc.metadata['shell_seat'] = dict(gap_before_mm=[round(float(x) * 1000, 1) for x in (bot - top).round(4)])
 
 
 def clean(m):
@@ -293,9 +397,9 @@ def clean(m):
     return m
 
 
-def finish(m):
+def finish(m, angle=32):
     m = clean(m); vis = m.visual
-    m = trimesh.graph.smooth_shade(m, angle=np.radians(32))   # crease-aware normals; positions unchanged
+    m = trimesh.graph.smooth_shade(m, angle=np.radians(angle))   # crease-aware normals; positions unchanged
     if hasattr(vis, 'material'): m.visual = trimesh.visual.TextureVisuals(material=vis.material)
     return m
 
@@ -309,10 +413,15 @@ def build(base, out):
         T, g = s.graph[n]; m = s.geometry[g].copy(); m.apply_transform(T)
         if n.startswith('body'):     # the old fascia skin gives way to the new grille, lamps and bumper: one clean planar cut
             m = m.slice_plane([0, 0, -0.80], [0, 0, 1])
+            # ahead of the crease at the headlamp rear (z -0.375) the fender crest belongs to the lamp's top cap: cut the
+            # skin there with planes (clean straight edges; per-face removal left torn fins)
+            m = trimesh.util.concatenate([m.slice_plane([0, 0, -0.37], [0, 0, 1]),
+                                          m.slice_plane([0, 0, -0.37], [0, 0, -1]).slice_plane([0, 0.78, 0], [0, -1, 0])])
             c = m.triangles_center; ax = np.abs(c[:, 0])   # fascia skin in front of the grille plane / lamp faces goes
             lampzone = (c[:, 1] > 0.42) & (c[:, 1] < 0.82) & (ax > 0.58) & (ax < 1.08) & (c[:, 2] < lamp_face_z(np.minimum(ax, 1.037)) + 0.02)
             gridzone = (ax <= 0.58) & (c[:, 2] < -0.70) & (c[:, 1] > 0.30)
             lipzone = (ax < 1.0) & (c[:, 1] >= 0.78) & (c[:, 2] < -0.66)   # old nose lip in front of the hood edge
+            pass
             m.update_faces(~(lampzone | gridzone | lipzone)); m.remove_unreferenced_vertices()
             c = m.triangles_center   # the old body's top skin under (or poking through) the photo-fitted hood goes
             near = c[:, 1] > 0.6
@@ -338,13 +447,14 @@ def build(base, out):
             c = m.triangles_center; cut = c[:, 2] < -0.72
             if cut.any(): m.update_faces(~cut); m.remove_unreferenced_vertices()
         if len(m.faces):
-            m = finish(m)
+            m = finish(m, 40 if n.startswith(('body', 'fender', 'flare', 'camper')) else 32)   # large panels: shade facets under 40 deg smooth, keep real creases
             sc.add_geometry(m, node_name=n, geom_name=n)
+    seat_shell(sc)
     BODY = trimesh.util.concatenate([sc.geometry[g].copy().apply_transform(sc.graph[n][0]) for n, g in ((n, sc.graph[n][1]) for n in sc.graph.nodes_geometry) if n.startswith('body')])
     FT = fender_tops(HOOD[0], BODY)
     UND = [sc.geometry[sc.graph[n][1]].copy() for n in sc.graph.nodes_geometry if n.startswith('underside')]
     TUB = well_liners(clean(UND[0]) if UND else trimesh.creation.box([0.01] * 3))   # named well_liner_*: the game spins any node named wheel*
-    for name, ms in (('well_liner_L', [TUB[0]]), ('well_liner_R', [TUB[1]]), ('fender_top_L', [FT[0]]), ('fender_top_R', [FT[1]]), ('grille_shroud', grille_shroud()), ('hood', HOOD), ('grille', grille()), ('light_head_L', headlamp(-1)), ('light_head_R', headlamp(1)), ('mirror_L', mirror(-1)), ('mirror_R', mirror(1)), ('bumper_F', bumper())):
+    for name, ms in (('well_liner_L', [TUB[0]]), ('well_liner_R', [TUB[1]]), ('fender_top_L', [FT[0]]), ('fender_top_R', [FT[1]]), ('grille_shroud', grille_shroud(HOOD[0])), ('hood', HOOD), ('grille', grille()), ('light_head_L', headlamp(-1, BODY)), ('light_head_R', headlamp(1, BODY)), ('mirror_L', mirror(-1)), ('mirror_R', mirror(1)), ('bumper_F', bumper())):
         for i, m in enumerate(ms): sc.add_geometry(finish(m), node_name=f'{name}_{i}', geom_name=f'{name}_{i}', parent_node_name=None)
     for name, (ms, c) in wheels().items():
         sc.graph.update(frame_to=name, frame_from=sc.graph.base_frame, matrix=trimesh.transformations.translation_matrix(c))

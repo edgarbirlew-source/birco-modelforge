@@ -1,0 +1,4 @@
+shell-to-rail gap mm: min 5.0 max 11.2 n 52
+shell bounds [[-0.97, 0.958, 2.874], [0.97, 1.487, 5.432]]
+shell-to-rail gap mm: min 0.6 max 2.5 n 52
+shell bounds [[-0.97, 0.953, 2.874], [0.97, 1.487, 5.432]]
