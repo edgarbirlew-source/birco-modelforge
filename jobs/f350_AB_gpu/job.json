@@ -9,5 +9,5 @@
  "seed": 1234,
  "device": "gpu",
  "texture": true,
- "gpu_attempt": 10
+ "gpu_attempt": 11
 }

@@ -83,7 +83,10 @@ def main():
 
     status('installing Hunyuan3D-2')
     sh('git clone https://github.com/Tencent/Hunyuan3D-2 /hy && git -C /hy checkout %s' % commit)
-    sh('pip install -q -r requirements.txt', cwd='/hy')
+    # same library versions as the CPU runs; newer diffusers needs a newer torch than the pod image has
+    open('/constraints.txt', 'w').write('diffusers==0.31.0\ntransformers==4.48.3\naccelerate==1.2.1\n'
+                                        'huggingface-hub==0.27.1\nnumpy<2\ntorch==2.4.1\ntorchvision==0.19.1\n')
+    sh('pip install -q -r requirements.txt -c /constraints.txt', cwd='/hy')
     sh('pip install -q -e .', cwd='/hy')
     texture = job.get('texture', True)
     if texture:
