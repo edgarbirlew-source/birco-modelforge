@@ -1845,7 +1845,10 @@
      "photos": [
       "B"
      ],
-     "ref": "G1 hub (B)"
+     "ref": "G1 hub (B)",
+     "landmarks": [
+      "front_wheel_hub_2026"
+     ]
     }
    ]
   },
@@ -1859,7 +1862,10 @@
      "photos": [
       "B"
      ],
-     "ref": "G1 hub (B), outer dual"
+     "ref": "G1 hub (B), outer dual",
+     "landmarks": [
+      "rear_wheel_hub_2026"
+     ]
     }
    ]
   },

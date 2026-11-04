@@ -3177,6 +3177,102 @@
     }
    ],
    "centreline": false
+  },
+  "front_wheel_hub_2024": {
+   "xyz_m": [
+    1.1279,
+    0.0,
+    0.0
+   ],
+   "cov_m2": null,
+   "evidence": "one_view_assumption",
+   "what": "front wheel hub centre (wheel face) from the G1 solve, photo A",
+   "configuration": "2024",
+   "derived_from": "wheels_per_configuration",
+   "observations": {
+    "A": {
+     "hub": "G1 wheel mark"
+    }
+   },
+   "assumptions": [
+    {
+     "why": "hub marked in one photo; its depth and scale come from the joint G1 solve and the published wheelbase, not from a second view",
+     "sensitivity_cm": null
+    }
+   ],
+   "centreline": false
+  },
+  "rear_wheel_hub_2024": {
+   "xyz_m": [
+    1.3411,
+    -0.0012,
+    4.379
+   ],
+   "cov_m2": null,
+   "evidence": "one_view_assumption",
+   "what": "rear wheel hub centre (outer dual) from the G1 solve, photo A",
+   "configuration": "2024",
+   "derived_from": "wheels_per_configuration",
+   "observations": {
+    "A": {
+     "hub": "G1 wheel mark"
+    }
+   },
+   "assumptions": [
+    {
+     "why": "hub marked in one photo; its depth and scale come from the joint G1 solve and the published wheelbase, not from a second view",
+     "sensitivity_cm": null
+    }
+   ],
+   "centreline": false
+  },
+  "front_wheel_hub_2026": {
+   "xyz_m": [
+    1.0882,
+    -0.0201,
+    0.0
+   ],
+   "cov_m2": null,
+   "evidence": "one_view_assumption",
+   "what": "front wheel hub centre (wheel face) from the G1 solve, photo B",
+   "configuration": "2026",
+   "derived_from": "wheels_per_configuration",
+   "observations": {
+    "B": {
+     "hub": "G1 wheel mark"
+    }
+   },
+   "assumptions": [
+    {
+     "why": "hub marked in one photo; its depth and scale come from the joint G1 solve and the published wheelbase, not from a second view",
+     "sensitivity_cm": null
+    }
+   ],
+   "centreline": false
+  },
+  "rear_wheel_hub_2026": {
+   "xyz_m": [
+    1.1063,
+    -0.02,
+    4.379
+   ],
+   "cov_m2": null,
+   "evidence": "one_view_assumption",
+   "what": "rear wheel hub centre (wheel face) from the G1 solve, photo B",
+   "configuration": "2026",
+   "derived_from": "wheels_per_configuration",
+   "observations": {
+    "B": {
+     "hub": "G1 wheel mark"
+    }
+   },
+   "assumptions": [
+    {
+     "why": "hub marked in one photo; its depth and scale come from the joint G1 solve and the published wheelbase, not from a second view",
+     "sensitivity_cm": null
+    }
+   ],
+   "centreline": false
   }
  },
  "wheels_per_configuration": {

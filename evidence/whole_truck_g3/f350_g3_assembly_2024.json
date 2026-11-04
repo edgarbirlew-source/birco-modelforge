@@ -1907,7 +1907,10 @@
      "photos": [
       "A"
      ],
-     "ref": "G1 hub (A)"
+     "ref": "G1 hub (A)",
+     "landmarks": [
+      "front_wheel_hub_2024"
+     ]
     }
    ]
   },
@@ -1921,7 +1924,10 @@
      "photos": [
       "A"
      ],
-     "ref": "G1 hub (A), outer dual"
+     "ref": "G1 hub (A), outer dual",
+     "landmarks": [
+      "rear_wheel_hub_2024"
+     ]
     }
    ]
   },

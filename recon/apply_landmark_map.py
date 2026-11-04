@@ -2,7 +2,8 @@
 usage: python recon/apply_landmark_map.py assembly.json object_record.json"""
 import json, sys, os
 here = os.path.dirname(os.path.abspath(__file__))
-M = json.load(open(os.path.join(here, 'landmark_map.json')))['mapped']
+_L = json.load(open(os.path.join(here, 'landmark_map.json')))
+M = {**_L['mapped'], **_L.get('mapped_by_year', {})}
 def apply(params, points):
     n = 0
     for name, m in M.items():
