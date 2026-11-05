@@ -108,12 +108,7 @@
   "cab_rear_z": "derived midway; no landmark at the cab back",
   "rocker_y": "assumption",
   "bed_bottom_y": "assumption",
-  "wheelbase": "published spec",
-  "tyre_radius_front_*": "hub and tyre marks live in wheels_per_configuration, not points",
-  "tyre_radius_rear_*": "same",
-  "tyre_centre_dy_front_*": "same",
-  "tyre_centre_dy_rear_*": "same",
-  "rim_radius_front_*": "hub to rim lip, not in points"
+  "wheelbase": "published spec"
  },
  "mapped_by_year": {
   "front_track_half_2024": {
@@ -143,6 +138,94 @@
    ],
    "confidence": "clear",
    "why": "MF-T31: source \"G1 hub\" is the solved hub centre now present in points"
+  },
+  "tyre_radius_front_2024": {
+   "landmarks": [
+    "front_wheel_hub_2024",
+    "tyre_top_front_2024",
+    "tyre_bottom_front_2024"
+   ],
+   "confidence": "clear",
+   "why": "MF-T32: hub and tyre top/bottom marks are now points"
+  },
+  "tyre_centre_dy_front_2024": {
+   "landmarks": [
+    "front_wheel_hub_2024",
+    "tyre_top_front_2024",
+    "tyre_bottom_front_2024"
+   ],
+   "confidence": "clear",
+   "why": "MF-T32: hub and tyre top/bottom marks are now points"
+  },
+  "tyre_radius_rear_2024": {
+   "landmarks": [
+    "rear_wheel_hub_2024",
+    "tyre_top_rear_2024",
+    "tyre_bottom_rear_2024"
+   ],
+   "confidence": "clear",
+   "why": "MF-T32: hub and tyre top/bottom marks are now points"
+  },
+  "tyre_centre_dy_rear_2024": {
+   "landmarks": [
+    "rear_wheel_hub_2024",
+    "tyre_top_rear_2024",
+    "tyre_bottom_rear_2024"
+   ],
+   "confidence": "clear",
+   "why": "MF-T32: hub and tyre top/bottom marks are now points"
+  },
+  "rim_radius_front_2024": {
+   "landmarks": [
+    "front_wheel_hub_2024",
+    "rim_top_front_2024"
+   ],
+   "confidence": "clear",
+   "why": "MF-T32: hub and rim-lip mark are now points"
+  },
+  "tyre_radius_front_2026": {
+   "landmarks": [
+    "front_wheel_hub_2026",
+    "tyre_top_front_2026",
+    "tyre_bottom_front_2026"
+   ],
+   "confidence": "clear",
+   "why": "MF-T32: hub and tyre top/bottom marks are now points"
+  },
+  "tyre_centre_dy_front_2026": {
+   "landmarks": [
+    "front_wheel_hub_2026",
+    "tyre_top_front_2026",
+    "tyre_bottom_front_2026"
+   ],
+   "confidence": "clear",
+   "why": "MF-T32: hub and tyre top/bottom marks are now points"
+  },
+  "tyre_radius_rear_2026": {
+   "landmarks": [
+    "rear_wheel_hub_2026",
+    "tyre_top_rear_2026",
+    "tyre_bottom_rear_2026"
+   ],
+   "confidence": "clear",
+   "why": "MF-T32: hub and tyre top/bottom marks are now points"
+  },
+  "tyre_centre_dy_rear_2026": {
+   "landmarks": [
+    "rear_wheel_hub_2026",
+    "tyre_top_rear_2026",
+    "tyre_bottom_rear_2026"
+   ],
+   "confidence": "clear",
+   "why": "MF-T32: hub and tyre top/bottom marks are now points"
+  },
+  "rim_radius_front_2026": {
+   "landmarks": [
+    "front_wheel_hub_2026",
+    "rim_top_front_2026"
+   ],
+   "confidence": "clear",
+   "why": "MF-T32: hub and rim-lip mark are now points"
   }
  }
 }

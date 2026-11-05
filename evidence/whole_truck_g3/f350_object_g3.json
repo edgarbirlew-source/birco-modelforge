@@ -3273,6 +3273,246 @@
     }
    ],
    "centreline": false
+  },
+  "tyre_top_front_2024": {
+   "xyz_m": [
+    1.1279,
+    0.436,
+    0.0
+   ],
+   "cov_m2": null,
+   "evidence": "one_view_assumption",
+   "what": "top of the front tyre tread above the hub, photo A",
+   "configuration": "2024",
+   "derived_from": "fixtures/f350/global_marks_g3.json wheels.tyre_top_A",
+   "observations": {
+    "A": {
+     "pixel_mark": "tyre_top_A"
+    }
+   },
+   "assumptions": [
+    {
+     "why": "marked in one photo; position is the solved hub plus the reported radius/offset (vertical only), depth and scale come from the joint solve and published wheelbase",
+     "sensitivity_cm": null
+    }
+   ],
+   "centreline": false
+  },
+  "tyre_bottom_front_2024": {
+   "xyz_m": [
+    1.1279,
+    -0.3734,
+    0.0
+   ],
+   "cov_m2": null,
+   "evidence": "one_view_assumption",
+   "what": "lowest point of the front tyre outline below the hub, photo A",
+   "configuration": "2024",
+   "derived_from": "fixtures/f350/global_marks_g3.json wheels.tyre_bottom_A",
+   "observations": {
+    "A": {
+     "pixel_mark": "tyre_bottom_A"
+    }
+   },
+   "assumptions": [
+    {
+     "why": "marked in one photo; position is the solved hub plus the reported radius/offset (vertical only), depth and scale come from the joint solve and published wheelbase",
+     "sensitivity_cm": null
+    }
+   ],
+   "centreline": false
+  },
+  "rim_top_front_2024": {
+   "xyz_m": [
+    1.1279,
+    0.2197,
+    0.0
+   ],
+   "cov_m2": null,
+   "evidence": "one_view_assumption",
+   "what": "top of the front rim lip above the hub, photo A",
+   "configuration": "2024",
+   "derived_from": "fixtures/f350/global_marks_g3.json wheels.rim_top_A",
+   "observations": {
+    "A": {
+     "pixel_mark": "rim_top_A"
+    }
+   },
+   "assumptions": [
+    {
+     "why": "marked in one photo; position is the solved hub plus the reported radius/offset (vertical only), depth and scale come from the joint solve and published wheelbase",
+     "sensitivity_cm": null
+    }
+   ],
+   "centreline": false
+  },
+  "tyre_top_rear_2024": {
+   "xyz_m": [
+    1.3411,
+    0.4253,
+    4.379
+   ],
+   "cov_m2": null,
+   "evidence": "one_view_assumption",
+   "what": "top of the rear tyre tread above the hub, photo A",
+   "configuration": "2024",
+   "derived_from": "fixtures/f350/global_marks_g3.json wheels.tyre_top_A",
+   "observations": {
+    "A": {
+     "pixel_mark": "tyre_top_A"
+    }
+   },
+   "assumptions": [
+    {
+     "why": "marked in one photo; position is the solved hub plus the reported radius/offset (vertical only), depth and scale come from the joint solve and published wheelbase",
+     "sensitivity_cm": null
+    }
+   ],
+   "centreline": false
+  },
+  "tyre_bottom_rear_2024": {
+   "xyz_m": [
+    1.3411,
+    -0.4041,
+    4.379
+   ],
+   "cov_m2": null,
+   "evidence": "one_view_assumption",
+   "what": "lowest point of the rear tyre outline below the hub, photo A",
+   "configuration": "2024",
+   "derived_from": "fixtures/f350/global_marks_g3.json wheels.tyre_bottom_A",
+   "observations": {
+    "A": {
+     "pixel_mark": "tyre_bottom_A"
+    }
+   },
+   "assumptions": [
+    {
+     "why": "marked in one photo; position is the solved hub plus the reported radius/offset (vertical only), depth and scale come from the joint solve and published wheelbase",
+     "sensitivity_cm": null
+    }
+   ],
+   "centreline": false
+  },
+  "tyre_top_front_2026": {
+   "xyz_m": [
+    1.0882,
+    0.4503,
+    0.0
+   ],
+   "cov_m2": null,
+   "evidence": "one_view_assumption",
+   "what": "top of the front tyre tread above the hub, photo B",
+   "configuration": "2026",
+   "derived_from": "fixtures/f350/global_marks_g3.json wheels.tyre_top_B",
+   "observations": {
+    "B": {
+     "pixel_mark": "tyre_top_B"
+    }
+   },
+   "assumptions": [
+    {
+     "why": "marked in one photo; position is the solved hub plus the reported radius/offset (vertical only), depth and scale come from the joint solve and published wheelbase",
+     "sensitivity_cm": null
+    }
+   ],
+   "centreline": false
+  },
+  "tyre_bottom_front_2026": {
+   "xyz_m": [
+    1.0882,
+    -0.3827,
+    0.0
+   ],
+   "cov_m2": null,
+   "evidence": "one_view_assumption",
+   "what": "lowest point of the front tyre outline below the hub, photo B",
+   "configuration": "2026",
+   "derived_from": "fixtures/f350/global_marks_g3.json wheels.tyre_bottom_B",
+   "observations": {
+    "B": {
+     "pixel_mark": "tyre_bottom_B"
+    }
+   },
+   "assumptions": [
+    {
+     "why": "marked in one photo; position is the solved hub plus the reported radius/offset (vertical only), depth and scale come from the joint solve and published wheelbase",
+     "sensitivity_cm": null
+    }
+   ],
+   "centreline": false
+  },
+  "rim_top_front_2026": {
+   "xyz_m": [
+    1.0882,
+    0.2478,
+    0.0
+   ],
+   "cov_m2": null,
+   "evidence": "one_view_assumption",
+   "what": "top of the front rim lip above the hub, photo B",
+   "configuration": "2026",
+   "derived_from": "fixtures/f350/global_marks_g3.json wheels.rim_top_B",
+   "observations": {
+    "B": {
+     "pixel_mark": "rim_top_B"
+    }
+   },
+   "assumptions": [
+    {
+     "why": "marked in one photo; position is the solved hub plus the reported radius/offset (vertical only), depth and scale come from the joint solve and published wheelbase",
+     "sensitivity_cm": null
+    }
+   ],
+   "centreline": false
+  },
+  "tyre_top_rear_2026": {
+   "xyz_m": [
+    1.1063,
+    0.4288,
+    4.379
+   ],
+   "cov_m2": null,
+   "evidence": "one_view_assumption",
+   "what": "top of the rear tyre tread above the hub, photo B",
+   "configuration": "2026",
+   "derived_from": "fixtures/f350/global_marks_g3.json wheels.tyre_top_B",
+   "observations": {
+    "B": {
+     "pixel_mark": "tyre_top_B"
+    }
+   },
+   "assumptions": [
+    {
+     "why": "marked in one photo; position is the solved hub plus the reported radius/offset (vertical only), depth and scale come from the joint solve and published wheelbase",
+     "sensitivity_cm": null
+    }
+   ],
+   "centreline": false
+  },
+  "tyre_bottom_rear_2026": {
+   "xyz_m": [
+    1.1063,
+    -0.4594,
+    4.379
+   ],
+   "cov_m2": null,
+   "evidence": "one_view_assumption",
+   "what": "lowest point of the rear tyre outline below the hub, photo B",
+   "configuration": "2026",
+   "derived_from": "fixtures/f350/global_marks_g3.json wheels.tyre_bottom_B",
+   "observations": {
+    "B": {
+     "pixel_mark": "tyre_bottom_B"
+    }
+   },
+   "assumptions": [
+    {
+     "why": "marked in one photo; position is the solved hub plus the reported radius/offset (vertical only), depth and scale come from the joint solve and published wheelbase",
+     "sensitivity_cm": null
+    }
+   ],
+   "centreline": false
   }
  },
  "wheels_per_configuration": {

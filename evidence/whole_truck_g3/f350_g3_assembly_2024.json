@@ -1868,7 +1868,12 @@
      "photos": [
       "A"
      ],
-     "ref": "mean of hub-to-tyre-top and hub-to-tyre-bottom in photo A at the solved hub depth (2 marks)"
+     "ref": "mean of hub-to-tyre-top and hub-to-tyre-bottom in photo A at the solved hub depth (2 marks)",
+     "landmarks": [
+      "front_wheel_hub_2024",
+      "tyre_top_front_2024",
+      "tyre_bottom_front_2024"
+     ]
     }
    ]
   },
@@ -1882,7 +1887,12 @@
      "photos": [
       "A"
      ],
-     "ref": "mean of hub-to-tyre-top and hub-to-tyre-bottom in photo A at the solved hub depth (2 marks)"
+     "ref": "mean of hub-to-tyre-top and hub-to-tyre-bottom in photo A at the solved hub depth (2 marks)",
+     "landmarks": [
+      "rear_wheel_hub_2024",
+      "tyre_top_rear_2024",
+      "tyre_bottom_rear_2024"
+     ]
     }
    ]
   },
@@ -1941,7 +1951,12 @@
      "photos": [
       "A"
      ],
-     "ref": "tyre centre height from the top/bottom midpoint, relative to the marked wheel-face centre"
+     "ref": "tyre centre height from the top/bottom midpoint, relative to the marked wheel-face centre",
+     "landmarks": [
+      "front_wheel_hub_2024",
+      "tyre_top_front_2024",
+      "tyre_bottom_front_2024"
+     ]
     }
    ]
   },
@@ -1955,7 +1970,12 @@
      "photos": [
       "A"
      ],
-     "ref": "tyre centre height from the top/bottom midpoint, relative to the marked wheel-face centre"
+     "ref": "tyre centre height from the top/bottom midpoint, relative to the marked wheel-face centre",
+     "landmarks": [
+      "rear_wheel_hub_2024",
+      "tyre_top_rear_2024",
+      "tyre_bottom_rear_2024"
+     ]
     }
    ]
   },
@@ -1969,7 +1989,11 @@
      "photos": [
       "A"
      ],
-     "ref": "hub to rim lip in photo A"
+     "ref": "hub to rim lip in photo A",
+     "landmarks": [
+      "front_wheel_hub_2024",
+      "rim_top_front_2024"
+     ]
     }
    ]
   },
