@@ -1,0 +1,447 @@
+{
+ "about": "Defined seams for the whole-truck overlap test (engine/fuse/integrity.py): pairs of parts that are physically mounted on, set into or clipped to each other, so their surfaces are meant to touch. A pair listed here is reported under 'seams' with its counts, never hidden. approved_small: parts whose small separate pieces are real (letters, lenses, lamp internals). Patterns are fnmatch patterns on part names.",
+ "seams": [
+  {
+   "pair": [
+    "wheel_*_0",
+    "wheel_*_1"
+   ],
+   "reason": "tyre mounted on its rim"
+  },
+  {
+   "pair": [
+    "wheel_*_2",
+    "wheel_*_3"
+   ],
+   "reason": "tyre mounted on its rim (inner dual)"
+  },
+  {
+   "pair": [
+    "underside",
+    "wheel_*"
+   ],
+   "reason": "axle hub enters the wheel centre"
+  },
+  {
+   "pair": [
+    "hood_0",
+    "hood_scoop"
+   ],
+   "reason": "C13: scoop insert set into its cut-out in the hood, edge to edge"
+  },
+  {
+   "pair": [
+    "hood_0",
+    "hood_vent_*"
+   ],
+   "reason": "C13: louvre insert set into its cut-out in the hood, edge to edge"
+  },
+  {
+   "pair": [
+    "hood_0",
+    "hood_scoop_mesh"
+   ],
+   "reason": "C13: scoop mouth mesh sits on the scoop face at the hood surface"
+  },
+  {
+   "pair": [
+    "hood_scoop",
+    "hood_scoop_mesh"
+   ],
+   "reason": "mesh clipped into the scoop mouth"
+  },
+  {
+   "pair": [
+    "hood_vent_??",
+    "hood_vent_??_mesh"
+   ],
+   "reason": "mesh floor inside its louvre bezel"
+  },
+  {
+   "pair": [
+    "fender_top_*",
+    "body_3cd43a"
+   ],
+   "reason": "C13: the fender top's lower edge sits on the body cut line at y 0.80 (one panel line, edge to edge)"
+  },
+  {
+   "pair": [
+    "flare_R?",
+    "body_3cd43a"
+   ],
+   "reason": "C13: rear flare's outer edge seated on the bed side (1.5 mm off it)"
+  },
+  {
+   "pair": [
+    "grille_*",
+    "grille_*"
+   ],
+   "reason": "grille bars, frame and insert are one assembly"
+  },
+  {
+   "pair": [
+    "grille_*",
+    "lamp_surround_*"
+   ],
+   "reason": "grille frame butts the lamp surround"
+  },
+  {
+   "pair": [
+    "grille_shroud_0",
+    "light_head_*"
+   ],
+   "reason": "headlamp inner edge against the grille shroud"
+  },
+  {
+   "pair": [
+    "light_head_*",
+    "light_head_*"
+   ],
+   "reason": "headlamp assembly: lens, housing, reflectors, LEDs"
+  },
+  {
+   "pair": [
+    "light_head_*",
+    "lamp_surround_*"
+   ],
+   "reason": "headlamp in its surround"
+  },
+  {
+   "pair": [
+    "light_head_*",
+    "body_lamp_close_*"
+   ],
+   "reason": "headlamp against its closing plate"
+  },
+  {
+   "pair": [
+    "light_head_*",
+    "body_fender_close_*"
+   ],
+   "reason": "headlamp against the fender closing panel"
+  },
+  {
+   "pair": [
+    "light_head_*",
+    "body_3cd43a"
+   ],
+   "reason": "headlamp housing seated in the body opening"
+  },
+  {
+   "pair": [
+    "light_head_*",
+    "bumper_F_upstand_*"
+   ],
+   "reason": "bumper upstand bolted in front of the lamp"
+  },
+  {
+   "pair": [
+    "lamp_surround_*",
+    "body_*"
+   ],
+   "reason": "lamp surround fixed to the body / fender closing panel"
+  },
+  {
+   "pair": [
+    "lamp_surround_*",
+    "bumper_F_upstand_*"
+   ],
+   "reason": "bumper upstand against the lamp surround"
+  },
+  {
+   "pair": [
+    "light_tail_*",
+    "*"
+   ],
+   "reason": "tail lamp assembly in its body / trim opening"
+  },
+  {
+   "pair": [
+    "light_cab",
+    "roof_header"
+   ],
+   "reason": "roof marker lamps mounted on the header (known: sunk into it, out of C13 scope)"
+  },
+  {
+   "pair": [
+    "light_brake3_cab*",
+    "*"
+   ],
+   "reason": "third brake lamp and lens mounted on the cab"
+  },
+  {
+   "pair": [
+    "windshield_*",
+    "windshield_*"
+   ],
+   "reason": "glazing: ceramic frit on the glass, glass in its seals"
+  },
+  {
+   "pair": [
+    "pillar_molding_*",
+    "windshield_*"
+   ],
+   "reason": "molding clipped between glass and pillar"
+  },
+  {
+   "pair": [
+    "pillar_molding_*",
+    "a_pillar_*"
+   ],
+   "reason": "molding clipped to the pillar"
+  },
+  {
+   "pair": [
+    "pillar_molding_*",
+    "cowl_panel"
+   ],
+   "reason": "molding foot on the cowl"
+  },
+  {
+   "pair": [
+    "pillar_molding_*",
+    "body_3cd43a"
+   ],
+   "reason": "molding foot on the body"
+  },
+  {
+   "pair": [
+    "a_pillar_*",
+    "*"
+   ],
+   "reason": "A-pillar joined to the cab structure (header, cowl, door frame, belt, skin, interior), mirror mount against its rear edge"
+  },
+  {
+   "pair": [
+    "mirror_?",
+    "mirror_?_*"
+   ],
+   "reason": "glass and lens set in the mirror housing"
+  },
+  {
+   "pair": [
+    "mirror_?",
+    "door_*"
+   ],
+   "reason": "mirror sail mount seated on the door skin / frame"
+  },
+  {
+   "pair": [
+    "mirror_?",
+    "beltline_?"
+   ],
+   "reason": "mirror sail mount seated on the belt molding"
+  },
+  {
+   "pair": [
+    "beltline_?",
+    "door_*"
+   ],
+   "reason": "belt molding on the door"
+  },
+  {
+   "pair": [
+    "door_frame_?",
+    "door_skin_patch_?"
+   ],
+   "reason": "door frame on the door skin"
+  },
+  {
+   "pair": [
+    "door_skin_patch_?",
+    "door_trim"
+   ],
+   "reason": "door trim strip on the door skin"
+  },
+  {
+   "pair": [
+    "door_*",
+    "body_3cd43a"
+   ],
+   "reason": "door skin / frame / glass / trim in the body"
+  },
+  {
+   "pair": [
+    "cab_interior_*",
+    "body_3cd43a"
+   ],
+   "reason": "interior trim inside the cab shell"
+  },
+  {
+   "pair": [
+    "cab_interior_front",
+    "wiper_*"
+   ],
+   "reason": "wiper pivot through the cowl trim"
+  },
+  {
+   "pair": [
+    "wiper_*",
+    "*"
+   ],
+   "reason": "wipers rest on the glass and cowl; arm, blade and pivot are one assembly"
+  },
+  {
+   "pair": [
+    "antenna",
+    "cowl_panel"
+   ],
+   "reason": "antenna mounted on the cowl"
+  },
+  {
+   "pair": [
+    "cowl_panel",
+    "body_3cd43a"
+   ],
+   "reason": "cowl panel on the body"
+  },
+  {
+   "pair": [
+    "roof_header",
+    "body_3cd43a"
+   ],
+   "reason": "roof header on the body"
+  },
+  {
+   "pair": [
+    "cab_glass",
+    "window_frames"
+   ],
+   "reason": "glass in its frames"
+  },
+  {
+   "pair": [
+    "camper_shell",
+    "shell_glass"
+   ],
+   "reason": "shell glass in the camper shell"
+  },
+  {
+   "pair": [
+    "camper_shell",
+    "body_3cd43a"
+   ],
+   "reason": "camper shell sits on the bed rails"
+  },
+  {
+   "pair": [
+    "body_3cd43a",
+    "body_*"
+   ],
+   "reason": "lower cladding and closing panels fixed to the body"
+  },
+  {
+   "pair": [
+    "body_a74ea7",
+    "body_fender_*"
+   ],
+   "reason": "lower cladding against the fender closing panels"
+  },
+  {
+   "pair": [
+    "flare_F?",
+    "body_*"
+   ],
+   "reason": "front flare fixed over the body / cladding"
+  },
+  {
+   "pair": [
+    "flare_F?",
+    "bumper_F_0"
+   ],
+   "reason": "front bumper end against the front flare"
+  },
+  {
+   "pair": [
+    "bumper_F*",
+    "bumper_F*"
+   ],
+   "reason": "front bumper assembly"
+  },
+  {
+   "pair": [
+    "bumper_F*",
+    "body_*"
+   ],
+   "reason": "front bumper bolted to the body / closing panels / cladding"
+  },
+  {
+   "pair": [
+    "bumper_R*",
+    "bumper_R*"
+   ],
+   "reason": "rear bumper assembly"
+  },
+  {
+   "pair": [
+    "bumper_R*",
+    "body_3cd43a"
+   ],
+   "reason": "rear bumper bolted to the body"
+  },
+  {
+   "pair": [
+    "badges_*",
+    "*"
+   ],
+   "reason": "badges, letters and marker lenses mounted on the body"
+  },
+  {
+   "pair": [
+    "step_*",
+    "step_*"
+   ],
+   "reason": "running board and its brackets"
+  },
+  {
+   "pair": [
+    "step_*",
+    "body_3cd43a"
+   ],
+   "reason": "running board brackets bolted to the body"
+  },
+  {
+   "pair": [
+    "underside",
+    "body_3cd43a"
+   ],
+   "reason": "underbody fixed to the body"
+  },
+  {
+   "pair": [
+    "exhaust_*",
+    "exhaust_*"
+   ],
+   "reason": "exhaust pipe sections"
+  },
+  {
+   "pair": [
+    "exhaust_*",
+    "underside"
+   ],
+   "reason": "exhaust hung from the underbody"
+  }
+ ],
+ "approved_small": [
+  {
+   "part": "badges_*",
+   "reason": "badge letters and marker lenses: each letter / lens is its own small piece"
+  },
+  {
+   "part": "light_head_*",
+   "reason": "headlamp internals (LED segments, reflector parts): small separate pieces inside the lamp housing"
+  },
+  {
+   "part": "antenna",
+   "reason": "antenna mast, a real small part on the cowl"
+  },
+  {
+   "part": "mirror_?_lens",
+   "reason": "lens set in the outer end of the mirror housing (built in C12): a whole part of 13.3 cm2, not a fragment"
+  },
+  {
+   "part": "hood_hinge_?",
+   "reason": "hood hinge arm under each rear corner (C13): a whole part of 37 cm2, not a fragment"
+  }
+ ]
+}

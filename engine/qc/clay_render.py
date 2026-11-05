@@ -115,7 +115,13 @@ CLOSE = {'grille': ((0.7, 0.75, -3.4), (0.0, 0.6, -0.85)), 'headlamp': ((1.7, 0.
          'hood_top': ((0.01, 3.4, -0.15), (0.0, 0.95, -0.15)), 'front_full': ((0.0, 1.0, -5.0), (0.0, 0.72, -0.6)), 'hood_34_R': ((2.0, 1.9, -2.4), (0.1, 0.95, -0.2)),
          'hood_34_L': ((-2.0, 1.9, -2.4), (-0.1, 0.95, -0.2)), 'hood_side_L': ((-2.6, 1.15, -0.1), (-0.3, 1.0, -0.1)),
          'mirror_L_back': ((-2.2, 1.6, 2.6), (-1.12, 1.0, 0.85)), 'mirror_R_mount': ((1.6, 1.25, 0.2), (1.05, 0.98, 0.78)),
-         'mirror_L_mount': ((-1.6, 1.25, 0.2), (-1.05, 0.98, 0.78))}
+         'mirror_L_mount': ((-1.6, 1.25, 0.2), (-1.05, 0.98, 0.78)),
+         # C13 (2026-11-05 13:48Z): the owner's five angles for the hood / fender tops and the rear arches
+         'c13_hood_driver': ((-1.75, 1.40, -1.75), (-0.72, 0.86, -0.40)), 'c13_hood_passenger': ((1.75, 1.40, -1.75), (0.72, 0.86, -0.40)),
+         'c13_hood_front': ((0.0, 1.30, -2.7), (0.0, 0.88, -0.45)), 'c13_arch_side': ((3.2, 0.55, 4.38), (1.0, 0.35, 4.38)),
+         'c13_arch_close': ((2.1, 0.95, 3.55), (1.05, 0.42, 4.30)), 'c13_arch_rear': ((1.1, 0.45, 7.6), (1.0, 0.40, 4.4)),
+         'c13_arch_34': ((3.0, 0.6, 6.4), (1.0, 0.38, 4.4)),
+         'c13_cowl_corner': ((-1.30, 1.75, -0.20), (-0.86, 0.98, 0.50))}
 if os.environ.get('CLOSE_ONLY'):   # comma list: render only these close-ups
     CLOSE = {k: v for k, v in CLOSE.items() if k in os.environ['CLOSE_ONLY'].split(',')}
 if os.environ.get('HIDE_MAT'):

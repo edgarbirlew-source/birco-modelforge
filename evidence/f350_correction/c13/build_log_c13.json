@@ -1,0 +1,791 @@
+{
+ "base": "evidence/f350_correction/c12/f350_candidate_C12.glb",
+ "log": {
+  "front": {
+   "shape": {
+    "edge_fit_residual_mm": [
+     14.6,
+     13.9
+    ],
+    "side_outline_fit_residual_mm": 26.6,
+    "crease_in_mm": 45.0,
+    "dome_height_mm": 45.0,
+    "panel_crown_mm": 20.0
+   },
+   "cut_outs_faces_removed": {
+    "scoop": 2272,
+    "louvre L1": 236,
+    "louvre R1": 252,
+    "louvre L2": 230,
+    "louvre R2": 248,
+    "louvre L3": 214,
+    "louvre R3": 230,
+    "louvre L4": 206,
+    "louvre R4": 224
+   },
+   "cut_out_slivers_removed": 0,
+   "mirrored_from_left_half": true,
+   "hood_pieces": [
+    33449.25
+   ],
+   "weld_slivers_removed": 0,
+   "faces": {
+    "hood": 76080,
+    "fender_top_L": 23120,
+    "hood_hinge_L": 144
+   },
+   "lamp_press": {
+    "light_head_L_0": {
+     "vertices_moved": 21,
+     "max_drop_mm": 9.4
+    },
+    "light_head_L_1": {
+     "vertices_moved": 4,
+     "max_drop_mm": 12.7
+    },
+    "lamp_surround_L_1": {
+     "vertices_moved": 2,
+     "max_drop_mm": 6.2
+    },
+    "light_head_L_0 (square clearance)": {
+     "vertex_moves": 80
+    },
+    "light_head_L_1 (square clearance)": {
+     "vertex_moves": 37
+    },
+    "lamp_surround_L_1 (square clearance)": {
+     "vertex_moves": 12
+    }
+   }
+  },
+  "removed": [
+   {
+    "part": "hood_vent_R4_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 129.9,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_vent_R4",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 311.7,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_vent_L4_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 129.9,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_vent_L4",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 311.7,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_vent_R3_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 131.9,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_vent_R3",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 315.0,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_vent_L3_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 131.9,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_vent_L3",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 315.0,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_vent_R2_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 134.9,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_vent_R2",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 320.9,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_vent_L2_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 134.9,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_vent_L2",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 320.9,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_vent_R1_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 135.9,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_vent_R1",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 323.4,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_vent_L1_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 135.9,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_vent_L1",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 323.4,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_scoop_mesh",
+    "what": "whole part",
+    "faces": 112,
+    "area_cm2": 358.9,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_scoop",
+    "what": "whole part",
+    "faces": 1344,
+    "area_cm2": 3182.0,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "hood_0",
+    "what": "whole part",
+    "faces": 70396,
+    "area_cm2": 36816.0,
+    "reason": "replaced by the C13 hood and its inserts (item 1)"
+   },
+   {
+    "part": "fender_top_L_0",
+    "what": "whole part",
+    "faces": 1116,
+    "area_cm2": 3405.4,
+    "reason": "replaced by fender_top_L / fender_top_R (item 2)"
+   },
+   {
+    "part": "fender_top_R_0",
+    "what": "whole part",
+    "faces": 1116,
+    "area_cm2": 3405.4,
+    "reason": "replaced by fender_top_L / fender_top_R (item 2)"
+   },
+   {
+    "part": "body_lamp_close_R",
+    "what": "faces in region",
+    "faces": 54,
+    "area_cm2": 32.6,
+    "reason": "old fender top body faces above the new body cut line y 0.80 (item 2)"
+   },
+   {
+    "part": "body_a74ea7",
+    "what": "disconnected piece",
+    "faces": 16,
+    "area_cm2": 10.0,
+    "centre": [
+     0.996,
+     0.384,
+     -0.44
+    ],
+    "reason": "loose piece under 50 cm2 already in C12, not a listed small part (orphan rule)"
+   },
+   {
+    "part": "body_a74ea7",
+    "what": "disconnected piece",
+    "faces": 16,
+    "area_cm2": 10.07,
+    "centre": [
+     -1.004,
+     0.483,
+     -0.304
+    ],
+    "reason": "loose piece under 50 cm2 already in C12, not a listed small part (orphan rule)"
+   },
+   {
+    "part": "body_a74ea7",
+    "what": "disconnected piece",
+    "faces": 16,
+    "area_cm2": 5.45,
+    "centre": [
+     -0.994,
+     0.376,
+     -0.448
+    ],
+    "reason": "loose piece under 50 cm2 already in C12, not a listed small part (orphan rule)"
+   },
+   {
+    "part": "body_3cd43a",
+    "what": "faces in region",
+    "faces": 627,
+    "area_cm2": 8382.1,
+    "reason": "old fender top body faces above the new body cut line y 0.80 (item 2)"
+   },
+   {
+    "part": "body_3cd43a",
+    "what": "disconnected piece",
+    "faces": 7,
+    "area_cm2": 39.89,
+    "centre": [
+     -0.873,
+     0.963,
+     0.464
+    ],
+    "reason": "fragment left by the item 1/2 purge"
+   },
+   {
+    "part": "body_3cd43a",
+    "what": "disconnected piece",
+    "faces": 7,
+    "area_cm2": 39.61,
+    "centre": [
+     0.872,
+     0.963,
+     0.464
+    ],
+    "reason": "fragment left by the item 1/2 purge"
+   },
+   {
+    "part": "body_3cd43a",
+    "what": "disconnected piece",
+    "faces": 1,
+    "area_cm2": 24.77,
+    "centre": [
+     0.939,
+     0.977,
+     0.815
+    ],
+    "reason": "loose piece under 50 cm2 already in C12, not a listed small part (orphan rule)"
+   },
+   {
+    "part": "body_3cd43a",
+    "what": "disconnected piece",
+    "faces": 1,
+    "area_cm2": 30.31,
+    "centre": [
+     0.939,
+     0.987,
+     0.909
+    ],
+    "reason": "loose piece under 50 cm2 already in C12, not a listed small part (orphan rule)"
+   },
+   {
+    "part": "body_lamp_close_L",
+    "what": "faces in region",
+    "faces": 54,
+    "area_cm2": 32.6,
+    "reason": "old fender top body faces above the new body cut line y 0.80 (item 2)"
+   },
+   {
+    "part": "light_head_R_0",
+    "what": "whole part",
+    "faces": 860,
+    "area_cm2": 3461.9,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_1",
+    "what": "whole part",
+    "faces": 2054,
+    "area_cm2": 4550.1,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_2",
+    "what": "whole part",
+    "faces": 1052,
+    "area_cm2": 191.7,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_3",
+    "what": "whole part",
+    "faces": 800,
+    "area_cm2": 42.9,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_4",
+    "what": "whole part",
+    "faces": 1280,
+    "area_cm2": 35.8,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_5",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 164.0,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_6",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.9,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_7",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.9,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_8",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.9,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_9",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.8,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_10",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.8,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_11",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.8,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_12",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.7,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_13",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.7,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_14",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.7,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_15",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.7,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_16",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.6,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_17",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.6,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_18",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.6,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_19",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 40.7,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_20",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 18.3,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_21",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 26.1,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "light_head_R_22",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 372.6,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "lamp_surround_R_0",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 717.6,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "lamp_surround_R_1",
+    "what": "whole part",
+    "faces": 92,
+    "area_cm2": 202.3,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "body_lamp_close_R",
+    "what": "whole part",
+    "faces": 38,
+    "area_cm2": 55.8,
+    "reason": "right lamp parts replaced by the pressed left parts mirrored (item 2)"
+   },
+   {
+    "part": "fender_RL_dbbb7a",
+    "what": "whole part",
+    "faces": 1316,
+    "area_cm2": 25796.8,
+    "reason": "old rear flare and inner flare pieces, replaced by flare_RL / flare_RR (item 3)"
+   },
+   {
+    "part": "fender_RL_de5720",
+    "what": "whole part",
+    "faces": 236,
+    "area_cm2": 9036.5,
+    "reason": "old rear flare and inner flare pieces, replaced by flare_RL / flare_RR (item 3)"
+   },
+   {
+    "part": "fender_RR_bb1218",
+    "what": "whole part",
+    "faces": 1316,
+    "area_cm2": 25796.8,
+    "reason": "old rear flare and inner flare pieces, replaced by flare_RL / flare_RR (item 3)"
+   },
+   {
+    "part": "fender_RR_c7d997",
+    "what": "whole part",
+    "faces": 236,
+    "area_cm2": 9036.5,
+    "reason": "old rear flare and inner flare pieces, replaced by flare_RL / flare_RR (item 3)"
+   },
+   {
+    "part": "well_liner_L_0",
+    "what": "whole part",
+    "faces": 668,
+    "area_cm2": 5718.1,
+    "reason": "old wheel-well strips, replaced by arch_liner_L / arch_liner_R (item 3)"
+   },
+   {
+    "part": "well_liner_R_0",
+    "what": "whole part",
+    "faces": 668,
+    "area_cm2": 5718.1,
+    "reason": "old wheel-well strips, replaced by arch_liner_L / arch_liner_R (item 3)"
+   },
+   {
+    "part": "body_a74ea7",
+    "what": "faces in region",
+    "faces": 602,
+    "area_cm2": 22223.4,
+    "reason": "old strip / arch piece inside the rear arch (item 3)"
+   },
+   {
+    "part": "body_3cd43a",
+    "what": "faces in region",
+    "faces": 594,
+    "area_cm2": 6601.4,
+    "reason": "old strip / arch piece inside the rear arch (item 3)"
+   },
+   {
+    "part": "underside",
+    "what": "faces in region",
+    "faces": 1,
+    "area_cm2": 11.6,
+    "reason": "old strip / arch piece inside the rear arch (item 3)"
+   }
+  ],
+  "modified": [
+   {
+    "part": "grille_shroud_0",
+    "what": "top 15 mm squeezed under the new hood nose",
+    "vertices_moved": 1334,
+    "max_drop_mm": 0.9
+   }
+  ],
+  "rear": {
+   "flare": {
+    "bed_side_x_range": [
+     0.994,
+     1.01
+    ],
+    "bed_side_rays_filled": 0
+   },
+   "liner": {
+    "tunnel_watertight": true,
+    "wall_volume": true
+   },
+   "faces": {
+    "flare": 18028,
+    "liner": 14784
+   }
+  },
+  "added": [
+   "arch_liner_L",
+   "arch_liner_R",
+   "fender_top_L",
+   "fender_top_R",
+   "flare_RL",
+   "flare_RR",
+   "hood_0",
+   "hood_hinge_L",
+   "hood_hinge_R",
+   "hood_scoop",
+   "hood_scoop_mesh",
+   "hood_vent_L1",
+   "hood_vent_L1_mesh",
+   "hood_vent_L2",
+   "hood_vent_L2_mesh",
+   "hood_vent_L3",
+   "hood_vent_L3_mesh",
+   "hood_vent_L4",
+   "hood_vent_L4_mesh",
+   "hood_vent_R1",
+   "hood_vent_R1_mesh",
+   "hood_vent_R2",
+   "hood_vent_R2_mesh",
+   "hood_vent_R3",
+   "hood_vent_R3_mesh",
+   "hood_vent_R4",
+   "hood_vent_R4_mesh"
+  ]
+ },
+ "sources": {
+  "door_skin_patch_R": "curve",
+  "door_skin_patch_L": "curve",
+  "pillar_molding_R": "curve",
+  "pillar_molding_L": "curve",
+  "wheel_FL_0": "hand",
+  "wheel_FL_1": "hand",
+  "wheel_FR_0": "hand",
+  "wheel_FR_1": "hand",
+  "wheel_RL_0": "hand",
+  "wheel_RL_1": "hand",
+  "wheel_RL_2": "hand",
+  "wheel_RL_3": "hand",
+  "wheel_RR_0": "hand",
+  "wheel_RR_1": "hand",
+  "wheel_RR_2": "hand",
+  "wheel_RR_3": "hand",
+  "light_brake3_cab_lens": "hand",
+  "light_brake3_cab": "hand",
+  "body_fender_close_L": "hand",
+  "bumper_F_upstand_L": "hand",
+  "body_fender_close_R": "hand",
+  "bumper_F_upstand_R": "hand",
+  "body_fender_rear_L": "hand",
+  "body_fender_rear_R": "hand",
+  "wiper_5": "hand",
+  "wiper_4": "hand",
+  "wiper_3": "hand",
+  "wiper_2": "hand",
+  "wiper_1": "hand",
+  "wiper_0": "hand",
+  "antenna": "hand",
+  "badges_47c197": "hand",
+  "badges_176e7b": "hand",
+  "badges_39df7a": "hand",
+  "body_a74ea7": "hand",
+  "body_3cd43a": "hand",
+  "bumper_R_6f4b45": "hand",
+  "bumper_R_9c9ef7": "hand",
+  "cab_glass": "hand",
+  "camper_shell": "hand",
+  "door_trim": "hand",
+  "exhaust_484f0c": "hand",
+  "exhaust_ee0daf": "hand",
+  "flare_FL": "hand",
+  "flare_FR": "hand",
+  "light_brake3_0227b1": "hand",
+  "light_cab": "hand",
+  "light_tail_1f99d5": "hand",
+  "light_tail_7a6bf4": "hand",
+  "shell_glass": "hand",
+  "step_L_d3fd6a": "hand",
+  "step_L_cc120f": "hand",
+  "step_R_b69783": "hand",
+  "step_R_d3750b": "hand",
+  "underside": "hand",
+  "window_frames": "hand",
+  "grille_shroud_0": "hand",
+  "grille_0": "hand",
+  "grille_1": "hand",
+  "grille_2": "hand",
+  "grille_3": "hand",
+  "grille_4": "hand",
+  "grille_5": "hand",
+  "grille_6": "hand",
+  "grille_7": "hand",
+  "grille_8": "hand",
+  "grille_9": "hand",
+  "grille_10": "hand",
+  "light_head_L_0": "hand",
+  "light_head_L_1": "hand",
+  "light_head_L_2": "hand",
+  "light_head_L_3": "hand",
+  "light_head_L_4": "hand",
+  "light_head_L_5": "hand",
+  "light_head_L_6": "hand",
+  "light_head_L_7": "hand",
+  "light_head_L_8": "hand",
+  "light_head_L_9": "hand",
+  "light_head_L_10": "hand",
+  "light_head_L_11": "hand",
+  "light_head_L_12": "hand",
+  "light_head_L_13": "hand",
+  "light_head_L_14": "hand",
+  "light_head_L_15": "hand",
+  "light_head_L_16": "hand",
+  "light_head_L_17": "hand",
+  "light_head_L_18": "hand",
+  "light_head_L_19": "hand",
+  "light_head_L_20": "hand",
+  "light_head_L_21": "hand",
+  "light_head_L_22": "hand",
+  "bumper_F_0": "hand",
+  "bumper_F_1": "hand",
+  "bumper_F_2": "hand",
+  "bumper_F_3": "hand",
+  "lamp_surround_L_0": "hand",
+  "lamp_surround_L_1": "hand",
+  "body_lamp_close_L": "hand",
+  "windshield_glass": "curve",
+  "windshield_frit": "curve",
+  "windshield_seal_cowl": "curve",
+  "windshield_seal_header": "curve",
+  "roof_header": "curve",
+  "cowl_panel": "curve",
+  "a_pillar_L": "curve",
+  "a_pillar_R": "curve",
+  "door_glass_L": "curve",
+  "door_glass_R": "curve",
+  "door_frame_L": "curve",
+  "door_frame_R": "curve",
+  "beltline_L": "curve",
+  "beltline_R": "curve",
+  "cab_interior_front": "curve",
+  "cab_interior_L": "curve",
+  "cab_interior_R": "curve",
+  "mirror_L": "curve",
+  "mirror_L_glass": "curve",
+  "mirror_L_lens": "curve",
+  "mirror_R": "curve",
+  "mirror_R_glass": "curve",
+  "mirror_R_lens": "curve",
+  "hood_0": "curve",
+  "hood_scoop": "curve",
+  "hood_scoop_mesh": "curve",
+  "hood_vent_L1": "curve",
+  "hood_vent_L1_mesh": "curve",
+  "hood_vent_R1": "curve",
+  "hood_vent_R1_mesh": "curve",
+  "hood_vent_L2": "curve",
+  "hood_vent_L2_mesh": "curve",
+  "hood_vent_R2": "curve",
+  "hood_vent_R2_mesh": "curve",
+  "hood_vent_L3": "curve",
+  "hood_vent_L3_mesh": "curve",
+  "hood_vent_R3": "curve",
+  "hood_vent_R3_mesh": "curve",
+  "hood_vent_L4": "curve",
+  "hood_vent_L4_mesh": "curve",
+  "hood_vent_R4": "curve",
+  "hood_vent_R4_mesh": "curve",
+  "fender_top_L": "curve",
+  "fender_top_R": "curve",
+  "hood_hinge_L": "curve",
+  "hood_hinge_R": "curve",
+  "light_head_R_0": "hand",
+  "light_head_R_1": "hand",
+  "light_head_R_2": "hand",
+  "light_head_R_3": "hand",
+  "light_head_R_4": "hand",
+  "light_head_R_5": "hand",
+  "light_head_R_6": "hand",
+  "light_head_R_7": "hand",
+  "light_head_R_8": "hand",
+  "light_head_R_9": "hand",
+  "light_head_R_10": "hand",
+  "light_head_R_11": "hand",
+  "light_head_R_12": "hand",
+  "light_head_R_13": "hand",
+  "light_head_R_14": "hand",
+  "light_head_R_15": "hand",
+  "light_head_R_16": "hand",
+  "light_head_R_17": "hand",
+  "light_head_R_18": "hand",
+  "light_head_R_19": "hand",
+  "light_head_R_20": "hand",
+  "light_head_R_21": "hand",
+  "light_head_R_22": "hand",
+  "lamp_surround_R_0": "hand",
+  "lamp_surround_R_1": "hand",
+  "body_lamp_close_R": "hand",
+  "flare_RL": "curve",
+  "flare_RR": "curve",
+  "arch_liner_L": "curve",
+  "arch_liner_R": "curve"
+ }
+}

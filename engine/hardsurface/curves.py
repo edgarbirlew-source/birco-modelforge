@@ -174,3 +174,51 @@ def rounded_rect_profile(w, h, r, k_corner=6):
         for a in np.radians(np.linspace(a0, a0 + 90, k_corner)):
             pts.append((cx + r * np.cos(a), cy + r * np.sin(a)))
     return np.array(pts)
+
+
+def sheet(f, us, vs):
+    """open grid sheet of the patch f at the given u and v values (rows = v): vertices (nv*nu, 3), faces"""
+    V = np.array([[f(u, v) for u in us] for v in vs]).reshape(-1, 3)
+    return V, np.array(grid_faces(len(us), len(vs)))
+
+
+def thicken(V, F, t, direction=None):
+    """an open sheet (V, F) given thickness t: back layer = V + t * d, d = minus the unit vertex normal (behind the face
+    side) or `direction(V, N)` -> (n, 3) unit vectors pointing to the back; boundary loops closed by walls.
+    Index-closed (watertight) when the sheet is manifold."""
+    V = np.asarray(V, float); F = np.asarray(F, int)
+    m = trimesh.Trimesh(V, F, process=False); N = np.asarray(m.vertex_normals)
+    D = -N if direction is None else np.asarray(direction(V, N), float)
+    n = len(V); B = V + t * D
+    E = np.sort(m.edges, 1); u, inv, cnt = np.unique(E, axis=0, return_inverse=True, return_counts=True)
+    bd = np.asarray(m.edges)[cnt[inv.ravel()] == 1]                       # boundary edges, in face winding order
+    W = [(a, b, b + n) for a, b in bd] + [(a, b + n, a + n) for a, b in bd]
+    W = [w[::-1] for w in W]
+    return np.vstack([V, B]), np.vstack([F, F[:, ::-1] + n, np.array(W, int).reshape(-1, 3)])
+
+
+def split_by_field(V, F, g, extra=()):
+    """split every triangle that the zero set of the vertex field g crosses (linear along each edge), so that afterwards
+    no face has vertices on both sides; new vertices are shared between neighbouring faces. extra: per-vertex arrays
+    (normals, uv) interpolated the same way. Returns V, F, g, extra."""
+    V = np.asarray(V, float); F = np.asarray(F, int); g = np.where(np.abs(g) < 1e-12, -1e-12, np.asarray(g, float))
+    extra = [np.asarray(e, float) for e in extra]
+    s = g[F] > 0; mixed = s.any(1) & ~s.all(1)
+    newV, newG, newE, key = [], [], [[] for _ in extra], {}
+    def cut(a, b):
+        k = (min(a, b), max(a, b))
+        if k not in key:
+            t = g[a] / (g[a] - g[b]); key[k] = len(V) + len(newV)
+            newV.append(V[a] + t * (V[b] - V[a])); newG.append(0.0)
+            for i, e in enumerate(extra): newE[i].append(e[a] + t * (e[b] - e[a]))
+        return key[k]
+    out = [F[~mixed]]
+    for f, sf in zip(F[mixed], s[mixed]):
+        lone = [k for k in range(3) if (sf[k] != (sf.sum() > 1))][0]          # the vertex alone on its side
+        a, b, c = f[lone], f[(lone + 1) % 3], f[(lone + 2) % 3]
+        p, q = cut(a, b), cut(a, c)
+        out.append(np.array([[a, p, q], [p, b, c], [p, c, q]]))
+    V2 = np.vstack([V] + ([np.array(newV)] if newV else []))
+    g2 = np.concatenate([g, np.array(newG)])
+    ex = [np.vstack([e] + ([np.array(ne)] if ne else [])) for e, ne in zip(extra, newE)]
+    return V2, np.vstack(out), g2, ex
