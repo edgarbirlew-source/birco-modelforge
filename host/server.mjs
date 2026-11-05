@@ -70,5 +70,6 @@ http.createServer(async (req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   if (!PUBLIC.has(path) && !path.startsWith('/icons/') && !authed(req)) return send(res, 303, '', { Location: '/login' });
   if (path === '/favicon.ico') return serveFile(req, res, '/icons/icon-192.png');
+  if (path === '/' || path === '/index.html') return send(res, 302, '', { Location: '/workbench/' }); // open on the latest truck
   return serveFile(req, res, path);
 }).listen(PORT, () => console.log(`ModelForge listening on ${PORT}`));
