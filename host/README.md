@@ -1,0 +1,20 @@
+# ModelForge web app (standalone hosting)
+
+The installable ModelForge app: the Generator page (model gallery, parts, paint, export) served from its own
+host instead of a claude.ai page, so it can live on a phone homescreen with the ModelForge icon.
+
+- `server.mjs`: Node standard-library server, no dependencies. One owner password (`MF_PASSWORD`), 180-day
+  sign-in cookie, 10 wrong tries per 15 minutes per IP. With no password set it serves nothing (fails closed).
+  Optional `MF_SECRET` signs cookies; change it to sign everyone out.
+- `public/`: the page, `manifest.webmanifest`, icons (`icon.svg` is the source), a service worker that caches
+  models and photos after first load, three.js 0.160.0 vendored (MIT, `public/vendor/three/LICENSE`).
+- `/` opens `/workbench/` (F-350 Correction Workbench, all candidates, default = latest draft). `/generator/` is the
+  Generator gallery. Both are copies of their claude.ai pages (2026-11-05) with a top nav, vendored three.js, binary
+  GLB instead of base64 text, and normals computed for meshes that ship without them (otherwise phones render black).
+- Models are stored lossless. Meshopt compression was tried and dropped: it broke the pre-quantized TRELLIS.2
+  models and the parts edit test. To publish a new candidate, add its GLB to `public/workbench/data/` and an
+  `<option>` to the workbench page, then merge to main (Railway redeploys).
+- Generate (upload photos, start a job) still runs through Claude; the hosted page says so.
+- `npm test` runs `test.mjs`: sign-in, public manifest/icons, refused wrong and forged sign-ins, no path traversal.
+
+Deploy: Railway service with root directory `/host`; `railway.json` sets the health check and sleep when idle.

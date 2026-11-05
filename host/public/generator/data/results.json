@@ -1,0 +1,1654 @@
+{
+ "results": [
+  {
+   "id": "f350_T2_photoA",
+   "model_label": "TRELLIS.2 (Microsoft, MIT licence) on a rented GPU: sharp-edged voxel shape with its own texture; paint, glass, chrome and rubber finishes added afterwards",
+   "input_kind": "real",
+   "config": "2024",
+   "photos": [
+    {
+     "src": "img/f350_T2_photoA_in0.jpg",
+     "caption": "REAL owner photo (Nov 2024, passenger front 3/4, camper shell)"
+    },
+    {
+     "src": "img/f350_T2_photoA_renders.jpg",
+     "caption": "raw TRELLIS.2 result with its own texture, before the size fit and finishes"
+    }
+   ],
+   "title": "F-350 from your real photo, TRELLIS.2, size fitted",
+   "glb": "m/f350_T2_photoA.glb",
+   "aligned": "m/f350_T2_photoA.glb",
+   "parts": "m/f350_T2_photoA_parts.glb",
+   "note": "Input is a real photo. After generation the mesh was scaled per axis to G3's overall length, width and height (6.73 x 2.74 x 1.94 m); relative to height, length was stretched x1.34 and width x1.04. This is a stated fit, not a measurement.",
+   "thumb": "img/f350_T2_photoA_in0.jpg",
+   "compare": {
+    "rows": [
+     [
+      "Width / length (scale-free)",
+      0.4104,
+      0.4073,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Height / length (scale-free)",
+      0.2895,
+      0.2881,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Length after fit (m)",
+      6.837,
+      6.733,
+      "one uniform scale fitted to G3"
+     ],
+     [
+      "Roof width (m)",
+      1.52,
+      1.92,
+      "top 15 cm of the cab zone"
+     ],
+     [
+      "Surface distance, median / p90 (cm)",
+      "7.1 / 29.9",
+      "\u2014",
+      "generated surface to nearest G3 surface"
+     ],
+     [
+      "Cab (median cm to G3)",
+      8.1,
+      "\u2014",
+      ""
+     ],
+     [
+      "Hood and fenders (cm)",
+      5.7,
+      "\u2014",
+      "continuity judged visually in Parts view"
+     ],
+     [
+      "Grille and headlights (cm)",
+      6.4,
+      "\u2014",
+      ""
+     ],
+     [
+      "Front bumper / bull-bar (cm)",
+      6.0,
+      "\u2014",
+      ""
+     ],
+     [
+      "Wheels (cm)",
+      12.2,
+      "\u2014",
+      ""
+     ],
+     [
+      "Doors (cm)",
+      5.8,
+      "\u2014",
+      ""
+     ],
+     [
+      "Bed (cm)",
+      6.7,
+      "\u2014",
+      ""
+     ],
+     [
+      "Camper shell (cm)",
+      6.4,
+      "\u2014",
+      ""
+     ]
+    ],
+    "note": "Input is a real photo. After generation the mesh was scaled per axis to G3's overall length, width and height (6.73 x 2.74 x 1.94 m); relative to height, length was stretched x1.34 and width x1.04. This is a stated fit, not a measurement. Finishes are assigned after generation from part labels, texture colour and the windshield's shape."
+   },
+   "parts_info": {
+    "count": 23,
+    "edit_test": {
+     "part": "hood",
+     "accepted_edit": {
+      "offset_m": 0.02,
+      "interior_vertices_moved": 9612,
+      "shared_boundary_vertices_moved": 0,
+      "other_parts_changed": [
+       "cab",
+       "fender_R"
+      ]
+     },
+     "refused_edit": {
+      "would_move_shared_loops": [
+       "fender_L|hood",
+       "cab|hood",
+       "headlight_L|hood",
+       "grille|hood",
+       "fender_R|hood",
+       "headlight_R|hood"
+      ],
+      "action": "refused; neighbours untouched"
+     }
+    }
+   },
+   "meta": {
+    "source": "photoA.png: REAL owner photo (Nov 2024, passenger front 3/4, camper shell, background already removed). sheet_left_AI.png: AI-GENERATED reference sheet left panel (stretched x1.174 to the G3 ratio), not a photograph. Each image gives its own mesh (t2_0, t2_1).",
+    "model": "microsoft/TRELLIS.2-4B",
+    "licence": "MIT (TRELLIS.2 code and weights); DINOv3 encoder under the DINOv3 licence",
+    "code": "github.com/microsoft/TRELLIS.2@75fbf0183001ed9876c8dbb35de6b68552ee08bd",
+    "image encoder": "camenduru/dinov3-vitl16-pretrain-lvd1689m (public copy of facebook/dinov3-vitl16-pretrain-lvd1689m)",
+    "device": "NVIDIA L40S (RunPod community cloud, $0.79/h)",
+    "generate (s)": 135.3,
+    "export (s)": 72.2,
+    "resolution": "1536_cascade",
+    "mesh": {
+     "faces_raw": 10280494,
+     "faces_exported": 388309
+    },
+    "pod lifetime (s)": 1692.3,
+    "cost (USD, estimate)": "0.37 for this run (both images); 1.40 including three failed setup attempts",
+    "finished": "2026-11-04T12:17:06Z",
+    "size fit": "per-axis: length x1.338, width x1.042 relative to height",
+    "finish notes": "paint detail map at 25% (the texture bakes in reflections); door windows follow G3 glass outlines, windshield found by shape"
+   }
+  },
+  {
+   "id": "f350_T2_sheetL",
+   "model_label": "TRELLIS.2 (Microsoft, MIT licence) on a rented GPU: sharp-edged voxel shape with its own texture; paint, glass, chrome and rubber finishes added afterwards",
+   "input_kind": "ai",
+   "config": "2024",
+   "photos": [
+    {
+     "src": "img/f350_T2_sheetL_in0.jpg",
+     "caption": "AI-GENERATED reference sheet panel (left), not a photo, side stretched to fix the sheet's short length"
+    },
+    {
+     "src": "img/f350_T2_sheetL_renders.jpg",
+     "caption": "raw TRELLIS.2 result with its own texture, before the size fit and finishes"
+    }
+   ],
+   "title": "F-350 from AI sheet side view, TRELLIS.2, size fitted",
+   "glb": "m/f350_T2_sheetL.glb",
+   "aligned": "m/f350_T2_sheetL.glb",
+   "parts": "m/f350_T2_sheetL_parts.glb",
+   "note": "Input is AI-generated imagery, not a photo. After generation the mesh was scaled per axis to G3's overall length, width and height (6.73 x 2.74 x 1.94 m); relative to height, length was stretched x1.05 and width x1.01. This is a stated fit, not a measurement.",
+   "thumb": "img/f350_T2_sheetL_in0.jpg",
+   "compare": {
+    "rows": [
+     [
+      "Width / length (scale-free)",
+      0.4073,
+      0.4073,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Height / length (scale-free)",
+      0.2881,
+      0.2881,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Length after fit (m)",
+      6.863,
+      6.733,
+      "one uniform scale fitted to G3"
+     ],
+     [
+      "Roof width (m)",
+      1.66,
+      1.92,
+      "top 15 cm of the cab zone"
+     ],
+     [
+      "Surface distance, median / p90 (cm)",
+      "9.4 / 42.2",
+      "\u2014",
+      "generated surface to nearest G3 surface"
+     ],
+     [
+      "Cab (median cm to G3)",
+      5.2,
+      "\u2014",
+      ""
+     ],
+     [
+      "Hood and fenders (cm)",
+      6.6,
+      "\u2014",
+      "continuity judged visually in Parts view"
+     ],
+     [
+      "Grille and headlights (cm)",
+      4.7,
+      "\u2014",
+      ""
+     ],
+     [
+      "Front bumper / bull-bar (cm)",
+      6.4,
+      "\u2014",
+      ""
+     ],
+     [
+      "Wheels (cm)",
+      5.5,
+      "\u2014",
+      ""
+     ],
+     [
+      "Doors (cm)",
+      5.8,
+      "\u2014",
+      ""
+     ],
+     [
+      "Bed (cm)",
+      5.8,
+      "\u2014",
+      ""
+     ],
+     [
+      "Camper shell (cm)",
+      4.7,
+      "\u2014",
+      ""
+     ]
+    ],
+    "note": "Input is AI-generated imagery, not a photo. After generation the mesh was scaled per axis to G3's overall length, width and height (6.73 x 2.74 x 1.94 m); relative to height, length was stretched x1.05 and width x1.01. This is a stated fit, not a measurement. Finishes are assigned after generation from part labels, texture colour and the windshield's shape."
+   },
+   "parts_info": {
+    "count": 23,
+    "edit_test": {
+     "part": "hood",
+     "accepted_edit": {
+      "offset_m": 0.02,
+      "interior_vertices_moved": 32719,
+      "shared_boundary_vertices_moved": 0,
+      "other_parts_changed": [
+       "cab"
+      ]
+     },
+     "refused_edit": {
+      "would_move_shared_loops": [
+       "cab|hood",
+       "fender_L|hood",
+       "headlight_L|hood",
+       "grille|hood",
+       "fender_R|hood",
+       "headlight_R|hood",
+       "hood|wheel_FL",
+       "hood|wheel_FR"
+      ],
+      "action": "refused; neighbours untouched"
+     }
+    }
+   },
+   "meta": {
+    "source": "photoA.png: REAL owner photo (Nov 2024, passenger front 3/4, camper shell, background already removed). sheet_left_AI.png: AI-GENERATED reference sheet left panel (stretched x1.174 to the G3 ratio), not a photograph. Each image gives its own mesh (t2_0, t2_1).",
+    "model": "microsoft/TRELLIS.2-4B",
+    "licence": "MIT (TRELLIS.2 code and weights); DINOv3 encoder under the DINOv3 licence",
+    "code": "github.com/microsoft/TRELLIS.2@75fbf0183001ed9876c8dbb35de6b68552ee08bd",
+    "image encoder": "camenduru/dinov3-vitl16-pretrain-lvd1689m (public copy of facebook/dinov3-vitl16-pretrain-lvd1689m)",
+    "device": "NVIDIA L40S (RunPod community cloud, $0.79/h)",
+    "generate (s)": 115.5,
+    "export (s)": 63.4,
+    "resolution": "1536_cascade",
+    "mesh": {
+     "faces_raw": 25881846,
+     "faces_exported": 398003
+    },
+    "pod lifetime (s)": 1692.3,
+    "cost (USD, estimate)": "0.37 for this run (both images); 1.40 including three failed setup attempts",
+    "finished": "2026-11-04T12:17:06Z",
+    "size fit": "per-axis: length x1.052, width x1.011 relative to height",
+    "finish notes": "paint detail map at 25% (the texture bakes in reflections); door windows follow G3 glass outlines, windshield found by shape"
+   }
+  },
+  {
+   "id": "f350_SHEET4L_gpu",
+   "model_label": "Hunyuan3D-2mv full model + texture on a rented GPU (Tencent community licence); sheet back and side views projected onto the texture; paint, glass, chrome and rubber finishes added afterwards",
+   "input_kind": "ai",
+   "config": "2024",
+   "photos": [
+    {
+     "src": "img/f350_SHEET4L_gpu_in0.jpg",
+     "caption": "AI-GENERATED reference sheet panel (front), not a photo"
+    },
+    {
+     "src": "img/f350_SHEET4L_gpu_in1.jpg",
+     "caption": "AI-GENERATED reference sheet panel (left), not a photo, side stretched to fix the sheet's short length"
+    },
+    {
+     "src": "img/f350_SHEET4L_gpu_in2.jpg",
+     "caption": "AI-GENERATED reference sheet panel (right), not a photo, side stretched to fix the sheet's short length"
+    },
+    {
+     "src": "img/f350_SHEET4L_gpu_in3.jpg",
+     "caption": "AI-GENERATED reference sheet panel (back), not a photo"
+    },
+    {
+     "src": "img/f350_SHEET4L_gpu_renders.jpg",
+     "caption": "textured result after the length fit, rendered from four corners"
+    }
+   ],
+   "title": "F-350 from AI reference sheet, GPU, length fitted",
+   "glb": "m/f350_SHEET4L_gpu.glb",
+   "aligned": "m/f350_SHEET4L_gpu.glb",
+   "parts": "m/f350_SHEET4L_gpu_parts.glb",
+   "note": "Inputs are AI-generated imagery, not photos. After generation the length was stretched x1.1235 so height/length matches the factory dimensions (6.73 m x 1.94 m); this is a stated fit, not a measurement.",
+   "thumb": "img/f350_SHEET4L_gpu_in0.jpg",
+   "compare": {
+    "rows": [
+     [
+      "Width / length (scale-free)",
+      0.4049,
+      0.4073,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Height / length (scale-free)",
+      0.2881,
+      0.2881,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Length after fit (m)",
+      6.763,
+      6.733,
+      "one uniform scale fitted to G3"
+     ],
+     [
+      "Roof width (m)",
+      1.52,
+      1.92,
+      "top 15 cm of the cab zone"
+     ],
+     [
+      "Surface distance, median / p90 (cm)",
+      "6.2 / 31.1",
+      "\u2014",
+      "generated surface to nearest G3 surface"
+     ],
+     [
+      "Cab (median cm to G3)",
+      4.6,
+      "\u2014",
+      ""
+     ],
+     [
+      "Hood and fenders (cm)",
+      4.8,
+      "\u2014",
+      "continuity judged visually in Parts view"
+     ],
+     [
+      "Grille and headlights (cm)",
+      7.1,
+      "\u2014",
+      ""
+     ],
+     [
+      "Front bumper / bull-bar (cm)",
+      5.0,
+      "\u2014",
+      ""
+     ],
+     [
+      "Wheels (cm)",
+      6.9,
+      "\u2014",
+      ""
+     ],
+     [
+      "Doors (cm)",
+      4.2,
+      "\u2014",
+      ""
+     ],
+     [
+      "Bed (cm)",
+      5.1,
+      "\u2014",
+      ""
+     ],
+     [
+      "Camper shell (cm)",
+      6.0,
+      "\u2014",
+      ""
+     ]
+    ],
+    "note": "Inputs are AI-generated imagery, not photos. After generation the length was stretched x1.1235 so height/length matches the factory dimensions (6.73 m x 1.94 m); this is a stated fit, not a measurement. Finishes (clear-coated paint, glass, chrome, rubber, lenses) are assigned after generation from the part labels and texture colours; the AI model only produced the colours. The back and side panels of the AI reference sheet are projected straight onto the texture (wheels, tail lights, badges); the front keeps the generated texture because the projected front lined up worse. Paint colour and finish are viewer choices, not data. Scale and placement are fitted to the reference (one uniform scale + rigid). Distances therefore measure shape agreement with G3, not absolute accuracy; G3 itself is a prototype with its own uncertainty."
+   },
+   "parts_info": {
+    "count": 23,
+    "edit_test": {
+     "part": "hood",
+     "accepted_edit": {
+      "offset_m": 0.02,
+      "interior_vertices_moved": 1912,
+      "shared_boundary_vertices_moved": 0,
+      "other_parts_changed": []
+     },
+     "refused_edit": {
+      "would_move_shared_loops": [
+       "fender_R|hood",
+       "cab|hood",
+       "headlight_R|hood",
+       "grille|hood",
+       "hood|wheel_FR",
+       "hood|step_bar_L",
+       "hood|wheel_FL",
+       "fender_L|hood",
+       "headlight_L|hood"
+      ],
+      "action": "refused; neighbours untouched"
+     }
+    }
+   },
+   "meta": {
+    "source": "AI-GENERATED reference sheet supplied by the owner 2026-11-03 (intact front, rear, left, right panels). The sheet draws the truck about 18% short for its height (side silhouette height/length 0.34 vs 0.288 for G3, which is built from the real photos and the published 79.9 in width), while its front view agrees with G3 (0.70 vs 0.71). Side views here are stretched horizontally x1.174 (left) and x1.184 (right) to the G3 ratio. Not photographs.",
+    "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+    "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+    "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+    "device": "NVIDIA GeForce RTX 4090 (RunPod community cloud, $0.89/h)",
+    "model load (s)": 210.8,
+    "shape (s)": 51.3,
+    "texture (s)": 399.9,
+    "pod lifetime (s)": 936.6,
+    "cost (USD, estimate)": 0.2316,
+    "mesh": {
+     "faces_full": 603960,
+     "faces_textured": 150000
+    },
+    "settings": "50 steps, octree 384, seed 1234",
+    "finished": "2026-11-04T03:14:27Z",
+    "length fit": "x1.1235 along the length after generation"
+   }
+  },
+  {
+   "id": "f350_AB_gpu_r",
+   "model_label": "Hunyuan3D-2mv full model + texture, on a rented GPU (Tencent community licence)",
+   "input_kind": "real",
+   "config": "2024",
+   "photos": [
+    {
+     "src": "img/f350_AB_gpu_r_in0.jpg",
+     "caption": "REAL photo given to the model as front"
+    },
+    {
+     "src": "img/f350_AB_gpu_r_in1.jpg",
+     "caption": "REAL photo given to the model as left"
+    },
+    {
+     "src": "img/f350_AB_gpu_r_input_seen_front.jpg",
+     "caption": "what the model saw (background removed)"
+    },
+    {
+     "src": "img/f350_AB_gpu_r_input_seen_left.jpg",
+     "caption": "what the model saw (background removed)"
+    },
+    {
+     "src": "img/f350_AB_gpu_r_renders.jpg",
+     "caption": "textured result rendered from four corners (back and far side are AI predictions)"
+    }
+   ],
+   "title": "F-350 textured, GPU (photos A + B)",
+   "glb": "m/f350_AB_gpu_r.glb",
+   "aligned": "m/f350_AB_gpu_r.glb",
+   "parts": "m/f350_AB_gpu_r_parts.glb",
+   "thumb": "img/f350_AB_gpu_r_in0.jpg",
+   "compare": {
+    "rows": [
+     [
+      "Width / length (scale-free)",
+      0.4453,
+      0.4073,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Height / length (scale-free)",
+      0.318,
+      0.2881,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Length after fit (m)",
+      6.894,
+      6.733,
+      "one uniform scale fitted to G3"
+     ],
+     [
+      "Roof width (m)",
+      1.67,
+      1.92,
+      "top 15 cm of the cab zone"
+     ],
+     [
+      "Surface distance, median / p90 (cm)",
+      "10.5 / 32.3",
+      "\u2014",
+      "generated surface to nearest G3 surface"
+     ],
+     [
+      "Cab (median cm to G3)",
+      13.0,
+      "\u2014",
+      ""
+     ],
+     [
+      "Hood and fenders (cm)",
+      7.3,
+      "\u2014",
+      "continuity judged visually in Parts view"
+     ],
+     [
+      "Grille and headlights (cm)",
+      12.3,
+      "\u2014",
+      ""
+     ],
+     [
+      "Front bumper / bull-bar (cm)",
+      6.5,
+      "\u2014",
+      ""
+     ],
+     [
+      "Wheels (cm)",
+      8.1,
+      "\u2014",
+      ""
+     ],
+     [
+      "Doors (cm)",
+      7.3,
+      "\u2014",
+      ""
+     ],
+     [
+      "Bed (cm)",
+      10.5,
+      "\u2014",
+      ""
+     ],
+     [
+      "Camper shell (cm)",
+      9.3,
+      "\u2014",
+      ""
+     ]
+    ],
+    "note": "Scale and placement are fitted to the reference (one uniform scale + rigid). Distances therefore measure shape agreement with G3, not absolute accuracy; G3 itself is a prototype with its own uncertainty."
+   },
+   "parts_info": {
+    "count": 23,
+    "edit_test": {
+     "part": "hood",
+     "accepted_edit": {
+      "offset_m": 0.02,
+      "interior_vertices_moved": 1718,
+      "shared_boundary_vertices_moved": 0,
+      "other_parts_changed": []
+     },
+     "refused_edit": {
+      "would_move_shared_loops": [
+       "fender_R|hood",
+       "cab|hood",
+       "headlight_R|hood",
+       "fender_L|hood",
+       "grille|hood",
+       "headlight_L|hood"
+      ],
+      "action": "refused; neighbours untouched"
+     }
+    }
+   },
+   "meta": {
+    "source": "REAL owner photos: A (Nov 2024, passenger front 3/4, given as the front view although it is oblique) and B (May 2026, driver side, given as the left view). Different configurations (shell / no shell).",
+    "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+    "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+    "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+    "device": "NVIDIA GeForce RTX 3090 (RunPod community cloud, $0.22/h)",
+    "model load (s)": 108.5,
+    "shape (s)": 71.0,
+    "texture (s)": 401.2,
+    "pod lifetime (s)": 786.0,
+    "cost (USD, estimate)": 0.048,
+    "mesh": {
+     "faces_full": 747154,
+     "faces_textured": 150000
+    },
+    "settings": "50 steps, octree 384, seed 1234",
+    "finished": "2026-11-04T01:43:47Z"
+   }
+  },
+  {
+   "id": "f350_AB_hy2mv",
+   "model_label": "Hunyuan3D-2mv, multi-view (Tencent community licence)",
+   "input_kind": "real",
+   "glb": "m/f350_AB_hy2mv.glb",
+   "config": "2024",
+   "photos": [
+    {
+     "src": "img/f350_AB_hy2mv_in0.jpg",
+     "caption": "REAL photo given to the model as front"
+    },
+    {
+     "src": "img/f350_AB_hy2mv_in1.jpg",
+     "caption": "REAL photo given to the model as left"
+    },
+    {
+     "src": "img/f350_AB_hy2mv_input_seen_front.jpg",
+     "caption": "what the model saw (background removed)"
+    },
+    {
+     "src": "img/f350_AB_hy2mv_input_seen_left.jpg",
+     "caption": "what the model saw (background removed)"
+    }
+   ],
+   "thumb": "img/f350_AB_hy2mv_in0.jpg",
+   "aligned": "m/f350_AB_hy2mv_aligned.glb",
+   "parts": "m/f350_AB_hy2mv_parts.glb",
+   "compare": {
+    "rows": [
+     [
+      "Width / length (scale-free)",
+      0.5092,
+      0.4073,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Height / length (scale-free)",
+      0.3297,
+      0.2881,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Length after fit (m)",
+      6.541,
+      6.733,
+      "one uniform scale fitted to G3"
+     ],
+     [
+      "Roof width (m)",
+      1.78,
+      1.92,
+      "top 15 cm of the cab zone"
+     ],
+     [
+      "Surface distance, median / p90 (cm)",
+      "10.2 / 40.9",
+      "\u2014",
+      "generated surface to nearest G3 surface"
+     ],
+     [
+      "Cab (median cm to G3)",
+      8.9,
+      "\u2014",
+      ""
+     ],
+     [
+      "Hood and fenders (cm)",
+      7.9,
+      "\u2014",
+      "continuity judged visually in Parts view"
+     ],
+     [
+      "Grille and headlights (cm)",
+      8.0,
+      "\u2014",
+      ""
+     ],
+     [
+      "Front bumper / bull-bar (cm)",
+      6.8,
+      "\u2014",
+      ""
+     ],
+     [
+      "Wheels (cm)",
+      8.1,
+      "\u2014",
+      ""
+     ],
+     [
+      "Doors (cm)",
+      6.4,
+      "\u2014",
+      ""
+     ],
+     [
+      "Bed (cm)",
+      7.8,
+      "\u2014",
+      ""
+     ],
+     [
+      "Camper shell (cm)",
+      9.5,
+      "\u2014",
+      ""
+     ]
+    ],
+    "note": "Scale and placement are fitted to the reference (one uniform scale + rigid). Distances therefore measure shape agreement with G3, not absolute accuracy; G3 itself is a prototype with its own uncertainty."
+   },
+   "parts_info": {
+    "count": 22,
+    "edit_test": {
+     "part": "hood",
+     "accepted_edit": {
+      "offset_m": 0.02,
+      "interior_vertices_moved": 4269,
+      "shared_boundary_vertices_moved": 0,
+      "other_parts_changed": []
+     },
+     "refused_edit": {
+      "would_move_shared_loops": [
+       "fender_R|hood",
+       "cab|hood",
+       "hood|step_bar_L",
+       "hood|wheel_FL",
+       "hood|wheel_FR",
+       "grille|hood",
+       "fender_L|hood",
+       "headlight_R|hood",
+       "headlight_L|hood"
+      ],
+      "action": "refused; neighbours untouched"
+     }
+    }
+   },
+   "title": "F-350 multi-view (photos A + B)",
+   "meta": {
+    "source": "REAL owner photos: A (Nov 2024, passenger front 3/4, given as the front view although it is oblique) and B (May 2026, driver side, given as the left view). Different configurations (shell / no shell).",
+    "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv-turbo",
+    "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+    "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+    "device": "cpu (float32)",
+    "model load (s)": 202.6,
+    "inference (s)": 5255.6,
+    "mesh extraction (s)": null,
+    "total (s)": 5513.9,
+    "mesh": {
+     "vertices": 191034,
+     "faces": 382428,
+     "watertight": true,
+     "bbox_extent": [
+      1.9876,
+      0.6909,
+      1.4701
+     ],
+     "components": 41
+    },
+    "finished": "2026-11-03T14:22:13Z",
+    "inputs sha256": {
+     "photoA.png": "922c3e78150a809e0e45ea96af18627d3c62a3468a3eed692d971f1a71e55b8d",
+     "photoB.jpg": "9884f23f23411d77a5e33249e00743d2447036d46552fa6c7680a5741d820f17"
+    }
+   }
+  },
+  {
+   "id": "f350_SHEET4L_hy2mv",
+   "model_label": "Hunyuan3D-2mv, multi-view (Tencent community licence)",
+   "input_kind": "ai",
+   "glb": "m/f350_SHEET4L_hy2mv.glb",
+   "config": "2024",
+   "photos": [
+    {
+     "src": "img/f350_SHEET4L_hy2mv_in0.jpg",
+     "caption": "AI-GENERATED image given to the model as front"
+    },
+    {
+     "src": "img/f350_SHEET4L_hy2mv_in1.jpg",
+     "caption": "AI-GENERATED image given to the model as back"
+    },
+    {
+     "src": "img/f350_SHEET4L_hy2mv_in2.jpg",
+     "caption": "AI-GENERATED image given to the model as left"
+    },
+    {
+     "src": "img/f350_SHEET4L_hy2mv_in3.jpg",
+     "caption": "AI-GENERATED image given to the model as right"
+    },
+    {
+     "src": "img/f350_SHEET4L_hy2mv_input_seen_back.jpg",
+     "caption": "what the model saw (background removed)"
+    },
+    {
+     "src": "img/f350_SHEET4L_hy2mv_input_seen_front.jpg",
+     "caption": "what the model saw (background removed)"
+    },
+    {
+     "src": "img/f350_SHEET4L_hy2mv_input_seen_left.jpg",
+     "caption": "what the model saw (background removed)"
+    },
+    {
+     "src": "img/f350_SHEET4L_hy2mv_input_seen_right.jpg",
+     "caption": "what the model saw (background removed)"
+    }
+   ],
+   "thumb": "img/f350_SHEET4L_hy2mv_in0.jpg",
+   "aligned": "m/f350_SHEET4L_hy2mv_aligned.glb",
+   "parts": "m/f350_SHEET4L_hy2mv_parts.glb",
+   "compare": {
+    "rows": [
+     [
+      "Width / length (scale-free)",
+      0.4901,
+      0.4073,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Height / length (scale-free)",
+      0.3269,
+      0.2881,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Length after fit (m)",
+      6.101,
+      6.733,
+      "one uniform scale fitted to G3"
+     ],
+     [
+      "Roof width (m)",
+      1.77,
+      1.92,
+      "top 15 cm of the cab zone"
+     ],
+     [
+      "Surface distance, median / p90 (cm)",
+      "9.1 / 40.3",
+      "\u2014",
+      "generated surface to nearest G3 surface"
+     ],
+     [
+      "Cab (median cm to G3)",
+      6.3,
+      "\u2014",
+      ""
+     ],
+     [
+      "Hood and fenders (cm)",
+      5.8,
+      "\u2014",
+      "continuity judged visually in Parts view"
+     ],
+     [
+      "Grille and headlights (cm)",
+      27.8,
+      "\u2014",
+      ""
+     ],
+     [
+      "Front bumper / bull-bar (cm)",
+      32.7,
+      "\u2014",
+      ""
+     ],
+     [
+      "Wheels (cm)",
+      7.3,
+      "\u2014",
+      ""
+     ],
+     [
+      "Doors (cm)",
+      8.1,
+      "\u2014",
+      ""
+     ],
+     [
+      "Bed (cm)",
+      7.3,
+      "\u2014",
+      ""
+     ],
+     [
+      "Camper shell (cm)",
+      7.5,
+      "\u2014",
+      ""
+     ]
+    ],
+    "note": "Scale and placement are fitted to the reference (one uniform scale + rigid). Distances therefore measure shape agreement with G3, not absolute accuracy; G3 itself is a prototype with its own uncertainty."
+   },
+   "parts_info": {
+    "count": 23,
+    "edit_test": {
+     "part": "hood",
+     "accepted_edit": {
+      "offset_m": 0.02,
+      "interior_vertices_moved": 4242,
+      "shared_boundary_vertices_moved": 0,
+      "other_parts_changed": []
+     },
+     "refused_edit": {
+      "would_move_shared_loops": [
+       "fender_R|hood",
+       "cab|hood",
+       "headlight_R|hood",
+       "grille|hood",
+       "hood|wheel_FR",
+       "hood|wheel_FL",
+       "hood|step_bar_L",
+       "headlight_L|hood",
+       "fender_L|hood"
+      ],
+      "action": "refused; neighbours untouched"
+     }
+    }
+   },
+   "title": "F-350 from AI reference sheet, side views length-corrected",
+   "meta": {
+    "source": "AI-GENERATED reference sheet supplied by the owner 2026-11-03 (intact front, rear, left, right panels). The sheet draws the truck about 18% short for its height (side silhouette height/length 0.34 vs 0.288 for G3, which is built from the real photos and the published 79.9 in width), while its front view agrees with G3 (0.70 vs 0.71). Side views here are stretched horizontally x1.174 (left) and x1.184 (right) to the G3 ratio. Not photographs.",
+    "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv-turbo",
+    "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+    "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+    "device": "cpu (float32)",
+    "model load (s)": 299.6,
+    "inference (s)": 6580.5,
+    "mesh extraction (s)": null,
+    "total (s)": 6918.5,
+    "mesh": {
+     "vertices": 155845,
+     "faces": 312062,
+     "watertight": true,
+     "bbox_extent": [
+      0.9746,
+      0.65,
+      1.9882
+     ],
+     "components": 9
+    },
+    "finished": "2026-11-03T20:40:22Z",
+    "inputs sha256": {
+     "sheet_front.png": "6bd1739746a0c2393cf72c3b0461ab06a198b67fc1fb59d0ace404c2ee6e0ee0",
+     "sheet_back.png": "ef0d57294cd08cf30e498cc1bfead02edf7c9fa1c0acbfbcfdeb386fbafc22b1",
+     "sheet_left.png": "481d64a65dab0e2bdcce5202f52656012b6995611a9a844dc4cd0d0f304bb04c",
+     "sheet_right.png": "068c94eeb236d44ddcd785404e2a8a2bb6afd73be2aa2af46a37cca4144d844f"
+    }
+   }
+  },
+  {
+   "id": "f350_SHEET4_hy2mv",
+   "model_label": "Hunyuan3D-2mv, multi-view (Tencent community licence)",
+   "input_kind": "ai",
+   "glb": "m/f350_SHEET4_hy2mv.glb",
+   "config": "2024",
+   "photos": [
+    {
+     "src": "img/f350_SHEET4_hy2mv_in0.jpg",
+     "caption": "AI-GENERATED image given to the model as front"
+    },
+    {
+     "src": "img/f350_SHEET4_hy2mv_in1.jpg",
+     "caption": "AI-GENERATED image given to the model as back"
+    },
+    {
+     "src": "img/f350_SHEET4_hy2mv_in2.jpg",
+     "caption": "AI-GENERATED image given to the model as left"
+    },
+    {
+     "src": "img/f350_SHEET4_hy2mv_in3.jpg",
+     "caption": "AI-GENERATED image given to the model as right"
+    },
+    {
+     "src": "img/f350_SHEET4_hy2mv_input_seen_back.jpg",
+     "caption": "what the model saw (background removed)"
+    },
+    {
+     "src": "img/f350_SHEET4_hy2mv_input_seen_front.jpg",
+     "caption": "what the model saw (background removed)"
+    },
+    {
+     "src": "img/f350_SHEET4_hy2mv_input_seen_left.jpg",
+     "caption": "what the model saw (background removed)"
+    },
+    {
+     "src": "img/f350_SHEET4_hy2mv_input_seen_right.jpg",
+     "caption": "what the model saw (background removed)"
+    }
+   ],
+   "thumb": "img/f350_SHEET4_hy2mv_in0.jpg",
+   "aligned": "m/f350_SHEET4_hy2mv_aligned.glb",
+   "parts": "m/f350_SHEET4_hy2mv_parts.glb",
+   "compare": {
+    "rows": [
+     [
+      "Width / length (scale-free)",
+      0.5027,
+      0.4073,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Height / length (scale-free)",
+      0.3647,
+      0.2881,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Length after fit (m)",
+      5.871,
+      6.733,
+      "one uniform scale fitted to G3"
+     ],
+     [
+      "Roof width (m)",
+      1.67,
+      1.92,
+      "top 15 cm of the cab zone"
+     ],
+     [
+      "Surface distance, median / p90 (cm)",
+      "11.3 / 44.5",
+      "\u2014",
+      "generated surface to nearest G3 surface"
+     ],
+     [
+      "Cab (median cm to G3)",
+      11.4,
+      "\u2014",
+      ""
+     ],
+     [
+      "Hood and fenders (cm)",
+      8.1,
+      "\u2014",
+      "continuity judged visually in Parts view"
+     ],
+     [
+      "Grille and headlights (cm)",
+      46.7,
+      "\u2014",
+      ""
+     ],
+     [
+      "Front bumper / bull-bar (cm)",
+      51.0,
+      "\u2014",
+      ""
+     ],
+     [
+      "Wheels (cm)",
+      7.6,
+      "\u2014",
+      ""
+     ],
+     [
+      "Doors (cm)",
+      5.8,
+      "\u2014",
+      ""
+     ],
+     [
+      "Bed (cm)",
+      9.7,
+      "\u2014",
+      ""
+     ],
+     [
+      "Camper shell (cm)",
+      9.9,
+      "\u2014",
+      ""
+     ]
+    ],
+    "note": "Scale and placement are fitted to the reference (one uniform scale + rigid). Distances therefore measure shape agreement with G3, not absolute accuracy; G3 itself is a prototype with its own uncertainty."
+   },
+   "parts_info": {
+    "count": 21,
+    "edit_test": {
+     "part": "hood",
+     "accepted_edit": {
+      "offset_m": 0.02,
+      "interior_vertices_moved": 4667,
+      "shared_boundary_vertices_moved": 0,
+      "other_parts_changed": []
+     },
+     "refused_edit": {
+      "would_move_shared_loops": [
+       "fender_R|hood",
+       "cab|hood",
+       "hood|wheel_FR",
+       "grille|hood",
+       "hood|step_bar_L",
+       "hood|wheel_FL",
+       "fender_L|hood"
+      ],
+      "action": "refused; neighbours untouched"
+     }
+    }
+   },
+   "title": "F-350 from AI reference sheet (4 views)",
+   "meta": {
+    "source": "AI-GENERATED reference sheet supplied by the owner 2026-11-03 (intact front, rear, left, right panels cropped from a 12-panel sheet). Not photographs of this truck; near-orthographic views used to avoid perspective distortion. Proportions are the sheet's, which may differ from the real truck (e.g. wheels).",
+    "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv-turbo",
+    "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+    "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+    "device": "cpu (float32)",
+    "model load (s)": 124.2,
+    "inference (s)": 9708.5,
+    "mesh extraction (s)": null,
+    "total (s)": 9896.7,
+    "mesh": {
+     "vertices": 169243,
+     "faces": 338694,
+     "watertight": false,
+     "bbox_extent": [
+      0.9998,
+      0.7253,
+      1.9879
+     ],
+     "components": 25
+    },
+    "finished": "2026-11-03T18:35:04Z",
+    "inputs sha256": {
+     "sheet_front.png": "6bd1739746a0c2393cf72c3b0461ab06a198b67fc1fb59d0ace404c2ee6e0ee0",
+     "sheet_back.png": "ef0d57294cd08cf30e498cc1bfead02edf7c9fa1c0acbfbcfdeb386fbafc22b1",
+     "sheet_left.png": "fa8f1b0e192e3793795eff32db8099670e7113db1d57a5bec2b44138c35bc6ca",
+     "sheet_right.png": "47028d6c745a51fc217d21e405584e31b35556b4c794efcd319177e4d90ff51d"
+    }
+   }
+  },
+  {
+   "id": "f350_A_hy2",
+   "model_label": "Hunyuan3D-2 (Tencent community licence)",
+   "input_kind": "real",
+   "glb": "m/f350_A_hy2.glb",
+   "config": "2024",
+   "photos": [
+    {
+     "src": "img/f350_A_hy2_in0.jpg",
+     "caption": "REAL photo given to the model"
+    },
+    {
+     "src": "img/f350_A_hy2_input_seen.jpg",
+     "caption": "what the model saw (background removed)"
+    }
+   ],
+   "thumb": "img/f350_A_hy2_in0.jpg",
+   "aligned": "m/f350_A_hy2_aligned.glb",
+   "parts": "m/f350_A_hy2_parts.glb",
+   "compare": {
+    "rows": [
+     [
+      "Width / length (scale-free)",
+      0.4865,
+      0.4073,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Height / length (scale-free)",
+      0.3591,
+      0.2881,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Length after fit (m)",
+      6.154,
+      6.733,
+      "one uniform scale fitted to G3"
+     ],
+     [
+      "Roof width (m)",
+      1.8,
+      1.92,
+      "top 15 cm of the cab zone"
+     ],
+     [
+      "Surface distance, median / p90 (cm)",
+      "12.3 / 34.8",
+      "\u2014",
+      "generated surface to nearest G3 surface"
+     ],
+     [
+      "Cab (median cm to G3)",
+      15.3,
+      "\u2014",
+      ""
+     ],
+     [
+      "Hood and fenders (cm)",
+      8.9,
+      "\u2014",
+      "continuity judged visually in Parts view"
+     ],
+     [
+      "Grille and headlights (cm)",
+      23.7,
+      "\u2014",
+      ""
+     ],
+     [
+      "Front bumper / bull-bar (cm)",
+      19.0,
+      "\u2014",
+      ""
+     ],
+     [
+      "Wheels (cm)",
+      8.3,
+      "\u2014",
+      ""
+     ],
+     [
+      "Doors (cm)",
+      8.5,
+      "\u2014",
+      ""
+     ],
+     [
+      "Bed (cm)",
+      13.5,
+      "\u2014",
+      ""
+     ],
+     [
+      "Camper shell (cm)",
+      12.4,
+      "\u2014",
+      ""
+     ]
+    ],
+    "note": "Scale and placement are fitted to the reference (one uniform scale + rigid). Distances therefore measure shape agreement with G3, not absolute accuracy; G3 itself is a prototype with its own uncertainty."
+   },
+   "parts_info": {
+    "count": 22,
+    "edit_test": {
+     "part": "hood",
+     "accepted_edit": {
+      "offset_m": 0.02,
+      "interior_vertices_moved": 4100,
+      "shared_boundary_vertices_moved": 0,
+      "other_parts_changed": []
+     },
+     "refused_edit": {
+      "would_move_shared_loops": [
+       "cab|hood",
+       "fender_R|hood",
+       "fender_L|hood",
+       "headlight_L|hood",
+       "headlight_R|hood",
+       "grille|hood"
+      ],
+      "action": "refused; neighbours untouched"
+     }
+    }
+   },
+   "title": "F-350 from photo A (Hunyuan3D-2)",
+   "meta": {
+    "source": "REAL owner photo A (Nov 2024, passenger front 3/4, background removed), downscaled",
+    "model": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0-turbo",
+    "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+    "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+    "device": "cpu (float32)",
+    "model load (s)": 303.9,
+    "inference (s)": 4455.0,
+    "mesh extraction (s)": null,
+    "total (s)": 4799.2,
+    "mesh": {
+     "vertices": 142991,
+     "faces": 286070,
+     "watertight": true,
+     "bbox_extent": [
+      1.9794,
+      0.7108,
+      0.963
+     ],
+     "components": 7
+    },
+    "finished": "2026-11-03T16:45:42Z",
+    "inputs sha256": {
+     "photoA.png": "922c3e78150a809e0e45ea96af18627d3c62a3468a3eed692d971f1a71e55b8d"
+    }
+   }
+  },
+  {
+   "id": "f350_A_single",
+   "model_label": "TripoSR (MIT)",
+   "input_kind": "real",
+   "glb": "m/f350_A_single.glb",
+   "config": "2024",
+   "photos": [
+    {
+     "src": "img/f350_A_single_in0.jpg",
+     "caption": "REAL photo given to the model"
+    },
+    {
+     "src": "img/f350_A_single_input_seen.jpg",
+     "caption": "what the model saw (background removed)"
+    },
+    {
+     "src": "img/f350_A_single_turntable.jpg",
+     "caption": "the model's own renders around the object (hidden sides predicted)"
+    }
+   ],
+   "thumb": "img/f350_A_single_in0.jpg",
+   "aligned": "m/f350_A_single_aligned.glb",
+   "parts": "m/f350_A_single_parts.glb",
+   "compare": {
+    "rows": [
+     [
+      "Width / length (scale-free)",
+      0.564,
+      0.4073,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Height / length (scale-free)",
+      0.5025,
+      0.2881,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Length after fit (m)",
+      5.436,
+      6.733,
+      "one uniform scale fitted to G3"
+     ],
+     [
+      "Roof width (m)",
+      1.76,
+      1.92,
+      "top 15 cm of the cab zone"
+     ],
+     [
+      "Surface distance, median / p90 (cm)",
+      "14.8 / 35.3",
+      "\u2014",
+      "generated surface to nearest G3 surface"
+     ],
+     [
+      "Cab (median cm to G3)",
+      18.2,
+      "\u2014",
+      ""
+     ],
+     [
+      "Hood and fenders (cm)",
+      27.2,
+      "\u2014",
+      "continuity judged visually in Parts view"
+     ],
+     [
+      "Grille and headlights (cm)",
+      75.2,
+      "\u2014",
+      ""
+     ],
+     [
+      "Front bumper / bull-bar (cm)",
+      86.4,
+      "\u2014",
+      ""
+     ],
+     [
+      "Wheels (cm)",
+      25.9,
+      "\u2014",
+      ""
+     ],
+     [
+      "Doors (cm)",
+      17.4,
+      "\u2014",
+      ""
+     ],
+     [
+      "Bed (cm)",
+      13.9,
+      "\u2014",
+      ""
+     ],
+     [
+      "Camper shell (cm)",
+      10.6,
+      "\u2014",
+      ""
+     ]
+    ],
+    "note": "Scale and placement are fitted to the reference (one uniform scale + rigid). Distances therefore measure shape agreement with G3, not absolute accuracy; G3 itself is a prototype with its own uncertainty."
+   },
+   "parts_info": {
+    "count": 18,
+    "edit_test": {
+     "part": "hood",
+     "accepted_edit": {
+      "offset_m": 0.02,
+      "interior_vertices_moved": 2853,
+      "shared_boundary_vertices_moved": 0,
+      "other_parts_changed": []
+     },
+     "refused_edit": {
+      "would_move_shared_loops": [
+       "cab|hood",
+       "fender_L|hood",
+       "hood|wheel_FL",
+       "hood|step_bar_L",
+       "hood|wheel_FR",
+       "fender_R|hood"
+      ],
+      "action": "refused; neighbours untouched"
+     }
+    }
+   },
+   "title": "F-350 from photo A",
+   "meta": {
+    "source": "REAL owner photo A, 20241127_081836 (Nov 2024, passenger front 3/4, background already removed), downscaled",
+    "model": "TripoSR",
+    "licence": "MIT (code and weights)",
+    "code": "github.com/VAST-AI-Research/TripoSR@107cefdc244c39106fa830359024f6a2f1c78871",
+    "device": "cpu",
+    "model load (s)": 20.6,
+    "inference (s)": 37.6,
+    "mesh extraction (s)": 109.3,
+    "total (s)": 417.9,
+    "mesh": {
+     "vertices": 69394,
+     "faces": 138628,
+     "watertight": false,
+     "bbox_extent": [
+      0.8203,
+      0.4631,
+      0.9306
+     ],
+     "components": 11
+    },
+    "finished": "2026-11-03T02:41:47Z",
+    "inputs sha256": {
+     "input.png": "922c3e78150a809e0e45ea96af18627d3c62a3468a3eed692d971f1a71e55b8d"
+    }
+   }
+  },
+  {
+   "id": "f350_B_single",
+   "model_label": "TripoSR (MIT)",
+   "input_kind": "real",
+   "glb": "m/f350_B_single.glb",
+   "config": "2026",
+   "photos": [
+    {
+     "src": "img/f350_B_single_in0.jpg",
+     "caption": "REAL photo given to the model"
+    },
+    {
+     "src": "img/f350_B_single_input_seen.jpg",
+     "caption": "what the model saw (background removed)"
+    },
+    {
+     "src": "img/f350_B_single_turntable.jpg",
+     "caption": "the model's own renders around the object (hidden sides predicted)"
+    }
+   ],
+   "thumb": "img/f350_B_single_in0.jpg",
+   "aligned": "m/f350_B_single_aligned.glb",
+   "parts": "m/f350_B_single_parts.glb",
+   "compare": {
+    "rows": [
+     [
+      "Width / length (scale-free)",
+      0.4252,
+      0.3902,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Height / length (scale-free)",
+      0.3769,
+      0.2943,
+      "raw generator output, before any fitting"
+     ],
+     [
+      "Length after fit (m)",
+      6.466,
+      6.733,
+      "one uniform scale fitted to G3"
+     ],
+     [
+      "Roof width (m)",
+      1.28,
+      1.69,
+      "top 15 cm of the cab zone"
+     ],
+     [
+      "Surface distance, median / p90 (cm)",
+      "9.9 / 48.6",
+      "\u2014",
+      "generated surface to nearest G3 surface"
+     ],
+     [
+      "Cab (median cm to G3)",
+      9.7,
+      "\u2014",
+      ""
+     ],
+     [
+      "Hood and fenders (cm)",
+      8.7,
+      "\u2014",
+      "continuity judged visually in Parts view"
+     ],
+     [
+      "Grille and headlights (cm)",
+      10.2,
+      "\u2014",
+      ""
+     ],
+     [
+      "Front bumper / bull-bar (cm)",
+      6.4,
+      "\u2014",
+      ""
+     ],
+     [
+      "Wheels (cm)",
+      11.9,
+      "\u2014",
+      ""
+     ],
+     [
+      "Doors (cm)",
+      6.3,
+      "\u2014",
+      ""
+     ],
+     [
+      "Bed (cm)",
+      10.0,
+      "\u2014",
+      ""
+     ],
+     [
+      "Camper shell (cm)",
+      "n/a (2026)",
+      "\u2014",
+      ""
+     ]
+    ],
+    "note": "Scale and placement are fitted to the reference (one uniform scale + rigid). Distances therefore measure shape agreement with G3, not absolute accuracy; G3 itself is a prototype with its own uncertainty."
+   },
+   "parts_info": {
+    "count": 21,
+    "edit_test": {
+     "part": "hood",
+     "accepted_edit": {
+      "offset_m": 0.02,
+      "interior_vertices_moved": 1816,
+      "shared_boundary_vertices_moved": 0,
+      "other_parts_changed": []
+     },
+     "refused_edit": {
+      "would_move_shared_loops": [
+       "fender_R|hood",
+       "cab|hood",
+       "headlight_R|hood",
+       "hood|wheel_FR",
+       "grille|hood",
+       "hood|wheel_FL",
+       "headlight_L|hood",
+       "fender_L|hood"
+      ],
+      "action": "refused; neighbours untouched"
+     }
+    }
+   },
+   "title": "F-350 from photo B",
+   "meta": {
+    "source": "REAL owner photo B, 20260501_065024 (May 2026, driver side), cropped to the truck band and downscaled; background removed by rembg on the runner",
+    "model": "TripoSR",
+    "licence": "MIT (code and weights)",
+    "code": "github.com/VAST-AI-Research/TripoSR@107cefdc244c39106fa830359024f6a2f1c78871",
+    "device": "cpu",
+    "model load (s)": 20.6,
+    "inference (s)": 37.3,
+    "mesh extraction (s)": 103.1,
+    "total (s)": 349.3,
+    "mesh": {
+     "vertices": 48328,
+     "faces": 96484,
+     "watertight": false,
+     "bbox_extent": [
+      0.5724,
+      0.3409,
+      0.9327
+     ],
+     "components": 19
+    },
+    "finished": "2026-11-03T02:47:36Z",
+    "inputs sha256": {
+     "input.jpg": "9884f23f23411d77a5e33249e00743d2447036d46552fa6c7680a5741d820f17"
+    }
+   }
+  }
+ ],
+ "tracks": [
+  {
+   "track": "Research",
+   "status": "Done (draft)",
+   "cls": "ok",
+   "detail": "Models, licences and GPU costs compared. TripoSR (MIT) and Hunyuan3D-2 used in the prototype; TRELLIS.2 for the GPU phase."
+  },
+  {
+   "track": "Prototype",
+   "status": "Working on CPU (free) and GPU (paid)",
+   "cls": "ok",
+   "detail": "GPU: rented RunPod GPU, about 13 to 17 minutes and $0.05 per textured object on community cloud ($0.23 on secure cloud), machine deleted after each run. Free CPU runners: TripoSR about 7 minutes, Hunyuan3D-2 turbo about 90 minutes, no texture. Generate requests are still relayed by a Claude session."
+  },
+  {
+   "track": "Geometry quality",
+   "status": "Best so far: AI reference sheet + GPU + length fit",
+   "cls": "warn",
+   "detail": "AI reference sheet on GPU, length stretched x1.12 to the factory dimensions: proportions match G3 (6.76 x 2.74 x 1.96 m vs 6.73 x 2.74 x 1.94 m), most parts 3 to 6 cm from G3; rear wheels 9 cm, step bars 13 cm, rear bumper 17 cm; roof narrow. Photos A + B on GPU: most parts 4 to 16 cm, too wide. Length fit is a stated adjustment, not a measurement."
+  },
+  {
+   "track": "Production",
+   "status": "GPU approved, $10/month cap",
+   "cls": "warn",
+   "detail": "RunPod key in place; total spent about $0.66 so far (includes setup failures and one duplicate run, now fixed). Still needed: a licence decision on Hunyuan3D territories, a job queue without a Claude relay, and storage."
+  }
+ ],
+ "g3": {
+  "2024": "m/f350_g3_2024.glb",
+  "2026": "m/f350_g3_2026.glb"
+ }
+}
