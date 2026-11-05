@@ -1,0 +1,26 @@
+PASS a steep ramp folds the panel when applied naively 78 folded edges
+PASS fold-safe move leaves no new fold {'rounds': 10, 'folds_first': 78, 'folds_left': 0, 'vertices_relaxed': 199}
+PASS fold-safe move keeps the large-scale move where the field is smooth 0.0
+PASS pinned vertices keep their full move 
+PASS MF-R017 finds the paint lying on the glass 1 patches, 400 cm2
+PASS give_way moves the skin behind the glass: at least 85% of the patch gone (the faces crossing the glass edge keep a sliver) 400 -> 36 cm2; {'rounds': 0, 'folds_first': 0, 'folds_left': 0, 'vertices_relaxed': 0, 'coincident_vertices': 49, 'clearance_m': 0.004}
+PASS give_way adds nothing (same vertex and face count) 
+PASS MF-R017 is deterministic (same scene, same area) 
+PASS give_behind puts the skin behind the slab (cabin side) 400 -> 0 cm2, skin front z 0.1900
+PASS vent shell on a sloped flank is closed 
+PASS vent wall feet sit on the flank: sunk, never deeper than 4 mm 17 sunk, deepest 2.8 mm
+PASS vent mesh plate has no folded faces on the slope 112.9
+PASS mounting pad is closed and its contact face lies on the curved host (within 2 mm) {'samples': 100, 'missed': 0, 'contact_spread_mm': 1.7}
+PASS raise_panel lifts only the top skin and keeps the panel closed {'rounds': 0, 'folds_first': 0, 'folds_left': 0, 'vertices_relaxed': 0, 'top_vertices': 81, 'largest_lift_m': 0.04}
+PASS a passing fix stays FIXED_AWAITING_REVIEW, never VERIFIED by code {'T-D001': 'FIXED_AWAITING_REVIEW', 'T-D002': 'VERIFIED'}
+PASS only an owner message keeps VERIFIED {'T-D001': 'FIXED_AWAITING_REVIEW', 'T-D002': 'VERIFIED'}
+PASS nothing outside the change set changed {'open_edges': 0, 'overlaps_over_12mm': 0, 'gap_and_see_through_area_cm2': 0, 'knife_edge_length_m': 0.0, 'detached_parts': 0, 'collapsed_face_groups': 0, 'inverted_parts': 0, 'changed_outside_change_set': 0, 'coincident_surface_area_cm2': 0}
+PASS a previously fixed defect that returns is REGRESSED {'T-D001': 'REGRESSED', 'T-D002': 'REGRESSED'}
+PASS the gate blocks a regression ['T-D001 check 0 (detached trim) worse than baseline: 0 -> 2', 'T-D001 trim floats: was FIXED_AWAITING_REVIEW, a check fails again', 'T-D002 check 0 (detached trim) worse than baseline: 0 -> 2']
+PASS an owner exception lifts only that defect ['T-D002 check 0 (detached trim) worse than baseline: 0 -> 2', 'T-D002 trim floats (verified): was VERIFIED, a check fails again', 'whole vehicle: detached_parts 0 -> 2']
+PASS an exception without an owner message is ignored ['T-D001 check 0 (detached trim) worse than baseline: 0 -> 2', 'T-D001 trim floats: was FIXED_AWAITING_REVIEW, a check fails again']
+PASS a part changed outside the change set blocks ['whole vehicle: changed_outside_change_set 0 -> 1']
+PASS the gate blocks the naive move on knife edges ['whole vehicle: knife_edge_length_m 0.0 -> 1.2']
+PASS the fold-safe move does not raise knife edges (0.0, [])
+PASS next_status reaches VERIFIED only through an owner verification 
+25/25 passed

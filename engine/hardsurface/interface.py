@@ -100,3 +100,45 @@ def give_behind(hidden, shown, clear=0.003, near=0.003, dot=0.9, depth=0.03, pin
     out, lg = displace(hidden, D, pinned=sel if pin else None, rings=rings)
     lg.update(coincident_vertices=int(sel.sum()), clearance_m=clear, largest_move_m=round(float(move.max()) if len(move) else 0, 4))
     return out, lg
+
+
+def tuck_behind(hidden, shown, region, view=(0.0, 0.0, 1.0), clear=0.005, rings=2, reach=0.05):
+    """Seam rule (C10, 2026-11-05): where a hidden-side part pokes out ahead of the part that should own the visible
+    edge (seen along `view`), move its vertices back along `view` until they sit `clear` behind the shown surface.
+    hidden: welded trimesh; shown: trimesh (the owners of the visible edge, concatenated); region(V) -> bool mask of the
+    vertices allowed to move. A vertex moves only if a ray along `view` through its (x, y) hits `shown` behind it, so
+    nothing outside the shown part's outline is touched, and only pokes up to `reach` deep move. Fold-safe (deform.displace). Returns (mesh, log)."""
+    from deform import displace
+    V = np.asarray(hidden.vertices, float); d = np.asarray(view, float); d /= np.linalg.norm(d)
+    sel = np.where(region(V))[0]
+    D = np.zeros_like(V)
+    if len(sel):
+        ray = trimesh.ray.ray_triangle.RayMeshIntersector(shown)
+        o = V[sel] - d * 3.0
+        loc, ri, _ = ray.intersects_location(o, np.repeat(d[None], len(sel), 0), multiple_hits=False)
+        for p, i in zip(loc, ri):
+            v = V[sel[i]]; s = (p - v) @ d          # >0: the shown surface is behind the vertex: the vertex pokes out
+            if -clear < s < reach: D[sel[i]] = d * (s + clear)   # only a local poke, never a far surface
+    moved = int((np.linalg.norm(D, axis=1) > 0).sum())
+    out, lg = displace(hidden, D, rings=rings)
+    lg.update(vertices_moved=moved, largest_move_mm=round(1000 * float(np.linalg.norm(D, axis=1).max()), 1))
+    return out, lg
+
+
+def behind_line(hidden, region, line_u, line_w, u_axis=0, w_axis=2, clear=0.005, rings=2, pin_moved=False):
+    """Seam built from a shared edge line: every vertex of `hidden` inside `region` that lies ahead of the line
+    w = line(u) (smaller w) moves back to line(u) + clear along the w axis; the move is tapered by `displace`
+    (fold-safe). line_u / line_w sample the line (sorted by u); outside the samples the line is held flat."""
+    from deform import displace
+    V = np.asarray(hidden.vertices, float); D = np.zeros_like(V)
+    sel = np.where(region(V))[0]
+    if len(sel):
+        w = np.interp(V[sel, u_axis], line_u, line_w) + clear
+        d = w - V[sel, w_axis]; m = d > 0
+        D[sel[m], w_axis] = d[m]
+    mv = np.linalg.norm(D, axis=1) > 0; moved = int(mv.sum())
+    # pin_moved: the moved vertices keep their full move (a hidden flange must end behind the line even where that
+    # squeezes it); only the untouched neighbours absorb the taper
+    out, lg = displace(hidden, D, rings=rings, pinned=mv if pin_moved else None)
+    lg.update(vertices_moved=moved, largest_move_mm=round(1000 * float(np.abs(D).max()), 1))
+    return out, lg

@@ -48,6 +48,8 @@ def displace(mesh, D, pinned=None, max_rounds=40, rings=2, sweeps=6):
         sel &= moved & ~pinned
         relaxed |= sel
         idx = np.where(sel)[0]
+        if not len(idx):                            # every vertex at the fold is pinned: nothing left to relax
+            log['folds_left'] = int(new.sum()); log['rounds'] = r + 1; break
         for _ in range(sweeps):
             D[idx] = np.array([D[nb[v]].mean(0) if len(nb[v]) else D[v] for v in idx])
         log['rounds'] = r + 1

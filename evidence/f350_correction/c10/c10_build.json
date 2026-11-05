@@ -1,0 +1,333 @@
+{
+ "base": "evidence/f350_correction/c9/f350_candidate_C9.glb",
+ "steps": [
+  "one_paint",
+  "mounts",
+  "quarter_glass",
+  "glass_material",
+  "bumper_ends",
+  "lamp_tops",
+  "lamp_under_fender",
+  "flange_behind_fender"
+ ],
+ "log": {
+  "one_paint": {
+   "material": "paint_black_gloss",
+   "metallic": 0.699999988079071,
+   "roughness": 0.18000000715255737,
+   "parts": [
+    "body_fender_close_L",
+    "body_fender_close_R",
+    "body_fender_rear_L",
+    "body_fender_rear_R",
+    "body_lamp_close_L",
+    "body_lamp_close_R",
+    "fender_top_L_0",
+    "fender_top_R_0",
+    "hood_0",
+    "hood_scoop",
+    "hood_vent_L1",
+    "hood_vent_L2",
+    "hood_vent_L3",
+    "hood_vent_L4",
+    "hood_vent_R1",
+    "hood_vent_R2",
+    "hood_vent_R3",
+    "hood_vent_R4",
+    "lamp_surround_L_1",
+    "lamp_surround_R_1"
+   ]
+  },
+  "mounts": {
+   "mirror_L_2": {
+    "gap_before_mm": 3.0,
+    "moved_mm": 2.5,
+    "direction": [
+     -0.17,
+     0.03,
+     0.99
+    ]
+   },
+   "mirror_L_3": {
+    "gap_before_mm": 4.2,
+    "moved_mm": 3.7,
+    "direction": [
+     -0.99,
+     0.14,
+     -0.0
+    ]
+   },
+   "well_liner_L_0": {
+    "gap_before_mm": 62.9,
+    "moved_mm": 62.4,
+    "direction": [
+     0.0,
+     1.0,
+     0.05
+    ]
+   },
+   "mirror_R_2": {
+    "gap_before_mm": 3.0,
+    "moved_mm": 2.5,
+    "direction": [
+     0.17,
+     0.03,
+     0.99
+    ]
+   },
+   "mirror_R_3": {
+    "gap_before_mm": 4.2,
+    "moved_mm": 3.7,
+    "direction": [
+     0.99,
+     0.14,
+     -0.0
+    ]
+   },
+   "well_liner_R_0": {
+    "gap_before_mm": 62.9,
+    "moved_mm": 62.4,
+    "direction": [
+     0.0,
+     1.0,
+     0.05
+    ]
+   },
+   "exhaust_ee0daf": {
+    "gap_before_mm": 8.8,
+    "moved_mm": 8.3,
+    "direction": [
+     0.19,
+     0.98,
+     0.0
+    ]
+   }
+  },
+  "quarter_glass": {
+   "L": {
+    "area_cm2": 664.7,
+    "height_mm": 400.0,
+    "widest_mm": 305.1,
+    "faces": 324
+   },
+   "R": {
+    "area_cm2": 677.1,
+    "height_mm": 410.0,
+    "widest_mm": 301.6,
+    "faces": 332
+   }
+  },
+  "glass_material": {
+   "cab_glass": {
+    "metallic_before": 0.6000000238418579,
+    "metallic_after": 0.0,
+    "roughness": 0.029999999329447746
+   },
+   "shell_glass": {
+    "metallic_before": 0.6000000238418579,
+    "metallic_after": 0.0,
+    "roughness": 0.029999999329447746
+   },
+   "quarter_glass_L": {
+    "metallic_before": 0.6000000238418579,
+    "metallic_after": 0.0,
+    "roughness": 0.029999999329447746
+   },
+   "quarter_glass_R": {
+    "metallic_before": 0.6000000238418579,
+    "metallic_after": 0.0,
+    "roughness": 0.029999999329447746
+   }
+  },
+  "bumper_ends": {
+   "faces_before": 708,
+   "faces_after": 672
+  },
+  "lamp_tops": {
+   "L": {
+    "rounds": 0,
+    "folds_first": 0,
+    "folds_left": 0,
+    "vertices_relaxed": 0,
+    "vertices_moved": 5,
+    "largest_move_mm": 53.1
+   },
+   "R": {
+    "rounds": 1,
+    "folds_first": 2,
+    "folds_left": 0,
+    "vertices_relaxed": 2,
+    "vertices_moved": 8,
+    "largest_move_mm": 53.1
+   }
+  },
+  "lamp_under_fender": {
+   "light_head_L_0": {
+    "rounds": 0,
+    "folds_first": 0,
+    "folds_left": 0,
+    "vertices_relaxed": 0,
+    "vertices_moved": 0,
+    "largest_move_mm": 0.0
+   },
+   "light_head_L_1": {
+    "rounds": 0,
+    "folds_first": 0,
+    "folds_left": 0,
+    "vertices_relaxed": 0,
+    "vertices_moved": 0,
+    "largest_move_mm": 0.0
+   },
+   "lamp_surround_L_1": {
+    "rounds": 0,
+    "folds_first": 0,
+    "folds_left": 0,
+    "vertices_relaxed": 0,
+    "vertices_moved": 0,
+    "largest_move_mm": 0.0
+   },
+   "body_lamp_close_L": {
+    "rounds": 0,
+    "folds_first": 0,
+    "folds_left": 0,
+    "vertices_relaxed": 0,
+    "vertices_moved": 2,
+    "largest_move_mm": 44.3
+   },
+   "light_head_R_0": {
+    "rounds": 0,
+    "folds_first": 0,
+    "folds_left": 0,
+    "vertices_relaxed": 0,
+    "vertices_moved": 0,
+    "largest_move_mm": 0.0
+   },
+   "light_head_R_1": {
+    "rounds": 0,
+    "folds_first": 0,
+    "folds_left": 0,
+    "vertices_relaxed": 0,
+    "vertices_moved": 0,
+    "largest_move_mm": 0.0
+   },
+   "lamp_surround_R_1": {
+    "rounds": 0,
+    "folds_first": 0,
+    "folds_left": 0,
+    "vertices_relaxed": 0,
+    "vertices_moved": 0,
+    "largest_move_mm": 0.0
+   },
+   "body_lamp_close_R": {
+    "rounds": 0,
+    "folds_first": 0,
+    "folds_left": 0,
+    "vertices_relaxed": 0,
+    "vertices_moved": 2,
+    "largest_move_mm": 43.6
+   }
+  },
+  "flange_behind_fender": {
+   "L": {
+    "rounds": 1,
+    "folds_first": 2,
+    "folds_left": 2,
+    "vertices_relaxed": 0,
+    "vertices_moved": 10,
+    "largest_move_mm": 102.3,
+    "line": [
+     [
+      0.62,
+      -0.655
+     ],
+     [
+      0.65,
+      -0.655
+     ],
+     [
+      0.68,
+      -0.655
+     ],
+     [
+      0.71,
+      -0.655
+     ],
+     [
+      0.74,
+      -0.625
+     ],
+     [
+      0.77,
+      -0.596
+     ],
+     [
+      0.8,
+      -0.566
+     ],
+     [
+      0.83,
+      -0.537
+     ],
+     [
+      0.86,
+      -0.477
+     ],
+     [
+      0.89,
+      -0.418
+     ]
+    ]
+   },
+   "R": {
+    "rounds": 1,
+    "folds_first": 4,
+    "folds_left": 4,
+    "vertices_relaxed": 0,
+    "vertices_moved": 12,
+    "largest_move_mm": 108.7,
+    "line": [
+     [
+      0.62,
+      -0.655
+     ],
+     [
+      0.65,
+      -0.655
+     ],
+     [
+      0.68,
+      -0.655
+     ],
+     [
+      0.71,
+      -0.655
+     ],
+     [
+      0.74,
+      -0.625
+     ],
+     [
+      0.77,
+      -0.596
+     ],
+     [
+      0.8,
+      -0.566
+     ],
+     [
+      0.83,
+      -0.537
+     ],
+     [
+      0.86,
+      -0.477
+     ],
+     [
+      0.89,
+      -0.418
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -232,6 +232,29 @@ def bumper():
     return out
 
 
+END_BOX = 'hull'
+
+
+def end_box_loft(TFC, BC, RE_, WB, inner_x=0.975, set_back=0.004):
+    """bumper wing end as a steel plate box: three rectangular sections (front corner, wing bottom low point, rear end),
+    each with the outer x, top and bottom taken from the marks, joined by flat quads and capped. Front face set back
+    4 mm behind the slotted strip so the two never share a face (no z-fighting)."""
+    secs = []
+    for z, xo, yt, yb in ((TFC[2] + set_back, TFC[0], TFC[1], BC[1]),
+                          (WB[0][2], np.interp(WB[0][2], [TFC[2], RE_[2]], [TFC[0], RE_[0]]), np.interp(WB[0][2], [TFC[2], RE_[2]], [TFC[1], RE_[1]]), WB[0][1]),
+                          (0.5 * (RE_[2] + WB[1][2]), RE_[0], RE_[1], WB[1][1])):
+        secs.append([[inner_x, yt, z], [xo, yt, z], [xo, yb, z], [inner_x, yb, z]])
+    V = np.array(secs, float).reshape(-1, 3); F = []
+    for i in range(len(secs) - 1):
+        for k in range(4):
+            a, b, c, d = i * 4 + k, i * 4 + (k + 1) % 4, (i + 1) * 4 + (k + 1) % 4, (i + 1) * 4 + k
+            F += [[a, b, c], [a, c, d]]
+    n = len(secs) - 1
+    F += [[0, 2, 1], [0, 3, 2], [n * 4, n * 4 + 1, n * 4 + 2], [n * 4, n * 4 + 2, n * 4 + 3]]
+    m = trimesh.Trimesh(V, np.array(F), process=True); m.fix_normals()
+    return m
+
+
 def bumper_c5():
     """aftermarket plate bumper rebuilt to the photo outlines (evidence/f350_correction/c5/trace.json): the bottom edge
     (photo A cut-out, M1), the slotted upper strip, the fog-light recess and the lower plate, on a front face swept
@@ -260,8 +283,11 @@ def bumper_c5():
         for qa, qb in zip(pa, pb): pieces.append(P.hull(np.r_[qa, qb]))
     # end box: two-view top marks + triangulated bottom corner + photo-B lower edge of the wing side
     RE_, WB = RP('bumper_top_rear_end'), TP('wing_bottom_rear')
-    outer = [TFC, BC, RE_, WB[1], WB[0]]; inner = [[0.975, p[1], p[2]] for p in outer]
-    pieces.append(P.hull(np.r_[outer, inner]))
+    if END_BOX == 'hull':      # C5..C9: convex hull of the five marks (owner 2026-11-05: folded triangular wing ends)
+        outer = [TFC, BC, RE_, WB[1], WB[0]]; inner = [[0.975, p[1], p[2]] for p in outer]
+        pieces.append(P.hull(np.r_[outer, inner]))
+    else:                      # C10: a plate box lofted through three sections on the same marks (flat faces, no folds)
+        pieces.append(end_box_loft(TFC, BC, RE_, WB))
     half = P.M(pieces[0])
     for q in pieces[1:]: half = half + P.M(q)
     mir = P.T(half).copy(); mir.apply_transform(np.diag([-1, 1, 1, 1]))
