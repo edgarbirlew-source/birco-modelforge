@@ -48,7 +48,10 @@ print('ZEBRA_PART_FOUND', found)
 cd = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cd); scn.collection.objects.link(co); scn.camera = co; cd.lens = 35
 rb = lambda p: mathutils.Vector((p[0], -p[2], p[1]))    # record (x, y up, z rear) -> Blender
 VIEWS = {'windshield_glass': (('front', (0.0, 1.75, -2.2), (0.0, 1.22, 0.8)), ('34L', (-2.0, 1.9, -1.0), (-0.35, 1.22, 0.85))),
-         'hood_0': (('34L', (-2.0, 1.9, -2.4), (-0.1, 0.95, -0.2)), ('front', (0.0, 1.6, -3.2), (0.0, 0.95, -0.1)), ('side', (-2.6, 1.15, -0.1), (-0.3, 1.0, -0.1)))}
+         'hood_0': (('34L', (-2.0, 1.9, -2.4), (-0.1, 0.95, -0.2)), ('front', (0.0, 1.6, -3.2), (0.0, 0.95, -0.1)), ('side', (-2.6, 1.15, -0.1), (-0.3, 1.0, -0.1))),
+         # C13: fender tops (both sides) and the rear flares
+         'fender_top_': (('34L', (-2.0, 1.6, -2.0), (-0.75, 0.88, -0.05)), ('34R', (2.0, 1.6, -2.0), (0.75, 0.88, -0.05)), ('sideL', (-2.6, 1.3, 0.0), (-0.85, 0.88, 0.0))),
+         'flare_R': (('sideR', (3.4, 0.7, 4.38), (1.0, 0.45, 4.38)), ('34R', (3.0, 1.0, 6.4), (1.0, 0.45, 4.4)), ('sideL', (-3.4, 0.7, 4.38), (-1.0, 0.45, 4.38)))}
 for name, p, t in VIEWS.get(part, VIEWS['windshield_glass']):
     co.location = rb(p); co.rotation_euler = (rb(t) - rb(p)).to_track_quat('-Z', 'Y').to_euler()
     scn.render.filepath = f'{out}_{name}.png'; bpy.ops.render.render(write_still=True)
