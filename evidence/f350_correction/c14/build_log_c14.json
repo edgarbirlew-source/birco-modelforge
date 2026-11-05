@@ -1,0 +1,875 @@
+{
+ "base": "evidence/f350_correction/c13/f350_candidate_C13.glb",
+ "log": {
+  "front": {
+   "section": {
+    "front_top_y": 0.909,
+    "front_edge_line_y": 0.8385,
+    "slope_per_m": 0.069,
+    "shoulder_radius_mm": 70.5,
+    "shoulder_line_abs_x": 0.9045,
+    "side_abs_x": 0.975,
+    "centre_panel_width_m": 0.5,
+    "centre_panel_height_mm": 40.0
+   },
+   "cut_outs_faces_removed": {
+    "scoop": 1178,
+    "louvre L1": 232,
+    "louvre L2": 232,
+    "louvre L3": 232,
+    "louvre L4": 232
+   },
+   "hood_pieces_cm2": [
+    45587.41
+   ],
+   "hood_watertight": true,
+   "fender_watertight": true,
+   "fender_bottom_line": {
+    "x_b_range": [
+     0.975,
+     0.9974
+    ]
+   },
+   "hinge": {
+    "arm_m": 0.106,
+    "post_m": 0.0906
+   },
+   "lamp_mounts": {
+    "light_head_L_0<->body_a74ea7": {
+     "gap_mm": 3.75,
+     "radius_mm": 0.18,
+     "length_mm": 15.0,
+     "clear_lamp_mm": 1.68,
+     "clear_other_mm": 1.7,
+     "centre": [
+      -0.9474,
+      0.4498,
+      -0.3766
+     ]
+    },
+    "light_head_L_0<->grille_0": {
+     "gap_mm": 4.97,
+     "radius_mm": 0.79,
+     "length_mm": 15.0,
+     "clear_lamp_mm": 1.46,
+     "clear_other_mm": 1.7,
+     "centre": [
+      -0.6023,
+      0.6004,
+      -0.6989
+     ]
+    },
+    "light_head_R_0<->body_a74ea7": {
+     "gap_mm": 3.73,
+     "radius_mm": 0.17,
+     "length_mm": 15.0,
+     "clear_lamp_mm": 1.7,
+     "clear_other_mm": 1.7,
+     "centre": [
+      0.948,
+      0.4491,
+      -0.3776
+     ]
+    },
+    "light_head_R_0<->grille_0": {
+     "gap_mm": 4.51,
+     "radius_mm": 0.55,
+     "length_mm": 15.0,
+     "clear_lamp_mm": 1.7,
+     "clear_other_mm": 1.7,
+     "centre": [
+      0.6023,
+      0.6038,
+      -0.6999
+     ]
+    }
+   },
+   "lamp_parts": {
+    "light_head_L_1": "lens",
+    "light_head_L_2": "proj_ring0",
+    "light_head_L_3": "proj_lens0",
+    "light_head_L_4": "proj_ring1",
+    "light_head_L_5": "proj_lens1",
+    "light_head_L_6": "drl_inner",
+    "light_head_L_7": "drl_top",
+    "light_head_L_8": "drl_bottom",
+    "light_head_L_9": "amber",
+    "light_head_L_0": "housing"
+   },
+   "faces": {
+    "hood": 88324,
+    "fender_top_L": 9664,
+    "hood_hinge_L": 144,
+    "light_head_L_0": 896
+   }
+  },
+  "removed": [
+   {
+    "part": "hood_vent_R4_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 107.7,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_vent_R4",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 263.3,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_vent_L4_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 107.7,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_vent_L4",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 263.3,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_vent_R3_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 107.5,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_vent_R3",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 262.9,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_vent_L3_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 107.5,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_vent_L3",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 262.9,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_vent_R2_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 107.3,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_vent_R2",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 262.6,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_vent_L2_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 107.3,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_vent_L2",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 262.6,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_vent_R1_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 107.2,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_vent_R1",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 262.5,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_vent_L1_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 107.2,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_vent_L1",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 262.5,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_scoop_mesh",
+    "what": "whole part",
+    "faces": 112,
+    "area_cm2": 206.7,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_scoop",
+    "what": "whole part",
+    "faces": 1344,
+    "area_cm2": 2323.4,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_0",
+    "what": "whole part",
+    "faces": 76080,
+    "area_cm2": 33449.3,
+    "reason": "C13 lofted hood and its inserts, replaced by the C14 extruded hood (item 1)"
+   },
+   {
+    "part": "hood_hinge_R",
+    "what": "whole part",
+    "faces": 144,
+    "area_cm2": 37.4,
+    "reason": "C13 hinges, rebuilt for the C14 hood (item 1)"
+   },
+   {
+    "part": "hood_hinge_L",
+    "what": "whole part",
+    "faces": 144,
+    "area_cm2": 37.4,
+    "reason": "C13 hinges, rebuilt for the C14 hood (item 1)"
+   },
+   {
+    "part": "fender_top_R",
+    "what": "whole part",
+    "faces": 23120,
+    "area_cm2": 5856.8,
+    "reason": "C13 fender tops, replaced by C14 fender tops (item 2)"
+   },
+   {
+    "part": "fender_top_L",
+    "what": "whole part",
+    "faces": 23120,
+    "area_cm2": 5856.8,
+    "reason": "C13 fender tops, replaced by C14 fender tops (item 2)"
+   },
+   {
+    "part": "body_fender_close_L",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 823.3,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "body_fender_close_R",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 823.3,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "body_lamp_close_L",
+    "what": "whole part",
+    "faces": 38,
+    "area_cm2": 55.8,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "body_lamp_close_R",
+    "what": "whole part",
+    "faces": 38,
+    "area_cm2": 55.8,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "lamp_surround_L_0",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 717.6,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "lamp_surround_L_1",
+    "what": "whole part",
+    "faces": 92,
+    "area_cm2": 199.4,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "lamp_surround_R_0",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 717.6,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "lamp_surround_R_1",
+    "what": "whole part",
+    "faces": 92,
+    "area_cm2": 199.4,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_0",
+    "what": "whole part",
+    "faces": 860,
+    "area_cm2": 3421.1,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_1",
+    "what": "whole part",
+    "faces": 2054,
+    "area_cm2": 4540.1,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_10",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.8,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_11",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.8,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_12",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.7,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_13",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.7,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_14",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.7,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_15",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.7,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_16",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.6,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_17",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.6,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_18",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.6,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_19",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 40.7,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_2",
+    "what": "whole part",
+    "faces": 1052,
+    "area_cm2": 191.7,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_20",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 18.3,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_21",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 26.1,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_22",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 372.6,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_3",
+    "what": "whole part",
+    "faces": 800,
+    "area_cm2": 42.9,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_4",
+    "what": "whole part",
+    "faces": 1280,
+    "area_cm2": 35.8,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_5",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 164.0,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_6",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.9,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_7",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.9,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_8",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.9,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_L_9",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.8,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_0",
+    "what": "whole part",
+    "faces": 860,
+    "area_cm2": 3421.1,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_1",
+    "what": "whole part",
+    "faces": 2054,
+    "area_cm2": 4540.1,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_10",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.8,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_11",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.8,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_12",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.7,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_13",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.7,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_14",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.7,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_15",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.7,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_16",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.6,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_17",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.6,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_18",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.6,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_19",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 40.7,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_2",
+    "what": "whole part",
+    "faces": 1052,
+    "area_cm2": 191.7,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_20",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 18.3,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_21",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 26.1,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_22",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 372.6,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_3",
+    "what": "whole part",
+    "faces": 800,
+    "area_cm2": 42.9,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_4",
+    "what": "whole part",
+    "faces": 1280,
+    "area_cm2": 35.8,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_5",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 164.0,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_6",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.9,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_7",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.9,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_8",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.9,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "light_head_R_9",
+    "what": "whole part",
+    "faces": 12,
+    "area_cm2": 8.8,
+    "reason": "old headlamp, surround and closing plates (corner wedges and flaps), replaced by the C14 headlamps (item 3)"
+   },
+   {
+    "part": "body_3cd43a",
+    "what": "faces in region",
+    "faces": 380,
+    "area_cm2": 2539.2,
+    "reason": "body side above the new fender bottom line (item 2)"
+   },
+   {
+    "part": "body_3cd43a",
+    "what": "faces in region",
+    "faces": 71,
+    "area_cm2": 30.9,
+    "reason": "old body pieces inside the new headlamp housing (item 3)"
+   },
+   {
+    "part": "body_3cd43a",
+    "what": "zero-area slivers from the cut",
+    "faces": 77,
+    "area_cm2": 0.0005,
+    "reason": "zero-area faces (no surface): slivers where a C14 cut runs along existing vertices, or already zero-area in C13"
+   },
+   {
+    "part": "body_a74ea7",
+    "what": "zero-area slivers from the cut",
+    "faces": 1,
+    "area_cm2": 0.0,
+    "reason": "zero-area faces (no surface): slivers where a C14 cut runs along existing vertices, or already zero-area in C13"
+   }
+  ],
+  "modified": [
+   {
+    "part": "grille_shroud_0",
+    "what": "rolled outer ends (|x| > 0.555) lifted to the level top line y 0.834",
+    "vertices_moved": 1405,
+    "max_lift_mm": 59.8
+   }
+  ],
+  "added": [
+   "fender_top_L",
+   "fender_top_R",
+   "hood_0",
+   "hood_hinge_L",
+   "hood_hinge_R",
+   "hood_scoop",
+   "hood_scoop_mesh",
+   "hood_vent_L1",
+   "hood_vent_L1_mesh",
+   "hood_vent_L2",
+   "hood_vent_L2_mesh",
+   "hood_vent_L3",
+   "hood_vent_L3_mesh",
+   "hood_vent_L4",
+   "hood_vent_L4_mesh",
+   "hood_vent_R1",
+   "hood_vent_R1_mesh",
+   "hood_vent_R2",
+   "hood_vent_R2_mesh",
+   "hood_vent_R3",
+   "hood_vent_R3_mesh",
+   "hood_vent_R4",
+   "hood_vent_R4_mesh",
+   "lamp_mount_L",
+   "lamp_mount_R",
+   "light_head_L_0",
+   "light_head_L_1",
+   "light_head_L_2",
+   "light_head_L_3",
+   "light_head_L_4",
+   "light_head_L_5",
+   "light_head_L_6",
+   "light_head_L_7",
+   "light_head_L_8",
+   "light_head_L_9",
+   "light_head_R_0",
+   "light_head_R_1",
+   "light_head_R_2",
+   "light_head_R_3",
+   "light_head_R_4",
+   "light_head_R_5",
+   "light_head_R_6",
+   "light_head_R_7",
+   "light_head_R_8",
+   "light_head_R_9"
+  ]
+ },
+ "sources": {
+  "arch_liner_R": "curve",
+  "arch_liner_L": "curve",
+  "flare_RR": "curve",
+  "flare_RL": "curve",
+  "mirror_R_lens": "curve",
+  "mirror_R_glass": "curve",
+  "mirror_R": "curve",
+  "mirror_L_lens": "curve",
+  "mirror_L_glass": "curve",
+  "mirror_L": "curve",
+  "cab_interior_R": "curve",
+  "cab_interior_L": "curve",
+  "cab_interior_front": "curve",
+  "beltline_R": "curve",
+  "beltline_L": "curve",
+  "door_frame_R": "curve",
+  "door_frame_L": "curve",
+  "door_glass_R": "curve",
+  "door_glass_L": "curve",
+  "a_pillar_R": "curve",
+  "a_pillar_L": "curve",
+  "cowl_panel": "curve",
+  "roof_header": "curve",
+  "windshield_seal_header": "curve",
+  "windshield_seal_cowl": "curve",
+  "windshield_frit": "curve",
+  "windshield_glass": "curve",
+  "bumper_F_3": "hand",
+  "bumper_F_2": "hand",
+  "bumper_F_1": "hand",
+  "bumper_F_0": "hand",
+  "grille_10": "hand",
+  "grille_9": "hand",
+  "grille_8": "hand",
+  "grille_7": "hand",
+  "grille_6": "hand",
+  "grille_5": "hand",
+  "grille_4": "hand",
+  "grille_3": "hand",
+  "grille_2": "hand",
+  "grille_1": "hand",
+  "grille_0": "hand",
+  "grille_shroud_0": "hand",
+  "window_frames": "hand",
+  "underside": "hand",
+  "step_R_d3750b": "hand",
+  "step_R_b69783": "hand",
+  "step_L_cc120f": "hand",
+  "step_L_d3fd6a": "hand",
+  "shell_glass": "hand",
+  "light_tail_7a6bf4": "hand",
+  "light_tail_1f99d5": "hand",
+  "light_cab": "hand",
+  "light_brake3_0227b1": "hand",
+  "flare_FR": "hand",
+  "flare_FL": "hand",
+  "exhaust_ee0daf": "hand",
+  "exhaust_484f0c": "hand",
+  "door_trim": "hand",
+  "camper_shell": "hand",
+  "cab_glass": "hand",
+  "bumper_R_9c9ef7": "hand",
+  "bumper_R_6f4b45": "hand",
+  "body_3cd43a": "hand",
+  "body_a74ea7": "hand",
+  "badges_39df7a": "hand",
+  "badges_176e7b": "hand",
+  "badges_47c197": "hand",
+  "antenna": "hand",
+  "wiper_0": "hand",
+  "wiper_1": "hand",
+  "wiper_2": "hand",
+  "wiper_3": "hand",
+  "wiper_4": "hand",
+  "wiper_5": "hand",
+  "body_fender_rear_R": "hand",
+  "body_fender_rear_L": "hand",
+  "bumper_F_upstand_R": "hand",
+  "bumper_F_upstand_L": "hand",
+  "light_brake3_cab": "hand",
+  "light_brake3_cab_lens": "hand",
+  "wheel_RR_3": "hand",
+  "wheel_RR_2": "hand",
+  "wheel_RR_1": "hand",
+  "wheel_RR_0": "hand",
+  "wheel_RL_3": "hand",
+  "wheel_RL_2": "hand",
+  "wheel_RL_1": "hand",
+  "wheel_RL_0": "hand",
+  "wheel_FR_1": "hand",
+  "wheel_FR_0": "hand",
+  "wheel_FL_1": "hand",
+  "wheel_FL_0": "hand",
+  "pillar_molding_L": "curve",
+  "pillar_molding_R": "curve",
+  "door_skin_patch_L": "curve",
+  "door_skin_patch_R": "curve",
+  "hood_0": "curve",
+  "hood_scoop": "curve",
+  "hood_scoop_mesh": "curve",
+  "hood_vent_L1": "curve",
+  "hood_vent_L1_mesh": "curve",
+  "hood_vent_R1": "curve",
+  "hood_vent_R1_mesh": "curve",
+  "hood_vent_L2": "curve",
+  "hood_vent_L2_mesh": "curve",
+  "hood_vent_R2": "curve",
+  "hood_vent_R2_mesh": "curve",
+  "hood_vent_L3": "curve",
+  "hood_vent_L3_mesh": "curve",
+  "hood_vent_R3": "curve",
+  "hood_vent_R3_mesh": "curve",
+  "hood_vent_L4": "curve",
+  "hood_vent_L4_mesh": "curve",
+  "hood_vent_R4": "curve",
+  "hood_vent_R4_mesh": "curve",
+  "fender_top_L": "curve",
+  "fender_top_R": "curve",
+  "hood_hinge_L": "curve",
+  "hood_hinge_R": "curve",
+  "light_head_L_0": "curve",
+  "light_head_R_0": "curve",
+  "light_head_L_1": "curve",
+  "light_head_R_1": "curve",
+  "light_head_L_2": "curve",
+  "light_head_R_2": "curve",
+  "light_head_L_3": "curve",
+  "light_head_R_3": "curve",
+  "light_head_L_4": "curve",
+  "light_head_R_4": "curve",
+  "light_head_L_5": "curve",
+  "light_head_R_5": "curve",
+  "light_head_L_6": "curve",
+  "light_head_R_6": "curve",
+  "light_head_L_7": "curve",
+  "light_head_R_7": "curve",
+  "light_head_L_8": "curve",
+  "light_head_R_8": "curve",
+  "light_head_L_9": "curve",
+  "light_head_R_9": "curve",
+  "lamp_mount_L": "curve",
+  "lamp_mount_R": "curve"
+ }
+}

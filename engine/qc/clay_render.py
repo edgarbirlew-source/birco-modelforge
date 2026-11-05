@@ -121,7 +121,11 @@ CLOSE = {'grille': ((0.7, 0.75, -3.4), (0.0, 0.6, -0.85)), 'headlamp': ((1.7, 0.
          'c13_hood_front': ((0.0, 1.30, -2.7), (0.0, 0.88, -0.45)), 'c13_arch_side': ((3.2, 0.55, 4.38), (1.0, 0.35, 4.38)),
          'c13_arch_close': ((2.1, 0.95, 3.55), (1.05, 0.42, 4.30)), 'c13_arch_rear': ((1.1, 0.45, 7.6), (1.0, 0.40, 4.4)),
          'c13_arch_34': ((3.0, 0.6, 6.4), (1.0, 0.38, 4.4)),
-         'c13_cowl_corner': ((-1.30, 1.75, -0.20), (-0.86, 0.98, 0.50))}
+         'c13_cowl_corner': ((-1.30, 1.75, -0.20), (-0.86, 0.98, 0.50)),
+         # C14 (2026-11-05 16:19Z): hood / fender / headlamp 3-way corners, front view as INTACT - FRONT, side, top
+         'c14_corner_driver': ((-1.75, 1.20, -1.55), (-0.86, 0.80, -0.58)), 'c14_corner_passenger': ((1.75, 1.20, -1.55), (0.86, 0.80, -0.58)),
+         'c14_front': ((0.0, 1.20, -4.6), (0.0, 0.95, -0.6)), 'c14_side_L': ((-4.2, 0.95, -0.05), (-0.9, 0.85, -0.05)),
+         'c14_top': ((0.01, 4.2, -0.15), (0.0, 0.95, -0.15)), 'c14_fender_low_R': ((1.9, 0.80, -0.9), (0.98, 0.66, -0.20)), 'c14_front34_L': ((-2.3, 1.75, -2.6), (-0.2, 0.90, -0.15))}
 if os.environ.get('CLOSE_ONLY'):   # comma list: render only these close-ups
     CLOSE = {k: v for k, v in CLOSE.items() if k in os.environ['CLOSE_ONLY'].split(',')}
 if os.environ.get('HIDE_MAT'):
