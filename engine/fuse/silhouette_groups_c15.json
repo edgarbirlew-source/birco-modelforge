@@ -1,0 +1,11 @@
+{"hood": ["hood_0", "hood_scoop", "hood_vent_"],
+ "grille": ["grille_"],
+ "headlamp_R": ["light_head_R_"],
+ "headlamp_L": ["light_head_L_"],
+ "bumper": ["bumper_F"],
+ "flare_FR": ["flare_FR"],
+ "flare_RR": ["flare_RR"],
+ "tyre_FR": ["wheel_FR_0"],
+ "wheel_FR": ["wheel_FR_1"],
+ "tyre_RR": ["wheel_RR_0", "wheel_RR_2"],
+ "fender_R": ["fender_top_R"]}

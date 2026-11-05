@@ -2,7 +2,9 @@
 ground at y = 0, length centred on z = 0), writes LOD GLBs and a check report. It never touches the game repository.
 usage: python game_export.py IN_RECORD_FRAME.glb OUT_DIR NAME [ground_y]
 Checks: triangle budget (game: body 60000, each wheel node 7000; owner spec 50000 total), wheel nodes named wheel_FL/
-FR/RL/RR with origins at their geometry centre, file size <= 15 MB, open edges per part, overall size and axle data."""
+FR/RL/RR with origins at their geometry centre, file size <= 15 MB, open edges per part, overall size and axle data.
+BUDGET=N (env): LOD0 holds at most N triangles: each wheel node is cut to WHEEL_T (6800), every other part over 200
+faces is cut to a common cap (water filling) for the rest (LOD1/LOD2: 45 % / 18 % of N). Without it: one ratio for all (LOD0 env)."""
 import sys, os, json, numpy as np, trimesh
 import fast_simplification as fs
 
@@ -18,12 +20,40 @@ def parent_wheel(n):
         if n.startswith(w): return w
 
 
-def build(ratio):
+BUDGET = int(os.environ.get('BUDGET', '0'))     # LOD0 total triangle budget: each wheel node <= WHEEL_T, the body shares the rest
+WHEEL_T = int(os.environ.get('WHEEL_T', '6800'))      # game budget 7000 per wheel node
+
+
+def budget_ratios(total, wheel_t, body_scale=1.0):
+    """per-node keep ratios for a triangle budget: one ratio per wheel node (its parts together <= wheel_t); every other
+    part is cut to at most a common cap (water filling: parts under the cap are kept whole, so a few dense curve-built
+    parts such as the hood or tyre tread give up triangles before the many small parts do); body_scale corrects the
+    cap after a pass (the simplifier does not hit its target exactly)"""
+    n = {k: len(s.geometry[s.graph[k][1]].faces) for k in s.graph.nodes_geometry}
+    wheel = {w: sum(v for k, v in n.items() if parent_wheel(k) == w) for w in WHEELS}
+    rw = {w: min(1.0, wheel_t / v) if v else 1.0 for w, v in wheel.items()}
+    body = {k: v for k, v in n.items() if not parent_wheel(k)}
+    left = body_scale * (total - sum(min(v, wheel_t) for v in wheel.values()))
+    lo, hi = 0.0, float(max(body.values()))
+    for _ in range(60):                                       # cap so that sum(min(v, cap)) == left
+        cap = 0.5 * (lo + hi)
+        if sum(min(v, cap) for v in body.values()) > left: hi = cap
+        else: lo = cap
+    cap = max(lo, 200.0)
+    return {k: (rw[parent_wheel(k)] if parent_wheel(k) else min(1.0, cap / v)) for k, v in n.items()}
+
+
+def build(ratio, body_scale=1.0):
     sc = trimesh.Scene(); info = {}
     centres = {}
+    per = budget_ratios(BUDGET * ratio, WHEEL_T * ratio, body_scale) if BUDGET else None
     for n in s.graph.nodes_geometry:
         T, g = s.graph[n]; m = s.geometry[g].copy(); m.apply_transform(T); m.apply_translation(shift)
-        if ratio < 1 and len(m.faces) > 200:
+        r = per[n] if per else ratio
+        if r < 1 and len(m.faces) > 200 and per:
+            v, f = fs.simplify(m.vertices.astype(np.float32), m.faces.astype(np.int32), target_reduction=1 - r)
+            vis = m.visual; m = trimesh.Trimesh(v, f); m.visual = trimesh.visual.TextureVisuals(material=getattr(vis, 'material', None))
+        elif ratio < 1 and len(m.faces) > 200:
             v, f = fs.simplify(m.vertices.astype(np.float32), m.faces.astype(np.int32), target_reduction=1 - ratio)
             vis = m.visual; m = trimesh.Trimesh(v, f); m.visual = trimesh.visual.TextureVisuals(material=getattr(vis, 'material', None))
         w = parent_wheel(n)
@@ -43,7 +73,13 @@ def build(ratio):
 
 rep = {'source': src, 'frame': 'Y up, metres, front -Z, ground y=0, length centred', 'lods': {}}
 for lod, ratio in (('LOD0', float(os.environ.get('LOD0', '1.0'))), ('LOD1', 0.45), ('LOD2', 0.18)):   # LOD0=0.83 kept Cleaned under 50k; C4 uses LAMP_LO=1 RSUB=1 + LOD0=0.75 (49,927)
-    sc, info, wc = build(ratio); p = os.path.join(out, f'{name}_{lod}.glb'); sc.export(p)
+    sc, info, wc = build(ratio); bs = 1.0
+    for _ in range(6):                                        # budget mode: shrink the body ratio until the LOD fits
+        if not BUDGET or sum(info.values()) <= BUDGET * ratio: break
+        wt_ = sum(v for k, v in info.items() if parent_wheel(k)); body_ = sum(info.values()) - wt_
+        bs *= max(0.3, (BUDGET * ratio - wt_) / body_ * 0.97) / 1.0 if body_ else 1.0
+        sc, info, wc = build(ratio, bs)
+    p = os.path.join(out, f'{name}_{lod}.glb'); sc.export(p)
     tris = sum(info.values()); wt = {w: sum(v for k, v in info.items() if k.startswith(w)) for w in WHEELS}
     body = tris - sum(wt.values())
     b = sc.bounds

@@ -1,0 +1,325 @@
+{
+ "about": "Edges traced by hand on photo A (20241127_081836.png, 2916 x 1590 px, the solved camera A of evidence/whole_truck_g3/f350_object_g3.json) from gridded crops, about +-5 px. Stand-in for the owner's goal photo, which has not been received; photo A shows the same truck from the front 3/4 with the camper shell. Passenger side faces the camera, so the right-hand (x+) parts are traced. 'silhouette': the part's outer edge is the truck's outline there, measured automatically on the photo's alpha mask instead of by hand.",
+ "photo": "realphotos/20241127_081836.png",
+ "camera": "A",
+ "groups": {
+  "headlamp_R": {
+   "what": "outline of the whole passenger headlamp (top lens, amber, projector housing)",
+   "closed": true,
+   "points": [
+    [
+     1935,
+     605
+    ],
+    [
+     2100,
+     603
+    ],
+    [
+     2275,
+     603
+    ],
+    [
+     2290,
+     615
+    ],
+    [
+     2290,
+     700
+    ],
+    [
+     2290,
+     780
+    ],
+    [
+     2290,
+     860
+    ],
+    [
+     2290,
+     935
+    ],
+    [
+     2190,
+     936
+    ],
+    [
+     2088,
+     935
+    ],
+    [
+     2045,
+     885
+    ],
+    [
+     2010,
+     840
+    ],
+    [
+     1960,
+     785
+    ],
+    [
+     1932,
+     712
+    ],
+    [
+     1928,
+     650
+    ]
+   ]
+  },
+  "grille": {
+   "what": "grille surround: top edge (under the hood front edge) and the edge against the passenger headlamp",
+   "closed": false,
+   "points": [
+    [
+     2300,
+     547
+    ],
+    [
+     2400,
+     515
+    ],
+    [
+     2480,
+     487
+    ],
+    [
+     2580,
+     470
+    ],
+    [
+     2660,
+     460
+    ],
+    [
+     2720,
+     447
+    ],
+    [
+     2292,
+     600
+    ],
+    [
+     2292,
+     700
+    ],
+    [
+     2293,
+     800
+    ],
+    [
+     2295,
+     900
+    ]
+   ],
+   "silhouette": true
+  },
+  "hood": {
+   "what": "hood front edge over the passenger lamp and over the grille",
+   "closed": false,
+   "points": [
+    [
+     1940,
+     598
+    ],
+    [
+     2100,
+     597
+    ],
+    [
+     2270,
+     597
+    ],
+    [
+     2330,
+     522
+    ],
+    [
+     2480,
+     485
+    ],
+    [
+     2600,
+     466
+    ],
+    [
+     2700,
+     450
+    ]
+   ],
+   "silhouette": true
+  },
+  "flare_FR": {
+   "what": "front passenger pocket flare: outer edge against the body and the inner edge at the arch",
+   "closed": false,
+   "points": [
+    [
+     1323,
+     834
+    ],
+    [
+     1354,
+     757
+    ],
+    [
+     1408,
+     688
+    ],
+    [
+     1492,
+     645
+    ],
+    [
+     1608,
+     628
+    ],
+    [
+     1723,
+     638
+    ],
+    [
+     1823,
+     680
+    ],
+    [
+     1900,
+     742
+    ],
+    [
+     1962,
+     818
+    ],
+    [
+     1996,
+     872
+    ],
+    [
+     1377,
+     888
+    ],
+    [
+     1423,
+     811
+    ],
+    [
+     1485,
+     768
+    ],
+    [
+     1554,
+     749
+    ],
+    [
+     1646,
+     745
+    ],
+    [
+     1731,
+     761
+    ],
+    [
+     1800,
+     795
+    ],
+    [
+     1862,
+     849
+    ],
+    [
+     1908,
+     911
+    ],
+    [
+     1938,
+     949
+    ]
+   ]
+  },
+  "tyre_FR": {
+   "what": "front passenger tyre, visible outline",
+   "closed": true,
+   "points": [
+    [
+     1405,
+     1300
+    ],
+    [
+     1420,
+     1180
+    ],
+    [
+     1470,
+     1050
+    ],
+    [
+     1560,
+     950
+    ],
+    [
+     1640,
+     902
+    ],
+    [
+     1750,
+     905
+    ],
+    [
+     1850,
+     960
+    ],
+    [
+     1930,
+     1060
+    ],
+    [
+     1972,
+     1180
+    ],
+    [
+     1975,
+     1300
+    ],
+    [
+     1940,
+     1420
+    ],
+    [
+     1860,
+     1500
+    ],
+    [
+     1750,
+     1535
+    ],
+    [
+     1650,
+     1535
+    ],
+    [
+     1530,
+     1490
+    ],
+    [
+     1440,
+     1410
+    ]
+   ],
+   "silhouette": true,
+   "note": "tyre size is measured by engine/fuse/tyre_fit.py (radius fitted to the photo outline); a box width/height compare is not used because the bumper wing and flare hide different parts of the tyre in the photo and in the model"
+  },
+  "bumper": {
+   "what": "front bumper and hoop: their outer edges are the truck outline at the bottom and the front",
+   "closed": false,
+   "points": [],
+   "silhouette": true
+  },
+  "flare_RR": {
+   "what": "rear passenger flare: outer edge is the truck outline at the left of the photo",
+   "closed": false,
+   "points": [],
+   "silhouette": true
+  }
+ }
+}

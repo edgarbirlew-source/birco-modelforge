@@ -1,0 +1,25 @@
+{
+ "rule": "tyre radius fitted to the photo outline along the tyre; PASS when the model radius is within 3 % of it",
+ "photo_outline_px": 1039,
+ "centre_m": [
+  0.95,
+  0.0,
+  0.0
+ ],
+ "width_m": 0.262,
+ "fitted_R_m": 0.413,
+ "model_R_m": 0.405,
+ "diff_pct": -1.94,
+ "fit_mean_px_at_fitted_R": 10.3,
+ "fit_mean_px_at_model_R": 10.8,
+ "fitted_diameter_in": 32.5,
+ "model_diameter_in": 31.9,
+ "free_hub": {
+  "note": "radius and hub height both fitted; hub height is relative to the body, so a lower hub = a lifted body",
+  "R_m": 0.381,
+  "hub_dy_m": -0.04,
+  "body_lift_vs_model_m": 0.04,
+  "fit_mean_px": 6.4
+ },
+ "status": "PASS"
+}
