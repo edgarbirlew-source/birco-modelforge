@@ -1,0 +1,321 @@
+{
+ "candidate": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/c11/C11.glb",
+ "smoothness": {
+  "C11": {
+   "max_neighbour_angle_deg": 1.61,
+   "p99_deg": 1.41,
+   "edges": 14942,
+   "edge_wall_creases": 412,
+   "status": "PASS",
+   "rule": "no neighbour angle over 2 degrees on the glass skin (a crease or fold); zebra render for the eye"
+  },
+  "C10": {
+   "max_neighbour_angle_deg": 29.92,
+   "p99_deg": 15.84,
+   "edges": 3321,
+   "edge_wall_creases": 415
+  }
+ },
+ "symmetry": {
+  "status": "PASS",
+  "parts": {
+   "a_pillar": {
+    "max_mm": 0.0,
+    "status": "PASS"
+   },
+   "door_glass": {
+    "max_mm": 0.0,
+    "status": "PASS"
+   },
+   "door_frame": {
+    "max_mm": 0.001,
+    "status": "PASS"
+   },
+   "beltline": {
+    "max_mm": 0.0,
+    "status": "PASS"
+   },
+   "door_sail": {
+    "max_mm": 0.0,
+    "status": "PASS"
+   },
+   "mirror": {
+    "max_mm": 0.0,
+    "status": "PASS"
+   },
+   "mirror_glass": {
+    "max_mm": 0.115,
+    "status": "PASS"
+   },
+   "mirror_lens": {
+    "max_mm": 0.147,
+    "status": "PASS"
+   },
+   "cab_interior": {
+    "max_mm": 0.0,
+    "status": "PASS"
+   },
+   "windshield_glass (self)": {
+    "max_mm": 0.064,
+    "status": "PASS"
+   },
+   "windshield_frit (self)": {
+    "max_mm": 0.8,
+    "status": "PASS"
+   },
+   "roof_header (self)": {
+    "max_mm": 0.029,
+    "status": "PASS"
+   },
+   "cowl_panel (self)": {
+    "max_mm": 0.803,
+    "status": "PASS"
+   }
+  }
+ },
+ "gaps": {
+  "status": "PASS",
+  "edges": {
+   "windshield_to_pillar_L": {
+    "status": "PASS",
+    "points": 40,
+    "min_mm": 6.0,
+    "median_mm": 6.0,
+    "max_mm": 6.0,
+    "spread_mm": 0.0,
+    "glass_vertices_inside": 0
+   },
+   "windshield_to_pillar_R": {
+    "status": "PASS",
+    "points": 40,
+    "min_mm": 6.0,
+    "median_mm": 6.0,
+    "max_mm": 6.0,
+    "spread_mm": 0.0,
+    "glass_vertices_inside": 0
+   },
+   "door_glass_top_L": {
+    "status": "PASS",
+    "points": 30,
+    "min_mm": 6.0,
+    "median_mm": 6.0,
+    "max_mm": 6.0,
+    "spread_mm": 0.0,
+    "glass_vertices_inside": 0
+   },
+   "door_glass_rear_L": {
+    "status": "PASS",
+    "points": 24,
+    "min_mm": 6.0,
+    "median_mm": 6.0,
+    "max_mm": 6.0,
+    "spread_mm": 0.0,
+    "glass_vertices_inside": 0
+   },
+   "door_glass_front_bar_L": {
+    "status": "PASS",
+    "points": 12,
+    "min_mm": 6.0,
+    "median_mm": 6.0,
+    "max_mm": 6.0,
+    "spread_mm": 0.0,
+    "glass_vertices_inside": 0
+   },
+   "door_glass_front_pillar_L": {
+    "status": "PASS",
+    "points": 20,
+    "min_mm": 6.0,
+    "median_mm": 6.0,
+    "max_mm": 6.0,
+    "spread_mm": 0.0,
+    "glass_vertices_inside": 0
+   },
+   "door_glass_top_R": {
+    "status": "PASS",
+    "points": 30,
+    "min_mm": 6.0,
+    "median_mm": 6.0,
+    "max_mm": 6.0,
+    "spread_mm": 0.0,
+    "glass_vertices_inside": 0
+   },
+   "door_glass_rear_R": {
+    "status": "PASS",
+    "points": 24,
+    "min_mm": 6.0,
+    "median_mm": 6.0,
+    "max_mm": 6.0,
+    "spread_mm": 0.0,
+    "glass_vertices_inside": 0
+   },
+   "door_glass_front_bar_R": {
+    "status": "PASS",
+    "points": 12,
+    "min_mm": 6.0,
+    "median_mm": 6.0,
+    "max_mm": 6.0,
+    "spread_mm": 0.0,
+    "glass_vertices_inside": 0
+   },
+   "door_glass_front_pillar_R": {
+    "status": "PASS",
+    "points": 20,
+    "min_mm": 6.0,
+    "median_mm": 6.0,
+    "max_mm": 6.0,
+    "spread_mm": 0.0,
+    "glass_vertices_inside": 0
+   }
+  },
+  "rule": "visible gap 5-7 mm along the whole edge, no glass vertex inside the pillar or frame"
+ },
+ "no_ai_zone": {
+  "status": "PASS",
+  "faces_by_source": {
+   "curve": 54043,
+   "hand": 394
+  },
+  "parts": {
+   "mirror_R_lens": {
+    "source": "curve",
+    "faces_in_zone": 1484
+   },
+   "mirror_R_glass": {
+    "source": "curve",
+    "faces_in_zone": 1484
+   },
+   "mirror_R": {
+    "source": "curve",
+    "faces_in_zone": 3462
+   },
+   "mirror_L_lens": {
+    "source": "curve",
+    "faces_in_zone": 1484
+   },
+   "mirror_L_glass": {
+    "source": "curve",
+    "faces_in_zone": 1484
+   },
+   "mirror_L": {
+    "source": "curve",
+    "faces_in_zone": 3462
+   },
+   "cab_interior_R": {
+    "source": "curve",
+    "faces_in_zone": 548
+   },
+   "cab_interior_L": {
+    "source": "curve",
+    "faces_in_zone": 548
+   },
+   "cab_interior_front": {
+    "source": "curve",
+    "faces_in_zone": 1329
+   },
+   "door_sail_R": {
+    "source": "curve",
+    "faces_in_zone": 80
+   },
+   "door_sail_L": {
+    "source": "curve",
+    "faces_in_zone": 80
+   },
+   "beltline_R": {
+    "source": "curve",
+    "faces_in_zone": 1690
+   },
+   "beltline_L": {
+    "source": "curve",
+    "faces_in_zone": 1690
+   },
+   "door_frame_R": {
+    "source": "curve",
+    "faces_in_zone": 2663
+   },
+   "door_frame_L": {
+    "source": "curve",
+    "faces_in_zone": 2663
+   },
+   "door_glass_R": {
+    "source": "curve",
+    "faces_in_zone": 3836
+   },
+   "door_glass_L": {
+    "source": "curve",
+    "faces_in_zone": 3836
+   },
+   "a_pillar_R": {
+    "source": "curve",
+    "faces_in_zone": 2102
+   },
+   "a_pillar_L": {
+    "source": "curve",
+    "faces_in_zone": 2102
+   },
+   "cowl_panel": {
+    "source": "curve",
+    "faces_in_zone": 141
+   },
+   "windshield_seal_header": {
+    "source": "curve",
+    "faces_in_zone": 3840
+   },
+   "windshield_seal_cowl": {
+    "source": "curve",
+    "faces_in_zone": 2539
+   },
+   "windshield_frit": {
+    "source": "curve",
+    "faces_in_zone": 1269
+   },
+   "windshield_glass": {
+    "source": "curve",
+    "faces_in_zone": 10227
+   },
+   "antenna": {
+    "source": "hand",
+    "faces_in_zone": 4
+   },
+   "wiper_0": {
+    "source": "hand",
+    "faces_in_zone": 8
+   },
+   "wiper_1": {
+    "source": "hand",
+    "faces_in_zone": 140
+   },
+   "wiper_2": {
+    "source": "hand",
+    "faces_in_zone": 52
+   },
+   "wiper_3": {
+    "source": "hand",
+    "faces_in_zone": 7
+   },
+   "wiper_4": {
+    "source": "hand",
+    "faces_in_zone": 151
+   },
+   "wiper_5": {
+    "source": "hand",
+    "faces_in_zone": 32
+   }
+  },
+  "note": "source tags: curve = built in C11 from edge curves; hand = earlier hand-built candidate geometry (C5-C10 code); ai = from the TripoSR/AI mesh"
+ },
+ "mirror": {
+  "status": "PASS",
+  "sides": {
+   "L": {
+    "housing_pieces": 1,
+    "gap_to_sail_mm": 0.05,
+    "status": "PASS"
+   },
+   "R": {
+    "housing_pieces": 1,
+    "gap_to_sail_mm": 0.16,
+    "status": "PASS"
+   }
+  }
+ }
+}

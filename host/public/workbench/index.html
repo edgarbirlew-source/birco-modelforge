@@ -48,6 +48,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
     <div style="display:grid;gap:10px;min-width:0">
       <div class="row">
         <select id="model" aria-label="Model">
+          <option value="candidate_c11">Candidate C11 draft: C10 with windshield, A-pillars, front door glass and mirrors rebuilt from curves (see report; not a release candidate)</option>
           <option value="candidate_c10">Candidate C10 fused draft: C9 with joints, paint, glass and mounts fixed (tests FAIL, see report; not a release candidate)</option>
           <option value="candidate_c9">Candidate C9 draft: C8 plus hood and mirror mounts (gate BLOCKED, not a release candidate)</option>
           <option value="candidate_c8">Candidate C8 draft: corrected windshield routine on C5 plus C7 (gate BLOCKED)</option>
@@ -67,7 +68,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
         </select>
         <button id="clay" class="on">Clay</button><button id="mats">Materials</button><button id="wire">Wireframe</button>
         <button data-v="front34">3/4</button><button data-v="side">Side</button><button data-v="front">Front</button><button data-v="rear">Rear</button><button data-v="top">Top</button>
-        <button id="c7c10" title="Switch between C7 and C10, same camera">C7 vs C10</button>
+        <button id="c7c10" title="Switch between C10 and C11, same camera">C10 vs C11</button>
         <select id="seamv" aria-label="Seam close-up"><option value="">Seam close-up…</option></select>
       </div>
       <canvas id="view"></canvas>
@@ -478,7 +479,7 @@ tg('wire',()=>{wire=!wire;document.getElementById('wire').classList.toggle('on',
 function view(v){const P={front34:[5.2,2.6,-6.4],side:[9,1.4,0],front:[0,1.3,-10],rear:[0,1.6,10],top:[0.01,12,0]}[v];cam.position.set(...P);ctl.target.set(0,0.9,0);ctl.update();}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
 // named seam close-ups, truck record frame (x+ passenger, y up, z+ rear, front axle z=0), same cameras as the clay seam sheet
-const SEAMV={'Headlamp, passenger':[[1.7,1.35,-1.7],[0.8,0.78,-0.55]],'Headlamp, driver':[[-1.7,1.35,-1.7],[-0.8,0.78,-0.55]],
+const SEAMV={'C11: driver mirror and pillar':[[-1.75,1.35,0.05],[-1.0,1.1,0.85]],'C11: windshield and driver pillar':[[-1.5,1.75,-0.6],[-0.55,1.25,0.85]],'C11: full windshield from above':[[0.0,3.1,-0.6],[0.0,1.2,0.85]],'Headlamp, passenger':[[1.7,1.35,-1.7],[0.8,0.78,-0.55]],'Headlamp, driver':[[-1.7,1.35,-1.7],[-0.8,0.78,-0.55]],
  'Front bumper end, passenger':[[2.0,0.6,-2.2],[1.05,0.25,-0.75]],'Front bumper end, driver':[[-2.0,0.6,-2.2],[-1.05,0.25,-0.75]],
  'Hood (3/4)':[[-2.0,1.9,-2.4],[-0.1,0.95,-0.2]],'Windshield and cowl':[[0.0,1.9,-1.6],[0.0,1.05,0.6]],
  'A-pillar, driver':[[-1.9,1.7,0.25],[-0.86,1.33,1.0]],'A-pillar, passenger':[[1.9,1.7,0.25],[0.86,1.33,1.0]],
@@ -488,14 +489,14 @@ const SEAMV={'Headlamp, passenger':[[1.7,1.35,-1.7],[0.8,0.78,-0.55]],'Headlamp,
 const sv=document.getElementById('seamv');for(const k in SEAMV){const o=document.createElement('option');o.value=k;o.textContent=k;sv.appendChild(o);}
 function seamView(k){const v=SEAMV[k];if(!v||!root)return;const o=root.position;cam.position.set(v[0][0]+o.x,v[0][1]+o.y,v[0][2]+o.z);ctl.target.set(v[1][0]+o.x,v[1][1]+o.y,v[1][2]+o.z);ctl.update();}
 sv.onchange=()=>seamView(sv.value);
-document.getElementById('c7c10').onclick=()=>{const m=document.getElementById('model');const next=m.value==='candidate_c10'?'candidate_c7':'candidate_c10';m.value=next;for(const k in EDITS)delete EDITS[k];load(next);};
+document.getElementById('c7c10').onclick=()=>{const m=document.getElementById('model');const next=m.value==='candidate_c11'?'candidate_c10':'candidate_c11';m.value=next;for(const k in EDITS)delete EDITS[k];load(next);};
 
 const ray=new THREE.Raycaster();let down=null;
 cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
 cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return;const r=cv.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),cam);const h=ray.intersectObjects(parts,false)[0];if(h){const k=Object.keys(GROUPS).find(k=>GROUPS[k].includes(h.object));if(k){pick(k);document.querySelector(`#parts div[data-k="${k}"]`)?.scrollIntoView({block:'nearest'});}}});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTimeout(setBg,0)});
 (function loop(){requestAnimationFrame(loop);ctl.update();R.render(scene,cam);})();
-size();load('candidate_c10').catch(e=>st.textContent='Could not load the model: '+e.message);
+size();load('candidate_c11').catch(e=>st.textContent='Could not load the model: '+e.message);
 </script>
 
 </body></html>
