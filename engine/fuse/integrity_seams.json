@@ -420,6 +420,27 @@
     "underside"
    ],
    "reason": "exhaust hung from the underbody"
+  },
+  {
+   "pair": [
+    "flare_*",
+    "flare_*_bolts"
+   ],
+   "reason": "C15: pocket-flare bolt heads set into the flare face"
+  },
+  {
+   "pair": [
+    "arch_liner_F?",
+    "body_*"
+   ],
+   "reason": "C15: front wheelhouse liner meets the body at the raised arch edge"
+  },
+  {
+   "pair": [
+    "arch_liner_F?",
+    "flare_F?"
+   ],
+   "reason": "C15: front wheelhouse liner behind the pocket flare lip"
   }
  ],
  "approved_small": [
@@ -446,6 +467,18 @@
   {
    "part": "lamp_mount_?",
    "reason": "hidden headlamp mount pins (C14): two pins per side, about 1 mm across, sitting mid-gap between the lamp housing and the body cross plate and between the housing and the grille; whole parts, not fragments"
+  },
+  {
+   "part": "flare_*_bolts",
+   "reason": "C15 pocket-flare bolt heads: nine separate bolts per flare, real small parts"
+  },
+  {
+   "part": "grille_4",
+   "reason": "C15 SUPER DUTY letters on the grille top band: each letter is its own small piece"
+  },
+  {
+   "part": "grille_7",
+   "reason": "C15 Ford script inside the oval: each letter is its own small piece"
   }
  ]
 }

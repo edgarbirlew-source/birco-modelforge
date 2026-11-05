@@ -1,0 +1,147 @@
+{
+ "rule": "mean edge deviation within 3.0 % of the part size on screen (diagonal of its box); size groups also box width and height within 3.0 %",
+ "limit_pct": 3.0,
+ "groups": {
+  "headlamp_R": {
+   "what": "outline of the whole passenger headlamp (top lens, amber, projector housing)",
+   "size_px": 546.2,
+   "mean_px": 10.0,
+   "p90_px": 17.4,
+   "max_px": 41.6,
+   "mean_pct": 1.83,
+   "p90_pct": 3.18,
+   "parts": {
+    "traced_points": {
+     "n": 15,
+     "mean_px": 10.0,
+     "max_px": 41.6
+    }
+   },
+   "status": "PASS"
+  },
+  "grille": {
+   "what": "grille surround: top edge (under the hood front edge) and the edge against the passenger headlamp",
+   "size_px": 660.9,
+   "mean_px": 14.7,
+   "p90_px": 22.0,
+   "max_px": 34.8,
+   "mean_pct": 2.22,
+   "p90_pct": 3.33,
+   "parts": {
+    "traced_points": {
+     "n": 10,
+     "mean_px": 17.6,
+     "max_px": 34.8
+    },
+    "outline": {
+     "photo_px": 245,
+     "model_px": 205,
+     "photo_to_model_mean_px": 15.0,
+     "model_to_photo_mean_px": 14.2
+    }
+   },
+   "status": "PASS"
+  },
+  "hood": {
+   "what": "hood front edge over the passenger lamp and over the grille",
+   "size_px": 1379.0,
+   "mean_px": 21.4,
+   "p90_px": 36.0,
+   "max_px": 66.0,
+   "mean_pct": 1.55,
+   "p90_pct": 2.61,
+   "parts": {
+    "traced_points": {
+     "n": 7,
+     "mean_px": 24.6,
+     "max_px": 38.9
+    },
+    "outline": {
+     "photo_px": 650,
+     "model_px": 736,
+     "photo_to_model_mean_px": 18.7,
+     "model_to_photo_mean_px": 23.7
+    }
+   },
+   "status": "PASS"
+  },
+  "flare_FR": {
+   "what": "front passenger pocket flare: outer edge against the body and the inner edge at the arch",
+   "size_px": 773.7,
+   "mean_px": 12.6,
+   "p90_px": 22.0,
+   "max_px": 24.1,
+   "mean_pct": 1.63,
+   "p90_pct": 2.84,
+   "parts": {
+    "traced_points": {
+     "n": 20,
+     "mean_px": 12.6,
+     "max_px": 24.1
+    }
+   },
+   "status": "PASS"
+  },
+  "tyre_FR": {
+   "what": "front passenger tyre, visible outline",
+   "size_px": 884.0,
+   "mean_px": 13.4,
+   "p90_px": 22.0,
+   "max_px": 124.3,
+   "mean_pct": 1.51,
+   "p90_pct": 2.49,
+   "parts": {
+    "traced_points": {
+     "n": 16,
+     "mean_px": 30.6,
+     "max_px": 108.0
+    },
+    "outline": {
+     "photo_px": 1039,
+     "model_px": 1080,
+     "photo_to_model_mean_px": 10.8,
+     "model_to_photo_mean_px": 15.6
+    }
+   },
+   "status": "PASS"
+  },
+  "bumper": {
+   "what": "front bumper and hoop: their outer edges are the truck outline at the bottom and the front",
+   "size_px": 1202.4,
+   "mean_px": 20.2,
+   "p90_px": 38.0,
+   "max_px": 54.1,
+   "mean_pct": 1.68,
+   "p90_pct": 3.16,
+   "parts": {
+    "outline": {
+     "photo_px": 1099,
+     "model_px": 1246,
+     "photo_to_model_mean_px": 18.0,
+     "model_to_photo_mean_px": 22.2
+    }
+   },
+   "status": "PASS"
+  },
+  "flare_RR": {
+   "what": "rear passenger flare: outer edge is the truck outline at the left of the photo",
+   "size_px": 441.5,
+   "mean_px": 17.8,
+   "p90_px": 23.3,
+   "max_px": 29.2,
+   "mean_pct": 4.04,
+   "p90_pct": 5.29,
+   "parts": {
+    "outline": {
+     "photo_px": 153,
+     "model_px": 108,
+     "photo_to_model_mean_px": 17.6,
+     "model_to_photo_mean_px": 18.1
+    }
+   },
+   "status": "FAIL"
+  }
+ },
+ "status": "FAIL",
+ "legend": "overlay: cyan = model part edges, pink = photo outline (alpha), yellow circles = traced points"
+}
