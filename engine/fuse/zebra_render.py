@@ -40,8 +40,9 @@ G = emission('flat_grey', grey); Z = emission('zebra', zebra)
 found = False
 for o in scn.objects:
     if o.type != 'MESH': continue
-    mat = Z if o.name.startswith(part) else G
-    if o.name.startswith(part): found = True
+    on = o.name.startswith(tuple(part.split(',')))            # PART may be a comma list of name prefixes
+    mat = Z if on else G
+    if on: found = True
     o.data.materials.clear(); o.data.materials.append(mat)
     for pl in o.data.polygons: pl.material_index = 0
 print('ZEBRA_PART_FOUND', found)
@@ -51,6 +52,9 @@ VIEWS = {'windshield_glass': (('front', (0.0, 1.75, -2.2), (0.0, 1.22, 0.8)), ('
          'hood_0': (('34L', (-2.0, 1.9, -2.4), (-0.1, 0.95, -0.2)), ('front', (0.0, 1.6, -3.2), (0.0, 0.95, -0.1)), ('side', (-2.6, 1.15, -0.1), (-0.3, 1.0, -0.1))),
          # C13: fender tops (both sides) and the rear flares
          'fender_top_': (('34L', (-2.0, 1.6, -2.0), (-0.75, 0.88, -0.05)), ('34R', (2.0, 1.6, -2.0), (0.75, 0.88, -0.05)), ('sideL', (-2.6, 1.3, 0.0), (-0.85, 0.88, 0.0))),
+         # C14: hood and fender tops together, front 3/4 both sides and front (the owner's reflection test)
+         'hood_0,fender_top_': (('front34L', (-2.3, 1.75, -2.6), (-0.2, 0.90, -0.15)), ('front34R', (2.3, 1.75, -2.6), (0.2, 0.90, -0.15)),
+                                ('front', (0.0, 1.6, -3.2), (0.0, 0.95, -0.1))),
          'flare_R': (('sideR', (3.4, 0.7, 4.38), (1.0, 0.45, 4.38)), ('34R', (3.0, 1.0, 6.4), (1.0, 0.45, 4.4)), ('sideL', (-3.4, 0.7, 4.38), (-1.0, 0.45, 4.38)))}
 for name, p, t in VIEWS.get(part, VIEWS['windshield_glass']):
     co.location = rb(p); co.rotation_euler = (rb(t) - rb(p)).to_track_quat('-Z', 'Y').to_euler()

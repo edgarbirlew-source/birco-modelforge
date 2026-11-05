@@ -442,6 +442,10 @@
   {
    "part": "hood_hinge_?",
    "reason": "hood hinge arm under each rear corner (C13): a whole part of 37 cm2, not a fragment"
+  },
+  {
+   "part": "lamp_mount_?",
+   "reason": "hidden headlamp mount pins (C14): two pins per side, about 1 mm across, sitting mid-gap between the lamp housing and the body cross plate and between the housing and the grille; whole parts, not fragments"
   }
  ]
 }

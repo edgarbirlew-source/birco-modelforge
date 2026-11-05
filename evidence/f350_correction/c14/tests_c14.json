@@ -1,0 +1,474 @@
+{
+ "candidate": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/c14/out/C14.glb",
+ "integrity": {
+  "overlap": {
+   "status": "PASS",
+   "failing_pairs": 0,
+   "seam_pairs": 215,
+   "failures": []
+  },
+  "orphan": {
+   "status": "PASS",
+   "orphans": 0,
+   "approved_small_pieces": 34,
+   "failures": []
+  },
+  "status": "PASS"
+ },
+ "straightness": {
+  "shoulder_line_L": {
+   "what": "hood top at the start of the shoulder roll, front edge to cowl",
+   "points": 111,
+   "length_m": 1.089,
+   "max_deviation_mm": 0.0,
+   "status": "PASS"
+  },
+  "shut_line_L": {
+   "what": "hood edge (end of the roll) on the side, front corner to cowl",
+   "points": 113,
+   "length_m": 1.119,
+   "max_deviation_mm": 0.0,
+   "status": "PASS"
+  },
+  "fender_top_edge_L": {
+   "what": "fender top edge under the shut line, lamp to door",
+   "points": 112,
+   "length_m": 1.023,
+   "max_deviation_mm": 0.0,
+   "status": "PASS"
+  },
+  "lamp_top_front_edge_L": {
+   "what": "headlamp top front edge",
+   "points": 2,
+   "length_m": 0.311,
+   "max_deviation_mm": 0.0,
+   "status": "PASS"
+  },
+  "lamp_top_side_edge_L": {
+   "what": "headlamp top outer edge, front to rear",
+   "points": 32,
+   "length_m": 0.323,
+   "max_deviation_mm": 0.0,
+   "status": "PASS"
+  },
+  "shoulder_line_R": {
+   "what": "hood top at the start of the shoulder roll, front edge to cowl",
+   "points": 111,
+   "length_m": 1.089,
+   "max_deviation_mm": 0.0,
+   "status": "PASS"
+  },
+  "shut_line_R": {
+   "what": "hood edge (end of the roll) on the side, front corner to cowl",
+   "points": 113,
+   "length_m": 1.119,
+   "max_deviation_mm": 0.0,
+   "status": "PASS"
+  },
+  "fender_top_edge_R": {
+   "what": "fender top edge under the shut line, lamp to door",
+   "points": 112,
+   "length_m": 1.023,
+   "max_deviation_mm": 0.0,
+   "status": "PASS"
+  },
+  "lamp_top_front_edge_R": {
+   "what": "headlamp top front edge",
+   "points": 2,
+   "length_m": 0.311,
+   "max_deviation_mm": 0.0,
+   "status": "PASS"
+  },
+  "lamp_top_side_edge_R": {
+   "what": "headlamp top outer edge, front to rear",
+   "points": 32,
+   "length_m": 0.323,
+   "max_deviation_mm": 0.0,
+   "status": "PASS"
+  },
+  "front_edge": {
+   "what": "hood front edge (bottom of the front face), corner to corner over grille and both lamps",
+   "points": 181,
+   "length_m": 1.95,
+   "max_deviation_mm": 0.0,
+   "status": "PASS",
+   "y_range": [
+    0.8385,
+    0.8385
+   ],
+   "level_mm": 0.0
+  },
+  "lamp_tops_across": {
+   "what": "both headlamp top front edges as one line",
+   "points": 4,
+   "length_m": 1.95,
+   "max_deviation_mm": 0.0,
+   "status": "PASS"
+  },
+  "status": "PASS",
+  "rule": "best straight 3D line through the sampled points; largest deviation under 2 mm (covers top view and side view)"
+ },
+ "constant_section": {
+  "cuts": 11,
+  "z": [
+   -0.65,
+   -0.55,
+   -0.45,
+   -0.35,
+   -0.25,
+   -0.15,
+   -0.05,
+   0.05,
+   0.15,
+   0.25,
+   0.35
+  ],
+  "columns": 391,
+  "max_diff_outside_centre_panel_mm": 0.0,
+  "per_cut_mm": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_diff_centre_panel_mm": 0.0,
+  "excluded": "the scoop and louvre cut-outs (and 3 cm round them) are left out of every cut",
+  "status": "PASS",
+  "rule": "hood top line sampled by 391 vertical rays per cut; hood rise SLOPE*z taken off; each cut vs the first cut",
+  "section_drawn": {
+   "flat_top_y_front": 0.909,
+   "shoulder_line_abs_x": 0.9045,
+   "shoulder_radius_mm": 70.5,
+   "shut_line_abs_x": 0.975,
+   "centre_panel_half_width": 0.25,
+   "centre_panel_height_mm": 40.0
+  }
+ },
+ "gaps": {
+  "hood_to_fender_L": {
+   "points": 79,
+   "min_mm": 4.49,
+   "median_mm": 4.49,
+   "max_mm": 4.49,
+   "spread_mm": 0.0,
+   "status": "PASS",
+   "out_of_range_at": [],
+   "along": "shut line, from the fender front (z -0.3732) to the hood rear edge"
+  },
+  "hood_to_headlamp_L": {
+   "points": 33,
+   "min_mm": 4.48,
+   "median_mm": 4.49,
+   "max_mm": 4.5,
+   "spread_mm": 0.02,
+   "status": "PASS",
+   "along": "lamp top front edge and top outer edge (vertices)"
+  },
+  "headlamp_to_fender_L": {
+   "points": 2,
+   "min_mm": 4.5,
+   "median_mm": 4.5,
+   "max_mm": 4.5,
+   "spread_mm": 0.0,
+   "status": "PASS",
+   "along": "lamp rear edge on the side (shut line down to the fender line y 0.74) to the fender front end"
+  },
+  "headlamp_to_body_L": {
+   "points": 5,
+   "min_mm": 3.94,
+   "median_mm": 4.55,
+   "max_mm": 6.46,
+   "spread_mm": 2.52,
+   "status": "REPORTED",
+   "along": "lamp rear edge below the fender line (y 0.60-0.74) to the body side front edge",
+   "note": "reported, not in the owner gap list: the body front edge is the existing C13 body",
+   "in_3_6_mm": "FAIL"
+  },
+  "hood_to_fender_R": {
+   "points": 79,
+   "min_mm": 4.49,
+   "median_mm": 4.49,
+   "max_mm": 4.49,
+   "spread_mm": 0.0,
+   "status": "PASS",
+   "out_of_range_at": [],
+   "along": "shut line, from the fender front (z -0.3732) to the hood rear edge"
+  },
+  "hood_to_headlamp_R": {
+   "points": 33,
+   "min_mm": 4.48,
+   "median_mm": 4.49,
+   "max_mm": 4.5,
+   "spread_mm": 0.02,
+   "status": "PASS",
+   "along": "lamp top front edge and top outer edge (vertices)"
+  },
+  "headlamp_to_fender_R": {
+   "points": 2,
+   "min_mm": 4.5,
+   "median_mm": 4.5,
+   "max_mm": 4.5,
+   "spread_mm": 0.0,
+   "status": "PASS",
+   "along": "lamp rear edge on the side (shut line down to the fender line y 0.74) to the fender front end"
+  },
+  "headlamp_to_body_R": {
+   "points": 5,
+   "min_mm": 3.94,
+   "median_mm": 4.55,
+   "max_mm": 6.48,
+   "spread_mm": 2.55,
+   "status": "REPORTED",
+   "along": "lamp rear edge below the fender line (y 0.60-0.74) to the body side front edge",
+   "note": "reported, not in the owner gap list: the body front edge is the existing C13 body",
+   "in_3_6_mm": "FAIL"
+  },
+  "hood_to_grille": {
+   "points": 113,
+   "min_mm": 4.5,
+   "median_mm": 4.5,
+   "max_mm": 4.78,
+   "spread_mm": 0.28,
+   "status": "PASS",
+   "along": "front edge vertices over the grille shroud (|x| < 0.66)"
+  },
+  "status": "PASS"
+ },
+ "reflection": {
+  "cuts": 22,
+  "columns": 241,
+  "max_normal_turn_deg": 0.0007,
+  "p99_deg": 0.0006,
+  "status": "PASS",
+  "rule": "face normal under each of 241 columns, every 50 mm from front to cowl, compared with the first cut: a reflection line bends only where the normal turns; under 0.5 deg anywhere (inserts left out)"
+ },
+ "corners": {
+  "front_corner_L": {
+   "point": [
+    -0.975,
+    0.8385,
+    -0.7
+   ],
+   "parts_within_60mm_mm": {
+    "light_head_L_1": 24.6,
+    "light_head_L_0": 4.5,
+    "hood_0": 0.0
+   },
+   "other_parts": [],
+   "status": "PASS"
+  },
+  "side_3way_corner_L": {
+   "point": [
+    -0.975,
+    0.8607,
+    -0.3755
+   ],
+   "parts_within_60mm_mm": {
+    "light_head_L_0": 5.0,
+    "fender_top_L": 4.8,
+    "hood_0": 0.2
+   },
+   "other_parts": [],
+   "status": "PASS"
+  },
+  "front_corner_R": {
+   "point": [
+    0.975,
+    0.8385,
+    -0.7
+   ],
+   "parts_within_60mm_mm": {
+    "light_head_R_1": 24.6,
+    "light_head_R_0": 4.5,
+    "hood_0": 0.0
+   },
+   "other_parts": [],
+   "status": "PASS"
+  },
+  "side_3way_corner_R": {
+   "point": [
+    0.975,
+    0.8607,
+    -0.3755
+   ],
+   "parts_within_60mm_mm": {
+    "light_head_R_0": 5.0,
+    "fender_top_R": 4.8,
+    "hood_0": 0.2
+   },
+   "other_parts": [],
+   "status": "PASS"
+  },
+  "status": "PASS",
+  "rule": "only the hood, that side fender top and that side headlamp within 60 mm of the corner point (no wedges, flaps or extra pieces)"
+ },
+ "inserts": {
+  "scoop": {
+   "abs_x_max": 0.2,
+   "centre_panel_flat_to": 0.235,
+   "margin_to_ramp_mm": 35.0,
+   "status": "PASS",
+   "long_axis_vs_centreline_deg": 90.0
+  },
+  "louvres": {
+   "parts": [
+    {
+     "part": "hood_vent_L1",
+     "abs_x": [
+      0.4075,
+      0.4525
+     ],
+     "to_shoulder_line_mm": 452.0,
+     "to_centre_ramp_mm": 142.5,
+     "long_axis_vs_centreline_deg": 0.0
+    },
+    {
+     "part": "hood_vent_L2",
+     "abs_x": [
+      0.4875,
+      0.5325
+     ],
+     "to_shoulder_line_mm": 372.0,
+     "to_centre_ramp_mm": 222.5,
+     "long_axis_vs_centreline_deg": 0.0
+    },
+    {
+     "part": "hood_vent_L3",
+     "abs_x": [
+      0.5675,
+      0.6125
+     ],
+     "to_shoulder_line_mm": 292.0,
+     "to_centre_ramp_mm": 302.5,
+     "long_axis_vs_centreline_deg": 0.0
+    },
+    {
+     "part": "hood_vent_L4",
+     "abs_x": [
+      0.6475,
+      0.6925
+     ],
+     "to_shoulder_line_mm": 212.0,
+     "to_centre_ramp_mm": 382.5,
+     "long_axis_vs_centreline_deg": 0.0
+    },
+    {
+     "part": "hood_vent_R1",
+     "abs_x": [
+      0.4075,
+      0.4525
+     ],
+     "to_shoulder_line_mm": 452.0,
+     "to_centre_ramp_mm": 142.5,
+     "long_axis_vs_centreline_deg": 0.0
+    },
+    {
+     "part": "hood_vent_R2",
+     "abs_x": [
+      0.4875,
+      0.5325
+     ],
+     "to_shoulder_line_mm": 372.0,
+     "to_centre_ramp_mm": 222.5,
+     "long_axis_vs_centreline_deg": 0.0
+    },
+    {
+     "part": "hood_vent_R3",
+     "abs_x": [
+      0.5675,
+      0.6125
+     ],
+     "to_shoulder_line_mm": 292.0,
+     "to_centre_ramp_mm": 302.5,
+     "long_axis_vs_centreline_deg": 0.0
+    },
+    {
+     "part": "hood_vent_R4",
+     "abs_x": [
+      0.6475,
+      0.6925
+     ],
+     "to_shoulder_line_mm": 212.0,
+     "to_centre_ramp_mm": 382.5,
+     "long_axis_vs_centreline_deg": 0.0
+    }
+   ],
+   "status": "PASS",
+   "rule": "each louvre between the centre panel ramp and the shoulder line, long axis within 0.5 deg of the centreline"
+  },
+  "status": "PASS"
+ },
+ "symmetry": {
+  "mm": {
+   "hood": 0.002,
+   "fender_tops": 0.0,
+   "scoop": 0.089,
+   "louvres": 0.001,
+   "headlamps": 0.033,
+   "hinges": 0.0
+  },
+  "status": "PASS",
+  "rule": "right side vs left side mirrored, Hausdorff, at most 1 mm"
+ },
+ "no_ai": {
+  "parts_by_source": {
+   "curve": 76,
+   "hand": 66
+  },
+  "item_parts": {
+   "hood_0": "curve",
+   "hood_scoop": "curve",
+   "hood_scoop_mesh": "curve",
+   "hood_vent_L1": "curve",
+   "hood_vent_L1_mesh": "curve",
+   "hood_vent_R1": "curve",
+   "hood_vent_R1_mesh": "curve",
+   "hood_vent_L2": "curve",
+   "hood_vent_L2_mesh": "curve",
+   "hood_vent_R2": "curve",
+   "hood_vent_R2_mesh": "curve",
+   "hood_vent_L3": "curve",
+   "hood_vent_L3_mesh": "curve",
+   "hood_vent_R3": "curve",
+   "hood_vent_R3_mesh": "curve",
+   "hood_vent_L4": "curve",
+   "hood_vent_L4_mesh": "curve",
+   "hood_vent_R4": "curve",
+   "hood_vent_R4_mesh": "curve",
+   "fender_top_L": "curve",
+   "fender_top_R": "curve",
+   "hood_hinge_L": "curve",
+   "hood_hinge_R": "curve",
+   "light_head_L_0": "curve",
+   "light_head_R_0": "curve",
+   "light_head_L_1": "curve",
+   "light_head_R_1": "curve",
+   "light_head_L_2": "curve",
+   "light_head_R_2": "curve",
+   "light_head_L_3": "curve",
+   "light_head_R_3": "curve",
+   "light_head_L_4": "curve",
+   "light_head_R_4": "curve",
+   "light_head_L_5": "curve",
+   "light_head_R_5": "curve",
+   "light_head_L_6": "curve",
+   "light_head_R_6": "curve",
+   "light_head_L_7": "curve",
+   "light_head_R_7": "curve",
+   "light_head_L_8": "curve",
+   "light_head_R_8": "curve",
+   "light_head_L_9": "curve",
+   "light_head_R_9": "curve"
+  },
+  "status": "PASS"
+ },
+ "blocked": false,
+ "all_pass": true
+}
