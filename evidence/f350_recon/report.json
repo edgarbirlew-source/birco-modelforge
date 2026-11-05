@@ -1,0 +1,375 @@
+{
+ "config": {
+  "asset": "f350_2013_crewcab_drw_owner",
+  "backend": "TRELLIS (firtoz/trellis multi-image, Replicate run from car-game branch vehicle-assets-f350, raw/multiview/trellis1_mv_s090_steps25)",
+  "mesh": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/trellis1_mv_s090_steps25.glb",
+  "refs": {
+   "left": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/left.png",
+   "right": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/right.png",
+   "front": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/front.png",
+   "rear": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/rear.png",
+   "top": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/top.png"
+  },
+  "spec": {
+   "wheelbase_m": {
+    "value": 4.369,
+    "confidence": "published, secondary source",
+    "source": "motormatchup.com 2013 F-350 Lariat 4x4 Crew Cab 8ft box 172 in WB DRW: wheelbase 172 in"
+   },
+   "check_length_m": {
+    "value": 6.68,
+    "source": "same page: 263 in (stock bumpers; owner truck has aftermarket bumper)"
+   },
+   "check_width_m": {
+    "value": 2.438,
+    "source": "same page: 96 in (body, without tow mirrors)"
+   },
+   "check_height_m": {
+    "value": 2.029,
+    "source": "same page: 79.9 in (stock; owner truck is lifted on larger tyres)"
+   },
+   "vin": "1FT8W3DT2DEA15681 (2013, crew cab DRW 4x4 per pattern decode)"
+  },
+  "part_defaults": {
+   "beltline_v": 0.64,
+   "hood_rear_u": 0.29,
+   "bumper_depth_u": 0.04,
+   "rear_bumper_u": 0.965,
+   "bumper_top_v": 0.47,
+   "_basis": "estimated by eye from the side reference photo (not yet automated); seams and wheels are detected automatically"
+  },
+  "edit": {
+   "flare_m": 0.03
+  }
+ },
+ "ingest": {
+  "mesh": "trellis1_mv_s090_steps25.glb",
+  "faces": 50513,
+  "vertices": 25084,
+  "backend": "TRELLIS (firtoz/trellis multi-image, Replicate run from car-game branch vehicle-assets-f350, raw/multiview/trellis1_mv_s090_steps25)"
+ },
+ "orient": {
+  "length_axis": "z",
+  "front_end": "low_top_end",
+  "mirror_note": "axes permuted; normals re-checked"
+ },
+ "wheels_from_photo": {
+  "front_u": 0.13783269961977188,
+  "rear_u": 0.8051330798479087,
+  "axle_v": 0.2541899441340782,
+  "radius_v": 0.24189943707855055,
+  "wheelbase_frac": 0.6673003802281369,
+  "height_over_length": 0.3403041825095057,
+  "px": [
+   [
+    75.5,
+    183.5,
+    40.29999923706055
+   ],
+   [
+    426.5,
+    171.5,
+    46.29999923706055
+   ]
+  ]
+ },
+ "scale": {
+  "uniform_scale": 6.5888768163403375,
+  "basis": "wheelbase 4.369 m (published, secondary source: motormatchup.com 2013 F-350 Lariat 4x4 Crew Cab 8ft box 172 in WB DRW: wheelbase 172 in)",
+  "length_m": {
+   "value": 6.547,
+   "confidence": "medium",
+   "basis": "wheelbase spec x photo wheelbase fraction"
+  },
+  "height_m": {
+   "value": 2.228,
+   "confidence": "medium",
+   "basis": "side photo aspect ratio (weak perspective)"
+  },
+  "width_m": {
+   "value": 2.724,
+   "confidence": "medium",
+   "basis": "body width (below beltline) set to published 2.438 m; total includes mirrors"
+  },
+  "width_from_front_photo_m": {
+   "value": 3.186,
+   "confidence": "low",
+   "basis": "front photo aspect; rejected (perspective inflates width)"
+  },
+  "raw_ai_aspect": {
+   "width_over_length": 0.461,
+   "height_over_length": 0.348
+  }
+ },
+ "iou_after_scale": {
+  "left": 0.9233,
+  "right": 0.9138,
+  "front": 0.8899,
+  "rear": 0.8366,
+  "top": 0.8901
+ },
+ "denoise": {
+  "roughness_before_deg": 10.636,
+  "roughness_after_deg": 9.081,
+  "method": "Taubin lambda/mu, 3 iters (volume-preserving)"
+ },
+ "iou_after_denoise": {
+  "left": 0.9289,
+  "right": 0.9217,
+  "front": 0.8937,
+  "rear": 0.8387,
+  "top": 0.8875
+ },
+ "correction_rounds": [
+  {
+   "left": 0.9289,
+   "right": 0.9217,
+   "front": 0.8937,
+   "rear": 0.8387,
+   "top": 0.8875
+  },
+  {
+   "left": 0.9325,
+   "right": 0.9223,
+   "front": 0.9036,
+   "rear": 0.8539,
+   "top": 0.9093
+  },
+  {
+   "round": 2,
+   "rejected": true,
+   "left": 0.9334,
+   "right": 0.9226,
+   "front": 0.8885,
+   "rear": 0.8317,
+   "top": 0.9434
+  }
+ ],
+ "iou_final": {
+  "left": 0.9325,
+  "right": 0.9223,
+  "front": 0.9036,
+  "rear": 0.8539,
+  "top": 0.9093
+ },
+ "seams_from_photo": {
+  "peaks_u_strength": [
+   [
+    0.2414448669201521,
+    0.3309159755453096
+   ],
+   [
+    0.4429657794676806,
+    0.42975500620997187
+   ],
+   [
+    0.6026615969581749,
+    0.7054764146935224
+   ],
+   [
+    0.6330798479087453,
+    0.17795979579736615
+   ],
+   [
+    0.6920152091254753,
+    0.22839770191559583
+   ],
+   [
+    0.7167300380228137,
+    0.14831975324133745
+   ]
+  ],
+  "band_rows": [
+   112,
+   169
+  ],
+  "search_u": [
+   0.224,
+   0.719
+  ]
+ },
+ "landmarks": {
+  "front_wheel_u": 0.13783269961977188,
+  "rear_wheel_u": 0.8051330798479087,
+  "fender_door_seam_u": 0.2414448669201521,
+  "front_rear_door_seam_u": 0.4429657794676806,
+  "cab_bed_gap_u": 0.7167300380228137,
+  "beltline_v": 0.64,
+  "hood_rear_u": 0.29,
+  "bumper_depth_u": 0.04,
+  "rear_bumper_u": 0.965,
+  "bumper_top_v": 0.47
+ },
+ "landmark_confidence": {
+  "fender_door_seam_u": "photo-detected",
+  "front_rear_door_seam_u": "photo-detected",
+  "cab_bed_gap_u": "photo-detected",
+  "wheels": "photo-detected (Hough)",
+  "beltline_v": "typical-proportion default",
+  "hood_rear_u": "typical-proportion default",
+  "bumpers": "typical-proportion default"
+ },
+ "parts": {
+  "bed_cap": {
+   "faces": 2239,
+   "hash": "1b81aeb058ee1730",
+   "class": "paint"
+  },
+  "bed_side_L": {
+   "faces": 3008,
+   "hash": "e874883e551593fc",
+   "class": "paint"
+  },
+  "bed_side_R": {
+   "faces": 2791,
+   "hash": "73b3251ef0ea1a08",
+   "class": "paint"
+  },
+  "bumper_front": {
+   "faces": 1438,
+   "hash": "3d77ae47bd1bea7d",
+   "class": "trim"
+  },
+  "bumper_rear": {
+   "faces": 1468,
+   "hash": "56faf8138c9ba7f0",
+   "class": "trim"
+  },
+  "cab_upper": {
+   "faces": 5442,
+   "hash": "eeff7ce4f56fc69b",
+   "class": "glass"
+  },
+  "door_FL": {
+   "faces": 2783,
+   "hash": "35decf6751482752",
+   "class": "paint"
+  },
+  "door_FR": {
+   "faces": 2924,
+   "hash": "7aad2b25e8c8ebe1",
+   "class": "paint"
+  },
+  "door_RL": {
+   "faces": 2753,
+   "hash": "b012a0c741bd9e21",
+   "class": "paint"
+  },
+  "door_RR": {
+   "faces": 2768,
+   "hash": "d162257dba6f884d",
+   "class": "paint"
+  },
+  "fender_FL": {
+   "faces": 3434,
+   "hash": "caf0712657ec551d",
+   "class": "paint"
+  },
+  "fender_FR": {
+   "faces": 3574,
+   "hash": "d7999ba80bfb9757",
+   "class": "paint"
+  },
+  "grille_lamps": {
+   "faces": 507,
+   "hash": "674159cd8d6d8d84",
+   "class": "trim"
+  },
+  "hood": {
+   "faces": 2231,
+   "hash": "e4e83a787f2ecc03",
+   "class": "paint"
+  },
+  "inner_structure": {
+   "faces": 11314,
+   "hash": "4f5e84a1a5ffbfed",
+   "class": "paint"
+  },
+  "mirror_L": {
+   "faces": 149,
+   "hash": "333029048bf311e8",
+   "class": "trim"
+  },
+  "mirror_R": {
+   "faces": 142,
+   "hash": "40ef6e3175442b98",
+   "class": "trim"
+  },
+  "underbody": {
+   "faces": 3883,
+   "hash": "d55d859dd98b1f9c",
+   "class": "steel"
+  },
+  "wheel_FL": {
+   "faces": 2447,
+   "hash": "8862c1c0b8be831e",
+   "class": "rubber"
+  },
+  "wheel_FR": {
+   "faces": 2457,
+   "hash": "41649de232caf797",
+   "class": "rubber"
+  },
+  "wheel_RL": {
+   "faces": 2505,
+   "hash": "fe7883705846350e",
+   "class": "rubber"
+  },
+  "wheel_RR": {
+   "faces": 2490,
+   "hash": "df5f9ddc4dd874ea",
+   "class": "rubber"
+  }
+ },
+ "edit": {
+  "part": "fender_FL",
+  "flare_m": 0.03,
+  "vertices_moved": 547,
+  "of": 2309,
+  "max_move_mm": 27.15,
+  "seam_vertices_frozen": 1194,
+  "other_parts_unchanged": true,
+  "fender_hash_before": "caf0712657ec551d",
+  "fender_hash_after": "3ddaa7a43a6eb354"
+ },
+ "refit_fender_FL": {
+  "flare_0": {
+   "ai_points": 1178,
+   "fit_rms_mm": 12.57,
+   "fit_p95_mm": 22.36,
+   "grid_res_mm": 25.0,
+   "arch_radius_m": 0.5911,
+   "flare_m": 0.0,
+   "faces": 1920,
+   "params": {
+    "arch_radius_m": 0.5910575225607199,
+    "arch_centre_zy": [
+     -2.3663641091532175,
+     0.5638055280994895
+    ],
+    "flare_m": 0.0,
+    "lip_width_m": 0.06
+   }
+  },
+  "flare_edit": {
+   "ai_points": 1178,
+   "fit_rms_mm": 12.57,
+   "fit_p95_mm": 22.36,
+   "grid_res_mm": 25.0,
+   "arch_radius_m": 0.5911,
+   "flare_m": 0.03,
+   "faces": 1920,
+   "params": {
+    "arch_radius_m": 0.5910575225607199,
+    "arch_centre_zy": [
+     -2.3663641091532175,
+     0.5638055280994895
+    ],
+    "flare_m": 0.03,
+    "lip_width_m": 0.06
+   },
+   "other_parts_unchanged": true
+  },
+  "arch_radius_basis": "outboard fender geometry above the photo-detected axle, 2nd percentile distance (min: tyre radius x1.02)"
+ }
+}

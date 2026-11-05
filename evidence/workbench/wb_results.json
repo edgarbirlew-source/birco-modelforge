@@ -1,0 +1,72 @@
+[
+ {
+  "name": "open: F-350 loads with its components",
+  "pass": true,
+  "status": "PASS",
+  "detail": "64",
+  "known_defect": null
+ },
+ {
+  "name": "edit: surface offset on fender_FL changes only fender_FL",
+  "pass": true,
+  "status": "PASS",
+  "detail": "Edited fender_FL. Other 63 components unchanged: yes (hashes identical)",
+  "known_defect": null
+ },
+ {
+  "name": "undo/redo: undo restores the exact hash, redo re-applies it",
+  "pass": true,
+  "status": "PASS",
+  "detail": "{\"h0\":\"cdc5de84Â·222222\",\"h1\":\"60485e90Â·222222\",\"h2\":\"cdc5de84Â·222222\",\"h3\":\"60485e90Â·222222\",\"same\":true,\"msg\":\"Edited fender_FL. Other 63 components unchanged: yes (hashes identical)\"}",
+  "known_defect": null
+ },
+ {
+  "name": "save: project stored in this browser",
+  "pass": true,
+  "status": "PASS",
+  "detail": "acceptance-f350 Â· 64 parts Â· 11-02 18:47Reopen",
+  "known_defect": null
+ },
+ {
+  "name": "reopen: after a page reload the saved project comes back with its edits",
+  "pass": true,
+  "status": "PASS",
+  "detail": "{\"n\":64,\"off\":25,\"col\":\"#8a1c1c\",\"t\":[0,0,-0.1],\"name\":\"acceptance-f350\"}",
+  "known_defect": null
+ },
+ {
+  "name": "export: a valid GLB with one node per component",
+  "pass": true,
+  "status": "PASS",
+  "detail": "{\"glb\":1689744,\"zip\":1703993,\"magic\":true,\"nodes\":64,\"meshes\":64,\"names\":[\"badge\",\"bed_L\",\"bed_R\",\"bed_cap\",\"bullbar\"]}",
+  "known_defect": null
+ },
+ {
+  "name": "photos: synthetic table photos reconstruct into top + 4 legs in the browser",
+  "pass": true,
+  "status": "PASS",
+  "detail": "{\"n\":5,\"names\":[\"top\",\"member_1\",\"member_2\",\"member_3\",\"member_4\"],\"note\":\"Built 5 components in 1.2 s Â· 0.70 Ã— 0.75 Ã— 1.20 m (length Ã— height Ã— width; height given, the rest estimated from the photos). Voxel 1.0 cm.\"}",
+  "known_defect": null
+ },
+ {
+  "name": "photos: vehicle sheet views reconstruct with wheels split off",
+  "pass": false,
+  "status": "KNOWN-DEFECT",
+  "detail": "{\"n\":4,\"names\":[\"wheel_1\",\"body_front\",\"body_cab\",\"body_rear\"],\"note\":\"Built 4 components in 0.5 s Â· 6.52 Ã— 2.22 Ã— 2.69 m (length Ã— height Ã— width; length given, the rest estimated from the photos). Voxel 5.4 cm.\"}",
+  "known_defect": "in-browser quick carve: the ground shadow under the sheet views joins the tyres into one band, so wheels do not separate; the Python loft pipeline models wheels separately"
+ },
+ {
+  "name": "layout: no horizontal scroll at phone width",
+  "pass": true,
+  "status": "PASS",
+  "detail": "400",
+  "known_defect": null
+ },
+ {
+  "name": "no page errors",
+  "pass": true,
+  "status": "PASS",
+  "detail": "",
+  "known_defect": null
+ }
+]

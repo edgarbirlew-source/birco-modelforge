@@ -1,0 +1,454 @@
+{
+ "test": "whole-truck prototype T1-T8 (not an approval)",
+ "results": [
+  {
+   "test": "T1",
+   "name": "synthetic recovery: two-view landmarks within 2 cm median of the truth",
+   "status": "FAIL",
+   "detail": {
+    "median_two_view_cm": 2.73,
+    "max_two_view_cm": 12.7,
+    "median_one_view_cm": 8.98,
+    "share_within_2.5_sigma": 1.0
+   }
+  },
+  {
+   "test": "T1",
+   "name": "synthetic recovery: one-view points carry larger stated uncertainty than two-view points (flagged, not passed off as measured)",
+   "status": "PASS",
+   "detail": {
+    "median_sigma_one_view_cm": 25.6,
+    "median_sigma_two_view_cm": 8.3
+   }
+  },
+  {
+   "test": "T2",
+   "name": "real-photo hold-outs: miss inside the predicted 90% region for >= 90% of informative held-out observations (90% radius <= 150 px)",
+   "status": "PASS",
+   "detail": {
+    "share_inside_informative": 0.98,
+    "informative_cases": 66,
+    "uninformative_cases": 4,
+    "share_inside_all": 0.99,
+    "median_miss_cm_informative": 1.2000000000000002,
+    "worst": [
+     {
+      "point": "bed_rail_front_top",
+      "photo": "B",
+      "side": "L",
+      "miss_px": 432.1,
+      "miss_cm": 54.0,
+      "inside_90": true,
+      "r90_px": 7929.3
+     },
+     {
+      "point": "bed_rail_front_top",
+      "photo": "A",
+      "side": "R",
+      "miss_px": 208.7,
+      "miss_cm": 33.5,
+      "inside_90": true,
+      "r90_px": 3455.4
+     },
+     {
+      "point": "rear_door_rear_edge",
+      "photo": "B",
+      "side": "L",
+      "miss_px": 45.9,
+      "miss_cm": 7.5,
+      "inside_90": true,
+      "r90_px": 159.3
+     },
+     {
+      "point": "hood_front_corner_top",
+      "photo": "A",
+      "side": "L",
+      "miss_px": 44.0,
+      "miss_cm": 6.5,
+      "inside_90": true,
+      "r90_px": 85.5
+     },
+     {
+      "point": "hood_front_corner_top",
+      "photo": "B",
+      "side": "L",
+      "miss_px": 48.7,
+      "miss_cm": 6.0,
+      "inside_90": false,
+      "r90_px": 110.1
+     }
+    ]
+   }
+  },
+  {
+   "test": "T3",
+   "name": "every shared interface curve: gap <= 2 mm from both components",
+   "status": "PASS",
+   "detail": {
+    "a_pillar_L|cowl": 0.0,
+    "a_pillar_L|fender_L": 0.0,
+    "a_pillar_L|front_door_L": 0.0,
+    "a_pillar_L|front_door_glass_L": 0.0,
+    "a_pillar_R|cowl": 0.0,
+    "a_pillar_R|fender_R": 0.0,
+    "a_pillar_R|front_door_R": 0.0,
+    "a_pillar_R|front_door_glass_R": 0.0,
+    "bed_side_L|camper_shell": 0.0,
+    "bed_side_R|camper_shell": 0.0,
+    "cab_back|rear_door_L": 0.0,
+    "cab_back|rear_door_R": 0.0,
+    "cab_back|rear_door_glass_L": 0.0,
+    "cab_back|rear_door_glass_R": 0.0,
+    "cab_back|roof": 0.0,
+    "cowl|fender_L": 0.0,
+    "cowl|fender_R": 0.0,
+    "cowl|hood": 0.03,
+    "cowl|windshield": 0.0,
+    "fender_L|front_door_L": 0.0,
+    "fender_L|headlamp_L": 0.0,
+    "fender_L|hood": 0.83,
+    "fender_R|front_door_R": 0.0,
+    "fender_R|headlamp_R": 0.0,
+    "fender_R|hood": 0.82,
+    "front_door_L|front_door_glass_L": 0.0,
+    "front_door_L|rear_door_L": 0.0,
+    "front_door_R|front_door_glass_R": 0.0,
+    "front_door_R|rear_door_R": 0.0,
+    "front_door_glass_L|rear_door_glass_L": 0.0,
+    "front_door_glass_L|roof": 0.0,
+    "front_door_glass_L|windshield": 0.0,
+    "front_door_glass_R|rear_door_glass_R": 0.0,
+    "front_door_glass_R|roof": 0.0,
+    "front_door_glass_R|windshield": 0.0,
+    "grille_surround|headlamp_L": 0.0,
+    "grille_surround|headlamp_R": 0.0,
+    "grille_surround|hood": 0.0,
+    "rear_door_L|rear_door_glass_L": 0.0,
+    "rear_door_R|rear_door_glass_R": 0.0,
+    "rear_door_glass_L|roof": 0.0,
+    "rear_door_glass_R|roof": 0.0,
+    "roof|windshield": 0.0
+   }
+  },
+  {
+   "test": "T3",
+   "name": "every pair of touching body panels shares a named interface curve (corner-only contacts listed, not counted)",
+   "status": "PASS",
+   "detail": {
+    "touching_pairs": 59,
+    "named_interfaces": 43,
+    "corner_contacts": [
+     "a_pillar_L|windshield",
+     "a_pillar_R|windshield",
+     "bed_front|bed_side_L",
+     "bed_front|bed_side_R",
+     "bed_side_L|tailgate",
+     "bed_side_R|tailgate",
+     "cowl|front_door_glass_L",
+     "cowl|front_door_glass_R",
+     "fender_L|grille_surround",
+     "fender_R|grille_surround",
+     "front_door_L|rear_door_glass_L",
+     "front_door_R|rear_door_glass_R",
+     "front_door_glass_L|rear_door_L",
+     "front_door_glass_R|rear_door_R",
+     "headlamp_L|hood",
+     "headlamp_R|hood"
+    ],
+    "touching_without_named_interface": []
+   }
+  },
+  {
+   "test": "T3",
+   "name": "no penetration deeper than the 4 mm panel-thickness tolerance between body panels",
+   "status": "PASS",
+   "detail": []
+  },
+  {
+   "test": "T4",
+   "name": "in-tolerance hood edit (front centre +1.5 mm) is accepted",
+   "status": "PASS",
+   "detail": {
+    "hood|fender_R": 0.0,
+    "hood|grille": 1.5,
+    "hood|cowl": 1.5
+   }
+  },
+  {
+   "test": "T4",
+   "name": "seam-widening hood edit (+5 cm) is refused with the violated interfaces named",
+   "status": "PASS",
+   "detail": [
+    {
+     "interface": "hood|fender_R",
+     "moved_mm": 50.0,
+     "neighbour_evidence": "measured",
+     "action": "refused; neighbour not moved"
+    },
+    {
+     "interface": "hood|cowl",
+     "moved_mm": 50.0,
+     "neighbour_evidence": "measured",
+     "action": "refused; neighbour not moved"
+    }
+   ]
+  },
+  {
+   "test": "T4",
+   "name": "after the accepted edit every shared curve still meets the edited hood within 2 mm",
+   "status": "PASS",
+   "detail": {
+    "cowl|hood": 0.3,
+    "fender_L|hood": 0.83,
+    "fender_R|hood": 0.83,
+    "grille_surround|hood": 0.59
+   }
+  },
+  {
+   "test": "T4",
+   "name": "the accepted edit changes the hood (and its children) only; photo-verified neighbours do not move",
+   "status": "PASS",
+   "detail": [
+    "hood",
+    "hood_louvre_L1",
+    "hood_louvre_L2",
+    "hood_louvre_L3",
+    "hood_louvre_L4",
+    "hood_louvre_R1",
+    "hood_louvre_R2",
+    "hood_louvre_R3",
+    "hood_louvre_R4",
+    "hood_scoop"
+   ]
+  },
+  {
+   "test": "T4",
+   "name": "the refused edit leaves the hood itself unchanged",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "test": "T5",
+   "name": "landmarks seen in both photos reproject with median <= 1.5 cm on each photo",
+   "status": "PASS",
+   "detail": {
+    "A/one_view_assumption": {
+     "n": 7,
+     "median_px": 0.0,
+     "median_cm": 0.0,
+     "max_cm": 0.0
+    },
+    "A/one_view_centreline": {
+     "n": 1,
+     "median_px": 0.0,
+     "median_cm": 0.0,
+     "max_cm": 0.0
+    },
+    "A/one_view_symmetric": {
+     "n": 2,
+     "median_px": 5.1,
+     "median_cm": 0.685,
+     "max_cm": 1.04
+    },
+    "A/two_views": {
+     "n": 37,
+     "median_px": 3.0,
+     "median_cm": 0.41,
+     "max_cm": 3.59
+    },
+    "A/wheel_hub": {
+     "n": 2,
+     "median_px": 0.2,
+     "median_cm": 0.045,
+     "max_cm": 0.09
+    },
+    "B/one_view_assumption": {
+     "n": 4,
+     "median_px": 1.35,
+     "median_cm": 0.27,
+     "max_cm": 0.53
+    },
+    "B/two_views": {
+     "n": 33,
+     "median_px": 2.6,
+     "median_cm": 0.46,
+     "max_cm": 2.83
+    },
+    "B/wheel_hub": {
+     "n": 2,
+     "median_px": 0.0,
+     "median_cm": 0.0,
+     "max_cm": 0.0
+    }
+   }
+  },
+  {
+   "test": "T5",
+   "name": "one-view (inferred) landmarks reported separately, not counted as measured; a single observation fits itself exactly, so its zero error is not evidence",
+   "status": "REPORTED",
+   "detail": {
+    "A/one_view_assumption": {
+     "n": 7,
+     "median_px": 0.0,
+     "median_cm": 0.0,
+     "max_cm": 0.0
+    },
+    "A/one_view_centreline": {
+     "n": 1,
+     "median_px": 0.0,
+     "median_cm": 0.0,
+     "max_cm": 0.0
+    },
+    "A/one_view_symmetric": {
+     "n": 2,
+     "median_px": 5.1,
+     "median_cm": 0.685,
+     "max_cm": 1.04
+    },
+    "B/one_view_assumption": {
+     "n": 4,
+     "median_px": 1.35,
+     "median_cm": 0.27,
+     "max_cm": 0.53
+    }
+   }
+  },
+  {
+   "test": "T6",
+   "name": "COLMAP CPU control (synthetic; not real-truck validation): 30/30, < 0.5 px, < 2 cm",
+   "status": "PASS",
+   "detail": {
+    "registered": 30,
+    "points": 4850,
+    "reproj_px": 0.2716040311286703,
+    "cam_err_median_m": 0.006144519839272954,
+    "cam_err_max_m": 0.0110828530536446
+   }
+  },
+  {
+   "test": "T7",
+   "name": "configuration checklist: every item present (traced or marked inferred/unknown); owner visual approval still required",
+   "status": "PASS (owner review pending)",
+   "detail": [
+    [
+     "crew cab, four doors",
+     "present, traced to photo marks"
+    ],
+    [
+     "dual rear wheels (DRW) and dually flares",
+     "present, traced to photo marks"
+    ],
+    [
+     "camper shell (2024 configuration)",
+     "present, traced to photo marks"
+    ],
+    [
+     "front end: grille, headlamps",
+     "present, traced to photo marks"
+    ],
+    [
+     "aftermarket front bumper / bull bar",
+     "present, NOT traced (inferred or unknown)"
+    ],
+    [
+     "hood louvres (vents)",
+     "present, traced to photo marks"
+    ],
+    [
+     "hood scoop",
+     "present, NOT traced (inferred or unknown)"
+    ],
+    [
+     "front fenders and flares",
+     "present, traced to photo marks"
+    ],
+    [
+     "roof and cab roof lights",
+     "present, traced to photo marks"
+    ],
+    [
+     "windshield and side glass",
+     "present, traced to photo marks"
+    ],
+    [
+     "tow mirrors",
+     "present, traced to photo marks"
+    ],
+    [
+     "running boards",
+     "present, traced to photo marks"
+    ],
+    [
+     "bed and tailgate",
+     "present, traced to photo marks"
+    ],
+    [
+     "rear bumper",
+     "present, NOT traced (inferred or unknown)"
+    ]
+   ]
+  },
+  {
+   "test": "T8",
+   "name": "no new regression: every earlier suite passes or fails exactly as on origin/main",
+   "status": "PASS",
+   "detail": {
+    "recon_loft_test.py": {
+     "exit": 1,
+     "summary": "15/17 passed",
+     "pre_existing_on_main": true
+    },
+    "recon_hull_test.py": {
+     "exit": 0,
+     "summary": "14/14 passed",
+     "pre_existing_on_main": false
+    },
+    "workflow_test.py": {
+     "exit": 0,
+     "summary": "8/9 passed, 1 known defect(s), 0 failed",
+     "pre_existing_on_main": false
+    },
+    "inference_mock_test.py": {
+     "exit": 0,
+     "summary": "13/13 passed",
+     "pre_existing_on_main": false
+    },
+    "hood_bench_test.py": {
+     "exit": 0,
+     "summary": "8/8 passed",
+     "pre_existing_on_main": false
+    },
+    "studio.test.mjs": {
+     "exit": 0,
+     "summary": "16/16 passed",
+     "pre_existing_on_main": false
+    },
+    "arch_room.test.mjs": {
+     "exit": 0,
+     "summary": "37/37 passed",
+     "pre_existing_on_main": false
+    },
+    "photo_room.test.mjs": {
+     "exit": 1,
+     "summary": "61/62 passed",
+     "pre_existing_on_main": true
+    },
+    "ppm_design.test.mjs": {
+     "exit": 0,
+     "summary": "45/45 passed",
+     "pre_existing_on_main": false
+    }
+   }
+  },
+  {
+   "test": "T8",
+   "name": "pre-existing failures on main (not fixed by this work)",
+   "status": "REPORTED",
+   "detail": {
+    "recon_loft_test.py": "15/17 passed",
+    "photo_room.test.mjs": "61/62 passed"
+   }
+  }
+ ],
+ "failed": 1
+}

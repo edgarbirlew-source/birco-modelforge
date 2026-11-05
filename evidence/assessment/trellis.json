@@ -1,0 +1,280 @@
+{
+ "model": "f350_parts.glb",
+ "components": 21,
+ "integrity": {
+  "wheel_RR": {
+   "faces": 2490,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 3,
+   "small_pieces": 1
+  },
+  "wheel_RL": {
+   "faces": 2505,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 4,
+   "small_pieces": 2
+  },
+  "wheel_FR": {
+   "faces": 2457,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 4,
+   "small_pieces": 1
+  },
+  "wheel_FL": {
+   "faces": 2447,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 6,
+   "small_pieces": 3
+  },
+  "underbody": {
+   "faces": 3883,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 147,
+   "small_pieces": 123
+  },
+  "mirror_R": {
+   "faces": 142,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 1,
+   "small_pieces": 0
+  },
+  "mirror_L": {
+   "faces": 149,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 1,
+   "small_pieces": 0
+  },
+  "hood": {
+   "faces": 2231,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 24,
+   "small_pieces": 19
+  },
+  "grille_lamps": {
+   "faces": 507,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 15,
+   "small_pieces": 3
+  },
+  "fender_FR": {
+   "faces": 3574,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 38,
+   "small_pieces": 28
+  },
+  "fender_FL": {
+   "faces": 3434,
+   "watertight": false,
+   "winding_consistent": false,
+   "degenerate_faces": 0,
+   "pieces": 34,
+   "small_pieces": 26
+  },
+  "door_RR": {
+   "faces": 2768,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 26,
+   "small_pieces": 22
+  },
+  "door_RL": {
+   "faces": 2753,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 17,
+   "small_pieces": 13
+  },
+  "door_FR": {
+   "faces": 2924,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 19,
+   "small_pieces": 17
+  },
+  "door_FL": {
+   "faces": 2783,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 36,
+   "small_pieces": 30
+  },
+  "cab_upper": {
+   "faces": 5442,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 34,
+   "small_pieces": 29
+  },
+  "bumper_rear": {
+   "faces": 1468,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 1,
+   "small_pieces": 0
+  },
+  "bumper_front": {
+   "faces": 1438,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 4,
+   "small_pieces": 0
+  },
+  "bed_side_R": {
+   "faces": 2791,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 30,
+   "small_pieces": 27
+  },
+  "bed_side_L": {
+   "faces": 3008,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 25,
+   "small_pieces": 22
+  },
+  "bed_cap": {
+   "faces": 2239,
+   "watertight": false,
+   "winding_consistent": true,
+   "degenerate_faces": 0,
+   "pieces": 7,
+   "small_pieces": 4
+  }
+ },
+ "integrity_summary": {
+  "not_watertight": [
+   "bed_cap",
+   "bed_side_L",
+   "bed_side_R",
+   "bumper_front",
+   "bumper_rear",
+   "cab_upper",
+   "door_FL",
+   "door_FR",
+   "door_RL",
+   "door_RR",
+   "fender_FL",
+   "fender_FR",
+   "grille_lamps",
+   "hood",
+   "mirror_L",
+   "mirror_R",
+   "underbody",
+   "wheel_FL",
+   "wheel_FR",
+   "wheel_RL",
+   "wheel_RR"
+  ],
+  "inconsistent_winding": [
+   "fender_FL"
+  ],
+  "with_stray_pieces": [
+   "bed_cap",
+   "bed_side_L",
+   "bed_side_R",
+   "cab_upper",
+   "door_FL",
+   "door_FR",
+   "door_RL",
+   "door_RR",
+   "fender_FL",
+   "fender_FR",
+   "grille_lamps",
+   "hood",
+   "underbody",
+   "wheel_FL",
+   "wheel_FR",
+   "wheel_RL",
+   "wheel_RR"
+  ]
+ },
+ "fairness": {
+  "hood": {
+   "patch_rms_median_mm": 3.04,
+   "patch_rms_p95_mm": 10.6,
+   "patches": 386
+  },
+  "fender_FR": {
+   "patch_rms_median_mm": 18.18,
+   "patch_rms_p95_mm": 35.77,
+   "patches": 366
+  },
+  "fender_FL": {
+   "patch_rms_median_mm": 17.26,
+   "patch_rms_p95_mm": 35.5,
+   "patches": 363
+  },
+  "door_RR": {
+   "patch_rms_median_mm": 25.03,
+   "patch_rms_p95_mm": 35.54,
+   "patches": 355
+  },
+  "door_RL": {
+   "patch_rms_median_mm": 26.54,
+   "patch_rms_p95_mm": 36.79,
+   "patches": 355
+  },
+  "door_FR": {
+   "patch_rms_median_mm": 23.67,
+   "patch_rms_p95_mm": 35.2,
+   "patches": 387
+  },
+  "door_FL": {
+   "patch_rms_median_mm": 25.12,
+   "patch_rms_p95_mm": 36.45,
+   "patches": 384
+  },
+  "cab_upper": {
+   "patch_rms_median_mm": 30.95,
+   "patch_rms_p95_mm": 36.65,
+   "patches": 111
+  },
+  "bed_cap": {
+   "patch_rms_median_mm": 31.66,
+   "patch_rms_p95_mm": 38.04,
+   "patches": 364
+  }
+ },
+ "fairness_median_mm": 25.03,
+ "penetrations": [],
+ "features": {
+  "model_edge_px": 23690,
+  "photo_edge_px": 21778,
+  "precision_within_4px": 0.614,
+  "model_to_photo_mean_px": 5.08,
+  "recall_within_4px": 0.746,
+  "photo_to_model_mean_px": 3.19,
+  "note": "photo edges include reflections and texture, so recall is low for every model; compare models against each other, not against 100%"
+ },
+ "silhouette_iou": 0.9068
+}
