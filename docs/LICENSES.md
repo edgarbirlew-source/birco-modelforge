@@ -14,6 +14,8 @@ License fields read from package registries on 2026-11-01. Not legal advice; tra
 | Khronos glTF-Validator | 2.0.0-dev.3.10 | Apache-2.0 | Export validation | Notice | Planned |
 | OpenCASCADE (opencascade.js) | 1.1.1 (V1) | LGPL-2.1 | Only if CAD-exact surfaces are needed | Dynamic linking / replaceability | Deferred |
 | Google Fonts (Barlow, Barlow Semi Condensed, JetBrains Mono) | — | OFL-1.1 | Studio UI | None for web use | In use |
+| Ultralytics YOLOv8 + weights (yolov8x-seg, yolov8x-oiv7) | 8.4.203 | AGPL-3.0 (code and weights) | GT40 workflow: vehicle masks and wheel/tyre detection in an offline worker | Running it on our own machines is fine; serving it to outside users over a network or shipping it inside a product triggers AGPL source obligations. Enterprise licence or a permissive detector (e.g. RT-DETR Apache-2.0, retrained on wheels) needed before productising | In use (worker) |
+| COLMAP / pycolmap | 4.2.1 | BSD-3-Clause | Masked SIFT matching, RANSAC two-view geometry | Notice | In use (worker) |
 | TRELLIS / TRELLIS.2 via Replicate | — | MIT (model), paid GPU | Optional guide meshes | Per-run cost (~$0.06–0.50 per V1 log); cost-gated | Not used |
 
 Brand / trade dress: the F-350 is a Ford product. Ford names, badges and distinctive styling need permission or a generic replacement before any store release (V1 Part 9 #9). ModelForge masters can stay internal; the release decision belongs to the game.
