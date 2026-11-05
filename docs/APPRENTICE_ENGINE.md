@@ -95,6 +95,16 @@ What it shows:
 `<name>_apprentice.glb` and `<name>_apprentice.json` next to the original and an `apprentice` block in
 `workflow_report.json`. `tests/workflow_test.py` checks that block. Result: the table and stool object jobs each wrote their Apprentice report during generation (engine 7672a5e). The vehicle job check is in the test and was still running when this was written.
 
+## Defect register and regression gate (2026-11-05)
+
+Owner directive "STOP RECURRING DEFECTS": every owner-marked defect has a persistent ID and automated checks in a
+register (`apprentice/defects/<asset>.json`), and every candidate goes through `engine/apprentice/regression.py`
+against the previous version before anyone calls it fixed. Statuses OPEN / FIXED_AWAITING_REVIEW / VERIFIED /
+REGRESSED; only the owner's message makes a defect VERIFIED. New rule MF-R017 (coincident surfaces). The generation
+loop (`recon/workflow.py`) runs the gate automatically when a job names a baseline or a register. Fold-safe moves
+(`engine/hardsurface/deform.py`) and host-sampled features (`engine/hardsurface/features.py`) are the reusable engine
+fixes; the transfer test on five unseen game vehicles is in docs/F350_DEFECTS.md section 7.
+
 ## What is not done (not claimed)
 
 - No rule yet *builds* geometry: windshield curvature, A-pillar continuity, mirror brackets and shared hood/fender/lamp

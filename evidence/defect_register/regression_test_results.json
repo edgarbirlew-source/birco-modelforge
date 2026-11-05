@@ -1,0 +1,131 @@
+{
+ "passed": 25,
+ "total": 25,
+ "results": [
+  {
+   "name": "a steep ramp folds the panel when applied naively",
+   "status": "PASS",
+   "detail": "78 folded edges"
+  },
+  {
+   "name": "fold-safe move leaves no new fold",
+   "status": "PASS",
+   "detail": "{'rounds': 10, 'folds_first': 78, 'folds_left': 0, 'vertices_relaxed': 199}"
+  },
+  {
+   "name": "fold-safe move keeps the large-scale move where the field is smooth",
+   "status": "PASS",
+   "detail": "0.0"
+  },
+  {
+   "name": "pinned vertices keep their full move",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "MF-R017 finds the paint lying on the glass",
+   "status": "PASS",
+   "detail": "1 patches, 400 cm2"
+  },
+  {
+   "name": "give_way moves the skin behind the glass: at least 85% of the patch gone (the faces crossing the glass edge keep a sliver)",
+   "status": "PASS",
+   "detail": "400 -> 36 cm2; {'rounds': 0, 'folds_first': 0, 'folds_left': 0, 'vertices_relaxed': 0, 'coincident_vertices': 49, 'clearance_m': 0.004}"
+  },
+  {
+   "name": "give_way adds nothing (same vertex and face count)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "MF-R017 is deterministic (same scene, same area)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "give_behind puts the skin behind the slab (cabin side)",
+   "status": "PASS",
+   "detail": "400 -> 0 cm2, skin front z 0.1900"
+  },
+  {
+   "name": "vent shell on a sloped flank is closed",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "name": "vent wall feet sit on the flank: sunk, never deeper than 4 mm",
+   "status": "PASS",
+   "detail": "17 sunk, deepest 2.8 mm"
+  },
+  {
+   "name": "vent mesh plate has no folded faces on the slope",
+   "status": "PASS",
+   "detail": "112.9"
+  },
+  {
+   "name": "mounting pad is closed and its contact face lies on the curved host (within 2 mm)",
+   "status": "PASS",
+   "detail": "{'samples': 100, 'missed': 0, 'contact_spread_mm': 1.7}"
+  },
+  {
+   "name": "raise_panel lifts only the top skin and keeps the panel closed",
+   "status": "PASS",
+   "detail": "{'rounds': 0, 'folds_first': 0, 'folds_left': 0, 'vertices_relaxed': 0, 'top_vertices': 81, 'largest_lift_m': 0.04}"
+  },
+  {
+   "name": "a passing fix stays FIXED_AWAITING_REVIEW, never VERIFIED by code",
+   "status": "PASS",
+   "detail": "{'T-D001': 'FIXED_AWAITING_REVIEW', 'T-D002': 'VERIFIED'}"
+  },
+  {
+   "name": "only an owner message keeps VERIFIED",
+   "status": "PASS",
+   "detail": "{'T-D001': 'FIXED_AWAITING_REVIEW', 'T-D002': 'VERIFIED'}"
+  },
+  {
+   "name": "nothing outside the change set changed",
+   "status": "PASS",
+   "detail": "{'open_edges': 0, 'overlaps_over_12mm': 0, 'gap_and_see_through_area_cm2': 0, 'knife_edge_length_m': 0.0, 'detached_parts': 0, 'collapsed_face_groups': 0, 'inverted_parts': 0, 'changed_outside_change_set': 0, 'coincident_surface_area_cm2': 0}"
+  },
+  {
+   "name": "a previously fixed defect that returns is REGRESSED",
+   "status": "PASS",
+   "detail": "{'T-D001': 'REGRESSED', 'T-D002': 'REGRESSED'}"
+  },
+  {
+   "name": "the gate blocks a regression",
+   "status": "PASS",
+   "detail": "['T-D001 check 0 (detached trim) worse than baseline: 0 -> 2', 'T-D001 trim floats: was FIXED_AWAITING_REVIEW, a check fails again', 'T-D002 check 0 (detached trim) worse than baseline: 0 -> 2']"
+  },
+  {
+   "name": "an owner exception lifts only that defect",
+   "status": "PASS",
+   "detail": "['T-D002 check 0 (detached trim) worse than baseline: 0 -> 2', 'T-D002 trim floats (verified): was VERIFIED, a check fails again', 'whole vehicle: detached_parts 0 -> 2']"
+  },
+  {
+   "name": "an exception without an owner message is ignored",
+   "status": "PASS",
+   "detail": "['T-D001 check 0 (detached trim) worse than baseline: 0 -> 2', 'T-D001 trim floats: was FIXED_AWAITING_REVIEW, a check fails again']"
+  },
+  {
+   "name": "a part changed outside the change set blocks",
+   "status": "PASS",
+   "detail": "['whole vehicle: changed_outside_change_set 0 -> 1']"
+  },
+  {
+   "name": "the gate blocks the naive move on knife edges",
+   "status": "PASS",
+   "detail": "['whole vehicle: knife_edge_length_m 0.0 -> 1.2']"
+  },
+  {
+   "name": "the fold-safe move does not raise knife edges",
+   "status": "PASS",
+   "detail": "(0.0, [])"
+  },
+  {
+   "name": "next_status reaches VERIFIED only through an owner verification",
+   "status": "PASS",
+   "detail": ""
+  }
+ ]
+}

@@ -128,6 +128,24 @@ def apprentice_pass(out, job):
     return res
 
 
+def regression_pass(out, job):
+    """step 5-6 of the generation loop (owner directive 2026-11-05): every model this run wrote goes through the
+    regression gate (engine/apprentice/regression.py) when the job names a previous version (`baseline`) and/or a
+    defect register (`register`). A BLOCKED result keeps the model out of any release; only an exception recorded in
+    the register with the owner's message id lifts a block. Nothing here can mark a defect VERIFIED."""
+    sys.path.insert(0, os.path.join(HERE, '..'))
+    from engine.apprentice.regression import evaluate
+    reg = json.load(open(job['register'])) if job.get('register') else None
+    res = {}
+    for f in sorted(os.listdir(out)):
+        if not f.endswith('.glb') or f.endswith('_apprentice.glb'): continue
+        g = evaluate(os.path.join(out, f), register=reg, baseline=job.get('baseline'), change=job.get('change_set'),
+                     addresses=job.get('addresses', ()), label=job.get('asset'))
+        json.dump(g, open(os.path.join(out, f[:-4] + '_gate.json'), 'w'), indent=1, default=float)
+        res[f] = dict(gate=g['gate'], blocks=g['blocks'][:20], counts=g['counts'], vehicle=g['vehicle'])
+    return res
+
+
 def run(job, out):
     os.makedirs(out, exist_ok=True); cat = job['category']
     if cat == 'vehicle':
@@ -156,6 +174,9 @@ def run(job, out):
     rep = dict(category=cat, asset=job.get('asset'), **rep)
     if job.get('apprentice', True) and cat != 'room' and cat != 'scenery':
         rep['apprentice'] = apprentice_pass(out, job)
+    if job.get('baseline') or job.get('register'):
+        rep['regression'] = regression_pass(out, job)
+        rep['release_blocked'] = any(r['gate'] == 'BLOCKED' for r in rep['regression'].values())
     json.dump(rep, open(os.path.join(out, 'workflow_report.json'), 'w'), indent=1, default=float)
     return rep
 

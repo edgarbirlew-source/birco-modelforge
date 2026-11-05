@@ -523,3 +523,78 @@ RULES = [  # (id, detector, repair or None, what it was learned from)
     ('MF-R015', r015_facets, None),
     ('MF-R016', r016_detached, None),
 ]
+
+
+# ------------------------------------------------------------------ MF-R017 coincident surfaces (z-fighting)
+COIN_GAP = 0.003         # m: two different parts' surfaces closer than this, facing the same way, show as one flickering
+COIN_DOT = 0.9           # surface (the renderer cannot tell which is in front): the F-350 "V" in the front door glass
+COIN_AREA = 0.002        # m2 (20 cm2): smaller patches are seated contact edges, not a visible defect
+COIN_PER = 5e-4          # m2 per sample (5 cm2)
+
+
+def _bary_sets(kmax=24):
+    """fixed barycentric sample sets with 1..kmax points (low-discrepancy, the same in every run)"""
+    out = [np.zeros((0, 3))]
+    for k in range(1, kmax + 1):
+        i = np.arange(k) + 0.5
+        r1 = (i / k); r2 = (i * 0.6180339887) % 1.0; s = np.sqrt(r1)
+        out.append(np.c_[1 - s, s * (1 - r2), s * r2])
+    return out
+
+
+_BARY = _bary_sets()
+
+
+def r017_coincident(parts, **_):
+    """F-350 lesson (register F350-D007, C6 to C8): the door skin and the door glass lay within a millimetre of each
+    other over a V-shaped patch, so the paint showed through the glass. Sample every part's surface; a sample whose
+    nearest point on ANOTHER part is closer than COIN_GAP, with the two faces pointing the same way, is coincident.
+    Patches over COIN_AREA are reported per part pair. Flag only: which surface should give way is a design call."""
+    allm, idx, names = scene_mesh(parts)
+    keep = np.array([not names[i].startswith(WHEEL_PREFIX) for i in idx])
+    if not keep.any(): return []
+    area = allm.area_faces * keep
+    per = COIN_PER                                     # m2 per sample, fixed (not scaled by the scene)
+    # deterministic samples: each face gets k fixed barycentric points (k from its area), so an unchanged face gives
+    # the same samples in every candidate and a comparison against a baseline is not disturbed by sampling noise
+    k = np.clip(np.round(area / per).astype(int), 0, len(_BARY) - 1); k[(area > 0) & (k == 0)] = 1
+    fis, pts, wts = [], [], []
+    for kk in np.unique(k[k > 0]):
+        f = np.where(k == kk)[0]; B = _BARY[kk]; T = allm.triangles[f]
+        P = np.einsum('ij,fjk->fik', B, T).reshape(-1, 3)
+        pts.append(P); fis.append(np.repeat(f, len(B))); wts.append(np.repeat(area[f] / len(B), len(B)))
+    if not pts: return []
+    fi = np.concatenate(fis); pts = np.vstack(pts); wt = np.concatenate(wts)
+    tc = cKDTree(allm.triangles_center); out = []
+    hits = defaultdict(list)
+    fn = allm.face_normals
+    for b0 in range(0, len(pts), 4000):                # in batches: a dense scan must not hold every neighbour list at once
+        near = tc.query_ball_point(pts[b0:b0 + 4000], 0.08)
+        for kb, cand in enumerate(near):
+            k = b0 + kb
+            own = idx[fi[k]]; cand = [c for c in cand if idx[c] != own and keep[c]]
+            if not cand: continue
+            tri = allm.triangles[cand]
+            cp = trimesh.triangles.closest_point(tri, np.repeat(pts[k][None], len(cand), 0))
+            d = np.linalg.norm(cp - pts[k], axis=1); j = int(np.argmin(d))
+            if d[j] < COIN_GAP and fn[cand[j]] @ fn[fi[k]] > COIN_DOT:
+                hits[tuple(sorted((names[own], names[idx[cand[j]]])))].append((pts[k], wt[k]))
+    for pair, H in hits.items():
+        P = np.array([h[0] for h in H]); Wt = np.array([h[1] for h in H]); a = Wt.sum() / 2   # sampled from both sides
+        if a < COIN_AREA: continue
+        # single-linkage clusters cut at 5 cm, as connected components of the 5 cm neighbour graph (the same
+        # clusters as scipy linkage + fcluster, without its n^2 distance matrix)
+        from scipy.sparse import coo_matrix
+        from scipy.sparse.csgraph import connected_components
+        pr = cKDTree(P).query_pairs(0.05, output_type='ndarray')
+        G = coo_matrix((np.ones(len(pr)), (pr[:, 0], pr[:, 1])), shape=(len(P), len(P))) if len(pr) else coo_matrix((len(P), len(P)))
+        lab = connected_components(G, directed=False)[1]
+        for c in np.unique(lab):
+            q = P[lab == c]; ac = Wt[lab == c].sum() / 2
+            if ac < COIN_AREA: continue
+            out.append(_issue('MF-R017', 'coincident_surfaces', list(pair), q.mean(0),
+                              dict(area_cm2=round(ac * 1e4, 1), span_m=np.round(q.max(0) - q.min(0), 3).tolist()), severity='defect'))
+    return out
+
+
+RULES.append(('MF-R017', r017_coincident, None))

@@ -58,6 +58,13 @@ for name, mesh, n_parts, scale in (('SYNTHETIC_table', table(), 5, {'dimension':
     ok(f'object/{name}: GLB reopens with every component', set(sc.graph.nodes_geometry) == set(rep['components']))
     ap = rep.get('apprentice', {}).get(f'{name}.glb')
     ok(f'object/{name}: the Apprentice pass ran during generation and wrote its report', bool(ap) and os.path.exists(os.path.join(out, name, f'{name}_apprentice.json')), ap)
+# regression gate in the generation loop: a rerun against the previous version is gated automatically
+import shutil
+prev = os.path.join(out, 'SYNTHETIC_table_prev.glb'); shutil.copy(os.path.join(out, 'SYNTHETIC_table', 'SYNTHETIC_table.glb'), prev)
+rep = run({'category': 'object', 'asset': 'SYNTHETIC_table', 'images': {v: os.path.join(out, f'SYNTHETIC_table_{v}.png') for v in ('front', 'side', 'top')},
+           'scale': {'dimension': 'height', 'value_m': 0.75, 'basis': 'published'}, 'baseline': prev, 'change_set': []}, os.path.join(out, 'SYNTHETIC_table_rerun'))
+g = rep.get('regression', {}).get('SYNTHETIC_table.glb', {})
+ok('object rerun: the regression gate ran against the previous version and passed an unchanged model', g.get('gate') == 'PASS' and rep.get('release_blocked') is False, g.get('blocks'))
 rep = run({'category': 'scenery', 'asset': 'x', 'images': {}}, os.path.join(out, 'scenery'))
 ok('scenery: reported as unavailable, nothing faked', rep['method'] is None and rep['unavailable'])
 fx = os.path.join(os.path.dirname(__file__), '..', 'fixtures', 'arch_photos')

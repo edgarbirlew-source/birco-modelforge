@@ -37,6 +37,13 @@ TP = lambda k: np.array(TR6[k]['xyz_m'], float)
 RAKE = float(os.environ.get('C6_RAKE', '0.122'))   # M: model top corner z 1.270 -> marked 1.148
 SAG = float(os.environ.get('C6_SAG', '0.05'))      # I: plan curvature at the centre (photos fit 0-0.10)
 CROWN = 0.02                                       # M (fit to the seal line in both photos, 2-3 px)
+# deformation profile (defaults reproduce C6 byte for byte; C8 passes gentler values, see docs/F350_DEFECTS.md)
+SAG_Y0 = float(os.environ.get('C6_SAG_Y0', '0.99'))       # height where the plan curvature starts
+SAG_BAND = float(os.environ.get('C6_SAG_BAND', '0.06'))   # height over which the plan curvature ramps in above the cowl
+FADE_Z = float(os.environ.get('C6_FADE_Z', '0.10'))       # length over which the move fades in behind the hood
+REF_X = float(os.environ.get('C6_REFINE_X', '0.97'))      # refine out to this |x| before deforming
+REF_L = float(os.environ.get('C6_REFINE_L', '0.12'))      # longest edge allowed in the refined region
+FOLD_SAFE = os.environ.get('C6_FOLD_SAFE') == '1'          # remove folds the move creates (engine/hardsurface/deform.py)
 TOPC, BASEC = RP('windshield_top_corner'), RP('windshield_base_corner')
 MAT['seal'] = mat('trim_black_satin', (0.03, 0.03, 0.032), 0.0, 0.55)
 MAT['glass'] = mat('glass_tinted', (0.10, 0.12, 0.14), 0.0, 0.05, alpha=0.55)
@@ -53,8 +60,8 @@ def field(V):
     t = np.clip((y - BASEC[1]) / (TOPC[1] - BASEC[1]), 0, 1)
     zm = 0.696 + 0.574 * t                                      # C5 pillar line (glass edge) at that height
     w = 1 - ss((z - zm - 0.03) / np.maximum(1.74 - zm - 0.03, 1e-3))   # full in front of the pillar line, 0 by z 1.74
-    w = w * ss((z - 0.45) / 0.10)                               # nothing at or ahead of the hood's rear edge moves
-    sag = SAG * np.clip(1 - (x / 0.95) ** 2, 0, 1) * ss((y - 0.99) / 0.06)
+    w = w * ss((z - 0.45) / FADE_Z)                               # nothing at or ahead of the hood's rear edge moves
+    sag = SAG * np.clip(1 - (x / 0.95) ** 2, 0, 1) * ss((y - SAG_Y0) / SAG_BAND)
     return -(RAKE * t + sag) * w
 
 
@@ -94,8 +101,27 @@ def refine(m, region, L):
     return out
 
 
+def corner_pins(V, r=float(os.environ.get('C6_PIN_R', '0.08'))):
+    """skin vertices around the four two-view windshield corners (in x, y, before the move): they keep the full move,
+    so relaxing folds never pulls the glass corners off the photo marks"""
+    pin = np.zeros(len(V), bool)
+    for c in (TOPC, BASEC):
+        for s in (1, -1):
+            pin |= np.hypot(V[:, 0] - s * c[0], V[:, 1] - c[1]) < r
+    return pin & (V[:, 2] < 1.45)
+
+
+def glass_footprint(V):
+    """vertices under the windshield glass and seal (front skin inside the outline + 3 cm): they keep the full move,
+    so the glass, which is draped on this skin, stays on the photo marks while folds are relaxed elsewhere"""
+    from shapely import contains_xy
+    poly = outline().buffer(0.03)
+    t = np.clip((V[:, 1] - BASEC[1]) / (TOPC[1] - BASEC[1]), 0, 1); zm = 0.696 + 0.574 * t
+    return contains_xy(poly, V[:, 0], V[:, 1]) & (V[:, 2] < zm + 0.06 - RAKE * t)
+
+
 def cab_region(c):
-    return (c[:, 1] > 0.98) & (c[:, 2] > 0.50) & (c[:, 2] < 1.45) & (np.abs(c[:, 0]) < 0.97)   # where the plan curvature must show
+    return (c[:, 1] > 0.98) & (c[:, 2] > 0.50) & (c[:, 2] < 1.45) & (np.abs(c[:, 0]) < REF_X)   # where the plan curvature must show
 
 
 def ray(cid, px):
@@ -301,8 +327,13 @@ def main(src, dst, rep=None):
                 m = trimesh.util.concatenate(keep); m.visual = vis
             if not n.startswith('cab_glass'):   # weld first, so a split edge is shared by both its faces (no cracks)
                 m = trimesh.Trimesh(m.vertices.copy(), m.faces.copy(), process=False); m.merge_vertices(digits_vertex=6)
-                m.visual = trimesh.visual.TextureVisuals(material=vis.material); m = refine(m, cab_region, 0.12)
-            m.vertices = m.vertices + np.c_[np.zeros((len(m.vertices), 2)), field(m.vertices)]
+                m.visual = trimesh.visual.TextureVisuals(material=vis.material); m = refine(m, cab_region, REF_L)
+            D = np.c_[np.zeros((len(m.vertices), 2)), field(m.vertices)]
+            if FOLD_SAFE and not n.startswith('cab_glass'):   # relax the move only where it would fold faces (deform.py)
+                from deform import displace
+                m, lg = displace(m, D, pinned=(glass_footprint(m.vertices) if os.environ.get('C6_PIN_GLASS') == '1' else corner_pins(m.vertices) | (m.vertices[:, 1] > float(os.environ.get('C6_PIN_ABOVE', '9')))), rings=int(os.environ.get('C6_FOLD_RINGS', '2')), sweeps=int(os.environ.get('C6_FOLD_SWEEPS', '6')), max_rounds=int(os.environ.get('C6_FOLD_ROUNDS', '40'))); REPORT.setdefault('fold_safe', {})[n] = lg
+            else:
+                m.vertices = m.vertices + D
             geo[n] = (np.eye(4), m)
     BODY = trimesh.util.concatenate([geo[n][1] for n in geo if n.startswith('body')])
     for n in list(geo):

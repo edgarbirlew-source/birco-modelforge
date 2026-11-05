@@ -1,0 +1,63 @@
+{
+ "field": {
+  "rake": 0.012,
+  "level": 0.62,
+  "band": 0.05,
+  "sag": 0.4
+ },
+ "vehicles": [
+  {
+   "vehicle": "f350_candidate_C5",
+   "body_part": "body_3cd43a",
+   "moved_parts": 120,
+   "largest_move_m": 0.1232,
+   "naive": {
+    "new_folds": 49,
+    "gate": "BLOCKED",
+    "vertices_relaxed": 0,
+    "folds_left_after_relaxing": 0,
+    "knife_edge_length_m": [
+     5.556,
+     7.607
+    ],
+    "blocks": [
+     "whole vehicle: overlaps_over_12mm 4 -> 5",
+     "whole vehicle: knife_edge_length_m 5.556 -> 7.607",
+     "new MF-R009 overlap at [-0.49, 1.25, 2.92] (cab_glass, light_brake3_af910c)",
+     "new MF-R009 overlap at [0.02, 1.4, 2.99] (light_brake3_af910c, camper_shell)",
+     "new MF-R011 gap_pocket at [-0.91, 1.1, -1.07] (body_3cd43a, light_brake3_af910c, window_frames)",
+     "new MF-R011 gap_pocket at [0.92, 1.05, -1.07] (body_3cd43a, camper_shell, window_frames)",
+     "new MF-R011 gap_pocket at [-1.31, 1.02, 2.9] (camper_shell, light_brake3_af910c)",
+     "new MF-R011 gap_pocket at [-1.31, 1.08, 2.93] (camper_shell, light_brake3_af910c)",
+     "new MF-R011 see_through at [-1.31, 1.14, 2.93] (camper_shell, light_brake3_af910c)",
+     "new MF-R011 gap_pocket at [1.31, 1.02, 2.9] (camper_shell, light_brake3_af910c)"
+    ],
+    "gate_seconds": 76.9
+   },
+   "r017_coincident_area_on_untouched_cm2": 7818.0,
+   "fold_safe": {
+    "new_folds": 3,
+    "gate": "BLOCKED",
+    "vertices_relaxed": 417,
+    "folds_left_after_relaxing": 3,
+    "knife_edge_length_m": [
+     5.556,
+     4.591
+    ],
+    "blocks": [
+     "whole vehicle: overlaps_over_12mm 4 -> 5",
+     "whole vehicle: gap_and_see_through_area_cm2 4734.0 -> 4788.0",
+     "new MF-R009 overlap at [-0.49, 1.25, 2.92] (cab_glass, light_brake3_af910c)",
+     "new MF-R009 overlap at [0.02, 1.4, 2.99] (light_brake3_af910c, camper_shell)",
+     "new MF-R011 gap_pocket at [-0.91, 1.1, -1.07] (body_3cd43a, light_brake3_af910c, window_frames)",
+     "new MF-R011 gap_pocket at [0.92, 1.05, -1.07] (body_3cd43a, camper_shell, window_frames)",
+     "new MF-R011 gap_pocket at [-1.31, 1.23, 2.87] (body_3cd43a, light_brake3_af910c)",
+     "new MF-R011 gap_pocket at [1.31, 1.02, 2.9] (camper_shell, light_brake3_af910c)",
+     "new MF-R011 gap_pocket at [1.31, 1.12, 2.93] (camper_shell, light_brake3_af910c)",
+     "new MF-R011 gap_pocket at [-0.95, 1.56, 4.31] (body_3cd43a, camper_shell, window_frames)"
+    ],
+    "gate_seconds": 78.5
+   }
+  }
+ ]
+}
