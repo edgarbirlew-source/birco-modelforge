@@ -1,0 +1,335 @@
+{
+ "candidate": "evidence/f350_correction/c12/f350_candidate_C12.glb",
+ "headlamps": {
+  "L": {
+   "lamp_vertices": 3319,
+   "highest_vs_seam_mm": -4.5,
+   "lamp_top_clearance_mm": {
+    "min": 4.5,
+    "max": 4.5
+   },
+   "vertices_above_seam": 0,
+   "body_vertices_above_fender_line": 0,
+   "status": "PASS"
+  },
+  "R": {
+   "lamp_vertices": 3319,
+   "highest_vs_seam_mm": -4.5,
+   "lamp_top_clearance_mm": {
+    "min": 4.5,
+    "max": 4.5
+   },
+   "vertices_above_seam": 0,
+   "body_vertices_above_fender_line": 0,
+   "status": "PASS"
+  },
+  "symmetry_mm": 0.0,
+  "status": "PASS",
+  "rule": "seam line = lowest hood/fender surface above the vertex (where the fender edge is body: the fitted fender top surface)"
+ },
+ "a_pillars": {
+  "L": {
+   "gap": {
+    "status": "PASS",
+    "points": 60,
+    "min_mm": 6.0,
+    "median_mm": 6.0,
+    "max_mm": 6.0,
+    "spread_mm": 0.0,
+    "glass_vertices_inside": 0
+   },
+   "rays": {
+    "top": {
+     "rays": 60,
+     "background": 0,
+     "first_hit": {
+      "pillar_molding_L": 59,
+      "windshield_seal_header": 1
+     }
+    },
+    "front": {
+     "rays": 60,
+     "background": 0,
+     "first_hit": {
+      "pillar_molding_L": 59,
+      "windshield_seal_header": 1
+     }
+    },
+    "3/4 L": {
+     "rays": 60,
+     "background": 0,
+     "first_hit": {
+      "pillar_molding_L": 59,
+      "windshield_seal_header": 1
+     }
+    },
+    "3/4 R": {
+     "rays": 60,
+     "background": 0,
+     "first_hit": {
+      "a_pillar_L": 59,
+      "windshield_seal_header": 1
+     }
+    }
+   },
+   "visible_width_mm": [
+    145.0,
+    156.0,
+    173.0
+   ],
+   "touches_roof_header_mm": 0.17,
+   "touches_cowl_or_fender_mm": 0.38,
+   "status": "PASS"
+  },
+  "R": {
+   "gap": {
+    "status": "PASS",
+    "points": 60,
+    "min_mm": 6.0,
+    "median_mm": 6.0,
+    "max_mm": 6.0,
+    "spread_mm": 0.0,
+    "glass_vertices_inside": 0
+   },
+   "rays": {
+    "top": {
+     "rays": 60,
+     "background": 0,
+     "first_hit": {
+      "windshield_glass": 59,
+      "windshield_seal_header": 1
+     }
+    },
+    "front": {
+     "rays": 60,
+     "background": 0,
+     "first_hit": {
+      "windshield_glass": 56,
+      "wiper_0": 3,
+      "windshield_seal_header": 1
+     }
+    },
+    "3/4 L": {
+     "rays": 60,
+     "background": 0,
+     "first_hit": {
+      "wiper_0": 3,
+      "windshield_glass": 56,
+      "windshield_seal_header": 1
+     }
+    },
+    "3/4 R": {
+     "rays": 60,
+     "background": 0,
+     "first_hit": {
+      "windshield_glass": 59,
+      "windshield_seal_header": 1
+     }
+    }
+   },
+   "visible_width_mm": [
+    145.0,
+    156.0,
+    173.0
+   ],
+   "touches_roof_header_mm": 0.18,
+   "touches_cowl_or_fender_mm": 0.48,
+   "status": "PASS"
+  },
+  "symmetry_mm": {
+   "pillar": 0.0,
+   "molding": 0.027
+  },
+  "status": "PASS",
+  "width_note": "visible width across the pillar face (front view), mm, at 20/50/80 % of its height; no published 2013 pillar width is in hand, so it is reported, not judged"
+ },
+ "mirrors": {
+  "L": {
+   "pieces": 1,
+   "mount_back_points": 140,
+   "back_ring_on_part_max_mm": 0.0,
+   "mount_to_door_max_mm": 0.85,
+   "mount_to_door_median_mm": 0.78,
+   "vertices_forward_of_pillar": 0,
+   "mount_area_cm2": 261.9,
+   "status": "PASS"
+  },
+  "R": {
+   "pieces": 1,
+   "mount_back_points": 140,
+   "back_ring_on_part_max_mm": 0.0,
+   "mount_to_door_max_mm": 0.85,
+   "mount_to_door_median_mm": 0.78,
+   "vertices_forward_of_pillar": 0,
+   "mount_area_cm2": 261.9,
+   "status": "PASS"
+  },
+  "symmetry_mm": 0.0,
+  "status": "PASS"
+ },
+ "hood": {
+  "smoothness": {
+   "C12": {
+    "max_neighbour_angle_deg": 6.17,
+    "p99_deg": 3.25,
+    "min_bend_radius_mm": 60.1,
+    "edges": 45120
+   },
+   "C11": {
+    "max_neighbour_angle_deg": 41.62,
+    "p99_deg": 13.72,
+    "min_bend_radius_mm": 2.0,
+    "edges": 24058
+   },
+   "status": "PASS",
+   "rule": "no crease or fold on the top skin: the tightest bend between neighbouring faces at least 25 mm radius (a crease is a few mm); zebra render for the eye"
+  },
+  "gaps": {
+   "hood_rear_corner_L": {
+    "stations": 4,
+    "z_from": 0.326,
+    "min_mm": 12.2,
+    "max_mm": 71.8,
+    "status": "FAIL",
+    "note": "behind z 0.326 the C11 fender top turns in and drops toward the cowl; the hood corner is kept square and level, so the fender falls away under it"
+   },
+   "hood_to_fender_L": {
+    "stations": 36,
+    "points": 64,
+    "min_mm": 4.3,
+    "median_mm": 4.5,
+    "max_mm": 5.9,
+    "spread_mm": 1.6,
+    "status": "PASS"
+   },
+   "hood_rear_corner_R": {
+    "stations": 4,
+    "z_from": 0.326,
+    "min_mm": 12.2,
+    "max_mm": 71.8,
+    "status": "FAIL",
+    "note": "behind z 0.326 the C11 fender top turns in and drops toward the cowl; the hood corner is kept square and level, so the fender falls away under it"
+   },
+   "hood_to_fender_R": {
+    "stations": 36,
+    "points": 64,
+    "min_mm": 4.3,
+    "median_mm": 4.5,
+    "max_mm": 5.9,
+    "spread_mm": 1.6,
+    "status": "PASS"
+   },
+   "hood_to_grille": {
+    "points": 121,
+    "min_mm": 4.2,
+    "median_mm": 4.5,
+    "max_mm": 5.3,
+    "x_range_m": [
+     -0.6,
+     0.6
+    ],
+    "left_out_not_over_grille": 0,
+    "status": "PASS"
+   }
+  },
+  "symmetry_mm": {
+   "hood": 0.222,
+   "scoop": 0.085,
+   "louvres": 0.0
+  },
+  "status": "FAIL",
+  "rule": "gap = closest distance from the hood side edge (40 stations per side, z -0.55 to the rear corner) to the panel beside it (fender top, and the body at the rear corner where the fender ends), and from the nose bottom (1 cm steps, x -0.60..0.60) to the grille shroud; 3-6 mm everywhere"
+ },
+ "no_ai": {
+  "parts_by_source": {
+   "curve": 46,
+   "hand": 128
+  },
+  "item_parts": {
+   "mirror_R_lens": "curve",
+   "mirror_R_glass": "curve",
+   "mirror_R": "curve",
+   "mirror_L_lens": "curve",
+   "mirror_L_glass": "curve",
+   "mirror_L": "curve",
+   "a_pillar_R": "curve",
+   "a_pillar_L": "curve",
+   "body_lamp_close_L": "hand",
+   "lamp_surround_L_1": "hand",
+   "lamp_surround_L_0": "hand",
+   "light_head_L_22": "hand",
+   "light_head_L_21": "hand",
+   "light_head_L_20": "hand",
+   "light_head_L_19": "hand",
+   "light_head_L_18": "hand",
+   "light_head_L_17": "hand",
+   "light_head_L_16": "hand",
+   "light_head_L_15": "hand",
+   "light_head_L_14": "hand",
+   "light_head_L_13": "hand",
+   "light_head_L_12": "hand",
+   "light_head_L_11": "hand",
+   "light_head_L_10": "hand",
+   "light_head_L_9": "hand",
+   "light_head_L_8": "hand",
+   "light_head_L_7": "hand",
+   "light_head_L_6": "hand",
+   "light_head_L_5": "hand",
+   "light_head_L_4": "hand",
+   "light_head_L_3": "hand",
+   "light_head_L_2": "hand",
+   "light_head_L_1": "hand",
+   "light_head_L_0": "hand",
+   "hood_0": "curve",
+   "hood_scoop": "curve",
+   "hood_scoop_mesh": "curve",
+   "hood_vent_L1": "curve",
+   "hood_vent_L1_mesh": "curve",
+   "hood_vent_R1": "curve",
+   "hood_vent_R1_mesh": "curve",
+   "hood_vent_L2": "curve",
+   "hood_vent_L2_mesh": "curve",
+   "hood_vent_R2": "curve",
+   "hood_vent_R2_mesh": "curve",
+   "hood_vent_L3": "curve",
+   "hood_vent_L3_mesh": "curve",
+   "hood_vent_R3": "curve",
+   "hood_vent_R3_mesh": "curve",
+   "hood_vent_L4": "curve",
+   "hood_vent_L4_mesh": "curve",
+   "hood_vent_R4": "curve",
+   "hood_vent_R4_mesh": "curve",
+   "body_lamp_close_R": "hand",
+   "lamp_surround_R_1": "hand",
+   "lamp_surround_R_0": "hand",
+   "light_head_R_22": "hand",
+   "light_head_R_21": "hand",
+   "light_head_R_20": "hand",
+   "light_head_R_19": "hand",
+   "light_head_R_18": "hand",
+   "light_head_R_17": "hand",
+   "light_head_R_16": "hand",
+   "light_head_R_15": "hand",
+   "light_head_R_14": "hand",
+   "light_head_R_13": "hand",
+   "light_head_R_12": "hand",
+   "light_head_R_11": "hand",
+   "light_head_R_10": "hand",
+   "light_head_R_9": "hand",
+   "light_head_R_8": "hand",
+   "light_head_R_7": "hand",
+   "light_head_R_6": "hand",
+   "light_head_R_5": "hand",
+   "light_head_R_4": "hand",
+   "light_head_R_3": "hand",
+   "light_head_R_2": "hand",
+   "light_head_R_1": "hand",
+   "light_head_R_0": "hand",
+   "pillar_molding_L": "curve",
+   "pillar_molding_R": "curve",
+   "door_skin_patch_L": "curve",
+   "door_skin_patch_R": "curve"
+  },
+  "status": "PASS"
+ }
+}
