@@ -1,0 +1,282 @@
+{
+ "schema": "birco-photo-gt-0.1",
+ "SYNTHETIC": true,
+ "note": "SYNTHETIC test renders made with Blender Cycles by tools/arch/render_room_photo.py, saved as JPEG quality 90. Not photographs of real rooms.",
+ "units": "ft",
+ "frame": "ppm-plan-ft",
+ "offset_ref": "plan-origin",
+ "door_size_ft": [
+  3.0,
+  6.666666666666667
+ ],
+ "rooms": [
+  {
+   "id": "room_a",
+   "W": 11,
+   "D": 13,
+   "H": 8.5,
+   "openings": [
+    {
+     "kind": "door",
+     "wall": "N",
+     "offset": 2.0,
+     "width": 3.0,
+     "height": 6.666666666666667,
+     "sill": 0.0
+    },
+    {
+     "kind": "window",
+     "wall": "E",
+     "offset": 4.5,
+     "width": 4,
+     "height": 4,
+     "sill": 3
+    }
+   ],
+   "views": [
+    {
+     "file": "SYNTHETIC_room_a_SW.jpg",
+     "corner": "SW",
+     "location_ft": [
+      0.9,
+      0.9,
+      5.0
+     ],
+     "yaw_deg": 44.58086065581013,
+     "pitch_deg": -3.0000000000000004,
+     "roll_deg": 0.8,
+     "lens_mm": 12.0,
+     "sensor_mm": 36.0,
+     "f_px": 533.3333333333333,
+     "resolution": [
+      1600,
+      1200
+     ],
+     "spread_deg": 99.34595156061818
+    },
+    {
+     "file": "SYNTHETIC_room_a_NE.jpg",
+     "corner": "NE",
+     "location_ft": [
+      10.1,
+      12.1,
+      5.0
+     ],
+     "yaw_deg": 224.5808606558101,
+     "pitch_deg": -3.0000000000000004,
+     "roll_deg": 0.8,
+     "lens_mm": 12.0,
+     "sensor_mm": 36.0,
+     "f_px": 533.3333333333333,
+     "resolution": [
+      1600,
+      1200
+     ],
+     "spread_deg": 99.34595156061813
+    }
+   ],
+   "stress": false
+  },
+  {
+   "id": "room_b",
+   "W": 14,
+   "D": 16,
+   "H": 9,
+   "openings": [
+    {
+     "kind": "door",
+     "wall": "E",
+     "offset": 9.5,
+     "width": 3.0,
+     "height": 6.666666666666667,
+     "sill": 0.0
+    },
+    {
+     "kind": "window",
+     "wall": "N",
+     "offset": 5,
+     "width": 5,
+     "height": 4.5,
+     "sill": 2.75
+    }
+   ],
+   "views": [
+    {
+     "file": "SYNTHETIC_room_b_SW.jpg",
+     "corner": "SW",
+     "location_ft": [
+      0.9,
+      0.9,
+      5.0
+     ],
+     "yaw_deg": 44.74038470481511,
+     "pitch_deg": -3.0000000000000004,
+     "roll_deg": 0.8,
+     "lens_mm": 12.0,
+     "sensor_mm": 36.0,
+     "f_px": 533.3333333333333,
+     "resolution": [
+      1600,
+      1200
+     ],
+     "spread_deg": 97.34112050108118
+    },
+    {
+     "file": "SYNTHETIC_room_b_NE.jpg",
+     "corner": "NE",
+     "location_ft": [
+      13.1,
+      15.1,
+      5.0
+     ],
+     "yaw_deg": 224.7403847048151,
+     "pitch_deg": -3.0000000000000004,
+     "roll_deg": 0.8,
+     "lens_mm": 12.0,
+     "sensor_mm": 36.0,
+     "f_px": 533.3333333333333,
+     "resolution": [
+      1600,
+      1200
+     ],
+     "spread_deg": 97.34112050108118
+    }
+   ],
+   "stress": false
+  },
+  {
+   "id": "room_c",
+   "W": 10,
+   "D": 12,
+   "H": 8,
+   "openings": [
+    {
+     "kind": "door",
+     "wall": "S",
+     "offset": 1.5,
+     "width": 3.0,
+     "height": 6.666666666666667,
+     "sill": 0.0
+    },
+    {
+     "kind": "window",
+     "wall": "W",
+     "offset": 4,
+     "width": 3,
+     "height": 4,
+     "sill": 3
+    }
+   ],
+   "views": [
+    {
+     "file": "SYNTHETIC_room_c_NE.jpg",
+     "corner": "NE",
+     "location_ft": [
+      9.1,
+      11.1,
+      5.0
+     ],
+     "yaw_deg": 224.49360802658367,
+     "pitch_deg": -3.0000000000000004,
+     "roll_deg": 0.8,
+     "lens_mm": 12.0,
+     "sensor_mm": 36.0,
+     "f_px": 533.3333333333333,
+     "resolution": [
+      1600,
+      1200
+     ],
+     "spread_deg": 100.2837108006379
+    },
+    {
+     "file": "SYNTHETIC_room_c_SW.jpg",
+     "corner": "SW",
+     "location_ft": [
+      0.9,
+      0.9,
+      5.0
+     ],
+     "yaw_deg": 44.49360802658369,
+     "pitch_deg": -3.0000000000000004,
+     "roll_deg": 0.8,
+     "lens_mm": 12.0,
+     "sensor_mm": 36.0,
+     "f_px": 533.3333333333333,
+     "resolution": [
+      1600,
+      1200
+     ],
+     "spread_deg": 100.2837108006379
+    }
+   ],
+   "stress": false
+  },
+  {
+   "id": "room_d_clutter",
+   "W": 12,
+   "D": 15,
+   "H": 8,
+   "stress": true,
+   "openings": [
+    {
+     "kind": "door",
+     "wall": "N",
+     "offset": 7.5,
+     "width": 3.0,
+     "height": 6.666666666666667,
+     "sill": 0.0
+    },
+    {
+     "kind": "window",
+     "wall": "E",
+     "offset": 6,
+     "width": 3,
+     "height": 4,
+     "sill": 3
+    }
+   ],
+   "views": [
+    {
+     "file": "SYNTHETIC_room_d_clutter_SW.jpg",
+     "corner": "SW",
+     "location_ft": [
+      0.9,
+      0.9,
+      5.0
+     ],
+     "yaw_deg": 44.50837967670184,
+     "pitch_deg": -3.0000000000000004,
+     "roll_deg": 0.8,
+     "lens_mm": 12.0,
+     "sensor_mm": 36.0,
+     "f_px": 533.3333333333333,
+     "resolution": [
+      1600,
+      1200
+     ],
+     "spread_deg": 98.28768620720896
+    },
+    {
+     "file": "SYNTHETIC_room_d_clutter_NE.jpg",
+     "corner": "NE",
+     "location_ft": [
+      11.1,
+      14.1,
+      5.0
+     ],
+     "yaw_deg": 224.50837967670185,
+     "pitch_deg": -3.0000000000000004,
+     "roll_deg": 0.8,
+     "lens_mm": 12.0,
+     "sensor_mm": 36.0,
+     "f_px": 533.3333333333333,
+     "resolution": [
+      1600,
+      1200
+     ],
+     "spread_deg": 98.28768620720896
+    }
+   ]
+  }
+ ]
+}
