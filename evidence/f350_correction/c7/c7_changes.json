@@ -1,0 +1,52 @@
+[
+ {
+  "part": "grille_shroud_0",
+  "op": "snap_to_ceiling",
+  "region": [
+   [
+    -0.66,
+    0.66
+   ],
+   [
+    -0.7,
+    -0.6
+   ]
+  ],
+  "moved": 5771,
+  "max_lift_mm": 67.5
+ },
+ {
+  "part": "body_lamp_close_R",
+  "op": "close_behind",
+  "z": -0.375,
+  "x": [
+   0.87,
+   0.9600000000000001
+  ],
+  "top_y": [
+   0.664,
+   0.89
+  ],
+  "bottom_y": [
+   0.628,
+   0.82
+  ]
+ },
+ {
+  "part": "body_lamp_close_L",
+  "op": "close_behind",
+  "z": -0.375,
+  "x": [
+   -0.87,
+   -0.9600000000000001
+  ],
+  "top_y": [
+   0.664,
+   0.89
+  ],
+  "bottom_y": [
+   0.628,
+   0.82
+  ]
+ }
+]

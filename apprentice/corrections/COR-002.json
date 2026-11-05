@@ -1,0 +1,34 @@
+{
+ "id": "COR-002",
+ "title": "Hunyuan3D output melted",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "AI generator output",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Rejected",
+ "requested_result": "Crisp surfaces",
+ "defect_category": "panel_edges",
+ "affected_geometry": [
+  "whole vehicle"
+ ],
+ "root_cause": {
+  "text": "Defect is already in the raw generator output, not our post-processing",
+  "established": true
+ },
+ "before_after": {},
+ "classification": "process",
+ "rule_ids": [],
+ "rule_change": "Inspect raw generator output before blaming post-processing",
+ "test_f350": "clay renders of mesh_raw.glb vs processed are identical",
+ "test_unseen": null,
+ "confidence": "high",
+ "applicability": "any generator",
+ "limitations": "not a geometry rule",
+ "sources": [
+  "docs/F350_CORRECTION.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

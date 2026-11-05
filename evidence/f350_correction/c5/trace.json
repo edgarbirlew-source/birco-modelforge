@@ -1,0 +1,1192 @@
+{
+ "record": "evidence/whole_truck_g3/f350_object_g3.json",
+ "note": "C5 front-end trace, picked 2026-11-04 on photo A (20241127_081836.png, passenger side) and photo B (20260501_065024.jpg, driver side, mirrored). The G3 B pick for headlamp_front_outer_top (334,1285) sits on the lamp's INNER edge next to the grille; the lamp's outer corner (C-guide) is at (417,1297) in B.",
+ "points": {
+  "lamp_inner_bottom": {
+   "xyz_m": [
+    0.7009,
+    0.3996,
+    -0.7012
+   ],
+   "evidence": "M",
+   "residual_px": {
+    "A": 5.0,
+    "B": 5.6
+   },
+   "px": {
+    "A": [
+     2291,
+     944
+    ],
+    "B": [
+     345,
+     1545
+    ]
+   },
+   "what": "headlamp housing bottom, inner corner next to the grille surround"
+  },
+  "lamp_corner_top": {
+   "xyz_m": [
+    0.9176,
+    0.7314,
+    -0.553
+   ],
+   "evidence": "M",
+   "residual_px": {
+    "A": 2.5,
+    "B": 2.7
+   },
+   "px": {
+    "A": [
+     2088,
+     684
+    ],
+    "B": [
+     417,
+     1297
+    ]
+   },
+   "what": "outer corner of the lamp face = outer edge of the C light guide, top"
+  },
+  "lamp_corner_bottom": {
+   "xyz_m": [
+    0.934,
+    0.4616,
+    -0.5732
+   ],
+   "evidence": "M",
+   "residual_px": {
+    "A": 1.5,
+    "B": 1.7
+   },
+   "px": {
+    "A": [
+     2092,
+     922
+    ],
+    "B": [
+     427,
+     1522
+    ]
+   },
+   "what": "outer corner of the lamp face = outer edge of the C light guide, bottom"
+  },
+  "lamp_housing_bottom_outer": {
+   "xyz_m": [
+    0.9493,
+    0.4301,
+    -0.57
+   ],
+   "evidence": "M",
+   "residual_px": {
+    "A": 0.3,
+    "B": 0.3
+   },
+   "px": {
+    "A": [
+     2082,
+     953
+    ],
+    "B": [
+     432,
+     1548
+    ]
+   },
+   "what": "lamp housing bottom edge at the outer corner (lamp meets bumper)"
+  },
+  "amber_front_top": {
+   "xyz_m": [
+    0.934,
+    0.7083,
+    -0.522
+   ],
+   "evidence": "M",
+   "residual_px": {
+    "A": 3.3,
+    "B": 3.6
+   },
+   "px": {
+    "A": [
+     2055,
+     705
+    ],
+    "B": [
+     447,
+     1315
+    ]
+   },
+   "what": ""
+  },
+  "amber_rear_top": {
+   "xyz_m": [
+    0.9146,
+    0.7013,
+    -0.3688
+   ],
+   "evidence": "M",
+   "residual_px": {
+    "A": 7.8,
+    "B": 8.4
+   },
+   "px": {
+    "A": [
+     1945,
+     700
+    ],
+    "B": [
+     590,
+     1305
+    ]
+   },
+   "what": ""
+  },
+  "amber_front_bottom": {
+   "xyz_m": [
+    0.9406,
+    0.6068,
+    -0.5279
+   ],
+   "evidence": "M",
+   "residual_px": {
+    "A": 2.7,
+    "B": 3.0
+   },
+   "px": {
+    "A": [
+     2055,
+     790
+    ],
+    "B": [
+     452,
+     1405
+    ]
+   },
+   "what": ""
+  },
+  "amber_rear_bottom": {
+   "xyz_m": [
+    0.9387,
+    0.5994,
+    -0.3916
+   ],
+   "evidence": "M",
+   "residual_px": {
+    "A": 0.6,
+    "B": 0.6
+   },
+   "px": {
+    "A": [
+     1950,
+     785
+    ],
+    "B": [
+     578,
+     1398
+    ]
+   },
+   "what": ""
+  },
+  "face_top_inner": {
+   "xyz_m": [
+    0.6827,
+    0.7188,
+    -0.6767
+   ],
+   "evidence": "M1",
+   "cam": "A",
+   "plane": [
+    "lamp_inner_bottom",
+    "lamp_corner_top",
+    "lamp_corner_bottom"
+   ],
+   "px": [
+    2288,
+    672
+   ],
+   "what": "top of the lamp face at the inner edge (below the smoked top cap)"
+  },
+  "face_inner_edge": {
+   "xyz_m": [
+    [
+     0.6827,
+     0.7188,
+     -0.6767
+    ],
+    [
+     0.6884,
+     0.6183,
+     -0.6844
+    ],
+    [
+     0.695,
+     0.5031,
+     -0.6932
+    ],
+    [
+     0.7005,
+     0.4054,
+     -0.7008
+    ]
+   ],
+   "evidence": "M1",
+   "cam": "A",
+   "plane": [
+    "lamp_inner_bottom",
+    "lamp_corner_top",
+    "lamp_corner_bottom"
+   ],
+   "px": [
+    [
+     2288,
+     672
+    ],
+    [
+     2289,
+     760
+    ],
+    [
+     2290,
+     860
+    ],
+    [
+     2291,
+     944
+    ]
+   ],
+   "what": ""
+  },
+  "c_guide": {
+   "xyz_m": [
+    [
+     0.8997,
+     0.7247,
+     -0.563
+    ],
+    [
+     0.9091,
+     0.7223,
+     -0.5584
+    ],
+    [
+     0.9121,
+     0.7126,
+     -0.5579
+    ],
+    [
+     0.9175,
+     0.644,
+     -0.5624
+    ],
+    [
+     0.9244,
+     0.555,
+     -0.5683
+    ],
+    [
+     0.9289,
+     0.482,
+     -0.5737
+    ],
+    [
+     0.9229,
+     0.4698,
+     -0.5781
+    ],
+    [
+     0.8894,
+     0.4664,
+     -0.5959
+    ],
+    [
+     0.8307,
+     0.463,
+     -0.6269
+    ],
+    [
+     0.771,
+     0.4607,
+     -0.6582
+    ],
+    [
+     0.742,
+     0.4603,
+     -0.6733
+    ]
+   ],
+   "evidence": "M1",
+   "cam": "A",
+   "plane": [
+    "lamp_inner_bottom",
+    "lamp_corner_top",
+    "lamp_corner_bottom"
+   ],
+   "px": [
+    [
+     2104,
+     686
+    ],
+    [
+     2096,
+     689
+    ],
+    [
+     2094,
+     698
+    ],
+    [
+     2094,
+     760
+    ],
+    [
+     2094,
+     840
+    ],
+    [
+     2095,
+     905
+    ],
+    [
+     2101,
+     915
+    ],
+    [
+     2130,
+     914
+    ],
+    [
+     2180,
+     910
+    ],
+    [
+     2230,
+     905
+    ],
+    [
+     2254,
+     902
+    ]
+   ],
+   "what": "centre line of the white C light guide (outer bar, short top return, long bottom bar), 12 px wide"
+  },
+  "projector": {
+   "xyz_m": [
+    [
+     0.819,
+     0.6533,
+     -0.6127
+    ],
+    [
+     0.7956,
+     0.6508,
+     -0.6252
+    ],
+    [
+     0.8173,
+     0.6758,
+     -0.6111
+    ]
+   ],
+   "evidence": "M1",
+   "cam": "A",
+   "plane": [
+    "lamp_inner_bottom",
+    "lamp_corner_top",
+    "lamp_corner_bottom"
+   ],
+   "px": [
+    [
+     2178,
+     742
+    ],
+    [
+     2198,
+     742
+    ],
+    [
+     2178,
+     722
+    ]
+   ],
+   "what": "upper projector lens: centre, right rim, top rim"
+  },
+  "led_bar": {
+   "xyz_m": [
+    [
+     0.912,
+     0.6109,
+     -0.5688
+    ],
+    [
+     0.7293,
+     0.6056,
+     -0.6644
+    ],
+    [
+     0.7314,
+     0.576,
+     -0.6665
+    ],
+    [
+     0.9144,
+     0.5797,
+     -0.5708
+    ]
+   ],
+   "evidence": "M1",
+   "cam": "A",
+   "plane": [
+    "lamp_inner_bottom",
+    "lamp_corner_top",
+    "lamp_corner_bottom"
+   ],
+   "px": [
+    [
+     2101,
+     789
+    ],
+    [
+     2256,
+     775
+    ],
+    [
+     2256,
+     801
+    ],
+    [
+     2101,
+     817
+    ]
+   ],
+   "what": "LED bar corners TL TR BR BL"
+  },
+  "reflector": {
+   "xyz_m": [
+    [
+     0.858,
+     0.5558,
+     -0.6027
+    ],
+    [
+     0.8347,
+     0.5529,
+     -0.6152
+    ],
+    [
+     0.8389,
+     0.4962,
+     -0.619
+    ],
+    [
+     0.8623,
+     0.4993,
+     -0.6065
+    ]
+   ],
+   "evidence": "M1",
+   "cam": "A",
+   "plane": [
+    "lamp_inner_bottom",
+    "lamp_corner_top",
+    "lamp_corner_bottom"
+   ],
+   "px": [
+    [
+     2151,
+     832
+    ],
+    [
+     2171,
+     832
+    ],
+    [
+     2171,
+     882
+    ],
+    [
+     2151,
+     882
+    ]
+   ],
+   "what": "small lower reflector"
+  },
+  "tab_upper": {
+   "xyz_m": [
+    [
+     0.7872,
+     0.6839,
+     -0.626
+    ],
+    [
+     0.747,
+     0.6797,
+     -0.6474
+    ],
+    [
+     0.748,
+     0.665,
+     -0.6484
+    ],
+    [
+     0.7883,
+     0.6693,
+     -0.627
+    ]
+   ],
+   "evidence": "M1",
+   "cam": "A",
+   "plane": [
+    "lamp_inner_bottom",
+    "lamp_corner_top",
+    "lamp_corner_bottom"
+   ],
+   "px": [
+    [
+     2203,
+     712
+    ],
+    [
+     2237,
+     712
+    ],
+    [
+     2237,
+     725
+    ],
+    [
+     2203,
+     725
+    ]
+   ],
+   "what": ""
+  },
+  "tab_lower": {
+   "xyz_m": [
+    [
+     0.808,
+     0.545,
+     -0.6299
+    ],
+    [
+     0.7665,
+     0.5399,
+     -0.6521
+    ],
+    [
+     0.7681,
+     0.5182,
+     -0.6536
+    ],
+    [
+     0.8096,
+     0.5234,
+     -0.6314
+    ]
+   ],
+   "evidence": "M1",
+   "cam": "A",
+   "plane": [
+    "lamp_inner_bottom",
+    "lamp_corner_top",
+    "lamp_corner_bottom"
+   ],
+   "px": [
+    [
+     2194,
+     836
+    ],
+    [
+     2229,
+     836
+    ],
+    [
+     2229,
+     855
+    ],
+    [
+     2194,
+     855
+    ]
+   ],
+   "what": ""
+  },
+  "wrap_rear_edge": {
+   "xyz_m": [
+    [
+     0.9494,
+     0.8132,
+     -0.3752
+    ],
+    [
+     0.9569,
+     0.7843,
+     -0.3505
+    ],
+    [
+     0.9608,
+     0.7233,
+     -0.3538
+    ],
+    [
+     0.9662,
+     0.6008,
+     -0.3728
+    ],
+    [
+     0.9651,
+     0.54,
+     -0.3996
+    ],
+    [
+     0.9608,
+     0.4859,
+     -0.4392
+    ],
+    [
+     0.9534,
+     0.4449,
+     -0.4886
+    ],
+    [
+     0.9461,
+     0.4247,
+     -0.5299
+    ]
+   ],
+   "evidence": "M1",
+   "cam": "B",
+   "plane": [
+    "lamp_corner_top",
+    "lamp_corner_bottom",
+    "crease_at_headlamp_rear"
+   ],
+   "px": [
+    [
+     570,
+     1227
+    ],
+    [
+     595,
+     1250
+    ],
+    [
+     598,
+     1300
+    ],
+    [
+     593,
+     1400
+    ],
+    [
+     575,
+     1450
+    ],
+    [
+     545,
+     1495
+    ],
+    [
+     505,
+     1530
+    ],
+    [
+     470,
+     1548
+    ]
+   ],
+   "what": "rear edge of the lamp's side wrap where the fender rolls in to meet it"
+  },
+  "amber_B": {
+   "xyz_m": [
+    [
+     0.9257,
+     0.7116,
+     -0.5223
+    ],
+    [
+     0.9592,
+     0.7175,
+     -0.3634
+    ],
+    [
+     0.9624,
+     0.604,
+     -0.3892
+    ],
+    [
+     0.9326,
+     0.6019,
+     -0.5295
+    ]
+   ],
+   "evidence": "M1",
+   "cam": "B",
+   "plane": [
+    "lamp_corner_top",
+    "lamp_corner_bottom",
+    "crease_at_headlamp_rear"
+   ],
+   "px": [
+    [
+     447,
+     1315
+    ],
+    [
+     590,
+     1305
+    ],
+    [
+     578,
+     1398
+    ],
+    [
+     452,
+     1405
+    ]
+   ],
+   "what": "amber marker corners FT RT RB FB"
+  },
+  "bumper_bottom_corner": {
+   "xyz_m": [
+    1.1663,
+    0.2408,
+    -0.7012
+   ],
+   "evidence": "M",
+   "residual_px": {
+    "A": 0.3,
+    "B": 0.4
+   },
+   "px": {
+    "A": [
+     2088,
+     1196
+    ],
+    "B": [
+     300,
+     1760
+    ]
+   },
+   "what": "aftermarket bumper: bottom of the outer front corner (photo A silhouette; photo B corner). The G3 one-view value 0.148 came from the lower tip in B, which sits further inboard"
+  },
+  "bumper_top_edge": {
+   "xyz_m": [
+    [
+     1.0019,
+     0.3807,
+     -0.7394
+    ],
+    [
+     0.8411,
+     0.3524,
+     -0.778
+    ],
+    [
+     0.5771,
+     0.3028,
+     -0.8414
+    ],
+    [
+     0.3648,
+     0.2709,
+     -0.8924
+    ],
+    [
+     0.0676,
+     0.2294,
+     -0.9638
+    ]
+   ],
+   "evidence": "M1",
+   "cam": "A",
+   "plane": [
+    "vplan_end_lo",
+    "vplan_end_hi",
+    "vplan_centre"
+   ],
+   "px": [
+    [
+     2200,
+     1035
+    ],
+    [
+     2300,
+     1030
+    ],
+    [
+     2450,
+     1025
+    ],
+    [
+     2560,
+     1015
+    ],
+    [
+     2700,
+     1000
+    ]
+   ],
+   "what": "front face top edge (upper slotted strip), passenger half"
+  },
+  "bumper_strip_bottom": {
+   "xyz_m": [
+    [
+     1.0754,
+     0.3138,
+     -0.7218
+    ],
+    [
+     0.8352,
+     0.2491,
+     -0.7794
+    ],
+    [
+     0.5672,
+     0.1781,
+     -0.8438
+    ],
+    [
+     0.35,
+     0.1208,
+     -0.8959
+    ]
+   ],
+   "evidence": "M1",
+   "cam": "A",
+   "plane": [
+    "vplan_end_lo",
+    "vplan_end_hi",
+    "vplan_centre"
+   ],
+   "px": [
+    [
+     2150,
+     1110
+    ],
+    [
+     2300,
+     1118
+    ],
+    [
+     2450,
+     1125
+    ],
+    [
+     2560,
+     1130
+    ]
+   ],
+   "what": "bottom of the upper slotted strip"
+  },
+  "bumper_lower_top": {
+   "xyz_m": [
+    [
+     1.0727,
+     0.2408,
+     -0.7224
+    ],
+    [
+     0.8306,
+     0.1692,
+     -0.7805
+    ],
+    [
+     0.5605,
+     0.0956,
+     -0.8454
+    ],
+    [
+     0.3415,
+     0.0342,
+     -0.898
+    ]
+   ],
+   "evidence": "M1",
+   "cam": "A",
+   "plane": [
+    "vplan_end_lo",
+    "vplan_end_hi",
+    "vplan_centre"
+   ],
+   "px": [
+    [
+     2150,
+     1175
+    ],
+    [
+     2300,
+     1185
+    ],
+    [
+     2450,
+     1190
+    ],
+    [
+     2560,
+     1195
+    ]
+   ],
+   "what": "top of the lower plate (below the fog-light recess)"
+  },
+  "bumper_bottom_edge": {
+   "xyz_m": [
+    [
+     1.0707,
+     0.1874,
+     -0.7229
+    ],
+    [
+     0.9915,
+     0.1404,
+     -0.7419
+    ],
+    [
+     0.9095,
+     0.1011,
+     -0.7616
+    ],
+    [
+     0.8243,
+     0.0602,
+     -0.782
+    ],
+    [
+     0.7356,
+     0.0176,
+     -0.8033
+    ],
+    [
+     0.6436,
+     -0.0229,
+     -0.8255
+    ],
+    [
+     0.5486,
+     -0.0533,
+     -0.8483
+    ],
+    [
+     0.4508,
+     -0.0741,
+     -0.8717
+    ],
+    [
+     0.3498,
+     -0.089,
+     -0.896
+    ],
+    [
+     0.2449,
+     -0.1044,
+     -0.9212
+    ],
+    [
+     0.1371,
+     -0.109,
+     -0.9471
+    ],
+    [
+     0.0259,
+     -0.1081,
+     -0.9738
+    ]
+   ],
+   "evidence": "M1",
+   "cam": "A",
+   "plane": [
+    "vplan_end_lo",
+    "vplan_end_hi",
+    "vplan_centre"
+   ],
+   "px": [
+    [
+     2150,
+     1222
+    ],
+    [
+     2200,
+     1245
+    ],
+    [
+     2250,
+     1260
+    ],
+    [
+     2300,
+     1275
+    ],
+    [
+     2350,
+     1290
+    ],
+    [
+     2400,
+     1302
+    ],
+    [
+     2450,
+     1305
+    ],
+    [
+     2500,
+     1300
+    ],
+    [
+     2550,
+     1290
+    ],
+    [
+     2600,
+     1280
+    ],
+    [
+     2650,
+     1262
+    ],
+    [
+     2700,
+     1240
+    ]
+   ],
+   "what": "bumper bottom silhouette (photo A cut-out edge)"
+  },
+  "bumper_centre_plate_top": {
+   "xyz_m": [
+    -0.0188,
+    0.3394,
+    -0.9845
+   ],
+   "evidence": "M1",
+   "cam": "A",
+   "plane": [
+    "vplan_end_lo",
+    "vplan_end_hi",
+    "vplan_centre"
+   ],
+   "px": [
+    2745,
+    905
+   ],
+   "what": "top of the raised centre (hoop mount) plate"
+  },
+  "bumper_centre_bottom": {
+   "xyz_m": [
+    -0.0762,
+    -0.0951,
+    -0.9983
+   ],
+   "evidence": "M1",
+   "cam": "A",
+   "plane": [
+    "vplan_end_lo",
+    "vplan_end_hi",
+    "vplan_centre"
+   ],
+   "px": [
+    2745,
+    1212
+   ],
+   "what": "bottom of the centre plate"
+  },
+  "hoop_base": {
+   "xyz_m": [
+    0.3571,
+    0.1931,
+    -0.8942
+   ],
+   "evidence": "M1",
+   "cam": "A",
+   "plane": [
+    "vplan_end_lo",
+    "vplan_end_hi",
+    "vplan_centre"
+   ],
+   "px": [
+    2560,
+    1075
+   ],
+   "what": "bull-bar hoop: passenger upright base on the bumper"
+  },
+  "fog_light": {
+   "xyz_m": [
+    [
+     0.6957,
+     0.2082,
+     -0.8129
+    ],
+    [
+     0.6231,
+     0.1912,
+     -0.8304
+    ],
+    [
+     0.6188,
+     0.1349,
+     -0.8314
+    ],
+    [
+     0.6919,
+     0.1529,
+     -0.8139
+    ]
+   ],
+   "evidence": "M1",
+   "cam": "A",
+   "plane": [
+    "vplan_end_lo",
+    "vplan_end_hi",
+    "vplan_centre"
+   ],
+   "px": [
+    [
+     2380,
+     1125
+    ],
+    [
+     2420,
+     1125
+    ],
+    [
+     2420,
+     1170
+    ],
+    [
+     2380,
+     1170
+    ]
+   ],
+   "what": "cube fog light in the recess"
+  },
+  "wing_bottom_rear": {
+   "xyz_m": [
+    [
+     1.02,
+     0.1438,
+     -0.5989
+    ],
+    [
+     1.02,
+     0.1627,
+     -0.4105
+    ]
+   ],
+   "evidence": "M1",
+   "cam": "B",
+   "plane": [
+    "wing_side_a",
+    "wing_side_b",
+    "wing_side_c"
+   ],
+   "px": [
+    [
+     430,
+     1790
+    ],
+    [
+     600,
+     1755
+    ]
+   ],
+   "what": "lower edge of the bumper wing side (photo B)"
+  }
+ }
+}

@@ -1,0 +1,7 @@
+f350_C3_frozen.glb 3.66 MB nodes 99 meshes 95 primitives(draw calls) 95 materials 24 tris 134636 verts 146115
+f350_C4.glb 4.00 MB nodes 129 meshes 125 primitives(draw calls) 125 materials 25 tris 148928 verts 154920
+f350_C5.glb 3.87 MB nodes 136 meshes 132 primitives(draw calls) 132 materials 25 tris 142248 verts 152350
+f350_C5_LOD0.glb 1.04 MB nodes 136 meshes 132 primitives(draw calls) 132 materials 25 tris 49857 verts 32473
+f350_C5_LOD1.glb 0.74 MB nodes 136 meshes 132 primitives(draw calls) 132 materials 25 tris 29569 verts 26538
+f350_C5_LOD2.glb 0.42 MB nodes 136 meshes 132 primitives(draw calls) 132 materials 25 tris 14176 verts 14768
+loader time per LOD (node, incl. parse): ~0.24 / 0.18 / 0.16 s

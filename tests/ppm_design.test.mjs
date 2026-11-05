@@ -7,7 +7,7 @@ import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, extname } from 'node:path';
 const [dir, threeDir, shots] = process.argv.slice(2);
 mkdirSync(shots, { recursive: true });
-const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json' };
+const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png' };
 const srv = http.createServer((q, r) => {
   let rel = decodeURIComponent(q.url.split('?')[0]); if (rel.endsWith('/')) rel += 'index.html';
   const p = join(dir, rel); if (!existsSync(p)) { r.writeHead(404); return r.end(); }
@@ -183,6 +183,26 @@ const o1 = await ph.evaluate(() => __pd.R.items[0].offset);
 ok('phone: dragging the cabinet moves it about 2 ft', Math.abs(o0 - o1 - 2) <= 0.25, `${o0} -> ${o1}`);
 await ph.evaluate(() => scrollTo(0, 560)); await ph.waitForTimeout(200); await ph.screenshot({ path: join(shots, '11_phone_inspector.png') });
 await ph.evaluate(() => { __pd.setView('3d'); scrollTo(0, 0); }); await ph.waitForTimeout(1500); await ph.screenshot({ path: join(shots, '12_phone_3d.png') });
+
+// ---- photo import (ModelForge room-from-photo prototype, synthetic photos)
+await page.evaluate(() => __pd.setLayout('4')); await page.waitForTimeout(800);
+const prePhoto = await ident(page);
+await page.evaluate(() => __pd.setTab('add')); await page.waitForTimeout(300);
+ok('photo: Add tab offers three synthetic photo samples with images', (await page.locator('[data-photo]').count()) === 3 && (await page.evaluate(() => [...document.querySelectorAll('.photos img')].every((i) => i.complete && i.naturalWidth > 0))));
+await page.click('[data-photo="room_b"]'); await page.waitForFunction(() => __pd.R.project.source === 'photo', null, { timeout: 10000 }); await page.waitForTimeout(400);
+const phRec = await page.evaluate(() => ({ dims: [__pd.R.room.W, __pd.R.room.D, __pd.R.room.H], kinds: __pd.R.openings.map((o) => o.kind).sort(), bases: [...new Set([__pd.R.room, ...__pd.R.walls, ...__pd.R.openings].flatMap((e) => Object.values(e.provenance || {}).map((v) => v.basis)))].sort(), src: __pd.R.openings.every((o) => o.status.source === 'reconstructed_from_photo') }));
+ok('photo: room B imports at 14 x 16 x 9 ft with one door and one window', eq(phRec.dims, [14, 16, 9]) && eq(phRec.kinds, ['door', 'window']), JSON.stringify(phRec));
+ok('photo: every value is labelled estimated_from_photo or assumed', eq(phRec.bases, ['assumed', 'estimated_from_photo']) && phRec.src, JSON.stringify(phRec.bases));
+ok('photo: imported record passes every check', Object.values(await rules(page)).every(Boolean), JSON.stringify(await rules(page)));
+ok('photo: the import note states the estimate and the assumed scale', /estimated from photo/.test(await page.locator('.pnote').innerText()) && /assumed 6'-8"/.test(await page.locator('.pnote').innerText()));
+await page.waitForTimeout(1200); c = await cons(page); ok('photo: all views agree with the imported record', c?.ok && c.views.length === 4, JSON.stringify(c.rows.filter((r) => !r.ok)));
+const phDoorId = await page.evaluate(() => __pd.R.openings.find((o) => o.kind === 'door').id), phDoorOff = await page.evaluate(() => __pd.R.openings.find((o) => o.kind === 'door').offset);
+await page.evaluate(() => __pd.setTab('edit')); await fillFt(page, 'rW', "15'");
+const phAfterW = await page.evaluate((id) => [__pd.R.room.W, __pd.R.openings.find((o) => o.id === id)?.offset], phDoorId);
+ok('photo: imported room is editable (width 14 -> 15 ft, door keeps its id and offset)', phAfterW[0] === 15 && phAfterW[1] === phDoorOff, JSON.stringify(phAfterW));
+await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: join(shots, '13_photo_import.png') });
+let nUndo = 0; while (nUndo < 5 && (await page.evaluate(() => __pd.R.project.source === 'photo'))) { await page.click('#undo'); await page.waitForTimeout(300); nUndo++; }
+ok('photo: undo returns to the room that was open before the import', eq(await ident(page), prePhoto), `${nUndo} undo steps`);
 
 ok('no page errors', !errs.length, errs.slice(0, 3).join(' | '));
 await browser.close(); srv.close();

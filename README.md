@@ -24,6 +24,14 @@ node geometry/export_cage.mjs evidence/fender_FL/cage_v1.json
 python worker/build_fender.py evidence/fender_FL/cage_v1.json evidence/fender_FL --render   # needs: pip install bpy==5.2.3
 node tests/studio.test.mjs studio <path-to>/node_modules/three /tmp/shots                   # needs: npm i three@0.170.0, playwright
 ```
+Studio test prerequisites (MF-T33): Node 18+, `playwright` with a Chromium build, and a local copy of `three@0.170.0` (the test maps the jsDelivr three.js URLs to it, so it needs no network at run time).
+```
+npm i three@0.170.0 playwright          # in any scratch folder; or reuse an existing install
+npx playwright install chromium         # skip if Chromium is already installed
+NODE_PATH=<folder>/node_modules node tests/studio.test.mjs studio <folder>/node_modules/three /tmp/shots
+```
+`import 'playwright'` resolves from the current folder's node_modules or from `NODE_PATH`; if it fails with ERR_MODULE_NOT_FOUND, set `NODE_PATH` to the folder that holds `playwright` (ESM ignores `NODE_PATH` on some Node versions; then run the command from a folder whose `node_modules` has it). In the scheduled cloud runs the npm registry returns 403, so three.js cannot be installed there and the test must be run by a person or in CI before merge.
+
 Live prototypes (private): Studio https://claude.ai/artifact/4VZCmtUwskNxMmG9E78oQJ · ProPorMit Design https://claude.ai/artifact/8dQ4Ar8cX9wJhFudzzZSzg
 
 Test 2: `node tests/arch_room.test.mjs` and `node tests/ppm_design.test.mjs . <three> /tmp/shots`. Architecture: `docs/ARCHITECTURE_V3.md`.

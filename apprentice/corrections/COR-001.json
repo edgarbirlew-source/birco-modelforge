@@ -1,0 +1,41 @@
+{
+ "id": "COR-001",
+ "title": "Game F-350 is the wrong truck (AI sheet + 2023 specs)",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "game f350.glb sha ebd267",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Rejected the game and AI models (2026-11-04)",
+ "requested_result": "A model that matches his 2013 truck in the photos",
+ "defect_category": "proportions",
+ "affected_geometry": [
+  "whole vehicle"
+ ],
+ "root_cause": {
+  "text": "Blueprint numbers read off an AI sheet and scaled to 2023 F-350 figures",
+  "established": true
+ },
+ "before_after": {
+  "wheelbase_cm_off": 13.0,
+  "tyre_radius_cm_off": 10.0,
+  "windshield_top_cm_off": 22.4
+ },
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R003",
+  "MF-R004"
+ ],
+ "rule_change": "AI renders are never a dimension source; published specs + two-view photo marks only",
+ "test_f350": "landmark_distance.py measures it (docs/F350_CORRECTION.md)",
+ "test_unseen": null,
+ "confidence": "high",
+ "applicability": "any vehicle built from photos",
+ "limitations": "proportion gate needs solved cameras; not yet inside the Apprentice loop",
+ "sources": [
+  "docs/F350_CORRECTION.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

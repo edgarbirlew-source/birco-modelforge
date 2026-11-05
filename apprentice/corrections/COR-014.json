@@ -1,0 +1,36 @@
+{
+ "id": "COR-014",
+ "title": "Headlamp outer mark mispicked in photo B",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "C4/C5",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "n/a (found by trace)",
+ "requested_result": "correct mark",
+ "defect_category": "proportions",
+ "affected_geometry": [
+  "headlamp mark"
+ ],
+ "root_cause": {
+  "text": "click on the inner edge",
+  "established": true
+ },
+ "before_after": {
+  "mark_error_cm": 14.8
+ },
+ "classification": "reusable",
+ "rule_ids": [],
+ "rule_change": "two-view reprojection check of every mark (photo_trace.py)",
+ "test_f350": "C5 doc",
+ "test_unseen": null,
+ "confidence": "medium",
+ "applicability": "photo-marked assets",
+ "limitations": "needs two views",
+ "sources": [
+  "docs/F350_C5.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

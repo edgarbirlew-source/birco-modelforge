@@ -1,0 +1,44 @@
+{
+ "id": "COR-015",
+ "title": "Bumper and lamps rebuilt from photo traces",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "C5",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "C4 rejected",
+ "requested_result": "real Super Duty proportions",
+ "defect_category": "proportions",
+ "affected_geometry": [
+  "bumper_F",
+  "light_head_L/R"
+ ],
+ "root_cause": {
+  "text": "box primitives",
+  "established": true
+ },
+ "before_after": {
+  "iou_A": [
+   0.892,
+   0.927
+  ],
+  "landmark_median_cm": [
+   1.8,
+   0.8
+  ]
+ },
+ "classification": "f350_specific",
+ "rule_ids": [],
+ "rule_change": "traced geometry",
+ "test_f350": "C5 doc",
+ "test_unseen": null,
+ "confidence": "n/a",
+ "applicability": "F-350",
+ "limitations": "geometry edit",
+ "sources": [
+  "docs/F350_C5.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

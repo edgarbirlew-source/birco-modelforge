@@ -1,0 +1,733 @@
+{
+ "note": "C5 front-end trace, picked 2026-11-04 on photo A (20241127_081836.png, passenger side) and photo B (20260501_065024.jpg, driver side, mirrored). The G3 B pick for headlamp_front_outer_top (334,1285) sits on the lamp's INNER edge next to the grille; the lamp's outer corner (C-guide) is at (417,1297) in B.",
+ "points": [
+  {
+   "name": "lamp_inner_bottom",
+   "method": "tri",
+   "A": [
+    2291,
+    944
+   ],
+   "B": [
+    345,
+    1545
+   ],
+   "what": "headlamp housing bottom, inner corner next to the grille surround"
+  },
+  {
+   "name": "lamp_corner_top",
+   "method": "tri",
+   "A": [
+    2088,
+    684
+   ],
+   "B": [
+    417,
+    1297
+   ],
+   "what": "outer corner of the lamp face = outer edge of the C light guide, top"
+  },
+  {
+   "name": "lamp_corner_bottom",
+   "method": "tri",
+   "A": [
+    2092,
+    922
+   ],
+   "B": [
+    427,
+    1522
+   ],
+   "what": "outer corner of the lamp face = outer edge of the C light guide, bottom"
+  },
+  {
+   "name": "lamp_housing_bottom_outer",
+   "method": "tri",
+   "A": [
+    2082,
+    953
+   ],
+   "B": [
+    432,
+    1548
+   ],
+   "what": "lamp housing bottom edge at the outer corner (lamp meets bumper)"
+  },
+  {
+   "name": "amber_front_top",
+   "method": "tri",
+   "A": [
+    2055,
+    705
+   ],
+   "B": [
+    447,
+    1315
+   ]
+  },
+  {
+   "name": "amber_rear_top",
+   "method": "tri",
+   "A": [
+    1945,
+    700
+   ],
+   "B": [
+    590,
+    1305
+   ]
+  },
+  {
+   "name": "amber_front_bottom",
+   "method": "tri",
+   "A": [
+    2055,
+    790
+   ],
+   "B": [
+    452,
+    1405
+   ]
+  },
+  {
+   "name": "amber_rear_bottom",
+   "method": "tri",
+   "A": [
+    1950,
+    785
+   ],
+   "B": [
+    578,
+    1398
+   ]
+  },
+  {
+   "name": "face_top_inner",
+   "method": "plane",
+   "cam": "A",
+   "plane": [
+    "lamp_inner_bottom",
+    "lamp_corner_top",
+    "lamp_corner_bottom"
+   ],
+   "px": [
+    2288,
+    672
+   ],
+   "what": "top of the lamp face at the inner edge (below the smoked top cap)"
+  },
+  {
+   "name": "face_inner_edge",
+   "method": "plane",
+   "cam": "A",
+   "plane": [
+    "lamp_inner_bottom",
+    "lamp_corner_top",
+    "lamp_corner_bottom"
+   ],
+   "px": [
+    [
+     2288,
+     672
+    ],
+    [
+     2289,
+     760
+    ],
+    [
+     2290,
+     860
+    ],
+    [
+     2291,
+     944
+    ]
+   ]
+  },
+  {
+   "name": "c_guide",
+   "method": "plane",
+   "cam": "A",
+   "plane": [
+    "lamp_inner_bottom",
+    "lamp_corner_top",
+    "lamp_corner_bottom"
+   ],
+   "px": [
+    [
+     2104,
+     686
+    ],
+    [
+     2096,
+     689
+    ],
+    [
+     2094,
+     698
+    ],
+    [
+     2094,
+     760
+    ],
+    [
+     2094,
+     840
+    ],
+    [
+     2095,
+     905
+    ],
+    [
+     2101,
+     915
+    ],
+    [
+     2130,
+     914
+    ],
+    [
+     2180,
+     910
+    ],
+    [
+     2230,
+     905
+    ],
+    [
+     2254,
+     902
+    ]
+   ],
+   "what": "centre line of the white C light guide (outer bar, short top return, long bottom bar), 12 px wide"
+  },
+  {
+   "name": "projector",
+   "method": "plane",
+   "cam": "A",
+   "plane": [
+    "lamp_inner_bottom",
+    "lamp_corner_top",
+    "lamp_corner_bottom"
+   ],
+   "px": [
+    [
+     2178,
+     742
+    ],
+    [
+     2198,
+     742
+    ],
+    [
+     2178,
+     722
+    ]
+   ],
+   "what": "upper projector lens: centre, right rim, top rim"
+  },
+  {
+   "name": "led_bar",
+   "method": "plane",
+   "cam": "A",
+   "plane": [
+    "lamp_inner_bottom",
+    "lamp_corner_top",
+    "lamp_corner_bottom"
+   ],
+   "px": [
+    [
+     2101,
+     789
+    ],
+    [
+     2256,
+     775
+    ],
+    [
+     2256,
+     801
+    ],
+    [
+     2101,
+     817
+    ]
+   ],
+   "what": "LED bar corners TL TR BR BL"
+  },
+  {
+   "name": "reflector",
+   "method": "plane",
+   "cam": "A",
+   "plane": [
+    "lamp_inner_bottom",
+    "lamp_corner_top",
+    "lamp_corner_bottom"
+   ],
+   "px": [
+    [
+     2151,
+     832
+    ],
+    [
+     2171,
+     832
+    ],
+    [
+     2171,
+     882
+    ],
+    [
+     2151,
+     882
+    ]
+   ],
+   "what": "small lower reflector"
+  },
+  {
+   "name": "tab_upper",
+   "method": "plane",
+   "cam": "A",
+   "plane": [
+    "lamp_inner_bottom",
+    "lamp_corner_top",
+    "lamp_corner_bottom"
+   ],
+   "px": [
+    [
+     2203,
+     712
+    ],
+    [
+     2237,
+     712
+    ],
+    [
+     2237,
+     725
+    ],
+    [
+     2203,
+     725
+    ]
+   ]
+  },
+  {
+   "name": "tab_lower",
+   "method": "plane",
+   "cam": "A",
+   "plane": [
+    "lamp_inner_bottom",
+    "lamp_corner_top",
+    "lamp_corner_bottom"
+   ],
+   "px": [
+    [
+     2194,
+     836
+    ],
+    [
+     2229,
+     836
+    ],
+    [
+     2229,
+     855
+    ],
+    [
+     2194,
+     855
+    ]
+   ]
+  },
+  {
+   "name": "wrap_rear_edge",
+   "method": "plane",
+   "cam": "B",
+   "plane": [
+    "lamp_corner_top",
+    "lamp_corner_bottom",
+    "crease_at_headlamp_rear"
+   ],
+   "px": [
+    [
+     570,
+     1227
+    ],
+    [
+     595,
+     1250
+    ],
+    [
+     598,
+     1300
+    ],
+    [
+     593,
+     1400
+    ],
+    [
+     575,
+     1450
+    ],
+    [
+     545,
+     1495
+    ],
+    [
+     505,
+     1530
+    ],
+    [
+     470,
+     1548
+    ]
+   ],
+   "what": "rear edge of the lamp's side wrap where the fender rolls in to meet it"
+  },
+  {
+   "name": "amber_B",
+   "method": "plane",
+   "cam": "B",
+   "plane": [
+    "lamp_corner_top",
+    "lamp_corner_bottom",
+    "crease_at_headlamp_rear"
+   ],
+   "px": [
+    [
+     447,
+     1315
+    ],
+    [
+     590,
+     1305
+    ],
+    [
+     578,
+     1398
+    ],
+    [
+     452,
+     1405
+    ]
+   ],
+   "what": "amber marker corners FT RT RB FB"
+  },
+  {
+   "name": "bumper_bottom_corner",
+   "method": "tri",
+   "A": [
+    2088,
+    1196
+   ],
+   "B": [
+    300,
+    1760
+   ],
+   "x0": [
+    1.1,
+    0.2,
+    -0.7
+   ],
+   "what": "aftermarket bumper: bottom of the outer front corner (photo A silhouette; photo B corner). The G3 one-view value 0.148 came from the lower tip in B, which sits further inboard"
+  },
+  {
+   "name": "bumper_top_edge",
+   "method": "plane",
+   "cam": "A",
+   "plane": [
+    "vplan_end_lo",
+    "vplan_end_hi",
+    "vplan_centre"
+   ],
+   "px": [
+    [
+     2200,
+     1035
+    ],
+    [
+     2300,
+     1030
+    ],
+    [
+     2450,
+     1025
+    ],
+    [
+     2560,
+     1015
+    ],
+    [
+     2700,
+     1000
+    ]
+   ],
+   "what": "front face top edge (upper slotted strip), passenger half"
+  },
+  {
+   "name": "bumper_strip_bottom",
+   "method": "plane",
+   "cam": "A",
+   "plane": [
+    "vplan_end_lo",
+    "vplan_end_hi",
+    "vplan_centre"
+   ],
+   "px": [
+    [
+     2150,
+     1110
+    ],
+    [
+     2300,
+     1118
+    ],
+    [
+     2450,
+     1125
+    ],
+    [
+     2560,
+     1130
+    ]
+   ],
+   "what": "bottom of the upper slotted strip"
+  },
+  {
+   "name": "bumper_lower_top",
+   "method": "plane",
+   "cam": "A",
+   "plane": [
+    "vplan_end_lo",
+    "vplan_end_hi",
+    "vplan_centre"
+   ],
+   "px": [
+    [
+     2150,
+     1175
+    ],
+    [
+     2300,
+     1185
+    ],
+    [
+     2450,
+     1190
+    ],
+    [
+     2560,
+     1195
+    ]
+   ],
+   "what": "top of the lower plate (below the fog-light recess)"
+  },
+  {
+   "name": "bumper_bottom_edge",
+   "method": "plane",
+   "cam": "A",
+   "plane": [
+    "vplan_end_lo",
+    "vplan_end_hi",
+    "vplan_centre"
+   ],
+   "px": [
+    [
+     2150,
+     1222
+    ],
+    [
+     2200,
+     1245
+    ],
+    [
+     2250,
+     1260
+    ],
+    [
+     2300,
+     1275
+    ],
+    [
+     2350,
+     1290
+    ],
+    [
+     2400,
+     1302
+    ],
+    [
+     2450,
+     1305
+    ],
+    [
+     2500,
+     1300
+    ],
+    [
+     2550,
+     1290
+    ],
+    [
+     2600,
+     1280
+    ],
+    [
+     2650,
+     1262
+    ],
+    [
+     2700,
+     1240
+    ]
+   ],
+   "what": "bumper bottom silhouette (photo A cut-out edge)"
+  },
+  {
+   "name": "bumper_centre_plate_top",
+   "method": "plane",
+   "cam": "A",
+   "plane": [
+    "vplan_end_lo",
+    "vplan_end_hi",
+    "vplan_centre"
+   ],
+   "px": [
+    2745,
+    905
+   ],
+   "what": "top of the raised centre (hoop mount) plate"
+  },
+  {
+   "name": "bumper_centre_bottom",
+   "method": "plane",
+   "cam": "A",
+   "plane": [
+    "vplan_end_lo",
+    "vplan_end_hi",
+    "vplan_centre"
+   ],
+   "px": [
+    2745,
+    1212
+   ],
+   "what": "bottom of the centre plate"
+  },
+  {
+   "name": "hoop_base",
+   "method": "plane",
+   "cam": "A",
+   "plane": [
+    "vplan_end_lo",
+    "vplan_end_hi",
+    "vplan_centre"
+   ],
+   "px": [
+    2560,
+    1075
+   ],
+   "what": "bull-bar hoop: passenger upright base on the bumper"
+  },
+  {
+   "name": "fog_light",
+   "method": "plane",
+   "cam": "A",
+   "plane": [
+    "vplan_end_lo",
+    "vplan_end_hi",
+    "vplan_centre"
+   ],
+   "px": [
+    [
+     2380,
+     1125
+    ],
+    [
+     2420,
+     1125
+    ],
+    [
+     2420,
+     1170
+    ],
+    [
+     2380,
+     1170
+    ]
+   ],
+   "what": "cube fog light in the recess"
+  },
+  {
+   "name": "wing_bottom_rear",
+   "method": "plane",
+   "cam": "B",
+   "plane": [
+    "wing_side_a",
+    "wing_side_b",
+    "wing_side_c"
+   ],
+   "px": [
+    [
+     430,
+     1790
+    ],
+    [
+     600,
+     1755
+    ]
+   ],
+   "what": "lower edge of the bumper wing side (photo B)"
+  }
+ ],
+ "anchors": {
+  "vplan_end_lo": {
+   "xyz_m": [
+    1.166,
+    0.0,
+    -0.7
+   ],
+   "evidence": "M bumper_top_front_corner x/z (two-view) and the A+B triangulated bottom corner z -0.701"
+  },
+  "vplan_end_hi": {
+   "xyz_m": [
+    1.166,
+    1.0,
+    -0.7
+   ],
+   "evidence": "same, vertical"
+  },
+  "vplan_centre": {
+   "xyz_m": [
+    0.0,
+    0.0,
+    -0.98
+   ],
+   "evidence": "I: bumper front face swept forward to the centre (photo B end-box face angle; hoop top at z -1.049, M)"
+  },
+  "wing_side_a": {
+   "xyz_m": [
+    1.02,
+    0.0,
+    0.0
+   ],
+   "evidence": "I: wing side face plane x 1.02 (between bumper rear end x 1.0225 M and front corner 1.165 M)"
+  },
+  "wing_side_b": {
+   "xyz_m": [
+    1.02,
+    1.0,
+    0.0
+   ],
+   "evidence": "I"
+  },
+  "wing_side_c": {
+   "xyz_m": [
+    1.02,
+    0.0,
+    1.0
+   ],
+   "evidence": "I"
+  }
+ }
+}

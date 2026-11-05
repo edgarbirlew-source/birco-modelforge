@@ -1,0 +1,141 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://birco/modelforge/schemas/birco-correction-2.schema.json",
+ "title": "birco-correction/2",
+ "description": "One owner correction as a learning record. 'learned' may be true only when a reusable rule it feeds improved an asset that was not used to develop that rule (test_unseen).",
+ "type": "object",
+ "required": [
+  "id",
+  "title",
+  "asset",
+  "model_version",
+  "input_images",
+  "owner_annotation",
+  "requested_result",
+  "defect_category",
+  "affected_geometry",
+  "root_cause",
+  "before_after",
+  "classification",
+  "rule_ids",
+  "rule_change",
+  "test_f350",
+  "test_unseen",
+  "confidence",
+  "applicability",
+  "limitations",
+  "sources",
+  "at",
+  "learned"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^COR-\\d{3}$"
+  },
+  "title": {
+   "type": "string"
+  },
+  "asset": {
+   "type": "string"
+  },
+  "model_version": {
+   "type": "string"
+  },
+  "input_images": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "owner_annotation": {
+   "type": "string"
+  },
+  "requested_result": {
+   "type": "string"
+  },
+  "defect_category": {
+   "enum": [
+    "protrusions_around_lights",
+    "windshield_and_pillars",
+    "mirrors",
+    "intersecting_or_disconnected_panels",
+    "panel_edges",
+    "proportions",
+    "unwanted_changes",
+    "mesh_validity"
+   ]
+  },
+  "affected_geometry": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "root_cause": {
+   "type": "object",
+   "required": [
+    "text",
+    "established"
+   ],
+   "properties": {
+    "text": {
+     "type": "string"
+    },
+    "established": {
+     "type": "boolean"
+    }
+   }
+  },
+  "before_after": {
+   "type": "object"
+  },
+  "classification": {
+   "enum": [
+    "reusable",
+    "f350_specific",
+    "process"
+   ]
+  },
+  "rule_ids": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^MF-R\\d{3}$"
+   }
+  },
+  "rule_change": {
+   "type": "string"
+  },
+  "test_f350": {
+   "type": "string"
+  },
+  "test_unseen": {
+   "type": [
+    "array",
+    "null"
+   ]
+  },
+  "confidence": {
+   "type": "string"
+  },
+  "applicability": {
+   "type": "string"
+  },
+  "limitations": {
+   "type": "string"
+  },
+  "sources": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "at": {
+   "type": "string"
+  },
+  "learned": {
+   "type": "boolean"
+  }
+ }
+}

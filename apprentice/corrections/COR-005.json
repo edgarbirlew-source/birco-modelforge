@@ -1,0 +1,53 @@
+{
+ "id": "COR-005",
+ "title": "Open slot between grille surround and hood front",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "Candidate C",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Owner review of C",
+ "requested_result": "Closed",
+ "defect_category": "intersecting_or_disconnected_panels",
+ "affected_geometry": [
+  "grille",
+  "hood"
+ ],
+ "root_cause": {
+  "text": "no panel spanned it",
+  "established": true
+ },
+ "before_after": {},
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R011"
+ ],
+ "rule_change": "same gap probe",
+ "test_f350": "covered by R011 tests",
+ "test_unseen": [
+  {
+   "rule": "MF-R011",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 275,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
+ "confidence": "medium",
+ "applicability": "any",
+ "limitations": "detection only",
+ "sources": [
+  "docs/F350_CLEANUP.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

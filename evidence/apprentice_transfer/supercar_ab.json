@@ -1,0 +1,7721 @@
+{
+ "vehicle": "supercar",
+ "source": "evidence/apprentice_transfer/supercar_input.glb",
+ "engine_commit": "7672a5e",
+ "input_triangles": 23393,
+ "A": {
+  "seconds": 1.9,
+  "summary": [
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "severity": "defect",
+    "count": 275
+   },
+   {
+    "rule": "MF-R007",
+    "category": "stretched_triangles",
+    "severity": "warning",
+    "count": 8
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "severity": "defect",
+    "count": 29
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "severity": "note",
+    "count": 41
+   },
+   {
+    "rule": "MF-R012",
+    "category": "knife_edge",
+    "severity": "warning",
+    "count": 128
+   }
+  ],
+  "defects": 304,
+  "warnings": 136,
+  "owner_review": [
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_b1bc26"
+    ],
+    "where": [
+     0.603,
+     0.663,
+     2.01
+    ],
+    "measure": {
+     "edges": 20,
+     "perimeter_m": 0.705
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_b1bc26"
+    ],
+    "where": [
+     -0.612,
+     0.673,
+     2.023
+    ],
+    "measure": {
+     "edges": 21,
+     "perimeter_m": 0.746
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_f182ba"
+    ],
+    "where": [
+     0.892,
+     0.837,
+     -0.601
+    ],
+    "measure": {
+     "edges": 8,
+     "perimeter_m": 0.439
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_f182ba"
+    ],
+    "where": [
+     -0.88,
+     0.851,
+     -0.576
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.208
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_f182ba"
+    ],
+    "where": [
+     -0.724,
+     0.55,
+     -1.748
+    ],
+    "measure": {
+     "edges": 7,
+     "perimeter_m": 0.305
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_f182ba"
+    ],
+    "where": [
+     0.754,
+     0.692,
+     -0.099
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.379
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_f182ba"
+    ],
+    "where": [
+     0.72,
+     0.544,
+     -1.749
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.05
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_f182ba"
+    ],
+    "where": [
+     0.727,
+     0.573,
+     -1.717
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.078
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.045,
+     0.398,
+     0.807
+    ],
+    "measure": {
+     "edges": 499,
+     "perimeter_m": 26.444
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.021,
+     1.014,
+     1.974
+    ],
+    "measure": {
+     "edges": 102,
+     "perimeter_m": 4.776
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.495,
+     0.573,
+     1.291
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.29
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.506,
+     0.586,
+     1.23
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.146
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.549,
+     0.618,
+     1.287
+    ],
+    "measure": {
+     "edges": 30,
+     "perimeter_m": 1.097
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.51,
+     0.618,
+     1.263
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.159
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.358,
+     1.033,
+     1.709
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.157
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.367,
+     1.093,
+     1.874
+    ],
+    "measure": {
+     "edges": 5,
+     "perimeter_m": 0.171
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.679,
+     0.714,
+     0.682
+    ],
+    "measure": {
+     "edges": 21,
+     "perimeter_m": 0.88
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.829,
+     0.846,
+     -0.631
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.272
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.43,
+     0.593,
+     2.065
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.075
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.54,
+     0.645,
+     2.035
+    ],
+    "measure": {
+     "edges": 10,
+     "perimeter_m": 0.376
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.302,
+     0.571,
+     2.167
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.048
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.236,
+     0.588,
+     -1.675
+    ],
+    "measure": {
+     "edges": 28,
+     "perimeter_m": 1.167
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.257,
+     0.577,
+     -1.627
+    ],
+    "measure": {
+     "edges": 14,
+     "perimeter_m": 0.489
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.342,
+     1.07,
+     1.813
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.243
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.589,
+     0.609,
+     1.971
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.055
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.655,
+     0.621,
+     1.942
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.074
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.559,
+     0.605,
+     1.985
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.088
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.596,
+     0.573,
+     1.967
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.255
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.58,
+     0.673,
+     0.723
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.109
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.714,
+     0.536,
+     0.623
+    ],
+    "measure": {
+     "edges": 32,
+     "perimeter_m": 1.763
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.193,
+     0.607,
+     -1.794
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.111
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.194,
+     0.629,
+     -1.774
+    ],
+    "measure": {
+     "edges": 9,
+     "perimeter_m": 0.318
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.734,
+     0.886,
+     1.839
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.139
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.073,
+     0.605,
+     -1.561
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.122
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.076,
+     0.596,
+     -1.575
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.064
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.334,
+     0.962,
+     1.915
+    ],
+    "measure": {
+     "edges": 26,
+     "perimeter_m": 1.106
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.495,
+     0.573,
+     1.291
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.29
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.506,
+     0.586,
+     1.23
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.146
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.512,
+     0.618,
+     1.261
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.104
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.51,
+     0.618,
+     1.263
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.159
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.508,
+     0.624,
+     1.306
+    ],
+    "measure": {
+     "edges": 23,
+     "perimeter_m": 1.074
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.351,
+     1.013,
+     1.768
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.993
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.085,
+     1.026,
+     2.024
+    ],
+    "measure": {
+     "edges": 120,
+     "perimeter_m": 5.796
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.35,
+     1.032,
+     1.81
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.851
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.7,
+     0.635,
+     0.689
+    ],
+    "measure": {
+     "edges": 47,
+     "perimeter_m": 2.272
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.332,
+     0.588,
+     2.115
+    ],
+    "measure": {
+     "edges": 19,
+     "perimeter_m": 0.51
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.617,
+     0.601,
+     1.979
+    ],
+    "measure": {
+     "edges": 14,
+     "perimeter_m": 0.429
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.43,
+     0.593,
+     2.065
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.075
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.01,
+     0.938,
+     1.134
+    ],
+    "measure": {
+     "edges": 51,
+     "perimeter_m": 3.459
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.302,
+     0.571,
+     2.167
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.048
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.067,
+     0.637,
+     -1.65
+    ],
+    "measure": {
+     "edges": 81,
+     "perimeter_m": 3.836
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.074,
+     0.782,
+     -1.1
+    ],
+    "measure": {
+     "edges": 77,
+     "perimeter_m": 4.888
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.324,
+     0.577,
+     -1.574
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.128
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.639,
+     0.606,
+     1.969
+    ],
+    "measure": {
+     "edges": 23,
+     "perimeter_m": 0.905
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.693,
+     0.61,
+     1.961
+    ],
+    "measure": {
+     "edges": 8,
+     "perimeter_m": 0.308
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.257,
+     0.577,
+     -1.627
+    ],
+    "measure": {
+     "edges": 14,
+     "perimeter_m": 0.489
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.327,
+     0.59,
+     2.18
+    ],
+    "measure": {
+     "edges": 13,
+     "perimeter_m": 0.263
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.386,
+     0.6,
+     2.095
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.064
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.655,
+     0.621,
+     1.942
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.074
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.37,
+     0.6,
+     2.111
+    ],
+    "measure": {
+     "edges": 9,
+     "perimeter_m": 0.257
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.061,
+     0.919,
+     1.911
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.202
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.193,
+     0.607,
+     -1.794
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.111
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.194,
+     0.629,
+     -1.774
+    ],
+    "measure": {
+     "edges": 9,
+     "perimeter_m": 0.318
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.734,
+     0.886,
+     1.839
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.139
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.073,
+     0.605,
+     -1.561
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.122
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.511,
+     0.695,
+     2.089
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.213
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.076,
+     0.596,
+     -1.575
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.064
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.024,
+     0.567,
+     0.832
+    ],
+    "measure": {
+     "edges": 319,
+     "perimeter_m": 20.006
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.552,
+     0.619,
+     1.29
+    ],
+    "measure": {
+     "edges": 28,
+     "perimeter_m": 1.061
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.351,
+     1.011,
+     1.765
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.992
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.241,
+     0.989,
+     1.979
+    ],
+    "measure": {
+     "edges": 60,
+     "perimeter_m": 3.457
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.573,
+     1.033,
+     1.895
+    ],
+    "measure": {
+     "edges": 30,
+     "perimeter_m": 1.593
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.52,
+     0.684,
+     1.28
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.1
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.731,
+     0.594,
+     0.601
+    ],
+    "measure": {
+     "edges": 24,
+     "perimeter_m": 1.335
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.885,
+     0.838,
+     -0.604
+    ],
+    "measure": {
+     "edges": 8,
+     "perimeter_m": 0.502
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.88,
+     0.851,
+     -0.576
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.208
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.684,
+     0.613,
+     1.942
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.092
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.01,
+     0.938,
+     1.134
+    ],
+    "measure": {
+     "edges": 51,
+     "perimeter_m": 3.459
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.02,
+     0.503,
+     -1.579
+    ],
+    "measure": {
+     "edges": 133,
+     "perimeter_m": 8.071
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.005,
+     0.656,
+     -1.644
+    ],
+    "measure": {
+     "edges": 60,
+     "perimeter_m": 2.963
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.724,
+     0.55,
+     -1.748
+    ],
+    "measure": {
+     "edges": 7,
+     "perimeter_m": 0.305
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.754,
+     0.692,
+     -0.099
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.379
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.35,
+     1.03,
+     1.81
+    ],
+    "measure": {
+     "edges": 15,
+     "perimeter_m": 0.852
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.665,
+     0.708,
+     0.789
+    ],
+    "measure": {
+     "edges": 5,
+     "perimeter_m": 0.313
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.504,
+     0.321,
+     -0.975
+    ],
+    "measure": {
+     "edges": 23,
+     "perimeter_m": 0.984
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.72,
+     0.544,
+     -1.749
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.05
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.727,
+     0.573,
+     -1.717
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.078
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.576,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.586
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.801,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.472
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.586,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.586
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.731,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.446
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.796,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.006
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.417,
+     -1.182
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.408,
+     -1.365
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.424,
+     -1.182
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.433,
+     -1.365
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.456,
+     -1.172
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.556,
+     -1.325
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.461,
+     -1.168
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.576,
+     -1.31
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.48,
+     -1.141
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.652,
+     -1.206
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.482,
+     -1.135
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.659,
+     -1.182
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.482,
+     -1.101
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.659,
+     -1.053
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.48,
+     -1.095
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.652,
+     -1.03
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.461,
+     -1.068
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.576,
+     -0.925
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.456,
+     -1.064
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.556,
+     -0.911
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.424,
+     -1.054
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.433,
+     -0.871
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.417,
+     -1.054
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.408,
+     -0.871
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.385,
+     -1.064
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.285,
+     -0.911
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.38,
+     -1.068
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.265,
+     -0.925
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.36,
+     -1.095
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.189,
+     -1.03
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.358,
+     -1.101
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.182,
+     -1.053
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.358,
+     -1.135
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.182,
+     -1.182
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.36,
+     -1.141
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.189,
+     -1.206
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.38,
+     -1.168
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.265,
+     -1.31
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.385,
+     -1.172
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.758,
+     0.285,
+     -1.325
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_b4a595"
+    ],
+    "where": [
+     -0.556,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.635
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_b4a595"
+    ],
+    "where": [
+     -0.832,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.635
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.54,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.586
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.802,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.472
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.55,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.586
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.732,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.446
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.797,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.006
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.417,
+     -1.182
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.408,
+     -1.365
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.424,
+     -1.182
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.433,
+     -1.365
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.456,
+     -1.172
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.556,
+     -1.325
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.461,
+     -1.168
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.576,
+     -1.31
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.48,
+     -1.141
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.652,
+     -1.206
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.482,
+     -1.135
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.659,
+     -1.182
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.482,
+     -1.101
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.659,
+     -1.053
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.48,
+     -1.095
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.652,
+     -1.03
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.461,
+     -1.068
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.576,
+     -0.925
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.456,
+     -1.064
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.556,
+     -0.911
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.424,
+     -1.054
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.433,
+     -0.871
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.417,
+     -1.054
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.408,
+     -0.871
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.385,
+     -1.064
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.285,
+     -0.911
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.38,
+     -1.068
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.265,
+     -0.925
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.36,
+     -1.095
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.189,
+     -1.03
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.358,
+     -1.101
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.182,
+     -1.053
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.358,
+     -1.135
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.182,
+     -1.182
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.36,
+     -1.141
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.189,
+     -1.206
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.38,
+     -1.168
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.265,
+     -1.31
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.385,
+     -1.172
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.759,
+     0.285,
+     -1.325
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_5d2daa"
+    ],
+    "where": [
+     0.52,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.635
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_5d2daa"
+    ],
+    "where": [
+     0.84,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.635
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.556,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.586
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.799,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.472
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.566,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.586
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.729,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.446
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.794,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.006
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.417,
+     1.18
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.408,
+     0.997
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.423,
+     1.18
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.432,
+     0.997
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.455,
+     1.191
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.555,
+     1.037
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.46,
+     1.195
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.575,
+     1.052
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.48,
+     1.222
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.651,
+     1.156
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.482,
+     1.228
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.659,
+     1.18
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.482,
+     1.261
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.659,
+     1.309
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.48,
+     1.267
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.651,
+     1.333
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.46,
+     1.295
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.575,
+     1.437
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.455,
+     1.298
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.555,
+     1.452
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.423,
+     1.309
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.432,
+     1.492
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.417,
+     1.309
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.408,
+     1.492
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.385,
+     1.298
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.285,
+     1.452
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.38,
+     1.295
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.265,
+     1.437
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.36,
+     1.267
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.189,
+     1.333
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.358,
+     1.261
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.181,
+     1.309
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.358,
+     1.228
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.181,
+     1.18
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.36,
+     1.222
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.189,
+     1.156
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.38,
+     1.195
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.265,
+     1.052
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.385,
+     1.191
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.757,
+     0.285,
+     1.037
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_ef7282"
+    ],
+    "where": [
+     -0.536,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.635
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_ef7282"
+    ],
+    "where": [
+     -0.834,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.635
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.57,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.586
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.797,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.472
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.58,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.586
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.727,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.446
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.792,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.006
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.417,
+     1.18
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.408,
+     0.997
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.423,
+     1.18
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.432,
+     0.997
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.455,
+     1.191
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.555,
+     1.037
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.46,
+     1.195
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.575,
+     1.052
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.48,
+     1.222
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.651,
+     1.156
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.482,
+     1.228
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.659,
+     1.18
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.482,
+     1.261
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.659,
+     1.309
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.48,
+     1.267
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.651,
+     1.333
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.46,
+     1.295
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.575,
+     1.437
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.455,
+     1.298
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.555,
+     1.452
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.423,
+     1.309
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.432,
+     1.492
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.417,
+     1.309
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.408,
+     1.492
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.385,
+     1.298
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.285,
+     1.452
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.38,
+     1.295
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.265,
+     1.437
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.36,
+     1.267
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.189,
+     1.333
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.358,
+     1.261
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.181,
+     1.309
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.358,
+     1.228
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.181,
+     1.18
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.36,
+     1.222
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.189,
+     1.156
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.38,
+     1.195
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.265,
+     1.052
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.385,
+     1.191
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.755,
+     0.285,
+     1.037
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.23
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_23a23f"
+    ],
+    "where": [
+     0.55,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.635
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_23a23f"
+    ],
+    "where": [
+     0.829,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.635
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_09ec4c",
+     "body_530ee9"
+    ],
+    "where": [
+     -0.14,
+     0.635,
+     -2.289
+    ],
+    "measure": {
+     "view": "front",
+     "cells": 3,
+     "area_cm2": 27.0,
+     "extra_depth_m": 0.159
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.975,
+     0.205,
+     -1.964
+    ],
+    "measure": {
+     "view": "left",
+     "cells": 3,
+     "area_cm2": 27.0,
+     "extra_depth_m": 0.017
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.975,
+     0.285,
+     2.226
+    ],
+    "measure": {
+     "view": "left",
+     "cells": 1,
+     "area_cm2": 9.0,
+     "extra_depth_m": 0.218
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.975,
+     0.555,
+     -0.624
+    ],
+    "measure": {
+     "view": "left",
+     "cells": 1,
+     "area_cm2": 9.0,
+     "extra_depth_m": 1.57
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_09ec4c",
+     "body_530ee9",
+     "body_7832dd"
+    ],
+    "where": [
+     -0.975,
+     0.69,
+     0.681
+    ],
+    "measure": {
+     "view": "left",
+     "cells": 4,
+     "area_cm2": 36.0,
+     "extra_depth_m": 0.026
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.975,
+     0.873,
+     1.692
+    ],
+    "measure": {
+     "view": "left",
+     "cells": 5,
+     "area_cm2": 45.0,
+     "extra_depth_m": 0.001
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9",
+     "body_7832dd"
+    ],
+    "where": [
+     0.989,
+     0.225,
+     0.786
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 3,
+     "area_cm2": 27.0,
+     "extra_depth_m": 0.014
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.989,
+     0.285,
+     1.729
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 7,
+     "area_cm2": 63.0,
+     "extra_depth_m": 0.041
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.989,
+     0.225,
+     2.016
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 1,
+     "area_cm2": 9.0,
+     "extra_depth_m": 0.101
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.989,
+     0.309,
+     2.178
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 5,
+     "area_cm2": 45.0,
+     "extra_depth_m": 0.008
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9",
+     "body_7832dd"
+    ],
+    "where": [
+     0.989,
+     0.51,
+     2.016
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 2,
+     "area_cm2": 18.0,
+     "extra_depth_m": 0.01
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_09ec4c",
+     "body_530ee9"
+    ],
+    "where": [
+     0.989,
+     0.645,
+     -1.584
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 1,
+     "area_cm2": 9.0,
+     "extra_depth_m": 0.402
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.989,
+     0.705,
+     0.681
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 2,
+     "area_cm2": 18.0,
+     "extra_depth_m": 0.038
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.989,
+     0.795,
+     1.596
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 1,
+     "area_cm2": 9.0,
+     "extra_depth_m": 0.267
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_09ec4c",
+     "body_530ee9"
+    ],
+    "where": [
+     0.989,
+     0.868,
+     1.677
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 7,
+     "area_cm2": 63.0,
+     "extra_depth_m": 0.004
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9",
+     "body_7832dd"
+    ],
+    "where": [
+     -0.75,
+     1.125,
+     0.561
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 2,
+     "area_cm2": 18.0,
+     "extra_depth_m": 0.025
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.435,
+     1.125,
+     1.806
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 2,
+     "area_cm2": 18.0,
+     "extra_depth_m": 0.01
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_09ec4c",
+     "body_530ee9"
+    ],
+    "where": [
+     -0.39,
+     1.125,
+     1.836
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 1,
+     "area_cm2": 9.0,
+     "extra_depth_m": 0.291
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9",
+     "body_7832dd"
+    ],
+    "where": [
+     -0.29,
+     1.125,
+     1.886
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 3,
+     "area_cm2": 27.0,
+     "extra_depth_m": 0.009
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.045,
+     1.125,
+     1.296
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 2,
+     "area_cm2": 18.0,
+     "extra_depth_m": 0.001
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_09ec4c",
+     "body_530ee9"
+    ],
+    "where": [
+     0.29,
+     1.125,
+     1.886
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 3,
+     "area_cm2": 27.0,
+     "extra_depth_m": 0.009
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.414,
+     1.125,
+     1.806
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 5,
+     "area_cm2": 45.0,
+     "extra_depth_m": 0.026
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.75,
+     1.125,
+     0.591
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 2,
+     "area_cm2": 18.0,
+     "extra_depth_m": 0.028
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.78,
+     1.125,
+     0.666
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 1,
+     "area_cm2": 9.0,
+     "extra_depth_m": 0.075
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_09ec4c",
+     "body_530ee9",
+     "body_7832dd"
+    ],
+    "where": [
+     0.004,
+     0.901,
+     2.3
+    ],
+    "measure": {
+     "view": "rear",
+     "cells": 65,
+     "area_cm2": 585.0,
+     "extra_depth_m": 0.551
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.257,
+     0.315,
+     2.3
+    ],
+    "measure": {
+     "view": "rear",
+     "cells": 7,
+     "area_cm2": 63.0,
+     "extra_depth_m": 0.009
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.17,
+     0.28,
+     2.3
+    ],
+    "measure": {
+     "view": "rear",
+     "cells": 6,
+     "area_cm2": 54.0,
+     "extra_depth_m": 0.059
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.173,
+     0.278,
+     2.3
+    ],
+    "measure": {
+     "view": "rear",
+     "cells": 4,
+     "area_cm2": 36.0,
+     "extra_depth_m": 0.052
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.53,
+     0.835,
+     2.3
+    ],
+    "measure": {
+     "view": "rear",
+     "cells": 3,
+     "area_cm2": 27.0,
+     "extra_depth_m": 0.127
+    }
+   }
+  ]
+ },
+ "B": {
+  "seconds": 9.3,
+  "summary": [
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "severity": "defect",
+    "count": 123
+   },
+   {
+    "rule": "MF-R007",
+    "category": "stretched_triangles",
+    "severity": "warning",
+    "count": 8
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "severity": "defect",
+    "count": 29
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "severity": "note",
+    "count": 41
+   },
+   {
+    "rule": "MF-R012",
+    "category": "knife_edge",
+    "severity": "warning",
+    "count": 128
+   }
+  ],
+  "defects": 152,
+  "warnings": 136,
+  "repairs": [
+   {
+    "rule": "MF-R006",
+    "part": "body_09ec4c",
+    "loops_filled": 2,
+    "pieces_refused": 25
+   },
+   {
+    "rule": "MF-R006",
+    "part": "body_530ee9",
+    "loops_filled": 3,
+    "pieces_refused": 3
+   },
+   {
+    "rule": "MF-R006",
+    "part": "body_7832dd",
+    "loops_filled": 3,
+    "pieces_refused": 21
+   },
+   {
+    "rule": "MF-R006",
+    "part": "body_f182ba",
+    "loops_filled": 0,
+    "pieces_refused": 3
+   },
+   {
+    "rule": "MF-R006",
+    "part": "wheel_FL_e3ca74",
+    "loops_filled": 40,
+    "pieces_refused": 1
+   },
+   {
+    "rule": "MF-R006",
+    "part": "wheel_FR_ff7349",
+    "loops_filled": 40,
+    "pieces_refused": 1
+   },
+   {
+    "rule": "MF-R006",
+    "part": "wheel_RL_d4e2fe",
+    "loops_filled": 40,
+    "pieces_refused": 1
+   },
+   {
+    "rule": "MF-R006",
+    "part": "wheel_RR_56e9fc",
+    "loops_filled": 40,
+    "pieces_refused": 1
+   }
+  ],
+  "owner_review": [
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_23a23f"
+    ],
+    "where": [
+     0.55,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.635
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_23a23f"
+    ],
+    "where": [
+     0.829,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.635
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.57,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.586
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.797,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.472
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.58,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.586
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.727,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.446
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RR_56e9fc"
+    ],
+    "where": [
+     0.792,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.006
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_ef7282"
+    ],
+    "where": [
+     -0.536,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.635
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_ef7282"
+    ],
+    "where": [
+     -0.834,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.635
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.556,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.586
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.799,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.472
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.566,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.586
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.729,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.446
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_RL_d4e2fe"
+    ],
+    "where": [
+     -0.794,
+     0.42,
+     1.245
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.006
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_5d2daa"
+    ],
+    "where": [
+     0.52,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.635
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_5d2daa"
+    ],
+    "where": [
+     0.84,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.635
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.54,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.586
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.802,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.472
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.55,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.586
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.732,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.446
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FR_ff7349"
+    ],
+    "where": [
+     0.797,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.006
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_b4a595"
+    ],
+    "where": [
+     -0.556,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.635
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_b4a595"
+    ],
+    "where": [
+     -0.832,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.635
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.576,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.586
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.801,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.472
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.586,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 1.586
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.731,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.446
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "wheel_FL_e3ca74"
+    ],
+    "where": [
+     -0.796,
+     0.42,
+     -1.118
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.006
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.024,
+     0.567,
+     0.832
+    ],
+    "measure": {
+     "edges": 319,
+     "perimeter_m": 20.006
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.351,
+     1.011,
+     1.765
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.992
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.731,
+     0.594,
+     0.601
+    ],
+    "measure": {
+     "edges": 24,
+     "perimeter_m": 1.335
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.885,
+     0.838,
+     -0.604
+    ],
+    "measure": {
+     "edges": 8,
+     "perimeter_m": 0.502
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.01,
+     0.938,
+     1.134
+    ],
+    "measure": {
+     "edges": 51,
+     "perimeter_m": 3.459
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.754,
+     0.692,
+     -0.099
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.379
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.35,
+     1.03,
+     1.81
+    ],
+    "measure": {
+     "edges": 15,
+     "perimeter_m": 0.852
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.552,
+     0.619,
+     1.29
+    ],
+    "measure": {
+     "edges": 28,
+     "perimeter_m": 1.061
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.504,
+     0.321,
+     -0.975
+    ],
+    "measure": {
+     "edges": 23,
+     "perimeter_m": 0.984
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.033,
+     0.492,
+     -1.591
+    ],
+    "measure": {
+     "edges": 126,
+     "perimeter_m": 7.685
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.005,
+     0.656,
+     -1.644
+    ],
+    "measure": {
+     "edges": 60,
+     "perimeter_m": 2.963
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.724,
+     0.55,
+     -1.748
+    ],
+    "measure": {
+     "edges": 7,
+     "perimeter_m": 0.305
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.573,
+     1.033,
+     1.895
+    ],
+    "measure": {
+     "edges": 30,
+     "perimeter_m": 1.593
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.52,
+     0.684,
+     1.28
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.1
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.241,
+     0.989,
+     1.979
+    ],
+    "measure": {
+     "edges": 60,
+     "perimeter_m": 3.457
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.226,
+     0.698,
+     -1.349
+    ],
+    "measure": {
+     "edges": 7,
+     "perimeter_m": 0.387
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.685,
+     0.605,
+     1.94
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.022
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.682,
+     0.622,
+     1.944
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.07
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.665,
+     0.708,
+     0.789
+    ],
+    "measure": {
+     "edges": 5,
+     "perimeter_m": 0.313
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.017,
+     0.653,
+     -1.651
+    ],
+    "measure": {
+     "edges": 64,
+     "perimeter_m": 3.122
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.259,
+     0.574,
+     -1.617
+    ],
+    "measure": {
+     "edges": 14,
+     "perimeter_m": 0.597
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.257,
+     0.577,
+     -1.627
+    ],
+    "measure": {
+     "edges": 14,
+     "perimeter_m": 0.489
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.183,
+     0.636,
+     -1.781
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.149
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.073,
+     0.605,
+     -1.561
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.122
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.076,
+     0.596,
+     -1.575
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.064
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.01,
+     0.938,
+     1.134
+    ],
+    "measure": {
+     "edges": 51,
+     "perimeter_m": 3.459
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.508,
+     0.624,
+     1.306
+    ],
+    "measure": {
+     "edges": 23,
+     "perimeter_m": 1.074
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.704,
+     0.64,
+     0.69
+    ],
+    "measure": {
+     "edges": 44,
+     "perimeter_m": 2.134
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.085,
+     1.026,
+     2.024
+    ],
+    "measure": {
+     "edges": 120,
+     "perimeter_m": 5.796
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.35,
+     1.032,
+     1.81
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.851
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.734,
+     0.886,
+     1.839
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.139
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.646,
+     0.575,
+     0.681
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.138
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.589,
+     0.609,
+     1.971
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.055
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.074,
+     0.782,
+     -1.1
+    ],
+    "measure": {
+     "edges": 77,
+     "perimeter_m": 4.888
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.386,
+     0.6,
+     2.095
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.064
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.37,
+     0.6,
+     2.111
+    ],
+    "measure": {
+     "edges": 9,
+     "perimeter_m": 0.257
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.334,
+     0.597,
+     2.182
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.101
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.061,
+     0.919,
+     1.911
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.202
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.334,
+     0.962,
+     1.915
+    ],
+    "measure": {
+     "edges": 26,
+     "perimeter_m": 1.106
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.351,
+     1.013,
+     1.768
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.993
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.34,
+     0.588,
+     2.106
+    ],
+    "measure": {
+     "edges": 16,
+     "perimeter_m": 0.448
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.29,
+     0.59,
+     2.16
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.063
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.693,
+     0.61,
+     1.961
+    ],
+    "measure": {
+     "edges": 8,
+     "perimeter_m": 0.308
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.693,
+     0.635,
+     1.982
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.072
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.696,
+     0.595,
+     1.989
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.105
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.662,
+     0.611,
+     1.952
+    ],
+    "measure": {
+     "edges": 8,
+     "perimeter_m": 0.33
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.596,
+     0.573,
+     1.967
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.255
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.559,
+     0.605,
+     1.985
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.088
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.511,
+     0.695,
+     2.089
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.213
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.325,
+     0.576,
+     2.186
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.053
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     -0.32,
+     0.59,
+     2.171
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.109
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.302,
+     0.571,
+     2.167
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.048
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.43,
+     0.593,
+     2.065
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.075
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.505,
+     0.606,
+     1.269
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.086
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.501,
+     0.579,
+     1.261
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.436
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.513,
+     0.623,
+     1.259
+    ],
+    "measure": {
+     "edges": 7,
+     "perimeter_m": 0.177
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.617,
+     0.601,
+     1.979
+    ],
+    "measure": {
+     "edges": 14,
+     "perimeter_m": 0.429
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.019,
+     0.383,
+     0.739
+    ],
+    "measure": {
+     "edges": 473,
+     "perimeter_m": 25.457
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.495,
+     0.573,
+     1.291
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.29
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.506,
+     0.586,
+     1.23
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.146
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.549,
+     0.618,
+     1.287
+    ],
+    "measure": {
+     "edges": 30,
+     "perimeter_m": 1.097
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.51,
+     0.618,
+     1.263
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.159
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.54,
+     0.645,
+     2.035
+    ],
+    "measure": {
+     "edges": 10,
+     "perimeter_m": 0.376
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.589,
+     0.609,
+     1.971
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.055
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.596,
+     0.573,
+     1.967
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.255
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.257,
+     0.577,
+     -1.627
+    ],
+    "measure": {
+     "edges": 14,
+     "perimeter_m": 0.489
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.259,
+     0.574,
+     -1.617
+    ],
+    "measure": {
+     "edges": 14,
+     "perimeter_m": 0.597
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.228,
+     0.581,
+     -1.762
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.118
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.696,
+     0.526,
+     0.611
+    ],
+    "measure": {
+     "edges": 26,
+     "perimeter_m": 1.449
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.791,
+     0.581,
+     0.673
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.314
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.021,
+     1.014,
+     1.974
+    ],
+    "measure": {
+     "edges": 102,
+     "perimeter_m": 4.776
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.641,
+     0.712,
+     2.017
+    ],
+    "measure": {
+     "edges": 17,
+     "perimeter_m": 0.756
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.679,
+     0.714,
+     0.682
+    ],
+    "measure": {
+     "edges": 21,
+     "perimeter_m": 0.88
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.58,
+     0.673,
+     0.723
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.109
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.367,
+     1.093,
+     1.874
+    ],
+    "measure": {
+     "edges": 5,
+     "perimeter_m": 0.171
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.183,
+     0.636,
+     -1.781
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.149
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.073,
+     0.605,
+     -1.561
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.122
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.076,
+     0.596,
+     -1.575
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.064
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.324,
+     0.577,
+     -1.574
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.128
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.829,
+     0.846,
+     -0.631
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.272
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.655,
+     0.621,
+     1.942
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.074
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.342,
+     1.07,
+     1.813
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.243
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.215,
+     0.614,
+     -1.76
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.169
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.193,
+     0.607,
+     -1.794
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.111
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.165,
+     0.619,
+     -1.78
+    ],
+    "measure": {
+     "edges": 8,
+     "perimeter_m": 0.325
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.358,
+     1.033,
+     1.709
+    ],
+    "measure": {
+     "edges": 4,
+     "perimeter_m": 0.157
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.734,
+     0.886,
+     1.839
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.139
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_f182ba"
+    ],
+    "where": [
+     0.892,
+     0.837,
+     -0.601
+    ],
+    "measure": {
+     "edges": 8,
+     "perimeter_m": 0.439
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_f182ba"
+    ],
+    "where": [
+     -0.88,
+     0.851,
+     -0.576
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.208
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_f182ba"
+    ],
+    "where": [
+     -0.724,
+     0.55,
+     -1.748
+    ],
+    "measure": {
+     "edges": 7,
+     "perimeter_m": 0.305
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_f182ba"
+    ],
+    "where": [
+     0.754,
+     0.692,
+     -0.099
+    ],
+    "measure": {
+     "edges": 6,
+     "perimeter_m": 0.379
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_f182ba"
+    ],
+    "where": [
+     0.72,
+     0.544,
+     -1.749
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.05
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_f182ba"
+    ],
+    "where": [
+     0.727,
+     0.573,
+     -1.717
+    ],
+    "measure": {
+     "edges": 3,
+     "perimeter_m": 0.078
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_b1bc26"
+    ],
+    "where": [
+     0.603,
+     0.663,
+     2.01
+    ],
+    "measure": {
+     "edges": 20,
+     "perimeter_m": 0.705
+    }
+   },
+   {
+    "rule": "MF-R006",
+    "category": "open_boundary",
+    "parts": [
+     "body_b1bc26"
+    ],
+    "where": [
+     -0.612,
+     0.673,
+     2.023
+    ],
+    "measure": {
+     "edges": 21,
+     "perimeter_m": 0.746
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_09ec4c",
+     "body_530ee9"
+    ],
+    "where": [
+     -0.14,
+     0.635,
+     -2.289
+    ],
+    "measure": {
+     "view": "front",
+     "cells": 3,
+     "area_cm2": 27.0,
+     "extra_depth_m": 0.159
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.975,
+     0.205,
+     -1.964
+    ],
+    "measure": {
+     "view": "left",
+     "cells": 3,
+     "area_cm2": 27.0,
+     "extra_depth_m": 0.017
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.975,
+     0.285,
+     2.226
+    ],
+    "measure": {
+     "view": "left",
+     "cells": 1,
+     "area_cm2": 9.0,
+     "extra_depth_m": 0.218
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.975,
+     0.555,
+     -0.624
+    ],
+    "measure": {
+     "view": "left",
+     "cells": 1,
+     "area_cm2": 9.0,
+     "extra_depth_m": 1.57
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_09ec4c",
+     "body_530ee9",
+     "body_7832dd"
+    ],
+    "where": [
+     -0.975,
+     0.69,
+     0.681
+    ],
+    "measure": {
+     "view": "left",
+     "cells": 4,
+     "area_cm2": 36.0,
+     "extra_depth_m": 0.026
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.975,
+     0.873,
+     1.692
+    ],
+    "measure": {
+     "view": "left",
+     "cells": 5,
+     "area_cm2": 45.0,
+     "extra_depth_m": 0.001
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9",
+     "body_7832dd"
+    ],
+    "where": [
+     0.989,
+     0.225,
+     0.786
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 3,
+     "area_cm2": 27.0,
+     "extra_depth_m": 0.014
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.989,
+     0.285,
+     1.729
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 7,
+     "area_cm2": 63.0,
+     "extra_depth_m": 0.041
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.989,
+     0.225,
+     2.016
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 1,
+     "area_cm2": 9.0,
+     "extra_depth_m": 0.101
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.989,
+     0.309,
+     2.178
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 5,
+     "area_cm2": 45.0,
+     "extra_depth_m": 0.008
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9",
+     "body_7832dd"
+    ],
+    "where": [
+     0.989,
+     0.51,
+     2.016
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 2,
+     "area_cm2": 18.0,
+     "extra_depth_m": 0.01
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_09ec4c",
+     "body_530ee9"
+    ],
+    "where": [
+     0.989,
+     0.645,
+     -1.584
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 1,
+     "area_cm2": 9.0,
+     "extra_depth_m": 0.402
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.989,
+     0.705,
+     0.681
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 2,
+     "area_cm2": 18.0,
+     "extra_depth_m": 0.038
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.989,
+     0.795,
+     1.596
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 1,
+     "area_cm2": 9.0,
+     "extra_depth_m": 0.267
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_09ec4c",
+     "body_530ee9"
+    ],
+    "where": [
+     0.989,
+     0.868,
+     1.677
+    ],
+    "measure": {
+     "view": "right",
+     "cells": 7,
+     "area_cm2": 63.0,
+     "extra_depth_m": 0.004
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9",
+     "body_7832dd"
+    ],
+    "where": [
+     -0.75,
+     1.125,
+     0.561
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 2,
+     "area_cm2": 18.0,
+     "extra_depth_m": 0.025
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     -0.435,
+     1.125,
+     1.806
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 2,
+     "area_cm2": 18.0,
+     "extra_depth_m": 0.01
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_09ec4c",
+     "body_530ee9"
+    ],
+    "where": [
+     -0.39,
+     1.125,
+     1.836
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 1,
+     "area_cm2": 9.0,
+     "extra_depth_m": 0.291
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9",
+     "body_7832dd"
+    ],
+    "where": [
+     -0.29,
+     1.125,
+     1.886
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 3,
+     "area_cm2": 27.0,
+     "extra_depth_m": 0.009
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_09ec4c"
+    ],
+    "where": [
+     0.045,
+     1.125,
+     1.296
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 2,
+     "area_cm2": 18.0,
+     "extra_depth_m": 0.001
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_09ec4c",
+     "body_530ee9"
+    ],
+    "where": [
+     0.29,
+     1.125,
+     1.886
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 3,
+     "area_cm2": 27.0,
+     "extra_depth_m": 0.009
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.414,
+     1.125,
+     1.806
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 5,
+     "area_cm2": 45.0,
+     "extra_depth_m": 0.026
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.75,
+     1.125,
+     0.591
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 2,
+     "area_cm2": 18.0,
+     "extra_depth_m": 0.028
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.78,
+     1.125,
+     0.666
+    ],
+    "measure": {
+     "view": "top",
+     "cells": 1,
+     "area_cm2": 9.0,
+     "extra_depth_m": 0.075
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_09ec4c",
+     "body_530ee9",
+     "body_7832dd"
+    ],
+    "where": [
+     0.004,
+     0.901,
+     2.3
+    ],
+    "measure": {
+     "view": "rear",
+     "cells": 65,
+     "area_cm2": 585.0,
+     "extra_depth_m": 0.551
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.257,
+     0.315,
+     2.3
+    ],
+    "measure": {
+     "view": "rear",
+     "cells": 7,
+     "area_cm2": 63.0,
+     "extra_depth_m": 0.009
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     -0.17,
+     0.28,
+     2.3
+    ],
+    "measure": {
+     "view": "rear",
+     "cells": 6,
+     "area_cm2": 54.0,
+     "extra_depth_m": 0.059
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_7832dd"
+    ],
+    "where": [
+     0.173,
+     0.278,
+     2.3
+    ],
+    "measure": {
+     "view": "rear",
+     "cells": 4,
+     "area_cm2": 36.0,
+     "extra_depth_m": 0.052
+    }
+   },
+   {
+    "rule": "MF-R011",
+    "category": "gap_pocket",
+    "parts": [
+     "body_530ee9"
+    ],
+    "where": [
+     0.53,
+     0.835,
+     2.3
+    ],
+    "measure": {
+     "view": "rear",
+     "cells": 3,
+     "area_cm2": 27.0,
+     "extra_depth_m": 0.127
+    }
+   }
+  ]
+ },
+ "mesh_metrics": {
+  "open_edges": {
+   "A": 4355,
+   "B": 3673
+  },
+  "knife_edges": {
+   "A": 215,
+   "B": 215
+  },
+  "degenerate": {
+   "A": 0,
+   "B": 0
+  },
+  "needles": {
+   "A": 384,
+   "B": 385
+  }
+ },
+ "parts_worse_by_metric": [
+  {
+   "part": "body_7832dd",
+   "metric": "needles",
+   "A": 148,
+   "B": 149
+  }
+ ],
+ "defects_prevented": [],
+ "defects_reduced": [
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_530ee9"
+   ],
+   "count_A": 20,
+   "count_B": 19
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_FL_e3ca74"
+   ],
+   "count_A": 45,
+   "count_B": 5
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_FR_ff7349"
+   ],
+   "count_A": 45,
+   "count_B": 5
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_RL_d4e2fe"
+   ],
+   "count_A": 45,
+   "count_B": 5
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "wheel_RR_56e9fc"
+   ],
+   "count_A": 45,
+   "count_B": 5
+  }
+ ],
+ "new_in_B": [
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_09ec4c"
+   ],
+   "severity": "defect",
+   "count_A": 32,
+   "count_B": 38
+  },
+  {
+   "rule": "MF-R006",
+   "category": "open_boundary",
+   "parts": [
+    "body_7832dd"
+   ],
+   "severity": "defect",
+   "count_A": 27,
+   "count_B": 30
+  }
+ ],
+ "parts_changed": [
+  {
+   "part": "body_7832dd",
+   "max_shift_mm": 0.0,
+   "p95_shift_mm": 0.0
+  },
+  {
+   "part": "body_09ec4c",
+   "max_shift_mm": 0.0,
+   "p95_shift_mm": 0.0
+  },
+  {
+   "part": "body_530ee9",
+   "max_shift_mm": 0.0,
+   "p95_shift_mm": 0.0
+  },
+  {
+   "part": "wheel_FL_e3ca74",
+   "max_shift_mm": 0.0,
+   "p95_shift_mm": 0.0
+  },
+  {
+   "part": "wheel_FR_ff7349",
+   "max_shift_mm": 0.0,
+   "p95_shift_mm": 0.0
+  },
+  {
+   "part": "wheel_RL_d4e2fe",
+   "max_shift_mm": 0.0,
+   "p95_shift_mm": 0.0
+  },
+  {
+   "part": "wheel_RR_56e9fc",
+   "max_shift_mm": 0.0,
+   "p95_shift_mm": 0.0
+  }
+ ],
+ "silhouette_iou_vs_input": {
+  "A": {
+   "front": 1.0,
+   "side": 1.0,
+   "top": 1.0
+  },
+  "B": {
+   "front": 1.0,
+   "side": 1.0,
+   "top": 1.0
+  }
+ },
+ "triangles": {
+  "A": 23393,
+  "B": 23727
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "id": "COR-018",
+ "title": "Roof lights 5-11 cm off their marks",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "C5",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Edgar 20:45Z \"very close, but not approved\", eight items (3)",
+ "requested_result": "on marks",
+ "defect_category": "proportions",
+ "affected_geometry": [
+  "light_roof*"
+ ],
+ "root_cause": {
+  "text": "placed on old roof",
+  "established": true
+ },
+ "before_after": {
+  "cm": [
+   [
+    7.1,
+    1.1
+   ],
+   [
+    10.4,
+    1.7
+   ],
+   [
+    11.0,
+    1.3
+   ]
+  ]
+ },
+ "classification": "f350_specific",
+ "rule_ids": [],
+ "rule_change": "landmark gate",
+ "test_f350": "C6 doc",
+ "test_unseen": null,
+ "confidence": "high",
+ "applicability": "F-350",
+ "limitations": "",
+ "sources": [
+  "docs/F350_C6.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}
