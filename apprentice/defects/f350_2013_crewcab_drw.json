@@ -1,0 +1,1435 @@
+{
+ "asset": "f350_2013_crewcab_drw",
+ "schema": "birco-defect-register-1",
+ "statuses": [
+  "OPEN",
+  "FIXED_AWAITING_REVIEW",
+  "VERIFIED",
+  "REGRESSED"
+ ],
+ "status_rule": "VERIFIED only from an owner message id in verified_by. FIXED_AWAITING_REVIEW only when a candidate set out to fix the defect (its change log names the id) and every check passes. Any FIXED or VERIFIED defect whose check fails again is REGRESSED and blocks the candidate.",
+ "reference_candidate": "evidence/f350_correction/c6/f350_candidate_C6.glb",
+ "asymmetric": [
+  "wiper*",
+  "antenna",
+  "exhaust*"
+ ],
+ "exceptions": [],
+ "defects": [
+  {
+   "id": "F350-D001",
+   "title": "Running boards: slots and see-throughs between board, brackets, sill and underside",
+   "owner_area": "running boards",
+   "components": [
+    "step_L*",
+    "step_R*",
+    "body_3cd43a",
+    "underside"
+   ],
+   "related_corrections": [
+    "COR-009"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-05 00:17Z \"STOP RECURRING DEFECTS\" (thread message cmsg_01Azvr5rQWivMq2efv9goowz91wFTuFK47um3EHjZ5iPEd)"
+   ],
+   "claimed_fixed_in": [],
+   "baseline_version": "C7",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Each board hangs on its brackets; every bracket top meets the cab sill or frame with no visible gap, and nothing shows through between board, brackets and body from the side. Board length and position stay as traced (no new dimensions).",
+   "checks": [
+    {
+     "what": "side gaps around the boards",
+     "metric": "area_cm2",
+     "max": 0,
+     "critical": true,
+     "mirror_x": true,
+     "rule": "MF-R011",
+     "region": [
+      [
+       0.7,
+       -0.15,
+       0.55
+      ],
+      [
+       1.5,
+       0.25,
+       2.95
+      ]
+     ],
+     "parts": [
+      "step_"
+     ],
+     "views": [
+      "left",
+      "right"
+     ],
+     "severity": [
+      "defect"
+     ]
+    },
+    {
+     "what": "needle triangles on the boards",
+     "metric": "needles",
+     "max": 0,
+     "critical": false,
+     "mirror_x": true,
+     "parts": [
+      "step_"
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D002",
+   "title": "Underbody protrusions, overlaps and loose parts",
+   "owner_area": "underbody protrusions",
+   "components": [
+    "underside",
+    "exhaust*",
+    "well_liner_L_0",
+    "well_liner_R_0"
+   ],
+   "related_corrections": [
+    "COR-024",
+    "COR-029"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-05 00:17Z \"STOP RECURRING DEFECTS\" (thread message cmsg_01Azvr5rQWivMq2efv9goowz91wFTuFK47um3EHjZ5iPEd)"
+   ],
+   "claimed_fixed_in": [],
+   "baseline_version": "C7",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "The underside stays above and inboard of the sills, so it is not seen from the side; the exhaust hangs from the underside without running through it; well liners and tailpipe touch what they mount to.",
+   "checks": [
+    {
+     "what": "exhaust or underside overlap depth",
+     "metric": "depth_mm",
+     "max": 12,
+     "critical": true,
+     "mirror_x": false,
+     "rule": "MF-R009",
+     "parts": [
+      "exhaust",
+      "underside"
+     ],
+     "severity": [
+      "defect"
+     ]
+    },
+    {
+     "what": "detached exhaust or well liner",
+     "metric": "count",
+     "max": 0,
+     "critical": true,
+     "mirror_x": false,
+     "rule": "MF-R016",
+     "parts": [
+      "exhaust",
+      "well_liner"
+     ]
+    },
+    {
+     "what": "gaps under the body seen from the sides and rear",
+     "metric": "area_cm2",
+     "max": 0,
+     "critical": true,
+     "mirror_x": true,
+     "rule": "MF-R011",
+     "region": [
+      [
+       0.0,
+       -0.5,
+       -1.2
+      ],
+      [
+       1.5,
+       0.25,
+       5.8
+      ]
+     ],
+     "parts": [
+      "underside"
+     ],
+     "views": [
+      "left",
+      "right",
+      "rear"
+     ],
+     "severity": [
+      "defect"
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "verified_by": null,
+   "notes": "C6 notes already listed the 54.8 mm exhaust overlap as \"not on your list, left alone\"."
+  },
+  {
+   "id": "F350-D003",
+   "title": "Roof corners: folded faces at the windshield header and cab back corners",
+   "owner_area": "roof corners",
+   "components": [
+    "body_3cd43a",
+    "window_frames"
+   ],
+   "related_corrections": [
+    "COR-016",
+    "COR-028"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-05 00:17Z \"STOP RECURRING DEFECTS\" (thread message cmsg_01Azvr5rQWivMq2efv9goowz91wFTuFK47um3EHjZ5iPEd)"
+   ],
+   "claimed_fixed_in": [],
+   "baseline_version": "C7",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Roof edge runs as one smooth radius into the header, the A-pillar tops and the cab back, with no faces folded back on themselves.",
+   "checks": [
+    {
+     "what": "folded edges along the roof edge",
+     "metric": "knife_length_m",
+     "max": 0.0,
+     "critical": true,
+     "mirror_x": true,
+     "region": [
+      [
+       0.1,
+       1.38,
+       0.4
+      ],
+      [
+       1.05,
+       1.62,
+       3.0
+      ]
+     ],
+     "parts": [
+      "body",
+      "window_frames"
+     ],
+     "tol": 0.005
+    }
+   ],
+   "status": "OPEN",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D004",
+   "title": "Windshield, A-pillars and cowl: folded faces, seal gap",
+   "owner_area": "windshield and A-pillars",
+   "components": [
+    "body_3cd43a",
+    "windshield_glass",
+    "windshield_seal",
+    "window_frames",
+    "hood_0"
+   ],
+   "related_corrections": [
+    "COR-016",
+    "COR-028"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-04 20:45Z item 1",
+    "Edgar 2026-11-04 21:42Z P2",
+    "Edgar 2026-11-05 00:17Z \"STOP RECURRING DEFECTS\" (thread message cmsg_01Azvr5rQWivMq2efv9goowz91wFTuFK47um3EHjZ5iPEd)"
+   ],
+   "claimed_fixed_in": [
+    "C6 (position and curvature)"
+   ],
+   "baseline_version": "C6",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Windshield keeps the C6 curvature and corners. Glass, seal, pillars, roof and cowl meet along shared edges: no folded faces, no oversized triangles, no gap between hood and seal.",
+   "checks": [
+    {
+     "what": "folded edges on pillars, glass and seal",
+     "metric": "knife_length_m",
+     "max": 0.0,
+     "critical": true,
+     "mirror_x": true,
+     "region": [
+      [
+       0.1,
+       0.7,
+       0.45
+      ],
+      [
+       1.05,
+       1.38,
+       1.25
+      ]
+     ],
+     "parts": [
+      "body",
+      "windshield",
+      "window_frames"
+     ],
+     "tol": 0.005
+    },
+    {
+     "what": "hood to windshield seal gap",
+     "metric": "area_cm2",
+     "max": 0,
+     "critical": true,
+     "mirror_x": true,
+     "rule": "MF-R011",
+     "region": [
+      [
+       0.0,
+       0.95,
+       -1.5
+      ],
+      [
+       0.9,
+       1.1,
+       1.5
+      ]
+     ],
+     "parts": [
+      "windshield_seal"
+     ],
+     "views": [
+      "front"
+     ],
+     "severity": [
+      "defect"
+     ]
+    },
+    {
+     "what": "cowl gap from above",
+     "metric": "area_cm2",
+     "max": 0,
+     "critical": true,
+     "mirror_x": true,
+     "rule": "MF-R011",
+     "region": [
+      [
+       0.0,
+       0.0,
+       0.33
+      ],
+      [
+       0.95,
+       2.0,
+       0.55
+      ]
+     ],
+     "views": [
+      "top"
+     ],
+     "severity": [
+      "defect"
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D005",
+   "title": "Mirror mounts: open pockets between mirror feet and doors",
+   "owner_area": "mirror mounts",
+   "components": [
+    "mirror_L_*",
+    "mirror_R_*",
+    "body_3cd43a"
+   ],
+   "related_corrections": [
+    "COR-023",
+    "COR-029"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-04 20:45Z item 6",
+    "Edgar 2026-11-04 21:42Z P3",
+    "Edgar 2026-11-05 00:17Z \"STOP RECURRING DEFECTS\" (thread message cmsg_01Azvr5rQWivMq2efv9goowz91wFTuFK47um3EHjZ5iPEd)"
+   ],
+   "claimed_fixed_in": [
+    "C6 (rebuilt from photo traces)"
+   ],
+   "baseline_version": "C6",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Each mirror foot sits on the door skin along a shared contact face; arms and housing as traced in both photos; no open pocket behind the foot.",
+   "checks": [
+    {
+     "what": "pockets at the mirror mounts",
+     "metric": "area_cm2",
+     "max": 0,
+     "critical": true,
+     "mirror_x": true,
+     "rule": "MF-R011",
+     "parts": [
+      "mirror"
+     ],
+     "severity": [
+      "defect"
+     ]
+    },
+    {
+     "what": "detached mirror parts",
+     "metric": "count",
+     "max": 0,
+     "critical": true,
+     "mirror_x": false,
+     "rule": "MF-R016",
+     "parts": [
+      "mirror"
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D006",
+   "title": "Cab to camper shell transition: folded cab back corners, overlap",
+   "owner_area": "cab-to-camper transition",
+   "components": [
+    "body_3cd43a",
+    "camper_shell",
+    "cab_glass",
+    "light_brake3*"
+   ],
+   "related_corrections": [
+    "COR-019"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-04 20:45Z item 4",
+    "Edgar 2026-11-05 00:17Z \"STOP RECURRING DEFECTS\" (thread message cmsg_01Azvr5rQWivMq2efv9goowz91wFTuFK47um3EHjZ5iPEd)"
+   ],
+   "claimed_fixed_in": [
+    "C6 (filler part removed)"
+   ],
+   "baseline_version": "C6",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Cab back and shell front are separate, closed panels with an even gap (the gap itself is intended); cab back corners are clean radii; nothing runs into the cab glass.",
+   "checks": [
+    {
+     "what": "folded edges on the cab back corners",
+     "metric": "knife_length_m",
+     "max": 0.0,
+     "critical": true,
+     "mirror_x": true,
+     "region": [
+      [
+       0.0,
+       0.3,
+       2.65
+      ],
+      [
+       1.05,
+       1.62,
+       3.0
+      ]
+     ],
+     "parts": [
+      "body"
+     ],
+     "tol": 0.005
+    },
+    {
+     "what": "overlaps at the cab glass or shell",
+     "metric": "depth_mm",
+     "max": 12,
+     "critical": true,
+     "mirror_x": false,
+     "rule": "MF-R009",
+     "parts": [
+      "cab_glass",
+      "camper_shell"
+     ],
+     "severity": [
+      "defect"
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D007",
+   "title": "Door and window interfaces: folded frame edges, door skin showing through the door glass (V shape)",
+   "owner_area": "door/window interfaces",
+   "components": [
+    "window_frames",
+    "cab_glass",
+    "body_3cd43a",
+    "door_trim"
+   ],
+   "related_corrections": [
+    "COR-016",
+    "COR-025"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-05 00:17Z \"STOP RECURRING DEFECTS\" (thread message cmsg_01Azvr5rQWivMq2efv9goowz91wFTuFK47um3EHjZ5iPEd)"
+   ],
+   "claimed_fixed_in": [],
+   "baseline_version": "C7",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Window frames follow the door openings and the A-pillar line; the door skin around the front windows is smooth, with no fan of thin triangles; no folded frame edges.",
+   "checks": [
+    {
+     "what": "folded window frame edges",
+     "metric": "knife_length_m",
+     "max": 0.0,
+     "critical": true,
+     "mirror_x": true,
+     "region": [
+      [
+       0.8,
+       0.85,
+       0.5
+      ],
+      [
+       1.06,
+       1.5,
+       2.9
+      ]
+     ],
+     "parts": [
+      "window_frames",
+      "cab_glass",
+      "door_trim"
+     ],
+     "tol": 0.005
+    },
+    {
+     "what": "thin triangles in the front door window area",
+     "metric": "needles",
+     "max": 0,
+     "critical": true,
+     "mirror_x": true,
+     "region": [
+      [
+       0.85,
+       0.95,
+       0.65
+      ],
+      [
+       1.06,
+       1.45,
+       1.6
+      ]
+     ],
+     "parts": [
+      "body"
+     ]
+    },
+    {
+     "what": "door skin lying on the door glass (coincident surfaces)",
+     "rule": "MF-R017",
+     "metric": "area_cm2",
+     "max": 0,
+     "critical": true,
+     "mirror_x": true,
+     "region": [
+      [
+       0.75,
+       0.9,
+       0.5
+      ],
+      [
+       1.1,
+       1.55,
+       2.95
+      ]
+     ],
+     "parts": [
+      "body",
+      "cab_glass"
+     ],
+     "parts_mode": "all",
+     "severity": [
+      "defect"
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D008",
+   "title": "Front bumper corners: folded end caps and pockets beside the flares",
+   "owner_area": "front bumper corners",
+   "components": [
+    "bumper_F_0",
+    "bumper_F_upstand_L",
+    "bumper_F_upstand_R",
+    "flare_FL",
+    "flare_FR",
+    "body_fender_close_L",
+    "body_fender_close_R"
+   ],
+   "related_corrections": [
+    "COR-015",
+    "COR-020",
+    "COR-022"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-04 20:45Z item 5",
+    "Edgar 2026-11-05 00:17Z \"STOP RECURRING DEFECTS\" (thread message cmsg_01Azvr5rQWivMq2efv9goowz91wFTuFK47um3EHjZ5iPEd)"
+   ],
+   "claimed_fixed_in": [
+    "C6 (fascia corner behind bumper)"
+   ],
+   "baseline_version": "C6",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Bumper ends are closed, clean caps that stop at the flare line as traced; no pocket between bumper end, flare and fender.",
+   "checks": [
+    {
+     "what": "folded edges on the bumper ends",
+     "metric": "knife_length_m",
+     "max": 0.0,
+     "critical": true,
+     "mirror_x": true,
+     "region": [
+      [
+       0.8,
+       -0.15,
+       -1.15
+      ],
+      [
+       1.25,
+       0.65,
+       -0.3
+      ]
+     ],
+     "parts": [
+      "bumper_F"
+     ],
+     "tol": 0.005
+    },
+    {
+     "what": "pockets at the bumper ends",
+     "metric": "area_cm2",
+     "max": 0,
+     "critical": true,
+     "mirror_x": true,
+     "rule": "MF-R011",
+     "region": [
+      [
+       0.8,
+       -0.2,
+       -1.2
+      ],
+      [
+       1.4,
+       0.65,
+       -0.3
+      ]
+     ],
+     "parts": [
+      "bumper_F"
+     ],
+     "views": [
+      "left",
+      "right"
+     ],
+     "severity": [
+      "defect"
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D009",
+   "title": "Strips and triangles above the headlights (hood front corners, lamp tops)",
+   "owner_area": "headlights (C7 P1)",
+   "components": [
+    "hood_0",
+    "grille_shroud_0",
+    "light_head_L_1",
+    "light_head_R_1",
+    "lamp_surround_L_1",
+    "lamp_surround_R_1"
+   ],
+   "related_corrections": [
+    "COR-006",
+    "COR-027"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-04 21:42Z P1"
+   ],
+   "claimed_fixed_in": [],
+   "baseline_version": "C6",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Hood front edge, fender tops, lamp tops and grille surround share one boundary curve; no projecting strips or triangles.",
+   "checks": [
+    {
+     "what": "folded edges above the lamps",
+     "metric": "knife_length_m",
+     "max": 0.0,
+     "critical": true,
+     "mirror_x": true,
+     "region": [
+      [
+       0.15,
+       0.74,
+       -0.76
+      ],
+      [
+       1.0,
+       0.92,
+       -0.3
+      ]
+     ],
+     "parts": [
+      "hood",
+      "grille_shroud",
+      "light_head",
+      "lamp_surround"
+     ],
+     "tol": 0.005
+    }
+   ],
+   "status": "OPEN",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D010",
+   "title": "Hood to fender top seams open from above",
+   "owner_area": "hood/fender seams",
+   "components": [
+    "hood_0",
+    "fender_top_L_0",
+    "fender_top_R_0",
+    "body_a74ea7"
+   ],
+   "related_corrections": [
+    "COR-004"
+   ],
+   "owner_reports": [
+    "Edgar (Candidate C review) open seams",
+    "Edgar 2026-11-04 21:42Z P1"
+   ],
+   "claimed_fixed_in": [
+    "Cleaned (COR-004)"
+   ],
+   "baseline_version": "C",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Hood and fender tops meet along a shared shut line with a narrow, even gap and nothing visible through it.",
+   "checks": [
+    {
+     "what": "slots along the hood to fender seams",
+     "metric": "area_cm2",
+     "max": 0,
+     "critical": true,
+     "mirror_x": true,
+     "rule": "MF-R011",
+     "region": [
+      [
+       0.55,
+       0.0,
+       -0.5
+      ],
+      [
+       0.98,
+       2.0,
+       0.3
+      ]
+     ],
+     "parts": [
+      "fender_top",
+      "hood"
+     ],
+     "views": [
+      "top"
+     ],
+     "severity": [
+      "defect"
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D011",
+   "title": "Open space between the front bumper and the body under the grille",
+   "owner_area": "found by checks",
+   "components": [
+    "bumper_F_0",
+    "body_3cd43a",
+    "body_a74ea7"
+   ],
+   "related_corrections": [],
+   "owner_reports": [],
+   "claimed_fixed_in": [],
+   "baseline_version": "C7",
+   "owner_screenshots": [],
+   "screenshot_note": "none (found by the checks)",
+   "origin": "checks",
+   "expected_geometry": "Unknown: the real truck may have an open lower intake here. Owner to judge; no change without a photo reason.",
+   "checks": [
+    {
+     "what": "see-through under the grille",
+     "metric": "area_cm2",
+     "max": 0,
+     "critical": false,
+     "mirror_x": true,
+     "rule": "MF-R011",
+     "region": [
+      [
+       0.0,
+       0.25,
+       -1.5
+      ],
+      [
+       0.65,
+       0.45,
+       0.0
+      ]
+     ],
+     "parts": [
+      "bumper_F_0"
+     ],
+     "views": [
+      "front"
+     ],
+     "severity": [
+      "defect"
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D020",
+   "title": "Hood front slit (closed in C7)",
+   "owner_area": "hood front edge",
+   "components": [
+    "grille_shroud_0",
+    "hood_0"
+   ],
+   "related_corrections": [
+    "COR-005"
+   ],
+   "owner_reports": [
+    "Edgar (Candidate C review)",
+    "Edgar 2026-11-04 21:42Z P1"
+   ],
+   "claimed_fixed_in": [
+    "C7"
+   ],
+   "baseline_version": "C7",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Hood front edge closes against the grille surround: nothing visible through it from the front.",
+   "checks": [
+    {
+     "what": "see-through at the hood front edge",
+     "metric": "area_cm2",
+     "max": 0,
+     "critical": true,
+     "mirror_x": true,
+     "rule": "MF-R011",
+     "region": [
+      [
+       0.3,
+       0.78,
+       -1.5
+      ],
+      [
+       0.66,
+       0.92,
+       0.0
+      ]
+     ],
+     "views": [
+      "front"
+     ],
+     "severity": [
+      "defect"
+     ]
+    }
+   ],
+   "status": "FIXED_AWAITING_REVIEW",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D021",
+   "title": "Lamp, hood and fender corner hole (closed in C7)",
+   "owner_area": "headlight corners",
+   "components": [
+    "body_lamp_close_L",
+    "body_lamp_close_R",
+    "fender_top_L_0",
+    "fender_top_R_0"
+   ],
+   "related_corrections": [
+    "COR-027"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-04 21:42Z P1"
+   ],
+   "claimed_fixed_in": [
+    "C7"
+   ],
+   "baseline_version": "C7",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Closed corner between lamp top, hood and fender.",
+   "checks": [
+    {
+     "what": "hole at the lamp corner",
+     "metric": "area_cm2",
+     "max": 0,
+     "critical": true,
+     "mirror_x": true,
+     "rule": "MF-R011",
+     "region": [
+      [
+       0.84,
+       0.78,
+       -1.5
+      ],
+      [
+       0.99,
+       0.92,
+       0.0
+      ]
+     ],
+     "views": [
+      "front"
+     ],
+     "severity": [
+      "defect"
+     ]
+    }
+   ],
+   "status": "FIXED_AWAITING_REVIEW",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D022",
+   "title": "Slot under each headlamp (closed in C6)",
+   "owner_area": "headlights",
+   "components": [
+    "light_head_L*",
+    "light_head_R*",
+    "bumper_F_0"
+   ],
+   "related_corrections": [
+    "COR-020"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-04 20:45Z item 5"
+   ],
+   "claimed_fixed_in": [
+    "C6"
+   ],
+   "baseline_version": "C6",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Bumper deck meets the lamp bottom.",
+   "checks": [
+    {
+     "what": "slot under the lamp",
+     "metric": "area_cm2",
+     "max": 0,
+     "critical": true,
+     "mirror_x": true,
+     "rule": "MF-R011",
+     "region": [
+      [
+       0.6,
+       0.35,
+       -1.5
+      ],
+      [
+       0.95,
+       0.56,
+       0.0
+      ]
+     ],
+     "views": [
+      "front"
+     ],
+     "severity": [
+      "defect"
+     ]
+    }
+   ],
+   "status": "FIXED_AWAITING_REVIEW",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D023",
+   "title": "Pocket between headlamp and flare (closed in C6)",
+   "owner_area": "headlights",
+   "components": [
+    "body_fender_close_L",
+    "body_fender_close_R",
+    "flare_FL",
+    "flare_FR"
+   ],
+   "related_corrections": [
+    "COR-020"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-04 20:45Z item 5"
+   ],
+   "claimed_fixed_in": [
+    "C6"
+   ],
+   "baseline_version": "C6",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Fender panel closes the space between lamp, fender and flare.",
+   "checks": [
+    {
+     "what": "pocket between lamp and flare",
+     "metric": "area_cm2",
+     "max": 0,
+     "critical": true,
+     "mirror_x": true,
+     "rule": "MF-R011",
+     "region": [
+      [
+       0.95,
+       0.4,
+       -1.5
+      ],
+      [
+       1.2,
+       0.72,
+       0.0
+      ]
+     ],
+     "views": [
+      "front"
+     ],
+     "severity": [
+      "defect"
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "verified_by": null,
+   "notes": "C6 reported this closed, but the same check fails on C6 and C7 (117 cm2 between lamp and flare, down from 207 on C5). Status set from the measurement, not from the C6 claim."
+  },
+  {
+   "id": "F350-D024",
+   "title": "Black frame running into the cab glass (removed in C6)",
+   "owner_area": "cab-to-camper transition",
+   "components": [
+    "cab_glass"
+   ],
+   "related_corrections": [
+    "COR-019"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-04 20:45Z item 4"
+   ],
+   "claimed_fixed_in": [
+    "C6"
+   ],
+   "baseline_version": "C6",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Nothing runs into the cab glass.",
+   "checks": [
+    {
+     "what": "overlap at the cab glass",
+     "metric": "depth_mm",
+     "max": 12,
+     "critical": true,
+     "mirror_x": false,
+     "rule": "MF-R009",
+     "parts": [
+      "cab_glass"
+     ],
+     "severity": [
+      "defect"
+     ]
+    }
+   ],
+   "status": "FIXED_AWAITING_REVIEW",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D025",
+   "title": "Hidden lamp housing in the fender top (lowered in C6)",
+   "owner_area": "headlights",
+   "components": [
+    "light_head_L*",
+    "light_head_R*",
+    "fender_top_L_0",
+    "fender_top_R_0"
+   ],
+   "related_corrections": [
+    "COR-021"
+   ],
+   "owner_reports": [
+    "found in C5 audit"
+   ],
+   "claimed_fixed_in": [
+    "C6"
+   ],
+   "baseline_version": "C6",
+   "owner_screenshots": [],
+   "screenshot_note": "none (found by the checks)",
+   "origin": "checks",
+   "expected_geometry": "Lamp housing stays below the fender top.",
+   "checks": [
+    {
+     "what": "lamp into fender overlap",
+     "metric": "depth_mm",
+     "max": 12,
+     "critical": true,
+     "mirror_x": false,
+     "rule": "MF-R009",
+     "parts": [
+      "light_head",
+      "fender_top"
+     ],
+     "severity": [
+      "defect"
+     ],
+     "parts_mode": "all"
+    }
+   ],
+   "status": "FIXED_AWAITING_REVIEW",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D026",
+   "title": "Flare rear leg hanging in free air (fixed in C6)",
+   "owner_area": "front flares",
+   "components": [
+    "flare_FL",
+    "flare_FR",
+    "body_fender_rear_L",
+    "body_fender_rear_R"
+   ],
+   "related_corrections": [
+    "COR-017"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-04 20:45Z item 2"
+   ],
+   "claimed_fixed_in": [
+    "C6"
+   ],
+   "baseline_version": "C6",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Flare rear leg ends on body skin; no see-through to the door.",
+   "checks": [
+    {
+     "what": "gap at the flare rear leg",
+     "metric": "area_cm2",
+     "max": 0,
+     "critical": true,
+     "mirror_x": true,
+     "rule": "MF-R011",
+     "region": [
+      [
+       0.9,
+       0.1,
+       0.3
+      ],
+      [
+       1.4,
+       0.5,
+       0.8
+      ]
+     ],
+     "parts": [
+      "flare_F"
+     ],
+     "views": [
+      "left",
+      "right"
+     ],
+     "severity": [
+      "defect"
+     ]
+    }
+   ],
+   "status": "OPEN",
+   "verified_by": null,
+   "notes": "C6 reported this closed, but the same check fails on C6 and C7 (54 cm2 at the flare rear leg, up from 36 on C5). Status set from the measurement, not from the C6 claim."
+  },
+  {
+   "id": "F350-D027",
+   "title": "Roof lights and windshield corners on their photo marks (fixed in C6)",
+   "owner_area": "roof",
+   "components": [
+    "light_cab*",
+    "windshield_glass"
+   ],
+   "related_corrections": [
+    "COR-016",
+    "COR-018"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-04 20:45Z items 1 and 3"
+   ],
+   "claimed_fixed_in": [
+    "C6"
+   ],
+   "baseline_version": "C6",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Roof lights and windshield stay where both photos put them (C6 positions).",
+   "checks": [
+    {
+     "what": "distance to the two-view photo marks beyond C6 + 0.3 cm (windshield corners, roof lights)",
+     "metric": "mark_excess_cm",
+     "max": 0,
+     "critical": true,
+     "mirror_x": false,
+     "marks": [
+      {
+       "name": "roof_light_outer",
+       "xyz": [
+        0.5162,
+        1.5266,
+        1.2552
+       ],
+       "parts": [
+        "light_cab"
+       ],
+       "limit_cm": 1.4
+      },
+      {
+       "name": "roof_light_inner",
+       "xyz": [
+        0.2019,
+        1.5376,
+        1.2135
+       ],
+       "parts": [
+        "light_cab"
+       ],
+       "limit_cm": 2.0
+      },
+      {
+       "name": "roof_light_centre",
+       "xyz": [
+        0.0,
+        1.5392,
+        1.2059
+       ],
+       "parts": [
+        "light_cab"
+       ],
+       "limit_cm": 1.6
+      },
+      {
+       "name": "windshield_top_corner",
+       "xyz": [
+        0.6784,
+        1.4475,
+        1.1483
+       ],
+       "parts": [
+        "windshield_seal",
+        "windshield_glass",
+        "cab_glass"
+       ],
+       "limit_cm": 2.4
+      },
+      {
+       "name": "windshield_base_corner",
+       "xyz": [
+        0.8228,
+        1.0172,
+        0.6961
+       ],
+       "parts": [
+        "windshield_seal",
+        "windshield_glass",
+        "cab_glass"
+       ],
+       "limit_cm": 5.5
+      }
+     ]
+    }
+   ],
+   "status": "FIXED_AWAITING_REVIEW",
+   "verified_by": null,
+   "notes": "First drafted as \"bounds may move at most 1 cm against C6\". That draft would have blocked C8 at 1.31 cm, because the glass top edge sits 1.3 cm further back at the centre and the roof lights seat 0.7 cm lower on the roof. The record asks for the parts to sit on the photo marks (COR-016, COR-018), so the check now measures the marks directly: each mark may be at most 0.3 cm further from the model than on C6 (C6 distances: roof lights 1.1 to 1.7 cm, windshield top corners 2.0 to 2.1 cm, base corners 5.1 to 5.2 cm, the glass corners are rounded)."
+  },
+  {
+   "id": "F350-D028",
+   "title": "Closed parts with outward normals (fixed in Cleaned)",
+   "owner_area": "whole vehicle",
+   "components": [
+    "all parts"
+   ],
+   "related_corrections": [
+    "COR-008",
+    "COR-010"
+   ],
+   "owner_reports": [
+    "Edgar (Candidate C review) paper-thin panels"
+   ],
+   "claimed_fixed_in": [
+    "Cleaned"
+   ],
+   "baseline_version": "Cleaned",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Every part closed, normals outward.",
+   "checks": [
+    {
+     "what": "open boundary edges",
+     "metric": "edges",
+     "max": 0,
+     "critical": true,
+     "mirror_x": false,
+     "rule": "MF-R006",
+     "severity": [
+      "defect",
+      "warning",
+      "note"
+     ]
+    },
+    {
+     "what": "inverted parts",
+     "metric": "count",
+     "max": 0,
+     "critical": true,
+     "mirror_x": false,
+     "rule": "MF-R010"
+    }
+   ],
+   "status": "FIXED_AWAITING_REVIEW",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D029",
+   "title": "Hidden overlaps: door trim in rear bumper, shell window inside shell (fixed in Cleaned)",
+   "owner_area": "rear",
+   "components": [
+    "door_trim",
+    "bumper_R*",
+    "shell_glass",
+    "camper_shell"
+   ],
+   "related_corrections": [
+    "COR-011",
+    "COR-012"
+   ],
+   "owner_reports": [
+    "mesh audit"
+   ],
+   "claimed_fixed_in": [
+    "Cleaned"
+   ],
+   "baseline_version": "Cleaned",
+   "owner_screenshots": [],
+   "screenshot_note": "none (found by the checks)",
+   "origin": "checks",
+   "expected_geometry": "No hidden overlaps.",
+   "checks": [
+    {
+     "what": "overlap depth",
+     "metric": "depth_mm",
+     "max": 12,
+     "critical": true,
+     "mirror_x": false,
+     "rule": "MF-R009",
+     "parts": [
+      "door_trim",
+      "shell_glass"
+     ],
+     "severity": [
+      "defect"
+     ]
+    }
+   ],
+   "status": "FIXED_AWAITING_REVIEW",
+   "verified_by": null,
+   "notes": ""
+  },
+  {
+   "id": "F350-D030",
+   "title": "Unwanted changes outside the declared change set (C4 drift)",
+   "owner_area": "whole vehicle",
+   "components": [
+    "all parts"
+   ],
+   "related_corrections": [
+    "COR-013"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-04 19:13Z \"STOP FRONT-END DESIGN DRIFT\""
+   ],
+   "claimed_fixed_in": [
+    "C5"
+   ],
+   "baseline_version": "C5",
+   "owner_screenshots": [],
+   "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
+   "origin": "owner",
+   "expected_geometry": "Parts not named in a candidate change set are bit-for-bit the baseline (10 micron tolerance).",
+   "checks": [
+    {
+     "what": "parts changed outside the change set",
+     "metric": "count",
+     "max": 0,
+     "critical": true,
+     "mirror_x": false,
+     "rule": "MF-R013",
+     "severity": [
+      "defect",
+      "warning",
+      "note"
+     ]
+    }
+   ],
+   "status": "FIXED_AWAITING_REVIEW",
+   "verified_by": null,
+   "notes": ""
+  }
+ ]
+}

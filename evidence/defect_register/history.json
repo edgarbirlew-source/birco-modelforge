@@ -1,0 +1,1333 @@
+{
+ "register": "apprentice/defects/f350_2013_crewcab_drw.json",
+ "versions": [
+  "C",
+  "Cleaned",
+  "C4",
+  "C5",
+  "C6",
+  "C7",
+  "C8"
+ ],
+ "notes": {
+  "C4": "rejected by the owner (design drift); not in the C5 line, shown for completeness"
+ },
+ "defects": [
+  {
+   "id": "F350-D001",
+   "title": "Running boards: slots and see-throughs between board, brackets, sill and underside",
+   "checks": [
+    "side gaps around the boards",
+    "needle triangles on the boards"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      1458.0,
+      232
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      1458.0,
+      232
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      1458.0,
+      232
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      1539.0,
+      232
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      1539.0,
+      232
+     ],
+     "fails": true
+    },
+    "C7": {
+     "values": [
+      1539.0,
+      232
+     ],
+     "fails": true
+    },
+    "C8": {
+     "values": [
+      1539.0,
+      232
+     ],
+     "fails": true
+    }
+   },
+   "previously_reported": false,
+   "previously_claimed_fixed": false,
+   "first_failing": "C",
+   "history": "present since C, never resolved",
+   "recurring_after_claim": false
+  },
+  {
+   "id": "F350-D002",
+   "title": "Underbody protrusions, overlaps and loose parts",
+   "checks": [
+    "exhaust or underside overlap depth",
+    "detached exhaust or well liner",
+    "gaps under the body seen from the sides and rear"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      54.2,
+      1,
+      1872.0
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      54.8,
+      3,
+      1872.0
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      54.8,
+      3,
+      1863.0
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      54.8,
+      3,
+      2088.0
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      54.8,
+      3,
+      2097.0
+     ],
+     "fails": true
+    },
+    "C7": {
+     "values": [
+      54.8,
+      3,
+      2097.0
+     ],
+     "fails": true
+    },
+    "C8": {
+     "values": [
+      54.8,
+      3,
+      2097.0
+     ],
+     "fails": true
+    }
+   },
+   "previously_reported": false,
+   "previously_claimed_fixed": false,
+   "first_failing": "C",
+   "history": "present since C, never resolved",
+   "recurring_after_claim": false
+  },
+  {
+   "id": "F350-D003",
+   "title": "Roof corners: folded faces at the windshield header and cab back corners",
+   "checks": [
+    "folded edges along the roof edge"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    },
+    "Cleaned": {
+     "values": [
+      0.045
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      0.045
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      0.045
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      0.452
+     ],
+     "fails": true
+    },
+    "C7": {
+     "values": [
+      0.452
+     ],
+     "fails": true
+    },
+    "C8": {
+     "values": [
+      0.045
+     ],
+     "fails": true
+    }
+   },
+   "previously_reported": false,
+   "previously_claimed_fixed": false,
+   "first_failing": "Cleaned",
+   "history": "introduced in Cleaned, never resolved",
+   "recurring_after_claim": false
+  },
+  {
+   "id": "F350-D004",
+   "title": "Windshield, A-pillars and cowl: folded faces, seal gap",
+   "checks": [
+    "folded edges on pillars, glass and seal",
+    "hood to windshield seal gap",
+    "cowl gap from above"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      0.74,
+      0,
+      549.0
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      1.174,
+      0,
+      513.0
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      1.174,
+      0,
+      504.0
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      1.174,
+      0,
+      513.0
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      4.871,
+      36.0,
+      513.0
+     ],
+     "fails": true
+    },
+    "C7": {
+     "values": [
+      4.871,
+      36.0,
+      513.0
+     ],
+     "fails": true
+    },
+    "C8": {
+     "values": [
+      2.749,
+      36.0,
+      513.0
+     ],
+     "fails": true
+    }
+   },
+   "previously_reported": true,
+   "previously_claimed_fixed": true,
+   "first_failing": "C",
+   "history": "present since C, never resolved",
+   "recurring_after_claim": true
+  },
+  {
+   "id": "F350-D005",
+   "title": "Mirror mounts: open pockets between mirror feet and doors",
+   "checks": [
+    "pockets at the mirror mounts",
+    "detached mirror parts"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      270.0,
+      0
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      153.0,
+      0
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      234.0,
+      0
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      225.0,
+      0
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      162.0,
+      0
+     ],
+     "fails": true
+    },
+    "C7": {
+     "values": [
+      162.0,
+      0
+     ],
+     "fails": true
+    },
+    "C8": {
+     "values": [
+      162.0,
+      0
+     ],
+     "fails": true
+    }
+   },
+   "previously_reported": true,
+   "previously_claimed_fixed": true,
+   "first_failing": "C",
+   "history": "present since C, never resolved",
+   "recurring_after_claim": true
+  },
+  {
+   "id": "F350-D006",
+   "title": "Cab to camper shell transition: folded cab back corners, overlap",
+   "checks": [
+    "folded edges on the cab back corners",
+    "overlaps at the cab glass or shell"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      1.008,
+      0.0
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      1.908,
+      24.7
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      1.908,
+      24.7
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      1.908,
+      24.7
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      1.908,
+      0.0
+     ],
+     "fails": true
+    },
+    "C7": {
+     "values": [
+      1.908,
+      0.0
+     ],
+     "fails": true
+    },
+    "C8": {
+     "values": [
+      1.908,
+      0.0
+     ],
+     "fails": true
+    }
+   },
+   "previously_reported": true,
+   "previously_claimed_fixed": true,
+   "first_failing": "C",
+   "history": "present since C, never resolved",
+   "recurring_after_claim": true
+  },
+  {
+   "id": "F350-D007",
+   "title": "Door and window interfaces: folded frame edges, door skin showing through the door glass (V shape)",
+   "checks": [
+    "folded window frame edges",
+    "thin triangles in the front door window area",
+    "door skin lying on the door glass (coincident surfaces)"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      0.0,
+      0,
+      1435.9
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      0.0,
+      0,
+      1781.4
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      0.0,
+      0,
+      2123.0
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      0.0,
+      0,
+      2175.3
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      1.415,
+      0,
+      1946.1
+     ],
+     "fails": true
+    },
+    "C7": {
+     "values": [
+      1.415,
+      0,
+      1767.3
+     ],
+     "fails": true
+    },
+    "C8": {
+     "values": [
+      0.0,
+      0,
+      228.6
+     ],
+     "fails": true
+    }
+   },
+   "previously_reported": false,
+   "previously_claimed_fixed": false,
+   "first_failing": "C",
+   "history": "present since C, never resolved",
+   "recurring_after_claim": false
+  },
+  {
+   "id": "F350-D008",
+   "title": "Front bumper corners: folded end caps and pockets beside the flares",
+   "checks": [
+    "folded edges on the bumper ends",
+    "pockets at the bumper ends"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      0.0,
+      54.0
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      0.0,
+      90.0
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      0.0,
+      126.0
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      0.311,
+      126.0
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      0.311,
+      126.0
+     ],
+     "fails": true
+    },
+    "C7": {
+     "values": [
+      0.311,
+      126.0
+     ],
+     "fails": true
+    },
+    "C8": {
+     "values": [
+      0.311,
+      126.0
+     ],
+     "fails": true
+    }
+   },
+   "previously_reported": true,
+   "previously_claimed_fixed": true,
+   "first_failing": "C",
+   "history": "present since C, never resolved",
+   "recurring_after_claim": true
+  },
+  {
+   "id": "F350-D009",
+   "title": "Strips and triangles above the headlights (hood front corners, lamp tops)",
+   "checks": [
+    "folded edges above the lamps"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    },
+    "Cleaned": {
+     "values": [
+      1.25
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      1.25
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      1.295
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      1.577
+     ],
+     "fails": true
+    },
+    "C7": {
+     "values": [
+      1.965
+     ],
+     "fails": true
+    },
+    "C8": {
+     "values": [
+      1.965
+     ],
+     "fails": true
+    }
+   },
+   "previously_reported": true,
+   "previously_claimed_fixed": false,
+   "first_failing": "Cleaned",
+   "history": "introduced in Cleaned, never resolved",
+   "recurring_after_claim": false
+  },
+  {
+   "id": "F350-D010",
+   "title": "Hood to fender top seams open from above",
+   "checks": [
+    "slots along the hood to fender seams"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      423.0
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      54.0
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      72.0
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      9.0
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      45.0
+     ],
+     "fails": true
+    },
+    "C7": {
+     "values": [
+      45.0
+     ],
+     "fails": true
+    },
+    "C8": {
+     "values": [
+      45.0
+     ],
+     "fails": true
+    }
+   },
+   "previously_reported": true,
+   "previously_claimed_fixed": true,
+   "first_failing": "C",
+   "history": "present since C, never resolved",
+   "recurring_after_claim": true
+  },
+  {
+   "id": "F350-D011",
+   "title": "Open space between the front bumper and the body under the grille",
+   "checks": [
+    "see-through under the grille"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      261.0
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      261.0
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      252.0
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      747.0
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      666.0
+     ],
+     "fails": true
+    },
+    "C7": {
+     "values": [
+      666.0
+     ],
+     "fails": true
+    },
+    "C8": {
+     "values": [
+      666.0
+     ],
+     "fails": true
+    }
+   },
+   "previously_reported": false,
+   "previously_claimed_fixed": false,
+   "first_failing": "C",
+   "history": "present since C, never resolved",
+   "recurring_after_claim": false
+  },
+  {
+   "id": "F350-D020",
+   "title": "Hood front slit (closed in C7)",
+   "checks": [
+    "see-through at the hood front edge"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      0
+     ],
+     "fails": false
+    },
+    "Cleaned": {
+     "values": [
+      63.0
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      108.0
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      63.0
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      63.0
+     ],
+     "fails": true
+    },
+    "C7": {
+     "values": [
+      0
+     ],
+     "fails": false
+    },
+    "C8": {
+     "values": [
+      0
+     ],
+     "fails": false
+    }
+   },
+   "previously_reported": true,
+   "previously_claimed_fixed": true,
+   "first_failing": "Cleaned",
+   "history": "introduced in Cleaned, resolved in C7",
+   "recurring_after_claim": false
+  },
+  {
+   "id": "F350-D021",
+   "title": "Lamp, hood and fender corner hole (closed in C7)",
+   "checks": [
+    "hole at the lamp corner"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      135.0
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      63.0
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      18.0
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      36.0
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      36.0
+     ],
+     "fails": true
+    },
+    "C7": {
+     "values": [
+      0
+     ],
+     "fails": false
+    },
+    "C8": {
+     "values": [
+      0
+     ],
+     "fails": false
+    }
+   },
+   "previously_reported": true,
+   "previously_claimed_fixed": true,
+   "first_failing": "C",
+   "history": "present since C, resolved in C7",
+   "recurring_after_claim": false
+  },
+  {
+   "id": "F350-D022",
+   "title": "Slot under each headlamp (closed in C6)",
+   "checks": [
+    "slot under the lamp"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      36.0
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      423.0
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      441.0
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      63.0
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      0
+     ],
+     "fails": false
+    },
+    "C7": {
+     "values": [
+      0
+     ],
+     "fails": false
+    },
+    "C8": {
+     "values": [
+      0
+     ],
+     "fails": false
+    }
+   },
+   "previously_reported": true,
+   "previously_claimed_fixed": true,
+   "first_failing": "C",
+   "history": "present since C, resolved in C6",
+   "recurring_after_claim": false
+  },
+  {
+   "id": "F350-D023",
+   "title": "Pocket between headlamp and flare (closed in C6)",
+   "checks": [
+    "pocket between lamp and flare"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      162.0
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      243.0
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      234.0
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      207.0
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      117.0
+     ],
+     "fails": true
+    },
+    "C7": {
+     "values": [
+      117.0
+     ],
+     "fails": true
+    },
+    "C8": {
+     "values": [
+      117.0
+     ],
+     "fails": true
+    }
+   },
+   "previously_reported": true,
+   "previously_claimed_fixed": true,
+   "first_failing": "C",
+   "history": "present since C, never resolved",
+   "recurring_after_claim": true
+  },
+  {
+   "id": "F350-D024",
+   "title": "Black frame running into the cab glass (removed in C6)",
+   "checks": [
+    "overlap at the cab glass"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    },
+    "Cleaned": {
+     "values": [
+      24.7
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      24.7
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      24.7
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    },
+    "C7": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    },
+    "C8": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    }
+   },
+   "previously_reported": true,
+   "previously_claimed_fixed": true,
+   "first_failing": "Cleaned",
+   "history": "introduced in Cleaned, resolved in C6",
+   "recurring_after_claim": false
+  },
+  {
+   "id": "F350-D025",
+   "title": "Hidden lamp housing in the fender top (lowered in C6)",
+   "checks": [
+    "lamp into fender overlap"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    },
+    "Cleaned": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    },
+    "C4": {
+     "values": [
+      24.6
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      20.1
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    },
+    "C7": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    },
+    "C8": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    }
+   },
+   "previously_reported": true,
+   "previously_claimed_fixed": true,
+   "first_failing": "C5",
+   "history": "introduced in C5, resolved in C6",
+   "recurring_after_claim": false
+  },
+  {
+   "id": "F350-D026",
+   "title": "Flare rear leg hanging in free air (fixed in C6)",
+   "checks": [
+    "gap at the flare rear leg"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      36.0
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      36.0
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      36.0
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      36.0
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      54.0
+     ],
+     "fails": true
+    },
+    "C7": {
+     "values": [
+      54.0
+     ],
+     "fails": true
+    },
+    "C8": {
+     "values": [
+      54.0
+     ],
+     "fails": true
+    }
+   },
+   "previously_reported": true,
+   "previously_claimed_fixed": true,
+   "first_failing": "C",
+   "history": "present since C, never resolved",
+   "recurring_after_claim": true
+  },
+  {
+   "id": "F350-D027",
+   "title": "Roof lights and windshield corners on their photo marks (fixed in C6)",
+   "checks": [
+    "distance to the two-view photo marks beyond C6 + 0.3 cm (windshield corners, roof lights)"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      15.66
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      15.66
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      15.66
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      15.66
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      -0.28
+     ],
+     "fails": false
+    },
+    "C7": {
+     "values": [
+      -0.28
+     ],
+     "fails": false
+    },
+    "C8": {
+     "values": [
+      -0.28
+     ],
+     "fails": false
+    }
+   },
+   "previously_reported": true,
+   "previously_claimed_fixed": true,
+   "first_failing": "C",
+   "history": "present since C, resolved in C6",
+   "recurring_after_claim": false
+  },
+  {
+   "id": "F350-D028",
+   "title": "Closed parts with outward normals (fixed in Cleaned)",
+   "checks": [
+    "open boundary edges",
+    "inverted parts"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      739.0,
+      10
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      0,
+      0
+     ],
+     "fails": false
+    },
+    "C4": {
+     "values": [
+      0,
+      0
+     ],
+     "fails": false
+    },
+    "C5": {
+     "values": [
+      0,
+      0
+     ],
+     "fails": false
+    },
+    "C6": {
+     "values": [
+      0,
+      0
+     ],
+     "fails": false
+    },
+    "C7": {
+     "values": [
+      0,
+      0
+     ],
+     "fails": false
+    },
+    "C8": {
+     "values": [
+      0,
+      0
+     ],
+     "fails": false
+    }
+   },
+   "previously_reported": true,
+   "previously_claimed_fixed": true,
+   "first_failing": "C",
+   "history": "present since C, resolved in Cleaned",
+   "recurring_after_claim": false
+  },
+  {
+   "id": "F350-D029",
+   "title": "Hidden overlaps: door trim in rear bumper, shell window inside shell (fixed in Cleaned)",
+   "checks": [
+    "overlap depth"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      26.1
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    },
+    "C4": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    },
+    "C5": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    },
+    "C6": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    },
+    "C7": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    },
+    "C8": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    }
+   },
+   "previously_reported": true,
+   "previously_claimed_fixed": true,
+   "first_failing": "C",
+   "history": "present since C, resolved in Cleaned",
+   "recurring_after_claim": false
+  },
+  {
+   "id": "F350-D030",
+   "title": "Unwanted changes outside the declared change set (C4 drift)",
+   "checks": [
+    "parts changed outside the change set"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      null
+     ],
+     "fails": null
+    },
+    "Cleaned": {
+     "values": [
+      null
+     ],
+     "fails": null
+    },
+    "C4": {
+     "values": [
+      null
+     ],
+     "fails": null
+    },
+    "C5": {
+     "values": [
+      null
+     ],
+     "fails": null
+    },
+    "C6": {
+     "values": [
+      null
+     ],
+     "fails": null
+    },
+    "C7": {
+     "values": [
+      null
+     ],
+     "fails": null
+    },
+    "C8": {
+     "values": [
+      null
+     ],
+     "fails": null
+    }
+   },
+   "history": "checked by the gate against each baseline"
+  }
+ ]
+}
