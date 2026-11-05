@@ -1,0 +1,24 @@
+PASS R006 detects a 0.2 m perimeter hole {'edges': 4, 'perimeter_m': 0.241}
+PASS R006 fills it 
+PASS R007 detects a collapsed face 
+PASS R007 removes it, still closed 
+PASS R008 flags only the free-floating piece [[0.357, 0.007, 0.0]]
+PASS R008 removes it, keeps the touching piece 
+PASS R009 finds a 25 mm overlap {'depth_mm': 25.0, 'share_inside': 0.133}
+PASS R009 picks the less visible part to move housing
+PASS R009 clears it, cover untouched [{'rule': 'MF-R009', 'moved': 'housing', 'out_of': 'cover', 'how': 'clamp +y', 'vertices_moved': 1121, 'faces_added': 2352, 'depth_before_mm': 25.0, 'max_shift_mm': 28.0, 'quality': {'degenerate': 0, 'needles': 0, 'open_loops': 0}}]
+PASS R009 never moves a locked part 
+PASS R010 detects and flips 
+PASS R011 finds the 6 cm slot between panels [('gap_pocket', ['back', 'panel_L', 'panel_R'])]
+PASS R011 quiet on a closed front 
+PASS R012 flags a sheet folded back on itself [{'edges': 1, 'length_m': 0.1}, {'edges': 1, 'length_m': 0.1}, {'edges': 1, 'length_m': 0.1}, {'edges': 1, 'length_m': 0.1}]
+PASS R012 quiet on a flat sheet 
+PASS R013 flags the grille changed outside the change set 
+PASS R013 restores it; the hood change stays 
+PASS R014 quiet on a true mirror pair 
+PASS R014 flags a 3 cm asymmetry 
+PASS R016 flags a detached mirror 
+PASS R016 quiet when mounted 
+PASS pipeline: overlap gone after, report lists it before {'before': 1, 'after': 0, 'defects_before': 1, 'defects_after': 0}
+PASS pipeline: no blended score in the report 
+23 / 23 pass

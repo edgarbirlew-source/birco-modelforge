@@ -125,6 +125,25 @@ def measure(chk, issues, parts, ref_parts=None):
                 d = float(trimesh.proximity.closest_point(tgt, [q])[1][0]) * 100
                 worst = max(worst, d - mk['limit_cm'])
         return round(worst, 2), []
+    if kind == 'relief_shortfall_mm':
+        # a raised or recessed feature measured by ray pairs: ray a must hit the parts sooner than ray b by min_mm
+        # (a on the feature, b beside or inside it); value = the largest shortfall (0 = every pair has its relief)
+        tgt = [trimesh.Trimesh(p.welded.vertices, p.welded.faces, process=False) for n, p in parts.items() if _match_parts([n], chk['parts'])]
+        if not tgt: return float(max(q['min_mm'] for q in chk['pairs'])), []
+        I = trimesh.ray.ray_triangle.RayMeshIntersector(trimesh.util.concatenate(tgt)); worst = 0.0
+        for q in chk['pairs']:
+            for sx in ((1, -1) if chk.get('mirror_x') else (1,)):
+                t = []
+                for r in (q['a'], q['b']):
+                    o = np.array(r['o'], float) * [sx, 1, 1]; d = np.array(r['d'], float) * [sx, 1, 1]
+                    loc, _, _ = I.intersects_location([o], [d])
+                    t.append(float(((loc - o) @ d).min()) if len(loc) else None)
+                rel = (t[1] - t[0]) * 1000 if None not in t else -1e9
+                worst = max(worst, q['min_mm'] - rel)
+        return round(max(worst, 0.0), 1), []
+    if kind == 'part_count_shortfall':
+        n = sum(1 for k in parts if _match_parts([k], chk['parts']))
+        return max(0, chk['min'] - n), []
     sel = select(issues, chk)
     if kind == 'count': return len(sel), sel
     key = {'area_cm2': 'area_cm2', 'length_m': 'length_m', 'depth_mm': 'depth_mm', 'gap_mm': 'gap_mm', 'edges': 'edges'}[kind]

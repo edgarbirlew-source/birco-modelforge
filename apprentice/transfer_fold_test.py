@@ -66,7 +66,7 @@ def run(path, out):
     rec = dict(vehicle=name, body_part=body_of(parts), moved_parts=len(names),
                largest_move_m=round(float(max(np.linalg.norm(field(np.asarray(w.vertices, float), ref), axis=1).max() for w in welded.values())), 4))
     for mode in ('naive', 'fold_safe'):
-        P, _ = geom.load(path); folds = 0; relaxed = 0; left = 0
+        P = {n: geom.Part(n, p.mesh.copy(), parent=p.parent) for n, p in parts.items()}; folds = 0; relaxed = 0; left = 0
         for n in names:
             w = welded[n]; D = field(np.asarray(w.vertices, float), ref)
             if not np.abs(D).max(): continue

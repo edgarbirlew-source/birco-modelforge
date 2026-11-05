@@ -1,0 +1,47 @@
+PASS object/SYNTHETIC_table: dimensions within 3% of the true size {'width_m': np.float64(0.003), 'height_m': np.float64(0.0), 'depth_m': np.float64(0.0)}
+PASS object/SYNTHETIC_table: split into 5 components (top/seat + legs) ['body', 'leg_1', 'leg_2', 'leg_3', 'leg_4']
+PASS object/SYNTHETIC_table: GLB reopens with every component 
+PASS object/SYNTHETIC_table: the Apprentice pass ran during generation and wrote its report {'output': 'SYNTHETIC_table_apprentice.glb', 'engine_commit': 'b5c18b0', 'counts': {'before': 0, 'after': 0, 'defects_before': 0, 'defects_after': 0}, 'repairs': 0, 'owner_review': 0}
+PASS object/SYNTHETIC_stool: dimensions within 3% of the true size {'width_m': np.float64(0.006), 'height_m': np.float64(0.0), 'depth_m': np.float64(0.006)}
+KNOWN-DEFECT object/SYNTHETIC_stool: split into 4 components (top/seat + legs) ['body', 'leg_1', 'leg_2', 'leg_3', 'leg_4', 'leg_5', 'leg_6']
+PASS object/SYNTHETIC_stool: GLB reopens with every component 
+PASS object/SYNTHETIC_stool: the Apprentice pass ran during generation and wrote its report {'output': 'SYNTHETIC_stool_apprentice.glb', 'engine_commit': 'b5c18b0', 'counts': {'before': 0, 'after': 0, 'defects_before': 0, 'defects_after': 0}, 'repairs': 0, 'owner_review': 0}
+PASS object rerun: the regression gate ran against the previous version and passed an unchanged model []
+PASS scenery: reported as unavailable, nothing faked 
+PASS room: same workflow entry runs the room method 
+only got 294/300 samples!
+only got 295/300 samples!
+only got 294/300 samples!
+only got 294/300 samples!
+only got 295/300 samples!
+only got 293/300 samples!
+only got 295/300 samples!
+only got 295/300 samples!
+only got 294/300 samples!
+only got 295/300 samples!
+only got 294/300 samples!
+only got 294/300 samples!
+only got 295/300 samples!
+only got 293/300 samples!
+only got 295/300 samples!
+only got 295/300 samples!
+only got 294/300 samples!
+only got 295/300 samples!
+only got 294/300 samples!
+only got 294/300 samples!
+only got 295/300 samples!
+only got 293/300 samples!
+only got 295/300 samples!
+only got 295/300 samples!
+only got 294/300 samples!
+only got 295/300 samples!
+only got 294/300 samples!
+only got 294/300 samples!
+only got 295/300 samples!
+only got 293/300 samples!
+only got 295/300 samples!
+only got 295/300 samples!
+PASS vehicle: same workflow entry runs the lofted vehicle method 64
+PASS vehicle: the Apprentice pass ran during generation {'f350_loft_parts.glb': {'before': 222, 'after': 220, 'defects_before': 132, 'defects_after': 130}, 'f350_loft_parts_flare.glb': {'before': 223, 'after': 221, 'defects_before': 132, 'defects_after': 130}}
+
+12/13 passed, 1 known defect(s), 0 failed

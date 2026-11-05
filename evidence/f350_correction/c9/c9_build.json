@@ -1,0 +1,175 @@
+{
+ "base": "evidence/f350_correction/c8/f350_candidate_C8.glb",
+ "steps": [
+  "hood: raised section, scoop, vents (features.py)",
+  "mirror pads from the door surface, arms seated"
+ ],
+ "addresses": [
+  "F350-D005",
+  "F350-D012"
+ ],
+ "log": {
+  "hood": {
+   "raised_section": {
+    "rounds": 0,
+    "folds_first": 0,
+    "folds_left": 0,
+    "vertices_relaxed": 0,
+    "top_vertices": 10433,
+    "largest_lift_m": 0.045
+   },
+   "removed": [
+    "hood_1",
+    "hood_10",
+    "hood_2",
+    "hood_3",
+    "hood_4",
+    "hood_5",
+    "hood_6",
+    "hood_7",
+    "hood_8",
+    "hood_9"
+   ],
+   "vents": [
+    {
+     "side": -1,
+     "part": "hood_vent_L1",
+     "at_xz": [
+      -0.534,
+      -0.085
+     ]
+    },
+    {
+     "side": -1,
+     "part": "hood_vent_L2",
+     "at_xz": [
+      -0.59,
+      -0.002
+     ]
+    },
+    {
+     "side": -1,
+     "part": "hood_vent_L3",
+     "at_xz": [
+      -0.646,
+      0.082
+     ]
+    },
+    {
+     "side": -1,
+     "part": "hood_vent_L4",
+     "at_xz": [
+      -0.702,
+      0.165
+     ]
+    },
+    {
+     "side": 1,
+     "part": "hood_vent_R1",
+     "at_xz": [
+      0.534,
+      -0.085
+     ]
+    },
+    {
+     "side": 1,
+     "part": "hood_vent_R2",
+     "at_xz": [
+      0.59,
+      -0.002
+     ]
+    },
+    {
+     "side": 1,
+     "part": "hood_vent_R3",
+     "at_xz": [
+      0.646,
+      0.082
+     ]
+    },
+    {
+     "side": 1,
+     "part": "hood_vent_R4",
+     "at_xz": [
+      0.702,
+      0.165
+     ]
+    }
+   ],
+   "scoop": {
+    "front_z": -0.6,
+    "half_width": 0.27,
+    "length": 0.32,
+    "opening_height_m": 0.054
+   }
+  },
+  "mirrors": {
+   "L": {
+    "pad": {
+     "samples": 144,
+     "missed": 0,
+     "contact_spread_mm": 180.2
+    },
+    "old_foot_bounds": [
+     [
+      -1.103,
+      0.845,
+      0.679
+     ],
+     [
+      -0.993,
+      1.076,
+      0.827
+     ]
+    ],
+    "arms": {
+     "mirror_L_5": {
+      "door_end_x_before": 1.074,
+      "door_end_x_after": 0.928,
+      "stretch": 2.493,
+      "pad_hit": true
+     },
+     "mirror_L_6": {
+      "door_end_x_before": 1.076,
+      "door_end_x_after": 1.013,
+      "stretch": 1.656,
+      "pad_hit": true
+     }
+    }
+   },
+   "R": {
+    "pad": {
+     "samples": 144,
+     "missed": 0,
+     "contact_spread_mm": 180.0
+    },
+    "old_foot_bounds": [
+     [
+      0.993,
+      0.845,
+      0.679
+     ],
+     [
+      1.103,
+      1.076,
+      0.827
+     ]
+    ],
+    "arms": {
+     "mirror_R_5": {
+      "door_end_x_before": 1.074,
+      "door_end_x_after": 0.93,
+      "stretch": 2.474,
+      "pad_hit": true
+     },
+     "mirror_R_6": {
+      "door_end_x_before": 1.076,
+      "door_end_x_after": 1.013,
+      "stretch": 1.654,
+      "pad_hit": true
+     }
+    }
+   }
+  }
+ }
+}

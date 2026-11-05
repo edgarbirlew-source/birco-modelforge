@@ -352,7 +352,8 @@
    "owner_reports": [
     "Edgar 2026-11-04 20:45Z item 6",
     "Edgar 2026-11-04 21:42Z P3",
-    "Edgar 2026-11-05 00:17Z \"STOP RECURRING DEFECTS\" (thread message cmsg_01Azvr5rQWivMq2efv9goowz91wFTuFK47um3EHjZ5iPEd)"
+    "Edgar 2026-11-05 00:17Z \"STOP RECURRING DEFECTS\" (thread message cmsg_01Azvr5rQWivMq2efv9goowz91wFTuFK47um3EHjZ5iPEd)",
+    "Edgar 2026-11-05 01:59Z \"CRITICAL OWNER REJECTION OF C7\" item E: both mirror assemblies physically connected to the doors through mounting brackets and support arms"
    ],
    "claimed_fixed_in": [
     "C6 (rebuilt from photo traces)"
@@ -361,7 +362,7 @@
    "owner_screenshots": [],
    "screenshot_note": "not received: the marked C7 screenshots were not attached to this thread (it is at its attachment limit); the area is taken from the written list",
    "origin": "owner",
-   "expected_geometry": "Each mirror foot sits on the door skin along a shared contact face; arms and housing as traced in both photos; no open pocket behind the foot.",
+   "expected_geometry": "Photo B: each mirror sits on a sail-shaped pad at the front lower corner of the door window; an upper and a lower arm run from the pad out to the head. Pad contact face is the door/window surface itself; both arms end inside the pad; no pocket behind the pad.",
    "checks": [
     {
      "what": "pockets at the mirror mounts",
@@ -387,6 +388,16 @@
      "parts": [
       "mirror"
      ]
+    },
+    {
+     "what": "mirror arms and pad touch each other and the door (no detached mirror part)",
+     "metric": "count",
+     "rule": "MF-R016",
+     "parts": [
+      "mirror"
+     ],
+     "max": 0,
+     "critical": true
     }
    ],
    "status": "OPEN",
@@ -824,6 +835,159 @@
    "status": "OPEN",
    "verified_by": null,
    "notes": ""
+  },
+  {
+   "id": "F350-D012",
+   "title": "Hood: no raised centre section, scoop is a flat slab, vents are flat strips",
+   "owner_area": "hood scoop and vents",
+   "components": [
+    "hood_0",
+    "hood_1..hood_10 (C7)",
+    "hood_scoop",
+    "hood_scoop_mesh",
+    "hood_vent_*"
+   ],
+   "related_corrections": [
+    "COR-005 (C-line hood louvres and scoop)"
+   ],
+   "owner_reports": [
+    "Edgar 2026-11-05 01:59Z \"CRITICAL OWNER REJECTION OF C7\" item D: the actual hood configuration from the reference photographs, raised scoop and hood vents as proper 3D geometry, not painted or disconnected decorative strips"
+   ],
+   "claimed_fixed_in": [],
+   "baseline_version": "C7",
+   "owner_screenshots": [],
+   "screenshot_note": "not received; the owner reference photos A (20241127_081836) and B (20260501_065024) are the target",
+   "origin": "owner",
+   "expected_geometry": "Photos A and B: a raised centre section from the windshield to the front, narrowing toward the front, its flanks on the line through the two louvre tip marks (M); a scoop at its front, open at the front with mesh inside (front z and width from the C-line scoop on photo-A marks, M; opening height I); four raised vents per flank open toward the rear with mesh (positions from the G3 louvre marks, M; size I).",
+   "checks": [
+    {
+     "what": "raised centre section: 6 cm inside its flank line at least 40 mm higher than 6 cm outside it",
+     "metric": "relief_shortfall_mm",
+     "parts": [
+      "hood"
+     ],
+     "mirror_x": true,
+     "max": 0,
+     "critical": true,
+     "pairs": [
+      {
+       "a": {
+        "o": [
+         0.39,
+         3,
+         -0.2
+        ],
+        "d": [
+         0,
+         -1,
+         0
+        ]
+       },
+       "b": {
+        "o": [
+         0.52,
+         3,
+         -0.2
+        ],
+        "d": [
+         0,
+         -1,
+         0
+        ]
+       },
+       "min_mm": 40
+      },
+      {
+       "a": {
+        "o": [
+         0.71,
+         3,
+         0.3
+        ],
+        "d": [
+         0,
+         -1,
+         0
+        ]
+       },
+       "b": {
+        "o": [
+         0.83,
+         3,
+         0.3
+        ],
+        "d": [
+         0,
+         -1,
+         0
+        ]
+       },
+       "min_mm": 40
+      }
+     ]
+    },
+    {
+     "what": "scoop has a front opening at least 40 mm deep under its top lip",
+     "metric": "relief_shortfall_mm",
+     "parts": [
+      "hood"
+     ],
+     "max": 0,
+     "critical": true,
+     "pairs": [
+      {
+       "a": {
+        "o": [
+         0.0,
+         1.024,
+         -2.0
+        ],
+        "d": [
+         0,
+         0,
+         1
+        ]
+       },
+       "b": {
+        "o": [
+         0.0,
+         0.994,
+         -2.0
+        ],
+        "d": [
+         0,
+         0,
+         1
+        ]
+       },
+       "min_mm": 40
+      }
+     ]
+    },
+    {
+     "what": "vents with mesh: at least 8",
+     "metric": "part_count_shortfall",
+     "parts": [
+      "hood_vent_*_mesh"
+     ],
+     "min": 8,
+     "max": 0,
+     "critical": true
+    },
+    {
+     "what": "detached hood parts",
+     "metric": "count",
+     "rule": "MF-R016",
+     "parts": [
+      "hood"
+     ],
+     "max": 0,
+     "critical": true
+    }
+   ],
+   "status": "OPEN",
+   "verified_by": null,
+   "notes": "Heights of the raised section (4.5 cm) and of the scoop opening (5.4 cm) and the vent size are estimates from the photos (I), not measurements."
   },
   {
    "id": "F350-D020",

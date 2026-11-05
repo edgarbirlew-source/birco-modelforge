@@ -110,7 +110,12 @@ CLOSE = {'grille': ((0.7, 0.75, -3.4), (0.0, 0.6, -0.85)), 'headlamp': ((1.7, 0.
          'roof_FR': ((1.8, 2.2, -0.2), (0.8, 1.45, 1.1)), 'roof_FL': ((-1.8, 2.2, -0.2), (-0.8, 1.45, 1.1)),
          'roof_RR': ((1.9, 2.1, 3.7), (0.8, 1.42, 2.6)), 'roof_RL': ((-1.9, 2.1, 3.7), (-0.8, 1.42, 2.6)),
          'door_win_R': ((2.7, 1.3, 1.7), (0.98, 1.1, 1.7)), 'door_win_L': ((-2.7, 1.3, 1.7), (-0.98, 1.1, 1.7)),
-         'bumper_corner_R': ((2.0, 0.6, -2.2), (1.05, 0.25, -0.75)), 'bumper_corner_L': ((-2.0, 0.6, -2.2), (-1.05, 0.25, -0.75))}
+         'bumper_corner_R': ((2.0, 0.6, -2.2), (1.05, 0.25, -0.75)), 'bumper_corner_L': ((-2.0, 0.6, -2.2), (-1.05, 0.25, -0.75)),
+         # C7 rejection (2026-11-05): hood scoop and vents, mirror mounts, matched before/after
+         'hood_top': ((0.01, 3.4, -0.15), (0.0, 0.95, -0.15)), 'front_full': ((0.0, 1.0, -5.0), (0.0, 0.72, -0.6)), 'hood_34_R': ((2.0, 1.9, -2.4), (0.1, 0.95, -0.2)),
+         'hood_34_L': ((-2.0, 1.9, -2.4), (-0.1, 0.95, -0.2)), 'hood_side_L': ((-2.6, 1.15, -0.1), (-0.3, 1.0, -0.1)),
+         'mirror_L_back': ((-2.2, 1.6, 2.6), (-1.12, 1.0, 0.85)), 'mirror_R_mount': ((1.6, 1.25, 0.2), (1.05, 0.98, 0.78)),
+         'mirror_L_mount': ((-1.6, 1.25, 0.2), (-1.05, 0.98, 0.78))}
 if os.environ.get('CLOSE_ONLY'):   # comma list: render only these close-ups
     CLOSE = {k: v for k, v in CLOSE.items() if k in os.environ['CLOSE_ONLY'].split(',')}
 if os.environ.get('HIDE_MAT'):

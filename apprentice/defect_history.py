@@ -1,6 +1,6 @@
 """Reconcile the defect register with every committed F-350 candidate.
 
-Runs the same Apprentice detectors on each candidate (C, Cleaned, C4, C5, C6, C7, C8), measures every register check, and
+Runs the same Apprentice detectors on each candidate (C, Cleaned, C4, C5, C6, C7, C8, C9), measures every register check, and
 classifies each defect: previously reported, previously claimed fixed, newly introduced (in which version), never
 resolved, or recurring (claimed fixed, then failing again later).
 
@@ -18,8 +18,10 @@ VERSIONS = [('C', 'evidence/f350_correction/f350_candidate_C.glb'),
             ('C5', 'evidence/f350_correction/c5/f350_candidate_C5.glb'),
             ('C6', 'evidence/f350_correction/c6/f350_candidate_C6.glb'),
             ('C7', 'evidence/f350_correction/c7/f350_candidate_C7.glb'),
-            ('C8', 'evidence/f350_correction/c8/f350_candidate_C8.glb')]
-NOTE = {'C4': 'rejected by the owner (design drift); not in the C5 line, shown for completeness'}
+            ('C8', 'evidence/f350_correction/c8/f350_candidate_C8.glb'),
+            ('C9', 'evidence/f350_correction/c9/f350_candidate_C9.glb')]
+NOTE = {'C4': 'rejected by the owner (design drift); not in the C5 line, shown for completeness',
+        'C7': 'rejected by the owner 2026-11-05', 'C8': 'draft, blocked by the regression gate', 'C9': 'draft, blocked by the regression gate'}
 
 
 def issues_for(v, path, out):

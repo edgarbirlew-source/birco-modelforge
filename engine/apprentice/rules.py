@@ -567,21 +567,28 @@ def r017_coincident(parts, **_):
     fi = np.concatenate(fis); pts = np.vstack(pts); wt = np.concatenate(wts)
     tc = cKDTree(allm.triangles_center); out = []
     hits = defaultdict(list)
-    near = tc.query_ball_point(pts, 0.08)
     fn = allm.face_normals
-    for k, cand in enumerate(near):
-        own = idx[fi[k]]; cand = [c for c in cand if idx[c] != own and keep[c]]
-        if not cand: continue
-        tri = allm.triangles[cand]
-        cp = trimesh.triangles.closest_point(tri, np.repeat(pts[k][None], len(cand), 0))
-        d = np.linalg.norm(cp - pts[k], axis=1); j = int(np.argmin(d))
-        if d[j] < COIN_GAP and fn[cand[j]] @ fn[fi[k]] > COIN_DOT:
-            hits[tuple(sorted((names[own], names[idx[cand[j]]])))].append((pts[k], wt[k]))
+    for b0 in range(0, len(pts), 4000):                # in batches: a dense scan must not hold every neighbour list at once
+        near = tc.query_ball_point(pts[b0:b0 + 4000], 0.08)
+        for kb, cand in enumerate(near):
+            k = b0 + kb
+            own = idx[fi[k]]; cand = [c for c in cand if idx[c] != own and keep[c]]
+            if not cand: continue
+            tri = allm.triangles[cand]
+            cp = trimesh.triangles.closest_point(tri, np.repeat(pts[k][None], len(cand), 0))
+            d = np.linalg.norm(cp - pts[k], axis=1); j = int(np.argmin(d))
+            if d[j] < COIN_GAP and fn[cand[j]] @ fn[fi[k]] > COIN_DOT:
+                hits[tuple(sorted((names[own], names[idx[cand[j]]])))].append((pts[k], wt[k]))
     for pair, H in hits.items():
         P = np.array([h[0] for h in H]); Wt = np.array([h[1] for h in H]); a = Wt.sum() / 2   # sampled from both sides
         if a < COIN_AREA: continue
-        from scipy.cluster.hierarchy import fcluster, linkage
-        lab = fcluster(linkage(P, 'single'), 0.05, 'distance') if len(P) > 1 else np.array([1])
+        # single-linkage clusters cut at 5 cm, as connected components of the 5 cm neighbour graph (the same
+        # clusters as scipy linkage + fcluster, without its n^2 distance matrix)
+        from scipy.sparse import coo_matrix
+        from scipy.sparse.csgraph import connected_components
+        pr = cKDTree(P).query_pairs(0.05, output_type='ndarray')
+        G = coo_matrix((np.ones(len(pr)), (pr[:, 0], pr[:, 1])), shape=(len(P), len(P))) if len(pr) else coo_matrix((len(P), len(P)))
+        lab = connected_components(G, directed=False)[1]
         for c in np.unique(lab):
             q = P[lab == c]; ac = Wt[lab == c].sum() / 2
             if ac < COIN_AREA: continue

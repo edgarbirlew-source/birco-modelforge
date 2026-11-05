@@ -7,10 +7,14 @@
   "C5",
   "C6",
   "C7",
-  "C8"
+  "C8",
+  "C9"
  ],
  "notes": {
-  "C4": "rejected by the owner (design drift); not in the C5 line, shown for completeness"
+  "C4": "rejected by the owner (design drift); not in the C5 line, shown for completeness",
+  "C7": "rejected by the owner 2026-11-05",
+  "C8": "draft, blocked by the regression gate",
+  "C9": "draft, blocked by the regression gate"
  },
  "defects": [
   {
@@ -64,6 +68,13 @@
      "fails": true
     },
     "C8": {
+     "values": [
+      1539.0,
+      232
+     ],
+     "fails": true
+    },
+    "C9": {
      "values": [
       1539.0,
       232
@@ -141,6 +152,14 @@
       2097.0
      ],
      "fails": true
+    },
+    "C9": {
+     "values": [
+      54.8,
+      3,
+      2097.0
+     ],
+     "fails": true
     }
    },
    "previously_reported": false,
@@ -193,6 +212,12 @@
      "fails": true
     },
     "C8": {
+     "values": [
+      0.045
+     ],
+     "fails": true
+    },
+    "C9": {
      "values": [
       0.045
      ],
@@ -264,8 +289,16 @@
     },
     "C8": {
      "values": [
-      2.749,
+      2.518,
       36.0,
+      513.0
+     ],
+     "fails": true
+    },
+    "C9": {
+     "values": [
+      2.518,
+      0,
       513.0
      ],
      "fails": true
@@ -282,12 +315,14 @@
    "title": "Mirror mounts: open pockets between mirror feet and doors",
    "checks": [
     "pockets at the mirror mounts",
-    "detached mirror parts"
+    "detached mirror parts",
+    "mirror arms and pad touch each other and the door (no detached mirror part)"
    ],
    "by_version": {
     "C": {
      "values": [
       270.0,
+      0,
       0
      ],
      "fails": true
@@ -295,6 +330,7 @@
     "Cleaned": {
      "values": [
       153.0,
+      0,
       0
      ],
      "fails": true
@@ -302,6 +338,7 @@
     "C4": {
      "values": [
       234.0,
+      0,
       0
      ],
      "fails": true
@@ -309,6 +346,7 @@
     "C5": {
      "values": [
       225.0,
+      0,
       0
      ],
      "fails": true
@@ -316,6 +354,7 @@
     "C6": {
      "values": [
       162.0,
+      0,
       0
      ],
      "fails": true
@@ -323,6 +362,7 @@
     "C7": {
      "values": [
       162.0,
+      0,
       0
      ],
      "fails": true
@@ -330,6 +370,15 @@
     "C8": {
      "values": [
       162.0,
+      0,
+      0
+     ],
+     "fails": true
+    },
+    "C9": {
+     "values": [
+      225.0,
+      0,
       0
      ],
      "fails": true
@@ -397,6 +446,13 @@
       0.0
      ],
      "fails": true
+    },
+    "C9": {
+     "values": [
+      1.908,
+      0.0
+     ],
+     "fails": true
     }
    },
    "previously_reported": true,
@@ -418,7 +474,7 @@
      "values": [
       0.0,
       0,
-      1435.9
+      1697.7
      ],
      "fails": true
     },
@@ -426,7 +482,7 @@
      "values": [
       0.0,
       0,
-      1781.4
+      2250.6
      ],
      "fails": true
     },
@@ -434,7 +490,7 @@
      "values": [
       0.0,
       0,
-      2123.0
+      2250.6
      ],
      "fails": true
     },
@@ -442,7 +498,7 @@
      "values": [
       0.0,
       0,
-      2175.3
+      2250.6
      ],
      "fails": true
     },
@@ -450,7 +506,7 @@
      "values": [
       1.415,
       0,
-      1946.1
+      2132.1
      ],
      "fails": true
     },
@@ -458,7 +514,7 @@
      "values": [
       1.415,
       0,
-      1767.3
+      2132.1
      ],
      "fails": true
     },
@@ -466,7 +522,15 @@
      "values": [
       0.0,
       0,
-      228.6
+      724.4
+     ],
+     "fails": true
+    },
+    "C9": {
+     "values": [
+      0.0,
+      0,
+      724.4
      ],
      "fails": true
     }
@@ -533,6 +597,13 @@
       126.0
      ],
      "fails": true
+    },
+    "C9": {
+     "values": [
+      0.311,
+      126.0
+     ],
+     "fails": true
     }
    },
    "previously_reported": true,
@@ -585,6 +656,12 @@
      "fails": true
     },
     "C8": {
+     "values": [
+      1.965
+     ],
+     "fails": true
+    },
+    "C9": {
      "values": [
       1.965
      ],
@@ -645,6 +722,12 @@
       45.0
      ],
      "fails": true
+    },
+    "C9": {
+     "values": [
+      45.0
+     ],
+     "fails": true
     }
    },
    "previously_reported": true,
@@ -701,12 +784,107 @@
       666.0
      ],
      "fails": true
+    },
+    "C9": {
+     "values": [
+      666.0
+     ],
+     "fails": true
     }
    },
    "previously_reported": false,
    "previously_claimed_fixed": false,
    "first_failing": "C",
    "history": "present since C, never resolved",
+   "recurring_after_claim": false
+  },
+  {
+   "id": "F350-D012",
+   "title": "Hood: no raised centre section, scoop is a flat slab, vents are flat strips",
+   "checks": [
+    "raised centre section: 6 cm inside its flank line at least 40 mm higher than 6 cm outside it",
+    "scoop has a front opening at least 40 mm deep under its top lip",
+    "vents with mesh: at least 8",
+    "detached hood parts"
+   ],
+   "by_version": {
+    "C": {
+     "values": [
+      25.3,
+      151.9,
+      8,
+      0
+     ],
+     "fails": true
+    },
+    "Cleaned": {
+     "values": [
+      25.2,
+      153.4,
+      8,
+      0
+     ],
+     "fails": true
+    },
+    "C4": {
+     "values": [
+      25.2,
+      147.2,
+      8,
+      0
+     ],
+     "fails": true
+    },
+    "C5": {
+     "values": [
+      25.2,
+      153.4,
+      8,
+      0
+     ],
+     "fails": true
+    },
+    "C6": {
+     "values": [
+      25.2,
+      153.4,
+      8,
+      0
+     ],
+     "fails": true
+    },
+    "C7": {
+     "values": [
+      25.2,
+      153.4,
+      8,
+      0
+     ],
+     "fails": true
+    },
+    "C8": {
+     "values": [
+      25.2,
+      153.4,
+      8,
+      0
+     ],
+     "fails": true
+    },
+    "C9": {
+     "values": [
+      0.0,
+      0.0,
+      0,
+      0
+     ],
+     "fails": false
+    }
+   },
+   "previously_reported": false,
+   "previously_claimed_fixed": false,
+   "first_failing": "C",
+   "history": "present since C, resolved in C9",
    "recurring_after_claim": false
   },
   {
@@ -753,6 +931,12 @@
      "fails": false
     },
     "C8": {
+     "values": [
+      0
+     ],
+     "fails": false
+    },
+    "C9": {
      "values": [
       0
      ],
@@ -813,6 +997,12 @@
       0
      ],
      "fails": false
+    },
+    "C9": {
+     "values": [
+      0
+     ],
+     "fails": false
     }
    },
    "previously_reported": true,
@@ -865,6 +1055,12 @@
      "fails": false
     },
     "C8": {
+     "values": [
+      0
+     ],
+     "fails": false
+    },
+    "C9": {
      "values": [
       0
      ],
@@ -925,6 +1121,12 @@
       117.0
      ],
      "fails": true
+    },
+    "C9": {
+     "values": [
+      117.0
+     ],
+     "fails": true
     }
    },
    "previously_reported": true,
@@ -977,6 +1179,12 @@
      "fails": false
     },
     "C8": {
+     "values": [
+      0.0
+     ],
+     "fails": false
+    },
+    "C9": {
      "values": [
       0.0
      ],
@@ -1037,6 +1245,12 @@
       0.0
      ],
      "fails": false
+    },
+    "C9": {
+     "values": [
+      0.0
+     ],
+     "fails": false
     }
    },
    "previously_reported": true,
@@ -1093,6 +1307,12 @@
       54.0
      ],
      "fails": true
+    },
+    "C9": {
+     "values": [
+      54.0
+     ],
+     "fails": true
     }
    },
    "previously_reported": true,
@@ -1145,6 +1365,12 @@
      "fails": false
     },
     "C8": {
+     "values": [
+      -0.28
+     ],
+     "fails": false
+    },
+    "C9": {
      "values": [
       -0.28
      ],
@@ -1213,6 +1439,13 @@
       0
      ],
      "fails": false
+    },
+    "C9": {
+     "values": [
+      0,
+      0
+     ],
+     "fails": false
     }
    },
    "previously_reported": true,
@@ -1269,6 +1502,12 @@
       0.0
      ],
      "fails": false
+    },
+    "C9": {
+     "values": [
+      0.0
+     ],
+     "fails": false
     }
    },
    "previously_reported": true,
@@ -1321,6 +1560,12 @@
      "fails": null
     },
     "C8": {
+     "values": [
+      null
+     ],
+     "fails": null
+    },
+    "C9": {
      "values": [
       null
      ],
