@@ -3,7 +3,7 @@ smooth surface shows smooth, evenly bending stripes and any kink, fold or facet 
 is drawn flat dark grey. Blender Cycles, reflection vector per pixel from the exported (shading) normals.
 
 usage: blender python zebra_render.py -- GLB OUT_PREFIX [PART=windshield_glass]
-writes OUT_PREFIX_front.png, OUT_PREFIX_34L.png
+writes OUT_PREFIX_<view>.png (windshield: front, 34L; hood_0: 34L, front, side)
 """
 import sys, bpy, mathutils
 
@@ -47,7 +47,9 @@ for o in scn.objects:
 print('ZEBRA_PART_FOUND', found)
 cd = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cd); scn.collection.objects.link(co); scn.camera = co; cd.lens = 35
 rb = lambda p: mathutils.Vector((p[0], -p[2], p[1]))    # record (x, y up, z rear) -> Blender
-for name, p, t in (('front', (0.0, 1.75, -2.2), (0.0, 1.22, 0.8)), ('34L', (-2.0, 1.9, -1.0), (-0.35, 1.22, 0.85))):
+VIEWS = {'windshield_glass': (('front', (0.0, 1.75, -2.2), (0.0, 1.22, 0.8)), ('34L', (-2.0, 1.9, -1.0), (-0.35, 1.22, 0.85))),
+         'hood_0': (('34L', (-2.0, 1.9, -2.4), (-0.1, 0.95, -0.2)), ('front', (0.0, 1.6, -3.2), (0.0, 0.95, -0.1)), ('side', (-2.6, 1.15, -0.1), (-0.3, 1.0, -0.1)))}
+for name, p, t in VIEWS.get(part, VIEWS['windshield_glass']):
     co.location = rb(p); co.rotation_euler = (rb(t) - rb(p)).to_track_quat('-Z', 'Y').to_euler()
     scn.render.filepath = f'{out}_{name}.png'; bpy.ops.render.render(write_still=True)
 print('DONE')
