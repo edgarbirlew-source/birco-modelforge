@@ -21,7 +21,7 @@ LABELS5 = ['paint', 'lip', 'edge', 'pocket', 'pocket_floor', 'cabin_trim', 'whee
            'mirror_glass', 'lamp_bucket']
 LID5 = {k: i for i, k in enumerate(LABELS5)}
 PAINTED = ('paint', 'lip', 'edge')
-LOD5 = {0: dict(ns=150, nu=132, wheel_seg=24, h=0.6, grooves=True, detail=2, glass_in=2.2, glass_edge=0.6, simplify=0.008),
+LOD5 = {0: dict(ns=150, nu=132, wheel_seg=24, h=0.6, grooves=True, detail=2, glass_in=2.6, glass_edge=0.7, simplify=0.011),
         1: dict(ns=104, nu=92, wheel_seg=22, h=0.9, grooves=True, detail=1, glass_in=3.0, glass_edge=0.9, simplify=0.015),
         2: dict(ns=66, nu=58, wheel_seg=16, h=1.3, grooves=False, detail=0, glass_in=4.5, glass_edge=1.3, simplify=0.03)}
 SKIN = 0.35
@@ -40,7 +40,7 @@ def seams5(b):
 
     def door(P, N):
         x, y, z = P[..., 0], np.abs(P[..., 1]), P[..., 2]
-        xf = smin(np.full_like(x, 26.5), 25.0 - (z - 30.5) * 1.7 + 0.75)
+        xf = smin(np.full_like(x, 26.5), R5.GH['sg_front'] - (z - 30.5) * R5.GH['sg_rake'] + 1.25)   # inside the A-pillar
         return RG.smax(x - xf, -13.2 - x, 9.5 - z, 8.5 - y, k=0.8)
 
     def front_clam(P, N):

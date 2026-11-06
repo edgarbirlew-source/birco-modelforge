@@ -13,7 +13,27 @@ import numpy as np
 from scipy.spatial import cKDTree
 from . import regions as RG
 
-PILLAR_W = 2.75          # A-pillar width between the windshield and side glass openings (inches; Edgar: 2.5-3)
+PILLAR_W = 2.6           # A-pillar width between the windshield and side glass openings (inches; Edgar: 2.5-3).
+                         # The photo fit asks for the thinnest allowed pillar (it sat on the 2.5 in bound);
+                         # 2.6 set so the built pillar (measured on the mesh) stays >= 2.5.
+
+# Greenhouse outline fitted to the photos (fit_greenhouse.py): the windshield and side-glass regions are projected through
+# the solved cameras of photos 01, 02, 03, 07 and 08, after a per-photo 2D alignment of the body silhouette around the
+# greenhouse (the photos' car is not the spec car's size), and scored against the photos' windshield and side glass
+# separately (the body-coloured A-pillar splits the photo's dark glass into the two pieces), so the fit places the
+# pillar, not only the glass area. Two searches from different starts agree. G4 / first G5 values in the comments;
+# scores in evidence/gt40_g5/greenhouse_fit.json.
+GH = dict(
+    cowl=35.92, cowl_sweep=0.0139,     # windshield base line x = cowl - sweep * y^2   (G4: 32.0, 0.012)
+    header=8.03, header_sweep=0.0084,  # windshield top line x = header - sweep * y^2  (G4: 9.0, 0.006)
+    ws_belt=0.25,                      # windshield's side edge stays this far above the beltline (G4: 0.8)
+    sg_belt=-0.3, sg_top=2.52,         # side glass from beltline - 0.3 to the roof line - 2.52 (G4: +1.6, -2.6; fit:
+                                       # -0.9, raised so the seal clears the body where the door turns under)
+    sg_front=18.08, sg_rake=1.83,      # side glass front edge x = front - rake * (z - 30.5)  (G4: 21.0, 1.45)
+    sg_xmax=22.6,                      # lowest front corner trimmed here so the seal clears the cowl crease
+    sg_rear=-12.2,                     # side glass rear edge (the fit runs it back to the door's rear shut line and
+                                       # beyond; held inside the door's rear shut line, -13.2)
+)
 
 #  name: (kind, depth in, insert)   kind window = through the skin into the cabin, pocket = blind hole with a floor
 OPENINGS = {
@@ -38,24 +58,36 @@ OPENINGS = {
 def side_glass_samples(b, R, step=0.25):
     """Dense points of the (left) side glass region on the surface (for the pillar distance)."""
     from . import build
-    s = np.linspace(0.2, 0.75, 900); u = np.linspace(0.05, 0.5, 700)
+    s = np.linspace(0.1, 0.85, 1100); u = np.linspace(0.0, 0.6, 800)
     S, U = np.meshgrid(s, u, indexing='ij'); S, U = S.ravel(), U.ravel()
     P = b.eval(S, U); N = build.surface_normals(b, S, U)
     sel = R['side_glass'](P, N) < 0
     return P[sel]
 
 
+def side_glass(b):
+    zf, zc = b.f['zf'], b.f['zc']; g = GH
+
+    def f(P, N):
+        x, z = P[..., 0], P[..., 2]
+        return RG.smax(zf(x) + g['sg_belt'] - z, z - (zc(x) - g['sg_top']), x - (g['sg_front'] - (z - 30.5) * g['sg_rake']),
+                       g['sg_rear'] - x, x - g['sg_xmax'], RG.facing(np.abs(N), 1, 1, 0.12), k=1.2)
+    return f
+
+
 def build(b):
-    R = dict(RG.build(b))
+    R = dict(RG.build(b)); g = GH
+    R['side_glass'] = side_glass(b)
     sg = side_glass_samples(b, R); sg = np.r_[sg, sg * [1, -1, 1]]; kd = cKDTree(sg)
     ws0 = R['windshield']
 
     def windshield(P, N):
         x, y = P[..., 0], np.abs(P[..., 1])
         d, _ = kd.query(P.reshape(-1, 3)); d = d.reshape(x.shape)
-        # G4 outline (cowl, header, beltline, facing up) and a pillar of constant width beside the side glass;
+        # photo-fitted outline (cowl, header, beltline, facing up) and a pillar of constant width beside the side glass;
         # the plan-view lateral limit is relaxed so the pillar distance decides the edge
-        base = RG.smax(x - (32.0 - 0.012 * y ** 2), (9.0 - 0.006 * y ** 2) - x, (b.f['zf'](x) + 0.8) - P[..., 2],
+        base = RG.smax(x - (g['cowl'] - g['cowl_sweep'] * y ** 2), (g['header'] - g['header_sweep'] * y ** 2) - x,
+                       (b.f['zf'](x) + g['ws_belt']) - P[..., 2],
                        RG.facing(N, 2, 1, 0.05), k=0.8)
         return RG.smax(base, PILLAR_W - d, k=0.5)
 
