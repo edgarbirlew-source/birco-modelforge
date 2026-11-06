@@ -69,6 +69,9 @@ figcaption{font-size:.84rem;color:var(--muted)}
           <option value="candidate_c_lod0">Candidate C baseline game LOD0 (47,705 tris)</option>
           <option value="approach_b">Approach B (game parts warped only)</option>
           <option value="game_current">Current game asset (rejected)</option>
+          <optgroup label="Other vehicles">
+            <option value="gt40_full_8_angle">GT40 photo test, all 8 angles (2026-11-05): silhouette hull from the 12 stand-in photos, sized to L 164.5 / W 70.0 / H 40.5 in; outer shell only, no arches, glass or panel lines (press Materials for provenance colours)</option>
+          </optgroup>
         </select>
         <button id="clay" class="on">Clay</button><button id="mats">Materials</button><button id="wire">Wireframe</button>
         <button data-v="front34">3/4</button><button data-v="side">Side</button><button data-v="front">Front</button><button data-v="rear">Rear</button><button data-v="top">Top</button>
@@ -500,7 +503,7 @@ cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
 cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return;const r=cv.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),cam);const h=ray.intersectObjects(parts,false)[0];if(h){const k=Object.keys(GROUPS).find(k=>GROUPS[k].includes(h.object));if(k){pick(k);document.querySelector(`#parts div[data-k="${k}"]`)?.scrollIntoView({block:'nearest'});}}});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTimeout(setBg,0)});
 (function loop(){requestAnimationFrame(loop);ctl.update();R.render(scene,cam);})();
-size();load('candidate_c15').catch(e=>st.textContent='Could not load the model: '+e.message);
+size();const _q=new URLSearchParams(location.search).get('model');const _start=_q&&[...document.getElementById('model').options].some(o=>o.value===_q)?_q:'candidate_c15';document.getElementById('model').value=_start;load(_start).catch(e=>st.textContent='Could not load the model: '+e.message);
 </script>
 
 </body></html>
