@@ -1,0 +1,343 @@
+{
+ "gate": "photoreal match: paint colour within dE2000 6 of each photo, paint shine >= 60 % of the photo's",
+ "pass": true,
+ "rows": [
+  {
+   "photo": "21_gt40_user_01_front.png",
+   "exposure_ev": 0.062,
+   "light_tint": [
+    1.0262,
+    1.0,
+    0.9215
+   ],
+   "photo_paint": {
+    "median_lab": [
+     74.56999969482422,
+     -8.170000076293945,
+     -34.2400016784668
+    ],
+    "median_rgb": [
+     110.0,
+     191.0,
+     252.0
+    ],
+    "gloss_index": 11.77,
+    "highlight_pct": 2.587,
+    "pixels": 59847
+   },
+   "render_paint": {
+    "median_lab": [
+     74.63999938964844,
+     -8.550000190734863,
+     -26.729999542236328
+    ],
+    "median_rgb": [
+     125.0,
+     191.0,
+     240.0
+    ],
+    "gloss_index": 16.28,
+    "highlight_pct": 10.243,
+    "pixels": 64972
+   },
+   "paint_dE2000": 2.63,
+   "colour_pass": true,
+   "shine_pass": true
+  },
+  {
+   "photo": "21_gt40_user_02_front_left.png",
+   "exposure_ev": -0.51,
+   "light_tint": [
+    0.9252,
+    1.0,
+    1.0561
+   ],
+   "photo_paint": {
+    "median_lab": [
+     69.43000030517578,
+     -6.260000228881836,
+     -35.27000045776367
+    ],
+    "median_rgb": [
+     100.0,
+     176.0,
+     236.0
+    ],
+    "gloss_index": 16.5,
+    "highlight_pct": 1.345,
+    "pixels": 55093
+   },
+   "render_paint": {
+    "median_lab": [
+     68.56999969482422,
+     -7.659999847412109,
+     -26.700000762939453
+    ],
+    "median_rgb": [
+     108.0,
+     174.0,
+     222.0
+    ],
+    "gloss_index": 15.98,
+    "highlight_pct": 0.828,
+    "pixels": 68735
+   },
+   "paint_dE2000": 2.92,
+   "colour_pass": true,
+   "shine_pass": true
+  },
+  {
+   "photo": "21_gt40_user_03_left.png",
+   "exposure_ev": -0.938,
+   "light_tint": [
+    1.0061,
+    1.0,
+    1.1795
+   ],
+   "photo_paint": {
+    "median_lab": [
+     69.81999969482422,
+     -7.820000171661377,
+     -34.060001373291016
+    ],
+    "median_rgb": [
+     96.0,
+     178.0,
+     237.0
+    ],
+    "gloss_index": 15.86,
+    "highlight_pct": 1.44,
+    "pixels": 62086
+   },
+   "render_paint": {
+    "median_lab": [
+     70.25,
+     -9.329999923706055,
+     -21.469999313354492
+    ],
+    "median_rgb": [
+     119.0,
+     179.0,
+     217.0
+    ],
+    "gloss_index": 14.14,
+    "highlight_pct": 0.807,
+    "pixels": 64165
+   },
+   "paint_dE2000": 4.97,
+   "colour_pass": true,
+   "shine_pass": true
+  },
+  {
+   "photo": "21_gt40_user_04_rear_left.png",
+   "exposure_ev": -0.473,
+   "light_tint": [
+    0.9411,
+    1.0,
+    1.0782
+   ],
+   "photo_paint": {
+    "median_lab": [
+     70.45999908447266,
+     -7.03000020980835,
+     -34.22999954223633
+    ],
+    "median_rgb": [
+     103.0,
+     179.0,
+     238.0
+    ],
+    "gloss_index": 14.2,
+    "highlight_pct": 0.858,
+    "pixels": 70406
+   },
+   "render_paint": {
+    "median_lab": [
+     70.18000030517578,
+     -7.260000228881836,
+     -27.360000610351562
+    ],
+    "median_rgb": [
+     109.0,
+     179.0,
+     217.0
+    ],
+    "gloss_index": 13.78,
+    "highlight_pct": 0.529,
+    "pixels": 83707
+   },
+   "paint_dE2000": 2.36,
+   "colour_pass": true,
+   "shine_pass": true
+  },
+  {
+   "photo": "21_gt40_user_05_rear.png",
+   "exposure_ev": 0.376,
+   "light_tint": [
+    1.0145,
+    1.0,
+    0.8846
+   ],
+   "photo_paint": {
+    "median_lab": [
+     62.95000076293945,
+     -6.53000020980835,
+     -32.290000915527344
+    ],
+    "median_rgb": [
+     87.0,
+     158.0,
+     207.0
+    ],
+    "gloss_index": 25.59,
+    "highlight_pct": 2.06,
+    "pixels": 74273
+   },
+   "render_paint": {
+    "median_lab": [
+     61.150001525878906,
+     -8.470000267028809,
+     -24.31999969482422
+    ],
+    "median_rgb": [
+     98.0,
+     154.0,
+     190.0
+    ],
+    "gloss_index": 34.04,
+    "highlight_pct": 9.496,
+    "pixels": 90543
+   },
+   "paint_dE2000": 3.45,
+   "colour_pass": true,
+   "shine_pass": true
+  },
+  {
+   "photo": "21_gt40_user_06_rear_right.png",
+   "exposure_ev": 0.744,
+   "light_tint": [
+    0.9769,
+    1.0,
+    0.9376
+   ],
+   "photo_paint": {
+    "median_lab": [
+     67.56999969482422,
+     -6.739999771118164,
+     -35.91999816894531
+    ],
+    "median_rgb": [
+     92.0,
+     172.0,
+     233.0
+    ],
+    "gloss_index": 17.56,
+    "highlight_pct": 1.054,
+    "pixels": 72286
+   },
+   "render_paint": {
+    "median_lab": [
+     66.87999725341797,
+     -7.210000038146973,
+     -27.510000228881836
+    ],
+    "median_rgb": [
+     109.0,
+     169.0,
+     215.0
+    ],
+    "gloss_index": 27.7,
+    "highlight_pct": 18.802,
+    "pixels": 90909
+   },
+   "paint_dE2000": 2.83,
+   "colour_pass": true,
+   "shine_pass": true
+  },
+  {
+   "photo": "21_gt40_user_07_right_v2.png",
+   "exposure_ev": 1.136,
+   "light_tint": [
+    1.0616,
+    1.0,
+    0.9784
+   ],
+   "photo_paint": {
+    "median_lab": [
+     65.47000122070312,
+     -4.78000020980835,
+     -40.58000183105469
+    ],
+    "median_rgb": [
+     71.0,
+     166.0,
+     242.0
+    ],
+    "gloss_index": 18.01,
+    "highlight_pct": 0.491,
+    "pixels": 29514
+   },
+   "render_paint": {
+    "median_lab": [
+     64.54000091552734,
+     -2.450000047683716,
+     -35.810001373291016
+    ],
+    "median_rgb": [
+     98.0,
+     161.0,
+     223.0
+    ],
+    "gloss_index": 31.49,
+    "highlight_pct": 7.958,
+    "pixels": 26765
+   },
+   "paint_dE2000": 2.98,
+   "colour_pass": true,
+   "shine_pass": true
+  },
+  {
+   "photo": "21_gt40_user_08_front_right.png",
+   "exposure_ev": 0.16,
+   "light_tint": [
+    0.9427,
+    1.0,
+    1.0146
+   ],
+   "photo_paint": {
+    "median_lab": [
+     68.79000091552734,
+     -6.070000171661377,
+     -40.130001068115234
+    ],
+    "median_rgb": [
+     76.0,
+     175.0,
+     249.0
+    ],
+    "gloss_index": 17.73,
+    "highlight_pct": 1.678,
+    "pixels": 80695
+   },
+   "render_paint": {
+    "median_lab": [
+     66.2699966430664,
+     -4.440000057220459,
+     -28.270000457763672
+    ],
+    "median_rgb": [
+     105.0,
+     167.0,
+     222.0
+    ],
+    "gloss_index": 21.99,
+    "highlight_pct": 10.657,
+    "pixels": 119351
+   },
+   "paint_dE2000": 5.02,
+   "colour_pass": true,
+   "shine_pass": true
+  }
+ ],
+ "method": "(the 8 primary photo positions):\n  1. Plate: the photo with the car painted out (dilated vehicle mask, OpenCV Telea inpainting). The plate is the\n     background and the environment light of the render (see render_bpy4).\n  2. Exposure: a quick render; the paint's median brightness is matched to the photo's (one exposure value per\n     photo, as a photographer would set it). Then the final render, composited over the plate.\n  2b. White balance (G5, PR_WB=1): the scene light (sun + environment) is tinted so the car's white areas (roundels,\n     lettering) match the photo's white, as a photographer white-balances on a grey card. The paint is not used.\n  3. Metrics on the Gulf-blue paint (pixels of blue hue inside the car in each image):\n       * colour:  CIEDE2000 between the median paint colour of photo and render (tolerance 6)\n       * shine:   gloss index = L*(99th percentile) - L*(median) of the paint; the render must reach at least 60 % of\n                  the photo's (a flat paint scores near 0) and show specular highlights (>= 0.3 % of paint pixels\n                  above L* 85).\nusage: python -m recon.gt40_body.photoreal PHOTO_DIR REPORT_JSON RUN_DIR [SAMPLES]"
+}

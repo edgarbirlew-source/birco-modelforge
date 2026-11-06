@@ -1,0 +1,41 @@
+{
+ "spec": {
+  "length": 164.5,
+  "width": 70.0,
+  "height": 40.5,
+  "wheelbase": 95.0,
+  "track_front": 57.5,
+  "track_rear": 58.5,
+  "ride_height_change": 0.0,
+  "tyre_front": {
+   "od": 25.0,
+   "width": 8.5,
+   "rim_d": 15.0
+  },
+  "tyre_rear": {
+   "od": 26.5,
+   "width": 10.5,
+   "rim_d": 15.0
+  },
+  "paint": {
+   "name": "Gulf livery (powder blue + orange), solid",
+   "hex": null,
+   "metallic": false,
+   "code": "gulf_livery"
+  },
+  "mods": []
+ },
+ "source": {
+  "length": "template",
+  "width": "template",
+  "height": "template",
+  "wheelbase": "template",
+  "track_front": "template",
+  "track_rear": "template",
+  "ride_height_change": "template",
+  "tyre_front": "template",
+  "tyre_rear": "template",
+  "paint": "template",
+  "mods": "template"
+ }
+}

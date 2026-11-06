@@ -1,0 +1,102 @@
+[
+ {
+  "name": "A1 every part is a closed solid",
+  "pass": true,
+  "detail": "{'failed': [], 'parts': 86}"
+ },
+ {
+  "name": "A2 no overlaps: no two parts share volume or come within 1 mm (0.04 in)",
+  "pass": true,
+  "detail": "{'pairs_checked': 168, 'overlapping': [], 'too_close': []}"
+ },
+ {
+  "name": "A3 no floating parts: every piece attached (within 0.1 in) to the body, directly or through parts",
+  "pass": true,
+  "detail": "{'pieces': 143, 'body_pieces': 1, 'floating': []}"
+ },
+ {
+  "name": "A4 orphan test: no disconnected piece under 50 cm^2 unless on the approved small-part list",
+  "pass": true,
+  "detail": "{'approved_small_parts': ['bulb', 'caliper', 'gauges', 'shifter', 'halfshaft', 'upright', 'taillight_turn', 'taillight_red', 'driving_lamp_lens', 'headlamp_lens', 'slats', 'exhaust_tips'], 'orphans': []}"
+ },
+ {
+  "name": "A5 glass never touches glass: windshield and side glass held apart by the A-pillar (>= 2.5 in)",
+  "pass": true,
+  "detail": "{'windshield_to_side_glass_in': {'glass_side_glass_L': 3.607, 'glass_side_glass_R': 3.607}, 'closest_glass_pair_in': 3.607}"
+ },
+ {
+  "name": "A6 A-pillars 2.5-3 in wide on both sides, cowl to roof",
+  "pass": true,
+  "detail": "{'L': {'min_in': 2.72, 'median_in': 2.72, 'max_in': 2.75, 'z_range_in': [31.9, 36.9], 'samples': 11}, 'R': {'min_in': 2.72, 'median_in': 2.72, 'max_in': 2.75, 'z_range_in': [31.9, 36.9], 'samples': 11}}"
+ },
+ {
+  "name": "A7 roof sits on the pillars: body material at both A-pillars and behind the side glass at every height, body one solid",
+  "pass": true,
+  "detail": "{'body_one_solid': True}"
+ },
+ {
+  "name": "A8 intakes and vents at least 6 in deep, mesh / slats set back inside",
+  "pass": true,
+  "detail": "{}"
+ },
+ {
+  "name": "A9 LOD0 under 100k triangles; each lower LOD smaller, hidden parts dropped",
+  "pass": true,
+  "detail": "{'triangles': {2: 33702, 1: 62892, 0: 95916}, 'parts': {2: 41, 1: 65, 0: 86}, 'dropped_lod1': ['cabin_gauges', 'cabin_shifter', 'cabin_shifter_lever', 'coilover_FL', 'coilover_FR', 'coilover_RL', 'coilover_RR', 'driving_lamp_bulb_L', 'driving_lamp_bulb_R', 'exhaust_under', 'halfshaft_RL', 'halfshaft_RR', 'headlamp_bulb_L', 'headlamp_bulb_R', 'taillight_bulb_L', 'taillight_bulb_R', 'transaxle', 'wi"
+ },
+ {
+  "name": "A12 left/right symmetric",
+  "pass": true,
+  "detail": "{'p50': 0.0, 'p99_9': 0.0277, 'max': 0.0759}"
+ },
+ {
+  "name": "A13 measurements within 3% of the spec",
+  "pass": true,
+  "detail": "{'length': np.float64(0.0), 'width': np.float64(0.0), 'height': np.float64(-0.0), 'wheelbase': np.float64(0.0), 'track_front': np.float64(0.0), 'track_rear': np.float64(0.0), 'tyre_front_od': np.float64(0.0), 'tyre_rear_od': np.float64(0.0)}"
+ },
+ {
+  "name": "A14 parts present: glass + seals, 3 lamp assemblies, mesh, slats, tips, brakes, suspension, cabin, underbody",
+  "pass": true,
+  "detail": "86"
+ },
+ {
+  "name": "A15 parts library: wheels, discs, calipers, uprights and suspension resize to any tyre and stay clear (no overlap)",
+  "pass": true,
+  "detail": "{'gt40_front': {'disc_r': 5.7, 'gaps': {'caliper': 0.06, 'upright': 0.06, 'wishbones': 0.99, 'coilover': 1.0}, 'overlap_in3': 0.0}, '17in_rim_27in_tyre': {'disc_r': 6.7, 'gaps': {'caliper': 0.06, 'upright': 0.06, 'wishbones': 0.99, 'coilover': 1.0}, 'overlap_in3': 0.0}, '13in_rim_22in_tyre': {'disc_r': 4.7, 'gaps': {'caliper': 0.06, 'upright': 0.06, 'wishbones': 0.173, 'coilover': 1.0}, 'overlap_i"
+ },
+ {
+  "name": "A16 parts library: a lamp built in a smaller bucket (1.6 in) fits it, bulb clear of the reflector",
+  "pass": true,
+  "detail": "0.078"
+ },
+ {
+  "name": "A17 every G5 part and material in the GLB",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "name": "A18 exported LOD0 under 100k triangles",
+  "pass": true,
+  "detail": "95916"
+ },
+ {
+  "name": "A19 no painted-on stand-ins in the G5 maps (seals, vents, grilles, lamps are geometry)",
+  "pass": true,
+  "detail": "[0, 2]"
+ },
+ {
+  "name": "B1 all G5 gates pass in the run report",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "name": "B2 photoreal match: paint colour within dE2000 6 of all 8 photos",
+  "pass": true,
+  "detail": "[('01_front', 2.63), ('02_front_left', 2.92), ('03_left', 4.97), ('04_rear_left', 2.36), ('05_rear', 3.45), ('06_rear_right', 2.83), ('07_right_v2', 2.98), ('08_front_right', 5.02)]"
+ },
+ {
+  "name": "B3 photoreal match: paint shine >= 60 % of the photo, with highlights",
+  "pass": true,
+  "detail": "[('01_front', 16.28, 11.77), ('02_front_left', 15.98, 16.5), ('03_left', 14.14, 15.86), ('04_rear_left', 13.78, 14.2), ('05_rear', 34.04, 25.59), ('06_rear_right', 27.7, 17.56), ('07_right_v2', 31.49, 18.01), ('08_front_right', 21.99, 17.73)]"
+ }
+]

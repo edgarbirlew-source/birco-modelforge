@@ -93,6 +93,11 @@ def main():
     plates = json.load(open(os.path.join(out, 'plates.json'))) if os.path.exists(os.path.join(out, 'plates.json')) else {}
     os.makedirs(out, exist_ok=True)
     sc, co, sun, so, ground = base_setup(glb, samples)
+    # car glass lets light into the cabin: without this Cycles treats sun light through refractive glass as a caustic
+    # (filtered away), so the cabin stays black behind clear glass
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and any(ms.material and ms.material.name in ('glass', 'glass_cover') for ms in o.material_slots):
+            o.visible_shadow = False
     for j in jobs:
         photo = 'K' in j
         if photo and j['name'] in plates:

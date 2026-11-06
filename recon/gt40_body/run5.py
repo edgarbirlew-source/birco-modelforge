@@ -145,7 +145,7 @@ def main():
         {'name': 'close_wheel_brakes', 'size': [1600, 1000], 'orbit': [78, 4, 1.25], 'lens': 50, 'target': fl},
         {'name': 'close_gap_edge', 'size': [1600, 1000], 'orbit': [100, 14, 0.5], 'lens': 50, 'target': [-0.336, 0.84, 0.60]},
         {'name': 'close_intake_depth', 'size': [1600, 1000], 'orbit': [ia, ie, 0.9], 'lens': 40, 'target': c(('side_intake', 'L'))},
-        {'name': 'close_interior', 'size': [1600, 1000], 'orbit': [62, 20, 1.6], 'lens': 40, 'target': [0.12, 0.05, 0.62]},
+        {'name': 'close_interior', 'size': [1600, 1000], 'orbit': [80, 24, 1.3], 'lens': 35, 'target': [0.0, 0.25, 0.62]},       # through the left side glass
         {'name': 'night', 'size': [1600, 1000], 'orbit': [24, 9, 6.5], 'lens': 40, 'target': [0.6, 0.0, 0.45], 'lamps': dict(head=True, tail=True, gauges=True), 'night': True},
         {'name': 'night_rear', 'size': [1600, 1000], 'orbit': [158, 10, 5.5], 'lens': 40, 'target': [-1.0, 0.0, 0.45], 'lamps': dict(tail=True, brake=True, turn=True), 'night': True},
     ]
