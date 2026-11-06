@@ -23,12 +23,12 @@ table{border-collapse:collapse;width:100%;font-size:.84rem}td,th{padding:4px 6px
 </style></head><body>
 <nav><img src="/icons/icon-192.png" alt="" width="24" height="24" style="border-radius:6px;margin-right:4px"><a href="/workbench/">F-350</a><a class="on" href="/workbench/gt40.html">GT40 photoreal</a><a href="/generator/">Generator</a><a href="/uploads/">Uploads</a></nav>
 <div class="wrap">
-  <div><h1>GT40 G4 · photoreal viewer</h1><div class="note">Clear-coat paint, metal wheels, see-through glass. Light it outdoors or with an owner's own photo. Enter the owner's numbers and the car rebuilds to them; their numbers win over the template. Prototype: not sent to the game.</div></div>
+  <div><h1>GT40 · photoreal viewer</h1><div class="note">G5 preview (not yet "G5 real": the windshield and pillars do not match the photos yet): body with real thickness, A-pillars, framed glass with seals, working lamps, brakes and suspension in the wheel wells, interior. Clear-coat paint, metal wheels, see-through glass. Light it outdoors or with an owner's own photo. Enter the owner's numbers and the car rebuilds to them; their numbers win over the template. Prototype: not sent to the game.</div></div>
   <div class="grid">
     <div class="card">
       <canvas id="view"></canvas>
       <div class="row" style="margin-top:8px">
-        <select id="model"><option value="gt40_g4_lod0">GT40 G4 photoreal</option><option value="gt40_g4_lod1">GT40 G4 photoreal, LOD1</option><option value="gt40_g4_lod2">GT40 G4 photoreal, LOD2</option></select>
+        <select id="model"><option value="gt40_g5_lod0">GT40 G5 preview</option><option value="gt40_g5_lod1">GT40 G5 preview, LOD1</option><option value="gt40_g5_lod2">GT40 G5 preview, LOD2</option><option value="gt40_g4_lod0">GT40 G4 photoreal</option><option value="gt40_g4_lod1">GT40 G4 photoreal, LOD1</option><option value="gt40_g4_lod2">GT40 G4 photoreal, LOD2</option></select>
         <button id="L_sky" class="on">Outdoor light</button><button id="L_studio">Studio</button>
         <select id="L_photo"><option value="">Owner photo light…</option></select>
         <label class="row" style="gap:4px"><input type="file" id="upload" accept="image/*" style="max-width:190px"></label>
@@ -37,6 +37,10 @@ table{border-collapse:collapse;width:100%;font-size:.84rem}td,th{padding:4px 6px
         <button data-v="front34">Front ¾</button><button data-v="side">Side</button><button data-v="front">Front</button><button data-v="rear">Rear</button><button data-v="top">Top</button>
         <button data-v="nose">Nose</button><button data-v="wheel">Wheel</button><button data-v="roof">Roof</button><button data-v="tail">Tail</button>
         <label class="row" style="gap:4px;font-size:.85rem"><input type="checkbox" id="ao" checked> contact shading</label>
+      </div>
+      <div class="row" style="margin-top:6px" id="lampbar">
+        <button id="B_lights">Lights</button><button id="B_brake">Brake</button><button id="B_turn">Turn signal</button><button id="B_night">Day / Night</button>
+        <span class="note" id="lampnote">Lamps: G5 only.</span>
       </div>
       <div id="status" class="note mono" style="margin-top:6px">Loading…</div>
     </div>
@@ -109,7 +113,7 @@ const cs=(()=>{const c=document.createElement('canvas');c.width=256;c.height=512
   const t=new THREE.CanvasTexture(c);const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,opacity:0.75}));
   m.rotation.x=-Math.PI/2;m.position.y=0.003;m.renderOrder=1;scene.add(m);return m;})();
 let lightMode='sky',photoTex=null;
-function setLight(m,tex){lightMode=m;for(const id of ['L_sky','L_studio'])document.getElementById(id).classList.toggle('on',id==='L_'+m);
+function setLight(m,tex){if(typeof LS!=='undefined'&&LS.night&&m!=='night'){LS.night=false;scene.remove(nightAmb);setTimeout(updateLamps);}lightMode=m;for(const id of ['L_sky','L_studio'])document.getElementById(id).classList.toggle('on',id==='L_'+m);
   if(m!=='photo'){lp.value='';photoCam(null);}
   scene.backgroundBlurriness=0;
   if(m==='sky'){scene.environment=envSky;scene.background=envSky;ground.material=ground.userData.mat||ground.material;ground.visible=true;sun.intensity=2.4;R.toneMappingExposure=0.5;}
@@ -148,7 +152,7 @@ async function load(id){
   root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.geometry=o.geometry.clone();o.userData.P0=o.geometry.attributes.position.array.slice();
     o.userData.N0=o.geometry.attributes.normal?o.geometry.attributes.normal.array.slice():null;meshes.push(o);
     if(o.material&&o.material.name==='paint'){o.material=o.material.clone();paintMat=o.material;hookPaint(paintMat);}}});
-  scene.add(root);applySpec(readSpec());
+  scene.add(root);applySpec(readSpec());collectLamps();
   {const bb=new THREE.Box3().setFromObject(root);cs.scale.set((bb.max.z-bb.min.z)*1.12,(bb.max.x-bb.min.x)*1.06,1);cs.rotation.z=Math.PI/2;cs.position.set((bb.max.x+bb.min.x)/2,0.003,(bb.max.z+bb.min.z)/2);}
   let tris=0;for(const m of meshes)tris+=(m.geometry.index?m.geometry.index.count:m.geometry.attributes.position.count)/3;
   st.textContent=`${id.replace(/_/g,' ')} · ${Math.round(tris).toLocaleString()} triangles · ${R.capabilities.isWebGL2?'WebGL2':'WebGL1'}`;
@@ -163,7 +167,7 @@ function applySpec(s){if(!root)return;
   const W={F:{x:s.wheelbase/2,od:s.tyre_front_od,w:s.tyre_front_width,od0:TEMPLATE.tyre_front_od,w0:TEMPLATE.tyre_front_width,x0:TEMPLATE.wheelbase/2,t:s.track_front,t0:TEMPLATE.track_front},
            R:{x:-s.wheelbase/2,od:s.tyre_rear_od,w:s.tyre_rear_width,od0:TEMPLATE.tyre_rear_od,w0:TEMPLATE.tyre_rear_width,x0:-TEMPLATE.wheelbase/2,t:s.track_rear,t0:TEMPLATE.track_rear}};
   for(const m of meshes){const P=m.geometry.attributes.position.array,P0=m.userData.P0,N=m.geometry.attributes.normal?m.geometry.attributes.normal.array:null,N0=m.userData.N0;
-    const wm=/^wheel_([FR])([LR])_/.exec(m.name);
+    const wm=/^(?:wheel|caliper|upright)_([FR])([LR])(?:_|$)/.exec(m.name);
     for(let i=0;i<P.length;i+=3){const x=P0[i]/IN,z=P0[i+1]/IN,y=-P0[i+2]/IN;let X,Y,Z;
       if(wm){const w=W[wm[1]],sy=wm[2]==='L'?1:-1,cx=w.x0,cy=sy*w.t0/2,cz=w.od0/2,kr=w.od/w.od0,kw=w.w/w.w0;
         X=w.x+(x-cx)*kr;Y=sy*w.t/2+(y-cy)*kw;Z=w.od/2+(z-cz)*kr;}
@@ -176,7 +180,7 @@ function applySpec(s){if(!root)return;
     U.uRef.value.set('#6ab5de');U.uNew.value.set(s.hex);U.uMetal.value=s.metallic?0.55:0;}
   measure(s);}
 function measure(s){const b=new THREE.Box3();const wb={};for(const m of meshes){if(/^wheel_/.test(m.name)){const k=m.name.slice(6,8);(wb[k]=wb[k]||new THREE.Box3()).expandByObject(m);}
-  else if(!/mirror|exhaust|interior/.test(m.name))b.expandByObject(m);}
+  else if(/^(body_paint|body_lip|paint)/.test(m.name)||(!/^(body_|cabin_|glass_|headlamp|driving|taillight|mesh_|slats_|caliper|upright|wishbones|coilover|halfshaft|transaxle)/.test(m.name)&&!/mirror|exhaust|interior/.test(m.name)))b.expandByObject(m);}
   const L=(b.max.x-b.min.x)/IN,Wd=(b.max.z-b.min.z)/IN,H=(b.max.y-(root?root.position.y:0))/IN;
   const c=k=>wb[k].getCenter(new THREE.Vector3());const WB=(c('FL').x-c('RL').x)/IN,TF=(c('FR').z-c('FL').z)/IN;
   const rows=[['Length',L,s.length],['Width',Wd,s.width],['Height',H,s.height],['Wheelbase',WB,s.wheelbase],['Track front',TF,s.track_front]];
@@ -194,6 +198,36 @@ const VIEWS={front34:[[4.6,1.6,-4.9],[0,0.5,0]],front34r:[[4.6,1.6,4.9],[0,0.5,0
 function view(v){const p=VIEWS[v];if(!p)return;if(photoAspect)photoCam(null);cam.position.set(...p[0]);ctl.target.set(...p[1]);ctl.update();}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
 document.getElementById('model').onchange=e=>load(e.target.value);
+// ---- lamps (G5): lamp materials carry extras {lamp: head|tail|turn|gauges, glow, strength_on, brake_strength}
+const LS={lights:false,brake:false,turn:false,night:false};let lampMats=[],lampLights=[],blinkOn=true;
+const nightAmb=new THREE.HemisphereLight(0x5a6c9a,0x101010,0.9);
+function collectLamps(){lampMats=[];const seen=new Set();for(const m of meshes){const mt=m.material;if(mt&&mt.userData&&mt.userData.lamp&&!seen.has(mt)){seen.add(mt);lampMats.push(mt);}}
+  for(const l of lampLights){l.parent&&l.parent.remove(l);}lampLights=[];
+  const at=(re)=>meshes.filter(m=>re.test(m.name)).map(m=>{const b=new THREE.Box3().setFromObject(m);return b.getCenter(new THREE.Vector3());});
+  for(const p of at(/^(headlamp|driving_lamp)_bulb/)){const L=new THREE.SpotLight(0xfff2dc,0,40,THREE.MathUtils.degToRad(26),0.45,1.6);L.position.copy(p).add(new THREE.Vector3(0.05,0,0));
+    L.target.position.copy(p).add(new THREE.Vector3(6,-0.75,0));L.userData.k='head';scene.add(L,L.target);lampLights.push(L);}
+  for(const p of at(/^taillight_bulb/)){const L=new THREE.PointLight(0xff1a08,0,3,2);L.position.copy(p).add(new THREE.Vector3(-0.35,0,0));L.userData.k='tail';scene.add(L);lampLights.push(L);
+    const T=new THREE.PointLight(0xff6a00,0,3,2);T.position.copy(p).add(new THREE.Vector3(-0.35,0.04,0));T.userData.k='turn';scene.add(T);lampLights.push(T);}
+  document.getElementById('lampnote').textContent=lampMats.length?'':'This model has no working lamps (G5 only).';updateLamps();}
+function updateLamps(){const night=LS.night;
+  for(const mt of lampMats){const e=mt.userData,g=e.glow||[1,1,1];let s=0;
+    if(e.lamp==='head'&&LS.lights)s=e.strength_on;
+    if(e.lamp==='tail'){if(LS.brake)s=e.brake_strength||e.strength_on*4;else if(LS.lights)s=e.strength_on;}
+    if(e.lamp==='turn'&&LS.turn&&blinkOn)s=e.strength_on;
+    if(e.lamp==='gauges'&&LS.lights)s=e.strength_on;
+    mt.emissive.setRGB(g[0],g[1],g[2]);mt.emissiveIntensity=s*(night?1.0:2.5);
+    if(e.lamp==='gauges'&&mt.map&&!mt.emissiveMap){mt.emissiveMap=mt.map;mt.needsUpdate=true;}}
+  for(const L of lampLights){const k=L.userData.k;
+    L.intensity=k==='head'?(LS.lights?(night?60:0):0):k==='tail'?((LS.brake?0.5:LS.lights?0.15:0)*(night?1:0)):(LS.turn&&blinkOn&&night?0.25:0);
+    if(k==='head')L.castShadow=night&&LS.lights;}
+  for(const [id,k] of [['B_lights','lights'],['B_brake','brake'],['B_turn','turn'],['B_night','night']])document.getElementById(id).classList.toggle('on',LS[k]);}
+function setNight(on){LS.night=on;if(on){scene.environment=null;scene.background=new THREE.Color(0x05070d);sun.intensity=0;scene.add(nightAmb);R.toneMappingExposure=1.3;LS.lights=true;}
+  else{scene.remove(nightAmb);setLight(lightMode==='night'?'sky':lightMode);}updateLamps();}
+document.getElementById('B_lights').onclick=()=>{LS.lights=!LS.lights;updateLamps();};
+document.getElementById('B_brake').onclick=()=>{LS.brake=!LS.brake;updateLamps();};
+document.getElementById('B_turn').onclick=()=>{LS.turn=!LS.turn;blinkOn=true;updateLamps();};
+document.getElementById('B_night').onclick=()=>setNight(!LS.night);
+setInterval(()=>{if(LS.turn){blinkOn=!blinkOn;updateLamps();}},380);   // ~80 flashes a minute
 setLight('sky');size();view('front34');
 (function loop(){requestAnimationFrame(loop);ctl.update();if(aoBox.checked&&lightMode!=='photo')comp.render();else R.render(scene,cam);})();   // no GTAO in photo mode: it breaks up with the photos' long telephoto lenses
 const q=new URLSearchParams(location.search).get('model');if(q&&[...document.getElementById('model').options].some(o=>o.value===q))document.getElementById('model').value=q;

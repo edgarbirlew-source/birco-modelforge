@@ -5,6 +5,8 @@ Steps per photo (the 8 primary photo positions):
      background and the environment light of the render (see render_bpy4).
   2. Exposure: a quick render; the paint's median brightness is matched to the photo's (one exposure value per
      photo, as a photographer would set it). Then the final render, composited over the plate.
+  2b. White balance (G5, PR_WB=1): the scene light (sun + environment) is tinted so the car's white areas (roundels,
+     lettering) match the photo's white, as a photographer white-balances on a grey card. The paint is not used.
   3. Metrics on the Gulf-blue paint (pixels of blue hue inside the car in each image):
        * colour:  CIEDE2000 between the median paint colour of photo and render (tolerance 6)
        * shine:   gloss index = L*(99th percentile) - L*(median) of the paint; the render must reach at least 60 % of
@@ -33,6 +35,13 @@ def paint_stats(rgb, sel):
             'pixels': int(sel.sum())}
 
 
+def white(rgb, mask):
+    """Median colour of the car's white areas (low saturation, bright, no channel clipped), or None."""
+    hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV); s, v = hsv[..., 1] / 255, hsv[..., 2] / 255
+    sel = mask & (s < 0.15) & (v > 0.55) & (rgb.max(-1) < 250)
+    return np.median(rgb[sel].astype(float), 0) if sel.sum() > 200 else None
+
+
 def make_plates(views, out):
     plates = {}
     for v in views:
@@ -53,7 +62,7 @@ def make_plates(views, out):
 
 def render(glb, out, jobs, samples):
     jp = os.path.join(out, 'jobs.json'); json.dump(jobs, open(jp, 'w'))
-    r = subprocess.run([sys.executable, '-m', 'recon.gt40_body.render_bpy4', glb, out, jp, str(samples)], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, '-m', 'recon.gt40_body.' + os.environ.get('PR_RENDER', 'render_bpy4'), glb, out, jp, str(samples)], capture_output=True, text=True)
     if r.returncode: raise RuntimeError(r.stderr[-3000:])
 
 
@@ -67,7 +76,7 @@ def composite(render_png, plate_png):
 def main():
     photos, report, run = sys.argv[1:4]; samples = int(sys.argv[4]) if len(sys.argv) > 4 else 64
     out = os.path.join(run, 'photoreal'); os.makedirs(out, exist_ok=True)
-    glb = os.path.join(run, 'gt40_candidate_G4_lod0.glb')
+    glb = os.path.join(run, os.environ.get('PR_GLB', 'gt40_candidate_G4_lod0.glb')); label = os.environ.get('PR_LABEL', 'G4')
     views = VW.primary(VW.load(photos, report)); V = {'cam_' + v['file'][13:-4]: v for v in views}
     if os.environ.get('PR_ONLY'): views = [v for v in views if 'cam_' + v['file'][13:-4] in os.environ['PR_ONLY'].split(',')]
     only = os.environ.get('PR_ONLY'); jobs = [j for j in json.load(open(os.path.join(run, 'render_jobs.json'))) if 'K' in j and (not only or j['name'] in only.split(','))]
@@ -87,6 +96,23 @@ def main():
             lp = np.median(skc.rgb2lab(phs / 255.0)[a][:, 0]); lr = np.median(skc.rgb2lab(comp / 255.0)[b][:, 0])
             plates[j['name']]['exposure'] = round(float(np.clip(plates[j['name']]['exposure'] + (lp - lr) / 22.0, -3, 3)), 3)
         json.dump(plates, open(os.path.join(out, 'plates.json'), 'w'))
+    # white balance (PR_WB=1): the car's white areas (roundels, lettering: low saturation, bright, not clipped) in the
+    # render are brought to the photo's white by tinting the scene light (sun + environment), two passes. The paint is
+    # not used for this, so the paint colour check stays independent.
+    if os.environ.get('PR_WB'):
+        for it in range(2):
+            q = [dict(j, scale=0.25, samples=12) for j in jobs]; render(glb, out, q, 12)
+            for j in jobs:
+                v = V[j['name']]; ph = cv2.cvtColor(cv2.imread(v['path']), cv2.COLOR_BGR2RGB)
+                comp, am = composite(os.path.join(out, j['name'] + '.png'), plates[j['name']]['plate'])
+                phs = cv2.resize(ph, (comp.shape[1], comp.shape[0]), interpolation=cv2.INTER_AREA)
+                pm = cv2.resize(v['mask'].astype(np.uint8), (comp.shape[1], comp.shape[0]), interpolation=cv2.INTER_NEAREST) > 0
+                wa, wb_ = white(phs, pm), white(comp, am)
+                if wa is None or wb_ is None: continue
+                r = (wa / wa[1]) / (wb_ / wb_[1]); t = np.asarray(plates[j['name']].get('tint', [1.0, 1.0, 1.0])) * r ** 1.2   # sRGB ratio ~ linear^(1/2.2): push a little more
+                t = np.clip(t / t[1], 0.6, 1.6)
+                plates[j['name']]['tint'] = [round(float(x), 4) for x in t]
+            json.dump(plates, open(os.path.join(out, 'plates.json'), 'w'))
     render(glb, out, jobs, samples)
     rows = []; tiles = []
     for j in jobs:
@@ -98,7 +124,7 @@ def main():
         sp, sr = paint_stats(phs, blue_paint(phs, pm)), paint_stats(comp, blue_paint(comp, am))
         de = float(skc.deltaE_ciede2000(np.array(sp['median_lab']), np.array(sr['median_lab'])))
         ok_c = de <= DE_TOL; ok_s = sr['gloss_index'] >= GLOSS_FRAC * sp['gloss_index'] and sr['highlight_pct'] >= 0.3
-        rows.append({'photo': v['file'], 'exposure_ev': plates[j['name']]['exposure'], 'photo_paint': sp, 'render_paint': sr,
+        rows.append({'photo': v['file'], 'exposure_ev': plates[j['name']]['exposure'], 'light_tint': plates[j['name']].get('tint'), 'photo_paint': sp, 'render_paint': sr,
                      'paint_dE2000': round(de, 2), 'colour_pass': bool(ok_c), 'shine_pass': bool(ok_s)})
         tiles.append((phs, comp, f"{v['file'][13:-4]}  |  dE {de:.1f}  gloss {sr['gloss_index']:.0f} vs photo {sp['gloss_index']:.0f}"))
     g = {'gate': 'photoreal match: paint colour within dE2000 6 of each photo, paint shine >= 60 % of the photo\'s',
@@ -109,7 +135,7 @@ def main():
     tw = 760; sheet = []
     for ph, cm, cap in tiles:
         th = int(tw * ph.shape[0] / ph.shape[1]); a_ = cv2.resize(ph, (tw, th)); b_ = cv2.resize(cm, (tw, th))
-        bar = np.full((24, 2 * tw + 10, 3), 255, np.uint8); cv2.putText(bar, 'photo  |  G4 render, same camera, photo scene light  |  ' + cap, (6, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
+        bar = np.full((24, 2 * tw + 10, 3), 255, np.uint8); cv2.putText(bar, 'photo  |  ' + label + ' render, same camera, photo scene light  |  ' + cap, (6, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
         sheet += [bar, np.hstack([a_, np.full((th, 10, 3), 255, np.uint8), b_])]
     cv2.imwrite(os.path.join(run, 'photoreal_side_by_side.jpg'), cv2.cvtColor(np.vstack(sheet), cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 88])
     print(json.dumps({r['photo'][13:-4]: (r['paint_dE2000'], r['render_paint']['gloss_index'], r['photo_paint']['gloss_index']) for r in rows}))

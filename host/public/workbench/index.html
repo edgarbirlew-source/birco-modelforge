@@ -70,7 +70,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
           <option value="approach_b">Approach B (game parts warped only)</option>
           <option value="game_current">Current game asset (rejected)</option>
           <optgroup label="Other vehicles">
-            <option value="gt40_g4_photoreal">GT40 G4 photoreal</option>
+            <option value="gt40_g5_real">GT40 G5 preview</option><option value="gt40_g4_photoreal">GT40 G4 photoreal</option>
             <option value="gt40_g3_lod0">GT40 candidate G3 (2026-11-06): G2 shape with clean Gulf paint (solid blue and orange, no photo pixels), vector #6 roundels, Gulf discs and GOODYEAR lettering, one continuous stripe nose to tail, closed door-cut roof, tinted see-through glass with the interior faintly visible, small door mirrors; 77.3k triangles; all 12 gates pass (press Materials). Not sent to the game.</option>
             <option value="gt40_g3_lod1">GT40 candidate G3, LOD1 (39.6k triangles)</option>
             <option value="gt40_g3_lod2">GT40 candidate G3, LOD2 (20.6k triangles)</option>
@@ -487,7 +487,7 @@ function listV(){const s=document.getElementById('versions');s.innerHTML='<optio
 document.getElementById('save').onclick=()=>{const v=getV();v.push({at:Date.now(),model:document.getElementById('model').value,edits:JSON.parse(JSON.stringify(EDITS))});try{localStorage.setItem(VKEY,JSON.stringify(v));st.textContent='Saved version v'+v.length;}catch(e){st.textContent='This browser blocks saving; edits stay until you leave the page.';}listV();};
 document.getElementById('versions').onchange=async e=>{const v=getV()[+e.target.value];if(!v)return;document.getElementById('model').value=v.model;await load(v.model);for(const k in EDITS)delete EDITS[k];Object.assign(EDITS,v.edits);for(const k in EDITS)applyEdit(k);history=[];future=[];undoBtns();st.textContent='Restored '+e.target.selectedOptions[0].textContent;};
 listV();
-document.getElementById('model').onchange=e=>{if(e.target.value==='gt40_g4_photoreal'){location.href='/workbench/gt40.html?model=gt40_g4_lod0';return;}for(const k in EDITS)delete EDITS[k];load(e.target.value);};
+document.getElementById('model').onchange=e=>{if(e.target.value==='gt40_g5_real'){location.href='/workbench/gt40.html?model=gt40_g5_lod0';return;}if(e.target.value==='gt40_g4_photoreal'){location.href='/workbench/gt40.html?model=gt40_g4_lod0';return;}for(const k in EDITS)delete EDITS[k];load(e.target.value);};
 const tg=(id,fn)=>document.getElementById(id).onclick=fn;
 tg('clay',()=>{mode='clay';document.getElementById('clay').classList.add('on');document.getElementById('mats').classList.remove('on');applyMode();});
 tg('mats',()=>{mode='mats';document.getElementById('mats').classList.add('on');document.getElementById('clay').classList.remove('on');applyMode();});
@@ -513,7 +513,7 @@ cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.cli
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTimeout(setBg,0)});
 (function loop(){requestAnimationFrame(loop);ctl.update();R.render(scene,cam);})();
 window.__mfView={camera:cam,controls:ctl,baseAspect:16/9,reset:()=>view('front34')}; // hosted app: phone controls (mf-mobile.js)
-size();const _q=new URLSearchParams(location.search).get('model');if(_q==='gt40_g4_photoreal')location.replace('/workbench/gt40.html?model=gt40_g4_lod0');const _start=_q&&[...document.getElementById('model').options].some(o=>o.value===_q)?_q:'candidate_c15';document.getElementById('model').value=_start;load(_start).catch(e=>st.textContent='Could not load the model: '+e.message);
+size();const _q=new URLSearchParams(location.search).get('model');if(_q==='gt40_g5_real')location.replace('/workbench/gt40.html?model=gt40_g5_lod0');if(_q==='gt40_g4_photoreal')location.replace('/workbench/gt40.html?model=gt40_g4_lod0');const _start=_q&&[...document.getElementById('model').options].some(o=>o.value===_q)?_q:'candidate_c15';document.getElementById('model').value=_start;load(_start).catch(e=>st.textContent='Could not load the model: '+e.message);
 </script>
 
 </body></html>
