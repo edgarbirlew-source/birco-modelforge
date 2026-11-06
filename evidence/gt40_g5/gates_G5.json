@@ -1,6 +1,6 @@
 {
  "candidate": "GT40 G5",
- "built": "2026-11-06T19:12:54Z",
+ "built": "2026-11-06T23:07:02Z",
  "all_gates_pass": true,
  "gates": [
   {
@@ -12,109 +12,129 @@
   {
    "gate": "no overlaps: no two parts share volume or come within 1 mm (0.04 in)",
    "pass": true,
-   "pairs_checked": 168,
+   "pairs_checked": 169,
    "overlapping": [],
    "too_close": [],
    "defined_seams_touching": [
     {
      "a": "body",
      "b": "glass_windshield_seal_C",
-     "gap_in": 0.015
+     "gap_in": 0.0256
+    },
+    {
+     "a": "body",
+     "b": "glass_side_glass_seal_L",
+     "gap_in": 0.0063
+    },
+    {
+     "a": "body",
+     "b": "glass_side_glass_seal_R",
+     "gap_in": 0.0063
     },
     {
      "a": "body",
      "b": "glass_rear_glass_seal_L",
-     "gap_in": 0.0244
+     "gap_in": 0.0204
     },
     {
      "a": "body",
      "b": "glass_rear_glass_seal_R",
-     "gap_in": 0.0244
+     "gap_in": 0.0204
     },
     {
      "a": "body",
      "b": "headlamp_cover_seal_L",
-     "gap_in": 0.0218
+     "gap_in": 0.018
     },
     {
      "a": "body",
      "b": "headlamp_cover_seal_R",
-     "gap_in": 0.0218
+     "gap_in": 0.018
     },
     {
      "a": "body",
      "b": "driving_lamp_seal_L",
-     "gap_in": 0.0355
+     "gap_in": 0.0274
     },
     {
      "a": "body",
      "b": "driving_lamp_seal_R",
-     "gap_in": 0.0355
+     "gap_in": 0.0274
     },
     {
      "a": "body",
      "b": "taillight_seal_L",
-     "gap_in": 0.0283
+     "gap_in": 0.0289
     },
     {
      "a": "body",
      "b": "taillight_seal_R",
-     "gap_in": 0.0283
+     "gap_in": 0.0289
     },
     {
      "a": "glass_windshield_seal_C",
      "b": "glass_windshield_C",
-     "gap_in": 0.0146
+     "gap_in": 0.0198
+    },
+    {
+     "a": "glass_side_glass_seal_L",
+     "b": "glass_side_glass_L",
+     "gap_in": 0.0106
+    },
+    {
+     "a": "glass_side_glass_seal_R",
+     "b": "glass_side_glass_R",
+     "gap_in": 0.0106
     },
     {
      "a": "glass_rear_glass_seal_L",
      "b": "glass_rear_glass_L",
-     "gap_in": 0.021
+     "gap_in": 0.0048
     },
     {
      "a": "glass_rear_glass_seal_R",
      "b": "glass_rear_glass_R",
-     "gap_in": 0.021
+     "gap_in": 0.0048
     },
     {
      "a": "headlamp_cover_seal_L",
      "b": "headlamp_cover_L",
-     "gap_in": 0.0189
+     "gap_in": 0.0196
     },
     {
      "a": "headlamp_cover_seal_R",
      "b": "headlamp_cover_R",
-     "gap_in": 0.0189
+     "gap_in": 0.0196
     },
     {
      "a": "driving_lamp_seal_L",
      "b": "driving_lamp_lens_L",
-     "gap_in": 0.0272
+     "gap_in": 0.0148
     },
     {
      "a": "driving_lamp_seal_R",
      "b": "driving_lamp_lens_R",
-     "gap_in": 0.0272
+     "gap_in": 0.0148
     },
     {
      "a": "taillight_seal_L",
      "b": "taillight_turn_L",
-     "gap_in": 0.0357
+     "gap_in": 0.0334
     },
     {
      "a": "taillight_seal_L",
      "b": "taillight_red_L",
-     "gap_in": 0.0356
+     "gap_in": 0.0338
     },
     {
      "a": "taillight_seal_R",
      "b": "taillight_turn_R",
-     "gap_in": 0.0357
+     "gap_in": 0.0334
     },
     {
      "a": "taillight_seal_R",
      "b": "taillight_red_R",
-     "gap_in": 0.0356
+     "gap_in": 0.0338
     }
    ]
   },
@@ -148,34 +168,34 @@
    "gate": "glass never touches glass: windshield and side glass held apart by the A-pillar (>= 2.5 in)",
    "pass": true,
    "windshield_to_side_glass_in": {
-    "glass_side_glass_L": 3.607,
-    "glass_side_glass_R": 3.607
+    "glass_side_glass_L": 3.18,
+    "glass_side_glass_R": 3.181
    },
-   "closest_glass_pair_in": 3.607
+   "closest_glass_pair_in": 3.18
   },
   {
    "gate": "A-pillars 2.5-3 in wide on both sides, cowl to roof",
    "pass": true,
    "rows": {
     "L": {
-     "min_in": 2.72,
-     "median_in": 2.72,
-     "max_in": 2.75,
+     "min_in": 2.56,
+     "median_in": 2.57,
+     "max_in": 2.64,
      "z_range_in": [
-      31.9,
-      36.9
+      30.8,
+      37.3
      ],
-     "samples": 11
+     "samples": 14
     },
     "R": {
-     "min_in": 2.72,
-     "median_in": 2.72,
-     "max_in": 2.75,
+     "min_in": 2.56,
+     "median_in": 2.57,
+     "max_in": 2.64,
      "z_range_in": [
-      31.9,
-      36.9
+      30.8,
+      37.3
      ],
-     "samples": 11
+     "samples": 14
     }
    },
    "symmetry_in": 0.0
@@ -301,9 +321,9 @@
    "gate": "LOD0 under 100k triangles; each lower LOD smaller, hidden parts dropped",
    "pass": true,
    "triangles": {
-    "0": 95916,
-    "1": 62892,
-    "2": 33702
+    "0": 92374,
+    "1": 62942,
+    "2": 33760
    },
    "parts": {
     "0": 86,
@@ -377,7 +397,7 @@
     "height": {
      "measured_in": 40.5,
      "target_in": 40.5,
-     "diff_pct": -0.0
+     "diff_pct": -0.01
     },
     "wheelbase": {
      "measured_in": 95.0,
@@ -411,8 +431,8 @@
    "pass": true,
    "mirror_to_surface_in": {
     "p50": 0.0,
-    "p99_9": 0.0277,
-    "max": 0.0759
+    "p99_9": 0.0235,
+    "max": 0.034
    },
    "wheel_pair_mirror_error_in": [
     0.0,
@@ -444,9 +464,9 @@
      "outline_dev_vs_photo_pct": 3.65,
      "outline_dev_vs_photo_p90_pct": 6.02,
      "iou_vs_photo": 0.812,
-     "outline_dev_vs_photo_scale_aligned_pct": 2.21,
-     "photo_scale_vs_candidate": 1.086,
-     "outline_dev_vs_shell_pct": 1.85,
+     "outline_dev_vs_photo_scale_aligned_pct": 2.2,
+     "photo_scale_vs_candidate": 1.085,
+     "outline_dev_vs_shell_pct": 1.84,
      "iou_vs_shell_full": 0.856,
      "raw_within_3pct": false,
      "pass": true
@@ -456,75 +476,75 @@
      "pos": "02",
      "outline_dev_vs_photo_pct": 2.04,
      "outline_dev_vs_photo_p90_pct": 4.01,
-     "iou_vs_photo": 0.848,
+     "iou_vs_photo": 0.847,
      "outline_dev_vs_photo_scale_aligned_pct": 1.13,
-     "photo_scale_vs_candidate": 1.058,
+     "photo_scale_vs_candidate": 1.056,
      "outline_dev_vs_shell_pct": 1.4,
-     "iou_vs_shell_full": 0.89,
+     "iou_vs_shell_full": 0.889,
      "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_03_left.png",
      "pos": "03",
-     "outline_dev_vs_photo_pct": 1.3,
-     "outline_dev_vs_photo_p90_pct": 2.98,
-     "iou_vs_photo": 0.845,
-     "outline_dev_vs_photo_scale_aligned_pct": 1.06,
-     "photo_scale_vs_candidate": 1.013,
-     "outline_dev_vs_shell_pct": 0.88,
-     "iou_vs_shell_full": 0.862,
+     "outline_dev_vs_photo_pct": 1.35,
+     "outline_dev_vs_photo_p90_pct": 3.07,
+     "iou_vs_photo": 0.842,
+     "outline_dev_vs_photo_scale_aligned_pct": 1.11,
+     "photo_scale_vs_candidate": 1.016,
+     "outline_dev_vs_shell_pct": 0.93,
+     "iou_vs_shell_full": 0.859,
      "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_03b_left.png",
      "pos": "03",
-     "outline_dev_vs_photo_pct": 0.87,
-     "outline_dev_vs_photo_p90_pct": 2.15,
-     "iou_vs_photo": 0.878,
-     "outline_dev_vs_photo_scale_aligned_pct": 0.71,
+     "outline_dev_vs_photo_pct": 0.92,
+     "outline_dev_vs_photo_p90_pct": 2.33,
+     "iou_vs_photo": 0.876,
+     "outline_dev_vs_photo_scale_aligned_pct": 0.76,
      "photo_scale_vs_candidate": 0.989,
-     "outline_dev_vs_shell_pct": 0.84,
-     "iou_vs_shell_full": 0.861,
+     "outline_dev_vs_shell_pct": 0.89,
+     "iou_vs_shell_full": 0.859,
      "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_04_rear_left.png",
      "pos": "04",
-     "outline_dev_vs_photo_pct": 1.7,
+     "outline_dev_vs_photo_pct": 1.71,
      "outline_dev_vs_photo_p90_pct": 3.26,
-     "iou_vs_photo": 0.867,
-     "outline_dev_vs_photo_scale_aligned_pct": 1.02,
+     "iou_vs_photo": 0.865,
+     "outline_dev_vs_photo_scale_aligned_pct": 1.04,
      "photo_scale_vs_candidate": 1.025,
-     "outline_dev_vs_shell_pct": 1.35,
-     "iou_vs_shell_full": 0.894,
+     "outline_dev_vs_shell_pct": 1.36,
+     "iou_vs_shell_full": 0.893,
      "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_04b_rear_left.png",
      "pos": "04",
-     "outline_dev_vs_photo_pct": 1.79,
+     "outline_dev_vs_photo_pct": 1.81,
      "outline_dev_vs_photo_p90_pct": 3.58,
-     "iou_vs_photo": 0.86,
-     "outline_dev_vs_photo_scale_aligned_pct": 1.1,
-     "photo_scale_vs_candidate": 1.029,
-     "outline_dev_vs_shell_pct": 1.34,
-     "iou_vs_shell_full": 0.893,
+     "iou_vs_photo": 0.859,
+     "outline_dev_vs_photo_scale_aligned_pct": 1.12,
+     "photo_scale_vs_candidate": 1.027,
+     "outline_dev_vs_shell_pct": 1.36,
+     "iou_vs_shell_full": 0.892,
      "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_05_rear.png",
      "pos": "05",
-     "outline_dev_vs_photo_pct": 3.94,
-     "outline_dev_vs_photo_p90_pct": 6.32,
+     "outline_dev_vs_photo_pct": 3.91,
+     "outline_dev_vs_photo_p90_pct": 6.28,
      "iou_vs_photo": 0.776,
-     "outline_dev_vs_photo_scale_aligned_pct": 1.88,
-     "photo_scale_vs_candidate": 1.019,
-     "outline_dev_vs_shell_pct": 1.58,
+     "outline_dev_vs_photo_scale_aligned_pct": 1.9,
+     "photo_scale_vs_candidate": 1.029,
+     "outline_dev_vs_shell_pct": 1.55,
      "iou_vs_shell_full": 0.891,
      "raw_within_3pct": false,
      "pass": true
@@ -532,51 +552,51 @@
     {
      "file": "21_gt40_user_06_rear_right.png",
      "pos": "06",
-     "outline_dev_vs_photo_pct": 1.84,
-     "outline_dev_vs_photo_p90_pct": 3.43,
-     "iou_vs_photo": 0.856,
-     "outline_dev_vs_photo_scale_aligned_pct": 0.98,
-     "photo_scale_vs_candidate": 1.026,
-     "outline_dev_vs_shell_pct": 1.48,
-     "iou_vs_shell_full": 0.869,
+     "outline_dev_vs_photo_pct": 1.87,
+     "outline_dev_vs_photo_p90_pct": 3.53,
+     "iou_vs_photo": 0.855,
+     "outline_dev_vs_photo_scale_aligned_pct": 1.01,
+     "photo_scale_vs_candidate": 1.028,
+     "outline_dev_vs_shell_pct": 1.51,
+     "iou_vs_shell_full": 0.867,
      "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_07_right_v2.png",
      "pos": "07",
-     "outline_dev_vs_photo_pct": 1.47,
-     "outline_dev_vs_photo_p90_pct": 3.26,
-     "iou_vs_photo": 0.824,
-     "outline_dev_vs_photo_scale_aligned_pct": 1.41,
-     "photo_scale_vs_candidate": 1.022,
-     "outline_dev_vs_shell_pct": 0.95,
-     "iou_vs_shell_full": 0.831,
+     "outline_dev_vs_photo_pct": 1.52,
+     "outline_dev_vs_photo_p90_pct": 3.33,
+     "iou_vs_photo": 0.821,
+     "outline_dev_vs_photo_scale_aligned_pct": 1.49,
+     "photo_scale_vs_candidate": 1.027,
+     "outline_dev_vs_shell_pct": 1.01,
+     "iou_vs_shell_full": 0.828,
      "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_08_front_right.png",
      "pos": "08",
-     "outline_dev_vs_photo_pct": 1.52,
+     "outline_dev_vs_photo_pct": 1.51,
      "outline_dev_vs_photo_p90_pct": 2.83,
-     "iou_vs_photo": 0.889,
-     "outline_dev_vs_photo_scale_aligned_pct": 1.02,
-     "photo_scale_vs_candidate": 0.998,
-     "outline_dev_vs_shell_pct": 0.79,
-     "iou_vs_shell_full": 0.937,
+     "iou_vs_photo": 0.888,
+     "outline_dev_vs_photo_scale_aligned_pct": 1.03,
+     "photo_scale_vs_candidate": 0.995,
+     "outline_dev_vs_shell_pct": 0.78,
+     "iou_vs_shell_full": 0.936,
      "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_08b_front_right.png",
      "pos": "08",
-     "outline_dev_vs_photo_pct": 1.4,
+     "outline_dev_vs_photo_pct": 1.41,
      "outline_dev_vs_photo_p90_pct": 2.48,
      "iou_vs_photo": 0.877,
-     "outline_dev_vs_photo_scale_aligned_pct": 0.93,
+     "outline_dev_vs_photo_scale_aligned_pct": 0.92,
      "photo_scale_vs_candidate": 1.015,
-     "outline_dev_vs_shell_pct": 0.9,
+     "outline_dev_vs_shell_pct": 0.91,
      "iou_vs_shell_full": 0.912,
      "raw_within_3pct": true,
      "pass": true
@@ -589,7 +609,7 @@
    "gate": "no baked lighting: each paint colour is one solid value across the body",
    "rows": {
     "blue": {
-     "texels": 55180731,
+     "texels": 55201901,
      "max_dev_rgb": 0,
      "pct_exact": 100.0
     },
@@ -813,9 +833,9 @@
    "gate": "exported triangle counts (GLB): LOD0 under 100k",
    "pass": true,
    "triangles": {
-    "0": 95916,
-    "1": 62892,
-    "2": 33702
+    "0": 92374,
+    "1": 62942,
+    "2": 33760
    }
   }
  ],
@@ -1006,15 +1026,15 @@
  },
  "lods": {
   "0": {
-   "triangles": 95916,
+   "triangles": 92374,
    "parts": 86
   },
   "1": {
-   "triangles": 62892,
+   "triangles": 62942,
    "parts": 65
   },
   "2": {
-   "triangles": 33702,
+   "triangles": 33760,
    "parts": 41
   }
  }
