@@ -39,15 +39,28 @@ r5 = slots.validate(['IMG_0001.jpg', '21_gt40_user_03_left.png'], hash_files=Fal
 ok('A11 unnamed file is unassigned, not guessed into a position', r5['files_unassigned'][0]['file'] == 'IMG_0001.jpg' and r5['positions_present'] == ['03'], r5['files_unassigned'])
 r6 = slots.validate(['21_gt40_user_07_left.png'], hash_files=False)
 ok('A12 position/label conflict is recorded, file stays at its numbered position', r6['label_conflicts'] and r6['positions_present'] == ['07'], r6['label_conflicts'])
+V2 = '21_gt40_user_07_right_v2.png'
+r7 = slots.validate(NAMES + ['21_gt40_user_07_right.png', V2], hash_files=False)
+ok('A13 retake v2 supersedes the old 07 and completes the set', r7['complete'] and r7['slots']['07'][0]['file'] == V2 and len(r7['slots']['07']) == 1
+   and [f['file'] for f in r7['files_superseded']] == ['21_gt40_user_07_right.png'] and len(r7['files_processed']) == 12, (r7['files_superseded'], r7['status']))
+r8 = slots.validate(NAMES + ['21_gt40_user_07_right.png', V2], exclude={V2: 'withheld'}, hash_files=False)
+ok('A14 withholding the retake falls back to the older shot, never to nothing silently', r8['slots']['07'][0]['file'] == '21_gt40_user_07_right.png' and r8['files_withheld'][0]['file'] == V2, r8['slots']['07'])
 
 # ---- B. acceptance on a real run
 if len(sys.argv) >= 3:
     import numpy as np, cv2
     run, inp = sys.argv[1], sys.argv[2]; rep = json.load(open(os.path.join(run, 'report.json')))
     man = json.load(open(os.path.join(ROOT, 'fixtures', 'gt40', 'inputs_manifest.json')))['files']
-    ok('B1 seven positions processed from 11 photos', rep['slots']['positions_present'] == ['01', '02', '03', '04', '05', '06', '08'] and len(rep['slots']['files_processed']) == 11 and len(rep['cameras']) == 11, len(rep['cameras']))
-    ok('B2 missing photo 07 explicitly reported with retake request', rep['slots']['positions_missing'] == ['07'] and RETAKE in rep['slots']['retake_requests'] and any(f['state'] == 'MISSING' for f in rep['photo_flags']))
-    ok('B3 run does not claim completion', rep['status'] == 'PARTIAL' and rep['completion_claimed'] is False, rep['status'])
+    full = '07' not in rep['run']['treat_missing'].split(',')     # full 8-angle run vs the 07-withheld run
+    if full:
+        ok('B1 all eight positions processed from 12 photos (old 07 superseded)', rep['slots']['positions_present'] == sorted(slots.BY_ID) and len(rep['slots']['files_processed']) == 12 and len(rep['cameras']) == 12
+           and any(c['pos'] == '07' for c in rep['cameras']) and [f['file'] for f in rep['slots']['files_superseded']] == ['21_gt40_user_07_right.png'], len(rep['cameras']))
+        ok('B2 nothing missing, no retake requested', rep['slots']['positions_missing'] == [] and rep['slots']['retake_requests'] == [] and not any(f['state'] == 'MISSING' for f in rep['photo_flags']))
+        ok('B3 completion claimed only with every position solved, and nothing mirrored', rep['status'] == 'COMPLETE' and rep['completion_claimed'] is True and rep['mirrored'] is False, rep['status'])
+    else:
+        ok('B1 seven positions processed from 11 photos', rep['slots']['positions_present'] == ['01', '02', '03', '04', '05', '06', '08'] and len(rep['slots']['files_processed']) == 11 and len(rep['cameras']) == 11, len(rep['cameras']))
+        ok('B2 missing photo 07 explicitly reported with retake request', rep['slots']['positions_missing'] == ['07'] and RETAKE in rep['slots']['retake_requests'] and any(f['state'] == 'MISSING' for f in rep['photo_flags']))
+        ok('B3 run does not claim completion', rep['status'] == 'PARTIAL' and rep['completion_claimed'] is False, rep['status'])
     au = rep['feature_correspondences']['background_audit']
     ok('B4 background contributes zero camera correspondences', au['background_correspondences_total'] == 0 and all(v['outside_vehicle_mask'] == 0 for v in au['per_image'].values()), au['background_correspondences_total'])
     ok('B5 background objects found and excluded in every photo', all(len(s['excluded_instances']) >= 1 for s in rep['segmentation']), [len(s['excluded_instances']) for s in rep['segmentation']])
@@ -69,7 +82,11 @@ if len(sys.argv) >= 3:
     ok('B8 every camera has reprojection error and confidence', all(c['reproj_mean_px'] is not None and c['confidence'] in ('high', 'medium', 'low') and c['iou_after'] > 0 for c in rep['cameras']), [(c['file'][13:-4], round(c['reproj_mean_px'] or -1), c['confidence']) for c in rep['cameras']])
     ok('B9 look-alike correspondences rejected by the pose check', any(c['pair_verdict'].startswith('rejected') for c in rep['feature_correspondences']['pose_consistency_check']))
     pf = rep['final_model']['provenance_faces']
-    ok('B10 usable partial model: GLB written, right flank marked unverified', os.path.getsize(os.path.join(run, rep['final_model']['file'])) > 100000 and pf['right_flank_oblique_plus_mirror'] + pf['right_flank_mirror_only'] > 0, pf)
+    if full:
+        ok('B10 full model: GLB written, no face labelled as inferred from the mirror', rep['final_model']['file'] == 'gt40_reconstruction.glb' and os.path.getsize(os.path.join(run, rep['final_model']['file'])) > 100000
+           and pf['right_flank_oblique_plus_mirror'] + pf['right_flank_mirror_only'] == 0 and pf['observed'] > 0, pf)
+    else:
+        ok('B10 usable partial model: GLB written, right flank marked unverified', os.path.getsize(os.path.join(run, rep['final_model']['file'])) > 100000 and pf['right_flank_oblique_plus_mirror'] + pf['right_flank_mirror_only'] > 0, pf)
     import trimesh
     m = trimesh.load(os.path.join(run, rep['final_model']['file']), force='mesh'); e = m.extents / 0.0254
     ok('B11 final model sized to accepted spec (L 164.5, W 70.0, H 40.5 in, +-0.5 in)', sorted(np.round(e, 1)) and all(min(abs(x - v) for x in e) < 0.5 for v in (164.5, 70.0, 40.5)), np.round(e, 1).tolist())
@@ -88,7 +105,7 @@ if len(sys.argv) >= 3:
         why = W.gate('Tire', 0.95, box, sg, pos, sg['size']); acc.append((f[13:-4], why[:1]))
         if not why: acc.append(('ACCEPTED', f))
     ok('B15 synthetic nose/tail-panel candidates at 0.95 confidence are rejected by the gates', not any(a[0] == 'ACCEPTED' for a in acc), acc)
-    ok('B14 renders sheet exists', os.path.exists(os.path.join(run, 'renders_8_angles.jpg')))
+    ok('B14 renders sheets exist (8 orbit angles; 8 photos beside same-camera renders)', all(os.path.exists(os.path.join(run, f)) for f in ('renders_8_angles.jpg', 'renders_vs_photos.jpg')))
 
 n = sum(r['pass'] for r in results); print(f'{n}/{len(results)} passed')
 if len(sys.argv) >= 4: json.dump(results, open(sys.argv[3], 'w'), indent=1)

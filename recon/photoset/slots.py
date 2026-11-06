@@ -27,7 +27,7 @@ POSITIONS = [
      'Please photograph the vehicle from the front-right corner, showing the entire car and both right-side wheels.'),
 ]
 BY_ID = {p[0]: p for p in POSITIONS}
-NAME_RE = re.compile(r'_(\d{2})([a-z]?)_([a-z_]+)\.(png|jpe?g|webp)$', re.I)
+NAME_RE = re.compile(r'_(\d{2})([a-z]?)_([a-z_]+?)(?:_v(\d+))?\.(png|jpe?g|webp)$', re.I)
 
 
 def sha256(path):
@@ -38,16 +38,28 @@ def sha256(path):
 
 
 def parse(fname):
-    """'21_gt40_user_03b_left.png' -> ('03', 'b', 'left'); None if the name carries no position."""
+    """'21_gt40_user_03b_left.png' -> ('03', 'b', 'left'); None if the name carries no position.
+    A retake carries a version suffix ('_07_right_v2.png'); see version()."""
     m = NAME_RE.search(os.path.basename(fname))
     return (m.group(1), m.group(2).lower(), m.group(3).lower()) if m else None
+
+
+def version(fname):
+    """'..._07_right_v2.png' -> 2; a name without a suffix is version 1."""
+    m = NAME_RE.search(os.path.basename(fname))
+    return int(m.group(4)) if m and m.group(4) else 1
 
 
 def validate(files, exclude=(), hash_files=True):
     """Assign files to the eight positions. `exclude` lists files withheld from processing (with a reason), e.g. an
     image whose provenance is not a photograph. Returns the slot report; never raises on a missing position."""
     excl = {os.path.basename(k): v for k, v in dict(exclude).items()}
-    slots = {pid: [] for pid in BY_ID}; unassigned, withheld, problems = [], [], []
+    slots = {pid: [] for pid in BY_ID}; unassigned, withheld, problems, superseded = [], [], [], []
+    # retakes: of several versions of one shot (same position + alternate letter), only the highest is used
+    newest = {}
+    for f in files:
+        p = parse(f)
+        if p and os.path.basename(f) not in excl: newest[p[:2]] = max(newest.get(p[:2], 0), version(f))
     for f in sorted(files):
         b = os.path.basename(f)
         rec = {'file': b, 'path': f}
@@ -58,6 +70,8 @@ def validate(files, exclude=(), hash_files=True):
         if not p or p[0] not in BY_ID:
             unassigned.append(rec); continue
         pid, alt, label = p
+        if version(b) < newest[p[:2]]:
+            superseded.append({**rec, 'reason': f'superseded by retake v{newest[p[:2]]} of position {pid}{alt}'}); continue
         if not label.startswith(BY_ID[pid][1]):
             problems.append(f'{b}: position {pid} is {BY_ID[pid][1]}, filename says {label}; kept at position {pid}, label conflict recorded')
         slots[pid].append({**rec, 'alt': alt or '', 'primary': alt == ''})
@@ -67,7 +81,7 @@ def validate(files, exclude=(), hash_files=True):
         'expected_positions': [{'id': p[0], 'name': p[1]} for p in POSITIONS],
         'positions_present': present, 'positions_missing': missing,
         'files_processed': [r['file'] for pid in present for r in slots[pid]],
-        'files_withheld': withheld, 'files_unassigned': unassigned, 'label_conflicts': problems,
+        'files_withheld': withheld, 'files_superseded': superseded, 'files_unassigned': unassigned, 'label_conflicts': problems,
         'slots': slots,
         'missing': [{'id': pid, 'name': BY_ID[pid][1], 'sides_unobserved_directly': BY_ID[pid][2],
                      'retake_request': BY_ID[pid][4]} for pid in missing],

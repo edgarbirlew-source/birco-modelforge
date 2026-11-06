@@ -41,7 +41,7 @@
   "21_gt40_user_07_right.png": {
    "sha256": "6dabc568fd78a7a21619bce720c8aabb4e3bde5e7a4bbd763b2cc7dba773f2a4",
    "drive_id": "1_vTY5t4zzg5s0vxxXvZBk1RN93O_lqEh",
-   "note": "added 2026-11-05 22:25Z (24 min after the rest), 1923x818 vs 1672x941; withheld: owner instruction to treat position 07 as missing for this test"
+   "note": "superseded by 21_gt40_user_07_right_v2.png (owner, 2026-11-05 23:47Z: ignore the old 07)"
   },
   "21_gt40_user_08_front_right.png": {
    "sha256": "2f4cd13beb423578369ec0f9906cd2c4e4933a4a939ec90c793f8abc731fde8a",
@@ -50,6 +50,11 @@
   "21_gt40_user_08b_front_right.png": {
    "sha256": "a6e32cbfbf5d3cd4ba1594d5ba6c2a6827e08ae41a152438b20877e0649b2c53",
    "drive_id": "1-_3CyUOhvF8LdKOpj7n124QJyekYDCme"
+  },
+  "21_gt40_user_07_right_v2.png": {
+   "sha256": "b9289b25b2521483592098397a5727275fa6c246c0865c329498812a7fe80732",
+   "drive_id": "1JUfvWHe6fTiBVMVoDvHVjeZkiAjbTCTB",
+   "note": "right-side retake, same scene as the others (owner, 2026-11-05 23:47Z)"
   }
  }
 }
