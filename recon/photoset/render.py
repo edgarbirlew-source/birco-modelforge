@@ -9,11 +9,17 @@ def look(C, target, up=(0, 0, 1)):
 
 
 def render(mesh, face_rgb, C, target, size=(640, 400), fov=28, bg=(246, 247, 249)):
-    w, h = size; R, t = look(np.asarray(C, float), target)
-    V = (R @ mesh.vertices.T).T + t; f = 0.5 * w / np.tan(np.radians(fov) / 2)
-    z = V[:, 2]; uv = np.c_[f * V[:, 0] / z + w / 2, f * V[:, 1] / z + h / 2]
+    w, h = size; R, t = look(np.asarray(C, float), target); f = 0.5 * w / np.tan(np.radians(fov) / 2)
+    return render_cam(mesh, face_rgb, np.array([[f, 0, w / 2], [0, f, h / 2], [0, 0, 1]]), R, t, size, bg)
+
+
+def render_cam(mesh, face_rgb, K, R, t, size, bg=(246, 247, 249)):
+    """Render with an explicit pinhole camera (x_cam = R X + t, pixel = K x_cam), e.g. a solved photo camera."""
+    w, h = size; R = np.asarray(R, float); t = np.asarray(t, float).ravel(); C = -R.T @ t
+    V = (R @ mesh.vertices.T).T + t; z = V[:, 2]; zs = np.where(np.abs(z) < 1e-6, 1e-6, z)
+    uv = np.c_[K[0, 0] * V[:, 0] / zs + K[0, 2], K[1, 1] * V[:, 1] / zs + K[1, 2]]
     F = mesh.faces; n = mesh.face_normals; cen = mesh.triangles_center
-    view = cen - np.asarray(C, float); view /= np.linalg.norm(view, axis=1)[:, None]
+    view = cen - C; view /= np.linalg.norm(view, axis=1)[:, None]
     front = (n * view).sum(1) < 0
     light = np.array([0.3, 0.5, 0.8]); light /= np.linalg.norm(light)
     sh = 0.45 + 0.55 * np.clip(np.abs((n * light).sum(1)), 0, 1)

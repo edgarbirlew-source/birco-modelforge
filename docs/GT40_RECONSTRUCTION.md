@@ -12,7 +12,8 @@ Owner request: Edgar, 2026-11-05 22:32Z, with follow-up at 22:49Z. Test set: Dri
 
 ```
 pip install -r recon/photoset/requirements.txt            # CPU only; weights listed in that file
-python recon/photoset/run_gt40.py INPUT_DIR OUT_DIR --treat-missing 07
+python recon/photoset/run_gt40.py INPUT_DIR OUT_DIR                     # full set (07_right_v2 retake)
+python recon/photoset/run_gt40.py INPUT_DIR OUT_DIR --treat-missing 07   # the original missing-angle test
 python tests/gt40_photoset_test.py OUT_DIR INPUT_DIR [results.json]
 ```
 
@@ -29,7 +30,51 @@ python tests/gt40_photoset_test.py OUT_DIR INPUT_DIR [results.json]
 | 4b. Camera solve | `pose.py` | Each photo is solved against the accepted dimensions. Observations are wheel centres (identity from the photo position) and the vehicle outline. Robust least squares runs over all wheel-identity hypotheses, followed by a silhouette-IoU refinement that keeps the wheels pinned. Each photo reports wheel reprojection error, silhouette IoU and a confidence grade. The COLMAP matches are then re-checked against these poses (Sampson distance), and pairs that contradict them are rejected. |
 | 5. Reconstruction | `run_gt40.py` | Silhouette carving inside the spec envelope plus 5%. Direct views get no slack; corner views may miss once. Every view also constrains the mirrored voxel, per the owner's instruction. The result goes through marching cubes and is sized per axis to the accepted L, W and H. Each face carries a provenance label. |
 
-## Result (run 2026-11-05. Images and the GLB are in project files `modelforge/gt40-missing-angle-2026-11-05/`, not in git; see `evidence/gt40_missing_angle/README.md`)
+## Full 8-angle run (07 retake, owner 2026-11-05 23:47Z)
+
+Edgar retook the right side as `21_gt40_user_07_right_v2.png` (same scene). A `_vN` suffix now supersedes the earlier shot of that position. The old `07_right.png` stays in the input folder and is listed under `files_superseded`, not processed. With every side directly observed, nothing is mirrored. The evidence is in project files `modelforge/gt40-full-8-angle-2026-11-05/`; `renders_vs_photos.jpg` puts each photo next to a render from that photo's solved camera.
+
+**Tests: 29/29 pass on the full run, and 29/29 on a regression run with `--treat-missing 07`** (A13 and A14 cover retake supersession).
+
+- Status is `COMPLETE` with `completion_claimed: true`: 8 positions, 12 photos, 12 cameras solved, 0 positions missing, `mirrored: false`.
+- Provenance: 77,195 faces observed, 0 mirror-inferred, and 15,117 never facing a camera (underside).
+- 0 of 33,926 stored keypoints are background. 10 look-alike match pairs were rejected by the pose check (03↔07 is new: the same "6" roundel on both flanks).
+
+| Photo | Wheel error (px) | IoU | Confidence |
+|---|---|---|---|
+| 01 front | 50 (3.0% of width) | 0.97 | low |
+| 01b | 11 | 0.95 | high |
+| 02 | 22 | 0.91 | high |
+| 03 | 30 | 0.90 | medium |
+| 03b | 23 | 0.91 | high |
+| 04 / 04b | 18 / 17 | 0.90 | high |
+| 05 | 1 | 0.89 | high |
+| 06 | 17 | 0.88 | high |
+| 07 right v2 | 7 | 0.86 | high |
+| 08 / 08b | 16 / 19 | 0.91 | high |
+
+**Measured vs spec** (photo proportions, inches; side views are now 03, 03b and 07)
+
+| Dimension | Measured | Range | Spec | Diff |
+|---|---|---|---|---|
+| Length | 154.8 | 152.7–156.0 | 164.5 | −5.9% |
+| Wheelbase | 101.0 | 100.2–102.3 | 95.0 | +6.3% |
+| Height | 44.4 | 38.2–48.0 | 40.5 | +9.6% |
+| Width | 74.6 | 70.5–80.3 | 70.0 | +6.6% |
+| Width at spec height | 68.0 | 64.3–73.2 | 70.0 | −2.9% |
+
+The width row is derived through the side-view height, so it inherits the tall 07 and 03 readings. The second width row uses the accepted 40.5 in height instead.
+
+**Flags**
+- `07_right_v2` height reads 48.0 in (+18.5%), and `03_left` reads 47.0 (+16%). Both are above the drift band; `03b` reads 38.2.
+- `05_rear` width reads 80.3 in (+14.7%) on the side-height basis.
+- `01_front` camera confidence is low: wheel error 3.0% of width, just over the 3% line. Silhouette IoU is 0.97.
+- `03_left` camera confidence is medium.
+- `01b`: one ambiguous wheel was not used.
+
+The model is full coverage, not partial. It is still a silhouette hull (limitation 1 below), sized to the accepted spec.
+
+## Result of the missing-angle test (run 2026-11-05. Images and the GLB are in project files `modelforge/gt40-missing-angle-2026-11-05/`, not in git; see `evidence/gt40_missing_angle/README.md`)
 
 **Tests: 27/27 pass** (`tests_gt40.json`). Part A (12) covers the slot logic and runs without models. Part B (15) runs on the real outputs.
 
@@ -91,4 +136,4 @@ Length and wheelbase are one disagreement seen from two sides. In the photos the
 6. The previous valid GT40 work is unchanged: none existed in this repo, and the game's `21_ford_gt40` asset is not touched.
 
 ## Next action
-Take the right-side retake (position 07: the whole car directly from the right, both right wheels visible) and rerun with no `--treat-missing`. The right flank then switches from inferred to observed, and the measured-vs-spec table gains a second side view.
+The 07 retake is done and the full run is complete. The open item is limitation 1: the result is a silhouette hull, not a panel model.
