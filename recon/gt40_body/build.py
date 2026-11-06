@@ -158,12 +158,23 @@ def assemble(b, ns=360, nu=440, log=print):
         pipe = mf.Manifold.cylinder(height=7.5, radius_low=1.9, circular_segments=48).rotate([0, -90, 0]).translate([xt + 5.5, yy, 18.6])
         bore = mf.Manifold.cylinder(height=3.2, radius_low=1.55, circular_segments=48).rotate([0, -90, 0]).translate([xt + 1.1, yy, 18.6])
         body = body + labelled(pipe, 'exhaust', 2) - labelled(bore, 'exhaust', 2)
-    # door mirrors (bullet mirror on a stalk, on the front fender at the A-pillar base)
+    # door mirrors. G1/G2: bullet mirror on a tall stalk on the front fender. G3: small bullet mirror on a short stem on
+    # the door top, beside the windshield base (as in the photos).
+    g3 = getattr(b, 'g3', False)
     for sgn in (1, -1):
-        head = mf.Manifold.sphere(1.0, 48).scale([2.9, 1.9, 1.9]).translate([33.5, sgn * 28.6, 34.6])
-        stalk = mf.Manifold.cylinder(height=11.5, radius_low=0.45, circular_segments=24).translate([34.3, sgn * 27.9, 24.0])
+        if g3:
+            # oval housing facing rearwards on a low streamlined foot that blends into the door top (no post)
+            head = mf.Manifold.sphere(1.0, 24).scale([1.4, 2.1, 1.25]).translate([23.6, sgn * 29.8, 32.4])
+            foot = mf.Manifold.hull(mf.Manifold.sphere(1.0, 16).scale([1.7, 0.9, 0.8]).translate([24.0, sgn * 28.4, 30.1])
+                                   + mf.Manifold.sphere(1.0, 16).scale([0.9, 0.7, 0.5]).translate([23.7, sgn * 29.5, 31.6]))
+            stalk = foot
+            face = (mf.Manifold.cylinder(height=0.8, radius_low=1.0, circular_segments=24).rotate([0, -90, 0])
+                    .scale([1.0, 1.65, 0.92]).translate([22.55, sgn * 29.8, 32.4]))
+        else:
+            head = mf.Manifold.sphere(1.0, 48).scale([2.9, 1.9, 1.9]).translate([33.5, sgn * 28.6, 34.6])
+            stalk = mf.Manifold.cylinder(height=11.5, radius_low=0.45, circular_segments=24).translate([34.3, sgn * 27.9, 24.0])
+            face = mf.Manifold.cylinder(height=0.8, radius_low=1.65, circular_segments=48).rotate([0, -90, 0]).translate([31.0, sgn * 28.6, 34.6])
         body = body + labelled(head, 'mirror', 2) + labelled(stalk, 'mirror', 2)
-        face = mf.Manifold.cylinder(height=0.8, radius_low=1.65, circular_segments=48).rotate([0, -90, 0]).translate([31.0, sgn * 28.6, 34.6])
         body = body - labelled(face, 'mirror_glass', 2)
     out = body.to_mesh()
     V = np.asarray(out.vert_properties); T = np.asarray(out.tri_verts).astype(np.int64)
