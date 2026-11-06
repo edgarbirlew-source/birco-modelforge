@@ -4,11 +4,11 @@
  "rows": [
   {
    "photo": "21_gt40_user_01_front.png",
-   "exposure_ev": 0.062,
+   "exposure_ev": 0.098,
    "light_tint": [
-    1.0262,
+    0.9918,
     1.0,
-    0.9215
+    0.9372
    ],
    "photo_paint": {
     "median_lab": [
@@ -27,30 +27,30 @@
    },
    "render_paint": {
     "median_lab": [
-     74.63999938964844,
-     -8.550000190734863,
-     -26.729999542236328
+     74.62000274658203,
+     -7.78000020980835,
+     -25.799999237060547
     ],
     "median_rgb": [
-     125.0,
+     123.0,
      191.0,
-     240.0
+     238.0
     ],
-    "gloss_index": 16.28,
-    "highlight_pct": 10.243,
-    "pixels": 64972
+    "gloss_index": 17.02,
+    "highlight_pct": 10.267,
+    "pixels": 67149
    },
-   "paint_dE2000": 2.63,
+   "paint_dE2000": 3.08,
    "colour_pass": true,
    "shine_pass": true
   },
   {
    "photo": "21_gt40_user_02_front_left.png",
-   "exposure_ev": -0.51,
+   "exposure_ev": -0.506,
    "light_tint": [
-    0.9252,
+    0.928,
     1.0,
-    1.0561
+    1.0336
    ],
    "photo_paint": {
     "median_lab": [
@@ -69,30 +69,30 @@
    },
    "render_paint": {
     "median_lab": [
-     68.56999969482422,
-     -7.659999847412109,
-     -26.700000762939453
+     68.48999786376953,
+     -8.229999542236328,
+     -25.420000076293945
     ],
     "median_rgb": [
      108.0,
      174.0,
-     222.0
+     220.0
     ],
-    "gloss_index": 15.98,
-    "highlight_pct": 0.828,
-    "pixels": 68735
+    "gloss_index": 16.06,
+    "highlight_pct": 0.826,
+    "pixels": 67900
    },
-   "paint_dE2000": 2.92,
+   "paint_dE2000": 3.49,
    "colour_pass": true,
    "shine_pass": true
   },
   {
    "photo": "21_gt40_user_03_left.png",
-   "exposure_ev": -0.938,
+   "exposure_ev": -0.943,
    "light_tint": [
-    1.0061,
+    1.0268,
     1.0,
-    1.1795
+    1.1475
    ],
    "photo_paint": {
     "median_lab": [
@@ -111,30 +111,30 @@
    },
    "render_paint": {
     "median_lab": [
-     70.25,
-     -9.329999923706055,
-     -21.469999313354492
+     70.22000122070312,
+     -9.710000038146973,
+     -19.940000534057617
     ],
     "median_rgb": [
-     119.0,
+     120.0,
      179.0,
-     217.0
+     214.0
     ],
-    "gloss_index": 14.14,
-    "highlight_pct": 0.807,
-    "pixels": 64165
+    "gloss_index": 13.66,
+    "highlight_pct": 0.568,
+    "pixels": 63688
    },
-   "paint_dE2000": 4.97,
+   "paint_dE2000": 5.82,
    "colour_pass": true,
    "shine_pass": true
   },
   {
    "photo": "21_gt40_user_04_rear_left.png",
-   "exposure_ev": -0.473,
+   "exposure_ev": -0.468,
    "light_tint": [
-    0.9411,
+    0.9481,
     1.0,
-    1.0782
+    1.0629
    ],
    "photo_paint": {
     "median_lab": [
@@ -153,30 +153,30 @@
    },
    "render_paint": {
     "median_lab": [
-     70.18000030517578,
-     -7.260000228881836,
-     -27.360000610351562
+     70.2300033569336,
+     -7.630000114440918,
+     -26.790000915527344
     ],
     "median_rgb": [
-     109.0,
+     110.0,
      179.0,
-     217.0
+     216.0
     ],
-    "gloss_index": 13.78,
-    "highlight_pct": 0.529,
-    "pixels": 83707
+    "gloss_index": 13.83,
+    "highlight_pct": 0.569,
+    "pixels": 83111
    },
-   "paint_dE2000": 2.36,
+   "paint_dE2000": 2.54,
    "colour_pass": true,
    "shine_pass": true
   },
   {
    "photo": "21_gt40_user_05_rear.png",
-   "exposure_ev": 0.376,
+   "exposure_ev": 0.375,
    "light_tint": [
-    1.0145,
+    1.0071,
     1.0,
-    0.8846
+    0.8721
    ],
    "photo_paint": {
     "median_lab": [
@@ -195,30 +195,30 @@
    },
    "render_paint": {
     "median_lab": [
-     61.150001525878906,
-     -8.470000267028809,
-     -24.31999969482422
+     61.11000061035156,
+     -8.760000228881836,
+     -23.829999923706055
     ],
     "median_rgb": [
      98.0,
      154.0,
-     190.0
+     189.0
     ],
     "gloss_index": 34.04,
-    "highlight_pct": 9.496,
-    "pixels": 90543
+    "highlight_pct": 9.345,
+    "pixels": 90355
    },
-   "paint_dE2000": 3.45,
+   "paint_dE2000": 3.73,
    "colour_pass": true,
    "shine_pass": true
   },
   {
    "photo": "21_gt40_user_06_rear_right.png",
-   "exposure_ev": 0.744,
+   "exposure_ev": 0.745,
    "light_tint": [
-    0.9769,
+    0.9836,
     1.0,
-    0.9376
+    0.9441
    ],
    "photo_paint": {
     "median_lab": [
@@ -237,30 +237,30 @@
    },
    "render_paint": {
     "median_lab": [
-     66.87999725341797,
-     -7.210000038146973,
-     -27.510000228881836
+     66.91000366210938,
+     -7.110000133514404,
+     -27.719999313354492
     ],
     "median_rgb": [
      109.0,
      169.0,
      215.0
     ],
-    "gloss_index": 27.7,
-    "highlight_pct": 18.802,
-    "pixels": 90909
+    "gloss_index": 27.71,
+    "highlight_pct": 18.831,
+    "pixels": 90669
    },
-   "paint_dE2000": 2.83,
+   "paint_dE2000": 2.76,
    "colour_pass": true,
    "shine_pass": true
   },
   {
    "photo": "21_gt40_user_07_right_v2.png",
-   "exposure_ev": 1.136,
+   "exposure_ev": 1.137,
    "light_tint": [
-    1.0616,
+    1.0617,
     1.0,
-    0.9784
+    0.9781
    ],
    "photo_paint": {
     "median_lab": [
@@ -280,17 +280,17 @@
    "render_paint": {
     "median_lab": [
      64.54000091552734,
-     -2.450000047683716,
+     -2.4600000381469727,
      -35.810001373291016
     ],
     "median_rgb": [
-     98.0,
+     99.0,
      161.0,
      223.0
     ],
-    "gloss_index": 31.49,
-    "highlight_pct": 7.958,
-    "pixels": 26765
+    "gloss_index": 31.43,
+    "highlight_pct": 7.435,
+    "pixels": 26777
    },
    "paint_dE2000": 2.98,
    "colour_pass": true,
@@ -298,11 +298,11 @@
   },
   {
    "photo": "21_gt40_user_08_front_right.png",
-   "exposure_ev": 0.16,
+   "exposure_ev": 0.208,
    "light_tint": [
-    0.9427,
+    0.9735,
     1.0,
-    1.0146
+    1.0057
    ],
    "photo_paint": {
     "median_lab": [
@@ -321,20 +321,20 @@
    },
    "render_paint": {
     "median_lab": [
-     66.2699966430664,
-     -4.440000057220459,
-     -28.270000457763672
+     67.8499984741211,
+     -4.510000228881836,
+     -28.280000686645508
     ],
     "median_rgb": [
-     105.0,
-     167.0,
-     222.0
+     106.0,
+     171.0,
+     226.0
     ],
-    "gloss_index": 21.99,
-    "highlight_pct": 10.657,
-    "pixels": 119351
+    "gloss_index": 21.29,
+    "highlight_pct": 14.401,
+    "pixels": 112726
    },
-   "paint_dE2000": 5.02,
+   "paint_dE2000": 4.61,
    "colour_pass": true,
    "shine_pass": true
   }
