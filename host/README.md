@@ -25,6 +25,7 @@ Deploy: Railway service with root directory `/host`; `railway.json` sets the hea
 the Railway volume mounted at `/data` (`MF_UPLOAD_DIR`, default `/data/uploads`), each with a `.meta.json` sidecar.
 Uploaded files are only ever served as images, PDF, GLB or a download, never as a page.
 
-A Claude session collects them with the read-only inbox key (`MF_INBOX_KEY`, also saved in the project files at
-`modelforge/hosting/inbox-key.txt`), through a web fetch:
+A Claude session collects them with the read-only inbox key (`MF_INBOX_KEY`), through a web fetch. Railway only
+shows variable names to Claude, so the key is not recorded anywhere else: a session that needs it sets a fresh value
+on the `modelforge-web` service (Railway `set-variables`), waits for the redeploy, then uses it:
 `GET /api/inbox?key=…` lists uploads; `GET /api/inbox/file?key=…&name=…` downloads one.
