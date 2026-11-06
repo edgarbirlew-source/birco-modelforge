@@ -1,0 +1,122 @@
+[
+ {
+  "name": "A1 no holes (body, wheels, interior)",
+  "pass": true,
+  "detail": "{'open_edges': 0, 'non_manifold_edges': 0, 'interior_open_edges': 0}"
+ },
+ {
+  "name": "A2 no floating pieces",
+  "pass": true,
+  "detail": "{'body_components': 1, 'parts_not_attached': [], 'interior_components': 1}"
+ },
+ {
+  "name": "A3 no gaps or overlapping surfaces",
+  "pass": true,
+  "detail": "{'faces_in_two_parts': 0, 'wheel_body_min_gap_in': [1.15, 1.15, 1.15, 1.15], 'interior_min_gap_to_skin_in': 0.213}"
+ },
+ {
+  "name": "A4 left/right symmetric",
+  "pass": true,
+  "detail": "{'p50': 0.0, 'p99_9': 0.018472357670170234, 'max': 0.2654170017023632}"
+ },
+ {
+  "name": "A5 measurements within 3% of the spec with the sharper creases",
+  "pass": true,
+  "detail": "{'length': np.float64(0.0), 'width': np.float64(0.05), 'height': np.float64(-0.0), 'wheelbase': np.float64(0.0), 'track_front': np.float64(0.0), 'track_rear': np.float64(0.0), 'tyre_front_od': np.float64(0.0), 'tyre_rear_od': np.float64(0.0)}"
+ },
+ {
+  "name": "A6 LOD0 under 80k triangles (detail is in textures), 2 lower LODs",
+  "pass": true,
+  "detail": "{0: 78194, 1: 40476, 2: 21048}"
+ },
+ {
+  "name": "A7 sharper body lines than G3 (fender peaks, nose, tail; max turn deg/in, G4 vs G3)",
+  "pass": true,
+  "detail": "{0.2: (130.3, 96.8), 0.35: (155.7, 73.5), 0.75: (154.1, 84.7), 0.9: (141.2, 68.4)}"
+ },
+ {
+  "name": "A7b checker test: even paint mapping on every panel (square texels, flat tail and nose charts)",
+  "pass": true,
+  "detail": "{'main': {'samples': 16422, 'aspect_p50': 1.022, 'aspect_p99': 1.319, 'angle_min_p1_deg': 66.2, 'scale_p1': 0.861, 'scale_p99': 1.044}, 'tail panel': {'samples': 983, 'aspect_p50': 1.0, 'aspect_p99': 1.076, 'angle_min_p1_deg': 89.9, 'scale_p1': 1.0, 'scale_p99': 1.038}, 'nose face': {'samples': 195,"
+ },
+ {
+  "name": "A8 texture detail present: seals, chrome, black mesh, lamp reflectors, recesses and dark panel gaps, tail lenses",
+  "pass": true,
+  "detail": "[0, 1, 2, 3, 4, 5, 6]"
+ },
+ {
+  "name": "A9 normal map carries panel gaps and detail (not flat)",
+  "pass": true,
+  "detail": "0.0318"
+ },
+ {
+  "name": "A10 paint + decals are one solid colour layer (no baked lighting)",
+  "pass": true,
+  "detail": "{'blue': {'texels': 791599, 'max_dev_rgb': 0, 'pct_exact': 100.0}, 'orange': {'texels': 101111, 'max_dev_rgb': 0, 'pct_exact': 100.0}, 'white': {'texels': 12429, 'max_dev_rgb': 0, 'pct_exact': 100.0}}"
+ },
+ {
+  "name": "A11 stripe continuous nose -> roof -> tail",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "name": "A12 clear coat on paint (decals under it), glass with transmission + ior",
+  "pass": true,
+  "detail": "['KHR_materials_clearcoat', 'KHR_materials_ior', 'KHR_materials_transmission']"
+ },
+ {
+  "name": "A13 every mesh has normals (web viewers shade one without them black)",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "name": "A14 every listed photoreal detail present in the GLB",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "name": "A15 wheel: chrome lip + knock-off cap, one watertight solid",
+  "pass": true,
+  "detail": "{'tris': 4348, 'chrome_faces': 419}"
+ },
+ {
+  "name": "A16 tyre: raised GOODYEAR lettering in the normal map",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "A18 owner rebuild: warped normals are finite (a NaN breaks the GLB)",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "A17 owner numbers win: rebuilt model within 3% of the owner spec",
+  "pass": true,
+  "detail": "{'length': (168.0, 168.0), 'width': (69.98, 70.0), 'height': (40.0, 40.0), 'wheelbase': (96.5, 96.5), 'track_front': (57.5, 57.5), 'track_rear': (60.0, 60.0), 'tyre_front_od': (25.5, 25.5), 'tyre_rear_od': (27.0, 27.0)}"
+ },
+ {
+  "name": "B1 all G4 gates pass in the run report",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "name": "B2 silhouette shape within 3% of all 12 photos",
+  "pass": true,
+  "detail": "[('01_front', 2.26), ('01b_front_far', 2.22), ('02_front_left', 1.14), ('03_left', 1.06), ('03b_left', 0.76), ('04_rear_left', 1.01), ('04b_rear_left', 1.08), ('05_rear', 1.93), ('06_rear_right', 0.98), ('07_right_v2', 1.4), ('08_front_right', 1.05), ('08b_front_right', 0.92)]"
+ },
+ {
+  "name": "B3 photoreal match: paint colour within dE2000 6 of every photo",
+  "pass": false,
+  "detail": "[('01_front', 3.24), ('02_front_left', 4.16), ('03_left', 10.66), ('04_rear_left', 3.53), ('05_rear', 1.81), ('06_rear_right', 2.77), ('07_right_v2', 2.96), ('08_front_right', 5.27)]"
+ },
+ {
+  "name": "B5 checker test at 8k: no stretched decals",
+  "pass": true,
+  "detail": "{'main': {'samples': 16426, 'aspect_p50': 1.022, 'aspect_p99': 1.3, 'angle_min_p1_deg': 66.2, 'scale_p1': 0.865, 'scale_p99': 1.045}, 'tail panel': {'samples': 990, 'aspect_p50': 1.0, 'aspect_p99': 1.146, 'angle_min_p1_deg': 89.6, 'scale_p1': 1.0, 'scale_p99': 1.072}, 'nose face': {'samples': 198, '"
+ },
+ {
+  "name": "B4 photoreal match: paint shine >= 60 % of the photo, with highlights",
+  "pass": false,
+  "detail": "[('01_front', 18.19, 11.77), ('02_front_left', 15.94, 16.5), ('03_left', 12.98, 15.86), ('04_rear_left', 14.79, 14.2), ('05_rear', 34.01, 25.59), ('06_rear_right', 27.56, 17.56), ('07_right_v2', 30.8, 18.01), ('08_front_right', 25.21, 17.73)]"
+ }
+]

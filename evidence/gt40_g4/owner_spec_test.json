@@ -1,0 +1,4 @@
+{"length": 168.0, "wheelbase": 96.5, "height": 40.0, "track_rear": 60.0, "ride_height_change": -0.5,
+ "tyre_front": {"od": 25.5, "width": 9.0}, "tyre_rear": {"od": 27.0, "width": 11.5},
+ "paint": {"code": "ford_liquid_blue_metallic"},
+ "mods": ["wider rear tyres", "lowered 0.5 in"]}

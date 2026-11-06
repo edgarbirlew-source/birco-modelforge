@@ -62,7 +62,11 @@ def _smax(a, k):
 
 
 class Body2(B.Body):
-    def __init__(self, ref=None, cab=None, x_tail=X_TAIL, x_nose=X_NOSE, n_half=241, dx=0.25, res=0.2, wheel_specs=None):
+    def __init__(self, ref=None, cab=None, x_tail=X_TAIL, x_nose=X_NOSE, n_half=241, dx=0.25, res=0.2, wheel_specs=None, crease=None):
+        # crease sharpness (G4 passes sharper values): top blend, section corners, fender crest fall-off, end radii
+        c = {'k_top': K_TOP, 'k_sec': K_SEC, 'cf': CF, 'r_tail': R_TAIL, 'r_nose': R_NOSE, **(crease or {})}
+        self.k_top, self.k_sec, self.cf = c['k_top'], c['k_sec'], c['cf']; self.crease = c
+        self.lip = float(c.get('lip', 0.0))          # G4: tail spoiler lip, the deck's rear edge flicks up by this much (in)
         self.ref = {k: np.array(v, float) for k, v in (ref or REF).items()}
         self.cab = {k: np.array(v, float) for k, v in (cab or CAB).items()}
         self.prof = {**self.ref, **self.cab}
@@ -74,14 +78,14 @@ class Body2(B.Body):
             from . import wheels as WH
             wheel_specs = WH.specs()
         self.wheels = [sp for sp in wheel_specs.values() if sp['outward'] > 0]
-        self.kind = 'G2'; self.r_tail, self.r_nose = R_TAIL, R_NOSE
-        self.xa, self.xb = x_tail + R_TAIL, x_nose - R_NOSE
+        self.kind = 'G2'; self.r_tail, self.r_nose = c['r_tail'], c['r_nose']
+        self.xa, self.xb = x_tail + self.r_tail, x_nose - self.r_nose
         # profile functions used by regions / livery (beltline 'zf', centre top 'zc', floor 'zb')
         self.f = {'zb': self.g['zb'], 'zf': self._belt, 'zc': self._ctop, 'zs': self.g['zsw'], 'hw': self.g['hw']}
         self.ysc = 1.0
         xs = np.arange(self.xa, self.xb, 2.0); self.ysc = (W / 2) / float(self.half_section(xs)[:, :, 0].max())   # exact 70.0 in
-        lt = 0.5 * (self._ctop(self.xa) - self.g['zb'](self.xa)) + R_TAIL * (np.pi / 2 - 1)
-        ln = 0.5 * (self._ctop(self.xb) - self.g['zb'](self.xb)) + R_NOSE * (np.pi / 2 - 1)
+        lt = 0.5 * (self._ctop(self.xa) - self.g['zb'](self.xa)) + self.r_tail * (np.pi / 2 - 1)
+        ln = 0.5 * (self._ctop(self.xb) - self.g['zb'](self.xb)) + self.r_nose * (np.pi / 2 - 1)
         tot = lt + (self.xb - self.xa) + ln
         self.s_t, self.s_n = lt / tot, 1 - ln / tot
 
@@ -107,11 +111,14 @@ class Body2(B.Body):
         """Top surface height at (x, |y|): smooth max of deck, fender crest and cabin bubble."""
         y = np.abs(y); hw = self.g['hw'](x)
         deck = self.g['zd'](x) + CROWN * (1 - (y / hw) ** 2)
-        fender = self.g['zfen'](x) - CF * (y - self.g['yfen'](x)) ** 2
+        fender = self.g['zfen'](x) - self.cf * (y - self.g['yfen'](x)) ** 2
         zc, wc, zcb = self._cab(x)
         D = np.maximum(zc - zcb, 3.0)                 # drop from the centre line to the beltline
         cabin = np.where(y < wc, zc - D * (y / wc) ** P_CAB, zc - D - P_CAB * D / wc * (y - wc))
-        return _smax([deck, fender, cabin], K_TOP)
+        top = _smax([deck, fender, cabin], self.k_top)
+        if self.lip:                                  # spoiler lip across the tail: rises over the last 5 in of the deck
+            top = top + self.lip * np.clip(1 - (np.asarray(x, float) - self.xa) / 5.0, 0, 1) ** 2
+        return top
 
     def hwall(self, x, z):
         hw = self.g['hw'](x); zsw = self.g['zsw'](x); zb = self.g['zb'](x); zf = self.g['zfen'](x)
@@ -130,7 +137,7 @@ class Body2(B.Body):
 
     def phi(self, x, y, z):
         """< 0 inside the body (inches)."""
-        return _smax([self.g['zb'](x) - z, np.abs(y) - self.hwall(x, z), z - self.ztop(x, y)], K_SEC)
+        return _smax([self.g['zb'](x) - z, np.abs(y) - self.hwall(x, z), z - self.ztop(x, y)], self.k_sec)
 
     def half_section(self, x):
         xs = np.atleast_1d(np.asarray(x, float)); n = self.n_half; out = np.empty((len(xs), n, 2)); r = self.res

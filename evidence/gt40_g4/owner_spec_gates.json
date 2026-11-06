@@ -1,0 +1,99 @@
+{
+ "all_gates_pass": false,
+ "gates": [
+  {
+   "gate": "no holes",
+   "pass": true
+  },
+  {
+   "gate": "no floating pieces",
+   "pass": true
+  },
+  {
+   "gate": "no overlapping surfaces",
+   "pass": true
+  },
+  {
+   "gate": "left/right symmetric",
+   "pass": true
+  },
+  {
+   "gate": "measurements within 3% of the spec (owner numbers win over the template)",
+   "pass": true
+  },
+  {
+   "gate": "silhouette shape within 3% of the photos, all 8 positions (12 photos)",
+   "pass": true
+  },
+  {
+   "gate": "front, top and side outlines within 3% of the guide shell (orthographic)",
+   "pass": true
+  },
+  {
+   "gate": "triangle budget: main model 50k-80k, plus 2 lower-detail versions",
+   "pass": true
+  },
+  {
+   "gate": "no baked lighting: each paint colour is one solid value across the body",
+   "pass": true
+  },
+  {
+   "gate": "decals sharp at close zoom (vector-drawn; edge <= 0.1 in)",
+   "pass": false
+  },
+  {
+   "gate": "stripe continuous nose -> roof -> tail (no breaks on painted surface)",
+   "pass": true
+  },
+  {
+   "gate": "mirrors: small, door-mounted next to the windshield base",
+   "pass": true
+  },
+  {
+   "gate": "every photoreal detail present (checked in the GLB)",
+   "pass": true
+  }
+ ],
+ "spec": {
+  "length": 168.0,
+  "width": 70.0,
+  "height": 40.0,
+  "wheelbase": 96.5,
+  "track_front": 57.5,
+  "track_rear": 60.0,
+  "ride_height_change": -0.5,
+  "tyre_front": {
+   "od": 25.5,
+   "width": 9.0,
+   "rim_d": 15.0
+  },
+  "tyre_rear": {
+   "od": 27.0,
+   "width": 11.5,
+   "rim_d": 15.0
+  },
+  "paint": {
+   "name": "Liquid blue metallic",
+   "hex": "#1e4fa8",
+   "metallic": true,
+   "code": "ford_liquid_blue_metallic"
+  },
+  "mods": [
+   "wider rear tyres",
+   "lowered 0.5 in"
+  ]
+ },
+ "spec_source": {
+  "length": "owner",
+  "width": "template",
+  "height": "owner",
+  "wheelbase": "owner",
+  "track_front": "template",
+  "track_rear": "owner",
+  "ride_height_change": "owner",
+  "tyre_front": "owner",
+  "tyre_rear": "owner",
+  "paint": "owner",
+  "mods": "owner"
+ }
+}

@@ -1,0 +1,202 @@
+<!doctype html><html><head><meta charset=utf8><title>GT40 Photoreal Viewer</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><meta name="theme-color" content="#15171a"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f4f3ef;--panel:#ffffff;--ink:#1d1f22;--muted:#5f6268;--line:#d9d7d0;--accent:#b4541a;--chip:#ecebe6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--panel:#1d2024;--ink:#e9e7e2;--muted:#a3a6ab;--line:#33373d;--accent:#e08a4f;--chip:#272a2f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171a;--panel:#1d2024;--ink:#e9e7e2;--muted:#a3a6ab;--line:#33373d;--accent:#e08a4f;--chip:#272a2f;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:4px;align-items:center;padding:8px 16px;background:#15171a;overflow-x:auto;white-space:nowrap}
+nav a{color:#e9e7e2;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px}nav a.on{color:#1a0d03;background:#f97316}
+.wrap{max-width:1320px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:16px}
+h1{font-size:1.45rem;margin:0}h2{font-size:1.05rem;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px}@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+#view{width:100%;aspect-ratio:16/9;display:block;border-radius:8px;background:#9aa3ab;touch-action:none}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button,select,input{font:inherit;font-size:.86rem;padding:5px 10px;border-radius:7px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
+button{cursor:pointer}button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.f{display:grid;grid-template-columns:1fr 92px;gap:6px;align-items:center;font-size:.85rem;margin:3px 0}.f input{width:100%;text-align:right}
+.src{font-size:.72rem;color:var(--muted)}.note{color:var(--muted);font-size:.85rem}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.82rem}
+table{border-collapse:collapse;width:100%;font-size:.84rem}td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}td.n{text-align:right;font-family:"IBM Plex Mono",monospace}
+</style></head><body>
+<nav><img src="/icons/icon-192.png" alt="" width="24" height="24" style="border-radius:6px;margin-right:4px"><a href="/workbench/">F-350</a><a class="on" href="/workbench/gt40.html">GT40 photoreal</a><a href="/generator/">Generator</a><a href="/uploads/">Uploads</a></nav>
+<div class="wrap">
+  <div><h1>GT40 G4 · photoreal viewer</h1><div class="note">Clear-coat paint, metal wheels, see-through glass. Light it outdoors or with an owner's own photo. Enter the owner's numbers and the car rebuilds to them; their numbers win over the template. Prototype: not sent to the game.</div></div>
+  <div class="grid">
+    <div class="card">
+      <canvas id="view"></canvas>
+      <div class="row" style="margin-top:8px">
+        <select id="model"><option value="gt40_g4_lod0">GT40 G4 photoreal</option><option value="gt40_g4_lod1">GT40 G4 photoreal, LOD1</option><option value="gt40_g4_lod2">GT40 G4 photoreal, LOD2</option></select>
+        <button id="L_sky" class="on">Outdoor light</button><button id="L_studio">Studio</button>
+        <select id="L_photo"><option value="">Owner photo light…</option></select>
+        <label class="row" style="gap:4px"><input type="file" id="upload" accept="image/*" style="max-width:190px"></label>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button data-v="front34">Front ¾</button><button data-v="side">Side</button><button data-v="front">Front</button><button data-v="rear">Rear</button><button data-v="top">Top</button>
+        <button data-v="nose">Nose</button><button data-v="wheel">Wheel</button><button data-v="roof">Roof</button><button data-v="tail">Tail</button>
+        <label class="row" style="gap:4px;font-size:.85rem"><input type="checkbox" id="ao" checked> contact shading</label>
+      </div>
+      <div id="status" class="note mono" style="margin-top:6px">Loading…</div>
+    </div>
+    <div class="card">
+      <h2>Owner specs (enthusiast mode)</h2>
+      <div class="note" style="margin-bottom:6px">Inches. Leave a field as it is to keep the template value.</div>
+      <div id="fields"></div>
+      <div class="f"><span>Paint</span><select id="paint"></select></div>
+      <div class="f"><span>Paint colour</span><input type="color" id="hex" value="#69b5de"></div>
+      <div class="f"><span>Metallic flake</span><input type="checkbox" id="metal" style="justify-self:end"></div>
+      <div style="font-size:.85rem;margin-top:4px">Mods (one per line)</div><textarea id="mods" rows="3" style="width:100%;font:inherit;font-size:.85rem;border-radius:7px;border:1px solid var(--line);background:var(--chip);color:var(--ink)"></textarea>
+      <div class="row" style="margin-top:8px"><button id="apply">Rebuild to these numbers</button><button id="reset">Template</button><button id="save">Download spec</button></div>
+      <table id="meas" style="margin-top:10px"></table>
+      <div class="note" style="margin-top:6px">The viewer rebuild is live. The cloud pipeline does the full rebuild and re-runs every gate from the same spec file: <span class="mono">run4 --owner spec.json</span>.</div>
+    </div>
+  </div>
+</div>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { Sky } from 'three/addons/objects/Sky.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const IN = 0.0254;
+const TEMPLATE = {length:164.5,width:70.0,height:40.5,wheelbase:95.0,track_front:57.5,track_rear:58.5,ride_height_change:0,
+  tyre_front_od:25.0,tyre_front_width:8.5,tyre_rear_od:26.5,tyre_rear_width:10.5};
+const LABEL = {length:'Length',width:'Width',height:'Height',wheelbase:'Wheelbase',track_front:'Track front',track_rear:'Track rear',ride_height_change:'Ride height change (+ up)',
+  tyre_front_od:'Front tyre diameter',tyre_front_width:'Front tyre width',tyre_rear_od:'Rear tyre diameter',tyre_rear_width:'Rear tyre width'};
+const PAINTS = {gulf_livery:['Gulf livery (from the photos)',null,false],gulf_blue_solid:['Gulf powder blue, solid','#69b3db',false],ford_ss_blue:['Guardsman-style blue, solid','#1d3f8c',false],
+  ford_gt_heritage_red:['Heritage red, solid','#b3121b',false],ford_liquid_blue_metallic:['Liquid blue metallic','#1e4fa8',true],silver_metallic:['Silver metallic','#b9bcc0',true],black_solid:['Black, solid','#141416',false],custom:['Custom colour',null,false]};
+const X_TAIL=-79.6, X_NOSE=84.9;
+const PHOTOS=['01_front','02_front_left','03_left','04_rear_left','05_rear','06_rear_right','07_right_v2','08_front_right'];
+
+const fields=document.getElementById('fields');
+for(const k in TEMPLATE){const d=document.createElement('div');d.className='f';d.innerHTML=`<span>${LABEL[k]} <span class="src" id="s_${k}">template</span></span><input id="f_${k}" type="number" step="0.1" value="${TEMPLATE[k]}">`;fields.appendChild(d);
+  d.querySelector('input').addEventListener('input',()=>{document.getElementById('s_'+k).textContent=(+document.getElementById('f_'+k).value!==TEMPLATE[k])?'owner':'template';});}
+const ps=document.getElementById('paint');for(const k in PAINTS){const o=document.createElement('option');o.value=k;o.textContent=PAINTS[k][0];ps.appendChild(o);}
+ps.onchange=()=>{const p=PAINTS[ps.value];if(p[1])document.getElementById('hex').value=p[1];document.getElementById('metal').checked=p[2];};
+document.getElementById('hex').oninput=()=>{ps.value='custom';};
+const lp=document.getElementById('L_photo');for(const p of PHOTOS){const o=document.createElement('option');o.value=p;o.textContent='Photo '+p.replace(/_/g,' ');lp.appendChild(o);}
+
+const cv=document.getElementById('view'),st=document.getElementById('status');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(2,devicePixelRatio));
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=0.7;R.outputColorSpace=THREE.SRGBColorSpace;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(32,16/9,0.05,400);const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.495;
+const pm=new THREE.PMREMGenerator(R);
+// outdoor: physical sky, used as the environment (reflections) and the background
+const sky=new Sky();sky.scale.setScalar(1000);const su=sky.material.uniforms;su.turbidity.value=4;su.rayleigh.value=1.4;su.mieCoefficient.value=0.004;su.mieDirectionalG.value=0.8;
+const sunDir=new THREE.Vector3().setFromSphericalCoords(1,THREE.MathUtils.degToRad(40),THREE.MathUtils.degToRad(140));su.sunPosition.value.copy(sunDir);
+const skyScene=new THREE.Scene();skyScene.add(sky);
+const groundCol=new THREE.Mesh(new THREE.CircleGeometry(400,64),new THREE.MeshStandardMaterial({color:0x8d8a84,roughness:0.95}));groundCol.rotation.x=-Math.PI/2;groundCol.position.y=-0.01;skyScene.add(groundCol);
+skyScene.add(new THREE.HemisphereLight(0xffffff,0x555555,1.0));
+const envSky=pm.fromScene(skyScene,0.0).texture;
+const envStudio=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const sun=new THREE.DirectionalLight(0xfff4e6,3.0);sun.position.copy(sunDir).multiplyScalar(12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:40});sun.shadow.radius=6;sun.shadow.blurSamples=16;sun.shadow.bias=-0.0004;scene.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.MeshStandardMaterial({color:0x8a8780,roughness:0.92}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const shadowOnly=new THREE.ShadowMaterial({opacity:0.55});
+// contact shadow: the soft dark patch right under the car and its wheels, where sky light is blocked (it is what
+// grounds a car; the sun shadow alone leaves it floating). Drawn once from the car's footprint.
+const cs=(()=>{const c=document.createElement('canvas');c.width=256;c.height=512;const g=c.getContext('2d');
+  g.filter='blur(14px)';g.fillStyle='rgba(0,0,0,0.85)';g.beginPath();g.roundRect(40,40,176,432,70);g.fill();
+  g.filter='blur(6px)';g.fillStyle='rgba(0,0,0,0.9)';for(const [x,y] of [[52,118],[204,118],[52,392],[204,392]]){g.beginPath();g.ellipse(x,y,22,46,0,0,7);g.fill();}
+  const t=new THREE.CanvasTexture(c);const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,opacity:0.75}));
+  m.rotation.x=-Math.PI/2;m.position.y=0.003;m.renderOrder=1;scene.add(m);return m;})();
+let lightMode='sky',photoTex=null;
+function setLight(m,tex){lightMode=m;for(const id of ['L_sky','L_studio'])document.getElementById(id).classList.toggle('on',id==='L_'+m);
+  if(m!=='photo'){lp.value='';photoCam(null);}
+  scene.backgroundBlurriness=0;
+  if(m==='sky'){scene.environment=envSky;scene.background=envSky;ground.material=ground.userData.mat||ground.material;ground.visible=true;sun.intensity=2.4;R.toneMappingExposure=0.5;}
+  else if(m==='studio'){scene.environment=envStudio;scene.background=new THREE.Color(0xd9d8d3);ground.visible=true;sun.intensity=1.2;R.toneMappingExposure=1.0;}
+  else if(m==='photo'){tex.colorSpace=THREE.SRGBColorSpace;const eq=tex.clone();eq.mapping=THREE.EquirectangularReflectionMapping;eq.needsUpdate=true;
+    scene.environment=pm.fromEquirectangular(eq).texture;scene.background=tex;   // the photo itself behind the car (the car is painted out of it)
+    ground.userData.mat=ground.userData.mat||ground.material;ground.material=shadowOnly;sun.intensity=2.2;R.toneMappingExposure=1.0;}}
+document.getElementById('L_sky').onclick=()=>setLight('sky');document.getElementById('L_studio').onclick=()=>setLight('studio');
+let CAMS=null,photoAspect=0;
+// owner photo: the camera is put exactly where the photo was taken (solved from the photo), so the car sits in the photo
+function photoCam(c){if(!c){photoAspect=0;cam.clearViewOffset();cam.fov=32;cam.near=0.05;cam.far=400;size();return;}
+  photoAspect=c.aspect;cam.fov=c.fov_v_deg;cam.position.set(...c.position);
+  const Mx=new THREE.Matrix4().makeBasis(new THREE.Vector3(...c.right),new THREE.Vector3(...c.up),new THREE.Vector3(...c.back));cam.quaternion.setFromRotationMatrix(Mx);
+  const d=cam.position.length();cam.near=Math.max(0.05,d-8);cam.far=d+60;ctl.target.copy(cam.position).addScaledVector(new THREE.Vector3(...c.back),-d);
+  cam.setViewOffset(c.size[0],c.size[1],-c.shift_px[0],-c.shift_px[1],c.size[0],c.size[1]);size();}
+lp.onchange=async()=>{if(!lp.value)return setLight('sky');if(!CAMS){try{CAMS=await (await fetch('data/gt40_g4_scene/cams.json')).json();}catch(e){CAMS={};}}
+  new THREE.TextureLoader().load('data/gt40_g4_scene/plate_'+lp.value+'.jpg',t=>{setLight('photo',t);if(CAMS[lp.value])photoCam(CAMS[lp.value]);else view(PHOTO_VIEW[lp.value]||'front34');});};
+document.getElementById('upload').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);new THREE.TextureLoader().load(u,t=>{lp.value='';setLight('photo',t);st.textContent='Lit by your photo: '+f.name+' (stays in this browser)';});};
+const PHOTO_VIEW={'01_front':'front','02_front_left':'front34','03_left':'side','04_rear_left':'rear34','05_rear':'rear','06_rear_right':'rear34r','07_right_v2':'sider','08_front_right':'front34r'};
+// post: ambient occlusion for dark shading where parts meet
+const comp=new EffectComposer(R);comp.addPass(new RenderPass(scene,cam));const gtao=new GTAOPass(scene,cam,16,9);gtao.updateGtaoMaterial({radius:0.25,distanceExponent:1.5,thickness:1,scale:1.2});comp.addPass(gtao);comp.addPass(new OutputPass());
+const aoBox=document.getElementById('ao');
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);comp.setSize(w,h);cam.aspect=photoAspect||w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(cv);
+
+let root=null,meshes=[],paintMat=null;const cache={};
+const U={uOn:{value:0},uRef:{value:new THREE.Color()},uNew:{value:new THREE.Color()},uMetal:{value:0}};
+function hookPaint(mat){mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uOn;uniform vec3 uRef;uniform vec3 uNew;uniform float uMetal;float gPaintW=0.0;')
+   .replace('#include <map_fragment>','#include <map_fragment>\nif(uOn>0.5){float d=distance(diffuseColor.rgb,uRef);gPaintW=1.0-smoothstep(0.03,0.12,d);diffuseColor.rgb=mix(diffuseColor.rgb,uNew,gPaintW);}')
+   .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,uMetal,gPaintW);');};mat.needsUpdate=true;}
+async function load(id){
+  st.textContent='Loading '+id+'…';
+  if(!cache[id]){const r=await fetch('data/'+id+'.glb');if(!r.ok)throw new Error(id+': '+r.status);cache[id]=await new GLTFLoader().parseAsync(await r.arrayBuffer(),'');}
+  if(root)scene.remove(root);root=cache[id].scene.clone(true);meshes=[];paintMat=null;
+  root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.geometry=o.geometry.clone();o.userData.P0=o.geometry.attributes.position.array.slice();
+    o.userData.N0=o.geometry.attributes.normal?o.geometry.attributes.normal.array.slice():null;meshes.push(o);
+    if(o.material&&o.material.name==='paint'){o.material=o.material.clone();paintMat=o.material;hookPaint(paintMat);}}});
+  scene.add(root);applySpec(readSpec());
+  {const bb=new THREE.Box3().setFromObject(root);cs.scale.set((bb.max.z-bb.min.z)*1.12,(bb.max.x-bb.min.x)*1.06,1);cs.rotation.z=Math.PI/2;cs.position.set((bb.max.x+bb.min.x)/2,0.003,(bb.max.z+bb.min.z)/2);}
+  let tris=0;for(const m of meshes)tris+=(m.geometry.index?m.geometry.index.count:m.geometry.attributes.position.count)/3;
+  st.textContent=`${id.replace(/_/g,' ')} · ${Math.round(tris).toLocaleString()} triangles · ${R.capabilities.isWebGL2?'WebGL2':'WebGL1'}`;
+}
+function readSpec(){const s={};for(const k in TEMPLATE)s[k]=+document.getElementById('f_'+k).value;s.paint=ps.value;s.hex=document.getElementById('hex').value;s.metallic=document.getElementById('metal').checked;
+  s.mods=document.getElementById('mods').value.split('\n').map(x=>x.trim()).filter(Boolean);return s;}
+function xmap(s){const wb0=TEMPLATE.wheelbase,wb=s.wheelbase,ro0=-wb0/2-X_TAIL,fo0=X_NOSE-wb0/2,k=(s.length-wb)/(ro0+fo0);
+  const a=[X_TAIL-10,X_TAIL,-wb0/2,wb0/2,X_NOSE,X_NOSE+10],b=[-wb/2-ro0*k-10*k,-wb/2-ro0*k,-wb/2,wb/2,wb/2+fo0*k,wb/2+fo0*k+10*k];
+  return x=>{let i=0;while(i<a.length-2&&x>a[i+1])i++;const sl=(b[i+1]-b[i])/(a[i+1]-a[i]);return [b[i]+(x-a[i])*sl,sl];};}
+function applySpec(s){if(!root)return;
+  const xm=xmap(s),ky=s.width/TEMPLATE.width,dz=s.ride_height_change,kz=(s.height-dz)/TEMPLATE.height;
+  const W={F:{x:s.wheelbase/2,od:s.tyre_front_od,w:s.tyre_front_width,od0:TEMPLATE.tyre_front_od,w0:TEMPLATE.tyre_front_width,x0:TEMPLATE.wheelbase/2,t:s.track_front,t0:TEMPLATE.track_front},
+           R:{x:-s.wheelbase/2,od:s.tyre_rear_od,w:s.tyre_rear_width,od0:TEMPLATE.tyre_rear_od,w0:TEMPLATE.tyre_rear_width,x0:-TEMPLATE.wheelbase/2,t:s.track_rear,t0:TEMPLATE.track_rear}};
+  for(const m of meshes){const P=m.geometry.attributes.position.array,P0=m.userData.P0,N=m.geometry.attributes.normal?m.geometry.attributes.normal.array:null,N0=m.userData.N0;
+    const wm=/^wheel_([FR])([LR])_/.exec(m.name);
+    for(let i=0;i<P.length;i+=3){const x=P0[i]/IN,z=P0[i+1]/IN,y=-P0[i+2]/IN;let X,Y,Z;
+      if(wm){const w=W[wm[1]],sy=wm[2]==='L'?1:-1,cx=w.x0,cy=sy*w.t0/2,cz=w.od0/2,kr=w.od/w.od0,kw=w.w/w.w0;
+        X=w.x+(x-cx)*kr;Y=sy*w.t/2+(y-cy)*kw;Z=w.od/2+(z-cz)*kr;}
+      else{const [xx,sl]=xm(x);X=xx;Y=y*ky;Z=z*kz+dz;
+        if(N){let nx=N0[i]/sl,ny=N0[i+1]/kz,nz=N0[i+2]/ky;const l=Math.hypot(nx,ny,nz)||1;N[i]=nx/l;N[i+1]=ny/l;N[i+2]=nz/l;}}
+      P[i]=X*IN;P[i+1]=Z*IN;P[i+2]=-Y*IN;}
+    m.geometry.attributes.position.needsUpdate=true;if(N)m.geometry.attributes.normal.needsUpdate=true;m.geometry.computeBoundingBox();m.geometry.computeBoundingSphere();}
+  // paint: owner colour replaces the template's Gulf blue (decals and stripe stay); metallic flake raises metalness
+  if(paintMat){const p=PAINTS[s.paint]||PAINTS.custom;const on=s.paint!=='gulf_livery';U.uOn.value=on?1:0;
+    U.uRef.value.set('#6ab5de');U.uNew.value.set(s.hex);U.uMetal.value=s.metallic?0.55:0;}
+  measure(s);}
+function measure(s){const b=new THREE.Box3();const wb={};for(const m of meshes){if(/^wheel_/.test(m.name)){const k=m.name.slice(6,8);(wb[k]=wb[k]||new THREE.Box3()).expandByObject(m);}
+  else if(!/mirror|exhaust|interior/.test(m.name))b.expandByObject(m);}
+  const L=(b.max.x-b.min.x)/IN,Wd=(b.max.z-b.min.z)/IN,H=(b.max.y-(root?root.position.y:0))/IN;
+  const c=k=>wb[k].getCenter(new THREE.Vector3());const WB=(c('FL').x-c('RL').x)/IN,TF=(c('FR').z-c('FL').z)/IN;
+  const rows=[['Length',L,s.length],['Width',Wd,s.width],['Height',H,s.height],['Wheelbase',WB,s.wheelbase],['Track front',TF,s.track_front]];
+  document.getElementById('meas').innerHTML='<tr><th>Built</th><th>in</th><th>target</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1].toFixed(1)}</td><td class="n">${r[2].toFixed(1)}</td></tr>`).join('');}
+document.getElementById('apply').onclick=()=>applySpec(readSpec());
+document.getElementById('reset').onclick=()=>{for(const k in TEMPLATE){document.getElementById('f_'+k).value=TEMPLATE[k];document.getElementById('s_'+k).textContent='template';}ps.value='gulf_livery';document.getElementById('metal').checked=false;applySpec(readSpec());};
+document.getElementById('save').onclick=()=>{const s=readSpec(),o={};for(const k in TEMPLATE){if(s[k]!==TEMPLATE[k]&&!k.startsWith('tyre_'))o[k]=s[k];}
+  if(s.tyre_front_od!==TEMPLATE.tyre_front_od||s.tyre_front_width!==TEMPLATE.tyre_front_width)o.tyre_front={od:s.tyre_front_od,width:s.tyre_front_width};
+  if(s.tyre_rear_od!==TEMPLATE.tyre_rear_od||s.tyre_rear_width!==TEMPLATE.tyre_rear_width)o.tyre_rear={od:s.tyre_rear_od,width:s.tyre_rear_width};
+  o.paint=s.paint==='gulf_livery'?{code:'gulf_livery'}:{code:s.paint in PAINTS&&s.paint!=='custom'?s.paint:undefined,hex:s.hex,metallic:s.metallic};if(s.mods.length)o.mods=s.mods;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));a.download='gt40_owner_spec.json';a.click();};
+const VIEWS={front34:[[4.6,1.6,-4.9],[0,0.5,0]],front34r:[[4.6,1.6,4.9],[0,0.5,0]],side:[[0,0.9,-8],[0,0.5,0]],sider:[[0,0.9,8],[0,0.5,0]],front:[[8,1.0,0],[0,0.5,0]],rear:[[-8,1.2,0],[0,0.5,0]],
+  rear34:[[-4.8,1.7,-4.6],[0,0.5,0]],rear34r:[[-4.8,1.7,4.6],[0,0.5,0]],top:[[0.01,9,0],[0,0,0]],
+  nose:[[3.6,1.2,-1.6],[1.6,0.45,0]],wheel:[[1.4,0.45,-2.2],[1.2,0.33,-0.74]],roof:[[1.4,2.4,-1.6],[0,0.9,0]],tail:[[-3.4,1.2,-1.4],[-1.8,0.5,0]]};
+function view(v){const p=VIEWS[v];if(!p)return;if(photoAspect)photoCam(null);cam.position.set(...p[0]);ctl.target.set(...p[1]);ctl.update();}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
+document.getElementById('model').onchange=e=>load(e.target.value);
+setLight('sky');size();view('front34');
+(function loop(){requestAnimationFrame(loop);ctl.update();if(aoBox.checked&&lightMode!=='photo')comp.render();else R.render(scene,cam);})();   // no GTAO in photo mode: it breaks up with the photos' long telephoto lenses
+const q=new URLSearchParams(location.search).get('model');if(q&&[...document.getElementById('model').options].some(o=>o.value===q))document.getElementById('model').value=q;
+load(document.getElementById('model').value).catch(e=>st.textContent='Could not load the model: '+e.message);
+</script>
+</body></html>

@@ -60,26 +60,29 @@ def sample_palette(col, seen, log=print):
     return pal, ev
 
 
-def stripe_half_width(proj, cls):
-    """Centre-stripe half-width (in) from the projected colours: orange fraction vs |y| on the hood, roof and rear deck
-    (top-facing texels, away from the roundels); edge = half way between the stripe level and the blue level."""
+def stripe_half_width(proj, cls, zones=None, frac_level=0.5):
+    """Centre-stripe half-width (in) from the projected colours: orange fraction vs |y| on top-facing texels; edge where
+    the fraction falls to frac_level of the way from the blue level to the stripe level.
+
+    G3 used the hood, roof and deck together with the edge at 75 %. G4 uses the hood only, at half level: the roof
+    is seen at grazing angles and the rear deck carries a roundel, and both blur the profile (orange fraction
+    falls slowly there out to 8 in), while the hood is seen square-on in photos 01, 02 and 08. Cross-checks: photo
+    05 (rear, square-on) gives 10.0 in total from its ratio to the tail-lamp spacing, and photo 01 about 11 in."""
+    zones = zones or [(33, 44)]
     P, N, sn = proj['P'], proj['N'], proj['seen'].ravel(); c = cls.ravel()
     x, y = P[:, 0], np.abs(P[:, 1])
-    zone = sn & (N[:, 2] > 0.7) & (((x > 33) & (x < 44)) | ((x > -10) & (x < 5)) | ((x < -45) & (x > -72)))
+    zone = sn & (N[:, 2] > 0.7) & np.any([(x > lo) & (x < hi) for lo, hi in zones], axis=0)
     bins = np.arange(0, 16.01, 0.5); frac = []
     for lo in bins[:-1]:
         s_ = zone & (y >= lo) & (y < lo + 0.5); frac.append(float((c[s_] == 1).mean()) if s_.sum() > 30 else np.nan)
     f = np.array(frac); f = np.convolve(np.nan_to_num(f, nan=np.nanmean(f)), np.ones(3) / 3, 'same')
-    # edge at 75 % of the way from the blue level to the stripe level, not at half: the colour classifier calls a
-    # mixed blue/orange pixel orange (saturation wins), so the blend between misregistered views spreads the stripe
-    # outwards. Cross-check: photo 05 (rear, square-on) gives a 10.0 in stripe from its ratio to the tail-lamp spacing.
-    hi = np.nanmax(f[:10]); lo_ = np.nanmedian(f[20:]); thr = lo_ + 0.75 * (hi - lo_)
+    hi = np.nanmax(f[:10]); lo_ = np.nanmedian(f[20:]); thr = lo_ + frac_level * (hi - lo_)
     k = int(np.argmax((f < thr) & (np.arange(len(f)) > np.argmax(f[:10]))))
-    cen = bins[:-1] + 0.25                                               # bin centres; linear crossing between k-1 and k
+    cen = bins[:-1] + 0.25
     w = float(cen[k - 1] + (f[k - 1] - thr) / max(f[k - 1] - f[k], 1e-6) * 0.5) if k > 0 else 5.5
     w = round(w, 2)
-    return w, {'orange_fraction_by_abs_y': [round(float(q), 3) for q in f], 'stripe_level': round(float(hi), 3),
-               'blue_level': round(float(lo_), 3), 'half_width_in': w}
+    return w, {'zones_x_in': zones, 'edge_level': frac_level, 'orange_fraction_by_abs_y': [round(float(q), 3) for q in f],
+               'stripe_level': round(float(hi), 3), 'blue_level': round(float(lo_), 3), 'half_width_in': w}
 
 
 # --------------------------------------------------------------------------------------------- drawing -----------
@@ -198,7 +201,7 @@ def evenness(tex, pal, mask=None):
     return out
 
 
-def stripe_continuity(b, tex, pal, mask, meas, n=6000):
+def stripe_continuity(b, tex, pal, mask, meas, n=6000, layout=None):
     """Walk the top centre line (u = 0.5) from the nose to the tail and read the atlas. Every painted sample must be
     stripe orange, a roundel laid on the stripe, or a panel shut line (0.12 in hairline, 60 % shade of the stripe);
     glass and grilles are listed separately. A break = any other colour."""
@@ -207,14 +210,18 @@ def stripe_continuity(b, tex, pal, mask, meas, n=6000):
     P = b.eval(s, u); N = build.surface_normals(b, s, u)
     glass = np.zeros(n, bool)
     for k in ('windshield', 'side_glass', 'rear_glass'): glass |= R[k](P, N) < 0
-    rows = np.clip(((1 - s) * TH).astype(int), 0, TH - 1); cols = np.clip((u * TW).astype(int), 0, TW - 1)
+    if layout is not None:
+        px = layout.pixel(s, u, P); rows = np.clip(px[:, 1].astype(int), 0, TH - 1); cols = np.clip(px[:, 0].astype(int), 0, TW - 1)
+    else:
+        rows = np.clip(((1 - s) * TH).astype(int), 0, TH - 1); cols = np.clip((u * TW).astype(int), 0, TW - 1)
     c = tex[rows, cols].astype(int); mk = mask[rows, cols]; O = np.array(pal['orange'])
     is_o = np.abs(c - O).max(1) <= 12
     dec = np.zeros(n, bool)
     for r in meas['roundels']: dec |= np.linalg.norm(P - np.array(r['center_in']), axis=1) < r['radius_in'] + 0.3
     shut = (mk & 2) > 0
     detail = (mk & 1) > 0
-    painted = ~glass & ~detail
+    near = np.convolve((detail | glass).astype(float), np.ones(7), 'same') > 0   # within 3 samples (~0.1 in) of glass, seals, lamps
+    painted = ~glass & ~detail & ~near
     bad = painted & ~(is_o | dec | shut)
     runs = []
     if bad.any():

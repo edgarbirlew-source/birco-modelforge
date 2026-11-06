@@ -37,7 +37,7 @@ def relight_test(col, seen):
                     'clipped pixels have lost their colour, so a clipped photo gets a warning in the palette evidence.'}
 
 
-def decal_sharpness(b, tex, meas):
+def decal_sharpness(b, tex, meas, layout=None):
     """Texel size (in) at every roundel and the Gulf discs, and the measured edge width of the white disc."""
     TH, TW = tex.shape[:2]; rows = []
     for r in meas['roundels'] + [dict(g, kind='gulf') for g in meas['gulf']]:
@@ -46,12 +46,18 @@ def decal_sharpness(b, tex, meas):
         s = np.linspace(0, 1, 600); u = np.linspace(0, 1, 600); S, U = np.meshgrid(s, u, indexing='ij')
         P = b.eval(S.ravel(), U.ravel()); i = int(np.argmin(np.linalg.norm(P - c, axis=1)))
         s0, u0 = S.ravel()[i], U.ravel()[i]
-        ds, du = 1.0 / TH, 1.0 / TW
         p0 = b.eval(np.array([s0]), np.array([u0]))[0]
-        ps = b.eval(np.array([s0 + ds]), np.array([u0]))[0]; pu = b.eval(np.array([s0]), np.array([u0 + du]))[0]
-        ts, tu = float(np.linalg.norm(ps - p0)), float(np.linalg.norm(pu - p0))
+        if layout is not None:                       # even G4 layout: step one texel in the atlas, back to the surface
+            q = layout.pixel(np.array([s0]), np.array([u0]), p0[None])[0]
+            S_, U_, _ = layout.texel_su(np.array([q[1], q[1] + 1, q[1]]), np.array([q[0], q[0], q[0] + 1]))
+            Q = b.eval(S_, U_); ts, tu = float(np.linalg.norm(Q[1] - Q[0])), float(np.linalg.norm(Q[2] - Q[0]))
+            rr, cc = int(q[1]), int(q[0])
+        else:
+            ds, du = 1.0 / TH, 1.0 / TW
+            ps = b.eval(np.array([s0 + ds]), np.array([u0]))[0]; pu = b.eval(np.array([s0]), np.array([u0 + du]))[0]
+            ts, tu = float(np.linalg.norm(ps - p0)), float(np.linalg.norm(pu - p0))
+            rr, cc = int((1 - s0) * TH), int(u0 * TW)
         # edge width: luminance profile across the disc edge in the atlas, 10 % -> 90 % transition in texels
-        rr, cc = int((1 - s0) * TH), int(u0 * TW)
         win = cv2.cvtColor(tex[max(rr - 400, 0):rr + 400, max(cc - 400, 0):cc + 400], cv2.COLOR_RGB2GRAY).astype(float)
         gy, gx = np.gradient(win); g = np.hypot(gx, gy)
         widths = []
@@ -102,7 +108,7 @@ def main():
     pal, pal_ev = L3.sample_palette(col, seen, log=log)
     cls, _ = L1.classify(proj['col'], proj['seen'])
     meas = L1.measure(b, proj)
-    w, w_ev = L3.stripe_half_width(proj, cls)
+    w, w_ev = L3.stripe_half_width(proj, cls, zones=[(33, 44), (-10, 5), (-72, -45)], frac_level=0.75)   # G3 settings
     meas['stripe_half_width_in'] = w; b.stripe_half_width = w
     log(f'palette {pal}; stripe half-width {w} in; {len(meas["roundels"])} roundels')
     rl = relight_test(col, seen); log(f'relight test worst channel diff {rl["worst_channel_diff"]}')
