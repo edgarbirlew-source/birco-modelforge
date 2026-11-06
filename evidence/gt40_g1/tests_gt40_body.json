@@ -1,0 +1,72 @@
+[
+ {
+  "name": "A1 all requested parts present",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "name": "A2 no holes",
+  "pass": true,
+  "detail": "{'open_edges': 0, 'non_manifold_edges': 0, 'wheels_watertight': [True, True, True, True]}"
+ },
+ {
+  "name": "A3 no floating pieces",
+  "pass": true,
+  "detail": "{'body_components': 1, 'parts_not_attached': [], 'wheel_components': [1, 1, 1, 1]}"
+ },
+ {
+  "name": "A4 no overlapping surfaces",
+  "pass": true,
+  "detail": "{'faces_in_two_parts': 0, 'self_crossing_sections': 0, 'wheel_body_min_gap_in': [1.051, 1.051, 1.051, 1.051]}"
+ },
+ {
+  "name": "A5 left/right symmetric",
+  "pass": true,
+  "detail": "{'p50': 0.0, 'p99_9': 0.0, 'max': 0.0}"
+ },
+ {
+  "name": "A6 measurements within 3% of spec",
+  "pass": true,
+  "detail": "{'length': np.float64(0.0), 'width': np.float64(-0.0), 'height': np.float64(0.0), 'wheelbase': np.float64(0.0), 'track_front': np.float64(0.0), 'track_rear': np.float64(0.0), 'width_incl_mirrors': None, 'length_incl_exhaust_tips': None}"
+ },
+ {
+  "name": "A7 wheel positions exactly WB 95.0 / track 57.5 and 58.5",
+  "pass": true,
+  "detail": "{'measured_in': 95.0, 'spec_in': 95.0, 'diff_pct': np.float64(0.0)}"
+ },
+ {
+  "name": "A8 glass_windshield edge fully shared with the paint (no gap)",
+  "pass": true,
+  "detail": "1.000 of 605 boundary vertices"
+ },
+ {
+  "name": "A8 glass_side edge fully shared with the paint (no gap)",
+  "pass": true,
+  "detail": "1.000 of 594 boundary vertices"
+ },
+ {
+  "name": "A8 glass_rear edge fully shared with the paint (no gap)",
+  "pass": true,
+  "detail": "1.000 of 395 boundary vertices"
+ },
+ {
+  "name": "B1 silhouette within 3% of the shell in all 12 photos",
+  "pass": true,
+  "detail": "[('01_front', 0.87), ('01b_front_far', 0.82), ('02_front_left', 0.89), ('03_left', 0.48), ('03b_left', 0.62), ('04_rear_left', 0.7), ('04b_rear_left', 0.69), ('05_rear', 1.13), ('06_rear_right', 0.71), ('07_right_v2', 0.54), ('08_front_right', 0.83), ('08b_front_right', 0.82)]"
+ },
+ {
+  "name": "B2 all 8 positions covered",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "B3 all gates pass in the run report",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "B4 livery measured from the projection (roundels, stripe, nose boundary)",
+  "pass": true,
+  "detail": "5.5"
+ }
+]

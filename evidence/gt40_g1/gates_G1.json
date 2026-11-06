@@ -1,0 +1,775 @@
+{
+ "candidate": "GT40 G1",
+ "built": "2026-11-06T01:32:18Z",
+ "all_gates_pass": true,
+ "gates": [
+  {
+   "gate": "no holes",
+   "pass": true,
+   "body_watertight": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "wheels_watertight": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "euler_number": 2
+  },
+  {
+   "gate": "no floating pieces",
+   "pass": true,
+   "body_components": 1,
+   "parts_not_attached": [],
+   "wheel_components": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "approved_separate_solids": "4 wheel assemblies (mounted at the hub centres)"
+  },
+  {
+   "gate": "no overlapping surfaces",
+   "pass": true,
+   "faces_in_two_parts": 0,
+   "self_crossing_sections": 0,
+   "sections_checked": 400,
+   "wheel_body_intersection_in3": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "wheel_body_min_gap_in": [
+    1.051,
+    1.051,
+    1.051,
+    1.051
+   ],
+   "note": "glass, lamps, grilles and louvres are cut from the one body surface and share their edge vertices with the paint, so the surfaces meet with zero gap and zero overlap by construction"
+  },
+  {
+   "gate": "left/right symmetric",
+   "pass": true,
+   "mirror_vertex_dist_in": {
+    "p50": 0.0,
+    "p99_9": 0.0,
+    "max": 0.0
+   },
+   "wheel_pair_mirror_error_in": [
+    0.0,
+    0.0
+   ],
+   "tolerance_in": 0.04,
+   "note": "geometry only; the projected livery is intentionally not mirrored (the #6 roundels and logos read correctly on each side)"
+  },
+  {
+   "gate": "measurements within 3% of spec",
+   "pass": true,
+   "rows": {
+    "length": {
+     "measured_in": 164.5,
+     "spec_in": 164.5,
+     "diff_pct": 0.0
+    },
+    "width": {
+     "measured_in": 70.0,
+     "spec_in": 70.0,
+     "diff_pct": -0.0
+    },
+    "height": {
+     "measured_in": 40.5,
+     "spec_in": 40.5,
+     "diff_pct": 0.0
+    },
+    "wheelbase": {
+     "measured_in": 95.0,
+     "spec_in": 95.0,
+     "diff_pct": 0.0
+    },
+    "track_front": {
+     "measured_in": 57.5,
+     "spec_in": 57.5,
+     "diff_pct": 0.0
+    },
+    "track_rear": {
+     "measured_in": 58.5,
+     "spec_in": 58.5,
+     "diff_pct": 0.0
+    },
+    "width_incl_mirrors": {
+     "measured_in": 70.0,
+     "spec_in": null,
+     "diff_pct": null
+    },
+    "length_incl_exhaust_tips": {
+     "measured_in": 166.5,
+     "spec_in": null,
+     "diff_pct": null
+    }
+   },
+   "basis": "length/width/height from the body parts (mirrors and exhaust tips excluded, listed separately); wheelbase and tracks from the wheel solids' centres"
+  },
+  {
+   "gate": "silhouette within 3% of the shell, all 8 positions (12 photos)",
+   "pass": true,
+   "rows": [
+    {
+     "file": "21_gt40_user_01_front.png",
+     "pos": "01",
+     "outline_dev_vs_shell_pct": 0.87,
+     "outline_dev_vs_shell_p90_pct": 1.75,
+     "iou_vs_shell_above_sill": 0.874,
+     "iou_vs_shell_full": 0.9,
+     "outline_dev_vs_photo_pct": 2.2,
+     "iou_vs_photo": 0.89,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_01b_front_far.png",
+     "pos": "01",
+     "outline_dev_vs_shell_pct": 0.82,
+     "outline_dev_vs_shell_p90_pct": 1.71,
+     "iou_vs_shell_above_sill": 0.921,
+     "iou_vs_shell_full": 0.892,
+     "outline_dev_vs_photo_pct": 2.78,
+     "iou_vs_photo": 0.854,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_02_front_left.png",
+     "pos": "02",
+     "outline_dev_vs_shell_pct": 0.89,
+     "outline_dev_vs_shell_p90_pct": 2.08,
+     "iou_vs_shell_above_sill": 0.884,
+     "iou_vs_shell_full": 0.914,
+     "outline_dev_vs_photo_pct": 1.59,
+     "iou_vs_photo": 0.881,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_03_left.png",
+     "pos": "03",
+     "outline_dev_vs_shell_pct": 0.48,
+     "outline_dev_vs_shell_p90_pct": 1.27,
+     "iou_vs_shell_above_sill": 0.904,
+     "iou_vs_shell_full": 0.883,
+     "outline_dev_vs_photo_pct": 1.02,
+     "iou_vs_photo": 0.888,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_03b_left.png",
+     "pos": "03",
+     "outline_dev_vs_shell_pct": 0.62,
+     "outline_dev_vs_shell_p90_pct": 1.47,
+     "iou_vs_shell_above_sill": 0.907,
+     "iou_vs_shell_full": 0.89,
+     "outline_dev_vs_photo_pct": 0.77,
+     "iou_vs_photo": 0.906,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_04_rear_left.png",
+     "pos": "04",
+     "outline_dev_vs_shell_pct": 0.7,
+     "outline_dev_vs_shell_p90_pct": 1.32,
+     "iou_vs_shell_above_sill": 0.903,
+     "iou_vs_shell_full": 0.921,
+     "outline_dev_vs_photo_pct": 1.33,
+     "iou_vs_photo": 0.894,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_04b_rear_left.png",
+     "pos": "04",
+     "outline_dev_vs_shell_pct": 0.69,
+     "outline_dev_vs_shell_p90_pct": 1.33,
+     "iou_vs_shell_above_sill": 0.906,
+     "iou_vs_shell_full": 0.923,
+     "outline_dev_vs_photo_pct": 1.47,
+     "iou_vs_photo": 0.884,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_05_rear.png",
+     "pos": "05",
+     "outline_dev_vs_shell_pct": 1.13,
+     "outline_dev_vs_shell_p90_pct": 2.59,
+     "iou_vs_shell_above_sill": 0.832,
+     "iou_vs_shell_full": 0.861,
+     "outline_dev_vs_photo_pct": 3.26,
+     "iou_vs_photo": 0.808,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_06_rear_right.png",
+     "pos": "06",
+     "outline_dev_vs_shell_pct": 0.71,
+     "outline_dev_vs_shell_p90_pct": 1.75,
+     "iou_vs_shell_above_sill": 0.898,
+     "iou_vs_shell_full": 0.911,
+     "outline_dev_vs_photo_pct": 1.49,
+     "iou_vs_photo": 0.885,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_07_right_v2.png",
+     "pos": "07",
+     "outline_dev_vs_shell_pct": 0.54,
+     "outline_dev_vs_shell_p90_pct": 1.33,
+     "iou_vs_shell_above_sill": 0.938,
+     "iou_vs_shell_full": 0.893,
+     "outline_dev_vs_photo_pct": 1.05,
+     "iou_vs_photo": 0.889,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_08_front_right.png",
+     "pos": "08",
+     "outline_dev_vs_shell_pct": 0.83,
+     "outline_dev_vs_shell_p90_pct": 1.62,
+     "iou_vs_shell_above_sill": 0.871,
+     "iou_vs_shell_full": 0.897,
+     "outline_dev_vs_photo_pct": 1.32,
+     "iou_vs_photo": 0.9,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_08b_front_right.png",
+     "pos": "08",
+     "outline_dev_vs_shell_pct": 0.82,
+     "outline_dev_vs_shell_p90_pct": 1.79,
+     "iou_vs_shell_above_sill": 0.873,
+     "iou_vs_shell_full": 0.9,
+     "outline_dev_vs_photo_pct": 1.22,
+     "iou_vs_photo": 0.9,
+     "pass": true
+    }
+   ],
+   "metric": "mean distance between the candidate outline and the shell outline in each solved photo camera, as % of the shell's projected length; both clipped below z = 4 in (the shell is filled to the ground under the car). IoU and the deviation from the photo masks are reported alongside for information."
+  }
+ ],
+ "livery": {
+  "palette": {
+   "blue": [
+    104,
+    181,
+    240
+   ],
+   "orange": [
+    240,
+    111,
+    9
+   ],
+   "white": [
+    238,
+    238,
+    232
+   ],
+   "black": [
+    22,
+    22,
+    24
+   ]
+  },
+  "measured": {
+   "roundels": [
+    {
+     "center_in": [
+      6.48,
+      33.58,
+      17.82
+     ],
+     "normal": [
+      0,
+      1,
+      0
+     ],
+     "radius_in": 9.31,
+     "kind": "side",
+     "source": "mean of 2 projected door roundel(s), mirrored"
+    },
+    {
+     "center_in": [
+      6.48,
+      -33.58,
+      17.82
+     ],
+     "normal": [
+      0,
+      -1,
+      0
+     ],
+     "radius_in": 9.31,
+     "kind": "side",
+     "source": "mean of 2 projected door roundel(s), mirrored"
+    },
+    {
+     "center_in": [
+      51.91,
+      0.0,
+      30.5
+     ],
+     "normal": [
+      0.356,
+      -0.002,
+      0.934
+     ],
+     "radius_in": 4.55,
+     "kind": "top",
+     "area_sq_in": 65.2,
+     "white_fraction": 0.67,
+     "source": "projected (front lid), centred on the stripe"
+    },
+    {
+     "center_in": [
+      -60.0,
+      -20.0,
+      33.0
+     ],
+     "normal": [
+      0,
+      0,
+      1
+     ],
+     "radius_in": 6.5,
+     "kind": "top",
+     "source": "photo-grid reading of 05_rear / 04 (the projection saw the rear deck only at grazing angles)"
+    }
+   ],
+   "gulf": [
+    {
+     "center_in": [
+      31.5,
+      34.0,
+      22.0
+     ],
+     "radius_in": 3.6,
+     "source": "photo-grid reading of 03b: between the front arch and the door shut line (projected disc partly misclassified)"
+    },
+    {
+     "center_in": [
+      31.5,
+      -34.0,
+      22.0
+     ],
+     "radius_in": 3.6,
+     "source": "photo-grid reading of 03b: between the front arch and the door shut line (projected disc partly misclassified)"
+    }
+   ],
+   "stripe_half_width_in": 5.5,
+   "stripe_orange_fraction_by_abs_y": [
+    0.33,
+    0.4,
+    0.43,
+    0.51,
+    0.46,
+    0.47,
+    0.45,
+    0.44,
+    0.4,
+    0.34,
+    0.32,
+    0.23,
+    0.17,
+    0.14,
+    0.11,
+    0.1,
+    0.09,
+    0.09,
+    0.09,
+    0.09
+   ],
+   "gulf_projected_blobs": [
+    {
+     "center_in": [
+      32.46,
+      -34.59,
+      24.15
+     ],
+     "radius_in": 1.86,
+     "area_sq_in": 10.9
+    }
+   ],
+   "nose_front_boundary": {
+    "abs_y_in": [
+     1.0,
+     3.0,
+     5.0,
+     7.0,
+     9.0,
+     11.0,
+     13.0,
+     15.0,
+     17.0,
+     19.0,
+     21.0,
+     23.0,
+     25.0,
+     27.0,
+     29.0,
+     31.0,
+     33.0,
+     35.0
+    ],
+    "z_in": [
+     21.55,
+     21.36,
+     20.37,
+     16.64,
+     16.12,
+     16.06,
+     16.7,
+     16.1,
+     14.71,
+     14.73,
+     14.83,
+     15.42,
+     16.68,
+     16.83,
+     16.89,
+     17.59,
+     17.89,
+     15.67
+    ]
+   },
+   "nose_flank_boundary": {
+    "z_in": [
+     5.0,
+     7.0,
+     9.0,
+     11.0,
+     13.0,
+     15.0,
+     17.0,
+     19.0,
+     21.0,
+     23.0,
+     25.0
+    ],
+    "x_in": [
+     67.29,
+     67.29,
+     67.29,
+     67.12,
+     66.43,
+     65.57,
+     66.91,
+     74.36,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "texels_seen_pct": 62.397146224975586,
+  "method": "photo colours projected onto the body through the 12 solved cameras; livery element positions, sizes and the orange-nose boundary measured from the projected colours; elements then redrawn crisply (numbers and Gulf lettering use DejaVu Sans Bold; lamps/grilles/louvres keep the projected photo pixels)",
+  "alignment": [
+   {
+    "file": "21_gt40_user_01_front.png",
+    "iou_before": 0.8911054467400054,
+    "iou_after_align": 0.9299637631836539,
+    "A": [
+     [
+      1.0477961560218207,
+      0.0,
+      -21.41556646356989
+     ],
+     [
+      0.0,
+      1.0653194348735355,
+      -18.74156230008766
+     ]
+    ]
+   },
+   {
+    "file": "21_gt40_user_01b_front_far.png",
+    "iou_before": 0.8519432931529498,
+    "iou_after_align": 0.9321977538695871,
+    "A": [
+     [
+      1.0432921673989302,
+      0.0,
+      -13.887343155418677
+     ],
+     [
+      0.0,
+      1.135476430920857,
+      -29.344021846758526
+     ]
+    ]
+   },
+   {
+    "file": "21_gt40_user_02_front_left.png",
+    "iou_before": 0.8843203664040672,
+    "iou_after_align": 0.9126960963152134,
+    "A": [
+     [
+      1.0590223858371974,
+      0.0,
+      -40.417381573771706
+     ],
+     [
+      0.0,
+      1.0038046427442602,
+      -5.875973926697001
+     ]
+    ]
+   },
+   {
+    "file": "21_gt40_user_03_left.png",
+    "iou_before": 0.8923659602890278,
+    "iou_after_align": 0.9159636451916365,
+    "A": [
+     [
+      0.995452098314278,
+      0.0,
+      -3.1933314350848825
+     ],
+     [
+      0.0,
+      1.0316825741388267,
+      -13.995868271824614
+     ]
+    ]
+   },
+   {
+    "file": "21_gt40_user_03b_left.png",
+    "iou_before": 0.9085792950588317,
+    "iou_after_align": 0.9306923600415488,
+    "A": [
+     [
+      0.9814327663052165,
+      0.0,
+      11.291938065188692
+     ],
+     [
+      0.0,
+      0.9748880483501428,
+      3.5365034949935747
+     ]
+    ]
+   },
+   {
+    "file": "21_gt40_user_04_rear_left.png",
+    "iou_before": 0.8963303697092444,
+    "iou_after_align": 0.9099338391333898,
+    "A": [
+     [
+      1.0173468235407983,
+      0.0,
+      4.285530850585221
+     ],
+     [
+      0.0,
+      0.977209822355792,
+      0.8641852403208823
+     ]
+    ]
+   },
+   {
+    "file": "21_gt40_user_04b_rear_left.png",
+    "iou_before": 0.8870598698886092,
+    "iou_after_align": 0.9049023062485168,
+    "A": [
+     [
+      1.0114197431467762,
+      0.0,
+      5.462274004332311
+     ],
+     [
+      0.0,
+      1.0037155342583761,
+      -4.740483938613073
+     ]
+    ]
+   },
+   {
+    "file": "21_gt40_user_05_rear.png",
+    "iou_before": 0.8102509809551153,
+    "iou_after_align": 0.9142928178512603,
+    "A": [
+     [
+      1.0796786215451584,
+      0.0,
+      -30.569502645867413
+     ],
+     [
+      0.0,
+      0.9589588285220607,
+      -9.891717050294652
+     ]
+    ]
+   },
+   {
+    "file": "21_gt40_user_06_rear_right.png",
+    "iou_before": 0.8862377503195569,
+    "iou_after_align": 0.9241301335842941,
+    "A": [
+     [
+      1.0307106286361747,
+      0.0,
+      -29.31384245803029
+     ],
+     [
+      0.0,
+      0.9852481397879227,
+      -3.2376312772737075
+     ]
+    ]
+   },
+   {
+    "file": "21_gt40_user_07_right_v2.png",
+    "iou_before": 0.8916986283559774,
+    "iou_after_align": 0.9219619857034621,
+    "A": [
+     [
+      0.9531594628479015,
+      0.0,
+      18.98314621715369
+     ],
+     [
+      0.0,
+      1.0557736825204893,
+      -17.066187805343233
+     ]
+    ]
+   },
+   {
+    "file": "21_gt40_user_08_front_right.png",
+    "iou_before": 0.9020900230972903,
+    "iou_after_align": 0.9127486766709304,
+    "A": [
+     [
+      0.9962959646353227,
+      0.0,
+      11.261754754867315
+     ],
+     [
+      0.0,
+      0.9851349058140912,
+      -1.4370545370451477
+     ]
+    ]
+   },
+   {
+    "file": "21_gt40_user_08b_front_right.png",
+    "iou_before": 0.9019962339567714,
+    "iou_after_align": 0.9096878519245762,
+    "A": [
+     [
+      1.0062376296241404,
+      0.0,
+      0.2750661924176585
+     ],
+     [
+      0.0,
+      1.001806457533554,
+      -5.193749829966383
+     ]
+    ]
+   }
+  ]
+ },
+ "parts": {
+  "paint": {
+   "faces": 250966
+  },
+  "glass_windshield": {
+   "faces": 9335
+  },
+  "glass_side": {
+   "faces": 3825
+  },
+  "glass_rear": {
+   "faces": 4833
+  },
+  "rear_louvres": {
+   "faces": 1562
+  },
+  "headlamp_covers": {
+   "faces": 3976
+  },
+  "driving_lamps": {
+   "faces": 388
+  },
+  "grille": {
+   "faces": 11633
+  },
+  "vents": {
+   "faces": 1603
+  },
+  "taillights": {
+   "faces": 460
+  },
+  "rear_grilles": {
+   "faces": 12047
+  },
+  "wheelhouse": {
+   "faces": 2308
+  },
+  "exhaust": {
+   "faces": 668
+  },
+  "mirror": {
+   "faces": 2440
+  },
+  "mirror_glass": {
+   "faces": 84
+  }
+ },
+ "wheels": {
+  "FL": {
+   "center": [
+    47.5,
+    28.75,
+    12.5
+   ],
+   "outward": 1,
+   "od": 25.0,
+   "width": 8.5,
+   "rim_d": 15.0
+  },
+  "FR": {
+   "center": [
+    47.5,
+    -28.75,
+    12.5
+   ],
+   "outward": -1,
+   "od": 25.0,
+   "width": 8.5,
+   "rim_d": 15.0
+  },
+  "RL": {
+   "center": [
+    -47.5,
+    29.25,
+    13.25
+   ],
+   "outward": 1,
+   "od": 26.5,
+   "width": 10.5,
+   "rim_d": 15.0
+  },
+  "RR": {
+   "center": [
+    -47.5,
+    -29.25,
+    13.25
+   ],
+   "outward": -1,
+   "od": 26.5,
+   "width": 10.5,
+   "rim_d": 15.0
+  }
+ },
+ "shell_axis_scale_to_spec": [
+  0.9672124523593241,
+  0.9357894808398638,
+  0.9267567448131877
+ ]
+}

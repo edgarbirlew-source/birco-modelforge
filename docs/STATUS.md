@@ -1,6 +1,10 @@
 # BIRCO ModelForge: status (updated 2026-11-03, AI image-to-3D generator core)
 
 STATUS:
+- 2026-11-06, GT40 CANDIDATE G1 (prototype, all 6 gates PASS, NOT sent to the game): docs/GT40_G1.md, evidence/gt40_g1/,
+  app model gt40_g1. Clean curve-built loft (recon/gt40_body/) sized exactly to L 164.5 / W 70.0 / H 40.5, WB 95.0, track
+  57.5/58.5; silhouette 0.48-1.13 % vs the shell in all 12 photos; wheel openings + 4 wheels; glass, lamps, grilles, louvres
+  cut from the one surface (shared edges); exhaust, mirrors; Gulf livery projected from the photos. tests/gt40_body_test.py 14/14.
 - 2026-11-04, F-350 CANDIDATE C6, OWNER-MARKED CORRECTIONS ON C5 (prototype, NOT APPROVED, game unchanged): docs/F350_C6.md,
   evidence/f350_correction/c6/. Built from the C5 file by engine/hardsurface/f350_c6.py (reversible). Windshield moved to its
   two-view corners with plan curvature, seal and wipers; mirrors from two-view traces; cab-shell frame removed; roof lights
