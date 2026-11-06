@@ -28,7 +28,8 @@ def facing(n, axis, sign, thr):
 
 def build(b):
     """Return {name: phi(P, N)} for body b (uses its profile curves for the beltline and roof)."""
-    zf = b.f['zf']; zc = b.f['zc']; g2 = getattr(b, 'kind', 'G1') == 'G2'
+    zf = b.f['zf']; zc = b.f['zc']; g2 = getattr(b, 'kind', 'G1') == 'G2'; g3 = getattr(b, 'g3', False)
+    stripe_w = getattr(b, 'stripe_half_width', 7.5)
 
     def windshield(P, N):
         x, y, z = P[..., 0], np.abs(P[..., 1]), P[..., 2]
@@ -42,12 +43,15 @@ def build(b):
         x, y, z = P[..., 0], np.abs(P[..., 1]), P[..., 2]
         belt = zf(x) + 1.6; top = zc(x) - 2.2
         if g2: belt, top = zf(x) + 0.9, zc(x) - 1.3
+        if g3: top = zc(x) - 2.6                         # closed door-cut roof: the roof panel stays painted (|y| < ~16 in)
         xa = 21.0 - (z - 30.5) * 1.45                   # rear edge of the A-pillar (slanted)
         if g2: xa = 25.0 - (z - 30.5) * 1.7
         return smax(belt - z, z - top, x - xa, -12.5 - x, facing(np.abs(N), 1, 1, 0.12), k=0.7)
 
     def rear_glass(P, N):
         x, y, z = P[..., 0], np.abs(P[..., 1]), P[..., 2]
+        if g3:   # two panes either side of the centre stripe, so the stripe runs unbroken over the roof to the tail
+            return smax(se(x, y, -24.5, 0, 8.0, 15.5, 6), 33.5 - z, facing(N, 2, 1, 0.2), (stripe_w + 0.8) - y, k=0.6)
         return smax(se(x, y, -24.5, 0, 8.0, 15.5, 6), 33.5 - z, facing(N, 2, 1, 0.2), k=0.6)
 
     def louvre(cx, cy, rx, ry):
@@ -87,8 +91,8 @@ def build(b):
         'windshield': windshield,
         'side_glass': side_glass,
         'rear_glass': rear_glass,
-        'louvre_outer': louvre(-38.5, 10.4, 3.0, 3.1),
-        'louvre_inner': louvre(-38.5, 2.7, 3.0, 2.1),
+        'louvre_outer': louvre(-38.5, 10.4, 3.0, 3.1) if not g3 else louvre(-39.5, stripe_w + 8.6, 3.0, 2.4),
+        'louvre_inner': louvre(-38.5, 2.7, 3.0, 2.1) if not g3 else louvre(-39.5, stripe_w + 3.3, 3.0, 1.9),
         'headlamp': front_view(25.0, 23.4, 6.2, 4.4, 4.0, 64.0, 0.30),
         'driving_lamp': front_view(27.0, 12.2, 2.6, 2.6, 2.0, 66.0, 0.25),
         'grille': front_view(0.0, 9.3, 16.5, 3.3, 8.0, 70.0, 0.25),

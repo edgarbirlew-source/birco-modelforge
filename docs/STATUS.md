@@ -1,6 +1,11 @@
 # BIRCO ModelForge: status (updated 2026-11-03, AI image-to-3D generator core)
 
 STATUS:
+- 2026-11-06, GT40 CANDIDATE G3 (prototype, all 12 gates PASS, NOT sent to the game; Edgar's G3 list of 13:22Z):
+  docs/GT40_G3.md, evidence/gt40_g3/, app models gt40_g3_lod0/1/2. Same shape as G2. Clean paint (recon/gt40_body/livery3.py):
+  photos only give lighting-normalised colours and decal positions, then solid blue/orange and vector decals on an 8k atlas.
+  One continuous stripe (rear glass split, louvres moved off it), closed door-cut roof, lighter tinted glass with a visible
+  interior, small door mirrors. Tris 77.3k / 39.6k / 20.6k. tests/gt40_g3_test.py 18/18.
 - 2026-11-06, GT40 CANDIDATE G2 (prototype, all 8 gates PASS, NOT sent to the game; replaces G1, rejected by Edgar 04:00Z):
   docs/GT40_G2.md, evidence/gt40_g2/, app models gt40_g2_lod0/1/2. Body rebuilt from GT40 cross-sections (recon/gt40_body/body2.py:
   hourglass plan, fender humps biggest at the rear, bubble cabin, fastback deck, Kamm tail); shell used only as a check. See-through

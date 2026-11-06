@@ -1,0 +1,92 @@
+[
+ {
+  "name": "A1 no holes (body, wheels, interior)",
+  "pass": true,
+  "detail": "{'open_edges': 0, 'non_manifold_edges': 0, 'interior_open_edges': 0}"
+ },
+ {
+  "name": "A2 no floating pieces (mirrors attached)",
+  "pass": true,
+  "detail": "{'body_components': 1, 'parts_not_attached': [], 'interior_components': 1}"
+ },
+ {
+  "name": "A3 no gaps or overlapping surfaces",
+  "pass": true,
+  "detail": "{'faces_in_two_parts': 0, 'wheel_body_min_gap_in': [1.15, 1.15, 1.15, 1.15], 'interior_min_gap_to_skin_in': 0.405}"
+ },
+ {
+  "name": "A4 left/right symmetric",
+  "pass": true,
+  "detail": "{'p50': 0.0, 'p99_9': 0.0054749197895084195, 'max': 0.256679718632574}"
+ },
+ {
+  "name": "A5 measurements within 3% of spec (G2 shape kept)",
+  "pass": true,
+  "detail": "{'length': np.float64(0.0), 'width': np.float64(0.03), 'height': np.float64(0.0), 'wheelbase': np.float64(0.0), 'track_front': np.float64(0.0), 'track_rear': np.float64(0.0)}"
+ },
+ {
+  "name": "A6 under 80k triangles, 2 lower LODs",
+  "pass": true,
+  "detail": "{0: 77292, 1: 39612, 2: 20616}"
+ },
+ {
+  "name": "A7 small door mirrors beside the windshield base, no tall post",
+  "pass": true,
+  "detail": "{'x': [22.3, 25.6], 'abs_y': [27.7, 31.9], 'z': [29.7, 33.7]}"
+ },
+ {
+  "name": "A8 full closed roof (door-cut roof panel between the side windows)",
+  "pass": true,
+  "detail": "{'glass_samples_on_roof_centre': 0, 'side_glass_min_drop_below_roof_in': 2.6}"
+ },
+ {
+  "name": "A9 tinted see-through glass, interior faintly visible (not black)",
+  "pass": true,
+  "detail": "{'glass': ((34, 46, 56), 0.0, 0.03, 0.38, False), 'interior': ((92, 92, 98), 0.0, 0.8, 1.0, False)}"
+ },
+ {
+  "name": "A10 rear glass split either side of the stripe; louvres off the stripe",
+  "pass": true,
+  "detail": "{'rear_glass_min_abs_y': 6.91, 'stripe_half_width': 6.11}"
+ },
+ {
+  "name": "A11 paint is solid colours only (no baked lighting)",
+  "pass": true,
+  "detail": "{'blue': {'texels': 1559752, 'max_dev_rgb': 0, 'pct_exact': 100.0}, 'orange': {'texels': 214269, 'max_dev_rgb': 0, 'pct_exact': 100.0}, 'white': {'texels': 35387, 'max_dev_rgb': 0, 'pct_exact': 100.0}}"
+ },
+ {
+  "name": "A12 stripe continuous nose -> roof -> tail",
+  "pass": true,
+  "detail": "{'breaks': [], 'stripe_orange_samples': 4598, 'glass_span_x_in': [30.6, 9.0]}"
+ },
+ {
+  "name": "A13 paint colours are the sampled Gulf blue and orange",
+  "pass": true,
+  "detail": "{'white': (240, 240, 236), 'black': (20, 20, 22), 'dark_blue': (24, 52, 120), 'blue': (105, 179, 219), 'orange': (250, 119, 28)}"
+ },
+ {
+  "name": "B1 silhouette shape within 3% of all 12 photos",
+  "pass": true,
+  "detail": "[('01_front', 2.28), ('01b_front_far', 2.23), ('02_front_left', 1.11), ('03_left', 1.06), ('03b_left', 0.76), ('04_rear_left', 1.02), ('04b_rear_left', 1.1), ('05_rear', 1.93), ('06_rear_right', 0.98), ('07_right_v2', 1.37), ('08_front_right', 0.99), ('08b_front_right', 0.92)]"
+ },
+ {
+  "name": "B2 decals sharp at close zoom (8k atlas, edge <= 0.1 in)",
+  "pass": true,
+  "detail": "[0.044, 0.044, 0.044, 0.044, 0.045, 0.045]"
+ },
+ {
+  "name": "B3 same paint in shade, overcast, dusk and night (re-lit photo colours)",
+  "pass": true,
+  "detail": "0"
+ },
+ {
+  "name": "B4 no photo pixels in the texture",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "B5 all gates pass in the run report",
+  "pass": true,
+  "detail": "[]"
+ }
+]

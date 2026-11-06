@@ -1,0 +1,258 @@
+{
+ "note": "G3 livery measured from the 12 GT40 photos by recon/gt40_body/run3.py (positions in inches; colours sRGB, lighting-normalised)",
+ "palette": {
+  "white": [
+   240,
+   240,
+   236
+  ],
+  "black": [
+   20,
+   20,
+   22
+  ],
+  "dark_blue": [
+   24,
+   52,
+   120
+  ],
+  "blue": [
+   105,
+   179,
+   219
+  ],
+  "orange": [
+   250,
+   119,
+   28
+  ]
+ },
+ "palette_evidence": {
+  "white_clipped_fraction": 0.159,
+  "warning": null,
+  "black_level": [
+   3.8,
+   4.6,
+   0.7
+  ],
+  "measured_raw": {
+   "blue": [
+    83.9,
+    154.2,
+    213.6
+   ],
+   "orange": [
+    212.1,
+    108.0,
+    29.4
+   ],
+   "white": [
+    192.1,
+    206.2,
+    230.2
+   ]
+  },
+  "white_balance_gain": [
+   1.249,
+   1.164,
+   1.025
+  ],
+  "method": "black level removed; white-patch start, then per-channel gain from the roundel white to reference white (2 passes); median of the mid-tones (35th-75th brightness percentile) of each class"
+ },
+ "stripe_width": {
+  "orange_fraction_by_abs_y": [
+   0.263,
+   0.403,
+   0.416,
+   0.397,
+   0.381,
+   0.365,
+   0.357,
+   0.342,
+   0.333,
+   0.328,
+   0.348,
+   0.334,
+   0.304,
+   0.246,
+   0.211,
+   0.173,
+   0.138,
+   0.115,
+   0.103,
+   0.098,
+   0.092,
+   0.077,
+   0.05,
+   0.022,
+   0.004,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "stripe_level": 0.416,
+  "blue_level": 0.0,
+  "half_width_in": 6.11
+ },
+ "layout": {
+  "roundels": [
+   {
+    "center_in": [
+     7.45,
+     31.74,
+     17.25
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "radius_in": 9.02,
+    "kind": "side",
+    "source": "mean of 2 projected door roundel(s), mirrored"
+   },
+   {
+    "center_in": [
+     7.45,
+     -31.74,
+     17.25
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "radius_in": 9.02,
+    "kind": "side",
+    "source": "mean of 2 projected door roundel(s), mirrored"
+   },
+   {
+    "center_in": [
+     52.33,
+     0.0,
+     26.41
+    ],
+    "normal": [
+     0.16,
+     -0.004,
+     0.987
+    ],
+    "radius_in": 7.05,
+    "kind": "top",
+    "area_sq_in": 156.3,
+    "white_fraction": 0.88,
+    "source": "projected (front lid), centred on the stripe"
+   },
+   {
+    "center_in": [
+     -60.0,
+     -20.0,
+     33.0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "radius_in": 6.5,
+    "kind": "top",
+    "source": "photo-grid reading of 05_rear / 04 (the projection saw the rear deck only at grazing angles)"
+   }
+  ],
+  "gulf": [
+   {
+    "center_in": [
+     31.5,
+     34.0,
+     22.0
+    ],
+    "radius_in": 3.6,
+    "source": "photo-grid reading of 03b: between the front arch and the door shut line (projected disc partly misclassified)"
+   },
+   {
+    "center_in": [
+     31.5,
+     -34.0,
+     22.0
+    ],
+    "radius_in": 3.6,
+    "source": "photo-grid reading of 03b: between the front arch and the door shut line (projected disc partly misclassified)"
+   }
+  ],
+  "stripe_half_width_in": 6.11,
+  "nose_front_boundary": {
+   "abs_y_in": [
+    1.0,
+    3.0,
+    5.0,
+    7.0,
+    9.0,
+    11.0,
+    13.0,
+    15.0,
+    17.0,
+    19.0,
+    21.0,
+    23.0,
+    25.0,
+    27.0,
+    29.0,
+    31.0,
+    33.0,
+    35.0
+   ],
+   "z_in": [
+    21.26,
+    21.49,
+    21.15,
+    17.06,
+    15.79,
+    18.18,
+    18.42,
+    14.09,
+    14.18,
+    14.35,
+    14.61,
+    15.1,
+    15.89,
+    16.61,
+    16.2,
+    null,
+    17.95,
+    null
+   ]
+  },
+  "nose_flank_boundary": {
+   "z_in": [
+    5.0,
+    7.0,
+    9.0,
+    11.0,
+    13.0,
+    15.0,
+    17.0,
+    19.0,
+    21.0,
+    23.0,
+    25.0
+   ],
+   "x_in": [
+    69.58,
+    69.76,
+    69.41,
+    69.06,
+    68.36,
+    67.66,
+    69.06,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ }
+}
