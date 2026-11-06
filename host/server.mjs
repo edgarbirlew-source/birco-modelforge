@@ -2,7 +2,9 @@
 // Serves public/ behind a single owner password (MF_PASSWORD). Fails closed when no password is set.
 import http from 'node:http';
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, stat, mkdir, readdir, writeFile, unlink, rename } from 'node:fs/promises';
+import { createWriteStream, createReadStream } from 'node:fs';
+import { pipeline } from 'node:stream/promises';
 import { join, normalize, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,6 +14,9 @@ const PASSWORD = process.env.MF_PASSWORD || '';
 const SECRET = process.env.MF_SECRET || PASSWORD; // rotate MF_SECRET (or the password) to sign everyone out
 const COOKIE = 'mf_session';
 const MAX_AGE = 60 * 60 * 24 * 180; // 180 days, so the homescreen app stays signed in
+const UPLOAD_DIR = process.env.MF_UPLOAD_DIR || '/data/uploads'; // Railway volume mounted at /data
+const INBOX_KEY = process.env.MF_INBOX_KEY || ''; // read-only key so a Claude session can collect uploads
+const MAX_UPLOAD = 200 * 1024 * 1024;
 const PUBLIC = new Set(['/login', '/healthz', '/manifest.webmanifest', '/sw.js', '/favicon.ico']);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.glb': 'model/gltf-binary', '.css': 'text/css' };
@@ -37,6 +42,41 @@ p{margin:0;color:#f0645a;min-height:1.2em}</style></head><body><form method="pos
 <input type="password" name="password" placeholder="Password" autocomplete="current-password" autofocus required><button>Sign in</button><p>${msg}</p></form></body></html>`;
 
 function send(res, code, body, headers = {}) { res.writeHead(code, { ...security, ...headers }); res.end(body); }
+const json = (res, code, obj) => send(res, code, JSON.stringify(obj), { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+
+// ---------- uploads (stored on the Railway volume) ----------
+const safeName = n => String(n || 'file').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^[._]+/, '').slice(-120) || 'file';
+const stored = name => { if (!/^[0-9TZ-]+_[A-Za-z0-9._-]+$/.test(name || '') || name.endsWith('.meta.json')) return null; return join(UPLOAD_DIR, name); };
+async function listUploads() {
+  let names = []; try { names = await readdir(UPLOAD_DIR); } catch { return []; }
+  const out = [];
+  for (const n of names) { if (n.endsWith('.meta.json') || n.endsWith('.part')) continue;
+    let meta = {}; try { meta = JSON.parse(await readFile(join(UPLOAD_DIR, n + '.meta.json'), 'utf8')); } catch {}
+    try { const st = await stat(join(UPLOAD_DIR, n)); out.push({ name: n, original: meta.original || n, note: meta.note || '', type: meta.type || '', size: st.size, uploaded: meta.uploaded || st.mtime.toISOString() }); } catch {} }
+  return out.sort((a, b) => b.uploaded.localeCompare(a.uploaded));
+}
+async function receiveUpload(req, res) {
+  const len = +req.headers['content-length'] || 0;
+  if (!len) return json(res, 400, { error: 'empty upload' });
+  if (len > MAX_UPLOAD) return json(res, 413, { error: 'file is larger than 200 MB' });
+  let original = 'file'; try { original = decodeURIComponent(req.headers['x-filename'] || 'file'); } catch {}
+  let note = ''; try { note = decodeURIComponent(req.headers['x-note'] || '').slice(0, 2000); } catch {}
+  try { await mkdir(UPLOAD_DIR, { recursive: true }); } catch { return json(res, 503, { error: 'storage is not attached yet' }); }
+  const name = new Date().toISOString().replace(/[:.]/g, '-') + '_' + safeName(original), dest = join(UPLOAD_DIR, name);
+  let got = 0; req.on('data', c => { got += c.length; if (got > MAX_UPLOAD) req.destroy(); });
+  try { await pipeline(req, createWriteStream(dest + '.part')); await rename(dest + '.part', dest); }
+  catch { await unlink(dest + '.part').catch(() => {}); return json(res, 400, { error: 'upload interrupted' }); }
+  await writeFile(dest + '.meta.json', JSON.stringify({ original, note, type: String(req.headers['content-type'] || ''), uploaded: new Date().toISOString() }));
+  json(res, 200, { ok: true, name });
+}
+async function sendUpload(req, res, name, download) {
+  const file = stored(name); if (!file) return send(res, 404, 'Not found');
+  try { const st = await stat(file); let type = 'application/octet-stream'; try { type = JSON.parse(await readFile(file + '.meta.json', 'utf8')).type || type; } catch {}
+    if (!/^(image\/(png|jpeg|webp|gif|heic|heif)|model\/gltf-binary|application\/(pdf|octet-stream))$/.test(type)) type = 'application/octet-stream'; // never serve uploaded HTML/SVG inline
+    res.writeHead(200, { ...security, 'Content-Type': type, 'Content-Length': st.size, 'Cache-Control': 'private, no-store', 'Content-Security-Policy': "default-src 'none'; img-src 'self'", ...(download ? { 'Content-Disposition': `attachment; filename="${name}"` } : {}) });
+    if (req.method === 'HEAD') return res.end(); await pipeline(createReadStream(file), res);
+  } catch { if (!res.headersSent) send(res, 404, 'Not found'); }
+}
 
 async function serveFile(req, res, path) {
   if (path.endsWith('/')) path += 'index.html';
@@ -52,6 +92,12 @@ async function serveFile(req, res, path) {
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x'), path = url.pathname;
   if (path === '/healthz') return send(res, 200, 'ok');
+  if (path.startsWith('/api/inbox')) { // read-only access for Claude sessions with the inbox key
+    if (!INBOX_KEY || !same(sign('k:' + (url.searchParams.get('key') || '')), sign('k:' + INBOX_KEY))) return send(res, 403, 'Forbidden');
+    if (path === '/api/inbox') return json(res, 200, await listUploads());
+    if (path === '/api/inbox/file') return sendUpload(req, res, url.searchParams.get('name'), true);
+    return send(res, 404, 'Not found');
+  }
   if (!PASSWORD) return send(res, 503, 'ModelForge is not configured yet (MF_PASSWORD missing).');
   if (path === '/login' && req.method === 'POST') {
     const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
@@ -67,6 +113,16 @@ http.createServer(async (req, res) => {
   }
   if (path === '/login') return send(res, 200, loginPage(''), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
   if (path === '/logout') return send(res, 303, '', { Location: '/login', 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` });
+  if (path.startsWith('/api/uploads')) {
+    if (!authed(req)) return json(res, 401, { error: 'signed out' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' }); // custom header blocks cross-site form posts
+    if (path === '/api/uploads' && req.method === 'POST') return receiveUpload(req, res);
+    if (path === '/api/uploads' && req.method === 'GET') return json(res, 200, await listUploads());
+    if (path === '/api/uploads/file' && (req.method === 'GET' || req.method === 'HEAD')) return sendUpload(req, res, url.searchParams.get('name'), url.searchParams.has('download'));
+    if (path === '/api/uploads/delete' && req.method === 'POST') { const f = stored(url.searchParams.get('name')); if (!f) return json(res, 404, { error: 'not found' });
+      await unlink(f).catch(() => {}); await unlink(f + '.meta.json').catch(() => {}); return json(res, 200, { ok: true }); }
+    return json(res, 405, { error: 'method not allowed' });
+  }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   if (!PUBLIC.has(path) && !path.startsWith('/icons/') && !authed(req)) return send(res, 303, '', { Location: '/login' });
   if (path === '/favicon.ico') return serveFile(req, res, '/icons/icon-192.png');

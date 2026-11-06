@@ -18,3 +18,14 @@ host instead of a claude.ai page, so it can live on a phone homescreen with the 
 - `npm test` runs `test.mjs`: sign-in, public manifest/icons, refused wrong and forged sign-ins, no path traversal.
 
 Deploy: Railway service with root directory `/host`; `railway.json` sets the health check and sleep when idle.
+
+## Uploads
+
+`/uploads/` lets the owner send photos and files from the phone (up to 200 MB each, with an optional note). Files go to
+the Railway volume mounted at `/data` (`MF_UPLOAD_DIR`, default `/data/uploads`), each with a `.meta.json` sidecar.
+Uploaded files are only ever served as images, PDF, GLB or a download, never as a page.
+
+A Claude session collects them with the read-only inbox key (`MF_INBOX_KEY`), through a web fetch. Railway only
+shows variable names to Claude, so the key is not recorded anywhere else: a session that needs it sets a fresh value
+on the `modelforge-web` service (Railway `set-variables`), waits for the redeploy, then uses it:
+`GET /api/inbox?key=…` lists uploads; `GET /api/inbox/file?key=…&name=…` downloads one.
