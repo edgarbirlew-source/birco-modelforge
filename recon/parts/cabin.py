@@ -74,8 +74,8 @@ def shifter(cab):
     """Gate box on the right sill with a chrome lever and knob (GT40: shifter on the right-hand sill)."""
     y = np.sign(cab['wheel_y']) * cab['sill_y']; x = cab['seat_x'] + 3.0; z0 = cab['floor_z']     # outboard sill, driver's side
     box = _box([x - 3.0, y - 2.0, z0 - 1.0], [x + 3.0, y + 2.0, z0 + 7.0])
-    lever = mf.Manifold.cylinder(height=7.0, radius_low=0.3, circular_segments=8).rotate([-12, 0, 0]).translate([x, y, z0 + 6.9])
-    knob = mf.Manifold.sphere(0.9, 12).translate([x, y + 1.4, z0 + 13.8])
+    lever = mf.Manifold.cylinder(height=7.0, radius_low=0.3, circular_segments=8).rotate([-12, 0, 0]).translate([x, y, z0 + 7.0 + 0.15])   # stands on the gate, clear of it (the tilt drops one edge 0.06 in)
+    knob = mf.Manifold.sphere(0.9, 12).translate([x, y + 1.46, z0 + 14.0])
     return box, lever + knob
 
 
@@ -102,6 +102,6 @@ def build(cab, core):
     d, pods = dash(cab); out['dash'] = d ^ core
     out['gauges'] = gauges(pods) ^ core
     out['steering'] = steering(cab) ^ core
-    box, lever = shifter(cab); out['shifter'] = (box ^ core) + (lever ^ core)
+    box, lever = shifter(cab); out['shifter'] = box ^ core; out['shifter_lever'] = lever ^ core
     out['rollbar'] = rollbar(cab) ^ core
     return out

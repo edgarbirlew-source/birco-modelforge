@@ -49,13 +49,15 @@ def reflector_bulb(ctr, ax, R, w_back, w_rim, core, seg=18, bulb_r=0.4, clear=0.
     refl = _place(shell, ctr, ax) ^ core
     # bulb radius fits under the rim; the bulb centre rises off the focus until it is `clear` off the dish
     bulb_r = float(min(bulb_r, 0.3 * (w_rim - wv), 0.45 * R))
-    q = np.linspace(0, R, 400)
-    def gap(h): return float(np.min(np.hypot(q, wv + q * q / (4 * f) - h))) - bulb_r
+    # the mirror as built: the 8-point profile's chords (they sit a little above the true paraboloid)
+    rp = np.linspace(0, R, 8); q = np.linspace(0, R, 400); wq = np.interp(q, rp, wv + rp * rp / (4 * f))
+    def gap(h): return float(np.min(np.hypot(q, wq - h))) - bulb_r
     wb = wf
     while gap(wb) < clear: wb += 0.02
     stem_top = wb - bulb_r * 0.7
     bulb = mf.Manifold.sphere(bulb_r, 12).translate([0, 0, wb])
-    if stem_top > wv + clear + 0.1: bulb = bulb + _cyl(0.14, wv + clear, stem_top, 8)
+    w_stem = float(np.interp(0.15, q, wq)) + clear                 # stem foot clear of the mirror at the stem's radius
+    if stem_top > w_stem + 0.02: bulb = bulb + _cyl(0.14, w_stem, stem_top, 8)        # always on a stem unless it already sits by the mirror
     # the stem meets the mirror at its vertex (`clear` off it): bulb and reflector are separate parts, attached
     return refl, _place(bulb, ctr, ax) ^ core
 

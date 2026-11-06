@@ -178,6 +178,21 @@ def lods(counts, names):
             'dropped_lod1': sorted(set(names[0]) - set(names[1])), 'dropped_lod2': sorted(set(names[1]) - set(names[2]))}
 
 
+def symmetry(body_mesh, wheel_meshes, tol_in=0.04):
+    """Mirror every body vertex across y = 0 and measure its distance to the body SURFACE (the simplified mesh has
+    different vertices on each side, so vertex-to-vertex distance is not the test); wheel centres mirror exactly."""
+    import trimesh
+    m = body_mesh.copy(); m.merge_vertices(); Vm = m.vertices * [1, -1, 1]
+    _, d, _ = trimesh.proximity.closest_point(m, Vm)
+    W = {k: w.vertices.mean(0) for k, w in wheel_meshes.items()}
+    wd = [float(np.linalg.norm(W['FL'] * [1, -1, 1] - W['FR'])), float(np.linalg.norm(W['RL'] * [1, -1, 1] - W['RR']))]
+    ok = np.percentile(d, 99.9) <= tol_in and max(wd) < 1e-3
+    return {'gate': 'left/right symmetric (mirrored body vertices lie on the body surface)', 'pass': bool(ok),
+            'mirror_to_surface_in': {'p50': round(float(np.median(d)), 5), 'p99_9': round(float(np.percentile(d, 99.9)), 4), 'max': round(float(d.max()), 4)},
+            'wheel_pair_mirror_error_in': wd, 'tolerance_in': tol_in,
+            'note': 'geometry; the steering wheel and shifter sit on the driver side as in the car, the livery is not mirrored'}
+
+
 def all_geometry(A, parts, lod_counts, lod_names):
     G = [watertight(parts), overlaps(parts)]
     G += list(attachment(parts))

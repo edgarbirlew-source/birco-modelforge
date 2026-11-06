@@ -163,10 +163,19 @@ class Assembly:
         core_cab = offset_solid(m, N, -(SKIN + CLEAR), 0, ([CAB_X[0] + CLEAR, -40, 0.5], [CAB_X[1] - CLEAR, 40, 50]))
         body = body - cav
         parts = {}; info = {}
-        cutters = []
+        cutters = []; MY = np.array([1.0, -1.0, 1.0])
+        sideof = lambda lp: 'L' if lp['P'][:, 1].mean() > 0.5 else ('R' if lp['P'][:, 1].mean() < -0.5 else 'C')
         for name, (kind, depth, insert) in R5.OPENINGS.items():
-            fn = self.R[name]; f = self.f[name]
-            for i, lp in enumerate(self.loops[name]):
+            fn = self.R[name]; f = self.f[name]; done = {}
+            for i, lp in sorted(enumerate(self.loops[name]), key=lambda t: 'LCR'.index(sideof(t[1]))):
+                side = sideof(lp)
+                if side == 'R' and 'L' in done:
+                    # the right-hand opening is the left one mirrored: exact symmetry (independent contours differ by
+                    # their sampling, a few hundredths of an inch)
+                    c = done['L'][0].mirror([0, 1, 0]); iL = done['L'][1]
+                    inf = dict(iL, axis=iL['axis'] * MY, P=iL['P'] * MY, N=iL['N'] * MY, O=iL['O'] * MY)
+                    lp = dict(lp, P=iL['loop']['P'] * MY, N=iL['loop']['N'] * MY)
+                    cutters.append(c); info[(name, side)] = dict(inf, loop=lp); continue
                 inside = ds.V[(f < 0) & (np.linalg.norm(ds.V - lp['P'].mean(0), axis=1) < 40)]
                 lamp = insert in ('headlamp', 'driving_lamp', 'taillight')
                 lid = (LID5['lip'], LID5['edge'], LID5['pocket_floor']) if kind == 'window' else \
@@ -176,8 +185,9 @@ class Assembly:
                                                walls='normal' if kind == 'window' else 'axis', h=p['h'])
                 except RuntimeError as e:
                     raise RuntimeError(f'{name} loop {i}: {e}')
-                cutters.append(c); side = 'L' if lp['P'][:, 1].mean() > 0.5 else ('R' if lp['P'][:, 1].mean() < -0.5 else 'C')
+                cutters.append(c)
                 info[(name, side)] = dict(loop=lp, kind=kind, depth=depth, insert=insert, **inf)
+                done[side] = (c, info[(name, side)])
         body = body - mf.Manifold.batch_boolean(cutters, mf.OpType.Add)
         self.info = info
         log(f'  LOD{lod}: openings cut ({len(cutters)})')
@@ -185,9 +195,13 @@ class Assembly:
             gl = []
             for k, paths in self.seam_paths.items():
                 for path, closed in paths:
+                    yc = float(path['P'][:, 1].mean())
+                    if yc < -0.5: continue                        # right-hand shut lines: the left ones mirrored
                     sp_ = SF.simplify_path(path, tol=0.03, closed=closed, hmax=3.0 if lod == 0 else 5.0)
                     g = SF.groove_cutter(sp_, closed=closed)
-                    V, T, _ = _mesh(g); gl.append(SF.to_manifold(V[:, :3], T, np.full(len(T), LID5['gap']), np.full((len(V), 2), -1.0)))
+                    V, T, _ = _mesh(g); gm = SF.to_manifold(V[:, :3], T, np.full(len(T), LID5['gap']), np.full((len(V), 2), -1.0))
+                    gl.append(gm)
+                    if yc > 0.5: gl.append(gm.mirror([0, 1, 0]))
             body = body - mf.Manifold.batch_boolean(gl, mf.OpType.Add)
             log(f'  LOD{lod}: {len(gl)} panel-gap grooves')
         body = body + mirrors()
@@ -271,13 +285,18 @@ class Assembly:
         if plugs: core_cab = core_cab - mf.Manifold.batch_boolean(plugs, mf.OpType.Add)
         for nm, mm in CB.build(cab, core_cab).items():
             if det < 1 and nm not in ('seats', 'dash'): continue
-            if det < 2 and nm in ('gauges', 'shifter'): continue
+            if det < 2 and nm in ('gauges', 'shifter', 'shifter_lever'): continue
             parts[f'cabin_{nm}'] = dict(man=mm, kind=f'cabin_{nm}')
         # ---- underbody
         if det >= 2:
             shell = offset_solid(m, N, CLEAR, 0)
             for nm, mm in IS.underbody(shell, float(b.wheel_specs['RL']['center'][0]), b.x_tail, lambda x: float(b.g['zb'](x)), 0.0).items():
                 parts[nm] = dict(man=mm, kind=nm)
+        # right-hand inserts are the left-hand ones mirrored (exact symmetry)
+        for k in list(parts):
+            kl = k[:-2] + '_L'
+            if k.endswith('_R') and kl in parts and 'man' in parts[k] and 'man' in parts[kl]:
+                parts[k]['man'] = parts[kl]['man'].mirror([0, 1, 0])
         # finalise meshes (an insert clipped away entirely is reported and dropped, never kept as an empty part)
         for k in [k for k, v in parts.items() if 'man' in v and v['man'].is_empty()]:
             log(f'  LOD{lod}: WARNING {k} is empty after clipping, dropped'); del parts[k]
