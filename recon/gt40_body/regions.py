@@ -28,19 +28,22 @@ def facing(n, axis, sign, thr):
 
 def build(b):
     """Return {name: phi(P, N)} for body b (uses its profile curves for the beltline and roof)."""
-    zf = b.f['zf']; zc = b.f['zc']
+    zf = b.f['zf']; zc = b.f['zc']; g2 = getattr(b, 'kind', 'G1') == 'G2'
 
     def windshield(P, N):
         x, y, z = P[..., 0], np.abs(P[..., 1]), P[..., 2]
         xb = 31.5 - 0.010 * y ** 2                       # cowl line (plan view), corners swept back
         xt = 8.5 - 0.006 * y ** 2                        # roof header
         yw = 17.0 + (x - 8.5) / 23.0 * 6.0               # A-pillar inner edge
+        if g2: xb, xt, yw = 32.0 - 0.012 * y ** 2, 9.0 - 0.006 * y ** 2, 16.5 + (x - 9.0) / 23.0 * 7.5
         return smax(x - xb, xt - x, y - yw, (zf(x) + 0.8) - z, facing(N, 2, 1, 0.15), k=0.8)
 
     def side_glass(P, N):
         x, y, z = P[..., 0], np.abs(P[..., 1]), P[..., 2]
         belt = zf(x) + 1.6; top = zc(x) - 2.2
+        if g2: belt, top = zf(x) + 0.9, zc(x) - 1.3
         xa = 21.0 - (z - 30.5) * 1.45                   # rear edge of the A-pillar (slanted)
+        if g2: xa = 25.0 - (z - 30.5) * 1.7
         return smax(belt - z, z - top, x - xa, -12.5 - x, facing(np.abs(N), 1, 1, 0.12), k=0.7)
 
     def rear_glass(P, N):
@@ -75,6 +78,11 @@ def build(b):
         x, y = P[..., 0], np.abs(P[..., 1])
         return smax(se(x, y, 36.5, 19.0, 3.2, 0.9, 4), facing(N, 2, 1, 0.3), k=0.2)
 
+    T = dict(taillight=(26.0, 23.0, 2.9, 2.9, 2.0), rear_grille=(15.0, 19.8, 6.4, 4.7, 8.0), exhaust_panel=(0.0, 19.8, 7.0, 5.2, 8.0),
+             side_intake=(-18.8, 23.0, 0.85, 4.2, 4.0), roof_scoop=(-27.0, 34.6, 5.2, 1.3, 4.0, 0.15))
+    if g2:   # G2 body: Kamm tail panel with a 3 in rounded edge, intake slot inside the side scoop
+        T.update(taillight=(24.6, 22.4, 2.9, 2.9, 2.0), rear_grille=(14.2, 18.6, 6.0, 4.4, 8.0), exhaust_panel=(0.0, 18.6, 6.8, 5.0, 8.0),
+                 side_intake=(-21.5, 26.0, 1.0, 3.0, 4.0), roof_scoop=(-31.0, 33.2, 4.6, 1.1, 4.0, 0.15))
     R = {
         'windshield': windshield,
         'side_glass': side_glass,
@@ -86,11 +94,11 @@ def build(b):
         'grille': front_view(0.0, 9.3, 16.5, 3.3, 8.0, 70.0, 0.25),
         'nose_slot': front_view(20.6, 9.5, 1.15, 3.0, 4.0, 70.0, 0.25),
         'hood_vent': hood_vent,
-        'taillight': rear_view(26.0, 23.0, 2.9, 2.9, 2.0),
-        'rear_grille': rear_view(15.0, 19.8, 6.4, 4.7, 8.0),
-        'exhaust_panel': rear_view(0.0, 19.8, 7.0, 5.2, 8.0),
-        'side_intake': side_view(-18.8, 23.0, 0.85, 4.2, 4.0),
-        'roof_scoop': side_view(-27.0, 34.6, 5.2, 1.3, 4.0, 0.15),
+        'taillight': rear_view(*T['taillight']),
+        'rear_grille': rear_view(*T['rear_grille']),
+        'exhaust_panel': rear_view(*T['exhaust_panel']),
+        'side_intake': side_view(*T['side_intake']),
+        'roof_scoop': side_view(*T['roof_scoop']),
     }
     return R
 
