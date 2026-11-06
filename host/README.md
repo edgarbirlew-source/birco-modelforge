@@ -29,3 +29,11 @@ A Claude session collects them with the read-only inbox key (`MF_INBOX_KEY`), th
 shows variable names to Claude, so the key is not recorded anywhere else: a session that needs it sets a fresh value
 on the `modelforge-web` service (Railway `set-variables`), waits for the redeploy, then uses it:
 `GET /api/inbox?key=…` lists uploads; `GET /api/inbox/file?key=…&name=…` downloads one.
+
+## Phone controls
+
+`public/mf-mobile.css` and `public/mf-mobile.js` are shared by the workbench and generator pages. They keep the page
+inside the screen (long model names used to stretch it to ~2,800 px), make the viewer tall on phones, and add
+turn-left/right (hold), Spin, Reset and Full-screen buttons over the viewer plus a Turn slider under it. A page opts
+in by setting `window.__mfView = { camera, controls, baseAspect, reset }`. View presets step the camera back on tall
+screens so the whole vehicle fits.

@@ -1,0 +1,23 @@
+/* ModelForge hosted app: phone layout and touch controls shared by the viewer pages. */
+/* Long model names used to stretch the page to ~2,800 px wide on phones; keep every column inside the screen. */
+.grid2>div{grid-template-columns:minmax(0,1fr)}
+#model,#seamv{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
+html,body{max-width:100%;overflow-x:hidden}
+.mf-stage{position:relative;width:100%;min-width:0}
+.mf-stage>canvas{display:block;width:100%}
+.mf-bar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;pointer-events:none;z-index:5}
+.mf-bar button{pointer-events:auto;min-width:44px;min-height:44px;padding:6px 10px;border-radius:12px;border:1px solid rgba(0,0,0,.15);background:rgba(255,255,255,.88);color:#1d1f22;font:600 15px system-ui,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.18);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.mf-bar button.on{background:#f97316;color:#1a0d03;border-color:#f97316}
+.mf-turn{display:flex;align-items:center;gap:10px;margin-top:8px;font:14px system-ui,sans-serif;color:inherit}
+.mf-turn input{flex:1;height:36px;accent-color:#f97316}
+.mf-hint{font:13px system-ui,sans-serif;opacity:.7;margin-top:4px}
+@media (max-width:860px),(pointer:coarse){
+  #view{aspect-ratio:auto!important;height:min(62vh,560px)!important}
+  .mf-stage>canvas#view{height:min(62vh,560px)!important}
+}
+/* Full-screen viewer (works on iPhone too, where the Fullscreen API is not available for pages) */
+.mf-full{position:fixed!important;inset:0!important;z-index:1000!important;background:#202328;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+.mf-full>canvas,.mf-full>canvas#view,.mf-full#view{width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important}
+.mf-full .mf-bar{bottom:max(12px,env(safe-area-inset-bottom,0px))}
+body.mf-lock{overflow:hidden}
+#view .badge.unk{bottom:62px!important}
