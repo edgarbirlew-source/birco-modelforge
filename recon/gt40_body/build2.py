@@ -54,7 +54,7 @@ def liner(b, ns, nu, offset=0.5, wall=0.3):
     return _solid_from_patch(V[used2], r2[Fb], Nv[used][used2], wall)
 
 
-def furniture(b, seg=16):
+def furniture(b, seg=16, rollbar=False):
     """Floor-standing cabin furniture. Seats stand on the liner floor; the dash reaches the liner side walls; the
     steering column runs into the dash, so the interior is one connected solid."""
     zf = float(b.g['zb'](0.0)) + 0.5                                   # liner floor (top of the 0.3 in wall ~ +0.8)
@@ -72,16 +72,22 @@ def furniture(b, seg=16):
     col = mf.Manifold.cylinder(height=8.5, radius_low=0.6, circular_segments=8)
     for p in (ring + spoke, col):
         parts.append(p.rotate([0, 115, 0]).translate([15.5, 10.5, 24.0]))
+    if rollbar:   # G4: hoop behind the seats (two posts on the floor and a top tube)
+        r = 0.7; xh = -14.0; yh = 15.5; zt = 34.4
+        for sy in (-1, 1):
+            parts.append(mf.Manifold.cylinder(height=zt - zf, radius_low=r, circular_segments=max(seg // 2, 8)).translate([xh, sy * yh, zf]))
+            parts.append(mf.Manifold.sphere(r, max(seg // 2, 8)).translate([xh, sy * yh, zt]))
+        parts.append(mf.Manifold.cylinder(height=2 * yh, radius_low=r, circular_segments=max(seg // 2, 8)).rotate([-90, 0, 0]).translate([xh, -yh, zt]))
     out = parts[0]
     for p in parts[1:]: out = out + p
     return out
 
 
-def interior(b, ns, nu, seg=16):
+def interior(b, ns, nu, seg=16, rollbar=False):
     L = liner(b, ns, nu)
     lm = mf.Manifold(mf.Mesh(vert_properties=L.vertices.astype(np.float32), tri_verts=L.faces.astype(np.uint32)))
     if lm.status() != mf.Error.NoError: raise RuntimeError(f'liner not manifold: {lm.status()}')
-    tot = lm + furniture(b, seg)
+    tot = lm + furniture(b, seg, rollbar)
     o = tot.to_mesh(); m = trimesh.Trimesh(np.asarray(o.vert_properties)[:, :3], np.asarray(o.tri_verts), process=False)
     return m
 
@@ -90,8 +96,10 @@ def assemble(b, lod=0, log=print):
     p = LOD_LEVELS[lod]
     full, fid, st = build.assemble(b, ns=p['ns'], nu=p['nu'], log=log)
     P = build.parts(full, fid, st)
-    inner = interior(b, max(p['ns'] // 2, 40), max(p['nu'] // 2, 40), seg=max(p['wheel_seg'] // 2, 8))
-    W = {k: WH.wheel_solid(sp, p['wheel_seg']) for k, sp in WH.specs().items()}
+    g4 = getattr(b, 'g4', False)
+    inner = interior(b, max(p['ns'] // 2, 40), max(p['nu'] // 2, 40), seg=max(p['wheel_seg'] // 2, 8), rollbar=g4)
+    specs = getattr(b, 'wheel_specs', None) or WH.specs()
+    W = {k: WH.wheel_solid(sp, p['wheel_seg'], spinner=g4) for k, sp in specs.items()}
     return full, fid, st, P, inner, W
 
 

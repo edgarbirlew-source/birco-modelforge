@@ -106,7 +106,7 @@ def wheel_texture(size=1024, od=26.9, rim_d=15.0, spokes=5):
 LABELS2 = ['rim_well', 'rim_lip', 'tyre_sidewall_out', 'tread', 'tyre_sidewall_in', 'rim_back', 'spokes', 'nut']
 
 
-def profile2(od, width, rim_d, n_side=9, grooves=4):
+def profile2(od, width, rim_d, n_side=9, grooves=4, polished_band=False):
     """Closed (r, y) profile for the G2 wheel: deep dark rim well (the spokes stand in it), chrome lip, bulged
     sidewalls and a tread with circumferential grooves. y positive = outboard."""
     R = od / 2; rr = rim_d / 2 + 0.6; hw = width / 2; pts = []; lab = []
@@ -114,7 +114,7 @@ def profile2(od, width, rim_d, n_side=9, grooves=4):
         for p in P: pts.append(p); lab.append(l)
     well = hw - 3.4
     add([(0.0, well)], 0)                                                                  # dark centre behind the spokes
-    add([(rr - 2.4, well), (rr - 0.7, well + 0.6)], 6)                                     # orange outer rim band
+    add([(rr - 2.4, well), (rr - 0.7, well + 0.6)], 1 if polished_band else 6)            # outer rim band (G4: polished dish)
     add([(rr - 0.45, hw - 1.0), (rr - 0.15, hw - 0.35), (rr + 0.25, hw - 0.25)], 1)        # polished lip
     t = np.linspace(0, 1, n_side)[1:]
     add(list(zip(rr + 0.25 + t * (R - 1.0 - rr - 0.25), hw - 0.25 + 0.5 * np.sin(np.pi * t))), 2)
@@ -130,11 +130,11 @@ def profile2(od, width, rim_d, n_side=9, grooves=4):
     return np.array(pts), np.array(lab)
 
 
-def wheel_solid(sp, nseg=40, spokes=5):
+def wheel_solid(sp, nseg=40, spokes=5, spinner=False):
     """One closed wheel solid (revolved tyre + rim, with 5 tapered orange spokes, hub and centre nut united by
     manifold3d). Returns (trimesh, face labels into LABELS2)."""
     import manifold3d as mf
-    P, lab = profile2(sp['od'], sp['width'], sp['rim_d'])
+    P, lab = profile2(sp['od'], sp['width'], sp['rim_d'], polished_band=spinner)
     keep = np.r_[True, np.linalg.norm(np.diff(P, axis=0), axis=1) > 1e-6]; P, lab = P[keep], lab[keep]
     n = len(P); ang = np.linspace(0, 2 * np.pi, nseg, endpoint=False)
     r, y = P[:, 0], P[:, 1]
@@ -168,6 +168,13 @@ def wheel_solid(sp, nseg=40, spokes=5):
         W = W + L(mf.Manifold.hull_points(np.array(pts, np.float32)), 6)
     hub = mf.Manifold.cylinder(height=y1 + 0.2 - y0, radius_low=2.5, radius_high=2.0, circular_segments=20).rotate([-90, 0, 0]).translate([0, y0, 0])
     nut = mf.Manifold.cylinder(height=1.0, radius_low=1.15, circular_segments=6).rotate([-90, 0, 0]).translate([0, y1 + 0.1, 0])
+    if spinner:   # G4 centre cap: three-eared knock-off spinner (chrome), as on the car
+        nut = mf.Manifold.cylinder(height=1.3, radius_low=1.35, radius_high=1.1, circular_segments=16).rotate([-90, 0, 0]).translate([0, y1 + 0.1, 0])
+        for kk in range(3):
+            a0 = 2 * np.pi * kk / 3 + np.pi / 6; ca, sa = np.cos(a0), np.sin(a0)
+            pts = [(r_ * ca + w_ * -sa, yy, r_ * sa + w_ * ca) for r_, w_ in ((0.8, 0.32), (0.8, -0.32), (3.1, 0.2), (3.1, -0.2))
+                   for yy in (y1 + 0.2, y1 + 0.75 if r_ > 1 else y1 + 1.2)]
+            nut = nut + mf.Manifold.hull_points(np.array(pts, np.float32))
     W = W + L(hub, 6) + L(nut, 7)
     o = W.to_mesh(); V = np.asarray(o.vert_properties)[:, :3]; T = np.asarray(o.tri_verts).astype(np.int64)
     fl = np.asarray(o.face_id).astype(int)

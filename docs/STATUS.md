@@ -1,6 +1,11 @@
 # BIRCO ModelForge: status (updated 2026-11-03, AI image-to-3D generator core)
 
 STATUS:
+- 2026-11-06, GT40 CANDIDATE G4 PHOTOREAL (prototype, 14/14 gates PASS, photoreal match 7/8 photos, NOT sent to the game;
+  Edgar 14:39Z + 15:43Z): docs/GT40_G4.md, evidence/gt40_g4/. App dropdown entry "GT40 G4 photoreal" opens
+  /workbench/gt40.html (outdoor / studio / owner-photo light, contact shading, owner spec form). Even UV layout with a
+  checker gate (recon/gt40_body/uv4.py), clear-coat paint, dark panel gaps, black mesh, spoiler lip, metal wheels,
+  transmission glass, owner specs that rebuild the model (owner.py). Photo 03 (left) fails colour dE 10.7.
 - 2026-11-06, GT40 CANDIDATE G3 (prototype, all 12 gates PASS, NOT sent to the game; Edgar's G3 list of 13:22Z):
   docs/GT40_G3.md, evidence/gt40_g3/, app models gt40_g3_lod0/1/2. Same shape as G2. Clean paint (recon/gt40_body/livery3.py):
   photos only give lighting-normalised colours and decal positions, then solid blue/orange and vector decals on an 8k atlas.
