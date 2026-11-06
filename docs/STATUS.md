@@ -1,6 +1,10 @@
 # BIRCO ModelForge: status (updated 2026-11-03, AI image-to-3D generator core)
 
 STATUS:
+- 2026-11-06, GT40 CANDIDATE G2 (prototype, all 8 gates PASS, NOT sent to the game; replaces G1, rejected by Edgar 04:00Z):
+  docs/GT40_G2.md, evidence/gt40_g2/, app models gt40_g2_lod0/1/2. Body rebuilt from GT40 cross-sections (recon/gt40_body/body2.py:
+  hourglass plan, fender humps biggest at the rear, bubble cabin, fastback deck, Kamm tail); shell used only as a check. See-through
+  glass with an interior, geometric 5-spoke wheels, LODs 78.8k / 41.1k / 22.2k tris. tests/gt40_g2_test.py 20/20.
 - 2026-11-06, GT40 CANDIDATE G1 (prototype, all 6 gates PASS, NOT sent to the game): docs/GT40_G1.md, evidence/gt40_g1/,
   app model gt40_g1. Clean curve-built loft (recon/gt40_body/) sized exactly to L 164.5 / W 70.0 / H 40.5, WB 95.0, track
   57.5/58.5; silhouette 0.48-1.13 % vs the shell in all 12 photos; wheel openings + 4 wheels; glass, lamps, grilles, louvres

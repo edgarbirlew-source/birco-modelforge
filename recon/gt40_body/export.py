@@ -71,3 +71,69 @@ def scene(b, P, livery=None, wheel_tex=None):
             g.visual = trimesh.visual.TextureVisuals(uv=uv[used], material=material(part, wheel_tex))
             sc.add_geometry(g, node_name=f'wheel_{k}_{part}', geom_name=f'wheel_{k}_{part}')
     return sc
+
+
+# ------------------------------------------------------------------------------------------------------- G2 export --
+def _lin(c):
+    """sRGB 0-255 -> linear 0-1 (glTF baseColorFactor is linear; G1 passed sRGB values, which washed the orange out)."""
+    c = np.asarray(c, float) / 255.0
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+MATS2 = {  # sRGB base colour, metallic, roughness, alpha, textured
+    'glass':     ((14, 20, 26), 0.0, 0.03, 0.62, False),   # dark tint, see-through (alpha blend)
+    'interior':  ((24, 24, 26), 0.0, 0.85, 1.0, False),
+    'rim_well':  ((28, 28, 30), 0.3, 0.6, 1.0, False),
+    'chrome':    ((225, 226, 230), 1.0, 0.12, 1.0, False),
+    'tyre':      ((255, 255, 255), 0.0, 0.85, 1.0, True),  # sidewall atlas (GOODYEAR lettering)
+    'tread':     ((22, 22, 23), 0.0, 0.92, 1.0, False),
+    'spokes':    ((232, 92, 14), 0.25, 0.35, 1.0, False),  # Gulf orange 5-spoke
+}
+WHEEL_MAT = {0: 'rim_well', 5: 'rim_well', 1: 'chrome', 7: 'chrome', 2: 'tyre', 4: 'tyre', 3: 'tread', 6: 'spokes'}
+
+
+def material2(name, tex=None):
+    col, met, rough, alpha, use_tex = MATS2[name]
+    lc = _lin(col).tolist()
+    kw = dict(name=name, baseColorFactor=[1, 1, 1, alpha] if (use_tex and tex is not None) else lc + [alpha],
+              metallicFactor=met, roughnessFactor=rough, doubleSided=name == 'glass')
+    if alpha < 1: kw['alphaMode'] = 'BLEND'
+    if use_tex and tex is not None: kw['baseColorTexture'] = tex
+    return trimesh.visual.material.PBRMaterial(**kw)
+
+
+def material_g1_linear(name, tex=None):
+    """G1 part materials with the colour factors converted to linear."""
+    col, met, rough, alpha, use_tex = MATS[name]
+    m = material(name, tex)
+    if not (use_tex and tex is not None): m.baseColorFactor = (np.r_[_lin(col), alpha] * 255).round().astype(np.uint8)
+    return m
+
+
+def scene2(b, P, inner, W, livery=None, tyre_tex=None, wheel_specs=None):
+    from . import wheels as WH
+    sc = trimesh.Scene(); specs = wheel_specs or WH.specs()
+    for name, p in P.items():
+        m = trimesh.Trimesh(p['vertices'], p['faces'], process=False)
+        n = vertex_normals(b, p['vertices'], p['st'], m)
+        st = p['st']; uv = np.c_[np.where(st[:, 1] >= 0, st[:, 1], 0.0), np.where(st[:, 0] >= 0, st[:, 0], 0.0)]
+        g = trimesh.Trimesh((p['vertices'] * IN) @ GL.T, p['faces'], vertex_normals=n @ GL.T, process=False)
+        mat = material2('glass') if name.startswith('glass_') else material_g1_linear(name, livery)
+        g.visual = trimesh.visual.TextureVisuals(uv=uv, material=mat)
+        sc.add_geometry(g, node_name=name, geom_name=name)
+    g = trimesh.Trimesh((inner.vertices * IN) @ GL.T, inner.faces, process=False)
+    g.visual = trimesh.visual.TextureVisuals(material=material2('interior')); sc.add_geometry(g, node_name='interior', geom_name='interior')
+    for k, (wm, lab) in W.items():
+        sp = specs[k]
+        for mname in sorted(set(WHEEL_MAT.values())):
+            ids = [i for i, v in WHEEL_MAT.items() if v == mname]; f = np.nonzero(np.isin(lab, ids))[0]
+            if not len(f): continue
+            used = np.unique(wm.faces[f]); remap = -np.ones(len(wm.vertices), int); remap[used] = np.arange(len(used))
+            V = wm.vertices[used]; d = V - sp['center']; od = sp['od'] + 0.4
+            uv = np.c_[0.5 - sp['outward'] * d[:, 0] / od, 0.5 + d[:, 2] / od]
+            g = trimesh.Trimesh((V * IN) @ GL.T, remap[wm.faces[f]], process=False)
+            # flat-shade the spokes / nut / lip edges: split vertices so the hard edges stay crisp
+            if mname in ('spokes', 'chrome', 'rim_well'): g = g.copy(); g.unmerge_vertices(); uv = uv[remap[wm.faces[f]]].reshape(-1, 2) if False else np.zeros((len(g.vertices), 2))
+            g.visual = trimesh.visual.TextureVisuals(uv=uv, material=material2(mname, tyre_tex))
+            sc.add_geometry(g, node_name=f'wheel_{k}_{mname}', geom_name=f'wheel_{k}_{mname}')
+    return sc

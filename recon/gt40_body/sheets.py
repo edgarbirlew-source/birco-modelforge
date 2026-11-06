@@ -12,8 +12,13 @@ def side_by_side(photo_dir, render_dir, jobs, gates, out, tw=640):
         ph = Image.open(os.path.join(photo_dir, f)).convert('RGB'); rd = Image.open(os.path.join(render_dir, j['name'] + '.png')).convert('RGB')
         th = int(tw * ph.size[1] / ph.size[0]); ph = ph.resize((tw, th)); rd = rd.resize((tw, th))
         r = rows.get(f, {}); pos = f[13:15]
-        for im, lab in ((ph, f'{AZ_NAME[pos]} | photo {f[13:-4]}'), (rd, f"{AZ_NAME[pos]} | candidate G1, same camera | outline dev {r.get('outline_dev_vs_shell_pct', 0):.2f}% vs shell, {r.get('outline_dev_vs_photo_pct', 0):.2f}% vs photo")):
-            d = ImageDraw.Draw(im); d.rectangle([0, 0, tw, 18], fill=(255, 255, 255)); d.text((5, 3), lab, fill=(0, 0, 0))
+        if 'outline_dev_vs_photo_scale_aligned_pct' in r:
+            cap = (f"{AZ_NAME[pos]} | candidate G2, same camera | outline vs photo: shape {r['outline_dev_vs_photo_scale_aligned_pct']:.2f}%, "
+                   f"raw {r['outline_dev_vs_photo_pct']:.2f}% (photo {100 * (r['photo_scale_vs_candidate'] - 1):+.0f}% size)")
+        else:
+            cap = f"{AZ_NAME[pos]} | candidate G1, same camera | outline dev {r.get('outline_dev_vs_shell_pct', 0):.2f}% vs shell, {r.get('outline_dev_vs_photo_pct', 0):.2f}% vs photo"
+        for im, lab in ((ph, f'{AZ_NAME[pos]} | photo {f[13:-4]}'), (rd, cap)):
+            d = ImageDraw.Draw(im); d.rectangle([0, 0, tw, 18], fill=(255, 255, 255)); d.text((5, 3), lab[:118], fill=(0, 0, 0))
         pairs.append((ph, rd))
     W = 2 * tw + 12; H = sum(p[0].size[1] + 6 for p in pairs)
     sh = Image.new('RGB', (W, H), 'white'); y = 0
@@ -31,6 +36,7 @@ def orbit_sheet(render_dir, jobs, out, tw=640):
 
 if __name__ == '__main__':
     photo_dir, run = sys.argv[1], sys.argv[2]
-    jobs = json.load(open(os.path.join(run, 'render_jobs.json'))); g = json.load(open(os.path.join(run, 'gates_G1.json')))
+    jobs = json.load(open(os.path.join(run, 'render_jobs.json')))
+    gf = 'gates_G2.json' if os.path.exists(os.path.join(run, 'gates_G2.json')) else 'gates_G1.json'; g = json.load(open(os.path.join(run, gf)))
     side_by_side(photo_dir, os.path.join(run, 'renders'), jobs, g, os.path.join(run, 'photos_vs_renders.jpg'))
     orbit_sheet(os.path.join(run, 'renders'), jobs, os.path.join(run, 'renders_8_orbit.jpg'))

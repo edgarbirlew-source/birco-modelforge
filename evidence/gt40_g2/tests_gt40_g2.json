@@ -1,0 +1,102 @@
+[
+ {
+  "name": "A0 reference curves match the fixture",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "A1 all requested parts present",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "name": "A2 no holes (body, wheels, interior)",
+  "pass": true,
+  "detail": "{'open_edges': 0, 'non_manifold_edges': 0, 'interior_open_edges': 0}"
+ },
+ {
+  "name": "A3 no floating pieces",
+  "pass": true,
+  "detail": "{'body_components': 1, 'parts_not_attached': [], 'wheel_components': [1, 1, 1, 1], 'interior_components': 1}"
+ },
+ {
+  "name": "A4 no overlapping surfaces (incl. interior inside the skin)",
+  "pass": true,
+  "detail": "{'faces_in_two_parts': 0, 'wheel_body_min_gap_in': [1.15, 1.15, 1.15, 1.15], 'interior_min_gap_to_skin_in': 0.388}"
+ },
+ {
+  "name": "A5 left/right symmetric",
+  "pass": true,
+  "detail": "{'p50': 0.0, 'p99_9': 0.001538651906422587, 'max': 0.1748670768206858}"
+ },
+ {
+  "name": "A6 measurements within 3% of spec",
+  "pass": true,
+  "detail": "{'length': np.float64(0.0), 'width': np.float64(0.03), 'height': np.float64(0.0), 'wheelbase': np.float64(0.0), 'track_front': np.float64(0.0), 'track_rear': np.float64(0.0)}"
+ },
+ {
+  "name": "A7 wheel positions exactly WB 95.0 / track 57.5 and 58.5",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "A8 triangle budget: LOD0 50k-80k, LOD1 < LOD0, LOD2 < LOD1",
+  "pass": true,
+  "detail": "{0: 78780, 1: 41140, 2: 22204}"
+ },
+ {
+  "name": "A9 glass_windshield edge fully shared with the neighbouring body parts (no gap)",
+  "pass": true,
+  "detail": "1.000 of 230"
+ },
+ {
+  "name": "A9 glass_side edge fully shared with the neighbouring body parts (no gap)",
+  "pass": true,
+  "detail": "1.000 of 396"
+ },
+ {
+  "name": "A9 glass_rear edge fully shared with the neighbouring body parts (no gap)",
+  "pass": true,
+  "detail": "1.000 of 165"
+ },
+ {
+  "name": "A10 glass is see-through tinted (alpha blend < 1)",
+  "pass": true,
+  "detail": "((14, 20, 26), 0.0, 0.03, 0.62, False)"
+ },
+ {
+  "name": "A11 hourglass plan: rear fenders 70.0 in, cockpit waist narrower than both axles",
+  "pass": true,
+  "detail": "{'waist': 32.2, 'front': 34.0, 'rear': 35.0}"
+ },
+ {
+  "name": "A12 fender crest biggest at the rear",
+  "pass": true,
+  "detail": "{'rear': 34.8, 'front': 31.2}"
+ },
+ {
+  "name": "B1 silhouette shape within 3% of all 12 photos",
+  "pass": true,
+  "detail": "[('01_front', 2.28), ('01b_front_far', 2.23), ('02_front_left', 1.13), ('03_left', 1.05), ('03b_left', 0.77), ('04_rear_left', 1.06), ('04b_rear_left', 1.14), ('05_rear', 2.15), ('06_rear_right', 1.03), ('07_right_v2', 1.34), ('08_front_right', 1.0), ('08b_front_right', 0.93)]"
+ },
+ {
+  "name": "B2 all 8 positions covered",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "B3 front, top and side outlines within 3% of the guide shell",
+  "pass": true,
+  "detail": "{'front': 1.01, 'top': 0.96, 'side': 0.86}"
+ },
+ {
+  "name": "B4 all gates pass in the run report",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "name": "B5 livery measured from the projection",
+  "pass": true,
+  "detail": "7.5"
+ }
+]

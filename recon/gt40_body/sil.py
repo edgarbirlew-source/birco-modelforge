@@ -12,9 +12,16 @@ def raster(mesh_m, v, scale=1.0):
     uv = uv * scale
     F = mesh_m.faces; ok = (z[F] > 0.05).all(1)
     tri = np.round(uv[F[ok]] * 4).astype(np.int32)           # 2 bits of sub-pixel precision
-    img = np.zeros((Hh, Wd := W), np.uint8)
-    cv2.fillPoly(img, list(tri), 1, lineType=cv2.LINE_8, shift=2)
+    img = np.zeros((Hh, W), np.uint8)
+    fill_tris(img, tri)
     return img.astype(bool)
+
+
+def fill_tris(img, tri):
+    """Union of triangles (fixed point, 2 fractional bits). cv2.fillPoly with many polygons uses the even-odd rule, so
+    overlapping front/back faces cancelled and left holes; each triangle is filled on its own instead."""
+    for t in tri: cv2.fillConvexPoly(img, t, 1, lineType=cv2.LINE_8, shift=2)
+    return img
 
 
 def iou(a, b):

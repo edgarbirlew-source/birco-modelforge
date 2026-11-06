@@ -100,3 +100,97 @@ def wheel_texture(size=1024, od=26.9, rim_d=15.0, spokes=5):
             x, y = c + r_txt * math.cos(a), c + r_txt * math.sin(a)
             img.paste(tile, (int(x - tile.size[0] / 2), int(y - tile.size[1] / 2)), tile)
     return img
+
+
+# ------------------------------------------------------------------------------------------- G2 wheels (geometry) --
+LABELS2 = ['rim_well', 'rim_lip', 'tyre_sidewall_out', 'tread', 'tyre_sidewall_in', 'rim_back', 'spokes', 'nut']
+
+
+def profile2(od, width, rim_d, n_side=9, grooves=4):
+    """Closed (r, y) profile for the G2 wheel: deep dark rim well (the spokes stand in it), chrome lip, bulged
+    sidewalls and a tread with circumferential grooves. y positive = outboard."""
+    R = od / 2; rr = rim_d / 2 + 0.6; hw = width / 2; pts = []; lab = []
+    def add(P, l):
+        for p in P: pts.append(p); lab.append(l)
+    well = hw - 3.4
+    add([(0.0, well)], 0)                                                                  # dark centre behind the spokes
+    add([(rr - 2.4, well), (rr - 0.7, well + 0.6)], 6)                                     # orange outer rim band
+    add([(rr - 0.45, hw - 1.0), (rr - 0.15, hw - 0.35), (rr + 0.25, hw - 0.25)], 1)        # polished lip
+    t = np.linspace(0, 1, n_side)[1:]
+    add(list(zip(rr + 0.25 + t * (R - 1.0 - rr - 0.25), hw - 0.25 + 0.5 * np.sin(np.pi * t))), 2)
+    a = np.linspace(0, np.pi / 2, 4)[1:]; add([(R - 1.0 + 1.0 * np.sin(q), hw - 1.0 + 1.0 * np.cos(q)) for q in a], 3)
+    # tread: grooves 0.35 in wide, 0.3 in deep
+    span = 2 * (hw - 1.0); gw = 0.35; gc = np.linspace(-hw + 1.0, hw - 1.0, grooves + 2)[1:-1][::-1]
+    for c in gc:
+        add([(R, c + gw / 2 + 0.6), (R, c + gw / 2), (R - 0.3, c + gw / 2), (R - 0.3, c - gw / 2), (R, c - gw / 2)], 3)
+    a = np.linspace(np.pi / 2, np.pi, 4); add([(R - 1.0 + 1.0 * np.sin(q), -hw + 1.0 + 1.0 * np.cos(q)) for q in a], 3)
+    t = np.linspace(0, 1, n_side)[1:]
+    add(list(zip(R - 1.0 - t * (R - 1.0 - rr), -hw + 0.25 - 0.5 * np.sin(np.pi * t))), 4)
+    add([(rr - 0.3, -hw + 0.8), (0.0, -hw + 0.8)], 5)
+    return np.array(pts), np.array(lab)
+
+
+def wheel_solid(sp, nseg=40, spokes=5):
+    """One closed wheel solid (revolved tyre + rim, with 5 tapered orange spokes, hub and centre nut united by
+    manifold3d). Returns (trimesh, face labels into LABELS2)."""
+    import manifold3d as mf
+    P, lab = profile2(sp['od'], sp['width'], sp['rim_d'])
+    keep = np.r_[True, np.linalg.norm(np.diff(P, axis=0), axis=1) > 1e-6]; P, lab = P[keep], lab[keep]
+    n = len(P); ang = np.linspace(0, 2 * np.pi, nseg, endpoint=False)
+    r, y = P[:, 0], P[:, 1]
+    V = np.stack([np.outer(np.cos(ang), r), np.broadcast_to(y, (nseg, n)), np.outer(np.sin(ang), r)], -1).reshape(-1, 3)
+    idx = np.arange(nseg * n).reshape(nseg, n); F = []; FL = []
+    for i in range(nseg):
+        j = (i + 1) % nseg
+        for k in range(n - 1):
+            a, b, c, d = idx[i, k], idx[i, k + 1], idx[j, k + 1], idx[j, k]
+            F += [[a, b, c], [a, c, d]]; FL += [lab[k], lab[k]]
+    m = trimesh.Trimesh(V, np.array(F), process=False); m.merge_vertices()
+    kf = m.nondegenerate_faces(); m.update_faces(kf); FL = np.array(FL)[kf]; m.remove_unreferenced_vertices()
+    if m.volume < 0: m.invert()
+    def M(mesh, labels):
+        return mf.Manifold(mf.Mesh(vert_properties=mesh.vertices.astype(np.float32), tri_verts=mesh.faces.astype(np.uint32),
+                                   face_id=np.asarray(labels).astype(np.uint32)))
+    def L(man, l):
+        o = man.to_mesh(); tm = trimesh.Trimesh(np.asarray(o.vert_properties)[:, :3], np.asarray(o.tri_verts), process=False)
+        return M(tm, np.full(len(tm.faces), l))
+    W = M(m, FL)
+    hw = sp['width'] / 2; rr = sp['rim_d'] / 2 + 0.6; y0, y1 = hw - 3.5, hw - 1.25
+    for kk in range(spokes):
+        a0 = 2 * np.pi * kk / spokes + np.pi / 2
+        pts = []
+        for rad, half in ((1.8, 1.7), (rr - 0.55, 1.15)):
+            for sgn in (-1, 1):
+                ca, sa = np.cos(a0), np.sin(a0); tx, tz = -sa, ca
+                px, pz = rad * ca + sgn * half * tx, rad * sa + sgn * half * tz
+                for yy in (y0, y1 - (0.5 if rad > 2 else 0.0)):
+                    pts.append((px, yy, pz))
+        W = W + L(mf.Manifold.hull_points(np.array(pts, np.float32)), 6)
+    hub = mf.Manifold.cylinder(height=y1 + 0.2 - y0, radius_low=2.5, radius_high=2.0, circular_segments=20).rotate([-90, 0, 0]).translate([0, y0, 0])
+    nut = mf.Manifold.cylinder(height=1.0, radius_low=1.15, circular_segments=6).rotate([-90, 0, 0]).translate([0, y1 + 0.1, 0])
+    W = W + L(hub, 6) + L(nut, 7)
+    o = W.to_mesh(); V = np.asarray(o.vert_properties)[:, :3]; T = np.asarray(o.tri_verts).astype(np.int64)
+    fl = np.asarray(o.face_id).astype(int)
+    V = V * [1, sp['outward'], 1] + sp['center']
+    if sp['outward'] < 0: T = T[:, ::-1]
+    return trimesh.Trimesh(V, T, process=False), fl
+
+
+def tyre_texture(size=1024, od=26.9, rim_d=15.0):
+    """Planar sidewall atlas: black rubber with GOODYEAR lettering twice around (drawn, as on the photographed car)."""
+    from PIL import Image, ImageDraw, ImageFont
+    import math
+    img = Image.new('RGB', (size, size), (24, 24, 25)); c = size / 2; px = size / od
+    try: font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', int(1.15 * px))
+    except Exception: font = ImageFont.load_default()
+    r_txt = (rim_d / 2 + 0.6 + (od / 2 - rim_d / 2 - 0.6) * 0.5) * px
+    for start in (-math.pi / 2, math.pi / 2):
+        word = 'GOODYEAR'; n = len(word); span = 0.95
+        for i, ch in enumerate(word):
+            a = start - span / 2 + span * (i + 0.5) / n
+            tile = Image.new('RGBA', (int(1.6 * px), int(1.6 * px)), (0, 0, 0, 0)); td = ImageDraw.Draw(tile)
+            td.text((tile.size[0] / 2, tile.size[1] / 2), ch, font=font, fill=(236, 236, 232, 255), anchor='mm')
+            tile = tile.rotate(-math.degrees(a) - 90, resample=Image.BICUBIC)
+            x, y = c + r_txt * math.cos(a), c + r_txt * math.sin(a)
+            img.paste(tile, (int(x - tile.size[0] / 2), int(y - tile.size[1] / 2)), tile)
+    return img

@@ -120,7 +120,7 @@ class Body:
         yz = Pa * (1 - w)[:, None] + Pb * w[:, None]
         # end caps: shrink the section towards its centre with a rounded edge
         x = x0.copy(); y = yz[:, 0] * side; z = yz[:, 1]
-        for lo, end_x, R, sgn in ((True, self.x_tail, R_TAIL, -1.0), (False, self.x_nose, R_NOSE, 1.0)):
+        for lo, end_x, R, sgn in ((True, self.x_tail, getattr(self, 'r_tail', R_TAIL), -1.0), (False, self.x_nose, getattr(self, 'r_nose', R_NOSE), 1.0)):
             m = (s < self.s_t) if lo else (s > self.s_n)
             if not m.any(): continue
             sig = (s[m] / self.s_t) if lo else ((1 - s[m]) / (1 - self.s_n))      # 1 at the body, 0 at the pole
