@@ -1,9 +1,9 @@
 // ModelForge standalone web app server (Railway). Node standard library only.
 // Serves public/ behind a single owner password (MF_PASSWORD). Fails closed when no password is set.
 import http from 'node:http';
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHmac, createHash, timingSafeEqual } from 'node:crypto';
 import { readFile, stat, mkdir, readdir, writeFile, unlink, rename } from 'node:fs/promises';
-import { createWriteStream, createReadStream } from 'node:fs';
+import { createWriteStream, createReadStream, readFileSync } from 'node:fs';
 import { pipeline } from 'node:stream/promises';
 import { join, normalize, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,8 +18,34 @@ const UPLOAD_DIR = process.env.MF_UPLOAD_DIR || '/data/uploads'; // Railway volu
 const INBOX_KEY = process.env.MF_INBOX_KEY || ''; // read-only key so a Claude session can collect uploads
 const MAX_UPLOAD = 200 * 1024 * 1024;
 const PUBLIC = new Set(['/login', '/healthz', '/manifest.webmanifest', '/sw.js', '/favicon.ico']);
+// Read-only QC access (issue #72, owner decision): these GET paths need no sign-in so the QC auditor can check the
+// live site. Published models only (qc_public.json, kept equal to docs/published_models.json by CI); every write
+// route, the uploads, the other pages and every unpublished or withdrawn model stay behind the password.
+const HERE = fileURLToPath(new URL('.', import.meta.url));
+const QC_MODELS = (() => { try { return JSON.parse(readFileSync(join(HERE, 'qc_public.json'), 'utf8')).models || []; } catch { return []; } })();
+const QC_GLB = new Set(QC_MODELS.map(m => `/workbench/data/${m}.glb`));
+const qcPublic = p => p === '/status/' || p === '/status/index.html' || p === '/workbench/gt40.html' || p === '/api/qc/manifest' ||
+  QC_GLB.has(p) || /^\/workbench\/data\/hdri\/[A-Za-z0-9_-]+\.hdr$/.test(p) || /^\/vendor\/three\/[A-Za-z0-9_./-]+\.js$/.test(p) && !p.includes('..');
+const STARTED = new Date().toISOString();
+let manifest = null;
+async function qcManifest() {
+  if (manifest) return manifest;
+  const html = await readFile(join(ROOT, 'workbench', 'gt40.html'), 'utf8');
+  const sel = (html.match(/<select id="model">([\s\S]*?)<\/select>/) || [, ''])[1];
+  const opts = [...sel.matchAll(/<option value="([^"]+)"[^>]*>([^<]*)<\/option>/g)].map(m => ({ id: m[1], label: m[2] }));
+  const glbs = {};
+  for (const m of QC_MODELS) {
+    try { const b = await readFile(join(ROOT, 'workbench', 'data', m + '.glb')); glbs[m] = { path: `/workbench/data/${m}.glb`, bytes: b.length, sha256: createHash('sha256').update(b).digest('hex') }; }
+    catch { glbs[m] = { path: `/workbench/data/${m}.glb`, missing: true }; }
+  }
+  manifest = { git_sha: process.env.RAILWAY_GIT_COMMIT_SHA || null, git_branch: process.env.RAILWAY_GIT_BRANCH || null,
+    deployment_id: process.env.RAILWAY_DEPLOYMENT_ID || null, deployed_at: STARTED,
+    viewer: '/workbench/gt40.html', viewer_default_model: opts[0] ? opts[0].id : null, dropdown_models: opts, published_glbs: glbs };
+  return manifest;
+}
+
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.glb': 'model/gltf-binary', '.css': 'text/css' };
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.glb': 'model/gltf-binary', '.css': 'text/css', '.hdr': 'application/octet-stream' };
 
 const sign = v => createHmac('sha256', SECRET).update(v).digest('base64url');
 const token = () => { const exp = Math.floor(Date.now() / 1000) + MAX_AGE; return `${exp}.${sign(String(exp))}`; };
@@ -124,7 +150,8 @@ http.createServer(async (req, res) => {
     return json(res, 405, { error: 'method not allowed' });
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
-  if (!PUBLIC.has(path) && !path.startsWith('/icons/') && !authed(req)) return send(res, 303, '', { Location: '/login' });
+  if (path === '/api/qc/manifest') return json(res, 200, await qcManifest());
+  if (!PUBLIC.has(path) && !qcPublic(path) && !path.startsWith('/icons/') && !authed(req)) return send(res, 303, '', { Location: '/login' });
   if (path === '/favicon.ico') return serveFile(req, res, '/icons/icon-192.png');
   if (path === '/' || path === '/index.html') return send(res, 302, '', { Location: '/workbench/' }); // open on the latest truck
   return serveFile(req, res, path);

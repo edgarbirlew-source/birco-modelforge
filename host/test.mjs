@@ -39,4 +39,17 @@ try {
   r = await fetch(base + '/api/inbox/file?key=inbox-key&name=' + up.name); ok(r.ok && Buffer.from(await r.arrayBuffer()).equals(png), 'inbox downloads with the key');
   r = await fetch(base + '/api/uploads/delete?name=' + ev.name, { method: 'POST', headers: H }); list = await (await fetch(base + '/api/uploads', { headers: { cookie } })).json(); ok(r.ok && list.length === 1, 'delete removes the file');
   r = await fetch(base + '/uploads/', { headers: { cookie } }); ok(r.ok && (await r.text()).includes('Choose photos or files'), 'uploads page served');
+  // read-only QC access (issue #72): public GETs, everything else still signed in
+  const { createHash } = await import('node:crypto'); const { readFileSync } = await import('node:fs');
+  const qc = JSON.parse(readFileSync('qc_public.json', 'utf8')).models;
+  for (const u of ['/status/', '/workbench/gt40.html', '/vendor/three/build/three.module.js', '/workbench/data/hdri/forest_slope_1k.hdr', ...qc.map(m => `/workbench/data/${m}.glb`)]) {
+    r = await fetch(base + u, { redirect: 'manual' }); ok(r.status === 200, 'public without sign-in (QC): ' + u); }
+  r = await fetch(base + '/api/qc/manifest', { redirect: 'manual' }); const man = await r.json();
+  ok(r.status === 200 && man.viewer_default_model === 'gt40_g6_lod0' && man.dropdown_models.length >= 1 && 'git_sha' in man && man.deployed_at, 'QC manifest is public: default ' + man.viewer_default_model);
+  for (const m of qc) { const h = createHash('sha256').update(readFileSync(`public/workbench/data/${m}.glb`)).digest('hex'); ok(man.published_glbs[m].sha256 === h, 'manifest sha256 matches ' + m); }
+  for (const u of ['/workbench/', '/uploads/', '/generator/', '/workbench/data/gt40_g5_lod0.glb', '/workbench/data/gt40_g4_lod0.glb', '/workbench/data/gt40_full_8_angle.glb',
+                   '/workbench/data/candidate_c9.glb', '/workbench/data/gt40_g4_scene/plate_01_front.jpg', '/api/uploads', '/vendor/three/LICENSE', '/vendor/three/%2e%2e/%2e%2e/server.mjs']) {
+    r = await fetch(base + u, { redirect: 'manual' }); ok(r.status === 303 || r.status === 401 || r.status === 404, `still private without sign-in (${r.status}): ` + u); }
+  for (const u of ['/api/uploads', '/api/uploads/delete?name=x', '/status/', '/api/qc/manifest', '/workbench/gt40.html']) {
+    r = await fetch(base + u, { method: 'POST', body: 'x', headers: { 'X-MF': '1' }, redirect: 'manual' }); ok([401, 303, 405].includes(r.status), `POST without sign-in refused (${r.status}): ` + u); }
 } finally { srv.kill(); rmSync(tmp, { recursive: true, force: true }); }
