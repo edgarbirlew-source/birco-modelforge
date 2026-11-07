@@ -59,7 +59,7 @@ def main():
     log(f'{len(views)} photos, hashes match the manifest')
     hull_cam, _ = shell.build(views); hull_spec, _ = shell.to_spec(hull_cam)            # CHECK ONLY
     tw = OW.template_wheel_specs_for(spec); ws = OW.wheel_specs(spec); warp = OW.warp(spec)
-    b = body2.Body2(crease=run4.CREASE, wheel_specs=tw); b.g3 = True; b.g4 = True; b.wheel_specs = ws
+    b = body2.Body2(cab=body2.CAB5, crease=run4.CREASE, wheel_specs=tw); b.g3 = True; b.g4 = True; b.wheel_specs = ws
     # 1) photos -> colours and decal positions
     W0 = {k: WH.wheel_solid(sp, 36) for k, sp in WH.specs().items()}
     occ = trimesh.util.concatenate([build.weld(*build.body_mesh(b, 180, 220)[:3])[0]] + [w[0] for w in W0.values()])
@@ -107,7 +107,7 @@ def main():
     Pm = {'mirror': {'vertices': body_tm.vertices[mir]}}
     G = G5.all_geometry(A, parts, counts, names)
     keep = np.setdiff1d(np.arange(len(body_tm.vertices)), mir)        # outer dimensions without the mirrors (as G4)
-    G += [run4.measurements(spec, full, {'body': body_tm.vertices[keep]}, wheel_meshes),
+    G += [run4.measurements(dict(spec, height=body2.ROOF5), full, {'body': body_tm.vertices[keep]}, wheel_meshes),
           G5.symmetry(body_tm, wheel_meshes),
           gates2.silhouettes(full, list(wheel_meshes.values()), None, views, hull_spec),
           E, run3.decal_sharpness(b, base, meas, layout=lay), S, run3.mirrors_gate(Pm), uv4.checker_gate(b, lay, R=RG.build(b)),

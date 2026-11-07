@@ -21,18 +21,19 @@ PILLAR_W = 2.6           # A-pillar width between the windshield and side glass 
 # the solved cameras of photos 01, 02, 03, 07 and 08, after a per-photo 2D alignment of the body silhouette around the
 # greenhouse (the photos' car is not the spec car's size), and scored against the photos' windshield and side glass
 # separately (the body-coloured A-pillar splits the photo's dark glass into the two pieces), so the fit places the
-# pillar, not only the glass area. Two searches from different starts agree. G4 / first G5 values in the comments;
+# pillar, not only the glass area. (On the 40.5 in cabin two searches from different starts agreed; the raised cabin
+# was refitted from the first G5 outline.) G4 / first G5 values in the comments;
 # scores in evidence/gt40_g5/greenhouse_fit.json.
-GH = dict(
-    cowl=35.92, cowl_sweep=0.0139,     # windshield base line x = cowl - sweep * y^2   (G4: 32.0, 0.012)
-    header=8.03, header_sweep=0.0084,  # windshield top line x = header - sweep * y^2  (G4: 9.0, 0.006)
-    ws_belt=0.25,                      # windshield's side edge stays this far above the beltline (G4: 0.8)
-    sg_belt=-0.3, sg_top=2.52,         # side glass from beltline - 0.3 to the roof line - 2.52 (G4: +1.6, -2.6; fit:
-                                       # -0.9, raised so the seal clears the body where the door turns under)
-    sg_front=18.08, sg_rake=1.83,      # side glass front edge x = front - rake * (z - 30.5)  (G4: 21.0, 1.45)
+GH = dict(                             # fitted on the raised G5 cabin (body2.CAB5, roof 44.5 in)
+    cowl=34.17, cowl_sweep=0.0078,     # windshield base line x = cowl - sweep * y^2   (G4: 32.0, 0.012)
+    header=10.88, header_sweep=0.0097, # windshield top line x = header - sweep * y^2  (G4: 9.0, 0.006)
+    ws_belt=1.30,                      # windshield's side edge stays this far above the beltline (G4: 0.8)
+    sg_belt=0.3, sg_top=3.95,          # side glass from beltline + 0.3 to the roof line - 3.95 (G4: +1.6, -2.6; fit:
+                                       # 0.0, raised so the seal clears the body where the door turns under)
+    sg_front=18.59, sg_rake=1.44,      # side glass front edge x = front - rake * (z - 30.5)  (G4: 21.0, 1.45)
     sg_xmax=22.6,                      # lowest front corner trimmed here so the seal clears the cowl crease
-    sg_rear=-12.2,                     # side glass rear edge (the fit runs it back to the door's rear shut line and
-                                       # beyond; held inside the door's rear shut line, -13.2)
+    sg_rear=-12.2,                     # side glass rear edge (the fit runs it back to -16.5, past the door's rear shut
+                                       # line at -13.2; held inside the door)
 )
 
 #  name: (kind, depth in, insert)   kind window = through the skin into the cabin, pocket = blind hole with a floor

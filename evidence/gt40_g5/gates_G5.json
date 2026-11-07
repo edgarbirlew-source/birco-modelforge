@@ -1,6 +1,6 @@
 {
  "candidate": "GT40 G5",
- "built": "2026-11-06T23:07:02Z",
+ "built": "2026-11-07T03:11:55Z",
  "all_gates_pass": true,
  "gates": [
   {
@@ -12,129 +12,129 @@
   {
    "gate": "no overlaps: no two parts share volume or come within 1 mm (0.04 in)",
    "pass": true,
-   "pairs_checked": 169,
+   "pairs_checked": 168,
    "overlapping": [],
    "too_close": [],
    "defined_seams_touching": [
     {
      "a": "body",
      "b": "glass_windshield_seal_C",
-     "gap_in": 0.0256
+     "gap_in": 0.0305
     },
     {
      "a": "body",
      "b": "glass_side_glass_seal_L",
-     "gap_in": 0.0063
+     "gap_in": 0.0323
     },
     {
      "a": "body",
      "b": "glass_side_glass_seal_R",
-     "gap_in": 0.0063
+     "gap_in": 0.0323
     },
     {
      "a": "body",
      "b": "glass_rear_glass_seal_L",
-     "gap_in": 0.0204
+     "gap_in": 0.0231
     },
     {
      "a": "body",
      "b": "glass_rear_glass_seal_R",
-     "gap_in": 0.0204
+     "gap_in": 0.0231
     },
     {
      "a": "body",
      "b": "headlamp_cover_seal_L",
-     "gap_in": 0.018
+     "gap_in": 0.0181
     },
     {
      "a": "body",
      "b": "headlamp_cover_seal_R",
-     "gap_in": 0.018
+     "gap_in": 0.0181
     },
     {
      "a": "body",
      "b": "driving_lamp_seal_L",
-     "gap_in": 0.0274
+     "gap_in": 0.0275
     },
     {
      "a": "body",
      "b": "driving_lamp_seal_R",
-     "gap_in": 0.0274
+     "gap_in": 0.0275
     },
     {
      "a": "body",
      "b": "taillight_seal_L",
-     "gap_in": 0.0289
+     "gap_in": 0.0288
     },
     {
      "a": "body",
      "b": "taillight_seal_R",
-     "gap_in": 0.0289
+     "gap_in": 0.0288
     },
     {
      "a": "glass_windshield_seal_C",
      "b": "glass_windshield_C",
-     "gap_in": 0.0198
+     "gap_in": 0.0188
     },
     {
      "a": "glass_side_glass_seal_L",
      "b": "glass_side_glass_L",
-     "gap_in": 0.0106
+     "gap_in": 0.0323
     },
     {
      "a": "glass_side_glass_seal_R",
      "b": "glass_side_glass_R",
-     "gap_in": 0.0106
+     "gap_in": 0.0323
     },
     {
      "a": "glass_rear_glass_seal_L",
      "b": "glass_rear_glass_L",
-     "gap_in": 0.0048
+     "gap_in": 0.0071
     },
     {
      "a": "glass_rear_glass_seal_R",
      "b": "glass_rear_glass_R",
-     "gap_in": 0.0048
+     "gap_in": 0.0071
     },
     {
      "a": "headlamp_cover_seal_L",
      "b": "headlamp_cover_L",
-     "gap_in": 0.0196
+     "gap_in": 0.0195
     },
     {
      "a": "headlamp_cover_seal_R",
      "b": "headlamp_cover_R",
-     "gap_in": 0.0196
+     "gap_in": 0.0195
     },
     {
      "a": "driving_lamp_seal_L",
      "b": "driving_lamp_lens_L",
-     "gap_in": 0.0148
+     "gap_in": 0.0147
     },
     {
      "a": "driving_lamp_seal_R",
      "b": "driving_lamp_lens_R",
-     "gap_in": 0.0148
+     "gap_in": 0.0147
     },
     {
      "a": "taillight_seal_L",
      "b": "taillight_turn_L",
-     "gap_in": 0.0334
+     "gap_in": 0.0333
     },
     {
      "a": "taillight_seal_L",
      "b": "taillight_red_L",
-     "gap_in": 0.0338
+     "gap_in": 0.0329
     },
     {
      "a": "taillight_seal_R",
      "b": "taillight_turn_R",
-     "gap_in": 0.0334
+     "gap_in": 0.0333
     },
     {
      "a": "taillight_seal_R",
      "b": "taillight_red_R",
-     "gap_in": 0.0338
+     "gap_in": 0.0329
     }
    ]
   },
@@ -168,10 +168,10 @@
    "gate": "glass never touches glass: windshield and side glass held apart by the A-pillar (>= 2.5 in)",
    "pass": true,
    "windshield_to_side_glass_in": {
-    "glass_side_glass_L": 3.18,
-    "glass_side_glass_R": 3.181
+    "glass_side_glass_L": 3.172,
+    "glass_side_glass_R": 3.171
    },
-   "closest_glass_pair_in": 3.18
+   "closest_glass_pair_in": 3.171
   },
   {
    "gate": "A-pillars 2.5-3 in wide on both sides, cowl to roof",
@@ -180,22 +180,22 @@
     "L": {
      "min_in": 2.56,
      "median_in": 2.57,
-     "max_in": 2.64,
+     "max_in": 2.66,
      "z_range_in": [
-      30.8,
-      37.3
+      31.8,
+      39.8
      ],
-     "samples": 14
+     "samples": 17
     },
     "R": {
      "min_in": 2.56,
      "median_in": 2.57,
-     "max_in": 2.64,
+     "max_in": 2.66,
      "z_range_in": [
-      30.8,
-      37.3
+      31.8,
+      39.8
      ],
-     "samples": 14
+     "samples": 17
     }
    },
    "symmetry_in": 0.0
@@ -268,12 +268,12 @@
     "hood_vent_L": {
      "depth_in": 6.0,
      "insert": "slats_hood_vent_L",
-     "insert_setback_in": 0.35
+     "insert_setback_in": 0.37
     },
     "hood_vent_R": {
      "depth_in": 6.0,
      "insert": "slats_hood_vent_R",
-     "insert_setback_in": 0.35
+     "insert_setback_in": 0.37
     },
     "side_intake_L": {
      "depth_in": 6.0,
@@ -288,22 +288,22 @@
     "roof_scoop_L": {
      "depth_in": 6.0,
      "insert": "mesh_roof_scoop_L",
-     "insert_setback_in": 1.49
+     "insert_setback_in": 1.5
     },
     "roof_scoop_R": {
      "depth_in": 6.0,
      "insert": "mesh_roof_scoop_R",
-     "insert_setback_in": 1.49
+     "insert_setback_in": 1.5
     },
     "louvre_outer_L": {
      "depth_in": 6.0,
      "insert": "slats_louvre_outer_L",
-     "insert_setback_in": 0.35
+     "insert_setback_in": 0.36
     },
     "louvre_outer_R": {
      "depth_in": 6.0,
      "insert": "slats_louvre_outer_R",
-     "insert_setback_in": 0.35
+     "insert_setback_in": 0.36
     },
     "louvre_inner_L": {
      "depth_in": 6.0,
@@ -321,9 +321,9 @@
    "gate": "LOD0 under 100k triangles; each lower LOD smaller, hidden parts dropped",
    "pass": true,
    "triangles": {
-    "0": 92374,
-    "1": 62942,
-    "2": 33760
+    "0": 92666,
+    "1": 63414,
+    "2": 33756
    },
    "parts": {
     "0": 86,
@@ -392,12 +392,12 @@
     "width": {
      "measured_in": 70.0,
      "target_in": 70.0,
-     "diff_pct": 0.0
+     "diff_pct": -0.0
     },
     "height": {
-     "measured_in": 40.5,
-     "target_in": 40.5,
-     "diff_pct": -0.01
+     "measured_in": 43.8,
+     "target_in": 44.5,
+     "diff_pct": -1.57
     },
     "wheelbase": {
      "measured_in": 95.0,
@@ -431,8 +431,8 @@
    "pass": true,
    "mirror_to_surface_in": {
     "p50": 0.0,
-    "p99_9": 0.0235,
-    "max": 0.034
+    "p99_9": 0.0263,
+    "max": 0.3572
    },
    "wheel_pair_mirror_error_in": [
     0.0,
@@ -448,156 +448,156 @@
     {
      "file": "21_gt40_user_01_front.png",
      "pos": "01",
-     "outline_dev_vs_photo_pct": 3.39,
-     "outline_dev_vs_photo_p90_pct": 6.21,
-     "iou_vs_photo": 0.834,
-     "outline_dev_vs_photo_scale_aligned_pct": 2.24,
-     "photo_scale_vs_candidate": 1.094,
-     "outline_dev_vs_shell_pct": 2.1,
-     "iou_vs_shell_full": 0.872,
-     "raw_within_3pct": false,
+     "outline_dev_vs_photo_pct": 2.71,
+     "outline_dev_vs_photo_p90_pct": 4.69,
+     "iou_vs_photo": 0.867,
+     "outline_dev_vs_photo_scale_aligned_pct": 1.88,
+     "photo_scale_vs_candidate": 1.066,
+     "outline_dev_vs_shell_pct": 1.68,
+     "iou_vs_shell_full": 0.892,
+     "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_01b_front_far.png",
      "pos": "01",
-     "outline_dev_vs_photo_pct": 3.65,
-     "outline_dev_vs_photo_p90_pct": 6.02,
-     "iou_vs_photo": 0.812,
-     "outline_dev_vs_photo_scale_aligned_pct": 2.2,
-     "photo_scale_vs_candidate": 1.085,
-     "outline_dev_vs_shell_pct": 1.84,
-     "iou_vs_shell_full": 0.856,
-     "raw_within_3pct": false,
+     "outline_dev_vs_photo_pct": 2.83,
+     "outline_dev_vs_photo_p90_pct": 4.96,
+     "iou_vs_photo": 0.852,
+     "outline_dev_vs_photo_scale_aligned_pct": 1.4,
+     "photo_scale_vs_candidate": 1.082,
+     "outline_dev_vs_shell_pct": 1.71,
+     "iou_vs_shell_full": 0.865,
+     "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_02_front_left.png",
      "pos": "02",
-     "outline_dev_vs_photo_pct": 2.04,
+     "outline_dev_vs_photo_pct": 1.73,
      "outline_dev_vs_photo_p90_pct": 4.01,
-     "iou_vs_photo": 0.847,
-     "outline_dev_vs_photo_scale_aligned_pct": 1.13,
-     "photo_scale_vs_candidate": 1.056,
-     "outline_dev_vs_shell_pct": 1.4,
-     "iou_vs_shell_full": 0.889,
+     "iou_vs_photo": 0.864,
+     "outline_dev_vs_photo_scale_aligned_pct": 1.35,
+     "photo_scale_vs_candidate": 1.049,
+     "outline_dev_vs_shell_pct": 1.19,
+     "iou_vs_shell_full": 0.899,
      "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_03_left.png",
      "pos": "03",
-     "outline_dev_vs_photo_pct": 1.35,
-     "outline_dev_vs_photo_p90_pct": 3.07,
-     "iou_vs_photo": 0.842,
-     "outline_dev_vs_photo_scale_aligned_pct": 1.11,
-     "photo_scale_vs_candidate": 1.016,
-     "outline_dev_vs_shell_pct": 0.93,
-     "iou_vs_shell_full": 0.859,
+     "outline_dev_vs_photo_pct": 1.05,
+     "outline_dev_vs_photo_p90_pct": 2.33,
+     "iou_vs_photo": 0.865,
+     "outline_dev_vs_photo_scale_aligned_pct": 0.8,
+     "photo_scale_vs_candidate": 1.008,
+     "outline_dev_vs_shell_pct": 0.86,
+     "iou_vs_shell_full": 0.857,
      "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_03b_left.png",
      "pos": "03",
-     "outline_dev_vs_photo_pct": 0.92,
-     "outline_dev_vs_photo_p90_pct": 2.33,
-     "iou_vs_photo": 0.876,
-     "outline_dev_vs_photo_scale_aligned_pct": 0.76,
-     "photo_scale_vs_candidate": 0.989,
-     "outline_dev_vs_shell_pct": 0.89,
-     "iou_vs_shell_full": 0.859,
+     "outline_dev_vs_photo_pct": 0.66,
+     "outline_dev_vs_photo_p90_pct": 1.49,
+     "iou_vs_photo": 0.9,
+     "outline_dev_vs_photo_scale_aligned_pct": 0.53,
+     "photo_scale_vs_candidate": 0.987,
+     "outline_dev_vs_shell_pct": 0.8,
+     "iou_vs_shell_full": 0.864,
      "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_04_rear_left.png",
      "pos": "04",
-     "outline_dev_vs_photo_pct": 1.71,
-     "outline_dev_vs_photo_p90_pct": 3.26,
-     "iou_vs_photo": 0.865,
+     "outline_dev_vs_photo_pct": 1.4,
+     "outline_dev_vs_photo_p90_pct": 2.61,
+     "iou_vs_photo": 0.889,
      "outline_dev_vs_photo_scale_aligned_pct": 1.04,
-     "photo_scale_vs_candidate": 1.025,
-     "outline_dev_vs_shell_pct": 1.36,
-     "iou_vs_shell_full": 0.893,
+     "photo_scale_vs_candidate": 1.017,
+     "outline_dev_vs_shell_pct": 1.1,
+     "iou_vs_shell_full": 0.912,
      "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_04b_rear_left.png",
      "pos": "04",
-     "outline_dev_vs_photo_pct": 1.81,
-     "outline_dev_vs_photo_p90_pct": 3.58,
-     "iou_vs_photo": 0.859,
+     "outline_dev_vs_photo_pct": 1.48,
+     "outline_dev_vs_photo_p90_pct": 2.72,
+     "iou_vs_photo": 0.884,
      "outline_dev_vs_photo_scale_aligned_pct": 1.12,
-     "photo_scale_vs_candidate": 1.027,
-     "outline_dev_vs_shell_pct": 1.36,
-     "iou_vs_shell_full": 0.892,
+     "photo_scale_vs_candidate": 1.021,
+     "outline_dev_vs_shell_pct": 1.1,
+     "iou_vs_shell_full": 0.911,
      "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_05_rear.png",
      "pos": "05",
-     "outline_dev_vs_photo_pct": 3.91,
-     "outline_dev_vs_photo_p90_pct": 6.28,
-     "iou_vs_photo": 0.776,
-     "outline_dev_vs_photo_scale_aligned_pct": 1.9,
-     "photo_scale_vs_candidate": 1.029,
-     "outline_dev_vs_shell_pct": 1.55,
-     "iou_vs_shell_full": 0.891,
+     "outline_dev_vs_photo_pct": 3.4,
+     "outline_dev_vs_photo_p90_pct": 6.08,
+     "iou_vs_photo": 0.805,
+     "outline_dev_vs_photo_scale_aligned_pct": 2.49,
+     "photo_scale_vs_candidate": 1.008,
+     "outline_dev_vs_shell_pct": 1.6,
+     "iou_vs_shell_full": 0.892,
      "raw_within_3pct": false,
      "pass": true
     },
     {
      "file": "21_gt40_user_06_rear_right.png",
      "pos": "06",
-     "outline_dev_vs_photo_pct": 1.87,
-     "outline_dev_vs_photo_p90_pct": 3.53,
-     "iou_vs_photo": 0.855,
-     "outline_dev_vs_photo_scale_aligned_pct": 1.01,
-     "photo_scale_vs_candidate": 1.028,
-     "outline_dev_vs_shell_pct": 1.51,
-     "iou_vs_shell_full": 0.867,
+     "outline_dev_vs_photo_pct": 1.48,
+     "outline_dev_vs_photo_p90_pct": 2.88,
+     "iou_vs_photo": 0.881,
+     "outline_dev_vs_photo_scale_aligned_pct": 1.09,
+     "photo_scale_vs_candidate": 1.017,
+     "outline_dev_vs_shell_pct": 1.32,
+     "iou_vs_shell_full": 0.879,
      "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_07_right_v2.png",
      "pos": "07",
-     "outline_dev_vs_photo_pct": 1.52,
-     "outline_dev_vs_photo_p90_pct": 3.33,
-     "iou_vs_photo": 0.821,
-     "outline_dev_vs_photo_scale_aligned_pct": 1.49,
-     "photo_scale_vs_candidate": 1.027,
-     "outline_dev_vs_shell_pct": 1.01,
-     "iou_vs_shell_full": 0.828,
+     "outline_dev_vs_photo_pct": 1.18,
+     "outline_dev_vs_photo_p90_pct": 2.38,
+     "iou_vs_photo": 0.847,
+     "outline_dev_vs_photo_scale_aligned_pct": 1.15,
+     "photo_scale_vs_candidate": 1.018,
+     "outline_dev_vs_shell_pct": 0.96,
+     "iou_vs_shell_full": 0.826,
      "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_08_front_right.png",
      "pos": "08",
-     "outline_dev_vs_photo_pct": 1.51,
+     "outline_dev_vs_photo_pct": 1.41,
      "outline_dev_vs_photo_p90_pct": 2.83,
-     "iou_vs_photo": 0.888,
-     "outline_dev_vs_photo_scale_aligned_pct": 1.03,
-     "photo_scale_vs_candidate": 0.995,
-     "outline_dev_vs_shell_pct": 0.78,
-     "iou_vs_shell_full": 0.936,
+     "iou_vs_photo": 0.891,
+     "outline_dev_vs_photo_scale_aligned_pct": 1.11,
+     "photo_scale_vs_candidate": 0.996,
+     "outline_dev_vs_shell_pct": 0.71,
+     "iou_vs_shell_full": 0.938,
      "raw_within_3pct": true,
      "pass": true
     },
     {
      "file": "21_gt40_user_08b_front_right.png",
      "pos": "08",
-     "outline_dev_vs_photo_pct": 1.41,
-     "outline_dev_vs_photo_p90_pct": 2.48,
-     "iou_vs_photo": 0.877,
-     "outline_dev_vs_photo_scale_aligned_pct": 0.92,
-     "photo_scale_vs_candidate": 1.015,
-     "outline_dev_vs_shell_pct": 0.91,
-     "iou_vs_shell_full": 0.912,
+     "outline_dev_vs_photo_pct": 1.08,
+     "outline_dev_vs_photo_p90_pct": 2.16,
+     "iou_vs_photo": 0.897,
+     "outline_dev_vs_photo_scale_aligned_pct": 1.01,
+     "photo_scale_vs_candidate": 1.016,
+     "outline_dev_vs_shell_pct": 0.77,
+     "iou_vs_shell_full": 0.918,
      "raw_within_3pct": true,
      "pass": true
     }
@@ -609,17 +609,17 @@
    "gate": "no baked lighting: each paint colour is one solid value across the body",
    "rows": {
     "blue": {
-     "texels": 55201901,
+     "texels": 55977156,
      "max_dev_rgb": 0,
      "pct_exact": 100.0
     },
     "orange": {
-     "texels": 6736113,
+     "texels": 6449150,
      "max_dev_rgb": 0,
      "pct_exact": 100.0
     },
     "white": {
-     "texels": 1211542,
+     "texels": 812362,
      "max_dev_rgb": 0,
      "pct_exact": 100.0
     }
@@ -634,13 +634,13 @@
     {
      "decal": "side",
      "center_in": [
-      7.1,
+      6.8,
       31.7,
-      17.2
+      18.4
      ],
      "texel_in": [
-      0.0236,
-      0.0236
+      0.0237,
+      0.0241
      ],
      "edge_width_texels": 1.0,
      "edge_width_in": 0.024,
@@ -649,13 +649,13 @@
     {
      "decal": "side",
      "center_in": [
-      7.1,
+      6.8,
       -31.7,
-      17.2
+      18.4
      ],
      "texel_in": [
-      0.0236,
-      0.0236
+      0.0237,
+      0.0241
      ],
      "edge_width_texels": 1.0,
      "edge_width_in": 0.024,
@@ -664,13 +664,13 @@
     {
      "decal": "top",
      "center_in": [
-      52.9,
+      54.6,
       0.0,
-      26.3
+      26.0
      ],
      "texel_in": [
-      0.0237,
-      0.024
+      0.0238,
+      0.0238
      ],
      "edge_width_texels": 1.0,
      "edge_width_in": 0.024,
@@ -684,8 +684,8 @@
       33.0
      ],
      "texel_in": [
-      0.0235,
-      0.0247
+      0.0236,
+      0.0246
      ],
      "edge_width_texels": 1.0,
      "edge_width_in": 0.025,
@@ -699,11 +699,11 @@
       22.0
      ],
      "texel_in": [
-      0.0232,
-      0.0235
+      0.0228,
+      0.0234
      ],
      "edge_width_texels": 1.0,
-     "edge_width_in": 0.024,
+     "edge_width_in": 0.023,
      "pass": true
     },
     {
@@ -714,11 +714,11 @@
       22.0
      ],
      "texel_in": [
-      0.0232,
-      0.0235
+      0.0228,
+      0.0234
      ],
      "edge_width_texels": 1.0,
-     "edge_width_in": 0.024,
+     "edge_width_in": 0.023,
      "pass": true
     }
    ],
@@ -728,11 +728,11 @@
    "gate": "stripe continuous nose -> roof -> tail (no breaks on painted surface)",
    "pass": true,
    "samples": 6000,
-   "painted_samples": 5110,
-   "stripe_orange_samples": 4594,
+   "painted_samples": 5081,
+   "stripe_orange_samples": 4572,
    "non_stripe_painted_samples": 0,
    "breaks": [],
-   "roundel_on_stripe_samples": 516,
+   "roundel_on_stripe_samples": 509,
    "shut_line_crossings_x_in": [
     -14.4,
     -14.3,
@@ -749,10 +749,10 @@
     65.7
    ],
    "glass_span_x_in": [
-    30.3,
+    31.2,
     9.0
    ],
-   "grille_or_lamp_samples": 163
+   "grille_or_lamp_samples": 161
   },
   {
    "gate": "mirrors: small, door-mounted next to the windshield base",
@@ -778,31 +778,31 @@
    "pass": true,
    "rows": {
     "main": {
-     "samples": 16426,
-     "aspect_p50": 1.022,
-     "aspect_p99": 1.3,
-     "angle_min_p1_deg": 66.2,
-     "scale_p1": 0.865,
-     "scale_p99": 1.045
+     "samples": 16280,
+     "aspect_p50": 1.031,
+     "aspect_p99": 1.308,
+     "angle_min_p1_deg": 66.1,
+     "scale_p1": 0.862,
+     "scale_p99": 1.055
     },
     "tail panel": {
-     "samples": 990,
+     "samples": 994,
      "aspect_p50": 1.0,
-     "aspect_p99": 1.146,
-     "angle_min_p1_deg": 89.6,
+     "aspect_p99": 1.138,
+     "angle_min_p1_deg": 89.5,
      "scale_p1": 1.0,
-     "scale_p99": 1.072
+     "scale_p99": 1.069
     },
     "nose face": {
      "samples": 198,
      "aspect_p50": 1.0,
-     "aspect_p99": 1.36,
-     "angle_min_p1_deg": 65.3,
-     "scale_p1": 0.976,
-     "scale_p99": 1.166
+     "aspect_p99": 1.641,
+     "angle_min_p1_deg": 57.0,
+     "scale_p1": 0.977,
+     "scale_p99": 1.28
     }
    },
-   "texel_in": 0.0236,
+   "texel_in": 0.0237,
    "limits": "99 % of painted texels on each chart: aspect <= 1.7, angle >= 55 deg (1st pct), size 0.6x-1.6x the atlas texel. G3 layout for comparison: aspect 2.06 median, 46.8 at the 99th pct (rays on the tail panel and nose face)"
   },
   {
@@ -833,9 +833,9 @@
    "gate": "exported triangle counts (GLB): LOD0 under 100k",
    "pass": true,
    "triangles": {
-    "0": 92374,
-    "1": 62942,
-    "2": 33760
+    "0": 92666,
+    "1": 63414,
+    "2": 33756
    }
   }
  ],
@@ -904,44 +904,44 @@
   ],
   "blue": [
    106,
-   181,
-   221
+   182,
+   223
   ],
   "orange": [
    250,
-   118,
+   117,
    28
   ]
  },
  "palette_evidence": {
-  "white_clipped_fraction": 0.169,
+  "white_clipped_fraction": 0.128,
   "warning": null,
   "black_level": [
    3.5,
-   4.4,
-   0.7
+   4.5,
+   0.6
   ],
   "measured_raw": {
    "blue": [
-    84.9,
-    155.5,
-    215.6
+    84.8,
+    156.8,
+    219.0
    ],
    "orange": [
-    213.4,
-    108.2,
-    29.6
+    216.8,
+    109.9,
+    29.8
    ],
    "white": [
-    192.1,
-    206.3,
-    230.2
+    191.2,
+    207.3,
+    231.9
    ]
   },
   "white_balance_gain": [
-   1.249,
-   1.163,
-   1.025
+   1.255,
+   1.158,
+   1.018
   ],
   "method": "black level removed; white-patch start, then per-channel gain from the roundel white to reference white (2 passes); median of the mid-tones (35th-75th brightness percentile) of each class"
  },
@@ -954,26 +954,26 @@
   ],
   "edge_level": 0.5,
   "orange_fraction_by_abs_y": [
-   0.429,
-   0.654,
-   0.655,
-   0.661,
-   0.662,
-   0.646,
-   0.608,
-   0.522,
-   0.445,
-   0.362,
-   0.311,
-   0.256,
-   0.204,
-   0.151,
-   0.114,
-   0.072,
-   0.035,
-   0.005,
-   0.0,
-   0.0,
+   0.411,
+   0.629,
+   0.63,
+   0.61,
+   0.549,
+   0.48,
+   0.426,
+   0.38,
+   0.331,
+   0.254,
+   0.189,
+   0.148,
+   0.13,
+   0.111,
+   0.096,
+   0.09,
+   0.083,
+   0.053,
+   0.022,
+   0.001,
    0.0,
    0.0,
    0.0,
@@ -987,9 +987,9 @@
    0.0,
    0.0
   ],
-  "stripe_level": 0.662,
+  "stripe_level": 0.63,
   "blue_level": 0.0,
-  "half_width_in": 5.05
+  "half_width_in": 4.35
  },
  "paint": {
   "name": "Gulf livery (powder blue + orange), solid",
@@ -999,24 +999,24 @@
  },
  "uv_layout": {
   "atlas_px": 8192,
-  "texel_in": 0.0236,
+  "texel_in": 0.0237,
   "main_rect_px": [
    8,
    8,
-   7373,
-   7230
+   7408,
+   7233
   ],
   "tail_rect_px": [
    8,
-   7254,
-   2622,
-   931
+   7257,
+   2610,
+   928
   ],
   "nose_rect_px": [
-   2646,
-   7254,
-   2306,
-   561
+   2634,
+   7257,
+   2300,
+   560
   ],
   "main_s_range": [
    0.0577,
@@ -1026,15 +1026,15 @@
  },
  "lods": {
   "0": {
-   "triangles": 92374,
+   "triangles": 92666,
    "parts": 86
   },
   "1": {
-   "triangles": 62942,
+   "triangles": 63414,
    "parts": 65
   },
   "2": {
-   "triangles": 33760,
+   "triangles": 33756,
    "parts": 41
   }
  }

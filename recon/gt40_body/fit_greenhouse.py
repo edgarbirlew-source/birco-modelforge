@@ -29,7 +29,7 @@ G4 = dict(belt=1.6, top=2.6, sa=21.0, sb=1.45, sr=-12.5, c0=32.0, c1=0.012, h0=9
 
 
 def body():
-    spec, _ = OW.merge(None); b = body2.Body2(crease=run4.CREASE, wheel_specs=OW.template_wheel_specs_for(spec))
+    spec, _ = OW.merge(None); b = body2.Body2(cab=body2.CAB5, crease=run4.CREASE, wheel_specs=OW.template_wheel_specs_for(spec))
     b.g3 = True; b.g4 = True; b.stripe_half_width = 5.05; b.wheel_specs = OW.wheel_specs(spec); return b
 
 
