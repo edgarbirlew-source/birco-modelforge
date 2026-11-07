@@ -1,0 +1,35 @@
+{
+ "issue": 70,
+ "roughness": {
+  "s_p95_in": 0.0153,
+  "u_p95_in": 0.0188
+ },
+ "roughness_g6": {
+  "s_p95_in": 0.0169,
+  "u_p95_in": 0.0171
+ },
+ "gates": [
+  {
+   "gate": "roughness along length p95 <= G6 x 1.1",
+   "value_in": 0.0153,
+   "g6_in": 0.0169,
+   "limit_in": 0.0186,
+   "pass": true
+  },
+  {
+   "gate": "roughness round section p95 <= G6 x 1.1",
+   "value_in": 0.0188,
+   "g6_in": 0.0171,
+   "limit_in": 0.0188,
+   "pass": true
+  }
+ ],
+ "zebra": [
+  "zebra_top.png",
+  "zebra_hood.png",
+  "zebra_roof.png",
+  "zebra_deck.png",
+  "zebra_side.png"
+ ],
+ "pass": true
+}

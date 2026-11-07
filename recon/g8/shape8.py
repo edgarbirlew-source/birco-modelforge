@@ -36,7 +36,11 @@ def g6_body():
 def dims(b, sh):
     x = np.linspace(sh['x_tail'] + 1, sh['x_nose'] - 1, 400)
     H = float(np.max(b.ztop(x, np.zeros_like(x))))
-    W = float(2 * np.max(b.half_section(np.linspace(sh['x_tail'] + 2, sh['x_nose'] - 2, 81))[..., 0]))
+    xs = np.linspace(sh['x_tail'] + 2, sh['x_nose'] - 2, 161); hs = b.half_section(xs)      # (x, n, [y, z])
+    keep = np.ones(hs.shape[:2], bool)
+    for sp in getattr(b, 'wheels', None) or []:      # the wheel openings are cut out of the skin: no width there
+        c = sp['center']; keep &= np.hypot(xs[:, None] - c[0], hs[..., 1] - c[2]) > sp['od'] / 2 + 1.6
+    W = float(2 * np.max(np.where(keep, hs[..., 0], -1e9)))
     return {'length': sh['x_nose'] - sh['x_tail'], 'width': W, 'height': H}
 
 

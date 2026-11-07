@@ -222,7 +222,10 @@ def stripe_continuity(b, tex, pal, mask, meas, n=6000, layout=None):
     c = tex[rows, cols].astype(int); mk = mask[rows, cols]; O = np.array(pal['orange'])
     is_o = np.abs(c - O).max(1) <= 12
     dec = np.zeros(n, bool)
-    for r in meas['roundels']: dec |= np.linalg.norm(P - np.array(r['center_in']), axis=1) < r['radius_in'] + 0.3
+    for r in meas['roundels']:      # same tangent-plane distance the painter uses (livery.paint_classes), + 0.3 in
+        d = P - np.array(r['center_in']); nr = np.array(r['normal'], float); nr /= np.linalg.norm(nr)
+        dt = d - np.outer(d @ nr, nr) if r.get('kind') == 'top' else d * [1, 0, 1]
+        dec |= (np.linalg.norm(dt, axis=1) < r['radius_in'] + 0.3) & (np.abs(d @ nr) < 8)
     shut = (mk & 2) > 0
     detail = (mk & 1) > 0
     near = np.convolve((detail | glass).astype(float), np.ones(7), 'same') > 0   # within 3 samples (~0.1 in) of glass, seals, lamps

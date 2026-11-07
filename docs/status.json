@@ -1,10 +1,19 @@
 {
- "updated": "2026-11-07T21:20Z",
+ "updated": "2026-11-07T23:50Z",
  "pilot": "Ford GT40 (Gulf livery), Drive test set 1Qurpfsz3WRU5mhRdKnlC1jsgJddDIkW9 (07_right_v2)",
  "current_best": "gt40_g6",
  "viewer_default": "GT40 G6 preview (interim), /workbench/gt40.html?model=gt40_g6_lod0",
- "note": "No GT40 candidate has passed every gate AND Edgar's visual review. G6 is the viewer default because it is the latest candidate whose own gates all pass; Edgar rejected its body shape (2026-11-07 03:25Z). G7 failed Contour match and Photoreal and is withdrawn (rule R4); it stays on its branch as rollback. G4 (Photoreal fails on photo 03) and G5 (height 43.8 in, breaks R1) are withdrawn from the dropdown too, as are G1 and G2 (livery projected from the photos, R2). tools/publish_check.py now blocks any PR that lists a failing candidate (#69). G8 is in progress against F1-F4.",
+ "note": "No GT40 candidate has passed every gate AND Edgar's visual review. G6 is the viewer default because it is the latest candidate whose own gates all pass; Edgar rejected its body shape (2026-11-07 03:25Z). G7 failed Contour match and Photoreal and is withdrawn (rule R4); it stays on its branch as rollback. G4 (Photoreal fails on photo 03) and G5 (height 43.8 in, breaks R1) are withdrawn from the dropdown too, as are G1 and G2 (livery projected from the photos, R2). tools/publish_check.py now blocks any PR that lists a failing candidate (#69). G8 (sheet + photo fit, spec as hard limits, fairness step, G3 vector paint) is built and gated: size, smoothness and the 18 earlier-style gates pass on build 1, but Reference match (side 0.886, front 0.944, rear 0.922), the occlusion-map shade check and Contour fail, so G8 is not published (R4) and G6 stays the default.",
  "candidates": [
+  {
+   "id": "gt40_g8",
+   "name": "G8 (sheet + photo fit, on spec)",
+   "status": "not published: Reference match, shade and Contour gates fail (R4); branch only",
+   "gates": "evidence/gt40_g8/gates_G6.json",
+   "contour": "evidence/gt40_g8/contour_gate.json",
+   "published": false,
+   "extra": "Body mesh 164.5 x 69.98 x 40.48 in, WB 95.0, tracks 57.5/58.5 (#68 pass). Roughness 0.015/0.019 vs G6 0.017/0.017 limit x1.1 (#70 pass). Paint is solid palette, no photo texels; occlusion map still blotchy round window and vent rims (5.34 vs limit 3.61, #67 open). Reference match side 0.886 / front 0.944 / rear 0.922 / top 0.965 (#66 open, needs the clean high-res sheet). Rebuild 2 fixed the width but its nose-face chart fails the checker test (aspect 2.06)."
+  },
   {
    "id": "gt40_g7",
    "name": "G7 (photo-fitted body)",

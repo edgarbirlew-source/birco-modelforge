@@ -94,7 +94,8 @@ def ao_blotch(glb, size=2048):
     uv = np.asarray(g.visual.uv) % 1.0; T = uv[g.faces]
     mask = np.zeros((size, size), np.uint8)
     pts = np.round(np.c_[T[..., 0].ravel() * size, (1 - T[..., 1].ravel()) * size]).astype(np.int32).reshape(-1, 3, 2)
-    cv2.fillPoly(mask, list(pts), 1); mask = cv2.erode(mask, np.ones((9, 9), np.uint8)) > 0
+    for t in pts: cv2.fillConvexPoly(mask, t, 1)        # one by one: fillPoly on a list drops shared-edge regions
+    mask = cv2.erode(mask, np.ones((9, 9), np.uint8)) > 0
     hp = np.abs(ao - cv2.GaussianBlur(ao, (0, 0), 12))
     return round(float(np.percentile(hp[mask], 95)), 2)
 

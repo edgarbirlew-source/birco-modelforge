@@ -40,10 +40,15 @@ def dimensions(fit, b, glb_V=None):
         gates.append({'gate': f'{k} within 0.5 in', 'value_in': round(body[k], 2), 'spec_in': SPEC[k],
                       'error_in': round(body[k] - SPEC[k], 2), 'pass': abs(body[k] - SPEC[k]) <= 0.5})
     res = {'issue': 68, 'body_only_in': {k: round(v, 2) for k, v in body.items()}, 'gates': gates}
-    if glb_V is not None:
-        ext = (glb_V.max(0) - glb_V.min(0)) / 0.0254
-        res['overall_in'] = {'length': round(float(ext[0]), 2), 'width_incl_mirrors': round(float(ext[1]), 2),
-                             'height': round(float(ext[2]), 2)}
+    if glb_V is not None:        # glb_V: {'body': body parts only, 'all': whole model}, model frame, metres
+        for key, V in (('body_mesh_in', glb_V['body']), ('overall_in', glb_V['all'])):
+            ext = (V.max(0) - V.min(0)) / 0.0254
+            res[key] = {'length': round(float(ext[0]), 2), 'width': round(float(ext[1]), 2), 'height_above_ground': round(float(V[:, 2].max() / 0.0254), 2)}
+        bm = res['body_mesh_in']      # the built mesh is what ships: its body must be on spec too
+        for k, kk in (('length', 'length'), ('width', 'width'), ('height', 'height_above_ground')):
+            err = (bm[kk] - SPEC[k]) / SPEC[k]
+            gates.append({'gate': f'built body mesh {k} within 1 %', 'value_in': bm[kk], 'spec_in': SPEC[k],
+                          'error_pct': round(100 * err, 2), 'pass': abs(err) <= 0.01})
     res['pass'] = all(g['pass'] for g in gates)
     return res
 
@@ -128,15 +133,17 @@ def reference(V, F, sheet_dir, out):
 def load_glb(path):
     import trimesh
     s = trimesh.load(path, force='scene'); m = s.to_geometry()
-    V = np.asarray(m.vertices)[:, [0, 2, 1]] * [1, -1, 1]       # glTF y-up -> model frame z-up
-    return V, np.asarray(m.faces)
+    fr = lambda V: np.asarray(V)[:, [0, 2, 1]] * [1, -1, 1]       # glTF y-up -> model frame z-up
+    body = [trimesh.transform_points(s.geometry[g].vertices, s.graph[n][0]) for n in s.graph.nodes_geometry
+            for g in [s.graph[n][1]] if g.startswith('body_')]
+    return fr(m.vertices), np.asarray(m.faces), fr(np.vstack(body))
 
 
 def main():
     fit_p, glb, sheet_dir, out = sys.argv[1:5]; os.makedirs(out, exist_ok=True)
     fit = json.load(open(fit_p)); b = body_from_fit(fit)
-    V, F = load_glb(glb)
-    res = {'dimensions.json': dimensions(fit, b, V), 'smoothness.json': smoothness(b, out),
+    V, F, Vb = load_glb(glb)
+    res = {'dimensions.json': dimensions(fit, b, {'body': Vb, 'all': V}), 'smoothness.json': smoothness(b, out),
            'reference_match.json': reference(V / 0.0254, F, sheet_dir, out)}
     for n, r in res.items():
         json.dump(r, open(os.path.join(out, n), 'w'), indent=1)
