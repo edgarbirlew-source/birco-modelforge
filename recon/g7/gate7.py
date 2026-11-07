@@ -44,7 +44,9 @@ MIN_PTS = 25
 def load_build(build_dir):
     sc = pickle.load(open(os.path.join(build_dir, 'stage', 'scene.pkl'), 'rb'))
     meta = pickle.load(open(os.path.join(build_dir, 'stage', 'meta.pkl'), 'rb'))
-    atlas = np.asarray(Image.open(os.path.join(build_dir, 'atlas_base.png')).convert('RGB'))
+    fa = os.path.join(build_dir, 'atlas_base.png')        # baked atlas, or the pre-bake one when only staged
+    if not os.path.exists(fa): fa = os.path.join(build_dir, 'atlas_base_g5.png')
+    atlas = np.asarray(Image.open(fa).convert('RGB'))
     return sc, meta, atlas
 
 

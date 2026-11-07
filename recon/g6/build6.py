@@ -132,7 +132,11 @@ def taillight(inf, body, hi, fixed=None):
         pcs = BL.taillight_unit(r, depth=min(1.6, depth - 0.7), hi=hi)
         return unit(pcs, R, ctr - 0.35 * ax)
     if fixed is not None: return make(fixed['r']), fixed
-    s, u, g = bisect(make, body, r0 * 0.6, r0 * 1.02)
+    try:
+        s, u, g = bisect(make, body, r0 * 0.6, r0 * 1.02)
+    except RuntimeError:                     # a shallower or tighter pocket (refitted tail): search smaller lamps
+        print(f'  taillight: r0 {r0:.2f} depth {depth:.2f} rim {rim:.2f}; retrying smaller', flush=True)
+        s, u, g = bisect(make, body, r0 * 0.25, r0 * 0.6)
     return u, dict(r=s, gap=g)
 
 
