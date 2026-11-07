@@ -1,0 +1,832 @@
+{
+ "photos": {
+  "21_gt40_user_01_front.png": {
+   "overlap": 0.932,
+   "pass": false,
+   "model_outside_px": 9592,
+   "model_short_px": 27738,
+   "inch_per_px": 0.0764,
+   "lines": {
+    "front_fender_peaks": {
+     "median_in": 0.75,
+     "p90_in": 1.25,
+     "n": 117
+    },
+    "rear_haunches": {
+     "median_in": 0.73,
+     "p90_in": 2.42,
+     "n": 519
+    },
+    "nose": {
+     "median_in": 1.3,
+     "p90_in": 2.6,
+     "n": 1253
+    },
+    "cabin_roof": {
+     "median_in": 0.15,
+     "p90_in": 0.55,
+     "n": 1240
+    },
+    "orange_nose_edge": {
+     "median_in": 0.84,
+     "p90_in": 3.89,
+     "n": 2469
+    },
+    "stripe_edges": {
+     "median_in": 1.91,
+     "p90_in": 3.36,
+     "n": 811
+    },
+    "hood_paint_edges": {
+     "median_in": 3.6,
+     "p90_in": 5.2,
+     "n": 2651
+    }
+   }
+  },
+  "21_gt40_user_01b_front_far.png": {
+   "overlap": 0.9367,
+   "pass": false,
+   "model_outside_px": 5230,
+   "model_short_px": 16135,
+   "inch_per_px": 0.0942,
+   "lines": {
+    "front_fender_peaks": {
+     "median_in": 0.32,
+     "p90_in": 0.75,
+     "n": 92
+    },
+    "rear_haunches": {
+     "median_in": 0.34,
+     "p90_in": 0.92,
+     "n": 393
+    },
+    "nose": {
+     "median_in": 1.32,
+     "p90_in": 1.6,
+     "n": 948
+    },
+    "cabin_roof": {
+     "median_in": 0.19,
+     "p90_in": 0.34,
+     "n": 1004
+    },
+    "orange_nose_edge": {
+     "median_in": 0.92,
+     "p90_in": 3.95,
+     "n": 2332
+    },
+    "stripe_edges": {
+     "median_in": 2.26,
+     "p90_in": 3.95,
+     "n": 805
+    },
+    "hood_paint_edges": {
+     "median_in": 2.83,
+     "p90_in": 4.54,
+     "n": 2221
+    }
+   }
+  },
+  "21_gt40_user_02_front_left.png": {
+   "overlap": 0.9384,
+   "pass": false,
+   "model_outside_px": 11214,
+   "model_short_px": 18950,
+   "inch_per_px": 0.0959,
+   "lines": {
+    "front_fender_peaks": {
+     "median_in": 0.48,
+     "p90_in": 0.94,
+     "n": 360
+    },
+    "rear_haunches": {
+     "median_in": 1.52,
+     "p90_in": 3.15,
+     "n": 168
+    },
+    "tail_lip": {
+     "median_in": 1.15,
+     "p90_in": 2.66,
+     "n": 581
+    },
+    "nose": {
+     "median_in": 0.4,
+     "p90_in": 0.96,
+     "n": 1690
+    },
+    "cabin_roof": {
+     "median_in": 0.38,
+     "p90_in": 1.25,
+     "n": 993
+    },
+    "orange_nose_edge": {
+     "median_in": 1.63,
+     "p90_in": 5.03,
+     "n": 2534
+    },
+    "stripe_edges": {
+     "median_in": 1.86,
+     "p90_in": 2.93,
+     "n": 769
+    },
+    "hood_paint_edges": {
+     "median_in": 3.34,
+     "p90_in": 6.78,
+     "n": 3363
+    }
+   }
+  },
+  "21_gt40_user_03_left.png": {
+   "overlap": 0.9294,
+   "pass": false,
+   "model_outside_px": 15266,
+   "model_short_px": 19289,
+   "inch_per_px": 0.1118,
+   "lines": {
+    "front_fender_peaks": {
+     "median_in": 0.22,
+     "p90_in": 1.32,
+     "n": 648
+    },
+    "tail_lip": {
+     "median_in": 0.85,
+     "p90_in": 2.57,
+     "n": 310
+    },
+    "nose": {
+     "median_in": 0.38,
+     "p90_in": 1.01,
+     "n": 766
+    },
+    "cabin_roof": {
+     "median_in": 0.16,
+     "p90_in": 0.47,
+     "n": 975
+    },
+    "orange_nose_edge": {
+     "median_in": 0.74,
+     "p90_in": 2.61,
+     "n": 581
+    },
+    "stripe_edges": {
+     "median_in": 2.19,
+     "p90_in": 10.38,
+     "n": 1757
+    },
+    "hood_paint_edges": {
+     "median_in": 3.05,
+     "p90_in": 9.28,
+     "n": 406
+    },
+    "door_cut": {
+     "median_in": 0.6,
+     "p90_in": 2.63,
+     "n": 1523
+    }
+   }
+  },
+  "21_gt40_user_03b_left.png": {
+   "overlap": 0.9519,
+   "pass": true,
+   "model_outside_px": 9998,
+   "model_short_px": 9593,
+   "inch_per_px": 0.1373,
+   "lines": {
+    "front_fender_peaks": {
+     "median_in": 0.27,
+     "p90_in": 0.69,
+     "n": 703
+    },
+    "rear_haunches": {
+     "median_in": 0.14,
+     "p90_in": 0.55,
+     "n": 801
+    },
+    "tail_lip": {
+     "median_in": 0.8,
+     "p90_in": 2.88,
+     "n": 339
+    },
+    "nose": {
+     "median_in": 0.47,
+     "p90_in": 1.11,
+     "n": 616
+    },
+    "cabin_roof": {
+     "median_in": 0.27,
+     "p90_in": 0.58,
+     "n": 926
+    },
+    "orange_nose_edge": {
+     "median_in": 1.18,
+     "p90_in": 4.19,
+     "n": 933
+    },
+    "beltline": {
+     "median_in": 3.35,
+     "p90_in": 8.4,
+     "n": 541
+    },
+    "door_cut": {
+     "median_in": 0.41,
+     "p90_in": 1.51,
+     "n": 1218
+    }
+   }
+  },
+  "21_gt40_user_04_rear_left.png": {
+   "overlap": 0.8632,
+   "pass": false,
+   "model_outside_px": 27529,
+   "model_short_px": 46567,
+   "inch_per_px": 0.1005,
+   "lines": {
+    "front_fender_peaks": {
+     "median_in": 0.59,
+     "p90_in": 1.3,
+     "n": 518
+    },
+    "rear_haunches": {
+     "median_in": 1.4,
+     "p90_in": 4.51,
+     "n": 1032
+    },
+    "tail_lip": {
+     "median_in": 0.74,
+     "p90_in": 1.71,
+     "n": 344
+    },
+    "nose": {
+     "median_in": 1.77,
+     "p90_in": 2.91,
+     "n": 156
+    },
+    "cabin_roof": {
+     "median_in": 1.55,
+     "p90_in": 4.41,
+     "n": 1224
+    },
+    "orange_nose_edge": {
+     "median_in": 2.06,
+     "p90_in": 2.52,
+     "n": 74
+    },
+    "stripe_edges": {
+     "median_in": 1.91,
+     "p90_in": 4.32,
+     "n": 2999
+    }
+   }
+  },
+  "21_gt40_user_04b_rear_left.png": {
+   "overlap": 0.9166,
+   "pass": false,
+   "model_outside_px": 24621,
+   "model_short_px": 18958,
+   "inch_per_px": 0.0962,
+   "lines": {
+    "front_fender_peaks": {
+     "median_in": 0.41,
+     "p90_in": 0.74,
+     "n": 418
+    },
+    "rear_haunches": {
+     "median_in": 0.29,
+     "p90_in": 0.77,
+     "n": 909
+    },
+    "tail_lip": {
+     "median_in": 0.9,
+     "p90_in": 1.74,
+     "n": 243
+    },
+    "cabin_roof": {
+     "median_in": 1.02,
+     "p90_in": 3.39,
+     "n": 1327
+    },
+    "stripe_edges": {
+     "median_in": 1.9,
+     "p90_in": 6.59,
+     "n": 3207
+    }
+   }
+  },
+  "21_gt40_user_05_rear.png": {
+   "overlap": 0.9203,
+   "pass": false,
+   "model_outside_px": 25546,
+   "model_short_px": 19587,
+   "inch_per_px": 0.0685,
+   "lines": {
+    "front_fender_peaks": {
+     "median_in": 0.47,
+     "p90_in": 1.16,
+     "n": 366
+    },
+    "rear_haunches": {
+     "median_in": 0.3,
+     "p90_in": 0.85,
+     "n": 408
+    },
+    "cabin_roof": {
+     "median_in": 0.1,
+     "p90_in": 0.34,
+     "n": 1374
+    },
+    "stripe_edges": {
+     "median_in": 2.06,
+     "p90_in": 3.42,
+     "n": 1900
+    }
+   }
+  },
+  "21_gt40_user_06_rear_right.png": {
+   "overlap": 0.9179,
+   "pass": false,
+   "model_outside_px": 19741,
+   "model_short_px": 26874,
+   "inch_per_px": 0.0918,
+   "lines": {
+    "front_fender_peaks": {
+     "median_in": 0.33,
+     "p90_in": 1.23,
+     "n": 386
+    },
+    "rear_haunches": {
+     "median_in": 0.37,
+     "p90_in": 1.06,
+     "n": 815
+    },
+    "tail_lip": {
+     "median_in": 0.86,
+     "p90_in": 1.59,
+     "n": 416
+    },
+    "cabin_roof": {
+     "median_in": 0.26,
+     "p90_in": 0.92,
+     "n": 1233
+    },
+    "stripe_edges": {
+     "median_in": 1.56,
+     "p90_in": 4.72,
+     "n": 3315
+    }
+   }
+  },
+  "21_gt40_user_07_right_v2.png": {
+   "overlap": 0.9286,
+   "pass": false,
+   "model_outside_px": 6970,
+   "model_short_px": 9312,
+   "inch_per_px": 0.1643,
+   "lines": {
+    "front_fender_peaks": {
+     "median_in": 0.33,
+     "p90_in": 1.15,
+     "n": 432
+    },
+    "tail_lip": {
+     "median_in": 1.4,
+     "p90_in": 2.6,
+     "n": 168
+    },
+    "nose": {
+     "median_in": 0.33,
+     "p90_in": 1.25,
+     "n": 510
+    },
+    "cabin_roof": {
+     "median_in": 0.33,
+     "p90_in": 0.82,
+     "n": 648
+    },
+    "orange_nose_edge": {
+     "median_in": 1.08,
+     "p90_in": 2.29,
+     "n": 322
+    },
+    "stripe_edges": {
+     "median_in": 1.38,
+     "p90_in": 13.79,
+     "n": 913
+    },
+    "hood_paint_edges": {
+     "median_in": 3.51,
+     "p90_in": 6.3,
+     "n": 111
+    },
+    "beltline": {
+     "median_in": 2.33,
+     "p90_in": 5.91,
+     "n": 567
+    },
+    "door_cut": {
+     "median_in": 0.59,
+     "p90_in": 3.61,
+     "n": 1509
+    }
+   }
+  },
+  "21_gt40_user_08_front_right.png": {
+   "overlap": 0.9516,
+   "pass": true,
+   "model_outside_px": 14031,
+   "model_short_px": 21043,
+   "inch_per_px": 0.0867,
+   "lines": {
+    "front_fender_peaks": {
+     "median_in": 1.33,
+     "p90_in": 1.6,
+     "n": 255
+    },
+    "rear_haunches": {
+     "median_in": 0.76,
+     "p90_in": 1.21,
+     "n": 296
+    },
+    "tail_lip": {
+     "median_in": 0.28,
+     "p90_in": 1.18,
+     "n": 1098
+    },
+    "nose": {
+     "median_in": 0.43,
+     "p90_in": 1.32,
+     "n": 1660
+    },
+    "cabin_roof": {
+     "median_in": 0.24,
+     "p90_in": 0.43,
+     "n": 749
+    },
+    "orange_nose_edge": {
+     "median_in": 1.14,
+     "p90_in": 5.27,
+     "n": 1950
+    },
+    "stripe_edges": {
+     "median_in": 0.52,
+     "p90_in": 1.99,
+     "n": 3049
+    },
+    "hood_paint_edges": {
+     "median_in": 3.74,
+     "p90_in": 7.63,
+     "n": 3557
+    }
+   }
+  },
+  "21_gt40_user_08b_front_right.png": {
+   "overlap": 0.9439,
+   "pass": false,
+   "model_outside_px": 14802,
+   "model_short_px": 20521,
+   "inch_per_px": 0.0873,
+   "lines": {
+    "front_fender_peaks": {
+     "median_in": 0.52,
+     "p90_in": 3.1,
+     "n": 693
+    },
+    "rear_haunches": {
+     "median_in": 0.44,
+     "p90_in": 0.95,
+     "n": 175
+    },
+    "tail_lip": {
+     "median_in": 0.7,
+     "p90_in": 1.15,
+     "n": 671
+    },
+    "nose": {
+     "median_in": 0.56,
+     "p90_in": 1.48,
+     "n": 1958
+    },
+    "cabin_roof": {
+     "median_in": 0.24,
+     "p90_in": 0.45,
+     "n": 1224
+    },
+    "orange_nose_edge": {
+     "median_in": 1.05,
+     "p90_in": 5.72,
+     "n": 2087
+    },
+    "stripe_edges": {
+     "median_in": 1.13,
+     "p90_in": 3.77,
+     "n": 1070
+    },
+    "hood_paint_edges": {
+     "median_in": 3.68,
+     "p90_in": 6.68,
+     "n": 3198
+    }
+   }
+  }
+ },
+ "lines": {
+  "front_fender_peaks": {
+   "median_in": 0.41,
+   "p90_in": 1.34,
+   "n": 4988,
+   "photos": 12,
+   "worst_photo_median_in": 1.33,
+   "pass": false
+  },
+  "rear_haunches": {
+   "median_in": 0.46,
+   "p90_in": 1.77,
+   "n": 5516,
+   "photos": 10,
+   "worst_photo_median_in": 1.52,
+   "pass": false
+  },
+  "tail_lip": {
+   "median_in": 0.69,
+   "p90_in": 2.02,
+   "n": 4170,
+   "photos": 9,
+   "worst_photo_median_in": 1.4,
+   "pass": false
+  },
+  "nose": {
+   "median_in": 0.62,
+   "p90_in": 1.54,
+   "n": 9557,
+   "photos": 9,
+   "worst_photo_median_in": 1.77,
+   "pass": false
+  },
+  "cabin_roof": {
+   "median_in": 0.26,
+   "p90_in": 1.42,
+   "n": 12917,
+   "photos": 12,
+   "worst_photo_median_in": 1.55,
+   "pass": false
+  },
+  "orange_nose_edge": {
+   "median_in": 1.05,
+   "p90_in": 4.43,
+   "n": 13282,
+   "photos": 9,
+   "worst_photo_median_in": 2.06,
+   "pass": false
+  },
+  "stripe_edges": {
+   "median_in": 1.61,
+   "p90_in": 5.14,
+   "n": 20595,
+   "photos": 11,
+   "worst_photo_median_in": 2.26,
+   "pass": false
+  },
+  "hood_paint_edges": {
+   "median_in": 3.44,
+   "p90_in": 6.52,
+   "n": 15507,
+   "photos": 7,
+   "worst_photo_median_in": 3.74,
+   "pass": false
+  },
+  "beltline": {
+   "median_in": 2.72,
+   "p90_in": 7.08,
+   "n": 1108,
+   "photos": 2,
+   "worst_photo_median_in": 3.35,
+   "pass": false
+  },
+  "door_cut": {
+   "median_in": 0.55,
+   "p90_in": 2.55,
+   "n": 4250,
+   "photos": 3,
+   "worst_photo_median_in": 0.6,
+   "pass": true
+  }
+ },
+ "profiles": {
+  "21_gt40_user_01_front.png": {
+   "fender_peak_L": {
+    "column_px": 1188.2,
+    "model_top_px": 304.0,
+    "photo_top_px": 315.0,
+    "model_above_photo_in": 0.84
+   },
+   "hood_dip_centre": {
+    "column_px": 834.5,
+    "model_top_px": 164.0,
+    "photo_top_px": 165.0,
+    "model_above_photo_in": 0.08
+   },
+   "fender_peak_R": {
+    "column_px": 481.0,
+    "model_top_px": 301.0,
+    "photo_top_px": 312.0,
+    "model_above_photo_in": 0.84
+   },
+   "roof_centre": {
+    "column_px": 834.6,
+    "model_top_px": 164.0,
+    "photo_top_px": 165.0,
+    "model_above_photo_in": 0.08
+   }
+  },
+  "21_gt40_user_01b_front_far.png": {
+   "fender_peak_L": {
+    "column_px": 1130.5,
+    "model_top_px": 307.0,
+    "photo_top_px": 306.0,
+    "model_above_photo_in": -0.09
+   },
+   "hood_dip_centre": {
+    "column_px": 844.9,
+    "model_top_px": 189.0,
+    "photo_top_px": 191.0,
+    "model_above_photo_in": 0.19
+   },
+   "fender_peak_R": {
+    "column_px": 560.0,
+    "model_top_px": 301.0,
+    "photo_top_px": 316.0,
+    "model_above_photo_in": 1.41
+   },
+   "roof_centre": {
+    "column_px": 846.9,
+    "model_top_px": 190.0,
+    "photo_top_px": 190.0,
+    "model_above_photo_in": 0.0
+   }
+  },
+  "21_gt40_user_02_front_left.png": null,
+  "21_gt40_user_03_left.png": {
+   "nose_tip": {
+    "column_px": 88.8,
+    "model_top_px": 484.0,
+    "photo_top_px": 481.0,
+    "model_above_photo_in": -0.34
+   },
+   "front_fender_peak": {
+    "column_px": 405.5,
+    "model_top_px": 341.0,
+    "photo_top_px": 337.0,
+    "model_above_photo_in": -0.45
+   },
+   "windshield_base": {
+    "column_px": 556.8,
+    "model_top_px": 336.0,
+    "photo_top_px": 336.0,
+    "model_above_photo_in": 0.0
+   },
+   "roof": {
+    "column_px": 865.6,
+    "model_top_px": 253.0,
+    "photo_top_px": 252.0,
+    "model_above_photo_in": -0.11
+   },
+   "rear_haunch": {
+    "column_px": 1278.2,
+    "model_top_px": 316.0,
+    "photo_top_px": 302.0,
+    "model_above_photo_in": -1.56
+   },
+   "tail_lip": {
+    "column_px": 1568.9,
+    "model_top_px": 353.0,
+    "photo_top_px": 369.0,
+    "model_above_photo_in": 1.79
+   }
+  },
+  "21_gt40_user_03b_left.png": {
+   "nose_tip": {
+    "column_px": 60.5,
+    "model_top_px": 463.0,
+    "photo_top_px": 481.0,
+    "model_above_photo_in": 2.47
+   },
+   "front_fender_peak": {
+    "column_px": 429.2,
+    "model_top_px": 334.0,
+    "photo_top_px": 324.0,
+    "model_above_photo_in": -1.37
+   },
+   "windshield_base": {
+    "column_px": 595.2,
+    "model_top_px": 322.0,
+    "photo_top_px": 320.0,
+    "model_above_photo_in": -0.27
+   },
+   "roof": {
+    "column_px": 867.9,
+    "model_top_px": 248.0,
+    "photo_top_px": 247.0,
+    "model_above_photo_in": -0.14
+   },
+   "rear_haunch": {
+    "column_px": 1336.5,
+    "model_top_px": 311.0,
+    "photo_top_px": 312.0,
+    "model_above_photo_in": 0.14
+   },
+   "tail_lip": {
+    "column_px": 1610.1,
+    "model_top_px": 373.0,
+    "photo_top_px": NaN,
+    "model_above_photo_in": null
+   }
+  },
+  "21_gt40_user_04_rear_left.png": null,
+  "21_gt40_user_04b_rear_left.png": null,
+  "21_gt40_user_05_rear.png": {
+   "haunch_L": {
+    "column_px": 360.1,
+    "model_top_px": 296.0,
+    "photo_top_px": 313.0,
+    "model_above_photo_in": 1.17
+   },
+   "deck_centre": {
+    "column_px": 828.4,
+    "model_top_px": 171.0,
+    "photo_top_px": 169.0,
+    "model_above_photo_in": -0.14
+   },
+   "haunch_R": {
+    "column_px": 1301.1,
+    "model_top_px": 314.0,
+    "photo_top_px": 315.0,
+    "model_above_photo_in": 0.07
+   },
+   "roof_centre": {
+    "column_px": 837.9,
+    "model_top_px": 171.0,
+    "photo_top_px": 169.0,
+    "model_above_photo_in": -0.14
+   }
+  },
+  "21_gt40_user_06_rear_right.png": null,
+  "21_gt40_user_07_right_v2.png": {
+   "nose_tip": {
+    "column_px": 1331.1,
+    "model_top_px": 473.0,
+    "photo_top_px": 478.0,
+    "model_above_photo_in": 0.82
+   },
+   "front_fender_peak": {
+    "column_px": 1119.3,
+    "model_top_px": 387.0,
+    "photo_top_px": 379.0,
+    "model_above_photo_in": -1.31
+   },
+   "windshield_base": {
+    "column_px": 1023.0,
+    "model_top_px": 377.0,
+    "photo_top_px": 382.0,
+    "model_above_photo_in": 0.82
+   },
+   "roof": {
+    "column_px": 815.9,
+    "model_top_px": 318.0,
+    "photo_top_px": 315.0,
+    "model_above_photo_in": -0.49
+   },
+   "rear_haunch": {
+    "column_px": 536.9,
+    "model_top_px": 360.0,
+    "photo_top_px": 360.0,
+    "model_above_photo_in": 0.0
+   },
+   "tail_lip": {
+    "column_px": 343.5,
+    "model_top_px": 383.0,
+    "photo_top_px": 403.0,
+    "model_above_photo_in": 3.29
+   }
+  },
+  "21_gt40_user_08_front_right.png": null,
+  "21_gt40_user_08b_front_right.png": null
+ },
+ "summary": {
+  "overlap_min": 0.8632,
+  "overlap_mean": 0.9275,
+  "overlap_pass": false,
+  "lines_pass": false,
+  "lines_failing": [
+   "front_fender_peaks",
+   "rear_haunches",
+   "tail_lip",
+   "nose",
+   "cabin_roof",
+   "orange_nose_edge",
+   "stripe_edges",
+   "hood_paint_edges",
+   "beltline"
+  ],
+  "pass": false
+ }
+}

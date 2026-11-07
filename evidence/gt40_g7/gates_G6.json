@@ -1,0 +1,729 @@
+{
+ "candidate": "GT40 G6",
+ "all_gates_pass": true,
+ "gates": [
+  {
+   "gate": "every part is a closed solid",
+   "pass": true,
+   "failed": [],
+   "parts": 79
+  },
+  {
+   "gate": "no overlaps: no two parts share volume or come within 1 mm (0.04 in)",
+   "pass": true,
+   "pairs_checked": 156,
+   "overlapping": [],
+   "too_close": [],
+   "defined_seams_touching": [
+    {
+     "a": "body",
+     "b": "glass_windshield_seal_C",
+     "gap_in": 0.03
+    },
+    {
+     "a": "body",
+     "b": "glass_side_glass_seal_L",
+     "gap_in": 0.0
+    },
+    {
+     "a": "body",
+     "b": "glass_side_glass_seal_R",
+     "gap_in": 0.0
+    },
+    {
+     "a": "body",
+     "b": "glass_rear_glass_seal_L",
+     "gap_in": 0.0286
+    },
+    {
+     "a": "body",
+     "b": "glass_rear_glass_seal_R",
+     "gap_in": 0.0286
+    },
+    {
+     "a": "body",
+     "b": "headlamp_cover_seal_L",
+     "gap_in": 0.0186
+    },
+    {
+     "a": "body",
+     "b": "headlamp_cover_seal_R",
+     "gap_in": 0.0186
+    },
+    {
+     "a": "body",
+     "b": "driving_lamp_seal_L",
+     "gap_in": 0.0
+    },
+    {
+     "a": "body",
+     "b": "driving_lamp_seal_R",
+     "gap_in": 0.0
+    },
+    {
+     "a": "glass_windshield_seal_C",
+     "b": "glass_windshield_C",
+     "gap_in": 0.0
+    },
+    {
+     "a": "glass_side_glass_seal_L",
+     "b": "glass_side_glass_L",
+     "gap_in": 0.0272
+    },
+    {
+     "a": "glass_side_glass_seal_R",
+     "b": "glass_side_glass_R",
+     "gap_in": 0.0272
+    },
+    {
+     "a": "glass_rear_glass_seal_L",
+     "b": "glass_rear_glass_L",
+     "gap_in": 0.0206
+    },
+    {
+     "a": "glass_rear_glass_seal_R",
+     "b": "glass_rear_glass_R",
+     "gap_in": 0.0206
+    },
+    {
+     "a": "headlamp_cover_seal_L",
+     "b": "headlamp_cover_L",
+     "gap_in": 0.0
+    },
+    {
+     "a": "headlamp_cover_seal_R",
+     "b": "headlamp_cover_R",
+     "gap_in": 0.0
+    },
+    {
+     "a": "driving_lamp_seal_L",
+     "b": "driving_lamp_lens_L",
+     "gap_in": 0.0089
+    },
+    {
+     "a": "driving_lamp_seal_R",
+     "b": "driving_lamp_lens_R",
+     "gap_in": 0.0089
+    }
+   ]
+  },
+  {
+   "gate": "no floating parts: every piece attached (within 0.1 in) to the body, directly or through parts",
+   "pass": true,
+   "pieces": 115,
+   "body_pieces": 1,
+   "floating": []
+  },
+  {
+   "gate": "orphan test: no disconnected piece under 50 cm^2 unless on the approved small-part list",
+   "pass": true,
+   "approved_small_parts": [
+    "bulb",
+    "caliper",
+    "gauges",
+    "shifter",
+    "halfshaft",
+    "upright",
+    "taillight_turn",
+    "taillight_red",
+    "driving_lamp_lens",
+    "headlamp_lens",
+    "slats",
+    "exhaust_tips",
+    "hood_pin"
+   ],
+   "orphans": []
+  },
+  {
+   "gate": "glass never touches glass: windshield and side glass held apart by the A-pillar (>= 2.5 in)",
+   "pass": true,
+   "windshield_to_side_glass_in": {
+    "glass_side_glass_L": 3.177,
+    "glass_side_glass_R": 3.177
+   },
+   "closest_glass_pair_in": 3.177
+  },
+  {
+   "gate": "A-pillars 2.5-3 in wide on both sides, cowl to roof",
+   "pass": true,
+   "rows": {
+    "L": {
+     "min_in": 2.65,
+     "median_in": 2.66,
+     "max_in": 2.72,
+     "z_range_in": [
+      27.1,
+      34.6
+     ],
+     "samples": 16
+    },
+    "R": {
+     "min_in": 2.65,
+     "median_in": 2.66,
+     "max_in": 2.72,
+     "z_range_in": [
+      27.1,
+      34.6
+     ],
+     "samples": 16
+    }
+   },
+   "symmetry_in": 0.0
+  },
+  {
+   "gate": "roof sits on the pillars: body material at both A-pillars and behind the side glass at every height, body one solid",
+   "pass": true,
+   "body_one_solid": true,
+   "rows": {
+    "z=31": {
+     "A_pillar_L": true,
+     "rear_pillar_L": true,
+     "A_pillar_R": true,
+     "rear_pillar_R": true
+    },
+    "z=33": {
+     "A_pillar_L": true,
+     "rear_pillar_L": true,
+     "A_pillar_R": true,
+     "rear_pillar_R": true
+    },
+    "z=35": {
+     "A_pillar_L": true,
+     "rear_pillar_L": true,
+     "A_pillar_R": true,
+     "rear_pillar_R": true
+    },
+    "z=37": {
+     "A_pillar_L": true,
+     "rear_pillar_L": true,
+     "A_pillar_R": true,
+     "rear_pillar_R": true
+    }
+   }
+  },
+  {
+   "gate": "intakes and vents at least 6 in deep, mesh / slats set back inside",
+   "pass": true,
+   "rows": {
+    "grille_C": {
+     "depth_in": 6.0,
+     "insert": "mesh_grille_C",
+     "insert_setback_in": 1.49
+    },
+    "nose_slot_L": {
+     "depth_in": 6.0,
+     "insert": "mesh_nose_slot_L",
+     "insert_setback_in": 1.49
+    },
+    "nose_slot_R": {
+     "depth_in": 6.0,
+     "insert": "mesh_nose_slot_R",
+     "insert_setback_in": 1.49
+    },
+    "rear_grille_L": {
+     "depth_in": 6.0,
+     "insert": "mesh_rear_grille_L",
+     "insert_setback_in": 1.5
+    },
+    "rear_grille_R": {
+     "depth_in": 6.0,
+     "insert": "mesh_rear_grille_R",
+     "insert_setback_in": 1.5
+    },
+    "exhaust_panel_C": {
+     "depth_in": 6.0,
+     "insert": "exhaust",
+     "insert_setback_in": null
+    },
+    "hood_vent_L": {
+     "depth_in": 6.0,
+     "insert": "slats_hood_vent_L",
+     "insert_setback_in": 0.35
+    },
+    "hood_vent_R": {
+     "depth_in": 6.0,
+     "insert": "slats_hood_vent_R",
+     "insert_setback_in": 0.35
+    },
+    "side_intake_L": {
+     "depth_in": 6.0,
+     "insert": "mesh_side_intake_L",
+     "insert_setback_in": 1.48
+    },
+    "side_intake_R": {
+     "depth_in": 6.0,
+     "insert": "mesh_side_intake_R",
+     "insert_setback_in": 1.48
+    },
+    "louvre_outer_L": {
+     "depth_in": 6.0,
+     "insert": "slats",
+     "insert_setback_in": null
+    },
+    "louvre_outer_R": {
+     "depth_in": 6.0,
+     "insert": "slats",
+     "insert_setback_in": null
+    },
+    "louvre_inner_L": {
+     "depth_in": 6.0,
+     "insert": "slats",
+     "insert_setback_in": null
+    },
+    "louvre_inner_R": {
+     "depth_in": 6.0,
+     "insert": "slats",
+     "insert_setback_in": null
+    }
+   }
+  },
+  {
+   "gate": "measurements within 3% of the spec (owner numbers win over the template)",
+   "pass": true,
+   "rows": {
+    "length": {
+     "measured_in": 164.74,
+     "target_in": 164.74,
+     "diff_pct": -0.0
+    },
+    "width": {
+     "measured_in": 74.88,
+     "target_in": 74.82,
+     "diff_pct": 0.08
+    },
+    "height": {
+     "measured_in": 39.54,
+     "target_in": 39.53,
+     "diff_pct": 0.03
+    },
+    "wheelbase": {
+     "measured_in": 95.01,
+     "target_in": 95.01,
+     "diff_pct": 0.0
+    },
+    "track_front": {
+     "measured_in": 57.37,
+     "target_in": 57.47,
+     "diff_pct": -0.17
+    },
+    "track_rear": {
+     "measured_in": 58.4,
+     "target_in": 58.5,
+     "diff_pct": -0.17
+    },
+    "tyre_front_od": {
+     "measured_in": 25.0,
+     "target_in": 25.0,
+     "diff_pct": -0.0
+    },
+    "tyre_rear_od": {
+     "measured_in": 26.48,
+     "target_in": 26.48,
+     "diff_pct": -0.0
+    }
+   }
+  },
+  {
+   "gate": "left/right symmetric (mirrored body vertices lie on the body surface)",
+   "pass": true,
+   "mirror_to_surface_in": {
+    "p50": 0.0,
+    "p99_9": 0.0,
+    "max": 0.0
+   },
+   "wheel_pair_mirror_error_in": [
+    0.0,
+    0.0
+   ],
+   "tolerance_in": 0.04,
+   "note": "geometry; the steering wheel and shifter sit on the driver side as in the car, the livery is not mirrored"
+  },
+  {
+   "gate": "silhouette shape within 3% of the photos, all 8 positions (12 photos)",
+   "pass": true,
+   "rows": [
+    {
+     "file": "21_gt40_user_01_front.png",
+     "pos": "01",
+     "outline_dev_vs_photo_pct": 1.25,
+     "outline_dev_vs_photo_p90_pct": 2.62,
+     "iou_vs_photo": 0.935,
+     "outline_dev_vs_photo_scale_aligned_pct": 0.82,
+     "photo_scale_vs_candidate": 1.025,
+     "outline_dev_vs_shell_pct": 0.91,
+     "iou_vs_shell_full": 0.936,
+     "raw_within_3pct": true,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_01b_front_far.png",
+     "pos": "01",
+     "outline_dev_vs_photo_pct": 1.01,
+     "outline_dev_vs_photo_p90_pct": 2.03,
+     "iou_vs_photo": 0.943,
+     "outline_dev_vs_photo_scale_aligned_pct": 0.72,
+     "photo_scale_vs_candidate": 1.018,
+     "outline_dev_vs_shell_pct": 0.84,
+     "iou_vs_shell_full": 0.938,
+     "raw_within_3pct": true,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_02_front_left.png",
+     "pos": "02",
+     "outline_dev_vs_photo_pct": 0.74,
+     "outline_dev_vs_photo_p90_pct": 1.87,
+     "iou_vs_photo": 0.94,
+     "outline_dev_vs_photo_scale_aligned_pct": 0.72,
+     "photo_scale_vs_candidate": 1.004,
+     "outline_dev_vs_shell_pct": 1.0,
+     "iou_vs_shell_full": 0.917,
+     "raw_within_3pct": true,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_03_left.png",
+     "pos": "03",
+     "outline_dev_vs_photo_pct": 0.65,
+     "outline_dev_vs_photo_p90_pct": 1.88,
+     "iou_vs_photo": 0.901,
+     "outline_dev_vs_photo_scale_aligned_pct": 0.65,
+     "photo_scale_vs_candidate": 1.001,
+     "outline_dev_vs_shell_pct": 0.76,
+     "iou_vs_shell_full": 0.866,
+     "raw_within_3pct": true,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_03b_left.png",
+     "pos": "03",
+     "outline_dev_vs_photo_pct": 0.41,
+     "outline_dev_vs_photo_p90_pct": 1.03,
+     "iou_vs_photo": 0.917,
+     "outline_dev_vs_photo_scale_aligned_pct": 0.39,
+     "photo_scale_vs_candidate": 1.003,
+     "outline_dev_vs_shell_pct": 0.6,
+     "iou_vs_shell_full": 0.858,
+     "raw_within_3pct": true,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_04_rear_left.png",
+     "pos": "04",
+     "outline_dev_vs_photo_pct": 1.59,
+     "outline_dev_vs_photo_p90_pct": 3.85,
+     "iou_vs_photo": 0.861,
+     "outline_dev_vs_photo_scale_aligned_pct": 1.56,
+     "photo_scale_vs_candidate": 1.009,
+     "outline_dev_vs_shell_pct": 0.96,
+     "iou_vs_shell_full": 0.899,
+     "raw_within_3pct": true,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_04b_rear_left.png",
+     "pos": "04",
+     "outline_dev_vs_photo_pct": 0.97,
+     "outline_dev_vs_photo_p90_pct": 2.52,
+     "iou_vs_photo": 0.92,
+     "outline_dev_vs_photo_scale_aligned_pct": 0.96,
+     "photo_scale_vs_candidate": 1.002,
+     "outline_dev_vs_shell_pct": 0.97,
+     "iou_vs_shell_full": 0.917,
+     "raw_within_3pct": true,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_05_rear.png",
+     "pos": "05",
+     "outline_dev_vs_photo_pct": 1.0,
+     "outline_dev_vs_photo_p90_pct": 2.45,
+     "iou_vs_photo": 0.933,
+     "outline_dev_vs_photo_scale_aligned_pct": 0.98,
+     "photo_scale_vs_candidate": 1.002,
+     "outline_dev_vs_shell_pct": 0.83,
+     "iou_vs_shell_full": 0.924,
+     "raw_within_3pct": true,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_06_rear_right.png",
+     "pos": "06",
+     "outline_dev_vs_photo_pct": 0.88,
+     "outline_dev_vs_photo_p90_pct": 2.08,
+     "iou_vs_photo": 0.924,
+     "outline_dev_vs_photo_scale_aligned_pct": 0.86,
+     "photo_scale_vs_candidate": 1.002,
+     "outline_dev_vs_shell_pct": 0.96,
+     "iou_vs_shell_full": 0.899,
+     "raw_within_3pct": true,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_07_right_v2.png",
+     "pos": "07",
+     "outline_dev_vs_photo_pct": 0.7,
+     "outline_dev_vs_photo_p90_pct": 1.92,
+     "iou_vs_photo": 0.9,
+     "outline_dev_vs_photo_scale_aligned_pct": 0.68,
+     "photo_scale_vs_candidate": 0.999,
+     "outline_dev_vs_shell_pct": 0.86,
+     "iou_vs_shell_full": 0.853,
+     "raw_within_3pct": true,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_08_front_right.png",
+     "pos": "08",
+     "outline_dev_vs_photo_pct": 0.65,
+     "outline_dev_vs_photo_p90_pct": 1.62,
+     "iou_vs_photo": 0.951,
+     "outline_dev_vs_photo_scale_aligned_pct": 0.65,
+     "photo_scale_vs_candidate": 1.002,
+     "outline_dev_vs_shell_pct": 0.94,
+     "iou_vs_shell_full": 0.924,
+     "raw_within_3pct": true,
+     "pass": true
+    },
+    {
+     "file": "21_gt40_user_08b_front_right.png",
+     "pos": "08",
+     "outline_dev_vs_photo_pct": 0.63,
+     "outline_dev_vs_photo_p90_pct": 1.77,
+     "iou_vs_photo": 0.933,
+     "outline_dev_vs_photo_scale_aligned_pct": 0.62,
+     "photo_scale_vs_candidate": 1.005,
+     "outline_dev_vs_shell_pct": 0.96,
+     "iou_vs_shell_full": 0.902,
+     "raw_within_3pct": true,
+     "pass": true
+    }
+   ],
+   "raw_all_within_3pct": true,
+   "metric": "mean distance between the candidate's outline and the photo's vehicle outline in each solved photo camera, as % of the photo outline's projected length. GATE = shape: after one uniform scale + shift (no stretching) that removes the stand-in photos' overall size drift (the photos show the car 5-10 % larger than the owner spec, which the candidate is held to). RAW (no alignment) and the fitted photo scale are reported per photo alongside, as is the deviation from the guide shell (clipped below z = 4 in)."
+  },
+  {
+   "gate": "no baked lighting: each paint colour is one solid value across the body (AO lives in the occlusion map)",
+   "rows": {
+    "blue": {
+     "texels": 53678171,
+     "max_dev_rgb": 0,
+     "pct_exact": 100.0
+    },
+    "orange": {
+     "texels": 7795546,
+     "max_dev_rgb": 0,
+     "pct_exact": 100.0
+    },
+    "white": {
+     "texels": 1252716,
+     "max_dev_rgb": 0,
+     "pct_exact": 100.0
+    }
+   },
+   "pass": true
+  },
+  {
+   "gate": "stripe continuous nose -> roof -> tail (no breaks on painted surface)",
+   "pass": true,
+   "samples": 6000,
+   "painted_samples": 4977,
+   "stripe_orange_samples": 4628,
+   "non_stripe_painted_samples": 0,
+   "breaks": [],
+   "roundel_on_stripe_samples": 349,
+   "shut_line_crossings_x_in": [
+    -14.5,
+    -14.4,
+    -14.3,
+    -14.2,
+    34.3,
+    34.4,
+    34.5,
+    34.6,
+    34.7,
+    65.3,
+    65.4,
+    65.5,
+    65.6,
+    65.7
+   ],
+   "glass_span_x_in": [
+    32.0,
+    9.0
+   ],
+   "grille_or_lamp_samples": 231
+  },
+  {
+   "gate": "decals sharp at close zoom (vector-drawn; edge <= 0.1 in)",
+   "pass": true,
+   "rows": [
+    {
+     "decal": "side",
+     "center_in": [
+      5.0,
+      34.0,
+      16.2
+     ],
+     "texel_in": [
+      0.0235,
+      0.0262
+     ],
+     "edge_width_texels": 1.0,
+     "edge_width_in": 0.026,
+     "pass": true
+    },
+    {
+     "decal": "side",
+     "center_in": [
+      5.0,
+      -34.0,
+      16.2
+     ],
+     "texel_in": [
+      0.0235,
+      0.0262
+     ],
+     "edge_width_texels": 0.0,
+     "edge_width_in": 0.0,
+     "pass": true
+    },
+    {
+     "decal": "top",
+     "center_in": [
+      54.2,
+      0.0,
+      21.3
+     ],
+     "texel_in": [
+      0.0235,
+      0.0248
+     ],
+     "edge_width_texels": 1.0,
+     "edge_width_in": 0.025,
+     "pass": true
+    },
+    {
+     "decal": "top",
+     "center_in": [
+      -60.0,
+      -20.0,
+      33.0
+     ],
+     "texel_in": [
+      0.0233,
+      0.0256
+     ],
+     "edge_width_texels": 1.0,
+     "edge_width_in": 0.026,
+     "pass": true
+    },
+    {
+     "decal": "gulf",
+     "center_in": [
+      31.5,
+      34.0,
+      22.0
+     ],
+     "texel_in": [
+      0.0233,
+      0.0243
+     ],
+     "edge_width_texels": 1.0,
+     "edge_width_in": 0.024,
+     "pass": true
+    },
+    {
+     "decal": "gulf",
+     "center_in": [
+      31.5,
+      -34.0,
+      22.0
+     ],
+     "texel_in": [
+      0.0233,
+      0.0243
+     ],
+     "edge_width_texels": 1.0,
+     "edge_width_in": 0.024,
+     "pass": true
+    }
+   ],
+   "note": "every decal is drawn from its outline per texel with 2x2 antialiasing; no photo pixels, no blur"
+  },
+  {
+   "gate": "checker test: even paint mapping on every panel (square, unsheared texels of one size; no stretch)",
+   "pass": true,
+   "rows": {
+    "main": {
+     "samples": 16590,
+     "aspect_p50": 1.073,
+     "aspect_p99": 1.598,
+     "angle_min_p1_deg": 61.1,
+     "scale_p1": 0.784,
+     "scale_p99": 1.073
+    },
+    "tail panel": {
+     "samples": 819,
+     "aspect_p50": 1.0,
+     "aspect_p99": 1.198,
+     "angle_min_p1_deg": 88.3,
+     "scale_p1": 1.0,
+     "scale_p99": 1.123
+    },
+    "nose face": {
+     "samples": 121,
+     "aspect_p50": 1.0,
+     "aspect_p99": 1.094,
+     "angle_min_p1_deg": 89.6,
+     "scale_p1": 1.0,
+     "scale_p99": 1.046
+    }
+   },
+   "texel_in": 0.0238,
+   "limits": "99 % of painted texels on each chart: aspect <= 1.7, angle >= 55 deg (1st pct), size 0.6x-1.6x the atlas texel. G3 layout for comparison: aspect 2.06 median, 46.8 at the 99th pct (rays on the tail panel and nose face)"
+  },
+  {
+   "gate": "game model under 100k triangles (counted in the exported GLB)",
+   "pass": true,
+   "triangles": 94096
+  },
+  {
+   "gate": "every G6 part and material in the game GLB",
+   "pass": true,
+   "rows": {
+    "paint: baked normal + occlusion (atlas), clear coat with orange-peel normal": true,
+    "headlamp units (bucket, chrome trim, glass lens on the head circuit), both sides": true,
+    "tail lamps split amber turn / red tail+brake, both sides": true,
+    "bullet mirrors (chrome + mirror glass), both sides": true,
+    "hood pins (4)": true,
+    "exhaust tips (2, satin steel)": true,
+    "rear deck vents: honeycomb (alpha-masked) panels (4)": true,
+    "wheels: polished lip, painted centre, chrome knock-off, tyre (4)": true,
+    "every mesh carries normals": true
+   }
+  },
+  {
+   "gate": "third-party assets: every file recorded, licence CC0 or CC-BY only",
+   "pass": true,
+   "files": {
+    "polyhaven/forest_slope_1k.hdr": {
+     "license": "CC0-1.0",
+     "title": "Forest Slope (HDRI, 1k)",
+     "author": "Poly Haven (see source page)",
+     "source": "https://polyhaven.com/a/forest_slope",
+     "url": "https://raw.githubusercontent.com/pmndrs/drei-assets/master/hdri/forest_slope_1k.hdr",
+     "note": "Poly Haven's site is blocked from the build workspace; the identical CC0 file was taken from the pmndrs/drei-assets mirror on GitHub"
+    },
+    "polyhaven/san_giuseppe_bridge_2k.hdr": {
+     "license": "CC0-1.0",
+     "title": "San Giuseppe Bridge (HDRI, 2k)",
+     "author": "Poly Haven (see source page)",
+     "source": "https://polyhaven.com/a/san_giuseppe_bridge",
+     "url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/equirectangular/san_giuseppe_bridge_2k.hdr",
+     "note": "taken from the three.js examples mirror on GitHub"
+    }
+   }
+  }
+ ]
+}

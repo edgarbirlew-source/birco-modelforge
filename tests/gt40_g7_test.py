@@ -54,11 +54,25 @@ fid = G7.face_raster(V, F, v); ys, xs, f, w = G7.pixel_interp(fid, V, F, v)
 ok('A per-pixel barycentric weights: in [0, 1], sum to 1, interpolate inside the face', len(w) > 10 and np.allclose(w.sum(1), 1) and (w >= 0).all(),
    {'pixels': len(w)})
 
+# --- A5 mirrored body keeps per-side paint coordinates
+Vt = np.array([[0, 1, 0], [1, 1, 0], [0, 2, 0], [0, -1, 0], [1, -1, 0], [0, -2, 0]], float); Ft = np.array([[0, 1, 2], [3, 5, 4]])
+prt = np.array([[0.1, 0.2], [0.3, 0.2], [0.1, 0.3], [0.9, 0.9], [0.9, 0.9], [0.9, 0.9]])
+po, nm_, nt_ = R7.mirror_props(Vt, Ft, prt)
+ok('A mirror: right-half paint coordinates = left half with u -> 1 - u, face by face', nm_ == 1 and np.allclose(po[3:], [[0.1, 0.8], [0.3, 0.8], [0.1, 0.7]][:1] + [[0.3, 0.8], [0.1, 0.7]]) and np.allclose(po[:3], prt[:3]),
+   po.round(2).tolist())
+
 # --- Part B
 run = sys.argv[1] if len(sys.argv) > 1 else None
 if run:
     rep = json.load(open(os.path.join(run, 'gates_G6.json')))
     for gg in rep['gates']: ok('B ' + gg['gate'], gg['pass'], {k: v for k, v in gg.items() if k in ('triangles', 'rows', 'overlapping', 'too_close', 'floating', 'orphans', 'breaks')} if not gg['pass'] else '')
+    gl = trimesh.load(os.path.join(run, 'gt40_candidate_G7_lod0.glb'), process=False)
+    gp = [gg for n_, gg in gl.geometry.items() if n_ == 'body_paint'][0]; uv, Vg, Fg = gp.visual.uv, gp.vertices, gp.faces
+    rr = np.max([np.linalg.norm(uv[Fg[:, j]] - uv[Fg[:, i]], axis=1) / np.maximum(np.linalg.norm(Vg[Fg[:, j]] - Vg[Fg[:, i]], axis=1), 1e-9) for i, j in ((0, 1), (1, 2), (2, 0))], 0)
+    bad = rr > 5 * np.median(rr); zc = Vg[Fg].mean(1)[:, 2]
+    ok('B paint UVs: no scrambled faces on either side (stretch > 5x median on < 1% of body faces, both sides alike)',
+       bad.mean() < 0.01 and abs(int((bad & (zc > 0)).sum()) - int((bad & (zc < 0)).sum())) <= max(20, 0.5 * bad.sum()),
+       {'stretched_faces': int(bad.sum()), 'of': len(Fg), 'side_a': int((bad & (zc > 0)).sum()), 'side_b': int((bad & (zc < 0)).sum())})
     s = json.load(open(os.path.join(run, 'spec_used.json'))) if os.path.exists(os.path.join(run, 'spec_used.json')) else None
     ok('B photo-fit vs spec table written (differences reported)', s is not None)
     cg = sys.argv[2] if len(sys.argv) > 2 else None

@@ -89,6 +89,25 @@ def _grow(m, d=0.07):
     return mf.Manifold.batch_boolean([m] + [m.translate(tuple(float(q) for q in d * v)) for v in dirs], mf.OpType.Add)
 
 
+def mirror_props(V, F, pr):
+    """Right-half (y < 0) skin parameters copied from the mirrored left-half faces: s the same, u -> 1 - u (build.grid).
+    manifold3d's mirror + union keeps the left side's parameters on the right half, but not vertex for vertex (about
+    two thirds land on the wrong vertex: scrambled paint). Matching face by face keeps seam duplicates on the copy their
+    own faces use."""
+    from scipy.spatial import cKDTree
+    pr0 = np.asarray(pr, float); out = pr0.copy(); C = V[F].mean(1)
+    Lf = np.nonzero(C[:, 1] > 1e-6)[0]; Rf = np.nonzero(C[:, 1] < -1e-6)[0]
+    d, j = cKDTree(C[Lf]).query(C[Rf] * [1, -1, 1]); ok = d < 1e-4; Rf, Gf = Rf[ok], Lf[j[ok]]
+    PR = V[F[Rf]]; PG = V[F[Gf]] * [1, -1, 1]
+    D = ((PR[:, :, None, :] - PG[:, None, :, :]) ** 2).sum(-1); k = D.argmin(2)
+    src = np.take_along_axis(F[Gf], k, 1).ravel(); dst = F[Rf].ravel()
+    q = pr0[src]; val = (q >= 0).all(1) & (q <= 1).all(1)
+    new = np.where(val[:, None], np.c_[q[:, 0], (1.0 - q[:, 1]) % 1.0], -1.0)
+    side = V[dst, 1] < -1e-6
+    out[dst[side]] = new[side]
+    return out, int(ok.sum()), int(len(ok))
+
+
 def clearance7(P, log=print):
     """G7 body refit vs the G5/G6 parts made for the G6 body: fix what the geometry gates find, and log every change
     by name (process rule: fragments are deleted and each removal logged).
@@ -137,6 +156,9 @@ def clearance7(P, log=print):
         if keep:
             import manifold3d as mf
             setm(k, mf.Manifold.batch_boolean(keep, mf.OpType.Add)); changes.append(f'{k}: loose piece {r["piece"]} removed ({r["area_in2"]} in2)')
+    if P['body'].get('props') is not None:
+        P['body']['props'], nm, nt = mirror_props(np.asarray(P['body']['mesh'].vertices), np.asarray(P['body']['mesh'].faces), P['body']['props'])
+        changes.append(f'body: right-half paint coordinates set from the mirrored left half ({nm} of {nt} faces matched)')
     for c in changes: log('  clearance: ' + c)
     return changes
 

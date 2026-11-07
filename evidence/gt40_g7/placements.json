@@ -1,0 +1,114 @@
+{
+ "headlamp": {
+  "scale": 0.596875,
+  "gap": 0.08158685849436845,
+  "f": 0.2,
+  "back": 2.0,
+  "width_in": 4.3,
+  "height_in": 3.34
+ },
+ "taillight": {
+  "r": 2.5,
+  "out": 2.0703125,
+  "gap": 0.07311803993055571
+ },
+ "exhaust_L": {
+  "back": -0.94140625,
+  "gap": 0.06418424563884516
+ },
+ "exhaust_R": {
+  "back": -0.94140625,
+  "gap": 0.06420428870147148
+ },
+ "vent_louvre_outer": {
+  "scale": 0.9039062500000001,
+  "gap": 0.07232406679073021
+ },
+ "vent_louvre_inner": {
+  "scale": 0.9125000000000001,
+  "gap": 0.06742021022345827
+ },
+ "wheel_dish": {
+  "FL": 1.5,
+  "RL": 1.5
+ },
+ "mirror": {
+  "at": [
+   24.6,
+   27.2,
+   24.354
+  ],
+  "normal": [
+   -0.0663,
+   0.1994,
+   0.9777
+  ],
+  "lift": 0.19999999999999998,
+  "gap": 0.06523163680035403
+ },
+ "hood_pin_0": {
+  "at": [
+   66.0,
+   5.6,
+   19.061
+  ],
+  "normal": [
+   0.2664,
+   -0.001,
+   0.9639
+  ],
+  "lift": 0.07499999999999998,
+  "gap": 0.07331217511637295
+ },
+ "hood_pin_2": {
+  "at": [
+   -74.0,
+   5.6,
+   30.72
+  ],
+  "normal": [
+   0.1536,
+   0.0309,
+   0.9876
+  ],
+  "lift": 0.14999999999999997,
+  "gap": 0.06765694778211268
+ },
+ "clearance_g7": [
+  "body: left half mirrored to the right (exact symmetry after the flat-area simplify)",
+  "body fragment removed: 2.63 in3 at [[5.1, 19.5, 23.8], [15.3, 22.0, 26.3]]",
+  "body fragment removed: 2.63 in3 at [[5.1, -22.0, 23.8], [15.3, -19.5, 26.3]]",
+  "glass_side_glass_seal_L: trimmed by body (seal contact) (0.0004 in3 removed)",
+  "glass_side_glass_seal_R: trimmed by body (seal contact) (0.0004 in3 removed)",
+  "driving_lamp_seal_L: trimmed by body (seal contact) (0.0037 in3 removed)",
+  "driving_lamp_seal_R: trimmed by body (seal contact) (0.0037 in3 removed)",
+  "cabin_dash: trim fragment removed (0.01 in2)",
+  "cabin_dash: trim fragment removed (0.01 in2)",
+  "cabin_dash: trim fragment removed (0.00 in2)",
+  "cabin_dash: trim fragment removed (0.01 in2)",
+  "cabin_dash: trim fragment removed (0.00 in2)",
+  "cabin_dash: trim fragment removed (0.00 in2)",
+  "cabin_dash: trim fragment removed (0.01 in2)",
+  "cabin_dash: trim fragment removed (0.00 in2)",
+  "cabin_dash: trimmed 0.07 in clear of body (5.4138 in3 removed)",
+  "cabin_shifter: trimmed 0.07 in clear of body (0.5903 in3 removed)",
+  "transaxle: trimmed 0.07 in clear of body (2.8250 in3 removed)",
+  "glass_windshield_seal_C: trimmed by glass_windshield_C (seal contact) (0.0000 in3 removed)",
+  "headlamp_cover_seal_L: trimmed by headlamp_cover_L (seal contact) (0.0007 in3 removed)",
+  "headlamp_cover_seal_R: trimmed by headlamp_cover_R (seal contact) (0.0007 in3 removed)",
+  "driving_lamp_lens_L: trimmed 0.07 in clear of body (0.0020 in3 removed)",
+  "driving_lamp_lens_R: trimmed 0.07 in clear of body (0.0020 in3 removed)",
+  "mesh_grille_C: trimmed 0.07 in clear of body (0.0882 in3 removed)",
+  "mesh_rear_grille_L: trimmed 0.07 in clear of body (0.1916 in3 removed)",
+  "mesh_rear_grille_R: trimmed 0.07 in clear of body (0.1598 in3 removed)",
+  "cabin_seats: trimmed 0.07 in clear of body (0.3780 in3 removed)",
+  "exhaust_under: trimmed 0.07 in clear of body (2.8067 in3 removed)",
+  "glass_windshield_C: trimmed 0.07 in clear of cabin_dash (0.0053 in3 removed)",
+  "cabin_shifter: trimmed 0.10 in clear of body (0.8243 in3 removed)",
+  "slats_hood_vent_L: loose piece 4 removed (8.65 in2)",
+  "slats_hood_vent_R: loose piece 4 removed (8.65 in2)",
+  "vent_louvre_outer_L: loose piece 1 removed (0.0 in2)",
+  "vent_louvre_outer_R: loose piece 1 removed (0.0 in2)",
+  "body: right-half paint coordinates set from the mirrored left half (21735 of 21735 faces matched)"
+ ]
+}
