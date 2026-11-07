@@ -136,7 +136,7 @@ def taillight(inf, body, hi, fixed=None):
     return u, dict(r=s, gap=g)
 
 
-def exhaust(inf, body, hi, centres=((2.4, 17.8), (-2.4, 17.8)), d=3.3, fixed=None, proud=3.0):
+def exhaust(inf, body, hi, centres=((2.4, 17.8), (-2.4, 17.8)), d=3.3, fixed=None, proud=5.0):
     """Two tips in the exhaust panel pocket, open ends `proud` in out past the rim plane (the reference sheet's tips stand
     well clear of the tail), back ends just off the pocket floor."""
     ax = np.asarray(inf['axis'], float); rim = float(inf['rim']); floor = float(inf['floor'])

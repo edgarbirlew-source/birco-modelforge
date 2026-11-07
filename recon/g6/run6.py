@@ -85,7 +85,7 @@ def composite(base, nrm, orm, mask, bn, ao):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('photos'); ap.add_argument('report'); ap.add_argument('out')
     ap.add_argument('--atlas', type=int, default=8192); ap.add_argument('--bake', type=int, default=8192)
-    ap.add_argument('--skip-bake', action='store_true'); ap.add_argument('--stage', default='all')
+    ap.add_argument('--skip-bake', action='store_true'); ap.add_argument('--stage-only', action='store_true')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); t0 = time.time()
     log = lambda s: print(f'[{time.time() - t0:6.0f}s] {s}', flush=True)
     spec, prov = OW.merge(OW.load(None)); json.dump({'spec': spec, 'source': prov}, open(os.path.join(a.out, 'spec_used.json'), 'w'), indent=1, default=float)
@@ -95,7 +95,7 @@ def main():
     log(f'{len(views)} photos, hashes match the manifest')
     hull_cam, _ = shell.build(views); hull_spec, _ = shell.to_spec(hull_cam)
     tw = OW.template_wheel_specs_for(spec); ws = OW.wheel_specs(spec)
-    b = body2.Body2(crease=run4.CREASE, wheel_specs=tw); b.g3 = True; b.g4 = True; b.wheel_specs = ws
+    b = body2.Body2(crease=run4.CREASE, wheel_specs=tw); b.g3 = True; b.g4 = True; b.g6 = True; b.wheel_specs = ws
     from ..gt40_body import wheels as WH
     W0 = {k: WH.wheel_solid(sp, 36) for k, sp in WH.specs().items()}
     occ = trimesh.util.concatenate([build.weld(*build.body_mesh(b, 180, 220)[:3])[0]] + [w[0] for w in W0.values()]); occ.vertices = occ.vertices * IN
@@ -120,6 +120,7 @@ def main():
                  'game_parts': part_nodes(P0), 'specs': {k: {kk: (vv.tolist() if hasattr(vv, 'tolist') else vv) for kk, vv in sp.items()} for k, sp in ws.items()}},
                 open(os.path.join(stage, 'scene.pkl'), 'wb'))
     log('stage written for Blender')
+    if a.stage_only: return
     if not a.skip_bake:
         subprocess.run([sys.executable, '-m', 'recon.g6.blend6', 'bake', a.out, str(a.bake)], check=True, cwd=VW.REPO)
     bk = lambda n: np.asarray(Image.open(os.path.join(a.out, f'bake_{n}.png')).convert('RGB'))

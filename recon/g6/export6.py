@@ -9,7 +9,7 @@ from ..gt40_body import export5 as X5
 from . import build6 as B6
 
 HEX_TILE_IN = 0.42 * 3.0       # one texture tile = 2 x 2 hex cells (cell pitch 0.42 in -> 1.5 * 0.42 x sqrt(3) * 0.42)
-EXTRA_FLAT = {'polished_alu': ((232, 233, 236), 1.0, 0.09), 'satin_steel': ((150, 148, 145), 1.0, 0.32),
+EXTRA_FLAT = {'polished_alu': ((232, 233, 236), 1.0, 0.09), 'satin_steel': ((190, 188, 185), 1.0, 0.38),
               'black_satin': ((12, 12, 13), 0.0, 0.45), 'hood_pin': ((230, 232, 236), 1.0, 0.07)}
 
 

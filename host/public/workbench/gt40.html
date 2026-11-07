@@ -23,12 +23,12 @@ table{border-collapse:collapse;width:100%;font-size:.84rem}td,th{padding:4px 6px
 </style></head><body>
 <nav><img src="/icons/icon-192.png" alt="" width="24" height="24" style="border-radius:6px;margin-right:4px"><a href="/workbench/">F-350</a><a class="on" href="/workbench/gt40.html">GT40 photoreal</a><a href="/generator/">Generator</a><a href="/uploads/">Uploads</a></nav>
 <div class="wrap">
-  <div><h1>GT40 · photoreal viewer</h1><div class="note">G5 preview (not yet "G5 real": the windshield and side glass are refitted to the photos and the pillars match the side views, but not yet the front three-quarter views): body with real thickness, A-pillars, framed glass with seals, working lamps, brakes and suspension in the wheel wells, interior. Clear-coat paint, metal wheels, see-through glass. Light it outdoors or with an owner's own photo. Enter the owner's numbers and the car rebuilds to them; their numbers win over the template. Prototype: not sent to the game.</div></div>
+  <div><h1>GT40 · photoreal viewer</h1><div class="note">G6 preview (interim, not the final "GT40 G6"): a 1.9M-triangle Blender model baked onto a 94k-triangle game model; riveted window frames, chrome headlamp units, bullet mirrors, hood pins, honeycomb deck vents, exhaust tips and deep 5-spoke wheels. Lit by a 360° outdoor photo (Poly Haven). Known issue: the body shape still does not follow the photos (fender peaks, rear haunches, tail); G7 refits it. The G5 preview is still in the list. Prototype: not sent to the game.</div></div>
   <div class="grid">
     <div class="card">
       <canvas id="view"></canvas>
       <div class="row" style="margin-top:8px">
-        <select id="model"><option value="gt40_g6_lod0">GT40 G6</option><option value="gt40_g5_lod0">GT40 G5 preview</option><option value="gt40_g5_lod1">GT40 G5 preview, LOD1</option><option value="gt40_g5_lod2">GT40 G5 preview, LOD2</option><option value="gt40_g4_lod0">GT40 G4 photoreal</option><option value="gt40_g4_lod1">GT40 G4 photoreal, LOD1</option><option value="gt40_g4_lod2">GT40 G4 photoreal, LOD2</option></select>
+        <select id="model"><option value="gt40_g6_lod0">GT40 G6 preview (interim)</option><option value="gt40_g5_lod0">GT40 G5 preview</option><option value="gt40_g5_lod1">GT40 G5 preview, LOD1</option><option value="gt40_g5_lod2">GT40 G5 preview, LOD2</option><option value="gt40_g4_lod0">GT40 G4 photoreal</option><option value="gt40_g4_lod1">GT40 G4 photoreal, LOD1</option><option value="gt40_g4_lod2">GT40 G4 photoreal, LOD2</option></select>
         <button id="L_sky" class="on">Outdoor light</button><select id="L_hdri" title="Outdoor photo environment (Poly Haven, CC0)"><option value="forest_slope_1k">Outdoor: forest slope</option><option value="san_giuseppe_bridge_2k">Outdoor: bridge, sunny</option><option value="">Outdoor: physical sky</option></select><button id="L_studio">Studio</button>
         <select id="L_photo"><option value="">Owner photo light…</option></select>
         <label class="row" style="gap:4px"><input type="file" id="upload" accept="image/*" style="max-width:190px"></label>
@@ -189,7 +189,7 @@ function applySpec(s){if(!root)return;
     m.geometry.attributes.position.needsUpdate=true;if(N)m.geometry.attributes.normal.needsUpdate=true;m.geometry.computeBoundingBox();m.geometry.computeBoundingSphere();}
   // paint: owner colour replaces the template's Gulf blue (decals and stripe stay); metallic flake raises metalness
   if(paintMat){const p=PAINTS[s.paint]||PAINTS.custom;const on=s.paint!=='gulf_livery';U.uOn.value=on?1:0;
-    U.uRef.value.set(curId.includes('g6')?'#4ea3de':'#6ab5de');   // the model's own Gulf blue (G6: deeper, under the clear coat)U.uNew.value.set(s.hex);U.uMetal.value=s.metallic?0.55:0;}
+    U.uRef.value.set(curId.includes('g6')?'#4ea3de':'#6ab5de');/* the model's own Gulf blue (G6: deeper, under the clear coat) */U.uNew.value.set(s.hex);U.uMetal.value=s.metallic?0.55:0;}
   measure(s);}
 function measure(s){const b=new THREE.Box3();const wb={};for(const m of meshes){if(/^wheel_/.test(m.name)){const k=m.name.slice(6,8);(wb[k]=wb[k]||new THREE.Box3()).expandByObject(m);}
   else if(/^(body_paint|body_lip|paint)/.test(m.name)||(!/^(body_|cabin_|glass_|headlamp|driving|taillight|mesh_|slats_|caliper|upright|wishbones|coilover|halfshaft|transaxle)/.test(m.name)&&!/mirror|exhaust|interior/.test(m.name)))b.expandByObject(m);}
