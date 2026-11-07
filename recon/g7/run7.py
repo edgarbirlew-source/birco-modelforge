@@ -43,6 +43,22 @@ def g7_body(fit):
     return b, ws, spec
 
 
+def photo_targets(b, fit, spec):
+    """Photos are the authority: the measurement gate checks the built model against the photo-fitted size (does the
+    rebake keep the fitted body?), and every difference from Edgar's spec is reported, not hidden."""
+    import copy
+    sh = fit['shape']; x = np.linspace(sh['x_tail'] + 1, sh['x_nose'] - 1, 400)
+    H = float(np.max(b.ztop(x, np.zeros_like(x)))); W = float(2 * sh['ysc'] * np.max(sh['hw']))
+    fitd = {'length': sh['x_nose'] - sh['x_tail'], 'width': W, 'height': H, 'wheelbase': sh['wb'],
+            'track_front': sh['tr_f'], 'track_rear': sh['tr_r']}
+    sg = copy.deepcopy(spec); sg.update(fitd)
+    sg['tyre_front'] = dict(spec['tyre_front'], od=sh['od_f']); sg['tyre_rear'] = dict(spec['tyre_rear'], od=sh['od_r'])
+    rows = {k: {'photo_fit_in': round(float(v), 2), 'spec_in': round(float(spec[k]), 2), 'diff_pct': round(100 * (v - spec[k]) / spec[k], 2)} for k, v in fitd.items()}
+    rows['tyre_front_od'] = {'photo_fit_in': round(sh['od_f'], 2), 'spec_in': spec['tyre_front']['od'], 'diff_pct': round(100 * (sh['od_f'] - spec['tyre_front']['od']) / spec['tyre_front']['od'], 2)}
+    rows['tyre_rear_od'] = {'photo_fit_in': round(sh['od_r'], 2), 'spec_in': spec['tyre_rear']['od'], 'diff_pct': round(100 * (sh['od_r'] - spec['tyre_rear']['od']) / spec['tyre_rear']['od'], 2)}
+    return sg, rows
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('photos'); ap.add_argument('report'); ap.add_argument('cut'); ap.add_argument('fit'); ap.add_argument('out')
     ap.add_argument('--atlas', type=int, default=8192); ap.add_argument('--bake', type=int, default=8192)
@@ -55,7 +71,10 @@ def main():
     for v in views: assert man[v['file']]['sha256'] == hashlib.sha256(open(v['path'], 'rb').read()).hexdigest(), v['file']
     log(f'{len(views)} photos, hashes match the manifest; fitted cameras')
     b, ws, spec = g7_body(fit)
-    json.dump({'spec': spec, 'fit_shape': fit['shape']}, open(os.path.join(a.out, 'spec_used.json'), 'w'), indent=1, default=float)
+    spec_g, sdiff = photo_targets(b, fit, spec)
+    json.dump({'spec': spec, 'photo_targets': spec_g, 'photo_vs_spec': sdiff, 'fit_shape': fit['shape']},
+              open(os.path.join(a.out, 'spec_used.json'), 'w'), indent=1, default=float)
+    log('photo fit vs spec: ' + ', '.join(f'{k} {r["photo_fit_in"]} ({r["diff_pct"]:+.1f}%)' for k, r in sdiff.items()))
     hull_cam, _ = shell.build(views); hull_spec, _ = shell.to_spec(hull_cam)
     from ..gt40_body import wheels as WH
     W0 = {k: WH.wheel_solid(sp, 36) for k, sp in ws.items()}
@@ -107,7 +126,7 @@ def main():
     used = X6.export(g, b, P0, mp, tyre, lay, A.ds.V, A.ds.ST)
     log(f'GLB {os.path.getsize(g) / 1e6:.1f} MB, extensions {used}')
     from ..g6 import gates6
-    gates6.run(a.out, A, P0, b, base6, lay, meas, pal, spec, views, hull_spec, g, mask=mask, log=log, livery=base)
+    gates6.run(a.out, A, P0, b, base6, lay, meas, pal, spec_g, views, hull_spec, g, mask=mask, log=log, livery=base)
     log('done')
 
 

@@ -94,7 +94,9 @@ def ray_min(field, C, d, n_coarse=72, n_fine=12, chunk=8192):
             f3 = field(P3[..., 0], P3[..., 1], P3[..., 2])
             den = f3[:, 0] - 2 * f3[:, 1] + f3[:, 2]
             off = torch.where(den > 1e-9, 0.5 * (f3[:, 0] - f3[:, 2]) / den, torch.zeros_like(den)).clamp(-1, 1)
-            S[ii] = s3 + off * step2
+            sr = s3 + off * step2
+            Pr = (C[None, :] + sr[:, None] * d[ii]) / IN; fr = field(Pr[:, 0], Pr[:, 1], Pr[:, 2])
+            S[ii] = torch.where(fr <= f3[:, 1], sr, s3)
     return S, hit
 
 

@@ -58,7 +58,7 @@ class Fit:
         # sigmas: deg x3, % distance, % focal, % width x2, cm x3, % aspect (the AI photos' own stretch, 5-10 % drift)
         self.sig = torch.tensor([2.0, 2.0, 2.0, 3.0, 5.0, 2.0, 2.0, 5.0, 5.0, 5.0, 3.0], dtype=T)
         self.p0 = {k: v.detach().clone() for k, v in tb.p.items()}
-        self.cache = {}; self.wheels = True; self.use_disp = False; self.disp_lr = 1.0; self.w_disp = (2.0, 1.0)
+        self.cache = {}; self.wheels = True; self.use_disp = False; self.disp_lr = 1.0; self.w_disp = (2.0, 1.0); self.w_spec = 0.0
 
     def reset_prior(self):
         self.p0 = {k: v.detach().clone() for k, v in self.tb.p.items()}
@@ -102,6 +102,18 @@ class Fit:
         for k, (a, b) in G_RANGE.items(): L = L + 100 * (hinge(a - p[k]) + hinge(p[k] - b))
         L = L + 100 * (hinge(-1.0 - p['tuck_c']) + hinge(p['tuck_c'] - 9.0) + hinge(-4.0 - p['tumble_c']) + hinge(p['tumble_c'] - 8.0))
         return L
+
+    def prior_spec(self):
+        """Absolute scale. Silhouettes cannot fix it (a bigger car further away looks the same), so length and
+        wheelbase are pinned to the GT40 spec (sigma 1%) and width held loosely (sigma 3%); height and every
+        proportion inside the outline stay free for the photos to set."""
+        p = self.tb.p; lg = lambda a, b: torch.log(a / b)
+        Wd = 2 * p['ysc'] * torch.logsumexp(p['hw'] * 20, 0) / 20
+        return ((lg(p['x_nose'] - p['x_tail'], 164.5) / 0.01) ** 2 + (lg(p['wb'], 95.0) / 0.01) ** 2
+                + (lg(Wd, 70.0) / 0.03) ** 2
+                # tyre sizes: the tyres are small in every photo, so their outline gradient is drowned by the body's;
+                # hold them loosely (sigma 5%) to the spec tyres so they cannot shrink away
+                + (lg(p['od_f'], 25.0) / 0.05) ** 2 + (lg(p['od_r'], 26.5) / 0.05) ** 2)
 
     def outline(self, v_i, stride, tau, full_every, it):
         v = self.views[v_i]; key = (v_i, stride)
@@ -152,7 +164,7 @@ class Fit:
                 L, iou = self.outline(i, stride, tau, full_every, it); Lo = Lo + self.w[i] * L; ious.append(iou)
             Lp = self.prior_shape(w_s, w_d, w_0) if shape else 0
             Lc = w_cam * self.prior_cam() if cams else 0
-            loss = Lo + 1e-3 * Lp + Lc
+            loss = Lo + 1e-3 * Lp + Lc + (self.w_spec * self.prior_spec() if shape else 0)
             loss.backward()
             opt.step()
             hist.append({'it': it, 'loss': float(loss), 'outline': float(Lo), 'iou_min': min(ious), 'iou_mean': float(np.mean(ious))})
@@ -174,7 +186,10 @@ def local_min(field, C, d, S, hit, n=9, span=0.08):
         f3 = f.gather(1, torch.stack([j - 1, j, j + 1], 1))
         den = f3[:, 0] - 2 * f3[:, 1] + f3[:, 2]
         off = torch.where(den > 1e-9, 0.5 * (f3[:, 0] - f3[:, 2]) / den, torch.zeros_like(den)).clamp(-1, 1)
-        return s3 + off * st, hit
+        sr = s3 + off * st
+        # the parabola can land worse than the best sample at a kink (smax / min of parts): keep the better one
+        Pr = (C[None, :] + sr[:, None] * d) / RD.IN; fr = field(Pr[:, 0], Pr[:, 1], Pr[:, 2])
+        return torch.where(hit, torch.where(fr <= f3[:, 1], sr, s3), S), hit     # rays that miss the box keep S = 0
 
 
 def main():
@@ -195,6 +210,7 @@ def main():
         F.reset_prior()
         F.use_disp = bool(os.environ.get('G7_DISP'))
         F.w = [w * float(os.environ.get('G7_WOUT', 1.0)) for w in F.w]     # outline weight against the priors
+        F.w_spec = float(os.environ.get('G7_WSPEC', 0.0))
         if os.environ.get('G7_WDISP'): F.w_disp = tuple(float(q) for q in os.environ['G7_WDISP'].split(','))
         plan = [dict(iters=int(os.environ.get('G7_IT1', 120)), stride=10, tau=0.6),
                 dict(iters=int(os.environ.get('G7_IT2', 100)), stride=7, tau=0.45),
