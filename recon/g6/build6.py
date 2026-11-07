@@ -248,7 +248,7 @@ def build(A, lod, log=print, lettering=None, fixed=None):
 
     u, r = headlamp(info[('headlamp', 'L')], body, hi, fx.get('headlamp')); add('headlamp_unit_L', u); add('headlamp_unit_R', mirrored(u)); rep['headlamp'] = r
     u, r = taillight(info[('taillight', 'L')], body, hi, fx.get('taillight')); add('taillight_unit_L', u); add('taillight_unit_R', mirrored(u)); rep['taillight'] = r
-    ex = exhaust(info[('exhaust_panel', 'C')], body, hi, fixed=fx or None)
+    ex = exhaust(info[('exhaust_panel', 'C')], body, hi, fixed=fx or None, **({'centres': A.b.exhaust_centres} if getattr(A.b, 'exhaust_centres', None) else {}))
     for side, (u, r) in ex.items(): add(f'exhaust_tip_{side}', u); rep[f'exhaust_{side}'] = r
     for nm in ('louvre_outer', 'louvre_inner'):
         u, r = vent(info[(nm, 'L')], body, hi, fx.get(f'vent_{nm}')); add(f'vent_{nm}_L', u); add(f'vent_{nm}_R', mirrored(u)); rep[f'vent_{nm}'] = r

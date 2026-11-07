@@ -1,0 +1,115 @@
+"""GT40 candidate G7: the G6 model rebuilt on a body fitted to the photos' outlines (recon.g7.fit7).
+
+  1. cut-outs (recon.g7.cutout) and the fit (recon.g7.fit7): fitted body numbers + every photo's fitted camera
+  2. paint: colours as G6 (Gulf blue set to the G6 value); the orange nose outline and stripe width fitted to the
+     orange in all photos through the fitted cameras (recon.g7.paint7) instead of G6's straight-line nose
+  3. geometry, atlas, Blender bake, GLB: the G6 pipeline (build6 parts library and placements, blend6 bake, export6)
+     on the fitted body; wheels at the fitted wheelbase / track / tyre size
+  4. gates: G6's gates (measurements now checked against the photo-fitted size, spec differences reported) and the
+     Contour match gate (recon.g7.gate7)
+
+usage: python -m recon.g7.run7 PHOTO_DIR REPORT_JSON CUTOUT_DIR FIT_JSON OUT_DIR [--atlas 8192] [--stage-only | --skip-bake]
+"""
+import argparse, json, os, time, hashlib, pickle, subprocess, sys
+import numpy as np, trimesh
+from PIL import Image
+from ..gt40_body import (views as VW, shell, build, livery as L1, livery3 as L3, livery4 as L4, run4, owner as OW, uv4,
+                         build5 as B5)
+from ..g6 import build6 as B6, export6 as X6, run6 as R6
+from . import tbody as TB, contour as CT, paint7 as P7
+
+IN = VW.IN
+
+
+def g7_views(photo_dir, report, cut, fit):
+    rep = {c['file']: c for c in json.load(open(report))['cameras']}
+    vs = CT.fitted_views(photo_dir, fit, cut)
+    for v in vs: v['confidence'] = rep[v['file']]['confidence']; v['wheel_identity'] = rep[v['file']]['wheel_identity']; v['pos'] = rep[v['file']]['pos']
+    return vs
+
+
+def g7_body(fit):
+    spec, _ = OW.merge(OW.load(None)); ws = TB.wheel_specs_for(fit['shape'], OW.wheel_specs(spec))
+    b = TB.G7Body(fit['shape'], crease=fit.get('crease', run4.CREASE), wheel_specs=ws)
+    b.g3 = True; b.g4 = True; b.g6 = True; b.wheel_specs = ws
+    # tail panel: G6's rear-view features (tail lamps, grilles, exhaust panel) keep their place on the refitted panel
+    from ..gt40_body import body2
+    b6 = body2.Body2(crease=run4.CREASE, wheel_specs=OW.template_wheel_specs_for(spec))
+    def panel(bb):
+        x = bb.xa; z0 = float(bb.g['zb'](x)); z1 = float(bb.ztop(np.array([x]), np.array([0.0]))[0]); return z0, z1 - z0
+    z0, h0 = panel(b6); z1, h1 = panel(b)
+    b.tail_map = (z0, h0, z1, h1); ez = z1 + (17.8 - z0) * h1 / h0
+    b.exhaust_centres = ((2.4, ez), (-2.4, ez))
+    return b, ws, spec
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('photos'); ap.add_argument('report'); ap.add_argument('cut'); ap.add_argument('fit'); ap.add_argument('out')
+    ap.add_argument('--atlas', type=int, default=8192); ap.add_argument('--bake', type=int, default=8192)
+    ap.add_argument('--skip-bake', action='store_true'); ap.add_argument('--stage-only', action='store_true')
+    a = ap.parse_args(); os.makedirs(a.out, exist_ok=True); t0 = time.time()
+    log = lambda s: print(f'[{time.time() - t0:6.0f}s] {s}', flush=True)
+    fit = json.load(open(a.fit))
+    man = json.load(open(os.path.join(VW.REPO, 'fixtures/gt40/inputs_manifest.json')))['files']
+    views = g7_views(a.photos, a.report, a.cut, fit)
+    for v in views: assert man[v['file']]['sha256'] == hashlib.sha256(open(v['path'], 'rb').read()).hexdigest(), v['file']
+    log(f'{len(views)} photos, hashes match the manifest; fitted cameras')
+    b, ws, spec = g7_body(fit)
+    json.dump({'spec': spec, 'fit_shape': fit['shape']}, open(os.path.join(a.out, 'spec_used.json'), 'w'), indent=1, default=float)
+    hull_cam, _ = shell.build(views); hull_spec, _ = shell.to_spec(hull_cam)
+    from ..gt40_body import wheels as WH
+    W0 = {k: WH.wheel_solid(sp, 36) for k, sp in ws.items()}
+    occ = trimesh.util.concatenate([build.weld(*build.body_mesh(b, 180, 220)[:3])[0]] + [w[0] for w in W0.values()]); occ.vertices = occ.vertices * IN
+    # 1) colours + decal layout (G5 method, fitted cameras) and the G7 paint edges
+    proj = L1.project(b, views, occ, log=log)
+    pal, pal_ev = L3.sample_palette(proj['col'].astype(np.float32), proj['seen'], log=log)
+    meas = L1.measure(b, proj)
+    P, N = P7.surface_points(b); frac, wt, per = P7.votes(b, views, occ, P, N, log=log)
+    frac, wt = P7.mirror_average(P, frac, wt)
+    zo, xo, agree = P7.fit_nose(P, N, frac, wt, log=log)
+    w, prof = P7.stripe_width(P, N, frac, wt)
+    meas['nose_fn'] = P7.nose_fn(zo, xo); meas['stripe_half_width_in'] = w; b.stripe_half_width = w
+    paint_fit = {'nose_zo_knots_abs_y_in': P7.YK.tolist(), 'nose_zo_in': [round(float(v), 2) for v in zo],
+                 'nose_xo_knots_z_in': P7.ZK.tolist(), 'nose_xo_in': [round(float(v), 2) for v in xo], 'nose_vote_agreement': round(agree, 4),
+                 'stripe_half_width_in': w, 'stripe_orange_fraction_by_abs_y': [None if np.isnan(q) else round(float(q), 3) for q in prof],
+                 'points_seen_per_photo': per}
+    json.dump(paint_fit, open(os.path.join(a.out, 'paint_fit.json'), 'w'), indent=1)
+    pal_photo = dict(pal); pal['blue'] = R6.G6_BLUE
+    log(f'palette {pal}; stripe half-width {w} in; nose agreement {agree:.3f}')
+    # 2) geometry
+    A = B5.Assembly(b, log=log); A.no_mirrors = True
+    P0, rep = B6.build(A, 0, log=log)
+    Ph, _ = B6.build(A, 'hi', log=log, lettering=R6.lettering_fn(), fixed=rep)
+    json.dump(rep, open(os.path.join(a.out, 'placements.json'), 'w'), indent=1, default=float)
+    # 3) atlas + bake
+    lay = uv4.Layout(b, a.atlas); log(f'even UV layout: {lay.describe()}')
+    base, H, M, mask, metric, lay = L4.render(b, meas, pal, out_size=a.atlas, log=log, layout=lay, g5=True)
+    nrm = L4.normal_map(H, metric); orm = L4.orm_map(H, M)
+    for nm_, im in (('base_g5', base), ('normal_g5', nrm), ('orm_g5', orm)): Image.fromarray(im).save(os.path.join(a.out, f'atlas_{nm_}.png'))
+    stage = os.path.join(a.out, 'stage'); os.makedirs(stage, exist_ok=True)
+    pickle.dump({'game_body': R6.body_nodes(P0, b, lay, A.ds), 'hi_body': R6.body_nodes(Ph, b, lay, A.ds), 'hi_parts': R6.part_nodes(Ph),
+                 'game_parts': R6.part_nodes(P0), 'specs': {k: {kk: (vv.tolist() if hasattr(vv, 'tolist') else vv) for kk, vv in sp.items()} for k, sp in ws.items()}},
+                open(os.path.join(stage, 'scene.pkl'), 'wb'))
+    pickle.dump({k: {kk: vv for kk, vv in v.items() if kk != 'man'} for k, v in P0.items()}, open(os.path.join(stage, 'game_parts.pkl'), 'wb'))
+    pickle.dump({'meas': meas, 'pal': pal, 'pal_photo': pal_photo, 'pal_ev': pal_ev, 'paint_fit': paint_fit, 'info': A.info,
+                 'seams': A.seam_paths, 'loops': A.loops}, open(os.path.join(stage, 'meta.pkl'), 'wb'))
+    log('stage written for Blender')
+    if a.stage_only: return
+    if not a.skip_bake:
+        subprocess.run([sys.executable, '-m', 'recon.g6.blend6', 'bake', a.out, str(a.bake)], check=True, cwd=VW.REPO)
+    bk = lambda n: np.asarray(Image.open(os.path.join(a.out, f'bake_{n}.png')).convert('RGB'))
+    base6, nrm6, orm6 = R6.composite(base, nrm, orm, bk('mask'), bk('normal'), bk('ao'))
+    for nm_, im in (('base', base6), ('normal', nrm6), ('orm', orm6)): Image.fromarray(im).save(os.path.join(a.out, f'atlas_{nm_}.png'))
+    log('baked maps composited into the atlas')
+    tb, tn, to = L4.tyre_maps(2048); tyre = tuple(Image.fromarray(x) for x in (tb, tn, to))
+    mp = {k: Image.fromarray(v) for k, v in (('base', base6), ('normal', nrm6), ('orm', orm6))}
+    g = os.path.join(a.out, 'gt40_candidate_G7_lod0.glb')
+    used = X6.export(g, b, P0, mp, tyre, lay, A.ds.V, A.ds.ST)
+    log(f'GLB {os.path.getsize(g) / 1e6:.1f} MB, extensions {used}')
+    from ..g6 import gates6
+    gates6.run(a.out, A, P0, b, base6, lay, meas, pal, spec, views, hull_spec, g, mask=mask, log=log, livery=base)
+    log('done')
+
+
+if __name__ == '__main__':
+    main()

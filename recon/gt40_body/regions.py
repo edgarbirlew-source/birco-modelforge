@@ -88,6 +88,11 @@ def build(b):
     if g2:   # G2 body: Kamm tail panel with a 3 in rounded edge, intake slot inside the side scoop
         T.update(taillight=(24.6, 22.4, 2.9, 2.9, 2.0), rear_grille=(14.2, 18.6, 6.0, 4.4, 8.0), exhaust_panel=(0.0, 18.6, 6.8, 5.0, 8.0),
                  side_intake=(-21.5, 26.0, 1.0, 3.0, 4.0), roof_scoop=(-31.0, 33.2, 4.6, 1.1, 4.0, 0.15))
+    tm = getattr(b, 'tail_map', None)
+    if tm is not None:   # G7: tail panel refitted to the photos; rear-view features keep their place on the panel
+        z0, h0, z1, h1 = tm; k = h1 / h0
+        for nm_ in ('taillight', 'rear_grille', 'exhaust_panel'):
+            cy, cz, ry, rz, p_ = T[nm_]; T[nm_] = (cy, z1 + (cz - z0) * k, ry, rz * k, p_)
     R = {
         'windshield': windshield,
         'side_glass': side_glass,
