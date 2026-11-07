@@ -1,0 +1,78 @@
+{
+ "updated": "2026-11-07T21:00Z",
+ "pilot": "Ford GT40 (Gulf livery), Drive test set 1Qurpfsz3WRU5mhRdKnlC1jsgJddDIkW9 (07_right_v2)",
+ "current_best": "gt40_g6",
+ "viewer_default": "GT40 G6 preview (interim), /workbench/gt40.html?model=gt40_g6_lod0",
+ "note": "No GT40 candidate has passed every gate AND Edgar's visual review. G6 is the viewer default because it is the latest candidate whose own gates all pass; Edgar rejected its body shape (2026-11-07 03:25Z). G7 failed Contour match and Photoreal and is withdrawn (rule R4); it stays on its branch as rollback. G4 (Photoreal fails on photo 03) and G5 (height 43.8 in, breaks R1) are withdrawn from the dropdown too. G8 is in progress against F1-F4.",
+ "candidates": [
+  {
+   "id": "gt40_g7",
+   "name": "G7 (photo-fitted body)",
+   "status": "withdrawn: gates fail (R4); rollback only",
+   "gates": "evidence/gt40_g7/gates_G6.json",
+   "photoreal": "evidence/gt40_g7/photoreal_gate.json",
+   "contour": "evidence/gt40_g7/contour_gate.json",
+   "published": false,
+   "extra": "Body 164.7 x 74.8 x 39.5 in (width +6.9%, breaks R1); orange nose/stripe from photo votes (breaks R2); body lumpy in top views."
+  },
+  {
+   "id": "gt40_g6",
+   "name": "G6 preview (interim)",
+   "status": "viewer default; shape rejected by Edgar",
+   "gates": "evidence/gt40_g6/gates_G6.json",
+   "photoreal": "evidence/gt40_g6/photoreal_gate.json",
+   "published": true,
+   "extra": "Overall 169.6 x 70.0 x 40.5 in incl. exhaust tips; body 164.5 long, 70.0 wide (within R1)."
+  },
+  {
+   "id": "gt40_g5",
+   "name": "G5 preview",
+   "status": "withdrawn: overall height 43.8 in vs 40.5 spec (raised cabin, breaks R1)",
+   "gates": "evidence/gt40_g5/gates_G5.json",
+   "photoreal": "evidence/gt40_g5/photoreal_gate.json",
+   "published": false
+  },
+  {
+   "id": "gt40_g4",
+   "name": "G4 photoreal",
+   "status": "withdrawn: Photoreal fails on photo 03 (R4)",
+   "gates": "evidence/gt40_g4/gates_G4.json",
+   "photoreal": "evidence/gt40_g4/photoreal_gate.json",
+   "published": false
+  },
+  {
+   "id": "gt40_g3",
+   "name": "G3 (clean paint reference)",
+   "status": "listed in the F-350 workbench list; clean-paint (R2) reference",
+   "gates": "evidence/gt40_g3/gates_G3.json",
+   "published": true
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "rule": "R2",
+   "title": "Orange nose and stripe paint taken from photo pixels (smudged, tree shade baked in)",
+   "state": "open, G8"
+  },
+  {
+   "id": "F2",
+   "rule": "R1",
+   "title": "Width fit to the photos at 74.8 in vs 70.0 spec; report body-only size without mirrors",
+   "state": "open, G8"
+  },
+  {
+   "id": "F3",
+   "rule": "R4",
+   "title": "G7 published with failing Contour match and Photoreal gates",
+   "state": "fixed: G7 withdrawn from the viewer (awaiting Tom recheck)"
+  },
+  {
+   "id": "F4",
+   "rule": "-",
+   "title": "Body surface lumpy in top / high 3/4 views; needs a smoothness gate",
+   "state": "open, G8"
+  }
+ ],
+ "issues_url": "https://github.com/edgarbirlew-source/birco-modelforge/issues?q=is%3Aissue+is%3Aopen+label%3Atom-qc"
+}
