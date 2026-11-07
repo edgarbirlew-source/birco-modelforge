@@ -79,6 +79,19 @@ def build(b):
             return smax(se(x, z, cx, cz, rx, rz, p), facing(np.abs(N), 1, 1, thr), k=0.3)
         return f
 
+    def side_poly(pts, thr=0.15):
+        """Convex polygon in the side view (x, z), on side-facing skin (G7 sail-panel vent)."""
+        Q = np.asarray(pts, float); c = Q.mean(0)
+        def f(P, N):
+            x, z = P[..., 0], P[..., 2]; d = None
+            for a, b_ in zip(Q, np.roll(Q, -1, 0)):
+                e = b_ - a; n = np.array([e[1], -e[0]]) / np.hypot(*e)
+                if n @ (c - a) > 0: n = -n                      # outward normal
+                di = (x - a[0]) * n[0] + (z - a[1]) * n[1]
+                d = di if d is None else np.maximum(d, di)
+            return smax(d, facing(np.abs(N), 1, 1, thr), k=0.3)
+        return f
+
     def hood_vent(P, N):
         x, y = P[..., 0], np.abs(P[..., 1])
         return smax(se(x, y, 36.5, 19.0, 3.2, 0.9, 4), facing(N, 2, 1, 0.3), k=0.2)
@@ -88,6 +101,17 @@ def build(b):
     if g2:   # G2 body: Kamm tail panel with a 3 in rounded edge, intake slot inside the side scoop
         T.update(taillight=(24.6, 22.4, 2.9, 2.9, 2.0), rear_grille=(14.2, 18.6, 6.0, 4.4, 8.0), exhaust_panel=(0.0, 18.6, 6.8, 5.0, 8.0),
                  side_intake=(-21.5, 26.0, 1.0, 3.0, 4.0), roof_scoop=(-31.0, 33.2, 4.6, 1.1, 4.0, 0.15))
+    tm = getattr(b, 'tail_map', None)
+    if tm is not None:   # G7: tail panel refitted to the photos; rear-view features keep their place on the panel
+        z0, h0, z1, h1 = tm; k = h1 / h0
+        for nm_ in ('taillight', 'rear_grille', 'exhaust_panel'):
+            cy, cz, ry, rz, p_ = T[nm_]; T[nm_] = (cy, z1 + (cz - z0) * k, ry, rz * k, p_)
+    v7 = getattr(b, 'vents7', None)
+    if v7:               # G7: side vents read off photos 03/07 (slot at the front of the scoop, sail-panel wedge)
+        T.update(side_intake=v7['slot'])
+    tf = getattr(b, 'tail_features', None)
+    if tf:               # G7: rear-view features placed and sized from the photos (recon/g7/landmarks.json)
+        T.update(tf)
     R = {
         'windshield': windshield,
         'side_glass': side_glass,
@@ -103,7 +127,7 @@ def build(b):
         'rear_grille': rear_view(*T['rear_grille']),
         'exhaust_panel': rear_view(*T['exhaust_panel']),
         'side_intake': side_view(*T['side_intake']),
-        'roof_scoop': side_view(*T['roof_scoop']),
+        'roof_scoop': side_poly(v7['sail']) if v7 else side_view(*T['roof_scoop']),
     }
     return R
 

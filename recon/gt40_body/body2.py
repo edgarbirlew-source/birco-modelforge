@@ -61,6 +61,20 @@ P_CAB = 3.0                      # greenhouse section exponent (bubble)
 K_TOP, K_SEC = 1.3, 1.1          # rounding of the top blend and of the section corners
 FLARE = 0.9                      # arch flare (raised lip around the wheel openings), inches
 SCOOP = (-21.5, 26.5, 5.0, 3.6, 2.6)   # side intake behind the door: x, z, half-length, half-height, depth
+# G7 side scoop read off photos 03/07 (close-up crops back-projected with the fitted cameras): a pocket with a steep front
+# wall at the intake slot (x -20.5), full depth back to x -29.5, fading out by x -33.5; top edge z 26.2 at the front rising
+# to 27.6 at the rear, bottom edge z 17.7; crisp top and bottom edges
+SCOOP7 = dict(xf=-20.5, xr=-33.5, ramp=4.0, zb=17.7, zt=26.2, zt_k=0.13, edge=0.6, d=2.6, wall=0.35)
+
+
+def scoop7(x, z, sc=SCOOP7, lib=np):
+    """Depth (in) of the G7 side scoop at (x, z); lib is numpy or torch."""
+    sig = lambda a: 1.0 / (1.0 + lib.exp(-a))
+    cl = (lambda a, lo, hi: lib.clamp(a, lo, hi)) if lib is not np else np.clip
+    u = cl((x - sc['xr']) / sc['ramp'], 0.0, 1.0); ramp = u * u * (3 - 2 * u)
+    zt = sc['zt'] + sc['zt_k'] * (sc['xf'] - x)                  # top edge rises towards the rear
+    band = sig((z - sc['zb']) / sc['edge']) * sig((zt - z) / sc['edge'])
+    return sc['d'] * ramp * sig((sc['xf'] - x) / sc['wall']) * band
 
 
 def _smax(a, k):

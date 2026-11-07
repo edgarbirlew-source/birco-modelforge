@@ -123,23 +123,45 @@ def headlamp(inf, body, hi, fixed=None):
     return u, dict(scale=s, gap=g, f=f, back=back, width_in=round(7.2 * s, 2), height_in=round(5.6 * s, 2))
 
 
+TAIL_R_WANT = None   # G7: lamp radius read off the photos; the lamp is then moved out of the pocket until it clears
+                     # (the refitted panel still curves 20 deg at the lamps, so the bezel stands a little proud)
+
+
 def taillight(inf, body, hi, fixed=None):
     R, c, ax, loc = pocket_frame(inf)
     r0 = 0.5 * max(np.ptp(loc[:, 0]), np.ptp(loc[:, 1])); rim = float(inf['rim'])
     ctr = c - (c @ ax - rim) * ax
     depth = float(inf['rim'] - inf['floor'])
-    def make(r):
+    def make(r, out=0.0):
         pcs = BL.taillight_unit(r, depth=min(1.6, depth - 0.7), hi=hi)
-        return unit(pcs, R, ctr - 0.35 * ax)
-    if fixed is not None: return make(fixed['r']), fixed
-    s, u, g = bisect(make, body, r0 * 0.6, r0 * 1.02)
+        return unit(pcs, R, ctr + (out - 0.35) * ax)
+    if fixed is not None: return make(fixed['r'], fixed.get('out', 0.0)), fixed
+    if TAIL_R_WANT:      # photo size first: slide the lamp outward (bezel proud of the panel) until it clears the body
+        r = float(TAIL_R_WANT)
+        try:
+            s, u, g = bisect(lambda o: make(r, o), body, 0.0, 2.5, increasing=False)
+            return u, dict(r=r, out=s, gap=g)
+        except RuntimeError:
+            print(f'  taillight: r {r:.2f} does not clear within 2.5 in proud; fitting the radius instead', flush=True)
+    try:
+        s, u, g = bisect(make, body, r0 * 0.6, r0 * 1.02)
+    except RuntimeError:                     # a shallower or tighter pocket (refitted tail): search smaller lamps
+        print(f'  taillight: r0 {r0:.2f} depth {depth:.2f} rim {rim:.2f}; retrying smaller', flush=True)
+        s, u, g = bisect(make, body, r0 * 0.25, r0 * 0.6)
     return u, dict(r=s, gap=g)
+
+
+EXHAUST_AXIS = None
 
 
 def exhaust(inf, body, hi, centres=((2.4, 17.8), (-2.4, 17.8)), d=3.3, fixed=None, proud=5.0):
     """Two tips in the exhaust panel pocket, open ends `proud` in out past the rim plane (the reference sheet's tips stand
     well clear of the tail), back ends just off the pocket floor."""
     ax = np.asarray(inf['axis'], float); rim = float(inf['rim']); floor = float(inf['floor'])
+    if EXHAUST_AXIS is not None:   # G7: tips point straight back whatever the pocket's mean normal (rim / floor re-measured)
+        ax0 = ax; ax = np.asarray(EXHAUST_AXIS, float); ax /= np.linalg.norm(ax)
+        Pl = np.asarray(inf['loop']['P']); rim = float((Pl @ ax).max()); floor = rim - float(inf['rim'] - inf['floor'])
+        print(f'  exhaust: pocket axis {np.round(ax0, 3)} -> {np.round(ax, 3)}', flush=True)
     out = {}
     for side, (y, z) in zip('LR', centres):
         R = BL.frame_from_z(ax)
@@ -149,7 +171,7 @@ def exhaust(inf, body, hi, centres=((2.4, 17.8), (-2.4, 17.8)), d=3.3, fixed=Non
             p0 = np.array([0.0, y, z]); p0 = p0 - (p0 @ ax - (rim + proud)) * ax
             return unit([('tip', V, F, 'satin_steel')], R, p0)
         if fixed is not None: out[side] = (make(fixed[f'exhaust_{side}']['back']), fixed[f'exhaust_{side}']); continue
-        s, u, g = bisect(make, body, 0.0, 1.0, increasing=False)
+        s, u, g = bisect(make, body, -2.5 if EXHAUST_AXIS is not None else 0.0, 1.0, increasing=False)
         out[side] = (u, dict(back=s, gap=g))
     return out
 
@@ -248,7 +270,7 @@ def build(A, lod, log=print, lettering=None, fixed=None):
 
     u, r = headlamp(info[('headlamp', 'L')], body, hi, fx.get('headlamp')); add('headlamp_unit_L', u); add('headlamp_unit_R', mirrored(u)); rep['headlamp'] = r
     u, r = taillight(info[('taillight', 'L')], body, hi, fx.get('taillight')); add('taillight_unit_L', u); add('taillight_unit_R', mirrored(u)); rep['taillight'] = r
-    ex = exhaust(info[('exhaust_panel', 'C')], body, hi, fixed=fx or None)
+    ex = exhaust(info[('exhaust_panel', 'C')], body, hi, fixed=fx or None, **({'centres': A.b.exhaust_centres} if getattr(A.b, 'exhaust_centres', None) else {}))
     for side, (u, r) in ex.items(): add(f'exhaust_tip_{side}', u); rep[f'exhaust_{side}'] = r
     for nm in ('louvre_outer', 'louvre_inner'):
         u, r = vent(info[(nm, 'L')], body, hi, fx.get(f'vent_{nm}')); add(f'vent_{nm}_L', u); add(f'vent_{nm}_R', mirrored(u)); rep[f'vent_{nm}'] = r

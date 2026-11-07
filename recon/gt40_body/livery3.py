@@ -107,11 +107,16 @@ def paint_points(b, P, N, meas, pal, R, seams):
     xb = float(np.median(x2[ok2])) if ok2.any() else 69.0      # vertical edge on the flank
     xfun = lambda q: np.full_like(q, xb)
     nose = (z < zfun(ay)) & (x > xfun(z)) & (x > 45)
+    if meas.get('nose_fn') is not None:         # G7: nose outline fitted to every photo's orange (recon.g7.paint7)
+        nose = meas['nose_fn'](P)
     col[nose] = O
     # one continuous centre stripe: every top surface (above mid-height) from the nose to the tail, and down the Kamm
     # tail panel to the exhaust panel
     w = meas['stripe_half_width_in']; zmid = 0.5 * (b.f['zb'](x) + b.f['zc'](x))
     ex_top = 18.6 + 5.0
+    tf = getattr(b, 'tail_features', None)
+    if tf and 'exhaust_panel' in tf:            # G7: exhaust panel placed from the photos; the stripe runs down to its top
+        ex_top = float(tf['exhaust_panel'][1] + tf['exhaust_panel'][3])
     upper = (z > zmid) | ((x < b.x_tail + 1.5) & (z > ex_top)) | (x > b.x_nose - 4.0)
     st = upper & (ay < w); col[st] = O
     pin = upper & (np.abs(ay - w) < 0.2) & ~nose & (x < 44)
