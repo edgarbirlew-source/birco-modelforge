@@ -128,6 +128,11 @@ class Fit:
             d = RD.ray_dirs(K, R, C, uv[None])[0]; s_ = (xt * RD.IN - C[0]) / d[0]
             self.lm.append((name, ob)); X0.append(((C + s_ * d) / RD.IN).numpy())
         self.lm_X = torch.tensor(np.array(X0), dtype=T, requires_grad=True); self.lm_sig = sigma_px; self.lm_ss = sigma_surf
+        pf = LM.get('_panel_flat')
+        if pf:   # the tail panel stays flat out to y_max: points just in front of the panel face must be inside the body
+            yy, zz = np.meshgrid(np.linspace(0.0, pf['y_max'], 10), np.linspace(*pf['z'], 6)); self.lm_flat = (
+                torch.tensor(yy.ravel(), dtype=torch.float64), torch.tensor(zz.ravel(), dtype=torch.float64), float(pf['dx']), float(pf['sigma']))
+        else: self.lm_flat = None
         names = [n for n, _ in self.lm]; self.lm_panel = torch.tensor([names.index(n) for n in LM.get('_panel', []) if n in names], dtype=torch.long)
         self.log(f'landmarks: {len(self.lm)} ({sum(len(o) for _, o in self.lm)} observations)')
 
@@ -147,6 +152,9 @@ class Fit:
         if len(self.lm_panel):              # tail-panel features: one upright plane, at the body's tail
             xp = X[self.lm_panel, 0]; xt = self.tb.p['x_tail'] + self.tb.r_tail * 0.3
             Ls = torch.cat([Ls, ((xp - xt) / 1.5) ** 2])
+        if self.lm_flat is not None:
+            yy, zz, dx, sg = self.lm_flat; xf = (self.tb.p['x_tail'] + dx).expand_as(yy)
+            Ls = torch.cat([Ls, (torch.clamp(self.tb.phi(xf, yy, zz), min=0) / sg) ** 2])
         return rep / n, Ls
 
     def landmark_report(self):

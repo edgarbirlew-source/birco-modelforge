@@ -26,14 +26,17 @@ def face_colours(sc, atlas):
     return np.concatenate(cols)
 
 
-def render(V, F, col, v):
+def render(V, F, col, v, FUV=None, atlas=None):
     fid = G7.face_raster(V, F, v); M = fid >= 0
     P = V * IN; n = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]); n /= np.maximum(np.linalg.norm(n, axis=1)[:, None], 1e-12)
     d = v['C'][None, :] - P[F].mean(1); d /= np.linalg.norm(d, axis=1)[:, None]
     lam = np.abs((n * d).sum(1)); key = np.clip(n @ np.array([0.3, -0.2, 0.93]), 0, 1)
     shade = 0.35 + 0.45 * lam + 0.25 * key
     img = np.full((M.shape[0], M.shape[1], 3), 235, np.uint8)
-    img[M] = np.clip(col[fid[M]] * shade[fid[M]][:, None], 0, 255).astype(np.uint8)
+    base = col[fid[M]]
+    if FUV is not None:          # paint sampled per pixel (large decimated faces would otherwise take one colour)
+        pc, _ = G7.pixel_paint(fid, V, F, FUV, v, atlas); pc = pc[M][:, ::-1]; ok = np.isfinite(pc[:, 0]); base = base.copy(); base[ok] = pc[ok]
+    img[M] = np.clip(base * shade[fid[M]][:, None], 0, 255).astype(np.uint8)
     return img, M
 
 
@@ -55,12 +58,12 @@ def label(img, text):
 def main():
     photo_dir, cut, fit_path, build_dir, out = sys.argv[1:6]; keys = sys.argv[6:]
     fit = json.load(open(fit_path)); sc, meta, atlas = G7.load_build(build_dir)
-    V, F, K = G7.model_faces(sc, atlas, meta['pal']); col = face_colours(sc, atlas)
+    V, F, K = G7.model_faces(sc, atlas, meta['pal']); col = face_colours(sc, atlas); FUV = G7.model_face_uv(sc)
     views = CT.fitted_views(photo_dir, fit, cut)
     if keys: views = [v for k in keys for v in views if k in v['file']]
     rows = []
     for v in views:
-        ph = cv2.imread(v['path']); r, M = render(V, F, col, v); tg = v['full']
+        ph = cv2.imread(v['path']); r, M = render(V, F, col, v, FUV, atlas); tg = v['full']
         iou = CT.iou(M, tg); nm = v['file'][13:-4]
         ys, xs = np.nonzero(tg | M); pad = 30
         y0, y1 = max(ys.min() - pad, 0), min(ys.max() + pad, ph.shape[0]); x0, x1 = max(xs.min() - pad, 0), min(xs.max() + pad, ph.shape[1])

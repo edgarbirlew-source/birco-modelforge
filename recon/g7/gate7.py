@@ -70,6 +70,41 @@ def model_faces(sc, atlas, pal):
     return V, F, K
 
 
+def model_face_uv(sc):
+    """Per-face corner UVs (n_faces, 3, 2) in model_faces order; NaN for faces without a painted atlas."""
+    out = []
+    for nm, mat, Vs, Fs, n, uv in sc['game_body']:
+        out.append(uv[Fs].astype(float) if (mat == 'paint' and uv is not None) else np.full((len(Fs), 3, 2), np.nan))
+    for nm, mat, Vs, Fs, src in sc['game_parts']:
+        out.append(np.full((len(Fs), 3, 2), np.nan))
+    return np.concatenate(out)
+
+
+def pixel_interp(fid, V_in, F, v):
+    """Barycentric weights of every covered pixel in its face: (ys, xs, face, w (n, 3)). Large flat faces (the
+    decimated hood, the tail face) then get their paint and 3D position per pixel, not from the face centroid."""
+    uv, _ = pose.project(V_in * IN, v['K'], v['R'], v['t'])
+    ys, xs = np.nonzero(fid >= 0); f = fid[ys, xs]
+    A, B, Cc = uv[F[f, 0]], uv[F[f, 1]], uv[F[f, 2]]; P = np.c_[xs, ys].astype(float)
+    v0, v1, v2 = B - A, Cc - A, P - A
+    d00, d01, d11 = (v0 * v0).sum(1), (v0 * v1).sum(1), (v1 * v1).sum(1); d20, d21 = (v2 * v0).sum(1), (v2 * v1).sum(1)
+    den = d00 * d11 - d01 * d01; den = np.where(np.abs(den) < 1e-12, 1e-12, den)
+    b1 = (d11 * d20 - d01 * d21) / den; b2 = (d00 * d21 - d01 * d20) / den
+    w = np.clip(np.c_[1 - b1 - b2, b1, b2], 0, 1); w /= np.maximum(w.sum(1, keepdims=True), 1e-9)
+    return ys, xs, f, w
+
+
+def pixel_paint(fid, V, F, FUV, v, atlas):
+    """Per-pixel atlas colour (BGR float, NaN off the painted skin) and per-pixel 3D point (inches)."""
+    H, W = atlas.shape[:2]; ys, xs, f, w = pixel_interp(fid, V, F, v)
+    col = np.full(fid.shape + (3,), np.nan); P3 = np.zeros(fid.shape + (3,))
+    P3[ys, xs] = (V[F[f]] * w[:, :, None]).sum(1)
+    q = (FUV[f] * w[:, :, None]).sum(1); ok = np.isfinite(q[:, 0])
+    px = np.clip((q[ok, 0] * W).astype(int), 0, W - 1); py = np.clip(((1 - q[ok, 1]) * H).astype(int), 0, H - 1)
+    col[ys[ok], xs[ok]] = atlas[py, px].astype(float)
+    return col, P3
+
+
 def face_raster(V_in, F, v, scale=1.0):
     """z-buffered face id image (-1 = background) at photo resolution."""
     w, h = v['size']; uv, z = pose.project(V_in * IN, v['K'], v['R'], v['t']); uv = uv * scale
@@ -113,7 +148,8 @@ def stats(d):
 def run(photo_dir, cut, fit_path, build_dir, out, log=print):
     os.makedirs(out, exist_ok=True); fit = json.load(open(fit_path))
     sc, meta, atlas = load_build(build_dir); pal = meta['pal']
-    V, F, K = model_faces(sc, atlas, pal); C = V[F].mean(1)
+    V, F, K = model_faces(sc, atlas, pal); C = V[F].mean(1); FUV = model_face_uv(sc)
+    O = np.array(pal['orange'], float); Bl = np.array(pal['blue'], float)
     w_stripe = float(meta['meas']['stripe_half_width_in'])
     views = CT.fitted_views(photo_dir, fit, cut)
     res = {'photos': {}, 'lines': {}, 'profiles': {}}; tiles = []
@@ -144,10 +180,11 @@ def run(photo_dir, cut, fit_path, build_dir, out, log=print):
             if d is not None: r['lines'][name] = stats(d); line_d[name].append(d)
         # paint lines
         Kimg = np.where(M, K[np.maximum(fid, 0)], -1)
+        pcol, Pf = pixel_paint(fid, V, F, FUV, v, atlas); pnt = np.isfinite(pcol[..., 0])   # per-pixel paint
+        Kimg[pnt] = np.where(np.linalg.norm(pcol[pnt] - O, axis=1) < 60, 1, np.where(np.linalg.norm(pcol[pnt] - Bl, axis=1) < 60, 0, 2))
         mo = Kimg == 1; body = (Kimg >= 0) & (Kimg <= 2)
         po = P7.orange_mask(v['path'], v['full']) & body
         mo = mo & body
-        Pf = C[np.maximum(fid, 0)]
         mb, pb = boundary(mo) & cv2.erode(body.astype(np.uint8), np.ones((7, 7), np.uint8)).astype(bool), boundary(po) & cv2.erode(body.astype(np.uint8), np.ones((7, 7), np.uint8)).astype(bool)
         x, ay, zz = Pf[..., 0], np.abs(Pf[..., 1]), Pf[..., 2]
         zones = {'nose': (x > 40) & (ay > w_stripe + 2.0),

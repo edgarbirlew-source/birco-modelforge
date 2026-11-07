@@ -142,5 +142,15 @@
   "lip_edge_L",
   "lip_edge_R"
  ],
- "_panel_doc": "These lie on the upright Kamm tail panel: held to one vertical plane at the tail (sigma 1.5 in) so the body cannot meet them with an under-tail ramp."
+ "_panel_doc": "These lie on the upright Kamm tail panel: held to one vertical plane at the tail (sigma 1.5 in) so the body cannot meet them with an under-tail ramp.",
+ "_panel_flat": {
+  "y_max": 27.0,
+  "z": [
+   12.0,
+   25.0
+  ],
+  "dx": 1.0,
+  "sigma": 0.6
+ },
+ "_panel_flat_doc": "Photo 05 (straight rear): the tail panel is flat across the grilles and lamps; it only turns forward outside the lamps (lamp outer edge |y| 29). Points 1 in in front of the panel face out to |y| 27, z 12-25, must be inside the body (one-sided, sigma 0.6 in)."
 }

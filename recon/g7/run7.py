@@ -53,9 +53,10 @@ VENTS7 = dict(slot=(-21.1, 21.9, 0.8, 4.0, 4.0),
               sail=[(-28.5, 36.4), (-36.9, 36.4), (-38.3, 34.6), (-37.0, 33.1), (-31.9, 33.4)])
 
 
-# sizes (inches) read off photo 05 (straight rear, 0.0614 in/px from the 70 in body width): lamp 90 px across,
+# sizes (inches) read off photo 05 (straight rear, 0.0614 in/px from the 70 in body width): lamp 90 px across (5.5 in
+# over the chrome bezel; lens r 2.5 + 0.25 bezel; the pocket is cut 2.85 in),
 # each grille 221 x 120 px, exhaust panel 222 x 161 px; grille centres 235 px either side of the centre line
-LAMP_R, GRILLE_HALF, PANEL_HALF, GRILLE_Y = 2.75, (6.8, 3.7), (6.8, 4.9), 14.4
+LAMP_R, GRILLE_HALF, PANEL_HALF, GRILLE_Y = 2.85, (6.8, 3.7), (6.8, 4.9), 14.4
 
 
 def tail_features(lm):
@@ -98,7 +99,8 @@ def main():
     log(f'{len(views)} photos, hashes match the manifest; fitted cameras')
     b, ws, spec = g7_body(fit)
     from ..gt40_body import regions5 as R5
-    R5.OPENINGS['roof_scoop'] = ('pocket', 3.0, 'open')   # G7 sail-panel vent: dark opening, no mesh (photos 03/07)
+    R5.OPENINGS['roof_scoop'] = ('pocket', 3.0, 'open')
+    B6.TAIL_R_WANT = 2.5                                   # lens radius; bezel outer edge = 2.75 in (photo 05)
     spec_g, sdiff = photo_targets(b, fit, spec)
     json.dump({'spec': spec, 'photo_targets': spec_g, 'photo_vs_spec': sdiff, 'fit_shape': fit['shape']},
               open(os.path.join(a.out, 'spec_used.json'), 'w'), indent=1, default=float)

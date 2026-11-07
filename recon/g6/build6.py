@@ -123,15 +123,25 @@ def headlamp(inf, body, hi, fixed=None):
     return u, dict(scale=s, gap=g, f=f, back=back, width_in=round(7.2 * s, 2), height_in=round(5.6 * s, 2))
 
 
+TAIL_R_WANT = None   # G7: lamp radius read off the photos; the lamp is then moved out of the pocket until it clears
+
+
 def taillight(inf, body, hi, fixed=None):
     R, c, ax, loc = pocket_frame(inf)
     r0 = 0.5 * max(np.ptp(loc[:, 0]), np.ptp(loc[:, 1])); rim = float(inf['rim'])
     ctr = c - (c @ ax - rim) * ax
     depth = float(inf['rim'] - inf['floor'])
-    def make(r):
+    def make(r, out=0.0):
         pcs = BL.taillight_unit(r, depth=min(1.6, depth - 0.7), hi=hi)
-        return unit(pcs, R, ctr - 0.35 * ax)
-    if fixed is not None: return make(fixed['r']), fixed
+        return unit(pcs, R, ctr + (out - 0.35) * ax)
+    if fixed is not None: return make(fixed['r'], fixed.get('out', 0.0)), fixed
+    if TAIL_R_WANT:      # photo size first: slide the lamp outward (bezel proud of the panel) until it clears the body
+        r = float(TAIL_R_WANT)
+        try:
+            s, u, g = bisect(lambda o: make(r, o), body, 0.0, 1.5, increasing=False)
+            return u, dict(r=r, out=s, gap=g)
+        except RuntimeError:
+            print(f'  taillight: r {r:.2f} does not clear within 1.5 in proud; fitting the radius instead', flush=True)
     try:
         s, u, g = bisect(make, body, r0 * 0.6, r0 * 1.02)
     except RuntimeError:                     # a shallower or tighter pocket (refitted tail): search smaller lamps
