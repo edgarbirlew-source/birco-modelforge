@@ -4,7 +4,7 @@
      lumps in the top and high three-quarter views; each curve is low-passed along x (Gaussian, `sig` stations) and the
      offset lattice is low-passed and scaled down (`disp_sig`, `disp_k`)
   2. spec: specs win on size (R1). Length set to 164.5 (ends moved symmetrically), the width scale set so the widest
-     body skin is 70.0, height capped at 40.5; wheelbase / tracks / tyres are already on spec in the fit
+     body skin is 70.0, height set to 40.5 (roof scaled); wheelbase / tracks / tyres are already on spec in the fit
   3. roughness(b): third differences of the skin along both surface directions (inches), p95; the gate compares with
      the G6 body (the current best), which G8 must not exceed by more than 10 % (R3)
 
@@ -53,11 +53,22 @@ def to_spec(fit, sig=1.5, disp_sig=1.0, disp_k=0.5, log=print):
         b, _, _ = R7.g7_body(f); w = dims(b, sh)['width']; sh['ysc'] *= SPEC['width'] / w
         if abs(w - SPEC['width']) < 0.02: break
     b, _, _ = R7.g7_body(f); dm = dims(b, sh)
-    if dm['height'] > SPEC['height']:
-        log(f"height {dm['height']:.2f} over spec: cabin roof capped"); k = SPEC['height'] / dm['height']
-        for kk in ('zcab',): sh[kk] = (np.asarray(sh[kk]) * k).tolist()
+    for _ in range(4):           # height: the roof set to the spec height (R1, issue #68), both ways
+        if abs(dm['height'] - SPEC['height']) < 0.05: break
+        log(f"height {dm['height']:.2f} vs spec {SPEC['height']}: cabin roof scaled"); k = SPEC['height'] / dm['height']
+        sh['zcab'] = (np.asarray(sh['zcab']) * k).tolist()
         b, _, _ = R7.g7_body(f); dm = dims(b, sh)
-    rep['dims_in'] = {k: round(v, 2) for k, v in dm.items()}; rep['roughness'] = roughness(b)
+    # fairness (issue #70): the fender crown curvature cf is the one global that sharpens the whole section; it is
+    # lowered (bisection) until the skin is no rougher than the current best x 1.1 (R3). It does not move the outline.
+    lim = roughness(g6_body()); lim = {k: v * 1.10 for k, v in lim.items()}; r = roughness(b)
+    if any(r[k] > lim[k] for k in r):
+        lo, hi = 0.02, sh['cf']
+        for _ in range(7):
+            sh['cf'] = (lo + hi) / 2; b, _, _ = R7.g7_body(f); r = roughness(b)
+            if all(r[k] <= lim[k] for k in r): lo = sh['cf']
+            else: hi = sh['cf']
+        sh['cf'] = lo; b, _, _ = R7.g7_body(f); rep['cf_fair'] = round(lo, 4); log(f'fender crown cf lowered to {lo:.3f} for fairness')
+    rep['dims_in'] = {k: round(v, 2) for k, v in dims(b, sh).items()}; rep['roughness'] = roughness(b)
     f['g8'] = rep; return f, b, rep
 
 

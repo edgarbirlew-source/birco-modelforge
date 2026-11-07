@@ -211,16 +211,21 @@ def main():
     proj = L1.project(b, views, occ, log=log)
     pal, pal_ev = L3.sample_palette(proj['col'].astype(np.float32), proj['seen'], log=log)
     meas = L1.measure(b, proj)
-    P, N = P7.surface_points(b); frac, wt, per = P7.votes(b, views, occ, P, N, log=log)
-    frac, wt = P7.mirror_average(P, frac, wt)
-    zo, xo, agree = P7.fit_nose(P, N, frac, wt, log=log)
-    w, prof = P7.stripe_width(P, N, frac, wt)
-    meas['nose_fn'] = P7.nose_fn(zo, xo); meas['stripe_half_width_in'] = w; b.stripe_half_width = w
-    paint_fit = {'nose_zo_knots_abs_y_in': P7.YK.tolist(), 'nose_zo_in': [round(float(v), 2) for v in zo],
-                 'nose_xo_knots_z_in': P7.ZK.tolist(), 'nose_xo_in': [round(float(v), 2) for v in xo], 'nose_vote_agreement': round(agree, 4),
-                 'stripe_half_width_in': w, 'stripe_orange_fraction_by_abs_y': [None if np.isnan(q) else round(float(q), 3) for q in prof],
-                 'points_seen_per_photo': per}
-    json.dump(paint_fit, open(os.path.join(a.out, 'paint_fit.json'), 'w'), indent=1)
+    if os.environ.get('MF_G8'):     # G8 (#67): G3 clean-paint path; nose and stripe are G3's vector curves, no photo votes
+        w = getattr(b, 'stripe_half_width', None); agree = float('nan')
+        paint_fit = {'method': 'G3 vector livery (livery3); photo orange votes not used (issue #67)', 'stripe_half_width_in': w}
+        json.dump(paint_fit, open(os.path.join(a.out, 'paint_fit.json'), 'w'), indent=1)
+    else:
+      P, N = P7.surface_points(b); frac, wt, per = P7.votes(b, views, occ, P, N, log=log)
+      frac, wt = P7.mirror_average(P, frac, wt)
+      zo, xo, agree = P7.fit_nose(P, N, frac, wt, log=log)
+      w, prof = P7.stripe_width(P, N, frac, wt)
+      meas['nose_fn'] = P7.nose_fn(zo, xo); meas['stripe_half_width_in'] = w; b.stripe_half_width = w
+      paint_fit = {'nose_zo_knots_abs_y_in': P7.YK.tolist(), 'nose_zo_in': [round(float(v), 2) for v in zo],
+                   'nose_xo_knots_z_in': P7.ZK.tolist(), 'nose_xo_in': [round(float(v), 2) for v in xo], 'nose_vote_agreement': round(agree, 4),
+                   'stripe_half_width_in': w, 'stripe_orange_fraction_by_abs_y': [None if np.isnan(q) else round(float(q), 3) for q in prof],
+                   'points_seen_per_photo': per}
+      json.dump(paint_fit, open(os.path.join(a.out, 'paint_fit.json'), 'w'), indent=1)
     pal_photo = dict(pal); pal['blue'] = R6.G6_BLUE
     log(f'palette {pal}; stripe half-width {w} in; nose agreement {agree:.3f}')
     # 2) geometry
