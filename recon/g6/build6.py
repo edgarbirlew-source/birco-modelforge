@@ -124,6 +124,7 @@ def headlamp(inf, body, hi, fixed=None):
 
 
 TAIL_R_WANT = None   # G7: lamp radius read off the photos; the lamp is then moved out of the pocket until it clears
+                     # (the refitted panel still curves 20 deg at the lamps, so the bezel stands a little proud)
 
 
 def taillight(inf, body, hi, fixed=None):
@@ -138,10 +139,10 @@ def taillight(inf, body, hi, fixed=None):
     if TAIL_R_WANT:      # photo size first: slide the lamp outward (bezel proud of the panel) until it clears the body
         r = float(TAIL_R_WANT)
         try:
-            s, u, g = bisect(lambda o: make(r, o), body, 0.0, 1.5, increasing=False)
+            s, u, g = bisect(lambda o: make(r, o), body, 0.0, 2.5, increasing=False)
             return u, dict(r=r, out=s, gap=g)
         except RuntimeError:
-            print(f'  taillight: r {r:.2f} does not clear within 1.5 in proud; fitting the radius instead', flush=True)
+            print(f'  taillight: r {r:.2f} does not clear within 2.5 in proud; fitting the radius instead', flush=True)
     try:
         s, u, g = bisect(make, body, r0 * 0.6, r0 * 1.02)
     except RuntimeError:                     # a shallower or tighter pocket (refitted tail): search smaller lamps
@@ -150,10 +151,17 @@ def taillight(inf, body, hi, fixed=None):
     return u, dict(r=s, gap=g)
 
 
+EXHAUST_AXIS = None
+
+
 def exhaust(inf, body, hi, centres=((2.4, 17.8), (-2.4, 17.8)), d=3.3, fixed=None, proud=5.0):
     """Two tips in the exhaust panel pocket, open ends `proud` in out past the rim plane (the reference sheet's tips stand
     well clear of the tail), back ends just off the pocket floor."""
     ax = np.asarray(inf['axis'], float); rim = float(inf['rim']); floor = float(inf['floor'])
+    if EXHAUST_AXIS is not None:   # G7: tips point straight back whatever the pocket's mean normal (rim / floor re-measured)
+        ax0 = ax; ax = np.asarray(EXHAUST_AXIS, float); ax /= np.linalg.norm(ax)
+        Pl = np.asarray(inf['loop']['P']); rim = float((Pl @ ax).max()); floor = rim - float(inf['rim'] - inf['floor'])
+        print(f'  exhaust: pocket axis {np.round(ax0, 3)} -> {np.round(ax, 3)}', flush=True)
     out = {}
     for side, (y, z) in zip('LR', centres):
         R = BL.frame_from_z(ax)
