@@ -23,13 +23,13 @@ table{border-collapse:collapse;width:100%;font-size:.84rem}td,th{padding:4px 6px
 </style></head><body>
 <nav><img src="/icons/icon-192.png" alt="" width="24" height="24" style="border-radius:6px;margin-right:4px"><a href="/workbench/">F-350</a><a class="on" href="/workbench/gt40.html">GT40 photoreal</a><a href="/generator/">Generator</a><a href="/uploads/">Uploads</a></nav>
 <div class="wrap">
-  <div><h1>GT40 · photoreal viewer</h1><div class="note">G5 preview (not yet "G5 real": the windshield and side glass are refitted to the photos and the pillars match the side views, but not yet the front three-quarter views): body with real thickness, A-pillars, framed glass with seals, working lamps, brakes and suspension in the wheel wells, interior. Clear-coat paint, metal wheels, see-through glass. Light it outdoors or with an owner's own photo. Enter the owner's numbers and the car rebuilds to them; their numbers win over the template. Prototype: not sent to the game.</div></div>
+  <div><h1>GT40 · photoreal viewer</h1><div class="note">G6 preview (interim, not the final "GT40 G6"): a 1.9M-triangle Blender model baked onto a 94k-triangle game model; riveted window frames, chrome headlamp units, bullet mirrors, hood pins, honeycomb deck vents, exhaust tips and deep 5-spoke wheels. Lit by a 360° outdoor photo (Poly Haven). Known issue: the body shape still does not follow the photos (fender peaks, rear haunches, tail); G7 refits it. The G5 preview is still in the list. Prototype: not sent to the game.</div></div>
   <div class="grid">
     <div class="card">
       <canvas id="view"></canvas>
       <div class="row" style="margin-top:8px">
-        <select id="model"><option value="gt40_g5_lod0">GT40 G5 preview</option><option value="gt40_g5_lod1">GT40 G5 preview, LOD1</option><option value="gt40_g5_lod2">GT40 G5 preview, LOD2</option><option value="gt40_g4_lod0">GT40 G4 photoreal</option><option value="gt40_g4_lod1">GT40 G4 photoreal, LOD1</option><option value="gt40_g4_lod2">GT40 G4 photoreal, LOD2</option></select>
-        <button id="L_sky" class="on">Outdoor light</button><button id="L_studio">Studio</button>
+        <select id="model"><option value="gt40_g6_lod0">GT40 G6 preview (interim)</option><option value="gt40_g5_lod0">GT40 G5 preview</option><option value="gt40_g5_lod1">GT40 G5 preview, LOD1</option><option value="gt40_g5_lod2">GT40 G5 preview, LOD2</option><option value="gt40_g4_lod0">GT40 G4 photoreal</option><option value="gt40_g4_lod1">GT40 G4 photoreal, LOD1</option><option value="gt40_g4_lod2">GT40 G4 photoreal, LOD2</option></select>
+        <button id="L_sky" class="on">Outdoor light</button><select id="L_hdri" title="Outdoor photo environment (Poly Haven, CC0)"><option value="forest_slope_1k">Outdoor: forest slope</option><option value="san_giuseppe_bridge_2k">Outdoor: bridge, sunny</option><option value="">Outdoor: physical sky</option></select><button id="L_studio">Studio</button>
         <select id="L_photo"><option value="">Owner photo light…</option></select>
         <label class="row" style="gap:4px"><input type="file" id="upload" accept="image/*" style="max-width:190px"></label>
       </div>
@@ -40,7 +40,7 @@ table{border-collapse:collapse;width:100%;font-size:.84rem}td,th{padding:4px 6px
       </div>
       <div class="row" style="margin-top:6px" id="lampbar">
         <button id="B_lights">Lights</button><button id="B_brake">Brake</button><button id="B_turn">Turn signal</button><button id="B_night">Day / Night</button>
-        <span class="note" id="lampnote">Lamps: G5 only.</span>
+        <span class="note" id="lampnote">Lamps: G5 and G6.</span>
       </div>
       <div id="status" class="note mono" style="margin-top:6px">Loading…</div>
     </div>
@@ -65,6 +65,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Sky } from 'three/addons/objects/Sky.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
@@ -100,6 +101,16 @@ const skyScene=new THREE.Scene();skyScene.add(sky);
 const groundCol=new THREE.Mesh(new THREE.CircleGeometry(400,64),new THREE.MeshStandardMaterial({color:0x8d8a84,roughness:0.95}));groundCol.rotation.x=-Math.PI/2;groundCol.position.y=-0.01;skyScene.add(groundCol);
 skyScene.add(new THREE.HemisphereLight(0xffffff,0x555555,1.0));
 const envSky=pm.fromScene(skyScene,0.0).texture;
+// outdoor photo environment: a 360° HDRI from Poly Haven (CC0) lights the car, gives the clear coat its reflections and
+// is the background; the sun light (for the cast shadow) is put where the HDRI's brightest patch is.
+const HDRI={};let envOut=null;const hsel=document.getElementById('L_hdri');
+function hdriSun(t){const {data,width:w,height:h}=t.image;let best=-1,bi=0;for(let y=0;y<h/2;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4,l=data[i]*0.2126+data[i+1]*0.7152+data[i+2]*0.0722;if(l>best){best=l;bi=y*w+x;}}
+  const px=bi%w,py=Math.floor(bi/w),el=(0.5-(py+0.5)/h)*Math.PI,ph=((px+0.5)/w-0.5)*2*Math.PI;return new THREE.Vector3(Math.cos(el)*Math.cos(ph),Math.max(0.25,Math.sin(el)),Math.cos(el)*Math.sin(ph)).normalize();}
+async function useHdri(name){if(!name){envOut=null;sun.position.copy(sunDir).multiplyScalar(12);if(lightMode==='sky')setLight('sky');return;}
+  if(!HDRI[name]){st.textContent='Loading outdoor light…';const t=await new RGBELoader().setDataType(THREE.FloatType).loadAsync('data/hdri/'+name+'.hdr');t.mapping=THREE.EquirectangularReflectionMapping;
+    HDRI[name]={tex:t,env:pm.fromEquirectangular(t).texture,sun:hdriSun(t)};}
+  envOut=HDRI[name];sun.position.copy(envOut.sun).multiplyScalar(12);if(lightMode==='sky')setLight('sky');if(root)st.textContent=st.dataset.info||'';}
+hsel.onchange=()=>useHdri(hsel.value).catch(e=>st.textContent='Could not load the outdoor light: '+e.message);
 const envStudio=pm.fromScene(new RoomEnvironment(),0.04).texture;
 const sun=new THREE.DirectionalLight(0xfff4e6,3.0);sun.position.copy(sunDir).multiplyScalar(12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:40});sun.shadow.radius=6;sun.shadow.blurSamples=16;sun.shadow.bias=-0.0004;scene.add(sun);
@@ -116,7 +127,8 @@ let lightMode='sky',photoTex=null;
 function setLight(m,tex){if(typeof LS!=='undefined'&&LS.night&&m!=='night'){LS.night=false;scene.remove(nightAmb);setTimeout(updateLamps);}lightMode=m;for(const id of ['L_sky','L_studio'])document.getElementById(id).classList.toggle('on',id==='L_'+m);
   if(m!=='photo'){lp.value='';photoCam(null);}
   scene.backgroundBlurriness=0;
-  if(m==='sky'){scene.environment=envSky;scene.background=envSky;ground.material=ground.userData.mat||ground.material;ground.visible=true;sun.intensity=2.4;R.toneMappingExposure=0.5;}
+  if(m==='sky'&&envOut){scene.environment=envOut.env;scene.background=envOut.tex;scene.backgroundBlurriness=0.0;ground.material=ground.userData.mat||ground.material;ground.visible=true;sun.intensity=2.0;R.toneMappingExposure=0.85;}
+  else if(m==='sky'){scene.environment=envSky;scene.background=envSky;ground.material=ground.userData.mat||ground.material;ground.visible=true;sun.intensity=2.4;R.toneMappingExposure=0.5;}
   else if(m==='studio'){scene.environment=envStudio;scene.background=new THREE.Color(0xd9d8d3);ground.visible=true;sun.intensity=1.2;R.toneMappingExposure=1.0;}
   else if(m==='photo'){tex.colorSpace=THREE.SRGBColorSpace;const eq=tex.clone();eq.mapping=THREE.EquirectangularReflectionMapping;eq.needsUpdate=true;
     scene.environment=pm.fromEquirectangular(eq).texture;scene.background=tex;   // the photo itself behind the car (the car is painted out of it)
@@ -139,14 +151,14 @@ const aoBox=document.getElementById('ao');
 function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);comp.setSize(w,h);cam.aspect=photoAspect||w/h;cam.updateProjectionMatrix();}
 new ResizeObserver(size).observe(cv);
 
-let root=null,meshes=[],paintMat=null;const cache={};
+let root=null,meshes=[],paintMat=null,curId='';const cache={};
 const U={uOn:{value:0},uRef:{value:new THREE.Color()},uNew:{value:new THREE.Color()},uMetal:{value:0}};
 function hookPaint(mat){mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uOn;uniform vec3 uRef;uniform vec3 uNew;uniform float uMetal;float gPaintW=0.0;')
    .replace('#include <map_fragment>','#include <map_fragment>\nif(uOn>0.5){float d=distance(diffuseColor.rgb,uRef);gPaintW=1.0-smoothstep(0.03,0.12,d);diffuseColor.rgb=mix(diffuseColor.rgb,uNew,gPaintW);}')
    .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,uMetal,gPaintW);');};mat.needsUpdate=true;}
 async function load(id){
-  st.textContent='Loading '+id+'…';
+  st.textContent='Loading '+id+'…';curId=id;
   if(!cache[id]){const r=await fetch('data/'+id+'.glb');if(!r.ok)throw new Error(id+': '+r.status);cache[id]=await new GLTFLoader().parseAsync(await r.arrayBuffer(),'');}
   if(root)scene.remove(root);root=cache[id].scene.clone(true);meshes=[];paintMat=null;
   root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.geometry=o.geometry.clone();o.userData.P0=o.geometry.attributes.position.array.slice();
@@ -155,7 +167,7 @@ async function load(id){
   scene.add(root);applySpec(readSpec());collectLamps();
   {const bb=new THREE.Box3().setFromObject(root);cs.scale.set((bb.max.z-bb.min.z)*1.12,(bb.max.x-bb.min.x)*1.06,1);cs.rotation.z=Math.PI/2;cs.position.set((bb.max.x+bb.min.x)/2,0.003,(bb.max.z+bb.min.z)/2);}
   let tris=0;for(const m of meshes)tris+=(m.geometry.index?m.geometry.index.count:m.geometry.attributes.position.count)/3;
-  st.textContent=`${id.replace(/_/g,' ')} · ${Math.round(tris).toLocaleString()} triangles · ${R.capabilities.isWebGL2?'WebGL2':'WebGL1'}`;
+  st.textContent=st.dataset.info=`${id.replace(/_/g,' ')} · ${Math.round(tris).toLocaleString()} triangles · ${R.capabilities.isWebGL2?'WebGL2':'WebGL1'}`;
 }
 function readSpec(){const s={};for(const k in TEMPLATE)s[k]=+document.getElementById('f_'+k).value;s.paint=ps.value;s.hex=document.getElementById('hex').value;s.metallic=document.getElementById('metal').checked;
   s.mods=document.getElementById('mods').value.split('\n').map(x=>x.trim()).filter(Boolean);return s;}
@@ -177,7 +189,7 @@ function applySpec(s){if(!root)return;
     m.geometry.attributes.position.needsUpdate=true;if(N)m.geometry.attributes.normal.needsUpdate=true;m.geometry.computeBoundingBox();m.geometry.computeBoundingSphere();}
   // paint: owner colour replaces the template's Gulf blue (decals and stripe stay); metallic flake raises metalness
   if(paintMat){const p=PAINTS[s.paint]||PAINTS.custom;const on=s.paint!=='gulf_livery';U.uOn.value=on?1:0;
-    U.uRef.value.set('#6ab5de');U.uNew.value.set(s.hex);U.uMetal.value=s.metallic?0.55:0;}
+    U.uRef.value.set(curId.includes('g6')?'#4ea3de':'#6ab5de');/* the model's own Gulf blue (G6: deeper, under the clear coat) */U.uNew.value.set(s.hex);U.uMetal.value=s.metallic?0.55:0;}
   measure(s);}
 function measure(s){const b=new THREE.Box3();const wb={};for(const m of meshes){if(/^wheel_/.test(m.name)){const k=m.name.slice(6,8);(wb[k]=wb[k]||new THREE.Box3()).expandByObject(m);}
   else if(/^(body_paint|body_lip|paint)/.test(m.name)||(!/^(body_|cabin_|glass_|headlamp|driving|taillight|mesh_|slats_|caliper|upright|wishbones|coilover|halfshaft|transaxle)/.test(m.name)&&!/mirror|exhaust|interior/.test(m.name)))b.expandByObject(m);}
@@ -204,11 +216,11 @@ const nightAmb=new THREE.HemisphereLight(0x5a6c9a,0x101010,0.9);
 function collectLamps(){lampMats=[];const seen=new Set();for(const m of meshes){const mt=m.material;if(mt&&mt.userData&&mt.userData.lamp&&!seen.has(mt)){seen.add(mt);lampMats.push(mt);}}
   for(const l of lampLights){l.parent&&l.parent.remove(l);}lampLights=[];
   const at=(re)=>meshes.filter(m=>re.test(m.name)).map(m=>{const b=new THREE.Box3().setFromObject(m);return b.getCenter(new THREE.Vector3());});
-  for(const p of at(/^(headlamp|driving_lamp)_bulb/)){const L=new THREE.SpotLight(0xfff2dc,0,40,THREE.MathUtils.degToRad(26),0.45,1.6);L.position.copy(p).add(new THREE.Vector3(0.05,0,0));
+  for(const p of at(/^(headlamp|driving_lamp)_bulb|^headlamp_unit_[LR]__lamp_head_bulb/)){const L=new THREE.SpotLight(0xfff2dc,0,40,THREE.MathUtils.degToRad(26),0.45,1.6);L.position.copy(p).add(new THREE.Vector3(0.05,0,0));
     L.target.position.copy(p).add(new THREE.Vector3(6,-0.75,0));L.userData.k='head';scene.add(L,L.target);lampLights.push(L);}
-  for(const p of at(/^taillight_bulb/)){const L=new THREE.PointLight(0xff1a08,0,3,2);L.position.copy(p).add(new THREE.Vector3(-0.35,0,0));L.userData.k='tail';scene.add(L);lampLights.push(L);
+  for(const p of at(/^taillight_bulb|^taillight_unit_[LR]__lamp_tail_lens/)){const L=new THREE.PointLight(0xff1a08,0,3,2);L.position.copy(p).add(new THREE.Vector3(-0.35,0,0));L.userData.k='tail';scene.add(L);lampLights.push(L);
     const T=new THREE.PointLight(0xff6a00,0,3,2);T.position.copy(p).add(new THREE.Vector3(-0.35,0.04,0));T.userData.k='turn';scene.add(T);lampLights.push(T);}
-  document.getElementById('lampnote').textContent=lampMats.length?'':'This model has no working lamps (G5 only).';updateLamps();}
+  document.getElementById('lampnote').textContent=lampMats.length?'':'This model has no working lamps (G5 and G6 only).';updateLamps();}
 function updateLamps(){const night=LS.night;
   for(const mt of lampMats){const e=mt.userData,g=e.glow||[1,1,1];let s=0;
     if(e.lamp==='head'&&LS.lights)s=e.strength_on;
@@ -228,7 +240,7 @@ document.getElementById('B_brake').onclick=()=>{LS.brake=!LS.brake;updateLamps()
 document.getElementById('B_turn').onclick=()=>{LS.turn=!LS.turn;blinkOn=true;updateLamps();};
 document.getElementById('B_night').onclick=()=>setNight(!LS.night);
 setInterval(()=>{if(LS.turn){blinkOn=!blinkOn;updateLamps();}},380);   // ~80 flashes a minute
-setLight('sky');size();view('front34');
+setLight('sky');size();view('front34');useHdri(hsel.value).catch(e=>console.warn('hdri',e));
 (function loop(){requestAnimationFrame(loop);ctl.update();if(aoBox.checked&&lightMode!=='photo')comp.render();else R.render(scene,cam);})();   // no GTAO in photo mode: it breaks up with the photos' long telephoto lenses
 const q=new URLSearchParams(location.search).get('model');if(q&&[...document.getElementById('model').options].some(o=>o.value===q))document.getElementById('model').value=q;
 load(document.getElementById('model').value).catch(e=>st.textContent='Could not load the model: '+e.message);
