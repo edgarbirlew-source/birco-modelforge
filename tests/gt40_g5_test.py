@@ -23,7 +23,7 @@ def ok(name, cond, detail=''):
 fx = json.load(open(os.path.join(ROOT, 'fixtures/gt40/g4_livery_layout.json')))
 pal = {k: tuple(v) for k, v in fx['palette'].items()}; meas = fx['layout']
 spec, _ = OW.merge(None); tw = OW.template_wheel_specs_for(spec); ws = OW.wheel_specs(spec)
-b = body2.Body2(crease=run4.CREASE, wheel_specs=tw); b.g3 = True; b.g4 = True; b.wheel_specs = ws; b.stripe_half_width = meas['stripe_half_width_in']
+b = body2.Body2(cab=body2.CAB5, crease=run4.CREASE, wheel_specs=tw); b.g3 = True; b.g4 = True; b.wheel_specs = ws; b.stripe_half_width = meas['stripe_half_width_in']
 A = B5.Assembly(b, log=lambda s: None)
 L = {lod: A.build(lod) for lod in (2, 1, 0)}; P = L[0]
 counts = {k: sum(len(v['mesh'].faces) for v in Q.values()) for k, Q in L.items()}; names = {k: list(Q) for k, Q in L.items()}
@@ -34,7 +34,7 @@ wm = {k[6:]: v['mesh'] for k, v in P.items() if v['kind'] == 'wheel'}
 g = G5.symmetry(P['body']['mesh'], wm); ok('A12 left/right symmetric', g['pass'], g['mirror_to_surface_in'])
 bt = P['body']['mesh']; lab = np.asarray(P['body']['labels'])
 mir = np.unique(bt.faces[np.isin(lab, [B5.LID5['mirror'], B5.LID5['mirror_glass']])]); keep = np.setdiff1d(np.arange(len(bt.vertices)), mir)
-g = run4.measurements(spec, bt, {'body': bt.vertices[keep]}, wm); ok('A13 measurements within 3% of the spec', g['pass'], {k: v['diff_pct'] for k, v in g['rows'].items()})
+g = run4.measurements(dict(spec, height=body2.ROOF5), bt, {'body': bt.vertices[keep]}, wm); ok('A13 measurements within 3% of the spec', g['pass'], {k: v['diff_pct'] for k, v in g['rows'].items()})
 ok('A14 parts present: glass + seals, 3 lamp assemblies, mesh, slats, tips, brakes, suspension, cabin, underbody',
    all(any(k.startswith(p) for k in P) for p in ('glass_windshield', 'glass_side_glass', 'glass_windshield_seal', 'headlamp_cover', 'headlamp_reflector', 'headlamp_bulb',
                                                  'driving_lamp_lens', 'taillight_red', 'taillight_turn', 'mesh_', 'slats_', 'exhaust_tips', 'caliper_', 'upright_',
