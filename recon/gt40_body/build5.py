@@ -23,7 +23,11 @@ LID5 = {k: i for i, k in enumerate(LABELS5)}
 PAINTED = ('paint', 'lip', 'edge')
 LOD5 = {0: dict(ns=150, nu=132, wheel_seg=24, h=0.6, grooves=True, detail=2, glass_in=2.6, glass_edge=0.7, simplify=0.011),
         1: dict(ns=104, nu=92, wheel_seg=22, h=0.9, grooves=True, detail=1, glass_in=3.0, glass_edge=0.9, simplify=0.015),
-        2: dict(ns=66, nu=58, wheel_seg=16, h=1.3, grooves=False, detail=0, glass_in=4.5, glass_edge=1.3, simplify=0.03)}
+        2: dict(ns=66, nu=58, wheel_seg=16, h=1.3, grooves=False, detail=0, glass_in=4.5, glass_edge=1.3, simplify=0.03),
+        # G6 game LOD: LOD0 with a coarser flat-area simplify (the bake carries the surface detail)
+        'g6': dict(ns=150, nu=132, wheel_seg=24, h=0.6, grooves=True, detail=2, glass_in=2.6, glass_edge=0.7, simplify=0.02),
+        # G6 high-detail source for baking and stills (not a game LOD): dense skin, fine opening walls, no simplify
+        'hi': dict(ns=1100, nu=940, wheel_seg=96, h=0.15, grooves=True, detail=2, glass_in=0.8, glass_edge=0.2, simplify=0.0)}
 SKIN = 0.35
 CLEAR = 0.06
 CAB_X = (-13.0, 31.8)
@@ -197,14 +201,14 @@ class Assembly:
                 for path, closed in paths:
                     yc = float(path['P'][:, 1].mean())
                     if yc < -0.5: continue                        # right-hand shut lines: the left ones mirrored
-                    sp_ = SF.simplify_path(path, tol=0.03, closed=closed, hmax=3.0 if lod == 0 else 5.0)
+                    sp_ = SF.simplify_path(path, tol=0.03, closed=closed, hmax={0: 3.0, 'g6': 3.0, 'hi': 0.6}.get(lod, 5.0))
                     g = SF.groove_cutter(sp_, closed=closed)
                     V, T, _ = _mesh(g); gm = SF.to_manifold(V[:, :3], T, np.full(len(T), LID5['gap']), np.full((len(V), 2), -1.0))
                     gl.append(gm)
                     if yc > 0.5: gl.append(gm.mirror([0, 1, 0]))
             body = body - mf.Manifold.batch_boolean(gl, mf.OpType.Add)
             log(f'  LOD{lod}: {len(gl)} panel-gap grooves')
-        body = body + mirrors()
+        if not getattr(self, 'no_mirrors', False): body = body + mirrors()      # G6 fits its own chrome mirrors
         n0 = body.num_tri(); body = body.simplify(p['simplify'])      # merges flat / near-flat triangles (floor, cabin)
         if body.status() != mf.Error.NoError: raise RuntimeError(f'body: {body.status()}')
         log(f'  LOD{lod}: body simplified {n0} -> {body.num_tri()} triangles (tolerance {p["simplify"]} in)')

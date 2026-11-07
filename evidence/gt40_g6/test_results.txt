@@ -1,0 +1,85 @@
+PASS A headlamp x1.0 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 688, 'pieces': 4, 'volume_in3': 47.283, 'mats': ['chrome', 'lamp_glass', 'chrome_dark', 'bulb']}
+PASS A headlamp x1.0 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 6408, 'pieces': 4, 'volume_in3': 48.826, 'mats': ['chrome', 'lamp_glass', 'chrome_dark', 'bulb']}
+PASS A headlamp x1.0: high-detail version is denser {False: 688, True: 6408}
+PASS A headlamp x1.5 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 688, 'pieces': 4, 'volume_in3': 124.533, 'mats': ['chrome', 'lamp_glass', 'chrome_dark', 'bulb']}
+PASS A headlamp x1.5 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 6408, 'pieces': 4, 'volume_in3': 128.252, 'mats': ['chrome', 'lamp_glass', 'chrome_dark', 'bulb']}
+PASS A headlamp x1.5: high-detail version is denser {False: 688, True: 6408}
+PASS A headlamp x0.67 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 688, 'pieces': 4, 'volume_in3': 18.815, 'mats': ['chrome', 'lamp_glass', 'chrome_dark', 'bulb']}
+PASS A headlamp x0.67 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 6408, 'pieces': 4, 'volume_in3': 19.48, 'mats': ['chrome', 'lamp_glass', 'chrome_dark', 'bulb']}
+PASS A headlamp x0.67: high-detail version is denser {False: 688, True: 6408}
+PASS A taillight x1.0 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 884, 'pieces': 4, 'volume_in3': 17.851, 'mats': ['chrome', 'lens_amber', 'lens_red']}
+PASS A taillight x1.0 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 23524, 'pieces': 4, 'volume_in3': 18.592, 'mats': ['chrome', 'lens_amber', 'lens_red']}
+PASS A taillight x1.0: high-detail version is denser {False: 884, True: 23524}
+PASS A taillight x1.5 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 884, 'pieces': 4, 'volume_in3': 39.99, 'mats': ['chrome', 'lens_amber', 'lens_red']}
+PASS A taillight x1.5 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 23524, 'pieces': 4, 'volume_in3': 41.737, 'mats': ['chrome', 'lens_amber', 'lens_red']}
+PASS A taillight x1.5: high-detail version is denser {False: 884, True: 23524}
+PASS A taillight x0.67 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 884, 'pieces': 4, 'volume_in3': 8.09, 'mats': ['chrome', 'lens_amber', 'lens_red']}
+PASS A taillight x0.67 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 23524, 'pieces': 4, 'volume_in3': 8.401, 'mats': ['chrome', 'lens_amber', 'lens_red']}
+PASS A taillight x0.67: high-detail version is denser {False: 884, True: 23524}
+PASS A mirror x1.0 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 550, 'pieces': 2, 'volume_in3': 25.244, 'mats': ['chrome', 'mirror_glass']}
+PASS A mirror x1.0 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 5300, 'pieces': 1, 'volume_in3': 26.113, 'mats': ['chrome', 'mirror_glass']}
+PASS A mirror x1.0: high-detail version is denser {False: 550, True: 5300}
+PASS A mirror x1.5 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 568, 'pieces': 1, 'volume_in3': 78.597, 'mats': ['chrome', 'mirror_glass']}
+PASS A mirror x1.5 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 5244, 'pieces': 1, 'volume_in3': 81.416, 'mats': ['chrome', 'mirror_glass']}
+PASS A mirror x1.5: high-detail version is denser {False: 568, True: 5244}
+PASS A mirror x0.67 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 564, 'pieces': 2, 'volume_in3': 9.183, 'mats': ['chrome', 'mirror_glass']}
+PASS A mirror x0.67 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 5386, 'pieces': 2, 'volume_in3': 9.532, 'mats': ['chrome', 'mirror_glass']}
+PASS A mirror x0.67: high-detail version is denser {False: 564, True: 5386}
+PASS A hood_pin x1.0 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 210, 'pieces': 1, 'volume_in3': 0.184, 'mats': ['chrome']}
+PASS A hood_pin x1.0 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 2152, 'pieces': 2, 'volume_in3': 0.215, 'mats': ['chrome']}
+PASS A hood_pin x1.0: high-detail version is denser {False: 210, True: 2152}
+PASS A hood_pin x1.5 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 210, 'pieces': 1, 'volume_in3': 0.621, 'mats': ['chrome']}
+PASS A hood_pin x1.5 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 2152, 'pieces': 2, 'volume_in3': 0.726, 'mats': ['chrome']}
+PASS A hood_pin x1.5: high-detail version is denser {False: 210, True: 2152}
+PASS A hood_pin x0.67 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 210, 'pieces': 1, 'volume_in3': 0.055, 'mats': ['chrome']}
+PASS A hood_pin x0.67 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 2152, 'pieces': 2, 'volume_in3': 0.065, 'mats': ['chrome']}
+PASS A hood_pin x0.67: high-detail version is denser {False: 210, True: 2152}
+PASS A exhaust_tip x1.0 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 280, 'pieces': 1, 'volume_in3': 6.655, 'mats': ['satin_steel']}
+PASS A exhaust_tip x1.0 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 2688, 'pieces': 1, 'volume_in3': 6.834, 'mats': ['satin_steel']}
+PASS A exhaust_tip x1.0: high-detail version is denser {False: 280, True: 2688}
+PASS A exhaust_tip x1.5 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 280, 'pieces': 1, 'volume_in3': 14.945, 'mats': ['satin_steel']}
+PASS A exhaust_tip x1.5 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 2688, 'pieces': 1, 'volume_in3': 15.292, 'mats': ['satin_steel']}
+PASS A exhaust_tip x1.5: high-detail version is denser {False: 280, True: 2688}
+PASS A exhaust_tip x0.67 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 280, 'pieces': 1, 'volume_in3': 2.996, 'mats': ['satin_steel']}
+PASS A exhaust_tip x0.67 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 2688, 'pieces': 1, 'volume_in3': 3.093, 'mats': ['satin_steel']}
+PASS A exhaust_tip x0.67: high-detail version is denser {False: 280, True: 2688}
+PASS A mesh_vent x1.0 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 172, 'pieces': 1, 'volume_in3': 5.402, 'mats': ['black_satin', 'black_mesh']}
+PASS A mesh_vent x1.0 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 2208, 'pieces': 1, 'volume_in3': 5.418, 'mats': ['black_satin', 'black_mesh']}
+PASS A mesh_vent x1.0: high-detail version is denser {False: 172, True: 2208}
+PASS A mesh_vent x1.5 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 172, 'pieces': 1, 'volume_in3': 10.818, 'mats': ['black_satin', 'black_mesh']}
+PASS A mesh_vent x1.5 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 5232, 'pieces': 1, 'volume_in3': 10.469, 'mats': ['black_satin', 'black_mesh']}
+PASS A mesh_vent x1.5: high-detail version is denser {False: 172, True: 5232}
+PASS A mesh_vent x0.67 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 172, 'pieces': 1, 'volume_in3': 2.785, 'mats': ['black_satin', 'black_mesh']}
+PASS A mesh_vent x0.67 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 920, 'pieces': 1, 'volume_in3': 2.962, 'mats': ['black_satin', 'black_mesh']}
+PASS A mesh_vent x0.67: high-detail version is denser {False: 172, True: 920}
+PASS A wheel x1.0 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 3944, 'pieces': 1, 'volume_in3': 2910.099, 'mats': ['polished_alu', 'wheel_paint', 'chrome', 'rubber']}
+PASS A wheel x1.0 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 54356, 'pieces': 1, 'volume_in3': 2915.393, 'mats': ['polished_alu', 'wheel_paint', 'chrome', 'rubber']}
+PASS A wheel x1.0: high-detail version is denser {False: 3944, True: 54356}
+PASS A wheel x1.5 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 4104, 'pieces': 1, 'volume_in3': 10184.102, 'mats': ['polished_alu', 'wheel_paint', 'chrome', 'rubber']}
+PASS A wheel x1.5 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 59252, 'pieces': 1, 'volume_in3': 10234.048, 'mats': ['polished_alu', 'wheel_paint', 'chrome', 'rubber']}
+PASS A wheel x1.5: high-detail version is denser {False: 4104, True: 59252}
+PASS A wheel x0.67 game: closed solids, seated on each other (no loose piece), materials kept {'tris': 3942, 'pieces': 1, 'volume_in3': 822.95, 'mats': ['polished_alu', 'wheel_paint', 'chrome', 'rubber']}
+PASS A wheel x0.67 hi: closed solids, seated on each other (no loose piece), materials kept {'tris': 52760, 'pieces': 1, 'volume_in3': 818.369, 'mats': ['polished_alu', 'wheel_paint', 'chrome', 'rubber']}
+PASS A wheel x0.67: high-detail version is denser {False: 3942, True: 52760}
+PASS A third-party assets: CC0 / CC-BY only, every file present ['polyhaven/forest_slope_1k.hdr', 'polyhaven/san_giuseppe_bridge_2k.hdr']
+PASS B every part is a closed solid 
+PASS B no overlaps: no two parts share volume or come within 1 mm (0.04 in) 
+PASS B no floating parts: every piece attached (within 0.1 in) to the body, directly or through parts 
+PASS B orphan test: no disconnected piece under 50 cm^2 unless on the approved small-part list 
+PASS B glass never touches glass: windshield and side glass held apart by the A-pillar (>= 2.5 in) 
+PASS B A-pillars 2.5-3 in wide on both sides, cowl to roof 
+PASS B roof sits on the pillars: body material at both A-pillars and behind the side glass at every height, body one solid 
+PASS B intakes and vents at least 6 in deep, mesh / slats set back inside 
+PASS B measurements within 3% of the spec (owner numbers win over the template) 
+PASS B left/right symmetric (mirrored body vertices lie on the body surface) 
+PASS B silhouette shape within 3% of the photos, all 8 positions (12 photos) 
+PASS B no baked lighting: each paint colour is one solid value across the body (AO lives in the occlusion map) 
+PASS B stripe continuous nose -> roof -> tail (no breaks on painted surface) 
+PASS B decals sharp at close zoom (vector-drawn; edge <= 0.1 in) 
+PASS B checker test: even paint mapping on every panel (square, unsheared texels of one size; no stretch) 
+PASS B game model under 100k triangles (counted in the exported GLB) 
+PASS B every G6 part and material in the game GLB 
+PASS B third-party assets: every file recorded, licence CC0 or CC-BY only 
+PASS B photo colour match (dE2000 <= 6 on every photo) [4.24, 2.6, 0.8, 1.83, 2.27, 3.29, 3.97, 3.6]
+PASS B Enthusiast close-up sheet written 
+84/84 passed

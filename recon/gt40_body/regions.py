@@ -29,6 +29,7 @@ def facing(n, axis, sign, thr):
 def build(b):
     """Return {name: phi(P, N)} for body b (uses its profile curves for the beltline and roof)."""
     zf = b.f['zf']; zc = b.f['zc']; g2 = getattr(b, 'kind', 'G1') == 'G2'; g3 = getattr(b, 'g3', False)
+    g6 = getattr(b, 'g6', False)    # G6: deck vents as photos 04 / 05 and the reference sheet: the inner pair sits on the stripe
     stripe_w = getattr(b, 'stripe_half_width', 7.5)
 
     def windshield(P, N):
@@ -91,8 +92,8 @@ def build(b):
         'windshield': windshield,
         'side_glass': side_glass,
         'rear_glass': rear_glass,
-        'louvre_outer': louvre(-38.5, 10.4, 3.0, 3.1) if not g3 else louvre(-39.5, stripe_w + 8.6, 3.0, 2.4),
-        'louvre_inner': louvre(-38.5, 2.7, 3.0, 2.1) if not g3 else louvre(-39.5, stripe_w + 3.3, 3.0, 1.9),
+        'louvre_outer': louvre(-38.5, 10.4, 3.0, 3.1) if not g3 else louvre(-39.5, 11.6, 3.0, 3.4) if g6 else louvre(-39.5, stripe_w + 8.6, 3.0, 2.4),
+        'louvre_inner': louvre(-38.5, 2.7, 3.0, 2.1) if not g3 else louvre(-39.5, 2.85, 3.0, 2.25) if g6 else louvre(-39.5, stripe_w + 3.3, 3.0, 1.9),
         'headlamp': front_view(25.0, 23.4, 6.2, 4.4, 4.0, 64.0, 0.30),
         'driving_lamp': front_view(27.0, 12.2, 2.6, 2.6, 2.0, 66.0, 0.25),
         'grille': front_view(0.0, 9.3, 16.5, 3.3, 8.0, 70.0, 0.25),
