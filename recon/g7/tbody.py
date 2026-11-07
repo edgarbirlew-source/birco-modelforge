@@ -208,8 +208,7 @@ class TBody:
             r = torch.sqrt((x - cx) ** 2 + (z - (cz + 0.6)) ** 2 + 1e-9)
             up = torch.clamp((z - (cz - 3.0)) / 4.0, 0, 1)
             w = w + p['flare'] * torch.exp(-((r - ra) / 1.7) ** 2) * up
-        sx, sz, lx, lz, d = self.scoop
-        w = w - d * torch.exp(-((x - sx) / lx) ** 4 - ((z - sz) / lz) ** 4)
+        w = w - B2.scoop7(x, z, lib=torch)
         return w
 
     def phi_sec(self, x, y, z):
@@ -333,6 +332,5 @@ class G7Body(B2.Body2):
             r = np.hypot(x - c[0], z - (c[2] + 0.6))
             up = np.clip((z - (c[2] - 3.0)) / 4.0, 0, 1)
             w = w + self.gl['flare'] * np.exp(-((r - ra) / 1.7) ** 2) * up
-        sx, sz, lx, lz, d = B2.SCOOP
-        w = w - d * np.exp(-((x - sx) / lx) ** 4 - ((z - sz) / lz) ** 4)
+        w = w - B2.scoop7(x, z)
         return w

@@ -52,12 +52,27 @@ class Rays:
         self.tgt = torch.tensor(self.target.reshape(-1), dtype=T)
 
 
-def ray_dirs(K, R, C, uv):
+def ray_dirs(K, R, C, uv, k1=None):
+    """Unit ray per pixel. k1: radial distortion of the photo (observed = ideal * (1 + k1 r^2), r in focal units);
+    the AI photos bend like a wide lens, near things (a tyre next to the camera) coming out too big."""
     uvt = torch.as_tensor(uv, dtype=T)
     fx, fy, cx, cy = K[0, 0], K[1, 1], K[0, 2], K[1, 2]
-    dc = torch.stack([(uvt[:, 0] - cx) / fx, (uvt[:, 1] - cy) / fy, torch.ones(len(uvt), dtype=T)], -1)
+    xn, yn = (uvt[:, 0] - cx) / fx, (uvt[:, 1] - cy) / fy
+    if k1 is not None: xn, yn = undistort(xn, yn, k1)
+    dc = torch.stack([xn, yn, torch.ones(len(uvt), dtype=T)], -1)
     d = dc @ R                                    # R^T dc for each row
     return d / d.norm(dim=1, keepdim=True)
+
+
+def undistort(xn, yn, k1, it=4):
+    xi, yi = xn, yn
+    for _ in range(it):
+        g = 1 + k1 * (xi ** 2 + yi ** 2); xi, yi = xn / g, yn / g
+    return xi, yi
+
+
+def distort(xi, yi, k1):
+    g = 1 + k1 * (xi ** 2 + yi ** 2); return xi * g, yi * g
 
 
 def box_interval(C, d):

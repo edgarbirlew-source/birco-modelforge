@@ -40,10 +40,17 @@ def g7_body(fit):
     z0, h0 = panel(b6); z1, h1 = panel(b)
     b.tail_map = (z0, h0, z1, h1); ez = z1 + (17.8 - z0) * h1 / h0
     b.exhaust_centres = ((2.4, ez), (-2.4, ez))
+    b.vents7 = VENTS7
     lm = fit.get('landmarks')
     if lm:   # photo landmarks: rear features where the photos put them, at the sizes read off the straight-rear photo
         b.tail_features, b.exhaust_centres = tail_features(lm)
     return b, ws, spec
+
+
+# side vents back-projected from close-up crops of photo 03 with the fitted camera (car left, inches): the intake slot at
+# the front wall of the scoop (x -20.9..-21.2, z 17.9..25.9) and the triangular sail-panel vent behind the side window
+VENTS7 = dict(slot=(-21.1, 21.9, 0.8, 4.0, 4.0),
+              sail=[(-28.5, 36.4), (-36.9, 36.4), (-38.3, 34.6), (-37.0, 33.1), (-31.9, 33.4)])
 
 
 # sizes (inches) read off photo 05 (straight rear, 0.0614 in/px from the 70 in body width): lamp 90 px across,
@@ -90,6 +97,8 @@ def main():
     for v in views: assert man[v['file']]['sha256'] == hashlib.sha256(open(v['path'], 'rb').read()).hexdigest(), v['file']
     log(f'{len(views)} photos, hashes match the manifest; fitted cameras')
     b, ws, spec = g7_body(fit)
+    from ..gt40_body import regions5 as R5
+    R5.OPENINGS['roof_scoop'] = ('pocket', 3.0, 'open')   # G7 sail-panel vent: dark opening, no mesh (photos 03/07)
     spec_g, sdiff = photo_targets(b, fit, spec)
     json.dump({'spec': spec, 'photo_targets': spec_g, 'photo_vs_spec': sdiff, 'fit_shape': fit['shape']},
               open(os.path.join(a.out, 'spec_used.json'), 'w'), indent=1, default=float)

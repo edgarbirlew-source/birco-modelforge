@@ -38,7 +38,7 @@ def load_views(photo_dir, report, cut_dir, which='body'):
     for c in rep['cameras']:
         f = c['file']; m = cv2.imread(os.path.join(cut_dir, f'{which}_{f}'), 0) > 127
         h, w = m.shape
-        out.append(dict(file=f, pos=c['pos'], size=(w, h), mask=m, prm0=np.r_[np.asarray(c['params'], float), 0, 0, 0, 0]))
+        out.append(dict(file=f, pos=c['pos'], size=(w, h), mask=m, prm0=np.r_[np.asarray(c['params'], float), 0, 0, 0, 0, 0]))
     return out
 
 
@@ -53,12 +53,12 @@ class Fit:
         for v in views: npos[v['pos']] = npos.get(v['pos'], 0) + 1
         self.w = [1.0 / npos[v['pos']] for v in views]
         # camera = start + unit * z, z in natural units: degrees, % of distance / focal / width, cm
-        self.unit = [torch.tensor([1, 1, 1, 0.01 * v['prm0'][3], 0.01 * v['prm0'][4], 0.01 * v['size'][0], 0.01 * v['size'][0], 0.01, 0.01, 0.01, 0.01], dtype=T) for v in views]
-        self.z = [torch.zeros(11, dtype=T, requires_grad=True) for v in views]
+        self.unit = [torch.tensor([1, 1, 1, 0.01 * v['prm0'][3], 0.01 * v['prm0'][4], 0.01 * v['size'][0], 0.01 * v['size'][0], 0.01, 0.01, 0.01, 0.01, 0.01], dtype=T) for v in views]
+        self.z = [torch.zeros(12, dtype=T, requires_grad=True) for v in views]
         # sigmas: deg x3, % distance, % focal, % width x2, cm x3, % aspect (the AI photos' own stretch, 5-10 % drift)
-        self.sig = torch.tensor([2.0, 2.0, 2.0, 3.0, 5.0, 2.0, 2.0, 5.0, 5.0, 5.0, 3.0], dtype=T)
+        self.sig = torch.tensor([2.0, 2.0, 2.0, 3.0, 5.0, 2.0, 2.0, 5.0, 5.0, 5.0, 3.0, 8.0], dtype=T)   # + k1 radial (%)
         self.p0 = {k: v.detach().clone() for k, v in tb.p.items()}
-        self.cache = {}; self.wheels = True; self.use_disp = False; self.disp_lr = 1.0; self.w_disp = (2.0, 1.0); self.w_spec = 0.0; self.lm = None; self.w_lm = 0.0; self.l_sig = 0.01
+        self.cache = {}; self.wheels = True; self.use_disp = False; self.disp_lr = 1.0; self.w_disp = (2.0, 1.0); self.w_spec = 0.0; self.lm = None; self.w_lm = 0.0; self.l_sig = 0.01; self.use_k1 = False
 
     def reset_prior(self):
         self.p0 = {k: v.detach().clone() for k, v in self.tb.p.items()}
@@ -68,7 +68,7 @@ class Fit:
             if k in self.tb.p: self.tb.p[k] = torch.tensor(v, dtype=T)
         if 'xk' in fit['shape']: self.tb.xk = torch.tensor(fit['shape']['xk'], dtype=T); self.tb.xc = torch.tensor(fit['shape']['xc'], dtype=T)
         for i, v in enumerate(self.views):
-            prm = np.asarray(fit['cams'][v['file']], float); prm = np.r_[prm, np.zeros(11 - len(prm))]
+            prm = np.asarray(fit['cams'][v['file']], float); prm = np.r_[prm, np.zeros(12 - len(prm))]
             self.z[i] = torch.tensor((prm - v['prm0']) / self.unit[i].numpy(), dtype=T, requires_grad=True)
 
     def cam(self, i):
@@ -131,12 +131,17 @@ class Fit:
         names = [n for n, _ in self.lm]; self.lm_panel = torch.tensor([names.index(n) for n in LM.get('_panel', []) if n in names], dtype=torch.long)
         self.log(f'landmarks: {len(self.lm)} ({sum(len(o) for _, o in self.lm)} observations)')
 
+    def proj(self, i, K, R, t, X):
+        xc = R @ (X * RD.IN) + t; xn, yn = xc[0] / xc[2], xc[1] / xc[2]
+        if self.use_k1: xn, yn = RD.distort(xn, yn, self.cam(i)[11])
+        return torch.stack([K[0, 0] * xn + K[0, 2], K[1, 1] * yn + K[1, 2]])
+
     def landmark_loss(self):
         rep = 0; n = 0; X = self.lm_X
         for j, (name, ob) in enumerate(self.lm):
             for i, uv in ob:
                 K, R, t, C = RD.camera_t(self.cam(i), self.views[i]['size'])
-                xc = R @ (X[j] * RD.IN) + t; q = (K @ (xc / xc[2]))[:2]
+                q = self.proj(i, K, R, t, X[j])
                 rep = rep + (((q - uv) / self.lm_sig) ** 2).sum(); n += 1
         f = self.tb.phi(X[:, 0], X[:, 1], X[:, 2]); Ls = (f / self.lm_ss) ** 2
         if len(self.lm_panel):              # tail-panel features: one upright plane, at the body's tail
@@ -151,7 +156,7 @@ class Fit:
                 X = self.lm_X[j]; e = []
                 for i, uv in ob:
                     K, R, t, C = RD.camera_t(self.cam(i), self.views[i]['size'])
-                    xc = R @ (X * RD.IN) + t; q = (K @ (xc / xc[2]))[:2]; e.append(round(float((q - uv).norm()), 1))
+                    q = self.proj(i, K, R, t, X); e.append(round(float((q - uv).norm()), 1))
                 f = float(self.tb.phi(X[None, 0], X[None, 1], X[None, 2])[0])
                 out[name] = {'xyz_in': [round(float(c), 2) for c in X], 'reproj_px': e, 'off_surface_in': round(f, 2)}
             return out
@@ -166,14 +171,17 @@ class Fit:
                 + (lg(Wd, 70.0) / 0.03) ** 2
                 # tyre sizes: the tyres are small in every photo, so their outline gradient is drowned by the body's;
                 # hold them loosely (sigma 5%) to the spec tyres so they cannot shrink away
-                + (lg(p['od_f'], 25.0) / 0.05) ** 2 + (lg(p['od_r'], 26.5) / 0.05) ** 2)
+                + (lg(p['od_f'], 25.0) / 0.05) ** 2 + (lg(p['od_r'], 26.5) / 0.05) ** 2
+                # tracks: the photos show the tyres flush with the fenders (photo 05); without this the fit tucks them
+                # 2-3 in inside the body, which no outline sees head-on
+                + (lg(p['tr_f'], 57.5) / 0.03) ** 2 + (lg(p['tr_r'], 58.5) / 0.03) ** 2)
 
     def outline(self, v_i, stride, tau, full_every, it):
         v = self.views[v_i]; key = (v_i, stride)
         if key not in self.cache: self.cache[key] = {'rays': RD.Rays(v['mask'], v['size'], stride), 'S': None}
         c = self.cache[key]; rays = c['rays']
         K, R, t, C = RD.camera_t(self.cam(v_i), v['size'])
-        d = RD.ray_dirs(K, R, C, rays.uv)
+        prm = self.cam(v_i); d = RD.ray_dirs(K, R, C, rays.uv, prm[11] if self.use_k1 else None)
         if c['S'] is None or it % full_every == 0:
             c['S'], c['hit'] = RD.ray_min(self.tb.phi_all, C.detach(), d.detach())
         else:                                   # warm start: local sweep round last iteration's minimum
@@ -271,7 +279,7 @@ def main():
         if os.environ.get('G7_LM'):
             F.set_landmarks(json.load(open(os.environ['G7_LM']))); F.w_lm = float(os.environ.get('G7_WLM', 5.0))
             log('landmarks at start: ' + json.dumps(F.landmark_report()))
-        F.l_sig = float(os.environ.get('G7_LSIG', 0.01))
+        F.l_sig = float(os.environ.get('G7_LSIG', 0.01)); F.use_k1 = bool(os.environ.get('G7_K1'))
         if os.environ.get('G7_WDISP'): F.w_disp = tuple(float(q) for q in os.environ['G7_WDISP'].split(','))
         plan = ([dict(iters=int(os.environ['G7_CAMLM']), stride=10, tau=0.6, shape=False, cams=True, lr_cam=4.0, w_cam=0.0005)]
                 if os.environ.get('G7_CAMLM') else []) + [
