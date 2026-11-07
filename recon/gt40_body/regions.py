@@ -93,6 +93,9 @@ def build(b):
         z0, h0, z1, h1 = tm; k = h1 / h0
         for nm_ in ('taillight', 'rear_grille', 'exhaust_panel'):
             cy, cz, ry, rz, p_ = T[nm_]; T[nm_] = (cy, z1 + (cz - z0) * k, ry, rz * k, p_)
+    tf = getattr(b, 'tail_features', None)
+    if tf:               # G7: rear-view features placed and sized from the photos (recon/g7/landmarks.json)
+        T.update(tf)
     R = {
         'windshield': windshield,
         'side_glass': side_glass,

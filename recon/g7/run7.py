@@ -40,7 +40,26 @@ def g7_body(fit):
     z0, h0 = panel(b6); z1, h1 = panel(b)
     b.tail_map = (z0, h0, z1, h1); ez = z1 + (17.8 - z0) * h1 / h0
     b.exhaust_centres = ((2.4, ez), (-2.4, ez))
+    lm = fit.get('landmarks')
+    if lm:   # photo landmarks: rear features where the photos put them, at the sizes read off the straight-rear photo
+        b.tail_features, b.exhaust_centres = tail_features(lm)
     return b, ws, spec
+
+
+# sizes (inches) read off photo 05 (straight rear, 0.0614 in/px from the 70 in body width): lamp 90 px across,
+# each grille 221 x 120 px, exhaust panel 222 x 161 px; grille centres 235 px either side of the centre line
+LAMP_R, GRILLE_HALF, PANEL_HALF, GRILLE_Y = 2.75, (6.8, 3.7), (6.8, 4.9), 14.4
+
+
+def tail_features(lm):
+    P = {k: np.array(v['xyz_in']) for k, v in lm.items()}
+    ly = 0.5 * (abs(P['lamp_L'][1]) + abs(P['lamp_R'][1])); lz = 0.5 * (P['lamp_L'][2] + P['lamp_R'][2])
+    gz = 0.5 * (P['grille_L_bo'][2] + P['grille_R_bo'][2]) + GRILLE_HALF[1]
+    ez = float(P['exhaust_c'][2])
+    tf = {'taillight': (float(ly), float(lz), LAMP_R, LAMP_R, 2.0),
+          'rear_grille': (GRILLE_Y, float(gz), GRILLE_HALF[0], GRILLE_HALF[1], 8.0),
+          'exhaust_panel': (0.0, float(gz), PANEL_HALF[0], PANEL_HALF[1], 8.0)}
+    return tf, ((2.4, ez), (-2.4, ez))
 
 
 def photo_targets(b, fit, spec):
