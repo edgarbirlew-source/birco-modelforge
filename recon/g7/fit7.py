@@ -182,7 +182,21 @@ class Fit:
                 + (lg(p['od_f'], 25.0) / 0.05) ** 2 + (lg(p['od_r'], 26.5) / 0.05) ** 2
                 # tracks: the photos show the tyres flush with the fenders (photo 05); without this the fit tucks them
                 # 2-3 in inside the body, which no outline sees head-on
-                + (lg(p['tr_f'], 57.5) / 0.03) ** 2 + (lg(p['tr_r'], 58.5) / 0.03) ** 2)
+                + (lg(p['tr_f'], 57.5) / 0.03) ** 2 + (lg(p['tr_r'], 58.5) / 0.03) ** 2
+                + self.width_true_prior())
+
+    def width_true_prior(self):
+        """Width of the actual side wall (tumblehome can go negative and the offset lattice pushes out): the hw-only
+        width let the built body reach 74.9 in. Side wall sampled x -45..45, sill to fender top; sigma 3% (spec W is a soft limit)."""
+        tb = self.tb; p = tb.p
+        xs = torch.linspace(-45.0, 45.0, 31, dtype=torch.float64); ts = torch.linspace(0.0, 1.0, 12, dtype=torch.float64)
+        X, T = torch.meshgrid(xs, ts, indexing='ij'); X, T = X.reshape(-1), T.reshape(-1)
+        zb, zf = tb.g('zb', X), tb.g('zfen', X); Z = zb + (zf - zb) * T          # sill to fender top
+        w = tb.hwall(X, Z) * p['ysc']
+        if self.use_disp and tb._G is not None: w = w + tb.disp.eval_t(tb._G, X, w, Z)
+        with torch.no_grad(): on = tb.phi(X, w - 0.05, Z) < 0                  # only where the wall is the skin (not cut by the top)
+        Wt = 2 * torch.logsumexp(w[on] * 5.0, 0) / 5.0
+        return (torch.log(Wt / 70.0) / 0.03) ** 2
 
     def outline(self, v_i, stride, tau, full_every, it):
         v = self.views[v_i]; key = (v_i, stride)

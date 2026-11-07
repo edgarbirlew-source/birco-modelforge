@@ -114,6 +114,9 @@ def paint_points(b, P, N, meas, pal, R, seams):
     # tail panel to the exhaust panel
     w = meas['stripe_half_width_in']; zmid = 0.5 * (b.f['zb'](x) + b.f['zc'](x))
     ex_top = 18.6 + 5.0
+    tf = getattr(b, 'tail_features', None)
+    if tf and 'exhaust_panel' in tf:            # G7: exhaust panel placed from the photos; the stripe runs down to its top
+        ex_top = float(tf['exhaust_panel'][1] + tf['exhaust_panel'][3])
     upper = (z > zmid) | ((x < b.x_tail + 1.5) & (z > ex_top)) | (x > b.x_nose - 4.0)
     st = upper & (ay < w); col[st] = O
     pin = upper & (np.abs(ay - w) < 0.2) & ~nose & (x < 44)

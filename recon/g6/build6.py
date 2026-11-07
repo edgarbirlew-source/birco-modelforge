@@ -171,7 +171,7 @@ def exhaust(inf, body, hi, centres=((2.4, 17.8), (-2.4, 17.8)), d=3.3, fixed=Non
             p0 = np.array([0.0, y, z]); p0 = p0 - (p0 @ ax - (rim + proud)) * ax
             return unit([('tip', V, F, 'satin_steel')], R, p0)
         if fixed is not None: out[side] = (make(fixed[f'exhaust_{side}']['back']), fixed[f'exhaust_{side}']); continue
-        s, u, g = bisect(make, body, 0.0, 1.0, increasing=False)
+        s, u, g = bisect(make, body, -2.5 if EXHAUST_AXIS is not None else 0.0, 1.0, increasing=False)
         out[side] = (u, dict(back=s, gap=g))
     return out
 

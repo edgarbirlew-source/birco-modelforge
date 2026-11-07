@@ -70,12 +70,79 @@ def tail_features(lm):
     return tf, ((2.4, ez), (-2.4, ez))
 
 
+def _drop_small(m, k, changes, area=7.75):
+    """Pieces under 50 cm^2 (7.75 in^2) left by a trim are deleted and logged."""
+    import manifold3d as mf
+    pcs = m.decompose()
+    if len(pcs) < 2: return m
+    keep = [q for q in pcs if q.surface_area() >= area]
+    for q in pcs:
+        if q.surface_area() < area: changes.append(f'{k}: trim fragment removed ({q.surface_area():.2f} in2)')
+    return mf.Manifold.batch_boolean(keep, mf.OpType.Add) if keep else m
+
+
+def _grow(m, d=0.07):
+    """m dilated by about d (union of 26 shifted copies: axes, edge and corner diagonals; at least 0.06 in every
+    direction, under the 0.1 in attachment limit) for clearance cuts."""
+    import manifold3d as mf, itertools
+    dirs = [np.array(v) / np.linalg.norm(v) for v in itertools.product((-1, 0, 1), repeat=3) if any(v)]
+    return mf.Manifold.batch_boolean([m] + [m.translate(tuple(float(q) for q in d * v)) for v in dirs], mf.OpType.Add)
+
+
+def clearance7(P, log=print):
+    """G7 body refit vs the G5/G6 parts made for the G6 body: fix what the geometry gates find, and log every change
+    by name (process rule: fragments are deleted and each removal logged).
+    1. body fragments: the window cut and cabin cavity cut off a sliver of the inner sill on the refitted body; keep
+       the body's one main solid.
+    2. overlaps: a seal (contact by design) is trimmed by what it touches; any other part is trimmed by the other part
+       grown 0.07 in, so it clears it by the 1 mm rule (cabin dash under the windshield, side glass edge in the door).
+    3. floating pieces (a hood-vent slat cut loose by the refitted vent pocket) are removed."""
+    import trimesh
+    from ..gt40_body import gates5 as G5
+    for v in P.values():
+        if 'man' not in v: v['man'] = G5.man_of(v)
+    def setm(k, m):
+        P[k]['man'] = m; V, T, fid = B5._mesh(m); P[k]['mesh'] = trimesh.Trimesh(V[:, :3], T, process=False); P[k]['labels'] = fid
+    changes = []
+    pcs = P['body']['man'].decompose()
+    if len(pcs) > 1:
+        pcs = sorted(pcs, key=lambda q: -q.volume())
+        for q in pcs[1:]:
+            bb = np.round(np.array(q.bounding_box()).reshape(2, 3), 1).tolist(); changes.append(f'body fragment removed: {q.volume():.2f} in3 at {bb}')
+        import manifold3d as mf
+        setm('body', pcs[0])
+    for it in range(4):
+        g = G5.overlaps(P); bad = g['overlapping'] + g['too_close']
+        if not bad: break
+        grown = {}; dd = 0.07 + 0.03 * it          # union-of-shifts dilation can fall short in places: widen and repeat
+        for r in bad:
+            a, b_ = r['a'], r['b']
+            if G5.seam(a, b_):
+                k, o = (a, b_) if '_seal_' in a else (b_, a); m = P[k]['man'] - P[o]['man']; why = f'trimmed by {o} (seal contact)'
+            else:
+                k, o = (b_, a) if a == 'body' or (b_ != 'body' and P[a]['man'].volume() > P[b_]['man'].volume()) else (a, b_)
+                if o not in grown: grown[o] = _grow(P[o]['man'], dd)
+                m = _drop_small(P[k]['man'] - grown[o], k, changes); why = f'trimmed {dd:.2f} in clear of {o}'
+            v0 = P[k]['man'].volume(); setm(k, m); changes.append(f'{k}: {why} ({v0 - m.volume():.4f} in3 removed)')
+    att = list(G5.attachment(P))
+    fl = [r for gg in att for r in gg.get('floating', [])] + [r for gg in att for r in gg.get('orphans', []) if r['area_in2'] < 1.0]
+    for r in sorted(fl, key=lambda r: -r['piece']):
+        k = r['part']; pcs = P[k]['man'].decompose(); keep = [q for j, q in enumerate(pcs) if j != r['piece']]
+        if keep:
+            import manifold3d as mf
+            setm(k, mf.Manifold.batch_boolean(keep, mf.OpType.Add)); changes.append(f'{k}: loose piece {r["piece"]} removed ({r["area_in2"]} in2)')
+    for c in changes: log('  clearance: ' + c)
+    return changes
+
+
 def photo_targets(b, fit, spec):
     """Photos are the authority: the measurement gate checks the built model against the photo-fitted size (does the
     rebake keep the fitted body?), and every difference from Edgar's spec is reported, not hidden."""
     import copy
     sh = fit['shape']; x = np.linspace(sh['x_tail'] + 1, sh['x_nose'] - 1, 400)
-    H = float(np.max(b.ztop(x, np.zeros_like(x)))); W = float(2 * sh['ysc'] * np.max(sh['hw']))
+    H = float(np.max(b.ztop(x, np.zeros_like(x))))
+    # width of the actual skin (the fitted widest-line knots alone missed tumblehome bulges and the offset lattice)
+    W = float(2 * np.max(b.half_section(np.linspace(sh['x_tail'] + 2, sh['x_nose'] - 2, 41))[..., 0]))
     fitd = {'length': sh['x_nose'] - sh['x_tail'], 'width': W, 'height': H, 'wheelbase': sh['wb'],
             'track_front': sh['tr_f'], 'track_rear': sh['tr_r']}
     sg = copy.deepcopy(spec); sg.update(fitd)
@@ -101,6 +168,8 @@ def main():
     from ..gt40_body import regions5 as R5
     R5.OPENINGS['roof_scoop'] = ('pocket', 3.0, 'open')
     B6.EXHAUST_AXIS = (-1.0, 0.0, 0.0)
+    R5.PILLAR_W = 2.7                                       # A-pillar target (G5 2.6): the refitted cowl corner came out 2.48 in
+    B5.LOD5['g6']['simplify'] = 0.09                        # game LOD under 100k: coarser flat areas (bake carries detail)
     B6.TAIL_R_WANT = 2.5                                   # lens radius; bezel outer edge = 2.75 in (photo 05)
     spec_g, sdiff = photo_targets(b, fit, spec)
     json.dump({'spec': spec, 'photo_targets': spec_g, 'photo_vs_spec': sdiff, 'fit_shape': fit['shape']},
@@ -129,6 +198,7 @@ def main():
     # 2) geometry
     A = B5.Assembly(b, log=log); A.no_mirrors = True
     P0, rep = B6.build(A, 0, log=log)
+    rep['clearance_g7'] = clearance7(P0, log=log)
     Ph, _ = B6.build(A, 'hi', log=log, lettering=R6.lettering_fn(), fixed=rep)
     json.dump(rep, open(os.path.join(a.out, 'placements.json'), 'w'), indent=1, default=float)
     # 3) atlas + bake
