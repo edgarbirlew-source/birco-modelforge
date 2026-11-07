@@ -47,6 +47,12 @@ CAB = {   # bubble cabin flowing into the fastback rear deck between the rear fe
     'zcab': [31.4,  33.2,  34.6,  36.0,  38.2,  39.8,  40.5,  40.3,  38.5,  34.2,  29.9,  25.0],   # centre line (roof 40.5)
     'wcab': [21.0,  22.5,  23.5,  24.0,  24.6,  25.4,  25.6,  25.6,  25.8,  26.3,  26.6,  26.0],   # half-width at the beltline
 }
+# G5 cabin (Edgar 2026-11-07 02:24Z: "Raise the cabin to the photos"): the photos' cabin stands about 4 in taller than
+# the 40.5 in spec roof, so G5 raises the roof and windshield by up to 4.0 in (roof 44.5 in), tapering to nothing at the
+# cowl (x 40) and the tail. Everything below the beltline keeps Edgar's spec. G2-G4 keep CAB.
+CAB5_RAISE = [0.0, 0.5, 1.5, 2.5, 3.3, 3.8, 4.0, 4.0, 3.4, 2.0, 0.6, 0.0]
+CAB5 = {'zcab': [round(z + r, 2) for z, r in zip(CAB['zcab'], CAB5_RAISE)], 'wcab': list(CAB['wcab'])}
+ROOF5 = max(CAB5['zcab'])        # 44.5 in
 TUCK, TUMBLE = 2.0, 2.8          # tuck under at the sill, tumblehome from the widest line to the shoulder
 TAIL_X = -58.0                   # behind this the rear fenders come down near-vertical to the tail panel
 CF = 0.065                       # fender crest fall-off (in / in^2)
