@@ -1,0 +1,102 @@
+{
+ "issue": 67,
+ "atlas": "/home/claude/g8out/build2/atlas_base.png",
+ "reference": "evidence/gt40_g3/livery_atlas_G3_8k.png",
+ "candidate": {
+  "palette_coverage": 0.9904,
+  "panel_std": 2.35,
+  "specks_per_mpx": 166.2,
+  "edge_ratio": 84.75,
+  "painted_mpx": 4.19,
+  "palette_bgr": [
+   [
+    222,
+    163,
+    78
+   ],
+   [
+    11,
+    100,
+    250
+   ],
+   [
+    235,
+    238,
+    238
+   ],
+   [
+    11,
+    10,
+    10
+   ]
+  ]
+ },
+ "g3": {
+  "palette_coverage": 0.9815,
+  "panel_std": 2.95,
+  "specks_per_mpx": 1164.0,
+  "edge_ratio": 107.26,
+  "painted_mpx": 2.1,
+  "palette_bgr": [
+   [
+    220,
+    179,
+    105
+   ],
+   [
+    28,
+    119,
+    250
+   ],
+   [
+    13,
+    12,
+    12
+   ],
+   [
+    235,
+    238,
+    238
+   ],
+   [
+    64,
+    57,
+    55
+   ]
+  ]
+ },
+ "gates": [
+  {
+   "gate": "palette coverage (no photo texels)",
+   "value": 0.9904,
+   "limit": 0.9765,
+   "pass": true
+  },
+  {
+   "gate": "per-colour variance (no shade / glare)",
+   "value": 2.35,
+   "limit": 3.25,
+   "pass": true
+  },
+  {
+   "gate": "specks (ragged photo-vote edges)",
+   "value": 166.2,
+   "limit": 1746.0,
+   "pass": true
+  },
+  {
+   "gate": "decal edge length (sharp, straight edges)",
+   "value": 84.75,
+   "limit": 123.35,
+   "pass": true
+  },
+  {
+   "gate": "no baked shade blotches (occlusion map)",
+   "value": 5.34,
+   "g6": 3.14,
+   "limit": 3.61,
+   "pass": false
+  }
+ ],
+ "pass": false
+}

@@ -1,0 +1,9 @@
+PASS paint8: clean vector paint passes []
+PASS paint8: photo texels fail [('palette coverage (no photo texels)', 0.9053, False), ('per-colour variance (no shade / glare)', 12.89, False), ('specks (ragged photo-vote edges)', np.float64(40432.9), False)]
+PASS paint8: baked shade / glare noise fails [('palette coverage (no photo texels)', 0.8626, False), ('per-colour variance (no shade / glare)', 6.28, False), ('specks (ragged photo-vote edges)', np.float64(367259.3), False), ('decal edge length (sharp, straight edges)', np.float64(144.33), False)]
+PASS paint8: ragged speckled edges fail [('specks (ragged photo-vote edges)', np.float64(316.6), False)]
+PASS smoothness: G6 within its own limit {'s_p95_in': 0.0169, 'u_p95_in': 0.0171}
+PASS dimensions: spec-set fit passes body L/W/H/WB 1 % and tracks 0.5 in {'length': 164.5, 'width': 69.98, 'height': 40.5, 'wheelbase': 95.0, 'track_f': 57.5, 'track_r': 58.5}
+PASS dimensions: 7 % over-wide body fails (G7 F2) 74.88
+PASS smoothness: knot noise (G7 F4) fails {'s_p95_in': 0.0281, 'u_p95_in': 0.0188}
+8/8 checks passed

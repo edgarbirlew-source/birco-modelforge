@@ -1,0 +1,28 @@
+{
+ "issue": 66,
+ "sheet": "Kathy reference sheet, spec-scaled (L 164.5, W 70.0, H 40.5)",
+ "gates": [
+  {
+   "gate": "side outline overlap >= 0.95",
+   "iou": 0.8861,
+   "pass": false
+  },
+  {
+   "gate": "front outline overlap >= 0.95",
+   "iou": 0.944,
+   "pass": false
+  },
+  {
+   "gate": "rear outline overlap >= 0.95",
+   "iou": 0.9221,
+   "pass": false
+  },
+  {
+   "gate": "top outline overlap >= 0.95",
+   "iou": 0.9567,
+   "pass": true
+  }
+ ],
+ "line_checks": "pending: needs the high-resolution clean orthographic sheet (issue #66, needs-kathy)",
+ "pass": false
+}
