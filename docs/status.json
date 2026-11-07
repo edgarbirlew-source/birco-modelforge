@@ -1,9 +1,9 @@
 {
- "updated": "2026-11-07T21:00Z",
+ "updated": "2026-11-07T21:20Z",
  "pilot": "Ford GT40 (Gulf livery), Drive test set 1Qurpfsz3WRU5mhRdKnlC1jsgJddDIkW9 (07_right_v2)",
  "current_best": "gt40_g6",
  "viewer_default": "GT40 G6 preview (interim), /workbench/gt40.html?model=gt40_g6_lod0",
- "note": "No GT40 candidate has passed every gate AND Edgar's visual review. G6 is the viewer default because it is the latest candidate whose own gates all pass; Edgar rejected its body shape (2026-11-07 03:25Z). G7 failed Contour match and Photoreal and is withdrawn (rule R4); it stays on its branch as rollback. G4 (Photoreal fails on photo 03) and G5 (height 43.8 in, breaks R1) are withdrawn from the dropdown too. G8 is in progress against F1-F4.",
+ "note": "No GT40 candidate has passed every gate AND Edgar's visual review. G6 is the viewer default because it is the latest candidate whose own gates all pass; Edgar rejected its body shape (2026-11-07 03:25Z). G7 failed Contour match and Photoreal and is withdrawn (rule R4); it stays on its branch as rollback. G4 (Photoreal fails on photo 03) and G5 (height 43.8 in, breaks R1) are withdrawn from the dropdown too, as are G1 and G2 (livery projected from the photos, R2). tools/publish_check.py now blocks any PR that lists a failing candidate (#69). G8 is in progress against F1-F4.",
  "candidates": [
   {
    "id": "gt40_g7",
@@ -50,28 +50,34 @@
  ],
  "findings": [
   {
-   "id": "F1",
-   "rule": "R2",
-   "title": "Orange nose and stripe paint taken from photo pixels (smudged, tree shade baked in)",
-   "state": "open, G8"
-  },
-  {
-   "id": "F2",
+   "id": "#66",
    "rule": "R1",
-   "title": "Width fit to the photos at 74.8 in vs 70.0 spec; report body-only size without mirrors",
-   "state": "open, G8"
+   "title": "G7 drifted from Kathy's reference sheet (shape from the sheet, size from the spec)",
+   "state": "open: Reference match tool built; G8 fit in progress"
   },
   {
-   "id": "F3",
+   "id": "#67",
+   "rule": "R2",
+   "title": "Orange nose/stripe edges shaped by photo votes; streaks",
+   "state": "open: G8 returns to G3 vector livery"
+  },
+  {
+   "id": "#68",
+   "rule": "R1",
+   "title": "Width 74.8 in vs 70.0 spec; report body-only and overall sizes",
+   "state": "open: G8 hard spec limits"
+  },
+  {
+   "id": "#69",
    "rule": "R4",
-   "title": "G7 published with failing Contour match and Photoreal gates",
-   "state": "fixed: G7 withdrawn from the viewer (awaiting Tom recheck)"
+   "title": "G7 published with failing gates",
+   "state": "fixed-awaiting-recheck: withdrawn + CI publish check"
   },
   {
-   "id": "F4",
+   "id": "#70",
    "rule": "-",
-   "title": "Body surface lumpy in top / high 3/4 views; needs a smoothness gate",
-   "state": "open, G8"
+   "title": "Lumpy body surface in top and high 3/4 views",
+   "state": "open: smoothness gate + fairness term in G8"
   }
  ],
  "issues_url": "https://github.com/edgarbirlew-source/birco-modelforge/issues?q=is%3Aissue+is%3Aopen+label%3Atom-qc"
