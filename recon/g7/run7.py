@@ -103,7 +103,13 @@ def clearance7(P, log=print):
         if 'man' not in v: v['man'] = G5.man_of(v)
     def setm(k, m):
         P[k]['man'] = m; V, T, fid = B5._mesh(m); P[k]['mesh'] = trimesh.Trimesh(V[:, :3], T, process=False); P[k]['labels'] = fid
+        P[k]['props'] = V[:, 3:5] if V.shape[1] >= 5 else None
     changes = []
+    # 0. exact symmetry: the flat-area simplify (0.09 in) decimates each side differently; keep the left half and mirror it
+    import manifold3d as mf
+    bm = P['body']['man']; bb = np.array(bm.bounding_box(), float).reshape(2, 3); lo, hi = bb[0] - 1.0, bb[1] + 1.0
+    half = bm ^ mf.Manifold.cube([float(hi[0] - lo[0]), float(hi[1]) + 1.0, float(hi[2] - lo[2])]).translate([float(lo[0]), 0.0, float(lo[2])])
+    setm('body', half + half.mirror([0, 1, 0])); changes.append('body: left half mirrored to the right (exact symmetry after the flat-area simplify)')
     pcs = P['body']['man'].decompose()
     if len(pcs) > 1:
         pcs = sorted(pcs, key=lambda q: -q.volume())
