@@ -122,6 +122,12 @@ def run(photo_dir, mask_dir, cams_json, start, out, lat=LAT, iters=160, tyres_js
         for _, Vw, Fw, *_ in X.wheels(SPEC, np.array([0, 0, 0])):
             Wv.append(Vw); Wf.append(Fw + off); off += len(Vw)
         Wv = np.concatenate(Wv); Wf = np.concatenate(Wf); Wvt = torch.tensor(Wv, dtype=T); Fall = np.concatenate([F, Wf])
+    # cross-photo paint consistency (recon.g10.photo), weight G9_W_PHOTO (0 = off)
+    w_photo = float(os.environ.get('G9_W_PHOTO', 0)); pt = None
+    if w_photo > 0:
+        from ..g10.photo import PhotoTerm
+        imgs = [SV.load(photo_dir, mask_dir, v['name'])[0] for v in views]
+        pt = PhotoTerm(imgs, [v['mask'] for v in views])
     hist = []; t0 = time.time()
     # body-only vertices for the size terms (the spec width is the body, the tyres may stand proud of it)
     body = np.ones(len(V0), bool)
@@ -139,6 +145,9 @@ def run(photo_dir, mask_dir, cams_json, start, out, lat=LAT, iters=160, tyres_js
                 cam = (v['cam0'] + v['unit'] * v['z']).detach().numpy()
                 v['rim'], _ = CM.rim_vertices(cam, Vn, Fr, Nn, v['size'])
                 if v['found']: v['tyres'] = SV.assign_tyres(cam, v['size'], v['found'])
+            if pt is not None:
+                nb = len(V0)
+                pt.refresh(Vn[:nb], F, [(v['cam0'] + v['unit'] * v['z']).detach().numpy() for v in views])
         loss_sil = 0; loss_ty = 0; per = []
         for v in views:
             cam = v['cam0'] + v['unit'] * v['z']
@@ -156,11 +165,13 @@ def run(photo_dir, mask_dir, cams_json, start, out, lat=LAT, iters=160, tyres_js
                    ((H - SPEC['height']) / (0.01 * SPEC['height'])) ** 2
         reg = lt.smooth() * 400.0 * float(os.environ.get('G9_REG', 1.0)) * (LAT / lat) ** 2 + (lt.C ** 2).mean() * 0.05
         loss = (loss_sil + loss_ty) / len(views) + reg + w_size * size_pen
+        l_ph = pt.loss(Vb_only, [v['cam0'] + v['unit'] * v['z'] for v in views]) if pt is not None else torch.zeros((), dtype=T)
+        loss = loss + w_photo * l_ph
         opt.zero_grad(); loss.backward(); opt.step()
         hist.append(float(loss.detach()))
         if it % 10 == 0:
             print(f'it {it} loss {float(loss):.2f} sil {float(loss_sil) / len(views):.2f} ty {float(loss_ty) / len(views):.2f} size {float(size_pen):.2f} '
-                  f'L {float(L):.1f} W {float(W):.1f} H {float(H):.1f} |d|max {float(d.abs().max()):.1f}  {time.time() - t0:.0f}s', flush=True)
+                  f'photo {float(l_ph):.4f} L {float(L):.1f} W {float(W):.1f} H {float(H):.1f} |d|max {float(d.abs().max()):.1f}  {time.time() - t0:.0f}s', flush=True)
     d = lt.d().detach().numpy(); V = V0 + d[:, None] * N0
     cams = {v['name']: (v['cam0'] + v['unit'] * v['z']).detach().numpy().tolist() for v in views}
     np.savez_compressed(os.path.join(out, 'fit_mesh.npz'), V=V, F=F, V0=V0, d=d)

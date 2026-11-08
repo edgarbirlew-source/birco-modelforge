@@ -4,6 +4,11 @@ then also removes the ragged bits around them. The YOLO vehicle mask has no such
 few pixels. The repaired cut-out is SAM's mask united with the bright pixels (glare) of the YOLO mask shrunk by its
 overshoot (measured per photo where both agree; the dark shadow band under the car is not added), then holes filled, largest piece kept and thin protrusions (door mirrors, aerials) stripped as before.
 
+SAM prompted with points also drops dark parts in shadow (a tyre under a dark arch, the black intake under the nose,
+the chin in shade). With G10_SAM_BOX=1, SAM is run once more prompted with the YOLO vehicle box, which keeps those
+parts, and its mask is united too. The box mask is used only if it adds under 10 % of the area (otherwise it has run
+onto the ground or the background and is ignored, logged as box_rejected).
+
 usage: python -m recon.g10.masks PHOTO_DIR G9_MASK_DIR OUT_DIR WEIGHTS_DIR
 """
 import os, sys, glob, json
@@ -12,6 +17,8 @@ from scipy.ndimage import distance_transform_edt
 from ..g7.cutout import largest, fill_holes, strip_thin
 
 VEH = {2, 5, 7}
+SAM_BOX = os.environ.get('G10_SAM_BOX', '0') == '1'
+BOX_MAX_ADD = 0.10
 
 
 def overshoot(y, sam):
@@ -28,6 +35,9 @@ def run(photo_dir, g9_masks, out, wdir):
     from ultralytics import YOLO
     os.makedirs(out, exist_ok=True)
     yolo = YOLO(os.path.join(wdir, 'yolov8x-seg.pt')); rep = {}
+    if SAM_BOX:
+        from ultralytics import SAM
+        sam_model = SAM(os.path.join(wdir, 'sam2.1_l.pt'))
     for p in sorted(glob.glob(os.path.join(photo_dir, '*.jpg'))):
         f = os.path.basename(p)[:-4]; img = cv2.imread(p); h, w = img.shape[:2]
         sam = cv2.imread(os.path.join(g9_masks, 'full_' + f + '.png'), 0) > 127
@@ -47,12 +57,20 @@ def run(photo_dir, g9_masks, out, wdir):
             add = yi & ~sam & (V > 0.6 * np.median(V[sam]))
             add = cv2.morphologyEx(add.astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)).astype(bool)
             full = sam | add
+            box_add = None
+            if SAM_BOX:
+                ys, xs = np.nonzero(best)
+                bm = sam_model(img, bboxes=[[xs.min(), ys.min(), xs.max(), ys.max()]], verbose=False)[0].masks.data[0].cpu().numpy() > 0.5
+                bm = cv2.resize(bm.astype(np.uint8), (w, h), interpolation=cv2.INTER_NEAREST).astype(bool)
+                box_add = int((bm & ~full).sum())
+                if box_add < BOX_MAX_ADD * full.sum(): full = full | bm
+                else: box_add = 'box_rejected'
             full = cv2.GaussianBlur(full.astype(np.float32), (0, 0), 1.5) > 0.5
             full = fill_holes(largest(full))
         body, dropped = strip_thin(full)
         cv2.imwrite(os.path.join(out, 'full_' + f + '.png'), full.astype(np.uint8) * 255)
         cv2.imwrite(os.path.join(out, 'body_' + f + '.png'), body.astype(np.uint8) * 255)
-        rep[f] = dict(yolo_overshoot_px=os_px, added_px=int((full & ~sam).sum()), area_full=int(full.sum()), area_body=int(body.sum()),
+        rep[f] = dict(yolo_overshoot_px=os_px, sam_box_added_px=box_add if best is not None else None, added_px=int((full & ~sam).sum()), area_full=int(full.sum()), area_body=int(body.sum()),
                       removed_protrusions=dropped)
         print(f, rep[f], flush=True)
     json.dump(rep, open(os.path.join(out, 'masks_report.json'), 'w'), indent=1)
