@@ -72,7 +72,8 @@ def build(body_V, body_F, uv, atlas_rgb, spec, rim_rgb, path, extra=()):
         g = trimesh.Trimesh(to_gltf(V), F, process=False, visual=trimesh.visual.TextureVisuals(material=m))
         trimesh.repair.fix_normals(g)
         sc.add_geometry(g, node_name=nm, geom_name=nm)
-    sc.export(path)
+    # vertex normals in the file: without them a glTF viewer lights the model black
+    open(path, 'wb').write(trimesh.exchange.gltf.export_glb(sc, include_normals=True))
     return sc
 
 
