@@ -1,0 +1,193 @@
+{
+ "GT40REAL_00_front_left_high_overview": {
+  "yolo_overshoot_px": 7.0,
+  "sam_box_added_px": 24558,
+  "added_px": 42621,
+  "area_full": 950132,
+  "area_body": 950132,
+  "removed_protrusions": []
+ },
+ "GT40REAL_01_front_left_34": {
+  "yolo_overshoot_px": 6.708203932499369,
+  "sam_box_added_px": 19697,
+  "added_px": 21792,
+  "area_full": 749432,
+  "area_body": 749432,
+  "removed_protrusions": []
+ },
+ "GT40REAL_02_left_side_a": {
+  "yolo_overshoot_px": 5.830951894845301,
+  "sam_box_added_px": 9069,
+  "added_px": 10110,
+  "area_full": 501525,
+  "area_body": 501525,
+  "removed_protrusions": []
+ },
+ "GT40REAL_03_left_side_b": {
+  "yolo_overshoot_px": 5.0,
+  "sam_box_added_px": 6670,
+  "added_px": 7568,
+  "area_full": 492047,
+  "area_body": 492047,
+  "removed_protrusions": []
+ },
+ "GT40REAL_04_rear_left_34": {
+  "yolo_overshoot_px": 5.0990195135927845,
+  "sam_box_added_px": 7625,
+  "added_px": 9786,
+  "area_full": 591019,
+  "area_body": 591019,
+  "removed_protrusions": []
+ },
+ "GT40REAL_05_rear_left_34_low": {
+  "yolo_overshoot_px": 6.0,
+  "sam_box_added_px": 8194,
+  "added_px": 12898,
+  "area_full": 672982,
+  "area_body": 672982,
+  "removed_protrusions": []
+ },
+ "GT40REAL_06_rear_left_high": {
+  "yolo_overshoot_px": 8.0,
+  "sam_box_added_px": 32987,
+  "added_px": 38577,
+  "area_full": 1022345,
+  "area_body": 1022345,
+  "removed_protrusions": []
+ },
+ "GT40REAL_07_rear_a": {
+  "yolo_overshoot_px": 8.06225774829855,
+  "sam_box_added_px": 52663,
+  "added_px": 77419,
+  "area_full": 1128175,
+  "area_body": 1128175,
+  "removed_protrusions": []
+ },
+ "GT40REAL_08_rear_b": {
+  "yolo_overshoot_px": 8.0,
+  "sam_box_added_px": 51069,
+  "added_px": 57380,
+  "area_full": 865691,
+  "area_body": 865691,
+  "removed_protrusions": []
+ },
+ "GT40REAL_09_rear_right_34": {
+  "yolo_overshoot_px": 7.280109889280518,
+  "sam_box_added_px": 17558,
+  "added_px": 24014,
+  "area_full": 733031,
+  "area_body": 733031,
+  "removed_protrusions": []
+ },
+ "GT40REAL_10_front_right_high": {
+  "yolo_overshoot_px": 6.4031242374328485,
+  "sam_box_added_px": 19302,
+  "added_px": 26146,
+  "area_full": 1213289,
+  "area_body": 1213289,
+  "removed_protrusions": []
+ },
+ "GT40REAL_11_right_side_a": {
+  "yolo_overshoot_px": 5.385164807134504,
+  "sam_box_added_px": 7131,
+  "added_px": 7695,
+  "area_full": 568776,
+  "area_body": 568776,
+  "removed_protrusions": []
+ },
+ "GT40REAL_12_right_side_b": {
+  "yolo_overshoot_px": 6.708203932499369,
+  "sam_box_added_px": 27674,
+  "added_px": 39981,
+  "area_full": 915838,
+  "area_body": 915355,
+  "removed_protrusions": [
+   [
+    1894,
+    1241,
+    51,
+    37,
+    483
+   ]
+  ]
+ },
+ "GT40REAL_13_front_right_34": {
+  "yolo_overshoot_px": 8.06225774829855,
+  "sam_box_added_px": 37266,
+  "added_px": 64215,
+  "area_full": 915840,
+  "area_body": 914544,
+  "removed_protrusions": [
+   [
+    1200,
+    616,
+    45,
+    33,
+    857
+   ],
+   [
+    1930,
+    977,
+    26,
+    33,
+    439
+   ]
+  ]
+ },
+ "GT40REAL_14_front_left_high_a": {
+  "yolo_overshoot_px": 7.0710678118654755,
+  "sam_box_added_px": 13234,
+  "added_px": 29297,
+  "area_full": 1109922,
+  "area_body": 1109922,
+  "removed_protrusions": []
+ },
+ "GT40REAL_15_front_left_high_b": {
+  "yolo_overshoot_px": 7.615773105863909,
+  "sam_box_added_px": 29894,
+  "added_px": 53421,
+  "area_full": 1057442,
+  "area_body": 1057442,
+  "removed_protrusions": []
+ },
+ "GT40REAL_16_front_low": {
+  "yolo_overshoot_px": 7.0710678118654755,
+  "sam_box_added_px": 13595,
+  "added_px": 53443,
+  "area_full": 1322707,
+  "area_body": 1322707,
+  "removed_protrusions": []
+ },
+ "GT40REAL_17_front_high_top": {
+  "yolo_overshoot_px": 5.0,
+  "sam_box_added_px": 1321,
+  "added_px": 3489,
+  "area_full": 1654108,
+  "area_body": 1654108,
+  "removed_protrusions": []
+ },
+ "GT40REAL_18_front_high_b": {
+  "yolo_overshoot_px": 4.242640687119285,
+  "sam_box_added_px": 2462,
+  "added_px": 12077,
+  "area_full": 1689303,
+  "area_body": 1689303,
+  "removed_protrusions": []
+ },
+ "GT40REAL_19_front_high_c": {
+  "yolo_overshoot_px": null,
+  "sam_box_added_px": null,
+  "added_px": 0,
+  "area_full": 2133686,
+  "area_body": 2133291,
+  "removed_protrusions": [
+   [
+    671,
+    1394,
+    19,
+    30,
+    395
+   ]
+  ]
+ }
+}
