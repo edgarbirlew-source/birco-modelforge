@@ -1,0 +1,107 @@
+"""G14 step 1: fit the smooth base body (recon.g14.body) jointly with the cameras to the fitted photos' outlines.
+
+Same data and loss as recon.g9.fit (outline chamfer per photo, spec wheels as fixed geometry, spec size), but the shape
+is the 144-number smooth body instead of an offset lattice, so the result cannot wrinkle. Hold-out photos are never
+loaded. Output has the recon.g9.fit layout (fit_mesh.npz, fit.json), so recon.g9.build / holdout run unchanged.
+
+usage: python -m recon.g14.fit PHOTO_DIR MASK_DIR CAMERAS_JSON VEHICLE_TYPE OUT_DIR [ITERS]
+"""
+import os, sys, json, time
+import numpy as np, torch, trimesh
+from ..g9 import geom as G, cameras as CM, solve as SV
+from ..g9.fit import load_cams, pp_sd
+from .body import SmoothBody
+
+T = G.T
+SPEC = SV.SPEC
+
+
+def weld(V, F):
+    m = trimesh.Trimesh(V, F, process=False); m.merge_vertices(digits_vertex=6)
+    m.update_faces(m.nondegenerate_faces()); m.remove_unreferenced_vertices()
+    return np.asarray(m.vertices), np.asarray(m.faces)
+
+
+def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
+    os.makedirs(out, exist_ok=True); torch.set_num_threads(4)
+    cj = load_cams(cams_json); names = sorted(cj)
+    body = SmoothBody(SPEC, KU=int(os.environ.get('G14_KU', 16)), M=int(os.environ.get('G14_M', 8))).from_type(vtype)
+    if os.environ.get('G14_INIT'):
+        C0 = np.load(os.environ['G14_INIT'])['C']
+        if C0.shape == tuple(body.C.shape):
+            with torch.no_grad(): body.C.copy_(torch.tensor(C0, dtype=T))
+        else:   # a finer body starts from a coarser fit: same surface, re-expressed in the finer controls
+            b0 = SmoothBody(SPEC, KU=C0.shape[0], M=C0.shape[1] - 1)
+            body.from_g(b0.g(torch.tensor(C0, dtype=T)).detach().numpy())
+    F = body.F
+    views = []
+    for n in names:
+        _, m = SV.load(photo_dir, mask_dir, n); size = (m.shape[1], m.shape[0])
+        views.append(dict(name=n, size=size, mp=torch.tensor(G.contour_points(m, 4), dtype=T), cam0=torch.tensor(cj[n]['cam'], dtype=T),
+                          unit=torch.tensor([0.004, 0.004, 0.004, 1.0, 1.0, 1.0, 0.01, 0.005, 0.003 * size[0], 0.003 * size[0]], dtype=T),
+                          z=torch.zeros(10, dtype=T, requires_grad=True), pp_sd=pp_sd(size)))
+    from ..g9 import export as X
+    Wv, Wf, off = [], [], len(body.vertices().detach())
+    for _, Vw, Fw, *_ in X.wheels(SPEC, np.array([0, 0, 0])): Wv.append(Vw); Wf.append(Fw + off); off += len(Vw)
+    Wvt = torch.tensor(np.concatenate(Wv), dtype=T); Fall = np.concatenate([F, np.concatenate(Wf)])
+    opt = torch.optim.Adam([{'params': [body.C], 'lr': float(os.environ.get('G14_LR', 0.004))},
+                            {'params': [v['z'] for v in views], 'lr': float(os.environ.get('G9_LR_CAM', 0.03))}])
+    reg_w = float(os.environ.get('G14_REG', 50.0)); hist = []; t0 = time.time()
+    # fairness on the surface itself (thin-plate: |L L V|^2 with the umbrella Laplacian of the welded grid): the
+    # coefficient penalty alone lets ripples ring around sharp features (cabin, A-pillars); this term sees them directly
+    w_fair = float(os.environ.get('G14_FAIR', 0)); Lsp = None
+    if w_fair > 0:
+        import scipy.sparse as sp
+        V0 = body.vertices().detach().numpy(); _, inv = np.unique(np.round(V0, 6), axis=0, return_inverse=True); inv = inv.ravel()
+        rep = inv.max() + 1; Fw_ = inv[F]; E = np.unique(np.sort(np.concatenate([Fw_[:, [0, 1]], Fw_[:, [1, 2]], Fw_[:, [2, 0]]]), 1), axis=0)
+        E = E[E[:, 0] != E[:, 1]]; A = sp.coo_matrix((np.ones(2 * len(E)), (np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E[:, 0]])), shape=(rep, rep)).tocsr()
+        Lw = (sp.diags(1 / np.maximum(np.asarray(A.sum(1)).ravel(), 1)) @ A - sp.eye(rep)).tocoo()
+        Lsp = torch.sparse_coo_tensor(np.vstack([Lw.row, Lw.col]), Lw.data, Lw.shape, dtype=T)
+        # one representative grid vertex per welded vertex
+        first = np.full(rep, -1); first[inv[::-1]] = np.arange(len(V0))[::-1]; rep_idx = torch.as_tensor(first)
+    for it in range(iters):
+        Vb = body.vertices(); V = torch.cat([Vb, Wvt])
+        if it % 10 == 0:
+            Vn = V.detach().numpy(); Nn = CM.vertex_normals(Vn, Fall)
+            for v in views: v['rim'], _ = CM.rim_vertices((v['cam0'] + v['unit'] * v['z']).detach().numpy(), Vn, Fall, Nn, v['size'])
+        loss_sil = 0; loss_cam = 0
+        for v in views:
+            cam = v['cam0'] + v['unit'] * v['z']
+            uv, _ = G.project_t(cam, V[torch.as_tensor(v['rim'])], v['size'])
+            w, h = v['size']; keep = (uv[:, 0] > 3) & (uv[:, 1] > 3) & (uv[:, 0] < w - 4) & (uv[:, 1] < h - 4)
+            if keep.sum() > 10: loss_sil = loss_sil + CM.chamfer(v['mp'], uv[keep])[0]
+            loss_cam = loss_cam + (cam[7] / 0.05) ** 2 * 0.5 + ((cam[8] / (v['pp_sd'] * w)) ** 2 + (cam[9] / (v['pp_sd'] * w)) ** 2) * 0.5 + (v['z'] ** 2).sum() * 0.01
+        L = Vb[:, 0].max() - Vb[:, 0].min(); W = Vb[:, 1].max() - Vb[:, 1].min(); H = Vb[:, 2].max()
+        size_pen = ((L - SPEC['length']) / (0.01 * SPEC['length'])) ** 2 + ((W - SPEC['width']) / (0.01 * SPEC['width'])) ** 2 + ((H - SPEC['height']) / (0.01 * SPEC['height'])) ** 2
+        # ground: the body bottom stays above the road
+        ground = torch.relu(-Vb[:, 2]).pow(2).mean() * 10
+        fair = torch.zeros((), dtype=T)
+        if Lsp is not None:
+            Vw = Vb[rep_idx]; LV = torch.sparse.mm(Lsp, Vw); fair = torch.sparse.mm(Lsp, LV).pow(2).sum(1).mean()
+        loss = (loss_sil + loss_cam) / len(views) + reg_w * body.smooth() + size_pen + ground + w_fair * fair
+        opt.zero_grad(); loss.backward(); opt.step(); hist.append(float(loss.detach()))
+        if it % 20 == 0:
+            print(f'it {it} loss {float(loss):.2f} sil {float(loss_sil) / len(views):.2f} size {float(size_pen):.2f} reg {float(body.smooth()):.4f} fair {float(fair):.5f} '
+                  f'L {float(L):.1f} W {float(W):.1f} H {float(H):.1f} {time.time() - t0:.0f}s', flush=True)
+    # the saved surface is sampled finer than the fit grid (same controls), so no facets show in the zebra
+    fine = SmoothBody(SPEC, KU=body.KU, M=body.M, NU=int(os.environ.get('G14_OUT_NU', 301)), NP=int(os.environ.get('G14_OUT_NP', 91)))
+    V, Fw = weld(fine.vertices(body.C.detach()).detach().numpy(), fine.F)
+    cams = {v['name']: dict(cam=(v['cam0'] + v['unit'] * v['z']).detach().numpy().tolist(), tyres=[]) for v in views}
+    np.savez_compressed(os.path.join(out, 'fit_mesh.npz'), V=V, F=Fw, C=body.C.detach().numpy())
+    json.dump(dict(cameras=cams, hist=hist[::5], vehicle_type=vtype, controls=int(body.C.numel())), open(os.path.join(out, 'fit.json'), 'w'))
+    print('done', flush=True)
+
+
+def resample(fit_dir, out_dir):
+    """rewrite a fit's mesh at the output resolution (same controls, same cameras)"""
+    import shutil
+    os.makedirs(out_dir, exist_ok=True); C = np.load(os.path.join(fit_dir, 'fit_mesh.npz'))['C']
+    fine = SmoothBody(SPEC, KU=C.shape[0], M=C.shape[1] - 1, NU=int(os.environ.get('G14_OUT_NU', 301)), NP=int(os.environ.get('G14_OUT_NP', 91)))
+    V, F = weld(fine.vertices(torch.tensor(C, dtype=T)).detach().numpy(), fine.F)
+    np.savez_compressed(os.path.join(out_dir, 'fit_mesh.npz'), V=V, F=F, C=C); shutil.copy(os.path.join(fit_dir, 'fit.json'), out_dir)
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'resample': resample(sys.argv[2], sys.argv[3]); sys.exit()
+    a = sys.argv[1:]
+    run(a[0], a[1], a[2], a[3], a[4], iters=int(a[5]) if len(a) > 5 else 400)

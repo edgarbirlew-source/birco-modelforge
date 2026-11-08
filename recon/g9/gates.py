@@ -117,8 +117,13 @@ def summary(g):
                  **{'pass': all(r['pass_overlap'] for r in fit)}),
             dict(gate=f"Outline overlap >= 0.95, hold-out photos ({sum(r['pass_overlap'] for r in ho)}/{len(ho)}, min {min(r['overlap'] for r in ho)})",
                  **{'pass': all(r['pass_overlap'] for r in ho)})]
+    # every region on EVERY photo (Edgar, G14 rule 4): the worst photo decides, not the pooled value
     for k, r in g['regions'].items():
-        rows.append(dict(gate=f"Region p90 <= 1.0 in: {k.replace('_', ' ')} ({r['p90_in']} in)", **{'pass': bool(r['pass_'])}))
+        per = [(x['region_p90_in'][k], x['photo']) for x in c if x.get('region_p90_in', {}).get(k) is not None]
+        worst = max(per) if per else (r['p90_in'], 'pooled')
+        n_ok = sum(p <= 1.0 for p, _ in per)
+        rows.append(dict(gate=f"Region p90 <= 1.0 in on every photo: {k.replace('_', ' ')} ({n_ok}/{len(per)} photos, worst {worst[0]} in on "
+                              f"{worst[1].replace('GT40REAL_', '')}; all photos pooled {r['p90_in']} in)", **{'pass': bool(per) and n_ok == len(per)}))
     for d in g['dimensions']:
         rows.append(dict(gate=f"{d['item']} {d['model_in']} in vs spec {d['spec_in']}", **{'pass': bool(d['pass_'])}))
     sm = g['smoothness']
@@ -127,6 +132,6 @@ def summary(g):
         rows.append(dict(gate=f"Clean paint: {x['gate']} ({x['value']})", **{'pass': bool(x['pass'])}))
     rows.append(dict(gate=f"LOD0 triangles {g['lod']['triangles']} < 100,000", **{'pass': bool(g['lod']['pass_'])}))
     for k, s in g.get('addons', {}).get('summary', {}).items():
-        rows.append(dict(gate=f"Add-on {k}: overlap >= 0.90 and position p90 <= 1.0 in where visible ({s['pass_']}/{s['photos']} photos, "
+        rows.append(dict(gate=f"Add-on {k}{' (thin)' if s.get('thin') else ''}: overlap >= {s.get('need', 0.9)} and position p90 <= 1.0 in where visible ({s['pass_']}/{s['photos']} photos, "
                               f"min overlap {s['overlap_min']}, max p90 {s['p90_max']} in)", **{'pass': bool(s['all_pass'])}))
     return rows
