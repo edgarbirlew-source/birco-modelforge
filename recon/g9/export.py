@@ -1,0 +1,79 @@
+"""G9 export: body (UV atlas, solid-colour base texture) + four generic wheels (tyre + rim at the spec positions and
+sizes) as a glTF 2.0 binary. glTF frame: metres, +X = nose, +Y = up, +Z = car's right (our y is the car's left).
+"""
+import numpy as np, trimesh
+from PIL import Image
+from . import geom as G
+
+IN = 0.0254
+
+
+def to_gltf(V):
+    V = np.asarray(V, float) * IN
+    return np.stack([V[:, 0], V[:, 2], -V[:, 1]], 1)
+
+
+def from_gltf(V):
+    V = np.asarray(V, float) / IN
+    return np.stack([V[:, 0], -V[:, 2], V[:, 1]], 1)
+
+
+def revolve(profile, n=48):
+    """profile: (r, y) points; revolve about the y axis (wheel axle). Returns V, F (closed by the profile ends)."""
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False); m = len(profile)
+    V = np.array([[r * np.cos(t), y, r * np.sin(t)] for t in a for (r, y) in profile])
+    F = []
+    for i in range(n):
+        j = (i + 1) % n
+        for k in range(m - 1):
+            p, q, r_, s = i * m + k, j * m + k, j * m + k + 1, i * m + k + 1
+            F += [[p, q, r_], [p, r_, s]]
+    return V, np.array(F)
+
+
+def tyre_mesh(r, w, rim_r):
+    hw = w / 2; sw = min(1.2, 0.12 * w)
+    prof = [(rim_r, -hw * 0.92), (r - sw, -hw), (r - 0.25 * sw, -hw + 0.4 * sw), (r, -hw + sw), (r, hw - sw),
+            (r - 0.25 * sw, hw - 0.4 * sw), (r - sw, hw), (rim_r, hw * 0.92), (rim_r, -hw * 0.92)]
+    return revolve(prof, 56)
+
+
+def rim_mesh(rim_r, w, outer_sign):
+    hw = w / 2 * 0.9; dish = 1.2
+    prof = [(0.0, outer_sign * (hw - dish)), (rim_r * 0.3, outer_sign * (hw - dish)), (rim_r * 0.92, outer_sign * (hw - 0.3)),
+            (rim_r, outer_sign * hw), (rim_r, -outer_sign * hw), (0.0, -outer_sign * hw * 0.5)]
+    return revolve(prof, 40)
+
+
+def wheels(spec, rim_rgb):
+    out = []
+    names = ['FL', 'FR', 'RL', 'RR']
+    for nm, c, (r, w), tyre in zip(names, G.wheel_centres(spec), G.wheel_dims(spec), [spec['tyre_f']] * 2 + [spec['tyre_r']] * 2):
+        rim_r = tyre['rim'] / 2 + 0.6
+        V, F = tyre_mesh(r, w, rim_r); out.append(('tyre_' + nm, V + c, F, (18, 18, 18), 0.85, 0.0))
+        V, F = rim_mesh(rim_r, w, np.sign(c[1])); out.append(('rim_' + nm, V + c, F, tuple(int(x) for x in rim_rgb), 0.35, 0.6))
+    return out
+
+
+def build(body_V, body_F, uv, atlas_rgb, spec, rim_rgb, path):
+    sc = trimesh.Scene()
+    mat = trimesh.visual.material.PBRMaterial(name='paint', baseColorTexture=Image.fromarray(atlas_rgb), metallicFactor=0.0,
+                                              roughnessFactor=0.32)
+    body = trimesh.Trimesh(to_gltf(body_V), body_F, process=False,
+                           visual=trimesh.visual.TextureVisuals(uv=np.c_[uv[:, 0], 1 - uv[:, 1]], material=mat))
+    sc.add_geometry(body, node_name='body_paint', geom_name='body_paint')
+    for nm, V, F, rgb, rough, metal in wheels(spec, rim_rgb):
+        m = trimesh.visual.material.PBRMaterial(name=nm.split('_')[0], baseColorFactor=list(rgb) + [255], roughnessFactor=rough, metallicFactor=metal)
+        g = trimesh.Trimesh(to_gltf(V), F, process=False, visual=trimesh.visual.TextureVisuals(material=m))
+        trimesh.repair.fix_normals(g)
+        sc.add_geometry(g, node_name=nm, geom_name=nm)
+    sc.export(path)
+    return sc
+
+
+def load(path):
+    """GLB -> {name: (V inches in the G9 frame, F)}."""
+    sc = trimesh.load(path, force='scene'); out = {}
+    for name, g in sc.geometry.items():
+        out[name] = (from_gltf(g.vertices), np.asarray(g.faces))
+    return out
