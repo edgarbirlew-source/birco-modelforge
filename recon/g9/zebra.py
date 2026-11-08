@@ -21,22 +21,22 @@ def crops(V):
             'deck': ((x0, -W), (x0 + 0.38 * L, W)), 'fenders_front': ((x1 - 0.42 * L, 0), (x1, W))}
 
 
-def run(g9, g6, out):
+def run(g9, g6, out, tag9=os.environ.get('G9_ZEBRA_TAG', 'g9')):
     os.makedirs(out, exist_ok=True)
     V9, F9 = X.load(g9)['body_paint']; V6, F6 = g6_body(g6)
-    for tag, (V, F) in (('g9', (V9, F9)), ('g6', (V6, F6))):
+    for tag, (V, F) in ((tag9, (V9, F9)), ('g6', (V6, F6))):
         for name, (lo, hi) in crops(V).items():
             SF.zebra(V, F, (0, 1, 2), os.path.join(out, f'zebra_{name}_{tag}.png'), res=0.12, lo=np.array(lo), hi=np.array(hi), title=f'{tag.upper()} {name}')
         SF.zebra(V, F, (0, 2, 1), os.path.join(out, f'zebra_side_{tag}.png'), res=0.15, title=f'{tag.upper()} side')
     # one sheet: G9 above, G6 below
     names = ['hood', 'fenders_front', 'roof', 'deck', 'side']
     rows = []
-    for tag in ('g9', 'g6'):
+    for tag in (tag9, 'g6'):
         ims = [cv2.imread(os.path.join(out, f'zebra_{n}_{tag}.png')) for n in names]
         ims = [cv2.resize(i, (int(360 * i.shape[1] / i.shape[0]), 360)) for i in ims]
         rows.append(np.hstack(ims))
     w = max(r.shape[1] for r in rows); rows = [cv2.copyMakeBorder(r, 0, 0, 0, w - r.shape[1], 0) for r in rows]
-    cv2.imwrite(os.path.join(out, 'zebra_sheet_g9_vs_g6.jpg'), np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 85])
+    cv2.imwrite(os.path.join(out, f'zebra_sheet_{tag9}_vs_g6.jpg'), np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 85])
 
 
 if __name__ == '__main__':

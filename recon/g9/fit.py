@@ -18,6 +18,7 @@ from ..g7.tbody import bspline_matrix
 T = G.T
 SPEC = SV.SPEC
 LAT = 6.0
+W_TY = float(os.environ.get('G9_WTY', 1.0))   # weight of the tyre terms in the joint fit
 
 
 class Lattice:
@@ -69,6 +70,14 @@ def remesh(V, F, step=1.0, smooth=1.0):
     return HL.mesh(HL.sdf(occ, step), axes, smooth=smooth)
 
 
+def pp_sd(size):
+    """principal-point prior (fraction of width). A frame that is not a sensor aspect (4:3, 3:2, 16:9) was cropped, so
+    its principal point can be anywhere near the middle: the prior is loosened (G9_PP_CROP, default 0.02 = off)."""
+    a = max(size) / min(size)
+    std = min(abs(a - r) for r in (4 / 3, 3 / 2, 16 / 9)) < 0.01
+    return 0.02 if std else float(os.environ.get('G9_PP_CROP', 0.02))
+
+
 def load_cams(path):
     j = json.load(open(path))
     if 'cameras' in j and isinstance(j['cameras'], dict):
@@ -77,14 +86,20 @@ def load_cams(path):
     return {n: dict(cam=v['cam'], tyres=v.get('tyres', [])) for n, v in j.items()}
 
 
-def run(photo_dir, mask_dir, cams_json, start, out, lat=LAT, iters=160, tyres_json=None, w_size=1.0, lr_shape=0.08):
+def run(photo_dir, mask_dir, cams_json, start, out, lat=LAT, iters=160, tyres_json=None, w_size=1.0, lr_shape=float(os.environ.get('G9_LR_SHAPE', 0.08))):
     os.makedirs(out, exist_ok=True); torch.set_num_threads(4)
     cj = load_cams(cams_json); names = sorted(cj)
     found = json.load(open(tyres_json)) if tyres_json else {}
     if start == 'proxy':
         V0, F = SV.proxy_mesh(SPEC)
     else:
-        z = np.load(start); V0, F = remesh(z['V'], z['F'], step=float(os.environ.get('G9_REMESH', 1.5)), smooth=1.0)
+        z = np.load(start)
+        if 'V' not in z: raise SystemExit('start npz needs V, F')
+        V0, F = remesh(z['V'], z['F'], step=float(os.environ.get('G9_REMESH', 1.5)), smooth=1.0)
+    if os.environ.get('G9_WHEELS', '0') == '1':
+        # the start shape's own tyre blobs (carved from the photos) are cut away: the spec wheels stand in for them
+        from .build import cut_tyres
+        V0, F = cut_tyres(V0, F, SPEC, grow=0.3); V0, F = remesh(V0, F, step=float(os.environ.get('G9_REMESH', 1.5)), smooth=1.0)
     N0 = CM.vertex_normals(V0, F)
     print('start mesh', len(V0), len(F), 'lattice', lat, flush=True)
     lt = Lattice(V0, V0.min(0), V0.max(0), step=lat)
@@ -95,9 +110,18 @@ def run(photo_dir, mask_dir, cams_json, start, out, lat=LAT, iters=160, tyres_js
         views.append(dict(name=n, size=size, mask=m, mp=torch.tensor(G.contour_points(m, 4), dtype=T),
                           cam0=torch.tensor(cj[n]['cam'], dtype=T), tyres=cj[n]['tyres'], found=found.get(n, []),
                           unit=torch.tensor([0.004, 0.004, 0.004, 1.0, 1.0, 1.0, 0.01, 0.005, 0.003 * size[0], 0.003 * size[0]], dtype=T),
-                          z=torch.zeros(10, dtype=T, requires_grad=True)))
-    opt = torch.optim.Adam([{'params': [lt.C], 'lr': lr_shape}, {'params': [v['z'] for v in views], 'lr': 0.03}])
+                          z=torch.zeros(10, dtype=T, requires_grad=True), pp_sd=pp_sd(size)))
+    opt = torch.optim.Adam([{'params': [lt.C], 'lr': lr_shape}, {'params': [v['z'] for v in views], 'lr': float(os.environ.get('G9_LR_CAM', 0.03))}])
     V0t = torch.tensor(V0, dtype=T); N0t = torch.tensor(N0, dtype=T)
+    # the spec wheels are part of the outline the photo shows: with G9_WHEELS=1 they are added to the silhouette as fixed
+    # geometry, so every outline also pins the camera to the spec wheel positions (no separate tyre fit needed)
+    wheels = os.environ.get('G9_WHEELS', '0') == '1'
+    if wheels:
+        from . import export as X
+        Wv, Wf, off = [], [], len(V0)
+        for _, Vw, Fw, *_ in X.wheels(SPEC, np.array([0, 0, 0])):
+            Wv.append(Vw); Wf.append(Fw + off); off += len(Vw)
+        Wv = np.concatenate(Wv); Wf = np.concatenate(Wf); Wvt = torch.tensor(Wv, dtype=T); Fall = np.concatenate([F, Wf])
     hist = []; t0 = time.time()
     # body-only vertices for the size terms (the spec width is the body, the tyres may stand proud of it)
     body = np.ones(len(V0), bool)
@@ -106,11 +130,14 @@ def run(photo_dir, mask_dir, cams_json, start, out, lat=LAT, iters=160, tyres_js
     bidx = torch.as_tensor(np.nonzero(body)[0])
     for it in range(iters):
         d = lt.d(); V = V0t + d[:, None] * N0t
+        Vb_only = V
+        if wheels: V = torch.cat([V, Wvt])
         if it % 10 == 0:
-            Vn = V.detach().numpy(); Nn = CM.vertex_normals(Vn, F)
+            Fr = Fall if wheels else F
+            Vn = V.detach().numpy(); Nn = CM.vertex_normals(Vn, Fr)
             for v in views:
                 cam = (v['cam0'] + v['unit'] * v['z']).detach().numpy()
-                v['rim'], _ = CM.rim_vertices(cam, Vn, F, Nn, v['size'])
+                v['rim'], _ = CM.rim_vertices(cam, Vn, Fr, Nn, v['size'])
                 if v['found']: v['tyres'] = SV.assign_tyres(cam, v['size'], v['found'])
         loss_sil = 0; loss_ty = 0; per = []
         for v in views:
@@ -120,14 +147,14 @@ def run(photo_dir, mask_dir, cams_json, start, out, lat=LAT, iters=160, tyres_js
             if keep.sum() > 10 and len(v['mp']) > 10:
                 c, _, _ = CM.chamfer(v['mp'], uv[keep]); loss_sil = loss_sil + c; per.append(float(c))
             tt = CM.tyre_terms(cam, SPEC, v['tyres'], v['size'])
-            if tt: loss_ty = loss_ty + sum(t[0] for t in tt) / len(tt)
-            loss_ty = loss_ty + (cam[7] / 0.05) ** 2 * 0.5 + ((cam[8] / (0.02 * w)) ** 2 + (cam[9] / (0.02 * w)) ** 2) * 0.5
+            if tt: loss_ty = loss_ty + W_TY * sum(t[0] for t in tt) / len(tt)
+            loss_ty = loss_ty + (cam[7] / 0.05) ** 2 * 0.5 + ((cam[8] / (v['pp_sd'] * w)) ** 2 + (cam[9] / (v['pp_sd'] * w)) ** 2) * 0.5
         # size: the spec sets it (soft, 0.5 %); the ground: lowest body point on z = 0
         Vb = V[bidx]
         L = Vb[:, 0].max() - Vb[:, 0].min(); W = Vb[:, 1].max() - Vb[:, 1].min(); H = Vb[:, 2].max()
         size_pen = ((L - SPEC['length']) / (0.01 * SPEC['length'])) ** 2 + ((W - SPEC['width']) / (0.01 * SPEC['width'])) ** 2 + \
                    ((H - SPEC['height']) / (0.01 * SPEC['height'])) ** 2
-        reg = lt.smooth() * 400.0 * (LAT / lat) ** 2 + (lt.C ** 2).mean() * 0.05
+        reg = lt.smooth() * 400.0 * float(os.environ.get('G9_REG', 1.0)) * (LAT / lat) ** 2 + (lt.C ** 2).mean() * 0.05
         loss = (loss_sil + loss_ty) / len(views) + reg + w_size * size_pen
         opt.zero_grad(); loss.backward(); opt.step()
         hist.append(float(loss.detach()))
