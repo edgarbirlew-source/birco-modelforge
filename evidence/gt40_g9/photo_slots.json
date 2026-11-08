@@ -1,0 +1,85 @@
+{
+ "note": "capture-guide slot of each photo (front / front-left / left / ... ), as the app records it when the customer shoots the 8-angle guide (#65 item 6). Used only as a heading prior of +-40 deg for the camera search; nothing about the car shape.",
+ "slots": {
+  "GT40REAL_00_front_left_high_overview.jpg": {
+   "slot": "front_left",
+   "yaw_prior_deg": 45
+  },
+  "GT40REAL_01_front_left_34.jpg": {
+   "slot": "front_left",
+   "yaw_prior_deg": 45
+  },
+  "GT40REAL_02_left_side_a.jpg": {
+   "slot": "left",
+   "yaw_prior_deg": 90
+  },
+  "GT40REAL_03_left_side_b.jpg": {
+   "slot": "left",
+   "yaw_prior_deg": 90
+  },
+  "GT40REAL_04_rear_left_34.jpg": {
+   "slot": "rear_left",
+   "yaw_prior_deg": 135
+  },
+  "GT40REAL_05_rear_left_34_low.jpg": {
+   "slot": "rear_left",
+   "yaw_prior_deg": 135
+  },
+  "GT40REAL_06_rear_left_high.jpg": {
+   "slot": "rear_left",
+   "yaw_prior_deg": 135
+  },
+  "GT40REAL_07_rear_a.jpg": {
+   "slot": "rear",
+   "yaw_prior_deg": 180
+  },
+  "GT40REAL_08_rear_b.jpg": {
+   "slot": "rear",
+   "yaw_prior_deg": 180
+  },
+  "GT40REAL_09_rear_right_34.jpg": {
+   "slot": "rear_right",
+   "yaw_prior_deg": 225
+  },
+  "GT40REAL_10_front_right_high.jpg": {
+   "slot": "front_right",
+   "yaw_prior_deg": 315
+  },
+  "GT40REAL_11_right_side_a.jpg": {
+   "slot": "right",
+   "yaw_prior_deg": 270
+  },
+  "GT40REAL_12_right_side_b.jpg": {
+   "slot": "right",
+   "yaw_prior_deg": 270
+  },
+  "GT40REAL_13_front_right_34.jpg": {
+   "slot": "front_right",
+   "yaw_prior_deg": 315
+  },
+  "GT40REAL_14_front_left_high_a.jpg": {
+   "slot": "front_left",
+   "yaw_prior_deg": 45
+  },
+  "GT40REAL_15_front_left_high_b.jpg": {
+   "slot": "front_left",
+   "yaw_prior_deg": 45
+  },
+  "GT40REAL_16_front_low.jpg": {
+   "slot": "front",
+   "yaw_prior_deg": 0
+  },
+  "GT40REAL_17_front_high_top.jpg": {
+   "slot": "front",
+   "yaw_prior_deg": 0
+  },
+  "GT40REAL_18_front_high_b.jpg": {
+   "slot": "front",
+   "yaw_prior_deg": 0
+  },
+  "GT40REAL_19_front_high_c.jpg": {
+   "slot": "front",
+   "yaw_prior_deg": 0
+  }
+ }
+}

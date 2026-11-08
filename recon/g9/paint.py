@@ -1,0 +1,134 @@
+"""G9 step 4: clean vector livery from photo votes (generic; rule R2: photos give colours and decal positions only).
+
+1. palette  car pixels of the fitted photos (inside the cut-outs) clustered in Lab (k-means, 12). Clusters that differ
+            only in lightness (same hue and chroma within 10 Lab units: one paint lit and in shade) are merged; each
+            paint's colour is the median of its pixels between the 40th and 85th lightness percentile (lit, not
+            glare). Specular glare (L > 92, chroma < 8) is never a paint.
+2. votes    every atlas texel's 3-D point is projected into each fitted photo where it is visible (depth test against
+            the photo's own z-buffer, surface facing the camera, cos > 0.35) and votes for the palette entry of that
+            pixel, weighted by cos and by 1 / distance. Glare pixels abstain.
+3. clean    per UV chart: mode filter (radius 3 texels) twice, then islands under 400 texels (~9 in^2) are merged
+            into their surroundings. The atlas holds only the palette colours: solid paint, sharp decal edges, no
+            photo pixels, no baked shading or occlusion (#67).
+"""
+import numpy as np, cv2
+from scipy import ndimage as ndi
+from . import geom as G
+
+GLARE_L, GLARE_C = 92.0, 8.0
+
+
+def lab(img_bgr):
+    return cv2.cvtColor(img_bgr, cv2.COLOR_BGR2LAB).astype(np.float32) * [100 / 255, 1, 1] - [0, 128, 128]
+
+
+def palette(views, k=12, per=40000, seed=0):
+    rng = np.random.default_rng(seed); px = []
+    for v in views:
+        L = lab(v['img'])[v['mask']]; px.append(L[rng.choice(len(L), min(per, len(L)), replace=False)])
+    X = np.concatenate(px).astype(np.float32)
+    chroma = np.hypot(X[:, 1], X[:, 2]); glare = (X[:, 0] > GLARE_L) & (chroma < GLARE_C)
+    Y = X[~glare]
+    crit = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 50, 0.2)
+    _, lbl, cen = cv2.kmeans((Y * [0.5, 1, 1]).astype(np.float32), k, None, crit, 4, cv2.KMEANS_PP_CENTERS)
+    cen = cen / [0.5, 1, 1]; lbl = lbl[:, 0]
+    # merge clusters that are the same paint in light and shade (close in a, b; achromatic ones by lightness band)
+    groups = list(range(k))
+    def find(i):
+        while groups[i] != i: i = groups[i]
+        return i
+    for i in range(k):
+        for j in range(i + 1, k):
+            ci, cj = np.hypot(*cen[i, 1:]), np.hypot(*cen[j, 1:])
+            same = np.hypot(*(cen[i, 1:] - cen[j, 1:])) < 10 and min(ci, cj) > 12        # chromatic: hue + chroma
+            same |= max(ci, cj) < 8 and abs(cen[i, 0] - cen[j, 0]) < 18 and min(cen[i, 0], cen[j, 0]) > 55   # whites / greys
+            same |= max(ci, cj) < 8 and max(cen[i, 0], cen[j, 0]) < 30                     # blacks
+            if same: groups[find(j)] = find(i)
+    roots = sorted(set(find(i) for i in range(k)))
+    pal = []; members = []
+    for r in roots:
+        idx = [i for i in range(k) if find(i) == r]; P = Y[np.isin(lbl, idx)]
+        lo, hi = np.percentile(P[:, 0], [40, 85]); Q = P[(P[:, 0] >= lo) & (P[:, 0] <= hi)]
+        pal.append(np.median(Q if len(Q) > 50 else P, 0)); members.append(dict(clusters=idx, share=round(float(len(P) / len(Y)), 4)))
+    return np.array(pal), members, cen, np.array([roots.index(find(i)) for i in range(k)])
+
+
+def classify(L, cen, cmap):
+    """per pixel -> palette index (via the k-means centres), -1 for glare."""
+    d = ((L[..., None, :] * [0.5, 1, 1] - (cen * [0.5, 1, 1])[None]) ** 2).sum(-1)
+    lab_i = cmap[np.argmin(d, -1)]
+    chroma = np.hypot(L[..., 1], L[..., 2]); lab_i[(L[..., 0] > GLARE_L) & (chroma < GLARE_C)] = -1
+    return lab_i
+
+
+def lab_to_rgb(p):
+    q = (np.array(p) + [0, 128, 128]) / [100 / 255, 1, 1]
+    return cv2.cvtColor(np.clip(q, 0, 255).astype(np.uint8)[None, None], cv2.COLOR_LAB2RGB)[0, 0]
+
+
+def texel_points(V, F, uv, res):
+    """3-D point, face and barycentric for every covered texel of a res x res atlas."""
+    fid = np.full((res, res), -1, np.int32)
+    P = uv[F] * res
+    for i, t in enumerate(P):
+        cv2.fillConvexPoly(fid, np.round(t * 16).astype(np.int32), int(i), lineType=cv2.LINE_8, shift=4)
+    ys, xs = np.nonzero(fid >= 0); f = fid[ys, xs]
+    q = np.stack([xs + 0.5, ys + 0.5], 1); t = P[f]
+    v0, v1, v2 = t[:, 0], t[:, 1], t[:, 2]
+    den = (v1[:, 1] - v2[:, 1]) * (v0[:, 0] - v2[:, 0]) + (v2[:, 0] - v1[:, 0]) * (v0[:, 1] - v2[:, 1])
+    den = np.where(np.abs(den) < 1e-12, 1e-12, den)
+    w0 = ((v1[:, 1] - v2[:, 1]) * (q[:, 0] - v2[:, 0]) + (v2[:, 0] - v1[:, 0]) * (q[:, 1] - v2[:, 1])) / den
+    w1 = ((v2[:, 1] - v0[:, 1]) * (q[:, 0] - v2[:, 0]) + (v0[:, 0] - v2[:, 0]) * (q[:, 1] - v2[:, 1])) / den
+    w = np.clip(np.stack([w0, w1, 1 - w0 - w1], 1), 0, 1); w /= w.sum(1, keepdims=True)
+    X = (V[F[f]] * w[:, :, None]).sum(1)
+    return ys, xs, f, X, fid
+
+
+def depth_buffer(cam, V, F, size):
+    uv, z = G.project(cam, V, size)
+    ids = G.raster_mesh(uv, z, F, size, ids=True)
+    return ids, z
+
+
+def vote(views, V, F, Nf, uv, res, cen, cmap, npal):
+    ys, xs, f, X, fid = texel_points(V, F, uv, res)
+    votes = np.zeros((len(X), npal), np.float32)
+    for v in views:
+        cam = v['cam']; size = v['size']
+        ids, zv = depth_buffer(cam, V, F, size)
+        p, z = G.project(cam, X, size)
+        q = np.round(p).astype(int); ok = (z > 1) & (q[:, 0] >= 0) & (q[:, 1] >= 0) & (q[:, 0] < size[0]) & (q[:, 1] < size[1])
+        C = G.cam_centre(cam); vd = C - X; dist = np.linalg.norm(vd, axis=1); cosv = (Nf[f] * vd).sum(1) / dist
+        ok &= cosv > 0.35
+        idx = np.nonzero(ok)[0]
+        seen = ids[q[idx, 1], q[idx, 0]]
+        # visible if the z-buffer shows a face at about the texel's depth
+        zf = zv[F[np.maximum(seen, 0)]].mean(1)
+        vis = (seen >= 0) & (np.abs(zf - z[idx]) < 2.0)
+        idx = idx[vis]
+        lab_pix = classify(lab(v['img'])[q[idx, 1], q[idx, 0]], cen, cmap)
+        good = lab_pix >= 0; idx = idx[good]; lab_pix = lab_pix[good]
+        np.add.at(votes, (idx, lab_pix), cosv[idx] * (100.0 / dist[idx]))
+    return ys, xs, f, votes, fid
+
+
+def clean(label, fid, F_chart, rad=3, min_island=400, npal=8):
+    """mode filter within charts, then small islands merged into the surrounding majority."""
+    chart = np.where(fid >= 0, F_chart[np.maximum(fid, 0)], -1)
+    lab_ = label.copy()
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * rad + 1, 2 * rad + 1)).astype(np.float32)
+    for _ in range(2):
+        best = None; bestv = None
+        for c in range(npal):
+            s = cv2.filter2D(((lab_ == c) & (chart >= 0)).astype(np.float32), -1, k, borderType=cv2.BORDER_CONSTANT)
+            if best is None: best, bestv = np.zeros_like(lab_), s
+            else: m = s > bestv; best[m] = c; bestv = np.maximum(bestv, s)
+        lab_ = np.where(lab_ >= 0, best, lab_)
+    for c in range(npal):
+        n, cc, st, _ = cv2.connectedComponentsWithStats((lab_ == c).astype(np.uint8), 8)
+        for i in range(1, n):
+            if st[i, cv2.CC_STAT_AREA] >= min_island: continue
+            m = cc == i; ring = cv2.dilate(m.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(bool) & ~m & (lab_ >= 0)
+            if ring.any():
+                vals = lab_[ring]; lab_[m] = np.bincount(vals[vals >= 0], minlength=npal).argmax()
+    return lab_

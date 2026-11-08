@@ -1,0 +1,44 @@
+[
+ {
+  "item": "length",
+  "spec": 164.5,
+  "published": 163.0,
+  "diff_pct": -0.91,
+  "flag": false
+ },
+ {
+  "item": "width",
+  "spec": 70.0,
+  "published": 70.5,
+  "diff_pct": 0.71,
+  "flag": false
+ },
+ {
+  "item": "height",
+  "spec": 40.5,
+  "published": 40.5,
+  "diff_pct": 0.0,
+  "flag": false
+ },
+ {
+  "item": "wheelbase",
+  "spec": 95.0,
+  "published": 95.0,
+  "diff_pct": 0.0,
+  "flag": false
+ },
+ {
+  "item": "track_f",
+  "spec": 57.5,
+  "published": 56.0,
+  "diff_pct": -2.61,
+  "flag": true
+ },
+ {
+  "item": "track_r",
+  "spec": 58.5,
+  "published": 59.0,
+  "diff_pct": 0.85,
+  "flag": false
+ }
+]
