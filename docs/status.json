@@ -1,10 +1,18 @@
 {
- "updated": "2026-11-08T02:00Z",
+ "updated": "2026-11-08T04:00Z",
  "pilot": "Ford GT40 (Gulf livery), Drive test set 1Qurpfsz3WRU5mhRdKnlC1jsgJddDIkW9 (07_right_v2)",
  "current_best": "gt40_g6",
  "viewer_default": "GT40 G6 preview (interim), /workbench/gt40.html?model=gt40_g6_lod0",
- "note": "No GT40 candidate has passed every gate AND Edgar's visual review. G6 is the viewer default because it is the latest candidate whose own gates all pass; Edgar rejected its body shape (2026-11-07 03:25Z). G7 failed Contour match and Photoreal and is withdrawn (rule R4); it stays on its branch as rollback. G4 (Photoreal fails on photo 03) and G5 (height 43.8 in, breaks R1) are withdrawn from the dropdown too, as are G1 and G2 (livery projected from the photos, R2). tools/publish_check.py now blocks any PR that lists a failing candidate (#69). G8 (sheet + photo fit, spec as hard limits, fairness step, G3 vector paint) is built and gated: size, smoothness and the 18 earlier-style gates pass on build 1, but Reference match (side 0.886, front 0.944, rear 0.922), the occlusion-map shade check and Contour fail, so G8 is not published (R4) and G6 stays the default. G9 (#76, 20 real photos, spec size) is built and gated: size, smoothness, clean paint and LOD pass, but outline overlap (0.68-0.92) and the region gates fail, so G9 is not published (R4).",
+ "note": "No GT40 candidate has passed every gate AND Edgar's visual review. G6 is the viewer default because it is the latest candidate whose own gates all pass; Edgar rejected its body shape (2026-11-07 03:25Z). G7 failed Contour match and Photoreal and is withdrawn (rule R4); it stays on its branch as rollback. G4 (Photoreal fails on photo 03) and G5 (height 43.8 in, breaks R1) are withdrawn from the dropdown too, as are G1 and G2 (livery projected from the photos, R2). tools/publish_check.py now blocks any PR that lists a failing candidate (#69). G8 (sheet + photo fit, spec as hard limits, fairness step, G3 vector paint) is built and gated: size, smoothness and the 18 earlier-style gates pass on build 1, but Reference match (side 0.886, front 0.944, rear 0.922), the occlusion-map shade check and Contour fail, so G8 is not published (R4) and G6 stays the default. G9 (#76, 20 real photos, spec size) is built and gated: size, smoothness, clean paint and LOD pass, but outline overlap (0.68-0.92) and the region gates fail, so G9 is not published (R4). G10 (wheels in the fitted outline, re-seeded cameras, repaired cut-outs) passes 16/20 gates and beats G9 on every gate; overlap still fails on 6 of 20 photos and the nose / A-pillar regions, so G10 is not published (R4).",
  "candidates": [
+  {
+   "id": "gt40_g10",
+   "name": "G10 (20 real photos, tighter cameras + cut-outs)",
+   "status": "not published: 6 photos under 0.95 overlap, nose and A-pillar regions over 1 in (R4); branch only",
+   "gates": "evidence/gt40_g10/gates.json",
+   "published": false,
+   "extra": "Beats G9 on every gate. Outline overlap 13/16 fitted (min 0.905) and 1/4 hold-out (0.904-0.957). Regions: fender peaks 1.00, haunches 0.78, roof 0.69 in pass; nose 1.25, A-pillars 1.13 in fail. Size exact spec; smoothness 0.119 vs G6 0.200; clean paint 5/5; LOD0 86k. docs/GT40_G10.md."
+  },
   {
    "id": "gt40_g9",
    "name": "G9 (20 real photos, size from spec)",

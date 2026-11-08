@@ -25,6 +25,23 @@ def solve_one(a):
     photo_dir, mask_dir, n, cands, V, F = a
     torch.set_num_threads(1)
     img, m = SV.load(photo_dir, mask_dir, n); size = (m.shape[1], m.shape[0]); mp = G.contour_points(m, 4)
+    if os.environ.get('G9_HOLDOUT_OUTLINE', '0') == '1':
+        # outline of body + spec wheels only (the tyre outlines are biased: the arches hide the tyre tops), every heading
+        # searched against the frozen model as for the fitted photos (recon.g10.reseed), near-upright poses only
+        from ..g10 import reseed as RS
+        from . import seed as SD
+        idx = np.random.default_rng(0).choice(len(V), min(len(V), 8000), replace=False)
+        (_, _), keep = SD.seed_one(m, SPEC, V[idx]); tgt = np.array([0, 0, 0.45 * SPEC['height']])
+        starts = [np.asarray(c['cam']) for c in cands] + [G.cam_vec(*G.lookat(b['yaw'], b['pitch'], b['dist'], tgt), b['f'], 0.0, b['shift'][0], b['shift'][1]) for _, b in keep]
+        best = None
+        for c in starts:
+            cam, _ = CM.refine(c, size, mp, [], SPEC, (V, F), w_sil=1.0, iters=150)
+            cam, _ = CM.refine(cam, size, mp, [], SPEC, (V, F), w_sil=1.0, iters=150, lr=0.01)
+            if abs(RS.roll_deg(cam)) > RS.MAX_ROLL: continue
+            rep = CM.report(cam, size, m, [], SPEC, (V, F))
+            if best is None or rep['overlap'] > best[1]['overlap']: best = (cam, rep, [])
+        print('holdout', n, best[1], flush=True)
+        return n, best[0].tolist(), best[1], best[2]
     best = None
     for c in cands:
         cam, _ = CM.refine(np.asarray(c['cam']), size, mp, c['tyres'], SPEC, (V, F), w_sil=1.0, w_tyre=1.0, iters=200)

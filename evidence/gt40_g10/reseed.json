@@ -1,0 +1,166 @@
+{
+ "round1_after_fitF": {
+  "GT40REAL_00_front_left_high_overview": {
+   "before": 0.8935,
+   "after": 0.8935,
+   "source": "current"
+  },
+  "GT40REAL_01_front_left_34": {
+   "before": 0.918,
+   "after": 0.918,
+   "source": "current"
+  },
+  "GT40REAL_02_left_side_a": {
+   "before": 0.9308,
+   "after": 0.9308,
+   "source": "current"
+  },
+  "GT40REAL_04_rear_left_34": {
+   "before": 0.939,
+   "after": 0.939,
+   "source": "current"
+  },
+  "GT40REAL_05_rear_left_34_low": {
+   "before": 0.9212,
+   "after": 0.9212,
+   "source": "current"
+  },
+  "GT40REAL_06_rear_left_high": {
+   "before": 0.9094,
+   "after": 0.9094,
+   "source": "current"
+  },
+  "GT40REAL_07_rear_a": {
+   "before": 0.8716,
+   "after": 0.8716,
+   "source": "current (heading flip 161->271 deg with gain 0.020 < 0.04 rejected)"
+  },
+  "GT40REAL_10_front_right_high": {
+   "before": 0.7935,
+   "after": 0.8585,
+   "source": "yaw 220 pitch 16"
+  },
+  "GT40REAL_11_right_side_a": {
+   "before": 0.9289,
+   "after": 0.9289,
+   "source": "current"
+  },
+  "GT40REAL_12_right_side_b": {
+   "before": 0.8815,
+   "after": 0.8973,
+   "source": "yaw 270 pitch 33"
+  },
+  "GT40REAL_13_front_right_34": {
+   "before": 0.9022,
+   "after": 0.9022,
+   "source": "current"
+  },
+  "GT40REAL_14_front_left_high_a": {
+   "before": 0.8638,
+   "after": 0.9098,
+   "source": "yaw 320 pitch 16"
+  },
+  "GT40REAL_15_front_left_high_b": {
+   "before": 0.8188,
+   "after": 0.8865,
+   "source": "yaw 330 pitch 16"
+  },
+  "GT40REAL_17_front_high_top": {
+   "before": 0.9469,
+   "after": 0.9469,
+   "source": "current"
+  },
+  "GT40REAL_18_front_high_b": {
+   "before": 0.945,
+   "after": 0.945,
+   "source": "current"
+  },
+  "GT40REAL_19_front_high_c": {
+   "before": 0.919,
+   "after": 0.9241,
+   "source": "yaw 0 pitch 24"
+  }
+ },
+ "round2_after_fitI": {
+  "GT40REAL_00_front_left_high_overview": {
+   "before": 0.9388,
+   "after": 0.9388,
+   "source": "current"
+  },
+  "GT40REAL_01_front_left_34": {
+   "before": 0.95,
+   "after": 0.95,
+   "source": "current"
+  },
+  "GT40REAL_02_left_side_a": {
+   "before": 0.9561,
+   "after": 0.9561,
+   "source": "current"
+  },
+  "GT40REAL_04_rear_left_34": {
+   "before": 0.9537,
+   "after": 0.9537,
+   "source": "current"
+  },
+  "GT40REAL_05_rear_left_34_low": {
+   "before": 0.9434,
+   "after": 0.9434,
+   "source": "current"
+  },
+  "GT40REAL_06_rear_left_high": {
+   "before": 0.9514,
+   "after": 0.9514,
+   "source": "current"
+  },
+  "GT40REAL_07_rear_a": {
+   "before": 0.8955,
+   "after": 0.8955,
+   "source": "current"
+  },
+  "GT40REAL_10_front_right_high": {
+   "before": 0.9575,
+   "after": 0.9575,
+   "source": "current"
+  },
+  "GT40REAL_11_right_side_a": {
+   "before": 0.944,
+   "after": 0.944,
+   "source": "current"
+  },
+  "GT40REAL_12_right_side_b": {
+   "before": 0.9476,
+   "after": 0.9476,
+   "source": "current"
+  },
+  "GT40REAL_13_front_right_34": {
+   "before": 0.9176,
+   "after": 0.9176,
+   "source": "current"
+  },
+  "GT40REAL_14_front_left_high_a": {
+   "before": 0.9517,
+   "after": 0.9517,
+   "source": "current"
+  },
+  "GT40REAL_15_front_left_high_b": {
+   "before": 0.9123,
+   "after": 0.9123,
+   "source": "current"
+  },
+  "GT40REAL_17_front_high_top": {
+   "before": 0.9756,
+   "after": 0.9756,
+   "source": "current"
+  },
+  "GT40REAL_18_front_high_b": {
+   "before": 0.9705,
+   "after": 0.9705,
+   "source": "current"
+  },
+  "GT40REAL_19_front_high_c": {
+   "before": 0.9545,
+   "after": 0.9545,
+   "source": "current"
+  }
+ }
+}
