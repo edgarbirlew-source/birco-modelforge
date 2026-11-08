@@ -132,3 +132,18 @@ def clean(label, fid, F_chart, rad=3, min_island=400, npal=8):
             if ring.any():
                 vals = lab_[ring]; lab_[m] = np.bincount(vals[vals >= 0], minlength=npal).argmax()
     return lab_
+
+
+def blur_votes(ys, xs, chart, votes, res, sigma):
+    """Gaussian-smooth each palette channel of the per-texel votes, one chart at a time (no bleed across seams)."""
+    out = votes.copy(); k = int(3 * sigma) * 2 + 1
+    for c in np.unique(chart):
+        sel = chart == c
+        y, x = ys[sel], xs[sel]; y0, x0 = y.min(), x.min(); h, w = y.max() - y0 + 1, x.max() - x0 + 1
+        m = np.zeros((h, w), np.float32); m[y - y0, x - x0] = 1
+        mb = cv2.GaussianBlur(m, (k, k), sigma, borderType=cv2.BORDER_CONSTANT)
+        for j in range(votes.shape[1]):
+            g = np.zeros((h, w), np.float32); g[y - y0, x - x0] = votes[sel, j]
+            gb = cv2.GaussianBlur(g, (k, k), sigma, borderType=cv2.BORDER_CONSTANT)
+            out[sel, j] = gb[y - y0, x - x0] / np.maximum(mb[y - y0, x - x0], 1e-6)
+    return out

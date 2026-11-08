@@ -38,11 +38,41 @@ def to_spec(V, spec):
     return V2, d, s
 
 
+def fair(V, E, mu, w=None):
+    """panel fairing: minimise |V' - V|^2 + mu |L V'|^2 (L = umbrella Laplacian). Takes out the wrinkles a fine
+    lattice leaves (wavelength below about 2 pi mu^(1/4) edges) and leaves broad shape and outline nearly where they were."""
+    import scipy.sparse as sp, scipy.sparse.linalg as sla
+    n = len(V); A = sp.coo_matrix((np.ones(2 * len(E)), (np.r_[E[:, 0], E[:, 1]], np.r_[E[:, 1], E[:, 0]])), shape=(n, n)).tocsr()
+    L = sp.diags(1 / np.asarray(A.sum(1)).ravel()) @ A - sp.eye(n)
+    W = sp.diags(np.ones(n) if w is None else w)
+    s = sla.splu((W + mu * (L.T @ L)).tocsc())
+    return np.stack([s.solve(W @ V[:, k]) for k in range(3)], 1)
+
+
 def run(photo_dir, mask_dir, fit_dir, out, res=2048):
     os.makedirs(out, exist_ok=True)
     z = np.load(os.path.join(fit_dir, 'fit_mesh.npz')); fj = json.load(open(os.path.join(fit_dir, 'fit.json')))
     m = trimesh.Trimesh(z['V'], z['F'], process=True)
     trimesh.smoothing.filter_taubin(m, lamb=0.5, nu=-0.53, iterations=int(os.environ.get('G9_TAUBIN', 30)))
+    mu = float(os.environ.get('G9_FAIR', 0))
+    if mu > 0:
+        rim = float(os.environ.get('G9_FAIR_RIM', 0)); w = None
+        if rim > 0:
+            # the photos pin only the outer outline each fitted camera sees; panels inside the outline are where the
+            # lattice wrinkles. Faces on a camera's rendered outline (plus a few rings) keep their place with weight `rim`.
+            Vm = np.asarray(m.vertices); Fm = np.asarray(m.faces); pin = np.zeros(len(Vm), bool); D = 4
+            for n_, c in fj['cameras'].items():
+                c = np.asarray(c['cam'] if isinstance(c, dict) else c, float).copy()
+                h0, w0 = cv2.imread(os.path.join(mask_dir, 'body_' + n_ + '.png'), 0).shape
+                size = (w0 // D, h0 // D); c[6] -= np.log(D); c[8:] /= D
+                uv, zz = G.project(c, Vm, size); ids = G.raster_mesh(uv, zz, Fm, size, ids=True)
+                inside = (ids >= 0).astype(np.uint8); edge = inside & ~cv2.erode(inside, np.ones((3, 3), np.uint8)).astype(bool)
+                pin[Fm[ids[edge.astype(bool)]].ravel()] = True
+            A = m.vertex_adjacency_graph
+            for _ in range(int(os.environ.get('G9_FAIR_RINGS', 3))):
+                pin[[k for v in np.nonzero(pin)[0] for k in A[v]]] = True
+            w = 1 + rim * pin; print('fair: pinned outline vertices', int(pin.sum()), 'of', len(Vm), flush=True)
+        m.vertices = fair(np.asarray(m.vertices), m.edges_unique, mu, w)
     V, F = cut_tyres(np.asarray(m.vertices), np.asarray(m.faces), SPEC)
     V = V.copy(); V[:, 2] = np.maximum(V[:, 2], 0.0)
     xc = (V[:, 0].max() + V[:, 0].min()) / 2
@@ -65,6 +95,12 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
     pal, members, cen, cmap = PT.palette(views)
     Nf = np.cross(Vu[Fu[:, 1]] - Vu[Fu[:, 0]], Vu[Fu[:, 2]] - Vu[Fu[:, 0]]); Nf /= np.maximum(np.linalg.norm(Nf, axis=1, keepdims=True), 1e-12)
     ys, xs, f, votes, fid = PT.vote(views, Vu, Fu, Nf, uv, res, cen, cmap, len(pal))
+    blur = float(os.environ.get('G9_VOTE_BLUR', 0))
+    if blur > 0:
+        # soft votes: each colour's vote field is smoothed inside its chart before the winner is picked, so a 1-2 px
+        # camera error no longer leaves ragged decal and stripe edges (normalised convolution, charts kept apart)
+        ch = chart_of_face[f]
+        votes = PT.blur_votes(ys, xs, ch, votes, res, blur)
     lbl = np.full((res, res), -1, np.int32)
     has = votes.sum(1) > 0
     lbl[ys, xs] = np.where(has, votes.argmax(1), -2)
