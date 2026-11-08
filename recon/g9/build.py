@@ -103,7 +103,16 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
         votes = PT.blur_votes(ys, xs, ch, votes, res, blur)
     lbl = np.full((res, res), -1, np.int32)
     has = votes.sum(1) > 0
-    lbl[ys, xs] = np.where(has, votes.argmax(1), -2)
+    win = votes.argmax(1); tau = float(os.environ.get('G9_GLASS', 0))
+    if tau > 0:
+        # glass and dark trim: in glass the sky and the body colour reflect into some photos, so the vote splits; on
+        # paint the darkest colour almost never gets votes. A texel where the darkest palette colour takes at least
+        # `tau` of the votes is painted that colour (the lightest colour, decal grounds, is left alone)
+        share = votes / np.maximum(votes.sum(1, keepdims=True), 1e-9); Lp = np.array(pal)[:, 0]
+        dk, lt = int(Lp.argmin()), int(Lp.argmax()); g = (share[:, dk] >= tau) & (win != lt)
+        print('glass rule: texels set to the darkest colour', int((g & (win != dk)).sum()), flush=True); win = np.where(g, dk, win)
+    lbl[ys, xs] = np.where(has, win, -2)
+    if os.environ.get('G9_DUMP_VOTES'): np.savez_compressed(os.environ['G9_DUMP_VOTES'], ys=ys, xs=xs, f=f, votes=votes, pal=np.array(pal), chart=chart_of_face[f], Vu=Vu, Fu=Fu, uv=uv)
     # texels nobody saw (underside): the dominant paint
     dom = int(np.bincount(lbl[lbl >= 0]).argmax()); lbl[lbl == -2] = dom
     lbl = PT.clean(lbl, fid, chart_of_face, npal=len(pal))
