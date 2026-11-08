@@ -1,0 +1,746 @@
+{
+ "model": "GT40 G9",
+ "published": false,
+ "all_pass": false,
+ "contour": [
+  {
+   "photo": "GT40REAL_00_front_left_high_overview",
+   "role": "fitted",
+   "overlap": 0.9718,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 1.0,
+    "front_fender_peaks": 0.62,
+    "rear_haunches": 1.16,
+    "cabin_roof": 0.82,
+    "a_pillars": 0.6
+   }
+  },
+  {
+   "photo": "GT40REAL_01_front_left_34",
+   "role": "fitted",
+   "overlap": 0.9787,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 0.89,
+    "front_fender_peaks": 0.34,
+    "rear_haunches": 0.51,
+    "cabin_roof": 0.58,
+    "a_pillars": 0.71
+   }
+  },
+  {
+   "photo": "GT40REAL_02_left_side_a",
+   "role": "fitted",
+   "overlap": 0.9729,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 1.23,
+    "front_fender_peaks": 0.45,
+    "rear_haunches": 0.79,
+    "cabin_roof": 1.08,
+    "a_pillars": 0.57
+   }
+  },
+  {
+   "photo": "GT40REAL_04_rear_left_34",
+   "role": "fitted",
+   "overlap": 0.9519,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 3.37,
+    "front_fender_peaks": 0.49,
+    "rear_haunches": 0.55,
+    "cabin_roof": 0.46,
+    "a_pillars": 0.59
+   }
+  },
+  {
+   "photo": "GT40REAL_05_rear_left_34_low",
+   "role": "fitted",
+   "overlap": 0.9589,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 1.64,
+    "front_fender_peaks": 0.69,
+    "rear_haunches": 0.17,
+    "cabin_roof": 0.31,
+    "a_pillars": 1.13
+   }
+  },
+  {
+   "photo": "GT40REAL_06_rear_left_high",
+   "role": "fitted",
+   "overlap": 0.969,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 0.49,
+    "front_fender_peaks": 0.61,
+    "rear_haunches": 0.82,
+    "cabin_roof": 0.29,
+    "a_pillars": null
+   }
+  },
+  {
+   "photo": "GT40REAL_07_rear_a",
+   "role": "fitted",
+   "overlap": 0.9672,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": null,
+    "front_fender_peaks": null,
+    "rear_haunches": 0.24,
+    "cabin_roof": 0.33,
+    "a_pillars": null
+   }
+  },
+  {
+   "photo": "GT40REAL_10_front_right_high",
+   "role": "fitted",
+   "overlap": 0.975,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 0.26,
+    "front_fender_peaks": 0.92,
+    "rear_haunches": 0.64,
+    "cabin_roof": 0.35,
+    "a_pillars": null
+   }
+  },
+  {
+   "photo": "GT40REAL_11_right_side_a",
+   "role": "fitted",
+   "overlap": 0.9716,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 0.52,
+    "front_fender_peaks": 0.5,
+    "rear_haunches": 0.53,
+    "cabin_roof": 0.48,
+    "a_pillars": 0.69
+   }
+  },
+  {
+   "photo": "GT40REAL_12_right_side_b",
+   "role": "fitted",
+   "overlap": 0.9789,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 0.79,
+    "front_fender_peaks": 0.46,
+    "rear_haunches": 0.88,
+    "cabin_roof": 0.37,
+    "a_pillars": 1.01
+   }
+  },
+  {
+   "photo": "GT40REAL_13_front_right_34",
+   "role": "fitted",
+   "overlap": 0.9789,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 0.58,
+    "front_fender_peaks": 0.38,
+    "rear_haunches": 0.77,
+    "cabin_roof": 0.46,
+    "a_pillars": 0.49
+   }
+  },
+  {
+   "photo": "GT40REAL_14_front_left_high_a",
+   "role": "fitted",
+   "overlap": 0.9766,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 0.76,
+    "front_fender_peaks": 0.57,
+    "rear_haunches": 0.42,
+    "cabin_roof": 0.58,
+    "a_pillars": 0.63
+   }
+  },
+  {
+   "photo": "GT40REAL_15_front_left_high_b",
+   "role": "fitted",
+   "overlap": 0.976,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 0.43,
+    "front_fender_peaks": 0.25,
+    "rear_haunches": 0.41,
+    "cabin_roof": 0.46,
+    "a_pillars": 0.63
+   }
+  },
+  {
+   "photo": "GT40REAL_17_front_high_top",
+   "role": "fitted",
+   "overlap": 0.9811,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 0.46,
+    "front_fender_peaks": 0.9,
+    "rear_haunches": 1.0,
+    "cabin_roof": null,
+    "a_pillars": 1.36
+   }
+  },
+  {
+   "photo": "GT40REAL_18_front_high_b",
+   "role": "fitted",
+   "overlap": 0.9786,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 0.83,
+    "front_fender_peaks": 1.55,
+    "rear_haunches": 0.67,
+    "cabin_roof": 0.49,
+    "a_pillars": 1.97
+   }
+  },
+  {
+   "photo": "GT40REAL_19_front_high_c",
+   "role": "fitted",
+   "overlap": 0.9536,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 0.42,
+    "front_fender_peaks": 0.98,
+    "rear_haunches": null,
+    "cabin_roof": null,
+    "a_pillars": 0.91
+   }
+  },
+  {
+   "photo": "GT40REAL_03_left_side_b",
+   "role": "holdout",
+   "overlap": 0.9615,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 1.0,
+    "front_fender_peaks": 0.74,
+    "rear_haunches": 0.61,
+    "cabin_roof": 0.6,
+    "a_pillars": 0.78
+   }
+  },
+  {
+   "photo": "GT40REAL_08_rear_b",
+   "role": "holdout",
+   "overlap": 0.9534,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": null,
+    "front_fender_peaks": null,
+    "rear_haunches": 0.69,
+    "cabin_roof": 0.53,
+    "a_pillars": null
+   }
+  },
+  {
+   "photo": "GT40REAL_09_rear_right_34",
+   "role": "holdout",
+   "overlap": 0.9577,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 1.11,
+    "front_fender_peaks": 0.78,
+    "rear_haunches": 0.68,
+    "cabin_roof": 0.41,
+    "a_pillars": 1.58
+   }
+  },
+  {
+   "photo": "GT40REAL_16_front_low",
+   "role": "holdout",
+   "overlap": 0.9535,
+   "pass_overlap": true,
+   "region_p90_in": {
+    "nose": 0.4,
+    "front_fender_peaks": 1.3,
+    "rear_haunches": null,
+    "cabin_roof": 2.11,
+    "a_pillars": 2.32
+   }
+  }
+ ],
+ "regions": {
+  "nose": {
+   "p90_in": 0.845,
+   "n": 4971,
+   "pass_": true
+  },
+  "front_fender_peaks": {
+   "p90_in": 0.844,
+   "n": 3021,
+   "pass_": true
+  },
+  "rear_haunches": {
+   "p90_in": 0.682,
+   "n": 3892,
+   "pass_": true
+  },
+  "cabin_roof": {
+   "p90_in": 0.602,
+   "n": 9389,
+   "pass_": true
+  },
+  "a_pillars": {
+   "p90_in": 0.942,
+   "n": 2959,
+   "pass_": true
+  }
+ },
+ "dimensions": [
+  {
+   "item": "length",
+   "model_in": 164.5,
+   "spec_in": 164.5,
+   "diff_pct": 0.0,
+   "pass_": true
+  },
+  {
+   "item": "width",
+   "model_in": 70.0,
+   "spec_in": 70.0,
+   "diff_pct": -0.0,
+   "pass_": true
+  },
+  {
+   "item": "height",
+   "model_in": 40.5,
+   "spec_in": 40.5,
+   "diff_pct": -0.0,
+   "pass_": true
+  },
+  {
+   "item": "wheelbase",
+   "model_in": 95.0,
+   "spec_in": 95.0,
+   "diff_pct": -0.0,
+   "pass_": true
+  },
+  {
+   "item": "track_f",
+   "model_in": 57.5,
+   "spec_in": 57.5,
+   "diff_in": 0.0,
+   "pass_": true
+  },
+  {
+   "item": "track_r",
+   "model_in": 58.5,
+   "spec_in": 58.5,
+   "diff_in": 0.0,
+   "pass_": true
+  }
+ ],
+ "smoothness": {
+  "g9": {
+   "p95_in": 0.1258,
+   "p50_in": 0.0113,
+   "n": 40220,
+   "per_view_p95": {
+    "top": 0.0845,
+    "left": 0.1662,
+    "right": 0.1725,
+    "front": 0.1406,
+    "rear": 0.2507
+   }
+  },
+  "g6": {
+   "p95_in": 0.2001,
+   "p50_in": 0.0073,
+   "n": 27832,
+   "per_view_p95": {
+    "top": 0.1603,
+    "left": 0.2187,
+    "right": 0.221,
+    "front": 0.3497,
+    "rear": 0.2774
+   }
+  },
+  "limit_in": 0.2001,
+  "pass_": true,
+  "margin_pct": 37.1
+ },
+ "lod": {
+  "triangles": 85724,
+  "limit": 100000,
+  "pass_": true
+ },
+ "paint": {
+  "issue": 67,
+  "atlas": "/home/claude/g10out/buildG2/atlas_base.png",
+  "reference": "evidence/gt40_g3/livery_atlas_G3_8k.png",
+  "candidate": {
+   "palette_coverage": 1.0,
+   "panel_std": 0.46,
+   "specks_per_mpx": 1.2,
+   "edge_ratio": 73.27,
+   "painted_mpx": 3.28,
+   "palette_bgr": [
+    [
+     193,
+     163,
+     108
+    ],
+    [
+     23,
+     20,
+     19
+    ],
+    [
+     30,
+     85,
+     167
+    ],
+    [
+     192,
+     195,
+     193
+    ],
+    [
+     23,
+     103,
+     211
+    ],
+    [
+     51,
+     85,
+     150
+    ]
+   ]
+  },
+  "g3": {
+   "palette_coverage": 0.9815,
+   "panel_std": 2.95,
+   "specks_per_mpx": 1164.0,
+   "edge_ratio": 107.26,
+   "painted_mpx": 2.1,
+   "palette_bgr": [
+    [
+     220,
+     179,
+     105
+    ],
+    [
+     28,
+     119,
+     250
+    ],
+    [
+     13,
+     12,
+     12
+    ],
+    [
+     235,
+     238,
+     238
+    ],
+    [
+     64,
+     57,
+     55
+    ]
+   ]
+  },
+  "gates": [
+   {
+    "gate": "palette coverage (no photo texels)",
+    "value": 1.0,
+    "limit": 0.9765,
+    "pass": true
+   },
+   {
+    "gate": "per-colour variance (no shade / glare)",
+    "value": 0.46,
+    "limit": 3.25,
+    "pass": true
+   },
+   {
+    "gate": "specks (ragged photo-vote edges)",
+    "value": 1.2,
+    "limit": 1746.0,
+    "pass": true
+   },
+   {
+    "gate": "decal edge length (sharp, straight edges)",
+    "value": 73.27,
+    "limit": 123.35,
+    "pass": true
+   },
+   {
+    "gate": "no baked shade blotches (no occlusion map; base colour = palette only)",
+    "value": "no occlusion texture",
+    "pass_": true,
+    "pass": true
+   }
+  ],
+  "pass": true
+ },
+ "addons": {
+  "rule": "per add-on, every photo where it shows: overlap >= 0.9, position p90 <= 1.0 in",
+  "rows": [
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_00_front_left_high_overview",
+    "role": "fitted",
+    "visible_px": 10302,
+    "overlap": 0.5233,
+    "position_p90_in": 2.24,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_01_front_left_34",
+    "role": "fitted",
+    "visible_px": 12769,
+    "overlap": 0.0,
+    "position_p90_in": null,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_02_left_side_a",
+    "role": "fitted",
+    "visible_px": 4172,
+    "overlap": 0.0,
+    "position_p90_in": null,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_04_rear_left_34",
+    "role": "fitted",
+    "visible_px": 1580,
+    "overlap": 0.3262,
+    "position_p90_in": 1.83,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_05_rear_left_34_low",
+    "role": "fitted",
+    "visible_px": 1530,
+    "overlap": 0.1947,
+    "position_p90_in": 2.1,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_06_rear_left_high",
+    "role": "fitted",
+    "visible_px": 645,
+    "overlap": 0.1301,
+    "position_p90_in": 1.45,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_10_front_right_high",
+    "role": "fitted",
+    "visible_px": 711,
+    "overlap": 0.1842,
+    "position_p90_in": 1.22,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_11_right_side_a",
+    "role": "fitted",
+    "visible_px": 2150,
+    "overlap": 0.0,
+    "position_p90_in": null,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_12_right_side_b",
+    "role": "fitted",
+    "visible_px": 1776,
+    "overlap": 0.2148,
+    "position_p90_in": 1.83,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_13_front_right_34",
+    "role": "fitted",
+    "visible_px": 19294,
+    "overlap": 0.3461,
+    "position_p90_in": 1.94,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_14_front_left_high_a",
+    "role": "fitted",
+    "visible_px": 13018,
+    "overlap": 0.4367,
+    "position_p90_in": 2.92,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_15_front_left_high_b",
+    "role": "fitted",
+    "visible_px": 14069,
+    "overlap": 0.7239,
+    "position_p90_in": 1.26,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_17_front_high_top",
+    "role": "fitted",
+    "visible_px": 21655,
+    "overlap": 0.1326,
+    "position_p90_in": 1.93,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_18_front_high_b",
+    "role": "fitted",
+    "visible_px": 27255,
+    "overlap": 0.2314,
+    "position_p90_in": 1.76,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_19_front_high_c",
+    "role": "fitted",
+    "visible_px": 43413,
+    "overlap": 0.0002,
+    "position_p90_in": 6.01,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_03_left_side_b",
+    "role": "holdout",
+    "visible_px": 1251,
+    "overlap": 0.0,
+    "position_p90_in": null,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_09_rear_right_34",
+    "role": "holdout",
+    "visible_px": 1370,
+    "overlap": 0.355,
+    "position_p90_in": 1.7,
+    "pass_": false
+   },
+   {
+    "addon": "plate_0",
+    "photo": "GT40REAL_16_front_low",
+    "role": "holdout",
+    "visible_px": 42211,
+    "overlap": 0.6536,
+    "position_p90_in": 1.16,
+    "pass_": false
+   }
+  ],
+  "summary": {
+   "plate_0": {
+    "photos": 18,
+    "pass_": 0,
+    "overlap_min": 0.0,
+    "p90_max": Infinity,
+    "all_pass": false
+   }
+  },
+  "pass_": false
+ },
+ "gates": [
+  {
+   "gate": "Outline overlap >= 0.95, fitted photos (16/16, min 0.9519)",
+   "pass": true
+  },
+  {
+   "gate": "Outline overlap >= 0.95, hold-out photos (4/4, min 0.9534)",
+   "pass": true
+  },
+  {
+   "gate": "Region p90 <= 1.0 in: nose (0.845 in)",
+   "pass": true
+  },
+  {
+   "gate": "Region p90 <= 1.0 in: front fender peaks (0.844 in)",
+   "pass": true
+  },
+  {
+   "gate": "Region p90 <= 1.0 in: rear haunches (0.682 in)",
+   "pass": true
+  },
+  {
+   "gate": "Region p90 <= 1.0 in: cabin roof (0.602 in)",
+   "pass": true
+  },
+  {
+   "gate": "Region p90 <= 1.0 in: a pillars (0.942 in)",
+   "pass": true
+  },
+  {
+   "gate": "length 164.5 in vs spec 164.5",
+   "pass": true
+  },
+  {
+   "gate": "width 70.0 in vs spec 70.0",
+   "pass": true
+  },
+  {
+   "gate": "height 40.5 in vs spec 40.5",
+   "pass": true
+  },
+  {
+   "gate": "wheelbase 95.0 in vs spec 95.0",
+   "pass": true
+  },
+  {
+   "gate": "track_f 57.5 in vs spec 57.5",
+   "pass": true
+  },
+  {
+   "gate": "track_r 58.5 in vs spec 58.5",
+   "pass": true
+  },
+  {
+   "gate": "Smoothness p95 0.1258 in <= G6 0.2001 in (margin 37.1 %)",
+   "pass": true
+  },
+  {
+   "gate": "Clean paint: palette coverage (no photo texels) (1.0)",
+   "pass": true
+  },
+  {
+   "gate": "Clean paint: per-colour variance (no shade / glare) (0.46)",
+   "pass": true
+  },
+  {
+   "gate": "Clean paint: specks (ragged photo-vote edges) (1.2)",
+   "pass": true
+  },
+  {
+   "gate": "Clean paint: decal edge length (sharp, straight edges) (73.27)",
+   "pass": true
+  },
+  {
+   "gate": "Clean paint: no baked shade blotches (no occlusion map; base colour = palette only) (no occlusion texture)",
+   "pass": true
+  },
+  {
+   "gate": "LOD0 triangles 85724 < 100,000",
+   "pass": true
+  },
+  {
+   "gate": "Add-on plate_0: overlap >= 0.90 and position p90 <= 1.0 in where visible (0/18 photos, min overlap 0.0, max p90 inf in)",
+   "pass": false
+  }
+ ]
+}
