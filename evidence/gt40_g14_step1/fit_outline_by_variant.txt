@@ -1,0 +1,7 @@
+fit14a min 0.9523 mean 0.9684
+fit14c min 0.9572 mean 0.9756
+fit14d min 0.9552 mean 0.9764
+fit14e500 min 0.9558 mean 0.9761
+fit14e3000 min 0.9546 mean 0.9756
+fit14f20000 min 0.9282 mean 0.9655
+fit14f100000 min 0.8896 mean 0.9441

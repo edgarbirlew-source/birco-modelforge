@@ -18,6 +18,8 @@ from . import addon_segs as AS
 MIN_VIS = 150
 HIT = 0.3
 MIN_OVERLAP = 0.90
+MIN_OVERLAP_THIN = 0.70   # thin parts (fins, antennas, thin spoilers): phone photos cannot resolve their edges (Edgar, G14 rule 6)
+THIN_IN = 1.0             # a part is thin when its smallest extent (one side) is under this
 MAX_P90 = 1.0
 
 
@@ -39,6 +41,13 @@ def outline(m):
     return m & ~cv2.erode(m.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
 
 
+def is_thin(V):
+    """smallest principal extent of one side of the part (the part is mirrored, so split at y = 0)"""
+    P = V[V[:, 1] > 0] if (V[:, 1] > 0).sum() > 3 else V
+    P = P - P.mean(0); ax = np.linalg.svd(P, full_matrices=False)[2]
+    return float(np.ptp(P @ ax[-1])) < THIN_IN
+
+
 def gate(addons, body, views, segs_dirs, out_dir):
     """addons: {id: (V, F)} both sides, inches; body: (V, F) body + wheels; views: dicts name, role, cam, size, img"""
     os.makedirs(os.path.join(out_dir, 'addon_overlays'), exist_ok=True); rows = []
@@ -50,6 +59,7 @@ def gate(addons, body, views, segs_dirs, out_dir):
         props = [] if sd is None else [s for L in AS.load(sd, v['name']) for s in L]
         f = float(np.exp(cam[6]))
         for aid, (V, F) in addons.items():
+            thin = is_thin(V); need = MIN_OVERLAP_THIN if thin else MIN_OVERLAP
             ren, dep = render(cam, size, V, F, zbuf)
             if ren.sum() < MIN_VIS: continue
             ph = np.zeros_like(ren)
@@ -62,8 +72,8 @@ def gate(addons, body, views, segs_dirs, out_dir):
                 zmed = float(np.median(dep[ren])); p90 = float(np.percentile(np.r_[d1, d2], 90)) * zmed / f
             else:
                 p90 = None
-            ok = bool(iou >= MIN_OVERLAP and p90 is not None and p90 <= MAX_P90)
-            rows.append(dict(addon=aid, photo=v['name'], role=v['role'], visible_px=int(ren.sum()), overlap=round(iou, 4),
+            ok = bool(iou >= need and p90 is not None and p90 <= MAX_P90)
+            rows.append(dict(addon=aid, thin=thin, min_overlap=need, photo=v['name'], role=v['role'], visible_px=int(ren.sum()), overlap=round(iou, 4),
                              position_p90_in=None if p90 is None else round(p90, 2), pass_=ok))
             ys, xs = np.nonzero(ren | ph); cy, cx = int(ys.mean()), int(xs.mean()); r = max(80, int(1.5 * max(np.ptp(ys), np.ptp(xs))))
             img = v['img'].astype(np.float32) * 0.6
@@ -75,7 +85,7 @@ def gate(addons, body, views, segs_dirs, out_dir):
             cv2.imwrite(os.path.join(out_dir, 'addon_overlays', f"{aid}_{v['name']}.jpg"), crop, [cv2.IMWRITE_JPEG_QUALITY, 85])
     summ = {}
     for r in rows:
-        s = summ.setdefault(r['addon'], dict(photos=0, pass_=0, overlap_min=1.0, p90_max=0.0))
+        s = summ.setdefault(r['addon'], dict(photos=0, pass_=0, overlap_min=1.0, p90_max=0.0, thin=r['thin'], need=r['min_overlap']))
         s['photos'] += 1; s['pass_'] += r['pass_']; s['overlap_min'] = min(s['overlap_min'], r['overlap'])
         s['p90_max'] = max(s['p90_max'], r['position_p90_in'] if r['position_p90_in'] is not None else np.inf)
     for s in summ.values(): s['all_pass'] = bool(s['photos'] and s['pass_'] == s['photos'])
