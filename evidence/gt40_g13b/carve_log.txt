@@ -1,0 +1,7 @@
+trust GT40REAL_00_front_left_high_overview 2729 1681 1.62
+trust GT40REAL_04_rear_left_34 1915 687 2.79
+trust GT40REAL_05_rear_left_34_low 472 405 1.17
+trust GT40REAL_12_right_side_b 1411 423 3.34
+trust GT40REAL_14_front_left_high_a 2871 1794 1.6
+trust GT40REAL_15_front_left_high_b 3293 2760 1.19
+best plate_0 0 0 1.0 291 0.608

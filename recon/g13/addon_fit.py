@@ -231,7 +231,9 @@ def meshes(addons_json, fit_dir):
     for a in json.load(open(addons_json))['addons']:
         if not a['accepted']: continue
         q = a['params']
-        if a['kind'] == 'plate':
+        if a['kind'] == 'mesh':      # carved outline (recon.g13.carve), left side
+            V, F = np.array(q['V'], float), np.array(q['F'], int)
+        elif a['kind'] == 'plate':
             V, F = plate_mesh(body, np.r_[q['A'], q['B'], q['span'], q['lean_deg'], q.get('span_b', q['span'])])
         else:
             V, F = ellipsoid_mesh(np.array(q['centre']), np.array(q['radii']))
