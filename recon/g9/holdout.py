@@ -53,7 +53,11 @@ def solve_one(a):
 
 def run(photo_dir, mask_dir, wseed_json, seeds_json, holdout_json, fit_dir, build_dir, ev, g6_rough, g3_atlas):
     os.makedirs(ev, exist_ok=True)
-    parts = X.load(os.path.join(build_dir, 'gt40_g9_lod0.glb')); V, F = model_mesh(parts)
+    allparts = X.load(os.path.join(build_dir, 'gt40_g9_lod0.glb'))
+    # add-on parts (recon.g13) are scored by their own gate; the body gates and the hold-out camera solve use body + wheels
+    parts = {k: v for k, v in allparts.items() if not k.startswith('addon_')}
+    addons = {k: v for k, v in allparts.items() if k.startswith('addon_')}
+    V, F = model_mesh(parts)
     ws = json.load(open(wseed_json)); seeds = json.load(open(seeds_json)); hj = json.load(open(holdout_json))
     hold = sorted(f[:-4] for f in hj['holdout'].values())
     jobs = []
@@ -80,7 +84,7 @@ def run(photo_dir, mask_dir, wseed_json, seeds_json, holdout_json, fit_dir, buil
                                 'outline_chamfer_px: mean symmetric distance between the photo outline and the model outline',
                    cameras=camrows, dropped=cf.get('dropped', {})), open(os.path.join(ev, 'cameras.json'), 'w'), indent=1)
     rows, reg = GT.contour_gate(parts, views, SPEC, ev)
-    dims = GT.dimensions(parts, SPEC); sm = GT.smoothness(parts, g6_rough); lod = GT.lod(parts)
+    dims = GT.dimensions(parts, SPEC); sm = GT.smoothness(parts, g6_rough); lod = GT.lod(allparts)
     from ..g8 import paint8 as P8
     pg = P8.gate(os.path.join(build_dir, 'atlas_base.png'), g3_atlas)
     import trimesh
@@ -88,10 +92,22 @@ def run(photo_dir, mask_dir, wseed_json, seeds_json, holdout_json, fit_dir, buil
     has_ao = getattr(g.visual.material, 'occlusionTexture', None) is not None
     pg['gates'].append(dict(gate='no baked shade blotches (no occlusion map; base colour = palette only)', value='no occlusion texture' if not has_ao else 'occlusion texture present', pass_=not has_ao, **{'pass': not has_ao}))
     pg['pass'] = bool(all(x['pass'] for x in pg['gates']))
-    allpass = all(r['pass_overlap'] for r in rows) and all(r['pass_'] for r in reg.values()) and all(d['pass_'] for d in dims) \
+    addon = None
+    if addons:
+        from ..g13 import addon_gate as AG
+        both = {}
+        for k, (Va, Fa) in addons.items():
+            b = k[len('addon_'):].rsplit('_', 1)[0]; P0 = both.get(b)
+            both[b] = (Va, Fa) if P0 is None else (np.concatenate([P0[0], Va]), np.concatenate([P0[1], Fa + len(P0[0])]))
+        import cv2
+        for v in views: v['full'] = cv2.imread(os.path.join(mask_dir, 'full_' + v['name'] + '.png'), 0) > 127
+        arows, asum = AG.gate(both, (V, F), views, os.environ.get('G13_SEGS', '').split(','), ev)
+        addon = dict(rule=f'per add-on, every photo where it shows: overlap >= {AG.MIN_OVERLAP}, position p90 <= {AG.MAX_P90} in',
+                     rows=arows, summary=asum, pass_=bool(asum and all(s['all_pass'] for s in asum.values())))
+    allpass = (addon is None or addon['pass_']) and all(r['pass_overlap'] for r in rows) and all(r['pass_'] for r in reg.values()) and all(d['pass_'] for d in dims) \
         and sm['pass_'] and lod['pass_'] and pg['pass']
     gates = dict(model='GT40 G9', published=False, all_pass=bool(allpass), contour=rows, regions=reg, dimensions=dims,
-                 smoothness=sm, lod=lod, paint=pg)
+                 smoothness=sm, lod=lod, paint=pg, **({'addons': addon} if addon else {}))
     gates['gates'] = GT.summary(gates)
     json.dump(gates, open(os.path.join(ev, 'gates.json'), 'w'), indent=1, default=float)
     print('ALL PASS' if allpass else 'NOT ALL PASS', flush=True)

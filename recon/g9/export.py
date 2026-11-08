@@ -55,7 +55,7 @@ def wheels(spec, rim_rgb):
     return out
 
 
-def build(body_V, body_F, uv, atlas_rgb, spec, rim_rgb, path):
+def build(body_V, body_F, uv, atlas_rgb, spec, rim_rgb, path, extra=()):
     sc = trimesh.Scene()
     mat = trimesh.visual.material.PBRMaterial(name='paint', baseColorTexture=Image.fromarray(atlas_rgb), metallicFactor=0.0,
                                               roughnessFactor=0.32)
@@ -64,6 +64,11 @@ def build(body_V, body_F, uv, atlas_rgb, spec, rim_rgb, path):
     sc.add_geometry(body, node_name='body_paint', geom_name='body_paint')
     for nm, V, F, rgb, rough, metal in wheels(spec, rim_rgb):
         m = trimesh.visual.material.PBRMaterial(name=nm.split('_')[0], baseColorFactor=list(rgb) + [255], roughnessFactor=rough, metallicFactor=metal)
+        g = trimesh.Trimesh(to_gltf(V), F, process=False, visual=trimesh.visual.TextureVisuals(material=m))
+        trimesh.repair.fix_normals(g)
+        sc.add_geometry(g, node_name=nm, geom_name=nm)
+    for nm, V, F, rgb in extra:      # add-on parts (recon.g13), plain paint colour
+        m = trimesh.visual.material.PBRMaterial(name=nm, baseColorFactor=list(rgb) + [255], roughnessFactor=0.32, metallicFactor=0.0)
         g = trimesh.Trimesh(to_gltf(V), F, process=False, visual=trimesh.visual.TextureVisuals(material=m))
         trimesh.repair.fix_normals(g)
         sc.add_geometry(g, node_name=nm, geom_name=nm)

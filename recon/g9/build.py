@@ -45,6 +45,7 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
     trimesh.smoothing.filter_taubin(m, lamb=0.5, nu=-0.53, iterations=int(os.environ.get('G9_TAUBIN', 30)))
     V, F = cut_tyres(np.asarray(m.vertices), np.asarray(m.faces), SPEC)
     V = V.copy(); V[:, 2] = np.maximum(V[:, 2], 0.0)
+    xc = (V[:, 0].max() + V[:, 0].min()) / 2
     V, implied, scale = to_spec(V, SPEC)
     print('photo-implied body size', implied, 'scale to spec', scale, flush=True)
     if len(F) > 88000:
@@ -80,12 +81,36 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
     cv2.imwrite(os.path.join(out, 'atlas_base.png'), cv2.cvtColor(atlas, cv2.COLOR_RGB2BGR))
     # rim colour: the palette entry most voted inside the projected rim discs (generic)
     rim_rgb = rim_colour(views, rgb_pal, cen, cmap)
-    X.build(Vu, Fu, uv, atlas, SPEC, rim_rgb, os.path.join(out, 'gt40_g9_lod0.glb'))
+    extra = []
+    if os.environ.get('G13_ADDONS'):
+        # add-on parts (recon.g13): same scale to spec as the body; colour = a palette entry (no photo pixels)
+        from ..g13 import addon_fit as AF
+        from ..g13 import addon_gate as AG
+        parts = AF.meshes(os.environ['G13_ADDONS'], fit_dir); fb = AF.Body(fit_dir); col = {}
+        for base in sorted({nm[:-2] for nm, _, _ in parts}):
+            # paint = the palette entry most voted by the photo pixels the part covers (fitted photos, both sides)
+            Va = np.concatenate([V for nm, V, _ in parts if nm[:-2] == base])
+            Fa = np.concatenate([F + sum(len(V2) for nm2, V2, _ in parts[:i] if nm2[:-2] == base) for i, (nm, _, F) in enumerate(parts) if nm[:-2] == base])
+            votes = np.zeros(len(pal))
+            for v in views:
+                uvb, zb = G.project(v['cam'], fb.V, v['size']); ids = G.raster_mesh(uvb, zb, fb.F, v['size'], ids=True)
+                zf = zb[fb.F].mean(1); zbuf = np.where(ids >= 0, zf[np.maximum(ids, 0)], np.inf)
+                ren, _ = AG.render(v['cam'], v['size'], Va, Fa, zbuf)
+                ren = cv2.erode(ren.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+                if ren.sum() < 50: continue
+                c = PT.classify(PT.lab(v['img'])[ren], cen, cmap); c = c[(c >= 0) & (c < len(pal))]
+                votes += np.bincount(c, minlength=len(pal))
+            col[base] = tuple(int(x) for x in rgb_pal[int(votes.argmax())])
+        for nm, Va, Fa in parts:
+            Va = Va.copy(); Va[:, 0] = xc + (Va[:, 0] - xc) * scale[0]; Va[:, 1] *= scale[1]; Va[:, 2] *= scale[2]
+            extra.append(('addon_' + nm, Va, Fa, col[nm[:-2]]))
+    X.build(Vu, Fu, uv, atlas, SPEC, rim_rgb, os.path.join(out, 'gt40_g9_lod0.glb'), extra=extra)
     shares = np.bincount(lbl[lbl >= 0], minlength=len(pal)) / max(1, (lbl >= 0).sum())
     json.dump(dict(photo_implied_body_size_in={k: round(v, 2) for k, v in implied.items()}, scale_to_spec=[round(float(s), 4) for s in scale],
                    triangles_body=int(len(Fu)), atlas_res=res,
                    palette=[dict(rgb=[int(c) for c in rgb_pal[i]], share_of_atlas=round(float(shares[i]), 4), **members[i]) for i in range(len(pal))],
-                   rim_rgb=[int(c) for c in rim_rgb], paint_photos=sorted(cams)),
+                   rim_rgb=[int(c) for c in rim_rgb], paint_photos=sorted(cams),
+                   addon_parts=[dict(name=e[0], triangles=int(len(e[2])), rgb=list(e[3])) for e in extra]),
               open(os.path.join(out, 'build.json'), 'w'), indent=1)
     print('built', flush=True)
 

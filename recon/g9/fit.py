@@ -111,6 +111,13 @@ def run(photo_dir, mask_dir, cams_json, start, out, lat=LAT, iters=160, tyres_js
                           cam0=torch.tensor(cj[n]['cam'], dtype=T), tyres=cj[n]['tyres'], found=found.get(n, []),
                           unit=torch.tensor([0.004, 0.004, 0.004, 1.0, 1.0, 1.0, 0.01, 0.005, 0.003 * size[0], 0.003 * size[0]], dtype=T),
                           z=torch.zeros(10, dtype=T, requires_grad=True), pp_sd=pp_sd(size)))
+    # G9_FRONT_W (default 1): extra weight on the outlines of the fitted photos taken from in front of the car (camera
+    # ahead of the front axle and within 60 deg of straight ahead); they are the only fitted views of the nose corners
+    w_front = float(os.environ.get('G9_FRONT_W', 1.0)); x_front = G.wheel_centres(SPEC)[0][0]
+    for v in views:
+        c = v['cam0'].numpy()[3:6]; ahead = c[0] > x_front and abs(np.degrees(np.arctan2(c[1], c[0] - x_front))) < 60
+        v['w'] = w_front if ahead else 1.0
+    if w_front != 1.0: print('front-weighted photos', [v['name'] for v in views if v['w'] != 1.0], flush=True)
     opt = torch.optim.Adam([{'params': [lt.C], 'lr': lr_shape}, {'params': [v['z'] for v in views], 'lr': float(os.environ.get('G9_LR_CAM', 0.03))}])
     V0t = torch.tensor(V0, dtype=T); N0t = torch.tensor(N0, dtype=T)
     # the spec wheels are part of the outline the photo shows: with G9_WHEELS=1 they are added to the silhouette as fixed
@@ -154,7 +161,7 @@ def run(photo_dir, mask_dir, cams_json, start, out, lat=LAT, iters=160, tyres_js
             uv, _ = G.project_t(cam, V[torch.as_tensor(v['rim'])], v['size'])
             w, h = v['size']; keep = (uv[:, 0] > 3) & (uv[:, 1] > 3) & (uv[:, 0] < w - 4) & (uv[:, 1] < h - 4)
             if keep.sum() > 10 and len(v['mp']) > 10:
-                c, _, _ = CM.chamfer(v['mp'], uv[keep]); loss_sil = loss_sil + c; per.append(float(c))
+                c, _, _ = CM.chamfer(v['mp'], uv[keep]); loss_sil = loss_sil + v['w'] * c; per.append(float(c))
             tt = CM.tyre_terms(cam, SPEC, v['tyres'], v['size'])
             if tt: loss_ty = loss_ty + W_TY * sum(t[0] for t in tt) / len(tt)
             loss_ty = loss_ty + (cam[7] / 0.05) ** 2 * 0.5 + ((cam[8] / (v['pp_sd'] * w)) ** 2 + (cam[9] / (v['pp_sd'] * w)) ** 2) * 0.5
