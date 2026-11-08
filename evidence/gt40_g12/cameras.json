@@ -1,0 +1,520 @@
+{
+ "model": "GT40 G9",
+ "frame": "inches; x nose, y car left, z up, origin on the ground at mid-wheelbase",
+ "camera_model": "pinhole + radial k1 (observed = ideal (1 + k1 r^2), r in focal units); rotation vector world->camera; principal point = image centre + offset",
+ "reprojection": "tyre_rms_px: RMS distance between each found tyre outline and the projected spec tyre; outline_chamfer_px: mean symmetric distance between the photo outline and the model outline",
+ "cameras": {
+  "GT40REAL_00_front_left_high_overview": {
+   "role": "fitted",
+   "focal_px": 2205.1,
+   "k1": -0.0072,
+   "principal_offset_px": [
+    7.7,
+    -1.9
+   ],
+   "rotation_vector": [
+    0.92357,
+    2.1834,
+    -1.39728
+   ],
+   "camera_centre_in": [
+    140.5,
+    126.7,
+    93.8
+   ],
+   "n_tyres_used": 2,
+   "tyre_rms_px": [
+    57.83,
+    76.14
+   ],
+   "tyre_rms_mean_px": 66.98,
+   "outline_chamfer_px": 5.64,
+   "overlap": 0.978
+  },
+  "GT40REAL_01_front_left_34": {
+   "role": "fitted",
+   "focal_px": 1774.3,
+   "k1": -0.0162,
+   "principal_offset_px": [
+    -20.1,
+    6.7
+   ],
+   "rotation_vector": [
+    0.77635,
+    1.80807,
+    -1.72402
+   ],
+   "camera_centre_in": [
+    128.7,
+    100.2,
+    31.3
+   ],
+   "n_tyres_used": 1,
+   "tyre_rms_px": [
+    32.18
+   ],
+   "tyre_rms_mean_px": 32.18,
+   "outline_chamfer_px": 4.97,
+   "overlap": 0.9788
+  },
+  "GT40REAL_02_left_side_a": {
+   "role": "fitted",
+   "focal_px": 1992.8,
+   "k1": -0.0035,
+   "principal_offset_px": [
+    -13.6,
+    -12.8
+   ],
+   "rotation_vector": [
+    0.59385,
+    1.96444,
+    -1.88788
+   ],
+   "camera_centre_in": [
+    121.1,
+    181.4,
+    40.5
+   ],
+   "n_tyres_used": 2,
+   "tyre_rms_px": [
+    16.14,
+    39.58
+   ],
+   "tyre_rms_mean_px": 27.86,
+   "outline_chamfer_px": 3.97,
+   "overlap": 0.9723
+  },
+  "GT40REAL_04_rear_left_34": {
+   "role": "fitted",
+   "focal_px": 1390.6,
+   "k1": -0.0165,
+   "principal_offset_px": [
+    -22.8,
+    27.2
+   ],
+   "rotation_vector": [
+    0.28703,
+    -2.19456,
+    1.9163
+   ],
+   "camera_centre_in": [
+    -45.2,
+    138.7,
+    35.3
+   ],
+   "n_tyres_used": 2,
+   "tyre_rms_px": [
+    14.77,
+    25.92
+   ],
+   "tyre_rms_mean_px": 20.34,
+   "outline_chamfer_px": 4.72,
+   "overlap": 0.9648
+  },
+  "GT40REAL_05_rear_left_34_low": {
+   "role": "fitted",
+   "focal_px": 1654.9,
+   "k1": -0.0021,
+   "principal_offset_px": [
+    -104.9,
+    17.7
+   ],
+   "rotation_vector": [
+    0.78108,
+    -1.7392,
+    1.68209
+   ],
+   "camera_centre_in": [
+    -119.9,
+    94.3,
+    23.7
+   ],
+   "n_tyres_used": 2,
+   "tyre_rms_px": [
+    58.74,
+    35.86
+   ],
+   "tyre_rms_mean_px": 47.3,
+   "outline_chamfer_px": 6.06,
+   "overlap": 0.9598
+  },
+  "GT40REAL_06_rear_left_high": {
+   "role": "fitted",
+   "focal_px": 1466.0,
+   "k1": 0.0177,
+   "principal_offset_px": [
+    -1.5,
+    -0.4
+   ],
+   "rotation_vector": [
+    0.87024,
+    -2.1995,
+    1.23055
+   ],
+   "camera_centre_in": [
+    -102.8,
+    67.0,
+    68.5
+   ],
+   "n_tyres_used": 1,
+   "tyre_rms_px": [
+    116.36
+   ],
+   "tyre_rms_mean_px": 116.36,
+   "outline_chamfer_px": 7.38,
+   "overlap": 0.9691
+  },
+  "GT40REAL_07_rear_a": {
+   "role": "fitted",
+   "focal_px": 1575.5,
+   "k1": -0.0155,
+   "principal_offset_px": [
+    -4.0,
+    7.1
+   ],
+   "rotation_vector": [
+    1.20845,
+    -1.24884,
+    1.23179
+   ],
+   "camera_centre_in": [
+    -125.4,
+    1.7,
+    23.1
+   ],
+   "n_tyres_used": 0,
+   "tyre_rms_px": [],
+   "tyre_rms_mean_px": null,
+   "outline_chamfer_px": 9.34,
+   "overlap": 0.9674
+  },
+  "GT40REAL_10_front_right_high": {
+   "role": "fitted",
+   "focal_px": 1532.9,
+   "k1": 0.0174,
+   "principal_offset_px": [
+    -6.6,
+    -4.4
+   ],
+   "rotation_vector": [
+    1.98009,
+    -0.80985,
+    0.48916
+   ],
+   "camera_centre_in": [
+    -95.1,
+    -71.8,
+    71.0
+   ],
+   "n_tyres_used": 1,
+   "tyre_rms_px": [
+    111.62
+   ],
+   "tyre_rms_mean_px": 111.62,
+   "outline_chamfer_px": 6.74,
+   "overlap": 0.9747
+  },
+  "GT40REAL_11_right_side_a": {
+   "role": "fitted",
+   "focal_px": 1077.3,
+   "k1": 0.0424,
+   "principal_offset_px": [
+    -44.7,
+    47.3
+   ],
+   "rotation_vector": [
+    1.61711,
+    0.05009,
+    -0.04316
+   ],
+   "camera_centre_in": [
+    10.1,
+    -123.6,
+    28.3
+   ],
+   "n_tyres_used": 2,
+   "tyre_rms_px": [
+    34.46,
+    19.33
+   ],
+   "tyre_rms_mean_px": 26.89,
+   "outline_chamfer_px": 3.74,
+   "overlap": 0.9711
+  },
+  "GT40REAL_12_right_side_b": {
+   "role": "fitted",
+   "focal_px": 966.7,
+   "k1": -0.0209,
+   "principal_offset_px": [
+    3.9,
+    2.5
+   ],
+   "rotation_vector": [
+    1.84732,
+    -0.01936,
+    0.0126
+   ],
+   "camera_centre_in": [
+    0.8,
+    -92.6,
+    70.7
+   ],
+   "n_tyres_used": 2,
+   "tyre_rms_px": [
+    73.14,
+    48.43
+   ],
+   "tyre_rms_mean_px": 60.78,
+   "outline_chamfer_px": 3.32,
+   "overlap": 0.9852
+  },
+  "GT40REAL_13_front_right_34": {
+   "role": "fitted",
+   "focal_px": 1741.0,
+   "k1": -0.0005,
+   "principal_offset_px": [
+    -4.7,
+    3.9
+   ],
+   "rotation_vector": [
+    1.52645,
+    0.68075,
+    -0.63351
+   ],
+   "camera_centre_in": [
+    123.5,
+    -82.6,
+    29.0
+   ],
+   "n_tyres_used": 1,
+   "tyre_rms_px": [
+    38.9
+   ],
+   "tyre_rms_mean_px": 38.9,
+   "outline_chamfer_px": 4.86,
+   "overlap": 0.9791
+  },
+  "GT40REAL_14_front_left_high_a": {
+   "role": "fitted",
+   "focal_px": 2378.3,
+   "k1": 0.0017,
+   "principal_offset_px": [
+    -7.1,
+    -0.3
+   ],
+   "rotation_vector": [
+    1.78657,
+    0.71172,
+    -0.49273
+   ],
+   "camera_centre_in": [
+    137.0,
+    -128.7,
+    76.6
+   ],
+   "n_tyres_used": 2,
+   "tyre_rms_px": [
+    46.47,
+    68.81
+   ],
+   "tyre_rms_mean_px": 57.64,
+   "outline_chamfer_px": 4.81,
+   "overlap": 0.9828
+  },
+  "GT40REAL_15_front_left_high_b": {
+   "role": "fitted",
+   "focal_px": 1969.0,
+   "k1": 0.0059,
+   "principal_offset_px": [
+    -0.3,
+    2.6
+   ],
+   "rotation_vector": [
+    1.93485,
+    0.84694,
+    -0.57028
+   ],
+   "camera_centre_in": [
+    138.8,
+    -88.1,
+    83.0
+   ],
+   "n_tyres_used": 1,
+   "tyre_rms_px": [
+    70.47
+   ],
+   "tyre_rms_mean_px": 70.47,
+   "outline_chamfer_px": 5.51,
+   "overlap": 0.9812
+  },
+  "GT40REAL_17_front_high_top": {
+   "role": "fitted",
+   "focal_px": 1849.4,
+   "k1": -0.0069,
+   "principal_offset_px": [
+    2.8,
+    -1.6
+   ],
+   "rotation_vector": [
+    1.68227,
+    1.66117,
+    -0.80052
+   ],
+   "camera_centre_in": [
+    131.9,
+    -1.2,
+    87.4
+   ],
+   "n_tyres_used": 0,
+   "tyre_rms_px": [],
+   "tyre_rms_mean_px": null,
+   "outline_chamfer_px": 7.0,
+   "overlap": 0.9817
+  },
+  "GT40REAL_18_front_high_b": {
+   "role": "fitted",
+   "focal_px": 1800.2,
+   "k1": 0.0111,
+   "principal_offset_px": [
+    1.7,
+    -5.4
+   ],
+   "rotation_vector": [
+    1.62982,
+    1.583,
+    -0.84954
+   ],
+   "camera_centre_in": [
+    132.8,
+    -4.2,
+    69.7
+   ],
+   "n_tyres_used": 0,
+   "tyre_rms_px": [],
+   "tyre_rms_mean_px": null,
+   "outline_chamfer_px": 8.0,
+   "overlap": 0.9786
+  },
+  "GT40REAL_19_front_high_c": {
+   "role": "fitted",
+   "focal_px": 2378.8,
+   "k1": 0.0005,
+   "principal_offset_px": [
+    5.6,
+    13.8
+   ],
+   "rotation_vector": [
+    1.6621,
+    1.62007,
+    -0.84378
+   ],
+   "camera_centre_in": [
+    141.4,
+    -3.1,
+    72.0
+   ],
+   "n_tyres_used": 0,
+   "tyre_rms_px": [],
+   "tyre_rms_mean_px": null,
+   "outline_chamfer_px": 32.68,
+   "overlap": 0.954
+  },
+  "GT40REAL_03_left_side_b": {
+   "role": "holdout",
+   "focal_px": 1601.5,
+   "k1": 0.0365,
+   "principal_offset_px": [
+    43.1,
+    19.8
+   ],
+   "rotation_vector": [
+    0.02993,
+    2.28976,
+    -2.18633
+   ],
+   "camera_centre_in": [
+    -0.2,
+    181.2,
+    29.7
+   ],
+   "n_tyres_used": 0,
+   "tyre_rms_px": [],
+   "tyre_rms_mean_px": null,
+   "outline_chamfer_px": 4.77,
+   "overlap": 0.9612
+  },
+  "GT40REAL_08_rear_b": {
+   "role": "holdout",
+   "focal_px": 2012.0,
+   "k1": 0.0222,
+   "principal_offset_px": [
+    -22.7,
+    19.2
+   ],
+   "rotation_vector": [
+    1.2214,
+    -1.24184,
+    1.19546
+   ],
+   "camera_centre_in": [
+    -156.7,
+    2.4,
+    22.5
+   ],
+   "n_tyres_used": 0,
+   "tyre_rms_px": [],
+   "tyre_rms_mean_px": null,
+   "outline_chamfer_px": 13.75,
+   "overlap": 0.9533
+  },
+  "GT40REAL_09_rear_right_34": {
+   "role": "holdout",
+   "focal_px": 1580.9,
+   "k1": -0.0186,
+   "principal_offset_px": [
+    143.4,
+    7.1
+   ],
+   "rotation_vector": [
+    1.52182,
+    -0.69218,
+    0.66508
+   ],
+   "camera_centre_in": [
+    -111.4,
+    -90.1,
+    29.0
+   ],
+   "n_tyres_used": 0,
+   "tyre_rms_px": [],
+   "tyre_rms_mean_px": null,
+   "outline_chamfer_px": 7.27,
+   "overlap": 0.9583
+  },
+  "GT40REAL_16_front_low": {
+   "role": "holdout",
+   "focal_px": 2753.1,
+   "k1": 0.014,
+   "principal_offset_px": [
+    -0.4,
+    29.5
+   ],
+   "rotation_vector": [
+    1.21616,
+    1.21423,
+    -1.20533
+   ],
+   "camera_centre_in": [
+    170.3,
+    -0.2,
+    21.5
+   ],
+   "n_tyres_used": 0,
+   "tyre_rms_px": [],
+   "tyre_rms_mean_px": null,
+   "outline_chamfer_px": 17.31,
+   "overlap": 0.9397
+  }
+ },
+ "dropped": {}
+}

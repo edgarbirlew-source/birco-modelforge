@@ -1,0 +1,19 @@
+{
+ "photo": "GT40REAL_07_rear_a",
+ "method": "shape fitted without this photo (from G11 fitN, 600 it), camera solved over every heading, then all 16 refit (900 it)",
+ "overlap_old_pose_on_that_shape": 0.9166,
+ "overlap_new_pose": 0.93,
+ "source": "yaw 180 pitch 3",
+ "camera": [
+  1.2283650085253615,
+  -1.2393685837243076,
+  1.2113537905527612,
+  -127.2971300943676,
+  0.8488573840510936,
+  22.12919013508421,
+  7.393308638944726,
+  -0.013211808536948411,
+  -24.93903620384024,
+  45.17924798176379
+ ]
+}
