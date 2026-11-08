@@ -1,0 +1,215 @@
+{
+ "addons": [
+  {
+   "id": "plate_0",
+   "photos": [
+    "GT40REAL_00_front_left_high_overview",
+    "GT40REAL_04_rear_left_34",
+    "GT40REAL_05_rear_left_34_low",
+    "GT40REAL_12_right_side_b",
+    "GT40REAL_14_front_left_high_a",
+    "GT40REAL_15_front_left_high_b"
+   ],
+   "outline_share": 0.96,
+   "kind": "plate",
+   "pull_in": 0.69,
+   "outline_iou_control_body": 0.9089,
+   "outline_iou_new_body_plus_part": 0.9088,
+   "part_iou": 0.422,
+   "params": {
+    "A": [
+     62.47,
+     34.56,
+     16.9
+    ],
+    "B": [
+     79.5,
+     26.11,
+     10.25
+    ],
+    "span": 3.07,
+    "lean_deg": -30.8,
+    "thickness": 0.3
+   },
+   "refit": "/home/claude/g10out/atest/g0/fit",
+   "accepted": true,
+   "verdict": "stand-off part"
+  },
+  {
+   "id": "plate_1",
+   "photos": [
+    "GT40REAL_00_front_left_high_overview",
+    "GT40REAL_01_front_left_34",
+    "GT40REAL_13_front_right_34",
+    "GT40REAL_15_front_left_high_b",
+    "GT40REAL_17_front_high_top",
+    "GT40REAL_18_front_high_b",
+    "GT40REAL_19_front_high_c"
+   ],
+   "outline_share": 0.978,
+   "kind": "plate",
+   "pull_in": 0.15,
+   "outline_iou_control_body": 0.9468,
+   "outline_iou_new_body_plus_part": 0.9383,
+   "part_iou": 0.311,
+   "params": {
+    "A": [
+     80.35,
+     26.16,
+     13.24
+    ],
+    "B": [
+     85.71,
+     16.25,
+     10.51
+    ],
+    "span": 3.08,
+    "lean_deg": -0.0,
+    "thickness": 0.3
+   },
+   "refit": "/home/claude/g10out/atest/g1/fit",
+   "accepted": false,
+   "verdict": "body does not come back in"
+  },
+  {
+   "id": "blob_2",
+   "photos": [
+    "GT40REAL_00_front_left_high_overview",
+    "GT40REAL_12_right_side_b",
+    "GT40REAL_14_front_left_high_a",
+    "GT40REAL_15_front_left_high_b",
+    "GT40REAL_17_front_high_top"
+   ],
+   "outline_share": 0.975,
+   "kind": "blob",
+   "pull_in": 0.11,
+   "outline_iou_control_body": 0.9311,
+   "outline_iou_new_body_plus_part": 0.9305,
+   "part_iou": 0.402,
+   "params": {
+    "centre": [
+     -64.51,
+     3.46,
+     31.08
+    ],
+    "radii": [
+     4.57,
+     4.29,
+     1.77
+    ]
+   },
+   "refit": "/home/claude/g10out/atest/g2/fit",
+   "accepted": false,
+   "verdict": "body does not come back in"
+  },
+  {
+   "id": "plate_3",
+   "photos": [
+    "GT40REAL_00_front_left_high_overview",
+    "GT40REAL_01_front_left_34",
+    "GT40REAL_02_left_side_a",
+    "GT40REAL_13_front_right_34",
+    "GT40REAL_14_front_left_high_a",
+    "GT40REAL_15_front_left_high_b"
+   ],
+   "outline_share": 0.876,
+   "kind": "plate",
+   "pull_in": 0.32,
+   "outline_iou_control_body": 0.9252,
+   "outline_iou_new_body_plus_part": 0.9224,
+   "part_iou": 0.445,
+   "params": {
+    "A": [
+     68.67,
+     22.21,
+     26.11
+    ],
+    "B": [
+     82.39,
+     17.62,
+     21.56
+    ],
+    "span": 3.05,
+    "lean_deg": -31.8,
+    "thickness": 0.3
+   },
+   "refit": "/home/claude/g10out/atest/g3/fit",
+   "accepted": false,
+   "verdict": "body does not come back in"
+  },
+  {
+   "id": "blob_4",
+   "photos": [
+    "GT40REAL_00_front_left_high_overview",
+    "GT40REAL_04_rear_left_34",
+    "GT40REAL_11_right_side_a",
+    "GT40REAL_12_right_side_b",
+    "GT40REAL_14_front_left_high_a",
+    "GT40REAL_15_front_left_high_b",
+    "GT40REAL_17_front_high_top",
+    "GT40REAL_18_front_high_b"
+   ],
+   "outline_share": 0.996,
+   "kind": "blob",
+   "pull_in": 0.57,
+   "outline_iou_control_body": 0.9289,
+   "outline_iou_new_body_plus_part": 0.9278,
+   "part_iou": 0.421,
+   "params": {
+    "centre": [
+     24.47,
+     30.39,
+     30.95
+    ],
+    "radii": [
+     4.89,
+     2.04,
+     2.77
+    ]
+   },
+   "refit": "/home/claude/g10out/atest/g4/fit",
+   "accepted": true,
+   "verdict": "stand-off part"
+  },
+  {
+   "id": "plate_5",
+   "photos": [
+    "GT40REAL_11_right_side_a",
+    "GT40REAL_12_right_side_b",
+    "GT40REAL_17_front_high_top",
+    "GT40REAL_18_front_high_b"
+   ],
+   "outline_share": 0.992,
+   "kind": "plate",
+   "pull_in": 0.26,
+   "outline_iou_control_body": 0.9374,
+   "outline_iou_new_body_plus_part": 0.9367,
+   "part_iou": 0.35,
+   "params": {
+    "A": [
+     73.67,
+     29.87,
+     21.23
+    ],
+    "B": [
+     81.96,
+     26.87,
+     17.07
+    ],
+    "span": 1.5,
+    "lean_deg": 29.4,
+    "thickness": 0.3
+   },
+   "refit": "/home/claude/g10out/atest/g5/fit",
+   "accepted": false,
+   "verdict": "body does not come back in"
+  }
+ ],
+ "rules": {
+  "outline_min": 0.25,
+  "refit_iterations": 200,
+  "min_pull_in": 0.4,
+  "tolerance": 0.002
+ },
+ "source": "fitted photos only"
+}

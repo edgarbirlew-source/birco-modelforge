@@ -126,4 +126,7 @@ def summary(g):
     for x in g['paint']['gates']:
         rows.append(dict(gate=f"Clean paint: {x['gate']} ({x['value']})", **{'pass': bool(x['pass'])}))
     rows.append(dict(gate=f"LOD0 triangles {g['lod']['triangles']} < 100,000", **{'pass': bool(g['lod']['pass_'])}))
+    for k, s in g.get('addons', {}).get('summary', {}).items():
+        rows.append(dict(gate=f"Add-on {k}: overlap >= 0.90 and position p90 <= 1.0 in where visible ({s['pass_']}/{s['photos']} photos, "
+                              f"min overlap {s['overlap_min']}, max p90 {s['p90_max']} in)", **{'pass': bool(s['all_pass'])}))
     return rows

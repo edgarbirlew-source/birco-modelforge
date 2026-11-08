@@ -1,0 +1,209 @@
+{
+ "addons": [
+  {
+   "kind": "plate",
+   "id": "plate_0",
+   "n_proposals": 6,
+   "plate_iou": 0.33,
+   "blob_iou": 0.283,
+   "params": {
+    "A": [
+     63.45,
+     33.98,
+     17.19
+    ],
+    "B": [
+     77.59,
+     28.28,
+     10.14
+    ],
+    "span": 3.0,
+    "lean_deg": 30.0,
+    "thickness": 0.3
+   },
+   "stand_off_in": 3.0,
+   "photos": [
+    "GT40REAL_00_front_left_high_overview",
+    "GT40REAL_04_rear_left_34",
+    "GT40REAL_05_rear_left_34_low",
+    "GT40REAL_12_right_side_b",
+    "GT40REAL_14_front_left_high_a",
+    "GT40REAL_15_front_left_high_b"
+   ],
+   "part_iou": 0.33,
+   "flush_iou": 0.42,
+   "accepted": false
+  },
+  {
+   "kind": "plate",
+   "id": "plate_1",
+   "n_proposals": 8,
+   "plate_iou": 0.332,
+   "blob_iou": 0.272,
+   "params": {
+    "A": [
+     80.57,
+     25.67,
+     13.06
+    ],
+    "B": [
+     86.35,
+     16.66,
+     10.72
+    ],
+    "span": 1.55,
+    "lean_deg": -30.8,
+    "thickness": 0.3
+   },
+   "stand_off_in": 1.55,
+   "photos": [
+    "GT40REAL_00_front_left_high_overview",
+    "GT40REAL_01_front_left_34",
+    "GT40REAL_13_front_right_34",
+    "GT40REAL_15_front_left_high_b",
+    "GT40REAL_17_front_high_top",
+    "GT40REAL_18_front_high_b",
+    "GT40REAL_19_front_high_c"
+   ],
+   "part_iou": 0.332,
+   "flush_iou": 0.161,
+   "accepted": false
+  },
+  {
+   "kind": "blob",
+   "id": "blob_2",
+   "n_proposals": 6,
+   "plate_iou": 0.28,
+   "blob_iou": 0.336,
+   "params": {
+    "centre": [
+     -60.08,
+     5.98,
+     31.15
+    ],
+    "radii": [
+     3.32,
+     3.38,
+     3.23
+    ]
+   },
+   "stand_off_in": 0.37,
+   "photos": [
+    "GT40REAL_00_front_left_high_overview",
+    "GT40REAL_12_right_side_b",
+    "GT40REAL_14_front_left_high_a",
+    "GT40REAL_15_front_left_high_b",
+    "GT40REAL_17_front_high_top"
+   ],
+   "part_iou": 0.336,
+   "flush_iou": 0.495,
+   "accepted": false
+  },
+  {
+   "kind": "plate",
+   "id": "plate_3",
+   "n_proposals": 6,
+   "plate_iou": 0.416,
+   "blob_iou": 0.332,
+   "params": {
+    "A": [
+     68.31,
+     22.71,
+     27.61
+    ],
+    "B": [
+     82.35,
+     17.06,
+     22.09
+    ],
+    "span": 2.94,
+    "lean_deg": -30.5,
+    "thickness": 0.3
+   },
+   "stand_off_in": 2.94,
+   "photos": [
+    "GT40REAL_00_front_left_high_overview",
+    "GT40REAL_01_front_left_34",
+    "GT40REAL_02_left_side_a",
+    "GT40REAL_13_front_right_34",
+    "GT40REAL_14_front_left_high_a",
+    "GT40REAL_15_front_left_high_b"
+   ],
+   "part_iou": 0.416,
+   "flush_iou": 0.425,
+   "accepted": false
+  },
+  {
+   "kind": "blob",
+   "id": "blob_4",
+   "n_proposals": 17,
+   "plate_iou": 0.3,
+   "blob_iou": 0.336,
+   "params": {
+    "centre": [
+     26.81,
+     28.85,
+     30.82
+    ],
+    "radii": [
+     3.39,
+     3.47,
+     2.81
+    ]
+   },
+   "stand_off_in": -0.02,
+   "photos": [
+    "GT40REAL_00_front_left_high_overview",
+    "GT40REAL_04_rear_left_34",
+    "GT40REAL_11_right_side_a",
+    "GT40REAL_12_right_side_b",
+    "GT40REAL_14_front_left_high_a",
+    "GT40REAL_15_front_left_high_b",
+    "GT40REAL_17_front_high_top",
+    "GT40REAL_18_front_high_b"
+   ],
+   "part_iou": 0.336,
+   "flush_iou": 0.222,
+   "accepted": false
+  },
+  {
+   "kind": "plate",
+   "id": "plate_5",
+   "n_proposals": 7,
+   "plate_iou": 0.361,
+   "blob_iou": 0.313,
+   "params": {
+    "A": [
+     74.38,
+     29.56,
+     21.05
+    ],
+    "B": [
+     82.28,
+     26.78,
+     17.1
+    ],
+    "span": 1.48,
+    "lean_deg": 30.7,
+    "thickness": 0.3
+   },
+   "stand_off_in": 1.48,
+   "photos": [
+    "GT40REAL_11_right_side_a",
+    "GT40REAL_12_right_side_b",
+    "GT40REAL_17_front_high_top",
+    "GT40REAL_18_front_high_b"
+   ],
+   "part_iou": 0.361,
+   "flush_iou": 0.189,
+   "accepted": true
+  }
+ ],
+ "rules": {
+  "min_photos": 4,
+  "min_stand_off_in": 0.4,
+  "min_iou": 0.35,
+  "margin_over_flush": 0.1
+ },
+ "source": "fitted photos only"
+}
