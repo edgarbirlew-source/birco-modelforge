@@ -50,7 +50,13 @@ for q in req["searches"]:
 json.dump(search, open(os.path.join(OUT, "sketchfab_search.json"), "w"), indent=1)
 
 # thumbnails of the shortlist
-thumb_uids = list(meta) + [r["uid"] for rows in search.values() if isinstance(rows, list) for r in rows][:0]
+seen = set()
+for rows in search.values():
+    for r in rows if isinstance(rows, list) else []:
+        if r["uid"] in seen or r["uid"] in meta or not r.get("thumb"): continue
+        seen.add(r["uid"])
+        try: urllib.request.urlretrieve(r["thumb"], os.path.join(OUT, f"thumb_{r['uid']}.jpg"))
+        except Exception as e: print("thumb", r["uid"], e)
 for u, m in meta.items():
     try:
         d = get(f"https://api.sketchfab.com/v3/models/{u}")
