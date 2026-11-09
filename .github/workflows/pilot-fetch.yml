@@ -1,0 +1,44 @@
+name: pilot-fetch (shortlist base models + license metadata)
+# Fetches ONLY the uids in pilot_fetch/uids.txt (a 6-model shortlist, not the catalog)
+# plus their current Sketchfab license/description, and commits them to this branch.
+on:
+  push:
+    branches: [pilot/truck-base-fetch]
+    paths: ['pilot_fetch/uids.txt', '.github/workflows/pilot-fetch.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install objaverse==0.1.7
+      - name: Metadata (Sketchfab API, public, no key)
+        run: |
+          mkdir -p pilot_fetch/meta
+          for u in $(cat pilot_fetch/uids.txt); do
+            curl -sS "https://api.sketchfab.com/v3/models/$u" -o pilot_fetch/meta/$u.json || true
+            sleep 1
+          done
+      - name: GLBs (Objaverse mirror)
+        run: |
+          python - <<'PY'
+          import objaverse, shutil, os, json
+          uids=[l.strip() for l in open('pilot_fetch/uids.txt') if l.strip()]
+          ann=objaverse.load_annotations(uids)
+          os.makedirs('pilot_fetch/glb',exist_ok=True)
+          json.dump(ann,open('pilot_fetch/objaverse_annotations.json','w'),indent=1)
+          p=objaverse.load_objects(uids=uids,download_processes=2)
+          for u,src in p.items(): shutil.copy(src,f'pilot_fetch/glb/{u}.glb')
+          print(os.listdir('pilot_fetch/glb'))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "modelforge-pilot"
+          git config user.email "modelforge-pilot@users.noreply.github.com"
+          git add pilot_fetch
+          git commit -m "pilot-fetch: shortlist GLBs + license metadata (run ${{ github.run_id }})" || echo nothing
+          git push origin HEAD:pilot/truck-base-fetch
