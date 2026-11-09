@@ -17,6 +17,7 @@ from ..g9 import geom as G
 from . import addon_fit as AF, addon_segs as AS
 
 HIT = 0.3
+NEAR = float(os.environ.get('G13_STRIP_NEAR', 0))   # 0: whole proposals (G13); >0: only pixels this close to the add-on
 
 
 def addon_render(parts, cam, size, body):
@@ -55,10 +56,17 @@ def run(photo_dir, addons_json, fit_dir, mask_dir, segs_dir, out, cams_json=None
         bm = cv2.imread(os.path.join(mask_dir, 'body_' + n + '.png'), 0) > 127; h, w = bm.shape
         ren = addon_render(parts, cam, (w, h), body) if parts else np.zeros_like(bm)
         P, B = AS.load(segs_dir, n); cut = np.zeros_like(bm); used = 0
+        img = cv2.imread(os.path.join(photo_dir, n + '.jpg')); full = cv2.imread(os.path.join(mask_dir, 'full_' + n + '.png'), 0) > 127
+        # G14: a proposal can be much bigger than the add-on (SAM takes the whole orange chin under a dive plane);
+        # only its pixels close to where the add-on projects are cut, so the body around the add-on stays
+        near = None
+        if NEAR > 0:
+            k = int(NEAR * np.sqrt(full.sum())) | 1
+            near = cv2.dilate(ren.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))) > 0
         for s in list(P) + list(B):
             if s.sum() and (s & ren).sum() >= HIT * s.sum(): cut |= s; used += 1
-        img = cv2.imread(os.path.join(photo_dir, n + '.jpg')); full = cv2.imread(os.path.join(mask_dir, 'full_' + n + '.png'), 0) > 127
         for s in AS.box_segments(img, ren, full): cut |= s; used += 1
+        if near is not None: cut &= near
         nb = fill_holes(largest(bm & ~cut))
         cv2.imwrite(os.path.join(out, 'body_' + n + '.png'), nb.astype(np.uint8) * 255)
         rep[n] = dict(proposals_stripped=used, px_removed=int((bm & ~nb).sum()), addon_px_projected=int(ren.sum()))
