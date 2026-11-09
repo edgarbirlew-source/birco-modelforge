@@ -46,18 +46,23 @@ def grid_faces(NS, NT):
 
 
 class Sweep:
-    def __init__(self, x0, x1, K=12, NS=161, NT=61):
-        self.x0, self.x1, self.K, self.NS, self.NT = x0, x1, K, NS, NT
+    def __init__(self, x0, x1, K=12, NS=161, NT=61, J=0):
+        self.x0, self.x1, self.K, self.NS, self.NT, self.J = x0, x1, K, NS, NT, J
         t = np.linspace(0, 1, NS); s = 0.5 - 0.5 * np.cos(np.pi * t)          # denser at the ends
         self.s = torch.tensor(s, dtype=T); self.B = torch.tensor(bspline_basis(K, s), dtype=T)
         th = np.linspace(0, np.pi, NT); self.c = torch.tensor(np.cos(th), dtype=T); self.sn = torch.tensor(np.sin(th), dtype=T)
         self.C = {k: torch.zeros(K, dtype=T, requires_grad=True) for k in CURVES}
         self.q = torch.tensor([3.0, 3.0], dtype=T, requires_grad=True)      # rear, front bluntness
+        # step 4: a smooth offset of the section outline along its own outward direction, r(s, theta) =
+        # sum_k sum_j R[k, j] B_k(s) cos(j theta): low orders only, so it bends the section (fender tops that run to the
+        # nose, rounder lower corners) without adding ripples
+        self.R = torch.zeros((K, J + 1), dtype=T, requires_grad=True)
+        self.cj = torch.tensor(np.stack([np.cos(j * th) for j in range(J + 1)], 1), dtype=T)
         self.F, self.src = grid_faces(NS, NT)
         self.nv = NS * NT + len(self.src)
 
     @property
-    def params(self): return list(self.C.values()) + [self.q]
+    def params(self): return list(self.C.values()) + [self.q] + ([self.R] if self.J else [])
 
     def set_curve(self, k, xs, vals):
         """least-squares controls for a curve given at stations xs (inches along the length)"""
@@ -82,8 +87,16 @@ class Sweep:
         zu = zw[:, None] + ((f['zt'] - zw) * e)[:, None] * pc_t + f['crown'][:, None] * e[:, None] * ps_t ** 2 * pc_t \
              + f['peak'][:, None] * e[:, None] * ps_t ** 6 * pc_t
         yl = w[:, None] * ps_b
-        zl = zw[:, None] - ((zw - f['zb']) * e)[:, None] * pc_b
+        zl = zw[:, None] - ((zw - torch.minimum(f['zb'], zw - 0.5)) * e)[:, None] * pc_b
+        # a section must not fold through itself: the top half stays above the widest point, the bottom half below
+        live = (e > 0.05)[:, None]
+        self._fold = (torch.relu(zw[:, None] + 0.3 * e[:, None] - zu) * up * live).pow(2).mean() * 100 \
+                     + (torch.relu(zl - zw[:, None]) * (~up) * live).pow(2).mean() * 100
         y = torch.where(up, yu, yl); z = torch.where(up, zu, zl)
+        if self.J:
+            r = (self.B @ self.R) @ self.cj.T * e[:, None].clamp(min=0) ** 0.5          # (NS, NT)
+            dy, dz = y, z - zw[:, None]; n = torch.sqrt(dy ** 2 + dz ** 2 + 1e-6)
+            y = y + r * dy / n; z = z + r * dz / n
         P = torch.stack([x[:, None].expand_as(y), y, z], -1).reshape(-1, 3)
         Pm = P[torch.as_tensor(self.src)] * torch.tensor([1.0, -1.0, 1.0], dtype=T)
         return torch.cat([P, Pm])
@@ -94,15 +107,19 @@ class Sweep:
         for k, v in self.C.items():
             sc = 1.0 if k in ('nt', 'nb', 'tumble') else H
             r = r + (torch.diff(v, 2) / sc).pow(2).mean()
+        if self.J:
+            wj = torch.tensor([1.0 + j * j for j in range(self.J + 1)], dtype=T)
+            r = r + ((torch.diff(self.R, 2, dim=0) / H).pow(2) * wj).mean() * 4 + ((self.R / H).pow(2) * wj).mean() * 0.5
         return r
 
-    def state(self): return {k: v.detach().numpy() for k, v in self.C.items()} | {'q': self.q.detach().numpy()}
+    def state(self): return {k: v.detach().numpy() for k, v in self.C.items()} | {'q': self.q.detach().numpy(), 'R': self.R.detach().numpy()}
 
     def load(self, st):
         with torch.no_grad():
             for k in self.C:
                 if k in st: self.C[k].copy_(torch.tensor(st[k], dtype=T))
             self.q.copy_(torch.tensor(st['q'], dtype=T))
+            if 'R' in st and st['R'].shape == tuple(self.R.shape): self.R.copy_(torch.tensor(st['R'], dtype=T))
 
 
 def profile(vtype, spec, n=400):
@@ -113,11 +130,11 @@ def profile(vtype, spec, n=400):
 
 
 class TwoPieceBody:
-    def __init__(self, spec, vtype, K=12, Kc=10, NS=161, NT=61):
+    def __init__(self, spec, vtype, K=12, Kc=10, NS=161, NT=61, J=0):
         self.spec, self.vtype = spec, vtype
         L, W, H = spec['length'], spec['width'], spec['height']
         x, f = profile(vtype, spec); cab = (f['top'] - f['belt']) > CABIN_MIN
-        self.lower = Sweep(-L / 2, L / 2, K, NS, NT)
+        self.J = J; self.lower = Sweep(-L / 2, L / 2, K, NS, NT, J)
         cx0, cx1 = x[cab].min(), x[cab].max(); pad = 0.08 * (cx1 - cx0)
         self.cabin = Sweep(cx0 - pad, cx1 + pad, Kc, NS, NT)
         self.pieces = (self.lower, self.cabin); self.split = self.lower.nv
@@ -129,7 +146,19 @@ class TwoPieceBody:
 
     def vertices(self): return torch.cat([b.vertices() for b in self.pieces])
 
-    def smooth(self): return sum(b.smooth(self.spec['height']) for b in self.pieces)
+    def smooth(self): return sum(b.smooth(self.spec['height']) + getattr(b, '_fold', 0) for b in self.pieces) + self.inside()
+
+    def inside(self, margin=0.5):
+        """the cabin's base must stay inside the lower body's width (a cabin wider than the body is not a greenhouse,
+        and where the two surfaces only touch the union is not a clean solid)"""
+        lo, cb = self.lower, self.cabin
+        xc = cb.x0 + cb.s * (cb.x1 - cb.x0); sl = ((xc - lo.x0) / (lo.x1 - lo.x0)).clamp(0, 1)
+        Bl = torch.tensor(bspline_basis(lo.K, sl.detach().numpy()), dtype=T)
+        q = torch.clamp(lo.q, 1.5, 12.0); u = torch.abs(2 * sl - 1); qq = torch.where(sl > 0.5, q[1], q[0])
+        wl = torch.clamp(Bl @ lo.C['w'], min=0.5) * torch.clamp(1 - u ** qq, min=0) ** (1 / qq)
+        qc = torch.clamp(cb.q, 1.5, 12.0); uc = torch.abs(2 * cb.s - 1); qqc = torch.where(cb.s > 0.5, qc[1], qc[0])
+        wc = torch.clamp(cb.B @ cb.C['w'], min=0.5) * torch.clamp(1 - uc ** qqc, min=0) ** (1 / qqc)
+        return torch.relu(wc - (wl - margin)).pow(2).mean()
 
     def from_type(self):
         L, W, H = self.spec['length'], self.spec['width'], self.spec['height']
@@ -150,7 +179,7 @@ class TwoPieceBody:
         return self
 
     def resampled(self, NS, NT):
-        b = TwoPieceBody(self.spec, self.vtype, self.lower.K, self.cabin.K, NS, NT)
+        b = TwoPieceBody(self.spec, self.vtype, self.lower.K, self.cabin.K, NS, NT, self.J)
         b.lower.load(self.lower.state()); b.cabin.load(self.cabin.state()); return b
 
     def save(self, path, V, F):
