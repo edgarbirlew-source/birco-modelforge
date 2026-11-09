@@ -1,38 +1,259 @@
 {
- "f350 dually": [
+ "dually|cc0": [
   {
-   "uid": "642f8d3c610343be9935e0f71decbf3b",
-   "name": "Ford F350 STATE POLICE- Dually",
-   "license": "CC Attribution",
-   "faces": 701356,
-   "user": "David_Holiday",
-   "url": "https://sketchfab.com/3d-models/none-642f8d3c610343be9935e0f71decbf3b",
-   "published": "2021-04-01T16:25:17.399126",
-   "thumb": "https://media.sketchfab.com/models/642f8d3c610343be9935e0f71decbf3b/thumbnails/a3ea771dbcef4b5eac20704e2fc15e1b/a867e975ce414d39ba5f39701fec9a76.jpeg"
+   "uid": "62ec718b245a4cf68a3945e5c995a0c9",
+   "name": "Galway - Abbeygormican  Carved Dual Head",
+   "license": "CC0 Public Domain",
+   "faces": 229782,
+   "user": "galway3d",
+   "url": "https://sketchfab.com/3d-models/none-62ec718b245a4cf68a3945e5c995a0c9",
+   "published": "2018-10-25T12:08:54.240556",
+   "thumb": "https://media.sketchfab.com/models/62ec718b245a4cf68a3945e5c995a0c9/thumbnails/dcfad85c1c9247338665cce7042cf752/e62b9f2fc28e415da9b4e3a7619ff650.jpeg"
   }
  ],
- "f-350 dually": {
-  "cursors": {
-   "next": null,
-   "previous": null
-  },
-  "next": null,
-  "previous": null,
-  "results": []
- },
- "super duty dually": [
+ "dually|by": [
   {
-   "uid": "85e9d62e9bc845178715708e58abce12",
-   "name": "HYUNDAI NEW SUPER AERO CITY 2009",
+   "uid": "0b44c0e7c01c4ba883d748640c022d8e",
+   "name": "Portable Radio \u2013 Walkie Talkie (Dual Band)",
    "license": "CC Attribution",
-   "faces": 1500000,
-   "user": "teenlin3",
-   "url": "https://sketchfab.com/3d-models/none-85e9d62e9bc845178715708e58abce12",
-   "published": "2026-07-10T18:08:07.405457",
-   "thumb": "https://media.sketchfab.com/models/85e9d62e9bc845178715708e58abce12/thumbnails/f74e60d24b724d2da7b25d36083acb4e/e9300cfaadf94d478e7ebb6e6b3419c5.jpeg"
+   "faces": 4841,
+   "user": "oblivionhero",
+   "url": "https://sketchfab.com/3d-models/none-0b44c0e7c01c4ba883d748640c022d8e",
+   "published": "2023-06-12T17:29:58.871325",
+   "thumb": "https://media.sketchfab.com/models/0b44c0e7c01c4ba883d748640c022d8e/thumbnails/407e902c2c004207a2c260b2d9089f3d/cee3e53279f049639a9968d8d82e013b.jpeg"
+  },
+  {
+   "uid": "d553fca563ef43e485e8ea3935af6443",
+   "name": "Fallen Angel Demon Knight",
+   "license": "CC Attribution",
+   "faces": 1485874,
+   "user": "s8819296",
+   "url": "https://sketchfab.com/3d-models/none-d553fca563ef43e485e8ea3935af6443",
+   "published": "2026-03-08T18:59:02.857383",
+   "thumb": "https://media.sketchfab.com/models/d553fca563ef43e485e8ea3935af6443/thumbnails/aedc5abb8deb4e649de3c28a2d8488f4/a1c7d26e5076462c9baaf23b77fe6cf6.jpeg"
+  },
+  {
+   "uid": "17840b0ce9754d78b0610e525a7a7ef5",
+   "name": "Sentry Turret - 'Darwin' Auto Cannon",
+   "license": "CC Attribution",
+   "faces": 7070,
+   "user": "seangorman",
+   "url": "https://sketchfab.com/3d-models/none-17840b0ce9754d78b0610e525a7a7ef5",
+   "published": "2016-01-25T12:04:08.913344",
+   "thumb": "https://media.sketchfab.com/models/17840b0ce9754d78b0610e525a7a7ef5/thumbnails/67e9ca045eaa4ddb8eaac5befb6e4441/1024x576.jpeg"
+  },
+  {
+   "uid": "6131ae334da74d279af337839fddee22",
+   "name": "M1 Helmet",
+   "license": "CC Attribution",
+   "faces": 9012,
+   "user": "Efarys",
+   "url": "https://sketchfab.com/3d-models/none-6131ae334da74d279af337839fddee22",
+   "published": "2019-07-11T14:39:33.616391",
+   "thumb": "https://media.sketchfab.com/models/6131ae334da74d279af337839fddee22/thumbnails/b32574b72a0649918f4bf10e08dc4756/b3b547bb19a04218ac8ce14d7d9c4f65.jpeg"
+  },
+  {
+   "uid": "ffd25bad4e8d41529c5d8945ed5b39c5",
+   "name": "Dual Pistols Action Agent",
+   "license": "CC Attribution",
+   "faces": 314579,
+   "user": "ItsKrish7",
+   "url": "https://sketchfab.com/3d-models/none-ffd25bad4e8d41529c5d8945ed5b39c5",
+   "published": "2026-01-11T15:17:01.912986",
+   "thumb": "https://media.sketchfab.com/models/ffd25bad4e8d41529c5d8945ed5b39c5/thumbnails/1753aab31249489f944066568afaa249/f9ba5d7d6d544860a12a05a0bf9e35b0.jpeg"
+  },
+  {
+   "uid": "dfb4e1671b5b49e7b8a54cd120fc4d9f",
+   "name": "The Franchi SPAS-12",
+   "license": "CC Attribution",
+   "faces": 16647,
+   "user": "ecler",
+   "url": "https://sketchfab.com/3d-models/none-dfb4e1671b5b49e7b8a54cd120fc4d9f",
+   "published": "2023-01-03T16:31:09.986629",
+   "thumb": "https://media.sketchfab.com/models/dfb4e1671b5b49e7b8a54cd120fc4d9f/thumbnails/94e746e1db034bf5a0520f876b484bd9/95aa5092d0814ee5aca77d89e6c1f091.jpeg"
+  },
+  {
+   "uid": "f861877792cb4667b8dd3a121229eef3",
+   "name": "avs+g3",
+   "license": "CC Attribution",
+   "faces": 232797,
+   "user": "eProgram",
+   "url": "https://sketchfab.com/3d-models/none-f861877792cb4667b8dd3a121229eef3",
+   "published": "2024-09-08T21:10:47.595365",
+   "thumb": "https://media.sketchfab.com/models/f861877792cb4667b8dd3a121229eef3/thumbnails/fd0eba3b8e5f44a5b2fd10d7a2125c96/539e35f0c86b4cd5b317bc5586c35500.jpeg"
+  },
+  {
+   "uid": "1f7156d967ee4d259106e350d184c795",
+   "name": "Modern Gaming Setup Ultimate Desk PC Accessories",
+   "license": "CC Attribution",
+   "faces": 1359586,
+   "user": "polyparadise_3dmodels",
+   "url": "https://sketchfab.com/3d-models/none-1f7156d967ee4d259106e350d184c795",
+   "published": "2024-06-23T16:39:57.731680",
+   "thumb": "https://media.sketchfab.com/models/1f7156d967ee4d259106e350d184c795/thumbnails/4018c28436c74b538c752b49e2d52cf4/74e658c0872d4ac0992dccac4d1161d0.jpeg"
+  },
+  {
+   "uid": "53c853edd6a141fa90914118cf1bfa0f",
+   "name": "Dual Shotguns | Free download",
+   "license": "CC Attribution",
+   "faces": 150791,
+   "user": "JonParrish",
+   "url": "https://sketchfab.com/3d-models/none-53c853edd6a141fa90914118cf1bfa0f",
+   "published": "2021-07-08T17:47:55.873317",
+   "thumb": "https://media.sketchfab.com/models/53c853edd6a141fa90914118cf1bfa0f/thumbnails/a573224f876d4424bfcdede362e1fcde/b7eb8429c0354db59658a8122f1d0061.jpeg"
+  },
+  {
+   "uid": "8712f53da0e04736802f1bc84ca7df97",
+   "name": "Swing Set",
+   "license": "CC Attribution",
+   "faces": 75948,
+   "user": "glowbox3d",
+   "url": "https://sketchfab.com/3d-models/none-8712f53da0e04736802f1bc84ca7df97",
+   "published": "2020-04-15T06:56:02.456160",
+   "thumb": "https://media.sketchfab.com/models/8712f53da0e04736802f1bc84ca7df97/thumbnails/6b602a7647d24a32b9630f5bb1a53e44/d7c0e5d9d32540c693a415d3ddc33c1a.jpeg"
+  },
+  {
+   "uid": "a5a45f42ef3d4e75bd6907f645d22370",
+   "name": "Remnant of an Angel",
+   "license": "CC Attribution",
+   "faces": 246094,
+   "user": "Askasknot",
+   "url": "https://sketchfab.com/3d-models/none-a5a45f42ef3d4e75bd6907f645d22370",
+   "published": "2020-08-18T01:59:28.413080",
+   "thumb": "https://media.sketchfab.com/models/a5a45f42ef3d4e75bd6907f645d22370/thumbnails/12bf4256e526448fbabd21b7742bb69e/df7eeb5e7627470996a234fc71ebe6e8.jpeg"
+  },
+  {
+   "uid": "70cecfa5568347428c5ad72e9a156be9",
+   "name": "Z1000 2014",
+   "license": "CC Attribution",
+   "faces": 36723,
+   "user": "EmanuelRestrepoVelez",
+   "url": "https://sketchfab.com/3d-models/none-70cecfa5568347428c5ad72e9a156be9",
+   "published": "2021-05-12T01:03:51.494475",
+   "thumb": "https://media.sketchfab.com/models/70cecfa5568347428c5ad72e9a156be9/thumbnails/8a25997be9344d6ca1276112d0cc9d0d/8172df00910a440cb95f0f4a08dd36e4.jpeg"
+  },
+  {
+   "uid": "200bbe2356674613bbbcb9d7f06be69f",
+   "name": "Dual Brutal outdoor concrete hexagon flower pot",
+   "license": "CC Attribution",
+   "faces": 229974,
+   "user": "matousekfoto",
+   "url": "https://sketchfab.com/3d-models/none-200bbe2356674613bbbcb9d7f06be69f",
+   "published": "2021-11-26T17:37:37.064623",
+   "thumb": "https://media.sketchfab.com/models/200bbe2356674613bbbcb9d7f06be69f/thumbnails/bb051f431aa64cf19ec1b122ad059f85/a79f31896cd04248941163a482eff6cc.jpeg"
+  },
+  {
+   "uid": "26352f991f014ef584037cd470fbf2d0",
+   "name": "Advanced Dual Optic Illuminated Scope",
+   "license": "CC Attribution",
+   "faces": 22132,
+   "user": "JaumWF",
+   "url": "https://sketchfab.com/3d-models/none-26352f991f014ef584037cd470fbf2d0",
+   "published": "2023-07-25T02:01:25.923350",
+   "thumb": "https://media.sketchfab.com/models/26352f991f014ef584037cd470fbf2d0/thumbnails/30aebd65681d4d88ae04b5843de33ff3/9ab459271748429cb26f7c2fe83e5ba9.jpeg"
+  },
+  {
+   "uid": "f087d91981284d118e433aab36c6bccd",
+   "name": "2020 Suzuki SV650 Motorcycle",
+   "license": "CC Attribution",
+   "faces": 1004008,
+   "user": "johnnokomis",
+   "url": "https://sketchfab.com/3d-models/none-f087d91981284d118e433aab36c6bccd",
+   "published": "2023-09-09T04:56:11.237312",
+   "thumb": "https://media.sketchfab.com/models/f087d91981284d118e433aab36c6bccd/thumbnails/e42204fa84b343a18f44fca4be6390eb/dbf388d2106147d58e58865e9c4f4919.jpeg"
+  },
+  {
+   "uid": "bf7d92ee041b4506973841f46b14ce62",
+   "name": "Bazooka/ Rocket Launcher Low Poly",
+   "license": "CC Attribution",
+   "faces": 4618,
+   "user": "shaz13",
+   "url": "https://sketchfab.com/3d-models/none-bf7d92ee041b4506973841f46b14ce62",
+   "published": "2021-12-06T12:40:42.425643",
+   "thumb": "https://media.sketchfab.com/models/bf7d92ee041b4506973841f46b14ce62/thumbnails/b688ce1bd6ea4b41aa28091244073260/f672f69b84c24dcc919a912743fede4a.jpeg"
+  },
+  {
+   "uid": "93e430f5279e4139ab82e6aa791f2157",
+   "name": "Predator LTA Military Vehicle",
+   "license": "CC Attribution",
+   "faces": 77564,
+   "user": "vjprojects2020",
+   "url": "https://sketchfab.com/3d-models/none-93e430f5279e4139ab82e6aa791f2157",
+   "published": "2021-07-31T08:36:21.687618",
+   "thumb": "https://media.sketchfab.com/models/93e430f5279e4139ab82e6aa791f2157/thumbnails/d87f12c110894b2b96d5327be54da029/c0cc204da54f40b08fc75afcbe5ed081.jpeg"
+  },
+  {
+   "uid": "e69c3bd3a52c40c09e5e3048f1ddcf2f",
+   "name": "Honda CB175 motorcycle - Downloadable 3D scan",
+   "license": "CC Attribution",
+   "faces": 500007,
+   "user": "David.Antalek",
+   "url": "https://sketchfab.com/3d-models/none-e69c3bd3a52c40c09e5e3048f1ddcf2f",
+   "published": "2025-05-23T17:57:11.044347",
+   "thumb": "https://media.sketchfab.com/models/e69c3bd3a52c40c09e5e3048f1ddcf2f/thumbnails/fb59bc6366984631bd8ff4f7f7b0f0f9/513769b98ca14f54a7b459758f1ba035.jpeg"
+  },
+  {
+   "uid": "1dcda7fc3aa94955af8eb0a1cc67e8ff",
+   "name": "baldric's sword",
+   "license": "CC Attribution",
+   "faces": 1255672,
+   "user": "stasbelyk13",
+   "url": "https://sketchfab.com/3d-models/none-1dcda7fc3aa94955af8eb0a1cc67e8ff",
+   "published": "2021-03-20T12:45:06.441469",
+   "thumb": "https://media.sketchfab.com/models/1dcda7fc3aa94955af8eb0a1cc67e8ff/thumbnails/59d0a355cdfb4bb5a53539c8f4f5e6bd/87ff6a5377314d46867d191e5a6e6ef3.jpeg"
+  },
+  {
+   "uid": "bc44975689a94b31b6084ba9e0374318",
+   "name": "Naval Artillery AK-130",
+   "license": "CC Attribution",
+   "faces": 56566,
+   "user": "MirzaArrafiERV_45",
+   "url": "https://sketchfab.com/3d-models/none-bc44975689a94b31b6084ba9e0374318",
+   "published": "2024-12-24T08:16:10.448767",
+   "thumb": "https://media.sketchfab.com/models/bc44975689a94b31b6084ba9e0374318/thumbnails/7e9cfb69acb441d59b9955e94712571b/0acbde34e38e4809afe367b2ff333587.jpeg"
+  },
+  {
+   "uid": "1f1dfa0adfc943039d3870a5b958f069",
+   "name": "Mercedes Benz EQE AMG",
+   "license": "CC Attribution",
+   "faces": 1099820,
+   "user": "CasacadeOperations",
+   "url": "https://sketchfab.com/3d-models/none-1f1dfa0adfc943039d3870a5b958f069",
+   "published": "2022-06-18T02:50:48.591683",
+   "thumb": "https://media.sketchfab.com/models/1f1dfa0adfc943039d3870a5b958f069/thumbnails/c5d737d20fc342f5893bc4442efa2096/303128956f924d35a2171e8a4924e200.jpeg"
+  },
+  {
+   "uid": "c4aa66aa32ed4df1abf8c34548957bb5",
+   "name": "Stellar_blade",
+   "license": "CC Attribution",
+   "faces": 182621,
+   "user": "bluerray2011",
+   "url": "https://sketchfab.com/3d-models/none-c4aa66aa32ed4df1abf8c34548957bb5",
+   "published": "2025-06-23T19:21:14.154097",
+   "thumb": "https://media.sketchfab.com/models/c4aa66aa32ed4df1abf8c34548957bb5/thumbnails/d5bd1700993f40ac8d046525eb159605/78a4da17396a457490de4612c12406cc.jpeg"
+  },
+  {
+   "uid": "2d588a3246964725bd22d324d95e5c96",
+   "name": "Default Gun / Roblox Murder Mystery 2 aka MM2",
+   "license": "CC Attribution",
+   "faces": 1734,
+   "user": "fergasas",
+   "url": "https://sketchfab.com/3d-models/none-2d588a3246964725bd22d324d95e5c96",
+   "published": "2024-05-21T18:20:55.034475",
+   "thumb": "https://media.sketchfab.com/models/2d588a3246964725bd22d324d95e5c96/thumbnails/2fe295b7b5774098887a854765531cd1/f74e8ecda83b42308d3cd72701b257c5.jpeg"
+  },
+  {
+   "uid": "f3793a575f5e409b8044a717dc53c9a0",
+   "name": "Medieval Longsword Type XVIIIb",
+   "license": "CC Attribution",
+   "faces": 327754,
+   "user": "leeeck",
+   "url": "https://sketchfab.com/3d-models/none-f3793a575f5e409b8044a717dc53c9a0",
+   "published": "2022-06-07T04:34:50.429429",
+   "thumb": "https://media.sketchfab.com/models/f3793a575f5e409b8044a717dc53c9a0/thumbnails/c74d7daf968147668a077cf188cca1b7/a5a93a08c0484bc99df4fc5454684ca9.jpeg"
   }
  ],
- "dually crew cab": {
+ "dually truck|cc0": {
   "cursors": {
    "next": null,
    "previous": null
@@ -41,56 +262,7 @@
   "previous": null,
   "results": []
  },
- "f350 crew cab": {
-  "cursors": {
-   "next": null,
-   "previous": null
-  },
-  "next": null,
-  "previous": null,
-  "results": []
- },
- "dually truck": [
-  {
-   "uid": "ae1c996a7fd146cca31fa584483d8b84",
-   "name": "Military Truck 03",
-   "license": "CC Attribution",
-   "faces": 869604,
-   "user": "mixmamo.studio",
-   "url": "https://sketchfab.com/3d-models/none-ae1c996a7fd146cca31fa584483d8b84",
-   "published": "2025-10-05T15:41:08.718530",
-   "thumb": "https://media.sketchfab.com/models/ae1c996a7fd146cca31fa584483d8b84/thumbnails/fbf6bcd210e94d5e974209308711dc1f/7aac3232da5648a5b265d7767d3d9781.jpeg"
-  },
-  {
-   "uid": "1ecbff3795594cf3b250668dcb0f03f9",
-   "name": "Pickup Truck",
-   "license": "CC Attribution",
-   "faces": 231424,
-   "user": "rudransh17feb",
-   "url": "https://sketchfab.com/3d-models/none-1ecbff3795594cf3b250668dcb0f03f9",
-   "published": "2025-11-01T14:50:05.457459",
-   "thumb": "https://media.sketchfab.com/models/1ecbff3795594cf3b250668dcb0f03f9/thumbnails/1a7ed79392bb49049b6978e61acad32a/2fb656e8ce88406e898c619f24d3029f.jpeg"
-  },
-  {
-   "uid": "11f3b663616a4ff5956a7d86a74c009a",
-   "name": "American Semi Truck",
-   "license": "CC Attribution",
-   "faces": 926663,
-   "user": "rudransh17feb",
-   "url": "https://sketchfab.com/3d-models/none-11f3b663616a4ff5956a7d86a74c009a",
-   "published": "2026-01-06T05:44:26.552881",
-   "thumb": "https://media.sketchfab.com/models/11f3b663616a4ff5956a7d86a74c009a/thumbnails/4892758836474e5f9961b21e00c6b30e/9abe00c05d8b42a2b3f686cd531c5bf4.jpeg"
-  },
-  {
-   "uid": "244e0bb22feb49bf83aeed14c273a3f1",
-   "name": "GearGrin - truck 1925",
-   "license": "CC Attribution",
-   "faces": 523395,
-   "user": "CMBC",
-   "url": "https://sketchfab.com/3d-models/none-244e0bb22feb49bf83aeed14c273a3f1",
-   "published": "2025-07-03T00:42:56.920556",
-   "thumb": "https://media.sketchfab.com/models/244e0bb22feb49bf83aeed14c273a3f1/thumbnails/67c26cbfaff14811af4c263439c6e303/a8a8e7ce9b204e6e80212769eba69036.jpeg"
-  },
+ "dually truck|by": [
   {
    "uid": "93e430f5279e4139ab82e6aa791f2157",
    "name": "Predator LTA Military Vehicle",
@@ -112,34 +284,14 @@
    "thumb": "https://media.sketchfab.com/models/152f62800be34652af0545487129ca2e/thumbnails/755ae0b4f9d045cc9b207dfb150c544c/096bc5c9cd734b39a3626ab50badc02c.jpeg"
   },
   {
-   "uid": "467fcb1ea04a4742a9bece0bda881d02",
-   "name": "Tesla Cyber Truck",
+   "uid": "e25bd7759aa5478b9ea3d0b1622bdcfc",
+   "name": "2004 Mazda B-Series UN 2500 Double Cab",
    "license": "CC Attribution",
-   "faces": 450476,
-   "user": "emanalhamed89",
-   "url": "https://sketchfab.com/3d-models/none-467fcb1ea04a4742a9bece0bda881d02",
-   "published": "2020-12-19T09:38:43.985227",
-   "thumb": "https://media.sketchfab.com/models/467fcb1ea04a4742a9bece0bda881d02/thumbnails/94d7d5ac99c2413dba282b86b9360232/45fa45d081974de691df27cb93d93ac7.jpeg"
-  },
-  {
-   "uid": "ae77646f51e442e4b5b22e0d5ea99a08",
-   "name": "Shockforce Present's: Double Deuce",
-   "license": "CC Attribution",
-   "faces": 669040,
-   "user": "shockforcegame",
-   "url": "https://sketchfab.com/3d-models/none-ae77646f51e442e4b5b22e0d5ea99a08",
-   "published": "2022-04-22T19:10:30.773646",
-   "thumb": "https://media.sketchfab.com/models/ae77646f51e442e4b5b22e0d5ea99a08/thumbnails/a931bbea820a4a18bfa0442316afd657/782c69b62ea747908e36796a9706450c.jpeg"
-  },
-  {
-   "uid": "8ff216014ff242fe867e2ddae296fb2b",
-   "name": "Dodge Ram probe truck (with spikes)",
-   "license": "CC Attribution",
-   "faces": 29613,
-   "user": "NetFlea5693",
-   "url": "https://sketchfab.com/3d-models/none-8ff216014ff242fe867e2ddae296fb2b",
-   "published": "2026-09-27T22:45:08.153373",
-   "thumb": "https://media.sketchfab.com/models/8ff216014ff242fe867e2ddae296fb2b/thumbnails/e7b9b17e959144db879441b8485c6a88/54635a387d29460797bb0c9b82d1f9ff.jpeg"
+   "faces": 1127830,
+   "user": "Res1n",
+   "url": "https://sketchfab.com/3d-models/none-e25bd7759aa5478b9ea3d0b1622bdcfc",
+   "published": "2026-08-03T14:01:16.739022",
+   "thumb": "https://media.sketchfab.com/models/e25bd7759aa5478b9ea3d0b1622bdcfc/thumbnails/ec3b172580a14d4eba670eabb4cf9f86/b72372c36e1e4d3d9f3bccd9591696a3.jpeg"
   },
   {
    "uid": "1ac3ff5a1fa74a6eaf32d4db4553a4dc",
@@ -152,24 +304,14 @@
    "thumb": "https://media.sketchfab.com/models/1ac3ff5a1fa74a6eaf32d4db4553a4dc/thumbnails/e03c7c9670ef494baa8a20141548b54a/2939b1bf7c3e48f89fe6b3dbcf0c612b.jpeg"
   },
   {
-   "uid": "e25bd7759aa5478b9ea3d0b1622bdcfc",
-   "name": "2004 Mazda B-Series UN 2500 Double Cab",
+   "uid": "ae1c996a7fd146cca31fa584483d8b84",
+   "name": "Military Truck 03",
    "license": "CC Attribution",
-   "faces": 1127830,
-   "user": "Res1n",
-   "url": "https://sketchfab.com/3d-models/none-e25bd7759aa5478b9ea3d0b1622bdcfc",
-   "published": "2026-08-03T14:01:16.739022",
-   "thumb": "https://media.sketchfab.com/models/e25bd7759aa5478b9ea3d0b1622bdcfc/thumbnails/ec3b172580a14d4eba670eabb4cf9f86/b72372c36e1e4d3d9f3bccd9591696a3.jpeg"
-  },
-  {
-   "uid": "5efb17b89ed54b45a842bf7db3ca80fa",
-   "name": "Dual Pivot Truck hangar 150mm",
-   "license": "CC Attribution",
-   "faces": 1408,
-   "user": "Undeadspartan42",
-   "url": "https://sketchfab.com/3d-models/none-5efb17b89ed54b45a842bf7db3ca80fa",
-   "published": "2022-10-27T04:10:22.255163",
-   "thumb": "https://media.sketchfab.com/models/5efb17b89ed54b45a842bf7db3ca80fa/thumbnails/8d3a47c1da5f4136bddc28948a11a279/c12d1c90c5c6404d9d49efdae6a5b4af.jpeg"
+   "faces": 869604,
+   "user": "mixmamo.studio",
+   "url": "https://sketchfab.com/3d-models/none-ae1c996a7fd146cca31fa584483d8b84",
+   "published": "2025-10-05T15:41:08.718530",
+   "thumb": "https://media.sketchfab.com/models/ae1c996a7fd146cca31fa584483d8b84/thumbnails/fbf6bcd210e94d5e974209308711dc1f/7aac3232da5648a5b265d7767d3d9781.jpeg"
   },
   {
    "uid": "513eeab8f5d24eee8285590a33ffc2dc",
@@ -192,24 +334,44 @@
    "thumb": "https://media.sketchfab.com/models/29868882c4454ec1963b5a51835f46b2/thumbnails/841b55c9a09d4712967117423473311c/5df48132602f4ed584958019b1970078.jpeg"
   },
   {
-   "uid": "50f617730af64683b08a5080f677bd6c",
-   "name": "Polluxstar PT truck and PX crossover",
+   "uid": "ae77646f51e442e4b5b22e0d5ea99a08",
+   "name": "Shockforce Present's: Double Deuce",
    "license": "CC Attribution",
-   "faces": 26084,
-   "user": "gamegenjason",
-   "url": "https://sketchfab.com/3d-models/none-50f617730af64683b08a5080f677bd6c",
-   "published": "2024-12-06T02:25:55.538455",
-   "thumb": "https://media.sketchfab.com/models/50f617730af64683b08a5080f677bd6c/thumbnails/2c132fc228bd4a63a462a9b310187c03/416526c457fe470b9e8751630532083c.jpeg"
+   "faces": 669040,
+   "user": "shockforcegame",
+   "url": "https://sketchfab.com/3d-models/none-ae77646f51e442e4b5b22e0d5ea99a08",
+   "published": "2022-04-22T19:10:30.773646",
+   "thumb": "https://media.sketchfab.com/models/ae77646f51e442e4b5b22e0d5ea99a08/thumbnails/a931bbea820a4a18bfa0442316afd657/782c69b62ea747908e36796a9706450c.jpeg"
   },
   {
-   "uid": "61cca01afb58473a8bec3b48ca13213a",
-   "name": "American Truck Simulator South Dakota For PC",
+   "uid": "11f3b663616a4ff5956a7d86a74c009a",
+   "name": "American Semi Truck",
    "license": "CC Attribution",
-   "faces": 767110,
-   "user": "ClumsyQuelea2572",
-   "url": "https://sketchfab.com/3d-models/none-61cca01afb58473a8bec3b48ca13213a",
-   "published": "2026-09-25T21:29:10.093191",
-   "thumb": "https://media.sketchfab.com/models/61cca01afb58473a8bec3b48ca13213a/thumbnails/c8599c94ea7b4f8bb397cef8c87df6e5/3cc957da36be4844b232df7d28188c05.jpeg"
+   "faces": 926663,
+   "user": "rudransh17feb",
+   "url": "https://sketchfab.com/3d-models/none-11f3b663616a4ff5956a7d86a74c009a",
+   "published": "2026-01-06T05:44:26.552881",
+   "thumb": "https://media.sketchfab.com/models/11f3b663616a4ff5956a7d86a74c009a/thumbnails/4892758836474e5f9961b21e00c6b30e/9abe00c05d8b42a2b3f686cd531c5bf4.jpeg"
+  },
+  {
+   "uid": "1ecbff3795594cf3b250668dcb0f03f9",
+   "name": "Pickup Truck",
+   "license": "CC Attribution",
+   "faces": 231424,
+   "user": "rudransh17feb",
+   "url": "https://sketchfab.com/3d-models/none-1ecbff3795594cf3b250668dcb0f03f9",
+   "published": "2025-11-01T14:50:05.457459",
+   "thumb": "https://media.sketchfab.com/models/1ecbff3795594cf3b250668dcb0f03f9/thumbnails/1a7ed79392bb49049b6978e61acad32a/2fb656e8ce88406e898c619f24d3029f.jpeg"
+  },
+  {
+   "uid": "244e0bb22feb49bf83aeed14c273a3f1",
+   "name": "GearGrin - truck 1925",
+   "license": "CC Attribution",
+   "faces": 523395,
+   "user": "CMBC",
+   "url": "https://sketchfab.com/3d-models/none-244e0bb22feb49bf83aeed14c273a3f1",
+   "published": "2025-07-03T00:42:56.920556",
+   "thumb": "https://media.sketchfab.com/models/244e0bb22feb49bf83aeed14c273a3f1/thumbnails/67c26cbfaff14811af4c263439c6e303/a8a8e7ce9b204e6e80212769eba69036.jpeg"
   },
   {
    "uid": "3265d91552794cc6a46bf2419fa9bfee",
@@ -222,24 +384,14 @@
    "thumb": "https://media.sketchfab.com/models/3265d91552794cc6a46bf2419fa9bfee/thumbnails/08afbdab52614e65925f79a3862ab9bb/ed4d0b227ef74a38bbc2b53f55eb0752.jpeg"
   },
   {
-   "uid": "340bc4b286174d588731fc664aae6094",
-   "name": "JAC N- Series",
+   "uid": "6f972e81e0c7428da107a0d0b71c130b",
+   "name": "Mazda-bt-50 2006",
    "license": "CC Attribution",
-   "faces": 1477730,
+   "faces": 1497386,
    "user": "teenlin3",
-   "url": "https://sketchfab.com/3d-models/none-340bc4b286174d588731fc664aae6094",
-   "published": "2026-07-15T19:04:19.428544",
-   "thumb": "https://media.sketchfab.com/models/340bc4b286174d588731fc664aae6094/thumbnails/83bc4987e7e3441aa5a1d62999dea83e/4cb7c1dca6d14f8291e7518c2fa5a7a0.jpeg"
-  },
-  {
-   "uid": "3a83d2c5793145cd945c9db25e999085",
-   "name": "Foton Tunland 2015",
-   "license": "CC Attribution",
-   "faces": 1498498,
-   "user": "teenlin3",
-   "url": "https://sketchfab.com/3d-models/none-3a83d2c5793145cd945c9db25e999085",
-   "published": "2026-06-19T09:04:16.389453",
-   "thumb": "https://media.sketchfab.com/models/3a83d2c5793145cd945c9db25e999085/thumbnails/cf542803b3664c918d3fc332ce1cc730/c5bfdef6a0c7400597694bb4133a79aa.jpeg"
+   "url": "https://sketchfab.com/3d-models/none-6f972e81e0c7428da107a0d0b71c130b",
+   "published": "2026-08-02T08:19:12.866728",
+   "thumb": "https://media.sketchfab.com/models/6f972e81e0c7428da107a0d0b71c130b/thumbnails/218608322d904daba6a3d990b1e5d802/6cc7c223e71b4c40a9d4ce2895fa0e21.jpeg"
   },
   {
    "uid": "1ec505910d3041b2af843402abb0ff7a",
@@ -252,14 +404,14 @@
    "thumb": "https://media.sketchfab.com/models/1ec505910d3041b2af843402abb0ff7a/thumbnails/082da7537dda4fef9ae07b565faf3cfb/79bdc7e5ad3d45bd8f15c7a1225201f8.jpeg"
   },
   {
-   "uid": "6f972e81e0c7428da107a0d0b71c130b",
-   "name": "Mazda-bt-50 2006",
+   "uid": "340bc4b286174d588731fc664aae6094",
+   "name": "JAC N- Series",
    "license": "CC Attribution",
-   "faces": 1497386,
+   "faces": 1477730,
    "user": "teenlin3",
-   "url": "https://sketchfab.com/3d-models/none-6f972e81e0c7428da107a0d0b71c130b",
-   "published": "2026-08-02T08:19:12.866728",
-   "thumb": "https://media.sketchfab.com/models/6f972e81e0c7428da107a0d0b71c130b/thumbnails/218608322d904daba6a3d990b1e5d802/6cc7c223e71b4c40a9d4ce2895fa0e21.jpeg"
+   "url": "https://sketchfab.com/3d-models/none-340bc4b286174d588731fc664aae6094",
+   "published": "2026-07-15T19:04:19.428544",
+   "thumb": "https://media.sketchfab.com/models/340bc4b286174d588731fc664aae6094/thumbnails/83bc4987e7e3441aa5a1d62999dea83e/4cb7c1dca6d14f8291e7518c2fa5a7a0.jpeg"
   },
   {
    "uid": "3f2b1e4c1fed4cc481ea71d3f99bb1d7",
@@ -272,96 +424,54 @@
    "thumb": "https://media.sketchfab.com/models/3f2b1e4c1fed4cc481ea71d3f99bb1d7/thumbnails/09db90a7078c4c14acf63fa83e5663c5/53f0151961084d0e8b98f469bb99fca9.jpeg"
   },
   {
-   "uid": "1b1c7aca849c46cf83c1af5577f6a3a4",
-   "name": "Jac T8pro",
+   "uid": "3a83d2c5793145cd945c9db25e999085",
+   "name": "Foton Tunland 2015",
    "license": "CC Attribution",
-   "faces": 1500000,
+   "faces": 1498498,
    "user": "teenlin3",
-   "url": "https://sketchfab.com/3d-models/none-1b1c7aca849c46cf83c1af5577f6a3a4",
-   "published": "2026-07-15T19:10:44.818764",
-   "thumb": "https://media.sketchfab.com/models/1b1c7aca849c46cf83c1af5577f6a3a4/thumbnails/6091cb9654674e6897e6585fe425cc36/54357a189c8042528a12bfb7d2ecbd6b.jpeg"
+   "url": "https://sketchfab.com/3d-models/none-3a83d2c5793145cd945c9db25e999085",
+   "published": "2026-06-19T09:04:16.389453",
+   "thumb": "https://media.sketchfab.com/models/3a83d2c5793145cd945c9db25e999085/thumbnails/cf542803b3664c918d3fc332ce1cc730/c5bfdef6a0c7400597694bb4133a79aa.jpeg"
   },
   {
-   "uid": "a86c7dfae8a342b192a6c6774754d677",
-   "name": "Gonow Troy 500",
+   "uid": "467fcb1ea04a4742a9bece0bda881d02",
+   "name": "Tesla Cyber Truck",
    "license": "CC Attribution",
-   "faces": 1498026,
-   "user": "teenlin3",
-   "url": "https://sketchfab.com/3d-models/none-a86c7dfae8a342b192a6c6774754d677",
-   "published": "2026-06-22T19:10:37.361557",
-   "thumb": "https://media.sketchfab.com/models/a86c7dfae8a342b192a6c6774754d677/thumbnails/055dddbc166947b58628c852827b577b/770eb997d42f40e781b3ea2061c64b52.jpeg"
-  }
- ],
- "heavy duty pickup dually": [
-  {
-   "uid": "9999db4c789b4bdc8cefac20763dc1ee",
-   "name": "Foton Tunland Yutu 8",
-   "license": "CC Attribution",
-   "faces": 1499554,
-   "user": "teenlin3",
-   "url": "https://sketchfab.com/3d-models/none-9999db4c789b4bdc8cefac20763dc1ee",
-   "published": "2026-06-19T09:08:17.590823",
-   "thumb": "https://media.sketchfab.com/models/9999db4c789b4bdc8cefac20763dc1ee/thumbnails/3d23469340cc46f2aa87ab45bc6944ce/9f01da09fbc24388bacd11f20b9c1b43.jpeg"
+   "faces": 450476,
+   "user": "emanalhamed89",
+   "url": "https://sketchfab.com/3d-models/none-467fcb1ea04a4742a9bece0bda881d02",
+   "published": "2020-12-19T09:38:43.985227",
+   "thumb": "https://media.sketchfab.com/models/467fcb1ea04a4742a9bece0bda881d02/thumbnails/94d7d5ac99c2413dba282b86b9360232/45fa45d081974de691df27cb93d93ac7.jpeg"
   },
   {
-   "uid": "1ec505910d3041b2af843402abb0ff7a",
-   "name": "JAC T9EV",
+   "uid": "8ff216014ff242fe867e2ddae296fb2b",
+   "name": "Dodge Ram probe truck (with spikes)",
    "license": "CC Attribution",
-   "faces": 1498630,
-   "user": "teenlin3",
-   "url": "https://sketchfab.com/3d-models/none-1ec505910d3041b2af843402abb0ff7a",
-   "published": "2026-07-15T19:19:29.916620",
-   "thumb": "https://media.sketchfab.com/models/1ec505910d3041b2af843402abb0ff7a/thumbnails/082da7537dda4fef9ae07b565faf3cfb/79bdc7e5ad3d45bd8f15c7a1225201f8.jpeg"
+   "faces": 29613,
+   "user": "NetFlea5693",
+   "url": "https://sketchfab.com/3d-models/none-8ff216014ff242fe867e2ddae296fb2b",
+   "published": "2026-09-27T22:45:08.153373",
+   "thumb": "https://media.sketchfab.com/models/8ff216014ff242fe867e2ddae296fb2b/thumbnails/e7b9b17e959144db879441b8485c6a88/54635a387d29460797bb0c9b82d1f9ff.jpeg"
   },
   {
-   "uid": "6f972e81e0c7428da107a0d0b71c130b",
-   "name": "Mazda-bt-50 2006",
+   "uid": "61cca01afb58473a8bec3b48ca13213a",
+   "name": "American Truck Simulator South Dakota For PC",
    "license": "CC Attribution",
-   "faces": 1497386,
-   "user": "teenlin3",
-   "url": "https://sketchfab.com/3d-models/none-6f972e81e0c7428da107a0d0b71c130b",
-   "published": "2026-08-02T08:19:12.866728",
-   "thumb": "https://media.sketchfab.com/models/6f972e81e0c7428da107a0d0b71c130b/thumbnails/218608322d904daba6a3d990b1e5d802/6cc7c223e71b4c40a9d4ce2895fa0e21.jpeg"
+   "faces": 767110,
+   "user": "ClumsyQuelea2572",
+   "url": "https://sketchfab.com/3d-models/none-61cca01afb58473a8bec3b48ca13213a",
+   "published": "2026-09-25T21:29:10.093191",
+   "thumb": "https://media.sketchfab.com/models/61cca01afb58473a8bec3b48ca13213a/thumbnails/c8599c94ea7b4f8bb397cef8c87df6e5/3cc957da36be4844b232df7d28188c05.jpeg"
   },
   {
-   "uid": "a86c7dfae8a342b192a6c6774754d677",
-   "name": "Gonow Troy 500",
+   "uid": "3915fc9fd0e4458eaabbac234dd0e697",
+   "name": "MG EXTENDER 2025",
    "license": "CC Attribution",
-   "faces": 1498026,
+   "faces": 1499980,
    "user": "teenlin3",
-   "url": "https://sketchfab.com/3d-models/none-a86c7dfae8a342b192a6c6774754d677",
-   "published": "2026-06-22T19:10:37.361557",
-   "thumb": "https://media.sketchfab.com/models/a86c7dfae8a342b192a6c6774754d677/thumbnails/055dddbc166947b58628c852827b577b/770eb997d42f40e781b3ea2061c64b52.jpeg"
-  },
-  {
-   "uid": "d075161648954f7d92daf62b3be2c56c",
-   "name": "Great Wall Wingle",
-   "license": "CC Attribution",
-   "faces": 1500000,
-   "user": "teenlin3",
-   "url": "https://sketchfab.com/3d-models/none-d075161648954f7d92daf62b3be2c56c",
-   "published": "2026-07-05T14:33:34.254572",
-   "thumb": "https://media.sketchfab.com/models/d075161648954f7d92daf62b3be2c56c/thumbnails/b4c100f8a1134b86af0bb01b7a4d6cbc/507385b2b11645b0a6598b57fa6007c9.jpeg"
-  },
-  {
-   "uid": "bf5f9486cb504b0cbfb2e96ad4e91882",
-   "name": "Gonow GA200 2012",
-   "license": "CC Attribution",
-   "faces": 1475516,
-   "user": "teenlin3",
-   "url": "https://sketchfab.com/3d-models/none-bf5f9486cb504b0cbfb2e96ad4e91882",
-   "published": "2026-06-22T19:05:01.987969",
-   "thumb": "https://media.sketchfab.com/models/bf5f9486cb504b0cbfb2e96ad4e91882/thumbnails/4fb09272046d4412b0a4a66f60788372/13c8db07bafe428fbe907fb48df386d9.jpeg"
-  },
-  {
-   "uid": "1b1c7aca849c46cf83c1af5577f6a3a4",
-   "name": "Jac T8pro",
-   "license": "CC Attribution",
-   "faces": 1500000,
-   "user": "teenlin3",
-   "url": "https://sketchfab.com/3d-models/none-1b1c7aca849c46cf83c1af5577f6a3a4",
-   "published": "2026-07-15T19:10:44.818764",
-   "thumb": "https://media.sketchfab.com/models/1b1c7aca849c46cf83c1af5577f6a3a4/thumbnails/6091cb9654674e6897e6585fe425cc36/54357a189c8042528a12bfb7d2ecbd6b.jpeg"
+   "url": "https://sketchfab.com/3d-models/none-3915fc9fd0e4458eaabbac234dd0e697",
+   "published": "2026-08-02T09:20:19.028304",
+   "thumb": "https://media.sketchfab.com/models/3915fc9fd0e4458eaabbac234dd0e697/thumbnails/9bf78bf9e64846b692be8e49bfcae9ad/30b687f230f54e618cd00cd58b2c0561.jpeg"
   },
   {
    "uid": "b63b558870744a0fad06433b69e5794c",
@@ -384,6 +494,469 @@
    "thumb": "https://media.sketchfab.com/models/52f11029ad044337b03b32360e3a857d/thumbnails/33d9dced4068449794bf26dc2586d918/5af1ce8b97604595a58ab9d01eccffb0.jpeg"
   },
   {
+   "uid": "1b1c7aca849c46cf83c1af5577f6a3a4",
+   "name": "Jac T8pro",
+   "license": "CC Attribution",
+   "faces": 1500000,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-1b1c7aca849c46cf83c1af5577f6a3a4",
+   "published": "2026-07-15T19:10:44.818764",
+   "thumb": "https://media.sketchfab.com/models/1b1c7aca849c46cf83c1af5577f6a3a4/thumbnails/6091cb9654674e6897e6585fe425cc36/54357a189c8042528a12bfb7d2ecbd6b.jpeg"
+  }
+ ],
+ "pickup truck|cc0": {
+  "cursors": {
+   "next": null,
+   "previous": null
+  },
+  "next": null,
+  "previous": null,
+  "results": []
+ },
+ "pickup truck|by": [
+  {
+   "uid": "679354c151984747bb74310ec5af8995",
+   "name": "Low Poly Car - Chevrolet C10 Pickup 1963",
+   "license": "CC Attribution",
+   "faces": 16527,
+   "user": "roh3d",
+   "url": "https://sketchfab.com/3d-models/none-679354c151984747bb74310ec5af8995",
+   "published": "2021-09-18T14:27:11.949457",
+   "thumb": "https://media.sketchfab.com/models/679354c151984747bb74310ec5af8995/thumbnails/1c99cd8f789549509657f13e99c2a00f/12a75a3eeb80406f81237b5be3cb6456.jpeg"
+  },
+  {
+   "uid": "67beae18c3d24be68f9c8f0ec382d8e3",
+   "name": "Lightbody Lifted '85 - Low poly model",
+   "license": "CC Attribution",
+   "faces": 37407,
+   "user": "DanielZhabotinsky",
+   "url": "https://sketchfab.com/3d-models/none-67beae18c3d24be68f9c8f0ec382d8e3",
+   "published": "2020-10-13T08:16:15.034729",
+   "thumb": "https://media.sketchfab.com/models/67beae18c3d24be68f9c8f0ec382d8e3/thumbnails/d012befaf56c4510b84702f67c00cef3/a9afc87d9cd747d39119dbe48765539d.jpeg"
+  },
+  {
+   "uid": "47a361137a3749858d21b2ce8bcbe21e",
+   "name": "IRON HOWL V8",
+   "license": "CC Attribution",
+   "faces": 409113,
+   "user": "dark_igorek",
+   "url": "https://sketchfab.com/3d-models/none-47a361137a3749858d21b2ce8bcbe21e",
+   "published": "2025-08-25T14:04:38.435646",
+   "thumb": "https://media.sketchfab.com/models/47a361137a3749858d21b2ce8bcbe21e/thumbnails/b859b54af684403faee313854ec3ea76/9a6c72c52e9e4525b9516fe16998a731.jpeg"
+  },
+  {
+   "uid": "82bd37c5065040098fb0b86e07fcb959",
+   "name": "2022 Toyota Hilux",
+   "license": "CC Attribution",
+   "faces": 982566,
+   "user": "BHP3D",
+   "url": "https://sketchfab.com/3d-models/none-82bd37c5065040098fb0b86e07fcb959",
+   "published": "2024-03-01T11:19:42.215519",
+   "thumb": "https://media.sketchfab.com/models/82bd37c5065040098fb0b86e07fcb959/thumbnails/c13466e5d2d2406a9f39184a61996496/f15e9e94c3fa4257b5ccf6b750d7ca74.jpeg"
+  },
+  {
+   "uid": "30700a84311c4bea9ef722f0773ce92a",
+   "name": "Doutrive '78 - Low poly model",
+   "license": "CC Attribution",
+   "faces": 24585,
+   "user": "DanielZhabotinsky",
+   "url": "https://sketchfab.com/3d-models/none-30700a84311c4bea9ef722f0773ce92a",
+   "published": "2021-04-11T23:00:14.024273",
+   "thumb": "https://media.sketchfab.com/models/30700a84311c4bea9ef722f0773ce92a/thumbnails/537f7f03d2df49e999ab8d0a26e54584/312569fb83074b03a2d1ef32518234bb.jpeg"
+  },
+  {
+   "uid": "23708528454e43b58e02d78fd427c240",
+   "name": "ZOMBIE PICKUP TRUCK",
+   "license": "CC Attribution",
+   "faces": 9826,
+   "user": "seangorman",
+   "url": "https://sketchfab.com/3d-models/none-23708528454e43b58e02d78fd427c240",
+   "published": "2015-08-13T17:23:28",
+   "thumb": "https://media.sketchfab.com/models/23708528454e43b58e02d78fd427c240/thumbnails/2f1140e69b9643a887c86de35e84b958/1024.jpeg"
+  },
+  {
+   "uid": "b811ddeee5db4508b3815c64a9d6ab7e",
+   "name": "Rusty Old Truck (Free Raw Scan)",
+   "license": "CC Attribution",
+   "faces": 2500000,
+   "user": "kryik1023",
+   "url": "https://sketchfab.com/3d-models/none-b811ddeee5db4508b3815c64a9d6ab7e",
+   "published": "2021-09-28T08:12:18.129543",
+   "thumb": "https://media.sketchfab.com/models/b811ddeee5db4508b3815c64a9d6ab7e/thumbnails/afe746aa22864097b8ec205deaf175c4/d2dadbe3179d4ce6ab3f03aa5562fab1.jpeg"
+  },
+  {
+   "uid": "7b882dc2d7ed407689f8e851d5f8250f",
+   "name": "Hot Rod Pickup",
+   "license": "CC Attribution",
+   "faces": 531917,
+   "user": "kird3rf",
+   "url": "https://sketchfab.com/3d-models/none-7b882dc2d7ed407689f8e851d5f8250f",
+   "published": "2022-05-11T18:05:49.637173",
+   "thumb": "https://media.sketchfab.com/models/7b882dc2d7ed407689f8e851d5f8250f/thumbnails/3ab5fd07a6414da68fb72c77e3bfd877/a76ac13d885d495ea6f963607f7c9de8.jpeg"
+  },
+  {
+   "uid": "1986239266ee44c788fd6effe4055704",
+   "name": "1938 Vairogs V8 flatbed truck (Ford based)",
+   "license": "CC Attribution",
+   "faces": 36270,
+   "user": "robinmikart",
+   "url": "https://sketchfab.com/3d-models/none-1986239266ee44c788fd6effe4055704",
+   "published": "2022-08-04T21:43:01.278720",
+   "thumb": "https://media.sketchfab.com/models/1986239266ee44c788fd6effe4055704/thumbnails/3e41a49376f24745aae7b043c93bf239/5da99bde8aa045deaa6d229a47e0afbe.jpeg"
+  },
+  {
+   "uid": "e3ecbcbb25fa42e482d4f4bdf37ccaff",
+   "name": "Ford Model B Pickup (1932)",
+   "license": "CC Attribution",
+   "faces": 898008,
+   "user": "Voronin_37",
+   "url": "https://sketchfab.com/3d-models/none-e3ecbcbb25fa42e482d4f4bdf37ccaff",
+   "published": "2020-10-08T15:40:08.101303",
+   "thumb": "https://media.sketchfab.com/models/e3ecbcbb25fa42e482d4f4bdf37ccaff/thumbnails/c94d419c937f4615bdcc0cdbf1bf0486/58ab5ae76a3b4b77accfeafad8676923.jpeg"
+  },
+  {
+   "uid": "d3aca50a8f2b4917bb9f4ce2bf1ccfe5",
+   "name": "Lightbody '90 MD Utility - Low poly model",
+   "license": "CC Attribution",
+   "faces": 26606,
+   "user": "DanielZhabotinsky",
+   "url": "https://sketchfab.com/3d-models/none-d3aca50a8f2b4917bb9f4ce2bf1ccfe5",
+   "published": "2022-09-30T19:51:26.199365",
+   "thumb": "https://media.sketchfab.com/models/d3aca50a8f2b4917bb9f4ce2bf1ccfe5/thumbnails/e9358e96ef9d4dd98bbb0667b10568d1/fd63c732868d435ca7b2b7beaa1bb2ee.jpeg"
+  },
+  {
+   "uid": "657e71b3e2ad468196668e9c9df708fb",
+   "name": "Tesla Cybertruck",
+   "license": "CC Attribution",
+   "faces": 8287,
+   "user": "hashikemu",
+   "url": "https://sketchfab.com/3d-models/none-657e71b3e2ad468196668e9c9df708fb",
+   "published": "2019-11-23T17:23:36.060916",
+   "thumb": "https://media.sketchfab.com/models/657e71b3e2ad468196668e9c9df708fb/thumbnails/e34c3921f0cc401bad42bb9d319495ad/9ee634fac6e34d9a8cacdcbc4be6cafc.jpeg"
+  },
+  {
+   "uid": "47ddb2004dfe4d4ebeca59fc2200ad39",
+   "name": "VEHICLE - NISSAN DATSUN SUNNY TRUCK (B20)",
+   "license": "CC Attribution",
+   "faces": 5738,
+   "user": "thcyrax",
+   "url": "https://sketchfab.com/3d-models/none-47ddb2004dfe4d4ebeca59fc2200ad39",
+   "published": "2020-02-22T15:10:14.903436",
+   "thumb": "https://media.sketchfab.com/models/47ddb2004dfe4d4ebeca59fc2200ad39/thumbnails/0f024a6e77dd4c8392d1b32a94de551a/c5f8c51167bf42fabbb488beb799f8a0.jpeg"
+  },
+  {
+   "uid": "e93ac097ee9a46a4a9decca9aceed03c",
+   "name": "Ford Ranger Next-Gen 2023 Sport",
+   "license": "CC Attribution",
+   "faces": 793156,
+   "user": "Asadawut.Kaewma",
+   "url": "https://sketchfab.com/3d-models/none-e93ac097ee9a46a4a9decca9aceed03c",
+   "published": "2024-07-18T22:51:20.016637",
+   "thumb": "https://media.sketchfab.com/models/e93ac097ee9a46a4a9decca9aceed03c/thumbnails/310e229f7b724049ad2cde0b9ee54911/da1bf27d22634220a391816c044a2303.jpeg"
+  },
+  {
+   "uid": "2c2fcccdd96948aaa655f936aa325f0d",
+   "name": "Chevrolet S10",
+   "license": "CC Attribution",
+   "faces": 645282,
+   "user": "speedmodel",
+   "url": "https://sketchfab.com/3d-models/none-2c2fcccdd96948aaa655f936aa325f0d",
+   "published": "2021-08-22T20:04:30.336662",
+   "thumb": "https://media.sketchfab.com/models/2c2fcccdd96948aaa655f936aa325f0d/thumbnails/96c8076cab4c4bc38bc70611a1edd26f/20d10f9e4e554eabbddbfc8c5de88fa7.jpeg"
+  },
+  {
+   "uid": "e1654a399b9d448a9a7ce200410ac91d",
+   "name": "Carry Pickup | Suzuki | Game ready",
+   "license": "CC Attribution",
+   "faces": 23104,
+   "user": "by__Rx",
+   "url": "https://sketchfab.com/3d-models/none-e1654a399b9d448a9a7ce200410ac91d",
+   "published": "2023-10-11T07:08:07.023195",
+   "thumb": "https://media.sketchfab.com/models/e1654a399b9d448a9a7ce200410ac91d/thumbnails/1e1db099fef84e1cbdbd2d813592497b/4f8b48621fab4d84b6fa8a84e960fd99.jpeg"
+  },
+  {
+   "uid": "cb7640039e7a40679a53be705ebff50e",
+   "name": "Free Low Poly Vehicles Pack",
+   "license": "CC Attribution",
+   "faces": 39644,
+   "user": "rgsdev",
+   "url": "https://sketchfab.com/3d-models/none-cb7640039e7a40679a53be705ebff50e",
+   "published": "2022-07-12T15:59:09.000995",
+   "thumb": "https://media.sketchfab.com/models/cb7640039e7a40679a53be705ebff50e/thumbnails/d46fa26602844bf7bf53bfa3707f8047/5bed8bf00f3a4515b610a67d9c0de2b7.jpeg"
+  },
+  {
+   "uid": "41b3a5c0bc534817b3311c3736c403e6",
+   "name": "El Alamo '78 - Low Poly model",
+   "license": "CC Attribution",
+   "faces": 16172,
+   "user": "DanielZhabotinsky",
+   "url": "https://sketchfab.com/3d-models/none-41b3a5c0bc534817b3311c3736c403e6",
+   "published": "2025-02-27T01:26:57.263297",
+   "thumb": "https://media.sketchfab.com/models/41b3a5c0bc534817b3311c3736c403e6/thumbnails/8e421318c7e340db92b7a4cd9e1b1629/48d92b2f38fd4cd18a6f4ee5b650138c.jpeg"
+  },
+  {
+   "uid": "05ba9b63a093462885c1f034b3eff42a",
+   "name": "Abandoned Project Truck (Raw Scan)",
+   "license": "CC Attribution",
+   "faces": 2499999,
+   "user": "kryik1023",
+   "url": "https://sketchfab.com/3d-models/none-05ba9b63a093462885c1f034b3eff42a",
+   "published": "2019-06-27T10:44:03.037593",
+   "thumb": "https://media.sketchfab.com/models/05ba9b63a093462885c1f034b3eff42a/thumbnails/2b4c2f700f3e4f1795c998fd92a24e3d/07d10f0bc84840229fb6d42ef44b4bbb.jpeg"
+  },
+  {
+   "uid": "6c48c94be8974dc7a5932f697c0ba68f",
+   "name": "Conquer '89 Pickup - Low poly model",
+   "license": "CC Attribution",
+   "faces": 21130,
+   "user": "DanielZhabotinsky",
+   "url": "https://sketchfab.com/3d-models/none-6c48c94be8974dc7a5932f697c0ba68f",
+   "published": "2020-10-17T17:40:49.304375",
+   "thumb": "https://media.sketchfab.com/models/6c48c94be8974dc7a5932f697c0ba68f/thumbnails/2b4fa3fb1f0d4ae69da5646a01355751/4e4155a50fa24b9483067040f768e1c5.jpeg"
+  },
+  {
+   "uid": "652324cc8a974d3a9869ce2b0f3beaaa",
+   "name": "2019 Chevrolet Silverado Trail Boss Z71",
+   "license": "CC Attribution",
+   "faces": 479112,
+   "user": "ddiaz-design",
+   "url": "https://sketchfab.com/3d-models/none-652324cc8a974d3a9869ce2b0f3beaaa",
+   "published": "2024-10-28T17:16:40.676829",
+   "thumb": "https://media.sketchfab.com/models/652324cc8a974d3a9869ce2b0f3beaaa/thumbnails/9025c6215fb44900ad533662fa73ebe0/c695fedf6bb74e58a017a7e6d9121fa8.jpeg"
+  },
+  {
+   "uid": "8168ee85cf044d7ab0f7b5164da98460",
+   "name": "Lowpoly Ford F100 - No Textures",
+   "license": "CC Attribution",
+   "faces": 7540,
+   "user": "barbo-autos",
+   "url": "https://sketchfab.com/3d-models/none-8168ee85cf044d7ab0f7b5164da98460",
+   "published": "2020-06-10T18:42:43.491303",
+   "thumb": "https://media.sketchfab.com/models/8168ee85cf044d7ab0f7b5164da98460/thumbnails/6cb38d6f6c4e49fa95959937bdf86366/3c74ac9dc22347d888012d0a8d6d5b55.jpeg"
+  },
+  {
+   "uid": "8a27349f103d47ca924d4a6ecdeddb73",
+   "name": "C10-Monster Truck and Pickup",
+   "license": "CC Attribution",
+   "faces": 147773,
+   "user": "Rysky",
+   "url": "https://sketchfab.com/3d-models/none-8a27349f103d47ca924d4a6ecdeddb73",
+   "published": "2021-12-22T19:35:55.273319",
+   "thumb": "https://media.sketchfab.com/models/8a27349f103d47ca924d4a6ecdeddb73/thumbnails/cb122f29c3014aec9c6ab7ff4a5d9c7e/28f87b6be8194fdb9f971071b2515f9e.jpeg"
+  },
+  {
+   "uid": "a6681649d203483c95239c4b73157697",
+   "name": "2018 Ford Everest/Endeavour",
+   "license": "CC Attribution",
+   "faces": 212963,
+   "user": "BHP3D",
+   "url": "https://sketchfab.com/3d-models/none-a6681649d203483c95239c4b73157697",
+   "published": "2024-05-28T10:31:15.807730",
+   "thumb": "https://media.sketchfab.com/models/a6681649d203483c95239c4b73157697/thumbnails/07313a0abbfe4306ad4d1ac65cc3fbde/88c6c329934f46cc9edda43470f0c6df.jpeg"
+  }
+ ],
+ "crew cab pickup|cc0": {
+  "cursors": {
+   "next": null,
+   "previous": null
+  },
+  "next": null,
+  "previous": null,
+  "results": []
+ },
+ "crew cab pickup|by": [
+  {
+   "uid": "806823e733684593b90ac6fac6e396ca",
+   "name": "2016-nissan-titan-xd-crew-cab-pro-4x",
+   "license": "CC Attribution",
+   "faces": 52382,
+   "user": "tangwang920",
+   "url": "https://sketchfab.com/3d-models/none-806823e733684593b90ac6fac6e396ca",
+   "published": "2026-08-25T01:16:22.210318",
+   "thumb": "https://media.sketchfab.com/models/806823e733684593b90ac6fac6e396ca/thumbnails/118d22b8ebc244fc8dc766a8ced545f7/b676baec43b148df988396add6d76d92.jpeg"
+  },
+  {
+   "uid": "420336bfebe249028420806f6104707e",
+   "name": "White Crew-Cab Pickup",
+   "license": "CC Attribution",
+   "faces": 1589066,
+   "user": "Ron.Frazier",
+   "url": "https://sketchfab.com/3d-models/none-420336bfebe249028420806f6104707e",
+   "published": "2026-02-28T06:04:43.800492",
+   "thumb": "https://media.sketchfab.com/thumbnails/4c57687b657445e1b46c83b35e494ad4/1024.jpg"
+  }
+ ],
+ "heavy duty pickup|cc0": {
+  "cursors": {
+   "next": null,
+   "previous": null
+  },
+  "next": null,
+  "previous": null,
+  "results": []
+ },
+ "heavy duty pickup|by": [
+  {
+   "uid": "2a3afc6780614a819fb575fee959b3ab",
+   "name": "American pickup truck",
+   "license": "CC Attribution",
+   "faces": 686495,
+   "user": "local.yany",
+   "url": "https://sketchfab.com/3d-models/none-2a3afc6780614a819fb575fee959b3ab",
+   "published": "2024-07-10T04:59:58.635758",
+   "thumb": "https://media.sketchfab.com/models/2a3afc6780614a819fb575fee959b3ab/thumbnails/7ec78dfcd92d43908d563a273429e497/8428c56e2a994a8982fc1579220630ae.jpeg"
+  },
+  {
+   "uid": "8a7c14358d59411aba2de42358948cde",
+   "name": "Brothers Dodge Gaz Station-140",
+   "license": "CC Attribution",
+   "faces": 98239,
+   "user": "TG13730",
+   "url": "https://sketchfab.com/3d-models/none-8a7c14358d59411aba2de42358948cde",
+   "published": "2023-10-13T13:29:46.373480",
+   "thumb": "https://media.sketchfab.com/models/8a7c14358d59411aba2de42358948cde/thumbnails/998c2bf1fff6429a81db19e22e9a9ead/45094e048a8348ec8b854cd5a3ae5ea4.jpeg"
+  },
+  {
+   "uid": "0fb040c349a24defadaa9ab9f0cb5f22",
+   "name": "gmc sierra 2500 hd double cab standard box",
+   "license": "CC Attribution",
+   "faces": 43608,
+   "user": "amogusstrikesback2",
+   "url": "https://sketchfab.com/3d-models/none-0fb040c349a24defadaa9ab9f0cb5f22",
+   "published": "2026-10-02T16:11:32.911790",
+   "thumb": "https://media.sketchfab.com/models/0fb040c349a24defadaa9ab9f0cb5f22/thumbnails/b316689aa07e453db6c861a32210740a/267210959f0a47e0927e770ffc25885b.jpeg"
+  },
+  {
+   "uid": "806823e733684593b90ac6fac6e396ca",
+   "name": "2016-nissan-titan-xd-crew-cab-pro-4x",
+   "license": "CC Attribution",
+   "faces": 52382,
+   "user": "tangwang920",
+   "url": "https://sketchfab.com/3d-models/none-806823e733684593b90ac6fac6e396ca",
+   "published": "2026-08-25T01:16:22.210318",
+   "thumb": "https://media.sketchfab.com/models/806823e733684593b90ac6fac6e396ca/thumbnails/118d22b8ebc244fc8dc766a8ced545f7/b676baec43b148df988396add6d76d92.jpeg"
+  },
+  {
+   "uid": "9999db4c789b4bdc8cefac20763dc1ee",
+   "name": "Foton Tunland Yutu 8",
+   "license": "CC Attribution",
+   "faces": 1499554,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-9999db4c789b4bdc8cefac20763dc1ee",
+   "published": "2026-06-19T09:08:17.590823",
+   "thumb": "https://media.sketchfab.com/models/9999db4c789b4bdc8cefac20763dc1ee/thumbnails/3d23469340cc46f2aa87ab45bc6944ce/9f01da09fbc24388bacd11f20b9c1b43.jpeg"
+  },
+  {
+   "uid": "8b6d967fca8e49e093953225e9ff0f57",
+   "name": "Mitsubishi L200 1995",
+   "license": "CC Attribution",
+   "faces": 1500004,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-8b6d967fca8e49e093953225e9ff0f57",
+   "published": "2026-08-03T08:09:50.384828",
+   "thumb": "https://media.sketchfab.com/models/8b6d967fca8e49e093953225e9ff0f57/thumbnails/6b04ce13b7744485a6a5faef7656d230/894fb9f9bb6e433db650867955c26e79.jpeg"
+  },
+  {
+   "uid": "9e8f443c22884bcb9337be6a94501709",
+   "name": "Mitsubishi L200 2004",
+   "license": "CC Attribution",
+   "faces": 1499948,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-9e8f443c22884bcb9337be6a94501709",
+   "published": "2026-08-03T06:37:14.634907",
+   "thumb": "https://media.sketchfab.com/models/9e8f443c22884bcb9337be6a94501709/thumbnails/1bb618e626b842a2bac5bd918aaf5284/3968f89b40a94e58b7bd3a056ae506e7.jpeg"
+  },
+  {
+   "uid": "6f972e81e0c7428da107a0d0b71c130b",
+   "name": "Mazda-bt-50 2006",
+   "license": "CC Attribution",
+   "faces": 1497386,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-6f972e81e0c7428da107a0d0b71c130b",
+   "published": "2026-08-02T08:19:12.866728",
+   "thumb": "https://media.sketchfab.com/models/6f972e81e0c7428da107a0d0b71c130b/thumbnails/218608322d904daba6a3d990b1e5d802/6cc7c223e71b4c40a9d4ce2895fa0e21.jpeg"
+  },
+  {
+   "uid": "1ec505910d3041b2af843402abb0ff7a",
+   "name": "JAC T9EV",
+   "license": "CC Attribution",
+   "faces": 1498630,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-1ec505910d3041b2af843402abb0ff7a",
+   "published": "2026-07-15T19:19:29.916620",
+   "thumb": "https://media.sketchfab.com/models/1ec505910d3041b2af843402abb0ff7a/thumbnails/082da7537dda4fef9ae07b565faf3cfb/79bdc7e5ad3d45bd8f15c7a1225201f8.jpeg"
+  },
+  {
+   "uid": "3a9c2ebb42474e989b60a87023cebff9",
+   "name": "Monster Truck",
+   "license": "CC Attribution",
+   "faces": 4735,
+   "user": "rudransh17feb",
+   "url": "https://sketchfab.com/3d-models/none-3a9c2ebb42474e989b60a87023cebff9",
+   "published": "2025-10-19T06:54:09.237869",
+   "thumb": "https://media.sketchfab.com/models/3a9c2ebb42474e989b60a87023cebff9/thumbnails/9ff1dbbf1f2344ea8bdfc5b5ca46e0cf/95c34dd6c0234716868d6e0d923a2d98.jpeg"
+  },
+  {
+   "uid": "7592a873e30542beb0b5bef4d22ac29d",
+   "name": "SSANGYONG Musso 2020",
+   "license": "CC Attribution",
+   "faces": 1499760,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-7592a873e30542beb0b5bef4d22ac29d",
+   "published": "2026-08-29T09:21:54.593858",
+   "thumb": "https://media.sketchfab.com/models/7592a873e30542beb0b5bef4d22ac29d/thumbnails/f16184c806f54bcb9f5c2691a048fc61/7f927d4e1f1b421f8025c1d260cc6f85.jpeg"
+  },
+  {
+   "uid": "4b029ef4dce2432fbb17b45db0f37e4d",
+   "name": "KGM Musso 2026",
+   "license": "CC Attribution",
+   "faces": 1499876,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-4b029ef4dce2432fbb17b45db0f37e4d",
+   "published": "2026-08-29T08:45:16.917008",
+   "thumb": "https://media.sketchfab.com/models/4b029ef4dce2432fbb17b45db0f37e4d/thumbnails/053a027f611548b486b0815fd1bc3f6a/0324f7bee4fb4ee9a36fda91257ce12e.jpeg"
+  },
+  {
+   "uid": "622f8795f2a94aba917496f49ff864bc",
+   "name": "Peugeot Landtrek",
+   "license": "CC Attribution",
+   "faces": 1499760,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-622f8795f2a94aba917496f49ff864bc",
+   "published": "2026-08-20T15:25:53.104286",
+   "thumb": "https://media.sketchfab.com/models/622f8795f2a94aba917496f49ff864bc/thumbnails/156e6d4978e34159b3ad3229b832ab72/edb98387e5574811851f291f0f3329c8.jpeg"
+  },
+  {
+   "uid": "5cd704f6a51a453680d612aa8f37a0b9",
+   "name": "Zhongxing Grand Tiger",
+   "license": "CC Attribution",
+   "faces": 1498958,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-5cd704f6a51a453680d612aa8f37a0b9",
+   "published": "2026-08-14T19:51:01.817241",
+   "thumb": "https://media.sketchfab.com/models/5cd704f6a51a453680d612aa8f37a0b9/thumbnails/4604b5bcc06d491c87a6aaff0d9fff12/b4130165f3af43e59597500b8864a4e5.jpeg"
+  },
+  {
+   "uid": "9ed7b5052a434154b7cfb06f77eb00db",
+   "name": "Deer Pickup",
+   "license": "CC Attribution",
+   "faces": 1498592,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-9ed7b5052a434154b7cfb06f77eb00db",
+   "published": "2026-08-14T09:27:57.659868",
+   "thumb": "https://media.sketchfab.com/models/9ed7b5052a434154b7cfb06f77eb00db/thumbnails/aecdf3a295034670a4835fb50ff5ea0c/3f0e400ed6214d42a7e03332efcc594f.jpeg"
+  },
+  {
+   "uid": "ea590bf655164045abe23e69273b2dc6",
+   "name": "Nissan Titan 2008",
+   "license": "CC Attribution",
+   "faces": 499796,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-ea590bf655164045abe23e69273b2dc6",
+   "published": "2026-08-08T15:11:14.371658",
+   "thumb": "https://media.sketchfab.com/models/ea590bf655164045abe23e69273b2dc6/thumbnails/29c2a66829d64c008b5fb0f3823f3218/21e3eca137d0413ea8e0761639febc25.jpeg"
+  },
+  {
    "uid": "3915fc9fd0e4458eaabbac234dd0e697",
    "name": "MG EXTENDER 2025",
    "license": "CC Attribution",
@@ -392,6 +965,418 @@
    "url": "https://sketchfab.com/3d-models/none-3915fc9fd0e4458eaabbac234dd0e697",
    "published": "2026-08-02T09:20:19.028304",
    "thumb": "https://media.sketchfab.com/models/3915fc9fd0e4458eaabbac234dd0e697/thumbnails/9bf78bf9e64846b692be8e49bfcae9ad/30b687f230f54e618cd00cd58b2c0561.jpeg"
+  },
+  {
+   "uid": "b63b558870744a0fad06433b69e5794c",
+   "name": "MG EXTENDER 2020",
+   "license": "CC Attribution",
+   "faces": 1499196,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-b63b558870744a0fad06433b69e5794c",
+   "published": "2026-08-02T09:14:56.220804",
+   "thumb": "https://media.sketchfab.com/models/b63b558870744a0fad06433b69e5794c/thumbnails/fa983f68c4a04dd1b967ab85711211a3/de3ef96910d64a5990d94f0e9b819574.jpeg"
+  },
+  {
+   "uid": "52f11029ad044337b03b32360e3a857d",
+   "name": "Mazda BT-50 2024",
+   "license": "CC Attribution",
+   "faces": 1498384,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-52f11029ad044337b03b32360e3a857d",
+   "published": "2026-08-02T07:26:32.198821",
+   "thumb": "https://media.sketchfab.com/models/52f11029ad044337b03b32360e3a857d/thumbnails/33d9dced4068449794bf26dc2586d918/5af1ce8b97604595a58ab9d01eccffb0.jpeg"
+  },
+  {
+   "uid": "a1b606e72f8d432588884a9f9ce5b920",
+   "name": "Mazda Bongo Pick Up",
+   "license": "CC Attribution",
+   "faces": 1498960,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-a1b606e72f8d432588884a9f9ce5b920",
+   "published": "2026-08-02T07:07:30.835386",
+   "thumb": "https://media.sketchfab.com/models/a1b606e72f8d432588884a9f9ce5b920/thumbnails/e6dc881d58db45caa7edded70a0278f0/43fc5ae81fdb407bb376a25402a27b42.jpeg"
+  },
+  {
+   "uid": "1b1c7aca849c46cf83c1af5577f6a3a4",
+   "name": "Jac T8pro",
+   "license": "CC Attribution",
+   "faces": 1500000,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-1b1c7aca849c46cf83c1af5577f6a3a4",
+   "published": "2026-07-15T19:10:44.818764",
+   "thumb": "https://media.sketchfab.com/models/1b1c7aca849c46cf83c1af5577f6a3a4/thumbnails/6091cb9654674e6897e6585fe425cc36/54357a189c8042528a12bfb7d2ecbd6b.jpeg"
+  },
+  {
+   "uid": "517544ef8d174c36ae6c86641d8c5f5c",
+   "name": "2013 ISUZU D-MAX",
+   "license": "CC Attribution",
+   "faces": 1500000,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-517544ef8d174c36ae6c86641d8c5f5c",
+   "published": "2026-07-12T15:14:37.385783",
+   "thumb": "https://media.sketchfab.com/models/517544ef8d174c36ae6c86641d8c5f5c/thumbnails/0bab943a7d454111b23833e4338bc276/2f684dc0c6de46dbbc30d383bb733243.jpeg"
+  },
+  {
+   "uid": "d075161648954f7d92daf62b3be2c56c",
+   "name": "Great Wall Wingle",
+   "license": "CC Attribution",
+   "faces": 1500000,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-d075161648954f7d92daf62b3be2c56c",
+   "published": "2026-07-05T14:33:34.254572",
+   "thumb": "https://media.sketchfab.com/models/d075161648954f7d92daf62b3be2c56c/thumbnails/b4c100f8a1134b86af0bb01b7a4d6cbc/507385b2b11645b0a6598b57fa6007c9.jpeg"
+  },
+  {
+   "uid": "a86c7dfae8a342b192a6c6774754d677",
+   "name": "Gonow Troy 500",
+   "license": "CC Attribution",
+   "faces": 1498026,
+   "user": "teenlin3",
+   "url": "https://sketchfab.com/3d-models/none-a86c7dfae8a342b192a6c6774754d677",
+   "published": "2026-06-22T19:10:37.361557",
+   "thumb": "https://media.sketchfab.com/models/a86c7dfae8a342b192a6c6774754d677/thumbnails/055dddbc166947b58628c852827b577b/770eb997d42f40e781b3ea2061c64b52.jpeg"
+  }
+ ],
+ "lifted truck|cc0": {
+  "cursors": {
+   "next": null,
+   "previous": null
+  },
+  "next": null,
+  "previous": null,
+  "results": []
+ },
+ "lifted truck|by": [
+  {
+   "uid": "67beae18c3d24be68f9c8f0ec382d8e3",
+   "name": "Lightbody Lifted '85 - Low poly model",
+   "license": "CC Attribution",
+   "faces": 37407,
+   "user": "DanielZhabotinsky",
+   "url": "https://sketchfab.com/3d-models/none-67beae18c3d24be68f9c8f0ec382d8e3",
+   "published": "2020-10-13T08:16:15.034729",
+   "thumb": "https://media.sketchfab.com/models/67beae18c3d24be68f9c8f0ec382d8e3/thumbnails/d012befaf56c4510b84702f67c00cef3/a9afc87d9cd747d39119dbe48765539d.jpeg"
+  },
+  {
+   "uid": "900fcf289b1b4c3cbc7f595684ca033a",
+   "name": "Subway Bar",
+   "license": "CC Attribution",
+   "faces": 624671,
+   "user": "hippostance",
+   "url": "https://sketchfab.com/3d-models/none-900fcf289b1b4c3cbc7f595684ca033a",
+   "published": "2019-11-04T07:39:52.618055",
+   "thumb": "https://media.sketchfab.com/models/900fcf289b1b4c3cbc7f595684ca033a/thumbnails/29c7d0db279c4c368bf7891e2af4cd07/d7350a6cd5794f16bb4a69ed68d9cf27.jpeg"
+  },
+  {
+   "uid": "dcd9c8edd2cd4ed3bee650a82e3f091d",
+   "name": "Construction Equipment LowPoly Free 3d models",
+   "license": "CC Attribution",
+   "faces": 1615627,
+   "user": "gigabate",
+   "url": "https://sketchfab.com/3d-models/none-dcd9c8edd2cd4ed3bee650a82e3f091d",
+   "published": "2021-12-25T07:59:45.535057",
+   "thumb": "https://media.sketchfab.com/models/dcd9c8edd2cd4ed3bee650a82e3f091d/thumbnails/36c131c4476e4eac87cc24d10196eb37/88b13e524b4e4f6aa94f9e0f88297860.jpeg"
+  },
+  {
+   "uid": "fbf1767c4c3a450caa59c6431af79263",
+   "name": "Rancher '80 Lifted - Low Poly model",
+   "license": "CC Attribution",
+   "faces": 18763,
+   "user": "DanielZhabotinsky",
+   "url": "https://sketchfab.com/3d-models/none-fbf1767c4c3a450caa59c6431af79263",
+   "published": "2025-04-09T23:49:37.934812",
+   "thumb": "https://media.sketchfab.com/models/fbf1767c4c3a450caa59c6431af79263/thumbnails/04cc2d4af01041b9a779deee69da78b6/c9eba807892749909b2917f24d4f1bb1.jpeg"
+  },
+  {
+   "uid": "21d0c35687894e3aa2ee2814da21fcf2",
+   "name": "Autocar McNeilus Pacific Front Load Refuse Truck",
+   "license": "CC Attribution",
+   "faces": 47777,
+   "user": "Trashbulldogproductions",
+   "url": "https://sketchfab.com/3d-models/none-21d0c35687894e3aa2ee2814da21fcf2",
+   "published": "2022-02-09T05:11:54.521215",
+   "thumb": "https://media.sketchfab.com/models/21d0c35687894e3aa2ee2814da21fcf2/thumbnails/cab9193255d14324bf3bd1cd801b2b6a/e4a910fcebb749c5b921cb5f671d8a95.jpeg"
+  },
+  {
+   "uid": "1c090260738847c68e045e6d3f16a93e",
+   "name": "Lift Truck",
+   "license": "CC Attribution",
+   "faces": 37868,
+   "user": "aspiresilence",
+   "url": "https://sketchfab.com/3d-models/none-1c090260738847c68e045e6d3f16a93e",
+   "published": "2021-03-01T16:37:00.623171",
+   "thumb": "https://media.sketchfab.com/models/1c090260738847c68e045e6d3f16a93e/thumbnails/73016e69f803415bb00c8a0c050fd3bf/843c9757ba424f6b8fba1220f8ca61ae.jpeg"
+  },
+  {
+   "uid": "0c177a1dd498462d8de06b846bb81003",
+   "name": "Mini truck's Lifting Machine",
+   "license": "CC Attribution",
+   "faces": 9674,
+   "user": "roy.3dartist",
+   "url": "https://sketchfab.com/3d-models/none-0c177a1dd498462d8de06b846bb81003",
+   "published": "2022-08-26T10:59:59.885988",
+   "thumb": "https://media.sketchfab.com/models/0c177a1dd498462d8de06b846bb81003/thumbnails/3aa1e684cbb7458aa435cac179c1a639/a8a075b8c3ed4777bf63062536d54712.jpeg"
+  },
+  {
+   "uid": "286cb8ba408547b9b5290e543a01214d",
+   "name": "[XYZ HW] Details - Lift Truck",
+   "license": "CC Attribution",
+   "faces": 39787,
+   "user": "russian_kOndr",
+   "url": "https://sketchfab.com/3d-models/none-286cb8ba408547b9b5290e543a01214d",
+   "published": "2021-11-22T14:29:08.984132",
+   "thumb": "https://media.sketchfab.com/models/286cb8ba408547b9b5290e543a01214d/thumbnails/440bece217c44296ae9ff03b6d9a6045/85c81caf098249faa868f13a7bcc84c7.jpeg"
+  },
+  {
+   "uid": "c999333c40c54b50ac2e33fefc3df62e",
+   "name": "Volvo WXLL Heil Front Load Refuse Truck",
+   "license": "CC Attribution",
+   "faces": 65408,
+   "user": "Trashbulldogproductions",
+   "url": "https://sketchfab.com/3d-models/none-c999333c40c54b50ac2e33fefc3df62e",
+   "published": "2022-03-17T06:02:51.094119",
+   "thumb": "https://media.sketchfab.com/models/c999333c40c54b50ac2e33fefc3df62e/thumbnails/02fdb88c2854481fbbc905fbdc6701dd/df5f74cecbb745e0b1ec8ec1aedf8e1b.jpeg"
+  },
+  {
+   "uid": "b5d7780cefb744b684bdf6c802d1474c",
+   "name": "Crawler crane 2",
+   "license": "CC Attribution",
+   "faces": 1026580,
+   "user": "neominigan",
+   "url": "https://sketchfab.com/3d-models/none-b5d7780cefb744b684bdf6c802d1474c",
+   "published": "2021-03-16T15:34:31.696778",
+   "thumb": "https://media.sketchfab.com/models/b5d7780cefb744b684bdf6c802d1474c/thumbnails/aa812a7ca315484f8b642def8b7cfcfe/b0ec2b68a9034a7c93e379c46b7216f9.jpeg"
+  },
+  {
+   "uid": "65e2f7b0452046be8ee948b49ee17ef4",
+   "name": "Dumpster",
+   "license": "CC Attribution",
+   "faces": 4944,
+   "user": "Sargone",
+   "url": "https://sketchfab.com/3d-models/none-65e2f7b0452046be8ee948b49ee17ef4",
+   "published": "2021-12-02T19:20:48.414724",
+   "thumb": "https://media.sketchfab.com/models/65e2f7b0452046be8ee948b49ee17ef4/thumbnails/995471af2de04bbd92dbdcf7293b244d/5c106210ee0c466681114f0ed497a003.jpeg"
+  },
+  {
+   "uid": "9b06f882a53742d8b17f7999bbbfba26",
+   "name": "STILL Fork Lift Truck",
+   "license": "CC Attribution",
+   "faces": 112186,
+   "user": "jpo1703",
+   "url": "https://sketchfab.com/3d-models/none-9b06f882a53742d8b17f7999bbbfba26",
+   "published": "2017-11-28T18:10:59.449385",
+   "thumb": "https://media.sketchfab.com/models/9b06f882a53742d8b17f7999bbbfba26/thumbnails/5be4cf7401104bf198f55299d7dd9367/1920x1080.jpeg"
+  },
+  {
+   "uid": "052ebe6d108c4c43a24adab765e32c36",
+   "name": "The Screaming Banshee",
+   "license": "CC Attribution",
+   "faces": 250000,
+   "user": "stiky",
+   "url": "https://sketchfab.com/3d-models/none-052ebe6d108c4c43a24adab765e32c36",
+   "published": "2018-03-26T02:40:04.040906",
+   "thumb": "https://media.sketchfab.com/models/052ebe6d108c4c43a24adab765e32c36/thumbnails/85d2f5f823444524afe3d6dd19729cf7/28b30145dc744442bde98b3bf0d76f63.jpeg"
+  },
+  {
+   "uid": "880c0ede41c14cf4a873a8fa4a17f508",
+   "name": "Crawler crane",
+   "license": "CC Attribution",
+   "faces": 1086677,
+   "user": "neominigan",
+   "url": "https://sketchfab.com/3d-models/none-880c0ede41c14cf4a873a8fa4a17f508",
+   "published": "2021-03-01T14:10:34.919559",
+   "thumb": "https://media.sketchfab.com/models/880c0ede41c14cf4a873a8fa4a17f508/thumbnails/75eea4e753c64e86be1a87c2753d6b28/74e16e37d00d4d4a9d03733ec466c74a.jpeg"
+  },
+  {
+   "uid": "3d1ae167ec864f1f8f769a3d6458c921",
+   "name": "24-7 Recovery Service Truck",
+   "license": "CC Attribution",
+   "faces": 2766575,
+   "user": "zumaidi",
+   "url": "https://sketchfab.com/3d-models/none-3d1ae167ec864f1f8f769a3d6458c921",
+   "published": "2021-09-05T01:37:22.499272",
+   "thumb": "https://media.sketchfab.com/models/3d1ae167ec864f1f8f769a3d6458c921/thumbnails/96b33211f0f7421da0ec396c8fb06a88/0112d39817fa4575aea8196a535756eb.jpeg"
+  },
+  {
+   "uid": "afc4479eaf99423d9e411cbc040e8ac4",
+   "name": "Ford F-150 Replica - Kerbal Space Program",
+   "license": "CC Attribution",
+   "faces": 29000,
+   "user": "pandoraskitten",
+   "url": "https://sketchfab.com/3d-models/none-afc4479eaf99423d9e411cbc040e8ac4",
+   "published": "2015-08-15T18:12:03",
+   "thumb": "https://media.sketchfab.com/models/afc4479eaf99423d9e411cbc040e8ac4/thumbnails/e02e5871c18b4d19956021ab55fbdab2/1024x576.jpeg"
+  },
+  {
+   "uid": "aa341ec0d5714a6cba61b5708f820259",
+   "name": "AGP-22.04",
+   "license": "CC Attribution",
+   "faces": 47267,
+   "user": "hans1240",
+   "url": "https://sketchfab.com/3d-models/none-aa341ec0d5714a6cba61b5708f820259",
+   "published": "2025-09-27T21:46:44.168740",
+   "thumb": "https://media.sketchfab.com/models/aa341ec0d5714a6cba61b5708f820259/thumbnails/f6d940462a11443dbdedbd168820c99c/d65b48ac0c0a4358b9fdb84472b35e85.jpeg"
+  },
+  {
+   "uid": "315935a38a8e435fb6d7cbe1d5922c19",
+   "name": "Haflinger",
+   "license": "CC Attribution",
+   "faces": 886363,
+   "user": "agt14032013",
+   "url": "https://sketchfab.com/3d-models/none-315935a38a8e435fb6d7cbe1d5922c19",
+   "published": "2024-07-04T07:48:53.451639",
+   "thumb": "https://media.sketchfab.com/models/315935a38a8e435fb6d7cbe1d5922c19/thumbnails/150e7ab8b34c426fb7b77f83907c4dde/83911c99d60c4f98b9d5549709204131.jpeg"
+  },
+  {
+   "uid": "c02eb6f436074d62a6d24ac8dc79f04b",
+   "name": "Patriot Launcher (MAN 8x8) with PAC-2 Missiles",
+   "license": "CC Attribution",
+   "faces": 165598,
+   "user": "xFORTUNAx",
+   "url": "https://sketchfab.com/3d-models/none-c02eb6f436074d62a6d24ac8dc79f04b",
+   "published": "2026-11-02T13:19:59.520200",
+   "thumb": "https://media.sketchfab.com/models/c02eb6f436074d62a6d24ac8dc79f04b/thumbnails/523b1ab083bf4d0d917827ba2f6ca2b3/d46c9d18e15d4557a85e934a74472adb.jpeg"
+  },
+  {
+   "uid": "000e34557533481ea71dac09ee7304c6",
+   "name": "_Highly_dump truck detailed_3D_m_0916111454_text",
+   "license": "CC Attribution",
+   "faces": 1340960,
+   "user": "mohamed.salaah880",
+   "url": "https://sketchfab.com/3d-models/none-000e34557533481ea71dac09ee7304c6",
+   "published": "2025-09-16T15:24:00.426391",
+   "thumb": "https://media.sketchfab.com/models/000e34557533481ea71dac09ee7304c6/thumbnails/ec7a8946b8774b0d92f585eb271901c2/775aa02715254a708c7e82fd064502e7.jpeg"
+  },
+  {
+   "uid": "25a871b48807456fbaf531470141caf3",
+   "name": "Warehouse Reach Truck 3D Scan",
+   "license": "CC Attribution",
+   "faces": 400054,
+   "user": "cygnos",
+   "url": "https://sketchfab.com/3d-models/none-25a871b48807456fbaf531470141caf3",
+   "published": "2024-12-23T22:30:11.782750",
+   "thumb": "https://media.sketchfab.com/models/25a871b48807456fbaf531470141caf3/thumbnails/47e38c553df042d888ae8773b6039201/f90932419b5e45da8003d7f6c64a9963.jpeg"
+  },
+  {
+   "uid": "4cccb7a9076441718416e5708eb2f86a",
+   "name": "Lift truck Toy",
+   "license": "CC Attribution",
+   "faces": 42654,
+   "user": "Sierra_Wild",
+   "url": "https://sketchfab.com/3d-models/none-4cccb7a9076441718416e5708eb2f86a",
+   "published": "2024-04-14T20:35:59.631568",
+   "thumb": "https://media.sketchfab.com/models/4cccb7a9076441718416e5708eb2f86a/thumbnails/5c78fa330ef948bebeacb805064e6b50/b64a97ab678c4ffcbe009a360f94a67c.jpeg"
+  },
+  {
+   "uid": "d0a000375ab143d08095dbcd8832f04b",
+   "name": "Forklift \u0412\u0438\u043b\u043e\u0447\u043d\u044b\u0439 \u043f\u043e\u0433\u0440\u0443\u0437\u0447\u0438\u043a",
+   "license": "CC Attribution",
+   "faces": 2482,
+   "user": "smirnov-mn",
+   "url": "https://sketchfab.com/3d-models/none-d0a000375ab143d08095dbcd8832f04b",
+   "published": "2024-05-09T15:16:32.190406",
+   "thumb": "https://media.sketchfab.com/models/d0a000375ab143d08095dbcd8832f04b/thumbnails/4100002b80304e698ad27a8793a70a78/be14f818d04341deb5bb7fd240fcd545.jpeg"
+  },
+  {
+   "uid": "a271caba3887482596949d7a28820d80",
+   "name": "Pallet EPAL 1",
+   "license": "CC Attribution",
+   "faces": 313258,
+   "user": "obengmetalik",
+   "url": "https://sketchfab.com/3d-models/none-a271caba3887482596949d7a28820d80",
+   "published": "2023-03-03T16:20:57.858054",
+   "thumb": "https://media.sketchfab.com/models/a271caba3887482596949d7a28820d80/thumbnails/5502b2f7578b4c6db31c810b131bcc9f/25c1cbde912b4e6482ebdf87ee77db6b.jpeg"
+  }
+ ],
+ "generic pickup|cc0": {
+  "cursors": {
+   "next": null,
+   "previous": null
+  },
+  "next": null,
+  "previous": null,
+  "results": []
+ },
+ "generic pickup|by": [
+  {
+   "uid": "20f9af9b8a404d5cb022ac6fe87f21f5",
+   "name": "Generic passenger car pack",
+   "license": "CC Attribution",
+   "faces": 69312,
+   "user": "comrade1280",
+   "url": "https://sketchfab.com/3d-models/none-20f9af9b8a404d5cb022ac6fe87f21f5",
+   "published": "2017-08-15T00:13:06.171676",
+   "thumb": "https://media.sketchfab.com/models/20f9af9b8a404d5cb022ac6fe87f21f5/thumbnails/0c4ea7182f24445da4da30e7d6b3faa9/bd395d5361b4498a8589d02b037929e5.jpeg"
+  },
+  {
+   "uid": "67beae18c3d24be68f9c8f0ec382d8e3",
+   "name": "Lightbody Lifted '85 - Low poly model",
+   "license": "CC Attribution",
+   "faces": 37407,
+   "user": "DanielZhabotinsky",
+   "url": "https://sketchfab.com/3d-models/none-67beae18c3d24be68f9c8f0ec382d8e3",
+   "published": "2020-10-13T08:16:15.034729",
+   "thumb": "https://media.sketchfab.com/models/67beae18c3d24be68f9c8f0ec382d8e3/thumbnails/d012befaf56c4510b84702f67c00cef3/a9afc87d9cd747d39119dbe48765539d.jpeg"
+  },
+  {
+   "uid": "6c48c94be8974dc7a5932f697c0ba68f",
+   "name": "Conquer '89 Pickup - Low poly model",
+   "license": "CC Attribution",
+   "faces": 21130,
+   "user": "DanielZhabotinsky",
+   "url": "https://sketchfab.com/3d-models/none-6c48c94be8974dc7a5932f697c0ba68f",
+   "published": "2020-10-17T17:40:49.304375",
+   "thumb": "https://media.sketchfab.com/models/6c48c94be8974dc7a5932f697c0ba68f/thumbnails/2b4fa3fb1f0d4ae69da5646a01355751/4e4155a50fa24b9483067040f768e1c5.jpeg"
+  },
+  {
+   "uid": "2a3afc6780614a819fb575fee959b3ab",
+   "name": "American pickup truck",
+   "license": "CC Attribution",
+   "faces": 686495,
+   "user": "local.yany",
+   "url": "https://sketchfab.com/3d-models/none-2a3afc6780614a819fb575fee959b3ab",
+   "published": "2024-07-10T04:59:58.635758",
+   "thumb": "https://media.sketchfab.com/models/2a3afc6780614a819fb575fee959b3ab/thumbnails/7ec78dfcd92d43908d563a273429e497/8428c56e2a994a8982fc1579220630ae.jpeg"
+  },
+  {
+   "uid": "f47ce456bcbf46a99d83a18ce6aa20af",
+   "name": "pickup truck\u2502oxidado & usado",
+   "license": "CC Attribution",
+   "faces": 5680,
+   "user": "rubenn",
+   "url": "https://sketchfab.com/3d-models/none-f47ce456bcbf46a99d83a18ce6aa20af",
+   "published": "2021-11-09T23:59:23.024533",
+   "thumb": "https://media.sketchfab.com/models/f47ce456bcbf46a99d83a18ce6aa20af/thumbnails/a9efd8f33d8247ea8922f2c50d619392/67dc6c5a2d354a40abca06d4c0ab078b.jpeg"
+  },
+  {
+   "uid": "ae3b6fe3863f4bb498cef95945584aaa",
+   "name": "Generic American C/K '72",
+   "license": "CC Attribution",
+   "faces": 15626,
+   "user": "Rysky",
+   "url": "https://sketchfab.com/3d-models/none-ae3b6fe3863f4bb498cef95945584aaa",
+   "published": "2025-04-19T16:04:38.404794",
+   "thumb": "https://media.sketchfab.com/models/ae3b6fe3863f4bb498cef95945584aaa/thumbnails/e61d518761504a7d81b08d4775ee6c6a/9733d44c5104450398add72673f09811.jpeg"
+  },
+  {
+   "uid": "afc4479eaf99423d9e411cbc040e8ac4",
+   "name": "Ford F-150 Replica - Kerbal Space Program",
+   "license": "CC Attribution",
+   "faces": 29000,
+   "user": "pandoraskitten",
+   "url": "https://sketchfab.com/3d-models/none-afc4479eaf99423d9e411cbc040e8ac4",
+   "published": "2015-08-15T18:12:03",
+   "thumb": "https://media.sketchfab.com/models/afc4479eaf99423d9e411cbc040e8ac4/thumbnails/e02e5871c18b4d19956021ab55fbdab2/1024x576.jpeg"
+  },
+  {
+   "uid": "b8cc32ac8be34165ab445fb88401a8d0",
+   "name": "Pickup 1400",
+   "license": "CC Attribution",
+   "faces": 4209,
+   "user": "klw",
+   "url": "https://sketchfab.com/3d-models/none-b8cc32ac8be34165ab445fb88401a8d0",
+   "published": "2026-05-21T18:13:47.762921",
+   "thumb": "https://media.sketchfab.com/models/b8cc32ac8be34165ab445fb88401a8d0/thumbnails/e96d1dac15cf413a87392bc3cff3b341/4da134d7aa2a4fe38b61043bce3b8f73.jpeg"
   }
  ]
 }

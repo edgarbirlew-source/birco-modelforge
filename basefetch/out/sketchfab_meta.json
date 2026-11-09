@@ -1,116 +1,7 @@
 {
- "642f8d3c610343be9935e0f71decbf3b": {
-  "uid": "642f8d3c610343be9935e0f71decbf3b",
-  "name": "Ford F350 STATE POLICE- Dually",
-  "description": "Thank you to dogman1 for recommending this.",
-  "license": {
-   "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
-   "label": "CC Attribution",
-   "fullName": "Creative Commons Attribution",
-   "requirements": "Author must be credited. Commercial use is allowed.",
-   "url": "http://creativecommons.org/licenses/by/4.0/",
-   "slug": "by"
-  },
-  "isDownloadable": true,
-  "faceCount": 701356,
-  "vertexCount": 395382,
-  "publishedAt": "2021-04-01T16:25:17.399126",
-  "createdAt": "2021-04-01T16:16:12.005523",
-  "viewerUrl": "https://sketchfab.com/3d-models/ford-f350-state-police-dually-642f8d3c610343be9935e0f71decbf3b",
-  "tags": [
-   "omega",
-   "intruder"
-  ],
-  "categories": [
-   "Art & Abstract",
-   "Cars & Vehicles"
-  ],
-  "user": {
-   "username": "David_Holiday",
-   "displayName": "David_Holiday",
-   "profileUrl": "https://sketchfab.com/David_Holiday"
-  },
-  "animationCount": 0,
-  "isAgeRestricted": false,
-  "archives": null
- },
- "1ded9f27d0ae46e9a7f4c871eef7ed8e": {
-  "uid": "1ded9f27d0ae46e9a7f4c871eef7ed8e",
-  "name": "2010 Ford Super Duty",
-  "description": "2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty",
-  "license": {
-   "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
-   "label": "CC Attribution",
-   "fullName": "Creative Commons Attribution",
-   "requirements": "Author must be credited. Commercial use is allowed.",
-   "url": "http://creativecommons.org/licenses/by/4.0/",
-   "slug": "by"
-  },
-  "isDownloadable": true,
-  "faceCount": 218534,
-  "vertexCount": 148138,
-  "publishedAt": "2021-05-17T17:54:51.200865",
-  "createdAt": "2021-05-17T17:38:55.738946",
-  "viewerUrl": "https://sketchfab.com/3d-models/2010-ford-super-duty-1ded9f27d0ae46e9a7f4c871eef7ed8e",
-  "tags": [
-   "truck",
-   "suv",
-   "sedan",
-   "omega",
-   "intruder",
-   "car"
-  ],
-  "categories": [
-   "Art & Abstract",
-   "Cars & Vehicles"
-  ],
-  "user": {
-   "username": "David_Holiday",
-   "displayName": "David_Holiday",
-   "profileUrl": "https://sketchfab.com/David_Holiday"
-  },
-  "animationCount": 0,
-  "isAgeRestricted": false,
-  "archives": null
- },
- "2ddf67a348834f58b99594893b7dc011": {
-  "uid": "2ddf67a348834f58b99594893b7dc011",
-  "name": "Ford F250 Super Duty",
-  "description": "TEXAS BOOYYYYYYYYYYYYYYYYYYYYYYYYYYYYY\nSO IN MY WORDSSS<YEEEEEEEEEEEEEEEEEEEEEHAWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
-  "license": {
-   "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
-   "label": "CC Attribution",
-   "fullName": "Creative Commons Attribution",
-   "requirements": "Author must be credited. Commercial use is allowed.",
-   "url": "http://creativecommons.org/licenses/by/4.0/",
-   "slug": "by"
-  },
-  "isDownloadable": true,
-  "faceCount": 170128,
-  "vertexCount": 92654,
-  "publishedAt": "2021-04-08T20:15:37.580987",
-  "createdAt": "2021-04-08T20:05:40.560068",
-  "viewerUrl": "https://sketchfab.com/3d-models/ford-f250-super-duty-2ddf67a348834f58b99594893b7dc011",
-  "tags": [
-   "omega",
-   "intruder"
-  ],
-  "categories": [
-   "Art & Abstract",
-   "Cars & Vehicles"
-  ],
-  "user": {
-   "username": "David_Holiday",
-   "displayName": "David_Holiday",
-   "profileUrl": "https://sketchfab.com/David_Holiday"
-  },
-  "animationCount": 0,
-  "isAgeRestricted": false,
-  "archives": null
- },
- "c27dc71df79e4403a68697bc970e0183": {
-  "uid": "c27dc71df79e4403a68697bc970e0183",
-  "name": "Ford F250 Police-Unmarked",
+ "eb15941bdbdc4e4098f3b72e30f1ed9d": {
+  "uid": "eb15941bdbdc4e4098f3b72e30f1ed9d",
+  "name": "2013 Omega Intruder",
   "description": "UPLOAD\nFinished\n2\nPROCESSING\nOur 3d elves are working hard\u2026\n3\nREADY TO PUBLISH\n\nEDIT 3D SETTINGS\n\nDUPLICATE (PRO)\n\nRE-UPLOAD",
   "license": {
    "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
@@ -121,14 +12,14 @@
    "slug": "by"
   },
   "isDownloadable": true,
-  "faceCount": 234105,
-  "vertexCount": 198558,
-  "publishedAt": "2021-02-12T15:00:34.658941",
-  "createdAt": "2021-02-12T14:55:56.059416",
-  "viewerUrl": "https://sketchfab.com/3d-models/ford-f250-police-unmarked-c27dc71df79e4403a68697bc970e0183",
+  "faceCount": 351121,
+  "vertexCount": 196218,
+  "publishedAt": "2021-03-16T22:04:45.545316",
+  "createdAt": "2021-03-16T21:57:35.212238",
+  "viewerUrl": "https://sketchfab.com/3d-models/2013-omega-intruder-eb15941bdbdc4e4098f3b72e30f1ed9d",
   "tags": [
-   "range",
-   "rover"
+   "omega",
+   "intruder"
   ],
   "categories": [
    "Art & Abstract",
@@ -138,6 +29,432 @@
    "username": "David_Holiday",
    "displayName": "David_Holiday",
    "profileUrl": "https://sketchfab.com/David_Holiday"
+  },
+  "animationCount": 0,
+  "isAgeRestricted": false,
+  "archives": null
+ },
+ "40c94d8b31f94df3bd80348cac8624f1": {
+  "error": "HTTP Error 404: Not Found"
+ },
+ "0a2e77d28970460cbc891ab3d31f396b": {
+  "error": "HTTP Error 404: Not Found"
+ },
+ "8164d1322d7e4e9d857d71c79a90db17": {
+  "uid": "8164d1322d7e4e9d857d71c79a90db17",
+  "name": "Pickup",
+  "description": "Homework \"detail\" for XYZ School",
+  "license": {
+   "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+   "label": "CC Attribution",
+   "fullName": "Creative Commons Attribution",
+   "requirements": "Author must be credited. Commercial use is allowed.",
+   "url": "http://creativecommons.org/licenses/by/4.0/",
+   "slug": "by"
+  },
+  "isDownloadable": true,
+  "faceCount": 43824,
+  "vertexCount": 22947,
+  "publishedAt": "2020-11-27T00:47:17.564526",
+  "createdAt": "2020-11-27T00:00:37.184889",
+  "viewerUrl": "https://sketchfab.com/3d-models/pickup-8164d1322d7e4e9d857d71c79a90db17",
+  "tags": [
+   "pickup",
+   "sportscar",
+   "offroad",
+   "xyz",
+   "xyz-school",
+   "car",
+   "xyz-school-draftpunk-4"
+  ],
+  "categories": [
+   "Cars & Vehicles"
+  ],
+  "user": {
+   "username": "glebchik20",
+   "displayName": "glebchik20",
+   "profileUrl": "https://sketchfab.com/glebchik20"
+  },
+  "animationCount": 0,
+  "isAgeRestricted": false,
+  "archives": null
+ },
+ "aa1ff58f50ba4286b4e0c987824ed571": {
+  "uid": "aa1ff58f50ba4286b4e0c987824ed571",
+  "name": "Pickup",
+  "description": "",
+  "license": {
+   "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+   "label": "CC Attribution",
+   "fullName": "Creative Commons Attribution",
+   "requirements": "Author must be credited. Commercial use is allowed.",
+   "url": "http://creativecommons.org/licenses/by/4.0/",
+   "slug": "by"
+  },
+  "isDownloadable": true,
+  "faceCount": 25682,
+  "vertexCount": 12933,
+  "publishedAt": "2019-12-10T13:23:16.865761",
+  "createdAt": "2019-12-10T13:04:25.691086",
+  "viewerUrl": "https://sketchfab.com/3d-models/pickup-aa1ff58f50ba4286b4e0c987824ed571",
+  "tags": [],
+  "categories": [],
+  "user": {
+   "username": "krimzik",
+   "displayName": "Krimzik",
+   "profileUrl": "https://sketchfab.com/krimzik"
+  },
+  "animationCount": 0,
+  "isAgeRestricted": false,
+  "archives": null
+ },
+ "7cf3226824a94b0d909a7ba0949bb5fe": {
+  "uid": "7cf3226824a94b0d909a7ba0949bb5fe",
+  "name": "Roch Ontario X7",
+  "description": "Model is based on Roch Ontario X7 vehicle featured in Raesonic browser racing game.\n\n**15 January 2020**: Re-created the model to make it more similar to original in-game sprite.\n\n[You can play Raesonic here](http://raesonic.com)",
+  "license": {
+   "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+   "label": "CC Attribution",
+   "fullName": "Creative Commons Attribution",
+   "requirements": "Author must be credited. Commercial use is allowed.",
+   "url": "http://creativecommons.org/licenses/by/4.0/",
+   "slug": "by"
+  },
+  "isDownloadable": true,
+  "faceCount": 22778,
+  "vertexCount": 11839,
+  "publishedAt": "2019-11-16T21:45:37.979613",
+  "createdAt": "2019-11-16T21:33:55.301086",
+  "viewerUrl": "https://sketchfab.com/3d-models/roch-ontario-x7-7cf3226824a94b0d909a7ba0949bb5fe",
+  "tags": [
+   "pickup",
+   "raesonic"
+  ],
+  "categories": [
+   "Cars & Vehicles"
+  ],
+  "user": {
+   "username": "oakar258",
+   "displayName": "oakar258",
+   "profileUrl": "https://sketchfab.com/oakar258"
+  },
+  "animationCount": 0,
+  "isAgeRestricted": false,
+  "archives": null
+ },
+ "ae77646f51e442e4b5b22e0d5ea99a08": {
+  "uid": "ae77646f51e442e4b5b22e0d5ea99a08",
+  "name": "Shockforce Present's: Double Deuce",
+  "description": "",
+  "license": {
+   "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+   "label": "CC Attribution",
+   "fullName": "Creative Commons Attribution",
+   "requirements": "Author must be credited. Commercial use is allowed.",
+   "url": "http://creativecommons.org/licenses/by/4.0/",
+   "slug": "by"
+  },
+  "isDownloadable": true,
+  "faceCount": 669040,
+  "vertexCount": 374163,
+  "publishedAt": "2022-04-22T19:10:30.773646",
+  "createdAt": "2022-04-22T18:32:25.949125",
+  "viewerUrl": "https://sketchfab.com/3d-models/shockforce-presents-double-deuce-ae77646f51e442e4b5b22e0d5ea99a08",
+  "tags": [
+   "truck",
+   "big",
+   "diesel",
+   "stack",
+   "dually",
+   "duramax"
+  ],
+  "categories": [],
+  "user": {
+   "username": "shockforcegame",
+   "displayName": "shockforcegame",
+   "profileUrl": "https://sketchfab.com/shockforcegame"
+  },
+  "animationCount": 0,
+  "isAgeRestricted": false,
+  "archives": null
+ },
+ "3f1667eef68f427dafdadf9902ba1f3d": {
+  "uid": "3f1667eef68f427dafdadf9902ba1f3d",
+  "name": "LP Offroad Truck1",
+  "description": "Free for everything",
+  "license": {
+   "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+   "label": "CC Attribution",
+   "fullName": "Creative Commons Attribution",
+   "requirements": "Author must be credited. Commercial use is allowed.",
+   "url": "http://creativecommons.org/licenses/by/4.0/",
+   "slug": "by"
+  },
+  "isDownloadable": true,
+  "faceCount": 17968,
+  "vertexCount": 10457,
+  "publishedAt": "2020-02-05T22:40:26.376726",
+  "createdAt": "2020-02-05T19:10:21.777416",
+  "viewerUrl": "https://sketchfab.com/3d-models/lp-offroad-truck1-3f1667eef68f427dafdadf9902ba1f3d",
+  "tags": [
+   "truck",
+   "offroad",
+   "lowpoly",
+   "car"
+  ],
+  "categories": [
+   "Cars & Vehicles"
+  ],
+  "user": {
+   "username": "scudmorello",
+   "displayName": "Scuderia Morello",
+   "profileUrl": "https://sketchfab.com/scudmorello"
+  },
+  "animationCount": 0,
+  "isAgeRestricted": false,
+  "archives": null
+ },
+ "8026dc5f17254c9dbaeae2ee6e4f2779": {
+  "uid": "8026dc5f17254c9dbaeae2ee6e4f2779",
+  "name": "Pickup Truck",
+  "description": "having or showing an excessive pride in oneself or one's achievements.",
+  "license": {
+   "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+   "label": "CC Attribution",
+   "fullName": "Creative Commons Attribution",
+   "requirements": "Author must be credited. Commercial use is allowed.",
+   "url": "http://creativecommons.org/licenses/by/4.0/",
+   "slug": "by"
+  },
+  "isDownloadable": true,
+  "faceCount": 19339,
+  "vertexCount": 11737,
+  "publishedAt": "2021-03-29T16:05:21.857443",
+  "createdAt": "2021-03-29T15:23:50.073142",
+  "viewerUrl": "https://sketchfab.com/3d-models/pickup-truck-8026dc5f17254c9dbaeae2ee6e4f2779",
+  "tags": [
+   "omega",
+   "intruder"
+  ],
+  "categories": [
+   "Art & Abstract",
+   "Cars & Vehicles"
+  ],
+  "user": {
+   "username": "David_Holiday",
+   "displayName": "David_Holiday",
+   "profileUrl": "https://sketchfab.com/David_Holiday"
+  },
+  "animationCount": 0,
+  "isAgeRestricted": false,
+  "archives": null
+ },
+ "4d8e36c889024716bd1c11ca2967e159": {
+  "uid": "4d8e36c889024716bd1c11ca2967e159",
+  "name": "New Model",
+  "description": "Uploaded with 3dScannerApp.com",
+  "license": {
+   "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+   "label": "CC Attribution",
+   "fullName": "Creative Commons Attribution",
+   "requirements": "Author must be credited. Commercial use is allowed.",
+   "url": "http://creativecommons.org/licenses/by/4.0/",
+   "slug": "by"
+  },
+  "isDownloadable": true,
+  "faceCount": 1258322,
+  "vertexCount": 670676,
+  "publishedAt": "2020-11-24T21:09:00.796838",
+  "createdAt": "2020-11-24T20:19:19.294252",
+  "viewerUrl": "https://sketchfab.com/3d-models/new-model-4d8e36c889024716bd1c11ca2967e159",
+  "tags": [],
+  "categories": [],
+  "user": {
+   "username": "flpereira_csuchico",
+   "displayName": "flpereira_csuchico",
+   "profileUrl": "https://sketchfab.com/flpereira_csuchico"
+  },
+  "animationCount": 0,
+  "isAgeRestricted": false,
+  "archives": null
+ },
+ "ee5a8d7fa416468fa38bcf1bbb84fcc1": {
+  "uid": "ee5a8d7fa416468fa38bcf1bbb84fcc1",
+  "name": "My Dads vehicle",
+  "description": "This is my dads vehicle if you dont like it, comment on this model, thank you!",
+  "license": {
+   "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+   "label": "CC Attribution",
+   "fullName": "Creative Commons Attribution",
+   "requirements": "Author must be credited. Commercial use is allowed.",
+   "url": "http://creativecommons.org/licenses/by/4.0/",
+   "slug": "by"
+  },
+  "isDownloadable": true,
+  "faceCount": 521760,
+  "vertexCount": 283089,
+  "publishedAt": "2022-05-20T17:58:39.095353",
+  "createdAt": "2022-05-20T17:45:47.779414",
+  "viewerUrl": "https://sketchfab.com/3d-models/my-dads-vehicle-ee5a8d7fa416468fa38bcf1bbb84fcc1",
+  "tags": [],
+  "categories": [
+   "Cars & Vehicles"
+  ],
+  "user": {
+   "username": "MrSpringMen",
+   "displayName": "MrSpringMen",
+   "profileUrl": "https://sketchfab.com/MrSpringMen"
+  },
+  "animationCount": 0,
+  "isAgeRestricted": false,
+  "archives": null
+ },
+ "5615b16ba2e24f7ab6cd26eda7946ae8": {
+  "uid": "5615b16ba2e24f7ab6cd26eda7946ae8",
+  "name": "Farm pickup truck",
+  "description": "",
+  "license": {
+   "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+   "label": "CC Attribution",
+   "fullName": "Creative Commons Attribution",
+   "requirements": "Author must be credited. Commercial use is allowed.",
+   "url": "http://creativecommons.org/licenses/by/4.0/",
+   "slug": "by"
+  },
+  "isDownloadable": true,
+  "faceCount": 5433,
+  "vertexCount": 3061,
+  "publishedAt": "2022-01-20T20:19:49.894441",
+  "createdAt": "2022-01-20T18:56:45.894968",
+  "viewerUrl": "https://sketchfab.com/3d-models/farm-pickup-truck-5615b16ba2e24f7ab6cd26eda7946ae8",
+  "tags": [
+   "truck",
+   "pickup",
+   "flatshaded",
+   "farm",
+   "substancepainter",
+   "handpainted",
+   "3d-coat",
+   "blender",
+   "vehicle",
+   "lowpoly",
+   "car",
+   "stylized",
+   "gameready"
+  ],
+  "categories": [
+   "Cars & Vehicles"
+  ],
+  "user": {
+   "username": "nikita.nt.1998",
+   "displayName": "Nekitron",
+   "profileUrl": "https://sketchfab.com/nikita.nt.1998"
+  },
+  "animationCount": 0,
+  "isAgeRestricted": false,
+  "archives": null
+ },
+ "1c229002b55148e99b144e58e4fd9562": {
+  "uid": "1c229002b55148e99b144e58e4fd9562",
+  "name": "Drift Truck",
+  "description": "(of an aim or endeavor) unlikely to succeed or be fulfilled; hopeless.\n\n[\"High performance truck - Low poly model\"](https://sketchfab.com/3d-models/high-performance-truck-low-poly-model-91c3814711da49ceb39d8011a7d8f3eb) by PixelDaniel Zhabotinsky is licensed under [Creative Commons Attribution](http://creativecommons.org/licenses/by/4.0/).",
+  "license": {
+   "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+   "label": "CC Attribution",
+   "fullName": "Creative Commons Attribution",
+   "requirements": "Author must be credited. Commercial use is allowed.",
+   "url": "http://creativecommons.org/licenses/by/4.0/",
+   "slug": "by"
+  },
+  "isDownloadable": true,
+  "faceCount": 16899,
+  "vertexCount": 10327,
+  "publishedAt": "2021-03-25T18:09:02.237754",
+  "createdAt": "2021-03-25T18:01:38.661688",
+  "viewerUrl": "https://sketchfab.com/3d-models/drift-truck-1c229002b55148e99b144e58e4fd9562",
+  "tags": [
+   "omega",
+   "intruder"
+  ],
+  "categories": [
+   "Art & Abstract",
+   "Cars & Vehicles"
+  ],
+  "user": {
+   "username": "David_Holiday",
+   "displayName": "David_Holiday",
+   "profileUrl": "https://sketchfab.com/David_Holiday"
+  },
+  "animationCount": 0,
+  "isAgeRestricted": false,
+  "archives": null
+ },
+ "0c1cde72a0d24213be44365dddff85f3": {
+  "uid": "0c1cde72a0d24213be44365dddff85f3",
+  "name": "Truck",
+  "description": "Truck",
+  "license": {
+   "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+   "label": "CC Attribution",
+   "fullName": "Creative Commons Attribution",
+   "requirements": "Author must be credited. Commercial use is allowed.",
+   "url": "http://creativecommons.org/licenses/by/4.0/",
+   "slug": "by"
+  },
+  "isDownloadable": true,
+  "faceCount": 5742,
+  "vertexCount": 3034,
+  "publishedAt": "2016-06-01T20:00:55.574099",
+  "createdAt": "2016-06-01T19:57:41.204390",
+  "viewerUrl": "https://sketchfab.com/3d-models/truck-0c1cde72a0d24213be44365dddff85f3",
+  "tags": [],
+  "categories": [
+   "Characters & Creatures",
+   "Electronics & Gadgets"
+  ],
+  "user": {
+   "username": "TrolliZBS",
+   "displayName": "TrolliZBS",
+   "profileUrl": "https://sketchfab.com/TrolliZBS"
+  },
+  "animationCount": 0,
+  "isAgeRestricted": false,
+  "archives": null
+ },
+ "e7971d14e311432f841817786903839a": {
+  "uid": "e7971d14e311432f841817786903839a",
+  "name": "Stylized Hand Painted Pickup",
+  "description": "My practice of hand painting and modeling a car",
+  "license": {
+   "uri": "https://api.sketchfab.com/v3/licenses/322a749bcfa841b29dff1e8a1bb74b0b",
+   "label": "CC Attribution",
+   "fullName": "Creative Commons Attribution",
+   "requirements": "Author must be credited. Commercial use is allowed.",
+   "url": "http://creativecommons.org/licenses/by/4.0/",
+   "slug": "by"
+  },
+  "isDownloadable": true,
+  "faceCount": 5955,
+  "vertexCount": 3279,
+  "publishedAt": "2020-03-19T22:21:47.357280",
+  "createdAt": "2020-03-17T20:58:44.316069",
+  "viewerUrl": "https://sketchfab.com/3d-models/stylized-hand-painted-pickup-e7971d14e311432f841817786903839a",
+  "tags": [
+   "leaf",
+   "old",
+   "oldcar",
+   "pickuptruck",
+   "handpainted",
+   "blender",
+   "car"
+  ],
+  "categories": [
+   "Cars & Vehicles"
+  ],
+  "user": {
+   "username": "Avgust9",
+   "displayName": "Avgust9",
+   "profileUrl": "https://sketchfab.com/Avgust9"
   },
   "animationCount": 0,
   "isAgeRestricted": false,
