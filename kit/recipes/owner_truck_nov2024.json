@@ -1,0 +1,30 @@
+{
+ "schema": "birco-kit-recipe/1",
+ "name": "Owner truck, Nov 2024 setup (camper shell, stock-size dually wheels)",
+ "base": {
+  "id": "birco_hd_crewcab_drw_01",
+  "version": "0.1.0"
+ },
+ "paint": {
+  "paint_body": {
+   "color": "#141518",
+   "metallic": 0.6,
+   "roughness": 0.3,
+   "clearcoat": 1.0
+  },
+  "rim": {
+   "color": "#c9ccd1"
+  }
+ },
+ "wheels": "base",
+ "suspension": {
+  "lift_m": 0.0
+ },
+ "accessories": [
+  {
+   "id": "camper_shell_cab_high",
+   "mount": "mount_bed"
+  }
+ ],
+ "decals": []
+}

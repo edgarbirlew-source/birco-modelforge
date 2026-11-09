@@ -1,0 +1,33 @@
+{
+ "frame_offset": [
+  0,
+  -0.41,
+  2.1895
+ ],
+ "photos": [
+  {
+   "name": "nov2024",
+   "camera": {
+    "f_px": 2569.569496816611,
+    "cx": 1458.0,
+    "cy": 795.0,
+    "r": [
+     -1.213690053312958,
+     -0.2792811627284345,
+     2.7570261339128366
+    ],
+    "t": [
+     0.927032093205271,
+     0.3570190185372941,
+     4.0191109662272355
+    ]
+   },
+   "mask": "alpha",
+   "file": "20241127_081836.png",
+   "drive_id": "1zm0tuR_8cwYWiDd9EcNw1QngBbI9AiIs"
+  }
+ ],
+ "landmarks": "evidence/whole_truck_g3/f350_object_g3.json",
+ "photo_dir": "/home/claude/owner_photos",
+ "note": "Cameras are the solved cameras from evidence/whole_truck_g3. Owner photos are not in the repo: download them from Drive by drive_id into photo_dir (or set OWNER_PHOTOS)."
+}

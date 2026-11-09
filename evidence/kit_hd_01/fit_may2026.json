@@ -1,0 +1,38 @@
+{
+ "frame_offset": [
+  0,
+  -0.41,
+  2.1895
+ ],
+ "photos": [
+  {
+   "name": "may2026",
+   "camera": {
+    "f_px": 2707.320056395114,
+    "cx": 2000.0,
+    "cy": 1500.0,
+    "r": [
+     -1.668481030028583,
+     0.2907342377818524,
+     -2.5089935760688076
+    ],
+    "t": [
+     -1.761557746041937,
+     0.23321865817515502,
+     4.484724986061742
+    ]
+   },
+   "mask": null,
+   "hub_dy": -0.0545,
+   "file": "20260501_065024.jpg",
+   "drive_id": "1PTdjyvvi1JsJJ8SlntAYMBGo0ERbNjUp"
+  }
+ ],
+ "landmarks": "evidence/whole_truck_g3/f350_object_g3.json",
+ "landmark_skip": [
+  "shell_"
+ ],
+ "photo_dir": "/home/claude/owner_photos",
+ "note": "Cameras are the solved cameras from evidence/whole_truck_g3. Owner photos are not in the repo: download them from Drive by drive_id into photo_dir (or set OWNER_PHOTOS).",
+ "landmark_dy": -0.0545
+}

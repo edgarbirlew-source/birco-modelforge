@@ -1,0 +1,153 @@
+{
+ "base_id": "birco_hd_crewcab_drw_01",
+ "version": "0.1.0",
+ "status": "BIRCO-owned parametric body. Proportions fitted to the owner's truck photos; no carmaker design elements. Not a certified replica; not approved for the game (R6).",
+ "fit_source": {
+  "landmarks": "evidence/whole_truck_g3/f350_object_g3.json (58 points solved from the owner's two photos)",
+  "photos": [
+   "20241127_081836 (Nov 2024)",
+   "20260501_065024 (May 2026)"
+  ]
+ },
+ "spec_reference": {
+  "L": 6.68,
+  "W": 2.029,
+  "H": 2.029,
+  "WB": 4.379
+ },
+ "rim_diameter_m": 0.4318,
+ "bumper_nodes": [
+  "body_trim"
+ ],
+ "budget": {
+  "body_tris": 58000,
+  "wheel_tris": 6800,
+  "weights": {}
+ },
+ "proportions": {
+  "wheelbase": 4.379,
+  "tyre_radius": 0.41,
+  "tyre_width": 0.245,
+  "track_front": 1.9,
+  "track_rear": 1.88,
+  "dual_spacing": 0.28,
+  "nose_z": -0.82,
+  "cowl_z": 0.62,
+  "cab_back_z": 2.8,
+  "body_half_width": 1.0,
+  "hood_front_y": 0.875,
+  "hood_rear_y": 1.0,
+  "hood_crown": 0.03,
+  "front_clip_bottom_y": 0.3,
+  "rocker_y": 0.1,
+  "belt_y": 0.94,
+  "windshield_base_z": 0.66,
+  "windshield_top_z": 1.15,
+  "roof_y": 1.525,
+  "roof_half_width": 0.74,
+  "glass_half_width": 0.965,
+  "front_window_z": [
+   0.98,
+   1.74
+  ],
+  "rear_window_z": [
+   1.92,
+   2.63
+  ],
+  "door_seams_z": [
+   0.69,
+   1.86,
+   2.73
+  ],
+  "handles_z": [
+   1.77,
+   2.65
+  ],
+  "handle_y": 0.73,
+  "bed_front_z": 2.89,
+  "bed_rear_z": 5.45,
+  "bed_half_width": 0.96,
+  "bed_rail_y": 0.97,
+  "bed_bottom_y": 0.24,
+  "bed_floor_y": 0.45,
+  "arch_radius_front": 0.53,
+  "arch_radius_rear": 0.52,
+  "front_flare_a": 0.68,
+  "front_flare_b": 0.76,
+  "front_flare_bottom_y": 0.4,
+  "front_flare_x": 1.16,
+  "rear_flare_a": 0.68,
+  "rear_flare_b": 0.87,
+  "rear_flare_bottom_y": 0.23,
+  "rear_flare_x": 1.21,
+  "flares_black": true,
+  "grille_half_width": 0.574,
+  "grille_bottom_y": 0.4,
+  "grille_top_y": 0.78,
+  "grille_bars": 5,
+  "headlamp_x": [
+   0.6,
+   1.0
+  ],
+  "headlamp_y": [
+   0.47,
+   0.81
+  ],
+  "bumper_style": "offroad",
+  "bumper_front_z": -0.9,
+  "bumper_half_width": 1.17,
+  "bumper_y": [
+   0.11,
+   0.48
+  ],
+  "hoop_top_y": 0.47,
+  "hoop_half_width": 0.31,
+  "rear_bumper_y": [
+   0.0,
+   0.22
+  ],
+  "taillamp_width": 0.1,
+  "taillamp_y": [
+   0.54,
+   0.84
+  ],
+  "mirror_x": [
+   1.2,
+   1.33
+  ],
+  "mirror_y": [
+   0.88,
+   1.16
+  ],
+  "mirror_z": [
+   0.63,
+   1.01
+  ],
+  "roof_markers_x": [
+   -0.52,
+   -0.2,
+   0.0,
+   0.2,
+   0.52
+  ],
+  "roof_markers_z": 1.21,
+  "running_boards": true,
+  "running_board_y": -0.02,
+  "running_board_z": [
+   0.78,
+   2.87
+  ],
+  "hood_vents": true,
+  "frame_half_width": 0.47,
+  "frame_y": [
+   0.08,
+   0.28
+  ],
+  "nose_flat_half_width": 0.6,
+  "nose_corner_z": -0.59,
+  "bumper_flat_half_width": 0.55,
+  "bumper_corner_setback": 0.2,
+  "hoop_front_z": -1.04,
+  "hood_front_z": -0.68
+ }
+}
