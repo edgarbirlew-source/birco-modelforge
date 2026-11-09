@@ -11,6 +11,7 @@
             into their surroundings. The atlas holds only the palette colours: solid paint, sharp decal edges, no
             photo pixels, no baked shading or occlusion (#67).
 """
+import os
 import numpy as np, cv2
 from scipy import ndimage as ndi
 from . import geom as G
@@ -90,25 +91,81 @@ def depth_buffer(cam, V, F, size):
     return ids, z
 
 
+def _view_samples(v, V, F, Nf, X, f, cen, cmap):
+    """texels this view sees face-on: (idx, pixel xy (float), weight), and the view's palette class image"""
+    cam = v['cam']; size = v['size']
+    ids, zv = depth_buffer(cam, V, F, size)
+    p, z = G.project(cam, X, size)
+    q = np.round(p).astype(int); ok = (z > 1) & (q[:, 0] >= 0) & (q[:, 1] >= 0) & (q[:, 0] < size[0]) & (q[:, 1] < size[1])
+    C = G.cam_centre(cam); vd = C - X; dist = np.linalg.norm(vd, axis=1); cosv = (Nf[f] * vd).sum(1) / dist
+    ok &= cosv > 0.35
+    idx = np.nonzero(ok)[0]
+    seen = ids[q[idx, 1], q[idx, 0]]
+    # visible if the z-buffer shows a face at about the texel's depth
+    zf = zv[F[np.maximum(seen, 0)]].mean(1)
+    vis = (seen >= 0) & (np.abs(zf - z[idx]) < 2.0)
+    idx = idx[vis]
+    # face-on views resolve paint best; a higher power trusts them over oblique views (whose small camera errors
+    # smear decal edges)
+    wgt = cosv[idx] ** float(os.environ.get('G9_VOTE_COSPOW', 1)) * (100.0 / dist[idx])
+    return idx, q[idx], wgt
+
+
+def _classes(v, cen, cmap):
+    if '_cls' not in v: v['_cls'] = classify(lab(v['img']), cen, cmap).astype(np.int16)
+    return v['_cls']
+
+
+def _align(v, idx, q, L0, cen, cmap, tiles=(6, 4), frac=0.012, step=3):
+    """local 2-D shifts that line this view's paint up with the consensus labels L0 (texels idx at pixels q).
+    A small body depth error shifts decals differently in each view; summing misaligned views erases a roundel.
+    The projected car is split into tiles; each tile takes the shift (within +-frac of the image width) whose pixel
+    classes agree best with L0, counting every colour equally (so a roundel or stripe counts as much as the body
+    colour). Returns per-texel shifted pixels."""
+    cls = _classes(v, cen, cmap); h, w = cls.shape; R = max(3, int(frac * w))
+    x0, y0 = q.min(0); x1, y1 = q.max(0) + 1
+    tx = np.minimum(((q[:, 0] - x0) * tiles[0]) // max(1, x1 - x0), tiles[0] - 1)
+    ty = np.minimum(((q[:, 1] - y0) * tiles[1]) // max(1, y1 - y0), tiles[1] - 1)
+    tile = tx * tiles[1] + ty; out = q.copy(); offs = [(dx, dy) for dx in range(-R, R + 1, step) for dy in range(-R, R + 1, step)]
+    lab0 = L0[idx]
+    for t in np.unique(tile):
+        m = np.nonzero(tile == t)[0]
+        if len(m) < 200: continue
+        lt = lab0[m]; cnt = np.bincount(lt, minlength=L0.max() + 1).astype(float)
+        if (cnt > 0.05 * len(m)).sum() < 2: continue          # one colour only: nothing to line up
+        wt = 1.0 / np.maximum(cnt[lt], 1)
+        best, bd = -1, (0, 0)
+        for dx, dy in offs:
+            qx = np.clip(q[m, 0] + dx, 0, w - 1); qy = np.clip(q[m, 1] + dy, 0, h - 1)
+            sc = (wt * (cls[qy, qx] == lt)).sum()
+            if sc > best: best, bd = sc, (dx, dy)
+        sc0 = (wt * (cls[q[m, 1], q[m, 0]] == lt)).sum()
+        if best > 1.05 * sc0:
+            out[m, 0] = np.clip(q[m, 0] + bd[0], 0, w - 1); out[m, 1] = np.clip(q[m, 1] + bd[1], 0, h - 1)
+    return out
+
+
 def vote(views, V, F, Nf, uv, res, cen, cmap, npal):
     ys, xs, f, X, fid = texel_points(V, F, uv, res)
-    votes = np.zeros((len(X), npal), np.float32)
-    for v in views:
-        cam = v['cam']; size = v['size']
-        ids, zv = depth_buffer(cam, V, F, size)
-        p, z = G.project(cam, X, size)
-        q = np.round(p).astype(int); ok = (z > 1) & (q[:, 0] >= 0) & (q[:, 1] >= 0) & (q[:, 0] < size[0]) & (q[:, 1] < size[1])
-        C = G.cam_centre(cam); vd = C - X; dist = np.linalg.norm(vd, axis=1); cosv = (Nf[f] * vd).sum(1) / dist
-        ok &= cosv > 0.35
-        idx = np.nonzero(ok)[0]
-        seen = ids[q[idx, 1], q[idx, 0]]
-        # visible if the z-buffer shows a face at about the texel's depth
-        zf = zv[F[np.maximum(seen, 0)]].mean(1)
-        vis = (seen >= 0) & (np.abs(zf - z[idx]) < 2.0)
-        idx = idx[vis]
-        lab_pix = classify(lab(v['img'])[q[idx, 1], q[idx, 0]], cen, cmap)
-        good = lab_pix >= 0; idx = idx[good]; lab_pix = lab_pix[good]
-        np.add.at(votes, (idx, lab_pix), cosv[idx] * (100.0 / dist[idx]))
+    samples = [(v,) + _view_samples(v, V, F, Nf, X, f, cen, cmap) for v in views]
+    rounds = 1 + int(os.environ.get('G9_VOTE_ALIGN', 0))
+    for r in range(rounds):
+        votes = np.zeros((len(X), npal), np.float32)
+        if r > 0: L0 = votes_prev.argmax(1)
+        for v, idx, q, wgt in samples:
+            if r > 0: q = _align(v, idx, q, L0, cen, cmap)
+            lab_pix = _classes(v, cen, cmap)[q[:, 1], q[:, 0]].astype(int)
+            w_ = wgt
+            gw = float(os.environ.get('G9_GLARE_W', 0))
+            if gw > 0:
+                # bright white paint in full sun looks like glare. A glare pixel votes for the palette's white at a
+                # reduced weight: real white paint is white in every view, a highlight only in one
+                Cc = np.hypot(cen[:, 1], cen[:, 2]); wi = cmap[np.argmax(np.where(Cc < 12, cen[:, 0], -1))]
+                g = lab_pix < 0; lab_pix = np.where(g, wi, lab_pix); w_ = np.where(g, gw * w_, w_)
+            good = lab_pix >= 0
+            np.add.at(votes, (idx[good], lab_pix[good]), w_[good])
+        votes_prev = votes
+    for v in views: v.pop('_cls', None)
     return ys, xs, f, votes, fid
 
 

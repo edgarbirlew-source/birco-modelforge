@@ -158,6 +158,15 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
         tl = LV.voxel_labels(Xt, votes, len(pal), pal=pal, cell=float(os.environ.get('G14_LIVERY_CELL', 0.5)),
                              sigma=float(os.environ.get('G14_LIVERY_SIGMA', 1.5)), mirror=float(os.environ.get('G14_LIVERY_MIRROR', 1)),
                              drop=None if cab_face is None else (cab_face[f], dk))
+        dec_keep = None
+        if os.environ.get('G14_DECALS'):
+            from ..g14 import decals as DC
+            if os.environ.get("G14_DECALS") == "vector":
+                tl, dec_rep, dec_idx = DC.vector(views, Vu, Fu, Xt, f, tl, pal, cen, cmap)
+                dec_keep = (ys[dec_idx], xs[dec_idx], tl[dec_idx])     # re-applied after the island clean-up
+                json.dump(dec_rep, open(os.path.join(out, "decals.json"), "w"), indent=1)
+            else:
+                tl = DC.override(views, Vu, Fu, Xt, f, tl, pal, cen, cmap)
         lbl[ys, xs] = tl; print('voxel livery: colour shares', np.round(np.bincount(tl, minlength=len(pal)) / len(tl), 3), flush=True)
     if os.environ.get('G14_LIVERY') == 'vector':
         # G14 clean vector livery: votes pooled per face, smoothed over the surface, small islands merged, smooth borders
@@ -175,6 +184,7 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
     dom = int(np.bincount(lbl[lbl >= 0]).argmax()); lbl[lbl == -2] = dom
     if os.environ.get('G14_LIVERY') == 'voxel':
         lbl = PT.clean(lbl, fid, chart_of_face, rad=int(os.environ.get('G14_CLEAN_RAD', 3)), min_island=int(os.environ.get('G14_CLEAN_ISLAND', 1500)), npal=len(pal))
+        if dec_keep is not None: lbl[dec_keep[0], dec_keep[1]] = dec_keep[2]
     elif os.environ.get('G14_LIVERY') != 'vector': lbl = PT.clean(lbl, fid, chart_of_face, npal=len(pal))
     rgb_pal = np.array([PT.lab_to_rgb(p) for p in pal])
     # pad charts by 4 texels so mip-mapping does not bleed black. The padding copies a neighbouring LABEL, never a
@@ -208,6 +218,9 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
                 votes += np.bincount(c, minlength=len(pal))
             col[base] = tuple(int(x) for x in rgb_pal[int(votes.argmax())])
         for nm, Va, Fa in parts:
+            if os.environ.get('G14_ADDON_CLEAN') and nm.startswith('plate'):
+                from ..g14 import features as FT
+                Va, Fa = FT.clean_plate(Va)      # one clean flat plate instead of the carved voxel cells
             Va = Va.copy(); Va[:, 0] = xc + (Va[:, 0] - xc) * scale[0]; Va[:, 1] *= scale[1]; Va[:, 2] *= scale[2]
             extra.append(('addon_' + nm, Va, Fa, col[nm[:-2]]))
     extra += feat_parts
