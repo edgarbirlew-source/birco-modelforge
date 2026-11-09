@@ -26,6 +26,7 @@ window.go = async (job) => {
   const gl = await new GLTFLoader().loadAsync(job.glb); const root = gl.scene; sc.add(root);
   const hi = job.highlight ? new RegExp(job.highlight) : null;
   root.traverse(o => { if (!o.isMesh) return; o.castShadow = true;
+    if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals();   // generator meshes often ship without normals
     let named = false; for (let p = o; p; p = p.parent) if (hi && hi.test(p.name)) named = true;
     if (hi) o.material = named ? new THREE.MeshStandardMaterial({color: 0xff3355, roughness: 0.5}) : new THREE.MeshStandardMaterial({color: 0xdddddd, roughness: 0.9, transparent: true, opacity: 0.25});
     else if (job.clay) o.material = new THREE.MeshStandardMaterial({color: 0xb8b8b8, roughness: 0.6}); });
