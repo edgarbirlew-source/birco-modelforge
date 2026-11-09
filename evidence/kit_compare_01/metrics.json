@@ -1,0 +1,342 @@
+{
+ "birco": {
+  "label": "BIRCO kit truck (own body, Nov 2024 recipe)",
+  "file": "/tmp/claude-0/sp/own_nov.glb",
+  "file_mb": 0.76,
+  "triangles": 23448,
+  "bbox_m": [
+   2.66,
+   1.96,
+   6.814
+  ],
+  "photoA": {
+   "outline_iou": 0.9139,
+   "outline_within_2pct": 0.7669,
+   "outline_mean_pct_of_height": 1.59,
+   "outline_mean_px_by_third_rear_mid_front": [
+    18.3,
+    9.8,
+    51.0
+   ]
+  },
+  "landmarks": {
+   "n": 58,
+   "median_cm": 1.2,
+   "p90_cm": 8.4,
+   "within_5cm": 0.776,
+   "by_region_median_cm": {
+    "A-pillars/windshield": [
+     0.2,
+     3
+    ],
+    "bed": [
+     0.9,
+     4
+    ],
+    "bumper": [
+     0.9,
+     3
+    ],
+    "cab": [
+     1.4,
+     10
+    ],
+    "cab roof": [
+     1.1,
+     3
+    ],
+    "camper shell": [
+     8.4,
+     6
+    ],
+    "dually fenders": [
+     1.5,
+     6
+    ],
+    "fenders": [
+     6.5,
+     1
+    ],
+    "grille": [
+     0.1,
+     2
+    ],
+    "headlights": [
+     4.9,
+     5
+    ],
+    "hood": [
+     2.0,
+     2
+    ],
+    "mirrors": [
+     0.5,
+     4
+    ],
+    "other": [
+     0.8,
+     7
+    ],
+    "running boards": [
+     0.3,
+     2
+    ]
+   }
+  }
+ },
+ "gpu_hy": {
+  "label": "GPU: Hunyuan3D-2mv, photos A+B",
+  "file": "host/public/generator/m/f350_AB_gpu_r.glb",
+  "file_mb": 6.95,
+  "triangles": 150000,
+  "bbox_m": [
+   3.081,
+   2.198,
+   6.894
+  ],
+  "photoA": {
+   "outline_iou": 0.8295,
+   "outline_within_2pct": 0.3266,
+   "outline_mean_pct_of_height": 4.02,
+   "outline_mean_px_by_third_rear_mid_front": [
+    34.5,
+    102.1,
+    50.1
+   ]
+  },
+  "landmarks": {
+   "n": 58,
+   "median_cm": 9.6,
+   "p90_cm": 22.0,
+   "within_5cm": 0.276,
+   "by_region_median_cm": {
+    "A-pillars/windshield": [
+     9.0,
+     3
+    ],
+    "bed": [
+     19.3,
+     4
+    ],
+    "bumper": [
+     13.0,
+     3
+    ],
+    "cab": [
+     9.5,
+     10
+    ],
+    "cab roof": [
+     10.1,
+     3
+    ],
+    "camper shell": [
+     5.3,
+     6
+    ],
+    "dually fenders": [
+     6.6,
+     6
+    ],
+    "fenders": [
+     15.1,
+     1
+    ],
+    "grille": [
+     6.3,
+     2
+    ],
+    "headlights": [
+     10.6,
+     5
+    ],
+    "hood": [
+     3.6,
+     2
+    ],
+    "mirrors": [
+     24.3,
+     4
+    ],
+    "other": [
+     5.7,
+     7
+    ],
+    "running boards": [
+     5.4,
+     2
+    ]
+   }
+  }
+ },
+ "gpu_t2": {
+  "label": "GPU: TRELLIS.2, photo A",
+  "file": "host/public/generator/m/f350_T2_photoA.glb",
+  "file_mb": 9.98,
+  "triangles": 388309,
+  "bbox_m": [
+   2.811,
+   2.033,
+   6.837
+  ],
+  "photoA": {
+   "outline_iou": 0.8501,
+   "outline_within_2pct": 0.3869,
+   "outline_mean_pct_of_height": 3.23,
+   "outline_mean_px_by_third_rear_mid_front": [
+    44.0,
+    57.7,
+    51.6
+   ]
+  },
+  "landmarks": {
+   "n": 58,
+   "median_cm": 7.5,
+   "p90_cm": 22.1,
+   "within_5cm": 0.379,
+   "by_region_median_cm": {
+    "A-pillars/windshield": [
+     4.1,
+     3
+    ],
+    "bed": [
+     5.0,
+     4
+    ],
+    "bumper": [
+     16.2,
+     3
+    ],
+    "cab": [
+     4.3,
+     10
+    ],
+    "cab roof": [
+     22.3,
+     3
+    ],
+    "camper shell": [
+     16.2,
+     6
+    ],
+    "dually fenders": [
+     10.4,
+     6
+    ],
+    "fenders": [
+     2.5,
+     1
+    ],
+    "grille": [
+     3.7,
+     2
+    ],
+    "headlights": [
+     10.8,
+     5
+    ],
+    "hood": [
+     2.0,
+     2
+    ],
+    "mirrors": [
+     31.2,
+     4
+    ],
+    "other": [
+     5.3,
+     7
+    ],
+    "running boards": [
+     10.6,
+     2
+    ]
+   }
+  }
+ },
+ "triposr": {
+  "label": "Tripo (open TripoSR), photo A",
+  "file": "host/public/generator/m/f350_A_single_aligned.glb",
+  "file_mb": 2.77,
+  "triangles": 138628,
+  "bbox_m": [
+   2.886,
+   2.127,
+   5.436
+  ],
+  "photoA": {
+   "outline_iou": 0.5846,
+   "outline_within_2pct": 0.1469,
+   "outline_mean_pct_of_height": 14.01,
+   "outline_mean_px_by_third_rear_mid_front": [
+    88.1,
+    168.2,
+    427.9
+   ]
+  },
+  "landmarks": {
+   "n": 58,
+   "median_cm": 19.3,
+   "p90_cm": 75.6,
+   "within_5cm": 0.103,
+   "by_region_median_cm": {
+    "A-pillars/windshield": [
+     20.6,
+     3
+    ],
+    "bed": [
+     18.9,
+     4
+    ],
+    "bumper": [
+     81.5,
+     3
+    ],
+    "cab": [
+     20.2,
+     10
+    ],
+    "cab roof": [
+     17.1,
+     3
+    ],
+    "camper shell": [
+     6.1,
+     6
+    ],
+    "dually fenders": [
+     6.6,
+     6
+    ],
+    "fenders": [
+     8.2,
+     1
+    ],
+    "grille": [
+     73.4,
+     2
+    ],
+    "headlights": [
+     73.5,
+     5
+    ],
+    "hood": [
+     69.2,
+     2
+    ],
+    "mirrors": [
+     10.2,
+     4
+    ],
+    "other": [
+     19.7,
+     7
+    ],
+    "running boards": [
+     14.1,
+     2
+    ]
+   }
+  }
+ }
+}
