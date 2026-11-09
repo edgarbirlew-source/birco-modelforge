@@ -15,6 +15,7 @@ from .two_piece import TwoPieceBody, union
 
 T = G.T
 SPEC = SV.SPEC
+HUBER = float(os.environ.get('G14_HUBER', 8.0))   # px; larger = the outline loss leans harder on the worst-fitting stretches (per-photo gates)
 
 
 def weld(V, F):
@@ -85,7 +86,7 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
             cam = v['cam0'] + v['unit'] * v['z']
             uv, _ = G.project_t(cam, V[torch.as_tensor(v['rim'])], v['size'])
             w, h = v['size']; keep = (uv[:, 0] > 3) & (uv[:, 1] > 3) & (uv[:, 0] < w - 4) & (uv[:, 1] < h - 4)
-            if keep.sum() > 10: loss_sil = loss_sil + CM.chamfer(v['mp'], uv[keep])[0]
+            if keep.sum() > 10: loss_sil = loss_sil + CM.chamfer(v['mp'], uv[keep], k=HUBER)[0]
             if w_edge > 0 and len(v['cedge']) > 10:
                 uv_e, _ = G.project_t(cam, V[torch.as_tensor(v['cedge'])], v['size'])
                 loss_sil = loss_sil + w_edge * sample_edge(v['edt'], uv_e, v['size'])
