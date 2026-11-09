@@ -267,6 +267,20 @@ def build_parts(V, F, k, share=None, wheels=(), exclude=None, min_area=4.0, max_
     return V, F, parts, log, cut
 
 
+def clean_plate(V, thick=0.3, round_in=0.4):
+    """a thin add-on (fin, dive plane, spoiler) carved as voxel cells -> one clean flat plate: the cells' best-fit plane,
+    the convex outline of the cells in that plane with rounded corners, extruded to the plate thickness"""
+    import trimesh
+    from shapely.geometry import MultiPoint
+    c = V.mean(0); _, _, W = np.linalg.svd(V - c); t, b, n = W[0], W[1], W[2]
+    Q = np.c_[(V - c) @ t, (V - c) @ b]
+    poly = MultiPoint([tuple(q) for q in Q]).convex_hull.buffer(-round_in).buffer(round_in, quad_segs=4).simplify(0.05)
+    pr = trimesh.creation.extrude_polygon(poly, thick)
+    n = np.cross(t, b)                                   # right-handed frame, so the extrusion is not mirrored
+    M = np.eye(4); M[:3, 0] = t; M[:3, 1] = b; M[:3, 2] = n; M[:3, 3] = c - thick / 2 * n
+    pr.apply_transform(M); return np.asarray(pr.vertices), np.asarray(pr.faces)
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
     det = detect(a[0], a[1], a[2], a[4] if len(a) > 4 else None)

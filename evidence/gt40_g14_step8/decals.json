@@ -1,0 +1,46 @@
+[
+ {
+  "view": "GT40REAL_11_right_side_a",
+  "photos": 2,
+  "centre": [
+   6.83,
+   -31.53,
+   14.83
+  ],
+  "radius": 10.39,
+  "texels": 32644
+ },
+ {
+  "view": "GT40REAL_10_front_right_high",
+  "photos": 2,
+  "centre": [
+   -66.54,
+   -19.86,
+   27.66
+  ],
+  "radius": 9.54,
+  "texels": 25127
+ },
+ {
+  "view": "GT40REAL_17_front_high_top",
+  "photos": 6,
+  "centre": [
+   50.6,
+   0.15,
+   25.22
+  ],
+  "radius": 10.98,
+  "texels": 32334
+ },
+ {
+  "view": "GT40REAL_04_rear_left_34",
+  "photos": 4,
+  "centre": [
+   6.95,
+   31.63,
+   16.27
+  ],
+  "radius": 9.43,
+  "texels": 25977
+ }
+]
