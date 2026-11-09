@@ -1,0 +1,92 @@
+{
+ "schema": "birco-base-profile/1",
+ "id": "base_truck_01",
+ "version": "1.0.0",
+ "class": "full-size crew-cab dually pickup (generic, debadged)",
+ "status": "PILOT - not a certified F-350 replica; not approved for release",
+ "source": {
+  "kind": "in-house",
+  "file": "evidence/f350_correction/c15/f350_candidate_C15.glb",
+  "built_by": "BIRCO ModelForge (engine/hardsurface/f350_c15.py, curve/loft/sweep parts, 0 parts tagged ai)",
+  "license": "BIRCO-owned. No third-party mesh. See evidence/truck_pilot_01/LICENSE.md",
+  "accuracy_note": "C15 is an unapproved prototype. Its own measured results carry over unchanged (docs/F350_C15.md): height -3.19 % vs spec FAIL, rear flare silhouette 4.04 % FAIL."
+ },
+ "wheels": {
+  "FL": "^wheel_FL_\\d+$",
+  "FR": "^wheel_FR_\\d+$",
+  "RL": "^wheel_RL_\\d+$",
+  "RR": "^wheel_RR_\\d+$"
+ },
+ "remove_brand_marks": {
+  "^badges_176e7b$": "bed-side red model-line lettering",
+  "^badges_39df7a$": "chrome lettering / badge set",
+  "^badges_c15_fender_[LR]$": "fender model-number badge",
+  "^badges_c15_door_[LR]$": "door engine badge disc",
+  "^grille_4$": "grille top-bar lettering",
+  "^grille_5$": "grille oval surround",
+  "^grille_6$": "manufacturer oval",
+  "^grille_7$": "oval script"
+ },
+ "split_accessories": {
+  "camper_shell_01": [
+   "^camper_shell$",
+   "^shell_glass$",
+   "^light_brake3_0227b1$"
+  ]
+ },
+ "paint_materials": [
+  "paint_black_gloss"
+ ],
+ "wheel_rim_materials": [
+  "wheel_black_gloss"
+ ],
+ "game_lod": {
+  "body_max_tris": 42000,
+  "wheel_max_tris": 6500,
+  "planar_dissolve_deg": 0.5
+ },
+ "mounts": {
+  "roof": {
+   "probe_gltf_z": 2.0,
+   "note": "cab roof centre, top surface"
+  },
+  "bed": {
+   "probe_gltf_z": 4.2,
+   "note": "bed floor centre"
+  },
+  "bumper_F": {
+   "note": "front bumper centre, front face"
+  },
+  "hitch": {
+   "note": "rear bumper centre, rear face, receiver height"
+  }
+ },
+ "wheel_tub_cuts": [
+  {
+   "part": "^underside$",
+   "wheels": [
+    "RL",
+    "RR"
+   ],
+   "radius_scale": 1.0,
+   "margin_m": 0.06,
+   "note": "clear the inner dual tyre plus 60 mm; sized for tyres up to 35 in"
+  }
+ ],
+ "liner_inner_gap": [
+  {
+   "part": "^arch_liner_[LR]$",
+   "gap_m": 0.03,
+   "note": "inner liner wall at least 30 mm from the inner dual tyre"
+  }
+ ],
+ "split_by_region": {
+  "camper_shell_01": [
+   {
+    "part": "^window_frames$",
+    "gltf_z_min": 2.86,
+    "note": "window_frames holds both cab and shell window surrounds; the shell's go with the shell"
+   }
+  ]
+ }
+}

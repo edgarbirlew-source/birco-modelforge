@@ -1,0 +1,25 @@
+{
+ "schema": "birco-truck-recipe/1",
+ "id": "stock_base_01",
+ "title": "Stock: debadged base, no accessories, no lift, base materials",
+ "status": "PILOT - customizable truck, not a certified F-350 replica",
+ "base": {
+  "id": "base_truck_01",
+  "version": "1.0.0",
+  "file": "evidence/truck_pilot_01/base/base_truck_01.glb",
+  "base_geometry_hash": "a7ffb8b9ed66122b50a4a908c098a906d5e7f2c5626022dbf6217cb89a5eef6d"
+ },
+ "paint": {
+  "body": {
+   "srgb": "#0d0d0f",
+   "metallic": 0.0,
+   "roughness": 0.2,
+   "clearcoat": 1.0,
+   "source": "C15 paint_black_gloss look"
+  }
+ },
+ "materials": {},
+ "decals": [],
+ "accessories": [],
+ "lift": null
+}

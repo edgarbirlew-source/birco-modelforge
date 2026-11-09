@@ -1,0 +1,28 @@
+{
+ "schema": "birco-accessory/1",
+ "id": "roof_light_bar_01",
+ "version": "1.0.0",
+ "name": "Roof light bar, 50 in, 10 pod",
+ "category": "lighting",
+ "mount": "roof",
+ "file": "evidence/truck_pilot_01/accessories/roof_light_bar_01.glb",
+ "build": "python engine/customize/build_light_bar.py OUT.glb 50 10",
+ "dimensions_mm": {
+  "length": 1270,
+  "depth": 85,
+  "height_bar": 78,
+  "foot_nominal": 100
+ },
+ "adjust": {
+  "foot_length": "set at assembly so each foot sole touches the roof (raycast)",
+  "offset_m": "fore/aft and height offset from mount_roof, in the recipe"
+ },
+ "removable": true,
+ "license": "BIRCO-owned, procedurally built, no brand marks",
+ "brand": "",
+ "sku": "",
+ "partner_url": "",
+ "disclosure_text": "",
+ "seat_gap_max_mm": 2.0,
+ "seat_note": "feet are stretched to the roof; soles sit 0.5 mm above the paint"
+}

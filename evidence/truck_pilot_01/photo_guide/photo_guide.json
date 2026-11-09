@@ -1,0 +1,64 @@
+{
+ "schema": "birco-photo-guide/1",
+ "photo": "evidence/truck_pilot_01/photo_guide/photoA_crop_from_C15_side_by_side.jpg",
+ "regions": {
+  "_note": "pixel boxes on photoA_crop_from_C15_side_by_side.jpg (owner photo A, 20241127_081836, as cut out in the C15 evidence)",
+  "paint": [
+   [
+    290,
+    270,
+    380,
+    380
+   ],
+   [
+    470,
+    300,
+    570,
+    420
+   ]
+  ],
+  "rim": [
+   [
+    775,
+    640,
+    860,
+    720
+   ]
+  ],
+  "_bands": {
+   "rim": [
+    65,
+    95
+   ]
+  }
+ },
+ "method": "median of pixels inside a luminance percentile band per region set (default P25-P75)",
+ "hints": {
+  "paint": {
+   "srgb_hex": "#282c32",
+   "pixels_used": 11179,
+   "pixels_total": 21900,
+   "percentile_band": [
+    25,
+    75
+   ],
+   "luminance_band": [
+    39.4,
+    50.7
+   ]
+  },
+  "rim": {
+   "srgb_hex": "#6a6c6a",
+   "pixels_used": 2042,
+   "pixels_total": 6800,
+   "percentile_band": [
+    65,
+    95
+   ],
+   "luminance_band": [
+    79.6,
+    130.7
+   ]
+  }
+ }
+}
