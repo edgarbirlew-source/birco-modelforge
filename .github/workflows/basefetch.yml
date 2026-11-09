@@ -1,0 +1,30 @@
+name: basefetch (licensed base shortlist metadata + GLBs)
+
+# Free GitHub runner only. Pulls live Sketchfab license metadata and a handful of Objaverse GLBs
+# listed in basefetch/request.json, commits them back to the mf-base-fetch branch. No bulk download.
+on:
+  push:
+    branches: [mf-base-fetch]
+    paths: ['basefetch/request.json', 'basefetch/fetch.py', '.github/workflows/basefetch.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install objaverse==0.1.7
+      - run: python basefetch/fetch.py
+      - name: Commit outputs
+        run: |
+          git config user.name "modelforge-basefetch"
+          git config user.email "modelforge-basefetch@users.noreply.github.com"
+          git add basefetch/out
+          git commit -m "basefetch outputs (run ${{ github.run_id }})" || echo "nothing to commit"
+          git push origin HEAD:mf-base-fetch

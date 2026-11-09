@@ -1,0 +1,15 @@
+{
+  "note": "Pilot base shortlist for issue #91 / customizable F-350 pilot. Metadata for every uid; GLB download only for the listed uids (no bulk catalog download).",
+  "metadata_uids": [
+    "642f8d3c610343be9935e0f71decbf3b",
+    "1ded9f27d0ae46e9a7f4c871eef7ed8e",
+    "2ddf67a348834f58b99594893b7dc011",
+    "c27dc71df79e4403a68697bc970e0183"
+  ],
+  "download_uids": [
+    "642f8d3c610343be9935e0f71decbf3b",
+    "1ded9f27d0ae46e9a7f4c871eef7ed8e",
+    "2ddf67a348834f58b99594893b7dc011"
+  ],
+  "searches": ["f350 dually", "f-350 dually", "super duty dually", "dually crew cab", "f350 crew cab", "dually truck", "heavy duty pickup dually"]
+}
