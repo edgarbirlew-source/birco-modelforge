@@ -115,11 +115,20 @@ class Sweep:
     def state(self): return {k: v.detach().numpy() for k, v in self.C.items()} | {'q': self.q.detach().numpy(), 'R': self.R.detach().numpy()}
 
     def load(self, st):
+        """a fit with a different number of controls along the length is resampled (control i sits at about i/(K-1) of
+        the length on a clamped B-spline), so a finer body can start from a coarser fit"""
+        def fit_len(a, n):
+            a = np.asarray(a, float)
+            if a.shape[0] == n: return a
+            u0 = np.linspace(0, 1, a.shape[0]); u1 = np.linspace(0, 1, n)
+            return np.stack([np.interp(u1, u0, c) for c in a.reshape(a.shape[0], -1).T], 1).reshape((n,) + a.shape[1:])
         with torch.no_grad():
             for k in self.C:
-                if k in st: self.C[k].copy_(torch.tensor(st[k], dtype=T))
+                if k in st: self.C[k].copy_(torch.tensor(fit_len(st[k], self.C[k].shape[0]), dtype=T))
             self.q.copy_(torch.tensor(st['q'], dtype=T))
-            if 'R' in st and st['R'].shape == tuple(self.R.shape): self.R.copy_(torch.tensor(st['R'], dtype=T))
+            if 'R' in st:
+                R = fit_len(st['R'], self.R.shape[0])
+                if R.shape == tuple(self.R.shape): self.R.copy_(torch.tensor(R, dtype=T))
 
 
 def profile(vtype, spec, n=400):
