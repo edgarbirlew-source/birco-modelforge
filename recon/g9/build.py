@@ -78,13 +78,17 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
     xc = (V[:, 0].max() + V[:, 0].min()) / 2
     V, implied, scale = to_spec(V, SPEC)
     print('photo-implied body size', implied, 'scale to spec', scale, flush=True)
-    if len(F) > 88000:
+    nbody = int(os.environ.get('G9_BODY_TRIS', 88000))   # LOD0 budget for the body (detailed wheels take ~17k)
+    if len(F) > nbody:
         import fast_simplification
-        V, F = fast_simplification.simplify(V.astype(np.float32), F.astype(np.int64), target_reduction=1 - 88000 / len(F))
+        V, F = fast_simplification.simplify(V.astype(np.float32), F.astype(np.int64), target_reduction=1 - nbody / len(F))
         V = V.astype(float)
     import xatlas
     vmap, Fu, uv = xatlas.parametrize(V.astype(np.float32), F.astype(np.uint32))
     Vu = V[vmap]; chart_of_face = np.zeros(len(Fu), int)
+    # G14 two-piece bodies: which faces belong to the cabin (greenhouse) piece. Glass can only be on the cabin, and the
+    # glass becomes its own part there (G14 rule 3).
+    cab_face = cabin_faces(z, Vu, Fu, xc, scale) if 'cabin_zt' in z.files else None
     print('uv', len(Vu), len(Fu), flush=True)
     # paint
     cams = fj['cameras']; views = []
@@ -110,12 +114,21 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
         # `tau` of the votes is painted that colour (the lightest colour, decal grounds, is left alone)
         share = votes / np.maximum(votes.sum(1, keepdims=True), 1e-9); Lp = np.array(pal)[:, 0]
         dk, lt = int(Lp.argmin()), int(Lp.argmax()); g = (share[:, dk] >= tau) & (win != lt)
+        if cab_face is not None: g &= cab_face[f]          # glass only on the greenhouse, never on the body sides
         print('glass rule: texels set to the darkest colour', int((g & (win != dk)).sum()), flush=True); win = np.where(g, dk, win)
     lbl[ys, xs] = np.where(has, win, -2)
+    if os.environ.get('G14_LIVERY') == 'vector':
+        # G14 clean vector livery: votes pooled per face, smoothed over the surface, small islands merged, smooth borders
+        from ..g14 import livery as LV
+        tl, _ = LV.texel_labels(Vu, Fu, uv, ys, xs, f, votes, len(pal), res,
+                                min_frac=float(os.environ.get('G14_LIVERY_MIN', 0.002)),
+                                smooth=int(os.environ.get('G14_LIVERY_SMOOTH', 6)))
+        lbl[ys, xs] = tl; print('vector livery: colour shares', np.round(np.bincount(tl, minlength=len(pal)) / len(tl), 3), flush=True)
+    vote_sh = votes / np.maximum(votes.sum(1, keepdims=True), 1e-9); vote_f = f      # kept for the glass part
     if os.environ.get('G9_DUMP_VOTES'): np.savez_compressed(os.environ['G9_DUMP_VOTES'], ys=ys, xs=xs, f=f, votes=votes, pal=np.array(pal), chart=chart_of_face[f], Vu=Vu, Fu=Fu, uv=uv)
     # texels nobody saw (underside): the dominant paint
     dom = int(np.bincount(lbl[lbl >= 0]).argmax()); lbl[lbl == -2] = dom
-    lbl = PT.clean(lbl, fid, chart_of_face, npal=len(pal))
+    if os.environ.get('G14_LIVERY') != 'vector': lbl = PT.clean(lbl, fid, chart_of_face, npal=len(pal))
     rgb_pal = np.array([PT.lab_to_rgb(p) for p in pal])
     atlas = np.zeros((res, res, 3), np.uint8); atlas[lbl >= 0] = rgb_pal[lbl[lbl >= 0]]
     # pad charts by 4 texels so mip-mapping does not bleed black
@@ -149,6 +162,33 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
         for nm, Va, Fa in parts:
             Va = Va.copy(); Va[:, 0] = xc + (Va[:, 0] - xc) * scale[0]; Va[:, 1] *= scale[1]; Va[:, 2] *= scale[2]
             extra.append(('addon_' + nm, Va, Fa, col[nm[:-2]]))
+    if cab_face is not None and tau > 0:
+        # glass part (G14 rule 3): windows are found from the cabin's shape and the photos together. Candidates are
+        # cabin faces that are not roof (normal not mostly up), clear of the crease and the roof edge; a candidate is
+        # glass where the photos do not vote it firmly as paint (glass splits its votes between sky, interior and
+        # reflected body colour; painted pillars do not). The glass is its own mesh, lifted 0.04 in off the body.
+        Lp = np.array(pal)[:, 0]; dk = int(Lp.argmin())
+        nf = np.cross(Vu[Fu[:, 1]] - Vu[Fu[:, 0]], Vu[Fu[:, 2]] - Vu[Fu[:, 0]]); nf /= np.maximum(np.linalg.norm(nf, axis=1, keepdims=True), 1e-12)
+        zc = Vu[Fu].mean(1)[:, 2]; zlo, zhi = np.percentile(zc[cab_face], [2, 99.5])
+        cand = cab_face & (nf[:, 2] < 0.8) & (zc > zlo + 1.5) & (zc < zhi - 1.0) & (CABIN_CLEAR > float(os.environ.get('G14_GLASS_CLEAR', 3.0)))
+        sh = vote_sh; f = vote_f
+        top = np.zeros(len(Fu)); n_t = np.bincount(f, minlength=len(Fu)).astype(float)
+        for k in range(len(pal)):
+            if k == dk: continue
+            top = np.maximum(top, np.bincount(f, weights=sh[:, k], minlength=len(Fu)) / np.maximum(n_t, 1))
+        dark = np.bincount(f, weights=sh[:, dk], minlength=len(Fu)) / np.maximum(n_t, 1)
+        gsel = cand & ((dark >= float(os.environ.get("G14_GLASS_DARK", 0.45))) | (top < float(os.environ.get("G14_GLASS_TOP", 0.35))))
+        # clean the selection on the mesh: drop specks, fill pinholes (two rounds of face-neighbour majority)
+        adj = trimesh.Trimesh(Vu, Fu, process=False).face_adjacency
+        for _ in range(3):
+            cnt = np.bincount(adj.ravel(), minlength=len(Fu)).astype(float)
+            on = np.bincount(adj[:, 0], weights=gsel[adj[:, 1]], minlength=len(Fu)) + np.bincount(adj[:, 1], weights=gsel[adj[:, 0]], minlength=len(Fu))
+            gsel = cand & (on / np.maximum(cnt, 1) >= 0.5) | (gsel & (on >= 2))
+        if gsel.sum() > 50:
+            gm = trimesh.Trimesh(Vu, Fu[gsel], process=False); gm.remove_unreferenced_vertices()
+            Vg = np.asarray(gm.vertices) + 0.04 * gm.vertex_normals
+            extra.append(('glass', Vg, np.asarray(gm.faces), (18, 24, 30)))
+            print('glass part: faces', int(gsel.sum()), 'of', int(cand.sum()), 'candidates', flush=True)
     X.build(Vu, Fu, uv, atlas, SPEC, rim_rgb, os.path.join(out, 'gt40_g9_lod0.glb'), extra=extra)
     shares = np.bincount(lbl[lbl >= 0], minlength=len(pal)) / max(1, (lbl >= 0).sum())
     json.dump(dict(photo_implied_body_size_in={k: round(v, 2) for k, v in implied.items()}, scale_to_spec=[round(float(s), 4) for s in scale],
@@ -158,6 +198,25 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
                    addon_parts=[dict(name=e[0], triangles=int(len(e[2])), rgb=list(e[3])) for e in extra]),
               open(os.path.join(out, 'build.json'), 'w'), indent=1)
     print('built', flush=True)
+
+
+CABIN_CLEAR = None
+
+
+def cabin_faces(z, Vu, Fu, xc, scale):
+    """faces nearer the cabin piece than the lower piece of a G14 two-piece fit (pieces rebuilt from the saved controls,
+    scaled to spec like the body)"""
+    from scipy.spatial import cKDTree
+    from ..g14.two_piece import TwoPieceBody
+    b = TwoPieceBody(SPEC, str(z['vtype']), int(z['K']), int(z['Kc']), 241, 91, J=int(z['lower_R'].shape[1] - 1) if 'lower_R' in z.files else 0)
+    b.load(z); P = b.vertices().detach().numpy(); s = b.split
+    P = P.copy(); P[:, 0] = xc + (P[:, 0] - xc) * scale[0]; P[:, 1] *= scale[1]; P[:, 2] *= scale[2]
+    c = Vu[Fu].mean(1)
+    dl, _ = cKDTree(P[:s]).query(c); dc, _ = cKDTree(P[s:]).query(c)
+    lab = dc < dl; print('cabin faces', int(lab.sum()), 'of', len(Fu), flush=True)
+    global CABIN_CLEAR
+    CABIN_CLEAR = dl                                   # distance of each face from the lower piece (glass sits clear of it)
+    return lab
 
 
 def rim_colour(views, rgb_pal, cen, cmap):

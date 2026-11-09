@@ -1,6 +1,7 @@
 """G9 export: body (UV atlas, solid-colour base texture) + four generic wheels (tyre + rim at the spec positions and
 sizes) as a glTF 2.0 binary. glTF frame: metres, +X = nose, +Y = up, +Z = car's right (our y is the car's left).
 """
+import os
 import numpy as np, trimesh
 from PIL import Image
 from . import geom as G
@@ -48,6 +49,20 @@ def rim_mesh(rim_r, w, outer_sign):
 def wheels(spec, rim_rgb):
     out = []
     names = ['FL', 'FR', 'RL', 'RR']
+    if os.environ.get('G14_WHEELS') == 'detailed':
+        # detailed running gear from the parts library (recon.parts.running): grooved tyre with tread, alloy barrel,
+        # 5 spokes, hub and knock-off, vented disc; split by material so the game can shade each one
+        from ..parts import running as RN
+        groups = (('tyre', (2, 3, 4), (18, 18, 18), 0.85, 0.0), ('rim', (0, 5, 6), tuple(int(x) for x in rim_rgb), 0.35, 0.6),
+                  ('chrome', (1, 7), (200, 200, 205), 0.15, 1.0), ('disc', (8,), (90, 90, 95), 0.5, 0.8))
+        for nm, c, tyre in zip(names, G.wheel_centres(spec), [spec['tyre_f']] * 2 + [spec['tyre_r']] * 2):
+            m, fl = RN.wheel(dict(width=tyre['width'], od=tyre['diameter'], rim_d=tyre['rim'], center=c, outward=np.sign(c[1])), nseg=32)
+            for g, labs, rgb, rough, metal in groups:
+                sel = np.isin(fl, labs)
+                if not sel.any(): continue
+                sub = trimesh.Trimesh(np.asarray(m.vertices), np.asarray(m.faces)[sel], process=False); sub.remove_unreferenced_vertices()
+                out.append((g + '_' + nm, np.asarray(sub.vertices), np.asarray(sub.faces), rgb, rough, metal))
+        return out
     for nm, c, (r, w), tyre in zip(names, G.wheel_centres(spec), G.wheel_dims(spec), [spec['tyre_f']] * 2 + [spec['tyre_r']] * 2):
         rim_r = tyre['rim'] / 2 + 0.6
         V, F = tyre_mesh(r, w, rim_r); out.append(('tyre_' + nm, V + c, F, (18, 18, 18), 0.85, 0.0))
