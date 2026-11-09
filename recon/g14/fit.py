@@ -11,6 +11,7 @@ import numpy as np, torch, trimesh
 from ..g9 import geom as G, cameras as CM, solve as SV
 from ..g9.fit import load_cams, pp_sd
 from .body import SmoothBody
+from .two_piece import TwoPieceBody, union
 
 T = G.T
 SPEC = SV.SPEC
@@ -25,8 +26,13 @@ def weld(V, F):
 def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
     os.makedirs(out, exist_ok=True); torch.set_num_threads(4)
     cj = load_cams(cams_json); names = sorted(cj)
-    body = SmoothBody(SPEC, KU=int(os.environ.get('G14_KU', 16)), M=int(os.environ.get('G14_M', 8))).from_type(vtype)
-    if os.environ.get('G14_INIT'):
+    two = os.environ.get('G14_PIECES', '1') == '2'
+    if two:   # step 2: lower body + cabin meeting at a crease (recon.g14.two_piece)
+        body = TwoPieceBody(SPEC, vtype, K=int(os.environ.get('G14_K', 12)), Kc=int(os.environ.get('G14_KC', 10))).from_type()
+        if os.environ.get('G14_INIT'): body.load(np.load(os.environ['G14_INIT']))
+    else:
+        body = SmoothBody(SPEC, KU=int(os.environ.get('G14_KU', 16)), M=int(os.environ.get('G14_M', 8))).from_type(vtype)
+    if not two and os.environ.get('G14_INIT'):
         C0 = np.load(os.environ['G14_INIT'])['C']
         if C0.shape == tuple(body.C.shape):
             with torch.no_grad(): body.C.copy_(torch.tensor(C0, dtype=T))
@@ -44,7 +50,7 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
     Wv, Wf, off = [], [], len(body.vertices().detach())
     for _, Vw, Fw, *_ in X.wheels(SPEC, np.array([0, 0, 0])): Wv.append(Vw); Wf.append(Fw + off); off += len(Vw)
     Wvt = torch.tensor(np.concatenate(Wv), dtype=T); Fall = np.concatenate([F, np.concatenate(Wf)])
-    opt = torch.optim.Adam([{'params': [body.C], 'lr': float(os.environ.get('G14_LR', 0.004))},
+    opt = torch.optim.Adam([{'params': body.params if two else [body.C], 'lr': float(os.environ.get('G14_LR', 0.08 if two else 0.004))},
                             {'params': [v['z'] for v in views], 'lr': float(os.environ.get('G9_LR_CAM', 0.03))}])
     reg_w = float(os.environ.get('G14_REG', 50.0)); hist = []; t0 = time.time()
     # fairness on the surface itself (thin-plate: |L L V|^2 with the umbrella Laplacian of the welded grid): the
@@ -83,6 +89,11 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
         if it % 20 == 0:
             print(f'it {it} loss {float(loss):.2f} sil {float(loss_sil) / len(views):.2f} size {float(size_pen):.2f} reg {float(body.smooth()):.4f} fair {float(fair):.5f} '
                   f'L {float(L):.1f} W {float(W):.1f} H {float(H):.1f} {time.time() - t0:.0f}s', flush=True)
+    cams = {v['name']: dict(cam=(v['cam0'] + v['unit'] * v['z']).detach().numpy().tolist(), tyres=[]) for v in views}
+    if two:
+        save_two(body, out); json.dump(dict(cameras=cams, hist=hist[::5], vehicle_type=vtype, pieces=2,
+                                            controls=int(sum(c.numel() for c in body.params))), open(os.path.join(out, 'fit.json'), 'w'))
+        print('done', flush=True); return
     # the saved surface is sampled finer than the fit grid (same controls), so no facets show in the zebra
     fine = SmoothBody(SPEC, KU=body.KU, M=body.M, NU=int(os.environ.get('G14_OUT_NU', 301)), NP=int(os.environ.get('G14_OUT_NP', 91)))
     V, Fw = weld(fine.vertices(body.C.detach()).detach().numpy(), fine.F)
@@ -90,6 +101,14 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
     np.savez_compressed(os.path.join(out, 'fit_mesh.npz'), V=V, F=Fw, C=body.C.detach().numpy())
     json.dump(dict(cameras=cams, hist=hist[::5], vehicle_type=vtype, controls=int(body.C.numel())), open(os.path.join(out, 'fit.json'), 'w'))
     print('done', flush=True)
+
+
+def save_two(body, out):
+    """both pieces resampled finer (same controls), then their boolean union: the crease where they meet is exact"""
+    fine = body.resampled(int(os.environ.get('G14_OUT_NS', 321)), int(os.environ.get('G14_OUT_NT', 121)))
+    V = fine.vertices().detach().numpy(); s = fine.split
+    Vu, Fu = union([V[:s], V[s:]], [fine.F[fine.piece_faces[0]], fine.F[fine.piece_faces[1]] - s])
+    body.save(os.path.join(out, 'fit_mesh.npz'), Vu, Fu)
 
 
 def resample(fit_dir, out_dir):
