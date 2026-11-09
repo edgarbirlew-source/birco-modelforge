@@ -1,15 +1,37 @@
 {
-  "note": "Pilot base shortlist for issue #91 / customizable F-350 pilot. Metadata for every uid; GLB download only for the listed uids (no bulk catalog download).",
-  "metadata_uids": [
-    "642f8d3c610343be9935e0f71decbf3b",
-    "1ded9f27d0ae46e9a7f4c871eef7ed8e",
-    "2ddf67a348834f58b99594893b7dc011",
-    "c27dc71df79e4403a68697bc970e0183"
-  ],
-  "download_uids": [
-    "642f8d3c610343be9935e0f71decbf3b",
-    "1ded9f27d0ae46e9a7f4c871eef7ed8e",
-    "2ddf67a348834f58b99594893b7dc011"
-  ],
-  "searches": ["f350 dually", "f-350 dually", "super duty dually", "dually crew cab", "f350 crew cab", "dually truck", "heavy duty pickup dually"]
+ "note": "Generic (unbranded) heavy-duty pickup / dually base search for issue #91 after Edgar ruled out OEM licensing. Metadata + thumbnails only; no GLB downloads.",
+ "metadata_uids": [
+  "eb15941bdbdc4e4098f3b72e30f1ed9d",
+  "40c94d8b31f94df3bd80348cac8624f1",
+  "0a2e77d28970460cbc891ab3d31f396b",
+  "8164d1322d7e4e9d857d71c79a90db17",
+  "aa1ff58f50ba4286b4e0c987824ed571",
+  "7cf3226824a94b0d909a7ba0949bb5fe",
+  "ae77646f51e442e4b5b22e0d5ea99a08",
+  "3f1667eef68f427dafdadf9902ba1f3d",
+  "8026dc5f17254c9dbaeae2ee6e4f2779",
+  "4d8e36c889024716bd1c11ca2967e159",
+  "ee5a8d7fa416468fa38bcf1bbb84fcc1",
+  "5615b16ba2e24f7ab6cd26eda7946ae8",
+  "1c229002b55148e99b144e58e4fd9562",
+  "0c1cde72a0d24213be44365dddff85f3",
+  "e7971d14e311432f841817786903839a"
+ ],
+ "download_uids": [],
+ "searches": [
+  "dually|cc0",
+  "dually|by",
+  "dually truck|cc0",
+  "dually truck|by",
+  "pickup truck|cc0",
+  "pickup truck|by",
+  "crew cab pickup|cc0",
+  "crew cab pickup|by",
+  "heavy duty pickup|cc0",
+  "heavy duty pickup|by",
+  "lifted truck|cc0",
+  "lifted truck|by",
+  "generic pickup|cc0",
+  "generic pickup|by"
+ ]
 }

@@ -32,8 +32,12 @@ json.dump(meta, open(os.path.join(OUT, "sketchfab_meta.json"), "w"), indent=1)
 
 search = {}
 for q in req["searches"]:
-    url = "https://api.sketchfab.com/v3/search?" + urllib.parse.urlencode(
-        {"type": "models", "q": q, "downloadable": "true", "count": 24})
+    lic = None
+    if "|" in q: q, lic = q.split("|", 1)
+    params = {"type": "models", "q": q, "downloadable": "true", "count": 24, "sort_by": "-likeCount"}
+    if lic: params["license"] = lic
+    url = "https://api.sketchfab.com/v3/search?" + urllib.parse.urlencode(params)
+    q = q + ("|" + lic if lic else "")
     d = get(url)
     rows = []
     for m in d.get("results", []):
@@ -46,6 +50,7 @@ for q in req["searches"]:
 json.dump(search, open(os.path.join(OUT, "sketchfab_search.json"), "w"), indent=1)
 
 # thumbnails of the shortlist
+thumb_uids = list(meta) + [r["uid"] for rows in search.values() if isinstance(rows, list) for r in rows][:0]
 for u, m in meta.items():
     try:
         d = get(f"https://api.sketchfab.com/v3/models/{u}")
@@ -55,6 +60,8 @@ for u, m in meta.items():
     except Exception as e:
         print("thumb", u, e)
 
+if not req["download_uids"]:
+    sys.exit(0)
 import objaverse
 paths = objaverse.load_objects(uids=req["download_uids"], download_processes=2)
 ann = objaverse.load_annotations(req["download_uids"])
