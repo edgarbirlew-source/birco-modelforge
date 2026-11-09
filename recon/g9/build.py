@@ -78,6 +78,21 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
     xc = (V[:, 0].max() + V[:, 0].min()) / 2
     V, implied, scale = to_spec(V, SPEC)
     print('photo-implied body size', implied, 'scale to spec', scale, flush=True)
+    feat_parts = []
+    if os.environ.get('G14_FEATURES'):
+        # real lamps, grilles and intakes placed from the photos (recon.g14.features): recesses pressed into the body
+        # here, before the unwrap, so the paint and the gates see the final surface
+        from ..g14 import features as FT
+        det = dict(np.load(os.environ['G14_FEATURES']))
+        unscale = lambda P: np.c_[xc + (P[:, 0] - xc) / scale[0], P[:, 1] / scale[1], P[:, 2] / scale[2]]
+        fk, fsh = FT.face_classes(det, V, F, unscale)
+        wl = [(c, d[0]) for c, d in zip(G.wheel_centres(SPEC), G.wheel_dims(SPEC))]
+        cab0 = cabin_faces(z, V, F, xc, scale) if 'cabin_zt' in z.files else None
+        V, F, feat_parts, feat_log, feat_cut = FT.build_parts(V, F, fk, share=fsh, wheels=wl, exclude=cab0)
+        print('feature parts', feat_log, flush=True)
+        if feat_cut is not None:
+            np.savez_compressed(os.path.join(out, 'feature_cutters.npz'), V=np.asarray(feat_cut.vertices), F=np.asarray(feat_cut.faces))
+        json.dump(feat_log, open(os.path.join(out, 'feature_parts.json'), 'w'), indent=1)
     nbody = int(os.environ.get('G9_BODY_TRIS', 88000))   # LOD0 budget for the body (detailed wheels take ~17k)
     if len(F) > nbody:
         import fast_simplification
@@ -195,6 +210,7 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
         for nm, Va, Fa in parts:
             Va = Va.copy(); Va[:, 0] = xc + (Va[:, 0] - xc) * scale[0]; Va[:, 1] *= scale[1]; Va[:, 2] *= scale[2]
             extra.append(('addon_' + nm, Va, Fa, col[nm[:-2]]))
+    extra += feat_parts
     if cab_face is not None and tau > 0:
         # glass part (G14 rule 3): windows are found from the cabin's shape and the photos together. Candidates are
         # cabin faces that are not roof (normal not mostly up), clear of the crease and the roof edge; a candidate is

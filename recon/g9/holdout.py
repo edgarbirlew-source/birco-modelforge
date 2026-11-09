@@ -92,7 +92,8 @@ def run(photo_dir, mask_dir, wseed_json, seeds_json, holdout_json, fit_dir, buil
                                 'outline_chamfer_px: mean symmetric distance between the photo outline and the model outline',
                    cameras=camrows, dropped=cf.get('dropped', {})), open(os.path.join(ev, 'cameras.json'), 'w'), indent=1)
     rows, reg = GT.contour_gate(parts, views, SPEC, ev)
-    dims = GT.dimensions(parts, SPEC); sm = GT.smoothness(parts, g6_rough); lod = GT.lod(allparts)
+    dims = GT.dimensions(parts, SPEC); fx = os.path.join(build_dir, 'feature_cutters.npz')
+    sm = GT.smoothness(parts, g6_rough, exclude=(lambda z: (z['V'], z['F']))(np.load(fx)) if os.path.exists(fx) else None); lod = GT.lod(allparts)
     from ..g8 import paint8 as P8
     pg = P8.gate(os.path.join(build_dir, 'atlas_base.png'), g3_atlas)
     import trimesh
