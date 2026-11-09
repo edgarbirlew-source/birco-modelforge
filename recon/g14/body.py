@@ -34,12 +34,17 @@ def bspline_basis(n_ctrl, t):
 
 
 class SmoothBody:
-    def __init__(self, spec, KU=16, M=8, NU=181, NP=61):
-        self.spec = spec; self.KU, self.M = KU, M
+    def __init__(self, spec, KU=16, M=8, NU=181, NP=61, axis='x', centre=None, abc=None, regular=1):
+        """axis 'x': the poles are the nose and tail tips (step 1). axis 'z': the poles are straight up and straight down
+        (step 2 pieces: the lower body's poles sit under the cabin and under the floor, both hidden; the cabin's top pole
+        is the middle of the roof). regular: term m gets the factor sin(u)^min(m, regular), so the surface stays smooth
+        through a pole (1 keeps the step 1 surface)."""
+        self.spec = spec; self.KU, self.M = KU, M; self.axis = axis
         L, W, H = spec['length'], spec['width'], spec['height']
-        self.centre = np.array([0.0, 0.0, 0.45 * H]); self.abc = np.array([L / 2, W / 2, 0.55 * H])
+        self.centre = np.array([0.0, 0.0, 0.45 * H]) if centre is None else np.asarray(centre, float)
+        self.abc = np.array([L / 2, W / 2, 0.55 * H]) if abc is None else np.asarray(abc, float)
         # u spacing denser near the tips (nose and tail faces need resolution), phi uniform
-        s = np.linspace(0, 1, NU); u = np.pi * (s - np.sin(2 * np.pi * s) / (2 * np.pi) * 0.6)
+        s = np.linspace(0, 1, NU); u = np.pi * (s - np.sin(2 * np.pi * s) / (2 * np.pi) * 0.6) if axis == 'x' else np.pi * s
         phi = np.linspace(0, np.pi, NP)
         self.u, self.phi = u, phi
         Bu = bspline_basis(KU, u / np.pi)                                   # (NU, KU)
@@ -47,10 +52,15 @@ class SmoothBody:
         su = np.sin(u)
         # basis tensor: g[i, j] = sum_k sum_m C[k, m] Bu[i, k] cm[j, m] f_m(u_i)
         self.Bu = torch.tensor(Bu, dtype=T); self.cm = torch.tensor(cm, dtype=T)
-        fm = np.ones((NU, M + 1)); fm[:, 1:] = su[:, None]; self.fm = torch.tensor(fm, dtype=T)
+        fm = np.ones((NU, M + 1))
+        for m in range(1, M + 1): fm[:, m] = su ** min(m, regular)
+        self.fm = torch.tensor(fm, dtype=T)
         A, B, C = self.abc
         U, P = np.meshgrid(u, phi, indexing='ij')
-        D = np.stack([A * np.cos(U), B * np.sin(U) * np.sin(P), C * np.sin(U) * np.cos(P)], -1)  # (NU, NP, 3), y >= 0
+        if axis == 'x':
+            D = np.stack([A * np.cos(U), B * np.sin(U) * np.sin(P), C * np.sin(U) * np.cos(P)], -1)  # (NU, NP, 3), y >= 0
+        else:   # u from straight up (0) to straight down (pi), phi from the nose (0) round the left side to the tail (pi)
+            D = np.stack([A * np.sin(U) * np.cos(P), B * np.sin(U) * np.sin(P), C * np.cos(U)], -1)
         self.D = torch.tensor(D, dtype=T)
         self.C = torch.zeros((KU, M + 1), dtype=T, requires_grad=True)
         self.F = self._faces(NU, NP)

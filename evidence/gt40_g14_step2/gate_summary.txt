@@ -1,0 +1,30 @@
+/home/claude/g10out/evts1
+   True Outline overlap >= 0.95, fitted photos (16/16, min 0.9522)
+   False Outline overlap >= 0.95, hold-out photos (1/4, min 0.9365)
+   False Region p90 <= 1.0 in on every photo: nose (10/18 photos, worst 3.47 in on 04_rear_left_34; all photos pooled 1.159 in)
+   False Region p90 <= 1.0 in on every photo: front fender peaks (16/18 photos, worst 1.49 in on 16_front_low; all photos pooled 0.744 in)
+   False Region p90 <= 1.0 in on every photo: rear haunches (16/18 photos, worst 1.07 in on 09_rear_right_34; all photos pooled 0.658 in)
+   False Region p90 <= 1.0 in on every photo: cabin roof (16/18 photos, worst 2.55 in on 16_front_low; all photos pooled 0.633 in)
+   False Region p90 <= 1.0 in on every photo: a pillars (10/16 photos, worst 3.03 in on 09_rear_right_34; all photos pooled 1.484 in)
+   True Smoothness p95 0.0981 in <= G6 0.2001 in (margin 51.0 %)
+   True LOD0 triangles 96048 < 100,000
+/home/claude/g10out/evts2
+   True Outline overlap >= 0.95, fitted photos (16/16, min 0.9543)
+   False Outline overlap >= 0.95, hold-out photos (1/4, min 0.9099)
+   False Region p90 <= 1.0 in on every photo: nose (11/18 photos, worst 2.62 in on 10_front_right_high; all photos pooled 0.819 in)
+   False Region p90 <= 1.0 in on every photo: front fender peaks (16/18 photos, worst 1.06 in on 18_front_high_b; all photos pooled 0.744 in)
+   False Region p90 <= 1.0 in on every photo: rear haunches (16/18 photos, worst 1.15 in on 12_right_side_b; all photos pooled 0.643 in)
+   False Region p90 <= 1.0 in on every photo: cabin roof (16/18 photos, worst 4.58 in on 16_front_low; all photos pooled 0.778 in)
+   False Region p90 <= 1.0 in on every photo: a pillars (10/16 photos, worst 3.15 in on 09_rear_right_34; all photos pooled 1.149 in)
+   True Smoothness p95 0.0894 in <= G6 0.2001 in (margin 55.3 %)
+   True LOD0 triangles 96048 < 100,000
+/home/claude/g10out/evts3
+   True Outline overlap >= 0.95, fitted photos (16/16, min 0.9549)
+   False Outline overlap >= 0.95, hold-out photos (1/4, min 0.9237)
+   False Region p90 <= 1.0 in on every photo: nose (10/18 photos, worst 3.13 in on 04_rear_left_34; all photos pooled 1.03 in)
+   False Region p90 <= 1.0 in on every photo: front fender peaks (14/18 photos, worst 1.65 in on 18_front_high_b; all photos pooled 0.936 in)
+   True Region p90 <= 1.0 in on every photo: rear haunches (18/18 photos, worst 0.98 in on 09_rear_right_34; all photos pooled 0.675 in)
+   False Region p90 <= 1.0 in on every photo: cabin roof (16/18 photos, worst 2.81 in on 16_front_low; all photos pooled 0.714 in)
+   False Region p90 <= 1.0 in on every photo: a pillars (10/17 photos, worst 2.7 in on 09_rear_right_34; all photos pooled 0.989 in)
+   True Smoothness p95 0.1084 in <= G6 0.2001 in (margin 45.8 %)
+   True LOD0 triangles 96048 < 100,000
