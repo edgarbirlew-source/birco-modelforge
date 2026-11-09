@@ -1,0 +1,49 @@
+{
+ "schema": "birco-accessory/1",
+ "id": "lightbar_roof_50in",
+ "name": "Roof LED light bar, 50 in, straight",
+ "category": "roof_lightbar",
+ "mounting_point": "mount_roof",
+ "dimensions_m": {
+  "length": 1.27,
+  "height": 0.085,
+  "depth": 0.075
+ },
+ "params": {
+  "length_m": 1.27,
+  "height_m": 0.085,
+  "depth_m": 0.075,
+  "cells": 20,
+  "clearance_m": 0.06,
+  "bracket_x_m": 0.42
+ },
+ "materials": {
+  "acc_housing": {
+   "color": "#16171a",
+   "metallic": 0.4,
+   "roughness": 0.45
+  },
+  "acc_bracket": {
+   "color": "#16171a",
+   "metallic": 0.4,
+   "roughness": 0.5
+  },
+  "acc_lens": {
+   "color": "#c9d3dc",
+   "metallic": 0.0,
+   "roughness": 0.08
+  },
+  "acc_led": {
+   "color": "#ffffff",
+   "metallic": 0.0,
+   "roughness": 0.2,
+   "emissive": "#e8f0ff"
+  }
+ },
+ "geometry": "BIRCO parametric (engine/kit/parts.py lightbar); brackets reach the roof skin found by ray casts",
+ "removable": true,
+ "brand": "",
+ "sku": "",
+ "partner_url": "",
+ "disclosure_text": ""
+}

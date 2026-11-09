@@ -1,0 +1,14 @@
+{
+ "schema": "birco-accessory/1",
+ "id": "tyre_at_35x12_5r17",
+ "name": "All-terrain tyre 35x12.50R17 on 17 in dually wheels (set of 6)",
+ "category": "tire",
+ "mounting_point": "mount_hub_*",
+ "dimensions_m": {"tyre_diameter": 0.889, "tyre_width": 0.3175, "rim_diameter": 0.4318},
+ "geometry": "BIRCO parametric (engine/kit/parts.py wheel_assembly)",
+ "removable": true,
+ "brand": "",
+ "sku": "",
+ "partner_url": "",
+ "disclosure_text": ""
+}

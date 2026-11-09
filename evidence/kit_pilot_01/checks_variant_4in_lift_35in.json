@@ -1,0 +1,753 @@
+{
+ "file": "evidence/kit_pilot_01/variant_4in_lift_35in.glb",
+ "bytes": 2305444,
+ "sha256": "408390383f23de64772a38e01f491aefc494bb83b7d8470461c7307c0d026d31",
+ "checks": {
+  "wheel_clearance": {
+   "method": "tyre surface samples vs body surface samples (KD-tree), steering about the wheel centre, bump = wheel up",
+   "limit_m": 0.015,
+   "steer_gate_deg": 25,
+   "steer_swept_deg": 40,
+   "bump_m": 0.075,
+   "worst_in_gate": {
+    "wheel": "wheel_RR",
+    "steer_deg": 0,
+    "bump_m": 0.075,
+    "min_clearance_m": 0.0035,
+    "nearest_part": "chassis_frame"
+   },
+   "steer_limits": {
+    "wheel_FL": {
+     "max_clear_steer_deg_with_bump": 25,
+     "first_contact_part": "chassis_frame"
+    },
+    "wheel_FR": {
+     "max_clear_steer_deg_with_bump": 25,
+     "first_contact_part": "chassis_frame"
+    }
+   },
+   "per_wheel_worst_in_gate": {
+    "wheel_FL": {
+     "wheel": "wheel_FL",
+     "steer_deg": 25,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0206,
+     "nearest_part": "chassis_frame"
+    },
+    "wheel_FR": {
+     "wheel": "wheel_FR",
+     "steer_deg": -25,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0233,
+     "nearest_part": "chassis_frame"
+    },
+    "wheel_RL": {
+     "wheel": "wheel_RL",
+     "steer_deg": 0,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0177,
+     "nearest_part": "chassis_frame"
+    },
+    "wheel_RR": {
+     "wheel": "wheel_RR",
+     "steer_deg": 0,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0035,
+     "nearest_part": "chassis_frame"
+    }
+   },
+   "rows": [
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": -40,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0223,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": -35,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0442,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": -30,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0614,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": -25,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0785,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": -20,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0744,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": -15,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0744,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": -10,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0738,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": -5,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0793,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 0,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.086,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 5,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0818,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 10,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0747,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 15,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0708,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 20,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0583,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 25,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.032,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 30,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0088,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 35,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0015,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 40,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0016,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": -40,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0029,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": -35,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0163,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": -30,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.04,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": -25,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0526,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": -20,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0636,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": -15,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0646,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": -10,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0662,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": -5,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0728,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 0,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0797,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 5,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0776,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 10,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0756,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 15,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0701,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 20,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0498,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 25,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0206,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 30,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0031,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 35,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0015,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FL",
+     "steer_deg": 40,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0018,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": -40,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0013,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": -35,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0009,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": -30,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0098,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": -25,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0326,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": -20,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0597,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": -15,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0706,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": -10,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0737,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": -5,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0822,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 0,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0853,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 5,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0782,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 10,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0736,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 15,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0734,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 20,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0623,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 25,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.039,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 30,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0218,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 35,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0067,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 40,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0032,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": -40,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0008,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": -35,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0015,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": -30,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0018,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": -25,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0233,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": -20,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0531,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": -15,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0699,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": -10,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0761,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": -5,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.078,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 0,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0799,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 5,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0714,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 10,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0658,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 15,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0627,
+     "nearest_part": "body_shell"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 20,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0531,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 25,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0251,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 30,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0046,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 35,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.002,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_FR",
+     "steer_deg": 40,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0023,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_RL",
+     "steer_deg": 0,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0185,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_RL",
+     "steer_deg": 0,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0177,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_RR",
+     "steer_deg": 0,
+     "bump_m": 0.0,
+     "min_clearance_m": 0.0036,
+     "nearest_part": "chassis_frame"
+    },
+    {
+     "wheel": "wheel_RR",
+     "steer_deg": 0,
+     "bump_m": 0.075,
+     "min_clearance_m": 0.0035,
+     "nearest_part": "chassis_frame"
+    }
+   ],
+   "pass": false
+  },
+  "accessories": [
+   {
+    "id": "lift_kit_4in",
+    "spacers": [
+     {
+      "wheel": "wheel_FL",
+      "x": -0.52,
+      "frame_bottom_y": 0.7171000000000001,
+      "height": 0.1016
+     },
+     {
+      "wheel": "wheel_FR",
+      "x": 0.52,
+      "frame_bottom_y": 0.7171000000000001,
+      "height": 0.1016
+     },
+     {
+      "wheel": "wheel_RL",
+      "x": -0.52,
+      "frame_bottom_y": 0.7171000000000001,
+      "height": 0.1016
+     },
+     {
+      "wheel": "wheel_RR",
+      "x": 0.52,
+      "frame_bottom_y": 0.7171000000000001,
+      "height": 0.1016
+     }
+    ],
+    "pass": true,
+    "note": "spacer top on the frame rail (ray cast), height = lift"
+   },
+   {
+    "id": "lightbar_roof_50in",
+    "foot_gap_to_skin_m": [
+     {
+      "contact_gap_m": 0.0,
+      "max_gap_under_pad_m": 0.00422
+     },
+     {
+      "contact_gap_m": 0.0,
+      "max_gap_under_pad_m": 0.0025
+     }
+    ],
+    "points_inside_body": 0,
+    "samples": 20000,
+    "rule": "each pad touches the skin (min gap 0 +- 2 mm), largest gap under a pad <= 10 mm, no accessory point inside the body",
+    "pass": true
+   }
+  ],
+  "ride_height": {
+   "lift_m": 0.1016,
+   "tyre_radius_change_m": -0.0226,
+   "expected_body_rise_m": 0.079,
+   "measured_body_rise_m": 0.079,
+   "pass": true
+  },
+  "base_unchanged": {
+   "nodes_checked": 9,
+   "all_equal": true,
+   "changed": []
+  },
+  "collision": {
+   "overall_bounds_m": [
+    [
+     -1.3752,
+     0.0,
+     -3.1288
+    ],
+    [
+     1.3745,
+     2.2817,
+     3.5499
+    ]
+   ],
+   "overall_height_m": 2.2817,
+   "base_height_m": 2.0849,
+   "proxies": {
+    "acc_lift_kit_4in": [
+     [
+      -0.56,
+      0.6945,
+      -2.316
+     ],
+     [
+      0.56,
+      0.7961,
+      2.316
+     ]
+    ],
+    "acc_lightbar_roof_50in": [
+     [
+      -0.635,
+      2.1271,
+      -0.4172
+     ],
+     [
+      0.635,
+      2.2817,
+      -0.3257
+     ]
+    ]
+   },
+   "ground_clearance_m": 0.5045
+  },
+  "decals": {
+   "items": [
+    {
+     "id": "bedside_4x4_L",
+     "missed_rays": 0,
+     "max_edge_stretch": 1.005,
+     "max_depth_step_m": 0.0007,
+     "max_off_surface_m": 0.0001,
+     "vertices": 276,
+     "area_m2": 0.0171,
+     "triangles": 428,
+     "depth_span_m": 0.0075
+    },
+    {
+     "id": "bedside_4x4_R",
+     "missed_rays": 0,
+     "max_edge_stretch": 1.006,
+     "max_depth_step_m": 0.0008,
+     "max_off_surface_m": 0.0,
+     "vertices": 276,
+     "area_m2": 0.0171,
+     "triangles": 428,
+     "depth_span_m": 0.0073
+    },
+    {
+     "id": "fender_hd_L",
+     "missed_rays": 0,
+     "max_edge_stretch": 1.305,
+     "max_depth_step_m": 0.0125,
+     "max_off_surface_m": 0.0008,
+     "vertices": 163,
+     "area_m2": 0.0034,
+     "triangles": 153,
+     "depth_span_m": 0.0203
+    },
+    {
+     "id": "fender_hd_R",
+     "missed_rays": 0,
+     "max_edge_stretch": 1.197,
+     "max_depth_step_m": 0.0097,
+     "max_off_surface_m": 0.0018,
+     "vertices": 163,
+     "area_m2": 0.0034,
+     "triangles": 153,
+     "depth_span_m": 0.0215
+    }
+   ],
+   "textures_in_file": 0,
+   "rule": "every vertex lands on its own side of the paint, and every edge midpoint and triangle centre stays within 3 mm of the paint (beyond the 3 mm lift-off): the decal does not bridge seams, gaps or creases",
+   "pass": true
+  },
+  "budget": {
+   "triangles": {
+    "body_shell": 24689,
+    "body_brightwork": 9258,
+    "body_trim": 6171,
+    "chassis_frame": 2468,
+    "body_lamps": 6733,
+    "cabin_interior": 3086,
+    "body_glass": 652,
+    "axle_F": 2467,
+    "axle_R": 2468,
+    "wheel_FL": 2880,
+    "wheel_FR": 2880,
+    "wheel_RL": 5760,
+    "wheel_RR": 5760,
+    "acc_lift_kit_4in": 48,
+    "acc_lightbar_roof_50in": 312,
+    "decals": 1162
+   },
+   "body_triangles": 59514,
+   "wheel_max_triangles": 5760,
+   "total": 76794,
+   "limits": {
+    "body": 60000,
+    "wheel": 7000,
+    "lod0_total": 100000
+   },
+   "pass": true
+  }
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "schema": "birco-kit-recipe/1",
+ "id": "variant_pilot_without_lightbar",
+ "title": "Pilot with the roof light bar removed",
+ "not_a_certified_replica": true,
+ "base": {
+  "id": "hd_dually_eval_01",
+  "version": "1.0.0",
+  "glb_sha256": "f070b877e4c0050cac7432c5a78a217250441e55427be015ef675b59d966e6cd"
+ },
+ "paint": {
+  "paint_body": {
+   "color": "#141518",
+   "metallic": 0.55,
+   "roughness": 0.3,
+   "clearcoat": 1.0,
+   "source": "black, chosen by eye to match the owner's truck (photo A); a colour, not photo pixels (R2)"
+  },
+  "brightwork": {
+   "color": "#1b1c1f",
+   "metallic": 0.3,
+   "roughness": 0.45,
+   "source": "blacked-out bumpers and grille like the owner's truck"
+  },
+  "rim": {
+   "color": "#c4c7cc",
+   "metallic": 0.75,
+   "roughness": 0.22
+  }
+ },
+ "wheels": {
+  "tyre_diameter_m": 0.889,
+  "tyre_width_m": 0.3175,
+  "rim_diameter_m": 0.4318,
+  "accessory": "tyre_at_35x12_5r17",
+  "rear_spacer_m": 0.02
+ },
+ "suspension": {
+  "lift_m": 0.1524
+ },
+ "accessories": [
+  {
+   "id": "lift_kit_6in",
+   "mount": "mount_suspension_F"
+  }
+ ],
+ "decals": [
+  {
+   "id": "bedside_4x4_L",
+   "side": "L",
+   "anchor": [
+    0.87,
+    1.02
+   ],
+   "shape": {
+    "kind": "text",
+    "text": "4X4",
+    "height": 0.11
+   },
+   "color": "#b9bec4"
+  },
+  {
+   "id": "bedside_4x4_R",
+   "side": "R",
+   "anchor": [
+    1.18,
+    1.02
+   ],
+   "shape": {
+    "kind": "text",
+    "text": "4X4",
+    "height": 0.11
+   },
+   "color": "#b9bec4"
+  },
+  {
+   "id": "fender_hd_L",
+   "side": "L",
+   "anchor": [
+    -2.18,
+    1.065
+   ],
+   "shape": {
+    "kind": "text",
+    "text": "HEAVY DUTY",
+    "height": 0.028
+   },
+   "color": "#b9bec4"
+  },
+  {
+   "id": "fender_hd_R",
+   "side": "R",
+   "anchor": [
+    -1.915,
+    1.065
+   ],
+   "shape": {
+    "kind": "text",
+    "text": "HEAVY DUTY",
+    "height": 0.028
+   },
+   "color": "#b9bec4"
+  }
+ ],
+ "checks": {
+  "steer_deg": 25,
+  "steer_info_deg": 40,
+  "bump_m": 0.075,
+  "min_clearance_m": 0.015,
+  "note": "steer gate 25 deg covers the game's visual front-wheel steer (0.4 rad = 22.9 deg, car-game src/game.js carState); 40 deg swept for information"
+ }
+}
