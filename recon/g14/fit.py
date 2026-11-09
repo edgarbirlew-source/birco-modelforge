@@ -52,7 +52,9 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
     Wv, Wf, off = [], [], len(body.vertices().detach())
     for _, Vw, Fw, *_ in X.wheels(SPEC, np.array([0, 0, 0])): Wv.append(Vw); Wf.append(Fw + off); off += len(Vw)
     Wvt = torch.tensor(np.concatenate(Wv), dtype=T); Fall = np.concatenate([F, np.concatenate(Wf)])
-    opt = torch.optim.Adam([{'params': body.params if two else [body.C], 'lr': float(os.environ.get('G14_LR', 0.08 if two else 0.004))},
+    fz = os.environ.get('G14_FREEZE', '')        # 'lower' or 'cabin': fine-tune only the other piece
+    tp = (body.cabin.params if fz == 'lower' else body.lower.params if fz == 'cabin' else body.params) if two else [body.C]
+    opt = torch.optim.Adam([{'params': tp, 'lr': float(os.environ.get('G14_LR', 0.08 if two else 0.004))},
                             {'params': [v['z'] for v in views], 'lr': float(os.environ.get('G9_LR_CAM', 0.03))}])
     reg_w = float(os.environ.get('G14_REG', 50.0)); hist = []; t0 = time.time()
     # step 3: the cabin's visible edges (its rim and the crease where it meets the lower body: windscreen frame, roof

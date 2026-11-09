@@ -1,0 +1,12 @@
+5b S3b (current) | worst hold-out 0.9325 | smooth p95 0.1149
+    nose                 worst 3.35 in, passing 12/18
+    front_fender_peaks   worst 1.78 in, passing 15/18
+    rear_haunches        worst 2.12 in, passing 14/18
+    cabin_roof           worst 2.48 in, passing 15/18
+    a_pillars            worst 2.76 in, passing 8/17
+6 tkC | worst hold-out 0.9381 | smooth p95 0.1874
+    nose                 worst 3.18 in, passing 15/18
+    front_fender_peaks   worst 1.49 in, passing 17/18
+    rear_haunches        worst 1.52 in, passing 14/18
+    cabin_roof           worst 1.43 in, passing 17/18
+    a_pillars            worst 1.71 in, passing 3/17
