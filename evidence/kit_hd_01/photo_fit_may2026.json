@@ -1,0 +1,67 @@
+{
+ "model": "owner_truck_may2026_a.glb",
+ "photos": {
+  "may2026": {
+   "image_size": [
+    4000,
+    3000
+   ]
+  }
+ },
+ "landmarks": {
+  "n": 52,
+  "median_cm": 1.0,
+  "p90_cm": 6.7,
+  "within_5cm": 0.827,
+  "worst": [
+   [
+    "rear_mudflap_front_bottom",
+    19.1
+   ],
+   [
+    "headlamp_inner_top",
+    13.7
+   ],
+   [
+    "rear_door_rear_gap_at_crease",
+    11.0
+   ],
+   [
+    "rear_flare_top",
+    8.0
+   ],
+   [
+    "front_window_rear_top",
+    7.8
+   ],
+   [
+    "ford_oval_centre",
+    6.7
+   ],
+   [
+    "fender_badge_text_centre",
+    6.5
+   ],
+   [
+    "rear_flare_side_marker",
+    6.5
+   ],
+   [
+    "headlamp_front_outer_top",
+    5.9
+   ],
+   [
+    "crease_at_headlamp_rear",
+    4.9
+   ],
+   [
+    "rear_window_rear_top",
+    4.4
+   ],
+   [
+    "rear_door_rear_edge",
+    4.0
+   ]
+  ]
+ }
+}

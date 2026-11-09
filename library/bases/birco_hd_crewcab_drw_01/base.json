@@ -1,0 +1,526 @@
+{
+ "schema": "birco-kit-base/1",
+ "base_id": "birco_hd_crewcab_drw_01",
+ "version": "0.1.0",
+ "status": "BIRCO-owned parametric body. Proportions fitted to the owner's truck photos; no carmaker design elements. Not a certified replica; not approved for the game (R6).",
+ "source_sha256": null,
+ "scale_factor": 1.0,
+ "built_by": "engine/kit/body_hd.py (BIRCO parametric heavy-duty crew-cab body, own geometry)",
+ "proportions": {
+  "wheelbase": 4.379,
+  "tyre_radius": 0.41,
+  "tyre_width": 0.245,
+  "track_front": 1.9,
+  "track_rear": 1.88,
+  "dual_spacing": 0.28,
+  "nose_z": -0.82,
+  "cowl_z": 0.62,
+  "cab_back_z": 2.8,
+  "body_half_width": 1.0,
+  "hood_front_y": 0.875,
+  "hood_rear_y": 1.0,
+  "hood_crown": 0.03,
+  "front_clip_bottom_y": 0.3,
+  "rocker_y": 0.1,
+  "belt_y": 0.94,
+  "windshield_base_z": 0.66,
+  "windshield_top_z": 1.15,
+  "roof_y": 1.525,
+  "roof_half_width": 0.74,
+  "glass_half_width": 0.965,
+  "front_window_z": [
+   0.98,
+   1.74
+  ],
+  "rear_window_z": [
+   1.92,
+   2.63
+  ],
+  "door_seams_z": [
+   0.69,
+   1.86,
+   2.73
+  ],
+  "handles_z": [
+   1.77,
+   2.65
+  ],
+  "handle_y": 0.73,
+  "bed_front_z": 2.89,
+  "bed_rear_z": 5.45,
+  "bed_half_width": 0.96,
+  "bed_rail_y": 0.97,
+  "bed_bottom_y": 0.24,
+  "bed_floor_y": 0.45,
+  "arch_radius_front": 0.53,
+  "arch_radius_rear": 0.52,
+  "front_flare_a": 0.68,
+  "front_flare_b": 0.76,
+  "front_flare_bottom_y": 0.4,
+  "front_flare_x": 1.16,
+  "rear_flare_a": 0.68,
+  "rear_flare_b": 0.87,
+  "rear_flare_bottom_y": 0.23,
+  "rear_flare_x": 1.21,
+  "flares_black": true,
+  "grille_half_width": 0.574,
+  "grille_bottom_y": 0.4,
+  "grille_top_y": 0.78,
+  "grille_bars": 5,
+  "headlamp_x": [
+   0.6,
+   1.0
+  ],
+  "headlamp_y": [
+   0.47,
+   0.81
+  ],
+  "bumper_style": "offroad",
+  "bumper_front_z": -0.9,
+  "bumper_half_width": 1.17,
+  "bumper_y": [
+   0.11,
+   0.48
+  ],
+  "hoop_top_y": 0.47,
+  "hoop_half_width": 0.31,
+  "rear_bumper_y": [
+   0.0,
+   0.22
+  ],
+  "taillamp_width": 0.1,
+  "taillamp_y": [
+   0.54,
+   0.84
+  ],
+  "mirror_x": [
+   1.2,
+   1.33
+  ],
+  "mirror_y": [
+   0.88,
+   1.16
+  ],
+  "mirror_z": [
+   0.63,
+   1.01
+  ],
+  "roof_markers_x": [
+   -0.52,
+   -0.2,
+   0.0,
+   0.2,
+   0.52
+  ],
+  "roof_markers_z": 1.21,
+  "running_boards": true,
+  "running_board_y": -0.02,
+  "running_board_z": [
+   0.78,
+   2.87
+  ],
+  "hood_vents": true,
+  "frame_half_width": 0.47,
+  "frame_y": [
+   0.08,
+   0.28
+  ],
+  "nose_flat_half_width": 0.6,
+  "nose_corner_z": -0.59,
+  "bumper_flat_half_width": 0.55,
+  "bumper_corner_setback": 0.2,
+  "hoop_front_z": -1.04,
+  "hood_front_z": -0.68
+ },
+ "fit_source": {
+  "landmarks": "evidence/whole_truck_g3/f350_object_g3.json (58 points solved from the owner's two photos)",
+  "photos": [
+   "20241127_081836 (Nov 2024)",
+   "20260501_065024 (May 2026)"
+  ]
+ },
+ "frame": "metres, +Y up, nose -Z, ground y=0, origin midway between axles, driver (left) side -X",
+ "glb": "base.glb",
+ "glb_sha256": "7661f8de79ea8c8396f4530ae88f4065f8824984a13d80c5157fdb6b0df31b92",
+ "glb_bytes": 743428,
+ "triangles": {
+  "body_shell": 1702,
+  "body_brightwork": 328,
+  "body_trim": 2174,
+  "chassis_frame": 652,
+  "body_lamps": 156,
+  "cabin_interior": 12,
+  "body_glass": 408,
+  "axle_F": 60,
+  "axle_R": 356,
+  "wheel_FL": 2880,
+  "wheel_FR": 2880,
+  "wheel_RL": 5760,
+  "wheel_RR": 5760
+ },
+ "triangles_body": 5848,
+ "triangles_total": 23128,
+ "wheels": {
+  "wheel_FL": {
+   "center": [
+    -0.95,
+    0.41,
+    -2.1895
+   ],
+   "radius": 0.41,
+   "tyre_width": 0.245,
+   "duals": 1,
+   "steer": true,
+   "duals_x": [
+    0.0
+   ],
+   "rim_radius": 0.2159,
+   "span_x": [
+    -1.0725,
+    -0.8275
+   ]
+  },
+  "wheel_FR": {
+   "center": [
+    0.95,
+    0.41,
+    -2.1895
+   ],
+   "radius": 0.41,
+   "tyre_width": 0.245,
+   "duals": 1,
+   "steer": true,
+   "duals_x": [
+    0.0
+   ],
+   "rim_radius": 0.2159,
+   "span_x": [
+    0.8275,
+    1.0725
+   ]
+  },
+  "wheel_RL": {
+   "center": [
+    -0.94,
+    0.41,
+    2.1895
+   ],
+   "radius": 0.41,
+   "tyre_width": 0.245,
+   "duals": 2,
+   "steer": false,
+   "duals_x": [
+    0.14,
+    -0.14
+   ],
+   "rim_radius": 0.2159,
+   "span_x": [
+    -1.2025,
+    -0.6775
+   ]
+  },
+  "wheel_RR": {
+   "center": [
+    0.94,
+    0.41,
+    2.1895
+   ],
+   "radius": 0.41,
+   "tyre_width": 0.245,
+   "duals": 2,
+   "steer": false,
+   "duals_x": [
+    -0.14,
+    0.14
+   ],
+   "rim_radius": 0.2159,
+   "span_x": [
+    0.6775,
+    1.2025
+   ]
+  }
+ },
+ "mounts": {
+  "mount_roof": {
+   "pos": [
+    0.0,
+    1.935,
+    -0.2199
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "group": "sprung",
+   "roof_span_z": [
+    -1.0444,
+    0.6047
+   ],
+   "accepts": [
+    "roof_lightbar",
+    "roof_rack"
+   ]
+  },
+  "mount_bumper_front": {
+   "pos": [
+    0.0,
+    0.904,
+    -3.2535
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "group": "sprung",
+   "accepts": [
+    "bull_bar",
+    "winch",
+    "bumper_light"
+   ]
+  },
+  "mount_bed": {
+   "pos": [
+    0.0,
+    0.86,
+    2.207
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "group": "sprung",
+   "accepts": [
+    "bed_rack",
+    "toolbox",
+    "camper_shell"
+   ]
+  },
+  "mount_hitch": {
+   "pos": [
+    0.0,
+    0.41,
+    3.5605
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "group": "sprung",
+   "accepts": [
+    "hitch",
+    "tow_ball"
+   ]
+  },
+  "mount_hub_FL": {
+   "pos": [
+    -0.95,
+    0.41,
+    -2.1895
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "group": "unsprung",
+   "accepts": [
+    "wheel",
+    "tire"
+   ]
+  },
+  "mount_hub_FR": {
+   "pos": [
+    0.95,
+    0.41,
+    -2.1895
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "group": "unsprung",
+   "accepts": [
+    "wheel",
+    "tire"
+   ]
+  },
+  "mount_hub_RL": {
+   "pos": [
+    -0.94,
+    0.41,
+    2.1895
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "group": "unsprung",
+   "accepts": [
+    "wheel",
+    "tire"
+   ]
+  },
+  "mount_hub_RR": {
+   "pos": [
+    0.94,
+    0.41,
+    2.1895
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "group": "unsprung",
+   "accepts": [
+    "wheel",
+    "tire"
+   ]
+  },
+  "mount_suspension_F": {
+   "pos": [
+    0.0,
+    0.41,
+    -2.1895
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "group": "unsprung",
+   "accepts": [
+    "lift_kit",
+    "leveling_kit"
+   ],
+   "note": "axle centre; ride height = sprung offset"
+  },
+  "mount_suspension_R": {
+   "pos": [
+    0.0,
+    0.41,
+    2.1895
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "group": "unsprung",
+   "accepts": [
+    "lift_kit",
+    "leveling_kit"
+   ],
+   "note": "axle centre; ride height = sprung offset"
+  }
+ },
+ "measurements": {
+  "length": 6.814,
+  "width_overall_incl_mirrors": 2.66,
+  "width_body_shell": 2.0,
+  "height": 1.96,
+  "wheelbase": 4.379,
+  "track_front": 1.9,
+  "tyre_diameter": 0.82
+ },
+ "vs_spec": {
+  "L": {
+   "model": 6.814,
+   "spec": 6.68,
+   "delta_pct": 2.01
+  },
+  "W": {
+   "model": 2.0,
+   "spec": 2.029,
+   "delta_pct": -1.43
+  },
+  "H": {
+   "model": 1.96,
+   "spec": 2.029,
+   "delta_pct": -3.4
+  },
+  "WB": {
+   "model": 4.379,
+   "spec": 4.379,
+   "delta_pct": 0.0
+  }
+ },
+ "removed": [],
+ "replaced": [
+  {
+   "node": "wheel_FL",
+   "source_triangles": 0,
+   "by": "engine/kit/parts.py wheel_assembly",
+   "tyre_radius": 0.41,
+   "tyre_width": 0.245,
+   "rim_radius": 0.2159
+  },
+  {
+   "node": "wheel_FR",
+   "source_triangles": 0,
+   "by": "engine/kit/parts.py wheel_assembly",
+   "tyre_radius": 0.41,
+   "tyre_width": 0.245,
+   "rim_radius": 0.2159
+  },
+  {
+   "node": "wheel_RL",
+   "source_triangles": 0,
+   "by": "engine/kit/parts.py wheel_assembly",
+   "tyre_radius": 0.41,
+   "tyre_width": 0.245,
+   "rim_radius": 0.2159
+  },
+  {
+   "node": "wheel_RR",
+   "source_triangles": 0,
+   "by": "engine/kit/parts.py wheel_assembly",
+   "tyre_radius": 0.41,
+   "tyre_width": 0.245,
+   "rim_radius": 0.2159
+  }
+ ],
+ "decimation_crumbs_dropped": {
+  "faces": 0,
+  "area_m2": 0
+ },
+ "materials": [
+  "paint_body",
+  "brightwork",
+  "trim_black",
+  "glass",
+  "lamp_clear",
+  "lamp_red",
+  "lamp_amber",
+  "interior",
+  "chassis",
+  "tire",
+  "rim"
+ ],
+ "textures_from_source": 0,
+ "groups": {
+  "sprung": [
+   "body_shell",
+   "body_brightwork",
+   "body_trim",
+   "chassis_frame",
+   "body_lamps",
+   "cabin_interior",
+   "body_glass"
+  ],
+  "unsprung": [
+   "axle_F",
+   "axle_R",
+   "wheel_FL",
+   "wheel_FR",
+   "wheel_RL",
+   "wheel_RR"
+  ]
+ }
+}

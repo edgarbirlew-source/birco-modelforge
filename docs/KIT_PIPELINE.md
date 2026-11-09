@@ -19,4 +19,11 @@ buildings and houses). The kit pipeline is an additional path, not a replacement
 5. **Preview**: `/kit/` configurator page (signed in).
 6. **Tests**: `python tests/kit_test.py`.
 
+## Own base, fitted to the owner's truck (no licence)
+When no licensable or clean base exists, the base is BIRCO's own parametric body: `engine/kit/body_hd.py` builds a heavy-duty
+crew-cab dually from a `body.json` of proportions (`library/bases/birco_hd_crewcab_drw_01/`). The proportions are fitted to the
+owner's photos: `engine/kit/photo_fit.py KIT.glb FIT.json OUT` scores outline overlap at each photo's solved camera and the
+distance from the solved owner points to the model, and `render_at_photo` makes photo | render | overlay sheets.
+No emblems, badge text or carmaker grille patterns are modelled. Evidence: `evidence/kit_hd_01/REPORT.md`. Tests: `python tests/kit_hd_test.py`.
+
 Release rules R1-R8 still apply. A kit truck is not a certified replica and must say so.

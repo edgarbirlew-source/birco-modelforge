@@ -1,0 +1,31 @@
+{
+ "schema": "birco-accessory/1",
+ "id": "camper_shell_cab_high",
+ "category": "camper_shell",
+ "name": "Cab-high camper shell with side windows",
+ "mounting_point": "mount_bed",
+ "params": {
+  "top_y": 1.495,
+  "top_half_width": 0.86,
+  "window": [
+   [
+    3.04,
+    4.58
+   ],
+   [
+    3.29,
+    4.87
+   ],
+   [
+    1.08,
+    1.4
+   ]
+  ],
+  "top_front_z": 2.77
+ },
+ "note": "Generic shell sized from the bed of the base it is fitted to. top_front_z = front top edge (the front leans over the bed front; never closer than 2.5 cm to the cab back). params.window = [[top front z, top rear z], [bottom front z, bottom rear z], [bottom y, top y]] in the base's fit frame (owner photo landmarks shell_window_*).",
+ "brand": "",
+ "sku": "",
+ "partner_url": "",
+ "disclosure_text": ""
+}

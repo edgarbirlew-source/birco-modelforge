@@ -1,0 +1,31 @@
+{
+ "schema": "birco-kit-recipe/1",
+ "name": "Owner truck, May 2026 setup (35 in tyres on 20 in black wheels, no shell)",
+ "base": {
+  "id": "birco_hd_crewcab_drw_01",
+  "version": "0.1.0"
+ },
+ "paint": {
+  "paint_body": {
+   "color": "#141518",
+   "metallic": 0.6,
+   "roughness": 0.3,
+   "clearcoat": 1.0
+  },
+  "rim": {
+   "color": "#16171a",
+   "metallic": 0.5,
+   "roughness": 0.35
+  }
+ },
+ "wheels": {
+  "tyre_diameter_m": 0.889,
+  "tyre_width_m": 0.3175,
+  "rim_diameter_m": 0.508
+ },
+ "suspension": {
+  "lift_m": 0.02
+ },
+ "accessories": [],
+ "decals": []
+}

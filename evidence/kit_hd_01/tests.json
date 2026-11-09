@@ -1,0 +1,163 @@
+{
+ "tests": [
+  {
+   "test": "base.glb sha256 equals base.json",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "body_hd.py rebuilds the committed base byte-identically",
+   "pass": true,
+   "detail": "7661f8de79ea8c83"
+  },
+  {
+   "test": "base has no textures or images",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "base has contract wheel nodes and named mounts",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "test": "base says it is not a replica and not approved for the game",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "no brand words in body config, base, owner recipes or camper shell",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "test": "owner_truck_nov2024: same recipe builds the same file",
+   "pass": true,
+   "detail": "43482f7c320bce0f"
+  },
+  {
+   "test": "owner_truck_nov2024: check wheel_clearance",
+   "pass": true,
+   "detail": {
+    "wheel": "wheel_RL",
+    "steer_deg": 0,
+    "bump_m": 0.075,
+    "min_clearance_m": 0.0337,
+    "nearest_part": "chassis_frame"
+   }
+  },
+  {
+   "test": "owner_truck_nov2024: check ride_height",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "owner_truck_nov2024: check budget",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "owner_truck_nov2024: accessories attach (no floating, no clipping)",
+   "pass": true,
+   "detail": [
+    [
+     "camper_shell_cab_high",
+     true
+    ]
+   ]
+  },
+  {
+   "test": "owner_truck_nov2024: no brand words in node or material names",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "test": "owner_truck_nov2024: no textures or images",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "owner_truck_may2026: same recipe builds the same file",
+   "pass": true,
+   "detail": "5c5fdabd0e8b09e3"
+  },
+  {
+   "test": "owner_truck_may2026: check wheel_clearance",
+   "pass": true,
+   "detail": {
+    "wheel": "wheel_RL",
+    "steer_deg": 0,
+    "bump_m": 0.075,
+    "min_clearance_m": 0.0192,
+    "nearest_part": "body_shell"
+   }
+  },
+  {
+   "test": "owner_truck_may2026: check ride_height",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "owner_truck_may2026: check budget",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "owner_truck_may2026: accessories attach (no floating, no clipping)",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "test": "owner_truck_may2026: no brand words in node or material names",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "test": "owner_truck_may2026: no textures or images",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "likeness: owner truck points median <= 2 cm from the model (Nov 2024)",
+   "pass": true,
+   "detail": {
+    "n": 58,
+    "median_cm": 1.2,
+    "p90_cm": 8.4,
+    "within_5cm": 0.776
+   }
+  },
+  {
+   "test": "likeness: >= 70 % of owner truck points within 5 cm (Nov 2024)",
+   "pass": true,
+   "detail": [
+    [
+     "rear_mudflap_front_bottom",
+     19.1
+    ],
+    [
+     "headlamp_inner_top",
+     13.7
+    ],
+    [
+     "shell_roof_front_top",
+     12.0
+    ],
+    [
+     "rear_door_rear_gap_at_crease",
+     11.0
+    ]
+   ]
+  },
+  {
+   "test": "photo outline overlap >= 0.90 at the solved camera (Nov 2024)",
+   "pass": true,
+   "detail": {
+    "outline_iou": 0.9139,
+    "outline_within_2pct": 0.7669,
+    "outline_mean_pct_of_height": 1.59
+   }
+  }
+ ],
+ "all_pass": true
+}

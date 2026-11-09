@@ -141,6 +141,22 @@ def build(recipe):
                 node['prims'].append({'pos': v, 'nrm': np.asarray(tm.vertex_normals, np.float32), 'idx': f, 'mat': 'chassis'})
                 spacers.append({'wheel': wn, 'x': x, 'frame_bottom_y': ybot, 'height': lift})
             out.append(node); acc_report.append({'id': a['id'], 'node': node['name'], 'spacers': spacers})
+        elif rec['category'] == 'camper_shell':
+            # built for this base's bed from the base's own proportions (BIRCO parametric bases only)
+            if 'proportions' not in info:
+                raise SystemExit('camper_shell needs a parametric base (base.json proportions)')
+            import body_hd
+            Pb = info['proportions']
+            geo = body_hd.camper_shell(Pb, P)
+            node = {'name': 'acc_' + a['id'], 'parent': 'sprung', 't': [0, 0, 0], 'prims': [],
+                    'extras': {'birco_component': 'acc_' + a['id'], 'birco_accessory': a['id'], 'mount': a.get('mount', rec['mounting_point'])}}
+            for role, m in geo.items():
+                v, f = body_hd.tri(m); v = body_hd.to_game(v, Pb) + off
+                tm = trimesh.Trimesh(v, f, process=False)
+                sm = trimesh.graph.smooth_shade(tm, angle=math.radians(35))
+                node['prims'].append({'pos': np.asarray(sm.vertices, np.float32), 'nrm': np.asarray(sm.vertex_normals, np.float32), 'idx': np.asarray(sm.faces, np.uint32),
+                                      'mat': {'paint': 'paint_body', 'glass': 'glass'}[role]})
+            out.append(node); acc_report.append({'id': a['id'], 'node': node['name'], 'mount': node['extras']['mount']})
         else:
             raise SystemExit('no builder for category ' + rec['category'])
         for k, v in rec.get('materials', {}).items():
@@ -256,6 +272,16 @@ def checks(ctx, recipe):
             acc.append({'id': a['id'], 'foot_gap_to_skin_m': gaps, 'points_inside_body': int(below.sum()), 'samples': len(ap),
                         'rule': 'each pad touches the skin (min gap 0 +- 2 mm), largest gap under a pad <= 10 mm, no accessory point inside the body',
                         'pass': all(abs(g['contact_gap_m']) <= 0.002 and g['max_gap_under_pad_m'] <= 0.010 for g in gaps) and int(below.sum()) == 0})
+        elif 'spacers' not in a:
+            # camper shell: sits on the bed rails (bottom within -6 mm .. +2 mm of the rail top) and clears the cab back
+            Pb = ctx['info']['proportions']; am = mesh_of(nodes, [a['node']], lambda n: world_offset(ctx, n))
+            rail_top = Pb['bed_rail_y'] + Pb['tyre_radius'] + ctx['dy_sprung']
+            gap = float(am.bounds[0][1] - rail_top)
+            cab_back = Pb['cab_back_z'] - Pb['wheelbase'] / 2
+            clear = float(am.bounds[0][2] - cab_back)
+            acc.append({'id': a['id'], 'bottom_to_rail_top_m': round(gap, 4), 'clearance_to_cab_back_m': round(clear, 4),
+                        'rule': 'shell bottom on the bed rails (-6 mm .. +2 mm), at least 15 mm clear of the cab back',
+                        'pass': -0.006 <= gap <= 0.002 and clear >= 0.015})
         else:
             sp = a['spacers']
             acc.append({'id': a['id'], 'spacers': sp, 'pass': all(abs(s['height'] - ctx['lift']) < 1e-6 for s in sp),

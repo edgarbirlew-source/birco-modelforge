@@ -1,0 +1,78 @@
+{
+ "model": "owner_truck_nov2024_a.glb",
+ "photos": {
+  "nov2024": {
+   "image_size": [
+    2916,
+    1590
+   ],
+   "outline_iou": 0.9139,
+   "photo_area_covered": 0.9435,
+   "model_area_in_photo": 0.9667,
+   "outline_within_2pct": 0.7669,
+   "outline_mean_px": 25.4,
+   "outline_mean_pct_of_height": 1.59,
+   "outline_mean_px_by_third": [
+    18.3,
+    9.8,
+    51.0
+   ]
+  }
+ },
+ "landmarks": {
+  "n": 58,
+  "median_cm": 1.2,
+  "p90_cm": 8.4,
+  "within_5cm": 0.776,
+  "worst": [
+   [
+    "rear_mudflap_front_bottom",
+    19.1
+   ],
+   [
+    "headlamp_inner_top",
+    13.7
+   ],
+   [
+    "shell_roof_front_top",
+    12.0
+   ],
+   [
+    "rear_door_rear_gap_at_crease",
+    11.0
+   ],
+   [
+    "shell_roof_rear_top",
+    10.9
+   ],
+   [
+    "shell_window_rear_top",
+    8.6
+   ],
+   [
+    "shell_window_front_top",
+    8.3
+   ],
+   [
+    "rear_flare_top",
+    8.0
+   ],
+   [
+    "front_window_rear_top",
+    7.8
+   ],
+   [
+    "ford_oval_centre",
+    6.7
+   ],
+   [
+    "fender_badge_text_centre",
+    6.5
+   ],
+   [
+    "rear_flare_side_marker",
+    6.5
+   ]
+  ]
+ }
+}

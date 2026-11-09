@@ -154,6 +154,21 @@ def main(src, cfg_path):
                 by_role.setdefault('axle', []).append(compact(v, f[sel])); continue
             wheel_parts.setdefault(wheel_name(slots[j]), {}).setdefault(role, []).append(compact(v, f[sel]))
 
+    emit(by_role, wheel_parts, slots, wheel_name, cfg, out_dir, {'source_sha256': src_sha, 'scale_factor': k, 'removed': removed})
+
+
+def emit(by_role, wheel_parts, slots, wheel_name, cfg, out_dir, extra):
+    """shared by prep_base (licensed/evaluation source) and body_hd (BIRCO parametric body): role meshes in the game
+    frame -> nodes, decimation to budget, parametric wheels, mounts, base.glb + base.json"""
+    def compact(v, f):
+        u, inv = np.unique(f.reshape(-1), return_inverse=True)
+        return v[u], inv.reshape(-1, 3)
+
+    def cat(lst):
+        vs, fs, o = [], [], 0
+        for v, f in lst: vs.append(v); fs.append(f + o); o += len(v)
+        return (np.vstack(vs), np.vstack(fs)) if vs else (np.zeros((0, 3)), np.zeros((0, 3), int))
+    removed = extra.get('removed', [])
     # ---- group sprung roles into nodes, decimate with a shared body budget (water filling)
     groups = {}
     for r in SPRUNG:
@@ -198,7 +213,8 @@ def main(src, cfg_path):
         per_node[name] = sum(len(p['idx']) for p in prims)
     # wheels: local coordinates about the wheel-pair centre
     wheels = {}; replaced = []
-    for wn, parts in sorted(wheel_parts.items()):
+    for wn in sorted({wheel_name(sl) for sl in slots}):
+        parts = wheel_parts.get(wn, {})
         sls = [sl for sl in slots if wheel_name(sl) == wn]
         a = np.min([np.array(sl['c']) - [sl['w'] / 2, sl['r'], sl['r']] for sl in sls], 0)
         b = np.max([np.array(sl['c']) + [sl['w'] / 2, sl['r'], sl['r']] for sl in sls], 0)
@@ -214,7 +230,7 @@ def main(src, cfg_path):
         for mname, (v, f) in parts_.items():
             p, nr, ix = shade(v, f, 50)
             prims.append({'pos': p, 'nrm': nr, 'idx': ix, 'mat': {'tire': 'tire', 'rim': 'rim', 'lug': 'rim'}[mname]})
-        replaced.append({'node': wn, 'source_triangles': int(sum(len(f) for lst in parts.values() for _, f in lst)),
+        replaced.append({'node': wn, 'source_triangles': int(sum(len(f) for lst in parts.values() for _, f in lst)) if parts else 0,
                          'by': 'engine/kit/parts.py wheel_assembly', 'tyre_radius': round(r_t, 4), 'tyre_width': round(w_t, 4), 'rim_radius': r_rim})
         nodes.append({'name': wn, 'parent': 'unsprung', 't': c.tolist(), 'prims': prims,
                       'extras': {'birco_component': wn, 'duals': len(sls)}})
@@ -244,8 +260,8 @@ def main(src, cfg_path):
     bed_floor = float(np.median(hs[bed_sel])) if bed_sel.any() else None
     bed_z = float(np.mean(zs_[bed_sel])) if bed_sel.any() else None
     fz = float(bmin[2]); rz = float(bmax[2])
-    bw = np.vstack([p['pos'] for n in nodes if n['name'] == 'body_brightwork' for p in n['prims']])
-    sel = (bw[:, 2] < fz + 0.3) & (bw[:, 1] < 1.0) & (np.abs(bw[:, 0]) < 0.4)   # front bumper: low brightwork at the nose
+    bw = np.vstack([p['pos'] for n in nodes if n['name'] in (cfg.get('bumper_nodes') or ['body_brightwork']) for p in n['prims']])
+    sel = (bw[:, 2] < fz + 0.3) & (bw[:, 1] < 1.0) & (np.abs(bw[:, 0]) < 0.4)   # front bumper: low bumper parts at the nose
     bumper_top = float(bw[sel, 1].max()); fz = float(bw[sel, 2].min()) - 0.12
     mounts = {
         'mount_roof': {'pos': [0.0, round(down(0.0, roof_z), 4), round(roof_z, 4)], 'normal': [0, 1, 0], 'group': 'sprung',
@@ -282,7 +298,7 @@ def main(src, cfg_path):
     meas_vs = {k2: {'model': meas[m2], 'spec': spec[k2], 'delta_pct': round(100 * (meas[m2] - spec[k2]) / spec[k2], 2)}
                for k2, m2 in (('L', 'length'), ('W', 'width_body_shell'), ('H', 'height'), ('WB', 'wheelbase'))}
     info = {'schema': 'birco-kit-base/1', 'base_id': cfg['base_id'], 'version': cfg['version'], 'status': cfg['status'],
-            'source_sha256': src_sha, 'scale_factor': k, 'frame': 'metres, +Y up, nose -Z, ground y=0, origin midway between axles, driver (left) side -X',
+            **{k_: v_ for k_, v_ in extra.items() if k_ != 'removed'}, 'frame': 'metres, +Y up, nose -Z, ground y=0, origin midway between axles, driver (left) side -X',
             'glb': 'base.glb', 'glb_sha256': hashlib.sha256(open(path, 'rb').read()).hexdigest(), 'glb_bytes': size,
             'triangles': per_node, 'triangles_body': sum(v for k2, v in per_node.items() if not k2.startswith('wheel')),
             'triangles_total': sum(per_node.values()),
