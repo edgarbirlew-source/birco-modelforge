@@ -83,8 +83,25 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
         import fast_simplification
         V, F = fast_simplification.simplify(V.astype(np.float32), F.astype(np.int64), target_reduction=1 - nbody / len(F))
         V = V.astype(float)
+    # sliver triangles (three nearly collinear corners, left by the boolean union and the decimation) make xatlas give
+    # one chart a near-infinite UV length, which shrinks every other chart: the atlas then covered ~2 % of its texels and
+    # most faces got no texel at all. They carry no visible area, so they are dropped before unwrapping.
+    T = V[F]; A2 = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1)
+    q = 2 * np.sqrt(3) * A2 / np.maximum((np.linalg.norm(T[:, [1, 2, 0]] - T, axis=2) ** 2).sum(1), 1e-12)
+    sliver = q < float(os.environ.get('G9_SLIVER_Q', 1e-3))
     import xatlas
-    vmap, Fu, uv = xatlas.parametrize(V.astype(np.float32), F.astype(np.uint32))
+    vmap, Fu, uv = xatlas.parametrize(V.astype(np.float32), F[~sliver].astype(np.uint32))
+    if sliver.any():
+        # the slivers go back into the mesh (the surface stays closed, so silhouettes and gates are unchanged) as their
+        # own vertices, all three corners at ONE uv point (that of an unwrapped neighbour): a sliver spanning two charts
+        # in UV would otherwise paint over thousands of texels of other faces
+        from scipy.spatial import cKDTree
+        Fs = F[sliver]; first = np.full(len(V), -1); first[vmap[::-1]] = np.arange(len(vmap))[::-1]
+        c0 = first[Fs[:, 0]]
+        if (c0 < 0).any(): c0[c0 < 0] = cKDTree(V[vmap]).query(V[Fs[c0 < 0, 0]])[1]
+        n0 = len(vmap); vmap = np.r_[vmap, Fs.ravel()]; uv = np.vstack([uv, np.repeat(uv[c0], 3, axis=0)])
+        Fu = np.vstack([Fu, n0 + np.arange(3 * len(Fs)).reshape(-1, 3)]).astype(Fu.dtype)
+        print('sliver faces kept out of the UV unwrap', int(sliver.sum()), flush=True)
     Vu = V[vmap]; chart_of_face = np.zeros(len(Fu), int)
     # G14 two-piece bodies: which faces belong to the cabin (greenhouse) piece. Glass can only be on the cabin, and the
     # glass becomes its own part there (G14 rule 3).
@@ -117,25 +134,41 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
         if cab_face is not None: g &= cab_face[f]          # glass only on the greenhouse, never on the body sides
         print('glass rule: texels set to the darkest colour', int((g & (win != dk)).sum()), flush=True); win = np.where(g, dk, win)
     lbl[ys, xs] = np.where(has, win, -2)
+    if os.environ.get('G14_LIVERY') == 'voxel':
+        # G14 clean livery from a blurred, mirrored 3-D vote field (recon.g14.livery.voxel_labels), then the usual
+        # in-chart island clean-up below; no photo pixels
+        from ..g14 import livery as LV
+        _, _, _, Xt, _ = PT.texel_points(Vu, Fu, uv, res)
+        dk = int(np.array(pal)[:, 0].argmin())
+        tl = LV.voxel_labels(Xt, votes, len(pal), pal=pal, cell=float(os.environ.get('G14_LIVERY_CELL', 0.5)),
+                             sigma=float(os.environ.get('G14_LIVERY_SIGMA', 1.5)), mirror=float(os.environ.get('G14_LIVERY_MIRROR', 1)),
+                             drop=None if cab_face is None else (cab_face[f], dk))
+        lbl[ys, xs] = tl; print('voxel livery: colour shares', np.round(np.bincount(tl, minlength=len(pal)) / len(tl), 3), flush=True)
     if os.environ.get('G14_LIVERY') == 'vector':
         # G14 clean vector livery: votes pooled per face, smoothed over the surface, small islands merged, smooth borders
         from ..g14 import livery as LV
-        tl, _ = LV.texel_labels(Vu, Fu, uv, ys, xs, f, votes, len(pal), res,
+        tl, _ = LV.texel_labels(Vu, Fu, uv, ys, xs, f, votes, len(pal), res, pal=pal if os.environ.get('G14_LIVERY_HUE') else None,
                                 min_frac=float(os.environ.get('G14_LIVERY_MIN', 0.002)),
-                                smooth=int(os.environ.get('G14_LIVERY_SMOOTH', 6)))
+                                smooth=int(os.environ.get('G14_LIVERY_SMOOTH', 6)),
+                                mirror=float(os.environ.get('G14_LIVERY_MIRROR', 0)),
+                                drop=None if cab_face is None or not os.environ.get('G14_LIVERY_DROP_DARK') else
+                                (cab_face, int(np.array(pal)[:, 0].argmin())))
         lbl[ys, xs] = tl; print('vector livery: colour shares', np.round(np.bincount(tl, minlength=len(pal)) / len(tl), 3), flush=True)
     vote_sh = votes / np.maximum(votes.sum(1, keepdims=True), 1e-9); vote_f = f      # kept for the glass part
     if os.environ.get('G9_DUMP_VOTES'): np.savez_compressed(os.environ['G9_DUMP_VOTES'], ys=ys, xs=xs, f=f, votes=votes, pal=np.array(pal), chart=chart_of_face[f], Vu=Vu, Fu=Fu, uv=uv)
     # texels nobody saw (underside): the dominant paint
     dom = int(np.bincount(lbl[lbl >= 0]).argmax()); lbl[lbl == -2] = dom
-    if os.environ.get('G14_LIVERY') != 'vector': lbl = PT.clean(lbl, fid, chart_of_face, npal=len(pal))
+    if os.environ.get('G14_LIVERY') == 'voxel':
+        lbl = PT.clean(lbl, fid, chart_of_face, rad=int(os.environ.get('G14_CLEAN_RAD', 3)), min_island=int(os.environ.get('G14_CLEAN_ISLAND', 1500)), npal=len(pal))
+    elif os.environ.get('G14_LIVERY') != 'vector': lbl = PT.clean(lbl, fid, chart_of_face, npal=len(pal))
     rgb_pal = np.array([PT.lab_to_rgb(p) for p in pal])
-    atlas = np.zeros((res, res, 3), np.uint8); atlas[lbl >= 0] = rgb_pal[lbl[lbl >= 0]]
-    # pad charts by 4 texels so mip-mapping does not bleed black
-    msk = (lbl >= 0).astype(np.uint8)
+    # pad charts by 4 texels so mip-mapping does not bleed black. The padding copies a neighbouring LABEL, never a
+    # per-channel max of colours (which made light false colours, seen as pale hairlines along the UV seams)
+    pad = lbl.copy()
     for _ in range(4):
-        dil = cv2.dilate(atlas, np.ones((3, 3), np.uint8)); grow = cv2.dilate(msk, np.ones((3, 3), np.uint8)) & (1 - msk)
-        atlas[grow > 0] = dil[grow > 0]; msk = msk | grow
+        dil = cv2.dilate((pad + 1).astype(np.float32), np.ones((3, 3), np.uint8)).astype(np.int32) - 1
+        grow = (pad < 0) & (dil >= 0); pad[grow] = dil[grow]
+    atlas = np.zeros((res, res, 3), np.uint8); atlas[pad >= 0] = rgb_pal[pad[pad >= 0]]
     cv2.imwrite(os.path.join(out, 'atlas_base.png'), cv2.cvtColor(atlas, cv2.COLOR_RGB2BGR))
     # rim colour: the palette entry most voted inside the projected rim discs (generic)
     rim_rgb = rim_colour(views, rgb_pal, cen, cmap)

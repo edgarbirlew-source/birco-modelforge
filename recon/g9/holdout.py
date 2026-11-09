@@ -30,9 +30,15 @@ def solve_one(a):
         # searched against the frozen model as for the fitted photos (recon.g10.reseed), near-upright poses only
         from ..g10 import reseed as RS
         from . import seed as SD
-        idx = np.random.default_rng(0).choice(len(V), min(len(V), 8000), replace=False)
-        (_, _), keep = SD.seed_one(m, SPEC, V[idx]); tgt = np.array([0, 0, 0.45 * SPEC['height']])
-        starts = [np.asarray(c['cam']) for c in cands] + [G.cam_vec(*G.lookat(b['yaw'], b['pitch'], b['dist'], tgt), b['f'], 0.0, b['shift'][0], b['shift'][1]) for _, b in keep]
+        # the seed search sees a random 8000-vertex sample of the model. With one sample the solved camera (and so the
+        # gate) moved by up to 0.012 overlap when only the tessellation changed (same shape, different vertex list).
+        # G9_HOLDOUT_SEEDS > 1 searches from several samples and keeps the best camera, so the gate measures the shape,
+        # not the luck of the sample.
+        tgt = np.array([0, 0, 0.45 * SPEC['height']]); starts = [np.asarray(c['cam']) for c in cands]
+        for sd in range(int(os.environ.get('G9_HOLDOUT_SEEDS', 1))):
+            idx = np.random.default_rng(sd).choice(len(V), min(len(V), 8000), replace=False)
+            (_, _), keep = SD.seed_one(m, SPEC, V[idx])
+            starts += [G.cam_vec(*G.lookat(b['yaw'], b['pitch'], b['dist'], tgt), b['f'], 0.0, b['shift'][0], b['shift'][1]) for _, b in keep]
         best = None
         for c in starts:
             cam, _ = CM.refine(c, size, mp, [], SPEC, (V, F), w_sil=1.0, iters=150)
@@ -55,7 +61,9 @@ def run(photo_dir, mask_dir, wseed_json, seeds_json, holdout_json, fit_dir, buil
     os.makedirs(ev, exist_ok=True)
     allparts = X.load(os.path.join(build_dir, 'gt40_g9_lod0.glb'))
     # add-on parts (recon.g13) are scored by their own gate; the body gates and the hold-out camera solve use body + wheels
-    parts = {k: v for k, v in allparts.items() if not k.startswith('addon_')}
+    # the glass part (G14) lies on the body surface and adds nothing to the outline; it is left out so the camera solve
+    # sees the same body + wheels whatever glass the paint step picked
+    parts = {k: v for k, v in allparts.items() if not k.startswith('addon_') and k != 'glass'}
     addons = {k: v for k, v in allparts.items() if k.startswith('addon_')}
     V, F = model_mesh(parts)
     ws = json.load(open(wseed_json)); seeds = json.load(open(seeds_json)); hj = json.load(open(holdout_json))
