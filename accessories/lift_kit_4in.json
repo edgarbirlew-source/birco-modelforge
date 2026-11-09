@@ -1,0 +1,15 @@
+{
+ "schema": "birco-accessory/1",
+ "id": "lift_kit_4in",
+ "name": "Suspension lift, 4 in (spacers at the frame rails)",
+ "category": "lift_kit",
+ "mounting_point": "mount_suspension_F",
+ "dimensions_m": {"lift": 0.1016},
+ "params": {"lift_m": 0.1016, "rail_x_m": 0.52, "block_w_m": 0.08, "block_d_m": 0.16},
+ "effect": "raises the sprung group (body, frame, accessories) by lift_m; axles and wheels stay on the ground",
+ "removable": true,
+ "brand": "",
+ "sku": "",
+ "partner_url": "",
+ "disclosure_text": ""
+}

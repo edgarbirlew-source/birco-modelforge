@@ -1,0 +1,142 @@
+{
+ "tests": [
+  {
+   "test": "base.glb sha256 equals base.json",
+   "pass": true,
+   "detail": "f070b877e4c0050c"
+  },
+  {
+   "test": "base has no textures or images",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "base has contract wheel nodes and named mounts",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "test": "no non-wheel node name contains \"wheel\" (the game spins those)",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "removed parts logged (badges, plates, lettering)",
+   "pass": true,
+   "detail": [
+    "police lettering (source decal geometry)",
+    "police lettering (source decal geometry)",
+    "police lettering (source decal geometry)",
+    "police lettering (source decal geometry)",
+    "F-350 SUPER DUTY fender badges (Ford trademark)",
+    "licence plates (Texas plate image)",
+    "Ford oval badge (Ford trademark texture)"
+   ]
+  },
+  {
+   "test": "same recipe -> same file (deterministic)",
+   "pass": true,
+   "detail": "4e7aa9f1b01b714f"
+  },
+  {
+   "test": "recipe saved inside the GLB equals the recipe file",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "reload: GLB -> stored recipe -> GLB gives the identical file",
+   "pass": true,
+   "detail": "4e7aa9f1b01b714f"
+  },
+  {
+   "test": "committed pilot GLB is reproducible from its recipe",
+   "pass": true,
+   "detail": {
+    "committed": "4e7aa9f1b01b714f",
+    "rebuilt": "4e7aa9f1b01b714f"
+   }
+  },
+  {
+   "test": "light bar removed: node gone, every other node unchanged",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "test": "all options removed: every base node hash equals base.glb",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "test": "base.glb untouched by builds",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "pilot check wheel_clearance",
+   "pass": true,
+   "detail": {
+    "wheel": "wheel_RR",
+    "steer_deg": 0,
+    "bump_m": 0.0,
+    "min_clearance_m": 0.0235,
+    "nearest_part": "chassis_frame"
+   }
+  },
+  {
+   "test": "pilot check ride_height",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "pilot check decals",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "pilot check budget",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "pilot check accessories attach (no floating, no clipping)",
+   "pass": true,
+   "detail": [
+    [
+     "lift_kit_6in",
+     true
+    ],
+    [
+     "lightbar_roof_50in",
+     true
+    ]
+   ]
+  },
+  {
+   "test": "pilot base unchanged in assembly",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "fit check catches a bad fit (4 in lift, no spacers -> wheel clearance FAIL)",
+   "pass": true,
+   "detail": {
+    "wheel": "wheel_RR",
+    "steer_deg": 0,
+    "bump_m": 0.075,
+    "min_clearance_m": 0.0035,
+    "nearest_part": "chassis_frame"
+   }
+  },
+  {
+   "test": "no textures/images in the pilot GLB",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "test": "no brand words in node or material names",
+   "pass": true,
+   "detail": []
+  }
+ ],
+ "all_pass": true
+}

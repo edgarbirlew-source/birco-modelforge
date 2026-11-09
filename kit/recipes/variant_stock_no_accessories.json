@@ -1,0 +1,25 @@
+{
+ "schema": "birco-kit-recipe/1",
+ "id": "variant_stock_no_accessories",
+ "title": "Variant: base wheels, no lift, no accessories, no decals (base check)",
+ "not_a_certified_replica": true,
+ "base": {
+  "id": "hd_dually_eval_01",
+  "version": "1.0.0",
+  "glb_sha256": "f070b877e4c0050cac7432c5a78a217250441e55427be015ef675b59d966e6cd"
+ },
+ "paint": {},
+ "wheels": "base",
+ "suspension": {
+  "lift_m": 0.0
+ },
+ "accessories": [],
+ "decals": [],
+ "checks": {
+  "steer_deg": 25,
+  "steer_info_deg": 40,
+  "bump_m": 0.075,
+  "min_clearance_m": 0.015,
+  "note": "steer gate 25 deg covers the game's visual front-wheel steer (0.4 rad = 22.9 deg, car-game src/game.js carState); 40 deg swept for information"
+ }
+}

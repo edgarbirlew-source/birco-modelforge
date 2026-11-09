@@ -1,0 +1,435 @@
+{
+ "schema": "birco-kit-base/1",
+ "base_id": "hd_dually_eval_01",
+ "version": "1.0.0",
+ "status": "EVALUATION ONLY - provenance unverified, not for game distribution (see SOURCE.md)",
+ "source_sha256": "08c673f6556ca750c776d93d5357d57a10c14c0ecf251a6b4cc57df94a4b8f43",
+ "scale_factor": 0.038918893738459324,
+ "frame": "metres, +Y up, nose -Z, ground y=0, origin midway between axles, driver (left) side -X",
+ "glb": "base.glb",
+ "glb_sha256": "f070b877e4c0050cac7432c5a78a217250441e55427be015ef675b59d966e6cd",
+ "glb_bytes": 2296492,
+ "triangles": {
+  "body_shell": 24689,
+  "body_brightwork": 9258,
+  "body_trim": 6171,
+  "chassis_frame": 2468,
+  "body_lamps": 6733,
+  "cabin_interior": 3086,
+  "body_glass": 652,
+  "axle_F": 2467,
+  "axle_R": 2468,
+  "wheel_FL": 2880,
+  "wheel_FR": 2880,
+  "wheel_RL": 5760,
+  "wheel_RR": 5760
+ },
+ "triangles_body": 57992,
+ "triangles_total": 75272,
+ "wheels": {
+  "wheel_FL": {
+   "center": [
+    -0.9077,
+    0.4671,
+    -2.236
+   ],
+   "radius": 0.4671,
+   "tyre_width": 0.2795,
+   "duals": 1,
+   "steer": true,
+   "duals_x": [
+    0.0
+   ],
+   "rim_radius": 0.2159,
+   "span_x": [
+    -1.0475,
+    -0.768
+   ]
+  },
+  "wheel_FR": {
+   "center": [
+    0.9096,
+    0.4671,
+    -2.236
+   ],
+   "radius": 0.4671,
+   "tyre_width": 0.2796,
+   "duals": 1,
+   "steer": true,
+   "duals_x": [
+    0.0
+   ],
+   "rim_radius": 0.2159,
+   "span_x": [
+    0.7699,
+    1.0494
+   ]
+  },
+  "wheel_RL": {
+   "center": [
+    -0.9451,
+    0.4671,
+    2.236
+   ],
+   "radius": 0.4671,
+   "tyre_width": 0.2796,
+   "duals": 2,
+   "steer": false,
+   "duals_x": [
+    0.1484,
+    -0.1484
+   ],
+   "rim_radius": 0.2159,
+   "span_x": [
+    -1.2333,
+    -0.6569
+   ]
+  },
+  "wheel_RR": {
+   "center": [
+    0.9441,
+    0.4671,
+    2.236
+   ],
+   "radius": 0.4671,
+   "tyre_width": 0.2796,
+   "duals": 2,
+   "steer": false,
+   "duals_x": [
+    -0.1484,
+    0.1484
+   ],
+   "rim_radius": 0.2159,
+   "span_x": [
+    0.6559,
+    1.2323
+   ]
+  }
+ },
+ "mounts": {
+  "mount_roof": {
+   "pos": [
+    0.0,
+    2.0577,
+    -0.1707
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "group": "sprung",
+   "roof_span_z": [
+    -1.0551,
+    0.7137
+   ],
+   "accepts": [
+    "roof_lightbar",
+    "roof_rack"
+   ]
+  },
+  "mount_bumper_front": {
+   "pos": [
+    0.0,
+    0.9987,
+    -3.1277
+   ],
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "group": "sprung",
+   "accepts": [
+    "bull_bar",
+    "winch",
+    "bumper_light"
+   ]
+  },
+  "mount_bed": {
+   "pos": [
+    0.0,
+    0.8581,
+    2.269
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "group": "sprung",
+   "accepts": [
+    "bed_rack",
+    "toolbox",
+    "camper_shell"
+   ]
+  },
+  "mount_hitch": {
+   "pos": [
+    0.0,
+    0.4671,
+    3.5499
+   ],
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "group": "sprung",
+   "accepts": [
+    "hitch",
+    "tow_ball"
+   ]
+  },
+  "mount_hub_FL": {
+   "pos": [
+    -0.9077,
+    0.4671,
+    -2.236
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "group": "unsprung",
+   "accepts": [
+    "wheel",
+    "tire"
+   ]
+  },
+  "mount_hub_FR": {
+   "pos": [
+    0.9096,
+    0.4671,
+    -2.236
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "group": "unsprung",
+   "accepts": [
+    "wheel",
+    "tire"
+   ]
+  },
+  "mount_hub_RL": {
+   "pos": [
+    -0.9451,
+    0.4671,
+    2.236
+   ],
+   "normal": [
+    -1,
+    0,
+    0
+   ],
+   "group": "unsprung",
+   "accepts": [
+    "wheel",
+    "tire"
+   ]
+  },
+  "mount_hub_RR": {
+   "pos": [
+    0.9441,
+    0.4671,
+    2.236
+   ],
+   "normal": [
+    1,
+    0,
+    0
+   ],
+   "group": "unsprung",
+   "accepts": [
+    "wheel",
+    "tire"
+   ]
+  },
+  "mount_suspension_F": {
+   "pos": [
+    0.001,
+    0.4671,
+    -2.236
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "group": "unsprung",
+   "accepts": [
+    "lift_kit",
+    "leveling_kit"
+   ],
+   "note": "axle centre; ride height = sprung offset"
+  },
+  "mount_suspension_R": {
+   "pos": [
+    -0.0005,
+    0.4671,
+    2.236
+   ],
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "group": "unsprung",
+   "accepts": [
+    "lift_kit",
+    "leveling_kit"
+   ],
+   "note": "axle centre; ride height = sprung offset"
+  }
+ },
+ "measurements": {
+  "length": 6.6787,
+  "width_overall_incl_mirrors": 2.7498,
+  "width_body_shell": 2.5599,
+  "height": 2.0849,
+  "wheelbase": 4.472,
+  "track_front": 1.8173,
+  "tyre_diameter": 0.9342
+ },
+ "vs_spec": {
+  "L": {
+   "model": 6.6787,
+   "spec": 6.68,
+   "delta_pct": -0.02
+  },
+  "W": {
+   "model": 2.5599,
+   "spec": 2.437,
+   "delta_pct": 5.04
+  },
+  "H": {
+   "model": 2.0849,
+   "spec": 2.029,
+   "delta_pct": 2.76
+  },
+  "WB": {
+   "model": 4.472,
+   "spec": 4.368,
+   "delta_pct": 2.38
+  }
+ },
+ "removed": [
+  {
+   "node": "Object_31",
+   "material": "3D_Text_material_fce3159c-2817-4154-a8c5-7cf3b8ceff32",
+   "reason": "police lettering (source decal geometry)",
+   "triangles": 3797
+  },
+  {
+   "node": "Object_30",
+   "material": "3D_Text_material_3_deadce6e-b49a-4018-989b-9de57d240e97",
+   "reason": "police lettering (source decal geometry)",
+   "triangles": 3799
+  },
+  {
+   "node": "Object_29",
+   "material": "3D_Text_material_2_b663e7a4-dd43-4a16-925e-bd7d46199b8a",
+   "reason": "police lettering (source decal geometry)",
+   "triangles": 5139
+  },
+  {
+   "node": "Object_28",
+   "material": "3D_Text_material_1_2b4eb828-ccbf-48e4-9e3a-c0ee9c692650",
+   "reason": "police lettering (source decal geometry)",
+   "triangles": 5139
+  },
+  {
+   "node": "Object_14",
+   "material": "material_29_461c0b74-5391-445b-a9e7-56e2c2d283bc",
+   "reason": "F-350 SUPER DUTY fender badges (Ford trademark)",
+   "triangles": 2848
+  },
+  {
+   "node": "Object_13",
+   "material": "material_27_0b5c3289-5bad-439e-898f-593de7f3afe7",
+   "reason": "licence plates (Texas plate image)",
+   "triangles": 28
+  },
+  {
+   "node": "Object_4",
+   "material": "material_12_ce939a2e-03ca-4a7b-8fb1-862a5c0b8ecf",
+   "reason": "Ford oval badge (Ford trademark texture)",
+   "triangles": 656
+  }
+ ],
+ "replaced": [
+  {
+   "node": "wheel_FL",
+   "source_triangles": 76600,
+   "by": "engine/kit/parts.py wheel_assembly",
+   "tyre_radius": 0.4671,
+   "tyre_width": 0.2795,
+   "rim_radius": 0.2159
+  },
+  {
+   "node": "wheel_FR",
+   "source_triangles": 76601,
+   "by": "engine/kit/parts.py wheel_assembly",
+   "tyre_radius": 0.4671,
+   "tyre_width": 0.2796,
+   "rim_radius": 0.2159
+  },
+  {
+   "node": "wheel_RL",
+   "source_triangles": 137846,
+   "by": "engine/kit/parts.py wheel_assembly",
+   "tyre_radius": 0.4671,
+   "tyre_width": 0.2796,
+   "rim_radius": 0.2159
+  },
+  {
+   "node": "wheel_RR",
+   "source_triangles": 137846,
+   "by": "engine/kit/parts.py wheel_assembly",
+   "tyre_radius": 0.4671,
+   "tyre_width": 0.2796,
+   "rim_radius": 0.2159
+  }
+ ],
+ "decimation_crumbs_dropped": {
+  "faces": 0,
+  "area_m2": 0
+ },
+ "materials": [
+  "paint_body",
+  "brightwork",
+  "trim_black",
+  "glass",
+  "lamp_clear",
+  "lamp_red",
+  "lamp_amber",
+  "interior",
+  "chassis",
+  "tire",
+  "rim"
+ ],
+ "textures_from_source": 0,
+ "groups": {
+  "sprung": [
+   "body_shell",
+   "body_brightwork",
+   "body_trim",
+   "chassis_frame",
+   "body_lamps",
+   "cabin_interior",
+   "body_glass"
+  ],
+  "unsprung": [
+   "axle_F",
+   "axle_R",
+   "wheel_FL",
+   "wheel_FR",
+   "wheel_RL",
+   "wheel_RR"
+  ]
+ }
+}

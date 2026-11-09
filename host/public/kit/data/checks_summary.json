@@ -1,0 +1,137 @@
+{
+ "pilot_hd_dually_black_01": {
+  "wheel_clearance": {
+   "pass": true,
+   "worst": {
+    "wheel": "wheel_RR",
+    "steer_deg": 0,
+    "bump_m": 0.0,
+    "min_clearance_m": 0.0235,
+    "nearest_part": "chassis_frame"
+   }
+  },
+  "accessories": [
+   {
+    "id": "lift_kit_6in",
+    "pass": true
+   },
+   {
+    "id": "lightbar_roof_50in",
+    "pass": true
+   }
+  ],
+  "ride_height": {
+   "lift_m": 0.1524,
+   "tyre_radius_change_m": -0.0226,
+   "expected_body_rise_m": 0.1298,
+   "measured_body_rise_m": 0.1298,
+   "pass": true
+  },
+  "decals": true,
+  "budget": {
+   "pass": true,
+   "body": 59514,
+   "total": 76794
+  },
+  "overall_height_m": 2.3325,
+  "ground_clearance_m": 0.5553
+ },
+ "variant_4in_lift_35in": {
+  "wheel_clearance": {
+   "pass": false,
+   "worst": {
+    "wheel": "wheel_RR",
+    "steer_deg": 0,
+    "bump_m": 0.075,
+    "min_clearance_m": 0.0035,
+    "nearest_part": "chassis_frame"
+   }
+  },
+  "accessories": [
+   {
+    "id": "lift_kit_4in",
+    "pass": true
+   },
+   {
+    "id": "lightbar_roof_50in",
+    "pass": true
+   }
+  ],
+  "ride_height": {
+   "lift_m": 0.1016,
+   "tyre_radius_change_m": -0.0226,
+   "expected_body_rise_m": 0.079,
+   "measured_body_rise_m": 0.079,
+   "pass": true
+  },
+  "decals": true,
+  "budget": {
+   "pass": true,
+   "body": 59514,
+   "total": 76794
+  },
+  "overall_height_m": 2.2817,
+  "ground_clearance_m": 0.5045
+ },
+ "variant_stock_no_accessories": {
+  "wheel_clearance": {
+   "pass": false,
+   "worst": {
+    "wheel": "wheel_FR",
+    "steer_deg": -10,
+    "bump_m": 0.075,
+    "min_clearance_m": 0.0028,
+    "nearest_part": "body_shell"
+   }
+  },
+  "accessories": [],
+  "ride_height": {
+   "lift_m": 0.0,
+   "tyre_radius_change_m": 0.0,
+   "expected_body_rise_m": 0.0,
+   "measured_body_rise_m": 0.0,
+   "pass": true
+  },
+  "decals": true,
+  "budget": {
+   "pass": true,
+   "body": 57992,
+   "total": 75272
+  },
+  "overall_height_m": 2.0849,
+  "ground_clearance_m": 0.4255
+ },
+ "variant_pilot_without_lightbar": {
+  "wheel_clearance": {
+   "pass": true,
+   "worst": {
+    "wheel": "wheel_RR",
+    "steer_deg": 0,
+    "bump_m": 0.0,
+    "min_clearance_m": 0.0235,
+    "nearest_part": "chassis_frame"
+   }
+  },
+  "accessories": [
+   {
+    "id": "lift_kit_6in",
+    "pass": true
+   }
+  ],
+  "ride_height": {
+   "lift_m": 0.1524,
+   "tyre_radius_change_m": -0.0226,
+   "expected_body_rise_m": 0.1298,
+   "measured_body_rise_m": 0.1298,
+   "pass": true
+  },
+  "decals": true,
+  "budget": {
+   "pass": true,
+   "body": 59202,
+   "total": 76482
+  },
+  "overall_height_m": 2.2147,
+  "ground_clearance_m": 0.5553
+ }
+}
