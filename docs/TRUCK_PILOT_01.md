@@ -1,5 +1,7 @@
 # Truck customization pilot 01 (issue #91, owner directive 2026-11-09)
 
+**Status: PILOT, NOT APPROVED, NOT IN THE GAME. Owner verdict (Edgar, 2026-11-09 21:29Z): REJECTED for a sold game; OK for temporary use only.** Edgar: "I will not approve a truck that looks like that because that truck does not look like my truck. I will use that truck temporarily but I will not sell a game where the vehicles end up looking like that." See "Owner verdict and the gap to a truck that looks like Edgar's" at the end.
+
 **Status: PILOT, NOT APPROVED, NOT IN THE GAME.** A customizable crew-cab dually built from an existing base. It is not a certified F-350 replica and is not measured against the replica gates (silhouette >= 0.95, spec within 1 %). Those gates are unchanged; this pilot does not claim them.
 
 ## Approach change (Edgar, 2026-11-09)
@@ -94,3 +96,16 @@ Renders: `evidence/truck_pilot_01/with_without_accessories.jpg` (stock vs pilot,
 5. **Paint swap in the garage.** Paint is a material colour here; the game repaints vertices tagged by `/paint/` material names. The recipe colour has to be passed to the game's paint system rather than baked.
 6. **Recipe loader.** The game has no reader for `birco-truck-recipe/1`; for now a build is one GLB loaded through the existing .glb dialog.
 7. **Release path.** `modelforge-release/1` manifest + Edgar's approval + Kathy's check; nothing here was sent to `car-game`.
+
+## Owner verdict and the gap to a truck that looks like Edgar's (2026-11-09)
+
+Edgar rejected this look for any sold game (temporary use allowed). The C15-based base does not look like his 2011-16 F-350 crew-cab long-bed dually. Researched the legal routes to a base that does (verified 2026-11-09, web pages read, nothing bought):
+
+| Route | Finding | Gap |
+|---|---|---|
+| Free CC-BY catalog (PR #92) | No F-350 dually with a clean chain of title (base_candidates/README.md) | Nothing usable |
+| Unofficial store models, e.g. RenderHub "Ford Super Duty 2016 F350 Crew Cab" ($89, 367k polys) | Marked "Editorial Use Only" (IP restricted) | Not allowed in a commercial game |
+| Ford-licensed store model, TurboSquid "Ford F-350 Crew Cab 2011-2014" #759108 ($199, 500k polys; dually not stated) | "Ford License - Official Licensed Product". Games: "only personal, non-commercial use". Other commercial uses: Ford approves case by case after purchase (refund if declined). Ford terms: branding cannot be removed; vehicles may not catch fire or explode; no graphic violence | Ford's own approval is the gate; its standard terms conflict with a combat game (weapons, damage, explosions) |
+| Direct Ford licence (other studios have done it, e.g. Zuuks Games 2025) | Business agreement with Ford | Needs Edgar to open a licensing conversation |
+
+**Specific gap:** any truck that clearly looks like a Ford F-350 in a game for sale needs Ford's permission, whatever the mesh source. A better mesh alone (bought or rebuilt) does not close it. The one step that does is a licensing inquiry to Ford, which needs Edgar's go-ahead because it is an outside message.
