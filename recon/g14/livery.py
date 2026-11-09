@@ -31,7 +31,7 @@ def _face_adjacency(Fw, nv):
     return A
 
 
-def labels(V, F, uv, ys, xs, f, votes, npal, smooth=6, min_frac=0.002, vsmooth=2):
+def labels(V, F, uv, ys, xs, f, votes, npal, smooth=6, min_frac=0.002, vsmooth=2, drop=None, mirror=0.0):
     """per-texel palette labels for the texels (ys, xs) lying on faces f; votes is (n_texels, npal)"""
     wv, nv = _weld(V); Fw = wv[F]
     A = _face_adjacency(Fw, nv)
@@ -40,13 +40,31 @@ def labels(V, F, uv, ys, xs, f, votes, npal, smooth=6, min_frac=0.002, vsmooth=2
     sh = votes / np.maximum(votes.sum(1, keepdims=True), 1e-9)
     S = np.zeros((len(F), npal))
     np.add.at(S, f, sh)
+    if drop is not None:
+        # (face mask, colour): votes for that colour on those faces are ignored, e.g. the dark glass colour on the
+        # greenhouse, which is painted by the separate glass part
+        fm, c = drop; S[fm, c] = 0
+    if mirror > 0:
+        # most liveries are left/right symmetric: each face also hears its mirror face (y -> -y), so a stripe or a
+        # roundel seen well on one side helps the other
+        from scipy.spatial import cKDTree
+        cen = V[F].mean(1); _, mi = cKDTree(cen).query(cen * np.array([1, -1, 1]))
+        S = S + mirror * S[mi]
     seen = S.sum(1) > 0
     S = S / np.maximum(S.sum(1, keepdims=True), 1e-9)
     # unseen faces (underside) take nothing until diffusion reaches them
     deg = np.asarray(A.sum(1)).ravel()
     Dinv = sp.diags(1.0 / np.maximum(deg, 1))
     W = Dinv @ A
-    # 2. diffuse the shares over the surface (seen faces keep half their own evidence each step)
+    # 2a. faces no texel landed on (the atlas has fewer texels than small faces) take their seen neighbours' shares,
+    # spreading outward until every face has some; otherwise they would all fall back to the body colour
+    known = seen.copy()
+    for _ in range(1000):
+        if known.all(): break
+        N = W @ S; new = ~known & (N.sum(1) > 0)
+        if not new.any(): break
+        S[new] = N[new] / N[new].sum(1, keepdims=True); known |= new
+    # 2b. diffuse the shares over the surface (seen faces keep half their own evidence each step)
     for _ in range(smooth):
         N = W @ S
         S = np.where(seen[:, None], 0.5 * S + 0.5 * N, N)
@@ -82,7 +100,29 @@ def labels(V, F, uv, ys, xs, f, votes, npal, smooth=6, min_frac=0.002, vsmooth=2
     return L, H, Fw
 
 
-def texel_labels(V, F, uv, ys, xs, f, votes, npal, res, **kw):
+def hue_groups(pal, max_deg=14.0, min_chroma=12.0):
+    """palette entries (Lab) that are the same paint in light and shade: chromatic entries whose hue angles are within
+    max_deg of each other. The photo palette often splits one paint (e.g. orange in sun, orange in shade) into several
+    entries; their votes must be pooled or a thin stripe loses to the one undivided body colour."""
+    pal = np.asarray(pal, float); n = len(pal)
+    C = np.hypot(pal[:, 1], pal[:, 2]); h = np.degrees(np.arctan2(pal[:, 2], pal[:, 1]))
+    g = np.arange(n)
+    for i in range(n):
+        for j in range(i + 1, n):
+            dh = abs((h[i] - h[j] + 180) % 360 - 180)
+            if C[i] > min_chroma and C[j] > min_chroma and dh < max_deg: g[g == g[j]] = g[i]
+    _, g = np.unique(g, return_inverse=True)
+    return g
+
+
+def texel_labels(V, F, uv, ys, xs, f, votes, npal, res, pal=None, **kw):
+    if pal is not None:
+        # pool the votes of same-hue entries, decide on the groups, then paint each group with its most voted entry
+        g = hue_groups(pal); ng = g.max() + 1
+        M = np.zeros((npal, ng)); M[np.arange(npal), g] = 1
+        rep = np.array([np.nonzero(g == k)[0][votes[:, g == k].sum(0).argmax()] for k in range(ng)])
+        tl, L = texel_labels(V, F, uv, ys, xs, f, votes @ M, ng, res, **kw)
+        return rep[tl], rep[L]
     L, H, Fw = labels(V, F, uv, ys, xs, f, votes, npal, **kw)
     # texel centre in uv (same convention as recon.g9.paint.texel_points: x = u * res, y = v * res)
     p = np.stack([(xs + 0.5) / res, (ys + 0.5) / res], 1)
@@ -94,3 +134,41 @@ def texel_labels(V, F, uv, ys, xs, f, votes, npal, res, **kw):
     b = np.clip(np.stack([b0, b1, 1 - b0 - b1], 1), 0, 1); b /= np.maximum(b.sum(1, keepdims=True), 1e-9)
     Ht = (H[Fw[f]] * b[:, :, None]).sum(1)
     return Ht.argmax(1), L
+
+
+def voxel_labels(X, votes, npal, pal=None, cell=0.5, sigma=1.5, mirror=1.0, drop=None):
+    """per-texel labels from a 3-D vote field: every texel's vote shares are splatted into a voxel grid around the body
+    (cell inches), blurred in 3-D (sigma cells, normalised by the splat count), mirrored left/right, and each texel takes
+    the winning colour at its own position. Resolution-independent (works the same at any atlas size) and smooth across
+    UV seams, because it never looks at the atlas layout. drop = (texel mask, colour) votes to ignore."""
+    from scipy import ndimage
+    sh = votes / np.maximum(votes.sum(1, keepdims=True), 1e-9)
+    if drop is not None:
+        m, c = drop; sh = sh.copy(); sh[m, c] = 0
+    rep = np.arange(npal)
+    if pal is not None:
+        g = hue_groups(pal); ng = g.max() + 1
+        M = np.zeros((npal, ng)); M[np.arange(npal), g] = 1
+        rep = np.array([np.nonzero(g == k)[0][votes[:, g == k].sum(0).argmax()] for k in range(ng)])
+        sh = sh @ M
+    ng = sh.shape[1]
+    seen = votes.sum(1) > 0
+    # grid symmetric about y = 0 so the mirror is a plain flip
+    lo = X.min(0) - 3 * sigma * cell; hi = X.max(0) + 3 * sigma * cell
+    ym = max(abs(lo[1]), abs(hi[1])); lo[1], hi[1] = -ym, ym
+    n = np.ceil((hi - lo) / cell).astype(int) + 1
+    if n[1] % 2 == 0: n[1] += 1
+    lo[1] = -(n[1] - 1) / 2 * cell
+    ijk = np.clip(np.round((X - lo) / cell).astype(int), 0, n - 1)
+    flat = np.ravel_multi_index(ijk.T, n)
+    cnt = np.bincount(flat[seen], minlength=np.prod(n)).reshape(n).astype(np.float32)
+    if mirror > 0: cnt = cnt + mirror * cnt[:, ::-1, :]
+    cntb = ndimage.gaussian_filter(cnt, sigma, mode='constant')
+    best = np.full(len(X), -np.inf); lab = np.zeros(len(X), int)
+    for k in range(ng):
+        a = np.bincount(flat[seen], weights=sh[seen, k], minlength=np.prod(n)).reshape(n).astype(np.float32)
+        if mirror > 0: a = a + mirror * a[:, ::-1, :]
+        a = ndimage.gaussian_filter(a, sigma, mode='constant') / np.maximum(cntb, 1e-6)
+        v = a[ijk[:, 0], ijk[:, 1], ijk[:, 2]]
+        w = v > best; best[w] = v[w]; lab[w] = k
+    return rep[lab]
