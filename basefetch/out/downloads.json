@@ -1,0 +1,23 @@
+{
+ "642f8d3c610343be9935e0f71decbf3b": {
+  "bytes": 21780724,
+  "sha256": "08c673f6556ca750c776d93d5357d57a10c14c0ecf251a6b4cc57df94a4b8f43",
+  "objaverse_license": "by",
+  "objaverse_name": "Ford F350 STATE POLICE- Dually",
+  "objaverse_published": "2021-04-01T16:25:17.399126"
+ },
+ "1ded9f27d0ae46e9a7f4c871eef7ed8e": {
+  "bytes": 10763604,
+  "sha256": "bdb07f420560a12bff7db007753f84872492f02581152f7d21a78adf212c8002",
+  "objaverse_license": "by",
+  "objaverse_name": "2010 Ford Super Duty",
+  "objaverse_published": "2021-05-17T17:54:51.200865"
+ },
+ "2ddf67a348834f58b99594893b7dc011": {
+  "bytes": 6540048,
+  "sha256": "32e68f6efa4e07c453b416a606b65e63b106fda511c94c19867bd9c5c6c34b95",
+  "objaverse_license": "by",
+  "objaverse_name": "Ford F250 Super Duty",
+  "objaverse_published": "2021-04-08T20:15:37.580987"
+ }
+}
