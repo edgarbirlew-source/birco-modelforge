@@ -28,7 +28,8 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
     cj = load_cams(cams_json); names = sorted(cj)
     two = os.environ.get('G14_PIECES', '1') == '2'
     if two:   # step 2: lower body + cabin meeting at a crease (recon.g14.two_piece)
-        body = TwoPieceBody(SPEC, vtype, K=int(os.environ.get('G14_K', 12)), Kc=int(os.environ.get('G14_KC', 10))).from_type()
+        body = TwoPieceBody(SPEC, vtype, K=int(os.environ.get('G14_K', 12)), Kc=int(os.environ.get('G14_KC', 10)),
+                            J=int(os.environ.get('G14_J', 0))).from_type()
         if os.environ.get('G14_INIT'): body.load(np.load(os.environ['G14_INIT']))
     else:
         body = SmoothBody(SPEC, KU=int(os.environ.get('G14_KU', 16)), M=int(os.environ.get('G14_M', 8))).from_type(vtype)
@@ -53,6 +54,13 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
     opt = torch.optim.Adam([{'params': body.params if two else [body.C], 'lr': float(os.environ.get('G14_LR', 0.08 if two else 0.004))},
                             {'params': [v['z'] for v in views], 'lr': float(os.environ.get('G9_LR_CAM', 0.03))}])
     reg_w = float(os.environ.get('G14_REG', 50.0)); hist = []; t0 = time.time()
+    # step 3: the cabin's visible edges (its rim and the crease where it meets the lower body: windscreen frame, roof
+    # sides, glass base) are pulled to edges inside the photo's cut-out. The outer outline alone does not see the roof
+    # width or the windscreen base in most views; the photos show them as strong interior edges.
+    w_edge = float(os.environ.get('G14_EDGE', 0)) if two else 0.0
+    if w_edge > 0:
+        for v in views:
+            img, m = SV.load(photo_dir, mask_dir, v['name']); v['edt'] = edge_field(img, m)
     # fairness on the surface itself (thin-plate: |L L V|^2 with the umbrella Laplacian of the welded grid): the
     # coefficient penalty alone lets ripples ring around sharp features (cabin, A-pillars); this term sees them directly
     w_fair = float(os.environ.get('G14_FAIR', 0)); Lsp = None
@@ -69,13 +77,18 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
         Vb = body.vertices(); V = torch.cat([Vb, Wvt])
         if it % 10 == 0:
             Vn = V.detach().numpy(); Nn = CM.vertex_normals(Vn, Fall)
-            for v in views: v['rim'], _ = CM.rim_vertices((v['cam0'] + v['unit'] * v['z']).detach().numpy(), Vn, Fall, Nn, v['size'])
+            for v in views:
+                v['rim'], _ = CM.rim_vertices((v['cam0'] + v['unit'] * v['z']).detach().numpy(), Vn, Fall, Nn, v['size'])
+                if w_edge > 0: v['cedge'] = cabin_edge_vertices((v['cam0'] + v['unit'] * v['z']).detach().numpy(), Vn, Fall, Nn, v['size'], body)
         loss_sil = 0; loss_cam = 0
         for v in views:
             cam = v['cam0'] + v['unit'] * v['z']
             uv, _ = G.project_t(cam, V[torch.as_tensor(v['rim'])], v['size'])
             w, h = v['size']; keep = (uv[:, 0] > 3) & (uv[:, 1] > 3) & (uv[:, 0] < w - 4) & (uv[:, 1] < h - 4)
             if keep.sum() > 10: loss_sil = loss_sil + CM.chamfer(v['mp'], uv[keep])[0]
+            if w_edge > 0 and len(v['cedge']) > 10:
+                uv_e, _ = G.project_t(cam, V[torch.as_tensor(v['cedge'])], v['size'])
+                loss_sil = loss_sil + w_edge * sample_edge(v['edt'], uv_e, v['size'])
             loss_cam = loss_cam + (cam[7] / 0.05) ** 2 * 0.5 + ((cam[8] / (v['pp_sd'] * w)) ** 2 + (cam[9] / (v['pp_sd'] * w)) ** 2) * 0.5 + (v['z'] ** 2).sum() * 0.01
         L = Vb[:, 0].max() - Vb[:, 0].min(); W = Vb[:, 1].max() - Vb[:, 1].min(); H = Vb[:, 2].max()
         size_pen = ((L - SPEC['length']) / (0.01 * SPEC['length'])) ** 2 + ((W - SPEC['width']) / (0.01 * SPEC['width'])) ** 2 + ((H - SPEC['height']) / (0.01 * SPEC['height'])) ** 2
@@ -103,11 +116,53 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
     print('done', flush=True)
 
 
+EDGE_SCALE = 0.5   # the edge field is kept at half resolution
+
+
+def edge_field(img, m, erode_px=12):
+    """distance (px, full resolution) to the nearest strong edge inside the cut-out, away from its outline"""
+    import cv2
+    from scipy.ndimage import distance_transform_edt
+    s = EDGE_SCALE; im = cv2.resize(img, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+    mm = cv2.resize(m.astype(np.uint8), (im.shape[1], im.shape[0]), interpolation=cv2.INTER_NEAREST)
+    g = cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), (0, 0), 1.5); e = cv2.Canny(g, 30, 90)
+    e[cv2.erode(mm, np.ones((erode_px, erode_px), np.uint8)) == 0] = 0
+    return torch.tensor(distance_transform_edt(e == 0) / s, dtype=torch.float32)
+
+
+def sample_edge(edt, uv, size, k=6.0):
+    """mean Huber distance to the nearest photo edge at projected points (bilinear, differentiable in uv)"""
+    w, h = size; g = torch.stack([uv[:, 0] / (w - 1) * 2 - 1, uv[:, 1] / (h - 1) * 2 - 1], 1).float()[None, None]
+    d = torch.nn.functional.grid_sample(edt[None, None], g, align_corners=True, padding_mode='border')[0, 0, 0].double()
+    return CM.huber(d, k).mean()
+
+
+def cabin_edge_vertices(cam, V, F, N, size, body, D=4):
+    """cabin vertices that are seen in this photo and lie on a cabin edge: its rim (grazing view) or the crease where it
+    meets the lower body (a neighbouring pixel shows the lower body)"""
+    import cv2
+    c = np.array(cam, float); c[6] -= np.log(D); c[8:] /= D; sz = (size[0] // D, size[1] // D)
+    uv, z = G.project(c, V, sz); ids = G.raster_mesh(uv, z, F, sz, ids=True)
+    nl = len(body.lower.F); nb = len(body.F)
+    is_cab = (ids >= nl) & (ids < nb); is_low = (ids >= 0) & (ids < nl)
+    near_low = cv2.dilate(is_low.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    lo, hi = body.split, body.split + body.cabin.nv
+    idx = np.arange(lo, hi); q = np.round(uv[idx]).astype(int); w, h = sz
+    ok = (q[:, 0] >= 1) & (q[:, 1] >= 1) & (q[:, 0] < w - 1) & (q[:, 1] < h - 1) & (z[idx] > 1)
+    idx, q = idx[ok], q[ok]
+    vis = is_cab[q[:, 1], q[:, 0]]
+    vd = V[idx] - G.cam_centre(cam); vd /= np.linalg.norm(vd, axis=1, keepdims=True)
+    rim = np.abs((vd * N[idx]).sum(1)) < 0.25
+    crease = near_low[q[:, 1], q[:, 0]]
+    return idx[vis & (rim | crease)]
+
+
 def save_two(body, out):
     """both pieces resampled finer (same controls), then their boolean union: the crease where they meet is exact"""
     fine = body.resampled(int(os.environ.get('G14_OUT_NS', 321)), int(os.environ.get('G14_OUT_NT', 121)))
     V = fine.vertices().detach().numpy(); s = fine.split
     Vu, Fu = union([V[:s], V[s:]], [fine.F[fine.piece_faces[0]], fine.F[fine.piece_faces[1]] - s])
+    if not trimesh.Trimesh(Vu, Fu).is_volume: print('WARNING: the union is not a clean solid (pieces touch)', flush=True)
     body.save(os.path.join(out, 'fit_mesh.npz'), Vu, Fu)
 
 
