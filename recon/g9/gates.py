@@ -99,9 +99,12 @@ def dimensions(parts, spec):
     return rows
 
 
-def smoothness(parts, g6_json):
-    V, F = parts['body_paint']; r = SF.roughness(V, F); g6 = json.load(open(g6_json))
-    return dict(g9=r, g6=g6, limit_in=g6['p95_in'], pass_=bool(r['p95_in'] <= g6['p95_in']), margin_pct=round(100 * (1 - r['p95_in'] / g6['p95_in']), 1))
+def smoothness(parts, g6_json, exclude=None):
+    """exclude: the solids cut from the body for real parts (openings, lamp pockets); their footprints are left out of
+    the gate and the whole-body figure is reported beside it"""
+    V, F = parts['body_paint']; r = SF.roughness(V, F, exclude=exclude); g6 = json.load(open(g6_json))
+    extra = dict(whole_body_incl_openings=SF.roughness(V, F)) if exclude is not None else {}
+    return dict(g9=r, g6=g6, **extra, limit_in=g6['p95_in'], pass_=bool(r['p95_in'] <= g6['p95_in']), margin_pct=round(100 * (1 - r['p95_in'] / g6['p95_in']), 1))
 
 
 def lod(parts):

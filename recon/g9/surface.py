@@ -63,11 +63,19 @@ def third_diff(Z, res, max_slope=1.19):
     return np.concatenate(out)
 
 
-def roughness(V, F, res=1.0):
+def roughness(V, F, res=1.0, exclude=None):
+    """exclude = (V, F) of solids whose footprint is left out (the openings cut for real parts: a pocket's rim is a
+    designed edge, not a lumpy panel). The footprint is grown by 2 grid cells."""
     vals = {}
     for name, axes, sign in (('top', (0, 1, 2), 1), ('left', (0, 2, 1), 1), ('right', (0, 2, 1), -1), ('front', (1, 2, 0), 1), ('rear', (1, 2, 0), -1)):
         VV = V.copy(); VV[:, axes[2]] *= sign
-        _, _, Z = zbuffer(VV, F, axes, res)
+        ga, gb, Z = zbuffer(VV, F, axes, res)
+        if exclude is not None:
+            from scipy import ndimage
+            XV = exclude[0].copy(); XV[:, axes[2]] *= sign
+            P = VV[:, [axes[0], axes[1]]]; lo = P.min(0) - 1; hi = P.max(0) + 1
+            _, _, Zx = zbuffer(XV, exclude[1], axes, res, lo, hi)
+            Z = np.where(ndimage.binary_dilation(np.isfinite(Zx), iterations=2), np.nan, Z)
         vals[name] = third_diff(Z, res)
     allv = np.concatenate(list(vals.values()))
     return dict(p95_in=round(float(np.percentile(allv, 95)), 4), p50_in=round(float(np.percentile(allv, 50)), 4),

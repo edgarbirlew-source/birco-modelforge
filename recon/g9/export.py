@@ -82,10 +82,11 @@ def build(body_V, body_F, uv, atlas_rgb, spec, rim_rgb, path, extra=()):
         g = trimesh.Trimesh(to_gltf(V), F, process=False, visual=trimesh.visual.TextureVisuals(material=m))
         trimesh.repair.fix_normals(g)
         sc.add_geometry(g, node_name=nm, geom_name=nm)
-    for nm, V, F, rgb in extra:      # add-on parts (recon.g13), plain paint colour
-        m = trimesh.visual.material.PBRMaterial(name=nm, baseColorFactor=list(rgb) + [255], roughnessFactor=0.32, metallicFactor=0.0)
+    for nm, V, F, rgb, *rm in extra:      # add-on and feature parts: plain colour (optional roughness, metal)
+        rough, metal = (rm + [0.32, 0.0])[:2] if len(rm) < 2 else rm[:2]
+        m = trimesh.visual.material.PBRMaterial(name=nm, baseColorFactor=list(rgb) + [255], roughnessFactor=rough, metallicFactor=metal)
         g = trimesh.Trimesh(to_gltf(V), F, process=False, visual=trimesh.visual.TextureVisuals(material=m))
-        trimesh.repair.fix_normals(g)
+        if g.is_watertight: trimesh.repair.fix_normals(g)     # an open sheet keeps its own winding
         sc.add_geometry(g, node_name=nm, geom_name=nm)
     # vertex normals in the file: without them a glTF viewer lights the model black
     open(path, 'wb').write(trimesh.exchange.gltf.export_glb(sc, include_normals=True))
