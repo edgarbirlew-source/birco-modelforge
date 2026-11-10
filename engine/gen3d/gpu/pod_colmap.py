@@ -1,0 +1,293 @@
+"""Runs INSIDE a RunPod GPU pod: measured photogrammetry (no AI shape) from every photo of a job, at full resolution.
+
+Steps: SuperPoint + LightGlue matching on every pair of photos (keypoints only on the object, from the masks),
+COLMAP incremental camera solve (pycolmap-cuda12), undistortion, COLMAP PatchMatch depth for every registered photo
+at full resolution, then fusion twice:
+  fused_build  - only the build photos (holdout photos are never used as depth sources for them), for the honest test
+  fused_all    - every registered photo, holdouts included, for the delivered model
+Served on :8000 like pod_job.py: status.json, log.txt, meta.json, sparse.tgz, fused_build.npz, fused_all.npz.
+The job arrives in chunks (PUT /job.part?i=I&n=N&t=TOKEN) because the RunPod proxy limits one request to 100 MB.
+"""
+import io, json, os, subprocess, sys, tarfile, threading, time, traceback, http.server, itertools, struct, urllib.parse
+
+OUT = '/out'
+os.makedirs(OUT, exist_ok=True)
+T0 = time.time()
+STATUS = {'step': 'starting', 'state': 'running', 't': 0}
+JD = '/job'
+PARTS = '/parts'
+os.makedirs(PARTS, exist_ok=True)
+
+
+def log(msg):
+    with open(os.path.join(OUT, 'log.txt'), 'a') as f:
+        f.write('[%7.1f] %s\n' % (time.time() - T0, msg))
+
+
+def status(step, state='running', **kw):
+    STATUS.update(step=step, state=state, t=round(time.time() - T0, 1), **kw)
+    json.dump(STATUS, open(os.path.join(OUT, 'status.json'), 'w'))
+    log('STATUS %s %s' % (state, step))
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *a, **k):
+        super().__init__(*a, directory=OUT, **k)
+
+    def log_message(self, *a):
+        pass
+
+    def do_PUT(self):
+        u = urllib.parse.urlparse(self.path); q = dict(urllib.parse.parse_qsl(u.query))
+        tok = os.environ.get('JOB_TOKEN', '')
+        if u.path != '/job.part' or not tok or q.get('t') != tok or os.path.exists(JD + '.ready'):
+            self.send_response(403); self.end_headers(); return
+        n = int(self.headers.get('Content-Length', '0'))
+        data = self.rfile.read(n) if 0 < n < 99_000_000 else b''
+        if not data:
+            self.send_response(400); self.end_headers(); return
+        i, tot = int(q['i']), int(q['n'])
+        p = os.path.join(PARTS, '%03d' % i)
+        open(p + '.tmp', 'wb').write(data); os.replace(p + '.tmp', p)
+        if len(os.listdir(PARTS)) == tot and all(os.path.exists(os.path.join(PARTS, '%03d' % k)) for k in range(tot)):
+            with open('/job.tgz', 'wb') as f:
+                for k in range(tot):
+                    f.write(open(os.path.join(PARTS, '%03d' % k), 'rb').read())
+            open(JD + '.ready', 'w').write('ok')
+        self.send_response(200); self.end_headers(); self.wfile.write(b'ok')
+
+
+def serve():
+    http.server.ThreadingHTTPServer(('0.0.0.0', 8000), Handler).serve_forever()
+
+
+def sh(cmd):
+    log('$ ' + cmd)
+    p = subprocess.run(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    log(p.stdout[-3000:])
+    if p.returncode:
+        raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))
+
+
+def watchdog(limit_s):
+    time.sleep(limit_s)
+    log('watchdog: lifetime limit reached, removing this pod')
+    subprocess.run('runpodctl remove pod "$RUNPOD_POD_ID"', shell=True)
+
+
+def read_ply(path):
+    # COLMAP fused.ply: binary little endian, x y z nx ny nz (float) red green blue (uchar)
+    with open(path, 'rb') as f:
+        n = 0; props = []
+        while True:
+            line = f.readline().decode().strip()
+            if line.startswith('element vertex'):
+                n = int(line.split()[-1])
+            elif line.startswith('property'):
+                props.append(line.split()[1:])
+            elif line == 'end_header':
+                break
+        import numpy as np
+        dt = np.dtype([(p[1], '<f4' if p[0] == 'float' else 'u1') for p in props])
+        return np.frombuffer(f.read(n * dt.itemsize), dtype=dt, count=n)
+
+
+def save_points(ply, out, cap):
+    import numpy as np
+    v = read_ply(ply)
+    P = np.stack([v['x'], v['y'], v['z']], 1).astype(np.float32)
+    N = np.stack([v['nx'], v['ny'], v['nz']], 1)
+    C = np.stack([v['red'], v['green'], v['blue']], 1).astype(np.uint8)
+    n0 = len(P)
+    if n0 > cap:
+        sel = np.random.default_rng(0).choice(n0, cap, replace=False); P, N, C = P[sel], N[sel], C[sel]
+    np.savez_compressed(out, P=P, N=np.clip(np.round(N * 127), -127, 127).astype(np.int8), C=C, n_total=n0)
+    return n0
+
+
+def run(job, meta):
+    import numpy as np, cv2, torch
+    import pycolmap
+    meta['device'] = torch.cuda.get_device_name(0)
+    meta['pycolmap'] = pycolmap.__version__; meta['pycolmap_cuda'] = bool(getattr(pycolmap, 'has_cuda', False))
+    log('pycolmap %s cuda %s' % (pycolmap.__version__, meta['pycolmap_cuda']))
+    if not meta['pycolmap_cuda']:
+        raise RuntimeError('pycolmap was installed without CUDA; PatchMatch needs it')
+    from lightglue import SuperPoint, LightGlue
+    img_dir = JD + '/img'; mask_dir = JD + '/mask'; W = '/work'; os.makedirs(W, exist_ok=True)
+    names = sorted(f for f in os.listdir(img_dir) if f.endswith('.jpg'))
+    hold = set(n if n.endswith('.jpg') else n + '.jpg' for n in job.get('holdout', []))
+    meta['photos'] = len(names); meta['holdout'] = sorted(hold)
+
+    # ---- 1. features: SuperPoint on the object (mask dilated), at job['sp_long_side'] px ----
+    status('features on %d photos' % len(names))
+    t = time.time()
+    side = int(job.get('sp_long_side', 3200)); maxkp = int(job.get('max_keypoints', 8192))
+    ext = SuperPoint(max_num_keypoints=maxkp, detection_threshold=float(job.get('sp_threshold', 0.0005))).eval().cuda()
+    feats = {}; kps_full = {}
+    for n in names:
+        im = cv2.imread(os.path.join(img_dir, n)); H, Wd = im.shape[:2]
+        g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.
+        g = np.clip(g / max(np.percentile(g, 99), 1e-3), 0, 1)              # exposure normalised (P33 is dark)
+        s = side / max(H, Wd); gs = cv2.resize(g, (round(Wd * s), round(H * s)), interpolation=cv2.INTER_AREA)
+        m = cv2.imread(os.path.join(mask_dir, n.replace('.jpg', '.png')), 0)
+        m = cv2.dilate((m > 0).astype(np.uint8), np.ones((81, 81), np.uint8))
+        with torch.no_grad():
+            f = ext.extract(torch.from_numpy(gs)[None].cuda())
+        kp = f['keypoints'][0].cpu().numpy() / s
+        keep = m[np.clip(kp[:, 1].astype(int), 0, H - 1), np.clip(kp[:, 0].astype(int), 0, Wd - 1)] > 0
+        idx = torch.from_numpy(np.where(keep)[0]).cuda()
+        feats[n] = {'keypoints': f['keypoints'][:, idx], 'keypoint_scores': f['keypoint_scores'][:, idx],
+                    'descriptors': f['descriptors'][:, idx], 'image_size': f['image_size']}
+        kps_full[n] = (kp[keep] + 0.5).astype(np.float32)   # COLMAP pixel centres are at +0.5
+        log('%s %d keypoints on the object' % (n, int(keep.sum())))
+    meta['features_s'] = round(time.time() - t, 1)
+
+    # ---- 2. LightGlue on every pair ----
+    status('matching every pair')
+    t = time.time()
+    lg = LightGlue(features='superpoint', depth_confidence=-1, width_confidence=-1, filter_threshold=0.1).eval().cuda()
+    db_path = W + '/db.db'
+    if os.path.exists(db_path):
+        os.remove(db_path)
+    ro = pycolmap.ImageReaderOptions(); ro.camera_model = 'OPENCV'
+    pycolmap.import_images(db_path, img_dir, pycolmap.CameraMode.AUTO, names, ro)
+    D = pycolmap.Database.open(db_path)
+    ids = {im.name: im.image_id for im in D.read_all_images()}
+    for n in names:
+        D.write_keypoints(ids[n], kps_full[n])
+    pairs = []; stat = {}
+    for a, b in itertools.combinations(names, 2):
+        with torch.no_grad():
+            r = lg({'image0': feats[a], 'image1': feats[b]})
+        mm = r['matches'][0].cpu().numpy().astype(np.uint32)
+        if len(mm) >= 15:
+            D.write_matches(ids[a], ids[b], mm); pairs.append('%s %s' % (a, b)); stat['%s-%s' % (a[:3], b[:3])] = int(len(mm))
+    D.close()
+    open(W + '/pairs.txt', 'w').write('\n'.join(pairs))
+    tv = pycolmap.TwoViewGeometryOptions(); tv.ransac.max_error = 4.0
+    pycolmap.verify_matches(db_path, W + '/pairs.txt', tv)
+    meta['matching_s'] = round(time.time() - t, 1); meta['pairs_with_matches'] = len(pairs)
+    json.dump(stat, open(OUT + '/raw_matches.json', 'w'))
+    del ext, lg, feats; torch.cuda.empty_cache()
+
+    # ---- 3. camera solve ----
+    status('solving cameras')
+    t = time.time()
+    sp = W + '/sparse'; os.makedirs(sp, exist_ok=True)
+    o = pycolmap.IncrementalPipelineOptions(); o.min_model_size = 3
+    o.mapper.abs_pose_min_num_inliers = 12; o.mapper.abs_pose_min_inlier_ratio = 0.15
+    o.mapper.init_min_num_inliers = 50; o.mapper.init_min_tri_angle = 6; o.mapper.filter_min_tri_angle = 1.0
+    o.mapper.abs_pose_max_error = 8; o.triangulation.min_angle = 1.0
+    recs = pycolmap.incremental_mapping(db_path, img_dir, sp, options=o)
+    models = []
+    for k, r in recs.items():
+        models.append({'id': int(k), 'photos': sorted(i.name for i in r.images.values()), 'points': r.num_points3D(),
+                       'reproj_px': round(r.compute_mean_reprojection_error(), 3)})
+        log('model %s: %d photos %d points %.3f px' % (k, r.num_reg_images(), r.num_points3D(), r.compute_mean_reprojection_error()))
+    meta['models'] = models; meta['solve_s'] = round(time.time() - t, 1)
+    best = max(recs, key=lambda k: recs[k].num_reg_images()); rec = recs[best]
+    best_dir = W + '/best'; os.makedirs(best_dir, exist_ok=True); rec.write(best_dir)
+    with tarfile.open(OUT + '/sparse.tgz', 'w:gz') as tf:
+        for k in recs:
+            tf.add(os.path.join(sp, str(k)), arcname='sparse/%s' % k)
+        tf.add(db_path, arcname='db.db')
+    reg = sorted(i.name for i in rec.images.values())
+    meta['registered'] = reg; meta['not_registered'] = sorted(set(names) - set(reg))
+
+    # ---- 4. undistort photos and masks ----
+    status('undistorting %d photos' % len(reg))
+    dn = W + '/dense'
+    uo = pycolmap.UndistortCameraOptions(); uo.max_image_size = -1
+    pycolmap.undistort_images(dn, best_dir, img_dir, output_type='COLMAP', undistort_options=uo)
+    mimg = W + '/maskimg'; os.makedirs(mimg, exist_ok=True)
+    for n in reg:
+        m = cv2.imread(os.path.join(mask_dir, n.replace('.jpg', '.png')), 0)
+        cv2.imwrite(os.path.join(mimg, n), cv2.merge([m, m, m]), [cv2.IMWRITE_JPEG_QUALITY, 100])
+    mdn = W + '/maskdense'
+    pycolmap.undistort_images(mdn, best_dir, mimg, output_type='COLMAP', undistort_options=uo)
+    fmask = W + '/fmask'; os.makedirs(fmask, exist_ok=True)
+    for n in reg:
+        m = cv2.imread(os.path.join(mdn, 'images', n), 0)
+        m = cv2.dilate((m > 127).astype(np.uint8), np.ones((9, 9), np.uint8)) * 255
+        cv2.imwrite(os.path.join(fmask, n + '.png'), m)
+
+    # ---- 5. depth for every registered photo, full resolution ----
+    urec = pycolmap.Reconstruction(dn + '/sparse')
+    by_name = {i.name: i for i in urec.images.values()}
+    pts = {n: set(p.point3D_id for p in by_name[n].points2D if p.has_point3D()) for n in reg}
+    nsrc = int(job.get('num_sources', 20))
+    lines = []
+    for n in reg:
+        cand = [m for m in reg if m != n and (n in hold or m not in hold)]   # build photos never see a holdout
+        cand.sort(key=lambda m: -len(pts[n] & pts[m]))
+        src = [m for m in cand[:nsrc] if len(pts[n] & pts[m]) >= 10]
+        if src:
+            lines += [n, ', '.join(src)]
+    cfg = dn + '/stereo/patch-match.cfg'
+    open(cfg, 'w').write('\n'.join(lines) + '\n')
+    po = pycolmap.PatchMatchOptions()
+    po.max_image_size = int(job.get('mvs_max_image_size', -1)); po.geom_consistency = True; po.filter = True
+    po.window_radius = 5; po.num_iterations = 5; po.cache_size = 48; po.gpu_index = '0'
+    po.filter_min_num_consistent = 2
+    status('depth maps (%d photos, full resolution)' % (len(lines) // 2))
+    t = time.time()
+    pycolmap.patch_match_stereo(dn, options=po)
+    meta['patch_match_s'] = round(time.time() - t, 1)
+    dm = sorted(os.listdir(dn + '/stereo/depth_maps'))
+    meta['depth_maps'] = len(dm)
+    have = set(lines[0::2])
+    have = [n for n in reg if n in have and os.path.exists(dn + '/stereo/depth_maps/%s.geometric.bin' % n)]
+    meta['no_depth'] = sorted(set(reg) - set(have)); reg = have
+
+    # ---- 6. fusion: build photos only, then all photos ----
+    fo = pycolmap.StereoFusionOptions(); fo.mask_path = fmask; fo.min_num_pixels = 3; fo.max_reproj_error = 2.0
+    fo.max_depth_error = 0.01; fo.max_normal_error = 10; fo.max_image_size = -1; fo.cache_size = 48
+    fused = {}
+    for tag, use in (('build', [n for n in reg if n not in hold]), ('all', reg)):
+        status('fusing %s (%d photos)' % (tag, len(use)))
+        t = time.time()
+        open(dn + '/stereo/fusion.cfg', 'w').write('\n'.join(use) + '\n')
+        ply = W + '/fused_%s.ply' % tag
+        pycolmap.stereo_fusion(ply, dn, input_type='geometric', options=fo, output_type='PLY')
+        n0 = save_points(ply, OUT + '/fused_%s.npz' % tag, int(job.get('max_points', 4_000_000)))
+        fused[tag] = {'photos': len(use), 'points': int(n0), 's': round(time.time() - t, 1)}
+        log('fused %s: %d points' % (tag, n0))
+    meta['fused'] = fused
+    # cameras of the undistorted workspace (PINHOLE), so depth/points can be checked against the photos later
+    with tarfile.open(OUT + '/dense_sparse.tgz', 'w:gz') as tf:
+        tf.add(dn + '/sparse', arcname='dense_sparse')
+
+
+def main():
+    threading.Thread(target=serve, daemon=True).start()
+    threading.Thread(target=watchdog, args=(int(os.environ.get('MAX_POD_S', '5400')),), daemon=True).start()
+    meta = {}
+    try:
+        status('waiting for job upload')
+        t = time.time()
+        while not os.path.exists(JD + '.ready'):
+            if time.time() - t > 1200:
+                raise RuntimeError('no job was uploaded within 20 minutes')
+            time.sleep(2)
+        os.makedirs(JD, exist_ok=True)
+        tarfile.open('/job.tgz', mode='r:gz').extractall(JD)
+        job = json.load(open(JD + '/job.json'))
+        status('installing pycolmap-cuda12 + LightGlue')
+        sh('pip install -q "pycolmap-cuda12==4.2.1" "kornia==0.7.3" "opencv-python-headless==4.10.0.84" '
+           'git+https://github.com/cvg/LightGlue.git')
+        run(job, meta)
+        meta['pod_total_s'] = round(time.time() - T0, 1)
+        json.dump(meta, open(os.path.join(OUT, 'meta.json'), 'w'), indent=1)
+        status('finished', 'done')
+    except Exception:
+        log(traceback.format_exc())
+        meta['pod_total_s'] = round(time.time() - T0, 1)
+        json.dump(meta, open(os.path.join(OUT, 'meta.json'), 'w'), indent=1)
+        status('error', 'failed', error=traceback.format_exc()[-2000:])
+    while True:
+        time.sleep(30)
+
+
+if __name__ == '__main__':
+    main()
