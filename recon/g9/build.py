@@ -224,6 +224,19 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
             Va = Va.copy(); Va[:, 0] = xc + (Va[:, 0] - xc) * scale[0]; Va[:, 1] *= scale[1]; Va[:, 2] *= scale[2]
             extra.append(('addon_' + nm, Va, Fa, col[nm[:-2]]))
     extra += feat_parts
+    if os.environ.get('G14_MIRROR'):
+        # door mirrors as real parts (G14 rule 3): the parts-library bullet mirror (recon.g6.blib) on the body surface at
+        # x, y (inches; mirrored to the other side), head d inches; colour r,g,b (default: the body's most voted colour)
+        from ..g6 import blib as BL
+        q = [float(a) for a in os.environ['G14_MIRROR'].split(',')]; mx, my, md = q[:3]
+        mrgb = tuple(int(a) for a in q[3:6]) if len(q) >= 6 else tuple(int(a) for a in rgb_pal[int(np.bincount(pad[pad >= 0]).argmax())])
+        near = (np.abs(Vu[:, 0] - mx) < 1.0) & (np.abs(np.abs(Vu[:, 1]) - abs(my)) < 1.0)
+        mz = float(Vu[near, 2].max()) - 0.15                    # base plate sits just into the skin
+        for side in (1, -1):
+            for nm, Vm, Fm, mat in BL.bullet_mirror(md, hi=False):
+                Vm = Vm.copy(); Vm[:, 1] *= side; Fm = Fm if side > 0 else Fm[:, ::-1]
+                Vm += np.array([mx, side * abs(my), mz])
+                extra.append((f"{nm}_{'L' if side > 0 else 'R'}", Vm, np.asarray(Fm), mrgb if nm == 'mirror_body' else (40, 44, 50)))
     if cab_face is not None and tau > 0:
         # glass part (G14 rule 3): windows are found from the cabin's shape and the photos together. Candidates are
         # cabin faces that are not roof (normal not mostly up), clear of the crease and the roof edge; a candidate is
