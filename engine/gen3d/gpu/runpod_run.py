@@ -15,6 +15,9 @@ GPUS = ['NVIDIA GeForce RTX 3090', 'NVIDIA RTX A5000', 'NVIDIA RTX 4000 Ada Gene
 # TRELLIS.2 needs at least 24 GB and runs its 1536 cascade comfortably in 48 GB; 48 GB cards first, then 80 GB
 GPUS_LARGE = ['NVIDIA A40', 'NVIDIA RTX A6000', 'NVIDIA L40S', 'NVIDIA RTX 6000 Ada Generation', 'NVIDIA L40',
               'NVIDIA A100 80GB PCIe']   # all priced under the per-job guard ($2 over 90 min)
+# measured photogrammetry (model "colmap_mvs"): full-resolution PatchMatch is fastest on a 4090; all >= 24 GB
+GPUS_MVS = ['NVIDIA GeForce RTX 4090', 'NVIDIA L40S', 'NVIDIA RTX 6000 Ada Generation', 'NVIDIA RTX A6000', 'NVIDIA A40',
+            'NVIDIA GeForce RTX 3090']
 HY_COMMIT = 'f8db63096c8282cb27354314d896feba5ba6ff8a'   # same Hunyuan3D-2 source as the CPU runs
 MAX_POD_S = 5400                                           # hard lifetime: 90 min, then the pod removes itself
 UA = 'birco-modelforge-gen3d/1.0'   # Cloudflare in front of RunPod rejects the default Python-urllib agent (error 1010)
@@ -36,6 +39,17 @@ def call(method, path, body=None):
 def fetch(url, timeout=60):
     with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=timeout) as r:
         return r.read()
+
+
+def pack_raw(d):
+    # colmap_mvs: photos and masks travel untouched (full resolution, original JPEG bytes and EXIF)
+    b = io.BytesIO()
+    with tarfile.open(fileobj=b, mode='w:gz', compresslevel=1) as tf:
+        for sub in ('img', 'mask'):
+            for f in sorted(os.listdir(os.path.join(d, sub))):
+                tf.add(os.path.join(d, sub, f), arcname=sub + '/' + f)
+        tf.add(os.path.join(d, 'job.json'), arcname='job.json')
+    return b.getvalue()
 
 
 def pack(d):
@@ -74,12 +88,15 @@ def run(jid, d):
     job = json.load(open(os.path.join(d, 'job.json')))
     pod = None; t0 = time.time(); meta = {'job': job, 'key_check': KEY_CHECK}
     try:
-        code = base64.b64encode(open(os.path.join(os.path.dirname(__file__), 'pod_job.py'), 'rb').read()).decode()
+        mvs = job.get('model') == 'colmap_mvs'
+        max_s = min(int(job.get('max_pod_s', MAX_POD_S)), 10800) if mvs else MAX_POD_S
+        guard = min(float(job.get('spend_guard_usd', SPEND_GUARD_USD)), 3.0) if mvs else SPEND_GUARD_USD
+        code = base64.b64encode(open(os.path.join(os.path.dirname(__file__), 'pod_colmap.py' if mvs else 'pod_job.py'), 'rb').read()).decode()
         # RunPod's create call fails on large env values, so the job is uploaded to the pod once it is up
-        blob = base64.b64decode(pack(d)); token = secrets.token_urlsafe(24)
-        env = {'JOB_TOKEN': token, 'HY_COMMIT': HY_COMMIT, 'MAX_POD_S': str(MAX_POD_S), 'POD_PY_B64': code}
+        blob = pack_raw(d) if mvs else base64.b64decode(pack(d)); token = secrets.token_urlsafe(24)
+        env = {'JOB_TOKEN': token, 'HY_COMMIT': HY_COMMIT, 'MAX_POD_S': str(max_s), 'POD_PY_B64': code}
         t2 = job.get('model') == 'trellis2'
-        body = {'name': 'modelforge-' + jid[:40], 'imageName': IMAGE, 'gpuTypeIds': GPUS_LARGE if t2 else GPUS, 'gpuCount': 1,
+        body = {'name': 'modelforge-' + jid[:40], 'imageName': IMAGE, 'gpuTypeIds': GPUS_MVS if mvs else GPUS_LARGE if t2 else GPUS, 'gpuCount': 1,
                 'cloudType': os.environ.get('RUNPOD_CLOUD', 'COMMUNITY'), 'containerDiskInGb': 100 if t2 else 60, 'allowedCudaVersions': ['12.4', '12.5', '12.6', '12.7', '12.8', '12.9', '13.0'], 'volumeInGb': 0,
                 'ports': ['8000/http'],
                 'env': env,
@@ -106,22 +123,30 @@ def run(jid, d):
         pid = pod['id']; price = float(pod.get('costPerHr') or 0)
         meta.update(pod_id=pid, gpu=pod.get('machine', {}).get('gpuTypeId') or pod.get('gpuTypeId'), usd_per_hour=price)
         print(jid, 'pod', pid, 'price/h', price, flush=True)
-        if price and price * MAX_POD_S / 3600 > SPEND_GUARD_USD:
-            raise RuntimeError('pod price %.2f/h could exceed the per-job guard of $%.2f' % (price, SPEND_GUARD_USD))
+        if price and price * max_s / 3600 > guard:
+            raise RuntimeError('pod price %.2f/h could exceed the per-job guard of $%.2f' % (price, guard))
         base = 'https://%s-8000.proxy.runpod.net/' % pid
         st = {}; sent = False
-        while time.time() - t0 < MAX_POD_S and not sent:
+        CH = 40_000_000   # the RunPod proxy refuses request bodies over 100 MB, so a big job goes in chunks
+        chunks = [blob[i:i + CH] for i in range(0, len(blob), CH)] if mvs else [blob]
+        done_chunks = set()
+        while time.time() - t0 < max_s and not sent:
             time.sleep(15)
             try:
-                r = urllib.request.Request(base + 'job.tgz?t=' + token, method='PUT', data=blob,
-                                           headers={'User-Agent': UA, 'Content-Type': 'application/gzip'})
-                with urllib.request.urlopen(r, timeout=120) as x:
-                    sent = x.status == 200
-                print(jid, round(time.time() - t0), 'job uploaded', flush=True)
+                for ci, ch in enumerate(chunks):
+                    if ci in done_chunks:
+                        continue
+                    url = base + ('job.part?i=%d&n=%d&t=%s' % (ci, len(chunks), token) if mvs else 'job.tgz?t=' + token)
+                    r = urllib.request.Request(url, method='PUT', data=ch, headers={'User-Agent': UA, 'Content-Type': 'application/gzip'})
+                    with urllib.request.urlopen(r, timeout=300) as x:
+                        if x.status == 200:
+                            done_chunks.add(ci)
+                sent = len(done_chunks) == len(chunks)
+                print(jid, round(time.time() - t0), 'job uploaded', len(blob), 'bytes in', len(chunks), 'part(s)', flush=True)
             except Exception as e:
                 print(jid, round(time.time() - t0), 'waiting for pod:', str(e)[:120], flush=True)
         meta['job_uploaded_s'] = round(time.time() - t0, 1) if sent else None
-        while time.time() - t0 < MAX_POD_S:
+        while time.time() - t0 < max_s:
             time.sleep(30)
             try:
                 st = json.loads(fetch(base + 'status.json', 20))
@@ -132,6 +157,7 @@ def run(jid, d):
                 break
         for f in ['status.json', 'log.txt', 'meta.json', 'mesh.glb', 'mesh_raw.glb', 'mesh_reduced.glb', 'textured.glb', 'input_seen.png',
                   'input_seen_front.png', 'input_seen_left.png', 'input_seen_back.png', 'input_seen_right.png', 't2_results.json'] + \
+                 ['sparse.tgz', 'dense_sparse.tgz', 'raw_matches.json', 'fused_build.npz', 'fused_all.npz'] + \
                  ['t2_%d%s' % (i, s) for i in range(len(job.get('images', []))) for s in ('.glb', '_input_seen.png')]:
             try:
                 data = fetch(base + f, 300)
@@ -147,7 +173,7 @@ def run(jid, d):
                 pass
         meta['status'] = 'done' if st.get('state') == 'done' else 'failed'
         if meta['status'] == 'failed':
-            meta['error'] = st.get('error') or 'pod did not finish within %d s' % MAX_POD_S
+            meta['error'] = st.get('error') or 'pod did not finish within %d s' % max_s
     except Exception as e:
         meta['status'] = 'failed'; meta['error'] = str(e)[:2000]
     finally:
