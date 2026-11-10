@@ -1,7 +1,7 @@
 # multi-view agreement filter -> object-frame mm point cloud
 import numpy as np,json,sys,open3d as o3d,pycolmap
 M=sys.argv[1]; s_mm=float(sys.argv[2]); vox=float(sys.argv[3]) if len(sys.argv)>3 else 0.75; minsrc=int(sys.argv[4]) if len(sys.argv)>4 else 3
-z=np.load(M+'/dense_raw.npz');P=z['P'];C=z['C'];S=z['S']
+z=np.load(M+'/'+(sys.argv[5] if len(sys.argv)>5 else 'dense_raw.npz'));P=z['P'];C=z['C'];S=z['S']
 b=json.load(open(M+'/objbox.json'));n=np.array(b['n']);d=b['d'];A=np.array(b['axes']);c=np.array(b['c'])
 p0=c-n*(c@n+d)
 Q=((P-p0)@A.T)*s_mm   # mm, z = height above table
@@ -32,4 +32,4 @@ print('final pts',len(pts),'extent mm',(pts.max(0)-pts.min(0)).round(1))
 V=np.asarray(pc.normals).copy()
 pc.estimate_normals(o3d.geometry.KDTreeSearchParamHybrid(radius=vox*3,max_nn=30))
 N=np.asarray(pc.normals); flip=(N*V).sum(1)<0; N[flip]*=-1; pc.normals=o3d.utility.Vector3dVector(N)
-o3d.io.write_point_cloud(M+'/fused_mm.ply',pc)
+o3d.io.write_point_cloud(M+'/'+(sys.argv[6] if len(sys.argv)>6 else 'fused_mm.ply'),pc)

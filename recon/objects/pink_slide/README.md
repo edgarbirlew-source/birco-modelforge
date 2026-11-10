@@ -63,3 +63,17 @@ This is a test on unseen frames from the **same video**, so it is not an indepen
 
 The high ring (video 1) is what worked. One continuous video in two rings, high and mid, **without moving the
 object** between rings, would let both rings share one camera solution. Keep the quarter flat and fully in view.
+
+## v2 (2026-11-10, after Edgar's review: "not a finished product, very crappy")
+
+Same video, same cameras. `dense_mv.py` computes depth for each frame from 6 neighbouring frames and keeps a
+pixel only where at least 3 of them agree within 0.6%, then averages them. `fused_combo` adds v1 points only where v2 has none
+(the sole sidewall). Workbench option `pink_slide_v2`.
+
+- Better: broad surfaces (strap, footbed) are smoother, and the vent holes come out as real holes.
+- Worse: crumbs remain where v1 points fill gaps, and the sole bottom is still broken. Holdout outline IoU **0.857 mean, 0.789 worst**
+  (v1: 0.879 / 0.816). 83.9% of the area is measured.
+- Building OpenMVS (a proper multi-view stereo tool) from source was blocked in this session.
+
+Conclusion: the 1080p compressed video limits quality. The next capture should be 40 to 60 still photos, flash off,
+in steady even light, on a matte patterned surface, with the object never moved.

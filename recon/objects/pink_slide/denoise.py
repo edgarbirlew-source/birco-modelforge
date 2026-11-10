@@ -1,7 +1,7 @@
 import numpy as np,open3d as o3d,sys,json
 from scipy.spatial import cKDTree
 W=sys.argv[1]; k=int(sys.argv[2]); iters=int(sys.argv[3])
-pc=o3d.io.read_point_cloud(W+'/m0/fused_mm.ply').voxel_down_sample(0.5)
+pc=o3d.io.read_point_cloud(W+'/m0/'+(sys.argv[4] if len(sys.argv)>4 else 'fused_mm.ply')).voxel_down_sample(0.5)
 P0=np.asarray(pc.points).copy(); P=P0.copy(); N0=np.asarray(pc.normals).copy()
 for it in range(iters):
     t=cKDTree(P); d,idx=t.query(P,k=k,workers=4)
