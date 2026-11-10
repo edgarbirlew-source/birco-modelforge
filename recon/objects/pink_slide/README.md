@@ -77,3 +77,44 @@ pixel only where at least 3 of them agree within 0.6%, then averages them. `fuse
 
 Conclusion: the 1080p compressed video limits quality. The next capture should be 40 to 60 still photos, flash off,
 in steady even light, on a matte patterned surface, with the object never moved.
+
+## v3 from still photos (2026-11-10, Drive `04 Evidence and Tests/Test Pictures/Pink Croc Slide`)
+
+There are 43 photos at 4000 x 3000 (Galaxy Z Fold8 Ultra). P33 was dropped because it is underexposed and its cut-out
+failed. Six photos were **held back and never used**: P04, P12, P20, P27, P35, P41. The remaining 36 were built from.
+Workbench option `pink_slide_v3`. The code is in `stills/scripts/`, the records are in `stills/*.json`, and the
+pictures are in `stills/evidence/`.
+
+| | value |
+|---|---|
+| Size (quarter scale) | **202.5 x 90.0 x 74.9 mm** (the video v1 gave 213.4 x 95.9 x 79.6; the two disagree by about 5%, see below) |
+| Scale | Quarter found in P00, P01 and P02: radius agrees within 0.12% across the 3 photos, giving 47.94 mm per model unit |
+| Measured surface | **80.6%** of the area is within 1 mm of a measured point. The other 19.4% is filled in and shown blue |
+| Holdout outline match | **0.794 mean, 0.660 worst** over 6 held-back photos. The upright views score 0.79 to 0.89; the sole views score 0.78 and 0.66 because the sole bottom is open |
+
+How it was made (CPU, $0):
+
+1. Cut-outs: GrabCut seeded from pink pixels.
+2. The slide was turned over between sets, so the camera solve can only use the slide itself.
+   - Plain SIFT linked only 5 photos.
+   - SuperPoint + LightGlue (ONNX models from the fabio-sim/LightGlue-ONNX v2.0 release, run on the CPU) on greyed-background crops placed all 34 build photos at 1.25 px reprojection error.
+3. Check against the table: a separate whole-scene solve finds the groups of photos where the slide sat still. Within each group, the slide-to-table rotation stays within 0.5 to 3.3 degrees.
+4. Scale: table points are triangulated with the slide-solve cameras for placement P00 to P07, and a plane is fitted. The quarter's outline is projected back onto that plane and a circle is fitted.
+5. Depth: plane sweep with NCC (15 px window, 160 planes, best 3 of up to 6 neighbours) for each photo. A point is kept only if 2 or more other photos' depth agrees within 1%.
+6. Mesh: denoise, screened Poisson at depth 9, delete anything more than 3 mm from a measured point, decimate to 95k triangles, then Taubin smoothing. Faces are classed as measured or filled.
+
+What did not work (recorded, not hidden):
+
+- **The six sole-up photos (P26, P28 to P31, P42) could not be locked in.** Their only links to the other photos are 15 to 120 matches. Their points landed about 1 cm off as a false curl at the heel (`evidence/sole_photos_misplaced.jpg`).
+  - A re-solve with a second matcher (DISK) added flipped P07 by 166 degrees against the table check.
+  - A shape fit (ICP) wanted an 11 degree, 33 mm move, but only 37% of points ended up within 2 mm.
+  - Neither is trustworthy, so those photos are left out. **The sole bottom is open.**
+- The held-back sole views suggest the model is about 1 cm short at one end, which fits the 5% size gap with the video. A second quarter check on placement P09 to P22 failed: the quarter is seen only at grazing angles there. **The true length is therefore uncertain between about 202 and 213 mm.** The sole is marked size "12 C13".
+- The charm side of the strap (the left side in the views) is noisy, with doubled rims around the vent holes.
+- Plain pink foam gives stereo matching little to lock onto.
+
+Capture advice that would fix the sole:
+
+- Lay the slide on a patterned sheet, such as newspaper. Every placement is then locked by the background, as P00 to P07 were.
+- Take about 20 photos per placement, one every 15 to 20 degrees, rather than 6 to 8.
+- Keep the quarter flat and in view in every placement.
