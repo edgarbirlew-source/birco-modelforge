@@ -1,0 +1,17 @@
+{
+ "faces": 95000,
+ "verts": 47764,
+ "area_mm2": 38827.36927681805,
+ "measured_area_pct": 80.6,
+ "filled_area_pct": 19.4,
+ "meas_threshold_mm": 1.0,
+ "keep_threshold_mm": 3.0,
+ "bbox_mm": [
+  202.5,
+  90.0,
+  74.9
+ ],
+ "points": 198685,
+ "taubin_iters": 10,
+ "taubin_move_p95_mm": 0.32779524902076057
+}

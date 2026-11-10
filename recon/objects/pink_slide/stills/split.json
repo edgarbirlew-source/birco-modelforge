@@ -1,0 +1,16 @@
+{
+ "holdout": [
+  "P04",
+  "P12",
+  "P20",
+  "P27",
+  "P35",
+  "P41"
+ ],
+ "dropped": [
+  "P33"
+ ],
+ "reason_dropped": {
+  "P33": "underexposed, cut-out failed"
+ }
+}

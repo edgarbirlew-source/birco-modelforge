@@ -1,0 +1,121 @@
+{
+ "score": 0.4,
+ "tol": 0.01,
+ "min_agree": 2,
+ "per_photo": {
+  "P00": {
+   "depth_pixels": 74562,
+   "kept": 49929
+  },
+  "P01": {
+   "depth_pixels": 65724,
+   "kept": 34329
+  },
+  "P02": {
+   "depth_pixels": 79056,
+   "kept": 54112
+  },
+  "P03": {
+   "depth_pixels": 121617,
+   "kept": 90730
+  },
+  "P07": {
+   "depth_pixels": 105663,
+   "kept": 57011
+  },
+  "P08": {
+   "depth_pixels": 76122,
+   "kept": 32445
+  },
+  "P09": {
+   "depth_pixels": 88190,
+   "kept": 55784
+  },
+  "P10": {
+   "depth_pixels": 112469,
+   "kept": 86862
+  },
+  "P11": {
+   "depth_pixels": 197184,
+   "kept": 156729
+  },
+  "P13": {
+   "depth_pixels": 97762,
+   "kept": 83138
+  },
+  "P14": {
+   "depth_pixels": 144299,
+   "kept": 120638
+  },
+  "P15": {
+   "depth_pixels": 135047,
+   "kept": 115442
+  },
+  "P16": {
+   "depth_pixels": 143916,
+   "kept": 122939
+  },
+  "P17": {
+   "depth_pixels": 153876,
+   "kept": 112694
+  },
+  "P18": {
+   "depth_pixels": 157057,
+   "kept": 95709
+  },
+  "P19": {
+   "depth_pixels": 175220,
+   "kept": 114627
+  },
+  "P21": {
+   "depth_pixels": 198926,
+   "kept": 165399
+  },
+  "P22": {
+   "depth_pixels": 152649,
+   "kept": 122400
+  },
+  "P23": {
+   "depth_pixels": 102402,
+   "kept": 45516
+  },
+  "P24": {
+   "depth_pixels": 103577,
+   "kept": 45266
+  },
+  "P25": {
+   "depth_pixels": 108826,
+   "kept": 43054
+  },
+  "P32": {
+   "depth_pixels": 138461,
+   "kept": 47978
+  },
+  "P34": {
+   "depth_pixels": 128497,
+   "kept": 59489
+  },
+  "P36": {
+   "depth_pixels": 122635,
+   "kept": 64760
+  },
+  "P37": {
+   "depth_pixels": 96889,
+   "kept": 61755
+  },
+  "P38": {
+   "depth_pixels": 111849,
+   "kept": 67841
+  },
+  "P39": {
+   "depth_pixels": 106791,
+   "kept": 78809
+  },
+  "P40": {
+   "depth_pixels": 141753,
+   "kept": 50668
+  }
+ },
+ "final_points": 361517,
+ "correction": {}
+}
