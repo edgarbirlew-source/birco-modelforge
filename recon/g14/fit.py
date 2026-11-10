@@ -18,6 +18,66 @@ SPEC = SV.SPEC
 HUBER = float(os.environ.get('G14_HUBER', 8.0))   # px; larger = the outline loss leans harder on the worst-fitting stretches (per-photo gates)
 
 
+class Detail:
+    """G14 step 11: a local detail layer on the smooth body. Gaussian bumps on a grid (spacing s, width s) inside the
+    edit boxes G14_DETAIL_BOX ('x0,y0,z0,x1,y1,z1;...' inches), each pushing the surface along the accepted surface's
+    normal at its centre by its amplitude a (inches). It reaches local misses (cowl at the mirror base, fender
+    shoulders, nose corners) that the 144 smooth-body controls cannot, without touching anything outside the boxes.
+    Mirrored left/right (bumps come in pairs sharing one amplitude)."""
+    def __init__(self, c, n, s, reg):
+        self.c, self.n, self.s, self.reg = c, n, s, reg
+        self.a = torch.zeros(len(c), dtype=T, requires_grad=True)
+        self.ct = torch.tensor(c, dtype=T); self.nt = torch.tensor(n, dtype=T)
+
+    @staticmethod
+    def from_env(Va, F):
+        box = os.environ.get('G14_DETAIL_BOX')
+        if not box: return None
+        s = float(os.environ.get('G14_DETAIL_S', 4.0))
+        boxes = [[float(x) for x in seg.split(',')] for seg in box.split(';') if seg.strip()]
+        from scipy.spatial import cKDTree
+        Nv = CM.vertex_normals(Va, F); tree = cKDTree(Va); C = []; N = []
+        for b in boxes:
+            lo, hi = np.array(b[:3]), np.array(b[3:])
+            g = np.stack(np.meshgrid(*[np.arange(lo[i], hi[i] + 1e-6, s) for i in range(3)], indexing='ij'), -1).reshape(-1, 3)
+            d, i = tree.query(g)
+            for p, dd in zip(g, d):
+                if dd > 0.6 * s: continue
+                # snap the bump centre onto the surface and take the surface normal there
+                nb = tree.query_ball_point(p, s)
+                q = Va[nb].mean(0); n = Nv[nb].mean(0); n /= np.linalg.norm(n) + 1e-12
+                if q[1] < -1e-3: continue                  # left side only; the right side is its mirror
+                C.append(q); N.append(n)
+        C = np.array(C); N = np.array(N)
+        # merge centres closer than half the spacing (several grid points snap to the same patch)
+        keep = []; t2 = cKDTree(C)
+        for k in range(len(C)):
+            if all(j >= k for j in t2.query_ball_point(C[k], 0.5 * s)) or not keep: keep.append(k)
+        C, N = C[keep], N[keep]
+        return Detail(C, N, s, float(os.environ.get('G14_DETAIL_REG', 0.5)))
+
+    def _pairs(self, X, lib):
+        # left bump at c (y >= 0) and its mirror at (x, -y, z) with the normal mirrored
+        m = lib.tensor([1.0, -1.0, 1.0], dtype=T) if lib is torch else np.array([1.0, -1.0, 1.0])
+        return ((self.ct, self.nt), (self.ct * m, self.nt * m)) if lib is torch else ((self.c, self.n), (self.c * m, self.n * m))
+
+    def disp_t(self, X):
+        out = 0
+        for c, n in self._pairs(X, torch):
+            Xd = X.detach(); w = torch.exp(-((Xd[:, None, :] - c[None]) ** 2).sum(-1) / (2 * self.s ** 2))
+            w = torch.where(w > 1e-3, w, torch.zeros_like(w))
+            out = out + (w * self.a[None]) @ n
+        return out
+
+    def disp(self, X):
+        a = self.a.detach().numpy(); out = np.zeros_like(X)
+        for c, n in self._pairs(X, np):
+            for k0 in range(0, len(c), 64):
+                w = np.exp(-((X[:, None, :] - c[None, k0:k0 + 64]) ** 2).sum(-1) / (2 * self.s ** 2)); w[w < 1e-3] = 0
+                out += (w * a[None, k0:k0 + 64]) @ n[k0:k0 + 64]
+        return out
+
+
 def weld(V, F):
     m = trimesh.Trimesh(V, F, process=False); m.merge_vertices(digits_vertex=6)
     m.update_faces(m.nondegenerate_faces()); m.remove_unreferenced_vertices()
@@ -112,8 +172,14 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
         dd = cKDTree(Va[ed]).query(Va)[0] if ed.any() else np.full(len(Va), np.inf)
         lock = dict(idx=torch.as_tensor(np.where(dd > band)[0]), V=Vacc, w=float(os.environ.get('G14_LOCK_W', 1e3)), ed=ed, band=band, Va=Va, boxes=boxes)
         print(f'lock: {len(lock["idx"])} of {len(Va)} fit vertices held on the accepted surface; editable {int(ed.sum())}', flush=True)
+    detail = Detail.from_env(body.vertices().detach().numpy(), F)
+    if detail is not None:
+        opt.add_param_group({'params': [detail.a], 'lr': float(os.environ.get('G14_DETAIL_LR', 0.05))})
+        print(f'detail layer: {len(detail.c)} bumps, spacing {detail.s} in', flush=True)
     for it in range(iters):
-        Vb = body.vertices(); V = torch.cat([Vb, Wvt])
+        Vb = body.vertices()
+        if detail is not None: Vb = Vb + detail.disp_t(Vb)
+        V = torch.cat([Vb, Wvt])
         if it % 10 == 0:
             Vn = V.detach().numpy(); Nn = CM.vertex_normals(Vn, Fall)
             for v in views:
@@ -139,6 +205,8 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
         if Lsp is not None:
             Vw = Vb[rep_idx]; LV = torch.sparse.mm(Lsp, Vw); fair = torch.sparse.mm(Lsp, LV).pow(2).sum(1).mean()
         loss = (loss_sil + loss_cam) / len(views) + reg_w * body.smooth() + size_pen + ground + w_fair * fair
+        if detail is not None:
+            loss = loss + detail.reg * detail.a.pow(2).mean()
         if lock is not None:
             loss = loss + lock['w'] * (Vb[lock['idx']] - lock['V'][lock['idx']]).pow(2).sum(1).mean()
         opt.zero_grad(); loss.backward(); opt.step(); hist.append(float(loss.detach()))
@@ -153,8 +221,11 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
         lock_rep.update(edit_boxes_in=[[b[0].tolist(), b[1].tolist()] for b in lock['boxes']], accepted=os.environ['G14_LOCK_FROM'])
         json.dump(lock_rep, open(os.path.join(out, 'lock.json'), 'w'), indent=1)
         print('lock check (fit grid, 0.04 in):', lock_rep, flush=True)
+    if detail is not None:
+        np.savez_compressed(os.path.join(out, 'detail.npz'), c=detail.c, n=detail.n, a=detail.a.detach().numpy(), s=detail.s)
+        print('detail amplitudes (in): max', float(detail.a.detach().abs().max()), 'p90', float(np.percentile(np.abs(detail.a.detach().numpy()), 90)), flush=True)
     if two:
-        save_two(body, out); json.dump(dict(cameras=cams, hist=hist[::5], vehicle_type=vtype, pieces=2,
+        save_two(body, out, detail); json.dump(dict(cameras=cams, hist=hist[::5], vehicle_type=vtype, pieces=2,
                                             controls=int(sum(c.numel() for c in body.params))), open(os.path.join(out, 'fit.json'), 'w'))
         print('done', flush=True); return
     # the saved surface is sampled finer than the fit grid (same controls), so no facets show in the zebra
@@ -207,10 +278,11 @@ def cabin_edge_vertices(cam, V, F, N, size, body, D=4):
     return idx[vis & (rim | crease)]
 
 
-def save_two(body, out):
+def save_two(body, out, detail=None):
     """both pieces resampled finer (same controls), then their boolean union: the crease where they meet is exact"""
     fine = body.resampled(int(os.environ.get('G14_OUT_NS', 321)), int(os.environ.get('G14_OUT_NT', 121)))
     V = fine.vertices().detach().numpy(); s = fine.split
+    if detail is not None: V = V + detail.disp(V)
     Vu, Fu = union([V[:s], V[s:]], [fine.F[fine.piece_faces[0]], fine.F[fine.piece_faces[1]] - s])
     if not trimesh.Trimesh(Vu, Fu).is_volume: print('WARNING: the union is not a clean solid (pieces touch)', flush=True)
     body.save(os.path.join(out, 'fit_mesh.npz'), Vu, Fu)
