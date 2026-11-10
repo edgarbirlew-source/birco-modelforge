@@ -130,6 +130,15 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
         views.append(dict(name=n, img=img, mask=msk, size=(msk.shape[1], msk.shape[0]), cam=np.asarray(c, float)))
     pal, members, cen, cmap = PT.palette(views)
     Nf = np.cross(Vu[Fu[:, 1]] - Vu[Fu[:, 0]], Vu[Fu[:, 2]] - Vu[Fu[:, 0]]); Nf /= np.maximum(np.linalg.norm(Nf, axis=1, keepdims=True), 1e-12)
+    if os.environ.get('G9_VOTE_TYRES'):
+        # the spec tyres (1 in oversize) hide the body behind them from each photo's paint vote
+        import trimesh as _tm
+        Vo, Fo = [], []; o = 0
+        for c, (r, wd) in zip(G.wheel_centres(SPEC), G.wheel_dims(SPEC)):
+            cy = _tm.creation.cylinder(radius=r + 1.0, height=wd + 1.0, sections=48)
+            cy.apply_transform(_tm.transformations.rotation_matrix(np.pi / 2, [1, 0, 0])); cy.apply_translation(c)
+            Vo.append(np.asarray(cy.vertices)); Fo.append(np.asarray(cy.faces) + o); o += len(cy.vertices)
+        PT.OCCLUDERS = (np.vstack(Vo), np.vstack(Fo))
     ys, xs, f, votes, fid = PT.vote(views, Vu, Fu, Nf, uv, res, cen, cmap, len(pal))
     blur = float(os.environ.get('G9_VOTE_BLUR', 0))
     if blur > 0:

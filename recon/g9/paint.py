@@ -91,10 +91,19 @@ def depth_buffer(cam, V, F, size):
     return ids, z
 
 
+OCCLUDERS = None    # (V, F) of solids that hide paint but carry none (e.g. the spec tyres, G9_VOTE_TYRES in build)
+
+
 def _view_samples(v, V, F, Nf, X, f, cen, cmap):
     """texels this view sees face-on: (idx, pixel xy (float), weight), and the view's palette class image"""
     cam = v['cam']; size = v['size']
-    ids, zv = depth_buffer(cam, V, F, size)
+    if OCCLUDERS is not None:
+        # a texel behind a tyre must not take the tyre's black (step 14, issue #76: dark smears round the arches)
+        Vo, Fo = OCCLUDERS
+        ids, zv = depth_buffer(cam, np.vstack([V, Vo]), np.vstack([F, Fo + len(V)]), size)
+        ids = np.where(ids >= len(F), -1, ids); zv = zv[:len(V)]
+    else:
+        ids, zv = depth_buffer(cam, V, F, size)
     p, z = G.project(cam, X, size)
     q = np.round(p).astype(int); ok = (z > 1) & (q[:, 0] >= 0) & (q[:, 1] >= 0) & (q[:, 0] < size[0]) & (q[:, 1] < size[1])
     C = G.cam_centre(cam); vd = C - X; dist = np.linalg.norm(vd, axis=1); cosv = (Nf[f] * vd).sum(1) / dist
