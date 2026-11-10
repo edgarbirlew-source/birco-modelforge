@@ -1,0 +1,9 @@
+none: ap mean 1.298 max 1.99 pass 2 iou 0.96820
+(24, 27, 0.75) ap mean 1.196 max 1.99 pass 4 iou 0.96724
+(20, 28.5, 0.6) ap mean 1.200 max 1.99 pass 3 iou 0.96818
+(22, 28.5, 0.75) ap mean 1.202 max 1.99 pass 3 iou 0.96800
+(22, 28.5, 0.6) ap mean 1.204 max 1.99 pass 3 iou 0.96821
+(20, 28.5, 0.45) ap mean 1.212 max 1.99 pass 3 iou 0.96823
+(20, 30, 0.45) ap mean 1.213 max 1.99 pass 3 iou 0.96827
+(24, 27, 0.6) ap mean 1.222 max 1.99 pass 4 iou 0.96767
+(22, 28.5, 0.45) ap mean 1.224 max 1.99 pass 3 iou 0.96822
