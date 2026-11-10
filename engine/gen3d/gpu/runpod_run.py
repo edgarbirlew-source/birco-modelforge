@@ -46,7 +46,9 @@ def pack_raw(d):
     # colmap_mvs: photos and masks travel untouched (full resolution, original JPEG bytes and EXIF)
     b = io.BytesIO()
     with tarfile.open(fileobj=b, mode='w:gz', compresslevel=1) as tf:
-        for sub in ('img', 'mask'):
+        for sub in ('img', 'mask', 'sparse'):   # sparse/ (optional): cameras from a checked solve, COLMAP text model
+            if not os.path.isdir(os.path.join(d, sub)):
+                continue
             for f in sorted(os.listdir(os.path.join(d, sub))):
                 tf.add(os.path.join(d, sub, f), arcname=sub + '/' + f)
         tf.add(os.path.join(d, 'job.json'), arcname='job.json')

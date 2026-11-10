@@ -152,6 +152,13 @@ def run(job, meta):
     hold = set(n if n.endswith('.jpg') else n + '.jpg' for n in job.get('holdout', []))
     meta['photos'] = len(names); meta['holdout'] = sorted(hold)
 
+    if os.path.isdir(JD + '/sparse'):
+        # cameras given by the job (a checked solve): skip matching and solving, go straight to depth
+        best_dir = JD + '/sparse'
+        reg = sorted(i.name for i in pycolmap.Reconstruction(best_dir).images.values())
+        meta['cameras'] = 'given by the job'; meta['registered'] = reg; meta['not_registered'] = sorted(set(names) - set(reg))
+        return dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_dir, reg)
+
     # ---- 1. features: SuperPoint on the object (mask dilated), at job['sp_long_side'] px ----
     status('features on %d photos' % len(names))
     t = time.time()
@@ -220,6 +227,10 @@ def run(job, meta):
         tf.add(db_path, arcname='db.db')
     reg = sorted(i.name for i in rec.images.values())
     meta['registered'] = reg; meta['not_registered'] = sorted(set(names) - set(reg))
+    return dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_dir, reg)
+
+
+def dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_dir, reg):
 
     # ---- 4. undistort photos and masks ----
     status('undistorting %d photos' % len(reg))
@@ -243,11 +254,22 @@ def run(job, meta):
     by_name = {i.name: i for i in urec.images.values()}
     pts = {n: set(p.point3D_id for p in by_name[n].points2D if p.has_point3D()) for n in reg}
     nsrc = int(job.get('num_sources', 20))
+    ctr = np.median(np.array([p.xyz for p in urec.points3D.values()]), 0)
+    vdir = {}
+    for n in reg:
+        c = by_name[n].projection_center(); v = ctr - c; vdir[n] = v / np.linalg.norm(v)
     lines = []
     for n in reg:
         cand = [m for m in reg if m != n and (n in hold or m not in hold)]   # build photos never see a holdout
-        cand.sort(key=lambda m: -len(pts[n] & pts[m]))
-        src = [m for m in cand[:nsrc] if len(pts[n] & pts[m]) >= 10]
+        if job.get('source_mode') == 'angle':
+            # given cameras: the photos' view directions onto the object, not shared points, pick the sources
+            # (most similar view first, but at least min_tri_deg apart so depth can be triangulated)
+            ang = {m: np.degrees(np.arccos(np.clip(vdir[n] @ vdir[m], -1, 1))) for m in cand}
+            cand = [m for m in cand if float(job.get('min_tri_deg', 4)) <= ang[m] <= float(job.get('max_view_deg', 60))]
+            src = sorted(cand, key=lambda m: ang[m])[:nsrc]
+        else:
+            cand.sort(key=lambda m: -len(pts[n] & pts[m]))
+            src = [m for m in cand[:nsrc] if len(pts[n] & pts[m]) >= 10]
         if src:
             lines += [n, ', '.join(src)]
     cfg = dn + '/stereo/patch-match.cfg'
