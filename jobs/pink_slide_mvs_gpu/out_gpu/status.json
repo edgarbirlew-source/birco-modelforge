@@ -1,1 +1,1 @@
-{"step": "error", "state": "failed", "t": 87.7, "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 284, in main\n    run(job, meta)\n  File \"/pod_job.py\", line 154, in run\n    pycolmap.import_images(db_path, img_dir, pycolmap.CameraMode.AUTO, names, ro)\nValueError: [images.cc:30] Check failed: colmap::ExistsFile(path_val) File \"/work/db.db\" does not exist.\n"}
+{"step": "finished", "state": "done", "t": 4363.9}
