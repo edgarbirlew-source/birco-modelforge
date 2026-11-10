@@ -10,12 +10,14 @@ The job arrives in chunks (PUT /job.part?i=I&n=N&t=TOKEN) because the RunPod pro
 """
 import io, json, os, subprocess, sys, tarfile, threading, time, traceback, http.server, itertools, struct, urllib.parse
 
-OUT = '/out'
+LOCAL = os.environ.get('POD_LOCAL_TEST') == '1'   # CPU dry run on a laptop: SIFT stands in for SuperPoint, no PatchMatch
+ROOT = os.environ.get('POD_ROOT', '')
+OUT = ROOT + '/out'
 os.makedirs(OUT, exist_ok=True)
 T0 = time.time()
 STATUS = {'step': 'starting', 'state': 'running', 't': 0}
-JD = '/job'
-PARTS = '/parts'
+JD = ROOT + '/job'
+PARTS = ROOT + '/parts'
 os.makedirs(PARTS, exist_ok=True)
 
 
@@ -50,7 +52,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         p = os.path.join(PARTS, '%03d' % i)
         open(p + '.tmp', 'wb').write(data); os.replace(p + '.tmp', p)
         if len(os.listdir(PARTS)) == tot and all(os.path.exists(os.path.join(PARTS, '%03d' % k)) for k in range(tot)):
-            with open('/job.tgz', 'wb') as f:
+            with open(ROOT + '/job.tgz', 'wb') as f:
                 for k in range(tot):
                     f.write(open(os.path.join(PARTS, '%03d' % k), 'rb').read())
             open(JD + '.ready', 'w').write('ok')
@@ -88,7 +90,8 @@ def read_ply(path):
             elif line == 'end_header':
                 break
         import numpy as np
-        dt = np.dtype([(p[1], '<f4' if p[0] == 'float' else 'u1') for p in props])
+        size = {'float': '<f4', 'double': '<f8', 'uchar': 'u1', 'int': '<i4', 'uint': '<u4'}
+        dt = np.dtype([(p[1], size[p[0]]) for p in props if p[0] != 'list'])
         return np.frombuffer(f.read(n * dt.itemsize), dtype=dt, count=n)
 
 
@@ -96,7 +99,7 @@ def save_points(ply, out, cap):
     import numpy as np
     v = read_ply(ply)
     P = np.stack([v['x'], v['y'], v['z']], 1).astype(np.float32)
-    N = np.stack([v['nx'], v['ny'], v['nz']], 1)
+    N = np.stack([v['nx'], v['ny'], v['nz']], 1) if 'nx' in v.dtype.names else np.zeros_like(P)
     C = np.stack([v['red'], v['green'], v['blue']], 1).astype(np.uint8)
     n0 = len(P)
     if n0 > cap:
@@ -106,15 +109,45 @@ def save_points(ply, out, cap):
 
 
 def run(job, meta):
-    import numpy as np, cv2, torch
+    import numpy as np, cv2
     import pycolmap
-    meta['device'] = torch.cuda.get_device_name(0)
     meta['pycolmap'] = pycolmap.__version__; meta['pycolmap_cuda'] = bool(getattr(pycolmap, 'has_cuda', False))
     log('pycolmap %s cuda %s' % (pycolmap.__version__, meta['pycolmap_cuda']))
-    if not meta['pycolmap_cuda']:
-        raise RuntimeError('pycolmap was installed without CUDA; PatchMatch needs it')
-    from lightglue import SuperPoint, LightGlue
-    img_dir = JD + '/img'; mask_dir = JD + '/mask'; W = '/work'; os.makedirs(W, exist_ok=True)
+    if LOCAL:
+        sift = cv2.SIFT_create(4000); bf = cv2.BFMatcher(cv2.NORM_L2)
+        def extract(gs):
+            k, d = sift.detectAndCompute((gs * 255).astype(np.uint8), None)
+            return np.array([q.pt for q in k], np.float32).reshape(-1, 2), d
+        def subset(f, keep):
+            return f[keep]
+        def match(da, db):
+            r = bf.knnMatch(da, db, k=2)
+            return np.array([[m[0].queryIdx, m[0].trainIdx] for m in r if len(m) == 2 and m[0].distance < 0.75 * m[1].distance], np.uint32).reshape(-1, 2)
+        free = lambda: None
+    else:
+        import torch
+        meta['device'] = torch.cuda.get_device_name(0)
+        if not meta['pycolmap_cuda']:
+            raise RuntimeError('pycolmap was installed without CUDA; PatchMatch needs it')
+        from lightglue import SuperPoint, LightGlue
+        ext = SuperPoint(max_num_keypoints=int(job.get('max_keypoints', 8192)),
+                         detection_threshold=float(job.get('sp_threshold', 0.0005))).eval().cuda()
+        lg = LightGlue(features='superpoint', depth_confidence=-1, width_confidence=-1, filter_threshold=0.1).eval().cuda()
+        def extract(gs):
+            with torch.no_grad():
+                f = ext.extract(torch.from_numpy(gs)[None].cuda())
+            return f['keypoints'][0].cpu().numpy(), f
+        def subset(f, keep):
+            idx = torch.from_numpy(np.where(keep)[0]).cuda()
+            return {'keypoints': f['keypoints'][:, idx], 'keypoint_scores': f['keypoint_scores'][:, idx],
+                    'descriptors': f['descriptors'][:, idx], 'image_size': f['image_size']}
+        def match(fa, fb):
+            with torch.no_grad():
+                r = lg({'image0': fa, 'image1': fb})
+            return r['matches'][0].cpu().numpy().astype(np.uint32)
+        def free():
+            torch.cuda.empty_cache()
+    img_dir = JD + '/img'; mask_dir = JD + '/mask'; W = ROOT + '/work'; os.makedirs(W, exist_ok=True)
     names = sorted(f for f in os.listdir(img_dir) if f.endswith('.jpg'))
     hold = set(n if n.endswith('.jpg') else n + '.jpg' for n in job.get('holdout', []))
     meta['photos'] = len(names); meta['holdout'] = sorted(hold)
@@ -122,8 +155,7 @@ def run(job, meta):
     # ---- 1. features: SuperPoint on the object (mask dilated), at job['sp_long_side'] px ----
     status('features on %d photos' % len(names))
     t = time.time()
-    side = int(job.get('sp_long_side', 3200)); maxkp = int(job.get('max_keypoints', 8192))
-    ext = SuperPoint(max_num_keypoints=maxkp, detection_threshold=float(job.get('sp_threshold', 0.0005))).eval().cuda()
+    side = int(job.get('sp_long_side', 3200))
     feats = {}; kps_full = {}
     for n in names:
         im = cv2.imread(os.path.join(img_dir, n)); H, Wd = im.shape[:2]
@@ -132,13 +164,9 @@ def run(job, meta):
         s = side / max(H, Wd); gs = cv2.resize(g, (round(Wd * s), round(H * s)), interpolation=cv2.INTER_AREA)
         m = cv2.imread(os.path.join(mask_dir, n.replace('.jpg', '.png')), 0)
         m = cv2.dilate((m > 0).astype(np.uint8), np.ones((81, 81), np.uint8))
-        with torch.no_grad():
-            f = ext.extract(torch.from_numpy(gs)[None].cuda())
-        kp = f['keypoints'][0].cpu().numpy() / s
+        kp, f = extract(gs); kp = kp / s
         keep = m[np.clip(kp[:, 1].astype(int), 0, H - 1), np.clip(kp[:, 0].astype(int), 0, Wd - 1)] > 0
-        idx = torch.from_numpy(np.where(keep)[0]).cuda()
-        feats[n] = {'keypoints': f['keypoints'][:, idx], 'keypoint_scores': f['keypoint_scores'][:, idx],
-                    'descriptors': f['descriptors'][:, idx], 'image_size': f['image_size']}
+        feats[n] = subset(f, keep)
         kps_full[n] = (kp[keep] + 0.5).astype(np.float32)   # COLMAP pixel centres are at +0.5
         log('%s %d keypoints on the object' % (n, int(keep.sum())))
     meta['features_s'] = round(time.time() - t, 1)
@@ -146,10 +174,10 @@ def run(job, meta):
     # ---- 2. LightGlue on every pair ----
     status('matching every pair')
     t = time.time()
-    lg = LightGlue(features='superpoint', depth_confidence=-1, width_confidence=-1, filter_threshold=0.1).eval().cuda()
     db_path = W + '/db.db'
     if os.path.exists(db_path):
         os.remove(db_path)
+    pycolmap.Database.open(db_path).close()          # import_images needs the database file to exist
     ro = pycolmap.ImageReaderOptions(); ro.camera_model = 'OPENCV'
     pycolmap.import_images(db_path, img_dir, pycolmap.CameraMode.AUTO, names, ro)
     D = pycolmap.Database.open(db_path)
@@ -158,9 +186,7 @@ def run(job, meta):
         D.write_keypoints(ids[n], kps_full[n])
     pairs = []; stat = {}
     for a, b in itertools.combinations(names, 2):
-        with torch.no_grad():
-            r = lg({'image0': feats[a], 'image1': feats[b]})
-        mm = r['matches'][0].cpu().numpy().astype(np.uint32)
+        mm = match(feats[a], feats[b])
         if len(mm) >= 15:
             D.write_matches(ids[a], ids[b], mm); pairs.append('%s %s' % (a, b)); stat['%s-%s' % (a[:3], b[:3])] = int(len(mm))
     D.close()
@@ -169,7 +195,7 @@ def run(job, meta):
     pycolmap.verify_matches(db_path, W + '/pairs.txt', tv)
     meta['matching_s'] = round(time.time() - t, 1); meta['pairs_with_matches'] = len(pairs)
     json.dump(stat, open(OUT + '/raw_matches.json', 'w'))
-    del ext, lg, feats; torch.cuda.empty_cache()
+    del feats; free()
 
     # ---- 3. camera solve ----
     status('solving cameras')
@@ -232,6 +258,9 @@ def run(job, meta):
     po.filter_min_num_consistent = 2
     status('depth maps (%d photos, full resolution)' % (len(lines) // 2))
     t = time.time()
+    if LOCAL:
+        log('local test: PatchMatch needs CUDA, stopping after its config'); json.dump(meta, open(OUT + '/meta.json', 'w'), indent=1)
+        return
     pycolmap.patch_match_stereo(dn, options=po)
     meta['patch_match_s'] = round(time.time() - t, 1)
     dm = sorted(os.listdir(dn + '/stereo/depth_maps'))
@@ -249,7 +278,9 @@ def run(job, meta):
         t = time.time()
         open(dn + '/stereo/fusion.cfg', 'w').write('\n'.join(use) + '\n')
         ply = W + '/fused_%s.ply' % tag
-        pycolmap.stereo_fusion(ply, dn, input_type='geometric', options=fo, output_type='PLY')
+        fr = pycolmap.stereo_fusion(ply, dn, input_type='geometric', options=fo, output_type='ply')
+        if not os.path.exists(ply):
+            log('fusion wrote no PLY; exporting its points instead (no normals)'); fr.export_PLY(ply)
         n0 = save_points(ply, OUT + '/fused_%s.npz' % tag, int(job.get('max_points', 4_000_000)))
         fused[tag] = {'photos': len(use), 'points': int(n0), 's': round(time.time() - t, 1)}
         log('fused %s: %d points' % (tag, n0))
@@ -271,9 +302,11 @@ def main():
                 raise RuntimeError('no job was uploaded within 20 minutes')
             time.sleep(2)
         os.makedirs(JD, exist_ok=True)
-        tarfile.open('/job.tgz', mode='r:gz').extractall(JD)
+        tarfile.open(ROOT + '/job.tgz', mode='r:gz').extractall(JD)
         job = json.load(open(JD + '/job.json'))
         status('installing pycolmap-cuda12 + LightGlue')
+        if LOCAL:
+            run(job, meta); status('local test finished', 'done'); return
         # libSM/libGL are needed by the pycolmap wheel; torch must stay the image's own build (LightGlue's deps once
         # pulled torch 2.0.1 over it), so it is pinned with a constraints file and LightGlue goes in without deps
         sh('apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libsm6 libice6 libxext6 libgl1 libglib2.0-0 > /dev/null')
