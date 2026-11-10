@@ -78,6 +78,17 @@ class Detail:
         return out
 
 
+def fixed_detail():
+    """G14_DETAIL_FIXED=detail.npz[;detail2.npz]: accepted detail layers from earlier runs, applied as they are (frozen)
+    under any new detail layer, so a new zone is fitted on top of the accepted bumps (step 14, issue #76)."""
+    out = []
+    for f in [x for x in os.environ.get('G14_DETAIL_FIXED', '').split(';') if x.strip()]:
+        z = np.load(f); d = Detail(z['c'], z['n'], float(z['s']), 0.0)
+        with torch.no_grad(): d.a = torch.tensor(z['a'], dtype=T)
+        out.append(d); print(f'fixed detail layer {f}: {len(d.c)} bumps', flush=True)
+    return out
+
+
 def weld(V, F):
     m = trimesh.Trimesh(V, F, process=False); m.merge_vertices(digits_vertex=6)
     m.update_faces(m.nondegenerate_faces()); m.remove_unreferenced_vertices()
@@ -172,12 +183,16 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
         dd = cKDTree(Va[ed]).query(Va)[0] if ed.any() else np.full(len(Va), np.inf)
         lock = dict(idx=torch.as_tensor(np.where(dd > band)[0]), V=Vacc, w=float(os.environ.get('G14_LOCK_W', 1e3)), ed=ed, band=band, Va=Va, boxes=boxes)
         print(f'lock: {len(lock["idx"])} of {len(Va)} fit vertices held on the accepted surface; editable {int(ed.sum())}', flush=True)
-    detail = Detail.from_env(body.vertices().detach().numpy(), F)
+    fixed = fixed_detail()
+    V0 = body.vertices().detach().numpy()
+    for fd in fixed: V0 = V0 + fd.disp(V0)
+    detail = Detail.from_env(V0, F)
     if detail is not None:
         opt.add_param_group({'params': [detail.a], 'lr': float(os.environ.get('G14_DETAIL_LR', 0.05))})
         print(f'detail layer: {len(detail.c)} bumps, spacing {detail.s} in', flush=True)
     for it in range(iters):
         Vb = body.vertices()
+        for fd in fixed: Vb = Vb + fd.disp_t(Vb)
         if detail is not None: Vb = Vb + detail.disp_t(Vb)
         V = torch.cat([Vb, Wvt])
         if it % 10 == 0:
@@ -225,7 +240,7 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
         np.savez_compressed(os.path.join(out, 'detail.npz'), c=detail.c, n=detail.n, a=detail.a.detach().numpy(), s=detail.s)
         print('detail amplitudes (in): max', float(detail.a.detach().abs().max()), 'p90', float(np.percentile(np.abs(detail.a.detach().numpy()), 90)), flush=True)
     if two:
-        save_two(body, out, detail); json.dump(dict(cameras=cams, hist=hist[::5], vehicle_type=vtype, pieces=2,
+        save_two(body, out, detail, fixed); json.dump(dict(cameras=cams, hist=hist[::5], vehicle_type=vtype, pieces=2,
                                             controls=int(sum(c.numel() for c in body.params))), open(os.path.join(out, 'fit.json'), 'w'))
         print('done', flush=True); return
     # the saved surface is sampled finer than the fit grid (same controls), so no facets show in the zebra
@@ -278,10 +293,11 @@ def cabin_edge_vertices(cam, V, F, N, size, body, D=4):
     return idx[vis & (rim | crease)]
 
 
-def save_two(body, out, detail=None):
+def save_two(body, out, detail=None, fixed=()):
     """both pieces resampled finer (same controls), then their boolean union: the crease where they meet is exact"""
     fine = body.resampled(int(os.environ.get('G14_OUT_NS', 321)), int(os.environ.get('G14_OUT_NT', 121)))
     V = fine.vertices().detach().numpy(); s = fine.split
+    for fd in fixed: V = V + fd.disp(V)
     if detail is not None: V = V + detail.disp(V)
     Vu, Fu = union([V[:s], V[s:]], [fine.F[fine.piece_faces[0]], fine.F[fine.piece_faces[1]] - s])
     if not trimesh.Trimesh(Vu, Fu).is_volume: print('WARNING: the union is not a clean solid (pieces touch)', flush=True)
