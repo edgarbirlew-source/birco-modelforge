@@ -76,6 +76,26 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
         Lsp = torch.sparse_coo_tensor(np.vstack([Lw.row, Lw.col]), Lw.data, Lw.shape, dtype=T)
         # one representative grid vertex per welded vertex
         first = np.full(rep, -1); first[inv[::-1]] = np.arange(len(V0))[::-1]; rep_idx = torch.as_tensor(first)
+    # PROJECT HEAD 2026-11-10: protect accepted geometry during a local refit (engine.trust.lock). G14_LOCK_FROM = the
+    # accepted fit_mesh.npz (same body settings); G14_EDIT_BOX = 'x0,y0,z0,x1,y1,z1;...' inches. Every fit-grid vertex
+    # outside the boxes (plus a G14_LOCK_BAND blend band) is held on the accepted surface, so a fix to one region cannot
+    # trade away another. Hold the cameras too with G9_LR_CAM=0 (cameras stay at the accepted estimates).
+    lock = None
+    if os.environ.get('G14_LOCK_FROM'):
+        from engine.trust.lock import region_mask
+        acc = TwoPieceBody(SPEC, vtype, K=body.lower.K, Kc=body.cabin.K, J=body.J).from_type() if two else \
+            SmoothBody(SPEC, KU=body.KU, M=body.M).from_type(vtype)
+        if two: acc.load(np.load(os.environ['G14_LOCK_FROM']))
+        else:
+            with torch.no_grad(): acc.C.copy_(torch.tensor(np.load(os.environ['G14_LOCK_FROM'])['C'], dtype=T))
+        Vacc = acc.vertices().detach(); Va = Vacc.numpy()
+        boxes = [(np.array(b[:3]), np.array(b[3:])) for b in
+                 ([float(x) for x in seg.split(',')] for seg in os.environ.get('G14_EDIT_BOX', '').split(';') if seg.strip())]
+        ed = region_mask(Va, boxes=boxes); band = float(os.environ.get('G14_LOCK_BAND', 3.0))
+        from scipy.spatial import cKDTree
+        dd = cKDTree(Va[ed]).query(Va)[0] if ed.any() else np.full(len(Va), np.inf)
+        lock = dict(idx=torch.as_tensor(np.where(dd > band)[0]), V=Vacc, w=float(os.environ.get('G14_LOCK_W', 1e3)), ed=ed, band=band, Va=Va, boxes=boxes)
+        print(f'lock: {len(lock["idx"])} of {len(Va)} fit vertices held on the accepted surface; editable {int(ed.sum())}', flush=True)
     for it in range(iters):
         Vb = body.vertices(); V = torch.cat([Vb, Wvt])
         if it % 10 == 0:
@@ -101,11 +121,20 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
         if Lsp is not None:
             Vw = Vb[rep_idx]; LV = torch.sparse.mm(Lsp, Vw); fair = torch.sparse.mm(Lsp, LV).pow(2).sum(1).mean()
         loss = (loss_sil + loss_cam) / len(views) + reg_w * body.smooth() + size_pen + ground + w_fair * fair
+        if lock is not None:
+            loss = loss + lock['w'] * (Vb[lock['idx']] - lock['V'][lock['idx']]).pow(2).sum(1).mean()
         opt.zero_grad(); loss.backward(); opt.step(); hist.append(float(loss.detach()))
         if it % 20 == 0:
             print(f'it {it} loss {float(loss):.2f} sil {float(loss_sil) / len(views):.2f} size {float(size_pen):.2f} reg {float(body.smooth()):.4f} fair {float(fair):.5f} '
                   f'L {float(L):.1f} W {float(W):.1f} H {float(H):.1f} {time.time() - t0:.0f}s', flush=True)
     cams = {v['name']: dict(cam=(v['cam0'] + v['unit'] * v['z']).detach().numpy().tolist(), tyres=[]) for v in views}
+    lock_rep = None
+    if lock is not None:
+        from engine.trust.lock import check_vertices
+        lock_rep = check_vertices(lock['Va'], body.vertices().detach().numpy(), lock['ed'], band=lock['band'], tol=0.04)
+        lock_rep.update(edit_boxes_in=[[b[0].tolist(), b[1].tolist()] for b in lock['boxes']], accepted=os.environ['G14_LOCK_FROM'])
+        json.dump(lock_rep, open(os.path.join(out, 'lock.json'), 'w'), indent=1)
+        print('lock check (fit grid, 0.04 in):', lock_rep, flush=True)
     if two:
         save_two(body, out); json.dump(dict(cameras=cams, hist=hist[::5], vehicle_type=vtype, pieces=2,
                                             controls=int(sum(c.numel() for c in body.params))), open(os.path.join(out, 'fit.json'), 'w'))

@@ -1,0 +1,88 @@
+{
+ "base": "f350_candidate_C14.glb",
+ "candidate": "f350_candidate_C15.glb",
+ "scope": [
+  "hood_vent*",
+  "hood_scoop*",
+  "grille*",
+  "light_head*",
+  "lamp_mount*",
+  "wheel_*",
+  "flare_*",
+  "arch_liner*",
+  "bumper_F*",
+  "step_*",
+  "badges*"
+ ],
+ "protected_parts": 59,
+ "unchanged": 56,
+ "changed_outside_scope": [
+  {
+   "part": "hood_0",
+   "max_move_mm": null,
+   "note": "topology changed",
+   "old_to_new_max_mm": 22.45,
+   "new_to_old_max_mm": 22.26,
+   "moved_share": 0.0147,
+   "noise_floor_mm": 4.5,
+   "moved_box_m": [
+    [
+     -0.716,
+     0.946,
+     -0.582
+    ],
+    [
+     0.72,
+     0.973,
+     0.204
+    ]
+   ]
+  },
+  {
+   "part": "body_a74ea7",
+   "max_move_mm": null,
+   "note": "topology changed",
+   "old_to_new_max_mm": 5.65,
+   "new_to_old_max_mm": 5.56,
+   "moved_share": 0.001,
+   "noise_floor_mm": 4.5,
+   "moved_box_m": [
+    [
+     -0.979,
+     0.349,
+     -0.469
+    ],
+    [
+     0.624,
+     0.525,
+     4.03
+    ]
+   ]
+  },
+  {
+   "part": "body_3cd43a",
+   "max_move_mm": null,
+   "note": "topology changed",
+   "old_to_new_max_mm": 73.11,
+   "new_to_old_max_mm": 6.79,
+   "moved_share": 0.0057,
+   "noise_floor_mm": 6.3,
+   "moved_box_m": [
+    [
+     -1.01,
+     0.174,
+     -0.419
+    ],
+    [
+     1.009,
+     0.59,
+     3.799
+    ]
+   ]
+  }
+ ],
+ "removed_outside_scope": [],
+ "added_outside_scope": [],
+ "parts_in_scope": 83,
+ "pass_": false
+}

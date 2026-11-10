@@ -30,3 +30,14 @@ jobs:
           node-version: '20'
       - run: node test.mjs
         working-directory: host
+
+  # PROJECT HEAD 2026-11-10: change attribution, stable reference points, geometry lock, independence labels.
+  trust-tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy trimesh opencv-python-headless
+      - run: python tests/trust_test.py

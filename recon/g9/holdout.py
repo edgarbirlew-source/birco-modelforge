@@ -118,7 +118,15 @@ def run(photo_dir, mask_dir, wseed_json, seeds_json, holdout_json, fit_dir, buil
     gates = dict(model='GT40 G9', published=False, all_pass=bool(allpass), contour=rows, regions=reg, dimensions=dims,
                  smoothness=sm, lod=lod, paint=pg, **({'addons': addon} if addon else {}))
     gates['gates'] = GT.summary(gates)
+    # PROJECT HEAD 2026-11-10: label which photos each score is on (fits to development photos are not independent tests)
+    from engine.trust.independence import annotate
+    gates = annotate(gates, os.environ.get('MF_ASSET', 'gt40'))
     json.dump(gates, open(os.path.join(ev, 'gates.json'), 'w'), indent=1, default=float)
+    # record exactly which model, cameras and cut-outs were scored, so a later run can attribute a change (engine.trust)
+    try:
+        from engine.trust.manifest import build as _mf
+        json.dump(_mf(ev, photo_dir, mask_dir), open(os.path.join(ev, 'manifest.json'), 'w'), indent=1)
+    except Exception as e: print('manifest not written:', e)
     print('ALL PASS' if allpass else 'NOT ALL PASS', flush=True)
     for r in rows: print(r)
     print(reg); print(dims); print(sm); print(lod); print([(x['gate'], x['value'], x['pass']) for x in pg['gates']])
