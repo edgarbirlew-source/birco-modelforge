@@ -16,8 +16,9 @@ GPUS = ['NVIDIA GeForce RTX 3090', 'NVIDIA RTX A5000', 'NVIDIA RTX 4000 Ada Gene
 GPUS_LARGE = ['NVIDIA A40', 'NVIDIA RTX A6000', 'NVIDIA L40S', 'NVIDIA RTX 6000 Ada Generation', 'NVIDIA L40',
               'NVIDIA A100 80GB PCIe']   # all priced under the per-job guard ($2 over 90 min)
 # measured photogrammetry (model "colmap_mvs"): full-resolution PatchMatch is fastest on a 4090; all >= 24 GB
-GPUS_MVS = ['NVIDIA GeForce RTX 4090', 'NVIDIA L40S', 'NVIDIA RTX 6000 Ada Generation', 'NVIDIA RTX A6000', 'NVIDIA A40',
-            'NVIDIA GeForce RTX 3090']
+GPUS_MVS = ['NVIDIA GeForce RTX 4090', 'NVIDIA GeForce RTX 3090', 'NVIDIA RTX A5000', 'NVIDIA L40S', 'NVIDIA RTX A6000',
+            'NVIDIA A40', 'NVIDIA L4', 'NVIDIA RTX 4000 Ada Generation', 'NVIDIA RTX A4500', 'NVIDIA RTX 6000 Ada Generation',
+            'NVIDIA L40', 'NVIDIA GeForce RTX 5090']   # first run found none of the first six free; any 20 GB+ card works
 HY_COMMIT = 'f8db63096c8282cb27354314d896feba5ba6ff8a'   # same Hunyuan3D-2 source as the CPU runs
 MAX_POD_S = 5400                                           # hard lifetime: 90 min, then the pod removes itself
 UA = 'birco-modelforge-gen3d/1.0'   # Cloudflare in front of RunPod rejects the default Python-urllib agent (error 1010)
