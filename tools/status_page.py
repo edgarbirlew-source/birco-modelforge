@@ -21,6 +21,18 @@ def gate_rows(path):
     return None
 
 
+def independence(c):
+    """plain line: which photos the candidate's scores are on (engine.trust.independence)"""
+    import sys as _s; _s.path.insert(0, ROOT)
+    from engine.trust.independence import summary_line
+    for k in ('gates', 'contour'):
+        f = c.get(k)
+        if f and os.path.exists(P(f)):
+            r = json.load(open(P(f)))
+            if r.get('contour'): return summary_line(r, c.get('asset', 'gt40'))
+    return None
+
+
 def issues(refresh):
     f = P('docs', 'status_issues.json')
     if refresh:
@@ -45,7 +57,9 @@ def main():
         cards.append(f'<details class="card"{" open" if c["id"] in (S["current_best"], S["candidates"][0]["id"]) else ""}><summary><b>{E(c["name"])}</b>{best} '
                      f'<span class="{"ok" if rows and n == len(rows) else "bad"}">{n}/{len(rows)} gates pass</span><br><small>{E(c["status"])}</small></summary>'
                      + (f'<p class="sub">{E(c["extra"])}</p>' if c.get('extra') else '') + f'<table>{tr}</table></details>')
-        md.append(f'  - {c["name"]}: {n}/{len(rows)} gates pass; {c["status"]}')
+        ind = independence(c)
+        if ind: cards[-1] = cards[-1].replace('<table>', f'<p class="sub">{E(ind)}</p><table>', 1)
+        md.append(f'  - {c["name"]}: {n}/{len(rows)} gates pass; {c["status"]}' + (f' ({ind})' if ind else ''))
     fnd = ''.join(f'<tr><td>{E(f["id"])}</td><td>{E(f["rule"])}</td><td>{E(f["title"])}</td><td>{E(f["state"])}</td></tr>' for f in S['findings'])
     il = ''.join(f'<li><a href="https://github.com/edgarbirlew-source/birco-modelforge/issues/{i["number"]}">#{i["number"]}</a> {E(i["title"])} '
                  f'<small>{E(", ".join(i["labels"]))}</small></li>' for i in qc) or '<li>None filed yet.</li>'

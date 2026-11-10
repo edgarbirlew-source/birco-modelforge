@@ -3,7 +3,7 @@
 **Status:** review only. Not in the game, not public (R6: Tom verifies, Edgar approves first). Not a certified replica.
 
 ## Why this exists
-Licensing a carmaker's design is off the table (Edgar, 2026-11-09). Free models of a modern dually are either branded,
+(Updated 2026-11-10: the 2026-11-09 wording "licensing is off the table" is superseded. Edgar's PROJECT HEAD: development continues privately, every asset keeps a source and licence record, and Edgar reviews the rights for the intended uses before any public release; see docs/ASSET_RECORDS.md.) At the time, licensing a carmaker's design was set aside (Edgar, 2026-11-09). Free models of a modern dually are either branded,
 old, or the wrong truck (see `/mnt/project-files/truck_kit_pilot/free_pickup_candidates.jpg`). So the base is our own:
 a parametric heavy-duty crew-cab dually body (`engine/kit/body_hd.py`) whose numbers come from the owner's truck, then the
 normal kit pipeline (paint, wheels, lift, accessories) dresses it.

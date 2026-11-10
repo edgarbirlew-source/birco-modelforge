@@ -1,0 +1,2498 @@
+{
+ "candidate": "f350_candidate_C15.glb",
+ "anchors_from": "f350_candidate_C14.glb",
+ "scope": [
+  "hood_vent*",
+  "hood_scoop*",
+  "grille*",
+  "light_head*",
+  "lamp_mount*",
+  "wheel_*",
+  "flare_*",
+  "arch_liner*",
+  "bumper_F*",
+  "step_*",
+  "badges*"
+ ],
+ "n": 5726,
+ "failing": 11,
+ "pass_": false,
+ "moved_parts": {
+  "bumper_F_1": {
+   "n": 13,
+   "moved": 13,
+   "max_mm": 78.16,
+   "in_scope": true
+  },
+  "lamp_mount_R": {
+   "n": 12,
+   "moved": 9,
+   "max_mm": 60.03,
+   "in_scope": true
+  },
+  "lamp_mount_L": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 54.88,
+   "in_scope": true
+  },
+  "light_head_R_9": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_L_9": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_R_8": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_L_8": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_R_7": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_L_7": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_R_6": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_L_6": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_R_5": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_L_5": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_R_4": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_L_4": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_R_3": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_L_3": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_R_2": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_L_2": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_R_1": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_L_1": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 55.0,
+   "in_scope": true
+  },
+  "light_head_R_0": {
+   "n": 40,
+   "moved": 24,
+   "max_mm": 67.34,
+   "in_scope": true
+  },
+  "light_head_L_0": {
+   "n": 40,
+   "moved": 20,
+   "max_mm": 67.34,
+   "in_scope": true
+  },
+  "hood_vent_R4_mesh": {
+   "n": 12,
+   "moved": 11,
+   "max_mm": 155.78,
+   "in_scope": true
+  },
+  "hood_vent_R4": {
+   "n": 12,
+   "moved": 10,
+   "max_mm": 151.55,
+   "in_scope": true
+  },
+  "hood_vent_L4_mesh": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 147.48,
+   "in_scope": true
+  },
+  "hood_vent_L4": {
+   "n": 12,
+   "moved": 10,
+   "max_mm": 138.19,
+   "in_scope": true
+  },
+  "hood_vent_R3_mesh": {
+   "n": 12,
+   "moved": 11,
+   "max_mm": 55.26,
+   "in_scope": true
+  },
+  "hood_vent_R3": {
+   "n": 12,
+   "moved": 10,
+   "max_mm": 47.05,
+   "in_scope": true
+  },
+  "hood_vent_L3_mesh": {
+   "n": 12,
+   "moved": 9,
+   "max_mm": 84.51,
+   "in_scope": true
+  },
+  "hood_vent_L3": {
+   "n": 12,
+   "moved": 10,
+   "max_mm": 65.04,
+   "in_scope": true
+  },
+  "hood_vent_R2_mesh": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 192.95,
+   "in_scope": true
+  },
+  "hood_vent_R2": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 187.83,
+   "in_scope": true
+  },
+  "hood_vent_L2_mesh": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 184.16,
+   "in_scope": true
+  },
+  "hood_vent_L2": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 173.92,
+   "in_scope": true
+  },
+  "hood_vent_R1_mesh": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 271.96,
+   "in_scope": true
+  },
+  "hood_vent_R1": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 253.01,
+   "in_scope": true
+  },
+  "hood_vent_L1_mesh": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 276.85,
+   "in_scope": true
+  },
+  "hood_vent_L1": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 287.53,
+   "in_scope": true
+  },
+  "hood_scoop_mesh": {
+   "n": 12,
+   "moved": 8,
+   "max_mm": 4.0,
+   "in_scope": true
+  },
+  "hood_scoop": {
+   "n": 12,
+   "moved": 3,
+   "max_mm": 3.4,
+   "in_scope": true
+  },
+  "hood_0": {
+   "n": 227,
+   "moved": 9,
+   "max_mm": 14.05,
+   "in_scope": false
+  },
+  "wheel_FL_0": {
+   "n": 98,
+   "moved": 86,
+   "max_mm": 23.61,
+   "in_scope": true
+  },
+  "wheel_FL_1": {
+   "n": 49,
+   "moved": 43,
+   "max_mm": 50.31,
+   "in_scope": true
+  },
+  "wheel_FR_0": {
+   "n": 98,
+   "moved": 87,
+   "max_mm": 25.53,
+   "in_scope": true
+  },
+  "wheel_FR_1": {
+   "n": 49,
+   "moved": 43,
+   "max_mm": 47.78,
+   "in_scope": true
+  },
+  "wheel_RL_0": {
+   "n": 98,
+   "moved": 89,
+   "max_mm": 25.53,
+   "in_scope": true
+  },
+  "wheel_RL_1": {
+   "n": 58,
+   "moved": 56,
+   "max_mm": 75.45,
+   "in_scope": true
+  },
+  "wheel_RL_2": {
+   "n": 98,
+   "moved": 81,
+   "max_mm": 23.05,
+   "in_scope": true
+  },
+  "wheel_RL_3": {
+   "n": 40,
+   "moved": 40,
+   "max_mm": 90.2,
+   "in_scope": true
+  },
+  "wheel_RR_0": {
+   "n": 98,
+   "moved": 87,
+   "max_mm": 24.26,
+   "in_scope": true
+  },
+  "wheel_RR_1": {
+   "n": 58,
+   "moved": 57,
+   "max_mm": 77.27,
+   "in_scope": true
+  },
+  "wheel_RR_2": {
+   "n": 98,
+   "moved": 88,
+   "max_mm": 22.66,
+   "in_scope": true
+  },
+  "wheel_RR_3": {
+   "n": 40,
+   "moved": 35,
+   "max_mm": 107.78,
+   "in_scope": true
+  },
+  "bumper_F_upstand_L": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 42.83,
+   "in_scope": true
+  },
+  "bumper_F_upstand_R": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 34.69,
+   "in_scope": true
+  },
+  "badges_47c197": {
+   "n": 12,
+   "moved": 9,
+   "max_mm": 12.06,
+   "in_scope": true
+  },
+  "body_a74ea7": {
+   "n": 365,
+   "moved": 2,
+   "max_mm": 2.64,
+   "in_scope": false
+  },
+  "flare_FL": {
+   "n": 31,
+   "moved": 31,
+   "max_mm": 227.85,
+   "in_scope": true
+  },
+  "flare_FR": {
+   "n": 31,
+   "moved": 30,
+   "max_mm": 119.97,
+   "in_scope": true
+  },
+  "step_L_d3fd6a": {
+   "n": 28,
+   "moved": 28,
+   "max_mm": 74.69,
+   "in_scope": true
+  },
+  "step_L_cc120f": {
+   "n": 46,
+   "moved": 45,
+   "max_mm": 56.03,
+   "in_scope": true
+  },
+  "step_R_b69783": {
+   "n": 28,
+   "moved": 28,
+   "max_mm": 96.69,
+   "in_scope": true
+  },
+  "step_R_d3750b": {
+   "n": 46,
+   "moved": 45,
+   "max_mm": 57.9,
+   "in_scope": true
+  },
+  "grille_shroud_0": {
+   "n": 21,
+   "moved": 14,
+   "max_mm": 18.98,
+   "in_scope": true
+  },
+  "grille_0": {
+   "n": 47,
+   "moved": 36,
+   "max_mm": 60.0,
+   "in_scope": true
+  },
+  "grille_1": {
+   "n": 16,
+   "moved": 14,
+   "max_mm": 67.48,
+   "in_scope": true
+  },
+  "grille_2": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 118.35,
+   "in_scope": true
+  },
+  "grille_3": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 196.49,
+   "in_scope": true
+  },
+  "grille_4": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 367.76,
+   "in_scope": true
+  },
+  "grille_5": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 150.34,
+   "in_scope": true
+  },
+  "grille_6": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 166.24,
+   "in_scope": true
+  },
+  "grille_7": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 306.65,
+   "in_scope": true
+  },
+  "grille_8": {
+   "n": 31,
+   "moved": 31,
+   "max_mm": 20.15,
+   "in_scope": true
+  },
+  "grille_9": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 10.58,
+   "in_scope": true
+  },
+  "grille_10": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 25.82,
+   "in_scope": true
+  },
+  "bumper_F_0": {
+   "n": 150,
+   "moved": 147,
+   "max_mm": 138.77,
+   "in_scope": true
+  },
+  "bumper_F_2": {
+   "n": 12,
+   "moved": 11,
+   "max_mm": 53.61,
+   "in_scope": true
+  },
+  "bumper_F_3": {
+   "n": 12,
+   "moved": 12,
+   "max_mm": 51.13,
+   "in_scope": true
+  }
+ },
+ "failing_or_moved": [
+  {
+   "id": "hood_0#9",
+   "kind": "surface",
+   "part": "hood_0",
+   "moved_mm": 4.27,
+   "tol_mm": 1.0,
+   "in_edit_scope": false,
+   "measured_on": "hood_0",
+   "pass_": false
+  },
+  {
+   "id": "hood_0#23",
+   "kind": "surface",
+   "part": "hood_0",
+   "moved_mm": 10.93,
+   "tol_mm": 1.0,
+   "in_edit_scope": false,
+   "measured_on": "hood_0",
+   "pass_": false
+  },
+  {
+   "id": "hood_0#30",
+   "kind": "surface",
+   "part": "hood_0",
+   "moved_mm": 1.39,
+   "tol_mm": 1.0,
+   "in_edit_scope": false,
+   "measured_on": "hood_0",
+   "pass_": false
+  },
+  {
+   "id": "hood_0#45",
+   "kind": "surface",
+   "part": "hood_0",
+   "moved_mm": 14.05,
+   "tol_mm": 1.0,
+   "in_edit_scope": false,
+   "measured_on": "hood_0",
+   "pass_": false
+  },
+  {
+   "id": "hood_0#92",
+   "kind": "surface",
+   "part": "hood_0",
+   "moved_mm": 9.85,
+   "tol_mm": 1.0,
+   "in_edit_scope": false,
+   "measured_on": "hood_0",
+   "pass_": false
+  },
+  {
+   "id": "hood_0#129",
+   "kind": "surface",
+   "part": "hood_0",
+   "moved_mm": 7.83,
+   "tol_mm": 1.0,
+   "in_edit_scope": false,
+   "measured_on": "hood_0",
+   "pass_": false
+  },
+  {
+   "id": "hood_0#172",
+   "kind": "surface",
+   "part": "hood_0",
+   "moved_mm": 8.72,
+   "tol_mm": 1.0,
+   "in_edit_scope": false,
+   "measured_on": "hood_0",
+   "pass_": false
+  },
+  {
+   "id": "hood_0#188",
+   "kind": "surface",
+   "part": "hood_0",
+   "moved_mm": 2.66,
+   "tol_mm": 1.0,
+   "in_edit_scope": false,
+   "measured_on": "hood_0",
+   "pass_": false
+  },
+  {
+   "id": "hood_0#192",
+   "kind": "surface",
+   "part": "hood_0",
+   "moved_mm": 5.34,
+   "tol_mm": 1.0,
+   "in_edit_scope": false,
+   "measured_on": "hood_0",
+   "pass_": false
+  },
+  {
+   "id": "body_a74ea7#196",
+   "kind": "surface",
+   "part": "body_a74ea7",
+   "moved_mm": 2.64,
+   "tol_mm": 1.0,
+   "in_edit_scope": false,
+   "measured_on": "body_a74ea7",
+   "pass_": false
+  },
+  {
+   "id": "body_a74ea7#300",
+   "kind": "surface",
+   "part": "body_a74ea7",
+   "moved_mm": 1.3,
+   "tol_mm": 1.0,
+   "in_edit_scope": false,
+   "measured_on": "body_a74ea7",
+   "pass_": false
+  },
+  {
+   "id": "extreme_z_min",
+   "kind": "extreme",
+   "part": "bumper_F_1",
+   "moved_mm": 24.11,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "body box (extreme held by bumper_F_1)",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_R#0",
+   "kind": "surface",
+   "part": "lamp_mount_R",
+   "moved_mm": 1.02,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_R",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_R#1",
+   "kind": "surface",
+   "part": "lamp_mount_R",
+   "moved_mm": 60.03,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_R",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_R#2",
+   "kind": "surface",
+   "part": "lamp_mount_R",
+   "moved_mm": 59.39,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_R",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_R#4",
+   "kind": "surface",
+   "part": "lamp_mount_R",
+   "moved_mm": 1.24,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_R",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_R#5",
+   "kind": "surface",
+   "part": "lamp_mount_R",
+   "moved_mm": 59.7,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_R",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_R#6",
+   "kind": "surface",
+   "part": "lamp_mount_R",
+   "moved_mm": 59.33,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_R",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_R#7",
+   "kind": "surface",
+   "part": "lamp_mount_R",
+   "moved_mm": 59.33,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_R",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_R#8",
+   "kind": "surface",
+   "part": "lamp_mount_R",
+   "moved_mm": 59.51,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_R",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_R#11",
+   "kind": "surface",
+   "part": "lamp_mount_R",
+   "moved_mm": 59.47,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_R",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_L#0",
+   "kind": "surface",
+   "part": "lamp_mount_L",
+   "moved_mm": 3.96,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_L",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_L#1",
+   "kind": "surface",
+   "part": "lamp_mount_L",
+   "moved_mm": 53.66,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_L",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_L#2",
+   "kind": "surface",
+   "part": "lamp_mount_L",
+   "moved_mm": 3.82,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_L",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_L#3",
+   "kind": "surface",
+   "part": "lamp_mount_L",
+   "moved_mm": 54.41,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_L",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_L#4",
+   "kind": "surface",
+   "part": "lamp_mount_L",
+   "moved_mm": 54.56,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_L",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_L#5",
+   "kind": "surface",
+   "part": "lamp_mount_L",
+   "moved_mm": 4.16,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_L",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_L#6",
+   "kind": "surface",
+   "part": "lamp_mount_L",
+   "moved_mm": 53.6,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_L",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_L#7",
+   "kind": "surface",
+   "part": "lamp_mount_L",
+   "moved_mm": 54.42,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_L",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_L#8",
+   "kind": "surface",
+   "part": "lamp_mount_L",
+   "moved_mm": 3.94,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_L",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_L#9",
+   "kind": "surface",
+   "part": "lamp_mount_L",
+   "moved_mm": 54.88,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_L",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_L#10",
+   "kind": "surface",
+   "part": "lamp_mount_L",
+   "moved_mm": 53.67,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_L",
+   "pass_": true
+  },
+  {
+   "id": "lamp_mount_L#11",
+   "kind": "surface",
+   "part": "lamp_mount_L",
+   "moved_mm": 54.08,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "lamp_mount_L",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_9#0",
+   "kind": "surface",
+   "part": "light_head_R_9",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_9#1",
+   "kind": "surface",
+   "part": "light_head_R_9",
+   "moved_mm": 49.04,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_9#2",
+   "kind": "surface",
+   "part": "light_head_R_9",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_9#3",
+   "kind": "surface",
+   "part": "light_head_R_9",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_9#4",
+   "kind": "surface",
+   "part": "light_head_R_9",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_9#5",
+   "kind": "surface",
+   "part": "light_head_R_9",
+   "moved_mm": 54.43,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_9#6",
+   "kind": "surface",
+   "part": "light_head_R_9",
+   "moved_mm": 46.63,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_9#7",
+   "kind": "surface",
+   "part": "light_head_R_9",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_9#8",
+   "kind": "surface",
+   "part": "light_head_R_9",
+   "moved_mm": 47.65,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_9#9",
+   "kind": "surface",
+   "part": "light_head_R_9",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_9#10",
+   "kind": "surface",
+   "part": "light_head_R_9",
+   "moved_mm": 50.51,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_9#11",
+   "kind": "surface",
+   "part": "light_head_R_9",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_9#0",
+   "kind": "surface",
+   "part": "light_head_L_9",
+   "moved_mm": 51.28,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_9#1",
+   "kind": "surface",
+   "part": "light_head_L_9",
+   "moved_mm": 51.16,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_9#2",
+   "kind": "surface",
+   "part": "light_head_L_9",
+   "moved_mm": 44.72,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_9#3",
+   "kind": "surface",
+   "part": "light_head_L_9",
+   "moved_mm": 52.22,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_9#4",
+   "kind": "surface",
+   "part": "light_head_L_9",
+   "moved_mm": 46.48,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_9#5",
+   "kind": "surface",
+   "part": "light_head_L_9",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_9#6",
+   "kind": "surface",
+   "part": "light_head_L_9",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_9#7",
+   "kind": "surface",
+   "part": "light_head_L_9",
+   "moved_mm": 53.26,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_9#8",
+   "kind": "surface",
+   "part": "light_head_L_9",
+   "moved_mm": 47.3,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_9#9",
+   "kind": "surface",
+   "part": "light_head_L_9",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_9#10",
+   "kind": "surface",
+   "part": "light_head_L_9",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_9#11",
+   "kind": "surface",
+   "part": "light_head_L_9",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_9",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_8#0",
+   "kind": "surface",
+   "part": "light_head_R_8",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_8#1",
+   "kind": "surface",
+   "part": "light_head_R_8",
+   "moved_mm": 49.99,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_8#2",
+   "kind": "surface",
+   "part": "light_head_R_8",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_8#3",
+   "kind": "surface",
+   "part": "light_head_R_8",
+   "moved_mm": 47.41,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_8#4",
+   "kind": "surface",
+   "part": "light_head_R_8",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_8#5",
+   "kind": "surface",
+   "part": "light_head_R_8",
+   "moved_mm": 48.14,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_8#6",
+   "kind": "surface",
+   "part": "light_head_R_8",
+   "moved_mm": 50.44,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_8#7",
+   "kind": "surface",
+   "part": "light_head_R_8",
+   "moved_mm": 44.63,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_8#8",
+   "kind": "surface",
+   "part": "light_head_R_8",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_8#9",
+   "kind": "surface",
+   "part": "light_head_R_8",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_8#10",
+   "kind": "surface",
+   "part": "light_head_R_8",
+   "moved_mm": 53.59,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_8#11",
+   "kind": "surface",
+   "part": "light_head_R_8",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_8#0",
+   "kind": "surface",
+   "part": "light_head_L_8",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_8#1",
+   "kind": "surface",
+   "part": "light_head_L_8",
+   "moved_mm": 54.71,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_8#2",
+   "kind": "surface",
+   "part": "light_head_L_8",
+   "moved_mm": 54.87,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_8#3",
+   "kind": "surface",
+   "part": "light_head_L_8",
+   "moved_mm": 50.51,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_8#4",
+   "kind": "surface",
+   "part": "light_head_L_8",
+   "moved_mm": 52.3,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_8#5",
+   "kind": "surface",
+   "part": "light_head_L_8",
+   "moved_mm": 52.38,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_8#6",
+   "kind": "surface",
+   "part": "light_head_L_8",
+   "moved_mm": 45.65,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_8#7",
+   "kind": "surface",
+   "part": "light_head_L_8",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_8#8",
+   "kind": "surface",
+   "part": "light_head_L_8",
+   "moved_mm": 46.91,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_8#9",
+   "kind": "surface",
+   "part": "light_head_L_8",
+   "moved_mm": 48.25,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_8#10",
+   "kind": "surface",
+   "part": "light_head_L_8",
+   "moved_mm": 49.79,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_8#11",
+   "kind": "surface",
+   "part": "light_head_L_8",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_8",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_7#0",
+   "kind": "surface",
+   "part": "light_head_R_7",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_7#1",
+   "kind": "surface",
+   "part": "light_head_R_7",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_7#2",
+   "kind": "surface",
+   "part": "light_head_R_7",
+   "moved_mm": 54.67,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_7#3",
+   "kind": "surface",
+   "part": "light_head_R_7",
+   "moved_mm": 54.83,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_7#4",
+   "kind": "surface",
+   "part": "light_head_R_7",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_7#5",
+   "kind": "surface",
+   "part": "light_head_R_7",
+   "moved_mm": 54.22,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_7#6",
+   "kind": "surface",
+   "part": "light_head_R_7",
+   "moved_mm": 48.01,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_7#7",
+   "kind": "surface",
+   "part": "light_head_R_7",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_7#8",
+   "kind": "surface",
+   "part": "light_head_R_7",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_7#9",
+   "kind": "surface",
+   "part": "light_head_R_7",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_7#10",
+   "kind": "surface",
+   "part": "light_head_R_7",
+   "moved_mm": 44.89,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_7#11",
+   "kind": "surface",
+   "part": "light_head_R_7",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_7#0",
+   "kind": "surface",
+   "part": "light_head_L_7",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_7#1",
+   "kind": "surface",
+   "part": "light_head_L_7",
+   "moved_mm": 44.52,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_7#2",
+   "kind": "surface",
+   "part": "light_head_L_7",
+   "moved_mm": 45.67,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_7#3",
+   "kind": "surface",
+   "part": "light_head_L_7",
+   "moved_mm": 45.21,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_7#4",
+   "kind": "surface",
+   "part": "light_head_L_7",
+   "moved_mm": 45.28,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_7#5",
+   "kind": "surface",
+   "part": "light_head_L_7",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_7#6",
+   "kind": "surface",
+   "part": "light_head_L_7",
+   "moved_mm": 51.19,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_7#7",
+   "kind": "surface",
+   "part": "light_head_L_7",
+   "moved_mm": 50.14,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_7#8",
+   "kind": "surface",
+   "part": "light_head_L_7",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_7#9",
+   "kind": "surface",
+   "part": "light_head_L_7",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_7#10",
+   "kind": "surface",
+   "part": "light_head_L_7",
+   "moved_mm": 54.93,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_7#11",
+   "kind": "surface",
+   "part": "light_head_L_7",
+   "moved_mm": 53.42,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_7",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_6#0",
+   "kind": "surface",
+   "part": "light_head_R_6",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_6#1",
+   "kind": "surface",
+   "part": "light_head_R_6",
+   "moved_mm": 47.76,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_6#2",
+   "kind": "surface",
+   "part": "light_head_R_6",
+   "moved_mm": 44.59,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_6#3",
+   "kind": "surface",
+   "part": "light_head_R_6",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_6#4",
+   "kind": "surface",
+   "part": "light_head_R_6",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_6#5",
+   "kind": "surface",
+   "part": "light_head_R_6",
+   "moved_mm": 47.12,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_6#6",
+   "kind": "surface",
+   "part": "light_head_R_6",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_6#7",
+   "kind": "surface",
+   "part": "light_head_R_6",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_6#8",
+   "kind": "surface",
+   "part": "light_head_R_6",
+   "moved_mm": 54.97,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_6#9",
+   "kind": "surface",
+   "part": "light_head_R_6",
+   "moved_mm": 44.69,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_6#10",
+   "kind": "surface",
+   "part": "light_head_R_6",
+   "moved_mm": 44.61,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_6#11",
+   "kind": "surface",
+   "part": "light_head_R_6",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_6#0",
+   "kind": "surface",
+   "part": "light_head_L_6",
+   "moved_mm": 44.67,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_6#1",
+   "kind": "surface",
+   "part": "light_head_L_6",
+   "moved_mm": 45.51,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_6#2",
+   "kind": "surface",
+   "part": "light_head_L_6",
+   "moved_mm": 44.55,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_6#3",
+   "kind": "surface",
+   "part": "light_head_L_6",
+   "moved_mm": 44.61,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_6#4",
+   "kind": "surface",
+   "part": "light_head_L_6",
+   "moved_mm": 49.39,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_6#5",
+   "kind": "surface",
+   "part": "light_head_L_6",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_6#6",
+   "kind": "surface",
+   "part": "light_head_L_6",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_6#7",
+   "kind": "surface",
+   "part": "light_head_L_6",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_6#8",
+   "kind": "surface",
+   "part": "light_head_L_6",
+   "moved_mm": 44.5,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_6#9",
+   "kind": "surface",
+   "part": "light_head_L_6",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_6#10",
+   "kind": "surface",
+   "part": "light_head_L_6",
+   "moved_mm": 48.9,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_6#11",
+   "kind": "surface",
+   "part": "light_head_L_6",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_6",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_5#0",
+   "kind": "surface",
+   "part": "light_head_R_5",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_5#1",
+   "kind": "surface",
+   "part": "light_head_R_5",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_5#2",
+   "kind": "surface",
+   "part": "light_head_R_5",
+   "moved_mm": 54.73,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_5#3",
+   "kind": "surface",
+   "part": "light_head_R_5",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_5#4",
+   "kind": "surface",
+   "part": "light_head_R_5",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_5#5",
+   "kind": "surface",
+   "part": "light_head_R_5",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_5#6",
+   "kind": "surface",
+   "part": "light_head_R_5",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_5#7",
+   "kind": "surface",
+   "part": "light_head_R_5",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_5#8",
+   "kind": "surface",
+   "part": "light_head_R_5",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_5#9",
+   "kind": "surface",
+   "part": "light_head_R_5",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_5#10",
+   "kind": "surface",
+   "part": "light_head_R_5",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_5#11",
+   "kind": "surface",
+   "part": "light_head_R_5",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_5#0",
+   "kind": "surface",
+   "part": "light_head_L_5",
+   "moved_mm": 51.73,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_5#1",
+   "kind": "surface",
+   "part": "light_head_L_5",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_5#2",
+   "kind": "surface",
+   "part": "light_head_L_5",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_5#3",
+   "kind": "surface",
+   "part": "light_head_L_5",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_5#4",
+   "kind": "surface",
+   "part": "light_head_L_5",
+   "moved_mm": 52.46,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_5#5",
+   "kind": "surface",
+   "part": "light_head_L_5",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_5#6",
+   "kind": "surface",
+   "part": "light_head_L_5",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_5#7",
+   "kind": "surface",
+   "part": "light_head_L_5",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_5#8",
+   "kind": "surface",
+   "part": "light_head_L_5",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_5#9",
+   "kind": "surface",
+   "part": "light_head_L_5",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_5#10",
+   "kind": "surface",
+   "part": "light_head_L_5",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_5#11",
+   "kind": "surface",
+   "part": "light_head_L_5",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_5",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_4#0",
+   "kind": "surface",
+   "part": "light_head_R_4",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_4#1",
+   "kind": "surface",
+   "part": "light_head_R_4",
+   "moved_mm": 49.19,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_4#2",
+   "kind": "surface",
+   "part": "light_head_R_4",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_4#3",
+   "kind": "surface",
+   "part": "light_head_R_4",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_4#4",
+   "kind": "surface",
+   "part": "light_head_R_4",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_4#5",
+   "kind": "surface",
+   "part": "light_head_R_4",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_4#6",
+   "kind": "surface",
+   "part": "light_head_R_4",
+   "moved_mm": 49.57,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_4#7",
+   "kind": "surface",
+   "part": "light_head_R_4",
+   "moved_mm": 54.41,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_4#8",
+   "kind": "surface",
+   "part": "light_head_R_4",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_4#9",
+   "kind": "surface",
+   "part": "light_head_R_4",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_4#10",
+   "kind": "surface",
+   "part": "light_head_R_4",
+   "moved_mm": 50.83,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_4#11",
+   "kind": "surface",
+   "part": "light_head_R_4",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_4#0",
+   "kind": "surface",
+   "part": "light_head_L_4",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_4#1",
+   "kind": "surface",
+   "part": "light_head_L_4",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_4#2",
+   "kind": "surface",
+   "part": "light_head_L_4",
+   "moved_mm": 49.99,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_4#3",
+   "kind": "surface",
+   "part": "light_head_L_4",
+   "moved_mm": 54.48,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_4#4",
+   "kind": "surface",
+   "part": "light_head_L_4",
+   "moved_mm": 50.23,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_4#5",
+   "kind": "surface",
+   "part": "light_head_L_4",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_4#6",
+   "kind": "surface",
+   "part": "light_head_L_4",
+   "moved_mm": 52.16,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_4#7",
+   "kind": "surface",
+   "part": "light_head_L_4",
+   "moved_mm": 51.95,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_4#8",
+   "kind": "surface",
+   "part": "light_head_L_4",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_4#9",
+   "kind": "surface",
+   "part": "light_head_L_4",
+   "moved_mm": 50.23,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_4#10",
+   "kind": "surface",
+   "part": "light_head_L_4",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_4#11",
+   "kind": "surface",
+   "part": "light_head_L_4",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_4",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_3#0",
+   "kind": "surface",
+   "part": "light_head_R_3",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_3#1",
+   "kind": "surface",
+   "part": "light_head_R_3",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_3#2",
+   "kind": "surface",
+   "part": "light_head_R_3",
+   "moved_mm": 54.67,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_3#3",
+   "kind": "surface",
+   "part": "light_head_R_3",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_3#4",
+   "kind": "surface",
+   "part": "light_head_R_3",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_3#5",
+   "kind": "surface",
+   "part": "light_head_R_3",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_3#6",
+   "kind": "surface",
+   "part": "light_head_R_3",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_3#7",
+   "kind": "surface",
+   "part": "light_head_R_3",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_3#8",
+   "kind": "surface",
+   "part": "light_head_R_3",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_3#9",
+   "kind": "surface",
+   "part": "light_head_R_3",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_3#10",
+   "kind": "surface",
+   "part": "light_head_R_3",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_R_3#11",
+   "kind": "surface",
+   "part": "light_head_R_3",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_R_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_3#0",
+   "kind": "surface",
+   "part": "light_head_L_3",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_3#1",
+   "kind": "surface",
+   "part": "light_head_L_3",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_3#2",
+   "kind": "surface",
+   "part": "light_head_L_3",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_3#3",
+   "kind": "surface",
+   "part": "light_head_L_3",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_3#4",
+   "kind": "surface",
+   "part": "light_head_L_3",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_3#5",
+   "kind": "surface",
+   "part": "light_head_L_3",
+   "moved_mm": 49.18,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_3#6",
+   "kind": "surface",
+   "part": "light_head_L_3",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_3#7",
+   "kind": "surface",
+   "part": "light_head_L_3",
+   "moved_mm": 49.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_3#8",
+   "kind": "surface",
+   "part": "light_head_L_3",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_3#9",
+   "kind": "surface",
+   "part": "light_head_L_3",
+   "moved_mm": 50.52,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_3",
+   "pass_": true
+  },
+  {
+   "id": "light_head_L_3#10",
+   "kind": "surface",
+   "part": "light_head_L_3",
+   "moved_mm": 55.0,
+   "tol_mm": 1.0,
+   "in_edit_scope": true,
+   "measured_on": "light_head_L_3",
+   "pass_": true
+  }
+ ]
+}

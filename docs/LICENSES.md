@@ -18,6 +18,8 @@ License fields read from package registries on 2026-11-01. Not legal advice; tra
 | COLMAP / pycolmap | 4.2.1 | BSD-3-Clause | Masked SIFT matching, RANSAC two-view geometry | Notice | In use (worker) |
 | TRELLIS / TRELLIS.2 via Replicate | — | MIT (model), paid GPU | Optional guide meshes | Per-run cost (~$0.06–0.50 per V1 log); cost-gated | Not used |
 
+Asset records (source, licence, marks) and the release rule are in docs/ASSET_RECORDS.md: private development continues, Edgar reviews rights before any public release, nothing is called cleared until he has.
+
 Brand / trade dress: the F-350 is a Ford product. Ford names, badges and distinctive styling need permission or a generic replacement before any store release (V1 Part 9 #9). ModelForge masters can stay internal; the release decision belongs to the game.
 
 Costs incurred today: $0. No services created, no purchases.
