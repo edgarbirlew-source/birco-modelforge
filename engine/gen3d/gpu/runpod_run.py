@@ -116,6 +116,8 @@ def run(jid, d):
                         raise
             if pod:
                 break
+            # later rounds drop the CUDA filter and use a smaller disk: either can rule out every free machine
+            body.pop('allowedCudaVersions', None); body['containerDiskInGb'] = min(body['containerDiskInGb'], 40)
             time.sleep(60)
         meta['create_tries'] = tries
         if not pod:
@@ -222,6 +224,15 @@ def main():
                 KEY_CHECK += '; %s: HTTP %d %s' % (label, e2.code, e2.read().decode()[:200].replace(KEY, '***'))
             except Exception as e2:
                 KEY_CHECK += '; %s: %s' % (label, str(e2)[:200].replace(KEY, '***'))
+    # balance is recorded so a 'no instances' answer can be told apart from an empty account
+    try:
+        r = urllib.request.Request('https://api.runpod.io/graphql', method='POST',
+                                   headers={'Content-Type': 'application/json', 'User-Agent': UA, 'Authorization': 'Bearer ' + KEY},
+                                   data=json.dumps({'query': 'query { myself { clientBalance spendLimit currentSpendPerHr } }'}).encode())
+        with urllib.request.urlopen(r, timeout=60) as x:
+            KEY_CHECK += '; account: ' + x.read().decode()[:200].replace(KEY, '***')
+    except Exception as e:
+        KEY_CHECK += '; account check failed: ' + str(e)[:150].replace(KEY, '***')
     print(KEY_CHECK)
     root = sys.argv[1]
     for jid in sorted(os.listdir(root)):
