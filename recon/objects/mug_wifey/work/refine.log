@@ -1,0 +1,9 @@
+re-search p4_handle_side outline 15.58 -> 15.46 az 91
+refine 0: loss 11.000 {'zt': np.float64(96.1), 'zb': np.float64(22.4), 'L': np.float64(37.8), 'rc': np.float64(26.6), 'hw': np.float64(23.1), 'ht': np.float64(5.3), 'lean': np.float64(0.1), 'tk': np.float64(0.5)} 141s
+refine 1: loss 10.997 {'zt': np.float64(96.1), 'zb': np.float64(22.4), 'L': np.float64(37.8), 'rc': np.float64(26.6), 'hw': np.float64(23.1), 'ht': np.float64(5.3), 'lean': np.float64(0.1), 'tk': np.float64(0.5)} 197s
+refine 2: loss 10.975 {'zt': np.float64(96.1), 'zb': np.float64(22.4), 'L': np.float64(37.8), 'rc': np.float64(26.6), 'hw': np.float64(23.1), 'ht': np.float64(5.3), 'lean': np.float64(0.1), 'tk': np.float64(0.5)} 241s
+p1_front_WIFEY {'iou': 0.9056, 'outline_err_px_750w': 7.23, 'outline_err_mm': np.float64(2.8), 'coin_used_for_scale': True, 'coin_outline_err_px': 3.17, 'role': 'fit'}
+p2_left_rim {'iou': 0.9627, 'outline_err_px_750w': 3.0, 'outline_err_mm': np.float64(1.09), 'coin_used_for_scale': True, 'coin_outline_err_px': 1.17, 'role': 'fit'}
+p3_handle_rear34 {'iou': 0.9522, 'outline_err_px_750w': 4.41, 'outline_err_mm': np.float64(1.45), 'coin_used_for_scale': True, 'coin_outline_err_px': 0.43, 'role': 'fit'}
+p4_handle_side {'iou': 0.8193, 'outline_err_px_750w': 15.11, 'outline_err_mm': np.float64(6.02), 'coin_used_for_scale': False, 'role': 'fit'}
+p5_blank_side {'iou': 0.9768, 'outline_err_px_750w': 1.77, 'outline_err_mm': np.float64(0.67), 'coin_used_for_scale': False, 'role': 'holdout (shape frozen, camera solved only)'}
