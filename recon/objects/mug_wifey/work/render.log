@@ -1,0 +1,21 @@
+01:08:47 | INFO: Data are loaded, start creating Blender stuff
+01:08:47 | INFO: Blender create Mesh node body
+01:08:47 | INFO: Blender create Mesh node handle
+01:08:47 | INFO: Blender create Mesh node decal_WIFEY
+01:08:47 | INFO: glTF import finished in 0.08s
+/home/claude/birco-modelforge/recon/objects/mug_wifey/render.py:26: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('w'); scn.world = w; w.use_nodes = True
+/home/claude/birco-modelforge/recon/objects/mug_wifey/render.py:32: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  pl = bpy.context.active_object; mat = bpy.data.materials.new('counter'); mat.use_nodes = True
+00:19.335  render           | Saved: '/home/claude/birco-modelforge/recon/objects/mug_wifey/out/renders/p1_front_WIFEY_render.png'
+00:34.755  render           | Saved: '/home/claude/birco-modelforge/recon/objects/mug_wifey/out/renders/p2_left_rim_render.png'
+00:50.243  render           | Saved: '/home/claude/birco-modelforge/recon/objects/mug_wifey/out/renders/p3_handle_rear34_render.png'
+01:06.831  render           | Saved: '/home/claude/birco-modelforge/recon/objects/mug_wifey/out/renders/p4_handle_side_render.png'
+01:19.387  render           | Saved: '/home/claude/birco-modelforge/recon/objects/mug_wifey/out/renders/p5_blank_side_render.png'
+01:26.149  render           | Saved: '/home/claude/birco-modelforge/recon/objects/mug_wifey/out/renders/view_front.png'
+01:32.838  render           | Saved: '/home/claude/birco-modelforge/recon/objects/mug_wifey/out/renders/view_back.png'
+01:39.096  render           | Saved: '/home/claude/birco-modelforge/recon/objects/mug_wifey/out/renders/view_left.png'
+01:45.504  render           | Saved: '/home/claude/birco-modelforge/recon/objects/mug_wifey/out/renders/view_right.png'
+01:55.954  render           | Saved: '/home/claude/birco-modelforge/recon/objects/mug_wifey/out/renders/view_top.png'
+02:05.762  render           | Saved: '/home/claude/birco-modelforge/recon/objects/mug_wifey/out/renders/view_persp.png'
+RENDERED

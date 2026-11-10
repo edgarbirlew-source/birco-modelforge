@@ -1,0 +1,14 @@
+init p1_front_WIFEY az -103 outline 9.79 px
+init p2_left_rim az -189 outline 2.98 px
+init p3_handle_rear34 az -5 outline 6.99 px
+init p4_handle_side az 98 outline 16.31 px
+round 0: per-photo quarter scale {'p1_front_WIFEY': np.float64(1.0133), 'p2_left_rim': np.float64(1.0069), 'p3_handle_rear34': np.float64(0.9436)}  loss 13.202  H=112.2 a=43.8 b=42.5 n=3.28  148s
+round 1: per-photo quarter scale {'p1_front_WIFEY': np.float64(1.0155), 'p2_left_rim': np.float64(1.0007), 'p3_handle_rear34': np.float64(0.9928)}  loss 12.150  H=113.1 a=43.8 b=42.7 n=3.20  257s
+round 2: per-photo quarter scale {'p1_front_WIFEY': np.float64(1.0262), 'p2_left_rim': np.float64(0.998), 'p3_handle_rear34': np.float64(0.9976)}  loss 11.909  H=113.0 a=44.4 b=42.6 n=3.13  360s
+round 3: per-photo quarter scale {'p1_front_WIFEY': np.float64(1.0235), 'p2_left_rim': np.float64(0.9989), 'p3_handle_rear34': np.float64(0.9983)}  loss 11.490  H=112.9 a=44.3 b=42.6 n=3.13  467s
+round 4: per-photo quarter scale {'p1_front_WIFEY': np.float64(1.0104), 'p2_left_rim': np.float64(1.005), 'p3_handle_rear34': np.float64(0.9991)}  loss 1000.000  H=113.4 a=44.8 b=43.9 n=2.86  546s
+p1_front_WIFEY {'iou': 0.9064, 'outline_err_px_750w': 7.18, 'outline_err_mm': np.float64(2.78), 'coin_used_for_scale': True, 'coin_outline_err_px': 3.17, 'role': 'fit'}
+p2_left_rim {'iou': 0.9628, 'outline_err_px_750w': 3.0, 'outline_err_mm': np.float64(1.09), 'coin_used_for_scale': True, 'coin_outline_err_px': 1.17, 'role': 'fit'}
+p3_handle_rear34 {'iou': 0.948, 'outline_err_px_750w': 4.82, 'outline_err_mm': np.float64(1.58), 'coin_used_for_scale': True, 'coin_outline_err_px': 0.43, 'role': 'fit'}
+p4_handle_side {'iou': 0.8146, 'outline_err_px_750w': 15.56, 'outline_err_mm': np.float64(6.19), 'coin_used_for_scale': False, 'role': 'fit'}
+p5_blank_side {'iou': 0.9761, 'outline_err_px_750w': 1.83, 'outline_err_mm': np.float64(0.69), 'coin_used_for_scale': False, 'role': 'holdout (shape frozen, camera solved only)'}

@@ -1,0 +1,164 @@
+{
+ "shape": {
+  "H": 113.55,
+  "a": 44.77,
+  "b": 43.89,
+  "n": 2.79,
+  "taper": -0.01,
+  "bulge": 0.0,
+  "rb": 7.87,
+  "zt": 96.05,
+  "zb": 22.44,
+  "L": 37.82,
+  "rc": 26.63,
+  "hw": 23.14,
+  "ht": 5.27,
+  "lean": 0.05,
+  "tk": 0.48
+ },
+ "wall_mm_assumed": 6.0,
+ "rim_radius_mm_assumed": 3.0,
+ "fit_photos": [
+  "p1_front_WIFEY",
+  "p2_left_rim",
+  "p3_handle_rear34",
+  "p4_handle_side"
+ ],
+ "holdout_photos": [
+  "p5_blank_side"
+ ],
+ "quarter_scale_rounds": [
+  {
+   "p1_front_WIFEY": 1.0133,
+   "p2_left_rim": 1.0069,
+   "p3_handle_rear34": 0.9436
+  },
+  {
+   "p1_front_WIFEY": 1.0155,
+   "p2_left_rim": 1.0007,
+   "p3_handle_rear34": 0.9928
+  },
+  {
+   "p1_front_WIFEY": 1.0262,
+   "p2_left_rim": 0.998,
+   "p3_handle_rear34": 0.9976
+  },
+  {
+   "p1_front_WIFEY": 1.0235,
+   "p2_left_rim": 0.9989,
+   "p3_handle_rear34": 0.9983
+  },
+  {
+   "p1_front_WIFEY": 1.0104,
+   "p2_left_rim": 1.005,
+   "p3_handle_rear34": 0.9991
+  }
+ ],
+ "per_photo": {
+  "p1_front_WIFEY": {
+   "iou": 0.9056,
+   "outline_err_px_750w": 7.23,
+   "outline_err_mm": 2.8,
+   "coin_used_for_scale": true,
+   "coin_outline_err_px": 3.17,
+   "role": "fit"
+  },
+  "p2_left_rim": {
+   "iou": 0.9627,
+   "outline_err_px_750w": 3.0,
+   "outline_err_mm": 1.09,
+   "coin_used_for_scale": true,
+   "coin_outline_err_px": 1.17,
+   "role": "fit"
+  },
+  "p3_handle_rear34": {
+   "iou": 0.9522,
+   "outline_err_px_750w": 4.41,
+   "outline_err_mm": 1.45,
+   "coin_used_for_scale": true,
+   "coin_outline_err_px": 0.43,
+   "role": "fit"
+  },
+  "p4_handle_side": {
+   "iou": 0.8193,
+   "outline_err_px_750w": 15.11,
+   "outline_err_mm": 6.02,
+   "coin_used_for_scale": false,
+   "role": "fit"
+  },
+  "p5_blank_side": {
+   "iou": 0.9768,
+   "outline_err_px_750w": 1.77,
+   "outline_err_mm": 0.67,
+   "coin_used_for_scale": false,
+   "role": "holdout (shape frozen, camera solved only)"
+  }
+ },
+ "cams": {
+  "p1_front_WIFEY": {
+   "az": -101.15776513349671,
+   "el": 40.30872115464732,
+   "d": 230.27032775748685,
+   "roll": 0.38042887063720365,
+   "f": 698.7713021306043,
+   "tx": 13.625829085002183,
+   "ty": -59.78052115216218,
+   "tz": 45.97147576894779,
+   "qx": -8.168499495347492,
+   "qy": -72.12538597225029,
+   "scale": 1.0
+  },
+  "p2_left_rim": {
+   "az": -191.79974110080516,
+   "el": 36.10871093582934,
+   "d": 241.45085067581186,
+   "roll": 3.2084683182286464,
+   "f": 660.7699655738593,
+   "tx": -9.469644665236318,
+   "ty": -25.49322714809697,
+   "tz": 46.68689312835056,
+   "qx": -33.72596651544868,
+   "qy": -83.63637628588332,
+   "scale": 1.0
+  },
+  "p3_handle_rear34": {
+   "az": -10.059387750053501,
+   "el": 30.88759172526665,
+   "d": 216.680301801098,
+   "roll": -6.346860176098042,
+   "f": 652.8347142834907,
+   "tx": -4.422768023801687,
+   "ty": -21.995643476091967,
+   "tz": 50.00405234238541,
+   "qx": -2.084424520107869,
+   "qy": -82.01797590439656,
+   "scale": 1.0
+  },
+  "p4_handle_side": {
+   "az": 91.37539849163522,
+   "el": 55.81815862138718,
+   "d": 244.61185546660604,
+   "roll": -10.542022683522257,
+   "f": 608.5088877265042,
+   "tx": -1.13905460960126,
+   "ty": 28.07055992800041,
+   "tz": 31.58399058747599,
+   "qx": 51.749009616785244,
+   "qy": -291.40997481147156,
+   "scale": 1.0
+  },
+  "p5_blank_side": {
+   "az": 193.57192690095442,
+   "el": 13.733516158332613,
+   "d": 325.3069185428731,
+   "roll": -2.569969763229125,
+   "f": 693.6731921103849,
+   "tx": 71.41898084510859,
+   "ty": -3.530409567391791,
+   "tz": 60.87625877115723,
+   "qx": -17.04865903727429,
+   "qy": -32.81808181812847
+  }
+ },
+ "stage2": "refine.py: wider camera search for weak views, handle thickness taper, holdout re-solved"
+}

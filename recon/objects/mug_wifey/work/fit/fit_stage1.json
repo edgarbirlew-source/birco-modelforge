@@ -1,0 +1,162 @@
+{
+ "shape": {
+  "H": 113.44,
+  "a": 44.77,
+  "b": 43.89,
+  "n": 2.86,
+  "taper": -0.01,
+  "bulge": -0.0,
+  "rb": 7.84,
+  "zt": 95.73,
+  "zb": 22.38,
+  "L": 38.25,
+  "rc": 25.01,
+  "hw": 21.86,
+  "ht": 6.04,
+  "lean": 0.08
+ },
+ "wall_mm_assumed": 6.0,
+ "rim_radius_mm_assumed": 3.0,
+ "fit_photos": [
+  "p1_front_WIFEY",
+  "p2_left_rim",
+  "p3_handle_rear34",
+  "p4_handle_side"
+ ],
+ "holdout_photos": [
+  "p5_blank_side"
+ ],
+ "quarter_scale_rounds": [
+  {
+   "p1_front_WIFEY": 1.0133,
+   "p2_left_rim": 1.0069,
+   "p3_handle_rear34": 0.9436
+  },
+  {
+   "p1_front_WIFEY": 1.0155,
+   "p2_left_rim": 1.0007,
+   "p3_handle_rear34": 0.9928
+  },
+  {
+   "p1_front_WIFEY": 1.0262,
+   "p2_left_rim": 0.998,
+   "p3_handle_rear34": 0.9976
+  },
+  {
+   "p1_front_WIFEY": 1.0235,
+   "p2_left_rim": 0.9989,
+   "p3_handle_rear34": 0.9983
+  },
+  {
+   "p1_front_WIFEY": 1.0104,
+   "p2_left_rim": 1.005,
+   "p3_handle_rear34": 0.9991
+  }
+ ],
+ "per_photo": {
+  "p1_front_WIFEY": {
+   "iou": 0.9064,
+   "outline_err_px_750w": 7.18,
+   "outline_err_mm": 2.78,
+   "coin_used_for_scale": true,
+   "coin_outline_err_px": 3.17,
+   "role": "fit"
+  },
+  "p2_left_rim": {
+   "iou": 0.9628,
+   "outline_err_px_750w": 3.0,
+   "outline_err_mm": 1.09,
+   "coin_used_for_scale": true,
+   "coin_outline_err_px": 1.17,
+   "role": "fit"
+  },
+  "p3_handle_rear34": {
+   "iou": 0.948,
+   "outline_err_px_750w": 4.82,
+   "outline_err_mm": 1.58,
+   "coin_used_for_scale": true,
+   "coin_outline_err_px": 0.43,
+   "role": "fit"
+  },
+  "p4_handle_side": {
+   "iou": 0.8146,
+   "outline_err_px_750w": 15.56,
+   "outline_err_mm": 6.19,
+   "coin_used_for_scale": false,
+   "role": "fit"
+  },
+  "p5_blank_side": {
+   "iou": 0.9761,
+   "outline_err_px_750w": 1.83,
+   "outline_err_mm": 0.69,
+   "coin_used_for_scale": false,
+   "role": "holdout (shape frozen, camera solved only)"
+  }
+ },
+ "cams": {
+  "p1_front_WIFEY": {
+   "az": -101.15757437538346,
+   "el": 40.30670526786532,
+   "d": 230.27128014679593,
+   "roll": 0.3811501230555907,
+   "f": 698.7733469517641,
+   "tx": 13.62493363328016,
+   "ty": -59.78076425017616,
+   "tz": 45.97263482932404,
+   "qx": -8.164231375229624,
+   "qy": -72.12536029559772,
+   "scale": 1.0
+  },
+  "p2_left_rim": {
+   "az": -191.811026091809,
+   "el": 36.100560551427215,
+   "d": 241.4547730117917,
+   "roll": 3.214949384700161,
+   "f": 660.7626763991012,
+   "tx": -9.467560595913119,
+   "ty": -25.43109277794312,
+   "tz": 46.690880122337354,
+   "qx": -33.723873082302255,
+   "qy": -83.60285962722067,
+   "scale": 1.0
+  },
+  "p3_handle_rear34": {
+   "az": -10.058117620023197,
+   "el": 30.883131273942283,
+   "d": 216.67809979635356,
+   "roll": -6.344871095832091,
+   "f": 652.8366617411835,
+   "tx": -4.42092375226983,
+   "ty": -21.994389692630463,
+   "tz": 50.00479494006498,
+   "qx": -2.0829728791150823,
+   "qy": -82.01471184318768,
+   "scale": 1.0
+  },
+  "p4_handle_side": {
+   "az": 94.79012985269107,
+   "el": 55.7773905373624,
+   "d": 244.50123615270627,
+   "roll": -12.351681392496287,
+   "f": 607.8472545204684,
+   "tx": -0.8675861662527838,
+   "ty": 27.19971693936778,
+   "tz": 31.316081396770038,
+   "qx": 51.749009616785244,
+   "qy": -291.40997481147156,
+   "scale": 1.0
+  },
+  "p5_blank_side": {
+   "az": 194.230658907376,
+   "el": 13.883343804653194,
+   "d": 326.7727800926011,
+   "roll": -2.797193833071497,
+   "f": 668.1735581555671,
+   "tx": 81.5191702910788,
+   "ty": -0.21662203676595734,
+   "tz": 58.00523503813003,
+   "qx": -17.03198823779988,
+   "qy": -32.78599110296261
+  }
+ }
+}
