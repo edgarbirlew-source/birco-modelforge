@@ -1,0 +1,31 @@
+[    0.0] STATUS running waiting for job upload
+[   48.8] STATUS running installing pycolmap-cuda12 + LightGlue
+[   48.8] $ pip install -q "pycolmap-cuda12==4.2.1" "kornia==0.7.3" "opencv-python-headless==4.10.0.84" git+https://github.com/cvg/LightGlue.git
+[  703.6] ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+torchaudio 2.4.1+cu124 requires torch==2.4.1, but you have torch 2.0.1 which is incompatible.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+
+[  705.1] Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/dist-packages/pycolmap/__init__.py", line 51, in <module>
+    from . import _core
+ImportError: libSM.so.6: cannot open shared object file: No such file or directory
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/pod_job.py", line 279, in main
+    run(job, meta)
+  File "/pod_job.py", line 110, in run
+    import pycolmap
+  File "/usr/local/lib/python3.11/dist-packages/pycolmap/__init__.py", line 53, in <module>
+    raise RuntimeError(
+RuntimeError: 
+Cannot import the C++ backend pycolmap._core.
+Make sure that you successfully install the package with
+  $ python -m pip install pycolmap/
+
+
+[  705.1] STATUS failed error

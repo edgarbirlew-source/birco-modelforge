@@ -2,7 +2,7 @@
  "job": {
   "device": "gpu",
   "model": "colmap_mvs",
-  "gpu_attempt": 2,
+  "gpu_attempt": 3,
   "object": "pink_slide",
   "holdout": [
    "P04",
@@ -21,17 +21,18 @@
   "spend_guard_usd": 3.0,
   "note": "Pink Crocs slide, all 43 photos at full resolution (4000x3000). Measured only, no AI shape. Private test."
  },
- "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted",
- "create_tries": [
-  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
-  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
-  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
-  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
-  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
-  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n"
- ],
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted; account: {\"data\":{\"myself\":{\"clientBalance\":13.0087185742,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "4bl1eu6byjb9ub",
+ "gpu": "NVIDIA L40S",
+ "usd_per_hour": 0.79,
+ "job_uploaded_s": 52.6,
+ "pod_total_s": 705.1,
  "status": "failed",
- "error": "no GPU available after 6 tries",
- "pod_lifetime_s": 188.4,
- "finished_utc": "2026-11-10T20:33:00Z"
+ "error": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.11/dist-packages/pycolmap/__init__.py\", line 51, in <module>\n    from . import _core\nImportError: libSM.so.6: cannot open shared object file: No such file or directory\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/pod_job.py\", line 279, in main\n    run(job, meta)\n  File \"/pod_job.py\", line 110, in run\n    import pycolmap\n  File \"/usr/local/lib/python3.11/dist-packages/pycolmap/__init__.py\", line 53, in <module>\n    raise RuntimeError(\nRuntimeError: \nCannot import the C++ backend pycolmap._core.\nMake sure that you successfully install the package with\n  $ python -m pip install pycolmap/\n\n",
+ "pod_deleted": true,
+ "pod_lifetime_s": 751.3,
+ "cost_usd_estimate": 0.1649,
+ "finished_utc": "2026-11-10T20:46:50Z"
 }
