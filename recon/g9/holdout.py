@@ -73,8 +73,21 @@ def run(photo_dir, mask_dir, wseed_json, seeds_json, holdout_json, fit_dir, buil
         # tyre seeds AND the outline-only seeds: a single mis-found tyre must not decide the pose
         cs = [dict(cam=r['cam'], tyres=r['tyres']) for r in ws.get(n, [])] + [dict(cam=c['cam'], tyres=[]) for c in seeds[n]['candidates']]
         jobs.append((photo_dir, mask_dir, n, cs, V, F))
-    with Pool(4) as p:
-        hres = p.map(solve_one, jobs, chunksize=1)
+    held = os.environ.get('G9_HOLDOUT_CAMS')
+    if held:
+        # step 12 (issue #76): hold the hold-out cameras from a reference run (its cameras.json) instead of re-solving
+        # them against each candidate; a re-solve moved photo 03's camera ~29 px between two builds of the SAME body,
+        # which swamped the model's own change. The hold-out photos still never touch the fit.
+        hc = json.load(open(held))['cameras']; hres = []
+        for n in hold:
+            r = hc[n]; cam = np.asarray(r['cam'] if 'cam' in r else np.r_[r['rotation_vector'], r['camera_centre_in'], np.log(r['focal_px']),
+                                                                           r['k1'], r['principal_offset_px']], float)
+            img, m = SV.load(photo_dir, mask_dir, n)
+            hres.append((n, cam.tolist(), CM.report(cam, (m.shape[1], m.shape[0]), m, [], SPEC, (V, F)), []))
+        print('hold-out cameras held from', held, flush=True)
+    else:
+        with Pool(4) as p:
+            hres = p.map(solve_one, jobs, chunksize=1)
     fj = json.load(open(os.path.join(fit_dir, 'fit.json'))); cf = json.load(open(os.environ.get('G9_CAMFIT', os.path.join(fit_dir, 'cameras_fit.json'))))
     views = []; camrows = {}
     for n in sorted(fj['cameras']):
@@ -135,7 +148,7 @@ def run(photo_dir, mask_dir, wseed_json, seeds_json, holdout_json, fit_dir, buil
 def row(n, role, cam, rep, tyres):
     return dict(role=role, focal_px=round(float(np.exp(cam[6])), 1), k1=round(float(cam[7]), 4),
                 principal_offset_px=[round(float(cam[8]), 1), round(float(cam[9]), 1)], rotation_vector=[round(float(x), 5) for x in cam[:3]],
-                camera_centre_in=[round(float(x), 1) for x in cam[3:6]], n_tyres_used=int(sum(t.get('ok', True) for t in tyres)), **rep)
+                camera_centre_in=[round(float(x), 1) for x in cam[3:6]], cam=[float(x) for x in cam], n_tyres_used=int(sum(t.get('ok', True) for t in tyres)), **rep)
 
 
 if __name__ == '__main__':

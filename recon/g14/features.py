@@ -174,6 +174,28 @@ def _outline(P, c, t, b, kind):
     return L @ E.T + mu, (a, bb)
 
 
+def _clip_loop(L2, c, t, b, n, ray, h_lo, margin, step=0.15):
+    """Pull a pocket outline in until every outline point, and the point `margin` further out, still lands on the body
+    surface within the pocket's own height band when cast along -n. A pocket cut near the body's edge (an opening that
+    wraps round the nose corner) otherwise carves through the side and leaves a notch in the car's outline (step 12,
+    issue #76). Generic: works on any body and any opening."""
+    mu = L2.mean(0); out = L2.copy()
+    for i, q in enumerate(L2):
+        d = q - mu; rlen = np.linalg.norm(d)
+        if rlen < 1e-6: continue
+        u = d / rlen; r = rlen
+        while r > 0.3 * rlen:
+            ok = True
+            for rr in (r, r + margin):
+                o = c + (mu + u * rr) @ np.array([t, b]) + 6.0 * n
+                loc, _, _ = ray.intersects_location([o], [-n], multiple_hits=False)
+                if not len(loc) or (loc[0] - c) @ n < h_lo: ok = False; break
+            if ok: break
+            r -= step
+        out[i] = mu + u * r
+    return out
+
+
 def _prism(L2, c, t, b, n, z0, z1):
     """prism over the 2-D loop L2 (t, b coordinates about c) from z0 to z1 along n, as a closed mesh"""
     import trimesh
@@ -188,6 +210,8 @@ def build_parts(V, F, k, share=None, wheels=(), exclude=None, min_area=4.0, max_
     list of (name, V, F, rgb, rough, metal), and a log"""
     import trimesh, manifold3d as M3
     fa = _area(V, F); parts = []; log = []; cutters = []
+    margin = float(os.environ.get('G14_FEAT_MARGIN', 0))
+    ray = trimesh.Trimesh(V, F, process=False).ray if margin > 0 else None
     if exclude is not None: k = np.where(exclude, -1, k)       # e.g. the greenhouse: its glass is its own part
     for cls in range(len(CLASSES)):
         comps = components(F, k == cls)
@@ -218,6 +242,7 @@ def build_parts(V, F, k, share=None, wheels=(), exclude=None, min_area=4.0, max_
                 L2, (a, bb) = _outline(P, c, t, b, 'rect')
                 if min(a, bb) < 0.6: continue
                 floor = h.min() - depth
+                if ray is not None: L2 = _clip_loop(L2, c, t, b, n, ray, h.min() - 1.0, margin)
                 cutters.append(_prism(L2, c, t, b, n, floor, top))
                 # dark insert: a thin floor sheet just above the pocket floor (one-sided, a few triangles) and slats
                 # across the opening's long axis
@@ -240,6 +265,7 @@ def build_parts(V, F, k, share=None, wheels=(), exclude=None, min_area=4.0, max_
                 # headlamp: pocket, chrome reflector bowl, lamp lens; the pocket's rim reads as the lamp opening
                 L2, (a, bb) = _outline(P, c, t, b, 'ellipse')
                 d = min(3.0, max(1.2, 0.6 * min(a, bb))); floor = h.min() - d
+                if ray is not None: L2 = _clip_loop(L2, c, t, b, n, ray, h.min() - 1.0, margin)
                 cutters.append(_prism(L2, c, t, b, n, floor, top))
                 ctr = c + (L2.mean(0) @ np.array([t, b])); rr = 0.85 * min(a, bb)
                 Vr, Fr = disc_solid(ctr + (floor + 0.02) * n, n, rr, [(0.3, 0.0), (0.75, 0.3 * d), (1.0, 0.65 * d), (0.0, 0.66 * d)])
