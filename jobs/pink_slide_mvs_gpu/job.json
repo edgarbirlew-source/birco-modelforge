@@ -1,4 +1,4 @@
-{"device": "gpu", "model": "colmap_mvs", "gpu_attempt": 3, "object": "pink_slide",
+{"device": "gpu", "model": "colmap_mvs", "gpu_attempt": 4, "object": "pink_slide",
  "holdout": ["P04", "P12", "P20", "P27", "P35", "P41"],
  "sp_long_side": 3200, "max_keypoints": 8192, "num_sources": 20, "mvs_max_image_size": -1,
  "max_points": 4000000, "max_pod_s": 9000, "spend_guard_usd": 3.0,

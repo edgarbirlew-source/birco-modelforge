@@ -274,8 +274,13 @@ def main():
         tarfile.open('/job.tgz', mode='r:gz').extractall(JD)
         job = json.load(open(JD + '/job.json'))
         status('installing pycolmap-cuda12 + LightGlue')
-        sh('pip install -q "pycolmap-cuda12==4.2.1" "kornia==0.7.3" "opencv-python-headless==4.10.0.84" '
-           'git+https://github.com/cvg/LightGlue.git')
+        # libSM/libGL are needed by the pycolmap wheel; torch must stay the image's own build (LightGlue's deps once
+        # pulled torch 2.0.1 over it), so it is pinned with a constraints file and LightGlue goes in without deps
+        sh('apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libsm6 libice6 libxext6 libgl1 libglib2.0-0 > /dev/null')
+        sh('python -c "import torch,torchvision;print(\'torch==\'+torch.__version__.split(\'+\')[0]);print(\'torchvision==\'+torchvision.__version__.split(\'+\')[0])" > /tmp/pins.txt; cat /tmp/pins.txt')
+        sh('pip install -q -c /tmp/pins.txt "pycolmap-cuda12==4.2.1" "kornia==0.7.3" "opencv-python-headless==4.10.0.84"')
+        sh('pip install -q --no-deps git+https://github.com/cvg/LightGlue.git')
+        sh('python -c "import pycolmap, torch, lightglue, cv2; print(pycolmap.__version__, pycolmap.has_cuda, torch.__version__, torch.cuda.is_available())"')
         run(job, meta)
         meta['pod_total_s'] = round(time.time() - T0, 1)
         json.dump(meta, open(os.path.join(OUT, 'meta.json'), 'w'), indent=1)
