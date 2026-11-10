@@ -2,7 +2,7 @@
  "job": {
   "device": "gpu",
   "model": "colmap_mvs",
-  "gpu_attempt": 1,
+  "gpu_attempt": 2,
   "object": "pink_slide",
   "holdout": [
    "P04",
@@ -32,6 +32,6 @@
  ],
  "status": "failed",
  "error": "no GPU available after 6 tries",
- "pod_lifetime_s": 187.9,
- "finished_utc": "2026-11-10T20:28:01Z"
+ "pod_lifetime_s": 188.4,
+ "finished_utc": "2026-11-10T20:33:00Z"
 }
