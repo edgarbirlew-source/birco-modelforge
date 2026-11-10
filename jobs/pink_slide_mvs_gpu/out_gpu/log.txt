@@ -1,31 +1,80 @@
 [    0.0] STATUS running waiting for job upload
-[   48.8] STATUS running installing pycolmap-cuda12 + LightGlue
-[   48.8] $ pip install -q "pycolmap-cuda12==4.2.1" "kornia==0.7.3" "opencv-python-headless==4.10.0.84" git+https://github.com/cvg/LightGlue.git
-[  703.6] ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
-torchaudio 2.4.1+cu124 requires torch==2.4.1, but you have torch 2.0.1 which is incompatible.
-WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[   38.7] STATUS running installing pycolmap-cuda12 + LightGlue
+[   38.7] $ apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libsm6 libice6 libxext6 libgl1 libglib2.0-0 > /dev/null
+[   46.6] debconf: delaying package configuration, since apt-utils is not installed
+
+[   46.6] $ python -c "import torch,torchvision;print('torch=='+torch.__version__.split('+')[0]);print('torchvision=='+torchvision.__version__.split('+')[0])" > /tmp/pins.txt; cat /tmp/pins.txt
+[   49.4] torch==2.4.1
+torchvision==0.19.1
+
+[   49.4] $ pip install -q -c /tmp/pins.txt "pycolmap-cuda12==4.2.1" "kornia==0.7.3" "opencv-python-headless==4.10.0.84"
+[   60.1] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
 
 [notice] A new release of pip is available: 24.2 -> 26.3
 [notice] To update, run: python -m pip install --upgrade pip
 
-[  705.1] Traceback (most recent call last):
-  File "/usr/local/lib/python3.11/dist-packages/pycolmap/__init__.py", line 51, in <module>
-    from . import _core
-ImportError: libSM.so.6: cannot open shared object file: No such file or directory
+[   60.1] $ pip install -q --no-deps git+https://github.com/cvg/LightGlue.git
+[   66.8] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
 
-The above exception was the direct cause of the following exception:
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
 
-Traceback (most recent call last):
-  File "/pod_job.py", line 279, in main
+[   66.8] $ python -c "import pycolmap, torch, lightglue, cv2; print(pycolmap.__version__, pycolmap.has_cuda, torch.__version__, torch.cuda.is_available())"
+[   69.8] /usr/local/lib/python3.11/dist-packages/kornia/feature/lightglue.py:44: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+  @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
+4.2.1 True 2.4.1+cu124 True
+
+[   71.4] pycolmap 4.2.1 cuda True
+[   72.3] STATUS running features on 43 photos
+[   74.0] P00.jpg 587 keypoints on the object
+[   74.3] P01.jpg 487 keypoints on the object
+[   74.6] P02.jpg 638 keypoints on the object
+[   74.9] P03.jpg 844 keypoints on the object
+[   75.2] P04.jpg 862 keypoints on the object
+[   75.5] P05.jpg 1002 keypoints on the object
+[   75.8] P06.jpg 849 keypoints on the object
+[   76.1] P07.jpg 816 keypoints on the object
+[   76.4] P08.jpg 517 keypoints on the object
+[   76.7] P09.jpg 609 keypoints on the object
+[   77.0] P10.jpg 785 keypoints on the object
+[   77.3] P11.jpg 1045 keypoints on the object
+[   77.5] P12.jpg 590 keypoints on the object
+[   77.8] P13.jpg 613 keypoints on the object
+[   78.1] P14.jpg 838 keypoints on the object
+[   78.4] P15.jpg 698 keypoints on the object
+[   78.7] P16.jpg 737 keypoints on the object
+[   79.0] P17.jpg 737 keypoints on the object
+[   79.2] P18.jpg 847 keypoints on the object
+[   79.5] P19.jpg 1014 keypoints on the object
+[   79.8] P20.jpg 1054 keypoints on the object
+[   80.1] P21.jpg 1155 keypoints on the object
+[   80.4] P22.jpg 1000 keypoints on the object
+[   80.7] P23.jpg 763 keypoints on the object
+[   81.0] P24.jpg 651 keypoints on the object
+[   81.3] P25.jpg 651 keypoints on the object
+[   81.6] P26.jpg 1064 keypoints on the object
+[   81.9] P27.jpg 1036 keypoints on the object
+[   82.1] P28.jpg 1053 keypoints on the object
+[   82.4] P29.jpg 710 keypoints on the object
+[   82.7] P30.jpg 467 keypoints on the object
+[   83.0] P31.jpg 598 keypoints on the object
+[   83.3] P32.jpg 930 keypoints on the object
+[   83.6] P33.jpg 1067 keypoints on the object
+[   83.9] P34.jpg 1011 keypoints on the object
+[   84.2] P35.jpg 914 keypoints on the object
+[   84.5] P36.jpg 949 keypoints on the object
+[   84.8] P37.jpg 852 keypoints on the object
+[   85.1] P38.jpg 762 keypoints on the object
+[   85.4] P39.jpg 655 keypoints on the object
+[   85.7] P40.jpg 1045 keypoints on the object
+[   86.0] P41.jpg 1148 keypoints on the object
+[   86.3] P42.jpg 1199 keypoints on the object
+[   86.3] STATUS running matching every pair
+[   87.7] Traceback (most recent call last):
+  File "/pod_job.py", line 284, in main
     run(job, meta)
-  File "/pod_job.py", line 110, in run
-    import pycolmap
-  File "/usr/local/lib/python3.11/dist-packages/pycolmap/__init__.py", line 53, in <module>
-    raise RuntimeError(
-RuntimeError: 
-Cannot import the C++ backend pycolmap._core.
-Make sure that you successfully install the package with
-  $ python -m pip install pycolmap/
+  File "/pod_job.py", line 154, in run
+    pycolmap.import_images(db_path, img_dir, pycolmap.CameraMode.AUTO, names, ro)
+ValueError: [images.cc:30] Check failed: colmap::ExistsFile(path_val) File "/work/db.db" does not exist.
 
-
-[  705.1] STATUS failed error
+[   87.7] STATUS failed error

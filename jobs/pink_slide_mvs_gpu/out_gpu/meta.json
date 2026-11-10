@@ -2,7 +2,7 @@
  "job": {
   "device": "gpu",
   "model": "colmap_mvs",
-  "gpu_attempt": 3,
+  "gpu_attempt": 4,
   "object": "pink_slide",
   "holdout": [
    "P04",
@@ -21,18 +21,35 @@
   "spend_guard_usd": 3.0,
   "note": "Pink Crocs slide, all 43 photos at full resolution (4000x3000). Measured only, no AI shape. Private test."
  },
- "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted; account: {\"data\":{\"myself\":{\"clientBalance\":13.0087185742,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
- "create_tries": [],
- "cloud": "COMMUNITY",
- "pod_id": "4bl1eu6byjb9ub",
- "gpu": "NVIDIA L40S",
- "usd_per_hour": 0.79,
- "job_uploaded_s": 52.6,
- "pod_total_s": 705.1,
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted; account: {\"data\":{\"myself\":{\"clientBalance\":12.8786884992,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n"
+ ],
+ "cloud": "SECURE",
+ "pod_id": "rviixpzi6y5e01",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "usd_per_hour": 0.89,
+ "job_uploaded_s": 106.0,
+ "device": "NVIDIA GeForce RTX 4090",
+ "pycolmap": "4.2.1",
+ "pycolmap_cuda": true,
+ "photos": 43,
+ "holdout": [
+  "P04.jpg",
+  "P12.jpg",
+  "P20.jpg",
+  "P27.jpg",
+  "P35.jpg",
+  "P41.jpg"
+ ],
+ "features_s": 14.0,
+ "pod_total_s": 87.7,
  "status": "failed",
- "error": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.11/dist-packages/pycolmap/__init__.py\", line 51, in <module>\n    from . import _core\nImportError: libSM.so.6: cannot open shared object file: No such file or directory\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/pod_job.py\", line 279, in main\n    run(job, meta)\n  File \"/pod_job.py\", line 110, in run\n    import pycolmap\n  File \"/usr/local/lib/python3.11/dist-packages/pycolmap/__init__.py\", line 53, in <module>\n    raise RuntimeError(\nRuntimeError: \nCannot import the C++ backend pycolmap._core.\nMake sure that you successfully install the package with\n  $ python -m pip install pycolmap/\n\n",
+ "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 284, in main\n    run(job, meta)\n  File \"/pod_job.py\", line 154, in run\n    pycolmap.import_images(db_path, img_dir, pycolmap.CameraMode.AUTO, names, ro)\nValueError: [images.cc:30] Check failed: colmap::ExistsFile(path_val) File \"/work/db.db\" does not exist.\n",
  "pod_deleted": true,
- "pod_lifetime_s": 751.3,
- "cost_usd_estimate": 0.1649,
- "finished_utc": "2026-11-10T20:46:50Z"
+ "pod_lifetime_s": 174.8,
+ "cost_usd_estimate": 0.0432,
+ "finished_utc": "2026-11-10T20:51:40Z"
 }
