@@ -72,6 +72,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
           <optgroup label="Objects">
             <option value="mug_wifey">WIFEY coffee mug (2026-11-10): from 5 owner photos, scaled by the quarter; 113.6 mm tall; parts body, handle, WIFEY decal; held-out photo outline match 97.5% (private test, not in the game)</option>
             <option value="teacup_bucket">Painted teacup candy bucket (2026-11-10): from 5 owner photos; size NOT measured (no coin in the photos, 190 mm height assumed); parts body with vector paint, rims, lugs, handle; held-out photo outline match 97.6% (private test, not in the game)</option>
+            <option value="dress_shoe">Black cap-toe dress shoe (2026-11-10): from 10 owner photos; size NOT measured (no coin, 300 mm length assumed); smooth fitted shape with sole, stacked heel, opening, laces, toe-cap seam and brogue dots; held-out photo outline match 84.5% (private test, not in the game)</option>
           </optgroup>
           <optgroup label="Other vehicles">
             <option value="gt40_g6">GT40 G6 preview (interim)</option>
@@ -462,7 +463,7 @@ async function load(id){
   /* small objects (e.g. a mug): scale the truck-sized camera presets to the model */
   {const sz=box.getSize(new THREE.Vector3());const k=Math.min(1,Math.max(sz.x,sz.y,sz.z)/6.5*2.5);if(Math.abs(k-FITK)>1e-3||!loadedOnce){FITK=k;cam.near=Math.max(0.0005,0.05*k);cam.updateProjectionMatrix();ctl.minDistance=0.02*k;view('front34');loadedOnce=true;}}
   const _sv=document.getElementById('seamv');if(_sv&&_sv.value)seamView(_sv.value);
-  if(/^(mug_|teacup_)/.test(id)&&mode==='clay')document.getElementById('mats').click(); /* objects open in their real materials */
+  if(/^(mug_|teacup_|dress_)/.test(id)&&mode==='clay')document.getElementById('mats').click(); /* objects open in their real materials */
 }
 let GROUPS={},loadedOnce=false,FITK=1;
 function groupName(o){let n=o.name||'';let p=o;while(p&&p!==root){if(/^wheel_[FR][LR]$/.test(p.name))return p.name;p=p.parent;}
