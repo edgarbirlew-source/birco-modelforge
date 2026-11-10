@@ -48,6 +48,22 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
         views.append(dict(name=n, size=size, mp=torch.tensor(G.contour_points(m, 4), dtype=T), cam0=torch.tensor(cj[n]['cam'], dtype=T),
                           unit=torch.tensor([0.004, 0.004, 0.004, 1.0, 1.0, 1.0, 0.01, 0.005, 0.003 * size[0], 0.003 * size[0]], dtype=T),
                           z=torch.zeros(10, dtype=T, requires_grad=True), pp_sd=pp_sd(size)))
+    # G14 camera step: an outline alone barely separates focal length from camera distance, and a wrong pair bends the
+    # perspective the body is fitted to. G14_FOCAL_PRIOR='PX,SD[,ASPECT]' pulls each uncropped photo (image aspect equal to
+    # ASPECT, default 4:3, either orientation) to the lens's focal length PX (pixels at the long side), SD in log units.
+    fp = os.environ.get('G14_FOCAL_PRIOR')
+    if fp:
+        a = [float(x) for x in fp.split(',')]; asp = a[2] if len(a) > 2 else 4 / 3
+        for v in views:
+            w, h = v['size']
+            if abs(max(w, h) / min(w, h) - asp) < 0.01:
+                v['f_prior'] = (float(np.log(a[0])), a[1])
+                # start at the prior: move the camera along its axis so the car keeps its size in the photo
+                from scipy.spatial.transform import Rotation
+                c = v['cam0'].numpy().copy(); R = Rotation.from_rotvec(c[:3]).as_matrix(); ax = R.T @ np.array([0, 0, 1.0])
+                d = float(np.dot(np.array([0, 0, 20.0]) - c[3:6], ax)); r = a[0] / np.exp(c[6])
+                c[3:6] = c[3:6] + ax * d * (1 - r); c[6] = np.log(a[0]); v['cam0'] = torch.tensor(c, dtype=T)
+        print('focal prior on', [v['name'] for v in views if v.get('f_prior')], flush=True)
     from ..g9 import export as X
     Wv, Wf, off = [], [], len(body.vertices().detach())
     for _, Vw, Fw, *_ in X.wheels(SPEC, np.array([0, 0, 0])): Wv.append(Vw); Wf.append(Fw + off); off += len(Vw)
@@ -112,6 +128,8 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
             if w_edge > 0 and len(v['cedge']) > 10:
                 uv_e, _ = G.project_t(cam, V[torch.as_tensor(v['cedge'])], v['size'])
                 loss_sil = loss_sil + w_edge * sample_edge(v['edt'], uv_e, v['size'])
+            if v.get('f_prior') is not None:      # focal prior (G14_FOCAL_PRIOR): log-focal pulled to the lens's known value
+                loss_cam = loss_cam + ((cam[6] - v['f_prior'][0]) / v['f_prior'][1]) ** 2 * 0.5
             loss_cam = loss_cam + (cam[7] / 0.05) ** 2 * 0.5 + ((cam[8] / (v['pp_sd'] * w)) ** 2 + (cam[9] / (v['pp_sd'] * w)) ** 2) * 0.5 + (v['z'] ** 2).sum() * 0.01
         L = Vb[:, 0].max() - Vb[:, 0].min(); W = Vb[:, 1].max() - Vb[:, 1].min(); H = Vb[:, 2].max()
         size_pen = ((L - SPEC['length']) / (0.01 * SPEC['length'])) ** 2 + ((W - SPEC['width']) / (0.01 * SPEC['width'])) ** 2 + ((H - SPEC['height']) / (0.01 * SPEC['height'])) ** 2

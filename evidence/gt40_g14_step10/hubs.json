@@ -1,0 +1,200 @@
+{
+ "points": "rim ellipse centres; 3-D = spec wheel centres moved 3.0 in outboard",
+ "photos": {
+  "GT40REAL_00_front_left_high_overview": [
+   {
+    "wheel": 0,
+    "uv": [
+     1074.8,
+     1008.44
+    ],
+    "radius_px": 126.0,
+    "fill": 0.962,
+    "ratio": 0.744,
+    "cos": 0.603,
+    "pred_uv": [
+     1041.3,
+     1013.0
+    ]
+   }
+  ],
+  "GT40REAL_01_front_left_34": [
+   {
+    "wheel": 0,
+    "uv": [
+     1164.71,
+     949.16
+    ],
+    "radius_px": 134.4,
+    "fill": 0.947,
+    "ratio": 0.683,
+    "cos": 0.623,
+    "pred_uv": [
+     1140.4,
+     949.8
+    ]
+   }
+  ],
+  "GT40REAL_02_left_side_a": [],
+  "GT40REAL_03_left_side_b": [
+   {
+    "wheel": 0,
+    "uv": [
+     562.0,
+     743.88
+    ],
+    "radius_px": 87.7,
+    "fill": 0.943,
+    "ratio": 0.701,
+    "cos": 0.947,
+    "pred_uv": [
+     540.5,
+     752.9
+    ]
+   }
+  ],
+  "GT40REAL_04_rear_left_34": [],
+  "GT40REAL_05_rear_left_34_low": [],
+  "GT40REAL_06_rear_left_high": [
+   {
+    "wheel": 2,
+    "uv": [
+     882.85,
+     1127.94
+    ],
+    "radius_px": 151.9,
+    "fill": 0.981,
+    "ratio": 0.649,
+    "cos": 0.402,
+    "pred_uv": [
+     868.4,
+     1070.6
+    ]
+   }
+  ],
+  "GT40REAL_07_rear_a": [],
+  "GT40REAL_08_rear_b": [],
+  "GT40REAL_09_rear_right_34": [
+   {
+    "wheel": 3,
+    "uv": [
+     1140.09,
+     909.78
+    ],
+    "radius_px": 154.0,
+    "fill": 0.981,
+    "ratio": 0.628,
+    "cos": 0.661,
+    "pred_uv": [
+     1137.9,
+     867.4
+    ]
+   }
+  ],
+  "GT40REAL_10_front_right_high": [
+   {
+    "wheel": 3,
+    "uv": [
+     1093.37,
+     1164.32
+    ],
+    "radius_px": 161.5,
+    "fill": 0.969,
+    "ratio": 0.645,
+    "cos": 0.454,
+    "pred_uv": [
+     1133.4,
+     1092.1
+    ]
+   }
+  ],
+  "GT40REAL_11_right_side_a": [
+   {
+    "wheel": 1,
+    "uv": [
+     1499.72,
+     789.26
+    ],
+    "radius_px": 103.2,
+    "fill": 0.968,
+    "ratio": 0.728,
+    "cos": 0.926,
+    "pred_uv": [
+     1513.0,
+     806.2
+    ]
+   },
+   {
+    "wheel": 3,
+    "uv": [
+     340.62,
+     792.12
+    ],
+    "radius_px": 91.1,
+    "fill": 0.974,
+    "ratio": 0.594,
+    "cos": 0.816,
+    "pred_uv": [
+     383.9,
+     779.3
+    ]
+   }
+  ],
+  "GT40REAL_12_right_side_b": [],
+  "GT40REAL_13_front_right_34": [
+   {
+    "wheel": 1,
+    "uv": [
+     741.17,
+     978.03
+    ],
+    "radius_px": 173.3,
+    "fill": 0.955,
+    "ratio": 0.76,
+    "cos": 0.534,
+    "pred_uv": [
+     763.6,
+     984.8
+    ]
+   }
+  ],
+  "GT40REAL_14_front_left_high_a": [
+   {
+    "wheel": 1,
+    "uv": [
+     984.11,
+     1085.13
+    ],
+    "radius_px": 150.2,
+    "fill": 0.938,
+    "ratio": 0.772,
+    "cos": 0.656,
+    "pred_uv": [
+     1014.0,
+     1088.6
+    ]
+   }
+  ],
+  "GT40REAL_15_front_left_high_b": [
+   {
+    "wheel": 1,
+    "uv": [
+     784.83,
+     986.63
+    ],
+    "radius_px": 132.8,
+    "fill": 0.984,
+    "ratio": 0.716,
+    "cos": 0.42,
+    "pred_uv": [
+     796.8,
+     985.4
+    ]
+   }
+  ],
+  "GT40REAL_16_front_low": [],
+  "GT40REAL_17_front_high_top": [],
+  "GT40REAL_18_front_high_b": [],
+  "GT40REAL_19_front_high_c": []
+ }
+}
