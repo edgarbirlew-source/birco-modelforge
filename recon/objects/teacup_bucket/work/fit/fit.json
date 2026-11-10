@@ -1,0 +1,171 @@
+{
+ "profile_frac": [
+  0.3601,
+  0.3531,
+  0.3298,
+  0.3065,
+  0.2832,
+  0.3089,
+  0.3423,
+  0.3757,
+  0.3849,
+  0.3927,
+  0.3996,
+  0.4053,
+  0.4107,
+  0.4162,
+  0.4219,
+  0.4281,
+  0.4342,
+  0.4404,
+  0.4467,
+  0.4532,
+  0.4708,
+  0.489
+ ],
+ "H_assumed_mm": 190.0,
+ "size_status": "NOT MEASURED (no scale object in photos)",
+ "fit_photos": [
+  "t1_face_front",
+  "t2_eye_side",
+  "t3_back",
+  "t5_face_left"
+ ],
+ "holdout_photos": [
+  "t4_back_low"
+ ],
+ "cams": {
+  "t1_face_front": {
+   "az": -90.0,
+   "el": 19.702039514406923,
+   "d": 341.7280034111533,
+   "roll": 4.09763023655065,
+   "f": 616.6774090012689,
+   "tx": 38.943630678599035,
+   "ty": 0.0,
+   "tz": 123.3310395162228,
+   "qx": 0,
+   "qy": 0,
+   "spin": 358.0,
+   "paint_score": 0.496
+  },
+  "t2_eye_side": {
+   "az": -90.0,
+   "el": 24.568000859293413,
+   "d": 652.9916616420829,
+   "roll": -0.0008674372346467133,
+   "f": 899.4297028257647,
+   "tx": -9.926268918928805,
+   "ty": 0.0,
+   "tz": 106.95868114702121,
+   "qx": 0,
+   "qy": 0,
+   "spin": 292.0,
+   "paint_score": 0.309
+  },
+  "t3_back": {
+   "az": -90.0,
+   "el": 25.254267632039898,
+   "d": 462.83696351758357,
+   "roll": -1.8134415908436412,
+   "f": 898.940376328172,
+   "tx": 27.7283415683603,
+   "ty": 0.0,
+   "tz": 145.63647126830963,
+   "qx": 0,
+   "qy": 0,
+   "spin": 182.0,
+   "paint_score": 0.434
+  },
+  "t5_face_left": {
+   "az": -90.0,
+   "el": 10.459671978377044,
+   "d": 355.0487349144824,
+   "roll": -1.7225362664464339,
+   "f": 636.5803280218115,
+   "tx": -17.859299016165583,
+   "ty": 0.0,
+   "tz": 116.01129315812666,
+   "qx": 0,
+   "qy": 0,
+   "spin": 50.0,
+   "paint_score": 0.423
+  },
+  "t4_back_low": {
+   "az": -90.0,
+   "el": 21.20027054255211,
+   "d": 532.2497528108232,
+   "roll": 1.2164827190329475,
+   "f": 900.4910017472672,
+   "tx": -32.67828065686002,
+   "ty": 0.0,
+   "tz": 87.59895441393455,
+   "qx": 0,
+   "qy": 0,
+   "spin": 196.0,
+   "paint_score": 0.372
+  }
+ },
+ "per_photo": {
+  "t1_face_front": {
+   "iou_below_rim": 0.9777,
+   "outline_err_px_1000w": 2.92,
+   "foot_sag_px_model": 74.0,
+   "foot_sag_px_photo": 77.0,
+   "rim_row_model": 268,
+   "rim_row_photo": 272,
+   "rim_width_px_model": 383,
+   "rim_width_px_photo": 382,
+   "cut_row": 275,
+   "role": "fit"
+  },
+  "t2_eye_side": {
+   "iou_below_rim": 0.9709,
+   "outline_err_px_1000w": 2.91,
+   "foot_sag_px_model": 48.0,
+   "foot_sag_px_photo": 49.0,
+   "rim_row_model": 281,
+   "rim_row_photo": 283,
+   "rim_width_px_model": 282,
+   "rim_width_px_photo": 282,
+   "cut_row": 286,
+   "role": "fit"
+  },
+  "t3_back": {
+   "iou_below_rim": 0.9712,
+   "outline_err_px_1000w": 4.04,
+   "foot_sag_px_model": 76.0,
+   "foot_sag_px_photo": 77.0,
+   "rim_row_model": 321,
+   "rim_row_photo": 320,
+   "rim_width_px_model": 395,
+   "rim_width_px_photo": 405,
+   "cut_row": 323,
+   "role": "fit"
+  },
+  "t5_face_left": {
+   "iou_below_rim": 0.9831,
+   "outline_err_px_1000w": 2.24,
+   "foot_sag_px_model": 63.0,
+   "foot_sag_px_photo": 67.0,
+   "rim_row_model": 244,
+   "rim_row_photo": 244,
+   "rim_width_px_model": 371,
+   "rim_width_px_photo": 367,
+   "cut_row": 247,
+   "role": "fit"
+  },
+  "t4_back_low": {
+   "iou_below_rim": 0.9764,
+   "outline_err_px_1000w": 2.97,
+   "foot_sag_px_model": 58.0,
+   "foot_sag_px_photo": 59.0,
+   "rim_row_model": 217,
+   "rim_row_photo": 217,
+   "rim_width_px_model": 354,
+   "rim_width_px_photo": 355,
+   "cut_row": 220,
+   "role": "holdout (profile frozen, camera solved only)"
+  }
+ }
+}

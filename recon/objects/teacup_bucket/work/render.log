@@ -1,0 +1,23 @@
+03:33:11 | INFO: Data are loaded, start creating Blender stuff
+03:33:11 | INFO: Blender create Mesh node body
+03:33:11 | INFO: Blender create Mesh node rim_top
+03:33:11 | INFO: Blender create Mesh node rim_foot
+03:33:11 | INFO: Blender create Mesh node pivot_lugs
+03:33:11 | INFO: Blender create Mesh node handle_strap
+03:33:11 | INFO: glTF import finished in 0.04s
+/home/claude/birco-modelforge/recon/objects/teacup_bucket/render.py:19: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('w'); scn.world = w; w.use_nodes = True
+/home/claude/birco-modelforge/recon/objects/teacup_bucket/render.py:24: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m = bpy.data.materials.new('table'); m.use_nodes = True
+00:13.215  render           | Saved: '/home/claude/birco-modelforge/recon/objects/teacup_bucket/out/renders/t1_face_front_render.png'
+00:25.958  render           | Saved: '/home/claude/birco-modelforge/recon/objects/teacup_bucket/out/renders/t2_eye_side_render.png'
+00:40.399  render           | Saved: '/home/claude/birco-modelforge/recon/objects/teacup_bucket/out/renders/t3_back_render.png'
+00:52.113  render           | Saved: '/home/claude/birco-modelforge/recon/objects/teacup_bucket/out/renders/t5_face_left_render.png'
+01:04.720  render           | Saved: '/home/claude/birco-modelforge/recon/objects/teacup_bucket/out/renders/t4_back_low_render.png'
+01:09.512  render           | Saved: '/home/claude/birco-modelforge/recon/objects/teacup_bucket/out/renders/view_front.png'
+01:14.444  render           | Saved: '/home/claude/birco-modelforge/recon/objects/teacup_bucket/out/renders/view_right.png'
+01:19.362  render           | Saved: '/home/claude/birco-modelforge/recon/objects/teacup_bucket/out/renders/view_back.png'
+01:24.308  render           | Saved: '/home/claude/birco-modelforge/recon/objects/teacup_bucket/out/renders/view_left.png'
+01:33.411  render           | Saved: '/home/claude/birco-modelforge/recon/objects/teacup_bucket/out/renders/view_top.png'
+01:41.030  render           | Saved: '/home/claude/birco-modelforge/recon/objects/teacup_bucket/out/renders/view_persp.png'
+RENDERED
