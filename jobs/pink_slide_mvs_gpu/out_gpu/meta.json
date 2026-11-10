@@ -1,0 +1,37 @@
+{
+ "job": {
+  "device": "gpu",
+  "model": "colmap_mvs",
+  "gpu_attempt": 1,
+  "object": "pink_slide",
+  "holdout": [
+   "P04",
+   "P12",
+   "P20",
+   "P27",
+   "P35",
+   "P41"
+  ],
+  "sp_long_side": 3200,
+  "max_keypoints": 8192,
+  "num_sources": 20,
+  "mvs_max_image_size": -1,
+  "max_points": 4000000,
+  "max_pod_s": 9000,
+  "spend_guard_usd": 3.0,
+  "note": "Pink Crocs slide, all 43 photos at full resolution (4000x3000). Measured only, no AI shape. Private test."
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted",
+ "create_tries": [
+  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n"
+ ],
+ "status": "failed",
+ "error": "no GPU available after 6 tries",
+ "pod_lifetime_s": 187.9,
+ "finished_utc": "2026-11-10T20:28:01Z"
+}

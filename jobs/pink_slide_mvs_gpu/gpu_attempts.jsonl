@@ -1,0 +1,1 @@
+{"pod_id": null, "gpu": null, "cloud": null, "usd_per_hour": null, "pod_lifetime_s": 187.9, "cost_usd_estimate": null, "status": "failed", "finished_utc": "2026-11-10T20:28:01Z", "attempt": 1, "error": "no GPU available after 6 tries"}
