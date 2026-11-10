@@ -1,0 +1,32 @@
+{
+ "n_frames": 23,
+ "frames": [
+  "A/A_0014.jpg",
+  "A/A_0020.jpg",
+  "A/A_0027.jpg",
+  "A/A_0050.jpg",
+  "A/A_0057.jpg",
+  "A/A_0061.jpg",
+  "A/A_0069.jpg",
+  "A/A_0073.jpg",
+  "A/A_0079.jpg",
+  "A/A_0086.jpg",
+  "A/A_0093.jpg",
+  "A/A_0097.jpg",
+  "A/A_0104.jpg",
+  "A/A_0111.jpg",
+  "A/A_0117.jpg",
+  "A/A_0121.jpg",
+  "A/A_0225.jpg",
+  "A/A_0231.jpg",
+  "A/A_0235.jpg",
+  "A/A_0243.jpg",
+  "A/A_0255.jpg",
+  "A/A_0261.jpg",
+  "A/A_0279.jpg"
+ ],
+ "radius_units": 0.15864178527397416,
+ "radius_sd": 0.006062861915925762,
+ "mm_per_unit": 76.46157019130557,
+ "scale_sd_pct": 0.7968859514061521
+}

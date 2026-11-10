@@ -1,0 +1,121 @@
+{
+ "n_holdout": 16,
+ "n_localised": 16,
+ "iou_mean": 0.8790250000000001,
+ "iou_min": 0.8164,
+ "edge_px_mean": 74.613125,
+ "frames": [
+  {
+   "frame": "A_0037.jpg",
+   "status": "ok",
+   "inliers": 4540,
+   "iou": 0.8811,
+   "edge_px": 63.21
+  },
+  {
+   "frame": "A_0042.jpg",
+   "status": "ok",
+   "inliers": 4948,
+   "iou": 0.8897,
+   "edge_px": 70.64
+  },
+  {
+   "frame": "A_0045.jpg",
+   "status": "ok",
+   "inliers": 6264,
+   "iou": 0.8899,
+   "edge_px": 71.3
+  },
+  {
+   "frame": "A_0046.jpg",
+   "status": "ok",
+   "inliers": 7096,
+   "iou": 0.8917,
+   "edge_px": 72.82
+  },
+  {
+   "frame": "A_0124.jpg",
+   "status": "ok",
+   "inliers": 5818,
+   "iou": 0.8884,
+   "edge_px": 102.63
+  },
+  {
+   "frame": "A_0127.jpg",
+   "status": "ok",
+   "inliers": 5009,
+   "iou": 0.889,
+   "edge_px": 99.55
+  },
+  {
+   "frame": "A_0130.jpg",
+   "status": "ok",
+   "inliers": 4991,
+   "iou": 0.861,
+   "edge_px": 92.11
+  },
+  {
+   "frame": "A_0134.jpg",
+   "status": "ok",
+   "inliers": 6977,
+   "iou": 0.8373,
+   "edge_px": 89.02
+  },
+  {
+   "frame": "A_0210.jpg",
+   "status": "ok",
+   "inliers": 696,
+   "iou": 0.9125,
+   "edge_px": 61.65
+  },
+  {
+   "frame": "A_0213.jpg",
+   "status": "ok",
+   "inliers": 712,
+   "iou": 0.9264,
+   "edge_px": 49.36
+  },
+  {
+   "frame": "A_0215.jpg",
+   "status": "ok",
+   "inliers": 961,
+   "iou": 0.9317,
+   "edge_px": 43.38
+  },
+  {
+   "frame": "A_0217.jpg",
+   "status": "ok",
+   "inliers": 2613,
+   "iou": 0.9366,
+   "edge_px": 37.5
+  },
+  {
+   "frame": "A_0297.jpg",
+   "status": "ok",
+   "inliers": 4046,
+   "iou": 0.8412,
+   "edge_px": 85.86
+  },
+  {
+   "frame": "A_0299.jpg",
+   "status": "ok",
+   "inliers": 3673,
+   "iou": 0.8401,
+   "edge_px": 86.55
+  },
+  {
+   "frame": "A_0303.jpg",
+   "status": "ok",
+   "inliers": 4400,
+   "iou": 0.8314,
+   "edge_px": 90.49
+  },
+  {
+   "frame": "A_0304.jpg",
+   "status": "ok",
+   "inliers": 4635,
+   "iou": 0.8164,
+   "edge_px": 77.74
+  }
+ ]
+}
