@@ -1,0 +1,14 @@
+{
+ "iters": 150,
+ "moved_filled_mm_p50": 1.7296711557983182,
+ "moved_filled_mm_p95": 4.010463931021658,
+ "moved_measured_mm_max": 7.018424367864984,
+ "clamped_to_table": 1107,
+ "measured_area_pct": 44.5,
+ "bbox_mm": [
+  196.0,
+  87.8,
+  72.9
+ ],
+ "area_mm2": 61920.867588740395
+}
