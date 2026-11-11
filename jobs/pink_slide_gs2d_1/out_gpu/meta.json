@@ -1,0 +1,42 @@
+{
+ "job": {
+  "device": "gpu",
+  "model": "gs2d",
+  "gpu_attempt": 1,
+  "object": "pink_slide",
+  "holdout": [
+   "P04",
+   "P12",
+   "P20",
+   "P27",
+   "P35",
+   "P41"
+  ],
+  "params": {
+   "iterations": 30000,
+   "depth_ratio": 1.0,
+   "lambda_dist": 1000,
+   "lambda_normal": 0.05,
+   "voxel_size": 0.01,
+   "sdf_trunc": 0.04,
+   "depth_trunc": 20,
+   "num_cluster": 1
+  },
+  "max_pod_s": 7200,
+  "spend_guard_usd": 3.0,
+  "note": "Pink Crocs slide v7: 2D Gaussian surfel fit (one surface fitted to every photo at once), checked cameras, cut-outs on black, 2000 px. Two fits: build (holdouts excluded) and all. Private test."
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted; account: {\"data\":{\"myself\":{\"clientBalance\":10.7852046325,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "b2mch1v2e4yn92",
+ "gpu": "NVIDIA L40",
+ "usd_per_hour": 0.69,
+ "job_uploaded_s": 37.0,
+ "status": "failed",
+ "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 113, in main\n    sh('pip install -q -c /tmp/c.txt plyfile tqdm open3d trimesh opencv-python-headless mediapy matplotlib scikit-image')\n  File \"/pod_job.py\", line 69, in sh\n    raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))\nRuntimeError: command failed (1): pip install -q -c /tmp/c.txt plyfile tqdm open3d trimesh opencv-python-headless mediapy matplotlib scikit-image\n",
+ "pod_deleted": true,
+ "pod_lifetime_s": 73.7,
+ "cost_usd_estimate": 0.0141,
+ "finished_utc": "2026-11-11T11:24:25Z"
+}
