@@ -2,7 +2,7 @@
  "job": {
   "device": "gpu",
   "model": "gs2d",
-  "gpu_attempt": 1,
+  "gpu_attempt": 2,
   "object": "pink_slide",
   "holdout": [
    "P04",
@@ -26,17 +26,21 @@
   "spend_guard_usd": 3.0,
   "note": "Pink Crocs slide v7: 2D Gaussian surfel fit (one surface fitted to every photo at once), checked cameras, cut-outs on black, 2000 px. Two fits: build (holdouts excluded) and all. Private test."
  },
- "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted; account: {\"data\":{\"myself\":{\"clientBalance\":10.7852046325,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
- "create_tries": [],
- "cloud": "COMMUNITY",
- "pod_id": "b2mch1v2e4yn92",
- "gpu": "NVIDIA L40",
- "usd_per_hour": 0.69,
- "job_uploaded_s": 37.0,
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted; account: {\"data\":{\"myself\":{\"clientBalance\":10.7716583992,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n"
+ ],
+ "cloud": "SECURE",
+ "pod_id": "3t8nv3jat6f2gy",
+ "gpu": "NVIDIA A40",
+ "usd_per_hour": 0.59,
+ "job_uploaded_s": 103.1,
  "status": "failed",
- "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 113, in main\n    sh('pip install -q -c /tmp/c.txt plyfile tqdm open3d trimesh opencv-python-headless mediapy matplotlib scikit-image')\n  File \"/pod_job.py\", line 69, in sh\n    raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))\nRuntimeError: command failed (1): pip install -q -c /tmp/c.txt plyfile tqdm open3d trimesh opencv-python-headless mediapy matplotlib scikit-image\n",
+ "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 125, in main\n    sh('cd %s && python render.py -s %s -m %s -i images --skip_test --skip_train --depth_ratio %s --num_cluster %d '\n  File \"/pod_job.py\", line 69, in sh\n    raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))\nRuntimeError: command failed (1): cd /gs && python render.py -s /data/build -m /work/build -i images --skip_test --skip_train --depth_ratio 1.0 --num_cluster 1 --voxel_size 0.01 --sdf_trunc 0.04 --depth_trunc 20\n",
  "pod_deleted": true,
- "pod_lifetime_s": 73.7,
- "cost_usd_estimate": 0.0141,
- "finished_utc": "2026-11-11T11:24:25Z"
+ "pod_lifetime_s": 4888.7,
+ "cost_usd_estimate": 0.8012,
+ "finished_utc": "2026-11-11T12:54:06Z"
 }
