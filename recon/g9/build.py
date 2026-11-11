@@ -324,6 +324,9 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
             Vg = np.asarray(gm.vertices) + float(os.environ.get('G14_GLASS_LIFT', 0.04)) * gm.vertex_normals
             extra.append(('glass', Vg, np.asarray(gm.faces), (18, 24, 30)))
             print('glass part: faces', int(gsel.sum()), 'of', int(cand.sum()), 'candidates', flush=True)
+    if os.environ.get('G14_CABIN_HULL'):
+        from ..g14.glass_panels import snap_cabin
+        Vu = snap_cabin(Vu, Fu, os.environ['G14_CABIN_HULL'])
     if os.environ.get('G14_GLASS_PANELS'):
         # step 21 (issue #76): the windows are separate glass panels carved from the photos (recon.g14.glass_panels),
         # seated on the body at their edges; they replace any glass painted onto the body above

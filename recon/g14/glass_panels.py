@@ -189,6 +189,29 @@ def trim_body(Vb, Fb, Vg, Fg, depth=None, edge=1.0):
     return V
 
 
+def snap_cabin(Vb, Fb, hull_npz, box=None, reach=None, ramp=3.0):
+    """step 26: the body's cabin snapped to the photo-carved surface (visual hull) inside an edit box: each body point
+    within reach in of the hull moves to it, eased in over ramp in from the box walls. The hull is what every fitted
+    photo's cut-out allows, so it carries the true windscreen/pillar shape that the swept cabin cannot form."""
+    d = np.load(hull_npz); th = trimesh.Trimesh(d['V'], d['F'], process=False)
+    box = [float(x) for x in (box or os.environ.get('G14_CABIN_BOX', '-45,-40,22,45,40,45')).split(',')]
+    lo, hi = np.array(box[:3]), np.array(box[3:]); reach = float(os.environ.get('G14_CABIN_REACH', 2.0)) if reach is None else reach
+    inb = ((Vb > lo) & (Vb < hi)).all(1); idx = np.nonzero(inb)[0]
+    cp, dist, _ = th.nearest.on_surface(Vb[idx])
+    edge = np.minimum((Vb[idx] - lo).min(1), (hi - Vb[idx]).min(1))
+    w = np.clip(edge / ramp, 0, 1) * (dist < reach)
+    D = w[:, None] * (cp - Vb[idx])
+    sr = float(os.environ.get('G14_CABIN_SMOOTH', 0))
+    if sr > 0:
+        # the carved surface is voxel-lumpy: average the move over sr in so the cabin stays fair
+        from scipy.spatial import cKDTree
+        kt = cKDTree(Vb[idx]); nb = kt.query_ball_point(Vb[idx], sr)
+        for _ in range(2): D = np.array([D[j].mean(0) for j in nb])
+    V = Vb.copy(); V[idx] += D
+    print('cabin snapped to the carved surface:', int((w > 0).sum()), 'vertices, median move', round(float(np.median(dist[w > 0])) if (w > 0).any() else 0, 2), 'in', flush=True)
+    return V
+
+
 def run(photo_dir, mask_dir, fit_json, glb, out, debug=None):
     b = [p for p in LK.load_model(glb) if p['name'] == 'body_paint'][0]; V, F = b['V'], b['F']
     cams = json.load(open(fit_json))['cameras']; views = []
@@ -203,6 +226,7 @@ def run(photo_dir, mask_dir, fit_json, glb, out, debug=None):
     tm = trimesh.Trimesh((vs - 1) * cell + lo, fs[:, ::-1], process=True)      # skimage winds faces inward
     trimesh.smoothing.filter_taubin(tm, iterations=20)
     Vh, Fh = np.asarray(tm.vertices), np.asarray(tm.faces); print('hull faces', len(Fh), flush=True)
+    if os.environ.get('G14_HULL_OUT'): np.savez_compressed(os.environ['G14_HULL_OUT'], V=Vh, F=Fh)
     win_dir = os.environ.get('G14_PANEL_MASKS')
     if win_dir:
         panels = from_masks(views, Vh, Fh, win_dir, float(os.environ.get('G14_PANEL_SHARE', 0.6)))
