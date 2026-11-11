@@ -315,6 +315,13 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
             Vg = np.asarray(gm.vertices) + float(os.environ.get('G14_GLASS_LIFT', 0.04)) * gm.vertex_normals
             extra.append(('glass', Vg, np.asarray(gm.faces), (18, 24, 30)))
             print('glass part: faces', int(gsel.sum()), 'of', int(cand.sum()), 'candidates', flush=True)
+    if os.environ.get('G14_GLASS_PANELS'):
+        # step 21 (issue #76): the windows are separate glass panels carved from the photos (recon.g14.glass_panels),
+        # seated on the body at their edges; they replace any glass painted onto the body above
+        from ..g14.glass_panels import seat
+        extra = [e for e in extra if e[0] != 'glass']
+        Vg, Fg = seat(os.environ['G14_GLASS_PANELS'], Vu, Fu)
+        extra.append(('glass', Vg, Fg, (18, 24, 30)))
     X.build(Vu, Fu, uv, atlas, SPEC, rim_rgb, os.path.join(out, 'gt40_g9_lod0.glb'), extra=extra)
     shares = np.bincount(lbl[lbl >= 0], minlength=len(pal)) / max(1, (lbl >= 0).sum())
     json.dump(dict(photo_implied_body_size_in={k: round(v, 2) for k, v in implied.items()}, scale_to_spec=[round(float(s), 4) for s in scale],
