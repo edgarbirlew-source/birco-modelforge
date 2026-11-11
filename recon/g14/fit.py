@@ -190,6 +190,13 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
     if detail is not None:
         opt.add_param_group({'params': [detail.a], 'lr': float(os.environ.get('G14_DETAIL_LR', 0.05))})
         print(f'detail layer: {len(detail.c)} bumps, spacing {detail.s} in', flush=True)
+    # step 16 (issue #76): photo consistency inside G14_CONSIST_BOX (recon.g14.consist) sees depth the outline cannot
+    cons = None
+    if os.environ.get('G14_CONSIST_BOX'):
+        from .consist import Consist, boxes_from
+        cons = Consist(views, photo_dir, mask_dir, np.concatenate([V0, Wvt.numpy()]), Fall, len(V0), boxes_from(os.environ['G14_CONSIST_BOX']))
+        w_cons = float(os.environ.get('G14_CONSIST_W', 20.0))
+        with torch.no_grad(): print('consistency at start', round(float(cons.loss(torch.cat([torch.tensor(V0, dtype=T), Wvt]))), 4), flush=True)
     for it in range(iters):
         Vb = body.vertices()
         for fd in fixed: Vb = Vb + fd.disp_t(Vb)
@@ -222,11 +229,14 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
         loss = (loss_sil + loss_cam) / len(views) + reg_w * body.smooth() + size_pen + ground + w_fair * fair
         if detail is not None:
             loss = loss + detail.reg * detail.a.pow(2).mean()
+        lc = torch.zeros((), dtype=T)
+        if cons is not None:
+            lc = cons.loss(V); loss = loss + w_cons * lc
         if lock is not None:
             loss = loss + lock['w'] * (Vb[lock['idx']] - lock['V'][lock['idx']]).pow(2).sum(1).mean()
         opt.zero_grad(); loss.backward(); opt.step(); hist.append(float(loss.detach()))
         if it % 20 == 0:
-            print(f'it {it} loss {float(loss):.2f} sil {float(loss_sil) / len(views):.2f} size {float(size_pen):.2f} reg {float(body.smooth()):.4f} fair {float(fair):.5f} '
+            print(f'it {it} loss {float(loss):.2f} sil {float(loss_sil) / len(views):.2f} size {float(size_pen):.2f} reg {float(body.smooth()):.4f} fair {float(fair):.5f} cons {float(lc):.4f} '
                   f'L {float(L):.1f} W {float(W):.1f} H {float(H):.1f} {time.time() - t0:.0f}s', flush=True)
     cams = {v['name']: dict(cam=(v['cam0'] + v['unit'] * v['z']).detach().numpy().tolist(), tyres=[]) for v in views}
     lock_rep = None

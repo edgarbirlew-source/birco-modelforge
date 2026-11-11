@@ -1,0 +1,3 @@
+consistency: 1637 points in the boxes, 817 seen by 2+ photos, mean 2.6 photos each
+consistency at start 0.2396
+detail amplitudes (in): max 2.1139923533745812 p90 1.2030268260398973

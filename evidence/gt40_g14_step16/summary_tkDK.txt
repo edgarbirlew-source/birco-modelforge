@@ -1,0 +1,15 @@
+/home/claude/g10out/evtkDK
+   True Outline overlap >= 0.95, fitted photos (16/16, min 0.951)
+   False Outline overlap >= 0.95, hold-out photos (2/4, min 0.942)
+   False Region p90 <= 1.0 in on every photo: nose (15/18 photos, worst 1.88 in on 16_front_low; all photos pooled 0.706 in)
+   False Region p90 <= 1.0 in on every photo: front fender peaks (17/18 photos, worst 1.53 in on 18_front_high_b; all photos pooled 0.713 in)
+   False Region p90 <= 1.0 in on every photo: rear haunches (15/18 photos, worst 1.44 in on 00_front_left_high_overview; all photos pooled 0.78 in)
+   False Region p90 <= 1.0 in on every photo: cabin roof (16/18 photos, worst 1.05 in on 16_front_low; all photos pooled 0.763 in)
+   False Region p90 <= 1.0 in on every photo: a pillars (5/17 photos, worst 1.65 in on 15_front_left_high_b; all photos pooled 1.283 in)
+   False Region (stable measure) p90 <= 1.0 in on every photo: nose (11/16 photos, worst 1.39 in on 02_left_side_a)
+   False Region (stable measure) p90 <= 1.0 in on every photo: front fender peaks (14/18 photos, worst 1.52 in on 18_front_high_b)
+   False Region (stable measure) p90 <= 1.0 in on every photo: rear haunches (15/17 photos, worst 1.25 in on 00_front_left_high_overview)
+   True Region (stable measure) p90 <= 1.0 in on every photo: cabin roof (18/18 photos, worst 0.93 in on 07_rear_a)
+   False Region (stable measure) p90 <= 1.0 in on every photo: a pillars (4/17 photos, worst 1.99 in on 11_right_side_a)
+   True Smoothness p95 0.1672 in <= G6 0.2001 in (margin 16.4 %)
+   True LOD0 triangles 97360 < 100,000
