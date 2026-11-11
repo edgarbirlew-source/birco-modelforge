@@ -149,7 +149,7 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
     lbl = np.full((res, res), -1, np.int32)
     has = votes.sum(1) > 0
     win = votes.argmax(1); tau = float(os.environ.get('G9_GLASS', 0))
-    if tau > 0 and os.environ.get('G14_GLASS_MODE') not in ('photo', 'sam'):   # photo mode: windows are the glass part only
+    if tau > 0 and os.environ.get('G14_GLASS_MODE') not in ('photo', 'sam') and not os.environ.get('G14_GLASS_PANELS'):   # photo mode: windows are the glass part only
         # glass and dark trim: in glass the sky and the body colour reflect into some photos, so the vote splits; on
         # paint the darkest colour almost never gets votes. A texel where the darkest palette colour takes at least
         # `tau` of the votes is painted that colour (the lightest colour, decal grounds, is left alone)
@@ -321,6 +321,9 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
         from ..g14.glass_panels import seat
         extra = [e for e in extra if e[0] != 'glass']
         Vg, Fg = seat(os.environ['G14_GLASS_PANELS'], Vu, Fu)
+        if os.environ.get('G14_PANEL_TRIM'):
+            from ..g14.glass_panels import trim_body
+            Vu = trim_body(Vu, Fu, Vg, Fg)
         extra.append(('glass', Vg, Fg, (18, 24, 30)))
     X.build(Vu, Fu, uv, atlas, SPEC, rim_rgb, os.path.join(out, 'gt40_g9_lod0.glb'), extra=extra)
     shares = np.bincount(lbl[lbl >= 0], minlength=len(pal)) / max(1, (lbl >= 0).sum())
