@@ -1,7 +1,7 @@
 {
  "device": "gpu",
  "model": "colmap_mvs",
- "gpu_attempt": 1,
+ "gpu_attempt": 2,
  "object": "pink_slide",
  "holdout": [
   "P04",
