@@ -1,7 +1,7 @@
 {
  "device": "gpu",
  "model": "gs2d",
- "gpu_attempt": 5,
+ "gpu_attempt": 6,
  "object": "pink_slide",
  "holdout": [
   "P04",

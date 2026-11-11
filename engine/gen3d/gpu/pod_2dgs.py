@@ -78,6 +78,34 @@ def watchdog(limit_s):
 
 REPO = 'https://github.com/hbb1/2d-gaussian-splatting'
 
+DUMP = """
+import sys, numpy as np, torch
+sys.path.insert(0, '/gs')
+from argparse import ArgumentParser
+from arguments import ModelParams, PipelineParams, get_combined_args
+from gaussian_renderer import GaussianModel, render
+from scene import Scene
+ap = ArgumentParser(); mp = ModelParams(ap, sentinel=True); pp = PipelineParams(ap)
+ap.add_argument('--iteration', default=-1, type=int); ap.add_argument('--out', required=True)
+args = get_combined_args(ap); ds = mp.extract(args); pipe = pp.extract(args)
+g = GaussianModel(ds.sh_degree); sc = Scene(ds, g, load_iteration=args.iteration, shuffle=False)
+bg = torch.zeros(3, device='cuda'); res = {}
+with torch.no_grad():
+    for cam in sc.getTrainCameras():
+        pk = render(cam, g, pipe, bg)
+        d = pk['surf_depth'][0].cpu().numpy(); a = pk['rend_alpha'][0].cpu().numpy(); c = pk['render'].clamp(0, 1).cpu().numpy()
+        n = torch.nn.functional.normalize(pk['rend_normal'], dim=0).cpu().numpy()
+        ys, xs = np.nonzero(a > 0.05); H, W = a.shape
+        x0, y0, x1, y1 = max(0, xs.min() - 8), max(0, ys.min() - 8), min(W, xs.max() + 9), min(H, ys.max() + 9)
+        k = cam.image_name
+        res[k] = d[y0:y1, x0:x1].astype(np.float16); res[k + '|a'] = (a[y0:y1, x0:x1] * 255).astype(np.uint8)
+        res[k + '|box'] = np.array([x0, y0, x1, y1, W, H])
+names = sorted(k for k in res if '|' not in k)
+for i in range(0, len(names), 8):      # parts stay well under GitHub's 100 MB file limit
+    np.savez_compressed(args.out + '_%d.npz' % (i // 8), **{k + s: res[k + s] for k in names[i:i + 8] for s in ('', '|a', '|box')})
+print('dumped', len(names), 'views')
+"""
+
 
 def subset(name, keep):
     d = ROOT + '/data/' + name; os.makedirs(d + '/images', exist_ok=True); os.makedirs(d + '/sparse/0', exist_ok=True)
@@ -127,11 +155,17 @@ def main():
             sh('cd %s && python train.py -s %s -m %s -i images -r %s --depth_ratio %s --lambda_dist %s --lambda_normal %s --iterations %d '
                '--test_iterations -1 --save_iterations %d --quiet' % (G, d, m, p.get('resolution', 1), p.get('depth_ratio', 1.0), p.get('lambda_dist', 1000),
                                                                       p.get('lambda_normal', 0.05), it, it))
+            status('saving fitted depth maps (%s)' % tag)
+            open(G + '/dump_maps.py', 'w').write(DUMP)
+            sh('cd %s && python dump_maps.py -m %s --out %s/gs_maps_%s' % (G, m, OUT, tag))   # meshed off the pod, with our own cameras
             status('extracting mesh (%s)' % tag)
-            sh('cd %s && python render.py -s %s -m %s -i images --skip_test --skip_train --depth_ratio %s --num_cluster %d '
-               '--voxel_size %s --sdf_trunc %s --depth_trunc %s' % (G, d, m, p.get('depth_ratio', 1.0), p.get('num_cluster', 1),
-                                                                    p.get('voxel_size', 0.008), p.get('sdf_trunc', 0.04), p.get('depth_trunc', 20)))
-            sh('cp %s/train/ours_%d/fuse_post.ply %s/gs_%s.ply' % (m, it, OUT, tag))
+            try:      # 2DGS's own TSDF mesh is a bonus; it came out empty once, so it must not stop the run
+                sh('cd %s && python render.py -s %s -m %s -i images --skip_test --skip_train --depth_ratio %s --num_cluster %d '
+                   '--voxel_size %s --sdf_trunc %s --depth_trunc %s' % (G, d, m, p.get('depth_ratio', 1.0), p.get('num_cluster', 1),
+                                                                        p.get('voxel_size', 0.008), p.get('sdf_trunc', 0.04), p.get('depth_trunc', 20)))
+                sh('f=%s/train/ours_%d/fuse.ply; [ $(stat -c%%s $f) -lt 90000000 ] && cp $f %s/gs_%s.ply' % (m, it, OUT, tag))
+            except Exception as e:
+                log('own mesh failed: %s' % e)
             meta[tag] = dict(photos=len(keep), seconds=round(time.time() - T0))
         json.dump(meta, open(OUT + '/meta.json', 'w'), indent=1)
         status('finished', 'done')

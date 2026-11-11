@@ -164,7 +164,7 @@ def run(jid, d):
                 break
         for f in ['status.json', 'log.txt', 'meta.json', 'mesh.glb', 'mesh_raw.glb', 'mesh_reduced.glb', 'textured.glb', 'input_seen.png',
                   'input_seen_front.png', 'input_seen_left.png', 'input_seen_back.png', 'input_seen_right.png', 't2_results.json'] + \
-                 ['gs_build.ply', 'gs_all.ply', 'sparse.tgz', 'dense_sparse.tgz', 'raw_matches.json', 'fused_build.npz', 'fused_all.npz'] + ['depth_part%d.npz' % i for i in range(12)] + \
+                 ['gs_build.ply', 'gs_all.ply'] + ['gs_maps_%s_%d.npz' % (t, i) for t in ('build', 'all') for i in range(8)] + [ 'sparse.tgz', 'dense_sparse.tgz', 'raw_matches.json', 'fused_build.npz', 'fused_all.npz'] + ['depth_part%d.npz' % i for i in range(12)] + \
                  ['t2_%d%s' % (i, s) for i in range(len(job.get('images', []))) for s in ('.glb', '_input_seen.png')]:
             try:
                 data = fetch(base + f, 300)
