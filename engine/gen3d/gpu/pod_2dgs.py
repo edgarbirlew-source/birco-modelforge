@@ -104,7 +104,7 @@ def main():
         job = json.load(open(JD + '/job.json')); hold = set(h + '.png' for h in job.get('holdout', []))
         names = sorted(os.listdir(JD + '/img'))
         status('installing 2DGS')
-        sh('apt-get update -qq && apt-get install -y -qq libgl1 libegl1 libglib2.0-0 libgomp1 git >/dev/null')
+        sh('apt-get update -qq && apt-get install -y -qq libgl1 libegl1 libusb-1.0-0 libudev1 libx11-6 libxcb1 libbsd0 libcap2 libglib2.0-0 libgomp1 git >/dev/null')
         sh('cd %s && git clone --recursive %s gs' % (ROOT or '/', REPO))
         G = (ROOT or '') + '/gs'
         sh('python -c "import torch,numpy;print(torch.__version__,numpy.__version__)" > /tmp/v.txt; cat /tmp/v.txt')
@@ -112,6 +112,7 @@ def main():
         sh('python /tmp/pin.py && cat /tmp/c.txt')
         sh('pip install -q --ignore-installed blinker')   # the image ships a distutils blinker that pip cannot replace
         sh('pip install -q -c /tmp/c.txt plyfile tqdm open3d trimesh opencv-python-headless mediapy matplotlib scikit-image')
+        sh('python -c "import open3d"')   # open3d needs several system libraries: check before the long CUDA build
         sh('cd %s && pip install -q --no-build-isolation submodules/diff-surfel-rasterization submodules/simple-knn' % G)
         # fail in the first minutes, not after an hour of fitting: everything render.py imports must load now
         sh('cd %s && python -c "import open3d, plyfile, mediapy, trimesh, diff_surfel_rasterization, simple_knn; from utils.mesh_utils import GaussianExtractor"' % G)
