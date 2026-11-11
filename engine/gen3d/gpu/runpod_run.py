@@ -107,7 +107,7 @@ def run(jid, d):
         # GPUs come and go: try secure then community cloud, three rounds a minute apart
         clouds = [body['cloudType']] + [c for c in ('COMMUNITY', 'SECURE') if c != body['cloudType']]
         tries = []
-        for rnd in range(6 if job.get('model') == 'gs2d' else 3):
+        for rnd in range(12 if job.get('model') == 'gs2d' else 3):
             for c in clouds:
                 body['cloudType'] = c
                 try:
