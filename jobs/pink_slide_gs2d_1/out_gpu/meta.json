@@ -2,7 +2,7 @@
  "job": {
   "device": "gpu",
   "model": "gs2d",
-  "gpu_attempt": 3,
+  "gpu_attempt": 4,
   "object": "pink_slide",
   "holdout": [
    "P04",
@@ -27,17 +27,20 @@
   "spend_guard_usd": 3.0,
   "note": "Pink Crocs slide v7: 2D Gaussian surfel fit (one surface fitted to every photo at once), checked cameras, cut-outs on black, 2000 px. Two fits: build (holdouts excluded) and all. Private test."
  },
- "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted; account: {\"data\":{\"myself\":{\"clientBalance\":9.9737378527,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
- "create_tries": [],
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted; account: {\"data\":{\"myself\":{\"clientBalance\":9.8859768582,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n"
+ ],
  "cloud": "COMMUNITY",
- "pod_id": "pprn67unh4gb6f",
- "gpu": "NVIDIA RTX 6000 Ada Generation",
- "usd_per_hour": 0.74,
- "job_uploaded_s": 48.5,
+ "pod_id": "kcqra3vl0e4433",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "usd_per_hour": 0.34,
+ "job_uploaded_s": 108.3,
  "status": "failed",
- "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 117, in main\n    sh('cd %s && python -c \"import open3d, plyfile, mediapy, trimesh, diff_surfel_rasterization, simple_knn; from utils.mesh_utils import GaussianExtractor\"' % G)\n  File \"/pod_job.py\", line 69, in sh\n    raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))\nRuntimeError: command failed (1): cd /gs && python -c \"import open3d, plyfile, mediapy, trimesh, diff_surfel_rasterization, simple_knn; from utils.mesh_utils import GaussianExtractor\"\n",
+ "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 116, in main\n    sh('cd %s && pip install -q --no-build-isolation submodules/diff-surfel-rasterization submodules/simple-knn' % G)\n  File \"/pod_job.py\", line 69, in sh\n    raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))\nRuntimeError: command failed (1): cd /gs && pip install -q --no-build-isolation submodules/diff-surfel-rasterization submodules/simple-knn\n",
  "pod_deleted": true,
- "pod_lifetime_s": 426.4,
- "cost_usd_estimate": 0.0876,
- "finished_utc": "2026-11-11T13:03:21Z"
+ "pod_lifetime_s": 491.1,
+ "cost_usd_estimate": 0.0464,
+ "finished_utc": "2026-11-11T13:12:57Z"
 }

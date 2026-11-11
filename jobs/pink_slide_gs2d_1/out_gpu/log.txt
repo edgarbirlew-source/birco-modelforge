@@ -1,14 +1,12 @@
 [    0.0] STATUS running waiting for job upload
-[   44.0] $ tar xzf /job.tgz -C /job
-[   44.5] 
-[   44.5] STATUS running installing 2DGS
-[   44.5] $ apt-get update -qq && apt-get install -y -qq libgl1 libegl1 libglib2.0-0 libgomp1 git >/dev/null
-[  221.1] W: Failed to fetch https://ppa.launchpadcontent.net/deadsnakes/ppa/ubuntu/dists/jammy/InRelease  Could not handshake: Error in the pull function. [IP: 185.125.189.188 443]
-W: Some index files failed to download. They have been ignored, or old ones used instead.
-debconf: delaying package configuration, since apt-utils is not installed
+[   42.0] $ tar xzf /job.tgz -C /job
+[   42.8] 
+[   42.8] STATUS running installing 2DGS
+[   42.8] $ apt-get update -qq && apt-get install -y -qq libgl1 libegl1 libusb-1.0-0 libudev1 libx11-6 libxcb1 libbsd0 libcap2 libglib2.0-0 libgomp1 git >/dev/null
+[  203.9] debconf: delaying package configuration, since apt-utils is not installed
 
-[  221.1] $ cd / && git clone --recursive https://github.com/hbb1/2d-gaussian-splatting gs
-[  228.9] Cloning into 'gs'...
+[  203.9] $ cd / && git clone --recursive https://github.com/hbb1/2d-gaussian-splatting gs
+[  220.8] Cloning into 'gs'...
 Submodule 'submodules/diff-surfel-rasterization' (https://github.com/hbb1/diff-surfel-rasterization.git) registered for path 'submodules/diff-surfel-rasterization'
 Submodule 'submodules/simple-knn' (https://gitlab.inria.fr/bkerbl/simple-knn.git) registered for path 'submodules/simple-knn'
 Cloning into '/gs/submodules/diff-surfel-rasterization'...
@@ -19,43 +17,75 @@ Cloning into '/gs/submodules/diff-surfel-rasterization/third_party/glm'...
 Submodule path 'submodules/diff-surfel-rasterization/third_party/glm': checked out '5c46b9c07008ae65cb81ab79cd677ecc1934b903'
 Submodule path 'submodules/simple-knn': checked out 'f155ec04131cb579f53443a06879d37115f4612f'
 
-[  228.9] $ python -c "import torch,numpy;print(torch.__version__,numpy.__version__)" > /tmp/v.txt; cat /tmp/v.txt
-[  230.2] 2.4.1+cu124 1.26.3
+[  220.8] $ python -c "import torch,numpy;print(torch.__version__,numpy.__version__)" > /tmp/v.txt; cat /tmp/v.txt
+[  222.2] 2.4.1+cu124 1.26.3
 
-[  230.2] $ python /tmp/pin.py && cat /tmp/c.txt
-[  231.5] torch==2.4.1
+[  222.2] $ python /tmp/pin.py && cat /tmp/c.txt
+[  223.5] torch==2.4.1
 numpy<2
 
-[  231.5] $ pip install -q --ignore-installed blinker
-[  232.4] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[  223.5] $ pip install -q --ignore-installed blinker
+[  225.0] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
 
 [notice] A new release of pip is available: 24.2 -> 26.3
 [notice] To update, run: python -m pip install --upgrade pip
 
-[  232.4] $ pip install -q -c /tmp/c.txt plyfile tqdm open3d trimesh opencv-python-headless mediapy matplotlib scikit-image
-[  263.2] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[  225.0] $ pip install -q -c /tmp/c.txt plyfile tqdm open3d trimesh opencv-python-headless mediapy matplotlib scikit-image
+[  344.4] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
 
 [notice] A new release of pip is available: 24.2 -> 26.3
 [notice] To update, run: python -m pip install --upgrade pip
 
-[  263.2] $ cd /gs && pip install -q --no-build-isolation submodules/diff-surfel-rasterization submodules/simple-knn
-[  407.5] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[  344.4] $ python -c "import open3d"
+[  345.4] 
+[  345.4] $ cd /gs && pip install -q --no-build-isolation submodules/diff-surfel-rasterization submodules/simple-knn
+[  381.8] ib/python3.11/dist-packages/setuptools/_distutils/command/build_ext.py", line 359, in run
+          self.build_extensions()
+        File "/usr/local/lib/python3.11/dist-packages/torch/utils/cpp_extension.py", line 866, in build_extensions
+          build_ext.build_extensions(self)
+        File "/usr/local/lib/python3.11/dist-packages/setuptools/_distutils/command/build_ext.py", line 476, in build_extensions
+          self._build_extensions_serial()
+        File "/usr/local/lib/python3.11/dist-packages/setuptools/_distutils/command/build_ext.py", line 502, in _build_extensions_serial
+          self.build_extension(ext)
+        File "/usr/local/lib/python3.11/dist-packages/setuptools/command/build_ext.py", line 263, in build_extension
+          _build_ext.build_extension(self, ext)
+        File "/usr/local/lib/python3.11/dist-packages/setuptools/_distutils/command/build_ext.py", line 557, in build_extension
+          objects = self.compiler.compile(
+                    ^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.11/dist-packages/setuptools/_distutils/ccompiler.py", line 606, in compile
+          self._compile(obj, src, ext, cc_args, extra_postargs, pp_opts)
+        File "/usr/local/lib/python3.11/dist-packages/torch/utils/cpp_extension.py", line 602, in unix_wrap_single_compile
+          cflags = unix_cuda_flags(cflags)
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.11/dist-packages/torch/utils/cpp_extension.py", line 569, in unix_cuda_flags
+          cflags + _get_cuda_arch_flags(cflags))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.11/dist-packages/torch/utils/cpp_extension.py", line 1972, in _get_cuda_arch_flags
+          capability = torch.cuda.get_device_capability(i)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.11/dist-packages/torch/cuda/__init__.py", line 451, in get_device_capability
+          prop = get_device_properties(device)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/local/lib/python3.11/dist-packages/torch/cuda/__init__.py", line 465, in get_device_properties
+          _lazy_init()  # will define _get_device_properties
+          ^^^^^^^^^^^^
+        File "/usr/local/lib/python3.11/dist-packages/torch/cuda/__init__.py", line 314, in _lazy_init
+          torch._C._cuda_init()
+      RuntimeError: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero.
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for simple_knn
 
 [notice] A new release of pip is available: 24.2 -> 26.3
 [notice] To update, run: python -m pip install --upgrade pip
+ERROR: ERROR: Failed to build installable wheels for some pyproject.toml based projects (diff_surfel_rasterization, simple_knn)
 
-[  407.5] $ cd /gs && python -c "import open3d, plyfile, mediapy, trimesh, diff_surfel_rasterization, simple_knn; from utils.mesh_utils import GaussianExtractor"
-[  407.5] Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-  File "/usr/local/lib/python3.11/dist-packages/open3d/__init__.py", line 79, in <module>
-    from open3d.pybind import (
-ImportError: libusb-1.0.so.0: cannot open shared object file: No such file or directory
-
-[  407.5] Traceback (most recent call last):
-  File "/pod_job.py", line 117, in main
-    sh('cd %s && python -c "import open3d, plyfile, mediapy, trimesh, diff_surfel_rasterization, simple_knn; from utils.mesh_utils import GaussianExtractor"' % G)
+[  381.8] Traceback (most recent call last):
+  File "/pod_job.py", line 116, in main
+    sh('cd %s && pip install -q --no-build-isolation submodules/diff-surfel-rasterization submodules/simple-knn' % G)
   File "/pod_job.py", line 69, in sh
     raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))
-RuntimeError: command failed (1): cd /gs && python -c "import open3d, plyfile, mediapy, trimesh, diff_surfel_rasterization, simple_knn; from utils.mesh_utils import GaussianExtractor"
+RuntimeError: command failed (1): cd /gs && pip install -q --no-build-isolation submodules/diff-surfel-rasterization submodules/simple-knn
 
-[  407.5] STATUS failed error
+[  381.8] STATUS failed error
