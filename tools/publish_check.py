@@ -16,6 +16,11 @@ MF-T43 hardening (audit MF-T42): a candidate in docs/published_models.json may c
   owner_review: {"sha256": ..., "by": ..., "date": ...} recorded by the owner only, must match a served hash.
 A candidate without required_gates or glb_sha256 is reported as WARN (not yet bound). `--strict` turns WARN into BLOCK.
 
+MF-T46 (rule MF-R003, audit MF-T42 gap 1): a candidate may carry "provenance": a path to a JSON file
+  {"parameters": [{"name", "value", "status", "source"}]} in its evidence folder. Every parameter needs a status from
+  PROVENANCE_STATUSES and a source; a source of kind ai_render/ai_image/generated_image can never be a dimension source.
+A candidate with no provenance file is WARN (BLOCK with --strict); a present but malformed or AI-sourced file always BLOCKs.
+
     python tools/publish_check.py [--write] [--strict]
 """
 import glob, hashlib, json, os, re, sys
@@ -42,6 +47,30 @@ def sha256(path):
     with open(path, 'rb') as f:
         for b in iter(lambda: f.read(1 << 20), b''): h.update(b)
     return h.hexdigest()
+
+
+PROVENANCE_STATUSES = {'measured', 'spec', 'reference', 'estimated', 'assumed', 'unverified'}
+AI_SOURCES = {'ai_render', 'ai_image', 'generated_image', 'ai'}
+
+
+def provenance_problems(m, c, root=ROOT):
+    """Returns (blocking, warnings) for the provenance file of model m's candidate (MF-R003)."""
+    block, warn = [], []
+    rel = c.get('provenance')
+    if not rel: return block, [f'{m}: candidate has no provenance file (MF-R003: every parameter needs a provenance status)']
+    path = os.path.join(root, rel)
+    if not os.path.isfile(path): return [f'{m}: provenance file {rel} does not exist'], warn
+    try: params = json.load(open(path)).get('parameters')
+    except (ValueError, AttributeError): return [f'{m}: provenance file {rel} is not valid JSON object'], warn
+    if not isinstance(params, list) or not params: return [f'{m}: provenance file {rel} lists no parameters'], warn
+    for i, q in enumerate(params):
+        name = q.get('name', f'#{i}') if isinstance(q, dict) else f'#{i}'
+        if not isinstance(q, dict): block.append(f'{m}: provenance entry {name} is not an object'); continue
+        if q.get('status') not in PROVENANCE_STATUSES: block.append(f'{m}: provenance {name} has status {q.get("status")!r}, expected one of {sorted(PROVENANCE_STATUSES)}')
+        src = q.get('source')
+        if not src: block.append(f'{m}: provenance {name} has no source')
+        elif str(q.get('source_kind', src)).lower() in AI_SOURCES: block.append(f'{m}: provenance {name} comes from an AI render (MF-R003: never a dimension source)')
+    return block, warn
 
 
 def binding_problems(m, c, have_gate_names):
@@ -77,6 +106,9 @@ def main():
         gf = gate_files(c['evidence'])
         if not gf: fails.append(f'{m}: no gate files in {c["evidence"]}')
         b, w = binding_problems(m, c, {n for n, _, _ in gf})
+        fails += b
+        warns += [x for x in w if x not in warns]
+        b, w = provenance_problems(m, c)
         fails += b
         warns += [x for x in w if x not in warns]
         for n, ok, bad in gf:
