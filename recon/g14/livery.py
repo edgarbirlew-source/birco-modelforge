@@ -172,3 +172,56 @@ def voxel_labels(X, votes, npal, pal=None, cell=0.5, sigma=1.5, mirror=1.0, drop
         v = a[ijk[:, 0], ijk[:, 1], ijk[:, 2]]
         w = v > best; best[w] = v[w]; lab[w] = k
     return rep[lab]
+
+
+def centre_band(X, N, lab, pal, bin_x=2.0, bin_s=1.0, min_w=2.0, gap=32.0):
+    """G14 step 18 (issue #76): a racing stripe as a clean vector band. The voxel vote leaves a centre stripe broken into
+    blobs where the photos disagree (camera error differs per photo). A colour that, along most of the car's length,
+    holds the centre line (|y| small) out to a steady half-width is a centre band: it is repainted as one band of the
+    median half-width over its whole run, on every surface that faces up, forward or back (|n_y| < 0.6), and stray
+    patches of that colour just outside the band go to the body colour. Generic: no colours, widths or car parts named.
+    X, N: texel positions and normals; lab: texel labels. Returns (labels, report or None)."""
+    lab = lab.copy(); body = int(np.bincount(lab).argmax())
+    top = (np.abs(N[:, 1]) < 0.6) & (N[:, 2] > -0.3) & (X[:, 2] > 0.25 * X[:, 2].max()); s = np.abs(X[:, 1])   # not the floor
+    xb = np.floor(X[:, 0] / bin_x).astype(int); xb -= xb.min(); nx = xb.max() + 1
+    core = top & (s < min_w)
+    cand = [k for k in np.unique(lab[core]) if k != body]
+    best = None
+    for k in cand:
+        w = np.full(nx, np.nan)
+        for i in range(nx):
+            m = top & (xb == i)
+            if (m & (s < min_w)).sum() < 20: continue
+            if (lab[m & (s < min_w)] == k).mean() < 0.5: w[i] = 0; continue
+            ws = 0.0
+            for j in range(int(30 / bin_s)):
+                r = m & (s >= j * bin_s) & (s < (j + 1) * bin_s)
+                if r.sum() < 5: break
+                if (lab[r] == k).mean() < 0.5: break
+                ws = (j + 1) * bin_s
+            w[i] = ws
+        on = np.nan_to_num(w) >= min_w
+        if on.sum() < 5: continue
+        # longest run of stripe bins, bridging gaps up to `gap` inches (windows, vents cover the stripe there)
+        idx = np.nonzero(on)[0]; runs = [[idx[0], idx[0]]]
+        for i in idx[1:]:
+            if (i - runs[-1][1]) * bin_x <= gap: runs[-1][1] = i
+            else: runs.append([i, i])
+        r0, r1 = max(runs, key=lambda r: r[1] - r[0])
+        # a stripe broken by several covered stretches (windscreen, rear window, vents): take the whole span when the
+        # stripe holds on at least half of it
+        if on[idx[0]:idx[-1] + 1].mean() >= 0.5: r0, r1 = idx[0], idx[-1]
+        print('centre band candidate', int(k), 'on bins', ''.join('#' if o else '.' for o in on), flush=True)
+        score = r1 - r0
+        if best is None or score > best[0]:
+            best = (score, k, r0, r1, float(np.median(w[r0:r1 + 1][on[r0:r1 + 1]])))
+    if best is None or best[0] * bin_x < 0.3 * (X[:, 0].max() - X[:, 0].min()):
+        return lab, None
+    _, k, r0, r1, W = best
+    inrun = (xb >= r0) & (xb <= r1)
+    band = inrun & top & (s < W)
+    stray = inrun & (N[:, 2] > 0.5) & (s >= W) & (s < W + 4.0) & (lab == k)   # only on upward faces (a chin painted in the stripe colour stays)
+    lab[band] = k; lab[stray] = body
+    x0 = float(X[:, 0].min() + r0 * bin_x); x1 = float(X[:, 0].min() + (r1 + 1) * bin_x)
+    return lab, dict(colour_lab=[round(float(c), 1) for c in np.asarray(pal[k])], label=int(k), half_width_in=W, x_from_in=x0, x_to_in=x1,
+                     texels_painted=int(band.sum()), stray_texels_cleared=int(stray.sum()))

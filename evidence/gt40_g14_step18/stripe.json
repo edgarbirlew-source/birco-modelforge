@@ -1,0 +1,13 @@
+{
+ "colour_lab": [
+  56.1,
+  38.0,
+  59.0
+ ],
+ "label": 2,
+ "half_width_in": 6.0,
+ "x_from_in": -82.25,
+ "x_to_in": 85.75,
+ "texels_painted": 223061,
+ "stray_texels_cleared": 13664
+}
