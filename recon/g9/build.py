@@ -149,7 +149,7 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
     lbl = np.full((res, res), -1, np.int32)
     has = votes.sum(1) > 0
     win = votes.argmax(1); tau = float(os.environ.get('G9_GLASS', 0))
-    if tau > 0:
+    if tau > 0 and os.environ.get('G14_GLASS_MODE') != 'photo':   # photo mode: windows are the glass part only
         # glass and dark trim: in glass the sky and the body colour reflect into some photos, so the vote splits; on
         # paint the darkest colour almost never gets votes. A texel where the darkest palette colour takes at least
         # `tau` of the votes is painted that colour (the lightest colour, decal grounds, is left alone)
@@ -263,15 +263,44 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
             top = np.maximum(top, np.bincount(f, weights=sh[:, k], minlength=len(Fu)) / np.maximum(n_t, 1))
         dark = np.bincount(f, weights=sh[:, dk], minlength=len(Fu)) / np.maximum(n_t, 1)
         gsel = cand & ((dark >= float(os.environ.get("G14_GLASS_DARK", 0.45))) | (top < float(os.environ.get("G14_GLASS_TOP", 0.35))))
+        if os.environ.get('G14_GLASS_MODE') == 'photo':
+            # step 17 (issue #76): the cabin piece of the fitted body does not follow the real greenhouse (on the GT40 it
+            # covers the door, so the old rule put glass on the door roundel and missed the side windows). Glass is read
+            # from the photos instead: any upper, not-flat-roof face that the photos that see it face-on show as dark and
+            # grey (glass shows the dark interior; painted panels are bright or coloured). Generic: photos + cameras only.
+            gsel, cand = photo_glass(views, Vu, Fu)
         # clean the selection on the mesh: drop specks, fill pinholes (two rounds of face-neighbour majority)
-        adj = trimesh.Trimesh(Vu, Fu, process=False).face_adjacency
-        for _ in range(3):
+        # face neighbours across UV seams too (the export mesh splits vertices at chart seams; without welding, the
+        # clean-up below only ever saw a face's neighbours inside its own chart and left windows ragged)
+        _tw = trimesh.Trimesh(Vu, Fu, process=False); _tw.merge_vertices(merge_tex=True, merge_norm=True)
+        assert len(_tw.faces) == len(Fu)
+        adj = _tw.face_adjacency
+        for _ in range(int(os.environ.get('G14_GLASS_ROUNDS', 3))):
             cnt = np.bincount(adj.ravel(), minlength=len(Fu)).astype(float)
             on = np.bincount(adj[:, 0], weights=gsel[adj[:, 1]], minlength=len(Fu)) + np.bincount(adj[:, 1], weights=gsel[adj[:, 0]], minlength=len(Fu))
             gsel = cand & (on / np.maximum(cnt, 1) >= 0.5) | (gsel & (on >= 2))
+        if os.environ.get('G14_GLASS_MODE') == 'photo' and gsel.sum():
+            # close the window shapes on the face graph (grow G14_GLASS_CLOSE rings inside the candidates, then shrink
+            # them back), so a window is one clean patch, not a scribble of single faces
+            nb = [[] for _ in range(len(Fu))]
+            for i, j in adj: nb[i].append(j); nb[j].append(i)
+            ai = np.repeat(np.arange(len(Fu)), [len(x) for x in nb]); aj = np.concatenate([np.asarray(x, int) for x in nb])
+            kc = int(os.environ.get('G14_GLASS_CLOSE', 4))
+            for _ in range(kc): gsel = cand & (gsel | (np.bincount(ai, weights=gsel[aj], minlength=len(Fu)) > 0))
+            for _ in range(kc): gsel = gsel & (np.bincount(ai, weights=(~gsel[aj]) & cand[aj], minlength=len(Fu)) == 0)
+            # keep whole windows only: drop connected pieces smaller than G14_GLASS_MINAREA square inches
+            import scipy.sparse as sps
+            from scipy.sparse.csgraph import connected_components
+            ii = np.nonzero(gsel)[0]; pos = np.full(len(Fu), -1); pos[ii] = np.arange(len(ii))
+            e = adj[gsel[adj[:, 0]] & gsel[adj[:, 1]]]
+            _, cc = connected_components(sps.coo_matrix((np.ones(len(e)), (pos[e[:, 0]], pos[e[:, 1]])), shape=(len(ii), len(ii))), directed=False)
+            area = trimesh.Trimesh(Vu, Fu, process=False).area_faces[ii]
+            big = np.bincount(cc, weights=area) >= float(os.environ.get('G14_GLASS_MINAREA', 40))
+            gsel = np.zeros(len(Fu), bool); gsel[ii[big[cc]]] = True
+            print('glass windows kept:', int(big.sum()), 'areas', sorted(np.round(np.bincount(cc, weights=area)[big]).tolist()), flush=True)
         if gsel.sum() > 50:
             gm = trimesh.Trimesh(Vu, Fu[gsel], process=False); gm.remove_unreferenced_vertices()
-            Vg = np.asarray(gm.vertices) + 0.04 * gm.vertex_normals
+            Vg = np.asarray(gm.vertices) + float(os.environ.get('G14_GLASS_LIFT', 0.04)) * gm.vertex_normals
             extra.append(('glass', Vg, np.asarray(gm.faces), (18, 24, 30)))
             print('glass part: faces', int(gsel.sum()), 'of', int(cand.sum()), 'candidates', flush=True)
     X.build(Vu, Fu, uv, atlas, SPEC, rim_rgb, os.path.join(out, 'gt40_g9_lod0.glb'), extra=extra)
@@ -304,9 +333,39 @@ def cabin_faces(z, Vu, Fu, xc, scale):
     return lab
 
 
+def photo_glass(views, V, F):
+    """(glass faces, candidate faces): faces above G14_GLASS_ZFRAC of the height, not flat roof, that the photos seeing
+    them face-on show as dark grey on average (fraction >= G14_GLASS_PHOTO)."""
+    Fc = V[F].mean(1); nf = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+    nf /= np.linalg.norm(nf, axis=1, keepdims=True) + 1e-12
+    cand = (Fc[:, 2] > float(os.environ.get('G14_GLASS_ZFRAC', 0.68)) * V[:, 2].max()) & (nf[:, 2] < 0.85)
+    dk = np.zeros(len(F)); wt = np.zeros(len(F))
+    for v in views:
+        cam, size = v['cam'], v['size']
+        ids, _ = PT.depth_buffer(cam, V, F, size)
+        L = PT.lab(v['img']); dark = ((L[..., 0] < 38) & (np.hypot(L[..., 1], L[..., 2]) < 20)).astype(np.float32)
+        dark = cv2.blur(dark, (5, 5))
+        idx = np.nonzero(cand)[0]; p, z = G.project(cam, Fc[idx], size); q = np.round(p).astype(int)
+        ok = (z > 1) & (q[:, 0] >= 0) & (q[:, 1] >= 0) & (q[:, 0] < size[0]) & (q[:, 1] < size[1]); idx, q = idx[ok], q[ok]
+        vis = ids[q[:, 1], q[:, 0]] == idx
+        vd = G.cam_centre(cam) - Fc[idx]; cosv = (nf[idx] * vd).sum(1) / np.linalg.norm(vd, axis=1)
+        vis &= cosv > 0.3; idx, q, cosv = idx[vis], q[vis], cosv[vis]
+        dk[idx] += cosv * dark[q[:, 1], q[:, 0]]; wt[idx] += cosv
+    frac = dk / np.maximum(wt, 1e-9)
+    sel = cand & (wt > 0.5) & (frac >= float(os.environ.get('G14_GLASS_PHOTO', 0.45)))
+    if os.environ.get('G14_GLASS_MIRROR', '1') == '1':
+        # a car's windows are left/right symmetric, and each side is seen face-on by different photos: a window found on
+        # one side is also a window on the other (mirror the face centres across y = 0, nearest candidate face)
+        from scipy.spatial import cKDTree
+        ci = np.nonzero(cand)[0]; d, j = cKDTree(Fc[ci]).query(Fc[sel] * [1, -1, 1])
+        mir = np.zeros(len(F), bool); mir[ci[j[d < 1.5]]] = True
+        print('glass mirror: +', int((mir & ~sel).sum()), 'faces', flush=True); sel |= mir
+    return sel, cand
+
+
 def rim_colour(views, rgb_pal, cen, cmap):
     from . import wheels as WH
-    counts = np.zeros(len(rgb_pal))
+    counts = np.zeros(len(rgb_pal)); allL = []
     for v in views:
         for c, (r, w), tyre in zip(G.wheel_centres(SPEC), G.wheel_dims(SPEC), [SPEC['tyre_f']] * 2 + [SPEC['tyre_r']] * 2):
             Cc = G.cam_centre(v['cam']); n = np.array([0, np.sign(c[1]), 0])
@@ -317,8 +376,18 @@ def rim_colour(views, rgb_pal, cen, cmap):
             mk = np.zeros(v['mask'].shape, np.uint8); cv2.fillConvexPoly(mk, np.int32(uv), 1)
             L = PT.lab(v['img'])[mk.astype(bool)]
             if len(L) < 50: continue
+            allL.append(L)
             l = PT.classify(L, cen, cmap); l = l[l >= 0]
             counts += np.bincount(l, minlength=len(rgb_pal))
+    # step 17 (issue #76): the most voted class inside a wheel is usually the SHADOW between the spokes (the GT40's red
+    # wheels came out black). When a clear colour covers a good share of the wheel face, the wheel is painted that
+    # colour: take the chromatic pixels' hue and their lit (upper-quartile) lightness. G14_RIM_CHROMA=0 restores the vote.
+    if allL and os.environ.get('G14_RIM_CHROMA', '1') == '1':
+        L = np.concatenate(allL); ch = np.hypot(L[:, 1], L[:, 2]); sel = ch > 25
+        print(f'rim: {sel.mean():.2f} of wheel-face pixels are chromatic', flush=True)
+        if sel.mean() >= 0.25:
+            q = [np.percentile(L[sel, 0], 75), np.median(L[sel, 1]), np.median(L[sel, 2])]
+            return np.array(PT.lab_to_rgb(q), float)
     return rgb_pal[int(counts.argmax())] if counts.sum() else np.array([160, 160, 160])
 
 
