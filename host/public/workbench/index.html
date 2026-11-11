@@ -1,0 +1,519 @@
+<!doctype html><html><head><meta charset=utf8><title>ModelForge</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#15171a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ModelForge"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav style="position:sticky;top:0;z-index:50;display:flex;gap:4px;white-space:nowrap;overflow-x:auto;align-items:center;padding:8px max(12px,env(safe-area-inset-left,0px));background:#15171a;font:14px system-ui,sans-serif"><img src="/icons/icon-192.png" alt="" width="24" height="24" style="border-radius:6px;margin-right:4px"><a href="/workbench/" style="color:#1a0d03;background:#f97316;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">F-350</a><a href="/workbench/gt40.html" style="color:#e9e7e2;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">GT40 photoreal</a><a href="/generator/" style="color:#e9e7e2;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">Generator</a><a href="/uploads/" style="color:#e9e7e2;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">Uploads</a><a href="/status/" style="color:#e9e7e2;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">Status</a></nav>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#f4f3ef;--panel:#ffffff;--ink:#1d1f22;--muted:#5f6268;--line:#d9d7d0;--accent:#b4541a;--ok:#2f7d4a;--bad:#a8322a;--warn:#946b10;--chip:#ecebe6;--view:#e7e6e1;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--panel:#1d2024;--ink:#e9e7e2;--muted:#a3a6ab;--line:#33373d;--accent:#e08a4f;--ok:#6cc08a;--bad:#e47a70;--warn:#d9b45a;--chip:#272a2f;--view:#202328;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171a;--panel:#1d2024;--ink:#e9e7e2;--muted:#a3a6ab;--line:#33373d;--accent:#e08a4f;--ok:#6cc08a;--bad:#e47a70;--warn:#d9b45a;--chip:#272a2f;--view:#202328;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+h1{font-size:1.6rem;margin:0;text-wrap:balance}h2{font-size:1.15rem;margin:0 0 10px;text-wrap:balance}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.85em}
+.banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;font-weight:600;background:var(--chip)}
+.tag.bad{color:var(--bad)}.tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
+@media (max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+#view{width:100%;aspect-ratio:16/9;max-width:100%;background:var(--view);border-radius:8px;display:block;touch-action:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:inherit;font-size:.88rem;padding:6px 11px;border-radius:7px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+button.on{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.45;cursor:default}
+.parts{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:7px}
+.parts div{padding:4px 9px;font-size:.84rem;cursor:pointer;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.parts div.sel{background:var(--chip);color:var(--accent);font-weight:600}
+.edit label{display:grid;grid-template-columns:90px 1fr 54px;gap:6px;align-items:center;font-size:.84rem}
+.edit input[type=range]{width:100%}
+.note{color:var(--muted);font-size:.86rem;max-width:72ch}
+table{border-collapse:collapse;width:100%;font-size:.86rem}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.tw{overflow-x:auto}
+.num{font-family:"IBM Plex Mono",monospace;text-align:right;white-space:nowrap}
+.pos{color:var(--bad)}.good{color:var(--ok)}
+figure{margin:0;display:grid;gap:6px}figure img{border-radius:6px;border:1px solid var(--line);width:100%}
+figcaption{font-size:.84rem;color:var(--muted)}
+.figs{display:grid;gap:18px}
+.status{font-size:.84rem;color:var(--muted);min-height:1.2em}
+</style>
+
+<div class="wrap">
+  <header class="banner">
+    <h1>F-350 Correction Workbench</h1>
+    <span class="tag bad">Prototype · not approved</span><span class="tag bad">C7 rejected by owner, 2026-11-05</span><span class="tag warn">C10 fused draft · tests FAIL</span><span class="tag">Game asset unchanged</span>
+  </header>
+  <p class="note">Owner truck: 2013 F-350 crew cab DRW, target configuration = photo A (Nov 2024: camper shell, silver steel dually wheels, aftermarket plate bumper with hoop bull bar, smoked projector headlamps, hood louvres and scoop). Candidate C keeps the clean game body, re-proportioned to 58 landmarks marked on your two photos, and replaces the generic front, bumper, hood and wheels with new hard-surface parts built from those marks.</p>
+
+  <section class="card grid2">
+    <div style="display:grid;gap:10px;min-width:0">
+      <div class="row">
+        <select id="model" aria-label="Model">
+          <option value="candidate_c15">Candidate C15 draft: C14 fitted to the goal photo (photo A until the goal photo is attached): angled louvres and low scoop, extruded grille with SUPER DUTY letters and high oval, headlamps tucked under the hood, plate bumper with tube hoop, pocket flares, all-terrain tyres on black multi-spoke wheels, step bars, fender badge; silhouette, overlap, orphan, gap, straightness and symmetry tests in the report (not a release candidate)</option>
+          <option value="candidate_c14">Candidate C14 draft: C13 with the hood rebuilt as ONE constant cross-section extruded straight (flat top, 70.5 mm shoulder roll, straight-sided centre panel), fender tops continuing the shut line, new near-vertical headlamps under the hood front edge, scoop and louvres on flat areas only; straightness, section, gap, overlap and orphan tests pass (see report; not a release candidate)</option>
+          <option value="candidate_c13">Candidate C13 draft: C12 with a new curve-built hood (power dome, shoulder creases, scoop and louvre inserts), new fender tops, black rear wheel-well liners and swept dually flares; old parts deleted, overlap and orphan tests pass (see report; not a release candidate)</option>
+          <option value="candidate_c12">Candidate C12 draft: C11 with headlamp corners trimmed, A-pillar moldings, triangular mirror sail mounts and a curve-built hood (see report; not a release candidate)</option>
+          <option value="candidate_c11">Candidate C11 draft: C10 with windshield, A-pillars, front door glass and mirrors rebuilt from curves (see report; not a release candidate)</option>
+          <option value="candidate_c10">Candidate C10 fused draft: C9 with joints, paint, glass and mounts fixed (tests FAIL, see report; not a release candidate)</option>
+          <option value="candidate_c9">Candidate C9 draft: C8 plus hood and mirror mounts (gate BLOCKED, not a release candidate)</option>
+          <option value="candidate_c8">Candidate C8 draft: corrected windshield routine on C5 plus C7 (gate BLOCKED)</option>
+          <option value="candidate_c7">Candidate C7: REJECTED by owner 2026-11-05, kept unchanged (191,456 tris)</option>
+          <option value="candidate_c6">Candidate C6: baseline for C7, kept unchanged (full detail, 160,992 tris)</option>
+          <option value="candidate_c6_lod0">Candidate C6, game LOD0 (48,798 tris)</option>
+          <option value="candidate_c5">Candidate C5: baseline for C6, kept unchanged (142,248 tris)</option>
+          <option value="candidate_c5_lod0">Candidate C5, game LOD0 (49,857 tris)</option>
+          <option value="candidate_c_cleanup">Candidate C Cleaned: baseline and rollback (full detail, 134,636 tris)</option>
+          <option value="candidate_c4">Candidate C4: REJECTED by owner, kept for comparison (148,928 tris)</option>
+          <option value="candidate_c4_lod0">Candidate C4, game LOD0: rejected (49,927 tris)</option>
+          <option value="candidate_c_cleanup_lod0">Candidate C, cleaned, game LOD0 (49,831 tris)</option>
+          <option value="candidate_c">Candidate C baseline, before cleanup (118,953 tris)</option>
+          <option value="candidate_c_lod0">Candidate C baseline game LOD0 (47,705 tris)</option>
+          <option value="approach_b">Approach B (game parts warped only)</option>
+          <option value="game_current">Current game asset (rejected)</option>
+          <optgroup label="Other vehicles">
+            <option value="gt40_g6">GT40 G6 preview (interim)</option>
+            <option value="gt40_g3_lod0">GT40 candidate G3 (2026-11-06): G2 shape with clean Gulf paint (solid blue and orange, no photo pixels), vector #6 roundels, Gulf discs and GOODYEAR lettering, one continuous stripe nose to tail, closed door-cut roof, tinted see-through glass with the interior faintly visible, small door mirrors; 77.3k triangles; all 12 gates pass (press Materials). Not sent to the game.</option>
+            <option value="gt40_g3_lod1">GT40 candidate G3, LOD1 (39.6k triangles)</option>
+            <option value="gt40_g3_lod2">GT40 candidate G3, LOD2 (20.6k triangles)</option>
+            
+            
+            
+            
+            
+          </optgroup>
+        </select>
+        <button id="clay" class="on">Clay</button><button id="mats">Materials</button><button id="wire">Wireframe</button>
+        <button data-v="front34">3/4</button><button data-v="side">Side</button><button data-v="front">Front</button><button data-v="rear">Rear</button><button data-v="top">Top</button>
+        <button id="c7c10" title="Switch between C14 and C15, same camera">C14 vs C15</button>
+        <select id="seamv" aria-label="Seam close-up"><option value="">Seam close-up…</option></select>
+      </div>
+      <canvas id="view"></canvas>
+      <div class="status" id="status">Loading…</div>
+    </div>
+    <div style="display:grid;gap:10px;align-content:start;min-width:0">
+      <h2>Parts</h2>
+      <div class="parts" id="parts"></div>
+      <div class="edit card" style="padding:10px;display:grid;gap:6px">
+        <div class="row" style="justify-content:space-between"><strong id="selname">Pick a part</strong><span class="note mono" id="selinfo"></span></div>
+        <label>Move x (cm)<input type="range" id="ex" min="-20" max="20" step="0.5" value="0"><span class="mono" id="vx">0</span></label>
+        <label>Move y (cm)<input type="range" id="ey" min="-20" max="20" step="0.5" value="0"><span class="mono" id="vy">0</span></label>
+        <label>Move z (cm)<input type="range" id="ez" min="-20" max="20" step="0.5" value="0"><span class="mono" id="vz">0</span></label>
+        <label>Scale %<input type="range" id="es" min="80" max="120" step="0.5" value="100"><span class="mono" id="vs">100</span></label>
+        <div class="row"><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><button id="reset">Reset part</button></div>
+        <div class="row"><button id="save">Save version</button><select id="versions" aria-label="Saved versions"><option value="">Saved versions…</option></select></div>
+        <p class="note" style="margin:0">Edits move only the picked part; every other part stays byte-identical. Versions are kept in this browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Defect register and C9 draft (after your C7 rejection)</h2>
+    <p class="note">Every area you marked now has a permanent ID, and every earlier fix has a guard (F350-D020 to D030). A regression gate checks each new candidate against the last one and against this register, and blocks it if anything got worse. <strong>C9 is blocked by the gate, so it is not a corrected candidate and is not offered for approval.</strong> Only you can mark an item VERIFIED; the code never does. FIXED AWAITING REVIEW means the automatic checks pass and the item still needs your eyes. Your marked screenshots did not reach the thread, so the targets are your photos A (2024-11) and B (2026-05).</p>
+    <div class="tw"><table>
+      <tr><th>Your item</th><th>State in the C9 draft</th></tr>
+      <tr><td>A. Front bumper corners</td><td><strong>Open, not changed yet.</strong> End-cap folds 0.31 m, pockets 126 cm², see-through under the grille 666 cm² (D008, D011).</td></tr>
+      <tr><td>B. Hood, headlight, grille, fender</td><td><strong>Open, not changed yet.</strong> Folds above the lamps 1.97 m, hood-to-fender slots 45 cm², lamp-to-flare pocket 117 cm² (D009, D010, D023).</td></tr>
+      <tr><td>C. A-pillars</td><td><strong>Open, partly improved.</strong> The cause was the C6 windshield routine; it now moves the cab without folding it. Pillar and glass folds 4.87 → 2.52 m, roof edge folds 0.45 → 0.05 m, hood-to-windshield seal gap closed, door-frame folds 1.42 → 0 m. The cowl gap seen from above (513 cm²) is unchanged (D003, D004, D007).</td></tr>
+      <tr><td>D. Hood from your photos</td><td><strong>Checks pass, awaiting your review.</strong> Raised centre section made from the hood's own top skin, a scoop open at the front with mesh behind it, and four raised vents per side open to the rear with mesh. Flank line and scoop position come from your photo marks; the 4.5 cm height and 5.4 cm opening are estimates, because the photos cannot measure them (D012).</td></tr>
+      <tr><td>E. Mirrors to doors</td><td><strong>Connected, but this check got worse.</strong> Each mirror now sits on a sail-shaped pad built from the door and window surface, and both arms run into the pad. Removing the old box foot uncovered a see-through beside the cab toward the wider camper shell, so the pocket check went from 162 to 225 cm². That gap belongs to the cab-to-camper item (D006) and is not hidden (D005).</td></tr>
+    </table></div>
+    <h2>Why the gate blocks C9</h2>
+    <ul class="note"><li>F350-D005 check 0 (pockets at the mirror mounts) worse than baseline: 162.0 -> 225.0</li><li>whole vehicle: gap_and_see_through_area_cm2 5346.0 -> 5391.0</li><li>new MF-R011 gap_pocket at [-0.92, 1.08, -1.07] (body_3cd43a, cab_glass, camper_shell)</li><li>new MF-R017 coincident_surfaces at [-0.93, 1.07, 0.99] (cab_glass, window_frames)</li><li>new MF-R017 coincident_surfaces at [0.1, 1.45, 1.12] (body_3cd43a, windshield_glass)</li><li>new MF-R017 coincident_surfaces at [-0.74, 1.19, 0.77] (body_3cd43a, windshield_glass)</li><li>new MF-R017 coincident_surfaces at [0.05, 1.01, 0.57] (windshield_seal, wiper_3)</li></ul>
+    <div class="tw"><table>
+      <tr><th>Whole vehicle, same checks</th><th>C7 (rejected)</th><th>C9 draft</th></tr>
+      <tr><td>Open edges</td><td>0</td><td>0</td></tr><tr><td>Overlaps over 12 mm</td><td>1</td><td>1</td></tr><tr><td>Gap and see-through area (cm²)</td><td>5346.0</td><td>5391.0</td></tr><tr><td>Folded knife-edge length (m)</td><td>10.671</td><td>7.853</td></tr><tr><td>Detached parts</td><td>3</td><td>3</td></tr><tr><td>Collapsed face groups</td><td>3</td><td>3</td></tr><tr><td>Inverted parts</td><td>0</td><td>0</td></tr><tr><td>Parts changed outside the change set</td><td>0</td><td>0</td></tr><tr><td>Coincident surface, z-fighting (cm²)</td><td>5733.6</td><td>4000.9</td></tr>
+    </table></div>
+    <h2>Issue board (13 open, 10 awaiting your review, 0 verified, 0 regressed)</h2>
+    <p class="note">Values are C7 → C9 for each automatic check. Zero is the target unless the check says otherwise.</p>
+    <div class="tw"><table>
+      <tr><th>ID</th><th>Defect</th><th>Status</th><th>Checks, C7 → C9</th></tr>
+      <tr><td class='mono'>F350-D001</td><td>Running boards: slots and see-throughs between board, brackets, sill and underside</td><td><span class='tag bad'>OPEN</span></td><td>side gaps around the boards: 1539 → <strong>1539</strong><br>needle triangles on the boards: 232 → <strong>232</strong></td></tr><tr><td class='mono'>F350-D002</td><td>Underbody protrusions, overlaps and loose parts</td><td><span class='tag bad'>OPEN</span></td><td>exhaust or underside overlap depth: 54.8 → <strong>54.8</strong><br>detached exhaust or well liner: 3 → <strong>3</strong><br>gaps under the body seen from the sides and rear: 2097 → <strong>2097</strong></td></tr><tr><td class='mono'>F350-D003</td><td>Roof corners: folded faces at the windshield header and cab back corners</td><td><span class='tag bad'>OPEN</span></td><td>folded edges along the roof edge: 0.452 → <strong>0.045</strong></td></tr><tr><td class='mono'>F350-D004</td><td>Windshield, A-pillars and cowl: folded faces, seal gap</td><td><span class='tag bad'>OPEN</span></td><td>folded edges on pillars, glass and seal: 4.871 → <strong>2.518</strong><br>hood to windshield seal gap: 36 → <strong>0</strong><br>cowl gap from above: 513 → <strong>513</strong></td></tr><tr><td class='mono'>F350-D005</td><td>Mirror mounts: open pockets between mirror feet and doors</td><td><span class='tag bad'>OPEN</span></td><td>pockets at the mirror mounts: 162 → <strong>225</strong><br>detached mirror parts: 0 → <strong>0</strong><br>mirror arms and pad touch each other and the door (no detached mirror part): 0 → <strong>0</strong></td></tr><tr><td class='mono'>F350-D006</td><td>Cab to camper shell transition: folded cab back corners, overlap</td><td><span class='tag bad'>OPEN</span></td><td>folded edges on the cab back corners: 1.908 → <strong>1.908</strong><br>overlaps at the cab glass or shell: 0 → <strong>0</strong></td></tr><tr><td class='mono'>F350-D007</td><td>Door and window interfaces: folded frame edges, door skin showing through the door glass (V shape)</td><td><span class='tag bad'>OPEN</span></td><td>folded window frame edges: 1.415 → <strong>0</strong><br>thin triangles in the front door window area: 0 → <strong>0</strong><br>door skin lying on the door glass (coincident surfaces): 2132.1 → <strong>724.4</strong></td></tr><tr><td class='mono'>F350-D008</td><td>Front bumper corners: folded end caps and pockets beside the flares</td><td><span class='tag bad'>OPEN</span></td><td>folded edges on the bumper ends: 0.311 → <strong>0.311</strong><br>pockets at the bumper ends: 126 → <strong>126</strong></td></tr><tr><td class='mono'>F350-D009</td><td>Strips and triangles above the headlights (hood front corners, lamp tops)</td><td><span class='tag bad'>OPEN</span></td><td>folded edges above the lamps: 1.965 → <strong>1.965</strong></td></tr><tr><td class='mono'>F350-D010</td><td>Hood to fender top seams open from above</td><td><span class='tag bad'>OPEN</span></td><td>slots along the hood to fender seams: 45 → <strong>45</strong></td></tr><tr><td class='mono'>F350-D011</td><td>Open space between the front bumper and the body under the grille</td><td><span class='tag bad'>OPEN</span></td><td>see-through under the grille: 666 → <strong>666</strong></td></tr><tr><td class='mono'>F350-D012</td><td>Hood: no raised centre section, scoop is a flat slab, vents are flat strips</td><td><span class='tag warn'>FIXED AWAITING REVIEW</span></td><td>raised centre section: 6 cm inside its flank line at least 40 mm higher than 6 cm outside it: 25.2 → <strong>0</strong><br>scoop has a front opening at least 40 mm deep under its top lip: 153.4 → <strong>0</strong><br>vents with mesh: at least 8: 8 → <strong>0</strong><br>detached hood parts: 0 → <strong>0</strong></td></tr><tr><td class='mono'>F350-D020</td><td>Hood front slit (closed in C7)</td><td><span class='tag warn'>FIXED AWAITING REVIEW</span></td><td>see-through at the hood front edge: 0 → <strong>0</strong></td></tr><tr><td class='mono'>F350-D021</td><td>Lamp, hood and fender corner hole (closed in C7)</td><td><span class='tag warn'>FIXED AWAITING REVIEW</span></td><td>hole at the lamp corner: 0 → <strong>0</strong></td></tr><tr><td class='mono'>F350-D022</td><td>Slot under each headlamp (closed in C6)</td><td><span class='tag warn'>FIXED AWAITING REVIEW</span></td><td>slot under the lamp: 0 → <strong>0</strong></td></tr><tr><td class='mono'>F350-D023</td><td>Pocket between headlamp and flare (closed in C6)</td><td><span class='tag bad'>OPEN</span></td><td>pocket between lamp and flare: 117 → <strong>117</strong></td></tr><tr><td class='mono'>F350-D024</td><td>Black frame running into the cab glass (removed in C6)</td><td><span class='tag warn'>FIXED AWAITING REVIEW</span></td><td>overlap at the cab glass: 0 → <strong>0</strong></td></tr><tr><td class='mono'>F350-D025</td><td>Hidden lamp housing in the fender top (lowered in C6)</td><td><span class='tag warn'>FIXED AWAITING REVIEW</span></td><td>lamp into fender overlap: 0 → <strong>0</strong></td></tr><tr><td class='mono'>F350-D026</td><td>Flare rear leg hanging in free air (fixed in C6)</td><td><span class='tag bad'>OPEN</span></td><td>gap at the flare rear leg: 54 → <strong>54</strong></td></tr><tr><td class='mono'>F350-D027</td><td>Roof lights and windshield corners on their photo marks (fixed in C6)</td><td><span class='tag warn'>FIXED AWAITING REVIEW</span></td><td>distance to the two-view photo marks beyond C6 + 0.3 cm (windshield corners, roof lights): -0.28 → <strong>-0.28</strong></td></tr><tr><td class='mono'>F350-D028</td><td>Closed parts with outward normals (fixed in Cleaned)</td><td><span class='tag warn'>FIXED AWAITING REVIEW</span></td><td>open boundary edges: 0 → <strong>0</strong><br>inverted parts: 0 → <strong>0</strong></td></tr><tr><td class='mono'>F350-D029</td><td>Hidden overlaps: door trim in rear bumper, shell window inside shell (fixed in Cleaned)</td><td><span class='tag warn'>FIXED AWAITING REVIEW</span></td><td>overlap depth: 0 → <strong>0</strong></td></tr><tr><td class='mono'>F350-D030</td><td>Unwanted changes outside the declared change set (C4 drift)</td><td><span class='tag warn'>FIXED AWAITING REVIEW</span></td><td>parts changed outside the change set: 0 → <strong>0</strong></td></tr>
+    </table></div>
+    <h2>What the history showed</h2>
+    <p class="note">The same checks were run on every earlier version (C, Cleaned, C4 to C9). C6 introduced the folds at the roof edge, the A-pillars and cowl, and the front door-window frame. Two things C6 claimed as fixed (the lamp-to-flare pocket and the flare rear leg) were never fixed and are still open. The paint "V" in the front door glass has been there since C: the door skin lies on the glass.</p>
+    <p class="note">Learning check on vehicles the engine had never seen: the rules were frozen first, then the C6 windshield move was applied to five other game vehicles. Done the old way it made new folds on all five and the gate blocked all five. Done through the corrected routine it made no new knife edges on four of the five; on the fifth (mopar) it left 8 folds and the gate caught them.</p>
+    <h2>Your photos (the target)</h2>
+    <figure><img src="img/c9_photo_target_1.jpg" alt="Owner photo A: hood, scoop and vents" loading="lazy"><figcaption>Photo A (2024-11): hood, scoop and vents.</figcaption></figure>
+    <figure><img src="img/c9_photo_target_2.jpg" alt="Owner photo B: hood flank and vents" loading="lazy"><figcaption>Photo B (2026-05): hood flank and vents.</figcaption></figure>
+    <figure><img src="img/c9_photo_target_3.jpg" alt="Owner photo B: mirror pad and arms" loading="lazy"><figcaption>Photo B (2026-05): mirror pad and arms.</figcaption></figure>
+    <h2>C7 and C9, matched views</h2>
+    <figure><img src="img/c9_front_full.jpg" alt="Full front: C7 and C9" loading="lazy"><figcaption>Full front: C7 (left) and C9 (right), clay on top and wire below, one fixed camera.</figcaption></figure><figure><img src="img/c9_apillar_L.jpg" alt="Driver A-pillar: C7 and C9" loading="lazy"><figcaption>Driver A-pillar: C7 (left) and C9 (right), clay on top and wire below, one fixed camera.</figcaption></figure><figure><img src="img/c9_apillar_R.jpg" alt="Passenger A-pillar: C7 and C9" loading="lazy"><figcaption>Passenger A-pillar: C7 (left) and C9 (right), clay on top and wire below, one fixed camera.</figcaption></figure><figure><img src="img/c9_hood_top.jpg" alt="Hood, scoop and vents from above: C7 and C9" loading="lazy"><figcaption>Hood, scoop and vents from above: C7 (left) and C9 (right), clay on top and wire below, one fixed camera.</figcaption></figure><figure><img src="img/c9_hood_34_R.jpg" alt="Hood from the passenger front 3/4: C7 and C9" loading="lazy"><figcaption>Hood from the passenger front 3/4: C7 (left) and C9 (right), clay on top and wire below, one fixed camera.</figcaption></figure><figure><img src="img/c9_hood_34_L.jpg" alt="Hood from the driver front 3/4: C7 and C9" loading="lazy"><figcaption>Hood from the driver front 3/4: C7 (left) and C9 (right), clay on top and wire below, one fixed camera.</figcaption></figure><figure><img src="img/c9_mirror_L_mount.jpg" alt="Driver mirror and its door mount: C7 and C9" loading="lazy"><figcaption>Driver mirror and its door mount: C7 (left) and C9 (right), clay on top and wire below, one fixed camera.</figcaption></figure><figure><img src="img/c9_mirror_R_mount.jpg" alt="Passenger mirror and its door mount: C7 and C9" loading="lazy"><figcaption>Passenger mirror and its door mount: C7 (left) and C9 (right), clay on top and wire below, one fixed camera.</figcaption></figure><figure><img src="img/c9_bumper_corner_R.jpg" alt="Passenger bumper corner (item A, unchanged): C7 and C9" loading="lazy"><figcaption>Passenger bumper corner (item A, unchanged): C7 (left) and C9 (right), clay on top and wire below, one fixed camera.</figcaption></figure><figure><img src="img/c9_lamp_top_R.jpg" alt="Passenger headlight to hood from above (item B, unchanged): C7 and C9" loading="lazy"><figcaption>Passenger headlight to hood from above (item B, unchanged): C7 (left) and C9 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+  </section>
+
+  <section class="card">
+    <h2>Candidate C7 (rejected by you on 2026-11-05, kept unchanged)</h2>
+    <p class="note">C7 is built from the C6 file by a script (engine/hardsurface/f350_c7.py), so it can be rerun. C5 and C6 are kept unchanged and can be picked above. Only two parts were changed or added; every other part was checked against C6 and is identical. Your marked screenshots did not come through, so items were found from your written list and the Apprentice checks. This is a prototype: not approved, not in the game, and no game LOD has been built for it.</p>
+    <div class="tw"><table>
+      <tr><th>Your item</th><th>Status in C7</th><th>What was done or found</th></tr>
+      <tr><td>P1 Hood front edge</td><td><strong>Fixed</strong></td><td>The see-through slit between the hood front edge and the grille surround (both sides, about x ±0.47 m) is closed. The grille surround's top edge is raised to meet the hood underside along a smoothed line, by at most 8 cm, with a 1.5 mm gap kept. No surface was laid over the hole.</td></tr>
+      <tr><td>P1 Headlight / fender corner</td><td><strong>Fixed</strong></td><td>The open corner between lamp top, hood and fender (about x ±0.90 m) is closed by a short closed wall behind the lamp that runs from the lamp top up to the fender underside. Material copied from the fender.</td></tr>
+      <tr><td>P1 Strips and triangles above the headlights</td><td><strong>Not fixed</strong></td><td>Still present: folded flaps at the hood front corners and on the lamp top and surround (knife-edge rule MF-R012). Fixing them means rebuilding the shared hood, fender and lamp edge, which the engine cannot do yet.</td></tr>
+      <tr><td>P2 Windshield and A-pillars</td><td><strong>Not fixed</strong></td><td>Curvature kept as in C6. Folded faces remain at the A-pillar body, the cowl and roof front, the window frames and the glass seal, plus a small hood to windshield seal gap. No change made.</td></tr>
+      <tr><td>P3 Mirrors</td><td><strong>Not fixed</strong></td><td>Both mirrors touch the doors, but there are 8 to 13 cm open pockets at the mounts. No new dimensions were invented.</td></tr>
+      <tr><td>P4 Validation</td><td><strong>Done</strong></td><td>Results below.</td></tr>
+    </table></div>
+    <div class="tw"><table>
+      <tr><th>Apprentice check, same rules on both</th><th>C6</th><th>C7</th></tr>
+      <tr><td>Defects in total</td><td>92</td><td>88</td></tr>
+      <tr><td>Gaps, slots and see-throughs (MF-R011)</td><td>85</td><td>81 (the 4 front holes above are gone)</td></tr>
+      <tr><td>Overlaps between parts (MF-R009)</td><td>1</td><td>1 (exhaust into underside, 54.8 mm, not on your list)</td></tr>
+      <tr><td>Parts that touch nothing (MF-R016)</td><td>3</td><td>3 (both wheel-well liners and one exhaust piece)</td></tr>
+      <tr><td>Collapsed faces (MF-R007)</td><td>3</td><td>3</td></tr>
+      <tr><td>Parts changed outside the change set (MF-R013)</td><td>n/a</td><td><strong>0</strong></td></tr>
+      <tr><td>Folded knife edges, warning (MF-R012)</td><td>51</td><td><strong>55 (worse by 4)</strong></td></tr>
+      <tr><td>Needle triangles, warning</td><td>63</td><td>66 (worse by 3)</td></tr>
+      <tr><td>Triangles, full detail</td><td>160,992</td><td>191,456</td></tr>
+    </table></div>
+    <p class="note">The knife-edge and needle counts went up a little: the raised grille edge was refined to follow the hood, and the new walls have narrow faces. Every item marked not fixed above is still on the owner review list. Not in this section: a rear orthographic view (the rear view below is a straight rear view, not a true orthographic one).</p>
+    <figure><img src="img/c7_lamp_low_R.jpg" alt="Passenger headlight, low angle: C6 and C7" loading="lazy"><figcaption>Passenger headlight, low angle: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c7_lamp_low_L.jpg" alt="Driver headlight, low angle: C6 and C7" loading="lazy"><figcaption>Driver headlight, low angle: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c7_lamp_top_R.jpg" alt="Passenger headlight, hood and fender from above: C6 and C7" loading="lazy"><figcaption>Passenger headlight, hood and fender from above: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c7_lamp_top_L.jpg" alt="Driver headlight, hood and fender from above: C6 and C7" loading="lazy"><figcaption>Driver headlight, hood and fender from above: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c7_lamp_R.jpg" alt="Passenger headlight: C6 and C7" loading="lazy"><figcaption>Passenger headlight: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c7_lamps_front.jpg" alt="Both headlights from the front: C6 and C7" loading="lazy"><figcaption>Both headlights from the front: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c7_apillar_R.jpg" alt="Passenger A-pillar: C6 and C7" loading="lazy"><figcaption>Passenger A-pillar: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c7_apillar_L.jpg" alt="Driver A-pillar: C6 and C7" loading="lazy"><figcaption>Driver A-pillar: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c7_mirror_R.jpg" alt="Passenger mirror mount: C6 and C7" loading="lazy"><figcaption>Passenger mirror mount: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c7_mirror_L.jpg" alt="Driver mirror mount: C6 and C7" loading="lazy"><figcaption>Driver mirror mount: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c7_v_front34.jpg" alt="Front 3/4: C6 and C7" loading="lazy"><figcaption>Front 3/4: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c7_v_rear34.jpg" alt="Rear 3/4: C6 and C7" loading="lazy"><figcaption>Rear 3/4: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c7_v_driver.jpg" alt="Driver side: C6 and C7" loading="lazy"><figcaption>Driver side: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c7_v_passenger.jpg" alt="Passenger side: C6 and C7" loading="lazy"><figcaption>Passenger side: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c7_v_front.jpg" alt="Front: C6 and C7" loading="lazy"><figcaption>Front: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c7_v_rear.jpg" alt="Rear: C6 and C7" loading="lazy"><figcaption>Rear: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c7_v_top.jpg" alt="Top: C6 and C7" loading="lazy"><figcaption>Top: C6 (left) and C7 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+  </section>
+
+  <section class="card">
+    <h2>Candidate C6: baseline for C7 (your review: not approved)</h2>
+    <p class="note">C6 is built from the C5 file. C5 and every earlier candidate are kept unchanged, so going back is just picking C5 above. Your red-marked screenshots did not come through, so each item was found on C5 from your written list. Nothing outside the eight items was changed. This is still a prototype. It is not approved and is not in the game.</p>
+    <div class="tw"><table>
+      <tr><th>Your item</th><th>What was wrong on C5</th><th>What C6 does</th><th>Source</th></tr>
+      <tr><td>1 Windshield</td><td>Flat in plan. Its top corners sat 12 cm too far back and 15 cm too far outboard of the corners measured in both photos.</td><td>The pillars, header, roof front and glass move together onto the measured corners, with horizontal curvature (centre 5 cm ahead of the pillars) and a 2 cm crown. New glass with rounded corners, a black seal lapping pillars, roof edge and cowl, and two parked wipers, 22 in each.</td><td>Corners and crown: both photos. Curvature depth and wiper pivots: <strong>inferred</strong></td></tr>
+      <tr><td>2 Front flares</td><td>The flare's rear leg hung in free air below the body, with a see-through gap to the door.</td><td>The flare stays as traced. The fender's missing lower rear corner is restored under it, so the leg ends on body skin. Both sides.</td><td>Flare: photos. Corner behind it: <strong>inferred</strong></td></tr>
+      <tr><td>3 Roof and windshield trim</td><td>Roof lights 5 to 11 cm behind where both photos put them.</td><td>Roof lights moved onto their marks and seated on the roof. Trim parts: 0 open edges, 0 floating pieces.</td><td>Both photos</td></tr>
+      <tr><td>4 Cab to camper shell</td><td>A full-width black part filled the gap and ran 25 mm into the cab glass.</td><td>Removed. Cab and shell are separate again. The shell seat is unchanged (0.6 to 2.5 mm to the rails). A small third brake light sits on the cab back.</td><td>Measured on the model</td></tr>
+      <tr><td>5 Headlight area</td><td>Old fascia corner 4 to 8 cm ahead of the bumper; a slot under each lamp looking 25 cm into the body; an open pocket between lamp and flare; the hidden lamp housing 2 cm into the fender top.</td><td>Fascia corner pulled behind the bumper. The bumper deck now rises to the lamp bottom, and a fender panel closes the pocket. The housing is lowered (20 mm to about 6 mm). No decorative pieces were added.</td><td>Lamp outline: photos. Panel shapes: <strong>inferred</strong></td></tr>
+      <tr><td>6 Side mirrors</td><td>The arms met the door 11 cm too high, and the head was the wrong shape.</td><td>Rebuilt from four points traced in both photos: arm roots on the door, and the head's inner corners. Two arms, door foot, two glass panels and amber strips. Both sides.</td><td>Both photos. Head depth: <strong>inferred</strong></td></tr>
+    </table></div>
+    <div class="tw"><table>
+      <tr><th>Check (same tools on both)</th><th>C5</th><th>C6</th></tr>
+      <tr><td>Photo A outline overlap (IoU)</td><td>0.927</td><td>0.927</td></tr>
+      <tr><td>Landmark distance, median (78 two-photo marks)</td><td>0.80 cm</td><td>0.85 cm</td></tr>
+      <tr><td>Two-photo landmarks over 10 cm</td><td>10</td><td><strong>6</strong></td></tr>
+      <tr><td>Roof lights / windshield top corner</td><td>7 to 11 cm / 6.2 cm</td><td><strong>1.1 to 1.7 cm / 0.8 cm</strong></td></tr>
+      <tr><td>Open edges / inverted parts</td><td>0 / 0</td><td>0 / 0</td></tr>
+      <tr><td>Overlaps deeper than 12 mm</td><td>3</td><td>1 (exhaust into underside, not on your list, left alone)</td></tr>
+      <tr><td>Triangles: full detail / game LOD0</td><td>142,248 / 49,857</td><td>160,992 / 48,798 (the game's loader accepts it; not released)</td></tr>
+    </table></div>
+    <p class="note">The overlap check now tests each pair of parts both ways. That is why C5 shows 3 deep overlaps here: they were already there, but the old one-way check missed them. <strong>Still uncertain:</strong> how far the windshield centre sits forward (the photos fit 0 to 10 cm, and I used 5 cm); the wiper pivots; the hidden panel shapes. A short trim end at each A-pillar top is still visible, as on C5. If your red marks point elsewhere, that part is still open.</p>
+    <figure><img src="img/c6_ovA.jpg" alt="Photo A, C5 and C6 over it" loading="lazy"><figcaption>Photo A: the photo, C5 over it, C6 over it, all through the same solved camera. Watch the windshield top corner, A-pillar, wipers, mirror and roof lights.</figcaption></figure>
+    <figure><img src="img/c6_ovB.jpg" alt="Photo B, C5 and C6 over it" loading="lazy"><figcaption>Photo B, driver side: the same comparison.</figcaption></figure>
+    <figure><img src="img/c6_v_front.jpg" alt="Front: C5 and C6" loading="lazy"><figcaption>Front: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_v_front34.jpg" alt="Front 3/4: C5 and C6" loading="lazy"><figcaption>Front 3/4: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_v_side.jpg" alt="Side: C5 and C6" loading="lazy"><figcaption>Side: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_v_rear34.jpg" alt="Rear 3/4: C5 and C6" loading="lazy"><figcaption>Rear 3/4: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_v_top.jpg" alt="Top: C5 and C6" loading="lazy"><figcaption>Top: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_ws_front.jpg" alt="Windshield from the front: C5 and C6" loading="lazy"><figcaption>Windshield from the front: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_ws_34_R.jpg" alt="Windshield, passenger 3/4: C5 and C6" loading="lazy"><figcaption>Windshield, passenger 3/4: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_ws_34_L.jpg" alt="Windshield, driver 3/4: C5 and C6" loading="lazy"><figcaption>Windshield, driver 3/4: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_ws_top.jpg" alt="Windshield from above (horizontal curvature): C5 and C6" loading="lazy"><figcaption>Windshield from above (horizontal curvature): C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_apillar_R.jpg" alt="A-pillar top and door frame: C5 and C6" loading="lazy"><figcaption>A-pillar top and door frame: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_roof_R.jpg" alt="Roof edge and roof lights: C5 and C6" loading="lazy"><figcaption>Roof edge and roof lights: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_cab_shell_R.jpg" alt="Cab to shell gap, passenger side: C5 and C6" loading="lazy"><figcaption>Cab to shell gap, passenger side: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_cab_shell_top.jpg" alt="Cab to shell gap from above: C5 and C6" loading="lazy"><figcaption>Cab to shell gap from above: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_flare_R_rear.jpg" alt="Passenger front flare rear end: C5 and C6" loading="lazy"><figcaption>Passenger front flare rear end: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_flare_L_rear.jpg" alt="Driver front flare rear end: C5 and C6" loading="lazy"><figcaption>Driver front flare rear end: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_mirror_R.jpg" alt="Passenger mirror: C5 and C6" loading="lazy"><figcaption>Passenger mirror: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_mirror_L.jpg" alt="Driver mirror: C5 and C6" loading="lazy"><figcaption>Driver mirror: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_mirror_R_back.jpg" alt="Passenger mirror from behind: C5 and C6" loading="lazy"><figcaption>Passenger mirror from behind: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_lamp_low_R.jpg" alt="Under the passenger headlight: C5 and C6" loading="lazy"><figcaption>Under the passenger headlight: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_lamp_low_L.jpg" alt="Under the driver headlight: C5 and C6" loading="lazy"><figcaption>Under the driver headlight: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_lamp_top_R.jpg" alt="Headlight, hood and fender from above: C5 and C6" loading="lazy"><figcaption>Headlight, hood and fender from above: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+    <figure><img src="img/c6_lamp_R.jpg" alt="Passenger headlight: C5 and C6" loading="lazy"><figcaption>Passenger headlight: C5 (left) and C6 (right), clay on top and wire below, one fixed camera.</figcaption></figure>
+  </section>
+
+  <section class="card">
+    <h2>Candidate C5: baseline for C6 (your review: very close, not approved)</h2>
+    <p class="note">You rejected C4 because it was drifting toward a generic off-road SUV. C5 starts again from <strong>Candidate C Cleaned</strong>. C4 is kept, unchanged, only for comparison. The hood, grille, cab, windshield, wheelbase, wheels, fender contours and bed are locked: they are the Cleaned parts. Only the headlights, the bumper and bull-bar hoop, the fender corner around each lamp, and the shell seat changed. Every new shape comes from points picked on your two photos and solved through the same cameras that placed the 58 marks.</p>
+    <div class="tw"><table>
+      <tr><th>Check</th><th>Cleaned</th><th>C4 (rejected)</th><th>C5</th></tr>
+      <tr><td>Photo A outline overlap (IoU)</td><td>0.894</td><td>0.892</td><td><strong>0.927</strong></td></tr>
+      <tr><td>Landmark distance, median (78 two-photo marks)</td><td>1.8 cm</td><td>1.8 cm</td><td><strong>0.8 cm</strong></td></tr>
+      <tr><td>Landmarks over 10 cm</td><td>8</td><td>8</td><td>10: the same 8, plus the headlamp outer-top mark on each side, which was picked on the wrong edge in photo B (explained below)</td></tr>
+      <tr><td>Grille surround depth</td><td>as photo</td><td>deepened 16 cm</td><td>Cleaned, unchanged</td></tr>
+      <tr><td>Open edges / inverted parts / overlaps over 12 mm</td><td>0 / 0 / 0</td><td>0 / 0 / 0</td><td>0 / 0 / 0</td></tr>
+      <tr><td>Triangles, full detail</td><td>134,636</td><td>148,928</td><td>142,248</td></tr>
+      <tr><td>Game LOD0 / LOD1 / LOD2</td><td>49,831 / 28,482 / 13,592</td><td>49,927 / 31,677 / 15,591</td><td>49,857 / 29,569 / 14,176 (loader: no flags, about 0.2 s)</td></tr>
+    </table></div>
+    <div class="tw"><table>
+      <tr><th>Changed component</th><th>Why it is more accurate</th><th>Source</th></tr>
+      <tr><td>Headlights</td><td>No box. Each lamp is a surface stretched over its real outline: inner edge, top, outer corner and bottom were picked in both photos and triangulated. Inside: the C-shaped LED guide open toward the grille, the upper projector, the LED bar with fins, the lower reflector, the tabs and the amber marker, all at their photo positions. The left lamp is an exact mirror.</td><td>Outline: two photos. Internals: photo A on the lamp face. Internal depth: <strong>inferred</strong></td></tr>
+      <tr><td>Headlamp mark error</td><td>The earlier photo B pick for "headlamp outer top" sat on the lamp's inner edge. The traced outer corner (the C guide's corner) fits both photos, so that one old mark now reads 14.8 cm. Every other landmark is the same or better.</td><td>Both photos</td></tr>
+      <tr><td>Fender corner around the lamp</td><td>The old game-body shards above and beside the lamp are cut on the lamp's traced rear edge. A short paint return closes the gap, and the fender tops stop at the hood shut line. The fender's outside contour is not moved.</td><td>Traced edge; return depth <strong>inferred</strong></td></tr>
+      <tr><td>Bumper</td><td>Rebuilt to your plate bumper's outline: top edge, slotted upper strip, fog-light recess, lower plate, bottom edge, end box and wing side, and the raised centre plate. The outer corner (x 1.17 m) is measured in both photos. The old bumper sat high and stopped short of the corner.</td><td>Outline: photos. Plan sweep (how far the centre sits forward) and recess depth: <strong>inferred</strong></td></tr>
+      <tr><td>Bull-bar hoop</td><td>Base traced on the bumper; top corner measured in both photos.</td><td>Photos</td></tr>
+      <tr><td>Shell seat (kept from C4)</td><td>Shell-to-rail gap 0.6–2.5 mm instead of 5.0–11.2 mm. Only the bottom 12 cm of the shell moves. Cab clearance (about 5.3 cm) and shell size are unchanged.</td><td>Measured on the model</td></tr>
+      <tr><td>Grille, hood, cab, wheels, bed</td><td>Unchanged from Cleaned. The grille outline already matched photo A, so C4's 16 cm deepening was removed.</td><td>Locked</td></tr>
+    </table></div>
+    <p class="note"><strong>Unresolved, not invented:</strong> the depth of the lamp internals; how far the bumper centre sits forward (the photos show it from the sides only); the shell's rear end; the rear duals; the wheel-well liners. In clay, the bumper's top deck reads as one flat shelf and the lamp's inner bezel shows a small dark slot. Draw calls rose to 132 because of the lamp sub-parts; merging them by material at release would bring that back near 95.</p>
+    <figure><img src="img/c5_front_photoA.jpg" alt="Photo A front crop with Cleaned, C4 and C5 over it" loading="lazy"><figcaption>Photo A, front: the photo, then Cleaned, C4 and C5 laid over it through the same solved camera.</figcaption></figure>
+    <figure><img src="img/c5_front_photoB.jpg" alt="Photo B front crop with Cleaned, C4 and C5 over it" loading="lazy"><figcaption>Photo B, front: the same comparison from the driver side.</figcaption></figure>
+    <figure><img src="img/c5_v_front.jpg" alt="Front view: Cleaned, C4, C5" loading="lazy"><figcaption>Front: Cleaned, C4, C5 through one fixed camera (left to right).</figcaption></figure>
+    <figure><img src="img/c5_v_front34.jpg" alt="Front 3/4 view: Cleaned, C4, C5" loading="lazy"><figcaption>Front 3/4: Cleaned, C4, C5 through one fixed camera (left to right).</figcaption></figure>
+    <figure><img src="img/c5_v_side.jpg" alt="Side view: Cleaned, C4, C5" loading="lazy"><figcaption>Side: Cleaned, C4, C5 through one fixed camera (left to right).</figcaption></figure>
+    <figure><img src="img/c5_v_rear34.jpg" alt="Rear 3/4 view: Cleaned, C4, C5" loading="lazy"><figcaption>Rear 3/4: Cleaned, C4, C5 through one fixed camera (left to right).</figcaption></figure>
+    <figure><img src="img/c5_v_top.jpg" alt="Top view: Cleaned, C4, C5" loading="lazy"><figcaption>Top: Cleaned, C4, C5 through one fixed camera (left to right).</figcaption></figure>
+    <figure><img src="img/c5_lamp_R.jpg" alt="Passenger headlight: Cleaned, C4, C5" loading="lazy"><figcaption>Passenger headlight: Cleaned, C4, C5.</figcaption></figure>
+    <figure><img src="img/c5_lamp_L.jpg" alt="Driver headlight: Cleaned, C4, C5" loading="lazy"><figcaption>Driver headlight: Cleaned, C4, C5.</figcaption></figure>
+    <figure><img src="img/c5_bumper.jpg" alt="Bumper: Cleaned, C4, C5" loading="lazy"><figcaption>Bumper: Cleaned, C4, C5.</figcaption></figure>
+    <figure><img src="img/c5_grille.jpg" alt="Grille: Cleaned, C4, C5" loading="lazy"><figcaption>Grille: Cleaned, C4, C5.</figcaption></figure>
+    <figure><img src="img/c5_front_corner.jpg" alt="Driver front corner: Cleaned, C4, C5" loading="lazy"><figcaption>Driver front corner: Cleaned, C4, C5.</figcaption></figure>
+    <figure><img src="img/c5_rail_R.jpg" alt="Shell on the passenger bed rail: Cleaned, C4, C5" loading="lazy"><figcaption>Shell on the passenger bed rail: Cleaned, C4, C5.</figcaption></figure>
+    <figure><img src="img/c5_shell_top.jpg" alt="Shell from above: Cleaned, C4, C5" loading="lazy"><figcaption>Shell from above: Cleaned, C4, C5.</figcaption></figure>
+    <figure><img src="img/c5_lamps_nolens.jpg" alt="C5 headlights with lens hidden" loading="lazy"><figcaption>C5 front with the clear lenses hidden so the lamp internals show.</figcaption></figure>
+    <figure><img src="img/c5_photoA.jpg" alt="C5 through photo A camera" loading="lazy"><figcaption>C5 through photo A's solved camera (IoU 0.927).</figcaption></figure>
+  </section>
+
+  <section class="card">
+    <h2>Candidate C4: rejected by the owner, kept for comparison only</h2>
+    <p class="note">C4 is a separate version. Candidate C Cleaned is kept unchanged as the rollback, and you can pick it in the model list. Proportions did not move: the landmark median is still 1.8 cm (p90 9.49 cm, 8 of 78 over 10 cm), and the photo A outline overlap is 0.892 (Cleaned: 0.894). Each sheet shows Cleaned on the left and C4 on the right, clay on top and wireframe below.</p>
+    <div class="tw"><table>
+      <tr><th>Area</th><th>Cleaned</th><th>C4</th><th>Source</th></tr>
+      <tr><td>Headlights</td><td>Flat black slab with two round blanks</td><td>Your aftermarket projector lamp: smoked housing, clear lens, C-shaped LED guide open toward the grille, upper projector in a chrome ring, full-width LED bar with fins, lower reflector, two chrome tabs, and a side wrap with amber marker up to the fender crease. Left is an exact mirror of right. Every piece is a separate part.</td><td>Outline and crease: marks. Internals: photo A pixels. Internal depth: <strong>inferred</strong></td></tr>
+      <tr><td>Lamp placement</td><td>Flush with the grille face</td><td>Inner edge 14 cm behind the grille face, on the photo A camera ray. The grille surround now runs back to meet it, and the fender tops stop at the lamp top with a 6 mm shut line.</td><td>Mark + photo ray</td></tr>
+      <tr><td>Shell on bed rails</td><td>Gap 5.0–11.2 mm</td><td>Gap 0.6–2.5 mm (52 samples). Only the shell's bottom 12 cm moved, so the roof, windows and side line are unchanged. Cab clearance about 5.3 cm, the same as before.</td><td>Measured on the model</td></tr>
+      <tr><td>Bevels</td><td>Hard hull edges</td><td>Mirror heads r 14 mm, scoop r 8 mm, lamp housing r 6 mm. Normals split at 32°/40°, so body lines stay crisp. No smoothing on the body.</td><td>-</td></tr>
+      <tr><td>Mesh audit</td><td>0 open edges, 0 inverted, 0 deep overlaps</td><td>The same: 0 / 0 / 0. 75 non-manifold edges (the same explained exceptions), 12 needle slivers.</td><td>mesh_audit.py</td></tr>
+      <tr><td>Game LOD0</td><td>49,831 tris, 95 draw calls, 1.00 MB</td><td>49,927 tris, 125 draw calls, 1.05 MB. car-game's loader accepts it with no flags (about 0.19 s). Nothing was swapped.</td><td>game_loader_check (read-only)</td></tr>
+    </table></div>
+    <p class="note"><strong>Still not right:</strong> the lamp internals are simple blocks. In clay, the side wrap and amber marker read as flat plates. The jagged fender and hood-corner pieces above the lamp come from the old body; they were already in Cleaned and are not fixed here. The shell's rear end stops 2–4 cm short of the bed end; neither photo shows it, so it is <strong>inferred</strong> and was left alone.</p>
+    <figure><img src="img/c4_photoA_lamp.jpg" alt="Photo A headlight beside Cleaned, C4 and C4 with lens hidden" loading="lazy"><figcaption>Headlight through photo A's camera: the photo, Cleaned, C4, and C4 with the clear lens hidden so the internals show.</figcaption></figure>
+    <figure><img src="img/c4_lamps_front.jpg" alt="Front view of both headlights, lens hidden" loading="lazy"><figcaption>Front close-up of both headlights (lens hidden).</figcaption></figure>
+    <figure><img src="img/c4_lamp_R.jpg" alt="Passenger headlight close-up" loading="lazy"><figcaption>Passenger headlight (lens hidden).</figcaption></figure>
+    <figure><img src="img/c4_lamp_L.jpg" alt="Driver headlight close-up" loading="lazy"><figcaption>Driver headlight (lens hidden): mirrored, with the C open toward the grille.</figcaption></figure>
+    <figure><img src="img/c4_front34_R.jpg" alt="Right front three-quarter" loading="lazy"><figcaption>Right front 3/4.</figcaption></figure>
+    <figure><img src="img/c4_front34_L.jpg" alt="Left front three-quarter" loading="lazy"><figcaption>Left front 3/4.</figcaption></figure>
+    <figure><img src="img/c4_rail_R.jpg" alt="Passenger shell rail close-up" loading="lazy"><figcaption>Passenger shell rail on the bed rail.</figcaption></figure>
+    <figure><img src="img/c4_rail_L.jpg" alt="Driver shell rail close-up" loading="lazy"><figcaption>Driver shell rail on the bed rail.</figcaption></figure>
+    <figure><img src="img/c4_shell_front.jpg" alt="Shell front lower corner behind the cab" loading="lazy"><figcaption>Shell front lower corner and the transition behind the cab.</figcaption></figure>
+    <figure><img src="img/c4_shell_top.jpg" alt="Top view of the shell on the bed" loading="lazy"><figcaption>Top view: shell-to-bed alignment.</figcaption></figure>
+    <figure><img src="img/c4_rear34.jpg" alt="Rear three-quarter" loading="lazy"><figcaption>Rear 3/4 (the back is <strong>inferred</strong>: neither photo shows it).</figcaption></figure>
+    <figure><img src="img/c4_hood.jpg" alt="Hood and grille" loading="lazy"><figcaption>Hood and grille interfaces.</figcaption></figure>
+    <figure><img src="img/c4_photoA.jpg" alt="C4 through photo A camera" loading="lazy"><figcaption>C4 in clay through photo A's solved camera (IoU 0.892).</figcaption></figure>
+  </section>
+
+  <section class="card">
+    <h2>Cleanup pass: what changed (same truck, no redesign)</h2>
+    <p class="note">Proportions are unchanged: landmark median 1.8 cm (p90 9.6 → 9.5 cm, 8 of 78 over 10 cm, as before), photo A outline IoU 0.894 as before. Each sheet below shows four rows: before clay, after clay, before wireframe, after wireframe. No materials anywhere in these checks.</p>
+    <div class="tw"><table>
+      <tr><th>Automated audit (every part)</th><th>Before</th><th>After</th></tr>
+      <tr><td>Open boundary edges (loops)</td><td class="mono">739 (22)</td><td class="mono">0 (0)</td></tr>
+      <tr><td>Non-manifold edges</td><td class="mono">1,304</td><td class="mono">75 (rear-wheel dish touching hub, body cut corners)</td></tr>
+      <tr><td>Zero-area faces</td><td class="mono">1,344</td><td class="mono">24 needle slivers (badges, lamp lenses)</td></tr>
+      <tr><td>Closed parts with inverted normals</td><td class="mono">10</td><td class="mono">0</td></tr>
+      <tr><td>Intersections deeper than 12 mm</td><td class="mono">2</td><td class="mono">0 (2 seated contacts, 2 mm and 10.8 mm)</td></tr>
+    </table></div>
+    <div class="tw"><table>
+      <tr><th>Interface</th><th>Defect</th><th>Repair</th></tr>
+      <tr><td>Hood to fenders</td><td>15–20 cm open strip into the engine bay</td><td>New fender-top panels on both sides, 5 mm shut line at the hood</td></tr>
+      <tr><td>Hood to grille</td><td>Open slot above the grille surround</td><td>New shroud panel from the surround top to under the hood lip</td></tr>
+      <tr><td>Hood front</td><td>Folded lip, shards and crumple at front right</td><td>Hood re-skinned from its own photo-fitted surface (heights within 1–6 mm), crisp outline</td></tr>
+      <tr><td>Headlamp to fender</td><td>Lamp corner 4 cm proud of the fender, read as a slab</td><td>Corner flush at x 1.00 (mark 1.037 ± 0.056); housing tucks inside the fender</td></tr>
+      <tr><td>Rear dually fenders and arches</td><td>Paper-thin open sheets</td><td>Real thickness with crisp lips (fenders 12 mm, body 8 mm, glass 5 mm)</td></tr>
+      <tr><td>Rear wheel wells</td><td>Looking up through the arch showed the frame</td><td>Well liners (inferred: hidden in both photos)</td></tr>
+      <tr><td>Bumper to body, shell to bed</td><td>Tailgate trim strip buried 26 mm in the rear bumper; shell rear window 2 cm inside the shell</td><td>Buried strip removed; window moved onto the surface</td></tr>
+      <tr><td>Windshield to roof</td><td>No gap, step or intersection found</td><td>Unchanged</td></tr>
+    </table></div>
+    <figure><img src="img/cl_front_corner.jpg" alt="Before and after: front corner and headlamp, clay and wireframe" loading="lazy"><figcaption>Front corner and headlamp.</figcaption></figure>
+    <figure><img src="img/cl_hood.jpg" alt="Before and after: hood and grille, clay and wireframe" loading="lazy"><figcaption>Hood and grille.</figcaption></figure>
+    <figure><img src="img/cl_bumper.jpg" alt="Before and after: bumper and roof, clay and wireframe" loading="lazy"><figcaption>Bumper and roof.</figcaption></figure>
+    <figure><img src="img/cl_shell.jpg" alt="Before and after: camper shell and rear wheel arch, clay and wireframe" loading="lazy"><figcaption>Camper shell and rear wheel arch with the duals.</figcaption></figure>
+    <figure><img src="img/cl_photoA.jpg" alt="Cleaned candidate C over photo A" loading="lazy"><figcaption>Cleaned candidate C in clay through photo A's solved camera.</figcaption></figure>
+  </section>
+
+  <section class="card">
+    <h2>Why both earlier models were rejected (shown, not assumed)</h2>
+    <div class="tw"><table>
+      <tr><th>Model</th><th>Defect</th><th>Demonstrated source</th></tr>
+      <tr><td>Game asset (sha ebd267)</td><td>Clean but wrong truck: too tall, huge tyres, long wheelbase, generic grille and round lamps</td><td>Parametric build whose blueprint numbers were read off the AI reference sheet and scaled to <em>2023</em> F-350 figures (6.76 m, 4.47 m). 2013 crew cab long-bed DRW is 6.68 m, 4.368 m wheelbase. The sheet drew a lifted truck on 1.01 m tyres. Smoothing is not the cause.</td></tr>
+      <tr><td>Hunyuan3D (melted)</td><td>Soft, lumpy surfaces with no crisp edges</td><td>Already present in the raw generator output before any of our processing (clay renders of raw vs processed are identical).</td></tr>
+      <tr><td>TRELLIS.2</td><td>Crisp where the photo shows; collapsed rear duals, slumped shell, wavy hidden side</td><td>Single-view generation invents unseen surfaces; the output was 25 % too short and had to be stretched ×1.34. Re-meshing and smoothing (approach A) changed no measurement.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>Game asset vs your photos</h2>
+    <div class="tw"><table id="dims"><tr><th>Dimension</th><th class="num">Game</th><th class="num">Photo</th><th class="num">Difference</th><th>Photo value source</th></tr></table></div>
+    <p class="note">Heights are above the front hub centre, z from the front axle. "Two photos" = marked in both photos and triangulated; one-photo values carry larger uncertainty.</p>
+  </section>
+
+  <section class="card">
+    <h2>Approaches compared on the same checks</h2>
+    <div class="tw"><table>
+      <tr><th>Model</th><th class="num">Landmark median</th><th class="num">90th pct</th><th class="num">Misses &gt; 10 cm</th><th class="num">Photo A outline overlap</th><th>Mesh</th></tr>
+      <tr><td>Current game asset</td><td class="num">5.4 cm</td><td class="num">12.4 cm</td><td class="num pos">19 / 78</td><td class="num">0.801</td><td>clean, generic parts</td></tr>
+      <tr><td>Hunyuan raw</td><td class="num">9.1 cm</td><td class="num">16.8 cm</td><td class="num pos">30 / 78</td><td class="num">0.830</td><td>melted</td></tr>
+      <tr><td>TRELLIS.2</td><td class="num">5.0 cm</td><td class="num">22.4 cm</td><td class="num pos">27 / 78</td><td class="num">0.850</td><td>wavy hidden side</td></tr>
+      <tr><td>A: TRELLIS.2 remeshed</td><td class="num">5.0 cm</td><td class="num">22.4 cm</td><td class="num pos">27 / 78</td><td class="num">—</td><td>same shape, same defects</td></tr>
+      <tr><td>B: game parts warped</td><td class="num">3.3 cm</td><td class="num">9.9 cm</td><td class="num">8 / 78</td><td class="num">0.905</td><td>clean, still generic front and wheels</td></tr>
+      <tr><td><strong>C: B + photo-built parts</strong></td><td class="num good">1.8 cm</td><td class="num">9.6 cm</td><td class="num">8 / 78</td><td class="num">0.894</td><td>clean, editable, named parts</td></tr>
+      <tr><td>G3 landmark assembly (reference)</td><td class="num">0.6 cm</td><td class="num">6.7 cm</td><td class="num">2 / 78</td><td class="num">0.899</td><td>built from these landmarks, so its score is circular; crude surfaces</td></tr>
+    </table></div>
+    <p class="note">Landmark distance = nearest model surface to each of the 39 landmarks seen in both photos, on both sides (78 checks). It forgives a feature that is in the wrong place on a nearby surface, so it is a floor, not the whole story: read it with the overlays below. Photo B has no cut-out, so it has no outline score.</p>
+  </section>
+
+  <section class="card figs">
+    <h2>Photo QC: clay through each photo's solved camera</h2>
+    <figure><img src="img/c_photoA.jpg" alt="Candidate C clay over photo A" loading="lazy"><figcaption>Candidate C over photo A. Cyan = landmarks marked on the real photo, red = model outline, green = photo outline.</figcaption></figure>
+    <figure><img src="img/c_front_vs_photo.jpg" alt="Front close-up: photo A and candidate C" loading="lazy"><figcaption>Front close-up, same camera: the remaining gaps are listed under "Still wrong".</figcaption></figure>
+    <figure><img src="img/c_photoB.jpg" alt="Candidate C clay over photo B" loading="lazy"><figcaption>Candidate C over photo B (2026: no shell, black wheels, so the shell and wheels are expected to differ here).</figcaption></figure>
+    <figure><img src="img/game_photoA.jpg" alt="Current game asset over photo A" loading="lazy"><figcaption>Before: current game asset over photo A.</figcaption></figure>
+    <figure><img src="img/game_photoB.jpg" alt="Current game asset over photo B" loading="lazy"><figcaption>Before: current game asset over photo B.</figcaption></figure>
+    <figure><img src="img/t2_photoB.jpg" alt="TRELLIS.2 over photo B" loading="lazy"><figcaption>TRELLIS.2 (made from photo A) seen from the driver side it never saw.</figcaption></figure>
+    <figure><img src="img/c_7view.jpg" alt="Candidate C seven views" loading="lazy"><figcaption>Candidate C, seven clay views: front, rear, driver, passenger, top, front 3/4, rear 3/4.</figcaption></figure>
+    <figure><img src="img/c_close.jpg" alt="Candidate C close-ups" loading="lazy"><figcaption>Close-ups: grille, headlamp, hood, door side, front arch, rear duals, shell, roof.</figcaption></figure>
+    <figure><img src="img/all_close.jpg" alt="Close-ups of every model" loading="lazy"><figcaption>Same close-ups for every earlier model (game, Hunyuan raw, Hunyuan processed, TRELLIS.2, G3).</figcaption></figure>
+    <figure><img src="img/approachA.jpg" alt="Approach A result" loading="lazy"><figcaption>Approach A: re-meshing TRELLIS.2 does not bring back the duals or straighten the shell.</figcaption></figure>
+  </section>
+
+  <section class="card">
+    <h2>Still wrong (Cleaned list; C4 fixed the lamp slab and lens items)</h2>
+    <ul class="note" style="max-width:none">
+      <li>Small fold where the right fender-top panel drops to the headlamp top (headlamp close-up).</li>
+      <li>Headlamp lenses are a faceted patch: outline and placement follow the marks, the lens shape and inner detail are approximate.</li>
+      <li>Front fender sides between headlamp and arch still come from the old game body.</li>
+      <li>Hood scoop is a simple wedge; louvres are raised slots, not the real vented scoops.</li>
+      <li>Tow mirrors, doors, windows, cab and shell keep the game shapes (re-proportioned): window outlines and the shell's side windows are not yet matched to the photos.</li>
+      <li>Lettering (SUPER DUTY, F-350, Powerstroke) and the grille mesh are not modelled; they belong in textures.</li>
+      <li>Rear duals and the cab back, shell back, bed floor and underside are not visible in either photo: their shapes are inferred, not measured.</li>
+      <li>Rear duals and well liners: 35 non-manifold edges per rear wheel where the outer dish touches the hub face inside the wheel (zero gap, not visible).</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Game readiness (candidate LOD0, checked with the game's own loader, read-only)</h2>
+    <div class="tw"><table>
+      <tr><th>Check</th><th>Result</th></tr>
+      <tr><td>Triangles</td><td class="mono">C4: LOD0 49,927 · LOD1 31,677 · LOD2 15,591 (loader: no flags). Cleaned: LOD0 49,831 · LOD1 28,482 · LOD2 13,592 (budget 50,000). Baseline was 47,705 · 23,458 · 12,407</td></tr>
+      <tr><td>Wheel nodes</td><td class="mono">wheel_FL/FR/RL/RR, origins at centres, both rear tyres in one node; each ≤ 6,412 tris (game cap 7,000)</td></tr>
+      <tr><td>Node names</td><td class="mono">only the four wheel nodes match /wheel/ (the new well liners are named well_liner_* so the game does not spin them)</td></tr>
+      <tr><td>Frame</td><td class="mono">Y up, metres, front −Z, ground y = 0; file 0.9 MB</td></tr>
+      <tr><td>Game loader fit</td><td class="mono">accepted, no flags (scale 1.005 to the entry's 6.76 m). Current asset: flagged "W 2.92 m is 20 % over the 2.44 m target"</td></tr>
+      <tr><td>Axles</td><td class="mono">wheelbase 4.379 m, front track 1.90 m, tyre radius 0.405 m (game entry still says r 0.5, axles −2.09 / 2.15: game-side change, not made)</td></tr>
+    </table></div>
+  </section>
+
+  <section class="card">
+    <h2>Owner gates</h2>
+    <div class="tw"><table>
+      <tr><th>Gate</th><th>Question</th><th>Status</th></tr>
+      <tr><td>A · Design accuracy</td><td>Does C look like your truck in the photo comparisons?</td><td><span class="tag warn">Awaiting Edgar</span></td></tr>
+      <tr><td>B · Geometry</td><td>Panels, edges, tyres and duals in clay</td><td><span class="tag warn">Awaiting Edgar</span></td></tr>
+      <tr><td>C · Materials</td><td>Paint, glass, lights, trim, wheels (Materials toggle)</td><td><span class="tag warn">Awaiting Edgar</span></td></tr>
+      <tr><td>D · Game readiness</td><td>Swap into the game only after your approval</td><td><span class="tag warn">Not started: needs A–C</span></td></tr>
+    </table></div>
+  </section>
+</div>
+
+<style>select{max-width:100%}</style>
+<link rel="stylesheet" href="/mf-mobile.css"><script src="/mf-mobile.js" defer></script>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+// Hosted app: AI meshes ship without surface normals; without them most phone GPUs light every pixel black.
+function mfFixNormals(root){root.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();});return root;}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+
+
+const DIMS=[['Wheelbase (m)',4.509,4.379,'published 172.4 in'],['Tyre radius',0.505,0.405,'photo A tyre top/bottom'],['Hood front edge',1.110,0.888,'two photos'],['Grille top',1.105,0.781,'one photo + symmetry'],['Headlamp top',1.055,0.757,'two photos'],['Ford oval centre',0.760,0.584,'one photo'],['Windshield top',1.671,1.448,'two photos'],['Roof (cab lights)',1.720,1.539,'two photos'],['Shell roof',1.725,1.487,'one photo + assumption'],['Mirror head outer x',1.460,1.314,'two photos'],['Mirror head top',1.395,1.164,'two photos'],['Bull bar front z',-0.964,-1.049,'two photos'],['Taillight z',5.665,5.446,'one photo + assumption'],['Rear flare top',0.899,0.870,'two photos'],['Rear flare outer x',1.258,1.187,'two photos']];
+const dt=document.getElementById('dims');
+for(const [n,g,p,s] of DIMS){const d=(g-p)*100;const tr=document.createElement('tr');tr.innerHTML=`<td>${n}</td><td class="num">${g.toFixed(3)}</td><td class="num">${p.toFixed(3)}</td><td class="num ${Math.abs(d)>10?'pos':''}">${d>0?'+':''}${d.toFixed(1)} cm</td><td>${s}</td>`;dt.appendChild(tr);}
+
+const cv=document.getElementById('view'),st=document.getElementById('status');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(2,devicePixelRatio));
+R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(35,16/9,0.05,200);const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;
+const css=getComputedStyle(document.documentElement);const setBg=()=>{scene.background=new THREE.Color(css.getPropertyValue('--view').trim()||'#e7e6e1')};setBg();
+scene.add(new THREE.HemisphereLight(0xffffff,0x444444,1.1));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(5,8,-6);scene.add(sun);const fill=new THREE.DirectionalLight(0xffffff,0.7);fill.position.set(-6,3,5);scene.add(fill);
+const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const ground=new THREE.Mesh(new THREE.CircleGeometry(9,64),new THREE.MeshStandardMaterial({color:0x888888,roughness:1,transparent:true,opacity:.18}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+const CLAY=new THREE.MeshStandardMaterial({color:0x9c968c,roughness:.62,metalness:0});const SEL=new THREE.MeshStandardMaterial({color:0xd07a3a,roughness:.5});
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(cv);
+let root=null,mode='clay',wire=false,parts=[],sel=null;const cache={};
+const b64buf=t=>{const s=atob(t.trim());const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer;};
+async function load(id){
+  st.textContent='Loading '+id+'…';
+  if(!cache[id]){const r=await fetch('data/'+id+'.glb');if(!r.ok)throw new Error(id+': '+r.status);cache[id]=await new GLTFLoader().parseAsync(await r.arrayBuffer(),'');mfFixNormals(cache[id].scene);}
+  if(root)scene.remove(root);root=cache[id].scene.clone(true);
+  const box=new THREE.Box3().setFromObject(root);const c=box.getCenter(new THREE.Vector3());root.position.set(-c.x,-box.min.y,-c.z);scene.add(root);
+  parts=[];root.traverse(o=>{if(o.isMesh){o.userData.mat=o.userData.mat||o.material;o.userData.home=o.position.clone();o.userData.homeS=o.scale.clone();parts.push(o);}});
+  const groups={};for(const p of parts){const k=groupName(p);(groups[k]=groups[k]||[]).push(p);}
+  GROUPS=groups;buildList();applyMode();history=[];future=[];sel=null;showSel();
+  let tris=0;for(const p of parts)tris+=(p.geometry.index?p.geometry.index.count:p.geometry.attributes.position.count)/3;
+  st.textContent=`${id.replace(/_/g,' ')} · ${Object.keys(groups).length} parts · ${Math.round(tris).toLocaleString()} triangles`;
+  if(!loadedOnce){view('front34');loadedOnce=true;}
+  const _sv=document.getElementById('seamv');if(_sv&&_sv.value)seamView(_sv.value);
+}
+let GROUPS={},loadedOnce=false;
+function groupName(o){let n=o.name||'';let p=o;while(p&&p!==root){if(/^wheel_[FR][LR]$/.test(p.name))return p.name;p=p.parent;}
+  n=n.replace(/_[0-9a-f]{6}$/,'').replace(/_\d+$/,'');return n||'part';}
+function buildList(){const el=document.getElementById('parts');el.innerHTML='';for(const k of Object.keys(GROUPS).sort()){const d=document.createElement('div');d.dataset.k=k;d.innerHTML=`<span>${k}</span><span class="mono">${GROUPS[k].length}</span>`;d.onclick=()=>pick(k);el.appendChild(d);}}
+function applyMode(){for(const p of parts){let m=mode==='clay'?CLAY:p.userData.mat;if(sel&&GROUPS[sel].includes(p))m=SEL;p.material=m;}scene.traverse(o=>{if(o.material&&'wireframe' in o.material)o.material.wireframe=wire;});}
+function pick(k){sel=sel===k?null:k;applyMode();showSel();}
+const ex=document.getElementById('ex'),ey=document.getElementById('ey'),ez=document.getElementById('ez'),es=document.getElementById('es');
+function showSel(){document.querySelectorAll('#parts div').forEach(d=>d.classList.toggle('sel',d.dataset.k===sel));document.getElementById('selname').textContent=sel||'Pick a part';
+  const s=sel?state(sel):{x:0,y:0,z:0,s:100};ex.value=s.x;ey.value=s.y;ez.value=s.z;es.value=s.s;for(const [i,v] of [['vx',s.x],['vy',s.y],['vz',s.z],['vs',s.s]])document.getElementById(i).textContent=v;
+  [ex,ey,ez,es].forEach(i=>i.disabled=!sel);document.getElementById('selinfo').textContent=sel?GROUPS[sel].length+' mesh'+(GROUPS[sel].length>1?'es':''):'';}
+const EDITS={};const state=k=>EDITS[k]||{x:0,y:0,z:0,s:100};
+function applyEdit(k){const e=state(k);for(const p of GROUPS[k]||[]){p.position.copy(p.userData.home).add(new THREE.Vector3(e.x/100,e.y/100,e.z/100).applyQuaternion(p.parent.getWorldQuaternion(new THREE.Quaternion()).invert()));p.scale.copy(p.userData.homeS).multiplyScalar(e.s/100);}}
+let history=[],future=[];
+function commit(k,next){history.push({k,prev:{...state(k)}});future=[];EDITS[k]={...next};applyEdit(k);undoBtns();}
+function undoBtns(){document.getElementById('undo').disabled=!history.length;document.getElementById('redo').disabled=!future.length;}
+let dragStart=null;
+for(const [inp,key,out] of [[ex,'x','vx'],[ey,'y','vy'],[ez,'z','vz'],[es,'s','vs']]){
+  inp.addEventListener('pointerdown',()=>{if(sel)dragStart={...state(sel)};});
+  inp.addEventListener('input',()=>{if(!sel)return;EDITS[sel]={...state(sel),[key]:+inp.value};applyEdit(sel);document.getElementById(out).textContent=inp.value;});
+  inp.addEventListener('change',()=>{if(!sel)return;const now={...state(sel)};history.push({k:sel,prev:dragStart||{x:0,y:0,z:0,s:100}});future=[];dragStart=null;EDITS[sel]=now;undoBtns();});
+}
+document.getElementById('undo').onclick=()=>{const h=history.pop();if(!h)return;future.push({k:h.k,prev:{...state(h.k)}});EDITS[h.k]=h.prev;applyEdit(h.k);if(sel===h.k)showSel();undoBtns();};
+document.getElementById('redo').onclick=()=>{const f=future.pop();if(!f)return;history.push({k:f.k,prev:{...state(f.k)}});EDITS[f.k]=f.prev;applyEdit(f.k);if(sel===f.k)showSel();undoBtns();};
+document.getElementById('reset').onclick=()=>{if(sel)commit(sel,{x:0,y:0,z:0,s:100}),showSel();};
+const VKEY='f350fix.versions';const getV=()=>{try{return JSON.parse(localStorage.getItem(VKEY)||'[]')}catch(e){return []}};
+function listV(){const s=document.getElementById('versions');s.innerHTML='<option value="">Saved versions…</option>';getV().forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`v${i+1} · ${v.model} · ${new Date(v.at).toLocaleString()}`;s.appendChild(o);});}
+document.getElementById('save').onclick=()=>{const v=getV();v.push({at:Date.now(),model:document.getElementById('model').value,edits:JSON.parse(JSON.stringify(EDITS))});try{localStorage.setItem(VKEY,JSON.stringify(v));st.textContent='Saved version v'+v.length;}catch(e){st.textContent='This browser blocks saving; edits stay until you leave the page.';}listV();};
+document.getElementById('versions').onchange=async e=>{const v=getV()[+e.target.value];if(!v)return;document.getElementById('model').value=v.model;await load(v.model);for(const k in EDITS)delete EDITS[k];Object.assign(EDITS,v.edits);for(const k in EDITS)applyEdit(k);history=[];future=[];undoBtns();st.textContent='Restored '+e.target.selectedOptions[0].textContent;};
+listV();
+document.getElementById('model').onchange=e=>{if(e.target.value==='gt40_g6'){location.href='/workbench/gt40.html?model=gt40_g6_lod0';return;}if(e.target.value==='gt40_g5_real'){location.href='/workbench/gt40.html?model=gt40_g5_lod0';return;}if(e.target.value==='gt40_g4_photoreal'){location.href='/workbench/gt40.html?model=gt40_g4_lod0';return;}for(const k in EDITS)delete EDITS[k];load(e.target.value);};
+const tg=(id,fn)=>document.getElementById(id).onclick=fn;
+tg('clay',()=>{mode='clay';document.getElementById('clay').classList.add('on');document.getElementById('mats').classList.remove('on');applyMode();});
+tg('mats',()=>{mode='mats';document.getElementById('mats').classList.add('on');document.getElementById('clay').classList.remove('on');applyMode();});
+tg('wire',()=>{wire=!wire;document.getElementById('wire').classList.toggle('on',wire);applyMode();});
+function view(v){const P={front34:[5.2,2.6,-6.4],side:[9,1.4,0],front:[0,1.3,-10],rear:[0,1.6,10],top:[0.01,12,0]}[v];const _k=Math.max(1,(16/9)/cam.aspect);cam.position.set(P[0]*_k,0.9+(P[1]-0.9)*_k,P[2]*_k);/* hosted app: step back on tall phone screens so the whole truck fits */ctl.target.set(0,0.9,0);ctl.update();}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
+// named seam close-ups, truck record frame (x+ passenger, y up, z+ rear, front axle z=0), same cameras as the clay seam sheet
+const SEAMV={'C15: front 3/4 (as the photo)':[[3.45,1.24,-1.93],[0.35,0.60,0.30]],'C15: headlamp under the hood, passenger':[[1.55,1.05,-1.65],[0.80,0.70,-0.55]],'C15: grille and bumper, front':[[0.0,0.95,-3.6],[0.0,0.55,-0.8]],'C15: front flare and step bar, side':[[3.6,0.75,0.6],[1.0,0.35,0.6]],'C15: louvres and scoop from above':[[0.01,3.6,-0.2],[0.0,0.95,-0.2]],'C15: rear duals and flare':[[3.2,0.7,5.6],[1.0,0.30,4.38]],'C14: driver 3-way corner':[[-1.75,1.20,-1.55],[-0.86,0.80,-0.58]],'C14: passenger 3-way corner':[[1.75,1.20,-1.55],[0.86,0.80,-0.58]],'C14: front (as INTACT - FRONT)':[[0.0,1.20,-4.6],[0.0,0.95,-0.6]],'C14: side, shoulder and shut lines':[[-4.2,0.95,-0.05],[-0.9,0.85,-0.05]],'C14: hood from above':[[0.01,4.2,-0.15],[0.0,0.95,-0.15]],'C14: front 3/4':[[-2.3,1.75,-2.6],[-0.2,0.90,-0.15]],'C13: hood, driver corner':[[-1.75,1.40,-1.75],[-0.72,0.86,-0.40]],'C13: hood, passenger corner':[[1.75,1.40,-1.75],[0.72,0.86,-0.40]],'C13: hood front':[[0.0,1.30,-2.7],[0.0,0.88,-0.45]],'C13: rear arch, side':[[3.2,0.55,4.38],[1.0,0.35,4.38]],'C13: rear arch, close':[[2.1,0.95,3.55],[1.05,0.42,4.30]],'C13: rear arch, 3/4':[[3.0,0.6,6.4],[1.0,0.38,4.4]],'C12: front headlamps':[[0.0,1.05,-3.0],[0.0,0.78,-0.7]],'C12: windshield from above':[[0.0,3.1,-0.6],[0.0,1.2,0.85]],'C12: driver mirror, side':[[-2.6,1.2,0.95],[-1.0,1.05,0.85]],'C12: driver mirror, front':[[-1.35,1.3,-1.5],[-1.02,1.05,0.8]],'C12: hood':[[-2.0,1.9,-2.4],[-0.1,0.95,-0.2]],'C11: driver mirror and pillar':[[-1.75,1.35,0.05],[-1.0,1.1,0.85]],'C11: windshield and driver pillar':[[-1.5,1.75,-0.6],[-0.55,1.25,0.85]],'C11: full windshield from above':[[0.0,3.1,-0.6],[0.0,1.2,0.85]],'Headlamp, passenger':[[1.7,1.35,-1.7],[0.8,0.78,-0.55]],'Headlamp, driver':[[-1.7,1.35,-1.7],[-0.8,0.78,-0.55]],
+ 'Front bumper end, passenger':[[2.0,0.6,-2.2],[1.05,0.25,-0.75]],'Front bumper end, driver':[[-2.0,0.6,-2.2],[-1.05,0.25,-0.75]],
+ 'Hood (3/4)':[[-2.0,1.9,-2.4],[-0.1,0.95,-0.2]],'Windshield and cowl':[[0.0,1.9,-1.6],[0.0,1.05,0.6]],
+ 'A-pillar, driver':[[-1.9,1.7,0.25],[-0.86,1.33,1.0]],'A-pillar, passenger':[[1.9,1.7,0.25],[0.86,1.33,1.0]],
+ 'Roof corner, driver':[[-1.8,2.2,-0.2],[-0.8,1.45,1.1]],'Quarter glass, driver':[[-2.2,1.3,0.9],[-0.9,1.2,1.1]],
+ 'Quarter glass, passenger':[[2.2,1.3,0.9],[0.9,1.2,1.1]],'Mirror, driver':[[-1.6,1.25,0.2],[-1.05,0.98,0.78]],
+ 'Mirror, passenger':[[1.6,1.25,0.2],[1.05,0.98,0.78]],'Rocker and step, passenger':[[2.3,0.35,-0.2],[0.95,-0.02,1.8]]};
+const sv=document.getElementById('seamv');for(const k in SEAMV){const o=document.createElement('option');o.value=k;o.textContent=k;sv.appendChild(o);}
+function seamView(k){const v=SEAMV[k];if(!v||!root)return;const o=root.position;cam.position.set(v[0][0]+o.x,v[0][1]+o.y,v[0][2]+o.z);ctl.target.set(v[1][0]+o.x,v[1][1]+o.y,v[1][2]+o.z);ctl.update();}
+sv.onchange=()=>seamView(sv.value);
+document.getElementById('c7c10').onclick=()=>{const m=document.getElementById('model');const next=m.value==='candidate_c15'?'candidate_c14':'candidate_c15';m.value=next;for(const k in EDITS)delete EDITS[k];load(next);};
+
+const ray=new THREE.Raycaster();let down=null;
+cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return;const r=cv.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),cam);const h=ray.intersectObjects(parts,false)[0];if(h){const k=Object.keys(GROUPS).find(k=>GROUPS[k].includes(h.object));if(k){pick(k);document.querySelector(`#parts div[data-k="${k}"]`)?.scrollIntoView({block:'nearest'});}}});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTimeout(setBg,0)});
+(function loop(){requestAnimationFrame(loop);ctl.update();R.render(scene,cam);})();
+window.__mfView={camera:cam,controls:ctl,baseAspect:16/9,reset:()=>view('front34')}; // hosted app: phone controls (mf-mobile.js)
+size();const _q=new URLSearchParams(location.search).get('model');if(_q==='gt40_g6')location.replace('/workbench/gt40.html?model=gt40_g6_lod0');if(_q==='gt40_g5_real')location.replace('/workbench/gt40.html?model=gt40_g5_lod0');if(_q==='gt40_g4_photoreal')location.replace('/workbench/gt40.html?model=gt40_g4_lod0');const _start=_q&&[...document.getElementById('model').options].some(o=>o.value===_q)?_q:'candidate_c15';document.getElementById('model').value=_start;load(_start).catch(e=>st.textContent='Could not load the model: '+e.message);
+</script>
+
+</body></html>

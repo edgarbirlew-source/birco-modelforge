@@ -1,0 +1,61 @@
+[
+ {
+  "labels": [
+   "tom-qc",
+   "needs-cliff",
+   "owner-decision"
+  ],
+  "number": 72,
+  "title": "Live site now requires login, so Tom's QC can't check the deployed viewer or status page",
+  "updated_at": "2026-11-07T22:47:27Z"
+ },
+ {
+  "labels": [
+   "tom-qc",
+   "needs-cliff"
+  ],
+  "number": 70,
+  "title": "G7 F4: lumpy, wavy body surface in top and high 3/4 views",
+  "updated_at": "2026-11-07T20:59:40Z"
+ },
+ {
+  "labels": [
+   "tom-qc",
+   "needs-cliff",
+   "regression"
+  ],
+  "number": 68,
+  "title": "G7 F2: width fit to photos (74.8in vs 70.0in spec), breaks MF-R003",
+  "updated_at": "2026-11-07T20:59:39Z"
+ },
+ {
+  "labels": [
+   "tom-qc",
+   "needs-cliff",
+   "regression"
+  ],
+  "number": 67,
+  "title": "G7 F1: paint taken from photo pixels again (breaks G3 clean-paint rule)",
+  "updated_at": "2026-11-07T20:59:38Z"
+ },
+ {
+  "labels": [
+   "tom-qc",
+   "needs-cliff",
+   "needs-kathy",
+   "regression"
+  ],
+  "number": 66,
+  "title": "G7 F0: body drifted from Kathy's reference sheet (side outline 0.68 raw, 0.83 scaled)",
+  "updated_at": "2026-11-07T22:50:01Z"
+ },
+ {
+  "labels": [
+   "needs-cliff",
+   "needs-kathy"
+  ],
+  "number": 65,
+  "title": "ModelForge three-head operating system (Cliff / Kathy / Tom): read and confirm",
+  "updated_at": "2026-11-07T20:49:28Z"
+ }
+]

@@ -1,0 +1,265 @@
+{
+ "note": "G4 livery layout and palette from the photo projection (run4, the 8 primary photos); stripe width measured on the hood at the half level. Lets tests rebuild G4 without the photos.",
+ "palette": {
+  "white": [
+   240,
+   240,
+   236
+  ],
+  "black": [
+   20,
+   20,
+   22
+  ],
+  "dark_blue": [
+   24,
+   52,
+   120
+  ],
+  "blue": [
+   106,
+   181,
+   221
+  ],
+  "orange": [
+   250,
+   118,
+   28
+  ]
+ },
+ "palette_evidence": {
+  "white_clipped_fraction": 0.169,
+  "warning": null,
+  "black_level": [
+   3.5,
+   4.4,
+   0.7
+  ],
+  "measured_raw": {
+   "blue": [
+    84.9,
+    155.5,
+    215.6
+   ],
+   "orange": [
+    213.4,
+    108.2,
+    29.6
+   ],
+   "white": [
+    192.1,
+    206.3,
+    230.2
+   ]
+  },
+  "white_balance_gain": [
+   1.249,
+   1.163,
+   1.025
+  ],
+  "method": "black level removed; white-patch start, then per-channel gain from the roundel white to reference white (2 passes); median of the mid-tones (35th-75th brightness percentile) of each class"
+ },
+ "stripe_width": {
+  "zones_x_in": [
+   [
+    33,
+    44
+   ]
+  ],
+  "edge_level": 0.5,
+  "orange_fraction_by_abs_y": [
+   0.429,
+   0.654,
+   0.655,
+   0.661,
+   0.662,
+   0.646,
+   0.608,
+   0.522,
+   0.445,
+   0.362,
+   0.311,
+   0.256,
+   0.204,
+   0.151,
+   0.114,
+   0.072,
+   0.035,
+   0.005,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "stripe_level": 0.662,
+  "blue_level": 0.0,
+  "half_width_in": 5.05
+ },
+ "layout": {
+  "roundels": [
+   {
+    "center_in": [
+     7.07,
+     31.74,
+     17.24
+    ],
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "radius_in": 8.92,
+    "kind": "side",
+    "source": "mean of 2 projected door roundel(s), mirrored"
+   },
+   {
+    "center_in": [
+     7.07,
+     -31.74,
+     17.24
+    ],
+    "normal": [
+     0,
+     -1,
+     0
+    ],
+    "radius_in": 8.92,
+    "kind": "side",
+    "source": "mean of 2 projected door roundel(s), mirrored"
+   },
+   {
+    "center_in": [
+     52.88,
+     0.0,
+     26.31
+    ],
+    "normal": [
+     0.164,
+     -0.004,
+     0.987
+    ],
+    "radius_in": 7.77,
+    "kind": "top",
+    "area_sq_in": 189.5,
+    "white_fraction": 0.77,
+    "source": "projected (front lid), centred on the stripe"
+   },
+   {
+    "center_in": [
+     -60.0,
+     -20.0,
+     33.0
+    ],
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "radius_in": 6.5,
+    "kind": "top",
+    "source": "photo-grid reading of 05_rear / 04 (the projection saw the rear deck only at grazing angles)"
+   }
+  ],
+  "gulf": [
+   {
+    "center_in": [
+     31.5,
+     34.0,
+     22.0
+    ],
+    "radius_in": 3.6,
+    "source": "photo-grid reading of 03b: between the front arch and the door shut line (projected disc partly misclassified)"
+   },
+   {
+    "center_in": [
+     31.5,
+     -34.0,
+     22.0
+    ],
+    "radius_in": 3.6,
+    "source": "photo-grid reading of 03b: between the front arch and the door shut line (projected disc partly misclassified)"
+   }
+  ],
+  "stripe_half_width_in": 5.05,
+  "nose_front_boundary": {
+   "abs_y_in": [
+    1.0,
+    3.0,
+    5.0,
+    7.0,
+    9.0,
+    11.0,
+    13.0,
+    15.0,
+    17.0,
+    19.0,
+    21.0,
+    23.0,
+    25.0,
+    27.0,
+    29.0,
+    31.0,
+    33.0,
+    35.0
+   ],
+   "z_in": [
+    21.18,
+    21.5,
+    21.42,
+    17.13,
+    15.44,
+    15.16,
+    15.98,
+    14.41,
+    14.19,
+    14.55,
+    14.78,
+    15.06,
+    16.09,
+    16.63,
+    15.81,
+    null,
+    17.9,
+    null
+   ]
+  },
+  "nose_flank_boundary": {
+   "z_in": [
+    5.0,
+    7.0,
+    9.0,
+    11.0,
+    13.0,
+    15.0,
+    17.0,
+    19.0,
+    21.0,
+    23.0,
+    25.0
+   ],
+   "x_in": [
+    69.73,
+    69.91,
+    69.26,
+    68.86,
+    68.33,
+    67.8,
+    64.48,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ }
+}

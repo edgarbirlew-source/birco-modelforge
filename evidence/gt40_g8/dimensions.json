@@ -1,0 +1,87 @@
+{
+ "issue": 68,
+ "body_only_in": {
+  "length": 164.5,
+  "width": 69.98,
+  "height": 40.5,
+  "wheelbase": 95.0,
+  "track_f": 57.5,
+  "track_r": 58.5
+ },
+ "gates": [
+  {
+   "gate": "body length within 1 %",
+   "value_in": 164.5,
+   "spec_in": 164.5,
+   "error_pct": 0.0,
+   "pass": true
+  },
+  {
+   "gate": "body width within 1 %",
+   "value_in": 69.98,
+   "spec_in": 70.0,
+   "error_pct": -0.02,
+   "pass": true
+  },
+  {
+   "gate": "body height within 1 %",
+   "value_in": 40.5,
+   "spec_in": 40.5,
+   "error_pct": -0.0,
+   "pass": true
+  },
+  {
+   "gate": "body wheelbase within 1 %",
+   "value_in": 95.0,
+   "spec_in": 95.0,
+   "error_pct": -0.0,
+   "pass": true
+  },
+  {
+   "gate": "track_f within 0.5 in",
+   "value_in": 57.5,
+   "spec_in": 57.5,
+   "error_in": 0.0,
+   "pass": true
+  },
+  {
+   "gate": "track_r within 0.5 in",
+   "value_in": 58.5,
+   "spec_in": 58.5,
+   "error_in": -0.0,
+   "pass": true
+  },
+  {
+   "gate": "built body mesh length within 1 %",
+   "value_in": 164.5,
+   "spec_in": 164.5,
+   "error_pct": 0.0,
+   "pass": true
+  },
+  {
+   "gate": "built body mesh width within 1 %",
+   "value_in": 69.98,
+   "spec_in": 70.0,
+   "error_pct": -0.03,
+   "pass": true
+  },
+  {
+   "gate": "built body mesh height within 1 %",
+   "value_in": 40.48,
+   "spec_in": 40.5,
+   "error_pct": -0.05,
+   "pass": true
+  }
+ ],
+ "body_mesh_in": {
+  "length": 164.5,
+  "width": 69.98,
+  "height_above_ground": 40.48
+ },
+ "overall_in": {
+  "length": 169.62,
+  "width": 69.98,
+  "height_above_ground": 40.48
+ },
+ "pass": true
+}

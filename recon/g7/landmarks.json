@@ -1,0 +1,156 @@
+{
+ "_doc": "Rear landmarks read off the photos (pixel u, v at full resolution), car left = +y. Triangulated with the fitted cameras; each lies on the body surface.",
+ "lamp_L": {
+  "05_rear": [
+   395,
+   558
+  ],
+  "04_rear_left": [
+   1030,
+   578
+  ],
+  "06_rear_right": [
+   195,
+   500
+  ]
+ },
+ "lamp_R": {
+  "05_rear": [
+   1255,
+   558
+  ],
+  "04_rear_left": [
+   1490,
+   492
+  ],
+  "06_rear_right": [
+   768,
+   563
+  ]
+ },
+ "exhaust_c": {
+  "05_rear": [
+   820,
+   598
+  ],
+  "04_rear_left": [
+   1270,
+   555
+  ],
+  "06_rear_right": [
+   460,
+   550
+  ]
+ },
+ "grille_L_bo": {
+  "05_rear": [
+   478,
+   632
+  ],
+  "04_rear_left": [
+   1072,
+   628
+  ],
+  "06_rear_right": [
+   245,
+   583
+  ]
+ },
+ "grille_R_bo": {
+  "05_rear": [
+   1175,
+   632
+  ],
+  "04_rear_left": [
+   1445,
+   548
+  ],
+  "06_rear_right": [
+   712,
+   615
+  ]
+ },
+ "stripe_end": {
+  "05_rear": [
+   822,
+   503
+  ],
+  "04_rear_left": [
+   1300,
+   488
+  ],
+  "06_rear_right": [
+   437,
+   485
+  ]
+ },
+ "lip_c": {
+  "05_rear": [
+   822,
+   442
+  ],
+  "04_rear_left": [
+   1305,
+   412
+  ],
+  "06_rear_right": [
+   440,
+   414
+  ]
+ },
+ "panel_bottom_L": {
+  "05_rear": [
+   400,
+   707
+  ]
+ },
+ "panel_bottom_R": {
+  "05_rear": [
+   1240,
+   707
+  ]
+ },
+ "panel_bottom_c": {
+  "05_rear": [
+   822,
+   668
+  ]
+ },
+ "lip_edge_L": {
+  "05_rear": [
+   400,
+   445
+  ]
+ },
+ "lip_edge_R": {
+  "05_rear": [
+   1245,
+   445
+  ]
+ },
+ "_panel": [
+  "lamp_L",
+  "lamp_R",
+  "exhaust_c",
+  "grille_L_bo",
+  "grille_R_bo",
+  "stripe_end",
+  "lip_c",
+  "panel_bottom_L",
+  "panel_bottom_R",
+  "panel_bottom_c",
+  "lip_edge_L",
+  "lip_edge_R"
+ ],
+ "_panel_doc": "These lie on the upright Kamm tail panel: held to one vertical plane at the tail (sigma 1.5 in) so the body cannot meet them with an under-tail ramp.",
+ "_panel_flat": {
+  "y_max": 27.0,
+  "z": [
+   12.0,
+   25.0
+  ],
+  "dx": 1.0,
+  "sigma": 0.6
+ },
+ "_panel_flat_doc": "Photo 05 (straight rear): the tail panel is flat across the grilles and lamps; it only turns forward outside the lamps (lamp outer edge |y| 29). Points 1 in in front of the panel face out to |y| 27, z 12-25, must be inside the body (one-sided, sigma 0.6 in)."
+}

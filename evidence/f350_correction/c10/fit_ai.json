@@ -1,0 +1,180 @@
+{
+ "icp_scale_locked": {
+  "scale": 1.0,
+  "median_mm": 62.9,
+  "p90_mm": 199.3
+ },
+ "icp_scale_free": {
+  "scale": 1.0812,
+  "median_mm": 56.1,
+  "p90_mm": 155.1
+ },
+ "ai_extent_m": {
+  "x": 2.924,
+  "y": 2.08,
+  "z": 7.224
+ },
+ "bend": [
+  {
+   "iter": 0,
+   "smooth": 60,
+   "median_mm": 63.5,
+   "p90_mm": 187.4
+  },
+  {
+   "iter": 1,
+   "smooth": 52,
+   "median_mm": 28.9,
+   "p90_mm": 93.1
+  },
+  {
+   "iter": 2,
+   "smooth": 46,
+   "median_mm": 18.9,
+   "p90_mm": 68.0
+  },
+  {
+   "iter": 3,
+   "smooth": 40,
+   "median_mm": 15.6,
+   "p90_mm": 57.6
+  },
+  {
+   "iter": 4,
+   "smooth": 35,
+   "median_mm": 13.9,
+   "p90_mm": 51.1
+  },
+  {
+   "iter": 5,
+   "smooth": 30,
+   "median_mm": 12.8,
+   "p90_mm": 45.8
+  },
+  {
+   "iter": 6,
+   "smooth": 27,
+   "median_mm": 11.9,
+   "p90_mm": 41.3
+  },
+  {
+   "iter": 7,
+   "smooth": 23,
+   "median_mm": 11.3,
+   "p90_mm": 37.7
+  },
+  {
+   "iter": 8,
+   "smooth": 20,
+   "median_mm": 10.7,
+   "p90_mm": 34.6
+  },
+  {
+   "iter": 9,
+   "smooth": 18,
+   "median_mm": 10.2,
+   "p90_mm": 31.8
+  },
+  {
+   "iter": 10,
+   "smooth": 15,
+   "median_mm": 9.8,
+   "p90_mm": 29.5
+  },
+  {
+   "iter": 11,
+   "smooth": 13,
+   "median_mm": 9.5,
+   "p90_mm": 27.5
+  },
+  {
+   "iter": 12,
+   "smooth": 12,
+   "median_mm": 9.1,
+   "p90_mm": 25.6
+  },
+  {
+   "iter": 13,
+   "smooth": 10,
+   "median_mm": 8.8,
+   "p90_mm": 23.9
+  },
+  {
+   "iter": 14,
+   "smooth": 9,
+   "median_mm": 8.5,
+   "p90_mm": 22.2
+  },
+  {
+   "iter": 15,
+   "smooth": 8,
+   "median_mm": 8.2,
+   "p90_mm": 20.8
+  },
+  {
+   "iter": 16,
+   "smooth": 7,
+   "median_mm": 8.0,
+   "p90_mm": 19.6
+  },
+  {
+   "iter": 17,
+   "smooth": 6,
+   "median_mm": 7.8,
+   "p90_mm": 18.3
+  },
+  {
+   "iter": 18,
+   "smooth": 5,
+   "median_mm": 7.6,
+   "p90_mm": 17.1
+  },
+  {
+   "iter": 19,
+   "smooth": 5,
+   "median_mm": 7.4,
+   "p90_mm": 16.1
+  },
+  {
+   "iter": 20,
+   "smooth": 4,
+   "median_mm": 7.2,
+   "p90_mm": 15.3
+  },
+  {
+   "iter": 21,
+   "smooth": 3,
+   "median_mm": 6.9,
+   "p90_mm": 14.4
+  },
+  {
+   "iter": 22,
+   "smooth": 3,
+   "median_mm": 6.8,
+   "p90_mm": 13.8
+  },
+  {
+   "iter": 23,
+   "smooth": 3,
+   "median_mm": 6.8,
+   "p90_mm": 13.4
+  },
+  {
+   "iter": 24,
+   "smooth": 2,
+   "median_mm": 6.8,
+   "p90_mm": 13.2
+  },
+  {
+   "iter": 25,
+   "smooth": 2,
+   "median_mm": 6.1,
+   "p90_mm": 11.8
+  }
+ ],
+ "fitted_to_candidate_mm": {
+  "median": 5.5,
+  "p90": 10.9
+ },
+ "fitted_degenerate_faces": 0
+}

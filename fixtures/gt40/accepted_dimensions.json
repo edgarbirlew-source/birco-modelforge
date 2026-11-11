@@ -1,0 +1,17 @@
+{
+ "asset": "Ford GT40 (user test set 21_gt40_user)",
+ "accepted": {
+  "length": {"value_in": 164.5, "basis": "owner-accepted, Edgar 2026-11-05 22:49Z"},
+  "width": {"value_in": 70.0, "basis": "owner-accepted, Edgar 2026-11-05 22:49Z"},
+  "height": {"value_in": 40.5, "basis": "owner-accepted, Edgar 2026-11-05 22:49Z"},
+  "wheelbase": {"value_in": 95.0, "basis": "owner-accepted, Edgar 2026-11-05 22:49Z"}
+ },
+ "published": {
+  "track": {"value_in": 55.0, "basis": "published GT40 Mk I front and rear track 1397 mm (supercars.net, 1965 Ford GT40 Mark I); not owner-accepted"}
+ },
+ "assumed": {
+  "wheel_center_height": {"value_in": 13.0, "basis": "assumed: ~26 in tyre diameter (Mk I 6.00x16 front / 9.00x15 rear); not measured"},
+  "hub_offset": {"value_in": 3.0, "basis": "assumed: visible hub face outboard of the track line"}
+ },
+ "note": "These numbers are constraints and the final sizing target. Do not edit without an owner message."
+}

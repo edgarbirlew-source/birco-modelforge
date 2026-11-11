@@ -1,0 +1,159 @@
+{
+ "photo_implied_body_size_in": {
+  "length": 164.31,
+  "width": 69.96,
+  "height": 40.49
+ },
+ "scale_to_spec": [
+  1.0012,
+  1.0006,
+  1.0002
+ ],
+ "triangles_body": 77958,
+ "atlas_res": 2048,
+ "palette": [
+  {
+   "rgb": [
+    193,
+    195,
+    192
+   ],
+   "share_of_atlas": 0.0374,
+   "clusters": [
+    0
+   ],
+   "share": 0.0669
+  },
+  {
+   "rgb": [
+    108,
+    163,
+    193
+   ],
+   "share_of_atlas": 0.7369,
+   "clusters": [
+    1,
+    4,
+    6,
+    8,
+    9
+   ],
+   "share": 0.5846
+  },
+  {
+   "rgb": [
+    211,
+    103,
+    23
+   ],
+   "share_of_atlas": 0.0275,
+   "clusters": [
+    2
+   ],
+   "share": 0.0415
+  },
+  {
+   "rgb": [
+    19,
+    20,
+    23
+   ],
+   "share_of_atlas": 0.1298,
+   "clusters": [
+    3
+   ],
+   "share": 0.1529
+  },
+  {
+   "rgb": [
+    167,
+    85,
+    30
+   ],
+   "share_of_atlas": 0.0296,
+   "clusters": [
+    5
+   ],
+   "share": 0.0436
+  },
+  {
+   "rgb": [
+    91,
+    49,
+    42
+   ],
+   "share_of_atlas": 0.006,
+   "clusters": [
+    7
+   ],
+   "share": 0.0201
+  },
+  {
+   "rgb": [
+    75,
+    78,
+    79
+   ],
+   "share_of_atlas": 0.0165,
+   "clusters": [
+    10
+   ],
+   "share": 0.059
+  },
+  {
+   "rgb": [
+    150,
+    85,
+    51
+   ],
+   "share_of_atlas": 0.0163,
+   "clusters": [
+    11
+   ],
+   "share": 0.0315
+  }
+ ],
+ "rim_rgb": [
+  91,
+  49,
+  42
+ ],
+ "paint_photos": [
+  "GT40REAL_00_front_left_high_overview",
+  "GT40REAL_01_front_left_34",
+  "GT40REAL_02_left_side_a",
+  "GT40REAL_04_rear_left_34",
+  "GT40REAL_05_rear_left_34_low",
+  "GT40REAL_06_rear_left_high",
+  "GT40REAL_07_rear_a",
+  "GT40REAL_10_front_right_high",
+  "GT40REAL_11_right_side_a",
+  "GT40REAL_12_right_side_b",
+  "GT40REAL_13_front_right_34",
+  "GT40REAL_14_front_left_high_a",
+  "GT40REAL_15_front_left_high_b",
+  "GT40REAL_17_front_high_top",
+  "GT40REAL_18_front_high_b",
+  "GT40REAL_19_front_high_c"
+ ],
+ "addon_parts": [
+  {
+   "name": "addon_plate_0_L",
+   "triangles": 1432,
+   "rgb": [
+    75,
+    78,
+    79
+   ]
+  },
+  {
+   "name": "addon_plate_0_R",
+   "triangles": 1432,
+   "rgb": [
+    75,
+    78,
+    79
+   ]
+  }
+ ]
+}

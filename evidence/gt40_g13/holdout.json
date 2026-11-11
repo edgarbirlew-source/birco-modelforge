@@ -1,0 +1,10 @@
+{
+ "written": "2026-11-08T00:25Z, before any fitting",
+ "rule": "hold-out photos are never used for shape. Their cameras are solved after the shape is frozen, then they are scored.",
+ "holdout": {
+  "side": "GT40REAL_03_left_side_b.jpg",
+  "front": "GT40REAL_16_front_low.jpg",
+  "rear": "GT40REAL_08_rear_b.jpg",
+  "corner": "GT40REAL_09_rear_right_34.jpg"
+ }
+}

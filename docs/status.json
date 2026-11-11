@@ -1,0 +1,133 @@
+{
+ "updated": "2026-11-08T16:30Z",
+ "pilot": "Ford GT40 (Gulf livery), Drive test set 1Qurpfsz3WRU5mhRdKnlC1jsgJddDIkW9 (07_right_v2)",
+ "current_best": "gt40_g6",
+ "viewer_default": "GT40 G6 preview (interim), /workbench/gt40.html?model=gt40_g6_lod0",
+ "note": "No GT40 candidate has passed every gate AND Edgar's visual review. G6 is the viewer default because it is the latest candidate whose own gates all pass; Edgar rejected its body shape (2026-11-07 03:25Z). G7 failed Contour match and Photoreal and is withdrawn (rule R4); it stays on its branch as rollback. G4 (Photoreal fails on photo 03) and G5 (height 43.8 in, breaks R1) are withdrawn from the dropdown too, as are G1 and G2 (livery projected from the photos, R2). tools/publish_check.py now blocks any PR that lists a failing candidate (#69). G8 (sheet + photo fit, spec as hard limits, fairness step, G3 vector paint) is built and gated: size, smoothness and the 18 earlier-style gates pass on build 1, but Reference match (side 0.886, front 0.944, rear 0.922), the occlusion-map shade check and Contour fail, so G8 is not published (R4) and G6 stays the default. G9 (#76, 20 real photos, spec size) is built and gated: size, smoothness, clean paint and LOD pass, but outline overlap (0.68-0.92) and the region gates fail, so G9 is not published (R4). G10 (wheels in the fitted outline, re-seeded cameras, repaired cut-outs) passes 16/20 gates and beats G9 on every gate; overlap still fails on 6 of 20 photos and the nose / A-pillar regions, so G10 is not published (R4). G11 (G10 plus cut-outs that keep dark parts: SAM prompted by the vehicle box) passes 17/20 gates; on the same cut-outs it beats G10 on every gate; overlap still fails on 07, 19 (fitted) and 08, 16 (hold-out) and the A-pillar region, so G11 is not published (R4). G12 (photo 07's camera re-seated after a fit without it, lighter build smoothing) passes 19/20 gates: all 16 fitted photos and every region pass; only hold-out 16 (low front view, 0.940; nose dive planes and lower nose corners) fails, so G12 is not published (R4). G13 (#76: the nose dive planes as add-on parts, add-ons stripped from the body cut-outs) passes all 20 body gates on the stripped cut-outs, hold-out 16 included (0.953); the body is G12's. The new add-on gate fails (fin outline overlap 0-0.62 per photo against 0.90), so G13 is not published (R4).",
+ "candidates": [
+  {
+   "id": "gt40_g13",
+   "name": "G13 (20 real photos, dive planes as add-on parts)",
+   "status": "not published: add-on gate fails (fin overlap 0-0.62 < 0.90) (R4); branch only",
+   "gates": "evidence/gt40_g13/gates.json",
+   "published": false,
+   "extra": "20/20 body gates on the add-on-stripped cut-outs, add-on gate fails. Overlap 16/16 fitted (min 0.951) and 4/4 hold-out (03 0.961, 08 0.953, 09 0.957, 16 0.953). Regions: nose 0.85, fender peaks 0.81, haunches 0.67, roof 0.59, A-pillars 0.98 in. Body = G12; every body refit without the fins went backwards on the A-pillars. Add-on: fin plate pair from the fitted photos; overlap 0-0.62, p90 1.1-9 in. docs/GT40_G13.md."
+  },
+  {
+   "id": "gt40_g12",
+   "name": "G12 (20 real photos, rear view re-seated)",
+   "status": "not published: hold-out photo 16 overlap 0.940 < 0.95 (R4); branch only",
+   "gates": "evidence/gt40_g12/gates.json",
+   "published": false,
+   "extra": "19/20 gates. Outline overlap 16/16 fitted (min 0.954) and 3/4 hold-out (03 0.961, 09 0.958, 08 0.953, 16 0.940). Regions: nose 0.76, fender peaks 0.89, haunches 0.67, roof 0.59, A-pillars 0.98 in, all pass. Size exact spec; smoothness 0.149 vs G6 0.200 (25.7 % margin, down from 38.6 %); clean paint 5/5; LOD0 83k. docs/GT40_G12.md."
+  },
+  {
+   "id": "gt40_g11",
+   "name": "G11 (20 real photos, cut-outs keep dark parts)",
+   "status": "not published: 4 photos under 0.95 overlap, A-pillar region over 1 in (R4); branch only",
+   "gates": "evidence/gt40_g11/gates.json",
+   "published": false,
+   "extra": "On the same cut-outs beats G10 on every gate. Outline overlap 14/16 fitted (07 0.920, 19 0.949) and 2/4 hold-out (03 0.964, 09 0.952, 16 0.945, 08 0.928). Regions: nose 0.76, fender peaks 0.94, haunches 0.79, roof 0.56 in pass; A-pillars 1.20 in fail. Size exact spec; smoothness 0.123 vs G6 0.200; clean paint 5/5; LOD0 84k. docs/GT40_G11.md."
+  },
+  {
+   "id": "gt40_g10",
+   "name": "G10 (20 real photos, tighter cameras + cut-outs)",
+   "status": "not published: 6 photos under 0.95 overlap, nose and A-pillar regions over 1 in (R4); branch only",
+   "gates": "evidence/gt40_g10/gates.json",
+   "published": false,
+   "extra": "Beats G9 on every gate. Outline overlap 13/16 fitted (min 0.905) and 1/4 hold-out (0.904-0.957). Regions: fender peaks 1.00, haunches 0.78, roof 0.69 in pass; nose 1.25, A-pillars 1.13 in fail. Size exact spec; smoothness 0.119 vs G6 0.200; clean paint 5/5; LOD0 86k. docs/GT40_G10.md."
+  },
+  {
+   "id": "gt40_g9",
+   "name": "G9 (20 real photos, size from spec)",
+   "status": "not published: outline overlap and region gates fail (R4); branch only",
+   "gates": "evidence/gt40_g9/gates.json",
+   "published": false,
+   "extra": "Built from 20 real phone photos (4 held out). Size 164.5 x 70.0 x 40.5, WB 95.0, tracks 57.5/58.5 pass. Smoothness p95 0.101 in vs G6 0.200 (49.7 % margin). Clean paint 5/5, no occlusion map. Outline overlap 0.68-0.92 fitted, 0.82-0.89 hold-out (need 0.95); region p90 2.8-5.4 in (need 1.0). Cause: loose cameras (tyre RMS 20-190 px). docs/GT40_G9.md."
+  },
+  {
+   "id": "gt40_g8",
+   "name": "G8 (sheet + photo fit, on spec)",
+   "status": "not published: Reference match, shade and Contour gates fail (R4); branch only",
+   "gates": "evidence/gt40_g8/gates_G6.json",
+   "contour": "evidence/gt40_g8/contour_gate.json",
+   "published": false,
+   "extra": "Body mesh 164.5 x 69.98 x 40.48 in, WB 95.0, tracks 57.5/58.5 (#68 pass). Roughness 0.015/0.019 vs G6 0.017/0.017 limit x1.1 (#70 pass). Paint is solid palette, no photo texels; occlusion map still blotchy round window and vent rims (5.34 vs limit 3.61, #67 open). Reference match side 0.886 / front 0.944 / rear 0.922 / top 0.965 (#66 open, needs the clean high-res sheet). Rebuild 2 fixed the width but its nose-face chart fails the checker test (aspect 2.06)."
+  },
+  {
+   "id": "gt40_g7",
+   "name": "G7 (photo-fitted body)",
+   "status": "withdrawn: gates fail (R4); rollback only",
+   "gates": "evidence/gt40_g7/gates_G6.json",
+   "photoreal": "evidence/gt40_g7/photoreal_gate.json",
+   "contour": "evidence/gt40_g7/contour_gate.json",
+   "published": false,
+   "extra": "Body 164.7 x 74.8 x 39.5 in (width +6.9%, breaks R1); orange nose/stripe from photo votes (breaks R2); body lumpy in top views."
+  },
+  {
+   "id": "gt40_g6",
+   "name": "G6 preview (interim)",
+   "status": "viewer default; shape rejected by Edgar",
+   "gates": "evidence/gt40_g6/gates_G6.json",
+   "photoreal": "evidence/gt40_g6/photoreal_gate.json",
+   "published": true,
+   "extra": "Overall 169.6 x 70.0 x 40.5 in incl. exhaust tips; body 164.5 long, 70.0 wide (within R1)."
+  },
+  {
+   "id": "gt40_g5",
+   "name": "G5 preview",
+   "status": "withdrawn: overall height 43.8 in vs 40.5 spec (raised cabin, breaks R1)",
+   "gates": "evidence/gt40_g5/gates_G5.json",
+   "photoreal": "evidence/gt40_g5/photoreal_gate.json",
+   "published": false
+  },
+  {
+   "id": "gt40_g4",
+   "name": "G4 photoreal",
+   "status": "withdrawn: Photoreal fails on photo 03 (R4)",
+   "gates": "evidence/gt40_g4/gates_G4.json",
+   "photoreal": "evidence/gt40_g4/photoreal_gate.json",
+   "published": false
+  },
+  {
+   "id": "gt40_g3",
+   "name": "G3 (clean paint reference)",
+   "status": "listed in the F-350 workbench list; clean-paint (R2) reference",
+   "gates": "evidence/gt40_g3/gates_G3.json",
+   "published": true
+  }
+ ],
+ "findings": [
+  {
+   "id": "#66",
+   "rule": "R1",
+   "title": "G7 drifted from Kathy's reference sheet (shape from the sheet, size from the spec)",
+   "state": "open: Reference match tool built; G8 fit in progress"
+  },
+  {
+   "id": "#67",
+   "rule": "R2",
+   "title": "Orange nose/stripe edges shaped by photo votes; streaks",
+   "state": "open: G8 returns to G3 vector livery"
+  },
+  {
+   "id": "#68",
+   "rule": "R1",
+   "title": "Width 74.8 in vs 70.0 spec; report body-only and overall sizes",
+   "state": "open: G8 hard spec limits"
+  },
+  {
+   "id": "#69",
+   "rule": "R4",
+   "title": "G7 published with failing gates",
+   "state": "fixed-awaiting-recheck: withdrawn + CI publish check"
+  },
+  {
+   "id": "#70",
+   "rule": "-",
+   "title": "Lumpy body surface in top and high 3/4 views",
+   "state": "open: smoothness gate + fairness term in G8"
+  }
+ ],
+ "issues_url": "https://github.com/edgarbirlew-source/birco-modelforge/issues?q=is%3Aissue+is%3Aopen+label%3Atom-qc"
+}

@@ -1,0 +1,105 @@
+{
+ "steps": [
+  "f350_c6.py fold-safe {\"C6_FOLD_SAFE\": \"1\", \"C6_FOLD_RINGS\": \"4\", \"C6_PIN_R\": \"0.08\"}",
+  "f350_c7.py"
+ ],
+ "c6_routine": {
+  "window_frames": {
+   "rounds": 36,
+   "folds_first": 18,
+   "folds_left": 0,
+   "vertices_relaxed": 447
+  },
+  "body_3cd43a": {
+   "rounds": 40,
+   "folds_first": 17,
+   "folds_left": 11,
+   "vertices_relaxed": 2289
+  },
+  "body_a74ea7": {
+   "rounds": 0,
+   "folds_first": 0,
+   "folds_left": 0,
+   "vertices_relaxed": 0
+  }
+ },
+ "c7_routine": [
+  {
+   "part": "grille_shroud_0",
+   "op": "snap_to_ceiling",
+   "region": [
+    [
+     -0.66,
+     0.66
+    ],
+    [
+     -0.7,
+     -0.6
+    ]
+   ],
+   "moved": 5771,
+   "max_lift_mm": 67.5
+  },
+  {
+   "part": "body_lamp_close_R",
+   "op": "close_behind",
+   "z": -0.375,
+   "x": [
+    0.87,
+    0.9600000000000001
+   ],
+   "top_y": [
+    0.664,
+    0.89
+   ],
+   "bottom_y": [
+    0.628,
+    0.82
+   ]
+  },
+  {
+   "part": "body_lamp_close_L",
+   "op": "close_behind",
+   "z": -0.375,
+   "x": [
+    -0.87,
+    -0.9600000000000001
+   ],
+   "top_y": [
+    0.664,
+    0.89
+   ],
+   "bottom_y": [
+    0.628,
+    0.82
+   ]
+  }
+ ],
+ "mirror_feet": {},
+ "glass_clearance": {
+  "body_3cd43a": {
+   "door_glass": {
+    "rounds": 0,
+    "folds_first": 0,
+    "folds_left": 0,
+    "vertices_relaxed": 0,
+    "coincident_vertices": 115,
+    "clearance_m": 0.004
+   },
+   "windshield": {
+    "rounds": 29,
+    "folds_first": 64,
+    "folds_left": 0,
+    "vertices_relaxed": 1405,
+    "coincident_vertices": 1223,
+    "clearance_m": 0.003,
+    "largest_move_m": 0.0198
+   }
+  }
+ },
+ "addresses": [
+  "F350-D003",
+  "F350-D004",
+  "F350-D007"
+ ]
+}

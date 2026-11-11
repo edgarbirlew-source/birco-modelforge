@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ModelForge</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#15171a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ModelForge">
+<style>
+:root{--bg:#f4f3ef;--panel:#fff;--ink:#1d1f22;--mute:#5d6168;--line:#d9d7d0;--accent:#c2410c;--ok:#2f7d32;--bad:#b42318}
+@media (prefers-color-scheme:dark){:root{--bg:#15171a;--panel:#1d2024;--ink:#e9e7e2;--mute:#a3a7ad;--line:#33373d;--accent:#f97316;--ok:#6cc070;--bad:#f0645a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px}
+h1{font-size:22px;margin:4px 0}.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.pick{display:block;border:2px dashed var(--line);border-radius:12px;padding:22px 12px;text-align:center;cursor:pointer;font-weight:600}
+.pick small{display:block;font-weight:400;color:var(--mute)}
+textarea{width:100%;min-height:70px;margin-top:10px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;width:100%;margin-top:10px}
+button[disabled]{opacity:.5}
+#chosen{margin-top:8px;color:var(--mute);font-size:14px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--accent)}
+#msg{margin-top:8px;font-size:14px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}.thumb{width:64px;height:64px;border-radius:8px;object-fit:cover;background:var(--bg);display:grid;place-items:center;font-size:11px;color:var(--mute)}
+.item b{display:block;word-break:break-all}.item small{color:var(--mute);display:block}.item .note{font-size:14px}
+.acts{display:flex;flex-direction:column;gap:6px}.acts a,.acts button{font-size:13px;padding:6px 10px;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:8px}
+</style></head><body>
+<nav style="position:sticky;top:0;z-index:50;display:flex;gap:4px;white-space:nowrap;overflow-x:auto;align-items:center;padding:8px max(12px,env(safe-area-inset-left,0px));background:#15171a;font:14px system-ui,sans-serif"><img src="/icons/icon-192.png" alt="" width="24" height="24" style="border-radius:6px;margin-right:4px"><a href="/workbench/" style="color:#e9e7e2;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">F-350</a><a href="/workbench/gt40.html" style="color:#e9e7e2;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">GT40 photoreal</a><a href="/generator/" style="color:#e9e7e2;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">Generator</a><a href="/uploads/" style="color:#1a0d03;background:#f97316;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">Uploads</a><a href="/status/" style="color:#e9e7e2;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">Status</a></nav>
+<div class="wrap">
+<h1>Uploads</h1>
+<p class="sub">Send photos, reference sheets or model files to ModelForge. Files are kept privately on the ModelForge server. After uploading, tell Claude in the ModelForge project what they are for.</p>
+<div class="card">
+<label class="pick">Choose photos or files<small>Camera roll, camera, or any file, up to 200 MB each</small><input id="file" type="file" multiple hidden></label>
+<div id="chosen"></div>
+<textarea id="note" placeholder="Optional note, e.g. front of the truck, Nov 2025"></textarea>
+<button class="primary" id="go" disabled>Upload</button>
+<div class="bar" hidden id="bar"><i></i></div><div id="msg"></div>
+</div>
+<div class="card"><h2 style="font-size:16px;margin:0 0 6px">Uploaded</h2><div id="list"><span class="sub">Loading…</span></div></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const size = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+let files = [];
+$('file').onchange = e => { files = [...e.target.files]; $('chosen').textContent = files.length ? files.map(f => f.name + ' (' + size(f.size) + ')').join(', ') : ''; $('go').disabled = !files.length; };
+function put(f, note, onp) { return new Promise((ok, bad) => { const x = new XMLHttpRequest(); x.open('POST', '/api/uploads');
+  x.setRequestHeader('X-MF', '1'); x.setRequestHeader('X-Filename', encodeURIComponent(f.name)); x.setRequestHeader('X-Note', encodeURIComponent(note));
+  if (f.type) x.setRequestHeader('Content-Type', f.type);
+  x.upload.onprogress = e => e.lengthComputable && onp(e.loaded / e.total);
+  x.onload = () => { let r = {}; try { r = JSON.parse(x.responseText); } catch {} x.status === 200 ? ok(r) : bad(new Error(r.error || ('error ' + x.status))); };
+  x.onerror = () => bad(new Error('network error')); x.send(f); }); }
+$('go').onclick = async () => {
+  $('go').disabled = true; $('bar').hidden = false; $('msg').style.color = ''; let done = 0;
+  const note = $('note').value.trim();
+  try { for (const [i, f] of files.entries()) { $('msg').textContent = 'Uploading ' + (i + 1) + ' of ' + files.length + ': ' + f.name;
+      await put(f, note, p => $('bar').firstChild.style.width = Math.round(((i + p) / files.length) * 100) + '%'); done++; }
+    $('msg').style.color = 'var(--ok)'; $('msg').textContent = 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + '. Tell Claude in the ModelForge project what to do with ' + (done > 1 ? 'them' : 'it') + '.';
+    files = []; $('file').value = ''; $('chosen').textContent = ''; $('note').value = '';
+  } catch (e) { $('msg').style.color = 'var(--bad)'; $('msg').textContent = 'Upload stopped after ' + done + ' file(s): ' + e.message; }
+  $('bar').hidden = true; $('bar').firstChild.style.width = '0'; $('go').disabled = !files.length; load();
+};
+async function load() {
+  const r = await fetch('/api/uploads'); if (r.status === 401) return location.href = '/login';
+  const items = await r.json();
+  $('list').innerHTML = items.length ? items.map(it => { const u = '/api/uploads/file?name=' + encodeURIComponent(it.name); const img = /^image\/(png|jpeg|webp|gif)$/.test(it.type);
+    return `<div class="item">${img ? `<img class="thumb" loading="lazy" alt="" src="${u}">` : `<div class="thumb">${esc((it.original.split('.').pop() || 'file').toUpperCase().slice(0, 5))}</div>`}
+    <div><b>${esc(it.original)}</b><small>${size(it.size)} · ${new Date(it.uploaded).toLocaleString()}</small>${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}</div>
+    <div class="acts"><a href="${u}&download">Save</a><button data-n="${esc(it.name)}">Delete</button></div></div>`; }).join('') : '<span class="sub">Nothing uploaded yet.</span>';
+  $('list').querySelectorAll('button[data-n]').forEach(b => b.onclick = async () => { if (b.dataset.armed) { await fetch('/api/uploads/delete?name=' + encodeURIComponent(b.dataset.n), { method: 'POST', headers: { 'X-MF': '1' } }); load(); } else { b.dataset.armed = 1; b.textContent = 'Tap again'; } });
+}
+load();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+</script></body></html>

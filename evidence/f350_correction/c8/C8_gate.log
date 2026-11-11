@@ -1,0 +1,7 @@
+GATE BLOCKED
+  BLOCK new MF-R017 coincident_surfaces at [0.05, 1.01, 0.57] (windshield_seal, wiper_3)
+  BLOCK new MF-R017 coincident_surfaces at [0.1, 1.45, 1.12] (body_3cd43a, windshield_glass)
+  BLOCK new MF-R017 coincident_surfaces at [-0.74, 1.19, 0.77] (body_3cd43a, windshield_glass)
+  BLOCK new MF-R017 coincident_surfaces at [-0.93, 1.07, 0.99] (cab_glass, window_frames)
+statuses {'OPEN': 13, 'FIXED_AWAITING_REVIEW': 9, 'VERIFIED': 0, 'REGRESSED': 0}
+vehicle {'open_edges': 0, 'overlaps_over_12mm': 1, 'gap_and_see_through_area_cm2': 5346.0, 'knife_edge_length_m': 7.853, 'detached_parts': 3, 'collapsed_face_groups': 3, 'inverted_parts': 0, 'changed_outside_change_set': 0, 'coincident_surface_area_cm2': 4288.0}

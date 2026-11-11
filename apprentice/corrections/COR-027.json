@@ -1,0 +1,71 @@
+{
+ "id": "COR-027",
+ "title": "Triangular protrusions and strips above the headlights; hood boundaries",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "C6",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Edgar 21:42Z \"C6 IS NOT APPROVED\", priorities 1-5 (marked screenshots not received) P1",
+ "requested_result": "shared interface curves, no protrusions",
+ "defect_category": "protrusions_around_lights",
+ "affected_geometry": [
+  "hood",
+  "fender_top_L/R",
+  "light_head_L/R",
+  "grille_shroud"
+ ],
+ "root_cause": {
+  "text": "not established for each mark (screenshots missing)",
+  "established": false
+ },
+ "before_after": {},
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R012",
+  "MF-R011"
+ ],
+ "rule_change": "knife-edge and gap probes locate them",
+ "test_f350": "see C7 report",
+ "test_unseen": [
+  {
+   "rule": "MF-R012",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  },
+  {
+   "rule": "MF-R011",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 275,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
+ "confidence": "medium",
+ "applicability": "any",
+ "limitations": "without the marks, matches are by location",
+ "sources": [
+  "docs/F350_C7.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

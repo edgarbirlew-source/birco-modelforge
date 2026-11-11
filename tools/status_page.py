@@ -1,0 +1,85 @@
+"""Build the website Status page (host/public/status/index.html) and the CURRENT block of docs/STATUS.md from
+docs/status.json and the candidates' gate files in evidence/. Open issues come from docs/status_issues.json, which
+`python tools/status_page.py --issues` refreshes from GitHub (needs the gh CLI).
+
+    python tools/status_page.py [--issues]
+"""
+import json, os, sys, html, subprocess
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+P = lambda *a: os.path.join(ROOT, *a)
+E = html.escape
+
+
+def gate_rows(path):
+    if not path or not os.path.exists(P(path)): return None
+    r = json.load(open(P(path)))
+    if 'gates' in r: return [(g['gate'], bool(g['pass'])) for g in r['gates']]
+    if 'rows' in r: return [(r['gate'], bool(r['pass']))]
+    if 'summary' in r:
+        s = r['summary']; n = sum(v['pass'] for v in r['photos'].values())
+        return [(f"Contour match: overlap >= 95% in every photo ({n}/{len(r['photos'])}, min {s['overlap_min']}) and body lines within 1 in", bool(s['pass']))]
+    return None
+
+
+def issues(refresh):
+    f = P('docs', 'status_issues.json')
+    if refresh:
+        out = subprocess.run(['gh', 'api', 'repos/edgarbirlew-source/birco-modelforge/issues?state=open&per_page=100',
+                              '--jq', '[.[] | select(.pull_request == null) | {number, title, labels: [.labels[].name], updated_at}]'],
+                             capture_output=True, text=True, check=True).stdout
+        json.dump(json.loads(out), open(f, 'w'), indent=1)
+    return json.load(open(f)) if os.path.exists(f) else []
+
+
+def main():
+    S = json.load(open(P('docs', 'status.json'))); iss = issues('--issues' in sys.argv)
+    qc = [i for i in iss if set(i['labels']) & {'tom-qc', 'needs-cliff', 'needs-kathy', 'owner-decision', 'regression', 'fixed-awaiting-recheck'}]
+    cards = []; md = []
+    for c in S['candidates']:
+        rows = []
+        for k in ('gates', 'contour', 'photoreal'):
+            rows += gate_rows(c.get(k)) or []
+        n = sum(p for _, p in rows)
+        tr = ''.join(f'<tr><td>{E(g)}</td><td class="{"ok" if p else "bad"}">{"PASS" if p else "FAIL"}</td></tr>' for g, p in rows)
+        best = ' <span class="tag">current best</span>' if c['id'] == S['current_best'] else ''
+        cards.append(f'<details class="card"{" open" if c["id"] in (S["current_best"], S["candidates"][0]["id"]) else ""}><summary><b>{E(c["name"])}</b>{best} '
+                     f'<span class="{"ok" if rows and n == len(rows) else "bad"}">{n}/{len(rows)} gates pass</span><br><small>{E(c["status"])}</small></summary>'
+                     + (f'<p class="sub">{E(c["extra"])}</p>' if c.get('extra') else '') + f'<table>{tr}</table></details>')
+        md.append(f'  - {c["name"]}: {n}/{len(rows)} gates pass; {c["status"]}')
+    fnd = ''.join(f'<tr><td>{E(f["id"])}</td><td>{E(f["rule"])}</td><td>{E(f["title"])}</td><td>{E(f["state"])}</td></tr>' for f in S['findings'])
+    il = ''.join(f'<li><a href="https://github.com/edgarbirlew-source/birco-modelforge/issues/{i["number"]}">#{i["number"]}</a> {E(i["title"])} '
+                 f'<small>{E(", ".join(i["labels"]))}</small></li>' for i in qc) or '<li>None filed yet.</li>'
+    nav = open(P('tools', 'status_nav.html')).read()
+    page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ModelForge status</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><meta name="theme-color" content="#15171a">
+<style>
+:root{{--bg:#f4f3ef;--panel:#fff;--ink:#1d1f22;--mute:#5d6168;--line:#d9d7d0;--accent:#c2410c;--ok:#2f7d32;--bad:#b42318}}
+@media (prefers-color-scheme:dark){{:root{{--bg:#15171a;--panel:#1d2024;--ink:#e9e7e2;--mute:#a3a7ad;--line:#33373d;--accent:#f97316;--ok:#6cc070;--bad:#f0645a}}}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}}
+.wrap{{max-width:860px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px}}h1{{font-size:22px;margin:4px 0}}h2{{font-size:17px;margin:18px 0 6px}}
+.sub{{color:var(--mute);margin:4px 0 10px}}.card{{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}}
+summary{{cursor:pointer}}table{{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}}td,th{{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}}
+.ok{{color:var(--ok);font-weight:600}}.bad{{color:var(--bad);font-weight:600}}.tag{{background:var(--accent);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px}}
+a{{color:var(--accent)}}ul{{padding-left:18px}}small{{color:var(--mute)}}</style></head><body>
+{nav}
+<div class="wrap"><h1>ModelForge status</h1><p class="sub">Updated {E(S["updated"])}. Pilot: {E(S["pilot"])}.</p>
+<div class="card"><b>Current best:</b> {E(S["viewer_default"])}<p class="sub">{E(S["note"])}</p></div>
+<h2>Open findings</h2><div class="card"><table><tr><th>ID</th><th>Rule</th><th>Finding</th><th>State</th></tr>{fnd}</table>
+<p class="sub">QC issues on GitHub (<a href="{E(S["issues_url"])}">all</a>):</p><ul>{il}</ul></div>
+<h2>Gates by candidate</h2>{"".join(cards)}
+<h2>Locked rules</h2><div class="card"><small>R1 specs win on size (L 164.5, W 70.0, H 40.5, WB 95.0, track 57.5/58.5 in) · R2 no photo pixels in the paint ·
+R3 never go backward · R4 failing gates are not published · R5 one baseline · R6 nothing to the game without all gates, Tom's check and Edgar's approval ·
+R7 every fix works for any customer's photos · R8 LOD0 under 100k triangles</small></div></div></body></html>'''
+    open(P('host', 'public', 'status', 'index.html'), 'w').write(page)
+    st = open(P('docs', 'STATUS.md')).read(); a, b = '<!-- CURRENT:BEGIN -->', '<!-- CURRENT:END -->'
+    blk = (f'{a}\nCURRENT ({S["updated"]}, generated by tools/status_page.py; also on the website /status/):\n'
+           f'- Current best / viewer default: {S["viewer_default"]}\n- {S["note"]}\n- Candidates:\n' + '\n'.join(md) +
+           '\n- Open findings:\n' + '\n'.join(f'  - {f["id"]} ({f["rule"]}): {f["title"]} [{f["state"]}]' for f in S['findings']) +
+           '\n- QC issues: ' + (', '.join(f'#{i["number"]}' for i in qc) or 'none filed yet') + f'\n{b}\n')
+    st = (st[:st.index(a)] + blk + st[st.index(b) + len(b) + 1:]) if a in st else (st.split('\n', 1)[0] + '\n\n' + blk + '\n' + st.split('\n', 1)[1])
+    open(P('docs', 'STATUS.md'), 'w').write(st)
+    print('status page written;', len(S['candidates']), 'candidates,', len(qc), 'QC issues')
+
+
+if __name__ == '__main__':
+    main()

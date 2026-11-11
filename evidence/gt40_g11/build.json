@@ -1,0 +1,139 @@
+{
+ "photo_implied_body_size_in": {
+  "length": 164.37,
+  "width": 69.86,
+  "height": 40.43
+ },
+ "scale_to_spec": [
+  1.0008,
+  1.002,
+  1.0018
+ ],
+ "triangles_body": 78402,
+ "atlas_res": 2048,
+ "palette": [
+  {
+   "rgb": [
+    211,
+    103,
+    23
+   ],
+   "share_of_atlas": 0.0326,
+   "clusters": [
+    1
+   ],
+   "share": 0.0447
+  },
+  {
+   "rgb": [
+    19,
+    20,
+    23
+   ],
+   "share_of_atlas": 0.1342,
+   "clusters": [
+    2
+   ],
+   "share": 0.1545
+  },
+  {
+   "rgb": [
+    79,
+    79,
+    79
+   ],
+   "share_of_atlas": 0.016,
+   "clusters": [
+    3
+   ],
+   "share": 0.0575
+  },
+  {
+   "rgb": [
+    82,
+    35,
+    24
+   ],
+   "share_of_atlas": 0.0069,
+   "clusters": [
+    4
+   ],
+   "share": 0.0204
+  },
+  {
+   "rgb": [
+    193,
+    195,
+    192
+   ],
+   "share_of_atlas": 0.0417,
+   "clusters": [
+    6
+   ],
+   "share": 0.0671
+  },
+  {
+   "rgb": [
+    163,
+    100,
+    67
+   ],
+   "share_of_atlas": 0.0056,
+   "clusters": [
+    7
+   ],
+   "share": 0.0249
+  },
+  {
+   "rgb": [
+    108,
+    163,
+    193
+   ],
+   "share_of_atlas": 0.7262,
+   "clusters": [
+    0,
+    5,
+    8,
+    9,
+    10
+   ],
+   "share": 0.5829
+  },
+  {
+   "rgb": [
+    159,
+    79,
+    25
+   ],
+   "share_of_atlas": 0.0368,
+   "clusters": [
+    11
+   ],
+   "share": 0.0479
+  }
+ ],
+ "rim_rgb": [
+  82,
+  35,
+  24
+ ],
+ "paint_photos": [
+  "GT40REAL_00_front_left_high_overview",
+  "GT40REAL_01_front_left_34",
+  "GT40REAL_02_left_side_a",
+  "GT40REAL_04_rear_left_34",
+  "GT40REAL_05_rear_left_34_low",
+  "GT40REAL_06_rear_left_high",
+  "GT40REAL_07_rear_a",
+  "GT40REAL_10_front_right_high",
+  "GT40REAL_11_right_side_a",
+  "GT40REAL_12_right_side_b",
+  "GT40REAL_13_front_right_34",
+  "GT40REAL_14_front_left_high_a",
+  "GT40REAL_15_front_left_high_b",
+  "GT40REAL_17_front_high_top",
+  "GT40REAL_18_front_high_b",
+  "GT40REAL_19_front_high_c"
+ ]
+}

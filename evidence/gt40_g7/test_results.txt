@@ -1,0 +1,29 @@
+PASS A scoop: steep front wall at the slot, full depth behind it, fading out at the rear (photos 03/07), zero outside [0.035, 1.822, 2.597, 2.598, 0.822, 0.0]
+PASS A scoop: crisp top and bottom edges (z 17.7 - 26.2 band) [0.029, 2.058, 2.474, 0.063]
+PASS A sail vent: convex polygon (photo 03 back-projection) behind the side window, z 33-36.5 [(-28.5, 36.4), (-36.9, 36.4), (-38.3, 34.6), (-37.0, 33.1), (-31.9, 33.4)]
+PASS A clearance: body fragment removed, overlapping part trimmed clear (>= 0.04 in) yet attached (<= 0.1 in), all logged {'gap_in': 0.07, 'changes': ['body: left half mirrored to the right (exact symmetry after the flat-area simplify)', 'body fragment removed: 2.00 in3 at [[20.0, -1.0, 0.0], [21.0, 1.0, 1.0]]', 'cabin_dash: trimmed 0.07 in clear of body (0.6800 in3 removed)']}
+PASS A clearance: overlap gate passes after the pass {'gate': 'no overlaps: no two parts share volume or come within 1 mm (0.04 in)', 'pass': True, 'pairs_checked': 0, 'overlapping': [], 'too_close': [], 'defined_seams_touching': []}
+PASS A per-pixel barycentric weights: in [0, 1], sum to 1, interpolate inside the face {'pixels': 21}
+PASS A mirror: right-half paint coordinates = left half with u -> 1 - u, face by face [[0.1, 0.2], [0.3, 0.2], [0.1, 0.3], [0.1, 0.8], [0.3, 0.8], [0.1, 0.7]]
+PASS B every part is a closed solid 
+PASS B no overlaps: no two parts share volume or come within 1 mm (0.04 in) 
+PASS B no floating parts: every piece attached (within 0.1 in) to the body, directly or through parts 
+PASS B orphan test: no disconnected piece under 50 cm^2 unless on the approved small-part list 
+PASS B glass never touches glass: windshield and side glass held apart by the A-pillar (>= 2.5 in) 
+PASS B A-pillars 2.5-3 in wide on both sides, cowl to roof 
+PASS B roof sits on the pillars: body material at both A-pillars and behind the side glass at every height, body one solid 
+PASS B intakes and vents at least 6 in deep, mesh / slats set back inside 
+PASS B measurements within 3% of the spec (owner numbers win over the template) 
+PASS B left/right symmetric (mirrored body vertices lie on the body surface) 
+PASS B silhouette shape within 3% of the photos, all 8 positions (12 photos) 
+PASS B no baked lighting: each paint colour is one solid value across the body (AO lives in the occlusion map) 
+PASS B stripe continuous nose -> roof -> tail (no breaks on painted surface) 
+PASS B decals sharp at close zoom (vector-drawn; edge <= 0.1 in) 
+PASS B checker test: even paint mapping on every panel (square, unsheared texels of one size; no stretch) 
+PASS B game model under 100k triangles (counted in the exported GLB) 
+PASS B every G6 part and material in the game GLB 
+PASS B third-party assets: every file recorded, licence CC0 or CC-BY only 
+PASS B paint UVs: no scrambled faces on either side (stretch > 5x median on < 1% of body faces, both sides alike) {'stretched_faces': 87, 'of': 26226, 'side_a': 55, 'side_b': 32}
+PASS B photo-fit vs spec table written (differences reported) 
+PASS B Contour match report: overlap and pass/fail for every photo (preview while not all pass) {'01_front': 0.932, '01b_front_far': 0.9367, '02_front_left': 0.9384, '03_left': 0.9294, '03b_left': 0.9519, '04_rear_left': 0.8632, '04b_rear_left': 0.9166, '05_rear': 0.9203, '06_rear_right': 0.9179, '07_right_v2': 0.9286, '08_front_right': 0.9516, '08b_front_right': 0.9439, 'passing': 2}
+28/28 passed

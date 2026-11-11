@@ -1,0 +1,435 @@
+{
+ "candidate": "evidence/f350_correction/c13/f350_candidate_C13.glb",
+ "integrity": {
+  "overlap": {
+   "status": "PASS",
+   "failing_pairs": 0,
+   "seam_pairs": 282,
+   "failures": []
+  },
+  "orphan": {
+   "status": "PASS",
+   "orphans": 0,
+   "approved_small_pieces": 68,
+   "failures": []
+  },
+  "status": "PASS"
+ },
+ "hood": {
+  "smoothness": {
+   "faces": 24364,
+   "edges": 35729,
+   "max_neighbour_angle_deg": 8.01,
+   "p99_deg": 7.89,
+   "min_bend_radius_mm": 35.3,
+   "status": "PASS",
+   "rule": "tightest bend between neighbouring faces at least 25 mm radius (a crease or facet break is a few mm)",
+   "excluded": "designed hard edges: 25 mm either side of the shoulder crease, 25 mm round each insert cut-out and the hood edge, the nose roll"
+  },
+  "shoulder_crease_angle_deg": {
+   "median": 0.1,
+   "min": 0.0,
+   "max": 27.2
+  },
+  "gaps": {
+   "hood_to_fender_L": {
+    "points": 40,
+    "min_mm": 3.6,
+    "median_mm": 3.9,
+    "max_mm": 4.0,
+    "status": "PASS"
+   },
+   "hood_to_fender_R": {
+    "points": 40,
+    "min_mm": 3.6,
+    "median_mm": 3.9,
+    "max_mm": 4.0,
+    "status": "PASS"
+   },
+   "hood_to_grille": {
+    "points": 121,
+    "min_mm": 4.2,
+    "median_mm": 4.5,
+    "max_mm": 4.8,
+    "status": "PASS",
+    "not_over_grille": 0
+   }
+  },
+  "under_or_through_hood": {
+   "points_by_part": {},
+   "total": 0,
+   "designed_close_fits": {
+    "light_head_R_1": 3,
+    "light_head_L_1": 3,
+    "grille_0": 6,
+    "grille_shroud_0": 7230
+   },
+   "status": "PASS",
+   "rule": "vertices and face centres of every other part: a vertical ray up or down that meets the hood skin within 50 mm means the part sits under or through the hood"
+  },
+  "symmetry_mm": {
+   "hood": 0.008,
+   "scoop": 0.07,
+   "louvres": 0.005
+  },
+  "status": "PASS"
+ },
+ "fender_tops": {
+  "gap_L": {
+   "beside_hood": {
+    "points": 49,
+    "min_mm": 3.6,
+    "median_mm": 3.9,
+    "max_mm": 4.0,
+    "status": "PASS",
+    "z_at_min": 0.392,
+    "z_at_max": -0.562,
+    "out_of_range_z": []
+   },
+   "behind_hood_to_cowl": {
+    "points": 11,
+    "min_mm": 3.8,
+    "median_mm": 8.1,
+    "max_mm": 62.3,
+    "status": "FAIL",
+    "z_at_min": 0.415,
+    "z_at_max": 0.483,
+    "out_of_range_z": [
+     0.438,
+     0.46,
+     0.483,
+     0.506,
+     0.528,
+     0.551
+    ],
+    "note": "behind the hood (z > 0.416) the fender edge runs beside the cowl panel; measured to the hood and cowl, reported, not part of the hood-gap rule"
+   }
+  },
+  "smoothness_L": {
+   "faces": 8716,
+   "edges": 12865,
+   "max_neighbour_angle_deg": 14.24,
+   "p99_deg": 5.83,
+   "min_bend_radius_mm": 22.6,
+   "status": "PASS",
+   "rule": "tightest bend between neighbouring faces at least 20 mm radius (a crease or facet break is a few mm)"
+  },
+  "gap_R": {
+   "beside_hood": {
+    "points": 49,
+    "min_mm": 3.6,
+    "median_mm": 3.9,
+    "max_mm": 4.0,
+    "status": "PASS",
+    "z_at_min": 0.392,
+    "z_at_max": -0.562,
+    "out_of_range_z": []
+   },
+   "behind_hood_to_cowl": {
+    "points": 11,
+    "min_mm": 3.8,
+    "median_mm": 8.1,
+    "max_mm": 62.3,
+    "status": "FAIL",
+    "z_at_min": 0.415,
+    "z_at_max": 0.483,
+    "out_of_range_z": [
+     0.438,
+     0.46,
+     0.483,
+     0.506,
+     0.528,
+     0.551
+    ],
+    "note": "behind the hood (z > 0.416) the fender edge runs beside the cowl panel; measured to the hood and cowl, reported, not part of the hood-gap rule"
+   }
+  },
+  "smoothness_R": {
+   "faces": 8716,
+   "edges": 12865,
+   "max_neighbour_angle_deg": 14.24,
+   "p99_deg": 5.83,
+   "min_bend_radius_mm": 22.6,
+   "status": "PASS",
+   "rule": "tightest bend between neighbouring faces at least 20 mm radius (a crease or facet break is a few mm)"
+  },
+  "symmetry_mm": 0.0,
+  "lamp_clearance_mm": {
+   "min": 3.62,
+   "by_part": {
+    "body_lamp_close_R": 18.76,
+    "lamp_surround_R_1": 5.54,
+    "lamp_surround_R_0": 82.96,
+    "light_head_R_22": 81.87,
+    "light_head_R_2": 105.03,
+    "light_head_R_1": 3.62,
+    "light_head_R_0": 5.73,
+    "body_lamp_close_L": 18.76,
+    "lamp_surround_L_1": 5.54,
+    "lamp_surround_L_0": 82.96,
+    "light_head_L_22": 81.87,
+    "light_head_L_2": 105.03,
+    "light_head_L_1": 3.62,
+    "light_head_L_0": 5.73
+   },
+   "status": "PASS",
+   "rule": "no lamp point within 3 mm of the hood / fender tops (crossings are counted by the integrity test)"
+  },
+  "status": "PASS"
+ },
+ "rear_arches": {
+  "orphans_in_arches": {
+   "under_50cm2": 0,
+   "small_pieces_any_part": {},
+   "status": "PASS"
+  },
+  "sight": {
+   "L": {
+    "side": {
+     "rays": 668,
+     "hit_truck": 668,
+     "hit_ground": 0,
+     "background": 0,
+     "first_hit_by_part": {
+      "arch_liner_L": 503,
+      "wheel": 165
+     }
+    },
+    "rear_34": {
+     "rays": 668,
+     "hit_truck": 668,
+     "hit_ground": 0,
+     "background": 0,
+     "first_hit_by_part": {
+      "arch_liner_L": 326,
+      "underside": 31,
+      "wheel": 311
+     }
+    },
+    "front_34": {
+     "rays": 668,
+     "hit_truck": 656,
+     "hit_ground": 12,
+     "background": 0,
+     "first_hit_by_part": {
+      "wheel": 315,
+      "underside": 8,
+      "bumper": 9,
+      "arch_liner_L": 324
+     }
+    },
+    "rear": {
+     "rays": 480,
+     "hit_truck": 480,
+     "background": 0
+    }
+   },
+   "L_C12": {
+    "side": {
+     "rays": 668,
+     "hit_truck": 223,
+     "hit_ground": 0,
+     "background": 445,
+     "first_hit_by_part": {
+      "wheel": 165,
+      "fender": 8,
+      "body": 27,
+      "well": 23
+     }
+    },
+    "rear_34": {
+     "rays": 668,
+     "hit_truck": 668,
+     "hit_ground": 0,
+     "background": 0,
+     "first_hit_by_part": {
+      "fender": 118,
+      "underside": 40,
+      "wheel": 310,
+      "body": 157,
+      "well": 43
+     }
+    },
+    "front_34": {
+     "rays": 668,
+     "hit_truck": 667,
+     "hit_ground": 1,
+     "background": 0,
+     "first_hit_by_part": {
+      "wheel": 315,
+      "underside": 16,
+      "fender": 154,
+      "body": 136,
+      "well": 46
+     }
+    },
+    "rear": {
+     "rays": 480,
+     "hit_truck": 480,
+     "background": 0
+    }
+   },
+   "R": {
+    "side": {
+     "rays": 668,
+     "hit_truck": 668,
+     "hit_ground": 0,
+     "background": 0,
+     "first_hit_by_part": {
+      "arch_liner_R": 503,
+      "wheel": 165
+     }
+    },
+    "rear_34": {
+     "rays": 668,
+     "hit_truck": 668,
+     "hit_ground": 0,
+     "background": 0,
+     "first_hit_by_part": {
+      "arch_liner_R": 326,
+      "underside": 31,
+      "wheel": 311
+     }
+    },
+    "front_34": {
+     "rays": 668,
+     "hit_truck": 656,
+     "hit_ground": 12,
+     "background": 0,
+     "first_hit_by_part": {
+      "wheel": 315,
+      "underside": 8,
+      "bumper": 9,
+      "arch_liner_R": 324
+     }
+    },
+    "rear": {
+     "rays": 480,
+     "hit_truck": 480,
+     "background": 0
+    }
+   },
+   "R_C12": {
+    "side": {
+     "rays": 668,
+     "hit_truck": 223,
+     "hit_ground": 0,
+     "background": 445,
+     "first_hit_by_part": {
+      "wheel": 165,
+      "fender": 8,
+      "body": 27,
+      "well": 23
+     }
+    },
+    "rear_34": {
+     "rays": 668,
+     "hit_truck": 668,
+     "hit_ground": 0,
+     "background": 0,
+     "first_hit_by_part": {
+      "fender": 118,
+      "underside": 40,
+      "wheel": 310,
+      "body": 157,
+      "well": 43
+     }
+    },
+    "front_34": {
+     "rays": 668,
+     "hit_truck": 667,
+     "hit_ground": 1,
+     "background": 0,
+     "first_hit_by_part": {
+      "wheel": 315,
+      "underside": 16,
+      "fender": 154,
+      "body": 136,
+      "well": 46
+     }
+    },
+    "rear": {
+     "rays": 480,
+     "hit_truck": 480,
+     "background": 0
+    }
+   },
+   "background_rays_C13": 0,
+   "status": "PASS",
+   "rule": "rays from the Side, Rear and both 3/4 views through a grid over each arch opening must hit the truck or the ground; a ray that leaves through the truck is background showing"
+  },
+  "flare_smoothness_L": {
+   "faces": 8062,
+   "edges": 11852,
+   "max_neighbour_angle_deg": 27.35,
+   "p99_deg": 25.48,
+   "min_bend_radius_mm": 38.9,
+   "status": "PASS",
+   "rule": "tightest bend between neighbouring faces at least 25 mm radius (a crease or facet break is a few mm)"
+  },
+  "flare_seat_L": {
+   "points": 159,
+   "min_mm": 1.5,
+   "max_mm": 3.17,
+   "status": "PASS",
+   "rule": "outer edge within 4 mm of the bed side all round (built 1.5 mm off it)"
+  },
+  "flare_smoothness_R": {
+   "faces": 8062,
+   "edges": 11852,
+   "max_neighbour_angle_deg": 27.35,
+   "p99_deg": 25.48,
+   "min_bend_radius_mm": 38.9,
+   "status": "PASS",
+   "rule": "tightest bend between neighbouring faces at least 25 mm radius (a crease or facet break is a few mm)"
+  },
+  "flare_seat_R": {
+   "points": 159,
+   "min_mm": 1.5,
+   "max_mm": 3.17,
+   "status": "PASS",
+   "rule": "outer edge within 4 mm of the bed side all round (built 1.5 mm off it)"
+  },
+  "symmetry_mm": {
+   "flare": 0.0,
+   "liner": 0.0
+  },
+  "status": "PASS"
+ },
+ "no_ai": {
+  "parts_by_source": {
+   "curve": 54,
+   "hand": 120
+  },
+  "item_parts": {
+   "hood_0": "curve",
+   "hood_scoop": "curve",
+   "hood_scoop_mesh": "curve",
+   "hood_vent_L1": "curve",
+   "hood_vent_L1_mesh": "curve",
+   "hood_vent_R1": "curve",
+   "hood_vent_R1_mesh": "curve",
+   "hood_vent_L2": "curve",
+   "hood_vent_L2_mesh": "curve",
+   "hood_vent_R2": "curve",
+   "hood_vent_R2_mesh": "curve",
+   "hood_vent_L3": "curve",
+   "hood_vent_L3_mesh": "curve",
+   "hood_vent_R3": "curve",
+   "hood_vent_R3_mesh": "curve",
+   "hood_vent_L4": "curve",
+   "hood_vent_L4_mesh": "curve",
+   "hood_vent_R4": "curve",
+   "hood_vent_R4_mesh": "curve",
+   "fender_top_L": "curve",
+   "fender_top_R": "curve",
+   "hood_hinge_L": "curve",
+   "hood_hinge_R": "curve",
+   "flare_RL": "curve",
+   "flare_RR": "curve",
+   "arch_liner_L": "curve",
+   "arch_liner_R": "curve"
+  },
+  "status": "PASS"
+ }
+}

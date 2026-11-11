@@ -1,0 +1,159 @@
+{
+ "views": [
+  "01_front",
+  "02_front_left",
+  "03_left",
+  "07_right_v2",
+  "08_front_right"
+ ],
+ "method": "For photos 01, 02, 03, 07 and 08 (the ones that see the windshield or the side glass):\n  1. glass in the photo = dark pixels (HSV value < 95) inside the car mask, in the greenhouse zone;\n  2. the body surface is projected through the photo's solved camera, and its silhouette is aligned to the photo's car\n     silhouette around the greenhouse with a 2D affine warp (ECC). The photos' car is not the spec car's size\n     (Edgar's dimensions are kept), so the glass is fitted relative to the car's own outline, not in absolute pixels;\n  3. the photo's glass splits into pieces at the body-coloured A-pillar: the windshield piece and the side-glass piece;\n  4. the windshield and side-glass regions (regions5 form) are projected the same way and each is scored by its overlap\n     (IoU) with its own photo piece, so the pillar's place is fitted, not only the glass area; Powell search over the\n     parameters, A-pillar width held to 2.5-3 in and the windshield header kept off the roof.",
+ "silhouette_alignment": {
+  "01_front": {
+   "warp": [
+    [
+     0.921999990940094,
+     0.04479999840259552,
+     11.572500228881836
+    ],
+    [
+     -0.0006000000284984708,
+     0.9645000100135803,
+     4.769199848175049
+    ]
+   ],
+   "camera": 0.869,
+   "aligned": 0.909
+  },
+  "02_front_left": {
+   "warp": [
+    [
+     0.9760000109672546,
+     -0.050200000405311584,
+     13.1225004196167
+    ],
+    [
+     -0.015599999576807022,
+     0.9710000157356262,
+     8.102700233459473
+    ]
+   ],
+   "camera": 0.906,
+   "aligned": 0.944
+  },
+  "03_left": {
+   "warp": [
+    [
+     1.000499963760376,
+     0.015599999576807022,
+     -1.8229999542236328
+    ],
+    [
+     -0.007899999618530273,
+     0.9348000288009644,
+     10.825200080871582
+    ]
+   ],
+   "camera": 0.93,
+   "aligned": 0.977
+  },
+  "07_right_v2": {
+   "warp": [
+    [
+     1.0081000328063965,
+     -0.09279999881982803,
+     9.776900291442871
+    ],
+    [
+     0.003800000064074993,
+     0.9422000050544739,
+     7.399400234222412
+    ]
+   ],
+   "camera": 0.939,
+   "aligned": 0.971
+  },
+  "08_front_right": {
+   "warp": [
+    [
+     0.9876000285148621,
+     -0.03660000115633011,
+     2.8203001022338867
+    ],
+    [
+     0.008799999952316284,
+     1.0090999603271484,
+     -1.478700041770935
+    ]
+   ],
+   "camera": 0.927,
+   "aligned": 0.941
+  }
+ },
+ "params_first_G5": {
+  "belt": 1.6,
+  "top": 2.6,
+  "sa": 21.0,
+  "sb": 1.45,
+  "sr": -12.5,
+  "c0": 32.0,
+  "c1": 0.012,
+  "h0": 9.0,
+  "h1": 0.006,
+  "wb": 0.8,
+  "pw": 2.75
+ },
+ "params_used": {
+  "belt": 0.3,
+  "top": 3.95,
+  "sa": 18.59,
+  "sb": 1.44,
+  "sr": -12.2,
+  "c0": 34.17,
+  "c1": 0.0078,
+  "h0": 10.88,
+  "h1": 0.0097,
+  "wb": 1.3,
+  "pw": 2.6
+ },
+ "searches": {},
+ "outline_score_first_G5": {
+  "mean": 0.524,
+  "01_front": 0.769,
+  "02_front_left": 0.38,
+  "03_left": 0.54,
+  "07_right_v2": 0.518,
+  "08_front_right": 0.412
+ },
+ "outline_score_used": {
+  "mean": 0.5601,
+  "01_front": 0.753,
+  "02_front_left": 0.416,
+  "03_left": 0.579,
+  "07_right_v2": 0.609,
+  "08_front_right": 0.444
+ },
+ "built_glass_score_first_G5": {
+  "mean": 0.3992,
+  "01_front": 0.534,
+  "02_front_left": 0.285,
+  "03_left": 0.503,
+  "07_right_v2": 0.365,
+  "08_front_right": 0.308
+ },
+ "built_glass_score_refit_G5": {
+  "mean": 0.4355,
+  "01_front": 0.524,
+  "02_front_left": 0.316,
+  "03_left": 0.507,
+  "07_right_v2": 0.465,
+  "08_front_right": 0.366
+ },
+ "built_glass_score_raised_G5": {
+  "mean": 0.5248,
+  "01_front": 0.732,
+  "02_front_left": 0.341,
+  "03_left": 0.567,
+  "07_right_v2": 0.59,
+  "08_front_right": 0.393
+ }
+}

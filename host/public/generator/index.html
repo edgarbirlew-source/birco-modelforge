@@ -1,0 +1,329 @@
+<!doctype html><html><head><meta charset=utf8><title>ModelForge</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#15171a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ModelForge"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<nav style="position:sticky;top:0;z-index:50;display:flex;gap:4px;white-space:nowrap;overflow-x:auto;align-items:center;padding:8px max(12px,env(safe-area-inset-left,0px));background:#15171a;font:14px system-ui,sans-serif"><img src="/icons/icon-192.png" alt="" width="24" height="24" style="border-radius:6px;margin-right:4px"><a href="/workbench/" style="color:#e9e7e2;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">F-350</a><a href="/workbench/gt40.html" style="color:#e9e7e2;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">GT40 photoreal</a><a href="/generator/" style="color:#1a0d03;background:#f97316;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">Generator</a><a href="/uploads/" style="color:#e9e7e2;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">Uploads</a><a href="/status/" style="color:#e9e7e2;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">Status</a></nav>
+<style>
+:root{--bg:#f4f3ef;--panel:#ffffff;--ink:#1d1f22;--mute:#5d6168;--line:#d9d7d0;--accent:#c2410c;--accent-ink:#fff;--ok:#2f7d32;--warn:#a15c00;--bad:#b42318;--view:#e9e7e1;--chip:#efede7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--panel:#1d2024;--ink:#e9e7e2;--mute:#a3a7ad;--line:#33373d;--accent:#f97316;--accent-ink:#1a0d03;--ok:#6cc070;--warn:#e0a03a;--bad:#f0645a;--view:#202328;--chip:#272a2f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171a;--panel:#1d2024;--ink:#e9e7e2;--mute:#a3a7ad;--line:#33373d;--accent:#f97316;--accent-ink:#1a0d03;--ok:#6cc070;--warn:#e0a03a;--bad:#f0645a;--view:#202328;--chip:#272a2f;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 "IBM Plex Sans",system-ui,sans-serif;margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:600 22px/1.2 "IBM Plex Sans",system-ui,sans-serif;margin:0;text-wrap:balance}
+h2{font:600 13px/1.3 "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 8px}
+.sub{color:var(--mute);margin:4px 0 0;max-width:70ch}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:14px 0}
+.track{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+.track b{display:block;font-size:12px;color:var(--mute);font-weight:500}
+.track span{font-weight:600}
+.grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+#view{position:relative;background:var(--view);border-radius:10px;border:1px solid var(--line);aspect-ratio:4/3;max-width:100%;overflow:hidden}
+#view canvas{display:block;width:100%;height:100%}
+.badge{position:absolute;left:10px;top:10px;background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;max-width:calc(100% - 20px)}
+.badge.unk{top:auto;bottom:10px;color:var(--warn)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button,select{font:inherit;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:7px;padding:6px 10px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+button[disabled]{opacity:.5;cursor:not-allowed}
+button.on{outline:2px solid var(--accent)}
+.list{display:flex;flex-direction:column;gap:6px}
+.item{border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:center;background:var(--panel)}
+.item.sel{outline:2px solid var(--accent)}
+.item img{width:56px;height:42px;object-fit:cover;border-radius:4px;background:var(--view)}
+.item small{color:var(--mute);display:block}
+.tag{display:inline-block;font:500 11px/1.4 "IBM Plex Mono",ui-monospace,monospace;padding:1px 6px;border-radius:4px;border:1px solid var(--line)}
+.tag.real{color:var(--ok);border-color:var(--ok)}.tag.ai{color:var(--warn);border-color:var(--warn)}.tag.ref{color:var(--mute)}
+.drop{border:1.5px dashed var(--line);border-radius:8px;padding:14px;text-align:center;color:var(--mute)}
+.drop.hot{border-color:var(--accent);color:var(--ink)}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.thumb{width:92px;font-size:11px}.thumb img{width:92px;height:68px;object-fit:cover;border-radius:4px;display:block}
+.thumb select{width:100%;padding:2px;font-size:11px;margin-top:2px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500}
+.tw{overflow-x:auto}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px}
+.paintrow{flex-wrap:wrap;gap:6px;align-items:center}.paintrow input[type=color]{width:34px;height:28px;padding:0;border:1px solid var(--line);border-radius:6px;background:none}.sw{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);padding:0;cursor:pointer}.sw.on{outline:2px solid var(--accent);outline-offset:1px}
+.note{font-size:12px;color:var(--mute)}
+.status{font-size:13px;padding:6px 8px;border-radius:6px;background:var(--chip);margin-top:8px}
+.parts{display:flex;flex-wrap:wrap;gap:4px}
+.parts button{padding:3px 7px;font-size:12px}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.photos figure{margin:0}.photos img{width:100%;border-radius:6px;background:var(--view)}
+.photos figcaption{font-size:11px;color:var(--mute)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<div class="wrap">
+  <h1>ModelForge Generator</h1>
+  <p class="sub">Photo in, complete 3D model out. An open-source AI model predicts the whole object, hidden sides included, from one or more photos. This is a prototype: nothing here is approved or released to the game.</p>
+  <div class="tracks" id="tracks"></div>
+
+  <div class="grid">
+    <div class="col">
+      <div class="card">
+        <h2>Generate</h2>
+        <div class="drop" id="drop">Drop photos here or <label style="color:var(--accent);cursor:pointer;text-decoration:underline">choose files<input id="file" type="file" accept="image/*" multiple hidden></label><br><span class="note">1 photo: single-image model. 2-4 photos of the same object in the same configuration: multi-view model.</span></div>
+        <div class="thumbs" id="thumbs"></div>
+        <div class="row" style="margin-top:8px">
+          <select id="model" aria-label="Model"><option value="auto">Model: automatic</option><option value="hunyuan3d_2">Hunyuan3D-2 (one photo)</option><option value="hunyuan3d_2mv">Hunyuan3D-2mv (2-4 photos)</option><option value="triposr">TripoSR (one photo, fast, MIT)</option></select>
+          <select id="kind" aria-label="Photo kind"><option value="real">Real photos</option><option value="ai">AI-generated images</option></select>
+        </div>
+        <div class="row" style="margin-top:8px"><button class="primary" id="go" disabled>Generate</button><span class="note" id="gonote"></span></div>
+        <div class="status" id="status" hidden></div>
+      </div>
+      <div class="card">
+        <h2>Models</h2>
+        <div class="list" id="gallery"></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <div class="row"><button id="mGen" class="on">Generated</button><button id="mParts">Parts</button><button id="mG3">G3 (hand-built)</button><button id="mBoth">Overlay with G3</button></div>
+          <div class="row"><button id="mClay">Clay</button><button id="mWire">Wire</button><button id="mSpin" class="on">Spin</button><button id="exp">Export GLB</button></div>
+          <div class="row paintrow" id="paintRow" hidden><span class="note">Paint</span><input type="color" id="pCol" value="#16171a" aria-label="Paint colour"><span id="pSw"></span><span class="note">Finish</span><span id="pFin"></span></div>
+        </div>
+        <div id="view"><div class="badge" id="badge">Loading…</div><div class="badge unk" id="unk"></div></div>
+        <div style="margin-top:10px"><h2>Parts</h2><div class="parts" id="parts"><span class="note">Pick a model with parts.</span></div>
+          <div class="row" style="margin-top:6px"><button id="editOk" disabled>Edit: push selected part out 2 cm</button><button id="editBad" disabled>Edit: move its shared edge 5 cm</button><button id="editReset" disabled>Undo edits</button></div>
+          <div class="status" id="editMsg" hidden></div></div>
+      </div>
+      <div class="card"><h2>Input and what the model saw</h2><div class="photos" id="photos"></div></div>
+      <div class="card"><h2>Comparison with G3</h2><div class="tw" id="compare"><span class="note">Pick a generated model.</span></div></div>
+      <div class="card"><h2>Run details</h2><div class="tw mono" id="meta"></div></div>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="/mf-mobile.css"><script src="/mf-mobile.js" defer></script>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+// Hosted app: AI meshes ship without surface normals; without them most phone GPUs light every pixel black.
+function mfFixNormals(root){root.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();});return root;}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+// ---------- data ----------
+const DATA = await (await fetch('data/results.json')).json();
+const b64buf = t => { const s = atob(t.trim()); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; };
+const loader = new GLTFLoader();
+async function loadGLB(url) {
+  const r = await fetch(url); if (!r.ok) throw new Error(url + ': ' + r.status);
+  const buf = await r.arrayBuffer(); // hosted app: binary GLB (the claude.ai page uses base64 text)
+  return await new Promise((res, rej) => loader.parse(buf, '', g => res(mfFixNormals(g.scene)), rej));
+}
+$('tracks').innerHTML = DATA.tracks.map(t => `<div class="track"><b>${esc(t.track)}</b><span style="color:var(--${t.cls})">${esc(t.status)}</span><div class="note">${esc(t.detail)}</div></div>`).join('');
+
+// ---------- viewer ----------
+const view = $('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); view.prepend(renderer.domElement);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), 0.04).texture; // reflections for paint, glass and chrome
+const camera = new THREE.PerspectiveCamera(35, 4 / 3, 0.05, 200);
+const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.2;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x777766, 0.5));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(4, 8, 5); scene.add(sun);
+const grid = new THREE.GridHelper(16, 32, 0x888888, 0xbbbbbb); grid.material.opacity = .35; grid.material.transparent = true; scene.add(grid);
+const root = new THREE.Group(); scene.add(root);
+window.__mfview = { camera, controls }; // test hook: lets automated checks set the camera
+window.__mfView = { camera, controls, baseAspect: 4 / 3, reset: () => frame(root) }; // hosted app: phone controls (mf-mobile.js)
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(view); resize();
+function bg() { scene.background = new THREE.Color(css('--view') || '#e9e7e1'); }
+bg(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', bg);
+(function loop() { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+function frame(obj) {
+  const b = new THREE.Box3().setFromObject(obj), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+  const d = Math.max(s.x, s.y, s.z) * 1.6 * Math.max(1, (4 / 3) / camera.aspect); /* hosted app: step back on tall phone screens */ controls.target.copy(c); camera.position.set(c.x + d * .8, c.y + d * .45, c.z - d * .9); camera.near = d / 100; camera.far = d * 20; camera.updateProjectionMatrix();
+  grid.position.y = b.min.y; grid.scale.setScalar(Math.max(1, d / 8));
+}
+
+// ---------- state ----------
+let cur = null, mode = 'gen', clay = false, wire = false, cache = {}, partsObj = null, selPart = null, original = null;
+const PCOL = i => new THREE.Color().setHSL((i * 0.137) % 1, .55, .55);
+async function get(url) { return cache[url] ??= await loadGLB(url); }
+function styleMeshes(obj, how) {
+  obj.traverse(o => { if (!o.isMesh) return; const old = o.material;
+    if (!o.userData.orig) o.userData.orig = old;
+    let m;
+    if (how === 'clay') m = new THREE.MeshStandardMaterial({ color: 0xb9b4aa, roughness: .8, metalness: 0, wireframe: wire });
+    else if (how === 'ghost') m = new THREE.MeshStandardMaterial({ color: 0x3b82f6, transparent: true, opacity: .28, depthWrite: false, wireframe: wire });
+    else if (how?.isColor) m = new THREE.MeshStandardMaterial({ color: how, roughness: .7, wireframe: wire });
+    else { m = o.userData.orig.clone(); m.wireframe = wire; if (m.vertexColors === false && o.geometry.attributes.color) m.vertexColors = true; }
+    o.material = m; });
+}
+async function show() {
+  root.clear(); partsObj = null; selPart = null; original = null; editUI(false);
+  if (!cur) return;
+  const add = async (url, how) => { const o = (await get(url)).clone(true); styleMeshes(o, how); root.add(o); return o; };
+  if (mode === 'g3' || !cur.glb) { await add(DATA.g3[cur.config || '2024'], clay ? 'clay' : null); $('unk').textContent = 'G3: built by hand from photo landmarks. Red = unknown.'; }
+  else if (mode === 'parts' && cur.parts) {
+    partsObj = (await get(cur.parts)).clone(true); let i = 0;
+    partsObj.traverse(o => { if (o.isMesh) { o.geometry = o.geometry.clone(); if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); styleMeshes(o, PCOL(i++)); o.userData.part = o.name || o.parent?.name; } });
+    root.add(partsObj); original = new Map(); partsObj.traverse(o => { if (o.isMesh) original.set(o, o.geometry.attributes.position.array.slice()); });
+    $('unk').textContent = 'Parts cut from the generated mesh. Hidden sides are AI predictions, not measurements.';
+    editUI(true);
+  } else if (mode === 'both' && cur.aligned) {
+    await add(cur.aligned, clay ? 'clay' : null); await add(DATA.g3[cur.config || '2024'], 'ghost');
+    $('unk').textContent = 'Blue ghost = G3. Generated mesh scaled and placed onto G3 (one uniform scale + rigid fit).';
+  } else { await add(cur.aligned || cur.glb, clay ? 'clay' : null); $('unk').textContent = 'AI-generated: hidden sides are predicted, not measured.'; }
+  frame(root);
+  $('badge').textContent = cur.title;
+  renderParts(); applyPaint();
+}
+function setMode(m) { mode = m; for (const [id, v] of [['mGen', 'gen'], ['mParts', 'parts'], ['mG3', 'g3'], ['mBoth', 'both']]) $(id).classList.toggle('on', v === m); show(); }
+$('mGen').onclick = () => setMode('gen'); $('mParts').onclick = () => setMode('parts'); $('mG3').onclick = () => setMode('g3'); $('mBoth').onclick = () => setMode('both');
+$('mClay').onclick = () => { clay = !clay; $('mClay').classList.toggle('on', clay); show(); };
+$('mWire').onclick = () => { wire = !wire; $('mWire').classList.toggle('on', wire); show(); };
+$('mSpin').onclick = () => { controls.autoRotate = !controls.autoRotate; $('mSpin').classList.toggle('on', controls.autoRotate); };
+
+// ---------- paint colour and finish (models that carry a separate "car_paint" material) ----------
+const SWATCHES = [['Agate Black', '#16171a'], ['Oxford White', '#e9e9e4'], ['Iconic Silver', '#a9adb1'], ['Carbonized Gray', '#4a4d52'], ['Rapid Red', '#8e1418'], ['Antimatter Blue', '#1d2a44'], ['Avalanche', '#c9c6bd']];
+const FINISHES = { Gloss: { metalness: 0.05, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.03 }, Metallic: { metalness: 0.65, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.04 },
+  Satin: { metalness: 0.25, roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.35 }, Matte: { metalness: 0.0, roughness: 0.88, clearcoat: 0, clearcoatRoughness: 0.5 } };
+let paint = { color: '#16171a', finish: 'Gloss' };
+function applyPaint() {
+  let found = false;
+  root.traverse(o => { if (!o.isMesh || o.userData.orig?.name !== 'car_paint' || clay) return; found = true;
+    const m = o.material; m.color.set(paint.color).multiplyScalar(1 / 0.58); /* detail map mean = 0.58 linear */ Object.assign(m, FINISHES[paint.finish]); m.needsUpdate = true; });
+  $('paintRow').hidden = !found;
+  $('pCol').value = paint.color;
+  document.querySelectorAll('#pSw .sw').forEach(b => b.classList.toggle('on', b.dataset.c === paint.color));
+  document.querySelectorAll('#pFin button').forEach(b => b.classList.toggle('on', b.dataset.f === paint.finish));
+}
+$('pSw').innerHTML = SWATCHES.map(([n, c]) => `<button class="sw" title="${n}" aria-label="${n}" data-c="${c}" style="background:${c}"></button>`).join('');
+$('pFin').innerHTML = Object.keys(FINISHES).map(f => `<button data-f="${f}">${f}</button>`).join('');
+$('pSw').onclick = e => { const c = e.target.dataset?.c; if (c) { paint.color = c; applyPaint(); } };
+$('pFin').onclick = e => { const f = e.target.dataset?.f; if (f) { paint.finish = f; applyPaint(); } };
+$('pCol').oninput = e => { paint.color = e.target.value; applyPaint(); };
+
+// ---------- gallery ----------
+function renderGallery() {
+  const items = [...DATA.results, ...liveJobs];
+  $('gallery').innerHTML = items.map((r, i) => `<div class="item ${cur === r ? 'sel' : ''}" data-i="${i}"><img alt="" src="${esc(r.thumb || '')}"><div><b>${esc(r.title)}</b> <span class="tag ${r.input_kind === 'real' ? 'real' : 'ai'}">${r.input_kind === 'real' ? 'REAL PHOTO' : 'AI IMAGE'}</span><small>${esc(r.model_label || '')} · ${esc(r.status || 'done')}</small></div></div>`).join('') || '<span class="note">No models yet.</span>';
+  $('gallery').querySelectorAll('.item').forEach(el => el.onclick = () => pick(items[+el.dataset.i]));
+}
+function pick(r) {
+  cur = r; renderGallery(); if (mode === 'parts' && !r.parts) mode = 'gen'; setMode(mode);
+  $('photos').innerHTML = (r.photos || []).map(p => `<figure><img alt="" src="${esc(p.src)}"><figcaption>${esc(p.caption)}</figcaption></figure>`).join('') || '<span class="note">—</span>';
+  const c = r.compare;
+  $('compare').innerHTML = c ? compareTable(c) : '<span class="note">No comparison for this model.</span>';
+  $('meta').innerHTML = r.meta ? `<table>${Object.entries(r.meta).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(typeof v === 'object' ? JSON.stringify(v) : v)}</td></tr>`).join('')}</table>` : '';
+}
+function compareTable(c) {
+  const rows = c.rows.map(x => `<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td>${esc(x[3] || '')}</td></tr>`).join('');
+  return `<table><tr><th>Check</th><th>Generated</th><th>G3</th><th>Reading</th></tr>${rows}</table><p class="note">${esc(c.note)}</p>`;
+}
+
+// ---------- parts + edit test ----------
+function renderParts() {
+  if (!partsObj) { $('parts').innerHTML = cur?.parts ? '<span class="note">Switch to Parts view.</span>' : '<span class="note">No parts for this model.</span>'; return; }
+  const names = []; partsObj.traverse(o => { if (o.isMesh) names.push(o); });
+  $('parts').innerHTML = names.map((o, i) => `<button data-i="${i}">${esc(o.userData.part)}</button>`).join('');
+  $('parts').querySelectorAll('button').forEach(b => b.onclick = () => {
+    selPart = names[+b.dataset.i]; $('parts').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    names.forEach(o => { o.material.emissive = new THREE.Color(o === selPart ? 0x553300 : 0x000000); });
+  });
+}
+function editUI(on) { for (const id of ['editOk', 'editBad', 'editReset']) $(id).disabled = !on; $('editMsg').hidden = true; }
+function boundaryKeys(mesh) { // vertices this part shares with any other part (same position)
+  const key = (a, i) => `${a[i].toFixed(5)},${a[i + 1].toFixed(5)},${a[i + 2].toFixed(5)}`;
+  const others = new Set(); partsObj.traverse(o => { if (o.isMesh && o !== mesh) { const a = o.geometry.attributes.position.array; for (let i = 0; i < a.length; i += 3) others.add(key(a, i)); } });
+  const a = original.get(mesh), b = new Set(); for (let i = 0; i < a.length; i += 3) if (others.has(key(a, i))) b.add(i / 3); return b;
+}
+const hash = a => { let h = 2166136261; for (let i = 0; i < a.length; i++) { h ^= Math.round(a[i] * 1e5); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); };
+function msg(t, ok) { $('editMsg').hidden = false; $('editMsg').innerHTML = t; $('editMsg').style.color = ok ? 'var(--ok)' : 'var(--bad)'; }
+$('editOk').onclick = () => {
+  if (!selPart) return msg('Pick a part first.', false);
+  const before = new Map(); partsObj.traverse(o => { if (o.isMesh && o !== selPart) before.set(o, hash(o.geometry.attributes.position.array)); });
+  const g = selPart.geometry; g.computeVertexNormals(); const p = g.attributes.position, n = g.attributes.normal, B = boundaryKeys(selPart);
+  let moved = 0; for (let i = 0; i < p.count; i++) { if (B.has(i)) continue; p.setXYZ(i, p.getX(i) + n.getX(i) * .02, p.getY(i) + n.getY(i) * .02, p.getZ(i) + n.getZ(i) * .02); moved++; }
+  p.needsUpdate = true; g.computeVertexNormals();
+  let changed = 0; before.forEach((h, o) => { if (hash(o.geometry.attributes.position.array) !== h) changed++; });
+  msg(`Accepted: ${esc(selPart.userData.part)} pushed out 2 cm (${moved} vertices). Its ${B.size} shared-edge vertices stayed put. Other parts changed: ${changed}.`, changed === 0);
+};
+$('editBad').onclick = () => {
+  if (!selPart) return msg('Pick a part first.', false);
+  const B = boundaryKeys(selPart);
+  msg(`Refused: moving the shared edge of ${esc(selPart.userData.part)} by 5 cm would open a gap with its neighbours (${B.size} shared vertices). Nothing was changed.`, true);
+};
+$('editReset').onclick = () => { original.forEach((a, o) => { o.geometry.attributes.position.array.set(a); o.geometry.attributes.position.needsUpdate = true; o.geometry.computeVertexNormals(); }); msg('Edits undone.', true); };
+
+// ---------- export ----------
+$('exp').onclick = async () => {
+  const dl = await window.claude?.use?.('downloads').catch(() => null);
+  const glb = await new GLTFExporter().parseAsync(root, { binary: true });
+  const name = (cur?.id || 'model') + '.glb';
+  const blob = new Blob([glb], { type: 'model/gltf-binary' });
+  if (dl) { try { await dl.save({ filename: name, data: blob }); } catch (e) { $('status').hidden = false; $('status').textContent = 'Export cancelled or refused: ' + (e.code || e.message); } }
+  else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); }
+};
+
+// ---------- generate (live) ----------
+let files = [], liveJobs = [];
+const VIEWS = ['front', 'left', 'back', 'right'];
+function renderThumbs() {
+  $('thumbs').innerHTML = files.map((f, i) => `<div class="thumb"><img alt="" src="${f.url}"><select data-i="${i}">${['any', ...VIEWS].map(v => `<option ${f.view === v ? 'selected' : ''}>${v}</option>`).join('')}</select></div>`).join('');
+  $('thumbs').querySelectorAll('select').forEach(s => s.onchange = () => files[+s.dataset.i].view = s.value);
+  $('go').disabled = !files.length || !gen.ready;
+}
+function addFiles(list) { for (const f of list) if (f.type.startsWith('image/') && files.length < 4) files.push({ file: f, url: URL.createObjectURL(f), view: files.length ? VIEWS[files.length] : 'front' }); renderThumbs(); }
+$('file').onchange = e => addFiles(e.target.files);
+const drop = $('drop');
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('hot'); }; drop.ondragleave = () => drop.classList.remove('hot');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('hot'); addFiles(e.dataTransfer.files); };
+
+const gen = { ready: false };
+function status(t) { $('status').hidden = false; $('status').innerHTML = t; }
+(async () => {
+  const [assets, db, comments] = await Promise.all(['assets', 'db', 'comments'].map(n => window.claude?.use?.(n).catch(() => null) ?? null));
+  Object.assign(gen, { assets, db, comments });
+  if (!assets || !db || !comments) { $('gonote').textContent = window.claude ? 'Generating needs editor access to this page.' : 'New models are generated through Claude for now: send your photos in the ModelForge project and they appear here after the next update.'; $('drop').hidden = true; $('model').closest('.row').hidden = true; return; }
+  gen.ready = true; renderThumbs();
+  db.collection('jobs').orderBy('created', 'desc').limit(20).onSnapshot(snap => {
+    liveJobs = snap.docs.map(d => ({ id: d.id, ...d.data() })).map(j => ({ ...j, title: j.title || ('Job ' + j.id.slice(0, 6)), live: true,
+      glb: j.result?.glb_url, aligned: j.result?.aligned_url, thumb: j.images?.[0]?.url, photos: (j.images || []).map(x => ({ src: x.url, caption: `${x.view} · ${j.input_kind === 'real' ? 'real photo' : 'AI image'}` })), meta: j.result?.meta, status: j.status }));
+    renderGallery();
+    if (cur?.live) { const n = liveJobs.find(j => j.id === cur.id); if (n && n.status !== cur.status) { pick(n); } }
+  }, () => {});
+})();
+$('go').onclick = async () => {
+  if (!gen.ready || !files.length) return;
+  $('go').disabled = true;
+  try {
+    const can = await gen.comments.canSendToClaude().catch(() => 'off');
+    status('Uploading photos…');
+    const images = [];
+    for (const f of files) { const r = await gen.assets.upload(f.file); images.push({ asset_id: r.id, url: r.url, view: f.view, name: f.file.name }); }
+    let model = $('model').value; if (model === 'auto') model = images.length > 1 ? 'hunyuan3d_2mv' : 'hunyuan3d_2';
+    const ref = await gen.db.collection('jobs').add({ created: new Date().toISOString(), status: 'queued', model, input_kind: $('kind').value, images, title: images.map(i => i.name).join(' + ').slice(0, 60) });
+    if (can === 'available') {
+      await gen.comments.sendToClaude({ anchor: await gen.comments.anchorFor($('go')), text: `ModelForge generate job ${ref.id}: model ${model}, ${images.length} image(s). Please run it on the generator worker and attach the result.` });
+      status(`Queued job <b>${esc(ref.id.slice(0, 6))}</b> and sent it to the ModelForge worker. Generation on the free CPU worker takes about 10-40 minutes; this page updates by itself.`);
+    } else {
+      status(`Queued job <b>${esc(ref.id.slice(0, 6))}</b>. No ModelForge session is attached right now (${esc(can)}), so it will start when one is. Nothing is lost.`);
+    }
+    files = []; renderThumbs();
+  } catch (e) { status('Could not queue the job: ' + esc(e.code || e.message)); }
+  $('go').disabled = !files.length;
+};
+
+renderGallery(); pick(DATA.results[0]);
+window.__gen = { DATA, root, setMode, pick, get cur() { return cur; } };
+</script>
+
+</body></html>

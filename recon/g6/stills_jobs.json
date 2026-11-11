@@ -1,0 +1,402 @@
+[
+ {
+  "name": "hi_overview_front34",
+  "model": "hi",
+  "loc": [
+   235,
+   175,
+   70
+  ],
+  "target": [
+   0,
+   0,
+   20
+  ],
+  "lens": 50,
+  "size": [
+   1600,
+   1000
+  ],
+  "samples": 64
+ },
+ {
+  "name": "hi_overview_rear34",
+  "model": "hi",
+  "loc": [
+   -230,
+   -170,
+   80
+  ],
+  "target": [
+   0,
+   0,
+   20
+  ],
+  "lens": 50,
+  "size": [
+   1600,
+   1000
+  ],
+  "samples": 64
+ },
+ {
+  "name": "hi_overview_side",
+  "model": "hi",
+  "loc": [
+   0,
+   330,
+   30
+  ],
+  "target": [
+   0,
+   0,
+   20
+  ],
+  "lens": 50,
+  "size": [
+   1600,
+   1000
+  ],
+  "samples": 64
+ },
+ {
+  "name": "hi_headlight",
+  "model": "hi",
+  "loc": [
+   112,
+   40,
+   40
+  ],
+  "target": [
+   76,
+   24.5,
+   22
+  ],
+  "lens": 70,
+  "size": [
+   1280,
+   720
+  ],
+  "samples": 64
+ },
+ {
+  "name": "hi_hood_pin",
+  "model": "hi",
+  "loc": [
+   84,
+   22,
+   40
+  ],
+  "target": [
+   66.5,
+   5.6,
+   24.2
+  ],
+  "lens": 100,
+  "size": [
+   1280,
+   720
+  ],
+  "samples": 64
+ },
+ {
+  "name": "hi_mirror",
+  "model": "hi",
+  "loc": [
+   50,
+   50,
+   42
+  ],
+  "target": [
+   26,
+   28.4,
+   33.5
+  ],
+  "lens": 85,
+  "size": [
+   1280,
+   720
+  ],
+  "samples": 64
+ },
+ {
+  "name": "hi_window_vent",
+  "model": "hi",
+  "loc": [
+   4,
+   68,
+   36
+  ],
+  "target": [
+   2,
+   24,
+   33
+  ],
+  "lens": 60,
+  "size": [
+   1280,
+   720
+  ],
+  "samples": 64
+ },
+ {
+  "name": "hi_wheel",
+  "model": "hi",
+  "loc": [
+   55,
+   92,
+   16
+  ],
+  "target": [
+   47.5,
+   28.7,
+   12.5
+  ],
+  "lens": 60,
+  "size": [
+   1280,
+   720
+  ],
+  "samples": 64
+ },
+ {
+  "name": "hi_exhaust",
+  "model": "hi",
+  "loc": [
+   -112,
+   34,
+   12
+  ],
+  "target": [
+   -80,
+   0,
+   17.5
+  ],
+  "lens": 60,
+  "size": [
+   1280,
+   720
+  ],
+  "samples": 64
+ },
+ {
+  "name": "hi_deck_vents",
+  "model": "hi",
+  "loc": [
+   -78,
+   -12,
+   74
+  ],
+  "target": [
+   -39.4,
+   0,
+   34.5
+  ],
+  "lens": 60,
+  "size": [
+   1280,
+   720
+  ],
+  "samples": 64
+ },
+ {
+  "name": "game_overview_front34",
+  "model": "game",
+  "loc": [
+   235,
+   175,
+   70
+  ],
+  "target": [
+   0,
+   0,
+   20
+  ],
+  "lens": 50,
+  "size": [
+   1600,
+   1000
+  ],
+  "samples": 64
+ },
+ {
+  "name": "game_overview_rear34",
+  "model": "game",
+  "loc": [
+   -230,
+   -170,
+   80
+  ],
+  "target": [
+   0,
+   0,
+   20
+  ],
+  "lens": 50,
+  "size": [
+   1600,
+   1000
+  ],
+  "samples": 64
+ },
+ {
+  "name": "game_overview_side",
+  "model": "game",
+  "loc": [
+   0,
+   330,
+   30
+  ],
+  "target": [
+   0,
+   0,
+   20
+  ],
+  "lens": 50,
+  "size": [
+   1600,
+   1000
+  ],
+  "samples": 64
+ },
+ {
+  "name": "game_headlight",
+  "model": "game",
+  "loc": [
+   112,
+   40,
+   40
+  ],
+  "target": [
+   76,
+   24.5,
+   22
+  ],
+  "lens": 70,
+  "size": [
+   1280,
+   720
+  ],
+  "samples": 64
+ },
+ {
+  "name": "game_hood_pin",
+  "model": "game",
+  "loc": [
+   84,
+   22,
+   40
+  ],
+  "target": [
+   66.5,
+   5.6,
+   24.2
+  ],
+  "lens": 100,
+  "size": [
+   1280,
+   720
+  ],
+  "samples": 64
+ },
+ {
+  "name": "game_mirror",
+  "model": "game",
+  "loc": [
+   50,
+   50,
+   42
+  ],
+  "target": [
+   26,
+   28.4,
+   33.5
+  ],
+  "lens": 85,
+  "size": [
+   1280,
+   720
+  ],
+  "samples": 64
+ },
+ {
+  "name": "game_window_vent",
+  "model": "game",
+  "loc": [
+   4,
+   68,
+   36
+  ],
+  "target": [
+   2,
+   24,
+   33
+  ],
+  "lens": 60,
+  "size": [
+   1280,
+   720
+  ],
+  "samples": 64
+ },
+ {
+  "name": "game_wheel",
+  "model": "game",
+  "loc": [
+   55,
+   92,
+   16
+  ],
+  "target": [
+   47.5,
+   28.7,
+   12.5
+  ],
+  "lens": 60,
+  "size": [
+   1280,
+   720
+  ],
+  "samples": 64
+ },
+ {
+  "name": "game_exhaust",
+  "model": "game",
+  "loc": [
+   -112,
+   34,
+   12
+  ],
+  "target": [
+   -80,
+   0,
+   17.5
+  ],
+  "lens": 60,
+  "size": [
+   1280,
+   720
+  ],
+  "samples": 64
+ },
+ {
+  "name": "game_deck_vents",
+  "model": "game",
+  "loc": [
+   -78,
+   -12,
+   74
+  ],
+  "target": [
+   -39.4,
+   0,
+   34.5
+  ],
+  "lens": 60,
+  "size": [
+   1280,
+   720
+  ],
+  "samples": 64
+ }
+]

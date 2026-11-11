@@ -1,0 +1,25 @@
+{
+ "rule": "proposal stripped when the projected add-ons cover >= 0.3 of it",
+ "photos": {
+  "GT40REAL_03_left_side_b": {
+   "proposals_stripped": 0,
+   "px_removed": 0,
+   "addon_px_projected": 1240
+  },
+  "GT40REAL_08_rear_b": {
+   "proposals_stripped": 0,
+   "px_removed": 0,
+   "addon_px_projected": 0
+  },
+  "GT40REAL_09_rear_right_34": {
+   "proposals_stripped": 1,
+   "px_removed": 1792,
+   "addon_px_projected": 1353
+  },
+  "GT40REAL_16_front_low": {
+   "proposals_stripped": 3,
+   "px_removed": 34197,
+   "addon_px_projected": 42798
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "id": "COR-021",
+ "title": "Hidden lamp housing 19-20 mm into the fender top",
+ "asset": "f350_2013_crewcab_drw",
+ "model_version": "C5",
+ "input_images": [
+  "realphotos A 20241127_081836.png",
+  "realphotos B 20260501_065024.jpg"
+ ],
+ "owner_annotation": "Edgar 20:45Z \"very close, but not approved\", eight items (5d)",
+ "requested_result": "no overlap",
+ "defect_category": "intersecting_or_disconnected_panels",
+ "affected_geometry": [
+  "light_head_L/R",
+  "fender_top_L/R"
+ ],
+ "root_cause": {
+  "text": "housing built to the lamp outline, fender to the hood shut line",
+  "established": true
+ },
+ "before_after": {
+  "depth_mm": [
+   18.9,
+   20.1
+  ]
+ },
+ "classification": "reusable",
+ "rule_ids": [
+  "MF-R009"
+ ],
+ "rule_change": "automatic: the less visible part gives way, compressed along the clearing axis, mesh-damage guard",
+ "test_f350": "tests F350: both housings cleared automatically",
+ "test_unseen": [
+  {
+   "rule": "MF-R009",
+   "assets": [
+    "hotrod",
+    "monster",
+    "mopar",
+    "police",
+    "supercar"
+   ],
+   "caught": 0,
+   "repaired": 0,
+   "new_defects": 0,
+   "new_warnings": 0,
+   "improved": false
+  }
+ ],
+ "confidence": "high",
+ "applicability": "closed parts",
+ "limitations": "adds triangles in the hidden part",
+ "sources": [
+  "docs/F350_C6.md"
+ ],
+ "at": "2026-11-04",
+ "learned": false
+}

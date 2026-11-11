@@ -1,0 +1,158 @@
+// ModelForge standalone web app server (Railway). Node standard library only.
+// Serves public/ behind a single owner password (MF_PASSWORD). Fails closed when no password is set.
+import http from 'node:http';
+import { createHmac, createHash, timingSafeEqual } from 'node:crypto';
+import { readFile, stat, mkdir, readdir, writeFile, unlink, rename } from 'node:fs/promises';
+import { createWriteStream, createReadStream, readFileSync } from 'node:fs';
+import { pipeline } from 'node:stream/promises';
+import { join, normalize, extname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
+const PORT = +process.env.PORT || 8080;
+const PASSWORD = process.env.MF_PASSWORD || '';
+const SECRET = process.env.MF_SECRET || PASSWORD; // rotate MF_SECRET (or the password) to sign everyone out
+const COOKIE = 'mf_session';
+const MAX_AGE = 60 * 60 * 24 * 180; // 180 days, so the homescreen app stays signed in
+const UPLOAD_DIR = process.env.MF_UPLOAD_DIR || '/data/uploads'; // Railway volume mounted at /data
+const INBOX_KEY = process.env.MF_INBOX_KEY || ''; // read-only key so a Claude session can collect uploads
+const MAX_UPLOAD = 200 * 1024 * 1024;
+const PUBLIC = new Set(['/login', '/healthz', '/manifest.webmanifest', '/sw.js', '/favicon.ico']);
+// Read-only QC access (issue #72, owner decision): these GET paths need no sign-in so the QC auditor can check the
+// live site. Published models only (qc_public.json, kept equal to docs/published_models.json by CI); every write
+// route, the uploads, the other pages and every unpublished or withdrawn model stay behind the password.
+const HERE = fileURLToPath(new URL('.', import.meta.url));
+const QC_MODELS = (() => { try { return JSON.parse(readFileSync(join(HERE, 'qc_public.json'), 'utf8')).models || []; } catch { return []; } })();
+const QC_GLB = new Set(QC_MODELS.map(m => `/workbench/data/${m}.glb`));
+const qcPublic = p => p === '/status/' || p === '/status/index.html' || p === '/workbench/gt40.html' || p === '/api/qc/manifest' ||
+  QC_GLB.has(p) || /^\/workbench\/data\/hdri\/[A-Za-z0-9_-]+\.hdr$/.test(p) || /^\/vendor\/three\/[A-Za-z0-9_./-]+\.js$/.test(p) && !p.includes('..');
+const STARTED = new Date().toISOString();
+let manifest = null;
+async function qcManifest() {
+  if (manifest) return manifest;
+  const html = await readFile(join(ROOT, 'workbench', 'gt40.html'), 'utf8');
+  const sel = (html.match(/<select id="model">([\s\S]*?)<\/select>/) || [, ''])[1];
+  const opts = [...sel.matchAll(/<option value="([^"]+)"[^>]*>([^<]*)<\/option>/g)].map(m => ({ id: m[1], label: m[2] }));
+  const glbs = {};
+  for (const m of QC_MODELS) {
+    try { const b = await readFile(join(ROOT, 'workbench', 'data', m + '.glb')); glbs[m] = { path: `/workbench/data/${m}.glb`, bytes: b.length, sha256: createHash('sha256').update(b).digest('hex') }; }
+    catch { glbs[m] = { path: `/workbench/data/${m}.glb`, missing: true }; }
+  }
+  manifest = { git_sha: process.env.RAILWAY_GIT_COMMIT_SHA || null, git_branch: process.env.RAILWAY_GIT_BRANCH || null,
+    deployment_id: process.env.RAILWAY_DEPLOYMENT_ID || null, deployed_at: STARTED,
+    viewer: '/workbench/gt40.html', viewer_default_model: opts[0] ? opts[0].id : null, dropdown_models: opts, published_glbs: glbs };
+  return manifest;
+}
+
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.glb': 'model/gltf-binary', '.css': 'text/css', '.hdr': 'application/octet-stream' };
+
+const sign = v => createHmac('sha256', SECRET).update(v).digest('base64url');
+const token = () => { const exp = Math.floor(Date.now() / 1000) + MAX_AGE; return `${exp}.${sign(String(exp))}`; };
+const same = (a, b) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };
+function authed(req) {
+  const m = (req.headers.cookie || '').match(/(?:^|;\s*)mf_session=([^;]+)/); if (!m) return false;
+  const [exp, sig] = m[1].split('.'); return !!sig && +exp > Date.now() / 1000 && same(sig, sign(exp));
+}
+const fails = new Map(); // ip -> [count, firstAt]; 10 wrong passwords per 15 minutes
+function limited(ip) { const f = fails.get(ip); if (!f) return false; if (Date.now() - f[1] > 9e5) { fails.delete(ip); return false; } return f[0] >= 10; }
+const security = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY' };
+
+const loginPage = msg => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ModelForge</title><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#15171a">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ModelForge">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#15171a;color:#e9e7e2;font:16px system-ui,sans-serif}
+form{width:min(320px,calc(100vw - 32px));display:flex;flex-direction:column;gap:12px;text-align:center}img{width:96px;height:96px;border-radius:22px;margin:0 auto}
+input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #33373d;background:#1d2024;color:inherit}button{background:#f97316;border-color:#f97316;color:#1a0d03;font-weight:600}
+p{margin:0;color:#f0645a;min-height:1.2em}</style></head><body><form method="post" action="/login"><img src="/icons/icon-192.png" alt=""><h1 style="margin:0;font-size:22px">ModelForge</h1>
+<input type="password" name="password" placeholder="Password" autocomplete="current-password" autofocus required><button>Sign in</button><p>${msg}</p></form></body></html>`;
+
+function send(res, code, body, headers = {}) { res.writeHead(code, { ...security, ...headers }); res.end(body); }
+const json = (res, code, obj) => send(res, code, JSON.stringify(obj), { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+
+// ---------- uploads (stored on the Railway volume) ----------
+const safeName = n => String(n || 'file').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9._-]+/g, '_').replace(/^[._]+/, '').slice(-120) || 'file';
+const stored = name => { if (!/^[0-9TZ-]+_[A-Za-z0-9._-]+$/.test(name || '') || name.endsWith('.meta.json')) return null; return join(UPLOAD_DIR, name); };
+async function listUploads() {
+  let names = []; try { names = await readdir(UPLOAD_DIR); } catch { return []; }
+  const out = [];
+  for (const n of names) { if (n.endsWith('.meta.json') || n.endsWith('.part')) continue;
+    let meta = {}; try { meta = JSON.parse(await readFile(join(UPLOAD_DIR, n + '.meta.json'), 'utf8')); } catch {}
+    try { const st = await stat(join(UPLOAD_DIR, n)); out.push({ name: n, original: meta.original || n, note: meta.note || '', type: meta.type || '', size: st.size, uploaded: meta.uploaded || st.mtime.toISOString() }); } catch {} }
+  return out.sort((a, b) => b.uploaded.localeCompare(a.uploaded));
+}
+async function receiveUpload(req, res) {
+  const len = +req.headers['content-length'] || 0;
+  if (!len) return json(res, 400, { error: 'empty upload' });
+  if (len > MAX_UPLOAD) return json(res, 413, { error: 'file is larger than 200 MB' });
+  let original = 'file'; try { original = decodeURIComponent(req.headers['x-filename'] || 'file'); } catch {}
+  let note = ''; try { note = decodeURIComponent(req.headers['x-note'] || '').slice(0, 2000); } catch {}
+  try { await mkdir(UPLOAD_DIR, { recursive: true }); } catch { return json(res, 503, { error: 'storage is not attached yet' }); }
+  const name = new Date().toISOString().replace(/[:.]/g, '-') + '_' + safeName(original), dest = join(UPLOAD_DIR, name);
+  let got = 0; req.on('data', c => { got += c.length; if (got > MAX_UPLOAD) req.destroy(); });
+  try { await pipeline(req, createWriteStream(dest + '.part')); await rename(dest + '.part', dest); }
+  catch { await unlink(dest + '.part').catch(() => {}); return json(res, 400, { error: 'upload interrupted' }); }
+  await writeFile(dest + '.meta.json', JSON.stringify({ original, note, type: String(req.headers['content-type'] || ''), uploaded: new Date().toISOString() }));
+  json(res, 200, { ok: true, name });
+}
+async function sendUpload(req, res, name, download) {
+  const file = stored(name); if (!file) return send(res, 404, 'Not found');
+  try { const st = await stat(file); let type = 'application/octet-stream'; try { type = JSON.parse(await readFile(file + '.meta.json', 'utf8')).type || type; } catch {}
+    if (!/^(image\/(png|jpeg|webp|gif|heic|heif)|model\/gltf-binary|application\/(pdf|octet-stream))$/.test(type)) type = 'application/octet-stream'; // never serve uploaded HTML/SVG inline
+    res.writeHead(200, { ...security, 'Content-Type': type, 'Content-Length': st.size, 'Cache-Control': 'private, no-store', 'Content-Security-Policy': "default-src 'none'; img-src 'self'", ...(download ? { 'Content-Disposition': `attachment; filename="${name}"` } : {}) });
+    if (req.method === 'HEAD') return res.end(); await pipeline(createReadStream(file), res);
+  } catch { if (!res.headersSent) send(res, 404, 'Not found'); }
+}
+
+async function serveFile(req, res, path) {
+  if (path.endsWith('/')) path += 'index.html';
+  const file = normalize(join(ROOT, decodeURIComponent(path)));
+  if (!file.startsWith(ROOT + '/')) return send(res, 404, 'Not found');
+  try {
+    const st = await stat(file); if (!st.isFile()) return send(res, 404, 'Not found');
+    const ext = extname(file), cache = ext === '.html' || path === '/sw.js' || ext === '.webmanifest' ? 'no-cache' : 'private, max-age=86400';
+    send(res, 200, req.method === 'HEAD' ? undefined : await readFile(file), { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': cache });
+  } catch { send(res, 404, 'Not found'); }
+}
+
+http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://x'), path = url.pathname;
+  if (path === '/healthz') return send(res, 200, 'ok');
+  if (path.startsWith('/api/inbox')) { // read-only access for Claude sessions with the inbox key
+    if (!INBOX_KEY || !same(sign('k:' + (url.searchParams.get('key') || '')), sign('k:' + INBOX_KEY))) return send(res, 403, 'Forbidden');
+    if (path === '/api/inbox') return json(res, 200, await listUploads());
+    if (path === '/api/inbox/file') return sendUpload(req, res, url.searchParams.get('name'), true);
+    return send(res, 404, 'Not found');
+  }
+  if (!PASSWORD) return send(res, 503, 'ModelForge is not configured yet (MF_PASSWORD missing).');
+  if (path === '/login' && req.method === 'POST') {
+    const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+    if (limited(ip)) return send(res, 429, loginPage('Too many tries. Wait 15 minutes.'), { 'Content-Type': 'text/html; charset=utf-8' });
+    let body = ''; for await (const c of req) { body += c; if (body.length > 4096) return send(res, 413, 'Too large'); }
+    const pw = new URLSearchParams(body).get('password') || '';
+    if (same(sign('pw:' + pw), sign('pw:' + PASSWORD))) {
+      fails.delete(ip);
+      return send(res, 303, '', { Location: '/', 'Set-Cookie': `${COOKIE}=${token()}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax` });
+    }
+    const f = fails.get(ip) || [0, Date.now()]; f[0]++; fails.set(ip, f);
+    return send(res, 401, loginPage('Wrong password.'), { 'Content-Type': 'text/html; charset=utf-8' });
+  }
+  if (path === '/login') return send(res, 200, loginPage(''), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+  if (path === '/logout') return send(res, 303, '', { Location: '/login', 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` });
+  if (path.startsWith('/api/uploads')) {
+    if (!authed(req)) return json(res, 401, { error: 'signed out' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' }); // custom header blocks cross-site form posts
+    if (path === '/api/uploads' && req.method === 'POST') return receiveUpload(req, res);
+    if (path === '/api/uploads' && req.method === 'GET') return json(res, 200, await listUploads());
+    if (path === '/api/uploads/file' && (req.method === 'GET' || req.method === 'HEAD')) return sendUpload(req, res, url.searchParams.get('name'), url.searchParams.has('download'));
+    if (path === '/api/uploads/delete' && req.method === 'POST') { const f = stored(url.searchParams.get('name')); if (!f) return json(res, 404, { error: 'not found' });
+      await unlink(f).catch(() => {}); await unlink(f + '.meta.json').catch(() => {}); return json(res, 200, { ok: true }); }
+    return json(res, 405, { error: 'method not allowed' });
+  }
+  if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
+  if (path === '/api/qc/manifest') return json(res, 200, await qcManifest());
+  if (!PUBLIC.has(path) && !qcPublic(path) && !path.startsWith('/icons/') && !authed(req)) return send(res, 303, '', { Location: '/login' });
+  if (path === '/favicon.ico') return serveFile(req, res, '/icons/icon-192.png');
+  if (path === '/' || path === '/index.html') return send(res, 302, '', { Location: '/workbench/' }); // open on the latest truck
+  return serveFile(req, res, path);
+}).listen(PORT, () => console.log(`ModelForge listening on ${PORT}`));

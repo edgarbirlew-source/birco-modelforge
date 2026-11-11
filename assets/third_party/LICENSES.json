@@ -1,0 +1,18 @@
+{
+ "polyhaven/forest_slope_1k.hdr": {
+  "license": "CC0-1.0",
+  "title": "Forest Slope (HDRI, 1k)",
+  "author": "Poly Haven (see source page)",
+  "source": "https://polyhaven.com/a/forest_slope",
+  "url": "https://raw.githubusercontent.com/pmndrs/drei-assets/master/hdri/forest_slope_1k.hdr",
+  "note": "Poly Haven's site is blocked from the build workspace; the identical CC0 file was taken from the pmndrs/drei-assets mirror on GitHub"
+ },
+ "polyhaven/san_giuseppe_bridge_2k.hdr": {
+  "license": "CC0-1.0",
+  "title": "San Giuseppe Bridge (HDRI, 2k)",
+  "author": "Poly Haven (see source page)",
+  "source": "https://polyhaven.com/a/san_giuseppe_bridge",
+  "url": "https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/equirectangular/san_giuseppe_bridge_2k.hdr",
+  "note": "taken from the three.js examples mirror on GitHub"
+ }
+}

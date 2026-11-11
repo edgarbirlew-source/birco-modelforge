@@ -1,0 +1,128 @@
+{
+ "photo_implied_body_size_in": {
+  "length": 164.31,
+  "width": 69.87,
+  "height": 40.31
+ },
+ "scale_to_spec": [
+  1.0012,
+  1.0019,
+  1.0048
+ ],
+ "triangles_body": 80858,
+ "atlas_res": 2048,
+ "palette": [
+  {
+   "rgb": [
+    165,
+    83,
+    28
+   ],
+   "share_of_atlas": 0.0331,
+   "clusters": [
+    1
+   ],
+   "share": 0.0453
+  },
+  {
+   "rgb": [
+    31,
+    33,
+    35
+   ],
+   "share_of_atlas": 0.157,
+   "clusters": [
+    2,
+    7
+   ],
+   "share": 0.2067
+  },
+  {
+   "rgb": [
+    106,
+    164,
+    194
+   ],
+   "share_of_atlas": 0.7251,
+   "clusters": [
+    0,
+    3,
+    4,
+    6,
+    9
+   ],
+   "share": 0.5878
+  },
+  {
+   "rgb": [
+    193,
+    195,
+    192
+   ],
+   "share_of_atlas": 0.0349,
+   "clusters": [
+    5
+   ],
+   "share": 0.0669
+  },
+  {
+   "rgb": [
+    211,
+    103,
+    23
+   ],
+   "share_of_atlas": 0.0323,
+   "clusters": [
+    8
+   ],
+   "share": 0.0427
+  },
+  {
+   "rgb": [
+    86,
+    45,
+    37
+   ],
+   "share_of_atlas": 0.0047,
+   "clusters": [
+    10
+   ],
+   "share": 0.0182
+  },
+  {
+   "rgb": [
+    151,
+    88,
+    55
+   ],
+   "share_of_atlas": 0.013,
+   "clusters": [
+    11
+   ],
+   "share": 0.0323
+  }
+ ],
+ "rim_rgb": [
+  31,
+  33,
+  35
+ ],
+ "paint_photos": [
+  "GT40REAL_00_front_left_high_overview",
+  "GT40REAL_01_front_left_34",
+  "GT40REAL_02_left_side_a",
+  "GT40REAL_04_rear_left_34",
+  "GT40REAL_05_rear_left_34_low",
+  "GT40REAL_06_rear_left_high",
+  "GT40REAL_07_rear_a",
+  "GT40REAL_10_front_right_high",
+  "GT40REAL_11_right_side_a",
+  "GT40REAL_12_right_side_b",
+  "GT40REAL_13_front_right_34",
+  "GT40REAL_14_front_left_high_a",
+  "GT40REAL_15_front_left_high_b",
+  "GT40REAL_17_front_high_top",
+  "GT40REAL_18_front_high_b",
+  "GT40REAL_19_front_high_c"
+ ]
+}

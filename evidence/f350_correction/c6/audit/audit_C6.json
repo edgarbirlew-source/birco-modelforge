@@ -1,0 +1,889 @@
+{
+ "source": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/apB/f350_C6.glb",
+ "parts": {
+  "antenna": {
+   "summary": {
+    "part": "antenna",
+    "meshes": 1,
+    "tris": 20,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "badges": {
+   "summary": {
+    "part": "badges",
+    "meshes": 3,
+    "tris": 2064,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 12,
+    "winding_ok": true,
+    "closed_meshes": 3,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "body": {
+   "summary": {
+    "part": "body",
+    "meshes": 2,
+    "tris": 15882,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 16,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 0,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "body_fender_close_L": {
+   "summary": {
+    "part": "body_fender_close_L",
+    "meshes": 1,
+    "tris": 12,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "body_fender_close_R": {
+   "summary": {
+    "part": "body_fender_close_R",
+    "meshes": 1,
+    "tris": 12,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "body_fender_rear_L": {
+   "summary": {
+    "part": "body_fender_rear_L",
+    "meshes": 1,
+    "tris": 16,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "body_fender_rear_R": {
+   "summary": {
+    "part": "body_fender_rear_R",
+    "meshes": 1,
+    "tris": 16,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "bumper_F": {
+   "summary": {
+    "part": "bumper_F",
+    "meshes": 4,
+    "tris": 1816,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 2,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 3,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "bumper_F_upstand_L": {
+   "summary": {
+    "part": "bumper_F_upstand_L",
+    "meshes": 1,
+    "tris": 44,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "bumper_F_upstand_R": {
+   "summary": {
+    "part": "bumper_F_upstand_R",
+    "meshes": 1,
+    "tris": 44,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "bumper_R": {
+   "summary": {
+    "part": "bumper_R",
+    "meshes": 2,
+    "tris": 300,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 2,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "cab_glass": {
+   "summary": {
+    "part": "cab_glass",
+    "meshes": 1,
+    "tris": 60,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "camper_shell": {
+   "summary": {
+    "part": "camper_shell",
+    "meshes": 1,
+    "tris": 828,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "door_trim": {
+   "summary": {
+    "part": "door_trim",
+    "meshes": 1,
+    "tris": 904,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "exhaust": {
+   "summary": {
+    "part": "exhaust",
+    "meshes": 2,
+    "tris": 480,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 2,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "fender_RL": {
+   "summary": {
+    "part": "fender_RL",
+    "meshes": 2,
+    "tris": 1552,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 2,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "fender_RR": {
+   "summary": {
+    "part": "fender_RR",
+    "meshes": 2,
+    "tris": 1552,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 2,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "fender_top_L": {
+   "summary": {
+    "part": "fender_top_L",
+    "meshes": 1,
+    "tris": 1116,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "fender_top_R": {
+   "summary": {
+    "part": "fender_top_R",
+    "meshes": 1,
+    "tris": 1116,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "flare_FL": {
+   "summary": {
+    "part": "flare_FL",
+    "meshes": 1,
+    "tris": 924,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "flare_FR": {
+   "summary": {
+    "part": "flare_FR",
+    "meshes": 1,
+    "tris": 924,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "grille": {
+   "summary": {
+    "part": "grille",
+    "meshes": 11,
+    "tris": 3248,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 11,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "grille_shroud": {
+   "summary": {
+    "part": "grille_shroud",
+    "meshes": 1,
+    "tris": 548,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "hood": {
+   "summary": {
+    "part": "hood",
+    "meshes": 11,
+    "tris": 15508,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 11,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "lamp_surround_L": {
+   "summary": {
+    "part": "lamp_surround_L",
+    "meshes": 2,
+    "tris": 136,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 2,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "lamp_surround_R": {
+   "summary": {
+    "part": "lamp_surround_R",
+    "meshes": 2,
+    "tris": 136,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 2,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "light_brake3": {
+   "summary": {
+    "part": "light_brake3",
+    "meshes": 1,
+    "tris": 108,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "light_brake3_cab": {
+   "summary": {
+    "part": "light_brake3_cab",
+    "meshes": 1,
+    "tris": 44,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "light_brake3_cab_lens": {
+   "summary": {
+    "part": "light_brake3_cab_lens",
+    "meshes": 1,
+    "tris": 44,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "light_cab": {
+   "summary": {
+    "part": "light_cab",
+    "meshes": 1,
+    "tris": 940,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "light_head_L": {
+   "summary": {
+    "part": "light_head_L",
+    "meshes": 23,
+    "tris": 6326,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 23,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "light_head_R": {
+   "summary": {
+    "part": "light_head_R",
+    "meshes": 23,
+    "tris": 6136,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 23,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "light_tail": {
+   "summary": {
+    "part": "light_tail",
+    "meshes": 2,
+    "tris": 424,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 2,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "mirror_L": {
+   "summary": {
+    "part": "mirror_L",
+    "meshes": 8,
+    "tris": 1662,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 8,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "mirror_R": {
+   "summary": {
+    "part": "mirror_R",
+    "meshes": 8,
+    "tris": 1662,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 8,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "shell_glass": {
+   "summary": {
+    "part": "shell_glass",
+    "meshes": 1,
+    "tris": 60,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "step_L": {
+   "summary": {
+    "part": "step_L",
+    "meshes": 2,
+    "tris": 516,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 2,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "step_R": {
+   "summary": {
+    "part": "step_R",
+    "meshes": 2,
+    "tris": 516,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 2,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "underside": {
+   "summary": {
+    "part": "underside",
+    "meshes": 1,
+    "tris": 1664,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "well_liner_L": {
+   "summary": {
+    "part": "well_liner_L",
+    "meshes": 1,
+    "tris": 668,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "well_liner_R": {
+   "summary": {
+    "part": "well_liner_R",
+    "meshes": 1,
+    "tris": 668,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "wheel_FL": {
+   "summary": {
+    "part": "wheel_FL",
+    "meshes": 2,
+    "tris": 13872,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 2,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "wheel_FR": {
+   "summary": {
+    "part": "wheel_FR",
+    "meshes": 2,
+    "tris": 13872,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 2,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "wheel_RL": {
+   "summary": {
+    "part": "wheel_RL",
+    "meshes": 4,
+    "tris": 27704,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 35,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 3,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "wheel_RR": {
+   "summary": {
+    "part": "wheel_RR",
+    "meshes": 4,
+    "tris": 27704,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 35,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 3,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "window_frames": {
+   "summary": {
+    "part": "window_frames",
+    "meshes": 1,
+    "tris": 1292,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 1,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "windshield_glass": {
+   "summary": {
+    "part": "windshield_glass",
+    "meshes": 1,
+    "tris": 2496,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 3,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 0,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "windshield_seal": {
+   "summary": {
+    "part": "windshield_seal",
+    "meshes": 1,
+    "tris": 2732,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 1,
+    "dup_faces": 0,
+    "degenerate": 1,
+    "winding_ok": true,
+    "closed_meshes": 0,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  },
+  "wiper": {
+   "summary": {
+    "part": "wiper",
+    "meshes": 6,
+    "tris": 624,
+    "boundary_edges": 0,
+    "loops": 0,
+    "small_loops": 0,
+    "nonmanifold_edges": 0,
+    "dup_faces": 0,
+    "degenerate": 0,
+    "winding_ok": true,
+    "closed_meshes": 6,
+    "inverted_closed": 0
+   },
+   "boundary_loops": []
+  }
+ },
+ "interpenetrations": [
+  {
+   "a": "light_brake3_cab_lens",
+   "b": "light_brake3_cab",
+   "frac_a_inside_b": 0.41,
+   "max_depth_mm": 1.0,
+   "kind": "seated contact (<= 12 mm)"
+  },
+  {
+   "a": "bumper_F_upstand_L",
+   "b": "light_head_L_1",
+   "frac_a_inside_b": 0.113,
+   "max_depth_mm": 11.2,
+   "kind": "seated contact (<= 12 mm)"
+  },
+  {
+   "a": "bumper_F_upstand_R",
+   "b": "light_head_R_1",
+   "frac_a_inside_b": 0.13,
+   "max_depth_mm": 12.0,
+   "kind": "seated contact (<= 12 mm)"
+  },
+  {
+   "a": "cab_glass",
+   "b": "window_frames",
+   "frac_a_inside_b": 0.068,
+   "max_depth_mm": 4.8,
+   "kind": "seated contact (<= 12 mm)"
+  },
+  {
+   "a": "exhaust_484f0c",
+   "b": "underside",
+   "frac_a_inside_b": 0.056,
+   "max_depth_mm": 54.8,
+   "kind": "intersection"
+  },
+  {
+   "a": "light_head_L_0",
+   "b": "lamp_surround_L_0",
+   "frac_a_inside_b": 0.037,
+   "max_depth_mm": 2.6,
+   "kind": "seated contact (<= 12 mm)"
+  },
+  {
+   "a": "light_head_R_0",
+   "b": "lamp_surround_R_0",
+   "frac_a_inside_b": 0.027,
+   "max_depth_mm": 2.8,
+   "kind": "seated contact (<= 12 mm)"
+  }
+ ]
+}

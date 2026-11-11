@@ -1,0 +1,69 @@
+{
+ "checked": "2026-11-02 (UTC), Phase 2 directive section 2",
+ "folder": "1EJodSk1_2RfkAfP0ulk5ONOqDhhZqreR",
+ "methods_tried": [
+  "Google Drive connector download_file_content",
+  "Google Drive connector read_file_content",
+  "small-business Google Drive connector",
+  "Composio googledrive (connected account)"
+ ],
+ "files": [
+  {
+   "name": "20241127_081836.jpg",
+   "what": "full-frame original of photo A (actual owner photo, Nov 2024)",
+   "id": "1NA9mOATGBY3U96mc0nIHTPaY9mvPrJ97",
+   "bytes": 6973400,
+   "results": {
+    "download_file_content": "connection closed: a message from the server was too large",
+    "read_file_content": "empty text",
+    "small_business_drive": "Incompatible auth server: does not support dynamic client registration",
+    "composio": "403 Forbidden"
+   }
+  },
+  {
+   "name": "20240926_121022.jpg",
+   "what": "actual owner photo, Sep 2024",
+   "id": "1b0YsKDwXgRLFdHoIZJszptOe74fQuOFk",
+   "bytes": 9078060,
+   "results": {
+    "download_file_content": "connection closed: a message from the server was too large",
+    "read_file_content": "empty text",
+    "small_business_drive": "Incompatible auth server: does not support dynamic client registration",
+    "composio": "403 Forbidden"
+   }
+  },
+  {
+   "name": "20241127_081842.jpg",
+   "what": "actual owner photo taken 6 s after A",
+   "id": "1x0QDftHYWTYgUYZFfWscIyzLr_M43PDB",
+   "bytes": 10521744,
+   "results": {
+    "download_file_content": "File too large for download, over limit of 10 MB",
+    "read_file_content": "empty text",
+    "small_business_drive": "Incompatible auth server: does not support dynamic client registration",
+    "composio": "403 Forbidden"
+   }
+  }
+ ],
+ "retrieved": [
+  {
+   "name": "20241127_081836.png",
+   "what": "photo A, background-removed crop (2916x1590) of the actual Nov 2024 photo",
+   "id": "1zm0tuR_8cwYWiDd9EcNw1QngBbI9AiIs",
+   "bytes": 3923933,
+   "used": "G1 camera A"
+  },
+  {
+   "name": "20260501_065024.jpg",
+   "what": "photo B, actual owner photo May 2026 (4000x3000)",
+   "id": "1PTdjyvvi1JsJJ8SlntAYMBGo0ERbNjUp",
+   "bytes": 5487079,
+   "used": "G1 camera B"
+  }
+ ],
+ "not_used_as_evidence": [
+  "synthetic views and AI reference sheets (not photos of this truck)",
+  "manufacturer figures: used only as scale priors (wheelbase 172.4 in, width 79.9 in), listed in the object record"
+ ],
+ "access_controls": "no bypass attempted; no owner device used; no new photos requested"
+}

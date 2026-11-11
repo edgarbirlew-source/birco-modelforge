@@ -1,0 +1,870 @@
+{
+ "base": "evidence/f350_correction/c14/f350_candidate_C14.glb",
+ "log": {
+  "params": {
+   "tyre_R": 0.405,
+   "tyre_W": 0.262,
+   "rim_r": 0.216,
+   "rim_W": 0.19,
+   "lift": 0.0,
+   "front_x": 0.95,
+   "rear_out_x": 1.05,
+   "rear_in_x": 0.775,
+   "rear_z": 4.379,
+   "wheel_style": "black_multispoke"
+  },
+  "c15": {
+   "hood": {
+    "cut_outs_faces_removed": {
+     "scoop": 1242,
+     "louvre L1": 142,
+     "louvre L2": 144,
+     "louvre L3": 138,
+     "louvre L4": 134
+    },
+    "hood_pieces_cm2": [
+     45752.21
+    ],
+    "hood_watertight": true
+   },
+   "louvres": {
+    "n": 4,
+    "L": 0.16,
+    "W": 0.045,
+    "r": 0.012,
+    "angle_deg": 60.0,
+    "front_tip": [
+     0.506,
+     -0.126
+    ],
+    "rear_tip": [
+     0.73,
+     0.206
+    ],
+    "layout": {
+     "step": [
+      0.0285,
+      0.084
+     ],
+     "bar_between_mm": 13.5
+    }
+   },
+   "scoop": {
+    "W": 0.44,
+    "z0": -0.6,
+    "z1": -0.3,
+    "h": 0.03
+   },
+   "wheels": {
+    "tyre_R": 0.405,
+    "tyre_W": 0.262,
+    "rim_r": 0.216,
+    "tread": "all-terrain, 36 pitches, 13 mm deep",
+    "wheel": "black_multispoke",
+    "faces_tyre": 41472,
+    "faces_wheel": 24606
+   },
+   "grille": {
+    "grille_0": "frame",
+    "grille_1": "insert",
+    "grille_2": "bar0",
+    "grille_3": "bar1",
+    "grille_4": "letters",
+    "grille_5": "oval_rim",
+    "grille_6": "oval_face",
+    "grille_7": "oval_script",
+    "top_y": 0.834,
+    "half_width": 0.6,
+    "face_z": -0.787
+   },
+   "headlamps": {
+    "front_z": -0.645,
+    "hood_front_z": -0.7,
+    "recess_m": 0.055,
+    "why": "photo: the grille surround side shows 110 px between the lamp and the grille face; flush lamps showed 75 px and put the lamp inner edge 44 px inboard of the photo"
+   },
+   "lamp_mounts": {
+    "light_head_L_0<->body_a74ea7": {
+     "gap_mm": 3.75,
+     "radius_mm": 0.17,
+     "length_mm": 15.0,
+     "clear_lamp_mm": 1.7,
+     "clear_other_mm": 1.7,
+     "centre": [
+      -0.9492,
+      0.4474,
+      -0.38
+     ]
+    },
+    "light_head_L_0<->grille_0": {
+     "gap_mm": 4.5,
+     "radius_mm": 0.55,
+     "length_mm": 15.0,
+     "clear_lamp_mm": 1.7,
+     "clear_other_mm": 1.7,
+     "centre": [
+      -0.6022,
+      0.6,
+      -0.6441
+     ]
+    },
+    "light_head_R_0<->body_a74ea7": {
+     "gap_mm": 3.8,
+     "radius_mm": 0.2,
+     "length_mm": 15.0,
+     "clear_lamp_mm": 1.62,
+     "clear_other_mm": 1.7,
+     "centre": [
+      0.9487,
+      0.4498,
+      -0.3766
+     ]
+    },
+    "light_head_R_0<->grille_0": {
+     "gap_mm": 4.5,
+     "radius_mm": 0.55,
+     "length_mm": 15.0,
+     "clear_lamp_mm": 1.7,
+     "clear_other_mm": 1.7,
+     "centre": [
+      0.6022,
+      0.5995,
+      -0.6397
+     ]
+    }
+   },
+   "bumper_mounts": {
+    "y": 0.34,
+    "from_z": -0.808,
+    "to_z": -0.734,
+    "body_hit_z_L_R": [
+     -0.7363,
+     -0.7425
+    ]
+   },
+   "bumper": {
+    "wing_end": 1.1654,
+    "wing_top": 0.4785,
+    "wing_bottom": 0.1478,
+    "wing_front_end": -0.683,
+    "wing_rear_end": -0.371,
+    "centre_half": 0.42,
+    "centre_top": 0.36,
+    "centre_bottom": -0.035,
+    "centre_front": -0.985,
+    "depth": 0.25,
+    "hoop_r": 0.024,
+    "hoop_top": [
+     0.3085,
+     0.4661,
+     -1.0488
+    ],
+    "hoop_base": [
+     0.4,
+     0.25,
+     -0.995
+    ]
+   },
+   "steps": {
+    "x_out": 1.09,
+    "x_in": 0.955,
+    "y": -0.02,
+    "z0": 0.78,
+    "z1": 2.8,
+    "brackets": [
+     1.05,
+     1.75,
+     2.45
+    ],
+    "body_y": 0.165
+   },
+   "flares": {
+    "front": {
+     "zc": -0.03,
+     "yc": 0.13,
+     "r_in": 0.505,
+     "r_out": 0.645,
+     "a_front": -52.0,
+     "a_rear": 60.0,
+     "out": 0.08
+    }
+   },
+   "front_arch_liner": {
+    "radius": 0.511,
+    "x_from": 0.74,
+    "x_to": 0.9711
+   },
+   "badges": {
+    "fender_text": "F-350",
+    "fender_centre_yz": [
+     0.8678,
+     0.5253
+    ],
+    "door_disc_centre_yz": [
+     0.5274,
+     0.8118
+    ],
+    "source": "G3 landmarks fender_badge_text_centre, powerstroke_badge_centre (two views)"
+   }
+  },
+  "removed": [
+   {
+    "part": "wheel_FL_0",
+    "what": "whole part",
+    "faces": 8416,
+    "area_cm2": 19515.7,
+    "reason": "C14 wheels and tyres (game parts), replaced by curve-built tyres and wheels (items 5, 8)"
+   },
+   {
+    "part": "wheel_FL_1",
+    "what": "whole part",
+    "faces": 5456,
+    "area_cm2": 9701.7,
+    "reason": "C14 wheels and tyres (game parts), replaced by curve-built tyres and wheels (items 5, 8)"
+   },
+   {
+    "part": "wheel_FR_0",
+    "what": "whole part",
+    "faces": 8416,
+    "area_cm2": 19515.7,
+    "reason": "C14 wheels and tyres (game parts), replaced by curve-built tyres and wheels (items 5, 8)"
+   },
+   {
+    "part": "wheel_FR_1",
+    "what": "whole part",
+    "faces": 5456,
+    "area_cm2": 9701.7,
+    "reason": "C14 wheels and tyres (game parts), replaced by curve-built tyres and wheels (items 5, 8)"
+   },
+   {
+    "part": "wheel_RL_0",
+    "what": "whole part",
+    "faces": 8416,
+    "area_cm2": 19515.7,
+    "reason": "C14 wheels and tyres (game parts), replaced by curve-built tyres and wheels (items 5, 8)"
+   },
+   {
+    "part": "wheel_RL_1",
+    "what": "whole part",
+    "faces": 6664,
+    "area_cm2": 11479.5,
+    "reason": "C14 wheels and tyres (game parts), replaced by curve-built tyres and wheels (items 5, 8)"
+   },
+   {
+    "part": "wheel_RL_2",
+    "what": "whole part",
+    "faces": 8416,
+    "area_cm2": 19515.7,
+    "reason": "C14 wheels and tyres (game parts), replaced by curve-built tyres and wheels (items 5, 8)"
+   },
+   {
+    "part": "wheel_RL_3",
+    "what": "whole part",
+    "faces": 4208,
+    "area_cm2": 7877.1,
+    "reason": "C14 wheels and tyres (game parts), replaced by curve-built tyres and wheels (items 5, 8)"
+   },
+   {
+    "part": "wheel_RR_0",
+    "what": "whole part",
+    "faces": 8416,
+    "area_cm2": 19515.7,
+    "reason": "C14 wheels and tyres (game parts), replaced by curve-built tyres and wheels (items 5, 8)"
+   },
+   {
+    "part": "wheel_RR_1",
+    "what": "whole part",
+    "faces": 6664,
+    "area_cm2": 11479.5,
+    "reason": "C14 wheels and tyres (game parts), replaced by curve-built tyres and wheels (items 5, 8)"
+   },
+   {
+    "part": "wheel_RR_2",
+    "what": "whole part",
+    "faces": 8416,
+    "area_cm2": 19515.7,
+    "reason": "C14 wheels and tyres (game parts), replaced by curve-built tyres and wheels (items 5, 8)"
+   },
+   {
+    "part": "wheel_RR_3",
+    "what": "whole part",
+    "faces": 4208,
+    "area_cm2": 7877.1,
+    "reason": "C14 wheels and tyres (game parts), replaced by curve-built tyres and wheels (items 5, 8)"
+   },
+   {
+    "part": "grille_0",
+    "what": "whole part",
+    "faces": 256,
+    "area_cm2": 9495.3,
+    "reason": "C14 grille, bars, oval and shroud (game parts), replaced by the C15 extruded grille (item 2)"
+   },
+   {
+    "part": "grille_1",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 3216.1,
+    "reason": "C14 grille, bars, oval and shroud (game parts), replaced by the C15 extruded grille (item 2)"
+   },
+   {
+    "part": "grille_10",
+    "what": "whole part",
+    "faces": 1280,
+    "area_cm2": 259.3,
+    "reason": "C14 grille, bars, oval and shroud (game parts), replaced by the C15 extruded grille (item 2)"
+   },
+   {
+    "part": "grille_2",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 2545.3,
+    "reason": "C14 grille, bars, oval and shroud (game parts), replaced by the C15 extruded grille (item 2)"
+   },
+   {
+    "part": "grille_3",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 449.5,
+    "reason": "C14 grille, bars, oval and shroud (game parts), replaced by the C15 extruded grille (item 2)"
+   },
+   {
+    "part": "grille_4",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 449.5,
+    "reason": "C14 grille, bars, oval and shroud (game parts), replaced by the C15 extruded grille (item 2)"
+   },
+   {
+    "part": "grille_5",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 449.5,
+    "reason": "C14 grille, bars, oval and shroud (game parts), replaced by the C15 extruded grille (item 2)"
+   },
+   {
+    "part": "grille_6",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 449.5,
+    "reason": "C14 grille, bars, oval and shroud (game parts), replaced by the C15 extruded grille (item 2)"
+   },
+   {
+    "part": "grille_7",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 449.5,
+    "reason": "C14 grille, bars, oval and shroud (game parts), replaced by the C15 extruded grille (item 2)"
+   },
+   {
+    "part": "grille_8",
+    "what": "whole part",
+    "faces": 124,
+    "area_cm2": 6390.3,
+    "reason": "C14 grille, bars, oval and shroud (game parts), replaced by the C15 extruded grille (item 2)"
+   },
+   {
+    "part": "grille_9",
+    "what": "whole part",
+    "faces": 1280,
+    "area_cm2": 517.5,
+    "reason": "C14 grille, bars, oval and shroud (game parts), replaced by the C15 extruded grille (item 2)"
+   },
+   {
+    "part": "grille_shroud_0",
+    "what": "whole part",
+    "faces": 30860,
+    "area_cm2": 4212.3,
+    "reason": "C14 grille, bars, oval and shroud (game parts), replaced by the C15 extruded grille (item 2)"
+   },
+   {
+    "part": "bumper_F_0",
+    "what": "whole part",
+    "faces": 672,
+    "area_cm2": 30131.1,
+    "reason": "C14 front bumper slab, upstands and hoop (game parts), replaced by the C15 plate bumper and hoop (item 7)"
+   },
+   {
+    "part": "bumper_F_1",
+    "what": "whole part",
+    "faces": 1020,
+    "area_cm2": 1840.7,
+    "reason": "C14 front bumper slab, upstands and hoop (game parts), replaced by the C15 plate bumper and hoop (item 7)"
+   },
+   {
+    "part": "bumper_F_2",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 257.2,
+    "reason": "C14 front bumper slab, upstands and hoop (game parts), replaced by the C15 plate bumper and hoop (item 7)"
+   },
+   {
+    "part": "bumper_F_3",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 257.2,
+    "reason": "C14 front bumper slab, upstands and hoop (game parts), replaced by the C15 plate bumper and hoop (item 7)"
+   },
+   {
+    "part": "bumper_F_upstand_L",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 301.2,
+    "reason": "C14 front bumper slab, upstands and hoop (game parts), replaced by the C15 plate bumper and hoop (item 7)"
+   },
+   {
+    "part": "bumper_F_upstand_R",
+    "what": "whole part",
+    "faces": 44,
+    "area_cm2": 301.2,
+    "reason": "C14 front bumper slab, upstands and hoop (game parts), replaced by the C15 plate bumper and hoop (item 7)"
+   },
+   {
+    "part": "step_L_cc120f",
+    "what": "whole part",
+    "faces": 108,
+    "area_cm2": 9242.8,
+    "reason": "C14 running boards (game parts), replaced by C15 step bars (item 9)"
+   },
+   {
+    "part": "step_L_d3fd6a",
+    "what": "whole part",
+    "faces": 408,
+    "area_cm2": 5703.5,
+    "reason": "C14 running boards (game parts), replaced by C15 step bars (item 9)"
+   },
+   {
+    "part": "step_R_b69783",
+    "what": "whole part",
+    "faces": 408,
+    "area_cm2": 5703.5,
+    "reason": "C14 running boards (game parts), replaced by C15 step bars (item 9)"
+   },
+   {
+    "part": "step_R_d3750b",
+    "what": "whole part",
+    "faces": 108,
+    "area_cm2": 9242.8,
+    "reason": "C14 running boards (game parts), replaced by C15 step bars (item 9)"
+   },
+   {
+    "part": "flare_FL",
+    "what": "whole part",
+    "faces": 924,
+    "area_cm2": 6206.1,
+    "reason": "C14 front flares (game parts), replaced by C15 pocket flares (item 6)"
+   },
+   {
+    "part": "flare_FR",
+    "what": "whole part",
+    "faces": 924,
+    "area_cm2": 6202.3,
+    "reason": "C14 front flares (game parts), replaced by C15 pocket flares (item 6)"
+   },
+   {
+    "part": "badges_47c197",
+    "what": "whole part",
+    "faces": 208,
+    "area_cm2": 958.0,
+    "reason": "C14 fender badge plates and door badges (game parts), replaced by extruded C15 badges (item 10)"
+   },
+   {
+    "part": "lamp_mount_L",
+    "what": "whole part",
+    "faces": 72,
+    "area_cm2": 0.9,
+    "reason": "C14 lamp mount pins, rebuilt against the new grille"
+   },
+   {
+    "part": "lamp_mount_R",
+    "what": "whole part",
+    "faces": 72,
+    "area_cm2": 0.7,
+    "reason": "C14 lamp mount pins, rebuilt against the new grille"
+   },
+   {
+    "part": "hood_0",
+    "what": "whole part",
+    "faces": 88324,
+    "area_cm2": 45587.4,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_scoop",
+    "what": "whole part",
+    "faces": 1344,
+    "area_cm2": 2598.5,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_scoop_mesh",
+    "what": "whole part",
+    "faces": 112,
+    "area_cm2": 188.2,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_vent_L1",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 283.6,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_vent_L1_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 89.2,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_vent_L2",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 283.6,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_vent_L2_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 89.2,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_vent_L3",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 283.6,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_vent_L3_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 89.2,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_vent_L4",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 283.6,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_vent_L4_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 89.2,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_vent_R1",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 283.6,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_vent_R1_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 89.2,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_vent_R2",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 283.6,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_vent_R2_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 89.2,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_vent_R3",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 283.6,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_vent_R3_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 89.2,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_vent_R4",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 283.6,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "hood_vent_R4_mesh",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 89.2,
+    "reason": "C14 hood with straight louvres and dome scoop, replaced by the same extruded section with angled louvres and a low rectangular scoop (item 1)"
+   },
+   {
+    "part": "body_a74ea7",
+    "what": "faces in region",
+    "faces": 158,
+    "area_cm2": 173.4,
+    "reason": "body inside the raised front arch (the arch edge in the photo is higher than the C14 body arch; item 6)"
+   },
+   {
+    "part": "body_3cd43a",
+    "what": "faces in region",
+    "faces": 1008,
+    "area_cm2": 2699.1,
+    "reason": "body inside the raised front arch (the arch edge in the photo is higher than the C14 body arch; item 6)"
+   },
+   {
+    "part": "badges_39df7a",
+    "what": "faces in region",
+    "faces": 568,
+    "area_cm2": 54.5,
+    "reason": "old low F-350 fender letters, replaced by the C15 fender badge at the photo position (item 10)"
+   },
+   {
+    "part": "light_head_L_0",
+    "what": "whole part",
+    "faces": 896,
+    "area_cm2": 8099.7,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_L_1",
+    "what": "whole part",
+    "faces": 428,
+    "area_cm2": 2195.8,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_L_2",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 70.2,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_L_3",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 71.8,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_L_4",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 70.2,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_L_5",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 71.8,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_L_6",
+    "what": "whole part",
+    "faces": 428,
+    "area_cm2": 170.5,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_L_7",
+    "what": "whole part",
+    "faces": 428,
+    "area_cm2": 98.0,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_L_8",
+    "what": "whole part",
+    "faces": 428,
+    "area_cm2": 98.0,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_L_9",
+    "what": "whole part",
+    "faces": 428,
+    "area_cm2": 101.6,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_R_0",
+    "what": "whole part",
+    "faces": 896,
+    "area_cm2": 8099.7,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_R_1",
+    "what": "whole part",
+    "faces": 428,
+    "area_cm2": 2195.8,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_R_2",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 70.2,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_R_3",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 71.8,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_R_4",
+    "what": "whole part",
+    "faces": 320,
+    "area_cm2": 70.2,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_R_5",
+    "what": "whole part",
+    "faces": 160,
+    "area_cm2": 71.8,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_R_6",
+    "what": "whole part",
+    "faces": 428,
+    "area_cm2": 170.5,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_R_7",
+    "what": "whole part",
+    "faces": 428,
+    "area_cm2": 98.0,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_R_8",
+    "what": "whole part",
+    "faces": 428,
+    "area_cm2": 98.0,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   },
+   {
+    "part": "light_head_R_9",
+    "what": "whole part",
+    "faces": 428,
+    "area_cm2": 101.6,
+    "reason": "C14 headlamps (front flush with the hood front edge), rebuilt 55 mm further back under the hood (item 3)"
+   }
+  ],
+  "modified": [
+   {
+    "part": "flare_RL/RR",
+    "what": "C13 curve-swept rear flares kept; finish changed from gloss paint to the textured black of the pocket flares, pocket bolts added (flare_R?_bolts)"
+   }
+  ],
+  "added": [
+   "arch_liner_FL",
+   "arch_liner_FR",
+   "badges_c15_door_L",
+   "badges_c15_door_R",
+   "badges_c15_fender_L",
+   "badges_c15_fender_R",
+   "bumper_F_0",
+   "bumper_F_hoop",
+   "bumper_F_mount",
+   "flare_FL",
+   "flare_FL_bolts",
+   "flare_FR",
+   "flare_FR_bolts",
+   "flare_RL",
+   "flare_RL_bolts",
+   "flare_RR",
+   "flare_RR_bolts",
+   "grille_0",
+   "grille_1",
+   "grille_2",
+   "grille_3",
+   "grille_4",
+   "grille_5",
+   "grille_6",
+   "grille_7",
+   "hood_0",
+   "hood_scoop",
+   "hood_scoop_mesh",
+   "hood_vent_L1",
+   "hood_vent_L1_mesh",
+   "hood_vent_L2",
+   "hood_vent_L2_mesh",
+   "hood_vent_L3",
+   "hood_vent_L3_mesh",
+   "hood_vent_L4",
+   "hood_vent_L4_mesh",
+   "hood_vent_R1",
+   "hood_vent_R1_mesh",
+   "hood_vent_R2",
+   "hood_vent_R2_mesh",
+   "hood_vent_R3",
+   "hood_vent_R3_mesh",
+   "hood_vent_R4",
+   "hood_vent_R4_mesh",
+   "lamp_mount_L",
+   "lamp_mount_R",
+   "light_head_L_0",
+   "light_head_L_1",
+   "light_head_L_2",
+   "light_head_L_3",
+   "light_head_L_4",
+   "light_head_L_5",
+   "light_head_L_6",
+   "light_head_L_7",
+   "light_head_L_8",
+   "light_head_L_9",
+   "light_head_R_0",
+   "light_head_R_1",
+   "light_head_R_2",
+   "light_head_R_3",
+   "light_head_R_4",
+   "light_head_R_5",
+   "light_head_R_6",
+   "light_head_R_7",
+   "light_head_R_8",
+   "light_head_R_9",
+   "step_L",
+   "step_L_tread",
+   "step_R",
+   "step_R_tread",
+   "wheel_FL_0",
+   "wheel_FL_1",
+   "wheel_FR_0",
+   "wheel_FR_1",
+   "wheel_RL_0",
+   "wheel_RL_1",
+   "wheel_RL_2",
+   "wheel_RL_3",
+   "wheel_RR_0",
+   "wheel_RR_1",
+   "wheel_RR_2",
+   "wheel_RR_3"
+  ]
+ }
+}

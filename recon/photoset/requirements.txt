@@ -1,0 +1,10 @@
+# recon/photoset (GT40 missing-angle workflow). CPU only.
+ultralytics==8.4.203      # AGPL-3.0: YOLOv8x-seg (COCO) vehicle masks, YOLOv8x-oiv7 (Open Images V7) wheel/tyre detector
+pycolmap==4.2.1           # BSD: masked SIFT, exhaustive matching, RANSAC two-view geometry
+opencv-python-headless
+trimesh
+scipy
+scikit-image
+# weights (GitHub releases, ultralytics/assets v8.3.0), set MF_SEG_WEIGHTS / MF_WHEEL_WEIGHTS:
+#   yolov8x-seg.pt   sha256 c333d6a7aff884ec821050eacdab29871f3edd10d996cf48746a02f8e01f1b5d
+#   yolov8x-oiv7.pt  sha256 89acc72b5b4d765a06dcb86c6b34a8b965e63b97c50b04d43fb8634dd27cee5a

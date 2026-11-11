@@ -1,0 +1,217 @@
+"""Runs in the GitHub Action. For each pending GPU job: start a RunPod GPU pod, poll it, download results, delete the pod.
+
+usage: python engine/gen3d/gpu/runpod_run.py JOBS_DIR
+A job is a GPU job when job.json has "device": "gpu". Results go to jobs/<id>/out_gpu/.
+The API key comes only from the RUNPOD_API_KEY secret and is never printed. The pod is deleted in every case.
+Cost is recorded from the pod's own hourly price and its lifetime.
+"""
+import base64, io, json, os, secrets, sys, tarfile, time, urllib.request, urllib.error
+
+API = 'https://rest.runpod.io/v1'
+KEY = os.environ.get('RUNPOD_API_KEY', '').strip()   # a pasted secret can carry a newline or spaces
+IMAGE = 'runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04'
+GPUS = ['NVIDIA GeForce RTX 3090', 'NVIDIA RTX A5000', 'NVIDIA RTX 4000 Ada Generation', 'NVIDIA RTX A4500', 'NVIDIA L4',
+        'NVIDIA GeForce RTX 4090', 'NVIDIA RTX A6000', 'NVIDIA A40', 'NVIDIA L40S']   # cheapest first; all >= 20 GB (shape + texture needs ~16 GB)
+# TRELLIS.2 needs at least 24 GB and runs its 1536 cascade comfortably in 48 GB; 48 GB cards first, then 80 GB
+GPUS_LARGE = ['NVIDIA A40', 'NVIDIA RTX A6000', 'NVIDIA L40S', 'NVIDIA RTX 6000 Ada Generation', 'NVIDIA L40',
+              'NVIDIA A100 80GB PCIe']   # all priced under the per-job guard ($2 over 90 min)
+HY_COMMIT = 'f8db63096c8282cb27354314d896feba5ba6ff8a'   # same Hunyuan3D-2 source as the CPU runs
+MAX_POD_S = 5400                                           # hard lifetime: 90 min, then the pod removes itself
+UA = 'birco-modelforge-gen3d/1.0'   # Cloudflare in front of RunPod rejects the default Python-urllib agent (error 1010)
+KEY_CHECK = ''
+SPEND_GUARD_USD = float(os.environ.get('SPEND_GUARD_USD', '2.0'))   # never start a job priced above this
+
+
+def call(method, path, body=None):
+    req = urllib.request.Request(API + path, method=method, data=json.dumps(body).encode() if body is not None else None,
+                                 headers={'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'User-Agent': UA})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            t = r.read().decode()
+            return json.loads(t) if t else {}
+    except urllib.error.HTTPError as e:
+        raise RuntimeError('%s %s -> HTTP %d: %s' % (method, path, e.code, e.read().decode()[:500]))
+
+
+def fetch(url, timeout=60):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=timeout) as r:
+        return r.read()
+
+
+def pack(d):
+    # Images are re-encoded as WebP (alpha kept) at most 768 px on the long side; the models condition on ~518 px.
+    # This keeps the job small enough to travel in the pod's environment. job.json is rewritten to the new names.
+    from PIL import Image
+    job = json.load(open(os.path.join(d, 'job.json')))
+    ren = {}
+    b = io.BytesIO()
+    with tarfile.open(fileobj=b, mode='w:gz') as tf:
+        def add(name, data):
+            ti = tarfile.TarInfo(name); ti.size = len(data); tf.addfile(ti, io.BytesIO(data))
+        for f in sorted(os.listdir(d)):
+            p = os.path.join(d, f)
+            if f.startswith('out') or f == 'job.json' or not os.path.isfile(p):
+                continue
+            if f.lower().endswith(('.png', '.jpg', '.jpeg', '.webp')):
+                side = 1536 if job.get('model') == 'trellis2' else 768   # TRELLIS.2 conditions on 1024 px crops
+                im = Image.open(p); im.thumbnail((side, side))
+                bb = io.BytesIO(); im.save(bb, format='WEBP', quality=90)
+                nf = os.path.splitext(f)[0] + '.webp'; ren[f] = nf; add(nf, bb.getvalue())
+        if 'images' in job:
+            job['images'] = [ren.get(f, f) for f in job['images']]
+        if 'views' in job:
+            job['views'] = {k: ren.get(f, f) for k, f in job['views'].items()}
+        if job.get('model') == 'trellis2':
+            add('pod_trellis2.py', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pod_trellis2.py'), 'rb').read())
+        add('job.json', json.dumps(job).encode())
+    return base64.b64encode(b.getvalue()).decode()
+
+
+def run(jid, d):
+    out = os.path.join(d, 'out_gpu')
+    import shutil; shutil.rmtree(out, ignore_errors=True)   # a previous attempt's files must not mix into this one
+    os.makedirs(out, exist_ok=True)
+    job = json.load(open(os.path.join(d, 'job.json')))
+    pod = None; t0 = time.time(); meta = {'job': job, 'key_check': KEY_CHECK}
+    try:
+        code = base64.b64encode(open(os.path.join(os.path.dirname(__file__), 'pod_job.py'), 'rb').read()).decode()
+        # RunPod's create call fails on large env values, so the job is uploaded to the pod once it is up
+        blob = base64.b64decode(pack(d)); token = secrets.token_urlsafe(24)
+        env = {'JOB_TOKEN': token, 'HY_COMMIT': HY_COMMIT, 'MAX_POD_S': str(MAX_POD_S), 'POD_PY_B64': code}
+        t2 = job.get('model') == 'trellis2'
+        body = {'name': 'modelforge-' + jid[:40], 'imageName': IMAGE, 'gpuTypeIds': GPUS_LARGE if t2 else GPUS, 'gpuCount': 1,
+                'cloudType': os.environ.get('RUNPOD_CLOUD', 'COMMUNITY'), 'containerDiskInGb': 100 if t2 else 60, 'allowedCudaVersions': ['12.4', '12.5', '12.6', '12.7', '12.8', '12.9', '13.0'], 'volumeInGb': 0,
+                'ports': ['8000/http'],
+                'env': env,
+                'dockerStartCmd': ['bash', '-c', 'echo "$POD_PY_B64" | base64 -d > /pod_job.py && python /pod_job.py']}
+        # GPUs come and go: try secure then community cloud, three rounds a minute apart
+        clouds = [body['cloudType']] + [c for c in ('COMMUNITY', 'SECURE') if c != body['cloudType']]
+        tries = []
+        for rnd in range(3):
+            for c in clouds:
+                body['cloudType'] = c
+                try:
+                    pod = call('POST', '/pods', body); break
+                except RuntimeError as e:
+                    tries.append('%s: %s' % (c, str(e)[:160]))
+                    if 'no instances' not in str(e).lower():
+                        raise
+            if pod:
+                break
+            time.sleep(60)
+        meta['create_tries'] = tries
+        if not pod:
+            raise RuntimeError('no GPU available after %d tries' % len(tries))
+        meta['cloud'] = body['cloudType']
+        pid = pod['id']; price = float(pod.get('costPerHr') or 0)
+        meta.update(pod_id=pid, gpu=pod.get('machine', {}).get('gpuTypeId') or pod.get('gpuTypeId'), usd_per_hour=price)
+        print(jid, 'pod', pid, 'price/h', price, flush=True)
+        if price and price * MAX_POD_S / 3600 > SPEND_GUARD_USD:
+            raise RuntimeError('pod price %.2f/h could exceed the per-job guard of $%.2f' % (price, SPEND_GUARD_USD))
+        base = 'https://%s-8000.proxy.runpod.net/' % pid
+        st = {}; sent = False
+        while time.time() - t0 < MAX_POD_S and not sent:
+            time.sleep(15)
+            try:
+                r = urllib.request.Request(base + 'job.tgz?t=' + token, method='PUT', data=blob,
+                                           headers={'User-Agent': UA, 'Content-Type': 'application/gzip'})
+                with urllib.request.urlopen(r, timeout=120) as x:
+                    sent = x.status == 200
+                print(jid, round(time.time() - t0), 'job uploaded', flush=True)
+            except Exception as e:
+                print(jid, round(time.time() - t0), 'waiting for pod:', str(e)[:120], flush=True)
+        meta['job_uploaded_s'] = round(time.time() - t0, 1) if sent else None
+        while time.time() - t0 < MAX_POD_S:
+            time.sleep(30)
+            try:
+                st = json.loads(fetch(base + 'status.json', 20))
+            except Exception:
+                continue
+            print(jid, round(time.time() - t0), st.get('state'), st.get('step'), flush=True)
+            if st.get('state') in ('done', 'failed'):
+                break
+        for f in ['status.json', 'log.txt', 'meta.json', 'mesh.glb', 'mesh_raw.glb', 'mesh_reduced.glb', 'textured.glb', 'input_seen.png',
+                  'input_seen_front.png', 'input_seen_left.png', 'input_seen_back.png', 'input_seen_right.png', 't2_results.json'] + \
+                 ['t2_%d%s' % (i, s) for i in range(len(job.get('images', []))) for s in ('.glb', '_input_seen.png')]:
+            try:
+                data = fetch(base + f, 300)
+                if data:                      # the proxy can answer an absent file with an empty 200
+                    open(os.path.join(out, f), 'wb').write(data)
+            except Exception:
+                pass
+        pm = os.path.join(out, 'meta.json')
+        if os.path.isfile(pm):
+            try:
+                meta.update(json.load(open(pm)))
+            except ValueError:
+                pass
+        meta['status'] = 'done' if st.get('state') == 'done' else 'failed'
+        if meta['status'] == 'failed':
+            meta['error'] = st.get('error') or 'pod did not finish within %d s' % MAX_POD_S
+    except Exception as e:
+        meta['status'] = 'failed'; meta['error'] = str(e)[:2000]
+    finally:
+        if pod and pod.get('id'):
+            for _ in range(5):
+                try:
+                    call('DELETE', '/pods/' + pod['id']); meta['pod_deleted'] = True; break
+                except Exception as e:
+                    meta['pod_delete_error'] = str(e)[:300]; time.sleep(10)
+        secs = time.time() - t0
+        meta['pod_lifetime_s'] = round(secs, 1)
+        if meta.get('usd_per_hour'):
+            meta['cost_usd_estimate'] = round(meta['usd_per_hour'] * secs / 3600, 4)
+        meta['finished_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+        json.dump(meta, open(os.path.join(out, 'meta.json'), 'w'), indent=1)
+        # running ledger of every paid attempt, kept outside out_gpu so the monthly spend can be totalled
+        rec = {k: meta.get(k) for k in ('pod_id', 'gpu', 'cloud', 'usd_per_hour', 'pod_lifetime_s', 'cost_usd_estimate', 'status', 'finished_utc')}
+        rec.update(attempt=job.get('gpu_attempt', 1), error=(meta.get('error') or '')[:200])
+        with open(os.path.join(d, 'gpu_attempts.jsonl'), 'a') as f:
+            f.write(json.dumps(rec) + '\n')
+        print(jid, meta['status'], meta.get('cost_usd_estimate'), meta.get('error', '')[:300], flush=True)
+
+
+def main():
+    if not KEY:
+        print('RUNPOD_API_KEY secret is not set; nothing started.'); return
+    # Describe the key's shape only (never its value) so a rejected key can be diagnosed.
+    global KEY_CHECK
+    KEY_CHECK = 'key: %d chars, starts with rpa_: %s; ' % (len(KEY), KEY.startswith('rpa_'))
+    try:
+        call('GET', '/pods'); KEY_CHECK += 'GET /pods accepted'
+    except Exception as e:
+        KEY_CHECK += 'GET /pods failed: ' + str(e)[:300]
+        # second opinion from RunPod's GraphQL API, to tell a bad key from a REST-only problem
+        for label, url, hdr in [('graphql bearer', 'https://api.runpod.io/graphql', {'Authorization': 'Bearer ' + KEY}),
+                                ('graphql api_key', 'https://api.runpod.io/graphql?api_key=' + KEY, {})]:
+            try:
+                h = {'Content-Type': 'application/json', 'User-Agent': UA}; h.update(hdr)
+                r = urllib.request.Request(url, method='POST', headers=h,
+                                           data=json.dumps({'query': 'query { myself { id clientBalance } }'}).encode())
+                with urllib.request.urlopen(r, timeout=60) as x:
+                    t = x.read().decode()
+                KEY_CHECK += '; %s: %s' % (label, t[:200].replace(KEY, '***'))
+            except urllib.error.HTTPError as e2:
+                KEY_CHECK += '; %s: HTTP %d %s' % (label, e2.code, e2.read().decode()[:200].replace(KEY, '***'))
+            except Exception as e2:
+                KEY_CHECK += '; %s: %s' % (label, str(e2)[:200].replace(KEY, '***'))
+    print(KEY_CHECK)
+    root = sys.argv[1]
+    for jid in sorted(os.listdir(root)):
+        d = os.path.join(root, jid); jp = os.path.join(d, 'job.json')
+        if not os.path.isfile(jp):
+            continue
+        job = json.load(open(jp))
+        if job.get('device') != 'gpu' or job.get('hold'):
+            continue
+        mp = os.path.join(d, 'out_gpu', 'meta.json')
+        if os.path.isfile(mp):
+            # one paid attempt per job: a failed job is retried only when job.json raises "gpu_attempt"
+            prev = json.load(open(mp))
+            if prev.get('status') == 'done' or prev.get('job', {}).get('gpu_attempt', 1) >= job.get('gpu_attempt', 1):
+                continue
+        run(jid, d)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,16 @@
+dimension                                   game   photo  diff cm  source of the photo value
+wheelbase (m)                              4.509   4.379    +13.0  published 172.4 in (scale prior)
+tyre radius                                0.505   0.405    +10.0  photo A tyre top/bottom
+hood front edge height above hub           1.110   0.888    +22.2  two photos
+grille opening top above hub               1.105   0.781    +32.4  one photo + symmetry
+headlamp top above hub                     1.055   0.757    +29.8  two photos
+Ford oval centre height                    0.760   0.584    +17.6  one photo, centreline
+windshield top above hub                   1.671   1.448    +22.4  two photos
+roof (cab light) above hub                 1.720   1.539    +18.1  two photos
+shell roof above hub                       1.725   1.487    +23.8  one photo + assumption
+mirror head outer x                        1.460   1.314    +14.6  two photos
+mirror head top above hub                  1.395   1.164    +23.1  two photos
+bull bar front (z, from front axle)       -0.964  -1.049     +8.5  two photos
+taillight z (from front axle)              5.665   5.446    +21.9  one photo + assumption
+rear flare top above hub                   0.899   0.870     +2.9  two photos
+rear flare outer x                         1.258   1.187     +7.1  two photos

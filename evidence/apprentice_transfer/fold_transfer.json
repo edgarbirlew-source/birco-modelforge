@@ -1,0 +1,257 @@
+{
+ "field": {
+  "rake": 0.012,
+  "level": 0.62,
+  "band": 0.05,
+  "sag": 0.4
+ },
+ "vehicles": [
+  {
+   "vehicle": "hotrod",
+   "body_part": "body_279329",
+   "moved_parts": 4,
+   "largest_move_m": 0.0589,
+   "naive": {
+    "new_folds": 9,
+    "gate": "BLOCKED",
+    "vertices_relaxed": 0,
+    "folds_left_after_relaxing": 0,
+    "knife_edge_length_m": [
+     11.491,
+     11.964
+    ],
+    "blocks": [
+     "whole vehicle: knife_edge_length_m 11.491 -> 11.964",
+     "whole vehicle: changed_outside_change_set 0 -> 20",
+     "new MF-R011 gap_pocket at [-0.68, 1.64, 0.34] (body_279329, body_b70860)",
+     "new MF-R011 gap_pocket at [-0.64, 1.64, 0.1] (body_279329, body_b70860)",
+     "new MF-R011 gap_pocket at [-0.62, 1.64, -0.1] (body_279329, body_b70860)",
+     "new MF-R011 gap_pocket at [-0.58, 1.64, 0.08] (body_b70860)",
+     "new MF-R011 gap_pocket at [-0.56, 1.64, -0.1] (body_b70860)",
+     "new MF-R011 gap_pocket at [-0.1, 1.64, -0.81] (body_b70860, body_be20b4)",
+     "new MF-R011 gap_pocket at [0.56, 1.64, -0.22] (body_b70860)",
+     "new MF-R011 gap_pocket at [0.58, 1.64, 0.02] (body_b70860)"
+    ],
+    "gate_seconds": 13.0
+   },
+   "r017_coincident_area_on_untouched_cm2": 0,
+   "fold_safe": {
+    "new_folds": 1,
+    "gate": "BLOCKED",
+    "vertices_relaxed": 459,
+    "folds_left_after_relaxing": 1,
+    "knife_edge_length_m": [
+     11.491,
+     11.202
+    ],
+    "blocks": [
+     "whole vehicle: changed_outside_change_set 0 -> 20",
+     "new MF-R011 gap_pocket at [-0.68, 1.64, 0.34] (body_279329, body_b70860)",
+     "new MF-R011 gap_pocket at [-0.64, 1.64, 0.1] (body_279329, body_b70860)",
+     "new MF-R011 gap_pocket at [-0.62, 1.64, -0.1] (body_279329, body_b70860)",
+     "new MF-R011 gap_pocket at [-0.58, 1.64, 0.08] (body_b70860)",
+     "new MF-R011 gap_pocket at [-0.56, 1.64, -0.1] (body_b70860)",
+     "new MF-R011 gap_pocket at [-0.1, 1.64, -0.81] (body_b70860, body_be20b4)",
+     "new MF-R011 gap_pocket at [0.56, 1.64, -0.22] (body_b70860)",
+     "new MF-R011 gap_pocket at [0.58, 1.64, 0.02] (body_b70860)",
+     "new MF-R011 gap_pocket at [0.62, 1.64, 0.34] (body_b70860)"
+    ],
+    "gate_seconds": 13.7
+   }
+  },
+  {
+   "vehicle": "monster",
+   "body_part": "body_ee990e",
+   "moved_parts": 5,
+   "largest_move_m": 0.0825,
+   "naive": {
+    "new_folds": 15,
+    "gate": "BLOCKED",
+    "vertices_relaxed": 0,
+    "folds_left_after_relaxing": 0,
+    "knife_edge_length_m": [
+     32.2,
+     32.257
+    ],
+    "blocks": [
+     "whole vehicle: gap_and_see_through_area_cm2 5787.0 -> 5805.0",
+     "whole vehicle: knife_edge_length_m 32.2 -> 32.257",
+     "whole vehicle: changed_outside_change_set 0 -> 21",
+     "new MF-R006 open_boundary at [-0.68, 1.66, 2.36] (body_e10f99)",
+     "new MF-R006 open_boundary at [-0.21, 1.66, -2.22] (body_2062f3)",
+     "new MF-R006 open_boundary at [0.28, 1.66, -2.22] (body_2062f3)",
+     "new MF-R006 open_boundary at [-0.42, 2.0, 0.76] (body_2062f3)",
+     "new MF-R006 open_boundary at [-0.59, 1.99, 1.06] (body_2062f3)",
+     "new MF-R006 open_boundary at [0.04, 2.01, 0.86] (body_ee990e)",
+     "new MF-R006 open_boundary at [0.14, 2.1, -0.34] (body_ee990e)"
+    ],
+    "gate_seconds": 31.7
+   },
+   "r017_coincident_area_on_untouched_cm2": 104.6,
+   "fold_safe": {
+    "new_folds": 4,
+    "gate": "BLOCKED",
+    "vertices_relaxed": 424,
+    "folds_left_after_relaxing": 4,
+    "knife_edge_length_m": [
+     32.2,
+     31.36
+    ],
+    "blocks": [
+     "whole vehicle: gap_and_see_through_area_cm2 5787.0 -> 5814.0",
+     "whole vehicle: changed_outside_change_set 0 -> 21",
+     "whole vehicle: coincident_surface_area_cm2 104.6 -> 176.1",
+     "new MF-R006 open_boundary at [-0.68, 1.66, 2.36] (body_e10f99)",
+     "new MF-R006 open_boundary at [-0.21, 1.66, -2.22] (body_2062f3)",
+     "new MF-R006 open_boundary at [0.28, 1.66, -2.22] (body_2062f3)",
+     "new MF-R006 open_boundary at [-0.42, 2.0, 0.76] (body_2062f3)",
+     "new MF-R006 open_boundary at [-0.59, 1.99, 1.06] (body_2062f3)",
+     "new MF-R006 open_boundary at [0.04, 2.01, 0.86] (body_ee990e)",
+     "new MF-R006 open_boundary at [0.14, 2.1, -0.34] (body_ee990e)"
+    ],
+    "gate_seconds": 32.2
+   }
+  },
+  {
+   "vehicle": "mopar",
+   "body_part": "body_987b1a",
+   "moved_parts": 4,
+   "largest_move_m": 0.0808,
+   "naive": {
+    "new_folds": 18,
+    "gate": "BLOCKED",
+    "vertices_relaxed": 0,
+    "folds_left_after_relaxing": 0,
+    "knife_edge_length_m": [
+     9.373,
+     9.735
+    ],
+    "blocks": [
+     "whole vehicle: knife_edge_length_m 9.373 -> 9.735",
+     "whole vehicle: changed_outside_change_set 0 -> 20",
+     "new MF-R011 gap_pocket at [0.48, 1.46, 2.37] (body_987b1a)"
+    ],
+    "gate_seconds": 7.5
+   },
+   "r017_coincident_area_on_untouched_cm2": 0,
+   "fold_safe": {
+    "new_folds": 8,
+    "gate": "BLOCKED",
+    "vertices_relaxed": 595,
+    "folds_left_after_relaxing": 8,
+    "knife_edge_length_m": [
+     9.373,
+     9.563
+    ],
+    "blocks": [
+     "whole vehicle: gap_and_see_through_area_cm2 846.0 -> 990.0",
+     "whole vehicle: knife_edge_length_m 9.373 -> 9.563",
+     "whole vehicle: changed_outside_change_set 0 -> 20",
+     "new MF-R011 gap_pocket at [-0.37, 1.46, -1.2] (body_1dbb3b, body_7426c1, body_987b1a)",
+     "new MF-R011 gap_pocket at [-0.33, 1.46, -1.17] (body_1dbb3b, body_7426c1, body_987b1a)",
+     "new MF-R011 gap_pocket at [-0.28, 1.46, -1.08] (body_1dbb3b, body_7426c1, body_987b1a)",
+     "new MF-R011 gap_pocket at [-0.24, 1.46, -1.02] (body_1dbb3b, body_7426c1, body_987b1a)",
+     "new MF-R011 gap_pocket at [0.0, 1.46, -1.05] (body_1dbb3b, body_7426c1, body_987b1a)",
+     "new MF-R011 gap_pocket at [0.15, 1.46, -1.02] (body_1dbb3b, body_7426c1, body_987b1a)",
+     "new MF-R011 gap_pocket at [0.26, 1.46, -1.08] (body_1dbb3b, body_7426c1, body_987b1a)"
+    ],
+    "gate_seconds": 7.3
+   }
+  },
+  {
+   "vehicle": "police",
+   "body_part": "body",
+   "moved_parts": 1,
+   "largest_move_m": 0.0855,
+   "naive": {
+    "new_folds": 5,
+    "gate": "BLOCKED",
+    "vertices_relaxed": 0,
+    "folds_left_after_relaxing": 0,
+    "knife_edge_length_m": [
+     6.685,
+     6.848
+    ],
+    "blocks": [
+     "whole vehicle: gap_and_see_through_area_cm2 423.0 -> 432.0",
+     "whole vehicle: knife_edge_length_m 6.685 -> 6.848",
+     "whole vehicle: changed_outside_change_set 0 -> 16",
+     "new MF-R011 gap_pocket at [0.37, 1.23, -2.55] (body)",
+     "new MF-R011 gap_pocket at [0.57, 1.72, 2.41] (body)"
+    ],
+    "gate_seconds": 11.5
+   },
+   "r017_coincident_area_on_untouched_cm2": 0,
+   "fold_safe": {
+    "new_folds": 0,
+    "gate": "BLOCKED",
+    "vertices_relaxed": 186,
+    "folds_left_after_relaxing": 0,
+    "knife_edge_length_m": [
+     6.685,
+     6.625
+    ],
+    "blocks": [
+     "whole vehicle: gap_and_see_through_area_cm2 423.0 -> 459.0",
+     "whole vehicle: changed_outside_change_set 0 -> 16",
+     "new MF-R011 gap_pocket at [0.37, 1.23, -2.55] (body)",
+     "new MF-R011 gap_pocket at [0.57, 1.72, 2.41] (body)"
+    ],
+    "gate_seconds": 6.2
+   }
+  },
+  {
+   "vehicle": "supercar",
+   "body_part": "body_48ad62",
+   "moved_parts": 5,
+   "largest_move_m": 0.0854,
+   "naive": {
+    "new_folds": 6,
+    "gate": "BLOCKED",
+    "vertices_relaxed": 0,
+    "folds_left_after_relaxing": 0,
+    "knife_edge_length_m": [
+     11.518,
+     11.574
+    ],
+    "blocks": [
+     "whole vehicle: gap_and_see_through_area_cm2 1368.0 -> 1386.0",
+     "whole vehicle: knife_edge_length_m 11.518 -> 11.574",
+     "whole vehicle: changed_outside_change_set 0 -> 21",
+     "new MF-R006 open_boundary at [0.89, 0.84, -0.52] (body_a76369)",
+     "new MF-R006 open_boundary at [-0.88, 0.85, -0.5] (body_a76369)",
+     "new MF-R006 open_boundary at [0.02, 1.01, 2.04] (body_48ad62)",
+     "new MF-R006 open_boundary at [0.83, 0.85, -0.56] (body_48ad62)",
+     "new MF-R006 open_boundary at [0.73, 0.89, 1.91] (body_48ad62)",
+     "new MF-R006 open_boundary at [-0.08, 1.03, 2.09] (body_3b9799)",
+     "new MF-R006 open_boundary at [0.73, 0.89, 1.91] (body_3b9799)"
+    ],
+    "gate_seconds": 10.6
+   },
+   "r017_coincident_area_on_untouched_cm2": 0,
+   "fold_safe": {
+    "new_folds": 1,
+    "gate": "BLOCKED",
+    "vertices_relaxed": 308,
+    "folds_left_after_relaxing": 1,
+    "knife_edge_length_m": [
+     11.518,
+     11.476
+    ],
+    "blocks": [
+     "whole vehicle: changed_outside_change_set 0 -> 21",
+     "new MF-R006 open_boundary at [0.89, 0.84, -0.52] (body_a76369)",
+     "new MF-R006 open_boundary at [-0.88, 0.85, -0.5] (body_a76369)",
+     "new MF-R006 open_boundary at [0.02, 1.01, 2.04] (body_48ad62)",
+     "new MF-R006 open_boundary at [0.83, 0.85, -0.56] (body_48ad62)",
+     "new MF-R006 open_boundary at [0.73, 0.89, 1.91] (body_48ad62)",
+     "new MF-R006 open_boundary at [-0.08, 1.03, 2.09] (body_3b9799)",
+     "new MF-R006 open_boundary at [0.73, 0.89, 1.91] (body_3b9799)",
+     "new MF-R006 open_boundary at [0.24, 0.99, 2.04] (body_d2a6dd)",
+     "new MF-R006 open_boundary at [-0.57, 1.03, 1.96] (body_d2a6dd)"
+    ],
+    "gate_seconds": 10.2
+   }
+  }
+ ]
+}

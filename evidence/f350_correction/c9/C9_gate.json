@@ -1,0 +1,1210 @@
+{
+ "candidate": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/c9/C9.glb",
+ "label": "C9",
+ "baseline": "evidence/f350_correction/c7/f350_candidate_C7.glb",
+ "change_set": [
+  "body*",
+  "window_frames",
+  "cab_glass",
+  "windshield*",
+  "wiper*",
+  "antenna",
+  "light_cab*",
+  "grille_shroud*",
+  "body_lamp_close*",
+  "hood*",
+  "mirror*"
+ ],
+ "addresses": [
+  "F350-D003",
+  "F350-D004",
+  "F350-D007",
+  "F350-D005",
+  "F350-D012"
+ ],
+ "engine_commit": "b5c18b0",
+ "seconds": 269.4,
+ "register": "f350_2013_crewcab_drw",
+ "vehicle": {
+  "open_edges": 0,
+  "overlaps_over_12mm": 1,
+  "gap_and_see_through_area_cm2": 5391.0,
+  "knife_edge_length_m": 7.853,
+  "detached_parts": 3,
+  "collapsed_face_groups": 3,
+  "inverted_parts": 0,
+  "changed_outside_change_set": 0,
+  "coincident_surface_area_cm2": 4000.9
+ },
+ "vehicle_baseline": {
+  "open_edges": 0,
+  "overlaps_over_12mm": 1,
+  "gap_and_see_through_area_cm2": 5346.0,
+  "knife_edge_length_m": 10.671,
+  "detached_parts": 3,
+  "collapsed_face_groups": 3,
+  "inverted_parts": 0,
+  "changed_outside_change_set": 0,
+  "coincident_surface_area_cm2": 5733.6
+ },
+ "new_issues": [
+  {
+   "rule": "MF-R011",
+   "category": "gap_pocket",
+   "parts": [
+    "body_3cd43a",
+    "cab_glass",
+    "camper_shell",
+    "mirror_L_7"
+   ],
+   "where": [
+    -0.917,
+    1.08,
+    -1.073
+   ],
+   "measure": {
+    "view": "front",
+    "cells": 1,
+    "area_cm2": 9.0,
+    "extra_depth_m": 0.118
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 2.83
+  },
+  {
+   "rule": "MF-R017",
+   "category": "coincident_surfaces",
+   "parts": [
+    "cab_glass",
+    "window_frames"
+   ],
+   "where": [
+    -0.927,
+    1.07,
+    0.988
+   ],
+   "measure": {
+    "area_cm2": 31.5,
+    "span_m": [
+     0.01,
+     0.029,
+     0.033
+    ]
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 149.17
+  },
+  {
+   "rule": "MF-R017",
+   "category": "coincident_surfaces",
+   "parts": [
+    "body_3cd43a",
+    "windshield_glass"
+   ],
+   "where": [
+    0.101,
+    1.453,
+    1.121
+   ],
+   "measure": {
+    "area_cm2": 36.5,
+    "span_m": [
+     0.106,
+     0.021,
+     0.028
+    ]
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 149.17
+  },
+  {
+   "rule": "MF-R017",
+   "category": "coincident_surfaces",
+   "parts": [
+    "body_3cd43a",
+    "windshield_glass"
+   ],
+   "where": [
+    -0.739,
+    1.186,
+    0.769
+   ],
+   "measure": {
+    "area_cm2": 75.2,
+    "span_m": [
+     0.068,
+     0.135,
+     0.163
+    ]
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 149.17
+  },
+  {
+   "rule": "MF-R017",
+   "category": "coincident_surfaces",
+   "parts": [
+    "windshield_seal",
+    "wiper_3"
+   ],
+   "where": [
+    0.05,
+    1.012,
+    0.566
+   ],
+   "measure": {
+    "area_cm2": 29.2,
+    "span_m": [
+     0.171,
+     0.02,
+     0.035
+    ]
+   },
+   "severity": "defect",
+   "repairable": false,
+   "t_s": 149.17
+  }
+ ],
+ "defects": [
+  {
+   "id": "F350-D001",
+   "title": "Running boards: slots and see-throughs between board, brackets, sill and underside",
+   "previous_status": "OPEN",
+   "status": "OPEN",
+   "passed": false,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "side gaps around the boards",
+     "value": 1539.0,
+     "max": 0,
+     "baseline": 1539.0,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": [
+      [
+       -1.322,
+       0.036,
+       0.865
+      ],
+      [
+       -1.322,
+       0.034,
+       1.387
+      ],
+      [
+       -1.322,
+       0.033,
+       2.14
+      ],
+      [
+       -1.322,
+       0.039,
+       2.623
+      ],
+      [
+       -1.322,
+       0.135,
+       0.937
+      ],
+      [
+       -1.322,
+       0.135,
+       1.057
+      ],
+      [
+       -1.322,
+       0.135,
+       1.717
+      ],
+      [
+       -1.322,
+       0.135,
+       1.837
+      ],
+      [
+       -1.322,
+       0.14,
+       2.462
+      ],
+      [
+       -1.322,
+       0.137,
+       2.594
+      ],
+      [
+       1.322,
+       0.036,
+       0.865
+      ],
+      [
+       1.322,
+       0.033,
+       1.244
+      ]
+     ]
+    },
+    {
+     "check": 1,
+     "what": "needle triangles on the boards",
+     "value": 232,
+     "max": 0,
+     "baseline": 232,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": false,
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "F350-D002",
+   "title": "Underbody protrusions, overlaps and loose parts",
+   "previous_status": "OPEN",
+   "status": "OPEN",
+   "passed": false,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "exhaust or underside overlap depth",
+     "value": 54.8,
+     "max": 12,
+     "baseline": 54.8,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": [
+      [
+       0.12,
+       0.095,
+       1.534
+      ]
+     ]
+    },
+    {
+     "check": 1,
+     "what": "detached exhaust or well liner",
+     "value": 3,
+     "max": 0,
+     "baseline": 3,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": [
+      [
+       0.787,
+       0.452,
+       4.379
+      ],
+      [
+       -0.787,
+       0.452,
+       4.379
+      ],
+      [
+       0.5,
+       -0.035,
+       5.495
+      ]
+     ]
+    },
+    {
+     "check": 2,
+     "what": "gaps under the body seen from the sides and rear",
+     "value": 2097.0,
+     "max": 0,
+     "baseline": 2097.0,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": [
+      [
+       -1.322,
+       0.036,
+       0.865
+      ],
+      [
+       -1.322,
+       0.034,
+       1.387
+      ],
+      [
+       -1.322,
+       0.033,
+       2.14
+      ],
+      [
+       -1.322,
+       0.039,
+       2.623
+      ],
+      [
+       -1.322,
+       0.135,
+       0.937
+      ],
+      [
+       -1.322,
+       0.135,
+       1.057
+      ],
+      [
+       -1.322,
+       0.135,
+       1.717
+      ],
+      [
+       -1.322,
+       0.135,
+       1.837
+      ],
+      [
+       -1.322,
+       0.14,
+       2.462
+      ],
+      [
+       -1.322,
+       0.137,
+       2.594
+      ],
+      [
+       -1.322,
+       0.15,
+       -0.503
+      ],
+      [
+       -1.322,
+       0.18,
+       3.72
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F350-D003",
+   "title": "Roof corners: folded faces at the windshield header and cab back corners",
+   "previous_status": "OPEN",
+   "status": "OPEN",
+   "passed": false,
+   "addressed": true,
+   "checks": [
+    {
+     "check": 0,
+     "what": "folded edges along the roof edge",
+     "value": 0.045,
+     "max": 0.0,
+     "baseline": 0.452,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "F350-D004",
+   "title": "Windshield, A-pillars and cowl: folded faces, seal gap",
+   "previous_status": "OPEN",
+   "status": "OPEN",
+   "passed": false,
+   "addressed": true,
+   "checks": [
+    {
+     "check": 0,
+     "what": "folded edges on pillars, glass and seal",
+     "value": 2.518,
+     "max": 0.0,
+     "baseline": 4.871,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    },
+    {
+     "check": 1,
+     "what": "hood to windshield seal gap",
+     "value": 0,
+     "max": 0,
+     "baseline": 36.0,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    },
+    {
+     "check": 2,
+     "what": "cowl gap from above",
+     "value": 513.0,
+     "max": 0,
+     "baseline": 513.0,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": [
+      [
+       -0.857,
+       1.559,
+       0.442
+      ],
+      [
+       -0.002,
+       1.559,
+       0.442
+      ],
+      [
+       0.868,
+       1.559,
+       0.442
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F350-D005",
+   "title": "Mirror mounts: open pockets between mirror feet and doors",
+   "previous_status": "OPEN",
+   "status": "OPEN",
+   "passed": false,
+   "addressed": true,
+   "checks": [
+    {
+     "check": 0,
+     "what": "pockets at the mirror mounts",
+     "value": 225.0,
+     "max": 0,
+     "baseline": 162.0,
+     "passed": false,
+     "worse_than_baseline": true,
+     "critical": true,
+     "where": [
+      [
+       -0.917,
+       1.08,
+       -1.073
+      ],
+      [
+       -1.322,
+       0.972,
+       0.826
+      ],
+      [
+       -1.322,
+       1.095,
+       0.832
+      ],
+      [
+       1.322,
+       0.972,
+       0.826
+      ],
+      [
+       1.322,
+       1.095,
+       0.832
+      ],
+      [
+       -1.019,
+       1.559,
+       0.868
+      ],
+      [
+       1.015,
+       1.559,
+       0.868
+      ]
+     ]
+    },
+    {
+     "check": 1,
+     "what": "detached mirror parts",
+     "value": 0,
+     "max": 0,
+     "baseline": 0,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    },
+    {
+     "check": 2,
+     "what": "mirror arms and pad touch each other and the door (no detached mirror part)",
+     "value": 0,
+     "max": 0,
+     "baseline": 0,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "F350-D006",
+   "title": "Cab to camper shell transition: folded cab back corners, overlap",
+   "previous_status": "OPEN",
+   "status": "OPEN",
+   "passed": false,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "folded edges on the cab back corners",
+     "value": 1.908,
+     "max": 0.0,
+     "baseline": 1.908,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    },
+    {
+     "check": 1,
+     "what": "overlaps at the cab glass or shell",
+     "value": 0.0,
+     "max": 12,
+     "baseline": 0.0,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "F350-D007",
+   "title": "Door and window interfaces: folded frame edges, door skin showing through the door glass (V shape)",
+   "previous_status": "OPEN",
+   "status": "OPEN",
+   "passed": false,
+   "addressed": true,
+   "checks": [
+    {
+     "check": 0,
+     "what": "folded window frame edges",
+     "value": 0.0,
+     "max": 0.0,
+     "baseline": 1.415,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    },
+    {
+     "check": 1,
+     "what": "thin triangles in the front door window area",
+     "value": 0,
+     "max": 0,
+     "baseline": 0,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    },
+    {
+     "check": 2,
+     "what": "door skin lying on the door glass (coincident surfaces)",
+     "value": 724.4,
+     "max": 0,
+     "baseline": 2132.1,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": [
+      [
+       -0.876,
+       1.314,
+       1.32
+      ],
+      [
+       -0.863,
+       1.393,
+       1.347
+      ],
+      [
+       -0.868,
+       1.358,
+       1.42
+      ],
+      [
+       -0.856,
+       1.413,
+       1.22
+      ],
+      [
+       0.863,
+       1.366,
+       1.221
+      ],
+      [
+       0.878,
+       1.29,
+       1.236
+      ],
+      [
+       0.909,
+       1.154,
+       1.333
+      ],
+      [
+       0.892,
+       1.256,
+       1.36
+      ],
+      [
+       0.863,
+       1.399,
+       1.415
+      ],
+      [
+       0.854,
+       1.421,
+       1.479
+      ],
+      [
+       0.88,
+       1.301,
+       1.558
+      ],
+      [
+       0.888,
+       1.267,
+       1.454
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F350-D008",
+   "title": "Front bumper corners: folded end caps and pockets beside the flares",
+   "previous_status": "OPEN",
+   "status": "OPEN",
+   "passed": false,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "folded edges on the bumper ends",
+     "value": 0.311,
+     "max": 0.0,
+     "baseline": 0.311,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    },
+    {
+     "check": 1,
+     "what": "pockets at the bumper ends",
+     "value": 126.0,
+     "max": 0,
+     "baseline": 126.0,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": [
+      [
+       -1.322,
+       0.15,
+       -0.503
+      ],
+      [
+       -1.322,
+       0.21,
+       -0.758
+      ],
+      [
+       -1.322,
+       0.24,
+       -0.728
+      ],
+      [
+       -1.322,
+       0.3,
+       -0.698
+      ],
+      [
+       -1.322,
+       0.51,
+       -0.473
+      ],
+      [
+       1.322,
+       0.15,
+       -0.503
+      ],
+      [
+       1.322,
+       0.21,
+       -0.758
+      ],
+      [
+       1.322,
+       0.24,
+       -0.728
+      ],
+      [
+       1.322,
+       0.3,
+       -0.698
+      ],
+      [
+       1.322,
+       0.51,
+       -0.473
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F350-D009",
+   "title": "Strips and triangles above the headlights (hood front corners, lamp tops)",
+   "previous_status": "OPEN",
+   "status": "OPEN",
+   "passed": false,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "folded edges above the lamps",
+     "value": 1.965,
+     "max": 0.0,
+     "baseline": 1.965,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "F350-D010",
+   "title": "Hood to fender top seams open from above",
+   "previous_status": "OPEN",
+   "status": "OPEN",
+   "passed": false,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "slots along the hood to fender seams",
+     "value": 45.0,
+     "max": 0,
+     "baseline": 45.0,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": [
+      [
+       -0.857,
+       1.559,
+       0.232
+      ],
+      [
+       0.703,
+       1.559,
+       -0.368
+      ],
+      [
+       0.733,
+       1.559,
+       -0.188
+      ],
+      [
+       0.793,
+       1.559,
+       0.052
+      ],
+      [
+       0.823,
+       1.559,
+       0.142
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F350-D011",
+   "title": "Open space between the front bumper and the body under the grille",
+   "previous_status": "OPEN",
+   "status": "OPEN",
+   "passed": false,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "see-through under the grille",
+     "value": 666.0,
+     "max": 0,
+     "baseline": 666.0,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": false,
+     "where": [
+      [
+       -0.482,
+       0.36,
+       -1.073
+      ],
+      [
+       0.013,
+       0.342,
+       -1.073
+      ],
+      [
+       0.471,
+       0.357,
+       -1.073
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F350-D012",
+   "title": "Hood: no raised centre section, scoop is a flat slab, vents are flat strips",
+   "previous_status": "OPEN",
+   "status": "FIXED_AWAITING_REVIEW",
+   "passed": true,
+   "addressed": true,
+   "checks": [
+    {
+     "check": 0,
+     "what": "raised centre section: 6 cm inside its flank line at least 40 mm higher than 6 cm outside it",
+     "value": 0.0,
+     "max": 0,
+     "baseline": 25.2,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    },
+    {
+     "check": 1,
+     "what": "scoop has a front opening at least 40 mm deep under its top lip",
+     "value": 0.0,
+     "max": 0,
+     "baseline": 153.4,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    },
+    {
+     "check": 2,
+     "what": "vents with mesh: at least 8",
+     "value": 0,
+     "max": 0,
+     "baseline": 8,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    },
+    {
+     "check": 3,
+     "what": "detached hood parts",
+     "value": 0,
+     "max": 0,
+     "baseline": 0,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "F350-D020",
+   "title": "Hood front slit (closed in C7)",
+   "previous_status": "FIXED_AWAITING_REVIEW",
+   "status": "FIXED_AWAITING_REVIEW",
+   "passed": true,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "see-through at the hood front edge",
+     "value": 0,
+     "max": 0,
+     "baseline": 0,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "F350-D021",
+   "title": "Lamp, hood and fender corner hole (closed in C7)",
+   "previous_status": "FIXED_AWAITING_REVIEW",
+   "status": "FIXED_AWAITING_REVIEW",
+   "passed": true,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "hole at the lamp corner",
+     "value": 0,
+     "max": 0,
+     "baseline": 0,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "F350-D022",
+   "title": "Slot under each headlamp (closed in C6)",
+   "previous_status": "FIXED_AWAITING_REVIEW",
+   "status": "FIXED_AWAITING_REVIEW",
+   "passed": true,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "slot under the lamp",
+     "value": 0,
+     "max": 0,
+     "baseline": 0,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "F350-D023",
+   "title": "Pocket between headlamp and flare (closed in C6)",
+   "previous_status": "OPEN",
+   "status": "OPEN",
+   "passed": false,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "pocket between lamp and flare",
+     "value": 117.0,
+     "max": 0,
+     "baseline": 117.0,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": [
+      [
+       -1.045,
+       0.604,
+       -1.073
+      ],
+      [
+       1.048,
+       0.6,
+       -1.073
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F350-D024",
+   "title": "Black frame running into the cab glass (removed in C6)",
+   "previous_status": "FIXED_AWAITING_REVIEW",
+   "status": "FIXED_AWAITING_REVIEW",
+   "passed": true,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "overlap at the cab glass",
+     "value": 0.0,
+     "max": 12,
+     "baseline": 0.0,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "F350-D025",
+   "title": "Hidden lamp housing in the fender top (lowered in C6)",
+   "previous_status": "FIXED_AWAITING_REVIEW",
+   "status": "FIXED_AWAITING_REVIEW",
+   "passed": true,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "lamp into fender overlap",
+     "value": 0.0,
+     "max": 12,
+     "baseline": 0.0,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "F350-D026",
+   "title": "Flare rear leg hanging in free air (fixed in C6)",
+   "previous_status": "OPEN",
+   "status": "OPEN",
+   "passed": false,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "gap at the flare rear leg",
+     "value": 54.0,
+     "max": 0,
+     "baseline": 54.0,
+     "passed": false,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": [
+      [
+       -1.322,
+       0.18,
+       0.592
+      ],
+      [
+       1.322,
+       0.18,
+       0.592
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F350-D027",
+   "title": "Roof lights and windshield corners on their photo marks (fixed in C6)",
+   "previous_status": "FIXED_AWAITING_REVIEW",
+   "status": "FIXED_AWAITING_REVIEW",
+   "passed": true,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "distance to the two-view photo marks beyond C6 + 0.3 cm (windshield corners, roof lights)",
+     "value": -0.28,
+     "max": 0,
+     "baseline": -0.28,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "F350-D028",
+   "title": "Closed parts with outward normals (fixed in Cleaned)",
+   "previous_status": "FIXED_AWAITING_REVIEW",
+   "status": "FIXED_AWAITING_REVIEW",
+   "passed": true,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "open boundary edges",
+     "value": 0,
+     "max": 0,
+     "baseline": 0,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    },
+    {
+     "check": 1,
+     "what": "inverted parts",
+     "value": 0,
+     "max": 0,
+     "baseline": 0,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "F350-D029",
+   "title": "Hidden overlaps: door trim in rear bumper, shell window inside shell (fixed in Cleaned)",
+   "previous_status": "FIXED_AWAITING_REVIEW",
+   "status": "FIXED_AWAITING_REVIEW",
+   "passed": true,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "overlap depth",
+     "value": 0.0,
+     "max": 12,
+     "baseline": 0.0,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    }
+   ]
+  },
+  {
+   "id": "F350-D030",
+   "title": "Unwanted changes outside the declared change set (C4 drift)",
+   "previous_status": "FIXED_AWAITING_REVIEW",
+   "status": "FIXED_AWAITING_REVIEW",
+   "passed": true,
+   "addressed": false,
+   "checks": [
+    {
+     "check": 0,
+     "what": "parts changed outside the change set",
+     "value": 0,
+     "max": 0,
+     "baseline": 0,
+     "passed": true,
+     "worse_than_baseline": false,
+     "critical": true,
+     "where": []
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "OPEN": 13,
+  "FIXED_AWAITING_REVIEW": 10,
+  "VERIFIED": 0,
+  "REGRESSED": 0
+ },
+ "gate": "BLOCKED",
+ "blocks": [
+  "F350-D005 check 0 (pockets at the mirror mounts) worse than baseline: 162.0 -> 225.0",
+  "whole vehicle: gap_and_see_through_area_cm2 5346.0 -> 5391.0",
+  "new MF-R011 gap_pocket at [-0.92, 1.08, -1.07] (body_3cd43a, cab_glass, camper_shell)",
+  "new MF-R017 coincident_surfaces at [-0.93, 1.07, 0.99] (cab_glass, window_frames)",
+  "new MF-R017 coincident_surfaces at [0.1, 1.45, 1.12] (body_3cd43a, windshield_glass)",
+  "new MF-R017 coincident_surfaces at [-0.74, 1.19, 0.77] (body_3cd43a, windshield_glass)",
+  "new MF-R017 coincident_surfaces at [0.05, 1.01, 0.57] (windshield_seal, wiper_3)"
+ ]
+}

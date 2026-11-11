@@ -1,0 +1,60 @@
+{
+ "drive_folder": "GT40_user_test_set (renamed copies) 1Qurpfsz3WRU5mhRdKnlC1jsgJddDIkW9",
+ "provenance": "AI-generated stand-ins for user photos (owner, 2026-11-05 22:49Z); not camera shots. Not committed to git.",
+ "files": {
+  "21_gt40_user_01_front.png": {
+   "sha256": "dcdbf7aee5168b51a1629bfcf2878c553faf60f0142d4effd6da5a67bba98c31",
+   "drive_id": "1LAAJr4JA16cYuV66epBBJq78Rp1qssiv"
+  },
+  "21_gt40_user_01b_front_far.png": {
+   "sha256": "d99703cc76f23c9eb859087ec02bb54e073f416ec605139f34e8a9c91ced145a",
+   "drive_id": "1XuftYIEQR6tDHXawhWZOel_m0ZFYMmvS"
+  },
+  "21_gt40_user_02_front_left.png": {
+   "sha256": "14fa5e239fc38256146ccfcd4cc7b57b155708eb1735fb723c337daee19af0b0",
+   "drive_id": "1i2rrpmDpHytgxuRcIeXmz0hnM8m3vIbw"
+  },
+  "21_gt40_user_03_left.png": {
+   "sha256": "cd37d714bf6d7879035b48ad26b16e40841651367df18fda2cae1d02b0417675",
+   "drive_id": "1eLejXpOli14fLFtT51w58Ah-9fxIhVYE"
+  },
+  "21_gt40_user_03b_left.png": {
+   "sha256": "1441eac83b6f6f4d113cf43fe8e0db45ddf43a09b0bb5068e5cbb2ceb5699d84",
+   "drive_id": "119U4mRYRrVCrcEDbCc5pEnhd2ZPHLjAZ"
+  },
+  "21_gt40_user_04_rear_left.png": {
+   "sha256": "6c16e861a02b4b145e344ebc79026a5def18441ef2b51789b6219eff0d59f1fe",
+   "drive_id": "1dnavNN2YLb7NBjg5dTqJDW4Oa92z_QIv"
+  },
+  "21_gt40_user_04b_rear_left.png": {
+   "sha256": "06f8ae8523277596daf55428d9d3e6ec4d69d8021f1bd192aff51a82d6978435",
+   "drive_id": "1zMm_3gk2iGHD3SUXDBNCk8cQEGOmoGAF"
+  },
+  "21_gt40_user_05_rear.png": {
+   "sha256": "b8042c6dc1ba8c422e02519fef01dbe6fc85a49ae649f1b62dc10492b5a32432",
+   "drive_id": "108X2p0z3Jkqn3QqucpKuwdEepVRC3Ft9"
+  },
+  "21_gt40_user_06_rear_right.png": {
+   "sha256": "ddf584abaa6d901deec913d046652668d6483b4ace4ee218ac833b7fe12bfbe7",
+   "drive_id": "1NCv1vnlLTf7ZQQYLrOpMZ_WzLkM0amKn"
+  },
+  "21_gt40_user_07_right.png": {
+   "sha256": "6dabc568fd78a7a21619bce720c8aabb4e3bde5e7a4bbd763b2cc7dba773f2a4",
+   "drive_id": "1_vTY5t4zzg5s0vxxXvZBk1RN93O_lqEh",
+   "note": "superseded by 21_gt40_user_07_right_v2.png (owner, 2026-11-05 23:47Z: ignore the old 07)"
+  },
+  "21_gt40_user_08_front_right.png": {
+   "sha256": "2f4cd13beb423578369ec0f9906cd2c4e4933a4a939ec90c793f8abc731fde8a",
+   "drive_id": "1ct7bMB3lPnMtIejieecnpemrSzH-UMBB"
+  },
+  "21_gt40_user_08b_front_right.png": {
+   "sha256": "a6e32cbfbf5d3cd4ba1594d5ba6c2a6827e08ae41a152438b20877e0649b2c53",
+   "drive_id": "1-_3CyUOhvF8LdKOpj7n124QJyekYDCme"
+  },
+  "21_gt40_user_07_right_v2.png": {
+   "sha256": "b9289b25b2521483592098397a5727275fa6c246c0865c329498812a7fe80732",
+   "drive_id": "1JUfvWHe6fTiBVMVoDvHVjeZkiAjbTCTB",
+   "note": "right-side retake, same scene as the others (owner, 2026-11-05 23:47Z)"
+  }
+ }
+}

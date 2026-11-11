@@ -1,0 +1,773 @@
+{
+ "method": "lofted symmetric body from the reference views + boolean-cut detail (manifold3d) + modelled components",
+ "config": {
+  "asset": "f350_2013_crewcab_drw_owner",
+  "backend": "TRELLIS (firtoz/trellis multi-image, Replicate run from car-game branch vehicle-assets-f350, raw/multiview/trellis1_mv_s090_steps25)",
+  "mesh": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/trellis1_mv_s090_steps25.glb",
+  "refs": {
+   "left": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/left.png",
+   "right": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/right.png",
+   "front": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/front.png",
+   "rear": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/rear.png",
+   "top": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/f350in/ref/top.png"
+  },
+  "spec": {
+   "wheelbase_m": {
+    "value": 4.369,
+    "confidence": "published, secondary source",
+    "source": "motormatchup.com 2013 F-350 Lariat 4x4 Crew Cab 8ft box 172 in WB DRW: wheelbase 172 in"
+   },
+   "check_length_m": {
+    "value": 6.68,
+    "source": "same page: 263 in (stock bumpers; owner truck has aftermarket bumper)"
+   },
+   "check_width_m": {
+    "value": 2.438,
+    "source": "same page: 96 in (body, without tow mirrors)"
+   },
+   "check_height_m": {
+    "value": 2.029,
+    "source": "same page: 79.9 in (stock; owner truck is lifted on larger tyres)"
+   },
+   "vin": "1FT8W3DT2DEA15681 (2013, crew cab DRW 4x4 per pattern decode)"
+  },
+  "part_defaults": {
+   "beltline_v": 0.64,
+   "hood_rear_u": 0.29,
+   "bumper_depth_u": 0.04,
+   "rear_bumper_u": 0.965,
+   "bumper_top_v": 0.47,
+   "_basis": "estimated by eye from the side reference photo (not yet automated); seams and wheels are detected automatically"
+  },
+  "edit": {
+   "flare_m": 0.03
+  },
+  "landmarks_px": {
+   "_basis": "marked by eye on the reference sheet views front.png and left.png (estimated, not detected); pixel coordinates of the original crops",
+   "grille_open_front": [
+    163,
+    100,
+    312,
+    148
+   ],
+   "grille_outer_front": [
+    155,
+    94,
+    320,
+    154
+   ],
+   "grille_bars_row_front": [
+    114,
+    131
+   ],
+   "badge_centre_front": [
+    238,
+    125
+   ],
+   "badge_size_px_front": [
+    46,
+    20
+   ],
+   "headlamp_front": [
+    114,
+    94,
+    145,
+    151
+   ],
+   "bullbar_front": [
+    [
+     155,
+     166
+    ],
+    [
+     172,
+     142
+    ],
+    [
+     303,
+     142
+    ],
+    [
+     320,
+     166
+    ]
+   ],
+   "roof_lights_cols_front": [
+    179,
+    215,
+    238,
+    261,
+    296
+   ],
+   "mirror_cols_front": [
+    [
+     80,
+     110
+    ],
+    [
+     367,
+     396
+    ]
+   ],
+   "mirror_rows_front": [
+    54,
+    89
+   ],
+   "mirror_cols_side": [
+    148,
+    165
+   ],
+   "cowl_side": [
+    121,
+    88
+   ],
+   "roof_front_side": [
+    179,
+    49
+   ],
+   "beltline_row_side": 99,
+   "arch_top_row_side": [
+    128,
+    124
+   ],
+   "cap_window_cols_side": [
+    345,
+    488
+   ],
+   "cap_window_rows_side": [
+    56,
+    86
+   ],
+   "taillamp_rows_side": [
+    104,
+    135
+   ],
+   "step_cols_side": [
+    135,
+    320
+   ],
+   "step_row_side": 178,
+   "handle_cols_side": [
+    227,
+    300
+   ],
+   "handle_row_side": 111,
+   "front_row_anchors": [
+    [
+     76.5,
+     92
+    ],
+    [
+     151,
+     136
+    ]
+   ],
+   "rear_bumper_cols_side": [
+    505,
+    527
+   ],
+   "rear_bumper_rows_side": [
+    147,
+    167
+   ],
+   "front_bumper_cols_side": [
+    3,
+    40
+   ],
+   "front_bumper_rows_side": [
+    136,
+    174
+   ],
+   "front_bumper_cols_front": [
+    100,
+    375
+   ]
+  }
+ },
+ "body": {
+  "stations": 251,
+  "station_m": 0.025,
+  "watertight_before_cuts": true,
+  "symmetric": "by construction (sections mirrored about x = 0)",
+  "watertight_after_cuts": true
+ },
+ "scale": {
+  "length_m": {
+   "value": 6.634,
+   "confidence": "medium",
+   "basis": "published wheelbase 4.369 m between the photo wheel centres"
+  },
+  "height_m": {
+   "value": 2.203,
+   "confidence": "medium",
+   "basis": "side view at the same scale"
+  },
+  "width_front_axle_m": {
+   "value": 2.111,
+   "confidence": "medium",
+   "basis": "plan view at the length scale"
+  },
+  "width_rear_axle_m": {
+   "value": 2.502,
+   "confidence": "medium",
+   "basis": "plan view at the length scale; published body width 2.438 m"
+  },
+  "tyre_diameter_m": {
+   "value": 0.958,
+   "confidence": "medium",
+   "basis": "front axle height in the side view"
+  },
+  "arch_radius_m": {
+   "value": [
+    0.691,
+    0.741
+   ],
+   "confidence": "low",
+   "basis": "arch-opening top marked on the side view (estimated)"
+  }
+ },
+ "landmarks_m": {
+  "grille_open": [
+   0.0,
+   1.093,
+   0.528,
+   1.445
+  ],
+  "grille_outer": [
+   0.0,
+   1.048,
+   0.585,
+   1.489
+  ],
+  "grille_bars_y": [
+   1.342,
+   1.217
+  ],
+  "badge_c": [
+   0.0,
+   1.262
+  ],
+  "badge_wh": [
+   0.326,
+   0.147
+  ],
+  "headlamp": [
+   0.638,
+   1.07,
+   0.857,
+   1.489
+  ],
+  "bullbar": [
+   [
+    0.567,
+    0.96
+   ],
+   [
+    0.446,
+    1.137
+   ],
+   [
+    -0.482,
+    1.137
+   ],
+   [
+    -0.602,
+    0.96
+   ]
+  ],
+  "roof_lights_x": [
+   0.397,
+   0.142,
+   -0.021,
+   -0.184,
+   -0.432
+  ],
+  "mirror_x": [
+   0.91,
+   1.119
+  ],
+  "mirror_y": [
+   1.526,
+   1.784
+  ],
+  "mirror_z": [
+   -1.456,
+   -1.245
+  ],
+  "cowl": [
+   -1.792,
+   1.668
+  ],
+  "roof_front": [
+   -1.07,
+   2.153
+  ],
+  "belt_y": 1.531,
+  "arch_r_front": 0.691,
+  "arch_r_rear": 0.741,
+  "cap_window_z": [
+   0.996,
+   2.776
+  ],
+  "cap_window_y": [
+   1.693,
+   2.066
+  ],
+  "taillamp_y": [
+   1.083,
+   1.469
+  ],
+  "rear_bumper_z": 2.987,
+  "rear_bumper_zz": [
+   2.987,
+   3.261
+  ],
+  "rear_bumper_y": [
+   0.685,
+   0.934
+  ],
+  "front_bumper_z": [
+   -3.261,
+   -2.801
+  ],
+  "front_bumper_y": [
+   0.597,
+   1.07
+  ],
+  "bumper_top_y": 1.07,
+  "front_bumper_hw": 0.974,
+  "step_z": [
+   -1.618,
+   0.685
+  ],
+  "step_y": 0.548,
+  "handles_z": [
+   -0.473,
+   0.436
+  ],
+  "handle_y": 1.382,
+  "seams": [
+   -1.686,
+   -0.372,
+   0.67
+  ],
+  "station_z": [
+   -1.686,
+   -0.372,
+   0.67,
+   -1.792,
+   -1.07
+  ]
+ },
+ "seams_z": [
+  -1.686,
+  -0.372,
+  0.67
+ ],
+ "parts": {
+  "badge": {
+   "id": "f350_2013_crewcab_drw_owner:badge",
+   "faces": 192,
+   "hash": "85c6d2b0a4b07b7d",
+   "class": "badge"
+  },
+  "bed_L": {
+   "id": "f350_2013_crewcab_drw_owner:bed_L",
+   "faces": 1478,
+   "hash": "74fe7462a45315f6",
+   "class": "paint"
+  },
+  "bed_R": {
+   "id": "f350_2013_crewcab_drw_owner:bed_R",
+   "faces": 1480,
+   "hash": "9794eae82c0f3c03",
+   "class": "paint"
+  },
+  "bed_cap": {
+   "id": "f350_2013_crewcab_drw_owner:bed_cap",
+   "faces": 7224,
+   "hash": "1a1b993329abecb9",
+   "class": "paint"
+  },
+  "bullbar": {
+   "id": "f350_2013_crewcab_drw_owner:bullbar",
+   "faces": 96,
+   "hash": "906f9c5182fa9e39",
+   "class": "steel"
+  },
+  "bumper_front": {
+   "id": "f350_2013_crewcab_drw_owner:bumper_front",
+   "faces": 20,
+   "hash": "258d676ff04c0efa",
+   "class": "steel"
+  },
+  "bumper_rear": {
+   "id": "f350_2013_crewcab_drw_owner:bumper_rear",
+   "faces": 24,
+   "hash": "b6f84d2e33d9bdc7",
+   "class": "steel"
+  },
+  "cab_glass": {
+   "id": "f350_2013_crewcab_drw_owner:cab_glass",
+   "faces": 3000,
+   "hash": "3c1901e5dfc5733b",
+   "class": "glass"
+  },
+  "cab_upper": {
+   "id": "f350_2013_crewcab_drw_owner:cab_upper",
+   "faces": 5904,
+   "hash": "762aa8445bb9ba0c",
+   "class": "paint"
+  },
+  "cap_glass": {
+   "id": "f350_2013_crewcab_drw_owner:cap_glass",
+   "faces": 1704,
+   "hash": "ab0a2df29101c252",
+   "class": "glass"
+  },
+  "door_FL": {
+   "id": "f350_2013_crewcab_drw_owner:door_FL",
+   "faces": 1086,
+   "hash": "cc2d42a4665efcf7",
+   "class": "paint"
+  },
+  "door_FR": {
+   "id": "f350_2013_crewcab_drw_owner:door_FR",
+   "faces": 1087,
+   "hash": "05c3f37f430a7fef",
+   "class": "paint"
+  },
+  "door_RL": {
+   "id": "f350_2013_crewcab_drw_owner:door_RL",
+   "faces": 860,
+   "hash": "6976fcd8db001f74",
+   "class": "paint"
+  },
+  "door_RR": {
+   "id": "f350_2013_crewcab_drw_owner:door_RR",
+   "faces": 860,
+   "hash": "a980962253c745e3",
+   "class": "paint"
+  },
+  "drl_L": {
+   "id": "f350_2013_crewcab_drw_owner:drl_L",
+   "faces": 36,
+   "hash": "56dd4082b4f8b9e4",
+   "class": "drl"
+  },
+  "drl_R": {
+   "id": "f350_2013_crewcab_drw_owner:drl_R",
+   "faces": 36,
+   "hash": "f8ed18c1eea3c2c3",
+   "class": "drl"
+  },
+  "fender_FL": {
+   "id": "f350_2013_crewcab_drw_owner:fender_FL",
+   "faces": 2882,
+   "hash": "91e9394cc4d3b277",
+   "class": "paint"
+  },
+  "fender_FR": {
+   "id": "f350_2013_crewcab_drw_owner:fender_FR",
+   "faces": 2879,
+   "hash": "938602974ed123ec",
+   "class": "paint"
+  },
+  "flare_FL": {
+   "id": "f350_2013_crewcab_drw_owner:flare_FL",
+   "faces": 320,
+   "hash": "fe8b37070af79a2c",
+   "class": "trim"
+  },
+  "flare_FR": {
+   "id": "f350_2013_crewcab_drw_owner:flare_FR",
+   "faces": 320,
+   "hash": "a226a7bae904fc1c",
+   "class": "trim"
+  },
+  "flare_RL": {
+   "id": "f350_2013_crewcab_drw_owner:flare_RL",
+   "faces": 320,
+   "hash": "c7e84f75ddbc829b",
+   "class": "trim"
+  },
+  "flare_RR": {
+   "id": "f350_2013_crewcab_drw_owner:flare_RR",
+   "faces": 320,
+   "hash": "22286dfdf65d56b7",
+   "class": "trim"
+  },
+  "front_fascia": {
+   "id": "f350_2013_crewcab_drw_owner:front_fascia",
+   "faces": 166,
+   "hash": "9fe61372f751890e",
+   "class": "trim"
+  },
+  "grille_bars": {
+   "id": "f350_2013_crewcab_drw_owner:grille_bars",
+   "faces": 24,
+   "hash": "1d48ad15a9efa845",
+   "class": "grille"
+  },
+  "grille_mesh": {
+   "id": "f350_2013_crewcab_drw_owner:grille_mesh",
+   "faces": 384,
+   "hash": "25c0fc37297c1cba",
+   "class": "mesh"
+  },
+  "grille_surround": {
+   "id": "f350_2013_crewcab_drw_owner:grille_surround",
+   "faces": 32,
+   "hash": "8c0e28d3de7746b2",
+   "class": "grille"
+  },
+  "handles_L": {
+   "id": "f350_2013_crewcab_drw_owner:handles_L",
+   "faces": 24,
+   "hash": "bfb175544c753a5c",
+   "class": "trim"
+  },
+  "handles_R": {
+   "id": "f350_2013_crewcab_drw_owner:handles_R",
+   "faces": 24,
+   "hash": "62a5a03d6b085c58",
+   "class": "trim"
+  },
+  "headlamp_L": {
+   "id": "f350_2013_crewcab_drw_owner:headlamp_L",
+   "faces": 268,
+   "hash": "31e082e4075f8169",
+   "class": "trim"
+  },
+  "headlamp_R": {
+   "id": "f350_2013_crewcab_drw_owner:headlamp_R",
+   "faces": 268,
+   "hash": "ebb815c7ac02397e",
+   "class": "trim"
+  },
+  "headlamp_lens_L": {
+   "id": "f350_2013_crewcab_drw_owner:headlamp_lens_L",
+   "faces": 12,
+   "hash": "cf84699ca1b15e0b",
+   "class": "lens"
+  },
+  "headlamp_lens_R": {
+   "id": "f350_2013_crewcab_drw_owner:headlamp_lens_R",
+   "faces": 12,
+   "hash": "5671e9054f910601",
+   "class": "lens"
+  },
+  "headlamp_reflector_L": {
+   "id": "f350_2013_crewcab_drw_owner:headlamp_reflector_L",
+   "faces": 512,
+   "hash": "874ce491db323afb",
+   "class": "chrome"
+  },
+  "headlamp_reflector_R": {
+   "id": "f350_2013_crewcab_drw_owner:headlamp_reflector_R",
+   "faces": 512,
+   "hash": "d58ad1f7dda096a5",
+   "class": "chrome"
+  },
+  "hood": {
+   "id": "f350_2013_crewcab_drw_owner:hood",
+   "faces": 1462,
+   "hash": "54bc0381949a12b0",
+   "class": "paint"
+  },
+  "hood_louvres": {
+   "id": "f350_2013_crewcab_drw_owner:hood_louvres",
+   "faces": 120,
+   "hash": "01a5e535ec280a0f",
+   "class": "trim"
+  },
+  "hood_scoop": {
+   "id": "f350_2013_crewcab_drw_owner:hood_scoop",
+   "faces": 28,
+   "hash": "0e4e7a2cdcf908fa",
+   "class": "paint"
+  },
+  "hub_FL": {
+   "id": "f350_2013_crewcab_drw_owner:hub_FL",
+   "faces": 320,
+   "hash": "69e3f203c7d94421",
+   "class": "hub"
+  },
+  "hub_FR": {
+   "id": "f350_2013_crewcab_drw_owner:hub_FR",
+   "faces": 320,
+   "hash": "928a9bdf06b6cc12",
+   "class": "hub"
+  },
+  "hub_RL": {
+   "id": "f350_2013_crewcab_drw_owner:hub_RL",
+   "faces": 640,
+   "hash": "4523a56045a5599d",
+   "class": "hub"
+  },
+  "hub_RR": {
+   "id": "f350_2013_crewcab_drw_owner:hub_RR",
+   "faces": 640,
+   "hash": "e77423f519307faa",
+   "class": "hub"
+  },
+  "marker_L": {
+   "id": "f350_2013_crewcab_drw_owner:marker_L",
+   "faces": 12,
+   "hash": "77f8899a7c0e5cad",
+   "class": "amber"
+  },
+  "marker_R": {
+   "id": "f350_2013_crewcab_drw_owner:marker_R",
+   "faces": 12,
+   "hash": "a20c4d5d9ebc9dc3",
+   "class": "amber"
+  },
+  "mirror_L": {
+   "id": "f350_2013_crewcab_drw_owner:mirror_L",
+   "faces": 92,
+   "hash": "8ca9d71470ed54ff",
+   "class": "trim"
+  },
+  "mirror_R": {
+   "id": "f350_2013_crewcab_drw_owner:mirror_R",
+   "faces": 92,
+   "hash": "0e1ea4fbe0d32c40",
+   "class": "trim"
+  },
+  "mirror_glass_L": {
+   "id": "f350_2013_crewcab_drw_owner:mirror_glass_L",
+   "faces": 12,
+   "hash": "081b6d07600975a0",
+   "class": "chrome"
+  },
+  "mirror_glass_R": {
+   "id": "f350_2013_crewcab_drw_owner:mirror_glass_R",
+   "faces": 12,
+   "hash": "11b424854c172b6f",
+   "class": "chrome"
+  },
+  "rim_FL": {
+   "id": "f350_2013_crewcab_drw_owner:rim_FL",
+   "faces": 1440,
+   "hash": "9ab73cbdece3c9ac",
+   "class": "rim"
+  },
+  "rim_FR": {
+   "id": "f350_2013_crewcab_drw_owner:rim_FR",
+   "faces": 1440,
+   "hash": "999a3c3efbdf1c06",
+   "class": "rim"
+  },
+  "rim_RL": {
+   "id": "f350_2013_crewcab_drw_owner:rim_RL",
+   "faces": 2944,
+   "hash": "27bdd82bdce6c6fd",
+   "class": "rim"
+  },
+  "rim_RR": {
+   "id": "f350_2013_crewcab_drw_owner:rim_RR",
+   "faces": 2944,
+   "hash": "abc42b1b2726508e",
+   "class": "rim"
+  },
+  "roof_lights": {
+   "id": "f350_2013_crewcab_drw_owner:roof_lights",
+   "faces": 60,
+   "hash": "16f2887d83090fb3",
+   "class": "amber"
+  },
+  "step_L": {
+   "id": "f350_2013_crewcab_drw_owner:step_L",
+   "faces": 12,
+   "hash": "50c06c6fb817924f",
+   "class": "trim"
+  },
+  "step_R": {
+   "id": "f350_2013_crewcab_drw_owner:step_R",
+   "faces": 12,
+   "hash": "5b3c3fff9669cc55",
+   "class": "trim"
+  },
+  "tailgate": {
+   "id": "f350_2013_crewcab_drw_owner:tailgate",
+   "faces": 78,
+   "hash": "2ecdd12f317c9e40",
+   "class": "paint"
+  },
+  "taillamp_L": {
+   "id": "f350_2013_crewcab_drw_owner:taillamp_L",
+   "faces": 12,
+   "hash": "8cec0e0e5cd1c2bd",
+   "class": "red"
+  },
+  "taillamp_R": {
+   "id": "f350_2013_crewcab_drw_owner:taillamp_R",
+   "faces": 12,
+   "hash": "2e25408b2dab9134",
+   "class": "red"
+  },
+  "tyre_FL": {
+   "id": "f350_2013_crewcab_drw_owner:tyre_FL",
+   "faces": 1728,
+   "hash": "afe108aa917dc6f7",
+   "class": "rubber"
+  },
+  "tyre_FR": {
+   "id": "f350_2013_crewcab_drw_owner:tyre_FR",
+   "faces": 1728,
+   "hash": "602d60aca34c2c69",
+   "class": "rubber"
+  },
+  "tyre_RL": {
+   "id": "f350_2013_crewcab_drw_owner:tyre_RL",
+   "faces": 3456,
+   "hash": "420320fcb72f8cfe",
+   "class": "rubber"
+  },
+  "tyre_RR": {
+   "id": "f350_2013_crewcab_drw_owner:tyre_RR",
+   "faces": 3456,
+   "hash": "74dd85b48bffde0b",
+   "class": "rubber"
+  },
+  "underbody": {
+   "id": "f350_2013_crewcab_drw_owner:underbody",
+   "faces": 4469,
+   "hash": "a3e1e930a5e135ef",
+   "class": "steel"
+  },
+  "wheel_wells": {
+   "id": "f350_2013_crewcab_drw_owner:wheel_wells",
+   "faces": 1243,
+   "hash": "3c23e97e92963877",
+   "class": "trim"
+  },
+  "windshield": {
+   "id": "f350_2013_crewcab_drw_owner:windshield",
+   "faces": 888,
+   "hash": "dca7947ad1c01424",
+   "class": "glass"
+  }
+ },
+ "symmetry_mm": 0.11,
+ "edit": {
+  "part": "fender_FL",
+  "flare_m": 0.03,
+  "vertices_moved": 160,
+  "of": 1597,
+  "max_move_mm": 27.45,
+  "seam_vertices_frozen": 310,
+  "other_parts_unchanged": true,
+  "hash_before": "91e9394cc4d3b277",
+  "hash_after": "439dc43f30274572"
+ },
+ "uncertain": [
+  "grille, headlamp, bumper, mirror, window, arch-opening and running-board positions are landmarks marked by eye on the reference sheet (estimated), not detected",
+  "front-view feature heights are tied to the side view by two anchors (hood front edge, bumper top) because the sheet front view has perspective",
+  "the reference views are an AI-generated sheet; the owner photo (20241127) is used only for the real-photo check",
+  "wheel wells, underbody and the inner dual wheels are not visible in any view: generic",
+  "rim design is a generic 8-hole dually wheel; tyre widths front 0.32 m / rear 0.27 m are assumed",
+  "hood scoop and louvre sizes and positions are estimated from the owner photo and the sheet"
+ ]
+}

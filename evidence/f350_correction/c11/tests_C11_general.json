@@ -1,0 +1,221 @@
+{
+ "candidate": "/tmp/claude-0/-home-claude/36c10b45-c46a-5db3-99d1-372f1dac243f/scratchpad/c11/C11.glb",
+ "seams": {
+  "hood_to_fender_L": {
+   "status": "FAIL",
+   "points": 157,
+   "gap_median_mm": 9.3,
+   "overlap_max_mm": 9.4,
+   "overlap_p95_mm": 2.0
+  },
+  "headlamp_opening_L": {
+   "status": "FAIL",
+   "points": 480,
+   "gap_median_mm": 13.4,
+   "overlap_max_mm": 0.9,
+   "overlap_p95_mm": 0.0
+  },
+  "a_pillar_L": {
+   "status": "FAIL",
+   "points": 0,
+   "nearest_mm": 134.2,
+   "reason": "the parts do not meet: nearest approach 134.2 mm"
+  },
+  "mirror_mount_L": {
+   "status": "FAIL",
+   "reason": "part missing"
+  },
+  "rocker_to_step_L": {
+   "status": "FAIL",
+   "points": 351,
+   "gap_median_mm": 9.8,
+   "overlap_max_mm": 3.8,
+   "overlap_p95_mm": 2.4
+  },
+  "bumper_to_fender_L": {
+   "status": "FAIL",
+   "points": 129,
+   "gap_median_mm": 6.1,
+   "overlap_max_mm": 24.6,
+   "overlap_p95_mm": 16.7
+  },
+  "quarter_glass_L": {
+   "status": "FAIL",
+   "reason": "no A surface in the seam region"
+  },
+  "hood_to_fender_R": {
+   "status": "FAIL",
+   "points": 153,
+   "gap_median_mm": 8.2,
+   "overlap_max_mm": 11.6,
+   "overlap_p95_mm": 0.8
+  },
+  "headlamp_opening_R": {
+   "status": "FAIL",
+   "points": 475,
+   "gap_median_mm": 13.3,
+   "overlap_max_mm": 0.5,
+   "overlap_p95_mm": 0.0
+  },
+  "a_pillar_R": {
+   "status": "FAIL",
+   "points": 0,
+   "nearest_mm": 152.7,
+   "reason": "the parts do not meet: nearest approach 152.7 mm"
+  },
+  "mirror_mount_R": {
+   "status": "FAIL",
+   "reason": "part missing"
+  },
+  "rocker_to_step_R": {
+   "status": "FAIL",
+   "points": 333,
+   "gap_median_mm": 9.6,
+   "overlap_max_mm": 3.8,
+   "overlap_p95_mm": 2.5
+  },
+  "bumper_to_fender_R": {
+   "status": "FAIL",
+   "points": 121,
+   "gap_median_mm": 6.3,
+   "overlap_max_mm": 21.3,
+   "overlap_p95_mm": 12.2
+  },
+  "quarter_glass_R": {
+   "status": "FAIL",
+   "reason": "no A surface in the seam region"
+  },
+  "hood_to_grille": {
+   "status": "FAIL",
+   "points": 160,
+   "gap_median_mm": 6.5,
+   "overlap_max_mm": 21.4,
+   "overlap_p95_mm": 13.2
+  },
+  "cowl_to_windshield": {
+   "status": "FAIL",
+   "points": 0,
+   "nearest_mm": 175.6,
+   "reason": "the parts do not meet: nearest approach 175.6 mm"
+  },
+  "roof_to_windshield": {
+   "status": "FAIL",
+   "points": 0,
+   "nearest_mm": 167.4,
+   "reason": "the parts do not meet: nearest approach 167.4 mm"
+  }
+ },
+ "seams_summary": {
+  "passed": 0,
+  "total": 17
+ },
+ "floating": {
+  "status": "PASS",
+  "parts": 160,
+  "floating": 0,
+  "floating_parts": {},
+  "rule": "every part joins the body through a chain of parts that touch (2 mm or closer); wheels hang on axles and are checked by scale"
+ },
+ "mesh_health": {
+  "status": "FAIL",
+  "open_edges": 267,
+  "nonmanifold_edges": 86,
+  "winding_inconsistent_parts": 0,
+  "worst": {
+   "body_3cd43a": {
+    "open_edges": 267,
+    "nonmanifold_edges": 9,
+    "winding_consistent": true
+   },
+   "wheel_RR_3": {
+    "open_edges": 0,
+    "nonmanifold_edges": 35,
+    "winding_consistent": true
+   },
+   "wheel_RL_3": {
+    "open_edges": 0,
+    "nonmanifold_edges": 35,
+    "winding_consistent": true
+   },
+   "body_a74ea7": {
+    "open_edges": 0,
+    "nonmanifold_edges": 7,
+    "winding_consistent": true
+   },
+   "mirror_R_lens": {
+    "open_edges": 0,
+    "nonmanifold_edges": 0,
+    "winding_consistent": true
+   },
+   "mirror_R_glass": {
+    "open_edges": 0,
+    "nonmanifold_edges": 0,
+    "winding_consistent": true
+   },
+   "mirror_R": {
+    "open_edges": 0,
+    "nonmanifold_edges": 0,
+    "winding_consistent": true
+   },
+   "mirror_L_lens": {
+    "open_edges": 0,
+    "nonmanifold_edges": 0,
+    "winding_consistent": true
+   },
+   "mirror_L_glass": {
+    "open_edges": 0,
+    "nonmanifold_edges": 0,
+    "winding_consistent": true
+   },
+   "mirror_L": {
+    "open_edges": 0,
+    "nonmanifold_edges": 0,
+    "winding_consistent": true
+   },
+   "cab_interior_R": {
+    "open_edges": 0,
+    "nonmanifold_edges": 0,
+    "winding_consistent": true
+   },
+   "cab_interior_L": {
+    "open_edges": 0,
+    "nonmanifold_edges": 0,
+    "winding_consistent": true
+   }
+  }
+ },
+ "scale": {
+  "status": "FAIL",
+  "spec_source": "auto123.com 2013 F-350 XL 4x4 crew cab long bed DRW: L 6680, W 2437, H 2029, WB 4368 mm",
+  "width_note": "width without mirrors",
+  "length": {
+   "measured_mm": 6723,
+   "spec_mm": 6680,
+   "error_pct": 0.64,
+   "status": "PASS"
+  },
+  "width": {
+   "measured_mm": 2436,
+   "spec_mm": 2437,
+   "error_pct": -0.05,
+   "status": "PASS"
+  },
+  "height": {
+   "measured_mm": 1964,
+   "spec_mm": 2029,
+   "error_pct": -3.19,
+   "status": "FAIL"
+  },
+  "wheelbase": {
+   "measured_mm": 4379,
+   "spec_mm": 4368,
+   "error_pct": 0.25,
+   "status": "PASS"
+  },
+  "track_front": {
+   "measured_mm": 1900,
+   "status": "NOT CHECKED",
+   "reason": "no published 2013 track figure in hand; not invented"
+  }
+ }
+}

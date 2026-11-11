@@ -1,0 +1,86 @@
+{
+ "fitted": {
+  "GT40REAL_00_front_left_high_overview": {
+   "plates": 6,
+   "blobs": 3
+  },
+  "GT40REAL_01_front_left_34": {
+   "plates": 2,
+   "blobs": 2
+  },
+  "GT40REAL_02_left_side_a": {
+   "plates": 3,
+   "blobs": 1
+  },
+  "GT40REAL_04_rear_left_34": {
+   "plates": 2,
+   "blobs": 2
+  },
+  "GT40REAL_05_rear_left_34_low": {
+   "plates": 2,
+   "blobs": 3
+  },
+  "GT40REAL_06_rear_left_high": {
+   "plates": 4,
+   "blobs": 5
+  },
+  "GT40REAL_07_rear_a": {
+   "plates": 4,
+   "blobs": 2
+  },
+  "GT40REAL_10_front_right_high": {
+   "plates": 5,
+   "blobs": 2
+  },
+  "GT40REAL_11_right_side_a": {
+   "plates": 3,
+   "blobs": 1
+  },
+  "GT40REAL_12_right_side_b": {
+   "plates": 5,
+   "blobs": 1
+  },
+  "GT40REAL_13_front_right_34": {
+   "plates": 3,
+   "blobs": 1
+  },
+  "GT40REAL_14_front_left_high_a": {
+   "plates": 8,
+   "blobs": 3
+  },
+  "GT40REAL_15_front_left_high_b": {
+   "plates": 4,
+   "blobs": 3
+  },
+  "GT40REAL_17_front_high_top": {
+   "plates": 9,
+   "blobs": 6
+  },
+  "GT40REAL_18_front_high_b": {
+   "plates": 8,
+   "blobs": 4
+  },
+  "GT40REAL_19_front_high_c": {
+   "plates": 2,
+   "blobs": 0
+  }
+ },
+ "holdout": {
+  "GT40REAL_03_left_side_b": {
+   "plates": 5,
+   "blobs": 1
+  },
+  "GT40REAL_08_rear_b": {
+   "plates": 3,
+   "blobs": 1
+  },
+  "GT40REAL_09_rear_right_34": {
+   "plates": 2,
+   "blobs": 3
+  },
+  "GT40REAL_16_front_low": {
+   "plates": 2,
+   "blobs": 1
+  }
+ }
+}
