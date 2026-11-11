@@ -22,5 +22,6 @@
  "cameras": "given: checked v3 solve (34) + 9 localised by PnP, scaled to 4000 px",
  "source_mode": "angle",
  "min_tri_deg": 4,
- "max_view_deg": 60
+ "max_view_deg": 60,
+ "hold": true
 }
