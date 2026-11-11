@@ -2,7 +2,7 @@
  "job": {
   "device": "gpu",
   "model": "gs2d",
-  "gpu_attempt": 4,
+  "gpu_attempt": 5,
   "object": "pink_slide",
   "holdout": [
    "P04",
@@ -27,20 +27,17 @@
   "spend_guard_usd": 3.0,
   "note": "Pink Crocs slide v7: 2D Gaussian surfel fit (one surface fitted to every photo at once), checked cameras, cut-outs on black, 2000 px. Two fits: build (holdouts excluded) and all. Private test."
  },
- "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted; account: {\"data\":{\"myself\":{\"clientBalance\":9.8859768582,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
- "create_tries": [
-  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
-  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n"
- ],
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted; account: {\"data\":{\"myself\":{\"clientBalance\":9.845246373,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
  "cloud": "COMMUNITY",
- "pod_id": "kcqra3vl0e4433",
- "gpu": "NVIDIA GeForce RTX 4090",
- "usd_per_hour": 0.34,
- "job_uploaded_s": 108.3,
+ "pod_id": "shbpwfobxl2u9o",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 361.7,
  "status": "failed",
- "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 116, in main\n    sh('cd %s && pip install -q --no-build-isolation submodules/diff-surfel-rasterization submodules/simple-knn' % G)\n  File \"/pod_job.py\", line 69, in sh\n    raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))\nRuntimeError: command failed (1): cd /gs && pip install -q --no-build-isolation submodules/diff-surfel-rasterization submodules/simple-knn\n",
+ "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 134, in main\n    sh('cp %s/train/ours_%d/fuse_post.ply %s/gs_%s.ply' % (m, it, OUT, tag))\n  File \"/pod_job.py\", line 69, in sh\n    raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))\nRuntimeError: command failed (1): cp /work/build/train/ours_30000/fuse_post.ply /out/gs_build.ply\n",
  "pod_deleted": true,
- "pod_lifetime_s": 491.1,
- "cost_usd_estimate": 0.0464,
- "finished_utc": "2026-11-11T13:12:57Z"
+ "pod_lifetime_s": 2815.4,
+ "cost_usd_estimate": 0.1721,
+ "finished_utc": "2026-11-11T14:01:31Z"
 }
