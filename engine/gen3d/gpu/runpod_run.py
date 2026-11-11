@@ -107,7 +107,7 @@ def run(jid, d):
         # GPUs come and go: try secure then community cloud, three rounds a minute apart
         clouds = [body['cloudType']] + [c for c in ('COMMUNITY', 'SECURE') if c != body['cloudType']]
         tries = []
-        for rnd in range(3):
+        for rnd in range(6 if job.get('model') == 'gs2d' else 3):
             for c in clouds:
                 body['cloudType'] = c
                 try:
@@ -119,7 +119,9 @@ def run(jid, d):
             if pod:
                 break
             # later rounds drop the CUDA filter and use a smaller disk: either can rule out every free machine
-            body.pop('allowedCudaVersions', None); body['containerDiskInGb'] = min(body['containerDiskInGb'], 40)
+            if job.get('model') != 'gs2d':   # gs2d compiles CUDA code: a machine with an old driver fails ('CUDA unknown error')
+                body.pop('allowedCudaVersions', None)
+            body['containerDiskInGb'] = min(body['containerDiskInGb'], 40)
             time.sleep(60)
         meta['create_tries'] = tries
         if not pod:
