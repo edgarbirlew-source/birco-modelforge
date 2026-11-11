@@ -1,46 +1,34 @@
 [    0.0] STATUS running waiting for job upload
-[   38.7] STATUS running installing pycolmap-cuda12 + LightGlue
-[   38.7] $ apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libsm6 libice6 libxext6 libgl1 libglib2.0-0 > /dev/null
-[   47.0] debconf: delaying package configuration, since apt-utils is not installed
+[   36.7] STATUS running installing pycolmap-cuda12 + LightGlue
+[   36.7] $ apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libsm6 libice6 libxext6 libgl1 libglib2.0-0 > /dev/null
+[   43.1] debconf: delaying package configuration, since apt-utils is not installed
 
-[   47.0] $ python -c "import torch,torchvision;print('torch=='+torch.__version__.split('+')[0]);print('torchvision=='+torchvision.__version__.split('+')[0])" > /tmp/pins.txt; cat /tmp/pins.txt
-[   49.5] torch==2.4.1
+[   43.1] $ python -c "import torch,torchvision;print('torch=='+torch.__version__.split('+')[0]);print('torchvision=='+torchvision.__version__.split('+')[0])" > /tmp/pins.txt; cat /tmp/pins.txt
+[   46.0] torch==2.4.1
 torchvision==0.19.1
 
-[   49.5] $ pip install -q -c /tmp/pins.txt "pycolmap-cuda12==4.2.1" "kornia==0.7.3" "opencv-python-headless==4.10.0.84"
-[   68.2] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[   46.0] $ pip install -q -c /tmp/pins.txt "pycolmap-cuda12==4.2.1" "kornia==0.7.3" "opencv-python-headless==4.10.0.84"
+[   60.8] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
 
 [notice] A new release of pip is available: 24.2 -> 26.3
 [notice] To update, run: python -m pip install --upgrade pip
 
-[   68.2] $ pip install -q --no-deps git+https://github.com/cvg/LightGlue.git
-[   73.6] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[   60.8] $ pip install -q --no-deps git+https://github.com/cvg/LightGlue.git
+[   65.1] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
 
 [notice] A new release of pip is available: 24.2 -> 26.3
 [notice] To update, run: python -m pip install --upgrade pip
 
-[   73.6] $ python -c "import pycolmap, torch, lightglue, cv2; print(pycolmap.__version__, pycolmap.has_cuda, torch.__version__, torch.cuda.is_available())"
-[   76.3] /usr/local/lib/python3.11/dist-packages/kornia/feature/lightglue.py:44: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
+[   65.1] $ python -c "import pycolmap, torch, lightglue, cv2; print(pycolmap.__version__, pycolmap.has_cuda, torch.__version__, torch.cuda.is_available())"
+[   68.4] /usr/local/lib/python3.11/dist-packages/kornia/feature/lightglue.py:44: FutureWarning: `torch.cuda.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='cuda')` instead.
   @torch.cuda.amp.custom_fwd(cast_inputs=torch.float32)
-/usr/local/lib/python3.11/dist-packages/torch/cuda/__init__.py:128: UserWarning: CUDA initialization: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero. (Triggered internally at ../c10/cuda/CUDAFunctions.cpp:108.)
-  return torch._C._cuda_getDeviceCount() > 0
-4.2.1 True 2.4.1+cu124 False
+4.2.1 True 2.4.1+cu124 True
 
-[   76.5] pycolmap 4.2.1 cuda True
-[   77.6] Traceback (most recent call last):
-  File "/pod_job.py", line 339, in main
-    run(job, meta)
-  File "/pod_job.py", line 129, in run
-    meta['device'] = torch.cuda.get_device_name(0)
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.11/dist-packages/torch/cuda/__init__.py", line 435, in get_device_name
-    return get_device_properties(device).name
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.11/dist-packages/torch/cuda/__init__.py", line 465, in get_device_properties
-    _lazy_init()  # will define _get_device_properties
-    ^^^^^^^^^^^^
-  File "/usr/local/lib/python3.11/dist-packages/torch/cuda/__init__.py", line 314, in _lazy_init
-    torch._C._cuda_init()
-RuntimeError: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero.
-
-[   77.6] STATUS failed error
+[   68.7] pycolmap 4.2.1 cuda True
+[   71.0] STATUS running undistorting 43 photos
+[   80.9] STATUS running depth maps (43 photos, full resolution)
+[ 2368.8] STATUS running fusing build (37 photos)
+[ 2505.5] fused build: 152365 points
+[ 2505.5] STATUS running fusing all (43 photos)
+[ 2662.1] fused all: 191527 points
+[ 2662.7] STATUS done finished
