@@ -150,6 +150,20 @@ def seat(npz, Vb, Fb, faces=None, lift=None, rings=None):
         Q = cp + nb * newoff[:, None]
         Fq = np.asarray(c.faces)
         if (np.cross(Q[Fq[:, 1]] - Q[Fq[:, 0]], Q[Fq[:, 2]] - Q[Fq[:, 0]]) * nb[Fq[:, 0]]).sum() < 0: Fq = Fq[:, ::-1]
+        rc = float(os.environ.get('G14_PANEL_CLEAR', 0))
+        if rc > 0:
+            # step 25: clear the body's local bumps. Between sheet vertices the fitted body can rise above the sheet
+            # and poke through; each sheet vertex is lifted above the highest body point within rc in of it (along
+            # the body normal), the lift is smoothed over the sheet, and the sheet border keeps its seat on the body
+            from scipy.spatial import cKDTree
+            kb = cKDTree(np.asarray(tb.vertices)); Vbb = np.asarray(tb.vertices); up = np.zeros(len(Q))
+            for i, nbr in enumerate(kb.query_ball_point(Q, rc)):
+                if nbr: up[i] = max(0.0, float(((Vbb[nbr] - Q[i]) @ nb[i]).max()) + lift)
+            gq = trimesh.Trimesh(Q, Fq, process=False).vertex_neighbors
+            for _ in range(3): up = np.maximum(up, np.array([up[j].mean() if len(j) else 0 for j in [list(x) for x in gq]]))
+            up *= np.clip(ring / max(rings, 1), 0, 1) if os.environ.get('G14_PANEL_CLEAR_EDGE', '1') == '1' else 1.0
+            Q = Q + nb * up[:, None]
+            print('glass panel lifted clear of the body: max', round(float(up.max()), 2), 'in, median', round(float(np.median(up)), 2), flush=True)
         outV.append(Q); outF.append(Fq + n); n += len(Q)
         print('glass panel seated: faces', len(Fq), 'offset from body median', round(float(np.median(newoff)), 2), 'in', flush=True)
     return np.vstack(outV), np.vstack(outF)
