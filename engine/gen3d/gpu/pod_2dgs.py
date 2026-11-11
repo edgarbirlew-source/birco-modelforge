@@ -110,6 +110,7 @@ def main():
         sh('python -c "import torch,numpy;print(torch.__version__,numpy.__version__)" > /tmp/v.txt; cat /tmp/v.txt')
         open('/tmp/pin.py', 'w').write("import torch\nopen('/tmp/c.txt','w').write('torch=='+torch.__version__.split('+')[0]+'\\nnumpy<2\\n')\n")
         sh('python /tmp/pin.py && cat /tmp/c.txt')
+        sh('pip install -q --ignore-installed blinker')   # the image ships a distutils blinker that pip cannot replace
         sh('pip install -q -c /tmp/c.txt plyfile tqdm open3d trimesh opencv-python-headless mediapy matplotlib scikit-image')
         sh('cd %s && pip install -q --no-build-isolation submodules/diff-surfel-rasterization submodules/simple-knn' % G)
         p = job.get('params', {})
