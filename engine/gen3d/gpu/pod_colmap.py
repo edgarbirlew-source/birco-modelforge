@@ -126,13 +126,21 @@ def run(job, meta):
         free = lambda: None
     else:
         import torch
-        meta['device'] = torch.cuda.get_device_name(0)
+        try:
+            meta['device'] = torch.cuda.get_device_name(0)
+        except Exception as e:   # torch may not know a new GPU; only the matching step needs it
+            meta['device'] = 'torch cannot use this GPU: %s' % str(e)[:80]
+            if not os.path.isdir(JD + '/sparse'):
+                raise
         if not meta['pycolmap_cuda']:
             raise RuntimeError('pycolmap was installed without CUDA; PatchMatch needs it')
         from lightglue import SuperPoint, LightGlue
-        ext = SuperPoint(max_num_keypoints=int(job.get('max_keypoints', 8192)),
+        if os.path.isdir(JD + '/sparse'):
+            ext = lg = None
+        else:
+            ext = SuperPoint(max_num_keypoints=int(job.get('max_keypoints', 8192)),
                          detection_threshold=float(job.get('sp_threshold', 0.0005))).eval().cuda()
-        lg = LightGlue(features='superpoint', depth_confidence=-1, width_confidence=-1, filter_threshold=0.1).eval().cuda()
+            lg = LightGlue(features='superpoint', depth_confidence=-1, width_confidence=-1, filter_threshold=0.1).eval().cuda()
         def extract(gs):
             with torch.no_grad():
                 f = ext.extract(torch.from_numpy(gs)[None].cuda())
