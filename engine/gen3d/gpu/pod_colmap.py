@@ -286,6 +286,9 @@ def dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_
     po.max_image_size = int(job.get('mvs_max_image_size', -1)); po.geom_consistency = True; po.filter = True
     po.window_radius = 5; po.num_iterations = 5; po.cache_size = 48; po.gpu_index = '0'
     po.filter_min_num_consistent = 2
+    # cameras solved at 2000 px are good to ~1 px there = ~2 px here, so the 1 px consistency defaults are too strict
+    po.geom_consistency_max_cost = float(job.get('geom_max_cost_px', 3.0))
+    po.filter_geom_consistency_max_cost = float(job.get('geom_max_cost_px', 3.0))
     status('depth maps (%d photos, full resolution)' % (len(lines) // 2))
     t = time.time()
     if LOCAL:
@@ -300,8 +303,9 @@ def dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_
     meta['no_depth'] = sorted(set(reg) - set(have)); reg = have
 
     # ---- 6. fusion: build photos only, then all photos ----
-    fo = pycolmap.StereoFusionOptions(); fo.mask_path = fmask; fo.min_num_pixels = 3; fo.max_reproj_error = 2.0
-    fo.max_depth_error = 0.01; fo.max_normal_error = 10; fo.max_image_size = -1; fo.cache_size = 48
+    fo = pycolmap.StereoFusionOptions(); fo.mask_path = fmask; fo.min_num_pixels = 3
+    fo.max_reproj_error = float(job.get('fuse_reproj_px', 4.0)); fo.max_depth_error = float(job.get('fuse_depth_err', 0.02))
+    fo.max_normal_error = float(job.get('fuse_normal_deg', 25)); fo.max_image_size = -1; fo.cache_size = 48
     fused = {}
     for tag, use in (('build', [n for n in reg if n not in hold]), ('all', reg)):
         status('fusing %s (%d photos)' % (tag, len(use)))
@@ -315,6 +319,31 @@ def dense(job, meta, np, cv2, pycolmap, names, hold, img_dir, mask_dir, W, best_
         fused[tag] = {'photos': len(use), 'points': int(n0), 's': round(time.time() - t, 1)}
         log('fused %s: %d points' % (tag, n0))
     meta['fused'] = fused
+    # the filtered depth maps themselves, cropped to each photo's cut-out box, float16, so fusion can be redone off the pod
+    status('packing depth maps')
+    def read_map(path):
+        with open(path, 'rb') as f:
+            hdr = b''
+            while hdr.count(b'&') < 3:
+                hdr += f.read(1)
+            w, h, c = map(int, hdr.split(b'&')[:3])
+            a = np.fromfile(f, np.float32)
+        return np.transpose(a.reshape((w, h, c), order='F'), (1, 0, 2)).squeeze()
+    part, size, k, index = {}, 0, 0, {}
+    for n in reg:
+        d = read_map(dn + '/stereo/depth_maps/%s.geometric.bin' % n)
+        m = cv2.imread(os.path.join(fmask, n + '.png'), 0)
+        ys, xs = np.nonzero(m > 0)
+        if len(xs) == 0:
+            continue
+        x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+        part[n] = d[y0:y1, x0:x1].astype(np.float16); part[n + '|box'] = np.array([x0, y0, x1, y1]); index[n] = k
+        size += part[n].nbytes
+        if size > 70_000_000:
+            np.savez_compressed(OUT + '/depth_part%d.npz' % k, **part); part, size, k = {}, 0, k + 1
+    if part:
+        np.savez_compressed(OUT + '/depth_part%d.npz' % k, **part); k += 1
+    meta['depth_parts'] = k; meta['depth_index'] = index
     # cameras of the undistorted workspace (PINHOLE), so depth/points can be checked against the photos later
     with tarfile.open(OUT + '/dense_sparse.tgz', 'w:gz') as tf:
         tf.add(dn + '/sparse', arcname='dense_sparse')
