@@ -179,6 +179,15 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
             from ..g14 import decals as DC
             if os.environ.get("G14_DECALS") == "vector":
                 tl, dec_rep, dec_idx = DC.vector(views, Vu, Fu, Xt, f, tl, pal, cen, cmap)
+                if os.environ.get('G14_DECAL_ONLY_LIGHT', '0') == '1':
+                    # the lightest colour is the decals' ground (roundels); elsewhere it is a reflection (lamp lenses,
+                    # sky on glossy paint), so outside the vector decals it takes the nearest other colour
+                    from scipy.spatial import cKDTree
+                    lt = int(np.array(pal)[:, 0].argmax()); ind = np.zeros(len(tl), bool); ind[dec_idx] = True
+                    bad = (tl == lt) & ~ind; src = np.nonzero((tl != lt) & ~ind)[0]
+                    if bad.any() and len(src):
+                        _, j = cKDTree(Xt[src]).query(Xt[bad]); tl[bad] = tl[src[j]]
+                    print('light colour kept to decals: texels repainted', int(bad.sum()), flush=True)
                 dec_keep = (ys[dec_idx], xs[dec_idx], tl[dec_idx])     # re-applied after the island clean-up
                 json.dump(dec_rep, open(os.path.join(out, "decals.json"), "w"), indent=1)
             else:
