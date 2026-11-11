@@ -149,7 +149,7 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
     lbl = np.full((res, res), -1, np.int32)
     has = votes.sum(1) > 0
     win = votes.argmax(1); tau = float(os.environ.get('G9_GLASS', 0))
-    if tau > 0 and os.environ.get('G14_GLASS_MODE') != 'photo':   # photo mode: windows are the glass part only
+    if tau > 0 and os.environ.get('G14_GLASS_MODE') not in ('photo', 'sam'):   # photo mode: windows are the glass part only
         # glass and dark trim: in glass the sky and the body colour reflect into some photos, so the vote splits; on
         # paint the darkest colour almost never gets votes. A texel where the darkest palette colour takes at least
         # `tau` of the votes is painted that colour (the lightest colour, decal grounds, is left alone)
@@ -270,12 +270,17 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
             top = np.maximum(top, np.bincount(f, weights=sh[:, k], minlength=len(Fu)) / np.maximum(n_t, 1))
         dark = np.bincount(f, weights=sh[:, dk], minlength=len(Fu)) / np.maximum(n_t, 1)
         gsel = cand & ((dark >= float(os.environ.get("G14_GLASS_DARK", 0.45))) | (top < float(os.environ.get("G14_GLASS_TOP", 0.35))))
-        if os.environ.get('G14_GLASS_MODE') == 'photo':
+        if os.environ.get('G14_GLASS_MODE') in ('photo', 'sam'):
             # step 17 (issue #76): the cabin piece of the fitted body does not follow the real greenhouse (on the GT40 it
             # covers the door, so the old rule put glass on the door roundel and missed the side windows). Glass is read
             # from the photos instead: any upper, not-flat-roof face that the photos that see it face-on show as dark and
             # grey (glass shows the dark interior; painted panels are bright or coloured). Generic: photos + cameras only.
             gsel, cand = photo_glass(views, Vu, Fu)
+            if os.environ.get('G14_GLASS_MODE') == 'sam':
+                # step 19: the dark patches only seed SAM; the windows are its whole-window segments (recon.g14.windows)
+                from ..g14.windows import sam_glass
+                gsel = sam_glass(views, Vu, Fu, cand, gsel, debug_dir=out)
+                print('sam glass faces', int(gsel.sum()), flush=True)
         # clean the selection on the mesh: drop specks, fill pinholes (two rounds of face-neighbour majority)
         # face neighbours across UV seams too (the export mesh splits vertices at chart seams; without welding, the
         # clean-up below only ever saw a face's neighbours inside its own chart and left windows ragged)
@@ -286,7 +291,7 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
             cnt = np.bincount(adj.ravel(), minlength=len(Fu)).astype(float)
             on = np.bincount(adj[:, 0], weights=gsel[adj[:, 1]], minlength=len(Fu)) + np.bincount(adj[:, 1], weights=gsel[adj[:, 0]], minlength=len(Fu))
             gsel = cand & (on / np.maximum(cnt, 1) >= 0.5) | (gsel & (on >= 2))
-        if os.environ.get('G14_GLASS_MODE') == 'photo' and gsel.sum():
+        if os.environ.get('G14_GLASS_MODE') in ('photo', 'sam') and gsel.sum():
             # close the window shapes on the face graph (grow G14_GLASS_CLOSE rings inside the candidates, then shrink
             # them back), so a window is one clean patch, not a scribble of single faces
             nb = [[] for _ in range(len(Fu))]
