@@ -91,10 +91,10 @@ def run(jid, d):
     job = json.load(open(os.path.join(d, 'job.json')))
     pod = None; t0 = time.time(); meta = {'job': job, 'key_check': KEY_CHECK}
     try:
-        mvs = job.get('model') == 'colmap_mvs'
+        mvs = job.get('model') in ('colmap_mvs', 'gs2d')   # big jobs: raw photos in chunks, long pod life
         max_s = min(int(job.get('max_pod_s', MAX_POD_S)), 10800) if mvs else MAX_POD_S
         guard = min(float(job.get('spend_guard_usd', SPEND_GUARD_USD)), 3.0) if mvs else SPEND_GUARD_USD
-        code = base64.b64encode(open(os.path.join(os.path.dirname(__file__), 'pod_colmap.py' if mvs else 'pod_job.py'), 'rb').read()).decode()
+        code = base64.b64encode(open(os.path.join(os.path.dirname(__file__), {'colmap_mvs': 'pod_colmap.py', 'gs2d': 'pod_2dgs.py'}.get(job.get('model'), 'pod_job.py')), 'rb').read()).decode()
         # RunPod's create call fails on large env values, so the job is uploaded to the pod once it is up
         blob = pack_raw(d) if mvs else base64.b64decode(pack(d)); token = secrets.token_urlsafe(24)
         env = {'JOB_TOKEN': token, 'HY_COMMIT': HY_COMMIT, 'MAX_POD_S': str(max_s), 'POD_PY_B64': code}
@@ -107,7 +107,7 @@ def run(jid, d):
         # GPUs come and go: try secure then community cloud, three rounds a minute apart
         clouds = [body['cloudType']] + [c for c in ('COMMUNITY', 'SECURE') if c != body['cloudType']]
         tries = []
-        for rnd in range(3):
+        for rnd in range(12 if job.get('model') == 'gs2d' else 3):
             for c in clouds:
                 body['cloudType'] = c
                 try:
@@ -119,7 +119,9 @@ def run(jid, d):
             if pod:
                 break
             # later rounds drop the CUDA filter and use a smaller disk: either can rule out every free machine
-            body.pop('allowedCudaVersions', None); body['containerDiskInGb'] = min(body['containerDiskInGb'], 40)
+            if job.get('model') != 'gs2d':   # gs2d compiles CUDA code: a machine with an old driver fails ('CUDA unknown error')
+                body.pop('allowedCudaVersions', None)
+            body['containerDiskInGb'] = min(body['containerDiskInGb'], 40)
             time.sleep(60)
         meta['create_tries'] = tries
         if not pod:
@@ -162,7 +164,7 @@ def run(jid, d):
                 break
         for f in ['status.json', 'log.txt', 'meta.json', 'mesh.glb', 'mesh_raw.glb', 'mesh_reduced.glb', 'textured.glb', 'input_seen.png',
                   'input_seen_front.png', 'input_seen_left.png', 'input_seen_back.png', 'input_seen_right.png', 't2_results.json'] + \
-                 ['sparse.tgz', 'dense_sparse.tgz', 'raw_matches.json', 'fused_build.npz', 'fused_all.npz'] + ['depth_part%d.npz' % i for i in range(12)] + \
+                 ['gs_build.ply', 'gs_all.ply'] + ['gs_maps_%s_%d.npz' % (t, i) for t in ('build', 'all') for i in range(8)] + [ 'sparse.tgz', 'dense_sparse.tgz', 'raw_matches.json', 'fused_build.npz', 'fused_all.npz'] + ['depth_part%d.npz' % i for i in range(12)] + \
                  ['t2_%d%s' % (i, s) for i in range(len(job.get('images', []))) for s in ('.glb', '_input_seen.png')]:
             try:
                 data = fetch(base + f, 300)

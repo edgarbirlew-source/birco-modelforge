@@ -1,0 +1,13 @@
+{
+ "depth": 10,
+ "density_cut": 0.02,
+ "faces": 150000,
+ "watertight": false,
+ "bbox_mm": [
+  197.0,
+  88.9,
+  73.5
+ ],
+ "supported_area_pct": 100.0,
+ "pieces_dropped": 5604
+}
