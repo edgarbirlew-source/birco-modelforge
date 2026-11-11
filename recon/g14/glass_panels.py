@@ -168,7 +168,7 @@ def trim_body(Vb, Fb, Vg, Fg, depth=None, edge=1.0):
     from scipy.spatial import cKDTree
     dB, _ = cKDTree(bnd).query(cp)
     # a body point under the sheet's interior, closer than 3 in, sitting above (s > -depth): push it below the sheet
-    hit = (dB > edge) & (dist < 3.0) & (s > -depth)
+    hit = (dB > edge) & (dist < float(os.environ.get('G14_PANEL_TRIM_MAX', 3.0))) & (s > -depth)
     w = np.clip((dB[hit] - edge) / 2.0, 0, 1)                       # ease in from the border over 2 in
     V = Vb.copy(); V[cand[hit]] = Vb[cand[hit]] + w[:, None] * ((cp[hit] - depth * n[hit]) - Vb[cand[hit]])
     print('body trimmed under the glass:', int(hit.sum()), 'vertices, max move', round(float(np.linalg.norm(V - Vb, axis=1).max()), 2), 'in', flush=True)
