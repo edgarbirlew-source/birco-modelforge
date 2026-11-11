@@ -52,6 +52,17 @@ def from_masks(views, Vh, Fh, win_dir, share=0.6, min_area=40.0):
         vd = G.cam_centre(v['cam']) - Fc; cosv = (Nf * vd).sum(1) / np.linalg.norm(vd, axis=1); ok &= cosv > 0.25
         seen[ok] += 1; hit[ok] += mk[qq[ok, 1], qq[ok, 0]]
     sel = (seen >= 2) & (hit >= share * seen)
+    import scipy.sparse as sps
+    ns = int(os.environ.get('G14_PANEL_SMOOTH', 0))
+    if ns:
+        # smooth window edges: the per-face share of photos that put a face inside a window is noisy at the outline;
+        # spread it over G14_PANEL_SMOOTH face rings (faces no photo saw carry no weight) and cut at the same share
+        adj0 = trimesh.Trimesh(Vh, Fh, process=False).face_adjacency
+        A0 = sps.coo_matrix((np.ones(2 * len(adj0)), (np.r_[adj0[:, 0], adj0[:, 1]], np.r_[adj0[:, 1], adj0[:, 0]])), shape=(len(Fh), len(Fh))).tocsr()
+        A0 = A0 + sps.identity(len(Fh), format='csr')
+        num, den = hit.copy(), seen.copy()
+        for _ in range(ns): num, den = A0 @ num, A0 @ den
+        sel = (seen >= 2) & (num >= share * den)
     # close the windows on the hull's face graph (grow G14_PANEL_CLOSE rings, then shrink back): one clean sheet per
     # window instead of a sheet with pinholes where a photo saw a reflection
     import scipy.sparse as sps
@@ -70,6 +81,43 @@ def from_masks(views, Vh, Fh, win_dir, share=0.6, min_area=40.0):
     return panels
 
 
+def quad_sheet(c, faces, px=0.25):
+    """a clean glass sheet for one carved window: a smooth quadratic surface fitted to the carved patch, cut by the
+    patch's outline smoothed in the sheet's own plane (real glass is a smooth sheet with a clean edge)"""
+    from scipy.spatial import Delaunay
+    P = np.asarray(c.vertices); C = P.mean(0); U, S, Vt = np.linalg.svd(P - C, full_matrices=False)
+    e1, e2, n = Vt[0], Vt[1], Vt[2]
+    if (np.asarray(c.vertex_normals) @ n).mean() < 0: n = -n
+    u, v, w = (P - C) @ e1, (P - C) @ e2, (P - C) @ n
+    A = np.stack([np.ones_like(u), u, v, u * u, u * v, v * v], 1); coef = np.linalg.lstsq(A, w, rcond=None)[0]
+    # outline: rasterise the patch in (u, v), close small gaps and notches, keep the biggest piece, smooth its edge
+    lo = np.array([u.min(), v.min()]) - 2; sz = np.ceil((np.array([u.max(), v.max()]) + 2 - lo) / px).astype(int) + 1
+    img = np.zeros((sz[1], sz[0]), np.uint8)
+    tri = ((np.stack([(P - C) @ e1, (P - C) @ e2], 1) - lo) / px)[np.asarray(c.faces)]
+    for t in tri: cv2.fillConvexPoly(img, np.round(t).astype(np.int32), 255)
+    r = int(round(float(os.environ.get('G14_PANEL_EDGE', 1.5)) / px)); ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+    img = cv2.morphologyEx(cv2.morphologyEx(img, cv2.MORPH_CLOSE, ker), cv2.MORPH_OPEN, ker)
+    img = (cv2.GaussianBlur(img.astype(np.float32), (0, 0), r) > 127).astype(np.uint8)
+    cs, _ = cv2.findContours(img, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    if not cs: return c
+    ct = max(cs, key=cv2.contourArea)[:, 0].astype(float)
+    area = cv2.contourArea(ct.astype(np.float32)) * px * px; step = np.sqrt(area / max(faces / 2, 1))
+    keep = [0]
+    for i in range(1, len(ct)):
+        if np.linalg.norm(ct[i] - ct[keep[-1]]) * px >= step: keep.append(i)
+    B = ct[keep] * px + lo
+    g = np.mgrid[lo[0]:lo[0] + sz[0] * px:step, lo[1]:lo[1] + sz[1] * px:step].reshape(2, -1).T
+    gi = ((g - lo) / px).astype(int); gi = np.clip(gi, 0, [sz[0] - 1, sz[1] - 1])
+    inner = img[gi[:, 1], gi[:, 0]] > 0
+    path = __import__('matplotlib.path', fromlist=['Path']).Path(B)
+    inner &= path.contains_points(g) & (np.min(np.linalg.norm(g[:, None] - B[None], axis=2), 1) > 0.5 * step)
+    Q = np.vstack([B, g[inner]]); T = Delaunay(Q).simplices
+    T = T[path.contains_points(Q[T].mean(1))]
+    w2 = np.stack([np.ones(len(Q)), Q[:, 0], Q[:, 1], Q[:, 0] ** 2, Q[:, 0] * Q[:, 1], Q[:, 1] ** 2], 1) @ coef
+    X = C + Q[:, :1] * e1 + Q[:, 1:2] * e2 + w2[:, None] * n
+    return trimesh.Trimesh(X, T, process=True)
+
+
 def seat(npz, Vb, Fb, faces=None, lift=None, rings=None):
     """the saved panels made ready to be the model's glass part: decimated (LOD budget), outer face out, and seated on
     the body: each panel keeps the photo-carved shape inside and blends to the body surface (lifted G14_PANEL_LIFT in)
@@ -82,7 +130,9 @@ def seat(npz, Vb, Fb, faces=None, lift=None, rings=None):
     tot = sum(len(c.faces) for c in parts); outV, outF, n = [], [], 0
     for c in parts:
         k = max(60, int(faces * len(c.faces) / tot))
-        if len(c.faces) > k: c = c.simplify_quadric_decimation(face_count=k)
+        if os.environ.get('G14_PANEL_FIT') == 'quad':
+            c = quad_sheet(c, k)
+        elif len(c.faces) > k: c = c.simplify_quadric_decimation(face_count=k)
         c = trimesh.Trimesh(np.asarray(c.vertices), np.asarray(c.faces), process=True)
         P = np.asarray(c.vertices); cp, _, tri = tb.nearest.on_surface(P); nb = tb.face_normals[tri]
         off = ((P - cp) * nb).sum(1)
@@ -95,13 +145,34 @@ def seat(npz, Vb, Fb, faces=None, lift=None, rings=None):
             for j in nxt: ring[j] = r
             frontier = nxt
         w = ring / rings
-        newoff = np.maximum(lift, w * off + (1 - w) * lift)        # never inside the body
+        newoff = w * off + (1 - w) * lift
+        if not os.environ.get('G14_PANEL_TRIM'): newoff = np.maximum(lift, newoff)     # never inside the body
         Q = cp + nb * newoff[:, None]
         Fq = np.asarray(c.faces)
         if (np.cross(Q[Fq[:, 1]] - Q[Fq[:, 0]], Q[Fq[:, 2]] - Q[Fq[:, 0]]) * nb[Fq[:, 0]]).sum() < 0: Fq = Fq[:, ::-1]
         outV.append(Q); outF.append(Fq + n); n += len(Q)
         print('glass panel seated: faces', len(Fq), 'offset from body median', round(float(np.median(newoff)), 2), 'in', flush=True)
     return np.vstack(outV), np.vstack(outF)
+
+
+def trim_body(Vb, Fb, Vg, Fg, depth=None, edge=1.0):
+    """step 22: the body is pushed in under each glass sheet (to depth in below it) wherever it pokes through, so the
+    fitted cabin's bumps no longer show through the glass. Only body points whose nearest glass point lies inside a
+    sheet (more than edge in from its border) move; the border itself stays where the sheet meets the body."""
+    depth = float(os.environ.get('G14_PANEL_TRIM', 0.15)) if depth is None else depth
+    tg = trimesh.Trimesh(Vg, Fg, process=False)
+    e = tg.edges_sorted; u, cnt = np.unique(e, axis=0, return_counts=True); bnd = Vg[np.unique(u[cnt == 1])]
+    lo, hi = Vg.min(0) - 3, Vg.max(0) + 3; cand = np.where(((Vb > lo) & (Vb < hi)).all(1))[0]
+    cp, dist, tri = tg.nearest.on_surface(Vb[cand]); n = tg.face_normals[tri]
+    s = ((Vb[cand] - cp) * n).sum(1)
+    from scipy.spatial import cKDTree
+    dB, _ = cKDTree(bnd).query(cp)
+    # a body point under the sheet's interior, closer than 3 in, sitting above (s > -depth): push it below the sheet
+    hit = (dB > edge) & (dist < 3.0) & (s > -depth)
+    w = np.clip((dB[hit] - edge) / 2.0, 0, 1)                       # ease in from the border over 2 in
+    V = Vb.copy(); V[cand[hit]] = Vb[cand[hit]] + w[:, None] * ((cp[hit] - depth * n[hit]) - Vb[cand[hit]])
+    print('body trimmed under the glass:', int(hit.sum()), 'vertices, max move', round(float(np.linalg.norm(V - Vb, axis=1).max()), 2), 'in', flush=True)
+    return V
 
 
 def run(photo_dir, mask_dir, fit_json, glb, out, debug=None):
