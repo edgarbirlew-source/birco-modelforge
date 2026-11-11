@@ -167,6 +167,13 @@ def run(photo_dir, mask_dir, fit_dir, out, res=2048):
         tl = LV.voxel_labels(Xt, votes, len(pal), pal=pal, cell=float(os.environ.get('G14_LIVERY_CELL', 0.5)),
                              sigma=float(os.environ.get('G14_LIVERY_SIGMA', 1.5)), mirror=float(os.environ.get('G14_LIVERY_MIRROR', 1)),
                              drop=None if cab_face is None else (cab_face[f], dk))
+        if os.environ.get('G14_STRIPE') == 'band':
+            # step 18 (issue #76): a centre racing stripe as one clean vector band (recon.g14.livery.centre_band)
+            _nf = np.cross(Vu[Fu[:, 1]] - Vu[Fu[:, 0]], Vu[Fu[:, 2]] - Vu[Fu[:, 0]])
+            _nf /= np.maximum(np.linalg.norm(_nf, axis=1, keepdims=True), 1e-12)
+            tl, srep = LV.centre_band(Xt, _nf[f], tl, np.array(pal))
+            print('centre band:', srep, flush=True)
+            if srep: json.dump(srep, open(os.path.join(out, 'stripe.json'), 'w'), indent=1)
         dec_keep = None
         if os.environ.get('G14_DECALS'):
             from ..g14 import decals as DC
