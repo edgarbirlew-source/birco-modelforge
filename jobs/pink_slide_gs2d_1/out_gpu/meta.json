@@ -2,7 +2,7 @@
  "job": {
   "device": "gpu",
   "model": "gs2d",
-  "gpu_attempt": 6,
+  "gpu_attempt": 7,
   "object": "pink_slide",
   "holdout": [
    "P04",
@@ -27,8 +27,12 @@
   "spend_guard_usd": 3.0,
   "note": "Pink Crocs slide v7: 2D Gaussian surfel fit (one surface fitted to every photo at once), checked cameras, cut-outs on black, 2000 px. Two fits: build (holdouts excluded) and all. Private test."
  },
- "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted; account: {\"data\":{\"myself\":{\"clientBalance\":9.6755676008,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods accepted; account: {\"data\":{\"myself\":{\"clientBalance\":9.6670873952,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
  "create_tries": [
+  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
+  "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
   "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
   "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
   "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
@@ -42,8 +46,22 @@
   "COMMUNITY: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n",
   "SECURE: POST /pods -> HTTP 500: {\"error\":\"create pod: There are no instances currently available\\nThere are no instances currently available\",\"status\":500}\n"
  ],
- "status": "failed",
- "error": "no GPU available after 12 tries",
- "pod_lifetime_s": 374.7,
- "finished_utc": "2026-11-11T14:10:09Z"
+ "cloud": "COMMUNITY",
+ "pod_id": "jd30bfpx9ogc6q",
+ "gpu": "NVIDIA L40S",
+ "usd_per_hour": 0.79,
+ "job_uploaded_s": 539.3,
+ "build": {
+  "photos": 37,
+  "seconds": 1921
+ },
+ "all": {
+  "photos": 43,
+  "seconds": 3170
+ },
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 3732.3,
+ "cost_usd_estimate": 0.819,
+ "finished_utc": "2026-11-11T15:14:03Z"
 }
