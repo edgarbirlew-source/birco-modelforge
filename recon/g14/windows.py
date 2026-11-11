@@ -25,11 +25,13 @@ def prompts(V, F, sel, min_area=40.0):
     return np.array(out)
 
 
-def window_segments(pred, img, car, pts):
+def window_segments(pred, img, car, pts, upper=None):
     """whole-window masks (full resolution) from SAM prompted at the image points pts"""
     sc = SIZE / max(img.shape[:2]); im = cv2.resize(img, None, fx=sc, fy=sc, interpolation=cv2.INTER_AREA)
     carS = cv2.resize(car.astype(np.uint8), (im.shape[1], im.shape[0]), interpolation=cv2.INTER_NEAREST) > 0
     lab = PT.lab(im); A = carS.sum(); pred.set_image(im); out = np.zeros(im.shape[:2], bool)
+    upS = None if upper is None else cv2.resize(upper.astype(np.uint8), (im.shape[1], im.shape[0]), interpolation=cv2.INTER_NEAREST) > 0
+    body = np.median(lab[carS], 0)        # the car's main paint: a segment that looks like it is a panel, not glass
     for p in pts:
         r = pred(points=[[[float(p[0] * sc), float(p[1] * sc)]]], labels=[[1]], multimask_output=True)[0]
         best = None
@@ -40,6 +42,9 @@ def window_segments(pred, img, car, pts):
             px = lab[mk]; C = np.hypot(px[:, 1], px[:, 2]); L = px[:, 0]
             if np.median(C) >= float(os.environ.get('G14_WIN_CHROMA', 20)): continue
             if ((L > 78) & (C < 12)).mean() > 0.25 and (L < 25).mean() > 0.1: continue      # roundel / plate
+            # glass is in the upper body: a segment reaching well down the side (a whole door) is a panel
+            if upS is not None and upS[mk].mean() < float(os.environ.get('G14_WIN_UPPER', 0.7)): continue
+            if np.linalg.norm(np.median(px, 0) - body) < float(os.environ.get('G14_WIN_BODY_DE', 0)): continue
             if best is None or mk.sum() > best.sum(): best = mk
         if best is not None: out |= best
     return cv2.resize(out.astype(np.uint8), (car.shape[1], car.shape[0]), interpolation=cv2.INTER_NEAREST) > 0

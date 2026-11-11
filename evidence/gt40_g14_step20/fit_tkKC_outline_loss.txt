@@ -1,0 +1,2 @@
+it 0 loss 33.66 sil 25.54 size 0.10 reg 0.0187 fair 0.00000 cons 0.0000 L 164.5 W 70.1 H 40.6 13s
+it 280 loss 33.30 sil 25.15 size 0.01 reg 0.0170 fair 0.00000 cons 0.0000 L 164.5 W 70.1 H 40.5 378s

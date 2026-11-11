@@ -150,7 +150,11 @@ def run(photo_dir, mask_dir, cams_json, vtype, out, iters=400):
     w_edge = float(os.environ.get('G14_EDGE', 0)) if two else 0.0
     if w_edge > 0:
         for v in views:
-            img, m = SV.load(photo_dir, mask_dir, v['name']); v['edt'] = edge_field(img, m)
+            img, m = SV.load(photo_dir, mask_dir, v['name'])
+            wd = os.environ.get('G14_EDGE_WIN')
+            # step 20: the cabin's edges pulled to the WINDOW outlines (recon.g14.winmasks) instead of every image edge:
+            # the beltline and the roof edge are the window borders; stripe, roundel and reflection edges are not
+            v['edt'] = edge_field_win(os.path.join(wd, v['name'] + '.png'), m) if wd else edge_field(img, m)
     # fairness on the surface itself (thin-plate: |L L V|^2 with the umbrella Laplacian of the welded grid): the
     # coefficient penalty alone lets ripples ring around sharp features (cabin, A-pillars); this term sees them directly
     w_fair = float(os.environ.get('G14_FAIR', 0)); Lsp = None
@@ -276,10 +280,26 @@ def edge_field(img, m, erode_px=12):
     return torch.tensor(distance_transform_edt(e == 0) / s, dtype=torch.float32)
 
 
+def edge_field_win(path, m, outline_px=4):
+    """distance (px, full resolution) to the nearest window-segment border, borders on the car outline left out; a
+    photo with no window segment gives a flat field (no pull)"""
+    import cv2
+    from scipy.ndimage import distance_transform_edt
+    s = EDGE_SCALE; w = cv2.imread(path, 0)
+    w = cv2.resize((w > 127).astype(np.uint8), None, fx=s, fy=s, interpolation=cv2.INTER_NEAREST)
+    mm = cv2.resize(m.astype(np.uint8), (w.shape[1], w.shape[0]), interpolation=cv2.INTER_NEAREST)
+    e = cv2.morphologyEx(w, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)) > 0
+    e &= cv2.erode(mm, np.ones((2 * outline_px + 1, 2 * outline_px + 1), np.uint8)) > 0
+    if not e.any(): return torch.zeros(w.shape, dtype=torch.float32)
+    return torch.tensor(distance_transform_edt(~e) / s, dtype=torch.float32)
+
+
 def sample_edge(edt, uv, size, k=6.0):
     """mean Huber distance to the nearest photo edge at projected points (bilinear, differentiable in uv)"""
     w, h = size; g = torch.stack([uv[:, 0] / (w - 1) * 2 - 1, uv[:, 1] / (h - 1) * 2 - 1], 1).float()[None, None]
     d = torch.nn.functional.grid_sample(edt[None, None], g, align_corners=True, padding_mode='border')[0, 0, 0].double()
+    tr = os.environ.get('G14_EDGE_TRUNC')
+    if tr: d = torch.clamp(d, max=float(tr))      # a vertex far from every window border is not pulled at all
     return CM.huber(d, k).mean()
 
 
