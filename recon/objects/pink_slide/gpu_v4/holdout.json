@@ -1,0 +1,56 @@
+{
+ "n_holdout": 6,
+ "n_localised": 6,
+ "iou_mean": 0.7895500000000001,
+ "iou_min": 0.6961,
+ "photos": [
+  {
+   "photo": "P04",
+   "status": "ok",
+   "matches": 781,
+   "inliers": 683,
+   "iou": 0.8131,
+   "edge_px": 105.4
+  },
+  {
+   "photo": "P12",
+   "status": "ok",
+   "matches": 1334,
+   "inliers": 1105,
+   "iou": 0.854,
+   "edge_px": 87.84
+  },
+  {
+   "photo": "P20",
+   "status": "ok",
+   "matches": 1870,
+   "inliers": 1701,
+   "iou": 0.8263,
+   "edge_px": 132.94
+  },
+  {
+   "photo": "P27",
+   "status": "ok",
+   "matches": 700,
+   "inliers": 590,
+   "iou": 0.7182,
+   "edge_px": 147.79
+  },
+  {
+   "photo": "P35",
+   "status": "ok",
+   "matches": 912,
+   "inliers": 791,
+   "iou": 0.8296,
+   "edge_px": 138.6
+  },
+  {
+   "photo": "P41",
+   "status": "ok",
+   "matches": 604,
+   "inliers": 485,
+   "iou": 0.6961,
+   "edge_px": 123.94
+  }
+ ]
+}
