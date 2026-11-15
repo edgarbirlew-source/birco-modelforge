@@ -1,5 +1,5 @@
 {
- "_doc": "Every GT40 model offered in the viewer dropdowns, mapped to its candidate's evidence. tools/publish_check.py (CI) fails if a dropdown lists a GT40 model that is not here, if any gate file in its evidence fails, or if a locked rule is marked broken. Rule R4 (issue #69): failing gates are not published, a preview label is no exception. MF-T43: required_gates and glb_sha256 pin each candidate to the gate files and GLB bytes that were checked; owner_review is owner-recorded only.",
+ "_doc": "Every GT40 model offered in the viewer dropdowns, mapped to its candidate's evidence. tools/publish_check.py (CI) fails if a dropdown lists a GT40 model that is not here, if any gate file in its evidence fails, or if a locked rule is marked broken. Rule R4 (issue #69): failing gates are not published, a preview label is no exception. MF-T43: required_gates and glb_sha256 pin each candidate to the gate files and GLB bytes that were checked; owner_review is owner-recorded only. MF-T44: legacy_unvetted lists the non-GT40 viewer entries that have no gate evidence yet; they WARN until promoted to a candidate.",
  "candidates": {
   "gt40_g6": {
    "models": [
@@ -43,5 +43,28 @@
   "gt40_g2": "livery projected from the photos (R2)",
   "gt40_g1": "livery projected from the photos (R2); rejected by Edgar",
   "gt40_full_8_angle": "photo silhouette hull, not a candidate"
+ },
+ "legacy_unvetted": {
+  "approach_b": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "candidate_c": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "candidate_c10": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "candidate_c11": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "candidate_c12": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "candidate_c13": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "candidate_c14": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "candidate_c15": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "candidate_c4": {"status": "rejected", "note": "rejected by owner"},
+  "candidate_c4_lod0": {"status": "rejected", "note": "rejected by owner"},
+  "candidate_c5": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "candidate_c5_lod0": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "candidate_c6": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "candidate_c6_lod0": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "candidate_c7": {"status": "rejected", "note": "rejected by owner 2026-11-05"},
+  "candidate_c8": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "candidate_c9": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "candidate_c_cleanup": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "candidate_c_cleanup_lod0": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "candidate_c_lod0": {"status": "draft", "note": "F-350 pre-gate draft or baseline; no gate evidence or provenance recorded"},
+  "game_current": {"status": "rejected", "note": "rejected"}
  }
 }
