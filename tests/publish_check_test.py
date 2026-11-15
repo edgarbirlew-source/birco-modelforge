@@ -46,5 +46,15 @@ b, _ = pc.provenance_problems('m', {'provenance': 'ev/provenance.json'}, prov([d
 check('AI render as dimension source blocks', any('AI render' in x for x in b))
 b, _ = pc.provenance_problems('m', {'provenance': 'ev/provenance.json'}, prov([]))
 check('empty parameter list blocks', any('no parameters' in x for x in b))
+# MF-T44 legacy (non-GT40) registry
+cfg = {'candidates': {'k': {'models': ['candidate_x']}}, 'legacy_unvetted': {'candidate_c': {'status': 'draft', 'note': 'n'}, 'candidate_bad': {'status': 'draft'}}}
+b, w = pc.legacy_problems({'candidate_c'}, cfg)
+check('registered legacy entry only warns', not b and len(w) == 1)
+b, _ = pc.legacy_problems({'candidate_new'}, cfg)
+check('unregistered non-GT40 entry blocks', any('neither a candidate' in x for x in b))
+b, _ = pc.legacy_problems({'candidate_bad'}, cfg)
+check('legacy entry without note blocks', any('needs a status' in x for x in b))
+b, w = pc.legacy_problems({'candidate_x'}, cfg)
+check('full candidate is not legacy', not b and not w)
 print(f'{ok}/{n}')
 sys.exit(0 if ok == n else 1)
