@@ -40,6 +40,8 @@
   "gt40_g7": "Contour match + Photoreal fail; width 74.8 in (R1); photo-vote paint edges (R2); #66-#70",
   "gt40_g5": "height 43.8 in vs 40.5 (R1)",
   "gt40_g4": "Photoreal fails photo 03",
-  "gt40_g3_placeholder_removed": ""
+  "gt40_g2": "livery projected from the photos (R2)",
+  "gt40_g1": "livery projected from the photos (R2); rejected by Edgar",
+  "gt40_full_8_angle": "photo silhouette hull, not a candidate"
  }
 }
