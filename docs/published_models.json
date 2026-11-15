@@ -14,7 +14,8 @@
    ],
    "glb_sha256": {
     "gt40_g6_lod0": "1b84c95f79c494f39c96ea6ada449ef4b96b2b161cd42235820d79aabf714509"
-   }
+   },
+   "provenance": "evidence/gt40_g6/provenance.json"
   },
   "gt40_g3": {
    "models": [
@@ -31,7 +32,8 @@
     "gt40_g3_lod0": "83d705680c635c9f90f20982df43544c343e56b0a4b3d8e89c79b25c60161560",
     "gt40_g3_lod1": "c6f7bea02a263c4460724c9198c6d4c842f98458984748f2ff9dc253155f067f",
     "gt40_g3_lod2": "9cabb06f89b8c5ce46c232fc068f6cc6a6476f035dd7636a7feafe0086351dd0"
-   }
+   },
+   "provenance": "evidence/gt40_g3/provenance.json"
   }
  },
  "withdrawn": {

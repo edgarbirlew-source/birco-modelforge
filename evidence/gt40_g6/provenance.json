@@ -1,0 +1,73 @@
+{
+ "candidate": "gt40_g6",
+ "rule": "MF-R003",
+ "note": "Written by MF-T48 from existing repo records only. No value invented; no AI render used as a dimension source. Tyre OD gate target (25.0 in) left out: no source recorded.",
+ "parameters": [
+  {
+   "name": "length_in",
+   "value": 164.5,
+   "status": "spec",
+   "source": "fixtures/gt40/accepted_dimensions.json accepted.length: owner-accepted, Edgar 2026-11-05 22:49Z",
+   "source_kind": "owner_spec",
+   "built_value": 164.5,
+   "checked_by": "evidence/gt40_g6/gates_G6.json 'within 3%' gate"
+  },
+  {
+   "name": "width_in",
+   "value": 70.0,
+   "status": "spec",
+   "source": "fixtures/gt40/accepted_dimensions.json accepted.width: owner-accepted, Edgar 2026-11-05 22:49Z",
+   "source_kind": "owner_spec",
+   "built_value": 70.0,
+   "checked_by": "evidence/gt40_g6/gates_G6.json 'within 3%' gate"
+  },
+  {
+   "name": "height_in",
+   "value": 40.5,
+   "status": "spec",
+   "source": "fixtures/gt40/accepted_dimensions.json accepted.height: owner-accepted, Edgar 2026-11-05 22:49Z",
+   "source_kind": "owner_spec",
+   "built_value": 40.49,
+   "checked_by": "evidence/gt40_g6/gates_G6.json 'within 3%' gate"
+  },
+  {
+   "name": "wheelbase_in",
+   "value": 95.0,
+   "status": "spec",
+   "source": "fixtures/gt40/accepted_dimensions.json accepted.wheelbase: owner-accepted, Edgar 2026-11-05 22:49Z",
+   "source_kind": "owner_spec",
+   "built_value": 95.0,
+   "checked_by": "evidence/gt40_g6/gates_G6.json 'within 3%' gate"
+  },
+  {
+   "name": "track_front_in",
+   "value": 57.5,
+   "status": "unverified",
+   "source": "gate target in evidence/gt40_g6/gates_G6.json; fixtures/gt40/accepted_dimensions.json lists only a published track of 55.0 in (supercars.net) and marks it not owner-accepted, so 57.5/58.5 has no recorded trusted reference",
+   "source_kind": "gate_target",
+   "built_value": 57.4
+  },
+  {
+   "name": "track_rear_in",
+   "value": 58.5,
+   "status": "unverified",
+   "source": "gate target in evidence/gt40_g6/gates_G6.json; fixtures/gt40/accepted_dimensions.json lists only a published track of 55.0 in (supercars.net) and marks it not owner-accepted, so 57.5/58.5 has no recorded trusted reference",
+   "source_kind": "gate_target",
+   "built_value": 58.4
+  },
+  {
+   "name": "wheel_center_height_in",
+   "value": 13.0,
+   "status": "assumed",
+   "source": "fixtures/gt40/accepted_dimensions.json assumed.wheel_center_height: assumed: ~26 in tyre diameter (Mk I 6.00x16 front / 9.00x15 rear); not measured",
+   "source_kind": "assumption"
+  },
+  {
+   "name": "hub_offset_in",
+   "value": 3.0,
+   "status": "assumed",
+   "source": "fixtures/gt40/accepted_dimensions.json assumed.hub_offset: assumed: visible hub face outboard of the track line",
+   "source_kind": "assumption"
+  }
+ ]
+}
