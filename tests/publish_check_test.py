@@ -1,5 +1,5 @@
 """MF-T43 tests for tools/publish_check.py binding checks (stdlib only)."""
-import hashlib, os, sys, tempfile
+import hashlib, json, os, sys, tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
 import publish_check as pc
 
@@ -27,5 +27,24 @@ b, _ = pc.binding_problems('gt40_g6_lod0', dict(base, owner_review={'sha256': '1
 check('owner review for another hash blocks', any('owner_review' in x for x in b))
 b, _ = pc.binding_problems('gt40_g6_lod0', dict(base, owner_review={'sha256': sha}), {'gates_G6.json'})
 check('owner review bound to served hash passes', not b)
+# MF-T46 provenance
+def prov(params):
+    d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, 'ev'))
+    json.dump({'parameters': params}, open(os.path.join(d, 'ev', 'provenance.json'), 'w')); return d
+good = [{'name': 'length_in', 'value': 164.5, 'status': 'spec', 'source': 'owner spec sheet'}]
+b, w = pc.provenance_problems('m', {'provenance': 'ev/provenance.json'}, prov(good))
+check('valid provenance passes', not b and not w)
+b, w = pc.provenance_problems('m', {})
+check('no provenance file only warns', not b and len(w) == 1)
+b, _ = pc.provenance_problems('m', {'provenance': 'ev/provenance.json'}, tempfile.mkdtemp())
+check('missing provenance file blocks', any('does not exist' in x for x in b))
+b, _ = pc.provenance_problems('m', {'provenance': 'ev/provenance.json'}, prov([dict(good[0], status='guess')]))
+check('unknown status blocks', any('status' in x for x in b))
+b, _ = pc.provenance_problems('m', {'provenance': 'ev/provenance.json'}, prov([dict(good[0], source='')]))
+check('missing source blocks', any('no source' in x for x in b))
+b, _ = pc.provenance_problems('m', {'provenance': 'ev/provenance.json'}, prov([dict(good[0], source='render.png', source_kind='ai_render')]))
+check('AI render as dimension source blocks', any('AI render' in x for x in b))
+b, _ = pc.provenance_problems('m', {'provenance': 'ev/provenance.json'}, prov([]))
+check('empty parameter list blocks', any('no parameters' in x for x in b))
 print(f'{ok}/{n}')
 sys.exit(0 if ok == n else 1)
