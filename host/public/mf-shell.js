@@ -1,6 +1,8 @@
-// ModelForge hosted app: the BIRCO standard shell (BIRCO-DESIGN-SPEC-v1).
+// ModelForge hosted app: the BIRCO standard shell (BIRCO-DESIGN-SPEC-v1.1, PontiMax IQ is the standard).
 // Header: wordmark left (MODEL silver, FORGE blue), gear (Settings) and initials avatar right.
-// Phone (390px and below): bottom tab bar, 62px plus safe-area. Wider: left rail.
+// Phone (850px and below): bottom tab bar, 62px plus safe-area, active tab orange. Wider: left rail.
+// v1.1 type: headings Barlow Condensed 600, body IBM Plex Sans, wordmark only Montserrat 800.
+// v1.1 colors: accent PontiMax orange (light #e8590c, dark #ff7a2e); blue and silver are for the wordmark only.
 // Uses the shared kit's class names (aside, .nav, .active) so pmx-kit.css can style it unchanged once it is
 // copied in (MF-D3). Colors come from CSS variables with the spec values as fallbacks.
 (function () {
@@ -15,10 +17,15 @@
   // Same order and words as the spec. Sections ModelForge does not have yet show "Coming soon".
   var SETTINGS = ['Company profile', 'Team & roles', 'Connections', 'Subscription', 'Privacy, terms & legal',
     'Help & support', 'About ModelForge', 'Data & export'];
+  var PHONE_MAX = 850;
+  var ACCENT = { light: '#e8590c', dark: '#ff7a2e', onLight: '#ffffff', onDark: '#1a0d04' };
+  var HEADING_FONT = '"Barlow Condensed",system-ui,sans-serif';
+  var FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Montserrat:wght@700;800&display=swap';
   var CSS = [
-    ':root{--wm-silver:#C0C6CC;--wm-blue:#007BFF;--wm-top:#0F2437;--mf-shell-h:56px;--mf-tab-h:62px;--mf-rail-w:84px}',
-    '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wm-top:#C0C6CC}}',
-    ':root[data-theme="dark"]{--wm-top:#C0C6CC}',
+    ':root{--wm-silver:#C0C6CC;--wm-blue:#007BFF;--wm-top:#0F2437;--mf-shell-h:56px;--mf-tab-h:62px;--mf-rail-w:84px;--mf-accent:' + ACCENT.light + ';--mf-on-accent:' + ACCENT.onLight + ';--mf-radius:6px}',
+    '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wm-top:#C0C6CC;--mf-accent:' + ACCENT.dark + ';--mf-on-accent:' + ACCENT.onDark + '}}',
+    ':root[data-theme="dark"]{--wm-top:#C0C6CC;--mf-accent:' + ACCENT.dark + ';--mf-on-accent:' + ACCENT.onDark + '}',
+    'h1,h2,h3{font-family:' + HEADING_FONT + ';font-weight:600}',
     'body.mf-shelled{padding-left:var(--mf-rail-w)}',
     '.mf-shell-head{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;',
     'height:var(--mf-shell-h);padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));',
@@ -28,30 +35,30 @@
     ':root[data-theme="dark"] .mf-wordmark{color:#0F2437}',
     '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mf-wordmark{color:#0F2437}}',
     '.mf-head-r{display:flex;align-items:center;gap:10px}',
-    '.mf-back{color:var(--wm-silver);font:600 13px system-ui,sans-serif;text-decoration:underline;white-space:nowrap}',
+    '.mf-back{color:var(--wm-silver);font:600 13px "IBM Plex Sans",system-ui,sans-serif;text-decoration:underline;white-space:nowrap}',
     '.mf-gear,.mf-avatar{width:36px;height:36px;border-radius:50%;border:1px solid var(--wm-silver);background:transparent;',
     'color:var(--wm-silver);display:inline-flex;align-items:center;justify-content:center;font:700 14px Montserrat,system-ui,sans-serif;cursor:pointer;padding:0}',
-    '.mf-avatar{background:var(--wm-blue);border-color:var(--wm-blue);color:#fff}',
+    '.mf-avatar{background:var(--mf-accent);border-color:var(--mf-accent);color:var(--mf-on-accent)}',
     'aside.mf-rail{position:fixed;z-index:55;left:0;top:var(--mf-shell-h);bottom:0;width:var(--mf-rail-w);background:var(--wm-top);box-sizing:border-box;padding:8px 0}',
     'aside.mf-rail .nav{display:flex;flex-direction:column;gap:4px;margin:0;padding:0}',
     'aside.mf-rail .nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;color:var(--wm-silver);',
-    'text-decoration:none;font:600 11px system-ui,sans-serif;border-radius:10px;margin:0 6px}',
+    'text-decoration:none;font:600 11px "IBM Plex Sans",system-ui,sans-serif;border-radius:var(--mf-radius);margin:0 6px}',
     'aside.mf-rail .nav a .i{font-size:18px;line-height:1}',
-    'aside.mf-rail .nav a.active{color:#fff;background:var(--wm-blue)}',
-    '@media (max-width:390px){body.mf-shelled{padding-left:0;padding-bottom:calc(var(--mf-tab-h) + env(safe-area-inset-bottom,0px))}',
+    'aside.mf-rail .nav a.active{color:var(--mf-on-accent);background:var(--mf-accent)}',
+    '@media (max-width:' + PHONE_MAX + 'px){body.mf-shelled{padding-left:0;padding-bottom:calc(var(--mf-tab-h) + env(safe-area-inset-bottom,0px))}',
     'aside.mf-rail{top:auto;bottom:0;right:0;width:auto;height:calc(var(--mf-tab-h) + env(safe-area-inset-bottom,0px));padding:0 0 env(safe-area-inset-bottom,0px)}',
     'aside.mf-rail .nav{flex-direction:row;height:var(--mf-tab-h);gap:0}',
     'aside.mf-rail .nav a{flex:1;justify-content:center;margin:0;border-radius:0}',
-    'aside.mf-rail .nav a.active{background:transparent;color:var(--wm-blue)}}',
+    'aside.mf-rail .nav a.active{background:transparent;color:var(--mf-accent)}}',
     '.mf-sheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.45);display:flex;justify-content:flex-end}',
     '.mf-sheet[hidden]{display:none}',
     '.mf-sheet-in{width:min(380px,100%);height:100%;overflow:auto;background:#fff;color:#0F2437;box-sizing:border-box;',
-    'padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) 16px;font:15px/1.4 system-ui,sans-serif}',
-    '.mf-sheet h2{font:800 18px Montserrat,system-ui,sans-serif;margin:4px 0 12px}',
+    'padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) 16px;font:15px/1.4 "IBM Plex Sans",system-ui,sans-serif}',
+    '.mf-sheet h2{font:600 22px/1.1 ' + HEADING_FONT + ';margin:4px 0 12px}',
     '.mf-sheet ul{list-style:none;margin:0;padding:0}',
     '.mf-sheet li{display:flex;justify-content:space-between;gap:8px;padding:12px 2px;border-bottom:1px solid #C0C6CC}',
     '.mf-sheet li small{color:#5f6268}',
-    '.mf-sheet .mf-close{float:right;border:1px solid #C0C6CC;background:transparent;border-radius:8px;padding:6px 10px;cursor:pointer}',
+    '.mf-sheet .mf-close{float:right;border:1px solid #C0C6CC;background:transparent;border-radius:var(--mf-radius);padding:6px 10px;cursor:pointer}',
     '.mf-version{margin-top:16px;color:#5f6268;font-size:12px}'
   ].join('');
 
@@ -80,6 +87,7 @@
   }
   function build() {
     if (document.querySelector('.mf-shell-head')) return;
+    if (!document.getElementById('mf-shell-fonts')) document.head.appendChild(el('link', { id: 'mf-shell-fonts', rel: 'stylesheet', href: FONTS_HREF }));
     document.head.appendChild(el('style', { id: 'mf-shell-css', text: CSS }));
     // The old per-page top nav is replaced by the standard shell.
     var old = document.querySelector('body > nav'); if (old) old.hidden = true;
@@ -118,6 +126,6 @@
     document.body.appendChild(sheet);
     document.body.classList.add('mf-shelled');
   }
-  window.__mfShellModel = { TABS: TABS, SETTINGS: SETTINGS, activeHref: activeHref, fromHub: fromHub, hubUrl: hubUrl };
+  window.__mfShellModel = { TABS: TABS, SETTINGS: SETTINGS, PHONE_MAX: PHONE_MAX, ACCENT: ACCENT, HEADING_FONT: HEADING_FONT, FONTS_HREF: FONTS_HREF, CSS: CSS, activeHref: activeHref, fromHub: fromHub, hubUrl: hubUrl };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();
