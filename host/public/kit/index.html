@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Truck Kit Pilot</title>
-<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#15171a">
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0F2437">
 <style>
 :root{--bg:#101215;--panel:#181b20;--ink:#e9e7e2;--mute:#9aa0a8;--line:#2a2f36;--acc:#f97316;--ok:#22c55e;--bad:#ef4444}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,sans-serif}
@@ -113,4 +113,4 @@ $('checks').innerHTML = row('Wheel clearance (steer ±25°, 3 in bump)', C.wheel
   row('Negative test, expected to FAIL: 4 in lift without wheel spacers', checks.variant_4in_lift_35in.wheel_clearance.pass, `worst ${(checks.variant_4in_lift_35in.wheel_clearance.worst.min_clearance_m * 1000).toFixed(1)} mm`);
 size(); view_('front34'); R.setAnimationLoop(() => { ctl.update(); R.render(S, cam); });
 window.__mfView = { camera: cam, controls: ctl, reset: () => view_('front34') };
-</script></body></html>
+</script><script src="/mf-shell.js" defer></script></body></html>
