@@ -28,6 +28,7 @@
     ':root[data-theme="dark"] .mf-wordmark{color:#0F2437}',
     '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mf-wordmark{color:#0F2437}}',
     '.mf-head-r{display:flex;align-items:center;gap:10px}',
+    '.mf-back{color:var(--wm-silver);font:600 13px system-ui,sans-serif;text-decoration:underline;white-space:nowrap}',
     '.mf-gear,.mf-avatar{width:36px;height:36px;border-radius:50%;border:1px solid var(--wm-silver);background:transparent;',
     'color:var(--wm-silver);display:inline-flex;align-items:center;justify-content:center;font:700 14px Montserrat,system-ui,sans-serif;cursor:pointer;padding:0}',
     '.mf-avatar{background:var(--wm-blue);border-color:var(--wm-blue);color:#fff}',
@@ -69,6 +70,10 @@
     if (!best) TABS.forEach(function (t) { if (!best && t.href.slice(-1) === '/' && path.indexOf(t.href) === 0 && path !== '/workbench/gt40.html') best = t.href; });
     return best;
   }
+  // BIRCO-APPLINK-HUB v1: opened from PontiMax Assistant IQ (?from=pmiq) -> small text link back to the hub.
+  var HUB = 'https://pm-assistant-iq-production.up.railway.app', HUBS = [HUB, 'https://app.pontimaxassistant.com'];
+  function fromHub(search, stored) { return /(?:^|[?&])from=pmiq(?:&|$)/.test(search || '') || stored === '1'; }
+  function hubUrl(ref) { var m = /^(https:\/\/[^\/?#]+)(?:[\/?#]|$)/.exec(ref || ''); return (m && HUBS.indexOf(m[1].toLowerCase()) >= 0 ? m[1].toLowerCase() : HUB) + '/'; }
   function version() {
     var m = document.querySelector('meta[name="mf-version"]');
     return 'ModelForge ' + (m && m.content ? m.content : 'web');
@@ -85,7 +90,10 @@
     var initials = '';
     try { initials = (localStorage.getItem('mf_initials') || '').replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase(); } catch (e) {}
     var avatar = el('span', { class: 'mf-avatar', role: 'img', 'aria-label': 'Account', text: initials || 'MF' });
-    var head = el('header', { class: 'mf-shell-head' }, [wm, el('div', { class: 'mf-head-r' }, [gear, avatar])]);
+    var right = [gear, avatar], stored = null;
+    try { if (/(?:^|[?&])from=pmiq(?:&|$)/.test(location.search)) sessionStorage.setItem('mf_from_pmiq', '1'); stored = sessionStorage.getItem('mf_from_pmiq'); } catch (e) {}
+    if (fromHub(location.search, stored)) right.unshift(el('a', { class: 'mf-back', href: hubUrl(document.referrer), text: 'Back to PontiMax Assistant IQ' }));
+    var head = el('header', { class: 'mf-shell-head' }, [wm, el('div', { class: 'mf-head-r' }, right)]);
 
     var nav = el('nav', { class: 'nav', 'aria-label': 'ModelForge' });
     var act = activeHref(location.pathname);
@@ -110,6 +118,6 @@
     document.body.appendChild(sheet);
     document.body.classList.add('mf-shelled');
   }
-  window.__mfShellModel = { TABS: TABS, SETTINGS: SETTINGS, activeHref: activeHref };
+  window.__mfShellModel = { TABS: TABS, SETTINGS: SETTINGS, activeHref: activeHref, fromHub: fromHub, hubUrl: hubUrl };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();

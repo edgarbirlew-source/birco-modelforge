@@ -30,6 +30,8 @@ jobs:
           node-version: '20'
       - run: node test.mjs
         working-directory: host
+      - run: node test-connect.mjs   # BIRCO-APPLINK-HUB v1 + BIRCO-ASK v1 (Connect, ask API, company A vs B)
+        working-directory: host
 
   # PROJECT HEAD 2026-11-10: change attribution, stable reference points, geometry lock, independence labels.
   trust-tools:
