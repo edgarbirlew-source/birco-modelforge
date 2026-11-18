@@ -39,6 +39,15 @@ try {
   r = await fetch(base + '/api/inbox/file?key=inbox-key&name=' + up.name); ok(r.ok && Buffer.from(await r.arrayBuffer()).equals(png), 'inbox downloads with the key');
   r = await fetch(base + '/api/uploads/delete?name=' + ev.name, { method: 'POST', headers: H }); list = await (await fetch(base + '/api/uploads', { headers: { cookie } })).json(); ok(r.ok && list.length === 1, 'delete removes the file');
   r = await fetch(base + '/uploads/', { headers: { cookie } }); ok(r.ok && (await r.text()).includes('Choose photos or files'), 'uploads page served');
+  // BIRCO design spec (MF-D1): standard shell on the workbench, Settings list in spec order, decoded-text labels.
+  const { decodeText, loadScript } = await import('./test-utils.mjs');
+  ok(decodeText('<li>Team &amp; roles</li>') === 'Team & roles' && decodeText('Privacy, terms &#38; legal') === 'Privacy, terms & legal', 'decodeText reads "&" labels as text');
+  r = await fetch(base + '/mf-shell.js', { headers: { cookie } }); ok(r.ok && r.headers.get('content-type') === 'text/javascript', 'shell script served');
+  r = await fetch(base + '/workbench/', { headers: { cookie } }); const wbHtml = await r.text();
+  ok(wbHtml.includes('src="/mf-shell.js"') && /name="theme-color" content="#0F2437"/i.test(wbHtml), 'workbench loads the shell with spec theme-color');
+  const shell = (await loadScript('public/mf-shell.js')).__mfShellModel;
+  ok(shell.SETTINGS.join('|') === ['Company profile', 'Team & roles', 'Connections', 'Subscription', 'Privacy, terms & legal', 'Help & support', 'About ModelForge', 'Data & export'].join('|'), 'Settings list in spec order and words');
+  ok(shell.activeHref('/workbench/') === '/workbench/' && shell.activeHref('/workbench/gt40.html') === '/workbench/gt40.html' && shell.activeHref('/status/') === '/status/', 'shell marks the active tab');
   // read-only QC access (issue #72): public GETs, everything else still signed in
   const { createHash } = await import('node:crypto'); const { readFileSync } = await import('node:fs');
   const qc = JSON.parse(readFileSync('qc_public.json', 'utf8')).models;
