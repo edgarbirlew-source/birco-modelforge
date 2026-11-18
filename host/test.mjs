@@ -47,6 +47,11 @@ try {
   ok(wbHtml.includes('src="/mf-shell.js"') && /name="theme-color" content="#0F2437"/i.test(wbHtml), 'workbench loads the shell with spec theme-color');
   const shell = (await loadScript('public/mf-shell.js')).__mfShellModel;
   ok(shell.SETTINGS.join('|') === ['Company profile', 'Team & roles', 'Connections', 'Subscription', 'Privacy, terms & legal', 'Help & support', 'About ModelForge', 'Data & export'].join('|'), 'Settings list in spec order and words');
+  // MF-D6: the shell and spec theme-color on every hosted page; the public QC pages get it without sign-in.
+  for (const u of ['/workbench/gt40.html', '/generator/', '/uploads/', '/status/', '/kit/']) {
+    r = await fetch(base + u, { headers: { cookie } }); const h = await r.text();
+    ok(r.ok && h.includes('src="/mf-shell.js"') && /name="theme-color" content="#0F2437"/i.test(h) && !/content="#15171a"/i.test(h), 'shell + spec theme-color on ' + u); }
+  r = await fetch(base + '/mf-shell.js', { redirect: 'manual' }); ok(r.status === 200, 'shell script public for QC pages');
   ok(shell.activeHref('/workbench/') === '/workbench/' && shell.activeHref('/workbench/gt40.html') === '/workbench/gt40.html' && shell.activeHref('/status/') === '/status/', 'shell marks the active tab');
   // read-only QC access (issue #72): public GETs, everything else still signed in
   const { createHash } = await import('node:crypto'); const { readFileSync } = await import('node:fs');

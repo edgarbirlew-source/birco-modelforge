@@ -17,7 +17,7 @@ const MAX_AGE = 60 * 60 * 24 * 180; // 180 days, so the homescreen app stays sig
 const UPLOAD_DIR = process.env.MF_UPLOAD_DIR || '/data/uploads'; // Railway volume mounted at /data
 const INBOX_KEY = process.env.MF_INBOX_KEY || ''; // read-only key so a Claude session can collect uploads
 const MAX_UPLOAD = 200 * 1024 * 1024;
-const PUBLIC = new Set(['/login', '/healthz', '/manifest.webmanifest', '/sw.js', '/favicon.ico']);
+const PUBLIC = new Set(['/login', '/healthz', '/manifest.webmanifest', '/sw.js', '/favicon.ico', '/mf-shell.js']); // mf-shell.js: static header/nav script, no data, so the public QC pages get the shell too
 // Read-only QC access (issue #72, owner decision): these GET paths need no sign-in so the QC auditor can check the
 // live site. Published models only (qc_public.json, kept equal to docs/published_models.json by CI); every write
 // route, the uploads, the other pages and every unpublished or withdrawn model stay behind the password.
