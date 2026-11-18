@@ -1,0 +1,23 @@
+{
+  "_doc": "Companies ModelForge reports to PontiMax Assistant IQ (BIRCO-ASK v1). Demo companies hold made-up test data only (no real people or customers). BIRCO lists only the published GT40 models from qc_public.json; component counts stay empty until the D1 contract (units, coordinate system, component IDs) is live. ProPorMit stays the building source of truth.",
+  "companies": [
+    { "id": "birco", "name": "BIRCO", "models": [
+      { "id": "gt40_g6_lod0", "title": "GT40 G6 (LOD0)", "project": "GT40", "status": "published", "units": "millimetres", "updated_at": "2026-11-11T15:56:00Z", "components": [], "source_drawing": null, "issues": [] },
+      { "id": "gt40_g3_lod0", "title": "GT40 G3 (LOD0)", "project": "GT40", "status": "published", "units": "millimetres", "updated_at": "2026-11-11T15:56:00Z", "components": [], "source_drawing": null, "issues": [] },
+      { "id": "gt40_g14_wg", "title": "GT40 G14 (work in progress)", "project": "GT40", "status": "in progress, not passing all gates", "units": "millimetres", "updated_at": "2026-11-11T15:56:00Z", "components": [], "source_drawing": null, "issues": [ { "title": "G14 does not pass all publish gates yet", "due": null } ] }
+    ] },
+    { "id": "demo-a", "name": "Demo Company A", "demo": true, "models": [
+      { "id": "demo-a-shed-01", "title": "Demo storage shed", "project": "Demo Yard", "status": "in review", "units": "millimetres", "updated_at": "2026-11-17T14:00:00Z",
+        "components": [ { "id": "wall-panel", "name": "Wall panel", "quantity": 8, "unit": "each" }, { "id": "roof-truss", "name": "Roof truss", "quantity": 6, "unit": "each" }, { "id": "door", "name": "Door", "quantity": 1, "unit": "each" } ],
+        "source_drawing": { "sheet": "A-101 Floor plan", "read": false },
+        "issues": [ { "title": "Door width on A-101 not read, needs review", "due": "2026-11-20" } ] },
+      { "id": "demo-a-ramp-01", "title": "Demo loading ramp", "project": "Demo Yard", "status": "published", "units": "millimetres", "updated_at": "2026-11-16T10:00:00Z",
+        "components": [ { "id": "ramp-deck", "name": "Ramp deck", "quantity": 1, "unit": "each" }, { "id": "handrail", "name": "Handrail", "quantity": 12, "unit": "m" } ],
+        "source_drawing": { "sheet": "S-201 Ramp section", "read": true }, "issues": [] }
+    ] },
+    { "id": "demo-b", "name": "Demo Company B", "demo": true, "models": [
+      { "id": "demo-b-kiosk-01", "title": "Demo kiosk", "project": "Demo Plaza", "status": "draft", "units": "millimetres", "updated_at": "2026-11-15T09:00:00Z",
+        "components": [ { "id": "counter", "name": "Counter", "quantity": 2, "unit": "each" } ], "source_drawing": null, "issues": [] }
+    ] }
+  ]
+}

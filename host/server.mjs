@@ -7,6 +7,7 @@ import { createWriteStream, createReadStream, readFileSync } from 'node:fs';
 import { pipeline } from 'node:stream/promises';
 import { join, normalize, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { handleConnect } from './connect.mjs'; // BIRCO-APPLINK-HUB v1 + BIRCO-ASK v1
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
 const PORT = +process.env.PORT || 8080;
@@ -123,6 +124,9 @@ http.createServer(async (req, res) => {
     if (path === '/api/inbox') return json(res, 200, await listUploads());
     if (path === '/api/inbox/file') return sendUpload(req, res, url.searchParams.get('name'), true);
     return send(res, 404, 'Not found');
+  }
+  if (path.startsWith('/.well-known/') || path.startsWith('/oauth/') || path.startsWith('/api/connect/')) { // PontiMax Assistant IQ link
+    try { if (await handleConnect(req, res, url, { authed: req2 => !!PASSWORD && authed(req2) })) return; } catch { if (!res.headersSent) return send(res, 400, 'Bad request'); return; }
   }
   if (!PASSWORD) return send(res, 503, 'ModelForge is not configured yet (MF_PASSWORD missing).');
   if (path === '/login' && req.method === 'POST') {
