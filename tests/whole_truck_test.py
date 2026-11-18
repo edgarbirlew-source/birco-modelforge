@@ -13,6 +13,7 @@ T5 per-photo reprojection, split by evidence class (measured landmarks: median <
 T6 COLMAP CPU control   re-reads evidence/sfm_control/control_result.json (run 2026-11-02; not re-run here)
 T7 configuration checklist: each item present and traced to photo marks, or marked unknown (owner review required)
 T8 regression           runs the earlier suites when --regression is given (else reported as not run)
+T9 provenance           every reported dimension traced or flagged; fails on any AI-derived basis (recon/provenance_check.py; standalone: tests/provenance_test.py)
 usage: python tests/whole_truck_test.py fixtures/f350/global_marks.json g1_record.json out_dir [--regression] [--g3]
        (--g3: test the G3 visual-fidelity assembly built from global_marks_g3.json; thresholds are the same)
 """
@@ -177,6 +178,11 @@ if G3:
            'tyre_radius_rear_cm_2024_vs_2026': [round(asm.r_tyre['rear'] * 100, 1), round(bB.r_tyre['rear'] * 100, 1)]}
     ok('T7', 'configurations kept apart: shell only in 2024, silver rims 2024 / black 2026, tyre sizes from each own photo',
        sep['shell_only_in_2024'] and sep['rim_material_2024_vs_2026'] == ['chrome', 'black'], sep)
+
+# ------------------------------------------------------------------ T9 (MF-T22)
+from provenance_check import check as prov_check
+pv, ps = prov_check(asm.record(), rec)
+ok('T9', 'every reported dimension traces to a photo-measured landmark or is flagged inferred/unknown; no AI-derived basis (MF-R003)', not pv, {**ps, 'violations_list': pv[:8]})
 
 # ------------------------------------------------------------------ T8
 if '--regression' in sys.argv:
