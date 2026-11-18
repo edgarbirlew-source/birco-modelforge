@@ -53,6 +53,12 @@ try {
     ok(r.ok && h.includes('src="/mf-shell.js"') && /name="theme-color" content="#0F2437"/i.test(h) && !/content="#15171a"/i.test(h), 'shell + spec theme-color on ' + u); }
   r = await fetch(base + '/mf-shell.js', { redirect: 'manual' }); ok(r.status === 200, 'shell script public for QC pages');
   ok(shell.activeHref('/workbench/') === '/workbench/' && shell.activeHref('/workbench/gt40.html') === '/workbench/gt40.html' && shell.activeHref('/status/') === '/status/', 'shell marks the active tab');
+  // MF-D7: BIRCO-DESIGN-SPEC-v1.1 (PontiMax is the standard): orange accent, tab bar at 850px and below, Barlow Condensed headings.
+  ok(shell.PHONE_MAX === 850 && shell.CSS.includes('@media (max-width:850px)') && !shell.CSS.includes('max-width:390px'), 'v1.1: bottom tab bar at 850px and below');
+  ok(shell.ACCENT.light === '#e8590c' && shell.ACCENT.dark === '#ff7a2e' && shell.CSS.includes('a.active{color:var(--mf-on-accent);background:var(--mf-accent)}'), 'v1.1: active tab and avatar use PontiMax orange');
+  ok(!/a\.active\{[^}]*--wm-blue/.test(shell.CSS) && !/mf-avatar\{[^}]*--wm-blue/.test(shell.CSS), 'v1.1: blue only on the wordmark');
+  ok(shell.CSS.includes('h1,h2,h3{font-family:"Barlow Condensed"') && /family=Barlow\+Condensed:wght@600/.test(shell.FONTS_HREF) && /Montserrat:wght@[0-9;]*800/.test(shell.FONTS_HREF), 'v1.1: Barlow Condensed headings, Montserrat wordmark fonts loaded');
+  ok(/IBM\+Plex\+Sans/.test(wbHtml), 'v1.1: body stays IBM Plex Sans');
   // read-only QC access (issue #72): public GETs, everything else still signed in
   const { createHash } = await import('node:crypto'); const { readFileSync } = await import('node:fs');
   const qc = JSON.parse(readFileSync('qc_public.json', 'utf8')).models;
