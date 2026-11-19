@@ -20,7 +20,7 @@
   var PHONE_MAX = 850;
   var ACCENT = { light: '#e8590c', dark: '#ff7a2e', onLight: '#ffffff', onDark: '#1a0d04' };
   var HEADING_FONT = '"Barlow Condensed",system-ui,sans-serif';
-  var FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Montserrat:wght@700;800&display=swap';
+  var FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Montserrat:wght@700;800&display=swap';
   var CSS = [
     ':root{--wm-silver:#C0C6CC;--wm-blue:#007BFF;--wm-top:#0F2437;--mf-shell-h:56px;--mf-tab-h:62px;--mf-rail-w:84px;--mf-accent:' + ACCENT.light + ';--mf-on-accent:' + ACCENT.onLight + ';--mf-radius:6px}',
     '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wm-top:#C0C6CC;--mf-accent:' + ACCENT.dark + ';--mf-on-accent:' + ACCENT.onDark + '}}',
@@ -59,7 +59,10 @@
     '.mf-sheet li{display:flex;justify-content:space-between;gap:8px;padding:12px 2px;border-bottom:1px solid #C0C6CC}',
     '.mf-sheet li small{color:#5f6268}',
     '.mf-sheet .mf-close{float:right;border:1px solid #C0C6CC;background:transparent;border-radius:var(--mf-radius);padding:6px 10px;cursor:pointer}',
-    '.mf-version{margin-top:16px;color:#5f6268;font-size:12px}'
+    '.mf-version{margin-top:16px;color:#5f6268;font-size:12px}',
+    // MF-D8: page buttons follow the spec too: 6px corners everywhere, 42px tall at phone width.
+    'body.mf-shelled button:not(.mf-gear):not(.mf-avatar),body.mf-shelled select{border-radius:var(--mf-radius)}',
+    '@media (max-width:' + PHONE_MAX + 'px){body.mf-shelled button:not(.mf-gear):not(.mf-avatar),body.mf-shelled select{min-height:42px}}'
   ].join('');
 
   function el(tag, attrs, kids) {

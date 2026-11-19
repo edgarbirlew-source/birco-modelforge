@@ -2,19 +2,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#f4f3ef;--panel:#ffffff;--ink:#1d1f22;--muted:#5f6268;--line:#d9d7d0;--accent:#b4541a;--chip:#ecebe6;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--panel:#1d2024;--ink:#e9e7e2;--muted:#a3a6ab;--line:#33373d;--accent:#e08a4f;--chip:#272a2f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#15171a;--panel:#1d2024;--ink:#e9e7e2;--muted:#a3a6ab;--line:#33373d;--accent:#e08a4f;--chip:#272a2f;color-scheme:dark}
+:root{--bg:#f4f3ef;--panel:#ffffff;--ink:#1d1f22;--muted:#5f6268;--line:#d9d7d0;--accent:#e8590c;--chip:#ecebe6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--panel:#1d2024;--ink:#e9e7e2;--muted:#a3a6ab;--line:#33373d;--accent:#ff7a2e;--chip:#272a2f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171a;--panel:#1d2024;--ink:#e9e7e2;--muted:#a3a6ab;--line:#33373d;--accent:#ff7a2e;--chip:#272a2f;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
 nav{position:sticky;top:0;z-index:5;display:flex;gap:4px;align-items:center;padding:8px 16px;background:#15171a;overflow-x:auto;white-space:nowrap}
-nav a{color:#e9e7e2;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px}nav a.on{color:#1a0d03;background:#f97316}
+nav a{color:#e9e7e2;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px}nav a.on{color:var(--mf-on-accent,#fff);background:var(--mf-accent,#e8590c)}
 .wrap{max-width:1320px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:16px}
 h1{font-size:1.45rem;margin:0}h2{font-size:1.05rem;margin:0 0 8px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px}@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
-#view{width:100%;aspect-ratio:16/9;display:block;border-radius:8px;background:#9aa3ab;touch-action:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;min-width:0}
+#view{width:100%;aspect-ratio:16/9;display:block;border-radius:6px;background:#9aa3ab;touch-action:none}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-button,select,input{font:inherit;font-size:.86rem;padding:5px 10px;border-radius:7px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
+button,select,input{font:inherit;font-size:.86rem;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
 button{cursor:pointer}button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
 .f{display:grid;grid-template-columns:1fr 92px;gap:6px;align-items:center;font-size:.85rem;margin:3px 0}.f input{width:100%;text-align:right}
 .src{font-size:.72rem;color:var(--muted)}.note{color:var(--muted);font-size:.85rem}
@@ -51,7 +51,7 @@ table{border-collapse:collapse;width:100%;font-size:.84rem}td,th{padding:4px 6px
       <div class="f"><span>Paint</span><select id="paint"></select></div>
       <div class="f"><span>Paint colour</span><input type="color" id="hex" value="#69b5de"></div>
       <div class="f"><span>Metallic flake</span><input type="checkbox" id="metal" style="justify-self:end"></div>
-      <div style="font-size:.85rem;margin-top:4px">Mods (one per line)</div><textarea id="mods" rows="3" style="width:100%;font:inherit;font-size:.85rem;border-radius:7px;border:1px solid var(--line);background:var(--chip);color:var(--ink)"></textarea>
+      <div style="font-size:.85rem;margin-top:4px">Mods (one per line)</div><textarea id="mods" rows="3" style="width:100%;font:inherit;font-size:.85rem;border-radius:6px;border:1px solid var(--line);background:var(--chip);color:var(--ink)"></textarea>
       <div class="row" style="margin-top:8px"><button id="apply">Rebuild to these numbers</button><button id="reset">Template</button><button id="save">Download spec</button></div>
       <table id="meas" style="margin-top:10px"></table>
       <div class="note" style="margin-top:6px">The viewer rebuild is live. The cloud pipeline does the full rebuild and re-runs every gate from the same spec file: <span class="mono">run4 --owner spec.json</span>.</div>

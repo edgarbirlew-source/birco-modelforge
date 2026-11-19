@@ -59,6 +59,11 @@ try {
   ok(!/a\.active\{[^}]*--wm-blue/.test(shell.CSS) && !/mf-avatar\{[^}]*--wm-blue/.test(shell.CSS), 'v1.1: blue only on the wordmark');
   ok(shell.CSS.includes('h1,h2,h3{font-family:"Barlow Condensed"') && /family=Barlow\+Condensed:wght@600/.test(shell.FONTS_HREF) && /Montserrat:wght@[0-9;]*800/.test(shell.FONTS_HREF), 'v1.1: Barlow Condensed headings, Montserrat wordmark fonts loaded');
   ok(/IBM\+Plex\+Sans/.test(wbHtml), 'v1.1: body stays IBM Plex Sans');
+  // MF-D8: page-level v1.1 pass. No old orange or rounder corners left on any hosted page; phone buttons 42px; Plex fonts loaded by the shell.
+  for (const f of ['public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/mf-mobile.css']) {
+    const src = (await import('node:fs')).readFileSync(f, 'utf8');
+    ok(!/#(f97316|e08a4f|b4541a|c2410c|1a0d03)\b/i.test(src) && !/border-radius:\s*(7|8|10|12)px/.test(src), 'v1.1 page pass (orange #e8590c/#ff7a2e, 6px corners): ' + f); }
+  ok(/min-height:42px/.test(shell.CSS) && /IBM\+Plex\+Sans/.test(shell.FONTS_HREF) && /IBM\+Plex\+Mono/.test(shell.FONTS_HREF), 'v1.1: 42px phone buttons, IBM Plex Sans + Mono loaded by the shell');
   // read-only QC access (issue #72): public GETs, everything else still signed in
   const { createHash } = await import('node:crypto'); const { readFileSync } = await import('node:fs');
   const qc = JSON.parse(readFileSync('qc_public.json', 'utf8')).models;
