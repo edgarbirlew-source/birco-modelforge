@@ -62,6 +62,17 @@ try {
   r = await fetch(base + '/api/connect/v1/ask/summary', { method: 'POST', headers: { authorization: 'Bearer ' + A } }); ok(r.status === 405, 'ask API is read-only');
   r = await fetch(base + '/workbench/?from=pmiq', { redirect: 'manual' }); ok(r.status === 303, 'deep links still need the ModelForge sign-in');
   r = await fetch(base + '/api/connect/v1/connections', { headers: { cookie } }); const conns = await r.json(); ok(conns.length === 2, 'owner sees connections');
+  // MF-HUB2: Settings > Connections page (BIRCO-CONNECTIONS-SPEC-v1) for the signed-in owner.
+  ok(conns.every(c => typeof c.company_name === 'string' && c.company_name.length) && conns.some(c => c.company === 'demo-a' && c.company_name !== 'demo-a'), 'connections list carries the company name');
+  r = await fetch(base + '/settings/connections/', { redirect: 'manual' }); ok(r.status === 303, 'Connections page needs the ModelForge sign-in');
+  r = await fetch(base + '/settings/connections/', { headers: { cookie } }); const cxHtml = await r.text();
+  const { decodeText } = await import('./test-utils.mjs'); const cxText = decodeText(cxHtml.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ''));
+  ok(r.ok && cxText.includes("Your company connects its own accounts. You sign in on the service's own page and approve; ModelForge keeps a token you can cancel any time, never your password.") && cxText.includes('BIRCO products The rest of the BIRCO family.'), 'Connections page: spec wording for Your accounts and the BIRCO products group');
+  ok(['Connected', 'Not connected', 'Needs attention', 'Needs setup by BIRCO'].every(p => cxText.includes(p)) && cxHtml.includes('src="/mf-shell.js"') && /name="theme-color" content="#0F2437"/i.test(cxHtml), 'Connections page: four status pills, shell and theme-color');
+  ok(!/\b(simulated|Preview|prototype|Unlink|Linked)\b/.test(cxText) && !/\bLink\b/.test(cxText), 'Connections page: no words the spec keeps from customers');
+  { const vm = await import('node:vm'); const js = /<script>([\s\S]*?)<\/script>/.exec(cxHtml)[1]; const ctx = {}; vm.runInNewContext(js, ctx); const M = ctx.MF_CX;
+    ok(M.statusLine({ company: 'demo-a', company_name: 'Demo Yard', created: '2026-11-19T15:00:00Z' }) === 'Connected as Demo Yard · since Nov 19' && M.countLine(1) === '1 connected.', 'Connections card status line in spec words');
+    ok(cxHtml.includes("'/api/connect/v1/connections/disconnect?id='") && cxHtml.includes("'X-MF': '1'") && cxHtml.includes('Test connection'), 'Connections card: Disconnect (with app header) and Test connection'); }
   r = await fetch(base + '/api/connect/v1/connections/disconnect?id=' + conns.find(c => c.company === 'demo-b').id, { method: 'POST', headers: { cookie, 'X-MF': '1' } }); ok(r.ok, 'owner disconnects from ModelForge');
   r = await get(B, '/api/connect/v1/hub-card'); ok(r.status === 401, 'disconnected token stops working');
   r = await fetch(base + '/oauth/revoke', form({ token: A })); ok(r.ok, 'hub revokes');
@@ -69,5 +80,6 @@ try {
   const { loadScript } = await import('./test-utils.mjs'); const sh = (await loadScript('public/mf-shell.js')).__mfShellModel;
   ok(sh.fromHub('?from=pmiq', null) && sh.fromHub('?a=1&from=pmiq', null) && sh.fromHub('', '1') && !sh.fromHub('?from=pmiqx', null) && !sh.fromHub('', null), 'Back link shows only when opened from the hub');
   ok(sh.hubUrl('https://app.pontimaxassistant.com/x') === 'https://app.pontimaxassistant.com/' && sh.hubUrl('https://evil.example/') === HUB + '/', 'Back link goes only to a hub address');
+  ok(sh.SETTINGS_LINKS.Connections === '/settings/connections/' && sh.SETTINGS.includes('Connections'), 'Settings sheet opens Connections');
   console.log('connect: all checks passed');
 } finally { srv.kill(); }

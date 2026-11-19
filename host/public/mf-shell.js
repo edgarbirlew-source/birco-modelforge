@@ -17,6 +17,8 @@
   // Same order and words as the spec. Sections ModelForge does not have yet show "Coming soon".
   var SETTINGS = ['Company profile', 'Team & roles', 'Connections', 'Subscription', 'Privacy, terms & legal',
     'Help & support', 'About ModelForge', 'Data & export'];
+  // MF-HUB2: sections that exist link to their page; the rest show "Coming soon".
+  var SETTINGS_LINKS = { 'Connections': '/settings/connections/' };
   var PHONE_MAX = 850;
   var ACCENT = { light: '#e8590c', dark: '#ff7a2e', onLight: '#ffffff', onDark: '#1a0d04' };
   var HEADING_FONT = '"Barlow Condensed",system-ui,sans-serif';
@@ -58,6 +60,7 @@
     '.mf-sheet ul{list-style:none;margin:0;padding:0}',
     '.mf-sheet li{display:flex;justify-content:space-between;gap:8px;padding:12px 2px;border-bottom:1px solid #C0C6CC}',
     '.mf-sheet li small{color:#5f6268}',
+    '.mf-sheet .mf-set-link{color:inherit;font-weight:600;text-decoration:none}',
     '.mf-sheet .mf-close{float:right;border:1px solid #C0C6CC;background:transparent;border-radius:var(--mf-radius);padding:6px 10px;cursor:pointer}',
     '.mf-version{margin-top:16px;color:#5f6268;font-size:12px}',
     // MF-D8: page buttons follow the spec too: 6px corners everywhere, 42px tall at phone width.
@@ -116,7 +119,11 @@
     var rail = el('aside', { class: 'mf-rail' }, [nav]);
 
     var list = el('ul', {});
-    SETTINGS.forEach(function (s) { list.appendChild(el('li', {}, [el('span', { text: s }), el('small', { text: 'Coming soon' })])); });
+    SETTINGS.forEach(function (s) {
+      var to = SETTINGS_LINKS[s];
+      list.appendChild(to ? el('li', {}, [el('a', { href: to, class: 'mf-set-link', text: s }), el('small', { text: 'Open' })])
+        : el('li', {}, [el('span', { text: s }), el('small', { text: 'Coming soon' })]));
+    });
     var close = el('button', { type: 'button', class: 'mf-close', text: 'Close' });
     var sheet = el('div', { class: 'mf-sheet', hidden: '', role: 'dialog', 'aria-label': 'Settings' },
       [el('div', { class: 'mf-sheet-in' }, [close, el('h2', { text: 'Settings' }), list, el('div', { class: 'mf-version', text: version() })])]);
@@ -129,6 +136,6 @@
     document.body.appendChild(sheet);
     document.body.classList.add('mf-shelled');
   }
-  window.__mfShellModel = { TABS: TABS, SETTINGS: SETTINGS, PHONE_MAX: PHONE_MAX, ACCENT: ACCENT, HEADING_FONT: HEADING_FONT, FONTS_HREF: FONTS_HREF, CSS: CSS, activeHref: activeHref, fromHub: fromHub, hubUrl: hubUrl };
+  window.__mfShellModel = { TABS: TABS, SETTINGS: SETTINGS, SETTINGS_LINKS: SETTINGS_LINKS, PHONE_MAX: PHONE_MAX, ACCENT: ACCENT, HEADING_FONT: HEADING_FONT, FONTS_HREF: FONTS_HREF, CSS: CSS, activeHref: activeHref, fromHub: fromHub, hubUrl: hubUrl };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();

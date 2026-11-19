@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Connections · ModelForge</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#0F2437"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ModelForge">
+<style>
+/* BIRCO-DESIGN-SPEC-v1.1 (PontiMax tokens) + BIRCO-CONNECTIONS-SPEC-v1 card layout. */
+:root{--bg:#e9edf2;--panel:#fff;--panel2:#f3f5f8;--ink:#0f1d2e;--mute:#566579;--line:#d3dae4;--accent:#e8590c;--on-accent:#ffffff;--navy:#0F2437;--ok:#1d7a4c;--okbg:#e3f4ea;--grey:#5f6b7a;--greybg:#e8ecf1;--amber:#8a5a00;--amberbg:#fdf0d5;--bad:#c42b2b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a131e;--panel:#111d2b;--panel2:#172638;--ink:#e3eaf3;--mute:#93a3b8;--line:#253850;--accent:#ff7a2e;--on-accent:#1a0d04;--navy:#070f19;--ok:#4cc38a;--okbg:#12301f;--grey:#93a3b8;--greybg:#172638;--amber:#f2b84b;--amberbg:#33270f;--bad:#ff6b6b}}
+:root[data-theme="dark"]{--bg:#0a131e;--panel:#111d2b;--panel2:#172638;--ink:#e3eaf3;--mute:#93a3b8;--line:#253850;--accent:#ff7a2e;--on-accent:#1a0d04;--navy:#070f19;--ok:#4cc38a;--okbg:#12301f;--grey:#93a3b8;--greybg:#172638;--amber:#f2b84b;--amberbg:#33270f;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px}
+.crumb{font-size:13px;color:var(--mute);margin:0 0 4px}.crumb a{color:var(--mute)}
+h1{font:600 26px/1.1 "Barlow Condensed",system-ui,sans-serif;margin:4px 0 12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:18px}
+.panel h2{font:600 18px/1.2 "Barlow Condensed",system-ui,sans-serif;margin:0 0 6px}.panel p{margin:0 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-block;font:600 12px/1 "IBM Plex Sans",system-ui,sans-serif;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.pill.ok{color:var(--ok);background:var(--okbg)}.pill.off{color:var(--grey);background:var(--greybg)}.pill.warn{color:var(--amber);background:var(--amberbg)}
+.group{margin:0 0 18px}.group h3{font:600 13px/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+.group>p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:10px}
+.top{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:start}
+.mark{width:40px;height:40px;border-radius:6px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 14px "IBM Plex Mono",monospace}
+.name{font-weight:600}.covers{color:var(--mute);font-size:13px}
+.does{margin:10px 0 4px}.status{color:var(--mute);font-size:14px;margin:0 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button,.btn{font:600 14px "IBM Plex Sans",system-ui,sans-serif;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button.danger{color:var(--bad)}button[disabled]{opacity:.5}
+.msg{font-size:14px;margin-top:8px;min-height:1.2em}
+@media (max-width:850px){button,.btn{min-height:42px}}
+</style></head><body>
+<div class="wrap">
+<p class="crumb"><a href="/workbench/">ModelForge</a> › Settings</p>
+<h1>Connections</h1>
+<div class="panel" id="accounts">
+<h2>Your accounts</h2>
+<p id="lead">Your company connects its own accounts. You sign in on the service's own page and approve; ModelForge keeps a token you can cancel any time, never your password. <span id="count">0 connected.</span></p>
+<div class="legend"><span class="pill ok">Connected</span><span class="pill off">Not connected</span><span class="pill warn">Needs attention</span><span class="pill warn">Needs setup by BIRCO</span></div>
+</div>
+<div class="group">
+<h3>BIRCO products</h3>
+<p>The rest of the BIRCO family.</p>
+<div id="cards"></div>
+</div>
+</div>
+<script>
+// Settings › Connections (MF-HUB2). Reads the signed-in owner's hub links and lets the owner disconnect them.
+// One service = one card. ModelForge's only outside link today is PontiMax Assistant IQ (BIRCO-APPLINK-HUB v1).
+var MF_CX = (function () {
+  var SERVICE = { mark: 'PA', name: 'PontiMax Assistant IQ', covers: 'Models, components and quantities, read only',
+    does: 'PontiMax Assistant IQ shows your ModelForge models on its hub and answers questions about them.' };
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function since(iso) { var d = new Date(iso); return isNaN(d) ? '' : MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate(); }
+  function statusLine(c) { var s = since(c.created); return 'Connected as ' + (c.company_name || c.company) + (s ? ' · since ' + s : ''); }
+  function countLine(n) { return n + ' connected.'; }
+  return { SERVICE: SERVICE, since: since, statusLine: statusLine, countLine: countLine };
+})();
+if (typeof document !== 'undefined' && document.getElementById) (function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function card(pill, pillCls, status, buttons) {
+    var S = MF_CX.SERVICE, c = el('div', 'card'), top = el('div', 'top'), mid = el('div');
+    top.appendChild(el('div', 'mark', S.mark)); mid.appendChild(el('div', 'name', S.name)); mid.appendChild(el('div', 'covers', S.covers));
+    top.appendChild(mid); top.appendChild(el('span', 'pill ' + pillCls, pill)); c.appendChild(top);
+    c.appendChild(el('p', 'does', S.does)); c.appendChild(el('p', 'status', status));
+    var b = el('div', 'btns'); buttons.forEach(function (x) { b.appendChild(x); }); c.appendChild(b);
+    var m = el('div', 'msg'); m.setAttribute('role', 'status'); c.appendChild(m); c._msg = m; return c;
+  }
+  function render(list) {
+    var box = $('cards'); box.textContent = '';
+    $('count').textContent = MF_CX.countLine(list.length);
+    if (!list.length) {
+      var open = el('a', 'btn primary', 'Connect'); open.href = 'https://pm-assistant-iq-production.up.railway.app/'; open.target = '_blank'; open.rel = 'noopener';
+      var c0 = card('Not connected', 'off', 'Not connected', [open]);
+      c0.appendChild(el('p', 'covers', 'Connect opens PontiMax Assistant IQ. Press Connect next to ModelForge there and approve here.'));
+      box.appendChild(c0); return;
+    }
+    list.forEach(function (cx) {
+      var dis = el('button', 'danger', 'Disconnect'), test = el('button', '', 'Test connection');
+      dis.type = test.type = 'button';
+      var c = card('Connected', 'ok', MF_CX.statusLine(cx), [dis, test]);
+      dis.onclick = async function () {
+        if (!dis.dataset.armed) { dis.dataset.armed = '1'; dis.textContent = 'Tap again to disconnect'; return; }
+        dis.disabled = true;
+        var r = await fetch('/api/connect/v1/connections/disconnect?id=' + encodeURIComponent(cx.id), { method: 'POST', headers: { 'X-MF': '1' } }).catch(function () { return null; });
+        if (r && r.ok) load(); else { dis.disabled = false; c._msg.textContent = 'Could not disconnect. Try again.'; }
+      };
+      test.onclick = async function () {
+        test.disabled = true; c._msg.textContent = 'Checking…';
+        var r = await fetch('/api/connect/v1/connections', { cache: 'no-store' }).catch(function () { return null; });
+        var l = r && r.ok ? await r.json() : null; test.disabled = false;
+        c._msg.textContent = l && l.some(function (x) { return x.id === cx.id; }) ? 'Working. PontiMax Assistant IQ can read ModelForge.' : 'Not working. Disconnect, then connect again from PontiMax Assistant IQ.';
+      };
+      box.appendChild(c);
+    });
+  }
+  async function load() {
+    var r = await fetch('/api/connect/v1/connections', { cache: 'no-store' }).catch(function () { return null; });
+    if (r && r.status === 401) { location.href = '/login'; return; }
+    if (!r || !r.ok) { $('cards').textContent = 'Could not load connections. Pull to refresh.'; return; }
+    render(await r.json());
+  }
+  load();
+})();
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});
+</script><script src="/mf-shell.js" defer></script></body></html>
