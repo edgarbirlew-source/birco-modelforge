@@ -183,7 +183,7 @@ export async function handleConnect(req, res, url, { authed }) {
   // Owner's Integrations list (signed-in ModelForge owner): see and disconnect hub links.
   if (p === '/api/connect/v1/connections' && req.method === 'GET') {
     if (!authed(req)) return json(res, 401, { error: 'signed out' }), true;
-    const db = load(); return json(res, 200, Object.values(db.tokens).map(t => ({ id: t.id, company: t.company, client: db.clients[t.client_id]?.client_name || 'unknown', scope: t.scope, created: t.created }))), true;
+    const db = load(), names = Object.fromEntries(companies().map(x => [x.id, x.name])); return json(res, 200, Object.values(db.tokens).map(t => ({ id: t.id, company: t.company, company_name: names[t.company] || t.company, client: db.clients[t.client_id]?.client_name || 'unknown', scope: t.scope, created: t.created }))), true;
   }
   if (p === '/api/connect/v1/connections/disconnect' && req.method === 'POST') {
     if (!authed(req)) return json(res, 401, { error: 'signed out' }), true;
