@@ -2,12 +2,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#f4f3ef;--panel:#ffffff;--ink:#1d1f22;--muted:#5f6268;--line:#d9d7d0;--accent:#e8590c;--chip:#ecebe6;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--panel:#1d2024;--ink:#e9e7e2;--muted:#a3a6ab;--line:#33373d;--accent:#ff7a2e;--chip:#272a2f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#15171a;--panel:#1d2024;--ink:#e9e7e2;--muted:#a3a6ab;--line:#33373d;--accent:#ff7a2e;--chip:#272a2f;color-scheme:dark}
+:root{--bg:#e9edf2;--panel:#ffffff;--ink:#0f1d2e;--muted:#566579;--line:#d3dae4;--accent:#e8590c;--chip:#f4f6f9;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a131e;--panel:#111d2b;--ink:#e3eaf3;--muted:#93a3b8;--line:#253850;--accent:#ff7a2e;--chip:#172638;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a131e;--panel:#111d2b;--ink:#e3eaf3;--muted:#93a3b8;--line:#253850;--accent:#ff7a2e;--chip:#172638;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
-nav{position:sticky;top:0;z-index:5;display:flex;gap:4px;align-items:center;padding:8px 16px;background:#15171a;overflow-x:auto;white-space:nowrap}
-nav a{color:#e9e7e2;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px}nav a.on{color:var(--mf-on-accent,#fff);background:var(--mf-accent,#e8590c)}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:4px;align-items:center;padding:8px 16px;background:#0a131e;overflow-x:auto;white-space:nowrap}
+nav a{color:#e3eaf3;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px}nav a.on{color:var(--mf-on-accent,#fff);background:var(--mf-accent,#e8590c)}
 .wrap{max-width:1320px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:16px}
 h1{font-size:1.45rem;margin:0}h2{font-size:1.05rem;margin:0 0 8px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px}@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -77,7 +77,7 @@ const TEMPLATE = {length:164.5,width:70.0,height:40.5,wheelbase:95.0,track_front
 const LABEL = {length:'Length',width:'Width',height:'Height',wheelbase:'Wheelbase',track_front:'Track front',track_rear:'Track rear',ride_height_change:'Ride height change (+ up)',
   tyre_front_od:'Front tyre diameter',tyre_front_width:'Front tyre width',tyre_rear_od:'Rear tyre diameter',tyre_rear_width:'Rear tyre width'};
 const PAINTS = {gulf_livery:['Gulf livery (from the photos)',null,false],gulf_blue_solid:['Gulf powder blue, solid','#69b3db',false],ford_ss_blue:['Guardsman-style blue, solid','#1d3f8c',false],
-  ford_gt_heritage_red:['Heritage red, solid','#b3121b',false],ford_liquid_blue_metallic:['Liquid blue metallic','#1e4fa8',true],silver_metallic:['Silver metallic','#b9bcc0',true],black_solid:['Black, solid','#141416',false],custom:['Custom colour',null,false]};
+  ford_gt_heritage_red:['Heritage red, solid','#b3121b',false],ford_liquid_blue_metallic:['Liquid blue metallic','#1e4fa8',true],silver_metallic:['Silver metallic','#b9bcc0',true],black_solid:['Black, solid','#070f19',false],custom:['Custom colour',null,false]};
 const X_TAIL=-79.6, X_NOSE=84.9;
 const PHOTOS=['01_front','02_front_left','03_left','04_rear_left','05_rear','06_rear_right','07_right_v2','08_front_right'];
 
