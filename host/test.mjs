@@ -63,6 +63,10 @@ try {
   for (const f of ['public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/mf-mobile.css']) {
     const src = (await import('node:fs')).readFileSync(f, 'utf8');
     ok(!/#(f97316|e08a4f|b4541a|c2410c|1a0d03)\b/i.test(src) && !/border-radius:\s*(7|8|10|12)px/.test(src), 'v1.1 page pass (orange #e8590c/#ff7a2e, 6px corners): ' + f); }
+  // MF-D9: PontiMax surface tokens (dark bg #0a131e, surface #111d2b, line #253850) on every hosted page; old grey surfaces gone.
+  for (const f of ['public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/mf-mobile.css']) {
+    const src = (await import('node:fs')).readFileSync(f, 'utf8');
+    ok((f.endsWith('.css') || (/#0a131e/i.test(src) && /#111d2b/i.test(src) && /#253850/i.test(src))) && !/#(15171a|16171a|101215|1d2024|181b20|33373d|2a2f36|f4f3ef|d9d7d0|202328)\b/i.test(src), 'v1.1 PontiMax surfaces: ' + f); }
   ok(/min-height:42px/.test(shell.CSS) && /IBM\+Plex\+Sans/.test(shell.FONTS_HREF) && /IBM\+Plex\+Mono/.test(shell.FONTS_HREF), 'v1.1: 42px phone buttons, IBM Plex Sans + Mono loaded by the shell');
   // read-only QC access (issue #72): public GETs, everything else still signed in
   const { createHash } = await import('node:crypto'); const { readFileSync } = await import('node:fs');

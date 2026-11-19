@@ -1,9 +1,9 @@
 <!doctype html><html><head><meta charset=utf8><title>ModelForge</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#0F2437"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ModelForge"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<nav style="position:sticky;top:0;z-index:50;display:flex;gap:4px;white-space:nowrap;overflow-x:auto;align-items:center;padding:8px max(12px,env(safe-area-inset-left,0px));background:#15171a;font:14px system-ui,sans-serif"><img src="/icons/icon-192.png" alt="" width="24" height="24" style="border-radius:6px;margin-right:4px"><a href="/workbench/" style="color:#e9e7e2;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">F-350</a><a href="/workbench/gt40.html" style="color:#e9e7e2;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">GT40 photoreal</a><a href="/generator/" style="color:var(--mf-on-accent,#fff);background:var(--mf-accent,#e8590c);padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">Generator</a><a href="/uploads/" style="color:#e9e7e2;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">Uploads</a><a href="/status/" style="color:#e9e7e2;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">Status</a></nav>
+<nav style="position:sticky;top:0;z-index:50;display:flex;gap:4px;white-space:nowrap;overflow-x:auto;align-items:center;padding:8px max(12px,env(safe-area-inset-left,0px));background:#0a131e;font:14px system-ui,sans-serif"><img src="/icons/icon-192.png" alt="" width="24" height="24" style="border-radius:6px;margin-right:4px"><a href="/workbench/" style="color:#e3eaf3;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">F-350</a><a href="/workbench/gt40.html" style="color:#e3eaf3;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">GT40 photoreal</a><a href="/generator/" style="color:var(--mf-on-accent,#fff);background:var(--mf-accent,#e8590c);padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">Generator</a><a href="/uploads/" style="color:#e3eaf3;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">Uploads</a><a href="/status/" style="color:#e3eaf3;background:transparent;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600">Status</a></nav>
 <style>
-:root{--bg:#f4f3ef;--panel:#ffffff;--ink:#1d1f22;--mute:#5d6168;--line:#d9d7d0;--accent:#e8590c;--accent-ink:#fff;--ok:#2f7d32;--warn:#a15c00;--bad:#b42318;--view:#e9e7e1;--chip:#efede7}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--panel:#1d2024;--ink:#e9e7e2;--mute:#a3a7ad;--line:#33373d;--accent:#ff7a2e;--accent-ink:#1a0d04;--ok:#6cc070;--warn:#e0a03a;--bad:#f0645a;--view:#202328;--chip:#272a2f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#15171a;--panel:#1d2024;--ink:#e9e7e2;--mute:#a3a7ad;--line:#33373d;--accent:#ff7a2e;--accent-ink:#1a0d04;--ok:#6cc070;--warn:#e0a03a;--bad:#f0645a;--view:#202328;--chip:#272a2f;color-scheme:dark}
+:root{--bg:#e9edf2;--panel:#ffffff;--ink:#0f1d2e;--mute:#566579;--line:#d3dae4;--accent:#e8590c;--accent-ink:#fff;--ok:#1d7a4c;--warn:#a86a10;--bad:#c42b2b;--view:#e3eaf3;--chip:#f4f6f9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a131e;--panel:#111d2b;--ink:#e3eaf3;--mute:#93a3b8;--line:#253850;--accent:#ff7a2e;--accent-ink:#1a0d04;--ok:#4cc38a;--warn:#e2a640;--bad:#ff6b6b;--view:#172638;--chip:#172638;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a131e;--panel:#111d2b;--ink:#e3eaf3;--mute:#93a3b8;--line:#253850;--accent:#ff7a2e;--accent-ink:#1a0d04;--ok:#4cc38a;--warn:#e2a640;--bad:#ff6b6b;--view:#172638;--chip:#172638;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:14px/1.5 "IBM Plex Sans",system-ui,sans-serif;margin:0}
 .wrap{max-width:1280px;margin:0 auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -84,7 +84,7 @@ th{color:var(--mute);font-weight:500}
         <div class="row" style="justify-content:space-between;margin-bottom:8px">
           <div class="row"><button id="mGen" class="on">Generated</button><button id="mParts">Parts</button><button id="mG3">G3 (hand-built)</button><button id="mBoth">Overlay with G3</button></div>
           <div class="row"><button id="mClay">Clay</button><button id="mWire">Wire</button><button id="mSpin" class="on">Spin</button><button id="exp">Export GLB</button></div>
-          <div class="row paintrow" id="paintRow" hidden><span class="note">Paint</span><input type="color" id="pCol" value="#16171a" aria-label="Paint colour"><span id="pSw"></span><span class="note">Finish</span><span id="pFin"></span></div>
+          <div class="row paintrow" id="paintRow" hidden><span class="note">Paint</span><input type="color" id="pCol" value="#0a131e" aria-label="Paint colour"><span id="pSw"></span><span class="note">Finish</span><span id="pFin"></span></div>
         </div>
         <div id="view"><div class="badge" id="badge">Loading…</div><div class="badge unk" id="unk"></div></div>
         <div style="margin-top:10px"><h2>Parts</h2><div class="parts" id="parts"><span class="note">Pick a model with parts.</span></div>
@@ -143,7 +143,7 @@ window.__mfview = { camera, controls }; // test hook: lets automated checks set 
 window.__mfView = { camera, controls, baseAspect: 4 / 3, reset: () => frame(root) }; // hosted app: phone controls (mf-mobile.js)
 function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 new ResizeObserver(resize).observe(view); resize();
-function bg() { scene.background = new THREE.Color(css('--view') || '#e9e7e1'); }
+function bg() { scene.background = new THREE.Color(css('--view') || '#e3eaf3'); }
 bg(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', bg);
 (function loop() { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
 function frame(obj) {
@@ -192,10 +192,10 @@ $('mWire').onclick = () => { wire = !wire; $('mWire').classList.toggle('on', wir
 $('mSpin').onclick = () => { controls.autoRotate = !controls.autoRotate; $('mSpin').classList.toggle('on', controls.autoRotate); };
 
 // ---------- paint colour and finish (models that carry a separate "car_paint" material) ----------
-const SWATCHES = [['Agate Black', '#16171a'], ['Oxford White', '#e9e9e4'], ['Iconic Silver', '#a9adb1'], ['Carbonized Gray', '#4a4d52'], ['Rapid Red', '#8e1418'], ['Antimatter Blue', '#1d2a44'], ['Avalanche', '#c9c6bd']];
+const SWATCHES = [['Agate Black', '#0a131e'], ['Oxford White', '#f4f6f9'], ['Iconic Silver', '#a9adb1'], ['Carbonized Gray', '#4a4d52'], ['Rapid Red', '#8e1418'], ['Antimatter Blue', '#1d2a44'], ['Avalanche', '#c9c6bd']];
 const FINISHES = { Gloss: { metalness: 0.05, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.03 }, Metallic: { metalness: 0.65, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.04 },
   Satin: { metalness: 0.25, roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.35 }, Matte: { metalness: 0.0, roughness: 0.88, clearcoat: 0, clearcoatRoughness: 0.5 } };
-let paint = { color: '#16171a', finish: 'Gloss' };
+let paint = { color: '#0a131e', finish: 'Gloss' };
 function applyPaint() {
   let found = false;
   root.traverse(o => { if (!o.isMesh || o.userData.orig?.name !== 'car_paint' || clay) return; found = true;
