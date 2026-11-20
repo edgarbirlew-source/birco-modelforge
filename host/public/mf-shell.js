@@ -18,7 +18,7 @@
   var SETTINGS = ['Company profile', 'Team & roles', 'Connections', 'Subscription', 'Privacy, terms & legal',
     'Help & support', 'About ModelForge', 'Data & export'];
   // MF-HUB2: sections that exist link to their page; the rest show "Coming soon".
-  var SETTINGS_LINKS = { 'Connections': '/settings/connections/', 'About ModelForge': '/settings/#about' }; // MF-D2
+  var SETTINGS_LINKS = { 'Connections': '/settings/connections/', 'Help & support': '/settings/help/', 'About ModelForge': '/settings/#about' }; // MF-D2, MF-D2b
   var PHONE_MAX = 850;
   var ACCENT = { light: '#e8590c', dark: '#ff7a2e', onLight: '#ffffff', onDark: '#1a0d04' };
   var HEADING_FONT = '"Barlow Condensed",system-ui,sans-serif';

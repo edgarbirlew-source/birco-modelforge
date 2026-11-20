@@ -61,11 +61,11 @@ try {
   ok(shell.CSS.includes('h1,h2,h3{font-family:"Barlow Condensed"') && /family=Barlow\+Condensed:wght@600/.test(shell.FONTS_HREF) && /Montserrat:wght@[0-9;]*800/.test(shell.FONTS_HREF), 'v1.1: Barlow Condensed headings, Montserrat wordmark fonts loaded');
   ok(/IBM\+Plex\+Sans/.test(wbHtml), 'v1.1: body stays IBM Plex Sans');
   // MF-D8: page-level v1.1 pass. No old orange or rounder corners left on any hosted page; phone buttons 42px; Plex fonts loaded by the shell.
-  for (const f of ['public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/settings/connections/index.html', 'public/settings/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/mf-mobile.css']) {
+  for (const f of ['public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/settings/connections/index.html', 'public/settings/index.html', 'public/settings/help/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/mf-mobile.css']) {
     const src = (await import('node:fs')).readFileSync(f, 'utf8');
     ok(!/#(f97316|e08a4f|b4541a|c2410c|1a0d03)\b/i.test(src) && !/border-radius:\s*(7|8|10|12)px/.test(src), 'v1.1 page pass (orange #e8590c/#ff7a2e, 6px corners): ' + f); }
   // MF-D9: PontiMax surface tokens (dark bg #0a131e, surface #111d2b, line #253850) on every hosted page; old grey surfaces gone.
-  for (const f of ['public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/settings/connections/index.html', 'public/settings/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/mf-mobile.css']) {
+  for (const f of ['public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/settings/connections/index.html', 'public/settings/index.html', 'public/settings/help/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/mf-mobile.css']) {
     const src = (await import('node:fs')).readFileSync(f, 'utf8');
     ok((f.endsWith('.css') || (/#0a131e/i.test(src) && /#111d2b/i.test(src) && /#253850/i.test(src))) && !/#(15171a|16171a|101215|1d2024|181b20|33373d|2a2f36|f4f3ef|d9d7d0|202328)\b/i.test(src), 'v1.1 PontiMax surfaces: ' + f); }
   ok(/min-height:42px/.test(shell.CSS) && /IBM\+Plex\+Sans/.test(shell.FONTS_HREF) && /IBM\+Plex\+Mono/.test(shell.FONTS_HREF), 'v1.1: 42px phone buttons, IBM Plex Sans + Mono loaded by the shell');
@@ -81,6 +81,11 @@ try {
     const vm = await import('node:vm'); const ctx = {}; vm.runInNewContext(/<script>([\s\S]*?)<\/script>/.exec(h)[1], ctx);
     ok(ctx.MF_ABOUT.commit({ commit: 'f0f52ad' }) === 'web f0f52ad' && ctx.MF_ABOUT.commit({ commit: null }) === 'web (local build)' && ctx.MF_ABOUT.when('2026-11-20T12:30:00Z') === 'Nov 20, 2026', 'About stamp in plain words'); }
   ok(shell.SETTINGS_LINKS['About ModelForge'] === '/settings/#about' && shell.SETTINGS_LINKS.Connections === '/settings/connections/', 'Settings sheet opens About and Connections');
+  // MF-D2b: Help & support page, signed-in only, linked from Settings and the gear sheet.
+  r = await fetch(base + '/settings/help/', { redirect: 'manual' }); ok(r.status === 303, 'Help page needs sign-in');
+  r = await fetch(base + '/settings/help/', { headers: { cookie } }); { const h = await r.text(); const words = h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
+    ok(r.ok && h.includes('src="/mf-shell.js"') && /name="theme-color" content="#0F2437"/i.test(h) && ['id="sign-in"', 'id="upload"', 'id="open-model"', 'Choose photos or files', 'Ask the ModelForge owner', 'href="/uploads/"', 'href="/workbench/"'].every(x => h.includes(x)) && !/\b(Preview|prototype|simulated)\b/.test(words), 'Help page: sign in, upload, open a model, in the standard look'); }
+  r = await fetch(base + '/settings/', { headers: { cookie } }); ok((await r.text()).includes('href="/settings/help/"') && shell.SETTINGS_LINKS['Help & support'] === '/settings/help/', 'Settings and the gear sheet open Help & support');
   // read-only QC access (issue #72): public GETs, everything else still signed in
   const { createHash } = await import('node:crypto'); const { readFileSync } = await import('node:fs');
   const qc = JSON.parse(readFileSync('qc_public.json', 'utf8')).models;

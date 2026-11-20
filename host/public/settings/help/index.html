@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Help &amp; support · ModelForge</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#0F2437"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ModelForge">
+<style>
+/* BIRCO-DESIGN-SPEC-v1.1 (PontiMax tokens). MF-D2b: Help & support page. */
+:root{--bg:#e9edf2;--panel:#fff;--panel2:#f3f5f8;--ink:#0f1d2e;--mute:#566579;--line:#d3dae4;--accent:#e8590c;--on-accent:#ffffff;--navy:#0F2437}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a131e;--panel:#111d2b;--panel2:#172638;--ink:#e3eaf3;--mute:#93a3b8;--line:#253850;--accent:#ff7a2e;--on-accent:#1a0d04;--navy:#070f19}}
+:root[data-theme="dark"]{--bg:#0a131e;--panel:#111d2b;--panel2:#172638;--ink:#e3eaf3;--mute:#93a3b8;--line:#253850;--accent:#ff7a2e;--on-accent:#1a0d04;--navy:#070f19}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px}
+.crumb{font-size:13px;color:var(--mute);margin:0 0 4px}.crumb a{color:var(--mute)}
+h1{font:600 26px/1.1 "Barlow Condensed",system-ui,sans-serif;margin:4px 0 12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 14px 6px;margin-bottom:18px}
+.panel h2{font:600 18px/1.2 "Barlow Condensed",system-ui,sans-serif;margin:10px 0 6px}
+ol{margin:0 0 10px;padding-left:22px}li{margin:0 0 6px}
+p{margin:0 0 10px}
+.btn{font:600 14px "IBM Plex Sans",system-ui,sans-serif;border-radius:6px;border:0;background:var(--accent);color:var(--on-accent);padding:9px 14px;text-decoration:none;display:inline-flex;align-items:center;margin:2px 0 10px}
+@media (max-width:850px){.btn{min-height:42px}}
+</style></head><body>
+<div class="wrap">
+<p class="crumb"><a href="/workbench/">ModelForge</a> › <a href="/settings/">Settings</a> › Help &amp; support</p>
+<h1>Help &amp; support</h1>
+<div class="panel" id="sign-in">
+<h2>Sign in</h2>
+<ol><li>Open ModelForge and type the ModelForge password.</li><li>Tap <b>Sign in</b>. You stay signed in on this device for 180 days.</li><li>To sign out, open Settings and tap <b>Sign out</b>.</li></ol>
+<p>Forgot the password? Ask the ModelForge owner.</p>
+</div>
+<div class="panel" id="upload">
+<h2>Add photos or files</h2>
+<ol><li>Tap <b>Uploads</b> in the tab bar.</li><li>Tap <b>Choose photos or files</b> and pick them. Files up to 200 MB each.</li><li>Add a short note, like which side of the vehicle the photo shows.</li></ol>
+<a class="btn" href="/uploads/">Open Uploads</a>
+</div>
+<div class="panel" id="open-model">
+<h2>Open a model</h2>
+<ol><li>Tap <b>Workbench</b> or <b>GT40</b> in the tab bar.</li><li>Pick a model from the list at the top.</li><li>Drag with one finger to turn it. Pinch to zoom.</li></ol>
+<p><b>Status</b> shows which models passed every check and are ready to view.</p>
+<a class="btn" href="/workbench/">Open Workbench</a>
+</div>
+<div class="panel" id="contact">
+<h2>Still stuck?</h2>
+<p>Ask the ModelForge owner. Say which page you were on and what you tapped.</p>
+</div>
+<p class="crumb">ModelForge · a BIRCO, Inc. product</p>
+</div>
+<script>if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});</script><script src="/mf-shell.js" defer></script></body></html>
