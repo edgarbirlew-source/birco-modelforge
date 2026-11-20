@@ -1,0 +1,53 @@
+{
+  "viewport": "390x844@2x",
+  "pages": [
+    {
+      "path": "/login",
+      "finalUrl": "/login",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "file": "login.png"
+    },
+    {
+      "path": "/workbench/",
+      "finalUrl": "/workbench/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "file": "workbench.png"
+    },
+    {
+      "path": "/uploads/",
+      "finalUrl": "/uploads/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "file": "uploads.png"
+    },
+    {
+      "path": "/settings/",
+      "finalUrl": "/settings/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "file": "settings.png"
+    },
+    {
+      "path": "/settings/connections/",
+      "finalUrl": "/settings/connections/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "file": "settings-connections.png"
+    },
+    {
+      "path": "/status/",
+      "finalUrl": "/status/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "file": "status.png"
+    }
+  ]
+}
