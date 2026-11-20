@@ -42,6 +42,14 @@
       "file": "settings-connections.png"
     },
     {
+      "path": "/settings/help/",
+      "finalUrl": "/settings/help/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "file": "settings-help.png"
+    },
+    {
       "path": "/status/",
       "finalUrl": "/status/",
       "status": 200,
