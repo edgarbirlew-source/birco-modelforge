@@ -5,3 +5,4 @@ node_modules
 recon/.spend_ledger.json
 out/
 .cache/
+host/screenshots-out/
