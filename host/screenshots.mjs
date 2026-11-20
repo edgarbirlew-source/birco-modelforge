@@ -1,0 +1,52 @@
+// MF-D7d phone screenshots: node screenshots.mjs (needs the playwright package and its Chromium).
+// Starts this server on a spare port with a throwaway test password (never a real one), signs in,
+// and saves a 390px-wide screenshot of each page to screenshots-out/, plus summary.json.
+// Fails only when a page does not load (HTTP error) or scrolls sideways at phone width.
+import { spawn } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { chromium } from 'playwright';
+
+const OUT = process.env.MF_SHOT_DIR || 'screenshots-out';
+mkdirSync(OUT, { recursive: true });
+const PAGES = ['/login', '/workbench/', '/uploads/', '/settings/', '/settings/connections/', '/status/'];
+const port = 19080 + Math.floor(Math.random() * 1000), base = `http://127.0.0.1:${port}`;
+const srv = spawn(process.execPath, ['server.mjs'], {
+  env: { ...process.env, PORT: String(port), MF_PASSWORD: 'ci-throwaway-pass', MF_INBOX_KEY: 'ci-inbox-key', MF_UPLOAD_DIR: mkdtempSync(join(tmpdir(), 'mf-shots-')) },
+  stdio: 'inherit',
+});
+const stop = code => { srv.kill(); process.exit(code); };
+for (let i = 0; i < 50; i++) { try { if ((await fetch(base + '/healthz')).ok) break; } catch {} await new Promise(r => setTimeout(r, 200)); }
+
+const browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+const page = await ctx.newPage();
+const summary = [];
+let failed = false;
+const shoot = async (path, name) => {
+  const errors = [];
+  const onErr = e => errors.push(String(e.message || e).slice(0, 200));
+  page.on('pageerror', onErr);
+  const res = await page.goto(base + path, { waitUntil: 'load', timeout: 30000 });
+  await page.waitForTimeout(1200); // let the shell script and any 3D viewer settle
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  const file = `${name}.png`;
+  await page.screenshot({ path: join(OUT, file), fullPage: true });
+  page.off('pageerror', onErr);
+  const row = { path, finalUrl: page.url().replace(base, ''), status: res ? res.status() : null, sidewaysScrollPx: overflow, scriptErrors: errors, file };
+  const bad = !res || res.status() >= 400 || overflow > 1;
+  if (bad) failed = true;
+  console.log(bad ? 'FAIL' : 'ok', JSON.stringify(row));
+  summary.push(row);
+};
+try {
+  await shoot('/login', 'login');
+  await page.fill('input[name="password"]', 'ci-throwaway-pass');
+  await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.press('input[name="password"]', 'Enter')]);
+  if (page.url().endsWith('/login')) { console.error('FAIL sign-in with the test password did not work'); failed = true; }
+  for (const p of PAGES.slice(1)) await shoot(p, p.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home');
+} catch (e) { console.error('FAIL', e); failed = true; }
+writeFileSync(join(OUT, 'summary.json'), JSON.stringify({ viewport: '390x844@2x', pages: summary }, null, 2));
+await browser.close();
+stop(failed ? 1 : 0);

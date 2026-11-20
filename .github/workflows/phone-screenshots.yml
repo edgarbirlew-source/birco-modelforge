@@ -1,0 +1,32 @@
+name: phone-screenshots (390px, signed in with a throwaway test password)
+
+# MF-D7d: saves phone-width screenshots of the signed-in pages as a build artifact on every PR and on main,
+# so the look can be checked without a real password. Fails if a page errors or scrolls sideways at 390px.
+on:
+  pull_request: {}
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  phone-screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install --no-save --no-package-lock playwright@1.48.2
+        working-directory: host
+      - run: npx playwright install --with-deps chromium
+        working-directory: host
+      - run: node screenshots.mjs
+        working-directory: host
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: modelforge-phone-screenshots
+          path: host/screenshots-out/
+          retention-days: 14
