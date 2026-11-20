@@ -13,6 +13,7 @@ try {
   r = await fetch(base + '/workbench/data/candidate_c9.glb', { redirect: 'manual' }); ok(r.status === 303, 'models need sign-in');
   r = await fetch(base + '/manifest.webmanifest'); ok(r.ok && (await r.json()).short_name === 'ModelForge', 'manifest is public');
   r = await fetch(base + '/icons/icon-192.png'); ok(r.ok, 'icon is public');
+  r = await fetch(base + '/login'); { const h = await r.text(); ok(r.ok && h.includes('"Barlow Condensed"') && h.includes('"IBM Plex Sans"') && h.includes('#ff7a2e') && h.includes('#e8590c') && h.includes('MODEL<b>FORGE</b>') && !h.includes('#f97316') && !h.includes('#15171a'), 'login page uses the BIRCO standard look (spec v1.1)'); }
   r = await fetch(base + '/login', { method: 'POST', body: 'password=nope', headers: { 'content-type': 'application/x-www-form-urlencoded' }, redirect: 'manual' }); ok(r.status === 401, 'wrong password refused');
   r = await fetch(base + '/login', { method: 'POST', body: 'password=test-pass', headers: { 'content-type': 'application/x-www-form-urlencoded' }, redirect: 'manual' }); ok(r.status === 303, 'right password accepted');
   const cookie = r.headers.get('set-cookie').split(';')[0];
