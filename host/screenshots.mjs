@@ -10,7 +10,7 @@ import { chromium } from 'playwright';
 
 const OUT = process.env.MF_SHOT_DIR || 'screenshots-out';
 mkdirSync(OUT, { recursive: true });
-const PAGES = ['/login', '/workbench/', '/uploads/', '/settings/', '/settings/connections/', '/status/'];
+const PAGES = ['/login', '/workbench/', '/uploads/', '/settings/', '/settings/connections/', '/settings/help/', '/status/'];
 const port = 19080 + Math.floor(Math.random() * 1000), base = `http://127.0.0.1:${port}`;
 const srv = spawn(process.execPath, ['server.mjs'], {
   env: { ...process.env, PORT: String(port), MF_PASSWORD: 'ci-throwaway-pass', MF_INBOX_KEY: 'ci-inbox-key', MF_UPLOAD_DIR: mkdtempSync(join(tmpdir(), 'mf-shots-')) },
