@@ -59,14 +59,35 @@ const fails = new Map(); // ip -> [count, firstAt]; 10 wrong passwords per 15 mi
 function limited(ip) { const f = fails.get(ip); if (!f) return false; if (Date.now() - f[1] > 9e5) { fails.delete(ip); return false; } return f[0] >= 10; }
 const security = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY' };
 
-const loginPage = msg => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ModelForge</title><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#15171a">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ModelForge">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#15171a;color:#e9e7e2;font:16px system-ui,sans-serif}
-form{width:min(320px,calc(100vw - 32px));display:flex;flex-direction:column;gap:12px;text-align:center}img{width:96px;height:96px;border-radius:22px;margin:0 auto}
-input,button{font:inherit;padding:12px;border-radius:10px;border:1px solid #33373d;background:#1d2024;color:inherit}button{background:#f97316;border-color:#f97316;color:#1a0d03;font-weight:600}
-p{margin:0;color:#f0645a;min-height:1.2em}</style></head><body><form method="post" action="/login"><img src="/icons/icon-192.png" alt=""><h1 style="margin:0;font-size:22px">ModelForge</h1>
-<input type="password" name="password" placeholder="Password" autocomplete="current-password" autofocus required><button>Sign in</button><p>${msg}</p></form></body></html>`;
+// /login in the BIRCO standard look (BIRCO-DESIGN-SPEC-v1.1: PontiMax IQ sign-in layout and tokens; accent orange).
+const loginPage = msg => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sign in · ModelForge</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#0F2437">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ModelForge">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;600&family=Montserrat:wght@800&display=swap">
+<style>
+:root{--bg:#e9edf2;--panel:#fff;--panel2:#f3f5f8;--ink:#0f1d2e;--mute:#566579;--line:#d3dae4;--accent:#e8590c;--on-accent:#ffffff;--bad:#c42b2b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a131e;--panel:#111d2b;--panel2:#172638;--ink:#e3eaf3;--mute:#93a3b8;--line:#253850;--accent:#ff7a2e;--on-accent:#1a0d04;--bad:#ff6b6b}}
+:root[data-theme="dark"]{--bg:#0a131e;--panel:#111d2b;--panel2:#172638;--ink:#e3eaf3;--mute:#93a3b8;--line:#253850;--accent:#ff7a2e;--on-accent:#1a0d04;--bad:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;
+background:linear-gradient(180deg,#0F2437 0,#070f19 340px,var(--bg) 340px)}
+.hero{width:100%;padding:56px 16px 40px;text-align:center}
+.wm{font:800 34px/1 Montserrat,system-ui,sans-serif;letter-spacing:.04em;color:#C0C6CC;margin:0}.wm b{color:#007BFF;font-weight:800}
+.tag{margin:10px 0 0;color:#C0C6CC;font:600 12px/1 "IBM Plex Sans",system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+main{width:min(420px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px}
+h1{font:600 26px/1.1 "Barlow Condensed",system-ui,sans-serif;margin:0 0 4px}.sub{margin:0 0 16px;color:var(--mute)}
+label{display:block;font-weight:600;margin:0 0 6px}
+input{width:100%;font:inherit;height:42px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+button{width:100%;height:42px;margin-top:16px;font:600 15px "IBM Plex Sans",system-ui,sans-serif;border:0;border-radius:6px;background:var(--accent);color:var(--on-accent);cursor:pointer}
+.err{margin:10px 0 0;color:var(--bad);min-height:1.2em}
+.help{margin:12px 0 0;color:var(--mute);font-size:13px}
+.foot{margin:20px 0 32px;color:var(--mute);font-size:13px;text-align:center}
+</style></head><body><div class="hero"><p class="wm">MODEL<b>FORGE</b></p><p class="tag">3D model studio</p></div>
+<main><form method="post" action="/login"><h1>Sign in</h1><p class="sub">Your ModelForge models, on any device.</p>
+<label for="pw">Password</label><input id="pw" type="password" name="password" autocomplete="current-password" autofocus required>
+<button>Sign in</button><p class="err" role="alert">${msg}</p><p class="help">Forgot the password? Ask the ModelForge owner.</p></form></main>
+<p class="foot">ModelForge · a BIRCO, Inc. product</p></body></html>`;
 
 function send(res, code, body, headers = {}) { res.writeHead(code, { ...security, ...headers }); res.end(body); }
 const json = (res, code, obj) => send(res, code, JSON.stringify(obj), { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
