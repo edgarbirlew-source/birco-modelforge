@@ -2,6 +2,8 @@ name: phone-screenshots (390px, signed in with a throwaway test password)
 
 # MF-D7d: saves phone-width screenshots of the signed-in pages as a build artifact on every PR and on main,
 # so the look can be checked without a real password. Fails if a page errors or scrolls sideways at 390px.
+# MF-D7e: also writes a results table to the job summary, and on main copies the PNGs to the
+# ci/phone-screenshots branch (folder latest/) so they can be opened in GitHub without downloading a zip.
 on:
   pull_request: {}
   push:
@@ -10,9 +12,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: phone-screenshots-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   phone-screenshots:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,3 +38,45 @@ jobs:
           name: modelforge-phone-screenshots
           path: host/screenshots-out/
           retention-days: 14
+      - name: Results table in the job summary
+        if: always()
+        working-directory: host
+        run: |
+          node -e '
+            const fs = require("fs");
+            let s; try { s = JSON.parse(fs.readFileSync("screenshots-out/summary.json", "utf8")); } catch { s = { pages: [] }; }
+            const repo = process.env.GITHUB_REPOSITORY;
+            const onMain = process.env.GITHUB_EVENT_NAME === "push" && process.env.GITHUB_REF === "refs/heads/main";
+            const out = ["## Phone screenshots (390px)", "", "| Page | Status | Sideways scroll | Script errors | Picture |", "|---|---|---|---|---|"];
+            for (const p of s.pages) {
+              const pic = onMain ? `[${p.file}](https://github.com/${repo}/blob/ci/phone-screenshots/latest/${p.file})` : `${p.file} (in the artifact)`;
+              out.push(`| ${p.path} | ${p.status} | ${p.sidewaysScrollPx}px | ${p.scriptErrors.length} | ${pic} |`);
+            }
+            if (!s.pages.length) out.push("| (no results) | | | | |");
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out.join("\n") + "\n");
+          '
+      - name: Copy screenshots to the ci/phone-screenshots branch (main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          set -e
+          SRC="$GITHUB_WORKSPACE/host/screenshots-out"
+          WT="$RUNNER_TEMP/shots"
+          git config --global user.name "modelforge-ci"
+          git config --global user.email "modelforge-ci@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin ci/phone-screenshots >/dev/null 2>&1; then
+            git fetch --depth=1 origin ci/phone-screenshots
+            git worktree add --detach "$WT" FETCH_HEAD
+            cd "$WT"
+          else
+            git worktree add --detach "$WT"
+            cd "$WT"
+            git checkout --orphan ci/phone-screenshots
+            git rm -rfq .
+          fi
+          rm -rf latest
+          mkdir -p latest
+          cp "$SRC"/*.png "$SRC"/summary.json latest/
+          echo "$GITHUB_SHA" > latest/COMMIT.txt
+          git add -A latest
+          if git diff --cached --quiet; then echo "no change"; else git commit -qm "Phone screenshots for ${GITHUB_SHA::7}"; fi
+          git push origin HEAD:refs/heads/ci/phone-screenshots
