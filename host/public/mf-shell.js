@@ -18,7 +18,7 @@
   var SETTINGS = ['Company profile', 'Team & roles', 'Connections', 'Subscription', 'Privacy, terms & legal',
     'Help & support', 'About ModelForge', 'Data & export'];
   // MF-HUB2: sections that exist link to their page; the rest show "Coming soon".
-  var SETTINGS_LINKS = { 'Connections': '/settings/connections/' };
+  var SETTINGS_LINKS = { 'Connections': '/settings/connections/', 'About ModelForge': '/settings/#about' }; // MF-D2
   var PHONE_MAX = 850;
   var ACCENT = { light: '#e8590c', dark: '#ff7a2e', onLight: '#ffffff', onDark: '#1a0d04' };
   var HEADING_FONT = '"Barlow Condensed",system-ui,sans-serif';
@@ -126,8 +126,11 @@
     });
     var close = el('button', { type: 'button', class: 'mf-close', text: 'Close' });
     var sheet = el('div', { class: 'mf-sheet', hidden: '', role: 'dialog', 'aria-label': 'Settings' },
-      [el('div', { class: 'mf-sheet-in' }, [close, el('h2', { text: 'Settings' }), list, el('div', { class: 'mf-version', text: version() })])]);
-    gear.onclick = function () { sheet.hidden = false; };
+      [el('div', { class: 'mf-sheet-in' }, [close, el('h2', {}, [el('a', { href: '/settings/', class: 'mf-set-link', text: 'Settings' })]), list, el('div', { class: 'mf-version', text: version() })])]);
+    gear.onclick = function () { sheet.hidden = false;
+      // MF-D2: real version stamp when signed in; public QC pages keep the plain label.
+      if (!sheet._v) { sheet._v = 1; fetch('/api/version', { cache: 'no-store', redirect: 'manual' }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (v) { if (v && v.commit) sheet.querySelector('.mf-version').textContent = 'ModelForge web ' + v.commit; }).catch(function () {}); } };
     close.onclick = function () { sheet.hidden = true; };
     sheet.addEventListener('click', function (e) { if (e.target === sheet) sheet.hidden = true; });
 

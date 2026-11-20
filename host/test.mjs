@@ -61,14 +61,26 @@ try {
   ok(shell.CSS.includes('h1,h2,h3{font-family:"Barlow Condensed"') && /family=Barlow\+Condensed:wght@600/.test(shell.FONTS_HREF) && /Montserrat:wght@[0-9;]*800/.test(shell.FONTS_HREF), 'v1.1: Barlow Condensed headings, Montserrat wordmark fonts loaded');
   ok(/IBM\+Plex\+Sans/.test(wbHtml), 'v1.1: body stays IBM Plex Sans');
   // MF-D8: page-level v1.1 pass. No old orange or rounder corners left on any hosted page; phone buttons 42px; Plex fonts loaded by the shell.
-  for (const f of ['public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/settings/connections/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/mf-mobile.css']) {
+  for (const f of ['public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/settings/connections/index.html', 'public/settings/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/mf-mobile.css']) {
     const src = (await import('node:fs')).readFileSync(f, 'utf8');
     ok(!/#(f97316|e08a4f|b4541a|c2410c|1a0d03)\b/i.test(src) && !/border-radius:\s*(7|8|10|12)px/.test(src), 'v1.1 page pass (orange #e8590c/#ff7a2e, 6px corners): ' + f); }
   // MF-D9: PontiMax surface tokens (dark bg #0a131e, surface #111d2b, line #253850) on every hosted page; old grey surfaces gone.
-  for (const f of ['public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/settings/connections/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/mf-mobile.css']) {
+  for (const f of ['public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/settings/connections/index.html', 'public/settings/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/mf-mobile.css']) {
     const src = (await import('node:fs')).readFileSync(f, 'utf8');
     ok((f.endsWith('.css') || (/#0a131e/i.test(src) && /#111d2b/i.test(src) && /#253850/i.test(src))) && !/#(15171a|16171a|101215|1d2024|181b20|33373d|2a2f36|f4f3ef|d9d7d0|202328)\b/i.test(src), 'v1.1 PontiMax surfaces: ' + f); }
   ok(/min-height:42px/.test(shell.CSS) && /IBM\+Plex\+Sans/.test(shell.FONTS_HREF) && /IBM\+Plex\+Mono/.test(shell.FONTS_HREF), 'v1.1: 42px phone buttons, IBM Plex Sans + Mono loaded by the shell');
+  // MF-D2: Settings page (full list in spec order), About ModelForge with version stamp, /api/version signed-in only.
+  r = await fetch(base + '/settings/', { redirect: 'manual' }); ok(r.status === 303, 'Settings page needs sign-in');
+  r = await fetch(base + '/api/version', { redirect: 'manual' }); ok(r.status === 303, 'version needs sign-in');
+  r = await fetch(base + '/api/version', { headers: { cookie } }); { const v = await r.json(); ok(r.ok && v.name === 'ModelForge' && 'commit' in v && v.deployed_at, 'version stamp served after sign-in'); }
+  r = await fetch(base + '/settings/', { headers: { cookie } }); { const h = await r.text();
+    const rows = [...h.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<li>(?:<a [^>]*>|<span class="soon">)([^<]+)</g)].map(m => decodeText(m[1]));
+    ok(r.ok && rows.join('|') === shell.SETTINGS.join('|'), 'Settings page lists every section in spec order');
+    ok(h.includes('href="/settings/connections/"') && h.includes('id="about"') && h.includes('/api/version') && h.includes('a BIRCO, Inc. product') && h.includes('href="/logout"'), 'Settings page: Connections, About with version stamp, Sign out');
+    ok(h.includes('src="/mf-shell.js"') && /name="theme-color" content="#0F2437"/i.test(h) && !/\b(Preview|prototype|simulated)\b/.test(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '')), 'Settings page: shell, theme-color, customer words');
+    const vm = await import('node:vm'); const ctx = {}; vm.runInNewContext(/<script>([\s\S]*?)<\/script>/.exec(h)[1], ctx);
+    ok(ctx.MF_ABOUT.commit({ commit: 'f0f52ad' }) === 'web f0f52ad' && ctx.MF_ABOUT.commit({ commit: null }) === 'web (local build)' && ctx.MF_ABOUT.when('2026-11-20T12:30:00Z') === 'Nov 20, 2026', 'About stamp in plain words'); }
+  ok(shell.SETTINGS_LINKS['About ModelForge'] === '/settings/#about' && shell.SETTINGS_LINKS.Connections === '/settings/connections/', 'Settings sheet opens About and Connections');
   // read-only QC access (issue #72): public GETs, everything else still signed in
   const { createHash } = await import('node:crypto'); const { readFileSync } = await import('node:fs');
   const qc = JSON.parse(readFileSync('qc_public.json', 'utf8')).models;
