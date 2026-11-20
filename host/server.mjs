@@ -177,6 +177,8 @@ http.createServer(async (req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   if (path === '/api/qc/manifest') return json(res, 200, await qcManifest());
   if (!PUBLIC.has(path) && !qcPublic(path) && !path.startsWith('/icons/') && !authed(req)) return send(res, 303, '', { Location: '/login' });
+  if (path === '/api/version') return json(res, 200, { name: 'ModelForge', commit: (process.env.RAILWAY_GIT_COMMIT_SHA || '').slice(0, 7) || null, // MF-D2 About stamp
+    branch: process.env.RAILWAY_GIT_BRANCH || null, deployed_at: STARTED });
   if (path === '/favicon.ico') return serveFile(req, res, '/icons/icon-192.png');
   if (path === '/' || path === '/index.html') return send(res, 302, '', { Location: '/workbench/' }); // open on the latest truck
   return serveFile(req, res, path);
