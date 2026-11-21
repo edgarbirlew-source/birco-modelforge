@@ -7,7 +7,7 @@ Shape language (what makes it read as this family and not a Mopar slab):
   the tail lamps sit in a recessed panel. Optional: bolt-on/blended flares, side scoops, hood bulge/vents.
 """
 import numpy as np
-from .field import tab, smax, smin, ssub, sstep, rbox
+from .field import tab, smax, smin, ssub, sstep, rbox, poly2d
 
 
 def _in_poly(px, py, poly):
@@ -54,10 +54,34 @@ def field(G, K):
     F = smin(hull, cab, 0.03)
     for r in K.get('recess', []):     # grille openings, lamp pockets, vents, tail panel, side scoops: (centre, half, radius, k)
         F = ssub(F, rbox(U, AY, Z, r[0], r[1], r[2]), r[3])
+    for r in K.get('pockets', []):    # crisp openings cut into the nose or tail face along the car: dict(at, poly (ay, z), depth, r, k)
+        F = ssub(F, pocket(U, AY, Z, K, r), r.get('k', 0.006))
     for ua, R in ((S['FA'], S['ARCH_R'][0]), (S['RA'], S['ARCH_R'][1])):
         d = np.sqrt((U - ua) ** 2 + (Z - S['AZ']) ** 2)
         F = ssub(F, np.maximum(d - R, K.get('well_y', 0.42) - AY), 0.012)
     return F
+
+
+def pocket(U, AY, Z, K, r):
+    """opening of outline poly (in ay, z) sunk depth metres into the nose ('at' = 'nose') or tail face, or the side
+    ('at' = 'side', poly in (u, z), depth inward from the wall at hw)"""
+    if r['at'] == 'side':
+        d2 = poly2d(U, Z, r['poly']) - r.get('r', 0.0)
+        return np.maximum(d2, (r['hw'] - r['depth']) - AY)
+    d2 = poly2d(AY, Z, r['poly']) - r.get('r', 0.0)
+    if r['at'] == 'nose':
+        return np.maximum(d2, U - (K['nose_u'](AY, Z) + r['depth']))
+    return np.maximum(d2, (K['tail_u'](AY, Z) - r['depth']) - U)
+
+
+def in_pocket(u, ay, z, K, r, shrink=0.002, sunk=0.006):
+    """faces inside a pocket outline and sunk below the face (walls and floor of the opening)"""
+    if r['at'] == 'side':
+        return (poly2d(u, z, r['poly']) < r.get('r', 0.0) - shrink) & (ay < r['hw'] - sunk)
+    inside = poly2d(ay, z, r['poly']) < r.get('r', 0.0) - shrink
+    if r['at'] == 'nose':
+        nu_ = K['nose_u'](ay, z); return inside & (u > nu_ + sunk) & (u < nu_ + r['depth'] + 0.03)
+    tu = K['tail_u'](ay, z); return inside & (u < tu - sunk) & (u > tu - r['depth'] - 0.03)
 
 
 def classify(c, n, K):
@@ -73,6 +97,8 @@ def classify(c, n, K):
     m[ws | rw | sg] = 'glass_tinted'
     for rule in K.get('late_rules', []):
         m[rule[1](u, ay, z, nu, ny, nz)] = rule[0]
+    for r in K.get('pockets', []):
+        if r.get('mat'): m[in_pocket(u, ay, z, K, r)] = r['mat']
     for ua, R in ((S['FA'], S['ARCH_R'][0]), (S['RA'], S['ARCH_R'][1])):
         d = np.hypot(u - ua, z - S['AZ']); m[(d < R + 0.005) & (ay < K['HW'](u) - 0.02)] = 'trim_black_satin'
     m[(nz < -0.5) & (z < 0.42)] = 'underbody'

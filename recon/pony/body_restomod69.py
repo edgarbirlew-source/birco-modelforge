@@ -6,7 +6,7 @@ from .field import tab, sstep
 from .ponybody import Body
 from . import body_fastback70 as base
 
-SPEC = dict(L=4.86, W=2.04, H=1.26, FA=0.95, RA=3.69, AZ=0.35, TYRE_R=0.35, ARCH_R=(0.405, 0.415), TRACK=1.68, tris=50000)
+SPEC = dict(L=4.86, W=2.04, H=1.26, FA=0.95, RA=3.69, AZ=0.35, TYRE_R=0.35, ARCH_R=(0.405, 0.415), TRACK=1.68, tris=72000)
 GR = dict(hw=0.54, z0=0.52, z1=0.77, back=0.15, r=0.03)
 TR = dict(hw=0.78, z0=0.60, z1=0.85, back=4.765, r=0.02)
 DZ = -0.025     # sits lower than the stock car

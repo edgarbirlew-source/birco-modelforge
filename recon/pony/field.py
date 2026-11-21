@@ -48,6 +48,20 @@ def rbox(u, y, z, c, h, r):
     return out + np.minimum(np.maximum(qx, np.maximum(qy, qz)), 0) - r
 
 
+def poly2d(px, py, poly):
+    """exact signed distance to a simple polygon [(x, y), ...] in 2-D (negative inside)"""
+    P = np.asarray(poly, float); n = len(P)
+    d = (px - P[0, 0]) ** 2 + (py - P[0, 1]) ** 2; s = np.ones(px.shape)
+    j = n - 1
+    for i in range(n):
+        ex, ey = P[j, 0] - P[i, 0], P[j, 1] - P[i, 1]; wx, wy = px - P[i, 0], py - P[i, 1]
+        t = np.clip((wx * ex + wy * ey) / (ex * ex + ey * ey), 0, 1); bx, by = wx - ex * t, wy - ey * t
+        d = np.minimum(d, bx * bx + by * by)
+        c1 = py >= P[i, 1]; c2 = py < P[j, 1]; c3 = ex * wy > ey * wx
+        flip = (c1 & c2 & c3) | (~c1 & ~c2 & ~c3); s = np.where(flip, -s, s); j = i
+    return s * np.sqrt(d)
+
+
 class Grid:
     def __init__(self, L, W, H, step=0.012, pad=0.06):
         self.step = step

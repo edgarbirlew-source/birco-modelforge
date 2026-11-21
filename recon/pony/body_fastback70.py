@@ -7,7 +7,7 @@ import numpy as np
 from .field import tab, sstep
 from .ponybody import Body
 
-SPEC = dict(L=4.80, W=1.84, H=1.30, FA=0.95, RA=3.69, AZ=0.335, TYRE_R=0.335, ARCH_R=(0.385, 0.39), TRACK=1.50, tris=50000)
+SPEC = dict(L=4.80, W=1.84, H=1.30, FA=0.95, RA=3.69, AZ=0.335, TYRE_R=0.335, ARCH_R=(0.385, 0.39), TRACK=1.50, tris=72000)
 GR = dict(hw=0.70, z0=0.53, z1=0.80, back=0.15, r=0.035)        # grille opening under the hood brow
 TR = dict(hw=0.775, z0=0.62, z1=0.875, back=4.735, r=0.02)        # recessed tail panel
 

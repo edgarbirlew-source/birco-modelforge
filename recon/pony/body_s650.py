@@ -10,11 +10,11 @@ from .ponybody import Body
 def keys(gt=False):
     wide = not gt
     SPEC = dict(L=4.81, W=2.10 if wide else 2.04, H=1.40, FA=0.93, RA=3.65, AZ=0.36, TYRE_R=0.36, ARCH_R=(0.415, 0.425),
-                TRACK=(1.70, 1.74) if wide else (1.68, 1.70), tris=49000)
+                TRACK=(1.70, 1.74) if wide else (1.68, 1.70), tris=72000)
     GR = dict(hw=0.47, z0=0.37, z1=0.625, back=0.17, r=0.05)
     TR = dict(hw=0.83, z0=0.74, z1=0.89, back=4.77, r=0.02)
     K = dict(SPEC=SPEC, GR=GR, TR=TR, gt=gt)
-    K['ZB'] = tab([[0.0, 0.30], [0.06, 0.22], [0.2, 0.175], [0.5, 0.165], [4.2, 0.165], [4.55, 0.24], [4.81, 0.36]])
+    K['ZB'] = tab([[0.0, 0.30], [0.06, 0.22], [0.2, 0.175], [0.5, 0.165], [4.2, 0.165], [4.55, 0.21], [4.81, 0.29]])
     K['ZC'] = tab([[0.0, 0.66], [0.5, 0.77], [1.5, 0.82], [2.6, 0.845], [3.2, 0.875], [3.7, 0.905], [4.3, 0.915], [4.81, 0.905]])
     K['HW'] = tab([[0.0, 0.70], [0.1, 0.85], [0.4, 0.925], [0.9, 0.945], [1.4, 0.935], [2.2, 0.915], [3.0, 0.935], [3.5, 0.965], [4.0, 0.968], [4.5, 0.95], [4.81, 0.89]])
     K['ZS'] = tab([[0.0, 0.68], [0.25, 0.77], [0.7, 0.87], [1.0, 0.91], [1.5, 0.95], [2.5, 0.98], [3.3, 1.0], [3.8, 1.03], [4.4, 1.04], [4.81, 1.045]])
@@ -31,17 +31,19 @@ def keys(gt=False):
     K['nose_u'] = lambda ay, z: (0.07 * sstep((0.76 - z) / 0.25) - 0.045 * sstep((0.40 - z) / 0.12) + 0.03 * sstep((z - 0.78) / 0.04)
                                  + 0.40 * sstep((ay - 0.22) / 0.72) ** 1.6)
     K['tail_u'] = lambda ay, z: 4.81 - 0.07 * sstep((0.62 - z) / 0.25) - 0.16 * sstep((ay - 0.7) / 0.25) ** 1.7
-    rec = [((GR['back'] / 2 - 0.05, 0, 0.555), (GR['back'] / 2 + 0.05, 0.53, 0.07), GR['r'], 0.015),     # grille: wide upper band
-           ((GR['back'] / 2 - 0.05, 0, 0.44), (GR['back'] / 2 + 0.05, 0.43, 0.07), GR['r'], 0.015),     # narrower lower band (trapezoid)
-           ((0.0, 0.0, 0.275), (0.12, 0.40, 0.04), 0.02, 0.01),                       # lower intake
-           ((0.0, 0.72, 0.37), (0.14, 0.11, 0.07), 0.04, 0.01),                       # corner intakes
-           (((TR['back'] + 4.95) / 2, 0, (TR['z0'] + TR['z1']) / 2), ((4.95 - TR['back']) / 2, TR['hw'], (TR['z1'] - TR['z0']) / 2), TR['r'], 0.008),  # tail band
-           ((4.85, 0.0, 0.33), (0.14, 0.62, 0.09), 0.03, 0.01),                       # diffuser cut
-           ((1.46, 1.06, 0.66), (0.05, 0.16, 0.12), 0.02, 0.01)]                      # side vent behind the front wheel
-    LAMP = [(0.46 + 0.048 * k, 0.665 + 0.011 * k) for k in range(9)]
+    rec = [((1.46, 1.06, 0.66), (0.05, 0.16, 0.12), 0.02, 0.01)]                      # side vent behind the front wheel
+    # front face openings (outline in |y|, z; cut straight back from the nose surface, crisp edges)
+    K['pockets'] = [
+        dict(name='grille', at='nose', poly=[(-0.50, 0.445), (0.50, 0.445), (0.605, 0.605), (0.555, 0.645), (-0.555, 0.645), (-0.605, 0.605)], depth=0.10, r=0.012, k=0.006, mat='grille_mesh'),
+        dict(name='lamp', at='nose', poly=[(0.535, 0.652), (0.885, 0.708), (0.905, 0.742), (0.56, 0.698)], depth=0.05, r=0.006, k=0.004, mat='trim_black_gloss'),
+        dict(name='intake', at='nose', poly=[(-0.44, 0.255), (0.44, 0.255), (0.50, 0.372), (-0.50, 0.372)], depth=0.09, r=0.012, k=0.006, mat='grille_mesh'),
+        dict(name='tail_band', at='tail', poly=[(-0.80, 0.752), (0.80, 0.752), (0.85, 0.80), (0.83, 0.884), (-0.83, 0.884), (-0.85, 0.80)], depth=0.035, r=0.008, k=0.005, mat='trim_black_gloss'),
+        dict(name='diffuser', at='tail', poly=[(-0.50, 0.30), (0.50, 0.30), (0.54, 0.48), (-0.54, 0.48)], depth=0.12, r=0.015, k=0.008, mat='carbon_gloss'),
+        dict(name='pipes', at='tail', poly=[(0.565, 0.325), (0.74, 0.325), (0.74, 0.44), (0.565, 0.44)], depth=0.09, r=0.02, k=0.008, mat='carbon_gloss'),
+        dict(name='side_intake', at='nose', poly=[(0.60, 0.262), (0.79, 0.292), (0.83, 0.47), (0.665, 0.45)], depth=0.08, r=0.012, k=0.006, mat='grille_mesh'),
+    ]
+    LAMP = [(0.555 + 0.042 * k, 0.677 + 0.0062 * k) for k in range(9)]
     K['LAMP'] = LAMP
-    for y, z in LAMP:
-        rec.append(((0.0, y, z), (0.30, 0.03, 0.036), 0.012, 0.006))
     if gt:
         rec += [((0.80, 0.28, 0.92), (0.2, 0.11, 0.035), 0.03, 0.01),                 # twin hood vents
                 ((1.36, 1.05, 0.68), (0.15, 0.16, 0.15), 0.03, 0.01)]                 # fender louvre bay
@@ -53,12 +55,6 @@ def keys(gt=False):
     if gt:   # dark carbon lower doors and sills
         K['paint_rules'].append(('carbon_charcoal', lambda u, ay, z, nu, ny, nz: (np.abs(ny) > 0.3) & (u > 1.62) & (u < 3.3) & (z < ZC(u) - 0.10 + 0.03 * np.clip((u - 1.62) / 1.6, 0, 1))))
     K['late_rules'] = [
-        ('grille_mesh', lambda u, ay, z, nu, ny, nz: (u > 0.04) & (u < GR['back'] + 0.03) & (z > GR['z0'] + 0.004) & (z < GR['z1'] - 0.004) & (ay < np.where(z > 0.485, 0.525, 0.425)) & (nu < 0.3)),
-        ('grille_mesh', lambda u, ay, z, nu, ny, nz: (u < 0.2) & (z > 0.235) & (z < 0.315) & (ay < 0.395)),
-        ('trim_black_gloss', lambda u, ay, z, nu, ny, nz: (u < 0.45) & (ay > 0.40) & (ay < 0.88) & (np.abs(z - (0.665 + 0.23 * (ay - 0.46))) < 0.034) & (nu < 0.5)),
-        ('grille_mesh', lambda u, ay, z, nu, ny, nz: (u < 0.25) & (z > 0.30) & (z < 0.44) & (ay > 0.61) & (ay < 0.83) & (nu < 0.3)),
-        ('trim_black_gloss', lambda u, ay, z, nu, ny, nz: (u > TR['back'] - 0.01) & (ay < TR['hw'] - 0.003) & (z > TR['z0'] + 0.003) & (z < TR['z1'] - 0.003)),
-        ('carbon_gloss', lambda u, ay, z, nu, ny, nz: (u > 4.69) & (z < 0.43) & (ay < 0.63)),
         ('trim_black_satin', lambda u, ay, z, nu, ny, nz: (u > 1.4) & (u < 1.52) & (z > 0.53) & (z < 0.79) & (ay > HW(u) - 0.07) & (np.abs(ny) < 0.9)),
     ]
     if gt:

@@ -110,3 +110,179 @@ def round_lamps(C, centres, rad, u, name='light_head', halo=False):
         if halo: lathe(bm, [(0.026, rad * 0.86), (0.03, rad * 0.86), (0.03, rad * 0.74), (0.026, rad * 0.74)], 36, 2, axis='y')
         for v in bm.verts[n0:]: v.co += Vector((y, base, z))
     return obj(name, bm, ['trim_black_gloss' if halo else 'chrome', 'lens_clear', 'led_drl'])
+
+
+def rbox(bm, c, h, mi=0, bev=0.02, rot=None):
+    """box with rounded (bevelled) edges"""
+    vs = box(bm, c, h, mi, rot)
+    es = list({e for v in vs for e in v.link_edges})
+    bmesh.ops.bevel(bm, geom=es, offset=min(bev, *[x * 0.9 for x in h]), segments=2, affect='EDGES', profile=0.5)
+
+
+def _rot_about(bm, verts, M, c):
+    for v in verts: v.co = M @ (v.co - c) + c
+
+
+def interior(C, seat='interior_seat_satin', trim='interior_satin', accent='rim_metal', cage=False, rear=True, wheel_r=0.185):
+    """cabin seen through the glass: floor, dash with gauge hood and screen, steering wheel, door cards, two bucket
+    seats (+ rear seats), console, headliner, parcel shelf; cage = roll cage (track car). Left-hand drive."""
+    from mathutils import Matrix
+    K = C.B.K; W = K['glass']; V = C.V; uc = W['ws_u'][0]; zw = W['ws_z']; ZR, WC, ZS = K['ZR'], K['WC'], K['ZS']
+    uf = uc + 0.04; ub = uc + 2.05 if rear else uc + 1.55; zf = 0.30
+    bm = bmesh.new()                                  # 0 trim, 1 seat, 2 accent, 3 screen
+    ib = lambda c, h, mi: box(bm, c, (h[1], h[0], h[2]), mi)                 # sizes given as (along car, across, up)
+    ibr = lambda c, h, mi, bev: rbox(bm, c, (h[1], h[0], h[2]), mi, bev)
+    # floor + transmission tunnel
+    ib(V((uf + ub) / 2, 0, zf), ((ub - uf) / 2, 0.72, 0.02), 0)
+    ibr(V((uf + ub - 0.5) / 2, 0, zf + 0.09), ((ub - uf - 0.5) / 2, 0.11, 0.09), 0, 0.04)
+    # dash: main body, padded top, gauge hood over the driver, centre screen, vents
+    ud = uc + 0.2
+    ibr(V(ud, 0, zw - 0.15), (0.17, 0.70, 0.12), 0, 0.05)
+    ibr(V(ud + 0.02, 0, zw - 0.03), (0.14, 0.68, 0.03), 0, 0.025)
+    ibr(V(ud + 0.13, -0.37, zw + 0.0), (0.06, 0.17, 0.05), 0, 0.03)
+    ib(V(ud + 0.2, -0.37, zw - 0.04), (0.004, 0.14, 0.04), 3)
+    ib(V(ud + 0.17, 0.0, zw - 0.08), (0.012, 0.11, 0.065), 3)
+    for y in (-0.6, -0.08, 0.08, 0.6): ibr(V(ud + 0.17, y, zw - 0.15), (0.01, 0.045, 0.02), 2, 0.008)
+    # console between the seats with a shifter
+    uw = uc + 1.0
+    ibr(V(uw - 0.05, 0, zf + 0.25), (0.42, 0.1, 0.06), 0, 0.03)
+    tube(bm, [V(uw - 0.25, 0, zf + 0.3), V(uw - 0.27, 0, zf + 0.42)], 0.008, 6, 2)
+    lathe(bm, [(-0.02, 0.0), (-0.02, 0.022), (0.02, 0.022), (0.02, 0.0)], 10, 2, axis_pos=tuple(V(uw - 0.27, 0, zf + 0.44)), axis='z')
+    # bucket seats: cushion, backrest leaning back, side bolsters, head restraint
+    for y in (-0.37, 0.37):
+        ibr(V(uw, y, zf + 0.18), (0.25, 0.22, 0.06), 1, 0.04)
+        R = Matrix.Rotation(math.radians(-16), 3, 'X'); cb = V(uw + 0.3, y, zf + 0.5)
+        n0 = len(bm.verts); ibr(cb, (0.07, 0.23, 0.3), 1, 0.05)
+        for yy in (-0.2, 0.2): ibr(cb + Vector((yy, 0.02, -0.02)), (0.06, 0.04, 0.24), 1, 0.03)
+        ibr(cb + Vector((0, 0.01, 0.38)), (0.05, 0.12, 0.08), 1, 0.035)
+        bm.verts.ensure_lookup_table(); _rot_about(bm, bm.verts[n0:], R, cb)
+        for yy in (-0.19, 0.19): ibr(V(uw, y + yy, zf + 0.25), (0.22, 0.04, 0.06), 1, 0.03)
+    if rear:
+        ur = uc + 1.72
+        for y in (-0.36, 0.36):
+            ibr(V(ur, y, zf + 0.15), (0.2, 0.22, 0.06), 1, 0.04)
+            cb = V(ur + 0.22, y, zf + 0.4); n0 = len(bm.verts); ibr(cb, (0.06, 0.22, 0.24), 1, 0.05)
+            bm.verts.ensure_lookup_table(); _rot_about(bm, bm.verts[n0:], Matrix.Rotation(math.radians(-24), 3, 'X'), cb)
+    # parcel shelf + back bulkhead
+    us = ub - 0.12; zs = float(ZS(us)) + 0.04
+    ib(V(us + 0.25, 0, zs), (0.3, 0.6, 0.015), 0)
+    ib(V(ub + 0.5, 0, (zf + zs) / 2), (0.02, 0.68, (zs - zf) / 2), 0)
+    # door cards with armrest and a bright handle strip
+    for sx in (-1, 1):
+        for u0, u1 in ((uc + 0.3, uc + 1.4),):
+            uu = np.linspace(u0, u1, 8); path = [V(u, sx * (float(WC(u)) - 0.1), float(ZS(u)) - 0.22) for u in uu]
+            sweep(bm, path, [(-0.02, -0.2), (0.02, -0.2), (0.02, 0.2), (-0.02, 0.2)], 0)
+            ib(V((u0 + u1) / 2 + 0.1, sx * (float(WC(uw)) - 0.15), float(ZS(uw)) - 0.18), (0.25, 0.04, 0.025), 1)
+            ib(V(u0 + 0.25, sx * (float(WC(u0)) - 0.13), float(ZS(u0)) - 0.08), (0.06, 0.006, 0.012), 2)
+    # headliner under the roof
+    us_ = np.linspace(W['ws_u'][1] - 0.08, ub, 10); ys = np.linspace(-1, 1, 7); g = []
+    for u in us_:
+        hw = float(K['WR'](u)) - 0.08; g.append([bm.verts.new(V(u, y * hw, float(ZR(u)) - 0.05 - 0.02 * (1 - y * y))) for y in ys])
+    for i in range(len(us_) - 1):
+        for k in range(len(ys) - 1): bm.faces.new((g[i][k], g[i][k + 1], g[i + 1][k + 1], g[i + 1][k])).material_index = 0
+    # steering wheel: rim, three spokes, hub, column (tilted back 22 degrees)
+    cw = V(uc + 0.55, -0.37, zw - 0.1); n0 = len(bm.verts)
+    lathe(bm, [(math.cos(a) * 0.016, wheel_r + math.sin(a) * 0.016) for a in np.linspace(0, 2 * math.pi, 9)], 28, 0, axis_pos=tuple(cw), axis='y')
+    lathe(bm, [(-0.02, 0.0), (-0.02, 0.05), (0.02, 0.05), (0.02, 0.0)], 12, 0, axis_pos=tuple(cw), axis='y')
+    for a in (0, 2.4, -2.4): box(bm, cw + Vector((math.sin(a) * wheel_r * 0.55, 0, -math.cos(a) * wheel_r * 0.55 + 0.0)), (0.008 + abs(math.sin(a)) * 0.0, 0.008, wheel_r * 0.5), 2 if a == 0 else 0,
+                                 rot=Matrix.Rotation(-a, 3, 'Y'))
+    bm.verts.ensure_lookup_table(); _rot_about(bm, bm.verts[n0:], Matrix.Rotation(math.radians(-22), 3, 'X'), cw)
+    tube(bm, [cw + Vector((0, -0.03, -0.01)), V(ud + 0.1, -0.37, zw - 0.2)], 0.035, 8, 0)
+    mats = [trim, seat, accent, 'trim_black_gloss']
+    if cage:   # main hoop behind the seats, door bars, diagonal
+        uh = uw + 0.45; pts = []
+        for y in np.linspace(-0.62, 0.62, 9):
+            zt = float(ZR(uh)) - 0.09 - 0.05 * (abs(y) / 0.62) ** 4; pts.append(V(uh, y, zt))
+        tube(bm, [V(uh, -0.62, zf)] + pts + [V(uh, 0.62, zf)], 0.022, 8, 2)
+        for sx in (-1, 1):
+            tube(bm, [V(uh, sx * 0.6, float(ZR(uh)) - 0.14), V(uc + 0.45, sx * 0.62, zw + 0.02), V(uc + 0.2, sx * 0.62, zf + 0.15)], 0.02, 8, 2)
+            tube(bm, [V(uh, sx * 0.62, zf + 0.35), V(uc + 0.4, sx * 0.64, zf + 0.35)], 0.02, 8, 2)
+            tube(bm, [V(uh, sx * 0.55, float(ZR(uh)) - 0.12), V(ub + 0.4, sx * 0.55, zf + 0.25)], 0.02, 8, 2)
+        tube(bm, [V(uh, -0.6, float(ZR(uh)) - 0.12), V(uh, 0.6, zf + 0.1)], 0.02, 8, 2)
+    return obj('interior', bm, mats, sharp=40)
+
+
+def top_pt(C, u, y, off=0.0015):
+    p = C.surf((u, y, 1.9), (0, 0, -1), 1.9); return None if p is None else C.V(u, y, p[2] + off)
+
+
+def panel_seams(C, hood=None, deck=None, r=0.0032, name='panel_seams'):
+    """thin dark gaps round the hood and the boot lid. hood/deck = (u0, u1, half width): two lengthwise lines at
+    +/- half width and a cross line at u1 (hood) or u0 (deck)"""
+    bm = bmesh.new()
+    for spec, cross in ((hood, 1), (deck, 0)):
+        if not spec: continue
+        u0, u1, hw = spec
+        for sx in (1, -1):
+            ln = [q for q in (top_pt(C, u, sx * hw) for u in np.linspace(u0, u1, 16)) if q]
+            if len(ln) > 2: tube(bm, ln, r, 4, 0, caps=False)
+        uc = u1 if cross else u0
+        ln = [q for q in (top_pt(C, uc, y) for y in np.linspace(-hw, hw, 17)) if q]
+        if len(ln) > 2: tube(bm, ln, r, 4, 0, caps=False)
+    return obj(name, bm, ['trim_black_gloss'])
+
+
+def wipers(C, u, span=0.42, mat='trim_black_satin'):
+    """two wiper arms parked along the bottom of the windshield"""
+    bm = bmesh.new()
+    for y0 in (-0.5, 0.06):
+        pts = [q for q in (top_pt(C, u + 0.015 * t, y0 + span * t, 0.012) for t in np.linspace(0, 1, 6)) if q]
+        if len(pts) > 2:
+            tube(bm, pts, 0.006, 6, 0)
+            tube(bm, [p + Vector((0, 0.012, 0.004)) for p in pts], 0.004, 4, 0)
+    return obj('wipers', bm, [mat])
+
+
+def fuel_door(C, u, z, r=0.075, side=1, mat='chrome'):
+    """round fuel filler on the rear quarter (ring + cap)"""
+    q = C.on_side(u, z, 0.002)
+    if not q: return None
+    bm = bmesh.new(); c = C.V(q[0], side * q[1], q[2])
+    lathe(bm, [(0.0, r), (0.006, r), (0.006, r * 0.86), (0.0, r * 0.86)], 28, 0, axis_pos=tuple(c), axis='x')
+    lathe(bm, [(0.0, r * 0.84), (0.004, r * 0.8), (0.006, 0.0)], 28, 1, axis_pos=tuple(c), axis='x')
+    if side < 0:
+        for v in bm.verts: v.co.x = 2 * c.x - v.co.x
+    return obj('fuel_door', bm, [mat, 'trim_black_gloss'])
+
+
+def side_markers(C, uf, ur, z, mats=('lens_amber', 'lens_red')):
+    bm = bmesh.new()
+    for (u, mi) in ((uf, 0), (ur, 1)):
+        for sx in (1, -1):
+            q = C.on_side(u, z, 0.002)
+            if q: box(bm, C.V(q[0], sx * q[1], q[2]), (0.004, 0.035, 0.012), mi)
+    return obj('side_markers', bm, list(mats))
+
+
+def handle_flush(C, u, z, mat='trim_black_gloss'):
+    """modern flush door handle: a dark pull bar in a shallow scoop"""
+    bm = bmesh.new()
+    for sx in (1, -1):
+        h = C.on_side(u, z, 0.004)
+        if h: box(bm, C.V(h[0], sx * h[1], h[2]), (0.006, 0.075, 0.013), 0)
+    return obj('door_handles', bm, [mat])
+
+
+def mirror_modern(C, u, z, mat='paint_gloss', base='trim_black_gloss'):
+    """modern wedge mirror on a short arm from the door-top corner"""
+    bm = bmesh.new()
+    for sx in (1, -1):
+        m = C.on_side(u, z, 0.0)
+        if not m: continue
+        c = C.V(m[0] + 0.03, sx * (m[1] + 0.12), m[2] + 0.07)
+        rbox(bm, c, (0.11, 0.05, 0.055), 0, 0.03)
+        box(bm, c + Vector((0, -0.05, 0)), (0.095, 0.004, 0.045), 1)       # glass faces back
+        tube(bm, [C.V(m[0], sx * (m[1] - 0.01), m[2]), c + Vector((-sx * 0.04, -0.01, -0.03))], 0.014, 6, 1)
+    return obj('mirrors', bm, [mat, base])
+
+
+def grille_eggcrate(C, hw, z0, z1, py=0.05, pz=0.04, mat='trim_black_gloss', name='grille_insert'):
+    """classic egg-crate grille: thin horizontal and vertical bars just in front of the grille opening's floor"""
+    bm = bmesh.new()
+    for z in np.arange(z0 + pz / 2, z1 - 0.005, pz):
+        pts = [q for q in (C.surf((-0.4, y, z), (1, 0, 0), 2.0) for y in np.linspace(-hw, hw, 21)) if q is not None]
+        if len(pts) > 2: sweep(bm, [C.V(p[0] - 0.018, p[1], z) for p in pts][::-1], [(-0.012, -0.003), (0.012, -0.003), (0.012, 0.003), (-0.012, 0.003)], 0)
+    for y in np.arange(-hw + py / 2, hw, py):
+        p = C.surf((-0.4, y, (z0 + z1) / 2), (1, 0, 0), 2.0)
+        if p is not None: box(bm, C.V(p[0] - 0.018, y, (z0 + z1) / 2), (0.003, 0.012, (z1 - z0) / 2), 0)
+    return obj(name, bm, [mat])

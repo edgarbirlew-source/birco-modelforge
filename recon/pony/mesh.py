@@ -45,7 +45,7 @@ def smooth_borders(v, f, mats, it=12):
 def decimate_regions(v, f, mats, target_total):
     import pyfqmr
     names = sorted(set(mats)); fm = np.asarray(mats); out = []
-    W = {'underbody': 0.15, 'trim_black_satin': 0.45, 'grille_mesh': 0.5, 'carbon_gloss': 0.6}   # hidden / dark regions get fewer triangles
+    W = {'glass_tinted': 0.35, 'underbody': 0.15, 'trim_black_satin': 0.45, 'grille_mesh': 0.5, 'carbon_gloss': 0.6}   # hidden / dark regions get fewer triangles
     tot = sum(W.get(n, 1.0) * np.count_nonzero(fm == n) for n in names)
     for nme in names:
         sel = f[fm == nme]

@@ -8,6 +8,6 @@ B = importlib.import_module(f'recon.pony.body_{car}'); P = importlib.import_modu
 blib.setup(); P.materials()
 d = np.load(npz, allow_pickle=True); L = B.SPEC['L']
 for k, nm in enumerate(d['names']):
-    blib.from_arrays('body' if nm == 'paint_gloss' else f'body_{nm}', d[f'v_{k}'], d[f'f_{k}'], str(nm), L)
+    blib.from_arrays('body' if nm == 'paint_gloss' else f'body_{nm}', d[f'v_{k}'], d[f'f_{k}'], str(nm), L, n=d[f'n_{k}'] if f'n_{k}' in d else None)
 P.build(B)
 blib.export(out); print('wrote', out)

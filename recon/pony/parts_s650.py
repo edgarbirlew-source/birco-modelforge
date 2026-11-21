@@ -14,33 +14,71 @@ def materials(gt):
     else:
         blib.std_mats((0.62, 0.02, 0.015), 0.35, 0.14, rim=(0.25, 0.25, 0.27), caliper=(0.75, 0.05, 0.04))
     blib.mat('carbon_charcoal', (0.035, 0.038, 0.045), 0.5, 0.3)
+    blib.mat('interior_seat_satin', (0.16, 0.17, 0.18) if gt else (0.36, 0.03, 0.02), 0.0, 0.55)   # grey race buckets / red leather
 
 
 def build(B):
     gt = B.K['gt']; C = cm.Ctx(B); S = B.SPEC; L = C.L; V = C.V
+    cm.interior(C, cage=gt, rear=not gt)
     if gt:
         cm.wheels(C, 0.26, (0.29, 0.33), 'track', ('rubber_tyre', 'rim_metal', 'rim_metal', 'brake_disc', 'caliper', 'trim_black_satin'))
     else:
         cm.wheels(C, 0.26, (0.29, 0.34), 'forged10', ('rubber_tyre', 'rim_metal', 'rim_polished', 'brake_disc', 'caliper', 'trim_black_satin'))
-    # slim head lamps: one continuous clear lens strip in the slanted slot, three running-light dashes on its top edge
+    # slim head lamps sit in their pocket: black housing (the pocket walls), a clear LED strip along the top, a projector
+    # lens at the outer end and three running-light fangs hanging from the strip
     bm = bmesh.new()
     for sx in (1, -1):
         path = []
         for y, z in B.K['LAMP']:
             p = C.surf((-0.4, sx * y, z), (1, 0, 0), 2.0)
-            if p is not None: path.append(V(p[0] + 0.012, sx * y, z - 0.004))
+            if p is not None: path.append(V(p[0] - 0.022, sx * y, z + 0.012))
         if sx < 0: path = path[::-1]
-        sweep(bm, path, [(-0.02, -0.02), (0.02, -0.02), (0.02, 0.014), (-0.02, 0.014)], 0)
-        for k in (1, 4, 7):
+        sweep(bm, path, [(-0.008, -0.004), (0.008, -0.004), (0.008, 0.004), (-0.008, 0.004)], 1)
+        for k in (1, 3, 5):
             y, z = B.K['LAMP'][k]; p = C.surf((-0.4, sx * y, z), (1, 0, 0), 2.0)
-            if p is not None: box(bm, V(p[0] + 0.004, sx * y, z + 0.016), (0.034, 0.012, 0.006), 1)
+            if p is not None: box(bm, V(p[0] - 0.024, sx * y, z - 0.004), (0.006, 0.005, 0.011), 1)
+        y, z = B.K['LAMP'][7]; p = C.surf((-0.4, sx * y, z), (1, 0, 0), 2.0)
+        if p is not None:
+            lathe(bm, [(0.0, 0.0), (0.0, 0.02), (-0.01, 0.019), (-0.016, 0.0)], 20, 0, axis_pos=tuple(V(p[0] - 0.016, sx * y, z - 0.006)), axis='y')
     obj('light_head', bm, ['lens_clear', 'led_drl'])
-    # tail: three vertical bars each side in the black band
+    # grille: honeycomb of small hex cells across the opening, and vertical fins in the lower intakes
+    bm = bmesh.new(); pk = {r['name']: r for r in B.K['pockets']}
+    from .field import poly2d
+    for nm, cell in (('grille', 0.046), ('intake', 0.044)):
+        r = pk[nm]; P = np.asarray(r['poly']); zs = np.arange(P[:, 1].min() + cell * 0.5, P[:, 1].max(), cell * 0.87)
+        for i, z in enumerate(zs):
+            for y in np.arange(P[:, 0].min() + (cell / 2 if i % 2 else 0), P[:, 0].max(), cell):
+                if poly2d(np.array([y]), np.array([z]), P)[0] > -cell * 0.45: continue
+                p = C.surf((-0.4, y, z), (1, 0, 0), 2.0)
+                if p is None: continue
+                lathe(bm, [(0.0, cell * 0.52), (0.016, cell * 0.52), (0.016, cell * 0.36)], 6, 0, axis_pos=tuple(V(p[0] - 0.03, y, z)), axis='y', a0=math.pi / 6)
+    r = pk['side_intake']
+    for sx in (1, -1):
+        for t in np.linspace(0.18, 0.82, 4):
+            y = 0.62 + t * 0.19; p = C.surf((-0.4, sx * y, 0.37), (1, 0, 0), 2.0)
+            if p is not None: box(bm, V(p[0] - 0.03, sx * y, 0.365), (0.03, 0.005, 0.085), 0)
+    obj('grille_insert', bm, ['trim_black_gloss'], sharp=40)
+    # tail: three vertical bars a side in the black band (sequential-look lamps), diffuser fins, quad tips
     bm = bmesh.new()
     for sx in (1, -1):
-        for yc in (0.60, 0.67, 0.74):
-            box(bm, (sx * yc, L / 2 - B.TR['back'] - 0.003, 0.815), (0.018, 0.01, 0.06), 0)
+        for yc in (0.62, 0.69, 0.76):
+            q = C.tail_pt(sx * yc, 0.818, 0.008)
+            if q: box(bm, q, (0.017, 0.012, 0.052), 0)
     obj('light_tail', bm, ['lens_red'])
+    bm = bmesh.new()
+    for yy in np.linspace(-0.42, 0.42, 7):
+        q = C.tail_pt(yy, 0.39, 0.03)
+        if q: box(bm, q, (0.006, 0.075, 0.08), 0)
+    obj('diffuser_fins', bm, ['carbon_gloss'])
+    tips = []
+    for sx in (1, -1):
+        for yy in (0.61, 0.695):
+            q = C.tail_pt(sx * yy, 0.382, 0.0)
+            if q: tips.append(q)
+    bm = bmesh.new()
+    for q in tips:
+        lathe(bm, [(-0.12, 0.04), (0.0, 0.04), (0.012, 0.043), (0.012, 0.034), (-0.04, 0.032)], 20, 0, axis_pos=tuple(q), axis='y')
+    obj('exhaust', bm, ['exhaust_tip'])
     # carbon splitter + side skirts + diffuser fins
     bm = bmesh.new(); pts = []
     for y in np.linspace(0.95, -0.95, 33):
@@ -96,5 +134,9 @@ def build(B):
         obj('hood_scoop', bm, ['trim_black_gloss', 'grille_mesh'], sharp=50)
     cm.window_trim(C, B.K['glass']['side'], 'trim_black_gloss', 0.008)
     cm.side_lines(C, (1.80, 3.12), 0.24, 0.97, lean=0.0)
-    cm.mirrors(C, 1.86, 1.0, 'trim_black_gloss' if not gt else 'carbon_gloss', 0.95)
-    cm.exhaust(C, (-0.52, -0.42, 0.42, 0.52) if not gt else (-0.12, -0.03, 0.03, 0.12), 0.30, 0.04, 0.12)
+    cm.mirror_modern(C, 1.9, 1.0, 'paint_gloss' if not gt else 'carbon_gloss')
+    cm.handle_flush(C, 2.78, 0.875)
+    cm.panel_seams(C, hood=(0.3, 1.5, 0.66), deck=(4.34, 4.74, 0.6))
+    cm.wipers(C, 1.62)
+    cm.fuel_door(C, 3.9, 0.87, 0.07, -1)
+    cm.side_markers(C, 0.42, 4.58, 0.56)

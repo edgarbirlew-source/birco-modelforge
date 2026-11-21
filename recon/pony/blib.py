@@ -27,6 +27,10 @@ def std_mats(paint_rgb, paint_metal=0.3, paint_rough=0.18, stripe=(0.02, 0.02, 0
     mat('paint_gloss', paint_rgb, paint_metal, paint_rough, coat=1.0)
     mat('livery_stripe', stripe, 0.05, 0.75)
     mat('glass_tinted', (0.01, 0.012, 0.016), 0.0, 0.05)
+    g = MATS['glass_tinted']; g.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.45
+    try: g.surface_render_method = 'BLENDED'
+    except Exception: pass
+    mat('interior_satin', (0.03, 0.031, 0.034), 0.0, 0.7)
     mat('grille_mesh', (0.012, 0.012, 0.013), 0.2, 0.7)
     mat('trim_black_satin', (0.025, 0.025, 0.027), 0.0, 0.6)
     mat('trim_black_gloss', (0.01, 0.01, 0.011), 0.2, 0.2)
@@ -57,12 +61,16 @@ def obj(name, bm, mats, smooth=True, sharp=35):
     PARTS[name] = o; return o
 
 
-def from_arrays(name, v, f, mname, L, sharp=38):
+def from_arrays(name, v, f, mname, L, sharp=38, n=None):
+    """n: per-vertex normals from the body field (smooth reflections); kept as custom normals in the GLB"""
     bm = bmesh.new(); vv = [bm.verts.new((float(p[1]), L / 2 - float(p[0]), float(p[2]))) for p in v]
     for t in f:
         try: bm.faces.new((vv[t[0]], vv[t[1]], vv[t[2]]))   # (u,y,z)->(y, L/2-u, z) is a rotation: winding kept
         except ValueError: pass
-    return obj(name, bm, [mname], sharp=sharp)
+    o = obj(name, bm, [mname], sharp=sharp)
+    if n is not None:
+        o.data.normals_split_custom_set_from_vertices([(float(q[1]), -float(q[0]), float(q[2])) for q in n])
+    return o
 
 
 # ---------- primitives ----------
@@ -188,5 +196,6 @@ def wheel(name, pos, R, rr, width, style, side, mats=('rubber_tyre', 'rim_metal'
 
 
 def export(path):
+    bpy.context.scene['birco'] = 1     # game (src/glb.js) keeps authored normals only when the scene carries this flag
     bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=False, export_apply=True, export_yup=True,
-                              export_materials='EXPORT', export_extras=False, export_cameras=False, export_lights=False)
+                              export_materials='EXPORT', export_extras=True, export_cameras=False, export_lights=False)

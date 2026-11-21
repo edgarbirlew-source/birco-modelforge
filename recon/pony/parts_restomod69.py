@@ -10,10 +10,12 @@ from . import common as cm
 
 def materials():
     blib.std_mats((0.012, 0.012, 0.014), 0.55, 0.12, rim=(0.75, 0.76, 0.78), caliper=(0.75, 0.04, 0.03))
+    blib.mat('interior_seat_satin', (0.30, 0.13, 0.05), 0.0, 0.5)    # saddle-brown leather
 
 
 def build(B):
     C = cm.Ctx(B); S = B.SPEC; L = C.L; V = C.V
+    cm.interior(C, wheel_r=0.18)
     cm.wheels(C, 0.245, (0.27, 0.32), 'deep5', ('rubber_tyre', 'rim_metal', 'rim_polished', 'brake_disc', 'caliper', 'trim_black_satin'))
     # quad halo lamps: inner pair at the grille ends, outer pair in the fender pods
     cm.round_lamps(C, [(0.47, 0.645), (-0.47, 0.645), (0.735, 0.645), (-0.735, 0.645)], 0.078, 0.075, halo=True)
@@ -53,5 +55,9 @@ def build(B):
     cm.window_trim(C, B.K['glass']['side'], 'trim_black_gloss', 0.007)
     cm.side_lines(C, (1.93, 3.0), 0.24, 0.87)
     cm.handles(C, 2.82, 0.80, 'trim_black_gloss')
-    cm.mirrors(C, 2.03, 0.905, 'paint_gloss', 0.9)
+    cm.mirror_modern(C, 2.03, 0.905, 'paint_gloss')
     cm.exhaust(C, (0.5, 0.6, -0.5, -0.6), 0.25, 0.034, 0.15)
+    cm.panel_seams(C, hood=(0.22, 1.74, 0.62), deck=(4.26, 4.74, 0.62))
+    cm.wipers(C, 1.87, 0.4)
+    cm.side_markers(C, 0.3, 4.64, 0.55)
+    cm.grille_eggcrate(C, B.GR['hw'] - 0.03, B.GR['z0'] + 0.02, B.GR['z1'] - 0.02, 0.05, 0.04)

@@ -5,17 +5,20 @@ import bmesh, math
 import numpy as np
 from mathutils import Vector
 from . import blib
+from . import common as cm
 from .blib import box, lathe, tube, sweep, obj, mirror_x, wheel
 from .field import surface
 
 
 def materials():
     blib.std_mats((0.88, 0.30, 0.012), 0.25, 0.16)
+    blib.mat('interior_seat_satin', (0.03, 0.03, 0.032), 0.0, 0.42)   # black vinyl high-backs
 
 
 def build(B):
     S = B.SPEC; L = S['L']; V = lambda u, y, z: Vector((y, L / 2 - u, z))
     surf = lambda p, d, span=1.5: surface(B.field, p, d, span)
+    cm.interior(cm.Ctx(B), wheel_r=0.195)
     # wheels
     for nm, u, sx in (('wheel_FL', S['FA'], -1), ('wheel_FR', S['FA'], 1), ('wheel_RL', S['RA'], -1), ('wheel_RR', S['RA'], 1)):
         wheel(nm, (sx * S['TRACK'] / 2, L / 2 - u, S['AZ']), S['TYRE_R'], 0.205, 0.235 if u < 2 else 0.25, 'rally', sx, mats=('rubber_tyre', 'rim_polished', 'rim_polished', 'brake_disc', 'caliper', 'trim_black_satin'))
@@ -133,3 +136,8 @@ def build(B):
     for sx in (1, -1):
         lathe(bm, [(0.0, 0.03), (0.12, 0.034), (0.12, 0.028), (0.02, 0.026)], 16, 0, axis_pos=(sx * 0.55, -L / 2 + 0.2, 0.27), axis='y')
     obj('exhaust', bm, ['exhaust_tip'])
+    C = cm.Ctx(B)
+    cm.panel_seams(C, hood=(0.22, 1.74, 0.62), deck=(4.22, 4.7, 0.6))
+    cm.wipers(C, 1.87, 0.4, 'chrome')
+    cm.side_markers(C, 0.3, 4.6, 0.56)
+    cm.grille_eggcrate(C, B.GR['hw'] - 0.03, B.GR['z0'] + 0.02, B.GR['z1'] - 0.02, 0.055, 0.045)
