@@ -56,6 +56,70 @@
       "sidewaysScrollPx": 0,
       "scriptErrors": [],
       "file": "status.png"
+    },
+    {
+      "path": "/settings/ (gear sheet)",
+      "finalUrl": "/settings/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "file": "sheet.png"
+    },
+    {
+      "path": "/workbench/",
+      "finalUrl": "/workbench/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "file": "workbench-dark.png"
+    },
+    {
+      "path": "/uploads/",
+      "finalUrl": "/uploads/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "file": "uploads-dark.png"
+    },
+    {
+      "path": "/settings/",
+      "finalUrl": "/settings/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "file": "settings-dark.png"
+    },
+    {
+      "path": "/settings/connections/",
+      "finalUrl": "/settings/connections/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "file": "settings-connections-dark.png"
+    },
+    {
+      "path": "/settings/help/",
+      "finalUrl": "/settings/help/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "file": "settings-help-dark.png"
+    },
+    {
+      "path": "/status/",
+      "finalUrl": "/status/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "file": "status-dark.png"
+    },
+    {
+      "path": "/settings/ (gear sheet, dark)",
+      "finalUrl": "/settings/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "file": "sheet-dark.png"
     }
   ]
 }
