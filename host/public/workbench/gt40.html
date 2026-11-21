@@ -2,9 +2,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#e9edf2;--panel:#ffffff;--ink:#0f1d2e;--muted:#566579;--line:#d3dae4;--accent:#e8590c;--chip:#f4f6f9;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a131e;--panel:#111d2b;--ink:#e3eaf3;--muted:#93a3b8;--line:#253850;--accent:#ff7a2e;--chip:#172638;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0a131e;--panel:#111d2b;--ink:#e3eaf3;--muted:#93a3b8;--line:#253850;--accent:#ff7a2e;--chip:#172638;color-scheme:dark}
+:root{--bg:var(--mf-bg,#e9edf2);--panel:var(--mf-surface,#ffffff);--ink:var(--mf-ink,#0f1d2e);--muted:var(--mf-muted,#566579);--line:var(--mf-line,#d3dae4);--accent:var(--mf-accent,#e8590c);--chip:#f4f6f9;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--mf-bg,#0a131e);--panel:var(--mf-surface,#111d2b);--ink:var(--mf-ink,#e3eaf3);--muted:var(--mf-muted,#93a3b8);--line:var(--mf-line,#253850);--accent:var(--mf-accent,#ff7a2e);--chip:#172638;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:var(--mf-bg,#0a131e);--panel:var(--mf-surface,#111d2b);--ink:var(--mf-ink,#e3eaf3);--muted:var(--mf-muted,#93a3b8);--line:var(--mf-line,#253850);--accent:var(--mf-accent,#ff7a2e);--chip:#172638;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
 nav{position:sticky;top:0;z-index:5;display:flex;gap:4px;align-items:center;padding:8px 16px;background:#0a131e;overflow-x:auto;white-space:nowrap}
 nav a{color:#e3eaf3;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px}nav a.on{color:var(--mf-on-accent,#fff);background:var(--mf-accent,#e8590c)}

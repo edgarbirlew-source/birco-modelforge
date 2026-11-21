@@ -24,9 +24,9 @@
   var HEADING_FONT = '"Barlow Condensed",system-ui,sans-serif';
   var FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Montserrat:wght@700;800&display=swap';
   var CSS = [
-    ':root{--wm-silver:#C0C6CC;--wm-blue:#007BFF;--wm-top:#0F2437;--mf-surface:#ffffff;--mf-line:#d3dae4;--mf-ink:#0f1d2e;--mf-muted:#566579;--mf-rail:#0f2238;--mf-rail-ink:#dfe7f1;--mf-rail-muted:#8ea1b8;--mf-rail-active:#1b3654;--mf-shell-h:56px;--mf-tab-h:62px;--mf-rail-w:84px;--mf-accent:' + ACCENT.light + ';--mf-on-accent:' + ACCENT.onLight + ';--mf-radius:6px}',
-    '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wm-top:#C0C6CC;--mf-surface:#111d2b;--mf-line:#253850;--mf-ink:#e3eaf3;--mf-muted:#93a3b8;--mf-rail:#070f19;--mf-rail-muted:#7f93ab;--mf-rail-active:#16283d;--mf-accent:' + ACCENT.dark + ';--mf-on-accent:' + ACCENT.onDark + '}}',
-    ':root[data-theme="dark"]{--wm-top:#C0C6CC;--mf-surface:#111d2b;--mf-line:#253850;--mf-ink:#e3eaf3;--mf-muted:#93a3b8;--mf-rail:#070f19;--mf-rail-muted:#7f93ab;--mf-rail-active:#16283d;--mf-accent:' + ACCENT.dark + ';--mf-on-accent:' + ACCENT.onDark + '}',
+    ':root{--wm-silver:#C0C6CC;--wm-blue:#007BFF;--wm-top:#0F2437;--mf-bg:#e9edf2;--mf-surface:#ffffff;--mf-surface-2:#f3f5f8;--mf-line:#d3dae4;--mf-ink:#0f1d2e;--mf-muted:#566579;--mf-rail:#0f2238;--mf-rail-ink:#dfe7f1;--mf-rail-muted:#8ea1b8;--mf-rail-active:#1b3654;--mf-shell-h:56px;--mf-tab-h:62px;--mf-rail-w:84px;--mf-accent:' + ACCENT.light + ';--mf-on-accent:' + ACCENT.onLight + ';--mf-radius:6px}',
+    '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wm-top:#C0C6CC;--mf-bg:#0a131e;--mf-surface:#111d2b;--mf-surface-2:#172638;--mf-line:#253850;--mf-ink:#e3eaf3;--mf-muted:#93a3b8;--mf-rail:#070f19;--mf-rail-muted:#7f93ab;--mf-rail-active:#16283d;--mf-accent:' + ACCENT.dark + ';--mf-on-accent:' + ACCENT.onDark + '}}',
+    ':root[data-theme="dark"]{--wm-top:#C0C6CC;--mf-bg:#0a131e;--mf-surface:#111d2b;--mf-surface-2:#172638;--mf-line:#253850;--mf-ink:#e3eaf3;--mf-muted:#93a3b8;--mf-rail:#070f19;--mf-rail-muted:#7f93ab;--mf-rail-active:#16283d;--mf-accent:' + ACCENT.dark + ';--mf-on-accent:' + ACCENT.onDark + '}',
     'h1,h2,h3{font-family:' + HEADING_FONT + ';font-weight:600}',
     'body.mf-shelled{padding-left:var(--mf-rail-w)}',
     '.mf-shell-head{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;',

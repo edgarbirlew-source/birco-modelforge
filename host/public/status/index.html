@@ -1,8 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ModelForge status</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><meta name="theme-color" content="#0F2437">
 <style>
-:root{--bg:#e9edf2;--panel:#fff;--ink:#0f1d2e;--mute:#566579;--line:#d3dae4;--accent:#e8590c;--ok:#1d7a4c;--bad:#c42b2b}
-@media (prefers-color-scheme:dark){:root{--bg:#0a131e;--panel:#111d2b;--ink:#e3eaf3;--mute:#93a3b8;--line:#253850;--accent:#ff7a2e;--ok:#4cc38a;--bad:#ff6b6b}}
+:root{--bg:var(--mf-bg,#e9edf2);--panel:var(--mf-surface,#fff);--ink:var(--mf-ink,#0f1d2e);--mute:var(--mf-muted,#566579);--line:var(--mf-line,#d3dae4);--accent:var(--mf-accent,#e8590c);--ok:#1d7a4c;--bad:#c42b2b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--mf-bg,#0a131e);--panel:var(--mf-surface,#111d2b);--ink:var(--mf-ink,#e3eaf3);--mute:var(--mf-muted,#93a3b8);--line:var(--mf-line,#253850);--accent:var(--mf-accent,#ff7a2e);--ok:#4cc38a;--bad:#ff6b6b}}
+:root[data-theme="dark"]{--bg:var(--mf-bg,#0a131e);--panel:var(--mf-surface,#111d2b);--ink:var(--mf-ink,#e3eaf3);--mute:var(--mf-muted,#93a3b8);--line:var(--mf-line,#253850);--accent:var(--mf-accent,#ff7a2e);--ok:#4cc38a;--bad:#ff6b6b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
 .wrap{max-width:860px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px}h1{font-size:22px;margin:4px 0}h2{font-size:17px;margin:18px 0 6px}
 .sub{color:var(--mute);margin:4px 0 10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:10px}

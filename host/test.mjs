@@ -63,6 +63,12 @@ try {
   for (const f of ['public/workbench/index.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/status/index.html', 'public/kit/index.html']) {
     const src = (await import('node:fs')).readFileSync(f, 'utf8');
     ok(!/<nav style=/i.test(src) && !/background:#0a131e;font:14px/i.test(src), 'MF-D7k: no old dark page menu strip in ' + f); }
+  // MF-D7j: page palettes read the shared --mf-* tokens (spec v1.1 PontiMax bg/surface/line/ink/muted/accent), and every page follows the Settings theme override.
+  ok(/--mf-bg:#e9edf2/.test(shell.CSS) && (shell.CSS.match(/--mf-bg:#0a131e/g) || []).length === 2 && /--mf-surface-2:#172638/.test(shell.CSS), 'MF-D7j: shell defines --mf-bg and --mf-surface-2 for light and dark');
+  for (const f of ['public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/settings/index.html', 'public/settings/connections/index.html', 'public/settings/help/index.html']) {
+    const src = (await import('node:fs')).readFileSync(f, 'utf8');
+    ok((src.match(/--bg:var\(--mf-bg,/g) || []).length === 3 && !/--(bg|panel|ink|line):#/.test(src), 'MF-D7j: ' + f + ' palette uses --mf-* tokens');
+    ok(src.includes(':root:not([data-theme="light"])') && src.includes(':root[data-theme="dark"]'), 'MF-D7j: ' + f + ' follows the light/dark Settings override'); }
   // MF-D7f: top bar and tab bar copy PontiMax (top bar on --surface with a --line border, tab bar on --rail, active tab = rail-ink text + orange bar), light and dark.
   ok(/mf-shell-head\{[^}]*\}?[^']*'height[^']*',\s*'background:var\(--mf-surface\);color:var\(--mf-ink\);border-bottom:1px solid var\(--mf-line\)/.test(shell.CSS) || shell.CSS.includes('background:var(--mf-surface);color:var(--mf-ink);border-bottom:1px solid var(--mf-line)'), 'v1.1: top bar on PontiMax surface with line border');
   ok(shell.CSS.includes('--mf-surface:#ffffff') && shell.CSS.includes('--mf-surface:#111d2b') && shell.CSS.includes('--mf-rail:#0f2238') && shell.CSS.includes('--mf-rail:#070f19') && shell.CSS.includes('background:var(--mf-rail)') && !/aside\.mf-rail\{[^}]*background:var\(--wm-top\)/.test(shell.CSS) && !/\.mf-shell-head[^}]*background:var\(--wm-top\)/.test(shell.CSS), 'v1.1: tab bar on PontiMax rail token in light and dark (never the silver wordmark colour)');
