@@ -34,7 +34,7 @@ const shoot = async (path, name) => {
   await page.waitForTimeout(1200); // let the shell script and any 3D viewer settle
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   const file = `${name}.png`;
-  await page.screenshot({ path: join(OUT, file), fullPage: true });
+  await page.screenshot({ path: join(OUT, file), fullPage: true, timeout: 60000 }); // MF-D7j: the full-page shot of the 3D workbench also needs 60 s
   page.off('pageerror', onErr);
   const row = { path, finalUrl: page.url().replace(base, ''), status: res ? res.status() : null, sidewaysScrollPx: overflow, scriptErrors: errors, file };
   const bad = !res || res.status() >= 400 || overflow > 1;
