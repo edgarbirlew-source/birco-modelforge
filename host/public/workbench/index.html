@@ -2,9 +2,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#e9edf2;--panel:#ffffff;--ink:#0f1d2e;--muted:#566579;--line:#d3dae4;--accent:#e8590c;--ok:#1d7a4c;--bad:#c42b2b;--warn:#a86a10;--chip:#f4f6f9;--view:#f4f6f9;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a131e;--panel:#111d2b;--ink:#e3eaf3;--muted:#93a3b8;--line:#253850;--accent:#ff7a2e;--ok:#4cc38a;--bad:#ff6b6b;--warn:#e2a640;--chip:#172638;--view:#172638;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0a131e;--panel:#111d2b;--ink:#e3eaf3;--muted:#93a3b8;--line:#253850;--accent:#ff7a2e;--ok:#4cc38a;--bad:#ff6b6b;--warn:#e2a640;--chip:#172638;--view:#172638;color-scheme:dark}
+:root{--bg:var(--mf-bg,#e9edf2);--panel:var(--mf-surface,#ffffff);--ink:var(--mf-ink,#0f1d2e);--muted:var(--mf-muted,#566579);--line:var(--mf-line,#d3dae4);--accent:var(--mf-accent,#e8590c);--ok:#1d7a4c;--bad:#c42b2b;--warn:#a86a10;--chip:#f4f6f9;--view:#f4f6f9;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--mf-bg,#0a131e);--panel:var(--mf-surface,#111d2b);--ink:var(--mf-ink,#e3eaf3);--muted:var(--mf-muted,#93a3b8);--line:var(--mf-line,#253850);--accent:var(--mf-accent,#ff7a2e);--ok:#4cc38a;--bad:#ff6b6b;--warn:#e2a640;--chip:#172638;--view:#172638;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:var(--mf-bg,#0a131e);--panel:var(--mf-surface,#111d2b);--ink:var(--mf-ink,#e3eaf3);--muted:var(--mf-muted,#93a3b8);--line:var(--mf-line,#253850);--accent:var(--mf-accent,#ff7a2e);--ok:#4cc38a;--bad:#ff6b6b;--warn:#e2a640;--chip:#172638;--view:#172638;color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
 .wrap{max-width:1240px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
 h1{font-size:1.6rem;margin:0;text-wrap:balance}h2{font-size:1.15rem;margin:0 0 10px;text-wrap:balance}
