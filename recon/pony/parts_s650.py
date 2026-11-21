@@ -1,0 +1,100 @@
+"""Modern pony parts (widebody + track GT): slim lamps with three-dash running lights, three vertical tail bars a side,
+carbon splitter and skirts, ducktail or swan-neck wing, hood scoop / vents, louvre slats, forged or track wheels."""
+import bmesh, math
+import numpy as np
+from mathutils import Vector
+from . import blib
+from .blib import box, lathe, tube, sweep, obj, two_sided
+from . import common as cm
+
+
+def materials(gt):
+    if gt:
+        blib.std_mats((0.36, 0.40, 0.46), 0.65, 0.22, rim=(0.55, 0.43, 0.2), caliper=(0.75, 0.05, 0.04))
+    else:
+        blib.std_mats((0.62, 0.02, 0.015), 0.35, 0.14, rim=(0.25, 0.25, 0.27), caliper=(0.75, 0.05, 0.04))
+    blib.mat('carbon_charcoal', (0.035, 0.038, 0.045), 0.5, 0.3)
+
+
+def build(B):
+    gt = B.K['gt']; C = cm.Ctx(B); S = B.SPEC; L = C.L; V = C.V
+    if gt:
+        cm.wheels(C, 0.26, (0.29, 0.33), 'track', ('rubber_tyre', 'rim_metal', 'rim_metal', 'brake_disc', 'caliper', 'trim_black_satin'))
+    else:
+        cm.wheels(C, 0.26, (0.29, 0.34), 'forged10', ('rubber_tyre', 'rim_metal', 'rim_polished', 'brake_disc', 'caliper', 'trim_black_satin'))
+    # slim head lamps: one continuous clear lens strip in the slanted slot, three running-light dashes on its top edge
+    bm = bmesh.new()
+    for sx in (1, -1):
+        path = []
+        for y, z in B.K['LAMP']:
+            p = C.surf((-0.4, sx * y, z), (1, 0, 0), 2.0)
+            if p is not None: path.append(V(p[0] + 0.012, sx * y, z - 0.004))
+        if sx < 0: path = path[::-1]
+        sweep(bm, path, [(-0.02, -0.02), (0.02, -0.02), (0.02, 0.014), (-0.02, 0.014)], 0)
+        for k in (1, 4, 7):
+            y, z = B.K['LAMP'][k]; p = C.surf((-0.4, sx * y, z), (1, 0, 0), 2.0)
+            if p is not None: box(bm, V(p[0] + 0.004, sx * y, z + 0.016), (0.034, 0.012, 0.006), 1)
+    obj('light_head', bm, ['lens_clear', 'led_drl'])
+    # tail: three vertical bars each side in the black band
+    bm = bmesh.new()
+    for sx in (1, -1):
+        for yc in (0.60, 0.67, 0.74):
+            box(bm, (sx * yc, L / 2 - B.TR['back'] - 0.003, 0.815), (0.018, 0.01, 0.06), 0)
+    obj('light_tail', bm, ['lens_red'])
+    # carbon splitter + side skirts + diffuser fins
+    bm = bmesh.new(); pts = []
+    for y in np.linspace(0.95, -0.95, 33):
+        p = C.surf((-0.3, y, 0.27), (1, 0, 0))
+        if p is not None: pts.append((p[0], y))
+    outer = [V(u - (0.07 if not gt else 0.09), y, 0.19) for u, y in pts]; inner = [V(u + 0.3, y * 0.95, 0.19) for u, y in pts]
+    vo = [bm.verts.new(p) for p in outer]; vi = [bm.verts.new(p) for p in inner]
+    vo2 = [bm.verts.new(p + Vector((0, 0, 0.016))) for p in outer]; vi2 = [bm.verts.new(p + Vector((0, 0, 0.016))) for p in inner]
+    for k in range(len(pts) - 1):
+        bm.faces.new((vo[k], vi[k], vi[k + 1], vo[k + 1])); bm.faces.new((vo2[k], vo2[k + 1], vi2[k + 1], vi2[k])); bm.faces.new((vo[k], vo[k + 1], vo2[k + 1], vo2[k]))
+    for sx in (1, -1):
+        sk = [q for q in (C.on_side(u, 0.215, 0.0) for u in np.linspace(1.42, 3.12, 12)) if q]
+        path = [V(u, sx * y, z) for u, y, z in sk]
+        sweep(bm, path if sx < 0 else path[::-1], [(-0.02, -0.035), (0.05, -0.035), (0.055, -0.02), (0.0, 0.04), (-0.02, 0.04)], 0)
+    for yy in (-0.45, -0.15, 0.15, 0.45):
+        box(bm, V(4.70, yy, 0.27), (0.12, 0.006, 0.05), 0)
+    obj('splitter', bm, ['carbon_gloss'], sharp=50)
+    # rear: ducktail (widebody) or swan-neck wing (GT)
+    bm = bmesh.new(); pts = []
+    for y in np.linspace(0.86, -0.86, 27):
+        p = C.surf((L - 0.06, y, 1.6), (0, 0, -1))
+        if p is not None: pts.append(V(p[0], y, p[2] - 0.004))
+    sweep(bm, pts, [(-0.07, 0.0), (0.035, 0.0), (0.05, 0.07 if not gt else 0.03), (0.0, 0.065 if not gt else 0.028)], 0)
+    obj('rear_spoiler', bm, ['paint_gloss' if not gt else 'carbon_gloss'], sharp=50)
+    if gt:
+        bm = bmesh.new()
+        span = 0.86; uw = 4.70; zw = 1.36
+        sec = [(-0.17, 0.0), (-0.1, 0.03), (0.05, 0.03), (0.17, -0.005), (0.16, -0.02), (0.0, -0.01), (-0.16, -0.012)]
+        sweep(bm, [V(uw, y, zw + 0.02 * (abs(y) / span) ** 2) for y in np.linspace(span, -span, 17)], sec, 0, up=Vector((0, 0, 1)))
+        for sx in (1, -1):
+            box(bm, V(uw, sx * (span + 0.006), zw - 0.01), (0.005, 0.17, 0.06), 0)           # end plates
+            for yy in (0.36,):
+                d = C.surf((4.45, sx * yy, 1.6), (0, 0, -1)); zb = d[2] if d is not None else 1.04
+                path = [V(4.42, sx * yy, zb), V(4.5, sx * yy, zb + 0.18), V(4.62, sx * yy, zw + 0.11), V(4.72, sx * yy, zw + 0.03)]
+                sweep(bm, path, [(-0.006, -0.05), (0.006, -0.05), (0.006, 0.05), (-0.006, 0.05)], 0, up=Vector((1, 0, 0)))
+        obj('rear_wing', bm, ['carbon_gloss'], sharp=50)
+        # fender louvre slats
+        bm = bmesh.new()
+        for sx in (1, -1):
+            for k in range(5):
+                uu = 1.25 + k * 0.06; q = C.on_side(uu, 0.68, -0.03)
+                if q: box(bm, V(uu, sx * q[1], 0.68), (0.03, 0.006, 0.13), 0)
+        obj('louvres', bm, ['paint_gloss'])
+    else:
+        # raised hood scoop near the front of the power dome
+        bm = bmesh.new(); u0, u1 = 0.42, 0.86
+        d = C.surf((u0, 0, 1.5), (0, 0, -1)); zb = (d[2] if d is not None else 0.88) - 0.01
+        def sec(i):
+            t = i / 8; h = 0.07 * min(1, (1 - t) * 3) ** 0.5; w = 0.17 - 0.04 * t
+            return [(-w, 0), (-w, h * 0.8), (-w * 0.75, h), (w * 0.75, h), (w, h * 0.8), (w, 0)]
+        sweep(bm, [V(u0 + (u1 - u0) * i / 8, 0, zb + 0.03 * i / 8) for i in range(9)][::-1], sec, 0)
+        box(bm, V(u0 - 0.004, 0, zb + 0.04), (0.14, 0.006, 0.022), 1)
+        obj('hood_scoop', bm, ['trim_black_gloss', 'grille_mesh'], sharp=50)
+    cm.window_trim(C, B.K['glass']['side'], 'trim_black_gloss', 0.008)
+    cm.side_lines(C, (1.80, 3.12), 0.24, 0.97, lean=0.0)
+    cm.mirrors(C, 1.86, 1.0, 'trim_black_gloss' if not gt else 'carbon_gloss', 0.95)
+    cm.exhaust(C, (-0.52, -0.42, 0.42, 0.52) if not gt else (-0.12, -0.03, 0.03, 0.12), 0.30, 0.04, 0.12)
