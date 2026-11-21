@@ -64,7 +64,7 @@
     '.mf-sheet .mf-close{float:right;border:1px solid var(--mf-line,#d3dae4);background:transparent;color:inherit;border-radius:var(--mf-radius);padding:6px 10px;cursor:pointer}',
     '.mf-version{margin-top:16px;color:var(--mf-muted,#566579);font-size:12px}',
     // MF-D7g: the old dark page menu (body > nav) repeats the shell's tabs, so it is hidden once the shell is on.
-    'body.mf-shelled>nav{display:none}',
+    'body.mf-shelled>nav{display:none!important}',
     // MF-D8: page buttons follow the spec too: 6px corners everywhere, 42px tall at phone width.
     'body.mf-shelled button:not(.mf-gear):not(.mf-avatar),body.mf-shelled select{border-radius:var(--mf-radius)}',
     '@media (max-width:' + PHONE_MAX + 'px){body.mf-shelled button:not(.mf-gear):not(.mf-avatar),body.mf-shelled select{min-height:42px}}'
@@ -98,7 +98,7 @@
     if (!document.getElementById('mf-shell-fonts')) document.head.appendChild(el('link', { id: 'mf-shell-fonts', rel: 'stylesheet', href: FONTS_HREF }));
     document.head.appendChild(el('style', { id: 'mf-shell-css', text: CSS }));
     // The old per-page top nav is replaced by the standard shell.
-    var old = document.querySelector('body > nav'); if (old) old.hidden = true;
+    var old = document.querySelector('body > nav'); if (old) { old.hidden = true; old.style.display = 'none'; } // MF-D7k: an inline display:flex beat [hidden] and the CSS rule
 
     var wm = el('a', { class: 'mf-wordmark', href: '/workbench/', 'aria-label': 'ModelForge home' });
     wm.appendChild(document.createTextNode('MODEL')); wm.appendChild(el('b', { text: 'FORGE' }));
