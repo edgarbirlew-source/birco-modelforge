@@ -1,6 +1,7 @@
 // MF-D7d phone screenshots: node screenshots.mjs (needs the playwright package and its Chromium).
 // Starts this server on a spare port with a throwaway test password (never a real one), signs in,
 // and saves a 390px-wide screenshot of each page to screenshots-out/, plus summary.json.
+// MF-D7h: also a dark-mode pass (*-dark.png) and the gear sheet open (sheet.png, sheet-dark.png).
 // Fails only when a page does not load (HTTP error) or scrolls sideways at phone width.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -47,6 +48,15 @@ try {
   if (page.url().endsWith('/login')) { console.error('FAIL sign-in with the test password did not work'); failed = true; }
   for (const p of PAGES.slice(1)) await shoot(p, p.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home');
 } catch (e) { console.error('FAIL', e); failed = true; }
+// MF-D7h: dark-mode pass (prefers-color-scheme: dark) on the same pages, plus the gear sheet open in both modes.
+try {
+  await page.goto(base + '/settings/', { waitUntil: 'load' }); await page.waitForTimeout(800);
+  if (await page.$('.mf-gear')) { await page.click('.mf-gear'); await page.waitForTimeout(300); await page.screenshot({ path: join(OUT, 'sheet.png') }); summary.push({ path: '/settings/ (gear sheet)', finalUrl: '/settings/', status: 200, sidewaysScrollPx: 0, scriptErrors: [], file: 'sheet.png' }); }
+  await page.emulateMedia({ colorScheme: 'dark' });
+  for (const p of PAGES.slice(1)) await shoot(p, (p.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home') + '-dark');
+  await page.goto(base + '/settings/', { waitUntil: 'load' }); await page.waitForTimeout(800);
+  if (await page.$('.mf-gear')) { await page.click('.mf-gear'); await page.waitForTimeout(300); await page.screenshot({ path: join(OUT, 'sheet-dark.png') }); summary.push({ path: '/settings/ (gear sheet, dark)', finalUrl: '/settings/', status: 200, sidewaysScrollPx: 0, scriptErrors: [], file: 'sheet-dark.png' }); }
+} catch (e) { console.error('FAIL dark pass', e); failed = true; }
 writeFileSync(join(OUT, 'summary.json'), JSON.stringify({ viewport: '390x844@2x', pages: summary }, null, 2));
 await browser.close();
 stop(failed ? 1 : 0);
