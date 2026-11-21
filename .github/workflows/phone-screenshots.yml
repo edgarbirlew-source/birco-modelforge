@@ -47,12 +47,12 @@ jobs:
             let s; try { s = JSON.parse(fs.readFileSync("screenshots-out/summary.json", "utf8")); } catch { s = { pages: [] }; }
             const repo = process.env.GITHUB_REPOSITORY;
             const onMain = process.env.GITHUB_EVENT_NAME === "push" && process.env.GITHUB_REF === "refs/heads/main";
-            const out = ["## Phone screenshots (390px)", "", "| Page | Status | Sideways scroll | Script errors | Picture |", "|---|---|---|---|---|"];
+            const out = ["## Phone screenshots (390px)", "", "| Page | Status | Sideways scroll | Script errors | Background | Picture |", "|---|---|---|---|---|---|"];
             for (const p of s.pages) {
               const pic = onMain ? `[${p.file}](https://github.com/${repo}/blob/ci/phone-screenshots/latest/${p.file})` : `${p.file} (in the artifact)`;
-              out.push(`| ${p.path} | ${p.status} | ${p.sidewaysScrollPx}px | ${p.scriptErrors.length} | ${pic} |`);
+              out.push(`| ${p.path}${p.mode === "dark" ? " (dark)" : ""} | ${p.status} | ${p.sidewaysScrollPx}px | ${p.scriptErrors.length} | ${p.bgColor || ""} | ${pic} |`);
             }
-            if (!s.pages.length) out.push("| (no results) | | | | |");
+            if (!s.pages.length) out.push("| (no results) | | | | | |");
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out.join("\n") + "\n");
           '
       - name: Copy screenshots to the ci/phone-screenshots branch (main only)
