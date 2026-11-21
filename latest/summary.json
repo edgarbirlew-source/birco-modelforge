@@ -7,6 +7,8 @@
       "status": 200,
       "sidewaysScrollPx": 0,
       "scriptErrors": [],
+      "bgColor": "rgba(0, 0, 0, 0)",
+      "mode": "light",
       "file": "login.png"
     },
     {
@@ -15,6 +17,8 @@
       "status": 200,
       "sidewaysScrollPx": 0,
       "scriptErrors": [],
+      "bgColor": "rgb(233, 237, 242)",
+      "mode": "light",
       "file": "workbench.png"
     },
     {
@@ -23,6 +27,8 @@
       "status": 200,
       "sidewaysScrollPx": 0,
       "scriptErrors": [],
+      "bgColor": "rgb(233, 237, 242)",
+      "mode": "light",
       "file": "uploads.png"
     },
     {
@@ -31,6 +37,8 @@
       "status": 200,
       "sidewaysScrollPx": 0,
       "scriptErrors": [],
+      "bgColor": "rgb(233, 237, 242)",
+      "mode": "light",
       "file": "settings.png"
     },
     {
@@ -39,6 +47,8 @@
       "status": 200,
       "sidewaysScrollPx": 0,
       "scriptErrors": [],
+      "bgColor": "rgb(233, 237, 242)",
+      "mode": "light",
       "file": "settings-connections.png"
     },
     {
@@ -47,6 +57,8 @@
       "status": 200,
       "sidewaysScrollPx": 0,
       "scriptErrors": [],
+      "bgColor": "rgb(233, 237, 242)",
+      "mode": "light",
       "file": "settings-help.png"
     },
     {
@@ -55,7 +67,29 @@
       "status": 200,
       "sidewaysScrollPx": 0,
       "scriptErrors": [],
+      "bgColor": "rgb(233, 237, 242)",
+      "mode": "light",
       "file": "status.png"
+    },
+    {
+      "path": "/kit/",
+      "finalUrl": "/kit/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "bgColor": "rgb(233, 237, 242)",
+      "mode": "light",
+      "file": "kit.png"
+    },
+    {
+      "path": "/generator/",
+      "finalUrl": "/generator/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "bgColor": "rgb(233, 237, 242)",
+      "mode": "light",
+      "file": "generator.png"
     },
     {
       "path": "/settings/ (gear sheet)",
@@ -71,6 +105,8 @@
       "status": 200,
       "sidewaysScrollPx": 0,
       "scriptErrors": [],
+      "bgColor": "rgb(10, 19, 30)",
+      "mode": "dark",
       "file": "workbench-dark.png"
     },
     {
@@ -79,6 +115,8 @@
       "status": 200,
       "sidewaysScrollPx": 0,
       "scriptErrors": [],
+      "bgColor": "rgb(10, 19, 30)",
+      "mode": "dark",
       "file": "uploads-dark.png"
     },
     {
@@ -87,6 +125,8 @@
       "status": 200,
       "sidewaysScrollPx": 0,
       "scriptErrors": [],
+      "bgColor": "rgb(10, 19, 30)",
+      "mode": "dark",
       "file": "settings-dark.png"
     },
     {
@@ -95,6 +135,8 @@
       "status": 200,
       "sidewaysScrollPx": 0,
       "scriptErrors": [],
+      "bgColor": "rgb(10, 19, 30)",
+      "mode": "dark",
       "file": "settings-connections-dark.png"
     },
     {
@@ -103,6 +145,8 @@
       "status": 200,
       "sidewaysScrollPx": 0,
       "scriptErrors": [],
+      "bgColor": "rgb(10, 19, 30)",
+      "mode": "dark",
       "file": "settings-help-dark.png"
     },
     {
@@ -111,7 +155,29 @@
       "status": 200,
       "sidewaysScrollPx": 0,
       "scriptErrors": [],
+      "bgColor": "rgb(10, 19, 30)",
+      "mode": "dark",
       "file": "status-dark.png"
+    },
+    {
+      "path": "/kit/",
+      "finalUrl": "/kit/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "bgColor": "rgb(10, 19, 30)",
+      "mode": "dark",
+      "file": "kit-dark.png"
+    },
+    {
+      "path": "/generator/",
+      "finalUrl": "/generator/",
+      "status": 200,
+      "sidewaysScrollPx": 0,
+      "scriptErrors": [],
+      "bgColor": "rgb(10, 19, 30)",
+      "mode": "dark",
+      "file": "generator-dark.png"
     },
     {
       "path": "/settings/ (gear sheet, dark)",
