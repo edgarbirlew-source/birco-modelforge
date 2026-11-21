@@ -2,6 +2,7 @@
 // Starts this server on a spare port with a throwaway test password (never a real one), signs in,
 // and saves a 390px-wide screenshot of each page to screenshots-out/, plus summary.json.
 // MF-D7h: also a dark-mode pass (*-dark.png) and the gear sheet open (sheet.png, sheet-dark.png).
+// MF-D7k: page load timeout 60 s (the workbench 3D page timed out at 30 s on a busy runner).
 // Fails only when a page does not load (HTTP error) or scrolls sideways at phone width.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -29,7 +30,7 @@ const shoot = async (path, name) => {
   const errors = [];
   const onErr = e => errors.push(String(e.message || e).slice(0, 200));
   page.on('pageerror', onErr);
-  const res = await page.goto(base + path, { waitUntil: 'load', timeout: 30000 });
+  const res = await page.goto(base + path, { waitUntil: 'load', timeout: 60000 });
   await page.waitForTimeout(1200); // let the shell script and any 3D viewer settle
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   const file = `${name}.png`;
