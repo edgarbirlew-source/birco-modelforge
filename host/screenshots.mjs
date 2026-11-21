@@ -3,6 +3,8 @@
 // and saves a 390px-wide screenshot of each page to screenshots-out/, plus summary.json.
 // MF-D7h: also a dark-mode pass (*-dark.png) and the gear sheet open (sheet.png, sheet-dark.png).
 // MF-D7k: page load timeout 60 s (the workbench 3D page timed out at 30 s on a busy runner).
+// MF-D7l: /kit/ and /generator/ added; each row records the page background (bgColor), and /kit/ fails
+// if its light pass is not light or its dark pass is not dark (it used to be dark-only).
 // Fails only when a page does not load (HTTP error) or scrolls sideways at phone width.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -12,7 +14,7 @@ import { chromium } from 'playwright';
 
 const OUT = process.env.MF_SHOT_DIR || 'screenshots-out';
 mkdirSync(OUT, { recursive: true });
-const PAGES = ['/login', '/workbench/', '/uploads/', '/settings/', '/settings/connections/', '/settings/help/', '/status/'];
+const PAGES = ['/login', '/workbench/', '/uploads/', '/settings/', '/settings/connections/', '/settings/help/', '/status/', '/kit/', '/generator/'];
 const port = 19080 + Math.floor(Math.random() * 1000), base = `http://127.0.0.1:${port}`;
 const srv = spawn(process.execPath, ['server.mjs'], {
   env: { ...process.env, PORT: String(port), MF_PASSWORD: 'ci-throwaway-pass', MF_INBOX_KEY: 'ci-inbox-key', MF_UPLOAD_DIR: mkdtempSync(join(tmpdir(), 'mf-shots-')) },
@@ -26,18 +28,22 @@ const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, de
 const page = await ctx.newPage();
 const summary = [];
 let failed = false;
-const shoot = async (path, name) => {
+const lum = rgb => { const m = String(rgb).match(/\d+(\.\d+)?/g); if (!m || m.length < 3) return null; const [r, g, b] = m.slice(0, 3).map(Number); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; };
+const shoot = async (path, name, mode = 'light') => {
   const errors = [];
   const onErr = e => errors.push(String(e.message || e).slice(0, 200));
   page.on('pageerror', onErr);
   const res = await page.goto(base + path, { waitUntil: 'load', timeout: 60000 });
   await page.waitForTimeout(1200); // let the shell script and any 3D viewer settle
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  const bgColor = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const L = lum(bgColor);
+  const bgWrong = path === '/kit/' && L !== null && (mode === 'dark' ? L > 0.3 : L < 0.6);
   const file = `${name}.png`;
   await page.screenshot({ path: join(OUT, file), fullPage: true, timeout: 60000 }); // MF-D7j: the full-page shot of the 3D workbench also needs 60 s
   page.off('pageerror', onErr);
-  const row = { path, finalUrl: page.url().replace(base, ''), status: res ? res.status() : null, sidewaysScrollPx: overflow, scriptErrors: errors, file };
-  const bad = !res || res.status() >= 400 || overflow > 1;
+  const row = { path, finalUrl: page.url().replace(base, ''), status: res ? res.status() : null, sidewaysScrollPx: overflow, scriptErrors: errors, bgColor, mode, file };
+  const bad = !res || res.status() >= 400 || overflow > 1 || bgWrong;
   if (bad) failed = true;
   console.log(bad ? 'FAIL' : 'ok', JSON.stringify(row));
   summary.push(row);
@@ -54,7 +60,7 @@ try {
   await page.goto(base + '/settings/', { waitUntil: 'load' }); await page.waitForTimeout(800);
   if (await page.$('.mf-gear')) { await page.click('.mf-gear'); await page.waitForTimeout(300); await page.screenshot({ path: join(OUT, 'sheet.png') }); summary.push({ path: '/settings/ (gear sheet)', finalUrl: '/settings/', status: 200, sidewaysScrollPx: 0, scriptErrors: [], file: 'sheet.png' }); }
   await page.emulateMedia({ colorScheme: 'dark' });
-  for (const p of PAGES.slice(1)) await shoot(p, (p.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home') + '-dark');
+  for (const p of PAGES.slice(1)) await shoot(p, (p.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home') + '-dark', 'dark');
   await page.goto(base + '/settings/', { waitUntil: 'load' }); await page.waitForTimeout(800);
   if (await page.$('.mf-gear')) { await page.click('.mf-gear'); await page.waitForTimeout(300); await page.screenshot({ path: join(OUT, 'sheet-dark.png') }); summary.push({ path: '/settings/ (gear sheet, dark)', finalUrl: '/settings/', status: 200, sidewaysScrollPx: 0, scriptErrors: [], file: 'sheet-dark.png' }); }
 } catch (e) { console.error('FAIL dark pass', e); failed = true; }
