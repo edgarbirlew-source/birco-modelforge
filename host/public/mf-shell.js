@@ -54,15 +54,17 @@
     'aside.mf-rail .nav a.active::before{left:25%;right:25%;top:0;bottom:auto;width:auto;height:3px;border-radius:0}}',
     '.mf-sheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.45);display:flex;justify-content:flex-end}',
     '.mf-sheet[hidden]{display:none}',
-    '.mf-sheet-in{width:min(380px,100%);height:100%;overflow:auto;background:#fff;color:#0F2437;box-sizing:border-box;',
+    '.mf-sheet-in{width:min(380px,100%);height:100%;overflow:auto;background:var(--mf-surface,#fff);color:var(--mf-ink,#0f1d2e);box-sizing:border-box;',
     'padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) 16px;font:15px/1.4 "IBM Plex Sans",system-ui,sans-serif}',
     '.mf-sheet h2{font:600 22px/1.1 ' + HEADING_FONT + ';margin:4px 0 12px}',
     '.mf-sheet ul{list-style:none;margin:0;padding:0}',
-    '.mf-sheet li{display:flex;justify-content:space-between;gap:8px;padding:12px 2px;border-bottom:1px solid #C0C6CC}',
-    '.mf-sheet li small{color:#5f6268}',
+    '.mf-sheet li{display:flex;justify-content:space-between;gap:8px;padding:12px 2px;border-bottom:1px solid var(--mf-line,#d3dae4)}',
+    '.mf-sheet li small{color:var(--mf-muted,#566579)}',
     '.mf-sheet .mf-set-link{color:inherit;font-weight:600;text-decoration:none}',
-    '.mf-sheet .mf-close{float:right;border:1px solid #C0C6CC;background:transparent;border-radius:var(--mf-radius);padding:6px 10px;cursor:pointer}',
-    '.mf-version{margin-top:16px;color:#5f6268;font-size:12px}',
+    '.mf-sheet .mf-close{float:right;border:1px solid var(--mf-line,#d3dae4);background:transparent;color:inherit;border-radius:var(--mf-radius);padding:6px 10px;cursor:pointer}',
+    '.mf-version{margin-top:16px;color:var(--mf-muted,#566579);font-size:12px}',
+    // MF-D7g: the old dark page menu (body > nav) repeats the shell's tabs, so it is hidden once the shell is on.
+    'body.mf-shelled>nav{display:none}',
     // MF-D8: page buttons follow the spec too: 6px corners everywhere, 42px tall at phone width.
     'body.mf-shelled button:not(.mf-gear):not(.mf-avatar),body.mf-shelled select{border-radius:var(--mf-radius)}',
     '@media (max-width:' + PHONE_MAX + 'px){body.mf-shelled button:not(.mf-gear):not(.mf-avatar),body.mf-shelled select{min-height:42px}}'
