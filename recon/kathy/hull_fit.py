@@ -1,4 +1,4 @@
-"""MF-KATHY2c: fit one vehicle's body to all six of Kathy's renderings (step 6 of the GT40 method, outline fit).
+"""MF-KATHY2c/2c2: fit one vehicle's body to all six of Kathy's renderings (step 6 of the GT40 method, outline fit).
 
 Kathy's renderings are near-orthographic, so the body is fitted as an orthographic silhouette hull: a voxel grid in
 the vehicle frame is carved by the outline of every view at its fixed camera (fixtures/<id>/cameras.json, written
@@ -355,6 +355,11 @@ def main(vid, src, out):
     derived['register_mean_iou_coarse'] = [round(reg_start, 4), round(reg_best, 4)]
     occ, grid, carved = carve(views, masks, derived)
     occ = symmetrize(occ, grid)
+    sect = None
+    if os.environ.get('MF_SECTION_FIT', '1') != '0':      # MF-KATHY2c2: round the boxy sections (section_fit.py)
+        from recon.kathy.section_fit import section_fit
+        occ, sect = section_fit(occ, grid)
+        occ = symmetrize(occ, grid)
     wheels = wheel_layout(views, derived)
     occ = cut_wheels(occ, grid, wheels, derived)
     hi_m = mesh_from_occ(occ, grid)
@@ -362,7 +367,9 @@ def main(vid, src, out):
     tyres = trimesh.util.concatenate([t for wl in wheels for t in tyre(wl)])
     full = trimesh.util.concatenate([game, tyres])
 
-    report = {'vehicle': vid, 'task': 'MF-KATHY2c', 'method': 'orthographic silhouette hull, cropped edges open',
+    report = {'vehicle': vid, 'task': 'MF-KATHY2c2' if sect else 'MF-KATHY2c',
+              'method': 'orthographic silhouette hull, cropped edges open' + (', section curves fitted' if sect else ''),
+              'section_fit': sect,
               'voxel_m': VOXEL_M, 'derived_m': derived, 'wheels': wheels, 'wheel_assumed': WHEEL_ASSUMED,
               'voxels_carved_by_view': carved, 'views': {}}
     sheet = []
@@ -393,8 +400,11 @@ def main(vid, src, out):
     report['gates'] = {'game_body_le_60k': report['body_game_tris'] <= GAME_MAX_TRIS,
                        'game_body_one_closed_solid': report['body_game_watertight'],
                        'min_view_iou_ge_0_85': min(r['iou'] for r in report['views'].values()) >= 0.85}
-    report['not_yet'] = ('Outline hull only: section shape between the outlines (tumblehome, intakes, wing aerofoil, '
-                         'concave scoops) is not fitted yet; Perceptifx/Kathy 7.5 bar not claimed. Next: MF-KATHY2c2.')
+    report['not_yet'] = (('Section curves fitted (rounded sections, tumblehome). Concave detail inside the outline '
+                          '(side intakes, bonnet scoops, wing aerofoil camber) is not visible in any outline and is left '
+                          'to the texture bake; Perceptifx/Kathy 7.5 bar not claimed. Next: MF-KATHY2d.') if sect else
+                         ('Outline hull only: section shape between the outlines (tumblehome, intakes, wing aerofoil, '
+                          'concave scoops) is not fitted yet; Perceptifx/Kathy 7.5 bar not claimed. Next: MF-KATHY2c2.'))
     hi_m.export(os.path.join(out, 'body_hi.ply'))
     game.export(os.path.join(out, 'body_game.ply'))
     tyres.export(os.path.join(out, 'wheels.ply'))
