@@ -1,0 +1,412 @@
+"""MF-KATHY2c: fit one vehicle's body to all six of Kathy's renderings (step 6 of the GT40 method, outline fit).
+
+Kathy's renderings are near-orthographic, so the body is fitted as an orthographic silhouette hull: a voxel grid in
+the vehicle frame is carved by the outline of every view at its fixed camera (fixtures/<id>/cameras.json, written
+by recon.kathy.ortho_cameras). G7 rule: the renderings are the authority for proportions.
+
+Cropped edges are open: a voxel that projects past an image edge the vehicle touches (cameras.json cropped_edges),
+or into the inset band along that edge, is never carved by that view. Every view is therefore a lower bound there.
+
+Wheels are not part of the body. The wheel openings are cut from the hull (outboard of the wheel inner face only)
+and the four wheels are built as separate closed tyre solids from the side-view wheel circles. Track and tyre width
+are not visible in any view without crop, so they are ASSUMED (see WHEEL_ASSUMED) and reported as assumed.
+
+Frame (docs/INTEGRATION_CONTRACT.md): metres, Y up, nose -Z, vehicle right +X, origin ground / mid-wheelbase /
+centreline.
+
+usage: python -m recon.kathy.hull_fit <vehicle_id> <dir with 01_front.png ... 06_underside.png> <out dir>
+Inputs are read only; every file is re-hashed against fixtures/<id>/inputs_manifest.json when it exists.
+Outputs: body_hi.ply, body_game.ply, wheels.ply, preview.glb, fit_report.json, evidence_sheet.png.
+
+Registration: the front, rear, top and underside views have no wheel anchor, so each gets a bounded correction
+(scale <= 5 %, offset <= 10 px) that maximises the mean reprojection IoU of a coarse hull; side views stay fixed.
+"""
+import hashlib, json, os, sys
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SLOTS = ['01_front', '02_rear', '03_left', '04_right', '05_top', '06_underside']
+VOXEL_M = 0.01
+SMOOTH_VOX = float(os.environ.get("MF_SMOOTH_VOX", "2.0"))   # edge rounding of the hull, in voxels (sigma)
+PADV = 8
+GAME_MAX_TRIS = 60000
+INSET = 2
+REG_SCALE_MAX, REG_PX_MAX = 0.05, 10.0     # registration may move a view at most 5 % in scale and 10 px
+# Not visible in any uncropped view: assumed, typical mid-engine supercar values. Change only with a CCC message.
+WHEEL_ASSUMED = {'tyre_width_front_m': 0.27, 'tyre_width_rear_m': 0.33, 'tyre_outer_inset_m': 0.03,
+                 'arch_clearance': 1.08}
+
+
+def sha256(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 16), b''):
+            h.update(b)
+    return h.hexdigest()
+
+
+def vehicle_mask(im, inset=INSET, thr=30, shadow_from_row=None):
+    """Same rule as recon.kathy.ortho_cameras.vehicle_mask, plus interior holes filled (the outline is what counts).
+
+    shadow_from_row: in side views the soft ground shadow under the sills is darker than the background by more
+    than `thr`. Below that row (the wheel centres), grey pixels (saturation < 25) brighter than V 120 are background;
+    the car's own low parts there (tyres, carbon sills, splitter) are all darker than V 80.
+    """
+    import cv2
+    h, w = im.shape[:2]
+    core = im[inset:h - inset, inset:w - inset]
+    ring = np.concatenate([core[:3].reshape(-1, 3), core[-3:].reshape(-1, 3), core[:, :3].reshape(-1, 3), core[:, -3:].reshape(-1, 3)])
+    bg = np.median(ring, 0)
+    m = (np.abs(core.astype(np.int16) - bg).max(2) > thr).astype(np.uint8)
+    if shadow_from_row is not None:
+        hsv = cv2.cvtColor(np.ascontiguousarray(core), cv2.COLOR_BGR2HSV)
+        sh = (hsv[..., 1] < 25) & (hsv[..., 2] > 120)
+        sh[:max(0, int(shadow_from_row) - inset)] = False
+        m[sh] = 0
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+    k = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))
+    full = np.zeros((h, w), np.uint8)
+    full[inset:h - inset, inset:w - inset] = (lab == k)
+    ff = np.pad(full, 1)
+    cv2.floodFill(ff, None, (0, 0), 1)
+    full[ff[1:-1, 1:-1] == 0] = 1
+    return full
+
+
+def centre_line(mask, axis, lo, hi):
+    """Median mid-point of the mask across `axis` over the lines lo..hi that do not touch the image edge."""
+    mids = []
+    for i in range(int(lo), int(hi)):
+        line = mask[i] if axis == 1 else mask[:, i]
+        nz = np.nonzero(line)[0]
+        if len(nz) and nz.min() > INSET + 1 and nz.max() < len(line) - INSET - 2:
+            mids.append(0.5 * (nz.min() + nz.max()))
+    return float(np.median(mids)) if mids else None
+
+
+def projector(slot, v, derived):
+    """Return f(P[...,3]) -> (u, v) pixel coordinates for this view's fixed orthographic camera.
+
+    Side views use the wheel-centre origin from cameras.json. The other views have no wheels to anchor on, so they
+    are registered to the side view: front/rear by the car's top (height incl. wing) and the bbox centre line;
+    top/underside by the bbox ends along the length (the underside is cropped at the nose, so its tail anchors it).
+    """
+    adj = derived.get('register', {}).get(slot, [1.0, 0.0, 0.0])
+    s = v['px_per_m'] * adj[0]
+    b = dict(v['bbox_px'])
+    r = np.array(v['camera']['image_right'], float)
+    up = np.array(v['camera']['image_up'], float)
+    if 'origin_px' in v:
+        ox, oy = v['origin_px']
+        return lambda P: (ox + s * (P @ r), oy - s * (P @ up))
+    if slot in ('01_front', '02_rear'):
+        cx = derived.get('centre_px', {}).get(slot, 0.5 * (b['x0'] + b['x1']))
+        H = derived['height_incl_wing']
+        return lambda P: (cx + adj[1] + s * (P @ r), b['y0'] + adj[2] + s * (H - P @ up))
+    z_nose, z_tail = derived['z_nose'], derived['z_tail']
+    cy = derived.get('centre_px', {}).get(slot, 0.5 * (b['y0'] + b['y1']))
+    if slot == '05_top':
+        u0 = 0.5 * (b['x0'] + b['x1']) - s * 0.5 * (z_nose + z_tail)
+    else:
+        u0 = b['x1'] - s * z_tail
+    return lambda P: (u0 + adj[1] + s * (P @ r), cy + adj[2] - s * (P @ up))
+
+
+def side_extent(v):
+    b, ox, s = v['bbox_px'], v['origin_px'][0], v['px_per_m']
+    zr = sorted([(b['x0'] - ox) / s * v['camera']['image_right'][2], (b['x1'] - ox) / s * v['camera']['image_right'][2]])
+    return zr
+
+
+def carve(views, masks, derived, vox=VOXEL_M):
+    hw = 0.5 * derived['width_incl_mirrors_lower_bound'] + 0.08
+    xs = np.arange(-hw, hw + 1e-9, vox)
+    ys = np.arange(0.0, derived['height_incl_wing'] + 0.08, vox)
+    zs = np.arange(derived['z_nose'] - 0.12, derived['z_tail'] + 0.12, vox)
+    X, Y, Z = np.meshgrid(xs, ys, zs, indexing='ij')
+    P = np.stack([X, Y, Z], -1)
+    occ = np.ones(X.shape, bool)
+    per_view = {}
+    for slot in SLOTS:
+        v, m = views[slot], masks[slot]
+        h, w = m.shape
+        u, vv = projector(slot, v, derived)(P)
+        ui, vi = np.round(u).astype(int), np.round(vv).astype(int)
+        crop = set(v.get('cropped_edges', []))
+        keep = np.zeros(X.shape, bool)
+        inside = (ui >= INSET) & (ui < w - INSET) & (vi >= INSET) & (vi < h - INSET)
+        keep[inside] = m[vi[inside], ui[inside]] > 0
+        for edge, cond in (('left', ui < INSET + 1), ('right', ui >= w - INSET - 1),
+                           ('top', vi < INSET + 1), ('bottom', vi >= h - INSET - 1)):
+            if edge in crop:
+                keep |= cond
+        before = occ.sum()
+        occ &= keep
+        per_view[slot] = int(before - occ.sum())
+    return occ, (xs, ys, zs), per_view
+
+
+def reproject_iou(occ, grid, views, masks, derived, vox=VOXEL_M):
+    """Mean over views of the IoU between the hull's projected voxels and the rendering's outline (valid band)."""
+    xs, ys, zs = grid
+    X, Y, Z = np.meshgrid(xs, ys, zs, indexing='ij')
+    P = np.stack([X[occ], Y[occ], Z[occ]], -1)
+    out = {}
+    for slot in SLOTS:
+        m = masks[slot] > 0
+        h, w = m.shape
+        u, vv = projector(slot, views[slot], derived)(P)
+        sil = np.zeros((h, w), bool)
+        k = (u >= 0) & (u < w) & (vv >= 0) & (vv < h)
+        sil[np.round(vv[k]).astype(int).clip(0, h - 1), np.round(u[k]).astype(int).clip(0, w - 1)] = True
+        import cv2
+        kk = int(np.ceil(vox * views[slot]['px_per_m'])) + 1
+        sil = cv2.morphologyEx(sil.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((kk, kk), np.uint8)) > 0
+        ok = np.zeros((h, w), bool)
+        ok[INSET:h - INSET, INSET:w - INSET] = True
+        out[slot] = float((m & sil & ok).sum() / max(((m | sil) & ok).sum(), 1))
+    return out
+
+
+def register(views, masks, derived, vox=0.025, rounds=3):
+    """Views with no wheel anchor (front, rear, top, underside) get a small scale and pixel-offset correction that
+    maximises the mean reprojection IoU of the carved hull. Side views stay fixed: they carry the wheelbase scale."""
+    derived['register'] = {s: [1.0, 0.0, 0.0] for s in ('01_front', '02_rear', '05_top', '06_underside')}
+
+    def score():
+        occ, grid, _ = carve(views, masks, derived, vox)
+        return float(np.mean(list(reproject_iou(occ, grid, views, masks, derived, vox).values())))
+    best = score()
+    start = best
+    for rnd in range(rounds):
+        steps = [(0, 0.02 / (rnd + 1)), (1, 4.0 / (rnd + 1)), (2, 4.0 / (rnd + 1))]
+        for slot in derived['register']:
+            for i, st in steps:
+                for sgn in (1, -1):
+                    while True:
+                        derived['register'][slot][i] += sgn * st
+                        a = derived['register'][slot]
+                        if abs(a[0] - 1) > REG_SCALE_MAX or max(abs(a[1]), abs(a[2])) > REG_PX_MAX:
+                            derived['register'][slot][i] -= sgn * st
+                            break
+                        sc = score()
+                        if sc > best + 1e-4:
+                            best = sc
+                        else:
+                            derived['register'][slot][i] -= sgn * st
+                            break
+    derived['register'] = {k: [round(a, 4) for a in v] for k, v in derived['register'].items()}
+    return start, best
+
+
+def symmetrize(occ, grid):
+    """Left-right symmetric by construction (G7 rule): keep a voxel only if its mirror across X = 0 is kept too."""
+    xs = grid[0]
+    j = np.clip(np.round((-xs - xs[0]) / (xs[1] - xs[0])).astype(int), 0, len(xs) - 1)
+    return occ & occ[j]
+
+
+def wheel_layout(views, derived):
+    L = views['03_left']
+    s, (ox, oy) = L['px_per_m'], L['origin_px']
+    out = []
+    for key, wkey in (('front', 'tyre_width_front_m'), ('rear', 'tyre_width_rear_m')):
+        c = L['wheel_%s_px' % key]
+        z = (c['x'] - ox) / s
+        y = (oy - c['y']) / s
+        r = min(c['r'] / s, y)          # a tyre never sinks below the ground
+        tw = WHEEL_ASSUMED[wkey]
+        xo = 0.5 * derived['width_body_m'] - WHEEL_ASSUMED['tyre_outer_inset_m']
+        out.append({'axle': key, 'z': round(z, 4), 'y': round(y, 4), 'r': round(r, 4), 'width': tw,
+                    'x_centre': round(xo - 0.5 * tw, 4), 'x_inner': round(xo - tw, 4)})
+    return out
+
+
+def cut_wheels(occ, grid, wheels, derived):
+    xs, ys, zs = grid
+    X, Y, Z = np.meshgrid(xs, ys, zs, indexing='ij')
+    ax = np.abs(X)
+    cl = derived['clearance_m']
+    for wl in wheels:
+        ra = wl['r'] * WHEEL_ASSUMED['arch_clearance']
+        d = np.hypot(Y - wl['y'], Z - wl['z'])
+        occ &= ~((ax > wl['x_inner'] - 0.02) & (d < ra))                      # wheel opening, outboard only
+        occ &= ~((ax <= wl['x_inner'] - 0.02) & (Y < cl) & (np.abs(Z - wl['z']) < ra))   # no slab under the car
+    return occ
+
+
+def mesh_from_occ(occ, grid, vox=VOXEL_M):
+    import trimesh
+    from skimage import measure
+    from scipy import ndimage
+    xs, ys, zs = grid
+    occ = ndimage.binary_opening(occ, iterations=1)
+    lab, n = ndimage.label(occ)
+    if n > 1:
+        sizes = ndimage.sum(occ, lab, range(1, n + 1))
+        occ = lab == (1 + int(np.argmax(sizes)))
+    f = ndimage.gaussian_filter(np.pad(occ, PADV).astype(np.float32), SMOOTH_VOX)
+    vtx, faces, _, _ = measure.marching_cubes(f, 0.5)
+    vtx = (vtx - PADV) * vox + np.array([xs[0], ys[0], zs[0]])
+    m = trimesh.Trimesh(vtx, faces[:, ::-1], process=True)
+    trimesh.smoothing.filter_taubin(m, lamb=0.5, nu=-0.53, iterations=10)
+    m.vertices[:, 1] = np.maximum(m.vertices[:, 1], 0.0)
+    if m.volume < 0:
+        m.invert()
+    return m
+
+
+def decimate(m, max_tris=GAME_MAX_TRIS):
+    """Quadric decimation to the game budget. A collapse can leave a pinched edge; then the next lower target is
+    tried, so the game body is always one closed solid (the gate the bake and CCC loader rely on)."""
+    import trimesh, fast_simplification
+    if len(m.faces) <= max_tris:
+        return m.copy()
+    g = None
+    for k in (0.97, 0.96, 0.95, 0.93, 0.91, 0.89, 0.87, 0.85):
+        ratio = 1.0 - (max_tris * k) / len(m.faces)
+        v, f = fast_simplification.simplify(m.vertices.astype(np.float32), m.faces.astype(np.int32), target_reduction=ratio)
+        g = trimesh.Trimesh(v, f, process=True)
+        parts = g.split(only_watertight=False)
+        if len(parts) > 1:
+            g = max(parts, key=lambda q: len(q.faces))
+        trimesh.repair.fix_normals(g)
+        if g.is_watertight:
+            break
+    if g.volume < 0:
+        g.invert()
+    return g
+
+
+def tyre(wl, sides=48):
+    import trimesh
+    out = []
+    for sx in (-1, 1):
+        c = trimesh.creation.cylinder(radius=wl['r'], height=wl['width'], sections=sides)
+        c.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [0, 1, 0]))
+        c.apply_translation([sx * wl['x_centre'], wl['y'], wl['z']])
+        out.append(c)
+    return out
+
+
+def silhouette(mesh, slot, v, derived, shape):
+    import cv2
+    u, vv = projector(slot, v, derived)(mesh.vertices)
+    pts = np.stack([u, vv], -1)[mesh.faces]
+    img = np.zeros(shape, np.uint8)
+    cv2.fillPoly(img, [np.round(t * 8).astype(np.int32) for t in pts], 1, lineType=cv2.LINE_8, shift=3)
+    return img
+
+
+def valid_band(v, shape):
+    h, w = shape
+    ok = np.zeros(shape, bool)
+    ok[INSET:h - INSET, INSET:w - INSET] = True
+    return ok
+
+
+def main(vid, src, out):
+    import cv2, trimesh
+    os.makedirs(out, exist_ok=True)
+    cams = json.load(open(os.path.join(ROOT, 'fixtures', vid, 'cameras.json')))
+    views = cams['views']
+    man_p = os.path.join(ROOT, 'fixtures', vid, 'inputs_manifest.json')
+    hashes = {f['slot']: f['sha256'] for f in json.load(open(man_p))['files']} if os.path.exists(man_p) else {}
+    ims, masks = {}, {}
+    for slot in SLOTS:
+        p = os.path.join(src, views[slot]['file'])
+        if slot in hashes and sha256(p) != hashes[slot]:
+            raise SystemExit('hash mismatch: %s' % p)
+        ims[slot] = cv2.imread(p)
+        v = views[slot]
+        srow = max(v['wheel_front_px']['y'], v['wheel_rear_px']['y']) if 'wheel_front_px' in v else None
+        masks[slot] = vehicle_mask(ims[slot], shadow_from_row=srow)
+    derived = dict(cams['derived_m'])
+    L = views['03_left']
+    zr = side_extent(L)
+    derived['z_nose'], derived['z_tail'] = zr
+    # centre lines for the views with no wheel anchor: lower body rows (front/rear), mid-length columns (top/under)
+    derived['centre_px'] = {}
+    for slot in ('01_front', '02_rear'):
+        b = views[slot]['bbox_px']
+        derived['centre_px'][slot] = centre_line(masks[slot], 1, b['y0'] + 0.45 * b['h'], b['y0'] + 0.8 * b['h'])
+    for slot in ('05_top', '06_underside'):
+        b = views[slot]['bbox_px']
+        derived['centre_px'][slot] = centre_line(masks[slot], 0, b['x0'] + 0.3 * b['w'], b['x0'] + 0.7 * b['w'])
+    derived['centre_px'] = {k: v for k, v in derived['centre_px'].items() if v is not None}
+    # body width without mirrors: widest top-view column below the mirror line is not separable, so use the
+    # front-view width at the wheel-centre height (lower body), which the mirrors do not reach
+    F = views['01_front']
+    pf = projector('01_front', F, derived)
+    row = int(round(pf(np.array([0.0, derived['wheel_centre_height'] + 0.15, 0.0]))[1]))
+    cols = np.nonzero(masks['01_front'][row])[0]
+    derived['width_body_m'] = round((cols.max() - cols.min() + 1) / F['px_per_m'], 4)
+    # ground clearance between the wheels from the left view
+    mL = masks['03_left']
+    ox, oy = L['origin_px']
+    wf, wr = L['wheel_front_px'], L['wheel_rear_px']
+    lo = int(min(wf['x'], wr['x']) + max(wf['r'], wr['r']) + 5)
+    hi = int(max(wf['x'], wr['x']) - max(wf['r'], wr['r']) - 5)
+    bottoms = [np.nonzero(mL[:, c])[0].max() for c in range(lo, hi) if mL[:, c].any()]
+    derived['clearance_m'] = round((oy - np.median(bottoms)) / L['px_per_m'], 4)
+
+    reg_start, reg_best = register(views, masks, derived)
+    derived['register_mean_iou_coarse'] = [round(reg_start, 4), round(reg_best, 4)]
+    occ, grid, carved = carve(views, masks, derived)
+    occ = symmetrize(occ, grid)
+    wheels = wheel_layout(views, derived)
+    occ = cut_wheels(occ, grid, wheels, derived)
+    hi_m = mesh_from_occ(occ, grid)
+    game = decimate(hi_m)
+    tyres = trimesh.util.concatenate([t for wl in wheels for t in tyre(wl)])
+    full = trimesh.util.concatenate([game, tyres])
+
+    report = {'vehicle': vid, 'task': 'MF-KATHY2c', 'method': 'orthographic silhouette hull, cropped edges open',
+              'voxel_m': VOXEL_M, 'derived_m': derived, 'wheels': wheels, 'wheel_assumed': WHEEL_ASSUMED,
+              'voxels_carved_by_view': carved, 'views': {}}
+    sheet = []
+    for slot in SLOTS:
+        m = masks[slot].astype(bool)
+        sil = silhouette(full, slot, views[slot], derived, m.shape).astype(bool)
+        ok = valid_band(views[slot], m.shape)
+        inter, uni = (m & sil & ok).sum(), ((m | sil) & ok).sum()
+        report['views'][slot] = {'iou': round(float(inter / max(uni, 1)), 4),
+                                 'model_outside_rendering_px': int((sil & ~m & ok).sum()),
+                                 'rendering_not_covered_px': int((m & ~sil & ok).sum())}
+        a = ims[slot].copy()
+        b = ims[slot].copy()
+        b[sil] = (0.45 * b[sil] + 0.55 * np.array([60, 200, 60])).astype(np.uint8)
+        cs, _ = cv2.findContours(m.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        cv2.drawContours(b, cs, -1, (0, 0, 255), 1)
+        pad = np.full((a.shape[0], 6, 3), 255, np.uint8)
+        rowimg = np.hstack([a, pad, b])
+        cv2.putText(rowimg, '%s  IoU %.3f' % (slot, report['views'][slot]['iou']), (6, 14), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 0, 0), 1)
+        sheet.append(cv2.resize(rowimg, (1018, 202)))
+        sheet.append(np.full((6, 1018, 3), 255, np.uint8))
+    cv2.imwrite(os.path.join(out, 'evidence_sheet.png'), np.vstack(sheet))
+    report['body_hi_tris'] = int(len(hi_m.faces))
+    report['body_game_tris'] = int(len(game.faces))
+    report['body_game_watertight'] = bool(game.is_watertight)
+    report['wheels_tris'] = int(len(tyres.faces))
+    report['bounds_game_m'] = np.round(full.bounds, 4).tolist()
+    report['gates'] = {'game_body_le_60k': report['body_game_tris'] <= GAME_MAX_TRIS,
+                       'game_body_one_closed_solid': report['body_game_watertight'],
+                       'min_view_iou_ge_0_85': min(r['iou'] for r in report['views'].values()) >= 0.85}
+    report['not_yet'] = ('Outline hull only: section shape between the outlines (tumblehome, intakes, wing aerofoil, '
+                         'concave scoops) is not fitted yet; Perceptifx/Kathy 7.5 bar not claimed. Next: MF-KATHY2c2.')
+    hi_m.export(os.path.join(out, 'body_hi.ply'))
+    game.export(os.path.join(out, 'body_game.ply'))
+    tyres.export(os.path.join(out, 'wheels.ply'))
+    pv = game.copy()
+    pv.visual.face_colors = [30, 60, 200, 255]
+    ty = tyres.copy()
+    ty.visual.face_colors = [20, 20, 20, 255]
+    trimesh.Scene({'body': pv, 'wheels': ty}).export(os.path.join(out, 'preview.glb'))
+    json.dump(report, open(os.path.join(out, 'fit_report.json'), 'w'), indent=1)
+    return report
+
+
+if __name__ == '__main__':
+    r = main(sys.argv[1], sys.argv[2], sys.argv[3])
+    print(json.dumps({k: r[k] for k in ('views', 'gates', 'body_game_tris', 'bounds_game_m')}, indent=1))

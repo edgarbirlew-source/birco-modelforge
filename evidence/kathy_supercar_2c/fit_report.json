@@ -1,0 +1,135 @@
+{
+ "vehicle": "supercar",
+ "task": "MF-KATHY2c",
+ "method": "orthographic silhouette hull, cropped edges open",
+ "voxel_m": 0.01,
+ "derived_m": {
+  "length": 4.449,
+  "height_incl_wing": 1.305,
+  "width_incl_mirrors_lower_bound": 1.966,
+  "wheel_centre_height": 0.412,
+  "z_nose": -2.2696384887197607,
+  "z_tail": 2.1699737247440427,
+  "centre_px": {
+   "01_front": 252.5,
+   "02_rear": 250.0,
+   "06_underside": 103.5
+  },
+  "width_body_m": 1.8372,
+  "clearance_m": 0.0725,
+  "register": {
+   "01_front": [
+    0.9933,
+    4.0,
+    0.0
+   ],
+   "02_rear": [
+    1.04,
+    -4.0,
+    -4.0
+   ],
+   "05_top": [
+    1.01,
+    0.0,
+    10.0
+   ],
+   "06_underside": [
+    1.0,
+    0.0,
+    6.0
+   ]
+  },
+  "register_mean_iou_coarse": [
+   0.9382,
+   0.951
+  ]
+ },
+ "wheels": [
+  {
+   "axle": "front",
+   "z": -1.35,
+   "y": 0.4122,
+   "r": 0.3479,
+   "width": 0.27,
+   "x_centre": 0.7536,
+   "x_inner": 0.6186
+  },
+  {
+   "axle": "rear",
+   "z": 1.35,
+   "y": 0.3941,
+   "r": 0.3941,
+   "width": 0.33,
+   "x_centre": 0.7236,
+   "x_inner": 0.5586
+  }
+ ],
+ "wheel_assumed": {
+  "tyre_width_front_m": 0.27,
+  "tyre_width_rear_m": 0.33,
+  "tyre_outer_inset_m": 0.03,
+  "arch_clearance": 1.08
+ },
+ "voxels_carved_by_view": {
+  "01_front": 2929680,
+  "02_rear": 152100,
+  "03_left": 2480301,
+  "04_right": 106454,
+  "05_top": 509719,
+  "06_underside": 226719
+ },
+ "views": {
+  "01_front": {
+   "iou": 0.8915,
+   "model_outside_rendering_px": 251,
+   "rendering_not_covered_px": 6127
+  },
+  "02_rear": {
+   "iou": 0.8698,
+   "model_outside_rendering_px": 177,
+   "rendering_not_covered_px": 8006
+  },
+  "03_left": {
+   "iou": 0.9302,
+   "model_outside_rendering_px": 665,
+   "rendering_not_covered_px": 3048
+  },
+  "04_right": {
+   "iou": 0.9258,
+   "model_outside_rendering_px": 483,
+   "rendering_not_covered_px": 3495
+  },
+  "05_top": {
+   "iou": 0.887,
+   "model_outside_rendering_px": 65,
+   "rendering_not_covered_px": 9023
+  },
+  "06_underside": {
+   "iou": 0.887,
+   "model_outside_rendering_px": 1564,
+   "rendering_not_covered_px": 8442
+  }
+ },
+ "body_hi_tris": 663448,
+ "body_game_tris": 58196,
+ "body_game_watertight": true,
+ "wheels_tris": 768,
+ "bounds_game_m": [
+  [
+   -0.9254,
+   0.0,
+   -2.2344
+  ],
+  [
+   0.9308,
+   1.285,
+   2.1407
+  ]
+ ],
+ "gates": {
+  "game_body_le_60k": true,
+  "game_body_one_closed_solid": true,
+  "min_view_iou_ge_0_85": true
+ },
+ "not_yet": "Outline hull only: section shape between the outlines (tumblehome, intakes, wing aerofoil, concave scoops) is not fitted yet; Perceptifx/Kathy 7.5 bar not claimed. Next: MF-KATHY2c2."
+}
