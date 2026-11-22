@@ -113,6 +113,36 @@ def projector(slot, v, derived):
     return lambda P: (u0 + adj[1] + s * (P @ r), cy + adj[2] - s * (P @ up))
 
 
+LATERAL_INDEX = {'01_front': 1, '02_rear': 1, '05_top': 2, '06_underside': 2}   # register entry that moves a view sideways
+
+
+def symmetry_axis(im, along, span=20):
+    """Pixel line (column for front/rear: along=1; row for top/underside: along=0) about which the rendering's edge
+    map is most mirror-symmetric, searched within `span` px of the image middle. The car is left-right symmetric, so
+    this is its centre line; it holds even where the outline is cropped (top/underside touch both long edges)."""
+    import cv2
+    g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY) if im.ndim == 3 else im
+    e = cv2.Canny(g, 40, 120).astype(np.float64)
+    if along == 1:
+        e = e.T
+    n = e.shape[0]
+    best = (-1.0, n / 2.0)
+    for c2 in range(n - 2 * span, n + 2 * span + 1):      # candidate axis c = c2 / 2 (half-pixel steps)
+        c = c2 / 2.0
+        k = int(min(c, n - 1 - c)) - 2
+        r = np.arange(int(np.ceil(c - k)), int(np.floor(c + k)) + 1)
+        m = np.round(2 * c - r).astype(int)
+        ok = (m >= 0) & (m < n) & (np.abs(2 * c - r - m) < 1e-6)
+        if ok.sum() < 10:
+            continue
+        a, b = e[r[ok]], e[m[ok]]
+        den = np.sqrt((a * a).sum() * (b * b).sum())
+        sc = float((a * b).sum() / den) if den else 0.0
+        if sc > best[0]:
+            best = (sc, c)
+    return best[1]
+
+
 def side_extent(v):
     b, ox, s = v['bbox_px'], v['origin_px'][0], v['px_per_m']
     zr = sorted([(b['x0'] - ox) / s * v['camera']['image_right'][2], (b['x1'] - ox) / s * v['camera']['image_right'][2]])
@@ -183,6 +213,8 @@ def register(views, masks, derived, vox=0.025, rounds=3):
         steps = [(0, 0.02 / (rnd + 1)), (1, 4.0 / (rnd + 1)), (2, 4.0 / (rnd + 1))]
         for slot in derived['register']:
             for i, st in steps:
+                if derived.get('lateral_locked') and i == LATERAL_INDEX[slot]:
+                    continue
                 for sgn in (1, -1):
                     while True:
                         derived['register'][slot][i] += sgn * st
@@ -279,6 +311,56 @@ def decimate(m, max_tris=GAME_MAX_TRIS):
     return g
 
 
+def ray_hits(mesh, o, d):
+    """Distances along the ray o + t d (t > 0) to every triangle it crosses (Moller-Trumbore, numpy only)."""
+    tri = mesh.vertices[mesh.faces]
+    e1, e2 = tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]
+    p = np.cross(d, e2)
+    det = (e1 * p).sum(1)
+    ok = np.abs(det) > 1e-12
+    inv = np.where(ok, 1.0 / np.where(ok, det, 1.0), 0.0)
+    s = o - tri[:, 0]
+    u = (s * p).sum(1) * inv
+    q = np.cross(s, e1)
+    v = (q * d).sum(1) * inv
+    t = (e2 * q).sum(1) * inv
+    k = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0)
+    return t[k]
+
+
+def pocket_depths(mesh, pockets, grid):
+    """Depth each pocket keeps after meshing and smoothing: for the centre column of every pocket (side: +X face,
+    top: +Y face), the hull surface before the pocket minus the first mesh hit along the same ray."""
+    from scipy import ndimage
+    xs, ys, zs = grid
+    out = []
+    for axis, name in ((0, 'side'), (1, 'top')):
+        pk, pre = pockets[name]
+        occ_pre = pre
+        flat = pk.any(axis) if axis == 1 else pk[xs > 0].any(0)
+        lab, n = ndimage.label(flat)
+        for i in range(1, n + 1):
+            a, b = [int(round(t)) for t in ndimage.center_of_mass(lab == i)]
+            if axis == 0:        # flat is (y, z)
+                col = occ_pre[:, a, b]
+                if not col.any():
+                    continue
+                surf = xs[np.nonzero(col)[0].max()]
+                o, d = [2.5, ys[a], zs[b]], [-1.0, 0.0, 0.0]
+            else:                # flat is (x, z)
+                col = occ_pre[a, :, b]
+                if not col.any():
+                    continue
+                surf = ys[np.nonzero(col)[0].max()]
+                o, d = [xs[a], 3.0, zs[b]], [0.0, -1.0, 0.0]
+            t = ray_hits(mesh, np.array(o, float), np.array(d, float))
+            if not len(t):
+                continue
+            hit = o[axis] + d[axis] * t.min()
+            out.append({'face': name, 'at_m': [round(float(t), 3) for t in o], 'depth_m': round(float(surf - hit), 3)})
+    return out
+
+
 def tyre(wl, sides=48):
     import trimesh
     out = []
@@ -335,6 +417,13 @@ def main(vid, src, out):
         b = views[slot]['bbox_px']
         derived['centre_px'][slot] = centre_line(masks[slot], 0, b['x0'] + 0.3 * b['w'], b['x0'] + 0.7 * b['w'])
     derived['centre_px'] = {k: v for k, v in derived['centre_px'].items() if v is not None}
+    # each view's mirror axis (MF-KATHY2c3). Used for the hull only with MF_SYMMETRY_AXIS=1: locking the lateral
+    # registration to it lowers front/rear/top IoU (0.886/0.864/0.882 -> 0.843/0.821/0.848), see MF-KATHY2e.
+    derived['mirror_axis_px'] = {slot: symmetry_axis(ims[slot], 1 if slot in ('01_front', '02_rear') else 0)
+                                 for slot in ('01_front', '02_rear', '05_top', '06_underside')}
+    if os.environ.get('MF_SYMMETRY_AXIS', '0') == '1':
+        derived['centre_px'].update(derived['mirror_axis_px'])
+        derived['lateral_locked'] = True
     # body width without mirrors: widest top-view column below the mirror line is not separable, so use the
     # front-view width at the wheel-centre height (lower body), which the mirrors do not reach
     F = views['01_front']
@@ -360,6 +449,17 @@ def main(vid, src, out):
         from recon.kathy.section_fit import section_fit
         occ, sect = section_fit(occ, grid)
         occ = symmetrize(occ, grid)
+    detail = None
+    if os.environ.get('MF_DETAIL_FIT', '1') != '0':       # MF-KATHY2c3: recess pockets (detail_fit.py)
+        from recon.kathy.detail_fit import detail_fit, wing_section
+        # pockets are placed relative to the car's own mirror axis in each view (the hull is symmetric about X = 0),
+        # not the registered lateral offset, so left and right pockets land on mirrored spots
+        dd = json.loads(json.dumps(derived))
+        dd['centre_px'].update(dd['mirror_axis_px'])
+        for slot, i in LATERAL_INDEX.items():
+            dd['register'][slot][i] = 0.0
+        occ, detail = detail_fit(occ, grid, views, ims, dd, projector)
+        detail['wing_section'] = wing_section(masks['03_left'], views['03_left'], derived)
     wheels = wheel_layout(views, derived)
     occ = cut_wheels(occ, grid, wheels, derived)
     hi_m = mesh_from_occ(occ, grid)
@@ -367,7 +467,10 @@ def main(vid, src, out):
     tyres = trimesh.util.concatenate([t for wl in wheels for t in tyre(wl)])
     full = trimesh.util.concatenate([game, tyres])
 
-    report = {'vehicle': vid, 'task': 'MF-KATHY2c2' if sect else 'MF-KATHY2c',
+    if detail is not None:
+        detail['pocket_depth_in_game_mesh_m'] = pocket_depths(game, detail.pop('_pockets'), grid)
+    report = {'vehicle': vid, 'task': 'MF-KATHY2c3' if detail else ('MF-KATHY2c2' if sect else 'MF-KATHY2c'),
+              'detail_fit': detail,
               'method': 'orthographic silhouette hull, cropped edges open' + (', section curves fitted' if sect else ''),
               'section_fit': sect,
               'voxel_m': VOXEL_M, 'derived_m': derived, 'wheels': wheels, 'wheel_assumed': WHEEL_ASSUMED,
@@ -400,7 +503,8 @@ def main(vid, src, out):
     report['gates'] = {'game_body_le_60k': report['body_game_tris'] <= GAME_MAX_TRIS,
                        'game_body_one_closed_solid': report['body_game_watertight'],
                        'min_view_iou_ge_0_85': min(r['iou'] for r in report['views'].values()) >= 0.85}
-    report['not_yet'] = (('Section curves fitted (rounded sections, tumblehome). Concave detail inside the outline '
+    report['not_yet'] = ('Recess pockets cut (side intakes, bonnet vents; depth assumed); wing aerofoil is the side '
+                         'outline. Colour bake and the Perceptifx/Kathy 7.5 bar are next (MF-KATHY2d).') if detail else (('Section curves fitted (rounded sections, tumblehome). Concave detail inside the outline '
                           '(side intakes, bonnet scoops, wing aerofoil camber) is not visible in any outline and is left '
                           'to the texture bake; Perceptifx/Kathy 7.5 bar not claimed. Next: MF-KATHY2d.') if sect else
                          ('Outline hull only: section shape between the outlines (tumblehome, intakes, wing aerofoil, '
