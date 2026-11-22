@@ -55,3 +55,4 @@ jobs:
       - run: python tests/kathy_hull_fit_test.py   # MF-KATHY2c: outline hull fit (synthetic solid)
       - run: python tests/kathy_section_fit_test.py   # MF-KATHY2c2: section curves (synthetic rounded solid)
       - run: python tests/kathy_detail_fit_test.py   # MF-KATHY2c3: recess pockets (synthetic openings)
+      - run: python tests/kathy_bake_test.py   # MF-KATHY2d: texture bake (synthetic box, six flat-colour cameras)
