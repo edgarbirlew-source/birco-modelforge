@@ -1,0 +1,85 @@
+{
+ "vehicle": "02_supercar",
+ "source": "Drive folder Realistic Vehicle References - Tripo Uploads/02_supercar (1AHszQnzUZD4ilb6T49ggyrplSrIJ7ibd)",
+ "hashed": "2026-11-21T12:35Z",
+ "files": [
+  {
+   "slot": "01_front",
+   "name": "01_front.png",
+   "drive_id": "140C8tc26c-VlTzjC5DjlQm501QQGJuXB",
+   "sha256": "421c3b15e95eb8a31315d9976fb03cf287120ddc71439338938c81925287f434",
+   "bytes": 122919,
+   "w": 506,
+   "h": 200
+  },
+  {
+   "slot": "02_rear",
+   "name": "02_rear.png",
+   "drive_id": "1nbYZ1XWyH7haOPxxQYNs0yfiOyJtYRnr",
+   "sha256": "5bce88085a823241a865ef7249e3d1457b6dc74e085c054497a15360586f98c5",
+   "bytes": 121903,
+   "w": 506,
+   "h": 200
+  },
+  {
+   "slot": "03_left",
+   "name": "03_left.png",
+   "drive_id": "1VgoGYgWLkR7eb4LxEMuoRhy4eNmbwb2r",
+   "sha256": "f99561695629dcfebe1ef4825204f8a1d6a78210ba4b42ac4c74b287690dee99",
+   "bytes": 119390,
+   "w": 506,
+   "h": 200
+  },
+  {
+   "slot": "04_right",
+   "name": "04_right.png",
+   "drive_id": "1eOgyaSe7rDUKZ79M4gl-CumEqlmJ1EJG",
+   "sha256": "235b6cd2879c427dbcad4a66eb990836ec42f1ceae7d33c6102f043f1c2b0905",
+   "bytes": 121700,
+   "w": 506,
+   "h": 202
+  },
+  {
+   "slot": "05_top",
+   "name": "05_top.png",
+   "drive_id": "1YQdaFNz_IOFDNAMALchJ--aGuN9Jj1iL",
+   "sha256": "251a58685eecc0a1c7ae4ddd35a36d6506e85d454e5f7c59a59af64a451ce296",
+   "bytes": 155032,
+   "w": 506,
+   "h": 202
+  },
+  {
+   "slot": "06_underside",
+   "name": "06_underside.png",
+   "drive_id": "18VQkY1hesKPINShu8HGnXUXo01UyJyDP",
+   "sha256": "f13d2202c4da6784b8711014e1fb2338fecf589749c97e252d3c48fa5e04d96b",
+   "bytes": 124527,
+   "w": 506,
+   "h": 202
+  },
+  {
+   "slot": "INTACT_SHEET",
+   "name": "INTACT_SHEET.png",
+   "drive_id": "17Ugh8Jy3-fDFrUVeCzCDefoACgGMK7EO",
+   "sha256": "2632e4c910c91e6b75940b924241d49def1fbfec890ccb27da9649b96f96e6ff",
+   "bytes": 857581,
+   "w": 1536,
+   "h": 492
+  },
+  {
+   "slot": "DAMAGE_SHEET",
+   "name": "DAMAGE_SHEET.png",
+   "drive_id": "1E6kbnG9DtBVuwTrb3Me2x51gGHOofjho",
+   "sha256": "5ba47887a38f15f86293334684ef0b8f5b1ab8512701f5d6ebc94d4173531c00",
+   "bytes": 1070255,
+   "w": 1536,
+   "h": 505
+  }
+ ],
+ "notes": [
+  "Downloaded Drive bytes; PNG sizes read from the header.",
+  "Front and rear show a small crest badge; badges are not modelled."
+ ],
+ "provenance": "Kathy's renderings (BIRCO, CCC vehicle art). Read only; not committed to git (same rule as fixtures/gt40).",
+ "manifest_drive_id": "1-kVrjzk7ufUcQk41w4Pow5ZThyxRszt5"
+}

@@ -1,0 +1,12 @@
+{
+ "asset": "CCC 02_supercar (generic mid-engine supercar, Kathy's renderings; no brand marks)",
+ "accepted": {},
+ "published": {},
+ "assumed": {
+  "wheelbase": {"value_in": 106.3, "basis": "assumed: 2.70 m, typical mid-engine supercar wheelbase; sets the absolute scale. Not measured, not owner-accepted"}
+ },
+ "derived": {
+  "note": "length, height, width and wheel-centre height are derived from the renderings at the assumed wheelbase scale; see fixtures/supercar/cameras.json derived_m. The renderings are the authority for proportions (G7 rule)."
+ },
+ "note": "Fictional game vehicle: there is no real car to measure. Change the wheelbase only with an owner or CCC message; every derived size scales with it."
+}

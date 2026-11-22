@@ -1,0 +1,384 @@
+{
+ "vehicle": "supercar",
+ "task": "MF-KATHY2b",
+ "frame": "metres, Y up, nose -Z, right +X; origin ground, mid-wheelbase, centreline",
+ "wheelbase_m_assumed": 2.7,
+ "derived_m": {
+  "length": 4.449,
+  "height_incl_wing": 1.305,
+  "width_incl_mirrors_lower_bound": 1.966,
+  "wheel_centre_height": 0.412
+ },
+ "side_scale_ratio_left_over_right": 1.0,
+ "side_scale_ok_within_5pct": true,
+ "warnings": [
+  "01_front: vehicle touches the image edge (bottom); sizes read from this view are lower bounds",
+  "02_rear: vehicle touches the image edge (bottom); sizes read from this view are lower bounds",
+  "03_left: vehicle touches the image edge (left); sizes read from this view are lower bounds",
+  "04_right: vehicle touches the image edge (right); sizes read from this view are lower bounds",
+  "05_top: vehicle touches the image edge (top, bottom); sizes read from this view are lower bounds",
+  "06_underside: vehicle touches the image edge (left, top, bottom); sizes read from this view are lower bounds"
+ ],
+ "views": {
+  "01_front": {
+   "file": "01_front.png",
+   "sha256": "421c3b15e95eb8a31315d9976fb03cf287120ddc71439338938c81925287f434",
+   "size_px": [
+    506,
+    200
+   ],
+   "background_bgr": [
+    203,
+    203,
+    203
+   ],
+   "bbox_px": {
+    "x0": 68,
+    "y0": 13,
+    "x1": 448,
+    "y1": 197,
+    "w": 381,
+    "h": 185,
+    "touches_edge": [
+     "bottom"
+    ]
+   },
+   "px_per_m": 193.77,
+   "scale_basis": "front/rear bbox width px / top-view width (mirrors included)",
+   "camera": {
+    "type": "orthographic",
+    "look_dir": [
+     0,
+     0,
+     1
+    ],
+    "image_up": [
+     0,
+     1,
+     0
+    ],
+    "image_right": [
+     -1,
+     0,
+     0
+    ],
+    "nose": "toward camera",
+    "ortho_width_m": 2.6113,
+    "ortho_height_m": 1.0322
+   },
+   "cropped_edges": [
+    "bottom"
+   ]
+  },
+  "02_rear": {
+   "file": "02_rear.png",
+   "sha256": "5bce88085a823241a865ef7249e3d1457b6dc74e085c054497a15360586f98c5",
+   "size_px": [
+    506,
+    200
+   ],
+   "background_bgr": [
+    203,
+    203,
+    203
+   ],
+   "bbox_px": {
+    "x0": 67,
+    "y0": 13,
+    "x1": 438,
+    "y1": 197,
+    "w": 372,
+    "h": 185,
+    "touches_edge": [
+     "bottom"
+    ]
+   },
+   "px_per_m": 189.19,
+   "scale_basis": "front/rear bbox width px / top-view width (mirrors included)",
+   "camera": {
+    "type": "orthographic",
+    "look_dir": [
+     0,
+     0,
+     -1
+    ],
+    "image_up": [
+     0,
+     1,
+     0
+    ],
+    "image_right": [
+     1,
+     0,
+     0
+    ],
+    "nose": "away from camera",
+    "ortho_width_m": 2.6746,
+    "ortho_height_m": 1.0571
+   },
+   "cropped_edges": [
+    "bottom"
+   ]
+  },
+  "03_left": {
+   "file": "03_left.png",
+   "sha256": "f99561695629dcfebe1ef4825204f8a1d6a78210ba4b42ac4c74b287690dee99",
+   "size_px": [
+    506,
+    200
+   ],
+   "background_bgr": [
+    202,
+    202,
+    202
+   ],
+   "bbox_px": {
+    "x0": 2,
+    "y0": 38,
+    "x1": 492,
+    "y1": 181,
+    "w": 491,
+    "h": 144,
+    "touches_edge": [
+     "left"
+    ]
+   },
+   "wheels_px": [
+    {
+     "x": 103.5,
+     "y": 136.5,
+     "r": 38.4
+    },
+    {
+     "x": 401.5,
+     "y": 138.5,
+     "r": 48.2
+    }
+   ],
+   "wheel_front_px": {
+    "x": 103.5,
+    "y": 136.5,
+    "r": 38.4
+   },
+   "wheel_rear_px": {
+    "x": 401.5,
+    "y": 138.5,
+    "r": 48.2
+   },
+   "wheelbase_px": 298.0,
+   "px_per_m": 110.37,
+   "scale_basis": "wheelbase px / accepted wheelbase",
+   "origin_px": [
+    252.5,
+    182
+   ],
+   "camera": {
+    "type": "orthographic",
+    "look_dir": [
+     1,
+     0,
+     0
+    ],
+    "image_up": [
+     0,
+     1,
+     0
+    ],
+    "image_right": [
+     0,
+     0,
+     1
+    ],
+    "nose": "image left",
+    "ortho_width_m": 4.5846,
+    "ortho_height_m": 1.8121
+   },
+   "cropped_edges": [
+    "left"
+   ]
+  },
+  "04_right": {
+   "file": "04_right.png",
+   "sha256": "235b6cd2879c427dbcad4a66eb990836ec42f1ceae7d33c6102f043f1c2b0905",
+   "size_px": [
+    506,
+    202
+   ],
+   "background_bgr": [
+    201,
+    201,
+    201
+   ],
+   "bbox_px": {
+    "x0": 15,
+    "y0": 45,
+    "x1": 503,
+    "y1": 187,
+    "w": 489,
+    "h": 143,
+    "touches_edge": [
+     "right"
+    ]
+   },
+   "wheels_px": [
+    {
+     "x": 102.5,
+     "y": 144.5,
+     "r": 48.1
+    },
+    {
+     "x": 400.5,
+     "y": 142.5,
+     "r": 38.3
+    }
+   ],
+   "wheel_front_px": {
+    "x": 400.5,
+    "y": 142.5,
+    "r": 38.3
+   },
+   "wheel_rear_px": {
+    "x": 102.5,
+    "y": 144.5,
+    "r": 48.1
+   },
+   "wheelbase_px": 298.0,
+   "px_per_m": 110.37,
+   "scale_basis": "wheelbase px / accepted wheelbase",
+   "origin_px": [
+    251.5,
+    188
+   ],
+   "camera": {
+    "type": "orthographic",
+    "look_dir": [
+     -1,
+     0,
+     0
+    ],
+    "image_up": [
+     0,
+     1,
+     0
+    ],
+    "image_right": [
+     0,
+     0,
+     -1
+    ],
+    "nose": "image right",
+    "ortho_width_m": 4.5846,
+    "ortho_height_m": 1.8302
+   },
+   "cropped_edges": [
+    "right"
+   ]
+  },
+  "05_top": {
+   "file": "05_top.png",
+   "sha256": "251a58685eecc0a1c7ae4ddd35a36d6506e85d454e5f7c59a59af64a451ce296",
+   "size_px": [
+    506,
+    202
+   ],
+   "background_bgr": [
+    200,
+    200,
+    200
+   ],
+   "bbox_px": {
+    "x0": 21,
+    "y0": 2,
+    "x1": 468,
+    "y1": 199,
+    "w": 448,
+    "h": 198,
+    "touches_edge": [
+     "top",
+     "bottom"
+    ]
+   },
+   "px_per_m": 100.7,
+   "scale_basis": "top bbox length px / side-view length (top view crop: see touches_edge)",
+   "camera": {
+    "type": "orthographic",
+    "look_dir": [
+     0,
+     -1,
+     0
+    ],
+    "image_up": [
+     1,
+     0,
+     0
+    ],
+    "image_right": [
+     0,
+     0,
+     1
+    ],
+    "nose": "image left",
+    "ortho_width_m": 5.0248,
+    "ortho_height_m": 2.006
+   },
+   "cropped_edges": [
+    "top",
+    "bottom"
+   ]
+  },
+  "06_underside": {
+   "file": "06_underside.png",
+   "sha256": "f13d2202c4da6784b8711014e1fb2338fecf589749c97e252d3c48fa5e04d96b",
+   "size_px": [
+    506,
+    202
+   ],
+   "background_bgr": [
+    201,
+    201,
+    201
+   ],
+   "bbox_px": {
+    "x0": 2,
+    "y0": 2,
+    "x1": 492,
+    "y1": 199,
+    "w": 491,
+    "h": 198,
+    "touches_edge": [
+     "left",
+     "top",
+     "bottom"
+    ]
+   },
+   "px_per_m": 110.37,
+   "scale_basis": "underside bbox length px / side-view length",
+   "camera": {
+    "type": "orthographic",
+    "look_dir": [
+     0,
+     1,
+     0
+    ],
+    "image_up": [
+     -1,
+     0,
+     0
+    ],
+    "image_right": [
+     0,
+     0,
+     1
+    ],
+    "nose": "image left (exhaust at the right end)",
+    "ortho_width_m": 4.5846,
+    "ortho_height_m": 1.8302
+   },
+   "cropped_edges": [
+    "left",
+    "top",
+    "bottom"
+   ]
+  }
+ }
+}

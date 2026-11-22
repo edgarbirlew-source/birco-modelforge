@@ -43,3 +43,4 @@ jobs:
           python-version: '3.12'
       - run: pip install numpy scipy trimesh opencv-python-headless
       - run: python tests/trust_test.py
+      - run: python tests/kathy_supercar_test.py   # MF-KATHY2b: supercar fixtures + ortho cameras
