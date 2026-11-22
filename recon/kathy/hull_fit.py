@@ -517,6 +517,16 @@ def main(vid, src, out):
     ty = tyres.copy()
     ty.visual.face_colors = [20, 20, 20, 255]
     trimesh.Scene({'body': pv, 'wheels': ty}).export(os.path.join(out, 'preview.glb'))
+    if os.environ.get('MF_BAKE', '1') != '0':             # MF-KATHY2d: colour baked from the six renderings
+        from recon.kathy.bake import bake
+        parts, atlas, brep = bake({'body': game, 'wheels': tyres}, views, ims,
+                                  {s: masks[s].astype(bool) for s in SLOTS}, derived, projector)
+        trimesh.Scene(parts).export(os.path.join(out, 'body_baked.glb'))
+        cv2.imwrite(os.path.join(out, 'atlas.png'), atlas)
+        report['bake'] = brep
+        report['task'] = 'MF-KATHY2d'
+        report['not_yet'] = ('Colour baked from the renderings (texture atlas, holdout-checked). The Perceptifx/Kathy '
+                             '7.5 bar is not claimed by this check; lateral lock (MF-KATHY2e) still open.')
     json.dump(report, open(os.path.join(out, 'fit_report.json'), 'w'), indent=1)
     return report
 
