@@ -6,11 +6,17 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
+# Cost guard (2026-11-22): a push that only merges a PR skips the tests, because the PR already ran them on the merged code.
 jobs:
   publish-check:
+    if: ${{ github.event_name != 'push' || !(startsWith(github.event.head_commit.message, 'Merge pull request') || startsWith(github.event.head_commit.message, 'Merge PR #') || contains(github.event.head_commit.message, '(#')) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,6 +28,7 @@ jobs:
   # Issue #72: the web server's smoke test, including the read-only QC access (public GETs stay public,
   # every other page, write route and unpublished model still needs sign-in).
   host-smoke:
+    if: ${{ github.event_name != 'push' || !(startsWith(github.event.head_commit.message, 'Merge pull request') || startsWith(github.event.head_commit.message, 'Merge PR #') || contains(github.event.head_commit.message, '(#')) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +42,7 @@ jobs:
 
   # PROJECT HEAD 2026-11-10: change attribution, stable reference points, geometry lock, independence labels.
   trust-tools:
+    if: ${{ github.event_name != 'push' || !(startsWith(github.event.head_commit.message, 'Merge pull request') || startsWith(github.event.head_commit.message, 'Merge PR #') || contains(github.event.head_commit.message, '(#')) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
