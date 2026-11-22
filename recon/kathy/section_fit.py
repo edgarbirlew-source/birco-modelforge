@@ -128,7 +128,7 @@ def section_fit(occ, grid, n_min=None, min_depth=None):
         'section_fill_mean_before': round(float(np.mean(filled_before)), 4) if filled_before else None,
         'section_fill_mean_after': round(float(np.mean(filled_after)), 4) if filled_after else None,
         'outline_cells_given_up': int(viol_total),
-        'not_fitted': 'concave detail inside the outline (side intakes, bonnet scoops, wing aerofoil camber) is not '
-                      'visible in any outline; carried by the texture bake (MF-KATHY2d)',
+        'not_fitted': 'concave detail inside the outline is not visible in any outline; side intakes and bonnet '
+                      'vents are cut from the shading by recon.kathy.detail_fit (MF-KATHY2c3)',
     }
     return occ, rep
