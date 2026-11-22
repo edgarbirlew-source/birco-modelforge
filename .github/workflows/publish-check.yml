@@ -41,6 +41,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install numpy scipy trimesh opencv-python-headless
+      - run: pip install numpy scipy trimesh opencv-python-headless scikit-image fast-simplification
       - run: python tests/trust_test.py
       - run: python tests/kathy_supercar_test.py   # MF-KATHY2b: supercar fixtures + ortho cameras
+      - run: python tests/kathy_hull_fit_test.py   # MF-KATHY2c: outline hull fit (synthetic solid)
