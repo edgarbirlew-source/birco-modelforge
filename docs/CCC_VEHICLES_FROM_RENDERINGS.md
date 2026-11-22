@@ -53,3 +53,13 @@ No other modeling route (the kit pipeline in `docs/KIT_PIPELINE.md` is not used 
 ## Order of work
 Pilot 02_supercar end to end (inputs manifest, dimensions, cameras, body fit, build, bake, GLB, gates), hand to CCC, Perceptifx score.
 Then the other generic vehicles one per run, oldest folder number first.
+
+## Pilot progress: 02_supercar
+
+- MF-KATHY2a: inputs hashed (`fixtures/supercar/inputs_manifest.json`, 6 views + intact/damage sheets; renderings not in git).
+- MF-KATHY2b: fixed ortho cameras (`recon/kathy/ortho_cameras.py` -> `fixtures/supercar/cameras.json`), test
+  `tests/kathy_supercar_test.py` (in CI). Scale comes from the wheel centres in the left/right views at an assumed
+  2.70 m wheelbase (`fixtures/supercar/accepted_dimensions.json`, labelled assumed: a fictional car has nothing to measure).
+  Left/right scale agree (ratio 1.000). Every view touches at least one image edge, so sizes read from a single view are
+  lower bounds; the body fit (MF-KATHY2c) must treat cropped edges as open, not as the body outline.
+  Re-solve from the images: `MF_SUPERCAR_DIR=<folder with the six PNGs> python tests/kathy_supercar_test.py`.
