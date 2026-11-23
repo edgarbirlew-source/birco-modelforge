@@ -53,7 +53,7 @@ try {
     r = await fetch(base + u, { headers: { cookie } }); const h = await r.text();
     ok(r.ok && h.includes('src="/mf-shell.js?v=') && /name="theme-color" content="#0F2437"/i.test(h) && !/content="#15171a"/i.test(h), 'shell + spec theme-color on ' + u); }
   r = await fetch(base + '/mf-shell.js', { redirect: 'manual' }); ok(r.status === 200, 'shell script public for QC pages');
-  ok(shell.activeHref('/workbench/') === '/workbench/' && shell.activeHref('/workbench/gt40.html') === '/workbench/gt40.html' && shell.activeHref('/status/') === '/status/', 'shell marks the active tab');
+  ok(shell.activeHref('/workbench/') === '/workbench/' && shell.activeHref('/workbench/gt40.html') === '/workbench/' && shell.activeHref('/status/') === '/status/', 'shell marks the active tab');
   // MF-D7: BIRCO-DESIGN-SPEC-v1.1 (PontiMax is the standard): orange accent, tab bar at 850px and below, Barlow Condensed headings.
   ok(shell.PHONE_MAX === 850 && shell.CSS.includes('@media (max-width:850px)') && !shell.CSS.includes('max-width:390px'), 'v1.1: bottom tab bar at 850px and below');
   ok(shell.ACCENT.light === '#e8590c' && shell.ACCENT.dark === '#ff7a2e' && shell.CSS.includes('a.active::before{content:"";position:absolute;left:-6px;top:8px;bottom:8px;width:3px;background:var(--mf-accent)') && shell.CSS.includes('.mf-avatar{background:var(--mf-accent)'), 'v1.1: active tab and avatar use PontiMax orange');
@@ -123,7 +123,7 @@ try {
       const groups = sel.children.map(g => [g.label, g.children.filter(o => !o.disabled).map(o => o.value)]);
       const vals = groups.flatMap(g => g[1]);
       ok(groups.map(g => g[0]).join() === lib.categories.map(c => c.label).join(), 'workbench picker uses the library categories');
-      ok(lib.models.every(m => vals.includes('lib:' + m.id)) && vals.includes('candidate_c15') && vals.includes('gt40_g6') && !arch.some(a => vals.includes('lib:' + a.id)), 'workbench picker lists every library model plus C15 and GT40, no archived ones');
+      ok(lib.models.every(m => vals.includes(m.wb_id || 'lib:' + m.id)) && new Set(vals).size === vals.length && vals.includes('candidate_c15') && vals.includes('gt40_g6') && !arch.some(a => vals.includes('lib:' + a.id)), 'workbench picker lists every library model plus C15 and GT40, no archived ones');
       ok(groups.find(g => g[0] === 'Vehicles')[1].includes('lib:ccc_supercar') && groups.find(g => g[0] === 'Characters')[1].includes('lib:recon_v5'), 'Recon under Characters, supercar under Vehicles');
       for (const v of vals.filter(v => v.startsWith('lib:'))) { r = await fetch(base + URLS[v], { headers: { cookie } }); ok(r.ok && r.headers.get('content-type') === 'model/gltf-binary', 'workbench loads library model ' + URLS[v]); }
       ok(sel.value === 'candidate_c15', 'workbench keeps the current pick after the list is rebuilt'); }
@@ -154,7 +154,30 @@ try {
     ok(car.glb === 'data/ccc_supercar_v3.glb' && car.use === 'viewer' && car.checks.some(c => c[1] === null && /Game copy/.test(c[0])), 'supercar v3 is the viewer copy and says where the game copy stands');
     const ar = (await (await fetch(base + '/models/archive.json', { headers: { cookie } })).json()).models; ok(['ccc_supercar_v1', 'ccc_supercar_v2'].every(i => ar.some(a => a.id === i)), 'supercar v1 and v2 kept in the archive');
     const mh = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(mh.includes('[hidden]{display:none!important}'), 'hidden rows (Moves on a car) stay hidden'); }
-  { const lib = await (await fetch(base + '/models/library.json', { headers: { cookie } })).json(); ok(lib.models.map(m => m.id).join() === 'recon_v5,ccc_supercar' && lib.models.every(m => m.checks.every(c => c[1] !== false)), 'library lists Recon v5 and the supercar, no failed checks'); }
+  { const lib = await (await fetch(base + '/models/library.json', { headers: { cookie } })).json(); ok(lib.models.map(m => m.id).join() === 'recon_v5,ccc_supercar,gt40_g6,f350_c15' && lib.models.every(m => m.checks.every(c => c[1] !== false)), 'library lists Recon v5, the supercar, the GT40 and the F-350, no failed checks');
+    const veh = lib.models.filter(m => m.category === 'vehicles');
+    ok(veh.map(m => m.title).join() === 'Supercar v3,GT40 G6 (preview),F-350 truck C15 (draft)', 'Vehicles: supercar, GT40 and F-350 with short names (' + veh.length + ')');
+    for (const m of veh) { const r2 = await fetch(base + new URL(m.glb, 'http://x/models/').pathname, { headers: { cookie } }); ok(r2.ok && r2.headers.get('content-type') === 'model/gltf-binary', 'vehicle file served after sign-in: ' + m.glb); }
+    // vehicle viewer (old GT40 page): no own tab, lists every library vehicle, paint colour and shine, colour/clay/wireframe
+    const tabs2 = (await loadScript('public/mf-shell.js')).__mfShellModel.TABS;
+    ok(!tabs2.some(t => /gt40/i.test(t.href + t.label)) && tabs2.length === 4, 'bottom bar: no GT40 tab (Models, Workbench, Uploads, Status)');
+    const vh = await (await fetch(base + '/workbench/gt40.html', { headers: { cookie } })).text();
+    ok(['<h1>Vehicle viewer</h1>', 'id="M_col"', 'id="M_clay"', 'id="M_wire"', 'id="pcol"', 'id="pgloss"', 'data-fin="matte"', 'id="porig"', 'id="B_lights"', 'id="B_brake"', 'id="B_turn"', 'id="B_night"', 'setMeshoptDecoder(MeshoptDecoder)', 'mf-mobile.js'].every(x => vh.includes(x)), 'vehicle viewer: paint colour, shine, colour/clay/wireframe, lamps, phone controls');
+    { const src = vh.slice(vh.indexOf('const sel=document.getElementById'), vh.indexOf('const LAMP='));
+      const opts = [{ value: 'gt40_g6_lod0', textContent: 'GT40 G6 (preview)' }];
+      const sel = { value: 'gt40_g6_lod0', get options() { return opts; }, appendChild(o) { const i = opts.indexOf(o); if (i >= 0) opts.splice(i, 1); opts.push(o); } };
+      const fakeDoc = { getElementById: () => sel, createElement: () => ({ value: '', textContent: '' }) };
+      const fakeFetch = async u => fetch(base + u, { headers: { cookie } });
+      const run = new Function('document', 'fetch', 'location', src + '; return addLibrary().then(() => ({ LIB, pickOf }));');
+      const { LIB, pickOf } = await run(fakeDoc, fakeFetch, { origin: 'http://x' });
+      ok(opts.map(o => o.value).join() === 'lib:ccc_supercar,gt40_g6_lod0,lib:f350_c15' && opts.map(o => o.textContent).join() === veh.map(m => m.title).join(), 'vehicle viewer lists every vehicle in library order: ' + opts.map(o => o.textContent).join(' | '));
+      ok(pickOf('lib:ccc_supercar') === 'lib:ccc_supercar' && pickOf('lib:gt40_g6') === 'gt40_g6_lod0' && pickOf('f350_c15') === 'lib:f350_c15' && pickOf('lib:recon_v5') === null && LIB['lib:f350_c15'].url === '/workbench/data/candidate_c15.glb', 'vehicle viewer opens the vehicle named in the link');
+      const opts2 = [{ value: 'gt40_g6_lod0', textContent: 'x' }]; const sel2 = { options: opts2, appendChild(o) { opts2.push(o); } };
+      const run2 = new Function('document', 'fetch', 'location', src + '; return addLibrary();');
+      await run2({ getElementById: () => sel2, createElement: () => ({}) }, async u => fetch(base + u), { origin: 'http://x' });
+      ok(opts2.length === 1, 'vehicle viewer without sign-in (public QC) shows the GT40 only'); }
+    { const mp = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(mp.includes("it.category === 'vehicles'") && mp.includes('/workbench/gt40.html?model=lib:') && mp.includes('Paint, lights and views') && mp.includes("'Draft'"), 'Models page: every vehicle opens in the vehicle viewer; drafts are marked Draft'); }
+    { const wb2 = await (await fetch(base + '/workbench/', { headers: { cookie } })).text(); ok(wb2.includes('id="toviewer"') && wb2.includes("VIEWER[v]='lib:'+m.id"), 'Workbench: vehicles have a Paint, lights and views button'); } }
   r = await fetch(base + '/api/gen/quote', { headers: { cookie } }); { const q = await r.json(); ok(r.ok && q.est === 0.8 && q.cap === 10 && q.spent === 1.6 && q.token_set === false, 'quote: $0.80 a run, $1.60 prior spend, $10 cap, no key'); }
   const jpg = 'data:image/jpeg;base64,' + Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(200)]).toString('base64');
   r = await fetch(base + '/api/gen/jobs', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ images: [jpg], kind: 'object' }) }); ok(r.status === 409, 'no run without the on-screen cost confirm');

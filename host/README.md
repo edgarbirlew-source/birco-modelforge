@@ -72,6 +72,14 @@ characters T-pose, vehicles Raw mesh). The result GLB is saved to `/data/gen/<id
   F-350 runs). The files stay on the server; delete them for good only with Edgar's yes.
 - The Workbench picker keeps F-350 C15 (current draft) and the GT40 G6 link. The Generator tab is out of the tab bar
   (Make a 3D model on `/models/` replaces it); `/generator/` still opens by its address.
+- Vehicle viewer (2026-11-23): `/workbench/gt40.html` is no longer a GT40-only tab. The bottom bar is Models, Workbench,
+  Uploads, Status. The page opens every vehicle in `library.json` (`?model=lib:<id>`; the GT40 keeps its own
+  `gt40_g6_lod0` option, which stays first in the HTML for the QC manifest) with outdoor/studio light, camera views,
+  lights/brake/turn signal, day/night, paint colour, shine (gloss/satin/matte), metallic, and Colour/Clay/Wireframe.
+  Library cars face glTF -Z and are turned to face +X like the GT40; views scale to the car's length. Owner specs and
+  owner photos stay GT40 only. Models (button "Paint, lights and views") and Workbench (same button for vehicles) open it.
+- The GT40 G6 and the F-350 C15 are in the library as `"use": "preview"` vehicles (shown under Vehicles, tagged Draft);
+  `wb_id` keeps them on their Workbench picker values, so they are not listed twice.
 - Own `.js`, `.css` and `.json` files are served `no-cache` and pages load the shell as `/mf-shell.js?v=...`, so a phone
   never keeps a day-old tab bar (that is why the Models tab was missing on Edgar's phone). `/vendor/` keeps its day cache.
 - Second cause, found from Edgar's phone requests: before #187, `library.json` was served with a one-day cache. His phone kept the old copy, which had no categories. That made `renderCats()` throw before any model loaded, and no request reached the server.

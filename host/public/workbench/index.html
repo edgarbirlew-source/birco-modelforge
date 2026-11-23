@@ -52,6 +52,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
             <option value="gt40_g6">GT40 G6 (preview)</option>
           </optgroup>
         </select>
+        <a id="toviewer" hidden><button type="button">Paint, lights and views</button></a>
         <button id="clay" class="on">Clay</button><button id="mats">Materials</button><button id="wire">Wireframe</button>
         <button data-v="front34">3/4</button><button data-v="side">Side</button><button data-v="front">Front</button><button data-v="rear">Rear</button><button data-v="top">Top</button>
         <button id="c7c10" hidden title="Switch between C14 and C15, same camera (C14 is in the archive)">C14 vs C15</button>
@@ -419,7 +420,7 @@ let root=null,mode='clay',wire=false,parts=[],sel=null;const cache={};
 /* Workbench lists every model in the library (/models/library.json) by the Models page's categories, plus the two
    workbench drafts. Archived models stay out. Library models load from /models/; drafts from this folder's data/. */
 const URLS={},LABELS={candidate_c15:'F-350 truck C15 (draft)',gt40_g6:'GT40 G6 (preview)'};
-const WB_DRAFTS={vehicles:['candidate_c15','gt40_g6']};
+const WB_DRAFTS={vehicles:['candidate_c15','gt40_g6']},VIEWER={candidate_c15:'lib:f350_c15',gt40_g6:'lib:gt40_g6'};   /* VIEWER: vehicles that open in the vehicle viewer (paint, lights, views) */
 const WB_CATS=[{id:'characters',label:'Characters'},{id:'vehicles',label:'Vehicles'},{id:'world',label:'Map and world pieces'},{id:'buildings',label:'Buildings'},{id:'objects',label:'Objects'}];
 async function addLibrary(){
   const sel=document.getElementById('model');const keep=sel.value;
@@ -430,9 +431,10 @@ async function addLibrary(){
   for(const c of cats){
     const g=document.createElement('optgroup');g.label=c.label;
     for(const m of (d.models||[]).filter(m=>m.category===c.id&&m.glb)){
-      const v='lib:'+m.id;URLS[v]=new URL(m.glb,location.origin+'/models/').pathname;LABELS[v]=m.title||m.id;
+      const v=m.wb_id||('lib:'+m.id);if(!m.wb_id)URLS[v]=new URL(m.glb,location.origin+'/models/').pathname;LABELS[v]=m.title||m.id;   // wb_id: a workbench draft (data/) that is also in the library
+      if(m.category==='vehicles')VIEWER[v]='lib:'+m.id;
       const o=document.createElement('option');o.value=v;o.textContent=LABELS[v];g.appendChild(o);}
-    for(const v of WB_DRAFTS[c.id]||[]){const o=document.createElement('option');o.value=v;o.textContent=LABELS[v];g.appendChild(o);}
+    for(const v of (WB_DRAFTS[c.id]||[]).filter(v=>![...g.children].some(o=>o.value===v))){const o=document.createElement('option');o.value=v;o.textContent=LABELS[v];g.appendChild(o);}
     if(!g.children.length){const o=document.createElement('option');o.disabled=true;o.textContent='None yet';g.appendChild(o);}
     sel.appendChild(g);}
   if([...sel.options].some(o=>o.value===keep))sel.value=keep;
@@ -440,6 +442,7 @@ async function addLibrary(){
 let mixer=null;const clock=new THREE.Clock();
 const b64buf=t=>{const s=atob(t.trim());const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer;};
 async function load(id){
+  {const tv=document.getElementById('toviewer');tv.hidden=!VIEWER[id];if(VIEWER[id])tv.href='/workbench/gt40.html?model='+encodeURIComponent(VIEWER[id]);}
   st.textContent='Loading '+id+'…';
   if(!cache[id]){const r=await fetch(URLS[id]||('data/'+id+'.glb'),{cache:'no-cache'});if(!r.ok)throw new Error(id+': '+r.status);cache[id]=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await r.arrayBuffer(),'');mfFixNormals(cache[id].scene);}
   if(root)scene.remove(root);
