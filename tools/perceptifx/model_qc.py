@@ -562,6 +562,63 @@ def check_texture_blotch(model, rule, ctx):
     return _row(rule, 'FAIL' if b > lim else 'PASS', f'texture blotchiness <= {lim}', f"{worst[0]}: {b:.3f}")
 
 
+def _hsv(img):
+    r, g, b = img[..., 0], img[..., 1], img[..., 2]
+    mx, mn = img.max(-1), img.min(-1)
+    d = mx - mn + 1e-6
+    h = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) * 60
+    return h % 360, (mx - mn) / (mx + 1e-6), mx
+
+
+def check_leftover_paint_color(model, rule, ctx):
+    """No old paint colour left on the body (Edgar 2026-11-23: blue patches along panel edges on Supercar v7).
+    Repainted white, the body's non-paint parts (glass, trim; lights and wheels excluded) must not show the
+    model's original paint colour. Thin edges count: that is where it shows."""
+    P = rule['check'].get('params', {})
+    renders = ctx['renders']['white']
+    pm = [(i, m) for i, m in enumerate(model.materials) if mat_class(m['name']) == 'paint' and m.get('image')]
+    if not pm:
+        return _row(rule, 'UNVERIFIED', 'textured paint material', 'no textured paint, so no original colour to look for')
+    i0, m0 = pm[0]
+    tex = model.tex[m0['image']]
+    hue = (m0.get('extras') or {}).get('paintHue') or dominant_hue(tex)
+    if hue is None:
+        return _row(rule, 'UNVERIFIED', 'original paint colour known', 'paint has no clear hue')
+    # how saturated the original paint is (texels of the paint hue)
+    w = paint_weight(tex, hue)
+    _, ts, _ = _hsv(tex)
+    s_paint = float(np.median(ts[w > 0.8])) if (w > 0.8).sum() > 50 else 0.6
+    s_min = max(P.get('min_sat', 0.3), P.get('sat_frac', 0.6) * s_paint)
+    skip = [i for i, m in enumerate(model.materials)
+            if mat_class(m['name']) == 'paint' or any(k in m['name'].lower() for k in ('light', 'lamp'))]
+    per_view, fails = {}, []
+    for view, r in renders.items():
+        body = np.isfinite(r['depth']) & (r['part'] == 0)
+        if body.sum() < 200:
+            continue
+        h, s, v = _hsv(r['img'])
+        dh = np.abs(((h - hue + 540) % 360) - 180)
+        left = body & ~np.isin(r['mid'], skip) & (s > s_min) & (dh < P.get('hue_window', 35)) & (v > P.get('min_val', 0.06))
+        share = float(left.sum() / body.sum())
+        per_view[view] = round(share, 4)
+        if share > P.get('max_share', 0.01):
+            fails.append(f'{view}: {share:.1%} of the visible body still shows the old paint colour (hue {hue:.0f})')
+        if ctx.get('out_dir') and view == 'three_quarter' and left.any():
+            im = (np.clip(r['img'], 0, 1) * 255).astype(np.uint8)
+            im[~np.isfinite(r['depth'])] = (236, 238, 242)
+            im[left] = (255, 0, 255)
+            fn = f"{ctx['model_id']}_leftover_color_three_quarter.png"
+            Image.fromarray(im).save(os.path.join(ctx['out_dir'], fn), optimize=True)
+            ctx.setdefault('evidence', []).append(fn)
+    ctx['metrics']['leftover_paint_color'] = {'hue': hue, 'sat_min': round(s_min, 3), 'per_view': per_view}
+    if not per_view:
+        return _row(rule, 'UNVERIFIED', 'body visible', 'no body visible in any view')
+    worst = max(per_view.items(), key=lambda kv: kv[1])
+    return _row(rule, 'FAIL' if fails else 'PASS',
+                f"<= {P.get('max_share', 0.01):.0%} of visible body shows the old paint colour per view (marked magenta in the evidence render)",
+                f'worst {worst[0]} {worst[1]:.1%} old colour', fails or None)
+
+
 CHECKS = {
     'mesh_integrity': check_mesh_integrity,
     'parts_present': check_parts_present,
@@ -569,8 +626,10 @@ CHECKS = {
     'paint_coverage': check_paint_coverage,
     'never_paint_untouched': check_never_paint_untouched,
     'texture_blotch': check_texture_blotch,
+    'leftover_paint_color': check_leftover_paint_color,
 }
 
+PAINT_CHECKS = ('paint_coverage', 'never_paint_untouched', 'leftover_paint_color')
 PAINTS = {'white': (240, 240, 240), 'red': (200, 20, 25), 'black': (18, 18, 20)}
 
 
@@ -585,8 +644,8 @@ def run(flat_dir, kind, model_id, out_dir, rules_path=DEFAULT_RULES, width=1024,
     data, rules = load_rules(rules_path)
     rules = [r for r in rules if kind in r.get('applies_to', [kind]) or 'all' in r.get('applies_to', [])]
     os.makedirs(out_dir, exist_ok=True)
-    ctx = {'kind': kind, 'metrics': {}, 'renders': {}}
-    needs_render = any(r['check']['id'] in ('paint_coverage', 'never_paint_untouched') for r in rules)
+    ctx = {'kind': kind, 'metrics': {}, 'renders': {}, 'out_dir': out_dir, 'model_id': model_id}
+    needs_render = any(r['check']['id'] in PAINT_CHECKS for r in rules)
     has_paint = 'paint' in model.classes()
     images = []
     n_points = points or int(min(9e6, max(2e6, width * width * 4)))
@@ -619,7 +678,7 @@ def run(flat_dir, kind, model_id, out_dir, rules_path=DEFAULT_RULES, width=1024,
         if fn is None:
             rows.append(_row(rule, 'UNVERIFIED', 'known check', f"no automatic check named {rule['check']['id']} yet (AI look review only)"))
             continue
-        if rule['check']['id'] in ('paint_coverage', 'never_paint_untouched') and not (kind == 'vehicle' and has_paint):
+        if rule['check']['id'] in PAINT_CHECKS and not (kind == 'vehicle' and has_paint):
             rows.append(_row(rule, 'UNVERIFIED', 'paintable vehicle', 'no paint material'))
             continue
         try:
@@ -631,7 +690,7 @@ def run(flat_dir, kind, model_id, out_dir, rules_path=DEFAULT_RULES, width=1024,
     verdict = 'FAIL' if blocking else ('PASS' if not unverified_block else 'UNVERIFIED')
     report = {'qc_version': QC_VERSION, 'rules_version': data.get('version'), 'model_id': model_id, 'kind': kind,
               'source': model.meta.get('source'), 'verdict': verdict, 'rows': rows, 'metrics': ctx['metrics'],
-              'renders': images, 'seconds': round(time.time() - t0, 1)}
+              'renders': images, 'evidence': ctx.get('evidence', []), 'seconds': round(time.time() - t0, 1)}
     json.dump(report, open(os.path.join(out_dir, f'{model_id}_qc.json'), 'w'), indent=1)
     return report
 

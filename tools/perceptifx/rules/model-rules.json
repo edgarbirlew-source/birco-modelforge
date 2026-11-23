@@ -1,5 +1,5 @@
 {
-  "version": "model-rules 2026-11-23.1",
+  "version": "model-rules 2026-11-23.2",
   "about": "Rules Perceptifx runs on every ModelForge model before it goes live. Each rule comes from one of Edgar's verdicts. status active = enforced; candidate = waiting for Edgar's yes. severity block = fails the publish gate; warn = reported only.",
   "rules": [
     {
@@ -146,6 +146,33 @@
             "character": 0.09,
             "prop": 0.08
           }
+        }
+      },
+      "severity": "block",
+      "status": "active"
+    },
+    {
+      "id": "PFX-M09",
+      "title": "No old paint colour left on the body",
+      "applies_to": [
+        "vehicle"
+      ],
+      "from": {
+        "date": "2026-11-23",
+        "model": "ccc_supercar v7",
+        "verdict": "reject",
+        "words": "Add the check",
+        "exact_words": true,
+        "note": "Edgar chose to add a measured check after the Claude reviewer flagged blue patches along v7's panel edges"
+      },
+      "check": {
+        "id": "leftover_paint_color",
+        "params": {
+          "max_share": 0.01,
+          "hue_window": 35,
+          "min_sat": 0.3,
+          "sat_frac": 0.6,
+          "min_val": 0.06
         }
       },
       "severity": "block",

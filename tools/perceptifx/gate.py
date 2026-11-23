@@ -1,6 +1,6 @@
 """Perceptifx publish gate for ModelForge: checks library models before they go live.
 
-  python gate.py --library host/public/models/library.json --changed-since origin/main --out qc-out [--ai]
+  python gate.py --library host/public/models/library.json --changed-since origin/main --out qc-out [--ai] [--repair-orders]
   python gate.py --library host/public/models/library.json --all --out qc-out
   python gate.py --library host/public/models/library.json --ids ccc_supercar --out qc-out
 
@@ -8,7 +8,8 @@ For each model: flatten the GLB (node flatten_glb.mjs), run model_qc (renders, p
 A model this change adds or changes is BLOCKED when a block-severity rule fails (exit 1). Models already live
 that this change did not touch are reported, never blocked. With --ai (GitHub Actions only), renders go to
 Perceptifx's model review on perceptifx-web, where Claude and OpenAI review them (advisory): their findings and
-disagreements are listed for Edgar. Writes <out>/gate.json and <out>/summary.md (also to the job summary).
+disagreements are listed for Edgar. With --repair-orders, each failing checked model gets a GitHub issue
+(label perceptifx-repair) that the ModelForge builder works as a repair order. Writes <out>/gate.json and <out>/summary.md (also to the job summary).
 """
 import argparse, base64, hashlib, io, json, os, subprocess, sys, urllib.request
 from PIL import Image
@@ -159,6 +160,103 @@ def summarize(results, rules_version):
     return '\n'.join(L)
 
 
+# ---------------------------------------------------------------- repair work orders (Edgar 2026-11-23: "Add repair work orders")
+
+REPAIR_LABEL = 'perceptifx-repair'
+
+
+def _gh(method, path, body=None):
+    """GitHub REST call with the job's own token (needs permissions issues: write)."""
+    api = os.environ.get('GITHUB_API_URL', 'https://api.github.com')
+    req = urllib.request.Request(api + path, method=method, data=json.dumps(body).encode() if body is not None else None,
+                                 headers={'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN'], 'Accept': 'application/vnd.github+json',
+                                          'Content-Type': 'application/json'})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        txt = r.read()
+    return json.loads(txt) if txt else None
+
+
+def order_title(r):
+    tag = (r['qc'].get('glb_sha256') or '')[:8] or 'no-hash'
+    return f"Perceptifx repair: {r['id']} ({tag})"
+
+
+def order_body(r, rules_version, run_url):
+    q = r['qc']
+    L = [f"Perceptifx failed **{r['id']}** ({q['kind']}) under rules {rules_version}, so the publish gate blocks it.",
+         '', f"- Model file: `{r['glb']}`", f"- GLB sha256: `{q.get('glb_sha256') or 'unknown'}`",
+         f"- Run with evidence: {run_url} (artifact `perceptifx-model-gate`, folder `{r['id']}/`)", '', '## What failed and why']
+    for row in q['rows']:
+        if row['verdict'] == 'FAIL':
+            L.append(f"- **{row['rule']} {row['title']}**: {row['actual']}")
+            for d in ((row.get('detail') or [])[:6] if isinstance(row.get('detail'), list) else []):
+                L.append(f'  - {d}')
+    ai = r.get('ai') or {}
+    seen = []
+    for who in ('claude', 'openai'):
+        x = ai.get(who) or {}
+        if x.get('status') == 'ok' and x.get('verdict') == 'FAIL':
+            seen.append(f"- AI {who} ({x.get('model')}): {x.get('summary', '')}")
+            seen += [f"  - {rr['id']}: {rr['why']}" for rr in x.get('rules', []) if rr.get('verdict') == 'FAIL']
+    if seen:
+        L += ['', '## AI reviewers also saw (advisory)'] + seen
+    ev = q.get('evidence') or []
+    shots = [f for f in q.get('renders', []) if f.endswith(('_three_quarter.png', '_side_left.png', '_rear.png', '_front.png'))]
+    L += ['', '## Evidence', 'In the run artifact, folder `' + r['id'] + '/`:']
+    L += [f'- `{f}` (problem areas marked magenta)' for f in ev] + [f'- `{f}`' for f in shots[:8]]
+    L += ['', '## What a pass looks like']
+    for row in q['rows']:
+        if row['verdict'] == 'FAIL':
+            L.append(f"- {row['rule']}: {row['expected']}")
+    L += ['- The Perceptifx gate passes on the fixed model (dispatch publish-check with `ids` = this model, or the PR check).',
+          '', '## Rules for this order',
+          '- Owner: the ModelForge builder. Log it in the ModelForge Drive inbox as an OWNER-REQUEST-MODELFORGE file, fix it, then file the -DONE receipt.',
+          "- No paid generation runs (Replicate or any other paid 3D/image service) without Edgar's yes.",
+          '- Fix in a PR; merge once tests and the Perceptifx gate pass. This order closes itself when the gate passes the model.',
+          '', '_Filed automatically by the Perceptifx model gate._']
+    return '\n'.join(L)
+
+
+def repair_orders(results, rules_version):
+    """Open one repair issue per failing checked model (deduped by model + GLB hash); close a model's open
+    orders once it passes. Never raises: work orders must not break the gate."""
+    if not (os.environ.get('GITHUB_TOKEN') and os.environ.get('GITHUB_REPOSITORY')):
+        print('Perceptifx repair orders: skipped (no GITHUB_TOKEN / GITHUB_REPOSITORY)')
+        return []
+    repo = os.environ['GITHUB_REPOSITORY']
+    run_url = f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{repo}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}"
+    done = []
+    try:
+        try:
+            _gh('POST', f'/repos/{repo}/labels', {'name': REPAIR_LABEL, 'color': 'd93f0b', 'description': 'Repair work order filed by the Perceptifx model gate'})
+        except urllib.error.HTTPError:
+            pass  # exists already
+        open_orders = _gh('GET', f'/repos/{repo}/issues?labels={REPAIR_LABEL}&state=open&per_page=100') or []
+        for r in results:
+            if not r['blocking']:
+                continue
+            mine = [i for i in open_orders if i['title'].startswith(f"Perceptifx repair: {r['id']} (")]
+            if r['qc']['verdict'] == 'FAIL':
+                title = order_title(r)
+                same = [i for i in mine if i['title'] == title]
+                if same:
+                    _gh('POST', f"/repos/{repo}/issues/{same[0]['number']}/comments", {'body': f'Still failing in {run_url}.'})
+                    print(f"Perceptifx repair order already open: #{same[0]['number']} {title}")
+                    done.append(same[0]['html_url'])
+                    continue
+                iss = _gh('POST', f'/repos/{repo}/issues', {'title': title, 'body': order_body(r, rules_version, run_url), 'labels': [REPAIR_LABEL]})
+                print(f"Perceptifx repair order filed: #{iss['number']} {title} {iss['html_url']}")
+                done.append(iss['html_url'])
+            elif r['qc']['verdict'] == 'PASS':
+                for i in mine:
+                    _gh('POST', f"/repos/{repo}/issues/{i['number']}/comments", {'body': f"{r['id']} passes the Perceptifx gate now: {run_url}. Closing."})
+                    _gh('PATCH', f"/repos/{repo}/issues/{i['number']}", {'state': 'closed', 'state_reason': 'completed'})
+                    print(f"Perceptifx repair order closed: #{i['number']} ({r['id']} passes)")
+    except Exception as e:  # never break the gate over a work order
+        print(f'Perceptifx repair orders: error {type(e).__name__}: {e}')
+    return done
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description='Perceptifx publish gate for ModelForge library models.')
     ap.add_argument('--library', required=True)
@@ -171,6 +269,7 @@ def main(argv=None):
     ap.add_argument('--rules', default=Q.DEFAULT_RULES)
     ap.add_argument('--width', type=int, default=1024)
     ap.add_argument('--ai', action='store_true')
+    ap.add_argument('--repair-orders', action='store_true', help='file a GitHub repair issue per failing checked model (GitHub Actions)')
     a = ap.parse_args(argv)
     models = load_library(a.library)
     if a.all:
@@ -193,6 +292,7 @@ def main(argv=None):
         else:
             subprocess.run(['node', os.path.join(HERE, 'flatten_glb.mjs'), m['glb'], flat], check=True, stdout=subprocess.DEVNULL)
             rep = Q.run(flat, m['kind'], m['id'], mdir, a.rules, width=a.width)
+            rep['glb_sha256'] = m['sha256'] or sha256(m['glb'])
             if a.ai and res['blocking']:  # AI review only for models this change adds or alters (cost)
                 res['ai'] = ai_review(rep, mdir, a.rules)
             for f in os.listdir(flat):
@@ -204,6 +304,8 @@ def main(argv=None):
         if res.get('ai'):
             print_ai(res['ai'])
     rules_version = json.load(open(a.rules)).get('version')
+    if a.repair_orders:
+        repair_orders(results, rules_version)
     json.dump({'rules_version': rules_version, 'results': results}, open(os.path.join(a.out, 'gate.json'), 'w'), indent=1)
     md = summarize(results, rules_version)
     open(os.path.join(a.out, 'summary.md'), 'w').write(md)
