@@ -46,6 +46,13 @@ Car-game GLB contract: Y up, metres, front toward -Z; nodes named `wheel*` spin;
 unlit, texture_transform, emissive_strength, texture_webp, specular, ior (no meshopt, quantization or Draco); 15 MB max.
 Set the car's `W` in car-game `src/vehicles.js` so the uniform-fit check passes (within 10 % of the model width).
 
+Smoother viewer copy: `vehicle/car_smooth.py -- finished.glb raw_scan.glb out.glb [LEVELS] [BODY_TRIS] [SHARP_DEG]`
+subdivides the finished body, shrink-wraps it back onto the raw scan (aligned with car_fit's transform; fails if the
+median gap is over 1 cm), decimates to `BODY_TRIS` (default 200k), welds and shades smooth by angle, and exports with
+normals. `vehicle/quantize_glb.py in.glb out.glb` then packs it with KHR_mesh_quantization for the ModelForge viewer.
+Neither output meets the car-game contract above (body over 60k, quantized), so the game keeps its own copy until
+car-game raises its body budget and uses authored normals.
+
 ## Checking (every model)
 `views_any.py` (framed views), `ortho.py` + `grid.py` (measured ortho views with a grid), `anim_strip.py` + `strip.py`
 (frame strips of a clip). Look at the renders before shipping; the owner reviews on the check page.

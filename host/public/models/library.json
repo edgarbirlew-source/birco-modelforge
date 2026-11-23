@@ -48,45 +48,42 @@
   },
   {
    "id": "ccc_supercar",
-   "title": "Cross Country Chaos supercar",
+   "title": "Cross Country Chaos supercar v2",
    "date": "2026-11-23",
-   "glb": "data/ccc_supercar.glb",
-   "sha256": "1f1a509f4f778f07816aad2bade3f6ef01323d8238285dff1f825be6e4761449",
+   "glb": "data/ccc_supercar_v2.glb",
+   "sha256": "588a2d37fc91fcf2f31038505a3d33b01f58faa680a1bf81db1a9d71624a0205",
    "thumb": "img/ccc_supercar.jpg",
    "photos": [
     "img/ccc_supercar.jpg",
     "img/ccc_supercar_classes.jpg"
    ],
-   "summary": "From Kathy's design renderings: textured body plus 4 separate wheels that spin and steer; the game's paint shop recolours the body. Live in the game (car-game PR #256).",
-   "source": "hyper3d Rodin Gen-2 from the design renderings, finished in Blender (material classes, wheel split, game budgets).",
+   "summary": "Smoother version of the game car for viewing: about 3.5 times the body polygons, following the original scan's surface, with smooth shading so the paint no longer shows flat triangles. Textured body plus 4 separate wheels; the game's paint shop recolours the body.",
+   "source": "hyper3d Rodin Gen-2 from Kathy's design renderings, finished in Blender (material classes, wheel split), then engine/ai3d/vehicle/car_smooth.py (subdivided, fitted back onto the raw scan, smooth normals) and quantize_glb.py for a smaller file.",
    "checks": [
     [
-     "Loads through the game's own loader (parseGLB + fitModel), size fit OK, no flags",
+     "Body 195,851 triangles (was 56,840), fitted to the raw scan (median 0.6 mm, 95% within 2.5 mm)",
      true
     ],
     [
-     "Size 4.60 m long, 2.27 m wide, 1.25 m high; width within 10% of the game's 2.1 m",
+     "Smooth shading: normals exported, no flipped faces; sharp creases over 50 degrees kept",
      true
     ],
     [
-     "Body 56,840 triangles (budget 60k), texture kept",
+     "Size 4.60 m long, 2.27 m wide, 1.25 m high (same as the game car)",
      true
     ],
     [
-     "4 separate wheels, 6,370 triangles each (budget 7k), sitting on the ground",
+     "4 separate wheels and the paint_body class kept",
      true
     ],
     [
-     "Paint class present (paint_body) so the paint shop can recolour it",
-     true
-    ],
-    [
-     "Same file as the one live in the game (sha256 match)",
-     true
+     "Game copy: the game still uses the 56,840-triangle v1 (its loader caps the body at 60k and works out its own shading); needs a car-game change first",
+     null
     ]
    ],
    "kind": "vehicle",
-   "category": "vehicles"
+   "category": "vehicles",
+   "use": "viewer"
   }
  ],
  "categories": [
