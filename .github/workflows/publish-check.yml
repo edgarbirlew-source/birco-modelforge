@@ -24,6 +24,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/publish_check.py
+      - run: npm install --no-save --no-package-lock eslint@9 && node tools/pages_script_check.mjs   # page scripts: no undeclared names (2026-11-23 Models page break)
       - run: python tools/models_check.py   # AI 3D models on /models/ (Recon v3, CCC supercar): file hash, rig or car contract, no failed check
 
   # Issue #72: the web server's smoke test, including the read-only QC access (public GETs stay public,
