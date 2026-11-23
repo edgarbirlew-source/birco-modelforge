@@ -1,9 +1,9 @@
 """Check the AI 3D pipeline models listed on /models/ (host/public/models/library.json).
 
 For every entry: the GLB exists and matches its sha256, no listed check is marked failed (false), and the file
-passes its consumer contract again: characters = the Recon Games rig (bones, armature, mesh, clips, one tail);
+passes its consumer contract again: characters = the Recon Games rig (bones, armature, mesh, clips, one tail), or the rig a character lists under "rig" (armature, bones, clips);
 vehicles = car-game contract (body + four wheel_* nodes, paint_body material, no meshopt/Draco/quantization, 15 MB max);
-a vehicle marked "use": "viewer" (a smoother copy for /models/ only) may use KHR_mesh_quantization and KHR_materials_clearcoat and must say where the game copy stands.
+a vehicle marked "use": "viewer" (a smoother copy for /models/ only) may use KHR_mesh_quantization, EXT_meshopt_compression and KHR_materials_clearcoat and must say where the game copy stands.
 A vehicle marked "use": "preview" (a draft shown on /models/ and in the vehicle viewer, e.g. the GT40 and the F-350) skips the
 car-game contract but needs at least 4 wheel nodes, a paint* material (the viewer's paint colour works on it), 15 MB max
 and a "Game copy" line that says where the game copy stands.
@@ -35,7 +35,16 @@ def main():
         for name, ok in m.get('checks', []):
             if ok is False: fails.append(f"{m['id']}: check failed: {name}")
         names = [x.get('name') for x in j.get('nodes', [])]
-        if m['kind'] == 'character':
+        if m['kind'] == 'character' and m.get('rig'):
+            # other Season 1 characters (Chip, D.O.D.A., Soy, Cohen, Dumpy, Elijah) carry their own rig contract in library.json
+            rig = m['rig']
+            miss = [x for x in rig['bones'] if x not in names]
+            if miss: fails.append(f"{m['id']}: missing bones {miss}")
+            if rig['armature'] not in names: fails.append(f"{m['id']}: no armature {rig['armature']}")
+            if 'geometry_0' not in names and not any(x.get('name') == 'geometry_0' for x in j.get('meshes', [])): fails.append(f"{m['id']}: no mesh geometry_0")
+            clips = {a.get('name') for a in j.get('animations', [])}
+            if not set(rig['clips']) <= clips: fails.append(f"{m['id']}: missing moves {sorted(set(rig['clips']) - clips)}")
+        elif m['kind'] == 'character':
             miss = [x for x in BONES if x not in names]
             if miss: fails.append(f"{m['id']}: missing bones {miss}")
             if 'recon_rig' not in names: fails.append(f"{m['id']}: no armature recon_rig")
@@ -52,7 +61,7 @@ def main():
             wheels = [x for x in names if x and x.startswith('wheel')]
             if len(wheels) != 4: fails.append(f"{m['id']}: {len(wheels)} wheel nodes, want 4")
             if not any(x.get('name') == 'paint_body' for x in j.get('materials', [])): fails.append(f"{m['id']}: no paint_body material")
-            bad = set(j.get('extensionsUsed', [])) - CAR_EXT_OK - ({'KHR_mesh_quantization', 'KHR_materials_clearcoat'} if m.get('use') == 'viewer' else set())  # viewer copies may be quantized and clearcoated
+            bad = set(j.get('extensionsUsed', [])) - CAR_EXT_OK - ({'KHR_mesh_quantization', 'KHR_materials_clearcoat', 'EXT_meshopt_compression'} if m.get('use') == 'viewer' else set())  # viewer copies may be quantized, meshopt-packed (all three viewers decode it) and clearcoated
             if bad: fails.append(f"{m['id']}: extensions the game does not load: {sorted(bad)}")
             if m.get('use') == 'viewer' and not any(c[1] is None and 'Game copy' in c[0] for c in m.get('checks', [])): fails.append(f"{m['id']}: viewer-only car must say where the game copy stands")
             if len(b) > 15 * 1024 * 1024: fails.append(f"{m['id']}: over 15 MB")

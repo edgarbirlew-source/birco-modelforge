@@ -2,12 +2,12 @@
  "_doc": "ModelForge model library shown on /models/, grouped by category. A model goes here only after its checks pass; tools/models_check.py re-runs the file checks in CI. Old, rejected or unfinished models live in archive.json (hidden, opened from /models/?view=archive). Generated models from the on-screen tool are listed from the server, not here.",
  "models": [
   {
-   "id": "recon_v5",
-   "title": "Recon the Raccoon v5",
+   "id": "recon_v6",
+   "title": "Recon the Raccoon v6",
    "date": "2026-11-23",
-   "glb": "data/recon_v5.glb",
-   "sha256": "fde1063774cde1c604e6cba4e4886e49bde5c2b6e8e0b2803cb69b2e6f71df63",
-   "summary": "Season 1 look, 1.37 m tall, rigged with 7 moves (cheer, idle, interact, point, run, sit, walk). v5: both eyes match (same size, same dark brown iris and highlights, both looking ahead, clean whites). From v4: clean sharp colour (re-baked, no blocky squares), matte so he is lit from every side (the metal map that turned him black from behind is gone), the stretched strip behind his right hip in Sit is fixed, and in Sit the tail leaves the base of his spine and lies behind him.",
+   "glb": "data/recon_v6.glb",
+   "sha256": "9b85849f751584f33d4f91d44796d9e15ddc47e90aef946c303c4ce1a888012a",
+   "summary": "Season 1 look, 1.37 m tall, rigged with 7 moves (cheer, idle, interact, point, run, sit, walk). v6: a clearly brown iris with a smaller pupil in both eyes, so his eyes no longer read as one big black pupil; both eyes still match (same size, same highlights, both looking ahead). Everything else as v5.",
    "source": "hyper3d Rodin Gen-2 from the Season 1 master sheet, finished in Blender (rig, weights, moves). Used by the Recon Games 7-9 and 10-12 games.",
    "checks": [
     [
@@ -27,7 +27,7 @@
      true
     ],
     [
-     "Both eyes match: same iris size and colour, same highlights, both looking ahead",
+     "Both eyes match: same brown iris with a smaller pupil, same highlights, both looking ahead",
      true
     ],
     [
@@ -43,49 +43,541 @@
      true
     ],
     [
-     "Owner look review on v5",
+     "Owner look review on v6",
      null
     ]
    ],
    "kind": "character",
-   "category": "characters"
+   "category": "characters",
+   "thumb": "img/recon_v6_eyes.jpg",
+   "photos": [
+    "img/recon_v6_eyes.jpg"
+   ]
+  },
+  {
+   "id": "chip",
+   "title": "Chip",
+   "date": "2026-11-23",
+   "glb": "data/chip.glb",
+   "sha256": "eb9abab12ceefa8ea240a07bb9cd67537eb490aab1d91ca069a2c4d541fc3a11",
+   "thumb": "img/chip.jpg",
+   "photos": [
+    "img/chip.jpg"
+   ],
+   "summary": "Season 1 look, 12 in (0.305 m) chipmunk explorer, no feather. Rigged with 3 moves (cheer, idle, talk); both eyes match.",
+   "source": "hyper3d Rodin Gen-2 from the Season 1 character sheet, finished in Blender (rig, weights, moves, eye clean-up).",
+   "checks": [
+    [
+     "Height 0.305 m",
+     true
+    ],
+    [
+     "Rig: armature chip_rig, mesh geometry_0, 9 bones",
+     true
+    ],
+    [
+     "3 moves present: cheer, idle, talk",
+     true
+    ],
+    [
+     "Both eyes match: same size and colour, both looking ahead",
+     true
+    ],
+    [
+     "30,000 triangles, one material (Material_0)",
+     true
+    ],
+    [
+     "File format the games load: meshopt, webp, quantized; 557 KB",
+     true
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: not swapped into the games yet",
+     null
+    ]
+   ],
+   "kind": "character",
+   "category": "characters",
+   "rig": {
+    "armature": "chip_rig",
+    "bones": [
+     "hips",
+     "spine",
+     "head",
+     "thigh.L",
+     "foot.L",
+     "thigh.R",
+     "foot.R",
+     "tail1",
+     "tail2"
+    ],
+    "clips": [
+     "cheer",
+     "idle",
+     "talk"
+    ]
+   }
+  },
+  {
+   "id": "doda",
+   "title": "D.O.D.A.",
+   "date": "2026-11-23",
+   "glb": "data/doda.glb",
+   "sha256": "554dd936c8a5fe06f1f25ce7f68c4fab548391587a3fff24aa74eb5b45d86a51",
+   "thumb": "img/doda.jpg",
+   "photos": [
+    "img/doda.jpg"
+   ],
+   "summary": "Season 1 look, 18 in (0.457 m) octopus explorer. Rigged with 5 moves (cheer, idle, interact, run, walk); both eyes match.",
+   "source": "hyper3d Rodin Gen-2 from the Season 1 character sheet, finished in Blender (rig, weights, moves, eye clean-up).",
+   "checks": [
+    [
+     "Height 0.457 m",
+     true
+    ],
+    [
+     "Rig: armature doda_rig, mesh geometry_0, 27 bones",
+     true
+    ],
+    [
+     "5 moves present: cheer, idle, interact, run, walk",
+     true
+    ],
+    [
+     "Both eyes match: same size and colour, both looking ahead",
+     true
+    ],
+    [
+     "30,000 triangles, one material (Material_0)",
+     true
+    ],
+    [
+     "File format the games load: meshopt, webp, quantized; 700 KB",
+     true
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: not swapped into the games yet",
+     null
+    ]
+   ],
+   "kind": "character",
+   "category": "characters",
+   "rig": {
+    "armature": "doda_rig",
+    "bones": [
+     "hips",
+     "spine",
+     "head",
+     "t0_1",
+     "t0_2",
+     "t0_3",
+     "t1_1",
+     "t1_2",
+     "t1_3",
+     "t2_1",
+     "t2_2",
+     "t2_3",
+     "t3_1",
+     "t3_2",
+     "t3_3",
+     "t4_1",
+     "t4_2",
+     "t4_3",
+     "t5_1",
+     "t5_2",
+     "t5_3",
+     "t6_1",
+     "t6_2",
+     "t6_3",
+     "t7_1",
+     "t7_2",
+     "t7_3"
+    ],
+    "clips": [
+     "cheer",
+     "idle",
+     "interact",
+     "run",
+     "walk"
+    ]
+   }
+  },
+  {
+   "id": "soy",
+   "title": "Soy",
+   "date": "2026-11-23",
+   "glb": "data/soy.glb",
+   "sha256": "6f0d4e6e37963a2ebdfcb969d1253eb42552aba538f9ccd4cd93ab9f2d385baf",
+   "thumb": "img/soy.jpg",
+   "photos": [
+    "img/soy.jpg"
+   ],
+   "summary": "Season 1 look, 0.75 m pug in the Recon shirt. Rigged with 7 moves (cheer, idle, interact, point, run, talk, walk); both eyes match.",
+   "source": "hyper3d Rodin Gen-2 from the Season 1 character sheet, finished in Blender (rig, weights, moves, eye clean-up).",
+   "checks": [
+    [
+     "Height 0.750 m",
+     true
+    ],
+    [
+     "Rig: armature soy_rig, mesh geometry_0, 18 bones",
+     true
+    ],
+    [
+     "7 moves present: cheer, idle, interact, point, run, talk, walk",
+     true
+    ],
+    [
+     "Both eyes match: same size and colour, both looking ahead",
+     true
+    ],
+    [
+     "30,000 triangles, one material (Material_0)",
+     true
+    ],
+    [
+     "File format the games load: meshopt, webp, quantized; 531 KB",
+     true
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: not swapped into the games yet",
+     null
+    ]
+   ],
+   "kind": "character",
+   "category": "characters",
+   "rig": {
+    "armature": "soy_rig",
+    "bones": [
+     "hips",
+     "spine",
+     "chest",
+     "neck",
+     "head",
+     "upperarm.L",
+     "forearm.L",
+     "hand.L",
+     "upperarm.R",
+     "forearm.R",
+     "hand.R",
+     "thigh.L",
+     "shin.L",
+     "foot.L",
+     "thigh.R",
+     "shin.R",
+     "foot.R",
+     "tail1"
+    ],
+    "clips": [
+     "cheer",
+     "idle",
+     "interact",
+     "point",
+     "run",
+     "talk",
+     "walk"
+    ]
+   }
+  },
+  {
+   "id": "cohen",
+   "title": "Cohen",
+   "date": "2026-11-23",
+   "glb": "data/cohen.glb",
+   "sha256": "1f4e7870149d408ae6b7d5097cfc76d01e35f1d7b77b93558012766b0b5066ed",
+   "thumb": "img/cohen.jpg",
+   "photos": [
+    "img/cohen.jpg"
+   ],
+   "summary": "Season 1 look, 0.90 m hedgehog explorer. Rigged with 7 moves (cheer, idle, interact, point, run, talk, walk); both eyes match.",
+   "source": "hyper3d Rodin Gen-2 from the Season 1 character sheet, finished in Blender (rig, weights, moves, eye clean-up).",
+   "checks": [
+    [
+     "Height 0.900 m",
+     true
+    ],
+    [
+     "Rig: armature cohen_rig, mesh geometry_0, 17 bones",
+     true
+    ],
+    [
+     "7 moves present: cheer, idle, interact, point, run, talk, walk",
+     true
+    ],
+    [
+     "Both eyes match: same size and colour, both looking ahead",
+     true
+    ],
+    [
+     "30,000 triangles, one material (Material_0)",
+     true
+    ],
+    [
+     "File format the games load: meshopt, webp, quantized; 836 KB",
+     true
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: not swapped into the games yet",
+     null
+    ]
+   ],
+   "kind": "character",
+   "category": "characters",
+   "rig": {
+    "armature": "cohen_rig",
+    "bones": [
+     "hips",
+     "spine",
+     "chest",
+     "neck",
+     "head",
+     "upperarm.L",
+     "forearm.L",
+     "hand.L",
+     "upperarm.R",
+     "forearm.R",
+     "hand.R",
+     "thigh.L",
+     "shin.L",
+     "foot.L",
+     "thigh.R",
+     "shin.R",
+     "foot.R"
+    ],
+    "clips": [
+     "cheer",
+     "idle",
+     "interact",
+     "point",
+     "run",
+     "talk",
+     "walk"
+    ]
+   }
+  },
+  {
+   "id": "dumpy",
+   "title": "Dumpy",
+   "date": "2026-11-23",
+   "glb": "data/dumpy.glb",
+   "sha256": "47f0cabf872882b8775b5883abec5b0590798595cfa0b5d4ea1f079ecc050d98",
+   "thumb": "img/dumpy.jpg",
+   "photos": [
+    "img/dumpy.jpg"
+   ],
+   "summary": "Season 1 look, 0.62 m turtle explorer. Rigged with 7 moves (cheer, idle, interact, point, run, talk, walk); both eyes match.",
+   "source": "hyper3d Rodin Gen-2 from the Season 1 character sheet, finished in Blender (rig, weights, moves, eye clean-up).",
+   "checks": [
+    [
+     "Height 0.620 m",
+     true
+    ],
+    [
+     "Rig: armature dumpy_rig, mesh geometry_0, 17 bones",
+     true
+    ],
+    [
+     "7 moves present: cheer, idle, interact, point, run, talk, walk",
+     true
+    ],
+    [
+     "Both eyes match: same size and colour, both looking ahead",
+     true
+    ],
+    [
+     "30,000 triangles, one material (Material_0)",
+     true
+    ],
+    [
+     "File format the games load: meshopt, webp, quantized; 691 KB",
+     true
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: not swapped into the games yet",
+     null
+    ]
+   ],
+   "kind": "character",
+   "category": "characters",
+   "rig": {
+    "armature": "dumpy_rig",
+    "bones": [
+     "hips",
+     "spine",
+     "chest",
+     "neck",
+     "head",
+     "upperarm.L",
+     "forearm.L",
+     "hand.L",
+     "upperarm.R",
+     "forearm.R",
+     "hand.R",
+     "thigh.L",
+     "shin.L",
+     "foot.L",
+     "thigh.R",
+     "shin.R",
+     "foot.R"
+    ],
+    "clips": [
+     "cheer",
+     "idle",
+     "interact",
+     "point",
+     "run",
+     "talk",
+     "walk"
+    ]
+   }
+  },
+  {
+   "id": "elijah",
+   "title": "Elijah",
+   "date": "2026-11-23",
+   "glb": "data/elijah.glb",
+   "sha256": "924b660688e6999a41d0652483bc57d55678759e04a73137ddc8bdf08ac74347",
+   "thumb": "img/elijah.jpg",
+   "photos": [
+    "img/elijah.jpg"
+   ],
+   "summary": "Season 1 look, 1.75 m elephant explorer. Rigged with 7 moves (cheer, idle, interact, point, run, talk, walk); both eyes match.",
+   "source": "hyper3d Rodin Gen-2 from the Season 1 character sheet, finished in Blender (rig, weights, moves, eye clean-up).",
+   "checks": [
+    [
+     "Height 1.750 m",
+     true
+    ],
+    [
+     "Rig: armature elijah_rig, mesh geometry_0, 20 bones",
+     true
+    ],
+    [
+     "7 moves present: cheer, idle, interact, point, run, talk, walk",
+     true
+    ],
+    [
+     "Both eyes match: same size and colour, both looking ahead",
+     true
+    ],
+    [
+     "30,000 triangles, one material (Material_0)",
+     true
+    ],
+    [
+     "File format the games load: meshopt, webp, quantized; 672 KB",
+     true
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: not swapped into the games yet",
+     null
+    ]
+   ],
+   "kind": "character",
+   "category": "characters",
+   "rig": {
+    "armature": "elijah_rig",
+    "bones": [
+     "hips",
+     "spine",
+     "chest",
+     "neck",
+     "head",
+     "trunk1",
+     "trunk2",
+     "trunk3",
+     "upperarm.L",
+     "forearm.L",
+     "hand.L",
+     "upperarm.R",
+     "forearm.R",
+     "hand.R",
+     "thigh.L",
+     "shin.L",
+     "foot.L",
+     "thigh.R",
+     "shin.R",
+     "foot.R"
+    ],
+    "clips": [
+     "cheer",
+     "idle",
+     "interact",
+     "point",
+     "run",
+     "talk",
+     "walk"
+    ]
+   }
   },
   {
    "id": "ccc_supercar",
-   "title": "Supercar v3",
+   "title": "Supercar v4",
    "date": "2026-11-23",
-   "glb": "data/ccc_supercar_v3.glb",
-   "sha256": "f68fd73483d19df53bf82e8b045dd839e1710f145c671509f5d6a9f49f5d0907",
-   "thumb": "img/ccc_supercar_v3.jpg",
+   "glb": "data/ccc_supercar_v4.glb",
+   "sha256": "e375dc3aa332a3a079af1a0f851abd72ad6e4d6d032d5aec2ca9ce82d5529a6e",
+   "thumb": "img/ccc_supercar_v4.jpg",
    "photos": [
-    "img/ccc_supercar_v3.jpg",
-    "img/ccc_supercar_classes.jpg"
+    "img/ccc_supercar_v4.jpg",
+    "img/ccc_supercar_v4_views.jpg"
    ],
-   "summary": "Cross Country Chaos supercar. Viewer copy with real car paint: one deep metallic blue under a glossy clearcoat, so the scan's painted-on highlights and mismatched patches are gone. Rebuilt from the closed raw scan, so the panels no longer split at the old texture seams, and the paint surface is smoothed to take out the scan's wrinkles. Body plus 4 separate wheels.",
-   "source": "hyper3d Rodin Gen-2 from Kathy's design renderings. engine/ai3d/vehicle/car_rebuild.py rebuilds the parts from the raw scan with the game car's material classes; car_paint.py adds the clearcoat paint, smooths the paint surface and rebuilds the normals; quantize_glb.py makes the file smaller. Photo: Blender render under a daylight HDRI (car_look.py).",
+   "summary": "Cross Country Chaos supercar, viewer copy. v4 fixes what you flagged on v3: the blue no longer runs onto the black parts (diffuser, under the tail lights, wing, engine cover, side intakes, splitter), the torn edges and holes at the hood vents, side intakes and window line are gone, the panels are no longer wrinkled, and the side intakes are whole with a black recess. Built straight from the raw scan with no smoothing, at a higher triangle count. Body plus 4 separate wheels.",
+   "source": "hyper3d Rodin Gen-2 from Kathy's design renderings. Rebuilt in Blender from the raw scan: decimated to 260,000 triangles with no smoothing, each face sorted into paint, black trim, glass or lights from the scan and the v3 material classes, then baked onto one paint_body material (2048 colour, clearcoat). Photos: Blender renders of this file.",
    "checks": [
     [
-     "Rebuilt from the raw scan: closed mesh, no open edges (v2 had about 123,000 open edges along the old texture seams)",
+     "Built from the raw scan with no smoothing passes, so no ripples or flaps (v3's 60 Taubin passes caused them)",
      true
     ],
     [
-     "Body 164,256 triangles, wheels 22,901 to 24,959 each; lined up with the game car (median 0.6 mm, 95% within 2.5 mm)",
+     "Body 260,000 triangles (v3: 164,256), wheels 11,449 to 12,478 each",
      true
     ],
     [
-     "Car paint: flat metallic blue with clearcoat (KHR_materials_clearcoat), no baked texture on the paint",
+     "Paint stays on the paint panels: diffuser, tail-light surround, wing, engine cover, side intakes and splitter render black, checked from 14 angles",
      true
     ],
     [
-     "Paint surface smoothed (60 Taubin passes, no shrink): sharp-edge share (90th percentile angle) 34.5 to 27.6 degrees",
+     "Side intakes whole with a black recess; hood vents and window line have no holes",
      true
     ],
     [
-     "Size 4.60 m long, 2.27 m wide, 1.25 m high (same as the game car); 4 separate wheels and the paint_body class kept",
+     "Size 4.60 m long, 2.27 m wide, 1.25 m high (same as the game car); 4 separate wheels and the paint_body material",
      true
     ],
     [
-     "Game copy: the game still uses the 56,840-triangle v1 (its loader caps the body at 60k and works out its own shading); needs a car-game change first",
+     "File: meshopt, webp, quantized, clearcoat; 3.2 MB",
+     true
+    ],
+    [
+     "Owner look review on v4",
+     null
+    ],
+    [
+     "Game copy: the game still uses the 56,840-triangle v1 (its loader caps the body at 60k); a 56k game copy of v4 is next",
      null
     ]
    ],
