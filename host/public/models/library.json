@@ -536,48 +536,44 @@
   },
   {
    "id": "ccc_supercar",
-   "title": "Supercar v4",
+   "title": "Supercar v5",
    "date": "2026-11-23",
-   "glb": "data/ccc_supercar_v4.glb",
-   "sha256": "e375dc3aa332a3a079af1a0f851abd72ad6e4d6d032d5aec2ca9ce82d5529a6e",
-   "thumb": "img/ccc_supercar_v4.jpg",
+   "glb": "data/ccc_supercar_v5.glb",
+   "sha256": "5c2a0e7a09826ea8e7633f5a88cbd493eddd61812fb26f154b5402ca8954634c",
+   "thumb": "img/ccc_supercar_v5.jpg",
    "photos": [
-    "img/ccc_supercar_v4.jpg",
-    "img/ccc_supercar_v4_views.jpg"
+    "img/ccc_supercar_v5.jpg",
+    "img/ccc_supercar_v5_views.jpg"
    ],
-   "summary": "Cross Country Chaos supercar, viewer copy. v4 fixes what you flagged on v3: the blue no longer runs onto the black parts (diffuser, under the tail lights, wing, engine cover, side intakes, splitter), the torn edges and holes at the hood vents, side intakes and window line are gone, the panels are no longer wrinkled, and the side intakes are whole with a black recess. Built straight from the raw scan with no smoothing, at a higher triangle count. Body plus 4 separate wheels.",
-   "source": "hyper3d Rodin Gen-2 from Kathy's design renderings. Rebuilt in Blender from the raw scan: decimated to 260,000 triangles with no smoothing, each face sorted into paint, black trim, glass or lights from the scan and the v3 material classes, then baked onto one paint_body material (2048 colour, clearcoat). Photos: Blender renders of this file.",
+   "summary": "Cross Country Chaos supercar, the same file the game uses. v5 fixes what you flagged in the game's paint shop: a new colour no longer paints the glass, no old blue is left around the wheel arches, and the edges are no longer torn. The car keeps its own texture, so the edges between paint, glass, black trim and lights are as smooth as the texture; a new colour recolours only the blue paint. Pick a colour in the vehicle viewer to try it.",
+   "source": "hyper3d Rodin Gen-2 from Kathy's design renderings. Rebuilt in Blender from the raw scan: 158,000-triangle body (56,000 light model in the game), faces sorted into paint_body, glass, satin_trim and light_tail, all sharing the scan's colour texture; paint_body says which hue is paint (extras paintHue 222), and the viewer and game recolour only texels of that hue. Scripts: car-game assets/vehicles/supercar/ai/v5. Photos: Blender renders of this file (blue as built, then red).",
    "checks": [
     [
-     "Built from the raw scan with no smoothing passes, so no ripples or flaps (v3's 60 Taubin passes caused them)",
+     "Paint changes only the body paint: glass, black trim, lights, wheels and brake calipers keep their look (red and yellow test renders)",
      true
     ],
     [
-     "Body 260,000 triangles (v3: 164,256), wheels 11,449 to 12,478 each",
+     "No old blue left after a repaint: 0 blue texels in the recoloured texture",
      true
     ],
     [
-     "Paint stays on the paint panels: diffuser, tail-light surround, wing, engine cover, side intakes and splitter render black, checked from 14 angles",
+     "Edges between paint, glass, trim and lights follow the texture, not the triangles, so nothing looks torn",
      true
     ],
     [
-     "Side intakes whole with a black recess; hood vents and window line have no holes",
+     "Body 158,000 triangles, wheels 7,000 each; size 4.60 m long, 2.27 m wide, 1.25 m high; 4 separate wheels and the paint_body material",
      true
     ],
     [
-     "Size 4.60 m long, 2.27 m wide, 1.25 m high (same as the game car); 4 separate wheels and the paint_body material",
+     "File: quantized, one shared 2048 texture; 3.4 MB",
      true
     ],
     [
-     "File: meshopt, webp, quantized, clearcoat; 3.2 MB",
-     true
-    ],
-    [
-     "Owner look review on v4",
+     "Owner look review on v5",
      null
     ],
     [
-     "Game copy: the game still uses the 56,840-triangle v1 (its loader caps the body at 60k); a 56k game copy of v4 is next",
+     "Game copy: this same file is the game's Supercar since car-game PR #271 (live 2026-11-23)",
      null
     ]
    ],
