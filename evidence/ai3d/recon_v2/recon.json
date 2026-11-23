@@ -1,0 +1,45 @@
+{
+ "height": 1.37,
+ "clips": {
+  "walk": {
+   "seconds": 0.9,
+   "stride_m": 0.5,
+   "speed_mps": 0.5556
+  },
+  "run": {
+   "seconds": 0.5,
+   "stride_m": 1.1579,
+   "speed_mps": 2.3158
+  },
+  "idle": {
+   "seconds": 3
+  },
+  "interact": {
+   "seconds": 1.3
+  },
+  "cheer": {
+   "seconds": 1.2
+  },
+  "point": {
+   "seconds": 1.6
+  },
+  "sit": {
+   "seconds": 3,
+   "seat_h": 0.2,
+   "seat_back": 0.06
+  }
+ },
+ "source": "ModelForge image-to-3D v1: hyper3d/rodin Gen-2 from Season 1 master sheet, rigged and animated in Blender",
+ "game_notes": {
+  "mouth_f": 0.77,
+  "has_modelled_nose": true,
+  "chip_seat_gltf": [
+   -0.29,
+   0.785,
+   0.0
+  ],
+  "chip_seat_roll": 0.3,
+  "chip_seat_yaw": 0.15
+ },
+ "version": "v2 2026-11-23: one tail (tip no longer curls back beside the base), cheer = fists-up victory pose, smoother shoulders, no strap stretch"
+}
