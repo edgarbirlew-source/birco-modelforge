@@ -2,6 +2,15 @@
  "_doc": "Models taken out of the ModelForge library and tool pickers on 2026-11-23 because they were rejected, replaced by a newer version or never finished. Nothing was deleted: every file is still on the server and opens from /models/?view=archive. Delete for good only with Edgar's yes.",
  "models": [
   {
+   "id": "ccc_supercar_v2",
+   "title": "Cross Country Chaos supercar v2",
+   "note": "Smoother viewer copy from car_smooth.py (195,851-triangle body)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v3: torn along the old texture seams, with the scan's highlights baked into the paint",
+   "glb": "/models/data/ccc_supercar_v2.glb"
+  },
+  {
    "id": "ccc_supercar_v1",
    "title": "Cross Country Chaos supercar v1",
    "note": "Game-budget car (56,840 body triangles, no normals); the paint showed flat triangles in the viewer. Still the copy live in the game.",

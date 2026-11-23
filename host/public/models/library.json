@@ -52,32 +52,36 @@
   },
   {
    "id": "ccc_supercar",
-   "title": "Cross Country Chaos supercar v2",
+   "title": "Cross Country Chaos supercar v3",
    "date": "2026-11-23",
-   "glb": "data/ccc_supercar_v2.glb",
-   "sha256": "588a2d37fc91fcf2f31038505a3d33b01f58faa680a1bf81db1a9d71624a0205",
-   "thumb": "img/ccc_supercar.jpg",
+   "glb": "data/ccc_supercar_v3.glb",
+   "sha256": "f68fd73483d19df53bf82e8b045dd839e1710f145c671509f5d6a9f49f5d0907",
+   "thumb": "img/ccc_supercar_v3.jpg",
    "photos": [
-    "img/ccc_supercar.jpg",
+    "img/ccc_supercar_v3.jpg",
     "img/ccc_supercar_classes.jpg"
    ],
-   "summary": "Smoother version of the game car for viewing: about 3.5 times the body polygons, following the original scan's surface, with smooth shading so the paint no longer shows flat triangles. Textured body plus 4 separate wheels; the game's paint shop recolours the body.",
-   "source": "hyper3d Rodin Gen-2 from Kathy's design renderings, finished in Blender (material classes, wheel split), then engine/ai3d/vehicle/car_smooth.py (subdivided, fitted back onto the raw scan, smooth normals) and quantize_glb.py for a smaller file.",
+   "summary": "Viewer copy with real car paint: one deep metallic blue under a glossy clearcoat, so the scan's painted-on highlights and mismatched patches are gone. Rebuilt from the closed raw scan, so the panels no longer split at the old texture seams, and the paint surface is smoothed to take out the scan's wrinkles. Body plus 4 separate wheels.",
+   "source": "hyper3d Rodin Gen-2 from Kathy's design renderings. engine/ai3d/vehicle/car_rebuild.py rebuilds the parts from the raw scan with the game car's material classes; car_paint.py adds the clearcoat paint, smooths the paint surface and rebuilds the normals; quantize_glb.py makes the file smaller. Photo: Blender render under a daylight HDRI (car_look.py).",
    "checks": [
     [
-     "Body 195,851 triangles (was 56,840), fitted to the raw scan (median 0.6 mm, 95% within 2.5 mm)",
+     "Rebuilt from the raw scan: closed mesh, no open edges (v2 had about 123,000 open edges along the old texture seams)",
      true
     ],
     [
-     "Smooth shading: normals exported, no flipped faces; sharp creases over 50 degrees kept",
+     "Body 164,256 triangles, wheels 22,901 to 24,959 each; lined up with the game car (median 0.6 mm, 95% within 2.5 mm)",
      true
     ],
     [
-     "Size 4.60 m long, 2.27 m wide, 1.25 m high (same as the game car)",
+     "Car paint: flat metallic blue with clearcoat (KHR_materials_clearcoat), no baked texture on the paint",
      true
     ],
     [
-     "4 separate wheels and the paint_body class kept",
+     "Paint surface smoothed (60 Taubin passes, no shrink): sharp-edge share (90th percentile angle) 34.5 to 27.6 degrees",
+     true
+    ],
+    [
+     "Size 4.60 m long, 2.27 m wide, 1.25 m high (same as the game car); 4 separate wheels and the paint_body class kept",
      true
     ],
     [

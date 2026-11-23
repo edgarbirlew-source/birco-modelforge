@@ -50,7 +50,12 @@ Smoother viewer copy: `vehicle/car_smooth.py -- finished.glb raw_scan.glb out.gl
 subdivides the finished body, shrink-wraps it back onto the raw scan (aligned with car_fit's transform; fails if the
 median gap is over 1 cm), decimates to `BODY_TRIS` (default 200k), welds and shades smooth by angle, and exports with
 normals. `vehicle/quantize_glb.py in.glb out.glb` then packs it with KHR_mesh_quantization for the ModelForge viewer.
-Neither output meets the car-game contract above (body over 60k, quantized), so the game keeps its own copy until
+For a cleaner viewer copy use `vehicle/car_rebuild.py -- finished.glb raw_scan.glb out.glb [TOTAL_TRIS]` instead: it rebuilds
+every part from the closed raw scan (the finished car is torn along its old UV islands) with the finished car's part and
+material labels, and turns small highlight/shadow patches inside the paint back into paint. Then `vehicle/car_paint.py --
+in.glb out.glb [ITERS] [PIN_DEG] [DEPTH]` makes `paint_body` one flat metallic colour under a clearcoat, Taubin-smooths the
+paint surface and rebuilds normals; `vehicle/car_look.py -- in.glb out.png hdri` renders it under an HDRI to check.
+None of these outputs meets the car-game contract above (body over 60k, quantized), so the game keeps its own copy until
 car-game raises its body budget and uses authored normals.
 
 ## Checking (every model)
