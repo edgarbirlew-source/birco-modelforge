@@ -117,6 +117,14 @@ try {
     r = await fetch(base + '/mf-shell.js', { headers: { cookie } }); ok(r.headers.get('cache-control') === 'no-cache', 'shell script revalidates (phones never keep an old tab bar)');
     r = await fetch(base + '/vendor/three/build/three.module.js', { headers: { cookie } }); ok(/max-age/.test(r.headers.get('cache-control') || ''), 'three.js still cached');
     const mh = await (await fetch(base + '/models/?view=archive', { headers: { cookie } })).text(); ok(mh.includes('#loading[hidden]{display:none}') && mh.includes('id="cats"') && mh.includes('archive.json'), 'models page: loading text hides, category chips, archive view'); }
+  // 2026-11-23 Models page fix: the page script had `const ctl` inside a comment, so it stopped before loading the list
+  { const mh = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(/\nconst ctl = new OrbitControls/.test(mh), 'models page declares its orbit controls on their own line');
+    let r2 = await fetch(base + '/models/data/recon_v3.glb', { headers: { cookie } }); const tag = r2.headers.get('etag'); await r2.arrayBuffer();
+    ok(r2.headers.get('cache-control') === 'no-cache' && /^"[\w-]{22}"$/.test(tag || ''), 'model files revalidate and carry a content tag');
+    r2 = await fetch(base + '/models/data/recon_v3.glb', { headers: { cookie, 'if-none-match': tag } }); ok(r2.status === 304, 'unchanged model is not downloaded again (304)');
+    r2 = await fetch(base + '/models/', { headers: { cookie, 'if-none-match': '"stale"' } }); ok(r2.status === 200, 'changed page is sent in full');
+    const sw = await (await fetch(base + '/sw.js', { headers: { cookie } })).text();
+    ok(sw.includes("CACHE = 'mf-v3'") && sw.includes('e.respondWith(fetch(r)') && sw.includes('caches.delete') && sw.includes('skipWaiting') && sw.includes('clients.claim'), 'service worker is network first, clears old caches and takes over at once'); }
   { const lib = await (await fetch(base + '/models/library.json', { headers: { cookie } })).json(); ok(lib.models.map(m => m.id).join() === 'recon_v3,ccc_supercar' && lib.models.every(m => m.checks.every(c => c[1] !== false)), 'library lists Recon v3 and the supercar, no failed checks'); }
   r = await fetch(base + '/api/gen/quote', { headers: { cookie } }); { const q = await r.json(); ok(r.ok && q.est === 0.8 && q.cap === 10 && q.spent === 1.6 && q.token_set === false, 'quote: $0.80 a run, $1.60 prior spend, $10 cap, no key'); }
   const jpg = 'data:image/jpeg;base64,' + Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(200)]).toString('base64');

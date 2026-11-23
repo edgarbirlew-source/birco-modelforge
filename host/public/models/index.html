@@ -98,7 +98,8 @@ scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 1.1)); const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(4, 8, 5); scene.add(sun);
 const rim = new THREE.DirectionalLight(0xffffff, 1.2); rim.position.set(-4, 6, -6); scene.add(rim); // back light so the far side is never black
 const cam = new THREE.PerspectiveCamera(35, 4 / 3, 0.01, 200);
-const fill = new THREE.DirectionalLight(0xffffff, 1.1); fill.position.set(0.3, 0.4, 1); cam.add(fill); scene.add(cam); // fill from the viewer's side, whichever way the model is turned const ctl = new OrbitControls(cam, R.domElement); ctl.enableDamping = true; ctl.autoRotate = true; ctl.autoRotateSpeed = 1.2;
+const fill = new THREE.DirectionalLight(0xffffff, 1.1); fill.position.set(0.3, 0.4, 1); cam.add(fill); scene.add(cam); // fill from the viewer's side, whichever way the model is turned
+const ctl = new OrbitControls(cam, R.domElement); ctl.enableDamping = true; ctl.autoRotate = true; ctl.autoRotateSpeed = 1.2;
 const grid = new THREE.GridHelper(10, 20, 0x888888, 0xbbbbbb); grid.material.opacity = .35; grid.material.transparent = true; scene.add(grid);
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 let shown = null, mixer = null, action = null; const cache = {}, clock = new THREE.Clock();

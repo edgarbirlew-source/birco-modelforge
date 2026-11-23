@@ -127,14 +127,19 @@ async function sendUpload(req, res, name, download) {
   } catch { if (!res.headersSent) send(res, 404, 'Not found'); }
 }
 
+const ETAGS = new Map();
 async function serveFile(req, res, path) {
   if (path.endsWith('/')) path += 'index.html';
   const file = normalize(join(ROOT, decodeURIComponent(path)));
   if (!file.startsWith(ROOT + '/')) return send(res, 404, 'Not found');
   try {
     const st = await stat(file); if (!st.isFile()) return send(res, 404, 'Not found');
-    const ext = extname(file), cache = ext === '.html' || ext === '.webmanifest' || ext === '.json' || ((ext === '.js' || ext === '.css') && !path.startsWith('/vendor/')) ? 'no-cache' : 'private, max-age=86400'; // own pages, scripts, styles and lists revalidate on every load
-    send(res, 200, req.method === 'HEAD' ? undefined : await readFile(file), { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': cache });
+    const ext = extname(file), cache = path.startsWith('/vendor/') ? 'private, max-age=86400' : 'no-cache'; // everything but the pinned three.js copy revalidates on every load, so a deploy (or a swapped model) shows at once
+    const key = `${st.size}:${st.mtimeMs}`; let ent = ETAGS.get(file), body;
+    if (!ent || ent.key !== key) { body = await readFile(file); ent = { key, tag: '"' + createHash('sha256').update(body).digest('base64url').slice(0, 22) + '"' }; ETAGS.set(file, ent); } // tag from the file's bytes, so a changed file always gets a new tag
+    const head = { 'Cache-Control': cache, ETag: ent.tag };
+    if (req.headers['if-none-match'] === ent.tag) return send(res, 304, undefined, head); // unchanged: the phone keeps its copy, nothing re-downloads
+    send(res, 200, req.method === 'HEAD' ? undefined : body || await readFile(file), { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Content-Length': st.size, ...head });
   } catch { send(res, 404, 'Not found'); }
 }
 
