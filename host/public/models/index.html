@@ -173,7 +173,7 @@ function renderDetails(it) {
     (it.source ? `<p class="note" style="margin:0 0 6px">${esc(it.source)}</p>` : '') +
     (checks ? `<b>Checks</b><ul class="checks">${checks}</ul>` : '') +
     (it.photos?.length ? `<div class="pics">${it.photos.map(p => `<img alt="" src="${esc(p)}">`).join('')}</div>` : '') +
-    (it.glb ? `<div class="row">${it.wb ? `<a href="/workbench/?model=lib:${encodeURIComponent(it.key)}"><button>Open in Workbench</button></a>` : ''}<a href="${esc(it.glb)}" download="${esc(it.key)}.glb"><button>Download GLB</button></a></div>` : '');
+    (it.glb ? `<div class="row">${it.wb && it.category === 'vehicles' ? `<a href="/workbench/gt40.html?model=lib:${encodeURIComponent(it.key)}"><button>Paint, lights and views</button></a>` : ''}${it.wb ? `<a href="/workbench/?model=lib:${encodeURIComponent(it.key)}"><button>Open in Workbench</button></a>` : ''}<a href="${esc(it.glb)}" download="${esc(it.key)}.glb"><button>Download GLB</button></a></div>` : '');
 }
 
 // ---------- lists ----------
@@ -210,7 +210,7 @@ async function loadLib() {
     document.querySelector('h1').textContent = 'Archive'; $('libh').textContent = 'Archived models';
     document.querySelector('.sub').innerHTML = 'Old, rejected and unfinished models, taken out of the library. Nothing here was deleted. <a href="/models/">Back to the library</a>';
     $('archlink').hidden = true; $('madecard').hidden = true; $('make').hidden = true;
-  } else LIB = d.models.map(m => ({ ...m, wb: true, key: m.id, sub: `${m.kind} · ${m.date}`, glb: m.glb, tag: m.checks.every(c => c[1] !== false) ? 'Checks pass' : 'Check failed', tagCls: m.checks.every(c => c[1] !== false) ? 'ok' : 'bad' }));
+  } else LIB = d.models.map(m => ({ ...m, wb: true, key: m.id, sub: `${m.kind} · ${m.date}`, glb: m.glb, tag: !m.checks.every(c => c[1] !== false) ? 'Check failed' : m.use === 'preview' ? 'Draft' : 'Checks pass', tagCls: !m.checks.every(c => c[1] !== false) ? 'bad' : m.use === 'preview' ? 'warn' : 'ok' }));
   const want = new URLSearchParams(location.search).get('m'), first = LIB.find(x => x.key === want) || LIB[0];
   if (first) curCat = catOf(first);
   renderCats(); if (first) show(first);

@@ -10,7 +10,6 @@
   var TABS = [
     { href: '/models/', label: 'Models', icon: '◆' },
     { href: '/workbench/', label: 'Workbench', icon: '▦' },
-    { href: '/workbench/gt40.html', label: 'GT40', icon: '◈' },
     { href: '/uploads/', label: 'Uploads', icon: '⇧' },
     { href: '/status/', label: 'Status', icon: '✓' }
   ];
@@ -82,7 +81,7 @@
       var hit = t.href.slice(-1) === '/' ? (path === t.href || path === t.href + 'index.html') : path === t.href;
       if (hit) best = t.href;
     });
-    if (!best) TABS.forEach(function (t) { if (!best && t.href.slice(-1) === '/' && path.indexOf(t.href) === 0 && path !== '/workbench/gt40.html') best = t.href; });
+    if (!best) TABS.forEach(function (t) { if (!best && t.href.slice(-1) === '/' && path.indexOf(t.href) === 0) best = t.href; }); // the vehicle viewer (/workbench/gt40.html) sits under Workbench
     return best;
   }
   // BIRCO-APPLINK-HUB v1: opened from PontiMax Assistant IQ (?from=pmiq) -> small text link back to the hub.
