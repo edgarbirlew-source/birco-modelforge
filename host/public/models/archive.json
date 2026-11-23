@@ -11,6 +11,15 @@
    "glb": "/models/data/ccc_supercar.glb"
   },
   {
+   "id": "recon_v4",
+   "title": "Recon the Raccoon v4",
+   "note": "Clean 2048 colour, matte, Sit fixes; his two eyes did not match",
+   "category": "characters",
+   "from": "Models",
+   "why": "Replaced by v5: his two eyes did not match",
+   "glb": "/models/data/recon_v4.glb"
+  },
+  {
    "id": "recon_v3",
    "title": "Recon the Raccoon v3",
    "note": "Ringed tail and fists-up cheer; texture was blocky in places, a hip strip stretched in Sit and he went dark from behind",

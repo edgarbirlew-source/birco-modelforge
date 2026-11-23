@@ -102,7 +102,7 @@ try {
     ok(r.ok && h.includes('src="/mf-shell.js?v=') && /name="theme-color" content="#0F2437"/i.test(h) && ['id="sign-in"', 'id="upload"', 'id="open-model"', 'Choose photos or files', 'Ask the ModelForge owner', 'href="/uploads/"', 'href="/workbench/"'].every(x => h.includes(x)) && !/\b(Preview|prototype|simulated)\b/.test(words), 'Help page: sign in, upload, open a model, in the standard look'); }
   r = await fetch(base + '/settings/', { headers: { cookie } }); ok((await r.text()).includes('href="/settings/help/"') && shell.SETTINGS_LINKS['Help & support'] === '/settings/help/', 'Settings and the gear sheet open Help & support');
   // Models page (AI 3D pipeline): library models signed-in only; image to 3D refuses to run without the Replicate key or the on-screen confirm.
-  for (const u of ['/models/library.json', '/models/data/recon_v4.glb', '/models/data/ccc_supercar.glb', '/models/data/ccc_supercar_v2.glb']) { r = await fetch(base + u, { headers: { cookie } }); ok(r.ok, 'models page file served after sign-in: ' + u); }
+  for (const u of ['/models/library.json', '/models/data/recon_v5.glb', '/models/data/ccc_supercar.glb', '/models/data/ccc_supercar_v2.glb']) { r = await fetch(base + u, { headers: { cookie } }); ok(r.ok, 'models page file served after sign-in: ' + u); }
   // 2026-11-23 library clean-up: categories, hidden archive (files kept), trimmed workbench picker, fresh shell on phones
   { const lib = await (await fetch(base + '/models/library.json', { headers: { cookie } })).json(); const cats = lib.categories.map(c => c.id);
     ok(cats.join() === 'characters,vehicles,world,buildings,objects' && lib.models.every(m => cats.includes(m.category)), 'library grouped by category: characters, vehicles, world, buildings, objects');
@@ -124,7 +124,7 @@ try {
       const vals = groups.flatMap(g => g[1]);
       ok(groups.map(g => g[0]).join() === lib.categories.map(c => c.label).join(), 'workbench picker uses the library categories');
       ok(lib.models.every(m => vals.includes('lib:' + m.id)) && vals.includes('candidate_c15') && vals.includes('gt40_g6') && !arch.some(a => vals.includes('lib:' + a.id)), 'workbench picker lists every library model plus C15 and GT40, no archived ones');
-      ok(groups.find(g => g[0] === 'Vehicles')[1].includes('lib:ccc_supercar') && groups.find(g => g[0] === 'Characters')[1].includes('lib:recon_v4'), 'Recon under Characters, supercar under Vehicles');
+      ok(groups.find(g => g[0] === 'Vehicles')[1].includes('lib:ccc_supercar') && groups.find(g => g[0] === 'Characters')[1].includes('lib:recon_v5'), 'Recon under Characters, supercar under Vehicles');
       for (const v of vals.filter(v => v.startsWith('lib:'))) { r = await fetch(base + URLS[v], { headers: { cookie } }); ok(r.ok && r.headers.get('content-type') === 'model/gltf-binary', 'workbench loads library model ' + URLS[v]); }
       ok(sel.value === 'candidate_c15', 'workbench keeps the current pick after the list is rebuilt'); }
     { const mp = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(mp.includes('Open in Workbench') && mp.includes('/workbench/?model=lib:') && mp.includes('wb: true'), 'Models page opens library models in Workbench (clay, wireframe, materials)'); }
@@ -135,9 +135,9 @@ try {
     const mh = await (await fetch(base + '/models/?view=archive', { headers: { cookie } })).text(); ok(mh.includes('#loading[hidden]{display:none}') && mh.includes('id="cats"') && mh.includes('archive.json'), 'models page: loading text hides, category chips, archive view'); }
   // 2026-11-23 Models page fix: the page script had `const ctl` inside a comment, so it stopped before loading the list
   { const mh = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(/\nconst ctl = new OrbitControls/.test(mh), 'models page declares its orbit controls on their own line');
-    let r2 = await fetch(base + '/models/data/recon_v4.glb', { headers: { cookie } }); const tag = r2.headers.get('etag'); await r2.arrayBuffer();
+    let r2 = await fetch(base + '/models/data/recon_v5.glb', { headers: { cookie } }); const tag = r2.headers.get('etag'); await r2.arrayBuffer();
     ok(r2.headers.get('cache-control') === 'no-cache' && /^"[\w-]{22}"$/.test(tag || ''), 'model files revalidate and carry a content tag');
-    r2 = await fetch(base + '/models/data/recon_v4.glb', { headers: { cookie, 'if-none-match': tag } }); ok(r2.status === 304, 'unchanged model is not downloaded again (304)');
+    r2 = await fetch(base + '/models/data/recon_v5.glb', { headers: { cookie, 'if-none-match': tag } }); ok(r2.status === 304, 'unchanged model is not downloaded again (304)');
     r2 = await fetch(base + '/models/', { headers: { cookie, 'if-none-match': '"stale"' } }); ok(r2.status === 200, 'changed page is sent in full');
     const sw = await (await fetch(base + '/sw.js', { headers: { cookie } })).text();
     ok(sw.includes("CACHE = 'mf-v4'") && sw.includes("cache: 'no-cache'") && sw.includes('e.respondWith(fetch(net)') && sw.includes('caches.delete') && sw.includes('skipWaiting') && sw.includes('clients.claim'), 'service worker is network first, clears old caches and takes over at once'); }
@@ -153,7 +153,7 @@ try {
   { const lib = await (await fetch(base + '/models/library.json', { headers: { cookie } })).json(); const car = lib.models.find(m => m.id === 'ccc_supercar');
     ok(car.glb === 'data/ccc_supercar_v2.glb' && car.use === 'viewer' && car.checks.some(c => c[1] === null && /Game copy/.test(c[0])), 'supercar v2 is the viewer copy and says where the game copy stands');
     const mh = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(mh.includes('[hidden]{display:none!important}'), 'hidden rows (Moves on a car) stay hidden'); }
-  { const lib = await (await fetch(base + '/models/library.json', { headers: { cookie } })).json(); ok(lib.models.map(m => m.id).join() === 'recon_v4,ccc_supercar' && lib.models.every(m => m.checks.every(c => c[1] !== false)), 'library lists Recon v4 and the supercar, no failed checks'); }
+  { const lib = await (await fetch(base + '/models/library.json', { headers: { cookie } })).json(); ok(lib.models.map(m => m.id).join() === 'recon_v5,ccc_supercar' && lib.models.every(m => m.checks.every(c => c[1] !== false)), 'library lists Recon v5 and the supercar, no failed checks'); }
   r = await fetch(base + '/api/gen/quote', { headers: { cookie } }); { const q = await r.json(); ok(r.ok && q.est === 0.8 && q.cap === 10 && q.spent === 1.6 && q.token_set === false, 'quote: $0.80 a run, $1.60 prior spend, $10 cap, no key'); }
   const jpg = 'data:image/jpeg;base64,' + Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(200)]).toString('base64');
   r = await fetch(base + '/api/gen/jobs', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ images: [jpg], kind: 'object' }) }); ok(r.status === 409, 'no run without the on-screen cost confirm');
@@ -161,7 +161,7 @@ try {
   r = await fetch(base + '/api/gen/jobs', { method: 'POST', headers: { 'X-MF': '1', 'Content-Type': 'application/json' }, body: '{}' }); ok(r.status === 401, 'image to 3D needs sign-in');
   r = await fetch(base + '/api/gen/jobs', { method: 'POST', headers: { cookie, 'Content-Type': 'application/json' }, body: '{}' }); ok(r.status === 403, 'image to 3D needs the app header');
   r = await fetch(base + '/api/gen/file?id=../x&f=model.glb', { headers: { cookie } }); ok(r.status === 404, 'no traversal in generated file names');
-  for (const u of ['/models/', '/models/data/recon_v4.glb', '/api/gen/jobs']) { r = await fetch(base + u, { redirect: 'manual' }); ok(r.status === 303 || r.status === 401, 'private without sign-in: ' + u); }
+  for (const u of ['/models/', '/models/data/recon_v5.glb', '/api/gen/jobs']) { r = await fetch(base + u, { redirect: 'manual' }); ok(r.status === 303 || r.status === 401, 'private without sign-in: ' + u); }
   // read-only QC access (issue #72): public GETs, everything else still signed in
   const { createHash } = await import('node:crypto'); const { readFileSync } = await import('node:fs');
   const qc = JSON.parse(readFileSync('qc_public.json', 'utf8')).models;
