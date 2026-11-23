@@ -111,7 +111,23 @@ try {
     for (const a of [arch[0], arch[arch.length - 1]]) { r = await fetch(base + a.glb, { headers: { cookie } }); ok(r.ok, 'archived model file still served: ' + a.glb); }
     r = await fetch(base + '/models/archive.json', { redirect: 'manual' }); ok(r.status === 303, 'archive list private without sign-in');
     const wb = await (await fetch(base + '/workbench/', { headers: { cookie } })).text(); const pick = wb.slice(wb.indexOf('<select id="model"'), wb.indexOf('</select>', wb.indexOf('<select id="model"')));
-    ok((pick.match(/<option value=/g) || []).length === 2 && pick.includes('value="candidate_c15"') && pick.includes('value="gt40_g6"'), 'workbench picker keeps only C15 and the GT40 link');
+    ok((pick.match(/<option value=/g) || []).length === 2 && pick.includes('value="candidate_c15"') && pick.includes('value="gt40_g6"') && !/Candidate C15 draft:/.test(pick), 'workbench picker fallback: C15 and the GT40 link, short names');
+    // Workbench picker built from the library: every library model by category, drafts under Vehicles, nothing archived
+    { const src = wb.slice(wb.indexOf('const URLS={}'), wb.indexOf('let mixer=null'));
+      const mk = tag => ({ tag, children: [], disabled: false, value: '', textContent: '', label: '', appendChild(c) { this.children.push(c); } });
+      const sel = { value: 'candidate_c15', children: [], appendChild(c) { this.children.push(c); }, set innerHTML(_) { this.children = []; }, get options() { return this.children.flatMap(g => g.children); } };
+      const fakeDoc = { getElementById: () => sel, createElement: mk };
+      const fakeFetch = async u => fetch(base + u.replace(/^https?:\/\/[^/]+/, ''), { headers: { cookie } });
+      const run = new Function('document', 'fetch', 'location', src + '; return addLibrary().then(() => ({ URLS, LABELS }));');
+      const { URLS } = await run(fakeDoc, fakeFetch, { origin: 'http://x' });
+      const groups = sel.children.map(g => [g.label, g.children.filter(o => !o.disabled).map(o => o.value)]);
+      const vals = groups.flatMap(g => g[1]);
+      ok(groups.map(g => g[0]).join() === lib.categories.map(c => c.label).join(), 'workbench picker uses the library categories');
+      ok(lib.models.every(m => vals.includes('lib:' + m.id)) && vals.includes('candidate_c15') && vals.includes('gt40_g6') && !arch.some(a => vals.includes('lib:' + a.id)), 'workbench picker lists every library model plus C15 and GT40, no archived ones');
+      ok(groups.find(g => g[0] === 'Vehicles')[1].includes('lib:ccc_supercar') && groups.find(g => g[0] === 'Characters')[1].includes('lib:recon_v4'), 'Recon under Characters, supercar under Vehicles');
+      for (const v of vals.filter(v => v.startsWith('lib:'))) { r = await fetch(base + URLS[v], { headers: { cookie } }); ok(r.ok && r.headers.get('content-type') === 'model/gltf-binary', 'workbench loads library model ' + URLS[v]); }
+      ok(sel.value === 'candidate_c15', 'workbench keeps the current pick after the list is rebuilt'); }
+    { const mp = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(mp.includes('Open in Workbench') && mp.includes('/workbench/?model=lib:') && mp.includes('wb: true'), 'Models page opens library models in Workbench (clay, wireframe, materials)'); }
     const tabs = (await loadScript('public/mf-shell.js')).__mfShellModel.TABS.map(t => t.href);
     ok(tabs[0] === '/models/' && !tabs.includes('/generator/'), 'Models is the first tab; the old Generator tab is gone (page still opens)');
     r = await fetch(base + '/mf-shell.js', { headers: { cookie } }); ok(r.headers.get('cache-control') === 'no-cache', 'shell script revalidates (phones never keep an old tab bar)');
