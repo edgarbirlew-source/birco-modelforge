@@ -2,23 +2,39 @@
  "_doc": "AI 3D pipeline models shown on /models/ (image to 3D, engine/ai3d). A model goes here only after its checks pass; tools/models_check.py re-runs the file checks in CI. Generated models from the on-screen tool are listed from the server, not here.",
  "models": [
   {
-   "id": "recon_v2",
-   "title": "Recon the Raccoon v2",
+   "id": "recon_v3",
+   "title": "Recon the Raccoon v3",
    "kind": "character",
    "date": "2026-11-23",
-   "glb": "data/recon_v2.glb",
-   "sha256": "057ad221cc7b540fd93e92b525a38eb020919ca613ee1954608f2fc2f993bb51",
-   "thumb": "img/recon_v2.jpg",
-   "photos": ["img/recon_v2.jpg", "img/recon_v2_cheer.jpg"],
-   "summary": "Season 1 look, 1.37 m tall, rigged with 7 moves (cheer, idle, interact, point, run, sit, walk). v2 fixes: one tail, cheer is fists up.",
+   "glb": "data/recon_v3.glb",
+   "sha256": "f36c04eac29237e3a5e28d41d01516384aee0184191c1bbf53d6ddc98f2ccd63",
+   "summary": "Season 1 look, 1.37 m tall, rigged with 7 moves (cheer, idle, interact, point, run, sit, walk). v3: one round ringed tail, cheer is a fists-up \"Yes!\" pump, smoother shoulders so the jacket no longer tears.",
    "source": "hyper3d Rodin Gen-2 from the Season 1 master sheet, finished in Blender (rig, weights, moves). Used by the Recon Games 7-9 and 10-12 games.",
    "checks": [
-    ["Height 1.37 m (Recon is 4 ft 6 in), measured in the viewer's own loader", true],
-    ["Game rig: all 20 bones (hips to tail3), armature recon_rig, mesh geometry_0", true],
-    ["One tail chain (tail1 to tail3)", true],
-    ["7 moves present: cheer, idle, interact, point, run, sit, walk", true],
-    ["File format the games load: meshopt, webp, quantized; 652 KB", true],
-    ["Owner look review on the new v2 (one tail, fists-up cheer)", null]
+    [
+     "Height 1.37 m (Recon is 4 ft 6 in), measured in the viewer's own loader",
+     true
+    ],
+    [
+     "Game rig: all 20 bones (hips to tail3), armature recon_rig, mesh geometry_0",
+     true
+    ],
+    [
+     "One tail chain (tail1 to tail3)",
+     true
+    ],
+    [
+     "7 moves present: cheer, idle, interact, point, run, sit, walk",
+     true
+    ],
+    [
+     "File format the games load: meshopt, webp, quantized; 660 KB",
+     true
+    ],
+    [
+     "Owner look review on v3 (ringed tail, fists-up cheer)",
+     null
+    ]
    ]
   },
   {
@@ -29,16 +45,37 @@
    "glb": "data/ccc_supercar.glb",
    "sha256": "1f1a509f4f778f07816aad2bade3f6ef01323d8238285dff1f825be6e4761449",
    "thumb": "img/ccc_supercar.jpg",
-   "photos": ["img/ccc_supercar.jpg", "img/ccc_supercar_classes.jpg"],
+   "photos": [
+    "img/ccc_supercar.jpg",
+    "img/ccc_supercar_classes.jpg"
+   ],
    "summary": "From Kathy's design renderings: textured body plus 4 separate wheels that spin and steer; the game's paint shop recolours the body. Live in the game (car-game PR #256).",
    "source": "hyper3d Rodin Gen-2 from the design renderings, finished in Blender (material classes, wheel split, game budgets).",
    "checks": [
-    ["Loads through the game's own loader (parseGLB + fitModel), size fit OK, no flags", true],
-    ["Size 4.60 m long, 2.27 m wide, 1.25 m high; width within 10% of the game's 2.1 m", true],
-    ["Body 56,840 triangles (budget 60k), texture kept", true],
-    ["4 separate wheels, 6,370 triangles each (budget 7k), sitting on the ground", true],
-    ["Paint class present (paint_body) so the paint shop can recolour it", true],
-    ["Same file as the one live in the game (sha256 match)", true]
+    [
+     "Loads through the game's own loader (parseGLB + fitModel), size fit OK, no flags",
+     true
+    ],
+    [
+     "Size 4.60 m long, 2.27 m wide, 1.25 m high; width within 10% of the game's 2.1 m",
+     true
+    ],
+    [
+     "Body 56,840 triangles (budget 60k), texture kept",
+     true
+    ],
+    [
+     "4 separate wheels, 6,370 triangles each (budget 7k), sitting on the ground",
+     true
+    ],
+    [
+     "Paint class present (paint_body) so the paint shop can recolour it",
+     true
+    ],
+    [
+     "Same file as the one live in the game (sha256 match)",
+     true
+    ]
    ]
   }
  ]

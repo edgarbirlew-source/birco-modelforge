@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python tools/publish_check.py
-      - run: python tools/models_check.py   # AI 3D models on /models/ (Recon v2, CCC supercar): file hash, rig or car contract, no failed check
+      - run: python tools/models_check.py   # AI 3D models on /models/ (Recon v3, CCC supercar): file hash, rig or car contract, no failed check
 
   # Issue #72: the web server's smoke test, including the read-only QC access (public GETs stay public,
   # every other page, write route and unpublished model still needs sign-in).

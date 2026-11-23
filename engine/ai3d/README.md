@@ -9,7 +9,7 @@ First two products:
 
 ## 1. Image to 3D (paid step)
 From the phone: ModelForge web app, Models tab, **Make a 3D model** (host/gen.mjs; cost shown and confirmed on screen,
-same cap). Results and the finished models (Recon v2, supercar) are listed on `/models/`.
+same cap). Results and the finished models (Recon v3, supercar) are listed on `/models/`.
 
 `rodin_job.py` runs `hyper3d/rodin` Gen-2 on Replicate with up to 5 views (about $0.80 a run at quality high).
 It keeps a spend ledger and refuses a run that would pass the cap (default $10). Rules: AGENTS.md (no paid runs

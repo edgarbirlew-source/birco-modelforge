@@ -102,8 +102,8 @@ try {
     ok(r.ok && h.includes('src="/mf-shell.js"') && /name="theme-color" content="#0F2437"/i.test(h) && ['id="sign-in"', 'id="upload"', 'id="open-model"', 'Choose photos or files', 'Ask the ModelForge owner', 'href="/uploads/"', 'href="/workbench/"'].every(x => h.includes(x)) && !/\b(Preview|prototype|simulated)\b/.test(words), 'Help page: sign in, upload, open a model, in the standard look'); }
   r = await fetch(base + '/settings/', { headers: { cookie } }); ok((await r.text()).includes('href="/settings/help/"') && shell.SETTINGS_LINKS['Help & support'] === '/settings/help/', 'Settings and the gear sheet open Help & support');
   // Models page (AI 3D pipeline): library models signed-in only; image to 3D refuses to run without the Replicate key or the on-screen confirm.
-  for (const u of ['/models/library.json', '/models/data/recon_v2.glb', '/models/data/ccc_supercar.glb']) { r = await fetch(base + u, { headers: { cookie } }); ok(r.ok, 'models page file served after sign-in: ' + u); }
-  { const lib = await (await fetch(base + '/models/library.json', { headers: { cookie } })).json(); ok(lib.models.map(m => m.id).join() === 'recon_v2,ccc_supercar' && lib.models.every(m => m.checks.every(c => c[1] !== false)), 'library lists Recon v2 and the supercar, no failed checks'); }
+  for (const u of ['/models/library.json', '/models/data/recon_v3.glb', '/models/data/ccc_supercar.glb']) { r = await fetch(base + u, { headers: { cookie } }); ok(r.ok, 'models page file served after sign-in: ' + u); }
+  { const lib = await (await fetch(base + '/models/library.json', { headers: { cookie } })).json(); ok(lib.models.map(m => m.id).join() === 'recon_v3,ccc_supercar' && lib.models.every(m => m.checks.every(c => c[1] !== false)), 'library lists Recon v3 and the supercar, no failed checks'); }
   r = await fetch(base + '/api/gen/quote', { headers: { cookie } }); { const q = await r.json(); ok(r.ok && q.est === 0.8 && q.cap === 10 && q.spent === 1.6 && q.token_set === false, 'quote: $0.80 a run, $1.60 prior spend, $10 cap, no key'); }
   const jpg = 'data:image/jpeg;base64,' + Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(200)]).toString('base64');
   r = await fetch(base + '/api/gen/jobs', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ images: [jpg], kind: 'object' }) }); ok(r.status === 409, 'no run without the on-screen cost confirm');
@@ -111,7 +111,7 @@ try {
   r = await fetch(base + '/api/gen/jobs', { method: 'POST', headers: { 'X-MF': '1', 'Content-Type': 'application/json' }, body: '{}' }); ok(r.status === 401, 'image to 3D needs sign-in');
   r = await fetch(base + '/api/gen/jobs', { method: 'POST', headers: { cookie, 'Content-Type': 'application/json' }, body: '{}' }); ok(r.status === 403, 'image to 3D needs the app header');
   r = await fetch(base + '/api/gen/file?id=../x&f=model.glb', { headers: { cookie } }); ok(r.status === 404, 'no traversal in generated file names');
-  for (const u of ['/models/', '/models/data/recon_v2.glb', '/api/gen/jobs']) { r = await fetch(base + u, { redirect: 'manual' }); ok(r.status === 303 || r.status === 401, 'private without sign-in: ' + u); }
+  for (const u of ['/models/', '/models/data/recon_v3.glb', '/api/gen/jobs']) { r = await fetch(base + u, { redirect: 'manual' }); ok(r.status === 303 || r.status === 401, 'private without sign-in: ' + u); }
   // read-only QC access (issue #72): public GETs, everything else still signed in
   const { createHash } = await import('node:crypto'); const { readFileSync } = await import('node:fs');
   const qc = JSON.parse(readFileSync('qc_public.json', 'utf8')).models;
