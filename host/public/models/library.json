@@ -56,18 +56,18 @@
    ]
   },
   {
-   "id": "chip_v2",
-   "title": "Chip v2",
+   "id": "chip_v3",
+   "title": "Chip v3",
    "date": "2026-11-23",
-   "glb": "data/chip_v2.glb",
-   "sha256": "4c904560ada71725dce7bfa4075b9adb791761eb99b396163b56d6df153b1c7b",
-   "thumb": "img/chip_v2.jpg",
+   "glb": "data/chip_v3.glb",
+   "sha256": "a88a0df1e45d59b6636550e263aa5643f540de6c64fdbee0deab08b4f8588b17",
+   "thumb": "img/chip_v3.jpg",
    "photos": [
-    "img/chip_v2.jpg",
-    "img/chip_v2_face.jpg"
+    "img/chip_v3.jpg",
+    "img/chip_v3_back.jpg"
    ],
-   "summary": "Season 1 look, 12 in (0.305 m) chipmunk explorer, no feather. Rigged with 3 moves (cheer, idle, talk). v2: both eyes now have a brown iris, pupil and highlights like the character sheet (v1 had no iris).",
-   "source": "hyper3d Rodin Gen-2 from the Season 1 character sheet, finished in Blender (rig, weights, moves, eye clean-up).",
+   "summary": "Season 1 look, 12 in (0.305 m) chipmunk explorer, no feather. Rigged with 3 moves (cheer, idle, talk). v3: one tail. v2 had two tails, one on each side of his lower back; v3 keeps one, centred behind him, and the spots where the second tail joined are fur. Eyes as v2.",
+   "source": "hyper3d Rodin Gen-2 from the Season 1 character sheet, finished in Blender (rig, weights, moves, eye clean-up, one-tail fix: onetail.py and patch2.py in the BIRCO project files, modelforge/cast/chip/v3).",
    "checks": [
     [
      "Height 0.305 m",
@@ -82,15 +82,19 @@
      true
     ],
     [
+     "One tail: Perceptifx PFX-M10 no doubled body parts (v2 failed it with a left and a right tail)",
+     true
+    ],
+    [
      "Both eyes match: brown iris, pupil and two highlights, both looking ahead",
      true
     ],
     [
-     "30,000 triangles, one material (Material_0)",
+     "29,400 triangles, one material (Material_0)",
      true
     ],
     [
-     "File format the games load: meshopt, webp, quantized; 558 KB",
+     "File format the games load: meshopt, webp, quantized; 568 KB",
      true
     ],
     [

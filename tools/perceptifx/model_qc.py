@@ -12,7 +12,7 @@ A rule marked "block" that FAILs blocks the model from going live (exit code 1).
 
 Only numpy and Pillow are needed. Pure functions where possible so tests can run on small synthetic models.
 """
-import argparse, json, math, os, sys, hashlib, time
+import argparse, json, math, os, re, sys, hashlib, time
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -55,6 +55,13 @@ class Model:
             tri_mat[a:a + n] = p['material']
             tri_part[a:a + n] = 1 if (p.get('node') or '').lower().startswith('wheel') else 0
         self.tri_mat, self.tri_part = tri_mat, tri_part
+        self.joints = self.meta.get('joints') or []
+        jf, wf = os.path.join(flat_dir, 'jnt.u16'), os.path.join(flat_dir, 'wgt.f32')
+        if self.joints and os.path.exists(jf) and os.path.exists(wf):
+            self.jnt = np.fromfile(jf, np.uint16).reshape(-1, 4).astype(np.int64)
+            self.wgt = np.fromfile(wf, np.float32).reshape(-1, 4).astype(np.float64)
+        else:
+            self.jnt = self.wgt = None
         self.tex = {}
         for m in self.materials:
             if m.get('image') and m['image'] not in self.tex:
@@ -619,7 +626,79 @@ def check_leftover_paint_color(model, rule, ctx):
                 f'worst {worst[0]} {worst[1]:.1%} old colour', fails or None)
 
 
+
+# ---------------------------------------------------------------- doubled body parts (Edgar 2026-11-23: "In the 3d model of chip, he has two tails")
+
+SIDED = re.compile(r'(^|[._\-\s])(l|r|left|right)([._\-\s]|$)|left|right', re.I)
+
+
+def _components(n_vert, tris):
+    """union-find over vertex ids; returns a root id per vertex"""
+    parent = np.arange(n_vert)
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]; a = parent[a]
+        return a
+    for a, b, c in tris:
+        ra, rb, rc = find(a), find(b), find(c)
+        if rb != ra: parent[rb] = ra
+        if rc != ra: parent[find(rc)] = ra
+    return np.array([find(i) for i in range(n_vert)])
+
+
+def check_no_doubled_parts(model, rule, ctx):
+    """A body part that should exist once (a bone with no left/right side: tail, head, nose, hat ...) must not be built
+    twice as mirrored copies on the left and right of the body. Uses the rig: the vertices each one-sided bone moves."""
+    P = rule['check'].get('params', {})
+    if model.wgt is None or not len(model.joints):
+        return _row(rule, 'UNVERIFIED', 'a rigged character', 'no skin weights in the file, so the body parts could not be told apart')
+    pos = model.pos
+    ext = pos.max(0) - pos.min(0); size = float(ext.max()) or 1.0
+    q = np.round((pos - pos.min(0)) / (size * P.get('weld', 1e-5))).astype(np.int64)
+    _, weld = np.unique(q, axis=0, return_inverse=True); weld = weld.reshape(-1)
+    nw = int(weld.max()) + 1
+    wpos = np.zeros((nw, 3)); np.add.at(wpos, weld, pos); wpos /= np.maximum(np.bincount(weld, minlength=nw), 1)[:, None]
+    cx, W, H = (pos[:, 0].min() + pos[:, 0].max()) / 2, float(ext[0]) or 1.0, float(ext[1]) or 1.0
+    min_share, mirror_tol, height_tol = P.get('min_side_share', 0.15), P.get('mirror_tol', 0.35), P.get('height_tol', 0.15)
+    doubled, looked = [], []
+    for j, name in enumerate(model.joints):
+        if SIDED.search(name or '') or (name or '').lower() in P.get('skip', []):
+            continue
+        wj = (model.wgt * (model.jnt == j)).sum(1)
+        dom_w = np.zeros(nw); np.maximum.at(dom_w, weld, wj)
+        dom = dom_w >= P.get('min_weight', 0.5)
+        if dom.sum() < P.get('min_verts', 30):
+            continue
+        looked.append(name)
+        t = weld[model.idx]; t = t[dom[t].all(1)]
+        ids = np.where(dom)[0]; remap = -np.ones(nw, np.int64); remap[ids] = np.arange(len(ids))
+        root = _components(len(ids), remap[t])
+        total = len(ids); sides = []
+        for r in np.unique(root):
+            m = root == r; n = int(m.sum())
+            if n < min_share * total: continue
+            xs = wpos[ids[m], 0]
+            if xs.max() < cx - 0.02 * W: sides.append(('left', n, wpos[ids[m]].mean(0)))
+            elif xs.min() > cx + 0.02 * W: sides.append(('right', n, wpos[ids[m]].mean(0)))
+        L = [s for s in sides if s[0] == 'left']; R = [s for s in sides if s[0] == 'right']
+        mid = max([int((root == r).sum()) for r in np.unique(root)
+                   if wpos[ids[root == r], 0].min() <= cx - 0.02 * W and wpos[ids[root == r], 0].max() >= cx + 0.02 * W] or [0])
+        for a in L:
+            for b in R:
+                da, db = a[2][0] - cx, b[2][0] - cx
+                # a part across the middle that moves with the same bone (a body with two ears) means a real pair, not a copy
+                if (min(a[1], b[1]) / max(a[1], b[1]) >= 0.4 and a[1] + b[1] >= 0.5 * total and mid < 0.5 * min(a[1], b[1])
+                        and abs(da + db) < mirror_tol * (abs(da) + abs(db))
+                        and abs(a[2][1] - b[2][1]) < height_tol * H and abs(a[2][2] - b[2][2]) < height_tol * size):
+                    doubled.append(f"'{name}' is built twice: a copy on each side of the body ({a[1]:,} and {b[1]:,} vertices, {abs(da):.3f} and {abs(db):.3f} m from the middle)")
+    actual = (f'doubled: {", ".join(d.split(chr(39))[1] for d in doubled)}' if doubled
+              else f'each one-sided part is built once ({len(looked)} checked: {", ".join(looked)})')
+    return _row(rule, 'FAIL' if doubled else 'PASS', 'every one-sided body part (tail, head, ...) exists once, not as a left and a right copy',
+                actual, doubled or None)
+
+
 CHECKS = {
+    'no_doubled_parts': check_no_doubled_parts,
     'mesh_integrity': check_mesh_integrity,
     'parts_present': check_parts_present,
     'paint_texture_smooth': check_paint_texture_smooth,
