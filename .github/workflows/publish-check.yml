@@ -74,6 +74,7 @@ jobs:
     permissions:
       contents: read
       id-token: write   # proves to perceptifx-web that this job is ModelForge's (no shared secret)
+      issues: write     # Perceptifx files a repair work order (issue) for each failing model
     steps:
       - uses: actions/checkout@v4
         with:
@@ -91,6 +92,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
           IDS: ${{ inputs.ids }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           extra=""
           if [ "$EVENT" = "workflow_dispatch" ]; then
@@ -103,7 +105,7 @@ jobs:
           else
             sel="--changed-since HEAD~1"
           fi
-          python tools/perceptifx/gate.py --library host/public/models/library.json $sel $extra --out qc-out --ai
+          python tools/perceptifx/gate.py --library host/public/models/library.json $sel $extra --out qc-out --ai --repair-orders
       - uses: actions/upload-artifact@v4
         if: always()
         with:
