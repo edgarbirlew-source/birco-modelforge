@@ -16,7 +16,9 @@
       "finalUrl": "/workbench/",
       "status": 200,
       "sidewaysScrollPx": 0,
-      "scriptErrors": [],
+      "scriptErrors": [
+        "Failed to fetch"
+      ],
       "bgColor": "rgb(233, 237, 242)",
       "mode": "light",
       "file": "workbench.png"
