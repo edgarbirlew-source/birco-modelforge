@@ -100,7 +100,7 @@
     // The old per-page top nav is replaced by the standard shell.
     var old = document.querySelector('body > nav'); if (old) { old.hidden = true; old.style.display = 'none'; } // MF-D7k: an inline display:flex beat [hidden] and the CSS rule
 
-    var wm = el('a', { class: 'mf-wordmark', href: '/workbench/', 'aria-label': 'ModelForge home' });
+    var wm = el('a', { class: 'mf-wordmark', href: '/models/', 'aria-label': 'ModelForge home' });
     wm.appendChild(document.createTextNode('MODEL')); wm.appendChild(el('b', { text: 'FORGE' }));
     var gear = el('button', { type: 'button', class: 'mf-gear', title: 'Settings', 'aria-label': 'Settings', text: '⚙' });
     var initials = '';
