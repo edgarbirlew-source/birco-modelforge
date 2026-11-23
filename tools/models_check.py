@@ -3,7 +3,7 @@
 For every entry: the GLB exists and matches its sha256, no listed check is marked failed (false), and the file
 passes its consumer contract again: characters = the Recon Games rig (bones, armature, mesh, clips, one tail);
 vehicles = car-game contract (body + four wheel_* nodes, paint_body material, no meshopt/Draco/quantization, 15 MB max);
-a vehicle marked "use": "viewer" (a smoother copy for /models/ only) may use KHR_mesh_quantization and must say where the game copy stands.
+a vehicle marked "use": "viewer" (a smoother copy for /models/ only) may use KHR_mesh_quantization and KHR_materials_clearcoat and must say where the game copy stands.
 The deeper vehicle check that runs the game's own loader is engine/ai3d/vehicle/check_glb.mjs (needs the car-game repo).
 
     python tools/models_check.py
@@ -44,7 +44,7 @@ def main():
             wheels = [x for x in names if x and x.startswith('wheel')]
             if len(wheels) != 4: fails.append(f"{m['id']}: {len(wheels)} wheel nodes, want 4")
             if not any(x.get('name') == 'paint_body' for x in j.get('materials', [])): fails.append(f"{m['id']}: no paint_body material")
-            bad = set(j.get('extensionsUsed', [])) - CAR_EXT_OK - ({'KHR_mesh_quantization'} if m.get('use') == 'viewer' else set())  # viewer copies may be quantized
+            bad = set(j.get('extensionsUsed', [])) - CAR_EXT_OK - ({'KHR_mesh_quantization', 'KHR_materials_clearcoat'} if m.get('use') == 'viewer' else set())  # viewer copies may be quantized and clearcoated
             if bad: fails.append(f"{m['id']}: extensions the game does not load: {sorted(bad)}")
             if m.get('use') == 'viewer' and not any(c[1] is None and 'Game copy' in c[0] for c in m.get('checks', [])): fails.append(f"{m['id']}: viewer-only car must say where the game copy stands")
             if len(b) > 15 * 1024 * 1024: fails.append(f"{m['id']}: over 15 MB")
