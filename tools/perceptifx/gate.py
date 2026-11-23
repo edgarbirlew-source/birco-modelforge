@@ -108,6 +108,22 @@ def ai_review(rep, out_dir, rules_path):
         return {'status': 'error', 'message': f'{type(e).__name__}: {e}'}
 
 
+def print_ai(ai):
+    """One line per AI reviewer in the job log, so the result is visible without opening the summary."""
+    if ai.get('status') in ('skipped', 'error'):
+        print(f"  AI   review {ai['status']}: {ai.get('message')}")
+        return
+    for who in ('claude', 'openai'):
+        x = ai.get(who) or {}
+        if x.get('status') == 'ok':
+            fails = [r['id'] for r in x.get('rules', []) if r.get('verdict') == 'FAIL']
+            print(f"  AI   {who} ({x.get('model')}): {x.get('verdict')}" + (f" (fails {', '.join(fails)})" if fails else '') + f". {x.get('summary', '')}"[:400])
+        else:
+            print(f"  AI   {who}: {x.get('status', 'missing')}: {x.get('message', '')}")
+    for it in ai.get('items', []):
+        print(f"  AI   for Edgar ({it.get('type')}): {it.get('problem') or it.get('rule')}")
+
+
 def summarize(results, rules_version):
     L = [f'## Perceptifx model gate ({rules_version})', '']
     blocked = [r for r in results if r['blocking'] and r['qc']['verdict'] == 'FAIL']
@@ -185,6 +201,8 @@ def main(argv=None):
         res['qc'] = rep
         results.append(res)
         Q.print_report(rep) if 'qc_version' in rep else print(rep)
+        if res.get('ai'):
+            print_ai(res['ai'])
     rules_version = json.load(open(a.rules)).get('version')
     json.dump({'rules_version': rules_version, 'results': results}, open(os.path.join(a.out, 'gate.json'), 'w'), indent=1)
     md = summarize(results, rules_version)
