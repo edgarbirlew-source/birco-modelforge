@@ -2,6 +2,15 @@
  "_doc": "Models taken out of the ModelForge library and tool pickers on 2026-11-23 because they were rejected, replaced by a newer version or never finished. Nothing was deleted: every file is still on the server and opens from /models/?view=archive. Delete for good only with Edgar's yes.",
  "models": [
   {
+   "id": "ccc_supercar_v6",
+   "title": "Cross Country Chaos supercar v6",
+   "note": "Smooth paint, no pencil-sketch look",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v7: in the game paint shop the arch edges, sills, splitter, intake surrounds and rear quarter stayed dark (missed paint)",
+   "glb": "/models/data/ccc_supercar_v6.glb"
+  },
+  {
    "id": "ccc_supercar_v5",
    "title": "Cross Country Chaos supercar v5",
    "note": "Game copy with glass, trim and lights as their own materials",
