@@ -541,32 +541,32 @@
   },
   {
    "id": "ccc_supercar",
-   "title": "Supercar v5",
+   "title": "Supercar v6",
    "date": "2026-11-23",
-   "glb": "data/ccc_supercar_v5.glb",
-   "sha256": "5c2a0e7a09826ea8e7633f5a88cbd493eddd61812fb26f154b5402ca8954634c",
-   "thumb": "img/ccc_supercar_v5.jpg",
+   "glb": "data/ccc_supercar_v6.glb",
+   "sha256": "6c93ab8f68fc682d0e165c41a68e26523e8bad5d3220215423166fa8f39969e7",
+   "thumb": "img/ccc_supercar_v6.jpg",
    "photos": [
-    "img/ccc_supercar_v5.jpg",
-    "img/ccc_supercar_v5_views.jpg"
+    "img/ccc_supercar_v6.jpg",
+    "img/ccc_supercar_v6_views.jpg"
    ],
-   "summary": "Cross Country Chaos supercar, the same file the game uses. v5 fixes what you flagged in the game's paint shop: a new colour no longer paints the glass, no old blue is left around the wheel arches, and the edges are no longer torn. The car keeps its own texture, so the edges between paint, glass, black trim and lights are as smooth as the texture; a new colour recolours only the blue paint. Pick a colour in the vehicle viewer to try it.",
-   "source": "hyper3d Rodin Gen-2 from Kathy's design renderings. Rebuilt in Blender from the raw scan: 158,000-triangle body (56,000 light model in the game), faces sorted into paint_body, glass, satin_trim and light_tail, all sharing the scan's colour texture; paint_body says which hue is paint (extras paintHue 222), and the viewer and game recolour only texels of that hue. Scripts: car-game assets/vehicles/supercar/ai/v5. Photos: Blender renders of this file (blue as built, then red).",
+   "summary": "Cross Country Chaos supercar, the same file the game uses. v6 fixes what you flagged in the paint shop: the car no longer looks like a sketch coloured in with coloured pencils. The drawn lines and hatching are gone from the paint, and the vents, intakes and headlights are clean dark shapes. A new colour still recolours only the paint, so glass stays clear. Pick a colour in the vehicle viewer to try it.",
+   "source": "hyper3d Rodin Gen-2 from Kathy's design renderings. Rebuilt in Blender from the raw scan: 158,000-triangle body (56,000 light model in the game), faces sorted into paint_body, glass, satin_trim and light_tail, all sharing the scan's colour texture; paint_body says which hue is paint (extras paintHue 222), and the viewer and game recolour only texels of that hue. Scripts: car-game assets/vehicles/supercar/ai/v5; v6 texture clean-up scripts in the BIRCO project files (modelforge/supercar/pencil_fix). Photos: Blender renders of this file (red, then white).",
    "checks": [
     [
-     "Paint changes only the body paint: glass, black trim, lights, wheels and brake calipers keep their look (red and yellow test renders)",
+     "Smooth paint: no drawn lines or hatching left on the body paint; vents, intakes and headlights kept as clean dark shapes (white and red renders)",
      true
     ],
     [
-     "No old blue left after a repaint: 0 blue texels in the recoloured texture",
+     "Paint changes only the body paint: glass, black trim, lights, wheels and brake calipers keep their look",
      true
     ],
     [
-     "Edges between paint, glass, trim and lights follow the texture, not the triangles, so nothing looks torn",
+     "Small stray trim and glass patches inside the paint merged into the paint, so window and rocker edges are tidier",
      true
     ],
     [
-     "Body 158,000 triangles, wheels 7,000 each; size 4.60 m long, 2.27 m wide, 1.25 m high; 4 separate wheels and the paint_body material",
+     "Body 158,000 triangles, wheels 7,000 each; same size and wheel positions as v5 (game loader check)",
      true
     ],
     [
@@ -574,11 +574,11 @@
      true
     ],
     [
-     "Owner look review on v5",
+     "Owner look review on v6",
      null
     ],
     [
-     "Game copy: this same file is the game's Supercar since car-game PR #271 (live 2026-11-23)",
+     "Game copy: this same file is the game's Supercar from car-game PR #274",
      null
     ]
    ],
