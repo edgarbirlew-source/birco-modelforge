@@ -8,7 +8,7 @@ host instead of a claude.ai page, so it can live on a phone homescreen with the 
   Optional `MF_SECRET` signs cookies; change it to sign everyone out.
 - `public/`: the page, `manifest.webmanifest`, icons (`icon.svg` is the source), a service worker that caches
   models and photos after first load, three.js 0.160.0 vendored (MIT, `public/vendor/three/LICENSE`).
-- `/` opens `/models/` (2026-11-23): the AI 3D pipeline models (Recon v2, Cross Country Chaos supercar) with their checks,
+- `/` opens `/models/` (2026-11-23): the AI 3D pipeline models (Recon v3, Cross Country Chaos supercar) with their checks,
   moves for rigged characters, and **Make a 3D model** (see below). `/workbench/` (F-350 Correction Workbench, all candidates, default = latest draft). `/generator/` is the
   Generator gallery. Both are copies of their claude.ai pages (2026-11-05) with a top nav, vendored three.js, binary
   GLB instead of base64 text, and normals computed for meshes that ship without them (otherwise phones render black).
