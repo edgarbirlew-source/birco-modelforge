@@ -94,6 +94,7 @@ def projector(slot, v, derived):
     """
     adj = derived.get('register', {}).get(slot, [1.0, 0.0, 0.0])
     s = v['px_per_m'] * adj[0]
+    k = adj[3] if len(adj) > 3 else 1.0           # MF-KATHY2e: lateral-only scale (mirror-locked views)
     b = dict(v['bbox_px'])
     r = np.array(v['camera']['image_right'], float)
     up = np.array(v['camera']['image_up'], float)
@@ -103,14 +104,14 @@ def projector(slot, v, derived):
     if slot in ('01_front', '02_rear'):
         cx = derived.get('centre_px', {}).get(slot, 0.5 * (b['x0'] + b['x1']))
         H = derived['height_incl_wing']
-        return lambda P: (cx + adj[1] + s * (P @ r), b['y0'] + adj[2] + s * (H - P @ up))
+        return lambda P: (cx + adj[1] + k * s * (P @ r), b['y0'] + adj[2] + s * (H - P @ up))
     z_nose, z_tail = derived['z_nose'], derived['z_tail']
     cy = derived.get('centre_px', {}).get(slot, 0.5 * (b['y0'] + b['y1']))
     if slot == '05_top':
         u0 = 0.5 * (b['x0'] + b['x1']) - s * 0.5 * (z_nose + z_tail)
     else:
         u0 = b['x1'] - s * z_tail
-    return lambda P: (u0 + adj[1] + s * (P @ r), cy + adj[2] - s * (P @ up))
+    return lambda P: (u0 + adj[1] + s * (P @ r), cy + adj[2] - k * s * (P @ up))
 
 
 LATERAL_INDEX = {'01_front': 1, '02_rear': 1, '05_top': 2, '06_underside': 2}   # register entry that moves a view sideways
@@ -177,13 +178,18 @@ def carve(views, masks, derived, vox=VOXEL_M):
     return occ, (xs, ys, zs), per_view
 
 
-def reproject_iou(occ, grid, views, masks, derived, vox=VOXEL_M):
-    """Mean over views of the IoU between the hull's projected voxels and the rendering's outline (valid band)."""
+def occ_points(occ, grid):
     xs, ys, zs = grid
     X, Y, Z = np.meshgrid(xs, ys, zs, indexing='ij')
-    P = np.stack([X[occ], Y[occ], Z[occ]], -1)
+    return np.stack([X[occ], Y[occ], Z[occ]], -1)
+
+
+def reproject_iou(occ, grid, views, masks, derived, vox=VOXEL_M, slots=None, P=None):
+    """Per-view IoU between the hull's projected voxels and the rendering's outline (valid band)."""
+    if P is None:
+        P = occ_points(occ, grid)
     out = {}
-    for slot in SLOTS:
+    for slot in (slots or SLOTS):
         m = masks[slot] > 0
         h, w = m.shape
         u, vv = projector(slot, views[slot], derived)(P)
@@ -230,6 +236,33 @@ def register(views, masks, derived, vox=0.025, rounds=3):
                             break
     derived['register'] = {k: [round(a, 4) for a in v] for k, v in derived['register'].items()}
     return start, best
+
+
+def lateral_lock(occ, grid, views, masks, derived, kmin=0.92, kmax=1.08, step=0.0025, vox=VOXEL_M):
+    """MF-KATHY2e. Lock each un-anchored view's lateral position to the car's own mirror axis in that rendering
+    (the hull is symmetric about X = 0, so X = 0 must land on the axis), then fit a lateral-only scale per view so
+    the hull's projected width still matches the outline. Scale along the length and the vertical offset stay as
+    registered. Each view's IoU depends only on its own projector, so every view is searched on its own.
+    Returns (locked derived copy, {slot: (iou_registered, iou_locked, k)})."""
+    dd = json.loads(json.dumps(derived))
+    dd['centre_px'].update(dd['mirror_axis_px'])
+    P = occ_points(occ, grid)
+    base = reproject_iou(occ, grid, views, masks, derived, vox=vox, P=P)
+    out = {}
+    for slot, i in LATERAL_INDEX.items():
+        a = dd['register'][slot]
+        a[i] = 0.0
+        a[:] = a[:3] + [1.0]
+        best = (-1.0, 1.0)
+        for kk in np.arange(kmin, kmax + 1e-9, step):
+            a[3] = float(kk)
+            sc = reproject_iou(occ, grid, {slot: views[slot]}, {slot: masks[slot]}, dd, vox=vox, slots=[slot], P=P)[slot]
+            if sc > best[0] + 1e-6:
+                best = (sc, float(kk))
+        a[3] = round(best[1], 4)
+        out[slot] = (round(base[slot], 4), round(best[0], 4), a[3])
+    dd['lateral_locked'] = True
+    return dd, out
 
 
 def symmetrize(occ, grid):
@@ -519,12 +552,25 @@ def main(vid, src, out):
     trimesh.Scene({'body': pv, 'wheels': ty}).export(os.path.join(out, 'preview.glb'))
     if os.environ.get('MF_BAKE', '1') != '0':             # MF-KATHY2d: colour baked from the six renderings
         from recon.kathy.bake import bake
+        bake_d = derived
+        if os.environ.get('MF_LATERAL_LOCK', '0') == '1':   # MF-KATHY2e: sample colour on the mirror-locked cameras
+            bake_d, lock = lateral_lock(occ, grid, views, masks, derived)
+            report['lateral_lock'] = {'method': 'X = 0 on each view\'s mirror axis; lateral-only scale fitted per view',
+                                      'register_locked': bake_d['register'], 'views': {}}
+            for slot in SLOTS:
+                m = masks[slot].astype(bool)
+                sil = silhouette(full, slot, views[slot], bake_d, m.shape).astype(bool)
+                ok = valid_band(views[slot], m.shape)
+                report['lateral_lock']['views'][slot] = {
+                    'iou_registered': report['views'][slot]['iou'],
+                    'iou_locked': round(float((m & sil & ok).sum() / max(((m | sil) & ok).sum(), 1)), 4),
+                    'lateral_scale': bake_d['register'].get(slot, [1, 0, 0, 1.0])[3] if slot in LATERAL_INDEX else None}
         parts, atlas, brep = bake({'body': game, 'wheels': tyres}, views, ims,
-                                  {s: masks[s].astype(bool) for s in SLOTS}, derived, projector)
+                                  {s: masks[s].astype(bool) for s in SLOTS}, bake_d, projector)
         trimesh.Scene(parts).export(os.path.join(out, 'body_baked.glb'))
         cv2.imwrite(os.path.join(out, 'atlas.png'), atlas)
         report['bake'] = brep
-        report['task'] = 'MF-KATHY2d'
+        report['task'] = 'MF-KATHY2e' if 'lateral_lock' in report else 'MF-KATHY2d'
         report['not_yet'] = ('Colour baked from the renderings (texture atlas, holdout-checked). The Perceptifx/Kathy '
                              '7.5 bar is not claimed by this check; lateral lock (MF-KATHY2e) still open.')
     json.dump(report, open(os.path.join(out, 'fit_report.json'), 'w'), indent=1)
