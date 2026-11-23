@@ -8,7 +8,8 @@ host instead of a claude.ai page, so it can live on a phone homescreen with the 
   Optional `MF_SECRET` signs cookies; change it to sign everyone out.
 - `public/`: the page, `manifest.webmanifest`, icons (`icon.svg` is the source), a service worker that caches
   models and photos after first load, three.js 0.160.0 vendored (MIT, `public/vendor/three/LICENSE`).
-- `/` opens `/workbench/` (F-350 Correction Workbench, all candidates, default = latest draft). `/generator/` is the
+- `/` opens `/models/` (2026-11-23): the AI 3D pipeline models (Recon v2, Cross Country Chaos supercar) with their checks,
+  moves for rigged characters, and **Make a 3D model** (see below). `/workbench/` (F-350 Correction Workbench, all candidates, default = latest draft). `/generator/` is the
   Generator gallery. Both are copies of their claude.ai pages (2026-11-05) with a top nav, vendored three.js, binary
   GLB instead of base64 text, and normals computed for meshes that ship without them (otherwise phones render black).
 - Models are stored lossless. Meshopt compression was tried and dropped: it broke the pre-quantized TRELLIS.2
@@ -44,3 +45,20 @@ inside the screen (long model names used to stretch it to ~2,800 px), make the v
 turn-left/right (hold), Spin, Reset and Full-screen buttons over the viewer plus a Turn slider under it. A page opts
 in by setting `window.__mfView = { camera, controls, baseAspect, reset }`. View presets step the camera back on tall
 screens so the whole vehicle fits.
+
+## Models and Make a 3D model (2026-11-23)
+
+`/models/` lists `public/models/library.json` (AI 3D pipeline models; `tools/models_check.py` re-checks each file's hash and
+its rig or car contract in CI; a model with a failed check is not listed) plus every model made on the screen.
+
+Make a 3D model (`gen.mjs`, routes `/api/gen/*`, signed-in only, POST needs the app header): the owner picks up to 5
+pictures (resized to 1024 px JPEG on the phone), picks character, vehicle or object, and presses Review cost. The page
+shows the estimated cost ($0.80 a Rodin Gen-2 run) and the spend so far against the cap; nothing runs until the owner
+presses Start the run. The server re-checks the cap, writes the run to the ledger (`/data/gen/spend.json`) before
+sending it, uploads the pictures to Replicate and starts `hyper3d/rodin` (same inputs as `engine/ai3d/rodin_job.py`:
+characters T-pose, vehicles Raw mesh). The result GLB is saved to `/data/gen/<id>/model.glb` and shows in the list.
+- Needs `REPLICATE_API_TOKEN` on the `modelforge-web` service; without it the screen says so and nothing runs.
+- Cap: `MF_SPEND_CAP_USD` (default 10). The ledger starts with $1.60 of earlier runs made from Claude sessions.
+  Runs made with `rodin_job.py` keep their own ledger, so add them here by hand if both are used.
+- The Blender finish (rig and moves, wheel split and paint classes) still runs through Claude.
+- `node test-gen.mjs` tests the whole flow against a fake Replicate API on localhost (no paid runs).

@@ -1,0 +1,141 @@
+// ModelForge on-screen image to 3D (AI 3D pipeline step 1, the same hyper3d/rodin Gen-2 run as engine/ai3d/rodin_job.py).
+// The owner picks up to 5 reference images on /models/, sees the estimated cost and the spend so far, confirms on
+// screen, and the server starts the Replicate run. The result GLB lands in the model list on /models/.
+// Spend guard: every run is written to the ledger BEFORE it is sent; a run that would pass the cap is refused.
+// Nothing runs without REPLICATE_API_TOKEN on the service, and nothing runs without the on-screen confirm.
+import { randomBytes } from 'node:crypto';
+import { readFile, writeFile, mkdir, readdir, stat, rename } from 'node:fs/promises';
+import { createReadStream, createWriteStream } from 'node:fs';
+import { pipeline } from 'node:stream/promises';
+import { join } from 'node:path';
+
+const GEN_DIR = process.env.MF_GEN_DIR || '/data/gen'; // Railway volume mounted at /data
+const API = process.env.MF_REPLICATE_API || 'https://api.replicate.com/v1'; // override only for the offline test
+const CAP = +(process.env.MF_SPEND_CAP_USD || 10); // owner's cap (2026-11-23, "Yes, cap $10")
+const EST = 0.80; // hyper3d/rodin Gen-2, quality high, about $0.80 a run (engine/ai3d/README.md)
+// Runs made from Claude sessions before this screen existed (Recon v1/v2 and the supercar), counted against the same cap.
+const PRIOR = { usd: 1.60, note: 'image-to-3D runs made from Claude sessions on 2026-11-23 before the on-screen tool (estimate)' };
+const KINDS = { character: { tapose: true, mesh_mode: 'Quad' }, vehicle: { tapose: false, mesh_mode: 'Raw' }, object: { tapose: false, mesh_mode: 'Quad' } };
+const MAX_BODY = 25 * 1024 * 1024, MAX_IMG = 5;
+const ID = /^[0-9]{8}T[0-9]{6}Z-[a-f0-9]{6}$/;
+const FILE = /^(model\.glb|input_[0-4]\.jpg)$/;
+const token = () => process.env.REPLICATE_API_TOKEN || '';
+let busy = false; // one start at a time, so two taps can't both pass the cap check
+
+async function ledger() {
+  try { return JSON.parse(await readFile(join(GEN_DIR, 'spend.json'), 'utf8')); } catch { return { cap: CAP, prior: PRIOR, runs: [] }; }
+}
+const spent = L => +((L.prior?.usd || 0) + L.runs.reduce((a, r) => a + r.est, 0)).toFixed(2);
+async function quote() {
+  const L = await ledger(), s = spent(L);
+  return { est: EST, spent: s, cap: CAP, remaining: +(CAP - s).toFixed(2), allowed: s + EST <= CAP + 1e-9, token_set: !!token(), kinds: Object.keys(KINDS), max_images: MAX_IMG };
+}
+
+async function rep(method, url, body, headers = {}) {
+  const r = await fetch(url.startsWith('http') ? url : API + url, { method, headers: { Authorization: 'Bearer ' + token(), ...(body && !(body instanceof FormData) ? { 'Content-Type': 'application/json' } : {}), ...headers },
+    body: body instanceof FormData ? body : body ? JSON.stringify(body) : undefined });
+  const t = await r.text(); let j = {}; try { j = JSON.parse(t || '{}'); } catch {}
+  if (!r.ok) throw new Error(`Replicate ${r.status}: ${(j.detail || j.title || t).toString().slice(0, 200)}`);
+  return j;
+}
+
+async function readJob(id) { return JSON.parse(await readFile(join(GEN_DIR, id, 'job.json'), 'utf8')); }
+async function saveJob(job) { const p = join(GEN_DIR, job.id, 'job.json'); await writeFile(p + '.tmp', JSON.stringify(job, null, 1)); await rename(p + '.tmp', p); }
+const publicJob = j => ({ id: j.id, name: j.name, kind: j.kind, status: j.status, created: j.created, finished: j.finished || null, error: j.error || null, est: j.est,
+  images: j.images, model: j.model ? `/api/gen/file?id=${j.id}&f=model.glb` : null, bytes: j.bytes || null });
+
+const outputs = o => Array.isArray(o) ? o : typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.values(o).flat() : [];
+async function refresh(job) { // poll Replicate for a running job; download the GLB when it is done
+  if (!['starting', 'processing'].includes(job.status) || !token()) return job;
+  if (Date.now() - (job.checked || 0) < 4000) return job;
+  job.checked = Date.now();
+  try {
+    const p = await rep('GET', '/predictions/' + job.prediction);
+    job.status = p.status;
+    if (p.status === 'succeeded') {
+      const urls = outputs(p.output).filter(u => typeof u === 'string' && (/^https:\/\//.test(u) || (API.startsWith('http://127.0.0.1:') && u.startsWith('http://127.0.0.1:')))); // http only for the offline test
+      const u = urls.find(x => x.split('?')[0].toLowerCase().endsWith('.glb')) || urls[0];
+      if (!u) { job.status = 'failed'; job.error = 'the run finished but returned no model file'; }
+      else {
+        const r = await fetch(u); if (!r.ok) throw new Error('download ' + r.status);
+        const dest = join(GEN_DIR, job.id, 'model.glb');
+        await pipeline(r.body, createWriteStream(dest + '.part')); await rename(dest + '.part', dest);
+        job.model = 'model.glb'; job.bytes = (await stat(dest)).size;
+      }
+      job.finished = new Date().toISOString();
+    } else if (p.status === 'failed' || p.status === 'canceled') { job.error = String(p.error || p.status).slice(0, 300); job.finished = new Date().toISOString(); }
+  } catch (e) { job.poll_error = String(e.message || e).slice(0, 200); }
+  await saveJob(job); return job;
+}
+
+async function listJobs() {
+  let ids = []; try { ids = (await readdir(GEN_DIR)).filter(n => ID.test(n)); } catch { return []; }
+  const out = [];
+  for (const id of ids.sort().reverse()) { try { out.push(publicJob(await refresh(await readJob(id)))); } catch {} }
+  return out;
+}
+
+async function body(req) {
+  let n = 0; const parts = [];
+  for await (const c of req) { n += c.length; if (n > MAX_BODY) throw Object.assign(new Error('too large'), { code: 413 }); parts.push(c); }
+  return JSON.parse(Buffer.concat(parts).toString('utf8') || '{}');
+}
+
+async function start(req) {
+  let b; try { b = await body(req); } catch (e) { return [e.code || 400, { error: e.code === 413 ? 'images are too large (25 MB in all)' : 'bad request' }]; }
+  const imgs = Array.isArray(b.images) ? b.images : [];
+  if (!imgs.length || imgs.length > MAX_IMG) return [400, { error: `pick 1 to ${MAX_IMG} images` }];
+  const bufs = [];
+  for (const d of imgs) { const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(d)); const buf = m && Buffer.from(m[1], 'base64');
+    if (!buf || buf.length < 100 || buf[0] !== 0xff || buf[1] !== 0xd8) return [400, { error: 'images must be JPEG (the page converts them)' }]; bufs.push(buf); }
+  const kind = KINDS[b.kind] ? b.kind : null; if (!kind) return [400, { error: 'pick character, vehicle or object' }];
+  const name = String(b.name || '').replace(/[^\w .,'()-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || 'New model';
+  const prompt = String(b.prompt || '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, 400);
+  if (!b.confirm || b.confirm.est !== EST) return [409, { error: 'confirm the cost on screen first', quote: await quote() }];
+  if (!token()) return [503, { error: 'Replicate key is not set on the ModelForge server (REPLICATE_API_TOKEN), so nothing was run or charged', quote: await quote() }];
+  if (busy) return [429, { error: 'another run is starting, try again in a few seconds' }];
+  busy = true;
+  try {
+    await mkdir(GEN_DIR, { recursive: true });
+    const L = await ledger(), s = spent(L);
+    if (s + EST > CAP + 1e-9) return [402, { error: `REFUSED: spend so far $${s.toFixed(2)} + this run $${EST.toFixed(2)} would pass the $${CAP.toFixed(2)} cap. Nothing was run.`, quote: await quote() }];
+    if (b.confirm.spent !== s) return [409, { error: 'the spend changed since you confirmed; check the new total and confirm again', quote: await quote() }];
+    const id = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z') + '-' + randomBytes(3).toString('hex');
+    const dir = join(GEN_DIR, id); await mkdir(dir);
+    for (let i = 0; i < bufs.length; i++) await writeFile(join(dir, `input_${i}.jpg`), bufs[i]);
+    const urls = [];
+    for (let i = 0; i < bufs.length; i++) { const fd = new FormData(); fd.append('content', new Blob([bufs[i]], { type: 'image/jpeg' }), `${id}_${i}.jpg`);
+      urls.push((await rep('POST', '/files', fd)).urls.get); }
+    const input = { images: urls, tier: 'Gen-2', quality: 'high', material: 'PBR', mesh_mode: KINDS[kind].mesh_mode, geometry_file_format: 'glb', tapose: KINDS[kind].tapose, ...(prompt ? { prompt } : {}) };
+    // Ledger first: the run counts against the cap the moment it is sent, even if the server stops right after.
+    L.cap = CAP; L.prior = L.prior || PRIOR; L.runs.push({ id, model: 'hyper3d/rodin', est: EST, at: new Date().toISOString(), confirmed_on_screen: true }); await writeFile(join(GEN_DIR, 'spend.json'), JSON.stringify(L, null, 1));
+    let p;
+    try { p = await rep('POST', '/models/hyper3d/rodin/predictions', { input }); }
+    catch (e) { L.runs.pop(); await writeFile(join(GEN_DIR, 'spend.json'), JSON.stringify(L, null, 1)); throw e; } // not started, not charged
+    L.runs[L.runs.length - 1].prediction = p.id; await writeFile(join(GEN_DIR, 'spend.json'), JSON.stringify(L, null, 1));
+    const job = { id, name, kind, prompt, status: p.status || 'starting', prediction: p.id, created: new Date().toISOString(), est: EST, images: bufs.map((_, i) => `/api/gen/file?id=${id}&f=input_${i}.jpg`), input: { ...input, images: bufs.length } };
+    await saveJob(job);
+    return [200, { ok: true, job: publicJob(job), quote: await quote() }];
+  } catch (e) { return [502, { error: String(e.message || e).slice(0, 300) }]; }
+  finally { busy = false; }
+}
+
+async function sendFile(req, res, id, f, security) {
+  if (!ID.test(id || '') || !FILE.test(f || '')) { res.writeHead(404, security); return res.end('Not found'); }
+  const file = join(GEN_DIR, id, f);
+  try { const st = await stat(file);
+    res.writeHead(200, { ...security, 'Content-Type': f.endsWith('.glb') ? 'model/gltf-binary' : 'image/jpeg', 'Content-Length': st.size, 'Cache-Control': 'private, max-age=86400', 'Content-Security-Policy': "default-src 'none'" });
+    if (req.method === 'HEAD') return res.end(); await pipeline(createReadStream(file), res);
+  } catch { if (!res.headersSent) { res.writeHead(404, security); res.end('Not found'); } }
+}
+
+// Called by server.mjs after sign-in is checked. Returns true when it handled the request.
+export async function handleGen(req, res, url, { json, security }) {
+  const path = url.pathname;
+  if (path === '/api/gen/quote' && req.method === 'GET') { json(res, 200, await quote()); return true; }
+  if (path === '/api/gen/jobs' && req.method === 'GET') { json(res, 200, { jobs: await listJobs(), quote: await quote() }); return true; }
+  if (path === '/api/gen/jobs' && req.method === 'POST') { const [code, out] = await start(req); json(res, code, out); return true; }
+  if (path === '/api/gen/file' && (req.method === 'GET' || req.method === 'HEAD')) { await sendFile(req, res, url.searchParams.get('id'), url.searchParams.get('f'), security); return true; }
+  return false;
+}
+export const GEN = { EST, CAP, PRIOR, KINDS };

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 const tmp = mkdtempSync(join(tmpdir(), 'mf-up-'));
 const port = 18080 + Math.floor(Math.random() * 1000), base = `http://127.0.0.1:${port}`;
-const srv = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(port), MF_PASSWORD: 'test-pass', MF_INBOX_KEY: 'inbox-key', MF_UPLOAD_DIR: tmp }, stdio: 'inherit' });
+const srv = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(port), MF_PASSWORD: 'test-pass', MF_INBOX_KEY: 'inbox-key', MF_UPLOAD_DIR: tmp, MF_GEN_DIR: mkdtempSync(join(tmpdir(), 'mf-gen-')), REPLICATE_API_TOKEN: '', MF_SPEND_CAP_USD: '' }, stdio: 'inherit' });
 await new Promise(r => setTimeout(r, 600));
 const ok = (c, m) => { if (!c) { console.error('FAIL', m); srv.kill(); process.exit(1); } console.log('ok', m); };
 try {
@@ -17,7 +17,7 @@ try {
   r = await fetch(base + '/login', { method: 'POST', body: 'password=nope', headers: { 'content-type': 'application/x-www-form-urlencoded' }, redirect: 'manual' }); ok(r.status === 401, 'wrong password refused');
   r = await fetch(base + '/login', { method: 'POST', body: 'password=test-pass', headers: { 'content-type': 'application/x-www-form-urlencoded' }, redirect: 'manual' }); ok(r.status === 303, 'right password accepted');
   const cookie = r.headers.get('set-cookie').split(';')[0];
-  r = await fetch(base + '/', { headers: { cookie }, redirect: 'manual' }); ok(r.status === 302 && r.headers.get('location') === '/workbench/', 'home opens the workbench');
+  r = await fetch(base + '/', { headers: { cookie }, redirect: 'manual' }); ok(r.status === 302 && r.headers.get('location') === '/models/', 'home opens the model list');
   for (const u of ['/workbench/data/candidate_c9.glb', '/generator/m/f350_g3_2024.glb']) { r = await fetch(base + u, { headers: { cookie } }); ok(r.ok && r.headers.get('content-type') === 'model/gltf-binary', 'model served after sign-in: ' + u); }
   r = await fetch(base + '/../server.mjs', { headers: { cookie } }); ok(r.status === 404 || r.status === 303 || r.ok === false || !(await r.text()).includes('createHmac'), 'no path traversal');
   r = await fetch(base + '/%2e%2e/server.mjs', { headers: { cookie } }); ok(!(await r.text()).includes('createHmac'), 'no encoded path traversal');
@@ -49,7 +49,7 @@ try {
   const shell = (await loadScript('public/mf-shell.js')).__mfShellModel;
   ok(shell.SETTINGS.join('|') === ['Company profile', 'Team & roles', 'Connections', 'Subscription', 'Privacy, terms & legal', 'Help & support', 'About ModelForge', 'Data & export'].join('|'), 'Settings list in spec order and words');
   // MF-D6: the shell and spec theme-color on every hosted page; the public QC pages get it without sign-in.
-  for (const u of ['/workbench/gt40.html', '/generator/', '/uploads/', '/status/', '/kit/']) {
+  for (const u of ['/models/', '/workbench/gt40.html', '/generator/', '/uploads/', '/status/', '/kit/']) {
     r = await fetch(base + u, { headers: { cookie } }); const h = await r.text();
     ok(r.ok && h.includes('src="/mf-shell.js"') && /name="theme-color" content="#0F2437"/i.test(h) && !/content="#15171a"/i.test(h), 'shell + spec theme-color on ' + u); }
   r = await fetch(base + '/mf-shell.js', { redirect: 'manual' }); ok(r.status === 200, 'shell script public for QC pages');
@@ -60,12 +60,12 @@ try {
   // MF-D7g: gear sheet uses the theme tokens (so it goes dark in dark mode) and the old dark page menu is hidden under the shell.
   ok(shell.CSS.includes('.mf-sheet-in{width:min(380px,100%);height:100%;overflow:auto;background:var(--mf-surface,#fff);color:var(--mf-ink,#0f1d2e)') && !/\.mf-sheet[^{]*\{[^}]*(#C0C6CC|#5f6268|#0F2437)/i.test(shell.CSS), 'MF-D7g: gear sheet uses surface, ink, line and muted tokens');
   ok(shell.CSS.includes('body.mf-shelled>nav{display:none!important}'), 'MF-D7g/D7k: old dark page menu hidden once the shell is on, even against inline styles');
-  for (const f of ['public/workbench/index.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/status/index.html', 'public/kit/index.html']) {
+  for (const f of ['public/models/index.html', 'public/workbench/index.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/status/index.html', 'public/kit/index.html']) {
     const src = (await import('node:fs')).readFileSync(f, 'utf8');
     ok(!/<nav style=/i.test(src) && !/background:#0a131e;font:14px/i.test(src), 'MF-D7k: no old dark page menu strip in ' + f); }
   // MF-D7j: page palettes read the shared --mf-* tokens (spec v1.1 PontiMax bg/surface/line/ink/muted/accent), and every page follows the Settings theme override.
   ok(/--mf-bg:#e9edf2/.test(shell.CSS) && (shell.CSS.match(/--mf-bg:#0a131e/g) || []).length === 2 && /--mf-surface-2:#172638/.test(shell.CSS), 'MF-D7j: shell defines --mf-bg and --mf-surface-2 for light and dark');
-  for (const f of ['public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/settings/index.html', 'public/settings/connections/index.html', 'public/settings/help/index.html']) {
+  for (const f of ['public/models/index.html', 'public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/settings/index.html', 'public/settings/connections/index.html', 'public/settings/help/index.html']) {
     const src = (await import('node:fs')).readFileSync(f, 'utf8');
     ok((src.match(/--bg:var\(--mf-bg,/g) || []).length === 3 && !/--(bg|panel|ink|line):#/.test(src), 'MF-D7j: ' + f + ' palette uses --mf-* tokens');
     ok(src.includes(':root:not([data-theme="light"])') && src.includes(':root[data-theme="dark"]'), 'MF-D7j: ' + f + ' follows the light/dark Settings override'); }
@@ -76,11 +76,11 @@ try {
   ok(shell.CSS.includes('h1,h2,h3{font-family:"Barlow Condensed"') && /family=Barlow\+Condensed:wght@600/.test(shell.FONTS_HREF) && /Montserrat:wght@[0-9;]*800/.test(shell.FONTS_HREF), 'v1.1: Barlow Condensed headings, Montserrat wordmark fonts loaded');
   ok(/IBM\+Plex\+Sans/.test(wbHtml), 'v1.1: body stays IBM Plex Sans');
   // MF-D8: page-level v1.1 pass. No old orange or rounder corners left on any hosted page; phone buttons 42px; Plex fonts loaded by the shell.
-  for (const f of ['public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/settings/connections/index.html', 'public/settings/index.html', 'public/settings/help/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/mf-mobile.css']) {
+  for (const f of ['public/models/index.html', 'public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/settings/connections/index.html', 'public/settings/index.html', 'public/settings/help/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/mf-mobile.css']) {
     const src = (await import('node:fs')).readFileSync(f, 'utf8');
     ok(!/#(f97316|e08a4f|b4541a|c2410c|1a0d03)\b/i.test(src) && !/border-radius:\s*(7|8|10|12)px/.test(src), 'v1.1 page pass (orange #e8590c/#ff7a2e, 6px corners): ' + f); }
   // MF-D9: PontiMax surface tokens (dark bg #0a131e, surface #111d2b, line #253850) on every hosted page; old grey surfaces gone.
-  for (const f of ['public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/settings/connections/index.html', 'public/settings/index.html', 'public/settings/help/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/mf-mobile.css']) {
+  for (const f of ['public/models/index.html', 'public/workbench/index.html', 'public/workbench/gt40.html', 'public/generator/index.html', 'public/uploads/index.html', 'public/settings/connections/index.html', 'public/settings/index.html', 'public/settings/help/index.html', 'public/status/index.html', 'public/kit/index.html', 'public/mf-mobile.css']) {
     const src = (await import('node:fs')).readFileSync(f, 'utf8');
     ok((f.endsWith('.css') || (/#0a131e/i.test(src) && /#111d2b/i.test(src) && /#253850/i.test(src))) && !/#(15171a|16171a|101215|1d2024|181b20|33373d|2a2f36|f4f3ef|d9d7d0|202328)\b/i.test(src), 'v1.1 PontiMax surfaces: ' + f); }
   ok(/min-height:42px/.test(shell.CSS) && /IBM\+Plex\+Sans/.test(shell.FONTS_HREF) && /IBM\+Plex\+Mono/.test(shell.FONTS_HREF), 'v1.1: 42px phone buttons, IBM Plex Sans + Mono loaded by the shell');
@@ -101,6 +101,17 @@ try {
   r = await fetch(base + '/settings/help/', { headers: { cookie } }); { const h = await r.text(); const words = h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
     ok(r.ok && h.includes('src="/mf-shell.js"') && /name="theme-color" content="#0F2437"/i.test(h) && ['id="sign-in"', 'id="upload"', 'id="open-model"', 'Choose photos or files', 'Ask the ModelForge owner', 'href="/uploads/"', 'href="/workbench/"'].every(x => h.includes(x)) && !/\b(Preview|prototype|simulated)\b/.test(words), 'Help page: sign in, upload, open a model, in the standard look'); }
   r = await fetch(base + '/settings/', { headers: { cookie } }); ok((await r.text()).includes('href="/settings/help/"') && shell.SETTINGS_LINKS['Help & support'] === '/settings/help/', 'Settings and the gear sheet open Help & support');
+  // Models page (AI 3D pipeline): library models signed-in only; image to 3D refuses to run without the Replicate key or the on-screen confirm.
+  for (const u of ['/models/library.json', '/models/data/recon_v2.glb', '/models/data/ccc_supercar.glb']) { r = await fetch(base + u, { headers: { cookie } }); ok(r.ok, 'models page file served after sign-in: ' + u); }
+  { const lib = await (await fetch(base + '/models/library.json', { headers: { cookie } })).json(); ok(lib.models.map(m => m.id).join() === 'recon_v2,ccc_supercar' && lib.models.every(m => m.checks.every(c => c[1] !== false)), 'library lists Recon v2 and the supercar, no failed checks'); }
+  r = await fetch(base + '/api/gen/quote', { headers: { cookie } }); { const q = await r.json(); ok(r.ok && q.est === 0.8 && q.cap === 10 && q.spent === 1.6 && q.token_set === false, 'quote: $0.80 a run, $1.60 prior spend, $10 cap, no key'); }
+  const jpg = 'data:image/jpeg;base64,' + Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(200)]).toString('base64');
+  r = await fetch(base + '/api/gen/jobs', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ images: [jpg], kind: 'object' }) }); ok(r.status === 409, 'no run without the on-screen cost confirm');
+  r = await fetch(base + '/api/gen/jobs', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ images: [jpg], kind: 'object', confirm: { est: 0.8, spent: 1.6 } }) }); ok(r.status === 503 && /not set/.test((await r.json()).error), 'no run without the Replicate key (nothing charged)');
+  r = await fetch(base + '/api/gen/jobs', { method: 'POST', headers: { 'X-MF': '1', 'Content-Type': 'application/json' }, body: '{}' }); ok(r.status === 401, 'image to 3D needs sign-in');
+  r = await fetch(base + '/api/gen/jobs', { method: 'POST', headers: { cookie, 'Content-Type': 'application/json' }, body: '{}' }); ok(r.status === 403, 'image to 3D needs the app header');
+  r = await fetch(base + '/api/gen/file?id=../x&f=model.glb', { headers: { cookie } }); ok(r.status === 404, 'no traversal in generated file names');
+  for (const u of ['/models/', '/models/data/recon_v2.glb', '/api/gen/jobs']) { r = await fetch(base + u, { redirect: 'manual' }); ok(r.status === 303 || r.status === 401, 'private without sign-in: ' + u); }
   // read-only QC access (issue #72): public GETs, everything else still signed in
   const { createHash } = await import('node:crypto'); const { readFileSync } = await import('node:fs');
   const qc = JSON.parse(readFileSync('qc_public.json', 'utf8')).models;

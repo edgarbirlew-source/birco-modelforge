@@ -8,6 +8,7 @@
 (function () {
   if (window.__mfShell) return; window.__mfShell = true;
   var TABS = [
+    { href: '/models/', label: 'Models', icon: '◆' },
     { href: '/workbench/', label: 'Workbench', icon: '▦' },
     { href: '/workbench/gt40.html', label: 'GT40', icon: '◈' },
     { href: '/generator/', label: 'Generator', icon: '✦' },

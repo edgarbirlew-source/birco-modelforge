@@ -1,0 +1,232 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Models · ModelForge</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#0F2437"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ModelForge">
+<style>
+:root{--bg:var(--mf-bg,#e9edf2);--panel:var(--mf-surface,#fff);--ink:var(--mf-ink,#0f1d2e);--mute:var(--mf-muted,#566579);--line:var(--mf-line,#d3dae4);--accent:var(--mf-accent,#e8590c);--view:#e3eaf3;--ok:#1d7a4c;--bad:#c42b2b;--warn:#a15c00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--mf-bg,#0a131e);--panel:var(--mf-surface,#111d2b);--ink:var(--mf-ink,#e3eaf3);--mute:var(--mf-muted,#93a3b8);--line:var(--mf-line,#253850);--accent:var(--mf-accent,#ff7a2e);--view:#172638;--ok:#4cc38a;--bad:#ff6b6b;--warn:#f0b35a}}
+:root[data-theme="dark"]{--bg:var(--mf-bg,#0a131e);--panel:var(--mf-surface,#111d2b);--ink:var(--mf-ink,#e3eaf3);--mute:var(--mf-muted,#93a3b8);--line:var(--mf-line,#253850);--accent:var(--mf-accent,#ff7a2e);--view:#172638;--ok:#4cc38a;--bad:#ff6b6b;--warn:#f0b35a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-left,0px)) 40px}
+h1{font-size:24px;margin:4px 0 2px}h2{font-size:18px;margin:0 0 8px}.sub{color:var(--mute);margin:0 0 12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:14px}
+#view{position:relative;height:min(62vh,520px);border-radius:6px;overflow:hidden;background:var(--view)}
+#view canvas{display:block;width:100%;height:100%}
+#badge{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:6px;font-size:13px;pointer-events:none}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+button{font:inherit;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;cursor:pointer}
+button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button[disabled]{opacity:.5;cursor:default}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.item{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--bg)}
+.item.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.item img,.item .ph{width:64px;height:64px;border-radius:6px;object-fit:cover;background:var(--view);display:grid;place-items:center;font-size:11px;color:var(--mute)}
+.item b{display:block;line-height:1.25}.item small{display:block;color:var(--mute);font-size:12px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;border:1px solid currentColor;margin-top:2px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+ul.checks{list-style:none;margin:6px 0 0;padding:0}ul.checks li{padding:3px 0;border-top:1px solid var(--line);font-size:14px}ul.checks li:first-child{border-top:0}
+.pics{display:flex;gap:8px;overflow-x:auto;margin-top:8px}.pics img{height:110px;border-radius:6px;border:1px solid var(--line)}
+label.pick{display:block;border:2px dashed var(--line);border-radius:6px;padding:18px 12px;text-align:center;cursor:pointer;font-weight:600}
+label.pick small{display:block;font-weight:400;color:var(--mute)}
+input[type=text],textarea{width:100%;font:inherit;padding:9px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+textarea{min-height:60px}
+.kinds{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#chosen{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}#chosen img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+#confirm{margin-top:10px;padding:12px;border:2px solid var(--accent);border-radius:6px}
+#confirm p{margin:0 0 8px}
+#gmsg{margin-top:8px;font-size:14px}
+.note{font-size:13px;color:var(--mute)}
+</style></head><body>
+<div class="wrap">
+<h1>Models</h1>
+<p class="sub">Models made with the ModelForge image-to-3D pipeline. Tap one to look at it.</p>
+
+<div class="card">
+  <div id="view"><span id="badge">Pick a model</span><div id="loading" hidden>Loading…</div></div>
+  <div class="row" id="moves" hidden></div>
+  <div id="details"></div>
+</div>
+
+<div class="card"><h2>Library</h2><div class="list" id="lib"><span class="note">Loading…</span></div></div>
+<div class="card"><h2>Made on this screen</h2><div class="list" id="made"><span class="note">Loading…</span></div></div>
+
+<div class="card" id="make">
+  <h2>Make a 3D model</h2>
+  <p class="sub">Pick up to 5 pictures of the same thing (front, sides, back, top on a plain background work best). ModelForge turns them into a textured 3D model with Rodin Gen-2. Each run is charged to your Replicate account, so you confirm the cost before it starts.</p>
+  <div class="kinds" id="kinds">
+    <button data-k="character" class="on">Character</button><button data-k="vehicle">Vehicle</button><button data-k="object">Object</button>
+  </div>
+  <input type="text" id="gname" maxlength="60" placeholder="Name, e.g. Chip the squirrel">
+  <textarea id="gprompt" maxlength="400" placeholder="Optional description, e.g. cartoon squirrel, 12 inches tall, red vest"></textarea>
+  <label class="pick" style="margin-top:8px">Choose pictures<small>Up to 5 images. They are resized on your phone before sending.</small><input id="gfile" type="file" accept="image/*" multiple hidden></label>
+  <div id="chosen"></div>
+  <div id="spend" class="note" style="margin-top:8px"></div>
+  <button class="primary" id="review" style="width:100%;margin-top:10px" disabled>Review cost and start</button>
+  <div id="confirm" hidden>
+    <p id="ctext"></p>
+    <div class="row"><button class="primary" id="go">Start the run</button><button id="cancel">Cancel</button></div>
+  </div>
+  <div id="gmsg"></div>
+  <p class="note">The result is the raw model from Rodin. Rigging and moves (characters) or the wheel split and paint classes (vehicles) are the Blender finish step, which still runs through Claude.</p>
+</div>
+</div>
+
+<link rel="stylesheet" href="/mf-mobile.css"><script src="/mf-mobile.js" defer></script><script src="/mf-shell.js" defer></script>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+// ---------- viewer ----------
+const view = $('view');
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(Math.min(devicePixelRatio, 2)); view.prepend(R.domElement);
+R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); const bg = () => { scene.background = new THREE.Color(css('--view') || '#e3eaf3'); }; bg(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', bg);
+scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x777766, 0.6)); const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(4, 8, 5); scene.add(sun);
+const cam = new THREE.PerspectiveCamera(35, 4 / 3, 0.01, 200); const ctl = new OrbitControls(cam, R.domElement); ctl.enableDamping = true; ctl.autoRotate = true; ctl.autoRotateSpeed = 1.2;
+const grid = new THREE.GridHelper(10, 20, 0x888888, 0xbbbbbb); grid.material.opacity = .35; grid.material.transparent = true; scene.add(grid);
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+let shown = null, mixer = null, action = null; const cache = {}, clock = new THREE.Clock();
+// skinned meshes (Recon) only report their true size once the skeleton has been posed
+function boxOf(obj) { obj.updateMatrixWorld(true); obj.traverse(o => { if (o.isSkinnedMesh) o.skeleton.update(); }); return new THREE.Box3().setFromObject(obj); }
+function frame(obj) {
+  const b = boxOf(obj), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
+  const d = Math.max(s.x, s.y, s.z) * 1.7 * Math.max(1, (4 / 3) / cam.aspect);
+  ctl.target.copy(c); cam.position.set(c.x + d * .75, c.y + d * .35, c.z + d * .9); cam.near = d / 200; cam.far = d * 30; cam.updateProjectionMatrix();
+  grid.position.y = b.min.y; grid.scale.setScalar(Math.max(0.2, d / 6));
+}
+window.__mfView = { camera: cam, controls: ctl, baseAspect: 4 / 3, reset: () => shown && frame(shown) }; // phone controls (mf-mobile.js)
+window.__mfview = { camera: cam, controls: ctl };
+function size() { const w = view.clientWidth, h = view.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+new ResizeObserver(size).observe(view); size();
+(function loop() { const dt = clock.getDelta(); if (mixer) mixer.update(dt); ctl.update(); R.render(scene, cam); requestAnimationFrame(loop); })();
+
+async function loadModel(url) {
+  if (cache[url]) return cache[url];
+  const r = await fetch(url); if (!r.ok) throw new Error('could not load the model (' + r.status + ')');
+  const g = await loader.parseAsync(await r.arrayBuffer(), '');
+  g.scene.traverse(o => { if (o.isMesh && o.geometry && !o.geometry.attributes.normal) o.geometry.computeVertexNormals(); }); // phones light normal-less meshes black
+  // put the model on the ground at the centre (AI models arrive at any offset)
+  const b = boxOf(g.scene), c = b.getCenter(new THREE.Vector3()); g.scene.position.set(-c.x, -b.min.y, -c.z);
+  const holder = new THREE.Group(); holder.add(g.scene); g.holder = holder;
+  return cache[url] = g;
+}
+function playMove(g, name) {
+  if (action) action.stop();
+  const clip = g.animations.find(a => a.name === name); if (!clip) return;
+  action = mixer.clipAction(clip); action.reset().play();
+  document.querySelectorAll('#moves button').forEach(b => b.classList.toggle('on', b.dataset.m === name));
+}
+let sel = null;
+async function show(item) {
+  sel = item; document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === item.key));
+  $('badge').textContent = item.title; renderDetails(item);
+  if (!item.glb) { if (shown) scene.remove(shown); shown = null; $('moves').hidden = true; return; }
+  $('loading').hidden = false; $('loading').textContent = 'Loading ' + item.title + '…';
+  try {
+    const g = await loadModel(item.glb); if (sel !== item) return;
+    if (shown) scene.remove(shown); shown = g.holder; scene.add(shown);
+    mixer = g.animations.length ? new THREE.AnimationMixer(g.scene) : null; action = null;
+    const moves = $('moves');
+    if (g.animations.length) {
+      moves.innerHTML = '<span class="note">Moves:</span> ' + g.animations.map(a => `<button data-m="${esc(a.name)}">${esc(a.name[0].toUpperCase() + a.name.slice(1))}</button>`).join('') + '<button data-m="">Stand</button>';
+      moves.hidden = false; moves.onclick = e => { const m = e.target.dataset?.m; if (m === undefined) return; if (m === '') { mixer.stopAllAction(); action = null; g.scene.traverse(o => { if (o.isSkinnedMesh) o.skeleton.pose(); }); moves.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === '')); } else playMove(g, m); };
+      playMove(g, g.animations.some(a => a.name === 'idle') ? 'idle' : g.animations[0].name);
+    } else moves.hidden = true;
+    frame(shown); $('loading').hidden = true;
+  } catch (e) { $('loading').textContent = e.message; }
+}
+function renderDetails(it) {
+  const checks = (it.checks || []).map(([n, ok]) => `<li><span class="${ok === true ? 'ok' : ok === false ? 'bad' : 'warn'}">${ok === true ? '✓ Pass' : ok === false ? '✕ Fail' : '… Waiting'}</span> · ${esc(n)}</li>`).join('');
+  $('details').innerHTML = `<h2 style="margin-top:12px">${esc(it.title)}</h2><p style="margin:0 0 6px">${esc(it.summary || '')}</p>` +
+    (it.source ? `<p class="note" style="margin:0 0 6px">${esc(it.source)}</p>` : '') +
+    (checks ? `<b>Checks</b><ul class="checks">${checks}</ul>` : '') +
+    (it.photos?.length ? `<div class="pics">${it.photos.map(p => `<img alt="" src="${esc(p)}">`).join('')}</div>` : '') +
+    (it.glb ? `<div class="row"><a href="${esc(it.glb)}" download="${esc(it.key)}.glb"><button>Download GLB</button></a></div>` : '');
+}
+
+// ---------- lists ----------
+let LIB = [], JOBS = [], QUOTE = null;
+const itemHtml = it => `<div class="item" data-key="${esc(it.key)}">${it.thumb ? `<img alt="" src="${esc(it.thumb)}">` : '<div class="ph">3D</div>'}<div><b>${esc(it.title)}</b><small>${esc(it.sub)}</small>${it.tag ? `<span class="tag ${it.tagCls}">${esc(it.tag)}</span>` : ''}</div></div>`;
+function bindList(el, items) { el.onclick = e => { const k = e.target.closest('.item')?.dataset.key; const it = items.find(x => x.key === k); if (it) show(it); }; }
+const STATUS = { starting: ['Starting', 'warn'], processing: ['Making the model', 'warn'], succeeded: ['Ready', 'ok'], failed: ['Failed, not usable', 'bad'], canceled: ['Canceled', 'bad'] };
+function jobItem(j) {
+  const [t, c] = STATUS[j.status] || [j.status, 'warn'];
+  return { key: 'job-' + j.id, title: j.name, sub: `${j.kind} · ${new Date(j.created).toLocaleString()}`, tag: t, tagCls: c, thumb: j.images?.[0], glb: j.status === 'succeeded' ? j.model : null,
+    photos: j.images, summary: j.status === 'succeeded' ? 'Raw model from Rodin Gen-2, made from your pictures. Hidden sides are predicted, not measured.' : j.error ? 'This run did not finish: ' + j.error : 'Rodin is still making this model. It usually takes a few minutes; this list updates by itself.',
+    checks: j.status === 'succeeded' ? [['Model file received (' + (j.bytes ? (j.bytes / 1048576).toFixed(1) + ' MB' : '') + ')', true], ['Blender finish for the game (rig and moves, or wheels and paint)', null], ['Owner look review', null]] : [] };
+}
+async function loadLib() {
+  const d = await (await fetch('library.json')).json();
+  LIB = d.models.map(m => ({ ...m, key: m.id, sub: `${m.kind} · ${m.date}`, glb: m.glb, tag: m.checks.every(c => c[1] !== false) ? 'Checks pass' : 'Check failed', tagCls: m.checks.every(c => c[1] !== false) ? 'ok' : 'bad' }));
+  $('lib').innerHTML = LIB.map(itemHtml).join(''); bindList($('lib'), LIB);
+  const want = new URLSearchParams(location.search).get('m'); show(LIB.find(x => x.key === want) || LIB[0]);
+}
+let pollT = null;
+async function loadJobs() {
+  try {
+    const r = await fetch('/api/gen/jobs'); if (r.status === 401) { location.href = '/login'; return; }
+    const d = await r.json(); QUOTE = d.quote; JOBS = d.jobs.map(jobItem); spendLine();
+    $('made').innerHTML = JOBS.length ? JOBS.map(itemHtml).join('') : '<span class="note">Nothing yet. Use Make a 3D model below.</span>'; bindList($('made'), JOBS);
+    if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === sel.key));
+    if (sel?.key?.startsWith('job-')) { const now = JOBS.find(x => x.key === sel.key); if (now && (now.glb !== sel.glb || now.tag !== sel.tag)) show(now); }
+    clearTimeout(pollT); if (d.jobs.some(j => j.status === 'starting' || j.status === 'processing')) pollT = setTimeout(loadJobs, 8000);
+  } catch { $('made').innerHTML = '<span class="note">Could not load the list.</span>'; }
+}
+
+// ---------- make a 3D model ----------
+let kind = 'character', picked = [];
+$('kinds').onclick = e => { const k = e.target.dataset?.k; if (!k) return; kind = k; $('kinds').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); hideConfirm(); };
+function spendLine() {
+  if (!QUOTE) return;
+  const q = QUOTE; let t = `Each run costs about $${q.est.toFixed(2)}. Spent so far $${q.spent.toFixed(2)} of your $${q.cap.toFixed(2)} cap ($${q.remaining.toFixed(2)} left).`;
+  if (!q.allowed) t += ' The cap is reached, so new runs are blocked.';
+  if (!q.token_set) t += ' The Replicate key is not set on the ModelForge server yet, so runs cannot start.';
+  $('spend').innerHTML = `<span class="${q.allowed && q.token_set ? '' : 'bad'}">${esc(t)}</span>`;
+  $('review').disabled = !picked.length || !q.allowed || !q.token_set;
+}
+async function toJpeg(file) {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null);
+  if (!bmp) throw new Error(file.name + ' could not be read as a picture');
+  const k = Math.min(1, 1024 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.9);
+}
+$('gfile').onchange = async e => {
+  const files = [...e.target.files].slice(0, 5); hideConfirm(); $('gmsg').textContent = '';
+  if (e.target.files.length > 5) $('gmsg').textContent = 'Only the first 5 pictures are used.';
+  try { picked = []; for (const f of files) picked.push(await toJpeg(f)); } catch (err) { picked = []; $('gmsg').innerHTML = `<span class="bad">${esc(err.message)}</span>`; }
+  $('chosen').innerHTML = picked.map(d => `<img alt="" src="${d}">`).join(''); spendLine(); e.target.value = '';
+};
+function hideConfirm() { $('confirm').hidden = true; }
+$('review').onclick = async () => {
+  QUOTE = await (await fetch('/api/gen/quote')).json(); spendLine(); if ($('review').disabled) return;
+  const q = QUOTE;
+  $('ctext').innerHTML = `Start a Rodin Gen-2 run on ${picked.length} picture${picked.length > 1 ? 's' : ''} as a <b>${esc(kind)}</b>?<br>This charges about <b>$${q.est.toFixed(2)}</b> to your Replicate account. After it, spend so far will be $${(q.spent + q.est).toFixed(2)} of your $${q.cap.toFixed(2)} cap.`;
+  $('confirm').hidden = false; $('confirm').scrollIntoView({ block: 'nearest' });
+};
+$('cancel').onclick = hideConfirm;
+$('go').onclick = async () => {
+  $('go').disabled = true; $('gmsg').textContent = 'Starting…';
+  try {
+    const r = await fetch('/api/gen/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MF': '1' },
+      body: JSON.stringify({ images: picked, kind, name: $('gname').value, prompt: $('gprompt').value, confirm: { est: QUOTE.est, spent: QUOTE.spent } }) });
+    const d = await r.json(); if (d.quote) { QUOTE = d.quote; spendLine(); }
+    if (!r.ok) { $('gmsg').innerHTML = `<span class="bad">${esc(d.error || 'Could not start')}</span>`; return; }
+    $('gmsg').innerHTML = '<span class="ok">Started. It shows under Made on this screen and opens when ready.</span>';
+    picked = []; $('chosen').innerHTML = ''; hideConfirm(); spendLine(); await loadJobs(); const it = JOBS.find(x => x.key === 'job-' + d.job.id); if (it) show(it);
+  } catch { $('gmsg').innerHTML = '<span class="bad">Could not reach ModelForge. Nothing was started.</span>'; }
+  finally { $('go').disabled = false; }
+};
+
+await loadLib(); loadJobs();
+</script>
+</body></html>
