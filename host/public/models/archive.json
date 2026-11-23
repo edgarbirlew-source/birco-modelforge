@@ -2,6 +2,15 @@
  "_doc": "Models taken out of the ModelForge library and tool pickers on 2026-11-23 because they were rejected, replaced by a newer version or never finished. Nothing was deleted: every file is still on the server and opens from /models/?view=archive. Delete for good only with Edgar's yes.",
  "models": [
   {
+   "id": "chip_v2",
+   "title": "Chip v2",
+   "note": "Eyes fixed",
+   "category": "characters",
+   "from": "Models",
+   "why": "Replaced by v3: v2 had two tails, one on each side of his lower back (Edgar 2026-11-23)",
+   "glb": "/models/data/chip_v2.glb"
+  },
+  {
    "id": "ccc_supercar_v7",
    "title": "Cross Country Chaos supercar v7",
    "note": "Full paint on every body panel",

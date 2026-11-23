@@ -1,7 +1,7 @@
 # Perceptifx model gate (synced copy)
 
 Copied from Perceptifx `models/` (repository edgarbirlew-source/Perceptifx). Do not edit here: change it in Perceptifx,
-then sync. Source: Perceptifx PR #51 (model QC), #52, and the PFX-M09 + repair-orders PR. Rules: `rules/model-rules.json` (made from Edgar's verdicts).
+then sync. Source: Perceptifx PR #51 (model QC), #52, the PFX-M09 + repair-orders PR, and #54 (PFX-M10 no doubled body parts). Rules: `rules/model-rules.json` (made from Edgar's verdicts).
 
 publish-check job `perceptifx-model-gate` runs `gate.py` on every library model a pull request adds or changes:
 renders, measured checks (block on failure), then the Claude + OpenAI review on perceptifx-web (advisory; findings

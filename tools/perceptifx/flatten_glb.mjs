@@ -1,5 +1,5 @@
 // Perceptifx model QC, step 1: read any GLB ModelForge ships (meshopt, quantized, webp, skinned) and write a flat
-// copy the Python checks can read: world-space triangles per primitive, UVs, material, base-colour image.
+// copy the Python checks can read: world-space triangles per primitive, UVs, material, base-colour image, skin weights.
 // Usage: node flatten_glb.mjs in.glb outdir
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
@@ -39,7 +39,8 @@ const matOut = mats.map((m, i) => {
 });
 
 const prims = [];
-const bufs = { pos: [], nrm: [], uv: [] };
+const bufs = { pos: [], nrm: [], uv: [], jnt: [], wgt: [] };
+const jointNames = []; const jointIx = new Map(); // skin joints by node name, for the character checks (PFX-M10 doubled body parts)
 let vcount = 0;
 for (const scene of root.listScenes()) {
   scene.traverse((node) => {
@@ -54,20 +55,24 @@ for (const scene of root.listScenes()) {
       if (p.getMode() !== 4) continue; // triangles only
       const P = p.getAttribute('POSITION'); if (!P) continue;
       const N = p.getAttribute('NORMAL'); const T = p.getAttribute('TEXCOORD_0');
+      const J = p.getAttribute('JOINTS_0'), Wt = p.getAttribute('WEIGHTS_0'), skin = node.getSkin ? node.getSkin() : null;
+      const jmap = skin ? skin.listJoints().map((j) => { const nm = j.getName() || ''; if (!jointIx.has(nm)) { jointIx.set(nm, jointNames.length); jointNames.push(nm); } return jointIx.get(nm); }) : [];
       const idx = p.getIndices();
       const n = P.getCount();
       const tri = idx ? Array.from({ length: idx.getCount() }, (_, k) => idx.getScalar(k)) : Array.from({ length: n }, (_, k) => k);
       const pos = new Float32Array(n * 3), nrm = new Float32Array(n * 3), uv = new Float32Array(n * 2);
-      const e3 = [0, 0, 0], e2 = [0, 0];
+      const jnt = new Uint16Array(n * 4), wgt = new Float32Array(n * 4);
+      const e3 = [0, 0, 0], e2 = [0, 0], e4 = [0, 0, 0, 0], f4 = [0, 0, 0, 0];
       for (let k = 0; k < n; k++) {
         const w = mul(W, P.getElement(k, e3)); pos.set(w, k * 3);
         if (N) { const d = mulDir(W, N.getElement(k, e3)); const l = Math.hypot(...d) || 1; nrm.set([d[0]/l, d[1]/l, d[2]/l], k * 3); }
         if (T) uv.set(T.getElement(k, e2), k * 2);
+        if (J && Wt && jmap.length) { J.getElement(k, e4); Wt.getElement(k, f4); for (let c = 0; c < 4; c++) { jnt[k * 4 + c] = jmap[e4[c]] ?? 0; wgt[k * 4 + c] = f4[c]; } }
       }
       const ix = new Uint32Array(tri.map((v) => v + vcount));
       prims.push({ node: label || '', mesh: mesh.getName() || '', material: p.getMaterial() ? mats.indexOf(p.getMaterial()) : -1,
                    tris: ix.length / 3, has_normals: !!N, has_uv: !!T, first_index: 0 });
-      bufs.pos.push(pos); bufs.nrm.push(nrm); bufs.uv.push(uv); prims[prims.length - 1]._ix = ix;
+      bufs.pos.push(pos); bufs.nrm.push(nrm); bufs.uv.push(uv); bufs.jnt.push(jnt); bufs.wgt.push(wgt); prims[prims.length - 1]._ix = ix;
       vcount += n;
     }
   });
@@ -76,6 +81,8 @@ const cat = (arrs, T) => { const len = arrs.reduce((a, b) => a + b.length, 0); c
 fs.writeFileSync(path.join(outdir, 'pos.f32'), Buffer.from(cat(bufs.pos, Float32Array).buffer));
 fs.writeFileSync(path.join(outdir, 'nrm.f32'), Buffer.from(cat(bufs.nrm, Float32Array).buffer));
 fs.writeFileSync(path.join(outdir, 'uv.f32'), Buffer.from(cat(bufs.uv, Float32Array).buffer));
+fs.writeFileSync(path.join(outdir, 'jnt.u16'), Buffer.from(cat(bufs.jnt, Uint16Array).buffer));
+fs.writeFileSync(path.join(outdir, 'wgt.f32'), Buffer.from(cat(bufs.wgt, Float32Array).buffer));
 let off = 0; for (const p of prims) { p.first_index = off; off += p._ix.length; }
 fs.writeFileSync(path.join(outdir, 'idx.u32'), Buffer.from(cat(prims.map((p) => p._ix), Uint32Array).buffer));
 for (const p of prims) delete p._ix;
@@ -84,5 +91,5 @@ const nodes = root.listNodes().map((n) => n.getName());
 const skins = root.listSkins().length;
 fs.writeFileSync(path.join(outdir, 'model.json'), JSON.stringify({
   source: path.basename(inp), bytes: fs.statSync(inp).size, extensions: root.listExtensionsUsed().map((e) => e.extensionName),
-  materials: matOut, primitives: prims, vertices: vcount, animations: anims, nodes, skins }, null, 1));
+  materials: matOut, primitives: prims, vertices: vcount, animations: anims, nodes, skins, joints: jointNames }, null, 1));
 console.log(`flattened ${path.basename(inp)}: ${prims.length} primitives, ${vcount} vertices, ${off / 3} triangles`);

@@ -1,225 +1,253 @@
 {
-  "version": "model-rules 2026-11-23.2",
-  "about": "Rules Perceptifx runs on every ModelForge model before it goes live. Each rule comes from one of Edgar's verdicts. status active = enforced; candidate = waiting for Edgar's yes. severity block = fails the publish gate; warn = reported only.",
-  "rules": [
-    {
-      "id": "PFX-M01",
-      "title": "Clean mesh",
-      "applies_to": [
-        "all"
-      ],
-      "from": {
-        "date": "2026-11-18",
-        "model": "ModelForge batch",
-        "verdict": "reject",
-        "words": "pretty bad"
-      },
-      "check": {
-        "id": "mesh_integrity",
-        "params": {
-          "max_degenerate_share": 0.01,
-          "max_edge_share": 0.25,
-          "max_long_edge_share": 0.002,
-          "max_tris": {
-            "vehicle": 400000,
-            "character": 300000,
-            "prop": 200000
-          }
-        }
-      },
-      "severity": "block",
-      "status": "active"
-    },
-    {
-      "id": "PFX-M02",
-      "title": "Paint, glass and tyres are separate parts; 4 wheels",
-      "applies_to": [
-        "vehicle"
-      ],
-      "from": {
-        "date": "2026-11-23",
-        "model": "ccc_supercar",
-        "verdict": "rule",
-        "words": "glass, tyres and lights stay unpainted",
-        "exact_words": false
-      },
-      "check": {
-        "id": "parts_present",
-        "params": {
-          "need": [
-            "glass",
-            "tyre|tire|rubber"
-          ]
-        }
-      },
-      "severity": "block",
-      "status": "active"
-    },
-    {
-      "id": "PFX-M03",
-      "title": "Smooth realistic paint, no colored-pencil look",
-      "applies_to": [
-        "vehicle"
-      ],
-      "from": {
-        "date": "2026-11-23",
-        "model": "ccc_supercar v5",
-        "verdict": "reject",
-        "words": "looks like a sketch and colored in with colored pencils"
-      },
-      "check": {
-        "id": "paint_texture_smooth",
-        "params": {
-          "max_stroke_share": 0.03,
-          "max_hf_energy": 0.015
-        }
-      },
-      "severity": "block",
-      "status": "active"
-    },
-    {
-      "id": "PFX-M04",
-      "title": "Every body panel takes paint",
-      "applies_to": [
-        "vehicle"
-      ],
-      "from": {
-        "date": "2026-11-23",
-        "model": "ccc_supercar v6",
-        "verdict": "reject",
-        "words": "missed paint areas"
-      },
-      "check": {
-        "id": "paint_coverage",
-        "params": {
-          "max_unpainted_share": 0.05,
-          "max_dark_in_paint": 0.02,
-          "dark_lum": 0.3,
-          "min_facing": 0.35,
-          "ignore_px": 2,
-          "include_top": true
-        }
-      },
-      "severity": "block",
-      "status": "active"
-    },
-    {
-      "id": "PFX-M05",
-      "title": "Glass, tyres and lights never take paint",
-      "applies_to": [
-        "vehicle"
-      ],
-      "from": {
-        "date": "2026-11-23",
-        "model": "ccc_supercar",
-        "verdict": "rule",
-        "words": "glass, tyres and lights stay unpainted",
-        "exact_words": false
-      },
-      "check": {
-        "id": "never_paint_untouched",
-        "params": {
-          "max_changed_share": 0.02
-        }
-      },
-      "severity": "block",
-      "status": "active"
-    },
-    {
-      "id": "PFX-M06",
-      "title": "No smeared or blotchy textures",
-      "applies_to": [
-        "all"
-      ],
-      "from": {
-        "date": "2026-11-22",
-        "model": "ModelForge textures",
-        "verdict": "reject",
-        "words": "smeared, blotchy textures",
-        "exact_words": false
-      },
-      "check": {
-        "id": "texture_blotch",
-        "params": {
-          "max_blotch": {
-            "vehicle": 0.04,
-            "character": 0.09,
-            "prop": 0.08
-          }
-        }
-      },
-      "severity": "block",
-      "status": "active"
-    },
-    {
-      "id": "PFX-M09",
-      "title": "No old paint colour left on the body",
-      "applies_to": [
-        "vehicle"
-      ],
-      "from": {
-        "date": "2026-11-23",
-        "model": "ccc_supercar v7",
-        "verdict": "reject",
-        "words": "Add the check",
-        "exact_words": true,
-        "note": "Edgar chose to add a measured check after the Claude reviewer flagged blue patches along v7's panel edges"
-      },
-      "check": {
-        "id": "leftover_paint_color",
-        "params": {
-          "max_share": 0.01,
-          "hue_window": 35,
-          "min_sat": 0.3,
-          "sat_frac": 0.6,
-          "min_val": 0.06
-        }
-      },
-      "severity": "block",
-      "status": "active"
-    },
-    {
-      "id": "PFX-M07",
-      "title": "Overall look is game quality (AI look review)",
-      "applies_to": [
-        "all"
-      ],
-      "from": {
-        "date": "2026-11-18",
-        "model": "ModelForge batch",
-        "verdict": "reject",
-        "words": "pretty bad"
-      },
-      "check": {
-        "id": "ai_look_review",
-        "params": {
-          "question": "Would this pass as a finished asset in a modern mobile game? Name anything that looks broken, sketchy, smeared or unfinished."
-        }
-      },
-      "severity": "warn",
-      "status": "active"
-    },
-    {
-      "id": "PFX-M08",
-      "title": "Character heads keep their shape",
-      "applies_to": [
-        "character"
-      ],
-      "from": {
-        "date": "2026-11",
-        "model": "Recon characters",
-        "verdict": "reject",
-        "words": "head deformation",
-        "exact_words": false
-      },
-      "check": {
-        "id": "ai_look_review",
-        "params": {
-          "question": "Is the head misshapen, dented, stretched or melted anywhere?"
-        }
-      },
-      "severity": "warn",
-      "status": "active"
+ "version": "model-rules 2026-11-23.3",
+ "about": "Rules Perceptifx runs on every ModelForge model before it goes live. Each rule comes from one of Edgar's verdicts. status active = enforced; candidate = waiting for Edgar's yes. severity block = fails the publish gate; warn = reported only.",
+ "rules": [
+  {
+   "id": "PFX-M01",
+   "title": "Clean mesh",
+   "applies_to": [
+    "all"
+   ],
+   "from": {
+    "date": "2026-11-18",
+    "model": "ModelForge batch",
+    "verdict": "reject",
+    "words": "pretty bad"
+   },
+   "check": {
+    "id": "mesh_integrity",
+    "params": {
+     "max_degenerate_share": 0.01,
+     "max_edge_share": 0.25,
+     "max_long_edge_share": 0.002,
+     "max_tris": {
+      "vehicle": 400000,
+      "character": 300000,
+      "prop": 200000
+     }
     }
-  ]
+   },
+   "severity": "block",
+   "status": "active"
+  },
+  {
+   "id": "PFX-M02",
+   "title": "Paint, glass and tyres are separate parts; 4 wheels",
+   "applies_to": [
+    "vehicle"
+   ],
+   "from": {
+    "date": "2026-11-23",
+    "model": "ccc_supercar",
+    "verdict": "rule",
+    "words": "glass, tyres and lights stay unpainted",
+    "exact_words": false
+   },
+   "check": {
+    "id": "parts_present",
+    "params": {
+     "need": [
+      "glass",
+      "tyre|tire|rubber"
+     ]
+    }
+   },
+   "severity": "block",
+   "status": "active"
+  },
+  {
+   "id": "PFX-M03",
+   "title": "Smooth realistic paint, no colored-pencil look",
+   "applies_to": [
+    "vehicle"
+   ],
+   "from": {
+    "date": "2026-11-23",
+    "model": "ccc_supercar v5",
+    "verdict": "reject",
+    "words": "looks like a sketch and colored in with colored pencils"
+   },
+   "check": {
+    "id": "paint_texture_smooth",
+    "params": {
+     "max_stroke_share": 0.03,
+     "max_hf_energy": 0.015
+    }
+   },
+   "severity": "block",
+   "status": "active"
+  },
+  {
+   "id": "PFX-M04",
+   "title": "Every body panel takes paint",
+   "applies_to": [
+    "vehicle"
+   ],
+   "from": {
+    "date": "2026-11-23",
+    "model": "ccc_supercar v6",
+    "verdict": "reject",
+    "words": "missed paint areas"
+   },
+   "check": {
+    "id": "paint_coverage",
+    "params": {
+     "max_unpainted_share": 0.05,
+     "max_dark_in_paint": 0.02,
+     "dark_lum": 0.3,
+     "min_facing": 0.35,
+     "ignore_px": 2,
+     "include_top": true
+    }
+   },
+   "severity": "block",
+   "status": "active"
+  },
+  {
+   "id": "PFX-M05",
+   "title": "Glass, tyres and lights never take paint",
+   "applies_to": [
+    "vehicle"
+   ],
+   "from": {
+    "date": "2026-11-23",
+    "model": "ccc_supercar",
+    "verdict": "rule",
+    "words": "glass, tyres and lights stay unpainted",
+    "exact_words": false
+   },
+   "check": {
+    "id": "never_paint_untouched",
+    "params": {
+     "max_changed_share": 0.02
+    }
+   },
+   "severity": "block",
+   "status": "active"
+  },
+  {
+   "id": "PFX-M06",
+   "title": "No smeared or blotchy textures",
+   "applies_to": [
+    "all"
+   ],
+   "from": {
+    "date": "2026-11-22",
+    "model": "ModelForge textures",
+    "verdict": "reject",
+    "words": "smeared, blotchy textures",
+    "exact_words": false
+   },
+   "check": {
+    "id": "texture_blotch",
+    "params": {
+     "max_blotch": {
+      "vehicle": 0.04,
+      "character": 0.09,
+      "prop": 0.08
+     }
+    }
+   },
+   "severity": "block",
+   "status": "active"
+  },
+  {
+   "id": "PFX-M09",
+   "title": "No old paint colour left on the body",
+   "applies_to": [
+    "vehicle"
+   ],
+   "from": {
+    "date": "2026-11-23",
+    "model": "ccc_supercar v7",
+    "verdict": "reject",
+    "words": "Add the check",
+    "exact_words": true,
+    "note": "Edgar chose to add a measured check after the Claude reviewer flagged blue patches along v7's panel edges"
+   },
+   "check": {
+    "id": "leftover_paint_color",
+    "params": {
+     "max_share": 0.01,
+     "hue_window": 35,
+     "min_sat": 0.3,
+     "sat_frac": 0.6,
+     "min_val": 0.06
+    }
+   },
+   "severity": "block",
+   "status": "active"
+  },
+  {
+   "id": "PFX-M07",
+   "title": "Overall look is game quality (AI look review)",
+   "applies_to": [
+    "all"
+   ],
+   "from": {
+    "date": "2026-11-18",
+    "model": "ModelForge batch",
+    "verdict": "reject",
+    "words": "pretty bad"
+   },
+   "check": {
+    "id": "ai_look_review",
+    "params": {
+     "question": "Would this pass as a finished asset in a modern mobile game? Name anything that looks broken, sketchy, smeared or unfinished."
+    }
+   },
+   "severity": "warn",
+   "status": "active"
+  },
+  {
+   "id": "PFX-M08",
+   "title": "Character heads keep their shape",
+   "applies_to": [
+    "character"
+   ],
+   "from": {
+    "date": "2026-11",
+    "model": "Recon characters",
+    "verdict": "reject",
+    "words": "head deformation",
+    "exact_words": false
+   },
+   "check": {
+    "id": "ai_look_review",
+    "params": {
+     "question": "Is the head misshapen, dented, stretched or melted anywhere?"
+    }
+   },
+   "severity": "warn",
+   "status": "active"
+  },
+  {
+   "id": "PFX-M10",
+   "title": "No doubled body parts",
+   "applies_to": [
+    "character"
+   ],
+   "from": {
+    "date": "2026-11-23",
+    "model": "Chip v2 (Recon characters)",
+    "verdict": "reject",
+    "words": "In the 3d model of chip, he has two tails",
+    "exact_words": true
+   },
+   "check": {
+    "id": "no_doubled_parts",
+    "params": {
+     "min_weight": 0.5,
+     "min_verts": 30,
+     "min_side_share": 0.15,
+     "mirror_tol": 0.35,
+     "height_tol": 0.15,
+     "weld": 1e-05,
+     "skip": []
+    }
+   },
+   "severity": "block",
+   "status": "active"
+  }
+ ]
 }
