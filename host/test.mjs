@@ -124,7 +124,15 @@ try {
     r2 = await fetch(base + '/models/data/recon_v4.glb', { headers: { cookie, 'if-none-match': tag } }); ok(r2.status === 304, 'unchanged model is not downloaded again (304)');
     r2 = await fetch(base + '/models/', { headers: { cookie, 'if-none-match': '"stale"' } }); ok(r2.status === 200, 'changed page is sent in full');
     const sw = await (await fetch(base + '/sw.js', { headers: { cookie } })).text();
-    ok(sw.includes("CACHE = 'mf-v3'") && sw.includes('e.respondWith(fetch(r)') && sw.includes('caches.delete') && sw.includes('skipWaiting') && sw.includes('clients.claim'), 'service worker is network first, clears old caches and takes over at once'); }
+    ok(sw.includes("CACHE = 'mf-v4'") && sw.includes("cache: 'no-cache'") && sw.includes('e.respondWith(fetch(net)') && sw.includes('caches.delete') && sw.includes('skipWaiting') && sw.includes('clients.claim'), 'service worker is network first, clears old caches and takes over at once'); }
+  // 2026-11-23 phone fix: a day-cached library.json without categories stopped the page; lists now revalidate and errors are reported
+  { const mh = await (await fetch(base + '/models/', { headers: { cookie } })).text();
+    ok(mh.includes("getJSON('library.json')") && mh.includes("fetch(u, { cache: 'no-cache' })") && mh.includes('DEFAULT_CATS') && mh.includes('/api/client-log'), 'models page: lists revalidate, old lists without categories still work, errors are reported');
+    let r2 = await fetch(base + '/api/client-log', { method: 'POST', headers: { cookie, 'X-MF': '1' }, body: '{"msg":"test"}' }); ok(r2.status === 200, 'client error report accepted when signed in');
+    r2 = await fetch(base + '/api/client-log', { method: 'POST', headers: { 'X-MF': '1' }, body: '{}' }); ok(r2.status === 401, 'client error report needs sign-in');
+    r2 = await fetch(base + '/api/client-log', { method: 'POST', headers: { cookie }, body: '{}' }); ok(r2.status === 403, 'client error report needs the app header');
+    r2 = await fetch(base + '/api/client-log', { method: 'POST', headers: { cookie, 'X-MF': '1' }, body: 'x'.repeat(5000) }); ok(r2.status === 413, 'client error report is size-capped');
+    r2 = await fetch(base + '/models/library.json', { headers: { cookie } }); ok(r2.headers.get('cache-control') === 'no-cache', 'library list is never kept by the phone'); }
   { const lib = await (await fetch(base + '/models/library.json', { headers: { cookie } })).json(); ok(lib.models.map(m => m.id).join() === 'recon_v4,ccc_supercar' && lib.models.every(m => m.checks.every(c => c[1] !== false)), 'library lists Recon v4 and the supercar, no failed checks'); }
   r = await fetch(base + '/api/gen/quote', { headers: { cookie } }); { const q = await r.json(); ok(r.ok && q.est === 0.8 && q.cap === 10 && q.spent === 1.6 && q.token_set === false, 'quote: $0.80 a run, $1.60 prior spend, $10 cap, no key'); }
   const jpg = 'data:image/jpeg;base64,' + Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(200)]).toString('base64');
