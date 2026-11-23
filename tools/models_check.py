@@ -47,6 +47,20 @@ def main():
             if bad: fails.append(f"{m['id']}: extensions the game does not load: {sorted(bad)}")
             if len(b) > 15 * 1024 * 1024: fails.append(f"{m['id']}: over 15 MB")
         print(('PASS ' if not [f for f in fails if f.startswith(m['id'] + ':')] else 'FAIL ') + m['id'], f'{len(b):,} bytes')
+    # categories: every library model sits in a known category
+    cats = {c['id'] for c in lib.get('categories', [])}
+    for m in lib['models']:
+        if m.get('category') not in cats: fails.append(f"{m['id']}: category {m.get('category')!r} is not one of {sorted(cats)}")
+    # archive: hidden list of old models; every file is kept, none is also in the library or back in the workbench picker
+    arch = json.load(open(os.path.join(LIB, 'archive.json')))['models']
+    pub = os.path.join(ROOT, 'host', 'public')
+    picker = open(os.path.join(pub, 'workbench', 'index.html')).read()
+    for a in arch:
+        if not os.path.isfile(os.path.join(pub, a['glb'].lstrip('/'))): fails.append(f"archive {a['id']}: {a['glb']} missing (archived files are kept, not deleted)")
+        if a.get('category') not in cats: fails.append(f"archive {a['id']}: unknown category {a.get('category')!r}")
+        if a['id'] in {m['id'] for m in lib['models']}: fails.append(f"archive {a['id']}: also in the library")
+        if a['id'].startswith('wb_') and f'<option value="{a["id"][3:]}">' in picker: fails.append(f"archive {a['id']}: still listed in the workbench picker")
+    print(f'{len(arch)} archived models, all files kept')
     for f in fails: print('BLOCK', f)
     print(f"{len(lib['models'])} models, {len(fails)} blocking problems")
     sys.exit(1 if fails else 0)

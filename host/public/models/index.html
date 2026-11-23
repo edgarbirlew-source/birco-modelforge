@@ -12,6 +12,7 @@ h1{font-size:24px;margin:4px 0 2px}h2{font-size:18px;margin:0 0 8px}.sub{color:v
 #view canvas{display:block;width:100%;height:100%}
 #badge{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:6px;font-size:13px;pointer-events:none}
 #loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none}
+#loading[hidden]{display:none}
 .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
 button{font:inherit;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;cursor:pointer}
 button.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -36,6 +37,10 @@ textarea{min-height:60px}
 #confirm p{margin:0 0 8px}
 #gmsg{margin-top:8px;font-size:14px}
 .note{font-size:13px;color:var(--mute)}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:0 0 10px;-webkit-overflow-scrolling:touch}
+.cats button{flex:0 0 auto;min-height:44px;white-space:nowrap}
+.cats button small{opacity:.8;margin-left:4px}
+.arch{display:block;margin-top:10px;font-size:13px;color:var(--mute)}
 </style></head><body>
 <div class="wrap">
 <h1>Models</h1>
@@ -47,8 +52,8 @@ textarea{min-height:60px}
   <div id="details"></div>
 </div>
 
-<div class="card"><h2>Library</h2><div class="list" id="lib"><span class="note">Loading…</span></div></div>
-<div class="card"><h2>Made on this screen</h2><div class="list" id="made"><span class="note">Loading…</span></div></div>
+<div class="card"><h2 id="libh">Library</h2><div class="cats" id="cats" role="tablist" aria-label="Categories"></div><div class="list" id="lib"><span class="note">Loading…</span></div><a class="arch" id="archlink" href="?view=archive">Archive: old, rejected and unfinished models</a></div>
+<div class="card" id="madecard"><h2>Made on this screen</h2><div class="list" id="made"><span class="note">Loading…</span></div></div>
 
 <div class="card" id="make">
   <h2>Make a 3D model</h2>
@@ -71,7 +76,7 @@ textarea{min-height:60px}
 </div>
 </div>
 
-<link rel="stylesheet" href="/mf-mobile.css"><script src="/mf-mobile.js" defer></script><script src="/mf-shell.js" defer></script>
+<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261123" defer></script><script src="/mf-shell.js?v=20261123" defer></script>
 <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -90,8 +95,10 @@ const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true
 R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene(); const bg = () => { scene.background = new THREE.Color(css('--view') || '#e3eaf3'); }; bg(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', bg);
 scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture;
-scene.add(new THREE.HemisphereLight(0xffffff, 0x777766, 0.6)); const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(4, 8, 5); scene.add(sun);
-const cam = new THREE.PerspectiveCamera(35, 4 / 3, 0.01, 200); const ctl = new OrbitControls(cam, R.domElement); ctl.enableDamping = true; ctl.autoRotate = true; ctl.autoRotateSpeed = 1.2;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 1.1)); const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(4, 8, 5); scene.add(sun);
+const rim = new THREE.DirectionalLight(0xffffff, 1.2); rim.position.set(-4, 6, -6); scene.add(rim); // back light so the far side is never black
+const cam = new THREE.PerspectiveCamera(35, 4 / 3, 0.01, 200);
+const fill = new THREE.DirectionalLight(0xffffff, 1.1); fill.position.set(0.3, 0.4, 1); cam.add(fill); scene.add(cam); // fill from the viewer's side, whichever way the model is turned const ctl = new OrbitControls(cam, R.domElement); ctl.enableDamping = true; ctl.autoRotate = true; ctl.autoRotateSpeed = 1.2;
 const grid = new THREE.GridHelper(10, 20, 0x888888, 0xbbbbbb); grid.material.opacity = .35; grid.material.transparent = true; scene.add(grid);
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 let shown = null, mixer = null, action = null; const cache = {}, clock = new THREE.Clock();
@@ -113,7 +120,8 @@ async function loadModel(url) {
   if (cache[url]) return cache[url];
   const r = await fetch(url); if (!r.ok) throw new Error('could not load the model (' + r.status + ')');
   const g = await loader.parseAsync(await r.arrayBuffer(), '');
-  g.scene.traverse(o => { if (o.isMesh && o.geometry && !o.geometry.attributes.normal) o.geometry.computeVertexNormals(); }); // phones light normal-less meshes black
+  g.scene.traverse(o => { if (o.isMesh && o.geometry && !o.geometry.attributes.normal) o.geometry.computeVertexNormals(); // phones light normal-less meshes black
+    if (o.isMesh) for (const m of [].concat(o.material)) if (m && 'envMapIntensity' in m) m.envMapIntensity = 1.6; }); // viewer only: brighter reflections so metal-flagged AI textures do not go dark
   // put the model on the ground at the centre (AI models arrive at any offset)
   const b = boxOf(g.scene), c = b.getCenter(new THREE.Vector3()); g.scene.position.set(-c.x, -b.min.y, -c.z);
   const holder = new THREE.Group(); holder.add(g.scene); g.holder = holder;
@@ -160,23 +168,44 @@ function bindList(el, items) { el.onclick = e => { const k = e.target.closest('.
 const STATUS = { starting: ['Starting', 'warn'], processing: ['Making the model', 'warn'], succeeded: ['Ready', 'ok'], failed: ['Failed, not usable', 'bad'], canceled: ['Canceled', 'bad'] };
 function jobItem(j) {
   const [t, c] = STATUS[j.status] || [j.status, 'warn'];
-  return { key: 'job-' + j.id, title: j.name, sub: `${j.kind} · ${new Date(j.created).toLocaleString()}`, tag: t, tagCls: c, thumb: j.images?.[0], glb: j.status === 'succeeded' ? j.model : null,
+  return { key: 'job-' + j.id, category: { character: 'characters', vehicle: 'vehicles', object: 'objects' }[j.kind] || 'objects', title: j.name, sub: `${j.kind} · ${new Date(j.created).toLocaleString()}`, tag: t, tagCls: c, thumb: j.images?.[0], glb: j.status === 'succeeded' ? j.model : null,
     photos: j.images, summary: j.status === 'succeeded' ? 'Raw model from Rodin Gen-2, made from your pictures. Hidden sides are predicted, not measured.' : j.error ? 'This run did not finish: ' + j.error : 'Rodin is still making this model. It usually takes a few minutes; this list updates by itself.',
     checks: j.status === 'succeeded' ? [['Model file received (' + (j.bytes ? (j.bytes / 1048576).toFixed(1) + ' MB' : '') + ')', true], ['Blender finish for the game (rig and moves, or wheels and paint)', null], ['Owner look review', null]] : [] };
 }
+const ARCHIVE = new URLSearchParams(location.search).get('view') === 'archive';
+let CATS = [], curCat = null;
+const catOf = it => it.category || 'objects';
+function renderCats() {
+  const items = ARCHIVE ? LIB : [...LIB, ...JOBS];
+  const n = id => items.filter(x => catOf(x) === id).length;
+  if (!curCat) curCat = (CATS.find(c => n(c.id)) || CATS[0]).id;
+  $('cats').innerHTML = CATS.map(c => `<button role="tab" aria-selected="${c.id === curCat}" class="${c.id === curCat ? 'on' : ''}" data-c="${esc(c.id)}">${esc(c.label)}<small>${n(c.id)}</small></button>`).join('');
+  const list = LIB.filter(x => catOf(x) === curCat);
+  $('lib').innerHTML = list.length ? list.map(itemHtml).join('') : `<span class="note">${ARCHIVE ? 'Nothing archived here.' : 'Nothing in this category yet. Use Make a 3D model below to add one.'}</span>`;
+  bindList($('lib'), list);
+  if (!ARCHIVE) { const jobs = JOBS.filter(x => catOf(x) === curCat); $('made').innerHTML = jobs.length ? jobs.map(itemHtml).join('') : `<span class="note">${JOBS.length ? 'Nothing made in this category yet.' : 'Nothing yet. Use Make a 3D model below.'}</span>`; bindList($('made'), jobs); }
+  if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === sel.key));
+}
+$('cats').onclick = e => { const c = e.target.closest('button')?.dataset.c; if (!c) return; curCat = c; renderCats(); };
 async function loadLib() {
-  const d = await (await fetch('library.json')).json();
-  LIB = d.models.map(m => ({ ...m, key: m.id, sub: `${m.kind} · ${m.date}`, glb: m.glb, tag: m.checks.every(c => c[1] !== false) ? 'Checks pass' : 'Check failed', tagCls: m.checks.every(c => c[1] !== false) ? 'ok' : 'bad' }));
-  $('lib').innerHTML = LIB.map(itemHtml).join(''); bindList($('lib'), LIB);
-  const want = new URLSearchParams(location.search).get('m'); show(LIB.find(x => x.key === want) || LIB[0]);
+  const d = await (await fetch('library.json')).json(); CATS = d.categories;
+  if (ARCHIVE) {
+    const a = await (await fetch('archive.json')).json();
+    LIB = a.models.map(m => ({ ...m, key: m.id, sub: `${m.from} · ${m.why}`, tag: 'Archived', tagCls: 'warn', summary: m.note || m.title, source: `Archived 2026-11-23 from the ${m.from}: ${m.why}. The file is kept, not deleted.` }));
+    document.querySelector('h1').textContent = 'Archive'; $('libh').textContent = 'Archived models';
+    document.querySelector('.sub').innerHTML = 'Old, rejected and unfinished models, taken out of the library. Nothing here was deleted. <a href="/models/">Back to the library</a>';
+    $('archlink').hidden = true; $('madecard').hidden = true; $('make').hidden = true;
+  } else LIB = d.models.map(m => ({ ...m, key: m.id, sub: `${m.kind} · ${m.date}`, glb: m.glb, tag: m.checks.every(c => c[1] !== false) ? 'Checks pass' : 'Check failed', tagCls: m.checks.every(c => c[1] !== false) ? 'ok' : 'bad' }));
+  const want = new URLSearchParams(location.search).get('m'), first = LIB.find(x => x.key === want) || LIB[0];
+  if (first) curCat = catOf(first);
+  renderCats(); if (first) show(first);
 }
 let pollT = null;
 async function loadJobs() {
   try {
     const r = await fetch('/api/gen/jobs'); if (r.status === 401) { location.href = '/login'; return; }
     const d = await r.json(); QUOTE = d.quote; JOBS = d.jobs.map(jobItem); spendLine();
-    $('made').innerHTML = JOBS.length ? JOBS.map(itemHtml).join('') : '<span class="note">Nothing yet. Use Make a 3D model below.</span>'; bindList($('made'), JOBS);
-    if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === sel.key));
+    renderCats();
     if (sel?.key?.startsWith('job-')) { const now = JOBS.find(x => x.key === sel.key); if (now && (now.glb !== sel.glb || now.tag !== sel.tag)) show(now); }
     clearTimeout(pollT); if (d.jobs.some(j => j.status === 'starting' || j.status === 'processing')) pollT = setTimeout(loadJobs, 8000);
   } catch { $('made').innerHTML = '<span class="note">Could not load the list.</span>'; }
@@ -222,11 +251,11 @@ $('go').onclick = async () => {
     const d = await r.json(); if (d.quote) { QUOTE = d.quote; spendLine(); }
     if (!r.ok) { $('gmsg').innerHTML = `<span class="bad">${esc(d.error || 'Could not start')}</span>`; return; }
     $('gmsg').innerHTML = '<span class="ok">Started. It shows under Made on this screen and opens when ready.</span>';
-    picked = []; $('chosen').innerHTML = ''; hideConfirm(); spendLine(); await loadJobs(); const it = JOBS.find(x => x.key === 'job-' + d.job.id); if (it) show(it);
+    picked = []; $('chosen').innerHTML = ''; hideConfirm(); spendLine(); await loadJobs(); const it = JOBS.find(x => x.key === 'job-' + d.job.id); if (it) { curCat = catOf(it); renderCats(); show(it); }
   } catch { $('gmsg').innerHTML = '<span class="bad">Could not reach ModelForge. Nothing was started.</span>'; }
   finally { $('go').disabled = false; }
 };
 
-await loadLib(); loadJobs();
+await loadLib(); if (!ARCHIVE) loadJobs();
 </script>
 </body></html>

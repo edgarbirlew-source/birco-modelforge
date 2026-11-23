@@ -11,7 +11,6 @@
     { href: '/models/', label: 'Models', icon: '◆' },
     { href: '/workbench/', label: 'Workbench', icon: '▦' },
     { href: '/workbench/gt40.html', label: 'GT40', icon: '◈' },
-    { href: '/generator/', label: 'Generator', icon: '✦' },
     { href: '/uploads/', label: 'Uploads', icon: '⇧' },
     { href: '/status/', label: 'Status', icon: '✓' }
   ];

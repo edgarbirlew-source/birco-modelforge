@@ -1,0 +1,391 @@
+{
+ "_doc": "Models taken out of the ModelForge library and tool pickers on 2026-11-23 because they were rejected, replaced by a newer version or never finished. Nothing was deleted: every file is still on the server and opens from /models/?view=archive. Delete for good only with Edgar's yes.",
+ "models": [
+  {
+   "id": "wb_candidate_c14",
+   "title": "Candidate C14 draft",
+   "note": "Candidate C14 draft: C13 with the hood rebuilt as ONE constant cross-section extruded straight (flat top, 70.5 mm shoulder roll, straight-sided centre panel), fender tops continuing the shut line, new near-vertical headlamps under the hood front edge, scoop and louvres on flat areas only; straightness, section, gap, overlap and orphan tests pass (see report; not a release candidate)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older F-350 draft, replaced by C15",
+   "glb": "/workbench/data/candidate_c14.glb"
+  },
+  {
+   "id": "wb_candidate_c13",
+   "title": "Candidate C13 draft",
+   "note": "Candidate C13 draft: C12 with a new curve-built hood (power dome, shoulder creases, scoop and louvre inserts), new fender tops, black rear wheel-well liners and swept dually flares; old parts deleted, overlap and orphan tests pass (see report; not a release candidate)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older F-350 draft, replaced by C15",
+   "glb": "/workbench/data/candidate_c13.glb"
+  },
+  {
+   "id": "wb_candidate_c12",
+   "title": "Candidate C12 draft",
+   "note": "Candidate C12 draft: C11 with headlamp corners trimmed, A-pillar moldings, triangular mirror sail mounts and a curve-built hood (see report; not a release candidate)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older F-350 draft, replaced by C15",
+   "glb": "/workbench/data/candidate_c12.glb"
+  },
+  {
+   "id": "wb_candidate_c11",
+   "title": "Candidate C11 draft",
+   "note": "Candidate C11 draft: C10 with windshield, A-pillars, front door glass and mirrors rebuilt from curves (see report; not a release candidate)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older F-350 draft, replaced by C15",
+   "glb": "/workbench/data/candidate_c11.glb"
+  },
+  {
+   "id": "wb_candidate_c10",
+   "title": "Candidate C10 fused draft",
+   "note": "Candidate C10 fused draft: C9 with joints, paint, glass and mounts fixed (tests FAIL, see report; not a release candidate)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older F-350 draft, replaced by C15",
+   "glb": "/workbench/data/candidate_c10.glb"
+  },
+  {
+   "id": "wb_candidate_c9",
+   "title": "Candidate C9 draft",
+   "note": "Candidate C9 draft: C8 plus hood and mirror mounts (gate BLOCKED, not a release candidate)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older F-350 draft, replaced by C15",
+   "glb": "/workbench/data/candidate_c9.glb"
+  },
+  {
+   "id": "wb_candidate_c8",
+   "title": "Candidate C8 draft",
+   "note": "Candidate C8 draft: corrected windshield routine on C5 plus C7 (gate BLOCKED)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older F-350 draft, replaced by C15",
+   "glb": "/workbench/data/candidate_c8.glb"
+  },
+  {
+   "id": "wb_candidate_c7",
+   "title": "Candidate C7",
+   "note": "Candidate C7: REJECTED by owner 2026-11-05, kept unchanged (191,456 tris)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Rejected by you",
+   "glb": "/workbench/data/candidate_c7.glb"
+  },
+  {
+   "id": "wb_candidate_c6",
+   "title": "Candidate C6",
+   "note": "Candidate C6: baseline for C7, kept unchanged (full detail, 160,992 tris)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older F-350 draft, replaced by C15",
+   "glb": "/workbench/data/candidate_c6.glb"
+  },
+  {
+   "id": "wb_candidate_c6_lod0",
+   "title": "Candidate C6, game LOD0 (48,798 tris)",
+   "note": "Candidate C6, game LOD0 (48,798 tris)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older F-350 draft, replaced by C15",
+   "glb": "/workbench/data/candidate_c6_lod0.glb"
+  },
+  {
+   "id": "wb_candidate_c5",
+   "title": "Candidate C5: baseline for C6, kept unchanged (142,248 tris)",
+   "note": "Candidate C5: baseline for C6, kept unchanged (142,248 tris)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older F-350 draft, replaced by C15",
+   "glb": "/workbench/data/candidate_c5.glb"
+  },
+  {
+   "id": "wb_candidate_c5_lod0",
+   "title": "Candidate C5, game LOD0 (49,857 tris)",
+   "note": "Candidate C5, game LOD0 (49,857 tris)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older F-350 draft, replaced by C15",
+   "glb": "/workbench/data/candidate_c5_lod0.glb"
+  },
+  {
+   "id": "wb_candidate_c_cleanup",
+   "title": "Candidate C Cleaned: baseline and rollback (full detail, 134,636 tris)",
+   "note": "Candidate C Cleaned: baseline and rollback (full detail, 134,636 tris)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older F-350 draft, replaced by C15",
+   "glb": "/workbench/data/candidate_c_cleanup.glb"
+  },
+  {
+   "id": "wb_candidate_c4",
+   "title": "Candidate C4: REJECTED by owner, kept for comparison (148,928 tris)",
+   "note": "Candidate C4: REJECTED by owner, kept for comparison (148,928 tris)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Rejected by you",
+   "glb": "/workbench/data/candidate_c4.glb"
+  },
+  {
+   "id": "wb_candidate_c4_lod0",
+   "title": "Candidate C4, game LOD0: rejected (49,927 tris)",
+   "note": "Candidate C4, game LOD0: rejected (49,927 tris)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Rejected by you",
+   "glb": "/workbench/data/candidate_c4_lod0.glb"
+  },
+  {
+   "id": "wb_candidate_c_cleanup_lod0",
+   "title": "Candidate C, cleaned, game LOD0 (49,831 tris)",
+   "note": "Candidate C, cleaned, game LOD0 (49,831 tris)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older F-350 draft, replaced by C15",
+   "glb": "/workbench/data/candidate_c_cleanup_lod0.glb"
+  },
+  {
+   "id": "wb_candidate_c",
+   "title": "Candidate C baseline, before cleanup (118,953 tris)",
+   "note": "Candidate C baseline, before cleanup (118,953 tris)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older F-350 draft, replaced by C15",
+   "glb": "/workbench/data/candidate_c.glb"
+  },
+  {
+   "id": "wb_candidate_c_lod0",
+   "title": "Candidate C baseline game LOD0 (47,705 tris)",
+   "note": "Candidate C baseline game LOD0 (47,705 tris)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older F-350 draft, replaced by C15",
+   "glb": "/workbench/data/candidate_c_lod0.glb"
+  },
+  {
+   "id": "wb_approach_b",
+   "title": "Approach B (game parts warped only)",
+   "note": "Approach B (game parts warped only)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older F-350 draft, replaced by C15",
+   "glb": "/workbench/data/approach_b.glb"
+  },
+  {
+   "id": "wb_game_current",
+   "title": "Current game asset (rejected)",
+   "note": "Current game asset (rejected)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Rejected by you",
+   "glb": "/workbench/data/game_current.glb"
+  },
+  {
+   "id": "wb_mug_wifey",
+   "title": "WIFEY coffee mug (2026-11-10)",
+   "note": "WIFEY coffee mug (2026-11-10): from 5 owner photos, scaled by the quarter; 113.6 mm tall; parts body, handle, WIFEY decal; held-out photo outline match 97.5% (private test, not in the game)",
+   "category": "objects",
+   "from": "Workbench",
+   "why": "Private photo-to-3D test, not finished or not measured",
+   "glb": "/workbench/data/mug_wifey.glb"
+  },
+  {
+   "id": "wb_teacup_bucket",
+   "title": "Painted teacup candy bucket (2026-11-10)",
+   "note": "Painted teacup candy bucket (2026-11-10): from 5 owner photos; size NOT measured (no coin in the photos, 190 mm height assumed); parts body with vector paint, rims, lugs, handle; held-out photo outline match 97.6% (private test, not in the game)",
+   "category": "objects",
+   "from": "Workbench",
+   "why": "Private photo-to-3D test, not finished or not measured",
+   "glb": "/workbench/data/teacup_bucket.glb"
+  },
+  {
+   "id": "wb_dress_shoe",
+   "title": "Black cap-toe dress shoe (2026-11-10)",
+   "note": "Black cap-toe dress shoe (2026-11-10): from 10 owner photos; size NOT measured (no coin, 300 mm length assumed); smooth fitted shape with sole, stacked heel, opening, laces, toe-cap seam and brogue dots; held-out photo outline match 84.5% (private test, not in the game)",
+   "category": "objects",
+   "from": "Workbench",
+   "why": "Private photo-to-3D test, not finished or not measured",
+   "glb": "/workbench/data/dress_shoe.glb"
+  },
+  {
+   "id": "wb_pink_slide",
+   "title": "Pink Crocs slide (2026-11-10)",
+   "note": "Pink Crocs slide (2026-11-10): MEASURED photogrammetry from Edgar's 58 s video, 99 frames, cameras solved from matched details, depth measured per pixel, no template; scaled by the quarter (213 x 96 x 80 mm); part measured_surface (88% of area, scan colour) and filled_in_surface (12%, blue); private test, not in the game",
+   "category": "objects",
+   "from": "Workbench",
+   "why": "Private photo-to-3D test, not finished or not measured",
+   "glb": "/workbench/data/pink_slide.glb"
+  },
+  {
+   "id": "wb_pink_slide_v2",
+   "title": "Pink Crocs slide v2 (2026-11-10)",
+   "note": "Pink Crocs slide v2 (2026-11-10): same video, depth checked across 6 frames per pixel; smoother surfaces and real vent holes, but crumbs and gaps at the sole; holdout outline 85.7% (v1 87.9%); NOT finished, needs still photos",
+   "category": "objects",
+   "from": "Workbench",
+   "why": "Private photo-to-3D test, not finished or not measured",
+   "glb": "/workbench/data/pink_slide_v2.glb"
+  },
+  {
+   "id": "wb_pink_slide_v7",
+   "title": "Pink Crocs slide v7 (2026-11-11, WORSE than v6, kept for comparison)",
+   "note": "Pink Crocs slide v7 (2026-11-11, WORSE than v6, kept for comparison): new method, one surface fitted to all the photos at once (2D Gaussian surfels on GPU), coloured from the photos; 3 photos with wrong camera positions left out; private test, NOT finished",
+   "category": "objects",
+   "from": "Workbench",
+   "why": "Rejected by its own notes as worse than v6",
+   "glb": "/workbench/data/pink_slide_v7.glb"
+  },
+  {
+   "id": "wb_pink_slide_v6",
+   "title": "Pink Crocs slide v6 (2026-11-11)",
+   "note": "Pink Crocs slide v6 (2026-11-11): v5 shape cleaned up and coloured from the photos themselves (each spot from the photos that see it, lighting evened out); quarter scale 196 x 88 x 73 mm; private test, NOT finished",
+   "category": "objects",
+   "from": "Workbench",
+   "why": "Private photo-to-3D test, not finished or not measured",
+   "glb": "/workbench/data/pink_slide_v6.glb"
+  },
+  {
+   "id": "wb_pink_slide_v6_evidence",
+   "title": "Pink Crocs slide v6 evidence view",
+   "note": "Pink Crocs slide v6 evidence view: same model, blue = shape filled from photo outlines (not measured by depth), 44.5% of the surface measured",
+   "category": "objects",
+   "from": "Workbench",
+   "why": "Private photo-to-3D test, not finished or not measured",
+   "glb": "/workbench/data/pink_slide_v6_evidence.glb"
+  },
+  {
+   "id": "wb_pink_slide_v5",
+   "title": "Pink Crocs slide v5 (2026-11-11)",
+   "note": "Pink Crocs slide v5 (2026-11-11): same 42 photos, closed solid; GPU depth + every photo's outline fill the gaps (blue = filled from outlines, not measured); quarter scale 196 x 88 x 73 mm; holdout outline 89.7% mean, 80.9% worst (6 photos held back); NOT finished",
+   "category": "objects",
+   "from": "Workbench",
+   "why": "Private photo-to-3D test, not finished or not measured",
+   "glb": "/workbench/data/pink_slide_v5.glb"
+  },
+  {
+   "id": "wb_pink_slide_v4",
+   "title": "Pink Crocs slide v4 (2026-11-11)",
+   "note": "Pink Crocs slide v4 (2026-11-11): all 43 photos at full 4000 px, GPU depth (COLMAP PatchMatch) on checked cameras; quarter scale 198 x 90 x 76 mm; 74% measured; sole only partly measured; holdout outline 79.0% mean (6 photos held back); NOT finished",
+   "category": "objects",
+   "from": "Workbench",
+   "why": "Private photo-to-3D test, not finished or not measured",
+   "glb": "/workbench/data/pink_slide_v4.glb"
+  },
+  {
+   "id": "wb_pink_slide_v3",
+   "title": "Pink Crocs slide v3 (2026-11-10)",
+   "note": "Pink Crocs slide v3 (2026-11-10): from 43 still photos (34 build, 6 held back); learned matching, plane-sweep depth checked across photos; quarter scale 202 x 90 x 75 mm; 81% measured; sole-up photos left out, so the sole bottom is open; holdout outline 79.4% mean; NOT finished",
+   "category": "objects",
+   "from": "Workbench",
+   "why": "Private photo-to-3D test, not finished or not measured",
+   "glb": "/workbench/data/pink_slide_v3.glb"
+  },
+  {
+   "id": "wb_gt40_g3_lod0",
+   "title": "GT40 candidate G3 (2026-11-06)",
+   "note": "GT40 candidate G3 (2026-11-06): G2 shape with clean Gulf paint (solid blue and orange, no photo pixels), vector #6 roundels, Gulf discs and GOODYEAR lettering, one continuous stripe nose to tail, closed door-cut roof, tinted see-through glass with the interior faintly visible, small door mirrors; 77.3k triangles; all 12 gates pass (press Materials). Not sent to the game.",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older GT40 candidate, replaced by G6",
+   "glb": "/workbench/data/gt40_g3_lod0.glb"
+  },
+  {
+   "id": "wb_gt40_g3_lod1",
+   "title": "GT40 candidate G3, LOD1 (39.6k triangles)",
+   "note": "GT40 candidate G3, LOD1 (39.6k triangles)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older GT40 candidate, replaced by G6",
+   "glb": "/workbench/data/gt40_g3_lod1.glb"
+  },
+  {
+   "id": "wb_gt40_g3_lod2",
+   "title": "GT40 candidate G3, LOD2 (20.6k triangles)",
+   "note": "GT40 candidate G3, LOD2 (20.6k triangles)",
+   "category": "vehicles",
+   "from": "Workbench",
+   "why": "Older GT40 candidate, replaced by G6",
+   "glb": "/workbench/data/gt40_g3_lod2.glb"
+  },
+  {
+   "id": "gen_f350_T2_photoA",
+   "title": "F-350 from your real photo, TRELLIS.2, size fitted",
+   "category": "vehicles",
+   "from": "Generator",
+   "why": "Early image-to-3D test, replaced by the Rodin pipeline",
+   "glb": "/generator/m/f350_T2_photoA.glb"
+  },
+  {
+   "id": "gen_f350_T2_sheetL",
+   "title": "F-350 from AI sheet side view, TRELLIS.2, size fitted",
+   "category": "vehicles",
+   "from": "Generator",
+   "why": "Early image-to-3D test, replaced by the Rodin pipeline",
+   "glb": "/generator/m/f350_T2_sheetL.glb"
+  },
+  {
+   "id": "gen_f350_SHEET4L_gpu",
+   "title": "F-350 from AI reference sheet, GPU, length fitted",
+   "category": "vehicles",
+   "from": "Generator",
+   "why": "Early image-to-3D test, replaced by the Rodin pipeline",
+   "glb": "/generator/m/f350_SHEET4L_gpu.glb"
+  },
+  {
+   "id": "gen_f350_AB_gpu_r",
+   "title": "F-350 textured, GPU (photos A + B)",
+   "category": "vehicles",
+   "from": "Generator",
+   "why": "Early image-to-3D test, replaced by the Rodin pipeline",
+   "glb": "/generator/m/f350_AB_gpu_r.glb"
+  },
+  {
+   "id": "gen_f350_AB_hy2mv",
+   "title": "F-350 multi-view (photos A + B)",
+   "category": "vehicles",
+   "from": "Generator",
+   "why": "Early image-to-3D test, replaced by the Rodin pipeline",
+   "glb": "/generator/m/f350_AB_hy2mv.glb"
+  },
+  {
+   "id": "gen_f350_SHEET4L_hy2mv",
+   "title": "F-350 from AI reference sheet, side views length-corrected",
+   "category": "vehicles",
+   "from": "Generator",
+   "why": "Early image-to-3D test, replaced by the Rodin pipeline",
+   "glb": "/generator/m/f350_SHEET4L_hy2mv.glb"
+  },
+  {
+   "id": "gen_f350_SHEET4_hy2mv",
+   "title": "F-350 from AI reference sheet (4 views)",
+   "category": "vehicles",
+   "from": "Generator",
+   "why": "Early image-to-3D test, replaced by the Rodin pipeline",
+   "glb": "/generator/m/f350_SHEET4_hy2mv.glb"
+  },
+  {
+   "id": "gen_f350_A_hy2",
+   "title": "F-350 from photo A (Hunyuan3D-2)",
+   "category": "vehicles",
+   "from": "Generator",
+   "why": "Early image-to-3D test, replaced by the Rodin pipeline",
+   "glb": "/generator/m/f350_A_hy2.glb"
+  },
+  {
+   "id": "gen_f350_A_single",
+   "title": "F-350 from photo A",
+   "category": "vehicles",
+   "from": "Generator",
+   "why": "Early image-to-3D test, replaced by the Rodin pipeline",
+   "glb": "/generator/m/f350_A_single.glb"
+  },
+  {
+   "id": "gen_f350_B_single",
+   "title": "F-350 from photo B",
+   "category": "vehicles",
+   "from": "Generator",
+   "why": "Early image-to-3D test, replaced by the Rodin pipeline",
+   "glb": "/generator/m/f350_B_single.glb"
+  }
+ ]
+}
