@@ -8,6 +8,7 @@ import { pipeline } from 'node:stream/promises';
 import { join, normalize, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleConnect } from './connect.mjs'; // BIRCO-APPLINK-HUB v1 + BIRCO-ASK v1
+import { handleGen } from './gen.mjs'; // on-screen image to 3D (AI 3D pipeline step 1)
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
 const PORT = +process.env.PORT || 8080;
@@ -46,7 +47,7 @@ async function qcManifest() {
 }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.glb': 'model/gltf-binary', '.css': 'text/css', '.hdr': 'application/octet-stream' };
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.glb': 'model/gltf-binary', '.css': 'text/css', '.webp': 'image/webp', '.hdr': 'application/octet-stream' };
 
 const sign = v => createHmac('sha256', SECRET).update(v).digest('base64url');
 const token = () => { const exp = Math.floor(Date.now() / 1000) + MAX_AGE; return `${exp}.${sign(String(exp))}`; };
@@ -174,12 +175,18 @@ http.createServer(async (req, res) => {
       await unlink(f).catch(() => {}); await unlink(f + '.meta.json').catch(() => {}); return json(res, 200, { ok: true }); }
     return json(res, 405, { error: 'method not allowed' });
   }
+  if (path.startsWith('/api/gen/')) { // image to 3D: sign-in required; POST also needs the app header (blocks cross-site posts)
+    if (!authed(req)) return json(res, 401, { error: 'signed out' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' });
+    if (await handleGen(req, res, url, { json, security })) return;
+    return json(res, 404, { error: 'not found' });
+  }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   if (path === '/api/qc/manifest') return json(res, 200, await qcManifest());
   if (!PUBLIC.has(path) && !qcPublic(path) && !path.startsWith('/icons/') && !authed(req)) return send(res, 303, '', { Location: '/login' });
   if (path === '/api/version') return json(res, 200, { name: 'ModelForge', commit: (process.env.RAILWAY_GIT_COMMIT_SHA || '').slice(0, 7) || null, // MF-D2 About stamp
     branch: process.env.RAILWAY_GIT_BRANCH || null, deployed_at: STARTED });
   if (path === '/favicon.ico') return serveFile(req, res, '/icons/icon-192.png');
-  if (path === '/' || path === '/index.html') return send(res, 302, '', { Location: '/workbench/' }); // open on the latest truck
+  if (path === '/' || path === '/index.html') return send(res, 302, '', { Location: '/models/' }); // open on the model list (AI 3D models + Make a 3D model)
   return serveFile(req, res, path);
 }).listen(PORT, () => console.log(`ModelForge listening on ${PORT}`));
