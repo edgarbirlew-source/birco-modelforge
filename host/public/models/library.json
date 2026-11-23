@@ -1,10 +1,9 @@
 {
- "_doc": "AI 3D pipeline models shown on /models/ (image to 3D, engine/ai3d). A model goes here only after its checks pass; tools/models_check.py re-runs the file checks in CI. Generated models from the on-screen tool are listed from the server, not here.",
+ "_doc": "ModelForge model library shown on /models/, grouped by category. A model goes here only after its checks pass; tools/models_check.py re-runs the file checks in CI. Old, rejected or unfinished models live in archive.json (hidden, opened from /models/?view=archive). Generated models from the on-screen tool are listed from the server, not here.",
  "models": [
   {
    "id": "recon_v3",
    "title": "Recon the Raccoon v3",
-   "kind": "character",
    "date": "2026-11-23",
    "glb": "data/recon_v3.glb",
    "sha256": "f36c04eac29237e3a5e28d41d01516384aee0184191c1bbf53d6ddc98f2ccd63",
@@ -35,12 +34,13 @@
      "Owner look review on v3 (ringed tail, fists-up cheer)",
      null
     ]
-   ]
+   ],
+   "kind": "character",
+   "category": "characters"
   },
   {
    "id": "ccc_supercar",
    "title": "Cross Country Chaos supercar",
-   "kind": "vehicle",
    "date": "2026-11-23",
    "glb": "data/ccc_supercar.glb",
    "sha256": "1f1a509f4f778f07816aad2bade3f6ef01323d8238285dff1f825be6e4761449",
@@ -76,7 +76,31 @@
      "Same file as the one live in the game (sha256 match)",
      true
     ]
-   ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles"
+  }
+ ],
+ "categories": [
+  {
+   "id": "characters",
+   "label": "Characters"
+  },
+  {
+   "id": "vehicles",
+   "label": "Vehicles"
+  },
+  {
+   "id": "world",
+   "label": "Map and world pieces"
+  },
+  {
+   "id": "buildings",
+   "label": "Buildings"
+  },
+  {
+   "id": "objects",
+   "label": "Objects"
   }
  ]
 }

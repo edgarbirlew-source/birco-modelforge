@@ -133,7 +133,7 @@ async function serveFile(req, res, path) {
   if (!file.startsWith(ROOT + '/')) return send(res, 404, 'Not found');
   try {
     const st = await stat(file); if (!st.isFile()) return send(res, 404, 'Not found');
-    const ext = extname(file), cache = ext === '.html' || path === '/sw.js' || ext === '.webmanifest' ? 'no-cache' : 'private, max-age=86400';
+    const ext = extname(file), cache = ext === '.html' || ext === '.webmanifest' || ext === '.json' || ((ext === '.js' || ext === '.css') && !path.startsWith('/vendor/')) ? 'no-cache' : 'private, max-age=86400'; // own pages, scripts, styles and lists revalidate on every load
     send(res, 200, req.method === 'HEAD' ? undefined : await readFile(file), { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': cache });
   } catch { send(res, 404, 'Not found'); }
 }

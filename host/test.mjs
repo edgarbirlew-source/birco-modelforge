@@ -45,13 +45,13 @@ try {
   ok(decodeText('<li>Team &amp; roles</li>') === 'Team & roles' && decodeText('Privacy, terms &#38; legal') === 'Privacy, terms & legal', 'decodeText reads "&" labels as text');
   r = await fetch(base + '/mf-shell.js', { headers: { cookie } }); ok(r.ok && r.headers.get('content-type') === 'text/javascript', 'shell script served');
   r = await fetch(base + '/workbench/', { headers: { cookie } }); const wbHtml = await r.text();
-  ok(wbHtml.includes('src="/mf-shell.js"') && /name="theme-color" content="#0F2437"/i.test(wbHtml), 'workbench loads the shell with spec theme-color');
+  ok(wbHtml.includes('src="/mf-shell.js?v=') && /name="theme-color" content="#0F2437"/i.test(wbHtml), 'workbench loads the shell with spec theme-color');
   const shell = (await loadScript('public/mf-shell.js')).__mfShellModel;
   ok(shell.SETTINGS.join('|') === ['Company profile', 'Team & roles', 'Connections', 'Subscription', 'Privacy, terms & legal', 'Help & support', 'About ModelForge', 'Data & export'].join('|'), 'Settings list in spec order and words');
   // MF-D6: the shell and spec theme-color on every hosted page; the public QC pages get it without sign-in.
   for (const u of ['/models/', '/workbench/gt40.html', '/generator/', '/uploads/', '/status/', '/kit/']) {
     r = await fetch(base + u, { headers: { cookie } }); const h = await r.text();
-    ok(r.ok && h.includes('src="/mf-shell.js"') && /name="theme-color" content="#0F2437"/i.test(h) && !/content="#15171a"/i.test(h), 'shell + spec theme-color on ' + u); }
+    ok(r.ok && h.includes('src="/mf-shell.js?v=') && /name="theme-color" content="#0F2437"/i.test(h) && !/content="#15171a"/i.test(h), 'shell + spec theme-color on ' + u); }
   r = await fetch(base + '/mf-shell.js', { redirect: 'manual' }); ok(r.status === 200, 'shell script public for QC pages');
   ok(shell.activeHref('/workbench/') === '/workbench/' && shell.activeHref('/workbench/gt40.html') === '/workbench/gt40.html' && shell.activeHref('/status/') === '/status/', 'shell marks the active tab');
   // MF-D7: BIRCO-DESIGN-SPEC-v1.1 (PontiMax is the standard): orange accent, tab bar at 850px and below, Barlow Condensed headings.
@@ -92,17 +92,31 @@ try {
     const rows = [...h.replace(/<script[\s\S]*?<\/script>/g, '').matchAll(/<li>(?:<a [^>]*>|<span class="soon">)([^<]+)</g)].map(m => decodeText(m[1]));
     ok(r.ok && rows.join('|') === shell.SETTINGS.join('|'), 'Settings page lists every section in spec order');
     ok(h.includes('href="/settings/connections/"') && h.includes('id="about"') && h.includes('/api/version') && h.includes('a BIRCO, Inc. product') && h.includes('href="/logout"'), 'Settings page: Connections, About with version stamp, Sign out');
-    ok(h.includes('src="/mf-shell.js"') && /name="theme-color" content="#0F2437"/i.test(h) && !/\b(Preview|prototype|simulated)\b/.test(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '')), 'Settings page: shell, theme-color, customer words');
+    ok(h.includes('src="/mf-shell.js?v=') && /name="theme-color" content="#0F2437"/i.test(h) && !/\b(Preview|prototype|simulated)\b/.test(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '')), 'Settings page: shell, theme-color, customer words');
     const vm = await import('node:vm'); const ctx = {}; vm.runInNewContext(/<script>([\s\S]*?)<\/script>/.exec(h)[1], ctx);
     ok(ctx.MF_ABOUT.commit({ commit: 'f0f52ad' }) === 'web f0f52ad' && ctx.MF_ABOUT.commit({ commit: null }) === 'web (local build)' && ctx.MF_ABOUT.when('2026-11-20T12:30:00Z') === 'Nov 20, 2026', 'About stamp in plain words'); }
   ok(shell.SETTINGS_LINKS['About ModelForge'] === '/settings/#about' && shell.SETTINGS_LINKS.Connections === '/settings/connections/', 'Settings sheet opens About and Connections');
   // MF-D2b: Help & support page, signed-in only, linked from Settings and the gear sheet.
   r = await fetch(base + '/settings/help/', { redirect: 'manual' }); ok(r.status === 303, 'Help page needs sign-in');
   r = await fetch(base + '/settings/help/', { headers: { cookie } }); { const h = await r.text(); const words = h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
-    ok(r.ok && h.includes('src="/mf-shell.js"') && /name="theme-color" content="#0F2437"/i.test(h) && ['id="sign-in"', 'id="upload"', 'id="open-model"', 'Choose photos or files', 'Ask the ModelForge owner', 'href="/uploads/"', 'href="/workbench/"'].every(x => h.includes(x)) && !/\b(Preview|prototype|simulated)\b/.test(words), 'Help page: sign in, upload, open a model, in the standard look'); }
+    ok(r.ok && h.includes('src="/mf-shell.js?v=') && /name="theme-color" content="#0F2437"/i.test(h) && ['id="sign-in"', 'id="upload"', 'id="open-model"', 'Choose photos or files', 'Ask the ModelForge owner', 'href="/uploads/"', 'href="/workbench/"'].every(x => h.includes(x)) && !/\b(Preview|prototype|simulated)\b/.test(words), 'Help page: sign in, upload, open a model, in the standard look'); }
   r = await fetch(base + '/settings/', { headers: { cookie } }); ok((await r.text()).includes('href="/settings/help/"') && shell.SETTINGS_LINKS['Help & support'] === '/settings/help/', 'Settings and the gear sheet open Help & support');
   // Models page (AI 3D pipeline): library models signed-in only; image to 3D refuses to run without the Replicate key or the on-screen confirm.
   for (const u of ['/models/library.json', '/models/data/recon_v3.glb', '/models/data/ccc_supercar.glb']) { r = await fetch(base + u, { headers: { cookie } }); ok(r.ok, 'models page file served after sign-in: ' + u); }
+  // 2026-11-23 library clean-up: categories, hidden archive (files kept), trimmed workbench picker, fresh shell on phones
+  { const lib = await (await fetch(base + '/models/library.json', { headers: { cookie } })).json(); const cats = lib.categories.map(c => c.id);
+    ok(cats.join() === 'characters,vehicles,world,buildings,objects' && lib.models.every(m => cats.includes(m.category)), 'library grouped by category: characters, vehicles, world, buildings, objects');
+    const arch = (await (await fetch(base + '/models/archive.json', { headers: { cookie } })).json()).models;
+    ok(arch.length >= 40 && arch.every(a => cats.includes(a.category) && !lib.models.some(m => m.id === a.id)), 'archive lists old models apart from the library');
+    for (const a of [arch[0], arch[arch.length - 1]]) { r = await fetch(base + a.glb, { headers: { cookie } }); ok(r.ok, 'archived model file still served: ' + a.glb); }
+    r = await fetch(base + '/models/archive.json', { redirect: 'manual' }); ok(r.status === 303, 'archive list private without sign-in');
+    const wb = await (await fetch(base + '/workbench/', { headers: { cookie } })).text(); const pick = wb.slice(wb.indexOf('<select id="model"'), wb.indexOf('</select>', wb.indexOf('<select id="model"')));
+    ok((pick.match(/<option value=/g) || []).length === 2 && pick.includes('value="candidate_c15"') && pick.includes('value="gt40_g6"'), 'workbench picker keeps only C15 and the GT40 link');
+    const tabs = (await loadScript('public/mf-shell.js')).__mfShellModel.TABS.map(t => t.href);
+    ok(tabs[0] === '/models/' && !tabs.includes('/generator/'), 'Models is the first tab; the old Generator tab is gone (page still opens)');
+    r = await fetch(base + '/mf-shell.js', { headers: { cookie } }); ok(r.headers.get('cache-control') === 'no-cache', 'shell script revalidates (phones never keep an old tab bar)');
+    r = await fetch(base + '/vendor/three/build/three.module.js', { headers: { cookie } }); ok(/max-age/.test(r.headers.get('cache-control') || ''), 'three.js still cached');
+    const mh = await (await fetch(base + '/models/?view=archive', { headers: { cookie } })).text(); ok(mh.includes('#loading[hidden]{display:none}') && mh.includes('id="cats"') && mh.includes('archive.json'), 'models page: loading text hides, category chips, archive view'); }
   { const lib = await (await fetch(base + '/models/library.json', { headers: { cookie } })).json(); ok(lib.models.map(m => m.id).join() === 'recon_v3,ccc_supercar' && lib.models.every(m => m.checks.every(c => c[1] !== false)), 'library lists Recon v3 and the supercar, no failed checks'); }
   r = await fetch(base + '/api/gen/quote', { headers: { cookie } }); { const q = await r.json(); ok(r.ok && q.est === 0.8 && q.cap === 10 && q.spent === 1.6 && q.token_set === false, 'quote: $0.80 a run, $1.60 prior spend, $10 cap, no key'); }
   const jpg = 'data:image/jpeg;base64,' + Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(200)]).toString('base64');

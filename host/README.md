@@ -62,3 +62,15 @@ characters T-pose, vehicles Raw mesh). The result GLB is saved to `/data/gen/<id
   Runs made with `rodin_job.py` keep their own ledger, so add them here by hand if both are used.
 - The Blender finish (rig and moves, wheel split and paint classes) still runs through Claude.
 - `node test-gen.mjs` tests the whole flow against a fake Replicate API on localhost (no paid runs).
+
+## Model library and archive (2026-11-23)
+
+- `/models/` is the library: category chips (Characters, Vehicles, Map and world pieces, Buildings, Objects), each with a count.
+  `library.json` holds the checked models with a `category`; `tools/models_check.py` fails CI on an unknown category.
+- `/models/?view=archive` lists `archive.json`: 44 old, rejected or unfinished models taken out of the library and the
+  Workbench picker (F-350 C-C14 drafts, Approach B, the rejected game asset, the object tests, GT40 G3, the Generator's
+  F-350 runs). The files stay on the server; delete them for good only with Edgar's yes.
+- The Workbench picker keeps F-350 C15 (current draft) and the GT40 G6 link. The Generator tab is out of the tab bar
+  (Make a 3D model on `/models/` replaces it); `/generator/` still opens by its address.
+- Own `.js`, `.css` and `.json` files are served `no-cache` and pages load the shell as `/mf-shell.js?v=...`, so a phone
+  never keeps a day-old tab bar (that is why the Models tab was missing on Edgar's phone). `/vendor/` keeps its day cache.

@@ -48,54 +48,13 @@ figcaption{font-size:.84rem;color:var(--muted)}
       <div class="row">
         <select id="model" aria-label="Model">
           <option value="candidate_c15">Candidate C15 draft: C14 fitted to the goal photo (photo A until the goal photo is attached): angled louvres and low scoop, extruded grille with SUPER DUTY letters and high oval, headlamps tucked under the hood, plate bumper with tube hoop, pocket flares, all-terrain tyres on black multi-spoke wheels, step bars, fender badge; silhouette, overlap, orphan, gap, straightness and symmetry tests in the report (not a release candidate)</option>
-          <option value="candidate_c14">Candidate C14 draft: C13 with the hood rebuilt as ONE constant cross-section extruded straight (flat top, 70.5 mm shoulder roll, straight-sided centre panel), fender tops continuing the shut line, new near-vertical headlamps under the hood front edge, scoop and louvres on flat areas only; straightness, section, gap, overlap and orphan tests pass (see report; not a release candidate)</option>
-          <option value="candidate_c13">Candidate C13 draft: C12 with a new curve-built hood (power dome, shoulder creases, scoop and louvre inserts), new fender tops, black rear wheel-well liners and swept dually flares; old parts deleted, overlap and orphan tests pass (see report; not a release candidate)</option>
-          <option value="candidate_c12">Candidate C12 draft: C11 with headlamp corners trimmed, A-pillar moldings, triangular mirror sail mounts and a curve-built hood (see report; not a release candidate)</option>
-          <option value="candidate_c11">Candidate C11 draft: C10 with windshield, A-pillars, front door glass and mirrors rebuilt from curves (see report; not a release candidate)</option>
-          <option value="candidate_c10">Candidate C10 fused draft: C9 with joints, paint, glass and mounts fixed (tests FAIL, see report; not a release candidate)</option>
-          <option value="candidate_c9">Candidate C9 draft: C8 plus hood and mirror mounts (gate BLOCKED, not a release candidate)</option>
-          <option value="candidate_c8">Candidate C8 draft: corrected windshield routine on C5 plus C7 (gate BLOCKED)</option>
-          <option value="candidate_c7">Candidate C7: REJECTED by owner 2026-11-05, kept unchanged (191,456 tris)</option>
-          <option value="candidate_c6">Candidate C6: baseline for C7, kept unchanged (full detail, 160,992 tris)</option>
-          <option value="candidate_c6_lod0">Candidate C6, game LOD0 (48,798 tris)</option>
-          <option value="candidate_c5">Candidate C5: baseline for C6, kept unchanged (142,248 tris)</option>
-          <option value="candidate_c5_lod0">Candidate C5, game LOD0 (49,857 tris)</option>
-          <option value="candidate_c_cleanup">Candidate C Cleaned: baseline and rollback (full detail, 134,636 tris)</option>
-          <option value="candidate_c4">Candidate C4: REJECTED by owner, kept for comparison (148,928 tris)</option>
-          <option value="candidate_c4_lod0">Candidate C4, game LOD0: rejected (49,927 tris)</option>
-          <option value="candidate_c_cleanup_lod0">Candidate C, cleaned, game LOD0 (49,831 tris)</option>
-          <option value="candidate_c">Candidate C baseline, before cleanup (118,953 tris)</option>
-          <option value="candidate_c_lod0">Candidate C baseline game LOD0 (47,705 tris)</option>
-          <option value="approach_b">Approach B (game parts warped only)</option>
-          <option value="game_current">Current game asset (rejected)</option>
-          <optgroup label="Objects">
-            <option value="mug_wifey">WIFEY coffee mug (2026-11-10): from 5 owner photos, scaled by the quarter; 113.6 mm tall; parts body, handle, WIFEY decal; held-out photo outline match 97.5% (private test, not in the game)</option>
-            <option value="teacup_bucket">Painted teacup candy bucket (2026-11-10): from 5 owner photos; size NOT measured (no coin in the photos, 190 mm height assumed); parts body with vector paint, rims, lugs, handle; held-out photo outline match 97.6% (private test, not in the game)</option>
-            <option value="dress_shoe">Black cap-toe dress shoe (2026-11-10): from 10 owner photos; size NOT measured (no coin, 300 mm length assumed); smooth fitted shape with sole, stacked heel, opening, laces, toe-cap seam and brogue dots; held-out photo outline match 84.5% (private test, not in the game)</option>
-            <option value="pink_slide">Pink Crocs slide (2026-11-10): MEASURED photogrammetry from Edgar's 58 s video, 99 frames, cameras solved from matched details, depth measured per pixel, no template; scaled by the quarter (213 x 96 x 80 mm); part measured_surface (88% of area, scan colour) and filled_in_surface (12%, blue); private test, not in the game</option>
-            <option value="pink_slide_v2">Pink Crocs slide v2 (2026-11-10): same video, depth checked across 6 frames per pixel; smoother surfaces and real vent holes, but crumbs and gaps at the sole; holdout outline 85.7% (v1 87.9%); NOT finished, needs still photos</option>
-            <option value="pink_slide_v7">Pink Crocs slide v7 (2026-11-11, WORSE than v6, kept for comparison): new method, one surface fitted to all the photos at once (2D Gaussian surfels on GPU), coloured from the photos; 3 photos with wrong camera positions left out; private test, NOT finished</option>
-            <option value="pink_slide_v6">Pink Crocs slide v6 (2026-11-11): v5 shape cleaned up and coloured from the photos themselves (each spot from the photos that see it, lighting evened out); quarter scale 196 x 88 x 73 mm; private test, NOT finished</option>
-            <option value="pink_slide_v6_evidence">Pink Crocs slide v6 evidence view: same model, blue = shape filled from photo outlines (not measured by depth), 44.5% of the surface measured</option>
-            <option value="pink_slide_v5">Pink Crocs slide v5 (2026-11-11): same 42 photos, closed solid; GPU depth + every photo's outline fill the gaps (blue = filled from outlines, not measured); quarter scale 196 x 88 x 73 mm; holdout outline 89.7% mean, 80.9% worst (6 photos held back); NOT finished</option>
-            <option value="pink_slide_v4">Pink Crocs slide v4 (2026-11-11): all 43 photos at full 4000 px, GPU depth (COLMAP PatchMatch) on checked cameras; quarter scale 198 x 90 x 76 mm; 74% measured; sole only partly measured; holdout outline 79.0% mean (6 photos held back); NOT finished</option>
-            <option value="pink_slide_v3">Pink Crocs slide v3 (2026-11-10): from 43 still photos (34 build, 6 held back); learned matching, plane-sweep depth checked across photos; quarter scale 202 x 90 x 75 mm; 81% measured; sole-up photos left out, so the sole bottom is open; holdout outline 79.4% mean; NOT finished</option>
-          </optgroup>
           <optgroup label="Other vehicles">
             <option value="gt40_g6">GT40 G6 preview (interim)</option>
-            <option value="gt40_g3_lod0">GT40 candidate G3 (2026-11-06): G2 shape with clean Gulf paint (solid blue and orange, no photo pixels), vector #6 roundels, Gulf discs and GOODYEAR lettering, one continuous stripe nose to tail, closed door-cut roof, tinted see-through glass with the interior faintly visible, small door mirrors; 77.3k triangles; all 12 gates pass (press Materials). Not sent to the game.</option>
-            <option value="gt40_g3_lod1">GT40 candidate G3, LOD1 (39.6k triangles)</option>
-            <option value="gt40_g3_lod2">GT40 candidate G3, LOD2 (20.6k triangles)</option>
-            
-            
-            
-            
-            
           </optgroup>
         </select>
         <button id="clay" class="on">Clay</button><button id="mats">Materials</button><button id="wire">Wireframe</button>
         <button data-v="front34">3/4</button><button data-v="side">Side</button><button data-v="front">Front</button><button data-v="rear">Rear</button><button data-v="top">Top</button>
-        <button id="c7c10" title="Switch between C14 and C15, same camera">C14 vs C15</button>
+        <button id="c7c10" hidden title="Switch between C14 and C15, same camera (C14 is in the archive)">C14 vs C15</button>
         <select id="seamv" aria-label="Seam close-up"><option value="">Seam close-up…</option></select>
       </div>
       <canvas id="view"></canvas>
@@ -428,7 +387,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
 </div>
 
 <style>select{max-width:100%}</style>
-<link rel="stylesheet" href="/mf-mobile.css"><script src="/mf-mobile.js" defer></script><script src="/mf-shell.js" defer></script>
+<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261123" defer></script><script src="/mf-shell.js?v=20261123" defer></script>
 <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';

@@ -68,7 +68,7 @@ try {
   r = await fetch(base + '/settings/connections/', { headers: { cookie } }); const cxHtml = await r.text();
   const { decodeText } = await import('./test-utils.mjs'); const cxText = decodeText(cxHtml.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ''));
   ok(r.ok && cxText.includes("Your company connects its own accounts. You sign in on the service's own page and approve; ModelForge keeps a token you can cancel any time, never your password.") && cxText.includes('BIRCO products The rest of the BIRCO family.'), 'Connections page: spec wording for Your accounts and the BIRCO products group');
-  ok(['Connected', 'Not connected', 'Needs attention', 'Needs setup by BIRCO'].every(p => cxText.includes(p)) && cxHtml.includes('src="/mf-shell.js"') && /name="theme-color" content="#0F2437"/i.test(cxHtml), 'Connections page: four status pills, shell and theme-color');
+  ok(['Connected', 'Not connected', 'Needs attention', 'Needs setup by BIRCO'].every(p => cxText.includes(p)) && cxHtml.includes('src="/mf-shell.js?v=') && /name="theme-color" content="#0F2437"/i.test(cxHtml), 'Connections page: four status pills, shell and theme-color');
   ok(!/\b(simulated|Preview|prototype|Unlink|Linked)\b/.test(cxText) && !/\bLink\b/.test(cxText), 'Connections page: no words the spec keeps from customers');
   { const vm = await import('node:vm'); const js = /<script>([\s\S]*?)<\/script>/.exec(cxHtml)[1]; const ctx = {}; vm.runInNewContext(js, ctx); const M = ctx.MF_CX;
     ok(M.statusLine({ company: 'demo-a', company_name: 'Demo Yard', created: '2026-11-19T15:00:00Z' }) === 'Connected as Demo Yard · since Nov 19' && M.countLine(1) === '1 connected.', 'Connections card status line in spec words');
