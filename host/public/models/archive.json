@@ -2,6 +2,15 @@
  "_doc": "Models taken out of the ModelForge library and tool pickers on 2026-11-23 because they were rejected, replaced by a newer version or never finished. Nothing was deleted: every file is still on the server and opens from /models/?view=archive. Delete for good only with Edgar's yes.",
  "models": [
   {
+   "id": "recon_v3",
+   "title": "Recon the Raccoon v3",
+   "note": "Ringed tail and fists-up cheer; texture was blocky in places, a hip strip stretched in Sit and he went dark from behind",
+   "category": "characters",
+   "from": "Models",
+   "why": "Replaced by Recon v4",
+   "glb": "/models/data/recon_v3.glb"
+  },
+  {
    "id": "wb_candidate_c14",
    "title": "Candidate C14 draft",
    "note": "Candidate C14 draft: C13 with the hood rebuilt as ONE constant cross-section extruded straight (flat top, 70.5 mm shoulder roll, straight-sided centre panel), fender tops continuing the shut line, new near-vertical headlamps under the hood front edge, scoop and louvres on flat areas only; straightness, section, gap, overlap and orphan tests pass (see report; not a release candidate)",

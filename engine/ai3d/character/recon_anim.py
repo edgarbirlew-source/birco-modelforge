@@ -11,6 +11,8 @@ REST={b.name:b.matrix_local.to_quaternion() for b in B}
 HEAD={b.name:b.head_local.copy() for b in B}
 TAIL_={b.name:b.tail_local.copy() for b in B}
 PAR={b.name:(b.parent.name if b.parent else None) for b in B}
+import os
+SITB1,SITB2,SITB3=[float(x) for x in os.environ.get('SITB','18,8,32').split(',')]
 FPS=30; bpy.context.scene.render.fps=FPS
 def rx(d): return Q((1,0,0),math.radians(d))
 def ry(d): return Q((0,1,0),math.radians(d))
@@ -137,13 +139,15 @@ def cheer(t):  # 0..1.2 : crouch, hop, arms up
     for s in 'LR':
         leg_ik(s,G,T,ANK[s]+V((0,0,hop*0.8))); G['foot.'+s]=rx(10*air)
     wave=math.sin(t*2*math.pi*3.2)*up
-    # victory pose: upper arms out to the side just above level, forearms bent up in the same (frontal) plane, fists pumping.
-    # (old version swung the whole arm 150 deg straight up and bent the elbow about X, which twisted the forearm and tore the jacket)
+    # v3 "Yes!" double fist pump: upper arms come forward and a little out (well under shoulder height), elbows bend so
+    # the fists come up in front at head height and pump. Keeps the shoulders inside the range the jacket can follow:
+    # raising the arms over the head (v1 forward, v2 goalpost) stretched and tore the jacket at the armpits.
     for s,sg in (('L',1),('R',-1)):
         sx=1 if s=='L' else -1
-        arm_pose(G,s,swing=-12*up,elbow=0,side=2+98*up+4*sg*wave)
-        G['forearm.'+s]=ry(-sx*(72*up+12*sg*wave))@G['upperarm.'+s]
-        G['hand.'+s]=ry(-sx*(8*up))@G['forearm.'+s]
+        sw=-46*up-7*sg*wave
+        arm_pose(G,s,swing=sw,elbow=0,side=2+30*up)
+        G['forearm.'+s]=rx(-(86*up+10*sg*wave))@G['upperarm.'+s]
+        G['hand.'+s]=rx(-12*up)@G['forearm.'+s]
     tail_pose(G,0,10*wave,14*wave,6*up,4*up,0)
     return G,T
 def point(t):  # 0..1.6
@@ -164,7 +168,8 @@ def sit(t):  # loop 3 s
     for s in 'LR':
         G['thigh.'+s]=rx(-88)@rz(3 if s=='L' else -3); G['shin.'+s]=rx(-4); G['foot.'+s]=Q()
     arm_pose(G,'L',swing=-30,elbow=-38,side=10); arm_pose(G,'R',swing=-30,elbow=-38,side=10)
-    tail_pose(G,-25,-35,-30,40,10,0)
+    # tail leaves the base of the spine straight back, lies along the seat, tip curls up (v4)
+    tail_pose(G,0,5*math.sin(w),8+6*math.sin(w),SITB1,SITB2,SITB3)
     return G,T
 CLIPS={'walk':(0.9,True,lambda t:locomotion(t,False)),'run':(0.5,True,lambda t:locomotion(t,True)),
        'idle':(3.0,True,idle),'interact':(1.3,False,interact),'cheer':(1.2,False,cheer),

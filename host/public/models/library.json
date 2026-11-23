@@ -2,12 +2,12 @@
  "_doc": "ModelForge model library shown on /models/, grouped by category. A model goes here only after its checks pass; tools/models_check.py re-runs the file checks in CI. Old, rejected or unfinished models live in archive.json (hidden, opened from /models/?view=archive). Generated models from the on-screen tool are listed from the server, not here.",
  "models": [
   {
-   "id": "recon_v3",
-   "title": "Recon the Raccoon v3",
+   "id": "recon_v4",
+   "title": "Recon the Raccoon v4",
    "date": "2026-11-23",
-   "glb": "data/recon_v3.glb",
-   "sha256": "f36c04eac29237e3a5e28d41d01516384aee0184191c1bbf53d6ddc98f2ccd63",
-   "summary": "Season 1 look, 1.37 m tall, rigged with 7 moves (cheer, idle, interact, point, run, sit, walk). v3: one round ringed tail, cheer is a fists-up \"Yes!\" pump, smoother shoulders so the jacket no longer tears.",
+   "glb": "data/recon_v4.glb",
+   "sha256": "87ee66f89c7e396db86338739435611fffec5282d412d6024f088f34fdad17f6",
+   "summary": "Season 1 look, 1.37 m tall, rigged with 7 moves (cheer, idle, interact, point, run, sit, walk). v4: clean sharp colour (re-baked, no blocky squares), matte so he is lit from every side (the metal map that turned him black from behind is gone), the stretched strip behind his right hip in Sit is fixed, and in Sit the tail leaves the base of his spine and lies behind him.",
    "source": "hyper3d Rodin Gen-2 from the Season 1 master sheet, finished in Blender (rig, weights, moves). Used by the Recon Games 7-9 and 10-12 games.",
    "checks": [
     [
@@ -27,11 +27,19 @@
      true
     ],
     [
-     "File format the games load: meshopt, webp, quantized; 660 KB",
+     "No metal map; base colour 2048 px re-baked onto padded islands",
      true
     ],
     [
-     "Owner look review on v3 (ringed tail, fists-up cheer)",
+     "No piece stretches badly in any move (belt pouches follow the hips)",
+     true
+    ],
+    [
+     "File format the games load: meshopt, webp, quantized; 602 KB",
+     true
+    ],
+    [
+     "Owner look review on v4",
      null
     ]
    ],
