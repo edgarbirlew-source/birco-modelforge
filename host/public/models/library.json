@@ -2,12 +2,12 @@
  "_doc": "ModelForge model library shown on /models/, grouped by category. A model goes here only after its checks pass; tools/models_check.py re-runs the file checks in CI. Old, rejected or unfinished models live in archive.json (hidden, opened from /models/?view=archive). Generated models from the on-screen tool are listed from the server, not here.",
  "models": [
   {
-   "id": "recon_v4",
-   "title": "Recon the Raccoon v4",
+   "id": "recon_v5",
+   "title": "Recon the Raccoon v5",
    "date": "2026-11-23",
-   "glb": "data/recon_v4.glb",
-   "sha256": "87ee66f89c7e396db86338739435611fffec5282d412d6024f088f34fdad17f6",
-   "summary": "Season 1 look, 1.37 m tall, rigged with 7 moves (cheer, idle, interact, point, run, sit, walk). v4: clean sharp colour (re-baked, no blocky squares), matte so he is lit from every side (the metal map that turned him black from behind is gone), the stretched strip behind his right hip in Sit is fixed, and in Sit the tail leaves the base of his spine and lies behind him.",
+   "glb": "data/recon_v5.glb",
+   "sha256": "fde1063774cde1c604e6cba4e4886e49bde5c2b6e8e0b2803cb69b2e6f71df63",
+   "summary": "Season 1 look, 1.37 m tall, rigged with 7 moves (cheer, idle, interact, point, run, sit, walk). v5: both eyes match (same size, same dark brown iris and highlights, both looking ahead, clean whites). From v4: clean sharp colour (re-baked, no blocky squares), matte so he is lit from every side (the metal map that turned him black from behind is gone), the stretched strip behind his right hip in Sit is fixed, and in Sit the tail leaves the base of his spine and lies behind him.",
    "source": "hyper3d Rodin Gen-2 from the Season 1 master sheet, finished in Blender (rig, weights, moves). Used by the Recon Games 7-9 and 10-12 games.",
    "checks": [
     [
@@ -27,6 +27,10 @@
      true
     ],
     [
+     "Both eyes match: same iris size and colour, same highlights, both looking ahead",
+     true
+    ],
+    [
      "No metal map; base colour 2048 px re-baked onto padded islands",
      true
     ],
@@ -35,11 +39,11 @@
      true
     ],
     [
-     "File format the games load: meshopt, webp, quantized; 602 KB",
+     "File format the games load: meshopt, webp, quantized; 549 KB",
      true
     ],
     [
-     "Owner look review on v4",
+     "Owner look review on v5",
      null
     ]
    ],
