@@ -102,7 +102,7 @@ try {
     ok(r.ok && h.includes('src="/mf-shell.js?v=') && /name="theme-color" content="#0F2437"/i.test(h) && ['id="sign-in"', 'id="upload"', 'id="open-model"', 'Choose photos or files', 'Ask the ModelForge owner', 'href="/uploads/"', 'href="/workbench/"'].every(x => h.includes(x)) && !/\b(Preview|prototype|simulated)\b/.test(words), 'Help page: sign in, upload, open a model, in the standard look'); }
   r = await fetch(base + '/settings/', { headers: { cookie } }); ok((await r.text()).includes('href="/settings/help/"') && shell.SETTINGS_LINKS['Help & support'] === '/settings/help/', 'Settings and the gear sheet open Help & support');
   // Models page (AI 3D pipeline): library models signed-in only; image to 3D refuses to run without the Replicate key or the on-screen confirm.
-  for (const u of ['/models/library.json', '/models/data/recon_v4.glb', '/models/data/ccc_supercar.glb']) { r = await fetch(base + u, { headers: { cookie } }); ok(r.ok, 'models page file served after sign-in: ' + u); }
+  for (const u of ['/models/library.json', '/models/data/recon_v4.glb', '/models/data/ccc_supercar.glb', '/models/data/ccc_supercar_v2.glb']) { r = await fetch(base + u, { headers: { cookie } }); ok(r.ok, 'models page file served after sign-in: ' + u); }
   // 2026-11-23 library clean-up: categories, hidden archive (files kept), trimmed workbench picker, fresh shell on phones
   { const lib = await (await fetch(base + '/models/library.json', { headers: { cookie } })).json(); const cats = lib.categories.map(c => c.id);
     ok(cats.join() === 'characters,vehicles,world,buildings,objects' && lib.models.every(m => cats.includes(m.category)), 'library grouped by category: characters, vehicles, world, buildings, objects');
@@ -133,6 +133,10 @@ try {
     r2 = await fetch(base + '/api/client-log', { method: 'POST', headers: { cookie }, body: '{}' }); ok(r2.status === 403, 'client error report needs the app header');
     r2 = await fetch(base + '/api/client-log', { method: 'POST', headers: { cookie, 'X-MF': '1' }, body: 'x'.repeat(5000) }); ok(r2.status === 413, 'client error report is size-capped');
     r2 = await fetch(base + '/models/library.json', { headers: { cookie } }); ok(r2.headers.get('cache-control') === 'no-cache', 'library list is never kept by the phone'); }
+  // 2026-11-23 smoother supercar (viewer copy) and no Moves row on cars
+  { const lib = await (await fetch(base + '/models/library.json', { headers: { cookie } })).json(); const car = lib.models.find(m => m.id === 'ccc_supercar');
+    ok(car.glb === 'data/ccc_supercar_v2.glb' && car.use === 'viewer' && car.checks.some(c => c[1] === null && /Game copy/.test(c[0])), 'supercar v2 is the viewer copy and says where the game copy stands');
+    const mh = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(mh.includes('[hidden]{display:none!important}'), 'hidden rows (Moves on a car) stay hidden'); }
   { const lib = await (await fetch(base + '/models/library.json', { headers: { cookie } })).json(); ok(lib.models.map(m => m.id).join() === 'recon_v4,ccc_supercar' && lib.models.every(m => m.checks.every(c => c[1] !== false)), 'library lists Recon v4 and the supercar, no failed checks'); }
   r = await fetch(base + '/api/gen/quote', { headers: { cookie } }); { const q = await r.json(); ok(r.ok && q.est === 0.8 && q.cap === 10 && q.spent === 1.6 && q.token_set === false, 'quote: $0.80 a run, $1.60 prior spend, $10 cap, no key'); }
   const jpg = 'data:image/jpeg;base64,' + Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(200)]).toString('base64');

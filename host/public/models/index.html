@@ -13,6 +13,7 @@ h1{font-size:24px;margin:4px 0 2px}h2{font-size:18px;margin:0 0 8px}.sub{color:v
 #badge{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:6px;font-size:13px;pointer-events:none}
 #loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none}
 #loading[hidden]{display:none}
+[hidden]{display:none!important} /* .row and other display rules must not show hidden parts (cars showed Recon's Moves) */
 .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
 button{font:inherit;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;cursor:pointer}
 button.on{background:var(--accent);border-color:var(--accent);color:#fff}
