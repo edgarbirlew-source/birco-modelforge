@@ -1,0 +1,88 @@
+// Perceptifx model QC, step 1: read any GLB ModelForge ships (meshopt, quantized, webp, skinned) and write a flat
+// copy the Python checks can read: world-space triangles per primitive, UVs, material, base-colour image.
+// Usage: node flatten_glb.mjs in.glb outdir
+import { NodeIO } from '@gltf-transform/core';
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { MeshoptDecoder } from 'meshoptimizer';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const [inp, outdir] = process.argv.slice(2);
+if (!inp || !outdir) { console.error('usage: node flatten_glb.mjs in.glb outdir'); process.exit(2); }
+await MeshoptDecoder.ready;
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
+const doc = await io.read(inp);
+const root = doc.getRoot();
+fs.mkdirSync(outdir, { recursive: true });
+
+function mul(m, v) { // column-major 4x4 * vec3 (point)
+  return [m[0]*v[0]+m[4]*v[1]+m[8]*v[2]+m[12], m[1]*v[0]+m[5]*v[1]+m[9]*v[2]+m[13], m[2]*v[0]+m[6]*v[1]+m[10]*v[2]+m[14]];
+}
+function mulDir(m, v) { return [m[0]*v[0]+m[4]*v[1]+m[8]*v[2], m[1]*v[0]+m[5]*v[1]+m[9]*v[2], m[2]*v[0]+m[6]*v[1]+m[10]*v[2]]; }
+
+const images = new Map();
+const mats = root.listMaterials();
+const matOut = mats.map((m, i) => {
+  const tex = m.getBaseColorTexture();
+  let image = null;
+  if (tex) {
+    if (!images.has(tex)) {
+      const ext = (tex.getMimeType() || 'image/png').split('/')[1].replace('jpeg', 'jpg');
+      const file = `tex${images.size}.${ext}`;
+      fs.writeFileSync(path.join(outdir, file), Buffer.from(tex.getImage()));
+      images.set(tex, file);
+    }
+    image = images.get(tex);
+  }
+  return { index: i, name: m.getName() || `material_${i}`, baseColorFactor: m.getBaseColorFactor(), image,
+           metallic: m.getMetallicFactor(), roughness: m.getRoughnessFactor(), alphaMode: m.getAlphaMode(), extras: m.getExtras() || {} };
+});
+
+const prims = [];
+const bufs = { pos: [], nrm: [], uv: [] };
+let vcount = 0;
+for (const scene of root.listScenes()) {
+  scene.traverse((node) => {
+    const mesh = node.getMesh();
+    if (!mesh) return;
+    const W = node.getWorldMatrix();
+    // nodes named after a part (wheel_front_l ...) are found by walking up to the nearest named ancestor
+    let owner = node, label = node.getName();
+    while (owner && !/^(wheel|body|q_body)/.test(owner.getName() || '')) owner = owner.getParentNode ? owner.getParentNode() : null;
+    if (owner) label = owner.getName();
+    for (const p of mesh.listPrimitives()) {
+      if (p.getMode() !== 4) continue; // triangles only
+      const P = p.getAttribute('POSITION'); if (!P) continue;
+      const N = p.getAttribute('NORMAL'); const T = p.getAttribute('TEXCOORD_0');
+      const idx = p.getIndices();
+      const n = P.getCount();
+      const tri = idx ? Array.from({ length: idx.getCount() }, (_, k) => idx.getScalar(k)) : Array.from({ length: n }, (_, k) => k);
+      const pos = new Float32Array(n * 3), nrm = new Float32Array(n * 3), uv = new Float32Array(n * 2);
+      const e3 = [0, 0, 0], e2 = [0, 0];
+      for (let k = 0; k < n; k++) {
+        const w = mul(W, P.getElement(k, e3)); pos.set(w, k * 3);
+        if (N) { const d = mulDir(W, N.getElement(k, e3)); const l = Math.hypot(...d) || 1; nrm.set([d[0]/l, d[1]/l, d[2]/l], k * 3); }
+        if (T) uv.set(T.getElement(k, e2), k * 2);
+      }
+      const ix = new Uint32Array(tri.map((v) => v + vcount));
+      prims.push({ node: label || '', mesh: mesh.getName() || '', material: p.getMaterial() ? mats.indexOf(p.getMaterial()) : -1,
+                   tris: ix.length / 3, has_normals: !!N, has_uv: !!T, first_index: 0 });
+      bufs.pos.push(pos); bufs.nrm.push(nrm); bufs.uv.push(uv); prims[prims.length - 1]._ix = ix;
+      vcount += n;
+    }
+  });
+}
+const cat = (arrs, T) => { const len = arrs.reduce((a, b) => a + b.length, 0); const o = new T(len); let off = 0; for (const a of arrs) { o.set(a, off); off += a.length; } return o; };
+fs.writeFileSync(path.join(outdir, 'pos.f32'), Buffer.from(cat(bufs.pos, Float32Array).buffer));
+fs.writeFileSync(path.join(outdir, 'nrm.f32'), Buffer.from(cat(bufs.nrm, Float32Array).buffer));
+fs.writeFileSync(path.join(outdir, 'uv.f32'), Buffer.from(cat(bufs.uv, Float32Array).buffer));
+let off = 0; for (const p of prims) { p.first_index = off; off += p._ix.length; }
+fs.writeFileSync(path.join(outdir, 'idx.u32'), Buffer.from(cat(prims.map((p) => p._ix), Uint32Array).buffer));
+for (const p of prims) delete p._ix;
+const anims = root.listAnimations().map((a) => a.getName());
+const nodes = root.listNodes().map((n) => n.getName());
+const skins = root.listSkins().length;
+fs.writeFileSync(path.join(outdir, 'model.json'), JSON.stringify({
+  source: path.basename(inp), bytes: fs.statSync(inp).size, extensions: root.listExtensionsUsed().map((e) => e.extensionName),
+  materials: matOut, primitives: prims, vertices: vcount, animations: anims, nodes, skins }, null, 1));
+console.log(`flattened ${path.basename(inp)}: ${prims.length} primitives, ${vcount} vertices, ${off / 3} triangles`);
