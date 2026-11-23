@@ -8,3 +8,4 @@
 - Geometry heavy lifting goes to Blender (separate process). Do not write a new subdivision/boolean kernel.
 - No purchases, paid GPU runs, public publishing or production releases without Edgar's approval.
 - Resume: read `docs/STATUS.md` first.
+- Models: every library model a change adds or alters must pass the Perceptifx model gate (`tools/perceptifx/`, publish-check job `perceptifx-model-gate`). Its rules come from Edgar's verdicts and live in Perceptifx; change them there and sync, never edit the copy here.

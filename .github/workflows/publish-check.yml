@@ -5,6 +5,12 @@ on:
   pull_request: {}
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'Perceptifx model gate: model id, comma list, or all'
+        required: false
+        default: 'ccc_supercar'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -58,3 +64,49 @@ jobs:
       - run: python tests/kathy_supercar_test.py   # MF-KATHY2b: supercar fixtures + ortho cameras
       - run: python tests/kathy_hull_fit_test.py   # MF-KATHY2c: outline hull fit (synthetic solid)
       - run: python tests/kathy_section_fit_test.py   # MF-KATHY2c2: section curves (synthetic rounded solid)
+
+  # Perceptifx model gate (2026-11-23): Edgar's model verdicts are rules (tools/perceptifx/rules/model-rules.json).
+  # Every library model a change adds or alters is rendered (paint-shop and Fold size), measured, and blocked if a
+  # rule fails; Claude + OpenAI then review the renders on perceptifx-web (advisory, findings listed for Edgar).
+  perceptifx-model-gate:
+    if: ${{ github.event_name != 'push' || !(startsWith(github.event.head_commit.message, 'Merge pull request') || startsWith(github.event.head_commit.message, 'Merge PR') || contains(github.event.head_commit.message, '(#')) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # proves to perceptifx-web that this job is ModelForge's (no shared secret)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install numpy pillow
+      - run: npm install --no-save --no-package-lock --prefix tools/perceptifx @gltf-transform/core@4.5.1 @gltf-transform/extensions@4.5.1 meshoptimizer@1.3.0
+      - name: Perceptifx gate
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          extra=""
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            if [ "$IDS" = "all" ]; then sel="--all"; else
+              echo "$IDS" | grep -Eq '^[A-Za-z0-9_.,-]+$' || { echo "bad ids"; exit 2; }
+              sel="--ids $IDS"; fi
+          elif [ "$EVENT" = "pull_request" ]; then
+            sel="--changed-since origin/$BASE_REF"
+            git diff --name-only "origin/$BASE_REF...HEAD" | grep -q '^tools/perceptifx/' && extra="--report-all"
+          else
+            sel="--changed-since HEAD~1"
+          fi
+          python tools/perceptifx/gate.py --library host/public/models/library.json $sel $extra --out qc-out --ai
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perceptifx-model-gate
+          path: qc-out
+          if-no-files-found: ignore
