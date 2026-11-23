@@ -2,6 +2,15 @@
  "_doc": "Models taken out of the ModelForge library and tool pickers on 2026-11-23 because they were rejected, replaced by a newer version or never finished. Nothing was deleted: every file is still on the server and opens from /models/?view=archive. Delete for good only with Edgar's yes.",
  "models": [
   {
+   "id": "ccc_supercar_v4",
+   "title": "Cross Country Chaos supercar v4",
+   "note": "Clearcoat viewer copy, 260,000-triangle body baked onto one paint_body material",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v5: the paint colour also painted the glass, old blue was left at the wheel arches, edges looked torn in the game paint shop",
+   "glb": "/models/data/ccc_supercar_v4.glb"
+  },
+  {
    "id": "recon_v5",
    "title": "Recon the Raccoon v5",
    "note": "Both eyes matched, but the iris was so dark it read as one big pupil",

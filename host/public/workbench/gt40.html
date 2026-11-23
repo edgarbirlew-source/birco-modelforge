@@ -195,14 +195,32 @@ function lampKind(mesh,mat){mesh=mesh||'';mat=mat||'';
   if(/^(led_drl|drl|lamp_head|headlight_lens)/i.test(mat)||(/light_head|head_?lamp|headlight/i.test(mesh)&&/led|drl|lens_clear|projector|bulb/i.test(mat)&&!/housing/i.test(mat)))return 'head';
   return null;}
 let PAINT=[],PS={touched:false,custom:false};
+/* Texel paint (Edgar 2026-11-23, Supercar v5): a paint material with extras.paintHue keeps its colour texture, and a new colour recolours
+   every texel of that hue, keeping its brightness. Glass, trim and lights share the texture but are not that hue, so they stay; no old
+   colour survives at the edges. Same maths as the game (car-game src/painttex.js). */
+function tpWeight(r,g,b,hue){const mx=Math.max(r,g,b),d=mx-Math.min(r,g,b)+1e-6,ss=(a,c,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(c-a)));return t*t*(3-2*t);};
+  const h=(mx===r?((((g-b)/d)%6)+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4)*60,dh=Math.abs(((h-hue+540)%360)-180);
+  return (1-ss(28,48,dh))*ss(0.16,0.36,d/(mx+1e-6))*ss(0.025,0.08,mx)*ss(0.035,0.08,d);}
+function tpCanvas(T,hex){if(T.cache[hex])return T.cache[hex];const img=T.img,w=img.width,h=img.height,cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');cx.drawImage(img,0,0);
+  const id=cx.getImageData(0,0,w,h),px=id.data,lin=x=>x<=0.04045?x/12.92:Math.pow((x+0.055)/1.055,2.4),srgb=x=>{x=Math.min(1,Math.max(0,x));return x<=0.0031308?x*12.92:1.055*Math.pow(x,1/2.4)-0.055;};
+  const n=parseInt(hex.slice(1),16),t=[(n>>16)&255,(n>>8)&255,n&255].map(c=>lin(c/255)),lr=lin(T.ref);
+  for(let p=0;p<px.length;p+=4){const r=px[p]/255,g=px[p+1]/255,b=px[p+2]/255,wt=tpWeight(r,g,b,T.hue);if(wt<0.004)continue;let k=lin(Math.max(r,g,b))/lr;if(k>0.85)k=0.85+(1-Math.exp(-(k-0.85)*2))*0.35;const hi=Math.max(0,k-1)*0.25;
+    for(let c=0;c<3;c++)px[p+c]=Math.round(px[p+c]*(1-wt)+srgb(t[c]*k+hi)*255*wt);}
+  cx.putImageData(id,0,0);return T.cache[hex]=cv;}
+function tpShow(P,hex){const T=P.tp;if(!T.tex){T.tex=new Set();const own=new Map();/* body materials get their own copy of the texture: wheels and brakes share the image but keep their colours */
+    for(const o of meshes){let w=false;for(let q=o;q;q=q.parent)if(/wheel/i.test(q.name||''))w=true;if(w)continue;
+      for(const mt of [].concat(o.material))if(mt&&mt.map&&(mt.map.userData.tpOrig||mt.map.image)===T.img){if(!own.has(mt.map)){const c=mt.map.clone();c.userData={tpOrig:T.img};own.set(mt.map,c);}if(!T.tex.has(mt.map)){mt.map=own.get(mt.map);mt.needsUpdate=true;}T.tex.add(mt.map);}}}
+  const img=hex?tpCanvas(T,hex):T.img;for(const t of T.tex)if(t.image!==img){t.image=img;t.needsUpdate=true;}}
+
 const pc=document.getElementById('pcol'),pg=document.getElementById('pgloss'),pmet=document.getElementById('pmetal');
-function paintUI(){if(!PAINT.length)return;const o=PAINT[0].orig;pc.value=PAINT[0].gt?'#4ea3de':'#'+o.color.getHexString();
+function paintUI(){if(!PAINT.length)return;const o=PAINT[0].orig;pc.value=PAINT[0].gt?'#4ea3de':PAINT[0].tp?'#2a55c8':'#'+o.color.getHexString();/* texel paint: the texture's own blue */
   pg.value=Math.round(Math.max(0,Math.min(1,Math.max((0.75-o.roughness)/0.7,o.clearcoat>0.5?(0.47-o.clearcoatRoughness)/0.45:0)))*100);/* a clearcoat car reads as glossy even when its base coat is rough */pmet.checked=o.metalness>0.3;PS.touched=false;PS.custom=false;finUI();}
 function finUI(){const g=+pg.value;document.querySelectorAll('[data-fin]').forEach(b=>b.classList.toggle('on',PS.touched&&({gloss:92,satin:45,matte:0})[b.dataset.fin]===g));}
 function applyPaint(){const g=+pg.value/100,metal=pmet.checked;
   for(const P of PAINT){const m=P.mat,o=P.orig;
-    if(!PS.touched){for(const k of ['roughness','metalness','clearcoat','clearcoatRoughness'])m[k]=o[k];if(P.gt)U.uOn.value=0;else{m.color.copy(o.color);m.map=o.map;m.vertexColors=o.vertexColors;}m.needsUpdate=true;continue;}
+    if(!PS.touched){for(const k of ['roughness','metalness','clearcoat','clearcoatRoughness'])m[k]=o[k];if(P.gt)U.uOn.value=0;else{m.color.copy(o.color);if(P.tp)tpShow(P,null);else m.map=o.map;m.vertexColors=o.vertexColors;}m.needsUpdate=true;continue;}
     if(P.gt){U.uOn.value=PS.custom?1:0;U.uNew.value.set(pc.value);U.uMetal.value=metal?0.55:0;}
+    else if(P.tp){tpShow(P,PS.custom?pc.value:null);m.metalness=metal?0.65:0.04;}
     else{if(PS.custom){m.color.set(pc.value);m.map=null;m.vertexColors=false;}else{m.color.copy(o.color);m.map=o.map;m.vertexColors=o.vertexColors;}m.metalness=metal?0.65:0.04;}
     m.roughness=0.75-0.7*g;m.clearcoat=Math.min(1,g*5);m.clearcoatRoughness=0.02+0.45*(1-g);m.needsUpdate=true;}
   finUI();}
@@ -229,7 +247,7 @@ async function load(id){
       if(o.material&&o.material.name==='paint'){o.material=o.material.clone();paintMat=o.material;hookPaint(paintMat);}return;}
     const arr=Array.isArray(o.material),ms=(arr?o.material:[o.material]).map(mt=>{if(!mt)return mt;
       if(/^paint/i.test(mt.name)){if(!up.has(mt)){let p;if(mt.isMeshPhysicalMaterial)p=mt.clone();else{p=new THREE.MeshPhysicalMaterial();THREE.MeshStandardMaterial.prototype.copy.call(p,mt);p.defines={STANDARD:'',PHYSICAL:''};}
-        up.set(mt,p);PAINT.push({mat:p,orig:{color:p.color.clone(),roughness:p.roughness,metalness:p.metalness,clearcoat:p.clearcoat,clearcoatRoughness:p.clearcoatRoughness,map:p.map,vertexColors:p.vertexColors}});}return up.get(mt);}
+        up.set(mt,p);PAINT.push({mat:p,orig:{color:p.color.clone(),roughness:p.roughness,metalness:p.metalness,clearcoat:p.clearcoat,clearcoatRoughness:p.clearcoatRoughness,map:p.map,vertexColors:p.vertexColors},tp:(p.map&&mt.userData&&+mt.userData.paintHue)?{hue:+mt.userData.paintHue,ref:+mt.userData.paintRef||0.7,img:p.map.userData.tpOrig||(p.map.userData.tpOrig=p.map.image),tex:null,cache:{}}:null});}return up.get(mt);}
       const k=lampKind(o.name,mt.name);if(!k||!mt.emissive)return mt;
       if(!lit.has(mt)){const c=mt.clone();c.userData={...mt.userData,...LAMP[k]};if(c.map&&!c.emissiveMap)c.emissiveMap=c.map;lit.set(mt,c);}return lit.get(mt);});
     o.material=arr?ms:ms[0];});
