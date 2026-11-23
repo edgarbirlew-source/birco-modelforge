@@ -2,12 +2,12 @@
  "_doc": "ModelForge model library shown on /models/, grouped by category. A model goes here only after its checks pass; tools/models_check.py re-runs the file checks in CI. Old, rejected or unfinished models live in archive.json (hidden, opened from /models/?view=archive). Generated models from the on-screen tool are listed from the server, not here.",
  "models": [
   {
-   "id": "recon_v6",
-   "title": "Recon the Raccoon v6",
+   "id": "recon_v7",
+   "title": "Recon the Raccoon v7",
    "date": "2026-11-23",
-   "glb": "data/recon_v6.glb",
-   "sha256": "9b85849f751584f33d4f91d44796d9e15ddc47e90aef946c303c4ce1a888012a",
-   "summary": "Season 1 look, 1.37 m tall, rigged with 7 moves (cheer, idle, interact, point, run, sit, walk). v6: a clearly brown iris with a smaller pupil in both eyes, so his eyes no longer read as one big black pupil; both eyes still match (same size, same highlights, both looking ahead). Everything else as v5.",
+   "glb": "data/recon_v7.glb",
+   "sha256": "91a71b4b25ba9564afe40f2f5655c4ceb0fddc2d3b912f206db25402ba3335d5",
+   "summary": "Season 1 look, 1.37 m tall, rigged with 7 moves (cheer, idle, interact, point, run, sit, walk). v7: a bigger, warmer brown iris with a medium pupil and a lighter centre, so his eyes look alert instead of staring; both eyes still match (same size, same highlights, both looking ahead). Everything else as v6.",
    "source": "hyper3d Rodin Gen-2 from the Season 1 master sheet, finished in Blender (rig, weights, moves). Used by the Recon Games 7-9 and 10-12 games.",
    "checks": [
     [
@@ -27,7 +27,7 @@
      true
     ],
     [
-     "Both eyes match: same brown iris with a smaller pupil, same highlights, both looking ahead",
+     "Both eyes match: bigger brown iris, medium pupil, same highlights, both looking ahead",
      true
     ],
     [
@@ -43,28 +43,30 @@
      true
     ],
     [
-     "Owner look review on v6",
+     "Owner look review on v7",
      null
     ]
    ],
    "kind": "character",
    "category": "characters",
-   "thumb": "img/recon_v6_eyes.jpg",
+   "thumb": "img/recon_v7.jpg",
    "photos": [
-    "img/recon_v6_eyes.jpg"
+    "img/recon_v7.jpg",
+    "img/recon_v7_face.jpg"
    ]
   },
   {
-   "id": "chip",
-   "title": "Chip",
+   "id": "chip_v2",
+   "title": "Chip v2",
    "date": "2026-11-23",
-   "glb": "data/chip.glb",
-   "sha256": "eb9abab12ceefa8ea240a07bb9cd67537eb490aab1d91ca069a2c4d541fc3a11",
-   "thumb": "img/chip.jpg",
+   "glb": "data/chip_v2.glb",
+   "sha256": "4c904560ada71725dce7bfa4075b9adb791761eb99b396163b56d6df153b1c7b",
+   "thumb": "img/chip_v2.jpg",
    "photos": [
-    "img/chip.jpg"
+    "img/chip_v2.jpg",
+    "img/chip_v2_face.jpg"
    ],
-   "summary": "Season 1 look, 12 in (0.305 m) chipmunk explorer, no feather. Rigged with 3 moves (cheer, idle, talk); both eyes match.",
+   "summary": "Season 1 look, 12 in (0.305 m) chipmunk explorer, no feather. Rigged with 3 moves (cheer, idle, talk). v2: both eyes now have a brown iris, pupil and highlights like the character sheet (v1 had no iris).",
    "source": "hyper3d Rodin Gen-2 from the Season 1 character sheet, finished in Blender (rig, weights, moves, eye clean-up).",
    "checks": [
     [
@@ -80,7 +82,7 @@
      true
     ],
     [
-     "Both eyes match: same size and colour, both looking ahead",
+     "Both eyes match: brown iris, pupil and two highlights, both looking ahead",
      true
     ],
     [
@@ -88,7 +90,7 @@
      true
     ],
     [
-     "File format the games load: meshopt, webp, quantized; 557 KB",
+     "File format the games load: meshopt, webp, quantized; 558 KB",
      true
     ],
     [
@@ -211,16 +213,17 @@
    }
   },
   {
-   "id": "soy",
-   "title": "Soy",
+   "id": "soy_v2",
+   "title": "Soy v2",
    "date": "2026-11-23",
-   "glb": "data/soy.glb",
-   "sha256": "6f0d4e6e37963a2ebdfcb969d1253eb42552aba538f9ccd4cd93ab9f2d385baf",
-   "thumb": "img/soy.jpg",
+   "glb": "data/soy_v2.glb",
+   "sha256": "51560d7396b6010dbdf77d716afd0d3b466bc9125927374f5884986db28e904b",
+   "thumb": "img/soy_v2.jpg",
    "photos": [
-    "img/soy.jpg"
+    "img/soy_v2.jpg",
+    "img/soy_v2_face.jpg"
    ],
-   "summary": "Season 1 look, 0.75 m pug in the Recon shirt. Rigged with 7 moves (cheer, idle, interact, point, run, talk, walk); both eyes match.",
+   "summary": "Season 1 look, 0.75 m pug in the Recon shirt. Rigged with 7 moves (cheer, idle, interact, point, run, talk, walk). v2: brown iris with a medium pupil in both eyes, like the character sheet (v1 eyes were almost all black pupil).",
    "source": "hyper3d Rodin Gen-2 from the Season 1 character sheet, finished in Blender (rig, weights, moves, eye clean-up).",
    "checks": [
     [
@@ -236,7 +239,7 @@
      true
     ],
     [
-     "Both eyes match: same size and colour, both looking ahead",
+     "Both eyes match: brown iris, medium pupil, both looking ahead",
      true
     ],
     [
@@ -372,16 +375,17 @@
    }
   },
   {
-   "id": "dumpy",
-   "title": "Dumpy",
+   "id": "dumpy_v2",
+   "title": "Dumpy v2",
    "date": "2026-11-23",
-   "glb": "data/dumpy.glb",
-   "sha256": "47f0cabf872882b8775b5883abec5b0590798595cfa0b5d4ea1f079ecc050d98",
-   "thumb": "img/dumpy.jpg",
+   "glb": "data/dumpy_v2.glb",
+   "sha256": "48959ae11d68092467c7f95e426a1db2e506dcde69cac9a893f24e8293c0606b",
+   "thumb": "img/dumpy_v2.jpg",
    "photos": [
-    "img/dumpy.jpg"
+    "img/dumpy_v2.jpg",
+    "img/dumpy_v2_face.jpg"
    ],
-   "summary": "Season 1 look, 0.62 m turtle explorer. Rigged with 7 moves (cheer, idle, interact, point, run, talk, walk); both eyes match.",
+   "summary": "Season 1 look, 0.62 m turtle explorer. Rigged with 7 moves (cheer, idle, interact, point, run, talk, walk). v2: brown iris with a medium pupil in both eyes, under the same heavy lids as the character sheet (v1 eyes were almost all black pupil).",
    "source": "hyper3d Rodin Gen-2 from the Season 1 character sheet, finished in Blender (rig, weights, moves, eye clean-up).",
    "checks": [
     [
@@ -397,7 +401,7 @@
      true
     ],
     [
-     "Both eyes match: same size and colour, both looking ahead",
+     "Both eyes match: brown iris, medium pupil, both looking ahead",
      true
     ],
     [
@@ -405,7 +409,7 @@
      true
     ],
     [
-     "File format the games load: meshopt, webp, quantized; 691 KB",
+     "File format the games load: meshopt, webp, quantized; 698 KB",
      true
     ],
     [
@@ -452,16 +456,17 @@
    }
   },
   {
-   "id": "elijah",
-   "title": "Elijah",
+   "id": "elijah_v2",
+   "title": "Elijah v2",
    "date": "2026-11-23",
-   "glb": "data/elijah.glb",
-   "sha256": "924b660688e6999a41d0652483bc57d55678759e04a73137ddc8bdf08ac74347",
-   "thumb": "img/elijah.jpg",
+   "glb": "data/elijah_v2.glb",
+   "sha256": "d155186b91375e662479dcba888c3a58307b9526af12e2d8e6052610aa7c3fcd",
+   "thumb": "img/elijah_v2.jpg",
    "photos": [
-    "img/elijah.jpg"
+    "img/elijah_v2.jpg",
+    "img/elijah_v2_face.jpg"
    ],
-   "summary": "Season 1 look, 1.75 m elephant explorer. Rigged with 7 moves (cheer, idle, interact, point, run, talk, walk); both eyes match.",
+   "summary": "Season 1 look, 1.75 m elephant explorer. Rigged with 7 moves (cheer, idle, interact, point, run, talk, walk). v2: new round gold glasses with arms back to the ears (the scan's glasses were broken and smeared), a clean rounded trunk tip (the pipe-like bowl is gone), the trunk now moves as one piece in every move instead of tearing off the chest, and white eyes with a brown iris.",
    "source": "hyper3d Rodin Gen-2 from the Season 1 character sheet, finished in Blender (rig, weights, moves, eye clean-up).",
    "checks": [
     [
@@ -477,15 +482,15 @@
      true
     ],
     [
-     "Both eyes match: same size and colour, both looking ahead",
+     "Both eyes match: white with a brown iris, both looking ahead",
      true
     ],
     [
-     "30,000 triangles, one material (Material_0)",
+     "32,384 triangles (30,000 body plus the new glasses), one material (Material_0)",
      true
     ],
     [
-     "File format the games load: meshopt, webp, quantized; 672 KB",
+     "File format the games load: meshopt, webp, quantized; 671 KB",
      true
     ],
     [

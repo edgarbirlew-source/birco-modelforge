@@ -2,6 +2,51 @@
  "_doc": "Models taken out of the ModelForge library and tool pickers on 2026-11-23 because they were rejected, replaced by a newer version or never finished. Nothing was deleted: every file is still on the server and opens from /models/?view=archive. Delete for good only with Edgar's yes.",
  "models": [
   {
+   "id": "recon_v6",
+   "title": "Recon the Raccoon v6",
+   "note": "v6 pupil read as too small: Edgar said he looked like he was in a trance",
+   "category": "characters",
+   "from": "Models",
+   "why": "Replaced by v7: bigger brown iris with a medium pupil, so he no longer looks like he's in a trance",
+   "glb": "/models/data/recon_v6.glb"
+  },
+  {
+   "id": "chip",
+   "title": "Chip v1",
+   "note": "The eyes had no iris (all dark)",
+   "category": "characters",
+   "from": "Models",
+   "why": "Replaced by v2: brown iris, pupil and highlights in both eyes",
+   "glb": "/models/data/chip.glb"
+  },
+  {
+   "id": "soy",
+   "title": "Soy v1",
+   "note": "Eyes were a huge black pupil with a thin ring",
+   "category": "characters",
+   "from": "Models",
+   "why": "Replaced by v2: brown iris with a medium pupil",
+   "glb": "/models/data/soy.glb"
+  },
+  {
+   "id": "dumpy",
+   "title": "Dumpy v1",
+   "note": "Eyes were a huge black pupil with a thin ring",
+   "category": "characters",
+   "from": "Models",
+   "why": "Replaced by v2: brown iris with a medium pupil",
+   "glb": "/models/data/dumpy.glb"
+  },
+  {
+   "id": "elijah",
+   "title": "Elijah v1",
+   "note": "Glasses broken and smeared into the face, pipe-like bowl on the trunk tip, trunk tore away from the chest in moves",
+   "category": "characters",
+   "from": "Models",
+   "why": "Replaced by v2: new gold glasses, rounded trunk tip, trunk moves as one piece",
+   "glb": "/models/data/elijah.glb"
+  },
+  {
    "id": "ccc_supercar_v4",
    "title": "Cross Country Chaos supercar v4",
    "note": "Clearcoat viewer copy, 260,000-triangle body baked onto one paint_body material",
