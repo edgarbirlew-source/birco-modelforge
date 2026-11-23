@@ -541,32 +541,32 @@
   },
   {
    "id": "ccc_supercar",
-   "title": "Supercar v6",
+   "title": "Supercar v7",
    "date": "2026-11-23",
-   "glb": "data/ccc_supercar_v6.glb",
-   "sha256": "6c93ab8f68fc682d0e165c41a68e26523e8bad5d3220215423166fa8f39969e7",
-   "thumb": "img/ccc_supercar_v6.jpg",
+   "glb": "data/ccc_supercar_v7.glb",
+   "sha256": "96b97b2e52a765102a52000c39ef1c494e3b5966528e74dfa9518cb18da759ca",
+   "thumb": "img/ccc_supercar_v7.jpg",
    "photos": [
-    "img/ccc_supercar_v6.jpg",
-    "img/ccc_supercar_v6_views.jpg"
+    "img/ccc_supercar_v7.jpg",
+    "img/ccc_supercar_v7_views.jpg"
    ],
-   "summary": "Cross Country Chaos supercar, the same file the game uses. v6 fixes what you flagged in the paint shop: the car no longer looks like a sketch coloured in with coloured pencils. The drawn lines and hatching are gone from the paint, and the vents, intakes and headlights are clean dark shapes. A new colour still recolours only the paint, so glass stays clear. Pick a colour in the vehicle viewer to try it.",
-   "source": "hyper3d Rodin Gen-2 from Kathy's design renderings. Rebuilt in Blender from the raw scan: 158,000-triangle body (56,000 light model in the game), faces sorted into paint_body, glass, satin_trim and light_tail, all sharing the scan's colour texture; paint_body says which hue is paint (extras paintHue 222), and the viewer and game recolour only texels of that hue. Scripts: car-game assets/vehicles/supercar/ai/v5; v6 texture clean-up scripts in the BIRCO project files (modelforge/supercar/pencil_fix). Photos: Blender renders of this file (red, then white).",
+   "summary": "Cross Country Chaos supercar, the same file the game uses. v7 fixes the missed paint you saw in the paint shop: the wheel-arch edges, sills, front splitter, side-intake surrounds, rear quarter and rear bumper were dark trim that never took the colour, and now they are paint in every colour and finish. The rear wing, intake and grille openings, glass, tyres and lights stay as they were. Pick a colour in the vehicle viewer to try it.",
+   "source": "hyper3d Rodin Gen-2 from Kathy's design renderings. Rebuilt in Blender from the raw scan: 158,000-triangle body (56,000 light model in the game), faces sorted into paint_body, glass, satin_trim and light_tail, all sharing the scan's colour texture; paint_body says which hue is paint (extras paintHue 222), and the viewer and game recolour only texels of that hue. Scripts: car-game assets/vehicles/supercar/ai/v5; v6 texture clean-up and v7 full-paint scripts in the BIRCO project files (modelforge/supercar/pencil_fix, modelforge/supercar/v7_full_paint). Photos: Blender renders of this file (red, then white).",
    "checks": [
     [
-     "Smooth paint: no drawn lines or hatching left on the body paint; vents, intakes and headlights kept as clean dark shapes (white and red renders)",
+     "Paint covers every body panel: arch edges, sills, splitter, intake surrounds, rear quarter and rear bumper take the colour (white, red and black gloss renders, also at Fold-phone size)",
      true
     ],
     [
-     "Paint changes only the body paint: glass, black trim, lights, wheels and brake calipers keep their look",
+     "Stays unpainted: rear wing, intake and grille openings, glass, tyres, wheels and lights",
      true
     ],
     [
-     "Small stray trim and glass patches inside the paint merged into the paint, so window and rocker edges are tidier",
+     "Smooth paint: no drawn lines or hatching on the body paint",
      true
     ],
     [
-     "Body 158,000 triangles, wheels 7,000 each; same size and wheel positions as v5 (game loader check)",
+     "Body 158,000 triangles, wheels 7,000 each; same size and wheel positions as v6 (game loader check)",
      true
     ],
     [
@@ -574,11 +574,11 @@
      true
     ],
     [
-     "Owner look review on v6",
+     "Owner look review on v7",
      null
     ],
     [
-     "Game copy: this same file is the game's Supercar from car-game PR #274",
+     "Game copy: this same file is the game's Supercar from car-game PR #276",
      null
     ]
    ],
