@@ -2,6 +2,15 @@
  "_doc": "Models taken out of the ModelForge library and tool pickers on 2026-11-23 because they were rejected, replaced by a newer version or never finished. Nothing was deleted: every file is still on the server and opens from /models/?view=archive. Delete for good only with Edgar's yes.",
  "models": [
   {
+   "id": "ccc_supercar_v7",
+   "title": "Cross Country Chaos supercar v7",
+   "note": "Full paint on every body panel",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v8: after a repaint, old blue stayed on the edges of the glass and trim (Perceptifx issue #206)",
+   "glb": "/models/data/ccc_supercar_v7.glb"
+  },
+  {
    "id": "ccc_supercar_v6",
    "title": "Cross Country Chaos supercar v6",
    "note": "Smooth paint, no pencil-sketch look",
