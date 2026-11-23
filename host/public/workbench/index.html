@@ -47,9 +47,9 @@ figcaption{font-size:.84rem;color:var(--muted)}
     <div style="display:grid;gap:10px;min-width:0">
       <div class="row">
         <select id="model" aria-label="Model">
-          <option value="candidate_c15">Candidate C15 draft: C14 fitted to the goal photo (photo A until the goal photo is attached): angled louvres and low scoop, extruded grille with SUPER DUTY letters and high oval, headlamps tucked under the hood, plate bumper with tube hoop, pocket flares, all-terrain tyres on black multi-spoke wheels, step bars, fender badge; silhouette, overlap, orphan, gap, straightness and symmetry tests in the report (not a release candidate)</option>
-          <optgroup label="Other vehicles">
-            <option value="gt40_g6">GT40 G6 preview (interim)</option>
+          <optgroup label="Vehicles">
+            <option value="candidate_c15">F-350 truck C15 (draft)</option>
+            <option value="gt40_g6">GT40 G6 (preview)</option>
           </optgroup>
         </select>
         <button id="clay" class="on">Clay</button><button id="mats">Materials</button><button id="wire">Wireframe</button>
@@ -392,6 +392,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 // Hosted app: AI meshes ship without surface normals; without them most phone GPUs light every pixel black.
@@ -415,21 +416,49 @@ const CLAY=new THREE.MeshStandardMaterial({color:0x9c968c,roughness:.62,metalnes
 function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
 new ResizeObserver(size).observe(cv);
 let root=null,mode='clay',wire=false,parts=[],sel=null;const cache={};
+/* Workbench lists every model in the library (/models/library.json) by the Models page's categories, plus the two
+   workbench drafts. Archived models stay out. Library models load from /models/; drafts from this folder's data/. */
+const URLS={},LABELS={candidate_c15:'F-350 truck C15 (draft)',gt40_g6:'GT40 G6 (preview)'};
+const WB_DRAFTS={vehicles:['candidate_c15','gt40_g6']};
+const WB_CATS=[{id:'characters',label:'Characters'},{id:'vehicles',label:'Vehicles'},{id:'world',label:'Map and world pieces'},{id:'buildings',label:'Buildings'},{id:'objects',label:'Objects'}];
+async function addLibrary(){
+  const sel=document.getElementById('model');const keep=sel.value;
+  let d={models:[],categories:WB_CATS};
+  try{const r=await fetch('/models/library.json',{cache:'no-cache'});if(r.ok)d=await r.json();}catch(e){}
+  const cats=Array.isArray(d.categories)&&d.categories.length?d.categories:WB_CATS;
+  sel.innerHTML='';
+  for(const c of cats){
+    const g=document.createElement('optgroup');g.label=c.label;
+    for(const m of (d.models||[]).filter(m=>m.category===c.id&&m.glb)){
+      const v='lib:'+m.id;URLS[v]=new URL(m.glb,location.origin+'/models/').pathname;LABELS[v]=m.title||m.id;
+      const o=document.createElement('option');o.value=v;o.textContent=LABELS[v];g.appendChild(o);}
+    for(const v of WB_DRAFTS[c.id]||[]){const o=document.createElement('option');o.value=v;o.textContent=LABELS[v];g.appendChild(o);}
+    if(!g.children.length){const o=document.createElement('option');o.disabled=true;o.textContent='None yet';g.appendChild(o);}
+    sel.appendChild(g);}
+  if([...sel.options].some(o=>o.value===keep))sel.value=keep;
+}
+let mixer=null;const clock=new THREE.Clock();
 const b64buf=t=>{const s=atob(t.trim());const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer;};
 async function load(id){
   st.textContent='Loading '+id+'…';
-  if(!cache[id]){const r=await fetch('data/'+id+'.glb');if(!r.ok)throw new Error(id+': '+r.status);cache[id]=await new GLTFLoader().parseAsync(await r.arrayBuffer(),'');mfFixNormals(cache[id].scene);}
-  if(root)scene.remove(root);root=cache[id].scene.clone(true);
+  if(!cache[id]){const r=await fetch(URLS[id]||('data/'+id+'.glb'),{cache:'no-cache'});if(!r.ok)throw new Error(id+': '+r.status);cache[id]=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await r.arrayBuffer(),'');mfFixNormals(cache[id].scene);}
+  if(root)scene.remove(root);
+  /* rigged models (Recon) keep their own scene: a plain clone would cut the mesh off its skeleton */
+  let skinned=false;cache[id].scene.traverse(o=>{if(o.isSkinnedMesh)skinned=true;});
+  root=skinned?cache[id].scene:cache[id].scene.clone(true);
+  root.traverse(o=>{if(o.isMesh&&o.userData.home){o.position.copy(o.userData.home);o.scale.copy(o.userData.homeS);}});
+  if(mixer){mixer.stopAllAction();mixer=null;}
+  const idle=(cache[id].animations||[]).find(a=>a.name==='idle')||null;if(idle){mixer=new THREE.AnimationMixer(root);mixer.clipAction(idle).play();}
   const box=new THREE.Box3().setFromObject(root);const c=box.getCenter(new THREE.Vector3());root.position.set(-c.x,-box.min.y,-c.z);scene.add(root);
   parts=[];root.traverse(o=>{if(o.isMesh){o.userData.mat=o.userData.mat||o.material;o.userData.home=o.position.clone();o.userData.homeS=o.scale.clone();parts.push(o);}});
   const groups={};for(const p of parts){const k=groupName(p);(groups[k]=groups[k]||[]).push(p);}
   GROUPS=groups;buildList();applyMode();history=[];future=[];sel=null;showSel();
   let tris=0;for(const p of parts)tris+=(p.geometry.index?p.geometry.index.count:p.geometry.attributes.position.count)/3;
-  st.textContent=`${id.replace(/_/g,' ')} · ${Object.keys(groups).length} parts · ${Math.round(tris).toLocaleString()} triangles`;
+  st.textContent=`${LABELS[id]||id.replace(/_/g,' ')} · ${Object.keys(groups).length} parts · ${Math.round(tris).toLocaleString()} triangles`;
   /* small objects (e.g. a mug): scale the truck-sized camera presets to the model */
   {const sz=box.getSize(new THREE.Vector3());const k=Math.min(1,Math.max(sz.x,sz.y,sz.z)/6.5*2.5);if(Math.abs(k-FITK)>1e-3||!loadedOnce){FITK=k;cam.near=Math.max(0.0005,0.05*k);cam.updateProjectionMatrix();ctl.minDistance=0.02*k;view('front34');loadedOnce=true;}}
   const _sv=document.getElementById('seamv');if(_sv&&_sv.value)seamView(_sv.value);
-  if(/^(mug_|teacup_|dress_|pink_)/.test(id)&&mode==='clay')document.getElementById('mats').click(); /* objects open in their real materials */
+  if((/^(mug_|teacup_|dress_|pink_)/.test(id)||id.startsWith('lib:'))&&mode==='clay')document.getElementById('mats').click(); /* objects open in their real materials */
 }
 let GROUPS={},loadedOnce=false,FITK=1;
 function groupName(o){let n=o.name||'';let p=o;while(p&&p!==root){if(/^wheel_[FR][LR]$/.test(p.name))return p.name;p=p.parent;}
@@ -484,9 +513,9 @@ const ray=new THREE.Raycaster();let down=null;
 cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
 cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return;const r=cv.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),cam);const h=ray.intersectObjects(parts,false)[0];if(h){const k=Object.keys(GROUPS).find(k=>GROUPS[k].includes(h.object));if(k){pick(k);document.querySelector(`#parts div[data-k="${k}"]`)?.scrollIntoView({block:'nearest'});}}});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTimeout(setBg,0)});
-(function loop(){requestAnimationFrame(loop);ctl.update();R.render(scene,cam);})();
+(function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();if(mixer)mixer.update(dt);ctl.update();R.render(scene,cam);})();
 window.__mfView={camera:cam,controls:ctl,baseAspect:16/9,reset:()=>view('front34')}; // hosted app: phone controls (mf-mobile.js)
-size();const _q=new URLSearchParams(location.search).get('model');if(_q==='gt40_g6')location.replace('/workbench/gt40.html?model=gt40_g6_lod0');if(_q==='gt40_g5_real')location.replace('/workbench/gt40.html?model=gt40_g5_lod0');if(_q==='gt40_g4_photoreal')location.replace('/workbench/gt40.html?model=gt40_g4_lod0');const _start=_q&&[...document.getElementById('model').options].some(o=>o.value===_q)?_q:'candidate_c15';document.getElementById('model').value=_start;load(_start).catch(e=>st.textContent='Could not load the model: '+e.message);
+size();await addLibrary();const _q=new URLSearchParams(location.search).get('model');if(_q==='gt40_g6')location.replace('/workbench/gt40.html?model=gt40_g6_lod0');if(_q==='gt40_g5_real')location.replace('/workbench/gt40.html?model=gt40_g5_lod0');if(_q==='gt40_g4_photoreal')location.replace('/workbench/gt40.html?model=gt40_g4_lod0');const _start=_q&&[...document.getElementById('model').options].some(o=>o.value===_q)?_q:'candidate_c15';document.getElementById('model').value=_start;load(_start).catch(e=>st.textContent='Could not load the model: '+e.message);
 </script>
 
 </body></html>
