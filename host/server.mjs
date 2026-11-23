@@ -180,6 +180,13 @@ http.createServer(async (req, res) => {
       await unlink(f).catch(() => {}); await unlink(f + '.meta.json').catch(() => {}); return json(res, 200, { ok: true }); }
     return json(res, 405, { error: 'method not allowed' });
   }
+  if (path === '/api/client-log') { // a page's script error, written to the server log (2026-11-23: a phone-only failure was silent)
+    if (!authed(req)) return json(res, 401, { error: 'signed out' });
+    if (req.method !== 'POST' || req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' });
+    let b = ''; for await (const c of req) { b += c; if (b.length > 4096) return send(res, 413, 'Too large'); }
+    console.log('client-error ' + JSON.stringify(b.slice(0, 2000)));
+    return json(res, 200, { ok: true });
+  }
   if (path.startsWith('/api/gen/')) { // image to 3D: sign-in required; POST also needs the app header (blocks cross-site posts)
     if (!authed(req)) return json(res, 401, { error: 'signed out' });
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' });

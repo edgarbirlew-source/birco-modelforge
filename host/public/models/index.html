@@ -77,6 +77,14 @@ textarea{min-height:60px}
 </div>
 
 <link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261123" defer></script><script src="/mf-shell.js?v=20261123" defer></script>
+<script>/* report page errors to the server log and on screen, so a phone-only failure is never silent */(function () {
+  var n = 0; function rep(m) { m = String(m).slice(0, 500); var lib = document.getElementById('lib');
+    if (lib && !window.__mfModelsReady) lib.innerHTML = '<span class="note bad">The page hit a problem: ' + m.replace(/[&<>"']/g, '') + '. It was reported, and a reload may fix it.</span>';
+    if (n++ > 4) return; try { fetch('/api/client-log', { method: 'POST', keepalive: true, headers: { 'X-MF': '1', 'Content-Type': 'text/plain' }, body: JSON.stringify({ page: location.pathname + location.search, msg: m, step: window.__mfStep || '', ua: navigator.userAgent }) }); } catch (e) {} }
+  addEventListener('error', function (e) { var t = e.target; if (e.message) rep(e.message + ' @ ' + (e.filename || '') + ':' + (e.lineno || '')); else if (t && t.tagName === 'SCRIPT') rep('could not load ' + (t.src || 'a page script')); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; rep('rejection: ' + (r && (r.message || r) || 'unknown')); });
+  setTimeout(function () { if (!window.__mfModelsReady) rep('the page script did not finish in 20 s (last step: ' + (window.__mfStep || 'not started') + ')'); }, 20000);
+})();</script>
 <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -84,7 +92,11 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+window.__mfStep = 'imports loaded';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+// lists always revalidate: before 2026-11-23 they were cached for a day, and a phone kept an old library.json without categories, which stopped this page
+const getJSON = async u => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(u + ' could not be loaded (' + r.status + ')'); return r.json(); };
+const DEFAULT_CATS = [{ id: 'characters', label: 'Characters' }, { id: 'vehicles', label: 'Vehicles' }, { id: 'world', label: 'Map and world pieces' }, { id: 'buildings', label: 'Buildings' }, { id: 'objects', label: 'Objects' }];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -93,6 +105,7 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
 const view = $('view');
 const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(Math.min(devicePixelRatio, 2)); view.prepend(R.domElement);
 R.toneMapping = THREE.ACESFilmicToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+window.__mfStep = 'renderer';
 const scene = new THREE.Scene(); const bg = () => { scene.background = new THREE.Color(css('--view') || '#e3eaf3'); }; bg(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', bg);
 scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture;
 scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8478, 1.1)); const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(4, 8, 5); scene.add(sun);
@@ -119,7 +132,7 @@ new ResizeObserver(size).observe(view); size();
 
 async function loadModel(url) {
   if (cache[url]) return cache[url];
-  const r = await fetch(url); if (!r.ok) throw new Error('could not load the model (' + r.status + ')');
+  const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error('could not load the model (' + r.status + ')');
   const g = await loader.parseAsync(await r.arrayBuffer(), '');
   g.scene.traverse(o => { if (o.isMesh && o.geometry && !o.geometry.attributes.normal) o.geometry.computeVertexNormals(); // phones light normal-less meshes black
     if (o.isMesh) for (const m of [].concat(o.material)) if (m && 'envMapIntensity' in m) m.envMapIntensity = 1.6; }); // viewer only: brighter reflections so metal-flagged AI textures do not go dark
@@ -179,7 +192,7 @@ const catOf = it => it.category || 'objects';
 function renderCats() {
   const items = ARCHIVE ? LIB : [...LIB, ...JOBS];
   const n = id => items.filter(x => catOf(x) === id).length;
-  if (!curCat) curCat = (CATS.find(c => n(c.id)) || CATS[0]).id;
+  if (!curCat || !CATS.some(c => c.id === curCat)) curCat = (CATS.find(c => n(c.id)) || CATS[0]).id;
   $('cats').innerHTML = CATS.map(c => `<button role="tab" aria-selected="${c.id === curCat}" class="${c.id === curCat ? 'on' : ''}" data-c="${esc(c.id)}">${esc(c.label)}<small>${n(c.id)}</small></button>`).join('');
   const list = LIB.filter(x => catOf(x) === curCat);
   $('lib').innerHTML = list.length ? list.map(itemHtml).join('') : `<span class="note">${ARCHIVE ? 'Nothing archived here.' : 'Nothing in this category yet. Use Make a 3D model below to add one.'}</span>`;
@@ -189,9 +202,9 @@ function renderCats() {
 }
 $('cats').onclick = e => { const c = e.target.closest('button')?.dataset.c; if (!c) return; curCat = c; renderCats(); };
 async function loadLib() {
-  const d = await (await fetch('library.json')).json(); CATS = d.categories;
+  const d = await getJSON('library.json'); CATS = Array.isArray(d.categories) && d.categories.length ? d.categories : DEFAULT_CATS;
   if (ARCHIVE) {
-    const a = await (await fetch('archive.json')).json();
+    const a = await getJSON('archive.json');
     LIB = a.models.map(m => ({ ...m, key: m.id, sub: `${m.from} · ${m.why}`, tag: 'Archived', tagCls: 'warn', summary: m.note || m.title, source: `Archived 2026-11-23 from the ${m.from}: ${m.why}. The file is kept, not deleted.` }));
     document.querySelector('h1').textContent = 'Archive'; $('libh').textContent = 'Archived models';
     document.querySelector('.sub').innerHTML = 'Old, rejected and unfinished models, taken out of the library. Nothing here was deleted. <a href="/models/">Back to the library</a>';
@@ -257,6 +270,8 @@ $('go').onclick = async () => {
   finally { $('go').disabled = false; }
 };
 
-await loadLib(); if (!ARCHIVE) loadJobs();
+window.__mfStep = 'loading the list';
+try { await loadLib(); window.__mfModelsReady = true; } catch (e) { $('lib').innerHTML = `<span class="note bad">Could not load the list: ${esc(e.message)}. Reload to try again.</span>`; throw e; }
+if (!ARCHIVE) loadJobs();
 </script>
 </body></html>

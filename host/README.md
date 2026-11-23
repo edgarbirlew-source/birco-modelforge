@@ -74,3 +74,7 @@ characters T-pose, vehicles Raw mesh). The result GLB is saved to `/data/gen/<id
   (Make a 3D model on `/models/` replaces it); `/generator/` still opens by its address.
 - Own `.js`, `.css` and `.json` files are served `no-cache` and pages load the shell as `/mf-shell.js?v=...`, so a phone
   never keeps a day-old tab bar (that is why the Models tab was missing on Edgar's phone). `/vendor/` keeps its day cache.
+- Second cause, found from Edgar's phone requests: before #187, `library.json` was served with a one-day cache. His phone kept the old copy, which had no categories. That made `renderCats()` throw before any model loaded, and no request reached the server.
+  - The Models page now fetches its lists and models with `cache: 'no-cache'`, falls back to default categories, and shows any error on screen.
+  - Script errors are sent to `POST /api/client-log`. It needs sign-in and `X-MF: 1`, is capped at 4 KB, and writes a `client-error` line to the server log.
+  - `sw.js` v4 (`mf-v4`) asks the server every time (no-cache) for everything except /vendor/.
