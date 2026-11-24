@@ -748,6 +748,159 @@
    "use": "viewer"
   },
   {
+   "id": "ccc_police",
+   "title": "Police Interceptor",
+   "date": "2026-11-24",
+   "glb": "data/ccc_police.glb",
+   "sha256": "220ab1de58fff88f88c35b103188598cc48b55b4584c8bb1e26758e00c165345",
+   "thumb": "img/ccc_police.jpg",
+   "photos": [
+    "img/ccc_police.jpg",
+    "img/ccc_police_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Police Interceptor, the same file the game uses. Four-door sedan with a light bar and push bar. The old black and white livery and door lettering are gone: the body is one smooth flat navy paint the paint shop recolours; glass, lights, push bar and chassis never take paint. Pick a colour in the vehicle viewer to try it.",
+   "source": "hyper3d Rodin Gen-2 from the car-game 07 police car reference views (left, front, right, top), grille oval and door lettering painted out. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, satin_trim and lights; paint is one flat colour of the paint hue, every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
+   "checks": [
+    [
+     "Paint covers every body panel (Perceptifx PFX-M04, worst view 5.0% unpainted)",
+     true
+    ],
+    [
+     "No old paint colour left on the body (Perceptifx PFX-M09, worst view 0.0%)",
+     true
+    ],
+    [
+     "Stays unpainted: glass, tyres, wheels, lights and chrome (PFX-M05, 0.00% changed)",
+     true
+    ],
+    [
+     "Smooth flat paint: no drawn lines or blotches (PFX-M03 strokes 0.3%, PFX-M06 0.006)",
+     true
+    ],
+    [
+     "82,320 triangles in all, four wheels; wheel sizes and positions match the game (game loader check)",
+     true
+    ],
+    [
+     "File: quantized, one 2048 body texture, plain flat colours for glass, trim and chrome; 2.5 MB",
+     true
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: this same file is the game's Police Interceptor (car-game PR #288)",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_chevy",
+   "title": "Fifties Cruiser",
+   "date": "2026-11-24",
+   "glb": "data/ccc_chevy.glb",
+   "sha256": "906909506290dff9e14e9c85d865f53d2b82bdb852882b0e41cc226d66ab45a6",
+   "thumb": "img/ccc_chevy.jpg",
+   "photos": [
+    "img/ccc_chevy.jpg",
+    "img/ccc_chevy_views.jpg"
+   ],
+   "summary": "Cross Country Chaos fifties cruiser (the game's '57 Bel Air slot), the same file the game uses. A new shape of its own: hardtop sedan with no tail fins, its own oval grille and side trim, chrome bumpers, whitewalls and rear fender skirts, no badges. The turquoise body is one smooth flat paint the paint shop recolours; glass, chrome, wheels and lights never take paint.",
+   "source": "flux-1.1-pro concept image (new design, no fins or maker badges), then hyper3d Rodin Gen-2 from that one image; rear wheels are copies of the front wheels so the fender skirts stay on the body. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, satin_trim and lights; paint is one flat colour of the paint hue, every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
+   "checks": [
+    [
+     "Paint covers every body panel (Perceptifx PFX-M04, worst view 3.9% unpainted)",
+     true
+    ],
+    [
+     "No old paint colour left on the body (Perceptifx PFX-M09, worst view 0.0%)",
+     true
+    ],
+    [
+     "Stays unpainted: glass, tyres, wheels, lights and chrome (PFX-M05, 0.00% changed)",
+     true
+    ],
+    [
+     "Smooth flat paint: no drawn lines or blotches (PFX-M03 strokes 0.1%, PFX-M06 0.013)",
+     true
+    ],
+    [
+     "82,320 triangles in all, four wheels; wheel sizes and positions match the game (game loader check)",
+     true
+    ],
+    [
+     "File: quantized, one 2048 body texture, plain flat colours for glass, trim and chrome; 2.5 MB",
+     true
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: this same file is the game's '57 Bel Air (car-game PR #289)",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_mopar",
+   "title": "'70 Muscle Coupe",
+   "date": "2026-11-24",
+   "glb": "data/ccc_mopar.glb",
+   "sha256": "6ec47412de5f3a42d7843a6910543f7647a83aa32841903933c0189b3069b1d1",
+   "thumb": "img/ccc_mopar.jpg",
+   "photos": [
+    "img/ccc_mopar.jpg",
+    "img/ccc_mopar_views.jpg"
+   ],
+   "summary": "Cross Country Chaos '70 Muscle Coupe, the same file the game uses. A new shape of its own: fastback coupe with its own full-width grille, single headlamps and plain sides, body-colour nose and chrome bumpers, no badges. The purple body is one smooth flat paint the paint shop recolours; glass, chrome, wheels and lights never take paint.",
+   "source": "flux-1.1-pro concept image (new design, no maker badges or quad lamps), then hyper3d Rodin Gen-2 from that one image. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, satin_trim and lights; paint is one flat colour of the paint hue, every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
+   "checks": [
+    [
+     "Paint covers every body panel (Perceptifx PFX-M04, worst view 0.3% unpainted)",
+     true
+    ],
+    [
+     "No old paint colour left on the body (Perceptifx PFX-M09, worst view 0.0%)",
+     true
+    ],
+    [
+     "Stays unpainted: glass, tyres, wheels, lights and chrome (PFX-M05, 0.00% changed)",
+     true
+    ],
+    [
+     "Smooth flat paint: no drawn lines or blotches (PFX-M03 strokes 0.0%, PFX-M06 0.009)",
+     true
+    ],
+    [
+     "82,320 triangles in all, four wheels; wheel sizes and positions match the game (game loader check)",
+     true
+    ],
+    [
+     "File: quantized, one 2048 body texture, plain flat colours for glass, trim and chrome; 2.5 MB",
+     true
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: this same file is the game's '70 Muscle Coupe (car-game PR #289)",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
    "id": "gt40_g6",
    "title": "GT40 G6 (preview)",
    "date": "2026-11-22",
