@@ -20,8 +20,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_RULES = os.path.join(HERE, 'rules', 'model-rules.json')
 QC_VERSION = 'model-qc 1.0'
 
-# material classes: which parts take paint and which never do (Edgar 2026-11-23: glass, tyres, lights stay unpainted)
-NEVER_PAINT = ('glass', 'tyre', 'tire', 'rubber', 'light', 'lamp', 'wheel', 'rim', 'chrome')
+# material classes: which parts take paint and which never do (Edgar 2026-11-23: glass, tyres, lights stay unpainted).
+# 'mech' (exposed engine, chassis, axles: chassis_mech) and 'plate' (number plates: plate_number) are not body panels either,
+# so the paint-shop never paints them and PFX-M04 does not count them as unpainted body.
+NEVER_PAINT = ('glass', 'tyre', 'tire', 'rubber', 'light', 'lamp', 'wheel', 'rim', 'chrome', 'mech', 'plate')
 
 
 def mat_class(name):
