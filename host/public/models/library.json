@@ -599,13 +599,13 @@
    "title": "'32 Hot Rod",
    "date": "2026-11-24",
    "glb": "data/ccc_hotrod.glb",
-   "sha256": "ec3c2e22befff1cdc50e62ec1edffc3b96a3325037eb32a74fc7a86e20dbb6b8",
+   "sha256": "20a161b91aedd65b413b78edf271377db524e2ccc88897d50e34856dbb35c267",
    "thumb": "img/ccc_hotrod.jpg",
    "photos": [
     "img/ccc_hotrod.jpg",
     "img/ccc_hotrod_views.jpg"
    ],
-   "summary": "Cross Country Chaos '32 Hot Rod, the same file the game uses. Three-window coupe with an open V8, narrow front and wide rear tyres. The red body is one smooth flat paint the paint shop can recolour; glass, chrome, engine and chassis never take paint. Pick a colour in the vehicle viewer to try it.",
+   "summary": "Cross Country Chaos '32 Hot Rod, the same file the game uses. Three-window coupe with an open V8, narrow front and wide rear tyres. The red body is one smooth flat paint the paint shop can recolour; glass, chrome, engine and chassis never take paint. Pick a colour in the vehicle viewer to try it. Rebuilt 2026-11-24 the GT40 way from the full 1M-triangle scan: smoothed panels, one flat paint, plain dark glass, shading baked in; about 120k triangles.",
    "source": "hyper3d Rodin Gen-2 from the car-game vector pack reference views (left, front, rear, right, top), maker badges painted out. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, chassis_mech, plate_number, satin_trim and lights; paint is one flat colour of the paint hue (extras paintHue), every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
    "checks": [
     [
@@ -650,13 +650,13 @@
    "title": "Monster Truck",
    "date": "2026-11-24",
    "glb": "data/ccc_monster.glb",
-   "sha256": "a3935741dfb300a224c2742b83e2aa566695aedfe1288e46c053cc849d8525b8",
+   "sha256": "4587e4802c82c337e84c79d13d198d25045ed9b46b7ec4a3f9ce78fef1a8a1c9",
    "thumb": "img/ccc_monster.jpg",
    "photos": [
     "img/ccc_monster.jpg",
     "img/ccc_monster_views.jpg"
    ],
-   "summary": "Cross Country Chaos Monster Truck, the same file the game uses. Lifted pickup with roll cage and huge lugged tyres. Body, grille surround and bumpers are one smooth flat paint the paint shop can recolour; glass, lights, chrome, chassis and suspension never take paint. Pick a colour in the vehicle viewer to try it.",
+   "summary": "Cross Country Chaos Monster Truck, the same file the game uses. Lifted pickup with roll cage and huge lugged tyres. Body, grille surround and bumpers are one smooth flat paint the paint shop can recolour; glass, lights, chrome, chassis and suspension never take paint. Pick a colour in the vehicle viewer to try it. Rebuilt 2026-11-24 the GT40 way from the full 1M-triangle scan: smoothed panels, one flat paint, plain dark glass, shading baked in; about 120k triangles.",
    "source": "hyper3d Rodin Gen-2 from the car-game vector pack reference views (left, front, rear, right, top), maker badges painted out. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, chassis_mech, plate_number, satin_trim and lights; paint is one flat colour of the paint hue (extras paintHue), every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
    "checks": [
     [
@@ -701,13 +701,13 @@
    "title": "School Bus",
    "date": "2026-11-24",
    "glb": "data/ccc_school_bus.glb",
-   "sha256": "a1a48f1fa327e71559b1a730f79dfce0223363506a965c82a00970e1dca2a838",
+   "sha256": "3b289729e9168389be779358c156fa69e47e5964b6c671620c8c6571de58aff8",
    "thumb": "img/ccc_school_bus.jpg",
    "photos": [
     "img/ccc_school_bus.jpg",
     "img/ccc_school_bus_views.jpg"
    ],
-   "summary": "Cross Country Chaos School Bus, the same file the game uses; it replaces the Battle School Bus catalog build. Full-size conventional yellow school bus; the body is one smooth flat paint the paint shop can recolour, while glass, trim, lights and chassis never take paint. Pick a colour in the vehicle viewer to try it.",
+   "summary": "Cross Country Chaos School Bus, the same file the game uses; it replaces the Battle School Bus catalog build. Full-size conventional yellow school bus; the body is one smooth flat paint the paint shop can recolour, while glass, trim, lights and chassis never take paint. Pick a colour in the vehicle viewer to try it. Rebuilt 2026-11-24 the GT40 way from the full 1M-triangle scan: smoothed panels, one flat paint, plain dark glass, shading baked in; about 120k triangles.",
    "source": "hyper3d Rodin Gen-2 from the car-game vector pack reference views (left, front, rear, right, top), maker badges painted out. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, chassis_mech, plate_number, satin_trim and lights; paint is one flat colour of the paint hue (extras paintHue), every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
    "checks": [
     [
@@ -752,13 +752,13 @@
    "title": "Police Interceptor",
    "date": "2026-11-24",
    "glb": "data/ccc_police.glb",
-   "sha256": "220ab1de58fff88f88c35b103188598cc48b55b4584c8bb1e26758e00c165345",
+   "sha256": "3c29011c83506fc3e67a05e0d2f5e97cf18be9ad6fd5643e07afa0931988fb50",
    "thumb": "img/ccc_police.jpg",
    "photos": [
     "img/ccc_police.jpg",
     "img/ccc_police_views.jpg"
    ],
-   "summary": "Cross Country Chaos Police Interceptor, the same file the game uses. Four-door sedan with a light bar and push bar. The old black and white livery and door lettering are gone: the body is one smooth flat navy paint the paint shop recolours; glass, lights, push bar and chassis never take paint. Pick a colour in the vehicle viewer to try it.",
+   "summary": "Cross Country Chaos Police Interceptor, the same file the game uses. Four-door sedan with a light bar and push bar. The old black and white livery and door lettering are gone: the body is one smooth flat navy paint the paint shop recolours; glass, lights, push bar and chassis never take paint. Pick a colour in the vehicle viewer to try it. Rebuilt 2026-11-24 the GT40 way from the full 1M-triangle scan: smoothed panels, one flat paint, plain dark glass, shading baked in; about 120k triangles.",
    "source": "hyper3d Rodin Gen-2 from the car-game 07 police car reference views (left, front, right, top), grille oval and door lettering painted out. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, satin_trim and lights; paint is one flat colour of the paint hue, every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
    "checks": [
     [
@@ -803,13 +803,13 @@
    "title": "Fifties Cruiser",
    "date": "2026-11-24",
    "glb": "data/ccc_chevy.glb",
-   "sha256": "906909506290dff9e14e9c85d865f53d2b82bdb852882b0e41cc226d66ab45a6",
+   "sha256": "15f5186125891ae6bf35598894c0f9ac6303e0ca6696e1a32280ac993f3488f1",
    "thumb": "img/ccc_chevy.jpg",
    "photos": [
     "img/ccc_chevy.jpg",
     "img/ccc_chevy_views.jpg"
    ],
-   "summary": "Cross Country Chaos fifties cruiser (the game's '57 Bel Air slot), the same file the game uses. A new shape of its own: hardtop sedan with no tail fins, its own oval grille and side trim, chrome bumpers, whitewalls and rear fender skirts, no badges. The turquoise body is one smooth flat paint the paint shop recolours; glass, chrome, wheels and lights never take paint.",
+   "summary": "Cross Country Chaos fifties cruiser (the game's '57 Bel Air slot), the same file the game uses. A new shape of its own: hardtop sedan with no tail fins, its own oval grille and side trim, chrome bumpers, whitewalls and rear fender skirts, no badges. The turquoise body is one smooth flat paint the paint shop recolours; glass, chrome, wheels and lights never take paint. Rebuilt 2026-11-24 the GT40 way from the full 1M-triangle scan: smoothed panels, one flat paint, plain dark glass, shading baked in; about 120k triangles.",
    "source": "flux-1.1-pro concept image (new design, no fins or maker badges), then hyper3d Rodin Gen-2 from that one image; rear wheels are copies of the front wheels so the fender skirts stay on the body. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, satin_trim and lights; paint is one flat colour of the paint hue, every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
    "checks": [
     [
@@ -854,13 +854,13 @@
    "title": "'70 Muscle Coupe",
    "date": "2026-11-24",
    "glb": "data/ccc_mopar.glb",
-   "sha256": "6ec47412de5f3a42d7843a6910543f7647a83aa32841903933c0189b3069b1d1",
+   "sha256": "1506e7172d22cd81a1c9fb2697dec445115992e419fbd82c78d8ce06d582c9c4",
    "thumb": "img/ccc_mopar.jpg",
    "photos": [
     "img/ccc_mopar.jpg",
     "img/ccc_mopar_views.jpg"
    ],
-   "summary": "Cross Country Chaos '70 Muscle Coupe, the same file the game uses. A new shape of its own: fastback coupe with its own full-width grille, single headlamps and plain sides, body-colour nose and chrome bumpers, no badges. The purple body is one smooth flat paint the paint shop recolours; glass, chrome, wheels and lights never take paint.",
+   "summary": "Cross Country Chaos '70 Muscle Coupe, the same file the game uses. A new shape of its own: fastback coupe with its own full-width grille, single headlamps and plain sides, body-colour nose and chrome bumpers, no badges. The purple body is one smooth flat paint the paint shop recolours; glass, chrome, wheels and lights never take paint. Rebuilt 2026-11-24 the GT40 way from the full 1M-triangle scan: smoothed panels, one flat paint, plain dark glass, shading baked in; about 120k triangles.",
    "source": "flux-1.1-pro concept image (new design, no maker badges or quad lamps), then hyper3d Rodin Gen-2 from that one image. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, satin_trim and lights; paint is one flat colour of the paint hue, every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
    "checks": [
     [
