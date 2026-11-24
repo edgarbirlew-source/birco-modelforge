@@ -170,7 +170,7 @@ try {
       const fakeFetch = async u => fetch(base + u, { headers: { cookie } });
       const run = new Function('document', 'fetch', 'location', src + '; return addLibrary().then(() => ({ LIB, pickOf }));');
       const { LIB, pickOf } = await run(fakeDoc, fakeFetch, { origin: 'http://x' });
-      ok(opts.map(o => o.value).join() === 'lib:ccc_supercar,gt40_g6_lod0,lib:f350_c15' && opts.map(o => o.textContent).join() === veh.map(m => m.title).join(), 'vehicle viewer lists every vehicle in library order: ' + opts.map(o => o.textContent).join(' | '));
+      ok(opts.map(o => o.value).join() === 'lib:ccc_supercar,lib:ccc_hotrod,lib:ccc_monster,lib:ccc_school_bus,gt40_g6_lod0,lib:f350_c15' && opts.map(o => o.textContent).join() === veh.map(m => m.title).join(), 'vehicle viewer lists every vehicle in library order: ' + opts.map(o => o.textContent).join(' | '));
       ok(pickOf('lib:ccc_supercar') === 'lib:ccc_supercar' && pickOf('lib:gt40_g6') === 'gt40_g6_lod0' && pickOf('f350_c15') === 'lib:f350_c15' && pickOf('lib:recon_v7') === null && LIB['lib:f350_c15'].url === '/workbench/data/candidate_c15.glb', 'vehicle viewer opens the vehicle named in the link');
       const opts2 = [{ value: 'gt40_g6_lod0', textContent: 'x' }]; const sel2 = { options: opts2, appendChild(o) { opts2.push(o); } };
       const run2 = new Function('document', 'fetch', 'location', src + '; return addLibrary();');
