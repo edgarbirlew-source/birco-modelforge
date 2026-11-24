@@ -1,0 +1,578 @@
+# '32 three-window hot rod, built the GT40 G6 way: clean analytic surfaces sampled densely (no scan noise),
+# every part modelled as its own solid, shading baked (ambient occlusion -> COLOR_0), PBR materials named for the game's classes.
+# Shape authority: the approved Rodin hot rod (profiles measured from assets/vehicles/hotrod.glb, 2026-11-24).
+# Blender axes: +Y = nose, +Z = up, X = right. 1 unit = 1 m. Exported Y-up (nose -Z), same frame as the old hotrod.glb.
+# usage: python3 hr_g6.py out.glb [--lo] [--noao]
+import bpy, bmesh, math, sys, json
+import numpy as np
+from mathutils import Vector, Matrix
+from scipy.interpolate import PchipInterpolator
+
+ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+OUT = [a for a in ARGS if a.endswith('.glb')][0]
+LO = '--lo' in ARGS; AO = '--noao' not in ARGS
+Q = 0.55 if LO else 1.0            # sampling density factor
+bpy.ops.wm.read_factory_settings(use_empty=True)
+SC = bpy.context.scene; COLL = SC.collection
+TRIS = {}
+
+# ------------------------------------------------------------------ materials
+def s2l(c): c = c / 255.0; return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+MATS = {}
+def mat(name, rgb, metal=0.0, rough=0.5, emit=None, coat=0.0):
+    m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (*[s2l(c) for c in rgb], 1)
+    b.inputs['Metallic'].default_value = metal; b.inputs['Roughness'].default_value = rough
+    if coat: b.inputs['Coat Weight'].default_value = coat; b.inputs['Coat Roughness'].default_value = 0.03
+    if emit: b.inputs['Emission Color'].default_value = (*[s2l(c) for c in emit], 1); b.inputs['Emission Strength'].default_value = 1.0
+    MATS[name] = m; return m
+mat('paint_body', (194, 21, 27), 0.35, 0.22, coat=1.0)
+mat('glass', (40, 46, 52), 0.0, 0.05)
+mat('chrome', (235, 237, 240), 1.0, 0.08)
+mat('polished_alu', (205, 208, 212), 1.0, 0.22)
+mat('gunmetal', (70, 72, 76), 0.8, 0.45)
+mat('satin_black', (24, 24, 26), 0.0, 0.6)
+mat('satin_frame', (30, 30, 32), 0.2, 0.55)
+mat('rubber_tyre', (22, 22, 23), 0.0, 0.85)
+# exposed engine / chassis / wheel wells are not body panels: named so the game and ModelForge both know
+mat('mech_gunmetal', (70, 72, 76), 0.8, 0.45)
+mat('mech_satin_black', (24, 24, 26), 0.0, 0.6)
+mat('mech_satin_frame', (30, 30, 32), 0.2, 0.55)
+mat('wheel_well_satin', (24, 24, 26), 0.0, 0.6)
+mat('wheel_hub_gunmetal', (70, 72, 76), 0.8, 0.45)
+mat('lamp_head_lens', (232, 236, 240), 0.0, 0.05)
+mat('lamp_tail_lens', (200, 16, 20), 0.0, 0.2, emit=(150, 8, 10))
+mat('interior', (38, 30, 28), 0.0, 0.7)
+mat('plate_number', (225, 210, 120), 0.0, 0.5)
+
+# ------------------------------------------------------------------ mesh helpers
+def obj(name, V, F, matnames, mi=None, smooth=True, parent=None, sharp=None):
+    """V (n,3), F list of index tuples, matnames list, mi per-face material index"""
+    me = bpy.data.meshes.new(name); me.from_pydata([tuple(map(float, v)) for v in V], [], [tuple(int(i) for i in f) for f in F])
+    for n in matnames: me.materials.append(MATS[n])
+    if mi is not None: me.polygons.foreach_set('material_index', np.asarray(mi, dtype=np.int32))
+    me.validate(clean_customdata=False); me.update()
+    o = bpy.data.objects.new(name, me); COLL.objects.link(o)
+    if smooth:
+        me.shade_smooth()
+        if sharp:  # auto smooth by angle: split normals at hard creases
+            with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o]):
+                bpy.ops.object.shade_auto_smooth(angle=math.radians(sharp))
+    if parent: o.parent = parent
+    TRIS[name] = TRIS.get(name, 0) + sum(len(f) - 2 for f in F)
+    return o
+
+def grid_faces(nr, nc, closed_c=True, closed_r=False, off=0):
+    F = []
+    for r in range(nr - 1 + (1 if closed_r else 0)):
+        r1 = (r + 1) % nr
+        for c in range(nc if closed_c else nc - 1):
+            c1 = (c + 1) % nc
+            F.append((off + r * nc + c, off + r * nc + c1, off + r1 * nc + c1, off + r1 * nc + c))
+    return F
+
+def loft(rings, cap0=False, cap1=False, closed_c=True):
+    """rings: list of (N,3); returns V,F (quads), optional fan caps"""
+    R = np.asarray(rings, float); nr, nc = R.shape[:2]; V = R.reshape(-1, 3); F = grid_faces(nr, nc, closed_c)
+    V = list(V)
+    if cap0: c = len(V); V.append(R[0].mean(0)); F += [(c, (i + 1) % nc, i) for i in range(nc)]
+    if cap1: c = len(V); V.append(R[-1].mean(0)); o = (nr - 1) * nc; F += [(c, o + i, o + (i + 1) % nc) for i in range(nc)]
+    return np.array(V), F
+
+def lathe(prof, seg, axis='y'):
+    """prof: list of (r, a) along axis; closed around; returns V,F (rings of seg)"""
+    t = np.linspace(0, 2 * np.pi, seg, endpoint=False); rings = []
+    for r, a in prof:
+        if axis == 'y': rings.append(np.c_[r * np.cos(t), np.full(seg, a), r * np.sin(t)])
+        else: rings.append(np.c_[np.full(seg, a), r * np.cos(t), r * np.sin(t)])
+    return loft(rings)
+
+def xf(V, R=None, t=(0, 0, 0)):
+    V = np.asarray(V, float)
+    if R is not None: V = V @ np.asarray(R).T
+    return V + np.asarray(t)
+
+def rotm(axis, ang):
+    return np.array(Matrix.Rotation(ang, 3, axis))
+
+def tube(path, r, seg=12, cap=True):
+    P = np.asarray(path, float); n = len(P); rings = []
+    T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]
+    up = np.array([0, 0, 1.0]) if abs(T[0][2]) < 0.9 else np.array([1.0, 0, 0])
+    N = np.cross(T[0], up); N /= np.linalg.norm(N)
+    a = np.linspace(0, 2 * np.pi, seg, endpoint=False)
+    for i in range(n):
+        if i: N = N - T[i] * (N @ T[i]); N /= np.linalg.norm(N)       # parallel transport
+        B = np.cross(T[i], N); rr = r[i] if np.ndim(r) else r
+        rings.append(P[i] + rr * (np.cos(a)[:, None] * N + np.sin(a)[:, None] * B))
+    return loft(rings, cap, cap)
+
+def rbox(c, size, rad, n=6):
+    """rounded box: superellipsoid-ish via cube sphere projection; c centre, size full (x,y,z)"""
+    m = max(4, n); u = np.linspace(-1, 1, m + 1); V = []; F = []
+    hx, hy, hz = np.asarray(size) / 2; r = min(rad, hx, hy, hz)
+    for ax in range(3):
+        for s in (-1, 1):
+            off = len(V)
+            for i in u:
+                for j in u:
+                    p = [0, 0, 0]; p[ax] = s; p[(ax + 1) % 3] = i; p[(ax + 2) % 3] = j
+                    V.append(p)
+            for i in range(m):
+                for j in range(m):
+                    a, b, cc, d = off + i * (m + 1) + j, off + (i + 1) * (m + 1) + j, off + (i + 1) * (m + 1) + j + 1, off + i * (m + 1) + j + 1
+                    F.append((a, b, cc, d) if s > 0 else (a, d, cc, b))
+    V = np.array(V, float); h = np.array([hx, hy, hz]); inner = h - r
+    P = V * h                                   # point on box
+    q = np.clip(P, -inner, inner)               # nearest point of inner box
+    d = P - q; L = np.linalg.norm(d, axis=1); L[L < 1e-9] = 1
+    P = q + d / L[:, None] * r
+    V2, F2 = weld(P + np.asarray(c), F)
+    return V2, F2
+
+def weld(V, F, tol=1e-7):
+    V = np.asarray(V); key = np.round(V / max(tol, 1e-9)).astype(np.int64)
+    _, idx, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
+    inv = inv.reshape(-1)
+    F2 = []
+    for f in F:
+        g = [int(inv[i]) for i in f]
+        g2 = [x for k, x in enumerate(g) if x != g[k - 1]]
+        if len(set(g2)) >= 3: F2.append(tuple(g2))
+    return V[idx], F2
+
+def merge(*parts):
+    V = []; F = []; MI = []; o = 0
+    for k, (v, f) in enumerate(parts):
+        V.append(np.asarray(v)); F += [tuple(i + o for i in ff) for ff in f]; o += len(v)
+    return np.concatenate(V), F
+
+def mirror_x(V, F):
+    V2 = np.asarray(V) * [-1, 1, 1]; F2 = [tuple(reversed(f)) for f in F]
+    return V2, F2
+
+def both(V, F):
+    return merge((V, F), mirror_x(V, F))
+
+def P(keys):
+    k = np.array(keys, float); return PchipInterpolator(k[:, 0], k[:, 1], extrapolate=True)
+
+# ------------------------------------------------------------------ lower body (deck, cab sides, cowl): stations along Y
+# measured from the approved model: top (deck/belt), bottom, half width
+ZT = P([(-2.00, 0.64), (-1.94, 0.74), (-1.85, 0.86), (-1.75, 0.98), (-1.6, 1.09), (-1.45, 1.18), (-1.3, 1.235), (-1.15, 1.265), (-1.0, 1.28), (-0.5, 1.29), (0.5, 1.29), (0.86, 1.275)])
+ZB = P([(-2.00, 0.56), (-1.95, 0.47), (-1.88, 0.44), (-1.5, 0.43), (0.86, 0.45)])
+HW = P([(-2.00, 0.36), (-1.97, 0.47), (-1.92, 0.53), (-1.85, 0.57), (-1.7, 0.60), (-1.5, 0.635), (-1.25, 0.66), (-0.95, 0.672), (-0.5, 0.682), (-0.2, 0.68), (0.2, 0.665), (0.5, 0.645), (0.65, 0.615), (0.78, 0.575), (0.86, 0.545)])
+
+def body_section(y, nc):
+    """closed section, counter-clockwise seen from the nose (+Y). Flat-ish sides with tumblehome, rounded top shoulder, tucked bottom."""
+    zt, zb, w = float(ZT(y)), float(ZB(y)), float(HW(y))
+    h = zt - zb; zc = zb + h * 0.42
+    t = np.linspace(0, 2 * np.pi, nc, endpoint=False)
+    s, c = np.sin(t), np.cos(t)
+    nt = 5.0 if y > -1.3 else 5.0 - (-1.3 - y) * 3.0     # rounder towards the tail
+    nb = 7.0
+    zs = np.where(s >= 0, zc + (zt - zc) * np.abs(s) ** (2 / nt), zc - (zc - zb) * np.abs(s) ** (2 / nb))
+    wtop = w - 0.035; wbot = w - 0.03                       # tumblehome at the shoulder, tuck at the bottom
+    ww = np.where(s >= 0, w + (wtop - w) * np.abs(s) ** 3, w + (wbot - w) * np.abs(s) ** 4)
+    n = np.where(s >= 0, nt, nb)
+    xs = ww * np.sign(c) * np.abs(c) ** (2 / n)
+    return np.c_[xs, np.full(nc, y), zs]
+
+def build_lower_body():
+    nc = int(160 * Q) // 4 * 4
+    ys = np.r_[np.linspace(-2.0, -1.7, int(30 * Q)), np.linspace(-1.7, 0.86, int(110 * Q))[1:]]
+    rings = [body_section(y, nc) for y in ys]
+    # close the tail: two shrinking rings so the rear end is a soft rounded panel, not a flat cap
+    r0 = rings[0]; ctr = r0.mean(0)
+    tail = [ctr + (r0 - ctr) * k + [0, -0.012 * (1 - k) * 2.2, 0] for k in (0.78, 0.45, 0.12)]
+    rings = tail[::-1] + rings
+    V, F = loft(rings, cap0=True, cap1=True)
+    return V, F
+
+# ------------------------------------------------------------------ greenhouse (cab top): horizontal slices along Z, rounded rectangles in plan
+GZ0, GZ1 = 1.255, 1.765
+YR = P([(1.255, -0.975), (1.32, -0.955), (1.45, -0.915), (1.58, -0.875), (1.66, -0.835), (1.70, -0.80)])
+YF = P([(1.255, 0.575), (1.32, 0.560), (1.45, 0.525), (1.58, 0.485), (1.66, 0.455), (1.70, 0.44)])
+GW = P([(1.255, 0.655), (1.32, 0.650), (1.45, 0.632), (1.58, 0.606), (1.66, 0.585), (1.70, 0.572)])
+SIDE_WIN = (1.33, 1.555); WS_WIN = (1.325, 1.665); REAR_WIN = (1.40, 1.585)
+
+WIN_SIDE_Y = (-0.50, 0.36); WIN_WS_X = 0.50; WIN_REAR_X = 0.33
+def _pts(a, b, n, extra):
+    v = np.linspace(a, b, n, endpoint=False)
+    for e in extra:                                   # snap the nearest sample onto each breakpoint: fixed count per ring
+        if min(a, b) < e < max(a, b): v[np.argmin(np.abs(v[1:] - e)) + 1] = e
+    return v
+def plan_rr(z, n, labels=False):
+    """rounded-rect perimeter in plan at height z, CCW from the rear of the +X side; labels: window region flag per point"""
+    yr, yf, hw = float(YR(z)), float(YF(z)), float(GW(z))
+    rr, rf = 0.30, 0.10
+    pts, lab = [], []
+    def corner(cx, cy, r, a0, a1, m):
+        for a in np.linspace(a0, a1, m, endpoint=False):
+            ca, sa = math.cos(a), math.sin(a); e = 2 / 3.2
+            pts.append((cx + r * math.copysign(abs(ca) ** e, ca), cy + r * math.copysign(abs(sa) ** e, sa))); lab.append(0)
+    m = 14
+    for yy in _pts(yr + rr, yf - rf, 34, WIN_SIDE_Y): pts.append((hw, yy)); lab.append(1 if WIN_SIDE_Y[0] <= yy <= WIN_SIDE_Y[1] else 0)
+    corner(hw - rf, yf - rf, rf, 0, math.pi / 2, m)
+    for xx in _pts(hw - rf, -(hw - rf), 30, (WIN_WS_X, -WIN_WS_X)): pts.append((xx, yf)); lab.append(2 if abs(xx) <= WIN_WS_X + 1e-9 else 0)
+    corner(-(hw - rf), yf - rf, rf, math.pi / 2, math.pi, m)
+    for yy in _pts(yf - rf, yr + rr, 34, WIN_SIDE_Y): pts.append((-hw, yy)); lab.append(1 if WIN_SIDE_Y[0] <= yy <= WIN_SIDE_Y[1] else 0)
+    corner(-(hw - rr), yr + rr, rr, math.pi, 1.5 * math.pi, m)
+    for xx in _pts(-(hw - rr), hw - rr, 24, (-WIN_REAR_X, WIN_REAR_X)): pts.append((xx, yr)); lab.append(3 if abs(xx) <= WIN_REAR_X + 1e-9 else 0)
+    corner(hw - rr, yr + rr, rr, 1.5 * math.pi, 2 * math.pi, m)
+    p = np.array(pts); out = np.c_[p[:, 0], p[:, 1], np.full(len(p), z)]
+    return (out, np.array(lab)) if labels else out
+
+def build_greenhouse():
+    zs = np.unique(np.r_[np.linspace(GZ0, 1.70, int(56 * Q)), SIDE_WIN, WS_WIN, REAR_WIN])
+    rl = [plan_rr(z, 0, True) for z in zs]; rings = [r for r, _ in rl]; lab = rl[0][1]
+    nc = len(rings[0]); assert all(len(r) == nc for r in rings)
+    base = plan_rr(1.70, 0); ctr = base.mean(0)
+    for a in np.linspace(0, math.pi / 2, int(14 * Q) + 2)[1:]:      # roof edge: radius ~0.1, then a gentle crown
+        k = 1 - (1 - math.cos(a)) * 0.24; z = 1.70 + 0.058 * math.sin(a)
+        rings.append(np.c_[(base[:, :2] - ctr[:2]) * k + ctr[:2], np.full(nc, z)])
+    last = rings[-1]; c2 = last.mean(0)
+    for k in (0.8, 0.6, 0.4, 0.2):
+        rr = c2 + (last - c2) * k; rr[:, 2] = last[0, 2] + 0.032 * (1 - k * k); rings.append(rr)
+    R = np.asarray(rings); nr = len(R)
+    V, F = loft(rings, cap0=False, cap1=True)
+    band = {1: SIDE_WIN, 2: WS_WIN, 3: REAR_WIN}
+    mi = []; glassv = set(); nonglass = set()
+    for f in F:
+        g = 0
+        if len(f) == 4 and max(f) < nr * nc:
+            r0 = min(f) // nc; i0 = min(i % nc for i in f); i1 = max(i % nc for i in f)
+            if i1 - i0 > 1: i0, i1 = i1, i0          # wrap
+            L0, L1 = lab[i0], lab[i1]; z0, z1 = zs[r0] if r0 < len(zs) else 9, zs[r0 + 1] if r0 + 1 < len(zs) else 9
+            if L0 and L0 == L1 and band[L0][0] <= z0 and z1 <= band[L0][1]: g = 1
+        mi.append(g); (glassv if g else nonglass).update(f)
+    inner = np.array(sorted(glassv - nonglass))
+    if len(inner):                                    # set the glass back 12 mm: the step at the edge reads as the frame
+        p = V[inner]; ctr2 = np.array([0, -0.2, 0])
+        d = p[:, :2] - ctr2[:2]; side = np.abs(p[:, 0]) > 0.55
+        push = np.zeros_like(p)
+        push[side, 0] = -np.sign(p[side, 0]) * 0.012
+        push[~side, 1] = -np.sign(p[~side, 1] - ctr2[1]) * 0.012
+        V[inner] = p + push
+    return V, F, mi
+
+# ------------------------------------------------------------------ grille shell ('32 shape: arched top, straight sides, V at the bottom)
+def grille_outline(n, inset=0.0):
+    # half outline (x>=0) from top centre down to bottom point, then mirrored
+    pts = []
+    zt, zb, w = 1.245, 0.40, 0.385
+    for a in np.linspace(math.pi / 2, 0.15, 18):         # top arch
+        pts.append((0.0 + w * 0.92 * math.cos(a) ** 0.8 * (1 if a < math.pi / 2 else 0) + 0.0, zt - 0.14 + 0.14 * math.sin(a)))
+    for z in np.linspace(zt - 0.16, 0.66, 14): pts.append((w * (1 - 0.06 * (zt - 0.16 - z)), z))
+    for t in np.linspace(0, 1, 16)[1:]:                     # taper to the V
+        x = w * 0.955 * (1 - t) ** 1.25; z = 0.66 - (0.66 - zb) * (t ** 0.9)
+        pts.append((x, z))
+    half = np.array(pts)
+    full = np.r_[half, (half[::-1] * [-1, 1])[1:-1]]
+    # resample to n by arc length
+    seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.r_[full, full[:1]], axis=0), axis=1))]
+    L = seg[-1]; s = np.linspace(0, L, n, endpoint=False)
+    ext = np.r_[full, full[:1]]
+    x = np.interp(s, seg, ext[:, 0]); z = np.interp(s, seg, ext[:, 1])
+    out = np.c_[x, z]
+    if inset:
+        c = np.array([0, 0.83]); d = out - c; out = c + d * (1 - inset / np.linalg.norm(d, axis=1))[:, None]
+    return out
+
+def build_grille():
+    n = int(120 * Q)
+    o = grille_outline(n); i_ = grille_outline(n, 0.045)
+    yb, yf = 1.70, 1.865
+    def ring(xz, y, grow=0.0):
+        c = np.array([0, 0.83]); d = xz - c; L = np.linalg.norm(d, axis=1)[:, None]
+        p = c + d * (1 + grow / L)
+        return np.c_[p[:, 0], np.full(len(p), y), p[:, 1]]
+    # shell cross-section: back outer -> front outer (rounded) -> front inner -> back inner
+    rings = [ring(o, yb), ring(o, yf - 0.03), ring(o, yf - 0.008, -0.006), ring(o, yf, -0.02),
+             ring(i_, yf, 0.012), ring(i_, yf - 0.012), ring(i_, yb + 0.02)]
+    R = np.asarray(rings); nr = len(R); V = R.reshape(-1, 3)
+    F = grid_faces(nr, n, closed_c=True, closed_r=True)
+    shell = (V, F)
+    # insert: vertical chrome bars behind the opening, black core behind them
+    bars = []
+    inner = grille_outline(n, 0.05)
+    for x in np.linspace(-0.30, 0.30, 15):
+        zs = inner[np.abs(inner[:, 0] - x) < 0.02][:, 1]
+        if len(zs) < 2: continue
+        z0, z1 = zs.min() + 0.01, zs.max() - 0.01
+        if z1 - z0 < 0.05: continue
+        bars.append(rbox((x, yf - 0.04, (z0 + z1) / 2), (0.009, 0.03, z1 - z0), 0.004, 2))
+    core = rbox((0, yb - 0.01, 0.83), (0.72, 0.03, 0.82), 0.01, 2)
+    cap = lathe([(0.0, 0), (0.035, 0), (0.035, 0.03), (0.028, 0.045), (0.0, 0.05)], 16, "y")
+    cap = (xf(cap[0], rotm('X', -math.pi / 2), (0, 1.80, 1.235)), cap[1])
+    return shell, merge(*bars), core, cap
+
+# ------------------------------------------------------------------ engine: blown small-block V8
+def build_engine():
+    chrome, gun, black = [], [], []
+    yc = 1.22
+    gun.append(rbox((0, yc, 0.66), (0.40, 0.58, 0.22), 0.03, 4))                       # block bottom / pan
+    for s in (-1, 1):
+        R = rotm('Y', s * math.radians(38))
+        V, F = rbox((0, 0, 0), (0.17, 0.56, 0.24), 0.025, 4); gun.append((xf(V, R, (s * 0.15, yc, 0.86)), F))     # cylinder banks
+        V, F = rbox((0, 0, 0), (0.15, 0.58, 0.07), 0.03, 5); chrome.append((xf(V, R, (s * 0.235, yc, 0.985)), F))  # valve covers
+        for k in range(4):                                                              # exhaust ports -> headers
+            y0 = yc - 0.21 + k * 0.14
+            p0 = np.array([s * 0.30, y0, 0.86]); p1 = np.array([s * 0.44, y0, 0.80]); p2 = np.array([s * 0.53, y0 - 0.06, 0.62])
+            p3 = np.array([s * 0.585, 0.86 + k * 0.012, 0.36]); p4 = np.array([s * 0.585, 0.70, 0.31])
+            t = np.linspace(0, 1, int(26 * Q))[:, None]
+            path = (1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t ** 2 * p2 + t ** 3 * p3
+            path = np.r_[path, [p4]]
+            chrome.append(tube(path, 0.022, int(12 * Q) + 2))
+    gun.append(rbox((0, yc, 1.01), (0.24, 0.52, 0.10), 0.02, 4))                        # intake manifold
+    chrome.append(rbox((0, yc - 0.02, 1.13), (0.27, 0.42, 0.17), 0.035, 5))            # 6-71 blower case
+    for k in range(9): chrome.append(rbox((0, yc - 0.19 + k * 0.045, 1.13), (0.285, 0.012, 0.16), 0.005, 2))   # case ribs
+    gun.append(rbox((0, yc, 1.245), (0.20, 0.30, 0.05), 0.012, 3))                       # carb plate
+    V, F = lathe([(0.0, 0), (0.15, 0), (0.17, 0.01), (0.17, 0.07), (0.15, 0.085), (0.04, 0.09), (0.0, 0.092)], int(40 * Q))
+    chrome.append((xf(V, rotm('X', -math.pi / 2), (0, yc, 1.27)), F))                     # round air cleaner
+    V, F = lathe([(0.0, 0), (0.09, 0), (0.09, 0.03), (0.0, 0.03)], 32)
+    chrome.append((xf(V, None, (0, yc + 0.34, 1.13)), F))                                  # blower pulley
+    V, F = lathe([(0.0, 0), (0.07, 0), (0.07, 0.03), (0.0, 0.03)], 28)
+    gun.append((xf(V, None, (0, yc + 0.31, 0.72)), F))                                     # crank pulley
+    black.append(tube([(0, yc + 0.345, 1.13 + 0.09), (0, yc + 0.345, 0.72 + 0.07)], 0.012, 6))   # belt (simple)
+    gun.append(rbox((0, yc - 0.36, 0.72), (0.34, 0.12, 0.28), 0.03, 3))                  # bellhousing
+    # radiator core + hoses
+    black.append(rbox((0, 1.655, 0.82), (0.62, 0.06, 0.70), 0.015, 3))
+    black.append(tube([(0.08, 1.62, 1.05), (0.07, 1.55, 1.07), (0.04, 1.46, 1.05)], 0.025, 10))
+    black.append(tube([(-0.12, 1.62, 0.62), (-0.14, 1.52, 0.62), (-0.12, 1.46, 0.66)], 0.025, 10))
+    # hood hinge rod from cowl to grille (centre)
+    chrome.append(tube([(0, 0.86, 1.268), (0, 1.73, 1.245)], 0.013, 10))
+    return merge(*chrome), merge(*gun), merge(*black)
+
+# ------------------------------------------------------------------ chassis
+def build_chassis():
+    frame, chrome, black = [], [], []
+    # '32 frame rails: outer face shows below the body side (styling reveal), then narrow towards the grille
+    for s in (-1, 1):
+        path = [(s * 0.60, y, 0.40) for y in np.linspace(-1.86, 0.70, 30)]
+        path += [(s * (0.60 - (0.17 * (y - 0.70) / 0.45)), y, 0.40 - 0.02 * (y - 0.7)) for y in np.linspace(0.73, 1.15, 10)]
+        path += [(s * 0.43, y, 0.39) for y in np.linspace(1.18, 1.76, 12)]
+        Pth = np.array(path)
+        rings = []
+        for k, p in enumerate(Pth):
+            # rail section: tall rounded rect 0.07 wide x 0.15 tall; along the body it shows its outer face just below the sill
+            hw, hh = (0.045, 0.075) if p[1] < 0.72 else (0.035, 0.065)
+            a = np.linspace(0, 2 * np.pi, 16, endpoint=False)
+            e = 2 / 6.0
+            x = p[0] + hw * np.sign(np.cos(a)) * np.abs(np.cos(a)) ** e
+            z = p[2] + hh * np.sign(np.sin(a)) * np.abs(np.sin(a)) ** e
+            rings.append(np.c_[x, np.full(16, p[1]), z])
+        frame.append(loft(rings, True, True))
+    frame.append(rbox((0, 1.75, 0.36), (0.92, 0.06, 0.07), 0.02, 3))                       # front crossmember
+    frame.append(rbox((0, -1.85, 0.42), (1.18, 0.06, 0.08), 0.02, 3))                      # rear crossmember
+    frame.append(rbox((0, -0.35, 0.44), (1.22, 1.9, 0.02), 0.01, 2))                       # floor pan
+    frame.append(rbox((0, 0.35, 0.37), (0.12, 0.9, 0.10), 0.02, 3))                       # transmission tunnel / trans
+    # front: dropped I-beam axle (chrome), transverse leaf, hairpins, shocks
+    ax = []
+    for x in np.linspace(-0.80, 0.80, 33):
+        z = 0.42 - 0.10 * (1 - min(1, abs(x) / 0.55)) ** 2 * (abs(x) < 0.55)
+        ax.append((x, 1.57, z))
+    chrome.append(tube(ax, 0.028, 12))
+    for s in (-1, 1):
+        chrome.append(tube([(s * 0.80, 1.57, 0.36), (s * 0.80, 1.57, 0.50)], 0.022, 10))   # kingpin boss
+        chrome.append(tube([(s * 0.74, 1.57, 0.42), (s * 0.50, 1.20, 0.40), (s * 0.42, 0.95, 0.39)], 0.016, 10))  # hairpin upper
+        chrome.append(tube([(s * 0.74, 1.57, 0.40), (s * 0.48, 1.25, 0.34), (s * 0.42, 0.98, 0.35)], 0.016, 10))  # hairpin lower
+        chrome.append(tube([(s * 0.70, 1.60, 0.44), (s * 0.55, 1.66, 0.70)], 0.022, 10))   # shock
+    black.append(rbox((0, 1.60, 0.50), (1.10, 0.06, 0.035), 0.012, 3))                     # transverse leaf
+    black.append(rbox((0, 1.60, 0.535), (0.80, 0.05, 0.03), 0.012, 3))
+    # rear axle housing + pumpkin + ladder bars
+    black.append(tube([(-0.62, -1.37, 0.465), (0.62, -1.37, 0.465)], 0.045, 16))
+    V, F = rbox((0, -1.37, 0.465), (0.26, 0.24, 0.26), 0.11, 6); black.append((V, F))
+    for s in (-1, 1):
+        chrome.append(tube([(s * 0.50, -1.37, 0.43), (s * 0.48, -0.75, 0.40)], 0.018, 10))
+        chrome.append(tube([(s * 0.50, -1.37, 0.51), (s * 0.48, -0.75, 0.40)], 0.018, 10))
+        chrome.append(tube([(s * 0.50, -1.33, 0.48), (s * 0.58, -1.55, 0.76)], 0.024, 10))  # rear coilover
+    # side pipes (from the header collectors along the frame, chrome tips behind the door)
+    for s in (-1, 1):
+        chrome.append(tube([(s * 0.585, 0.70, 0.31), (s * 0.60, 0.40, 0.285), (s * 0.60, -0.80, 0.285)], 0.045, 16))
+        V, F = lathe([(0.0, 0), (0.05, 0), (0.05, 0.12), (0.042, 0.13), (0.035, 0.125), (0.035, 0.0)], 18)
+        chrome.append((xf(V, rotm('Z', math.pi), (s * 0.60, -0.80, 0.285)), F))
+    return merge(*frame), merge(*chrome), merge(*black)
+
+# ------------------------------------------------------------------ lamps, plate, handles, mirror
+def build_lamps():
+    chrome, lens, tail = [], [], []
+    for s in (-1, 1):
+        # headlamp: chrome bucket (lathe along +Y), lens at the front, on a stalk from the headlamp bar
+        V, F = lathe([(0.0, -0.13), (0.06, -0.125), (0.10, -0.09), (0.118, -0.03), (0.122, 0.0), (0.126, 0.012), (0.112, 0.016)], int(40 * Q))
+        chrome.append((xf(V, None, (s * 0.53, 1.68, 0.95)), F))
+        V, F = lathe([(0.112, 0.0), (0.09, 0.022), (0.05, 0.032), (0.0, 0.035)], int(40 * Q))
+        lens.append((xf(V, None, (s * 0.53, 1.68, 0.95)), F))
+        chrome.append(tube([(s * 0.53, 1.60, 0.84), (s * 0.53, 1.62, 0.70)], 0.016, 10))
+        # tail lamp: teardrop '37 style on the rear corner
+        V, F = lathe([(0.0, 0.0), (0.04, 0.0), (0.045, 0.02), (0.04, 0.05), (0.025, 0.07), (0.0, 0.08)], 24)
+        chrome.append((xf(V, rotm('X', math.pi / 2), (s * 0.42, -2.00, 0.70)), F))
+        chrome.append(tube([(s * 0.42, -1.995, 0.66), (s * 0.40, -1.93, 0.60)], 0.008, 6))
+        V, F = lathe([(0.0, 0.0), (0.036, 0.0), (0.03, -0.012), (0.0, -0.016)], 24)
+        tail.append((xf(V, rotm('X', math.pi / 2), (s * 0.42, -2.00, 0.70)), F))
+    chrome.append(tube([(-0.53, 1.60, 0.75), (0.53, 1.60, 0.75)], 0.018, 12))            # headlamp bar
+    # door handles + mirror
+    for s in (-1, 1):
+        chrome.append(rbox((s * 0.688, -0.40, 1.18), (0.02, 0.10, 0.018), 0.008, 2))
+    m = []
+    V, F = lathe([(0.0, 0.0), (0.05, 0.0), (0.055, 0.015), (0.05, 0.03), (0.0, 0.03)], 20)
+    chrome.append((xf(V, rotm('Z', 0), (-0.71, 0.52, 1.40)), F))
+    chrome.append(tube([(-0.66, 0.52, 1.29), (-0.70, 0.52, 1.37)], 0.008, 6))
+    plate = rbox((0, -2.045, 0.52), (0.30, 0.008, 0.15), 0.006, 2)
+    chrome.append(rbox((0, -2.04, 0.52), (0.33, 0.01, 0.18), 0.012, 2)); chrome.append(tube([(0, -2.04, 0.60), (0, -1.99, 0.62)], 0.01, 6))
+    return merge(*chrome), merge(*lens), merge(*tail), plate
+
+# ------------------------------------------------------------------ panel lines (shut lines) as thin dark ribbons just above the paint
+def panel_lines():
+    lines = []
+    for s in (-1, 1):
+        # door: rear edge at the B pillar, front edge at the cowl, bottom above the sill
+        yb, yf, zb = -0.48, 0.47, 0.50
+        loop = [(yb, 1.275), (yb, zb + 0.04), (yb + 0.04, zb), (yf - 0.04, zb), (yf, zb + 0.04), (yf, 1.275)]
+        pts = []
+        for (y0, z0), (y1, z1) in zip(loop[:-1], loop[1:]):
+            for t in np.linspace(0, 1, 18, endpoint=False): pts.append((y0 + (y1 - y0) * t, z0 + (z1 - z0) * t))
+        pts.append(loop[-1])
+        path = []
+        for y, z in pts:
+            # x on the body surface at (y, z)
+            sec = body_section(y, 200); sel = sec[sec[:, 0] * s > 0]
+            j = np.argmin(np.abs(sel[:, 2] - z)); x = sel[j, 0]
+            path.append((x + s * 0.0035, y, z))
+        lines.append(tube(path, 0.0045, 6, cap=True))
+    # deck lid outline on the tail
+    pts = []
+    for a in np.linspace(0, 2 * np.pi, 96):
+        ca, sa = math.cos(a), math.sin(a); e = 2 / 5.0
+        y = -1.52 + 0.24 * math.copysign(abs(ca) ** e, ca); x = 0.40 * math.copysign(abs(sa) ** e, sa)
+        sec = body_section(y, 240); sel = sec[sec[:, 2] > float(ZB(y)) + (float(ZT(y)) - float(ZB(y))) * 0.5]
+        j = np.argmin(np.abs(sel[:, 0] - x)); pts.append((x, y, sel[j, 2] + 0.0035))
+    lines.append(tube(pts, 0.0045, 6, cap=False))
+    return merge(*lines)
+
+# ------------------------------------------------------------------ wheels
+def wheel_mesh(rim_d, rim_w, od, tw, front):
+    seg = int(60 * Q) // 2 * 2
+    R, W = od / 2, tw
+    rr = rim_d / 2
+    # tyre (lathe about local X axis = axle): profile in (radius, x) from outer face to inner face
+    prof = []
+    for t in np.linspace(0, 1, 9):     # outer sidewall: bead -> shoulder
+        r = rr + 0.012 + (R - 0.03 - rr - 0.012) * t; x = W / 2 * (0.82 + 0.16 * math.sin(t * math.pi * 0.85))
+        prof.append((r, x))
+    for a in np.linspace(0, math.pi / 2, 5)[1:]:   # shoulder
+        prof.append((R - 0.03 + 0.03 * math.sin(a), W / 2 - 0.03 + 0.03 * math.cos(a)))
+    grooves = [-0.3, -0.1, 0.1, 0.3]
+    for x in np.linspace(W / 2 - 0.03, -(W / 2 - 0.03), 26):
+        d = min(abs(x / W - g) for g in grooves)
+        prof.append((R - (0.008 if d < 0.03 else 0.0), x))
+    for a in np.linspace(0, math.pi / 2, 5)[1:]:
+        prof.append((R - 0.03 + 0.03 * math.cos(a), -(W / 2 - 0.03) - 0.03 * math.sin(a)))
+    for t in np.linspace(0, 1, 9)[1:]:
+        r = R - 0.03 - (R - 0.03 - rr - 0.012) * t; x = -W / 2 * (0.82 + 0.16 * math.sin((1 - t) * math.pi * 0.85))
+        prof.append((r, x))
+    tyre = lathe(prof, seg, 'x')
+    # rim: barrel + polished lip
+    rp = [(rr - 0.03, -W / 2 * 0.9), (rr + 0.006, -W / 2 * 0.88), (rr + 0.012, -W / 2 * 0.8), (rr - 0.006, -W / 2 * 0.75),
+          (rr - 0.012, W / 2 * 0.70), (rr + 0.012, W / 2 * 0.80), (rr + 0.016, W / 2 * 0.86), (rr + 0.004, W / 2 * 0.90), (rr - 0.02, W / 2 * 0.86)]
+    rim = lathe(rp, seg, 'x')
+    # 5-spoke centre (chrome, recessed dish)
+    spokes = []
+    zface = W / 2 * 0.62
+    for k in range(5):
+        a = k * 2 * math.pi / 5
+        d = np.array([0, math.cos(a), math.sin(a)]); n = np.array([0, -math.sin(a), math.cos(a)])
+        rings = []
+        for t in np.linspace(0, 1, 8):
+            r = 0.07 + (rr - 0.03 - 0.07) * t; w = 0.034 + 0.034 * t; xface = zface - 0.05 * t * (1 - t) * 4 * 0.5
+            c = d * r + np.array([xface, 0, 0])
+            ring = [c + n * w + [0.0, 0, 0], c - n * w, c - n * w - [0.035, 0, 0], c + n * w - [0.035, 0, 0]]
+            rings.append(ring)
+        spokes.append(loft(rings, True, True))
+    hub = lathe([(0.0, zface + 0.015), (0.045, zface + 0.012), (0.07, zface), (0.075, zface - 0.03), (0.0, zface - 0.03)], 32, 'x')
+    nuts = []
+    for k in range(5):
+        a = (k + 0.5) * 2 * math.pi / 5
+        V, F = lathe([(0.0, 0), (0.011, 0), (0.011, 0.018), (0.0, 0.022)], 8, 'x')
+        nuts.append((xf(V, None, (zface, 0.085 * math.cos(a), 0.085 * math.sin(a))), F))
+    back = lathe([(0.0, -W / 2 * 0.2), (rr - 0.02, -W / 2 * 0.2), (rr - 0.02, -W / 2 * 0.25), (0.0, -W / 2 * 0.25)], seg, 'x')
+    brake = lathe([(0.0, -W / 2 * 0.35), (rr * 0.7, -W / 2 * 0.35), (rr * 0.7, -W / 2 * 0.45), (0.0, -W / 2 * 0.45)], 32, 'x')
+    return tyre, merge(rim, *spokes, *nuts, hub), merge(back, brake)
+
+# ------------------------------------------------------------------ assemble
+def add(name, VF, m, parent=None, sharp=None):
+    V, F = VF
+    return obj(name, V, F, [m], parent=parent, sharp=sharp)
+
+root = bpy.data.objects.new('hotrod', None); COLL.objects.link(root)
+body = bpy.data.objects.new('body', None); COLL.objects.link(body); body.parent = root
+
+V, F = build_lower_body(); shell_o = add('body_shell', (V, F), 'paint_body', body)
+def arch_cut(o):
+    for s_ in (-1, 1):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=0.525, depth=0.60, location=(s_ * 0.86, -1.37, 0.465), rotation=(0, math.pi / 2, 0))
+        c = bpy.context.active_object; c.data.materials.append(MATS['wheel_well_satin'])
+        m = o.modifiers.new('arch', 'BOOLEAN'); m.operation = 'DIFFERENCE'; m.solver = 'EXACT'; m.object = c; m.material_mode = 'TRANSFER'
+        with bpy.context.temp_override(object=o, active_object=o): bpy.ops.object.modifier_apply(modifier=m.name)
+        bpy.data.objects.remove(c)
+    with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o]): bpy.ops.object.shade_auto_smooth(angle=math.radians(35))
+arch_cut(shell_o)
+V, F, mi = build_greenhouse(); obj('cab_top', V, F, ['paint_body', 'glass'], mi=mi, parent=body)
+shell, bars, core, cap = build_grille()
+add('grille_shell', shell, 'paint_body', body, sharp=50); add('grille_bars', bars, 'chrome', body); add('radiator_core', core, 'mech_satin_black', body); add('radiator_cap', cap, 'chrome', body)
+ch, gun, blk = build_engine(); add('engine_chrome', ch, 'chrome', body); add('engine_block', gun, 'mech_gunmetal', body); add('engine_black', blk, 'mech_satin_black', body)
+fr, ch2, blk2 = build_chassis(); add('frame', fr, 'mech_satin_frame', body, sharp=60); add('chassis_chrome', ch2, 'chrome', body); add('chassis_black', blk2, 'mech_satin_black', body)
+lch, lens, tail, plate = build_lamps(); add('lamp_chrome', lch, 'chrome', body); add('lamp_head', lens, 'lamp_head_lens', body); add('lamp_tail', tail, 'lamp_tail_lens', body); add('plate', plate, 'plate_number', body)
+add('panel_lines', panel_lines(), 'satin_black', body)
+# firewall + interior hint (seen through the glass): dark cabin volume, seat back, steering wheel
+add('cabin', merge(rbox((0, -0.45, 1.36), (1.10, 0.10, 0.36), 0.05, 4), rbox((0, 0.30, 1.30), (1.12, 0.12, 0.10), 0.03, 3)), 'interior', body)
+sw = lathe([(0.17, -0.012), (0.185, 0.0), (0.17, 0.012), (0.155, 0.0)], 32, 'y')
+add('steering', (xf(sw[0], rotm('X', math.radians(-35)), (-0.30, 0.20, 1.42)), sw[1]), 'mech_satin_black', body)
+
+WHEELS = {  # name: (x, y, z, rim_d, rim_w, od, tw, front)
+    'wheel_front_l': (-0.88, 1.57, 0.42, 0.42, 0.17, 0.84, 0.20, True),
+    'wheel_front_r': (0.88, 1.57, 0.42, 0.42, 0.17, 0.84, 0.20, True),
+    'wheel_rear_l': (-0.81, -1.37, 0.465, 0.45, 0.30, 0.93, 0.36, False),
+    'wheel_rear_r': (0.81, -1.37, 0.465, 0.45, 0.30, 0.93, 0.36, False),
+}
+for nm, (x, y, z, rd, rw, od, tw, fr_) in WHEELS.items():
+    # one node per wheel (the game spins nodes named 'wheel'; ModelForge wants exactly four)
+    tyre, rim, back = wheel_mesh(rd, rw, od, tw, fr_)
+    flip = (lambda VF: VF) if x > 0 else (lambda VF: mirror_x(*VF))
+    parts = [flip(tyre), flip(rim), flip(back)]
+    V, F = merge(*parts); mi = sum(([k] * len(p[1]) for k, p in enumerate(parts)), [])
+    w = obj(nm, V, F, ['rubber_tyre', 'chrome', 'wheel_hub_gunmetal'], mi=mi, parent=root); w.location = (x, y, z)
+
+# ------------------------------------------------------------------ cleanup: weld exact duplicates, drop zero-area faces
+import bmesh
+def clean_mesh(o):
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-6)
+    bm.to_mesh(o.data); bm.free(); o.data.update()
+for o in [o for o in SC.objects if o.type == 'MESH']: clean_mesh(o)
+
+# ------------------------------------------------------------------ ambient occlusion -> COLOR_0 (Cycles vertex bake)
+def bake_ao():
+    SC.render.engine = 'CYCLES'; SC.cycles.device = 'CPU'; SC.cycles.samples = 64 if not LO else 32
+    meshes = [o for o in SC.objects if o.type == 'MESH']
+    for o in meshes:
+        o.data.color_attributes.new('Col', 'BYTE_COLOR', 'POINT'); o.data.color_attributes.active_color = o.data.color_attributes['Col']
+    w = bpy.data.worlds.new('w'); SC.world = w
+    for o in meshes:
+        for s in SC.objects: s.select_set(False)
+        o.select_set(True); bpy.context.view_layer.objects.active = o
+        SC.render.bake.target = 'VERTEX_COLORS'
+        SC.cycles.bake_type = 'AO'
+        bpy.ops.object.bake(type='AO', target='VERTEX_COLORS')
+        # remap: ao 0..1 -> 0.35..1 (keep it soft), store in sRGB byte colors as grey
+        ca = o.data.color_attributes['Col']; n = len(ca.data); a = np.zeros(n * 4); ca.data.foreach_get('color', a); a = a.reshape(-1, 4)
+        g = 0.38 + 0.62 * a[:, 0] ** 0.8; a[:, 0] = a[:, 1] = a[:, 2] = g; a[:, 3] = 1; ca.data.foreach_set('color', a.reshape(-1))
+if AO: bake_ao()
+
+SC['birco'] = json.dumps({'vehicle': 'hotrod', 'blueprint': 'hr_g6', 'method': 'GT40 G6 way: analytic surfaces + parts + baked AO'})
+print('REPORT', json.dumps({'tris_total': int(sum(TRIS.values())), 'tris': {k: int(v) for k, v in sorted(TRIS.items(), key=lambda kv: -kv[1])}}))
+bpy.ops.wm.save_as_mainfile(filepath=OUT.replace('.glb', '.blend'))
+for o in SC.objects: o.select_set(True)
+bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', export_yup=True, export_apply=True, export_normals=True, export_extras=True,
+                          export_materials='EXPORT', export_vertex_color='ACTIVE', export_all_vertex_colors=False)

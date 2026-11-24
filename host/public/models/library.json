@@ -599,21 +599,21 @@
    "title": "'32 Hot Rod",
    "date": "2026-11-24",
    "glb": "data/ccc_hotrod.glb",
-   "sha256": "ec3c2e22befff1cdc50e62ec1edffc3b96a3325037eb32a74fc7a86e20dbb6b8",
+   "sha256": "986fd5e66817fc60bc310df70f36f9ce6bbb45e1899d97be55f607eb9102ad3c",
    "thumb": "img/ccc_hotrod.jpg",
    "photos": [
     "img/ccc_hotrod.jpg",
     "img/ccc_hotrod_views.jpg"
    ],
-   "summary": "Cross Country Chaos '32 Hot Rod, the same file the game uses. Three-window coupe with an open V8, narrow front and wide rear tyres. The red body is one smooth flat paint the paint shop can recolour; glass, chrome, engine and chassis never take paint. Pick a colour in the vehicle viewer to try it.",
-   "source": "hyper3d Rodin Gen-2 from the car-game vector pack reference views (left, front, rear, right, top), maker badges painted out. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, chassis_mech, plate_number, satin_trim and lights; paint is one flat colour of the paint hue (extras paintHue), every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
+   "summary": "Cross Country Chaos '32 Hot Rod, the same file the game uses. Built 2026-11-24 from scratch the GT40 way, not from an AI scan: 1932 three-window coupe with real door and deck-lid shut lines, framed glass, arched grille shell with chrome bars, chrome-blown V8 with headers, dropped I-beam front axle and 5-spoke wheels; narrow front and wide rear tyres. The red body is one clearcoat paint the paint shop can recolour; glass, chrome, engine and chassis never take paint. 131k triangles. Pick a colour in the vehicle viewer to try it.",
+   "source": "Procedural Blender build (recon/hotrod/hr_g6.py), the GT40 method: lofted body sections fitted to the approved hot rod's measured profile, exact boolean wheel arches, greenhouse sliced with framed glass, parts library for engine, chassis, lamps and wheels, ambient occlusion baked to vertex colour. Materials: paint_body, glass, chrome, polished_alu, rubber_tyre, wheel_hub_gunmetal, wheel_well_satin, mech_gunmetal, mech_satin_black, mech_satin_frame, satin_black (shut lines), lamp_head_lens, lamp_tail_lens, interior, plate_number. Photos: in-game Cross Country Chaos garage shots of this file.",
    "checks": [
     [
-     "Paint covers every body panel (Perceptifx PFX-M04, worst view 1.2% unpainted)",
+     "Clean mesh: 131,112 triangles, no zero-area faces, four wheels (Perceptifx PFX-M01, PFX-M02)",
      true
     ],
     [
-     "No old paint colour left on the body (Perceptifx PFX-M09, worst view 0.0%)",
+     "Paint covers every body panel (Perceptifx PFX-M04, worst view 0.0% unpainted)",
      true
     ],
     [
@@ -621,15 +621,11 @@
      true
     ],
     [
-     "Smooth flat paint: no drawn lines or blotches (PFX-M03 strokes 0.2%, PFX-M06 0.008)",
+     "One flat clearcoat paint with no texture, so nothing to smear or leave behind (PFX-M03, M06, M09 do not apply)",
      true
     ],
     [
-     "82,320 triangles in all, four lugged wheels; wheel sizes and positions match the game (game loader check)",
-     true
-    ],
-    [
-     "File: quantized, one 2048 body texture, plain flat colours for glass, trim and chassis; 2.7 MB",
+     "File: 3.1 MB, flat colours with baked ambient occlusion; 72k-triangle light copy for Low graphics in the game",
      true
     ],
     [
@@ -637,7 +633,7 @@
      null
     ],
     [
-     "Game copy: this same file is the game's '32 Hot Rod (car-game PR #287)",
+     "Game copy: this same file is the game's '32 Hot Rod (car-game PR #292)",
      null
     ]
    ],
