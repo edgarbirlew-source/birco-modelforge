@@ -34,6 +34,12 @@ mat('gunmetal', (70, 72, 76), 0.8, 0.45)
 mat('satin_black', (24, 24, 26), 0.0, 0.6)
 mat('satin_frame', (30, 30, 32), 0.2, 0.55)
 mat('rubber_tyre', (22, 22, 23), 0.0, 0.85)
+# exposed engine / chassis / wheel wells are not body panels: named so the game and ModelForge both know
+mat('mech_gunmetal', (70, 72, 76), 0.8, 0.45)
+mat('mech_satin_black', (24, 24, 26), 0.0, 0.6)
+mat('mech_satin_frame', (30, 30, 32), 0.2, 0.55)
+mat('wheel_well_satin', (24, 24, 26), 0.0, 0.6)
+mat('wheel_hub_gunmetal', (70, 72, 76), 0.8, 0.45)
 mat('lamp_head_lens', (232, 236, 240), 0.0, 0.05)
 mat('lamp_tail_lens', (200, 16, 20), 0.0, 0.2, emit=(150, 8, 10))
 mat('interior', (38, 30, 28), 0.0, 0.7)
@@ -505,7 +511,7 @@ V, F = build_lower_body(); shell_o = add('body_shell', (V, F), 'paint_body', bod
 def arch_cut(o):
     for s_ in (-1, 1):
         bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=0.525, depth=0.60, location=(s_ * 0.86, -1.37, 0.465), rotation=(0, math.pi / 2, 0))
-        c = bpy.context.active_object; c.data.materials.append(MATS['satin_black'])
+        c = bpy.context.active_object; c.data.materials.append(MATS['wheel_well_satin'])
         m = o.modifiers.new('arch', 'BOOLEAN'); m.operation = 'DIFFERENCE'; m.solver = 'EXACT'; m.object = c; m.material_mode = 'TRANSFER'
         with bpy.context.temp_override(object=o, active_object=o): bpy.ops.object.modifier_apply(modifier=m.name)
         bpy.data.objects.remove(c)
@@ -513,15 +519,15 @@ def arch_cut(o):
 arch_cut(shell_o)
 V, F, mi = build_greenhouse(); obj('cab_top', V, F, ['paint_body', 'glass'], mi=mi, parent=body)
 shell, bars, core, cap = build_grille()
-add('grille_shell', shell, 'paint_body', body, sharp=50); add('grille_bars', bars, 'chrome', body); add('radiator_core', core, 'satin_black', body); add('radiator_cap', cap, 'chrome', body)
-ch, gun, blk = build_engine(); add('engine_chrome', ch, 'chrome', body); add('engine_block', gun, 'gunmetal', body); add('engine_black', blk, 'satin_black', body)
-fr, ch2, blk2 = build_chassis(); add('frame', fr, 'satin_frame', body, sharp=60); add('chassis_chrome', ch2, 'chrome', body); add('chassis_black', blk2, 'satin_black', body)
+add('grille_shell', shell, 'paint_body', body, sharp=50); add('grille_bars', bars, 'chrome', body); add('radiator_core', core, 'mech_satin_black', body); add('radiator_cap', cap, 'chrome', body)
+ch, gun, blk = build_engine(); add('engine_chrome', ch, 'chrome', body); add('engine_block', gun, 'mech_gunmetal', body); add('engine_black', blk, 'mech_satin_black', body)
+fr, ch2, blk2 = build_chassis(); add('frame', fr, 'mech_satin_frame', body, sharp=60); add('chassis_chrome', ch2, 'chrome', body); add('chassis_black', blk2, 'mech_satin_black', body)
 lch, lens, tail, plate = build_lamps(); add('lamp_chrome', lch, 'chrome', body); add('lamp_head', lens, 'lamp_head_lens', body); add('lamp_tail', tail, 'lamp_tail_lens', body); add('plate', plate, 'plate_number', body)
 add('panel_lines', panel_lines(), 'satin_black', body)
 # firewall + interior hint (seen through the glass): dark cabin volume, seat back, steering wheel
 add('cabin', merge(rbox((0, -0.45, 1.36), (1.10, 0.10, 0.36), 0.05, 4), rbox((0, 0.30, 1.30), (1.12, 0.12, 0.10), 0.03, 3)), 'interior', body)
 sw = lathe([(0.17, -0.012), (0.185, 0.0), (0.17, 0.012), (0.155, 0.0)], 32, 'y')
-add('steering', (xf(sw[0], rotm('X', math.radians(-35)), (-0.30, 0.20, 1.42)), sw[1]), 'satin_black', body)
+add('steering', (xf(sw[0], rotm('X', math.radians(-35)), (-0.30, 0.20, 1.42)), sw[1]), 'mech_satin_black', body)
 
 WHEELS = {  # name: (x, y, z, rim_d, rim_w, od, tw, front)
     'wheel_front_l': (-0.88, 1.57, 0.42, 0.42, 0.17, 0.84, 0.20, True),
@@ -530,10 +536,21 @@ WHEELS = {  # name: (x, y, z, rim_d, rim_w, od, tw, front)
     'wheel_rear_r': (0.81, -1.37, 0.465, 0.45, 0.30, 0.93, 0.36, False),
 }
 for nm, (x, y, z, rd, rw, od, tw, fr_) in WHEELS.items():
-    e = bpy.data.objects.new(nm, None); COLL.objects.link(e); e.parent = root; e.location = (x, y, z)
+    # one node per wheel (the game spins nodes named 'wheel'; ModelForge wants exactly four)
     tyre, rim, back = wheel_mesh(rd, rw, od, tw, fr_)
     flip = (lambda VF: VF) if x > 0 else (lambda VF: mirror_x(*VF))
-    add(nm + '_tyre', flip(tyre), 'rubber_tyre', e); add(nm + '_rim', flip(rim), 'chrome', e); add(nm + '_hub', flip(back), 'gunmetal', e)
+    parts = [flip(tyre), flip(rim), flip(back)]
+    V, F = merge(*parts); mi = sum(([k] * len(p[1]) for k, p in enumerate(parts)), [])
+    w = obj(nm, V, F, ['rubber_tyre', 'chrome', 'wheel_hub_gunmetal'], mi=mi, parent=root); w.location = (x, y, z)
+
+# ------------------------------------------------------------------ cleanup: weld exact duplicates, drop zero-area faces
+import bmesh
+def clean_mesh(o):
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6)
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=1e-6)
+    bm.to_mesh(o.data); bm.free(); o.data.update()
+for o in [o for o in SC.objects if o.type == 'MESH']: clean_mesh(o)
 
 # ------------------------------------------------------------------ ambient occlusion -> COLOR_0 (Cycles vertex bake)
 def bake_ao():
