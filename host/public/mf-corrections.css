@@ -1,0 +1,11 @@
+.mfc-panel{margin:10px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mfc-panel [hidden],#mfc-dialog [hidden]{display:none!important}
+.mfc-panel button,#mfc-dialog button{min-height:44px}
+#mfc-dialog{width:min(95vw,600px);max-height:90dvh;overflow:auto;box-sizing:border-box;border:1px solid var(--line,#999);border-radius:12px;padding:18px;background:var(--card,var(--bg,#25252a));color:var(--ink,#eee);font:inherit}
+#mfc-dialog::backdrop{background:#000a}
+#mfc-dialog h2{margin:0 0 8px;font-size:1.25rem}
+#mfc-dialog textarea{width:100%;box-sizing:border-box;margin:8px 0;min-height:120px;padding:10px;border:1px solid var(--line,#999);border-radius:6px;color:inherit;background:var(--chip,var(--bg,#26262a));font:inherit;resize:vertical}
+#mfc-dialog [data-mfc-history]{padding-inline-start:22px;margin-block-end:0}
+#mfc-dialog li{margin:8px 0;overflow-wrap:anywhere}
+#mfc-dialog small,.mfc-panel small{font-size:.85rem}
+.mfc-error{font-weight:700}

@@ -49,6 +49,7 @@ textarea{min-height:60px}
 
 <div class="card">
   <div id="view"><span id="badge">Pick a model</span><div id="loading" hidden>Loading…</div></div>
+  <div id="mfc-slot" class="mfc-panel" hidden></div>
   <div class="row" id="moves" hidden></div>
   <div id="details"></div>
 </div>
@@ -87,6 +88,7 @@ textarea{min-height:60px}
   setTimeout(function () { if (!window.__mfModelsReady) rep('the page script did not finish in 20 s (last step: ' + (window.__mfStep || 'not started') + ')'); }, 20000);
 })();</script>
 <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<link rel="stylesheet" href="/mf-corrections.css"><script src="/mf-corrections.js"></script>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -134,7 +136,9 @@ new ResizeObserver(size).observe(view); size();
 async function loadModel(url) {
   if (cache[url]) return cache[url];
   const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error('could not load the model (' + r.status + ')');
-  const g = await loader.parseAsync(await r.arrayBuffer(), '');
+  const input = await r.arrayBuffer();
+  const sha = await window.mfCorrections?.sourceSHA(input);
+  const g = await loader.parseAsync(input, ''); g.sourceSHA = sha;
   g.scene.traverse(o => { if (o.isMesh && o.geometry && !o.geometry.attributes.normal) o.geometry.computeVertexNormals(); // phones light normal-less meshes black
     if (o.isMesh) for (const m of [].concat(o.material)) if (m && 'envMapIntensity' in m) m.envMapIntensity = 1.6; }); // viewer only: brighter reflections so metal-flagged AI textures do not go dark
   // put the model on the ground at the centre (AI models arrive at any offset)
@@ -150,8 +154,14 @@ function playMove(g, name) {
 }
 let sel = null;
 async function show(item) {
+  const src = !ARCHIVE && !item.previewBase && item.glb ? (item.key.startsWith('job-') ? 'generated' : 'library') : null;
+  window.mfCorrections?.set(null);
   sel = item; document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === item.key));
   $('badge').textContent = item.title; renderDetails(item);
+  if(item.previewBase){
+    const back=document.createElement('button');back.type='button';back.textContent='Back to original';back.onclick=()=>show(item.previewBase);
+    $('details').prepend(back);
+  }
   if (!item.glb) { if (shown) scene.remove(shown); shown = null; $('moves').hidden = true; return; }
   $('loading').hidden = false; $('loading').textContent = 'Loading ' + item.title + '…';
   try {
@@ -165,8 +175,16 @@ async function show(item) {
       playMove(g, g.animations.some(a => a.name === 'idle') ? 'idle' : g.animations[0].name);
     } else moves.hidden = true;
     frame(shown); $('loading').hidden = true;
+    if (src && g.sourceSHA) window.mfCorrections?.set({source:src,id:src==='generated'?item.key.slice(4):item.key,title:item.title,sha256:g.sourceSHA});
   } catch (e) { $('loading').textContent = e.message; }
 }
+window.addEventListener('mf:show-preview',e=>{
+  const {url,asset}=e.detail||{};
+  if(!url||!asset||!sel||sel.previewBase)return;
+  const expected=sel.key.startsWith('job-')?sel.key.slice(4):sel.key;
+  if(asset.id!==expected)return;
+  show({...sel,title:sel.title+' · repair preview',glb:url,summary:'Isolated repair copy. The original is unchanged.',source:'',checks:[],photos:[],wb:false,previewBase:sel});
+});
 function renderDetails(it) {
   const checks = (it.checks || []).map(([n, ok]) => `<li><span class="${ok === true ? 'ok' : ok === false ? 'bad' : 'warn'}">${ok === true ? '✓ Pass' : ok === false ? '✕ Fail' : '… Waiting'}</span> · ${esc(n)}</li>`).join('');
   $('details').innerHTML = `<h2 style="margin-top:12px">${esc(it.title)}</h2><p style="margin:0 0 6px">${esc(it.summary || '')}</p>` +

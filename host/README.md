@@ -86,3 +86,11 @@ characters T-pose, vehicles Raw mesh). The result GLB is saved to `/data/gen/<id
   - The Models page now fetches its lists and models with `cache: 'no-cache'`, falls back to default categories, and shows any error on screen.
   - Script errors are sent to `POST /api/client-log`. It needs sign-in and `X-MF: 1`, is capped at 4 KB, and writes a `client-error` line to the server log.
   - `sw.js` v4 (`mf-v4`) asks the server every time (no-cache) for everything except /vendor/.
+
+## Use text or dictation to repair an open seam
+
+Select a stored model in Models or the Vehicle viewer and choose **Request correction**. Type or dictate an instruction such as “Close the open seam at the base of the tail. Keep the shape and moves.” ModelForge then runs a local repair and offers **View repaired copy** and **Back to original**. Speech requires a supported browser and permission; the app saves no audio. It also offers a microphone for new model descriptions, separate from repair.
+
+The first supported edit closes one small, isolated boundary on an indexed GLB mesh, preserving vertices, UVs, materials, dimensions, joints and animation channels. Unsupported, ambiguous or larger corrections are rejected without saving a repair. It does not smooth wrinkles, resize parts, regenerate a mesh or publish a model. It requires no Claude or paid model API.
+
+Owner-only GET /api/corrections reads the model identity and preview history; JSON POST with X-MF: 1 checks the SHA-256 of the version actually viewed, performs the constrained repair on a copy, and writes its preview and receipt to /data/corrections. GET /api/corrections/preview?id=… serves the private copy. No original file or game asset is replaced. Use node --test host/test-corrections.mjs for reproducible API coverage.

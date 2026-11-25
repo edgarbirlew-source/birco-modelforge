@@ -9,6 +9,7 @@ import { join, normalize, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleConnect } from './connect.mjs'; // BIRCO-APPLINK-HUB v1 + BIRCO-ASK v1
 import { handleGen } from './gen.mjs'; // on-screen image to 3D (AI 3D pipeline step 1)
+import { handleCorrections } from './corrections.mjs';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
 const PORT = +process.env.PORT || 8080;
@@ -186,6 +187,11 @@ http.createServer(async (req, res) => {
     let b = ''; for await (const c of req) { b += c; if (b.length > 4096) return send(res, 413, 'Too large'); }
     console.log('client-error ' + JSON.stringify(b.slice(0, 2000)));
     return json(res, 200, { ok: true });
+  }
+  if (path === '/api/corrections' || path === '/api/corrections/preview') {
+    if (!authed(req)) return json(res, 401, { error: 'Sign in to access model corrections.' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
+    return handleCorrections(req, res, url, { json, send, root: ROOT });
   }
   if (path.startsWith('/api/gen/')) { // image to 3D: sign-in required; POST also needs the app header (blocks cross-site posts)
     if (!authed(req)) return json(res, 401, { error: 'signed out' });
