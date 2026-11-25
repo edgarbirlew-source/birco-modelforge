@@ -40,3 +40,15 @@ test('every instruction gets either a measured result or a specific reason', asy
   r = await runEdit(src, 'make it look cooler', opts);
   assert.equal(r.changed, false); assert.match(r.notDone[0].reason, /could not tell what change/);
 });
+
+test('a cab that is one skin with the body is edited as the upper zone of the body', async () => {
+  const src = await readFile(HOTROD), n = src.readUInt32LE(12), j = JSON.parse(src.toString('utf8', 20, 20 + n));
+  j.nodes.find(x => x.name === 'cab_top').name = 'body_upper';
+  let js = Buffer.from(JSON.stringify(j)); if (js.length % 4) js = Buffer.concat([js, Buffer.alloc(4 - js.length % 4, 0x20)]);
+  const rest = src.subarray(20 + n), h = Buffer.alloc(20); h.write('glTF'); h.writeUInt32LE(2, 4); h.writeUInt32LE(20 + js.length + rest.length, 8); h.writeUInt32LE(js.length, 12); h.write('JSON', 16);
+  const r = await runEdit(Buffer.concat([h, js, rest]), 'The cab looks like a camper shell and does not blend into the body.', opts);
+  assert.deepEqual(steps(r), ['Taper the sides inward', 'Slope the back', 'Round the top edges']);
+  assert.match(r.done[0].target, /^the cab \(upper \d+ cm of body_shell, body_upper\)$/);
+  assert.match(r.notDone[0].reason, /one skin/);
+  assert.ok(r.checks.filter(c => c.pass !== null).every(c => c.pass));
+});

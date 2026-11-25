@@ -207,8 +207,8 @@ export const OPS = {
     const d = []; if (delta[1]) d.push((delta[1] > 0 ? 'up ' : 'down ') + cm(Math.abs(delta[1]))); if (delta[2]) d.push((delta[2] < 0 ? 'forward ' : 'back ') + cm(Math.abs(delta[2]))); if (delta[0]) d.push((delta[0] < 0 ? 'left ' : 'right ') + cm(Math.abs(delta[0])));
     return 'moved ' + d.join(', ');
   },
-  chop(ctx, { parts, amount, meters }) { // lower the top; the lowest fifth (where it meets the body) stays exactly where it is
-    const b = bbox(parts), y0 = b.min[1], H = b.size[1], yb = y0 + 0.2 * H, drop = meters ?? amount * H, f = 1 - drop / (b.max[1] - yb);
+  chop(ctx, { parts, amount, meters, region }) { // lower the top; the lowest fifth (where it meets the body) stays exactly where it is
+    const b = region || bbox(parts), y0 = b.min[1], H = b.size[1], yb = y0 + 0.2 * H, drop = meters ?? amount * H, f = 1 - drop / (b.max[1] - yb);
     if (f < 0.3) fail('That would squash the part flat. Ask for a smaller drop.');
     field(parts, (x, y, z) => [x, y < yb ? y : yb + (y - yb) * f, z]);
     return `top lowered ${cm(drop)}: height ${cm(H)} → ${cm(H - drop)}, the join with the body left as it was`;

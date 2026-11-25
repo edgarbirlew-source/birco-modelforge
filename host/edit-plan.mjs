@@ -13,7 +13,7 @@ const COLOR_RE = new RegExp('(?:#([0-9a-f]{6})\\b|\\b(' + Object.keys(COLORS).so
 
 // words a person uses -> tokens that appear in ModelForge part names
 const PART_WORDS = {
-  cab: ['cab', 'cab_top', 'roof', 'greenhouse', 'canopy', 'cabin'], cabin: ['cab', 'cab_top', 'cabin', 'greenhouse'], 'camper shell': ['cab', 'cab_top', 'roof', 'greenhouse', 'canopy', 'cabin'], roof: ['roof', 'cab_top', 'top', 'cab'], top: ['top', 'roof', 'cab_top'],
+  cab: ['cab', 'cab_top', 'roof', 'greenhouse', 'canopy'], cabin: ['cab', 'cab_top', 'greenhouse'], 'camper shell': ['cab', 'cab_top', 'roof', 'greenhouse', 'canopy'], roof: ['roof', 'cab_top', 'top', 'cab'], top: ['top', 'roof', 'cab_top'],
   greenhouse: ['greenhouse', 'cab_top', 'cab'], 'roof line': ['roof', 'cab_top'], interior: ['interior', 'cabin', 'seat'], body: ['body', 'body_shell', 'shell'], shell: ['shell', 'body_shell'],
   wheels: ['wheel'], wheel: ['wheel'], tires: ['wheel', 'tyre', 'tire'], tyres: ['wheel', 'tyre', 'tire'], tire: ['wheel', 'tyre', 'tire'], rims: ['wheel', 'rim', 'hub'],
   grille: ['grille', 'grill'], grill: ['grille', 'grill'], radiator: ['radiator'], headlights: ['lamp_head', 'headlamp', 'headlight'], headlamps: ['lamp_head', 'headlamp'], 'tail lights': ['lamp_tail', 'taillight', 'tail_lamp'], taillights: ['lamp_tail', 'taillight'],
@@ -125,13 +125,28 @@ export function plan(text, doc) {
     }
     const acts = intents.filter(i => i !== 'protect');
     if (!acts.length) { skipped.push({ text: clause, reason: 'I could not tell what change you want here. I can ' + CAN_DO + '.' }); continue; }
-    if (named.unknown.length && !named.parts.length) {
+    // a cab or roof that is one skin with the body: work on the body above its belt line
+    let cabZone = null;
+    if (named.unknown.length && !named.parts.length && named.unknown.every(w => /^(cab|cabin|camper shell|roof|top|greenhouse|roof line)$/.test(w))) {
+      const body = whole.filter(p => /body/i.test(p.name)).length ? whole.filter(p => /body/i.test(p.name)) : whole.filter(p => /shell/i.test(p.name));
+      if (body.length) {
+        // the belt line: going down from the roof, the first height where the body suddenly gets much longer (hood and deck)
+        const bb = bbox(body), step = 0.02, bins = Math.ceil(bb.size[1] / step), zmn = new Array(bins).fill(Infinity), zmx = new Array(bins).fill(-Infinity);
+        for (const pt of body) for (const q of pt.prims) for (let i = 0; i < q.pos.length; i += 3) { const k = Math.min(bins - 1, Math.floor((bb.max[1] - q.pos[i + 1]) / step)); zmn[k] = Math.min(zmn[k], q.pos[i + 2]); zmx[k] = Math.max(zmx[k], q.pos[i + 2]); }
+        let cut = bb.max[1] - bb.size[1] * 0.3, ref = null;
+        for (let k = 2; k < bins; k++) { const e = zmx[k] - zmn[k]; if (!(e > 0)) continue; if (ref == null && k >= 4) ref = Math.max(...zmx.slice(2, k).map((v, j) => v - zmn[j + 2]).filter(v => v > 0)); if (ref && e > ref * 1.4) { cut = bb.max[1] - k * step; break; } }
+        const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+        for (const pt of body) for (const q of pt.prims) for (let i = 0; i < q.pos.length; i += 3) if (q.pos[i + 1] >= cut) for (let c = 0; c < 3; c++) { mn[c] = Math.min(mn[c], q.pos[i + c]); mx[c] = Math.max(mx[c], q.pos[i + c]); }
+        if (mn[1] < Infinity) cabZone = { parts: body, box: { min: mn, max: mx, size: mx.map((v, c) => v - mn[c]), center: mx.map((v, c) => (v + mn[c]) / 2) } };
+      }
+    }
+    if (named.unknown.length && !named.parts.length && !cabZone) {
       skipped.push({ text: clause, reason: `This model has no part I can match to “${named.unknown.join('”, “')}”. Its parts are: ${whole.map(p => p.name).join(', ')}.${whole.some(p => /body/i.test(p.name)) && named.unknown.some(w => /fender|door|hood|bonnet|bumper|arch|quarter|panel/.test(w)) ? ' On this model that panel is part of the body, so try the same request on “the body”, or name the front, rear or a side.' : ''}` });
       continue;
     }
     if (targets) lastParts = targets;
     const region = targets ? null : regionOf(clause, bbox(whole));
-    const tparts = targets || whole, label = targets ? targets.map(p => p.name).join(', ') : region ? 'the ' + region.name + ' of the model' : 'the whole model';
+    const tparts = cabZone ? cabZone.parts : targets || whole, label = cabZone ? 'the cab (upper ' + Math.round(cabZone.box.size[1] * 100) + ' cm of ' + cabZone.parts.map(p => p.name).join(', ') + ')' : targets ? targets.map(p => p.name).join(', ') : region ? 'the ' + region.name + ' of the model' : 'the whole model';
     // A vague look description ("looks like a camper shell") becomes a full recipe; plain clauses run only what they say.
     const want = new Set(acts);
     const recipe = /\bcamper|tacked on|stuck on|bolted on|sits? on top|separate (?:piece|part)\b/i.test(clause);
@@ -140,7 +155,9 @@ export function plan(text, doc) {
     if (want.has('paint')) { want.delete('scale'); want.delete('move'); }
     for (const op of ['close_seam', 'remove', 'chop', 'taper', 'rake_rear', 'rake_front', 'round', 'blend', 'smooth', 'scale', 'move', 'paint']) {
       if (!want.has(op)) continue;
-      const step = { op, clause, label, parts: tparts, region: region?.box, named: !!targets };
+      if (cabZone && !['chop', 'taper', 'rake_rear', 'rake_front', 'round', 'smooth', 'paint'].includes(op)) { skipped.push({ text: clause, reason: `On this model the cab is one skin with ${cabZone.parts.map(p => p.name).join(', ')}, so “${LABEL[op]}” would change the whole body. Chop, taper, slope, round, smooth and paint work on the cab area.` }); continue; }
+      const step = { op, clause, label, parts: tparts, region: cabZone ? cabZone.box : region?.box, named: !!targets, zone: !!cabZone };
+      if (op === 'paint' && cabZone) { skipped.push({ text: clause, reason: `On this model the cab and ${cabZone.parts.map(p => p.name).join(', ')} share one paint, so a cab-only colour needs the cab split into its own part first. “Paint the body …” recolours both.` }); continue; }
       if (op === 'paint') { const c = colorOf(clause); if (!c) { skipped.push({ text: clause, reason: 'Say which colour, for example "paint the body navy" or a hex code like #1a3c6e.' }); continue; } step.color = c; }
       if (op === 'scale') {
         const ax = /\b(wider|narrower|width|thinner|fatter)\b/i.test(clause) ? 0 : /\b(taller|height|shorter (?:roof|cab|top))\b/i.test(clause) ? 1 : /\b(longer|length|shorter)\b/i.test(clause) ? 2 : null;
@@ -207,7 +224,7 @@ export async function runEdit(source, text, { seamRepair } = {}) {
         if (!into.length) { notDone.push({ step: LABEL.blend, text: s.clause, reason: `I could not find a part directly under ${s.label} to blend it into.` }); continue; }
         result = OPS.blend(ctx, { parts: moving, into });
         if (!result) { notDone.push({ step: LABEL.blend, text: s.clause, reason: `${into[0].name} has no surface right under ${s.label}, so there was nothing to blend to.` }); continue; }
-      } else if (s.op === 'chop') result = OPS.chop(ctx, { parts: moving, amount: s.amount, meters: s.meters });
+      } else if (s.op === 'chop') result = OPS.chop(ctx, { parts: moving, amount: s.amount, meters: s.meters, region: s.zone ? s.region : null });
       else if (s.op === 'taper') result = OPS.taper(ctx, { parts: moving, amount: s.amount, region });
       else if (s.op === 'rake_rear') result = OPS.rake(ctx, { parts: moving, amount: s.amount, end: 'rear', region });
       else if (s.op === 'rake_front') result = OPS.rake(ctx, { parts: moving, amount: s.amount, end: 'front', region });
