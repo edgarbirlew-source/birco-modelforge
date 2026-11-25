@@ -92,6 +92,19 @@
     var m = document.querySelector('meta[name="mf-version"]');
     return 'ModelForge ' + (m && m.content ? m.content : 'web');
   }
+  var assetKey = '';
+  function assetHref(href, key) {
+    if (!key) return href;
+    if (href === '/models/') return href + '?m=' + encodeURIComponent(key);
+    if (href === '/workbench/') return href + '?model=' + encodeURIComponent(key.startsWith('job-') ? key : 'lib:' + key);
+    return href;
+  }
+  window.mfSetAssetNavigation = function (key) {
+    assetKey = typeof key === 'string' && /^[a-z0-9_-]{1,100}$/i.test(key) ? key : '';
+    document.querySelectorAll('.mf-rail [data-mf-tab]').forEach(function (a) {
+      a.href = assetHref(a.dataset.mfTab, assetKey);
+    });
+  };
   function build() {
     if (document.querySelector('.mf-shell-head')) return;
     if (!document.getElementById('mf-shell-fonts')) document.head.appendChild(el('link', { id: 'mf-shell-fonts', rel: 'stylesheet', href: FONTS_HREF }));
@@ -113,7 +126,7 @@
     var nav = el('nav', { class: 'nav', 'aria-label': 'ModelForge' });
     var act = activeHref(location.pathname);
     TABS.forEach(function (t) {
-      var a = el('a', { href: t.href }, [el('span', { class: 'i', 'aria-hidden': 'true', text: t.icon }), el('span', { text: t.label })]);
+      var a = el('a', { href: assetHref(t.href, assetKey), 'data-mf-tab': t.href }, [el('span', { class: 'i', 'aria-hidden': 'true', text: t.icon }), el('span', { text: t.label })]);
       if (t.href === act) { a.className = 'active'; a.setAttribute('aria-current', 'page'); }
       nav.appendChild(a);
     });
