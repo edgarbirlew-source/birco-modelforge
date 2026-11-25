@@ -165,7 +165,7 @@ async function show(item) {
   sel = item; document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === item.key));
   $('badge').textContent = item.title; renderDetails(item);
   if(item.previewBase){
-    const back=document.createElement('button');back.type='button';back.textContent='Back to original';back.onclick=()=>show(item.previewBase);
+    const back=document.createElement('button');back.type='button';back.textContent='Show before';back.onclick=()=>show(item.previewBase);
     $('details').prepend(back);
   }
   if (!item.glb) { if (shown) scene.remove(shown); shown = null; $('moves').hidden = true; return; }
@@ -189,7 +189,7 @@ window.addEventListener('mf:show-preview',e=>{
   if(!url||!asset||!sel||sel.previewBase)return;
   const expected=sel.key.startsWith('job-')?sel.key.slice(4):sel.key;
   if(asset.id!==expected)return;
-  show({...sel,title:sel.title+' · repair preview',glb:url,summary:'Isolated repair copy. The original is unchanged.',source:'',checks:[],photos:[],wb:false,previewBase:sel});
+  show({...sel,title:sel.title+' · edited copy (after)',glb:url,summary:'Edited copy, not saved yet. Choose Show before to compare, or open Edit with instructions to accept it as a version.',source:'',checks:[],photos:[],wb:false,previewBase:sel});
 });
 function renderDetails(it) {
   const checks = (it.checks || []).map(([n, ok]) => `<li><span class="${ok === true ? 'ok' : ok === false ? 'bad' : 'warn'}">${ok === true ? '✓ Pass' : ok === false ? '✕ Fail' : '… Waiting'}</span> · ${esc(n)}</li>`).join('');

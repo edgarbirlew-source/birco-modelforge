@@ -59,7 +59,7 @@ try {
   const workbenchTab = page.locator('.mf-rail [data-mf-tab="/workbench/"]');
   await Promise.all([page.waitForURL(url => url.pathname === '/workbench/' && url.searchParams.get('model') === 'lib:chip_v3'), workbenchTab.click()]);
   await page.locator('#workbench-title').filter({ hasText: 'Chip v3' }).waitFor({ timeout: 45000 });
-  await page.locator('#mfc-slot button').filter({ hasText: 'Request correction' }).waitFor({ timeout: 45000 });
+  await page.locator('#mfc-slot button').filter({ hasText: 'Edit with instructions' }).waitFor({ timeout: 45000 });
   if (await page.locator('#truck-reports').isVisible()) throw new Error('Truck reports shown for Chip');
   const modelsTab = page.locator('.mf-rail [data-mf-tab="/models/"]');
   await Promise.all([page.waitForURL(url => url.pathname === '/models/' && url.searchParams.get('m') === 'chip_v3'), modelsTab.click()]);

@@ -9,7 +9,7 @@ import { join, normalize, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handleConnect } from './connect.mjs'; // BIRCO-APPLINK-HUB v1 + BIRCO-ASK v1
 import { handleGen } from './gen.mjs'; // on-screen image to 3D (AI 3D pipeline step 1)
-import { handleCorrections } from './corrections.mjs';
+import { handleCorrections, versionFileFor, libraryIdForPath } from './corrections.mjs';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
 const PORT = +process.env.PORT || 8080;
@@ -129,10 +129,10 @@ async function sendUpload(req, res, name, download) {
 }
 
 const ETAGS = new Map();
-async function serveFile(req, res, path) {
+async function serveFile(req, res, path, override = null) {
   if (path.endsWith('/')) path += 'index.html';
-  const file = normalize(join(ROOT, decodeURIComponent(path)));
-  if (!file.startsWith(ROOT + '/')) return send(res, 404, 'Not found');
+  const file = override || normalize(join(ROOT, decodeURIComponent(path)));
+  if (!override && !file.startsWith(ROOT + '/')) return send(res, 404, 'Not found');
   try {
     const st = await stat(file); if (!st.isFile()) return send(res, 404, 'Not found');
     const ext = extname(file), cache = path.startsWith('/vendor/') ? 'private, max-age=86400' : 'no-cache'; // everything but the pinned three.js copy revalidates on every load, so a deploy (or a swapped model) shows at once
@@ -188,13 +188,16 @@ http.createServer(async (req, res) => {
     console.log('client-error ' + JSON.stringify(b.slice(0, 2000)));
     return json(res, 200, { ok: true });
   }
-  if (path === '/api/corrections' || path === '/api/corrections/preview') {
+  if (path === '/api/corrections' || path.startsWith('/api/corrections/')) {
     if (!authed(req)) return json(res, 401, { error: 'Sign in to access model corrections.' });
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
     return handleCorrections(req, res, url, { json, send, root: ROOT });
   }
   if (path.startsWith('/api/gen/')) { // image to 3D: sign-in required; POST also needs the app header (blocks cross-site posts)
     if (!authed(req)) return json(res, 401, { error: 'signed out' });
+    if (path === '/api/gen/file' && url.searchParams.get('f') === 'model.glb' && req.method === 'GET') { // an accepted in-app edit replaces what the viewer gets, never the stored file
+      const v = await versionFileFor(ROOT, 'generated', url.searchParams.get('id') || ''); if (v) return serveFile(req, res, path, v);
+    }
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' });
     if (await handleGen(req, res, url, { json, security })) return;
     return json(res, 404, { error: 'not found' });
@@ -206,5 +209,9 @@ http.createServer(async (req, res) => {
     branch: process.env.RAILWAY_GIT_BRANCH || null, deployed_at: STARTED });
   if (path === '/favicon.ico') return serveFile(req, res, '/icons/icon-192.png');
   if (path === '/' || path === '/index.html') return send(res, 302, '', { Location: '/models/' }); // open on the model list (AI 3D models + Make a 3D model)
+  if (path.endsWith('.glb') && !url.searchParams.has('original') && authed(req)) { // accepted in-app edits: the viewer gets the current version; the shipped file stays as it is
+    const lib = await libraryIdForPath(ROOT, path);
+    if (lib) { const v = await versionFileFor(ROOT, lib.source, lib.id); if (v) return serveFile(req, res, path, v); }
+  }
   return serveFile(req, res, path);
 }).listen(PORT, () => console.log(`ModelForge listening on ${PORT}`));
