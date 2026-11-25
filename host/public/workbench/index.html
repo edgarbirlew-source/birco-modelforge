@@ -38,15 +38,17 @@ figcaption{font-size:.84rem;color:var(--muted)}
 
 <div class="wrap">
   <header class="banner">
-    <h1>F-350 Correction Workbench</h1>
+    <h1 id="workbench-title">Model Workbench</h1>
+    <div id="truck-badges" hidden>
     <span class="tag bad">Prototype · not approved</span><span class="tag bad">C7 rejected by owner, 2026-11-05</span><span class="tag warn">C10 fused draft · tests FAIL</span><span class="tag">Game asset unchanged</span>
+    </div>
   </header>
-  <p class="note">Owner truck: 2013 F-350 crew cab DRW, target configuration = photo A (Nov 2024: camper shell, silver steel dually wheels, aftermarket plate bumper with hoop bull bar, smoked projector headlamps, hood louvres and scoop). Candidate C keeps the clean game body, re-proportioned to 58 landmarks marked on your two photos, and replaces the generic front, bumper, hood and wheels with new hard-surface parts built from those marks.</p>
+  <p class="note" id="truck-note" hidden>Owner truck: 2013 F-350 crew cab DRW, target configuration = photo A (Nov 2024: camper shell, silver steel dually wheels, aftermarket plate bumper with hoop bull bar, smoked projector headlamps, hood louvres and scoop). Candidate C keeps the clean game body, re-proportioned to 58 landmarks marked on your two photos, and replaces the generic front, bumper, hood and wheels with new hard-surface parts built from those marks.</p>
 
   <section class="card grid2">
     <div style="display:grid;gap:10px;min-width:0">
       <div class="row">
-        <select id="model" aria-label="Model">
+        <select id="model" aria-label="Model" disabled>
           <optgroup label="Vehicles">
             <option value="candidate_c15">F-350 truck C15 (draft)</option>
             <option value="gt40_g6">GT40 G6 (preview)</option>
@@ -56,12 +58,14 @@ figcaption{font-size:.84rem;color:var(--muted)}
         <button id="clay" class="on">Clay</button><button id="mats">Materials</button><button id="wire">Wireframe</button>
         <button data-v="front34">3/4</button><button data-v="side">Side</button><button data-v="front">Front</button><button data-v="rear">Rear</button><button data-v="top">Top</button>
         <button id="c7c10" hidden title="Switch between C14 and C15, same camera (C14 is in the archive)">C14 vs C15</button>
-        <select id="seamv" aria-label="Seam close-up"><option value="">Seam close-up…</option></select>
+        <select id="seamv" hidden aria-label="Seam close-up"><option value="">Seam close-up…</option></select>
       </div>
       <canvas id="view"></canvas>
-      <div class="status" id="status">Loading…</div>
+      <div class="status" id="status" role="status">Loading…</div>
+      <div id="mfc-slot" class="mfc-panel" hidden></div>
+      <button id="original-model" type="button" hidden>Back to original model</button>
     </div>
-    <div style="display:grid;gap:10px;align-content:start;min-width:0">
+    <div id="part-controls" inert style="display:grid;gap:10px;align-content:start;min-width:0">
       <h2>Parts</h2>
       <div class="parts" id="parts"></div>
       <div class="edit card" style="padding:10px;display:grid;gap:6px">
@@ -77,6 +81,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
     </div>
   </section>
 
+  <div id="truck-reports" class="truck-reports" hidden>
   <section class="card">
     <h2>Defect register and C9 draft (after your C7 rejection)</h2>
     <p class="note">Every area you marked now has a permanent ID, and every earlier fix has a guard (F350-D020 to D030). A regression gate checks each new candidate against the last one and against this register, and blocks it if anything got worse. <strong>C9 is blocked by the gate, so it is not a corrected candidate and is not offered for approval.</strong> Only you can mark an item VERIFIED; the code never does. FIXED AWAITING REVIEW means the automatic checks pass and the item still needs your eyes. Your marked screenshots did not reach the thread, so the targets are your photos A (2024-11) and B (2026-05).</p>
@@ -385,10 +390,12 @@ figcaption{font-size:.84rem;color:var(--muted)}
       <tr><td>D · Game readiness</td><td>Swap into the game only after your approval</td><td><span class="tag warn">Not started: needs A–C</span></td></tr>
     </table></div>
   </section>
+  </div>
 </div>
 
-<style>select{max-width:100%}</style>
+<style>.truck-reports{display:grid;gap:22px}select{max-width:100%}</style>
 <link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261123" defer></script><script src="/mf-shell.js?v=20261123" defer></script>
+<link rel="stylesheet" href="/mf-corrections.css"><script src="/mf-corrections.js"></script>
 <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -419,7 +426,7 @@ new ResizeObserver(size).observe(cv);
 let root=null,mode='clay',wire=false,parts=[],sel=null;const cache={};
 /* Workbench lists every model in the library (/models/library.json) by the Models page's categories, plus the two
    workbench drafts. Archived models stay out. Library models load from /models/; drafts from this folder's data/. */
-const URLS={},LABELS={candidate_c15:'F-350 truck C15 (draft)',gt40_g6:'GT40 G6 (preview)'};
+const URLS=Object.create(null),LIB_IDS=Object.create(null),LABELS={candidate_c15:'F-350 truck C15 (draft)',gt40_g6:'GT40 G6 (preview)'};
 const WB_DRAFTS={vehicles:['candidate_c15','gt40_g6']},VIEWER={candidate_c15:'lib:f350_c15',gt40_g6:'lib:gt40_g6'};   /* VIEWER: vehicles that open in the vehicle viewer (paint, lights, views) */
 const WB_CATS=[{id:'characters',label:'Characters'},{id:'vehicles',label:'Vehicles'},{id:'world',label:'Map and world pieces'},{id:'buildings',label:'Buildings'},{id:'objects',label:'Objects'}];
 async function addLibrary(){
@@ -432,6 +439,7 @@ async function addLibrary(){
     const g=document.createElement('optgroup');g.label=c.label;
     for(const m of (d.models||[]).filter(m=>m.category===c.id&&m.glb)){
       const v=m.wb_id||('lib:'+m.id);if(!m.wb_id)URLS[v]=new URL(m.glb,location.origin+'/models/').pathname;LABELS[v]=m.title||m.id;   // wb_id: a workbench draft (data/) that is also in the library
+      LIB_IDS[v]=m.id;
       if(m.category==='vehicles')VIEWER[v]='lib:'+m.id;
       const o=document.createElement('option');o.value=v;o.textContent=LABELS[v];g.appendChild(o);}
     for(const v of (WB_DRAFTS[c.id]||[]).filter(v=>![...g.children].some(o=>o.value===v))){const o=document.createElement('option');o.value=v;o.textContent=LABELS[v];g.appendChild(o);}
@@ -441,28 +449,82 @@ async function addLibrary(){
 }
 let mixer=null;const clock=new THREE.Clock();
 const b64buf=t=>{const s=atob(t.trim());const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer;};
-async function load(id){
-  {const tv=document.getElementById('toviewer');tv.hidden=!VIEWER[id];if(VIEWER[id])tv.href='/workbench/gt40.html?model='+encodeURIComponent(VIEWER[id]);}
-  st.textContent='Loading '+id+'…';
-  if(!cache[id]){const r=await fetch(URLS[id]||('data/'+id+'.glb'),{cache:'no-cache'});if(!r.ok)throw new Error(id+': '+r.status);cache[id]=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(await r.arrayBuffer(),'');mfFixNormals(cache[id].scene);}
-  if(root)scene.remove(root);
+const picker=document.getElementById('model'), backOriginal=document.getElementById('original-model');
+let loadSeq=0, activeId=null, activeAsset=null;
+function truckOnly(id){return id==='candidate_c15'||id==='candidate_c14';}
+function contextFor(id){
+  const title=LABELS[id]||(id==='candidate_c14'?'F-350 truck C14 (archived draft)':id);
+  document.title=title+' · ModelForge Workbench';
+  document.getElementById('workbench-title').textContent=title+' · Workbench';
+  for(const name of ['truck-badges','truck-note','truck-reports','seamv'])document.getElementById(name).hidden=!truckOnly(id);
+  if(!truckOnly(id)) document.getElementById('seamv').value='';
+  const tv=document.getElementById('toviewer');tv.hidden=!VIEWER[id];if(VIEWER[id])tv.href='/workbench/gt40.html?model='+encodeURIComponent(VIEWER[id]);
+  return title;
+}
+async function load(id,preview=null){
+  const seq=++loadSeq, title=contextFor(id), key=preview||id;
+  activeId=null;activeAsset=null;window.mfCorrections?.set(null);
+  const partControls=document.getElementById('part-controls');partControls.inert=true;
+  backOriginal.hidden=true;
+  st.textContent='Loading '+title+'…';
+  if(root){scene.remove(root);root=null;}
+  if(mixer){mixer.stopAllAction();mixer=null;}
+  for(const k in EDITS)delete EDITS[k];
+  parts=[];GROUPS={};sel=null;history=[];future=[];buildList();showSel();undoBtns();
+  try {
+    let entry=preview?null:cache[key];
+    if(!entry){
+      const r=await fetch(preview||URLS[id]||('data/'+id+'.glb'),{cache:'no-cache'});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const bytes=await r.arrayBuffer();
+      if(seq!==loadSeq)return false;
+      const sha256=!preview&&LIB_IDS[id]?await window.mfCorrections?.sourceSHA(bytes):null;
+      if(seq!==loadSeq)return false;
+      const model=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes,'');
+      mfFixNormals(model.scene);
+      entry={model,sha256,origin:model.scene.position.clone()};if(!preview)cache[key]=entry;
+    }
+    if(seq!==loadSeq)return false;
+    const parsed=entry.model;
   /* rigged models (Recon) keep their own scene: a plain clone would cut the mesh off its skeleton */
-  let skinned=false;cache[id].scene.traverse(o=>{if(o.isSkinnedMesh)skinned=true;});
-  root=skinned?cache[id].scene:cache[id].scene.clone(true);
+  let skinned=false;parsed.scene.traverse(o=>{if(o.isSkinnedMesh)skinned=true;});
+  root=skinned?parsed.scene:parsed.scene.clone(true);
+  root.position.copy(entry.origin);
   root.traverse(o=>{if(o.isMesh&&o.userData.home){o.position.copy(o.userData.home);o.scale.copy(o.userData.homeS);}});
   if(mixer){mixer.stopAllAction();mixer=null;}
-  const idle=(cache[id].animations||[]).find(a=>a.name==='idle')||null;if(idle){mixer=new THREE.AnimationMixer(root);mixer.clipAction(idle).play();}
+  const idle=(parsed.animations||[]).find(a=>a.name==='idle')||null;if(idle){mixer=new THREE.AnimationMixer(root);mixer.clipAction(idle).play();}
   const box=new THREE.Box3().setFromObject(root);const c=box.getCenter(new THREE.Vector3());root.position.set(-c.x,-box.min.y,-c.z);scene.add(root);
   parts=[];root.traverse(o=>{if(o.isMesh){o.userData.mat=o.userData.mat||o.material;o.userData.home=o.position.clone();o.userData.homeS=o.scale.clone();parts.push(o);}});
   const groups={};for(const p of parts){const k=groupName(p);(groups[k]=groups[k]||[]).push(p);}
   GROUPS=groups;buildList();applyMode();history=[];future=[];sel=null;showSel();
   let tris=0;for(const p of parts)tris+=(p.geometry.index?p.geometry.index.count:p.geometry.attributes.position.count)/3;
-  st.textContent=`${LABELS[id]||id.replace(/_/g,' ')} · ${Object.keys(groups).length} parts · ${Math.round(tris).toLocaleString()} triangles`;
+  st.textContent=`${title}${preview?' (repaired copy)':''} · ${Object.keys(groups).length} parts · ${Math.round(tris).toLocaleString()} triangles`;
   /* small objects (e.g. a mug): scale the truck-sized camera presets to the model */
   {const sz=box.getSize(new THREE.Vector3());const k=Math.min(1,Math.max(sz.x,sz.y,sz.z)/6.5*2.5);if(Math.abs(k-FITK)>1e-3||!loadedOnce){FITK=k;cam.near=Math.max(0.0005,0.05*k);cam.updateProjectionMatrix();ctl.minDistance=0.02*k;view('front34');loadedOnce=true;}}
-  const _sv=document.getElementById('seamv');if(_sv&&_sv.value)seamView(_sv.value);
+  const _sv=document.getElementById('seamv');if(truckOnly(id)&&_sv&&_sv.value&&!preview)seamView(_sv.value);
   if((/^(mug_|teacup_|dress_|pink_)/.test(id)||id.startsWith('lib:'))&&mode==='clay')document.getElementById('mats').click(); /* objects open in their real materials */
+    activeId=id;partControls.inert=!!preview;
+    if(preview){backOriginal.hidden=false;st.textContent+=' · Original unchanged';}
+    else if(LIB_IDS[id]&&entry.sha256){
+      activeAsset={source:'library',id:LIB_IDS[id],title,sha256:entry.sha256};
+      window.mfCorrections?.set(activeAsset);
+    } else if(LIB_IDS[id])st.textContent+=' · Correction unavailable: could not verify this model’s version.';
+    return true;
+  }catch(e){
+    if(seq===loadSeq){
+      st.textContent='Could not load '+title+': '+e.message;
+      backOriginal.hidden=!preview;
+    }
+    return false;
+  }
 }
+backOriginal.onclick=()=>{if(picker.value)load(picker.value);};
+window.addEventListener('mf:show-preview',e=>{
+  const {url,asset}=e.detail||{};
+  if(!activeAsset||asset?.source!==activeAsset.source||asset?.id!==activeAsset.id||
+    asset?.sha256!==activeAsset.sha256||!/^\/api\/corrections\/preview\?id=[a-f0-9-]{36}$/i.test(url||''))return;
+  load(activeId,url);
+});
 let GROUPS={},loadedOnce=false,FITK=1;
 function groupName(o){let n=o.name||'';let p=o;while(p&&p!==root){if(/^wheel_[FR][LR]$/.test(p.name))return p.name;p=p.parent;}
   n=n.replace(/_[0-9a-f]{6}$/,'').replace(/_\d+$/,'');return n||'part';}
@@ -489,10 +551,22 @@ document.getElementById('redo').onclick=()=>{const f=future.pop();if(!f)return;h
 document.getElementById('reset').onclick=()=>{if(sel)commit(sel,{x:0,y:0,z:0,s:100}),showSel();};
 const VKEY='f350fix.versions';const getV=()=>{try{return JSON.parse(localStorage.getItem(VKEY)||'[]')}catch(e){return []}};
 function listV(){const s=document.getElementById('versions');s.innerHTML='<option value="">Saved versions…</option>';getV().forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`v${i+1} · ${v.model} · ${new Date(v.at).toLocaleString()}`;s.appendChild(o);});}
-document.getElementById('save').onclick=()=>{const v=getV();v.push({at:Date.now(),model:document.getElementById('model').value,edits:JSON.parse(JSON.stringify(EDITS))});try{localStorage.setItem(VKEY,JSON.stringify(v));st.textContent='Saved version v'+v.length;}catch(e){st.textContent='This browser blocks saving; edits stay until you leave the page.';}listV();};
-document.getElementById('versions').onchange=async e=>{const v=getV()[+e.target.value];if(!v)return;document.getElementById('model').value=v.model;await load(v.model);for(const k in EDITS)delete EDITS[k];Object.assign(EDITS,v.edits);for(const k in EDITS)applyEdit(k);history=[];future=[];undoBtns();st.textContent='Restored '+e.target.selectedOptions[0].textContent;};
+document.getElementById('save').onclick=()=>{if(activeId!==picker.value||!backOriginal.hidden)return;const v=getV();v.push({at:Date.now(),model:document.getElementById('model').value,edits:JSON.parse(JSON.stringify(EDITS))});try{localStorage.setItem(VKEY,JSON.stringify(v));st.textContent='Saved version v'+v.length;}catch(e){st.textContent='This browser blocks saving; edits stay until you leave the page.';}listV();};
+document.getElementById('versions').onchange=async e=>{
+  if(e.target.value==='')return;
+  const v=getV()[+e.target.value],label=e.target.selectedOptions[0].textContent;
+  if(!v||![...picker.options].some(o=>!o.disabled&&o.value===v.model))return;
+  picker.value=v.model;if(!await load(v.model)||activeId!==v.model)return;
+  Object.assign(EDITS,v.edits);for(const k in EDITS)applyEdit(k);history=[];future=[];undoBtns();st.textContent='Restored '+label;
+};
 listV();
-document.getElementById('model').onchange=e=>{if(e.target.value==='gt40_g6'){location.href='/workbench/gt40.html?model=gt40_g6_lod0';return;}if(e.target.value==='gt40_g5_real'){location.href='/workbench/gt40.html?model=gt40_g5_lod0';return;}if(e.target.value==='gt40_g4_photoreal'){location.href='/workbench/gt40.html?model=gt40_g4_lod0';return;}for(const k in EDITS)delete EDITS[k];load(e.target.value);};
+const vehiclePage=Object.freeze({gt40_g6:'gt40_g6_lod0',gt40_g5_real:'gt40_g5_lod0',gt40_g4_photoreal:'gt40_g4_lod0'});
+picker.onchange=()=>{
+  const id=picker.value;
+  if(Object.hasOwn(vehiclePage,id)){location.href='/workbench/gt40.html?model='+vehiclePage[id];return;}
+  const url=new URL(location.href);url.searchParams.set('model',id);window.history.replaceState(null,'',url);
+  load(id);
+};
 const tg=(id,fn)=>document.getElementById(id).onclick=fn;
 tg('clay',()=>{mode='clay';document.getElementById('clay').classList.add('on');document.getElementById('mats').classList.remove('on');applyMode();});
 tg('mats',()=>{mode='mats';document.getElementById('mats').classList.add('on');document.getElementById('clay').classList.remove('on');applyMode();});
@@ -510,7 +584,7 @@ const SEAMV={'C15: front 3/4 (as the photo)':[[3.45,1.24,-1.93],[0.35,0.60,0.30]
 const sv=document.getElementById('seamv');for(const k in SEAMV){const o=document.createElement('option');o.value=k;o.textContent=k;sv.appendChild(o);}
 function seamView(k){const v=SEAMV[k];if(!v||!root)return;const o=root.position;cam.position.set(v[0][0]+o.x,v[0][1]+o.y,v[0][2]+o.z);ctl.target.set(v[1][0]+o.x,v[1][1]+o.y,v[1][2]+o.z);ctl.update();}
 sv.onchange=()=>seamView(sv.value);
-document.getElementById('c7c10').onclick=()=>{const m=document.getElementById('model');const next=m.value==='candidate_c15'?'candidate_c14':'candidate_c15';m.value=next;for(const k in EDITS)delete EDITS[k];load(next);};
+document.getElementById('c7c10').onclick=()=>{const m=document.getElementById('model');const next=m.value==='candidate_c15'?'candidate_c14':'candidate_c15';m.value=next;load(next);};
 
 const ray=new THREE.Raycaster();let down=null;
 cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
@@ -518,7 +592,17 @@ cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.cli
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTimeout(setBg,0)});
 (function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();if(mixer)mixer.update(dt);ctl.update();R.render(scene,cam);})();
 window.__mfView={camera:cam,controls:ctl,baseAspect:16/9,reset:()=>view('front34')}; // hosted app: phone controls (mf-mobile.js)
-size();await addLibrary();const _q=new URLSearchParams(location.search).get('model');if(_q==='gt40_g6')location.replace('/workbench/gt40.html?model=gt40_g6_lod0');if(_q==='gt40_g5_real')location.replace('/workbench/gt40.html?model=gt40_g5_lod0');if(_q==='gt40_g4_photoreal')location.replace('/workbench/gt40.html?model=gt40_g4_lod0');const _start=_q&&[...document.getElementById('model').options].some(o=>o.value===_q)?_q:'candidate_c15';document.getElementById('model').value=_start;load(_start).catch(e=>st.textContent='Could not load the model: '+e.message);
+size();await addLibrary();
+const requested=new URLSearchParams(location.search).get('model');
+if(requested&&Object.hasOwn(vehiclePage,requested)){location.replace('/workbench/gt40.html?model='+vehiclePage[requested]);}
+else {
+  picker.disabled=false;
+  const libraryAlias=requested?.startsWith('lib:')?Object.keys(LIB_IDS).find(v=>'lib:'+LIB_IDS[v]===requested):null;
+  const chosen=libraryAlias||requested;
+  if(chosen&&![...picker.options].some(o=>!o.disabled&&o.value===chosen)){
+    picker.selectedIndex=-1;st.textContent='That model is unavailable in Workbench. Select a different model above.';
+  }else{
+    picker.value=chosen||'candidate_c15';load(picker.value);
+  }
+}
 </script>
-
-</body></html>
