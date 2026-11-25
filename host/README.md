@@ -86,3 +86,9 @@ characters T-pose, vehicles Raw mesh). The result GLB is saved to `/data/gen/<id
   - The Models page now fetches its lists and models with `cache: 'no-cache'`, falls back to default categories, and shows any error on screen.
   - Script errors are sent to `POST /api/client-log`. It needs sign-in and `X-MF: 1`, is capped at 4 KB, and writes a `client-error` line to the server log.
   - `sw.js` v4 (`mf-v4`) asks the server every time (no-cache) for everything except /vendor/.
+
+## Request corrections with typing or dictation
+
+Models and the Vehicle viewer offer **Request correction** on a saved model. The owner can type directions or press **Use mic** if browser dictation is available. ModelForge stores the reviewed text only, not an audio file. The text can be changed before saving. Browsers without dictation can use the phone keyboard mic.
+
+Signed-in GET /api/corrections?source=library&modelId=… reads the current model identity and its previous requests. A same-origin JSON POST (X-MF: 1) supplies source, modelId, sourceSha256, instructions and a UUID requestId. The server checks the current asset hash and stores a durable, deduplicated record on /data/corrections. Existing assets, publishing and the generation budget are untouched. The record starts at saved_not_run; this is intentionally a request inbox, not a mesh editing worker or an automatic paid generation path.

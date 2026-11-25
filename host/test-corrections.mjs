@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { createHash, randomUUID } from 'node:crypto';
+import { spawn } from 'node:child_process';
+import { mkdtemp, mkdir, readdir, readFile, rm, writeFile, copyFile } from 'node:fs/promises';
+import { once } from 'node:events';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createServer } from 'node:net';
+
+test('signed-in ModelForge saves typed corrections durably against the exact viewed asset; spending and asset stay unchanged', async t => {
+ const root=await mkdtemp(join(tmpdir(),'mf-correction-test-'));
+ t.after(()=>rm(root,{recursive:true,force:true}));
+ const serverPath=join(root,'server.mjs'), asset=join(root,'public/models/data/test.glb');
+ for(const name of ['server.mjs','corrections.mjs','connect.mjs','gen.mjs']) await copyFile(new URL(name,import.meta.url),join(root,name));
+ await mkdir(join(root,'public/models/data'),{recursive:true});
+ await writeFile(join(root,'public/models/library.json'),JSON.stringify({models:[{id:'test_v3',title:'Chip test fixture',glb:'data/test.glb'}]}));
+ const modelData=Buffer.from('test-model-data: revision 1'), sha=createHash('sha256').update(modelData).digest('hex');
+ await writeFile(asset,modelData);
+ const queue=join(root,'requests'),gen=join(root,'gen');
+ const free=createServer();free.listen(0,'127.0.0.1');await once(free,'listening');const port=free.address().port;await new Promise(ok=>free.close(ok));
+ const url='http://127.0.0.1:'+port;
+ const env={...process.env, PORT:String(port),MF_PASSWORD:'test-password',MF_SECRET:'fixture-secret',MF_CORRECTIONS_DIR:queue,MF_GEN_DIR:gen,REPLICATE_API_TOKEN:''};
+ let child;
+ t.after(()=>{if(child)child.kill();});
+ async function start(){
+  child=spawn(process.execPath,[serverPath],{env,stdio:['ignore','pipe','inherit']});
+  await new Promise((ok,no)=>{child.stdout.once('data',ok);child.once('error',no);child.once('exit',()=>no(new Error('Server exited before listening')));});
+ }
+ await start();
+ const qs='/api/corrections?source=library&modelId=test_v3';
+ assert.equal((await fetch(url+qs)).status,401);
+ const login=await fetch(url+'/login',{method:'POST',body:new URLSearchParams({password:'test-password'}),redirect:'manual'});
+ assert.equal(login.status,303);
+ const Cookie=login.headers.get('set-cookie').split(';')[0], get=()=>fetch(url+qs,{headers:{Cookie}});
+ const row={source:'library',modelId:'test_v3',sourceSha256:sha,instructions:'Repair the older seam. Keep the shape.',requestId:randomUUID()};
+ const post=(b,header, stringify=true)=>fetch(url+'/api/corrections',{method:'POST',headers:{Cookie,...(header?{'X-MF':'1'}:{}),'Content-Type':'application/json'},body:stringify?JSON.stringify(b):b});
+ assert.deepEqual((await (await get()).json()).model,{source:'library',id:'test_v3',title:'Chip test fixture',sha256:sha});
+ assert.equal((await post(row,false)).status,403);
+ assert.equal((await post({...row,sourceSha256:'a'.repeat(64)},true)).status,409);
+ assert.equal((await post({...row,modelId:'../server'},true)).status,404);
+ assert.equal((await post({...row,instructions:' '},true)).status,400);
+ assert.equal((await post('x'.repeat(30500),true,false)).status,413);
+ const [accepted,retry]=await Promise.all([post(row,true),post(row,true)]);
+ assert.deepEqual([accepted.status,retry.status].sort(),[200,201]);
+ assert.equal((await post({...row,instructions:'different'},true)).status,409);
+ assert.equal((await readdir(queue)).length,1);
+ assert.deepEqual(await readFile(asset),modelData);
+ await assert.rejects(readdir(gen),err=>err.code==='ENOENT');
+ const ended=once(child,'exit');child.kill();await ended;await start();
+ let list=(await (await get()).json()).corrections;
+ assert.equal(list.length,1);assert.equal(list[0].model.sha256,sha);assert.equal(list[0].state,'saved_not_run');assert.equal(list[0].instructions,row.instructions);
+ await writeFile(asset,'test-model-data: revision 2 is larger');
+ assert.equal((await post({...row,requestId:randomUUID()},true)).status,409);
+ list=(await (await get()).json()).corrections;
+ assert.equal(list.length,1);assert.equal(list[0].model.sha256,sha);
+});
