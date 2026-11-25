@@ -56,13 +56,20 @@ function partsIn(clause, doc) {
   return { parts: [...found], words, unknown };
 }
 /* Parts that sit inside a target's box move with it (glass frames, interior, trim), unless protected. */
-function carried(doc, targets, protect) {
-  const b = bbox(targets), pad = 0.02, out = [...targets];
+function carried(doc, targets, protect, box = null) {
+  const b = box || bbox(targets), pad = 0.02, out = [...targets];
   for (const p of doc.parts) {
     if (out.includes(p) || p.removed || protect.has(p)) continue;
     let n = 0, inside = 0; for (const q of p.prims) for (let i = 0; i < q.pos.length; i += 3) { n++; if ([0, 1, 2].every(c => q.pos[i + c] >= b.min[c] - pad && q.pos[i + c] <= b.max[c] + pad)) inside++; }
     if (n && inside / n >= 0.8 && bbox([p]).size.every((s, c) => s <= b.size[c] * 1.05)) out.push(p);
   }
+  return out;
+}
+/* One-skin cab: the edit is the same smooth field everywhere and does nothing below the belt, so every part reaching into the zone moves with it. */
+function zoneRiders(doc, parts, protect, box) {
+  const out = [...parts];
+  for (const p of doc.parts) { if (out.includes(p) || p.removed || protect.has(p)) continue;
+    if (p.prims.some(q => { for (let i = 0; i < q.pos.length; i += 3) if (q.pos[i + 1] > box.min[1] && q.pos[i] >= box.min[0] && q.pos[i] <= box.max[0] && q.pos[i + 2] >= box.min[2] && q.pos[i + 2] <= box.max[2]) return true; return false; })) out.push(p); }
   return out;
 }
 /* The surface a part sits on: the largest other part whose top is near this part's base. */
@@ -207,7 +214,7 @@ export async function runEdit(source, text, { seamRepair } = {}) {
     let result = null;
     try {
       const geo = ['chop', 'taper', 'rake_rear', 'rake_front', 'round', 'blend', 'scale', 'move'].includes(s.op);
-      const moving = geo && s.named ? carried(doc, parts, protect) : parts;
+      const moving = geo && s.named ? carried(doc, parts, protect) : geo && s.zone ? zoneRiders(doc, parts, protect, s.region) : parts; // the interior inside a one-skin cab moves with it
       const region = s.region || (geo ? bbox(parts) : null);
       if (s.op === 'paint') {
         const isPaint = q => /paint|body|car|colou?r/i.test(doc.json.materials?.[q.material]?.name || '');
