@@ -52,3 +52,11 @@ test('a cab that is one skin with the body is edited as the upper zone of the bo
   assert.match(r.notDone[0].reason, /one skin/);
   assert.ok(r.checks.filter(c => c.pass !== null).every(c => c.pass));
 });
+
+test('the shipped one-skin hot rod (v2): cab edits carry the interior and pass the checks', async () => {
+  const src = await readFile(new URL('./public/models/data/ccc_hotrod_v2.glb', import.meta.url));
+  const r = await runEdit(src, 'Lower the roof 1 inch and round the roof a little', opts);
+  assert.deepEqual(steps(r), ['Chop / lower the top', 'Round the top edges']);
+  assert.match(r.done[0].result, /top lowered 2\.5 cm.*cabin/);
+  assert.ok(r.checks.filter(c => c.pass !== null).every(c => c.pass), JSON.stringify(r.checks));
+});
