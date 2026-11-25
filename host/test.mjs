@@ -113,13 +113,16 @@ try {
     const wb = await (await fetch(base + '/workbench/', { headers: { cookie } })).text(); const pick = wb.slice(wb.indexOf('<select id="model"'), wb.indexOf('</select>', wb.indexOf('<select id="model"')));
     ok((pick.match(/<option value=/g) || []).length === 2 && pick.includes('value="candidate_c15"') && pick.includes('value="gt40_g6"') && !/Candidate C15 draft:/.test(pick), 'workbench picker fallback: C15 and the GT40 link, short names');
     // Workbench picker built from the library: every library model by category, drafts under Vehicles, nothing archived
-    { const src = wb.slice(wb.indexOf('const URLS={}'), wb.indexOf('let mixer=null'));
+    { const pickerStart = wb.search(/^const\s+URLS\s*=/m);
+      const pickerEnd = wb.search(/^let\s+mixer\s*=/m);
+      ok(pickerStart >= 0 && pickerEnd > pickerStart, 'workbench picker source is present');
+      const src = wb.slice(pickerStart, pickerEnd);
       const mk = tag => ({ tag, children: [], disabled: false, value: '', textContent: '', label: '', appendChild(c) { this.children.push(c); } });
       const sel = { value: 'candidate_c15', children: [], appendChild(c) { this.children.push(c); }, set innerHTML(_) { this.children = []; }, get options() { return this.children.flatMap(g => g.children); } };
       const fakeDoc = { getElementById: () => sel, createElement: mk };
       const fakeFetch = async u => fetch(base + u.replace(/^https?:\/\/[^/]+/, ''), { headers: { cookie } });
       const run = new Function('document', 'fetch', 'location', src + '; return addLibrary().then(() => ({ URLS, LABELS }));');
-      const { URLS } = await run(fakeDoc, fakeFetch, { origin: 'http://x' });
+      const { URLS } = await run(fakeDoc, fakeFetch, { origin: 'http://x', search: '' });
       const groups = sel.children.map(g => [g.label, g.children.filter(o => !o.disabled).map(o => o.value)]);
       const vals = groups.flatMap(g => g[1]);
       ok(groups.map(g => g[0]).join() === lib.categories.map(c => c.label).join(), 'workbench picker uses the library categories');
@@ -128,6 +131,17 @@ try {
       for (const v of vals.filter(v => v.startsWith('lib:'))) { r = await fetch(base + URLS[v], { headers: { cookie } }); ok(r.ok && r.headers.get('content-type') === 'model/gltf-binary', 'workbench loads library model ' + URLS[v]); }
       ok(sel.value === 'candidate_c15', 'workbench keeps the current pick after the list is rebuilt'); }
     { const mp = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(mp.includes('Open in Workbench') && mp.includes('/workbench/?model=lib:') && mp.includes('wb: true'), 'Models page opens library models in Workbench (clay, wireframe, materials)'); }
+    const navWin = await loadScript('public/mf-shell.js');
+    const navLinks = ['/models/', '/workbench/', '/uploads/'].map(href => ({ href, dataset: { mfTab:href } }));
+    navWin.document.querySelectorAll = () => navLinks;
+    navWin.mfSetAssetNavigation('chip_v3');
+    const [modelsChip, workbenchChip, uploads] = navLinks.map(a => a.href);
+    ok(modelsChip === '/models/?m=chip_v3' && workbenchChip === '/workbench/?model=lib%3Achip_v3' && uploads === '/uploads/', 'shell keeps Chip selected between Models and Workbench');
+    const chipWorkbench = await fetch(base + workbenchChip, { headers: { cookie } });
+    const chipModels = await fetch(base + modelsChip, { headers: { cookie } });
+    ok(chipWorkbench.ok && chipModels.ok && (await chipWorkbench.text()).includes('mfSetAssetNavigation') && (await chipModels.text()).includes('mfSetAssetNavigation'), 'both selected-asset destinations load after sign-in');
+    navWin.mfSetAssetNavigation('');
+    ok(navLinks.every(a => a.href === a.dataset.mfTab), 'shell resets tabs when no asset is selected');
     const tabs = (await loadScript('public/mf-shell.js')).__mfShellModel.TABS.map(t => t.href);
     ok(tabs[0] === '/models/' && !tabs.includes('/generator/'), 'Models is the first tab; the old Generator tab is gone (page still opens)');
     r = await fetch(base + '/mf-shell.js', { headers: { cookie } }); ok(r.headers.get('cache-control') === 'no-cache', 'shell script revalidates (phones never keep an old tab bar)');
