@@ -54,6 +54,7 @@ table{border-collapse:collapse;width:100%;font-size:.84rem}td,th{padding:4px 6px
         <button id="porig">Original paint</button>
       </div>
       <div id="mfc-slot" class="mfc-panel" hidden></div>
+      <button type="button" id="mfc-original" hidden>Back to original</button>
       <div id="status" class="note mono" style="margin-top:6px">Loading…</div>
     </div>
     <div class="card" id="speccard">
@@ -237,6 +238,7 @@ function applyMode(){for(const m of meshes){if(!('mat0' in m.userData))m.userDat
 for(const [id,k] of [['M_col','col'],['M_clay','clay'],['M_wire','wire']])document.getElementById(id).onclick=()=>{vmode=k;applyMode();};
 async function load(id){
   window.mfCorrections?.set(null);
+  document.getElementById('mfc-original').hidden=id!=='lib:__mfc_preview';
   st.textContent='Loading '+((LIB[id]&&LIB[id].title)||id)+'…';curId=id;const gt=!id.startsWith('lib:');
   if(!cache[id]){const r=await fetch(gt?'data/'+id+'.glb':LIB[id].url,{cache:'no-cache'});if(!r.ok)throw new Error(id+': '+r.status);
     const input=await r.arrayBuffer(), sha=await window.mfCorrections?.sourceSHA(input);
@@ -268,7 +270,7 @@ async function load(id){
   {const b=new THREE.Box3().setFromObject(root);cs.scale.set((b.max.z-b.min.z)*1.12,(b.max.x-b.min.x)*1.06,1);cs.rotation.z=Math.PI/2;cs.position.set((b.max.x+b.min.x)/2,0.003,(b.max.z+b.min.z)/2);}
   let tris=0;for(const m of meshes)tris+=(m.geometry.index?m.geometry.index.count:m.geometry.attributes.position.count)/3;
   const name=gt?(([...sel.options].find(o=>o.value===id)||{}).textContent||id.replace(/_/g,' ')):LIB[id].title;
-  if(cache[id].sourceSHA) window.mfCorrections?.set({source:gt?'workbench':'library',id:gt?id:id.slice(4),title:name,sha256:cache[id].sourceSHA});
+  if(id!=='lib:__mfc_preview'&&cache[id].sourceSHA) window.mfCorrections?.set({source:gt?'workbench':'library',id:gt?id:id.slice(4),title:name,sha256:cache[id].sourceSHA});
   st.textContent=st.dataset.info=`${name} · ${Math.round(tris).toLocaleString()} triangles${PAINT.length?'':' · no paint material, so paint colour is off'} · ${R.capabilities.isWebGL2?'WebGL2':'WebGL1'}`;
   if(!view.last)view('front34');else view(view.last);
 }
@@ -349,6 +351,14 @@ setInterval(()=>{if(LS.turn){blinkOn=!blinkOn;updateLamps();}},380);   // ~80 fl
 setLight('sky');size();view('front34');useHdri(hsel.value).catch(e=>console.warn('hdri',e));
 (function loop(){requestAnimationFrame(loop);ctl.update();if(aoBox.checked&&lightMode!=='photo')comp.render();else R.render(scene,cam);})();   // no GTAO in photo mode: it breaks up with the photos' long telephoto lenses
 window.__mfView={camera:cam,controls:ctl,baseAspect:16/9,reset:()=>view('front34')}; // phone controls (mf-mobile.js)
+window.addEventListener('mf:show-preview',e=>{
+ const {asset,url}=e.detail||{}, current=asset?.source==='workbench'?asset.id:'lib:'+asset?.id;
+ if(!url||!asset||current!==curId)return;
+ const preview='lib:__mfc_preview';
+ delete cache[preview];LIB[preview]={title:asset.title+' · repair preview',url};
+ document.getElementById('mfc-original').onclick=()=>load(current).catch(err=>{st.textContent=err.message;});
+ load(preview).catch(err=>{st.textContent=err.message;});
+});
 await addLibrary();
 {const q=pickOf(new URLSearchParams(location.search).get('model'));if(q)sel.value=q;}
 load(sel.value).catch(e=>st.textContent='Could not load the model: '+e.message);

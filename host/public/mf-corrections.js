@@ -1,4 +1,4 @@
-/* Owner correction dialog and optional, user-initiated browser dictation. No audio upload by ModelForge. */
+/* Owner mesh correction dialog and optional, user-initiated browser dictation. No audio upload by ModelForge. */
 (() => {
  'use strict';
  const root = document;
@@ -27,7 +27,7 @@
      const joined=chunks.join(' ');if(!joined)return;
      field.value=(text+joined+(suffix&&!/^\s/.test(suffix)?' ':'')+suffix).slice(0,field.maxLength);
      const end=Math.min(text.length+joined.length,field.value.length);field.setSelectionRange(Math.max(offset,end),Math.max(offset,end));
-     field.dispatchEvent(new Event('input',{bubbles:true}));status.textContent='Dictation added. Review the text before saving.';
+     field.dispatchEvent(new Event('input',{bubbles:true}));status.textContent='Dictation added. Review the text before running the repair.';
     };
     rec.onend=()=>{if(live===rec)ended(status.textContent==='Listening…'?'No speech added. Try again or type.':'');};
     rec.onerror=e=>{if(live===rec)ended(e.error==='not-allowed'?'Mic unavailable or permission denied. You can type or use your keyboard mic.':'Dictation wasn’t available. You can type or use your keyboard mic.');};
@@ -50,15 +50,15 @@
   const button=mkButton('Request correction');
   const form=el('dialog',{id:'mfc-dialog','aria-labelledby':'mfc-title'});
   const title=el('h2',{id:'mfc-title'},'Request correction'), model=el('p',{id:'mfc-model'});
-  const explain=el('p',{},'Describe what to change and what to keep. Saving records your instructions. It does not edit the mesh, start a paid run, or replace the model.');
+  const explain=el('p',{},'Describe what to change and what to keep. ModelForge can close one small open seam now. It runs on a copy for you to inspect and will not replace the original or start a paid run.');
   const label=el('label',{for:'mfc-directions'},'Correction instructions');
   const field=el('textarea',{id:'mfc-directions',maxlength:'2400',placeholder:'Example: Repair the torn seam at the base of the tail. Keep the tail shape, fur color and existing moves.'});
   const mic=mkButton('Use mic'),speechMsg=el('small',{role:'status'}),mics=el('div',{class:'mfc-panel'});
   mic.setAttribute('aria-label','Dictate correction instructions');mic.setAttribute('aria-pressed','false');
   const stop=dictate(field,mic,speechMsg);
   const info=el('p',{role:'status'}),error=el('p',{role:'alert',class:'mfc-error',hidden:''});
-  const buttons=el('div',{class:'mfc-panel'}),save=mkButton('Save correction'),close=mkButton('Close');
-  const historyHead=el('h3',{},'Saved corrections'),history=el('ol',{'data-mfc-history':''});
+  const buttons=el('div',{class:'mfc-panel'}),save=mkButton('Run correction'),close=mkButton('Close');
+  const historyHead=el('h3',{},'Repair previews'),history=el('ol',{'data-mfc-history':''});
   mics.append(mic,speechMsg);buttons.append(save,close);
   form.append(title,model,explain,label,field,mics,info,error,buttons,historyHead,history);
   root.body.append(form);
@@ -75,12 +75,23 @@
   }
   function showHistory(rows){
    history.replaceChildren();
-   if(!rows.length){history.append(el('li',{},'No saved corrections yet.'));return;}
+   if(!rows.length){history.append(el('li',{},'No repair previews yet.'));return;}
    for(const r of rows){
     const li=el('li'),when=el('small',{},new Date(r.created).toLocaleString());
-    li.append(el('strong',{},r.state==='saved_not_run'?'Saved · not run':String(r.state||'Saved')),root.createTextNode(' · '),when,
-     el('div',{},r.instructions));
-    if(r.model?.sha256!==current?.sha256)li.append(el('small',{},'Previous model version'));
+    li.append(el('strong',{},r.state==='preview_ready'?'Repair preview ready':'Not run'),root.createTextNode(' · '),when,el('div',{},r.instructions));
+    const previous=r.model?.sha256!==current?.sha256;
+    if(previous)li.append(el('small',{},'Previous model version'));
+    const url=String(r.preview?.url||'');
+    if(!previous&&r.state==='preview_ready'&&/^\/api\/corrections\/preview\?id=[a-f0-9-]{36}$/i.test(url)){
+     const before=r.preview.openEdgesBefore,after=r.preview.openEdgesAfter;
+     li.append(el('small',{},`Open edges: ${before} before, ${after} after. Original preserved.`));
+     const b=mkButton('View repaired copy');b.onclick=()=>{
+      const asset={...target};form.close();
+      window.dispatchEvent(new CustomEvent('mf:show-preview',{detail:{url,asset}}));
+     };
+     const download=el('a',{href:url,download:'modelforge-repair-preview.glb'},'Download repaired copy');
+     const acts=el('div',{class:'mfc-panel'});acts.append(b,download);li.append(acts);
+    }
     history.append(li);
    }
   }
@@ -93,7 +104,7 @@
    if(!form.open)form.showModal();
    try{
     const j=await query(t);if(seq!==generation||!form.open)return;
-    if(j.model.sha256!==t.sha256){info.textContent='';return err('The saved model changed since you opened the viewer. Reload it, then try again.');}
+    if(j.model.sha256!==t.sha256){info.textContent='';return err('The model changed since you opened the viewer. Reload it, then run the repair.');}
     current=j.model;model.textContent=j.model.title+' · '+j.model.sha256.slice(0,8);
     info.textContent='';showHistory(j.corrections||[]);field.focus();
    }catch(e){if(seq===generation){info.textContent='';err(e.message);}}
@@ -106,15 +117,15 @@
   save.onclick=async()=>{
    if(busy||!current)return;
    const body={source:current.source,modelId:current.id,sourceSha256:current.sha256,instructions:field.value.trim(),requestId:uuid||(uuid=crypto.randomUUID())};
-   const seq=generation;busy=true;field.disabled=true;mic.disabled=true;stop();resetErr();info.textContent='Saving…';update();
+   const seq=generation;busy=true;field.disabled=true;mic.disabled=true;stop();resetErr();info.textContent='Checking the mesh and running the repair…';update();
    try{
     const r=await fetch('/api/corrections',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MF':'1'},body:JSON.stringify(body)});
     const j=await r.json().catch(()=>({}));
-    if(!r.ok)throw new Error(j.error||'Could not confirm the save. Try again.');
-    // The record is already durable. If the optional history read fails, still report the confirmed result.
+    if(!r.ok)throw new Error(j.error||'Could not confirm the repair. Try again.');
+    // The preview is already durable even if the next history read fails.
     if(draftKey===body.source+':'+body.modelId&&uuid===body.requestId){field.value='';uuid=null;}
     if(seq!==generation)return;
-    info.textContent='Correction saved. No repair or paid run was started.';
+    info.textContent='Repair preview ready. The original is unchanged.';
     const list=await query({source:body.source,id:body.modelId}).catch(()=>null);
     if(seq===generation&&list)showHistory(list.corrections||[]);
    }catch(e){if(seq===generation){info.textContent='';err(e.message);}}

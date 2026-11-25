@@ -87,8 +87,10 @@ characters T-pose, vehicles Raw mesh). The result GLB is saved to `/data/gen/<id
   - Script errors are sent to `POST /api/client-log`. It needs sign-in and `X-MF: 1`, is capped at 4 KB, and writes a `client-error` line to the server log.
   - `sw.js` v4 (`mf-v4`) asks the server every time (no-cache) for everything except /vendor/.
 
-## Request corrections with typing or dictation
+## Use text or dictation to repair an open seam
 
-Models and the Vehicle viewer offer **Request correction** on a saved model. The owner can type directions or press **Use mic** if browser dictation is available. ModelForge stores the reviewed text only, not an audio file. The text can be changed before saving. Browsers without dictation can use the phone keyboard mic.
+Select a stored model in Models or the Vehicle viewer and choose **Request correction**. Type or dictate an instruction such as “Close the open seam at the base of the tail. Keep the shape and moves.” ModelForge then runs a local repair and offers **View repaired copy** and **Back to original**. Speech requires a supported browser and permission; the app saves no audio. It also offers a microphone for new model descriptions, separate from repair.
 
-Signed-in GET /api/corrections?source=library&modelId=… reads the current model identity and its previous requests. A same-origin JSON POST (X-MF: 1) supplies source, modelId, sourceSha256, instructions and a UUID requestId. The server checks the current asset hash and stores a durable, deduplicated record on /data/corrections. Existing assets, publishing and the generation budget are untouched. The record starts at saved_not_run; this is intentionally a request inbox, not a mesh editing worker or an automatic paid generation path.
+The first supported edit closes one small, isolated boundary on an indexed GLB mesh, preserving vertices, UVs, materials, dimensions, joints and animation channels. Unsupported, ambiguous or larger corrections are rejected without saving a repair. It does not smooth wrinkles, resize parts, regenerate a mesh or publish a model. It requires no Claude or paid model API.
+
+Owner-only GET /api/corrections reads the model identity and preview history; JSON POST with X-MF: 1 checks the SHA-256 of the version actually viewed, performs the constrained repair on a copy, and writes its preview and receipt to /data/corrections. GET /api/corrections/preview?id=… serves the private copy. No original file or game asset is replaced. Use node --test host/test-corrections.mjs for reproducible API coverage.
