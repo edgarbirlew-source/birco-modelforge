@@ -182,13 +182,13 @@ function hookPaint(mat){mat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
    data/. Library cars face glTF -Z, so they are turned to face +X like the GT40, put on the ground at the centre, and
    the camera views and the sun's shadow box are scaled to the car's length (the GT40 is 4.18 m). The owner-spec
    rebuild and the owner photos are GT40 only. */
-const sel=document.getElementById('model'),LIB={},ALIAS={};
+const sel=document.getElementById('model'),LIB={},ALIAS={},MODEL_KEYS=Object.create(null);
 async function addLibrary(){let d=null;
   try{const r=await fetch('/models/library.json',{cache:'no-cache'});if(r.ok&&/json/.test(r.headers.get('content-type')||''))d=await r.json();}catch(e){}
   if(!d||!Array.isArray(d.models))return;   // not signed in (public QC view): the GT40 only
   for(const m of d.models.filter(m=>m.category==='vehicles'&&m.glb)){
-    if(m.viewer_id){const o=[...sel.options].find(o=>o.value===m.viewer_id);ALIAS[m.id]=ALIAS['lib:'+m.id]=m.viewer_id;if(o){o.textContent=m.title;sel.appendChild(o);}continue;}
-    const v='lib:'+m.id;LIB[v]={url:new URL(m.glb,location.origin+'/models/').pathname,title:m.title||m.id};ALIAS[m.id]=v;
+    if(m.viewer_id){const o=[...sel.options].find(o=>o.value===m.viewer_id);ALIAS[m.id]=ALIAS['lib:'+m.id]=m.viewer_id;if(o){MODEL_KEYS[m.viewer_id]=m.id;o.textContent=m.title;sel.appendChild(o);}continue;}
+    const v='lib:'+m.id;LIB[v]={url:new URL(m.glb,location.origin+'/models/').pathname,title:m.title||m.id};ALIAS[m.id]=v;MODEL_KEYS[v]=m.id;
     const o=document.createElement('option');o.value=v;o.textContent=LIB[v].title;sel.appendChild(o);}}
 function pickOf(q){if(!q)return null;const vals=[...sel.options].map(o=>o.value);if(vals.includes(q))return q;return vals.includes(ALIAS[q])?ALIAS[q]:null;}
 const LAMP={head:{lamp:'head',glow:[1,0.95,0.86],strength_on:3},tail:{lamp:'tail',glow:[1,0.05,0.02],strength_on:1.2,brake_strength:5},turn:{lamp:'turn',glow:[1,0.42,0],strength_on:4}};
@@ -237,6 +237,7 @@ function applyMode(){for(const m of meshes){if(!('mat0' in m.userData))m.userDat
   for(const [id,k] of [['M_col','col'],['M_clay','clay'],['M_wire','wire']])document.getElementById(id).classList.toggle('on',vmode===k);}
 for(const [id,k] of [['M_col','col'],['M_clay','clay'],['M_wire','wire']])document.getElementById(id).onclick=()=>{vmode=k;applyMode();};
 async function load(id){
+  if(id!=='lib:__mfc_preview')window.mfSetAssetNavigation?.(MODEL_KEYS[id]||'');
   window.mfCorrections?.set(null);
   document.getElementById('mfc-original').hidden=id!=='lib:__mfc_preview';
   st.textContent='Loading '+((LIB[id]&&LIB[id].title)||id)+'…';curId=id;const gt=!id.startsWith('lib:');
@@ -363,4 +364,4 @@ await addLibrary();
 {const q=pickOf(new URLSearchParams(location.search).get('model'));if(q)sel.value=q;}
 load(sel.value).catch(e=>st.textContent='Could not load the model: '+e.message);
 </script>
-<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261123" defer></script><script src="/mf-shell.js?v=20261123" defer></script></body></html>
+<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261123" defer></script><script src="/mf-shell.js?v=20261125" defer></script></body></html>
