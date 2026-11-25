@@ -53,6 +53,18 @@ try {
   await page.fill('input[name="password"]', 'ci-throwaway-pass');
   await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.press('input[name="password"]', 'Enter')]);
   if (page.url().endsWith('/login')) { console.error('FAIL sign-in with the test password did not work'); failed = true; }
+  // Verify the real signed-in phone route, not just the generated hrefs in a stub DOM.
+  await page.goto(base + '/models/?m=chip_v3', { waitUntil: 'load', timeout: 60000 });
+  await page.waitForFunction(() => /^Chip v3\b/.test(document.querySelector('#badge')?.textContent || ''), undefined, { timeout: 45000 });
+  const workbenchTab = page.locator('.mf-rail [data-mf-tab="/workbench/"]');
+  await Promise.all([page.waitForURL(url => url.pathname === '/workbench/' && url.searchParams.get('model') === 'lib:chip_v3'), workbenchTab.click()]);
+  await page.locator('#workbench-title').filter({ hasText: 'Chip v3' }).waitFor({ timeout: 45000 });
+  await page.locator('#mfc-slot button').filter({ hasText: 'Request correction' }).waitFor({ timeout: 45000 });
+  if (await page.locator('#truck-reports').isVisible()) throw new Error('Truck reports shown for Chip');
+  const modelsTab = page.locator('.mf-rail [data-mf-tab="/models/"]');
+  await Promise.all([page.waitForURL(url => url.pathname === '/models/' && url.searchParams.get('m') === 'chip_v3'), modelsTab.click()]);
+  await page.waitForFunction(() => /^Chip v3\b/.test(document.querySelector('#badge')?.textContent || ''), undefined, { timeout: 45000 });
+  console.log('ok signed-in mobile model round trip for Chip v3');
   for (const p of PAGES.slice(1)) await shoot(p, p.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home');
 } catch (e) { console.error('FAIL', e); failed = true; }
 // MF-D7h: dark-mode pass (prefers-color-scheme: dark) on the same pages, plus the gear sheet open in both modes.
