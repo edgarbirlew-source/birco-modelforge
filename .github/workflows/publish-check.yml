@@ -49,6 +49,8 @@ jobs:
         working-directory: host
       - run: node test-gen.mjs   # on-screen image to 3D against a fake Replicate API (no paid runs): confirm, cap, ledger, result
         working-directory: host
+      - run: node --test test-corrections.mjs test-edit.mjs   # in-app Edit with instructions: plain-English edits, checks, versions, rollback
+        working-directory: host
 
   # PROJECT HEAD 2026-11-10: change attribution, stable reference points, geometry lock, independence labels.
   trust-tools:

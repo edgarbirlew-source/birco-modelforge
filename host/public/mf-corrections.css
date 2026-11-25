@@ -9,3 +9,12 @@
 #mfc-dialog li{margin:8px 0;overflow-wrap:anywhere}
 #mfc-dialog small,.mfc-panel small{font-size:.85rem}
 .mfc-error{font-weight:700}
+#mfc-dialog h3{margin:16px 0 6px;font-size:1.05rem}
+#mfc-dialog h4{margin:10px 0 4px;font-size:.95rem}
+#mfc-dialog .mfc-result ul,#mfc-dialog details ul{margin:4px 0;padding-inline-start:20px}
+#mfc-dialog .mfc-checks .ok span{color:#2e9e5b}#mfc-dialog .mfc-checks .bad span{color:#d33}#mfc-dialog .mfc-checks .warn span{color:#c80}
+#mfc-dialog .mfc-notdone li{color:var(--mute,#aaa)}
+#mfc-dialog .mfc-base{padding:8px;border:1px dashed var(--line,#999);border-radius:6px}
+#mfc-dialog .mfc-go{font-weight:700}
+#mfc-dialog .mfc-versions{padding-inline-start:22px}
+#mfc-dialog a{color:inherit}

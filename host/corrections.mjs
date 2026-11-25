@@ -1,9 +1,11 @@
 // Owner-only request and deterministic mesh preview. No paid generators or automatic publishing.
 import { createHash, randomUUID } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { link, mkdir, readFile, readdir, stat, unlink, writeFile } from 'node:fs/promises';
+import { link, mkdir, readFile, readdir, rename, stat, unlink, writeFile, copyFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { repairSingleSeam } from './mesh-repair.mjs';
+import { runEdit } from './edit-plan.mjs';
+import { EditError } from './edit-engine.mjs';
 
 const DIR = process.env.MF_CORRECTIONS_DIR || '/data/corrections';
 const GEN = process.env.MF_GEN_DIR || '/data/gen';
@@ -46,9 +48,36 @@ async function findModel(root, source, id) {
     if (job.id !== id || job.status !== 'succeeded') return null;
     file = join(GEN, id, 'model.glb'); title = job.name || 'Generated model';
   } else return null;
-  const sha256 = await modelSHA(file);
-  return sha256 ? { info: { source, id, title: String(title || id).slice(0, 140), sha256 }, file } : null;
+  const shipped = await modelSHA(file);
+  if (!shipped) return null;
+  const v = await currentVersion(source, id, shipped);
+  if (v) return { info: { source, id, title: String(title || id).slice(0, 140), sha256: v.sha256, version: v.n }, file: v.file, shipped };
+  return { info: { source, id, title: String(title || id).slice(0, 140), sha256: shipped, version: 0 }, file, shipped };
 }
+
+/* ---------- accepted versions: append-only, the shipped file is never replaced ---------- */
+const vdir = (source, id) => join(DIR, 'versions', source + '__' + id);
+async function versionIndex(source, id) { return jsonFile(join(vdir(source, id), 'index.json')).catch(e => { if (e.code === 'ENOENT') return null; throw e; }); }
+async function saveIndex(source, id, ix) { const d = vdir(source, id), t = join(d, '.' + randomUUID() + '.tmp'); await mkdir(d, { recursive: true, mode: 0o700 }); await writeFile(t, JSON.stringify(ix, null, 1)); await rename(t, join(d, 'index.json')); }
+async function currentVersion(source, id, shipped) {
+  const ix = await versionIndex(source, id);
+  if (!ix || !ix.current || ix.shippedSha256 !== shipped) return null; // a newer shipped file from a rebuild wins over older in-app versions
+  const v = ix.versions.find(x => x.n === ix.current); if (!v) return null;
+  return { ...v, file: join(vdir(source, id), 'v' + v.n + '.glb') };
+}
+/* The file a viewer should get for a stored model: the accepted version if there is one, else null (serve the shipped file). */
+export async function versionFileFor(root, source, id) {
+  try { const t = await findModel(root, source, id); return t && t.info.version ? t.file : null; } catch { return null; }
+}
+export async function libraryIdForPath(root, path) {
+  if (path.startsWith('/workbench/data/')) { const m = path.match(/^\/workbench\/data\/(gt40_[a-z0-9_]+)\.glb$/i); if (m) return { source: 'workbench', id: m[1] }; }
+  try {
+    const cat = await jsonFile(join(root, 'models/library.json'));
+    const hit = cat.models.find(m => m.glb && normalizeGlb(m.glb) === path);
+    return hit ? { source: 'library', id: hit.id } : null;
+  } catch { return null; }
+}
+const normalizeGlb = g => g.startsWith('../') ? '/' + g.slice(3) : '/models/' + g;
 
 async function loadRequests(id, source) {
   const names = await readdir(DIR).catch(err => { if (err.code === 'ENOENT') return []; throw err; });
@@ -70,16 +99,9 @@ async function addRequest(record) {
   } finally { await unlink(temporary).catch(() => {}); }
 }
 
-const sameRequest = (prior,now)=>prior.model?.source===now.model.source && prior.model.id===now.model.id && prior.model.sha256===now.model.sha256 && prior.instructions===now.instructions;
+const sameRequest = (prior,now)=>prior.model?.source===now.model.source && prior.model.id===now.model.id && prior.model.sha256===now.model.sha256 && prior.instructions===now.instructions && (prior.baseId||null)===(now.baseId||null);
 async function priorRequest(id) {
   return jsonFile(join(DIR,id+'.json')).catch(err=>{if(err.code==='ENOENT')return null;throw err;});
-}
-function repairMode(text) {
-  // Conservative first command. Do not treat compound operation requests as approval to discard half of them.
-  const request = text.split(/[.!?]/, 1)[0];
-  const fill=/(?:close|repair|seal|fill|fix|patch)\b.{0,75}\b(?:opening|open seam|open hole|hole|tears?|torn (?:seam|tail)|split seam|gaps?)\b/i.test(request);
-  const other=/(?:smoo(?:th|thing)|wrink|repaint|recolor|resiz|rebuild|replace|chang(?:e|ing)|reshape|flatten|remove|decimat|regenerat)/i.test(text);
-  return fill && !other ? 'close_seam' : null;
 }
 async function addPreview(id, bytes) {
   await mkdir(DIR,{recursive:true,mode:0o700});
@@ -103,6 +125,18 @@ async function bodyJSON(req) {
   return JSON.parse(Buffer.concat(pieces).toString('utf8'));
 }
 
+const PREVIEW_URL = /^\/api\/corrections\/preview\?id=[a-f0-9-]{36}$/i;
+async function postBody(req, json, res) {
+  if (!/^application\/json(?:\s*;|$)/i.test(String(req.headers['content-type'] || ''))) { json(res, 415, { error: 'Use JSON.' }); return null; }
+  try { return await bodyJSON(req); }
+  catch (e) { json(res, e instanceof RangeError ? 413 : 400, { error: 'Invalid correction request.' }); return null; }
+}
+async function versionsFor(source, id, shipped) {
+  const ix = await versionIndex(source, id);
+  if (!ix || ix.shippedSha256 !== shipped) return { current: 0, list: [] };
+  return { current: ix.current || 0, list: ix.versions.map(v => ({ n: v.n, created: v.created, instructions: v.instructions, sha256: v.sha256, fromCorrection: v.fromCorrection })) };
+}
+
 export async function handleCorrections(req, res, url, { json, send, root }) {
   if (url.pathname === '/api/corrections/preview') {
     if (req.method !== 'GET') return json(res,405,{error:'Method not allowed.'});
@@ -115,16 +149,49 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       return send(res,200,b,{'Content-Type':'model/gltf-binary','Cache-Control':'no-store','Content-Length':b.length,'X-Content-Type-Options':'nosniff'});
     } catch(e){return json(res,e.code==='ENOENT'?404:503,{error:'Preview unavailable.'});}
   }
+  if (url.pathname === '/api/corrections/accept' || url.pathname === '/api/corrections/restore') {
+    if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed.' });
+    const b = await postBody(req, json, res); if (!b) return;
+    try {
+      if (url.pathname === '/api/corrections/accept') {
+        if (typeof b.id !== 'string' || !UUID.test(b.id)) return json(res, 400, { error: 'Choose an edited copy to accept.' });
+        const item = await priorRequest(b.id);
+        if (item?.state !== 'preview_ready') return json(res, 404, { error: 'That edited copy no longer exists.' });
+        if (item.report && item.report.gatesPassed === false) return json(res, 422, { error: 'This copy failed a check, so it cannot become a version. Try a smaller change or a different wording.' });
+        const target = await findModel(root, item.model.source, item.model.id).catch(e => { if (e.code === 'ENOENT') return null; throw e; });
+        if (!target) return json(res, 404, { error: 'The model no longer exists.' });
+        if (target.info.sha256 !== item.model.sha256) return json(res, 409, { error: 'The model changed since this copy was made. Reload and run the instruction again.' });
+        let ix = await versionIndex(item.model.source, item.model.id);
+        if (!ix || ix.shippedSha256 !== target.shipped) ix = { shippedSha256: target.shipped, current: 0, versions: [] };
+        const prior = ix.versions.find(v => v.fromCorrection === item.id);
+        if (prior) { ix.current = prior.n; await saveIndex(item.model.source, item.model.id, ix); return json(res, 200, { ok: true, version: prior.n }); }
+        const n = (ix.versions.reduce((m, v) => Math.max(m, v.n), 0)) + 1, d = vdir(item.model.source, item.model.id);
+        await mkdir(d, { recursive: true, mode: 0o700 });
+        await copyFile(join(DIR, item.id + '.preview.glb'), join(d, 'v' + n + '.glb'));
+        ix.versions.push({ n, created: new Date().toISOString(), instructions: item.chain || item.instructions, sha256: item.preview.sha256, fromCorrection: item.id, parentSha256: item.model.sha256 });
+        ix.current = n; await saveIndex(item.model.source, item.model.id, ix);
+        return json(res, 201, { ok: true, version: n });
+      }
+      // restore: make an earlier version (0 = the original) the current one; nothing is deleted
+      if (typeof b.source !== 'string' || typeof b.modelId !== 'string' || !Number.isInteger(b.version) || b.version < 0) return json(res, 400, { error: 'Choose a version.' });
+      const target = await findModel(root, b.source, b.modelId).catch(e => { if (e.code === 'ENOENT') return null; throw e; });
+      if (!target) return json(res, 404, { error: 'The model no longer exists.' });
+      const ix = await versionIndex(b.source, b.modelId);
+      if (!ix || ix.shippedSha256 !== target.shipped) return b.version === 0 ? json(res, 200, { ok: true, version: 0 }) : json(res, 404, { error: 'That version is not available.' });
+      if (b.version && !ix.versions.some(v => v.n === b.version)) return json(res, 404, { error: 'That version is not available.' });
+      ix.current = b.version; await saveIndex(b.source, b.modelId, ix);
+      return json(res, 200, { ok: true, version: b.version });
+    } catch (err) { console.error('correction versions:', err.code || err.name); return json(res, 503, { error: 'Could not save the version. Nothing was changed.' }); }
+  }
   if (url.pathname !== '/api/corrections') return json(res, 404, { error: 'Not found.' });
   if (req.method !== 'GET' && req.method !== 'POST') return json(res, 405, { error: 'Method not allowed.' });
   let b = null;
   if (req.method === 'POST') {
-    if (!/^application\/json(?:\s*;|$)/i.test(String(req.headers['content-type'] || ''))) return json(res, 415, { error: 'Use JSON.' });
-    try { b = await bodyJSON(req); }
-    catch (e) { return json(res, e instanceof RangeError ? 413 : 400, { error: 'Invalid correction request.' }); }
-    if (!b || typeof b.source !== 'string' || typeof b.modelId !== 'string' || typeof b.sourceSha256 !== 'string' ||
+    b = await postBody(req, json, res); if (!b) return;
+    if (typeof b.source !== 'string' || typeof b.modelId !== 'string' || typeof b.sourceSha256 !== 'string' ||
       typeof b.instructions !== 'string' || typeof b.requestId !== 'string' || !UUID.test(b.requestId)) return json(res, 400, { error: 'Model, revision, description and request ID are required.' });
     if (b.instructions.length > 2400 || !b.instructions.trim()) return json(res, 400, { error: 'Enter correction instructions, up to 2,400 characters.' });
+    if (b.baseId != null && (typeof b.baseId !== 'string' || !UUID.test(b.baseId))) return json(res, 400, { error: 'Invalid edited copy.' });
   }
   const source = b ? b.source : url.searchParams.get('source') || '';
   const id = b ? b.modelId : url.searchParams.get('modelId') || '';
@@ -132,30 +199,41 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
     const target = await findModel(root, source, id).catch(err => { if (err.code === 'ENOENT') return null; throw err; });
     if (!target) return json(res, 404, { error: 'Choose a saved model that still exists.' });
     const model=target.info;
-    if (!b) return json(res, 200, { model, corrections: await loadRequests(id, source) });
-    if (model.sha256 !== b.sourceSha256) return json(res, 409, { error: 'The model version changed. Reload before running a repair.' });
-    const instructions = b.instructions.trim(), record={id:b.requestId,model,instructions};
+    if (!b) return json(res, 200, { model, corrections: await loadRequests(id, source), versions: await versionsFor(source, id, target.shipped) });
+    if (model.sha256 !== b.sourceSha256) return json(res, 409, { error: 'The model version changed. Reload before running an edit.' });
+    const instructions = b.instructions.trim(), record={id:b.requestId,model,instructions,...(b.baseId?{baseId:b.baseId}:{})};
     const prior=await priorRequest(record.id);
-    if(prior) return sameRequest(prior,record) ? json(res,200,{correction:prior}) : json(res,409,{error:'That request was already used for another repair.'});
-    const op=repairMode(instructions);
-    if(!op)return json(res,422,{error:'This version can close a small open seam. Smoothing, resizing and other edits are not supported yet. Nothing was changed.'});
-    if(activeRepair)return json(res,429,{error:'Another repair is running. Try again shortly.'});
+    if(prior) return sameRequest(prior,record) ? json(res,200,{correction:prior}) : json(res,409,{error:'That request was already used for another edit.'});
+    let baseFile = target.file, base = null;
+    if (b.baseId) {
+      base = await priorRequest(b.baseId);
+      if (base?.state !== 'preview_ready' || base.model?.source !== source || base.model?.id !== id || base.model?.sha256 !== model.sha256) return json(res, 409, { error: 'That edited copy belongs to another model version. Start again from the current model.' });
+      baseFile = join(DIR, base.id + '.preview.glb');
+    }
+    if(activeRepair)return json(res,429,{error:'Another edit is running. Try again in a few seconds.'});
     activeRepair=true;
     try{
-      const fs=await stat(target.file);
-      if(fs.size>24*1024*1024)return json(res,422,{error:'This model is too large for automatic seam repair.'});
-      const original=await readFile(target.file);
-      if(createHash('sha256').update(original).digest('hex')!==model.sha256)return json(res,409,{error:'The source changed. Reload before repairing.'});
-      let preview;
-      try{preview=await repairSingleSeam(original);}
-      catch(e){return json(res,422,{error:String(e.message||'The repair could not be applied.').slice(0,220)});}
-      await addPreview(record.id,preview.bytes);
-      const entry=await addRequest({...record,op,createState:'isolated',state:'preview_ready',created:new Date().toISOString(),
-       preview:{url:'/api/corrections/preview?id='+record.id,sha256:createHash('sha256').update(preview.bytes).digest('hex'),openEdgesBefore:preview.openBefore,openEdgesAfter:preview.openAfter,trianglesAdded:preview.trianglesAdded}});
-      return entry?json(res,entry.fresh?201:200,{correction:entry.record}):json(res,409,{error:'That request ID belongs to another repair.'});
+      const fs=await stat(baseFile);
+      if(fs.size>40*1024*1024)return json(res,422,{error:'This model is over 40 MB, too large for in-app edits.'});
+      const original=await readFile(baseFile);
+      if(!base && createHash('sha256').update(original).digest('hex')!==model.sha256)return json(res,409,{error:'The source changed. Reload before editing.'});
+      let r;
+      try { r = await runEdit(original, instructions, { seamRepair: repairSingleSeam }); }
+      catch (e) { if (!(e instanceof EditError) && !(e instanceof SyntaxError)) throw e; r = { changed: false, done: [], notDone: [{ step: 'Read the model', text: instructions, reason: String(e.message || 'The model could not be read.').slice(0, 220) }], checks: [] }; }
+      const gatesPassed = r.changed ? r.checks.every(c => c.pass !== false) : false;
+      const report = { done: r.done, notDone: r.notDone, checks: r.checks, size: r.size || null, changedParts: r.changedParts || [], gatesPassed };
+      const chain = base ? (base.chain || base.instructions) + '\n' + instructions : instructions;
+      if (!r.changed) {
+        const entry = await addRequest({ ...record, chain, createState: 'isolated', state: 'not_changed', created: new Date().toISOString(), report });
+        return entry ? json(res, entry.fresh ? 201 : 200, { correction: entry.record }) : json(res, 409, { error: 'That request ID belongs to another edit.' });
+      }
+      await addPreview(record.id, r.bytes);
+      const entry=await addRequest({...record,chain,op:'edit',createState:'isolated',state:'preview_ready',created:new Date().toISOString(),report,
+       preview:{url:'/api/corrections/preview?id='+record.id,sha256:r.sha256}});
+      return entry?json(res,entry.fresh?201:200,{correction:entry.record}):json(res,409,{error:'That request ID belongs to another edit.'});
     }finally{activeRepair=false;}
   } catch (err) {
-    console.error('correction store:', err.code || err.name);
+    console.error('correction store:', err.code || err.name, err.message);
     return json(res, 503, { error: 'Could not reach saved corrections. Nothing was started.' });
   }
 }

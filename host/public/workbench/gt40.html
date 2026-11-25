@@ -54,7 +54,7 @@ table{border-collapse:collapse;width:100%;font-size:.84rem}td,th{padding:4px 6px
         <button id="porig">Original paint</button>
       </div>
       <div id="mfc-slot" class="mfc-panel" hidden></div>
-      <button type="button" id="mfc-original" hidden>Back to original</button>
+      <button type="button" id="mfc-original" hidden>Show before</button>
       <div id="status" class="note mono" style="margin-top:6px">Loading…</div>
     </div>
     <div class="card" id="speccard">
@@ -356,7 +356,7 @@ window.addEventListener('mf:show-preview',e=>{
  const {asset,url}=e.detail||{}, current=asset?.source==='workbench'?asset.id:'lib:'+asset?.id;
  if(!url||!asset||current!==curId)return;
  const preview='lib:__mfc_preview';
- delete cache[preview];LIB[preview]={title:asset.title+' · repair preview',url};
+ delete cache[preview];LIB[preview]={title:asset.title+' · edited copy',url};
  document.getElementById('mfc-original').onclick=()=>load(current).catch(err=>{st.textContent=err.message;});
  load(preview).catch(err=>{st.textContent=err.message;});
 });

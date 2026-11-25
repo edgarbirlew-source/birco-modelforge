@@ -1,0 +1,403 @@
+/* ModelForge in-app edit engine. Reads a GLB, applies planned operations to a copy in world space, checks the
+   result (tears, orphan pieces, new part crossings, untouched parts) and writes a new GLB. Node standard library
+   only, no paid service. The source bytes are never modified. Coordinate convention for vehicles: +Y up, -Z front. */
+import { createHash } from 'node:crypto';
+import { MeshoptDecoder } from './public/vendor/three/addons/libs/meshopt_decoder.module.js';
+
+const MAX_BYTES = 40 * 1024 * 1024;
+const SIZES = { 5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4 };
+const DIMS = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
+const UNIT = { 5120: 127, 5121: 255, 5122: 32767, 5123: 65535 };
+const GET = { 5120: 'readInt8', 5121: 'readUInt8', 5122: 'readInt16LE', 5123: 'readUInt16LE', 5125: 'readUInt32LE', 5126: 'readFloatLE' };
+const ORPHAN_AREA = 0.005; // 50 cm², the project orphan rule
+export class EditError extends Error {}
+const fail = m => { throw new EditError(m); };
+
+/* ---------- small matrix helpers (column-major, as glTF) ---------- */
+const I4 = () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+function mul(a, b) { const o = new Array(16).fill(0); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) for (let k = 0; k < 4; k++) o[c * 4 + r] += a[k * 4 + r] * b[c * 4 + k]; return o; }
+function trs(n) {
+  if (n.matrix) return n.matrix.slice();
+  const [x, y, z, w] = n.rotation || [0, 0, 0, 1], [sx, sy, sz] = n.scale || [1, 1, 1], [tx, ty, tz] = n.translation || [0, 0, 0];
+  return [(1 - 2 * (y * y + z * z)) * sx, 2 * (x * y + z * w) * sx, 2 * (x * z - y * w) * sx, 0,
+    2 * (x * y - z * w) * sy, (1 - 2 * (x * x + z * z)) * sy, 2 * (y * z + x * w) * sy, 0,
+    2 * (x * z + y * w) * sz, 2 * (y * z - x * w) * sz, (1 - 2 * (x * x + y * y)) * sz, 0, tx, ty, tz, 1];
+}
+function inv(m) {
+  const a = m, o = new Array(16);
+  const b00 = a[0] * a[5] - a[1] * a[4], b01 = a[0] * a[6] - a[2] * a[4], b02 = a[0] * a[7] - a[3] * a[4], b03 = a[1] * a[6] - a[2] * a[5],
+    b04 = a[1] * a[7] - a[3] * a[5], b05 = a[2] * a[7] - a[3] * a[6], b06 = a[8] * a[13] - a[9] * a[12], b07 = a[8] * a[14] - a[10] * a[12],
+    b08 = a[8] * a[15] - a[11] * a[12], b09 = a[9] * a[14] - a[10] * a[13], b10 = a[9] * a[15] - a[11] * a[13], b11 = a[10] * a[15] - a[11] * a[14];
+  let d = b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06; if (!d) fail('A part has a collapsed transform.'); d = 1 / d;
+  o[0] = (a[5] * b11 - a[6] * b10 + a[7] * b09) * d; o[1] = (a[2] * b10 - a[1] * b11 - a[3] * b09) * d; o[2] = (a[13] * b05 - a[14] * b04 + a[15] * b03) * d; o[3] = (a[10] * b04 - a[9] * b05 - a[11] * b03) * d;
+  o[4] = (a[6] * b08 - a[4] * b11 - a[7] * b07) * d; o[5] = (a[0] * b11 - a[2] * b08 + a[3] * b07) * d; o[6] = (a[14] * b02 - a[12] * b05 - a[15] * b01) * d; o[7] = (a[8] * b05 - a[10] * b02 + a[11] * b01) * d;
+  o[8] = (a[4] * b10 - a[5] * b08 + a[7] * b06) * d; o[9] = (a[1] * b08 - a[0] * b10 - a[3] * b06) * d; o[10] = (a[12] * b04 - a[13] * b02 + a[15] * b00) * d; o[11] = (a[9] * b02 - a[8] * b04 - a[11] * b00) * d;
+  o[12] = (a[5] * b07 - a[4] * b09 - a[6] * b06) * d; o[13] = (a[0] * b09 - a[1] * b07 + a[2] * b06) * d; o[14] = (a[13] * b01 - a[12] * b03 - a[14] * b00) * d; o[15] = (a[8] * b03 - a[9] * b01 + a[10] * b00) * d;
+  return o;
+}
+const xf = (m, p, i, o, w = 1) => { const x = p[i], y = p[i + 1], z = p[i + 2]; o[i] = m[0] * x + m[4] * y + m[8] * z + m[12] * w; o[i + 1] = m[1] * x + m[5] * y + m[9] * z + m[13] * w; o[i + 2] = m[2] * x + m[6] * y + m[10] * z + m[14] * w; };
+
+/* ---------- GLB read ---------- */
+export async function readGLB(src) {
+  if (!Buffer.isBuffer(src) || src.length > MAX_BYTES || src.length < 28 || src.toString('ascii', 0, 4) !== 'glTF' || src.readUInt32LE(4) !== 2) fail('Edits need a GLB 2 file up to 40 MB.');
+  const n = src.readUInt32LE(12); if (src.toString('ascii', 16, 20) !== 'JSON' || 20 + n > src.length) fail('The model file is damaged.');
+  const json = JSON.parse(src.toString('utf8', 20, 20 + n));
+  const binStart = 20 + n + 8, bin = src.length > binStart ? src.subarray(binStart, binStart + src.readUInt32LE(20 + n)) : Buffer.alloc(0);
+  if ((json.buffers || []).some((b, i) => b.uri && !(json.bufferViews || []).every(v => v.buffer !== i || v.extensions?.EXT_meshopt_compression))) fail('This model keeps data outside the GLB file.');
+  const views = [];
+  for (const v of json.bufferViews || []) {
+    const x = v.extensions?.EXT_meshopt_compression;
+    if (x) {
+      if (x.buffer !== 0) fail('Unsupported compressed layout.');
+      const out = Buffer.alloc(x.count * x.byteStride); await MeshoptDecoder.ready;
+      MeshoptDecoder.decodeGltfBuffer(out, x.count, x.byteStride, bin.subarray(x.byteOffset || 0, (x.byteOffset || 0) + x.byteLength), x.mode, x.filter || 'NONE');
+      if (x.mode === 'ATTRIBUTES') v.byteStride = x.byteStride;
+      v._stride = x.byteStride; views.push(out); delete v.extensions.EXT_meshopt_compression; if (!Object.keys(v.extensions).length) delete v.extensions;
+    } else if (v.buffer === 0 || (json.buffers[v.buffer] && !json.buffers[v.buffer].uri)) views.push(bin.subarray(v.byteOffset || 0, (v.byteOffset || 0) + v.byteLength));
+    else views.push(null); // meshopt fallback buffer, never referenced after decode
+  }
+  const doc = { json, views, added: [] };
+  for (const k of ['extensionsUsed', 'extensionsRequired']) if (json[k]) { json[k] = json[k].filter(e => e !== 'EXT_meshopt_compression'); if (!json[k].length) delete json[k]; }
+  buildParts(doc);
+  return doc;
+}
+function accessor(doc, i) {
+  const a = doc.json.accessors?.[i]; if (!a) fail('The model refers to missing data.');
+  if (a.sparse) fail('This model uses sparse data, which the editor does not change yet.');
+  const dims = DIMS[a.type], sz = SIZES[a.componentType], out = new Float64Array(a.count * dims);
+  if (a.bufferView == null) return out;
+  const v = doc.json.bufferViews[a.bufferView], data = doc.views[a.bufferView]; if (!data) fail('The model refers to missing data.');
+  const stride = v.byteStride || v._stride && dims > 1 && v._stride || dims * sz, off = a.byteOffset || 0, fac = a.normalized ? UNIT[a.componentType] || 1 : 1, get = GET[a.componentType];
+  if (off + stride * (a.count - 1) + dims * sz > data.length) fail('The model data is truncated.');
+  for (let i = 0; i < a.count; i++) for (let c = 0; c < dims; c++) out[i * dims + c] = data[get](off + i * stride + c * sz) / fac;
+  return out;
+}
+function buildParts(doc) {
+  const { json } = doc, nodes = json.nodes || [], world = new Array(nodes.length), parent = new Array(nodes.length).fill(-1);
+  nodes.forEach((n, i) => (n.children || []).forEach(c => parent[c] = i));
+  const W = i => world[i] || (world[i] = parent[i] < 0 ? trs(nodes[i]) : mul(W(parent[i]), trs(nodes[i])));
+  const users = {}; nodes.forEach((n, i) => { if (n.mesh != null) (users[n.mesh] = users[n.mesh] || []).push(i); });
+  doc.parts = [];
+  const refs = nodes.map((n, i) => ({ n, i })).filter(x => x.n.mesh != null);
+  (json.meshes || []).forEach((mesh, k) => { if (!users[k]) { refs.push({ n: { mesh: k, name: mesh.name }, i: -1 }); users[k] = [-1]; } }); // meshes no node places
+  refs.forEach(({ n, i }) => {
+    const mesh = json.meshes[n.mesh], m = n.skin != null || i < 0 ? I4() : W(i), prims = [];
+    mesh.primitives.forEach((p, k) => {
+      if ((p.mode ?? 4) !== 4 || p.attributes?.POSITION == null) return;
+      const local = accessor(doc, p.attributes.POSITION), pos = new Float64Array(local.length);
+      for (let q = 0; q < local.length; q += 3) xf(m, local, q, pos);
+      let idx;
+      if (p.indices != null) idx = Uint32Array.from(accessor(doc, p.indices)); else idx = Uint32Array.from({ length: pos.length / 3 }, (_, q) => q);
+      const nor = p.attributes.NORMAL != null ? accessor(doc, p.attributes.NORMAL) : null;
+      if (nor) { const nm = mul(I4(), m); nm[12] = nm[13] = nm[14] = 0; const it = inv(nm); const t = [it[0], it[4], it[8], 0, it[1], it[5], it[9], 0, it[2], it[6], it[10], 0, 0, 0, 0, 1]; const o = new Float64Array(nor.length); for (let q = 0; q < nor.length; q += 3) { xf(t, nor, q, o, 0); const l = Math.hypot(o[q], o[q + 1], o[q + 2]) || 1; o[q] /= l; o[q + 1] /= l; o[q + 2] /= l; } prims.push({ k, p, pos, orig: pos.slice(), idx, nor: o, origNor: o.slice(), material: p.material }); }
+      else prims.push({ k, p, pos, orig: pos.slice(), idx, nor: null, origNor: null, material: p.material });
+    });
+    if (!prims.length) return;
+    doc.parts.push({ node: i, name: n.name || mesh.name || 'part_' + i, mesh: n.mesh, shared: users[n.mesh].length > 1, matrix: m, prims, changed: false, skinned: n.skin != null });
+  });
+}
+
+/* ---------- geometry helpers ---------- */
+export function bbox(parts, which = 'pos') {
+  const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+  for (const pt of parts) for (const p of pt.prims) { const a = p[which]; for (let i = 0; i < a.length; i += 3) for (let c = 0; c < 3; c++) { if (a[i + c] < mn[c]) mn[c] = a[i + c]; if (a[i + c] > mx[c]) mx[c] = a[i + c]; } }
+  return { min: mn, max: mx, size: mx.map((v, c) => v - mn[c]), center: mx.map((v, c) => (v + mn[c]) / 2) };
+}
+function weld(prim, which = 'pos') { // vertex -> welded id by exact position, so a deformation that is a function of position never opens a seam
+  const a = prim[which], ids = new Map(), map = new Uint32Array(a.length / 3); let n = 0;
+  for (let i = 0; i < map.length; i++) { const k = a[i * 3].toFixed(6) + ',' + a[i * 3 + 1].toFixed(6) + ',' + a[i * 3 + 2].toFixed(6); let v = ids.get(k); if (v === undefined) { v = n++; ids.set(k, v); } map[i] = v; }
+  return { map, n };
+}
+function topology(prim, which = 'orig') {
+  const { map, n } = weld(prim, which), edges = new Map(), idx = prim.idx;
+  for (let t = 0; t < idx.length; t += 3) for (let e = 0; e < 3; e++) {
+    const a = map[idx[t + e]], b = map[idx[t + (e + 1) % 3]]; if (a === b) continue;
+    const key = a < b ? a * 4294967296 + b : b * 4294967296 + a; edges.set(key, (edges.get(key) || 0) + 1);
+  }
+  let open = 0; for (const c of edges.values()) if (c === 1) open++;
+  // connected pieces and their areas
+  const par = new Int32Array(n).map((_, i) => i), find = x => { while (par[x] !== x) x = par[x] = par[par[x]]; return x; };
+  for (let t = 0; t < idx.length; t += 3) { const a = find(map[idx[t]]), b = find(map[idx[t + 1]]), c = find(map[idx[t + 2]]); par[b] = a; par[find(c)] = a; }
+  const area = new Map(), P = prim[which];
+  for (let t = 0; t < idx.length; t += 3) {
+    const i = idx[t] * 3, j = idx[t + 1] * 3, k = idx[t + 2] * 3;
+    const ux = P[j] - P[i], uy = P[j + 1] - P[i + 1], uz = P[j + 2] - P[i + 2], vx = P[k] - P[i], vy = P[k + 1] - P[i + 1], vz = P[k + 2] - P[i + 2];
+    const s = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2, r = find(map[idx[t]]); area.set(r, (area.get(r) || 0) + s);
+  }
+  return { open, pieces: area.size, small: [...area.values()].filter(s => s < ORPHAN_AREA).length, map, n, par };
+}
+/* Normals follow the deformation exactly: n' = J^-T n, with J the Jacobian of the chain of fields at the original point. */
+function fieldNormals(prim) {
+  const O = prim.orig, N = prim.origNor, out = new Float64Array(N.length), e = 1e-4, run = (x, y, z) => { let p = [x, y, z]; for (const f of prim.fields) p = f(p[0], p[1], p[2]); return p; };
+  for (let i = 0; i < O.length; i += 3) {
+    const x = O[i], y = O[i + 1], z = O[i + 2], c0 = run(x, y, z), cx = run(x + e, y, z), cy = run(x, y + e, z), cz = run(x, y, z + e);
+    const a = [(cx[0] - c0[0]) / e, (cx[1] - c0[1]) / e, (cx[2] - c0[2]) / e], b = [(cy[0] - c0[0]) / e, (cy[1] - c0[1]) / e, (cy[2] - c0[2]) / e], c = [(cz[0] - c0[0]) / e, (cz[1] - c0[1]) / e, (cz[2] - c0[2]) / e];
+    // J^-T n is proportional to the cofactor matrix times n: columns are b×c, c×a, a×b
+    const bc = [b[1] * c[2] - b[2] * c[1], b[2] * c[0] - b[0] * c[2], b[0] * c[1] - b[1] * c[0]], ca = [c[1] * a[2] - c[2] * a[1], c[2] * a[0] - c[0] * a[2], c[0] * a[1] - c[1] * a[0]], ab = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const n = [N[i], N[i + 1], N[i + 2]], r = [0, 1, 2].map(k => bc[k] * n[0] + ca[k] * n[1] + ab[k] * n[2]), l = Math.hypot(...r) || 1;
+    out[i] = r[0] / l; out[i + 1] = r[1] / l; out[i + 2] = r[2] / l;
+  }
+  prim.nor = out;
+}
+function recomputeNormals(prim) { // keep hard edges: average only faces whose normal agrees with the vertex's original normal
+  if (!prim.nor) return;
+  const P = prim.pos, idx = prim.idx, { map } = weld(prim, 'orig'), nv = P.length / 3, fn = new Float64Array(idx.length);
+  for (let t = 0; t < idx.length; t += 3) { const i = idx[t] * 3, j = idx[t + 1] * 3, k = idx[t + 2] * 3; const ux = P[j] - P[i], uy = P[j + 1] - P[i + 1], uz = P[j + 2] - P[i + 2], vx = P[k] - P[i], vy = P[k + 1] - P[i + 1], vz = P[k + 2] - P[i + 2]; fn[t] = uy * vz - uz * vy; fn[t + 1] = uz * vx - ux * vz; fn[t + 2] = ux * vy - uy * vx; }
+  const byWeld = new Map(); for (let t = 0; t < idx.length; t += 3) for (let e = 0; e < 3; e++) { const w = map[idx[t + e]]; let l = byWeld.get(w); if (!l) byWeld.set(w, l = []); l.push(t); }
+  const O = prim.origNor, out = new Float64Array(nv * 3);
+  for (let v = 0; v < nv; v++) {
+    let x = 0, y = 0, z = 0; const o = [O[v * 3], O[v * 3 + 1], O[v * 3 + 2]];
+    for (const t of byWeld.get(map[v]) || []) { const l = Math.hypot(fn[t], fn[t + 1], fn[t + 2]) || 1; if ((fn[t] * o[0] + fn[t + 1] * o[1] + fn[t + 2] * o[2]) / l > 0.5) { x += fn[t]; y += fn[t + 1]; z += fn[t + 2]; } }
+    const l = Math.hypot(x, y, z); if (l > 1e-12) { out[v * 3] = x / l; out[v * 3 + 1] = y / l; out[v * 3 + 2] = z / l; } else { out[v * 3] = o[0]; out[v * 3 + 1] = o[1]; out[v * 3 + 2] = o[2]; }
+  }
+  prim.nor = out;
+}
+const smoothstep = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+
+/* Apply a world-space field f(x,y,z) -> [x,y,z] to every vertex of the given parts. */
+function field(parts, f) { for (const pt of parts) { pt.changed = true; for (const p of pt.prims) { if (!p.fields) p.fields = []; p.fields.push(f); const P = p.pos; for (let i = 0; i < P.length; i += 3) { const r = f(P[i], P[i + 1], P[i + 2]); P[i] = r[0]; P[i + 1] = r[1]; P[i + 2] = r[2]; } } } }
+
+/* ---------- operations ---------- */
+// Each returns a plain-English sentence of what was done, with measured numbers.
+const cm = m => (m * 100).toFixed(1).replace(/\.0$/, '') + ' cm';
+export const OPS = {
+  scale(ctx, { parts, axis, factor, anchor }) {
+    if (parts.length === 1 && parts[0].prims.length === 1) { // one mesh holding separate pieces far apart (a pair of lamps): each piece grows on its own
+      const p = parts[0].prims[0], t = topology(p, 'pos'), groups = new Map();
+      for (let v = 0; v < t.map.length; v++) { let r = t.map[v]; while (t.par[r] !== r) r = t.par[r]; (groups.get(r) || groups.set(r, []).get(r)).push(v); }
+      const all = bbox(parts);
+      if (groups.size > 1 && groups.size <= 16) {
+        const boxes = [...groups.values()].map(vs => { const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity]; for (const v of vs) for (let c = 0; c < 3; c++) { mn[c] = Math.min(mn[c], p.pos[v * 3 + c]); mx[c] = Math.max(mx[c], p.pos[v * 3 + c]); } return { vs, mn, mx }; });
+        const apart = boxes.every((a, i) => boxes.every((b, j) => i === j || [0, 1, 2].some(c => a.mn[c] > b.mx[c] + 0.05 * all.size[c] || b.mn[c] > a.mx[c] + 0.05 * all.size[c])));
+        if (apart) {
+          parts[0].changed = true; const ax = axis == null ? [0, 1, 2] : [axis];
+          const grow = (b, k) => { const d = Math.max(...b.mx.map((m, c) => m - b.mn[c])) * k + 0.005; return { mn: b.mn.map(m => m - d), mx: b.mx.map(m => m + d) }; };
+          const xfFor = b => (x, y, z) => { const c0 = b.mn.map((m, c) => (m + b.mx[c]) / 2); if (anchor !== 'center') c0[1] = b.mn[1]; const q = [x, y, z]; for (const a of ax) q[a] = c0[a] + (q[a] - c0[a]) * factor; return q; };
+          const f = (x, y, z) => { const b = boxes.find(b => [x, y, z].every((q, c) => q >= b.mn[c] - 1e-6 && q <= b.mx[c] + 1e-6)); return b ? xfFor(b)(x, y, z) : [x, y, z]; };
+          field(parts, f);
+          // trim pieces of other parts that sit on a piece (a chrome bezel round a lens) grow with it, whole piece at a time
+          const riders = [];
+          for (const other of ctx.doc.parts) {
+            if (other === parts[0] || other.removed || ctx.protect?.has(other)) continue;
+            for (const q of other.prims) {
+              const tq = topology(q, 'pos'), isl = new Map(); for (let v = 0; v < tq.map.length; v++) { let r = tq.map[v]; while (tq.par[r] !== r) r = tq.par[r]; (isl.get(r) || isl.set(r, []).get(r)).push(v); }
+              for (const vs of isl.values()) {
+                const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity]; for (const v of vs) for (let c = 0; c < 3; c++) { mn[c] = Math.min(mn[c], q.pos[v * 3 + c]); mx[c] = Math.max(mx[c], q.pos[v * 3 + c]); }
+                const host = boxes.find(b => { const g = grow(b, 0), big = Math.max(...b.mx.map((m, c) => m - b.mn[c])); return [0, 1, 2].every(c => mx[c] >= g.mn[c] && mn[c] <= g.mx[c]) && Math.max(...mx.map((m, c) => m - mn[c])) <= big * 1.6; });
+                if (!host) continue;
+                const fx = xfFor(host); for (const v of vs) { const r = fx(q.pos[v * 3], q.pos[v * 3 + 1], q.pos[v * 3 + 2]); q.pos[v * 3] = r[0]; q.pos[v * 3 + 1] = r[1]; q.pos[v * 3 + 2] = r[2]; }
+                q.resmooth = true; other.changed = true; if (!riders.includes(other.name)) riders.push(other.name);
+              }
+            }
+          }
+          return `${boxes.length} separate pieces each resized by ${Math.round((factor - 1) * 100)}% about their own centre${riders.length ? ' (trim on them resized too: ' + riders.join(', ') + ')' : ''}`;
+        }
+      }
+    }
+    const b = bbox(parts), c = b.center.slice(); if (anchor !== 'center') c[1] = b.min[1]; // grow or shrink from the base, so a part stays seated; wheels and lamps about their centre
+    const ax = axis == null ? [0, 1, 2] : [axis];
+    const f = (x, y, z) => { const p = [x, y, z]; for (const a of ax) p[a] = c[a] + (p[a] - c[a]) * factor; return p; }; f.affine = true;
+    field(parts, f);
+    const after = bbox(parts), names = ['width', 'height', 'length'];
+    return ax.map(a => `${names[a]} ${cm(b.size[a])} → ${cm(after.size[a])}`).join(', ');
+  },
+  move(ctx, { parts, delta }) {
+    const f = (x, y, z) => [x + delta[0], y + delta[1], z + delta[2]]; f.affine = true;
+    field(parts, f);
+    const d = []; if (delta[1]) d.push((delta[1] > 0 ? 'up ' : 'down ') + cm(Math.abs(delta[1]))); if (delta[2]) d.push((delta[2] < 0 ? 'forward ' : 'back ') + cm(Math.abs(delta[2]))); if (delta[0]) d.push((delta[0] < 0 ? 'left ' : 'right ') + cm(Math.abs(delta[0])));
+    return 'moved ' + d.join(', ');
+  },
+  chop(ctx, { parts, amount, meters }) { // lower the top; the lowest fifth (where it meets the body) stays exactly where it is
+    const b = bbox(parts), y0 = b.min[1], H = b.size[1], yb = y0 + 0.2 * H, drop = meters ?? amount * H, f = 1 - drop / (b.max[1] - yb);
+    if (f < 0.3) fail('That would squash the part flat. Ask for a smaller drop.');
+    field(parts, (x, y, z) => [x, y < yb ? y : yb + (y - yb) * f, z]);
+    return `top lowered ${cm(drop)}: height ${cm(H)} → ${cm(H - drop)}, the join with the body left as it was`;
+  },
+  taper(ctx, { parts, amount, region }) { // sides lean inward toward the top (tumblehome)
+    const b = region || bbox(parts), y0 = b.min[1], H = b.size[1] || 1, cx = b.center[0];
+    field(parts, (x, y, z) => { const t = Math.max(0, Math.min(1, (y - y0) / H)); return [cx + (x - cx) * (1 - amount * Math.pow(t, 1.4)), y, z]; });
+    const after = bbox(parts);
+    return `sides now lean in toward the top: width at the top ${cm(b.size[0])} → about ${cm(b.size[0] * (1 - amount))} (overall ${cm(after.size[0])} at the base)`;
+  },
+  rake(ctx, { parts, amount, end, region }) { // slope the front or rear face: upper part moves toward the middle
+    const b = region || bbox(parts), y0 = b.min[1], H = b.size[1] || 1, zc = b.center[2], half = b.size[2] / 2 || 1, s = end === 'front' ? -1 : 1, shift = amount * b.size[2];
+    field(parts, (x, y, z) => { const t = Math.max(0, Math.min(1, (y - y0) / H)), w = Math.max(0, Math.min(1, ((z - zc) * s) / half)); return [x, y, z - s * shift * Math.pow(t, 1.3) * smoothstep(w)]; });
+    return `${end} face slopes in: top edge moved ${cm(shift)} toward the middle`;
+  },
+  round(ctx, { parts, amount, region }) { // crown the top and roll its side and end edges down
+    const b = region || bbox(parts), y0 = b.min[1], H = b.size[1] || 1, cx = b.center[0], cz = b.center[2], hw = b.size[0] / 2 || 1, hl = b.size[2] / 2 || 1, drop = amount * H;
+    field(parts, (x, y, z) => { const t = Math.max(0, Math.min(1, (y - y0) / H)), up = smoothstep((t - 0.55) / 0.45), ex = Math.pow(Math.min(1, Math.abs(x - cx) / hw), 4), ez = Math.pow(Math.min(1, Math.abs(z - cz) / hl), 6); return [x, y - drop * up * Math.max(ex, ez * 0.7), z]; });
+    return `top edges rolled down by up to ${cm(drop)} so the top is crowned instead of flat`;
+  },
+  blend(ctx, { parts, into, band }) { // flare the lower band of a part so its sides continue the surface it sits on
+    const b = bbox(parts), y0 = b.min[1], H = b.size[1] || 1, depth = (band || 0.35) * H, cx = b.center[0];
+    const slices = 40, z0 = b.min[2], L = b.size[2] || 1, sl = z => Math.max(0, Math.min(slices - 1, Math.floor((z - z0) / L * slices)));
+    const host = new Float64Array(slices).fill(-1), own = new Float64Array(slices).fill(-1);
+    for (const pt of into) for (const p of pt.prims) { const P = p.pos; for (let i = 0; i < P.length; i += 3) { const y = P[i + 1], z = P[i + 2]; if (y < y0 - 0.12 * H || y > y0 + 0.06 * H || z < z0 || z > z0 + L) continue; const s = sl(z); host[s] = Math.max(host[s], Math.abs(P[i] - cx)); } }
+    for (const pt of parts) for (const p of pt.prims) { const P = p.pos; for (let i = 0; i < P.length; i += 3) { if (P[i + 1] > y0 + 0.06 * H) continue; const s = sl(P[i + 2]); own[s] = Math.max(own[s], Math.abs(P[i] - cx)); } }
+    // per-slice step between the part's side and the surface below it; only small, consistent steps are closed
+    const raw = Array.from({ length: slices }, (_, s) => host[s] > 0 && own[s] > 0 && Math.abs(host[s] - own[s]) <= Math.min(0.05, 0.1 * own[s]) ? host[s] - own[s] : null);
+    const med = raw.map((_, s) => { const w = raw.slice(Math.max(0, s - 2), s + 3).filter(v => v != null).sort((x, y) => x - y); return w.length >= 3 ? w[w.length >> 1] : null; });
+    const gap = med.map((_, s) => { const w = med.slice(Math.max(0, s - 3), s + 4).filter(v => v != null); return w.length ? w.reduce((x, y) => x + y, 0) / w.length : 0; });
+    if (!gap.some(v => Math.abs(v) > 0.002)) return `the sides already meet the ${into.map(p => p.name).join(', ')} (step under 2 mm), nothing to flare`;
+    const g = z => { const f = Math.max(0, Math.min(slices - 1.001, (z - z0) / L * slices - 0.5)), i = Math.floor(f), t = f - i; return gap[i] * (1 - t) + gap[Math.min(slices - 1, i + 1)] * t; };
+    const ref = Math.max(...own.filter(v => v > 0));
+    field(parts, (x, y, z) => { const w = 1 - smoothstep((y - y0) / depth); if (!w) return [x, y, z]; const k = 1 + g(z) * w / ref; return [cx + (x - cx) * k, y, z]; });
+    return `lower ${cm(depth)} now flares to meet the ${into.map(p => p.name).join(', ')} side (largest step closed: ${cm(Math.max(...gap.map(Math.abs)))})`;
+  },
+  smooth(ctx, { parts, strength, region }) { // Taubin smoothing (no shrink), open borders held
+    let moved = 0;
+    for (const pt of parts) {
+      pt.changed = true;
+      for (const p of pt.prims) {
+        const { map, n } = weld(p, 'pos'), nb = Array.from({ length: n }, () => new Set()), edgeCount = new Map(), idx = p.idx;
+        for (let t = 0; t < idx.length; t += 3) for (let e = 0; e < 3; e++) { const a = map[idx[t + e]], c = map[idx[t + (e + 1) % 3]]; if (a === c) continue; nb[a].add(c); nb[c].add(a); const key = a < c ? a * 4294967296 + c : c * 4294967296 + a; edgeCount.set(key, (edgeCount.get(key) || 0) + 1); }
+        const fixed = new Uint8Array(n); for (const [key, c] of edgeCount) if (c !== 2) { fixed[Math.floor(key / 4294967296)] = 1; fixed[key % 4294967296] = 1; }
+        if (p.nor) { const first = new Int32Array(n).fill(-1); for (let v = 0; v < map.length; v++) { const w = map[v]; if (first[w] < 0) first[w] = v; else { const u = first[w]; if (p.nor[u * 3] * p.nor[v * 3] + p.nor[u * 3 + 1] * p.nor[v * 3 + 1] + p.nor[u * 3 + 2] * p.nor[v * 3 + 2] < 0.87) fixed[w] = 1; } } } // hard edges (split normals over 30°) are design lines: keep them
+        const cap = Math.max(...bbox([pt]).size) * 0.01;
+        const X = new Float64Array(n * 3); for (let v = 0; v < map.length; v++) for (let c = 0; c < 3; c++) X[map[v] * 3 + c] = p.pos[v * 3 + c];
+        const inRegion = new Uint8Array(n).fill(1);
+        if (region) for (let v = 0; v < n; v++) inRegion[v] = X[v * 3] >= region.min[0] && X[v * 3] <= region.max[0] && X[v * 3 + 1] >= region.min[1] && X[v * 3 + 1] <= region.max[1] && X[v * 3 + 2] >= region.min[2] && X[v * 3 + 2] <= region.max[2] ? 1 : 0;
+        const start = X.slice();
+        for (let it = 0; it < strength * 2; it++) {
+          const f = it % 2 ? -0.53 : 0.5, Y = X.slice();
+          for (let v = 0; v < n; v++) { if (fixed[v] || !inRegion[v] || !nb[v].size) continue; for (let c = 0; c < 3; c++) { let s = 0; for (const u of nb[v]) s += X[u * 3 + c]; Y[v * 3 + c] = X[v * 3 + c] + f * (s / nb[v].size - X[v * 3 + c]); } }
+          X.set(Y);
+        }
+        for (let v = 0; v < n; v++) { const d = Math.hypot(X[v * 3] - start[v * 3], X[v * 3 + 1] - start[v * 3 + 1], X[v * 3 + 2] - start[v * 3 + 2]); if (d > cap) for (let c = 0; c < 3; c++) X[v * 3 + c] = start[v * 3 + c] + (X[v * 3 + c] - start[v * 3 + c]) * cap / d; moved = Math.max(moved, Math.min(d, cap)); }
+        for (let v = 0; v < map.length; v++) for (let c = 0; c < 3; c++) p.pos[v * 3 + c] = X[map[v] * 3 + c];
+        p.resmooth = true;
+      }
+    }
+    return `surface smoothed (${strength} passes, largest local change ${(moved * 1000).toFixed(1)} mm); open borders and sharp design lines held in place`;
+  },
+  paint(ctx, { parts, color, name }) {
+    const { json } = ctx.doc, mats = json.materials || (json.materials = []);
+    const targetMats = new Set(parts.flatMap(pt => pt.prims.map(p => p.material)).filter(m => m != null && ctx.paintable(m)));
+    if (!targetMats.size) return null;
+    const touched = [];
+    for (const mi of targetMats) {
+      const users = ctx.doc.parts.flatMap(pt => pt.prims.filter(p => p.material === mi).map(p => [pt, p]));
+      const allInside = users.every(([pt]) => parts.includes(pt));
+      let use = mi;
+      if (!allInside) { use = mats.length; mats.push(JSON.parse(JSON.stringify(mats[mi]))); mats[use].name = (mats[mi].name || 'paint') + '_' + name.replace(/\W+/g, '_'); for (const [pt, p] of users) if (parts.includes(pt)) { p.p.material = use; p.material = use; } }
+      const m = mats[use]; m.pbrMetallicRoughness = m.pbrMetallicRoughness || {};
+      const a = m.pbrMetallicRoughness.baseColorFactor?.[3] ?? 1; m.pbrMetallicRoughness.baseColorFactor = [...color, a];
+      const textured = !!m.pbrMetallicRoughness.baseColorTexture; // a photo texture stays: the colour tints it
+      touched.push((textured ? 'tinted ' : '') + (mats[mi].name || 'material ' + mi) + (use !== mi ? ' (as a new paint on ' + [...new Set(users.filter(([pt]) => parts.includes(pt)).map(([pt]) => pt.name))].join(', ') + ' only)' : ''));
+    }
+    ctx.materialsChanged = true;
+    return `${touched.join(', ')} → ${name}`;
+  },
+  remove(ctx, { parts }) {
+    for (const pt of parts) { if (pt.node < 0) fail('This part is not placed by the scene, so it cannot be removed here.'); const n = ctx.doc.json.nodes[pt.node]; delete n.mesh; pt.removed = true; }
+    return 'removed from the copy (still in the original)';
+  },
+};
+
+/* ---------- checks ---------- */
+function triGrid(prims, box, cell) {
+  const g = new Map(), key = (i, j, k) => i + ',' + j + ',' + k, tris = [];
+  for (const p of prims) { const P = p.pos, idx = p.idx; for (let t = 0; t < idx.length; t += 3) {
+    const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3, mn = [0, 1, 2].map(q => Math.min(P[a + q], P[b + q], P[c + q])), mx = [0, 1, 2].map(q => Math.max(P[a + q], P[b + q], P[c + q]));
+    if (mx.some((v, q) => v < box.min[q]) || mn.some((v, q) => v > box.max[q])) continue;
+    const id = tris.length; tris.push([P[a], P[a + 1], P[a + 2], P[b], P[b + 1], P[b + 2], P[c], P[c + 1], P[c + 2]]);
+    for (let i = Math.floor(mn[0] / cell); i <= Math.floor(mx[0] / cell); i++) for (let j = Math.floor(mn[1] / cell); j <= Math.floor(mx[1] / cell); j++) for (let k = Math.floor(mn[2] / cell); k <= Math.floor(mx[2] / cell); k++) { const kk = key(i, j, k); let l = g.get(kk); if (!l) g.set(kk, l = []); l.push(id); }
+  } }
+  return { g, tris, key };
+}
+function segTri(o, d, T) { // Möller–Trumbore, segment o + t d, t in (0,1)
+  const e1 = [T[3] - T[0], T[4] - T[1], T[5] - T[2]], e2 = [T[6] - T[0], T[7] - T[1], T[8] - T[2]];
+  const p = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]], det = e1[0] * p[0] + e1[1] * p[1] + e1[2] * p[2];
+  if (Math.abs(det) < 1e-14) return false; const f = 1 / det, s = [o[0] - T[0], o[1] - T[1], o[2] - T[2]], u = f * (s[0] * p[0] + s[1] * p[1] + s[2] * p[2]); if (u < 1e-6 || u > 1 - 1e-6) return false;
+  const q = [s[1] * e1[2] - s[2] * e1[1], s[2] * e1[0] - s[0] * e1[2], s[0] * e1[1] - s[1] * e1[0]], v = f * (d[0] * q[0] + d[1] * q[1] + d[2] * q[2]); if (v < 1e-6 || u + v > 1 - 1e-6) return false;
+  const t = f * (e2[0] * q[0] + e2[1] * q[1] + e2[2] * q[2]); return t > 1e-6 && t < 1 - 1e-6;
+}
+function crossings(A, B) { // edges of part A passing through the surface of part B
+  const bA = bbox([A]), bB = bbox([B]), box = { min: bA.min.map((v, q) => Math.max(v, bB.min[q]) - 0.002), max: bA.max.map((v, q) => Math.min(v, bB.max[q]) + 0.002) };
+  if (box.min.some((v, q) => v > box.max[q])) return 0;
+  const cell = Math.max(0.02, Math.max(...box.max.map((v, q) => v - box.min[q])) / 40), grid = triGrid(B.prims, box, cell);
+  if (!grid.tris.length) return 0;
+  let hits = 0; const seen = new Set();
+  for (const p of A.prims) { const P = p.pos, idx = p.idx; for (let t = 0; t < idx.length; t += 3) for (let e = 0; e < 3; e++) {
+    const a = idx[t + e], b = idx[t + (e + 1) % 3], key = a < b ? a * 4294967296 + b : b * 4294967296 + a; if (seen.has(key)) continue; seen.add(key);
+    const o = [P[a * 3], P[a * 3 + 1], P[a * 3 + 2]], q = [P[b * 3], P[b * 3 + 1], P[b * 3 + 2]];
+    if ([0, 1, 2].some(c => Math.max(o[c], q[c]) < box.min[c] || Math.min(o[c], q[c]) > box.max[c])) continue;
+    const d = [q[0] - o[0], q[1] - o[1], q[2] - o[2]], cand = new Set();
+    for (let i = Math.floor(Math.min(o[0], q[0]) / cell); i <= Math.floor(Math.max(o[0], q[0]) / cell); i++) for (let j = Math.floor(Math.min(o[1], q[1]) / cell); j <= Math.floor(Math.max(o[1], q[1]) / cell); j++) for (let k = Math.floor(Math.min(o[2], q[2]) / cell); k <= Math.floor(Math.max(o[2], q[2]) / cell); k++) for (const id of grid.g.get(grid.key(i, j, k)) || []) cand.add(id);
+    for (const id of cand) if (segTri(o, d, grid.tris[id])) { hits++; break; }
+  } }
+  return hits;
+}
+function asOriginal(pt) { return { ...pt, prims: pt.prims.map(p => ({ ...p, pos: p.orig })) }; }
+export function checks(doc) {
+  const changed = doc.parts.filter(p => p.changed && !p.removed), out = [];
+  const finite = changed.every(pt => pt.prims.every(p => p.pos.every(Number.isFinite)));
+  out.push({ name: 'Every edited point is a real number', pass: finite });
+  if (!finite) return out;
+  let tears = 0, orphans = 0;
+  for (const pt of changed) for (const p of pt.prims) {
+    // a tear = points that were welded together (one seam) no longer in the same place
+    const { map, n } = weld(p, 'orig'), first = new Int32Array(n).fill(-1);
+    for (let v = 0; v < map.length; v++) { const w = map[v]; if (first[w] < 0) { first[w] = v; continue; } const u = first[w], d0 = Math.hypot(p.orig[u * 3] - p.orig[v * 3], p.orig[u * 3 + 1] - p.orig[v * 3 + 1], p.orig[u * 3 + 2] - p.orig[v * 3 + 2]); if (Math.hypot(p.pos[u * 3] - p.pos[v * 3], p.pos[u * 3 + 1] - p.pos[v * 3 + 1], p.pos[u * 3 + 2] - p.pos[v * 3 + 2]) > 3 * d0 + 1e-6) tears++; }
+    const before = topology(p, 'orig'), after = topology({ ...p, orig: p.pos }, 'orig');
+    if (after.small > before.small) orphans += after.small - before.small;
+  }
+  out.push({ name: 'No new tears or holes in the edited parts', pass: tears === 0, detail: tears ? tears + ' seam points pulled apart' : 'every seam still closed' });
+  out.push({ name: 'Orphan test: no new loose pieces under 50 cm²', pass: orphans === 0, detail: orphans ? orphans + ' pieces now under 50 cm²' : 'no new small pieces' });
+  let worse = [], checked = 0;
+  for (const A of changed) for (const B of doc.parts) {
+    if (B === A || B.removed) continue;
+    const bA = bbox([A]), bB = bbox([B]); if (bA.min.some((v, q) => v > bB.max[q] + 0.01) || bA.max.some((v, q) => v < bB.min[q] - 0.01)) continue;
+    if (B.changed && doc.parts.indexOf(B) < doc.parts.indexOf(A)) continue; // each changed pair once
+    const fa = A.prims[0].fields || [], fb = B.prims[0].fields || [];
+    if (B.changed && fa.length && fa.length === fb.length && fa.every((f, i) => f === fb[i] && f.affine) && A.prims.every(p => !p.resmooth) && B.prims.every(p => !p.resmooth)) continue; // moved or scaled together as one: nothing new can cross
+    checked++;
+    const before = crossings(asOriginal(A), B.changed ? asOriginal(B) : B) + crossings(B.changed ? asOriginal(B) : B, asOriginal(A));
+    const after = crossings(A, B) + crossings(B, A);
+    if (after > before + Math.max(4, before * 0.05)) worse.push(`${A.name} now cuts through ${B.name} (${before} → ${after} crossing edges)`);
+  }
+  out.push({ name: 'Overlap test: edited parts do not newly cut through other parts', pass: !worse.length, detail: worse.length ? worse.join('; ') : `${checked} neighbouring part pairs checked` });
+  return out;
+}
+
+/* ---------- GLB write ---------- */
+export function writeGLB(doc) {
+  const { json } = doc;
+  const newData = [];
+  const addView = (buf, target) => { json.bufferViews.push({ buffer: 0, byteLength: buf.length, ...(target ? { target } : {}) }); doc.views.push(buf); return json.bufferViews.length - 1; };
+  const addAcc = (arr, type, min, max) => { const b = Buffer.from(Float32Array.from(arr).buffer); json.accessors.push({ bufferView: addView(b, 34962), componentType: 5126, count: arr.length / DIMS[type], type, ...(min ? { min, max } : {}) }); return json.accessors.length - 1; };
+  for (const pt of doc.parts) {
+    if (!pt.changed || pt.removed) continue;
+    const node = pt.node >= 0 ? json.nodes[pt.node] : { mesh: pt.mesh };
+    if (pt.shared && pt.node >= 0) { json.meshes.push(JSON.parse(JSON.stringify(json.meshes[pt.mesh]))); node.mesh = json.meshes.length - 1; pt.shared = false; pt.mesh = node.mesh; }
+    const mesh = json.meshes[node.mesh], im = inv(pt.matrix), nt = [pt.matrix[0], pt.matrix[4], pt.matrix[8], 0, pt.matrix[1], pt.matrix[5], pt.matrix[9], 0, pt.matrix[2], pt.matrix[6], pt.matrix[10], 0, 0, 0, 0, 1];
+    for (const p of pt.prims) {
+      if (p.nor) { if (p.resmooth || !p.fields) recomputeNormals(p); else fieldNormals(p); }
+      const local = new Float64Array(p.pos.length); for (let i = 0; i < local.length; i += 3) xf(im, p.pos, i, local);
+      const mn = [0, 1, 2].map(c => { let v = Infinity; for (let i = c; i < local.length; i += 3) v = Math.min(v, local[i]); return Math.fround(v); }), mx = [0, 1, 2].map(c => { let v = -Infinity; for (let i = c; i < local.length; i += 3) v = Math.max(v, local[i]); return Math.fround(v); });
+      const prim = mesh.primitives[p.k];
+      prim.attributes.POSITION = addAcc(local, 'VEC3', mn, mx);
+      if (p.nor) { const ln = new Float64Array(p.nor.length); for (let i = 0; i < ln.length; i += 3) { xf(nt, p.nor, i, ln, 0); const l = Math.hypot(ln[i], ln[i + 1], ln[i + 2]) || 1; ln[i] /= l; ln[i + 1] /= l; ln[i + 2] /= l; } prim.attributes.NORMAL = addAcc(ln, 'VEC3'); }
+      if (prim.targets) delete prim.targets; // morph targets would no longer line up with the edited shape
+    }
+  }
+  // drop unreferenced views, pack the rest into one buffer
+  const used = new Set(); for (const a of json.accessors || []) { if (a.bufferView != null) used.add(a.bufferView); if (a.sparse) { used.add(a.sparse.indices.bufferView); used.add(a.sparse.values.bufferView); } }
+  for (const im of json.images || []) if (im.bufferView != null) used.add(im.bufferView);
+  const remap = new Map(), views = [], parts = []; let off = 0;
+  json.bufferViews.forEach((v, i) => { if (!used.has(i)) return; const data = doc.views[i]; if (!data) fail('The model refers to missing data.'); const pad = (4 - off % 4) % 4; if (pad) { parts.push(Buffer.alloc(pad)); off += pad; }
+    const nv = { buffer: 0, byteOffset: off, byteLength: data.length }; if (v.byteStride) nv.byteStride = v.byteStride; if (v.target) nv.target = v.target; if (v.name) nv.name = v.name;
+    remap.set(i, views.length); views.push(nv); parts.push(data); off += data.length; });
+  for (const a of json.accessors || []) { if (a.bufferView != null) a.bufferView = remap.get(a.bufferView); if (a.sparse) { a.sparse.indices.bufferView = remap.get(a.sparse.indices.bufferView); a.sparse.values.bufferView = remap.get(a.sparse.values.bufferView); } }
+  for (const im of json.images || []) if (im.bufferView != null) im.bufferView = remap.get(im.bufferView);
+  json.bufferViews = views;
+  let bin = Buffer.concat(parts); if (bin.length % 4) bin = Buffer.concat([bin, Buffer.alloc(4 - bin.length % 4)]);
+  json.buffers = [{ byteLength: bin.length }];
+  for (const v of views) delete v._stride;
+  let js = Buffer.from(JSON.stringify(json)); if (js.length % 4) js = Buffer.concat([js, Buffer.alloc(4 - js.length % 4, 0x20)]);
+  const h = Buffer.alloc(20); h.write('glTF'); h.writeUInt32LE(2, 4); h.writeUInt32LE(28 + js.length + bin.length, 8); h.writeUInt32LE(js.length, 12); h.write('JSON', 16);
+  const bh = Buffer.alloc(8); bh.writeUInt32LE(bin.length); bh.write('BIN\0', 4);
+  return Buffer.concat([h, js, bh, bin]);
+}
+export const sha = b => createHash('sha256').update(b).digest('hex');

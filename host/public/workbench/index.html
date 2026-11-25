@@ -63,7 +63,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
       <canvas id="view"></canvas>
       <div class="status" id="status" role="status">Loading…</div>
       <div id="mfc-slot" class="mfc-panel" hidden></div>
-      <button id="original-model" type="button" hidden>Back to original model</button>
+      <button id="original-model" type="button" hidden>Show before</button>
     </div>
     <div id="part-controls" inert style="display:grid;gap:10px;align-content:start;min-width:0">
       <h2>Parts</h2>
@@ -517,7 +517,7 @@ async function load(id,preview=null){
   const groups={};for(const p of parts){const k=groupName(p);(groups[k]=groups[k]||[]).push(p);}
   GROUPS=groups;buildList();applyMode();history=[];future=[];sel=null;showSel();
   let tris=0;for(const p of parts)tris+=(p.geometry.index?p.geometry.index.count:p.geometry.attributes.position.count)/3;
-  st.textContent=`${title}${preview?' (repaired copy)':''} · ${Object.keys(groups).length} parts · ${Math.round(tris).toLocaleString()} triangles`;
+  st.textContent=`${title}${preview?' (edited copy)':''} · ${Object.keys(groups).length} parts · ${Math.round(tris).toLocaleString()} triangles`;
   /* small objects (e.g. a mug): scale the truck-sized camera presets to the model */
   {const sz=box.getSize(new THREE.Vector3());const k=Math.min(1,Math.max(sz.x,sz.y,sz.z)/6.5*2.5);if(Math.abs(k-FITK)>1e-3||!loadedOnce){FITK=k;cam.near=Math.max(0.0005,0.05*k);cam.updateProjectionMatrix();ctl.minDistance=0.02*k;view('front34');loadedOnce=true;}}
   const _sv=document.getElementById('seamv');if(truckOnly(id)&&_sv&&_sv.value&&!preview)seamView(_sv.value);
