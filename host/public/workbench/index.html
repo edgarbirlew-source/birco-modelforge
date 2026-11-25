@@ -394,7 +394,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
 </div>
 
 <style>.truck-reports{display:grid;gap:22px}select{max-width:100%}</style>
-<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261123" defer></script><script src="/mf-shell.js?v=20261123" defer></script>
+<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261123" defer></script><script src="/mf-shell.js?v=20261125" defer></script>
 <link rel="stylesheet" href="/mf-corrections.css"><script src="/mf-corrections.js"></script>
 <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
 <script type="module">
@@ -428,11 +428,27 @@ let root=null,mode='clay',wire=false,parts=[],sel=null;const cache={};
    workbench drafts. Archived models stay out. Library models load from /models/; drafts from this folder's data/. */
 const URLS=Object.create(null),LIB_IDS=Object.create(null),LABELS={candidate_c15:'F-350 truck C15 (draft)',gt40_g6:'GT40 G6 (preview)'};
 const WB_DRAFTS={vehicles:['candidate_c15','gt40_g6']},VIEWER={candidate_c15:'lib:f350_c15',gt40_g6:'lib:gt40_g6'};   /* VIEWER: vehicles that open in the vehicle viewer (paint, lights, views) */
+const GENERATED=Object.create(null);
 const WB_CATS=[{id:'characters',label:'Characters'},{id:'vehicles',label:'Vehicles'},{id:'world',label:'Map and world pieces'},{id:'buildings',label:'Buildings'},{id:'objects',label:'Objects'}];
 async function addLibrary(){
   const sel=document.getElementById('model');const keep=sel.value;
   let d={models:[],categories:WB_CATS};
   try{const r=await fetch('/models/library.json',{cache:'no-cache'});if(r.ok)d=await r.json();}catch(e){}
+  const requested=new URLSearchParams(location.search).get('model');
+  if (/^job-\d{8}T\d{6}Z-[\da-f]{6}$/i.test(requested||'')) {
+    try {
+      const r=await fetch('/api/gen/jobs',{cache:'no-cache'});
+      if(r.ok){
+        const jobs=(await r.json()).jobs;
+        const j=Array.isArray(jobs)?jobs.find(x=>'job-'+x.id===requested&&x.status==='succeeded'&&x.model):null;
+        if(j){
+          GENERATED[requested]={id:j.id,title:j.name||'Generated model',category:({character:'characters',vehicle:'vehicles'})[j.kind]||'objects'};
+          URLS[requested]='/api/gen/file?id='+encodeURIComponent(j.id)+'&f=model.glb';
+          LABELS[requested]=GENERATED[requested].title;
+        }
+      }
+    } catch(e) {}
+  }
   const cats=Array.isArray(d.categories)&&d.categories.length?d.categories:WB_CATS;
   sel.innerHTML='';
   for(const c of cats){
@@ -442,6 +458,7 @@ async function addLibrary(){
       LIB_IDS[v]=m.id;
       if(m.category==='vehicles')VIEWER[v]='lib:'+m.id;
       const o=document.createElement('option');o.value=v;o.textContent=LABELS[v];g.appendChild(o);}
+    for(const [v,j] of Object.entries(GENERATED))if(j.category===c.id){const o=document.createElement('option');o.value=v;o.textContent=j.title;g.appendChild(o);}
     for(const v of (WB_DRAFTS[c.id]||[]).filter(v=>![...g.children].some(o=>o.value===v))){const o=document.createElement('option');o.value=v;o.textContent=LABELS[v];g.appendChild(o);}
     if(!g.children.length){const o=document.createElement('option');o.disabled=true;o.textContent='None yet';g.appendChild(o);}
     sel.appendChild(g);}
@@ -463,6 +480,8 @@ function contextFor(id){
 }
 async function load(id,preview=null){
   const seq=++loadSeq, title=contextFor(id), key=preview||id;
+  const gen=GENERATED[id], modelId=LIB_IDS[id]||gen?.id;
+  window.mfSetAssetNavigation?.(LIB_IDS[id]||(gen?id:''));
   activeId=null;activeAsset=null;window.mfCorrections?.set(null);
   const partControls=document.getElementById('part-controls');partControls.inert=true;
   backOriginal.hidden=true;
@@ -478,7 +497,7 @@ async function load(id,preview=null){
       if(!r.ok)throw new Error('HTTP '+r.status);
       const bytes=await r.arrayBuffer();
       if(seq!==loadSeq)return false;
-      const sha256=!preview&&LIB_IDS[id]?await window.mfCorrections?.sourceSHA(bytes):null;
+      const sha256=!preview&&modelId?await window.mfCorrections?.sourceSHA(bytes):null;
       if(seq!==loadSeq)return false;
       const model=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes,'');
       mfFixNormals(model.scene);
@@ -505,10 +524,10 @@ async function load(id,preview=null){
   if((/^(mug_|teacup_|dress_|pink_)/.test(id)||id.startsWith('lib:'))&&mode==='clay')document.getElementById('mats').click(); /* objects open in their real materials */
     activeId=id;partControls.inert=!!preview;
     if(preview){backOriginal.hidden=false;st.textContent+=' · Original unchanged';}
-    else if(LIB_IDS[id]&&entry.sha256){
-      activeAsset={source:'library',id:LIB_IDS[id],title,sha256:entry.sha256};
+    else if(modelId&&entry.sha256){
+      activeAsset={source:gen?'generated':'library',id:modelId,title,sha256:entry.sha256};
       window.mfCorrections?.set(activeAsset);
-    } else if(LIB_IDS[id])st.textContent+=' · Correction unavailable: could not verify this model’s version.';
+    } else if(modelId)st.textContent+=' · Correction unavailable: could not verify this model’s version.';
     return true;
   }catch(e){
     if(seq===loadSeq){
