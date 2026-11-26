@@ -1,0 +1,7 @@
+{
+ "schema": "birco-approved-masters/1",
+ "_doc": "Vehicle masters Edgar has approved. Nothing may overwrite these files: a new version is a new file (ccc_x_v5.glb) and the old one goes to archive.json. engine/vehicle/library_gates.py (VG17) checks every approved file still has its recorded sha256, and the batch queue never writes into host/public/models/data.",
+ "masters": {
+  "ccc_hotrod": {"glb": "host/public/models/data/ccc_hotrod_v4.glb", "sha256": "19c921d3f1dc2bdac932b7f4c7a176d67840a0bf59585402cb34ba52fc60ad1c", "approved": "2026-11-26", "by": "Edgar", "words": "Looks good put it in CCC", "evidence": "evidence/hotrod_game/README.md"}
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "birco-vehicle-recipe/1",
+ "id": "ccc_mopar",
+ "title": "'70 Muscle Coupe",
+ "type": "coupe",
+ "builder": {
+  "cmd": null,
+  "game_lod": null,
+  "_note": "No from-scratch builder yet; the game file is the cleaned AI scan. The first clean build adds its builder here."
+ },
+ "spec": {
+  "_source": "The game's current file ccc_mopar.glb (cleaned AI scan, 2026-11-25): overall size and wheel centres; nose +y, up +z, metres",
+  "length": 4.9,
+  "width": 2.088,
+  "height": 1.365,
+  "wheel_centres": {
+   "wheel_front_l": [
+    -0.847,
+    1.513,
+    0.35
+   ],
+   "wheel_front_r": [
+    0.845,
+    1.513,
+    0.345
+   ],
+   "wheel_rear_l": [
+    -0.849,
+    -1.288,
+    0.374
+   ],
+   "wheel_rear_r": [
+    0.846,
+    -1.289,
+    0.332
+   ]
+  }
+ },
+ "livery": null,
+ "library": {
+  "id": "ccc_mopar"
+ },
+ "history": [
+  {
+   "version": "v1",
+   "glb": "host/public/models/data/ccc_mopar.glb",
+   "review": "game file (AI scan), no clean build yet",
+   "lessons": []
+  }
+ ]
+}

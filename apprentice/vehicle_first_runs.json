@@ -1,0 +1,9 @@
+{
+ "schema": "birco-vehicle-first-runs/1",
+ "_doc": "First-run results on vehicles NOT used to write the vehicle gates. Rules written from: ccc_hotrod v1-v4, ccc_police v1-v4, F-350 and GT40 registers. A vehicle listed in 'unseen' must not have influenced any rule or threshold before rules_frozen_at. Only these count toward the first-run pass rate.",
+ "rules_written_from": ["ccc_hotrod", "ccc_police", "F-350 (defect register)", "GT40 (G7 findings, locked rules)"],
+ "rules_frozen_at": "set when this PR merges (commit recorded below by the freeze step)",
+ "unseen_planned": [{"vehicle": "ccc_monster", "note": "built by the separate 'Build the monster truck cleanly' thread; its output was not looked at while the rules were written. The recipe spec comes from the old game file ccc_monster.glb (an input, like the police car's)."}],
+ "unseen": [],
+ "first_run_pass_rate": "no unseen vehicle gated yet"
+}

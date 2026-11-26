@@ -1,0 +1,706 @@
+{
+ "vehicle": "ccc_police",
+ "title": "Police Interceptor",
+ "model": "evidence/vehicle_batch/2026-11-26/ccc_police_rebuild/model.glb",
+ "recipe": "recipes/vehicles/ccc_police.json",
+ "stage": "review",
+ "verdict": "NEEDS FIXES",
+ "gates": [
+  {
+   "id": "VG01",
+   "name": "size",
+   "status": "PASS",
+   "lessons": [
+    "L-R1"
+   ],
+   "stage": "review",
+   "rows": {
+    "length": {
+     "spec": 5.1,
+     "model": 5.111,
+     "diff": 0.011,
+     "limit": 0.102,
+     "ok": true
+    },
+    "width": {
+     "spec": 2.009,
+     "model": 2.021,
+     "diff": 0.012,
+     "limit": 0.05,
+     "ok": true
+    },
+    "height": {
+     "spec": 1.714,
+     "model": 1.756,
+     "diff": 0.042,
+     "limit": 0.05,
+     "ok": true
+    },
+    "wheel_centre_max_diff_m": 0.0058,
+    "missing_wheels": []
+   },
+   "rule": "overall length, width and height within 2% or 5 cm of the recipe spec; wheel centres within 15 mm"
+  },
+  {
+   "id": "VG02",
+   "name": "one_skin_cab",
+   "status": "PASS",
+   "lessons": [
+    "L-HR1"
+   ],
+   "stage": "review",
+   "belt_z": 1.111,
+   "separate_upper_shells": [],
+   "cab_half_width_above_belt": 0.828,
+   "body_half_width_below_belt": 0.901,
+   "overhang_m": -0.073,
+   "rule": "paint above the belt line belongs to a part that continues below it (one skin), and the cab is not wider than the body under it (<= 1 cm)"
+  },
+  {
+   "id": "VG03",
+   "name": "windshield",
+   "status": "PASS",
+   "lessons": [
+    "L-HR2"
+   ],
+   "stage": "review",
+   "rows": {
+    "style": "curved",
+    "width_m": 1.411,
+    "height_m": 0.43,
+    "symmetry_iou": 0.999,
+    "top_edge_tilt_m": 0.0,
+    "bottom_edge_tilt_m": 0.0,
+    "fill_of_box": 0.854,
+    "width_top_over_bottom": 0.824
+   },
+   "rule": "curved windshield: symmetric (IoU >= 0.95), top and bottom level (<= 1 cm)"
+  },
+  {
+   "id": "VG04",
+   "name": "attached",
+   "status": "PASS",
+   "lessons": [
+    "L-HR3",
+    "L-PR5",
+    "F350-D026"
+   ],
+   "stage": "review",
+   "pieces": 145,
+   "groups": 11,
+   "floating": [],
+   "floating_count": 0,
+   "tiny_loose_under_1cm2": 0,
+   "hidden_floating": [],
+   "warnings": [],
+   "rule": "every visible piece joins the body through touching pieces (gap <= 10 mm); wheels free; interior/chassis/engine gaps are warnings"
+  },
+  {
+   "id": "VG05",
+   "name": "glass_shade",
+   "status": "PASS",
+   "lessons": [
+    "L-HR4"
+   ],
+   "stage": "review",
+   "regions": {
+    "windshield": {
+     "shade": 0.982,
+     "area_m2": 1.083
+    },
+    "side": {
+     "shade": 0.982,
+     "area_m2": 1.967
+    },
+    "rear": {
+     "shade": 0.982,
+     "area_m2": 0.94
+    },
+    "part:glass": {
+     "shade": 0.982,
+     "area_m2": 3.99
+    }
+   },
+   "worst_shade": 0.982,
+   "spread": 0.0,
+   "albedo_luma": {
+    "glass": 0.231
+   },
+   "glass_materials": [
+    {
+     "material": "glass",
+     "alpha": 1,
+     "mode": "OPAQUE",
+     "transmission": 0.0
+    }
+   ],
+   "warnings": [
+    "glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+   ],
+   "rule": "baked shade on every glass region >= 0.85, regions within 0.12 of each other, glass colour not black (luma >= 0.1)"
+  },
+  {
+   "id": "VG06",
+   "name": "interior",
+   "status": "FAIL",
+   "lessons": [
+    "L-HR5"
+   ],
+   "stage": "review",
+   "rays": 300,
+   "hits": {
+    "interior": 0,
+    "body (empty shell)": 277,
+    "nothing": 0,
+    "other part": 23
+   },
+   "interior_fraction": 0.0,
+   "interior_parts_found": false,
+   "seen_through_glass": {
+    "kit_livery_doors": 23
+   },
+   "rule": "at least 25% of looks in through the glass land on an interior part (seats, dash, cabin, steering)"
+  },
+  {
+   "id": "VG07",
+   "name": "clean_skin",
+   "status": "PASS",
+   "lessons": [
+    "L-PR1",
+    "R2",
+    "L-G7-F4"
+   ],
+   "stage": "review",
+   "textures": 0,
+   "textured_materials": [],
+   "paint_edges": 65012,
+   "wrinkle_edges": 1853,
+   "wrinkle_fraction": 0.0285,
+   "rule": "no textures or photo pixels; at most 10% of paint edges fold more than 12 deg (scan wrinkles)"
+  },
+  {
+   "id": "VG08",
+   "name": "palette",
+   "status": "PASS",
+   "lessons": [
+    "L-PR2",
+    "COLOUR-RULE"
+   ],
+   "stage": "review",
+   "scheme": "classic black and white (Edgar 2026-11-26: prefers black and white over navy)",
+   "rows": {
+    "paint_body": {
+     "want": [
+      14,
+      14,
+      16
+     ],
+     "have": [
+      14.0,
+      14.0,
+      16.0
+     ],
+     "delta_e": 0.0,
+     "ok": true
+    },
+    "paint_livery_white": {
+     "want": [
+      235,
+      235,
+      235
+     ],
+     "have": [
+      238.0,
+      239.0,
+      241.0
+     ],
+     "delta_e": 1.7,
+     "ok": true
+    },
+    "part:kit_livery_doors*": {
+     "found": [
+      "kit_livery_doors"
+     ],
+     "ok": true
+    },
+    "part:kit_livery_roof*": {
+     "found": [
+      "kit_livery_roof"
+     ],
+     "ok": true
+    }
+   },
+   "rule": "each livery material within delta-E 10 of the recipe colour; livery parts present"
+  },
+  {
+   "id": "VG09",
+   "name": "legible",
+   "status": "PASS",
+   "lessons": [
+    "L-PR3"
+   ],
+   "stage": "review",
+   "rows": [
+    {
+     "part": "kit_livery_lettering",
+     "kind": "text",
+     "size_m": 0.144,
+     "phone_px": 10.3,
+     "need_px": 8,
+     "ok": 1.0
+    },
+    {
+     "part": "kit_livery_lettering_trunk",
+     "kind": "text",
+     "size_m": 0.126,
+     "phone_px": 8.9,
+     "need_px": 8,
+     "ok": 1.0
+    },
+    {
+     "part": "kit_livery_star",
+     "kind": "badge",
+     "size_m": 0.326,
+     "phone_px": 23.2,
+     "need_px": 18,
+     "ok": 1.0
+    }
+   ],
+   "px_per_m": 71.2,
+   "rule": "on a phone (vehicle length = 360 px) letters at least 8 px tall and badges at least 18 px"
+  },
+  {
+   "id": "VG10",
+   "name": "seated",
+   "status": "PASS",
+   "lessons": [
+    "L-HR3",
+    "L-ACC1",
+    "F350-D005"
+   ],
+   "stage": "review",
+   "rows": [
+    {
+     "part": "mirror_l",
+     "gap_mm": 3.0,
+     "seated_via": null,
+     "sunk_fraction": 0.022,
+     "ok": true
+    },
+    {
+     "part": "mirror_l_glass",
+     "gap_mm": 69.3,
+     "seated_via": "mirror_l",
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "mirror_r",
+     "gap_mm": 0.9,
+     "seated_via": null,
+     "sunk_fraction": 0.019,
+     "ok": true
+    },
+    {
+     "part": "mirror_r_glass",
+     "gap_mm": 69.4,
+     "seated_via": "mirror_r",
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "kit_antennas",
+     "gap_mm": 1.5,
+     "seated_via": null,
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "kit_lightbar",
+     "gap_mm": 1.3,
+     "seated_via": null,
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "kit_lightbar_blue",
+     "gap_mm": 79.1,
+     "seated_via": "kit_lightbar",
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "kit_lightbar_clear",
+     "gap_mm": 79.0,
+     "seated_via": "kit_lightbar",
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "kit_lightbar_red",
+     "gap_mm": 79.3,
+     "seated_via": "kit_lightbar",
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "kit_livery_doors",
+     "gap_mm": 0.1,
+     "seated_via": null,
+     "sunk_fraction": 0.008,
+     "ok": true
+    },
+    {
+     "part": "kit_livery_lettering",
+     "gap_mm": 3.5,
+     "seated_via": null,
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "kit_livery_lettering_trunk",
+     "gap_mm": 0.9,
+     "seated_via": null,
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "kit_livery_roof",
+     "gap_mm": 0.7,
+     "seated_via": null,
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "kit_livery_star",
+     "gap_mm": 3.4,
+     "seated_via": null,
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "kit_livery_star_ring",
+     "gap_mm": 3.2,
+     "seated_via": null,
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "kit_pushbar",
+     "gap_mm": 1.3,
+     "seated_via": null,
+     "sunk_fraction": 0.001,
+     "ok": true
+    },
+    {
+     "part": "kit_pushbar_pads",
+     "gap_mm": 52.4,
+     "seated_via": "kit_pushbar",
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "kit_spotlight",
+     "gap_mm": 3.3,
+     "seated_via": null,
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "kit_spotlight_lens",
+     "gap_mm": 82.9,
+     "seated_via": "kit_spotlight",
+     "sunk_fraction": 0.0,
+     "ok": true
+    }
+   ],
+   "rule": "each mounted part or accessory reaches the body within 5 mm and no more than 5% of it is sunk over 15 mm into the body"
+  },
+  {
+   "id": "VG11",
+   "name": "details",
+   "status": "FAIL",
+   "lessons": [
+    "L-PR4",
+    "L-HR5"
+   ],
+   "stage": "review",
+   "missing": [
+    "interior"
+   ],
+   "found": {
+    "glass": [
+     "glass"
+    ],
+    "head lamps": [
+     "lamp_head",
+     "lamp_head_bezel",
+     "lamp_head_lens"
+    ],
+    "tail lamps": [
+     "lamp_tail",
+     "light_tail"
+    ],
+    "mirrors": [
+     "mirror_l",
+     "mirror_l_glass",
+     "mirror_r",
+     "mirror_r_glass"
+    ],
+    "grille": [
+     "grille",
+     "mech_grille_black"
+    ],
+    "plate": [
+     "plate",
+     "plate_number"
+    ],
+    "door handles": [
+     "door_handles"
+    ],
+    "four wheels": [
+     "wheel_front_l",
+     "wheel_front_r",
+     "wheel_rear_l",
+     "wheel_rear_r"
+    ],
+    "interior": [],
+    "light bar": [
+     "kit_lightbar",
+     "kit_lightbar_blue",
+     "kit_lightbar_clear",
+     "kit_lightbar_red"
+    ],
+    "push bar": [
+     "kit_pushbar",
+     "kit_pushbar_pads"
+    ],
+    "POLICE lettering": [
+     "kit_livery_lettering",
+     "kit_livery_lettering_trunk"
+    ],
+    "door badge": [
+     "kit_livery_star",
+     "kit_livery_star_ring"
+    ]
+   },
+   "rule": "every detail a real vehicle of this type has is present as a part or material"
+  },
+  {
+   "id": "VG12",
+   "name": "proportions",
+   "status": "PASS",
+   "lessons": [
+    "L-PR4",
+    "L-HR1"
+   ],
+   "stage": "review",
+   "type": "sedan",
+   "rows": {
+    "h_over_l": {
+     "range": [
+      0.26,
+      0.34
+     ],
+     "model": 0.319,
+     "ok": 1.0
+    },
+    "w_over_l": {
+     "range": [
+      0.35,
+      0.43
+     ],
+     "model": 0.362,
+     "ok": 1.0
+    },
+    "wb_over_l": {
+     "range": [
+      0.54,
+      0.63
+     ],
+     "model": 0.571,
+     "ok": 1.0
+    },
+    "wheel_d_over_h": {
+     "range": [
+      0.4,
+      0.55
+     ],
+     "model": 0.427,
+     "ok": 1.0
+    }
+   },
+   "rule": "height, width, wheelbase and wheel size ratios inside the range of real vehicles of this type"
+  },
+  {
+   "id": "VG13",
+   "name": "game_lod",
+   "status": "PASS",
+   "lessons": [
+    "R8"
+   ],
+   "stage": "game",
+   "master_tris": 96993,
+   "game_tris": null,
+   "why": null,
+   "rule": "game file under 100000 triangles (the master may be larger if a game LOD exists)"
+  },
+  {
+   "id": "VG14",
+   "name": "symmetry",
+   "status": "PASS",
+   "lessons": [
+    "L-G7-F2"
+   ],
+   "stage": "review",
+   "pairs": [
+    {
+     "pair": [
+      "mirror_l",
+      "mirror_r"
+     ],
+     "mirror_diff_m": 0.0,
+     "ok": true
+    },
+    {
+     "pair": [
+      "wheel_front_l",
+      "wheel_front_r"
+     ],
+     "mirror_diff_m": 0.0,
+     "ok": true
+    },
+    {
+     "pair": [
+      "wheel_rear_l",
+      "wheel_rear_r"
+     ],
+     "mirror_diff_m": 0.0,
+     "ok": true
+    }
+   ],
+   "rule": "left and right parts mirror each other within 1 cm"
+  },
+  {
+   "id": "VG15",
+   "name": "laid_on_shade",
+   "status": "FAIL",
+   "lessons": [
+    "L-HR4",
+    "L-PR7"
+   ],
+   "stage": "review",
+   "rows": [
+    {
+     "part": "kit_livery_doors",
+     "dark_vertex_fraction": 0.217,
+     "mean_shade": 0.862,
+     "ok": false
+    },
+    {
+     "part": "kit_livery_roof",
+     "dark_vertex_fraction": 0.157,
+     "mean_shade": 0.887,
+     "ok": false
+    }
+   ],
+   "rule": "parts laid on the paint (glass, livery panels, lettering, badges): at most 3% of their vertices darker than 0.6 from the shade bake (no speckle, no blacked-out glass)"
+  },
+  {
+   "id": "VG17",
+   "name": "masters",
+   "status": "PASS",
+   "stage": "review",
+   "lessons": [
+    "MASTER-RULE"
+   ],
+   "rows": [
+    {
+     "vehicle": "ccc_hotrod",
+     "glb": "host/public/models/data/ccc_hotrod_v4.glb",
+     "intact": true,
+     "candidate_would_overwrite": false
+    }
+   ],
+   "rule": "approved masters keep their approved sha256; a new build never writes over one"
+  }
+ ],
+ "failed": [
+  "VG06 interior",
+  "VG11 details",
+  "VG15 laid_on_shade"
+ ],
+ "fixes": [
+  "no interior behind the glass: 0% of looks through the glass see an interior",
+  "details are missing: missing: interior",
+  "glass or livery is speckled / darkened by the shade bake: kit_livery_doors 21% dark, kit_livery_roof 15% dark"
+ ],
+ "warnings": [
+  "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+ ],
+ "checklist": [
+  {
+   "question": "Looks like the real vehicle type (shape, stance, cab)",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Details a real one has are there (lamps, mirrors, grille, kit, interior)",
+   "answer": "no",
+   "because": [
+    "details are missing (missing: interior)",
+    "no interior behind the glass (0% of looks through the glass see an interior)"
+   ]
+  },
+  {
+   "question": "Glass reads as glass (not blacked out, not speckled, something behind it)",
+   "answer": "no",
+   "because": [
+    "glass or livery is speckled / darkened by the shade bake (kit_livery_doors 21% dark, kit_livery_roof 15% dark)",
+    "no interior behind the glass (0% of looks through the glass see an interior)"
+   ]
+  },
+  {
+   "question": "Every part is attached and seated (no floating mirrors, no sunk accessories)",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Clean modelled surface (no scan wrinkles, no photo pixels)",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Colours and livery are the recipe default",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Text and badges readable on a phone",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Left and right match",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Game file under 100k triangles",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Workbench serves this exact file; approved masters untouched",
+   "answer": "yes",
+   "because": []
+  }
+ ],
+ "phone_views": "evidence/vehicle_batch/2026-11-26/ccc_police_rebuild/phone_views.jpg",
+ "size_m": [
+  5.057,
+  1.833,
+  1.616
+ ],
+ "seconds": 30.4
+}
