@@ -1,0 +1,738 @@
+# Monster truck, built the hot rod / police car way: clean analytic surfaces sampled densely (no scan noise),
+# one continuous cab-and-front skin with the greenhouse rising out of the shoulder (no cab set on top), and real separate parts:
+# pickup bed and tailgate, glass and black window surround, mirrors on mounts, lamps, grille, bumpers, fender flares,
+# tube frame, four-link suspension with coil-over shocks, axles and differentials, roll cage, huge lugged tyres on deep-dish wheels.
+# Ambient occlusion baked to vertex colour; no textures and no photo pixels; the side stripe is vector geometry (livery).
+#
+# Size and stance: the Cross Country Chaos monster truck the game ships (car-game assets/vehicles/monster.glb = ModelForge
+# host/public/models/data/ccc_monster.glb, 2026-11-24): wheel centres, tyre size, body length, width, belt and roof height measured
+# from that file (recon/monster/README.md). Shape cleaned up, generic pickup, no badges.
+# The roof is a clean flat crown (no roof lamp pods), so the shop's roof scoop and roof light bar seat on it; the driving lamps
+# that sat on the old roof moved to the front bumper.
+#
+# Blender axes: +Y = nose, +Z = up, X = right. Exported Y-up (nose -Z), same frame as the game file.
+# usage: python3 monster_g1.py out.glb [--q=0.8] [--noao]       (--q: sampling density; game LOD0 / Low use smaller values)
+import sys, os, math, json
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', 'sedan'))
+import bpy
+import numpy as np
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+import mfgeom as G
+from mfgeom import P, loft, lathe, xf, rotm, tube, rbox, merge, mirror_x, obj, mat, patch
+
+ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+OUT = [a for a in ARGS if a.endswith('.glb')][0]
+AO = '--noao' not in ARGS
+Q = 1.0
+_qa = [a for a in ARGS if a.startswith('--q=')]
+if _qa: Q = float(_qa[0][4:])
+_qb = [a for a in ARGS if a.startswith('--qbody=')]
+QB = float(_qb[0][8:]) if _qb else Q    # body skin density on its own: the game file keeps the full body (smooth A-pillar feet)
+                                        # and samples wheels, glass and the chassis less densely
+
+# ------------------------------------------------------------------ SPEC (metres), measured from the game truck
+S = dict(
+    name='monster',
+    nose=2.37, tail=-0.64,                                   # cab-and-front skin; the bed is its own part behind it
+    wheel_front=(1.237, 1.731, 0.733), wheel_rear=(1.237, -1.715, 0.733), tyre_r=0.733, tyre_w=0.77, rim_r=0.37,
+    arch_r=0.92, arch_r_rear=0.80,                         # the old truck's rear arches sit lower than the front ones
+    ZT=[(2.40, 1.78), (2.37, 1.83), (2.33, 1.90), (2.26, 1.955), (2.15, 1.985), (1.90, 2.005), (1.50, 2.02), (1.10, 2.03),
+        (0.98, 2.035), (0.50, 2.03), (-0.30, 2.025), (-0.55, 2.02), (-0.64, 2.018), (-0.67, 2.016)],
+    ZB=[(2.40, 1.30), (2.37, 1.28), (2.30, 1.255), (2.10, 1.245), (1.00, 1.235), (-0.50, 1.235), (-0.64, 1.238), (-0.67, 1.24)],
+    HW=[(2.40, 0.74), (2.37, 0.80), (2.33, 0.845), (2.25, 0.87), (2.10, 0.878), (1.00, 0.88), (-0.55, 0.88), (-0.64, 0.88), (-0.67, 0.88)],
+    # greenhouse height above the shoulder: windshield from the cowl (0.98) to the roof, near-upright backlight at the cab back
+    HC=[(1.20, 0.0), (1.03, 0.0), (1.00, 0.002), (0.96, 0.014), (0.92, 0.04), (0.86, 0.09), (0.78, 0.165), (0.70, 0.24), (0.62, 0.31), (0.55, 0.36),
+        (0.48, 0.392), (0.40, 0.405), (0.20, 0.413), (-0.15, 0.418), (-0.33, 0.414), (-0.42, 0.408), (-0.50, 0.40), (-0.58, 0.39),
+        (-0.64, 0.38), (-0.66, 0.37), (-0.69, 0.002), (-0.70, 0.0)],    # cab back: the greenhouse runs to the end, the end plate is the back panel
+    gh_inset=0.10, tumble=0.18, roof_full=0.418,
+    NT=9.0, NB=7.0, ZC=0.5,
+    door_y=(0.90, -0.50), hood_x=0.74, hood_y=(1.00, 2.30),
+    bed=(-0.74, -2.45), bed_top=1.945, bed_bot=1.245, bed_floor=1.44, bed_wall=0.045,
+    paint=(31, 160, 42),         # the game's monster green; the paint shop and the Workbench colour picker recolour paint_body
+)
+if '--spec' in ARGS: S.update(json.load(open(ARGS[ARGS.index('--spec') + 1])))
+
+G.reset(); SC = G.SC
+mat('paint_body', S['paint'], 0.35, 0.22)
+mat('paint_livery_black', (14, 14, 16), 0.0, 0.35)           # side stripe: livery paint, the colour picker leaves it black
+mat('glass', (52, 60, 68), 0.0, 0.05)
+mat('window_trim', (16, 16, 18), 0.0, 0.45)
+mat('satin_black', (24, 24, 26), 0.0, 0.6)
+mat('mech_grille_black', (20, 20, 22), 0.1, 0.55)
+mat('chrome', (235, 237, 240), 1.0, 0.08)
+mat('polished_alu', (205, 208, 212), 1.0, 0.22)
+mat('rubber_tyre', (22, 22, 23), 0.0, 0.88)
+mat('wheel_well_satin', (18, 18, 19), 0.0, 0.75)
+mat('chassis_mech', (30, 30, 32), 0.2, 0.55)
+mat('mech_gunmetal', (70, 72, 76), 0.8, 0.45)
+mat('mech_spring_red', (170, 24, 22), 0.3, 0.4)
+mat('lamp_head_lens', (230, 234, 238), 0.0, 0.05)
+mat('lamp_reflector', (200, 204, 210), 1.0, 0.15)
+mat('light_tail', (190, 14, 18), 0.0, 0.2, emit=(150, 8, 10))
+mat('lamp_amber', (230, 120, 20), 0.0, 0.2)
+mat('lamp_reverse', (225, 228, 232), 0.0, 0.1)
+mat('plate_number', (225, 225, 215), 0.0, 0.5)
+mat('mirror_glass', (170, 180, 190), 1.0, 0.03)
+mat('mech_bed_liner_satin', (26, 26, 28), 0.0, 0.8)     # spray-in bed liner: never takes paint (not a body panel)
+mat('mech_cage_satin', (24, 24, 26), 0.0, 0.6)          # roll cage tubes: chassis, never paint
+mat('mech_flare_satin', (24, 24, 26), 0.0, 0.6)         # bolt-on black plastic fender flares, never paint
+mat('lamp_pod_housing', (24, 24, 26), 0.0, 0.6)         # driving lamp bodies are part of the lamps
+
+AR = lambda y: S['arch_r'] if y > 0 else S['arch_r_rear']
+ZT, ZB, HW, HCp = P(S['ZT']), P(S['ZB']), P(S['HW']), P(S['HC'])
+NT, NB = S['NT'], S['NB']
+Y_WS0 = min(y for y, h in S['HC'] if h == 0 and y > 0)
+Y_BL0 = max(y for y, h in S['HC'] if h == 0 and y < 0)
+
+
+def hc(y):
+    h = float(np.clip(HCp(y), 0.0, S['roof_full'] + 0.02)) if Y_BL0 < y < Y_WS0 else 0.0
+    return h if h > 0.002 else 0.0
+
+
+def low(y, t):
+    zt, zb, w = float(ZT(y)), float(ZB(y)), float(HW(y))
+    zc = zb + (zt - zb) * S['ZC']
+    s, c = np.sin(t), np.cos(t)
+    zs = np.where(s >= 0, zc + (zt - zc) * np.abs(s) ** (2 / NT), zc - (zc - zb) * np.abs(s) ** (2 / NB))
+    wtop, wbot = w - 0.02, w - 0.035
+    ww = np.where(s >= 0, w + (wtop - w) * np.abs(s) ** 3, w + (wbot - w) * np.abs(s) ** 4)
+    n = np.where(s >= 0, NT, NB)
+    return ww * np.sign(c) * np.abs(c) ** (2 / n), zs
+
+
+def cut_t(y):
+    xg = float(HW(y)) - S['gh_inset']
+    t = np.linspace(0, math.pi / 2, 2000); x, _ = low(y, t)
+    return float(np.interp(-xg, -x, t))
+
+
+def upper(y, n_wall, n_cap):
+    tc = cut_t(y); H = hc(y)
+    td = np.linspace(tc, math.pi - tc, n_cap); xd, zd = low(y, td)
+    x0, z0 = xd[0], zd[0]
+    run = x0 * S['tumble'] * H / S['roof_full'] + 2.0 * H * max(0.0, 1 - H / 0.12) ** 2
+    k = (x0 - run) / x0
+    p0 = np.array([x0, z0]); p3 = np.array([x0 * k, z0 + H])
+    d0 = np.array([xd[1] - xd[0], zd[1] - zd[0]]); d0 /= max(np.linalg.norm(d0), 1e-9)
+    d3 = np.array([(xd[1] - xd[0]) * k, zd[1] - zd[0]]); d3 /= max(np.linalg.norm(d3), 1e-9)
+    a = min(0.04, 0.45 * math.hypot(H, run))
+    p1 = p0 + d0 * a; p2 = p3 - d3 * a
+    s = np.linspace(0, 1, n_wall)[:, None]
+    wr = (1 - s) ** 3 * p0 + 3 * (1 - s) ** 2 * s * p1 + 3 * (1 - s) * s ** 2 * p2 + s ** 3 * p3
+    # roof crown: 1.5 cm of camber across the roof (rain runs off, still flat enough for roof gear)
+    xc = xd * k; cam = 0.015 * (H / S['roof_full']) * (1 - (xc / max(abs(xc[0]), 1e-6)) ** 2)
+    cap = np.c_[xc, zd + H + cam]
+    return dict(wall=wr, cap=cap, H=H, k=k, tc=tc)
+
+
+def resample(poly, n, w=0.12, ends=True):
+    """n points along a polyline by arc length plus turning (tight corners get more points)"""
+    keep = np.r_[True, np.linalg.norm(np.diff(poly, axis=0), axis=1) > 1e-7]; poly = poly[keep]
+    seg = np.diff(poly, axis=0); sl = np.linalg.norm(seg, axis=1)
+    cr = seg[:-1, 0] * seg[1:, 1] - seg[:-1, 1] * seg[1:, 0]
+    ang = np.r_[0, np.abs(np.arctan2(cr, np.sum(seg[:-1] * seg[1:], axis=1)))]
+    L = np.r_[0, np.cumsum(sl + w * ang)]
+    q = np.linspace(0, L[-1], n) if ends else np.linspace(0, L[-1], n + 2)[1:-1]
+    return np.c_[np.interp(q, L, poly[:, 0]), np.interp(q, L, poly[:, 1])]
+
+
+def body_section(y, nc):
+    """closed ring CCW seen from the nose: greenhouse (right cut, over the top, left cut), then the lower body from the left
+    cut round the bottom to the right cut. Each half is resampled by arc length plus turning on its own (fixed point counts,
+    so rings line up station to station), and the boxy shoulder corners get enough points on both sides."""
+    tc = cut_t(y); M = nc // 2; nl = nc - M
+    tl = np.linspace(math.pi - tc, 2 * math.pi + tc, 2400)
+    lowp = np.c_[low(y, tl)]
+    lowp = np.c_[low(y, tl)[0], low(y, tl)[1]]
+    u = upper(y, 60, 400); wr = u['wall']; wl = wr[::-1] * [-1, 1]
+    poly = np.r_[wr, u['cap'][1:-1], wl]
+    up = resample(poly, M, 0.20 * min(1.0, u["H"] / 0.12), ends=False)
+    lo = resample(lowp, nl, 0.12, ends=True)
+    R = np.r_[up, lo]
+    return np.c_[R[:, 0], np.full(nc, y), R[:, 1]]
+
+
+def stations():
+    n0, n1 = S['nose'], S['tail']
+    parts = [np.linspace(n1, -0.36, int(12 * QB)), np.linspace(-0.36, 0.40, int(9 * QB)),
+             np.linspace(0.40, Y_WS0 + 0.06, int(36 * QB)), np.linspace(Y_WS0 + 0.06, n0 - 0.16, int(17 * QB)),
+             np.linspace(n0 - 0.16, n0, int(14 * QB)),
+             np.linspace(Y_WS0 - 0.25, Y_WS0 - 0.005, int(24 * QB))]   # windshield pillar feet: dense rings
+    return np.unique(np.round(np.concatenate(parts), 5))
+
+
+def build_body():
+    nc = int(168 * QB) // 4 * 4
+    ys = stations(); rings = [body_section(y, nc) for y in ys]
+    def close(r, sgn, rr=0.06, n=8):
+        # round the end off on a quarter circle of radius rr (each step turns ~11 degrees), then a flat end plate
+        c = r.mean(0); d = c - r; d[:, 1] = 0; L = np.linalg.norm(d, axis=1, keepdims=True); d = d / np.maximum(L, 1e-9)
+        out = [r + d * rr * (1 - math.cos(th)) + [0, sgn * rr * math.sin(th), 0] for th in np.radians(np.linspace(90 / n, 90, n))]
+        out += [c + (out[-1] - c) * kk for kk in (0.75, 0.45, 0.15)]
+        return out
+    def close_nose(r, dy):
+        c = r.mean(0); return [c + (r - c) * kk + [0, dy * (1 - kk) ** 0.6, 0] for kk in (0.97, 0.90, 0.78, 0.60, 0.40, 0.20, 0.06)]
+    def close_round(r, rp, rr=0.035, n=8):
+        """round the end over on circles tangent to the surface: each point leaves along its own longitudinal tangent t and
+        turns towards the centre of the end face (d) on a circle of radius rr, so no ring-to-ring step turns more than a few
+        degrees; then a flat end plate"""
+        c = r.mean(0); t = r - rp; t /= np.maximum(np.linalg.norm(t, axis=1, keepdims=True), 1e-9)
+        d = c - r; d[:, 1] = 0; d /= np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9)
+        nn = d - t * np.sum(d * t, axis=1, keepdims=True); nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-9)
+        Th = np.arccos(np.clip(np.sum(d * t, axis=1), -1, 1))[:, None]
+        out = [r + rr * (np.sin(Th * k / n) * t + (1 - np.cos(Th * k / n)) * nn) for k in range(1, n + 1)]
+        e = out[-1]; ce = e.mean(0)
+        out += [ce + (e - ce) * kk for kk in (0.8, 0.55, 0.3, 0.08)]
+        return out
+    rings = close_round(rings[0], rings[1], 0.06, 12)[::-1] + rings + close_round(rings[-1], rings[-2])
+    V, F = loft(rings, cap0=True, cap1=True)
+    return np.asarray(V), F
+
+
+# ------------------------------------------------------------------ grids on the skin (glass, trim)
+def surf_normals(Gr):
+    du = np.gradient(Gr, axis=1); dv = np.gradient(Gr, axis=0)
+    n = np.cross(du, dv); n /= np.maximum(np.linalg.norm(n, axis=2), 1e-9)[..., None]
+    return n
+
+
+def orient(n, Gr, out):
+    o = out(Gr); s = np.sign(np.sum(n * o, axis=2, keepdims=True)); s[s == 0] = 1
+    return n * s
+
+
+def side_glass_grid(y0, y1, s0, s1, nr, nc, side=1):
+    rows = []
+    for y in np.linspace(y0, y1, nr):
+        w = upper(y, 400, 40)['wall']; L = np.linspace(0, 1, len(w)); ss = np.linspace(s0, s1, nc)
+        rows.append(np.c_[np.interp(ss, L, w[:, 0]) * side, np.full(nc, y), np.interp(ss, L, w[:, 1])])
+    return np.array(rows)
+
+
+def cap_grid(y0, y1, xin, nr, nc):
+    rows = []
+    for y in np.linspace(y0, y1, nr):
+        c = upper(y, 40, 600)['cap']; e = c[0, 0] - xin; xs = np.linspace(e, -e, nc)
+        rows.append(np.c_[xs, np.full(nc, y), np.interp(-xs, -c[:, 0], c[:, 1])])
+    return np.array(rows)
+
+
+def laid(Gr, off, out, thick=0.0):
+    n = orient(surf_normals(Gr), Gr, out)
+    return patch(Gr + n * off, thick, n)
+
+
+OUT_SIDE = lambda Gr: np.dstack([np.sign(Gr[..., 0]), np.zeros(Gr.shape[:2]), np.zeros(Gr.shape[:2])])
+OUT_UP = lambda Gr: np.dstack([np.zeros(Gr.shape[:2]), np.zeros(Gr.shape[:2]), np.ones(Gr.shape[:2])])
+OUT_BACK = lambda Gr: np.dstack([np.zeros(Gr.shape[:2]), -np.ones(Gr.shape[:2]), np.zeros(Gr.shape[:2])])
+
+
+def y_where_h(h, front=True):
+    ys = np.linspace(0.0, Y_WS0, 3000) if front else np.linspace(Y_BL0, 0.0, 3000)
+    hs = np.array([hc(y) for y in ys])
+    return float(np.interp(h, hs[::-1], ys[::-1])) if front else float(np.interp(h, hs, ys))
+
+
+def build_glass():
+    trim, glass = [], []
+    yA = y_where_h(0.15, True); yC = S['tail'] + 0.09      # side window ends 9 cm ahead of the cab back
+    nr = max(8, int(30 * Q)); nc = max(6, int(12 * Q))
+    for side in (1, -1):
+        trim.append(laid(side_glass_grid(yA + 0.02, yC - 0.01, 0.04, 0.95, nr, nc, side), 0.0025, OUT_SIDE))
+        glass.append(laid(side_glass_grid(yA - 0.01, yC + 0.035, 0.08, 0.915, nr, nc, side), 0.0045, OUT_SIDE))
+    yt = y_where_h(S['roof_full'] - 0.03, True); yb = y_where_h(0.012, True)
+    trim.append(laid(cap_grid(yt + 0.03, yb - 0.005, 0.04, int(36 * Q), int(36 * Q)), 0.0025, OUT_UP))
+    glass.append(laid(cap_grid(yt, yb + 0.02, 0.07, int(36 * Q), int(36 * Q)), 0.0045, OUT_UP))
+    # backlight: on the near-upright cab back, between the C-pillars
+    zr = float(ZT(S['tail'])) + 0.37      # roof edge at the cab back
+    trim.append(face_patch(-0.60, 0.60, 2.10, zr - 0.035, 0.0025, int(28 * Q), int(10 * Q), rear=True, rc=0.04))
+    glass.append(face_patch(-0.56, 0.56, 2.125, zr - 0.06, 0.0045, int(28 * Q), int(10 * Q), rear=True, rc=0.03))
+    return merge(*trim), merge(*glass)
+
+
+BVH = None
+def hit(p, d):
+    loc, nrm, _, _ = BVH.ray_cast(Vector(tuple(map(float, p))), Vector(tuple(map(float, d))))
+    if loc is None: return None, None
+    n = np.array(nrm); n = n if np.dot(n, d) < 0 else -n
+    return np.array(loc), n
+
+
+def ray_grid(us, vs, f, d, off):
+    Gr = np.zeros((len(vs), len(us), 3)); Nn = np.zeros_like(Gr)
+    for i, v in enumerate(vs):
+        for j, u in enumerate(us):
+            p, n = hit(f(u, v), d)
+            if p is None: p, n = np.array(f(u, v)), -np.asarray(d, float)
+            Gr[i, j] = p + n * off; Nn[i, j] = n
+    return Gr, Nn
+
+
+def face_patch(x0, x1, z0, z1, off, nx=16, nz=8, thick=0.0, rear=False, rc=0.0, y_from=None):
+    yy = (4.0 if not rear else -4.0) if y_from is None else y_from
+    d = (0, -1, 0) if not rear else (0, 1, 0)
+    us = np.linspace(x0, x1, nx); vs = np.linspace(z0, z1, nz)
+    def f(u, v):
+        if rc:
+            cx = min(max(u, x0 + rc), x1 - rc); cz = min(max(v, z0 + rc), z1 - rc); dx, dz = u - cx, v - cz; L = math.hypot(dx, dz)
+            if L > rc: u, v = cx + dx * rc / L, cz + dz * rc / L
+        return (u, yy, v)
+    Gr, Nn = ray_grid(us, vs, f, d, off)
+    if rear: Gr = Gr[:, ::-1]; Nn = Nn[:, ::-1]
+    return patch(Gr, thick, Nn)
+
+
+def surf_line(pts, d, off, r):
+    path = []
+    pts = list(pts); pts = pts[::2] + ([pts[-1]] if len(pts) % 2 == 0 else [])
+    for p in pts:
+        q, n = hit(p, d)
+        if q is not None: path.append(q + n * off)
+    path = np.array(path)
+    k = np.ones(5) / 5
+    for c in range(3): path[2:-2, c] = np.convolve(path[:, c], k, 'valid')
+    return tube(path, r, 4, cap=False)
+
+
+def zbelt(y): return upper(y, 60, 60)['wall'][0, 1]
+
+
+def build_shut_lines():
+    lines = []; r, off = 0.0028, 0.0012
+    yf, yr = S['door_y']; zsill = 1.31
+    for s in (1, -1):
+        X = 3.0 * s; d = (-s, 0, 0)
+        for y in (yf, yr):
+            lines.append(surf_line([(X, y, z) for z in np.linspace(zbelt(y) - 0.02, zsill, 40)], d, off, r))
+        lines.append(surf_line([(X, y, zsill) for y in np.linspace(yf, yr, 90)], d, off, r))
+    hx = S['hood_x']; y0, y1 = S['hood_y']
+    lines.append(surf_line([(x, y0, 3.0) for x in np.linspace(-hx, hx, 80)], (0, 0, -1), off, r))
+    for s in (1, -1):
+        lines.append(surf_line([(s * hx, y, 3.0) for y in np.linspace(y0, y1, 80)], (0, 0, -1), off, r))
+    lines.append(surf_line([(x, 4.0, 1.86) for x in np.linspace(-hx + 0.02, hx - 0.02, 80)], (0, -1, 0), off, r))
+    return merge(*lines)
+
+
+def build_handles():
+    out = []; yr = S['door_y'][1]
+    for s in (1, -1):
+        p, n = hit((3.0 * s, yr + 0.16, 1.80), (-s, 0, 0))
+        V, F = rbox((0, 0, 0), (0.03, 0.17, 0.035), 0.012, 4); out.append((V + p + n * 0.01, F))
+    return merge(*out)
+
+
+def build_mirrors():
+    """big truck mirrors: foot on the door skin under the front corner of the window (7 mm into the skin), two arms out,
+    tall housing, glass on its back face"""
+    parts = []; y_m = S['door_y'][0] - 0.09
+    for s in (1, -1):
+        z = zbelt(y_m) - 0.05
+        p, n = hit((3.0 * s, y_m, z), (-s, 0, 0))
+        foot = rbox((0, 0, 0), (0.03, 0.12, 0.08), 0.012, 4); foot = (foot[0] + p + n * 0.008, foot[1])
+        hc_ = p + n * 0.15 + [0, -0.02, 0.06]
+        arm1 = tube([p + n * 0.012 + [0, 0, 0.02], p + n * 0.10 + [0, 0, 0.06], hc_ - n * 0.055 + [0, 0, -0.06]], 0.013, 10)
+        arm2 = tube([p + n * 0.012 + [0, 0, -0.02], p + n * 0.12 + [0, 0, -0.01], hc_ - n * 0.055 + [0, 0, -0.10]], 0.011, 10)
+        head = rbox((0, 0, 0), (0.15, 0.08, 0.24), 0.03, 6); head = (head[0] + hc_, head[1])
+        gl = rbox((0, 0, 0), (0.13, 0.006, 0.215), 0.026, 4); gl = (gl[0] + hc_ + [0, -0.0415, 0], gl[1])
+        parts.append((s, [foot, arm1, arm2, head], gl))
+    return parts
+
+
+def build_front():
+    """grille (black insert in a chrome surround) between square headlamps; turn lamps under them; all on the nose face"""
+    sur, grille, bars, lens, refl, amber = [], [], [], [], [], []
+    sur.append(face_patch(-0.46, 0.46, 1.48, 1.80, 0.004, 30, 10, 0.006, rc=0.03))
+    grille.append(face_patch(-0.43, 0.43, 1.505, 1.775, 0.008, 30, 10, 0.006, rc=0.02))
+    for z in np.linspace(1.54, 1.74, 5):
+        pts = []
+        for x in np.linspace(-0.42, 0.42, 30):
+            p, n = hit((x, 4.0, z), (0, -1, 0)); pts.append(p + n * 0.014)
+        bars.append(tube(pts, 0.007, 6))
+    for s in (1, -1):
+        xa, xb = sorted((s * 0.49, s * 0.76))
+        refl.append(face_patch(xa, xb, 1.58, 1.79, 0.0035, 16, 10, 0.004, rc=0.025))
+        lens.append(face_patch(xa + 0.012, xb - 0.012, 1.592, 1.778, 0.008, 16, 10, rc=0.02))
+        amber.append(face_patch(*sorted((s * 0.52, s * 0.73)), 1.47, 1.545, 0.006, 10, 5, rc=0.015))
+    return merge(*sur), merge(*grille), merge(*bars), merge(*lens), merge(*refl), merge(*amber)
+
+
+def build_bumpers():
+    """steel bumpers on brackets to the frame rails (bumpers stand 3 cm clear of the paint)"""
+    yF = S['nose'] + 0.06; yR = S['bed'][1] - 0.045
+    fb = rbox((0, yF, 1.20), (1.62, 0.10, 0.17), 0.035, 6)
+    rb = rbox((0, yR, 1.18), (1.62, 0.08, 0.15), 0.03, 6)
+    step = rbox((0, yR, 1.262), (0.50, 0.07, 0.012), 0.004, 4)
+    br = []
+    for x in (-0.47, 0.47):
+        br.append(rbox((x, (2.24 + yF) / 2, 1.10), (0.07, yF - 2.24 + 0.02, 0.07), 0.01, 3))
+        br.append(rbox((x, (-2.32 + yR) / 2, 1.10), (0.07, -2.32 - yR + 0.02, 0.07), 0.01, 3))
+    return merge(fb, rb), merge(*br), step
+
+
+def build_pods():
+    """four round driving lamps standing on the front bumper (they sat on the roof of the old truck)"""
+    yF = S['nose'] + 0.08; hous, lens = [], []
+    for x in (-0.62, -0.36, 0.36, 0.62):
+        post = tube([(x, yF - 0.02, 1.28), (x, yF - 0.02, 1.335)], 0.012, 8)
+        V, F = lathe([(0.0, -0.07), (0.05, -0.068), (0.075, -0.035), (0.08, 0.02), (0.074, 0.03)], 20, 'y')
+        hous.append(post); hous.append((xf(V, None, (x, yF, 1.40)), F))
+        V, F = lathe([(0.074, 0.03), (0.04, 0.038), (0.0, 0.04)], 20, 'y')
+        lens.append((xf(V, None, (x, yF, 1.40)), F))
+    return merge(*hous), merge(*lens)
+
+
+# ------------------------------------------------------------------ pickup bed (its own part, 4 cm behind the cab)
+def build_bed():
+    y0, y1 = S['bed']; zb, zt, zf, t = S['bed_bot'], S['bed_top'], S['bed_floor'], S['bed_wall']; hw = 0.88
+    n = max(4, int(6 * Q))
+    outer = rbox((0, (y0 + y1) / 2, (zb + zt) / 2), (2 * hw, y0 - y1, zt - zb), 0.035, n)
+    inner = rbox((0, (y0 + y1) / 2, (zf + zt + 0.3) / 2), (2 * (hw - t), y0 - y1 - 2 * t, zt + 0.3 - zf), 0.02, 4)
+    return outer, inner
+
+
+def build_tubs():
+    """wheel tubs inside the bed over the rear wheels: an arched shell 3 cm thick from the bed floor up, inner side wall to
+    the bed side, so the arch cut in the bed floor is closed (no hole into the wheel well)"""
+    x, y, z = S['wheel_rear']; R = AR(y); t = 0.03; out = []
+    zf = S['bed_floor'] - 0.01
+    a0 = math.asin(max(-1, min(1, (zf - z) / (R + t))))
+    for s in (1, -1):
+        xa, xb = s * 0.58, s * (0.88 - S['bed_wall'] + 0.008)
+        rings = []
+        for a in np.linspace(a0, math.pi - a0, int(40 * Q) + 8):
+            ca, sa = math.cos(a), math.sin(a)
+            ri = R - 0.002; ro = R + t
+            rings.append([(xa, y + ri * ca, z + ri * sa), (xa, y + ro * ca, z + ro * sa), (xb, y + ro * ca, z + ro * sa), (xb, y + ri * ca, z + ri * sa)])
+        V, F = loft(rings, cap0=True, cap1=True)
+        if s < 0: F = [tuple(reversed(f)) for f in F]
+        out.append((V, F))
+    return merge(*out)
+
+
+def build_bed_parts():
+    y0, y1 = S['bed']; zt = S['bed_top']; out = []
+    tail, rev, plate = [], [], []
+    for s in (1, -1):          # vertical tail lamps on the bed's rear corners
+        x0_, x1_ = sorted((s * 0.70, s * 0.86))
+        tail.append(face_patch(x0_, x1_, 1.55, 1.86, 0.006, 8, 14, 0.008, rear=True, rc=0.02))
+        rev.append(face_patch(x0_ + 0.015, x1_ - 0.015, 1.48, 1.535, 0.006, 6, 4, 0.006, rear=True, rc=0.01))
+    yR = S['bed'][1] - 0.045
+    plate.append(rbox((0, yR - 0.042, 1.18), (0.32, 0.006, 0.12), 0.006, 3))
+    return merge(*tail), merge(*rev), merge(*plate)
+
+
+def build_tailgate_line():
+    r, off = 0.0028, 0.0012; y1 = S['bed'][1]; zt = S['bed_top']
+    out = [surf_line([(x, -4.0, zt - 0.03) for x in np.linspace(-0.66, 0.66, 60)], (0, 1, 0), off, r),
+           surf_line([(x, -4.0, 1.30) for x in np.linspace(-0.66, 0.66, 60)], (0, 1, 0), off, r)]
+    for s in (1, -1):
+        out.append(surf_line([(s * 0.66, -4.0, z) for z in np.linspace(1.30, zt - 0.03, 40)], (0, 1, 0), off, r))
+    hp, hn = hit((0.0, -4.0, zt - 0.12), (0, 1, 0))
+    handle = rbox((0, 0, 0), (0.20, 0.03, 0.05), 0.012, 4)
+    return merge(*out), (handle[0] + hp + hn * 0.008, handle[1])
+
+
+# ------------------------------------------------------------------ fender flares: black flares round every arch, on the body and bed
+def build_flares():
+    out = []
+    for (x, y, z) in (S['wheel_front'], S['wheel_rear']):
+        R = AR(y)
+        for s in (1, -1):
+            pts = []
+            for a in np.linspace(0, math.pi, int(70 * Q) + 10):
+                py, pz = y + R * math.cos(a), z + R * math.sin(a)
+                if pz < 1.26: continue
+                if py > S['nose'] - 0.02 or py < S['bed'][1] + 0.02: continue
+                pts.append((py, pz, a))
+            # flare cross-section: a band 9 cm wide around the arch edge, standing 9 cm out from the skin, sunk 5 mm into it
+            rows = []
+            for py, pz, a in pts:
+                q, nn = hit((3.0 * s, py + 0.0, pz + 0.045 * math.sin(a)), (-s, 0, 0))
+                xs_ = abs(q[0]) if q is not None else 0.88
+                rad = np.array([0, math.cos(a), math.sin(a)])
+                inn = np.array([s * (xs_ - 0.005), py, pz]) - rad * 0.0
+                ring = [inn + rad * 0.09, inn + rad * 0.09 + [s * 0.05, 0, 0], inn + rad * 0.03 + [s * 0.10, 0, 0],
+                        inn + rad * -0.01 + [s * 0.10, 0, 0], inn + rad * -0.01 + [s * 0.0, 0, 0]]
+                rows.append(ring)
+            if len(rows) < 3: continue
+            V, F = loft(rows, cap0=True, cap1=True)
+            if s < 0: F = [tuple(reversed(f)) for f in F]
+            out.append((V, F))
+    return merge(*out)
+
+
+# ------------------------------------------------------------------ side stripe (vector livery): black sweep along the belt
+def build_stripe():
+    out = []
+    for s in (1, -1):
+        ys = np.linspace(2.20, S['tail'] + 0.02, int(70 * Q) + 10)
+        Gr = np.zeros((len(ys), 5, 3))
+        for i, y in enumerate(ys):
+            zt = min(zbelt(y), float(ZT(y))) - 0.07
+            for j, z in enumerate(np.linspace(zt - 0.075, zt, 5)):
+                p, n = hit((3.0 * s, y, z), (-s, 0, 0))
+                Gr[i, j] = p + n * 0.002
+        V, F = patch(Gr)
+        if s > 0: F = [tuple(reversed(f)) for f in F]
+        out.append((V, F))
+        ys = np.linspace(S['bed'][0] - 0.03, S['bed'][1] + 0.05, int(50 * Q) + 8)
+        Gr = np.zeros((len(ys), 5, 3))
+        for i, y in enumerate(ys):
+            for j, z in enumerate(np.linspace(S['bed_top'] - 0.145, S['bed_top'] - 0.07, 5)):
+                p, n = hit((3.0 * s, y, z), (-s, 0, 0))
+                Gr[i, j] = p + n * 0.002
+        V, F = patch(Gr)
+        if s > 0: F = [tuple(reversed(f)) for f in F]
+        out.append((V, F))
+    return merge(*out)
+
+
+# ------------------------------------------------------------------ chassis: frame, suspension, axles, drivetrain, roll cage
+def build_chassis():
+    fr, mech, shocks, springs, chrome_ = [], [], [], [], []
+    wf, wr = S['wheel_front'], S['wheel_rear']
+    zfr = 0.95
+    for x in (-0.48, 0.48):                                      # frame rails (box tube)
+        fr.append(rbox((x, 0.0, zfr), (0.10, 4.66, 0.17), 0.015, 4))
+    for y in (2.15, 1.20, 0.25, -0.85, -1.70, -2.25):            # crossmembers
+        fr.append(rbox((0, y, zfr), (0.90, 0.09, 0.10), 0.012, 3))
+    for x in (-0.48, 0.48):                                      # body and bed mounts, frame top to the body floor
+        for y in (1.95, 0.75, -0.40, -1.00, -2.05):
+            fr.append(rbox((x, y, (zfr + 0.08 + 1.255) / 2), (0.07, 0.07, 1.255 - zfr - 0.08 + 0.02), 0.01, 3))
+    for (x, y, z) in (wf, wr):
+        mech.append(tube([(-x + 0.08, y, z), (x - 0.08, y, z)], 0.065, 14))            # axle tube into the hubs
+        V, F = lathe([(0.0, -0.17), (0.11, -0.16), (0.17, -0.09), (0.19, 0.0), (0.17, 0.09), (0.11, 0.15), (0.0, 0.16)], 18, 'y')
+        mech.append((xf(V, None, (0.12, y, z)), F))                                     # differential
+        for s in (1, -1):
+            mech.append(lathe([(0.0, x - 0.30), (0.11, x - 0.30), (0.11, x - 0.22), (0.0, x - 0.22)], 16, 'x'))   # hub carrier
+            mech[-1] = (mech[-1][0] * [s, 1, 1] + [0, y, z], mech[-1][1] if s > 0 else [tuple(reversed(f)) for f in mech[-1][1]])
+            sgn = 1 if y > 0 else -1
+            for dz in (-0.10, 0.12):                                                     # four-link bars, axle to frame
+                fr.append(tube([(s * 0.62, y, z + dz), (s * 0.50, y - sgn * 0.95, zfr - 0.02 + dz * 0.3)], 0.032, 10))
+            for dy in (-0.17, 0.17):                                                     # two coil-over shocks per wheel
+                b = np.array([s * 0.80, y + dy, z + 0.08]); t = np.array([s * 0.66, y + dy * 1.2, 1.215])
+                d = (t - b) / np.linalg.norm(t - b); L = np.linalg.norm(t - b)
+                shocks.append(tube([b, b + d * 0.55 * L], 0.042, 12))
+                chrome_.append(tube([b + d * 0.5 * L, t], 0.018, 8))
+                ax = d; perp = np.cross(ax, [1, 0, 0]); perp /= np.linalg.norm(perp); bi = np.cross(ax, perp)
+                hel = [b + d * (0.18 + 0.68 * k / (int(80 * Q) + 20)) * L + 0.07 * (math.cos(k * 0.42 * 120 / (int(80 * Q) + 20)) * perp + math.sin(k * 0.42 * 120 / (int(80 * Q) + 20)) * bi) for k in range(int(80 * Q) + 21)]
+                springs.append(tube(hel, 0.011, 4, cap=True))
+                fr.append(rbox(t + [0, 0, 0.015], (0.10, 0.10, 0.05), 0.01, 3))           # upper mount under the body floor
+            # shock tower plate on the frame rail, under the upper mounts
+            fr.append(rbox((s * 0.53, y, (zfr + 1.235) / 2), (0.10, 0.46, 1.235 - zfr), 0.015, 3))
+    # lower chassis rails (tube chassis): from behind the front axle down under the belly and up in front of the rear axle,
+    # tied to the main rails by uprights
+    for s in (1, -1):
+        x_ = s * 0.50
+        fr.append(tube([(x_, 1.10, zfr - 0.06), (x_, 0.85, 0.66), (x_, 0.55, 0.60), (x_, -0.55, 0.60), (x_, -0.85, 0.66), (x_, -1.10, zfr - 0.06)], 0.045, 12))
+        for y_ in (0.55, 0.0, -0.55):
+            fr.append(tube([(x_, y_, 0.62), (x_, y_, zfr - 0.06)], 0.035, 10))
+    for y_ in (0.55, -0.55):
+        fr.append(tube([(-0.50, y_, 0.60), (0.50, y_, 0.60)], 0.035, 10))
+    mech.append(rbox((0, 0.35, 1.02), (0.36, 0.60, 0.26), 0.05, 4))                         # transmission and transfer case
+    mech.append(tube([(0.12, 0.10, 1.00), (0.12, wf[1] - 0.17, wf[2] + 0.02)], 0.04, 10))  # driveshafts
+    mech.append(tube([(0.12, 0.05, 1.00), (0.12, wr[1] + 0.17, wr[2] + 0.02)], 0.045, 10))
+    mech.append(tube([(-0.95, wf[1] + 0.22, wf[2] + 0.05), (0.95, wf[1] + 0.22, wf[2] + 0.05)], 0.022, 10))   # tie rod
+    return merge(*fr), merge(*mech), merge(*shocks), merge(*springs), merge(*chrome_)
+
+
+def build_cage():
+    """roll cage: main hoop behind the cab standing on the bed floor, X brace in it, two bars back to the tailgate corners
+    (stays under the roof line, so the roof keeps the highest crown for roof gear)"""
+    yH = S['bed'][0] - 0.09; zf = S['bed_floor']; ztop = 2.33; xL = 0.70; r = 0.038
+    def bend(a, b, c, n=8):
+        out = []
+        for t in np.linspace(0, 1, n): out.append((1 - t) ** 2 * np.array(a) + 2 * (1 - t) * t * np.array(b) + t ** 2 * np.array(c))
+        return out
+    hoop = [np.array((-xL, yH, zf - 0.01))] + bend((-xL, yH, ztop - 0.14), (-xL, yH, ztop), (-xL + 0.14, yH, ztop)) + \
+        bend((xL - 0.14, yH, ztop), (xL, yH, ztop), (xL, yH, ztop - 0.14)) + [np.array((xL, yH, zf - 0.01))]
+    bars = [tube(hoop, r, 12)]
+    bars.append(tube([(-xL + 0.03, yH, zf + 0.25), (xL - 0.03, yH, ztop - 0.05)], r * 0.85, 10))
+    bars.append(tube([(xL - 0.03, yH, zf + 0.25), (-xL + 0.03, yH, ztop - 0.05)], r * 0.85, 10))
+    yT = S['bed'][1] + 0.10
+    for s in (1, -1):
+        bars.append(tube([(s * (xL - 0.01), yH - 0.02, ztop - 0.06), (s * 0.80, yT, S['bed_top'] - 0.005)], r, 12))
+    plates = [rbox((s * xL, yH, zf + 0.004), (0.12, 0.12, 0.012), 0.004, 3) for s in (1, -1)]
+    plates += [rbox((s * 0.80, yT, S['bed_top'] + 0.004), (0.08, 0.12, 0.012), 0.004, 3) for s in (1, -1)]
+    return merge(*bars), merge(*plates)
+
+
+def box(c, size):
+    """plain box (12 triangles): small dark pockets that need no rounding"""
+    h = np.asarray(size, float) / 2
+    V = np.array([[sx, sy, sz] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)], float) * h + np.asarray(c)
+    F = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    return V, F
+
+
+# ------------------------------------------------------------------ wheels: lugged tyre on a polished deep-dish beadlock wheel
+def wheel(side):
+    R, W, rr = S['tyre_r'], S['tyre_w'], S['rim_r']
+    lug = 0.05; Rc = R - lug; seg = int(56 * Q) // 2 * 2
+    prof = []
+    for t in np.linspace(0, 1, 8):     # inner sidewall (bulging), crown, outer sidewall
+        prof.append((rr + 0.02 + (Rc - 0.05 - rr - 0.02) * t, -W / 2 * (0.86 + 0.13 * math.sin(t * math.pi * 0.9))))
+    for a in np.linspace(0, math.pi / 2, 5)[1:]: prof.append((Rc - 0.05 + 0.05 * math.sin(a), -(W / 2 - 0.05) - 0.05 * math.cos(a)))
+    for x in np.linspace(-(W / 2 - 0.05), W / 2 - 0.05, 6): prof.append((Rc, x))
+    for a in np.linspace(0, math.pi / 2, 5)[1:]: prof.append((Rc - 0.05 + 0.05 * math.cos(a), (W / 2 - 0.05) + 0.05 * math.sin(a)))
+    for t in np.linspace(0, 1, 8)[1:]:
+        prof.append((Rc - 0.05 - (Rc - 0.05 - rr - 0.02) * t, W / 2 * (0.86 + 0.13 * math.sin((1 - t) * math.pi * 0.9))))
+    tyre = lathe(prof, seg, 'x')
+    # chevron lugs: two staggered rows, each lug runs from near the centre line over the shoulder onto the sidewall
+    lugs = []; NL = 18
+    for k in range(NL):
+        for row in (1, -1):
+            a0 = 2 * math.pi * (k + (0.5 if row < 0 else 0)) / NL
+            xs = [row * 0.03, row * 0.18, row * 0.33, row * (W / 2 + 0.005)]
+            rads = [R, R, R - 0.01, R - 0.09]
+            base = [Rc - 0.01, Rc - 0.01, Rc - 0.02, Rc - 0.11]
+            sw = [0.0, 0.10, 0.20, 0.26]      # chevron sweep: angle offset grows away from the centre line
+            hw = 0.045
+            V = []
+            for xx, ro, ri, ds in zip(xs, rads, base, sw):
+                a = a0 + ds * 0.8 / R
+                for (rad_, da) in ((ro, -hw), (ro, hw), (ri, hw), (ri, -hw)):
+                    aa = a + da / R
+                    V.append((xx, rad_ * math.cos(aa), rad_ * math.sin(aa)))
+            F = []
+            for i in range(3):
+                o, p = 4 * i, 4 * (i + 1)
+                for j in range(4):
+                    j1 = (j + 1) % 4
+                    F.append((o + j, o + j1, p + j1, p + j) if row > 0 else (o + j, p + j, p + j1, o + j1))
+            F.append((0, 3, 2, 1) if row > 0 else (0, 1, 2, 3)); F.append((12, 13, 14, 15) if row > 0 else (12, 15, 14, 13))
+            lugs.append((np.array(V), F))
+    f = W / 2 * 0.35
+    rim = lathe([(rr - 0.03, -W / 2 * 0.86), (rr + 0.01, -W / 2 * 0.84), (rr + 0.012, -W / 2 * 0.74), (rr - 0.01, -W / 2 * 0.70),
+                 (rr - 0.01, W / 2 * 0.70), (rr + 0.03, W / 2 * 0.76), (rr + 0.035, W / 2 * 0.86), (rr + 0.01, W / 2 * 0.88),
+                 (rr - 0.02, W / 2 * 0.84), (rr - 0.04, f + 0.02), (rr * 0.66, f), (rr * 0.50, f + 0.012), (0.0, f + 0.012)], seg, 'x')
+    pockets = []
+    for k in range(8):
+        a = (k + 0.5) * 2 * math.pi / 8
+        V, F = box((0, 0, 0), (0.012, 0.075, 0.10))
+        pockets.append((xf(V, rotm('X', a + math.pi / 2), (f + 0.006, rr * 0.58 * math.cos(a), rr * 0.58 * math.sin(a))), F))
+    cap = lathe([(0.0, f + 0.09), (0.05, f + 0.085), (0.085, f + 0.06), (0.095, f + 0.015), (0.0, f + 0.015)], 24, 'x')
+    nuts, bolts = [], []
+    for k in range(8):
+        a = k * 2 * math.pi / 8
+        V, F = lathe([(0.0, 0), (0.016, 0), (0.016, 0.028), (0.0, 0.032)], 8, 'x')
+        nuts.append((xf(V, None, (f + 0.012, 0.15 * math.cos(a), 0.15 * math.sin(a))), F))
+    ring = lathe([(rr - 0.005, W / 2 * 0.86), (rr + 0.055, W / 2 * 0.86), (rr + 0.055, W / 2 * 0.90), (rr - 0.005, W / 2 * 0.90)], seg, 'x')
+    for k in range(int(16 * min(1, Q + 0.2))):                                           # beadlock ring bolts
+        a = k * 2 * math.pi / int(16 * min(1, Q + 0.2))
+        V, F = lathe([(0.0, 0), (0.009, 0), (0.009, 0.012), (0.0, 0.014)], 6, 'x')
+        bolts.append((xf(V, None, (W / 2 * 0.90, (rr + 0.025) * math.cos(a), (rr + 0.025) * math.sin(a))), F))
+    back = lathe([(0.0, -W / 2 * 0.2), (rr - 0.02, -W / 2 * 0.2), (rr - 0.02, -W / 2 * 0.26), (0.0, -W / 2 * 0.26)], seg, 'x')
+    parts = [tyre, merge(*lugs), rim, merge(*pockets), merge(cap, *nuts), merge(ring, *bolts), back]
+    if side < 0: parts = [mirror_x(*p) for p in parts]
+    V, F = merge(*parts)
+    mi = sum(([k] * len(p[1]) for k, p in enumerate(parts)), [])
+    return V, F, mi
+
+
+# ------------------------------------------------------------------ assemble
+def add(name, VF, m, parent, sharp=None):
+    return obj(name, VF[0], VF[1], [m], parent=parent, sharp=sharp)
+
+
+def boolean(o, cutter, op='DIFFERENCE'):
+    m = o.modifiers.new('b', 'BOOLEAN'); m.operation = op; m.solver = 'EXACT'; m.object = cutter; m.material_mode = 'TRANSFER'
+    with bpy.context.temp_override(object=o, active_object=o): bpy.ops.object.modifier_apply(modifier=m.name)
+
+
+def arch_cut(o, wheels):
+    for (x, y, z) in wheels:
+        for s_ in (-1, 1):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=int(96 * max(Q, 0.6)), radius=AR(y), depth=0.70, location=(s_ * 0.95, y, z), rotation=(0, math.pi / 2, 0))
+            c = bpy.context.active_object; c.data.materials.append(G.MATS['wheel_well_satin'])
+            boolean(o, c); bpy.data.objects.remove(c)
+    with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o]): bpy.ops.object.shade_auto_smooth(angle=math.radians(40))
+
+
+root = bpy.data.objects.new(S['name'], None); G.COLL.objects.link(root)
+body = bpy.data.objects.new('body', None); G.COLL.objects.link(body); body.parent = root
+
+V, F = build_body()
+shell = obj('body_shell', V, F, ['paint_body'], parent=body)
+import bmesh
+_bm = bmesh.new(); _bm.from_mesh(shell.data)
+bmesh.ops.triangulate(_bm, faces=_bm.faces[:], quad_method='BEAUTY')   # split each quad along the flatter diagonal
+_bm.to_mesh(shell.data); _bm.free(); shell.data.update()
+arch_cut(shell, [S['wheel_front']])
+
+ob, ib = build_bed()
+bed = add('bed', ob, 'paint_body', body)
+inner = obj('bed_inner', ib[0], ib[1], ['mech_bed_liner_satin'], smooth=False)
+boolean(bed, inner); bpy.data.objects.remove(inner)
+arch_cut(bed, [S['wheel_rear']])
+G.drop_loose(bed)
+G.TRIS['bed'] = len(bed.data.polygons)
+
+
+def bvh_of(objs):
+    VV, FF, o_ = [], [], 0
+    for ob_ in objs:
+        me = ob_.data; me.calc_loop_triangles()
+        VV.append(np.array([v.co[:] for v in me.vertices])); FF += [tuple(i + o_ for i in t.vertices) for t in me.loop_triangles]; o_ += len(me.vertices)
+    VV = np.vstack(VV)
+    return BVHTree.FromPolygons([tuple(map(float, v)) for v in VV], FF)
+
+
+BVH = bvh_of([shell])
+trim, glass = build_glass()
+add('window_trim', trim, 'window_trim', body, sharp=60); add('glass', glass, 'glass', body)
+add('shut_lines', build_shut_lines(), 'satin_black', body)
+add('door_handles', build_handles(), 'satin_black', body)
+for s, mparts, mg in build_mirrors():
+    nm = 'mirror_r' if s > 0 else 'mirror_l'
+    os_ = [add(nm + '_%d' % k, vf, 'satin_black', body) for k, vf in enumerate(mparts)]
+    for o2 in os_[1:]:
+        boolean(os_[0], o2, 'UNION'); bpy.data.objects.remove(o2)
+    os_[0].name = nm; os_[0].data.name = nm
+    G.drop_loose(os_[0])
+    G.TRIS[nm] = len(os_[0].data.polygons); [G.TRIS.pop(nm + '_%d' % k, None) for k in range(4)]
+    add(nm + '_glass', mg, 'mirror_glass', body)
+sur, gr, bars, lens, refl, amb = build_front()
+add('grille_surround', sur, 'chrome', body); add('grille', gr, 'mech_grille_black', body); add('grille_bars', bars, 'mech_grille_black', body)
+add('lamp_head', lens, 'lamp_head_lens', body); add('lamp_head_bezel', refl, 'lamp_reflector', body); add('lamp_turn', amb, 'lamp_amber', body)
+bump, brk, step = build_bumpers()
+add('bumpers', bump, 'chrome', body); add('bumper_brackets', brk, 'chassis_mech', body); add('bumper_step', step, 'satin_black', body)
+ph, pl = build_pods(); add('lamp_pods', ph, 'lamp_pod_housing', body); add('lamp_pods_lens', pl, 'lamp_head_lens', body)
+
+BVH = bvh_of([shell, bed])
+tl, rv, plt = build_bed_parts()
+add('lamp_tail', tl, 'light_tail', body); add('lamp_reverse', rv, 'lamp_reverse', body); add('plate', plt, 'plate_number', body)
+tgl, tgh = build_tailgate_line(); add('tailgate_lines', tgl, 'satin_black', body); add('tailgate_handle', tgh, 'satin_black', body)
+add('fender_flares', build_flares(), 'mech_flare_satin', body, sharp=50)
+add('livery_stripe', build_stripe(), 'paint_livery_black', body)
+add('bed_wheel_tubs', build_tubs(), 'mech_bed_liner_satin', body)
+
+ch = bpy.data.objects.new('chassis', None); G.COLL.objects.link(ch); ch.parent = root
+fr, mech, shk, spr, chr_ = build_chassis()
+add('frame', fr, 'chassis_mech', ch); add('axles_drivetrain', mech, 'mech_gunmetal', ch)
+add('shocks', shk, 'chassis_mech', ch); add('shock_springs', spr, 'mech_spring_red', ch); add('shock_shafts', chr_, 'chrome', ch)
+cg, cpl = build_cage(); add('roll_cage', cg, 'mech_cage_satin', ch); add('roll_cage_plates', cpl, 'mech_cage_satin', ch)
+
+for nm, (x, y, z), side in (('wheel_front_l', S['wheel_front'], -1), ('wheel_front_r', S['wheel_front'], 1),
+                             ('wheel_rear_l', S['wheel_rear'], -1), ('wheel_rear_r', S['wheel_rear'], 1)):
+    V, F, mi = wheel(side)
+    w = obj(nm, V, F, ['rubber_tyre', 'rubber_tyre', 'polished_alu', 'wheel_well_satin', 'chrome', 'polished_alu', 'wheel_well_satin'], mi=mi, parent=root)
+    w.location = (side * x, y, z)
+
+for o in [o for o in SC.objects if o.type == 'MESH']: G.clean_mesh(o)
+for o in [o for o in SC.objects if o.type == 'MESH' and o.name in ('mirror_l', 'mirror_r', 'bed')]: G.drop_loose(o)
+
+if AO:
+    G.bake_ao(fixed={'glass': 0.98, 'window_trim': 0.9, 'mirror_r_glass': 1.0, 'mirror_l_glass': 1.0, 'lamp_': 1.0,
+                     'grille': 0.85, 'plate': 1.0, 'shut_lines': 0.8, 'tailgate_': 0.85, 'livery_stripe': 0.95}, samples=48)
+
+SC['birco'] = json.dumps({'vehicle': S['name'], 'blueprint': 'monster_g1', 'base': 'pickup',
+                          'method': 'analytic one-skin cab and front + separate bed and parts + baked AO; no textures'})
+print('REPORT', json.dumps({'tris_total': int(sum(G.TRIS.values())), 'tris': {k: int(v) for k, v in sorted(G.TRIS.items(), key=lambda kv: -kv[1])}}))
+bpy.ops.wm.save_as_mainfile(filepath=OUT.replace('.glb', '.blend'))
+for o in SC.objects: o.select_set(True)
+bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', export_yup=True, export_apply=True, export_normals=True, export_extras=True,
+                          export_materials='EXPORT', export_vertex_color='ACTIVE', export_all_vertex_colors=False)
