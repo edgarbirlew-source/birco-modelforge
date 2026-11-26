@@ -516,6 +516,25 @@
    "passes_on": [
     "ccc_monster v6"
    ]
+  },
+  {
+   "id": "L-MT8",
+   "vehicle": "ccc_monster v6",
+   "date": "2026-11-26",
+   "by": "Edgar",
+   "words": "We needed to do the rear end and the tailgate the same way. Still windshield trim missing and trim around back glass and side windows. Also cab isn't designed right.",
+   "cause": "the tailgate was one flat painted slab whose end cap fanned into an X of shading, the tail lamps had thin bezels and the rear bumper was a plain box; the window surrounds were black on dark glass so no trim read at all; the cab had a 52 degree sports-car windshield rake, a roof that sagged 4 cm to the back, 0.18 tumblehome and door glass running to within 9 cm of the cab back",
+   "gates": [
+    "VG01 length (hitch, plate and plate pocket must stay inside the 2% length limit)",
+    "R8 game file under 100k triangles (the new rear and trim parts pushed LOD0 to 110k: --q 0.42, lighter shut lines, fewer tailgate end rings in game files)",
+    "PFX-M01 stretched triangles (a lighter file raises the share of long axle and cage slivers: tubes split under 1 m)",
+    "smooth paint skin at the belt (a more upright glass wall needs a longer shoulder handle)"
+   ],
+   "build_rule": "realism.build.rear_and_trim: tailgate panel, pocketed handle, housed tail lamps, pressed step bumper with plate pocket and hitch; bright reveal moulding round every glass opening; upright truck windshield, level roof with drip rails, near-upright glass sides, wide rear pillar",
+   "caught_on": [],
+   "passes_on": [
+    "ccc_monster v7"
+   ]
   }
  ],
  "still_manual": [

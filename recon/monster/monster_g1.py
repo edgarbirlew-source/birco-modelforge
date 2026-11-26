@@ -24,6 +24,18 @@ import mfgeom as G
 from mfgeom import P, loft, lathe, xf, rotm, tube, rbox, merge, mirror_x, obj, mat, patch
 import lampkit as LK
 
+
+def tube(path, r, seg=12, cap=True):
+    """mfgeom.tube with long straight runs split under 1 m (v7: the lighter game file tipped the axle and roll cage
+    slivers over the PFX-M01 stretched-triangle share)"""
+    P_ = np.asarray(path, float); out = [P_[0]]; rr = [r[0]] if np.ndim(r) else None
+    for i in range(1, len(P_)):
+        k = max(1, int(math.ceil(np.linalg.norm(P_[i] - P_[i - 1]) / 1.0)))
+        for j in range(1, k + 1):
+            out.append(P_[i - 1] + (P_[i] - P_[i - 1]) * j / k)
+            if rr is not None: rr.append(r[i - 1] + (r[i] - r[i - 1]) * j / k)
+    return G.tube(np.array(out), rr if rr is not None else r, seg, cap)
+
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 OUT = [a for a in ARGS if a.endswith('.glb')][0]
 AO = '--noao' not in ARGS
@@ -47,15 +59,17 @@ S = dict(
     ZB=[(2.40, 1.30), (2.37, 1.28), (2.30, 1.255), (2.10, 1.245), (1.00, 1.235), (-0.08, 1.235), (-0.22, 1.238), (-0.25, 1.24)],
     HW=[(2.373, 0.862), (2.343, 0.868), (2.31, 0.873), (2.25, 0.877), (2.10, 0.879), (1.00, 0.88), (-0.13, 0.88), (-0.22, 0.88), (-0.25, 0.88)],
     # greenhouse height above the shoulder: windshield from the cowl (0.98) to the roof, near-upright backlight at the cab back
-    HC=[(1.20, 0.0), (1.03, 0.0), (1.00, 0.002), (0.96, 0.016), (0.92, 0.045), (0.86, 0.101), (0.78, 0.186), (0.70, 0.27), (0.62, 0.348), (0.55, 0.404),
-        (0.48, 0.441), (0.40, 0.455), (0.27, 0.464), (0.15, 0.47), (0.09, 0.465), (0.00, 0.458), (-0.08, 0.449), (-0.16, 0.438),
-        (-0.22, 0.427), (-0.24, 0.415), (-0.27, 0.002), (-0.28, 0.0)],    # cab back: the greenhouse runs to the end, the end plate is the back panel
-    gh_inset=0.10, tumble=0.18, roof_full=0.47,     # v5: cab 8.5 cm taller (Edgar: "cab is too short/low")
+    # v7 (Edgar 2026-11-26 "cab isn't designed right"): the 90s Ford cab. Windshield stood up to ~38 deg from vertical (v6 leaned
+    # 52 deg, a sports-car rake), a tight windshield-to-roof corner, a level roof (v6 sagged 4 cm to the back), upright backlight
+    HC=[(1.20, 0.0), (1.03, 0.0), (1.00, 0.002), (0.97, 0.016), (0.94, 0.046), (0.90, 0.098), (0.85, 0.165), (0.80, 0.232), (0.75, 0.30), (0.71, 0.356),
+        (0.67, 0.405), (0.64, 0.435), (0.61, 0.452), (0.57, 0.46), (0.45, 0.466), (0.15, 0.47), (0.00, 0.469), (-0.12, 0.466),
+        (-0.18, 0.462), (-0.21, 0.455), (-0.235, 0.44), (-0.25, 0.40), (-0.27, 0.002), (-0.28, 0.0)],    # cab back: the greenhouse runs to the end, the end plate is the back panel
+    gh_inset=0.10, tumble=0.11, roof_full=0.47,     # v5: cab 8.5 cm taller (Edgar: "cab is too short/low"). v7: glass sides near upright (tumblehome 0.18 -> 0.11), like the 90s Ford
     NT=26.0, NB=17.0, ZC=0.5,                       # v5: squarer sections, tighter shoulder and sill corners (Edgar: still not crisp)
     # crisp-line style (Edgar 2026-11-26: "needs crisper lines"): a sharp horizontal body crease along the cab and bed sides
     # just above the arch flares, tight end radii, a crisp roof edge
     arch_sq=(0.97, 0.56, 1.02),     # squared arch: flat top at 0.97 R, top corners at 0.56 R, feet at 1.02 R, 9 cm radii
-    crease_z=1.765, crease_h=0.0055, crease_w=0.04, crease_tuck=10.0, crease_d=0.018, end_r=0.03, end_r_back=0.03, roof_edge=0.013, shoulder_a=0.028,
+    crease_z=1.765, crease_h=0.0055, crease_w=0.04, crease_tuck=10.0, crease_d=0.018, end_r=0.03, end_r_back=0.03, roof_edge=0.013, shoulder_a=0.04,   # v7: shoulder handle 2.8 -> 4 cm, the more upright glass wall turns off the belt ledge without a crease
     door_y=(0.90, -0.10), hood_x=0.74, hood_y=(1.08, 2.30), hood_front_z=1.895,
     bed=(-0.285, -2.45), bed_top=1.945, bed_bot=1.245, bed_floor=1.44, bed_wall=0.045,
     paint=(31, 160, 42),         # the game's monster green; the paint shop and the Workbench colour picker recolour paint_body
@@ -87,6 +101,7 @@ mat('mech_bed_liner_satin', (44, 44, 46), 0.0, 0.8)     # spray-in bed liner: ne
 mat('mech_cage_satin', (44, 44, 46), 0.0, 0.6)          # roll cage tubes: chassis, never paint
 mat('mech_flare_satin', (44, 44, 46), 0.0, 0.6)         # bolt-on black plastic fender flares, never paint
 mat('mech_mirror_satin', (44, 44, 46), 0.0, 0.6)        # v6: bolt-on truck mirrors (foot, arms, housing) are hardware like the flares, never paint
+mat('mech_step_black', (40, 40, 42), 0.0, 0.75)        # v7: step pads, plate pocket, tailgate handle pocket (black hardware, never paint)
 mat('lamp_pod_housing', (44, 44, 46), 0.0, 0.6)         # driving lamp bodies are part of the lamps
 
 AR = lambda y: S['arch_r'] if y > 0 else S['arch_r_rear']
@@ -311,27 +326,71 @@ def y_where_h(h, front=True):
     return float(np.interp(h, hs[::-1], ys[::-1])) if front else float(np.interp(h, hs, ys))
 
 
+def grid_loop(Gr, out):
+    """the closed outer edge of a grid on the skin, with the outward skin normal at each point"""
+    n = orient(surf_normals(Gr), Gr, out)
+    pick = lambda A: np.r_[A[0, :-1], A[:-1, -1], A[-1, :0:-1], A[:0:-1, 0]]
+    return pick(Gr), pick(n)
+
+
+def bead_loop(P_, N_, r, seg, lift):
+    """a round moulding along a closed loop on the skin: centre lifted `lift` off the skin, so part of it sits in the gasket"""
+    P_ = np.asarray(P_, float); N_ = np.asarray(N_, float)
+    if Q < 0.8: P_, N_ = P_[::2], N_[::2]                  # game files: every other point
+    T = np.roll(P_, -1, 0) - np.roll(P_, 1, 0); T /= np.maximum(np.linalg.norm(T, axis=1, keepdims=True), 1e-9)
+    a = np.linspace(0, 2 * np.pi, seg, endpoint=False); rings = []
+    for p, n, t in zip(P_, N_, T):
+        n = n - t * (n @ t); n /= max(np.linalg.norm(n), 1e-9); b_ = np.cross(t, n)
+        c = p + n * lift; rings.append(c + r * (np.cos(a)[:, None] * n + np.sin(a)[:, None] * b_))
+    rings.append(rings[0])
+    return loft(rings)
+
+
 def build_glass():
     """glass in black surrounds with even reveals. The A-pillar is the painted corner between the windshield (on the cap) and
     the door glass (on the wall): both glass edges sit a fixed distance from that corner, so the pillar is one straight, even
-    strip from the cowl to the roof (Edgar 2026-11-26 circled v4's stepped windshield corner)."""
-    trim, glass = [], []
+    strip from the cowl to the roof (Edgar 2026-11-26 circled v4's stepped windshield corner).
+    v7 (Edgar: "windshield trim missing, and trim around back glass and side windows"): the black surround alone vanished
+    against the dark glass, so every opening now also gets a bright reveal moulding round its outer edge, the way the 90s Ford
+    windshield, door glass and back glass are trimmed. The door glass stops at the door's rear frame, leaving the wide painted
+    rear pillar of a regular cab (v6 ran it to within 9 cm of the cab back)."""
+    trim, glass, bright = [], [], []
     PIL, REV = 0.045, 0.022                                 # half pillar (corner to glass edge), black reveal round the glass
+    RB, SB = 0.0085, max(6, int(8 * Q))                     # reveal moulding radius, sides
     ys = np.linspace(0.0, Y_WS0, 4000); Ls = np.array([wall_len(y) for y in ys[::40]])
     yA = float(np.interp(-(PIL + 0.03 + 0.06), -Ls, ys[::40]))   # door glass starts where the wall is tall enough for it
-    yC = S['tail'] + 0.09
+    yC = S['door_y'][1] + 0.03                              # v7: glass ends 3 cm ahead of the door's rear edge
     nr = max(10, int(34 * Q)); nc = max(6, int(12 * Q))
     for side in (1, -1):
-        trim.append(laid(side_glass_grid(yA - 0.012, yC - 0.01, 0.03 - 0.012, PIL - REV, nr, nc, side), 0.0025, OUT_SIDE))
+        tg = side_glass_grid(yA - 0.012, yC - 0.01, 0.03 - 0.012, PIL - REV, nr, nc, side)
+        trim.append(laid(tg, 0.0025, OUT_SIDE))
         glass.append(laid(side_glass_grid(yA, yC + 0.035 - 0.022, 0.03, PIL, nr, nc, side), 0.0045, OUT_SIDE))
+        bright.append(bead_loop(*grid_loop(tg, OUT_SIDE), RB, SB, 0.0025))
     yt = y_where_h(S['roof_full'] - 0.03, True); yb = y_where_h(0.012, True)
-    trim.append(laid(cap_grid(yt + 0.022, yb - 0.005, PIL - REV, int(40 * Q), int(36 * Q)), 0.0025, OUT_UP))
+    wg = cap_grid(yt + 0.022, yb - 0.005, PIL - REV, int(40 * Q), int(36 * Q))
+    trim.append(laid(wg, 0.0025, OUT_UP))
     glass.append(laid(cap_grid(yt, yb + 0.02, PIL, int(40 * Q), int(36 * Q)), 0.0045, OUT_UP))
+    bright.append(bead_loop(*grid_loop(wg, OUT_UP), RB, SB, 0.0025))
     # backlight: on the near-upright cab back, between the C-pillars
     zr = float(ZT(S['tail'])) + S['roof_full'] - 0.048      # roof edge at the cab back
-    trim.append(face_patch(-0.60, 0.60, 2.10, zr - 0.035, 0.0025, int(28 * Q), int(10 * Q), rear=True, rc=0.03))
+    bg, bn = face_grid(-0.60, 0.60, 2.10, zr - 0.035, 0.0, int(28 * Q), int(10 * Q), rear=True, rc=0.03)
+    trim.append(patch(bg + bn * 0.0025, 0.0, bn))
     glass.append(face_patch(-0.578, 0.578, 2.122, zr - 0.057, 0.0045, int(28 * Q), int(10 * Q), rear=True, rc=0.02))
-    return merge(*trim), merge(*glass)
+    bright.append(bead_loop(*grid_loop(bg, OUT_BACK), RB, SB, 0.0025))
+    return merge(*trim), merge(*glass), merge(*bright)
+
+
+def build_drip_rails():
+    """v7: roof drip rails, the 90s Ford's crisp line along each roof edge from the windshield corner to the cab back"""
+    yt = y_where_h(S['roof_full'] - 0.03, True); ye = S['tail'] - 0.005
+    out = []
+    for side in (1, -1):
+        path = []
+        for y in np.linspace(yt - 0.02, ye, max(12, int(40 * Q))):
+            u = upper(y, 200, 40); w = u['wall']; p = w[-4]          # just under the roof edge
+            path.append((side * (p[0] + 0.006), y, p[1]))
+        out.append(tube(np.array(path), 0.0055, max(6, int(8 * Q)), cap=True))
+    return merge(*out)
 
 
 BVH = None
@@ -353,6 +412,11 @@ def ray_grid(us, vs, f, d, off):
 
 
 def face_patch(x0, x1, z0, z1, off, nx=16, nz=8, thick=0.0, rear=False, rc=0.0, y_from=None):
+    Gr, Nn = face_grid(x0, x1, z0, z1, off, nx, nz, rear, rc, y_from)
+    return patch(Gr, thick, Nn)
+
+
+def face_grid(x0, x1, z0, z1, off, nx=16, nz=8, rear=False, rc=0.0, y_from=None):
     yy = (4.0 if not rear else -4.0) if y_from is None else y_from
     d = (0, -1, 0) if not rear else (0, 1, 0)
     us = np.linspace(x0, x1, nx); vs = np.linspace(z0, z1, nz)
@@ -363,7 +427,7 @@ def face_patch(x0, x1, z0, z1, off, nx=16, nz=8, thick=0.0, rear=False, rc=0.0, 
         return (u, yy, v)
     Gr, Nn = ray_grid(us, vs, f, d, off)
     if rear: Gr = Gr[:, ::-1]; Nn = Nn[:, ::-1]
-    return patch(Gr, thick, Nn)
+    return Gr, Nn
 
 
 def build_cowl():
@@ -429,15 +493,16 @@ def zbelt(y): return upper(y, 60, 60)['wall'][0, 1]
 
 def build_shut_lines():
     lines = []; r, off = 0.0028, 0.0016
+    ev = 2 if Q >= 0.8 else 4                                  # v7: straight runs every 4th point in the game files (R8 budget)
     yf, yr = S['door_y']; zsill = 1.31
     for s in (1, -1):
         X = 3.0 * s; d = (-s, 0, 0)
         for y in (yf, yr):
-            lines += section_line(y, s, zsill, off, r)
-        lines.append(surf_line([(X, y, zsill) for y in np.linspace(yf, yr, 90)], d, off, r, every=2))
+            lines += section_line(y, s, zsill, off, r, None if Q >= 0.8 else 0.016)
+        lines.append(surf_line([(X, y, zsill) for y in np.linspace(yf, yr, 90)], d, off, r, every=ev))
     # hood: side lines along the top, over the crisp front edge, and the front line across the nose face under the edge
     hx = S['hood_x']; y0, y1 = S['hood_y']; zf = S['hood_front_z']
-    lines.append(surf_line([(x, y0, 3.0) for x in np.linspace(-hx, hx, 80)], (0, 0, -1), off, r, every=2))
+    lines.append(surf_line([(x, y0, 3.0) for x in np.linspace(-hx, hx, 80)], (0, 0, -1), off, r, every=ev))
     yE, zE = S['nose'] - 0.03, zf + 0.03                       # centre of the swing round the front edge
     for s in (1, -1):
         pts, dirs = [], []
@@ -450,7 +515,7 @@ def build_shut_lines():
             if q is not None: path.append(q + n * off)
         q, n = hit((s * hx, 4.0, zf), (0, -1, 0)); path.append(q + n * off)
         lines.append(tube(np.array(path), r, 4, cap=False))
-    lines.append(surf_line([(x, 4.0, zf) for x in np.linspace(-hx, hx, 80)], (0, -1, 0), off, r, every=2))
+    lines.append(surf_line([(x, 4.0, zf) for x in np.linspace(-hx, hx, 80)], (0, -1, 0), off, r, every=ev))
     return merge(*lines)
 
 
@@ -514,13 +579,12 @@ def build_bumpers():
     yF = S['nose'] + 0.118; yR = S['bed'][1] - 0.045        # v6: 1.3 cm further out, clear of the nose's lower lip now it is level with it
     fb = LK.channel_bumper(0.81, 0.22, wrap=0.06, wrap_r=0.06, depth=0.08, q=Q)['bumper_front'][0]   # v6: short wraps, now level with the body they stop 4.5 cm ahead of it
     fb = (fb[0] + [0, yF, 1.358], fb[1])          # top lip 1.474, bottom 1.242
-    rb = rbox((0, yR, 1.18), (1.62, 0.08, 0.15), 0.03, 6)
-    step = rbox((0, yR, 1.262), (0.50, 0.07, 0.012), 0.004, 4)
     br = []
     for x in (-0.47, 0.47):
         br.append(rbox((x, (2.24 + yF - 0.08) / 2, 1.15), (0.07, yF - 0.08 - 2.24 + 0.02, 0.18), 0.01, 3))      # up to the bumper's bottom lip, under the body
-        br.append(rbox((x, (-2.32 + yR) / 2, 1.10), (0.07, -2.32 - yR + 0.02, 0.07), 0.01, 3))
-    return fb, rb, merge(*br), step
+        yb = S['bed'][1] - 0.077 + 0.08                      # v7: rear brackets end at the back of the new rear bumper
+        br.append(rbox((x, (-2.32 + yb) / 2, 1.10), (0.07, -2.32 - yb + 0.004, 0.07), 0.01, 3))
+    return fb, merge(*br)
 
 
 def build_pods():
@@ -572,12 +636,16 @@ def bed_outer(y0, y1, zb, zt, hw, rc=0.02, re=0.02):
     def at(y, inset):
         r = sec(inset) if inset > 0 else ring0
         return np.c_[r[:, 0], np.full(len(r), y), r[:, 1]]
+    def plate(r):              # v7: flat end plate as shrinking rings, not one fan (the fan shaded as an X across the tailgate)
+        c = r.mean(0); return [c + (r - c) * kk for kk in ((0.93, 0.84, 0.72, 0.58, 0.44, 0.30, 0.16, 0.05) if Q >= 0.8 else (0.90, 0.72, 0.50, 0.28, 0.07))]
     rings = []
-    for k in range(1, 5)[::-1]:                                  # rear end turned over
+    for k in range(1, 6)[::-1]:                                  # rear end turned over
         th = math.pi / 2 * k / 5; rings.append(at(y1 + re * (1 - math.sin(th)), re * (1 - math.cos(th))))
+    rings = plate(rings[0])[::-1] + rings
     for y in np.linspace(y1 + re, y0 - re, 14): rings.append(at(y, 0.0))
-    for k in range(1, 5):
+    for k in range(1, 6):
         th = math.pi / 2 * k / 5; rings.append(at(y0 - re * (1 - math.sin(th)), re * (1 - math.cos(th))))
+    rings += plate(rings[-1])
     return loft(rings, cap0=True, cap1=True)
 
 
@@ -604,29 +672,58 @@ def build_tubs():
     return merge(*out)
 
 
+def kit_on_rear(P, x, z, out, sink=0.0):
+    """put a lampkit-style part set on the bed's rear face at (x, z): local y along the face normal (backwards)"""
+    q, n = hit((x, -4.0, z), (0, 1, 0)); n = np.array([0.0, -1.0, 0.0]) if n is None else n
+    for k, vfs in P.items():
+        for vf in vfs: out.setdefault(k, []).append(LK.place(vf, q - n * sink, n))
+
+
 def build_bed_parts():
-    y0, y1 = S['bed']; zt = S['bed_top']; out = []
-    tail, rev, plate = [], [], []
-    for s in (1, -1):          # vertical tail lamps on the bed's rear corners, reverse lamp in the bottom of the same bezel (lamp kit)
-        q, n = hit((s * 0.78, -4.0, 1.67), (0, 1, 0))
-        for k, vfs in LK.tail_lamp(0.15, 0.37, 0.018, cells=2, rev_h=0.07, q=Q).items():
-            for vf in vfs: tail.append((k, LK.place(vf, q - n * 0.004, n)))     # set 4 mm into the bed corner
-    yR = S['bed'][1] - 0.045
-    plate.append(rbox((0, yR - 0.042, 1.18), (0.32, 0.006, 0.12), 0.006, 3))
-    parts = {}
-    for k, vf in tail: parts.setdefault(k, []).append(vf)
-    return parts, merge(*plate)
+    """v7 rear (Edgar 2026-11-26: "do the rear end and the tailgate the same way" as the v6 front, lifted 90s Ford references):
+    tall tail lamps (red over a clear reverse lamp) in deep chrome housings on the bed corners, lenses 3 cm proud; the tailgate's
+    stamped field as a raised, chamfered paint frame, a top rail, and the handle in a black pocket with a chrome pull"""
+    out = {}
+    for s in (1, -1):
+        kit_on_rear(LK.tail_lamp(0.15, 0.40, 0.018, cells=2, rev_h=0.08, stand=0.030, q=Q), s * 0.775, 1.665, out, sink=0.004)
+        kit_on_rear({'lamp_tail_bezel': [LK.frame_ring(0.15 + 0.026, 0.40 + 0.026, 0.028, [(0.010, -0.004), (0.010, 0.038), (0.005, 0.043),
+                                                                                         (0.0, 0.040), (0.0, 0.030)], 4)]}, s * 0.775, 1.665, out, sink=0.004)
+    # tailgate: stamped field (raised frame 7 mm, chamfered both sides), top rail, handle pocket and pull
+    kit_on_rear({'tailgate_panel': [LK.frame_ring(1.08, 0.34, 0.03, [(0.034, -0.003), (0.034, 0.002), (0.028, 0.007), (0.006, 0.007),
+                                                                     (0.0, 0.002), (0.0, -0.003)], 5)]}, 0.0, 1.565, out)
+    kit_on_rear({'tailgate_panel': [LK.frame_ring(1.22, 0.012, 0.005, [(0.006, -0.003), (0.006, 0.001), (0.003, 0.005), (0.0, 0.005),
+                                                                       (0.0, -0.003)], 3)]}, 0.0, 1.868, out)
+    kit_on_rear({'tailgate_pocket': [LK.frame_ring(0.20, 0.06, 0.018, [(0.014, -0.003), (0.014, 0.004), (0.010, 0.007), (0.002, 0.006),
+                                                                      (0.0, 0.002)], 4), LK.lens_grid(0.202, 0.062, 0.018, 0.0015, 4, 2, dome=0)]}, 0.0, 1.815, out)
+    pull = rbox((0, 0.013, 0.012), (0.15, 0.012, 0.022), 0.006, 4)
+    posts = [rbox((sx * 0.07, 0.007, 0.012), (0.012, 0.014, 0.018), 0.003, 3) for sx in (-1, 1)]
+    kit_on_rear({'tailgate_handle': [merge(pull, *posts)]}, 0.0, 1.815, out)
+    return out
 
 
 def build_tailgate_line():
-    r, off = 0.0028, 0.0012; y1 = S['bed'][1]; zt = S['bed_top']
+    r, off = 0.0028, 0.0012; zt = S['bed_top']
     out = [surf_line([(x, -4.0, zt - 0.03) for x in np.linspace(-0.66, 0.66, 60)], (0, 1, 0), off, r),
            surf_line([(x, -4.0, 1.30) for x in np.linspace(-0.66, 0.66, 60)], (0, 1, 0), off, r)]
     for s in (1, -1):
         out.append(surf_line([(s * 0.66, -4.0, z) for z in np.linspace(1.30, zt - 0.03, 40)], (0, 1, 0), off, r))
-    hp, hn = hit((0.0, -4.0, zt - 0.12), (0, 1, 0))
-    handle = rbox((0, 0, 0), (0.20, 0.03, 0.05), 0.012, 4)
-    return merge(*out), (handle[0] + hp + hn * 0.008, handle[1])
+    return merge(*out)
+
+
+def build_rear_bumper():
+    """v7: pressed chrome step bumper like the front (C-channel, swage lines, short wraps), black step pads on its top, the number
+    plate in a black pocket in the middle, and a square hitch receiver with its pin on a crossmember between the frame brackets"""
+    yf = S['bed'][1] - 0.077; zc = 1.155                   # bumper face y (back lip 3 mm clear of the bed end), centre z (top lip under the bed)
+    V, F = LK.channel_bumper(0.81, 0.16, wrap=0.06, wrap_r=0.06, depth=0.08, q=Q)['bumper_front'][0]
+    V = np.asarray(V) * [-1, -1, 1] + [0, yf, zc]; F = [tuple(reversed(f)) for f in F]   # turned to face backwards
+    pads = merge(*[rbox((sx * 0.46, yf + 0.028, zc + 0.086 + 0.006), (0.40, 0.05, 0.010), 0.003, 3) for sx in (-1, 1)])
+    pocket = LK.place(LK.frame_ring(0.31, 0.135, 0.012, [(0.010, -0.004), (0.010, 0.010), (0.006, 0.013), (0.0, 0.011), (0.0, 0.002)], 4),
+                      np.array([0.0, yf + 0.004, zc]), np.array([0.0, -1.0, 0.0]))
+    plate = rbox((0, yf - 0.006, zc), (0.30, 0.006, 0.13), 0.006, 3)   # 9 mm proud of the bumper face (VG01 length still under 2%)
+    zh = 1.04; hitch = [rbox((0, -2.43, zh), (0.99, 0.05, 0.05), 0.006, 3),                         # crossmember under the bracket ends
+                        rbox((0, (-2.43 + yf) / 2 + 0.012, zh), (0.06, -2.43 - yf, 0.06), 0.005, 3)]   # 2 in receiver, mouth 1 cm inside the bumper face
+    pin = tube([(-0.045, yf + 0.03, zh), (0.045, yf + 0.03, zh)], 0.007, 8)
+    return (V, F), pads, merge(pocket), plate, merge(*hitch, pin)
 
 
 # ------------------------------------------------------------------ squared wheel arches (square-body / OBS truck style)
@@ -927,8 +1024,10 @@ def bvh_of(objs):
 
 
 BVH = bvh_of([shell])
-trim, glass = build_glass()
+LK.materials(master=False)   # see-through by blended alpha only: tools/models_check.py blocks KHR_materials_transmission (the game does not load it)
+trim, glass, bright = build_glass()
 add('window_trim', trim, 'window_trim', body, sharp=60); add('glass', glass, 'glass', body)
+add('window_reveal', bright, 'chrome_bright', body); add('drip_rails', build_drip_rails(), 'chrome_bright', body)
 add('front_black_cowl', build_cowl(), 'satin_black', body, sharp=60)
 add('shut_lines', build_shut_lines(), 'satin_black', body)
 add('door_handles', build_handles(), 'satin_black', body)
@@ -936,7 +1035,6 @@ for s, mparts, mg in build_mirrors():
     nm = 'mirror_r' if s > 0 else 'mirror_l'
     add(nm, merge(*mparts), 'mech_mirror_satin', body)      # foot, arms and housing as one part (they overlap where they join)
     add(nm + '_glass', mg, 'mirror_glass', body)
-LK.materials(master=False)   # see-through by blended alpha only: tools/models_check.py blocks KHR_materials_transmission (the game does not load it)
 mat('bumper_chrome', (228, 231, 236), 1.0, 0.26)   # satin-bright chrome, no AO: a mirror bumper under the nose read black on the Models page
 KIT_MAT = {'lamp_head_bezel': 'chrome_bright', 'lamp_head_bucket': 'lamp_bucket_black', 'lamp_head_reflector': 'lamp_reflector',
            'lamp_head_bulb': 'lamp_bulb', 'lamp_head': 'lamp_head_lens', 'lamp_turn_bezel': 'chrome_bright',
@@ -946,17 +1044,20 @@ KIT_MAT = {'lamp_head_bezel': 'chrome_bright', 'lamp_head_bucket': 'lamp_bucket_
            'grille': 'mech_grille_back', 'grille_bars': 'mech_grille_argent', 'grille_centre_bar': 'chrome_bright'}
 for k, vfs in list(build_front().items()) + list(build_pods().items()):
     add(k, merge(*vfs), KIT_MAT[k], body, sharp=40 if k.startswith('grille_') else None)
-fb, rb, brk, step = build_bumpers()
-add('bumper_front', fb, 'bumper_chrome', body, sharp=35); add('bumper_rear', rb, 'bumper_chrome', body)
-add('bumper_brackets', brk, 'chassis_mech', body); add('bumper_step', step, 'satin_black', body)
+fb, brk = build_bumpers()
+rb, rpads, rpocket, plt, hitch = build_rear_bumper()
+add('bumper_front', fb, 'bumper_chrome', body, sharp=35); add('bumper_rear', rb, 'bumper_chrome', body, sharp=35)
+add('bumper_brackets', merge(brk, hitch), 'chassis_mech', body); add('bumper_step', rpads, 'mech_step_black', body)
+add('bumper_plate_pocket', rpocket, 'mech_step_black', body)
 
 BVH = bvh_of([shell, bed])
-tparts, plt = build_bed_parts()
+tparts = build_bed_parts()
 TAIL_MAT = {'lamp_tail_bezel': 'chrome_bright', 'lamp_tail_reflector': 'lamp_reflector', 'lamp_tail_bulb': 'lamp_bulb', 'lamp_tail': 'light_tail',
-            'lamp_reverse_reflector': 'lamp_reflector', 'lamp_reverse_bulb': 'lamp_bulb', 'lamp_reverse': 'lamp_reverse'}
-for k, vfs in tparts.items(): add(k, merge(*vfs), TAIL_MAT[k], body)
+            'lamp_reverse_reflector': 'lamp_reflector', 'lamp_reverse_bulb': 'lamp_bulb', 'lamp_reverse': 'lamp_reverse',
+            'tailgate_panel': 'paint_body', 'tailgate_pocket': 'mech_step_black', 'tailgate_handle': 'chrome_bright'}
+for k, vfs in tparts.items(): add(k, merge(*vfs), TAIL_MAT[k], body, sharp=40 if k == 'tailgate_panel' else None)
 add('plate', plt, 'plate_number', body)
-tgl, tgh = build_tailgate_line(); add('tailgate_lines', tgl, 'satin_black', body); add('tailgate_handle', tgh, 'satin_black', body)
+add('tailgate_lines', build_tailgate_line(), 'satin_black', body)
 add('fender_flares', build_flares(), 'mech_flare_satin', body, sharp=50)
 add('livery_stripe', build_stripe(), 'paint_livery_black', body)
 add('bed_wheel_tubs', build_tubs(), 'mech_bed_liner_satin', body)

@@ -649,30 +649,30 @@
    "id": "ccc_monster",
    "title": "Monster Truck",
    "date": "2026-11-26",
-   "glb": "data/ccc_monster_v6.glb",
-   "sha256": "9f94d12ccca1f8b3b411c104c175736d456e249796a7475ac761740476f2cc38",
-   "thumb": "img/ccc_monster_v6.jpg",
+   "glb": "data/ccc_monster_v7.glb",
+   "sha256": "459568bd48711097e3187f50c9264eea6f6065468501078cb079e4a7b71df02b",
+   "thumb": "img/ccc_monster_v7.jpg",
    "photos": [
-    "img/ccc_monster_v6.jpg",
-    "img/ccc_monster_v6_views.jpg"
+    "img/ccc_monster_v7.jpg",
+    "img/ccc_monster_v7_views.jpg"
    ],
-   "summary": "Cross Country Chaos Monster Truck, v6 (2026-11-26): the front end rebuilt on Edgar's note (\"The grille is too small, and the wide, flat green band below it and around the lights makes the front look like a toy\"), matched to his lifted 90s Ford reference photos. A big chrome-surround grille (0.88 x 0.35 m opening, was 0.84 x 0.29) fills the face from just under the hood edge to the bumper, with 3 x 3 openings and deep argent bars set 2.2 cm back behind the surround lip. Tall composite headlamps (0.29 x 0.20 m) stand right against it, each with its amber park/turn lamp under it in one shared chrome housing standing 5 cm off the face. The chrome bumper is now 22 cm tall with its top just under the grille and lamp housings, so the flat green band is gone; green is left only on the hood, its front edge and the corners. The four round lights (the old truck carried four round lamps) are bolted to the bumper face on base plates, stubs and U-yokes with pivot bolts. The mirrors are now their own black hardware material. Hood, cab, sides, wheels, stance and colour are unchanged from v5: cab 8.5 cm taller than v4, even A-pillar and windshield corners, crisp declared edges. Same wheel positions and tyre size as the game truck. Monster green by default; the colour picker recolours the body and keeps the black side stripe. The game still uses v1 until Edgar approves.",
+   "summary": "Cross Country Chaos Monster Truck, v7 (2026-11-26): the rear end, window trim and cab redone on Edgar's notes on v6 (\"We needed to do the rear end and the tailgate the same way\"; \"Still windshield trim missing and trim around back glass and side windows. Also cab isn't designed right\"), matched to his lifted 90s Ford references. Rear: the tailgate has a raised stamped panel and top rail, the handle sits in a black pocket, and the flat end cap that shaded as an X is gone; tail lamps in chrome housings standing 4 cm proud with lens depth and reverse lamps; a pressed chrome step bumper like the front one with black step pads, the plate in a pocket and a hitch receiver. Trim: a bright reveal moulding round the windshield, both door windows and the back glass, over the black surrounds, and chrome drip rails along the roof. Cab: the windshield stands up (about 37 degrees from vertical, was 52), the roof is level (it sagged 4 cm to the back), the glass sides are near upright, and the door glass stops at the door's rear frame, leaving the wide painted pillar of a regular cab. Front end unchanged from v6 (Edgar: \"Front end looks great\"). Same wheel positions and tyre size as the game truck. Monster green by default; the colour picker recolours the body and keeps the black side stripe. The game still uses v1 until Edgar approves.",
    "source": "Procedural Blender build recon/monster/monster_g1.py (shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's monster truck file (ccc_monster.glb, v1): wheel centres, tyre size, length, width, belt and roof height. No scan, no textures, no photo pixels, no badges; the side stripe is vector geometry (paint_livery_black). Ambient occlusion baked to vertex colour. Photos: Cycles renders of this file. Gates: recon/sedan/gates.py with engine/fuse/integrity_seams_monster.json, evidence/monster_g1.",
    "checks": [
     [
-     "Size and stance: wheel centres within 7 mm of the game truck. Length 5.081 m, 9 cm longer than v5 because the four round lights now stand on the bumper face (within the 2% size limit). Overall height about 10 cm lower than the old file on purpose: the old roof lamp pods are gone; the cab itself is 8.5 cm taller than v4",
+     "Size and stance: wheel centres within 7 mm of the game truck. Length 5.077 m (within the 2% size limit; the plate, pocket and hitch stay inside it). Overall height about 10 cm lower than the old file on purpose: the old roof lamp pods are gone",
      true
     ],
     [
-     "Outline against the AI-scan truck it replaces (not a photo test): side 0.892, front 0.899, top 0.941. The 0.90 gate is WAIVED by Edgar on 2026-11-26 (\"Keep taller cab, waive outline\"). Evidence: evidence/monster_g1 (gates_v6_*)",
+     "Outline against the AI-scan truck it replaces (not a photo test): side 0.890, front 0.898, top 0.941. The 0.90 gate is WAIVED by Edgar on 2026-11-26 (\"Keep taller cab, waive outline\"). Evidence: evidence/monster_g1 (gates_v7_*)",
      true
     ],
     [
-     "Smooth paint skin: no fold over 20 degrees away from the declared feature lines (master, game file and low file: 0); 51 crisp folds on the declared lines (evidence/monster_g1/monster_v6.features.json)",
+     "Smooth paint skin: no fold over 20 degrees away from the declared feature lines (master, game file and low file: 0)",
      true
     ],
     [
-     "Overlap and orphan tests pass on master, game file and low file: the new grille, lamp housings, bumper, brackets and round-light mounts neither cut into the body nor float",
+     "Overlap and orphan tests pass on master, game file and low file: the new tailgate panel, handle pocket, tail lamp housings, rear bumper, plate pocket, hitch, window reveal mouldings and drip rails neither cut into the body nor float",
      true
     ],
     [
@@ -680,7 +680,7 @@
      true
     ],
     [
-     "Triangles: game file 99,257, low file 75,027 (under 100k); this library master 133,614",
+     "Triangles: game file 99,613 (LOD0 now built with --q=0.42), low file 78,971 (under 100k); this library master 145,862",
      true
     ],
     [
@@ -688,11 +688,11 @@
      true
     ],
     [
-     "Shop roof scoop, roof light bar, hood scoop, shaker and cowl still seat on a local game build with v6 (car-game test/accessory_fit.js ALL PASSED)",
+     "Shop roof scoop, roof light bar, hood scoop, shaker and cowl still seat on a local game build with v7 (car-game test/accessory_fit.js)",
      true
     ],
     [
-     "Owner look review of v6 (front end)",
+     "Owner look review of v7 (rear end, tailgate, window trim, cab)",
      null
     ],
     [
