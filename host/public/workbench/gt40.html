@@ -352,6 +352,10 @@ setInterval(()=>{if(LS.turn){blinkOn=!blinkOn;updateLamps();}},380);   // ~80 fl
 setLight('sky');size();view('front34');useHdri(hsel.value).catch(e=>console.warn('hdri',e));
 (function loop(){requestAnimationFrame(loop);ctl.update();if(aoBox.checked&&lightMode!=='photo')comp.render();else R.render(scene,cam);})();   // no GTAO in photo mode: it breaks up with the photos' long telephoto lenses
 window.__mfView={camera:cam,controls:ctl,baseAspect:16/9,reset:()=>view('front34')}; // phone controls (mf-mobile.js)
+/* Report a problem (mf-corrections.js): snapshot this viewer and find the part a drawn circle is on. This page has no part panel, so it offers the same two calls itself. */
+window.__mfLooks=window.__mfLooks||{o:{canvas:cv,camera:cam},meshes:[],snapCamera:()=>{const c=cam.clone();c.updateMatrixWorld(true);return c;},
+  hitAt:(nx,ny,c=cam)=>{const ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(nx*2-1,-ny*2+1),c);const h=ray.intersectObjects(meshes.filter(m=>m.visible),false)[0];if(!h)return null;
+    const m=h.object,loc=m.worldToLocal(h.point.clone()),nm=m.parent&&m.parent.type==='Group'&&!m.name?m.parent.name:m.name;return {name:nm||'',node:null,nice:(nm||'').replace(/_/g,' '),point:h.point.toArray().map(v=>+v.toFixed(4)),local:m.isSkinnedMesh?null:loc.toArray().map(v=>+v.toFixed(4))};}};
 window.addEventListener('mf:show-preview',e=>{
  const {asset,url}=e.detail||{}, current=asset?.source==='workbench'?asset.id:'lib:'+asset?.id;
  if(!url||!asset||current!==curId)return;

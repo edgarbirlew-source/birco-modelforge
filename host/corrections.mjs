@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { repairSingleSeam } from './mesh-repair.mjs';
 import { runEdit } from './edit-plan.mjs';
 import { EditError } from './edit-engine.mjs';
+import { focusOf } from './issues.mjs'; // a screenshot attached to the instruction: what its marks circled
 
 const DIR = process.env.MF_CORRECTIONS_DIR || '/data/corrections';
 const GEN = process.env.MF_GEN_DIR || '/data/gen';
@@ -192,6 +193,7 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       typeof b.instructions !== 'string' || typeof b.requestId !== 'string' || !UUID.test(b.requestId)) return json(res, 400, { error: 'Model, revision, description and request ID are required.' });
     if (b.instructions.length > 2400 || !b.instructions.trim()) return json(res, 400, { error: 'Enter correction instructions, up to 2,400 characters.' });
     if (b.baseId != null && (typeof b.baseId !== 'string' || !UUID.test(b.baseId))) return json(res, 400, { error: 'Invalid edited copy.' });
+    if (b.issueId != null && (typeof b.issueId !== 'string' || !/^\d{8}T\d{6}Z-[a-f0-9]{6}$/.test(b.issueId))) return json(res, 400, { error: 'Invalid screenshot report.' });
   }
   const source = b ? b.source : url.searchParams.get('source') || '';
   const id = b ? b.modelId : url.searchParams.get('modelId') || '';
@@ -201,7 +203,7 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
     const model=target.info;
     if (!b) return json(res, 200, { model, corrections: await loadRequests(id, source), versions: await versionsFor(source, id, target.shipped) });
     if (model.sha256 !== b.sourceSha256) return json(res, 409, { error: 'The model version changed. Reload before running an edit.' });
-    const instructions = b.instructions.trim(), record={id:b.requestId,model,instructions,...(b.baseId?{baseId:b.baseId}:{})};
+    const instructions = b.instructions.trim(), record={id:b.requestId,model,instructions,...(b.baseId?{baseId:b.baseId}:{}),...(b.issueId?{issueId:b.issueId}:{})};
     const prior=await priorRequest(record.id);
     if(prior) return sameRequest(prior,record) ? json(res,200,{correction:prior}) : json(res,409,{error:'That request was already used for another edit.'});
     let baseFile = target.file, base = null;
@@ -218,10 +220,13 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       const original=await readFile(baseFile);
       if(!base && createHash('sha256').update(original).digest('hex')!==model.sha256)return json(res,409,{error:'The source changed. Reload before editing.'});
       let r;
-      try { r = await runEdit(original, instructions, { seamRepair: repairSingleSeam }); }
+      const focus = b.issueId ? await focusOf(b.issueId).catch(() => null) : null;
+      // the marks were drawn on this model: use them only if the report is for the same model
+      const aim = focus && focus.model?.source === source && focus.model?.id === id && focus.hits.length ? focus : null;
+      try { r = await runEdit(original, instructions, { seamRepair: repairSingleSeam, focus: aim }); if (b.issueId) r.screenshot = { issueId: b.issueId, circled: aim ? [...new Set(aim.hits.map(h => h.name).filter(Boolean))] : [], used: !!aim }; }
       catch (e) { if (!(e instanceof EditError) && !(e instanceof SyntaxError)) throw e; r = { changed: false, done: [], notDone: [{ step: 'Read the model', text: instructions, reason: String(e.message || 'The model could not be read.').slice(0, 220) }], checks: [] }; }
       const gatesPassed = r.changed ? r.checks.every(c => c.pass !== false) : false;
-      const report = { done: r.done, notDone: r.notDone, checks: r.checks, size: r.size || null, changedParts: r.changedParts || [], gatesPassed };
+      const report = { done: r.done, notDone: r.notDone, checks: r.checks, size: r.size || null, changedParts: r.changedParts || [], gatesPassed, ...(r.screenshot ? { screenshot: r.screenshot } : {}) };
       const chain = base ? (base.chain || base.instructions) + '\n' + instructions : instructions;
       if (!r.changed) {
         const entry = await addRequest({ ...record, chain, createState: 'isolated', state: 'not_changed', created: new Date().toISOString(), report });
