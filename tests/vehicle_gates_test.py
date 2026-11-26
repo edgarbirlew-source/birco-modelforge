@@ -39,7 +39,8 @@ t('v2 floating mirror found', any(f['gap_to_body_mm'] > 50 and f['area_cm2'] > 2
 
 # library / master gates
 t('VG16 fails when the library still points at an older file', LG.served('ccc_police', os.path.join(D, 'ccc_police_v2.glb'))['status'] == 'FAIL')
-t('VG16 passes for the served file', LG.served('ccc_police', os.path.join(D, 'ccc_police_v4.glb'))['status'] == 'PASS')
+_cur = next(m['glb'] for m in json.load(open(os.path.join(D, '..', 'library.json')))['models'] if m['id'] == 'ccc_police')  # v5 since #237
+t('VG16 passes for the served file', LG.served('ccc_police', os.path.join(D, '..', _cur))['status'] == 'PASS')
 t('VG17 passes when the approved master is only being reviewed', LG.masters(os.path.join(D, 'ccc_hotrod_v4.glb'))['status'] == 'PASS')
 reg = json.load(open(LG.MASTERS)); reg['masters']['ccc_hotrod']['sha256'] = '0' * 64
 with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f: json.dump(reg, f)
