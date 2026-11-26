@@ -84,8 +84,8 @@ mat('light_bar_housing', (22, 22, 24), 0.2, 0.5)     # part of the light unit, n
 # police livery (vector, no pixels): white panels are paint (Perceptifx counts them as painted body) but the colour
 # pickers leave anything named *livery* alone, so a recolour changes the black and keeps the white doors and roof
 mat('paint_livery_white', (238, 239, 241), 0.0, 0.25)
-mat('livery_lettering_black', (12, 12, 14), 0.0, 0.4)
-mat('livery_badge_gold', (212, 168, 62), 0.9, 0.25)
+mat('paint_livery_black', (12, 12, 14), 0.0, 0.4)        # lettering: livery paint too, so recolours never touch it
+mat('paint_livery_gold', (232, 186, 72), 0.45, 0.3)       # brighter, less metallic: reads gold without a reflection map
 
 ZT, ZB, HW, HCp = P(S['ZT']), P(S['ZB']), P(S['HW']), P(S['HC'])
 NT, NB = S['NT'], S['NB']
@@ -583,22 +583,37 @@ def disc(r, n=40, z=0.0):
     return V, [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)]
 
 
+def fit(VF, width):
+    """scale a flat glyph mesh to a given width, centred on (0, 0)"""
+    V, F = VF; V = np.asarray(V, float).copy()
+    c = (V.min(0) + V.max(0)) / 2; k = width / (V[:, 0].max() - V[:, 0].min())
+    V[:, :2] = (V[:, :2] - c[:2]) * k; return V, F
+
+
 def build_livery_marks():
-    yf, ym, yr = S['door_y']; letters, gold, black_ring = [], [], []
-    word = text_outline('POLICE', 0.165)
+    """POLICE across the rear doors (most of the door width), big gold star on the front doors, POLICE on the trunk,
+    unit number on the roof (read from above with the nose up, for the helicopter)"""
+    yf, ym, yr = S['door_y']; letters, gold, ring, trunk = [], [], [], []
+    word = fit(text_outline('POLICE', 0.2), 0.76)                    # 0.92 m rear door: 76 cm of lettering, ~20 cm tall
     for s in (1, -1):
-        zc = 0.80
-        letters.append(on_side(word, s, (ym + yr) / 2 + 0.02, zc, LIV_OFF + 0.0015))        # rear door
-        yc = (yf + ym) / 2 + 0.02                                                              # front door: gold star in a black ring
-        black_ring.append(on_side(disc(0.11), s, yc, zc, LIV_OFF + 0.0012))                   # black roundel
-        gold.append(on_side(star(0.098, 0.05), s, yc, zc, LIV_OFF + 0.0024))                  # seven-point gold star on it
-    # unit number on the roof, read from above with the nose up (for the helicopter), and on the deck lid
+        zc = 0.75
+        letters.append(on_side(word, s, (ym + yr) / 2 - 0.005, zc, LIV_OFF + 0.0015))
+        yc = (yf + ym) / 2 + 0.03                                      # front door, clear of the handle and the mirror foot
+        ring.append(on_side(disc(0.175, 56), s, yc, zc, LIV_OFF + 0.0012))     # thin black ring round the star
+        gold.append(on_side(disc(0.163, 56), s, yc, zc, LIV_OFF + 0.0020))     # gold disc
+        ring.append(on_side(disc(0.150, 56), s, yc, zc, LIV_OFF + 0.0028))     # black field
+        gold.append(on_side(star(0.140, 0.072), s, yc, zc, LIV_OFF + 0.0036))  # seven-point gold star
+    # trunk: white POLICE on the black tail face between the tail lamps, above the plate
+    V, F = fit(text_outline('POLICE', 0.1), 0.66); out = []
+    for u, v, _ in V:
+        p, n = hit((u, -4.0, 0.965 + v), (0, 1, 0)); out.append(p + n * 0.0025)
+    trunk.append((np.array(out), F))
     num = text_outline(S['unit'], 0.24)
     V, F = num; out = []
     for u, v, _ in V:
         p, n = hit((u, -0.56 + v, 3.0), (0, 0, -1)); out.append(p + n * (LIV_OFF + 0.0015))
     letters.append((np.array(out), F))
-    return merge(*letters), merge(*gold), merge(*black_ring)
+    return merge(*letters), merge(*gold), merge(*ring), merge(*trunk)
 
 
 def build_whip():
@@ -666,9 +681,9 @@ if KIT:
     if S.get('livery') == 'bw':
         add('kit_livery_doors', build_livery_doors(), 'paint_livery_white', kit)
         add('kit_livery_roof', build_livery_roof(), 'paint_livery_white', kit)
-        lt, gd, rg = build_livery_marks()
-        add('kit_livery_lettering', lt, 'livery_lettering_black', kit); add('kit_livery_star', gd, 'livery_badge_gold', kit)
-        add('kit_livery_star_ring', rg, 'livery_lettering_black', kit)
+        lt, gd, rg, tk = build_livery_marks()
+        add('kit_livery_lettering', lt, 'paint_livery_black', kit); add('kit_livery_star', gd, 'paint_livery_gold', kit)
+        add('kit_livery_star_ring', rg, 'paint_livery_black', kit); add('kit_livery_lettering_trunk', tk, 'paint_livery_white', kit)
 
 for nm, (x, y, z), side in (('wheel_front_l', S['wheel_front'], -1), ('wheel_front_r', S['wheel_front'], 1),
                              ('wheel_rear_l', S['wheel_rear'], -1), ('wheel_rear_r', S['wheel_rear'], 1)):

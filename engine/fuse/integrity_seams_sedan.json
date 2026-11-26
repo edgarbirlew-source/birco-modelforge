@@ -34,7 +34,9 @@
   {"pair": ["kit_livery*", "door_handles"], "reason": "door handles stand on the white door panels"},
   {"pair": ["kit_livery*", "mirror_*"], "reason": "mirror foot bolted through the white front door panel"},
   {"pair": ["kit_livery*", "window_trim"], "reason": "white roof and door panels meet the black window surround"},
-  {"pair": ["kit_livery*", "glass"], "reason": "white roof panel meets the windshield and backlight edges"}
+  {"pair": ["kit_livery*", "glass"], "reason": "white roof panel meets the windshield and backlight edges"},
+  {"pair": ["kit_livery*", "rear_black"], "reason": "trunk POLICE lettering on the tail face next to the plate pocket"},
+  {"pair": ["kit_livery*", "lamp_*"], "reason": "trunk POLICE lettering between the tail lamps"}
  ],
  "approved_small": [
   {"part": "wheel_*", "reason": "five chrome lug nuts and eight vent recesses per wheel are real separate pieces"},
@@ -43,7 +45,7 @@
   {"part": "door_handles", "reason": "one handle per door"},
   {"part": "exhaust", "reason": "two exhaust tips"},
   {"part": "kit_spotlight*", "reason": "spotlight lens"},
-  {"part": "kit_livery_lettering", "reason": "POLICE lettering and the roof unit number: one piece per glyph (and per letter hole), laid on the white panels"},
+  {"part": "kit_livery_lettering*", "reason": "POLICE lettering (rear doors, trunk) and the roof unit number: one piece per glyph, laid on the paint"},
   {"part": "kit_livery_star*", "reason": "door star and its black roundel, one per side"},
   {"part": "kit_livery_roof", "reason": "white roof panel laid on the roof (one piece)"},
   {"part": "kit_livery_doors", "reason": "white door panels laid on the doors (one per side)"}

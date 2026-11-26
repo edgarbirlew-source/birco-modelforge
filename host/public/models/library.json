@@ -751,22 +751,22 @@
    "id": "ccc_police",
    "title": "Police Interceptor",
    "date": "2026-11-26",
-   "glb": "data/ccc_police_v3.glb",
-   "sha256": "6fabed91709b9c9d7d8bc9fb5c1c8b703aabf187cb9d36ac497583d83796c51d",
-   "thumb": "img/ccc_police_v3.jpg",
+   "glb": "data/ccc_police_v4.glb",
+   "sha256": "12d80f8f789557f9019aa89d559a06e4163290da09469f70d41a8134455ad334",
+   "thumb": "img/ccc_police_v4.jpg",
    "photos": [
-    "img/ccc_police_v3.jpg",
-    "img/ccc_police_v3_views.jpg"
+    "img/ccc_police_v4.jpg",
+    "img/ccc_police_v4_views.jpg"
    ],
-   "summary": "Cross Country Chaos Police Interceptor, v3 (2026-11-26): the v2 sedan base unchanged, now in classic black and white as Edgar asked. Black body with white doors and roof, POLICE on the rear doors, a gold seven-point star on a black roundel on the front doors, unit number 17 on the roof, chrome dog-dish wheel covers on the black steel wheels, red and blue light bar, push bar, A-pillar spotlight and antenna pucks. The livery is flat vector paint laid on the body as its own parts, no pixels. The colour picker recolours the black and keeps the white doors and roof. One continuous body skin, real glass, lamps, grille, mirrors on mounts. The game still uses v1 until Edgar approves.",
-   "source": "Procedural Blender build recon/sedan/sedan_g1.py (sedan base driven by a SPEC, police kit as kit_* nodes incl. the black and white livery kit_livery_*; shared helpers recon/sedan/mfgeom.py). Size and stance from the game's police car file (ccc_police.glb, v1). Lettering outlines from the DejaVu Sans Bold font (free DejaVu fonts licence; only glyph outlines are in the model). Ambient occlusion baked to vertex colour; no textures, no photo pixels. Photos: Cycles renders of this file. Gates: recon/sedan/gates.py, evidence/police_g3.",
+   "summary": "Cross Country Chaos Police Interceptor, v4 (2026-11-26): the v2 sedan base unchanged, now in classic black and white as Edgar asked. Black body with white doors and roof, big POLICE lettering across the rear doors (76 cm) and on the trunk, a large gold seven-point star badge (35 cm) on the front doors, unit number 17 on the roof, chrome dog-dish wheel covers on the black steel wheels, red and blue light bar, push bar, A-pillar spotlight and antenna pucks. The livery is flat vector paint laid on the body as its own parts, no pixels. The colour picker recolours the black and keeps the white doors and roof. One continuous body skin, real glass, lamps, grille, mirrors on mounts. The game still uses v1 until Edgar approves.",
+   "source": "Procedural Blender build recon/sedan/sedan_g1.py (sedan base driven by a SPEC, police kit as kit_* nodes incl. the black and white livery kit_livery_*; shared helpers recon/sedan/mfgeom.py). Size and stance from the game's police car file (ccc_police.glb, v1). Lettering outlines from the DejaVu Sans Bold font (free DejaVu fonts licence; only glyph outlines are in the model). Ambient occlusion baked to vertex colour; no textures, no photo pixels. Photos: Cycles renders of this file. Gates: recon/sedan/gates.py, evidence/police_g4.",
    "checks": [
     [
      "Size and stance: wheel centres within 6 mm of the game car, overall size within 4 cm",
      true
     ],
     [
-     "Outline against the car it replaces (not a photo test): side 0.944, front 0.907, top 0.960 (gate 0.90 in every view). Evidence: evidence/police_g3",
+     "Outline against the car it replaces (not a photo test): side 0.944, front 0.907, top 0.959 (gate 0.90 in every view). Evidence: evidence/police_g4",
      true
     ],
     [
@@ -778,15 +778,15 @@
      true
     ],
     [
-     "Clean mesh: 96,593 triangles (under 100k), four wheel nodes, kit parts named kit_*",
+     "Clean mesh: 96,993 triangles (under 100k), four wheel nodes, kit parts named kit_*",
      true
     ],
     [
-     "Flat paint with no texture: black paint_body plus white paint_livery_white panels; glass, trim, lamps, lettering, kit and wheels never take paint",
+     "Flat paint with no texture: black paint_body plus the livery (paint_livery_white / black / gold: doors, roof, lettering, star), which colour changes leave alone; glass, trim, lamps, kit and wheels never take paint",
      true
     ],
     [
-     "Owner look review of v3 (black and white, Edgar 2026-11-26)",
+     "Owner look review of v4 (bigger star and POLICE, Edgar 2026-11-26)",
      null
     ],
     [
