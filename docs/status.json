@@ -134,7 +134,7 @@
   "updated": "2026-11-26",
   "doc": "https://github.com/edgarbirlew-source/birco-modelforge/blob/main/docs/WORK_IN_MODELFORGE.md",
   "works": [
-   "Browse the Library, turn, zoom, six views, download",
+   "Browse the Library (characters, vehicles, scenery kits), turn, zoom, six views, download",
    "Edit with instructions (type or dictate), checked copy, save as a new version, go back to any version",
    "Tap a part: colour, finish, see-through, tint, hide",
    "Uploads, truck kit pilot, this Status page"
@@ -161,9 +161,9 @@
     "2026-12-05 (estimate)"
    ],
    [
-    "Scenery pieces",
-    "not started; needs a scope decision",
-    "props 2026-12-10 (estimate)"
+    "New scenery kit form + send to game",
+    "pilot kits built by Claude (#238); waiting on your look review",
+    "2026-12-10 (estimate)"
    ]
   ]
  }
