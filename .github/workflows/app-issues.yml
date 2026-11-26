@@ -1,0 +1,45 @@
+name: app-issues (copy problem reports from the app to GitHub)
+
+# Owner-approved 2026-11-26. Problem reports made in the ModelForge app (Report a problem, or screenshots sent with
+# Edit with instructions) are copied here: pictures and report.json to the app-issues branch (reports/<id>/), plus one
+# GitHub issue each, labelled app-report + needs-cliff. A builder thread runs this on demand (workflow_dispatch) before
+# reading reports; it also runs four times a day. The app trusts this workflow's GitHub identity token, so no secret
+# is stored anywhere.
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: '23 1,7,13,19 * * *'
+
+permissions:
+  contents: write
+  issues: write
+  id-token: write
+
+concurrency:
+  group: app-issues
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: main
+      - name: Check out (or start) the app-issues branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --quiet "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" reports
+          cd reports
+          git config user.name "modelforge-app-issues"
+          git config user.email "modelforge-app-issues@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin app-issues >/dev/null; then git checkout -q app-issues
+          else git checkout -q --orphan app-issues && git rm -rq . && printf '# ModelForge app problem reports\n\nOne folder per report under reports/, copied by .github/workflows/app-issues.yml.\n' > README.md && git add README.md && git commit -qm "Start app-issues branch" && git push -q origin app-issues; fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node main/tools/app_issues_sync.mjs reports
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

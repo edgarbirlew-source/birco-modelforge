@@ -214,7 +214,28 @@ const SUBJECT_RE = new RegExp("\\s(?=(?:the\\s+|my\\s+|its\\s+|his\\s+)?(?:(?:le
 const acts0 = clause => INTENTS.filter(([k, re]) => re.test(clause)).map(([k]) => k);
 export const CAN_DO = 'make glass see-through or darker, make a finish glossy or matte, or chrome, brushed metal, rubber or tinted film, resize (wider, taller, longer, a %, or cm/inches), move parts, square up a windshield or window, attach a floating mirror or part, chop or lower a roof, taper boxy sides, slope a back or windshield, round flat tops, blend a part into the body under it, smooth lumps or wrinkles, change paint colour, remove a part, and close an open seam';
 
-export function plan(text, doc) {
+/* Marks drawn on a viewer snapshot (problem reports, 2026-11-26): the parts they circle, and for a one-piece model the
+   area around the circled points, so "fix this" / "this is lumpy" works on what was circled. Points come in the
+   part's own (node) space and are turned into model space here. */
+const REGION_WORD = /\b(front|rear|back end|top|bottom|underside|left|right|driver'?s?|passenger'?s?)\b/i;
+export function focusParts(focus, doc) {
+  if (!focus?.hits?.length) return null;
+  const live = doc.parts.filter(p => !p.removed), hit = [], pts = [];
+  for (const h of focus.hits) {
+    const p = live.find(q => q.node === h.node && (!h.name || q.name === h.name)) || (h.name ? live.find(q => q.name === h.name) : null);
+    if (!p) continue; hit.push(p);
+    if (Array.isArray(h.local) && h.local.length === 3) { const m = p.skinned ? [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] : p.matrix, [x, y, z] = h.local; pts.push([m[0] * x + m[4] * y + m[8] * z + m[12], m[1] * x + m[5] * y + m[9] * z + m[13], m[2] * x + m[6] * y + m[10] * z + m[14]]); }
+  }
+  if (!hit.length) return null;
+  const parts = [...new Set(hit)], whole = bbox(live), pb = bbox(parts);
+  const big = live.length <= 2 || pb.size.every((v, c) => v >= 0.6 * whole.size[c]); // the body of a one-piece scan: aim at the circled area, not the whole thing
+  let box = null;
+  if (big && pts.length) { const h = Math.max(...whole.size) * 0.15, mn = [0, 1, 2].map(c => Math.max(whole.min[c], Math.min(...pts.map(q => q[c])) - h)), mx = [0, 1, 2].map(c => Math.min(whole.max[c], Math.max(...pts.map(q => q[c])) + h)); box = { min: mn, max: mx, size: mx.map((v, c) => v - mn[c]), center: mx.map((v, c) => (v + mn[c]) / 2) }; }
+  return { parts, big, box, points: pts };
+}
+
+export function plan(text, doc, focus = null) {
+  const F = focusParts(focus, doc);
   // "too X" means "make it the opposite of X"
   text = text.replace(/\b(?:is|are|looks?|seems?)?\s*too (small|little|short|narrow|thin|low|big|large|tall|high|wide|long|fat|thick|boxy|flat|square|bumpy|lumpy|rough|sharp)\b/gi, (m, w) => ({ small: ' should be bigger', little: ' should be bigger', short: ' should be longer', narrow: ' should be wider', thin: ' should be wider', low: ' should be raised up', big: ' should be smaller', large: ' should be smaller', tall: ' too tall', high: ' too high', wide: ' should be narrower', long: ' should be shorter in length', fat: ' should be narrower', thick: ' should be thinner', boxy: ' boxy', flat: ' too flat', square: ' boxy', bumpy: ' bumpy', lumpy: ' lumpy', rough: ' rough', sharp: ' too sharp' })[w.toLowerCase()]);
   const clauses = text.replace(/\s+/g, ' ').split(/(?<=[.!?;\n])\s+|\s+(?:then|also|and then|plus)\s+|(?:,\s*(?:and\s+)?|\s+and\s+)(?=(?:make|paint|repaint|move|raise|lower|lift|drop|blend|smooth|chop|round|taper|slope|remove|delete|keep|leave|resize|scale|widen|narrow|shrink|close|fix|change|turn|attach|connect|square|straighten|don'?t|do not)\b)/i).map(s => s.trim()).filter(s => s.replace(/[^a-z]/gi, '').length > 2)
@@ -222,14 +243,17 @@ export function plan(text, doc) {
     .flatMap(c => { const out = []; let rest = c, m;
       while ((m = rest.slice(1).match(SUBJECT_RE))) { const at = m.index + 1, a = rest.slice(0, at).trim(), b = rest.slice(at).trim(); if (acts0(a).some(k => k !== 'protect') && acts0(b).some(k => k !== 'protect')) { out.push(a); rest = b; } else break; }
       out.push(rest); return out; });
-  const steps = [], skipped = [], protect = new Set(), protectNames = []; let lastParts = null, lastFeats = null;
+  const steps = [], skipped = [], protect = new Set(), protectNames = []; let lastParts = F && !F.big ? F.parts : null, lastFeats = null;
   const whole = doc.parts.filter(p => !p.removed);
   for (const clause of clauses) {
     const intents = INTENTS.filter(([k, re]) => k === 'paint' ? re.test(clause.replace(COLOR_RE, 'COLOR')) || (/\bmake\b|\bturn\b/i.test(clause) && COLOR_RE.test(clause)) : re.test(clause)).map(([k]) => k);
     // "blend the cab into the body": the part after into/with/onto is the surface, not something to reshape
     const refRe = /\b(?:in ?to|onto|with|against|to match|match(?:es)?|blend(?:s|ing)? (?:in )?(?:to|with)|flow(?:s)? (?:in ?to|with)|meet)\s+(?:the\s+)?(?:rest of the\s+)?([a-z ]{2,40}?)(?=[,.;!?]|$|\s+(?:and|so|but|then|because)\b)/gi;
     const refs = acts0(clause).includes('blend') ? [...clause.matchAll(refRe)].map(m => m[1]) : [];
-    const named = partsIn(refs.length ? clause.replace(refRe, ' ') : clause, doc), targets = named.parts.length ? named.parts : /\b(it|its|that|them|this)\b/i.test(clause) && lastParts ? lastParts : null;
+    const named = partsIn(refs.length ? clause.replace(refRe, ' ') : clause, doc);
+    let targets = named.parts.length ? named.parts : /\b(it|its|that|them|this)\b/i.test(clause) && lastParts ? lastParts : null;
+    const circled = !named.parts.length && F && !REGION_WORD.test(clause); // nothing named: the circled part (or area) is what this clause is about
+    if (!targets && circled && !F.big && !named.unknown.length) targets = F.parts;
     if (intents.length === 1 && intents[0] === 'protect' || (intents[0] === 'protect' && /^\s*(keep|leave|don'?t|do not|preserve|protect|lock)\b/i.test(clause))) {
       if (named.parts.length) { named.parts.forEach(p => protect.add(p)); protectNames.push(...named.parts.map(p => p.name)); }
       else if (!/\b(shape|everything else|rest|colou?r|moves?|size|proportions?)\b/i.test(clause)) skipped.push({ text: clause, reason: 'I could not find which part to keep. Name it, for example "keep the wheels".' });
@@ -240,6 +264,7 @@ export function plan(text, doc) {
       const likeM = clause.match(LIKE_RE), body = likeM ? clause.replace(likeM[0], ' ') : clause;
       const find = txt => { const n = partsIn(txt, doc); if (n.parts.length) return { parts: n.parts, feats: [] }; const f = n.unknown.map(w => featureOf(w, txt, doc, whole)).filter(Boolean); return f.length ? { parts: [], feats: f } : null; };
       let tgt = find(body); if (!tgt && /\b(it|its|them|this|that|they)\b/i.test(clause)) tgt = lastFeats ? { parts: [], feats: lastFeats } : lastParts ? { parts: lastParts, feats: [] } : null;
+      if (!tgt && circled && !F.big) tgt = { parts: F.parts, feats: [] };
       const ref = likeM ? find(likeM[1]) : null;
       const onlyLike = ![CLEAR_RE, DARK_RE, MATTE_RE, GLOSS_RE, FINISH_RE].some(r => r.test(clause));
       if (onlyLike && (!ref || /\bcamper|tacked on|stuck on|bolted on|sits? on top|box\b/i.test(clause))) { acts.splice(acts.indexOf('look'), 1); }
@@ -264,6 +289,7 @@ export function plan(text, doc) {
       if (left.length) { feats = []; named.unknown = left; } else named.unknown = [];
       if (acts0(clause).includes('attach') && feats.some(f => f.kind !== 'region')) feats = feats.filter(f => f.kind !== 'region'); // "attach the mirror to the door": the door is where it goes
     }
+    if (named.unknown.length && !named.parts.length && !cabZone && circled && !F.big) { named.unknown = []; targets = F.parts; } // "this mirror" with the mirror circled
     if (named.unknown.length && !named.parts.length && !cabZone) {
       const w = named.unknown, body = whole.some(p => /body|shell/i.test(p.name));
       skipped.push({ text: clause, reason: `I could not find ${w.length > 1 ? 'these' : 'the'} ${w.map(x => '“' + x + '”').join(' or ')} on this model, either by name or by looking for its shape and place${body && w.some(x => /fender|door|hood|bonnet|bumper|arch|quarter|panel|trunk|boot/.test(x)) ? ' (on this model the body is one piece)' : ''}. Say where it is instead, for example “the front”, “the left side” or “the top”, and I will work on that area.` });
@@ -297,11 +323,12 @@ export function plan(text, doc) {
       if (panes.length) { steps.push({ op: 'square', clause, label: panes.map(p => p.part.name).join(', '), features: panes.map(p => ({ kind: 'island', name: p.part.name.replace(/_/g, ' '), label: p.part.name, items: [p], parts: [p.part], box: p.box })), parts: panes.map(p => p.part) }); want.delete('square'); if (![...want].length) continue; }
     }
     if (targets) { lastParts = targets; lastFeats = null; }
-    const region = targets ? null : regionOf(clause, bbox(whole));
+    const region = targets ? null : circled && F.big && F.box && !named.unknown.length ? { name: 'circled area', box: F.box } : regionOf(clause, bbox(whole));
     const tparts = cabZone ? cabZone.parts : targets || whole, label = cabZone ? 'the cab (upper ' + Math.round(cabZone.box.size[1] * 100) + ' cm of ' + cabZone.parts.map(p => p.name).join(', ') + ')' : targets ? targets.map(p => p.name).join(', ') : region ? 'the ' + region.name + ' of the model' : 'the whole model';
     for (const op of ['close_seam', 'remove', 'square', 'attach', 'chop', 'taper', 'rake_rear', 'rake_front', 'round', 'blend', 'smooth', 'scale', 'move', 'paint']) {
       if (!want.has(op)) continue;
       if (cabZone && !['chop', 'taper', 'rake_rear', 'rake_front', 'round', 'smooth', 'paint', 'square'].includes(op)) { skipped.push({ text: clause, reason: `On this model the cab is one skin with ${cabZone.parts.map(p => p.name).join(', ')}, so “${LABEL[op]}” would change the whole body. Chop, taper, slope, round, smooth and paint work on the cab area.` }); continue; }
+      if (region?.name === 'circled area' && !['smooth', 'round', 'taper', 'rake_rear', 'rake_front'].includes(op)) { skipped.push({ text: clause, reason: `You circled part of ${F.parts.map(p => p.name).join(', ')}, which is one piece with the rest of the model, so “${LABEL[op]}” would change all of it. On a circled area I can smooth, round, taper or slope; to resize or move just that spot it needs to be its own part. Name the whole part (for example “make the ${F.parts[0].name.replace(/_/g, ' ')} bigger”) to change all of it.` }); continue; }
       const step = { op, clause, label, parts: tparts, region: cabZone ? cabZone.box : region?.box, named: !!targets, zone: !!cabZone };
       if (op === 'paint' && cabZone) { skipped.push({ text: clause, reason: `On this model the cab and ${cabZone.parts.map(p => p.name).join(', ')} share one paint, so a cab-only colour needs the cab split into its own part first. “Paint the body …” recolours both.` }); continue; }
       if (op === 'paint') { const c = colorOf(clause); if (!c) { skipped.push({ text: clause, reason: 'Say which colour, for example "paint the body navy" or a hex code like #1a3c6e.' }); continue; } step.color = c; }
@@ -401,15 +428,15 @@ function featureStep(s, doc, ctx, protect, done, notDone) {
 }
 
 /* Run instructions on a copy of the model bytes. Throws EditError for unreadable models. */
-export async function runEdit(source, text, { seamRepair } = {}) {
+export async function runEdit(source, text, { seamRepair, focus = null } = {}) {
   let bytes = source, seamNote = null;
-  const pre = plan(text, await readGLB(Buffer.from(source)));
+  const pre = plan(text, await readGLB(Buffer.from(source)), focus);
   if (pre.steps.some(s => s.op === 'close_seam')) {
     try { const r = await seamRepair(bytes); bytes = r.bytes; seamNote = { ok: true, text: `open edges ${r.openBefore} → ${r.openAfter}, ${r.trianglesAdded} triangles added` }; }
     catch (e) { seamNote = { ok: false, text: String(e.message || e).slice(0, 220) }; }
   }
   const doc = await readGLB(Buffer.from(bytes));
-  const { steps, skipped, protect, protectNames } = plan(text, doc);
+  const { steps, skipped, protect, protectNames } = plan(text, doc, focus);
   const done = [], notDone = skipped.map(s => ({ step: 'Not done', text: s.text, reason: s.reason }));
   const ctx = { doc, protect, paintable: mi => { const m = doc.json.materials?.[mi]; return m && !PROTECTED_MATS.test(m.name || ''); } };
   for (const s of steps) {
