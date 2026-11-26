@@ -29,7 +29,12 @@
   {"pair": ["kit_*", "kit_*"], "reason": "light bar lenses on the light bar base; rubber pads on the push bar; spotlight lens in its housing"},
   {"pair": ["kit_spotlight*", "shut_lines"], "reason": "spotlight post bolted next to the front door gap"},
   {"pair": ["shut_lines", "rear_black"], "reason": "deck lid gap runs past the plate pocket"},
-  {"pair": ["shut_lines", "lamp_*"], "reason": "hood gap runs over the top of the headlamp bezels"}
+  {"pair": ["shut_lines", "lamp_*"], "reason": "hood gap runs over the top of the headlamp bezels"},
+  {"pair": ["kit_livery*", "shut_lines"], "reason": "white door panels end under the door gap grooves, so the gaps stay visible over the livery"},
+  {"pair": ["kit_livery*", "door_handles"], "reason": "door handles stand on the white door panels"},
+  {"pair": ["kit_livery*", "mirror_*"], "reason": "mirror foot bolted through the white front door panel"},
+  {"pair": ["kit_livery*", "window_trim"], "reason": "white roof and door panels meet the black window surround"},
+  {"pair": ["kit_livery*", "glass"], "reason": "white roof panel meets the windshield and backlight edges"}
  ],
  "approved_small": [
   {"part": "wheel_*", "reason": "five chrome lug nuts and eight vent recesses per wheel are real separate pieces"},
@@ -37,6 +42,10 @@
   {"part": "lamp_*", "reason": "small turn and reverse lenses"},
   {"part": "door_handles", "reason": "one handle per door"},
   {"part": "exhaust", "reason": "two exhaust tips"},
-  {"part": "kit_spotlight*", "reason": "spotlight lens"}
+  {"part": "kit_spotlight*", "reason": "spotlight lens"},
+  {"part": "kit_livery_lettering", "reason": "POLICE lettering and the roof unit number: one piece per glyph (and per letter hole), laid on the white panels"},
+  {"part": "kit_livery_star*", "reason": "door star and its black roundel, one per side"},
+  {"part": "kit_livery_roof", "reason": "white roof panel laid on the roof (one piece)"},
+  {"part": "kit_livery_doors", "reason": "white door panels laid on the doors (one per side)"}
  ]
 }

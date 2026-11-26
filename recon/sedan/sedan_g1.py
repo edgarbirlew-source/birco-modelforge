@@ -50,7 +50,9 @@ SPEC = dict(
     # openings
     door_y=(1.00, -0.035, -0.955), bpillar=(0.03, -0.10),
     hood_x=0.78, hood_y=(1.215, 2.33), deck=(-1.99, -2.47, 0.78),
-    paint=(22, 30, 52),  # navy (paint shop recolours it)
+    paint=(14, 14, 16),  # black (paint shop recolours it); was navy (22, 30, 52) in v2
+    livery='bw',         # police kit livery: 'bw' = white doors and roof laid over the black paint, None = plain paint
+    unit='17',           # roof and deck unit number
 )
 if '--spec' in ARGS: SPEC.update(json.load(open(ARGS[ARGS.index('--spec') + 1])))
 S = SPEC
@@ -79,6 +81,11 @@ mat('light_red', (220, 20, 24), 0.0, 0.15, emit=(220, 20, 24), estr=2.0)
 mat('light_blue', (20, 60, 230), 0.0, 0.15, emit=(20, 60, 230), estr=2.0)
 mat('light_clear', (235, 238, 240), 0.0, 0.1)
 mat('light_bar_housing', (22, 22, 24), 0.2, 0.5)     # part of the light unit, never takes paint
+# police livery (vector, no pixels): white panels are paint (Perceptifx counts them as painted body) but the colour
+# pickers leave anything named *livery* alone, so a recolour changes the black and keeps the white doors and roof
+mat('paint_livery_white', (238, 239, 241), 0.0, 0.25)
+mat('livery_lettering_black', (12, 12, 14), 0.0, 0.4)
+mat('livery_badge_gold', (212, 168, 62), 0.9, 0.25)
 
 ZT, ZB, HW, HCp = P(S['ZT']), P(S['ZB']), P(S['HW']), P(S['HC'])
 NT, NB = S['NT'], S['NB']
@@ -350,7 +357,7 @@ def build_mirrors():
         hc_ = p + n * 0.10 + [0, -0.02, 0.07]
         arm = tube([p + n * 0.012, p + n * 0.05 + [0, 0, 0.02], hc_ - n * 0.05 + [0, 0, -0.01]], 0.018, 12)
         head = rbox((0, 0, 0), (0.16, 0.085, 0.115), 0.032, 6); head = (head[0] + hc_, head[1])
-        glass_ = rbox((0, 0, 0), (0.14, 0.006, 0.095), 0.028, 6); glass_ = (glass_[0] + hc_ + [0, -0.0435, 0], glass_[1])
+        glass_ = rbox((0, 0, 0), (0.14, 0.006, 0.095), 0.028, 4); glass_ = (glass_[0] + hc_ + [0, -0.0435, 0], glass_[1])
         parts.append((s, [foot, arm, head], glass_))
     return parts
 
@@ -361,7 +368,7 @@ def build_front():
     grille.append(front_patch(-0.42, 0.42, 0.66, 0.85, 0.006, 30, 10, 0.010, rc=0.035))
     for z in np.linspace(0.69, 0.82, 4):                        # grille bars
         pts = []
-        for x in np.linspace(-0.40, 0.40, 40):
+        for x in np.linspace(-0.40, 0.40, 30):
             p, n = hit((x, 4.0, z), (0, -1, 0)); pts.append(p + n * 0.014)
         black.append(tube(pts, 0.0065, 8))
     black.append(front_patch(-0.58, 0.58, 0.33, 0.50, 0.006, 30, 8, 0.010, rc=0.05))    # lower intake
@@ -410,7 +417,7 @@ def wheel(side):
         prof.append((rr + 0.012 + (R - 0.028 - rr - 0.012) * t, W / 2 * (0.84 + 0.14 * math.sin(t * math.pi * 0.85))))
     for a in np.linspace(0, math.pi / 2, 5)[1:]: prof.append((R - 0.028 + 0.028 * math.sin(a), W / 2 - 0.028 + 0.028 * math.cos(a)))
     gro = [-0.3, -0.1, 0.1, 0.3]
-    for x in np.linspace(W / 2 - 0.028, -(W / 2 - 0.028), 26):
+    for x in np.linspace(W / 2 - 0.028, -(W / 2 - 0.028), 14):
         prof.append((R - (0.007 if min(abs(x / W - g) for g in gro) < 0.03 else 0.0), x))
     for a in np.linspace(0, math.pi / 2, 5)[1:]: prof.append((R - 0.028 + 0.028 * math.cos(a), -(W / 2 - 0.028) - 0.028 * math.sin(a)))
     for t in np.linspace(0, 1, 9)[1:]:
@@ -427,12 +434,15 @@ def wheel(side):
         holes.append((xf(V, rotm('X', a), (f + 0.004, rr * 0.75 * math.cos(a), rr * 0.75 * math.sin(a))), F))
     cap = lathe([(0.0, f + 0.05), (0.04, f + 0.045), (0.075, f + 0.025), (0.082, f + 0.008), (0.0, f + 0.008)], 32, 'x')
     nuts = []
-    for k in range(5):
+    if KIT:      # police kit: chrome dog-dish wheel cover over the hub and lug nuts (the classic patrol car steel wheel)
+        cap = lathe([(0.0, f + 0.058), (0.06, f + 0.055), (0.11, f + 0.045), (0.138, f + 0.030), (0.150, f + 0.014),
+                     (0.152, f + 0.006), (0.0, f + 0.006)], 28, 'x')
+    for k in range(0 if KIT else 5):
         a = k * 2 * math.pi / 5
         V, F = lathe([(0.0, 0), (0.011, 0), (0.011, 0.02), (0.0, 0.024)], 8, 'x')
         nuts.append((xf(V, None, (f + 0.012, 0.105 * math.cos(a), 0.105 * math.sin(a))), F))
     back = lathe([(0.0, -W / 2 * 0.2), (rr - 0.02, -W / 2 * 0.2), (rr - 0.02, -W / 2 * 0.26), (0.0, -W / 2 * 0.26)], seg, 'x')
-    parts = [tyre, rim, merge(*holes), merge(cap, *nuts), back]
+    parts = [tyre, rim, merge(*holes), merge(cap, *nuts) if nuts else cap, back]
     if side < 0: parts = [mirror_x(*p) for p in parts]
     V, F = merge(*parts)
     mi = sum(([k] * len(p[1]) for k, p in enumerate(parts)), [])
@@ -458,8 +468,8 @@ def build_lightbar():
     for s, lst in ((-1, red), (1, blue)):                    # driver side red, passenger side blue
         for k in range(3):
             x = s * (0.105 + 0.138 * k + 0.068)
-            lst.append(rbox((x, y, z0 + 0.112), (0.13, D - 0.03, 0.065), 0.022, 5))
-    clear.append(rbox((0, y, z0 + 0.112), (0.17, D - 0.03, 0.065), 0.022, 5))
+            lst.append(rbox((x, y, z0 + 0.112), (0.13, D - 0.03, 0.065), 0.022, 4))
+    clear.append(rbox((0, y, z0 + 0.112), (0.17, D - 0.03, 0.065), 0.022, 4))
     for s in (1, -1):
         clear.append(rbox((s * (L / 2 - 0.035), y, z0 + 0.108), (0.05, D - 0.04, 0.055), 0.02, 4))
     return merge(*base, *feet), merge(*red), merge(*blue), merge(*clear)
@@ -505,6 +515,98 @@ def build_antennas():
         V, F = lathe([(0.0, -0.002), (0.040, -0.002), (0.042, 0.006), (0.034, 0.022), (0.018, 0.032), (0.0, 0.034)], 20, 'z')
         out.append((V + p, F))
     return merge(*out)
+
+
+
+# ------------------------------------------------------------------ police livery (part of the kit): white door and roof panels
+# laid 2 mm over the paint, POLICE lettering, door star, roof unit number. All vector geometry, no textures.
+FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'      # DejaVu fonts licence (free, Bitstream Vera based)
+LIV_OFF = 0.002
+
+
+def zbelt(y): return upper(y, 60, 60)['wall'][0, 1]
+
+
+def build_livery_doors():
+    """white panel over both doors on each side: from the front door gap to the rear door gap, sill to belt.
+    Edges sit under the door gap grooves, so the panel reads as the painted doors."""
+    yf, ym, yr = S['door_y']; zsill = 0.36
+    ys = np.linspace(yf, yr, int(54 * Q)); out = []
+    for s in (1, -1):
+        Gr = np.zeros((len(ys), 14, 3)); Nn = np.zeros_like(Gr)
+        for i, y in enumerate(ys):
+            zt = zbelt(y) - 0.014
+            for j, z in enumerate(np.linspace(zsill, zt, 14)):
+                p, n = hit((3.0 * s, y, z), (-s, 0, 0))
+                Gr[i, j] = p + n * LIV_OFF; Nn[i, j] = n
+        V, F = patch(Gr)
+        if s < 0: F = [tuple(reversed(f)) for f in F]
+        out.append((V, F))
+    return merge(*out)
+
+
+def build_livery_roof():
+    yt = y_where_h(S['roof_full'] - 0.035, True); yt2 = y_where_h(S['roof_full'] - 0.04, False)
+    return laid(cap_grid(yt - 0.012, yt2 - 0.004, 0.032, int(36 * Q), int(26 * Q)), LIV_OFF, OUT_UP)
+
+
+def text_outline(txt, size):
+    """flat glyph mesh of txt (x along the text, y up, centred), from a Blender text curve"""
+    cu = bpy.data.curves.new('t_' + txt, 'FONT'); cu.body = txt; cu.size = size; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
+    cu.font = bpy.data.fonts.load(FONT, check_existing=True); cu.resolution_u = 3; cu.fill_mode = 'BOTH'
+    o = bpy.data.objects.new('t_' + txt, cu); G.COLL.objects.link(o)
+    dg = bpy.context.evaluated_depsgraph_get(); me = o.evaluated_get(dg).to_mesh()
+    me.calc_loop_triangles()
+    V = np.array([v.co[:] for v in me.vertices]); F = [tuple(t.vertices) for t in me.loop_triangles]
+    o.to_mesh_clear(); bpy.data.objects.remove(o); bpy.data.curves.remove(cu)
+    return V, F
+
+
+def on_side(VF, s, yc, zc, off):
+    """lay a flat (u, v) mesh on the body side s, u along the car as read from that side"""
+    V, F = VF; out = []
+    for u, v, _ in V:
+        p, n = hit((3.0 * s, yc + s * u, zc + v), (-s, 0, 0)); out.append(p + n * off)
+    return np.array(out), F
+
+
+def star(r1, r0, k=7):
+    a = np.pi / 2 + np.arange(2 * k) * np.pi / k; r = np.where(np.arange(2 * k) % 2 == 0, r1, r0)
+    V = np.r_[[[0.0, 0.0, 0.0]], np.c_[r * np.cos(a), r * np.sin(a), np.zeros(2 * k)]]
+    F = [(0, 1 + i, 1 + (i + 1) % (2 * k)) for i in range(2 * k)]
+    return V, F
+
+
+def disc(r, n=40, z=0.0):
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    V = np.r_[[[0.0, 0.0, z]], np.c_[r * np.cos(a), r * np.sin(a), np.full(n, z)]]
+    return V, [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)]
+
+
+def build_livery_marks():
+    yf, ym, yr = S['door_y']; letters, gold, black_ring = [], [], []
+    word = text_outline('POLICE', 0.165)
+    for s in (1, -1):
+        zc = 0.80
+        letters.append(on_side(word, s, (ym + yr) / 2 + 0.02, zc, LIV_OFF + 0.0015))        # rear door
+        yc = (yf + ym) / 2 + 0.02                                                              # front door: gold star in a black ring
+        black_ring.append(on_side(disc(0.11), s, yc, zc, LIV_OFF + 0.0012))                   # black roundel
+        gold.append(on_side(star(0.098, 0.05), s, yc, zc, LIV_OFF + 0.0024))                  # seven-point gold star on it
+    # unit number on the roof, read from above with the nose up (for the helicopter), and on the deck lid
+    num = text_outline(S['unit'], 0.24)
+    V, F = num; out = []
+    for u, v, _ in V:
+        p, n = hit((u, -0.56 + v, 3.0), (0, 0, -1)); out.append(p + n * (LIV_OFF + 0.0015))
+    letters.append((np.array(out), F))
+    return merge(*letters), merge(*gold), merge(*black_ring)
+
+
+def build_whip():
+    """trunk-mounted whip antenna on a spring base (classic patrol car), base 2 mm into the deck lid"""
+    p, n = roof_z(0.42, -2.25)
+    base = lathe([(0.0, -0.002), (0.022, -0.002), (0.018, 0.03), (0.008, 0.05), (0.0, 0.05)], 12, 'z')
+    whip = tube([p + [0, 0, 0.045], p + [0, 0.01, 0.40], p + [0, 0.03, 0.72]], np.linspace(0.0035, 0.0018, 3), 6)
+    return merge((base[0] + p, base[1]), whip)
 
 
 # ------------------------------------------------------------------ assemble
@@ -560,7 +662,13 @@ if KIT:
     add('kit_lightbar_blue', blue, 'light_blue', kit); add('kit_lightbar_clear', clr, 'light_clear', kit)
     pb, pads = build_pushbar(); add('kit_pushbar', pb, 'chassis_mech', kit); add('kit_pushbar_pads', pads, 'rubber_tyre', kit)
     sp, spl = build_spotlight(); add('kit_spotlight', sp, 'chrome', kit); add('kit_spotlight_lens', spl, 'lamp_head_lens', kit)
-    add('kit_antennas', build_antennas(), 'satin_black', kit)
+    add('kit_antennas', build_antennas(), 'satin_black', kit)   # build_whip() kept for a non-game look: 72 cm whip breaks the size gate
+    if S.get('livery') == 'bw':
+        add('kit_livery_doors', build_livery_doors(), 'paint_livery_white', kit)
+        add('kit_livery_roof', build_livery_roof(), 'paint_livery_white', kit)
+        lt, gd, rg = build_livery_marks()
+        add('kit_livery_lettering', lt, 'livery_lettering_black', kit); add('kit_livery_star', gd, 'livery_badge_gold', kit)
+        add('kit_livery_star_ring', rg, 'livery_lettering_black', kit)
 
 for nm, (x, y, z), side in (('wheel_front_l', S['wheel_front'], -1), ('wheel_front_r', S['wheel_front'], 1),
                              ('wheel_rear_l', S['wheel_rear'], -1), ('wheel_rear_r', S['wheel_rear'], 1)):
