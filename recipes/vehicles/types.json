@@ -58,7 +58,13 @@
    "wing*",
    "bed_*",
    "box_*"
-  ]
+  ],
+  "style": {
+   "_doc": "Look rules (Edgar 2026-11-26 on monster truck v2: \"needs crisper lines. All of these vehicles are going to start looking the same with those smooth rounded corners\", lesson L-MT1). Every procedural vehicle gets tight corner radii (a few cm, not generous fillets), real feature lines and a character of its own. The smooth-paint gate (no fold over 20 degrees) applies to the faces; a feature line is a deliberate fold just under it at one line. crisp_lines turns on VG18 for the type: a horizontal body crease at least min_crease_m long on each side, folding crease_deg or more. Builder settings (corner radii, crease height and depth, arch shape) live in each vehicle's recipe under style.build.",
+   "crisp_lines": null,
+   "max_corner_radius_m": 0.04,
+   "references": "style references are for look only, never measurements, never copy badges"
+  }
  },
  "types": {
   "sedan": {
@@ -120,6 +126,10 @@
      "cabin*",
      "mat:interior*"
     ]
+   },
+   "style": {
+    "character": "Sedan: a crisp shoulder (belt) line from headlamp to tail lamp and sharp hood and trunk edges; not a soft pebble. Crease check off until the sedan base is rebuilt (the approved police car predates the rule).",
+    "crisp_lines": null
    }
   },
   "hotrod": {
@@ -179,6 +189,10 @@
      "steering*",
      "mat:interior*"
     ]
+   },
+   "style": {
+    "character": "'32-style hot rod: separate cycle fenders, crisp body reveal lines and a sharp grille shell; its round fenders are the character, not soft slabs.",
+    "crisp_lines": null
    }
   },
   "pickup": {
@@ -236,6 +250,13 @@
      "cabin*",
      "mat:interior*"
     ]
+   },
+   "style": {
+    "character": "Square-body / OBS pickup: flat slab sides, a sharp horizontal body crease along cab and bed, squared wheel arches, flat hood with crisp edges, upright windshield and cab back.",
+    "crisp_lines": {
+     "crease_deg": 8,
+     "min_crease_m": 2.5
+    }
    }
   },
   "monster_truck": {
@@ -293,6 +314,13 @@
      "roll*",
      "mat:interior*"
     ]
+   },
+   "style": {
+    "character": "Lifted square-body pickup on monster tyres: flat slab sides, a sharp horizontal body crease along cab and bed, squared arches with black flares, flat hood with a crisp front edge, upright windshield and cab back, black cowl panel.",
+    "crisp_lines": {
+     "crease_deg": 8,
+     "min_crease_m": 2.5
+    }
    }
   },
   "bus": {
@@ -342,6 +370,13 @@
      "seat*",
      "mat:interior*"
     ]
+   },
+   "style": {
+    "character": "School bus: flat slab sides with rub-rail creases, crisp roof edge, upright flat front and back.",
+    "crisp_lines": {
+     "crease_deg": 8,
+     "min_crease_m": 4.0
+    }
    }
   },
   "sports": {
@@ -390,6 +425,10 @@
      "cabin*",
      "mat:interior*"
     ]
+   },
+   "style": {
+    "character": "Sports car: tight, taut surfaces with one sharp character line; rounded only where the real car is.",
+    "crisp_lines": null
    }
   },
   "coupe": {
@@ -442,6 +481,10 @@
      "cabin*",
      "mat:interior*"
     ]
+   },
+   "style": {
+    "character": "Muscle coupe: long hood with crisp edges, a hard fender-top line and a hip kick over the rear wheel. Crease check off until the first build.",
+    "crisp_lines": null
    }
   }
  }

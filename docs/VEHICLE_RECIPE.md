@@ -39,6 +39,7 @@ pulling these out." Every mistake caught on a vehicle so far is now an automatic
 | VG15 laid_on_shade | glass, livery panels, lettering speckled or darkened by the shade bake | hot rod v3, police v3/v4 (found by this pipeline) |
 | VG16 served | Workbench library not pointing at the gated file | police v2 (Edgar saw the old scan) |
 | VG17 masters | an approved master changed or written over | standing rule |
+| VG18 crisp_lines | a type whose style asks for crisp lines has no real horizontal body crease (soft rounded slab sides) | monster truck v2 "needs crisper lines" (L-MT1) |
 
 All 24 lessons with Edgar's words, causes and evidence: `apprentice/defects/vehicle_review_lessons.json`.
 

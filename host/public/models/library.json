@@ -649,46 +649,46 @@
    "id": "ccc_monster",
    "title": "Monster Truck",
    "date": "2026-11-26",
-   "glb": "data/ccc_monster_v2.glb",
-   "sha256": "a347c5d82c6c828307e8121098b253d92715c263dd22e4d848c8fef446cd98b9",
-   "thumb": "img/ccc_monster_v2.jpg",
+   "glb": "data/ccc_monster_v3.glb",
+   "sha256": "ff84511322d0551b1a42d4e4af972832cada862dab805490ed773622daec240a",
+   "thumb": "img/ccc_monster_v3.jpg",
    "photos": [
-    "img/ccc_monster_v2.jpg",
-    "img/ccc_monster_v2_views.jpg"
+    "img/ccc_monster_v3.jpg",
+    "img/ccc_monster_v3_views.jpg"
    ],
-   "summary": "Cross Country Chaos Monster Truck, v2 (2026-11-26): rebuilt cleanly in Blender the same way as the '32 Hot Rod and the Police Interceptor, instead of the cleaned AI scan, and reshaped to the game truck's outline (Edgar 2026-11-26). One continuous regular-cab body skin (the cab rises out of the body, nothing stacked on), a separate pickup bed with wheel tubs and a tailgate, real glass and black window surrounds, truck mirrors on arms bolted to the doors, square headlamps, chrome grille surround, steel bumpers on frame brackets, four driving lamps on the front bumper, low black fender flares, a frame with boxed belly side plates, four-link suspension and link-mount crossmembers, two red coil-over shocks per wheel, trussed axles and differentials, a roll cage in the bed with its hoop right behind the cab and two braces back to the bed rails, and huge chevron-lug tyres on polished beadlock wheels. Same wheel positions and tyre size as the game truck. The roof is a clean flat crown, so the shop's roof scoop and roof light bar both seat on it (the old roof lamp pods moved to the bumper). Monster green by default; the colour picker recolours the body and keeps the black side stripe. The game still uses v1 until Edgar approves.",
+   "summary": "Cross Country Chaos Monster Truck, v3 (2026-11-26): crisp lines on Edgar's note (\"needs crisper lines\"), square-body style: flat slab sides with a sharp horizontal body crease along the cab and bed, squared wheel arches and flares, a flat hood with a crisp front edge, a crisp roof edge, a black cowl panel at the windshield base and a square-cornered bed. v2 was rebuilt cleanly in Blender the same way as the '32 Hot Rod and the Police Interceptor, instead of the cleaned AI scan, and reshaped to the game truck's outline (Edgar 2026-11-26). One continuous regular-cab body skin (the cab rises out of the body, nothing stacked on), a separate pickup bed with wheel tubs and a tailgate, real glass and black window surrounds, truck mirrors on arms bolted to the doors, square headlamps, chrome grille surround, steel bumpers on frame brackets, four driving lamps on the front bumper, low black fender flares, a frame with boxed belly side plates, four-link suspension and link-mount crossmembers, two red coil-over shocks per wheel, trussed axles and differentials, a roll cage in the bed with its hoop right behind the cab and two braces back to the bed rails, and huge chevron-lug tyres on polished beadlock wheels. Same wheel positions and tyre size as the game truck. The roof is a clean flat crown, so the shop's roof scoop and roof light bar both seat on it (the old roof lamp pods moved to the bumper). Monster green by default; the colour picker recolours the body and keeps the black side stripe. The game still uses v1 until Edgar approves.",
    "source": "Procedural Blender build recon/monster/monster_g1.py (shared helpers recon/sedan/mfgeom.py). Size and stance from the game's monster truck file (ccc_monster.glb, v1): wheel centres, tyre size, length, width, belt and roof height. No scan, no textures, no photo pixels, no badges; the side stripe is vector geometry (paint_livery_black). Ambient occlusion baked to vertex colour. Photos: Cycles renders of this file. Gates: recon/sedan/gates.py with engine/fuse/integrity_seams_monster.json, evidence/monster_g1.",
    "checks": [
     [
-     "Size and stance: wheel centres within 7 mm of the game truck, length within 4.2 cm, width within 1.1 cm. Overall height is 18.2 cm lower on purpose: the old roof lamp pods are gone (the cab roof is the old cab roof height, 2.41 m)",
+     "Size and stance: wheel centres within 7 mm of the game truck, length within 4.2 cm, width within 1.1 cm. Overall height is 18.5 cm lower on purpose: the old roof lamp pods are gone (the cab roof is the old cab roof height)",
      true
     ],
     [
-     "Outline against the AI-scan truck it replaces (not a photo test): side 0.905, front 0.902, top 0.947, gate 0.90 in every view (the game file passes too: 0.905 / 0.902 / 0.947). Reshaped to it on Edgar's choice: regular cab, cage hoop behind the cab, belly side plates, link-mount crossmembers, axle truss. Evidence: evidence/monster_g1",
+     "Outline against the AI-scan truck it replaces (not a photo test): side 0.901, front 0.902, top 0.946, gate 0.90 in every view (the game file passes too). The squared arches open more of the side than v2's round ones, so the margin is small. Evidence: evidence/monster_g1",
      true
     ],
     [
-     "Smooth paint skin: no visible crease over 20 degrees (63,626 edges checked)",
+     "Smooth paint skin: no fold over 20 degrees (65,552 edges checked). The body crease folds about 17 degrees at one line, so it reads crisp without breaking the gate; new check VG18 finds it (4.6 m each side; v2 had none)",
      true
     ],
     [
-     "Overlap and orphan tests pass with the monster truck seam list (engine/fuse/integrity_seams_monster.json)",
+     "Overlap and orphan tests pass with the monster truck seam list (engine/fuse/integrity_seams_monster.json, now with the cowl panel)",
      true
     ],
     [
-     "Workbench model 117,064 triangles (full detail); the game file built from the same script (--q=0.5 --qbody=1) is 95,320 triangles (under 100k), Low 74,296; four wheel nodes",
+     "Workbench model 121,226 triangles (full detail); the game file built from the same script (--q=0.5 --qbody=1) is 98,343 triangles (under 100k), Low 74,559; four wheel nodes",
      true
     ],
     [
-     "Flat paint with no texture: green paint_body plus the black side stripe (paint_livery_black, which colour changes leave alone); glass, trim, lamps, chassis and wheels never take paint",
+     "Flat paint with no texture: green paint_body plus the black side stripe (paint_livery_black, which colour changes leave alone); glass, trim, cowl, lamps, chassis and wheels never take paint",
      true
     ],
     [
-     "Shop roof scoop and roof light bar seat on the new roof on a local game build (car-game test/accessory_fit.js: roof scoop foot 9 cm into the skin, light bar feet 9 cm; hood scoop, shaker and cowl seat too)",
+     "Shop roof scoop and roof light bar seat on the v3 roof on a local game build (car-game test/accessory_fit.js ALL PASSED; hood scoop, shaker and cowl seat too)",
      true
     ],
     [
-     "Owner look review of v2",
+     "Owner look review of v3",
      null
     ],
     [
