@@ -1,0 +1,28 @@
+{
+ "schema": "birco-vehicle-recipe/1",
+ "id": "ccc_police",
+ "title": "Police Interceptor",
+ "type": "sedan",
+ "kit": "police",
+ "builder": {"cmd": "python3 recon/sedan/sedan_g1.py {out}", "game_lod": "SEDAN_Q=0.6 python3 recon/sedan/sedan_g1.py {out_lod}"},
+ "spec": {
+  "_source": "The game's police car file ccc_police.glb (v1, 2026-11-24): overall size and wheel centres; nose +y, up +z, metres",
+  "length": 5.1, "width": 2.009, "height": 1.714,
+  "wheel_centres": {"wheel_front_l": [-0.794, 1.499, 0.346], "wheel_front_r": [0.793, 1.498, 0.347], "wheel_rear_l": [-0.795, -1.388, 0.345], "wheel_rear_r": [0.793, -1.386, 0.346]}
+ },
+ "required_extra": {"light bar": ["kit_lightbar*"], "push bar": ["kit_pushbar*"], "POLICE lettering": ["kit_livery_lettering*"], "door badge": ["kit_livery_star*"]},
+ "livery": {
+  "scheme": "classic black and white (Edgar 2026-11-26: prefers black and white over navy)",
+  "materials": {"paint_body": [14, 14, 16], "paint_livery_white": [235, 235, 235]},
+  "required_parts": ["kit_livery_doors*", "kit_livery_roof*"],
+  "text": [{"part": "kit_livery_lettering"}, {"part": "kit_livery_lettering_trunk"}],
+  "badges": [{"part": "kit_livery_star"}]
+ },
+ "library": {"id": "ccc_police"},
+ "history": [
+  {"version": "v1", "glb": "host/public/models/data/ccc_police.glb", "review": "rejected", "date": "2026-11-26", "edgar": "Too wrinkled needs more polygon shapes (the Workbench was still serving the old AI scan)", "lessons": ["L-PR1", "L-PR6"]},
+  {"version": "v2", "glb": "host/public/models/data/ccc_police_v2.glb", "review": "rejected", "date": "2026-11-26", "edgar": "needs to look more like a police car and I prefer black and white instead of navy blue", "lessons": ["L-PR2", "L-PR4"]},
+  {"version": "v3", "glb": "host/public/models/data/ccc_police_v3.glb", "review": "rejected", "date": "2026-11-26", "edgar": "Bigger police star and police text", "lessons": ["L-PR3"]},
+  {"version": "v4", "glb": "host/public/models/data/ccc_police_v4.glb", "review": "pending", "date": "2026-11-26", "edgar": null, "lessons": []}
+ ]
+}

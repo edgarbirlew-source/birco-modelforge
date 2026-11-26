@@ -1,0 +1,448 @@
+{
+ "schema": "birco-vehicle-type/1",
+ "_doc": "One entry per vehicle type. A vehicle recipe (recipes/vehicles/<id>.json) names its type and inherits everything here. Proportion envelopes come from real production vehicles of that type (published dimensions), never from our own builds, so they can judge a new build fairly. Every rule cites the lesson it came from in apprentice/defects/vehicle_review_lessons.json.",
+ "defaults": {
+  "tolerances": {
+   "size_rel": 0.02,
+   "size_abs_m": 0.05,
+   "wheel_centre_m": 0.015
+  },
+  "game_lod": {
+   "max_tris": 100000,
+   "builder_flag": "--q"
+  },
+  "glass": {
+   "min_vertex_shade": 0.85,
+   "max_shade_spread": 0.12,
+   "min_albedo_luma": 0.1,
+   "need_interior": true,
+   "interior_hit_min": 0.25
+  },
+  "attach": {
+   "max_gap_m": 0.005,
+   "max_sink_m": 0.015,
+   "max_sink_frac": 0.05,
+   "min_piece_area_m2": 0.0001,
+   "group_gap_m": 0.01
+  },
+  "legibility": {
+   "phone_px_across_length": 360,
+   "min_text_cap_px": 8,
+   "min_badge_px": 18
+  },
+  "surface": {
+   "wrinkle_deg": 12,
+   "max_wrinkle_frac": 0.1
+  },
+  "free_float_ok": [
+   "wheel_*",
+   "q_wheel_*"
+  ],
+  "upper_separate_ok": [
+   "kit_*",
+   "acc_*",
+   "accessory_*",
+   "camper_shell*",
+   "roof_rack*",
+   "lightbar*",
+   "rollbar*",
+   "roll_bar*",
+   "mirror*",
+   "windshield_frame*",
+   "windshield_glass*",
+   "belt_molding*",
+   "spotlight*",
+   "antenna*",
+   "scoop*",
+   "spoiler*",
+   "wing*",
+   "bed_*",
+   "box_*"
+  ]
+ },
+ "types": {
+  "sedan": {
+   "base_builder": "recon/sedan/sedan_g1.py",
+   "windshield": "curved",
+   "proportions": {
+    "h_over_l": [
+     0.26,
+     0.34
+    ],
+    "w_over_l": [
+     0.35,
+     0.43
+    ],
+    "wb_over_l": [
+     0.54,
+     0.63
+    ],
+    "wheel_d_over_h": [
+     0.4,
+     0.55
+    ]
+   },
+   "required": {
+    "glass": [
+     "mat:glass"
+    ],
+    "head lamps": [
+     "lamp_head*",
+     "mat:lamp_head*"
+    ],
+    "tail lamps": [
+     "lamp_tail*",
+     "mat:light_tail*",
+     "mat:lamp_tail*"
+    ],
+    "mirrors": [
+     "mirror*"
+    ],
+    "grille": [
+     "grille*",
+     "mat:mech_grille*"
+    ],
+    "plate": [
+     "plate*",
+     "mat:plate*"
+    ],
+    "door handles": [
+     "door_handle*",
+     "handle*"
+    ],
+    "four wheels": [
+     "wheel_*:4"
+    ],
+    "interior": [
+     "interior*",
+     "seat*",
+     "dash*",
+     "cabin*",
+     "mat:interior*"
+    ]
+   }
+  },
+  "hotrod": {
+   "base_builder": "recon/hotrod/hr_g7.py",
+   "windshield": "flat",
+   "proportions": {
+    "h_over_l": [
+     0.33,
+     0.48
+    ],
+    "w_over_l": [
+     0.4,
+     0.54
+    ],
+    "wb_over_l": [
+     0.6,
+     0.74
+    ],
+    "wheel_d_over_h": [
+     0.4,
+     0.62
+    ]
+   },
+   "required": {
+    "glass": [
+     "mat:glass"
+    ],
+    "windshield": [
+     "windshield*"
+    ],
+    "head lamps": [
+     "lamp_head*"
+    ],
+    "tail lamps": [
+     "lamp_tail*"
+    ],
+    "mirror": [
+     "mirror*"
+    ],
+    "grille": [
+     "grille*"
+    ],
+    "engine": [
+     "engine*"
+    ],
+    "plate": [
+     "plate*"
+    ],
+    "four wheels": [
+     "wheel_*:4"
+    ],
+    "interior": [
+     "interior*",
+     "seat*",
+     "dash*",
+     "cabin*",
+     "steering*",
+     "mat:interior*"
+    ]
+   }
+  },
+  "pickup": {
+   "base_builder": "engine/kit/body_hd.py",
+   "windshield": "curved",
+   "proportions": {
+    "h_over_l": [
+     0.28,
+     0.42
+    ],
+    "w_over_l": [
+     0.32,
+     0.42
+    ],
+    "wb_over_l": [
+     0.55,
+     0.7
+    ],
+    "wheel_d_over_h": [
+     0.38,
+     0.52
+    ]
+   },
+   "required": {
+    "glass": [
+     "mat:glass"
+    ],
+    "head lamps": [
+     "lamp_head*",
+     "mat:lamp_head*",
+     "headlamp*"
+    ],
+    "tail lamps": [
+     "lamp_tail*",
+     "mat:light_tail*",
+     "taillamp*"
+    ],
+    "mirrors": [
+     "mirror*"
+    ],
+    "grille": [
+     "grille*"
+    ],
+    "bed": [
+     "bed*",
+     "box*"
+    ],
+    "four wheels": [
+     "wheel_*:4"
+    ],
+    "interior": [
+     "interior*",
+     "seat*",
+     "dash*",
+     "cabin*",
+     "mat:interior*"
+    ]
+   }
+  },
+  "monster_truck": {
+   "base_builder": "(none yet: pickup body on a monster chassis)",
+   "windshield": "curved",
+   "_proportions_source": "Real monster trucks: 66 in (1.68 m) tyres, about 3.0-3.7 m tall, 3.0-3.7 m wide, 4.5-5.8 m long (published event-truck specs). Game trucks are often a lifted pickup on oversized tyres, so the envelope is wide.",
+   "proportions": {
+    "h_over_l": [
+     0.45,
+     0.95
+    ],
+    "w_over_l": [
+     0.45,
+     0.85
+    ],
+    "wb_over_l": [
+     0.5,
+     0.75
+    ],
+    "wheel_d_over_h": [
+     0.4,
+     0.65
+    ]
+   },
+   "required": {
+    "glass": [
+     "mat:glass"
+    ],
+    "head lamps": [
+     "lamp_head*",
+     "mat:lamp_head*",
+     "headlamp*"
+    ],
+    "tail lamps": [
+     "lamp_tail*",
+     "mat:light_tail*",
+     "taillamp*"
+    ],
+    "four wheels": [
+     "wheel_*:4"
+    ],
+    "suspension": [
+     "susp*",
+     "shock*",
+     "axle*",
+     "chassis*",
+     "frame*",
+     "mat:chassis*"
+    ],
+    "interior": [
+     "interior*",
+     "seat*",
+     "dash*",
+     "cabin*",
+     "roll*",
+     "mat:interior*"
+    ]
+   }
+  },
+  "bus": {
+   "base_builder": "(none yet)",
+   "windshield": "flat",
+   "proportions": {
+    "h_over_l": [
+     0.24,
+     0.36
+    ],
+    "w_over_l": [
+     0.18,
+     0.27
+    ],
+    "wb_over_l": [
+     0.45,
+     0.65
+    ],
+    "wheel_d_over_h": [
+     0.28,
+     0.38
+    ]
+   },
+   "required": {
+    "glass": [
+     "mat:glass"
+    ],
+    "head lamps": [
+     "lamp_head*",
+     "mat:lamp_head*"
+    ],
+    "tail lamps": [
+     "lamp_tail*",
+     "mat:light_tail*"
+    ],
+    "mirrors": [
+     "mirror*"
+    ],
+    "door": [
+     "door*"
+    ],
+    "four wheels": [
+     "wheel_*:4"
+    ],
+    "interior": [
+     "interior*",
+     "seat*",
+     "mat:interior*"
+    ]
+   }
+  },
+  "sports": {
+   "base_builder": "recon/g14 (GT40 two-piece sweep)",
+   "windshield": "curved",
+   "proportions": {
+    "h_over_l": [
+     0.22,
+     0.3
+    ],
+    "w_over_l": [
+     0.4,
+     0.48
+    ],
+    "wb_over_l": [
+     0.55,
+     0.65
+    ],
+    "wheel_d_over_h": [
+     0.55,
+     0.72
+    ]
+   },
+   "required": {
+    "glass": [
+     "mat:glass"
+    ],
+    "head lamps": [
+     "lamp_head*",
+     "mat:lamp_head*"
+    ],
+    "tail lamps": [
+     "lamp_tail*",
+     "mat:light_tail*"
+    ],
+    "mirrors": [
+     "mirror*"
+    ],
+    "four wheels": [
+     "wheel_*:4"
+    ],
+    "interior": [
+     "interior*",
+     "seat*",
+     "dash*",
+     "cabin*",
+     "mat:interior*"
+    ]
+   }
+  },
+  "coupe": {
+   "base_builder": "recon/sedan/sedan_g1.py --spec",
+   "windshield": "curved",
+   "proportions": {
+    "h_over_l": [
+     0.24,
+     0.33
+    ],
+    "w_over_l": [
+     0.35,
+     0.43
+    ],
+    "wb_over_l": [
+     0.52,
+     0.63
+    ],
+    "wheel_d_over_h": [
+     0.4,
+     0.56
+    ]
+   },
+   "required": {
+    "glass": [
+     "mat:glass"
+    ],
+    "head lamps": [
+     "lamp_head*",
+     "mat:lamp_head*"
+    ],
+    "tail lamps": [
+     "lamp_tail*",
+     "mat:light_tail*"
+    ],
+    "mirrors": [
+     "mirror*"
+    ],
+    "grille": [
+     "grille*",
+     "mat:mech_grille*"
+    ],
+    "four wheels": [
+     "wheel_*:4"
+    ],
+    "interior": [
+     "interior*",
+     "seat*",
+     "dash*",
+     "cabin*",
+     "mat:interior*"
+    ]
+   }
+  }
+ }
+}

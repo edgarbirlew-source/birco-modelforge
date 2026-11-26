@@ -1,0 +1,56 @@
+"""Vehicle first-run gates (engine/vehicle): every mistake Edgar caught on the hot rod and police car must be caught by
+its gate, and the fixed versions must pass that gate. Uses the real library files. Run: python tests/vehicle_gates_test.py"""
+import os, sys, json, tempfile
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+from engine.vehicle import gates as G, library_gates as LG, batch as B
+D = os.path.join(os.path.dirname(__file__), '..', 'host', 'public', 'models', 'data')
+RH = os.path.join(os.path.dirname(__file__), '..', 'recipes', 'vehicles', 'ccc_hotrod.json')
+RP = os.path.join(os.path.dirname(__file__), '..', 'recipes', 'vehicles', 'ccc_police.json')
+ok = []
+
+
+def t(name, cond, info=''):
+    ok.append(bool(cond)); print(('PASS ' if cond else 'FAIL ') + name, info)
+
+
+def st(glb, recipe, gid):
+    r = G.run(os.path.join(D, glb), recipe)
+    return {g['id']: g['status'] for g in r['gates']}[gid]
+
+
+cases = [  # (file, recipe, gate, expected) : rejected version fails, next version passes
+    ('ccc_hotrod.glb', RH, 'VG02', 'FAIL'), ('ccc_hotrod_v2.glb', RH, 'VG02', 'PASS'),      # camper-shell cab
+    ('ccc_hotrod_v2.glb', RH, 'VG03', 'FAIL'), ('ccc_hotrod_v3.glb', RH, 'VG03', 'PASS'),   # windshield not square
+    ('ccc_hotrod_v2.glb', RH, 'VG11', 'FAIL'), ('ccc_hotrod_v3.glb', RH, 'VG11', 'PASS'),   # mirror not a mounted part
+    ('ccc_hotrod_v3.glb', RH, 'VG05', 'FAIL'), ('ccc_hotrod_v4.glb', RH, 'VG05', 'PASS'),   # blacked-out windshield
+    ('ccc_hotrod_v3.glb', RH, 'VG15', 'FAIL'), ('ccc_hotrod_v4.glb', RH, 'VG15', 'PASS'),
+    ('ccc_hotrod_v4.glb', RH, 'VG06', 'PASS'), ('ccc_police_v4.glb', RP, 'VG06', 'FAIL'),   # interior behind the glass
+    ('ccc_police.glb', RP, 'VG07', 'FAIL'), ('ccc_police_v2.glb', RP, 'VG07', 'PASS'),      # wrinkled scan
+    ('ccc_police_v2.glb', RP, 'VG08', 'FAIL'), ('ccc_police_v3.glb', RP, 'VG08', 'PASS'),   # navy, not black and white
+    ('ccc_police_v3.glb', RP, 'VG09', 'FAIL'), ('ccc_police_v4.glb', RP, 'VG09', 'PASS'),   # lettering too small
+    ('ccc_police_v4.glb', RP, 'VG10', 'PASS'), ('ccc_police_v4.glb', RP, 'VG01', 'PASS'),
+]
+for f, r, g, want in cases:
+    got = st(f, r, g); t(f'{f} {g} {want}', got == want, got)
+
+# hot rod v2 floating mirror is a floating group 68 mm off the body
+a = [x for x in G.run(os.path.join(D, 'ccc_hotrod_v2.glb'), RH, only=['attached'])['gates']][0]
+t('v2 floating mirror found', any(f['gap_to_body_mm'] > 50 and f['area_cm2'] > 250 for f in a['floating']), a['floating'][:4])
+
+# library / master gates
+t('VG16 fails when the library still points at an older file', LG.served('ccc_police', os.path.join(D, 'ccc_police_v2.glb'))['status'] == 'FAIL')
+t('VG16 passes for the served file', LG.served('ccc_police', os.path.join(D, 'ccc_police_v4.glb'))['status'] == 'PASS')
+t('VG17 passes when the approved master is only being reviewed', LG.masters(os.path.join(D, 'ccc_hotrod_v4.glb'))['status'] == 'PASS')
+reg = json.load(open(LG.MASTERS)); reg['masters']['ccc_hotrod']['sha256'] = '0' * 64
+with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False) as f: json.dump(reg, f)
+LG.MASTERS, keep = f.name, LG.MASTERS
+t('VG17 fails when an approved master file changed', LG.masters()['status'] == 'FAIL')
+LG.MASTERS = keep; os.unlink(f.name)
+
+# batch refuses paid GPU builders without approval and never touches the library
+with tempfile.TemporaryDirectory() as td:
+    rp = os.path.join(td, 'r.json'); json.dump({'id': 'x', 'type': 'sedan', 'builder': {'cmd': 'python engine/gen3d/gpu/runpod_run.py {out}'}}, open(rp, 'w'))
+    _, err = B.build({}, G.load_recipe(rp), td)
+    t('batch refuses a paid GPU build without approval', err and err.startswith('refused'), err)
+
+print(f'{sum(ok)}/{len(ok)} passed'); sys.exit(0 if all(ok) else 1)

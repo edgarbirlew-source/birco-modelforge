@@ -6,3 +6,7 @@ recon/.spend_ledger.json
 out/
 .cache/
 host/screenshots-out/
+
+# vehicle batch runs: keep reviews and phone views, not the built files
+evidence/vehicle_batch/*/*/model*.glb
+evidence/vehicle_batch/*/*/*.blend

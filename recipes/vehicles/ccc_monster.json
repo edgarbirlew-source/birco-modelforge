@@ -1,0 +1,51 @@
+{
+ "schema": "birco-vehicle-recipe/1",
+ "id": "ccc_monster",
+ "title": "Monster Truck",
+ "type": "monster_truck",
+ "builder": {
+  "cmd": null,
+  "game_lod": null,
+  "_note": "No from-scratch builder yet; the game file is the cleaned AI scan. The first clean build adds its builder here."
+ },
+ "spec": {
+  "_source": "The game's current file ccc_monster.glb (cleaned AI scan, 2026-11-25): overall size and wheel centres; nose +y, up +z, metres",
+  "length": 4.988,
+  "width": 3.243,
+  "height": 2.606,
+  "wheel_centres": {
+   "wheel_front_l": [
+    -1.24,
+    1.731,
+    0.734
+   ],
+   "wheel_front_r": [
+    1.235,
+    1.732,
+    0.733
+   ],
+   "wheel_rear_l": [
+    -1.239,
+    -1.715,
+    0.733
+   ],
+   "wheel_rear_r": [
+    1.23,
+    -1.715,
+    0.733
+   ]
+  }
+ },
+ "livery": null,
+ "library": {
+  "id": "ccc_monster"
+ },
+ "history": [
+  {
+   "version": "v1",
+   "glb": "host/public/models/data/ccc_monster.glb",
+   "review": "game file (AI scan), no clean build yet",
+   "lessons": []
+  }
+ ]
+}
