@@ -347,9 +347,10 @@
   "test": "tests/vehicle_gates_test.py (26 checks)",
   "evidence": "evidence/vehicle_first_run/replay.json: 8/8 complaints caught, 6/6 rejected versions blocked (seen data)",
   "generalisation": {
-   "unseen_assets_tested": 0,
-   "caught": 0,
-   "missed": 0,
+   "unseen_assets_tested": 1,
+   "caught": 4,
+   "missed": "unknown until Edgar reviews the truck",
+   "false_alarms": 1,
    "record": "apprentice/vehicle_first_runs.json"
   }
  }

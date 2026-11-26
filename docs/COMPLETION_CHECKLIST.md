@@ -10,7 +10,8 @@ livery (police v4); hot rod v4 has small floating door handles / tail lamps; fou
 bus) still AI scans with no builder.
 **Next actions:** gate the monster truck's first run against the frozen rules and record it; add an interior and AO exclusion
 to the sedan base; write builders for the cruiser and coupe from the sedan base (--spec) and run them as a batch.
-**Next testable build:** monster truck first-run result, 2026-11-26 (as soon as its thread delivers a file).
+**First unseen result (2026-11-26):** monster truck v2 (PR #241) failed its first run on 5 gates: right mirror cut short, no interior, bumpers not attached, 15 cm under spec height (real); shock-spring gap (false alarm). Pass rate 0/1.
+**Next testable build:** monster truck fixes on its thread, then the cruiser and coupe from the sedan base as a batch.
 
 ## Earlier checklist (2026-11-10)
 
