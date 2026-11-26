@@ -1,0 +1,33 @@
+{
+ "schema": "birco-vehicle-recipe/1",
+ "id": "ccc_supercar",
+ "title": "Supercar",
+ "type": "sports",
+ "builder": {
+  "cmd": "python3 recon/sports/sports_g1.py {out} --kit=supercar",
+  "game_lod": "python3 recon/sports/sports_g1.py {out} --kit=supercar --q=0.62 --qbody=0.70",
+  "_note": "Procedural Blender build (v9, 2026-11-26): the sports base (recon/sports/sports_g1.py) with the supercar kit. Replaces the AI scan (v1-v8)."
+ },
+ "spec": {
+  "_source": "The game's current file ccc_supercar_v8.glb (AI scan of Kathy's renderings, 2026-11-23): overall length and wheel centres; nose +y, up +z, metres. Height = roof 1.217 + wing to 1.25; width = body 2.10 plus mirrors.",
+  "length": 4.6,
+  "height": 1.25,
+  "wheel_centres": {
+   "wheel_front_l": [-0.875, 1.269, 0.4],
+   "wheel_front_r": [0.875, 1.269, 0.4],
+   "wheel_rear_l": [-0.876, -1.436, 0.392],
+   "wheel_rear_r": [0.876, -1.436, 0.392]
+  }
+ },
+ "livery": null,
+ "colours": {"default": "blue (36, 84, 214), the game's paint shop and the Workbench colour picker recolour paint_body", "_note": "Edgar's rule: every car offers colour options"},
+ "library": {"id": "ccc_supercar"},
+ "style": {
+  "references": "Kathy's design renderings for 02_supercar (car-game assets/vehicles/supercar/renders/v5_blue.jpg; Drive Realistic Vehicle References - Tripo Uploads/02_supercar). Look only, no marks.",
+  "character": "Sharp Lambo-style wedge: pointed nose, slim Y LED headlamps, big corner intakes, hexagonal arches, deep side scoops, louvred engine cover, rear wing, diffuser."
+ },
+ "history": [
+  {"version": "v1-v8", "glb": "host/public/models/data/ccc_supercar_v8.glb", "review": "AI scan (Rodin) of Kathy's renderings, 158k-triangle body, scan texture; in the game since 2026-11-23", "lessons": []},
+  {"version": "v9", "glb": "host/public/models/data/ccc_supercar_v9.glb", "review": "pending", "date": "2026-11-26", "lessons": []}
+ ]
+}

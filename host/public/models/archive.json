@@ -656,6 +656,15 @@
    "from": "Models",
    "why": "Replaced by v8 on 2026-11-26 after Edgar's note (\"The line across the top of the tailgate doesn't belong there. Looks like the tailgate is opening from a frame and that's not how a tailgate works\"): drop-down tailgate with side gaps over the top edge and hinge pivots. Kept for rollback.",
    "glb": "/models/data/ccc_monster_v7.glb"
+  },
+  {
+   "id": "ccc_supercar_v8",
+   "title": "Supercar v8 (AI scan)",
+   "note": "hyper3d Rodin scan of Kathy's design, repainted texture; the game's supercar on 2026-11-26",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by the clean v9 build on 2026-11-26 (Edgar: make sure the correct supercar is in the game). v8 is still the game's supercar until Edgar approves v9. Kept for rollback.",
+   "glb": "/models/data/ccc_supercar_v8.glb"
   }
  ]
 }
