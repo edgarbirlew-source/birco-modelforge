@@ -261,6 +261,12 @@ export function plan(text, doc) {
       }
       continue;
     }
+    // a window that is its own part ("windshield_glass"): squaring works on its pane the same way
+    if (named.parts.length && acts.includes('square') && !feats.length) {
+      const glassy = named.parts.filter(pt => /glass|pane/i.test(pt.name) || pt.prims.some(q => GLASS_MAT.test(doc.json.materials?.[q.material]?.name || '')));
+      const panes = (glassy.length ? glassy : named.parts).map(pt => { const all = pt.prims.flatMap(q => islandsOf(q).map(is => ({ part: pt, prim: q, ...is, glass: GLASS_MAT.test(doc.json.materials?.[q.material]?.name || '') || GLASS_MAT.test(pt.name) }))); const g = all.filter(x => x.glass), use = g.length ? g : all; return use.length ? use.reduce((a, b) => a.verts.length > b.verts.length ? a : b) : null; }).filter(Boolean);
+      if (panes.length) { steps.push({ op: 'square', clause, label: panes.map(p => p.part.name).join(', '), features: panes.map(p => ({ kind: 'island', name: p.part.name.replace(/_/g, ' '), label: p.part.name, items: [p], parts: [p.part], box: p.box })), parts: panes.map(p => p.part) }); want.delete('square'); if (![...want].length) continue; }
+    }
     if (targets) { lastParts = targets; lastFeats = null; }
     const region = targets ? null : regionOf(clause, bbox(whole));
     const tparts = cabZone ? cabZone.parts : targets || whole, label = cabZone ? 'the cab (upper ' + Math.round(cabZone.box.size[1] * 100) + ' cm of ' + cabZone.parts.map(p => p.name).join(', ') + ')' : targets ? targets.map(p => p.name).join(', ') : region ? 'the ' + region.name + ' of the model' : 'the whole model';
