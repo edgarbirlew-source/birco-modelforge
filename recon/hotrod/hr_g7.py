@@ -2,7 +2,7 @@
 # every part modelled as its own solid, shading baked (ambient occlusion -> COLOR_0), PBR materials named for the game's classes.
 # Shape authority: the approved Rodin hot rod (profiles measured from assets/vehicles/hotrod.glb, 2026-11-24).
 # Blender axes: +Y = nose, +Z = up, X = right. 1 unit = 1 m. Exported Y-up (nose -Z), same frame as the old hotrod.glb.
-# usage: python3 hr_g6.py out.glb [--lo] [--noao]
+# usage: python3 hr_g7.py out.glb [--lo] [--q=0.8] [--noao]
 import bpy, bmesh, math, sys, json
 import numpy as np
 from mathutils import Vector, Matrix
@@ -12,6 +12,8 @@ ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 OUT = [a for a in ARGS if a.endswith('.glb')][0]
 LO = '--lo' in ARGS; AO = '--noao' not in ARGS
 Q = 0.55 if LO else 1.0            # sampling density factor
+_qa = [a for a in ARGS if a.startswith('--q=')]
+if _qa: Q = float(_qa[0][4:])       # game LOD0 (2026-11-26): same surfaces sampled less densely, e.g. --q=0.8 keeps it under 100k triangles
 bpy.ops.wm.read_factory_settings(use_empty=True)
 SC = bpy.context.scene; COLL = SC.collection
 TRIS = {}
