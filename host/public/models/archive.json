@@ -658,13 +658,13 @@
    "glb": "/models/data/ccc_monster_v7.glb"
   },
   {
-   "id": "ccc_supercar_v8",
-   "title": "Supercar v8 (AI scan)",
-   "note": "hyper3d Rodin scan of Kathy's design, repainted texture; the game's supercar on 2026-11-26",
+   "id": "ccc_supercar_v9",
+   "title": "Supercar v9 (redesign, not used)",
+   "note": "from-scratch Blender redesign, recon/sports/sports_g1.py --kit=supercar (PR #255)",
    "category": "vehicles",
    "from": "Models",
-   "why": "Replaced in the library by the clean v9 build on 2026-11-26 (Edgar: make sure the correct supercar is in the game). v8 is still the game's supercar until Edgar approves v9. Kept for rollback.",
-   "glb": "/models/data/ccc_supercar_v8.glb"
+   "why": "Taken out on 2026-11-26: Edgar wanted the game's supercar cleaned up, not redesigned (\"It changed way too much. I just needed it cleaned up\"). Kept as an alternate only; never shipped.",
+   "glb": "/models/data/ccc_supercar_v9.glb"
   }
  ]
 }
