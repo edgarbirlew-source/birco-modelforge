@@ -8,5 +8,5 @@ vertices had a baked shade under 0.6. Cause: the ambient-occlusion bake saw the 
 Shape is unchanged (same 96,993 triangles; size, outline 0.944 / 0.907 / 0.959, smooth, overlap and orphan all PASS,
 gates.json). `livery_shade_before_after.jpg`: Workbench, v4 left, v5 right. v4 is archived as `ccc_police_v4`.
 
-Not yet in the game: car-game still has v4 (PR #294); the shade fix goes there only with Edgar's OK.
+Game: Edgar OK'd the swap; v5 replaces v4 in car-game PR #295.
 Open from the same check: there is no interior (seats, dash, wheel) behind the glass.
