@@ -1,0 +1,875 @@
+{
+ "candidate": "/tmp/claude-0/hr/v3.glb",
+ "overlap": {
+  "status": "FAIL",
+  "failing_pairs": 39,
+  "seam_pairs": 0,
+  "rule": "surfaces of different parts may not cross or sit closer than 1 mm, except at the defined seams",
+  "failures": [
+   {
+    "a": "body_shell_be2fd9",
+    "b": "panel_lines",
+    "crossing_points": 4099,
+    "points_under_1mm": 5857,
+    "where": [
+     0.003,
+     1.044,
+     0.292
+    ],
+    "extent_m": [
+     1.366,
+     1.081,
+     2.235
+    ]
+   },
+   {
+    "a": "body_shell_be2fd9",
+    "b": "frame",
+    "crossing_points": 1938,
+    "points_under_1mm": 3876,
+    "where": [
+     0.006,
+     0.449,
+     0.432
+    ],
+    "extent_m": [
+     1.252,
+     0.046,
+     2.48
+    ]
+   },
+   {
+    "a": "belt_molding",
+    "b": "body_shell_be2fd9",
+    "crossing_points": 1528,
+    "points_under_1mm": 2080,
+    "where": [
+     -0.002,
+     1.271,
+     0.047
+    ],
+    "extent_m": [
+     1.244,
+     0.013,
+     1.748
+    ]
+   },
+   {
+    "a": "body_shell_be2fd9",
+    "b": "windshield_frame",
+    "crossing_points": 1254,
+    "points_under_1mm": 1099,
+    "where": [
+     -0.011,
+     1.45,
+     -0.53
+    ],
+    "extent_m": [
+     0.818,
+     0.293,
+     0.103
+    ]
+   },
+   {
+    "a": "body_shell_1a055d",
+    "b": "body_shell_be2fd9",
+    "crossing_points": 0,
+    "points_under_1mm": 2343,
+    "where": [
+     -0.033,
+     0.654,
+     1.371
+    ],
+    "extent_m": [
+     1.348,
+     0.541,
+     1.03
+    ]
+   },
+   {
+    "a": "engine_block",
+    "b": "engine_chrome",
+    "crossing_points": 844,
+    "points_under_1mm": 152,
+    "where": [
+     0.001,
+     1.111,
+     -1.216
+    ],
+    "extent_m": [
+     0.52,
+     0.343,
+     0.411
+    ]
+   },
+   {
+    "a": "chassis_chrome",
+    "b": "frame",
+    "crossing_points": 780,
+    "points_under_1mm": 188,
+    "where": [
+     0.001,
+     0.368,
+     -0.288
+    ],
+    "extent_m": [
+     1.254,
+     0.123,
+     2.896
+    ]
+   },
+   {
+    "a": "windshield_frame",
+    "b": "windshield_glass",
+    "crossing_points": 514,
+    "points_under_1mm": 349,
+    "where": [
+     -0.0,
+     1.445,
+     -0.536
+    ],
+    "extent_m": [
+     0.785,
+     0.261,
+     0.092
+    ]
+   },
+   {
+    "a": "body_shell_be2fd9",
+    "b": "body_shell_d24f69",
+    "crossing_points": 0,
+    "points_under_1mm": 848,
+    "where": [
+     0.002,
+     1.451,
+     0.297
+    ],
+    "extent_m": [
+     1.216,
+     0.226,
+     1.228
+    ]
+   },
+   {
+    "a": "engine_chrome",
+    "b": "frame",
+    "crossing_points": 610,
+    "points_under_1mm": 139,
+    "where": [
+     -0.021,
+     0.366,
+     -0.819
+    ],
+    "extent_m": [
+     1.211,
+     0.136,
+     0.249
+    ]
+   },
+   {
+    "a": "wheel_front_l_a4151f",
+    "b": "wheel_front_l_b18f9c",
+    "crossing_points": 240,
+    "points_under_1mm": 180,
+    "where": [
+     -0.963,
+     0.42,
+     -1.57
+    ],
+    "extent_m": [
+     0.001,
+     0.448,
+     0.448
+    ]
+   },
+   {
+    "a": "wheel_front_r_67fbde",
+    "b": "wheel_front_r_94eecc",
+    "crossing_points": 240,
+    "points_under_1mm": 180,
+    "where": [
+     0.963,
+     0.42,
+     -1.57
+    ],
+    "extent_m": [
+     0.001,
+     0.448,
+     0.448
+    ]
+   },
+   {
+    "a": "wheel_rear_l_5ef587",
+    "b": "wheel_rear_l_dbe133",
+    "crossing_points": 240,
+    "points_under_1mm": 180,
+    "where": [
+     -0.958,
+     0.465,
+     1.37
+    ],
+    "extent_m": [
+     0.002,
+     0.478,
+     0.478
+    ]
+   },
+   {
+    "a": "wheel_rear_r_520957",
+    "b": "wheel_rear_r_545fee",
+    "crossing_points": 240,
+    "points_under_1mm": 180,
+    "where": [
+     0.958,
+     0.465,
+     1.37
+    ],
+    "extent_m": [
+     0.002,
+     0.478,
+     0.478
+    ]
+   },
+   {
+    "a": "body_shell_be2fd9",
+    "b": "lamp_chrome",
+    "crossing_points": 274,
+    "points_under_1mm": 72,
+    "where": [
+     0.001,
+     0.615,
+     2.016
+    ],
+    "extent_m": [
+     0.844,
+     0.051,
+     0.051
+    ]
+   },
+   {
+    "a": "lamp_chrome",
+    "b": "lamp_tail",
+    "crossing_points": 48,
+    "points_under_1mm": 292,
+    "where": [
+     0.0,
+     0.7,
+     2.0
+    ],
+    "extent_m": [
+     0.912,
+     0.0,
+     0.072
+    ]
+   },
+   {
+    "a": "body_shell_be2fd9",
+    "b": "chassis_chrome",
+    "crossing_points": 234,
+    "points_under_1mm": 101,
+    "where": [
+     0.019,
+     0.438,
+     1.078
+    ],
+    "extent_m": [
+     1.027,
+     0.006,
+     0.512
+    ]
+   },
+   {
+    "a": "grille_shell",
+    "b": "radiator_core",
+    "crossing_points": 312,
+    "points_under_1mm": 7,
+    "where": [
+     -0.004,
+     0.837,
+     -1.702
+    ],
+    "extent_m": [
+     0.716,
+     0.817,
+     0.004
+    ]
+   },
+   {
+    "a": "chassis_chrome",
+    "b": "engine_chrome",
+    "crossing_points": 192,
+    "points_under_1mm": 116,
+    "where": [
+     0.0,
+     0.319,
+     -0.699
+    ],
+    "extent_m": [
+     1.215,
+     0.033,
+     0.006
+    ]
+   },
+   {
+    "a": "grille_bars",
+    "b": "grille_shell",
+    "crossing_points": 96,
+    "points_under_1mm": 200,
+    "where": [
+     0.003,
+     0.771,
+     -1.825
+    ],
+    "extent_m": [
+     0.607,
+     0.635,
+     0.028
+    ]
+   },
+   {
+    "a": "body_shell_be2fd9",
+    "b": "chassis_black",
+    "crossing_points": 224,
+    "points_under_1mm": 34,
+    "where": [
+     -0.002,
+     0.435,
+     1.372
+    ],
+    "extent_m": [
+     1.12,
+     0.024,
+     0.236
+    ]
+   },
+   {
+    "a": "frame",
+    "b": "wheel_rear_r_545fee",
+    "crossing_points": 190,
+    "points_under_1mm": 58,
+    "where": [
+     0.64,
+     0.397,
+     1.376
+    ],
+    "extent_m": [
+     0.015,
+     0.146,
+     0.918
+    ]
+   },
+   {
+    "a": "frame",
+    "b": "wheel_rear_l_5ef587",
+    "crossing_points": 190,
+    "points_under_1mm": 56,
+    "where": [
+     -0.64,
+     0.397,
+     1.371
+    ],
+    "extent_m": [
+     0.015,
+     0.146,
+     0.918
+    ]
+   },
+   {
+    "a": "lamp_chrome",
+    "b": "plate",
+    "crossing_points": 66,
+    "points_under_1mm": 132,
+    "where": [
+     -0.005,
+     0.519,
+     2.044
+    ],
+    "extent_m": [
+     0.3,
+     0.15,
+     0.002
+    ]
+   },
+   {
+    "a": "chassis_black",
+    "b": "chassis_chrome",
+    "crossing_points": 174,
+    "points_under_1mm": 20,
+    "where": [
+     0.0,
+     0.475,
+     1.352
+    ],
+    "extent_m": [
+     1.065,
+     0.091,
+     0.055
+    ]
+   },
+   {
+    "a": "body_shell_1a055d",
+    "b": "frame",
+    "crossing_points": 84,
+    "points_under_1mm": 86,
+    "where": [
+     -0.013,
+     0.468,
+     1.253
+    ],
+    "extent_m": [
+     1.244,
+     0.011,
+     0.878
+    ]
+   },
+   {
+    "a": "body_shell_be2fd9",
+    "b": "engine_block",
+    "crossing_points": 138,
+    "points_under_1mm": 32,
+    "where": [
+     -0.001,
+     0.794,
+     -0.86
+    ],
+    "extent_m": [
+     0.34,
+     0.28,
+     0.0
+    ]
+   },
+   {
+    "a": "chassis_black",
+    "b": "frame",
+    "crossing_points": 146,
+    "points_under_1mm": 11,
+    "where": [
+     -0.001,
+     0.452,
+     1.337
+    ],
+    "extent_m": [
+     1.24,
+     0.055,
+     0.164
+    ]
+   },
+   {
+    "a": "engine_black",
+    "b": "engine_chrome",
+    "crossing_points": 75,
+    "points_under_1mm": 25,
+    "where": [
+     0.018,
+     1.13,
+     -1.568
+    ],
+    "extent_m": [
+     0.09,
+     0.18,
+     0.032
+    ]
+   },
+   {
+    "a": "body_shell_be2fd9",
+    "b": "mirror",
+    "crossing_points": 60,
+    "points_under_1mm": 36,
+    "where": [
+     -0.549,
+     1.399,
+     -0.517
+    ],
+    "extent_m": [
+     0.015,
+     0.031,
+     0.017
+    ]
+   },
+   {
+    "a": "engine_black",
+    "b": "radiator_core",
+    "crossing_points": 58,
+    "points_under_1mm": 16,
+    "where": [
+     0.008,
+     0.831,
+     -1.677
+    ],
+    "extent_m": [
+     0.614,
+     0.694,
+     0.002
+    ]
+   },
+   {
+    "a": "engine_black",
+    "b": "engine_block",
+    "crossing_points": 54,
+    "points_under_1mm": 16,
+    "where": [
+     -0.03,
+     0.85,
+     -1.498
+    ],
+    "extent_m": [
+     0.23,
+     0.454,
+     0.108
+    ]
+   },
+   {
+    "a": "body_shell_1a055d",
+    "b": "chassis_black",
+    "crossing_points": 69,
+    "points_under_1mm": 0,
+    "where": [
+     -0.008,
+     0.474,
+     1.371
+    ],
+    "extent_m": [
+     1.12,
+     0.058,
+     0.09
+    ]
+   },
+   {
+    "a": "grille_shell",
+    "b": "radiator_cap",
+    "crossing_points": 46,
+    "points_under_1mm": 18,
+    "where": [
+     -0.0,
+     1.2,
+     -1.8
+    ],
+    "extent_m": [
+     0.065,
+     0.0,
+     0.065
+    ]
+   },
+   {
+    "a": "chassis_black",
+    "b": "engine_black",
+    "crossing_points": 26,
+    "points_under_1mm": 31,
+    "where": [
+     -0.004,
+     0.5,
+     -1.629
+    ],
+    "extent_m": [
+     0.55,
+     0.024,
+     0.002
+    ]
+   },
+   {
+    "a": "body_shell_be2fd9",
+    "b": "engine_chrome",
+    "crossing_points": 12,
+    "points_under_1mm": 40,
+    "where": [
+     -0.0,
+     1.265,
+     -0.86
+    ],
+    "extent_m": [
+     0.026,
+     0.02,
+     0.001
+    ]
+   },
+   {
+    "a": "body_shell_1a055d",
+    "b": "chassis_chrome",
+    "crossing_points": 50,
+    "points_under_1mm": 0,
+    "where": [
+     0.067,
+     0.689,
+     1.494
+    ],
+    "extent_m": [
+     1.12,
+     0.166,
+     0.136
+    ]
+   },
+   {
+    "a": "engine_chrome",
+    "b": "radiator_core",
+    "crossing_points": 38,
+    "points_under_1mm": 0,
+    "where": [
+     -0.0,
+     1.237,
+     -1.69
+    ],
+    "extent_m": [
+     0.022,
+     0.007,
+     0.024
+    ]
+   },
+   {
+    "a": "engine_chrome",
+    "b": "grille_shell",
+    "crossing_points": 16,
+    "points_under_1mm": 5,
+    "where": [
+     0.0,
+     1.24,
+     -1.715
+    ],
+    "extent_m": [
+     0.026,
+     0.012,
+     0.03
+    ]
+   }
+  ],
+  "seams": []
+ },
+ "orphan": {
+  "status": "FAIL",
+  "orphans": 23,
+  "approved_small_pieces": 0,
+  "rule": "no disconnected piece under 50 cm2 unless its part is on the approved list",
+  "failures": [
+   {
+    "part": "lamp_chrome",
+    "area_cm2": 46.86,
+    "faces": 24,
+    "centre": [
+     -0.41,
+     0.63,
+     1.962
+    ]
+   },
+   {
+    "part": "lamp_chrome",
+    "area_cm2": 46.86,
+    "faces": 24,
+    "centre": [
+     0.41,
+     0.63,
+     1.962
+    ]
+   },
+   {
+    "part": "lamp_chrome",
+    "area_cm2": 37.51,
+    "faces": 24,
+    "centre": [
+     0.0,
+     0.61,
+     2.015
+    ]
+   },
+   {
+    "part": "wheel_front_l_b18f9c",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     -0.953,
+     0.47,
+     -1.639
+    ]
+   },
+   {
+    "part": "wheel_front_l_b18f9c",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     -0.953,
+     0.501,
+     -1.544
+    ]
+   },
+   {
+    "part": "wheel_front_l_b18f9c",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     -0.953,
+     0.42,
+     -1.485
+    ]
+   },
+   {
+    "part": "wheel_front_l_b18f9c",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     -0.953,
+     0.339,
+     -1.544
+    ]
+   },
+   {
+    "part": "wheel_front_l_b18f9c",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     -0.953,
+     0.37,
+     -1.639
+    ]
+   },
+   {
+    "part": "wheel_front_r_94eecc",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     0.953,
+     0.47,
+     -1.639
+    ]
+   },
+   {
+    "part": "wheel_front_r_94eecc",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     0.953,
+     0.501,
+     -1.544
+    ]
+   },
+   {
+    "part": "wheel_front_r_94eecc",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     0.953,
+     0.42,
+     -1.485
+    ]
+   },
+   {
+    "part": "wheel_front_r_94eecc",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     0.953,
+     0.339,
+     -1.544
+    ]
+   },
+   {
+    "part": "wheel_front_r_94eecc",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     0.953,
+     0.37,
+     -1.639
+    ]
+   },
+   {
+    "part": "wheel_rear_l_dbe133",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     -0.933,
+     0.515,
+     1.301
+    ]
+   },
+   {
+    "part": "wheel_rear_l_dbe133",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     -0.933,
+     0.546,
+     1.396
+    ]
+   },
+   {
+    "part": "wheel_rear_l_dbe133",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     -0.933,
+     0.465,
+     1.455
+    ]
+   },
+   {
+    "part": "wheel_rear_l_dbe133",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     -0.933,
+     0.384,
+     1.396
+    ]
+   },
+   {
+    "part": "wheel_rear_l_dbe133",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     -0.933,
+     0.415,
+     1.301
+    ]
+   },
+   {
+    "part": "wheel_rear_r_520957",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     0.933,
+     0.515,
+     1.301
+    ]
+   },
+   {
+    "part": "wheel_rear_r_520957",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     0.933,
+     0.546,
+     1.396
+    ]
+   },
+   {
+    "part": "wheel_rear_r_520957",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     0.933,
+     0.465,
+     1.455
+    ]
+   },
+   {
+    "part": "wheel_rear_r_520957",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     0.933,
+     0.384,
+     1.396
+    ]
+   },
+   {
+    "part": "wheel_rear_r_520957",
+    "area_cm2": 19.22,
+    "faces": 32,
+    "centre": [
+     0.933,
+     0.415,
+     1.301
+    ]
+   }
+  ],
+  "approved": []
+ }
+}

@@ -2,6 +2,15 @@
  "_doc": "Models taken out of the ModelForge library and tool pickers on 2026-11-23 because they were rejected, replaced by a newer version or never finished. Nothing was deleted: every file is still on the server and opens from /models/?view=archive. Delete for good only with Edgar's yes.",
  "models": [
   {
+   "id": "ccc_hotrod_v2",
+   "title": "'32 Hot Rod v2",
+   "note": "One-skin cab, 2026-11-25 (hr_g7.py, PR #224)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v3 on 2026-11-26: Edgar said the windshield was not square and the side mirror was not attached. Kept for rollback.",
+   "glb": "/models/data/ccc_hotrod_v2.glb"
+  },
+  {
    "id": "ccc_hotrod_v1",
    "title": "'32 Hot Rod v1",
    "note": "Built 2026-11-24 (hr_g6.py), sha256 986fd5e6...; the file the game uses",

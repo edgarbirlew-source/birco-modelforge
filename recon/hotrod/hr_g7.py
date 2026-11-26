@@ -264,8 +264,7 @@ def build_lower_body():
         g = 0
         if fi < (nr - 1) * nc:
             r, c = divmod(fi, nc); y0, y1 = ring_y[r], ring_y[r + 1]
-            if c in cols_ws and ws_y[0] <= y0 and y1 <= ws_y[1]: g = 1
-            elif c in cols_rear and rear_y[0] <= y0 and y1 <= rear_y[1]: g = 1
+            if c in cols_rear and rear_y[0] <= y0 and y1 <= rear_y[1]: g = 1
             elif c in cols_side and -0.40 <= y0 and SIDE_Z[0] <= cent[fi, 2] <= SIDE_Z[1] and y1 <= 0.345: g = 1     # door glass: upright front edge along a ring (no staircase), inside the door line
         mi.append(g)
     mi = np.array(mi)
@@ -442,9 +441,7 @@ def build_lamps():
     for s in (-1, 1):
         chrome.append(rbox((s * 0.688, -0.40, 1.18), (0.02, 0.10, 0.018), 0.008, 2))
     m = []
-    V, F = lathe([(0.0, 0.0), (0.05, 0.0), (0.055, 0.015), (0.05, 0.03), (0.0, 0.03)], 20)
-    chrome.append((xf(V, rotm('Z', 0), (-0.71, 0.52, 1.40)), F))
-    chrome.append(tube([(-0.66, 0.52, 1.29), (-0.70, 0.52, 1.37)], 0.008, 6))
+    # G7b: the mirror is built on the body surface after the body exists (mirror_mount)
     plate = rbox((0, -2.045, 0.52), (0.30, 0.008, 0.15), 0.006, 2)
     chrome.append(rbox((0, -2.04, 0.52), (0.33, 0.01, 0.18), 0.012, 2)); chrome.append(tube([(0, -2.04, 0.60), (0, -1.99, 0.62)], 0.01, 6))
     return merge(*chrome), merge(*lens), merge(*tail), plate
@@ -480,6 +477,57 @@ def panel_lines():
         j = np.argmin(np.abs(sel[:, 0] - x)); pts.append((x, y, sel[j, 2] + 0.0035))
     lines.append(tube(pts, 0.0045, 6, cap=False))
     return merge(*lines)
+
+WS_X = 0.395                               # G7b: windshield half width, the same at top and bottom (square frame)
+def build_windshield(V, F):
+    """G7b (Edgar 2026-11-26: 'windshield is not square'): a flat-cornered rectangular glass in a chrome frame, laid on the
+    body's windshield surface. Rectangle in the front view: x in +-WS_X, z in WS_Z; small corner radius only."""
+    from mathutils.bvhtree import BVHTree
+    bvh = BVHTree.FromPolygons([tuple(map(float, v)) for v in V], [tuple(int(i) for i in f) for f in F])
+    def hit(x, z, off):
+        loc, nrm, _, _ = bvh.ray_cast(Vector((x, 2.5, z)), Vector((0, -1, 0)))
+        return np.array(loc) + np.array([0.0, 1.0, 0.0]) * off     # toward the ray origin (outside), whatever the face winding
+    z0, z1 = WS_Z; rc = 0.018
+    nx, nz = 40, 18
+    xs = np.linspace(-WS_X, WS_X, nx); zs = np.linspace(z0, z1, nz)
+    G = np.array([[hit(x, z, 0.004) for x in xs] for z in zs])
+    # round the four corners a little (pull corner grid points onto a small radius)
+    for i, z in enumerate(zs):
+        for j, x in enumerate(xs):
+            dx = abs(x) - (WS_X - rc); dz = max(z0 + rc - z, z - (z1 - rc))
+            if dx > 0 and dz > 0:
+                k = rc / math.hypot(dx, dz)
+                if k < 1:
+                    x2 = math.copysign(WS_X - rc + dx * k, x); z2 = (z0 + rc - dz * k) if z < (z0 + z1) / 2 else (z1 - rc + dz * k)
+                    G[i, j] = hit(x2, z2, 0.004)
+    Vg = G.reshape(-1, 3); Fg = grid_faces(nz, nx, closed_c=False)
+    # frame: a loop just outside the glass edge, on the surface
+    loop = []
+    e = 0.006
+    for x in np.linspace(-WS_X - e, WS_X + e, 50): loop.append((x, z0 - e))
+    for z in np.linspace(z0 - e, z1 + e, 30)[1:]: loop.append((WS_X + e, z))
+    for x in np.linspace(WS_X + e, -WS_X - e, 50)[1:]: loop.append((x, z1 + e))
+    for z in np.linspace(z1 + e, z0 - e, 30)[1:]: loop.append((-WS_X - e, z))
+    path = np.array([hit(x, z, 0.006) for x, z in loop])
+    frame = tube(path, 0.0095, 10, cap=True)
+    return (Vg, Fg), frame
+
+def mirror_mount(V, F):
+    """G7b (Edgar: 'side mirror is not attached'): driver mirror on a foot bolted to the A-pillar base, arm out and up, round head facing back"""
+    from mathutils.bvhtree import BVHTree
+    bvh = BVHTree.FromPolygons([tuple(map(float, v)) for v in V], [tuple(int(i) for i in f) for f in F])
+    y0, z0 = 0.52, 1.40               # on the A-pillar base, clear of the belt bead and the door line
+    loc, nrm, _, _ = bvh.ray_cast(Vector((-1.5, y0, z0)), Vector((1, 0, 0)))
+    p = np.array(loc); n = np.array([-1.0, 0.0, 0.0])              # outward on the driver (-X) side
+    parts = []
+    foot = rbox((0, 0, 0), (0.014, 0.05, 0.03), 0.006, 3)                        # foot pad, 2 mm into the paint
+    parts.append((foot[0] + p + n * 0.005, foot[1]))
+    a0 = p + n * 0.008; a1 = a0 + np.array([-0.045, 0.0, 0.035]); a2 = a1 + np.array([-0.02, 0.0, 0.03])
+    head_c = a2 + np.array([0, 0, 0.055])
+    parts.append(tube([a0, (a0 + a1) / 2 + [0, 0, 0.004], a1, a2, head_c - [0, 0, 0.046]], 0.0075, 8))     # arm into the head
+    Vh, Fh = lathe([(0.0, -0.012), (0.048, -0.012), (0.052, 0.0), (0.048, 0.012), (0.0, 0.016)], 24)  # disc, axis along Y
+    parts.append((xf(Vh, None, head_c), Fh))
+    return parts
 
 def belt_molding():
     """G7: the '32 belt reveal, a slim painted bead at the door top from the cowl back to the rear quarter"""
@@ -553,6 +601,14 @@ root = bpy.data.objects.new('hotrod', None); COLL.objects.link(root)
 body = bpy.data.objects.new('body', None); COLL.objects.link(body); body.parent = root
 
 V, F, mi = build_lower_body(); shell_o = obj('body_shell', V, F, ['paint_body', 'glass'], mi=mi, parent=body)
+ws_glass, ws_frame = build_windshield(V, F); add('windshield_glass', ws_glass, 'glass', body); add('windshield_frame', ws_frame, 'chrome', body)
+_mp = [add('mirror_%d' % k, vf, 'chrome', body) for k, vf in enumerate(mirror_mount(V, F))]
+for _o in _mp[1:]:                                   # one solid piece: foot, arm and head welded by exact boolean union
+    _m = _mp[0].modifiers.new('u', 'BOOLEAN'); _m.operation = 'UNION'; _m.solver = 'EXACT'; _m.object = _o
+    with bpy.context.temp_override(object=_mp[0], active_object=_mp[0]): bpy.ops.object.modifier_apply(modifier=_m.name)
+    bpy.data.objects.remove(_o)
+_mp[0].name = 'mirror'; _mp[0].data.name = 'mirror'
+TRIS['mirror'] = len(_mp[0].data.polygons); [TRIS.pop('mirror_%d' % k, None) for k in range(len(_mp))]
 def arch_cut(o):
     for s_ in (-1, 1):
         bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=0.525, depth=0.60, location=(s_ * 0.86, -1.37, 0.465), rotation=(0, math.pi / 2, 0))
@@ -615,7 +671,7 @@ def bake_ao():
         g = 0.38 + 0.62 * a[:, 0] ** 0.8; a[:, 0] = a[:, 1] = a[:, 2] = g; a[:, 3] = 1; ca.data.foreach_set('color', a.reshape(-1))
 if AO: bake_ao()
 
-SC['birco'] = json.dumps({'vehicle': 'hotrod', 'blueprint': 'hr_g7', 'method': 'GT40 G6 way: analytic surfaces + parts + baked AO; G7 one-skin cab'})
+SC['birco'] = json.dumps({'vehicle': 'hotrod', 'blueprint': 'hr_g7b', 'method': 'GT40 G6 way: analytic surfaces + parts + baked AO; G7 one-skin cab'})
 print('REPORT', json.dumps({'tris_total': int(sum(TRIS.values())), 'tris': {k: int(v) for k, v in sorted(TRIS.items(), key=lambda kv: -kv[1])}}))
 bpy.ops.wm.save_as_mainfile(filepath=OUT.replace('.glb', '.blend'))
 for o in SC.objects: o.select_set(True)
