@@ -1,7 +1,7 @@
 """Phone-size views of a vehicle GLB for the first-run self-review (no Blender, no GPU).
 
 Six orthographic views, each 390 px wide (a phone screen), stacked into one sheet: front 3/4, side, front, rear,
-top, rear 3/4. Colours are the material base colours times the baked vertex shade (what the Workbench shows),
+top, rear 3/4, plus a front close-up of the nose (lamps, grille, bumper at zoomed-in size). Colours are the material base colours times the baked vertex shade (what the Workbench shows),
 lit by one soft key light; z-buffered point splatting at 3x size, downsampled. It is a review aid, not a beauty render:
 if something looks wrong here (dark glass, floating mirror, tiny lettering, camper-shell cab) it is wrong.
 
@@ -99,6 +99,12 @@ def sheet(glb, out, width=390, title=None):
     for name, az, el in VIEWS:
         im, S = render_view(T, col, em, az, el, W=width)
         tiles.append((name, im))
+    # front close-up: only the nose (front quarter), full phone width, so lamps, grille and bumper are judged at the size Edgar zooms to
+    y = T[:, :, 1].mean(1); y0, y1 = T[:, :, 1].min(), T[:, :, 1].max()
+    k = y > y1 - 0.25 * (y1 - y0)
+    if k.sum() > 50:
+        im, S = render_view(T[k], col[k], em[k], -22, 6, W=width)
+        tiles.append(('front close-up (lamps, grille, bumper)', im))
     try:
         f = ImageFont.truetype('DejaVuSans.ttf', 13)
     except Exception:

@@ -40,6 +40,8 @@ bus) still AI scans with no builder.
 **Next actions:** gate the monster truck's first run against the frozen rules and record it; add an interior and AO exclusion
 to the sedan base; write builders for the cruiser and coupe from the sedan base (--spec) and run them as a batch.
 **First unseen result (2026-11-26):** monster truck v2 (PR #241) failed its first run on 5 gates: right mirror cut short, no interior, bumpers not attached, 15 cm under spec height (real); shock-spring gap (false alarm). Pass rate 0/1.
+
+**Realism checks (2026-11-26, after Edgar on monster v3: "front of truck and lighting detail is a 4 ... I don't want the cars to look like plastic mold toys"):** four new gates, VG19 lamp build (see-through lens, reflector, depth), VG20 grille depth, VG21 finish (clear-coated paint, no crushed blacks) and VG22 shut-line ends, plus build rules in `recipes/vehicles/types.json` `realism.build` and a front close-up on the phone review sheet. Every served vehicle fails at least two: no lens in the fleet is see-through, and no paint except the hot rod's has a clear coat. Works: the checks and rules. Missing: builders updated to the rules (monster thread first). Next: rebuild lamps, grille and finish on the monster, then hot rod/police (hot rod master only with Edgar's OK).
 **Next testable build:** monster truck fixes on its thread, then the cruiser and coupe from the sedan base as a batch.
 
 ## Earlier checklist (2026-11-10)

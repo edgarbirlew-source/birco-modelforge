@@ -64,6 +64,26 @@
    "crisp_lines": null,
    "max_corner_radius_m": 0.04,
    "references": "style references are for look only, never measurements, never copy badges"
+  },
+  "realism": {
+   "_doc": "Real-car finish, not a moulded toy (Edgar 2026-11-26 on monster truck v3: \"front of truck and lighting detail is a 4. This needs to be better on all vehicles. I don't want the cars to look like plastic mold toys from china\", lessons L-MT2..L-MT5). Build rules every builder follows; gates VG19-VG22 check them.",
+   "build": {
+    "lamps": "every lamp is an assembly: housing/bucket with depth, a chrome or white reflector bowl (metallic >= 0.8, low roughness), a bulb or LED/projector element, and a separate lens in front you can see into: on the Workbench master a clear lens (KHR_materials_transmission >= 0.9, roughness <= 0.05) for headlamps and tinted red/amber transmission for tail and turn lamps; in the game file the same lenses as blended alpha 0.35-0.6 (transmission is too heavy for the game, opaque glass stays allowed there). Domed or faceted lens, never a flat slab. Turn signals and markers are their own lamp, not a painted orange patch.",
+    "grille": "grille sits in an opening: surround, bars or mesh, and a dark backing set back at least 5 cm, so light falls into it",
+    "bumper": "front bumper built from parts: face bar, end caps or wrap, mounting brackets, lower valance or skid plate, tow hooks or plate bracket, with chamfered edges",
+    "finish": "body paint has a clear coat (KHR_materials_clearcoat 1.0, clearcoat roughness <= 0.05) over a base of roughness 0.3-0.5; black plastics base colour 0.02-0.05 (never below 0.02), each family its own roughness (textured trim 0.7-0.85, gloss seals 0.3, rubber 0.85-0.95, powder-coated steel 0.4-0.55)",
+    "lines": "door, hood and tailgate shut lines run all the way round the panel and end in a trim, glass edge or another line; never stop in open paint"
+   },
+   "lamps": {
+    "min_depth_front_cm": 4.0,
+    "min_depth_rear_cm": 2.0
+   },
+   "grille_min_depth_cm": 5.0,
+   "finish": {
+    "min_albedo": 0.02,
+    "paint_clearcoat": 0.5
+   },
+   "line_end_gap_cm": 2.5
   }
  },
  "types": {

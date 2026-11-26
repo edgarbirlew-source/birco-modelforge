@@ -1,10 +1,10 @@
 {
- "_doc": "The Cross Country Chaos fleet: the two clean builds, the police car rebuilt from its recipe, and the four game cars still on AI scans (expected to need a look until their clean builds exist).",
+ "_doc": "The Cross Country Chaos fleet as served in the Workbench: the three clean builds, the police car rebuilt from its recipe, and the four game cars still on AI scans (expected to need a look until their clean builds exist).",
  "jobs": [
   {"recipe": "recipes/vehicles/ccc_hotrod.json", "glb": "host/public/models/data/ccc_hotrod_v4.glb"},
-  {"recipe": "recipes/vehicles/ccc_police.json", "glb": "host/public/models/data/ccc_police_v4.glb"},
+  {"recipe": "recipes/vehicles/ccc_police.json", "glb": "host/public/models/data/ccc_police_v5.glb"},
   {"id": "ccc_police_rebuild", "recipe": "recipes/vehicles/ccc_police.json", "build": true, "build_lod": false},
-  {"recipe": "recipes/vehicles/ccc_monster.json", "glb": "host/public/models/data/ccc_monster.glb"},
+  {"recipe": "recipes/vehicles/ccc_monster.json", "glb": "host/public/models/data/ccc_monster_v3.glb"},
   {"recipe": "recipes/vehicles/ccc_chevy.json", "glb": "host/public/models/data/ccc_chevy.glb"},
   {"recipe": "recipes/vehicles/ccc_mopar.json", "glb": "host/public/models/data/ccc_mopar.glb"},
   {"recipe": "recipes/vehicles/ccc_school_bus.json", "glb": "host/public/models/data/ccc_school_bus.glb"}

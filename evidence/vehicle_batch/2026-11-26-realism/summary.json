@@ -1,0 +1,177 @@
+{
+ "queue": "recipes/queues/ccc_fleet.json",
+ "ran": "2026-11-26 14:34 UTC",
+ "jobs": 7,
+ "passed": 0,
+ "need_a_look": 7,
+ "rows": [
+  {
+   "vehicle": "ccc_hotrod",
+   "title": "'32 Hot Rod",
+   "type": "hotrod",
+   "recipe": "recipes/vehicles/ccc_hotrod.json",
+   "model": "host/public/models/data/ccc_hotrod_v4.glb",
+   "verdict": "NEEDS A LOOK",
+   "gates_passed": 15,
+   "gates_run": 19,
+   "why": [
+    "a part is floating (not attached): lamp_chrome/lamp_tail 15.4 mm off; lamp_chrome/lamp_tail 15.4 mm off; lamp_chrome 36.9 mm off; lamp_chrome 35.4 mm off",
+    "lamps look like plastic slabs (opaque lens, nothing behind it, or flat): front lamp at x 0.0: lens is opaque (no transmission / not see-through); rear lamp at x -0.42: lens is opaque (no transmission / not see-through); rear lamp at x -0.41: lens is opaque (no transmission / not see-through); rear lamp at x -0.0: lens is opaque (no transmission / not see-through); rear lamp at x 0.42: lens is opaque (no transmission / not see-through); rear lamp at x 0.41: lens is opaq",
+    "toy-plastic finish (no clear coat on the paint, or crushed pure-black plastics): 3 crushed-black materials (wheel_well_satin, satin_black, rubber_tyre)"
+   ],
+   "warnings": [
+    "VG04 attached: 3 hidden group(s) (interior, chassis, engine) do not touch the body: cabin 31.8 mm, cabin 22.1 mm, steering 73.0 mm",
+    "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show",
+    "VG13 game_lod: FAIL (blocks the game release only)"
+   ],
+   "review": "evidence/vehicle_batch/2026-11-26-realism/ccc_hotrod/REVIEW.md",
+   "phone_views": "evidence/vehicle_batch/2026-11-26-realism/ccc_hotrod/phone_views.jpg"
+  },
+  {
+   "vehicle": "ccc_police",
+   "title": "Police Interceptor",
+   "type": "sedan",
+   "recipe": "recipes/vehicles/ccc_police.json",
+   "model": "host/public/models/data/ccc_police_v5.glb",
+   "verdict": "NEEDS A LOOK",
+   "gates_passed": 15,
+   "gates_run": 20,
+   "why": [
+    "no interior behind the glass: 0% of looks through the glass see an interior",
+    "details are missing: missing: interior",
+    "lamps look like plastic slabs (opaque lens, nothing behind it, or flat): front lamp at x -0.63: lens is opaque (no transmission / not see-through); front lamp at x -0.71: lens is opaque (no transmission / not see-through), nothing behind the lens (no reflector, bulb or chrome bowl); front lamp at x 0.63: lens is opaque (no transmission / not see-through); front lamp at x 0.71: lens is opaque (no transmission / not see-through), nothing behind the lens (no reflector, bu",
+    "toy-plastic finish (no clear coat on the paint, or crushed pure-black plastics): no clear coat: paint_body; 10 crushed-black materials (paint_body, wheel_well_satin, satin_black, mech_grille_black)",
+    "a shut line stops in open paint (black stub): 4 line ends in open paint, e.g. shut_lines at [-0.84, -0.03, 1.08]"
+   ],
+   "warnings": [
+    "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+   ],
+   "review": "evidence/vehicle_batch/2026-11-26-realism/ccc_police/REVIEW.md",
+   "phone_views": "evidence/vehicle_batch/2026-11-26-realism/ccc_police/phone_views.jpg"
+  },
+  {
+   "vehicle": "ccc_police_rebuild",
+   "title": "Police Interceptor",
+   "type": "sedan",
+   "recipe": "recipes/vehicles/ccc_police.json",
+   "model": "evidence/vehicle_batch/2026-11-26-realism/ccc_police_rebuild/model.glb",
+   "verdict": "NEEDS A LOOK",
+   "gates_passed": 15,
+   "gates_run": 20,
+   "why": [
+    "no interior behind the glass: 0% of looks through the glass see an interior",
+    "details are missing: missing: interior",
+    "lamps look like plastic slabs (opaque lens, nothing behind it, or flat): front lamp at x -0.63: lens is opaque (no transmission / not see-through); front lamp at x -0.71: lens is opaque (no transmission / not see-through), nothing behind the lens (no reflector, bulb or chrome bowl); front lamp at x 0.63: lens is opaque (no transmission / not see-through); front lamp at x 0.71: lens is opaque (no transmission / not see-through), nothing behind the lens (no reflector, bu",
+    "toy-plastic finish (no clear coat on the paint, or crushed pure-black plastics): no clear coat: paint_body; 10 crushed-black materials (paint_body, wheel_well_satin, satin_black, mech_grille_black)",
+    "a shut line stops in open paint (black stub): 4 line ends in open paint, e.g. shut_lines at [-0.84, -0.03, 1.08]"
+   ],
+   "warnings": [
+    "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+   ],
+   "review": "evidence/vehicle_batch/2026-11-26-realism/ccc_police_rebuild/REVIEW.md",
+   "phone_views": "evidence/vehicle_batch/2026-11-26-realism/ccc_police_rebuild/phone_views.jpg"
+  },
+  {
+   "vehicle": "ccc_monster",
+   "title": "Monster Truck",
+   "type": "monster_truck",
+   "recipe": "recipes/vehicles/ccc_monster.json",
+   "model": "host/public/models/data/ccc_monster_v3.glb",
+   "verdict": "NEEDS A LOOK",
+   "gates_passed": 12,
+   "gates_run": 19,
+   "why": [
+    "size is off the spec: height 2.421 m vs 2.606",
+    "no interior behind the glass: 0% of looks through the glass see an interior",
+    "lamps look like plastic slabs (opaque lens, nothing behind it, or flat): front lamp at x -0.62: lens is opaque (no transmission / not see-through), flat: 1.2 cm deep, need 4.0 cm; front lamp at x 0.62: lens is opaque (no transmission / not see-through), flat: 1.2 cm deep, need 4.0 cm; front lamp at x -0.62: lens is opaque (no transmission / not see-through), nothing behind the lens (no reflector, bulb or chrome bowl); front lamp at x -0.36: lens is opaque (no transmiss",
+    "grille is a flat slab (not recessed): grille 2.9 cm deep",
+    "toy-plastic finish (no clear coat on the paint, or crushed pure-black plastics): no clear coat: paint_body; 10 crushed-black materials (mech_bed_liner_satin, wheel_well_satin, chassis_mech, satin_black)",
+    "a shut line stops in open paint (black stub): 8 line ends in open paint, e.g. shut_lines at [-0.86, 0.9, 2.01]"
+   ],
+   "warnings": [
+    "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show",
+    "VG13 game_lod: FAIL (blocks the game release only)"
+   ],
+   "review": "evidence/vehicle_batch/2026-11-26-realism/ccc_monster/REVIEW.md",
+   "phone_views": "evidence/vehicle_batch/2026-11-26-realism/ccc_monster/phone_views.jpg"
+  },
+  {
+   "vehicle": "ccc_chevy",
+   "title": "Fifties Cruiser",
+   "type": "sedan",
+   "recipe": "recipes/vehicles/ccc_chevy.json",
+   "model": "host/public/models/data/ccc_chevy.glb",
+   "verdict": "NEEDS A LOOK",
+   "gates_passed": 8,
+   "gates_run": 15,
+   "why": [
+    "windshield is not square / level: fills 0.655 of its box, top/bottom width 28.25, symmetry 0.736",
+    "no interior behind the glass: 0% of looks through the glass see an interior",
+    "surface is wrinkled or uses photo pixels: 1 textures, 40% wrinkled paint edges",
+    "details are missing: missing: head lamps, tail lamps, mirrors, grille, plate, door handles, four wheels, interior",
+    "lamps look like plastic slabs (opaque lens, nothing behind it, or flat): no front or rear lamps found",
+    "grille is a flat slab (not recessed): no grille part (name it grille*)",
+    "toy-plastic finish (no clear coat on the paint, or crushed pure-black plastics): "
+   ],
+   "warnings": [
+    "VG04 attached: 8 hidden group(s) (interior, chassis, engine) do not touch the body: q_body 51.1 mm, q_body 56.2 mm, q_body 44.3 mm, q_body 57.5 mm, q_body 43.6 mm",
+    "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+   ],
+   "review": "evidence/vehicle_batch/2026-11-26-realism/ccc_chevy/REVIEW.md",
+   "phone_views": "evidence/vehicle_batch/2026-11-26-realism/ccc_chevy/phone_views.jpg"
+  },
+  {
+   "vehicle": "ccc_mopar",
+   "title": "'70 Muscle Coupe",
+   "type": "coupe",
+   "recipe": "recipes/vehicles/ccc_mopar.json",
+   "model": "host/public/models/data/ccc_mopar.glb",
+   "verdict": "NEEDS A LOOK",
+   "gates_passed": 7,
+   "gates_run": 15,
+   "why": [
+    "windshield is not square / level: fills 0.592 of its box, top/bottom width 2.217, symmetry 0.865",
+    "no interior behind the glass: 0% of looks through the glass see an interior",
+    "surface is wrinkled or uses photo pixels: 1 textures, 35% wrinkled paint edges",
+    "details are missing: missing: head lamps, mirrors, grille, four wheels, interior",
+    "left and right sides do not match: q_wheel_rear_l/q_wheel_rear_r off 0.0426 m",
+    "lamps look like plastic slabs (opaque lens, nothing behind it, or flat): rear lamp at x -0.64: lens is opaque (no transmission / not see-through), nothing behind the lens (no reflector, bulb or chrome bowl)",
+    "grille is a flat slab (not recessed): no grille part (name it grille*)",
+    "toy-plastic finish (no clear coat on the paint, or crushed pure-black plastics): "
+   ],
+   "warnings": [
+    "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+   ],
+   "review": "evidence/vehicle_batch/2026-11-26-realism/ccc_mopar/REVIEW.md",
+   "phone_views": "evidence/vehicle_batch/2026-11-26-realism/ccc_mopar/phone_views.jpg"
+  },
+  {
+   "vehicle": "ccc_school_bus",
+   "title": "School Bus",
+   "type": "bus",
+   "recipe": "recipes/vehicles/ccc_school_bus.json",
+   "model": "host/public/models/data/ccc_school_bus.glb",
+   "verdict": "NEEDS A LOOK",
+   "gates_passed": 7,
+   "gates_run": 17,
+   "why": [
+    "cab looks like a separate shell set on the body: [] above the belt; overhang 0.065 m",
+    "windshield is not square / level: fills 0.531 of its box, top/bottom width 24.8, symmetry 0.895",
+    "no interior behind the glass: 0% of looks through the glass see an interior",
+    "surface is wrinkled or uses photo pixels: 1 textures, 43% wrinkled paint edges",
+    "colours are not the default livery: paint_body: [255.0, 255.0, 255.0] want [247, 181, 0]",
+    "details are missing: missing: head lamps, mirrors, door, four wheels, interior",
+    "proportions don't match the vehicle type: h_over_l 0.361 not in [0.24, 0.36], w_over_l 0.309 not in [0.18, 0.27], wb_over_l 0.721 not in [0.45, 0.65]",
+    "lamps look like plastic slabs (opaque lens, nothing behind it, or flat): rear lamp at x -1.4: lens is opaque (no transmission / not see-through), nothing behind the lens (no reflector, bulb or chrome bowl); front lamp at x -1.38: lens is opaque (no transmission / not see-through), nothing behind the lens (no reflector, bulb or chrome bowl); front lamp at x -1.32: lens is opaque (no transmission / not see-through), nothing behind the lens (no reflector, bulb or chrome b",
+    "grille is a flat slab (not recessed): no grille part (name it grille*)",
+    "toy-plastic finish (no clear coat on the paint, or crushed pure-black plastics): "
+   ],
+   "warnings": [
+    "VG04 attached: 6 hidden group(s) (interior, chassis, engine) do not touch the body: q_body 15.6 mm, q_body 10.6 mm, q_body 10.3 mm, q_body 12.3 mm, q_body 73.3 mm",
+    "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+   ],
+   "review": "evidence/vehicle_batch/2026-11-26-realism/ccc_school_bus/REVIEW.md",
+   "phone_views": "evidence/vehicle_batch/2026-11-26-realism/ccc_school_bus/phone_views.jpg"
+  }
+ ]
+}
