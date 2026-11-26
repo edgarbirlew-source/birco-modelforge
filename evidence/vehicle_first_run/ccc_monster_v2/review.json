@@ -1,0 +1,612 @@
+{
+ "vehicle": "ccc_monster",
+ "title": "Monster Truck",
+ "model": "../../../tmp/claude-0/mon/ccc_monster_v2.glb",
+ "recipe": "recipes/vehicles/ccc_monster.json",
+ "stage": "review",
+ "verdict": "NEEDS FIXES",
+ "gates": [
+  {
+   "id": "VG01",
+   "name": "size",
+   "status": "FAIL",
+   "lessons": [
+    "L-R1"
+   ],
+   "stage": "review",
+   "rows": {
+    "length": {
+     "spec": 4.988,
+     "model": 5.03,
+     "diff": 0.042,
+     "limit": 0.1,
+     "ok": true
+    },
+    "width": {
+     "spec": 3.243,
+     "model": 3.254,
+     "diff": 0.011,
+     "limit": 0.065,
+     "ok": true
+    },
+    "height": {
+     "spec": 2.606,
+     "model": 2.458,
+     "diff": -0.148,
+     "limit": 0.052,
+     "ok": false
+    },
+    "wheel_centre_max_diff_m": 0.007,
+    "missing_wheels": []
+   },
+   "rule": "overall length, width and height within 2% or 5 cm of the recipe spec; wheel centres within 15 mm"
+  },
+  {
+   "id": "VG02",
+   "name": "one_skin_cab",
+   "status": "PASS",
+   "lessons": [
+    "L-HR1"
+   ],
+   "stage": "review",
+   "belt_z": 2.018,
+   "separate_upper_shells": [],
+   "cab_half_width_above_belt": 0.763,
+   "body_half_width_below_belt": 0.88,
+   "overhang_m": -0.116,
+   "rule": "paint above the belt line belongs to a part that continues below it (one skin), and the cab is not wider than the body under it (<= 1 cm)"
+  },
+  {
+   "id": "VG03",
+   "name": "windshield",
+   "status": "PASS",
+   "lessons": [
+    "L-HR2"
+   ],
+   "stage": "review",
+   "rows": {
+    "style": "curved",
+    "width_m": 1.378,
+    "height_m": 0.397,
+    "symmetry_iou": 0.994,
+    "top_edge_tilt_m": 0.0,
+    "bottom_edge_tilt_m": 0.0,
+    "fill_of_box": 0.909,
+    "width_top_over_bottom": 0.885
+   },
+   "rule": "curved windshield: symmetric (IoU >= 0.95), top and bottom level (<= 1 cm)"
+  },
+  {
+   "id": "VG04",
+   "name": "attached",
+   "status": "FAIL",
+   "lessons": [
+    "L-HR3",
+    "L-PR5",
+    "F350-D026"
+   ],
+   "stage": "review",
+   "pieces": 463,
+   "groups": 22,
+   "floating": [
+    {
+     "parts": [
+      "bumper_brackets",
+      "bumper_step",
+      "bumpers",
+      "plate"
+     ],
+     "pieces": 5,
+     "area_cm2": 9276.0,
+     "gap_to_body_mm": 19.4
+    },
+    {
+     "parts": [
+      "shock_springs"
+     ],
+     "pieces": 1,
+     "area_cm2": 2150.9,
+     "gap_to_body_mm": 16.4
+    },
+    {
+     "parts": [
+      "shock_springs"
+     ],
+     "pieces": 1,
+     "area_cm2": 2150.9,
+     "gap_to_body_mm": 16.4
+    },
+    {
+     "parts": [
+      "shock_springs"
+     ],
+     "pieces": 1,
+     "area_cm2": 2150.9,
+     "gap_to_body_mm": 15.8
+    },
+    {
+     "parts": [
+      "shock_springs"
+     ],
+     "pieces": 1,
+     "area_cm2": 2150.9,
+     "gap_to_body_mm": 15.8
+    },
+    {
+     "parts": [
+      "shock_springs"
+     ],
+     "pieces": 1,
+     "area_cm2": 2150.9,
+     "gap_to_body_mm": 15.8
+    },
+    {
+     "parts": [
+      "shock_springs"
+     ],
+     "pieces": 1,
+     "area_cm2": 2150.9,
+     "gap_to_body_mm": 15.8
+    },
+    {
+     "parts": [
+      "shock_springs"
+     ],
+     "pieces": 1,
+     "area_cm2": 2150.9,
+     "gap_to_body_mm": 15.8
+    },
+    {
+     "parts": [
+      "shock_springs"
+     ],
+     "pieces": 1,
+     "area_cm2": 2150.9,
+     "gap_to_body_mm": 15.8
+    },
+    {
+     "parts": [
+      "mirror_r_glass"
+     ],
+     "pieces": 1,
+     "area_cm2": 575.8,
+     "gap_to_body_mm": 39.3
+    }
+   ],
+   "floating_count": 10,
+   "tiny_loose_under_1cm2": 0,
+   "hidden_floating": [],
+   "warnings": [],
+   "rule": "every visible piece joins the body through touching pieces (gap <= 10 mm); wheels free; interior/chassis/engine gaps are warnings"
+  },
+  {
+   "id": "VG05",
+   "name": "glass_shade",
+   "status": "PASS",
+   "lessons": [
+    "L-HR4"
+   ],
+   "stage": "review",
+   "regions": {
+    "windshield": {
+     "shade": 0.982,
+     "area_m2": 0.8
+    },
+    "side": {
+     "shade": 0.982,
+     "area_m2": 0.995
+    },
+    "rear": {
+     "shade": 0.982,
+     "area_m2": 0.226
+    },
+    "part:glass": {
+     "shade": 0.982,
+     "area_m2": 2.021
+    }
+   },
+   "worst_shade": 0.982,
+   "spread": 0.0,
+   "albedo_luma": {
+    "glass": 0.231
+   },
+   "glass_materials": [
+    {
+     "material": "glass",
+     "alpha": 1,
+     "mode": "OPAQUE",
+     "transmission": 0.0
+    }
+   ],
+   "warnings": [
+    "glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+   ],
+   "rule": "baked shade on every glass region >= 0.85, regions within 0.12 of each other, glass colour not black (luma >= 0.1)"
+  },
+  {
+   "id": "VG06",
+   "name": "interior",
+   "status": "FAIL",
+   "lessons": [
+    "L-HR5"
+   ],
+   "stage": "review",
+   "rays": 300,
+   "hits": {
+    "interior": 0,
+    "body (empty shell)": 298,
+    "nothing": 0,
+    "other part": 2
+   },
+   "interior_fraction": 0.0,
+   "interior_parts_found": true,
+   "seen_through_glass": {
+    "shut_lines": 1,
+    "door_handles": 1
+   },
+   "rule": "at least 25% of looks in through the glass land on an interior part (seats, dash, cabin, steering)"
+  },
+  {
+   "id": "VG07",
+   "name": "clean_skin",
+   "status": "PASS",
+   "lessons": [
+    "L-PR1",
+    "R2",
+    "L-G7-F4"
+   ],
+   "stage": "review",
+   "textures": 0,
+   "textured_materials": [],
+   "paint_edges": 66593,
+   "wrinkle_edges": 1057,
+   "wrinkle_fraction": 0.0159,
+   "rule": "no textures or photo pixels; at most 10% of paint edges fold more than 12 deg (scan wrinkles)"
+  },
+  {
+   "id": "VG08",
+   "name": "palette",
+   "status": "SKIP",
+   "lessons": [
+    "L-PR2"
+   ],
+   "stage": "review",
+   "why": "recipe sets no default livery"
+  },
+  {
+   "id": "VG09",
+   "name": "legible",
+   "status": "SKIP",
+   "lessons": [
+    "L-PR3"
+   ],
+   "stage": "review",
+   "why": "recipe lists no livery text or badges"
+  },
+  {
+   "id": "VG10",
+   "name": "seated",
+   "status": "FAIL",
+   "lessons": [
+    "L-HR3",
+    "L-ACC1",
+    "F350-D005"
+   ],
+   "stage": "review",
+   "rows": [
+    {
+     "part": "mirror_l",
+     "gap_mm": 1.3,
+     "seated_via": null,
+     "sunk_fraction": 0.01,
+     "ok": true
+    },
+    {
+     "part": "mirror_l_glass",
+     "gap_mm": 71.6,
+     "seated_via": "mirror_l",
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "mirror_r",
+     "gap_mm": 1.4,
+     "seated_via": null,
+     "sunk_fraction": 0.027,
+     "ok": true
+    },
+    {
+     "part": "mirror_r_glass",
+     "gap_mm": 71.6,
+     "seated_via": null,
+     "sunk_fraction": 0.0,
+     "ok": false
+    }
+   ],
+   "rule": "each mounted part or accessory reaches the body within 5 mm and no more than 5% of it is sunk over 15 mm into the body"
+  },
+  {
+   "id": "VG11",
+   "name": "details",
+   "status": "PASS",
+   "lessons": [
+    "L-PR4",
+    "L-HR5"
+   ],
+   "stage": "review",
+   "missing": [],
+   "found": {
+    "glass": [
+     "glass"
+    ],
+    "head lamps": [
+     "lamp_head",
+     "lamp_head_bezel",
+     "lamp_head_lens"
+    ],
+    "tail lamps": [
+     "lamp_tail",
+     "light_tail"
+    ],
+    "four wheels": [
+     "wheel_front_l",
+     "wheel_front_r",
+     "wheel_rear_l",
+     "wheel_rear_r"
+    ],
+    "suspension": [
+     "axles_drivetrain",
+     "chassis_mech",
+     "frame",
+     "shock_shafts",
+     "shock_springs"
+    ],
+    "interior": [
+     "roll_cage",
+     "roll_cage_plates"
+    ]
+   },
+   "rule": "every detail a real vehicle of this type has is present as a part or material"
+  },
+  {
+   "id": "VG12",
+   "name": "proportions",
+   "status": "PASS",
+   "lessons": [
+    "L-PR4",
+    "L-HR1"
+   ],
+   "stage": "review",
+   "type": "monster_truck",
+   "rows": {
+    "h_over_l": {
+     "range": [
+      0.45,
+      0.95
+     ],
+     "model": 0.489,
+     "ok": 1.0
+    },
+    "w_over_l": {
+     "range": [
+      0.45,
+      0.85
+     ],
+     "model": 0.647,
+     "ok": 1.0
+    },
+    "wb_over_l": {
+     "range": [
+      0.5,
+      0.75
+     ],
+     "model": 0.685,
+     "ok": 1.0
+    },
+    "wheel_d_over_h": {
+     "range": [
+      0.4,
+      0.65
+     ],
+     "model": 0.596,
+     "ok": 1.0
+    }
+   },
+   "rule": "height, width, wheelbase and wheel size ratios inside the range of real vehicles of this type"
+  },
+  {
+   "id": "VG13",
+   "name": "game_lod",
+   "status": "FAIL",
+   "lessons": [
+    "R8"
+   ],
+   "stage": "game",
+   "master_tris": 117494,
+   "game_tris": null,
+   "why": "master is 117494 triangles and no game LOD was given (build it with --q)",
+   "rule": "game file under 100000 triangles (the master may be larger if a game LOD exists)"
+  },
+  {
+   "id": "VG14",
+   "name": "symmetry",
+   "status": "FAIL",
+   "lessons": [
+    "L-G7-F2"
+   ],
+   "stage": "review",
+   "pairs": [
+    {
+     "pair": [
+      "mirror_l",
+      "mirror_r"
+     ],
+     "mirror_diff_m": 0.0872,
+     "ok": false
+    },
+    {
+     "pair": [
+      "wheel_front_l",
+      "wheel_front_r"
+     ],
+     "mirror_diff_m": 0.0,
+     "ok": true
+    },
+    {
+     "pair": [
+      "wheel_rear_l",
+      "wheel_rear_r"
+     ],
+     "mirror_diff_m": 0.0,
+     "ok": true
+    }
+   ],
+   "rule": "left and right parts mirror each other within 1 cm"
+  },
+  {
+   "id": "VG15",
+   "name": "laid_on_shade",
+   "status": "PASS",
+   "lessons": [
+    "L-HR4",
+    "L-PR7"
+   ],
+   "stage": "review",
+   "rows": [
+    {
+     "part": "glass",
+     "dark_vertex_fraction": 0.0,
+     "mean_shade": 0.982,
+     "ok": true
+    },
+    {
+     "part": "livery_stripe",
+     "dark_vertex_fraction": 0.0,
+     "mean_shade": 0.947,
+     "ok": true
+    },
+    {
+     "part": "mirror_l_glass",
+     "dark_vertex_fraction": 0.0,
+     "mean_shade": 1.0,
+     "ok": true
+    },
+    {
+     "part": "mirror_r_glass",
+     "dark_vertex_fraction": 0.0,
+     "mean_shade": 1.0,
+     "ok": true
+    }
+   ],
+   "rule": "parts laid on the paint (glass, livery panels, lettering, badges): at most 3% of their vertices darker than 0.6 from the shade bake (no speckle, no blacked-out glass)"
+  },
+  {
+   "id": "VG17",
+   "name": "masters",
+   "status": "PASS",
+   "stage": "review",
+   "lessons": [
+    "MASTER-RULE"
+   ],
+   "rows": [
+    {
+     "vehicle": "ccc_hotrod",
+     "glb": "host/public/models/data/ccc_hotrod_v4.glb",
+     "intact": true,
+     "candidate_would_overwrite": false
+    }
+   ],
+   "rule": "approved masters keep their approved sha256; a new build never writes over one"
+  }
+ ],
+ "failed": [
+  "VG01 size",
+  "VG04 attached",
+  "VG06 interior",
+  "VG10 seated",
+  "VG14 symmetry"
+ ],
+ "fixes": [
+  "size is off the spec: height 2.458 m vs 2.606",
+  "a part is floating (not attached): bumper_brackets/bumper_step/bumpers/plate 19.4 mm off; shock_springs 16.4 mm off; shock_springs 16.4 mm off; shock_springs 15.8 mm off",
+  "no interior behind the glass: 0% of looks through the glass see an interior",
+  "an accessory or mounted part is not seated on the body: mirror_r_glass gap 71.6 mm sunk 0.0",
+  "left and right sides do not match: mirror_l/mirror_r off 0.0872 m"
+ ],
+ "warnings": [
+  "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show",
+  "VG13 game_lod: FAIL (blocks the game release only)"
+ ],
+ "checklist": [
+  {
+   "question": "Looks like the real vehicle type (shape, stance, cab)",
+   "answer": "no",
+   "because": [
+    "size is off the spec (height 2.458 m vs 2.606)"
+   ]
+  },
+  {
+   "question": "Details a real one has are there (lamps, mirrors, grille, kit, interior)",
+   "answer": "no",
+   "because": [
+    "no interior behind the glass (0% of looks through the glass see an interior)"
+   ]
+  },
+  {
+   "question": "Glass reads as glass (not blacked out, not speckled, something behind it)",
+   "answer": "no",
+   "because": [
+    "no interior behind the glass (0% of looks through the glass see an interior)"
+   ]
+  },
+  {
+   "question": "Every part is attached and seated (no floating mirrors, no sunk accessories)",
+   "answer": "no",
+   "because": [
+    "a part is floating (not attached) (bumper_brackets/bumper_step/bumpers/plate 19.4 mm off; shock_springs 16.4 mm off; shock_springs 16.4 mm off; shock_springs 15.8 mm off)",
+    "an accessory or mounted part is not seated on the body (mirror_r_glass gap 71.6 mm sunk 0.0)"
+   ]
+  },
+  {
+   "question": "Clean modelled surface (no scan wrinkles, no photo pixels)",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Colours and livery are the recipe default",
+   "answer": "not checked",
+   "because": []
+  },
+  {
+   "question": "Text and badges readable on a phone",
+   "answer": "not checked",
+   "because": []
+  },
+  {
+   "question": "Left and right match",
+   "answer": "no",
+   "because": [
+    "left and right sides do not match (mirror_l/mirror_r off 0.0872 m)"
+   ]
+  },
+  {
+   "question": "Game file under 100k triangles",
+   "answer": "not yet (needed for the game only)",
+   "because": [
+    "no game file under 100k triangles (master is 117494 triangles and no game LOD was given (build it with --q))"
+   ]
+  },
+  {
+   "question": "Workbench serves this exact file; approved masters untouched",
+   "answer": "yes",
+   "because": []
+  }
+ ],
+ "phone_views": "../../../tmp/claude-0/mon/review/phone_views.jpg",
+ "size_m": [
+  5.03,
+  3.254,
+  2.458
+ ],
+ "seconds": 31.9
+}
