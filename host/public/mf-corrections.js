@@ -165,7 +165,7 @@
    finally{busy=false;field.disabled=false;mic.disabled=false;update();}
   };
   window.addEventListener('pagehide',stop);
-  return {button,form};
+  return {button,form,openWith:t=>{open();if(t){field.value=t;uuid=null;resetErr();update();field.focus();}}};
  }
  function set(asset){
   const mount=root.getElementById('mfc-slot');
@@ -179,6 +179,7 @@
   try{return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');}
   catch(e){return null;}
  }
- window.mfCorrections={set,sourceSHA};
+ /* the part panel's “Describe a change…”: open the dialog with the part's name typed in */
+ window.mfCorrections={set,sourceSHA,open:t=>{if(dialog&&target)dialog.openWith(t);}};
  if(root.readyState==='loading')root.addEventListener('DOMContentLoaded',attachGenerationMic,{once:true});else attachGenerationMic();
 })();

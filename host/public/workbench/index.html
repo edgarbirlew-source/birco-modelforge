@@ -403,6 +403,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { PartLooks, stampKeys } from '/mf-parts.js?v=20261126';
 // Hosted app: AI meshes ship without surface normals; without them most phone GPUs light every pixel black.
 function mfFixNormals(root){root.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();});return root;}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
@@ -424,6 +425,13 @@ const CLAY=new THREE.MeshStandardMaterial({color:0x9c968c,roughness:.62,metalnes
 function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
 new ResizeObserver(size).observe(cv);
 let root=null,mode='clay',wire=false,parts=[],sel=null;const cache={};
+/* Parts and looks: a tap (or the parts list) selects a part; its colour, finish, see-through, tint and show/hide change
+   on that part only and save as a look (mf-parts.js). Move/scale above stay browser-only shape tries. */
+const looks=new PartLooks({canvas:cv,camera:cam,controls:ctl,mount:document.getElementById('part-controls'),
+  origMaterial:m=>m.userData.mat,
+  assign:(m,mat)=>{m.userData.mat=mat;if(mode==='clay'&&mat!==m.userData.mfOrig){setMode('mats');return;}m.material=mode==='clay'?CLAY:mat;},
+  onSelect:ms=>{const k=ms.length?Object.keys(GROUPS).find(k=>GROUPS[k].includes(ms[0])):null;sel=k||null;showSel();if(k)document.querySelector(`#parts div[data-k="${CSS.escape(k)}"]`)?.scrollIntoView({block:'nearest'});}});
+window.__mfLooks=looks;
 /* Workbench lists every model in the library (/models/library.json) by the Models page's categories, plus the two
    workbench drafts. Archived models stay out. Library models load from /models/; drafts from this folder's data/. */
 const URLS=Object.create(null),LIB_IDS=Object.create(null),LABELS={candidate_c15:'F-350 truck C15 (draft)',gt40_g6:'GT40 G6 (preview)'};
@@ -482,7 +490,7 @@ async function load(id,preview=null){
   const seq=++loadSeq, title=contextFor(id), key=preview||id;
   const gen=GENERATED[id], modelId=LIB_IDS[id]||gen?.id;
   window.mfSetAssetNavigation?.(LIB_IDS[id]||(gen?id:''));
-  activeId=null;activeAsset=null;window.mfCorrections?.set(null);
+  activeId=null;activeAsset=null;window.mfCorrections?.set(null);looks.detach();
   const partControls=document.getElementById('part-controls');partControls.inert=true;
   backOriginal.hidden=true;
   st.textContent='Loading '+title+'…';
@@ -500,7 +508,7 @@ async function load(id,preview=null){
       const sha256=!preview&&modelId?await window.mfCorrections?.sourceSHA(bytes):null;
       if(seq!==loadSeq)return false;
       const model=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes,'');
-      mfFixNormals(model.scene);
+      mfFixNormals(model.scene);stampKeys(model);   /* part keys before the clone below, so looks find the same parts again */
       entry={model,sha256,origin:model.scene.position.clone()};if(!preview)cache[key]=entry;
     }
     if(seq!==loadSeq)return false;
@@ -528,6 +536,7 @@ async function load(id,preview=null){
       activeAsset={source:gen?'generated':'library',id:modelId,title,sha256:entry.sha256};
       window.mfCorrections?.set(activeAsset);
     } else if(modelId)st.textContent+=' · Correction unavailable: could not verify this model’s version.';
+    looks.attach(root,null,preview?null:activeAsset,{readOnly:preview?'This is an edited copy that is not accepted yet, so looks cannot be saved on it. Accept it as a version first, or Show before.':activeAsset?'':'This draft is not a saved library model, so looks can be tried here but not saved.'});
     return true;
   }catch(e){
     if(seq===loadSeq){
@@ -548,8 +557,9 @@ let GROUPS={},loadedOnce=false,FITK=1;
 function groupName(o){let n=o.name||'';let p=o;while(p&&p!==root){if(/^wheel_[FR][LR]$/.test(p.name))return p.name;p=p.parent;}
   n=n.replace(/_[0-9a-f]{6}$/,'').replace(/_\d+$/,'');return n||'part';}
 function buildList(){const el=document.getElementById('parts');el.innerHTML='';for(const k of Object.keys(GROUPS).sort()){const d=document.createElement('div');d.dataset.k=k;d.innerHTML=`<span>${k}</span><span class="mono">${GROUPS[k].length}</span>`;d.onclick=()=>pick(k);el.appendChild(d);}}
-function applyMode(){for(const p of parts){let m=mode==='clay'?CLAY:p.userData.mat;if(sel&&GROUPS[sel].includes(p))m=SEL;p.material=m;}scene.traverse(o=>{if(o.material&&'wireframe' in o.material)o.material.wireframe=wire;});}
-function pick(k){sel=sel===k?null:k;applyMode();showSel();}
+function setMode(m){mode=m;document.getElementById('clay').classList.toggle('on',m==='clay');document.getElementById('mats').classList.toggle('on',m==='mats');applyMode();}
+function applyMode(){for(const p of parts){p.material=mode==='clay'?CLAY:p.userData.mat;}   /* the picked part glows (looks overlay), so its own look stays visible */scene.traverse(o=>{if(o.material&&'wireframe' in o.material)o.material.wireframe=wire;});}
+function pick(k){sel=sel===k?null:k;showSel();looks.selectMeshes(sel?GROUPS[sel]:[]);}
 const ex=document.getElementById('ex'),ey=document.getElementById('ey'),ez=document.getElementById('ez'),es=document.getElementById('es');
 function showSel(){document.querySelectorAll('#parts div').forEach(d=>d.classList.toggle('sel',d.dataset.k===sel));document.getElementById('selname').textContent=sel||'Pick a part';
   const s=sel?state(sel):{x:0,y:0,z:0,s:100};ex.value=s.x;ey.value=s.y;ez.value=s.z;es.value=s.s;for(const [i,v] of [['vx',s.x],['vy',s.y],['vz',s.z],['vs',s.s]])document.getElementById(i).textContent=v;
@@ -587,8 +597,8 @@ picker.onchange=()=>{
   load(id);
 };
 const tg=(id,fn)=>document.getElementById(id).onclick=fn;
-tg('clay',()=>{mode='clay';document.getElementById('clay').classList.add('on');document.getElementById('mats').classList.remove('on');applyMode();});
-tg('mats',()=>{mode='mats';document.getElementById('mats').classList.add('on');document.getElementById('clay').classList.remove('on');applyMode();});
+tg('clay',()=>setMode('clay'));
+tg('mats',()=>setMode('mats'));
 tg('wire',()=>{wire=!wire;document.getElementById('wire').classList.toggle('on',wire);applyMode();});
 function view(v){const P={front34:[5.2,2.6,-6.4],side:[9,1.4,0],front:[0,1.3,-10],rear:[0,1.6,10],top:[0.01,12,0]}[v];const _k=Math.max(1,(16/9)/cam.aspect)*FITK;cam.position.set(P[0]*_k,0.9*FITK+(P[1]-0.9)*_k,P[2]*_k);/* hosted app: step back on tall phone screens so the whole truck fits */ctl.target.set(0,0.9*FITK,0);ctl.update();}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
@@ -605,9 +615,7 @@ function seamView(k){const v=SEAMV[k];if(!v||!root)return;const o=root.position;
 sv.onchange=()=>seamView(sv.value);
 document.getElementById('c7c10').onclick=()=>{const m=document.getElementById('model');const next=m.value==='candidate_c15'?'candidate_c14':'candidate_c15';m.value=next;load(next);};
 
-const ray=new THREE.Raycaster();let down=null;
-cv.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
-cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>4)return;const r=cv.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),cam);const h=ray.intersectObjects(parts,false)[0];if(h){const k=Object.keys(GROUPS).find(k=>GROUPS[k].includes(h.object));if(k){pick(k);document.querySelector(`#parts div[data-k="${k}"]`)?.scrollIntoView({block:'nearest'});}}});
+/* taps on the 3D view are read by the looks panel (looks.onSelect above), which also selects the part here for move/scale */
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTimeout(setBg,0)});
 (function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();if(mixer)mixer.update(dt);ctl.update();R.render(scene,cam);})();
 window.__mfView={camera:cam,controls:ctl,baseAspect:16/9,reset:()=>view('front34')}; // hosted app: phone controls (mf-mobile.js)

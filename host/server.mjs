@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { handleConnect } from './connect.mjs'; // BIRCO-APPLINK-HUB v1 + BIRCO-ASK v1
 import { handleGen } from './gen.mjs'; // on-screen image to 3D (AI 3D pipeline step 1)
 import { handleCorrections, versionFileFor, libraryIdForPath } from './corrections.mjs';
+import { handleAppearance } from './appearance.mjs'; // per-part looks (tap a part: colour, finish, see-through, hide), saved apart from geometry
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
 const PORT = +process.env.PORT || 8080;
@@ -192,6 +193,11 @@ http.createServer(async (req, res) => {
     if (!authed(req)) return json(res, 401, { error: 'Sign in to access model corrections.' });
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
     return handleCorrections(req, res, url, { json, send, root: ROOT });
+  }
+  if (path === '/api/appearance' || path.startsWith('/api/appearance/')) {
+    if (!authed(req)) return json(res, 401, { error: 'Sign in to save looks.' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
+    return handleAppearance(req, res, url, { json, send, root: ROOT });
   }
   if (path.startsWith('/api/gen/')) { // image to 3D: sign-in required; POST also needs the app header (blocks cross-site posts)
     if (!authed(req)) return json(res, 401, { error: 'signed out' });

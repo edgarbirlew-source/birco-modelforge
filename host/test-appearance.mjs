@@ -1,0 +1,100 @@
+// Per-part looks: shared look model, GLB bake (geometry untouched), area split, store API (versions, restore, options).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { readGLB, sha } from './edit-engine.mjs';
+import { resolveLook, gltfWithLook, packTris, unpackTris, cleanLookDoc, finishOf, alikeKey, niceName, hexToLinear, linearToHex } from './public/mf-look.mjs';
+
+process.env.MF_APPEARANCE_DIR = await mkdtemp(join(tmpdir(), 'mf-look-'));
+const { bakeLook, handleAppearance } = await import('./appearance.mjs');
+const ROOT = new URL('./public/', import.meta.url).pathname.replace(/\/$/, '');
+const HOTROD = await readFile(join(ROOT, 'models/data/ccc_hotrod_v4.glb'));
+const ELIJAH = await readFile(join(ROOT, 'models/data/elijah_v2.glb'));
+const nodeIx = (json, name) => json.nodes.findIndex(n => n.name === name);
+const geom = doc => doc.parts.map(p => p.name + ':' + p.prims.map(q => sha(Buffer.from(q.orig.buffer)) + '/' + sha(Buffer.from(q.idx.buffer)).slice(0, 8)).join(','));
+
+test('look model: finishes, colours, names, packing', () => {
+  assert.equal(linearToHex(hexToLinear('#3a7bd5')), '#3a7bd5');
+  const base = { color: [0.5, 0.1, 0.1], opacity: 1, metal: 0, rough: 0.5, hasMap: true, clearcoat: 0 };
+  const chrome = resolveLook(base, { finish: 'chrome' });
+  assert.equal(chrome.metal, 1); assert.ok(chrome.rough < 0.1); assert.equal(chrome.keepMap, false);
+  const glass = resolveLook(base, { opacity: 0.3 }); assert.ok(glass.transparent); assert.equal(glass.keepMap, true);
+  assert.ok(resolveLook(base, { tint: 1 }).color[0] < 0.05);
+  assert.equal(finishOf('make the mirror chrome instead of painted'), 'chrome');
+  assert.equal(alikeKey('wheel_front_l'), alikeKey('wheel_rear_r'));
+  assert.equal(niceName('wheel_front_l'), 'Wheel front left');
+  const t = [5, 1, 900, 70000, 2, 3]; assert.deepEqual(unpackTris(packTris(t)), [...new Set(t)].sort((a, b) => a - b));
+  assert.throws(() => cleanLookDoc({ parts: { 'n1.p0': { color: 'red' } } }));
+  const m = gltfWithLook({ name: 'paint', pbrMetallicRoughness: { baseColorFactor: [1, 0, 0, 1] } }, { opacity: 0.4 });
+  assert.equal(m.alphaMode, 'BLEND'); assert.equal(m.pbrMetallicRoughness.baseColorFactor[3], 0.4);
+});
+
+test('hot rod: see-through glass, red wheels, chrome mirror; geometry unchanged', async () => {
+  const before = await readGLB(HOTROD);
+  const body = nodeIx(before.json, 'body_shell'), mirror = nodeIx(before.json, 'mirror'), wheels = before.json.nodes.map((n, i) => /^wheel_/.test(n.name || '') && n.mesh != null ? i : -1).filter(i => i >= 0);
+  assert.equal(wheels.length, 4);
+  const look = cleanLookDoc({ parts: { [`n${body}.p1`]: { opacity: 0.3 }, [`n${mirror}.p0`]: { finish: 'chrome' }, [`n${wheels[0]}.p0`]: { color: '#c0392b' } } });
+  const { bytes, notes } = await bakeLook(HOTROD, look);
+  assert.deepEqual(notes, []);
+  const after = await readGLB(bytes), mats = after.json.materials;
+  assert.deepEqual(geom(after), geom(before), 'positions and indices keep their values');
+  const matOf = (doc, node, k) => doc.json.materials[doc.json.meshes[doc.json.nodes[node].mesh].primitives[k].material];
+  assert.equal(matOf(after, body, 1).alphaMode, 'BLEND'); assert.equal(matOf(after, body, 1).pbrMetallicRoughness.baseColorFactor[3], 0.3);
+  assert.equal(matOf(after, body, 0).name, matOf(before, body, 0).name, 'the body paint is left alone');
+  assert.equal(matOf(after, mirror, 0).pbrMetallicRoughness.metallicFactor, 1);
+  const red = matOf(after, wheels[0], 0).pbrMetallicRoughness.baseColorFactor; assert.ok(red[0] > 0.4 && red[1] < 0.1);
+  for (const w of wheels.slice(1)) assert.equal(matOf(after, w, 0).name, matOf(before, w, 0).name, 'only the picked wheel changes');
+  assert.ok(mats.length > before.json.materials.length);
+});
+
+test('elijah (one rigged piece): an area gets its own look; hiding drops it', async () => {
+  const doc = await readGLB(ELIJAH), pt = doc.parts[0], key = `n${pt.node}.p0`, nt = pt.prims[0].idx.length / 3;
+  const tris = Array.from({ length: 500 }, (_, i) => i * 3);
+  const look = cleanLookDoc({ regions: [{ part: key, tris: packTris(tris), label: 'Glasses', look: { finish: 'film' } }] });
+  const out = await readGLB((await bakeLook(ELIJAH, look, { baseSha256: sha(ELIJAH) })).bytes);
+  const prims = out.json.meshes[out.json.nodes[pt.node].mesh].primitives;
+  assert.equal(prims.length, 2);
+  const counts = out.parts[0].prims.map(q => q.idx.length / 3).sort((a, b) => a - b);
+  assert.deepEqual(counts, [500, nt - 500]);
+  assert.ok(prims[1].attributes.JOINTS_0 != null, 'the area keeps its skin weights');
+  assert.equal(out.json.materials[prims[1].material].alphaMode, 'BLEND');
+  const hid = await readGLB((await bakeLook(ELIJAH, cleanLookDoc({ regions: [{ part: key, tris: packTris(tris), label: 'Glasses', look: { hidden: true } }] }))).bytes);
+  assert.equal(hid.parts[0].prims[0].idx.length / 3, nt - 500);
+  const other = await bakeLook(ELIJAH, look, { baseSha256: 'f'.repeat(64) });
+  assert.match(other.notes[0], /another version/);
+});
+
+function call(method, path, body) {
+  const url = new URL('http://x' + path); let code = 0, out = null, headers = {};
+  const req = (async function* () { if (body) yield Buffer.from(JSON.stringify(body)); })(); req.method = method; req.headers = { 'content-type': 'application/json' };
+  const res = {};
+  const json = (r, c, o) => { code = c; out = o; }, send = (r, c, b, h) => { code = c; out = b; headers = h; };
+  return handleAppearance(req, res, url, { json, send, root: ROOT }).then(() => ({ code, out, headers }));
+}
+test('store: save, list, restore, options, baked download', async () => {
+  const sha256 = sha(HOTROD), before = await readGLB(HOTROD), mirror = nodeIx(before.json, 'mirror');
+  let r = await call('GET', '/api/appearance?source=library&modelId=ccc_hotrod'); assert.equal(r.code, 200); assert.equal(r.out.current, 0); assert.equal(r.out.look, null);
+  r = await call('POST', '/api/appearance', { source: 'library', modelId: 'ccc_hotrod', sourceSha256: 'bad', look: { parts: {} } }); assert.equal(r.code, 409);
+  r = await call('POST', '/api/appearance', { source: 'library', modelId: 'ccc_hotrod', sourceSha256: sha256, look: { parts: {} } }); assert.equal(r.code, 400);
+  r = await call('POST', '/api/appearance', { source: 'library', modelId: 'ccc_hotrod', sourceSha256: sha256, note: 'Chrome mirror', look: { parts: { [`n${mirror}.p0`]: { finish: 'chrome' } } } });
+  assert.equal(r.code, 201); assert.equal(r.out.current, 1);
+  r = await call('POST', '/api/appearance', { source: 'library', modelId: 'ccc_hotrod', sourceSha256: sha256, look: { parts: { [`n${mirror}.p0`]: { color: '#ff0000' } } } }); assert.equal(r.out.current, 2);
+  r = await call('GET', '/api/appearance?source=library&modelId=ccc_hotrod'); assert.equal(r.out.versions.length, 2); assert.equal(r.out.look.parts[`n${mirror}.p0`].color, '#ff0000');
+  r = await call('POST', '/api/appearance/restore', { source: 'library', modelId: 'ccc_hotrod', version: 1 }); assert.equal(r.out.look.parts[`n${mirror}.p0`].finish, 'chrome');
+  r = await call('POST', '/api/appearance/restore', { source: 'library', modelId: 'ccc_hotrod', version: 0 }); assert.equal(r.out.look, null);
+  r = await call('GET', '/api/appearance/options?source=library&modelId=ccc_hotrod'); assert.equal(r.out.options.length, 3); assert.equal(r.out.options[1].name, 'Chrome mirror'); assert.equal(r.out.options[1].parts.mirror.metallicFactor, 1);
+  r = await call('GET', '/api/appearance/glb?source=library&modelId=ccc_hotrod&version=1'); assert.equal(r.code, 200);
+  const baked = await readGLB(r.out); assert.deepEqual(geom(baked), geom(before));
+  r = await call('GET', '/api/appearance/glb?source=library&modelId=ccc_hotrod&version=9'); assert.equal(r.code, 404);
+});
+
+test('typed instructions share the finishes: "make the grille chrome" chromes only the grille', async () => {
+  const { runEdit } = await import('./edit-plan.mjs');
+  const r = await runEdit(HOTROD, 'make the grille chrome instead of painted');
+  assert.ok(r.changed); const d = await readGLB(r.bytes), mat = name => { const p = d.parts.find(x => x.name === name); return d.json.materials[p.prims[0].material]; };
+  assert.equal(mat('grille_shell').pbrMetallicRoughness.metallicFactor, 1);
+  assert.equal(mat('body_shell').name, 'paint_body'); assert.notEqual(mat('body_shell').pbrMetallicRoughness.metallicFactor, 1);
+  const same = await runEdit(HOTROD, 'make the mirror chrome'); assert.equal(same.changed, false); assert.match(same.notDone[0].reason, /already chrome/);
+});

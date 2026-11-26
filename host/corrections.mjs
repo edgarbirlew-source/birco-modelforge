@@ -30,7 +30,7 @@ async function modelSHA(file) {
   return sha256;
 }
 
-async function findModel(root, source, id) {
+export async function findModel(root, source, id) {
   let file, title;
   if (source === 'library' && ID.test(id)) {
     const catalog = await jsonFile(join(root, 'models/library.json'));
