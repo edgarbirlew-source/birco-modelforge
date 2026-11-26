@@ -1,0 +1,61 @@
+{
+ "schema": "birco-vehicle-recipe/1",
+ "id": "ccc_school_bus",
+ "title": "School Bus",
+ "type": "bus",
+ "builder": {
+  "cmd": null,
+  "game_lod": null,
+  "_note": "No from-scratch builder yet; the game file is the cleaned AI scan. The first clean build adds its builder here."
+ },
+ "spec": {
+  "_source": "The game's current file ccc_school_bus.glb (cleaned AI scan, 2026-11-25): overall size and wheel centres; nose +y, up +z, metres",
+  "length": 10.492,
+  "width": 3.243,
+  "height": 3.789,
+  "wheel_centres": {
+   "wheel_front_l": [
+    -1.382,
+    4.147,
+    0.641
+   ],
+   "wheel_front_r": [
+    1.383,
+    4.142,
+    0.641
+   ],
+   "wheel_rear_l": [
+    -1.394,
+    -3.42,
+    0.638
+   ],
+   "wheel_rear_r": [
+    1.398,
+    -3.425,
+    0.64
+   ]
+  }
+ },
+ "livery": {
+  "scheme": "school bus yellow (National School Bus Glossy Yellow)",
+  "materials": {
+   "paint_body": [
+    247,
+    181,
+    0
+   ]
+  },
+  "max_delta_e": 12
+ },
+ "library": {
+  "id": "ccc_school_bus"
+ },
+ "history": [
+  {
+   "version": "v1",
+   "glb": "host/public/models/data/ccc_school_bus.glb",
+   "review": "game file (AI scan), no clean build yet",
+   "lessons": []
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "schema": "birco-vehicle-recipe/1",
+ "id": "ccc_hotrod",
+ "title": "'32 Hot Rod",
+ "type": "hotrod",
+ "builder": {"cmd": "python3 recon/hotrod/hr_g7.py {out}", "game_lod": "python3 recon/hotrod/hr_g7.py {out_lod} --q=0.75"},
+ "spec": {
+  "_source": "Overall size and wheel centres of the approved v4 master (2026-11-26), which kept the size of the game's original hot rod; nose +y, up +z, metres",
+  "length": 4.039, "width": 1.975, "height": 1.71,
+  "wheel_centres": {"wheel_front_l": [-0.879, 1.57, 0.42], "wheel_front_r": [0.879, 1.57, 0.42], "wheel_rear_l": [-0.809, -1.37, 0.465], "wheel_rear_r": [0.809, -1.37, 0.465]}
+ },
+ "livery": {
+  "scheme": "single colour (paint shop recolours paint_body)",
+  "materials": {}
+ },
+ "library": {"id": "ccc_hotrod"},
+ "history": [
+  {"version": "v1", "glb": "host/public/models/data/ccc_hotrod.glb", "review": "rejected", "date": "2026-11-25", "edgar": "cab looks like a camper shell set on top of the bottom body", "lessons": ["L-HR1"]},
+  {"version": "v2", "glb": "host/public/models/data/ccc_hotrod_v2.glb", "review": "rejected", "date": "2026-11-26", "edgar": "windshield not square; side mirror floating", "lessons": ["L-HR2", "L-HR3"]},
+  {"version": "v3", "glb": "host/public/models/data/ccc_hotrod_v3.glb", "review": "rejected", "date": "2026-11-26", "edgar": "windshield blacked out, not translucent like the side windows", "lessons": ["L-HR4"]},
+  {"version": "v4", "glb": "host/public/models/data/ccc_hotrod_v4.glb", "review": "approved", "date": "2026-11-26", "edgar": "Looks good put it in CCC", "lessons": []}
+ ]
+}

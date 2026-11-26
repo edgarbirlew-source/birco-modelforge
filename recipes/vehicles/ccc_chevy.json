@@ -1,0 +1,51 @@
+{
+ "schema": "birco-vehicle-recipe/1",
+ "id": "ccc_chevy",
+ "title": "Fifties Cruiser",
+ "type": "sedan",
+ "builder": {
+  "cmd": null,
+  "game_lod": null,
+  "_note": "No from-scratch builder yet; the game file is the cleaned AI scan. The first clean build adds its builder here."
+ },
+ "spec": {
+  "_source": "The game's current file ccc_chevy.glb (cleaned AI scan, 2026-11-25): overall size and wheel centres; nose +y, up +z, metres",
+  "length": 5.0,
+  "width": 2.056,
+  "height": 1.688,
+  "wheel_centres": {
+   "wheel_front_l": [
+    -0.748,
+    1.659,
+    0.367
+   ],
+   "wheel_front_r": [
+    0.75,
+    1.659,
+    0.369
+   ],
+   "wheel_rear_l": [
+    -0.748,
+    -1.275,
+    0.367
+   ],
+   "wheel_rear_r": [
+    0.75,
+    -1.275,
+    0.369
+   ]
+  }
+ },
+ "livery": null,
+ "library": {
+  "id": "ccc_chevy"
+ },
+ "history": [
+  {
+   "version": "v1",
+   "glb": "host/public/models/data/ccc_chevy.glb",
+   "review": "game file (AI scan), no clean build yet",
+   "lessons": []
+  }
+ ]
+}

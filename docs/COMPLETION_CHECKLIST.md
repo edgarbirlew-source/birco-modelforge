@@ -1,4 +1,18 @@
-# ModelForge completion checklist (2026-11-10)
+# ModelForge completion checklist
+
+## Update 2026-11-26: vehicles right on the first run (docs/VEHICLE_RECIPE.md)
+**Works (tested):** vehicle recipes for all six game vehicles (type + spec + livery + builder); 17 automatic gates; phone-size
+self-review with a plain-English checklist; batch queue with a pass / needs-a-look summary; approved masters protected
+(hot rod v4 sha recorded); paid GPU builders refused without approval. Replay: 8 of 8 of Edgar's hot rod and police complaints
+caught, 6 of 6 rejected versions blocked (stored history, not proof). CI runs tests/vehicle_gates_test.py (26 checks).
+**Missing:** no unseen vehicle measured yet (monster truck first); interiors on the sedan base; AO bake still darkens laid-on
+livery (police v4); hot rod v4 has small floating door handles / tail lamps; four game cars (monster, cruiser, muscle coupe,
+bus) still AI scans with no builder.
+**Next actions:** gate the monster truck's first run against the frozen rules and record it; add an interior and AO exclusion
+to the sedan base; write builders for the cruiser and coupe from the sedan base (--spec) and run them as a batch.
+**Next testable build:** monster truck first-run result, 2026-11-26 (as soon as its thread delivers a file).
+
+## Earlier checklist (2026-11-10)
 
 ModelForge = a general tool that makes 3-D models from photos or scans of vehicles, buildings, houses and other objects.
 Common production vehicles: reusable base + interchangeable parts + paint/livery. Unique vehicles and other subjects:
