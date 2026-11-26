@@ -362,6 +362,19 @@ export const OPS = {
     }
     return `surface smoothed (${strength} passes, largest local change ${(moved * 1000).toFixed(1)} mm); open borders and sharp design lines held in place`;
   },
+  look(ctx, { prims, apply, name }) { // change how a surface looks (see-through, darker, glossy, matte): only the given primitives get the new look
+    const mats = ctx.doc.json.materials || (ctx.doc.json.materials = []), out = [];
+    for (const mi of new Set(prims.map(([, q]) => q.material).filter(m => m != null))) {
+      const users = ctx.doc.parts.flatMap(pt => pt.prims.filter(q => q.material === mi).map(q => [pt, q]));
+      const mine = new Set(prims.filter(([, q]) => q.material === mi).map(([, q]) => q));
+      let use = mi;
+      if (users.some(([, q]) => !mine.has(q))) { use = mats.length; mats.push(JSON.parse(JSON.stringify(mats[mi]))); mats[use].name = (mats[mi].name || 'material') + '_' + name.replace(/\W+/g, '_'); for (const q of mine) { q.p.material = use; q.material = use; } }
+      const m = mats[use]; m.pbrMetallicRoughness = m.pbrMetallicRoughness || {};
+      out.push(apply(m, mats[mi].name || 'material ' + mi) + (use !== mi ? ` (as its own material, so ${[...new Set(users.filter(([, q]) => !mine.has(q)).map(([pt]) => pt.name))].join(', ')} keep${users.length - mine.size > 1 ? '' : 's'} the old look)` : ''));
+    }
+    ctx.materialsChanged = true;
+    return out.join('; ');
+  },
   paint(ctx, { parts, color, name }) {
     const { json } = ctx.doc, mats = json.materials || (json.materials = []);
     const targetMats = new Set(parts.flatMap(pt => pt.prims.map(p => p.material)).filter(m => m != null && ctx.paintable(m)));
