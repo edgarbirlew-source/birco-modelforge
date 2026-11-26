@@ -59,6 +59,18 @@
   {
    "version": "v3",
    "glb": "host/public/models/data/ccc_monster_v3.glb",
+   "review": "a few issues; front of truck and lighting detail is a 4",
+   "edgar": "A few issues but front of truck and lighting detail is a 4. This needs to be better on all vehicles. I don't want the cars to look like plastic mold toys from china",
+   "lessons": [
+    "L-MT2",
+    "L-MT3",
+    "L-MT4",
+    "L-MT5"
+   ]
+  },
+  {
+   "version": "v4",
+   "glb": "host/public/models/data/ccc_monster_v4.glb",
    "review": "pending",
    "lessons": []
   }

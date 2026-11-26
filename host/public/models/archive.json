@@ -611,6 +611,15 @@
    "from": "Models",
    "why": "Replaced by v3 on 2026-11-26: same build with crisp lines (body crease, squared arches, crisp hood and roof edges, cowl panel). Kept for rollback.",
    "glb": "/models/data/ccc_monster_v2.glb"
+  },
+  {
+   "id": "ccc_monster_v3",
+   "title": "Monster Truck v3 (plain lamps)",
+   "note": "procedural Blender build, sha256 ff845113...; crisp lines but flat white lamps, plain black grille, soft nose, door lines stopping short",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v4 on 2026-11-26 after Edgar's note (\"front of truck and lighting detail is a 4\"): real lamp assemblies, egg-crate grille, pressed chrome bumper, square nose, full door lines. Kept for rollback.",
+   "glb": "/models/data/ccc_monster_v3.glb"
   }
  ]
 }
