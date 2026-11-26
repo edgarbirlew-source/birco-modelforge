@@ -11,8 +11,8 @@
 #   chrome_bright  bezels, rims, bumper face (rough enough that a flat face never mirrors a dark room into black)
 #   lamp_reflector polished reflector bowls      lamp_bucket_black  lamp buckets and grille backs (blacks >= 0.02 linear)
 #   lamp_bulb      bulbs                         lamp_head_lens     clear lens, see-through (alpha 0.4; transmission on masters)
-#   lamp_amber     amber lens, see-through       grille_argent      egg-crate bars (bright satin metal)
-#   grille_back_black grille backing             light_tail / lamp_reverse  made see-through when the vehicle defines them
+#   lamp_amber     amber lens, see-through       mech_grille_argent      egg-crate bars (bright satin metal)
+#   mech_grille_back grille backing (mech_*: Perceptifx counts it as trim, not unpainted body)  light_tail / lamp_reverse  made see-through when the vehicle defines them
 # Part names keep the lamp_* / grille* prefixes the vehicle seam lists, AO fixed shades and the Workbench lamp switch use.
 import math
 import numpy as np
@@ -26,8 +26,8 @@ def materials(master=True, alpha_lens=0.4, alpha_amber=0.6, alpha_tail=0.62):
     if 'lamp_reflector' not in G.MATS: G.mat('lamp_reflector', (215, 218, 224), 1.0, 0.08)
     G.mat('lamp_bucket_black', (42, 42, 44), 0.0, 0.6)          # >= 0.02 linear: no crushed blacks
     G.mat('lamp_bulb', (250, 248, 240), 0.0, 0.2, emit=(255, 250, 235), estr=0.4)
-    G.mat('grille_argent', (190, 194, 200), 0.9, 0.28)
-    G.mat('grille_back_black', (42, 42, 44), 0.0, 0.7)          # grille backing (not a lamp material)
+    G.mat('mech_grille_argent', (190, 194, 200), 0.9, 0.28)
+    G.mat('mech_grille_back', (42, 42, 44), 0.0, 0.7)          # grille backing (not a lamp material)
     for nm, rgb, a in (('lamp_head_lens', (244, 247, 250), alpha_lens), ('lamp_amber', (250, 112, 8), alpha_amber)):
         m = G.MATS.get(nm) or G.mat(nm, rgb, 0.0, 0.04)
         b = m.node_tree.nodes['Principled BSDF']

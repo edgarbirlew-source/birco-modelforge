@@ -886,7 +886,7 @@ KIT_MAT = {'lamp_head_bezel': 'chrome_bright', 'lamp_head_bucket': 'lamp_bucket_
            'lamp_turn_reflector': 'lamp_reflector', 'lamp_turn_bulb': 'lamp_bulb', 'lamp_turn': 'lamp_amber',
            'lamp_drive_housing': 'lamp_pod_housing', 'lamp_drive_rim': 'chrome_bright', 'lamp_drive_reflector': 'lamp_reflector',
            'lamp_drive_bulb': 'lamp_bulb', 'lamp_drive': 'lamp_head_lens', 'grille_surround': 'chrome_bright',
-           'grille': 'grille_back_black', 'grille_bars': 'grille_argent', 'grille_centre_bar': 'chrome_bright'}
+           'grille': 'mech_grille_back', 'grille_bars': 'mech_grille_argent', 'grille_centre_bar': 'chrome_bright'}
 for k, vfs in list(build_front().items()) + list(build_pods().items()):
     add(k, merge(*vfs), KIT_MAT[k], body, sharp=40 if k.startswith('grille_') else None)
 fb, rb, brk, step = build_bumpers()
