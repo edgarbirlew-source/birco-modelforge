@@ -35,21 +35,21 @@ QB = float(_qb[0][8:]) if _qb else Q    # body skin density on its own: the game
 # ------------------------------------------------------------------ SPEC (metres), measured from the game truck
 S = dict(
     name='monster',
-    nose=2.37, tail=-0.64,                                   # cab-and-front skin; the bed is its own part behind it
+    nose=2.37, tail=-0.22,                                   # regular cab and front skin (cab back where the game truck's is); the bed is its own part behind it
     wheel_front=(1.237, 1.731, 0.733), wheel_rear=(1.237, -1.715, 0.733), tyre_r=0.733, tyre_w=0.77, rim_r=0.37,
     arch_r=0.92, arch_r_rear=0.80,                         # the old truck's rear arches sit lower than the front ones
     ZT=[(2.40, 1.78), (2.37, 1.83), (2.33, 1.90), (2.26, 1.955), (2.15, 1.985), (1.90, 2.005), (1.50, 2.02), (1.10, 2.03),
-        (0.98, 2.035), (0.50, 2.03), (-0.30, 2.025), (-0.55, 2.02), (-0.64, 2.018), (-0.67, 2.016)],
-    ZB=[(2.40, 1.30), (2.37, 1.28), (2.30, 1.255), (2.10, 1.245), (1.00, 1.235), (-0.50, 1.235), (-0.64, 1.238), (-0.67, 1.24)],
-    HW=[(2.40, 0.74), (2.37, 0.80), (2.33, 0.845), (2.25, 0.87), (2.10, 0.878), (1.00, 0.88), (-0.55, 0.88), (-0.64, 0.88), (-0.67, 0.88)],
+        (0.98, 2.035), (0.50, 2.03), (0.12, 2.025), (-0.13, 2.02), (-0.22, 2.018), (-0.25, 2.016)],
+    ZB=[(2.40, 1.30), (2.37, 1.28), (2.30, 1.255), (2.10, 1.245), (1.00, 1.235), (-0.08, 1.235), (-0.22, 1.238), (-0.25, 1.24)],
+    HW=[(2.40, 0.74), (2.37, 0.80), (2.33, 0.845), (2.25, 0.87), (2.10, 0.878), (1.00, 0.88), (-0.13, 0.88), (-0.22, 0.88), (-0.25, 0.88)],
     # greenhouse height above the shoulder: windshield from the cowl (0.98) to the roof, near-upright backlight at the cab back
-    HC=[(1.20, 0.0), (1.03, 0.0), (1.00, 0.002), (0.96, 0.014), (0.92, 0.04), (0.86, 0.09), (0.78, 0.165), (0.70, 0.24), (0.62, 0.31), (0.55, 0.36),
-        (0.48, 0.392), (0.40, 0.405), (0.20, 0.413), (-0.15, 0.418), (-0.33, 0.414), (-0.42, 0.408), (-0.50, 0.40), (-0.58, 0.39),
-        (-0.64, 0.38), (-0.66, 0.37), (-0.69, 0.002), (-0.70, 0.0)],    # cab back: the greenhouse runs to the end, the end plate is the back panel
-    gh_inset=0.10, tumble=0.18, roof_full=0.418,
+    HC=[(1.20, 0.0), (1.03, 0.0), (1.00, 0.002), (0.96, 0.013), (0.92, 0.037), (0.86, 0.083), (0.78, 0.152), (0.70, 0.221), (0.62, 0.285), (0.55, 0.331),
+        (0.48, 0.361), (0.40, 0.373), (0.27, 0.38), (0.15, 0.385), (0.09, 0.381), (0.00, 0.375), (-0.08, 0.368), (-0.16, 0.359),
+        (-0.22, 0.35), (-0.24, 0.34), (-0.27, 0.002), (-0.28, 0.0)],    # cab back: the greenhouse runs to the end, the end plate is the back panel
+    gh_inset=0.10, tumble=0.18, roof_full=0.385,
     NT=9.0, NB=7.0, ZC=0.5,
-    door_y=(0.90, -0.50), hood_x=0.74, hood_y=(1.00, 2.30),
-    bed=(-0.74, -2.45), bed_top=1.945, bed_bot=1.245, bed_floor=1.44, bed_wall=0.045,
+    door_y=(0.90, -0.10), hood_x=0.74, hood_y=(1.00, 2.30),
+    bed=(-0.285, -2.45), bed_top=1.945, bed_bot=1.245, bed_floor=1.44, bed_wall=0.045,
     paint=(31, 160, 42),         # the game's monster green; the paint shop and the Workbench colour picker recolour paint_body
 )
 if '--spec' in ARGS: S.update(json.load(open(ARGS[ARGS.index('--spec') + 1])))
@@ -157,7 +157,7 @@ def body_section(y, nc):
 
 def stations():
     n0, n1 = S['nose'], S['tail']
-    parts = [np.linspace(n1, -0.36, int(12 * QB)), np.linspace(-0.36, 0.40, int(9 * QB)),
+    parts = [np.linspace(n1, 0.06, int(12 * QB)), np.linspace(0.06, 0.40, int(5 * QB)),
              np.linspace(0.40, Y_WS0 + 0.06, int(36 * QB)), np.linspace(Y_WS0 + 0.06, n0 - 0.16, int(17 * QB)),
              np.linspace(n0 - 0.16, n0, int(14 * QB)),
              np.linspace(Y_WS0 - 0.25, Y_WS0 - 0.005, int(24 * QB))]   # windshield pillar feet: dense rings
@@ -247,7 +247,7 @@ def build_glass():
     trim.append(laid(cap_grid(yt + 0.03, yb - 0.005, 0.04, int(36 * Q), int(36 * Q)), 0.0025, OUT_UP))
     glass.append(laid(cap_grid(yt, yb + 0.02, 0.07, int(36 * Q), int(36 * Q)), 0.0045, OUT_UP))
     # backlight: on the near-upright cab back, between the C-pillars
-    zr = float(ZT(S['tail'])) + 0.37      # roof edge at the cab back
+    zr = float(ZT(S['tail'])) + S['roof_full'] - 0.048      # roof edge at the cab back
     trim.append(face_patch(-0.60, 0.60, 2.10, zr - 0.035, 0.0025, int(28 * Q), int(10 * Q), rear=True, rc=0.04))
     glass.append(face_patch(-0.56, 0.56, 2.125, zr - 0.06, 0.0045, int(28 * Q), int(10 * Q), rear=True, rc=0.03))
     return merge(*trim), merge(*glass)
@@ -332,11 +332,11 @@ def build_mirrors():
         z = zbelt(y_m) - 0.05
         p, n = hit((3.0 * s, y_m, z), (-s, 0, 0))
         foot = rbox((0, 0, 0), (0.03, 0.12, 0.08), 0.012, 4); foot = (foot[0] + p + n * 0.008, foot[1])
-        hc_ = p + n * 0.15 + [0, -0.02, 0.06]
-        arm1 = tube([p + n * 0.012 + [0, 0, 0.02], p + n * 0.10 + [0, 0, 0.06], hc_ - n * 0.055 + [0, 0, -0.06]], 0.013, 10)
-        arm2 = tube([p + n * 0.012 + [0, 0, -0.02], p + n * 0.12 + [0, 0, -0.01], hc_ - n * 0.055 + [0, 0, -0.10]], 0.011, 10)
-        head = rbox((0, 0, 0), (0.15, 0.08, 0.24), 0.03, 6); head = (head[0] + hc_, head[1])
-        gl = rbox((0, 0, 0), (0.13, 0.006, 0.215), 0.026, 4); gl = (gl[0] + hc_ + [0, -0.0415, 0], gl[1])
+        hc_ = p + n * 0.135 + [0, -0.02, -0.06]
+        arm1 = tube([p + n * 0.012 + [0, 0, 0.02], p + n * 0.09 + [0, 0, 0.0], hc_ - n * 0.05 + [0, 0, 0.05]], 0.013, 10)
+        arm2 = tube([p + n * 0.012 + [0, 0, -0.02], p + n * 0.10 + [0, 0, -0.05], hc_ - n * 0.05 + [0, 0, -0.03]], 0.011, 10)
+        head = rbox((0, 0, 0), (0.13, 0.08, 0.20), 0.028, 6); head = (head[0] + hc_, head[1])
+        gl = rbox((0, 0, 0), (0.11, 0.006, 0.175), 0.024, 4); gl = (gl[0] + hc_ + [0, -0.0415, 0], gl[1])
         parts.append((s, [foot, arm1, arm2, head], gl))
     return parts
 
@@ -447,15 +447,15 @@ def build_flares():
                 if pz < 1.26: continue
                 if py > S['nose'] - 0.02 or py < S['bed'][1] + 0.02: continue
                 pts.append((py, pz, a))
-            # flare cross-section: a band 9 cm wide around the arch edge, standing 9 cm out from the skin, sunk 5 mm into it
+            # flare cross-section: a band 9 cm wide around the arch edge, standing 3.5 cm out from the skin, sunk 5 mm into it
             rows = []
             for py, pz, a in pts:
                 q, nn = hit((3.0 * s, py + 0.0, pz + 0.045 * math.sin(a)), (-s, 0, 0))
                 xs_ = abs(q[0]) if q is not None else 0.88
                 rad = np.array([0, math.cos(a), math.sin(a)])
                 inn = np.array([s * (xs_ - 0.005), py, pz]) - rad * 0.0
-                ring = [inn + rad * 0.09, inn + rad * 0.09 + [s * 0.05, 0, 0], inn + rad * 0.03 + [s * 0.10, 0, 0],
-                        inn + rad * -0.01 + [s * 0.10, 0, 0], inn + rad * -0.01 + [s * 0.0, 0, 0]]
+                ring = [inn + rad * 0.09, inn + rad * 0.09 + [s * 0.02, 0, 0], inn + rad * 0.03 + [s * 0.035, 0, 0],
+                        inn + rad * -0.01 + [s * 0.035, 0, 0], inn + rad * -0.01 + [s * 0.0, 0, 0]]
                 rows.append(ring)
             if len(rows) < 3: continue
             V, F = loft(rows, cap0=True, cap1=True)
@@ -494,16 +494,16 @@ def build_stripe():
 def build_chassis():
     fr, mech, shocks, springs, chrome_ = [], [], [], [], []
     wf, wr = S['wheel_front'], S['wheel_rear']
-    zfr = 0.95
+    zfr = 1.18
     for x in (-0.48, 0.48):                                      # frame rails (box tube)
-        fr.append(rbox((x, 0.0, zfr), (0.10, 4.66, 0.17), 0.015, 4))
+        fr.append(rbox((x, 0.0, zfr), (0.10, 4.66, 0.10), 0.015, 4))
     for y in (2.15, 1.20, 0.25, -0.85, -1.70, -2.25):            # crossmembers
         fr.append(rbox((0, y, zfr), (0.90, 0.09, 0.10), 0.012, 3))
     for x in (-0.48, 0.48):                                      # body and bed mounts, frame top to the body floor
         for y in (1.95, 0.75, -0.40, -1.00, -2.05):
-            fr.append(rbox((x, y, (zfr + 0.08 + 1.255) / 2), (0.07, 0.07, 1.255 - zfr - 0.08 + 0.02), 0.01, 3))
+            fr.append(rbox((x, y, (zfr + 0.04 + 1.255) / 2), (0.07, 0.07, 1.255 - zfr - 0.04 + 0.02), 0.01, 3))
     for (x, y, z) in (wf, wr):
-        mech.append(tube([(-x + 0.08, y, z), (x - 0.08, y, z)], 0.065, 14))            # axle tube into the hubs
+        mech.append(tube([(-x + 0.08, y, z), (x - 0.08, y, z)], 0.085, 14))            # axle tube into the hubs
         V, F = lathe([(0.0, -0.17), (0.11, -0.16), (0.17, -0.09), (0.19, 0.0), (0.17, 0.09), (0.11, 0.15), (0.0, 0.16)], 18, 'y')
         mech.append((xf(V, None, (0.12, y, z)), F))                                     # differential
         for s in (1, -1):
@@ -513,25 +513,31 @@ def build_chassis():
             for dz in (-0.10, 0.12):                                                     # four-link bars, axle to frame
                 fr.append(tube([(s * 0.62, y, z + dz), (s * 0.50, y - sgn * 0.95, zfr - 0.02 + dz * 0.3)], 0.032, 10))
             for dy in (-0.17, 0.17):                                                     # two coil-over shocks per wheel
-                b = np.array([s * 0.80, y + dy, z + 0.08]); t = np.array([s * 0.66, y + dy * 1.2, 1.215])
+                b = np.array([s * 0.71, y + dy, z + 0.08]); t = np.array([s * 0.62, y + dy * 1.2, 1.215])
                 d = (t - b) / np.linalg.norm(t - b); L = np.linalg.norm(t - b)
                 shocks.append(tube([b, b + d * 0.55 * L], 0.042, 12))
                 chrome_.append(tube([b + d * 0.5 * L, t], 0.018, 8))
                 ax = d; perp = np.cross(ax, [1, 0, 0]); perp /= np.linalg.norm(perp); bi = np.cross(ax, perp)
-                hel = [b + d * (0.18 + 0.68 * k / (int(80 * Q) + 20)) * L + 0.07 * (math.cos(k * 0.42 * 120 / (int(80 * Q) + 20)) * perp + math.sin(k * 0.42 * 120 / (int(80 * Q) + 20)) * bi) for k in range(int(80 * Q) + 21)]
+                hel = [b + d * (0.18 + 0.68 * k / (int(80 * Q) + 20)) * L + 0.056 * (math.cos(k * 0.42 * 120 / (int(80 * Q) + 20)) * perp + math.sin(k * 0.42 * 120 / (int(80 * Q) + 20)) * bi) for k in range(int(80 * Q) + 21)]
                 springs.append(tube(hel, 0.011, 4, cap=True))
                 fr.append(rbox(t + [0, 0, 0.015], (0.10, 0.10, 0.05), 0.01, 3))           # upper mount under the body floor
-            # shock tower plate on the frame rail, under the upper mounts
-            fr.append(rbox((s * 0.53, y, (zfr + 1.235) / 2), (0.10, 0.46, 1.235 - zfr), 0.015, 3))
-    # lower chassis rails (tube chassis): from behind the front axle down under the belly and up in front of the rear axle,
-    # tied to the main rails by uprights
+    # chassis side plates (boxed belly sides): from the frame rails down into a shallow belly between the axles, filling the
+    # side the way the game truck's lower chassis does
+    plates = [[(1.30, 1.235), (1.30, 1.00), (1.12, 0.74), (0.85, 0.70), (-0.85, 0.70), (-1.12, 0.74), (-1.30, 1.00), (-1.30, 1.235)]]
     for s in (1, -1):
-        x_ = s * 0.50
-        fr.append(tube([(x_, 1.10, zfr - 0.06), (x_, 0.85, 0.66), (x_, 0.55, 0.60), (x_, -0.55, 0.60), (x_, -0.85, 0.66), (x_, -1.10, zfr - 0.06)], 0.045, 12))
-        for y_ in (0.55, 0.0, -0.55):
-            fr.append(tube([(x_, y_, 0.62), (x_, y_, zfr - 0.06)], 0.035, 10))
-    for y_ in (0.55, -0.55):
-        fr.append(tube([(-0.50, y_, 0.60), (0.50, y_, 0.60)], 0.035, 10))
+        for prof in plates:
+            xi, xo = s * 0.525, s * 0.541
+            V = [(xi, y, z) for y, z in prof] + [(xo, y, z) for y, z in prof]; n = len(prof)
+            F = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+            area = sum(prof[i][0] * prof[(i + 1) % n][1] - prof[(i + 1) % n][0] * prof[i][1] for i in range(n))
+            if (s > 0) == (area > 0): F = [tuple(reversed(f)) for f in F]
+            fr.append((np.array(V, float), F))
+    fr.append(rbox((0, 2.097, 1.115), (0.92, 0.016, 0.17), 0.006, 3))                     # front skid plate behind the bumper
+    for y_ in (0.78, -0.76):                                                                  # four-link mount crossmembers
+        fr.append(rbox((0, y_, 0.85), (1.00, 0.08, 0.08), 0.01, 3))
+        for s in (1, -1): fr.append(rbox((s * 0.44, y_, 0.995), (0.06, 0.08, 0.27), 0.008, 3))
+    for (x, y, z) in (wf, wr):                                                                # axle truss under each axle tube
+        mech.append(tube([(-x + 0.40, y, z - 0.10), (x - 0.40, y, z - 0.10)], 0.035, 10))
     mech.append(rbox((0, 0.35, 1.02), (0.36, 0.60, 0.26), 0.05, 4))                         # transmission and transfer case
     mech.append(tube([(0.12, 0.10, 1.00), (0.12, wf[1] - 0.17, wf[2] + 0.02)], 0.04, 10))  # driveshafts
     mech.append(tube([(0.12, 0.05, 1.00), (0.12, wr[1] + 0.17, wr[2] + 0.02)], 0.045, 10))
@@ -542,21 +548,23 @@ def build_chassis():
 def build_cage():
     """roll cage: main hoop behind the cab standing on the bed floor, X brace in it, two bars back to the tailgate corners
     (stays under the roof line, so the roof keeps the highest crown for roof gear)"""
-    yH = S['bed'][0] - 0.09; zf = S['bed_floor']; ztop = 2.33; xL = 0.70; r = 0.038
+    yH = S['bed'][0] - 0.09; zf = S['bed_floor']; ztop = 2.37; xL = 0.70; r = 0.038
     def bend(a, b, c, n=8):
         out = []
         for t in np.linspace(0, 1, n): out.append((1 - t) ** 2 * np.array(a) + 2 * (1 - t) * t * np.array(b) + t ** 2 * np.array(c))
         return out
-    hoop = [np.array((-xL, yH, zf - 0.01))] + bend((-xL, yH, ztop - 0.14), (-xL, yH, ztop), (-xL + 0.14, yH, ztop)) + \
-        bend((xL - 0.14, yH, ztop), (xL, yH, ztop), (xL, yH, ztop - 0.14)) + [np.array((xL, yH, zf - 0.01))]
+    xT, zK = 0.56, 1.95                   # legs stand straight inside the bed walls, then lean in with the cab's greenhouse
+    hoop = [np.array((-xL, yH, zf - 0.01)), np.array((-xL, yH, zK))] + bend((-xT - 0.03, yH, ztop - 0.14), (-xT, yH, ztop), (-xT + 0.14, yH, ztop)) + \
+        bend((xT - 0.14, yH, ztop), (xT, yH, ztop), (xT + 0.03, yH, ztop - 0.14)) + [np.array((xL, yH, zK)), np.array((xL, yH, zf - 0.01))]
     bars = [tube(hoop, r, 12)]
-    bars.append(tube([(-xL + 0.03, yH, zf + 0.25), (xL - 0.03, yH, ztop - 0.05)], r * 0.85, 10))
-    bars.append(tube([(xL - 0.03, yH, zf + 0.25), (-xL + 0.03, yH, ztop - 0.05)], r * 0.85, 10))
-    yT = S['bed'][1] + 0.10
+    bars.append(tube([(-xL + 0.03, yH, zf + 0.25), (xT - 0.02, yH, ztop - 0.08)], r * 0.85, 10))
+    bars.append(tube([(xL - 0.03, yH, zf + 0.25), (-xT + 0.02, yH, ztop - 0.08)], r * 0.85, 10))
+    yT = -1.50
     for s in (1, -1):
-        bars.append(tube([(s * (xL - 0.01), yH - 0.02, ztop - 0.06), (s * 0.80, yT, S['bed_top'] - 0.005)], r, 12))
+        bars.append(tube([(s * (xT + 0.01), yH - 0.02, ztop - 0.06), (s * 0.80, yT, S['bed_top'] - 0.005)], r, 12))
+        bars.append(tube([(s * (xL - 0.03), yH - 0.02, 2.06), (s * 0.80, -1.10, S['bed_top'] - 0.005)], r * 0.85, 10))   # lower back brace
     plates = [rbox((s * xL, yH, zf + 0.004), (0.12, 0.12, 0.012), 0.004, 3) for s in (1, -1)]
-    plates += [rbox((s * 0.80, yT, S['bed_top'] + 0.004), (0.08, 0.12, 0.012), 0.004, 3) for s in (1, -1)]
+    plates += [rbox((s * 0.80, yy, S['bed_top'] + 0.004), (0.08, 0.12, 0.012), 0.004, 3) for s in (1, -1) for yy in (yT, -1.10)]
     return merge(*bars), merge(*plates)
 
 
@@ -688,12 +696,7 @@ add('shut_lines', build_shut_lines(), 'satin_black', body)
 add('door_handles', build_handles(), 'satin_black', body)
 for s, mparts, mg in build_mirrors():
     nm = 'mirror_r' if s > 0 else 'mirror_l'
-    os_ = [add(nm + '_%d' % k, vf, 'satin_black', body) for k, vf in enumerate(mparts)]
-    for o2 in os_[1:]:
-        boolean(os_[0], o2, 'UNION'); bpy.data.objects.remove(o2)
-    os_[0].name = nm; os_[0].data.name = nm
-    G.drop_loose(os_[0])
-    G.TRIS[nm] = len(os_[0].data.polygons); [G.TRIS.pop(nm + '_%d' % k, None) for k in range(4)]
+    add(nm, merge(*mparts), 'satin_black', body)      # foot, arms and housing as one part (they overlap where they join)
     add(nm + '_glass', mg, 'mirror_glass', body)
 sur, gr, bars, lens, refl, amb = build_front()
 add('grille_surround', sur, 'chrome', body); add('grille', gr, 'mech_grille_black', body); add('grille_bars', bars, 'mech_grille_black', body)

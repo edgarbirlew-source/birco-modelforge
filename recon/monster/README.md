@@ -19,9 +19,9 @@ roof light bar seat (car-game test/accessory_fit.js). Four driving lamps stand o
 
 | use | command | triangles |
 |---|---|---|
-| Workbench master (ccc_monster_v2.glb) | `python3 monster_g1.py out.glb` | 117,494 |
-| game LOD0 (not shipped yet) | `python3 monster_g1.py out.glb --q=0.5 --qbody=1` | 95,760 |
-| game Low / far rivals (not shipped yet) | `python3 monster_g1.py out.glb --q=0.45 --qbody=0.7` | 71,738 |
+| Workbench master (ccc_monster_v2.glb) | `python3 monster_g1.py out.glb` | 117,064 |
+| game LOD0 (not shipped yet) | `python3 monster_g1.py out.glb --q=0.5 --qbody=1` | 95,320 |
+| game Low / far rivals (not shipped yet) | `python3 monster_g1.py out.glb --q=0.45 --qbody=0.7` | 74,296 |
 
 `--q` samples wheels, glass, chassis and small parts less densely; `--qbody` keeps the body skin at full density (lower body
 density brings back facet creases at the A-pillar feet). Same script, same placements. A rebuild is byte-identical.
