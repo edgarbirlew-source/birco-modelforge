@@ -1,7 +1,7 @@
 /* Reads plain-English (typed or dictated) correction instructions and turns them into edit-engine steps.
    Deterministic, no paid model call. Every clause ends up either as a step that ran (with measured numbers)
    or as a specific note saying why it was not done. */
-import { readGLB, writeGLB, OPS, checks, bbox, sha, EditError } from './edit-engine.mjs';
+import { readGLB, writeGLB, OPS, checks, bbox, sha, EditError, islandsOf } from './edit-engine.mjs';
 
 const COLORS = { red: [0.6, 0.02, 0.02], 'candy red': [0.55, 0.01, 0.02], maroon: [0.25, 0.01, 0.02], burgundy: [0.25, 0.01, 0.04], orange: [0.9, 0.25, 0.01], 'gulf orange': [0.95, 0.35, 0.05],
   yellow: [0.9, 0.7, 0.02], gold: [0.75, 0.52, 0.12], green: [0.03, 0.3, 0.06], 'lime green': [0.3, 0.75, 0.03], 'dark green': [0.01, 0.12, 0.03], teal: [0.0, 0.3, 0.3], turquoise: [0.05, 0.55, 0.5],
@@ -18,7 +18,7 @@ const PART_WORDS = {
   wheels: ['wheel'], wheel: ['wheel'], tires: ['wheel', 'tyre', 'tire'], tyres: ['wheel', 'tyre', 'tire'], tire: ['wheel', 'tyre', 'tire'], rims: ['wheel', 'rim', 'hub'],
   grille: ['grille', 'grill'], grill: ['grille', 'grill'], radiator: ['radiator'], headlights: ['lamp_head', 'headlamp', 'headlight'], headlamps: ['lamp_head', 'headlamp'], 'tail lights': ['lamp_tail', 'taillight', 'tail_lamp'], taillights: ['lamp_tail', 'taillight'],
   lights: ['lamp', 'light'], engine: ['engine', 'motor'], motor: ['engine', 'motor'], chassis: ['chassis', 'frame'], frame: ['frame', 'chassis'], hood: ['hood', 'bonnet'], bonnet: ['hood', 'bonnet'],
-  bumper: ['bumper'], bumpers: ['bumper'], fender: ['fender', 'wing', 'arch'], fenders: ['fender', 'wing', 'arch'], mirror: ['mirror'], mirrors: ['mirror'], windows: ['glass', 'window'], glass: ['glass', 'window'],
+  bumper: ['bumper'], bumpers: ['bumper'], fender: ['fender', 'wing', 'arch'], fenders: ['fender', 'wing', 'arch'], mirror: ['mirror'], mirrors: ['mirror'], 'side mirror': ['mirror'], 'side mirrors': ['mirror'], 'rear view mirror': ['mirror'], 'wing mirror': ['mirror'], windscreen: ['windshield', 'windscreen'], 'front window': ['windshield', 'windscreen'], 'front glass': ['windshield', 'windscreen'], 'rear window': ['rear_window', 'backlight'], 'back window': ['rear_window', 'backlight'], 'back glass': ['rear_window', 'backlight'], 'side windows': ['side_window', 'side_glass'], 'side window': ['side_window', 'side_glass'], window: ['glass', 'window'], trunk: ['trunk', 'deck', 'boot'], boot: ['trunk', 'boot'], 'deck lid': ['deck', 'trunk'], 'quarter panel': ['quarter'], 'quarter panels': ['quarter'], cowl: ['cowl'], pillar: ['pillar'], pillars: ['pillar'], windows: ['glass', 'window'], glass: ['glass', 'window'],
   windshield: ['windshield', 'windscreen', 'glass'], steering: ['steering'], plate: ['plate'], 'license plate': ['plate'], exhaust: ['exhaust', 'header', 'pipe'], spoiler: ['spoiler', 'wing'], door: ['door'], doors: ['door'],
   tail: ['tail'], head: ['head'], ears: ['ear'], arms: ['arm'], legs: ['leg'], handle: ['handle'], lid: ['lid'], base: ['base'],
 };
@@ -94,8 +94,95 @@ function regionOf(clause, b) { // front / rear / top / bottom / left / right par
   return named ? { box: r, name: named } : null;
 }
 
+/* A cab or roof that is one skin with the body: the body above its belt line (going down from the roof, the first height where the body suddenly gets much longer: hood and deck). */
+function cabZoneOf(whole) {
+  const body = whole.filter(p => /body/i.test(p.name)).length ? whole.filter(p => /body/i.test(p.name)) : whole.filter(p => /shell/i.test(p.name));
+  if (!body.length) return null;
+  const paint = q => !/glass|window|chrome|lens|light|rubber|tyre|tire/i.test(q.matName || '');
+  const bb = bbox(body), step = 0.02, bins = Math.ceil(bb.size[1] / step), zmn = new Array(bins).fill(Infinity), zmx = new Array(bins).fill(-Infinity);
+  for (const pt of body) for (const q of pt.prims) for (let i = 0; i < q.pos.length; i += 3) { const k = Math.min(bins - 1, Math.floor((bb.max[1] - q.pos[i + 1]) / step)); zmn[k] = Math.min(zmn[k], q.pos[i + 2]); zmx[k] = Math.max(zmx[k], q.pos[i + 2]); }
+  let cut = bb.max[1] - bb.size[1] * 0.3, ref = null;
+  for (let k = 2; k < bins; k++) { const e = zmx[k] - zmn[k]; if (!(e > 0)) continue; if (ref == null && k >= 4) ref = Math.max(...zmx.slice(2, k).map((v, j) => v - zmn[j + 2]).filter(v => v > 0)); if (ref && e > ref * 1.4) { cut = bb.max[1] - k * step; break; } }
+  const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+  for (const pt of body) for (const q of pt.prims) for (let i = 0; i < q.pos.length; i += 3) if (q.pos[i + 1] >= cut) for (let c = 0; c < 3; c++) { mn[c] = Math.min(mn[c], q.pos[i + c]); mx[c] = Math.max(mx[c], q.pos[i + c]); }
+  return mn[1] < Infinity ? { parts: body, box: { min: mn, max: mx, size: mx.map((v, c) => v - mn[c]), center: mx.map((v, c) => (v + mn[c]) / 2) }, body: bb } : null;
+}
+const boxOf = (min, max) => ({ min, max, size: max.map((v, c) => v - min[c]), center: max.map((v, c) => (v + min[c]) / 2) });
+const GLASS_MAT = /glass|window|windshield|windscreen/i;
+/* Glass panes of the model as separate pieces, each with its box. */
+function panesOf(doc, whole) {
+  const out = [];
+  for (const pt of whole) for (const q of pt.prims) if (GLASS_MAT.test(doc.json.materials?.[q.material]?.name || '') || GLASS_MAT.test(pt.name)) for (const is of islandsOf(q)) if (is.verts.length >= 8) out.push({ part: pt, prim: q, ...is });
+  return out;
+}
+/* Find what an everyday word means on this model by shape and place, when no part carries that name. Vehicles: +Y up, -Z front. */
+function featureOf(word, clause, doc, whole) {
+  const all = bbox(whole), W = all.size[0], cx = all.center[0];
+  const side = /\b(left|driver'?s?)\b/i.test(clause) ? -1 : /\b(right|passenger'?s?)\b/i.test(clause) ? 1 : 0;
+  const isl = (it, name, label) => ({ kind: 'island', name, label, items: [it], parts: [it.part], box: it.box });
+  if (/^(windshield|windscreen|front window|front glass|rear window|back window|back glass|side windows?|windows?|glass)$/.test(word)) {
+    const panes = panesOf(doc, whole); if (!panes.length) return null;
+    const widest = Math.max(...panes.map(p => p.box.size[0])), wide = panes.filter(p => p.box.size[0] > 0.5 * widest && p.box.size[0] > 0.15 * W);
+    if (/^(windshield|windscreen|front window|front glass)$/.test(word)) { if (!wide.length) return null; const p = wide.reduce((a, b) => a.box.center[2] < b.box.center[2] ? a : b); return isl(p, 'windshield', `the windshield (front glass of ${p.part.name})`); }
+    if (/^(rear window|back window|back glass)$/.test(word)) { if (wide.length < 2) return null; const p = wide.reduce((a, b) => a.box.center[2] > b.box.center[2] ? a : b); return isl(p, 'rear window', `the rear window (back glass of ${p.part.name})`); }
+    let use = /^side/.test(word) ? panes.filter(p => !wide.includes(p)) : panes;
+    if (side) use = use.filter(p => Math.sign(p.box.center[0] - cx) === side || wide.includes(p));
+    if (!use.length) return null;
+    return { kind: 'island', name: /^side/.test(word) ? 'side windows' : 'windows', label: `${use.length} ${/^side/.test(word) ? 'side ' : ''}window pane${use.length > 1 ? 's' : ''}`, items: use, parts: [...new Set(use.map(p => p.part))], box: bbox([{ prims: use.map(p => ({ pos: Float64Array.from(p.verts.flatMap(v => [p.prim.pos[v * 3], p.prim.pos[v * 3 + 1], p.prim.pos[v * 3 + 2]])) })) }]) };
+  }
+  if (/mirror/.test(word)) {
+    // small pieces that stick out past the sides of the cab, at window height, near the windshield
+    const cab = cabZoneOf(whole), top = cab ? cab.box : boxOf([all.min[0], all.min[1] + all.size[1] * 0.6, all.min[2]], all.max.slice());
+    const ws = featureOf('windshield', '', doc, whole), z0 = ws ? ws.box.min[2] : top.min[2], z1 = ws ? ws.box.max[2] : top.min[2] + 0.25 * top.size[2];
+    const half = top.size[0] / 2, ccx = top.center[0], bits = [];
+    for (const pt of whole) { if (/body|shell/i.test(pt.name)) continue; for (const q of pt.prims) { if (GLASS_MAT.test(doc.json.materials?.[q.material]?.name || '')) continue; for (const is of islandsOf(q)) {
+      const b = is.box, big = Math.max(...b.size); if (big > 0.35 || big < 0.01) continue;
+      if (b.center[1] < top.min[1] - 0.15 * top.size[1] || b.center[1] > top.max[1]) continue;
+      if (b.max[2] < z0 - 0.25 || b.min[2] > z1 + 0.3) continue;
+      if (Math.max(Math.abs(b.min[0] - ccx), Math.abs(b.max[0] - ccx)) < half * 1.02) continue;
+      bits.push({ part: pt, prim: q, ...is }); } } }
+    // pieces within 3 cm of each other are one mirror (head + arm)
+    const groups = [];
+    for (const b of bits) { const near = g => g.some(o => [0, 1, 2].every(c => b.box.min[c] <= o.box.max[c] + 0.03 && o.box.min[c] <= b.box.max[c] + 0.03)); const hit = groups.filter(near); if (!hit.length) groups.push([b]); else { hit[0].push(b); for (const g of hit.slice(1)) { hit[0].push(...g); groups.splice(groups.indexOf(g), 1); } } }
+    let ms = groups.map(items => { const c = items.reduce((s, it) => s + it.box.center[0], 0) / items.length; return { items, side: c < ccx ? -1 : 1 }; });
+    if (side) ms = ms.filter(m => m.side === side);
+    if (!ms.length) return null;
+    const sideName = s => s < 0 ? 'left (driver) mirror' : 'right (passenger) mirror';
+    return { kind: 'mirrors', name: 'mirror', label: ms.length > 1 ? 'both side mirrors' : 'the ' + sideName(ms[0].side), clusters: ms.map(m => ({ name: sideName(m.side), items: m.items, axis: 0, dir: -m.side })), items: ms.flatMap(m => m.items), parts: [...new Set(ms.flatMap(m => m.items.map(i => i.part)))], box: bbox([{ prims: ms.flatMap(m => m.items).map(p => ({ pos: Float64Array.from(p.verts.flatMap(v => [p.prim.pos[v * 3], p.prim.pos[v * 3 + 1], p.prim.pos[v * 3 + 2]])) })) }]) };
+  }
+  // body panels on a one-piece body: an area of the body
+  const cab = cabZoneOf(whole); if (!cab) return null;
+  const B = cab.body, C = cab.box, belt = C.min[1], low = B.min[1] + 0.2 * B.size[1], H = B.size[1], sideBox = (mn, mx) => { if (side < 0) mx[0] = B.center[0]; if (side > 0) mn[0] = B.center[0]; return boxOf(mn, mx); };
+  const region = (name, box) => ({ kind: 'region', name, label: `the ${name} area of ${cab.parts.map(p => p.name).join(', ')}`, parts: cab.parts, box });
+  if (/^(hood|bonnet)$/.test(word)) return region('hood', boxOf([B.min[0], belt - 0.15 * H, B.min[2]], [B.max[0], belt + 0.03, C.min[2]]));
+  if (/^(trunk|boot|deck lid)$/.test(word)) return region('trunk', boxOf([B.min[0], belt - 0.15 * H, C.max[2]], [B.max[0], belt + 0.03, B.max[2]]));
+  if (/^doors?$/.test(word)) return region(side < 0 ? 'left door' : side > 0 ? 'right door' : 'door', sideBox([B.min[0], low, C.min[2]], [B.max[0], belt + 0.02, C.max[2]]));
+  if (/^fenders?$/.test(word)) { const rear = /\b(rear|back)\b/i.test(clause); return region((rear ? 'rear ' : 'front ') + 'fender', sideBox([B.min[0], B.min[1], rear ? C.max[2] : B.min[2]], [B.max[0], belt + 0.02, rear ? B.max[2] : C.min[2]])); }
+  if (/^quarter panels?$/.test(word)) return region('rear quarter', sideBox([B.min[0], low, C.center[2]], [B.max[0], belt + 0.02, B.max[2]]));
+  if (/^bumpers?$/.test(word)) { const rear = /\b(rear|back)\b/i.test(clause); return region((rear ? 'rear' : 'front') + ' bumper', boxOf([B.min[0], B.min[1], rear ? B.max[2] - 0.08 * B.size[2] : B.min[2]], [B.max[0], B.min[1] + 0.35 * H, rear ? B.max[2] : B.min[2] + 0.08 * B.size[2]])); }
+  if (/^cowl$/.test(word)) return region('cowl', boxOf([B.min[0], belt - 0.05 * H, C.min[2] - 0.15], [B.max[0], C.min[1] + 0.15 * C.size[1], C.min[2] + 0.1]));
+  if (/^pillars?$/.test(word)) return region('pillars', boxOf(C.min.slice(), C.max.slice()));
+  return null;
+}
+function moveDelta(clause) {
+  const a = amountOf(clause, SIZE.move), d = a.meters ?? a.frac, v = [0, 0, 0];
+  if (/\b(up|raise|lift|higher)\b/i.test(clause)) v[1] = d; else if (/\b(down|lower|drop)\b/i.test(clause)) v[1] = -d;
+  if (/\b(forward|forwards|ahead|toward the front|to the front)\b/i.test(clause)) v[2] = -d; else if (/\b(back|backward|backwards|rearward|toward the rear|to the rear)\b/i.test(clause)) v[2] = d;
+  if (/\bleft\b/i.test(clause)) v[0] = -d; else if (/\bright\b/i.test(clause)) v[0] = d;
+  return v.some(Boolean) ? v : null;
+}
+function scaleOf(clause, b) {
+  const ax = /\b(wider|narrower|width|thinner|fatter)\b/i.test(clause) ? 0 : /\b(taller|height|shorter (?:roof|cab|top))\b/i.test(clause) ? 1 : /\b(longer|length|shorter)\b/i.test(clause) ? 2 : null;
+  const down = /\b(smaller|narrower|shorter|thinner|shrink|reduce|less)\b/i.test(clause), a = amountOf(clause, SIZE.scale);
+  let factor = a.frac != null ? (down ? 1 - a.frac : 1 + a.frac) : Math.max(0.1, ((ax == null ? Math.max(...b.size) : b.size[ax]) + (down ? -a.meters : a.meters)) / (ax == null ? Math.max(...b.size) : b.size[ax]));
+  const m = clause.match(/\bto (\d+(?:\.\d+)?)\s*(?:%|percent)/i); if (m) factor = +m[1] / 100;
+  return { axis: ax, factor };
+}
+
 const INTENTS = [
   ['protect', /\b(keep|leave|don'?t (?:change|touch|move)|do not (?:change|touch|move)|preserve|protect|lock)\b/i],
+  ['square', /\b(?:not|isn'?t|aren'?t|never|out of)\s+(?:square|straight|level|even|plumb|upright)\b|\bsquare (?:it |them |that )?(?:up|off)\b|\bmake (?:it |them |the [a-z ]{2,30} )?(?:square|straight|level)\b|\b(straighten|crooked|slanted|skewed|lopsided|tilted|wonky)\b/i],
+  ['attach', /\b(?:not|isn'?t|aren'?t|never)\s+(?:attached|connected|touching|joined|mounted|on the (?:car|body|truck|cab))\b|\b(attach|connect|reattach|floating|floats|hovering|hangs? in (?:the )?air|detached|disconnected|loose)\b|\bstick (?:it |them )?(?:to|on)\b|\bmount (?:it |them )?(?:to|on)\b/i],
   ['close_seam', /\b(?:close|repair|seal|fill|fix|patch)\b.{0,75}\b(?:opening|open seam|seam|hole|holes|tears?|torn|split|gaps?)\b/i],
   ['remove', /\b(remove|delete|get rid of|take off|take away)\b/i],
   ['paint', /\b(paint|repaint|recolou?r|colou?r)\b|\b(?:make|turn|change)\b.{0,40}\b(?:to |into )?(?:#[0-9a-f]{6}\b|COLOR)/i],
@@ -110,14 +197,19 @@ const INTENTS = [
   ['move', /\b(move|shift|raise|lift|lower|drop|push|pull|slide|nudge)\b/i],
 ];
 const SIZE = { scale: { small: 0.05, medium: 0.1, large: 0.2 }, chop: { small: 0.06, medium: 0.12, large: 0.2 }, taper: { small: 0.06, medium: 0.12, large: 0.2 }, rake: { small: 0.05, medium: 0.09, large: 0.15 }, round: { small: 0.05, medium: 0.08, large: 0.14 }, move: { small: 0.02, medium: 0.05, large: 0.12 } };
+const SUBJECT_RE = new RegExp("\\s(?=(?:the\\s+|my\\s+|its\\s+|his\\s+)?(?:(?:left|right|driver'?s?|passenger'?s?|front|rear|back|side)\\s+)*(?:" + Object.keys(PART_WORDS).sort((a, b) => b.length - a.length).map(w => w.replace(' ', '\\s+')).join('|') + ")\\s+(?:is|are|isn'?t|aren'?t|looks?|needs?|should|seems?|has|have|keeps?|doesn'?t|don'?t|sticks?|sits?|was|were|hangs?|floats?)\\b)", 'i');
 const acts0 = clause => INTENTS.filter(([k, re]) => re.test(clause)).map(([k]) => k);
-export const CAN_DO = 'resize (wider, taller, longer, a %, or cm/inches), move parts, chop or lower a roof, taper boxy sides, slope a back or windshield, round flat tops, blend a part into the body under it, smooth lumps or wrinkles, change paint colour, remove a part, and close an open seam';
+export const CAN_DO = 'resize (wider, taller, longer, a %, or cm/inches), move parts, square up a windshield or window, attach a floating mirror or part, chop or lower a roof, taper boxy sides, slope a back or windshield, round flat tops, blend a part into the body under it, smooth lumps or wrinkles, change paint colour, remove a part, and close an open seam';
 
 export function plan(text, doc) {
   // "too X" means "make it the opposite of X"
   text = text.replace(/\b(?:is|are|looks?|seems?)?\s*too (small|little|short|narrow|thin|low|big|large|tall|high|wide|long|fat|thick|boxy|flat|square|bumpy|lumpy|rough|sharp)\b/gi, (m, w) => ({ small: ' should be bigger', little: ' should be bigger', short: ' should be longer', narrow: ' should be wider', thin: ' should be wider', low: ' should be raised up', big: ' should be smaller', large: ' should be smaller', tall: ' too tall', high: ' too high', wide: ' should be narrower', long: ' should be shorter in length', fat: ' should be narrower', thick: ' should be thinner', boxy: ' boxy', flat: ' too flat', square: ' boxy', bumpy: ' bumpy', lumpy: ' lumpy', rough: ' rough', sharp: ' too sharp' })[w.toLowerCase()]);
-  const clauses = text.replace(/\s+/g, ' ').split(/(?<=[.!?;\n])\s+|\s+(?:then|also|and then|plus)\s+|(?:,\s*(?:and\s+)?|\s+and\s+)(?=(?:make|paint|repaint|move|raise|lower|lift|drop|blend|smooth|chop|round|taper|slope|remove|delete|keep|leave|resize|scale|widen|narrow|shrink|close|fix|change|turn|don'?t|do not)\b)/i).map(s => s.trim()).filter(s => s.replace(/[^a-z]/gi, '').length > 2);
-  const steps = [], skipped = [], protect = new Set(), protectNames = []; let lastParts = null;
+  const clauses = text.replace(/\s+/g, ' ').split(/(?<=[.!?;\n])\s+|\s+(?:then|also|and then|plus)\s+|(?:,\s*(?:and\s+)?|\s+and\s+)(?=(?:make|paint|repaint|move|raise|lower|lift|drop|blend|smooth|chop|round|taper|slope|remove|delete|keep|leave|resize|scale|widen|narrow|shrink|close|fix|change|turn|attach|connect|square|straighten|don'?t|do not)\b)/i).map(s => s.trim()).filter(s => s.replace(/[^a-z]/gi, '').length > 2)
+    // run-on speech: "windshield is not square side mirror is not attached" is two requests; split where a new part starts a new statement
+    .flatMap(c => { const out = []; let rest = c, m;
+      while ((m = rest.slice(1).match(SUBJECT_RE))) { const at = m.index + 1, a = rest.slice(0, at).trim(), b = rest.slice(at).trim(); if (acts0(a).some(k => k !== 'protect') && acts0(b).some(k => k !== 'protect')) { out.push(a); rest = b; } else break; }
+      out.push(rest); return out; });
+  const steps = [], skipped = [], protect = new Set(), protectNames = []; let lastParts = null, lastFeats = null;
   const whole = doc.parts.filter(p => !p.removed);
   for (const clause of clauses) {
     const intents = INTENTS.filter(([k, re]) => k === 'paint' ? re.test(clause.replace(COLOR_RE, 'COLOR')) || (/\bmake\b|\bturn\b/i.test(clause) && COLOR_RE.test(clause)) : re.test(clause)).map(([k]) => k);
@@ -134,52 +226,53 @@ export function plan(text, doc) {
     if (!acts.length) { skipped.push({ text: clause, reason: 'I could not tell what change you want here. I can ' + CAN_DO + '.' }); continue; }
     // a cab or roof that is one skin with the body: work on the body above its belt line
     let cabZone = null;
-    if (named.unknown.length && !named.parts.length && named.unknown.every(w => /^(cab|cabin|camper shell|roof|top|greenhouse|roof line)$/.test(w))) {
-      const body = whole.filter(p => /body/i.test(p.name)).length ? whole.filter(p => /body/i.test(p.name)) : whole.filter(p => /shell/i.test(p.name));
-      if (body.length) {
-        // the belt line: going down from the roof, the first height where the body suddenly gets much longer (hood and deck)
-        const bb = bbox(body), step = 0.02, bins = Math.ceil(bb.size[1] / step), zmn = new Array(bins).fill(Infinity), zmx = new Array(bins).fill(-Infinity);
-        for (const pt of body) for (const q of pt.prims) for (let i = 0; i < q.pos.length; i += 3) { const k = Math.min(bins - 1, Math.floor((bb.max[1] - q.pos[i + 1]) / step)); zmn[k] = Math.min(zmn[k], q.pos[i + 2]); zmx[k] = Math.max(zmx[k], q.pos[i + 2]); }
-        let cut = bb.max[1] - bb.size[1] * 0.3, ref = null;
-        for (let k = 2; k < bins; k++) { const e = zmx[k] - zmn[k]; if (!(e > 0)) continue; if (ref == null && k >= 4) ref = Math.max(...zmx.slice(2, k).map((v, j) => v - zmn[j + 2]).filter(v => v > 0)); if (ref && e > ref * 1.4) { cut = bb.max[1] - k * step; break; } }
-        const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
-        for (const pt of body) for (const q of pt.prims) for (let i = 0; i < q.pos.length; i += 3) if (q.pos[i + 1] >= cut) for (let c = 0; c < 3; c++) { mn[c] = Math.min(mn[c], q.pos[i + c]); mx[c] = Math.max(mx[c], q.pos[i + c]); }
-        if (mn[1] < Infinity) cabZone = { parts: body, box: { min: mn, max: mx, size: mx.map((v, c) => v - mn[c]), center: mx.map((v, c) => (v + mn[c]) / 2) } };
-      }
+    if (named.unknown.length && !named.parts.length && named.unknown.every(w => /^(cab|cabin|camper shell|roof|top|greenhouse|roof line)$/.test(w))) cabZone = cabZoneOf(whole);
+    // everyday words with no part of that name: find the thing by its shape and place (windshield = front glass pane, mirror = small piece beside the cab, hood = body ahead of the cab)
+    let feats = [];
+    if (named.unknown.length && !cabZone) {
+      const left = [];
+      for (const w of named.unknown) { const f = featureOf(w, clause, doc, whole); if (f) feats.push(f); else left.push(w); }
+      if (left.length) { feats = []; named.unknown = left; } else named.unknown = [];
+      if (acts0(clause).includes('attach') && feats.some(f => f.kind !== 'region')) feats = feats.filter(f => f.kind !== 'region'); // "attach the mirror to the door": the door is where it goes
     }
     if (named.unknown.length && !named.parts.length && !cabZone) {
-      skipped.push({ text: clause, reason: `This model has no part I can match to “${named.unknown.join('”, “')}”. Its parts are: ${whole.map(p => p.name).join(', ')}.${whole.some(p => /body/i.test(p.name)) && named.unknown.some(w => /fender|door|hood|bonnet|bumper|arch|quarter|panel/.test(w)) ? ' On this model that panel is part of the body, so try the same request on “the body”, or name the front, rear or a side.' : ''}` });
+      const w = named.unknown, body = whole.some(p => /body|shell/i.test(p.name));
+      skipped.push({ text: clause, reason: `I could not find ${w.length > 1 ? 'these' : 'the'} ${w.map(x => '“' + x + '”').join(' or ')} on this model, either by name or by looking for its shape and place${body && w.some(x => /fender|door|hood|bonnet|bumper|arch|quarter|panel|trunk|boot/.test(x)) ? ' (on this model the body is one piece)' : ''}. Say where it is instead, for example “the front”, “the left side” or “the top”, and I will work on that area.` });
       continue;
     }
-    if (targets) lastParts = targets;
-    const region = targets ? null : regionOf(clause, bbox(whole));
-    const tparts = cabZone ? cabZone.parts : targets || whole, label = cabZone ? 'the cab (upper ' + Math.round(cabZone.box.size[1] * 100) + ' cm of ' + cabZone.parts.map(p => p.name).join(', ') + ')' : targets ? targets.map(p => p.name).join(', ') : region ? 'the ' + region.name + ' of the model' : 'the whole model';
+    if (!feats.length && !named.parts.length && !named.unknown.length && lastFeats && /\b(it|its|that|them|this|they)\b/i.test(clause)) feats = lastFeats;
     // A vague look description ("looks like a camper shell") becomes a full recipe; plain clauses run only what they say.
     const want = new Set(acts);
     const recipe = /\bcamper|tacked on|stuck on|bolted on|sits? on top|separate (?:piece|part)\b/i.test(clause);
-    if (recipe) ['taper', 'round', 'rake_rear', 'blend'].forEach(a => want.add(a));
+    if (recipe && !feats.length) ['taper', 'round', 'rake_rear', 'blend'].forEach(a => want.add(a));
     if (want.has('chop') || want.has('taper') || want.has('round') || want.has('blend') || want.has('rake_rear') || want.has('rake_front')) { want.delete('scale'); want.delete('move'); }
     if (want.has('paint')) { want.delete('scale'); want.delete('move'); }
-    for (const op of ['close_seam', 'remove', 'chop', 'taper', 'rake_rear', 'rake_front', 'round', 'blend', 'smooth', 'scale', 'move', 'paint']) {
+    if (want.has('square')) ['taper', 'round', 'scale', 'move'].forEach(a => want.delete(a));
+    if (want.has('attach')) ['move', 'blend'].forEach(a => want.delete(a));
+    if (feats.length && !named.parts.length) {
+      lastFeats = feats; lastParts = null;
+      for (const op of ['remove', 'square', 'attach', 'chop', 'taper', 'rake_rear', 'rake_front', 'round', 'blend', 'smooth', 'scale', 'move', 'paint', 'close_seam'].filter(o => want.has(o))) {
+        const step = { op, clause, label: feats.map(f => f.label).join(' and '), features: feats, parts: [...new Set(feats.flatMap(f => f.parts))] };
+        if (op === 'move') { const d = moveDelta(clause); if (!d) { skipped.push({ text: clause, reason: 'Say which way to move it: up, down, forward, back, left or right, and optionally how far.' }); continue; } step.delta = d; }
+        if (op === 'scale') Object.assign(step, scaleOf(clause, bbox(step.parts)));
+        if (op === 'smooth') step.strength = /\b(a (?:little|bit)|slightly|light)\b/i.test(clause) ? 4 : /\b(a lot|much|really|heavily|very)\b/i.test(clause) ? 20 : 10;
+        if (op === 'paint') { const c = colorOf(clause); if (!c) { skipped.push({ text: clause, reason: 'Say which colour, for example "paint the mirror chrome" or a hex code like #1a3c6e.' }); continue; } step.color = c; }
+        steps.push(step);
+      }
+      continue;
+    }
+    if (targets) { lastParts = targets; lastFeats = null; }
+    const region = targets ? null : regionOf(clause, bbox(whole));
+    const tparts = cabZone ? cabZone.parts : targets || whole, label = cabZone ? 'the cab (upper ' + Math.round(cabZone.box.size[1] * 100) + ' cm of ' + cabZone.parts.map(p => p.name).join(', ') + ')' : targets ? targets.map(p => p.name).join(', ') : region ? 'the ' + region.name + ' of the model' : 'the whole model';
+    for (const op of ['close_seam', 'remove', 'square', 'attach', 'chop', 'taper', 'rake_rear', 'rake_front', 'round', 'blend', 'smooth', 'scale', 'move', 'paint']) {
       if (!want.has(op)) continue;
-      if (cabZone && !['chop', 'taper', 'rake_rear', 'rake_front', 'round', 'smooth', 'paint'].includes(op)) { skipped.push({ text: clause, reason: `On this model the cab is one skin with ${cabZone.parts.map(p => p.name).join(', ')}, so “${LABEL[op]}” would change the whole body. Chop, taper, slope, round, smooth and paint work on the cab area.` }); continue; }
+      if (cabZone && !['chop', 'taper', 'rake_rear', 'rake_front', 'round', 'smooth', 'paint', 'square'].includes(op)) { skipped.push({ text: clause, reason: `On this model the cab is one skin with ${cabZone.parts.map(p => p.name).join(', ')}, so “${LABEL[op]}” would change the whole body. Chop, taper, slope, round, smooth and paint work on the cab area.` }); continue; }
       const step = { op, clause, label, parts: tparts, region: cabZone ? cabZone.box : region?.box, named: !!targets, zone: !!cabZone };
       if (op === 'paint' && cabZone) { skipped.push({ text: clause, reason: `On this model the cab and ${cabZone.parts.map(p => p.name).join(', ')} share one paint, so a cab-only colour needs the cab split into its own part first. “Paint the body …” recolours both.` }); continue; }
       if (op === 'paint') { const c = colorOf(clause); if (!c) { skipped.push({ text: clause, reason: 'Say which colour, for example "paint the body navy" or a hex code like #1a3c6e.' }); continue; } step.color = c; }
-      if (op === 'scale') {
-        const ax = /\b(wider|narrower|width|thinner|fatter)\b/i.test(clause) ? 0 : /\b(taller|height|shorter (?:roof|cab|top))\b/i.test(clause) ? 1 : /\b(longer|length|shorter)\b/i.test(clause) ? 2 : null;
-        const down = /\b(smaller|narrower|shorter|thinner|shrink|reduce|less)\b/i.test(clause), a = amountOf(clause, SIZE.scale), b = bbox(tparts);
-        step.axis = ax; step.factor = a.frac != null ? (down ? 1 - a.frac : 1 + a.frac) : Math.max(0.1, ((ax == null ? Math.max(...b.size) : b.size[ax]) + (down ? -a.meters : a.meters)) / (ax == null ? Math.max(...b.size) : b.size[ax]));
-        if (/\bto (\d+(?:\.\d+)?)\s*(?:%|percent)/i.test(clause)) step.factor = +clause.match(/\bto (\d+(?:\.\d+)?)\s*(?:%|percent)/i)[1] / 100;
-      }
-      if (op === 'move') {
-        const a = amountOf(clause, SIZE.move), d = a.meters ?? a.frac, v = [0, 0, 0];
-        if (/\b(up|raise|lift|higher)\b/i.test(clause)) v[1] = d; else if (/\b(down|lower|drop)\b/i.test(clause)) v[1] = -d;
-        if (/\b(forward|forwards|ahead|toward the front|to the front)\b/i.test(clause)) v[2] = -d; else if (/\b(back|backward|backwards|rearward|toward the rear|to the rear)\b/i.test(clause)) v[2] = d;
-        if (/\bleft\b/i.test(clause)) v[0] = -d; else if (/\bright\b/i.test(clause)) v[0] = d;
-        if (!v.some(Boolean)) { skipped.push({ text: clause, reason: 'Say which way to move it: up, down, forward, back, left or right, and optionally how far.' }); continue; }
-        step.delta = v;
-      }
+      if (op === 'scale') Object.assign(step, scaleOf(clause, bbox(tparts)));
+      if (op === 'move') { const d = moveDelta(clause); if (!d) { skipped.push({ text: clause, reason: 'Say which way to move it: up, down, forward, back, left or right, and optionally how far.' }); continue; } step.delta = d; }
+      if (op === 'square') { skipped.push({ text: clause, reason: `Squaring up works on a window or windshield. Say which one, for example “square up the windshield”.` }); continue; }
       if (['chop', 'taper', 'round'].includes(op)) { const a = amountOf(clause, SIZE[op]); step.amount = a.frac ?? 0.1; if (op === 'chop' && a.meters) step.meters = a.meters; }
       if (op === 'rake_rear' || op === 'rake_front') step.amount = amountOf(clause, SIZE.rake).frac ?? 0.08;
       if (recipe && !/\d/.test(clause) && !/\b(slightly|a bit|a little|a lot|much)\b/i.test(clause)) step.amount = { taper: 0.16, round: 0.12, rake_rear: 0.12 }[op] ?? step.amount;
@@ -191,7 +284,41 @@ export function plan(text, doc) {
   return { steps, skipped, protect, protectNames: [...new Set(protectNames)] };
 }
 
-const LABEL = { close_seam: 'Close open seam', remove: 'Remove part', chop: 'Chop / lower the top', taper: 'Taper the sides inward', rake_rear: 'Slope the back', rake_front: 'Slope the front', round: 'Round the top edges', blend: 'Blend into the body', smooth: 'Smooth the surface', scale: 'Resize', move: 'Move', paint: 'Change paint' };
+const LABEL = { square: 'Square up', attach: 'Attach', close_seam: 'Close open seam', remove: 'Remove part', chop: 'Chop / lower the top', taper: 'Taper the sides inward', rake_rear: 'Slope the back', rake_front: 'Slope the front', round: 'Round the top edges', blend: 'Blend into the body', smooth: 'Smooth the surface', scale: 'Resize', move: 'Move', paint: 'Change paint' };
+
+/* Steps on things found by shape (windshield pane, mirror pieces, an area of a one-piece body). */
+function featureStep(s, doc, ctx, protect, done, notDone) {
+  const blocked = s.parts.filter(p => protect.has(p));
+  if (blocked.length) { notDone.push({ step: LABEL[s.op], text: s.clause, reason: `You asked me to keep ${blocked.map(p => p.name).join(', ')} unchanged, and the ${s.features.map(f => f.name).join(' and ')} ${s.features.length > 1 ? 'are' : 'is'} part of it.` }); return; }
+  const live = doc.parts.filter(p => !p.removed && !protect.has(p));
+  for (const f of s.features) {
+    try {
+      let result = null;
+      if (s.op === 'square') {
+        if (f.kind !== 'island' || f.items.length !== 1) { notDone.push({ step: LABEL.square, text: s.clause, reason: f.kind === 'mirrors' ? `Squaring up is for flat panes like a windshield or window. For the ${f.name}, I can attach it, move it or resize it.` : `Squaring up works on one window at a time, for example “square up the windshield”.` }); continue; }
+        const r = OPS.square(ctx, { glass: f.items[0], parts: live, name: f.name });
+        result = r.text + (r.touched.length > 1 ? ` (parts reshaped round it: ${r.touched.map(p => p.name).join(', ')})` : '');
+      } else if (s.op === 'attach') {
+        if (f.kind === 'region') { notDone.push({ step: LABEL.attach, text: s.clause, reason: `The ${f.name} is part of the one-piece body, so it is already attached.` }); continue; }
+        const clusters = f.clusters || f.items.map(it => ({ name: f.name, items: [it], axis: 1, dir: -1 }));
+        const res = OPS.attach(ctx, { clusters, surface: live });
+        for (const r of res) r.done ? done.push({ step: LABEL.attach, target: f.label, result: r.text, clause: s.clause }) : notDone.push({ step: LABEL.attach, text: s.clause, reason: 'Not changed: ' + r.why + '.' });
+        continue;
+      } else if (s.op === 'smooth') result = OPS.smooth(ctx, { parts: f.parts, strength: s.strength, region: { min: f.box.min.map(v => v - 0.02), max: f.box.max.map(v => v + 0.02) } });
+      else if (s.op === 'move' && f.items) result = OPS.moveIslands(ctx, { items: f.items, delta: s.delta });
+      else if (s.op === 'scale' && f.items) result = OPS.scaleIslands(ctx, { items: f.items, factor: s.factor, axis: s.axis });
+      else if (f.kind === 'region' && ['round', 'taper', 'rake_front', 'rake_rear', 'chop'].includes(s.op)) {
+        const region = f.box, parts = f.parts;
+        result = s.op === 'round' ? OPS.round(ctx, { parts, amount: 0.08, region }) : s.op === 'taper' ? OPS.taper(ctx, { parts, amount: 0.12, region }) : s.op === 'chop' ? OPS.chop(ctx, { parts, amount: 0.12, region }) : OPS.rake(ctx, { parts, amount: 0.09, end: s.op === 'rake_front' ? 'front' : 'rear', region });
+      } else {
+        const what = f.kind === 'region' ? `the ${f.name} is an area of the one-piece body, not its own part` : `the ${f.name} is a piece inside ${f.parts.map(p => p.name).join(', ')}, not its own part`;
+        notDone.push({ step: LABEL[s.op], text: s.clause, reason: `“${LABEL[s.op]}” needs a separate part, and ${what}. On the ${f.name} I can ${f.kind === 'region' ? 'smooth, round, taper or slope that area' : f.name === 'windshield' || /window/.test(f.name) ? 'square it up, move it, resize it or smooth it' : 'attach it, move it, resize it or smooth it'}.` });
+        continue;
+      }
+      done.push({ step: LABEL[s.op], target: f.label, result, clause: s.clause });
+    } catch (e) { if (!(e instanceof EditError)) throw e; notDone.push({ step: LABEL[s.op], text: s.clause, reason: e.message }); }
+  }
+}
 
 /* Run instructions on a copy of the model bytes. Throws EditError for unreadable models. */
 export async function runEdit(source, text, { seamRepair } = {}) {
@@ -207,6 +334,16 @@ export async function runEdit(source, text, { seamRepair } = {}) {
   const ctx = { doc, protect, paintable: mi => { const m = doc.json.materials?.[mi]; return m && !PROTECTED_MATS.test(m.name || ''); } };
   for (const s of steps) {
     if (s.op === 'close_seam') { (seamNote?.ok ? done : notDone).push(seamNote?.ok ? { step: LABEL.close_seam, target: 'model', result: seamNote.text } : { step: LABEL.close_seam, text: s.clause, reason: seamNote?.text || 'No seam found.' }); continue; }
+    if (s.features) { featureStep(s, doc, ctx, protect, done, notDone); continue; }
+    if (s.op === 'attach') { // a named part that floats: bring it onto what is next to it
+      const parts = s.parts.filter(p => !protect.has(p) && !p.removed), all = bbox(doc.parts.filter(p => !p.removed));
+      const clusters = parts.map(pt => { const items = pt.prims.flatMap(q => islandsOf(q).map(is => ({ part: pt, prim: q, ...is }))), b = bbox([pt]), lat = Math.abs(b.center[0] - all.center[0]) > 0.25 * all.size[0];
+        return { name: pt.name, items, axis: lat ? 0 : 1, dir: lat ? (b.center[0] < all.center[0] ? 1 : -1) : -1 }; });
+      const res = OPS.attach(ctx, { clusters: clusters.map(c => ({ ...c, items: [{ ...c.items[0], verts: c.items.flatMap(i => i.verts), prim: c.items[0].prim }] })).filter(c => c.items[0].part.prims.length === 1), surface: doc.parts.filter(p => !p.removed && !parts.includes(p)) });
+      if (!res.length) notDone.push({ step: LABEL.attach, text: s.clause, reason: `${s.label} is made of several meshes, so I cannot tell which end should meet the body. Name the piece that floats.` });
+      for (const r of res) r.done ? done.push({ step: LABEL.attach, target: r.name, result: r.text, clause: s.clause }) : notDone.push({ step: LABEL.attach, text: s.clause, reason: 'Not changed: ' + r.why + '.' });
+      continue;
+    }
     const blocked = s.parts.filter(p => protect.has(p));
     const parts = s.parts.filter(p => !protect.has(p) && !p.removed);
     if (!parts.length) { notDone.push({ step: LABEL[s.op], text: s.clause, reason: `You asked me to keep ${blocked.map(p => p.name).join(', ')} unchanged, so I left ${blocked.length > 1 ? 'them' : 'it'} alone.` }); continue; }

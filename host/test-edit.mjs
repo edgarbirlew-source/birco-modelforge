@@ -29,7 +29,9 @@ test('every instruction gets either a measured result or a specific reason', asy
   let r = await runEdit(src, 'Lower the roof 2 inches', opts);
   assert.deepEqual(steps(r), ['Chop / lower the top']); assert.match(r.done[0].result, /top lowered 5\.1 cm/);
   r = await runEdit(src, 'make the fenders wider', opts);
-  assert.equal(r.changed, false); assert.match(r.notDone[0].reason, /no part I can match to “fenders”.*part of the body/);
+  assert.equal(r.changed, false); assert.match(r.notDone[0].reason, /fender is an area of the one-piece body.*smooth/);
+  r = await runEdit(src, 'the spoiler is too big', opts);
+  assert.equal(r.changed, false); assert.match(r.notDone[0].reason, /could not find the “spoiler”.*Say where it is/); assert.doesNotMatch(r.notDone[0].reason, /parts are/i);
   r = await runEdit(src, 'paint the cab black, keep the body', opts);
   assert.match(r.done[0].result, /new paint on cab_top only/);
   r = await runEdit(src, 'the tail lights are too small', opts);
@@ -59,4 +61,24 @@ test('the shipped one-skin hot rod (v2): cab edits carry the interior and pass t
   assert.deepEqual(steps(r), ['Chop / lower the top', 'Round the top edges']);
   assert.match(r.done[0].result, /top lowered 2\.5 cm.*cabin/);
   assert.ok(r.checks.filter(c => c.pass !== null).every(c => c.pass), JSON.stringify(r.checks));
+});
+
+test('everyday words on the v2 hot rod: "windshield is not Square side mirror is not attached" (Edgar, typed as one run-on sentence)', async () => {
+  const src = await readFile(new URL('./public/models/data/ccc_hotrod_v2.glb', import.meta.url));
+  const r = await runEdit(src, 'windshield is not Square side mirror is not attached', opts);
+  assert.deepEqual(steps(r), ['Square up', 'Attach']);
+  assert.equal(r.notDone.length, 0, JSON.stringify(r.notDone));
+  assert.match(r.done[0].target, /windshield/); assert.match(r.done[0].result, /bottom 58 cm → 78\.6 cm, at the top 78\.6 cm → 78\.6 cm/);
+  assert.match(r.done[1].target, /left \(driver\) mirror/); assert.match(r.done[1].result, /arm lengthened 6\.3 cm/);
+  assert.ok(r.checks.filter(c => c.pass !== null).every(c => c.pass), JSON.stringify(r.checks));
+  // the windshield sides are now straight up and down
+  const d = await readGLB(Buffer.from(r.bytes)), body = d.parts.find(p => p.name === 'body_shell'), glass = body.prims.find(q => d.json.materials[q.material].name === 'glass');
+  const half = (lo, hi) => { let l = 9, rr = -9; for (let i = 0; i < glass.pos.length; i += 3) if (glass.pos[i + 2] < -0.45 && glass.pos[i + 1] >= lo && glass.pos[i + 1] < hi) { l = Math.min(l, glass.pos[i]); rr = Math.max(rr, glass.pos[i]); } return rr - l; };
+  assert.ok(Math.abs(half(1.34, 1.38) - half(1.52, 1.56)) < 0.015, 'bottom and top widths match');
+  // other phrasings of the same things
+  for (const [text, want] of [['square up the windshield', ['Square up']], ['the mirror is floating', ['Attach']], ['attach the side mirror to the door', ['Attach']], ['straighten the rear window', ['Square up']], ['move the mirror up 2 cm', ['Move']]]) {
+    const x = await runEdit(src, text, opts); assert.deepEqual(steps(x), want, text);
+  }
+  const p = await runEdit(src, 'paint the door blue', opts);
+  assert.equal(p.changed, false); assert.match(p.notDone[0].reason, /door is an area of the one-piece body/);
 });

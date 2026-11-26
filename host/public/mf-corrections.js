@@ -52,7 +52,7 @@
   const title=el('h2',{id:'mfc-title'},'Edit with instructions'), model=el('p',{id:'mfc-model'});
   const explain=el('p',{},'Type or say what to change, in your own words. ModelForge makes the change on a copy, checks it for tears, loose pieces and parts cutting through each other, and shows you before and after. Accept saves it as a new version; you can go back to any version, and the original is always kept.');
   const label=el('label',{for:'mfc-directions'},'What should change?');
-  const field=el('textarea',{id:'mfc-directions',maxlength:'2400',placeholder:'Example: The cab looks like a camper shell and does not blend into the body. Keep the wheels.'});
+  const field=el('textarea',{id:'mfc-directions',maxlength:'2400',placeholder:'Examples: The windshield is not square and the side mirror is not attached. / The cab looks like a camper shell. Keep the wheels.'});
   const baseNote=el('p',{class:'mfc-base',hidden:''});
   const mic=mkButton('Use mic'),speechMsg=el('small',{role:'status'}),mics=el('div',{class:'mfc-panel'});
   mic.setAttribute('aria-label','Dictate instructions');mic.setAttribute('aria-pressed','false');
