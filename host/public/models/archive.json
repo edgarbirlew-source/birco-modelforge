@@ -665,6 +665,15 @@
    "from": "Models",
    "why": "Taken out on 2026-11-26: Edgar wanted the game's supercar cleaned up, not redesigned (\"It changed way too much. I just needed it cleaned up\"). Kept as an alternate only; never shipped.",
    "glb": "/models/data/ccc_supercar_v9.glb"
+  },
+  {
+   "id": "ccc_supercar_v8",
+   "title": "Supercar v8",
+   "note": "the game's supercar on 2026-11-26 (AI scan, full paint)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by the cleaned-up v10 on 2026-11-26 (same car, trim restored). v8 stays the game's supercar until Edgar approves v10. Kept for rollback.",
+   "glb": "/models/data/ccc_supercar_v8.glb"
   }
  ]
 }
