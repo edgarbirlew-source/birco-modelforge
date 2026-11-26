@@ -402,7 +402,7 @@ def g_interior(x):
     try:
         loc, ray, tri = tm.ray.intersects_location(o, d, multiple_hits=False)
     except Exception as e:  # pragma: no cover
-        return result('VG06', 'interior', 'SKIP', ['L-HR5'], why=f'ray test failed: {e}')
+        return result('VG06', 'interior', 'ERROR', ['L-HR5'], why=f'ray test could not run (pip install rtree): {e}')
     hits = {'interior': 0, 'body (empty shell)': 0, 'nothing': len(pick) - len(set(ray.tolist())), 'other part': 0}
     names = {}
     for r_, t_, l_ in zip(ray, tri, loc):
