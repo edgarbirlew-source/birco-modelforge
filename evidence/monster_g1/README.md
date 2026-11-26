@@ -136,3 +136,33 @@ What changed (recon/monster/monster_g1.py):
 | car-game accessory_fit (local, uncommitted) | ALL PASSED; roof scoop seats on the taller roof (`monster_v5_game_scoop.jpg`) |
 
 Pictures: `monster_v5_before_after.jpg` (Cycles side and windshield corner, v4 left, v5 right).
+
+## v6: front end rebuilt to the lifted 90s Ford references (2026-11-26)
+
+Edgar on v5 (screenshot of the straight-on front): "The grille is too small, and the wide, flat green band below it and around
+the lights makes the front look like a toy." Matched to his reference photos (lifted OBS Ford F-250 / 90s Ford on 42s): a
+grille that fills the face between the headlamps, composite headlamps with the amber lamp in the same housing, the bumper
+right under them. No year, trim or badge copied.
+
+What changed (recon/monster/monster_g1.py `build_front`, `build_bumpers`, `build_pods`; recon/kit/lampkit.py `recess`):
+
+- Grille: 0.88 x 0.35 m opening (was 0.84 x 0.29), chrome surround 2.8 cm, 3 x 3 openings, argent bars 3 cm wide and 5.3 cm
+  deep set 2.2 cm back behind the surround lip (`egg_crate_grille(recess=...)`).
+- Lamps: headlamps 0.29 x 0.20 m (was 0.25 x 0.175) with the amber park/turn lamp under each in one chrome housing whose
+  sides stand 5 cm off the face; lens faces 4-4.6 cm proud.
+- Bumper: 22 cm tall (was 17), its top lip just under the grille surround and housings; 1.3 cm further out to clear the nose's
+  lower lip; short wraps that stop ahead of the body; taller frame brackets.
+- Round lights: on the bumper face, each on a base plate, stub, U-yoke and two pivot bolts.
+- Mirrors: `mech_mirror_satin` (bolt-on hardware, like the flares). With the green band gone, the black mirror housings were
+  8% of the painted front view and failed PFX-M04.
+
+| gate | v6 result |
+|---|---|
+| outline vs v1 | side/front/top below 0.90 as v5: WAIVED by Edgar ("Keep taller cab, waive outline") |
+| smooth paint skin | master, LOD0, Low: 0 creases off the declared lines |
+| overlap / orphan | PASS (no part cuts into the body or floats) |
+| triangles | master 133.6k; LOD0 under 100k PASS; Low 75k |
+| self-review | only the known VG01 height and VG06 no interior remain; length within 2% |
+| car-game accessory_fit (local, uncommitted) | ALL PASSED |
+
+Pictures: `monster_v6_before_after.jpg` (the Models page, v5 left, v6 right: straight on and front three-quarter, wide and close).

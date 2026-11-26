@@ -80,8 +80,17 @@
   {
    "version": "v5",
    "glb": "host/public/models/data/ccc_monster_v5.glb",
-   "review": "pending",
+   "review": "grille too small; wide flat green band below it and around the lights looks like a toy",
    "outline_waiver": "Edgar 2026-11-26: Keep taller cab, waive outline",
+   "lessons": [
+    "L-MT7"
+   ],
+   "edgar": "The grille is too small, and the wide, flat green band below it and around the lights makes the front look like a toy. Rebuild that area to match the reference."
+  },
+  {
+   "version": "v6",
+   "glb": "host/public/models/data/ccc_monster_v6.glb",
+   "review": "pending",
    "lessons": []
   }
  ],

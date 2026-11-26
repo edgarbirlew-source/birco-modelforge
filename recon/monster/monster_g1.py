@@ -86,6 +86,7 @@ mat('mirror_glass', (170, 180, 190), 1.0, 0.03)
 mat('mech_bed_liner_satin', (44, 44, 46), 0.0, 0.8)     # spray-in bed liner: never takes paint (not a body panel)
 mat('mech_cage_satin', (44, 44, 46), 0.0, 0.6)          # roll cage tubes: chassis, never paint
 mat('mech_flare_satin', (44, 44, 46), 0.0, 0.6)         # bolt-on black plastic fender flares, never paint
+mat('mech_mirror_satin', (44, 44, 46), 0.0, 0.6)        # v6: bolt-on truck mirrors (foot, arms, housing) are hardware like the flares, never paint
 mat('lamp_pod_housing', (44, 44, 46), 0.0, 0.6)         # driving lamp bodies are part of the lamps
 
 AR = lambda y: S['arch_r'] if y > 0 else S['arch_r_rear']
@@ -486,40 +487,58 @@ def kit_on_face(P, x, z, out, y_from=4.0, sink=0.0):
 
 
 def build_front():
-    """square-body front: chrome-framed egg-crate grille between rectangular composite headlamps (two reflector bowls each under
-    a fluted clear lens), amber park/turn lamps under the headlamps; all from the shared lamp kit (recon/kit/lampkit.py)"""
+    """lifted-90s-Ford front (Edgar's reference photos, 2026-11-26 v6): a big chrome-surround grille, 3 x 3 openings with deep
+    argent bars set back behind the surround lip, filling the face from just under the hood edge down to the bumper; tall
+    composite headlamps right against it, each with its amber park/turn lamp under it in one shared chrome housing. Below them
+    the chrome bumper (build_bumpers) runs straight across, so no painted band is left between the lamps and the bumper.
+    v4/v5 had a 0.84 x 0.29 m grille and 0.25 x 0.175 m lamps floating in a 0.67 m tall green face."""
     out = {}
-    kit_on_face(LK.egg_crate_grille(0.84, 0.29, 0.018, 0.026, rows=2, cols=6, q=Q), 0.0, 1.645, out)
+    gw, gh, gz = 0.88, 0.35, 1.682                     # grille opening; surround 2.8 cm round it: x +-0.468, z 1.479 to 1.885 (hood line 1.895)
+    kit_on_face(LK.egg_crate_grille(gw, gh, 0.016, 0.028, rows=3, cols=3, depth=0.075, bar=0.030, recess=0.022, q=Q), 0.0, gz, out)
+    lw, hx = 0.29, 0.660                               # composite lamp width and centre (housing x 0.479 to 0.841: 1 cm off the grille, inside the corner turn)
+    hz, hh, tz, th = 1.752, 0.20, 1.560, 0.090         # headlamp z 1.632-1.872 with bezel, amber 1.506-1.614
     for s in (1, -1):
-        kit_on_face(LK.rect_headlamp(0.25, 0.175, 0.016, cells=2, q=Q), s * 0.635, 1.70, out)
-        kit_on_face(LK.turn_lamp(0.21, 0.055, q=Q), s * 0.635, 1.535, out)
+        kit_on_face(LK.rect_headlamp(lw, hh, 0.016, cells=2, stand=0.046, q=Q), s * hx, hz, out)
+        kit_on_face(LK.turn_lamp(lw, th, stand=0.040, q=Q), s * hx, tz, out)
+        # the shared chrome housing round headlamp and park lamp: one fitted unit, its sides standing 5 cm off the face
+        zc, hc = (hz + hh / 2 + 0.020 + tz - th / 2 - 0.009) / 2, (hz + hh / 2 + 0.020) - (tz - th / 2 - 0.009)
+        kit_on_face({'lamp_head_bezel': [LK.frame_ring(lw + 0.040, hc, 0.020, [(0.016, -0.003), (0.016, 0.050), (0.010, 0.056),
+                                                                                (0.002, 0.052), (0.0, 0.040)], 5)]}, s * hx, zc, out)
     return out
 
 
 def build_bumpers():
-    """pressed chrome front bumper (C-channel, swage lines, wrapped ends) on brackets to the frame rails; rear bumper and step"""
-    yF = S['nose'] + 0.105; yR = S['bed'][1] - 0.045
-    fb = LK.channel_bumper(0.81, 0.17, wrap=0.12, wrap_r=0.06, depth=0.08, q=Q)['bumper_front'][0]
-    fb = (fb[0] + [0, yF, 1.185], fb[1])          # 1 cm clear of the nose skin
+    """pressed chrome front bumper (C-channel, swage lines, wrapped ends) on brackets to the frame rails; rear bumper and step.
+    v6: 22 cm tall with its top just under the grille surround and the lamp housings (the reference trucks' bumper sits right
+    under the grille), so the old green band below the lamps is gone; brackets taller to reach it"""
+    yF = S['nose'] + 0.118; yR = S['bed'][1] - 0.045        # v6: 1.3 cm further out, clear of the nose's lower lip now it is level with it
+    fb = LK.channel_bumper(0.81, 0.22, wrap=0.06, wrap_r=0.06, depth=0.08, q=Q)['bumper_front'][0]   # v6: short wraps, now level with the body they stop 4.5 cm ahead of it
+    fb = (fb[0] + [0, yF, 1.358], fb[1])          # top lip 1.474, bottom 1.242
     rb = rbox((0, yR, 1.18), (1.62, 0.08, 0.15), 0.03, 6)
     step = rbox((0, yR, 1.262), (0.50, 0.07, 0.012), 0.004, 4)
     br = []
     for x in (-0.47, 0.47):
-        br.append(rbox((x, (2.24 + yF - 0.08) / 2, 1.10), (0.07, yF - 0.08 - 2.24 + 0.02, 0.07), 0.01, 3))
+        br.append(rbox((x, (2.24 + yF - 0.08) / 2, 1.15), (0.07, yF - 0.08 - 2.24 + 0.02, 0.18), 0.01, 3))      # up to the bumper's bottom lip, under the body
         br.append(rbox((x, (-2.32 + yR) / 2, 1.10), (0.07, -2.32 - yR + 0.02, 0.07), 0.01, 3))
     return fb, rb, merge(*br), step
 
 
 def build_pods():
-    """four round driving lamps on posts on the front bumper (they sat on the roof of the old truck): kit round lamps"""
-    yF = S['nose'] + 0.10; out = {}
+    """four round driving lamps bolted to the face of the front bumper (they sat on the roof of the old truck): kit round lamps,
+    each on a base plate, a short stub and a U-bracket with its pivot bolts. v6: moved down off the old green band"""
+    yF = S['nose'] + 0.118 + 0.006; out = {}; z = 1.358; R = 0.068; dp = 0.046
     for x in (-0.62, -0.36, 0.36, 0.62):
-        P = LK.round_lamp(0.072, depth=0.075, q=Q)
+        P = LK.round_lamp(R, depth=dp, q=Q); yl = yF + 0.015 + dp            # lamp front; its housing back 1.5 cm off the bumper face (keeps the truck within 2% of its length)
         for k, vfs in P.items():
-            for V, F in vfs: out.setdefault(k, []).append((np.asarray(V) + [x, yF, 1.40], F))
-        post = tube([(x, yF - 0.045, 1.265), (x, yF - 0.045, 1.34)], 0.012, 8)
-        ear = LK.box((x, yF - 0.045, 1.335), (0.05, 0.025, 0.016))
-        out.setdefault('lamp_drive_housing', []).extend([post, ear])
+            for V, F in vfs: out.setdefault(k, []).append((np.asarray(V) + [x, yl, z], F))
+        yy = yl - 0.3 * dp; zb = z - R - 0.012                                 # yoke plane through the housing's widest part
+        plate = rbox((x, yF + 0.002, zb), (0.07, 0.012, 0.05), 0.004, 3)    # bolted to the bumper face
+        stub = tube([(x, yF + 0.004, zb), (x, yy, zb)], 0.012, 8)
+        yoke = [LK.box((x, yy, zb), (2 * R + 0.044, 0.022, 0.012))]                       # U-bracket under the lamp
+        for sx in (-1, 1):
+            yoke.append(LK.box((x + sx * (R + 0.016), yy, (zb + z) / 2), (0.010, 0.022, z - zb + 0.012)))
+            yoke.append(tube([(x + sx * (R + 0.024), yy, z), (x + sx * (R - 0.006), yy, z)], 0.008, 8))   # pivot bolt into the housing
+        out.setdefault('lamp_drive_housing', []).extend([plate, stub] + yoke)
     return out
 
 
@@ -915,7 +934,7 @@ add('shut_lines', build_shut_lines(), 'satin_black', body)
 add('door_handles', build_handles(), 'satin_black', body)
 for s, mparts, mg in build_mirrors():
     nm = 'mirror_r' if s > 0 else 'mirror_l'
-    add(nm, merge(*mparts), 'satin_black', body)      # foot, arms and housing as one part (they overlap where they join)
+    add(nm, merge(*mparts), 'mech_mirror_satin', body)      # foot, arms and housing as one part (they overlap where they join)
     add(nm + '_glass', mg, 'mirror_glass', body)
 LK.materials(master=False)   # see-through by blended alpha only: tools/models_check.py blocks KHR_materials_transmission (the game does not load it)
 mat('bumper_chrome', (228, 231, 236), 1.0, 0.26)   # satin-bright chrome, no AO: a mirror bumper under the nose read black on the Models page

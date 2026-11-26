@@ -190,21 +190,21 @@ def tail_lamp(w, h, r=0.016, cells=2, rev_h=0.0, bezel=0.010, stand=0.017, q=1.0
 
 
 # ------------------------------------------------------------------ grille
-def egg_crate_grille(w, h, r=0.02, surround=0.028, rows=2, cols=6, depth=0.052, bar=0.018, q=1.0):
+def egg_crate_grille(w, h, r=0.02, surround=0.028, rows=2, cols=6, depth=0.052, bar=0.018, recess=0.0, q=1.0):
     """chrome surround standing proud, black back, crate of argent bars with depth (rows x cols openings) and a wider
-    chrome centre bar"""
+    chrome centre bar. recess sets the bar fronts back behind the surround lip, so the opening reads as a recess."""
     nc = 5 if q >= 0.8 else 4; P = {}; t = depth
     add_to(P, 'grille_surround', frame_ring(w, h, r, [(surround, -0.003), (surround, t), (surround - 0.006, t + 0.010),
                                                      (0.006, t + 0.010), (0.0, t + 0.002), (0.0, 0.002)], nc))
     add_to(P, 'grille', lens_grid(w + 0.004, h + 0.004, r, 0.005, 6, 4, dome=0))
     bars = []
     for i in range(1, rows):
-        z = -h / 2 + h * i / rows; bars.append(box((0, t / 2, z), (w, t, bar)))
+        z = -h / 2 + h * i / rows; bars.append(box((0, (t - recess) / 2, z), (w, t - recess, bar)))
     for j in range(1, cols):
-        x = -w / 2 + w * j / cols; bars.append(box((x, t / 2, 0), (bar, t, h)))
+        x = -w / 2 + w * j / cols; bars.append(box((x, (t - recess) / 2, 0), (bar, t - recess, h)))
     add_to(P, 'grille_bars', merge(*bars))
     if rows % 2 == 0:
-        add_to(P, 'grille_centre_bar', box((0, t + 0.004, 0), (w, 0.012, bar * 1.6)))
+        add_to(P, 'grille_centre_bar', box((0, t - recess + 0.004, 0), (w, 0.012, bar * 1.6)))
     return P
 
 

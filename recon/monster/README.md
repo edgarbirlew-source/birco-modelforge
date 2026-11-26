@@ -19,9 +19,9 @@ roof light bar seat (car-game test/accessory_fit.js). Four driving lamps stand o
 
 | use | command | triangles |
 |---|---|---|
-| Workbench master (ccc_monster_v5.glb) | `python3 monster_g1.py out.glb` | 131,870 |
-| game LOD0 (not shipped yet) | `python3 monster_g1.py out.glb --q=0.5 --qbody=1` | 97,769 |
-| game Low / far rivals (not shipped yet) | `python3 monster_g1.py out.glb --q=0.45 --qbody=0.7` | 73,571 |
+| Workbench master (ccc_monster_v6.glb) | `python3 monster_g1.py out.glb` | 133,614 |
+| game LOD0 (not shipped yet) | `python3 monster_g1.py out.glb --q=0.5 --qbody=1` | 99,257 |
+| game Low / far rivals (not shipped yet) | `python3 monster_g1.py out.glb --q=0.45 --qbody=0.7` | 75,027 |
 
 `--q` samples wheels, glass, chassis and small parts less densely; `--qbody` keeps the body skin at full density (lower body
 density brings back facet creases at the A-pillar feet). Same script, same placements. A rebuild is byte-identical.
@@ -49,6 +49,12 @@ crease to the window); the nose end-round uses `inplane=True` for a square nose.
 roof cap (`cap_grid`) from the pillar corners, so pillars are even strips and corners line up. Crisp edges are declared: the build
 writes `OUT.features.json` (roof edge, A-pillar corner, cab-back and nose outlines, shoulder and sill corners) and the smooth gate
 allows folds up to 40 degrees only along them. Pass it with `MF_FEATURES=OUT.features.json`.
+
+## Front end (v6, Edgar 2026-11-26)
+
+On a monster truck the nose face is 0.67 m tall: size the grille, lamps and bumper to fill it (big grille between the lamps,
+headlamp and amber lamp in one housing, the bumper top just under them), so no flat painted band is left. `egg_crate_grille`
+takes `recess` to set the bars back behind the surround lip. Round lights stand on the bumper face on plates, stubs and U-yokes.
 
 Gates: `MF_FEATURES=out.features.json MF_SEAMS=engine/fuse/integrity_seams_monster.json python3 recon/sedan/gates.py NEW.glb host/public/models/data/ccc_monster.glb OUT.json`.
 Evidence: evidence/monster_g1.
