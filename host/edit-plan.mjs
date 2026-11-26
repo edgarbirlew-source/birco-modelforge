@@ -2,6 +2,7 @@
    Deterministic, no paid model call. Every clause ends up either as a step that ran (with measured numbers)
    or as a specific note saying why it was not done. */
 import { readGLB, writeGLB, OPS, checks, bbox, sha, EditError, islandsOf } from './edit-engine.mjs';
+import { finishOf, FINISH_RE, FINISHES, gltfWithLook } from './public/mf-look.mjs'; // the same finishes as the tap-a-part panel
 
 const COLORS = { red: [0.6, 0.02, 0.02], 'candy red': [0.55, 0.01, 0.02], maroon: [0.25, 0.01, 0.02], burgundy: [0.25, 0.01, 0.04], orange: [0.9, 0.25, 0.01], 'gulf orange': [0.95, 0.35, 0.05],
   yellow: [0.9, 0.7, 0.02], gold: [0.75, 0.52, 0.12], green: [0.03, 0.3, 0.06], 'lime green': [0.3, 0.75, 0.03], 'dark green': [0.01, 0.12, 0.03], teal: [0.0, 0.3, 0.3], turquoise: [0.05, 0.55, 0.5],
@@ -185,7 +186,7 @@ const DARK_RE = /\b(darker|tint(?:ed)? (?:it|them|more)|more tint|limo|privacy|t
 const MATTE_RE = /\b(matte|satin|less (?:shiny|glossy|reflective)|too (?:shiny|glossy|reflective))\b|\b(?:make|turn)\b[^.,;]{0,40}\bdull(?:er)?\b/i;
 const GLOSS_RE = /\b(glossy|gloss|shinier|shiny|more shine|polished|dull|not shiny|too matte|flat[- ]looking|lifeless)\b/i;
 const LOOK_LIKE_RE = /\b(?:look|looks|looking)\s+(?:just\s+)?like\b|\bsame (?:look|glass|finish|material|colou?r) as\b/i;
-const LOOK_RE = new RegExp([CLEAR_RE, DARK_RE, MATTE_RE, GLOSS_RE, LOOK_LIKE_RE].map(r => r.source).join('|'), 'i');
+const LOOK_RE = new RegExp([CLEAR_RE, DARK_RE, MATTE_RE, GLOSS_RE, LOOK_LIKE_RE, FINISH_RE].map(r => r.source).join('|'), 'i');
 const LIKE_RE = /\b(?:just )?(?:like|same as|the same as|to match|matching)\s+(?:the\s+|its\s+|my\s+)?([a-z ]{2,40}?)(?=[,.;!?]|$|\s+(?:and|but|so|then|do|are|is)\b)/i;
 const isGlass = (doc, pt, q) => /glass|window|windshield|windscreen|lens/i.test(doc.json.materials?.[q.material]?.name || '') || /glass|window/i.test(pt.name) || (doc.json.materials?.[q.material]?.pbrMetallicRoughness?.baseColorFactor?.[3] ?? 1) < 1 || doc.json.materials?.[q.material]?.alphaMode === 'BLEND';
 const LOOK_KEYS = m => JSON.stringify([m.alphaMode || 'OPAQUE', (m.pbrMetallicRoughness?.baseColorFactor || [1, 1, 1, 1]).map(v => +v.toFixed(3)), +(m.pbrMetallicRoughness?.roughnessFactor ?? 1).toFixed(3), +(m.pbrMetallicRoughness?.metallicFactor ?? 1).toFixed(3)]);
@@ -211,7 +212,7 @@ const INTENTS = [
 const SIZE = { scale: { small: 0.05, medium: 0.1, large: 0.2 }, chop: { small: 0.06, medium: 0.12, large: 0.2 }, taper: { small: 0.06, medium: 0.12, large: 0.2 }, rake: { small: 0.05, medium: 0.09, large: 0.15 }, round: { small: 0.05, medium: 0.08, large: 0.14 }, move: { small: 0.02, medium: 0.05, large: 0.12 } };
 const SUBJECT_RE = new RegExp("\\s(?=(?:the\\s+|my\\s+|its\\s+|his\\s+)?(?:(?:left|right|driver'?s?|passenger'?s?|front|rear|back|side)\\s+)*(?:" + Object.keys(PART_WORDS).sort((a, b) => b.length - a.length).map(w => w.replace(' ', '\\s+')).join('|') + ")\\s+(?:is|are|isn'?t|aren'?t|looks?|needs?|should|seems?|has|have|keeps?|doesn'?t|don'?t|sticks?|sits?|was|were|hangs?|floats?)\\b)", 'i');
 const acts0 = clause => INTENTS.filter(([k, re]) => re.test(clause)).map(([k]) => k);
-export const CAN_DO = 'make glass see-through or darker, make a finish glossy or matte, resize (wider, taller, longer, a %, or cm/inches), move parts, square up a windshield or window, attach a floating mirror or part, chop or lower a roof, taper boxy sides, slope a back or windshield, round flat tops, blend a part into the body under it, smooth lumps or wrinkles, change paint colour, remove a part, and close an open seam';
+export const CAN_DO = 'make glass see-through or darker, make a finish glossy or matte, or chrome, brushed metal, rubber or tinted film, resize (wider, taller, longer, a %, or cm/inches), move parts, square up a windshield or window, attach a floating mirror or part, chop or lower a roof, taper boxy sides, slope a back or windshield, round flat tops, blend a part into the body under it, smooth lumps or wrinkles, change paint colour, remove a part, and close an open seam';
 
 export function plan(text, doc) {
   // "too X" means "make it the opposite of X"
@@ -240,13 +241,13 @@ export function plan(text, doc) {
       const find = txt => { const n = partsIn(txt, doc); if (n.parts.length) return { parts: n.parts, feats: [] }; const f = n.unknown.map(w => featureOf(w, txt, doc, whole)).filter(Boolean); return f.length ? { parts: [], feats: f } : null; };
       let tgt = find(body); if (!tgt && /\b(it|its|them|this|that|they)\b/i.test(clause)) tgt = lastFeats ? { parts: [], feats: lastFeats } : lastParts ? { parts: lastParts, feats: [] } : null;
       const ref = likeM ? find(likeM[1]) : null;
-      const onlyLike = ![CLEAR_RE, DARK_RE, MATTE_RE, GLOSS_RE].some(r => r.test(clause));
+      const onlyLike = ![CLEAR_RE, DARK_RE, MATTE_RE, GLOSS_RE, FINISH_RE].some(r => r.test(clause));
       if (onlyLike && (!ref || /\bcamper|tacked on|stuck on|bolted on|sits? on top|box\b/i.test(clause))) { acts.splice(acts.indexOf('look'), 1); }
       else {
       if (!tgt) skipped.push({ text: clause, reason: `I could not tell which part should change its look. Name it, for example “the windshield is too dark”.` });
       else { steps.push({ op: 'look', clause, label: tgt.parts.length ? tgt.parts.map(p => p.name).join(', ') : tgt.feats.map(f => f.label).join(' and '), parts: tgt.parts.length ? tgt.parts : [...new Set(tgt.feats.flatMap(f => f.parts))], target: tgt, ref, refWords: likeM?.[1] || null }); if (tgt.parts.length) { lastParts = tgt.parts; lastFeats = null; } else { lastFeats = tgt.feats; lastParts = null; } }
       acts.splice(acts.indexOf('look'), 1);
-      if (acts.includes('paint') && !COLOR_RE.test(clause)) acts.splice(acts.indexOf('paint'), 1); // "the paint is too shiny" is about the finish, not a colour
+      if (acts.includes('paint') && (!COLOR_RE.test(clause) || finishOf(clause) && !COLOR_RE.test(clause.replace(FINISH_RE, ' ')))) acts.splice(acts.indexOf('paint'), 1); // "the paint is too shiny" / "make the mirror chrome" are about the finish, not a colour
       if (!acts.length) continue;
       }
       if (!acts.length) { skipped.push({ text: clause, reason: 'I could not tell what change you want here. I can ' + CAN_DO + '.' }); continue; }
@@ -335,12 +336,22 @@ function lookStep(s, doc, ctx, protect, done, notDone) {
     if (pick && pick[1].material != null) { refMat = mats[pick[1].material]; same = prims.every(([, q]) => q.material != null && LOOK_KEYS(mats[q.material]) === LOOK_KEYS(refMat)); } }
   const label = s.target.parts.length ? [...new Set(prims.map(([pt]) => pt.name))].join(', ') : s.label;
   let kind = CLEAR_RE.test(s.clause) ? 'clear' : DARK_RE.test(s.clause) ? 'dark' : MATTE_RE.test(s.clause) ? 'matte' : GLOSS_RE.test(s.clause) ? 'gloss' : null;
+  const fin = finishOf(s.clause); if (fin) kind = 'finish';   // chrome, brushed metal, rubber, tinted film...: the panel's presets
+  if (kind === 'finish') {
+    if (/^(chrome|metal)$/.test(fin) && !/\b(tyres?|tires?|rubber)\b/i.test(s.clause) && prims.some(([, q]) => !/rubber|tyre|tire/i.test(mats[q.material]?.name || ''))) prims = prims.filter(([, q]) => !/rubber|tyre|tire/i.test(mats[q.material]?.name || '')); // "chrome wheels" = the rims, not the tyres
+    const has = q => { const m = mats[q.material]; if (!m) return false; const a = gltfWithLook(m, { finish: fin }).pbrMetallicRoughness, b = m.pbrMetallicRoughness || {}; return Math.abs((b.metallicFactor ?? 1) - a.metallicFactor) < 0.05 && Math.abs((b.roughnessFactor ?? 1) - a.roughnessFactor) < 0.05 && (b.baseColorFactor || [1, 1, 1, 1]).every((v, i) => Math.abs(v - a.baseColorFactor[i]) < 0.08); };
+    const already = prims.filter(([, q]) => has(q)); prims = prims.filter(([, q]) => !has(q));
+    if (!prims.length) { notDone.push({ step: LABEL.look, text: s.clause, reason: `Not changed: ${label} ${already.length > 1 ? 'are' : 'is'} already ${FINISHES[fin].label.toLowerCase()}.` }); return; }
+  }
   if (refMat && !same) kind = 'copy';
   if (!kind && same) { notDone.push({ step: LABEL.look, text: s.clause, reason: `Not changed: ${label} already uses the same material as ${refName} (same colour, see-through amount and shine). If it still looks different, say how, for example “make the windshield see-through”.` }); return; }
   if (!kind) { notDone.push({ step: LABEL.look, text: s.clause, reason: 'Say how it should look: see-through, darker, glossier or more matte, or “like” another part.' }); return; }
   const pct = v => Math.round(v * 100) + '%';
   const apply = (m, was) => { const pbr = m.pbrMetallicRoughness, c = pbr.baseColorFactor || [1, 1, 1, 1], a0 = c[3] ?? 1;
     if (kind === 'copy') { const r = refMat.pbrMetallicRoughness || {}; pbr.baseColorFactor = (r.baseColorFactor || [1, 1, 1, 1]).slice(); if (r.roughnessFactor != null) pbr.roughnessFactor = r.roughnessFactor; if (r.metallicFactor != null) pbr.metallicFactor = r.metallicFactor; if (refMat.alphaMode) m.alphaMode = refMat.alphaMode; else delete m.alphaMode; if (refMat.doubleSided) m.doubleSided = true; return `${was} now looks the same as ${refName} (colour, see-through amount and shine copied)`; }
+    if (kind === 'finish') { const nm = gltfWithLook(m, { finish: fin }); m.pbrMetallicRoughness = nm.pbrMetallicRoughness; if (nm.alphaMode) m.alphaMode = nm.alphaMode; else delete m.alphaMode; if (nm.doubleSided) m.doubleSided = true; if (nm.extensions) m.extensions = nm.extensions; else delete m.extensions;
+      if (nm.extensions?.KHR_materials_clearcoat) doc.json.extensionsUsed = [...new Set([...(doc.json.extensionsUsed || []), 'KHR_materials_clearcoat'])];
+      return `${was} is now ${FINISHES[fin].label.toLowerCase()}`; }
     if (kind === 'clear' && glass) { const a = Math.min(a0, 0.32), light = c.slice(0, 3).map(v => Math.max(v, 0.1)); pbr.baseColorFactor = [...light, a]; m.alphaMode = 'BLEND'; m.doubleSided = true; pbr.roughnessFactor = Math.min(pbr.roughnessFactor ?? 0.05, 0.05); pbr.metallicFactor = 0; return `${was} is now see-through: light tint, about ${pct(1 - a)} of the light passes through (was ${pct(1 - a0)})`; }
     if (kind === 'dark' && glass) { const a = Math.max(a0 < 1 ? a0 + 0.25 : 0.7, 0.6); pbr.baseColorFactor = [...c.slice(0, 3).map(v => v * 0.5), Math.min(0.9, a)]; m.alphaMode = 'BLEND'; m.doubleSided = true; return `${was} is now darker tinted: about ${pct(1 - Math.min(0.9, a))} of the light passes through`; }
     if (kind === 'clear') { pbr.baseColorFactor = [...c.slice(0, 3).map(v => Math.min(1, v * 1.8 + 0.02)), a0]; return `${was} is now lighter (colour about 1.8× brighter)`; }

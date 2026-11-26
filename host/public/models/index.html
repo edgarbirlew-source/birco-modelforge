@@ -51,6 +51,7 @@ textarea{min-height:60px}
   <div id="view"><span id="badge">Pick a model</span><div id="loading" hidden>Loading…</div></div>
   <div id="mfc-slot" class="mfc-panel" hidden></div>
   <div class="row" id="moves" hidden></div>
+  <div id="mfp-slot"></div>
   <div id="details"></div>
 </div>
 
@@ -95,6 +96,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { PartLooks } from '/mf-parts.js?v=20261126';
 window.__mfStep = 'imports loaded';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 // lists always revalidate: before 2026-11-23 they were cached for a day, and a phone kept an old library.json without categories, which stopped this page
@@ -129,6 +131,8 @@ function frame(obj) {
 }
 window.__mfView = { camera: cam, controls: ctl, baseAspect: 4 / 3, reset: () => shown && frame(shown) }; // phone controls (mf-mobile.js)
 window.__mfview = { camera: cam, controls: ctl };
+// tap a part (or pick it in All parts) to change its colour, finish, see-through, tint or hide it; saved as a look, never a shape change
+const looks = new PartLooks({ canvas: R.domElement, camera: cam, controls: ctl, mount: $('mfp-slot'), pinEl: $('view') }); window.__mfLooks = looks;
 function size() { const w = view.clientWidth, h = view.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 new ResizeObserver(size).observe(view); size();
 (function loop() { const dt = clock.getDelta(); if (mixer) mixer.update(dt); ctl.update(); R.render(scene, cam); requestAnimationFrame(loop); })();
@@ -168,7 +172,7 @@ async function show(item) {
     const back=document.createElement('button');back.type='button';back.textContent='Show before';back.onclick=()=>show(item.previewBase);
     $('details').prepend(back);
   }
-  if (!item.glb) { if (shown) scene.remove(shown); shown = null; $('moves').hidden = true; return; }
+  if (!item.glb) { if (shown) scene.remove(shown); shown = null; $('moves').hidden = true; looks.detach(); return; }
   $('loading').hidden = false; $('loading').textContent = 'Loading ' + item.title + '…';
   try {
     const g = await loadModel(item.glb); if (sel !== item) return;
@@ -181,7 +185,9 @@ async function show(item) {
       playMove(g, g.animations.some(a => a.name === 'idle') ? 'idle' : g.animations[0].name);
     } else moves.hidden = true;
     frame(shown); $('loading').hidden = true;
-    if (src && g.sourceSHA) window.mfCorrections?.set({source:src,id:src==='generated'?item.key.slice(4):item.key,title:item.title,sha256:g.sourceSHA});
+    const asset = src && g.sourceSHA ? {source:src,id:src==='generated'?item.key.slice(4):item.key,title:item.title,sha256:g.sourceSHA} : null;
+    if (asset) window.mfCorrections?.set(asset);
+    looks.attach(g.scene, g, asset, { readOnly: ARCHIVE ? 'Archived models are view-only: you can try looks here, but they are not saved. Open a library model to save a look.' : item.previewBase ? 'This is an edited copy that is not accepted yet, so looks cannot be saved on it. Accept it as a version first, or Show before.' : '' });
   } catch (e) { $('loading').textContent = e.message; }
 }
 window.addEventListener('mf:show-preview',e=>{

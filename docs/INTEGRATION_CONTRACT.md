@@ -21,6 +21,14 @@ ModelForge owns modeling workflows, masters, versions, validation and export. Th
 - **Defect report** (game → ModelForge): GitHub issue labelled `defect` with asset id, version, game commit, screenshot, steps. ModelForge records it as a `birco-correction/1` and answers with a new version; the game never patches the GLB.
 - **Compatibility**: minor versions keep socket names and dimensions within tolerance; breaking changes bump the major version and the game updates its pin in its own PR.
 
+## 4a. Part looks and colour options (2026-11-26)
+- Owners change a part's look in ModelForge by tapping it (Models page, Workbench): colour, finish (paint, gloss, satin, matte, chrome, brushed metal, clear glass, tinted film, mirror lens, rubber), see-through, tint, shine, metal, show/hide. One-piece models get **areas** (triangle sets picked by colour and shape around a tap).
+- A look is stored apart from geometry as an append-only appearance version (`modelforge-appearance/1`); it never changes positions, normals, UVs, skins or the geometry hash. Part keys are `n<node>.p<primitive>`.
+- The game reads looks in one of two ways, both signed-in GETs:
+  - `/api/appearance/options?source=library&modelId=<id>`: every saved look as a colour option, keyed by **node name** (`mirror`, `body_shell#1` for the second primitive), with glTF `baseColorFactor`, `metallicFactor`, `roughnessFactor`, `alphaMode`. Option 0 is the shipped look. Parts not listed keep their shipped material.
+  - `/api/appearance/glb?source=library&modelId=<id>[&version=n]`: the GLB with the look written into its materials (areas become extra primitives reusing the same vertex data). Use this when a look has areas.
+- The game's own paint shop keeps working on the shipped GLB; adopting these options is a game-side change through the game's PR process.
+
 ## 5. Open items
 - The game loader (`src/glb.js`) validates whole vehicles (wheel detection). A component-preview path (load one GLB at a given socket on an existing vehicle) is needed for fender test item 9. This is a game-side change, done by a game thread through its own PR process (`tools/merge-pr.sh`), not by ModelForge.
 - Same-camera parity test (gate F): a shared camera file `{position, target, fov}` read by both Studio and a game test.
