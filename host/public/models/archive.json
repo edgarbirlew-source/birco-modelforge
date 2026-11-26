@@ -620,6 +620,15 @@
    "from": "Models",
    "why": "Replaced by v4 on 2026-11-26 after Edgar's note (\"front of truck and lighting detail is a 4\"): real lamp assemblies, egg-crate grille, pressed chrome bumper, square nose, full door lines. Kept for rollback.",
    "glb": "/models/data/ccc_monster_v3.glb"
+  },
+  {
+   "id": "ccc_monster_v4",
+   "title": "Monster Truck v4 (low cab)",
+   "note": "procedural Blender build, sha256 f5796861...; real lamp kit and grille, but cab 8.5 cm too low and stepped windshield corners",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v5 on 2026-11-26 after Edgar's note (\"Truck is still not crisp ... cab is too short/low ... windshield has some line up issues\"): taller cab, even A-pillar, crisper declared edges. Kept for rollback.",
+   "glb": "/models/data/ccc_monster_v4.glb"
   }
  ]
 }

@@ -19,9 +19,9 @@ roof light bar seat (car-game test/accessory_fit.js). Four driving lamps stand o
 
 | use | command | triangles |
 |---|---|---|
-| Workbench master (ccc_monster_v4.glb) | `python3 monster_g1.py out.glb` | 133,590 |
-| game LOD0 (not shipped yet) | `python3 monster_g1.py out.glb --q=0.5 --qbody=1` | 99,466 |
-| game Low / far rivals (not shipped yet) | `python3 monster_g1.py out.glb --q=0.45 --qbody=0.7` | 74,622 |
+| Workbench master (ccc_monster_v5.glb) | `python3 monster_g1.py out.glb` | 131,870 |
+| game LOD0 (not shipped yet) | `python3 monster_g1.py out.glb --q=0.5 --qbody=1` | 97,769 |
+| game Low / far rivals (not shipped yet) | `python3 monster_g1.py out.glb --q=0.45 --qbody=0.7` | 73,571 |
 
 `--q` samples wheels, glass, chassis and small parts less densely; `--qbody` keeps the body skin at full density (lower body
 density brings back facet creases at the A-pillar feet). Same script, same placements. A rebuild is byte-identical.
@@ -43,5 +43,12 @@ in a local frame (x across, y out of the body, z up) that `place()` puts on a ra
 see-through (blended alpha; master=True adds transmission, which tools/models_check.py blocks for library models). Door lines use `section_line` (the analytic body section, so they ride over the
 crease to the window); the nose end-round uses `inplane=True` for a square nose.
 
-Gates: `MF_SEAMS=engine/fuse/integrity_seams_monster.json python3 recon/sedan/gates.py NEW.glb host/public/models/data/ccc_monster.glb OUT.json`.
+## Taller cab, glass line-up, declared crisp edges (v5, Edgar 2026-11-26)
+
+`roof_full` 0.47 (cab 8.5 cm taller). Glass and surrounds are placed by arc length along the wall (`side_glass_grid`) and the
+roof cap (`cap_grid`) from the pillar corners, so pillars are even strips and corners line up. Crisp edges are declared: the build
+writes `OUT.features.json` (roof edge, A-pillar corner, cab-back and nose outlines, shoulder and sill corners) and the smooth gate
+allows folds up to 40 degrees only along them. Pass it with `MF_FEATURES=OUT.features.json`.
+
+Gates: `MF_FEATURES=out.features.json MF_SEAMS=engine/fuse/integrity_seams_monster.json python3 recon/sedan/gates.py NEW.glb host/public/models/data/ccc_monster.glb OUT.json`.
 Evidence: evidence/monster_g1.

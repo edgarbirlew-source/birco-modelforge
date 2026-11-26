@@ -483,6 +483,22 @@
    "passes_on": [
     "ccc_hotrod v4 (closed outlines)"
    ]
+  },
+  {
+   "id": "L-MT6",
+   "vehicle": "ccc_monster v4",
+   "date": "2026-11-26",
+   "by": "Edgar",
+   "words": "Truck is still not crisp. The seem lines are fixed but still doesn't look crisp enough. Also can is too short/low. Also windshield has some line up issues",
+   "cause": "roof edge, pillar and cab-back corners rolled on 4-6 cm radii (superellipse exponent 20, cab back 6 cm); greenhouse only 0.385 m above the belt; windshield and door glass edges set as fractions of the wall, so the A-pillar tapered and the windshield corner stepped",
+   "gates": [
+    "smooth (recon/sedan/gates.py MF_FEATURES: folds only on declared feature lines)"
+   ],
+   "build_rule": "realism.build.edges, realism.build.glass, realism.build.proportion",
+   "caught_on": [],
+   "passes_on": [
+    "ccc_monster v5"
+   ]
   }
  ],
  "still_manual": [

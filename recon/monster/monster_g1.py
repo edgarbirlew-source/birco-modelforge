@@ -47,15 +47,15 @@ S = dict(
     ZB=[(2.40, 1.30), (2.37, 1.28), (2.30, 1.255), (2.10, 1.245), (1.00, 1.235), (-0.08, 1.235), (-0.22, 1.238), (-0.25, 1.24)],
     HW=[(2.373, 0.862), (2.343, 0.868), (2.31, 0.873), (2.25, 0.877), (2.10, 0.879), (1.00, 0.88), (-0.13, 0.88), (-0.22, 0.88), (-0.25, 0.88)],
     # greenhouse height above the shoulder: windshield from the cowl (0.98) to the roof, near-upright backlight at the cab back
-    HC=[(1.20, 0.0), (1.03, 0.0), (1.00, 0.002), (0.96, 0.013), (0.92, 0.037), (0.86, 0.083), (0.78, 0.152), (0.70, 0.221), (0.62, 0.285), (0.55, 0.331),
-        (0.48, 0.361), (0.40, 0.373), (0.27, 0.38), (0.15, 0.385), (0.09, 0.381), (0.00, 0.375), (-0.08, 0.368), (-0.16, 0.359),
-        (-0.22, 0.35), (-0.24, 0.34), (-0.27, 0.002), (-0.28, 0.0)],    # cab back: the greenhouse runs to the end, the end plate is the back panel
-    gh_inset=0.10, tumble=0.18, roof_full=0.385,
-    NT=20.0, NB=14.0, ZC=0.5,
+    HC=[(1.20, 0.0), (1.03, 0.0), (1.00, 0.002), (0.96, 0.016), (0.92, 0.045), (0.86, 0.101), (0.78, 0.186), (0.70, 0.27), (0.62, 0.348), (0.55, 0.404),
+        (0.48, 0.441), (0.40, 0.455), (0.27, 0.464), (0.15, 0.47), (0.09, 0.465), (0.00, 0.458), (-0.08, 0.449), (-0.16, 0.438),
+        (-0.22, 0.427), (-0.24, 0.415), (-0.27, 0.002), (-0.28, 0.0)],    # cab back: the greenhouse runs to the end, the end plate is the back panel
+    gh_inset=0.10, tumble=0.18, roof_full=0.47,     # v5: cab 8.5 cm taller (Edgar: "cab is too short/low")
+    NT=26.0, NB=17.0, ZC=0.5,                       # v5: squarer sections, tighter shoulder and sill corners (Edgar: still not crisp)
     # crisp-line style (Edgar 2026-11-26: "needs crisper lines"): a sharp horizontal body crease along the cab and bed sides
     # just above the arch flares, tight end radii, a crisp roof edge
     arch_sq=(0.97, 0.56, 1.02),     # squared arch: flat top at 0.97 R, top corners at 0.56 R, feet at 1.02 R, 9 cm radii
-    crease_z=1.765, crease_h=0.0055, crease_w=0.04, crease_tuck=10.0, crease_d=0.018, end_r=0.03, end_r_back=0.06, roof_edge=0.022,
+    crease_z=1.765, crease_h=0.0055, crease_w=0.04, crease_tuck=10.0, crease_d=0.018, end_r=0.03, end_r_back=0.03, roof_edge=0.013, shoulder_a=0.028,
     door_y=(0.90, -0.10), hood_x=0.74, hood_y=(1.08, 2.30), hood_front_z=1.895,
     bed=(-0.285, -2.45), bed_top=1.945, bed_bot=1.245, bed_floor=1.44, bed_wall=0.045,
     paint=(31, 160, 42),         # the game's monster green; the paint shop and the Workbench colour picker recolour paint_body
@@ -142,7 +142,7 @@ def upper(y, n_wall, n_cap):
     p0 = np.array([x0, z0]); p3 = np.array([x0 * k, z0 + H])
     d0 = np.array([xd[1] - xd[0], zd[1] - zd[0]]); d0 /= max(np.linalg.norm(d0), 1e-9)
     d3 = np.array([(xd[1] - xd[0]) * k, zd[1] - zd[0]]); d3 /= max(np.linalg.norm(d3), 1e-9)
-    a = min(0.04, 0.45 * math.hypot(H, run))
+    a = min(S['shoulder_a'], 0.45 * math.hypot(H, run))
     f = float(np.clip((H - 0.12) / 0.15, 0, 1)); a3 = a * (1 - f) + min(S['roof_edge'], a) * f    # shoulder eased, roof edge crisp (not on the pillar feet)
     p1 = p0 + d0 * a; p2 = p3 - d3 * a3
     s = np.linspace(0, 1, n_wall)[:, None]
@@ -205,9 +205,24 @@ def stations():
     return np.unique(np.round(np.concatenate(parts), 5))
 
 
+FEATURES = []      # deliberate crisp feature lines (world polylines), written next to the glb for the smoothness gate
+
+
+def feature_lines():
+    """roof edge and A-pillar corner (greenhouse wall meets cap), and the shoulder and sill corners of the lower body: the
+    lines Edgar asked to be crisp. recon/sedan/gates.py lets the paint fold up to max_deg within tol of these, nowhere else."""
+    ys = np.linspace(Y_BL0 + 0.005, Y_WS0 - 0.005, 160)
+    for sd in (1, -1):
+        FEATURES.append(np.array([[sd * upper(y, 60, 60)['wall'][-1, 0], y, upper(y, 60, 60)['wall'][-1, 1]] for y in ys]))
+        for t in (math.pi / 4, -math.pi / 4):
+            yy = np.linspace(S['tail'], S['nose'], 200); P_ = [low(y, np.array([t])) for y in yy]
+            FEATURES.append(np.array([[sd * float(px[0]), y, float(pz[0])] for (px, pz), y in zip(P_, yy)]))
+
+
 def build_body():
     nc = int(168 * QB) // 4 * 4
     ys = stations(); rings = [body_section(y, nc) for y in ys]
+    FEATURES.append(rings[0]); FEATURES.append(rings[-1])          # cab back and nose outlines: crisp turn-overs
     def close(r, sgn, rr=0.06, n=8):
         # round the end off on a quarter circle of radius rr (each step turns ~11 degrees), then a flat end plate
         c = r.mean(0); d = c - r; d[:, 1] = 0; L = np.linalg.norm(d, axis=1, keepdims=True); d = d / np.maximum(L, 1e-9)
@@ -229,10 +244,13 @@ def build_body():
         nn = d - t * np.sum(d * t, axis=1, keepdims=True); nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-9)
         Th = np.arccos(np.clip(np.sum(d * t, axis=1), -1, 1))[:, None]
         out = [r + rr * (np.sin(Th * k / n) * t + (1 - np.cos(Th * k / n)) * nn) for k in range(1, n + 1)]
+        if inplane:     # square end: spread each point's small y difference over the turn, so the end plate is flat
+            dy = out[-1][:, 1].max() - out[-1][:, 1]
+            out = [o + np.c_[np.zeros(len(o)), dy * (k + 1) / n, np.zeros(len(o))] for k, o in enumerate(out)]
         e = out[-1]; ce = e.mean(0)
-        out += [ce + (e - ce) * kk for kk in (0.8, 0.55, 0.3, 0.08)]
+        out += [ce + (e - ce) * kk for kk in ((0.9, 0.78, 0.64, 0.5, 0.36, 0.22, 0.08) if inplane else (0.8, 0.55, 0.3, 0.08))]
         return out
-    rings = close_round(rings[0], rings[1], S['end_r_back'], 16)[::-1] + rings + close_round(rings[-1], rings[-2], S['end_r'], 8, inplane=True)
+    rings = close_round(rings[0], rings[1], S['end_r_back'], 16)[::-1] + rings + close_round(rings[-1], rings[-2], S['end_r'], 11, inplane=True)
     V, F = loft(rings, cap0=True, cap1=True)
     return np.asarray(V), F
 
@@ -249,19 +267,30 @@ def orient(n, Gr, out):
     return n * s
 
 
-def side_glass_grid(y0, y1, s0, s1, nr, nc, side=1):
+def _arc(poly):
+    return np.r_[0, np.cumsum(np.linalg.norm(np.diff(poly, axis=0), axis=1))]
+
+
+def side_glass_grid(y0, y1, d_bot, d_top, nr, nc, side=1):
+    """side window on the greenhouse wall: from d_bot above the belt to d_top below the roof edge, measured along the wall
+    (constant widths, so the A-pillar and the belt reveal are even; v4 used fractions of the wall and the pillar tapered)"""
     rows = []
     for y in np.linspace(y0, y1, nr):
-        w = upper(y, 400, 40)['wall']; L = np.linspace(0, 1, len(w)); ss = np.linspace(s0, s1, nc)
+        w = upper(y, 400, 40)['wall']; L = _arc(w); a_, b_ = d_bot, max(d_bot + 1e-4, L[-1] - d_top)
+        ss = np.linspace(a_, b_, nc)
         rows.append(np.c_[np.interp(ss, L, w[:, 0]) * side, np.full(nc, y), np.interp(ss, L, w[:, 1])])
     return np.array(rows)
 
 
-def cap_grid(y0, y1, xin, nr, nc):
+def wall_len(y): return float(_arc(upper(y, 400, 40)['wall'])[-1])
+
+
+def cap_grid(y0, y1, d_in, nr, nc):
+    """windshield / roof patch on the greenhouse cap, inset d_in from each roof edge measured along the cap (even A-pillars)"""
     rows = []
     for y in np.linspace(y0, y1, nr):
-        c = upper(y, 40, 600)['cap']; e = c[0, 0] - xin; xs = np.linspace(e, -e, nc)
-        rows.append(np.c_[xs, np.full(nc, y), np.interp(-xs, -c[:, 0], c[:, 1])])
+        c = upper(y, 40, 600)['cap']; L = _arc(c); ss = np.linspace(d_in, L[-1] - d_in, nc)
+        rows.append(np.c_[np.interp(ss, L, c[:, 0]), np.full(nc, y), np.interp(ss, L, c[:, 1])])
     return np.array(rows)
 
 
@@ -282,19 +311,25 @@ def y_where_h(h, front=True):
 
 
 def build_glass():
+    """glass in black surrounds with even reveals. The A-pillar is the painted corner between the windshield (on the cap) and
+    the door glass (on the wall): both glass edges sit a fixed distance from that corner, so the pillar is one straight, even
+    strip from the cowl to the roof (Edgar 2026-11-26 circled v4's stepped windshield corner)."""
     trim, glass = [], []
-    yA = y_where_h(0.15, True); yC = S['tail'] + 0.09      # side window ends 9 cm ahead of the cab back
-    nr = max(8, int(30 * Q)); nc = max(6, int(12 * Q))
+    PIL, REV = 0.045, 0.022                                 # half pillar (corner to glass edge), black reveal round the glass
+    ys = np.linspace(0.0, Y_WS0, 4000); Ls = np.array([wall_len(y) for y in ys[::40]])
+    yA = float(np.interp(-(PIL + 0.03 + 0.06), -Ls, ys[::40]))   # door glass starts where the wall is tall enough for it
+    yC = S['tail'] + 0.09
+    nr = max(10, int(34 * Q)); nc = max(6, int(12 * Q))
     for side in (1, -1):
-        trim.append(laid(side_glass_grid(yA + 0.02, yC - 0.01, 0.04, 0.95, nr, nc, side), 0.0025, OUT_SIDE))
-        glass.append(laid(side_glass_grid(yA - 0.01, yC + 0.035, 0.08, 0.915, nr, nc, side), 0.0045, OUT_SIDE))
+        trim.append(laid(side_glass_grid(yA - 0.012, yC - 0.01, 0.03 - 0.012, PIL - REV, nr, nc, side), 0.0025, OUT_SIDE))
+        glass.append(laid(side_glass_grid(yA, yC + 0.035 - 0.022, 0.03, PIL, nr, nc, side), 0.0045, OUT_SIDE))
     yt = y_where_h(S['roof_full'] - 0.03, True); yb = y_where_h(0.012, True)
-    trim.append(laid(cap_grid(yt + 0.03, yb - 0.005, 0.04, int(36 * Q), int(36 * Q)), 0.0025, OUT_UP))
-    glass.append(laid(cap_grid(yt, yb + 0.02, 0.07, int(36 * Q), int(36 * Q)), 0.0045, OUT_UP))
+    trim.append(laid(cap_grid(yt + 0.022, yb - 0.005, PIL - REV, int(40 * Q), int(36 * Q)), 0.0025, OUT_UP))
+    glass.append(laid(cap_grid(yt, yb + 0.02, PIL, int(40 * Q), int(36 * Q)), 0.0045, OUT_UP))
     # backlight: on the near-upright cab back, between the C-pillars
     zr = float(ZT(S['tail'])) + S['roof_full'] - 0.048      # roof edge at the cab back
-    trim.append(face_patch(-0.60, 0.60, 2.10, zr - 0.035, 0.0025, int(28 * Q), int(10 * Q), rear=True, rc=0.04))
-    glass.append(face_patch(-0.56, 0.56, 2.125, zr - 0.06, 0.0045, int(28 * Q), int(10 * Q), rear=True, rc=0.03))
+    trim.append(face_patch(-0.60, 0.60, 2.10, zr - 0.035, 0.0025, int(28 * Q), int(10 * Q), rear=True, rc=0.03))
+    glass.append(face_patch(-0.578, 0.578, 2.122, zr - 0.057, 0.0045, int(28 * Q), int(10 * Q), rear=True, rc=0.02))
     return merge(*trim), merge(*glass)
 
 
@@ -333,9 +368,10 @@ def face_patch(x0, x1, z0, z1, off, nx=16, nz=8, thick=0.0, rear=False, rc=0.0, 
 def build_cowl():
     """black cowl / wiper panel across the base of the windshield: covers the windshield pillar feet, where the greenhouse
     leaves the hood, and gives the hood a crisp back edge"""
-    us = np.r_[np.linspace(-0.80, -0.56, 13), np.linspace(-0.50, 0.50, 9), np.linspace(0.56, 0.80, 13)]; vs = np.linspace(0.92, 1.07, 9)   # fixed: dense over the pillar feet at every LOD
-    Gr, Nn = ray_grid(us, vs, lambda u, v: (u, v, 3.0), (0, 0, -1), 0.0)
-    off = np.interp(vs, [0.92, 1.00, 1.035, 1.07], [0.011, 0.011, 0.003, 0.003])[:, None, None]
+    us = np.r_[np.linspace(-0.80, -0.56, 13), np.linspace(-0.50, 0.50, 9), np.linspace(0.56, 0.80, 13)]; vs = np.linspace(0.95, 1.07, 9)   # fixed: dense over the pillar feet at every LOD. v5: starts 3 cm further forward in the middle; on the taller, steeper windshield its back strip faced forward (PFX-M04 front view)
+    ky = lambda u: 1.0 + 0.25 * (lambda t: t * t * (3 - 2 * t))(float(np.clip((abs(u) - 0.52) / 0.24, 0, 1)))   # v5: back edge eases from y 0.95 in the middle to 0.92 over the pillar feet, where the door lines end
+    Gr, Nn = ray_grid(us, vs, lambda u, v: (u, 1.07 - (1.07 - v) * ky(u), 3.0), (0, 0, -1), 0.0)
+    off = np.interp(vs, [0.95, 1.00, 1.035, 1.07], [0.011, 0.011, 0.003, 0.003])[:, None, None]
     return patch(Gr + Nn * off, 0.004, Nn)
 
 
@@ -363,6 +399,8 @@ def section_line(y, side, z_from, off, r, step=None):
     step = step or (0.006 if Q >= 0.8 else 0.012)
     tc = cut_t(y); t = np.linspace(-math.pi / 2 + 1e-3, tc, 8000)
     x, z = low(y, t); keep = z >= z_from; x, z = x[keep], z[keep]
+    w = upper(y, 200, 40)['wall']; Lw = _arc(w); k_ = Lw <= 0.026            # and 2.6 cm up the greenhouse wall, ending under the window surround (glass starts at 3 cm)
+    if k_.sum() > 1: x, z = np.r_[x, w[k_][1:, 0]], np.r_[z, w[k_][1:, 1]]
     poly = np.c_[x, z]; seg = np.linalg.norm(np.diff(poly, axis=0), axis=1); L = np.r_[0, np.cumsum(seg)]
     q = np.unique(np.r_[np.arange(0, L[-1], step), L[-1], np.interp(S['crease_z'], z, L) if z[0] < S['crease_z'] < z[-1] else L[-1]])
     P2 = np.c_[np.interp(q, L, x), np.interp(q, L, z)]
@@ -717,7 +755,7 @@ def build_chassis():
 def build_cage():
     """roll cage: main hoop behind the cab standing on the bed floor, X brace in it, two bars back to the tailgate corners
     (stays under the roof line, so the roof keeps the highest crown for roof gear)"""
-    yH = S['bed'][0] - 0.09; zf = S['bed_floor']; ztop = 2.37; xL = 0.70; r = 0.038
+    yH = S['bed'][0] - 0.09; zf = S['bed_floor']; ztop = float(ZT(S['tail'])) + S['roof_full'] - 0.06; xL = 0.70; r = 0.038
     def bend(a, b, c, n=8):
         out = []
         for t in np.linspace(0, 1, n): out.append((1 - t) ** 2 * np.array(a) + 2 * (1 - t) * t * np.array(b) + t ** 2 * np.array(c))
@@ -926,6 +964,10 @@ if AO:
 SC['birco'] = json.dumps({'vehicle': S['name'], 'blueprint': 'monster_g1', 'base': 'pickup',
                           'method': 'analytic one-skin cab and front + separate bed and parts + baked AO; no textures'})
 print('REPORT', json.dumps({'tris_total': int(sum(G.TRIS.values())), 'tris': {k: int(v) for k, v in sorted(G.TRIS.items(), key=lambda kv: -kv[1])}}))
+feature_lines()
+json.dump(dict(about='deliberate crisp lines of ' + S['name'] + ' (monster_g1.py feature_lines); recon/sedan/gates.py MF_FEATURES',
+               tol=0.03, max_deg=40.0, lines=[np.round(np.asarray(l), 4).tolist() for l in FEATURES]),
+          open(OUT.replace('.glb', '.features.json'), 'w'))
 bpy.ops.wm.save_as_mainfile(filepath=OUT.replace('.glb', '.blend'))
 for o in SC.objects: o.select_set(True)
 bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', export_yup=True, export_apply=True, export_normals=True, export_extras=True,

@@ -72,7 +72,10 @@
     "grille": "grille sits in an opening: surround, bars or mesh, and a dark backing set back at least 5 cm, so light falls into it",
     "bumper": "front bumper built from parts: face bar, end caps or wrap, mounting brackets, lower valance or skid plate, tow hooks or plate bracket, with chamfered edges",
     "finish": "body paint has a clear coat (KHR_materials_clearcoat 1.0, clearcoat roughness <= 0.05) over a base of roughness 0.3-0.5; black plastics base colour 0.02-0.05 (never below 0.02), each family its own roughness (textured trim 0.7-0.85, gloss seals 0.3, rubber 0.85-0.95, powder-coated steel 0.4-0.55)",
-    "lines": "door, hood and tailgate shut lines run all the way round the panel and end in a trim, glass edge or another line; never stop in open paint"
+    "lines": "door, hood and tailgate shut lines run all the way round the panel and end in a trim, glass edge or another line; never stop in open paint",
+    "edges": "crisp, not moulded-toy soft (Edgar 2026-11-26 on monster v4: still not crisp): roof edge, pillar corners, cab back and nose turn-overs, shoulder and sill corners turn on radii of 1-3 cm, never a 6 cm+ roll. The build declares these feature lines in OUT.features.json; recon/sedan/gates.py (MF_FEATURES) lets the paint fold up to 40 degrees only within 3 cm of a declared line, every other paint edge stays under 20",
+    "glass": "windshield, door and back glass edges sit a fixed distance from each pillar corner, measured along the surface (not a fraction of the wall), so every pillar is one even strip from cowl to roof and the glass and surround corners meet on one line (Edgar circled v4's stepped windshield corner)",
+    "proportion": "greenhouse height from the belt to the roof edge about 0.45-0.5 m on a full-size truck cab; a low cab reads as a toy (monster v4 was 0.385, Edgar: cab too short/low)"
    },
    "lamps": {
     "min_depth_front_cm": 4.0,
