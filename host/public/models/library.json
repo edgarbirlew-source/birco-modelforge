@@ -545,40 +545,48 @@
   },
   {
    "id": "ccc_supercar",
-   "title": "Supercar v9",
-   "date": "2026-11-26",
-   "glb": "data/ccc_supercar_v9.glb",
-   "sha256": "80bad349f3c819268f62eea27bda70cd745134f0f4a3879b4f11bc6facfcab47",
-   "thumb": "img/ccc_supercar_v9.jpg",
+   "title": "Supercar v8",
+   "date": "2026-11-23",
+   "glb": "data/ccc_supercar_v8.glb",
+   "sha256": "3e70a8cbc82df382c87c2ef7898f1a6144118d037c05734064658419d6be3ee2",
+   "thumb": "img/ccc_supercar_v8.jpg",
    "photos": [
-    "img/ccc_supercar_v9.jpg",
-    "img/ccc_supercar_v9_views.jpg"
+    "img/ccc_supercar_v8.jpg",
+    "img/ccc_supercar_v8_views.jpg"
    ],
-   "summary": "Cross Country Chaos supercar (the blue Lambo-style car, Kathy's design), rebuilt clean in Blender instead of the AI scan: one smooth wedge body with crisp shut lines, real see-through headlamps with LED strips and a Y leg, slim tail-lamp bars, deep corner intakes with slats and fins, side scoops, louvred engine cover, rear mesh, twin exhausts, diffuser, carbon splitter and swan-neck wing, black 10-spoke wheels with blue calipers, glass you can see the cabin through, clear-coat paint. No texture, so any colour in the viewer paints the whole body. Not in the game yet: the game still runs v8 until Edgar approves.",
-   "source": "Procedural Blender build, recon/sports/sports_g1.py --kit=supercar (generic mid-engine sports base + supercar parts kit), sized from the v8 game file (length 4.6 m, wheel centres within 6 mm). Recipe recipes/vehicles/ccc_supercar.json. Style from Kathy's renders. 158,000 triangles master; game version (--q=0.62 --qbody=0.70) 94,800. Evidence: evidence/supercar_g1.",
+   "summary": "Cross Country Chaos supercar, the same file the game uses. v8 removes the old blue that was left on the edges of the glass and trim after a repaint (Perceptifx issue #206): glass and trim now have their own neutral copy of the texture, so no old paint colour can show on them, and body edges that had been sorted as trim are now paint. Pick a colour in the vehicle viewer to try it.",
+   "source": "hyper3d Rodin Gen-2 from Kathy's design renderings. Rebuilt in Blender from the raw scan: 158,000-triangle body (56,000 light model in the game), faces sorted into paint_body, glass, satin_trim and light_tail, all sharing the scan's colour texture; paint_body says which hue is paint (extras paintHue 222), and the viewer and game recolour only texels of that hue. Scripts: car-game assets/vehicles/supercar/ai/v5; v6 texture clean-up and v7 full-paint scripts in the BIRCO project files (modelforge/supercar/pencil_fix, modelforge/supercar/v7_full_paint); v8 edge fix: engine/ai3d/vehicle/edge_paint_fix.py (copy mode, 384 px glass/trim copy). Photos: Blender renders of this file (red, then white).",
    "checks": [
     [
-     "Vehicle self-review READY on the master and on the game version (VG01-VG22: size, attached parts, glass, interior, lamps, intake depth, clear coat, shut lines)",
+     "Paint covers every body panel: arch edges, sills, splitter, intake surrounds, rear quarter and rear bumper take the colour (Perceptifx PFX-M04, worst view 0.3% unpainted)",
      true
     ],
     [
-     "Game version under 100,000 triangles (94,789)",
+     "No old paint colour left on the body, glass or trim edges (Perceptifx PFX-M09, worst view 0.0%)",
      true
     ],
     [
-     "Clean openings: lamp, intake and grille holes cut on their rim line (no ragged skin edges)",
+     "Stays unpainted: rear wing, intake and grille openings, glass, tyres, wheels and lights (PFX-M05, 0.00% changed)",
      true
     ],
     [
-     "Same length and wheel positions as the game's v8 supercar",
+     "Smooth paint: no drawn lines or hatching on the body paint",
      true
     ],
     [
-     "Owner look review on v9",
+     "Body 158,000 triangles, wheels 7,000 each; same size and wheel positions as v7 (game loader check)",
+     true
+    ],
+    [
+     "File: quantized, one 2048 body texture plus a 384 neutral copy for glass and trim; 3.5 MB",
+     true
+    ],
+    [
+     "Owner look review on v8",
      null
     ],
     [
-     "Game copy: ship to car-game only after Edgar approves",
+     "Game copy: this same file is the game's Supercar from car-game (v8 PR)",
      null
     ]
    ],
