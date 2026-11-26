@@ -64,6 +64,13 @@ def main():
     il = ''.join(f'<li><a href="https://github.com/edgarbirlew-source/birco-modelforge/issues/{i["number"]}">#{i["number"]}</a> {E(i["title"])} '
                  f'<small>{E(", ".join(i["labels"]))}</small></li>' for i in qc) or '<li>None filed yet.</li>'
     nav = open(P('tools', 'status_nav.html')).read()
+    ss = S.get('self_service'); selfserv = ''
+    if ss:
+        w = ''.join(f'<li>{E(x)}</li>' for x in ss['works']); t = ''.join(f'<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>' for a, b, c in ss['steps'])
+        selfserv = (f'<h2>Working in ModelForge yourself</h2><div class="card"><p class="sub">Checked {E(ss["updated"])}. Works in the app now, no Claude and no cost:</p><ul>{w}</ul>'
+                    f'<p class="sub">Still done through Claude, with the plan to make each a button (dates marked estimate can move):</p>'
+                    f'<table><tr><th>Step</th><th>State</th><th>First testable build</th></tr>{t}</table>'
+                    f'<p class="sub">Full gap analysis and costs: <a href="{E(ss["doc"])}">WORK_IN_MODELFORGE.md</a></p></div>\n')
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ModelForge status</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><meta name="theme-color" content="#15171a">
 <style>
@@ -78,7 +85,7 @@ a{{color:var(--accent)}}ul{{padding-left:18px}}small{{color:var(--mute)}}</style
 {nav}
 <div class="wrap"><h1>ModelForge status</h1><p class="sub">Updated {E(S["updated"])}. Pilot: {E(S["pilot"])}.</p>
 <div class="card"><b>Current best:</b> {E(S["viewer_default"])}<p class="sub">{E(S["note"])}</p></div>
-<h2>Open findings</h2><div class="card"><table><tr><th>ID</th><th>Rule</th><th>Finding</th><th>State</th></tr>{fnd}</table>
+{selfserv}<h2>Open findings</h2><div class="card"><table><tr><th>ID</th><th>Rule</th><th>Finding</th><th>State</th></tr>{fnd}</table>
 <p class="sub">QC issues on GitHub (<a href="{E(S["issues_url"])}">all</a>):</p><ul>{il}</ul></div>
 <h2>Gates by candidate</h2>{"".join(cards)}
 <h2>Locked rules</h2><div class="card"><small>R1 specs win on size (L 164.5, W 70.0, H 40.5, WB 95.0, track 57.5/58.5 in) · R2 no photo pixels in the paint ·

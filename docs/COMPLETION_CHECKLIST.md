@@ -1,4 +1,36 @@
-# ModelForge completion checklist (2026-11-10)
+# ModelForge completion checklist (updated 2026-11-26)
+
+Headline question (Edgar 2026-11-26): when can he work in ModelForge directly instead of through Claude threads?
+Full gap analysis, costs and dated plan: [WORK_IN_MODELFORGE.md](WORK_IN_MODELFORGE.md).
+
+## Self-service: works in the app today (no Claude, no cost)
+1. Sign in on phone or desktop, browse the Library (7 characters, 9 vehicles), turn/zoom/six views, download GLB.
+2. **Edit with instructions** (type or dictate), checked copy, **Accept as new version**, go back to any version or the original. Phone click-through 2026-11-26: PASS.
+3. **Tap a part**: colour, finish, see-through, tint, hide; saved looks become colour options. Tests 5/5.
+4. Uploads, truck kit pilot, Status page. All six host test suites pass on main (be9350f).
+
+## Self-service: missing (still needs a Claude thread)
+1. **Make a 3D model** is built but switched off: no `REPLICATE_API_TOKEN` on the Railway service (owner setting; about $0.80 a run, $10 cap).
+2. **Finish for game** (wheel split, paint class, budgets; character rig) runs only in Claude sessions; axle positions are read by hand.
+3. **New vehicle from a base** (sedan SPEC, hot rod): build scripts, no form.
+4. **Approve** and **Send to Cross Country Chaos**: no buttons; game PRs written by Claude.
+5. **Scenery**: no pipeline; "Map and world pieces" is empty.
+
+## Self-service: next actions and next testable builds
+| Step | Next testable build |
+|---|---|
+| 1. Make a 3D model on (Edgar adds the key) | the day the key is set |
+| 2. Finish for game button (free GitHub Actions run, automatic wheel finding) | 2026-12-01 (estimate) |
+| 3. New vehicle from a base (form: sizes, paint, kit) | 2026-12-03 (estimate) |
+| 4. Approve + Send to game (car-game PR from the app) | 2026-12-05 (estimate) |
+| 5. Scenery pieces (props/buildings; terrain and roads after a scope decision) | props 2026-12-10 (estimate) |
+
+Owner decisions: Replicate key in Railway; a free GitHub token in Railway (`MF_GITHUB_TOKEN`) for steps 2 to 4; scenery scope.
+
+---
+
+# Photo-accuracy track (2026-11-10, unchanged below)
+
 
 ModelForge = a general tool that makes 3-D models from photos or scans of vehicles, buildings, houses and other objects.
 Common production vehicles: reusable base + interchangeable parts + paint/livery. Unique vehicles and other subjects:

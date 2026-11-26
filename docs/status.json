@@ -129,5 +129,42 @@
    "state": "open: smoothness gate + fairness term in G8"
   }
  ],
- "issues_url": "https://github.com/edgarbirlew-source/birco-modelforge/issues?q=is%3Aissue+is%3Aopen+label%3Atom-qc"
+ "issues_url": "https://github.com/edgarbirlew-source/birco-modelforge/issues?q=is%3Aissue+is%3Aopen+label%3Atom-qc",
+ "self_service": {
+  "updated": "2026-11-26",
+  "doc": "https://github.com/edgarbirlew-source/birco-modelforge/blob/main/docs/WORK_IN_MODELFORGE.md",
+  "works": [
+   "Browse the Library, turn, zoom, six views, download",
+   "Edit with instructions (type or dictate), checked copy, save as a new version, go back to any version",
+   "Tap a part: colour, finish, see-through, tint, hide",
+   "Uploads, truck kit pilot, this Status page"
+  ],
+  "steps": [
+   [
+    "Make a 3D model switched on",
+    "waiting on the owner: Replicate key in Railway (about $0.80 a run, $10 cap)",
+    "the day the key is set"
+   ],
+   [
+    "Finish for game button",
+    "not started; free GitHub Actions run",
+    "2026-12-01 (estimate)"
+   ],
+   [
+    "New vehicle from a base (sizes, paint, kit)",
+    "not started; free",
+    "2026-12-03 (estimate)"
+   ],
+   [
+    "Approve and Send to Cross Country Chaos",
+    "not started; free; one-time game change",
+    "2026-12-05 (estimate)"
+   ],
+   [
+    "Scenery pieces",
+    "not started; needs a scope decision",
+    "props 2026-12-10 (estimate)"
+   ]
+  ]
+ }
 }
