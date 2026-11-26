@@ -26,7 +26,7 @@ export function stampKeys(gltf) {
     let prim = a.primitives;
     if (prim == null) { const sib = (n === o ? [o] : n.children.filter(c => c.isMesh && (A.get(c) || {}).nodes == null)); prim = Math.max(0, sib.indexOf(o)); }
     const nd = J.nodes?.[node] || {}, mesh = J.meshes?.[nd.mesh] || {}, pr = mesh.primitives?.[prim] || {};
-    o.userData.mfKey = partKey(node, prim);
+    o.userData.mfKey = partKey(node, prim); o.userData.mfNode = node;
     o.userData.mfNodeName = nd.name || mesh.name || o.name || 'part ' + node;
     o.userData.mfMatName = J.materials?.[pr.material]?.name || '';
     o.userData.mfPrims = (mesh.primitives || []).length || 1;
@@ -43,6 +43,7 @@ export class PartLooks {
     this.saved = JSON.stringify(normal(this.look));
     this.mode = 'part'; this.spread = 0.4; this.addMore = false; this.versions = []; this.current = 0; this.seq = 0;
     this.ui(); this.tap();
+    window.__mfLooks = this; // problem reports (mf-corrections.js) snapshot this viewer and find what a drawn mark circles
     this.lit = 0; // the picked part glows for about 1.5 s, then keeps a faint tint so its real colour shows; while a slider moves it goes clear
     const pulse = () => { requestAnimationFrame(pulse); if (!this.overlays.length) return; const t = performance.now() - this.lit;
       const a = performance.now() < (this.quiet || 0) ? 0 : t < 1600 ? 0.2 + 0.22 * (0.5 + 0.5 * Math.sin(t / 160)) : 0.07; for (const ov of this.overlays) ov.material.opacity = a; };
@@ -128,6 +129,15 @@ export class PartLooks {
       this.pickAt(e.clientX, e.clientY); };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   }
+  /* What is under a point of a snapshot (nx, ny in 0..1 of the canvas), seen from the camera the snapshot was taken
+     with. local = the point in the part's own node space, so the server can find it in the GLB. */
+  hitAt(nx, ny, camera = this.o.camera) {
+    const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(nx * 2 - 1, -ny * 2 + 1), camera);
+    const h = ray.intersectObjects(this.meshes.filter(m => m.visible), false)[0]; if (!h) return null;
+    const m = h.object, loc = m.worldToLocal(h.point.clone());
+    return { name: m.userData.mfNodeName || m.name || '', node: Number.isInteger(m.userData.mfNode) ? m.userData.mfNode : null, nice: niceName(m.userData.mfNodeName || m.name || ''), point: h.point.toArray().map(v => +v.toFixed(4)), local: m.isSkinnedMesh ? null : loc.toArray().map(v => +v.toFixed(4)) };
+  }
+  snapCamera() { const c = this.o.camera.clone(); c.updateMatrixWorld(true); return c; }
   pickAt(x, y) {
     const r = this.o.canvas.getBoundingClientRect(), ray = new THREE.Raycaster();
     ray.setFromCamera(new THREE.Vector2((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1), this.o.camera);

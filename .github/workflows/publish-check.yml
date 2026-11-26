@@ -49,7 +49,7 @@ jobs:
         working-directory: host
       - run: node test-gen.mjs   # on-screen image to 3D against a fake Replicate API (no paid runs): confirm, cap, ledger, result
         working-directory: host
-      - run: node --test test-corrections.mjs test-edit.mjs test-appearance.mjs   # in-app Edit with instructions + per-part looks (tap a part): edits, checks, versions, rollback, geometry untouched by looks
+      - run: node --test test-corrections.mjs test-edit.mjs test-appearance.mjs test-issues.mjs   # in-app Edit with instructions + per-part looks (tap a part) + problem reports with screenshots: edits, checks, versions, rollback, geometry untouched by looks
         working-directory: host
 
   # PROJECT HEAD 2026-11-10: change attribution, stable reference points, geometry lock, independence labels.

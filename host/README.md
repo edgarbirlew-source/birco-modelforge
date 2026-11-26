@@ -38,6 +38,24 @@ shows variable names to Claude, so the key is not recorded anywhere else: a sess
 on the `modelforge-web` service (Railway `set-variables`), waits for the redeploy, then uses it:
 `GET /api/inbox?key=…` lists uploads; `GET /api/inbox/file?key=…&name=…` downloads one.
 
+## Problem reports with screenshots (2026-11-26)
+
+Every model viewer (Models page, Workbench, Paint/lights/views) has **Report a problem** next to Edit with instructions.
+The owner snaps the 3D view or adds pictures (phone screenshots, photos, or paste on a computer; up to 6, shrunk to
+1600 px on the phone), circles the problem with a finger, and writes or dictates a note. A circle drawn on a snapshot
+is turned into the part it is on (and the 3D point) using the camera the snapshot was taken with. Reports are saved
+with the model on the volume (`MF_ISSUES_DIR`, default `/data/issues/<id>/issue.json` + `1.jpg`…) with the model
+version and sha256, page, view, selected part, marks and camera, and listed per model with Open/Fixed state and a
+**Try a fix now** button. Edit with instructions takes the same screenshots: they are saved as a report, and with
+nothing named, "fix this / make it bigger / this is lumpy" works on the circled part (on a one-piece body, on the
+circled area; resize and move are refused there because they would change the whole piece).
+
+Builders read reports: one `mf-issue {...}` line per report in the Railway deploy logs (note, model, view, circled
+parts), and `GET /api/inbox/issues?key=…` (+ `/api/inbox/issues/image?id=…&n=…`, `POST /api/inbox/issues/synced`).
+The inbox routes also accept a GitHub Actions identity token (audience `modelforge-issues`, this repo, `main`,
+workflow `app-issues.yml`), so `tools/app_issues_sync.mjs` can copy reports to GitHub without a stored secret once
+that workflow is added (owner decision pending).
+
 ## Phone controls
 
 `public/mf-mobile.css` and `public/mf-mobile.js` are shared by the workbench and generator pages. They keep the page
