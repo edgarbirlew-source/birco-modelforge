@@ -1,0 +1,825 @@
+{
+ "vehicle": "ccc_monster",
+ "title": "Monster Truck",
+ "model": "host/public/models/data/ccc_monster_v4.glb",
+ "recipe": "recipes/vehicles/ccc_monster.json",
+ "stage": "review",
+ "verdict": "NEEDS FIXES",
+ "gates": [
+  {
+   "id": "VG01",
+   "name": "size",
+   "status": "FAIL",
+   "lessons": [
+    "L-R1"
+   ],
+   "stage": "review",
+   "rows": {
+    "length": {
+     "spec": 4.988,
+     "model": 5.004,
+     "diff": 0.016,
+     "limit": 0.1,
+     "ok": true
+    },
+    "width": {
+     "spec": 3.243,
+     "model": 3.254,
+     "diff": 0.011,
+     "limit": 0.065,
+     "ok": true
+    },
+    "height": {
+     "spec": 2.606,
+     "model": 2.421,
+     "diff": -0.185,
+     "limit": 0.052,
+     "ok": false
+    },
+    "wheel_centre_max_diff_m": 0.007,
+    "missing_wheels": []
+   },
+   "rule": "overall length, width and height within 2% or 5 cm of the recipe spec; wheel centres within 15 mm"
+  },
+  {
+   "id": "VG02",
+   "name": "one_skin_cab",
+   "status": "PASS",
+   "lessons": [
+    "L-HR1"
+   ],
+   "stage": "review",
+   "belt_z": 2.033,
+   "separate_upper_shells": [],
+   "cab_half_width_above_belt": 0.761,
+   "body_half_width_below_belt": 0.88,
+   "overhang_m": -0.119,
+   "rule": "paint above the belt line belongs to a part that continues below it (one skin), and the cab is not wider than the body under it (<= 1 cm)"
+  },
+  {
+   "id": "VG03",
+   "name": "windshield",
+   "status": "PASS",
+   "lessons": [
+    "L-HR2"
+   ],
+   "stage": "review",
+   "rows": {
+    "style": "curved",
+    "width_m": 1.397,
+    "height_m": 0.356,
+    "symmetry_iou": 1.0,
+    "top_edge_tilt_m": 0.0,
+    "bottom_edge_tilt_m": 0.0,
+    "fill_of_box": 0.912,
+    "width_top_over_bottom": 0.899
+   },
+   "rule": "curved windshield: symmetric (IoU >= 0.95), top and bottom level (<= 1 cm)"
+  },
+  {
+   "id": "VG04",
+   "name": "attached",
+   "status": "PASS",
+   "lessons": [
+    "L-HR3",
+    "L-PR5",
+    "F350-D026"
+   ],
+   "stage": "review",
+   "pieces": 524,
+   "groups": 7,
+   "floating": [],
+   "floating_count": 0,
+   "tiny_loose_under_1cm2": 0,
+   "hidden_floating": [],
+   "warnings": [],
+   "rule": "every visible piece joins the body through touching pieces (gap <= 10 mm); wheels free; interior/chassis/engine gaps are warnings"
+  },
+  {
+   "id": "VG05",
+   "name": "glass_shade",
+   "status": "PASS",
+   "lessons": [
+    "L-HR4"
+   ],
+   "stage": "review",
+   "regions": {
+    "windshield": {
+     "shade": 0.982,
+     "area_m2": 0.765
+    },
+    "side": {
+     "shade": 0.982,
+     "area_m2": 0.6
+    },
+    "rear": {
+     "shade": 0.982,
+     "area_m2": 0.189
+    },
+    "part:glass": {
+     "shade": 0.982,
+     "area_m2": 1.555
+    }
+   },
+   "worst_shade": 0.982,
+   "spread": 0.0,
+   "albedo_luma": {
+    "glass": 0.231
+   },
+   "glass_materials": [
+    {
+     "material": "glass",
+     "alpha": 1,
+     "mode": "OPAQUE",
+     "transmission": 0.0
+    }
+   ],
+   "warnings": [
+    "glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+   ],
+   "rule": "baked shade on every glass region >= 0.85, regions within 0.12 of each other, glass colour not black (luma >= 0.1)"
+  },
+  {
+   "id": "VG06",
+   "name": "interior",
+   "status": "FAIL",
+   "lessons": [
+    "L-HR5"
+   ],
+   "stage": "review",
+   "rays": 300,
+   "hits": {
+    "interior": 0,
+    "body (empty shell)": 293,
+    "nothing": 0,
+    "other part": 7
+   },
+   "interior_fraction": 0.0,
+   "interior_parts_found": true,
+   "seen_through_glass": {
+    "door_handles": 7
+   },
+   "rule": "at least 25% of looks in through the glass land on an interior part (seats, dash, cabin, steering)"
+  },
+  {
+   "id": "VG07",
+   "name": "clean_skin",
+   "status": "PASS",
+   "lessons": [
+    "L-PR1",
+    "R2",
+    "L-G7-F4"
+   ],
+   "stage": "review",
+   "textures": 0,
+   "textured_materials": [],
+   "paint_edges": 69267,
+   "wrinkle_edges": 1383,
+   "wrinkle_fraction": 0.02,
+   "rule": "no textures or photo pixels; at most 10% of paint edges fold more than 12 deg (scan wrinkles)"
+  },
+  {
+   "id": "VG08",
+   "name": "palette",
+   "status": "SKIP",
+   "lessons": [
+    "L-PR2"
+   ],
+   "stage": "review",
+   "why": "recipe sets no default livery"
+  },
+  {
+   "id": "VG09",
+   "name": "legible",
+   "status": "SKIP",
+   "lessons": [
+    "L-PR3"
+   ],
+   "stage": "review",
+   "why": "recipe lists no livery text or badges"
+  },
+  {
+   "id": "VG10",
+   "name": "seated",
+   "status": "PASS",
+   "lessons": [
+    "L-HR3",
+    "L-ACC1",
+    "F350-D005"
+   ],
+   "stage": "review",
+   "rows": [
+    {
+     "part": "mirror_l",
+     "gap_mm": 1.6,
+     "seated_via": null,
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "mirror_l_glass",
+     "gap_mm": 30.4,
+     "seated_via": "mirror_l",
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "mirror_r",
+     "gap_mm": 1.1,
+     "seated_via": null,
+     "sunk_fraction": 0.0,
+     "ok": true
+    },
+    {
+     "part": "mirror_r_glass",
+     "gap_mm": 30.6,
+     "seated_via": "mirror_r",
+     "sunk_fraction": 0.0,
+     "ok": true
+    }
+   ],
+   "rule": "each mounted part or accessory reaches the body within 5 mm and no more than 5% of it is sunk over 15 mm into the body"
+  },
+  {
+   "id": "VG11",
+   "name": "details",
+   "status": "PASS",
+   "lessons": [
+    "L-PR4",
+    "L-HR5"
+   ],
+   "stage": "review",
+   "missing": [],
+   "found": {
+    "glass": [
+     "glass"
+    ],
+    "head lamps": [
+     "lamp_head",
+     "lamp_head_bezel",
+     "lamp_head_bucket",
+     "lamp_head_bulb",
+     "lamp_head_lens"
+    ],
+    "tail lamps": [
+     "lamp_tail",
+     "lamp_tail_bezel",
+     "lamp_tail_bulb",
+     "lamp_tail_reflector",
+     "light_tail"
+    ],
+    "four wheels": [
+     "wheel_front_l",
+     "wheel_front_r",
+     "wheel_rear_l",
+     "wheel_rear_r"
+    ],
+    "suspension": [
+     "axles_drivetrain",
+     "chassis_mech",
+     "frame",
+     "shock_shafts",
+     "shock_springs"
+    ],
+    "interior": [
+     "roll_cage",
+     "roll_cage_plates"
+    ]
+   },
+   "rule": "every detail a real vehicle of this type has is present as a part or material"
+  },
+  {
+   "id": "VG12",
+   "name": "proportions",
+   "status": "PASS",
+   "lessons": [
+    "L-PR4",
+    "L-HR1"
+   ],
+   "stage": "review",
+   "type": "monster_truck",
+   "rows": {
+    "h_over_l": {
+     "range": [
+      0.45,
+      0.95
+     ],
+     "model": 0.484,
+     "ok": 1.0
+    },
+    "w_over_l": {
+     "range": [
+      0.45,
+      0.85
+     ],
+     "model": 0.65,
+     "ok": 1.0
+    },
+    "wb_over_l": {
+     "range": [
+      0.5,
+      0.75
+     ],
+     "model": 0.689,
+     "ok": 1.0
+    },
+    "wheel_d_over_h": {
+     "range": [
+      0.4,
+      0.65
+     ],
+     "model": 0.606,
+     "ok": 1.0
+    }
+   },
+   "rule": "height, width, wheelbase and wheel size ratios inside the range of real vehicles of this type"
+  },
+  {
+   "id": "VG13",
+   "name": "game_lod",
+   "status": "FAIL",
+   "lessons": [
+    "R8"
+   ],
+   "stage": "game",
+   "master_tris": 128906,
+   "game_tris": null,
+   "why": "master is 128906 triangles and no game LOD was given (build it with --q)",
+   "rule": "game file under 100000 triangles (the master may be larger if a game LOD exists)"
+  },
+  {
+   "id": "VG14",
+   "name": "symmetry",
+   "status": "PASS",
+   "lessons": [
+    "L-G7-F2"
+   ],
+   "stage": "review",
+   "pairs": [
+    {
+     "pair": [
+      "mirror_l",
+      "mirror_r"
+     ],
+     "mirror_diff_m": 0.0003,
+     "ok": true
+    },
+    {
+     "pair": [
+      "wheel_front_l",
+      "wheel_front_r"
+     ],
+     "mirror_diff_m": 0.0,
+     "ok": true
+    },
+    {
+     "pair": [
+      "wheel_rear_l",
+      "wheel_rear_r"
+     ],
+     "mirror_diff_m": 0.0,
+     "ok": true
+    }
+   ],
+   "rule": "left and right parts mirror each other within 1 cm"
+  },
+  {
+   "id": "VG15",
+   "name": "laid_on_shade",
+   "status": "PASS",
+   "lessons": [
+    "L-HR4",
+    "L-PR7"
+   ],
+   "stage": "review",
+   "rows": [
+    {
+     "part": "glass",
+     "dark_vertex_fraction": 0.0,
+     "mean_shade": 0.982,
+     "ok": true
+    },
+    {
+     "part": "livery_stripe",
+     "dark_vertex_fraction": 0.0,
+     "mean_shade": 0.947,
+     "ok": true
+    },
+    {
+     "part": "mirror_l_glass",
+     "dark_vertex_fraction": 0.0,
+     "mean_shade": 1.0,
+     "ok": true
+    },
+    {
+     "part": "mirror_r_glass",
+     "dark_vertex_fraction": 0.0,
+     "mean_shade": 1.0,
+     "ok": true
+    }
+   ],
+   "rule": "parts laid on the paint (glass, livery panels, lettering, badges): at most 3% of their vertices darker than 0.6 from the shade bake (no speckle, no blacked-out glass)"
+  },
+  {
+   "id": "VG18",
+   "name": "crisp_lines",
+   "status": "PASS",
+   "lessons": [
+    "L-MT1"
+   ],
+   "stage": "review",
+   "crease_left_m": 4.58,
+   "crease_right_m": 4.58,
+   "crease_height_m": [
+    1.76,
+    1.76
+   ],
+   "character": "Lifted square-body pickup on monster tyres: flat slab sides, a sharp horizontal body crease along cab and bed, squared arches with black flares, flat hood with a crisp front edge, upright windshield and cab back, black cowl panel.",
+   "rule": "a horizontal body crease at least 2.5 m long on each side (paint folding 8 degrees or more along the body)"
+  },
+  {
+   "id": "VG19",
+   "name": "lamp_build",
+   "status": "PASS",
+   "lessons": [
+    "L-MT2"
+   ],
+   "stage": "review",
+   "rows": [
+    {
+     "end": "front",
+     "at_m": [
+      -0.62,
+      2.43,
+      1.4
+     ],
+     "face_cm2": 996,
+     "depth_cm": 8.8,
+     "materials": [
+      "chrome_bright",
+      "lamp_head_lens",
+      "lamp_bulb",
+      "lamp_pod_housing",
+      "lamp_reflector"
+     ],
+     "lens_see_through": true,
+     "inner": true,
+     "ok": true,
+     "why": []
+    },
+    {
+     "end": "front",
+     "at_m": [
+      -0.36,
+      2.43,
+      1.4
+     ],
+     "face_cm2": 996,
+     "depth_cm": 8.8,
+     "materials": [
+      "chrome_bright",
+      "lamp_head_lens",
+      "lamp_bulb",
+      "lamp_pod_housing",
+      "lamp_reflector"
+     ],
+     "lens_see_through": true,
+     "inner": true,
+     "ok": true,
+     "why": []
+    },
+    {
+     "end": "front",
+     "at_m": [
+      0.36,
+      2.43,
+      1.4
+     ],
+     "face_cm2": 996,
+     "depth_cm": 8.8,
+     "materials": [
+      "chrome_bright",
+      "lamp_head_lens",
+      "lamp_bulb",
+      "lamp_pod_housing",
+      "lamp_reflector"
+     ],
+     "lens_see_through": true,
+     "inner": true,
+     "ok": true,
+     "why": []
+    },
+    {
+     "end": "front",
+     "at_m": [
+      0.62,
+      2.43,
+      1.4
+     ],
+     "face_cm2": 996,
+     "depth_cm": 8.8,
+     "materials": [
+      "chrome_bright",
+      "lamp_head_lens",
+      "lamp_bulb",
+      "lamp_pod_housing",
+      "lamp_reflector"
+     ],
+     "lens_see_through": true,
+     "inner": true,
+     "ok": true,
+     "why": []
+    },
+    {
+     "end": "front",
+     "at_m": [
+      -0.63,
+      2.39,
+      1.7
+     ],
+     "face_cm2": 1943,
+     "depth_cm": 4.9,
+     "materials": [
+      "chrome_bright",
+      "lamp_head_lens",
+      "lamp_bulb",
+      "lamp_reflector",
+      "lamp_bucket_black"
+     ],
+     "lens_see_through": true,
+     "inner": true,
+     "ok": true,
+     "why": []
+    },
+    {
+     "end": "front",
+     "at_m": [
+      0.63,
+      2.39,
+      1.7
+     ],
+     "face_cm2": 1943,
+     "depth_cm": 4.9,
+     "materials": [
+      "chrome_bright",
+      "lamp_head_lens",
+      "lamp_bulb",
+      "lamp_reflector",
+      "lamp_bucket_black"
+     ],
+     "lens_see_through": true,
+     "inner": true,
+     "ok": true,
+     "why": []
+    },
+    {
+     "end": "rear",
+     "at_m": [
+      -0.78,
+      -2.46,
+      1.67
+     ],
+     "face_cm2": 1423,
+     "depth_cm": 2.4,
+     "materials": [
+      "chrome_bright",
+      "lamp_bulb",
+      "lamp_reflector",
+      "lamp_reverse",
+      "light_tail"
+     ],
+     "lens_see_through": true,
+     "inner": true,
+     "ok": true,
+     "why": []
+    },
+    {
+     "end": "rear",
+     "at_m": [
+      0.78,
+      -2.46,
+      1.67
+     ],
+     "face_cm2": 1423,
+     "depth_cm": 2.4,
+     "materials": [
+      "chrome_bright",
+      "lamp_bulb",
+      "lamp_reflector",
+      "lamp_reverse",
+      "light_tail"
+     ],
+     "lens_see_through": true,
+     "inner": true,
+     "ok": true,
+     "why": []
+    },
+    {
+     "end": "front",
+     "at_m": [
+      -0.63,
+      2.39,
+      1.53
+     ],
+     "face_cm2": 579,
+     "depth_cm": 4.3,
+     "materials": [
+      "chrome_bright",
+      "lamp_bulb",
+      "lamp_reflector",
+      "lamp_amber"
+     ],
+     "lens_see_through": true,
+     "inner": true,
+     "ok": true,
+     "why": []
+    },
+    {
+     "end": "front",
+     "at_m": [
+      0.63,
+      2.39,
+      1.53
+     ],
+     "face_cm2": 579,
+     "depth_cm": 4.3,
+     "materials": [
+      "chrome_bright",
+      "lamp_bulb",
+      "lamp_reflector",
+      "lamp_amber"
+     ],
+     "lens_see_through": true,
+     "inner": true,
+     "ok": true,
+     "why": []
+    }
+   ],
+   "failing": 0,
+   "units": 10,
+   "rule": "each front/rear lamp: see-through lens (transmission >= 0.5 or blended alpha <= 0.8), a reflector/bulb/chrome bowl behind it, assembly depth >= 4.0 cm front / 2.0 cm rear"
+  },
+  {
+   "id": "VG20",
+   "name": "front_depth",
+   "status": "PASS",
+   "lessons": [
+    "L-MT3"
+   ],
+   "stage": "review",
+   "grille_depth_cm": 6.6,
+   "grille_parts": [
+    "grille",
+    "grille_bars",
+    "grille_centre_bar",
+    "grille_surround"
+   ],
+   "rule": "grille assembly (surround, bars, mesh, backing) at least 5.0 cm deep front to back"
+  },
+  {
+   "id": "VG21",
+   "name": "finish",
+   "status": "PASS",
+   "lessons": [
+    "L-MT4"
+   ],
+   "stage": "review",
+   "paint_without_clearcoat": [],
+   "crushed_black": [],
+   "paints": [
+    "paint_body"
+   ],
+   "rule": "body paint has a clear coat (KHR_materials_clearcoat >= 0.5); no non-metal visible material darker than 0.02 (black clear-coated paint 0.008)"
+  },
+  {
+   "id": "VG22",
+   "name": "line_ends",
+   "status": "PASS",
+   "lessons": [
+    "L-MT5"
+   ],
+   "stage": "review",
+   "free_ends": 20,
+   "dead_ends": [],
+   "dead_count": 0,
+   "rule": "every shut line / seam / reveal end meets another line, a part or a panel edge within 2.5 cm (no stub ending in open paint)"
+  },
+  {
+   "id": "VG17",
+   "name": "masters",
+   "status": "PASS",
+   "stage": "review",
+   "lessons": [
+    "MASTER-RULE"
+   ],
+   "rows": [
+    {
+     "vehicle": "ccc_hotrod",
+     "glb": "host/public/models/data/ccc_hotrod_v4.glb",
+     "intact": true,
+     "candidate_would_overwrite": false
+    }
+   ],
+   "rule": "approved masters keep their approved sha256; a new build never writes over one"
+  }
+ ],
+ "failed": [
+  "VG01 size",
+  "VG06 interior"
+ ],
+ "fixes": [
+  "size is off the spec: height 2.421 m vs 2.606",
+  "no interior behind the glass: 0% of looks through the glass see an interior"
+ ],
+ "warnings": [
+  "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show",
+  "VG13 game_lod: FAIL (blocks the game release only)"
+ ],
+ "checklist": [
+  {
+   "question": "Looks like the real vehicle type (shape, stance, cab)",
+   "answer": "no",
+   "because": [
+    "size is off the spec (height 2.421 m vs 2.606)"
+   ]
+  },
+  {
+   "question": "Details a real one has are there (lamps, mirrors, grille, kit, interior)",
+   "answer": "no",
+   "because": [
+    "no interior behind the glass (0% of looks through the glass see an interior)"
+   ]
+  },
+  {
+   "question": "Lamps are real lamps (see-through lens, reflector, depth), not white slabs or stickers",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Front end has depth (recessed grille), not a flat moulded face",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Real-car finish, not moulded toy plastic (clear-coated paint, no crushed blacks)",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Crisp body lines; shut lines end on something (no stubs in open paint)",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Glass reads as glass (not blacked out, not speckled, something behind it)",
+   "answer": "no",
+   "because": [
+    "no interior behind the glass (0% of looks through the glass see an interior)"
+   ]
+  },
+  {
+   "question": "Every part is attached and seated (no floating mirrors, no sunk accessories)",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Clean modelled surface (no scan wrinkles, no photo pixels)",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Colours and livery are the recipe default",
+   "answer": "not checked",
+   "because": []
+  },
+  {
+   "question": "Text and badges readable on a phone",
+   "answer": "not checked",
+   "because": []
+  },
+  {
+   "question": "Left and right match",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Game file under 100k triangles",
+   "answer": "not yet (needed for the game only)",
+   "because": [
+    "no game file under 100k triangles (master is 128906 triangles and no game LOD was given (build it with --q))"
+   ]
+  },
+  {
+   "question": "Workbench serves this exact file; approved masters untouched",
+   "answer": "yes",
+   "because": []
+  }
+ ],
+ "phone_views": "../../../tmp/claude-0/mt/k11/sr/phone_views.jpg",
+ "size_m": [
+  5.004,
+  3.254,
+  2.421
+ ],
+ "seconds": 31.0
+}

@@ -72,3 +72,38 @@ No photo gate: there are no real photos of this truck, only the game's AI model 
 
 Our own procedural Blender build: no scan, no textures, no photo pixels, no badges or text. Generic pickup shape. The car-game
 licence row stays as it is (not cleared).
+
+## v4: real lamps, grille and bumper, square nose, full door lines (2026-11-26)
+
+Edgar on v3: "A few issues but front of truck and lighting detail is a 4. This needs to be better on all vehicles. I don't want the
+cars to look like plastic mold toys from china." His screenshots circled the door lines stopping short at the crease and stripe,
+and showed a soft band across the nose, flat white lamps, a plain black grille and a bumper that read black on the Models page.
+
+What changed (recon/monster/monster_g1.py, new shared kit recon/kit/lampkit.py):
+
+- Lamp kit: rectangular composite headlamps (chrome bezel, black bucket, two polished reflector bowls with bulbs and bulb shields,
+  fluted clear lens), ribbed amber turn lamps, round driving lamps (black housing, chrome rim, reflector, bulb, ringed lens),
+  tail lamps with a clear reverse lamp in the same bezel. Lenses are see-through by blended alpha (0.4-0.62) in every file.
+  The kit can add transmission for a master, but tools/models_check.py blocks KHR_materials_transmission (the game does not load
+  it), so the monster uses alpha only.
+- Grille: chrome surround, black backing, egg-crate bars 5.2 cm deep, chrome centre bar.
+- Front bumper: pressed C-channel with two swage lines and wrapped ends, satin chrome (roughness 0.26) with no baked AO; the mirror
+  chrome under the nose overhang read black on the Models page's room light.
+- Nose: flat hood to a crisp 3 cm front edge over a flat upright face, square corners in plan (v3 rolled over 22 cm). The end-round
+  turns square to the ring edge (inplane), so the corners do not twist. Nose 2.7 cm further back to keep the side outline.
+- Door shut lines follow the analytic body section from the sill over the crease, stripe and shoulder to the window surround
+  (section_line), sampled every 6 mm (12 mm in game files) with a point on the crease. Hood line wraps the new front edge.
+- Finish: clear coat on paint_body; every black lifted to >= 0.02 linear.
+- Budget: hidden chassis mounts are plain boxes in the game files; LOD0 99,466 triangles.
+
+| gate | v4 result |
+|---|---|
+| outline vs v1 | side 0.900, front 0.901, top 0.949 (master and LOD0): PASS with almost no side margin |
+| smooth paint skin | master 0, LOD0 0 creases over 20 degrees (Low not gated, as before) |
+| overlap / orphan | PASS |
+| triangles | master 133,590; LOD0 99,466 PASS; Low 74,622 |
+| self-review | VG19 lamps, VG20 grille depth, VG21 finish, VG22 line ends all PASS; known VG01 height and VG06 no interior remain |
+| Perceptifx M01, M02, M04, M05 | PASS |
+| car-game accessory_fit (local, uncommitted) | ALL PASSED |
+
+Pictures: `monster_v4_before_after.jpg` (Cycles close-ups and the Models page, v3 left, v4 right).
