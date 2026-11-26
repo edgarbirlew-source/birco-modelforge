@@ -1,0 +1,42 @@
+{
+ "about": "Defined seams for the sedan base and its police kit (recon/sedan/sedan_g1.py), used by engine/fuse/integrity.py through recon/sedan/gates.py. Every pair is a part physically laid on, set into or bolted to the other, so the surfaces are meant to touch; each is still reported under 'seams' with its counts. Patterns are fnmatch patterns on part names.",
+ "seams": [
+  {"pair": ["body_shell*", "body_shell*"], "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"},
+  {"pair": ["body_shell*", "shut_lines"], "reason": "door, hood, deck lid and fuel door gaps drawn as a dark groove half sunk into the paint"},
+  {"pair": ["body_shell*", "window_trim"], "reason": "black window surround laid 2.5 mm over the greenhouse skin"},
+  {"pair": ["body_shell*", "glass"], "reason": "glass sits in the window opening on its black surround"},
+  {"pair": ["glass", "window_trim"], "reason": "glass laid on its black surround"},
+  {"pair": ["body_shell*", "lamp_*"], "reason": "lamp bezels and lenses set into the nose and tail faces"},
+  {"pair": ["lamp_*", "lamp_*"], "reason": "turn and reverse lenses set into the head and tail lamp units"},
+  {"pair": ["body_shell*", "grille"], "reason": "grille insert set into the nose"},
+  {"pair": ["body_shell*", "front_black"], "reason": "lower intake, grille bars and fog lamp bezels set into the front fascia"},
+  {"pair": ["body_shell*", "rear_black"], "reason": "plate pocket, lamp bezels and diffuser strip set into the tail"},
+  {"pair": ["rear_black", "plate"], "reason": "number plate in its pocket"},
+  {"pair": ["rear_black", "lamp_*"], "reason": "tail lamps in their bezels"},
+  {"pair": ["front_black", "lamp_*"], "reason": "fog lamps in their bezels"},
+  {"pair": ["front_black", "grille"], "reason": "grille bars across the grille insert"},
+  {"pair": ["body_shell*", "plate"], "reason": "number plate on the tail"},
+  {"pair": ["body_shell*", "door_handles"], "reason": "door handles mounted in the door skin"},
+  {"pair": ["body_shell*", "mirror_*"], "reason": "mirror foot bolted 7 mm into the door skin"},
+  {"pair": ["mirror_*", "mirror_*"], "reason": "mirror glass in its housing"},
+  {"pair": ["body_shell*", "exhaust"], "reason": "exhaust tips come out from under the rear bumper"},
+  {"pair": ["exhaust", "rear_black"], "reason": "exhaust tips pass the diffuser strip"},
+  {"pair": ["body_shell*", "underbody"], "reason": "axles and crossmembers run through the wheel wells into the body"},
+  {"pair": ["underbody", "wheel_*"], "reason": "axle enters the wheel centre"},
+  {"pair": ["wheel_*", "wheel_*"], "reason": "tyre on its rim; cap, lug nuts and vent recesses on the wheel face"},
+  {"pair": ["body_shell*", "kit_*"], "reason": "police kit bolted to the car: light bar feet on the roof, push bar brackets into the fascia, spotlight post on the A-pillar, antenna bases on the roof and deck"},
+  {"pair": ["front_black", "kit_pushbar"], "reason": "push bar brackets pass through the lower intake to the bumper beam"},
+  {"pair": ["kit_*", "kit_*"], "reason": "light bar lenses on the light bar base; rubber pads on the push bar; spotlight lens in its housing"},
+  {"pair": ["kit_spotlight*", "shut_lines"], "reason": "spotlight post bolted next to the front door gap"},
+  {"pair": ["shut_lines", "rear_black"], "reason": "deck lid gap runs past the plate pocket"},
+  {"pair": ["shut_lines", "lamp_*"], "reason": "hood gap runs over the top of the headlamp bezels"}
+ ],
+ "approved_small": [
+  {"part": "wheel_*", "reason": "five chrome lug nuts and eight vent recesses per wheel are real separate pieces"},
+  {"part": "kit_antennas", "reason": "antenna base pads and whips"},
+  {"part": "lamp_*", "reason": "small turn and reverse lenses"},
+  {"part": "door_handles", "reason": "one handle per door"},
+  {"part": "exhaust", "reason": "two exhaust tips"},
+  {"part": "kit_spotlight*", "reason": "spotlight lens"}
+ ]
+}
