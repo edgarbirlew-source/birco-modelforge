@@ -647,6 +647,15 @@
    "from": "Models",
    "why": "Replaced by v7 on 2026-11-26 after Edgar's notes (\"We needed to do the rear end and the tailgate the same way\"; \"Still windshield trim missing and trim around back glass and side windows. Also cab isn't designed right\"): stamped tailgate panel, housed tail lamps, step bumper with plate and hitch, bright window reveals and drip rails, upright 90s Ford cab. Kept for rollback.",
    "glb": "/models/data/ccc_monster_v6.glb"
+  },
+  {
+   "id": "ccc_monster_v7",
+   "title": "Monster Truck v7 (framed tailgate)",
+   "note": "procedural Blender build; rear end, window trim and 90s Ford cab, but a gap line and rail across the top of the tailgate made it look like it opened from a frame",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v8 on 2026-11-26 after Edgar's note (\"The line across the top of the tailgate doesn't belong there. Looks like the tailgate is opening from a frame and that's not how a tailgate works\"): drop-down tailgate with side gaps over the top edge and hinge pivots. Kept for rollback.",
+   "glb": "/models/data/ccc_monster_v7.glb"
   }
  ]
 }

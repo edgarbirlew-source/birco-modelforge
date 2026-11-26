@@ -6,7 +6,7 @@
    GET  /api/appearance/glb?source&modelId[&version]      GLB with the look written into its materials (for the game)
    GET  /api/appearance/options?source&modelId   every saved look as a colour option, modelforge-appearance/1 */
 import { randomUUID } from 'node:crypto';
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rename, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { findModel } from './corrections.mjs';
 import { readGLB, writeGLB, sha } from './edit-engine.mjs';
@@ -87,6 +87,43 @@ export async function optionsFor(bytes, ix, title) {
   return { format: LOOK_FORMAT, asset: title, current: ix.current, note: 'Node names are the contract. Each option lists only the parts it changes; everything else keeps the shipped material. Areas need the baked GLB (/api/appearance/glb).', options: [{ version: 0, name: 'Original', parts: {}, areas: [] }, ...ix.versions.map(opt)] };
 }
 
+/* A look is saved against one build of a model (baseSha256) and keyed by node index (n12.p0). When the model is rebuilt
+   (Edgar 2026-11-26: monster v8 added a tailgate part, so every node after it moved down one and his orange wheel caps would
+   have landed on the next part), carry the look over by node name: find the old build among the kept files by its hash,
+   read which node and material each key meant, and point it at the node of the same name in the new build. Areas (painted
+   triangle sets) only fit the build they were drawn on, so they are left off a rebuilt model. */
+const shaByFile = new Map();
+async function fileBySha(root, want) {
+  const dirs = [join(root, 'models/data'), join(root, 'workbench/data')];
+  for (const d of dirs) {
+    const names = await readdir(d).catch(() => []);
+    for (const n of names) {
+      if (!n.endsWith('.glb')) continue;
+      const f = join(d, n), st = await stat(f).catch(() => null); if (!st) continue;
+      const key = st.mtimeMs + ':' + st.size; let m = shaByFile.get(f);
+      if (m?.key !== key) { m = { key, sha: sha(await readFile(f)) }; shaByFile.set(f, m); }
+      if (m.sha === want) return f;
+    }
+  }
+  return null;
+}
+export async function carryLook(root, look, baseSha256, bytes) {
+  if (!look || !baseSha256 || baseSha256 === sha(Buffer.from(bytes))) return { look, carried: false };
+  const oldFile = await fileBySha(root, baseSha256); if (!oldFile) return { look, carried: false };
+  const [o, n] = [(await readGLB(await readFile(oldFile))).json, (await readGLB(Buffer.from(bytes))).json];
+  const idx = new Map(); (n.nodes || []).forEach((x, i) => { if (x.name && x.mesh != null && !idx.has(x.name)) idx.set(x.name, i); });
+  const matName = (j, node, prim) => { const m = j.meshes?.[j.nodes?.[node]?.mesh]?.primitives?.[prim]?.material; return m == null ? null : (j.materials?.[m]?.name ?? null); };
+  const move = k => {
+    const p = parseKey(k); const nm = o.nodes?.[p?.node]?.name; const ni = nm != null ? idx.get(nm) : undefined; if (ni === undefined) return null;
+    const prims = n.meshes?.[n.nodes[ni].mesh]?.primitives || []; const want = matName(o, p.node, p.prim);
+    let pi = want != null ? prims.findIndex((_, i) => matName(n, ni, i) === want) : -1; if (pi < 0) pi = p.prim < prims.length ? p.prim : -1;
+    return pi < 0 ? null : `n${ni}.p${pi}`;
+  };
+  const parts = {}, names = {};
+  for (const [k, l] of Object.entries(look.parts || {})) { const k2 = move(k); if (k2) { parts[k2] = l; if (look.names?.[k]) names[k2] = look.names[k]; } }
+  return { look: { ...look, parts, regions: [], names }, carried: true };
+}
+
 async function body(req) { let n = 0; const c = []; for await (const x of req) { n += x.length; if (n > MAX_BODY) throw new RangeError('too large'); c.push(x); } return JSON.parse(Buffer.concat(c).toString('utf8')); }
 
 export async function handleAppearance(req, res, url, { json, send, root }) {
@@ -96,9 +133,10 @@ export async function handleAppearance(req, res, url, { json, send, root }) {
       const source = url.searchParams.get('source') || '', id = url.searchParams.get('modelId') || '';
       const t = await findModel(root, source, id).catch(e => { if (e.code === 'ENOENT') return null; throw e; });
       if (!t) return json(res, 404, { error: 'Choose a saved model that still exists.' });
-      const ix = await loadIndex(source, id), cur = ix.versions.find(v => v.n === ix.current) || null;
+      const ix = await loadIndex(source, id), bytes = await readFile(t.file);
+      for (const v of ix.versions) { const c = await carryLook(root, v.look, v.baseSha256, bytes); if (c.carried) { v.look = c.look; v.baseSha256 = t.info.sha256; v.carried = true; } }
+      const cur = ix.versions.find(v => v.n === ix.current) || null;
       if (p === '/api/appearance') return json(res, 200, { model: t.info, current: ix.current, look: cur?.look || null, versions: ix.versions.map(summary) });
-      const bytes = await readFile(t.file);
       if (p === '/api/appearance/options') return json(res, 200, await optionsFor(bytes, ix, t.info.title));
       if (p === '/api/appearance/glb') {
         const want = url.searchParams.has('version') ? +url.searchParams.get('version') : ix.current;

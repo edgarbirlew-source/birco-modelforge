@@ -61,11 +61,12 @@
   {"part": "frame", "reason": "body mounts, upper shock mounts and four-link bars are separate pieces"},
   {"part": "axles_drivetrain", "reason": "hub carriers, tie rod and driveshafts"},
   {"part": "shock*", "reason": "eight coil-over shocks (body, shaft, spring)"},
+  {"part": "tailgate_hinges", "reason": "v8: one hinge pivot cap at each bottom corner of the tailgate"},
   {"part": "livery_stripe", "reason": "stripe pieces on the cab and on the bed, per side"},
   {"part": "fender_flares", "reason": "one flare per arch"},
   {"part": "grille_bars", "reason": "egg-crate bars (one row bar, five column bars)"},
   {"part": "bumper_brackets", "reason": "four brackets"},
-  {"part": "bed_wheel_tubs", "reason": "two wheel tubs"},
+  {"part": "bed_arch_tubs", "reason": "two wheel tubs (named without \"wheel\": the game spins any node with wheel in its name)"},
   {"part": "mirror_*", "reason": "mirror glass"}
  ]
 }

@@ -535,6 +535,23 @@
    "passes_on": [
     "ccc_monster v7"
    ]
+  },
+  {
+   "id": "L-MT9",
+   "vehicle": "ccc_monster v7",
+   "date": "2026-11-26",
+   "by": "Edgar",
+   "words": "The line across the top of the tailgate doesn't belong there. Looks like the tailgate is opening from a frame and that's not how a tailgate works.",
+   "cause": "the tailgate gap was drawn as a closed rectangle 3 cm below the bed top (plus a raised rail across the top in v7), so the gate looked set into a framed opening; a real drop-down tailgate's top edge is the top of the bed's back and its only gaps are the two sides and the bottom",
+   "gates": [
+    "overlap and orphan (hinge pivot caps listed as approved separate parts)",
+    "VG22 line ends (side gaps end on the bed at the top)"
+   ],
+   "build_rule": "realism.build.rear_and_trim: drop-down tailgate, side gaps over the top edge, no line across its face, hinge pivots at the bottom corners",
+   "caught_on": [],
+   "passes_on": [
+    "ccc_monster v8"
+   ]
   }
  ],
  "still_manual": [

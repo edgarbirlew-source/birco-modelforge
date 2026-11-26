@@ -200,3 +200,33 @@ What changed (recon/monster/monster_g1.py):
 
 Pictures: `monster_v7_before_after.jpg` (the Models page, v6 left, v7 right: front, front three-quarter, rear, rear
 three-quarter, side, windshield from above).
+
+## v8: tailgate as a drop-down gate (2026-11-26)
+
+Edgar on v7 (circled the top of the tailgate): "The line across the top of the tailgate doesn't belong there. Looks like the
+tailgate is opening from a frame and that's not how a tailgate works." The gap was a closed rectangle 3 cm under the bed top,
+plus v7's raised rail across the top. Now there is no line or rail across the tailgate's face: its two side gaps run from the
+bottom gap up beside the tail lamp housings, over the top edge and across the gate's top to the bed, and hinge pivot caps sit
+at the bottom corners. Everything else is v7.
+
+| gate | v8 result |
+|---|---|
+| smooth / overlap / orphan | PASS on master, LOD0 and Low (hinge caps listed as approved separate parts) |
+| triangles | master 146,254; LOD0 99,429; Low 78,787 |
+| Perceptifx | M01, M04 (worst 1.5%), M05 pass |
+| self-review | only the known VG01 height and VG06 interior (VG13 is the master's size, the game file is under) |
+
+Pictures: `monster_v8_before_after.jpg` (v7 left, v8 right: rear, rear three-quarter, tailgate close-up).
+
+Game fixes found while checking v8 in car-game (Edgar 2026-11-26: "Why is it messed up in the game?"):
+
+- The speckled windshield and grainy chrome were the game squeezing the 99k-triangle game file into an 80k budget by
+  merging vertices on a grid (car-game src/glb.js `decimate`), which fused the glass, its black surround and the body
+  under it. The ship patch now gives the monster truck `maxTris: 100000` (the game allows up to 100k, 220k with a light
+  model); a local game build then shows clean glass.
+- The bed's wheel tubs were named `bed_wheel_tubs`; the game spins every node with "wheel" in its name, so it saw five
+  wheels. Renamed `bed_arch_tubs`.
+- The black window surround material is now `trim_surround_black`: the game treats any material named glass/window as
+  mirror-like glass.
+- Saved part colours (Edgar's orange mirrors and wheel caps) now carry to a rebuilt model by node name
+  (host/appearance.mjs `carryLook`); before, v8's extra tailgate part would have moved every later node down one.

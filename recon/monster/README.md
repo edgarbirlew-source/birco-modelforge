@@ -19,8 +19,8 @@ roof light bar seat (car-game test/accessory_fit.js). Four driving lamps stand o
 
 | use | command | triangles |
 |---|---|---|
-| Workbench master (ccc_monster_v7.glb) | `python3 monster_g1.py out.glb` | 145,862 |
-| game LOD0 (not shipped yet) | `python3 monster_g1.py out.glb --q=0.42 --qbody=1` (v7: was 0.5) | 99,613 |
+| Workbench master (ccc_monster_v8.glb) | `python3 monster_g1.py out.glb` | 146,254 |
+| game LOD0 (not shipped yet) | `python3 monster_g1.py out.glb --q=0.42 --qbody=1` (v7: was 0.5) | 99,429 |
 | game Low / far rivals (not shipped yet) | `python3 monster_g1.py out.glb --q=0.45 --qbody=0.7` | 78,971 |
 
 `--q` samples wheels, glass, chassis and small parts less densely; `--qbody` keeps the body skin at full density (lower body
@@ -58,7 +58,7 @@ takes `recess` to set the bars back behind the surround lip. Round lights stand 
 
 ## Rear end, window trim and cab (v7, Edgar 2026-11-26)
 
-The rear gets the same treatment as the front: a raised stamped tailgate panel and top rail with the handle in a black pocket
+The rear gets the same treatment as the front: a raised stamped tailgate panel with the handle in a black pocket (v8: no rail or gap line across the top; the tailgate is a drop-down gate whose side gaps run over the top edge, `build_tailgate_line`, with hinge pivots `build_tailgate_hinges`)
 (`build_bed_parts`; the bed's flat end plates are shrinking rings, so they no longer shade as an X), tail lamps in chrome
 housings standing proud, and a pressed step bumper (`build_rear_bumper`: the front's `channel_bumper` turned round, step pads,
 plate pocket, hitch on a crossmember). Every glass opening has a bright reveal moulding (`bead_loop` round the outer edge of the

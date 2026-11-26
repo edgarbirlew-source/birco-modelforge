@@ -8,7 +8,7 @@ import { readGLB, sha } from './edit-engine.mjs';
 import { resolveLook, gltfWithLook, packTris, unpackTris, cleanLookDoc, finishOf, alikeKey, niceName, hexToLinear, linearToHex } from './public/mf-look.mjs';
 
 process.env.MF_APPEARANCE_DIR = await mkdtemp(join(tmpdir(), 'mf-look-'));
-const { bakeLook, handleAppearance } = await import('./appearance.mjs');
+const { bakeLook, handleAppearance, carryLook } = await import('./appearance.mjs');
 const ROOT = new URL('./public/', import.meta.url).pathname.replace(/\/$/, '');
 const HOTROD = await readFile(join(ROOT, 'models/data/ccc_hotrod_v4.glb'));
 const ELIJAH = await readFile(join(ROOT, 'models/data/elijah_v2.glb'));
@@ -97,4 +97,16 @@ test('typed instructions share the finishes: "make the grille chrome" chromes on
   assert.equal(mat('grille_shell').pbrMetallicRoughness.metallicFactor, 1);
   assert.equal(mat('body_shell').name, 'paint_body'); assert.notEqual(mat('body_shell').pbrMetallicRoughness.metallicFactor, 1);
   const same = await runEdit(HOTROD, 'make the mirror chrome'); assert.equal(same.changed, false); assert.match(same.notDone[0].reason, /already chrome/);
+});
+
+test('a saved look follows a rebuilt model by node name (monster v7 -> v8: a new tailgate part moved every later node)', async () => {
+  const v7 = await readFile(join(ROOT, 'models/data/ccc_monster_v7.glb')), v8 = await readFile(join(ROOT, 'models/data/ccc_monster_v8.glb'));
+  const [a, b] = [(await readGLB(v7)).json, (await readGLB(v8)).json];
+  const keys = ['mirror_l', 'wheel_front_l', 'wheel_rear_r'].map(n => 'n' + nodeIx(a, n) + '.p0');
+  assert.notEqual(nodeIx(a, 'wheel_front_l'), nodeIx(b, 'wheel_front_l'));
+  const look = { parts: Object.fromEntries(keys.map(k => [k, { color: '#ff8800' }])), regions: [{ part: keys[0], tris: 'AA==' }], names: {} };
+  const same = await carryLook(ROOT, look, sha(v8), v8); assert.equal(same.carried, false);
+  const r = await carryLook(ROOT, look, sha(v7), v8); assert.ok(r.carried); assert.equal(r.look.regions.length, 0);
+  const moved = Object.keys(r.look.parts).map(k => b.nodes[+/^n(\d+)/.exec(k)[1]].name);
+  assert.deepEqual(moved, ['mirror_l', 'wheel_front_l', 'wheel_rear_r']);
 });
