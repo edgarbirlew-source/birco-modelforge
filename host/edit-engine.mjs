@@ -393,6 +393,25 @@ export const OPS = {
     ctx.materialsChanged = true;
     return `${touched.join(', ')} → ${name}`;
   },
+  trim(ctx, { parts, side }) { // take away one section of a part ("the line across the top of the tailgate"), keep the rest
+    const ax = { top: 1, bottom: 1, left: 0, right: 0, front: 2, rear: 2 }[side], hi = ['top', 'right', 'rear'].includes(side);
+    if (ax == null) fail('Say which section to take away: the top, bottom, front, back, left or right.');
+    const tris = []; // [prim, t, centroid]
+    for (const pt of parts) for (const p of pt.prims) { const P = p.pos, I = p.idx; for (let t = 0; t < I.length; t += 3) tris.push([pt, p, t, (P[I[t] * 3 + ax] + P[I[t + 1] * 3 + ax] + P[I[t + 2] * 3 + ax]) / 3]); }
+    if (!tris.length) fail('This part has no surface to trim.');
+    let lo = Infinity, top = -Infinity; for (const x of tris) { lo = Math.min(lo, x[3]); top = Math.max(top, x[3]); }
+    const span = top - lo; if (span < 1e-4) fail(`${parts.map(p => p.name).join(', ')} is flat across that direction, so there is no ${side} section to take away. Remove the whole part instead.`);
+    // the section is the dense band at that end (a rail or line along the edge), else the outer 15%
+    const B = 50, bins = new Array(B).fill(0), bin = c => Math.min(B - 1, Math.floor((hi ? top - c : c - lo) / span * B)); for (const x of tris) bins[bin(x[3])]++;
+    const nz = bins.filter(Boolean).sort((a, b) => a - b), med = nz[Math.floor(nz.length / 2)] || 0; let k = 0;
+    while (k < B * 0.4 && bins[k] > 2 * med) k++;
+    if (!k) k = Math.round(B * 0.15);
+    const cut = new Set(tris.filter(x => bin(x[3]) < k).map(x => x[1].k + ':' + x[2] + ':' + x[0].node));
+    if (cut.size === tris.length) fail(`That is all of ${parts.map(p => p.name).join(', ')}; say “remove the …” to take the whole part away.`);
+    let n = 0; const left = [];
+    for (const pt of parts) { let any = false; for (const p of pt.prims) { const keep = []; for (let t = 0; t < p.idx.length; t += 3) { if (cut.has(p.k + ':' + t + ':' + pt.node)) { n++; any = true; continue; } keep.push(p.idx[t], p.idx[t + 1], p.idx[t + 2]); } if (keep.length !== p.idx.length) { p.idx = Uint32Array.from(keep); p.idxChanged = true; } } if (any) { pt.changed = true; left.push(pt.name); } }
+    return `took away the ${side} section (${n} of ${tris.length} triangles, the outer ${cm(span * k / B)}) of ${left.join(', ')}; the rest is kept`;
+  },
   remove(ctx, { parts }) {
     for (const pt of parts) { if (pt.node < 0) fail('This part is not placed by the scene, so it cannot be removed here.'); const n = ctx.doc.json.nodes[pt.node]; delete n.mesh; pt.removed = true; }
     return 'removed from the copy (still in the original)';
@@ -479,12 +498,14 @@ export function writeGLB(doc) {
     if (pt.shared && pt.node >= 0) { json.meshes.push(JSON.parse(JSON.stringify(json.meshes[pt.mesh]))); node.mesh = json.meshes.length - 1; pt.shared = false; pt.mesh = node.mesh; }
     const mesh = json.meshes[node.mesh], im = inv(pt.matrix), nt = [pt.matrix[0], pt.matrix[4], pt.matrix[8], 0, pt.matrix[1], pt.matrix[5], pt.matrix[9], 0, pt.matrix[2], pt.matrix[6], pt.matrix[10], 0, 0, 0, 0, 1];
     for (const p of pt.prims) {
-      if (p.nor) { if (p.resmooth || !p.fields) recomputeNormals(p); else fieldNormals(p); }
+      const trimOnly = p.idxChanged && !p.fields && !p.resmooth; // a section taken away: points and normals as they were
+      if (p.nor && !trimOnly) { if (p.resmooth || !p.fields) recomputeNormals(p); else fieldNormals(p); }
       const local = new Float64Array(p.pos.length); for (let i = 0; i < local.length; i += 3) xf(im, p.pos, i, local);
       const mn = [0, 1, 2].map(c => { let v = Infinity; for (let i = c; i < local.length; i += 3) v = Math.min(v, local[i]); return Math.fround(v); }), mx = [0, 1, 2].map(c => { let v = -Infinity; for (let i = c; i < local.length; i += 3) v = Math.max(v, local[i]); return Math.fround(v); });
       const prim = mesh.primitives[p.k];
       prim.attributes.POSITION = addAcc(local, 'VEC3', mn, mx);
-      if (p.nor) { const ln = new Float64Array(p.nor.length); for (let i = 0; i < ln.length; i += 3) { xf(nt, p.nor, i, ln, 0); const l = Math.hypot(ln[i], ln[i + 1], ln[i + 2]) || 1; ln[i] /= l; ln[i + 1] /= l; ln[i + 2] /= l; } prim.attributes.NORMAL = addAcc(ln, 'VEC3'); }
+      if (p.idxChanged) { json.accessors.push({ bufferView: addView(Buffer.from(Uint32Array.from(p.idx).buffer), 34963), componentType: 5125, count: p.idx.length, type: 'SCALAR' }); prim.indices = json.accessors.length - 1; }
+      if (p.nor && !trimOnly) { const ln = new Float64Array(p.nor.length); for (let i = 0; i < ln.length; i += 3) { xf(nt, p.nor, i, ln, 0); const l = Math.hypot(ln[i], ln[i + 1], ln[i + 2]) || 1; ln[i] /= l; ln[i + 1] /= l; ln[i + 2] /= l; } prim.attributes.NORMAL = addAcc(ln, 'VEC3'); }
       if (prim.targets) delete prim.targets; // morph targets would no longer line up with the edited shape
     }
   }

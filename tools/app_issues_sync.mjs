@@ -42,11 +42,13 @@ for (const i of issues.slice().reverse()) {
     `- Page: \`${i.page || '?'}\`${i.view ? ', view: ' + i.view : ''}${i.part ? ', selected part: ' + i.part : ''}`,
     circled.length ? `- Circled on a snapshot: ${circled.map(c => '`' + c + '`').join(', ')}` : '- Nothing circled on a snapshot of the model',
     i.from === 'edit' ? `- Sent with an Edit with instructions request${i.correctionId ? ' `' + i.correctionId + '`' : ''}` : '',
+    ...(i.builder?.clauses?.length ? [' ', '**The app could not do this part, so it needs a builder:**', ...i.builder.clauses.map(c => `- “${c.text}”${c.parts?.length ? ' (about ' + c.parts.map(p => '`' + p + '`').join(', ') + ')' : ''}: ${c.reason}`), ' '] : []),
     `- Files: [reports/${i.id}](https://github.com/${REPO}/tree/app-issues/${rel}) (report.json has the camera of each snapshot and the 3D point of each circle)`, '',
     ...i.images.map(m => `**Picture ${m.n}** (${m.kind === 'snapshot' ? 'snapshot of the viewer' + (m.view ? ', ' + m.view : '') : 'added picture'}${m.hits.length ? ', circled ' + [...new Set(m.hits.map(h => h.name))].join(', ') : ''})\n\n![picture ${m.n}](${raw(m.file)})\n`),
     '', '_Filed automatically by the app-issues workflow. Close it when fixed, and mark the report Fixed in the app._',
   ].filter(x => x !== '').join('\n');
-  const title = `App report: ${i.model.title || i.model.id || 'ModelForge'}: ${(i.note || 'screenshots').split(/[.\n]/)[0].slice(0, 70)}`;
+  const what = i.builder?.clauses?.[0]?.text || i.note || 'screenshots';
+  const title = `App report${i.builder ? ' (needs a builder)' : ''}: ${i.model.title || i.model.id || 'ModelForge'}: ${what.split(/[.\n]/)[0].slice(0, 70)}`;
   const issue = await gh('/issues', { title, body, labels: ['app-report', 'needs-cliff'] });
   const ok = await fetch(APP + '/api/inbox/issues/synced', { method: 'POST', headers: { ...auth, 'Content-Type': 'application/json' }, body: JSON.stringify({ id: i.id, number: issue.number, url: issue.html_url, path: rel }) });
   console.log(i.id, '->', '#' + issue.number, ok.ok ? 'marked in the app' : 'NOT marked in the app (' + ok.status + ')');
