@@ -499,6 +499,23 @@
    "passes_on": [
     "ccc_monster v5"
    ]
+  },
+  {
+   "id": "L-MT7",
+   "vehicle": "ccc_monster v5",
+   "date": "2026-11-26",
+   "by": "Edgar",
+   "words": "The grille is too small, and the wide, flat green band below it and around the lights makes the front look like a toy. Rebuild that area to match the reference ... Keep green paint only where the real truck has painted bodywork. The headlights and amber markers should sit in fitted housings with lens depth, not look like stickers.",
+   "cause": "the nose face is 0.67 m tall on a monster truck, but the grille (0.84 x 0.29 m) and lamps (0.25 x 0.175 m) were sized like a road truck's and floated in it, with the bumper below the body; the turn lamps had their own small bezels instead of one housing with the headlamp",
+   "gates": [
+    "PFX-M04 front view (black hardware must not be the only thing left once the face fills with grille and lamps: bolt-on mirrors use mech_ materials like flares)",
+    "VG01 length (lamps on bumper brackets add length)"
+   ],
+   "build_rule": "realism.build.front_end: grille, lamps and bumper fill the face from the hood edge down (no painted band wider than ~3 cm between them); headlamp and park lamp share one housing standing proud; grille bars set back behind the surround lip",
+   "caught_on": [],
+   "passes_on": [
+    "ccc_monster v6"
+   ]
   }
  ],
  "still_manual": [

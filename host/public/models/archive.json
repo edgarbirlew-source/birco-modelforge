@@ -629,6 +629,15 @@
    "from": "Models",
    "why": "Replaced by v5 on 2026-11-26 after Edgar's note (\"Truck is still not crisp ... cab is too short/low ... windshield has some line up issues\"): taller cab, even A-pillar, crisper declared edges. Kept for rollback.",
    "glb": "/models/data/ccc_monster_v4.glb"
+  },
+  {
+   "id": "ccc_monster_v5",
+   "title": "Monster Truck v5 (small grille)",
+   "note": "procedural Blender build, sha256 6435ff44...; taller cab and crisp edges, but a small grille and lamps floating in a wide flat green front",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v6 on 2026-11-26 after Edgar's note (\"The grille is too small, and the wide, flat green band below it and around the lights makes the front look like a toy\"): big recessed grille, fitted lamp housings, bumper right under the grille, round lights on mounts. Kept for rollback.",
+   "glb": "/models/data/ccc_monster_v5.glb"
   }
  ]
 }
