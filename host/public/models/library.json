@@ -648,47 +648,51 @@
   {
    "id": "ccc_monster",
    "title": "Monster Truck",
-   "date": "2026-11-24",
-   "glb": "data/ccc_monster.glb",
-   "sha256": "a3935741dfb300a224c2742b83e2aa566695aedfe1288e46c053cc849d8525b8",
-   "thumb": "img/ccc_monster.jpg",
+   "date": "2026-11-26",
+   "glb": "data/ccc_monster_v2.glb",
+   "sha256": "a347c5d82c6c828307e8121098b253d92715c263dd22e4d848c8fef446cd98b9",
+   "thumb": "img/ccc_monster_v2.jpg",
    "photos": [
-    "img/ccc_monster.jpg",
-    "img/ccc_monster_views.jpg"
+    "img/ccc_monster_v2.jpg",
+    "img/ccc_monster_v2_views.jpg"
    ],
-   "summary": "Cross Country Chaos Monster Truck, the same file the game uses. Lifted pickup with roll cage and huge lugged tyres. Body, grille surround and bumpers are one smooth flat paint the paint shop can recolour; glass, lights, chrome, chassis and suspension never take paint. Pick a colour in the vehicle viewer to try it.",
-   "source": "hyper3d Rodin Gen-2 from the car-game vector pack reference views (left, front, rear, right, top), maker badges painted out. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, chassis_mech, plate_number, satin_trim and lights; paint is one flat colour of the paint hue (extras paintHue), every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
+   "summary": "Cross Country Chaos Monster Truck, v2 (2026-11-26): rebuilt cleanly in Blender the same way as the '32 Hot Rod and the Police Interceptor, instead of the cleaned AI scan, and reshaped to the game truck's outline (Edgar 2026-11-26). One continuous regular-cab body skin (the cab rises out of the body, nothing stacked on), a separate pickup bed with wheel tubs and a tailgate, real glass and black window surrounds, truck mirrors on arms bolted to the doors, square headlamps, chrome grille surround, steel bumpers on frame brackets, four driving lamps on the front bumper, low black fender flares, a frame with boxed belly side plates, four-link suspension and link-mount crossmembers, two red coil-over shocks per wheel, trussed axles and differentials, a roll cage in the bed with its hoop right behind the cab and two braces back to the bed rails, and huge chevron-lug tyres on polished beadlock wheels. Same wheel positions and tyre size as the game truck. The roof is a clean flat crown, so the shop's roof scoop and roof light bar both seat on it (the old roof lamp pods moved to the bumper). Monster green by default; the colour picker recolours the body and keeps the black side stripe. The game still uses v1 until Edgar approves.",
+   "source": "Procedural Blender build recon/monster/monster_g1.py (shared helpers recon/sedan/mfgeom.py). Size and stance from the game's monster truck file (ccc_monster.glb, v1): wheel centres, tyre size, length, width, belt and roof height. No scan, no textures, no photo pixels, no badges; the side stripe is vector geometry (paint_livery_black). Ambient occlusion baked to vertex colour. Photos: Cycles renders of this file. Gates: recon/sedan/gates.py with engine/fuse/integrity_seams_monster.json, evidence/monster_g1.",
    "checks": [
     [
-     "Paint covers every body panel (Perceptifx PFX-M04, worst view 0.8% unpainted)",
+     "Size and stance: wheel centres within 7 mm of the game truck, length within 4.2 cm, width within 1.1 cm. Overall height is 18.2 cm lower on purpose: the old roof lamp pods are gone (the cab roof is the old cab roof height, 2.41 m)",
      true
     ],
     [
-     "No old paint colour left on the body (Perceptifx PFX-M09, worst view 0.0%)",
+     "Outline against the AI-scan truck it replaces (not a photo test): side 0.905, front 0.902, top 0.947, gate 0.90 in every view (the game file passes too: 0.905 / 0.902 / 0.947). Reshaped to it on Edgar's choice: regular cab, cage hoop behind the cab, belly side plates, link-mount crossmembers, axle truss. Evidence: evidence/monster_g1",
      true
     ],
     [
-     "Stays unpainted: glass, tyres, wheels, lights, chrome, engine, chassis and plates (PFX-M05, 0.00% changed)",
+     "Smooth paint skin: no visible crease over 20 degrees (63,626 edges checked)",
      true
     ],
     [
-     "Smooth flat paint: no drawn lines or blotches (PFX-M03 strokes 0.0%, PFX-M06 0.019)",
+     "Overlap and orphan tests pass with the monster truck seam list (engine/fuse/integrity_seams_monster.json)",
      true
     ],
     [
-     "82,319 triangles in all, four 6k-triangle lugged wheels; wheel sizes and positions match the game (game loader check)",
+     "Workbench model 117,064 triangles (full detail); the game file built from the same script (--q=0.5 --qbody=1) is 95,320 triangles (under 100k), Low 74,296; four wheel nodes",
      true
     ],
     [
-     "File: quantized, one 2048 body texture, plain flat colours for glass, trim and chassis; 2.7 MB",
+     "Flat paint with no texture: green paint_body plus the black side stripe (paint_livery_black, which colour changes leave alone); glass, trim, lamps, chassis and wheels never take paint",
      true
     ],
     [
-     "Owner look review",
+     "Shop roof scoop and roof light bar seat on the new roof on a local game build (car-game test/accessory_fit.js: roof scoop foot 9 cm into the skin, light bar feet 9 cm; hood scoop, shaker and cowl seat too)",
+     true
+    ],
+    [
+     "Owner look review of v2",
      null
     ],
     [
-     "Game copy: this same file is the game's Monster Truck (car-game PR #287)",
+     "Game copy: the game still uses v1 (car-game PR #287) until Edgar approves",
      null
     ]
    ],

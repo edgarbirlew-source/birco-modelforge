@@ -1,0 +1,607 @@
+{
+ "size": {
+  "ref_overall": [
+   3.243,
+   4.988,
+   2.606
+  ],
+  "new_overall": [
+   3.254,
+   5.03,
+   2.424
+  ],
+  "new_body": [
+   2.314,
+   5.03,
+   1.878
+  ],
+  "ref_wheels": {
+   "wheel_front_l": [
+    -1.24,
+    1.731,
+    0.734
+   ],
+   "wheel_front_r": [
+    1.235,
+    1.732,
+    0.733
+   ],
+   "wheel_rear_l": [
+    -1.239,
+    -1.715,
+    0.733
+   ],
+   "wheel_rear_r": [
+    1.23,
+    -1.715,
+    0.733
+   ]
+  },
+  "new_wheels": {
+   "wheel_front_l": [
+    -1.237,
+    1.731,
+    0.733
+   ],
+   "wheel_front_r": [
+    1.237,
+    1.731,
+    0.733
+   ],
+   "wheel_rear_l": [
+    -1.237,
+    -1.715,
+    0.733
+   ],
+   "wheel_rear_r": [
+    1.237,
+    -1.715,
+    0.733
+   ]
+  },
+  "wheel_centre_max_diff_m": 0.007,
+  "overall_max_diff_m": 0.181,
+  "status": "FAIL"
+ },
+ "outline": {
+  "side": 0.9051,
+  "front": 0.9017,
+  "top": 0.9466,
+  "status": "PASS",
+  "rule": "IoU >= 0.90 in every view against the car it replaces (grey both, red only the old car, blue only the new one)"
+ },
+ "smooth": {
+  "edges": 63626,
+  "creases_over_20deg": 0,
+  "creases_hidden_under_trim": 0,
+  "worst": [],
+  "status": "PASS"
+ },
+ "paint": {
+  "textures": 0,
+  "status": "PASS"
+ },
+ "tris": {
+  "lod0": 117064,
+  "status": "FAIL"
+ },
+ "overlap": {
+  "status": "PASS",
+  "failing_pairs": 0,
+  "seam_pairs": 72,
+  "failures": [],
+  "seams": [
+   {
+    "a": "axles_drivetrain",
+    "b": "frame",
+    "cross": 414,
+    "under1mm": 19,
+    "reason": "four-link bars bolted to the axles; driveshafts and transmission pass through the crossmembers"
+   },
+   {
+    "a": "axles_drivetrain",
+    "b": "wheel_front_l_8a06c6",
+    "cross": 84,
+    "under1mm": 0,
+    "reason": "axle ends enter the wheel centres"
+   },
+   {
+    "a": "axles_drivetrain",
+    "b": "wheel_front_r_14da86",
+    "cross": 84,
+    "under1mm": 0,
+    "reason": "axle ends enter the wheel centres"
+   },
+   {
+    "a": "axles_drivetrain",
+    "b": "wheel_rear_l_706e1f",
+    "cross": 84,
+    "under1mm": 0,
+    "reason": "axle ends enter the wheel centres"
+   },
+   {
+    "a": "axles_drivetrain",
+    "b": "wheel_rear_r_765c65",
+    "cross": 84,
+    "under1mm": 0,
+    "reason": "axle ends enter the wheel centres"
+   },
+   {
+    "a": "bed_0d97a7",
+    "b": "bed_3356d4",
+    "cross": 0,
+    "under1mm": 152,
+    "reason": "bed paint, bed liner and wheel-well faces of the same bed (one mesh); wheel tubs set on the bed floor and side walls"
+   },
+   {
+    "a": "bed_0d97a7",
+    "b": "bed_3f9384",
+    "cross": 0,
+    "under1mm": 188,
+    "reason": "bed paint, bed liner and wheel-well faces of the same bed (one mesh); wheel tubs set on the bed floor and side walls"
+   },
+   {
+    "a": "bed_0d97a7",
+    "b": "bed_wheel_tubs",
+    "cross": 278,
+    "under1mm": 10,
+    "reason": "bed paint, bed liner and wheel-well faces of the same bed (one mesh); wheel tubs set on the bed floor and side walls"
+   },
+   {
+    "a": "bed_0d97a7",
+    "b": "roll_cage",
+    "cross": 58,
+    "under1mm": 2,
+    "reason": "cage legs bolted through the bed floor and rails"
+   },
+   {
+    "a": "bed_0d97a7",
+    "b": "roll_cage_plates",
+    "cross": 74,
+    "under1mm": 108,
+    "reason": "cage legs bolted through the bed floor and rails"
+   },
+   {
+    "a": "bed_3356d4",
+    "b": "bed_3f9384",
+    "cross": 0,
+    "under1mm": 350,
+    "reason": "bed paint, bed liner and wheel-well faces of the same bed (one mesh); wheel tubs set on the bed floor and side walls"
+   },
+   {
+    "a": "bed_3356d4",
+    "b": "fender_flares",
+    "cross": 238,
+    "under1mm": 4,
+    "reason": "fender flares sunk 5 mm into the bed sides round the rear arches"
+   },
+   {
+    "a": "bed_3356d4",
+    "b": "frame",
+    "cross": 268,
+    "under1mm": 187,
+    "reason": "bed mounts and rear upper shock mounts under the bed floor"
+   },
+   {
+    "a": "bed_3356d4",
+    "b": "lamp_reverse",
+    "cross": 22,
+    "under1mm": 215,
+    "reason": "tail and reverse lamps set into the bed's rear corners"
+   },
+   {
+    "a": "bed_3356d4",
+    "b": "lamp_tail",
+    "cross": 182,
+    "under1mm": 80,
+    "reason": "tail and reverse lamps set into the bed's rear corners"
+   },
+   {
+    "a": "bed_3356d4",
+    "b": "roll_cage",
+    "cross": 6,
+    "under1mm": 0,
+    "reason": "cage legs bolted through the bed floor and rails"
+   },
+   {
+    "a": "bed_3356d4",
+    "b": "tailgate_handle",
+    "cross": 38,
+    "under1mm": 45,
+    "reason": "tailgate gap and handle on the bed's rear wall"
+   },
+   {
+    "a": "bed_3356d4",
+    "b": "tailgate_lines",
+    "cross": 504,
+    "under1mm": 931,
+    "reason": "tailgate gap and handle on the bed's rear wall"
+   },
+   {
+    "a": "bed_3f9384",
+    "b": "bed_wheel_tubs",
+    "cross": 338,
+    "under1mm": 0,
+    "reason": "bed paint, bed liner and wheel-well faces of the same bed (one mesh); wheel tubs set on the bed floor and side walls"
+   },
+   {
+    "a": "bed_3f9384",
+    "b": "fender_flares",
+    "cross": 293,
+    "under1mm": 0,
+    "reason": "fender flares sunk 5 mm into the bed sides round the rear arches"
+   },
+   {
+    "a": "bed_3f9384",
+    "b": "frame",
+    "cross": 48,
+    "under1mm": 0,
+    "reason": "bed mounts and rear upper shock mounts under the bed floor"
+   },
+   {
+    "a": "body_shell_0e9917",
+    "b": "body_shell_48f5b0",
+    "cross": 1,
+    "under1mm": 2935,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_0e9917",
+    "b": "fender_flares",
+    "cross": 322,
+    "under1mm": 13,
+    "reason": "fender flares sunk 5 mm into the skin round the front arches"
+   },
+   {
+    "a": "body_shell_0e9917",
+    "b": "frame",
+    "cross": 120,
+    "under1mm": 3,
+    "reason": "body mounts and upper shock mounts under the cab floor"
+   },
+   {
+    "a": "body_shell_48f5b0",
+    "b": "door_handles",
+    "cross": 108,
+    "under1mm": 107,
+    "reason": "door handles mounted in the door skin"
+   },
+   {
+    "a": "body_shell_48f5b0",
+    "b": "fender_flares",
+    "cross": 495,
+    "under1mm": 178,
+    "reason": "fender flares sunk 5 mm into the skin round the front arches"
+   },
+   {
+    "a": "body_shell_48f5b0",
+    "b": "frame",
+    "cross": 284,
+    "under1mm": 104,
+    "reason": "body mounts and upper shock mounts under the cab floor"
+   },
+   {
+    "a": "body_shell_48f5b0",
+    "b": "grille_surround",
+    "cross": 492,
+    "under1mm": 181,
+    "reason": "grille surround, insert and bars set into the nose"
+   },
+   {
+    "a": "body_shell_48f5b0",
+    "b": "lamp_head_bezel",
+    "cross": 348,
+    "under1mm": 2113,
+    "reason": "headlamp bezels, lenses and turn lamps set into the nose; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_48f5b0",
+    "b": "mirror_l",
+    "cross": 102,
+    "under1mm": 46,
+    "reason": "mirror foot bolted 7 mm into the door skin"
+   },
+   {
+    "a": "body_shell_48f5b0",
+    "b": "mirror_r",
+    "cross": 96,
+    "under1mm": 42,
+    "reason": "mirror foot bolted 7 mm into the door skin"
+   },
+   {
+    "a": "body_shell_48f5b0",
+    "b": "shut_lines",
+    "cross": 2942,
+    "under1mm": 3616,
+    "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "bumper_brackets",
+    "b": "bumpers",
+    "cross": 182,
+    "under1mm": 31,
+    "reason": "bumpers on their brackets; step plate on the rear bumper"
+   },
+   {
+    "a": "bumper_brackets",
+    "b": "frame",
+    "cross": 50,
+    "under1mm": 56,
+    "reason": "bumper brackets bolted to the frame rails"
+   },
+   {
+    "a": "bumpers",
+    "b": "lamp_pods",
+    "cross": 88,
+    "under1mm": 2,
+    "reason": "driving lamp posts bolted to the front bumper"
+   },
+   {
+    "a": "bumpers",
+    "b": "plate",
+    "cross": 48,
+    "under1mm": 140,
+    "reason": "number plate on the rear bumper"
+   },
+   {
+    "a": "frame",
+    "b": "shock_shafts",
+    "cross": 192,
+    "under1mm": 20,
+    "reason": "coil-over shocks in their upper mounts; springs pass the shock tower"
+   },
+   {
+    "a": "frame",
+    "b": "shock_springs",
+    "cross": 96,
+    "under1mm": 32,
+    "reason": "coil-over shocks in their upper mounts; springs pass the shock tower"
+   },
+   {
+    "a": "grille",
+    "b": "grille_bars",
+    "cross": 1162,
+    "under1mm": 1134,
+    "reason": "grille bars across the insert, insert inside the chrome surround"
+   },
+   {
+    "a": "grille",
+    "b": "grille_surround",
+    "cross": 294,
+    "under1mm": 140,
+    "reason": "grille bars across the insert, insert inside the chrome surround"
+   },
+   {
+    "a": "lamp_pods",
+    "b": "lamp_pods_lens",
+    "cross": 0,
+    "under1mm": 320,
+    "reason": "lenses in their bezels and housings"
+   },
+   {
+    "a": "livery_stripe",
+    "b": "mirror_l",
+    "cross": 23,
+    "under1mm": 22,
+    "reason": "mirror foot bolted through the stripe"
+   },
+   {
+    "a": "livery_stripe",
+    "b": "mirror_r",
+    "cross": 21,
+    "under1mm": 25,
+    "reason": "mirror foot bolted through the stripe"
+   },
+   {
+    "a": "livery_stripe",
+    "b": "shut_lines",
+    "cross": 0,
+    "under1mm": 4,
+    "reason": "door gaps cross the side stripe"
+   },
+   {
+    "a": "mirror_l",
+    "b": "mirror_l_glass",
+    "cross": 66,
+    "under1mm": 80,
+    "reason": "mirror glass in its housing"
+   },
+   {
+    "a": "mirror_r",
+    "b": "mirror_r_glass",
+    "cross": 66,
+    "under1mm": 80,
+    "reason": "mirror glass in its housing"
+   },
+   {
+    "a": "roll_cage",
+    "b": "roll_cage_plates",
+    "cross": 420,
+    "under1mm": 72,
+    "reason": "cage tubes welded to each other and to their base plates"
+   },
+   {
+    "a": "shock_shafts",
+    "b": "shocks",
+    "cross": 224,
+    "under1mm": 0,
+    "reason": "shock body, shaft and spring of one coil-over"
+   },
+   {
+    "a": "wheel_front_l_3f60dd",
+    "b": "wheel_front_l_7f5f9e",
+    "cross": 1912,
+    "under1mm": 282,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_l_7f5f9e",
+    "b": "wheel_front_l_a472df",
+    "cross": 336,
+    "under1mm": 112,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_l_7f5f9e",
+    "b": "wheel_front_l_d31f18",
+    "cross": 224,
+    "under1mm": 0,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_l_a472df",
+    "b": "wheel_front_l_d31f18",
+    "cross": 112,
+    "under1mm": 392,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_l_d31f18",
+    "b": "wheel_front_l_e55758",
+    "cross": 232,
+    "under1mm": 176,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_l_d31f18",
+    "b": "wheel_front_l_f2b820",
+    "cross": 16,
+    "under1mm": 264,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_r_0774c5",
+    "b": "wheel_front_r_51ef49",
+    "cross": 16,
+    "under1mm": 264,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_r_31e132",
+    "b": "wheel_front_r_51ef49",
+    "cross": 224,
+    "under1mm": 0,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_r_31e132",
+    "b": "wheel_front_r_80e7de",
+    "cross": 336,
+    "under1mm": 112,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_r_31e132",
+    "b": "wheel_front_r_c9f381",
+    "cross": 2196,
+    "under1mm": 370,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_r_51ef49",
+    "b": "wheel_front_r_61300a",
+    "cross": 248,
+    "under1mm": 160,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_r_51ef49",
+    "b": "wheel_front_r_80e7de",
+    "cross": 112,
+    "under1mm": 392,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_l_011823",
+    "b": "wheel_rear_l_3ec9a1",
+    "cross": 232,
+    "under1mm": 176,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_l_011823",
+    "b": "wheel_rear_l_73239d",
+    "cross": 224,
+    "under1mm": 0,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_l_011823",
+    "b": "wheel_rear_l_763c0b",
+    "cross": 112,
+    "under1mm": 392,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_l_011823",
+    "b": "wheel_rear_l_8640b8",
+    "cross": 16,
+    "under1mm": 264,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_l_73239d",
+    "b": "wheel_rear_l_763c0b",
+    "cross": 336,
+    "under1mm": 112,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_l_73239d",
+    "b": "wheel_rear_l_e2f0b2",
+    "cross": 1912,
+    "under1mm": 282,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_r_098604",
+    "b": "wheel_rear_r_b6335d",
+    "cross": 248,
+    "under1mm": 160,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_r_1df1df",
+    "b": "wheel_rear_r_1f7ba5",
+    "cross": 2196,
+    "under1mm": 370,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_r_1df1df",
+    "b": "wheel_rear_r_535d0a",
+    "cross": 336,
+    "under1mm": 112,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_r_1df1df",
+    "b": "wheel_rear_r_b6335d",
+    "cross": 224,
+    "under1mm": 0,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_r_3b3fee",
+    "b": "wheel_rear_r_b6335d",
+    "cross": 16,
+    "under1mm": 264,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_r_535d0a",
+    "b": "wheel_rear_r_b6335d",
+    "cross": 112,
+    "under1mm": 392,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   }
+  ]
+ },
+ "orphan": {
+  "status": "PASS",
+  "orphans": 0,
+  "approved_small_pieces": 100,
+  "failures": []
+ },
+ "all": "FAIL"
+}
