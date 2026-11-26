@@ -795,8 +795,7 @@
     ]
    ],
    "kind": "vehicle",
-   "category": "vehicles",
-   "use": "viewer"
+   "category": "vehicles"
   },
   {
    "id": "ccc_chevy",
