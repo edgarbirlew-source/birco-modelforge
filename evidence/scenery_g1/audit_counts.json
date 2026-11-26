@@ -1,0 +1,8145 @@
+{
+ "home_circuit": {
+  "name": "Home Circuit",
+  "biome": "forest",
+  "segs": [
+   "forest"
+  ],
+  "closed": true,
+  "len": 1395,
+  "tris": 559241,
+  "byMode": {
+   "1": 414525,
+   "2": 1396,
+   "3": 86,
+   "4": 120,
+   "5": 252,
+   "7": 29820,
+   "11": 10224,
+   "12": 102818
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    698,
+    0
+   ],
+   "forest.barrierSeg": [
+    698,
+    19544
+   ],
+   "forest.grandstand": [
+    1,
+    26328
+   ],
+   "circuitdress.homeDress": [
+    1,
+    10224
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.conifer": [
+    496,
+    17856
+   ],
+   "flora.tree": [
+    291,
+    87292
+   ],
+   "flora.shrub": [
+    113,
+    7896
+   ],
+   "flora.boulder": [
+    126,
+    10080
+   ],
+   "forest.mountain": [
+    34,
+    58752
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [
+   "grandstand",
+   "lake",
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": false
+ },
+ "mx_monterrey": {
+  "name": "Monterrey to Laredo",
+  "biome": "city",
+  "segs": [
+   "city",
+   "desert"
+  ],
+  "closed": false,
+  "len": 9482,
+  "tris": 3242344,
+  "byMode": {
+   "1": 2942904,
+   "2": 8052,
+   "3": 282,
+   "4": 282,
+   "5": 24468,
+   "7": 119348,
+   "9": 2568,
+   "11": 137240,
+   "12": 7200
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    4866,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    308,
+    0
+   ],
+   "roadtrip.house": [
+    29,
+    10596
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    5,
+    2716
+   ],
+   "waterworld.adobe": [
+    92,
+    51148
+   ],
+   "heartland.windpump": [
+    32,
+    9600
+   ],
+   "heartland.fence": [
+    191,
+    18336
+   ],
+   "heartland.cow": [
+    152,
+    18240
+   ],
+   "heartland.pole": [
+    188,
+    11280
+   ],
+   "heartland.wires": [
+    180,
+    25920
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "cactus.cactus": [
+    1622,
+    2245690
+   ],
+   "flora.shrub": [
+    726,
+    50400
+   ],
+   "flora.boulder": [
+    1312,
+    104960
+   ],
+   "desert.mesa": [
+    42,
+    103488
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": false
+ },
+ "us_texas": {
+  "name": "Texas Plains",
+  "biome": "plains",
+  "segs": [
+   "plains",
+   "desert"
+  ],
+  "closed": false,
+  "len": 9475,
+  "tris": 3835263,
+  "byMode": {
+   "1": 3330667,
+   "2": 9472,
+   "3": 282,
+   "5": 23556,
+   "7": 117880,
+   "11": 325858,
+   "12": 27548
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    5450,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    208,
+    0
+   ],
+   "roadtrip.house": [
+    73,
+    26424
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    6,
+    3288
+   ],
+   "waterworld.adobe": [
+    44,
+    25140
+   ],
+   "heartland.windpump": [
+    24,
+    7200
+   ],
+   "heartland.fence": [
+    346,
+    42648
+   ],
+   "heartland.cow": [
+    171,
+    20520
+   ],
+   "heartland.barn": [
+    18,
+    7992
+   ],
+   "heartland.silo": [
+    30,
+    17280
+   ],
+   "heartland.bale": [
+    267,
+    23496
+   ],
+   "heartland.field": [
+    68,
+    124662
+   ],
+   "heartland.pole": [
+    221,
+    13260
+   ],
+   "heartland.wires": [
+    213,
+    30672
+   ],
+   "heartland.turbine": [
+    24,
+    2112
+   ],
+   "heartland.elevator": [
+    1,
+    904
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.shrub": [
+    1109,
+    77364
+   ],
+   "flora.tree": [
+    368,
+    124072
+   ],
+   "cactus.cactus": [
+    717,
+    997972
+   ],
+   "flora.boulder": [
+    687,
+    54960
+   ],
+   "forest.mountain": [
+    30,
+    51840
+   ],
+   "desert.mesa": [
+    20,
+    49280
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "us_newmexico": {
+  "name": "New Mexico Mesas",
+  "biome": "desert",
+  "segs": [
+   "desert",
+   "forest"
+  ],
+  "closed": false,
+  "len": 9485,
+  "tris": 3783256,
+  "byMode": {
+   "1": 3282124,
+   "2": 7140,
+   "3": 282,
+   "4": 284,
+   "5": 23100,
+   "7": 121576,
+   "11": 233184,
+   "12": 115566
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    4866,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    216,
+    0
+   ],
+   "roadtrip.house": [
+    65,
+    23052
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    6,
+    3312
+   ],
+   "waterworld.adobe": [
+    64,
+    35660
+   ],
+   "heartland.windpump": [
+    24,
+    7200
+   ],
+   "heartland.fence": [
+    132,
+    12672
+   ],
+   "heartland.cow": [
+    150,
+    18000
+   ],
+   "heartland.barn": [
+    6,
+    2664
+   ],
+   "heartland.silo": [
+    12,
+    6912
+   ],
+   "heartland.bale": [
+    23,
+    2024
+   ],
+   "roadtrip.cabin": [
+    9,
+    9900
+   ],
+   "heartland.pole": [
+    220,
+    13200
+   ],
+   "heartland.wires": [
+    211,
+    30384
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "cactus.cactus": [
+    1207,
+    1769814
+   ],
+   "flora.shrub": [
+    606,
+    42168
+   ],
+   "flora.boulder": [
+    1003,
+    80240
+   ],
+   "flora.conifer": [
+    525,
+    18900
+   ],
+   "flora.tree": [
+    319,
+    101964
+   ],
+   "desert.mesa": [
+    36,
+    88704
+   ],
+   "forest.mountain": [
+    14,
+    24192
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "us_rockies": {
+  "name": "Colorado Rockies",
+  "biome": "snow",
+  "segs": [
+   "forest",
+   "snow",
+   "plains"
+  ],
+  "closed": false,
+  "len": 9489,
+  "tris": 2292745,
+  "byMode": {
+   "1": 1512503,
+   "2": 9490,
+   "3": 282,
+   "4": 284,
+   "5": 30444,
+   "7": 117944,
+   "11": 191666,
+   "12": 430132
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    4971,
+    0
+   ],
+   "station.buildStation": [
+    4,
+    44296
+   ],
+   "domains.boxSolid": [
+    179,
+    0
+   ],
+   "roadtrip.house": [
+    54,
+    19284
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    6,
+    3240
+   ],
+   "roadtrip.cabin": [
+    49,
+    53784
+   ],
+   "heartland.barn": [
+    4,
+    1776
+   ],
+   "heartland.silo": [
+    5,
+    2880
+   ],
+   "heartland.cow": [
+    18,
+    2160
+   ],
+   "heartland.bale": [
+    83,
+    7304
+   ],
+   "heartland.windpump": [
+    1,
+    300
+   ],
+   "heartland.field": [
+    31,
+    64050
+   ],
+   "heartland.pole": [
+    221,
+    13260
+   ],
+   "heartland.wires": [
+    212,
+    30528
+   ],
+   "heartland.fence": [
+    66,
+    8712
+   ],
+   "heartland.turbine": [
+    24,
+    2112
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.conifer": [
+    2099,
+    75564
+   ],
+   "flora.shrub": [
+    267,
+    19208
+   ],
+   "flora.boulder": [
+    731,
+    58480
+   ],
+   "flora.tree": [
+    357,
+    119608
+   ],
+   "forest.mountain": [
+    50,
+    86400
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "us_bigsky": {
+  "name": "Big Sky Country",
+  "biome": "plains",
+  "segs": [
+   "plains"
+  ],
+  "closed": false,
+  "len": 9474,
+  "tris": 3986812,
+  "byMode": {
+   "1": 3405558,
+   "2": 8070,
+   "3": 282,
+   "4": 520,
+   "5": 22968,
+   "7": 121528,
+   "11": 379176,
+   "12": 48710
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    5853,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    219,
+    0
+   ],
+   "roadtrip.house": [
+    91,
+    32904
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    6,
+    3312
+   ],
+   "roadtrip.railway": [
+    1,
+    20988
+   ],
+   "heartland.barn": [
+    32,
+    14208
+   ],
+   "heartland.silo": [
+    69,
+    39744
+   ],
+   "heartland.cow": [
+    172,
+    20640
+   ],
+   "heartland.bale": [
+    277,
+    24376
+   ],
+   "heartland.windpump": [
+    20,
+    6000
+   ],
+   "heartland.field": [
+    68,
+    131596
+   ],
+   "heartland.pole": [
+    221,
+    13260
+   ],
+   "heartland.wires": [
+    213,
+    30672
+   ],
+   "heartland.fence": [
+    448,
+    59136
+   ],
+   "heartland.turbine": [
+    24,
+    2112
+   ],
+   "heartland.elevator": [
+    1,
+    904
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.tree": [
+    737,
+    252804
+   ],
+   "flora.shrub": [
+    1450,
+    102312
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "forest.mountain": [
+    50,
+    86400
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "ca_alberta": {
+  "name": "Alberta to Banff",
+  "biome": "plains",
+  "segs": [
+   "plains",
+   "city",
+   "forest",
+   "snow"
+  ],
+  "closed": false,
+  "len": 9480,
+  "tris": 3124836,
+  "byMode": {
+   "1": 2376420,
+   "2": 9482,
+   "3": 282,
+   "4": 282,
+   "5": 31704,
+   "7": 117904,
+   "9": 1992,
+   "11": 311500,
+   "12": 275270
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    5242,
+    0
+   ],
+   "station.buildStation": [
+    4,
+    44296
+   ],
+   "domains.boxSolid": [
+    300,
+    0
+   ],
+   "roadtrip.house": [
+    70,
+    25188
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    5,
+    2692
+   ],
+   "roadtrip.railway": [
+    1,
+    20388
+   ],
+   "roadtrip.cabin": [
+    29,
+    31860
+   ],
+   "heartland.barn": [
+    20,
+    8880
+   ],
+   "heartland.silo": [
+    34,
+    19584
+   ],
+   "heartland.cow": [
+    105,
+    12600
+   ],
+   "heartland.bale": [
+    225,
+    19800
+   ],
+   "heartland.windpump": [
+    11,
+    3300
+   ],
+   "heartland.field": [
+    68,
+    119816
+   ],
+   "heartland.pole": [
+    193,
+    11580
+   ],
+   "heartland.wires": [
+    184,
+    26496
+   ],
+   "heartland.fence": [
+    182,
+    24024
+   ],
+   "heartland.turbine": [
+    24,
+    2112
+   ],
+   "heartland.elevator": [
+    1,
+    904
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.shrub": [
+    716,
+    49504
+   ],
+   "flora.tree": [
+    635,
+    222764
+   ],
+   "flora.boulder": [
+    416,
+    33280
+   ],
+   "flora.conifer": [
+    1237,
+    44532
+   ],
+   "forest.mountain": [
+    44,
+    76032
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "ca_icefields": {
+  "name": "Icefields Parkway",
+  "biome": "snow",
+  "segs": [
+   "forest",
+   "snow"
+  ],
+  "closed": false,
+  "len": 9485,
+  "tris": 2364852,
+  "byMode": {
+   "1": 1575968,
+   "2": 9486,
+   "3": 284,
+   "4": 282,
+   "5": 27468,
+   "7": 117928,
+   "11": 146552,
+   "12": 486884
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    4867,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    207,
+    0
+   ],
+   "roadtrip.house": [
+    88,
+    31584
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    6,
+    3216
+   ],
+   "roadtrip.cabin": [
+    40,
+    43848
+   ],
+   "heartland.barn": [
+    7,
+    3108
+   ],
+   "heartland.silo": [
+    13,
+    7488
+   ],
+   "heartland.cow": [
+    43,
+    5160
+   ],
+   "heartland.bale": [
+    32,
+    2816
+   ],
+   "heartland.windpump": [
+    7,
+    2100
+   ],
+   "heartland.pole": [
+    222,
+    13320
+   ],
+   "heartland.wires": [
+    213,
+    30672
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.conifer": [
+    2286,
+    82296
+   ],
+   "flora.boulder": [
+    763,
+    61040
+   ],
+   "flora.tree": [
+    437,
+    140580
+   ],
+   "flora.shrub": [
+    174,
+    12264
+   ],
+   "forest.mountain": [
+    50,
+    86400
+   ]
+  },
+  "props": {},
+  "marks": [
+   "lodge",
+   "glacier",
+   "glacier",
+   "glacier",
+   "lodge",
+   "church"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "us_pacific": {
+  "name": "Los Angeles to Barstow",
+  "biome": "city",
+  "segs": [
+   "city",
+   "forest",
+   "desert"
+  ],
+  "closed": false,
+  "len": 9477,
+  "tris": 3449187,
+  "byMode": {
+   "1": 3000189,
+   "2": 9478,
+   "3": 282,
+   "5": 32472,
+   "7": 117896,
+   "9": 3048,
+   "11": 177356,
+   "12": 108466
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    4864,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    364,
+    0
+   ],
+   "roadtrip.house": [
+    57,
+    20520
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    5,
+    2740
+   ],
+   "roadtrip.railway": [
+    1,
+    20400
+   ],
+   "heartland.barn": [
+    2,
+    888
+   ],
+   "heartland.silo": [
+    4,
+    2304
+   ],
+   "heartland.cow": [
+    153,
+    18360
+   ],
+   "heartland.bale": [
+    7,
+    616
+   ],
+   "waterworld.adobe": [
+    79,
+    42944
+   ],
+   "heartland.windpump": [
+    29,
+    8700
+   ],
+   "heartland.fence": [
+    168,
+    16128
+   ],
+   "roadtrip.cabin": [
+    5,
+    5472
+   ],
+   "heartland.pole": [
+    178,
+    10680
+   ],
+   "heartland.wires": [
+    168,
+    24192
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.tree": [
+    293,
+    88660
+   ],
+   "flora.conifer": [
+    494,
+    17784
+   ],
+   "flora.boulder": [
+    1093,
+    87440
+   ],
+   "cactus.cactus": [
+    1171,
+    1643892
+   ],
+   "flora.shrub": [
+    609,
+    42560
+   ],
+   "forest.mountain": [
+    11,
+    19008
+   ],
+   "desert.mesa": [
+    29,
+    71456
+   ]
+  },
+  "props": {},
+  "marks": [
+   "skyline",
+   "palms",
+   "mesas",
+   "motel",
+   "diner",
+   "semis"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": false
+ },
+ "us_mojave": {
+  "name": "Mojave to Flagstaff",
+  "biome": "desert",
+  "segs": [
+   "desert",
+   "forest"
+  ],
+  "closed": false,
+  "len": 9476,
+  "tris": 3665391,
+  "byMode": {
+   "1": 3254143,
+   "2": 7980,
+   "3": 282,
+   "5": 35616,
+   "7": 119386,
+   "11": 167164,
+   "12": 80820
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    4863,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    242,
+    0
+   ],
+   "roadtrip.house": [
+    85,
+    30300
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    6,
+    3288
+   ],
+   "waterworld.adobe": [
+    71,
+    39216
+   ],
+   "heartland.windpump": [
+    25,
+    7500
+   ],
+   "heartland.fence": [
+    138,
+    13248
+   ],
+   "heartland.cow": [
+    137,
+    16440
+   ],
+   "roadtrip.cabin": [
+    10,
+    10980
+   ],
+   "heartland.barn": [
+    4,
+    1776
+   ],
+   "heartland.silo": [
+    6,
+    3456
+   ],
+   "heartland.bale": [
+    15,
+    1320
+   ],
+   "heartland.pole": [
+    215,
+    12900
+   ],
+   "heartland.wires": [
+    204,
+    29376
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.boulder": [
+    1118,
+    89440
+   ],
+   "cactus.cactus": [
+    1346,
+    1907790
+   ],
+   "flora.shrub": [
+    637,
+    44352
+   ],
+   "flora.tree": [
+    216,
+    69560
+   ],
+   "flora.conifer": [
+    343,
+    12348
+   ],
+   "desert.mesa": [
+    40,
+    98560
+   ],
+   "forest.mountain": [
+    10,
+    17280
+   ]
+  },
+  "props": {},
+  "marks": [
+   "motel",
+   "mesas",
+   "ranchgate",
+   "drivein",
+   "diner",
+   "lodge"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "us_painted": {
+  "name": "Painted Desert",
+  "biome": "desert",
+  "segs": [
+   "forest",
+   "desert",
+   "city"
+  ],
+  "closed": false,
+  "len": 9482,
+  "tris": 3386865,
+  "byMode": {
+   "1": 3004995,
+   "2": 7800,
+   "3": 282,
+   "4": 282,
+   "5": 31704,
+   "7": 119598,
+   "9": 2064,
+   "11": 165892,
+   "12": 54248
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    4868,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    291,
+    0
+   ],
+   "roadtrip.house": [
+    56,
+    20064
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    5,
+    2716
+   ],
+   "waterworld.adobe": [
+    79,
+    43348
+   ],
+   "heartland.windpump": [
+    28,
+    8400
+   ],
+   "heartland.fence": [
+    168,
+    16128
+   ],
+   "heartland.cow": [
+    126,
+    15120
+   ],
+   "roadtrip.cabin": [
+    5,
+    5496
+   ],
+   "heartland.barn": [
+    1,
+    444
+   ],
+   "heartland.silo": [
+    1,
+    576
+   ],
+   "heartland.bale": [
+    2,
+    176
+   ],
+   "heartland.pole": [
+    200,
+    12000
+   ],
+   "heartland.wires": [
+    191,
+    27504
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.boulder": [
+    1172,
+    93760
+   ],
+   "cactus.cactus": [
+    1425,
+    1975070
+   ],
+   "flora.shrub": [
+    679,
+    47208
+   ],
+   "flora.conifer": [
+    229,
+    8244
+   ],
+   "flora.tree": [
+    155,
+    49280
+   ],
+   "forest.mountain": [
+    6,
+    10368
+   ],
+   "desert.mesa": [
+    40,
+    98560
+   ]
+  },
+  "props": {},
+  "marks": [
+   "mesas",
+   "motel",
+   "mesas",
+   "ranchgate",
+   "diner",
+   "mesas",
+   "skyline"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "us_panhandle": {
+  "name": "Panhandle Plains",
+  "biome": "plains",
+  "segs": [
+   "desert",
+   "plains",
+   "city"
+  ],
+  "closed": false,
+  "len": 9474,
+  "tris": 3813007,
+  "byMode": {
+   "1": 3290089,
+   "2": 9470,
+   "3": 282,
+   "5": 32040,
+   "7": 117880,
+   "9": 1620,
+   "11": 329934,
+   "12": 31692
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    5544,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    303,
+    0
+   ],
+   "roadtrip.house": [
+    101,
+    36000
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    6,
+    3264
+   ],
+   "heartland.barn": [
+    20,
+    8880
+   ],
+   "heartland.silo": [
+    38,
+    21888
+   ],
+   "heartland.cow": [
+    180,
+    21600
+   ],
+   "heartland.bale": [
+    237,
+    20856
+   ],
+   "heartland.windpump": [
+    19,
+    5700
+   ],
+   "waterworld.adobe": [
+    38,
+    21716
+   ],
+   "heartland.fence": [
+    350,
+    43608
+   ],
+   "heartland.field": [
+    68,
+    119058
+   ],
+   "heartland.pole": [
+    198,
+    11880
+   ],
+   "heartland.wires": [
+    187,
+    26928
+   ],
+   "heartland.turbine": [
+    24,
+    2112
+   ],
+   "heartland.elevator": [
+    1,
+    904
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "cactus.cactus": [
+    554,
+    817982
+   ],
+   "flora.shrub": [
+    1205,
+    84056
+   ],
+   "flora.tree": [
+    429,
+    146456
+   ],
+   "flora.boulder": [
+    488,
+    39040
+   ],
+   "desert.mesa": [
+    14,
+    34496
+   ],
+   "forest.mountain": [
+    32,
+    55296
+   ]
+  },
+  "props": {},
+  "marks": [
+   "motel",
+   "ranchgate",
+   "pumpjacks",
+   "drivein",
+   "pumpjacks",
+   "semis",
+   "skyline"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "us_ozarks": {
+  "name": "Ozark Hills",
+  "biome": "forest",
+  "segs": [
+   "plains",
+   "forest",
+   "city"
+  ],
+  "closed": false,
+  "len": 9485,
+  "tris": 3872858,
+  "byMode": {
+   "1": 3152612,
+   "2": 8364,
+   "4": 582,
+   "5": 31632,
+   "7": 120326,
+   "9": 2232,
+   "11": 280688,
+   "12": 276422
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    5166,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    301,
+    0
+   ],
+   "roadtrip.house": [
+    103,
+    36888
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    5,
+    2740
+   ],
+   "heartland.barn": [
+    22,
+    9768
+   ],
+   "heartland.silo": [
+    36,
+    20736
+   ],
+   "heartland.cow": [
+    111,
+    13320
+   ],
+   "heartland.bale": [
+    247,
+    21736
+   ],
+   "heartland.windpump": [
+    17,
+    5100
+   ],
+   "roadtrip.cabin": [
+    24,
+    26340
+   ],
+   "heartland.field": [
+    68,
+    105728
+   ],
+   "heartland.pole": [
+    198,
+    11880
+   ],
+   "heartland.wires": [
+    188,
+    27072
+   ],
+   "heartland.fence": [
+    126,
+    16632
+   ],
+   "heartland.turbine": [
+    24,
+    2112
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.conifer": [
+    1237,
+    44532
+   ],
+   "flora.shrub": [
+    741,
+    51212
+   ],
+   "flora.tree": [
+    996,
+    322652
+   ],
+   "flora.boulder": [
+    258,
+    20640
+   ],
+   "forest.mountain": [
+    46,
+    79488
+   ]
+  },
+  "props": {},
+  "marks": [
+   "pumpjacks",
+   "diner",
+   "church",
+   "coveredbridge",
+   "motel",
+   "skyline"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "us_cornbelt": {
+  "name": "Corn Belt",
+  "biome": "plains",
+  "segs": [
+   "plains",
+   "city"
+  ],
+  "closed": false,
+  "len": 9473,
+  "tris": 3748385,
+  "byMode": {
+   "1": 3195709,
+   "2": 9470,
+   "3": 282,
+   "5": 33660,
+   "7": 117880,
+   "9": 2136,
+   "11": 341530,
+   "12": 47718
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    5762,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    276,
+    0
+   ],
+   "roadtrip.house": [
+    113,
+    40716
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    5,
+    2716
+   ],
+   "heartland.barn": [
+    32,
+    14208
+   ],
+   "heartland.silo": [
+    65,
+    37440
+   ],
+   "heartland.cow": [
+    173,
+    20760
+   ],
+   "heartland.bale": [
+    257,
+    22616
+   ],
+   "heartland.windpump": [
+    16,
+    4800
+   ],
+   "heartland.field": [
+    68,
+    114050
+   ],
+   "heartland.pole": [
+    195,
+    11700
+   ],
+   "heartland.wires": [
+    182,
+    26208
+   ],
+   "heartland.fence": [
+    352,
+    46464
+   ],
+   "heartland.turbine": [
+    24,
+    2112
+   ],
+   "heartland.elevator": [
+    2,
+    1808
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.shrub": [
+    1466,
+    102368
+   ],
+   "flora.tree": [
+    740,
+    248148
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "forest.mountain": [
+    46,
+    79488
+   ]
+  },
+  "props": {},
+  "marks": [
+   "mainstreet",
+   "diner",
+   "motel",
+   "skyline",
+   "coveredbridge",
+   "church"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "us_allegheny": {
+  "name": "Allegheny Mountains",
+  "biome": "forest",
+  "segs": [
+   "plains",
+   "forest",
+   "city",
+   "snow"
+  ],
+  "closed": false,
+  "len": 9492,
+  "tris": 3326309,
+  "byMode": {
+   "1": 2583831,
+   "2": 9498,
+   "3": 284,
+   "4": 190,
+   "5": 28212,
+   "7": 117952,
+   "9": 2184,
+   "11": 220332,
+   "12": 363826
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    5030,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    267,
+    0
+   ],
+   "roadtrip.house": [
+    90,
+    32016
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    5,
+    2740
+   ],
+   "roadtrip.cabin": [
+    34,
+    37296
+   ],
+   "heartland.barn": [
+    12,
+    5328
+   ],
+   "heartland.silo": [
+    21,
+    12096
+   ],
+   "heartland.cow": [
+    60,
+    7200
+   ],
+   "heartland.bale": [
+    140,
+    12320
+   ],
+   "heartland.windpump": [
+    7,
+    2100
+   ],
+   "heartland.field": [
+    35,
+    57948
+   ],
+   "heartland.pole": [
+    198,
+    11880
+   ],
+   "heartland.wires": [
+    186,
+    26784
+   ],
+   "heartland.fence": [
+    67,
+    8856
+   ],
+   "heartland.turbine": [
+    24,
+    2112
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.conifer": [
+    1718,
+    61848
+   ],
+   "flora.tree": [
+    753,
+    241680
+   ],
+   "flora.shrub": [
+    524,
+    36288
+   ],
+   "flora.boulder": [
+    452,
+    36160
+   ],
+   "forest.mountain": [
+    46,
+    79488
+   ]
+  },
+  "props": {},
+  "marks": [
+   "mainstreet",
+   "church",
+   "skyline",
+   "coveredbridge",
+   "lodge",
+   "church"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "us_eastcoast": {
+  "name": "Into New York",
+  "biome": "city",
+  "segs": [
+   "forest",
+   "plains",
+   "city"
+  ],
+  "closed": false,
+  "len": 9477,
+  "tris": 3205177,
+  "byMode": {
+   "1": 2562753,
+   "2": 9478,
+   "3": 282,
+   "5": 27948,
+   "7": 117896,
+   "9": 5460,
+   "11": 300160,
+   "12": 181200
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    5331,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    425,
+    0
+   ],
+   "roadtrip.house": [
+    82,
+    30396
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    4,
+    2192
+   ],
+   "roadtrip.cabin": [
+    9,
+    9900
+   ],
+   "heartland.barn": [
+    27,
+    11988
+   ],
+   "heartland.silo": [
+    50,
+    28800
+   ],
+   "heartland.cow": [
+    146,
+    17520
+   ],
+   "heartland.bale": [
+    285,
+    25080
+   ],
+   "heartland.windpump": [
+    14,
+    4200
+   ],
+   "heartland.field": [
+    68,
+    121692
+   ],
+   "heartland.pole": [
+    152,
+    9120
+   ],
+   "heartland.wires": [
+    143,
+    20592
+   ],
+   "heartland.fence": [
+    203,
+    26796
+   ],
+   "heartland.turbine": [
+    24,
+    2112
+   ],
+   "heartland.elevator": [
+    1,
+    904
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.shrub": [
+    1013,
+    71008
+   ],
+   "flora.conifer": [
+    714,
+    25704
+   ],
+   "flora.tree": [
+    861,
+    294692
+   ],
+   "flora.boulder": [
+    188,
+    15040
+   ],
+   "forest.mountain": [
+    36,
+    62208
+   ]
+  },
+  "props": {},
+  "marks": [
+   "church",
+   "coveredbridge",
+   "diner",
+   "semis",
+   "skyline",
+   "skyline"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "ca_pacific": {
+  "name": "Vancouver to Hope",
+  "biome": "city",
+  "segs": [
+   "city",
+   "plains",
+   "forest"
+  ],
+  "closed": false,
+  "len": 9478,
+  "tris": 3603989,
+  "byMode": {
+   "1": 2916749,
+   "2": 9478,
+   "3": 282,
+   "4": 282,
+   "5": 28908,
+   "7": 117896,
+   "9": 2772,
+   "11": 307106,
+   "12": 220516
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    5334,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    333,
+    0
+   ],
+   "roadtrip.house": [
+    106,
+    37944
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    5,
+    2764
+   ],
+   "heartland.barn": [
+    25,
+    11100
+   ],
+   "heartland.silo": [
+    52,
+    29952
+   ],
+   "heartland.cow": [
+    140,
+    16800
+   ],
+   "heartland.bale": [
+    295,
+    25960
+   ],
+   "heartland.windpump": [
+    12,
+    3600
+   ],
+   "roadtrip.cabin": [
+    13,
+    14280
+   ],
+   "heartland.field": [
+    68,
+    117322
+   ],
+   "heartland.pole": [
+    187,
+    11220
+   ],
+   "heartland.wires": [
+    178,
+    25632
+   ],
+   "heartland.fence": [
+    192,
+    25356
+   ],
+   "heartland.turbine": [
+    24,
+    2112
+   ],
+   "heartland.elevator": [
+    1,
+    904
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.tree": [
+    912,
+    303792
+   ],
+   "flora.conifer": [
+    915,
+    32940
+   ],
+   "flora.shrub": [
+    928,
+    65520
+   ],
+   "flora.boulder": [
+    219,
+    17520
+   ],
+   "forest.mountain": [
+    42,
+    72576
+   ]
+  },
+  "props": {},
+  "marks": [
+   "skyline",
+   "lighthouse",
+   "diner",
+   "church",
+   "lodge"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": false
+ },
+ "ca_coquihalla": {
+  "name": "Coquihalla Pass",
+  "biome": "snow",
+  "segs": [
+   "forest",
+   "snow",
+   "desert"
+  ],
+  "closed": false,
+  "len": 9490,
+  "tris": 2905307,
+  "byMode": {
+   "1": 2248951,
+   "2": 9492,
+   "3": 282,
+   "5": 30720,
+   "7": 117944,
+   "11": 151104,
+   "12": 346814
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    4869,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    196,
+    0
+   ],
+   "roadtrip.house": [
+    60,
+    21672
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    6,
+    3336
+   ],
+   "waterworld.adobe": [
+    24,
+    14480
+   ],
+   "heartland.windpump": [
+    11,
+    3300
+   ],
+   "heartland.fence": [
+    48,
+    4608
+   ],
+   "heartland.cow": [
+    63,
+    7560
+   ],
+   "roadtrip.cabin": [
+    35,
+    38400
+   ],
+   "heartland.barn": [
+    5,
+    2220
+   ],
+   "heartland.silo": [
+    12,
+    6912
+   ],
+   "heartland.bale": [
+    20,
+    1760
+   ],
+   "heartland.pole": [
+    216,
+    12960
+   ],
+   "heartland.wires": [
+    205,
+    29520
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.conifer": [
+    1621,
+    58356
+   ],
+   "flora.boulder": [
+    814,
+    65120
+   ],
+   "flora.tree": [
+    430,
+    139524
+   ],
+   "cactus.cactus": [
+    451,
+    630302
+   ],
+   "flora.shrub": [
+    344,
+    24080
+   ],
+   "forest.mountain": [
+    38,
+    65664
+   ],
+   "desert.mesa": [
+    12,
+    29568
+   ]
+  },
+  "props": {},
+  "marks": [
+   "lodge",
+   "glacier",
+   "glacier",
+   "motel",
+   "ranchgate",
+   "semis"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "ca_rogers": {
+  "name": "Rogers Pass",
+  "biome": "snow",
+  "segs": [
+   "plains",
+   "forest",
+   "snow"
+  ],
+  "closed": false,
+  "len": 9493,
+  "tris": 3085163,
+  "byMode": {
+   "1": 2253263,
+   "2": 9496,
+   "3": 284,
+   "4": 190,
+   "5": 27384,
+   "7": 117960,
+   "9": 528,
+   "11": 291990,
+   "12": 384068
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    5123,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    215,
+    0
+   ],
+   "roadtrip.house": [
+    93,
+    33096
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    6,
+    3312
+   ],
+   "roadtrip.cabin": [
+    38,
+    41676
+   ],
+   "heartland.barn": [
+    12,
+    5328
+   ],
+   "heartland.silo": [
+    25,
+    14400
+   ],
+   "heartland.cow": [
+    65,
+    7800
+   ],
+   "heartland.bale": [
+    169,
+    14872
+   ],
+   "heartland.windpump": [
+    8,
+    2400
+   ],
+   "heartland.field": [
+    56,
+    99030
+   ],
+   "heartland.pole": [
+    219,
+    13140
+   ],
+   "heartland.wires": [
+    210,
+    30240
+   ],
+   "heartland.fence": [
+    76,
+    10032
+   ],
+   "heartland.turbine": [
+    24,
+    2112
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.conifer": [
+    1748,
+    62928
+   ],
+   "flora.tree": [
+    563,
+    183316
+   ],
+   "flora.boulder": [
+    546,
+    43680
+   ],
+   "flora.shrub": [
+    493,
+    34468
+   ],
+   "forest.mountain": [
+    50,
+    86400
+   ]
+  },
+  "props": {},
+  "marks": [
+   "mainstreet",
+   "church",
+   "lodge",
+   "glacier",
+   "glacier",
+   "glacier"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "ca_kicking": {
+  "name": "Down to the Prairie",
+  "biome": "forest",
+  "segs": [
+   "snow",
+   "forest",
+   "city",
+   "plains"
+  ],
+  "closed": false,
+  "len": 9480,
+  "tris": 3214929,
+  "byMode": {
+   "1": 2496993,
+   "2": 9480,
+   "3": 284,
+   "5": 33708,
+   "7": 117904,
+   "9": 1956,
+   "11": 310664,
+   "12": 243940
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    5332,
+    0
+   ],
+   "station.buildStation": [
+    4,
+    44296
+   ],
+   "domains.boxSolid": [
+    306,
+    0
+   ],
+   "roadtrip.house": [
+    101,
+    36156
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    5,
+    2764
+   ],
+   "roadtrip.railway": [
+    1,
+    21180
+   ],
+   "heartland.barn": [
+    21,
+    9324
+   ],
+   "heartland.silo": [
+    39,
+    22464
+   ],
+   "heartland.cow": [
+    105,
+    12600
+   ],
+   "heartland.bale": [
+    240,
+    21120
+   ],
+   "heartland.windpump": [
+    14,
+    4200
+   ],
+   "roadtrip.cabin": [
+    20,
+    21972
+   ],
+   "heartland.field": [
+    68,
+    106072
+   ],
+   "heartland.pole": [
+    192,
+    11520
+   ],
+   "heartland.wires": [
+    180,
+    25920
+   ],
+   "heartland.fence": [
+    186,
+    24552
+   ],
+   "heartland.turbine": [
+    24,
+    2112
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.tree": [
+    673,
+    214232
+   ],
+   "flora.shrub": [
+    819,
+    57456
+   ],
+   "flora.conifer": [
+    1033,
+    37188
+   ],
+   "flora.boulder": [
+    358,
+    28640
+   ],
+   "forest.mountain": [
+    46,
+    79488
+   ]
+  },
+  "props": {},
+  "marks": [
+   "glacier",
+   "lodge",
+   "skyline",
+   "ranchgate",
+   "pumpjacks",
+   "semis"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "ca_prairie": {
+  "name": "Prairie Skies",
+  "biome": "plains",
+  "segs": [
+   "plains",
+   "city"
+  ],
+  "closed": false,
+  "len": 9473,
+  "tris": 3805400,
+  "byMode": {
+   "1": 3244204,
+   "2": 8352,
+   "3": 282,
+   "5": 31572,
+   "7": 119004,
+   "9": 1560,
+   "11": 354166,
+   "12": 46260
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    5809,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    270,
+    0
+   ],
+   "roadtrip.house": [
+    113,
+    40740
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    6,
+    3240
+   ],
+   "heartland.barn": [
+    32,
+    14208
+   ],
+   "heartland.silo": [
+    64,
+    36864
+   ],
+   "heartland.cow": [
+    178,
+    21360
+   ],
+   "heartland.bale": [
+    270,
+    23760
+   ],
+   "heartland.windpump": [
+    22,
+    6600
+   ],
+   "heartland.field": [
+    68,
+    117862
+   ],
+   "heartland.pole": [
+    201,
+    12060
+   ],
+   "heartland.wires": [
+    190,
+    27360
+   ],
+   "heartland.fence": [
+    377,
+    49764
+   ],
+   "heartland.turbine": [
+    24,
+    2112
+   ],
+   "heartland.elevator": [
+    3,
+    2712
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.shrub": [
+    1441,
+    100184
+   ],
+   "flora.tree": [
+    717,
+    239380
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "forest.mountain": [
+    47,
+    81216
+   ]
+  },
+  "props": {},
+  "marks": [
+   "pumpjacks",
+   "mainstreet",
+   "church",
+   "pumpjacks",
+   "motel"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "ca_shield": {
+  "name": "Canadian Shield",
+  "biome": "forest",
+  "segs": [
+   "city",
+   "plains",
+   "forest"
+  ],
+  "closed": false,
+  "len": 9481,
+  "tris": 3927754,
+  "byMode": {
+   "1": 3173868,
+   "2": 8550,
+   "4": 188,
+   "5": 28344,
+   "7": 119552,
+   "9": 2052,
+   "11": 261998,
+   "12": 333202
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    5015,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    293,
+    0
+   ],
+   "roadtrip.house": [
+    95,
+    34344
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    5,
+    2764
+   ],
+   "heartland.barn": [
+    14,
+    6216
+   ],
+   "heartland.silo": [
+    30,
+    17280
+   ],
+   "heartland.cow": [
+    78,
+    9360
+   ],
+   "heartland.bale": [
+    135,
+    11880
+   ],
+   "roadtrip.cabin": [
+    32,
+    35160
+   ],
+   "heartland.windpump": [
+    5,
+    1500
+   ],
+   "heartland.field": [
+    37,
+    62254
+   ],
+   "heartland.pole": [
+    198,
+    11880
+   ],
+   "heartland.wires": [
+    188,
+    27072
+   ],
+   "heartland.fence": [
+    71,
+    9372
+   ],
+   "heartland.turbine": [
+    24,
+    2112
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.shrub": [
+    582,
+    40712
+   ],
+   "flora.tree": [
+    1045,
+    333564
+   ],
+   "flora.conifer": [
+    1528,
+    55008
+   ],
+   "flora.boulder": [
+    311,
+    24880
+   ],
+   "forest.mountain": [
+    44,
+    76032
+   ]
+  },
+  "props": {},
+  "marks": [
+   "skyline",
+   "diner",
+   "lodge",
+   "church",
+   "semis",
+   "lighthouse"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "ca_superior": {
+  "name": "Superior to the Capital",
+  "biome": "forest",
+  "segs": [
+   "forest",
+   "snow",
+   "plains",
+   "city"
+  ],
+  "closed": false,
+  "len": 9486,
+  "tris": 3449406,
+  "byMode": {
+   "1": 2717598,
+   "2": 9490,
+   "3": 284,
+   "5": 27636,
+   "7": 117928,
+   "9": 1932,
+   "11": 227312,
+   "12": 347226
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    5049,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    286,
+    0
+   ],
+   "roadtrip.house": [
+    97,
+    35196
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    6,
+    3288
+   ],
+   "roadtrip.cabin": [
+    28,
+    30804
+   ],
+   "heartland.barn": [
+    16,
+    7104
+   ],
+   "heartland.silo": [
+    30,
+    17280
+   ],
+   "heartland.cow": [
+    87,
+    10440
+   ],
+   "heartland.bale": [
+    140,
+    12320
+   ],
+   "heartland.windpump": [
+    10,
+    3000
+   ],
+   "heartland.field": [
+    36,
+    62756
+   ],
+   "heartland.pole": [
+    197,
+    11820
+   ],
+   "heartland.wires": [
+    186,
+    26784
+   ],
+   "heartland.fence": [
+    65,
+    8532
+   ],
+   "heartland.turbine": [
+    24,
+    2112
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.conifer": [
+    1606,
+    57816
+   ],
+   "flora.tree": [
+    845,
+    275908
+   ],
+   "flora.shrub": [
+    550,
+    38192
+   ],
+   "flora.boulder": [
+    457,
+    36560
+   ],
+   "forest.mountain": [
+    46,
+    79488
+   ]
+  },
+  "props": {},
+  "marks": [
+   "lighthouse",
+   "lighthouse",
+   "lodge",
+   "church",
+   "mainstreet",
+   "skyline"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "ca_quebec": {
+  "name": "Ottawa to Montreal",
+  "biome": "plains",
+  "segs": [
+   "city",
+   "plains",
+   "forest"
+  ],
+  "closed": false,
+  "len": 9475,
+  "tris": 3320204,
+  "byMode": {
+   "1": 2644330,
+   "2": 9474,
+   "3": 282,
+   "5": 27720,
+   "7": 117880,
+   "9": 5592,
+   "11": 331894,
+   "12": 183032
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    5336,
+    0
+   ],
+   "station.buildStation": [
+    3,
+    32168
+   ],
+   "domains.boxSolid": [
+    447,
+    0
+   ],
+   "roadtrip.house": [
+    107,
+    38040
+   ],
+   "triplandmarks.dressMarks": [
+    1,
+    0
+   ],
+   "roadtrip.overpass": [
+    5,
+    2788
+   ],
+   "roadtrip.railway": [
+    1,
+    20040
+   ],
+   "heartland.barn": [
+    26,
+    11544
+   ],
+   "heartland.silo": [
+    52,
+    29952
+   ],
+   "heartland.cow": [
+    132,
+    15840
+   ],
+   "heartland.bale": [
+    219,
+    19272
+   ],
+   "roadtrip.cabin": [
+    8,
+    8784
+   ],
+   "heartland.windpump": [
+    12,
+    3600
+   ],
+   "heartland.field": [
+    68,
+    128978
+   ],
+   "heartland.pole": [
+    157,
+    9420
+   ],
+   "heartland.wires": [
+    148,
+    21312
+   ],
+   "heartland.fence": [
+    180,
+    23760
+   ],
+   "heartland.turbine": [
+    24,
+    2112
+   ],
+   "heartland.elevator": [
+    2,
+    1808
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.shrub": [
+    1002,
+    70532
+   ],
+   "flora.conifer": [
+    737,
+    26532
+   ],
+   "flora.tree": [
+    879,
+    284384
+   ],
+   "flora.boulder": [
+    181,
+    14480
+   ],
+   "forest.mountain": [
+    36,
+    62208
+   ]
+  },
+  "props": {},
+  "marks": [
+   "church",
+   "coveredbridge",
+   "church",
+   "mainstreet",
+   "skyline",
+   "skyline"
+  ],
+  "feat": [
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "lakeside_test": {
+  "name": "Lakeside Test Area",
+  "biome": "plains",
+  "segs": [
+   "plains"
+  ],
+  "closed": true,
+  "len": 1814,
+  "tris": 429784,
+  "byMode": {
+   "1": 379890,
+   "2": 1814,
+   "3": 92,
+   "4": 912,
+   "7": 31492,
+   "12": 15584
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    908,
+    0
+   ],
+   "forest.barrierSeg": [
+    908,
+    25424
+   ],
+   "forest.grandstand": [
+    1,
+    26328
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.shrub": [
+    487,
+    34160
+   ],
+   "flora.tree": [
+    243,
+    80888
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "forest.mountain": [
+    34,
+    58752
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [
+   "grandstand",
+   "lake",
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "harbor_channel": {
+  "name": "Harbor Channel",
+  "biome": "plains",
+  "segs": [
+   "plains"
+  ],
+  "closed": true,
+  "len": 2093,
+  "tris": 251216,
+  "byMode": {
+   "1": 210346,
+   "4": 2200,
+   "5": 4728,
+   "7": 33942
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1046,
+    0
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.shrub": [
+    567,
+    39200
+   ],
+   "flora.tree": [
+    258,
+    62712
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "forest.mountain": [
+    34,
+    58752
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [
+   "lake",
+   "poles",
+   "billboards"
+  ],
+  "hidden": false
+ },
+ "sky_circuit": {
+  "name": "Sky Circuit",
+  "biome": "plains",
+  "segs": [
+   "plains"
+  ],
+  "closed": true,
+  "len": 2511,
+  "tris": 266454,
+  "byMode": {
+   "1": 221938,
+   "4": 72,
+   "5": 5596,
+   "7": 38848
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1256,
+    0
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.shrub": [
+    642,
+    44520
+   ],
+   "flora.tree": [
+    312,
+    77168
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "forest.mountain": [
+    34,
+    58752
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [
+   "poles"
+  ],
+  "hidden": false
+ },
+ "dino_jungle": {
+  "name": "Dinosaur Jungle",
+  "biome": "jungle",
+  "segs": [
+   "jungle"
+  ],
+  "closed": true,
+  "len": 2060,
+  "tris": 4696244,
+  "byMode": {
+   "1": 1268058,
+   "3": 126,
+   "4": 932,
+   "5": 109944,
+   "7": 33328,
+   "10": 2060,
+   "11": 2479080,
+   "12": 798468,
+   "13": 440,
+   "18": 3808
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    4765,
+    0
+   ],
+   "dinos.placeDinos": [
+    1,
+    0
+   ],
+   "props.placeProps": [
+    1,
+    0
+   ],
+   "jungle.curbWall": [
+    1019,
+    13600
+   ],
+   "jungle.bannerPillar": [
+    31,
+    6200
+   ],
+   "jungle.landmark": [
+    1,
+    19692
+   ],
+   "jungle.skullGate": [
+    1,
+    7376
+   ],
+   "jungle.arch": [
+    3,
+    4560
+   ],
+   "jungle.shaft": [
+    41,
+    328
+   ],
+   "jungle.undergrowth": [
+    5643,
+    656960
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "jungle.palm": [
+    1168,
+    254624
+   ],
+   "jungle.rootTree": [
+    831,
+    669786
+   ],
+   "jungle.broadleaf": [
+    552,
+    198848
+   ],
+   "jungle.fern": [
+    560,
+    0
+   ],
+   "jungle.boulder": [
+    355,
+    89460
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "jungle.karst": [
+    67,
+    427246
+   ],
+   "jungle.tube": [
+    3200,
+    76800
+   ],
+   "jungle.clump": [
+    3200,
+    0
+   ]
+  },
+  "props": {
+   "rock_arch": 6,
+   "root_tree": 10,
+   "rocks_mossy": 14,
+   "rocks_boulder": 12,
+   "stone_gate": 2,
+   "stone_railing": 4,
+   "banner_pillar": 4,
+   "palm": 16,
+   "road_deck": 6,
+   "fern_bush": 37,
+   "curb_wall": 407,
+   "waterfall_pool": 7
+  },
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "volcano_forge": {
+  "name": "Volcano Forge",
+  "biome": "volcano",
+  "segs": [
+   "volcano"
+  ],
+  "closed": true,
+  "len": 2443,
+  "tris": 581182,
+  "byMode": {
+   "1": 16628,
+   "2": 2444,
+   "5": 38224,
+   "7": 36226,
+   "11": 472274,
+   "13": 152,
+   "16": 15234
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    2152,
+    0
+   ],
+   "volcano.rail": [
+    1016,
+    16248
+   ],
+   "props.placeProps": [
+    1,
+    0
+   ],
+   "volcano.volcano": [
+    1,
+    9600
+   ],
+   "volcano.citadel": [
+    1,
+    560
+   ],
+   "volcano.lavaBridge": [
+    2,
+    14720
+   ],
+   "volcano.lavaRiver": [
+    30,
+    3488
+   ],
+   "volcano.outpost": [
+    2,
+    1776
+   ],
+   "volcano.lavafall": [
+    13,
+    3640
+   ],
+   "volcano.viaduct": [
+    5,
+    19140
+   ],
+   "volcano.floatingRock": [
+    1,
+    1720
+   ],
+   "volcano.spire": [
+    326,
+    315352
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "volcano.firePlant": [
+    248,
+    43216
+   ],
+   "volcano.boulder": [
+    343,
+    52822
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ]
+  },
+  "props": {
+   "basalt_spire": 11,
+   "basalt_cliff": 3,
+   "rock_cluster": 18,
+   "lavafall_column": 3,
+   "viaduct_pillar": 2,
+   "banner_pole": 11,
+   "outpost_hut": 2,
+   "fire_plant": 32,
+   "guard_rail": 396,
+   "forge_citadel": 1,
+   "outpost_gate": 2,
+   "tunnel_arch": 1,
+   "curved_bridge": 3
+  },
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "volcano_summit": {
+  "name": "Summit Run",
+  "biome": "volcano",
+  "segs": [
+   "volcano"
+  ],
+  "closed": false,
+  "len": 5029,
+  "tris": 931224,
+  "byMode": {
+   "1": 40416,
+   "2": 5026,
+   "5": 36760,
+   "7": 140154,
+   "11": 685232,
+   "13": 232,
+   "16": 23404
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    4522,
+    0
+   ],
+   "volcano.rail": [
+    2514,
+    40224
+   ],
+   "props.placeProps": [
+    1,
+    0
+   ],
+   "volcano.summitCrater": [
+    1,
+    2688
+   ],
+   "volcano.lavafall": [
+    26,
+    7280
+   ],
+   "volcano.lavaRiver": [
+    49,
+    4456
+   ],
+   "volcano.floatingRock": [
+    1,
+    1720
+   ],
+   "volcano.spire": [
+    498,
+    472376
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "volcano.boulder": [
+    732,
+    112728
+   ],
+   "volcano.firePlant": [
+    446,
+    79184
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ]
+  },
+  "props": {
+   "basalt_spire": 25,
+   "basalt_cliff": 7,
+   "rock_cluster": 42,
+   "lavafall_column": 9,
+   "viaduct_pillar": 3,
+   "banner_pole": 23,
+   "outpost_hut": 4,
+   "fire_plant": 75
+  },
+  "marks": [],
+  "feat": [],
+  "hidden": true
+ },
+ "hollow_cavern": {
+  "name": "Hollow Earth",
+  "biome": "cavern",
+  "segs": [
+   "cavern"
+  ],
+  "closed": true,
+  "len": 2440,
+  "tris": 665236,
+  "byMode": {
+   "1": 20342,
+   "2": 2440,
+   "4": 98,
+   "5": 237358,
+   "7": 39042,
+   "11": 355092,
+   "13": 112,
+   "18": 10752
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1741,
+    0
+   ],
+   "volcano.rail": [
+    1209,
+    19368
+   ],
+   "cavern.ribcage": [
+    1,
+    12596
+   ],
+   "cavern.ringTunnel": [
+    1,
+    3860
+   ],
+   "cavern.ceiling": [
+    1,
+    9600
+   ],
+   "cavern.stalactite": [
+    852,
+    81792
+   ],
+   "cavern.crystals": [
+    591,
+    59508
+   ],
+   "cavern.orb": [
+    5,
+    7520
+   ],
+   "cavern.pillar": [
+    50,
+    37800
+   ],
+   "cavern.giantCrystals": [
+    12,
+    2304
+   ],
+   "cavern.fallCliff": [
+    14,
+    8400
+   ],
+   "cavern.pylon": [
+    37,
+    8004
+   ],
+   "cavern.chevron": [
+    7,
+    168
+   ],
+   "volcano.viaduct": [
+    3,
+    14784
+   ],
+   "cavern.mushrooms": [
+    125,
+    33072
+   ],
+   "cavern.stalagmite": [
+    74,
+    6440
+   ],
+   "cavern.glowMoss": [
+    106,
+    15900
+   ],
+   "cavern.mineCamp": [
+    5,
+    1780
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "jungle.rock": [
+    433,
+    46764
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "sky_isles": {
+  "name": "Storm Sky Islands",
+  "biome": "sky",
+  "segs": [
+   "sky"
+  ],
+  "closed": true,
+  "len": 2657,
+  "tris": 1477084,
+  "byMode": {
+   "1": 172908,
+   "2": 2656,
+   "5": 45768,
+   "7": 30752,
+   "11": 1203184,
+   "12": 696,
+   "18": 21120
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1736,
+    0
+   ],
+   "skyisles.ringGate": [
+    1,
+    1720
+   ],
+   "skyisles.citadel": [
+    1,
+    45048
+   ],
+   "skyisles.deck": [
+    1,
+    110096
+   ],
+   "skyisles.island": [
+    59,
+    649836
+   ],
+   "skyisles.cloud": [
+    174,
+    172680
+   ],
+   "skyisles.newel": [
+    194,
+    23280
+   ],
+   "skyisles.urn": [
+    151,
+    43488
+   ],
+   "skyisles.floater": [
+    45,
+    12574
+   ],
+   "skyisles.flock": [
+    14,
+    3456
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "skyisles.farIsland": [
+    34,
+    313686
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "ruins_bay": {
+  "name": "Sunken Ruins",
+  "biome": "ruins",
+  "segs": [
+   "ruins"
+  ],
+  "closed": true,
+  "len": 2415,
+  "tris": 609566,
+  "byMode": {
+   "1": 228,
+   "2": 2416,
+   "4": 72,
+   "5": 41400,
+   "7": 29282,
+   "11": 417622,
+   "12": 103186,
+   "18": 15360
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "ruins.seaH": [
+    15022,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1208,
+    0
+   ],
+   "ruins.gate": [
+    1,
+    1204
+   ],
+   "ruins.turtle": [
+    1,
+    8452
+   ],
+   "skyisles.deck": [
+    1,
+    84936
+   ],
+   "ruins.dressIslet": [
+    67,
+    166058
+   ],
+   "ruins.column": [
+    93,
+    29004
+   ],
+   "ruins.arch": [
+    15,
+    3252
+   ],
+   "ruins.buoy": [
+    70,
+    5040
+   ],
+   "ruins.ruinBits": [
+    70,
+    14928
+   ],
+   "ruins.sailboat": [
+    12,
+    720
+   ],
+   "ruins.sunkenHead": [
+    4,
+    960
+   ],
+   "skyisles.flock": [
+    10,
+    2844
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "ruins.stack": [
+    34,
+    100224
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "frozen_rift": {
+  "name": "Frozen Rift",
+  "biome": "rift",
+  "segs": [
+   "rift"
+  ],
+  "closed": true,
+  "len": 2408,
+  "tris": 634730,
+  "byMode": {
+   "1": 157628,
+   "2": 2408,
+   "5": 26932,
+   "7": 37954,
+   "11": 185384,
+   "12": 215200,
+   "13": 264,
+   "18": 8960
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "rift.riftPath": [
+    1,
+    0
+   ],
+   "rift.riftCut": [
+    15281,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    2713,
+    0
+   ],
+   "volcano.rail": [
+    1204,
+    19272
+   ],
+   "rift.dressRift": [
+    1,
+    68160
+   ],
+   "rift.trussBridge": [
+    2,
+    1560
+   ],
+   "rift.spire": [
+    1,
+    1628
+   ],
+   "rift.portal": [
+    1,
+    316
+   ],
+   "rift.riftNear": [
+    1255,
+    0
+   ],
+   "rift.hotSpring": [
+    6,
+    5832
+   ],
+   "cavern.chevron": [
+    3,
+    72
+   ],
+   "rift.snowbank": [
+    1164,
+    74496
+   ],
+   "rift.marker": [
+    292,
+    23360
+   ],
+   "rift.snowRock": [
+    60,
+    8640
+   ],
+   "rift.polarHut": [
+    5,
+    1320
+   ],
+   "domains.boxSolid": [
+    5,
+    0
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.boulder": [
+    508,
+    40640
+   ],
+   "flora.conifer": [
+    1076,
+    38736
+   ],
+   "forest.mountain": [
+    34,
+    58752
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "badlands_yard": {
+  "name": "Badlands Scrapyard",
+  "biome": "badlands",
+  "segs": [
+   "badlands"
+  ],
+  "closed": true,
+  "len": 2247,
+  "tris": 1265866,
+  "byMode": {
+   "1": 1053456,
+   "2": 2246,
+   "3": 92,
+   "5": 4044,
+   "7": 35896,
+   "11": 162920,
+   "12": 5292,
+   "18": 1920
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    3752,
+    0
+   ],
+   "badlands.portal": [
+    1,
+    1368
+   ],
+   "badlands.excavator": [
+    1,
+    1496
+   ],
+   "badlands.trestle": [
+    3,
+    3396
+   ],
+   "badlands.hazardRow": [
+    4,
+    55488
+   ],
+   "badlands.container": [
+    22,
+    5544
+   ],
+   "badlands.barrel": [
+    70,
+    8400
+   ],
+   "badlands.lattice": [
+    8,
+    4416
+   ],
+   "badlands.scrapPile": [
+    13,
+    6708
+   ],
+   "jungle.rock": [
+    114,
+    18696
+   ],
+   "skyisles.fall": [
+    6,
+    1920
+   ],
+   "cavern.chevron": [
+    6,
+    144
+   ],
+   "badlands.carHulk": [
+    41,
+    9648
+   ],
+   "badlands.tyres": [
+    40,
+    10512
+   ],
+   "badlands.brush": [
+    220,
+    15792
+   ],
+   "badlands.chainFence": [
+    144,
+    21312
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.boulder": [
+    565,
+    45200
+   ],
+   "cactus.cactus": [
+    631,
+    902992
+   ],
+   "flora.shrub": [
+    299,
+    21252
+   ],
+   "desert.mesa": [
+    34,
+    83776
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "cosmic_cross": {
+  "name": "Cosmic Crossroads",
+  "biome": "cosmic",
+  "segs": [
+   "cosmic"
+  ],
+  "closed": true,
+  "len": 2451,
+  "tris": 527734,
+  "byMode": {
+   "1": 228,
+   "2": 2450,
+   "5": 178304,
+   "7": 38600,
+   "11": 303672,
+   "18": 4480
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1840,
+    0
+   ],
+   "cosmic.gate": [
+    1,
+    652
+   ],
+   "cosmic.crossSpire": [
+    1,
+    2288
+   ],
+   "skyisles.deck": [
+    1,
+    101480
+   ],
+   "cosmic.rockArch": [
+    4,
+    10472
+   ],
+   "cosmic.mushroom": [
+    47,
+    0
+   ],
+   "cosmic.shrub": [
+    93,
+    3348
+   ],
+   "jungle.rock": [
+    40,
+    4320
+   ],
+   "cosmic.floater": [
+    60,
+    66000
+   ],
+   "cosmic.spire": [
+    44,
+    59136
+   ],
+   "cosmic.planet": [
+    1,
+    5760
+   ],
+   "cosmic.tubes": [
+    214,
+    33264
+   ],
+   "cosmic.pods": [
+    204,
+    13648
+   ],
+   "cosmic.crater": [
+    18,
+    11340
+   ],
+   "cosmic.rover": [
+    4,
+    1072
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "neon_city": {
+  "name": "Neon City",
+  "biome": "neon",
+  "segs": [
+   "neon"
+  ],
+  "closed": true,
+  "len": 2312,
+  "tris": 334436,
+  "byMode": {
+   "1": 32452,
+   "2": 2312,
+   "5": 124860,
+   "7": 37570,
+   "9": 15432,
+   "11": 120276,
+   "12": 1534
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    3851,
+    0
+   ],
+   "forest.barrierSeg": [
+    1156,
+    32368
+   ],
+   "neon.tunnel": [
+    1,
+    324
+   ],
+   "neon.spire": [
+    1,
+    208
+   ],
+   "neon.arch": [
+    5,
+    180
+   ],
+   "neon.lamp": [
+    127,
+    3048
+   ],
+   "neon.railSpan": [
+    68,
+    2448
+   ],
+   "neon.train": [
+    1,
+    48
+   ],
+   "neon.tower": [
+    164,
+    25648
+   ],
+   "domains.boxSolid": [
+    94,
+    0
+   ],
+   "neon.billboard": [
+    14,
+    168
+   ],
+   "neon.sidewalk": [
+    1114,
+    26736
+   ],
+   "neon.crosswalk": [
+    4,
+    1152
+   ],
+   "neon.streetProp": [
+    202,
+    25400
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "neon.skyline": [
+    34,
+    34748
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "heartland_hwy": {
+  "name": "Heartland Highway",
+  "biome": "heartland",
+  "segs": [
+   "heartland"
+  ],
+  "closed": true,
+  "len": 2790,
+  "tris": 490914,
+  "byMode": {
+   "1": 215316,
+   "2": 2790,
+   "5": 1272,
+   "7": 44960,
+   "9": 276,
+   "11": 207910,
+   "12": 18390
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1726,
+    0
+   ],
+   "forest.barrierSeg": [
+    1396,
+    39088
+   ],
+   "heartland.coveredBridge": [
+    1,
+    2016
+   ],
+   "heartland.elevator": [
+    1,
+    904
+   ],
+   "heartland.store": [
+    22,
+    6948
+   ],
+   "domains.boxSolid": [
+    32,
+    0
+   ],
+   "heartland.waterTower": [
+    1,
+    696
+   ],
+   "heartland.barn": [
+    9,
+    3996
+   ],
+   "heartland.silo": [
+    20,
+    11520
+   ],
+   "heartland.cow": [
+    49,
+    5880
+   ],
+   "heartland.windpump": [
+    4,
+    1200
+   ],
+   "heartland.field": [
+    46,
+    80738
+   ],
+   "heartland.bale": [
+    93,
+    8184
+   ],
+   "heartland.gasStation": [
+    1,
+    252
+   ],
+   "heartland.pole": [
+    63,
+    3780
+   ],
+   "heartland.wires": [
+    58,
+    8352
+   ],
+   "heartland.fence": [
+    101,
+    13284
+   ],
+   "heartland.turbine": [
+    16,
+    1408
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.tree": [
+    304,
+    96068
+   ],
+   "flora.shrub": [
+    618,
+    42588
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "forest.mountain": [
+    34,
+    58752
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "alpine_pass": {
+  "name": "Alpine Peaks",
+  "biome": "alpine",
+  "segs": [
+   "alpine"
+  ],
+  "closed": true,
+  "len": 2413,
+  "tris": 552794,
+  "byMode": {
+   "1": 100108,
+   "2": 2412,
+   "5": 1944,
+   "7": 38930,
+   "11": 157136,
+   "12": 250664,
+   "18": 1600
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1375,
+    0
+   ],
+   "forest.barrierSeg": [
+    1206,
+    33768
+   ],
+   "alpine.gallery": [
+    1,
+    1584
+   ],
+   "alpine.church": [
+    1,
+    1100
+   ],
+   "alpine.chalet": [
+    22,
+    21912
+   ],
+   "domains.boxSolid": [
+    36,
+    0
+   ],
+   "alpine.cliff": [
+    6,
+    1152
+   ],
+   "alpine.gondola": [
+    1,
+    960
+   ],
+   "alpine.wall": [
+    72,
+    7212
+   ],
+   "alpine.flowers": [
+    120,
+    50400
+   ],
+   "skyisles.fall": [
+    5,
+    1600
+   ],
+   "alpine.hayHut": [
+    14,
+    1008
+   ],
+   "heartland.cow": [
+    35,
+    4200
+   ],
+   "alpine.boulder": [
+    70,
+    8640
+   ],
+   "alpine.signpost": [
+    6,
+    216
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.conifer": [
+    1362,
+    49032
+   ],
+   "flora.boulder": [
+    167,
+    13360
+   ],
+   "flora.shrub": [
+    57,
+    3864
+   ],
+   "forest.mountain": [
+    34,
+    58752
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "bayou_run": {
+  "name": "Bayou Swamp",
+  "biome": "bayou",
+  "segs": [
+   "bayou"
+  ],
+  "closed": true,
+  "len": 2417,
+  "tris": 387974,
+  "byMode": {
+   "1": 33964,
+   "2": 2418,
+   "4": 72,
+   "5": 14088,
+   "7": 39440,
+   "11": 282044,
+   "12": 15948
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "bayou.swampH": [
+    16573,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    2126,
+    0
+   ],
+   "forest.barrierSeg": [
+    1210,
+    33880
+   ],
+   "bayou.liftBridge": [
+    1,
+    1372
+   ],
+   "bayou.riverboat": [
+    1,
+    2020
+   ],
+   "bayou.cypress": [
+    225,
+    150308
+   ],
+   "bayou.pads": [
+    36,
+    13680
+   ],
+   "bayou.reeds": [
+    39,
+    4212
+   ],
+   "bayou.shack": [
+    12,
+    5928
+   ],
+   "bayou.dock": [
+    5,
+    1100
+   ],
+   "bayou.fireflies": [
+    50,
+    12000
+   ],
+   "bayou.cattails": [
+    51,
+    14688
+   ],
+   "bayou.palmetto": [
+    522,
+    82440
+   ],
+   "bayou.rowboat": [
+    8,
+    576
+   ],
+   "bayou.log": [
+    26,
+    1664
+   ],
+   "bayou.egret": [
+    22,
+    1584
+   ],
+   "bayou.gator": [
+    14,
+    1848
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "tour_moab": {
+  "name": "Moab Red Rock",
+  "biome": "moab",
+  "segs": [
+   "moab"
+  ],
+  "closed": true,
+  "len": 2823,
+  "tris": 682138,
+  "byMode": {
+   "1": 244,
+   "2": 2824,
+   "3": 116,
+   "5": 2682,
+   "7": 44064,
+   "11": 616532,
+   "12": 15676
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "tour_track.landH": [
+    16641,
+    0
+   ],
+   "tour_track.landAdd": [
+    16119,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1412,
+    0
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "tour_track.peak": [
+    34,
+    83776
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "tour_paris": {
+  "name": "Paris Boulevards",
+  "biome": "paris",
+  "segs": [
+   "paris"
+  ],
+  "closed": true,
+  "len": 2753,
+  "tris": 1443430,
+  "byMode": {
+   "1": 236,
+   "2": 2754,
+   "4": 216,
+   "5": 18436,
+   "7": 44816,
+   "11": 1334252,
+   "12": 42720
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "tour_track.landH": [
+    17161,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1378,
+    0
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "tour_track.peak": [
+    34,
+    7380
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "tour_rome": {
+  "name": "Roman Holiday Run",
+  "biome": "rome",
+  "segs": [
+   "rome"
+  ],
+  "closed": true,
+  "len": 2629,
+  "tris": 849314,
+  "byMode": {
+   "1": 236,
+   "2": 2628,
+   "5": 8364,
+   "7": 41264,
+   "11": 768404,
+   "12": 28418
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "tour_track.landH": [
+    15625,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1314,
+    0
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "tour_track.peak": [
+    34,
+    7440
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "tour_greatwall": {
+  "name": "Great Wall Pass",
+  "biome": "greatwall",
+  "segs": [
+   "greatwall"
+  ],
+  "closed": true,
+  "len": 3005,
+  "tris": 738168,
+  "byMode": {
+   "1": 236,
+   "2": 3004,
+   "5": 6512,
+   "7": 46864,
+   "11": 639516,
+   "12": 42036
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "tour_track.landH": [
+    17689,
+    0
+   ],
+   "tour_track.landAdd": [
+    17141,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1502,
+    0
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "tour_track.peak": [
+    34,
+    58752
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "tour_agra": {
+  "name": "Agra Marble Run",
+  "biome": "agra",
+  "segs": [
+   "agra"
+  ],
+  "closed": true,
+  "len": 2754,
+  "tris": 465504,
+  "byMode": {
+   "1": 236,
+   "2": 2754,
+   "4": 46,
+   "5": 1032,
+   "7": 43274,
+   "11": 387110,
+   "12": 31052
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "tour_track.landH": [
+    16384,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1378,
+    0
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "tour_track.peak": [
+    34,
+    11132
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "tour_outback": {
+  "name": "Outback Red Centre",
+  "biome": "outback",
+  "segs": [
+   "outback"
+  ],
+  "closed": true,
+  "len": 3351,
+  "tris": 862395,
+  "byMode": {
+   "1": 244,
+   "2": 2616,
+   "5": 2844,
+   "7": 51684,
+   "11": 797919,
+   "12": 7088
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "tour_track.landH": [
+    19044,
+    0
+   ],
+   "tour_track.landAdd": [
+    18424,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1676,
+    0
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "tour_track.peak": [
+    34,
+    482944
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "off_bayou_bog": {
+  "name": "Bayou Mud Bog",
+  "biome": "bayou",
+  "segs": [
+   "bayou"
+  ],
+  "closed": true,
+  "len": 1741,
+  "tris": 336630,
+  "byMode": {
+   "1": 24588,
+   "4": 612,
+   "5": 13920,
+   "7": 35340,
+   "11": 246708,
+   "12": 15462
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "bayou.swampH": [
+    13522,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1530,
+    0
+   ],
+   "forest.barrierSeg": [
+    870,
+    24360
+   ],
+   "bayou.liftBridge": [
+    1,
+    1372
+   ],
+   "bayou.riverboat": [
+    1,
+    2020
+   ],
+   "bayou.cypress": [
+    215,
+    145212
+   ],
+   "bayou.reeds": [
+    51,
+    5508
+   ],
+   "bayou.pads": [
+    34,
+    13328
+   ],
+   "bayou.shack": [
+    12,
+    5964
+   ],
+   "bayou.dock": [
+    6,
+    1320
+   ],
+   "bayou.fireflies": [
+    50,
+    12000
+   ],
+   "bayou.palmetto": [
+    339,
+    51840
+   ],
+   "bayou.cattails": [
+    32,
+    9216
+   ],
+   "bayou.rowboat": [
+    8,
+    576
+   ],
+   "bayou.egret": [
+    22,
+    1584
+   ],
+   "bayou.log": [
+    26,
+    1664
+   ],
+   "bayou.gator": [
+    14,
+    1848
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "off_moab_rocks": {
+  "name": "Moab Rock Crawl",
+  "biome": "moab",
+  "segs": [
+   "moab"
+  ],
+  "closed": true,
+  "len": 1750,
+  "tris": 708930,
+  "byMode": {
+   "1": 92,
+   "4": 40,
+   "5": 1962,
+   "7": 33924,
+   "11": 657896,
+   "12": 15016
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "tour_track.landH": [
+    12321,
+    0
+   ],
+   "tour_track.landAdd": [
+    11999,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    876,
+    0
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "tour_track.peak": [
+    34,
+    83776
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "off_scrapyard_pit": {
+  "name": "Scrapyard Mud Pit",
+  "biome": "badlands",
+  "segs": [
+   "badlands"
+  ],
+  "closed": true,
+  "len": 1752,
+  "tris": 1031518,
+  "byMode": {
+   "1": 832978,
+   "4": 260,
+   "5": 5052,
+   "7": 34512,
+   "11": 152788,
+   "12": 4648,
+   "18": 1280
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    2932,
+    0
+   ],
+   "badlands.portal": [
+    1,
+    1368
+   ],
+   "badlands.excavator": [
+    1,
+    1496
+   ],
+   "badlands.trestle": [
+    3,
+    3396
+   ],
+   "badlands.hazardRow": [
+    4,
+    43260
+   ],
+   "badlands.container": [
+    18,
+    4536
+   ],
+   "badlands.barrel": [
+    46,
+    5520
+   ],
+   "badlands.lattice": [
+    5,
+    2448
+   ],
+   "badlands.scrapPile": [
+    6,
+    3096
+   ],
+   "jungle.rock": [
+    66,
+    10824
+   ],
+   "skyisles.fall": [
+    4,
+    1280
+   ],
+   "cavern.chevron": [
+    12,
+    288
+   ],
+   "badlands.carHulk": [
+    41,
+    9216
+   ],
+   "badlands.tyres": [
+    40,
+    10512
+   ],
+   "badlands.brush": [
+    220,
+    15288
+   ],
+   "badlands.chainFence": [
+    115,
+    16500
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "cactus.cactus": [
+    500,
+    693718
+   ],
+   "flora.shrub": [
+    248,
+    17248
+   ],
+   "flora.boulder": [
+    475,
+    38000
+   ],
+   "desert.mesa": [
+    34,
+    83776
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "off_alpine_rocks": {
+  "name": "Alpine Rock Trail",
+  "biome": "alpine",
+  "segs": [
+   "alpine"
+  ],
+  "closed": true,
+  "len": 1834,
+  "tris": 510314,
+  "byMode": {
+   "1": 80024,
+   "4": 80,
+   "5": 1944,
+   "7": 34838,
+   "11": 195184,
+   "12": 196644,
+   "18": 1600
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1048,
+    0
+   ],
+   "forest.barrierSeg": [
+    918,
+    25704
+   ],
+   "alpine.gallery": [
+    1,
+    1584
+   ],
+   "alpine.church": [
+    1,
+    1100
+   ],
+   "alpine.chalet": [
+    22,
+    21912
+   ],
+   "domains.boxSolid": [
+    36,
+    0
+   ],
+   "alpine.cliff": [
+    6,
+    1152
+   ],
+   "alpine.gondola": [
+    1,
+    960
+   ],
+   "alpine.wall": [
+    59,
+    5820
+   ],
+   "alpine.flowers": [
+    120,
+    50400
+   ],
+   "skyisles.fall": [
+    5,
+    1600
+   ],
+   "alpine.hayHut": [
+    14,
+    1008
+   ],
+   "heartland.cow": [
+    29,
+    3480
+   ],
+   "alpine.boulder": [
+    70,
+    8400
+   ],
+   "alpine.signpost": [
+    6,
+    216
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.conifer": [
+    1064,
+    38304
+   ],
+   "flora.boulder": [
+    141,
+    11280
+   ],
+   "flora.shrub": [
+    63,
+    4508
+   ],
+   "forest.mountain": [
+    34,
+    58752
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "dune_oval": {
+  "name": "Dune Oval",
+  "biome": "desert",
+  "segs": [
+   "desert"
+  ],
+  "closed": true,
+  "len": 2033,
+  "tris": 1173138,
+  "byMode": {
+   "1": 1133194,
+   "2": 2032,
+   "3": 104,
+   "7": 35040,
+   "12": 2768
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1016,
+    0
+   ],
+   "forest.barrierSeg": [
+    1016,
+    28448
+   ],
+   "forest.grandstand": [
+    1,
+    26328
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "cactus.cactus": [
+    581,
+    854570
+   ],
+   "flora.boulder": [
+    521,
+    41680
+   ],
+   "flora.shrub": [
+    275,
+    19376
+   ],
+   "desert.mesa": [
+    34,
+    83776
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [
+   "grandstand",
+   "lake",
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "frost_loop": {
+  "name": "Frost Loop",
+  "biome": "snow",
+  "segs": [
+   "snow"
+  ],
+  "closed": true,
+  "len": 1604,
+  "tris": 361812,
+  "byMode": {
+   "1": 167756,
+   "2": 1604,
+   "3": 82,
+   "4": 118,
+   "7": 30652,
+   "12": 161600
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    802,
+    0
+   ],
+   "forest.barrierSeg": [
+    802,
+    22456
+   ],
+   "forest.grandstand": [
+    1,
+    26328
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.conifer": [
+    808,
+    29088
+   ],
+   "flora.boulder": [
+    334,
+    26720
+   ],
+   "forest.mountain": [
+    34,
+    58752
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [
+   "grandstand",
+   "lake",
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "city_blocks": {
+  "name": "City Blocks",
+  "biome": "city",
+  "segs": [
+   "city"
+  ],
+  "closed": true,
+  "len": 1862,
+  "tris": 117220,
+  "byMode": {
+   "1": 77720,
+   "2": 1862,
+   "4": 76,
+   "5": 1992,
+   "7": 32090,
+   "9": 3480
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    932,
+    0
+   ],
+   "forest.barrierSeg": [
+    932,
+    26096
+   ],
+   "forest.grandstand": [
+    1,
+    26328
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "domains.boxSolid": [
+    170,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [
+   "grandstand",
+   "lake",
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": true
+ },
+ "derby_bowl": {
+  "name": "Dust Bowl Arena",
+  "biome": "desert",
+  "segs": [
+   "desert"
+  ],
+  "closed": true,
+  "len": 721,
+  "tris": 691270,
+  "byMode": {
+   "1": 583254,
+   "2": 720,
+   "5": 828,
+   "7": 27080,
+   "11": 78296,
+   "12": 1092
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    360,
+    0
+   ],
+   "forest.barrierSeg": [
+    360,
+    10080
+   ],
+   "forest.grandstand": [
+    2,
+    52440
+   ],
+   "derbydress.derbyDress": [
+    1,
+    78296
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.shrub": [
+    108,
+    7644
+   ],
+   "flora.boulder": [
+    236,
+    18880
+   ],
+   "cactus.cactus": [
+    282,
+    381050
+   ],
+   "desert.mesa": [
+    34,
+    83776
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [
+   "grandstand",
+   "lake",
+   "poles",
+   "tires",
+   "billboards"
+  ],
+  "hidden": false
+ },
+ "arena_big_temple": {
+  "name": "Temple Ruins (big team map)",
+  "biome": "jungle",
+  "segs": [
+   "jungle"
+  ],
+  "closed": true,
+  "len": 9426,
+  "tris": 6516296,
+  "byMode": {
+   "1": 1172800,
+   "4": 1260,
+   "5": 137016,
+   "7": 118136,
+   "10": 9426,
+   "11": 3745264,
+   "12": 1327066,
+   "13": 1520,
+   "18": 3808
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "waterways.riverSD": [
+    80744,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    11301,
+    0
+   ],
+   "dinos.placeDinos": [
+    1,
+    0
+   ],
+   "props.placeProps": [
+    1,
+    0
+   ],
+   "jungle.curbWall": [
+    2357,
+    15720
+   ],
+   "jungle.bannerPillar": [
+    72,
+    14400
+   ],
+   "jungle.landmark": [
+    1,
+    20630
+   ],
+   "jungle.skullGate": [
+    1,
+    7376
+   ],
+   "jungle.arch": [
+    4,
+    6080
+   ],
+   "jungle.shaft": [
+    176,
+    1408
+   ],
+   "jungle.undergrowth": [
+    13893,
+    1607616
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "jungle.rootTree": [
+    944,
+    760864
+   ],
+   "jungle.fern": [
+    684,
+    0
+   ],
+   "jungle.palm": [
+    1394,
+    303892
+   ],
+   "jungle.broadleaf": [
+    683,
+    245952
+   ],
+   "jungle.boulder": [
+    455,
+    114660
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "jungle.karst": [
+    79,
+    452882
+   ],
+   "jungle.tube": [
+    3200,
+    76800
+   ],
+   "jungle.clump": [
+    3200,
+    0
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {
+   "rock_arch": 28,
+   "root_tree": 47,
+   "rocks_mossy": 66,
+   "rocks_boulder": 57,
+   "stone_gate": 9,
+   "stone_railing": 19,
+   "banner_pillar": 19,
+   "palm": 75,
+   "road_deck": 28,
+   "fern_bush": 170,
+   "curb_wall": 942,
+   "waterfall_pool": 7
+  },
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "arena_big_forge": {
+  "name": "Forge Badlands (big team map)",
+  "biome": "volcano",
+  "segs": [
+   "volcano"
+  ],
+  "closed": true,
+  "len": 9426,
+  "tris": 814230,
+  "byMode": {
+   "1": 117684,
+   "2": 9426,
+   "4": 432,
+   "5": 71340,
+   "7": 118136,
+   "11": 474318,
+   "13": 408,
+   "16": 22486
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "waterways.riverSD": [
+    42032,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    4241,
+    0
+   ],
+   "volcano.rail": [
+    2357,
+    37716
+   ],
+   "props.placeProps": [
+    1,
+    0
+   ],
+   "volcano.volcano": [
+    1,
+    9600
+   ],
+   "volcano.citadel": [
+    1,
+    560
+   ],
+   "volcano.outpost": [
+    2,
+    1776
+   ],
+   "volcano.lavafall": [
+    45,
+    12600
+   ],
+   "volcano.lavaRiver": [
+    64,
+    6836
+   ],
+   "volcano.viaduct": [
+    4,
+    38976
+   ],
+   "volcano.floatingRock": [
+    1,
+    1720
+   ],
+   "volcano.spire": [
+    313,
+    292306
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "volcano.boulder": [
+    388,
+    59752
+   ],
+   "volcano.firePlant": [
+    247,
+    43952
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {
+   "basalt_spire": 59,
+   "basalt_cliff": 16,
+   "rock_cluster": 83,
+   "lavafall_column": 18,
+   "viaduct_pillar": 9,
+   "banner_pole": 45,
+   "outpost_hut": 9,
+   "fire_plant": 146,
+   "guard_rail": 942,
+   "forge_citadel": 1,
+   "outpost_gate": 2,
+   "tunnel_arch": 1,
+   "curved_bridge": 3
+  },
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "arena_big_city": {
+  "name": "Downtown Blocks (big team map)",
+  "biome": "city",
+  "segs": [
+   "city"
+  ],
+  "closed": true,
+  "len": 9426,
+  "tris": 332066,
+  "byMode": {
+   "1": 180432,
+   "2": 9426,
+   "4": 432,
+   "5": 4248,
+   "7": 118136,
+   "9": 19392
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "waterways.riverSD": [
+    40401,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    2357,
+    0
+   ],
+   "forest.barrierSeg": [
+    2357,
+    65996
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "domains.boxSolid": [
+    428,
+    0
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": true
+ },
+ "arena_jungle": {
+  "name": "Jungle Clearing",
+  "biome": "jungle",
+  "segs": [
+   "jungle"
+  ],
+  "closed": true,
+  "len": 3456,
+  "tris": 4396536,
+  "byMode": {
+   "1": 834938,
+   "4": 764,
+   "5": 93816,
+   "7": 46082,
+   "10": 3456,
+   "11": 2601152,
+   "12": 811952,
+   "13": 568,
+   "18": 3808
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    4095,
+    0
+   ],
+   "dinos.placeDinos": [
+    1,
+    0
+   ],
+   "props.placeProps": [
+    1,
+    0
+   ],
+   "jungle.curbWall": [
+    864,
+    11520
+   ],
+   "jungle.bannerPillar": [
+    27,
+    5400
+   ],
+   "jungle.landmark": [
+    1,
+    21398
+   ],
+   "jungle.skullGate": [
+    1,
+    7376
+   ],
+   "jungle.arch": [
+    4,
+    6080
+   ],
+   "jungle.shaft": [
+    57,
+    456
+   ],
+   "jungle.undergrowth": [
+    4950,
+    575360
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "jungle.boulder": [
+    493,
+    124236
+   ],
+   "jungle.palm": [
+    1377,
+    300186
+   ],
+   "jungle.rootTree": [
+    982,
+    791492
+   ],
+   "jungle.fern": [
+    669,
+    0
+   ],
+   "jungle.broadleaf": [
+    639,
+    228416
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "jungle.karst": [
+    65,
+    406424
+   ],
+   "jungle.tube": [
+    3200,
+    76800
+   ],
+   "jungle.clump": [
+    3200,
+    0
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {
+   "rock_arch": 10,
+   "root_tree": 17,
+   "rocks_mossy": 24,
+   "rocks_boulder": 21,
+   "stone_gate": 3,
+   "stone_railing": 7,
+   "banner_pillar": 7,
+   "palm": 28,
+   "road_deck": 10,
+   "fern_bush": 62,
+   "curb_wall": 345,
+   "waterfall_pool": 7
+  },
+  "marks": [],
+  "feat": [],
+  "hidden": true
+ },
+ "arena_volcano": {
+  "name": "Lava Basin",
+  "biome": "volcano",
+  "segs": [
+   "volcano"
+  ],
+  "closed": true,
+  "len": 3456,
+  "tris": 595168,
+  "byMode": {
+   "1": 61308,
+   "2": 3456,
+   "5": 22672,
+   "7": 46082,
+   "11": 444646,
+   "13": 216,
+   "16": 16788
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1554,
+    0
+   ],
+   "volcano.rail": [
+    864,
+    13824
+   ],
+   "props.placeProps": [
+    1,
+    0
+   ],
+   "volcano.volcano": [
+    1,
+    9600
+   ],
+   "volcano.citadel": [
+    1,
+    560
+   ],
+   "volcano.outpost": [
+    2,
+    1776
+   ],
+   "volcano.lavafall": [
+    21,
+    5880
+   ],
+   "volcano.lavaRiver": [
+    41,
+    3982
+   ],
+   "volcano.viaduct": [
+    3,
+    6360
+   ],
+   "volcano.floatingRock": [
+    1,
+    1720
+   ],
+   "volcano.spire": [
+    322,
+    306064
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "volcano.firePlant": [
+    258,
+    45792
+   ],
+   "volcano.boulder": [
+    368,
+    56672
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {
+   "basalt_spire": 19,
+   "basalt_cliff": 6,
+   "rock_cluster": 27,
+   "lavafall_column": 5,
+   "viaduct_pillar": 2,
+   "banner_pole": 15,
+   "outpost_hut": 3,
+   "fire_plant": 50,
+   "guard_rail": 345,
+   "forge_citadel": 1,
+   "outpost_gate": 2,
+   "tunnel_arch": 1,
+   "curved_bridge": 3
+  },
+  "marks": [],
+  "feat": [],
+  "hidden": true
+ },
+ "arena_desert": {
+  "name": "Mesa Pit",
+  "biome": "desert",
+  "segs": [
+   "desert"
+  ],
+  "closed": true,
+  "len": 3456,
+  "tris": 1464240,
+  "byMode": {
+   "1": 1411602,
+   "7": 49538,
+   "12": 3100
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    864,
+    0
+   ],
+   "forest.barrierSeg": [
+    864,
+    24192
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.boulder": [
+    639,
+    51120
+   ],
+   "cactus.cactus": [
+    713,
+    1014402
+   ],
+   "flora.shrub": [
+    308,
+    21700
+   ],
+   "desert.mesa": [
+    34,
+    83776
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": true
+ },
+ "arena_snow": {
+  "name": "Glacier Bowl",
+  "biome": "snow",
+  "segs": [
+   "snow"
+  ],
+  "closed": true,
+  "len": 3456,
+  "tris": 740426,
+  "byMode": {
+   "1": 458088,
+   "7": 49538,
+   "12": 232800
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    864,
+    0
+   ],
+   "forest.barrierSeg": [
+    864,
+    24192
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.conifer": [
+    1164,
+    41904
+   ],
+   "flora.boulder": [
+    496,
+    39680
+   ],
+   "forest.mountain": [
+    34,
+    58752
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": true
+ },
+ "arena_forest": {
+  "name": "Pine Hollow",
+  "biome": "forest",
+  "segs": [
+   "forest"
+  ],
+  "closed": true,
+  "len": 3456,
+  "tris": 1960715,
+  "byMode": {
+   "1": 1746669,
+   "7": 49538,
+   "12": 164508
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    864,
+    0
+   ],
+   "forest.barrierSeg": [
+    864,
+    24192
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.tree": [
+    478,
+    142704
+   ],
+   "flora.shrub": [
+    201,
+    13720
+   ],
+   "flora.conifer": [
+    785,
+    28260
+   ],
+   "flora.boulder": [
+    196,
+    15680
+   ],
+   "forest.mountain": [
+    34,
+    58752
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": true
+ },
+ "arena_plains": {
+  "name": "Prairie Field",
+  "biome": "plains",
+  "segs": [
+   "plains"
+  ],
+  "closed": true,
+  "len": 3456,
+  "tris": 1791452,
+  "byMode": {
+   "1": 1723254,
+   "7": 49538,
+   "12": 18660
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    864,
+    0
+   ],
+   "forest.barrierSeg": [
+    864,
+    24192
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.tree": [
+    310,
+    95560
+   ],
+   "flora.shrub": [
+    640,
+    45108
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "forest.mountain": [
+    34,
+    58752
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": true
+ },
+ "arena_city": {
+  "name": "Downtown Plaza",
+  "biome": "city",
+  "segs": [
+   "city"
+  ],
+  "closed": true,
+  "len": 3456,
+  "tris": 106854,
+  "byMode": {
+   "1": 52456,
+   "2": 3456,
+   "5": 1536,
+   "7": 46082,
+   "9": 3324
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    864,
+    0
+   ],
+   "forest.barrierSeg": [
+    864,
+    24192
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "domains.boxSolid": [
+    157,
+    0
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": true
+ },
+ "arena_big_coral": {
+  "name": "Coral Archipelago (big water map)",
+  "biome": "plains",
+  "segs": [
+   "plains"
+  ],
+  "closed": true,
+  "len": 9426,
+  "tris": 767062,
+  "byMode": {
+   "1": 622140,
+   "4": 72,
+   "5": 27116,
+   "7": 117704,
+   "12": 30
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    2357,
+    0
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.tree": [
+    329,
+    80396
+   ],
+   "flora.shrub": [
+    643,
+    44296
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "forest.mountain": [
+    34,
+    58752
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "arena_big_delta": {
+  "name": "River Delta (big, all classes)",
+  "biome": "desert",
+  "segs": [
+   "desert"
+  ],
+  "closed": true,
+  "len": 9426,
+  "tris": 2953402,
+  "byMode": {
+   "1": 2816604,
+   "4": 220,
+   "5": 5996,
+   "7": 127350,
+   "12": 3232
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "waterways.riverSD": [
+    45629,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    2357,
+    0
+   ],
+   "forest.barrierSeg": [
+    2357,
+    65996
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.boulder": [
+    631,
+    50480
+   ],
+   "flora.shrub": [
+    323,
+    22624
+   ],
+   "cactus.cactus": [
+    706,
+    993972
+   ],
+   "desert.mesa": [
+    34,
+    83776
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "arena_sunken_bay": {
+  "name": "Sunken Ruins Bay",
+  "biome": "desert",
+  "segs": [
+   "desert"
+  ],
+  "closed": true,
+  "len": 3456,
+  "tris": 717330,
+  "byMode": {
+   "1": 669844,
+   "4": 72,
+   "7": 46082,
+   "12": 1332
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    864,
+    0
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.boulder": [
+    624,
+    49920
+   ],
+   "cactus.cactus": [
+    722,
+    1025292
+   ],
+   "flora.shrub": [
+    314,
+    22064
+   ],
+   "desert.mesa": [
+    34,
+    83776
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": true
+ },
+ "arena_sky_islands": {
+  "name": "Storm Sky Islands",
+  "biome": "plains",
+  "segs": [
+   "plains"
+  ],
+  "closed": true,
+  "len": 3456,
+  "tris": 175658,
+  "byMode": {
+   "1": 129470,
+   "4": 72,
+   "7": 46082,
+   "12": 34
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    864,
+    0
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.shrub": [
+    663,
+    46732
+   ],
+   "flora.tree": [
+    329,
+    80596
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "forest.mountain": [
+    34,
+    58752
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": true
+ },
+ "arena_chaos_coast": {
+  "name": "Chaos Coast (all open)",
+  "biome": "plains",
+  "segs": [
+   "plains"
+  ],
+  "closed": true,
+  "len": 3456,
+  "tris": 696405,
+  "byMode": {
+   "1": 628111,
+   "4": 48,
+   "7": 49586,
+   "12": 18660
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    864,
+    0
+   ],
+   "forest.barrierSeg": [
+    864,
+    24192
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.tree": [
+    310,
+    95560
+   ],
+   "flora.shrub": [
+    640,
+    45108
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "forest.mountain": [
+    34,
+    58752
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": true
+ },
+ "arena_red_canyon": {
+  "name": "Red Rock Canyon",
+  "biome": "desert",
+  "segs": [
+   "desert"
+  ],
+  "closed": true,
+  "len": 3456,
+  "tris": 1635104,
+  "byMode": {
+   "1": 1582286,
+   "5": 180,
+   "7": 49538,
+   "12": 3100
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    864,
+    0
+   ],
+   "forest.barrierSeg": [
+    864,
+    24192
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.boulder": [
+    639,
+    51120
+   ],
+   "cactus.cactus": [
+    713,
+    1014402
+   ],
+   "flora.shrub": [
+    308,
+    21700
+   ],
+   "desert.mesa": [
+    34,
+    83776
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "arena_ember_ridge": {
+  "name": "Ember Ridge",
+  "biome": "volcano",
+  "segs": [
+   "volcano"
+  ],
+  "closed": true,
+  "len": 3456,
+  "tris": 601564,
+  "byMode": {
+   "1": 67704,
+   "2": 3456,
+   "5": 22672,
+   "7": 46082,
+   "11": 444646,
+   "13": 216,
+   "16": 16788
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1554,
+    0
+   ],
+   "volcano.rail": [
+    864,
+    13824
+   ],
+   "props.placeProps": [
+    1,
+    0
+   ],
+   "volcano.volcano": [
+    1,
+    9600
+   ],
+   "volcano.citadel": [
+    1,
+    560
+   ],
+   "volcano.outpost": [
+    2,
+    1776
+   ],
+   "volcano.lavafall": [
+    21,
+    5880
+   ],
+   "volcano.lavaRiver": [
+    41,
+    3982
+   ],
+   "volcano.viaduct": [
+    3,
+    6360
+   ],
+   "volcano.floatingRock": [
+    1,
+    1720
+   ],
+   "volcano.spire": [
+    322,
+    306064
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "volcano.firePlant": [
+    258,
+    45792
+   ],
+   "volcano.boulder": [
+    368,
+    56672
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {
+   "basalt_spire": 19,
+   "basalt_cliff": 6,
+   "rock_cluster": 27,
+   "lavafall_column": 5,
+   "viaduct_pillar": 2,
+   "banner_pole": 15,
+   "outpost_hut": 3,
+   "fire_plant": 50,
+   "guard_rail": 345,
+   "forge_citadel": 1,
+   "outpost_gate": 2,
+   "tunnel_arch": 1,
+   "curved_bridge": 3
+  },
+  "marks": [],
+  "feat": [],
+  "hidden": true
+ },
+ "arena_frozen_harbor": {
+  "name": "Frozen Harbor (all open)",
+  "biome": "snow",
+  "segs": [
+   "snow"
+  ],
+  "closed": true,
+  "len": 3456,
+  "tris": 455704,
+  "byMode": {
+   "1": 173270,
+   "4": 48,
+   "7": 49586,
+   "12": 232800
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    864,
+    0
+   ],
+   "forest.barrierSeg": [
+    864,
+    24192
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.conifer": [
+    1164,
+    41904
+   ],
+   "flora.boulder": [
+    496,
+    39680
+   ],
+   "forest.mountain": [
+    34,
+    58752
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": true
+ },
+ "arena_temple_lagoon": {
+  "name": "Jungle Temple Lagoon",
+  "biome": "jungle",
+  "segs": [
+   "jungle"
+  ],
+  "closed": true,
+  "len": 3456,
+  "tris": 3043454,
+  "byMode": {
+   "1": 117166,
+   "4": 836,
+   "5": 99792,
+   "7": 46082,
+   "11": 2105616,
+   "12": 670146,
+   "13": 552,
+   "18": 3264
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    4095,
+    0
+   ],
+   "dinos.placeDinos": [
+    1,
+    0
+   ],
+   "props.placeProps": [
+    1,
+    0
+   ],
+   "jungle.curbWall": [
+    864,
+    11520
+   ],
+   "jungle.bannerPillar": [
+    27,
+    5400
+   ],
+   "jungle.landmark": [
+    1,
+    21398
+   ],
+   "jungle.skullGate": [
+    1,
+    7376
+   ],
+   "jungle.arch": [
+    4,
+    6080
+   ],
+   "jungle.shaft": [
+    57,
+    456
+   ],
+   "jungle.undergrowth": [
+    4950,
+    575360
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "jungle.boulder": [
+    512,
+    129024
+   ],
+   "jungle.palm": [
+    1163,
+    253534
+   ],
+   "jungle.rootTree": [
+    1064,
+    857584
+   ],
+   "jungle.broadleaf": [
+    687,
+    248448
+   ],
+   "jungle.fern": [
+    734,
+    0
+   ],
+   "flora.boulder": [
+    60,
+    4800
+   ],
+   "jungle.karst": [
+    62,
+    379948
+   ],
+   "jungle.tube": [
+    3200,
+    76800
+   ],
+   "jungle.clump": [
+    3200,
+    0
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {
+   "rock_arch": 10,
+   "root_tree": 17,
+   "rocks_mossy": 24,
+   "rocks_boulder": 21,
+   "stone_gate": 3,
+   "stone_railing": 7,
+   "banner_pillar": 7,
+   "palm": 28,
+   "road_deck": 10,
+   "fern_bush": 62,
+   "curb_wall": 345,
+   "waterfall_pool": 6
+  },
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "arena_sky_citadel": {
+  "name": "Sky Citadel",
+  "biome": "city",
+  "segs": [
+   "city"
+  ],
+  "closed": true,
+  "len": 3456,
+  "tris": 159692,
+  "byMode": {
+   "1": 93062,
+   "4": 72,
+   "5": 16804,
+   "7": 46082,
+   "9": 3672
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "battle.arenaOf": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    864,
+    0
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "domains.boxSolid": [
+    157,
+    0
+   ],
+   "battle_worlds.battleWorldMeshes": [
+    1,
+    0
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [],
+  "hidden": false
+ },
+ "worlds_jungle": {
+  "name": "Dinosaur Jungle Crossing",
+  "biome": "forest",
+  "segs": [
+   "forest"
+  ],
+  "closed": false,
+  "len": 3247,
+  "tris": 1546382,
+  "byMode": {
+   "1": 1229502,
+   "2": 3244,
+   "3": 220,
+   "5": 7416,
+   "7": 92976,
+   "12": 213024
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1590,
+    0
+   ],
+   "station.buildStation": [
+    1,
+    10832
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.tree": [
+    583,
+    186120
+   ],
+   "flora.conifer": [
+    1020,
+    36720
+   ],
+   "flora.boulder": [
+    222,
+    17760
+   ],
+   "flora.shrub": [
+    220,
+    15400
+   ],
+   "forest.mountain": [
+    18,
+    31104
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [
+   "tires"
+  ],
+  "hidden": true
+ },
+ "hollow_earth": {
+  "name": "Hollow Earth",
+  "biome": "desert",
+  "segs": [
+   "desert"
+  ],
+  "closed": false,
+  "len": 3126,
+  "tris": 1503072,
+  "byMode": {
+   "1": 1395788,
+   "2": 3122,
+   "4": 122,
+   "5": 7416,
+   "7": 92488,
+   "12": 4136
+  },
+  "calls": {
+   "offroad.parseZones": [
+    1,
+    0
+   ],
+   "portals.setupExits": [
+    1,
+    0
+   ],
+   "waterways.prepWater": [
+    1,
+    0
+   ],
+   "offroad.dressRough": [
+    1,
+    0
+   ],
+   "rails.accessGapAt": [
+    1528,
+    0
+   ],
+   "station.buildStation": [
+    1,
+    10832
+   ],
+   "tour_track.build": [
+    1,
+    0
+   ],
+   "flora.boulder": [
+    764,
+    61120
+   ],
+   "flora.shrub": [
+    414,
+    28952
+   ],
+   "cactus.cactus": [
+    800,
+    1107638
+   ],
+   "desert.mesa": [
+    18,
+    44352
+   ]
+  },
+  "props": {},
+  "marks": [],
+  "feat": [
+   "tires"
+  ],
+  "hidden": true
+ }
+}

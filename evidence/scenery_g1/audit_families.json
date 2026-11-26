@@ -1,0 +1,2061 @@
+{
+ "home_circuit": {
+  "Barriers and rails": [
+   698,
+   19544
+  ],
+  "Race venue": [
+   2,
+   36552
+  ],
+  "Conifers": [
+   496,
+   17856
+  ],
+  "Broadleaf trees": [
+   291,
+   87292
+  ],
+  "Shrubs, grass, flowers": [
+   113,
+   7896
+  ],
+  "Rocks and boulders": [
+   126,
+   10080
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   58752
+  ]
+ },
+ "mx_monterrey": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   121,
+   61744
+  ],
+  "Bridges, overpasses, rail": [
+   5,
+   2716
+  ],
+  "Farm and ranch": [
+   184,
+   27840
+  ],
+  "Fences, poles, wires": [
+   559,
+   55536
+  ],
+  "Cacti and desert plants": [
+   1622,
+   2245690
+  ],
+  "Shrubs, grass, flowers": [
+   726,
+   50400
+  ],
+  "Rocks and boulders": [
+   1312,
+   104960
+  ],
+  "Mountains, mesas, cliffs": [
+   42,
+   103488
+  ]
+ },
+ "us_texas": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   117,
+   51564
+  ],
+  "Bridges, overpasses, rail": [
+   6,
+   3288
+  ],
+  "Farm and ranch": [
+   603,
+   204166
+  ],
+  "Fences, poles, wires": [
+   780,
+   86580
+  ],
+  "Shrubs, grass, flowers": [
+   1109,
+   77364
+  ],
+  "Broadleaf trees": [
+   368,
+   124072
+  ],
+  "Cacti and desert plants": [
+   717,
+   997972
+  ],
+  "Rocks and boulders": [
+   687,
+   54960
+  ],
+  "Mountains, mesas, cliffs": [
+   50,
+   101120
+  ]
+ },
+ "us_newmexico": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   138,
+   68612
+  ],
+  "Bridges, overpasses, rail": [
+   6,
+   3312
+  ],
+  "Farm and ranch": [
+   215,
+   36800
+  ],
+  "Fences, poles, wires": [
+   563,
+   56256
+  ],
+  "Cacti and desert plants": [
+   1207,
+   1769814
+  ],
+  "Shrubs, grass, flowers": [
+   606,
+   42168
+  ],
+  "Rocks and boulders": [
+   1003,
+   80240
+  ],
+  "Conifers": [
+   525,
+   18900
+  ],
+  "Broadleaf trees": [
+   319,
+   101964
+  ],
+  "Mountains, mesas, cliffs": [
+   50,
+   112896
+  ]
+ },
+ "us_rockies": {
+  "Service stations": [
+   4,
+   44296
+  ],
+  "Houses and small buildings": [
+   103,
+   73068
+  ],
+  "Bridges, overpasses, rail": [
+   6,
+   3240
+  ],
+  "Farm and ranch": [
+   166,
+   80582
+  ],
+  "Fences, poles, wires": [
+   499,
+   52500
+  ],
+  "Conifers": [
+   2099,
+   75564
+  ],
+  "Shrubs, grass, flowers": [
+   267,
+   19208
+  ],
+  "Rocks and boulders": [
+   731,
+   58480
+  ],
+  "Broadleaf trees": [
+   357,
+   119608
+  ],
+  "Mountains, mesas, cliffs": [
+   50,
+   86400
+  ]
+ },
+ "us_bigsky": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   91,
+   32904
+  ],
+  "Bridges, overpasses, rail": [
+   7,
+   24300
+  ],
+  "Farm and ranch": [
+   663,
+   239580
+  ],
+  "Fences, poles, wires": [
+   882,
+   103068
+  ],
+  "Broadleaf trees": [
+   737,
+   252804
+  ],
+  "Shrubs, grass, flowers": [
+   1450,
+   102312
+  ],
+  "Rocks and boulders": [
+   60,
+   4800
+  ],
+  "Mountains, mesas, cliffs": [
+   50,
+   86400
+  ]
+ },
+ "ca_alberta": {
+  "Service stations": [
+   4,
+   44296
+  ],
+  "Houses and small buildings": [
+   99,
+   57048
+  ],
+  "Bridges, overpasses, rail": [
+   6,
+   23080
+  ],
+  "Farm and ranch": [
+   488,
+   186996
+  ],
+  "Fences, poles, wires": [
+   559,
+   62100
+  ],
+  "Shrubs, grass, flowers": [
+   716,
+   49504
+  ],
+  "Broadleaf trees": [
+   635,
+   222764
+  ],
+  "Rocks and boulders": [
+   416,
+   33280
+  ],
+  "Conifers": [
+   1237,
+   44532
+  ],
+  "Mountains, mesas, cliffs": [
+   44,
+   76032
+  ]
+ },
+ "ca_icefields": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   128,
+   75432
+  ],
+  "Bridges, overpasses, rail": [
+   6,
+   3216
+  ],
+  "Farm and ranch": [
+   102,
+   20672
+  ],
+  "Fences, poles, wires": [
+   435,
+   43992
+  ],
+  "Conifers": [
+   2286,
+   82296
+  ],
+  "Rocks and boulders": [
+   763,
+   61040
+  ],
+  "Broadleaf trees": [
+   437,
+   140580
+  ],
+  "Shrubs, grass, flowers": [
+   174,
+   12264
+  ],
+  "Mountains, mesas, cliffs": [
+   50,
+   86400
+  ]
+ },
+ "us_pacific": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   141,
+   68936
+  ],
+  "Bridges, overpasses, rail": [
+   6,
+   23140
+  ],
+  "Farm and ranch": [
+   195,
+   30868
+  ],
+  "Fences, poles, wires": [
+   514,
+   51000
+  ],
+  "Broadleaf trees": [
+   293,
+   88660
+  ],
+  "Conifers": [
+   494,
+   17784
+  ],
+  "Rocks and boulders": [
+   1093,
+   87440
+  ],
+  "Cacti and desert plants": [
+   1171,
+   1643892
+  ],
+  "Shrubs, grass, flowers": [
+   609,
+   42560
+  ],
+  "Mountains, mesas, cliffs": [
+   40,
+   90464
+  ]
+ },
+ "us_mojave": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   166,
+   80496
+  ],
+  "Bridges, overpasses, rail": [
+   6,
+   3288
+  ],
+  "Farm and ranch": [
+   187,
+   30492
+  ],
+  "Fences, poles, wires": [
+   557,
+   55524
+  ],
+  "Rocks and boulders": [
+   1118,
+   89440
+  ],
+  "Cacti and desert plants": [
+   1346,
+   1907790
+  ],
+  "Shrubs, grass, flowers": [
+   637,
+   44352
+  ],
+  "Broadleaf trees": [
+   216,
+   69560
+  ],
+  "Conifers": [
+   343,
+   12348
+  ],
+  "Mountains, mesas, cliffs": [
+   50,
+   115840
+  ]
+ },
+ "us_painted": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   140,
+   68908
+  ],
+  "Bridges, overpasses, rail": [
+   5,
+   2716
+  ],
+  "Farm and ranch": [
+   158,
+   24716
+  ],
+  "Fences, poles, wires": [
+   559,
+   55632
+  ],
+  "Rocks and boulders": [
+   1172,
+   93760
+  ],
+  "Cacti and desert plants": [
+   1425,
+   1975070
+  ],
+  "Shrubs, grass, flowers": [
+   679,
+   47208
+  ],
+  "Conifers": [
+   229,
+   8244
+  ],
+  "Broadleaf trees": [
+   155,
+   49280
+  ],
+  "Mountains, mesas, cliffs": [
+   46,
+   108928
+  ]
+ },
+ "us_panhandle": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   139,
+   57716
+  ],
+  "Bridges, overpasses, rail": [
+   6,
+   3264
+  ],
+  "Farm and ranch": [
+   587,
+   200998
+  ],
+  "Fences, poles, wires": [
+   735,
+   82416
+  ],
+  "Cacti and desert plants": [
+   554,
+   817982
+  ],
+  "Shrubs, grass, flowers": [
+   1205,
+   84056
+  ],
+  "Broadleaf trees": [
+   429,
+   146456
+  ],
+  "Rocks and boulders": [
+   488,
+   39040
+  ],
+  "Mountains, mesas, cliffs": [
+   46,
+   89792
+  ]
+ },
+ "us_ozarks": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   127,
+   63228
+  ],
+  "Bridges, overpasses, rail": [
+   5,
+   2740
+  ],
+  "Farm and ranch": [
+   525,
+   178500
+  ],
+  "Fences, poles, wires": [
+   512,
+   55584
+  ],
+  "Conifers": [
+   1237,
+   44532
+  ],
+  "Shrubs, grass, flowers": [
+   741,
+   51212
+  ],
+  "Broadleaf trees": [
+   996,
+   322652
+  ],
+  "Rocks and boulders": [
+   258,
+   20640
+  ],
+  "Mountains, mesas, cliffs": [
+   46,
+   79488
+  ]
+ },
+ "us_cornbelt": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   113,
+   40716
+  ],
+  "Bridges, overpasses, rail": [
+   5,
+   2716
+  ],
+  "Farm and ranch": [
+   637,
+   217794
+  ],
+  "Fences, poles, wires": [
+   729,
+   84372
+  ],
+  "Shrubs, grass, flowers": [
+   1466,
+   102368
+  ],
+  "Broadleaf trees": [
+   740,
+   248148
+  ],
+  "Rocks and boulders": [
+   60,
+   4800
+  ],
+  "Mountains, mesas, cliffs": [
+   46,
+   79488
+  ]
+ },
+ "us_allegheny": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   124,
+   69312
+  ],
+  "Bridges, overpasses, rail": [
+   5,
+   2740
+  ],
+  "Farm and ranch": [
+   299,
+   99104
+  ],
+  "Fences, poles, wires": [
+   451,
+   47520
+  ],
+  "Conifers": [
+   1718,
+   61848
+  ],
+  "Broadleaf trees": [
+   753,
+   241680
+  ],
+  "Shrubs, grass, flowers": [
+   524,
+   36288
+  ],
+  "Rocks and boulders": [
+   452,
+   36160
+  ],
+  "Mountains, mesas, cliffs": [
+   46,
+   79488
+  ]
+ },
+ "us_eastcoast": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   91,
+   40296
+  ],
+  "Bridges, overpasses, rail": [
+   4,
+   2192
+  ],
+  "Farm and ranch": [
+   615,
+   212296
+  ],
+  "Fences, poles, wires": [
+   498,
+   56508
+  ],
+  "Shrubs, grass, flowers": [
+   1013,
+   71008
+  ],
+  "Conifers": [
+   714,
+   25704
+  ],
+  "Broadleaf trees": [
+   861,
+   294692
+  ],
+  "Rocks and boulders": [
+   188,
+   15040
+  ],
+  "Mountains, mesas, cliffs": [
+   36,
+   62208
+  ]
+ },
+ "ca_pacific": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   119,
+   52224
+  ],
+  "Bridges, overpasses, rail": [
+   5,
+   2764
+  ],
+  "Farm and ranch": [
+   617,
+   207750
+  ],
+  "Fences, poles, wires": [
+   557,
+   62208
+  ],
+  "Broadleaf trees": [
+   912,
+   303792
+  ],
+  "Conifers": [
+   915,
+   32940
+  ],
+  "Shrubs, grass, flowers": [
+   928,
+   65520
+  ],
+  "Rocks and boulders": [
+   219,
+   17520
+  ],
+  "Mountains, mesas, cliffs": [
+   42,
+   72576
+  ]
+ },
+ "ca_coquihalla": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   119,
+   74552
+  ],
+  "Bridges, overpasses, rail": [
+   6,
+   3336
+  ],
+  "Farm and ranch": [
+   111,
+   21752
+  ],
+  "Fences, poles, wires": [
+   469,
+   47088
+  ],
+  "Conifers": [
+   1621,
+   58356
+  ],
+  "Rocks and boulders": [
+   814,
+   65120
+  ],
+  "Broadleaf trees": [
+   430,
+   139524
+  ],
+  "Cacti and desert plants": [
+   451,
+   630302
+  ],
+  "Shrubs, grass, flowers": [
+   344,
+   24080
+  ],
+  "Mountains, mesas, cliffs": [
+   50,
+   95232
+  ]
+ },
+ "ca_rogers": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   131,
+   74772
+  ],
+  "Bridges, overpasses, rail": [
+   6,
+   3312
+  ],
+  "Farm and ranch": [
+   359,
+   145942
+  ],
+  "Fences, poles, wires": [
+   505,
+   53412
+  ],
+  "Conifers": [
+   1748,
+   62928
+  ],
+  "Broadleaf trees": [
+   563,
+   183316
+  ],
+  "Rocks and boulders": [
+   546,
+   43680
+  ],
+  "Shrubs, grass, flowers": [
+   493,
+   34468
+  ],
+  "Mountains, mesas, cliffs": [
+   50,
+   86400
+  ]
+ },
+ "ca_kicking": {
+  "Service stations": [
+   4,
+   44296
+  ],
+  "Houses and small buildings": [
+   121,
+   58128
+  ],
+  "Bridges, overpasses, rail": [
+   6,
+   23944
+  ],
+  "Farm and ranch": [
+   511,
+   177892
+  ],
+  "Fences, poles, wires": [
+   558,
+   61992
+  ],
+  "Broadleaf trees": [
+   673,
+   214232
+  ],
+  "Shrubs, grass, flowers": [
+   819,
+   57456
+  ],
+  "Conifers": [
+   1033,
+   37188
+  ],
+  "Rocks and boulders": [
+   358,
+   28640
+  ],
+  "Mountains, mesas, cliffs": [
+   46,
+   79488
+  ]
+ },
+ "ca_prairie": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   113,
+   40740
+  ],
+  "Bridges, overpasses, rail": [
+   6,
+   3240
+  ],
+  "Farm and ranch": [
+   661,
+   225478
+  ],
+  "Fences, poles, wires": [
+   768,
+   89184
+  ],
+  "Shrubs, grass, flowers": [
+   1441,
+   100184
+  ],
+  "Broadleaf trees": [
+   717,
+   239380
+  ],
+  "Rocks and boulders": [
+   60,
+   4800
+  ],
+  "Mountains, mesas, cliffs": [
+   47,
+   81216
+  ]
+ },
+ "ca_shield": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   127,
+   69504
+  ],
+  "Bridges, overpasses, rail": [
+   5,
+   2764
+  ],
+  "Farm and ranch": [
+   323,
+   110602
+  ],
+  "Fences, poles, wires": [
+   457,
+   48324
+  ],
+  "Shrubs, grass, flowers": [
+   582,
+   40712
+  ],
+  "Broadleaf trees": [
+   1045,
+   333564
+  ],
+  "Conifers": [
+   1528,
+   55008
+  ],
+  "Rocks and boulders": [
+   311,
+   24880
+  ],
+  "Mountains, mesas, cliffs": [
+   44,
+   76032
+  ]
+ },
+ "ca_superior": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   125,
+   66000
+  ],
+  "Bridges, overpasses, rail": [
+   6,
+   3288
+  ],
+  "Farm and ranch": [
+   343,
+   115012
+  ],
+  "Fences, poles, wires": [
+   448,
+   47136
+  ],
+  "Conifers": [
+   1606,
+   57816
+  ],
+  "Broadleaf trees": [
+   845,
+   275908
+  ],
+  "Shrubs, grass, flowers": [
+   550,
+   38192
+  ],
+  "Rocks and boulders": [
+   457,
+   36560
+  ],
+  "Mountains, mesas, cliffs": [
+   46,
+   79488
+  ]
+ },
+ "ca_quebec": {
+  "Service stations": [
+   3,
+   32168
+  ],
+  "Houses and small buildings": [
+   115,
+   46824
+  ],
+  "Bridges, overpasses, rail": [
+   6,
+   22828
+  ],
+  "Farm and ranch": [
+   535,
+   213106
+  ],
+  "Fences, poles, wires": [
+   485,
+   54492
+  ],
+  "Shrubs, grass, flowers": [
+   1002,
+   70532
+  ],
+  "Conifers": [
+   737,
+   26532
+  ],
+  "Broadleaf trees": [
+   879,
+   284384
+  ],
+  "Rocks and boulders": [
+   181,
+   14480
+  ],
+  "Mountains, mesas, cliffs": [
+   36,
+   62208
+  ]
+ },
+ "lakeside_test": {
+  "Barriers and rails": [
+   908,
+   25424
+  ],
+  "Race venue": [
+   1,
+   26328
+  ],
+  "Shrubs, grass, flowers": [
+   487,
+   34160
+  ],
+  "Broadleaf trees": [
+   243,
+   80888
+  ],
+  "Rocks and boulders": [
+   60,
+   4800
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   58752
+  ]
+ },
+ "harbor_channel": {
+  "Shrubs, grass, flowers": [
+   567,
+   39200
+  ],
+  "Broadleaf trees": [
+   258,
+   62712
+  ],
+  "Rocks and boulders": [
+   60,
+   4800
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   58752
+  ]
+ },
+ "sky_circuit": {
+  "Shrubs, grass, flowers": [
+   642,
+   44520
+  ],
+  "Broadleaf trees": [
+   312,
+   77168
+  ],
+  "Rocks and boulders": [
+   60,
+   4800
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   58752
+  ]
+ },
+ "dino_jungle": {
+  "Barriers and rails": [
+   1019,
+   13600
+  ],
+  "Themed world kit": [
+   77,
+   38156
+  ],
+  "Jungle plants": [
+   11394,
+   1857018
+  ],
+  "Rocks and boulders": [
+   415,
+   94260
+  ],
+  "Mountains, mesas, cliffs": [
+   67,
+   427246
+  ],
+  "GLB props (already real models)": [
+   525,
+   0
+  ]
+ },
+ "volcano_forge": {
+  "Barriers and rails": [
+   1016,
+   16248
+  ],
+  "Mountains, mesas, cliffs": [
+   327,
+   324952
+  ],
+  "Themed world kit": [
+   293,
+   52624
+  ],
+  "Bridges, overpasses, rail": [
+   7,
+   33860
+  ],
+  "Houses and small buildings": [
+   2,
+   1776
+  ],
+  "Rocks and boulders": [
+   403,
+   57622
+  ],
+  "GLB props (already real models)": [
+   485,
+   0
+  ]
+ },
+ "volcano_summit": {
+  "Barriers and rails": [
+   2514,
+   40224
+  ],
+  "Themed world kit": [
+   523,
+   95328
+  ],
+  "Mountains, mesas, cliffs": [
+   498,
+   472376
+  ],
+  "Rocks and boulders": [
+   792,
+   117528
+  ],
+  "GLB props (already real models)": [
+   188,
+   0
+  ]
+ },
+ "hollow_cavern": {
+  "Barriers and rails": [
+   1209,
+   19368
+  ],
+  "Themed world kit": [
+   1812,
+   240764
+  ],
+  "Mountains, mesas, cliffs": [
+   64,
+   46200
+  ],
+  "Bridges, overpasses, rail": [
+   3,
+   14784
+  ],
+  "Houses and small buildings": [
+   5,
+   1780
+  ],
+  "Rocks and boulders": [
+   493,
+   51564
+  ]
+ },
+ "sky_isles": {
+  "Themed world kit": [
+   581,
+   412342
+  ],
+  "Mountains, mesas, cliffs": [
+   93,
+   963522
+  ]
+ },
+ "ruins_bay": {
+  "Themed world kit": [
+   344,
+   317398
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   100224
+  ]
+ },
+ "frozen_rift": {
+  "Barriers and rails": [
+   1204,
+   19272
+  ],
+  "Themed world kit": [
+   304,
+   99368
+  ],
+  "Bridges, overpasses, rail": [
+   2,
+   1560
+  ],
+  "Rocks and boulders": [
+   1732,
+   123776
+  ],
+  "Houses and small buildings": [
+   5,
+   1320
+  ],
+  "Conifers": [
+   1076,
+   38736
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   58752
+  ]
+ },
+ "badlands_yard": {
+  "Themed world kit": [
+   13,
+   3432
+  ],
+  "Junk and industrial": [
+   195,
+   46724
+  ],
+  "Bridges, overpasses, rail": [
+   3,
+   3396
+  ],
+  "Barriers and rails": [
+   4,
+   55488
+  ],
+  "Rocks and boulders": [
+   679,
+   63896
+  ],
+  "Shrubs, grass, flowers": [
+   519,
+   37044
+  ],
+  "Fences, poles, wires": [
+   144,
+   21312
+  ],
+  "Cacti and desert plants": [
+   631,
+   902992
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   83776
+  ]
+ },
+ "cosmic_cross": {
+  "Themed world kit": [
+   508,
+   245976
+  ],
+  "Shrubs, grass, flowers": [
+   93,
+   3348
+  ],
+  "Rocks and boulders": [
+   40,
+   4320
+  ],
+  "Mountains, mesas, cliffs": [
+   44,
+   59136
+  ]
+ },
+ "neon_city": {
+  "Barriers and rails": [
+   2270,
+   59104
+  ],
+  "City towers and street props": [
+   621,
+   93372
+  ]
+ },
+ "heartland_hwy": {
+  "Barriers and rails": [
+   1396,
+   39088
+  ],
+  "Bridges, overpasses, rail": [
+   1,
+   2016
+  ],
+  "Farm and ranch": [
+   239,
+   114526
+  ],
+  "Houses and small buildings": [
+   23,
+   7200
+  ],
+  "Fences, poles, wires": [
+   222,
+   25416
+  ],
+  "Broadleaf trees": [
+   304,
+   96068
+  ],
+  "Shrubs, grass, flowers": [
+   618,
+   42588
+  ],
+  "Rocks and boulders": [
+   60,
+   4800
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   58752
+  ]
+ },
+ "alpine_pass": {
+  "Barriers and rails": [
+   1278,
+   40980
+  ],
+  "Themed world kit": [
+   13,
+   4360
+  ],
+  "Houses and small buildings": [
+   23,
+   23012
+  ],
+  "Mountains, mesas, cliffs": [
+   40,
+   59904
+  ],
+  "Shrubs, grass, flowers": [
+   177,
+   54264
+  ],
+  "Farm and ranch": [
+   49,
+   5208
+  ],
+  "Rocks and boulders": [
+   237,
+   22000
+  ],
+  "Conifers": [
+   1362,
+   49032
+  ]
+ },
+ "bayou_run": {
+  "Barriers and rails": [
+   1210,
+   33880
+  ],
+  "Bridges, overpasses, rail": [
+   1,
+   1372
+  ],
+  "Themed world kit": [
+   90,
+   17360
+  ],
+  "Swamp plants": [
+   873,
+   265328
+  ],
+  "Houses and small buildings": [
+   12,
+   5928
+  ],
+  "Animals": [
+   36,
+   3432
+  ]
+ },
+ "tour_moab": {
+  "Mountains, mesas, cliffs": [
+   34,
+   83776
+  ]
+ },
+ "tour_paris": {
+  "Mountains, mesas, cliffs": [
+   34,
+   7380
+  ]
+ },
+ "tour_rome": {
+  "Mountains, mesas, cliffs": [
+   34,
+   7440
+  ]
+ },
+ "tour_greatwall": {
+  "Mountains, mesas, cliffs": [
+   34,
+   58752
+  ]
+ },
+ "tour_agra": {
+  "Mountains, mesas, cliffs": [
+   34,
+   11132
+  ]
+ },
+ "tour_outback": {
+  "Mountains, mesas, cliffs": [
+   34,
+   482944
+  ]
+ },
+ "off_bayou_bog": {
+  "Barriers and rails": [
+   870,
+   24360
+  ],
+  "Bridges, overpasses, rail": [
+   1,
+   1372
+  ],
+  "Themed world kit": [
+   91,
+   17580
+  ],
+  "Swamp plants": [
+   671,
+   225104
+  ],
+  "Houses and small buildings": [
+   12,
+   5964
+  ],
+  "Animals": [
+   36,
+   3432
+  ]
+ },
+ "off_moab_rocks": {
+  "Mountains, mesas, cliffs": [
+   34,
+   83776
+  ]
+ },
+ "off_scrapyard_pit": {
+  "Themed world kit": [
+   17,
+   2936
+  ],
+  "Junk and industrial": [
+   157,
+   36824
+  ],
+  "Bridges, overpasses, rail": [
+   3,
+   3396
+  ],
+  "Barriers and rails": [
+   4,
+   43260
+  ],
+  "Rocks and boulders": [
+   541,
+   48824
+  ],
+  "Shrubs, grass, flowers": [
+   468,
+   32536
+  ],
+  "Fences, poles, wires": [
+   115,
+   16500
+  ],
+  "Cacti and desert plants": [
+   500,
+   693718
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   83776
+  ]
+ },
+ "off_alpine_rocks": {
+  "Barriers and rails": [
+   977,
+   31524
+  ],
+  "Themed world kit": [
+   13,
+   4360
+  ],
+  "Houses and small buildings": [
+   23,
+   23012
+  ],
+  "Mountains, mesas, cliffs": [
+   40,
+   59904
+  ],
+  "Shrubs, grass, flowers": [
+   183,
+   54908
+  ],
+  "Farm and ranch": [
+   43,
+   4488
+  ],
+  "Rocks and boulders": [
+   211,
+   19680
+  ],
+  "Conifers": [
+   1064,
+   38304
+  ]
+ },
+ "dune_oval": {
+  "Barriers and rails": [
+   1016,
+   28448
+  ],
+  "Race venue": [
+   1,
+   26328
+  ],
+  "Cacti and desert plants": [
+   581,
+   854570
+  ],
+  "Rocks and boulders": [
+   521,
+   41680
+  ],
+  "Shrubs, grass, flowers": [
+   275,
+   19376
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   83776
+  ]
+ },
+ "frost_loop": {
+  "Barriers and rails": [
+   802,
+   22456
+  ],
+  "Race venue": [
+   1,
+   26328
+  ],
+  "Conifers": [
+   808,
+   29088
+  ],
+  "Rocks and boulders": [
+   334,
+   26720
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   58752
+  ]
+ },
+ "city_blocks": {
+  "Barriers and rails": [
+   932,
+   26096
+  ],
+  "Race venue": [
+   1,
+   26328
+  ]
+ },
+ "derby_bowl": {
+  "Barriers and rails": [
+   360,
+   10080
+  ],
+  "Race venue": [
+   3,
+   130736
+  ],
+  "Shrubs, grass, flowers": [
+   108,
+   7644
+  ],
+  "Rocks and boulders": [
+   236,
+   18880
+  ],
+  "Cacti and desert plants": [
+   282,
+   381050
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   83776
+  ]
+ },
+ "arena_big_temple": {
+  "Barriers and rails": [
+   2357,
+   15720
+  ],
+  "Themed world kit": [
+   254,
+   49894
+  ],
+  "Jungle plants": [
+   20114,
+   2995124
+  ],
+  "Rocks and boulders": [
+   515,
+   119460
+  ],
+  "Mountains, mesas, cliffs": [
+   79,
+   452882
+  ],
+  "GLB props (already real models)": [
+   1467,
+   0
+  ]
+ },
+ "arena_big_forge": {
+  "Barriers and rails": [
+   2357,
+   37716
+  ],
+  "Mountains, mesas, cliffs": [
+   314,
+   301906
+  ],
+  "Themed world kit": [
+   358,
+   65668
+  ],
+  "Houses and small buildings": [
+   2,
+   1776
+  ],
+  "Bridges, overpasses, rail": [
+   4,
+   38976
+  ],
+  "Rocks and boulders": [
+   448,
+   64552
+  ],
+  "GLB props (already real models)": [
+   1334,
+   0
+  ]
+ },
+ "arena_big_city": {
+  "Barriers and rails": [
+   2357,
+   65996
+  ]
+ },
+ "arena_jungle": {
+  "Barriers and rails": [
+   864,
+   11520
+  ],
+  "Themed world kit": [
+   90,
+   40710
+  ],
+  "Jungle plants": [
+   11148,
+   1972254
+  ],
+  "Rocks and boulders": [
+   553,
+   129036
+  ],
+  "Mountains, mesas, cliffs": [
+   65,
+   406424
+  ],
+  "GLB props (already real models)": [
+   541,
+   0
+  ]
+ },
+ "arena_volcano": {
+  "Barriers and rails": [
+   864,
+   13824
+  ],
+  "Mountains, mesas, cliffs": [
+   323,
+   315664
+  ],
+  "Themed world kit": [
+   322,
+   57934
+  ],
+  "Houses and small buildings": [
+   2,
+   1776
+  ],
+  "Bridges, overpasses, rail": [
+   3,
+   6360
+  ],
+  "Rocks and boulders": [
+   428,
+   61472
+  ],
+  "GLB props (already real models)": [
+   479,
+   0
+  ]
+ },
+ "arena_desert": {
+  "Barriers and rails": [
+   864,
+   24192
+  ],
+  "Rocks and boulders": [
+   639,
+   51120
+  ],
+  "Cacti and desert plants": [
+   713,
+   1014402
+  ],
+  "Shrubs, grass, flowers": [
+   308,
+   21700
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   83776
+  ]
+ },
+ "arena_snow": {
+  "Barriers and rails": [
+   864,
+   24192
+  ],
+  "Conifers": [
+   1164,
+   41904
+  ],
+  "Rocks and boulders": [
+   496,
+   39680
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   58752
+  ]
+ },
+ "arena_forest": {
+  "Barriers and rails": [
+   864,
+   24192
+  ],
+  "Broadleaf trees": [
+   478,
+   142704
+  ],
+  "Shrubs, grass, flowers": [
+   201,
+   13720
+  ],
+  "Conifers": [
+   785,
+   28260
+  ],
+  "Rocks and boulders": [
+   196,
+   15680
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   58752
+  ]
+ },
+ "arena_plains": {
+  "Barriers and rails": [
+   864,
+   24192
+  ],
+  "Broadleaf trees": [
+   310,
+   95560
+  ],
+  "Shrubs, grass, flowers": [
+   640,
+   45108
+  ],
+  "Rocks and boulders": [
+   60,
+   4800
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   58752
+  ]
+ },
+ "arena_city": {
+  "Barriers and rails": [
+   864,
+   24192
+  ]
+ },
+ "arena_big_coral": {
+  "Broadleaf trees": [
+   329,
+   80396
+  ],
+  "Shrubs, grass, flowers": [
+   643,
+   44296
+  ],
+  "Rocks and boulders": [
+   60,
+   4800
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   58752
+  ]
+ },
+ "arena_big_delta": {
+  "Barriers and rails": [
+   2357,
+   65996
+  ],
+  "Rocks and boulders": [
+   631,
+   50480
+  ],
+  "Shrubs, grass, flowers": [
+   323,
+   22624
+  ],
+  "Cacti and desert plants": [
+   706,
+   993972
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   83776
+  ]
+ },
+ "arena_sunken_bay": {
+  "Rocks and boulders": [
+   624,
+   49920
+  ],
+  "Cacti and desert plants": [
+   722,
+   1025292
+  ],
+  "Shrubs, grass, flowers": [
+   314,
+   22064
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   83776
+  ]
+ },
+ "arena_sky_islands": {
+  "Shrubs, grass, flowers": [
+   663,
+   46732
+  ],
+  "Broadleaf trees": [
+   329,
+   80596
+  ],
+  "Rocks and boulders": [
+   60,
+   4800
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   58752
+  ]
+ },
+ "arena_chaos_coast": {
+  "Barriers and rails": [
+   864,
+   24192
+  ],
+  "Broadleaf trees": [
+   310,
+   95560
+  ],
+  "Shrubs, grass, flowers": [
+   640,
+   45108
+  ],
+  "Rocks and boulders": [
+   60,
+   4800
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   58752
+  ]
+ },
+ "arena_red_canyon": {
+  "Barriers and rails": [
+   864,
+   24192
+  ],
+  "Rocks and boulders": [
+   639,
+   51120
+  ],
+  "Cacti and desert plants": [
+   713,
+   1014402
+  ],
+  "Shrubs, grass, flowers": [
+   308,
+   21700
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   83776
+  ]
+ },
+ "arena_ember_ridge": {
+  "Barriers and rails": [
+   864,
+   13824
+  ],
+  "Mountains, mesas, cliffs": [
+   323,
+   315664
+  ],
+  "Themed world kit": [
+   322,
+   57934
+  ],
+  "Houses and small buildings": [
+   2,
+   1776
+  ],
+  "Bridges, overpasses, rail": [
+   3,
+   6360
+  ],
+  "Rocks and boulders": [
+   428,
+   61472
+  ],
+  "GLB props (already real models)": [
+   479,
+   0
+  ]
+ },
+ "arena_frozen_harbor": {
+  "Barriers and rails": [
+   864,
+   24192
+  ],
+  "Conifers": [
+   1164,
+   41904
+  ],
+  "Rocks and boulders": [
+   496,
+   39680
+  ],
+  "Mountains, mesas, cliffs": [
+   34,
+   58752
+  ]
+ },
+ "arena_temple_lagoon": {
+  "Barriers and rails": [
+   864,
+   11520
+  ],
+  "Themed world kit": [
+   90,
+   40710
+  ],
+  "Jungle plants": [
+   11064,
+   2011726
+  ],
+  "Rocks and boulders": [
+   572,
+   133824
+  ],
+  "Mountains, mesas, cliffs": [
+   62,
+   379948
+  ],
+  "GLB props (already real models)": [
+   540,
+   0
+  ]
+ },
+ "arena_sky_citadel": {},
+ "worlds_jungle": {
+  "Service stations": [
+   1,
+   10832
+  ],
+  "Broadleaf trees": [
+   583,
+   186120
+  ],
+  "Conifers": [
+   1020,
+   36720
+  ],
+  "Rocks and boulders": [
+   222,
+   17760
+  ],
+  "Shrubs, grass, flowers": [
+   220,
+   15400
+  ],
+  "Mountains, mesas, cliffs": [
+   18,
+   31104
+  ]
+ },
+ "hollow_earth": {
+  "Service stations": [
+   1,
+   10832
+  ],
+  "Rocks and boulders": [
+   764,
+   61120
+  ],
+  "Shrubs, grass, flowers": [
+   414,
+   28952
+  ],
+  "Cacti and desert plants": [
+   800,
+   1107638
+  ],
+  "Mountains, mesas, cliffs": [
+   18,
+   44352
+  ]
+ }
+}
