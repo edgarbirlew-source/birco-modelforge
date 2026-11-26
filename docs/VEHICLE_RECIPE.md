@@ -40,8 +40,26 @@ pulling these out." Every mistake caught on a vehicle so far is now an automatic
 | VG16 served | Workbench library not pointing at the gated file | police v2 (Edgar saw the old scan) |
 | VG17 masters | an approved master changed or written over | standing rule |
 | VG18 crisp_lines | a type whose style asks for crisp lines has no real horizontal body crease (soft rounded slab sides) | monster truck v2 "needs crisper lines" (L-MT1) |
+| VG19 lamp_build | a front or rear lamp with an opaque lens, nothing behind the lens (no reflector, bulb or chrome bowl), or flatter than 4 cm (front) / 2 cm (rear) | monster truck v3 "lighting detail is a 4" (L-MT2) |
+| VG20 front_depth | grille assembly less than 5 cm deep from surround to backing (a flat black slab) | monster truck v3 "front of truck is a 4" (L-MT3) |
+| VG21 finish | body paint without a clear coat, or any visible non-metal part darker than base colour 0.02 (crushed toy-plastic black) | monster truck v3 "plastic mold toys" (L-MT4) |
+| VG22 line_ends | a shut line, seam or reveal that stops in open paint more than 2.5 cm from another line, a part or a panel edge | monster truck v3 door ticks Edgar circled (L-MT5) |
 
-All 24 lessons with Edgar's words, causes and evidence: `apprentice/defects/vehicle_review_lessons.json`.
+## Realism build rules (every builder, `types.json` defaults `realism.build`)
+
+Edgar 2026-11-26 on monster truck v3: "front of truck and lighting detail is a 4. This needs to be better on all vehicles.
+I don't want the cars to look like plastic mold toys from china."
+
+- **Lamps** are assemblies: housing with depth, chrome reflector bowl, bulb or LED element, and a lens you can see into
+  (transmission on the Workbench master, blended alpha 0.35-0.6 in the game file). Turn signals are their own lamps, not orange patches.
+- **Grille** sits in an opening: surround, bars or mesh, dark backing at least 5 cm back.
+- **Bumper** is built from parts: face bar, end caps, brackets, valance or skid plate, tow hooks or plate bracket, chamfered edges.
+- **Finish**: clear-coated paint; black plastics at base colour 0.02-0.05 with different roughness per family (textured trim,
+  gloss seals, rubber, powder-coated steel). Pure 0.01 black on everything is what reads as moulded toy plastic.
+- **Lines**: shut lines run round the panel and end in trim, glass or another line.
+- The phone review sheet now ends with a **front close-up** (lamps, grille, bumper at zoomed-in size).
+
+All lessons with Edgar's words, causes and evidence: `apprentice/defects/vehicle_review_lessons.json`.
 
 ## Honest records
 

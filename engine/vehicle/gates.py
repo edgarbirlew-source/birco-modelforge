@@ -23,6 +23,10 @@ Gate ids (VG = vehicle gate):
   VG14 symmetry     left and right pairs (mirrors, lamps, wheels) match
   VG15 laid_on_shade  glass and livery laid on the paint are not darkened by the shade bake
   VG18 crisp_lines  types whose style asks for it show a real horizontal body crease (not soft rounded slabs)
+  VG19 lamp_build   every lamp is a real assembly: see-through lens, reflector or bulb behind it, housing depth
+  VG20 front_depth  the grille is recessed into the nose (not a flat black slab)
+  VG21 finish       real-car finish, not moulded toy plastic: clear-coated paint, no crushed pure-black plastics
+  VG22 line_ends    shut lines and seams end on something (no black stub ending in open paint)
 Library / version gates (VG15 served, VG16 master) are in engine/vehicle/library_gates.py.
 """
 import argparse, fnmatch, json, math, os, sys
@@ -285,7 +289,7 @@ def piece_table(x):
     return pieces
 
 
-HIDDEN_PATS = INTERIOR_PATS + ['chassis*', 'frame*', 'engine*', 'underbody*', 'exhaust*', 'axle*', 'susp*', 'radiator*', 'q_*']
+HIDDEN_PATS = INTERIOR_PATS + ['chassis*', 'frame*', 'engine*', 'underbody*', 'exhaust*', 'axle*', 'susp*', 'radiator*', 'shock*', 'q_*']
 
 
 def g_attached(x):
@@ -673,8 +677,155 @@ def g_crisp(x):
     return result('VG18', 'crisp_lines', 'PASS' if worst >= need else 'FAIL', ['L-MT1'], **info,
                   rule=f'a horizontal body crease at least {need} m long on each side (paint folding {deg:g} degrees or more along the body)')
 
+# ------------------------------------------------------------------ realism gates (Edgar 2026-11-26 on monster truck v3:
+# "front of truck and lighting detail is a 4 ... I don't want the cars to look like plastic mold toys from china", L-MT2..L-MT5)
+LAMP_PATS = ['lamp*', 'light_*', 'light', 'headl*', 'fog*', 'turn*', 'indicator*', '*lens*', 'marker*', 'drl*', '*_lamp*', '*_light',
+             'tail_light*', 'taillight*', 'reflector*', 'bulb*', 'projector*']
+LAMP_SKIP = ['lightbar*', 'light_bar*', '*lightbar*']
 
-GATES = [g_size, g_cab, g_windshield, g_attached, g_glass, g_interior, g_clean, g_palette, g_legible, g_seated, g_details, g_props, g_lod, g_symmetry, g_laid_on, g_crisp]
+
+def is_lamp(n):
+    return match(n, LAMP_PATS) and not match(n, LAMP_SKIP)
+
+
+def see_through(mt):
+    a = mt['color'][3] if len(mt['color']) > 3 else 1.0
+    return (mt.get('transmission', 0) or 0) >= 0.5 or (mt.get('alpha_mode') == 'BLEND' and a <= 0.8)
+
+
+def is_inner(mt):
+    n = mt['name'].lower()
+    return (mt.get('metallic', 0) or 0) >= 0.7 or any(k in n for k in ('reflector', 'bulb', 'led', 'projector', 'chrome', 'bowl'))
+
+
+def lamp_units(x):
+    """Front and rear lamp units: connected pieces of lamp-named parts or lamp-named materials, merged when their boxes touch
+    (1 cm), so a bucket, its reflector, lens and rim are one unit."""
+    pcs = []
+    for p in x.m.parts:
+        mn = [x.m.mat_name(i) for i in p.mat]
+        sel = np.array([is_lamp(p.name) or is_lamp(k) for k in mn], bool) if len(p.mat) else np.zeros(0, bool)
+        if not sel.any(): continue
+        F = p.F[sel]; Mt = p.mat[sel]
+        k, lab_ = components(p.V, F)
+        for g in range(k):
+            s_ = lab_ == g
+            if not s_.any(): continue
+            T = p.V[F[s_]]
+            A = float((0.5 * np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1)).sum())
+            Q = T.reshape(-1, 3); pcs.append(dict(lo=Q.min(0), hi=Q.max(0), area=A, mats=set(int(i) for i in Mt[s_] if i >= 0), n=len(Q), c=Q.mean(0)))
+    if not pcs: return []
+    n = len(pcs); par = list(range(n))
+    def f(i):
+        while par[i] != i: par[i] = par[par[i]]; i = par[i]
+        return i
+    for i in range(n):
+        for j in range(i + 1, n):
+            if np.all(pcs[i]['lo'] - 0.01 <= pcs[j]['hi']) and np.all(pcs[j]['lo'] - 0.01 <= pcs[i]['hi']): par[f(i)] = f(j)
+    groups = {}
+    for i in range(n): groups.setdefault(f(i), []).append(pcs[i])
+    y0, L = x.b0[1], x.L; units = []
+    for g in groups.values():
+        lo = np.min([q['lo'] for q in g], 0); hi = np.max([q['hi'] for q in g], 0); area = sum(q['area'] for q in g)
+        c = sum(q['c'] * q['n'] for q in g) / sum(q['n'] for q in g)
+        end = 'front' if c[1] > y0 + 0.8 * L else 'rear' if c[1] < y0 + 0.2 * L else None
+        if end is None or area < 0.0025: continue          # side markers and slivers under 25 cm2 are not judged
+        mats = [x.m.materials[i] for i in sorted(set().union(*[q['mats'] for q in g]))]
+        units.append(dict(end=end, at_m=[round(float(v), 2) for v in c], face_cm2=round(area * 1e4), depth_cm=round(float(hi[1] - lo[1]) * 100, 1),
+                          materials=[m_['name'] for m_ in mats], lens_see_through=any(see_through(m_) for m_ in mats),
+                          inner=any(is_inner(m_) for m_ in mats)))
+    return units
+
+
+def g_lamps(x):
+    """L-MT2: every vehicle's lamps had opaque, flat lenses (hot rod, police, monster): on a phone they read as white plastic slabs and
+    orange stickers. A real lamp is a clear or tinted lens you can see into, a chrome reflector or bulb behind it, and a housing with depth."""
+    cfg = x.r.get('realism', {}).get('lamps', {})
+    need_front, need_rear = cfg.get('min_depth_front_cm', 4.0), cfg.get('min_depth_rear_cm', 2.0)
+    units = lamp_units(x); rows = []; ok = bool(units)
+    for u in units:
+        why = []
+        if not u['lens_see_through']: why.append('lens is opaque (no transmission / not see-through)')
+        if not u['inner']: why.append('nothing behind the lens (no reflector, bulb or chrome bowl)')
+        need = need_front if u['end'] == 'front' else need_rear
+        if u['depth_cm'] < need: why.append(f"flat: {u['depth_cm']} cm deep, need {need} cm")
+        u['ok'] = not why; u['why'] = why; rows.append(u); ok &= u['ok']
+    if not units:
+        return result('VG19', 'lamp_build', 'FAIL', ['L-MT2'], why='no front or rear lamps found', rows=[])
+    bad = [u for u in rows if not u['ok']]
+    return result('VG19', 'lamp_build', 'PASS' if ok else 'FAIL', ['L-MT2'], rows=rows, failing=len(bad), units=len(rows),
+                  rule=f'each front/rear lamp: see-through lens (transmission >= 0.5 or blended alpha <= 0.8), a reflector/bulb/chrome bowl behind it, '
+                       f'assembly depth >= {need_front} cm front / {need_rear} cm rear')
+
+
+def g_front_depth(x):
+    """L-MT3: the monster truck grille was 2.9 cm deep from surround to backing, a flat black slab. A real grille sits in an opening
+    with a recess behind its bars (police 6.5 cm, hot rod 16.5 cm)."""
+    need = x.r.get('realism', {}).get('grille_min_depth_cm', 5.0)
+    G = [p for p in x.m.parts if 'grill' in p.name.lower()]
+    if not G:
+        if x.r.get('realism', {}).get('grille', True) is False:
+            return result('VG20', 'front_depth', 'SKIP', ['L-MT3'], why='recipe says this vehicle has no grille')
+        return result('VG20', 'front_depth', 'FAIL', ['L-MT3'], why='no grille part (name it grille*)')
+    V = np.vstack([p.V for p in G]); d = float(np.ptp(V[:, 1])) * 100
+    return result('VG20', 'front_depth', 'PASS' if d >= need else 'FAIL', ['L-MT3'], grille_depth_cm=round(d, 1), grille_parts=[p.name for p in G],
+                  rule=f'grille assembly (surround, bars, mesh, backing) at least {need} cm deep front to back')
+
+
+def g_finish(x):
+    """L-MT4: plastic-toy finish. Body paint with no clear coat looks like moulded plastic; non-metal parts with a base colour under 0.02
+    (darker than charcoal, 'black hole' plastic) lose all form on a phone. Real-car PBR: clear-coated paint, black plastics 0.02-0.05."""
+    cfg = x.r.get('realism', {}).get('finish', {})
+    floor = cfg.get('min_albedo', 0.02); cc_need = cfg.get('paint_clearcoat', 0.5)
+    used = set(int(i) for p in x.m.parts if not match(p.name, HIDDEN_PATS) for i in np.unique(p.mat) if i >= 0)
+    paints = [x.m.materials[i] for i in used if is_paint(x.m.materials[i]['name']) and not is_livery(x.m.materials[i]['name'])]
+    no_cc = [m_['name'] for m_ in paints if (m_.get('clearcoat') or 0) < cc_need]
+    crushed = []
+    for i in used:
+        m_ = x.m.materials[i]; n = m_['name']
+        if is_glass(n) or 'mirror' in n.lower() or (m_.get('metallic') or 0) >= 0.7 or m_.get('textured'): continue
+        a = max(m_['color'][:3]); lim = 0.008 if is_paint(n) and (m_.get('clearcoat') or 0) >= cc_need else floor
+        if a < lim: crushed.append(dict(material=n, albedo=round(a, 3), need=lim))
+    ok = not no_cc and not crushed and bool(paints)
+    return result('VG21', 'finish', 'PASS' if ok else 'FAIL', ['L-MT4'], paint_without_clearcoat=no_cc, crushed_black=crushed,
+                  paints=[m_['name'] for m_ in paints],
+                  rule=f'body paint has a clear coat (KHR_materials_clearcoat >= {cc_need}); no non-metal visible material darker than {floor} (black clear-coated paint 0.008)')
+
+
+def g_line_ends(x):
+    """L-MT5: Edgar circled black ticks at the front and back of the monster truck's door, by the belt and the window frame: the door
+    shut lines stop in open paint a few cm short of the window trim instead of running into it. A shut line, seam or reveal must end
+    on something: another line, a part (trim, glass, bumper, flare) or the edge of the panel. Closed outlines have no ends."""
+    lim = x.r.get('realism', {}).get('line_end_gap_cm', 2.5) / 100
+    Ls = [p for p in x.m.parts if match(p.name, ['shut*', '*_lines', 'panel_lines', '*shut_line*', 'seam*', 'reveal*', 'panel_gap*', 'door_line*'])]
+    if not Ls: return result('VG22', 'line_ends', 'SKIP', ['L-MT5'], why='no shut-line parts (lines cut into the paint itself are fine)')
+    paint = [p for p in x.m.parts if p not in Ls and len(p.mat) and np.mean([is_paint(x.m.mat_name(i)) for i in p.mat]) > 0.3]
+    other = [p for p in x.m.parts if p not in Ls and p not in paint and not p.name.startswith('q_') and not match(p.name, HIDDEN_PATS)]
+    bv = []
+    for p in paint:
+        inv, WF = weld(p.V, p.F); e = np.sort(np.vstack([WF[:, [0, 1]], WF[:, [1, 2]], WF[:, [2, 0]]]), 1)
+        u, c = np.unique(e, axis=0, return_counts=True); b_ = np.unique(u[c == 1])
+        Vw = np.zeros((inv.max() + 1, 3)); Vw[inv] = p.V; bv.append(Vw[b_])
+    far = np.full((1, 3), 1e6)
+    tb = cKDTree(np.vstack(bv + [far])); to = cKDTree(np.vstack([p.V for p in other] + [far]))
+    rows = []; ends = 0
+    for L in Ls:
+        k, lab_ = components(L.V, L.F)
+        pieces = [L.V[np.unique(L.F[lab_ == g])] for g in range(k)]
+        for g, P in enumerate(pieces):
+            if len(P) < 6: continue
+            c = P.mean(0); _, sv, vt = np.linalg.svd(P - c, full_matrices=False); t = (P - c) @ vt[0]
+            if np.ptp(t) < 0.05 or sv[1] / max(sv[0], 1e-9) > 0.3: continue      # short dabs and closed outlines have no free ends
+            tl = cKDTree(np.vstack([q for h, q in enumerate(pieces) if h != g] + [far]))
+            for sg in (1, -1):
+                e = P[(t * sg) >= (t * sg).max() - 0.005].mean(0); ends += 1
+                d = dict(line=tl.query(e)[0], part=to.query(e)[0], panel_edge=tb.query(e)[0])
+                if min(d.values()) > lim:
+                    rows.append(dict(part=L.name, end_m=[round(float(v), 2) for v in e], **{f'to_{k_}_cm': round(float(v) * 100, 1) for k_, v in d.items()}))
+    return result('VG22', 'line_ends', 'PASS' if not rows else 'FAIL', ['L-MT5'], free_ends=ends, dead_ends=rows[:12], dead_count=len(rows),
+                  rule=f'every shut line / seam / reveal end meets another line, a part or a panel edge within {lim * 100:g} cm (no stub ending in open paint)')
+
+GATES = [g_size, g_cab, g_windshield, g_attached, g_glass, g_interior, g_clean, g_palette, g_legible, g_seated, g_details, g_props, g_lod, g_symmetry, g_laid_on, g_crisp, g_lamps, g_front_depth, g_finish, g_line_ends]
 
 
 def run(glb, recipe, lod=None, only=None, stage='review'):

@@ -62,5 +62,13 @@
    "notes": "The builder thread iterated against its own gates (smooth, overlap, orphan, triangles, paint coverage) before opening PR #241, so this is the first published version, not literally the first Blender run. It had not run these vehicle gates."
   }
  ],
- "first_run_pass_rate": "0/1 (monster truck: 5 review gates failed; 4 of the 5 failures are real defects, 1 partly a false alarm)"
+ "first_run_pass_rate": "0/1 (monster truck: 5 review gates failed; 4 of the 5 failures are real defects, 1 partly a false alarm)",
+ "rule_versions": [
+  {
+   "date": "2026-11-26",
+   "gates": "VG19-VG22 realism (lamps, grille depth, finish, line ends) + shock* hidden",
+   "learned_from": "ccc_monster v3 (Edgar: front and lighting a 4, plastic toy look)",
+   "note": "the monster truck is now SEEN for these four gates (it was used to write them); the next vehicle built after this change (Chevy, Mopar or school bus) is the unseen test for them"
+  }
+ ]
 }

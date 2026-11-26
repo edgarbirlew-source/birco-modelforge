@@ -1,0 +1,1024 @@
+{
+ "vehicle": "ccc_school_bus",
+ "title": "School Bus",
+ "model": "host/public/models/data/ccc_school_bus.glb",
+ "recipe": "recipes/vehicles/ccc_school_bus.json",
+ "stage": "review",
+ "verdict": "NEEDS FIXES",
+ "gates": [
+  {
+   "id": "VG01",
+   "name": "size",
+   "status": "PASS",
+   "lessons": [
+    "L-R1"
+   ],
+   "stage": "review",
+   "rows": {
+    "length": {
+     "spec": 10.492,
+     "model": 10.492,
+     "diff": 0.0,
+     "limit": 0.21,
+     "ok": true
+    },
+    "width": {
+     "spec": 3.243,
+     "model": 3.243,
+     "diff": -0.0,
+     "limit": 0.065,
+     "ok": true
+    },
+    "height": {
+     "spec": 3.789,
+     "model": 3.789,
+     "diff": 0.0,
+     "limit": 0.076,
+     "ok": true
+    },
+    "wheel_centre_max_diff_m": 0.0005,
+    "missing_wheels": []
+   },
+   "rule": "overall length, width and height within 2% or 5 cm of the recipe spec; wheel centres within 15 mm"
+  },
+  {
+   "id": "VG02",
+   "name": "one_skin_cab",
+   "status": "FAIL",
+   "lessons": [
+    "L-HR1"
+   ],
+   "stage": "review",
+   "belt_z": 1.752,
+   "separate_upper_shells": [],
+   "cab_half_width_above_belt": 1.45,
+   "body_half_width_below_belt": 1.385,
+   "overhang_m": 0.065,
+   "rule": "paint above the belt line belongs to a part that continues below it (one skin), and the cab is not wider than the body under it (<= 1 cm)"
+  },
+  {
+   "id": "VG03",
+   "name": "windshield",
+   "status": "FAIL",
+   "lessons": [
+    "L-HR2"
+   ],
+   "stage": "review",
+   "rows": {
+    "style": "flat",
+    "width_m": 3.174,
+    "height_m": 1.441,
+    "symmetry_iou": 0.895,
+    "top_edge_tilt_m": 0.0158,
+    "bottom_edge_tilt_m": 0.0,
+    "fill_of_box": 0.531,
+    "width_top_over_bottom": 24.8
+   },
+   "rule": "flat windshield: symmetric (IoU >= 0.95), top and bottom level (<= 1 cm), square (fills >= 90% of its box, top width = bottom width within 10%)"
+  },
+  {
+   "id": "VG04",
+   "name": "attached",
+   "status": "PASS",
+   "lessons": [
+    "L-HR3",
+    "L-PR5",
+    "F350-D026"
+   ],
+   "stage": "review",
+   "pieces": 3116,
+   "groups": 21,
+   "floating": [],
+   "floating_count": 0,
+   "tiny_loose_under_1cm2": 0,
+   "hidden_floating": [
+    {
+     "parts": [
+      "q_body"
+     ],
+     "pieces": 79,
+     "area_cm2": 3082.0,
+     "gap_to_body_mm": 15.6
+    },
+    {
+     "parts": [
+      "q_body"
+     ],
+     "pieces": 4,
+     "area_cm2": 1279.4,
+     "gap_to_body_mm": 10.6
+    },
+    {
+     "parts": [
+      "q_body"
+     ],
+     "pieces": 41,
+     "area_cm2": 125.7,
+     "gap_to_body_mm": 10.3
+    },
+    {
+     "parts": [
+      "q_body"
+     ],
+     "pieces": 4,
+     "area_cm2": 5.3,
+     "gap_to_body_mm": 12.3
+    },
+    {
+     "parts": [
+      "q_body"
+     ],
+     "pieces": 1,
+     "area_cm2": 1.7,
+     "gap_to_body_mm": 73.3
+    },
+    {
+     "parts": [
+      "q_body"
+     ],
+     "pieces": 1,
+     "area_cm2": 1.0,
+     "gap_to_body_mm": 11.8
+    }
+   ],
+   "warnings": [
+    "6 hidden group(s) (interior, chassis, engine) do not touch the body: q_body 15.6 mm, q_body 10.6 mm, q_body 10.3 mm, q_body 12.3 mm, q_body 73.3 mm"
+   ],
+   "rule": "every visible piece joins the body through touching pieces (gap <= 10 mm); wheels free; interior/chassis/engine gaps are warnings"
+  },
+  {
+   "id": "VG05",
+   "name": "glass_shade",
+   "status": "PASS",
+   "lessons": [
+    "L-HR4"
+   ],
+   "stage": "review",
+   "regions": {
+    "windshield": {
+     "shade": 1.0,
+     "area_m2": 3.53
+    },
+    "side": {
+     "shade": 1.0,
+     "area_m2": 12.331
+    },
+    "rear": {
+     "shade": 1.0,
+     "area_m2": 1.63
+    },
+    "part:q_body": {
+     "shade": 1.0,
+     "area_m2": 17.491
+    }
+   },
+   "worst_shade": 1.0,
+   "spread": 0.0,
+   "albedo_luma": {
+    "glass": 0.109
+   },
+   "glass_materials": [
+    {
+     "material": "glass",
+     "alpha": 1,
+     "mode": "OPAQUE",
+     "transmission": 0.0
+    }
+   ],
+   "warnings": [
+    "glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+   ],
+   "rule": "baked shade on every glass region >= 0.85, regions within 0.12 of each other, glass colour not black (luma >= 0.1)"
+  },
+  {
+   "id": "VG06",
+   "name": "interior",
+   "status": "FAIL",
+   "lessons": [
+    "L-HR5"
+   ],
+   "stage": "review",
+   "rays": 300,
+   "hits": {
+    "interior": 0,
+    "body (empty shell)": 94,
+    "nothing": 191,
+    "other part": 15
+   },
+   "interior_fraction": 0.0,
+   "interior_parts_found": false,
+   "seen_through_glass": {
+    "q_body": 15
+   },
+   "rule": "at least 25% of looks in through the glass land on an interior part (seats, dash, cabin, steering)"
+  },
+  {
+   "id": "VG07",
+   "name": "clean_skin",
+   "status": "FAIL",
+   "lessons": [
+    "L-PR1",
+    "R2",
+    "L-G7-F4"
+   ],
+   "stage": "review",
+   "textures": 1,
+   "textured_materials": [
+    "paint_body",
+    "light_tail",
+    "satin_wheel",
+    "rubber_tyre"
+   ],
+   "paint_edges": 18157,
+   "wrinkle_edges": 7897,
+   "wrinkle_fraction": 0.4349,
+   "rule": "no textures or photo pixels; at most 10% of paint edges fold more than 12 deg (scan wrinkles)"
+  },
+  {
+   "id": "VG08",
+   "name": "palette",
+   "status": "FAIL",
+   "lessons": [
+    "L-PR2",
+    "COLOUR-RULE"
+   ],
+   "stage": "review",
+   "scheme": "school bus yellow (National School Bus Glossy Yellow)",
+   "rows": {
+    "paint_body": {
+     "want": [
+      247,
+      181,
+      0
+     ],
+     "have": [
+      255.0,
+      255.0,
+      255.0
+     ],
+     "delta_e": 84.3,
+     "ok": false
+    }
+   },
+   "rule": "each livery material within delta-E 10 of the recipe colour; livery parts present"
+  },
+  {
+   "id": "VG09",
+   "name": "legible",
+   "status": "SKIP",
+   "lessons": [
+    "L-PR3"
+   ],
+   "stage": "review",
+   "why": "recipe lists no livery text or badges"
+  },
+  {
+   "id": "VG10",
+   "name": "seated",
+   "status": "SKIP",
+   "lessons": [
+    "L-HR3",
+    "L-ACC1"
+   ],
+   "stage": "review",
+   "why": "no mounted parts"
+  },
+  {
+   "id": "VG11",
+   "name": "details",
+   "status": "FAIL",
+   "lessons": [
+    "L-PR4",
+    "L-HR5"
+   ],
+   "stage": "review",
+   "missing": [
+    "head lamps",
+    "mirrors",
+    "door",
+    "four wheels",
+    "interior"
+   ],
+   "found": {
+    "glass": [
+     "glass"
+    ],
+    "head lamps": [],
+    "tail lamps": [
+     "light_tail"
+    ],
+    "mirrors": [],
+    "door": [],
+    "four wheels": [],
+    "interior": []
+   },
+   "rule": "every detail a real vehicle of this type has is present as a part or material"
+  },
+  {
+   "id": "VG12",
+   "name": "proportions",
+   "status": "FAIL",
+   "lessons": [
+    "L-PR4",
+    "L-HR1"
+   ],
+   "stage": "review",
+   "type": "bus",
+   "rows": {
+    "h_over_l": {
+     "range": [
+      0.24,
+      0.36
+     ],
+     "model": 0.361,
+     "ok": 0.0
+    },
+    "w_over_l": {
+     "range": [
+      0.18,
+      0.27
+     ],
+     "model": 0.309,
+     "ok": 0.0
+    },
+    "wb_over_l": {
+     "range": [
+      0.45,
+      0.65
+     ],
+     "model": 0.721,
+     "ok": 0.0
+    },
+    "wheel_d_over_h": {
+     "range": [
+      0.28,
+      0.38
+     ],
+     "model": 0.338,
+     "ok": 1.0
+    }
+   },
+   "rule": "height, width, wheelbase and wheel size ratios inside the range of real vehicles of this type"
+  },
+  {
+   "id": "VG13",
+   "name": "game_lod",
+   "status": "PASS",
+   "lessons": [
+    "R8"
+   ],
+   "stage": "game",
+   "master_tris": 72835,
+   "game_tris": null,
+   "why": null,
+   "rule": "game file under 100000 triangles (the master may be larger if a game LOD exists)"
+  },
+  {
+   "id": "VG14",
+   "name": "symmetry",
+   "status": "PASS",
+   "lessons": [
+    "L-G7-F2"
+   ],
+   "stage": "review",
+   "pairs": [
+    {
+     "pair": [
+      "q_wheel_front_l",
+      "q_wheel_front_r"
+     ],
+     "mirror_diff_m": 0.0056,
+     "ok": true
+    },
+    {
+     "pair": [
+      "q_wheel_rear_l",
+      "q_wheel_rear_r"
+     ],
+     "mirror_diff_m": 0.0052,
+     "ok": true
+    }
+   ],
+   "rule": "left and right parts mirror each other within 1 cm"
+  },
+  {
+   "id": "VG15",
+   "name": "laid_on_shade",
+   "status": "SKIP",
+   "lessons": [
+    "L-HR4"
+   ],
+   "stage": "review",
+   "why": "no glass or livery parts of their own"
+  },
+  {
+   "id": "VG18",
+   "name": "crisp_lines",
+   "status": "PASS",
+   "lessons": [
+    "L-MT1"
+   ],
+   "stage": "review",
+   "crease_left_m": 14.27,
+   "crease_right_m": 8.7,
+   "crease_height_m": [
+    1.56,
+    1.54
+   ],
+   "character": "School bus: flat slab sides with rub-rail creases, crisp roof edge, upright flat front and back.",
+   "rule": "a horizontal body crease at least 4.0 m long on each side (paint folding 8 degrees or more along the body)"
+  },
+  {
+   "id": "VG19",
+   "name": "lamp_build",
+   "status": "FAIL",
+   "lessons": [
+    "L-MT2"
+   ],
+   "stage": "review",
+   "rows": [
+    {
+     "end": "rear",
+     "at_m": [
+      -1.4,
+      -4.76,
+      1.11
+     ],
+     "face_cm2": 100,
+     "depth_cm": 10.4,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "front",
+     "at_m": [
+      -1.38,
+      3.56,
+      3.15
+     ],
+     "face_cm2": 89,
+     "depth_cm": 13.7,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "front",
+     "at_m": [
+      -1.32,
+      3.36,
+      1.71
+     ],
+     "face_cm2": 78,
+     "depth_cm": 2.2,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)",
+      "flat: 2.2 cm deep, need 4.0 cm"
+     ]
+    },
+    {
+     "end": "front",
+     "at_m": [
+      -1.15,
+      3.71,
+      3.26
+     ],
+     "face_cm2": 515,
+     "depth_cm": 9.7,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "rear",
+     "at_m": [
+      -1.15,
+      -5.06,
+      3.26
+     ],
+     "face_cm2": 518,
+     "depth_cm": 10.6,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "rear",
+     "at_m": [
+      -1.19,
+      -5.13,
+      1.11
+     ],
+     "face_cm2": 72,
+     "depth_cm": 7.4,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "rear",
+     "at_m": [
+      -1.05,
+      -5.11,
+      1.71
+     ],
+     "face_cm2": 57,
+     "depth_cm": 4.9,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "rear",
+     "at_m": [
+      -0.89,
+      -5.12,
+      1.81
+     ],
+     "face_cm2": 313,
+     "depth_cm": 5.2,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "front",
+     "at_m": [
+      -0.78,
+      4.85,
+      0.61
+     ],
+     "face_cm2": 32,
+     "depth_cm": 6.4,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "front",
+     "at_m": [
+      -0.58,
+      4.75,
+      0.55
+     ],
+     "face_cm2": 100,
+     "depth_cm": 22.2,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "front",
+     "at_m": [
+      0.01,
+      3.57,
+      3.59
+     ],
+     "face_cm2": 201,
+     "depth_cm": 21.7,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "front",
+     "at_m": [
+      0.57,
+      4.76,
+      0.56
+     ],
+     "face_cm2": 71,
+     "depth_cm": 12.6,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "rear",
+     "at_m": [
+      0.84,
+      -5.03,
+      3.37
+     ],
+     "face_cm2": 44,
+     "depth_cm": 2.2,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "rear",
+     "at_m": [
+      0.91,
+      -5.12,
+      1.83
+     ],
+     "face_cm2": 316,
+     "depth_cm": 5.4,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "front",
+     "at_m": [
+      1.12,
+      3.72,
+      3.28
+     ],
+     "face_cm2": 441,
+     "depth_cm": 9.6,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "rear",
+     "at_m": [
+      1.11,
+      -5.07,
+      3.25
+     ],
+     "face_cm2": 587,
+     "depth_cm": 10.1,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "rear",
+     "at_m": [
+      1.08,
+      -5.11,
+      1.7
+     ],
+     "face_cm2": 93,
+     "depth_cm": 5.2,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "rear",
+     "at_m": [
+      1.19,
+      -5.12,
+      1.08
+     ],
+     "face_cm2": 201,
+     "depth_cm": 8.5,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "front",
+     "at_m": [
+      1.35,
+      3.61,
+      3.11
+     ],
+     "face_cm2": 175,
+     "depth_cm": 15.6,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    },
+    {
+     "end": "rear",
+     "at_m": [
+      1.39,
+      -4.77,
+      1.12
+     ],
+     "face_cm2": 162,
+     "depth_cm": 12.2,
+     "materials": [
+      "light_tail"
+     ],
+     "lens_see_through": false,
+     "inner": false,
+     "ok": false,
+     "why": [
+      "lens is opaque (no transmission / not see-through)",
+      "nothing behind the lens (no reflector, bulb or chrome bowl)"
+     ]
+    }
+   ],
+   "failing": 20,
+   "units": 20,
+   "rule": "each front/rear lamp: see-through lens (transmission >= 0.5 or blended alpha <= 0.8), a reflector/bulb/chrome bowl behind it, assembly depth >= 4.0 cm front / 2.0 cm rear"
+  },
+  {
+   "id": "VG20",
+   "name": "front_depth",
+   "status": "FAIL",
+   "lessons": [
+    "L-MT3"
+   ],
+   "stage": "review",
+   "why": "no grille part (name it grille*)"
+  },
+  {
+   "id": "VG21",
+   "name": "finish",
+   "status": "FAIL",
+   "lessons": [
+    "L-MT4"
+   ],
+   "stage": "review",
+   "paint_without_clearcoat": [],
+   "crushed_black": [],
+   "paints": [],
+   "rule": "body paint has a clear coat (KHR_materials_clearcoat >= 0.5); no non-metal visible material darker than 0.02 (black clear-coated paint 0.008)"
+  },
+  {
+   "id": "VG22",
+   "name": "line_ends",
+   "status": "SKIP",
+   "lessons": [
+    "L-MT5"
+   ],
+   "stage": "review",
+   "why": "no shut-line parts (lines cut into the paint itself are fine)"
+  },
+  {
+   "id": "VG17",
+   "name": "masters",
+   "status": "PASS",
+   "stage": "review",
+   "lessons": [
+    "MASTER-RULE"
+   ],
+   "rows": [
+    {
+     "vehicle": "ccc_hotrod",
+     "glb": "host/public/models/data/ccc_hotrod_v4.glb",
+     "intact": true,
+     "candidate_would_overwrite": false
+    }
+   ],
+   "rule": "approved masters keep their approved sha256; a new build never writes over one"
+  }
+ ],
+ "failed": [
+  "VG02 one_skin_cab",
+  "VG03 windshield",
+  "VG06 interior",
+  "VG07 clean_skin",
+  "VG08 palette",
+  "VG11 details",
+  "VG12 proportions",
+  "VG19 lamp_build",
+  "VG20 front_depth",
+  "VG21 finish"
+ ],
+ "fixes": [
+  "cab looks like a separate shell set on the body: [] above the belt; overhang 0.065 m",
+  "windshield is not square / level: fills 0.531 of its box, top/bottom width 24.8, symmetry 0.895",
+  "no interior behind the glass: 0% of looks through the glass see an interior",
+  "surface is wrinkled or uses photo pixels: 1 textures, 43% wrinkled paint edges",
+  "colours are not the default livery: paint_body: [255.0, 255.0, 255.0] want [247, 181, 0]",
+  "details are missing: missing: head lamps, mirrors, door, four wheels, interior",
+  "proportions don't match the vehicle type: h_over_l 0.361 not in [0.24, 0.36], w_over_l 0.309 not in [0.18, 0.27], wb_over_l 0.721 not in [0.45, 0.65]",
+  "lamps look like plastic slabs (opaque lens, nothing behind it, or flat): rear lamp at x -1.4: lens is opaque (no transmission / not see-through), nothing behind the lens (no reflector, bulb or chrome bowl); front lamp at x -1.38: lens is opaque (no transmission / not see-through), nothing behind the lens (no reflector, bulb or chrome bowl); front lamp at x -1.32: lens is opaque (no transmission / not see-through), nothing behind the lens (no reflector, bulb or chrome b",
+  "grille is a flat slab (not recessed): no grille part (name it grille*)",
+  "toy-plastic finish (no clear coat on the paint, or crushed pure-black plastics): "
+ ],
+ "warnings": [
+  "VG04 attached: 6 hidden group(s) (interior, chassis, engine) do not touch the body: q_body 15.6 mm, q_body 10.6 mm, q_body 10.3 mm, q_body 12.3 mm, q_body 73.3 mm",
+  "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+ ],
+ "checklist": [
+  {
+   "question": "Looks like the real vehicle type (shape, stance, cab)",
+   "answer": "no",
+   "because": [
+    "proportions don't match the vehicle type (h_over_l 0.361 not in [0.24, 0.36], w_over_l 0.309 not in [0.18, 0.27], wb_over_l 0.721 not in [0.45, 0.65])",
+    "cab looks like a separate shell set on the body ([] above the belt; overhang 0.065 m)"
+   ]
+  },
+  {
+   "question": "Details a real one has are there (lamps, mirrors, grille, kit, interior)",
+   "answer": "no",
+   "because": [
+    "details are missing (missing: head lamps, mirrors, door, four wheels, interior)",
+    "no interior behind the glass (0% of looks through the glass see an interior)"
+   ]
+  },
+  {
+   "question": "Lamps are real lamps (see-through lens, reflector, depth), not white slabs or stickers",
+   "answer": "no",
+   "because": [
+    "lamps look like plastic slabs (opaque lens, nothing behind it, or flat) (rear lamp at x -1.4: lens is opaque (no transmission / not see-through), nothing behind the lens (no reflector, bulb or chrome bowl); front lamp at x -1.38: lens is opaque (no transmission / not see-through), nothing behind the lens (no reflector, bulb or chrome bowl); front lamp at x -1.32: lens is opaque (no transmission / not see-through), nothing behind the lens (no reflector, bulb or chrome b)"
+   ]
+  },
+  {
+   "question": "Front end has depth (recessed grille), not a flat moulded face",
+   "answer": "no",
+   "because": [
+    "grille is a flat slab (not recessed) (no grille part (name it grille*))"
+   ]
+  },
+  {
+   "question": "Real-car finish, not moulded toy plastic (clear-coated paint, no crushed blacks)",
+   "answer": "no",
+   "because": [
+    "toy-plastic finish (no clear coat on the paint, or crushed pure-black plastics) ()"
+   ]
+  },
+  {
+   "question": "Crisp body lines; shut lines end on something (no stubs in open paint)",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Glass reads as glass (not blacked out, not speckled, something behind it)",
+   "answer": "no",
+   "because": [
+    "no interior behind the glass (0% of looks through the glass see an interior)",
+    "windshield is not square / level (fills 0.531 of its box, top/bottom width 24.8, symmetry 0.895)"
+   ]
+  },
+  {
+   "question": "Every part is attached and seated (no floating mirrors, no sunk accessories)",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Clean modelled surface (no scan wrinkles, no photo pixels)",
+   "answer": "no",
+   "because": [
+    "surface is wrinkled or uses photo pixels (1 textures, 43% wrinkled paint edges)"
+   ]
+  },
+  {
+   "question": "Colours and livery are the recipe default",
+   "answer": "no",
+   "because": [
+    "colours are not the default livery (paint_body: [255.0, 255.0, 255.0] want [247, 181, 0])"
+   ]
+  },
+  {
+   "question": "Text and badges readable on a phone",
+   "answer": "not checked",
+   "because": []
+  },
+  {
+   "question": "Left and right match",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Game file under 100k triangles",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Workbench serves this exact file; approved masters untouched",
+   "answer": "yes",
+   "because": []
+  }
+ ],
+ "phone_views": "evidence/vehicle_batch/2026-11-26-realism/ccc_school_bus/phone_views.jpg",
+ "size_m": [
+  10.492,
+  3.243,
+  3.789
+ ],
+ "seconds": 29.8
+}

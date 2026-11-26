@@ -44,7 +44,9 @@ class Model:
                                        metallic=pbr.get('metallicFactor', 1.0), roughness=pbr.get('roughnessFactor', 1.0),
                                        textured='baseColorTexture' in pbr, alpha_mode=m.get('alphaMode', 'OPAQUE'),
                                        transmission=m.get('extensions', {}).get('KHR_materials_transmission', {}).get('transmissionFactor', 0.0),
-                                       emissive=m.get('emissiveFactor', [0, 0, 0])))
+                                       emissive=m.get('emissiveFactor', [0, 0, 0]),
+                                       clearcoat=m.get('extensions', {}).get('KHR_materials_clearcoat', {}).get('clearcoatFactor', 0.0),
+                                       extensions=sorted(m.get('extensions', {}).keys())))
         self.images = len(g.get('images', []))
         self.parts = []
         scene = g.get('scenes', [{}])[g.get('scene', 0)]

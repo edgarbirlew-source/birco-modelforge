@@ -16,6 +16,10 @@ from engine.vehicle import gates as G, library_gates as LG, render as R  # noqa:
 CHECKLIST = [
     ('Looks like the real vehicle type (shape, stance, cab)', ['VG12', 'VG02', 'VG01']),
     ('Details a real one has are there (lamps, mirrors, grille, kit, interior)', ['VG11', 'VG06']),
+    ('Lamps are real lamps (see-through lens, reflector, depth), not white slabs or stickers', ['VG19']),
+    ('Front end has depth (recessed grille), not a flat moulded face', ['VG20']),
+    ('Real-car finish, not moulded toy plastic (clear-coated paint, no crushed blacks)', ['VG21']),
+    ('Crisp body lines; shut lines end on something (no stubs in open paint)', ['VG18', 'VG22']),
     ('Glass reads as glass (not blacked out, not speckled, something behind it)', ['VG05', 'VG15', 'VG06', 'VG03']),
     ('Every part is attached and seated (no floating mirrors, no sunk accessories)', ['VG04', 'VG10']),
     ('Clean modelled surface (no scan wrinkles, no photo pixels)', ['VG07']),
@@ -32,7 +36,10 @@ PLAIN = {
     'VG07': 'surface is wrinkled or uses photo pixels', 'VG08': 'colours are not the default livery', 'VG09': 'text or badge too small to read',
     'VG10': 'an accessory or mounted part is not seated on the body', 'VG11': 'details are missing', 'VG12': "proportions don't match the vehicle type",
     'VG13': 'no game file under 100k triangles', 'VG14': 'left and right sides do not match', 'VG15': 'glass or livery is speckled / darkened by the shade bake',
-    'VG16': 'the Workbench is not serving this file', 'VG17': 'an approved master would be overwritten',
+    'VG16': 'the Workbench is not serving this file',
+    'VG18': 'no crisp body crease (soft rounded slab sides)', 'VG19': 'lamps look like plastic slabs (opaque lens, nothing behind it, or flat)',
+    'VG20': 'grille is a flat slab (not recessed)', 'VG21': 'toy-plastic finish (no clear coat on the paint, or crushed pure-black plastics)',
+    'VG22': 'a shut line stops in open paint (black stub)', 'VG17': 'an approved master would be overwritten',
 }
 
 
@@ -55,6 +62,11 @@ def detail(g):
         if i == 'VG13': return g.get('why') or f"game file {g.get('game_tris')} triangles"
         if i == 'VG14': return ', '.join(f"{'/'.join(r['pair'])} off {r['mirror_diff_m']} m" for r in g['pairs'] if not r['ok'])
         if i == 'VG15': return ', '.join(f"{r['part']} {int(r['dark_vertex_fraction'] * 100)}% dark" for r in g['rows'] if not r['ok'])
+        if i == 'VG18': return f"crease left {g.get('crease_left_m')} m, right {g.get('crease_right_m')} m"
+        if i == 'VG19': return '; '.join(f"{r['end']} lamp at x {r['at_m'][0]}: {', '.join(r['why'])}" for r in g['rows'] if not r['ok'])[:400] or g.get('why', '')
+        if i == 'VG20': return f"grille {g.get('grille_depth_cm')} cm deep" if 'grille_depth_cm' in g else g.get('why', '')
+        if i == 'VG21': return '; '.join(filter(None, [('no clear coat: ' + ', '.join(g['paint_without_clearcoat'])) if g['paint_without_clearcoat'] else '', (f"{len(g['crushed_black'])} crushed-black materials (" + ', '.join(c['material'] for c in g['crushed_black'][:4]) + ')') if g['crushed_black'] else '']))
+        if i == 'VG22': return f"{g['dead_count']} line ends in open paint, e.g. {g['dead_ends'][0]['part']} at {g['dead_ends'][0]['end_m']}"
         if i == 'VG16': return f"library points at {g['rows']['library_glb']}" if 'rows' in g else g.get('why', '')
         if i == 'VG17': return ', '.join(r['vehicle'] for r in g['rows'] if not r['ok'] if 'ok' in r) or 'approved master changed or targeted'
     except Exception:

@@ -57,7 +57,7 @@ def vehicle_pipeline():
            f'are caught by a gate; {r["rejected_versions_blocked"]} of {r["rejected_versions"]} rejected versions would have been blocked.') if r else ''
     un = fr['unseen']
     unl = ''.join(f'<li>{E(u["vehicle"])}: first run {E(u["first_run_all"])} ({u["passed"]}/{u["gates"]} gates; failed: {E(", ".join(u["failed"]) or "none")})</li>' for u in un) or '<li>No unseen vehicle gated yet (monster truck is next).</li>'
-    html_ = (f'<h2>Vehicle pipeline: right on the first run</h2><div class="card"><p class="sub">Every vehicle goes through a recipe (recipes/vehicles), 18 automatic gates '
+    html_ = (f'<h2>Vehicle pipeline: right on the first run</h2><div class="card"><p class="sub">Every vehicle goes through a recipe (recipes/vehicles), 22 automatic gates '
              f'and a phone-size self-review before Edgar sees it (engine/vehicle, docs/VEHICLE_RECIPE.md). {E(rep)}</p>'
              f'<p><b>First-run pass rate on vehicles not used to write the rules: {E(fr["first_run_pass_rate"])}</b></p><ul>{unl}</ul>'
              f'<p class="sub">Latest batch ({E(b["ran"])}): {b["passed"]} of {b["jobs"]} passed every gate.</p>'
