@@ -37,7 +37,7 @@ test('signed-in ModelForge performs an isolated edit, preserves source and refus
  const queue=join(root,'requests'),gen=join(root,'gen');
  const free=createServer();free.listen(0,'127.0.0.1');await once(free,'listening');const port=free.address().port;await new Promise(ok=>free.close(ok));
  const url='http://127.0.0.1:'+port;
- const env={...process.env, PORT:String(port),MF_PASSWORD:'test-password',MF_SECRET:'fixture-secret',MF_CORRECTIONS_DIR:queue,MF_GEN_DIR:gen,REPLICATE_API_TOKEN:''};
+ const env={...process.env, PORT:String(port),MF_PASSWORD:'test-password',MF_SECRET:'fixture-secret',MF_CORRECTIONS_DIR:queue,MF_GEN_DIR:gen,MF_ISSUES_DIR:join(root,'issues'),REPLICATE_API_TOKEN:''};
  let child;
  t.after(()=>{if(child)child.kill();});
  async function start(){
@@ -59,7 +59,7 @@ test('signed-in ModelForge performs an isolated edit, preserves source and refus
  assert.equal((await post({...row,instructions:' '},true)).status,400);
  assert.equal((await post('x'.repeat(30500),true,false)).status,413);
  const vague=await post({...row,instructions:'Make it nicer somehow',requestId:randomUUID()},true);assert.equal(vague.status,201);
- const vr=(await vague.json()).correction;assert.equal(vr.state,'not_changed');assert.match(vr.report.notDone[0].reason,/could not tell what change/);
+ const vr=(await vague.json()).correction;assert.equal(vr.state,'not_changed');assert.match(vr.report.notDone[0].reason,/needs a builder/);assert.match(vr.report.builder.issueId,/^\d{8}T\d{6}Z-[a-f0-9]{6}$/,'filed for a builder');
  const accepted=await post(row,true);assert.equal(accepted.status,201);
  const repaired=(await accepted.json()).correction;
  assert.equal(repaired.state,'preview_ready');assert.equal(repaired.report.done[0].step,'Close open seam');

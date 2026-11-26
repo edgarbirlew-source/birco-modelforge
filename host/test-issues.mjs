@@ -109,3 +109,33 @@ test('a circle on a one-piece body never resizes the whole model', async () => {
   const p = plan('make this bigger', doc, { hits: [{ node: body.node, name: body.name, local: [0, 0, 0] }] });
   assert.equal(p.steps.length, 0); assert.match(p.skipped[0].reason, /one piece/);
 });
+
+test('"the line across the top of the tailgate doesn\'t belong there" takes away just that line; a complaint goes to a builder', async () => {
+  const src = await readFile(new URL('./public/models/data/ccc_monster_v7.glb', import.meta.url));
+  const text = "The line across the top of the tailgate doesn't belong there. Looks like the tailgate is openimg from a frame and that's now how a tailgate works.";
+  const doc = await readGLB(Buffer.from(src)), p = plan(text, doc);
+  assert.deepEqual(p.steps.map(s => [s.op, s.label, s.side]), [['trim', 'tailgate_lines', 'top']]);
+  assert.equal(p.skipped.length, 1); assert.equal(p.skipped[0].builder, true); assert.match(p.skipped[0].reason, /about the tailgate .*needs a builder/);
+  assert.ok(p.skipped[0].parts.includes('tailgate_panel') && !p.skipped[0].parts.includes('frame'), 'the subject is the tailgate, not the chassis frame');
+  const r = await runEdit(src, text);
+  assert.equal(r.changed, true); assert.deepEqual(r.changedParts, ['tailgate_lines']);
+  assert.ok(r.checks.filter(c => c.pass === false).length === 0, 'checks pass');
+  assert.equal(r.notDone.length, 1); assert.equal(r.notDone[0].builder, true);
+  const out = await readGLB(r.bytes), before = doc.parts.find(q => q.name === 'tailgate_lines'), after = out.parts.find(q => q.name === 'tailgate_lines');
+  const ys = q => { const P = q.pos, I = q.idx, o = []; for (let t = 0; t < I.length; t += 3) o.push((P[I[t] * 3 + 1] + P[I[t + 1] * 3 + 1] + P[I[t + 2] * 3 + 1]) / 3); return o; };
+  const top = bbox([before]).max[1], kept = ys(after.prims[0]);
+  assert.ok(kept.length < ys(before.prims[0]).length && kept.length > ys(before.prims[0]).length / 2, 'only a section went');
+  assert.ok(kept.every(y => y < top - 0.008), 'nothing left along the top edge');
+  assert.ok(Math.min(...kept) < bbox([before]).min[1] + 0.01, 'the bottom line is still there');
+  for (const n of ['tailgate_panel', 'body_shell', 'bed']) assert.equal(out.parts.find(q => q.name === n).prims[0].idx.length, doc.parts.find(q => q.name === n).prims[0].idx.length, n + ' untouched');
+});
+
+test('other ways to say a part does not belong, and vague asks, are understood', async () => {
+  const src = await readFile(new URL('./public/models/data/ccc_monster_v7.glb', import.meta.url)), doc = await readGLB(Buffer.from(src));
+  assert.deepEqual(plan('the tailgate lines should not be there', doc).steps.map(s => [s.op, s.label]), [['remove', 'tailgate_lines']]);
+  assert.deepEqual(plan("I don't want the window trim", doc).steps.map(s => [s.op, s.label]), [['remove', 'window_trim']]);
+  assert.deepEqual(plan('get rid of the bottom line of the tailgate', doc).steps.map(s => [s.op, s.label, s.side]), [['trim', 'tailgate_lines', 'bottom']]);
+  assert.deepEqual(plan('remove the drip rails', doc).steps.map(s => [s.op, s.label]), [['remove', 'drip_rails']]);
+  const v = plan('the tailgate should not look like a frame', doc);
+  assert.equal(v.steps.length, 0); assert.equal(v.skipped[0].builder, true); assert.match(v.skipped[0].reason, /tailgate/);
+});

@@ -50,6 +50,14 @@ version and sha256, page, view, selected part, marks and camera, and listed per 
 nothing named, "fix this / make it bigger / this is lumpy" works on the circled part (on a one-piece body, on the
 circled area; resize and move are refused there because they would change the whole piece).
 
+**Handing off to a builder.** When Edit with instructions cannot turn a sentence into a change ("that's not how a
+tailgate works", "it shouldn't look like a frame", a part it cannot find), it says so in one line, names the part the
+sentence is about, and files it as a problem report itself (on the screenshots report sent with the edit, or a new
+one), so it reaches GitHub on the next app-issues copy with a "needs a builder" list. It also understands "X doesn't
+belong / shouldn't be there / I don't want X" as remove, part names said in any order ("the line across the top of the
+tailgate" = `tailgate_lines`), and "across the top / bottom / front / back / left / right of" as taking away only that
+section of the part (the dense band at that end, triangles only, nothing else moves).
+
 Builders read reports: one `mf-issue {...}` line per report in the Railway deploy logs (note, model, view, circled
 parts), and `GET /api/inbox/issues?key=…` (+ `/api/inbox/issues/image?id=…&n=…`, `POST /api/inbox/issues/synced`).
 The inbox routes also accept a GitHub Actions identity token (audience `modelforge-issues`, this repo, `main`,

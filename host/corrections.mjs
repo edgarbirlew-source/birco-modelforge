@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { repairSingleSeam } from './mesh-repair.mjs';
 import { runEdit } from './edit-plan.mjs';
 import { EditError } from './edit-engine.mjs';
-import { focusOf } from './issues.mjs'; // a screenshot attached to the instruction: what its marks circled
+import { focusOf, fileForBuilder } from './issues.mjs'; // a screenshot attached to the instruction: what its marks circled
 
 const DIR = process.env.MF_CORRECTIONS_DIR || '/data/corrections';
 const GEN = process.env.MF_GEN_DIR || '/data/gen';
@@ -225,8 +225,14 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       const aim = focus && focus.model?.source === source && focus.model?.id === id && focus.hits.length ? focus : null;
       try { r = await runEdit(original, instructions, { seamRepair: repairSingleSeam, focus: aim }); if (b.issueId) r.screenshot = { issueId: b.issueId, circled: aim ? [...new Set(aim.hits.map(h => h.name).filter(Boolean))] : [], used: !!aim }; }
       catch (e) { if (!(e instanceof EditError) && !(e instanceof SyntaxError)) throw e; r = { changed: false, done: [], notDone: [{ step: 'Read the model', text: instructions, reason: String(e.message || 'The model could not be read.').slice(0, 220) }], checks: [] }; }
+      // what the app could not do goes to a builder as a problem report, instead of only a refusal
+      const forBuilder = r.notDone.filter(d => d.builder);
+      if (forBuilder.length) {
+        try { const issueId = await fileForBuilder({ issueId: b.issueId, model: { ...model, title: model.title }, instructions, correctionId: record.id, notDone: forBuilder }); r.builder = { issueId, clauses: forBuilder.length }; }
+        catch (e) { console.error('builder report:', e.code || e.name, e.message); r.builder = { issueId: null, clauses: forBuilder.length, error: 'Could not file it as a problem report. Use Report a problem to send it.' }; }
+      }
       const gatesPassed = r.changed ? r.checks.every(c => c.pass !== false) : false;
-      const report = { done: r.done, notDone: r.notDone, checks: r.checks, size: r.size || null, changedParts: r.changedParts || [], gatesPassed, ...(r.screenshot ? { screenshot: r.screenshot } : {}) };
+      const report = { done: r.done, notDone: r.notDone, checks: r.checks, size: r.size || null, changedParts: r.changedParts || [], gatesPassed, ...(r.screenshot ? { screenshot: r.screenshot } : {}), ...(r.builder ? { builder: r.builder } : {}) };
       const chain = base ? (base.chain || base.instructions) + '\n' + instructions : instructions;
       if (!r.changed) {
         const entry = await addRequest({ ...record, chain, createState: 'isolated', state: 'not_changed', created: new Date().toISOString(), report });

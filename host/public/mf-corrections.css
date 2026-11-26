@@ -37,3 +37,4 @@
 .mfc-mark canvas{max-width:100%;max-height:calc(100dvh - 140px);touch-action:none;border-radius:6px;background:#111}
 .mfc-mark button{min-height:44px;min-width:80px}
 .mfc-shot{padding:6px 8px;border-left:3px solid var(--accent,#e8590c)}
+.mfc-builder{margin:.5em 0;padding:.5em .7em;border-radius:8px;background:rgba(255,190,60,.15);border:1px solid rgba(255,190,60,.5)}

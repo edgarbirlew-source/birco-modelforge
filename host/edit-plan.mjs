@@ -40,9 +40,16 @@ function colorOf(text) {
   const name = m[2].toLowerCase().replace(/\s+/g, ' '); return { name, color: COLORS[name] };
 }
 
+const ALIKE = { outline: 'line', stripe: 'strip', moulding: 'trim', molding: 'trim', tailgates: 'tailgate' };
+const wordsOf = t => t.toLowerCase().split(/[^a-z]+/).filter(w => w.length > 1 && !/^(the|of|on|at|in|a|an|to|and|is|it|my|its|this|that|across|along|from)$/.test(w)).map(w => ALIKE[w] || (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w)).map(w => ALIKE[w] || w);
+/* Parts whose name has a word said in the clause (the "tailgate" in tailgate_panel, tailgate_lines): what a complaint is about. */
+function mentioned(clause, doc) { // the first such word is the subject: "the tailgate is opening from a frame" is about the tailgate
+  const live = doc.parts.filter(p => !p.removed);
+  for (const w of wordsOf(clause).filter(w => w.length > 3)) { const hit = live.filter(p => wordsOf(p.name).includes(w)); if (hit.length) return { parts: hit, words: [w] }; }
+  return { parts: [], words: [] }; }
 /* Find the parts a clause names. Returns {parts, words, unknown:[word]} */
 function partsIn(clause, doc) {
-  const found = new Set(), words = [], unknown = [], live = doc.parts.filter(p => !p.removed);
+  const found = new Set(), words = [], unknown = [], byWord = [], live = doc.parts.filter(p => !p.removed);
   const tokens = p => p.name.toLowerCase().split(/[^a-z]+/).filter(Boolean);
   for (const m of clause.matchAll(WORD_RE)) {
     const w = m[1].toLowerCase().replace(/\s+/g, ' '); words.push(w);
@@ -51,9 +58,14 @@ function partsIn(clause, doc) {
       hit = want.includes('_') ? live.filter(p => p.name.toLowerCase().includes(want)) : live.filter(p => tokens(p).includes(want));
       if (hit.length) break;
     }
-    if (hit.length) hit.forEach(p => found.add(p)); else unknown.push(w);
+    if (hit.length) byWord.push([w, hit]); else unknown.push(w);
   }
   for (const p of live) { const n = p.name.toLowerCase(); if (n.length > 3 && new RegExp('\\b' + n.replace(/_/g, '[ _]') + '\\b', 'i').test(clause)) found.add(p); }
+  // every word of a part's name said somewhere in the clause, in any order ("the line across the top of the tailgate" = tailgate_lines)
+  const said = new Set(wordsOf(clause)), whole = [];
+  for (const p of live) { const w = wordsOf(p.name); if (w.length >= 2 && w.every(x => said.has(x))) { found.add(p); whole.push(p); } }
+  // "the window trim" is window_trim, not every window: a word that is part of a fully named part does not also pick its own parts
+  for (const [w, hit] of byWord) if (!whole.some(p => wordsOf(p.name).includes(wordsOf(w)[0]))) hit.forEach(p => found.add(p));
   return { parts: [...found], words, unknown };
 }
 /* Parts that sit inside a target's box move with it (glass frames, interior, trim), unless protected. */
@@ -197,7 +209,7 @@ const INTENTS = [
   ['attach', /\b(?:not|isn'?t|aren'?t|never)\s+(?:attached|connected|touching|joined|mounted|on the (?:car|body|truck|cab))\b|\b(attach|connect|reattach|floating|floats|hovering|hangs? in (?:the )?air|detached|disconnected|loose)\b|\bstick (?:it |them )?(?:to|on)\b|\bmount (?:it |them )?(?:to|on)\b/i],
   ['look', LOOK_RE],
   ['close_seam', /\b(?:close|repair|seal|fill|fix|patch)\b.{0,75}\b(?:opening|open seam|seam|hole|holes|tears?|torn|split|gaps?)\b/i],
-  ['remove', /\b(remove|delete|get rid of|take off|take away)\b/i],
+  ['remove', /\b(remove|delete|get rid of|take off|take away|cut off|cut out|erase)\b|\b(?:doesn'?t|does not|don'?t|do not)\s+belong\b|\b(?:shouldn'?t|should not|isn'?t supposed to|is not supposed to|aren'?t supposed to|not supposed to)\s+be\s+(?:there|here|on (?:it|there|the)|at)\b|\b(?:no need for|don'?t need|do not need|don'?t want|do not want|unnecessary|not needed)\b/i],
   ['paint', /\b(paint|repaint|recolou?r|colou?r)\b|\b(?:make|turn|change)\b.{0,40}\b(?:to |into )?(?:#[0-9a-f]{6}\b|COLOR)/i],
   ['chop', /\b(chop|chopped|too tall|too high|lower the (?:roof|top|cab|roofline)|lower roof|taller than|sits? too high|shorter (?:roof|cab|top))\b/i],
   ['taper', /\b(taper|tumble ?home|lean(?:s|ing)? in|sides? (?:are |is )?(?:too )?(?:straight|vertical|flat|upright)|boxy|box(?:-| )?like|like a box|square|camper|shell)\b/i],
@@ -211,6 +223,13 @@ const INTENTS = [
 ];
 const SIZE = { scale: { small: 0.05, medium: 0.1, large: 0.2 }, chop: { small: 0.06, medium: 0.12, large: 0.2 }, taper: { small: 0.06, medium: 0.12, large: 0.2 }, rake: { small: 0.05, medium: 0.09, large: 0.15 }, round: { small: 0.05, medium: 0.08, large: 0.14 }, move: { small: 0.02, medium: 0.05, large: 0.12 } };
 const SUBJECT_RE = new RegExp("\\s(?=(?:the\\s+|my\\s+|its\\s+|his\\s+)?(?:(?:left|right|driver'?s?|passenger'?s?|front|rear|back|side)\\s+)*(?:" + Object.keys(PART_WORDS).sort((a, b) => b.length - a.length).map(w => w.replace(' ', '\\s+')).join('|') + ")\\s+(?:is|are|isn'?t|aren'?t|looks?|needs?|should|seems?|has|have|keeps?|doesn'?t|don'?t|sticks?|sits?|was|were|hangs?|floats?)\\b)", 'i');
+// "the line across the top of the tailgate": only that section of the part
+const SIDE_RE = /\b(?:across|along|at|on|over|of)\s+(?:the\s+)?(top|bottom|upper|lower|front|rear|back|left|right)\b(?!\s+(?:wheels?|lights?|lamps?|bumper|window|windshield|glass|seats?|doors?|of the (?:car|truck|model)))|\b(top|bottom|upper|lower)\s+(?:line|edge|rail|strip|stripe|trim|bar|part|section|bit|piece)\b/i;
+const sideOf = c => { const m = c.match(SIDE_RE); if (!m) return null; const w = (m[1] || m[2]).toLowerCase(); return { upper: 'top', lower: 'bottom', back: 'rear' }[w] || w; };
+// a description of what is wrong with no change I can make ("that's not how a tailgate works"): a builder's job
+const builderNote = (clause, doc, F) => { const m = mentioned(clause, doc), n = m.parts.length ? { parts: [] } : partsIn(clause, doc), parts = m.parts.length ? m.parts : n.parts.length ? n.parts : F && !F.big ? F.parts : [];
+  const about = m.words.length ? 'the ' + m.words.join(' and ') + ' (' + parts.map(p => p.name).join(', ') + ')' : parts.length ? parts.map(p => p.name).join(', ') : null;
+  return { text: clause, builder: true, parts: parts.map(p => p.name), reason: (about ? `This is about ${about}, but` : 'I could not tell which part this is about, and') + ' I could not turn it into a change I can make here (resize, move, reshape, smooth, look, colour or remove), so it needs a builder.' }; };
 const acts0 = clause => INTENTS.filter(([k, re]) => re.test(clause)).map(([k]) => k);
 export const CAN_DO = 'make glass see-through or darker, make a finish glossy or matte, or chrome, brushed metal, rubber or tinted film, resize (wider, taller, longer, a %, or cm/inches), move parts, square up a windshield or window, attach a floating mirror or part, chop or lower a roof, taper boxy sides, slope a back or windshield, round flat tops, blend a part into the body under it, smooth lumps or wrinkles, change paint colour, remove a part, and close an open seam';
 
@@ -250,7 +269,8 @@ export function plan(text, doc, focus = null) {
     // "blend the cab into the body": the part after into/with/onto is the surface, not something to reshape
     const refRe = /\b(?:in ?to|onto|with|against|to match|match(?:es)?|blend(?:s|ing)? (?:in )?(?:to|with)|flow(?:s)? (?:in ?to|with)|meet)\s+(?:the\s+)?(?:rest of the\s+)?([a-z ]{2,40}?)(?=[,.;!?]|$|\s+(?:and|so|but|then|because)\b)/gi;
     const refs = acts0(clause).includes('blend') ? [...clause.matchAll(refRe)].map(m => m[1]) : [];
-    const named = partsIn(refs.length ? clause.replace(refRe, ' ') : clause, doc);
+    const base = refs.length ? clause.replace(refRe, ' ') : clause, sideless = intents.includes('remove') && SIDE_RE.test(base) ? partsIn(base.replace(SIDE_RE, ' '), doc) : null;
+    const named = sideless?.parts.length ? sideless : partsIn(base, doc); // "the top of the tailgate": "top" says where, not which part
     let targets = named.parts.length ? named.parts : /\b(it|its|that|them|this)\b/i.test(clause) && lastParts ? lastParts : null;
     const circled = !named.parts.length && F && !REGION_WORD.test(clause); // nothing named: the circled part (or area) is what this clause is about
     if (!targets && circled && !F.big && !named.unknown.length) targets = F.parts;
@@ -269,15 +289,16 @@ export function plan(text, doc, focus = null) {
       const onlyLike = ![CLEAR_RE, DARK_RE, MATTE_RE, GLOSS_RE, FINISH_RE].some(r => r.test(clause));
       if (onlyLike && (!ref || /\bcamper|tacked on|stuck on|bolted on|sits? on top|box\b/i.test(clause))) { acts.splice(acts.indexOf('look'), 1); }
       else {
+      if (/\b(?:shouldn'?t|should not|doesn'?t|does not|isn'?t supposed to|not supposed to|never)\s+look\b|\bnot look like\b/i.test(clause)) { skipped.push(builderNote(clause, doc, F)); continue; } // "it shouldn't look like a frame": what it should look like instead is a builder's call
       if (!tgt) skipped.push({ text: clause, reason: `I could not tell which part should change its look. Name it, for example “the windshield is too dark”.` });
       else { steps.push({ op: 'look', clause, label: tgt.parts.length ? tgt.parts.map(p => p.name).join(', ') : tgt.feats.map(f => f.label).join(' and '), parts: tgt.parts.length ? tgt.parts : [...new Set(tgt.feats.flatMap(f => f.parts))], target: tgt, ref, refWords: likeM?.[1] || null }); if (tgt.parts.length) { lastParts = tgt.parts; lastFeats = null; } else { lastFeats = tgt.feats; lastParts = null; } }
       acts.splice(acts.indexOf('look'), 1);
       if (acts.includes('paint') && (!COLOR_RE.test(clause) || finishOf(clause) && !COLOR_RE.test(clause.replace(FINISH_RE, ' ')))) acts.splice(acts.indexOf('paint'), 1); // "the paint is too shiny" / "make the mirror chrome" are about the finish, not a colour
       if (!acts.length) continue;
       }
-      if (!acts.length) { skipped.push({ text: clause, reason: 'I could not tell what change you want here. I can ' + CAN_DO + '.' }); continue; }
+      if (!acts.length) { skipped.push(builderNote(clause, doc, F)); continue; }
     }
-    if (!acts.length) { skipped.push({ text: clause, reason: 'I could not tell what change you want here. I can ' + CAN_DO + '.' }); continue; }
+    if (!acts.length) { skipped.push(builderNote(clause, doc, F)); continue; }
     // a cab or roof that is one skin with the body: work on the body above its belt line
     let cabZone = null;
     if (named.unknown.length && !named.parts.length && named.unknown.every(w => /^(cab|cabin|camper shell|roof|top|greenhouse|roof line)$/.test(w))) cabZone = cabZoneOf(whole);
@@ -292,7 +313,7 @@ export function plan(text, doc, focus = null) {
     if (named.unknown.length && !named.parts.length && !cabZone && circled && !F.big) { named.unknown = []; targets = F.parts; } // "this mirror" with the mirror circled
     if (named.unknown.length && !named.parts.length && !cabZone) {
       const w = named.unknown, body = whole.some(p => /body|shell/i.test(p.name));
-      skipped.push({ text: clause, reason: `I could not find ${w.length > 1 ? 'these' : 'the'} ${w.map(x => '“' + x + '”').join(' or ')} on this model, either by name or by looking for its shape and place${body && w.some(x => /fender|door|hood|bonnet|bumper|arch|quarter|panel|trunk|boot/.test(x)) ? ' (on this model the body is one piece)' : ''}. Say where it is instead, for example “the front”, “the left side” or “the top”, and I will work on that area.` });
+      skipped.push({ text: clause, reason: `I could not find ${w.length > 1 ? 'these' : 'the'} ${w.map(x => '“' + x + '”').join(' or ')} on this model, either by name or by looking for its shape and place${body && w.some(x => /fender|door|hood|bonnet|bumper|arch|quarter|panel|trunk|boot/.test(x)) ? ' (on this model the body is one piece)' : ''}. Say where it is instead, for example “the front”, “the left side” or “the top”, and I will work on that area.`, builder: true, parts: [] });
       continue;
     }
     if (!feats.length && !named.parts.length && !named.unknown.length && lastFeats && /\b(it|its|that|them|this|they)\b/i.test(clause)) feats = lastFeats;
@@ -323,6 +344,8 @@ export function plan(text, doc, focus = null) {
       if (panes.length) { steps.push({ op: 'square', clause, label: panes.map(p => p.part.name).join(', '), features: panes.map(p => ({ kind: 'island', name: p.part.name.replace(/_/g, ' '), label: p.part.name, items: [p], parts: [p.part], box: p.box })), parts: panes.map(p => p.part) }); want.delete('square'); if (![...want].length) continue; }
     }
     if (targets) { lastParts = targets; lastFeats = null; }
+    const side = want.has('remove') && targets ? sideOf(clause) : null;
+    if (side) { want.delete('remove'); steps.push({ op: 'trim', clause, label: targets.map(p => p.name).join(', '), parts: targets, side, named: true }); if (![...want].length) continue; }
     const region = targets ? null : circled && F.big && F.box && !named.unknown.length ? { name: 'circled area', box: F.box } : regionOf(clause, bbox(whole));
     const tparts = cabZone ? cabZone.parts : targets || whole, label = cabZone ? 'the cab (upper ' + Math.round(cabZone.box.size[1] * 100) + ' cm of ' + cabZone.parts.map(p => p.name).join(', ') + ')' : targets ? targets.map(p => p.name).join(', ') : region ? 'the ' + region.name + ' of the model' : 'the whole model';
     for (const op of ['close_seam', 'remove', 'square', 'attach', 'chop', 'taper', 'rake_rear', 'rake_front', 'round', 'blend', 'smooth', 'scale', 'move', 'paint']) {
@@ -346,7 +369,7 @@ export function plan(text, doc, focus = null) {
   return { steps, skipped, protect, protectNames: [...new Set(protectNames)] };
 }
 
-const LABEL = { look: 'Change the look', square: 'Square up', attach: 'Attach', close_seam: 'Close open seam', remove: 'Remove part', chop: 'Chop / lower the top', taper: 'Taper the sides inward', rake_rear: 'Slope the back', rake_front: 'Slope the front', round: 'Round the top edges', blend: 'Blend into the body', smooth: 'Smooth the surface', scale: 'Resize', move: 'Move', paint: 'Change paint' };
+const LABEL = { look: 'Change the look', square: 'Square up', attach: 'Attach', close_seam: 'Close open seam', remove: 'Remove part', trim: 'Remove a section', chop: 'Chop / lower the top', taper: 'Taper the sides inward', rake_rear: 'Slope the back', rake_front: 'Slope the front', round: 'Round the top edges', blend: 'Blend into the body', smooth: 'Smooth the surface', scale: 'Resize', move: 'Move', paint: 'Change paint' };
 
 /* Look changes: see-through, darker, glossy, matte, or "like" another part. A complaint ("blacked out") gets the fix it implies. */
 function lookStep(s, doc, ctx, protect, done, notDone) {
@@ -437,7 +460,7 @@ export async function runEdit(source, text, { seamRepair, focus = null } = {}) {
   }
   const doc = await readGLB(Buffer.from(bytes));
   const { steps, skipped, protect, protectNames } = plan(text, doc, focus);
-  const done = [], notDone = skipped.map(s => ({ step: 'Not done', text: s.text, reason: s.reason }));
+  const done = [], notDone = skipped.map(s => ({ step: 'Not done', text: s.text, reason: s.reason, ...(s.builder ? { builder: true, parts: s.parts || [] } : {}) }));
   const ctx = { doc, protect, paintable: mi => { const m = doc.json.materials?.[mi]; return m && !PROTECTED_MATS.test(m.name || ''); } };
   for (const s of steps) {
     if (s.op === 'close_seam') { (seamNote?.ok ? done : notDone).push(seamNote?.ok ? { step: LABEL.close_seam, target: 'model', result: seamNote.text } : { step: LABEL.close_seam, text: s.clause, reason: seamNote?.text || 'No seam found.' }); continue; }
@@ -489,6 +512,7 @@ export async function runEdit(source, text, { seamRepair, focus = null } = {}) {
       else if (s.op === 'scale') result = OPS.scale(ctx, { parts: moving, axis: s.axis, factor: s.factor, anchor: parts.length === 1 && /wheel|tyre|tire|lamp|light|hub/i.test(parts[0].name) ? 'center' : 'base' });
       else if (s.op === 'move') result = OPS.move(ctx, { parts: moving, delta: s.delta });
       else if (s.op === 'remove') result = OPS.remove(ctx, { parts });
+      else if (s.op === 'trim') result = OPS.trim(ctx, { parts, side: s.side });
       const extra = moving.length > parts.length ? ` (moved with it: ${moving.filter(p => !parts.includes(p)).map(p => p.name).join(', ')})` : '';
       done.push({ step: LABEL[s.op], target: s.label, result: result + extra, clause: s.clause });
       if (blocked.length) notDone.push({ step: LABEL[s.op], text: s.clause, reason: `Left ${blocked.map(p => p.name).join(', ')} unchanged because you asked to keep ${blocked.length > 1 ? 'them' : 'it'}.` });

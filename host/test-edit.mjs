@@ -40,7 +40,7 @@ test('every instruction gets either a measured result or a specific reason', asy
   r = await runEdit(src, 'Make the wheels 10% bigger', opts);
   assert.equal(r.checks.find(c => /Overlap/.test(c.name)).pass, false, 'bigger rear tyres hit the frame and the check says so');
   r = await runEdit(src, 'make it look cooler', opts);
-  assert.equal(r.changed, false); assert.match(r.notDone[0].reason, /could not tell what change/);
+  assert.equal(r.changed, false); assert.match(r.notDone[0].reason, /needs a builder/); assert.equal(r.notDone[0].builder, true);
 });
 
 test('a cab that is one skin with the body is edited as the upper zone of the body', async () => {
