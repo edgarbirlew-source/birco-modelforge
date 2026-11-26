@@ -166,3 +166,37 @@ What changed (recon/monster/monster_g1.py `build_front`, `build_bumpers`, `build
 | car-game accessory_fit (local, uncommitted) | ALL PASSED |
 
 Pictures: `monster_v6_before_after.jpg` (the Models page, v5 left, v6 right: straight on and front three-quarter, wide and close).
+
+## v7: rear end, tailgate, window trim and cab (2026-11-26)
+
+Edgar on v6: "Front end looks great ... We needed to do the rear end and the tailgate the same way." Then: "Still windshield
+trim missing and trim around back glass and side windows. Also cab isn't designed right." Matched to the same lifted 90s Ford
+references; front end unchanged. No year, trim or badge copied.
+
+What changed (recon/monster/monster_g1.py):
+
+- Tailgate: raised stamped panel (chamfered frame) and top rail in body paint, the handle in a black pocket; the bed's flat
+  end caps are shrinking rings now, so the old X of shading is gone.
+- Tail lamps: chrome housings standing 4.3 cm proud round two-cell red lenses with reverse lamps.
+- Rear bumper: the front's pressed channel bumper turned round, black step pads, the plate in a black pocket, a 2 in hitch
+  receiver and pin on a crossmember between the frame brackets (all inside the 2% length limit: 5.077 m).
+- Window trim: a bright reveal moulding (8.5 mm round) over the outer edge of the black surround on the windshield, both door
+  windows and the back glass; chrome drip rails along the roof edges.
+- Cab: windshield about 37 degrees from vertical (v6 52), tight windshield-to-roof corner, level roof (v6 sagged 4 cm to the
+  back), tumblehome 0.18 -> 0.11 with a 4 cm shoulder handle, door glass ends 3 cm ahead of the door's rear edge so the
+  regular cab's wide painted rear pillar shows.
+- Game files: LOD0 at --q=0.42 (was 0.5), lighter shut lines and tailgate end rings below Q 0.8; long straight tubes split
+  under 1 m (PFX-M01 stretched-triangle share).
+
+| gate | v7 result |
+|---|---|
+| outline vs v1 | side 0.890 / front 0.898 / top 0.941: WAIVED by Edgar ("Keep taller cab, waive outline") |
+| smooth paint skin | master, LOD0, Low: 0 creases off the declared lines |
+| overlap / orphan | PASS (new seams: tailgate parts, window reveal, drip rails in engine/fuse/integrity_seams_monster.json) |
+| triangles | master 145.9k; LOD0 99,613 PASS; Low 78,971 |
+| Perceptifx | M01 PASS (0.008% stretched), M04 worst view 1.4% unpainted, M05 PASS |
+| self-review | only the known VG01 height and VG06 no interior remain; length 5.077 m within 2% |
+| car-game accessory_fit (local, uncommitted) | ALL PASSED |
+
+Pictures: `monster_v7_before_after.jpg` (the Models page, v6 left, v7 right: front, front three-quarter, rear, rear
+three-quarter, side, windshield from above).

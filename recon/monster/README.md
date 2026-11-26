@@ -19,9 +19,9 @@ roof light bar seat (car-game test/accessory_fit.js). Four driving lamps stand o
 
 | use | command | triangles |
 |---|---|---|
-| Workbench master (ccc_monster_v6.glb) | `python3 monster_g1.py out.glb` | 133,614 |
-| game LOD0 (not shipped yet) | `python3 monster_g1.py out.glb --q=0.5 --qbody=1` | 99,257 |
-| game Low / far rivals (not shipped yet) | `python3 monster_g1.py out.glb --q=0.45 --qbody=0.7` | 75,027 |
+| Workbench master (ccc_monster_v7.glb) | `python3 monster_g1.py out.glb` | 145,862 |
+| game LOD0 (not shipped yet) | `python3 monster_g1.py out.glb --q=0.42 --qbody=1` (v7: was 0.5) | 99,613 |
+| game Low / far rivals (not shipped yet) | `python3 monster_g1.py out.glb --q=0.45 --qbody=0.7` | 78,971 |
 
 `--q` samples wheels, glass, chassis and small parts less densely; `--qbody` keeps the body skin at full density (lower body
 density brings back facet creases at the A-pillar feet). Same script, same placements. A rebuild is byte-identical.
@@ -55,6 +55,17 @@ allows folds up to 40 degrees only along them. Pass it with `MF_FEATURES=OUT.fea
 On a monster truck the nose face is 0.67 m tall: size the grille, lamps and bumper to fill it (big grille between the lamps,
 headlamp and amber lamp in one housing, the bumper top just under them), so no flat painted band is left. `egg_crate_grille`
 takes `recess` to set the bars back behind the surround lip. Round lights stand on the bumper face on plates, stubs and U-yokes.
+
+## Rear end, window trim and cab (v7, Edgar 2026-11-26)
+
+The rear gets the same treatment as the front: a raised stamped tailgate panel and top rail with the handle in a black pocket
+(`build_bed_parts`; the bed's flat end plates are shrinking rings, so they no longer shade as an X), tail lamps in chrome
+housings standing proud, and a pressed step bumper (`build_rear_bumper`: the front's `channel_bumper` turned round, step pads,
+plate pocket, hitch on a crossmember). Every glass opening has a bright reveal moulding (`bead_loop` round the outer edge of the
+black surround grid) and the roof has drip rails, because black trim alone vanishes against dark glass. The cab is the 90s Ford
+shape: windshield about 37 degrees from vertical, level roof, tumblehome 0.11 with a 4 cm shoulder handle, door glass ending
+3 cm ahead of the door's rear edge. Game files: LOD0 at `--q=0.42`, shut lines and tailgate end rings thinned below Q 0.8, and
+`tube` splits straight runs under 1 m (PFX-M01 stretched triangles).
 
 Gates: `MF_FEATURES=out.features.json MF_SEAMS=engine/fuse/integrity_seams_monster.json python3 recon/sedan/gates.py NEW.glb host/public/models/data/ccc_monster.glb OUT.json`.
 Evidence: evidence/monster_g1.

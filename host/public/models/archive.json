@@ -638,6 +638,15 @@
    "from": "Models",
    "why": "Replaced by v6 on 2026-11-26 after Edgar's note (\"The grille is too small, and the wide, flat green band below it and around the lights makes the front look like a toy\"): big recessed grille, fitted lamp housings, bumper right under the grille, round lights on mounts. Kept for rollback.",
    "glb": "/models/data/ccc_monster_v5.glb"
+  },
+  {
+   "id": "ccc_monster_v6",
+   "title": "Monster Truck v6 (flat tailgate)",
+   "note": "procedural Blender build, sha256 9f94d12c...; front end approved, but a flat X-shaded tailgate, plain rear bumper, black-only window trim and a raked cab",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v7 on 2026-11-26 after Edgar's notes (\"We needed to do the rear end and the tailgate the same way\"; \"Still windshield trim missing and trim around back glass and side windows. Also cab isn't designed right\"): stamped tailgate panel, housed tail lamps, step bumper with plate and hitch, bright window reveals and drip rails, upright 90s Ford cab. Kept for rollback.",
+   "glb": "/models/data/ccc_monster_v6.glb"
   }
  ]
 }

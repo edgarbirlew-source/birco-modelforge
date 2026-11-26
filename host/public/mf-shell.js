@@ -154,5 +154,25 @@
     document.body.classList.add('mf-shelled');
   }
   window.__mfShellModel = { TABS: TABS, SETTINGS: SETTINGS, SETTINGS_LINKS: SETTINGS_LINKS, PHONE_MAX: PHONE_MAX, ACCENT: ACCENT, HEADING_FONT: HEADING_FONT, FONTS_HREF: FONTS_HREF, CSS: CSS, activeHref: activeHref, fromHub: fromHub, hubUrl: hubUrl };
+  // New deploy while the app stays open (Edgar 2026-11-26: the home-screen app kept showing the truck from before a deploy).
+  // An installed app is often resumed, not reloaded, so the page and its model are the ones it opened with. When the app
+  // comes back to the front, ask /api/version which commit is live; if it changed since this page loaded, show a bar to
+  // reload. Never reloads by itself, so nothing typed or uploading is lost. No bar when signed out (the call needs sign-in).
+  var BOOT = null;
+  function liveCommit() { return fetch('/api/version', { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j && j.commit; }).catch(function () { return null; }); }
+  function offerReload() {
+    if (document.getElementById('mf-new-deploy')) return;
+    var bar = document.createElement('button'); bar.id = 'mf-new-deploy'; bar.type = 'button';
+    bar.textContent = 'A newer version of ModelForge is live. Tap to reload.';
+    bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:9999;padding:12px 14px;border:0;border-radius:10px;font:600 15px/1.3 "IBM Plex Sans",system-ui,sans-serif;color:#fff;background:' + ACCENT + ';box-shadow:0 4px 16px rgba(0,0,0,.25);text-align:left;cursor:pointer';
+    bar.addEventListener('click', function () { location.reload(); });
+    document.body.appendChild(bar);
+  }
+  if (typeof fetch === 'function') liveCommit().then(function (c) { BOOT = c; });
+  if (document.addEventListener) document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible' || !BOOT) return;
+    liveCommit().then(function (c) { if (c && c !== BOOT) offerReload(); });
+  });
+  window.__mfShellDeployCheck = { liveCommit: liveCommit, offerReload: offerReload };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
 })();

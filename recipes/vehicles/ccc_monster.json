@@ -90,6 +90,15 @@
   {
    "version": "v6",
    "glb": "host/public/models/data/ccc_monster_v6.glb",
+   "review": "front end approved (\"Front end looks great\"); rear end and tailgate still flat; window trim missing; cab not right",
+   "lessons": [
+    "L-MT8"
+   ],
+   "edgar": "Front end looks great ... We needed to do the rear end and the tailgate the same way. Still windshield trim missing and trim around back glass and side windows. Also cab isn't designed right."
+  },
+  {
+   "version": "v7",
+   "glb": "host/public/models/data/ccc_monster_v7.glb",
    "review": "pending",
    "lessons": []
   }
