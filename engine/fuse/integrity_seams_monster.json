@@ -23,6 +23,7 @@
   {"pair": ["bed*", "livery_stripe"], "reason": "side stripe laid 2 mm over the bed sides"},
   {"pair": ["livery_stripe", "shut_lines"], "reason": "door gaps cross the side stripe"},
   {"pair": ["fender_flares", "shut_lines"], "reason": "the front door gap ends under the rear edge of the squared front flare"},
+  {"pair": ["shut_lines", "window_trim"], "reason": "door gaps run up the greenhouse wall and end under the black window surround (v5, so no gap stops in open paint)"},
   {"pair": ["livery_stripe", "mirror_*"], "reason": "mirror foot bolted through the stripe"},
   {"pair": ["livery_stripe", "door_handles"], "reason": "door handle next to the stripe"},
   {"pair": ["bed*", "tailgate_*"], "reason": "tailgate gap and handle on the bed's rear wall"},

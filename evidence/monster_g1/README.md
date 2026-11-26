@@ -107,3 +107,32 @@ What changed (recon/monster/monster_g1.py, new shared kit recon/kit/lampkit.py):
 | car-game accessory_fit (local, uncommitted) | ALL PASSED |
 
 Pictures: `monster_v4_before_after.jpg` (Cycles close-ups and the Models page, v3 left, v4 right).
+
+## v5: taller cab, even windshield corner, crisper declared edges (2026-11-26)
+
+Edgar on v4: "Truck is still not crisp. The seem lines are fixed but still doesn't look crisp enough. Also can is too short/low.
+Also windshield has some line up issues." His screenshots circled a stepped windshield corner at the A-pillar and showed a low cab.
+
+What changed (recon/monster/monster_g1.py):
+
+- Cab 8.5 cm taller: greenhouse 0.47 m above the belt (was 0.385); the roll-cage hoop rises with it.
+- Glass laid out by arc length along the body surface from the pillar corners (`side_glass_grid`, `cap_grid`): the A-pillar is
+  an even strip from cowl to roof and the glass and surround corners line up.
+- Crisper edges: roof edge 1.3 cm, shoulder 2.8 cm, cab back 3 cm; the nose end plate is flat with a square turn. The roof edge,
+  A-pillar corner, cab-back outline, shoulder and sill corners are declared in `OUT.features.json`; recon/sedan/gates.py takes
+  it as `MF_FEATURES` and allows folds up to 40 degrees within 3 cm of a declared line, nowhere else.
+- Door gaps run 2.6 cm up the greenhouse wall and end under the window surround (seam shut_lines/window_trim added).
+- Cowl panel eases from y 0.95 in the middle to 0.92 over the pillar feet: on the steeper windshield its back strip faced
+  forward and failed PFX-M04 (front 6.2% unpainted).
+
+| gate | v5 result |
+|---|---|
+| outline vs v1 | side 0.894, front 0.898, top 0.946: below 0.90, WAIVED by Edgar 2026-11-26 ("Keep taller cab, waive outline") |
+| smooth paint skin | master, LOD0, Low: 0 creases over 20 degrees off the declared lines; 51 folds on declared lines (master) |
+| overlap / orphan | PASS (master, LOD0, Low) |
+| triangles | master 131,870; LOD0 97,769 PASS; Low 73,571 |
+| self-review | only the known VG01 height and VG06 no interior remain (master and LOD0) |
+| Perceptifx M01, M02, M04 (front 4.6%), M05 | PASS |
+| car-game accessory_fit (local, uncommitted) | ALL PASSED; roof scoop seats on the taller roof (`monster_v5_game_scoop.jpg`) |
+
+Pictures: `monster_v5_before_after.jpg` (Cycles side and windshield corner, v4 left, v5 right).

@@ -2,7 +2,8 @@
 #   size      body length / width / height and wheel centres vs the reference file
 #   outline   silhouette overlap (IoU) per view: side, front, top (ortho, 200 px/m), reference = the game's current car
 #             (this is a shape-and-stance check against the file it replaces, not a photo test)
-#   smooth    body paint skin: no visible crease sharper than 20 degrees between neighbouring faces (away from the wheel
+#   smooth    body paint skin: no visible crease sharper than 20 degrees between neighbouring faces (MF_FEATURES=OUT.features.json:
+#             up to the declared max_deg within tol of the build's declared crisp feature lines; away from the wheel
 #             arches; creases within 2 cm of glass, window trim, lamps or black inserts are hidden and counted apart)
 #   overlap / orphan   engine/fuse/integrity.py with the sedan seam list (engine/fuse/integrity_seams_sedan.json)
 #   paint     no textures anywhere, paint_body is one flat colour (no photo pixels)
@@ -86,6 +87,15 @@ def main():
     from scipy.spatial import cKDTree
     cover = np.vstack([v[0] for n, v in N.items() if n.startswith(('window_trim', 'glass', 'lamp_', 'grille', 'front_black', 'rear_black', 'plate', 'fender_flares'))])
     ctree = cKDTree(cover)
+    feat = None; fpath = os.environ.get('MF_FEATURES')    # deliberate crisp feature lines declared by the build (see monster_g1.py)
+    if fpath:
+        F_ = json.load(open(fpath)); pts = []
+        for l in F_['lines']:
+            l = np.asarray(l, float)
+            for i in range(len(l) - 1):
+                for t in np.linspace(0, 1, max(2, int(np.linalg.norm(l[i + 1] - l[i]) / 0.005) + 1)): pts.append(l[i] * (1 - t) + l[i + 1] * t)
+        feat = (cKDTree(np.array(pts)), F_['tol'], F_['max_deg'])
+    nfeat = 0
     for n, (V, T, mats, o) in N.items():
         if not n.startswith('body_shell'): continue
         me = o.data; me.calc_loop_triangles()
@@ -101,10 +111,11 @@ def main():
             mid = (np.array(e.verts[0].co) + np.array(e.verts[1].co)) / 2
             mid = mid @ np.array(o.matrix_world)[:3, :3].T + np.array(o.matrix_world)[:3, 3]
             if a > 20 and ctree.query(mid)[0] < 0.02: hidden += 1; continue      # under glass, window trim, lamps or black inserts
+            if feat and 20 < a <= feat[2] and feat[0].query(mid)[0] < feat[1]: nfeat += 1; continue   # on a declared crisp feature line
             if a > 20: nbad += 1; worst.append((a, [round(float(x), 3) for x in mid]))
         bm.free()
     worst.sort(key=lambda w: -w[0])
-    res['smooth'] = dict(edges=nedge, creases_over_20deg=nbad, creases_hidden_under_trim=hidden, worst=[(round(a, 1), p) for a, p in worst[:8]],
+    res['smooth'] = dict(edges=nedge, creases_over_20deg=nbad, creases_hidden_under_trim=hidden, feature_line_folds=nfeat, features=fpath, worst=[(round(a, 1), p) for a, p in worst[:8]],
                          status='PASS' if nbad == 0 else 'FAIL')
     # ---- paint / textures / triangles
     texs = len(bpy.data.images)

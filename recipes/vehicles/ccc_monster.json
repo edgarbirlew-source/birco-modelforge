@@ -71,7 +71,17 @@
   {
    "version": "v4",
    "glb": "host/public/models/data/ccc_monster_v4.glb",
+   "review": "still not crisp enough; cab too short/low; windshield line-up issues",
+   "lessons": [
+    "L-MT6"
+   ],
+   "edgar": "Truck is still not crisp. The seem lines are fixed but still doesn't look crisp enough. Also can is too short/low. Also windshield has some line up issues"
+  },
+  {
+   "version": "v5",
+   "glb": "host/public/models/data/ccc_monster_v5.glb",
    "review": "pending",
+   "outline_waiver": "Edgar 2026-11-26: Keep taller cab, waive outline",
    "lessons": []
   }
  ],
