@@ -67,6 +67,7 @@ jobs:
       - run: python tests/kathy_supercar_test.py   # MF-KATHY2b: supercar fixtures + ortho cameras
       - run: python tests/kathy_hull_fit_test.py   # MF-KATHY2c: outline hull fit (synthetic solid)
       - run: python tests/kathy_section_fit_test.py   # MF-KATHY2c2: section curves (synthetic rounded solid)
+      - run: python tests/find_wheels_test.py   # step 2 of docs/WORK_IN_MODELFORGE.md: automatic wheel finder for the game finish
 
   # Perceptifx model gate (2026-11-23): Edgar's model verdicts are rules (tools/perceptifx/rules/model-rules.json).
   # Every library model a change adds or alters is rendered (paint-shop and Fold size), measured, and blocked if a
