@@ -35,6 +35,12 @@ thigh/shin/foot .L/.R, tail1-3; armature `recon_rig`, mesh `geometry_0`; meshopt
 Owner fixes on record: two tails and wrong cheer arms (2026-11-23, fixed in v2).
 
 ## 2b. Vehicle finish (`run_vehicle.sh`)
+
+Wheel positions: `vehicle/find_wheels.py raw.glb` gives the axle positions and wheel size in the numbers `car_fit.py`
+takes (tests/find_wheels_test.py). Positions are close (1-7 cm on six game cars); the radius can read up to about 20 %
+large and the monster truck's flattened tyres are refused, so the planned "Finish for game" button shows the found
+wheels on a side view to confirm or nudge (docs/WORK_IN_MODELFORGE.md, step 2).
+
 `vehicle/car_fit.py` joins the model, samples the texture per face and sorts faces into `paint_body`
 (recoloured by the game's paint shop), `satin_trim`, `body_misc`, `light_tail` and four `wheel_*` nodes
 (spin and steer), decimates under the game budgets (body 60k tris keeps its texture, wheels 7k), scales to the

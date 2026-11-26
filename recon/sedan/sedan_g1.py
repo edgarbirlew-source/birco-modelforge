@@ -697,7 +697,7 @@ for o in [o for o in SC.objects if o.type == 'MESH' and o.name in ('mirror_l', '
 if AO:
     G.bake_ao(fixed={'glass': 0.98, 'window_trim': 0.9, 'mirror_r_glass': 1.0, 'mirror_l_glass': 1.0, 'lamp_': 1.0,
                      'grille': 0.85, 'front_black': 0.85, 'rear_black': 0.85, 'plate': 1.0, 'shut_lines': 0.8,
-                     'kit_lightbar_': 1.0}, samples=48 if LO else 64)
+                     'kit_lightbar_': 1.0, 'kit_livery_': 0.98}, samples=48 if LO else 64)
 
 SC['birco'] = json.dumps({'vehicle': S['name'], 'blueprint': 'sedan_g1', 'base': 'sedan', 'kit': 'police' if KIT else None,
                           'method': 'analytic one-skin sedan base + parts laid on the skin + baked AO; no textures'})

@@ -1,0 +1,85 @@
+REPORT {"tris_total": 99649, "tris": {"body_shell": 44544, "wheel_front_l": 5264, "wheel_front_r": 5264, "wheel_rear_l": 5264, "wheel_rear_r": 5264, "shut_lines": 4368, "glass": 3780, "front_black": 3508, "window_trim": 2948, "rear_black": 2848, "kit_livery_doors": 1820, "lamp_head_bezel": 1400, "grille": 1196, "kit_pushbar": 1056, "kit_lightbar": 960, "kit_antennas": 800, "door_handles": 768, "lamp_head": 768, "mirror_l": 757, "mirror_r": 756, "lamp_tail": 756, "kit_livery_roof": 736, "kit_lightbar_red": 576, "kit_lightbar_blue": 576, "kit_lightbar_clear": 576, "exhaust": 480, "underbody": 480, "kit_pushbar_pads": 384, "kit_livery_lettering": 302, "kit_spotlight": 252, "kit_livery_star_ring": 224, "mirror_r_glass": 192, "mirror_l_glass": 192, "kit_livery_lettering_trunk": 144, "kit_livery_star": 140, "kit_spotlight_lens": 96, "plate": 90, "lamp_turn": 60, "lamp_reverse": 60}}
+Info: Saved as "model.blend"
+ERROR Draco is not available because library could not be found at /usr/local/lib/python3.13/site-packages/bpy/lib/libbf_intern_draco_bridge.so
+ERROR MeshOptimizer is not available because library could not be found at /usr/local/lib/python3.13/site-packages/bpy/lib/libbf_intern_meshopt_bridge.so
+05:32:18 | INFO: Starting glTF 2.0 export
+05:32:18 | INFO: Extracting primitive: body_shell
+05:32:18 | INFO: Primitives created: 2
+05:32:18 | INFO: Extracting primitive: door_handles
+05:32:18 | INFO: Primitives created: 1
+05:32:18 | INFO: Extracting primitive: exhaust
+05:32:18 | INFO: Primitives created: 1
+05:32:18 | INFO: Extracting primitive: front_black
+05:32:18 | INFO: Primitives created: 1
+05:32:18 | INFO: Extracting primitive: glass
+05:32:18 | INFO: Primitives created: 1
+05:32:18 | INFO: Extracting primitive: grille
+05:32:18 | INFO: Primitives created: 1
+05:32:18 | INFO: Extracting primitive: lamp_head
+05:32:18 | INFO: Primitives created: 1
+05:32:18 | INFO: Extracting primitive: lamp_head_bezel
+05:32:18 | INFO: Primitives created: 1
+05:32:18 | INFO: Extracting primitive: lamp_reverse
+05:32:18 | INFO: Primitives created: 1
+05:32:18 | INFO: Extracting primitive: lamp_tail
+05:32:18 | INFO: Primitives created: 1
+05:32:18 | INFO: Extracting primitive: lamp_turn
+05:32:18 | INFO: Primitives created: 1
+05:32:18 | INFO: Extracting primitive: mirror_l
+05:32:18 | INFO: Primitives created: 1
+05:32:18 | INFO: Extracting primitive: mirror_l_glass
+05:32:18 | INFO: Primitives created: 1
+05:32:18 | INFO: Extracting primitive: mirror_r
+05:32:18 | INFO: Primitives created: 1
+05:32:18 | INFO: Extracting primitive: mirror_r_glass
+05:32:18 | INFO: Primitives created: 1
+05:32:18 | INFO: Extracting primitive: plate
+05:32:18 | INFO: Primitives created: 1
+05:32:18 | INFO: Extracting primitive: rear_black
+05:32:18 | INFO: Primitives created: 1
+05:32:18 | INFO: Extracting primitive: shut_lines
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: underbody
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: window_trim
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: kit_antennas
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: kit_lightbar
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: kit_lightbar_blue
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: kit_lightbar_clear
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: kit_lightbar_red
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: kit_livery_doors
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: kit_livery_lettering
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: kit_livery_lettering_trunk
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: kit_livery_roof
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: kit_livery_star
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: kit_livery_star_ring
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: kit_pushbar
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: kit_pushbar_pads
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: kit_spotlight
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: kit_spotlight_lens
+05:32:19 | INFO: Primitives created: 1
+05:32:19 | INFO: Extracting primitive: wheel_front_l
+05:32:19 | INFO: Primitives created: 5
+05:32:19 | INFO: Extracting primitive: wheel_front_r
+05:32:19 | INFO: Primitives created: 5
+05:32:19 | INFO: Extracting primitive: wheel_rear_l
+05:32:19 | INFO: Primitives created: 5
+05:32:19 | INFO: Extracting primitive: wheel_rear_r
+05:32:19 | INFO: Primitives created: 5
+05:32:19 | INFO: Finished glTF 2.0 export in 0.19983506202697754 s
+

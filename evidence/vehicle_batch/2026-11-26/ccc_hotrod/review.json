@@ -1,0 +1,541 @@
+{
+ "vehicle": "ccc_hotrod",
+ "title": "'32 Hot Rod",
+ "model": "host/public/models/data/ccc_hotrod_v4.glb",
+ "recipe": "recipes/vehicles/ccc_hotrod.json",
+ "stage": "review",
+ "verdict": "NEEDS FIXES",
+ "gates": [
+  {
+   "id": "VG01",
+   "name": "size",
+   "status": "PASS",
+   "lessons": [
+    "L-R1"
+   ],
+   "stage": "review",
+   "rows": {
+    "length": {
+     "spec": 4.039,
+     "model": 4.039,
+     "diff": 0.0,
+     "limit": 0.081,
+     "ok": true
+    },
+    "width": {
+     "spec": 1.975,
+     "model": 1.975,
+     "diff": 0.0,
+     "limit": 0.05,
+     "ok": true
+    },
+    "height": {
+     "spec": 1.71,
+     "model": 1.71,
+     "diff": -0.0,
+     "limit": 0.05,
+     "ok": true
+    },
+    "wheel_centre_max_diff_m": 0.0001,
+    "missing_wheels": []
+   },
+   "rule": "overall length, width and height within 2% or 5 cm of the recipe spec; wheel centres within 15 mm"
+  },
+  {
+   "id": "VG02",
+   "name": "one_skin_cab",
+   "status": "PASS",
+   "lessons": [
+    "L-HR1"
+   ],
+   "stage": "review",
+   "belt_z": 1.33,
+   "separate_upper_shells": [],
+   "cab_half_width_above_belt": 0.604,
+   "body_half_width_below_belt": 0.638,
+   "overhang_m": -0.034,
+   "rule": "paint above the belt line belongs to a part that continues below it (one skin), and the cab is not wider than the body under it (<= 1 cm)"
+  },
+  {
+   "id": "VG03",
+   "name": "windshield",
+   "status": "PASS",
+   "lessons": [
+    "L-HR2"
+   ],
+   "stage": "review",
+   "rows": {
+    "style": "flat",
+    "width_m": 0.793,
+    "height_m": 0.267,
+    "symmetry_iou": 0.999,
+    "top_edge_tilt_m": 0.0,
+    "bottom_edge_tilt_m": 0.0,
+    "fill_of_box": 0.997,
+    "width_top_over_bottom": 1.004
+   },
+   "rule": "flat windshield: symmetric (IoU >= 0.95), top and bottom level (<= 1 cm), square (fills >= 90% of its box, top width = bottom width within 10%)"
+  },
+  {
+   "id": "VG04",
+   "name": "attached",
+   "status": "FAIL",
+   "lessons": [
+    "L-HR3",
+    "L-PR5",
+    "F350-D026"
+   ],
+   "stage": "review",
+   "pieces": 165,
+   "groups": 18,
+   "floating": [
+    {
+     "parts": [
+      "lamp_chrome",
+      "lamp_tail"
+     ],
+     "pieces": 2,
+     "area_cm2": 353.4,
+     "gap_to_body_mm": 15.4
+    },
+    {
+     "parts": [
+      "lamp_chrome",
+      "lamp_tail"
+     ],
+     "pieces": 2,
+     "area_cm2": 353.4,
+     "gap_to_body_mm": 15.4
+    },
+    {
+     "parts": [
+      "lamp_chrome"
+     ],
+     "pieces": 1,
+     "area_cm2": 60.2,
+     "gap_to_body_mm": 36.9
+    },
+    {
+     "parts": [
+      "lamp_chrome"
+     ],
+     "pieces": 1,
+     "area_cm2": 60.2,
+     "gap_to_body_mm": 35.4
+    }
+   ],
+   "floating_count": 4,
+   "tiny_loose_under_1cm2": 0,
+   "hidden_floating": [
+    {
+     "parts": [
+      "cabin"
+     ],
+     "pieces": 1,
+     "area_cm2": 9099.8,
+     "gap_to_body_mm": 31.8
+    },
+    {
+     "parts": [
+      "cabin"
+     ],
+     "pieces": 1,
+     "area_cm2": 4296.3,
+     "gap_to_body_mm": 22.1
+    },
+    {
+     "parts": [
+      "steering"
+     ],
+     "pieces": 1,
+     "area_cm2": 621.8,
+     "gap_to_body_mm": 73.0
+    }
+   ],
+   "warnings": [
+    "3 hidden group(s) (interior, chassis, engine) do not touch the body: cabin 31.8 mm, cabin 22.1 mm, steering 73.0 mm"
+   ],
+   "rule": "every visible piece joins the body through touching pieces (gap <= 10 mm); wheels free; interior/chassis/engine gaps are warnings"
+  },
+  {
+   "id": "VG05",
+   "name": "glass_shade",
+   "status": "PASS",
+   "lessons": [
+    "L-HR4"
+   ],
+   "stage": "review",
+   "regions": {
+    "windshield": {
+     "shade": 0.982,
+     "area_m2": 0.228
+    },
+    "side": {
+     "shade": 0.986,
+     "area_m2": 0.301
+    },
+    "rear": {
+     "shade": 0.976,
+     "area_m2": 0.095
+    },
+    "part:windshield_glass": {
+     "shade": 0.982,
+     "area_m2": 0.22
+    }
+   },
+   "worst_shade": 0.976,
+   "spread": 0.01,
+   "albedo_luma": {
+    "glass": 0.177
+   },
+   "glass_materials": [
+    {
+     "material": "glass",
+     "alpha": 1,
+     "mode": "OPAQUE",
+     "transmission": 0.0
+    }
+   ],
+   "warnings": [
+    "glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+   ],
+   "rule": "baked shade on every glass region >= 0.85, regions within 0.12 of each other, glass colour not black (luma >= 0.1)"
+  },
+  {
+   "id": "VG06",
+   "name": "interior",
+   "status": "PASS",
+   "lessons": [
+    "L-HR5"
+   ],
+   "stage": "review",
+   "rays": 300,
+   "hits": {
+    "interior": 115,
+    "body (empty shell)": 152,
+    "nothing": 0,
+    "other part": 33
+   },
+   "interior_fraction": 0.383,
+   "interior_parts_found": true,
+   "seen_through_glass": {
+    "cabin": 108,
+    "frame": 33,
+    "steering": 7
+   },
+   "rule": "at least 25% of looks in through the glass land on an interior part (seats, dash, cabin, steering)"
+  },
+  {
+   "id": "VG07",
+   "name": "clean_skin",
+   "status": "PASS",
+   "lessons": [
+    "L-PR1",
+    "R2",
+    "L-G7-F4"
+   ],
+   "stage": "review",
+   "textures": 0,
+   "textured_materials": [],
+   "paint_edges": 98156,
+   "wrinkle_edges": 4037,
+   "wrinkle_fraction": 0.0411,
+   "rule": "no textures or photo pixels; at most 10% of paint edges fold more than 12 deg (scan wrinkles)"
+  },
+  {
+   "id": "VG08",
+   "name": "palette",
+   "status": "PASS",
+   "lessons": [
+    "L-PR2",
+    "COLOUR-RULE"
+   ],
+   "stage": "review",
+   "scheme": "single colour (paint shop recolours paint_body)",
+   "rows": {},
+   "rule": "each livery material within delta-E 10 of the recipe colour; livery parts present"
+  },
+  {
+   "id": "VG09",
+   "name": "legible",
+   "status": "SKIP",
+   "lessons": [
+    "L-PR3"
+   ],
+   "stage": "review",
+   "why": "recipe lists no livery text or badges"
+  },
+  {
+   "id": "VG10",
+   "name": "seated",
+   "status": "PASS",
+   "lessons": [
+    "L-HR3",
+    "L-ACC1",
+    "F350-D005"
+   ],
+   "stage": "review",
+   "rows": [
+    {
+     "part": "mirror",
+     "gap_mm": 1.6,
+     "seated_via": null,
+     "sunk_fraction": 0.019,
+     "ok": true
+    }
+   ],
+   "rule": "each mounted part or accessory reaches the body within 5 mm and no more than 5% of it is sunk over 15 mm into the body"
+  },
+  {
+   "id": "VG11",
+   "name": "details",
+   "status": "PASS",
+   "lessons": [
+    "L-PR4",
+    "L-HR5"
+   ],
+   "stage": "review",
+   "missing": [],
+   "found": {
+    "glass": [
+     "glass"
+    ],
+    "windshield": [
+     "windshield_frame",
+     "windshield_glass"
+    ],
+    "head lamps": [
+     "lamp_head"
+    ],
+    "tail lamps": [
+     "lamp_tail"
+    ],
+    "mirror": [
+     "mirror"
+    ],
+    "grille": [
+     "grille_bars",
+     "grille_shell"
+    ],
+    "engine": [
+     "engine_black",
+     "engine_block",
+     "engine_chrome"
+    ],
+    "plate": [
+     "plate"
+    ],
+    "four wheels": [
+     "wheel_front_l",
+     "wheel_front_r",
+     "wheel_rear_l",
+     "wheel_rear_r"
+    ],
+    "interior": [
+     "cabin",
+     "interior",
+     "steering"
+    ]
+   },
+   "rule": "every detail a real vehicle of this type has is present as a part or material"
+  },
+  {
+   "id": "VG12",
+   "name": "proportions",
+   "status": "PASS",
+   "lessons": [
+    "L-PR4",
+    "L-HR1"
+   ],
+   "stage": "review",
+   "type": "hotrod",
+   "rows": {
+    "h_over_l": {
+     "range": [
+      0.33,
+      0.48
+     ],
+     "model": 0.423,
+     "ok": 1.0
+    },
+    "w_over_l": {
+     "range": [
+      0.4,
+      0.54
+     ],
+     "model": 0.489,
+     "ok": 1.0
+    },
+    "wb_over_l": {
+     "range": [
+      0.6,
+      0.74
+     ],
+     "model": 0.728,
+     "ok": 1.0
+    },
+    "wheel_d_over_h": {
+     "range": [
+      0.4,
+      0.62
+     ],
+     "model": 0.544,
+     "ok": 1.0
+    }
+   },
+   "rule": "height, width, wheelbase and wheel size ratios inside the range of real vehicles of this type"
+  },
+  {
+   "id": "VG13",
+   "name": "game_lod",
+   "status": "FAIL",
+   "lessons": [
+    "R8"
+   ],
+   "stage": "game",
+   "master_tris": 134440,
+   "game_tris": null,
+   "why": "master is 134440 triangles and no game LOD was given (build it with --q)",
+   "rule": "game file under 100000 triangles (the master may be larger if a game LOD exists)"
+  },
+  {
+   "id": "VG14",
+   "name": "symmetry",
+   "status": "PASS",
+   "lessons": [
+    "L-G7-F2"
+   ],
+   "stage": "review",
+   "pairs": [
+    {
+     "pair": [
+      "wheel_front_l",
+      "wheel_front_r"
+     ],
+     "mirror_diff_m": 0.0,
+     "ok": true
+    },
+    {
+     "pair": [
+      "wheel_rear_l",
+      "wheel_rear_r"
+     ],
+     "mirror_diff_m": 0.0,
+     "ok": true
+    }
+   ],
+   "rule": "left and right parts mirror each other within 1 cm"
+  },
+  {
+   "id": "VG15",
+   "name": "laid_on_shade",
+   "status": "PASS",
+   "lessons": [
+    "L-HR4",
+    "L-PR7"
+   ],
+   "stage": "review",
+   "rows": [
+    {
+     "part": "windshield_glass",
+     "dark_vertex_fraction": 0.0,
+     "mean_shade": 0.982,
+     "ok": true
+    }
+   ],
+   "rule": "parts laid on the paint (glass, livery panels, lettering, badges): at most 3% of their vertices darker than 0.6 from the shade bake (no speckle, no blacked-out glass)"
+  },
+  {
+   "id": "VG17",
+   "name": "masters",
+   "status": "PASS",
+   "stage": "review",
+   "lessons": [
+    "MASTER-RULE"
+   ],
+   "rows": [
+    {
+     "vehicle": "ccc_hotrod",
+     "glb": "host/public/models/data/ccc_hotrod_v4.glb",
+     "intact": true,
+     "candidate_would_overwrite": false
+    }
+   ],
+   "rule": "approved masters keep their approved sha256; a new build never writes over one"
+  }
+ ],
+ "failed": [
+  "VG04 attached"
+ ],
+ "fixes": [
+  "a part is floating (not attached): lamp_chrome/lamp_tail 15.4 mm off; lamp_chrome/lamp_tail 15.4 mm off; lamp_chrome 36.9 mm off; lamp_chrome 35.4 mm off"
+ ],
+ "warnings": [
+  "VG04 attached: 3 hidden group(s) (interior, chassis, engine) do not touch the body: cabin 31.8 mm, cabin 22.1 mm, steering 73.0 mm",
+  "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show",
+  "VG13 game_lod: FAIL (blocks the game release only)"
+ ],
+ "checklist": [
+  {
+   "question": "Looks like the real vehicle type (shape, stance, cab)",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Details a real one has are there (lamps, mirrors, grille, kit, interior)",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Glass reads as glass (not blacked out, not speckled, something behind it)",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Every part is attached and seated (no floating mirrors, no sunk accessories)",
+   "answer": "no",
+   "because": [
+    "a part is floating (not attached) (lamp_chrome/lamp_tail 15.4 mm off; lamp_chrome/lamp_tail 15.4 mm off; lamp_chrome 36.9 mm off; lamp_chrome 35.4 mm off)"
+   ]
+  },
+  {
+   "question": "Clean modelled surface (no scan wrinkles, no photo pixels)",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Colours and livery are the recipe default",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Text and badges readable on a phone",
+   "answer": "not checked",
+   "because": []
+  },
+  {
+   "question": "Left and right match",
+   "answer": "yes",
+   "because": []
+  },
+  {
+   "question": "Game file under 100k triangles",
+   "answer": "not yet (needed for the game only)",
+   "because": [
+    "no game file under 100k triangles (master is 134440 triangles and no game LOD was given (build it with --q))"
+   ]
+  },
+  {
+   "question": "Workbench serves this exact file; approved masters untouched",
+   "answer": "yes",
+   "because": []
+  }
+ ],
+ "phone_views": "evidence/vehicle_batch/2026-11-26/ccc_hotrod/phone_views.jpg",
+ "size_m": [
+  4.039,
+  1.975,
+  1.71
+ ],
+ "seconds": 43.4
+}

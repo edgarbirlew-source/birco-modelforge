@@ -43,6 +43,29 @@ def issues(refresh):
     return json.load(open(f)) if os.path.exists(f) else []
 
 
+def vehicle_pipeline():
+    """Vehicle recipe + first-run gates (engine/vehicle): latest batch, replay of past complaints, unseen first runs."""
+    import glob
+    runs = sorted(glob.glob(P('evidence', 'vehicle_batch', '*', 'summary.json')))
+    if not runs: return '', []
+    b = json.load(open(runs[-1]))
+    rp = P('evidence', 'vehicle_first_run', 'replay.json'); r = json.load(open(rp)) if os.path.exists(rp) else None
+    fr = json.load(open(P('apprentice', 'vehicle_first_runs.json')))
+    rows = ''.join(f'<tr><td>{E(x.get("title") or x["vehicle"])}</td><td class="{"ok" if x["verdict"] == "PASSED ALL GATES" else "bad"}">{E(x["verdict"])}</td>'
+                   f'<td>{x.get("gates_passed", "-")}/{x.get("gates_run", "-")}</td><td><small>{E("; ".join(x.get("why") or [])[:300])}</small></td></tr>' for x in b['rows'])
+    rep = (f'Stored correction history (not proof of improvement): {r["complaints_caught_by_a_gate"]} of {r["complaints"]} complaints Edgar made on the hot rod and police car '
+           f'are caught by a gate; {r["rejected_versions_blocked"]} of {r["rejected_versions"]} rejected versions would have been blocked.') if r else ''
+    un = fr['unseen']
+    unl = ''.join(f'<li>{E(u["vehicle"])}: first run {E(u["first_run_all"])} ({u["passed"]}/{u["gates"]} gates; failed: {E(", ".join(u["failed"]) or "none")})</li>' for u in un) or '<li>No unseen vehicle gated yet (monster truck is next).</li>'
+    html_ = (f'<h2>Vehicle pipeline: right on the first run</h2><div class="card"><p class="sub">Every vehicle goes through a recipe (recipes/vehicles), 17 automatic gates '
+             f'and a phone-size self-review before Edgar sees it (engine/vehicle, docs/VEHICLE_RECIPE.md). {E(rep)}</p>'
+             f'<p><b>First-run pass rate on vehicles not used to write the rules: {E(fr["first_run_pass_rate"])}</b></p><ul>{unl}</ul>'
+             f'<p class="sub">Latest batch ({E(b["ran"])}): {b["passed"]} of {b["jobs"]} passed every gate.</p>'
+             f'<table><tr><th>Vehicle</th><th>Result</th><th>Gates</th><th>What needs a look</th></tr>{rows}</table></div>')
+    md = [f'- Vehicle pipeline: batch {b["ran"]} {b["passed"]}/{b["jobs"]} passed every gate; {rep} First-run pass rate on unseen vehicles: {fr["first_run_pass_rate"]}.']
+    return html_, md
+
+
 def main():
     S = json.load(open(P('docs', 'status.json'))); iss = issues('--issues' in sys.argv)
     qc = [i for i in iss if set(i['labels']) & {'tom-qc', 'needs-cliff', 'needs-kathy', 'owner-decision', 'regression', 'fixed-awaiting-recheck'}]
@@ -64,6 +87,13 @@ def main():
     il = ''.join(f'<li><a href="https://github.com/edgarbirlew-source/birco-modelforge/issues/{i["number"]}">#{i["number"]}</a> {E(i["title"])} '
                  f'<small>{E(", ".join(i["labels"]))}</small></li>' for i in qc) or '<li>None filed yet.</li>'
     nav = open(P('tools', 'status_nav.html')).read()
+    ss = S.get('self_service'); selfserv = ''
+    if ss:
+        w = ''.join(f'<li>{E(x)}</li>' for x in ss['works']); t = ''.join(f'<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>' for a, b, c in ss['steps'])
+        selfserv = (f'<h2>Working in ModelForge yourself</h2><div class="card"><p class="sub">Checked {E(ss["updated"])}. Works in the app now, no Claude and no cost:</p><ul>{w}</ul>'
+                    f'<p class="sub">Still done through Claude, with the plan to make each a button (dates marked estimate can move):</p>'
+                    f'<table><tr><th>Step</th><th>State</th><th>First testable build</th></tr>{t}</table>'
+                    f'<p class="sub">Full gap analysis and costs: <a href="{E(ss["doc"])}">WORK_IN_MODELFORGE.md</a></p></div>\n')
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ModelForge status</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><meta name="theme-color" content="#15171a">
 <style>
@@ -78,7 +108,7 @@ a{{color:var(--accent)}}ul{{padding-left:18px}}small{{color:var(--mute)}}</style
 {nav}
 <div class="wrap"><h1>ModelForge status</h1><p class="sub">Updated {E(S["updated"])}. Pilot: {E(S["pilot"])}.</p>
 <div class="card"><b>Current best:</b> {E(S["viewer_default"])}<p class="sub">{E(S["note"])}</p></div>
-<h2>Open findings</h2><div class="card"><table><tr><th>ID</th><th>Rule</th><th>Finding</th><th>State</th></tr>{fnd}</table>
+{selfserv}<h2>Open findings</h2><div class="card"><table><tr><th>ID</th><th>Rule</th><th>Finding</th><th>State</th></tr>{fnd}</table>
 <p class="sub">QC issues on GitHub (<a href="{E(S["issues_url"])}">all</a>):</p><ul>{il}</ul></div>
 <h2>Gates by candidate</h2>{"".join(cards)}
 <h2>Locked rules</h2><div class="card"><small>R1 specs win on size (L 164.5, W 70.0, H 40.5, WB 95.0, track 57.5/58.5 in) · R2 no photo pixels in the paint ·
@@ -95,5 +125,19 @@ R7 every fix works for any customer's photos · R8 LOD0 under 100k triangles</sm
     print('status page written;', len(S['candidates']), 'candidates,', len(qc), 'QC issues')
 
 
+def inject_vehicle():
+    """Refresh only the vehicle-pipeline card on the live Status page (host/public/status/index.html) and its line in
+    docs/STATUS.md, between VEHICLE markers, leaving the rest of the hand-maintained page as it is."""
+    h, md = vehicle_pipeline()
+    a, b = '<!-- VEHICLE:BEGIN -->', '<!-- VEHICLE:END -->'
+    f = P('host', 'public', 'status', 'index.html'); pg = open(f).read(); blk = a + h + b
+    pg = pg[:pg.index(a)] + blk + pg[pg.index(b) + len(b):] if a in pg else pg.replace('<h2>Open findings', blk + '\n<h2>Open findings', 1)
+    open(f, 'w').write(pg)
+    f = P('docs', 'STATUS.md'); st = open(f).read(); blk = a + '\n' + '\n'.join(md) + '\n' + b
+    st = st[:st.index(a)] + blk + st[st.index(b) + len(b):] if a in st else st.replace('<!-- CURRENT:BEGIN -->', blk + '\n<!-- CURRENT:BEGIN -->', 1)
+    open(f, 'w').write(st)
+    print('vehicle pipeline card refreshed')
+
+
 if __name__ == '__main__':
-    main()
+    inject_vehicle() if '--vehicle' in sys.argv else main()

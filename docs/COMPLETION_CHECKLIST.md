@@ -1,4 +1,48 @@
-# ModelForge completion checklist (2026-11-10)
+# ModelForge completion checklist (updated 2026-11-26)
+
+Headline question (Edgar 2026-11-26): when can he work in ModelForge directly instead of through Claude threads?
+Full gap analysis, costs and dated plan: [WORK_IN_MODELFORGE.md](WORK_IN_MODELFORGE.md).
+
+## Self-service: works in the app today (no Claude, no cost)
+1. Sign in on phone or desktop, browse the Library (7 characters, 9 vehicles, 3 scenery kits), turn/zoom/six views, download GLB.
+2. **Edit with instructions** (type or dictate), checked copy, **Accept as new version**, go back to any version or the original. Phone click-through 2026-11-26: PASS.
+3. **Tap a part**: colour, finish, see-through, tint, hide; saved looks become colour options. Tests 5/5.
+4. Uploads, truck kit pilot, Status page. All six host test suites pass on main (be9350f).
+
+## Self-service: missing (still needs a Claude thread)
+1. **Make a 3D model** is built but switched off: no `REPLICATE_API_TOKEN` on the Railway service (owner setting; about $0.80 a run, $10 cap).
+2. **Finish for game** (wheel split, paint class, budgets; character rig) runs only in Claude sessions; axle positions are read by hand.
+3. **New vehicle from a base** (sedan SPEC, hot rod): build scripts, no form.
+4. **Approve** and **Send to Cross Country Chaos**: no buttons; game PRs written by Claude.
+5. **Scenery**: pilot kits (trees, rocks, roadside, #238) are built by a Claude script; no in-app kit builder; game copy is preview-only.
+
+## Self-service: next actions and next testable builds
+| Step | Next testable build |
+|---|---|
+| 1. Make a 3D model on (Edgar adds the key) | the day the key is set |
+| 2. Finish for game button (free GitHub Actions run, automatic wheel finding) | 2026-12-01 (estimate) |
+| 3. New vehicle from a base (form: sizes, paint, kit) | 2026-12-03 (estimate) |
+| 4. Approve + Send to game (car-game PR from the app) | 2026-12-05 (estimate) |
+| 5. New scenery kit form + send to game | 2026-12-10 (estimate) |
+
+Owner decisions: Replicate key in Railway; a free GitHub token in Railway (`MF_GITHUB_TOKEN`) for steps 2 to 4; look review of the scenery pilot.
+
+---
+
+## Update 2026-11-26: vehicles right on the first run (docs/VEHICLE_RECIPE.md)
+**Works (tested):** vehicle recipes for all six game vehicles (type + spec + livery + builder); 17 automatic gates; phone-size
+self-review with a plain-English checklist; batch queue with a pass / needs-a-look summary; approved masters protected
+(hot rod v4 sha recorded); paid GPU builders refused without approval. Replay: 8 of 8 of Edgar's hot rod and police complaints
+caught, 6 of 6 rejected versions blocked (stored history, not proof). CI runs tests/vehicle_gates_test.py (26 checks).
+**Missing:** no unseen vehicle measured yet (monster truck first); interiors on the sedan base; AO bake still darkens laid-on
+livery (police v4); hot rod v4 has small floating door handles / tail lamps; four game cars (monster, cruiser, muscle coupe,
+bus) still AI scans with no builder.
+**Next actions:** gate the monster truck's first run against the frozen rules and record it; add an interior and AO exclusion
+to the sedan base; write builders for the cruiser and coupe from the sedan base (--spec) and run them as a batch.
+**First unseen result (2026-11-26):** monster truck v2 (PR #241) failed its first run on 5 gates: right mirror cut short, no interior, bumpers not attached, 15 cm under spec height (real); shock-spring gap (false alarm). Pass rate 0/1.
+**Next testable build:** monster truck fixes on its thread, then the cruiser and coupe from the sedan base as a batch.
+
+## Earlier checklist (2026-11-10)
 
 ModelForge = a general tool that makes 3-D models from photos or scans of vehicles, buildings, houses and other objects.
 Common production vehicles: reusable base + interchangeable parts + paint/livery. Unique vehicles and other subjects:

@@ -586,6 +586,15 @@
    "glb": "/models/data/ccc_police_v3.glb"
   },
   {
+   "id": "ccc_police_v4",
+   "title": "Police Interceptor v4 (grey speckle on the white panels)",
+   "note": "sedan base + black and white livery, big star and POLICE, sha256 12d80f8f...",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v5 on 2026-11-26: same shape, the white panels lost their baked grey speckle. Kept for rollback.",
+   "glb": "/models/data/ccc_police_v4.glb"
+  },
+  {
    "id": "ccc_monster_v1",
    "title": "Monster Truck v1",
    "note": "Rodin Gen-2 scan with the Perceptifx clean-up, sha256 a3935741...; the file the game uses",

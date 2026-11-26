@@ -1,0 +1,190 @@
+{
+ "kind": "stored correction history (NOT demonstrated improvement)",
+ "ran": "2026-11-26 05:27 UTC",
+ "rejected_versions": 6,
+ "complaints": 8,
+ "complaints_caught_by_a_gate": 8,
+ "rejected_versions_blocked": 6,
+ "rows": [
+  {
+   "vehicle": "ccc_hotrod",
+   "version": "v1",
+   "edgar": "rejected",
+   "words": "cab looks like a camper shell set on top of the bottom body",
+   "lessons": [
+    "L-HR1"
+   ],
+   "caught": [
+    "L-HR1"
+   ],
+   "missed": [],
+   "gates_failing": [
+    "VG01",
+    "VG02",
+    "VG04",
+    "VG11"
+   ],
+   "extra": [
+    "VG04",
+    "VG11"
+   ]
+  },
+  {
+   "vehicle": "ccc_hotrod",
+   "version": "v2",
+   "edgar": "rejected",
+   "words": "windshield not square; side mirror floating",
+   "lessons": [
+    "L-HR2",
+    "L-HR3"
+   ],
+   "caught": [
+    "L-HR2",
+    "L-HR3"
+   ],
+   "missed": [],
+   "gates_failing": [
+    "VG03",
+    "VG04",
+    "VG11"
+   ],
+   "extra": []
+  },
+  {
+   "vehicle": "ccc_hotrod",
+   "version": "v3",
+   "edgar": "rejected",
+   "words": "windshield blacked out, not translucent like the side windows",
+   "lessons": [
+    "L-HR4"
+   ],
+   "caught": [
+    "L-HR4"
+   ],
+   "missed": [],
+   "gates_failing": [
+    "VG04",
+    "VG05",
+    "VG15"
+   ],
+   "extra": [
+    "VG04"
+   ]
+  },
+  {
+   "vehicle": "ccc_hotrod",
+   "version": "v4",
+   "edgar": "approved",
+   "words": "Looks good put it in CCC",
+   "lessons": [],
+   "caught": [],
+   "missed": [],
+   "gates_failing": [
+    "VG04"
+   ],
+   "extra": [
+    "VG04"
+   ]
+  },
+  {
+   "vehicle": "ccc_police",
+   "version": "v1",
+   "edgar": "rejected",
+   "words": "Too wrinkled needs more polygon shapes (the Workbench was still serving the old AI scan)",
+   "lessons": [
+    "L-PR1",
+    "L-PR6"
+   ],
+   "caught": [
+    "L-PR1"
+   ],
+   "missed": [],
+   "gates_failing": [
+    "VG02",
+    "VG03",
+    "VG06",
+    "VG07",
+    "VG08",
+    "VG09",
+    "VG11"
+   ],
+   "extra": [
+    "VG02",
+    "VG03",
+    "VG06",
+    "VG08",
+    "VG09",
+    "VG11"
+   ]
+  },
+  {
+   "vehicle": "ccc_police",
+   "version": "v2",
+   "edgar": "rejected",
+   "words": "needs to look more like a police car and I prefer black and white instead of navy blue",
+   "lessons": [
+    "L-PR2",
+    "L-PR4"
+   ],
+   "caught": [
+    "L-PR2",
+    "L-PR4"
+   ],
+   "missed": [],
+   "gates_failing": [
+    "VG06",
+    "VG08",
+    "VG09",
+    "VG11"
+   ],
+   "extra": [
+    "VG06",
+    "VG09"
+   ]
+  },
+  {
+   "vehicle": "ccc_police",
+   "version": "v3",
+   "edgar": "rejected",
+   "words": "Bigger police star and police text",
+   "lessons": [
+    "L-PR3"
+   ],
+   "caught": [
+    "L-PR3"
+   ],
+   "missed": [],
+   "gates_failing": [
+    "VG06",
+    "VG09",
+    "VG11",
+    "VG15"
+   ],
+   "extra": [
+    "VG06",
+    "VG11",
+    "VG15"
+   ]
+  },
+  {
+   "vehicle": "ccc_police",
+   "version": "v4",
+   "edgar": "pending",
+   "words": null,
+   "lessons": [],
+   "caught": [],
+   "missed": [],
+   "gates_failing": [
+    "VG06",
+    "VG11",
+    "VG15"
+   ],
+   "extra": [
+    "VG06",
+    "VG11",
+    "VG15"
+   ]
+  }
+ ],
+ "note": "L-PR6 (library pointing at the old file) is checked by VG16 at publish time, not on the model file."
+}

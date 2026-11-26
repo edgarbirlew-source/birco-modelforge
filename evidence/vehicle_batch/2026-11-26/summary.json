@@ -1,0 +1,161 @@
+{
+ "queue": "recipes/queues/ccc_fleet.json",
+ "ran": "2026-11-26 05:34 UTC",
+ "jobs": 7,
+ "passed": 0,
+ "need_a_look": 7,
+ "rows": [
+  {
+   "vehicle": "ccc_hotrod",
+   "title": "'32 Hot Rod",
+   "type": "hotrod",
+   "recipe": "recipes/vehicles/ccc_hotrod.json",
+   "model": "host/public/models/data/ccc_hotrod_v4.glb",
+   "verdict": "NEEDS A LOOK",
+   "gates_passed": 13,
+   "gates_run": 15,
+   "why": [
+    "a part is floating (not attached): lamp_chrome/lamp_tail 15.4 mm off; lamp_chrome/lamp_tail 15.4 mm off; lamp_chrome 36.9 mm off; lamp_chrome 35.4 mm off"
+   ],
+   "warnings": [
+    "VG04 attached: 3 hidden group(s) (interior, chassis, engine) do not touch the body: cabin 31.8 mm, cabin 22.1 mm, steering 73.0 mm",
+    "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show",
+    "VG13 game_lod: FAIL (blocks the game release only)"
+   ],
+   "review": "evidence/vehicle_batch/2026-11-26/ccc_hotrod/REVIEW.md",
+   "phone_views": "evidence/vehicle_batch/2026-11-26/ccc_hotrod/phone_views.jpg"
+  },
+  {
+   "vehicle": "ccc_police",
+   "title": "Police Interceptor",
+   "type": "sedan",
+   "recipe": "recipes/vehicles/ccc_police.json",
+   "model": "host/public/models/data/ccc_police_v4.glb",
+   "verdict": "NEEDS A LOOK",
+   "gates_passed": 13,
+   "gates_run": 16,
+   "why": [
+    "no interior behind the glass: 0% of looks through the glass see an interior",
+    "details are missing: missing: interior",
+    "glass or livery is speckled / darkened by the shade bake: kit_livery_doors 21% dark, kit_livery_roof 15% dark"
+   ],
+   "warnings": [
+    "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+   ],
+   "review": "evidence/vehicle_batch/2026-11-26/ccc_police/REVIEW.md",
+   "phone_views": "evidence/vehicle_batch/2026-11-26/ccc_police/phone_views.jpg"
+  },
+  {
+   "vehicle": "ccc_police_rebuild",
+   "title": "Police Interceptor",
+   "type": "sedan",
+   "recipe": "recipes/vehicles/ccc_police.json",
+   "model": "evidence/vehicle_batch/2026-11-26/ccc_police_rebuild/model.glb",
+   "verdict": "NEEDS A LOOK",
+   "gates_passed": 13,
+   "gates_run": 16,
+   "why": [
+    "no interior behind the glass: 0% of looks through the glass see an interior",
+    "details are missing: missing: interior",
+    "glass or livery is speckled / darkened by the shade bake: kit_livery_doors 21% dark, kit_livery_roof 15% dark"
+   ],
+   "warnings": [
+    "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+   ],
+   "review": "evidence/vehicle_batch/2026-11-26/ccc_police_rebuild/REVIEW.md",
+   "phone_views": "evidence/vehicle_batch/2026-11-26/ccc_police_rebuild/phone_views.jpg"
+  },
+  {
+   "vehicle": "ccc_monster",
+   "title": "Monster Truck",
+   "type": "monster_truck",
+   "recipe": "recipes/vehicles/ccc_monster.json",
+   "model": "host/public/models/data/ccc_monster.glb",
+   "verdict": "NEEDS A LOOK",
+   "gates_passed": 7,
+   "gates_run": 12,
+   "why": [
+    "cab looks like a separate shell set on the body: [] above the belt; overhang 0.013 m",
+    "windshield is not square / level: fills 0.467 of its box, top/bottom width 0.967, symmetry 0.566",
+    "no interior behind the glass: 0% of looks through the glass see an interior",
+    "surface is wrinkled or uses photo pixels: 1 textures, 43% wrinkled paint edges",
+    "details are missing: missing: head lamps, four wheels, interior"
+   ],
+   "warnings": [
+    "VG04 attached: 5 hidden group(s) (interior, chassis, engine) do not touch the body: q_body 48.2 mm, q_body 51.3 mm, q_body 50.7 mm, q_body 49.8 mm, q_body 50.8 mm",
+    "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+   ],
+   "review": "evidence/vehicle_batch/2026-11-26/ccc_monster/REVIEW.md",
+   "phone_views": "evidence/vehicle_batch/2026-11-26/ccc_monster/phone_views.jpg"
+  },
+  {
+   "vehicle": "ccc_chevy",
+   "title": "Fifties Cruiser",
+   "type": "sedan",
+   "recipe": "recipes/vehicles/ccc_chevy.json",
+   "model": "host/public/models/data/ccc_chevy.glb",
+   "verdict": "NEEDS A LOOK",
+   "gates_passed": 8,
+   "gates_run": 12,
+   "why": [
+    "windshield is not square / level: fills 0.655 of its box, top/bottom width 28.25, symmetry 0.736",
+    "no interior behind the glass: 0% of looks through the glass see an interior",
+    "surface is wrinkled or uses photo pixels: 1 textures, 40% wrinkled paint edges",
+    "details are missing: missing: head lamps, tail lamps, mirrors, grille, plate, door handles, four wheels, interior"
+   ],
+   "warnings": [
+    "VG04 attached: 8 hidden group(s) (interior, chassis, engine) do not touch the body: q_body 51.1 mm, q_body 56.2 mm, q_body 44.3 mm, q_body 57.5 mm, q_body 43.6 mm",
+    "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+   ],
+   "review": "evidence/vehicle_batch/2026-11-26/ccc_chevy/REVIEW.md",
+   "phone_views": "evidence/vehicle_batch/2026-11-26/ccc_chevy/phone_views.jpg"
+  },
+  {
+   "vehicle": "ccc_mopar",
+   "title": "'70 Muscle Coupe",
+   "type": "coupe",
+   "recipe": "recipes/vehicles/ccc_mopar.json",
+   "model": "host/public/models/data/ccc_mopar.glb",
+   "verdict": "NEEDS A LOOK",
+   "gates_passed": 7,
+   "gates_run": 12,
+   "why": [
+    "windshield is not square / level: fills 0.592 of its box, top/bottom width 2.217, symmetry 0.865",
+    "no interior behind the glass: 0% of looks through the glass see an interior",
+    "surface is wrinkled or uses photo pixels: 1 textures, 35% wrinkled paint edges",
+    "details are missing: missing: head lamps, mirrors, grille, four wheels, interior",
+    "left and right sides do not match: q_wheel_rear_l/q_wheel_rear_r off 0.0426 m"
+   ],
+   "warnings": [
+    "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+   ],
+   "review": "evidence/vehicle_batch/2026-11-26/ccc_mopar/REVIEW.md",
+   "phone_views": "evidence/vehicle_batch/2026-11-26/ccc_mopar/phone_views.jpg"
+  },
+  {
+   "vehicle": "ccc_school_bus",
+   "title": "School Bus",
+   "type": "bus",
+   "recipe": "recipes/vehicles/ccc_school_bus.json",
+   "model": "host/public/models/data/ccc_school_bus.glb",
+   "verdict": "NEEDS A LOOK",
+   "gates_passed": 6,
+   "gates_run": 13,
+   "why": [
+    "cab looks like a separate shell set on the body: [] above the belt; overhang 0.065 m",
+    "windshield is not square / level: fills 0.531 of its box, top/bottom width 24.8, symmetry 0.895",
+    "no interior behind the glass: 0% of looks through the glass see an interior",
+    "surface is wrinkled or uses photo pixels: 1 textures, 43% wrinkled paint edges",
+    "colours are not the default livery: paint_body: [255.0, 255.0, 255.0] want [247, 181, 0]",
+    "details are missing: missing: head lamps, mirrors, door, four wheels, interior",
+    "proportions don't match the vehicle type: h_over_l 0.361 not in [0.24, 0.36], w_over_l 0.309 not in [0.18, 0.27], wb_over_l 0.721 not in [0.45, 0.65]"
+   ],
+   "warnings": [
+    "VG04 attached: 6 hidden group(s) (interior, chassis, engine) do not touch the body: q_body 15.6 mm, q_body 10.6 mm, q_body 10.3 mm, q_body 12.3 mm, q_body 73.3 mm",
+    "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
+   ],
+   "review": "evidence/vehicle_batch/2026-11-26/ccc_school_bus/REVIEW.md",
+   "phone_views": "evidence/vehicle_batch/2026-11-26/ccc_school_bus/phone_views.jpg"
+  }
+ ]
+}

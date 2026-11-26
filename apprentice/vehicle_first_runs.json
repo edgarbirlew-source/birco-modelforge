@@ -1,0 +1,66 @@
+{
+ "schema": "birco-vehicle-first-runs/1",
+ "_doc": "First-run results on vehicles NOT used to write the vehicle gates. Rules written from: ccc_hotrod v1-v4, ccc_police v1-v4, F-350 and GT40 registers. A vehicle listed in 'unseen' must not have influenced any rule or threshold before rules_frozen_at. Only these count toward the first-run pass rate.",
+ "rules_written_from": [
+  "ccc_hotrod",
+  "ccc_police",
+  "F-350 (defect register)",
+  "GT40 (G7 findings, locked rules)"
+ ],
+ "rules_frozen_at": "e3687f8 (PR #239 merged 2026-11-26 05:44 UTC), before the monster truck file was looked at",
+ "unseen_planned": [
+  {
+   "vehicle": "ccc_monster",
+   "note": "built by the separate 'Build the monster truck cleanly' thread; its output was not looked at while the rules were written. The recipe spec comes from the old game file ccc_monster.glb (an input, like the police car's)."
+  }
+ ],
+ "unseen": [
+  {
+   "vehicle": "ccc_monster",
+   "glb": "host/public/models/data/ccc_monster_v2.glb on PR #241 (not yet merged when gated)",
+   "built_by": "thread 'Build the monster truck cleanly', PR #241 head, sha256 1624baae9c826f8b",
+   "gated": "2026-11-26 05:45 UTC",
+   "rules_commit_when_gated": "e3687f8",
+   "rules_frozen_at": "set when this PR merges (commit recorded below by the freeze step)",
+   "first_run_all": "FAIL",
+   "failed": [
+    "VG01 size",
+    "VG04 attached",
+    "VG06 interior",
+    "VG10 seated",
+    "VG14 symmetry"
+   ],
+   "passed": 7,
+   "gates": 13,
+   "warnings": [
+    "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show",
+    "VG13 game_lod: FAIL (blocks the game release only)"
+   ],
+   "evidence": "evidence/vehicle_first_run/ccc_monster_v2/REVIEW.md",
+   "what_the_failures_were": [
+    {
+     "gate": "VG01 size",
+     "real": "true by the rule",
+     "note": "overall height 2.458 m vs 2.606 m of the old game scan; whether the scan height was right is not known"
+    },
+    {
+     "gate": "VG04 attached",
+     "real": "yes (bumpers) / no (springs)",
+     "note": "bumper assembly touches neither frame nor body (brackets 2-3 cm off the frame); shock springs 17 mm off the shocks is coil clearance, a false alarm: shock* is not on the hidden-parts list"
+    },
+    {
+     "gate": "VG06 interior",
+     "real": "yes",
+     "note": "no seats or dash; the roll cage is behind the cab only"
+    },
+    {
+     "gate": "VG10 seated / VG14 symmetry",
+     "real": "yes",
+     "note": "right mirror head cut short, its glass floats about 7 cm off it"
+    }
+   ],
+   "notes": "The builder thread iterated against its own gates (smooth, overlap, orphan, triangles, paint coverage) before opening PR #241, so this is the first published version, not literally the first Blender run. It had not run these vehicle gates."
+  }
+ ],
+ "first_run_pass_rate": "0/1 (monster truck: 5 review gates failed; 4 of the 5 failures are real defects, 1 partly a false alarm)"
+}
