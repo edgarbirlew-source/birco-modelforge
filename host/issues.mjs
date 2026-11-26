@@ -78,7 +78,7 @@ export async function saveReport(r) {
     const { bytes, ext, ...meta } = im;
     images.push({ n: i + 1, file, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'), ...meta });
   }
-  const issue = { id, created: new Date().toISOString(), state: 'open', model: r.model, page: r.page, view: r.view, part: r.part, note: r.note, from: r.from, correctionId: r.correctionId, images, github: null, history: [] };
+  const issue = { id, created: new Date().toISOString(), state: 'open', model: r.model, page: r.page, view: r.view, part: r.part, note: r.note, from: r.from, correctionId: r.correctionId, images, github: null, history: [], ...(r.builder ? { builder: r.builder } : {}) };
   await saveJSON(join(d, 'issue.json'), issue);
   // one log line per report, so a builder can also see it in the Railway logs
   console.log('mf-issue ' + JSON.stringify({ id, model: r.model.source + ':' + r.model.id, view: r.view, parts: [...new Set(images.flatMap(i => i.hits.map(h => h.name)))], pictures: images.length, note: r.note.slice(0, 300) }));
@@ -169,6 +169,23 @@ async function sendImage(req, res, url, send, security) {
     res.writeHead(200, { ...security, 'Content-Type': type, 'Content-Length': b.length, 'Cache-Control': 'private, max-age=86400', 'Content-Security-Policy': "default-src 'none'" });
     res.end(req.method === 'HEAD' ? undefined : b);
   } catch { send(res, 404, 'Not found'); }
+}
+
+/* Edit with instructions could not do part of a request ("that's not how a tailgate works"): hand it to a builder.
+   The screenshots report sent with the edit gets the clauses added; with no screenshots a new report is made. */
+export async function fileForBuilder({ issueId, model, instructions, correctionId, notDone }) {
+  const builder = { correctionId, at: new Date().toISOString(), clauses: notDone.slice(0, 12).map(d => ({ text: str(d.text, 600), parts: (d.parts || []).slice(0, 12).map(p => str(p, 120)), reason: str(d.reason, 600) })) };
+  const i = issueId ? await load(issueId) : null;
+  if (i && i.model?.source === model.source && i.model?.id === model.id) {
+    i.builder = builder; i.correctionId = i.correctionId || correctionId;
+    if (i.state !== 'open') { i.history.push({ at: builder.at, from: i.state, to: 'open', note: 'Edit with instructions needs a builder' }); i.state = 'open'; }
+    await saveJSON(join(DIR, i.id, 'issue.json'), i);
+    console.log('mf-issue ' + JSON.stringify({ id: i.id, model: model.source + ':' + model.id, builder: builder.clauses.map(c => c.text.slice(0, 200)) }));
+    return i.id;
+  }
+  const saved = await saveReport({ model: { source: model.source, id: model.id, title: str(model.title, 140), sha256: model.sha256 || null, version: Number.isInteger(model.version) ? model.version : null },
+    page: 'Edit with instructions', view: '', part: '', note: str(instructions, 4000), images: [], from: 'edit', correctionId, builder });
+  return saved.id;
 }
 
 /* For the edit dialog: the parts and points a report's marks circled, to aim "fix this" at them. */
