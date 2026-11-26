@@ -575,6 +575,15 @@
    "from": "Models",
    "why": "Replaced by v3 on 2026-11-26: Edgar asked for black and white and more police look. Kept for rollback.",
    "glb": "/models/data/ccc_police_v2.glb"
+  },
+  {
+   "id": "ccc_police_v3",
+   "title": "Police Interceptor v3 (black and white, small markings)",
+   "note": "sedan base + black and white livery, sha256 6fabed91...",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v4 on 2026-11-26: Edgar asked for a bigger star and bigger POLICE. Kept for rollback.",
+   "glb": "/models/data/ccc_police_v3.glb"
   }
  ]
 }
