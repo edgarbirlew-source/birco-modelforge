@@ -557,6 +557,15 @@
    "from": "Generator",
    "why": "Early image-to-3D test, replaced by the Rodin pipeline",
    "glb": "/generator/m/f350_B_single.glb"
+  },
+  {
+   "id": "ccc_police_v1",
+   "title": "Police Interceptor v1",
+   "note": "Rodin Gen-2 scan with the Perceptifx clean-up, sha256 220ab1de...; the file the game uses",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v2 on 2026-11-26 (procedural sedan base + police kit). Kept for rollback.",
+   "glb": "/models/data/ccc_police.glb"
   }
  ]
 }

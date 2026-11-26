@@ -750,47 +750,47 @@
   {
    "id": "ccc_police",
    "title": "Police Interceptor",
-   "date": "2026-11-24",
-   "glb": "data/ccc_police.glb",
-   "sha256": "220ab1de58fff88f88c35b103188598cc48b55b4584c8bb1e26758e00c165345",
-   "thumb": "img/ccc_police.jpg",
+   "date": "2026-11-26",
+   "glb": "data/ccc_police_v2.glb",
+   "sha256": "639d4182b4a0df430959bf902757beb445d3ab65072e9f6c4b7e0e3df1e72176",
+   "thumb": "img/ccc_police_v2.jpg",
    "photos": [
-    "img/ccc_police.jpg",
-    "img/ccc_police_views.jpg"
+    "img/ccc_police_v2.jpg",
+    "img/ccc_police_v2_views.jpg"
    ],
-   "summary": "Cross Country Chaos Police Interceptor, the same file the game uses. Four-door sedan with a light bar and push bar. The old black and white livery and door lettering are gone: the body is one smooth flat navy paint the paint shop recolours; glass, lights, push bar and chassis never take paint. Pick a colour in the vehicle viewer to try it.",
-   "source": "hyper3d Rodin Gen-2 from the car-game 07 police car reference views (left, front, right, top), grille oval and door lettering painted out. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, satin_trim and lights; paint is one flat colour of the paint hue, every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
+   "summary": "Cross Country Chaos Police Interceptor, v2 (2026-11-26): rebuilt from scratch the hot rod way instead of the cleaned AI scan. It is the first car on the reusable four-door sedan base: one continuous body skin with the greenhouse rising out of the shoulder (no cab set on top), smooth A and C pillars, real separate glass on black window surrounds, door, hood, deck lid and fuel door gaps, door handles, mirrors on feet bolted to the doors, headlamps, grille, fog lamps, tail and reverse lamps, plate, exhaust tips and black steel police wheels. The police gear is a kit of its own parts that can be swapped or left off: light bar (red driver side, blue passenger side), push bar with rubber pads, driver spotlight on the fender at the A-pillar, roof and deck antenna pucks. Same wheel centres and size as the game car; within 4 cm of its length, width and height. Navy by default; pick a colour in the vehicle viewer to try others. The game still uses v1 until Edgar approves v2.",
+   "source": "Procedural Blender build recon/sedan/sedan_g1.py (sedan base driven by a SPEC of profiles, police kit as kit_* nodes; shared helpers recon/sedan/mfgeom.py). Size and stance from the game's police car file (ccc_police.glb, v1): wheel centres and tyre size measured from it, body profiles fitted to its outline; shape cleaned up, no badges, no lettering. Ambient occlusion baked to vertex colour; no textures, no photo pixels in the paint. Photos: Cycles renders of this file. Gates: recon/sedan/gates.py, evidence/police_g1.",
    "checks": [
     [
-     "Paint covers every body panel (Perceptifx PFX-M04, worst view 5.0% unpainted)",
+     "Size and stance: wheel centres within 2 mm of the game car, overall size within 4 cm",
      true
     ],
     [
-     "No old paint colour left on the body (Perceptifx PFX-M09, worst view 0.0%)",
+     "Outline against the car it replaces (not a photo test): side 0.944, front 0.907, top 0.961 (gate 0.90 in every view). Evidence: evidence/police_g1",
      true
     ],
     [
-     "Stays unpainted: glass, tyres, wheels, lights and chrome (PFX-M05, 0.00% changed)",
+     "Smooth paint skin: no visible crease over 20 degrees (62,744 edges checked; 9 sharper edges sit under glass, window trim or lamps)",
      true
     ],
     [
-     "Smooth flat paint: no drawn lines or blotches (PFX-M03 strokes 0.3%, PFX-M06 0.006)",
+     "Overlap test passes with the sedan seam list (engine/fuse/integrity_seams_sedan.json): every contact is a designed mount (glass on its surround, lamps in the faces, mirror feet, kit brackets); orphan test passes (only lug nuts, wheel vents, lamp lenses, handles, antenna pucks, on the approved list)",
      true
     ],
     [
-     "82,320 triangles in all, four wheels; wheel sizes and positions match the game (game loader check)",
+     "Clean mesh: 98,863 triangles (under 100k), four wheel nodes, kit parts named kit_*",
      true
     ],
     [
-     "File: quantized, one 2048 body texture, plain flat colours for glass, trim and chrome; 2.5 MB",
+     "One flat paint with no texture (no clearcoat extension, so the file stays inside the game contract); glass, trim, lamps, kit and wheels never take paint",
      true
     ],
     [
-     "Owner look review",
+     "Owner look review of v2",
      null
     ],
     [
-     "Game copy: this same file is the game's Police Interceptor (car-game PR #288)",
+     "Game copy: the game still uses v1 (data/ccc_police.glb, car-game PR #288); v2 goes to the game only after Edgar approves it",
      null
     ]
    ],
