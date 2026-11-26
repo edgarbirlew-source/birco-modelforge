@@ -1,7 +1,7 @@
 {
  "vehicle": "ccc_monster",
  "title": "Monster Truck",
- "model": "../../../tmp/claude-0/mt/v8b/master.glb",
+ "model": "host/public/models/data/ccc_monster_v8.glb",
  "recipe": "recipes/vehicles/ccc_monster.json",
  "stage": "review",
  "verdict": "NEEDS FIXES",
@@ -783,5 +783,5 @@
   3.254,
   2.505
  ],
- "seconds": 9.1
+ "seconds": 9.5
 }

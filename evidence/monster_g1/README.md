@@ -217,3 +217,16 @@ at the bottom corners. Everything else is v7.
 | self-review | only the known VG01 height and VG06 interior (VG13 is the master's size, the game file is under) |
 
 Pictures: `monster_v8_before_after.jpg` (v7 left, v8 right: rear, rear three-quarter, tailgate close-up).
+
+Game fixes found while checking v8 in car-game (Edgar 2026-11-26: "Why is it messed up in the game?"):
+
+- The speckled windshield and grainy chrome were the game squeezing the 99k-triangle game file into an 80k budget by
+  merging vertices on a grid (car-game src/glb.js `decimate`), which fused the glass, its black surround and the body
+  under it. The ship patch now gives the monster truck `maxTris: 100000` (the game allows up to 100k, 220k with a light
+  model); a local game build then shows clean glass.
+- The bed's wheel tubs were named `bed_wheel_tubs`; the game spins every node with "wheel" in its name, so it saw five
+  wheels. Renamed `bed_arch_tubs`.
+- The black window surround material is now `trim_surround_black`: the game treats any material named glass/window as
+  mirror-like glass.
+- Saved part colours (Edgar's orange mirrors and wheel caps) now carry to a rebuilt model by node name
+  (host/appearance.mjs `carryLook`); before, v8's extra tailgate part would have moved every later node down one.

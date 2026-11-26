@@ -80,7 +80,7 @@ G.reset(); SC = G.SC
 mat('paint_body', S['paint'], 0.35, 0.22, coat=1.0)            # clear coat over the paint (VG21: no plastic look)
 mat('paint_livery_black', (42, 42, 45), 0.0, 0.35)           # blacks lifted to >= 0.02 linear (VG21: crushed blacks read as plastic); side stripe: livery paint, the colour picker leaves it black
 mat('glass', (52, 60, 68), 0.0, 0.05)
-mat('window_trim', (42, 42, 44), 0.0, 0.45)
+mat('trim_surround_black', (42, 42, 44), 0.0, 0.45)   # v8: not 'window_trim': car-game's loader treats any material named glass/window as glass (mirror-like), so the black surrounds rendered as speckled glass in the game
 mat('satin_black', (44, 44, 46), 0.0, 0.6)
 mat('mech_grille_black', (42, 42, 44), 0.1, 0.55)
 mat('chrome', (235, 237, 240), 1.0, 0.08)
@@ -1049,7 +1049,7 @@ def bvh_of(objs):
 BVH = bvh_of([shell])
 LK.materials(master=False)   # see-through by blended alpha only: tools/models_check.py blocks KHR_materials_transmission (the game does not load it)
 trim, glass, bright = build_glass()
-add('window_trim', trim, 'window_trim', body, sharp=60); add('glass', glass, 'glass', body)
+add('window_trim', trim, 'trim_surround_black', body, sharp=60); add('glass', glass, 'glass', body)
 add('window_reveal', bright, 'chrome_bright', body); add('drip_rails', build_drip_rails(), 'chrome_bright', body)
 add('front_black_cowl', build_cowl(), 'satin_black', body, sharp=60)
 add('shut_lines', build_shut_lines(), 'satin_black', body)
@@ -1083,7 +1083,7 @@ add('plate', plt, 'plate_number', body)
 add('tailgate_lines', build_tailgate_line(), 'satin_black', body); add('tailgate_hinges', build_tailgate_hinges(), 'chassis_mech', body)
 add('fender_flares', build_flares(), 'mech_flare_satin', body, sharp=50)
 add('livery_stripe', build_stripe(), 'paint_livery_black', body)
-add('bed_wheel_tubs', build_tubs(), 'mech_bed_liner_satin', body)
+add('bed_arch_tubs', build_tubs(), 'mech_bed_liner_satin', body)   # not 'wheel' in the name: car-game's loader spins every node whose name contains 'wheel' (Edgar's import showed 5 wheels)
 
 ch = bpy.data.objects.new('chassis', None); G.COLL.objects.link(ch); ch.parent = root
 fr, mech, shk, spr, chr_ = build_chassis()
