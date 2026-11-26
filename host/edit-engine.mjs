@@ -182,7 +182,7 @@ export const OPS = {
     if (ys.length < 4) fail(`I could not read the outline of the ${name}.`);
     const L = fitLine(ys, ls), R = fitLine(ys, rs), Z = fitLine(ys, zs), XL = L(y1), XR = R(y1); // the top edge stays: it meets the curved roof, the lower edge meets the flatter cowl
     const lean = Math.max(Math.abs(L(y1) - L(y0)), Math.abs(R(y1) - R(y0)));
-    if (lean < 0.01) fail(`The ${name} sides already run straight up and down (they lean ${cm(lean)}), so there was nothing to square.`);
+    if (lean < 0.01) fail(`The ${name} sides already run straight up and down (they lean less than 1 cm), so there was nothing to square.`);
     // the window's facing direction
     let ng = [0, 0, 0]; { const seen = new Set(verts); for (let t = 0; t < prim.idx.length; t += 3) { const i = prim.idx[t], j = prim.idx[t + 1], k = prim.idx[t + 2]; if (!seen.has(i)) continue; const n = triN(P, i, j, k); if (n[2] > 0) { n[0] = -n[0]; n[1] = -n[1]; n[2] = -n[2]; } ng = ng.map((v, c) => v + n[c]); } const l = Math.hypot(...ng) || 1; ng = ng.map(v => v / l); }
     const inZone = (x, y, z) => { const yc = Math.max(y0, Math.min(y1, y)); return Math.abs(y - yc) <= 0.05 && Math.abs(z - Z(yc)) <= 0.1; };
@@ -234,7 +234,7 @@ export const OPS = {
         const s = dir * Q[i + ax]; if (s >= tip - 0.002 && s < surf) { surf = s; host = pt; } } }
       if (!host || surf - tip > 0.3) { out.push({ name: cl.name, done: false, why: `there is no surface within 30 cm of the ${cl.name} to attach it to` }); continue; }
       const gap = surf - tip;
-      if (gap <= 0.003) { out.push({ name: cl.name, done: false, why: `the ${cl.name} already touches ${host.name} (gap ${(gap * 1000).toFixed(0)} mm)` }); continue; }
+      if (gap <= 0.003) { out.push({ name: cl.name, done: false, why: `the ${cl.name} already sits on ${host.name}` }); continue; }
       const d = gap + 0.001;
       if (items.length > 1) { // lengthen the arm: its outer end stays on the piece it holds, its inner end reaches the surface
         let lo = Infinity; for (const v of arm.verts) lo = Math.min(lo, dir * P[v * 3 + ax]);

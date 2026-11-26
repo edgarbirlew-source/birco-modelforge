@@ -82,3 +82,12 @@ test('everyday words on the v2 hot rod: "windshield is not Square side mirror is
   const p = await runEdit(src, 'paint the door blue', opts);
   assert.equal(p.changed, false); assert.match(p.notDone[0].reason, /door is an area of the one-piece body/);
 });
+
+test('v3 hot rod has its own windshield_glass and mirror parts: the same words find them and say they are already right', async () => {
+  const src = await readFile(new URL('./public/models/data/ccc_hotrod_v3.glb', import.meta.url));
+  const r = await runEdit(src, 'windshield is not Square side mirror is not attached', opts);
+  assert.equal(r.changed, false);
+  assert.equal(r.notDone.length, 2, JSON.stringify(r.notDone));
+  assert.match(r.notDone[0].reason, /windshield glass sides already run straight up and down/);
+  assert.match(r.notDone[1].reason, /mirror already sits on/);
+});
