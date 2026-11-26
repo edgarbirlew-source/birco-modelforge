@@ -53,8 +53,9 @@ circled area; resize and move are refused there because they would change the wh
 Builders read reports: one `mf-issue {...}` line per report in the Railway deploy logs (note, model, view, circled
 parts), and `GET /api/inbox/issues?key=…` (+ `/api/inbox/issues/image?id=…&n=…`, `POST /api/inbox/issues/synced`).
 The inbox routes also accept a GitHub Actions identity token (audience `modelforge-issues`, this repo, `main`,
-workflow `app-issues.yml`), so `tools/app_issues_sync.mjs` can copy reports to GitHub without a stored secret once
-that workflow is added (owner decision pending).
+workflow `app-issues.yml`), so `.github/workflows/app-issues.yml` (owner OK 2026-11-26; on demand + 4x a day) runs
+`tools/app_issues_sync.mjs` to copy each report to the `app-issues` branch (`reports/<id>/`) and file a GitHub issue
+labelled `app-report` + `needs-cliff`, with no stored secret. Builders: run that workflow, then read the issues.
 
 ## Phone controls
 
