@@ -179,10 +179,22 @@ function scaleOf(clause, b) {
   return { axis: ax, factor };
 }
 
+// how a surface looks, said as a wish or a complaint ("blacked out", "too dark", "not see-through", "too shiny")
+const CLEAR_RE = /\b(see[- ]?through|translucent|transparent|blacked[- ]?out|too dark|opaque|solid black|can'?t see (?:through|in|inside)|not clear|clearer|lighter tint|less tint)\b/i;
+const DARK_RE = /\b(darker|tint(?:ed)? (?:it|them|more)|more tint|limo|privacy|too (?:clear|light|bright|see[- ]?through|transparent)|black (?:it|them) out)\b/i;
+const MATTE_RE = /\b(matte|satin|less (?:shiny|glossy|reflective)|too (?:shiny|glossy|reflective))\b|\b(?:make|turn)\b[^.,;]{0,40}\bdull(?:er)?\b/i;
+const GLOSS_RE = /\b(glossy|gloss|shinier|shiny|more shine|polished|dull|not shiny|too matte|flat[- ]looking|lifeless)\b/i;
+const LOOK_LIKE_RE = /\b(?:look|looks|looking)\s+(?:just\s+)?like\b|\bsame (?:look|glass|finish|material|colou?r) as\b/i;
+const LOOK_RE = new RegExp([CLEAR_RE, DARK_RE, MATTE_RE, GLOSS_RE, LOOK_LIKE_RE].map(r => r.source).join('|'), 'i');
+const LIKE_RE = /\b(?:just )?(?:like|same as|the same as|to match|matching)\s+(?:the\s+|its\s+|my\s+)?([a-z ]{2,40}?)(?=[,.;!?]|$|\s+(?:and|but|so|then|do|are|is)\b)/i;
+const isGlass = (doc, pt, q) => /glass|window|windshield|windscreen|lens/i.test(doc.json.materials?.[q.material]?.name || '') || /glass|window/i.test(pt.name) || (doc.json.materials?.[q.material]?.pbrMetallicRoughness?.baseColorFactor?.[3] ?? 1) < 1 || doc.json.materials?.[q.material]?.alphaMode === 'BLEND';
+const LOOK_KEYS = m => JSON.stringify([m.alphaMode || 'OPAQUE', (m.pbrMetallicRoughness?.baseColorFactor || [1, 1, 1, 1]).map(v => +v.toFixed(3)), +(m.pbrMetallicRoughness?.roughnessFactor ?? 1).toFixed(3), +(m.pbrMetallicRoughness?.metallicFactor ?? 1).toFixed(3)]);
+
 const INTENTS = [
   ['protect', /\b(keep|leave|don'?t (?:change|touch|move)|do not (?:change|touch|move)|preserve|protect|lock)\b/i],
   ['square', /\b(?:not|isn'?t|aren'?t|never|out of)\s+(?:square|straight|level|even|plumb|upright)\b|\bsquare (?:it |them |that )?(?:up|off)\b|\bmake (?:it |them |the [a-z ]{2,30} )?(?:square|straight|level)\b|\b(straighten|crooked|slanted|skewed|lopsided|tilted|wonky)\b/i],
   ['attach', /\b(?:not|isn'?t|aren'?t|never)\s+(?:attached|connected|touching|joined|mounted|on the (?:car|body|truck|cab))\b|\b(attach|connect|reattach|floating|floats|hovering|hangs? in (?:the )?air|detached|disconnected|loose)\b|\bstick (?:it |them )?(?:to|on)\b|\bmount (?:it |them )?(?:to|on)\b/i],
+  ['look', LOOK_RE],
   ['close_seam', /\b(?:close|repair|seal|fill|fix|patch)\b.{0,75}\b(?:opening|open seam|seam|hole|holes|tears?|torn|split|gaps?)\b/i],
   ['remove', /\b(remove|delete|get rid of|take off|take away)\b/i],
   ['paint', /\b(paint|repaint|recolou?r|colou?r)\b|\b(?:make|turn|change)\b.{0,40}\b(?:to |into )?(?:#[0-9a-f]{6}\b|COLOR)/i],
@@ -199,7 +211,7 @@ const INTENTS = [
 const SIZE = { scale: { small: 0.05, medium: 0.1, large: 0.2 }, chop: { small: 0.06, medium: 0.12, large: 0.2 }, taper: { small: 0.06, medium: 0.12, large: 0.2 }, rake: { small: 0.05, medium: 0.09, large: 0.15 }, round: { small: 0.05, medium: 0.08, large: 0.14 }, move: { small: 0.02, medium: 0.05, large: 0.12 } };
 const SUBJECT_RE = new RegExp("\\s(?=(?:the\\s+|my\\s+|its\\s+|his\\s+)?(?:(?:left|right|driver'?s?|passenger'?s?|front|rear|back|side)\\s+)*(?:" + Object.keys(PART_WORDS).sort((a, b) => b.length - a.length).map(w => w.replace(' ', '\\s+')).join('|') + ")\\s+(?:is|are|isn'?t|aren'?t|looks?|needs?|should|seems?|has|have|keeps?|doesn'?t|don'?t|sticks?|sits?|was|were|hangs?|floats?)\\b)", 'i');
 const acts0 = clause => INTENTS.filter(([k, re]) => re.test(clause)).map(([k]) => k);
-export const CAN_DO = 'resize (wider, taller, longer, a %, or cm/inches), move parts, square up a windshield or window, attach a floating mirror or part, chop or lower a roof, taper boxy sides, slope a back or windshield, round flat tops, blend a part into the body under it, smooth lumps or wrinkles, change paint colour, remove a part, and close an open seam';
+export const CAN_DO = 'make glass see-through or darker, make a finish glossy or matte, resize (wider, taller, longer, a %, or cm/inches), move parts, square up a windshield or window, attach a floating mirror or part, chop or lower a roof, taper boxy sides, slope a back or windshield, round flat tops, blend a part into the body under it, smooth lumps or wrinkles, change paint colour, remove a part, and close an open seam';
 
 export function plan(text, doc) {
   // "too X" means "make it the opposite of X"
@@ -223,6 +235,22 @@ export function plan(text, doc) {
       continue;
     }
     const acts = intents.filter(i => i !== 'protect');
+    if (acts.includes('look')) { // "the windshield is blacked out and not translucent like the side windows"
+      const likeM = clause.match(LIKE_RE), body = likeM ? clause.replace(likeM[0], ' ') : clause;
+      const find = txt => { const n = partsIn(txt, doc); if (n.parts.length) return { parts: n.parts, feats: [] }; const f = n.unknown.map(w => featureOf(w, txt, doc, whole)).filter(Boolean); return f.length ? { parts: [], feats: f } : null; };
+      let tgt = find(body); if (!tgt && /\b(it|its|them|this|that|they)\b/i.test(clause)) tgt = lastFeats ? { parts: [], feats: lastFeats } : lastParts ? { parts: lastParts, feats: [] } : null;
+      const ref = likeM ? find(likeM[1]) : null;
+      const onlyLike = ![CLEAR_RE, DARK_RE, MATTE_RE, GLOSS_RE].some(r => r.test(clause));
+      if (onlyLike && (!ref || /\bcamper|tacked on|stuck on|bolted on|sits? on top|box\b/i.test(clause))) { acts.splice(acts.indexOf('look'), 1); }
+      else {
+      if (!tgt) skipped.push({ text: clause, reason: `I could not tell which part should change its look. Name it, for example “the windshield is too dark”.` });
+      else { steps.push({ op: 'look', clause, label: tgt.parts.length ? tgt.parts.map(p => p.name).join(', ') : tgt.feats.map(f => f.label).join(' and '), parts: tgt.parts.length ? tgt.parts : [...new Set(tgt.feats.flatMap(f => f.parts))], target: tgt, ref, refWords: likeM?.[1] || null }); if (tgt.parts.length) { lastParts = tgt.parts; lastFeats = null; } else { lastFeats = tgt.feats; lastParts = null; } }
+      acts.splice(acts.indexOf('look'), 1);
+      if (acts.includes('paint') && !COLOR_RE.test(clause)) acts.splice(acts.indexOf('paint'), 1); // "the paint is too shiny" is about the finish, not a colour
+      if (!acts.length) continue;
+      }
+      if (!acts.length) { skipped.push({ text: clause, reason: 'I could not tell what change you want here. I can ' + CAN_DO + '.' }); continue; }
+    }
     if (!acts.length) { skipped.push({ text: clause, reason: 'I could not tell what change you want here. I can ' + CAN_DO + '.' }); continue; }
     // a cab or roof that is one skin with the body: work on the body above its belt line
     let cabZone = null;
@@ -290,7 +318,42 @@ export function plan(text, doc) {
   return { steps, skipped, protect, protectNames: [...new Set(protectNames)] };
 }
 
-const LABEL = { square: 'Square up', attach: 'Attach', close_seam: 'Close open seam', remove: 'Remove part', chop: 'Chop / lower the top', taper: 'Taper the sides inward', rake_rear: 'Slope the back', rake_front: 'Slope the front', round: 'Round the top edges', blend: 'Blend into the body', smooth: 'Smooth the surface', scale: 'Resize', move: 'Move', paint: 'Change paint' };
+const LABEL = { look: 'Change the look', square: 'Square up', attach: 'Attach', close_seam: 'Close open seam', remove: 'Remove part', chop: 'Chop / lower the top', taper: 'Taper the sides inward', rake_rear: 'Slope the back', rake_front: 'Slope the front', round: 'Round the top edges', blend: 'Blend into the body', smooth: 'Smooth the surface', scale: 'Resize', move: 'Move', paint: 'Change paint' };
+
+/* Look changes: see-through, darker, glossy, matte, or "like" another part. A complaint ("blacked out") gets the fix it implies. */
+function lookStep(s, doc, ctx, protect, done, notDone) {
+  const tp = s.target.parts.length ? s.target.parts.flatMap(pt => pt.prims.map(q => [pt, q])) : s.target.feats.flatMap(f => (f.items || []).map(it => [it.part, it.prim]));
+  const uniq = [...new Map(tp.map(x => [x[1], x])).values()].filter(([pt]) => !protect.has(pt));
+  if (!uniq.length) { notDone.push({ step: LABEL.look, text: s.clause, reason: s.target.feats.some(f => f.kind === 'region') ? `The ${s.target.feats.map(f => f.name).join(' and ')} is an area of the one-piece body, so its look can only change with the whole body paint. Say “make the body …” to change all of it.` : `You asked me to keep ${s.label} unchanged.` }); return; }
+  const wantsGlass = /\b(glass|window|windows|windshield|windscreen|see[- ]?through|translucent|transparent|tint|tinted|lens|blacked[- ]?out)\b/i.test(s.clause) || uniq.every(([pt, q]) => isGlass(doc, pt, q));
+  let prims = wantsGlass && uniq.some(([pt, q]) => isGlass(doc, pt, q)) ? uniq.filter(([pt, q]) => isGlass(doc, pt, q)) : uniq.filter(([pt, q]) => !isGlass(doc, pt, q));
+  if (!prims.length) prims = uniq;
+  const glass = prims.some(([pt, q]) => isGlass(doc, pt, q)), mats = doc.json.materials || [];
+  // the reference look ("like the side windows")
+  let refMat = null, refName = s.refWords, same = false;
+  if (s.ref) { const rp = s.ref.parts.length ? s.ref.parts.flatMap(pt => pt.prims.map(q => [pt, q])) : s.ref.feats.flatMap(f => (f.items || []).map(it => [it.part, it.prim])); const pick = rp.find(([pt, q]) => isGlass(doc, pt, q) === glass) || rp[0];
+    if (pick && pick[1].material != null) { refMat = mats[pick[1].material]; same = prims.every(([, q]) => q.material != null && LOOK_KEYS(mats[q.material]) === LOOK_KEYS(refMat)); } }
+  const label = s.target.parts.length ? [...new Set(prims.map(([pt]) => pt.name))].join(', ') : s.label;
+  let kind = CLEAR_RE.test(s.clause) ? 'clear' : DARK_RE.test(s.clause) ? 'dark' : MATTE_RE.test(s.clause) ? 'matte' : GLOSS_RE.test(s.clause) ? 'gloss' : null;
+  if (refMat && !same) kind = 'copy';
+  if (!kind && same) { notDone.push({ step: LABEL.look, text: s.clause, reason: `Not changed: ${label} already uses the same material as ${refName} (same colour, see-through amount and shine). If it still looks different, say how, for example “make the windshield see-through”.` }); return; }
+  if (!kind) { notDone.push({ step: LABEL.look, text: s.clause, reason: 'Say how it should look: see-through, darker, glossier or more matte, or “like” another part.' }); return; }
+  const pct = v => Math.round(v * 100) + '%';
+  const apply = (m, was) => { const pbr = m.pbrMetallicRoughness, c = pbr.baseColorFactor || [1, 1, 1, 1], a0 = c[3] ?? 1;
+    if (kind === 'copy') { const r = refMat.pbrMetallicRoughness || {}; pbr.baseColorFactor = (r.baseColorFactor || [1, 1, 1, 1]).slice(); if (r.roughnessFactor != null) pbr.roughnessFactor = r.roughnessFactor; if (r.metallicFactor != null) pbr.metallicFactor = r.metallicFactor; if (refMat.alphaMode) m.alphaMode = refMat.alphaMode; else delete m.alphaMode; if (refMat.doubleSided) m.doubleSided = true; return `${was} now looks the same as ${refName} (colour, see-through amount and shine copied)`; }
+    if (kind === 'clear' && glass) { const a = Math.min(a0, 0.32), light = c.slice(0, 3).map(v => Math.max(v, 0.1)); pbr.baseColorFactor = [...light, a]; m.alphaMode = 'BLEND'; m.doubleSided = true; pbr.roughnessFactor = Math.min(pbr.roughnessFactor ?? 0.05, 0.05); pbr.metallicFactor = 0; return `${was} is now see-through: light tint, about ${pct(1 - a)} of the light passes through (was ${pct(1 - a0)})`; }
+    if (kind === 'dark' && glass) { const a = Math.max(a0 < 1 ? a0 + 0.25 : 0.7, 0.6); pbr.baseColorFactor = [...c.slice(0, 3).map(v => v * 0.5), Math.min(0.9, a)]; m.alphaMode = 'BLEND'; m.doubleSided = true; return `${was} is now darker tinted: about ${pct(1 - Math.min(0.9, a))} of the light passes through`; }
+    if (kind === 'clear') { pbr.baseColorFactor = [...c.slice(0, 3).map(v => Math.min(1, v * 1.8 + 0.02)), a0]; return `${was} is now lighter (colour about 1.8× brighter)`; }
+    if (kind === 'dark') { pbr.baseColorFactor = [...c.slice(0, 3).map(v => v * 0.55), a0]; return `${was} is now darker (colour about half as bright)`; }
+    const r0 = pbr.roughnessFactor ?? 1;
+    if (kind === 'matte') { pbr.roughnessFactor = Math.max(r0, 0.6); return `${was} is now matte (roughness ${r0.toFixed(2)} → ${pbr.roughnessFactor.toFixed(2)})`; }
+    pbr.roughnessFactor = Math.max(0.04, Math.min(r0, 0.25) * 0.5); return `${was} is now glossier (roughness ${r0.toFixed(2)} → ${pbr.roughnessFactor.toFixed(2)})`; };
+  const shared = s.target.feats.length && !s.target.parts.length ? [...new Set(prims.flatMap(([, q]) => doc.parts.filter(pt => pt.prims.includes(q)).map(pt => pt.name)))] : [];
+  let result = OPS.look(ctx, { prims, apply, name: kind });
+  if (same && refMat) result += `. ${refName[0].toUpperCase() + refName.slice(1)} use the same glass as ${label}, so copying them would change nothing (they only look lighter from some angles), so I did what you described instead`;
+  if (shared.length) result += `. Note: on this model the ${s.target.feats.map(f => f.name).join(' and ')} ${s.target.feats.length > 1 || /s$/.test(s.target.feats[0].name) ? 'are' : 'is'} one piece of the ${shared.join(', ')} glass, together with the other windows in it, so they changed too`;
+  done.push({ step: LABEL.look, target: label, result, clause: s.clause });
+}
 
 /* Steps on things found by shape (windshield pane, mirror pieces, an area of a one-piece body). */
 function featureStep(s, doc, ctx, protect, done, notDone) {
@@ -340,6 +403,7 @@ export async function runEdit(source, text, { seamRepair } = {}) {
   const ctx = { doc, protect, paintable: mi => { const m = doc.json.materials?.[mi]; return m && !PROTECTED_MATS.test(m.name || ''); } };
   for (const s of steps) {
     if (s.op === 'close_seam') { (seamNote?.ok ? done : notDone).push(seamNote?.ok ? { step: LABEL.close_seam, target: 'model', result: seamNote.text } : { step: LABEL.close_seam, text: s.clause, reason: seamNote?.text || 'No seam found.' }); continue; }
+    if (s.op === 'look') { lookStep(s, doc, ctx, protect, done, notDone); continue; }
     if (s.features) { featureStep(s, doc, ctx, protect, done, notDone); continue; }
     if (s.op === 'attach') { // a named part that floats: bring it onto what is next to it
       const parts = s.parts.filter(p => !protect.has(p) && !p.removed), all = bbox(doc.parts.filter(p => !p.removed));

@@ -91,3 +91,20 @@ test('v3 hot rod has its own windshield_glass and mirror parts: the same words f
   assert.match(r.notDone[0].reason, /windshield glass sides already run straight up and down/);
   assert.match(r.notDone[1].reason, /mirror already sits on/);
 });
+
+test('look complaints: "Windshield is blacked out and not translucent like the side windows" (Edgar, v3 and v2)', async () => {
+  for (const f of ['ccc_hotrod_v3.glb', 'ccc_hotrod_v2.glb']) {
+    const src = await readFile(new URL('./public/models/data/' + f, import.meta.url));
+    const r = await runEdit(src, 'Windshield is blacked out and not translucent like the side windows', opts);
+    assert.deepEqual(steps(r), ['Change the look'], f); assert.equal(r.notDone.length, 0, f);
+    assert.match(r.done[0].result, /see-through.*68% of the light passes through/, f);
+    const d = await readGLB(Buffer.from(r.bytes)), ws = f.includes('v3') ? d.parts.find(p => p.name === 'windshield_glass').prims[0] : d.parts.find(p => p.name === 'body_shell').prims.find(q => /glass/.test(d.json.materials[q.material].name));
+    const m = d.json.materials[ws.material]; assert.equal(m.alphaMode, 'BLEND'); assert.ok(m.pbrMetallicRoughness.baseColorFactor[3] < 0.5);
+    if (f.includes('v3')) assert.equal(d.json.materials[d.parts.find(p => p.name === 'body_shell').prims.find(q => /^glass$/.test(d.json.materials[q.material].name)).material].alphaMode, undefined, 'side windows keep their own look');
+  }
+  const src = await readFile(new URL('./public/models/data/ccc_hotrod_v3.glb', import.meta.url));
+  let r = await runEdit(src, 'the body paint is too shiny', opts); assert.match(r.done[0].result, /paint_body is now matte/); assert.equal(r.notDone.length, 0);
+  r = await runEdit(src, 'make the grille dull', opts); assert.match(r.done[0].result, /now matte/);
+  r = await runEdit(src, 'windshield is too clear', opts); assert.match(r.done[0].result, /darker tinted/);
+  r = await runEdit(src, 'the windshield should look like the side windows', opts); assert.match(r.notDone[0].reason, /already uses the same material/);
+});
