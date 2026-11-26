@@ -157,10 +157,102 @@ const smoothstep = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
 /* Apply a world-space field f(x,y,z) -> [x,y,z] to every vertex of the given parts. */
 function field(parts, f) { for (const pt of parts) { pt.changed = true; for (const p of pt.prims) { if (!p.fields) p.fields = []; p.fields.push(f); const P = p.pos; for (let i = 0; i < P.length; i += 3) { const r = f(P[i], P[i + 1], P[i + 2]); P[i] = r[0]; P[i + 1] = r[1]; P[i + 2] = r[2]; } } } }
 
+/* Separate connected pieces of one primitive (welded by position), with their boxes. */
+export function islandsOf(prim) {
+  const t = topology(prim, 'pos'), groups = new Map(), find = x => { while (t.par[x] !== x) x = t.par[x]; return x; };
+  for (let v = 0; v < t.map.length; v++) { const r = find(t.map[v]); (groups.get(r) || groups.set(r, []).get(r)).push(v); }
+  return [...groups.values()].map(vs => { const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity]; for (const v of vs) for (let c = 0; c < 3; c++) { mn[c] = Math.min(mn[c], prim.pos[v * 3 + c]); mx[c] = Math.max(mx[c], prim.pos[v * 3 + c]); } return { verts: vs, box: { min: mn, max: mx, size: mx.map((v, c) => v - mn[c]), center: mx.map((v, c) => (v + mn[c]) / 2) } }; });
+}
+/* Move only some vertices of a primitive (a piece inside a bigger mesh). f gets and returns world positions. */
+function moveVerts(pt, prim, verts, f) { pt.changed = true; prim.resmooth = true; const P = prim.pos; for (const v of verts) { const r = f(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]); P[v * 3] = r[0]; P[v * 3 + 1] = r[1]; P[v * 3 + 2] = r[2]; } }
+function triN(P, i, j, k) { i *= 3; j *= 3; k *= 3; const ux = P[j] - P[i], uy = P[j + 1] - P[i + 1], uz = P[j + 2] - P[i + 2], vx = P[k] - P[i], vy = P[k + 1] - P[i + 1], vz = P[k + 2] - P[i + 2], n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx], l = Math.hypot(...n) || 1; return n.map(v => v / l); }
+function fitLine(xs, ys) { const n = xs.length, mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n; let sxx = 0, sxy = 0; for (let i = 0; i < n; i++) { sxx += (xs[i] - mx) ** 2; sxy += (xs[i] - mx) * (ys[i] - my); } const b = sxx ? sxy / sxx : 0; return y => my + b * (y - mx); }
+
 /* ---------- operations ---------- */
 // Each returns a plain-English sentence of what was done, with measured numbers.
 const cm = m => (m * 100).toFixed(1).replace(/\.0$/, '') + ' cm';
 export const OPS = {
+  square(ctx, { glass, parts, name }) { // make a window's side edges straight up and down; the frame round it follows, the outside skin stays put
+    const { prim, verts } = glass, P = prim.pos, b = glass.box, y0 = b.min[1], y1 = b.max[1], H = y1 - y0;
+    if (H < 0.03) fail(`The ${name} is too short to square up.`);
+    const bins = 12, ys = [], ls = [], rs = [], zs = [];
+    for (let k = 1; k < bins - 1; k++) { const lo = y0 + H * k / bins, hi = y0 + H * (k + 1) / bins; let l = Infinity, r = -Infinity, zsum = 0, n = 0;
+      for (const v of verts) { const y = P[v * 3 + 1]; if (y < lo || y >= hi) continue; l = Math.min(l, P[v * 3]); r = Math.max(r, P[v * 3]); zsum += P[v * 3 + 2]; n++; }
+      if (n) { ys.push((lo + hi) / 2); ls.push(l); rs.push(r); zs.push(zsum / n); } }
+    if (ys.length < 4) fail(`I could not read the outline of the ${name}.`);
+    const L = fitLine(ys, ls), R = fitLine(ys, rs), Z = fitLine(ys, zs), XL = L(y1), XR = R(y1); // the top edge stays: it meets the curved roof, the lower edge meets the flatter cowl
+    const lean = Math.max(Math.abs(L(y1) - L(y0)), Math.abs(R(y1) - R(y0)));
+    if (lean < 0.01) fail(`The ${name} sides already run straight up and down (they lean ${cm(lean)}), so there was nothing to square.`);
+    // the window's facing direction
+    let ng = [0, 0, 0]; { const seen = new Set(verts); for (let t = 0; t < prim.idx.length; t += 3) { const i = prim.idx[t], j = prim.idx[t + 1], k = prim.idx[t + 2]; if (!seen.has(i)) continue; const n = triN(P, i, j, k); if (n[2] > 0) { n[0] = -n[0]; n[1] = -n[1]; n[2] = -n[2]; } ng = ng.map((v, c) => v + n[c]); } const l = Math.hypot(...ng) || 1; ng = ng.map(v => v / l); }
+    const inZone = (x, y, z) => { const yc = Math.max(y0, Math.min(y1, y)); return Math.abs(y - yc) <= 0.05 && Math.abs(z - Z(yc)) <= 0.1; };
+    const mapX = (x, y, ol, or) => { const yc = Math.max(y0, Math.min(y1, y)), l = L(yc), r = R(yc); ol = Math.min(ol, l - 0.01, XL - 0.01); or = Math.max(or, r + 0.01, XR + 0.01);
+      if (x >= l && x <= r) return XL + (x - l) * (XR - XL) / (r - l); if (x > ol && x < l) return ol + (x - ol) * (XL - ol) / (l - ol); if (x > r && x < or) return or + (x - or) * (XR - or) / (r - or); return x; };
+    const touched = new Set();
+    // the frame: the surface of the window's own part that faces the same way as the glass, plus the lip of the opening; the weight fades out over a few rings so nothing creases
+    const host = glass.part, step = 0.01, nb = Math.ceil((H + 0.1) / step) + 1, yb = y => Math.max(0, Math.min(nb - 1, Math.round((y - (y0 - 0.05)) / step)));
+    const OL = new Array(nb).fill(Infinity), OR = new Array(nb).fill(-Infinity), plan = [];
+    for (const q of host.prims) {
+      const { map, n } = weld(q, 'pos'), Q = q.pos, core = new Uint8Array(n), any = new Uint8Array(n), pos = new Float64Array(n * 3), nbr = Array.from({ length: n }, () => []);
+      for (let v = 0; v < map.length; v++) for (let c = 0; c < 3; c++) pos[map[v] * 3 + c] = Q[v * 3 + c];
+      for (let t = 0; t < q.idx.length; t += 3) { const ids = [q.idx[t], q.idx[t + 1], q.idx[t + 2]], w = ids.map(i => map[i]), nf = triN(Q, ...ids), front = Math.abs(nf[0] * ng[0] + nf[1] * ng[1] + nf[2] * ng[2]) > 0.7;
+        for (let e = 0; e < 3; e++) { nbr[w[e]].push(w[(e + 1) % 3], w[(e + 2) % 3]); if (front) any[w[e]] = 1; } }
+      for (let v = 0; v < n; v++) { const x = pos[v * 3], y = pos[v * 3 + 1], z = pos[v * 3 + 2]; if (!inZone(x, y, z)) continue; const yc = Math.max(y0, Math.min(y1, y));
+        const lip = y >= y0 - 0.015 && y <= y1 + 0.015 && x >= L(yc) - 0.015 && x <= R(yc) + 0.015;
+        if (q === prim || any[v] || lip) { core[v] = 1; if (any[v] && !lip) { const k = yb(y); OL[k] = Math.min(OL[k], x); OR[k] = Math.max(OR[k], x); } } }
+      plan.push({ q, map, n, core, pos, nbr });
+    }
+    const fill = (A, d) => { let last = null; for (let k = 0; k < nb; k++) { if (Number.isFinite(A[k])) last = A[k]; else A[k] = last; } last = null; for (let k = nb - 1; k >= 0; k--) { if (A[k] != null && Number.isFinite(A[k])) last = A[k]; else A[k] = last; } for (let k = 0; k < nb; k++) if (A[k] == null) A[k] = d; };
+    fill(OL, Math.min(XL, L(y0), L(y1)) - 0.1); fill(OR, Math.max(XR, R(y0), R(y1)) + 0.1);
+    for (const { q, map, n, core, pos, nbr } of plan) {
+      const wy = v => { const y = pos[v * 3 + 1]; return 1 - smoothstep((y < y0 ? y0 - y : y > y1 ? y - y1 : 0) / 0.035); };
+      let w = Float64Array.from(core, (c, v) => c ? wy(v) : 0);
+      for (let it = 0; it < 6; it++) { const w2 = w.slice(); for (let v = 0; v < n; v++) { if ((core[v] && (q === prim || wy(v) === 1)) || !nbr[v].length) continue; let s2 = 0; for (const u of nbr[v]) s2 += w[u]; w2[v] = s2 / nbr[v].length; } w = w2; }
+      const nx = new Float64Array(n); let moved = false;
+      for (let v = 0; v < n; v++) { const x = pos[v * 3], y = pos[v * 3 + 1], k = yb(y); nx[v] = w[v] > 1e-4 ? x + w[v] * (mapX(x, y, OL[k] + 0.003, OR[k] - 0.003) - x) : x; if (Math.abs(nx[v] - x) > 1e-7) moved = true; }
+      if (!moved) continue;
+      host.changed = true; q.resmooth = true; touched.add(host);
+      for (let v = 0; v < map.length; v++) q.pos[v * 3] = nx[map[v]];
+    }
+    // trim on other parts lying on the frame or the glass follows it
+    for (const pt of parts) { if (pt === host) continue; for (const q of pt.prims) { const Q = q.pos; const vs = []; for (let i = 0; i < Q.length; i += 3) { const y = Q[i + 1], yc = Math.max(y0, Math.min(y1, y)); if (y >= y0 - 0.01 && y <= y1 + 0.01 && Math.abs(Q[i + 2] - Z(yc)) < 0.03 && Q[i] > OL[yb(y)] && Q[i] < OR[yb(y)]) vs.push(i / 3); }
+      if (vs.length) { moveVerts(pt, q, vs, (x, y, z) => [mapX(x, y, OL[yb(y)] + 0.003, OR[yb(y)] - 0.003), y, z]); touched.add(pt); } } }
+    return { touched: [...touched], text: `${name} sides now run straight up and down: glass width at the bottom ${cm(R(y0) - L(y0))} → ${cm(XR - XL)}, at the top ${cm(R(y1) - L(y1))} → ${cm(XR - XL)}; the frame round it moved with it and the outside of the body stayed where it was` };
+  },
+  attach(ctx, { clusters, surface }) { // bring floating pieces onto the surface next to them; a piece with an arm gets its arm lengthened, otherwise the piece moves
+    const out = [];
+    for (const cl of clusters) {
+      const ax = cl.axis, dir = cl.dir; // move along axis ax in direction dir (+1/-1) to reach the surface
+      const items = cl.items, inner = it => { let e = -Infinity; for (const v of it.verts) e = Math.max(e, dir * it.prim.pos[v * 3 + ax]); return e; };
+      const arm = items.reduce((a, b) => inner(b) > inner(a) ? b : a), tip = inner(arm), P = arm.prim.pos;
+      const foot = { min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity] };
+      for (const v of arm.verts) if (dir * P[v * 3 + ax] >= tip - 0.01) for (let c = 0; c < 3; c++) { foot.min[c] = Math.min(foot.min[c], P[v * 3 + c]); foot.max[c] = Math.max(foot.max[c], P[v * 3 + c]); }
+      let surf = Infinity, host = null; const pad = 0.025, mine = new Set(items.map(it => it.prim));
+      // the surface is the first one met going from the tip in the move direction
+      for (const pt of surface) for (const q of pt.prims) { if (mine.has(q)) continue; const Q = q.pos; for (let i = 0; i < Q.length; i += 3) {
+        if ([0, 1, 2].some(c => c !== ax && (Q[i + c] < foot.min[c] - pad || Q[i + c] > foot.max[c] + pad))) continue;
+        const s = dir * Q[i + ax]; if (s >= tip - 0.002 && s < surf) { surf = s; host = pt; } } }
+      if (!host || surf - tip > 0.3) { out.push({ name: cl.name, done: false, why: `there is no surface within 30 cm of the ${cl.name} to attach it to` }); continue; }
+      const gap = surf - tip;
+      if (gap <= 0.003) { out.push({ name: cl.name, done: false, why: `the ${cl.name} already touches ${host.name} (gap ${(gap * 1000).toFixed(0)} mm)` }); continue; }
+      const d = gap + 0.001;
+      if (items.length > 1) { // lengthen the arm: its outer end stays on the piece it holds, its inner end reaches the surface
+        let lo = Infinity; for (const v of arm.verts) lo = Math.min(lo, dir * P[v * 3 + ax]);
+        moveVerts(arm.part, arm.prim, arm.verts, (x, y, z) => { const p = [x, y, z], t = Math.max(0, Math.min(1, (dir * p[ax] - lo) / ((tip - lo) || 1))); p[ax] += dir * d * t; return p; });
+        out.push({ name: cl.name, done: true, text: `${cl.name}: arm lengthened ${cm(d)} so it now meets ${host.name}; the ${cl.name} head stayed where it was`, host });
+      } else {
+        moveVerts(arm.part, arm.prim, arm.verts, (x, y, z) => { const p = [x, y, z]; p[ax] += dir * d; return p; });
+        out.push({ name: cl.name, done: true, text: `${cl.name}: moved ${cm(d)} so it now sits on ${host.name}`, host });
+      }
+    }
+    return out;
+  },
+  moveIslands(ctx, { items, delta }) { for (const it of items) moveVerts(it.part, it.prim, it.verts, (x, y, z) => [x + delta[0], y + delta[1], z + delta[2]]); return OPS.move.describe(delta); },
+  scaleIslands(ctx, { items, factor, axis }) {
+    const ax = axis == null ? [0, 1, 2] : [axis];
+    for (const it of items) { const c = it.box.center; moveVerts(it.part, it.prim, it.verts, (x, y, z) => { const p = [x, y, z]; for (const a of ax) p[a] = c[a] + (p[a] - c[a]) * factor; return p; }); }
+    return `${items.length} piece${items.length > 1 ? 's' : ''} resized by ${Math.round((factor - 1) * 100)}% about ${items.length > 1 ? 'their' : 'its'} own centre`;
+  },
   scale(ctx, { parts, axis, factor, anchor }) {
     if (parts.length === 1 && parts[0].prims.length === 1) { // one mesh holding separate pieces far apart (a pair of lamps): each piece grows on its own
       const p = parts[0].prims[0], t = topology(p, 'pos'), groups = new Map();
@@ -204,8 +296,7 @@ export const OPS = {
   move(ctx, { parts, delta }) {
     const f = (x, y, z) => [x + delta[0], y + delta[1], z + delta[2]]; f.affine = true;
     field(parts, f);
-    const d = []; if (delta[1]) d.push((delta[1] > 0 ? 'up ' : 'down ') + cm(Math.abs(delta[1]))); if (delta[2]) d.push((delta[2] < 0 ? 'forward ' : 'back ') + cm(Math.abs(delta[2]))); if (delta[0]) d.push((delta[0] < 0 ? 'left ' : 'right ') + cm(Math.abs(delta[0])));
-    return 'moved ' + d.join(', ');
+    return OPS.move.describe(delta);
   },
   chop(ctx, { parts, amount, meters, region }) { // lower the top; the lowest fifth (where it meets the body) stays exactly where it is
     const b = region || bbox(parts), y0 = b.min[1], H = b.size[1], yb = y0 + 0.2 * H, drop = meters ?? amount * H, f = 1 - drop / (b.max[1] - yb);
@@ -254,7 +345,7 @@ export const OPS = {
         for (let t = 0; t < idx.length; t += 3) for (let e = 0; e < 3; e++) { const a = map[idx[t + e]], c = map[idx[t + (e + 1) % 3]]; if (a === c) continue; nb[a].add(c); nb[c].add(a); const key = a < c ? a * 4294967296 + c : c * 4294967296 + a; edgeCount.set(key, (edgeCount.get(key) || 0) + 1); }
         const fixed = new Uint8Array(n); for (const [key, c] of edgeCount) if (c !== 2) { fixed[Math.floor(key / 4294967296)] = 1; fixed[key % 4294967296] = 1; }
         if (p.nor) { const first = new Int32Array(n).fill(-1); for (let v = 0; v < map.length; v++) { const w = map[v]; if (first[w] < 0) first[w] = v; else { const u = first[w]; if (p.nor[u * 3] * p.nor[v * 3] + p.nor[u * 3 + 1] * p.nor[v * 3 + 1] + p.nor[u * 3 + 2] * p.nor[v * 3 + 2] < 0.87) fixed[w] = 1; } } } // hard edges (split normals over 30°) are design lines: keep them
-        const cap = Math.max(...bbox([pt]).size) * 0.01;
+        const cap = Math.min(Math.max(...bbox([pt]).size), region ? Math.max(...region.max.map((v, c) => v - region.min[c])) : Infinity) * 0.01; // an area edit stays small next to the area
         const X = new Float64Array(n * 3); for (let v = 0; v < map.length; v++) for (let c = 0; c < 3; c++) X[map[v] * 3 + c] = p.pos[v * 3 + c];
         const inRegion = new Uint8Array(n).fill(1);
         if (region) for (let v = 0; v < n; v++) inRegion[v] = X[v * 3] >= region.min[0] && X[v * 3] <= region.max[0] && X[v * 3 + 1] >= region.min[1] && X[v * 3 + 1] <= region.max[1] && X[v * 3 + 2] >= region.min[2] && X[v * 3 + 2] <= region.max[2] ? 1 : 0;
@@ -294,6 +385,8 @@ export const OPS = {
     return 'removed from the copy (still in the original)';
   },
 };
+
+OPS.move.describe = delta => { const d = []; if (delta[1]) d.push((delta[1] > 0 ? 'up ' : 'down ') + cm(Math.abs(delta[1]))); if (delta[2]) d.push((delta[2] < 0 ? 'forward ' : 'back ') + cm(Math.abs(delta[2]))); if (delta[0]) d.push((delta[0] < 0 ? 'left ' : 'right ') + cm(Math.abs(delta[0]))); return 'moved ' + d.join(', '); };
 
 /* ---------- checks ---------- */
 function triGrid(prims, box, cell) {
