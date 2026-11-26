@@ -527,7 +527,7 @@ async function load(id,preview=null){
   let tris=0;for(const p of parts)tris+=(p.geometry.index?p.geometry.index.count:p.geometry.attributes.position.count)/3;
   st.textContent=`${title}${preview?' (edited copy)':''} · ${Object.keys(groups).length} parts · ${Math.round(tris).toLocaleString()} triangles`;
   /* small objects (e.g. a mug): scale the truck-sized camera presets to the model */
-  {const sz=box.getSize(new THREE.Vector3());const k=Math.min(1,Math.max(sz.x,sz.y,sz.z)/6.5*2.5);if(Math.abs(k-FITK)>1e-3||!loadedOnce){FITK=k;cam.near=Math.max(0.0005,0.05*k);cam.updateProjectionMatrix();ctl.minDistance=0.02*k;view('front34');loadedOnce=true;}}
+  {const sz=box.getSize(new THREE.Vector3());const md=Math.max(sz.x,sz.y,sz.z),k=md>12?md/9:Math.min(1,md/6.5*2.5); /* scenery kits (rows of trees, rocks, signs) are wider than a truck: step the cameras back */if(Math.abs(k-FITK)>1e-3||!loadedOnce){FITK=k;cam.near=Math.max(0.0005,0.05*k);cam.far=Math.max(200,k*60);cam.updateProjectionMatrix();ctl.minDistance=0.02*k;view('front34');loadedOnce=true;}}
   const _sv=document.getElementById('seamv');if(truckOnly(id)&&_sv&&_sv.value&&!preview)seamView(_sv.value);
   if((/^(mug_|teacup_|dress_|pink_)/.test(id)||id.startsWith('lib:'))&&mode==='clay')document.getElementById('mats').click(); /* objects open in their real materials */
     activeId=id;partControls.inert=!!preview;
@@ -629,7 +629,7 @@ else {
   if(chosen&&![...picker.options].some(o=>!o.disabled&&o.value===chosen)){
     picker.selectedIndex=-1;st.textContent='That model is unavailable in Workbench. Select a different model above.';
   }else{
-    picker.value=chosen||'candidate_c15';load(picker.value);
+    picker.value=chosen||'candidate_c15';const reqView=new URLSearchParams(location.search).get('view');Promise.resolve(load(picker.value)).then(()=>{if(reqView&&['front34','side','front','rear','top'].includes(reqView))view(reqView);}); /* ?view=side etc. opens that view */
   }
 }
 </script>

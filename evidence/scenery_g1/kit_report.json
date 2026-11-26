@@ -1,0 +1,726 @@
+{
+ "scn_trees": {
+  "bytes": 1627148,
+  "variants": [
+   [
+    "oak_a",
+    {
+     "height": 8.46,
+     "trunk_r": 0.48,
+     "crown_r": 4.62,
+     "family": "broadleaf",
+     "species": "oak",
+     "lod_tris": [
+      1142,
+      275
+     ],
+     "leaf_scale": 2.0,
+     "atlas_tile": 2,
+     "options": {
+      "summer": [
+       4156972,
+       4880946,
+       3564074
+      ],
+      "autumn": [
+       10119716,
+       11039786,
+       8280610
+      ]
+     }
+    }
+   ],
+   [
+    "oak_b",
+    {
+     "height": 8.34,
+     "trunk_r": 0.48,
+     "crown_r": 4.62,
+     "family": "broadleaf",
+     "species": "oak",
+     "lod_tris": [
+      1142,
+      275
+     ],
+     "leaf_scale": 2.0,
+     "atlas_tile": 2,
+     "options": {
+      "summer": [
+       4156972,
+       4880946,
+       3564074
+      ],
+      "autumn": [
+       10119716,
+       11039786,
+       8280610
+      ]
+     }
+    }
+   ],
+   [
+    "maple_a",
+    {
+     "height": 9.55,
+     "trunk_r": 0.51,
+     "crown_r": 4.62,
+     "family": "broadleaf",
+     "species": "maple",
+     "lod_tris": [
+      1142,
+      275
+     ],
+     "leaf_scale": 2.0,
+     "atlas_tile": 2,
+     "options": {
+      "summer": [
+       3961904,
+       4620342,
+       3500588
+      ],
+      "autumn": [
+       12600348,
+       13658154,
+       11024922
+      ]
+     }
+    }
+   ],
+   [
+    "maple_b",
+    {
+     "height": 9.41,
+     "trunk_r": 0.51,
+     "crown_r": 4.62,
+     "family": "broadleaf",
+     "species": "maple",
+     "lod_tris": [
+      1142,
+      275
+     ],
+     "leaf_scale": 2.0,
+     "atlas_tile": 2,
+     "options": {
+      "summer": [
+       3961904,
+       4620342,
+       3500588
+      ],
+      "autumn": [
+       12600348,
+       13658154,
+       11024922
+      ]
+     }
+    }
+   ],
+   [
+    "cottonwood_a",
+    {
+     "height": 12.55,
+     "trunk_r": 0.6,
+     "crown_r": 5.28,
+     "family": "broadleaf",
+     "species": "cottonwood",
+     "lod_tris": [
+      940,
+      223
+     ],
+     "leaf_scale": 2.0,
+     "atlas_tile": 2,
+     "options": {
+      "summer": [
+       5536814,
+       6457396,
+       4878384
+      ],
+      "autumn": [
+       13148208,
+       13938752,
+       11569706
+      ]
+     }
+    }
+   ],
+   [
+    "cottonwood_b",
+    {
+     "height": 12.41,
+     "trunk_r": 0.59,
+     "crown_r": 5.28,
+     "family": "broadleaf",
+     "species": "cottonwood",
+     "lod_tris": [
+      940,
+      223
+     ],
+     "leaf_scale": 2.0,
+     "atlas_tile": 2,
+     "options": {
+      "summer": [
+       5536814,
+       6457396,
+       4878384
+      ],
+      "autumn": [
+       13148208,
+       13938752,
+       11569706
+      ]
+     }
+    }
+   ],
+   [
+    "birch_a",
+    {
+     "height": 9.55,
+     "trunk_r": 0.51,
+     "crown_r": 3.3,
+     "family": "broadleaf",
+     "species": "birch",
+     "lod_tris": [
+      940,
+      223
+     ],
+     "leaf_scale": 2.0,
+     "atlas_tile": 2,
+     "options": {
+      "summer": [
+       6261818,
+       7116864,
+       5602868
+      ],
+      "autumn": [
+       14200884,
+       14729288,
+       12884524
+      ]
+     }
+    }
+   ],
+   [
+    "birch_b",
+    {
+     "height": 9.41,
+     "trunk_r": 0.51,
+     "crown_r": 3.3,
+     "family": "broadleaf",
+     "species": "birch",
+     "lod_tris": [
+      940,
+      223
+     ],
+     "leaf_scale": 2.0,
+     "atlas_tile": 2,
+     "options": {
+      "summer": [
+       6261818,
+       7116864,
+       5602868
+      ],
+      "autumn": [
+       14200884,
+       14729288,
+       12884524
+      ]
+     }
+    }
+   ],
+   [
+    "fir_a",
+    {
+     "height": 13.31,
+     "trunk_r": 0.33,
+     "crown_r": 3.58,
+     "family": "conifer",
+     "species": "fir",
+     "lod_tris": [
+      334,
+      129
+     ],
+     "leaf_scale": 2.0,
+     "atlas_tile": 1
+    }
+   ],
+   [
+    "fir_b",
+    {
+     "height": 14.8,
+     "trunk_r": 0.36,
+     "crown_r": 3.94,
+     "family": "conifer",
+     "species": "fir",
+     "lod_tris": [
+      334,
+      129
+     ],
+     "leaf_scale": 2.0,
+     "atlas_tile": 1
+    }
+   ],
+   [
+    "spruce_a",
+    {
+     "height": 15.31,
+     "trunk_r": 0.38,
+     "crown_r": 3.6,
+     "family": "conifer",
+     "species": "spruce",
+     "lod_tris": [
+      358,
+      145
+     ],
+     "leaf_scale": 2.0,
+     "atlas_tile": 1
+    }
+   ],
+   [
+    "spruce_b",
+    {
+     "height": 16.8,
+     "trunk_r": 0.41,
+     "crown_r": 3.92,
+     "family": "conifer",
+     "species": "spruce",
+     "lod_tris": [
+      358,
+      145
+     ],
+     "leaf_scale": 2.0,
+     "atlas_tile": 1
+    }
+   ],
+   [
+    "pine_a",
+    {
+     "height": 14.31,
+     "trunk_r": 0.35,
+     "crown_r": 3.6,
+     "family": "conifer",
+     "species": "pine",
+     "lod_tris": [
+      238,
+      113
+     ],
+     "leaf_scale": 2.0,
+     "atlas_tile": 1
+    }
+   ],
+   [
+    "pine_b",
+    {
+     "height": 15.8,
+     "trunk_r": 0.39,
+     "crown_r": 3.95,
+     "family": "conifer",
+     "species": "pine",
+     "lod_tris": [
+      238,
+      113
+     ],
+     "leaf_scale": 2.0,
+     "atlas_tile": 1
+    }
+   ],
+   [
+    "fir_snow_a",
+    {
+     "height": 12.65,
+     "trunk_r": 0.31,
+     "crown_r": 3.32,
+     "family": "conifer",
+     "species": "fir_snow",
+     "lod_tris": [
+      334,
+      129
+     ],
+     "leaf_scale": 2.0,
+     "atlas_tile": 1
+    }
+   ],
+   [
+    "fir_snow_b",
+    {
+     "height": 13.84,
+     "trunk_r": 0.34,
+     "crown_r": 3.6,
+     "family": "conifer",
+     "species": "fir_snow",
+     "lod_tris": [
+      334,
+      129
+     ],
+     "leaf_scale": 2.0,
+     "atlas_tile": 1
+    }
+   ]
+  ]
+ },
+ "scn_rocks": {
+  "bytes": 745940,
+  "variants": [
+   [
+    "round",
+    {
+     "size": [
+      3.42,
+      2.09,
+      3.07
+     ],
+     "material": "granite",
+     "family": "rock",
+     "shape": "round",
+     "lod_tris": [
+      320,
+      80
+     ],
+     "options": [
+      "granite",
+      "sandstone",
+      "basalt",
+      "snowcap",
+      "mossy"
+     ]
+    }
+   ],
+   [
+    "slab",
+    {
+     "size": [
+      5.5,
+      1.34,
+      4.09
+     ],
+     "material": "granite",
+     "family": "rock",
+     "shape": "slab",
+     "lod_tris": [
+      320,
+      80
+     ],
+     "options": [
+      "granite",
+      "sandstone",
+      "basalt",
+      "snowcap",
+      "mossy"
+     ]
+    }
+   ],
+   [
+    "standing",
+    {
+     "size": [
+      2.13,
+      4.51,
+      1.95
+     ],
+     "material": "granite",
+     "family": "rock",
+     "shape": "standing",
+     "lod_tris": [
+      320,
+      80
+     ],
+     "options": [
+      "granite",
+      "sandstone",
+      "basalt",
+      "snowcap",
+      "mossy"
+     ]
+    }
+   ],
+   [
+    "outcrop",
+    {
+     "size": [
+      9.31,
+      2.84,
+      7.36
+     ],
+     "material": "granite",
+     "family": "rock",
+     "shape": "outcrop",
+     "lod_tris": [
+      320,
+      80
+     ],
+     "options": [
+      "granite",
+      "sandstone",
+      "basalt",
+      "snowcap",
+      "mossy"
+     ]
+    }
+   ],
+   [
+    "split",
+    {
+     "size": [
+      3.15,
+      2.17,
+      3.26
+     ],
+     "material": "granite",
+     "family": "rock",
+     "shape": "split",
+     "lod_tris": [
+      640,
+      160
+     ],
+     "options": [
+      "granite",
+      "sandstone",
+      "basalt",
+      "snowcap",
+      "mossy"
+     ]
+    }
+   ],
+   [
+    "cluster",
+    {
+     "size": [
+      3.46,
+      1.82,
+      3.14
+     ],
+     "material": "granite",
+     "family": "rock",
+     "shape": "cluster",
+     "lod_tris": [
+      1280,
+      240
+     ],
+     "options": [
+      "granite",
+      "sandstone",
+      "basalt",
+      "snowcap",
+      "mossy"
+     ]
+    }
+   ],
+   [
+    "finish_granite",
+    {
+     "size": [
+      3.42,
+      2.09,
+      3.07
+     ],
+     "material": "granite",
+     "family": "rock_finish",
+     "shape": "round",
+     "lod_tris": [
+      320
+     ]
+    }
+   ],
+   [
+    "finish_sandstone",
+    {
+     "size": [
+      3.42,
+      2.09,
+      3.07
+     ],
+     "material": "sandstone",
+     "family": "rock_finish",
+     "shape": "round",
+     "lod_tris": [
+      320
+     ]
+    }
+   ],
+   [
+    "finish_basalt",
+    {
+     "size": [
+      3.42,
+      2.09,
+      3.07
+     ],
+     "material": "basalt",
+     "family": "rock_finish",
+     "shape": "round",
+     "lod_tris": [
+      320
+     ]
+    }
+   ],
+   [
+    "finish_snowcap",
+    {
+     "size": [
+      3.42,
+      2.09,
+      3.07
+     ],
+     "material": "snowcap",
+     "family": "rock_finish",
+     "shape": "round",
+     "lod_tris": [
+      320
+     ]
+    }
+   ],
+   [
+    "finish_mossy",
+    {
+     "size": [
+      3.42,
+      2.09,
+      3.07
+     ],
+     "material": "mossy",
+     "family": "rock_finish",
+     "shape": "round",
+     "lod_tris": [
+      320
+     ]
+    }
+   ]
+  ]
+ },
+ "scn_roadside": {
+  "bytes": 197556,
+  "variants": [
+   [
+    "utility_pole",
+    {
+     "height": 10.2,
+     "wires": [
+      [
+       -1.15,
+       9.86,
+       0
+      ],
+      [
+       0.3,
+       9.86,
+       0
+      ],
+      [
+       1.15,
+       9.86,
+       0
+      ]
+     ],
+     "family": "roadside",
+     "lod_tris": [
+      134,
+      37
+     ]
+    }
+   ],
+   [
+    "fence_ranch",
+    {
+     "length": 4.0,
+     "posts_every": 4.0,
+     "family": "roadside",
+     "lod_tris": [
+      48,
+      48
+     ]
+    }
+   ],
+   [
+    "fence_paddock",
+    {
+     "length": 4.0,
+     "posts_every": 2.0,
+     "family": "roadside",
+     "lod_tris": [
+      48,
+      36
+     ]
+    }
+   ],
+   [
+    "guard_rail",
+    {
+     "length": 4.0,
+     "height": 0.78,
+     "family": "roadside",
+     "lod_tris": [
+      72,
+      20
+     ]
+    }
+   ],
+   [
+    "sign_curve",
+    {
+     "height": 2.9,
+     "family": "roadside",
+     "lod_tris": [
+      61,
+      61
+     ]
+    }
+   ],
+   [
+    "sign_chevron",
+    {
+     "height": 2.9,
+     "family": "roadside",
+     "lod_tris": [
+      36,
+      36
+     ]
+    }
+   ],
+   [
+    "sign_milepost",
+    {
+     "height": 2.9,
+     "family": "roadside",
+     "lod_tris": [
+      72,
+      72
+     ]
+    }
+   ],
+   [
+    "billboard_a",
+    {
+     "height": 10.5,
+     "art": 0,
+     "family": "roadside",
+     "lod_tris": [
+      248,
+      88
+     ]
+    }
+   ],
+   [
+    "billboard_b",
+    {
+     "height": 10.5,
+     "art": 1,
+     "family": "roadside",
+     "lod_tris": [
+      248,
+      88
+     ]
+    }
+   ],
+   [
+    "billboard_c",
+    {
+     "height": 10.5,
+     "art": 2,
+     "family": "roadside",
+     "lod_tris": [
+      248,
+      88
+     ]
+    }
+   ]
+  ]
+ }
+}

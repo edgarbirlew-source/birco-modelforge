@@ -1,0 +1,62 @@
+[
+ {
+  "id": "home_circuit",
+  "off": 559241,
+  "on": 600332,
+  "ratio": 1.07,
+  "leafOff": 102818,
+  "leafOn": 108948,
+  "sameLayout": true,
+  "kit": {
+   "tree": 291,
+   "conifer": 496,
+   "rock": 126,
+   "rail": 0
+  }
+ },
+ {
+  "id": "us_rockies",
+  "off": 2292745,
+  "on": 2437781,
+  "ratio": 1.06,
+  "leafOff": 430132,
+  "leafOn": 364404,
+  "sameLayout": true,
+  "kit": {
+   "tree": 357,
+   "conifer": 2099,
+   "rock": 731,
+   "rail": 4607
+  }
+ },
+ {
+  "id": "ca_pacific",
+  "off": 3603989,
+  "on": 3802949,
+  "ratio": 1.06,
+  "leafOff": 220516,
+  "leafOn": 306212,
+  "sameLayout": true,
+  "kit": {
+   "tree": 914,
+   "conifer": 929,
+   "rock": 226,
+   "rail": 4635
+  }
+ },
+ {
+  "id": "us_mojave",
+  "off": 3665391,
+  "on": 3936121,
+  "ratio": 1.07,
+  "leafOff": 80820,
+  "leafOn": 93440,
+  "sameLayout": true,
+  "kit": {
+   "tree": 216,
+   "conifer": 357,
+   "rock": 1118,
+   "rail": 4635
+  }
+ }
+]
