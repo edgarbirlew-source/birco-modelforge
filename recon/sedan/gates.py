@@ -7,7 +7,7 @@
 #   overlap / orphan   engine/fuse/integrity.py with the sedan seam list (engine/fuse/integrity_seams_sedan.json)
 #   paint     no textures anywhere, paint_body is one flat colour (no photo pixels)
 #   tris      LOD0 under 100k triangles
-# usage: python3 recon/sedan/gates.py NEW.glb REF.glb OUT.json
+# usage: python3 recon/sedan/gates.py NEW.glb REF.glb OUT.json      (MF_SEAMS=engine/fuse/integrity_seams_monster.json for the monster truck)
 import sys, os, json, math
 import numpy as np
 import bpy
@@ -56,7 +56,7 @@ def main():
     def wheels(parts):
         out_ = {}
         for n, v in parts.items():
-            if 'wheel' in n:
+            if n.startswith(('wheel_', 'q_wheel_')):
                 k = n.replace('q_', '').split('.')[0]
                 c = (v[0].min(0) + v[0].max(0)) / 2; out_.setdefault(k, []).append(c)
         return {k: np.mean(c, 0).round(3).tolist() for k, c in out_.items()}
@@ -84,7 +84,7 @@ def main():
     # ---- smoothness of the paint skin
     worst = []; nbad = 0; nedge = 0; hidden = 0
     from scipy.spatial import cKDTree
-    cover = np.vstack([v[0] for n, v in N.items() if n.startswith(('window_trim', 'glass', 'lamp_', 'grille', 'front_black', 'rear_black', 'plate'))])
+    cover = np.vstack([v[0] for n, v in N.items() if n.startswith(('window_trim', 'glass', 'lamp_', 'grille', 'front_black', 'rear_black', 'plate', 'fender_flares'))])
     ctree = cKDTree(cover)
     for n, (V, T, mats, o) in N.items():
         if not n.startswith('body_shell'): continue
@@ -113,7 +113,7 @@ def main():
     res['tris'] = dict(lod0=int(tri), status='PASS' if tri < 100000 else 'FAIL')
     # ---- integrity
     from engine.fuse import integrity
-    ig = integrity.run(new, os.path.join(ROOT, 'engine', 'fuse', 'integrity_seams_sedan.json'))
+    ig = integrity.run(new, os.environ.get('MF_SEAMS') or os.path.join(ROOT, 'engine', 'fuse', 'integrity_seams_sedan.json'))   # MF_SEAMS: another body's seam list (monster truck: integrity_seams_monster.json)
     res['overlap'] = {k: ig['overlap'][k] for k in ('status', 'failing_pairs', 'seam_pairs', 'failures')}
     res['overlap']['seams'] = [dict(a=s['a'], b=s['b'], cross=s['crossing_points'], under1mm=s['points_under_1mm'], reason=s['seam']) for s in ig['overlap']['seams']]
     res['orphan'] = {k: ig['orphan'][k] for k in ('status', 'orphans', 'approved_small_pieces', 'failures')}
