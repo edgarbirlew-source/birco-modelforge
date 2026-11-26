@@ -598,15 +598,15 @@
    "id": "ccc_hotrod",
    "title": "'32 Hot Rod",
    "date": "2026-11-26",
-   "glb": "data/ccc_hotrod_v3.glb",
-   "sha256": "ba55dd376edee1025d98d774d259867b8e95c78dc3d84dfc7d6a7e18357c5c4e",
-   "thumb": "img/ccc_hotrod_v3.jpg",
+   "glb": "data/ccc_hotrod_v4.glb",
+   "sha256": "19c921d3f1dc2bdac932b7f4c7a176d67840a0bf59585402cb34ba52fc60ad1c",
+   "thumb": "img/ccc_hotrod_v4.jpg",
    "photos": [
-    "img/ccc_hotrod_v3.jpg",
-    "img/ccc_hotrod_v3_views.jpg"
+    "img/ccc_hotrod_v4.jpg",
+    "img/ccc_hotrod_v4_views.jpg"
    ],
-   "summary": "Cross Country Chaos '32 Hot Rod, v3 (2026-11-26). v3 fixes Edgar's notes on v2: the windshield is now a square-cornered rectangle in a chrome frame (v2's was narrower at the top), and the driver mirror sits on a foot bolted to the A-pillar base with an arm up to the head (v2's floated off the body). v2 history: Edgar's correction: the v1 cab looked like a camper shell set on the body. In v2 the cab is one continuous skin with the body: the sides rise straight out of the body with a slight tumblehome, a slim painted belt bead runs at the door top, the windshield and A-pillars come up off the cowl, and the back of the roof rolls down into the turtle deck and rear quarters with no ledge. Doors now run up to the drip line like a real '32 three-window. Roof is about 2 in lower (1.71 m), a mild chop. Engine, chassis, grille, lamps, wheels, paint and everything below the belt are unchanged. The game still uses v1 until Edgar approves the new cab. Pick a colour in the vehicle viewer to try it.",
-   "source": "Procedural Blender build recon/hotrod/hr_g7.py (G7b; v1 was hr_g6.py, kept): the G6 lofted body below the belt unchanged (median 0.03 mm from v1), the cab is the G6 shoulder section lifted on tumblehome walls by a height profile (windshield in front, roll-down at the back), glass picked on the mesh grid and set back 12 mm, exact boolean wheel arches, parts library for engine, chassis, lamps and wheels, ambient occlusion baked to vertex colour. Shape from '32 three-window coupe proportions; no photo pixels in the paint. Photos: Blender renders of this file. v3: windshield is its own glass part laid on the body in a chrome frame (windshield_glass, windshield_frame); mirror is one welded part (mirror) on the A-pillar.",
+   "summary": "Cross Country Chaos '32 Hot Rod, v4 (2026-11-26). v4 fixes Edgar's note on v3: the windshield was blacked out. It now has the same tinted glass shade as the side and rear windows; nothing else changed. v3 fixed Edgar's notes on v2: the windshield is now a square-cornered rectangle in a chrome frame (v2's was narrower at the top), and the driver mirror sits on a foot bolted to the A-pillar base with an arm up to the head (v2's floated off the body). v2 history: Edgar's correction: the v1 cab looked like a camper shell set on the body. In v2 the cab is one continuous skin with the body: the sides rise straight out of the body with a slight tumblehome, a slim painted belt bead runs at the door top, the windshield and A-pillars come up off the cowl, and the back of the roof rolls down into the turtle deck and rear quarters with no ledge. Doors now run up to the drip line like a real '32 three-window. Roof is about 2 in lower (1.71 m), a mild chop. Engine, chassis, grille, lamps, wheels, paint and everything below the belt are unchanged. The game still uses v1 until Edgar approves the new cab. Pick a colour in the vehicle viewer to try it.",
+   "source": "Procedural Blender build recon/hotrod/hr_g7.py (G7b; v1 was hr_g6.py, kept): the G6 lofted body below the belt unchanged (median 0.03 mm from v1), the cab is the G6 shoulder section lifted on tumblehome walls by a height profile (windshield in front, roll-down at the back), glass picked on the mesh grid and set back 12 mm, exact boolean wheel arches, parts library for engine, chassis, lamps and wheels, ambient occlusion baked to vertex colour. Shape from '32 three-window coupe proportions; no photo pixels in the paint. Photos: Blender renders of this file. v3: windshield is its own glass part laid on the body in a chrome frame (windshield_glass, windshield_frame); mirror is one welded part (mirror) on the A-pillar. v4: the windshield pane no longer takes the baked shading from the paint 4 mm under it; it gets the side-glass shade (only that part's vertex colour changed).",
    "checks": [
     [
      "Clean mesh: about 135k triangles, no zero-area faces, four wheels (same build checks as v1)",
@@ -621,6 +621,10 @@
      true
     ],
     [
+     "v4: only windshield_glass changed (its shading colour, 0.38 to 0.98, same as the side and rear glass); every other part and every vertex position is byte-identical to v3. Evidence: evidence/hotrod_g7c",
+     true
+    ],
+    [
      "Below the belt the body is the v1 surface (median 0.03 mm, 99% within 3.1 mm); engine, chassis, grille, lamps, wheels byte-identical",
      true
     ],
@@ -629,7 +633,7 @@
      true
     ],
     [
-     "Owner look review of v3 (windshield and mirror)",
+     "Owner look review of v4 (windshield, mirror, glass)",
      null
     ],
     [

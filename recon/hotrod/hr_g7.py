@@ -669,9 +669,13 @@ def bake_ao():
         # remap: ao 0..1 -> 0.35..1 (keep it soft), store in sRGB byte colors as grey
         ca = o.data.color_attributes['Col']; n = len(ca.data); a = np.zeros(n * 4); ca.data.foreach_get('color', a); a = a.reshape(-1, 4)
         g = 0.38 + 0.62 * a[:, 0] ** 0.8; a[:, 0] = a[:, 1] = a[:, 2] = g; a[:, 3] = 1; ca.data.foreach_set('color', a.reshape(-1))
+        if o.name == 'windshield_glass':
+            # v4: the pane lies 4 mm over the painted cowl, so the bake sees it as fully shut in (0.38, near black).
+            # Real glass is lit from outside; give it the same shade as the side and rear glass (median 0.98).
+            a[:, 0] = a[:, 1] = a[:, 2] = 0.98; ca.data.foreach_set('color', a.reshape(-1))
 if AO: bake_ao()
 
-SC['birco'] = json.dumps({'vehicle': 'hotrod', 'blueprint': 'hr_g7b', 'method': 'GT40 G6 way: analytic surfaces + parts + baked AO; G7 one-skin cab'})
+SC['birco'] = json.dumps({'vehicle': 'hotrod', 'blueprint': 'hr_g7c', 'method': 'GT40 G6 way: analytic surfaces + parts + baked AO; G7 one-skin cab'})
 print('REPORT', json.dumps({'tris_total': int(sum(TRIS.values())), 'tris': {k: int(v) for k, v in sorted(TRIS.items(), key=lambda kv: -kv[1])}}))
 bpy.ops.wm.save_as_mainfile(filepath=OUT.replace('.glb', '.blend'))
 for o in SC.objects: o.select_set(True)
