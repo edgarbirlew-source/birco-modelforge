@@ -751,14 +751,14 @@
    "id": "ccc_police",
    "title": "Police Interceptor",
    "date": "2026-11-26",
-   "glb": "data/ccc_police_v4.glb",
-   "sha256": "12d80f8f789557f9019aa89d559a06e4163290da09469f70d41a8134455ad334",
+   "glb": "data/ccc_police_v5.glb",
+   "sha256": "567d5759ad30d2cd13688f22e91135f0b773b158e152ee2ba026db0c3fded5f7",
    "thumb": "img/ccc_police_v4.jpg",
    "photos": [
     "img/ccc_police_v4.jpg",
     "img/ccc_police_v4_views.jpg"
    ],
-   "summary": "Cross Country Chaos Police Interceptor, v4 (2026-11-26): the v2 sedan base unchanged, now in classic black and white as Edgar asked. Black body with white doors and roof, big POLICE lettering across the rear doors (76 cm) and on the trunk, a large gold seven-point star badge (35 cm) on the front doors, unit number 17 on the roof, chrome dog-dish wheel covers on the black steel wheels, red and blue light bar, push bar, A-pillar spotlight and antenna pucks. The livery is flat vector paint laid on the body as its own parts, no pixels. The colour picker recolours the black and keeps the white doors and roof. One continuous body skin, real glass, lamps, grille, mirrors on mounts. The game still uses v1 until Edgar approves.",
+   "summary": "Cross Country Chaos Police Interceptor, v5 (2026-11-26): the v2 sedan base unchanged, now in classic black and white as Edgar asked. Black body with white doors and roof, big POLICE lettering across the rear doors (76 cm) and on the trunk, a large gold seven-point star badge (35 cm) on the front doors, unit number 17 on the roof, chrome dog-dish wheel covers on the black steel wheels, red and blue light bar, push bar, A-pillar spotlight and antenna pucks. The livery is flat vector paint laid on the body as its own parts, no pixels. The colour picker recolours the black and keeps the white doors and roof. One continuous body skin, real glass, lamps, grille, mirrors on mounts. Approved by Edgar 2026-11-26 and in Cross Country Chaos (car-game PR #294, v5 in #295). v5 fixes grey speckle on the white panels (the paint underneath darkened them in the shading bake); the livery now has an even shade like the glass. Shape unchanged from v4.",
    "source": "Procedural Blender build recon/sedan/sedan_g1.py (sedan base driven by a SPEC, police kit as kit_* nodes incl. the black and white livery kit_livery_*; shared helpers recon/sedan/mfgeom.py). Size and stance from the game's police car file (ccc_police.glb, v1). Lettering outlines from the DejaVu Sans Bold font (free DejaVu fonts licence; only glyph outlines are in the model). Ambient occlusion baked to vertex colour; no textures, no photo pixels. Photos: Cycles renders of this file. Gates: recon/sedan/gates.py, evidence/police_g4.",
    "checks": [
     [
@@ -786,17 +786,20 @@
      true
     ],
     [
-     "Owner look review of v4 (bigger star and POLICE, Edgar 2026-11-26)",
-     null
+     "Owner look review of v4 (same shape and livery as v5): approved by Edgar 2026-11-26 (\"Looks good. Send it to the game.\")",
+     true
     ],
     [
-     "Game copy: the game still uses v1 (car-game PR #288) until Edgar approves",
-     null
+     "Game copy: v5 is the game file since car-game PR #295 (Edgar OK'd the swap 2026-11-26; police.glb = this file, police_lo.glb light model; v4 was PR #294). Evidence: evidence/police_game",
+     true
+    ],
+    [
+     "Livery shade: every vertex of the white panels, lettering and star at shade 0.98 (v4 had 22% of door-panel and 16% of roof vertices under 0.6). Found by the first-run gates check",
+     true
     ]
    ],
    "kind": "vehicle",
-   "category": "vehicles",
-   "use": "viewer"
+   "category": "vehicles"
   },
   {
    "id": "ccc_chevy",

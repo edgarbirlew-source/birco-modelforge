@@ -1,0 +1,481 @@
+{
+ "size": {
+  "ref_overall": [
+   2.009,
+   5.1,
+   1.714
+  ],
+  "new_overall": [
+   2.021,
+   5.111,
+   1.756
+  ],
+  "new_body": [
+   1.833,
+   5.057,
+   1.397
+  ],
+  "ref_wheels": {
+   "wheel_front_l": [
+    -0.794,
+    1.499,
+    0.346
+   ],
+   "wheel_front_r": [
+    0.793,
+    1.498,
+    0.347
+   ],
+   "wheel_rear_l": [
+    -0.795,
+    -1.388,
+    0.345
+   ],
+   "wheel_rear_r": [
+    0.793,
+    -1.386,
+    0.346
+   ]
+  },
+  "new_wheels": {
+   "wheel_front_l": [
+    -0.799,
+    1.498,
+    0.346
+   ],
+   "wheel_front_r": [
+    0.799,
+    1.498,
+    0.346
+   ],
+   "wheel_rear_l": [
+    -0.799,
+    -1.387,
+    0.346
+   ],
+   "wheel_rear_r": [
+    0.799,
+    -1.387,
+    0.346
+   ]
+  },
+  "wheel_centre_max_diff_m": 0.006,
+  "overall_max_diff_m": 0.043,
+  "status": "PASS"
+ },
+ "outline": {
+  "side": 0.9442,
+  "front": 0.907,
+  "top": 0.9594,
+  "status": "PASS",
+  "rule": "IoU >= 0.90 in every view against the car it replaces (grey both, red only the old car, blue only the new one)"
+ },
+ "smooth": {
+  "edges": 62744,
+  "creases_over_20deg": 0,
+  "creases_hidden_under_trim": 9,
+  "worst": [],
+  "status": "PASS"
+ },
+ "paint": {
+  "textures": 0,
+  "status": "PASS"
+ },
+ "tris": {
+  "lod0": 96993,
+  "status": "PASS"
+ },
+ "overlap": {
+  "status": "PASS",
+  "failing_pairs": 0,
+  "seam_pairs": 54,
+  "failures": [],
+  "seams": [
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "body_shell_5e84fe",
+    "cross": 0,
+    "under1mm": 2841,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "door_handles",
+    "cross": 190,
+    "under1mm": 219,
+    "reason": "door handles mounted in the door skin"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "exhaust",
+    "cross": 232,
+    "under1mm": 43,
+    "reason": "exhaust tips come out from under the rear bumper"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "front_black",
+    "cross": 494,
+    "under1mm": 1188,
+    "reason": "lower intake, grille bars and fog lamp bezels set into the front fascia"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "grille",
+    "cross": 369,
+    "under1mm": 196,
+    "reason": "grille insert set into the nose"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "kit_antennas",
+    "cross": 214,
+    "under1mm": 91,
+    "reason": "police kit bolted to the car: light bar feet on the roof, push bar brackets into the fascia, spotlight post on the A-pillar, antenna bases on the roof and deck"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "kit_lightbar",
+    "cross": 144,
+    "under1mm": 80,
+    "reason": "police kit bolted to the car: light bar feet on the roof, push bar brackets into the fascia, spotlight post on the A-pillar, antenna bases on the roof and deck"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "kit_livery_doors",
+    "cross": 2104,
+    "under1mm": 3770,
+    "reason": "police kit bolted to the car: light bar feet on the roof, push bar brackets into the fascia, spotlight post on the A-pillar, antenna bases on the roof and deck"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "kit_livery_lettering_trunk",
+    "cross": 11,
+    "under1mm": 20,
+    "reason": "police kit bolted to the car: light bar feet on the roof, push bar brackets into the fascia, spotlight post on the A-pillar, antenna bases on the roof and deck"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "kit_livery_roof",
+    "cross": 368,
+    "under1mm": 743,
+    "reason": "police kit bolted to the car: light bar feet on the roof, push bar brackets into the fascia, spotlight post on the A-pillar, antenna bases on the roof and deck"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "kit_pushbar",
+    "cross": 152,
+    "under1mm": 77,
+    "reason": "police kit bolted to the car: light bar feet on the roof, push bar brackets into the fascia, spotlight post on the A-pillar, antenna bases on the roof and deck"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "kit_spotlight",
+    "cross": 20,
+    "under1mm": 9,
+    "reason": "police kit bolted to the car: light bar feet on the roof, push bar brackets into the fascia, spotlight post on the A-pillar, antenna bases on the roof and deck"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "lamp_head_bezel",
+    "cross": 388,
+    "under1mm": 2406,
+    "reason": "lamp bezels and lenses set into the nose and tail faces"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "mirror_l",
+    "cross": 78,
+    "under1mm": 31,
+    "reason": "mirror foot bolted 7 mm into the door skin"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "mirror_r",
+    "cross": 74,
+    "under1mm": 29,
+    "reason": "mirror foot bolted 7 mm into the door skin"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "rear_black",
+    "cross": 938,
+    "under1mm": 1234,
+    "reason": "plate pocket, lamp bezels and diffuser strip set into the tail"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "shut_lines",
+    "cross": 4345,
+    "under1mm": 5379,
+    "reason": "door, hood, deck lid and fuel door gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_2ccdbb",
+    "b": "window_trim",
+    "cross": 0,
+    "under1mm": 3,
+    "reason": "black window surround laid 2.5 mm over the greenhouse skin"
+   },
+   {
+    "a": "body_shell_5e84fe",
+    "b": "underbody",
+    "cross": 96,
+    "under1mm": 0,
+    "reason": "axles and crossmembers run through the wheel wells into the body"
+   },
+   {
+    "a": "door_handles",
+    "b": "kit_livery_doors",
+    "cross": 190,
+    "under1mm": 160,
+    "reason": "door handles stand on the white door panels"
+   },
+   {
+    "a": "exhaust",
+    "b": "rear_black",
+    "cross": 38,
+    "under1mm": 26,
+    "reason": "exhaust tips pass the diffuser strip"
+   },
+   {
+    "a": "front_black",
+    "b": "grille",
+    "cross": 0,
+    "under1mm": 125,
+    "reason": "grille bars across the grille insert"
+   },
+   {
+    "a": "front_black",
+    "b": "kit_pushbar",
+    "cross": 124,
+    "under1mm": 156,
+    "reason": "push bar brackets pass through the lower intake to the bumper beam"
+   },
+   {
+    "a": "glass",
+    "b": "window_trim",
+    "cross": 0,
+    "under1mm": 12,
+    "reason": "glass laid on its black surround"
+   },
+   {
+    "a": "kit_antennas",
+    "b": "kit_livery_roof",
+    "cross": 150,
+    "under1mm": 135,
+    "reason": "light bar lenses on the light bar base; rubber pads on the push bar; spotlight lens in its housing"
+   },
+   {
+    "a": "kit_lightbar",
+    "b": "kit_lightbar_blue",
+    "cross": 66,
+    "under1mm": 48,
+    "reason": "light bar lenses on the light bar base; rubber pads on the push bar; spotlight lens in its housing"
+   },
+   {
+    "a": "kit_lightbar",
+    "b": "kit_lightbar_clear",
+    "cross": 36,
+    "under1mm": 18,
+    "reason": "light bar lenses on the light bar base; rubber pads on the push bar; spotlight lens in its housing"
+   },
+   {
+    "a": "kit_lightbar",
+    "b": "kit_lightbar_red",
+    "cross": 66,
+    "under1mm": 48,
+    "reason": "light bar lenses on the light bar base; rubber pads on the push bar; spotlight lens in its housing"
+   },
+   {
+    "a": "kit_lightbar",
+    "b": "kit_livery_roof",
+    "cross": 132,
+    "under1mm": 97,
+    "reason": "light bar lenses on the light bar base; rubber pads on the push bar; spotlight lens in its housing"
+   },
+   {
+    "a": "kit_lightbar_blue",
+    "b": "kit_lightbar_clear",
+    "cross": 36,
+    "under1mm": 59,
+    "reason": "light bar lenses on the light bar base; rubber pads on the push bar; spotlight lens in its housing"
+   },
+   {
+    "a": "kit_lightbar_clear",
+    "b": "kit_lightbar_red",
+    "cross": 36,
+    "under1mm": 59,
+    "reason": "light bar lenses on the light bar base; rubber pads on the push bar; spotlight lens in its housing"
+   },
+   {
+    "a": "kit_livery_doors",
+    "b": "kit_livery_star_ring",
+    "cross": 0,
+    "under1mm": 131,
+    "reason": "light bar lenses on the light bar base; rubber pads on the push bar; spotlight lens in its housing"
+   },
+   {
+    "a": "kit_livery_doors",
+    "b": "mirror_l",
+    "cross": 47,
+    "under1mm": 20,
+    "reason": "mirror foot bolted through the white front door panel"
+   },
+   {
+    "a": "kit_livery_doors",
+    "b": "mirror_r",
+    "cross": 45,
+    "under1mm": 20,
+    "reason": "mirror foot bolted through the white front door panel"
+   },
+   {
+    "a": "kit_livery_doors",
+    "b": "shut_lines",
+    "cross": 856,
+    "under1mm": 1104,
+    "reason": "white door panels end under the door gap grooves, so the gaps stay visible over the livery"
+   },
+   {
+    "a": "kit_livery_star",
+    "b": "kit_livery_star_ring",
+    "cross": 0,
+    "under1mm": 1112,
+    "reason": "light bar lenses on the light bar base; rubber pads on the push bar; spotlight lens in its housing"
+   },
+   {
+    "a": "kit_pushbar",
+    "b": "kit_pushbar_pads",
+    "cross": 148,
+    "under1mm": 34,
+    "reason": "light bar lenses on the light bar base; rubber pads on the push bar; spotlight lens in its housing"
+   },
+   {
+    "a": "lamp_head",
+    "b": "lamp_turn",
+    "cross": 0,
+    "under1mm": 1,
+    "reason": "turn and reverse lenses set into the head and tail lamp units"
+   },
+   {
+    "a": "lamp_head_bezel",
+    "b": "shut_lines",
+    "cross": 52,
+    "under1mm": 19,
+    "reason": "hood gap runs over the top of the headlamp bezels"
+   },
+   {
+    "a": "mirror_l",
+    "b": "mirror_l_glass",
+    "cross": 54,
+    "under1mm": 62,
+    "reason": "mirror glass in its housing"
+   },
+   {
+    "a": "mirror_r",
+    "b": "mirror_r_glass",
+    "cross": 54,
+    "under1mm": 62,
+    "reason": "mirror glass in its housing"
+   },
+   {
+    "a": "rear_black",
+    "b": "shut_lines",
+    "cross": 43,
+    "under1mm": 39,
+    "reason": "deck lid gap runs past the plate pocket"
+   },
+   {
+    "a": "wheel_front_l_529788",
+    "b": "wheel_front_l_7b2f8c",
+    "cross": 272,
+    "under1mm": 720,
+    "reason": "tyre on its rim; cap, lug nuts and vent recesses on the wheel face"
+   },
+   {
+    "a": "wheel_front_l_529788",
+    "b": "wheel_front_l_e05a3d",
+    "cross": 92,
+    "under1mm": 0,
+    "reason": "tyre on its rim; cap, lug nuts and vent recesses on the wheel face"
+   },
+   {
+    "a": "wheel_front_l_7b2f8c",
+    "b": "wheel_front_l_e05a3d",
+    "cross": 200,
+    "under1mm": 428,
+    "reason": "tyre on its rim; cap, lug nuts and vent recesses on the wheel face"
+   },
+   {
+    "a": "wheel_front_r_335269",
+    "b": "wheel_front_r_798d9b",
+    "cross": 224,
+    "under1mm": 704,
+    "reason": "tyre on its rim; cap, lug nuts and vent recesses on the wheel face"
+   },
+   {
+    "a": "wheel_front_r_335269",
+    "b": "wheel_front_r_d5113c",
+    "cross": 92,
+    "under1mm": 0,
+    "reason": "tyre on its rim; cap, lug nuts and vent recesses on the wheel face"
+   },
+   {
+    "a": "wheel_front_r_798d9b",
+    "b": "wheel_front_r_d5113c",
+    "cross": 216,
+    "under1mm": 428,
+    "reason": "tyre on its rim; cap, lug nuts and vent recesses on the wheel face"
+   },
+   {
+    "a": "wheel_rear_l_03c204",
+    "b": "wheel_rear_l_3a9a8c",
+    "cross": 272,
+    "under1mm": 720,
+    "reason": "tyre on its rim; cap, lug nuts and vent recesses on the wheel face"
+   },
+   {
+    "a": "wheel_rear_l_03c204",
+    "b": "wheel_rear_l_5547c1",
+    "cross": 200,
+    "under1mm": 428,
+    "reason": "tyre on its rim; cap, lug nuts and vent recesses on the wheel face"
+   },
+   {
+    "a": "wheel_rear_l_3a9a8c",
+    "b": "wheel_rear_l_5547c1",
+    "cross": 92,
+    "under1mm": 0,
+    "reason": "tyre on its rim; cap, lug nuts and vent recesses on the wheel face"
+   },
+   {
+    "a": "wheel_rear_r_377d64",
+    "b": "wheel_rear_r_bc8b96",
+    "cross": 216,
+    "under1mm": 428,
+    "reason": "tyre on its rim; cap, lug nuts and vent recesses on the wheel face"
+   },
+   {
+    "a": "wheel_rear_r_377d64",
+    "b": "wheel_rear_r_dc9750",
+    "cross": 92,
+    "under1mm": 0,
+    "reason": "tyre on its rim; cap, lug nuts and vent recesses on the wheel face"
+   },
+   {
+    "a": "wheel_rear_r_bc8b96",
+    "b": "wheel_rear_r_dc9750",
+    "cross": 224,
+    "under1mm": 704,
+    "reason": "tyre on its rim; cap, lug nuts and vent recesses on the wheel face"
+   }
+  ]
+ },
+ "orphan": {
+  "status": "PASS",
+  "orphans": 0,
+  "approved_small_pieces": 37,
+  "failures": []
+ },
+ "all": "PASS"
+}
