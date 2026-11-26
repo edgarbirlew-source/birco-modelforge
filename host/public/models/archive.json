@@ -602,6 +602,15 @@
    "from": "Models",
    "why": "Replaced by v2 on 2026-11-26 (procedural Blender build, recon/monster/monster_g1.py). Kept for rollback.",
    "glb": "/models/data/ccc_monster.glb"
+  },
+  {
+   "id": "ccc_monster_v2",
+   "title": "Monster Truck v2 (soft corners)",
+   "note": "procedural Blender build, sha256 a347c5d8...; round arches and soft rounded corners",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v3 on 2026-11-26: same build with crisp lines (body crease, squared arches, crisp hood and roof edges, cowl panel). Kept for rollback.",
+   "glb": "/models/data/ccc_monster_v2.glb"
   }
  ]
 }

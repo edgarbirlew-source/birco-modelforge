@@ -4,9 +4,9 @@
  "title": "Monster Truck",
  "type": "monster_truck",
  "builder": {
-  "cmd": null,
-  "game_lod": null,
-  "_note": "No from-scratch builder yet; the game file is the cleaned AI scan. The first clean build adds its builder here."
+  "cmd": "python3 recon/monster/monster_g1.py {out}",
+  "game_lod": "python3 recon/monster/monster_g1.py {out} --q=0.5 --qbody=1",
+  "_note": "Procedural Blender build (v2 2026-11-26, v3 crisp lines the same day). Low / far LOD: --q=0.45 --qbody=0.7."
  },
  "spec": {
   "_source": "The game's current file ccc_monster.glb (cleaned AI scan, 2026-11-25): overall size and wheel centres; nose +y, up +z, metres",
@@ -46,6 +46,42 @@
    "glb": "host/public/models/data/ccc_monster.glb",
    "review": "game file (AI scan), no clean build yet",
    "lessons": []
+  },
+  {
+   "version": "v2",
+   "glb": "host/public/models/data/ccc_monster_v2.glb",
+   "review": "looks good, needs crisper lines",
+   "edgar": "Looks good but needs crisper lines. All of these vehicles are going to start looking the same with those smooth rounded corners",
+   "lessons": [
+    "L-MT1"
+   ]
+  },
+  {
+   "version": "v3",
+   "glb": "host/public/models/data/ccc_monster_v3.glb",
+   "review": "pending",
+   "lessons": []
   }
- ]
+ ],
+ "style": {
+  "references": "Edgar 2026-11-26: OBS Ford regular cab on 42s with cage and roof lights, lifted OBS F-250 crew cab, lifted square-body Chevy C10 and 1986 K10 (look only; /mnt/project-files/style_refs in the project files, not in the repo)",
+  "build": {
+   "_doc": "the monster_g1.py SPEC keys that give this truck its lines",
+   "NT": 20.0,
+   "NB": 14.0,
+   "crease_z": 1.765,
+   "crease_h": 0.0055,
+   "crease_w": 0.04,
+   "crease_tuck_deg": 10.0,
+   "arch_sq": [
+    0.97,
+    0.56,
+    1.02
+   ],
+   "end_r": 0.03,
+   "roof_edge": 0.022,
+   "bed_corner_r": 0.02,
+   "cowl_panel": true
+  }
+ }
 }

@@ -1,3 +1,40 @@
+# Monster truck v3: crisp lines (2026-11-26)
+
+Edgar on v2: "Looks good but needs crisper lines. All of these vehicles are going to start looking the same with those smooth
+rounded corners." He sent four style references (OBS Ford regular cab on 42s, lifted OBS F-250 crew cab, lifted square-body
+Chevy C10 and 1986 K10): look only, not measurements, no badges copied. Library ccc_monster now loads ccc_monster_v3.glb;
+v2 is archived as ccc_monster_v2 for rollback. **Nothing changed in the game.**
+
+What changed (recon/monster/monster_g1.py, SPEC keys in recipes/vehicles/ccc_monster.json style.build):
+- flat slab sides: section exponents 20 / 14 (were 9 / 7), sides sampled evenly in height so the shape is exact
+- a sharp horizontal body crease at 1.765 m along the cab and the bed: the side above leans back 5.5 mm over 4 cm, the lower panel
+  tucks in 10 degrees under the line; one ring point sits on the fold, so it is one line of about 17 degrees
+- squared wheel arches and flares (flat top, straight leaning sides, 9 cm corners; bed wheel tubs follow the same shape)
+- flat hood with a crisp front edge and square plan corners at the nose; crisp roof edge (2.2 cm, eased on the pillar feet)
+- black cowl / wiper panel at the windshield base (new part front_black_cowl, seams added)
+- bed lofted with 2 cm corners and the same crease (was a 3.5 cm rounded box)
+- mirrors set back to the old truck's height (the boxier shoulder moved them 5 cm down and 4 cm out)
+
+`monster_v3_before_after.jpg`: v2 left, v3 right. `monster_v3_game_scoop.jpg`: local car-game build (not pushed) with the v3 game
+LOD and Low wearing the roof scoop and hood scoop.
+
+| gate (recon/sedan/gates.py vs the v1 game file) | master (Workbench) | game LOD0 `--q=0.5 --qbody=1` | Low `--q=0.45 --qbody=0.7` |
+|---|---|---|---|
+| outline side / front / top (gate 0.90) | 0.901 / 0.902 / 0.946 PASS | 0.901 / 0.902 / 0.946 PASS | 0.901 / 0.902 / 0.946 PASS |
+| smooth paint (no fold over 20 degrees) | PASS, 0 of 65,552 edges | PASS, 0 of 65,513 | 88 folds at the nose and pillars (far LOD, not gated, as v2) |
+| overlap / orphan | PASS | PASS | PASS |
+| triangles | 121,226 | 98,343 PASS (under 100k) | 74,559 |
+
+- New gate VG18 crisp_lines (engine/vehicle/gates.py, lesson L-MT1): v2 FAILS (no crease longer than 1.2 m on a side),
+  v3 PASSES (4.61 m each side at 1.76 m). tests/vehicle_gates_test.py 29/29.
+- Self-review (`self_review_v3.json`): same two known items as v2 (height 18 cm under the old truck on purpose; no interior
+  behind the glass, VG06); VG07 clean skin, VG18 crisp lines PASS.
+- Perceptifx M01, M02, M04, M05 PASS (M04 worst view 4.0 % unpainted).
+- car-game test/accessory_fit.js ALL PASSED with v3: roof scoop, light bar, hood scoop, shaker and cowl seat.
+- Outline margins are small (0.001 to 0.002 over the line): the squared arches open more of the side than round ones.
+
+The v2 notes below still describe the build and the ship steps.
+
 # Monster truck v2 (2026-11-26)
 
 Edgar: "Monster truck next?" after approving the '32 Hot Rod and the black and white Police Interceptor.

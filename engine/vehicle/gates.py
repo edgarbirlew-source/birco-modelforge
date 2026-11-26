@@ -21,6 +21,8 @@ Gate ids (VG = vehicle gate):
   VG12 proportions  looks like the type: height, width, wheelbase and wheel size ratios inside real-vehicle ranges
   VG13 game_lod     game file under 100k triangles
   VG14 symmetry     left and right pairs (mirrors, lamps, wheels) match
+  VG15 laid_on_shade  glass and livery laid on the paint are not darkened by the shade bake
+  VG18 crisp_lines  types whose style asks for it show a real horizontal body crease (not soft rounded slabs)
 Library / version gates (VG15 served, VG16 master) are in engine/vehicle/library_gates.py.
 """
 import argparse, fnmatch, json, math, os, sys
@@ -629,7 +631,50 @@ def g_laid_on(x):
                   rule='parts laid on the paint (glass, livery panels, lettering, badges): at most 3% of their vertices darker than 0.6 from the shade bake (no speckle, no blacked-out glass)')
 
 
-GATES = [g_size, g_cab, g_windshield, g_attached, g_glass, g_interior, g_clean, g_palette, g_legible, g_seated, g_details, g_props, g_lod, g_symmetry, g_laid_on]
+# ------------------------------------------------------------------ VG18 crisp lines (a real body crease, not soft rounded slabs)
+def g_crisp(x):
+    """Edgar 2026-11-26 on the monster truck v2: "needs crisper lines. All of these vehicles are going to start looking the
+    same with those smooth rounded corners." A type whose style asks for crisp lines must show a long horizontal crease on
+    each side: paint edges along the length of the vehicle, on side-facing paint, folding at least crease_deg (a soft
+    superellipse side spreads its turn over many small folds and has none). Types without that style item are measured only."""
+    st = (x.r.get('style') or {}); want = st.get('crisp_lines')
+    deg = (want or {}).get('crease_deg', 8.0); need = (want or {}).get('min_crease_m', 1.5)
+    bins = {}
+    for p in x.m.parts:
+        pm = np.array([is_paint(x.m.mat_name(i)) and not is_livery(x.m.mat_name(i)) for i in p.mat]) if len(p.mat) else np.zeros(0, bool)
+        if pm.sum() < 10: continue
+        F = p.F[pm]; V = p.V
+        inv, WF = weld(V, F); Vw = np.zeros((inv.max() + 1, 3)); Vw[inv] = V
+        N = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
+        e = np.vstack([WF[:, [0, 1]], WF[:, [1, 2]], WF[:, [2, 0]]]); fi = np.tile(np.arange(len(F)), 3)
+        e.sort(1)
+        key = e[:, 0] * (inv.max() + 1) + e[:, 1]
+        o = np.argsort(key); key, fi, e = key[o], fi[o], e[o]
+        same = key[1:] == key[:-1]
+        a, b, ee = fi[:-1][same], fi[1:][same], e[:-1][same]
+        ang = np.degrees(np.arccos(np.clip((N[a] * N[b]).sum(1), -1, 1)))
+        d = Vw[ee[:, 1]] - Vw[ee[:, 0]]; L = np.linalg.norm(d, axis=1); mid = (Vw[ee[:, 1]] + Vw[ee[:, 0]]) / 2
+        side = (np.abs(N[a][:, 2]) < 0.3) & (np.abs(N[b][:, 2]) < 0.3) & (np.abs(mid[:, 0] - x.mid[0]) > 0.25 * x.W / 2)
+        k = (ang >= deg) & (ang < 45) & side & (np.abs(d[:, 1]) > 0.9 * np.maximum(L, 1e-9))
+        for m_, l_ in zip(mid[k], L[k]):
+            key2 = (int(np.sign(m_[0] - x.mid[0])), int(round(m_[2] / 0.02)))
+            bins[key2] = bins.get(key2, 0.0) + float(l_)
+    best = {}
+    for (sd, zb), _ in bins.items():                 # a crease within 2 cm of one height (the fold may land on either side of a ring)
+        l_ = sum(bins.get((sd, zb + k), 0.0) for k in (-1, 0, 1))
+        if l_ > best.get(sd, (0, 0))[0]: best[sd] = (l_, zb * 0.02)
+    left, right = best.get(-1, (0.0, None)), best.get(1, (0.0, None))
+    worst = min(left[0], right[0])
+    info = dict(crease_left_m=round(left[0], 2), crease_right_m=round(right[0], 2),
+                crease_height_m=[None if left[1] is None else round(left[1], 2), None if right[1] is None else round(right[1], 2)],
+                character=st.get('character'))
+    if not want:
+        return result('VG18', 'crisp_lines', 'SKIP', ['L-MT1'], why='this type does not ask for crisp lines yet (recipe style.crisp_lines)', **info)
+    return result('VG18', 'crisp_lines', 'PASS' if worst >= need else 'FAIL', ['L-MT1'], **info,
+                  rule=f'a horizontal body crease at least {need} m long on each side (paint folding {deg:g} degrees or more along the body)')
+
+
+GATES = [g_size, g_cab, g_windshield, g_attached, g_glass, g_interior, g_clean, g_palette, g_legible, g_seated, g_details, g_props, g_lod, g_symmetry, g_laid_on, g_crisp]
 
 
 def run(glb, recipe, lod=None, only=None, stage='review'):

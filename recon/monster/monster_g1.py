@@ -38,17 +38,21 @@ S = dict(
     nose=2.37, tail=-0.22,                                   # regular cab and front skin (cab back where the game truck's is); the bed is its own part behind it
     wheel_front=(1.237, 1.731, 0.733), wheel_rear=(1.237, -1.715, 0.733), tyre_r=0.733, tyre_w=0.77, rim_r=0.37,
     arch_r=0.92, arch_r_rear=0.80,                         # the old truck's rear arches sit lower than the front ones
-    ZT=[(2.40, 1.78), (2.37, 1.83), (2.33, 1.90), (2.26, 1.955), (2.15, 1.985), (1.90, 2.005), (1.50, 2.02), (1.10, 2.03),
+    ZT=[(2.40, 1.78), (2.385, 1.86), (2.37, 1.935), (2.345, 1.97), (2.29, 1.988), (2.15, 1.998), (1.90, 2.005), (1.50, 2.02), (1.10, 2.03),
         (0.98, 2.035), (0.50, 2.03), (0.12, 2.025), (-0.13, 2.02), (-0.22, 2.018), (-0.25, 2.016)],
     ZB=[(2.40, 1.30), (2.37, 1.28), (2.30, 1.255), (2.10, 1.245), (1.00, 1.235), (-0.08, 1.235), (-0.22, 1.238), (-0.25, 1.24)],
-    HW=[(2.40, 0.74), (2.37, 0.80), (2.33, 0.845), (2.25, 0.87), (2.10, 0.878), (1.00, 0.88), (-0.13, 0.88), (-0.22, 0.88), (-0.25, 0.88)],
+    HW=[(2.40, 0.79), (2.385, 0.835), (2.36, 0.865), (2.30, 0.877), (2.10, 0.879), (1.00, 0.88), (-0.13, 0.88), (-0.22, 0.88), (-0.25, 0.88)],
     # greenhouse height above the shoulder: windshield from the cowl (0.98) to the roof, near-upright backlight at the cab back
     HC=[(1.20, 0.0), (1.03, 0.0), (1.00, 0.002), (0.96, 0.013), (0.92, 0.037), (0.86, 0.083), (0.78, 0.152), (0.70, 0.221), (0.62, 0.285), (0.55, 0.331),
         (0.48, 0.361), (0.40, 0.373), (0.27, 0.38), (0.15, 0.385), (0.09, 0.381), (0.00, 0.375), (-0.08, 0.368), (-0.16, 0.359),
         (-0.22, 0.35), (-0.24, 0.34), (-0.27, 0.002), (-0.28, 0.0)],    # cab back: the greenhouse runs to the end, the end plate is the back panel
     gh_inset=0.10, tumble=0.18, roof_full=0.385,
-    NT=9.0, NB=7.0, ZC=0.5,
-    door_y=(0.90, -0.10), hood_x=0.74, hood_y=(1.00, 2.30),
+    NT=20.0, NB=14.0, ZC=0.5,
+    # crisp-line style (Edgar 2026-11-26: "needs crisper lines"): a sharp horizontal body crease along the cab and bed sides
+    # just above the arch flares, tight end radii, a crisp roof edge
+    arch_sq=(0.97, 0.56, 1.02),     # squared arch: flat top at 0.97 R, top corners at 0.56 R, feet at 1.02 R, 9 cm radii
+    crease_z=1.765, crease_h=0.0055, crease_w=0.04, crease_tuck=10.0, crease_d=0.018, end_r=0.03, end_r_back=0.06, roof_edge=0.022,
+    door_y=(0.90, -0.10), hood_x=0.74, hood_y=(1.08, 2.30),
     bed=(-0.285, -2.45), bed_top=1.945, bed_bot=1.245, bed_floor=1.44, bed_wall=0.045,
     paint=(31, 160, 42),         # the game's monster green; the paint shop and the Workbench colour picker recolour paint_body
 )
@@ -99,8 +103,24 @@ def low(y, t):
     zs = np.where(s >= 0, zc + (zt - zc) * np.abs(s) ** (2 / NT), zc - (zc - zb) * np.abs(s) ** (2 / NB))
     wtop, wbot = w - 0.02, w - 0.035
     ww = np.where(s >= 0, w + (wtop - w) * np.abs(s) ** 3, w + (wbot - w) * np.abs(s) ** 4)
+    ww = ww + crease(zs) * crease_fade(y)
     n = np.where(s >= 0, NT, NB)
     return ww * np.sign(c) * np.abs(c) ** (2 / n), zs
+
+
+def crease(z):
+    """body crease: a sharp horizontal line at crease_z. Above it the side leans back crease_h over crease_w; below it the
+    lower panel tucks in under the line (crease_tuck degrees, easing back to upright over crease_d), the square-body look.
+    The fold turns ~17 degrees at one line, so it reads as a crisp edge while the paint smoothness gate stays at 20."""
+    z = np.asarray(z, float); zr, h, w = S['crease_z'], S['crease_h'], S['crease_w']
+    up = h * np.clip(1 - (z - zr) / w, 0, 1)
+    tk = math.tan(math.radians(S['crease_tuck'])); d = S['crease_d']
+    dn = h - d * (1 - np.exp(-np.clip(zr - z, 0, None) * tk / d))
+    return np.where(z >= zr, up, dn)
+
+
+def crease_fade(y):
+    return float(np.clip((S['nose'] - 0.08 - y) / 0.14, 0, 1))
 
 
 def cut_t(y):
@@ -119,7 +139,8 @@ def upper(y, n_wall, n_cap):
     d0 = np.array([xd[1] - xd[0], zd[1] - zd[0]]); d0 /= max(np.linalg.norm(d0), 1e-9)
     d3 = np.array([(xd[1] - xd[0]) * k, zd[1] - zd[0]]); d3 /= max(np.linalg.norm(d3), 1e-9)
     a = min(0.04, 0.45 * math.hypot(H, run))
-    p1 = p0 + d0 * a; p2 = p3 - d3 * a
+    f = float(np.clip((H - 0.12) / 0.15, 0, 1)); a3 = a * (1 - f) + min(S['roof_edge'], a) * f    # shoulder eased, roof edge crisp (not on the pillar feet)
+    p1 = p0 + d0 * a; p2 = p3 - d3 * a3
     s = np.linspace(0, 1, n_wall)[:, None]
     wr = (1 - s) ** 3 * p0 + 3 * (1 - s) ** 2 * s * p1 + 3 * (1 - s) * s ** 2 * p2 + s ** 3 * p3
     # roof crown: 1.5 cm of camber across the roof (rain runs off, still flat enough for roof gear)
@@ -145,12 +166,28 @@ def body_section(y, nc):
     so rings line up station to station), and the boxy shoulder corners get enough points on both sides."""
     tc = cut_t(y); M = nc // 2; nl = nc - M
     tl = np.linspace(math.pi - tc, 2 * math.pi + tc, 2400)
-    lowp = np.c_[low(y, tl)]
+    # the boxy superellipse races through the flat sides in t, so add samples evenly spaced in height there (dense round the
+    # body crease), or the crease and the tuck under it fall between two samples
+    zt, zb = float(ZT(y)), float(ZB(y)); zc = zb + (zt - zb) * S['ZC']
+    zz = np.unique(np.r_[np.linspace(zb + 0.002, zt - 0.002, 400), np.linspace(S['crease_z'] - 0.06, S['crease_z'] + 0.06, 121)])
+    zz = zz[(zz > zb) & (zz < zt)]
+    sv = np.where(zz >= zc, ((zz - zc) / (zt - zc)) ** (NT / 2), -((zc - zz) / (zc - zb)) ** (NB / 2))
+    asn = np.arcsin(np.clip(sv, -1, 1))
+    tx = np.r_[2 * math.pi + asn, math.pi - asn]
+    tl = np.unique(np.r_[tl, tx[(tx >= math.pi - tc) & (tx <= 2 * math.pi + tc)]])
     lowp = np.c_[low(y, tl)[0], low(y, tl)[1]]
     u = upper(y, 60, 400); wr = u['wall']; wl = wr[::-1] * [-1, 1]
     poly = np.r_[wr, u['cap'][1:-1], wl]
-    up = resample(poly, M, 0.20 * min(1.0, u["H"] / 0.12), ends=False)
-    lo = resample(lowp, nl, 0.12, ends=True)
+    up = resample(poly, M, 0.35 * min(1.0, u["H"] / 0.12), ends=False)
+    lo = resample(lowp, nl, 0.30, ends=True)
+    if crease_fade(y) > 0:                     # put a ring point exactly on the crease on each side, so the fold is one sharp line
+        zr = S['crease_z']
+        for sd in (1, -1):
+            near = np.where((np.sign(lowp[:, 0]) == sd) & (np.abs(lowp[:, 1] - zr) < 0.004))[0]
+            if not len(near): continue
+            pk = lowp[near[np.argmax(np.abs(lowp[near, 0]))]]
+            cand = np.where(np.sign(lo[:, 0]) == sd)[0]
+            lo[cand[np.argmin(np.abs(lo[cand, 1] - zr))]] = pk
     R = np.r_[up, lo]
     return np.c_[R[:, 0], np.full(nc, y), R[:, 1]]
 
@@ -160,7 +197,7 @@ def stations():
     parts = [np.linspace(n1, 0.06, int(12 * QB)), np.linspace(0.06, 0.40, int(5 * QB)),
              np.linspace(0.40, Y_WS0 + 0.06, int(36 * QB)), np.linspace(Y_WS0 + 0.06, n0 - 0.16, int(17 * QB)),
              np.linspace(n0 - 0.16, n0, int(14 * QB)),
-             np.linspace(Y_WS0 - 0.25, Y_WS0 - 0.005, int(24 * QB))]   # windshield pillar feet: dense rings
+             np.linspace(Y_WS0 - 0.25, Y_WS0 - 0.005, int(24 * QB))]   # windshield pillar feet: dense rings (the cowl panel covers the lowest 4 cm)
     return np.unique(np.round(np.concatenate(parts), 5))
 
 
@@ -187,7 +224,7 @@ def build_body():
         e = out[-1]; ce = e.mean(0)
         out += [ce + (e - ce) * kk for kk in (0.8, 0.55, 0.3, 0.08)]
         return out
-    rings = close_round(rings[0], rings[1], 0.06, 12)[::-1] + rings + close_round(rings[-1], rings[-2])
+    rings = close_round(rings[0], rings[1], S['end_r_back'], 16)[::-1] + rings + close_round(rings[-1], rings[-2], S['end_r'])
     V, F = loft(rings, cap0=True, cap1=True)
     return np.asarray(V), F
 
@@ -285,6 +322,15 @@ def face_patch(x0, x1, z0, z1, off, nx=16, nz=8, thick=0.0, rear=False, rc=0.0, 
     return patch(Gr, thick, Nn)
 
 
+def build_cowl():
+    """black cowl / wiper panel across the base of the windshield: covers the windshield pillar feet, where the greenhouse
+    leaves the hood, and gives the hood a crisp back edge"""
+    us = np.r_[np.linspace(-0.80, -0.56, 13), np.linspace(-0.50, 0.50, 9), np.linspace(0.56, 0.80, 13)]; vs = np.linspace(0.92, 1.07, 9)   # fixed: dense over the pillar feet at every LOD
+    Gr, Nn = ray_grid(us, vs, lambda u, v: (u, v, 3.0), (0, 0, -1), 0.0)
+    off = np.interp(vs, [0.92, 1.00, 1.035, 1.07], [0.011, 0.011, 0.003, 0.003])[:, None, None]
+    return patch(Gr + Nn * off, 0.004, Nn)
+
+
 def surf_line(pts, d, off, r):
     path = []
     pts = list(pts); pts = pts[::2] + ([pts[-1]] if len(pts) % 2 == 0 else [])
@@ -319,7 +365,7 @@ def build_shut_lines():
 def build_handles():
     out = []; yr = S['door_y'][1]
     for s in (1, -1):
-        p, n = hit((3.0 * s, yr + 0.16, 1.80), (-s, 0, 0))
+        p, n = hit((3.0 * s, yr + 0.16, 1.855), (-s, 0, 0))
         V, F = rbox((0, 0, 0), (0.03, 0.17, 0.035), 0.012, 4); out.append((V + p + n * 0.01, F))
     return merge(*out)
 
@@ -332,9 +378,9 @@ def build_mirrors():
         z = zbelt(y_m) - 0.05
         p, n = hit((3.0 * s, y_m, z), (-s, 0, 0))
         foot = rbox((0, 0, 0), (0.03, 0.12, 0.08), 0.012, 4); foot = (foot[0] + p + n * 0.008, foot[1])
-        hc_ = p + n * 0.135 + [0, -0.02, -0.06]
-        arm1 = tube([p + n * 0.012 + [0, 0, 0.02], p + n * 0.09 + [0, 0, 0.0], hc_ - n * 0.05 + [0, 0, 0.05]], 0.013, 10)
-        arm2 = tube([p + n * 0.012 + [0, 0, -0.02], p + n * 0.10 + [0, 0, -0.05], hc_ - n * 0.05 + [0, 0, -0.03]], 0.011, 10)
+        hc_ = p + n * 0.092 + [0, -0.02, -0.012]          # head just outside the door skin, level with the old truck's mirrors
+        arm1 = tube([p + n * 0.012 + [0, 0, 0.02], p + n * 0.035 + [0, 0, 0.035], hc_ - n * 0.05 + [0, 0, 0.05]], 0.013, 10)
+        arm2 = tube([p + n * 0.012 + [0, 0, -0.02], p + n * 0.035 + [0, 0, -0.04], hc_ - n * 0.05 + [0, 0, -0.03]], 0.011, 10)
         head = rbox((0, 0, 0), (0.13, 0.08, 0.20), 0.028, 6); head = (head[0] + hc_, head[1])
         gl = rbox((0, 0, 0), (0.11, 0.006, 0.175), 0.024, 4); gl = (gl[0] + hc_ + [0, -0.0415, 0], gl[1])
         parts.append((s, [foot, arm1, arm2, head], gl))
@@ -348,7 +394,7 @@ def build_front():
     grille.append(face_patch(-0.43, 0.43, 1.505, 1.775, 0.008, 30, 10, 0.006, rc=0.02))
     for z in np.linspace(1.54, 1.74, 5):
         pts = []
-        for x in np.linspace(-0.42, 0.42, 30):
+        for x in np.linspace(-0.42, 0.42, max(12, int(30 * min(1.0, Q + 0.1)))):
             p, n = hit((x, 4.0, z), (0, -1, 0)); pts.append(p + n * 0.014)
         bars.append(tube(pts, 0.007, 6))
     for s in (1, -1):
@@ -388,9 +434,39 @@ def build_pods():
 def build_bed():
     y0, y1 = S['bed']; zb, zt, zf, t = S['bed_bot'], S['bed_top'], S['bed_floor'], S['bed_wall']; hw = 0.88
     n = max(4, int(6 * Q))
-    outer = rbox((0, (y0 + y1) / 2, (zb + zt) / 2), (2 * hw, y0 - y1, zt - zb), 0.035, n)
+    outer = bed_outer(y0, y1, zb, zt, hw)
     inner = rbox((0, (y0 + y1) / 2, (zf + zt + 0.3) / 2), (2 * (hw - t), y0 - y1 - 2 * t, zt + 0.3 - zf), 0.02, 4)
     return outer, inner
+
+
+def bed_outer(y0, y1, zb, zt, hw, rc=0.02, re=0.02):
+    """bed box lofted along y: square section with tight corners (rc), the cab's body crease on both sides, ends turned
+    over on radius re, flat end plates"""
+    nk = 6; zr, cw = S['crease_z'], S['crease_w']
+    zs = np.r_[np.linspace(zb + rc, zr - 0.30, 3), zr - np.array([0.20, 0.13, 0.08, 0.045, 0.02, 0.0]), zr + cw / 2, zr + cw,
+               np.linspace(zr + cw + 0.04, zt - rc, 3)]
+    def sec(inset):
+        w = hw - inset; b, t = zb + inset, zt - inset; pts = []
+        side = [(w + float(crease(z)) * (1 - inset / re), z) for z in np.clip(zs, b + rc, t - rc)]; pts += side      # right side, up
+        for a in np.linspace(0, math.pi / 2, nk)[1:-1]: pts.append((w - rc + rc * math.cos(a), t - rc + rc * math.sin(a)))
+        pts += [(x, t) for x in np.linspace(w - rc, -(w - rc), 9)]
+        for a in np.linspace(math.pi / 2, math.pi, nk)[1:-1]: pts.append((-w + rc + rc * math.cos(a), t - rc + rc * math.sin(a)))
+        pts += [(-x, z) for x, z in reversed(side)]
+        for a in np.linspace(math.pi, 1.5 * math.pi, nk)[1:-1]: pts.append((-w + rc + rc * math.cos(a), b + rc + rc * math.sin(a)))
+        pts += [(x, b) for x in np.linspace(-(w - rc), w - rc, 9)]
+        for a in np.linspace(1.5 * math.pi, 2 * math.pi, nk)[1:-1]: pts.append((w - rc + rc * math.cos(a), b + rc + rc * math.sin(a)))
+        return np.array(pts)
+    ring0 = sec(0.0)
+    def at(y, inset):
+        r = sec(inset) if inset > 0 else ring0
+        return np.c_[r[:, 0], np.full(len(r), y), r[:, 1]]
+    rings = []
+    for k in range(1, 5)[::-1]:                                  # rear end turned over
+        th = math.pi / 2 * k / 5; rings.append(at(y1 + re * (1 - math.sin(th)), re * (1 - math.cos(th))))
+    for y in np.linspace(y1 + re, y0 - re, 14): rings.append(at(y, 0.0))
+    for k in range(1, 5):
+        th = math.pi / 2 * k / 5; rings.append(at(y0 - re * (1 - math.sin(th)), re * (1 - math.cos(th))))
+    return loft(rings, cap0=True, cap1=True)
 
 
 def build_tubs():
@@ -398,14 +474,18 @@ def build_tubs():
     the bed side, so the arch cut in the bed floor is closed (no hole into the wheel well)"""
     x, y, z = S['wheel_rear']; R = AR(y); t = 0.03; out = []
     zf = S['bed_floor'] - 0.01
-    a0 = math.asin(max(-1, min(1, (zf - z) / (R + t))))
+    P, NR = arch_profile(y, z, R, int(60 * Q) + 20)        # same squared opening the arch cut uses
+    keep = P[:, 1] >= zf
+    i0, i1 = np.argmax(keep), len(keep) - np.argmax(keep[::-1])
+    P, NR = P[i0 - 1:i1 + 1].copy(), NR[i0 - 1:i1 + 1]
+    for k in (0, -1):                                       # end rows meet the floor exactly
+        j = 1 if k == 0 else -2; d = P[k] - P[j]; P[k] = P[j] + d * (zf - P[j][1]) / (d[1] if abs(d[1]) > 1e-9 else 1e-9)
     for s in (1, -1):
         xa, xb = s * 0.58, s * (0.88 - S['bed_wall'] + 0.008)
         rings = []
-        for a in np.linspace(a0, math.pi - a0, int(40 * Q) + 8):
-            ca, sa = math.cos(a), math.sin(a)
-            ri = R - 0.002; ro = R + t
-            rings.append([(xa, y + ri * ca, z + ri * sa), (xa, y + ro * ca, z + ro * sa), (xb, y + ro * ca, z + ro * sa), (xb, y + ri * ca, z + ri * sa)])
+        for (py, pz), (ny, nz) in zip(P, NR):
+            ri = np.array([py, pz]) - np.array([ny, nz]) * 0.002; ro = np.array([py, pz]) + np.array([ny, nz]) * t
+            rings.append([(xa, ri[0], ri[1]), (xa, ro[0], ro[1]), (xb, ro[0], ro[1]), (xb, ri[0], ri[1])])
         V, F = loft(rings, cap0=True, cap1=True)
         if s < 0: F = [tuple(reversed(f)) for f in F]
         out.append((V, F))
@@ -435,18 +515,47 @@ def build_tailgate_line():
     return merge(*out), (handle[0] + hp + hn * 0.008, handle[1])
 
 
+# ------------------------------------------------------------------ squared wheel arches (square-body / OBS truck style)
+def arch_profile(y, z, R, n=None):
+    """the arch opening in the side view: straight sides that lean in, a flat top, 9 cm corner radii (S['arch_sq']).
+    Returns points from the front foot over the top to the rear foot and the unit direction pointing away from the wheel."""
+    n = n or int(90 * max(Q, 0.6))
+    top = z + R * S['arch_sq'][0]; hw = R * S['arch_sq'][1]; bw = R * S['arch_sq'][2]; zb = z - 0.05
+    pts = [(y + bw, zb - 0.70), (y + bw, zb), (y + hw, top), (y - hw, top), (y - bw, zb), (y - bw, zb - 0.70)]
+    out = rounded_polyline(pts, 0.09, 10)
+    P = resample(np.array(out), n)
+    d = np.gradient(P, axis=0); d /= np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9)
+    nrm = np.c_[d[:, 1], -d[:, 0]]                    # path runs front -> rear over the top: the right-hand normal points out
+    c = np.array([y, z]); flip = np.sum((P - c) * nrm, axis=1) < 0; nrm[flip] *= -1
+    return P, nrm
+
+
+def rounded_polyline(pts, r, k):
+    """open polyline with every inner corner rounded on an arc of radius r (k points per arc)"""
+    P = [np.array(p, float) for p in pts]; out = [P[0]]
+    for i in range(1, len(P) - 1):
+        a, b, c = P[i - 1], P[i], P[i + 1]
+        u = (a - b) / np.linalg.norm(a - b); v = (c - b) / np.linalg.norm(c - b)
+        th = math.acos(np.clip(np.dot(u, v), -1, 1)); t = r / math.tan(th / 2)
+        p0, p1 = b + u * t, b + v * t; bis = (u + v) / np.linalg.norm(u + v); cc = b + bis * (r / math.sin(th / 2))
+        a0 = math.atan2(*(p0 - cc)[::-1]); a1 = math.atan2(*(p1 - cc)[::-1])
+        da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+        out += [cc + r * np.array([math.cos(a0 + da * j / k), math.sin(a0 + da * j / k)]) for j in range(k + 1)]
+    out.append(P[-1]); return out
+
+
 # ------------------------------------------------------------------ fender flares: black flares round every arch, on the body and bed
 def build_flares():
     out = []
     for (x, y, z) in (S['wheel_front'], S['wheel_rear']):
         R = AR(y)
         for s in (1, -1):
+            P, NR = arch_profile(y, z, R)
             pts = []
-            for a in np.linspace(0, math.pi, int(70 * Q) + 10):
-                py, pz = y + R * math.cos(a), z + R * math.sin(a)
+            for (py, pz), (ny, nz) in zip(P, NR):
                 if pz < 1.26: continue
                 if py > S['nose'] - 0.02 or py < S['bed'][1] + 0.02: continue
-                pts.append((py, pz, a))
+                pts.append((py, pz, math.atan2(nz, ny)))
             # flare cross-section: a band 9 cm wide around the arch edge, standing 3.5 cm out from the skin, sunk 5 mm into it
             rows = []
             for py, pz, a in pts:
@@ -493,15 +602,16 @@ def build_stripe():
 # ------------------------------------------------------------------ chassis: frame, suspension, axles, drivetrain, roll cage
 def build_chassis():
     fr, mech, shocks, springs, chrome_ = [], [], [], [], []
+    nb = 3 if Q >= 0.8 else 2                                    # chassis box corners: one step fewer in the game files
     wf, wr = S['wheel_front'], S['wheel_rear']
     zfr = 1.18
     for x in (-0.48, 0.48):                                      # frame rails (box tube)
         fr.append(rbox((x, 0.0, zfr), (0.10, 4.66, 0.10), 0.015, 4))
     for y in (2.15, 1.20, 0.25, -0.85, -1.70, -2.25):            # crossmembers
-        fr.append(rbox((0, y, zfr), (0.90, 0.09, 0.10), 0.012, 3))
+        fr.append(rbox((0, y, zfr), (0.90, 0.09, 0.10), 0.012, nb))
     for x in (-0.48, 0.48):                                      # body and bed mounts, frame top to the body floor
         for y in (1.95, 0.75, -0.40, -1.00, -2.05):
-            fr.append(rbox((x, y, (zfr + 0.04 + 1.255) / 2), (0.07, 0.07, 1.255 - zfr - 0.04 + 0.02), 0.01, 3))
+            fr.append(rbox((x, y, (zfr + 0.04 + 1.255) / 2), (0.07, 0.07, 1.255 - zfr - 0.04 + 0.02), 0.01, nb))
     for (x, y, z) in (wf, wr):
         mech.append(tube([(-x + 0.08, y, z), (x - 0.08, y, z)], 0.085, 14))            # axle tube into the hubs
         V, F = lathe([(0.0, -0.17), (0.11, -0.16), (0.17, -0.09), (0.19, 0.0), (0.17, 0.09), (0.11, 0.15), (0.0, 0.16)], 18, 'y')
@@ -518,9 +628,10 @@ def build_chassis():
                 shocks.append(tube([b, b + d * 0.55 * L], 0.042, 12))
                 chrome_.append(tube([b + d * 0.5 * L, t], 0.018, 8))
                 ax = d; perp = np.cross(ax, [1, 0, 0]); perp /= np.linalg.norm(perp); bi = np.cross(ax, perp)
-                hel = [b + d * (0.18 + 0.68 * k / (int(80 * Q) + 20)) * L + 0.056 * (math.cos(k * 0.42 * 120 / (int(80 * Q) + 20)) * perp + math.sin(k * 0.42 * 120 / (int(80 * Q) + 20)) * bi) for k in range(int(80 * Q) + 21)]
+                nh = int(80 * Q) + 20 if Q >= 0.8 else int(60 * Q) + 16
+                hel = [b + d * (0.18 + 0.68 * k / nh) * L + 0.056 * (math.cos(k * 0.42 * 120 / nh) * perp + math.sin(k * 0.42 * 120 / nh) * bi) for k in range(nh + 1)]
                 springs.append(tube(hel, 0.011, 4, cap=True))
-                fr.append(rbox(t + [0, 0, 0.015], (0.10, 0.10, 0.05), 0.01, 3))           # upper mount under the body floor
+                fr.append(rbox(t + [0, 0, 0.015], (0.10, 0.10, 0.05), 0.01, nb))           # upper mount under the body floor
     # chassis side plates (boxed belly sides): from the frame rails down into a shallow belly between the axles, filling the
     # side the way the game truck's lower chassis does
     plates = [[(1.30, 1.235), (1.30, 1.00), (1.12, 0.74), (0.85, 0.70), (-0.85, 0.70), (-1.12, 0.74), (-1.30, 1.00), (-1.30, 1.235)]]
@@ -532,10 +643,10 @@ def build_chassis():
             area = sum(prof[i][0] * prof[(i + 1) % n][1] - prof[(i + 1) % n][0] * prof[i][1] for i in range(n))
             if (s > 0) == (area > 0): F = [tuple(reversed(f)) for f in F]
             fr.append((np.array(V, float), F))
-    fr.append(rbox((0, 2.097, 1.115), (0.92, 0.016, 0.17), 0.006, 3))                     # front skid plate behind the bumper
+    fr.append(rbox((0, 2.097, 1.115), (0.92, 0.016, 0.17), 0.006, nb))                     # front skid plate behind the bumper
     for y_ in (0.78, -0.76):                                                                  # four-link mount crossmembers
-        fr.append(rbox((0, y_, 0.85), (1.00, 0.08, 0.08), 0.01, 3))
-        for s in (1, -1): fr.append(rbox((s * 0.44, y_, 0.995), (0.06, 0.08, 0.27), 0.008, 3))
+        fr.append(rbox((0, y_, 0.85), (1.00, 0.08, 0.08), 0.01, nb))
+        for s in (1, -1): fr.append(rbox((s * 0.44, y_, 0.995), (0.06, 0.08, 0.27), 0.008, nb))
     for (x, y, z) in (wf, wr):                                                                # axle truss under each axle tube
         mech.append(tube([(-x + 0.40, y, z - 0.10), (x - 0.40, y, z - 0.10)], 0.035, 10))
     mech.append(rbox((0, 0.35, 1.02), (0.36, 0.60, 0.26), 0.05, 4))                         # transmission and transfer case
@@ -654,9 +765,19 @@ def boolean(o, cutter, op='DIFFERENCE'):
 def arch_cut(o, wheels):
     for (x, y, z) in wheels:
         for s_ in (-1, 1):
-            bpy.ops.mesh.primitive_cylinder_add(vertices=int(96 * max(Q, 0.6)), radius=AR(y), depth=0.70, location=(s_ * 0.95, y, z), rotation=(0, math.pi / 2, 0))
-            c = bpy.context.active_object; c.data.materials.append(G.MATS['wheel_well_satin'])
-            boolean(o, c); bpy.data.objects.remove(c)
+            P, _ = arch_profile(y, z, AR(y), int(120 * max(Q, 0.6)))
+            x0, x1 = s_ * 0.95 - 0.35, s_ * 0.95 + 0.35; n_ = len(P)
+            Vc = [(x0, py, pz) for py, pz in P] + [(x1, py, pz) for py, pz in P]
+            Fc = [tuple(range(n_ - 1, -1, -1)), tuple(range(n_, 2 * n_))] + [(i, (i + 1) % n_, n_ + (i + 1) % n_, n_ + i) for i in range(n_)]
+            c = obj('arch_cutter', Vc, Fc, ['wheel_well_satin'], smooth=False)
+            import bmesh as _b; _m = _b.new(); _m.from_mesh(c.data); _b.ops.recalc_face_normals(_m, faces=_m.faces[:]); _m.to_mesh(c.data); _m.free()
+            boolean(o, c); bpy.data.objects.remove(c); G.TRIS.pop('arch_cutter', None)
+    import bmesh as _b; _m = _b.new(); _m.from_mesh(o.data)          # the flat arch top leaves zero-area slivers along the cut
+    _b.ops.triangulate(_m, faces=_m.faces[:], quad_method='BEAUTY', ngon_method='BEAUTY')
+    for _ in range(3): _b.ops.dissolve_degenerate(_m, dist=1e-4, edges=[e for e in _m.edges if min(v.co.z for v in e.verts) < 1.75])   # arch region only
+    _b.ops.triangulate(_m, faces=_m.faces[:], quad_method='BEAUTY', ngon_method='BEAUTY')
+    _m.to_mesh(o.data); _m.free(); o.data.update()
+    G.drop_loose(o)                                                    # and any zero-area sliver dissolving could not collapse
     with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o]): bpy.ops.object.shade_auto_smooth(angle=math.radians(40))
 
 
@@ -673,8 +794,9 @@ arch_cut(shell, [S['wheel_front']])
 
 ob, ib = build_bed()
 bed = add('bed', ob, 'paint_body', body)
+_bm = bmesh.new(); _bm.from_mesh(bed.data); bmesh.ops.recalc_face_normals(_bm, faces=_bm.faces[:]); _bm.to_mesh(bed.data); _bm.free()
 inner = obj('bed_inner', ib[0], ib[1], ['mech_bed_liner_satin'], smooth=False)
-boolean(bed, inner); bpy.data.objects.remove(inner)
+boolean(bed, inner); bpy.data.objects.remove(inner); G.TRIS.pop('bed_inner', None)
 arch_cut(bed, [S['wheel_rear']])
 G.drop_loose(bed)
 G.TRIS['bed'] = len(bed.data.polygons)
@@ -692,6 +814,7 @@ def bvh_of(objs):
 BVH = bvh_of([shell])
 trim, glass = build_glass()
 add('window_trim', trim, 'window_trim', body, sharp=60); add('glass', glass, 'glass', body)
+add('front_black_cowl', build_cowl(), 'satin_black', body, sharp=60)
 add('shut_lines', build_shut_lines(), 'satin_black', body)
 add('door_handles', build_handles(), 'satin_black', body)
 for s, mparts, mg in build_mirrors():

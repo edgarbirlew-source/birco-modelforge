@@ -1,4 +1,4 @@
-"""Vehicle first-run gates (engine/vehicle): every mistake Edgar caught on the hot rod and police car must be caught by
+"""Vehicle first-run gates (engine/vehicle): every mistake Edgar caught on the hot rod, police car and monster truck must be caught by
 its gate, and the fixed versions must pass that gate. Uses the real library files. Run: python tests/vehicle_gates_test.py"""
 import os, sys, json, tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
@@ -6,6 +6,7 @@ from engine.vehicle import gates as G, library_gates as LG, batch as B
 D = os.path.join(os.path.dirname(__file__), '..', 'host', 'public', 'models', 'data')
 RH = os.path.join(os.path.dirname(__file__), '..', 'recipes', 'vehicles', 'ccc_hotrod.json')
 RP = os.path.join(os.path.dirname(__file__), '..', 'recipes', 'vehicles', 'ccc_police.json')
+RM = os.path.join(os.path.dirname(__file__), '..', 'recipes', 'vehicles', 'ccc_monster.json')
 ok = []
 
 
@@ -29,6 +30,8 @@ cases = [  # (file, recipe, gate, expected) : rejected version fails, next versi
     ('ccc_police_v2.glb', RP, 'VG08', 'FAIL'), ('ccc_police_v3.glb', RP, 'VG08', 'PASS'),   # navy, not black and white
     ('ccc_police_v3.glb', RP, 'VG09', 'FAIL'), ('ccc_police_v4.glb', RP, 'VG09', 'PASS'),   # lettering too small
     ('ccc_police_v4.glb', RP, 'VG10', 'PASS'), ('ccc_police_v4.glb', RP, 'VG01', 'PASS'),
+    ('ccc_monster_v2.glb', RM, 'VG18', 'FAIL'), ('ccc_monster_v3.glb', RM, 'VG18', 'PASS'),  # soft rounded sides, no crisp lines
+    ('ccc_police_v5.glb', RP, 'VG18', 'SKIP'),                                                  # sedan type: crease check not on yet
 ]
 for f, r, g, want in cases:
     got = st(f, r, g); t(f'{f} {g} {want}', got == want, got)

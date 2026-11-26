@@ -25,7 +25,8 @@
   {"id": "R4", "vehicle": "GT40 G7", "date": "2026-11-07", "by": "Edgar", "words": "failing gates = not published, preview is no exception", "gates": ["self_review verdict"], "build_rule": "NEEDS FIXES models are never shown to Edgar", "caught_on": [], "passes_on": []},
   {"id": "R8", "vehicle": "all", "date": "2026-11-07", "by": "Edgar", "words": "LOD0 under 100k triangles", "gates": ["VG13"], "caught_on": [], "passes_on": []},
   {"id": "MASTER-RULE", "vehicle": "all", "date": "2026-11-04", "by": "Edgar", "words": "never silently overwrite approved masters", "gates": ["VG17"], "caught_on": [], "passes_on": []},
-  {"id": "COLOUR-RULE", "vehicle": "all", "date": "2026-11-08", "by": "Edgar", "words": "every car offers colour options", "gates": ["VG08"], "caught_on": [], "passes_on": []}
+  {"id": "COLOUR-RULE", "vehicle": "all", "date": "2026-11-08", "by": "Edgar", "words": "every car offers colour options", "gates": ["VG08"], "caught_on": [], "passes_on": []},
+  {"id": "L-MT1", "vehicle": "ccc_monster v2", "date": "2026-11-26", "by": "Edgar", "words": "Looks good but needs crisper lines. All of these vehicles are going to start looking the same with those smooth rounded corners", "cause": "soft superellipse sides (exponent 9), round arches and 4-6 cm fillets everywhere: no feature line on the sides, so every procedural vehicle read as the same soft family", "gates": ["VG18"], "build_rule": "tight corner radii (2-3 cm), a real horizontal body crease (one fold of about 17 degrees with a ring point on it), squared arches, crisp hood and roof edges; per-type character in recipes/vehicles/types.json style", "caught_on": ["ccc_monster v2"], "passes_on": ["ccc_monster v3"]}
  ],
  "still_manual": [
   "Look review by Tom and Edgar (does it look like the real vehicle) - gates only stop known mistakes",
