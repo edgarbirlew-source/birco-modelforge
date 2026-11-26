@@ -688,11 +688,9 @@ def build_bed_parts():
         kit_on_rear(LK.tail_lamp(0.15, 0.40, 0.018, cells=2, rev_h=0.08, stand=0.030, q=Q), s * 0.775, 1.665, out, sink=0.004)
         kit_on_rear({'lamp_tail_bezel': [LK.frame_ring(0.15 + 0.026, 0.40 + 0.026, 0.028, [(0.010, -0.004), (0.010, 0.038), (0.005, 0.043),
                                                                                          (0.0, 0.040), (0.0, 0.030)], 4)]}, s * 0.775, 1.665, out, sink=0.004)
-    # tailgate: stamped field (raised frame 7 mm, chamfered both sides), top rail, handle pocket and pull
+    # tailgate: stamped field (raised frame 7 mm, chamfered both sides), handle pocket and pull. v8: no top rail (Edgar: the line across the top doesn't belong)
     kit_on_rear({'tailgate_panel': [LK.frame_ring(1.08, 0.34, 0.03, [(0.034, -0.003), (0.034, 0.002), (0.028, 0.007), (0.006, 0.007),
                                                                      (0.0, 0.002), (0.0, -0.003)], 5)]}, 0.0, 1.565, out)
-    kit_on_rear({'tailgate_panel': [LK.frame_ring(1.22, 0.012, 0.005, [(0.006, -0.003), (0.006, 0.001), (0.003, 0.005), (0.0, 0.005),
-                                                                       (0.0, -0.003)], 3)]}, 0.0, 1.868, out)
     kit_on_rear({'tailgate_pocket': [LK.frame_ring(0.20, 0.06, 0.018, [(0.014, -0.003), (0.014, 0.004), (0.010, 0.007), (0.002, 0.006),
                                                                       (0.0, 0.002)], 4), LK.lens_grid(0.202, 0.062, 0.018, 0.0015, 4, 2, dome=0)]}, 0.0, 1.815, out)
     pull = rbox((0, 0.013, 0.012), (0.15, 0.012, 0.022), 0.006, 4)
@@ -702,11 +700,36 @@ def build_bed_parts():
 
 
 def build_tailgate_line():
-    r, off = 0.0028, 0.0012; zt = S['bed_top']
-    out = [surf_line([(x, -4.0, zt - 0.03) for x in np.linspace(-0.66, 0.66, 60)], (0, 1, 0), off, r),
-           surf_line([(x, -4.0, 1.30) for x in np.linspace(-0.66, 0.66, 60)], (0, 1, 0), off, r)]
-    for s in (1, -1):
-        out.append(surf_line([(s * 0.66, -4.0, z) for z in np.linspace(1.30, zt - 0.03, 40)], (0, 1, 0), off, r))
+    """tailgate shut gaps. v8 (Edgar 2026-11-26 on the tailgate: "The line across the top of the tailgate doesn't belong there.
+    Looks like the tailgate is opening from a frame and that's not how a tailgate works"): a drop-down tailgate's top edge IS
+    the top of the bed's back, so there is no gap line across its face. The two side gaps run from the bottom gap straight up
+    beside the tail lamp housings, over the top edge and across the tailgate's top to the bed, and the bottom gap runs across
+    over the hinges."""
+    r, off = 0.0028, 0.0012; zt = S['bed_top']; xg = 0.672; yR = S['bed'][1]; zb = 1.30
+    out = [surf_line([(x, -4.0, zb) for x in np.linspace(-xg, xg, 60)], (0, 1, 0), off, r, every=2 if Q >= 0.8 else 4)]
+    yE, zE, R_ = yR + 0.04, zt - 0.04, 1.0                      # centre of the swing round the top back edge
+    for sd in (1, -1):
+        pts, dirs = [], []
+        for z in np.linspace(zb, zE, 40 if Q >= 0.8 else 20): pts.append((sd * xg, -4.0, z)); dirs.append((0, 1, 0))
+        for ph in np.radians(np.linspace(5, 85, 12 if Q >= 0.8 else 8)):
+            u = np.array([0, -math.cos(ph), math.sin(ph)]); pts.append(tuple(np.array([sd * xg, yE, zE]) + u * R_)); dirs.append(tuple(-u))
+        for y in np.linspace(yE, yR + S['bed_wall'] - 0.004, 4): pts.append((sd * xg, y, 3.0)); dirs.append((0, 0, -1))
+        path = []
+        for p_, d_ in zip(pts, dirs):
+            q, n = hit(p_, d_)
+            if q is not None and (not path or np.linalg.norm(q - path[-1][0]) > 1e-4): path.append((q, n))
+        out.append(tube(np.array([q + n * off for q, n in path]), r, 4, cap=False))
+    return merge(*out)
+
+
+def build_tailgate_hinges():
+    """v8: the tailgate's hinge pivots at its bottom corners on the bed side posts (black hardware), so it reads as a drop-down
+    gate hung between the bed sides"""
+    out = []; xg = 0.672; yR = S['bed'][1]
+    for sd in (1, -1):
+        q, n = hit((sd * (xg + 0.012), -4.0, 1.30), (0, 1, 0))
+        V, F = lathe([(0.0, 0.0), (0.016, 0.0), (0.016, 0.008), (0.012, 0.012), (0.0, 0.013)], max(8, int(14 * Q)), axis='y')
+        out.append((np.asarray(V) * [1, -1, 1] + q + n * -0.002, F))
     return merge(*out)
 
 
@@ -1057,7 +1080,7 @@ TAIL_MAT = {'lamp_tail_bezel': 'chrome_bright', 'lamp_tail_reflector': 'lamp_ref
             'tailgate_panel': 'paint_body', 'tailgate_pocket': 'mech_step_black', 'tailgate_handle': 'chrome_bright'}
 for k, vfs in tparts.items(): add(k, merge(*vfs), TAIL_MAT[k], body, sharp=40 if k == 'tailgate_panel' else None)
 add('plate', plt, 'plate_number', body)
-add('tailgate_lines', build_tailgate_line(), 'satin_black', body)
+add('tailgate_lines', build_tailgate_line(), 'satin_black', body); add('tailgate_hinges', build_tailgate_hinges(), 'chassis_mech', body)
 add('fender_flares', build_flares(), 'mech_flare_satin', body, sharp=50)
 add('livery_stripe', build_stripe(), 'paint_livery_black', body)
 add('bed_wheel_tubs', build_tubs(), 'mech_bed_liner_satin', body)

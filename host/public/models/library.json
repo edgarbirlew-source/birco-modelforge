@@ -649,14 +649,14 @@
    "id": "ccc_monster",
    "title": "Monster Truck",
    "date": "2026-11-26",
-   "glb": "data/ccc_monster_v7.glb",
-   "sha256": "459568bd48711097e3187f50c9264eea6f6065468501078cb079e4a7b71df02b",
+   "glb": "data/ccc_monster_v8.glb",
+   "sha256": "0fe5bb799a03e490fd3a49f4ec8ae99b83b4a62bc2e57e040d3faf4ef27dac97",
    "thumb": "img/ccc_monster_v7.jpg",
    "photos": [
     "img/ccc_monster_v7.jpg",
     "img/ccc_monster_v7_views.jpg"
    ],
-   "summary": "Cross Country Chaos Monster Truck, v7 (2026-11-26): the rear end, window trim and cab redone on Edgar's notes on v6 (\"We needed to do the rear end and the tailgate the same way\"; \"Still windshield trim missing and trim around back glass and side windows. Also cab isn't designed right\"), matched to his lifted 90s Ford references. Rear: the tailgate has a raised stamped panel and top rail, the handle sits in a black pocket, and the flat end cap that shaded as an X is gone; tail lamps in chrome housings standing 4 cm proud with lens depth and reverse lamps; a pressed chrome step bumper like the front one with black step pads, the plate in a pocket and a hitch receiver. Trim: a bright reveal moulding round the windshield, both door windows and the back glass, over the black surrounds, and chrome drip rails along the roof. Cab: the windshield stands up (about 37 degrees from vertical, was 52), the roof is level (it sagged 4 cm to the back), the glass sides are near upright, and the door glass stops at the door's rear frame, leaving the wide painted pillar of a regular cab. Front end unchanged from v6 (Edgar: \"Front end looks great\"). Same wheel positions and tyre size as the game truck. Monster green by default; the colour picker recolours the body and keeps the black side stripe. The game still uses v1 until Edgar approves.",
+   "summary": "Cross Country Chaos Monster Truck, v8 (2026-11-26): v7 with the tailgate fixed on Edgar's note (\"The line across the top of the tailgate doesn't belong there. Looks like the tailgate is opening from a frame and that's not how a tailgate works\"): no gap line or rail across its face; it is a drop-down gate hung between the bed sides, its side gaps running from the bottom gap up beside the tail lamps and over the top edge, with hinge pivots at the bottom corners. v7: the rear end, window trim and cab redone on Edgar's notes on v6 (\"We needed to do the rear end and the tailgate the same way\"; \"Still windshield trim missing and trim around back glass and side windows. Also cab isn't designed right\"), matched to his lifted 90s Ford references. Rear: the tailgate has a raised stamped panel, the handle sits in a black pocket, and the flat end cap that shaded as an X is gone; tail lamps in chrome housings standing 4 cm proud with lens depth and reverse lamps; a pressed chrome step bumper like the front one with black step pads, the plate in a pocket and a hitch receiver. Trim: a bright reveal moulding round the windshield, both door windows and the back glass, over the black surrounds, and chrome drip rails along the roof. Cab: the windshield stands up (about 37 degrees from vertical, was 52), the roof is level (it sagged 4 cm to the back), the glass sides are near upright, and the door glass stops at the door's rear frame, leaving the wide painted pillar of a regular cab. Front end unchanged from v6 (Edgar: \"Front end looks great\"). Same wheel positions and tyre size as the game truck. Monster green by default; the colour picker recolours the body and keeps the black side stripe. The game still uses v1 until Edgar approves.",
    "source": "Procedural Blender build recon/monster/monster_g1.py (shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's monster truck file (ccc_monster.glb, v1): wheel centres, tyre size, length, width, belt and roof height. No scan, no textures, no photo pixels, no badges; the side stripe is vector geometry (paint_livery_black). Ambient occlusion baked to vertex colour. Photos: Cycles renders of this file. Gates: recon/sedan/gates.py with engine/fuse/integrity_seams_monster.json, evidence/monster_g1.",
    "checks": [
     [
@@ -672,7 +672,7 @@
      true
     ],
     [
-     "Overlap and orphan tests pass on master, game file and low file: the new tailgate panel, handle pocket, tail lamp housings, rear bumper, plate pocket, hitch, window reveal mouldings and drip rails neither cut into the body nor float",
+     "Overlap and orphan tests pass on master, game file and low file: the tailgate panel, gap lines, hinge pivots, handle pocket, tail lamp housings, rear bumper, plate pocket, hitch, window reveal mouldings and drip rails neither cut into the body nor float",
      true
     ],
     [
@@ -680,7 +680,7 @@
      true
     ],
     [
-     "Triangles: game file 99,613 (LOD0 now built with --q=0.42), low file 78,971 (under 100k); this library master 145,862",
+     "Triangles: game file 99,429 (LOD0 built with --q=0.42), low file 78,787 (under 100k); this library master 146,254",
      true
     ],
     [
@@ -688,11 +688,11 @@
      true
     ],
     [
-     "Shop roof scoop, roof light bar, hood scoop, shaker and cowl still seat on a local game build with v7 (car-game test/accessory_fit.js)",
+     "Shop roof scoop, roof light bar, hood scoop, shaker and cowl still seat on a local game build with v8 (car-game test/accessory_fit.js)",
      true
     ],
     [
-     "Owner look review of v7 (rear end, tailgate, window trim, cab)",
+     "Owner look review of v8 (tailgate fix on top of v7's rear end, window trim and cab)",
      null
     ],
     [

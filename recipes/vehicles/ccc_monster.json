@@ -99,6 +99,15 @@
   {
    "version": "v7",
    "glb": "host/public/models/data/ccc_monster_v7.glb",
+   "review": "tailgate reads as opening from a frame (gap line and rail across its top)",
+   "lessons": [
+    "L-MT9"
+   ],
+   "edgar": "The line across the top of the tailgate doesn't belong there. Looks like the tailgate is opening from a frame and that's not how a tailgate works."
+  },
+  {
+   "version": "v8",
+   "glb": "host/public/models/data/ccc_monster_v8.glb",
    "review": "pending",
    "lessons": []
   }
