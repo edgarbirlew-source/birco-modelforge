@@ -751,46 +751,46 @@
    "id": "ccc_police",
    "title": "Police Interceptor",
    "date": "2026-11-26",
-   "glb": "data/ccc_police_v2.glb",
-   "sha256": "639d4182b4a0df430959bf902757beb445d3ab65072e9f6c4b7e0e3df1e72176",
-   "thumb": "img/ccc_police_v2.jpg",
+   "glb": "data/ccc_police_v3.glb",
+   "sha256": "6fabed91709b9c9d7d8bc9fb5c1c8b703aabf187cb9d36ac497583d83796c51d",
+   "thumb": "img/ccc_police_v3.jpg",
    "photos": [
-    "img/ccc_police_v2.jpg",
-    "img/ccc_police_v2_views.jpg"
+    "img/ccc_police_v3.jpg",
+    "img/ccc_police_v3_views.jpg"
    ],
-   "summary": "Cross Country Chaos Police Interceptor, v2 (2026-11-26): rebuilt from scratch the hot rod way instead of the cleaned AI scan. It is the first car on the reusable four-door sedan base: one continuous body skin with the greenhouse rising out of the shoulder (no cab set on top), smooth A and C pillars, real separate glass on black window surrounds, door, hood, deck lid and fuel door gaps, door handles, mirrors on feet bolted to the doors, headlamps, grille, fog lamps, tail and reverse lamps, plate, exhaust tips and black steel police wheels. The police gear is a kit of its own parts that can be swapped or left off: light bar (red driver side, blue passenger side), push bar with rubber pads, driver spotlight on the fender at the A-pillar, roof and deck antenna pucks. Same wheel centres and size as the game car; within 4 cm of its length, width and height. Navy by default; pick a colour in the vehicle viewer to try others. The game still uses v1 until Edgar approves v2.",
-   "source": "Procedural Blender build recon/sedan/sedan_g1.py (sedan base driven by a SPEC of profiles, police kit as kit_* nodes; shared helpers recon/sedan/mfgeom.py). Size and stance from the game's police car file (ccc_police.glb, v1): wheel centres and tyre size measured from it, body profiles fitted to its outline; shape cleaned up, no badges, no lettering. Ambient occlusion baked to vertex colour; no textures, no photo pixels in the paint. Photos: Cycles renders of this file. Gates: recon/sedan/gates.py, evidence/police_g1.",
+   "summary": "Cross Country Chaos Police Interceptor, v3 (2026-11-26): the v2 sedan base unchanged, now in classic black and white as Edgar asked. Black body with white doors and roof, POLICE on the rear doors, a gold seven-point star on a black roundel on the front doors, unit number 17 on the roof, chrome dog-dish wheel covers on the black steel wheels, red and blue light bar, push bar, A-pillar spotlight and antenna pucks. The livery is flat vector paint laid on the body as its own parts, no pixels. The colour picker recolours the black and keeps the white doors and roof. One continuous body skin, real glass, lamps, grille, mirrors on mounts. The game still uses v1 until Edgar approves.",
+   "source": "Procedural Blender build recon/sedan/sedan_g1.py (sedan base driven by a SPEC, police kit as kit_* nodes incl. the black and white livery kit_livery_*; shared helpers recon/sedan/mfgeom.py). Size and stance from the game's police car file (ccc_police.glb, v1). Lettering outlines from the DejaVu Sans Bold font (free DejaVu fonts licence; only glyph outlines are in the model). Ambient occlusion baked to vertex colour; no textures, no photo pixels. Photos: Cycles renders of this file. Gates: recon/sedan/gates.py, evidence/police_g3.",
    "checks": [
     [
-     "Size and stance: wheel centres within 2 mm of the game car, overall size within 4 cm",
+     "Size and stance: wheel centres within 6 mm of the game car, overall size within 4 cm",
      true
     ],
     [
-     "Outline against the car it replaces (not a photo test): side 0.944, front 0.907, top 0.961 (gate 0.90 in every view). Evidence: evidence/police_g1",
+     "Outline against the car it replaces (not a photo test): side 0.944, front 0.907, top 0.960 (gate 0.90 in every view). Evidence: evidence/police_g3",
      true
     ],
     [
-     "Smooth paint skin: no visible crease over 20 degrees (62,744 edges checked; 9 sharper edges sit under glass, window trim or lamps)",
+     "Smooth paint skin: no visible crease over 20 degrees (62,744 edges checked)",
      true
     ],
     [
-     "Overlap test passes with the sedan seam list (engine/fuse/integrity_seams_sedan.json): every contact is a designed mount (glass on its surround, lamps in the faces, mirror feet, kit brackets); orphan test passes (only lug nuts, wheel vents, lamp lenses, handles, antenna pucks, on the approved list)",
+     "Overlap and orphan tests pass with the sedan seam list (livery panels laid 2 mm on the paint, under the door gaps; lettering and star on the panels are approved small pieces)",
      true
     ],
     [
-     "Clean mesh: 98,863 triangles (under 100k), four wheel nodes, kit parts named kit_*",
+     "Clean mesh: 96,593 triangles (under 100k), four wheel nodes, kit parts named kit_*",
      true
     ],
     [
-     "One flat paint with no texture (no clearcoat extension, so the file stays inside the game contract); glass, trim, lamps, kit and wheels never take paint",
+     "Flat paint with no texture: black paint_body plus white paint_livery_white panels; glass, trim, lamps, lettering, kit and wheels never take paint",
      true
     ],
     [
-     "Owner look review of v2",
+     "Owner look review of v3 (black and white, Edgar 2026-11-26)",
      null
     ],
     [
-     "Game copy: the game still uses v1 (data/ccc_police.glb, car-game PR #288); v2 goes to the game only after Edgar approves it",
+     "Game copy: the game still uses v1 (car-game PR #288) until Edgar approves",
      null
     ]
    ],

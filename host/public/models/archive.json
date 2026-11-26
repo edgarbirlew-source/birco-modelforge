@@ -566,6 +566,15 @@
    "from": "Models",
    "why": "Replaced by v2 on 2026-11-26 (procedural sedan base + police kit). Kept for rollback.",
    "glb": "/models/data/ccc_police.glb"
+  },
+  {
+   "id": "ccc_police_v2",
+   "title": "Police Interceptor v2 (navy)",
+   "note": "sedan base + police kit, navy, sha256 639d4182...",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v3 on 2026-11-26: Edgar asked for black and white and more police look. Kept for rollback.",
+   "glb": "/models/data/ccc_police_v2.glb"
   }
  ]
 }

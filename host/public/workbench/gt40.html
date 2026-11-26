@@ -253,7 +253,7 @@ async function load(id){
     if(gt){o.geometry=o.geometry.clone();o.userData.P0=o.geometry.attributes.position.array.slice();o.userData.N0=o.geometry.attributes.normal?o.geometry.attributes.normal.array.slice():null;
       if(o.material&&o.material.name==='paint'){o.material=o.material.clone();paintMat=o.material;hookPaint(paintMat);}return;}
     const arr=Array.isArray(o.material),ms=(arr?o.material:[o.material]).map(mt=>{if(!mt)return mt;
-      if(/^paint/i.test(mt.name)){if(!up.has(mt)){let p;if(mt.isMeshPhysicalMaterial)p=mt.clone();else{p=new THREE.MeshPhysicalMaterial();THREE.MeshStandardMaterial.prototype.copy.call(p,mt);p.defines={STANDARD:'',PHYSICAL:''};}
+      if(/^paint/i.test(mt.name)&&!/livery/i.test(mt.name)){   /* livery panels (police white doors) keep their colour */if(!up.has(mt)){let p;if(mt.isMeshPhysicalMaterial)p=mt.clone();else{p=new THREE.MeshPhysicalMaterial();THREE.MeshStandardMaterial.prototype.copy.call(p,mt);p.defines={STANDARD:'',PHYSICAL:''};}
         up.set(mt,p);PAINT.push({mat:p,orig:{color:p.color.clone(),roughness:p.roughness,metalness:p.metalness,clearcoat:p.clearcoat,clearcoatRoughness:p.clearcoatRoughness,map:p.map,vertexColors:p.vertexColors},tp:(p.map&&mt.userData&&+mt.userData.paintHue)?{hue:+mt.userData.paintHue,ref:+mt.userData.paintRef||0.7,img:p.map.userData.tpOrig||(p.map.userData.tpOrig=p.map.image),tex:null,cache:{}}:null});}return up.get(mt);}
       const k=lampKind(o.name,mt.name);if(!k||!mt.emissive)return mt;
       if(!lit.has(mt)){const c=mt.clone();c.userData={...mt.userData,...LAMP[k]};if(c.map&&!c.emissiveMap)c.emissiveMap=c.map;lit.set(mt,c);}return lit.get(mt);});
