@@ -31,12 +31,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git clone --quiet "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" reports
-          cd reports
+          mkdir reports && cd reports && git init -q
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git config user.name "modelforge-app-issues"
           git config user.email "modelforge-app-issues@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin app-issues >/dev/null; then git checkout -q app-issues
-          else git checkout -q --orphan app-issues && git rm -rq . && printf '# ModelForge app problem reports\n\nOne folder per report under reports/, copied by .github/workflows/app-issues.yml.\n' > README.md && git add README.md && git commit -qm "Start app-issues branch" && git push -q origin app-issues; fi
+          if git ls-remote --exit-code --heads origin app-issues >/dev/null; then git fetch -q --depth 20 origin app-issues && git checkout -q -b app-issues FETCH_HEAD
+          else git checkout -q --orphan app-issues && printf '# ModelForge app problem reports\n\nOne folder per report under reports/, copied by .github/workflows/app-issues.yml.\n' > README.md && git add README.md && git commit -qm "Start app-issues branch" && git push -q origin app-issues; fi
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
