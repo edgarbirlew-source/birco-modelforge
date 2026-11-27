@@ -908,7 +908,7 @@
     "img/ccc_mopar_v2.jpg",
     "img/ccc_mopar_v2_views.jpg"
    ],
-   "summary": "Cross Country Chaos '70 Muscle Coupe, v2 (2026-11-27): a clean ModelForge build replacing the weak AI scan, same car: purple fastback hardtop on the same wheel positions, tyre size, length (4.90 m over the bumpers), width and roof height. Crisp lines: a long flat hood with crisp edges, a hard body crease the whole length of the side, a hip kick over the rear wheel, tight nose and tail turn-overs. Real parts: full-width chrome grille with four round see-through headlamps, twin hood scoops and hood pins, pressed chrome bumpers, full-width tail lamps with reverse lamps, plate in a pocket, twin exhaust tips, pillarless hardtop glass in black surrounds with bright reveals and chrome drip rails, chrome arch lips, pop-open fuel cap, body-colour racing mirrors, Rallye-style wheels, and an interior (buckets, bench, dash, wheel). Purple by default; the paint shop recolours the body. The game still uses v1 until Edgar approves.",
+   "summary": "Cross Country Chaos '70 Muscle Coupe, v2 (2026-11-27): a clean ModelForge build replacing the weak AI scan, same car: purple fastback hardtop on the same wheel positions, tyre size, length (4.90 m over the bumpers), width and roof height. Crisp lines: a long flat hood with crisp edges, a hard body crease the whole length of the side, a hip kick over the rear wheel, tight nose and tail turn-overs. Real parts: full-width chrome grille with four round see-through headlamps, twin hood scoops and hood pins, pressed chrome bumpers, full-width tail lamps with reverse lamps, plate in a pocket, twin exhaust tips, pillarless hardtop glass in black surrounds with bright reveals and chrome drip rails, chrome arch lips, pop-open fuel cap, body-colour racing mirrors, Rallye-style wheels, and an interior (buckets, bench, dash, wheel). Purple by default; the paint shop recolours the body. Approved by Edgar 2026-11-27 and shipped to the game (car-game PR #378: LOD0 95k tris, light model 69k for rivals).",
    "source": "Procedural Blender build recon/coupe/coupe_g1.py (shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's muscle coupe file (ccc_mopar.glb, v1): wheel centres, tyre size, length, width, roof, windshield and backlight positions. No scan, no textures, no photo pixels, no badges. Ambient occlusion baked to vertex colour. Evidence: evidence/coupe_g1.",
    "checks": [
     [
@@ -940,11 +940,11 @@
      true
     ],
     [
-     "Owner look review of v2",
-     null
+     "Owner look review of v2: Edgar approved 2026-11-27 (\"Load this one into the game\")",
+     true
     ],
     [
-     "Game copy: the game still uses v1 until Edgar approves",
+     "Game copy: car-game mopar.glb is the LOD0 build of this car (--q=0.6 --qbody=0.75, 95k tris) plus mopar_lo.glb for rivals, shipped in car-game PR #378 after Edgar's OK; old Rodin coupe kept as rollback",
      null
     ]
    ],

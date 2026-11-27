@@ -58,9 +58,9 @@
   {
    "version": "v2",
    "glb": "host/public/models/data/ccc_mopar_v2.glb",
-   "review": "pending",
+   "review": "approved, shipped to game (car-game PR #378)",
    "date": "2026-11-27",
-   "edgar": null,
+   "edgar": "2026-11-27: \"Load this one into the game\"",
    "lessons": []
   }
  ]
