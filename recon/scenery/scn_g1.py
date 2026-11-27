@@ -1,7 +1,8 @@
 """ModelForge scenery kit, pilot batch 1 (2026-11-26): trees, rocks, roadside.
 
 Builds three kit GLBs (one node per variant, LOD0 in front and LOD1 behind it), written to
-  host/public/models/data/scn_trees_v1.glb, scn_rocks_v1.glb, scn_roadside_v1.glb
+  host/public/models/data/scn_trees_v2.glb (v2 2026-11-27: curved limbs, root flare, bark furrows), scn_rocks_v1.glb, scn_roadside_v1.glb
+  (rocks v2: scn_rocks_g2.py)
 and the game copies (same files) when --game <car-game>/assets/props/mf is given.
 
 Every piece is built from rules (no photos, no third-party meshes). Leaf cards use the game's own leaf atlas
@@ -15,7 +16,7 @@ import io, json, math, os, sys
 import numpy as np
 from PIL import Image, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from scnlib import Part, Kit, Rng, s2l, nrm, tube, box, extrude, ico, fbm
+from scnlib import Part, Kit, Rng, s2l, nrm, tube, box, extrude, ico, fbm, spline
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -138,7 +139,16 @@ def broadleaf(sp, seed, lod=0, season='leaf'):
         c = jit(bcol, 1.05 + .35 * min(1, t * 3))
         if birch and lod == 0 and k is not None and (math.sin(t * 60 + k) > .7): c = jit(c, .35)
         return c
-    tube(bark, trunk, [r0 * 1.25, r0, r0 * .78, r0 * .45], seg, bcol, colf=lambda t: bark_col(t, t * 13), rough=rough)
+    if lod == 0:  # v2 detail: curved trunk with root flare and bark furrows, 14 sides, 12 rings
+        tp, tr = spline(trunk, [r0 * 1.25, r0, r0 * .78, r0 * .45], 12); nr = len(tp)
+        def rough0(k, s, nr=nr):
+            t = k / (nr - 1); ang = s / 14 * 2 * math.pi
+            flare = .55 * max(0, math.cos(5 * ang + ph)) ** 2 * max(0, 1 - t * 5)
+            furrow = (.07 if not birch else .02) * abs(math.sin(ang * 7 + t * 3 + ph))
+            return flare + furrow - .035
+        tube(bark, tp, tr, 14, bcol, colf=lambda t: bark_col(t, t * 13), rough=rough0)
+    else:
+        tube(bark, trunk, [r0 * 1.25, r0, r0 * .78, r0 * .45], seg, bcol, colf=lambda t: bark_col(t, t * 13), rough=rough)
     cc = np.array([top[0], fh + (H - fh) * .55, top[2]]); R = max(S['crown'][1] * 2.2, (H - fh) * .55)
     nl = int(rng.u(S['limbs'][0], S['limbs'][1] + .99)) if lod == 0 else max(3, S['limbs'][0] - 1)
     tips = []
@@ -149,13 +159,20 @@ def broadleaf(sp, seed, lod=0, season='leaf'):
         d = np.array([math.cos(a) * math.cos(upA), math.sin(upA), math.sin(a) * math.cos(upA)])
         end = base + d * L
         mid = base + d * L * .5 + np.array([0, .35, 0])
-        tube(bark, [base, mid, end], [r0 * .62, r0 * .38, r0 * .16], 6 if lod == 0 else 4, bcol, colf=lambda t: bark_col(.4 + t))
+        if lod == 0:  # curved limb: leaves the trunk steeper, bends out, tips droop a little; starts inside the trunk
+            inner = base - d * r0 * .4 + np.array([0, -r0 * .6, 0])
+            bend = base + d * L * .3 + np.array([0, L * .12, 0]); mid2 = base + d * L * .68 + np.array([0, L * .06, 0])
+            lp, lr = spline([inner, bend, mid2, end], [r0 * .7, r0 * .46, r0 * .3, r0 * .14], 9)
+            tube(bark, lp, lr, 10, bcol, colf=lambda t: bark_col(.4 + t))
+        else:
+            tube(bark, [base, mid, end], [r0 * .62, r0 * .38, r0 * .16], 4, bcol, colf=lambda t: bark_col(.4 + t))
         tips.append((end, 1.0))
         if lod == 0:
             for q in range(2):
                 m0 = base + (end - base) * rng.u(.45, .7); a2 = a + (q - .5) * 1.5 + (rng() - .5) * .5
                 d2 = nrm(np.array([math.cos(a2), .55 + rng() * .5, math.sin(a2)])); e2 = m0 + d2 * L * rng.u(.35, .5)
-                tube(bark, [m0, e2], [r0 * .26, r0 * .1], 4, bcol, cap_end=False, colf=lambda t: bark_col(.6 + t))
+                bp, br = spline([m0 - d2 * r0 * .15, m0 + d2 * L * .2 + np.array([0, L * .04, 0]), e2], [r0 * .28, r0 * .18, r0 * .08], 5)
+                tube(bark, bp, br, 7, bcol, colf=lambda t: bark_col(.6 + t))
                 tips.append((e2, .8))
     tips.append((np.array([top[0] + lean * .2, H * .93, top[2]]), 1.05))
     CR = rng.u(*S['crown'])
@@ -404,7 +421,7 @@ def build(game_dir=None):
             vid = f'{kind}_{"ab"[seed - 1]}'
             info.update(family='conifer', species=kind, lod_tris=[tri_count(l0), tri_count(l1)], leaf_scale=1 / LEAF_K, atlas_tile=1)
             K.variant(vid, (x, 0, -36), [l0, l1], info, lod_dz=-14); rows.append((vid, info)); x += 9
-    report['scn_trees'] = dict(bytes=K.write(os.path.join(OUT, 'scn_trees_v1.glb'), dict(kit='scn_trees', version=1, lod_note='LOD1 stands behind LOD0')), variants=rows)
+    report['scn_trees'] = dict(bytes=K.write(os.path.join(OUT, 'scn_trees_v2.glb'), dict(kit='scn_trees', version=2, lod_note='LOD1 stands behind LOD0')), variants=rows)
     # ---- rocks
     K = Kit('scn_rocks'); K.mat('rock', .95)
     x = 0; rows = []
@@ -434,8 +451,8 @@ def build(game_dir=None):
     report['scn_roadside'] = dict(bytes=K.write(os.path.join(OUT, 'scn_roadside_v1.glb'), dict(kit='scn_roadside', version=1)), variants=rows)
     if game_dir:
         os.makedirs(game_dir, exist_ok=True)
-        for k in ('scn_trees', 'scn_rocks', 'scn_roadside'):
-            open(os.path.join(game_dir, k + '.glb'), 'wb').write(open(os.path.join(OUT, k + '_v1.glb'), 'rb').read())
+        for k, v in (('scn_trees', 2), ('scn_roadside', 1)):  # rocks v2 come from scn_rocks_g2.py
+            open(os.path.join(game_dir, k + '.glb'), 'wb').write(open(os.path.join(OUT, f'{k}_v{v}.glb'), 'rb').read())
     return report
 
 

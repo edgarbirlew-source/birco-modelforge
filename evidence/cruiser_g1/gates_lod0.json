@@ -1,0 +1,702 @@
+{
+ "size": {
+  "ref_overall": [
+   2.056,
+   5.0,
+   1.688
+  ],
+  "new_overall": [
+   2.082,
+   5.002,
+   1.678
+  ],
+  "new_body": [
+   2.082,
+   5.002,
+   1.469
+  ],
+  "ref_wheels": {
+   "wheel_front_l": [
+    -0.748,
+    1.659,
+    0.367
+   ],
+   "wheel_front_r": [
+    0.75,
+    1.659,
+    0.369
+   ],
+   "wheel_rear_l": [
+    -0.748,
+    -1.275,
+    0.367
+   ],
+   "wheel_rear_r": [
+    0.75,
+    -1.275,
+    0.369
+   ]
+  },
+  "new_wheels": {
+   "wheel_front_l": [
+    -0.749,
+    1.659,
+    0.368
+   ],
+   "wheel_front_r": [
+    0.749,
+    1.659,
+    0.368
+   ],
+   "wheel_rear_l": [
+    -0.749,
+    -1.275,
+    0.368
+   ],
+   "wheel_rear_r": [
+    0.749,
+    -1.275,
+    0.368
+   ]
+  },
+  "wheel_centre_max_diff_m": 0.001,
+  "overall_max_diff_m": 0.026,
+  "status": "PASS"
+ },
+ "profile": {
+  "max_dz_m": 0.08,
+  "at_y": 0.925,
+  "tol_m": 0.08,
+  "stations": 96,
+  "off_stations": [],
+  "rule": "centreline top line (roof, windshield, backlight, hood, deck) within 8 cm of the car it replaces at every 5 cm station",
+  "status": "PASS"
+ },
+ "outline": {
+  "side": 0.9466,
+  "front": 0.9288,
+  "top": 0.9767,
+  "status": "PASS",
+  "rule": "IoU >= 0.90 in every view against the car it replaces (grey both, red only the old car, blue only the new one)"
+ },
+ "smooth": {
+  "edges": 69364,
+  "creases_over_20deg": 0,
+  "creases_hidden_under_trim": 181,
+  "feature_line_folds": 109,
+  "features": "evidence/cruiser_g1/lod0.features.json",
+  "worst": [],
+  "status": "PASS"
+ },
+ "paint": {
+  "textures": 0,
+  "status": "PASS"
+ },
+ "tris": {
+  "lod0": 97568,
+  "status": "PASS"
+ },
+ "overlap": {
+  "status": "PASS",
+  "failing_pairs": 0,
+  "seam_pairs": 84,
+  "failures": [],
+  "seams": [
+   {
+    "a": "body_headlamp_pods",
+    "b": "body_shell_93b7a6",
+    "cross": 300,
+    "under1mm": 72,
+    "reason": "headlamp nacelles sunk 4 cm into the fender ends"
+   },
+   {
+    "a": "body_headlamp_pods",
+    "b": "lamp_head",
+    "cross": 140,
+    "under1mm": 142,
+    "reason": "headlamps set into the nacelle mouths, chrome bezel on the nacelle"
+   },
+   {
+    "a": "body_headlamp_pods",
+    "b": "lamp_head_bezel",
+    "cross": 336,
+    "under1mm": 58,
+    "reason": "headlamps set into the nacelle mouths, chrome bezel on the nacelle"
+   },
+   {
+    "a": "body_shell_0a1bb1",
+    "b": "body_shell_93b7a6",
+    "cross": 0,
+    "under1mm": 3357,
+    "reason": "the paint skin and the wheel-well faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_0a1bb1",
+    "b": "interior_floor",
+    "cross": 58,
+    "under1mm": 72,
+    "reason": "door cards, floor, dash and headliner fixed to the inside of the body"
+   },
+   {
+    "a": "body_shell_0a1bb1",
+    "b": "interior_seats",
+    "cross": 28,
+    "under1mm": 72,
+    "reason": "door cards, floor, dash and headliner fixed to the inside of the body"
+   },
+   {
+    "a": "body_shell_0a1bb1",
+    "b": "interior_trim",
+    "cross": 142,
+    "under1mm": 34,
+    "reason": "door cards, floor, dash and headliner fixed to the inside of the body"
+   },
+   {
+    "a": "body_shell_0a1bb1",
+    "b": "side_trim",
+    "cross": 0,
+    "under1mm": 694,
+    "reason": "side spears, wedge spears, rocker and skirt mouldings clipped to the skin"
+   },
+   {
+    "a": "body_shell_0a1bb1",
+    "b": "underbody",
+    "cross": 672,
+    "under1mm": 10,
+    "reason": "frame rails and tank under the floor"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "bumper_brackets",
+    "cross": 168,
+    "under1mm": 110,
+    "reason": "bumper brackets bolted to the nose and tail"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "bumper_front",
+    "cross": 458,
+    "under1mm": 515,
+    "reason": "bumper brackets bolted to the nose and tail"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "bumper_rear",
+    "cross": 367,
+    "under1mm": 166,
+    "reason": "bumper brackets bolted to the nose and tail"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "deck_handle",
+    "cross": 62,
+    "under1mm": 140,
+    "reason": "deck lid handle on the tail panel"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "door_handles",
+    "cross": 74,
+    "under1mm": 124,
+    "reason": "door handles bolted to the door skin"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "grille_bars",
+    "cross": 8,
+    "under1mm": 488,
+    "reason": "grille surround and backing set into the nose"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "grille_surround",
+    "cross": 400,
+    "under1mm": 209,
+    "reason": "grille surround and backing set into the nose"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "hood_windsplits",
+    "cross": 292,
+    "under1mm": 288,
+    "reason": "chrome windsplits laid on the hood"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "lamp_head_bucket",
+    "cross": 116,
+    "under1mm": 155,
+    "reason": "lamp bezels and buckets set into the nose and tail panels"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "lamp_reverse_bulb",
+    "cross": 20,
+    "under1mm": 64,
+    "reason": "lamp bezels and buckets set into the nose and tail panels"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "lamp_reverse_reflector",
+    "cross": 0,
+    "under1mm": 67,
+    "reason": "lamp bezels and buckets set into the nose and tail panels"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "lamp_tail_bezel",
+    "cross": 142,
+    "under1mm": 43,
+    "reason": "lamp bezels and buckets set into the nose and tail panels"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "lamp_tail_bulb",
+    "cross": 72,
+    "under1mm": 0,
+    "reason": "lamp bezels and buckets set into the nose and tail panels"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "lamp_tail_reflector",
+    "cross": 0,
+    "under1mm": 132,
+    "reason": "lamp bezels and buckets set into the nose and tail panels"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "lamp_turn_bezel",
+    "cross": 76,
+    "under1mm": 2,
+    "reason": "lamp bezels and buckets set into the nose and tail panels"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "lamp_turn_bulb",
+    "cross": 0,
+    "under1mm": 2,
+    "reason": "lamp bezels and buckets set into the nose and tail panels"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "livery_quarter_insert",
+    "cross": 28,
+    "under1mm": 91,
+    "reason": "silver wedge insert laid on the rear quarter"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "mirror_l",
+    "cross": 50,
+    "under1mm": 11,
+    "reason": "mirror feet bolted to the fender tops"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "mirror_r",
+    "cross": 50,
+    "under1mm": 11,
+    "reason": "mirror feet bolted to the fender tops"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "plate_pocket",
+    "cross": 170,
+    "under1mm": 10,
+    "reason": "rear plate in its pocket on the tail panel"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "shut_lines",
+    "cross": 5486,
+    "under1mm": 5722,
+    "reason": "door, hood, deck lid and skirt gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "side_trim",
+    "cross": 4386,
+    "under1mm": 3983,
+    "reason": "side spears, wedge spears, rocker and skirt mouldings clipped to the skin"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "trim_bright_reveal",
+    "cross": 2341,
+    "under1mm": 1702,
+    "reason": "reveal moulding laps the painted edge of each window opening"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "trim_surround_black",
+    "cross": 164,
+    "under1mm": 310,
+    "reason": "black window surround laid 2.5 mm over the greenhouse skin round each opening"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "trim_surround_pillar_feet",
+    "cross": 648,
+    "under1mm": 750,
+    "reason": "chrome pillar-foot moulding laid on the greenhouse corner where it meets the belt, against the window surround"
+   },
+   {
+    "a": "body_shell_93b7a6",
+    "b": "underbody",
+    "cross": 250,
+    "under1mm": 70,
+    "reason": "frame rails and tank under the floor"
+   },
+   {
+    "a": "bumper_brackets",
+    "b": "bumper_front",
+    "cross": 68,
+    "under1mm": 0,
+    "reason": "bumper face, guards, brackets, plate pocket"
+   },
+   {
+    "a": "bumper_brackets",
+    "b": "bumper_rear",
+    "cross": 68,
+    "under1mm": 0,
+    "reason": "bumper face, guards, brackets, plate pocket"
+   },
+   {
+    "a": "bumper_front",
+    "b": "bumper_guards",
+    "cross": 204,
+    "under1mm": 80,
+    "reason": "bumper face, guards, brackets, plate pocket"
+   },
+   {
+    "a": "bumper_front",
+    "b": "bumper_plate_pocket",
+    "cross": 46,
+    "under1mm": 41,
+    "reason": "bumper face, guards, brackets, plate pocket"
+   },
+   {
+    "a": "bumper_front",
+    "b": "grille",
+    "cross": 13,
+    "under1mm": 2,
+    "reason": "grille surround sits on the bumper's top lip"
+   },
+   {
+    "a": "bumper_front",
+    "b": "grille_bars",
+    "cross": 164,
+    "under1mm": 0,
+    "reason": "grille surround sits on the bumper's top lip"
+   },
+   {
+    "a": "bumper_front",
+    "b": "grille_surround",
+    "cross": 47,
+    "under1mm": 17,
+    "reason": "grille surround sits on the bumper's top lip"
+   },
+   {
+    "a": "bumper_guards",
+    "b": "bumper_rear",
+    "cross": 132,
+    "under1mm": 56,
+    "reason": "bumper face, guards, brackets, plate pocket"
+   },
+   {
+    "a": "bumper_guards",
+    "b": "grille_surround",
+    "cross": 30,
+    "under1mm": 0,
+    "reason": "grille surround sits on the bumper's top lip"
+   },
+   {
+    "a": "bumper_plate_pocket",
+    "b": "plate_front",
+    "cross": 44,
+    "under1mm": 162,
+    "reason": "front plate on the bumper"
+   },
+   {
+    "a": "glass",
+    "b": "trim_bright_reveal",
+    "cross": 704,
+    "under1mm": 240,
+    "reason": "reveal moulding and the chrome division bar next to the glass edge"
+   },
+   {
+    "a": "glass",
+    "b": "trim_surround_black",
+    "cross": 88,
+    "under1mm": 78,
+    "reason": "glass laid on its black surround"
+   },
+   {
+    "a": "grille",
+    "b": "grille_bars",
+    "cross": 234,
+    "under1mm": 6,
+    "reason": "grille surround, backing, bars, centre bar and boss are one assembly"
+   },
+   {
+    "a": "grille",
+    "b": "grille_surround",
+    "cross": 42,
+    "under1mm": 0,
+    "reason": "grille surround, backing, bars, centre bar and boss are one assembly"
+   },
+   {
+    "a": "grille_bars",
+    "b": "grille_boss",
+    "cross": 79,
+    "under1mm": 88,
+    "reason": "grille surround, backing, bars, centre bar and boss are one assembly"
+   },
+   {
+    "a": "grille_bars",
+    "b": "grille_centre_bar",
+    "cross": 166,
+    "under1mm": 8,
+    "reason": "grille surround, backing, bars, centre bar and boss are one assembly"
+   },
+   {
+    "a": "grille_bars",
+    "b": "grille_surround",
+    "cross": 42,
+    "under1mm": 212,
+    "reason": "grille surround, backing, bars, centre bar and boss are one assembly"
+   },
+   {
+    "a": "grille_boss",
+    "b": "grille_centre_bar",
+    "cross": 40,
+    "under1mm": 12,
+    "reason": "grille surround, backing, bars, centre bar and boss are one assembly"
+   },
+   {
+    "a": "grille_centre_bar",
+    "b": "grille_surround",
+    "cross": 0,
+    "under1mm": 22,
+    "reason": "grille surround, backing, bars, centre bar and boss are one assembly"
+   },
+   {
+    "a": "interior_floor",
+    "b": "interior_seats",
+    "cross": 60,
+    "under1mm": 2,
+    "reason": "seats, door cards, floor, dash, headliner and steering wheel are one trimmed cabin"
+   },
+   {
+    "a": "interior_floor",
+    "b": "interior_trim",
+    "cross": 8,
+    "under1mm": 10,
+    "reason": "seats, door cards, floor, dash, headliner and steering wheel are one trimmed cabin"
+   },
+   {
+    "a": "interior_steering",
+    "b": "interior_trim",
+    "cross": 60,
+    "under1mm": 10,
+    "reason": "seats, door cards, floor, dash, headliner and steering wheel are one trimmed cabin"
+   },
+   {
+    "a": "lamp_head",
+    "b": "lamp_head_bezel",
+    "cross": 112,
+    "under1mm": 0,
+    "reason": "lamp assemblies: bezel, bucket, reflector, bulb and lens nest inside each other"
+   },
+   {
+    "a": "lamp_head_bezel",
+    "b": "lamp_head_bucket",
+    "cross": 112,
+    "under1mm": 168,
+    "reason": "lamp assemblies: bezel, bucket, reflector, bulb and lens nest inside each other"
+   },
+   {
+    "a": "lamp_reverse",
+    "b": "lamp_tail_bezel",
+    "cross": 76,
+    "under1mm": 60,
+    "reason": "lamp assemblies: bezel, bucket, reflector, bulb and lens nest inside each other"
+   },
+   {
+    "a": "lamp_reverse_bulb",
+    "b": "lamp_reverse_reflector",
+    "cross": 64,
+    "under1mm": 32,
+    "reason": "lamp assemblies: bezel, bucket, reflector, bulb and lens nest inside each other"
+   },
+   {
+    "a": "lamp_tail",
+    "b": "lamp_tail_bezel",
+    "cross": 30,
+    "under1mm": 96,
+    "reason": "lamp assemblies: bezel, bucket, reflector, bulb and lens nest inside each other"
+   },
+   {
+    "a": "lamp_tail_bulb",
+    "b": "lamp_tail_reflector",
+    "cross": 128,
+    "under1mm": 104,
+    "reason": "lamp assemblies: bezel, bucket, reflector, bulb and lens nest inside each other"
+   },
+   {
+    "a": "lamp_turn",
+    "b": "lamp_turn_bezel",
+    "cross": 0,
+    "under1mm": 126,
+    "reason": "lamp assemblies: bezel, bucket, reflector, bulb and lens nest inside each other"
+   },
+   {
+    "a": "lamp_turn_bulb",
+    "b": "lamp_turn_reflector",
+    "cross": 64,
+    "under1mm": 32,
+    "reason": "lamp assemblies: bezel, bucket, reflector, bulb and lens nest inside each other"
+   },
+   {
+    "a": "livery_quarter_insert",
+    "b": "side_trim",
+    "cross": 466,
+    "under1mm": 480,
+    "reason": "wedge spears frame the silver insert"
+   },
+   {
+    "a": "mirror_l",
+    "b": "mirror_l_glass",
+    "cross": 72,
+    "under1mm": 170,
+    "reason": "mirror glass in its chrome head"
+   },
+   {
+    "a": "mirror_r",
+    "b": "mirror_r_glass",
+    "cross": 72,
+    "under1mm": 170,
+    "reason": "mirror glass in its chrome head"
+   },
+   {
+    "a": "shut_lines",
+    "b": "side_trim",
+    "cross": 206,
+    "under1mm": 54,
+    "reason": "spears cross the door and skirt gaps"
+   },
+   {
+    "a": "shut_lines",
+    "b": "trim_bright_reveal",
+    "cross": 48,
+    "under1mm": 10,
+    "reason": "door gaps end under the reveal moulding"
+   },
+   {
+    "a": "shut_lines",
+    "b": "trim_surround_black",
+    "cross": 14,
+    "under1mm": 14,
+    "reason": "door gaps end under the window surround"
+   },
+   {
+    "a": "trim_bright_reveal",
+    "b": "trim_surround_black",
+    "cross": 1141,
+    "under1mm": 473,
+    "reason": "bright reveal moulding seated on the outer edge of the black window surround"
+   },
+   {
+    "a": "wheel_front_l_2f5052",
+    "b": "wheel_front_l_46e2f9",
+    "cross": 0,
+    "under1mm": 600,
+    "reason": "tyre, whitewall, cover, cap and flutes of one wheel"
+   },
+   {
+    "a": "wheel_front_l_2f5052",
+    "b": "wheel_front_l_500c4a",
+    "cross": 0,
+    "under1mm": 72,
+    "reason": "tyre, whitewall, cover, cap and flutes of one wheel"
+   },
+   {
+    "a": "wheel_front_l_500c4a",
+    "b": "wheel_front_l_94923a",
+    "cross": 184,
+    "under1mm": 584,
+    "reason": "tyre, whitewall, cover, cap and flutes of one wheel"
+   },
+   {
+    "a": "wheel_front_r_237682",
+    "b": "wheel_front_r_cbbd10",
+    "cross": 0,
+    "under1mm": 72,
+    "reason": "tyre, whitewall, cover, cap and flutes of one wheel"
+   },
+   {
+    "a": "wheel_front_r_237682",
+    "b": "wheel_front_r_ec74ce",
+    "cross": 200,
+    "under1mm": 584,
+    "reason": "tyre, whitewall, cover, cap and flutes of one wheel"
+   },
+   {
+    "a": "wheel_front_r_4bc9cc",
+    "b": "wheel_front_r_cbbd10",
+    "cross": 0,
+    "under1mm": 600,
+    "reason": "tyre, whitewall, cover, cap and flutes of one wheel"
+   },
+   {
+    "a": "wheel_rear_l_068db1",
+    "b": "wheel_rear_l_b68416",
+    "cross": 0,
+    "under1mm": 72,
+    "reason": "tyre, whitewall, cover, cap and flutes of one wheel"
+   },
+   {
+    "a": "wheel_rear_l_068db1",
+    "b": "wheel_rear_l_f22299",
+    "cross": 0,
+    "under1mm": 600,
+    "reason": "tyre, whitewall, cover, cap and flutes of one wheel"
+   },
+   {
+    "a": "wheel_rear_l_b2e3cc",
+    "b": "wheel_rear_l_b68416",
+    "cross": 184,
+    "under1mm": 584,
+    "reason": "tyre, whitewall, cover, cap and flutes of one wheel"
+   },
+   {
+    "a": "wheel_rear_r_89309f",
+    "b": "wheel_rear_r_a74e04",
+    "cross": 200,
+    "under1mm": 584,
+    "reason": "tyre, whitewall, cover, cap and flutes of one wheel"
+   },
+   {
+    "a": "wheel_rear_r_a068ee",
+    "b": "wheel_rear_r_a74e04",
+    "cross": 0,
+    "under1mm": 72,
+    "reason": "tyre, whitewall, cover, cap and flutes of one wheel"
+   },
+   {
+    "a": "wheel_rear_r_a068ee",
+    "b": "wheel_rear_r_ba14cc",
+    "cross": 0,
+    "under1mm": 600,
+    "reason": "tyre, whitewall, cover, cap and flutes of one wheel"
+   }
+  ]
+ },
+ "orphan": {
+  "status": "PASS",
+  "orphans": 0,
+  "approved_small_pieces": 50,
+  "failures": []
+ },
+ "all": "PASS"
+}

@@ -4,6 +4,8 @@ For every entry: the GLB exists and matches its sha256, no listed check is marke
 passes its consumer contract again: characters = the Recon Games rig (bones, armature, mesh, clips, one tail), or the rig a character lists under "rig" (armature, bones, clips);
 vehicles = car-game contract (body + four wheel_* nodes, paint_body material, no meshopt/Draco/quantization, 15 MB max);
 a vehicle marked "use": "viewer" (a smoother copy for /models/ only) may use KHR_mesh_quantization, EXT_meshopt_compression and KHR_materials_clearcoat and must say where the game copy stands.
+kind "bike" (motorcycles and the trike, category vehicles) needs 2 or 3 wheel_* nodes, paint_body, car-game extensions only, 15 MB max and a "Game copy" line.
+kind "boat" (car-game boats, category vehicles) needs a paint* material, no node named wheel, no required extension the game lacks, 15 MB max and a "Game copy" line.
 A vehicle marked "use": "preview" (a draft shown on /models/ and in the vehicle viewer, e.g. the GT40 and the F-350) skips the
 car-game contract but needs at least 4 wheel nodes, a paint* material (the viewer's paint colour works on it), 15 MB max
 and a "Game copy" line that says where the game copy stands.
@@ -52,10 +54,28 @@ def main():
             clips = {a.get('name') for a in j.get('animations', [])}
             if not CLIPS <= clips: fails.append(f"{m['id']}: missing moves {sorted(CLIPS - clips)}")
             if len([x for x in names if x and x.startswith('tail')]) != 3: fails.append(f"{m['id']}: tail chain is not exactly tail1-3")
+        elif m['kind'] == 'bike':
+            # motorcycles and the trike (car-game bike: true / 53_trike): 2 or 3 wheel_* nodes, paint_body, car-game extensions only
+            wheels = [x for x in names if x and x.startswith('wheel')]
+            if len(wheels) not in (2, 3): fails.append(f"{m['id']}: {len(wheels)} wheel nodes, want 2 (bike) or 3 (trike)")
+            if any('wheel' in (x or '').lower() for x in names if x not in wheels): fails.append(f"{m['id']}: a non-wheel node is named wheel (the game would spin it)")
+            if not any(x.get('name') == 'paint_body' for x in j.get('materials', [])): fails.append(f"{m['id']}: no paint_body material")
+            bad = set(j.get('extensionsUsed', [])) - CAR_EXT_OK
+            if bad: fails.append(f"{m['id']}: extensions the game does not load: {sorted(bad)}")
+            if not any(c[1] is None and 'Game copy' in c[0] for c in m.get('checks', [])): fails.append(f"{m['id']}: bike must say where the game copy stands")
+            if len(b) > 15 * 1024 * 1024: fails.append(f"{m['id']}: over 15 MB")
         elif m['kind'] == 'vehicle' and m.get('use') == 'preview':
             if len([x for x in names if x and x.startswith('wheel')]) < 4: fails.append(f"{m['id']}: fewer than 4 wheel nodes")
             if not any((x.get('name') or '').startswith('paint') for x in j.get('materials', [])): fails.append(f"{m['id']}: no paint material for the viewer")
             if not any(c[1] is None and 'Game copy' in c[0] for c in m.get('checks', [])): fails.append(f"{m['id']}: preview car must say where the game copy stands")
+            if len(b) > 15 * 1024 * 1024: fails.append(f"{m['id']}: over 15 MB")
+        elif m['kind'] == 'boat':
+            # boats (car-game drive 'boat'): no wheels; the game spins any node named *wheel*, so none may carry it
+            if any('wheel' in (x or '').lower() for x in names): fails.append(f"{m['id']}: a boat node is named wheel (the game would spin it)")
+            if not any((x.get('name') or '').startswith('paint') for x in j.get('materials', [])): fails.append(f"{m['id']}: no paint material (the game repaints paint*)")
+            bad = set(j.get('extensionsRequired', [])) - CAR_EXT_OK - {'KHR_mesh_quantization'}
+            if bad: fails.append(f"{m['id']}: required extensions the game does not load: {sorted(bad)}")
+            if not any(c[1] is None and 'Game copy' in c[0] for c in m.get('checks', [])): fails.append(f"{m['id']}: boat must say where the game copy stands")
             if len(b) > 15 * 1024 * 1024: fails.append(f"{m['id']}: over 15 MB")
         elif m['kind'] == 'vehicle':
             wheels = [x for x in names if x and x.startswith('wheel')]

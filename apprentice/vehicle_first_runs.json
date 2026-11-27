@@ -60,9 +60,34 @@
     }
    ],
    "notes": "The builder thread iterated against its own gates (smooth, overlap, orphan, triangles, paint coverage) before opening PR #241, so this is the first published version, not literally the first Blender run. It had not run these vehicle gates."
+  },
+  {
+   "vehicle": "ccc_mopar",
+   "glb": "recon/coupe/coupe_g1.py run 1 (not kept; run 2 = host/public/models/data/ccc_mopar_v2.glb)",
+   "built_by": "thread 'Build the Mopar for the game' (2026-11-27)",
+   "gated": "2026-11-27 18:30 UTC",
+   "rules_commit_when_gated": "b774226",
+   "rules_frozen_at": "b774226 (VG01-VG22; coupe crisp_lines switched on in this PR after run 1, as the recipe note said)",
+   "first_run_all": "FAIL",
+   "failed": [
+    "VG01 size",
+    "VG19 lamp_build"
+   ],
+   "passed": null,
+   "gates": null,
+   "warnings": [
+    "VG04 attached: interior seats float above the floor (hidden group, warning only)",
+    "VG05 glass_shade: glass is opaque (alpha 1)"
+   ],
+   "evidence": "evidence/coupe_g1/README.md",
+   "what_the_failures_were": [
+    "VG01: racing mirrors stood 4 cm too far out (width 2.178 m vs 2.088 m + 5 cm); real defect, fixed by moving the heads in",
+    "VG19: amber park lamps only 2.8 cm deep (need 4 cm); real defect, fixed by standing them 3.6 cm proud"
+   ],
+   "notes": "Run 2: self-review READY (all applicable gates pass). Pass counts for run 1 were not saved."
   }
  ],
- "first_run_pass_rate": "0/1 (monster truck: 5 review gates failed; 4 of the 5 failures are real defects, 1 partly a false alarm)",
+ "first_run_pass_rate": "0/1 (monster truck: 5 review gates failed; 4 of the 5 failures are real defects, 1 partly a false alarm); muscle coupe: run 1 failed 2 gates (both real defects), run 2 READY",
  "rule_versions": [
   {
    "date": "2026-11-26",

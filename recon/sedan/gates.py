@@ -2,9 +2,11 @@
 #   size      body length / width / height and wheel centres vs the reference file
 #   outline   silhouette overlap (IoU) per view: side, front, top (ortho, 200 px/m), reference = the game's current car
 #             (this is a shape-and-stance check against the file it replaces, not a photo test)
+#   profile   centreline top line (roof, windshield, backlight, hood, deck) within 8 cm of the reference at every 5 cm station
+#             (MF_PROFILE_TOL to change); catches a cabin in the wrong place that the area-based outline score hides
 #   smooth    body paint skin: no visible crease sharper than 20 degrees between neighbouring faces (MF_FEATURES=OUT.features.json:
 #             up to the declared max_deg within tol of the build's declared crisp feature lines; away from the wheel
-#             arches; creases within 2 cm of glass, window trim, lamps or black inserts are hidden and counted apart)
+#             arches; creases within 2 cm of glass, window trim (window_trim* or trim_surround*), lamps or black inserts are hidden and counted apart)
 #   overlap / orphan   engine/fuse/integrity.py with the sedan seam list (engine/fuse/integrity_seams_sedan.json)
 #   paint     no textures anywhere, paint_body is one flat colour (no photo pixels)
 #   tris      LOD0 under 100k triangles
@@ -68,6 +70,30 @@ def main():
     do = float(np.abs((nb1 - nb0) - (rb1 - rb0)).max())
     res['size']['wheel_centre_max_diff_m'] = round(float(dw), 4); res['size']['overall_max_diff_m'] = round(do, 3)
     res['size']['status'] = 'PASS' if dw <= 0.01 and do <= 0.05 else 'FAIL'
+    # ---- profile: the centreline roof / hood / deck line against the car it replaces (L-CR1, cruiser v2 2026-11-27: the outline gate
+    #      passed 0.94 while the roof ran 0.6 m too far back as a fastback; area scores hide where the cabin sits)
+    def top_line(parts, step=0.05):
+        pts = []
+        for n, v in parts.items():                  # points spread over every triangle (a scan's big flat roof faces have no vertices inside)
+            if n.startswith(('wheel', 'q_wheel', 'mirror', 'kit_', 'antenna')) or not len(v[1]): continue
+            T = v[0][v[1]]; a = 0.5 * np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1)
+            m = np.minimum(np.ceil(a * 4000).astype(int), 400); rep = np.repeat(np.arange(len(T)), m)
+            u, w = np.random.default_rng(0).random((2, len(rep))); f = u + w > 1; u[f], w[f] = 1 - u[f], 1 - w[f]
+            pts.append(T[rep, 0] + u[:, None] * (T[rep, 1] - T[rep, 0]) + w[:, None] * (T[rep, 2] - T[rep, 0])); pts.append(v[0])
+        A = np.vstack(pts)
+        A = A[np.abs(A[:, 0]) < 0.30]; k = np.floor(A[:, 1] / step).astype(int)
+        z = {}
+        for kk, zz in zip(k, A[:, 2]): z[kk] = max(z.get(kk, -9), zz)
+        return z
+    tr, tn = top_line(R), top_line(N); ks = sorted(set(tr) & set(tn))
+    ks = ks[2:-2]                                   # skip the bumper ends
+    dz = [(round(float(tn[k] - tr[k]), 3), round((k + 0.5) * 0.05, 3)) for k in ks]
+    worst = max(dz, key=lambda d: abs(d[0])) if dz else (0.0, 0.0)
+    lim = float(os.environ.get('MF_PROFILE_TOL', '0.08'))
+    res['profile'] = dict(max_dz_m=worst[0], at_y=worst[1], tol_m=lim, stations=len(dz),
+                          off_stations=[d for d in dz if abs(d[0]) > lim][:12],
+                          rule=f'centreline top line (roof, windshield, backlight, hood, deck) within {lim * 100:.0f} cm of the car it replaces at every 5 cm station',
+                          status='PASS' if abs(worst[0]) <= lim else 'FAIL')
     # ---- outline per view
     lo = np.minimum(rb0, nb0) - 0.05; hi = np.maximum(rb1, nb1) + 0.05
     boxes = {'side': ((lo[1], hi[1]), (lo[2], hi[2])), 'front': ((lo[0], hi[0]), (lo[2], hi[2])), 'top': ((lo[0], hi[0]), (lo[1], hi[1]))}
@@ -85,7 +111,7 @@ def main():
     # ---- smoothness of the paint skin
     worst = []; nbad = 0; nedge = 0; hidden = 0
     from scipy.spatial import cKDTree
-    cover = np.vstack([v[0] for n, v in N.items() if n.startswith(('window_trim', 'glass', 'lamp_', 'grille', 'front_black', 'rear_black', 'plate', 'fender_flares'))])
+    cover = np.vstack([v[0] for n, v in N.items() if n.startswith(('window_trim', 'trim_surround', 'glass', 'lamp_', 'grille', 'front_black', 'rear_black', 'plate', 'fender_flares'))])
     ctree = cKDTree(cover)
     feat = None; fpath = os.environ.get('MF_FEATURES')    # deliberate crisp feature lines declared by the build (see monster_g1.py)
     if fpath:
@@ -128,10 +154,10 @@ def main():
     res['overlap'] = {k: ig['overlap'][k] for k in ('status', 'failing_pairs', 'seam_pairs', 'failures')}
     res['overlap']['seams'] = [dict(a=s['a'], b=s['b'], cross=s['crossing_points'], under1mm=s['points_under_1mm'], reason=s['seam']) for s in ig['overlap']['seams']]
     res['orphan'] = {k: ig['orphan'][k] for k in ('status', 'orphans', 'approved_small_pieces', 'failures')}
-    res['all'] = 'PASS' if all(res[k]['status'] == 'PASS' for k in ('size', 'outline', 'smooth', 'paint', 'tris', 'overlap', 'orphan')) else 'FAIL'
+    res['all'] = 'PASS' if all(res[k]['status'] == 'PASS' for k in ('size', 'outline', 'profile', 'smooth', 'paint', 'tris', 'overlap', 'orphan')) else 'FAIL'
     json.dump(res, open(out, 'w'), indent=1, default=float)
     print('GATES', json.dumps({k: (res[k]['status'] if isinstance(res[k], dict) else res[k]) for k in res}))
-    print('size', res['size']); print('outline', res['outline']); print('smooth', {k: res['smooth'][k] for k in ('edges', 'creases_over_20deg', 'worst')})
+    print('size', res['size']); print('outline', res['outline']); print('profile', {k: res['profile'][k] for k in ('max_dz_m', 'at_y', 'status')}); print('smooth', {k: res['smooth'][k] for k in ('edges', 'creases_over_20deg', 'worst')})
     print('tris', res['tris'], 'paint', res['paint'])
     print('overlap', res['overlap']['status'], res['overlap']['failing_pairs'], [(f['a'], f['b'], f['crossing_points'], f['points_under_1mm']) for f in res['overlap']['failures']])
     print('orphan', res['orphan']['status'], res['orphan']['failures'][:10])

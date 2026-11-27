@@ -1,0 +1,36 @@
+{
+ "schema": "birco-blueprint/1",
+ "vehicle": "saucer",
+ "kit": "saucer",
+ "note": "saucer: original design, not a copy of any real aircraft; no real markings. 1 unit = 1 m. yff = metres back from the nose.",
+ "overall": {
+  "L": 9.0,
+  "W": 9.0,
+  "H": 3.0
+ },
+ "body": {},
+ "kit_cfg": {
+  "R": 4.5,
+  "z": 1.3,
+  "glow": [
+   0.3,
+   1.0,
+   0.6
+  ]
+ },
+ "paint": {
+  "rgb": [
+   0.55,
+   0.57,
+   0.6
+  ],
+  "metallic": 0.9,
+  "roughness": 0.2
+ },
+ "stripe_rgb": [
+  0.3,
+  1.0,
+  0.6
+ ],
+ "detail": 1
+}

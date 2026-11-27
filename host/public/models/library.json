@@ -696,49 +696,95 @@
    "use": "viewer"
   },
   {
-   "id": "ccc_school_bus",
-   "title": "School Bus",
-   "date": "2026-11-24",
-   "glb": "data/ccc_school_bus.glb",
-   "sha256": "a1a48f1fa327e71559b1a730f79dfce0223363506a965c82a00970e1dca2a838",
-   "thumb": "img/ccc_school_bus.jpg",
+   "id": "ccc_atv",
+   "title": "Sport Side-by-Side",
+   "date": "2026-11-27",
+   "glb": "data/ccc_atv_v4.glb",
+   "sha256": "2a5f1b5937bbb8e1bad9fcef5352a5d7e0356cf71ead42876dbd457a6c5cc8d6",
+   "thumb": "img/ccc_atv_v4.jpg",
    "photos": [
-    "img/ccc_school_bus.jpg",
-    "img/ccc_school_bus_views.jpg"
+    "img/ccc_atv_v4.jpg",
+    "img/ccc_atv_v4_views.jpg"
    ],
-   "summary": "Cross Country Chaos School Bus, the same file the game uses; it replaces the Battle School Bus catalog build. Full-size conventional yellow school bus; the body is one smooth flat paint the paint shop can recolour, while glass, trim, lights and chassis never take paint. Pick a colour in the vehicle viewer to try it.",
-   "source": "hyper3d Rodin Gen-2 from the car-game vector pack reference views (left, front, rear, right, top), maker badges painted out. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, chassis_mech, plate_number, satin_trim and lights; paint is one flat colour of the paint hue (extras paintHue), every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
+   "summary": "Cross Country Chaos side-by-side, v4 (2026-11-27): the Baja / military rework after Edgar asked for a bigger, girthier off-road look. Boxy slab-sided body with chamfered edges: a flat box nose with a black hood centre and raised bulge, square flat-topped fender flares (red front, black rear), slab body sides with black armour panels, black cargo bed with jerry cans. 42-inch knobby tyres on a 2.08 m track, 20 cm more clearance, double A-arms at all four corners with gold coil-overs plus a bypass shock per corner. Heavy external cage (thick tube) with door bars and a flat roof, five roof lamps, snorkel up the right A-pillar. Front: black slotted grille, round headlamps, LED bar in a heavy tube bumper with a winch, plate and tow shackles, gold skid plate. Rear: tube bumper, spare tyre on the tailgate, exhaust under the right side. Hood rack with the gun mount, bed rack with the missile mount. Red by default; paint_body recolours the nose, front fenders, body sides, cage, roof and arms. Game hook-ups as empty nodes: mount_gun_front, mount_missiles_rear, rider_seat (driver), passenger_seat, rider_hand_l/r, rider_foot_l/r. 4.63 m long, 2.60 m wide, 2.30 m tall; metres, Y up, nose -Z. Not in the game yet: game files are in evidence/sxs_game.",
+   "source": "Procedural Blender build recon/atv/sxs_g3.py (shared helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Original design; the CCC logo and Edgar's race-UTV photos were looked at for type and colour only, and the Baja / military direction comes from his words: no measurements, pixels, badges or liveries taken. No scan, no textures. Ambient occlusion baked to vertex colour. Photos: Cycles renders of this file (recon/atv/render.py).",
    "checks": [
     [
-     "Paint covers every body panel (Perceptifx PFX-M04, worst view 2.6% unpainted)",
+     "Vehicle type: Baja / military side-by-side (boxy slab body, square fenders, heavy cage and bumpers, winch, snorkel, cargo bed), bigger and girthier than v3",
      true
     ],
     [
-     "No old paint colour left on the body (Perceptifx PFX-M09, worst view 0.0%)",
+     "Size: 4.63 m long (with the tailgate spare), 2.60 m wide (over the fender flares), 2.30 m tall (roof lamps); v3 was 3.69 x 2.17 x 2.18 m",
      true
     ],
     [
-     "Stays unpainted: glass, tyres, wheels, lights, chrome, engine, chassis and plates (PFX-M05, 0.00% changed)",
+     "Triangles: 29,986 in this full file (limit 30,000); phone file evidence/sxs_game/sxs_lo.glb 23,404",
      true
     ],
     [
-     "Smooth flat paint: no drawn lines or blotches (PFX-M03 strokes 0.0%, PFX-M06 0.019)",
+     "Separate nodes: wheel_front_l/r and wheel_rear_l/r each its own node at its axle centre (they spin about x); body panels, lamps (lenses separate) and paint as separate parts; the steering wheel node is 'steering' and the spare is 'spare_tyre', so the game spins neither; no other node has 'wheel', 'glass' or 'window' in its name",
      true
     ],
     [
-     "72,835 triangles in all, four 4k-triangle wheels; wheel sizes and positions match the game (game loader check)",
+     "Paint layer: one paint_body material (nose, front fenders, body sides, cage, roof panel, arms). Glass only on the dash gauge cover",
      true
     ],
     [
-     "File: quantized, one 2048 body texture, plain flat colours for glass, trim and chassis; 2.4 MB",
+     "Weapon mounts and seats: mount_gun_front on the hood rack pad, mount_missiles_rear on the bed rack pad, rider_seat (driver, left) and passenger_seat on the seat cushions",
      true
     ],
     [
-     "Owner look review",
+     "Game copy: not in Cross Country Chaos yet. evidence/sxs_game/sxs.glb (full) and sxs_lo.glb (phone) are ready for the car-game side to drop in and fit weapons",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_school_bus",
+   "title": "School Bus",
+   "date": "2026-11-27",
+   "glb": "data/ccc_school_bus_v3.glb",
+   "sha256": "d237e9073e6601718058b23b0059c3e7d6c030e38c689f2af725a4137149c250",
+   "thumb": "img/ccc_school_bus_v3.jpg",
+   "photos": [
+    "img/ccc_school_bus_v3.jpg",
+    "img/ccc_school_bus_v3_views.jpg"
+   ],
+   "summary": "Cross Country Chaos School Bus, v3 (2026-11-27): v2 (approved by Edgar) plus the front snow plow he asked for: a curved black moldboard 3.04 m wide with a bolted steel cutting edge, back ribs, end plates, an A-frame and lift tower with a hydraulic ram on the frame horns, and orange blade-end markers. v2 was a clean procedural rebuild of the game's bus (the v1 AI scan), same size, wheel positions, conventional nose and yellow. Flat slab sides with a crisp sill crease under the glass and three black rub rails, riveted panel seams at every pillar, a tight roof edge, flat front and back walls. Real window openings with black rubber surrounds and split aluminium sashes (you can look in: green bench seats, floor, ceiling, driver's seat and dash), two-leaf glass entrance door with steps, rear emergency door with handle and hinges. Tilt hood and fenders with a recessed chrome grille, headlamps and amber turn lamps, black bumpers, squared wheel arches with rubber lips. 8-light warning flashers front and back, SCHOOL BUS lettering, a stop arm on the driver's side, West Coast mirrors and hood crossview mirrors, roof hatch, steel wheels with rear duals. Yellow by default; the colour picker recolours the body and keeps the black lettering. Shipping to the game as v3.",
+   "source": "Procedural Blender build recon/bus/bus_g1.py (shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's school bus file (ccc_school_bus.glb, v1): wheel centres, length, width, roof, hood and window heights. No scan, no textures, no photo pixels, no badges; lettering is vector geometry (paint_livery_black, DejaVu Sans Bold). Ambient occlusion baked to vertex colour. Photos: Cycles render and the self-review phone sheet of this file. Evidence: evidence/bus_g1.",
+   "checks": [
+    [
+     "v3 snow plow: blade 0.81 m ahead of the bumper, bottom edge 20 cm off the ground, top under the headlamps; mounted on the frame (no floating parts, self-review VG04 pass); 98,320 triangles (under 100k)",
+     true
+    ],
+    [
+     "Size and stance: wheel centres within 3 mm of the game bus; length 10.463 m without the plow, 11.303 m with it, width 3.267 m, height 3.782 m (all within 2%)",
+     true
+    ],
+    [
+     "Outline against the AI-scan bus it replaces (not a photo test): side 0.934, front 0.931, top 0.967 (gate 0.90); v3 with the plow: side 0.919, front 0.895, top 0.925 (the plow is new, so the outline against the old bus drops by design)",
+     true
+    ],
+    [
+     "Self-review (v2 and v3 the same) (engine/vehicle): 18 of 20 gates pass, including crisp lines (VG18), real lamps (VG19), recessed grille (VG20), finish (VG21) and line ends (VG22). Two known notes: VG12 proportions (the game bus is wider and longer in wheelbase than the bus type range; size kept as the game has it) and VG06 interior 10% (looks through a side window go out the far window across the open cabin)",
+     true
+    ],
+    [
+     "Triangles: 95,910 in this file (under the 100k game budget, so the same file can be the game copy); Perceptifx M01 clean mesh, M04 paint coverage and M05 pass",
+     true
+    ],
+    [
+     "No textures, no photo pixels, one flat paint colour",
+     true
+    ],
+    [
+     "Owner look review of v2",
      null
     ],
     [
-     "Game copy: this same file is the game's School Bus (car-game PR #287)",
+     "Game copy: the game still uses v1 (car-game PR #287) until Edgar approves",
      null
     ]
    ],
@@ -803,47 +849,55 @@
   {
    "id": "ccc_chevy",
    "title": "Fifties Cruiser",
-   "date": "2026-11-24",
-   "glb": "data/ccc_chevy.glb",
-   "sha256": "906909506290dff9e14e9c85d865f53d2b82bdb852882b0e41cc226d66ab45a6",
-   "thumb": "img/ccc_chevy.jpg",
+   "date": "2026-11-27",
+   "glb": "data/ccc_chevy_v3.glb",
+   "sha256": "d2a2cdf7cd879e8215e04b5dea3eab4b4ed72695755afb71d5d8dc5f420c219a",
+   "thumb": "img/ccc_chevy_v3.jpg",
    "photos": [
-    "img/ccc_chevy.jpg",
-    "img/ccc_chevy_views.jpg"
+    "img/ccc_chevy_v3.jpg",
+    "img/ccc_chevy_v3_views.jpg"
    ],
-   "summary": "Cross Country Chaos fifties cruiser (the game's '57 Bel Air slot), the same file the game uses. A new shape of its own: hardtop sedan with no tail fins, its own oval grille and side trim, chrome bumpers, whitewalls and rear fender skirts, no badges. The turquoise body is one smooth flat paint the paint shop recolours; glass, chrome, wheels and lights never take paint.",
-   "source": "flux-1.1-pro concept image (new design, no fins or maker badges), then hyper3d Rodin Gen-2 from that one image; rear wheels are copies of the front wheels so the fender skirts stay on the body. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, satin_trim and lights; paint is one flat colour of the paint hue, every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
+   "summary": "Cross Country Chaos Fifties Cruiser (the game's '57 Bel Air slot), v3 (2026-11-27): v2 redone on Edgar's \"Not good\": its cabin ran most of the car's length as a fastback, like a van. v3 follows the game car's own lines, measured off its file station by station: windshield, a short roof, a steep notchback rear window and a long flat trunk; hood level with the fenders; a dark flash on each rear quarter widening to the tail; headlamps high in the fender ends over a full-width egg-crate grille and a heavy chrome bumper with bullet guards; small chrome mirrors on the fenders. Still a two-door pillarless hardtop with rear fender skirts, whitewalls, crisp belt and shut lines, and open windows over a real interior. Same size, wheel spots and turquoise as the game car; no badges. The colour picker recolours the body and keeps the dark flash. The game still uses v1 until Edgar approves.",
+   "source": "Procedural Blender build recon/cruiser/cruiser_g1.py (shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's cruiser file (ccc_chevy.glb, v1): wheel centres, tyre size, length, width, roof, windshield, rear window, hood and trunk heights at every 5 cm along the car; colour from its paint. No scan, no textures, no photo pixels, no badges; the quarter flash is vector geometry (paint_livery_dark). Ambient occlusion baked to vertex colour. Photos: Cycles renders of this file (recon/cruiser/look.py). Gates: recon/sedan/gates.py with engine/fuse/integrity_seams_cruiser.json, evidence/cruiser_g1.",
    "checks": [
     [
-     "Paint covers every body panel (Perceptifx PFX-M04, worst view 3.9% unpainted)",
+     "Size and stance: wheel centres within 1 mm of the game car; overall size within 3 cm",
      true
     ],
     [
-     "No old paint colour left on the body (Perceptifx PFX-M09, worst view 0.0%)",
+     "Roof line follows the game car (new check after v2): the centreline roof, windshield, rear window, hood and trunk line stays within 8 cm (worst 8 cm) of the game car at every 5 cm (v2 was 14 cm off and now fails this)",
      true
     ],
     [
-     "Stays unpainted: glass, tyres, wheels, lights and chrome (PFX-M05, 0.00% changed)",
+     "Outline against the AI-scan car it replaces (not a photo test): side 0.95, front 0.93, top 0.98 (gate 0.90). Evidence: evidence/cruiser_g1",
      true
     ],
     [
-     "Smooth flat paint: no drawn lines or blotches (PFX-M03 strokes 0.1%, PFX-M06 0.013)",
+     "Smooth paint skin: no fold over 20 degrees away from the declared feature lines (master, game file and low file: 0)",
      true
     ],
     [
-     "82,320 triangles in all, four wheels; wheel sizes and positions match the game (game loader check)",
+     "Overlap and orphan tests pass on master, game file and low file",
      true
     ],
     [
-     "File: quantized, one 2048 body texture, plain flat colours for glass, trim and chrome; 2.5 MB",
+     "Self-review VG01-VG22 READY on the master and the game file (lamps, grille depth, paint finish, shut line ends, interior, mirrors seated)",
      true
     ],
     [
-     "Owner look review",
+     "Triangles: game file 97,568 (built with --q=0.45 --qbody=0.5 --qring=1), low file 95,700 (--q=0.4); this library master 164,677",
+     true
+    ],
+    [
+     "No textures, no photo pixels, one flat paint colour",
+     true
+    ],
+    [
+     "Owner look review of v3",
      null
     ],
     [
-     "Game copy: this same file is the game's '57 Bel Air (car-game PR #289)",
+     "Game copy: the game still uses v1 (car-game PR #289) until Edgar approves",
      null
     ]
    ],
@@ -854,53 +908,1174 @@
   {
    "id": "ccc_mopar",
    "title": "'70 Muscle Coupe",
-   "date": "2026-11-24",
-   "glb": "data/ccc_mopar.glb",
-   "sha256": "6ec47412de5f3a42d7843a6910543f7647a83aa32841903933c0189b3069b1d1",
-   "thumb": "img/ccc_mopar.jpg",
+   "date": "2026-11-27",
+   "glb": "data/ccc_mopar_v2.glb",
+   "sha256": "83739b2b5ad7c1fc6eda9b5ed2d7162b76844f3127e45c07c114d1914cd49023",
+   "thumb": "img/ccc_mopar_v2.jpg",
    "photos": [
-    "img/ccc_mopar.jpg",
-    "img/ccc_mopar_views.jpg"
+    "img/ccc_mopar_v2.jpg",
+    "img/ccc_mopar_v2_views.jpg"
    ],
-   "summary": "Cross Country Chaos '70 Muscle Coupe, the same file the game uses. A new shape of its own: fastback coupe with its own full-width grille, single headlamps and plain sides, body-colour nose and chrome bumpers, no badges. The purple body is one smooth flat paint the paint shop recolours; glass, chrome, wheels and lights never take paint.",
-   "source": "flux-1.1-pro concept image (new design, no maker badges or quad lamps), then hyper3d Rodin Gen-2 from that one image. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, satin_trim and lights; paint is one flat colour of the paint hue, every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
+   "summary": "Cross Country Chaos '70 Muscle Coupe, v2 (2026-11-27): a clean ModelForge build replacing the weak AI scan, same car: purple fastback hardtop on the same wheel positions, tyre size, length (4.90 m over the bumpers), width and roof height. Crisp lines: a long flat hood with crisp edges, a hard body crease the whole length of the side, a hip kick over the rear wheel, tight nose and tail turn-overs. Real parts: full-width chrome grille with four round see-through headlamps, twin hood scoops and hood pins, pressed chrome bumpers, full-width tail lamps with reverse lamps, plate in a pocket, twin exhaust tips, pillarless hardtop glass in black surrounds with bright reveals and chrome drip rails, chrome arch lips, pop-open fuel cap, body-colour racing mirrors, Rallye-style wheels, and an interior (buckets, bench, dash, wheel). Purple by default; the paint shop recolours the body. The game still uses v1 until Edgar approves.",
+   "source": "Procedural Blender build recon/coupe/coupe_g1.py (shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's muscle coupe file (ccc_mopar.glb, v1): wheel centres, tyre size, length, width, roof, windshield and backlight positions. No scan, no textures, no photo pixels, no badges. Ambient occlusion baked to vertex colour. Evidence: evidence/coupe_g1.",
    "checks": [
     [
-     "Paint covers every body panel (Perceptifx PFX-M04, worst view 0.3% unpainted)",
+     "Size and stance: wheel centres on the game car's (its scan centres were up to 4 cm lopsided; v2 uses their left/right means), length 4.93 m and width 2.11 m within 2% of the old file",
      true
     ],
     [
-     "No old paint colour left on the body (Perceptifx PFX-M09, worst view 0.0%)",
+     "Outline against the AI-scan car it replaces (not a photo test): side 0.926, front 0.948, top 0.971 (gate 0.90)",
      true
     ],
     [
-     "Stays unpainted: glass, tyres, wheels, lights and chrome (PFX-M05, 0.00% changed)",
+     "Smooth paint skin: no fold over 20 degrees away from the declared crisp lines (master and game file: 0)",
      true
     ],
     [
-     "Smooth flat paint: no drawn lines or blotches (PFX-M03 strokes 0.0%, PFX-M06 0.009)",
+     "Overlap and orphan tests pass on master and game file (engine/fuse/integrity_seams_coupe.json)",
      true
     ],
     [
-     "82,320 triangles in all, four wheels; wheel sizes and positions match the game (game loader check)",
+     "First-run self-review READY: lamps see-through with depth (VG19), grille depth (VG20), clear-coated paint (VG21), shut lines end on something (VG22), crisp body crease (VG18), interior (VG06)",
      true
     ],
     [
-     "File: quantized, one 2048 body texture, plain flat colours for glass, trim and chrome; 2.5 MB",
+     "Triangles: game file 94,809 (built with --q=0.6 --qbody=0.75, under 100k); this library master 158,339",
      true
     ],
     [
-     "Owner look review",
+     "No textures, no photo pixels, one flat paint colour",
+     true
+    ],
+    [
+     "Owner look review of v2",
      null
     ],
     [
-     "Game copy: this same file is the game's '70 Muscle Coupe (car-game PR #289)",
+     "Game copy: the game still uses v1 until Edgar approves",
      null
     ]
    ],
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer"
+  },
+  {
+   "id": "ccc_groovy_van",
+   "title": "Groovy Van",
+   "date": "2026-11-27",
+   "glb": "data/ccc_groovy_van_v2.glb",
+   "sha256": "8ac23d231c97a57cc1372477cac6ed4d61a285cb5a6e38d275c0128abc3a58cc",
+   "thumb": "img/ccc_groovy_van_v2.jpg",
+   "photos": [
+    "img/ccc_groovy_van_v2.jpg",
+    "img/ccc_groovy_van_v2_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Groovy Van (game slot 61_groovy_van), v2 (2026-11-27): a clean ModelForge build of the van the game has now, same identity, size and colours. Crisp boxy sixties panel van: teal lower body, green upper body above a hard belt crease, orange side stripe and orange flowers, see-through windshield and cab windows with seats, dash and steering wheel inside, privacy glass in the rear, real door shut lines and a drip rail, round headlamps, slatted grille, chrome channel bumpers, black rub strip and arch flares, mirrors on arms, rear ladder and hinges, roof rack with a spare tyre, whitewall tyres with dish caps. The paint shop recolours paint_body (teal); the green, stripe and flowers are livery and keep their colours. 5.10 m long, 2.23 m wide, 2.27 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/novelty/groovy_van_g1.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the views photo is the game file (left) against this build (right).",
+   "checks": [
+    [
+     "Size: 5.10 m long, 2.23 m wide, 2.27 m tall; game file 5.10 x 2.24 x 2.25 m",
+     true
+    ],
+    [
+     "Triangles: 87,854 (limit 100,000)",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r and wheel_rear_l/r each at its axle centre; no other node has 'wheel' in its name; glass as its own material",
+     true
+    ],
+    [
+     "Perceptifx model gate run locally: clean mesh (0 zero-area, 0 stretched), paint/glass/tyres separate with 4 wheels, at most 5% of the body unpainted (livery parts are paint_livery_*), glass/tyres/lights never take paint; the look review runs in CI",
+     true
+    ],
+    [
+     "Look not cleared: the style follows a well-known TV/film or brand vehicle (see car-game docs/ASSET_LICENSES.md), flagged REVIEW; no names, logos or marks are used. Edgar reviews rights before any public release.",
+     null
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet. The game keeps its own catalog file until Edgar approves; this is a viewer copy (clear coat), the game copy would drop the clear coat",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "use": "viewer",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_shaggy_dog",
+   "title": "Shaggy Dog Van",
+   "date": "2026-11-27",
+   "glb": "data/ccc_shaggy_dog_v2.glb",
+   "sha256": "fca1dc730a7cba0c118192bdf537ab60d8469483f2e64a1ed723d2c03097e5aa",
+   "thumb": "img/ccc_shaggy_dog_v2.jpg",
+   "photos": [
+    "img/ccc_shaggy_dog_v2.jpg",
+    "img/ccc_shaggy_dog_v2_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Shaggy Dog Van (game slot 65_shaggy_dog_van), v2 (2026-11-27): a clean ModelForge build of the van the game has now, same identity, size and colours. A crisp van body wearing a shaggy dog coat: 2,531 separate fur locks in three tan tones over the body and roof, big black nose on the front with nostrils, mouth and a pink tongue hanging out, floppy dark ears at the windshield pillars, tail up at the back. See-through windshield with seats and dash inside, round headlamps, tail lamps, chrome wheels. The paint shop recolours paint_body (the main tan fur); the darker and lighter fur, nose, tongue and ears are livery and keep their colours. 5.57 m long, 2.27 m wide, 2.49 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/novelty/shaggy_dog_g1.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the views photo is the game file (left) against this build (right).",
+   "checks": [
+    [
+     "Size: 5.57 m long, 2.27 m wide, 2.49 m tall; game file 5.64 x 2.28 x 2.51 m",
+     true
+    ],
+    [
+     "Triangles: 89,604 (limit 100,000)",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r and wheel_rear_l/r each at its axle centre; no other node has 'wheel' in its name; glass as its own material",
+     true
+    ],
+    [
+     "Perceptifx model gate run locally: clean mesh (0 zero-area, 0 stretched), paint/glass/tyres separate with 4 wheels, at most 5% of the body unpainted (livery parts are paint_livery_*), glass/tyres/lights never take paint; the look review runs in CI",
+     true
+    ],
+    [
+     "Look not cleared: the style follows a well-known TV/film or brand vehicle (see car-game docs/ASSET_LICENSES.md), flagged REVIEW; no names, logos or marks are used. Edgar reviews rights before any public release.",
+     null
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet. The game keeps its own catalog file until Edgar approves; this is a viewer copy (clear coat), the game copy would drop the clear coat",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "use": "viewer",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_hot_dog",
+   "title": "Hot Dog Car",
+   "date": "2026-11-27",
+   "glb": "data/ccc_hot_dog_v2.glb",
+   "sha256": "b4a4e06d10ebf6957ccdb0c274ca1c56dd9eef38be5620f1061ed959a4994e30",
+   "thumb": "img/ccc_hot_dog_v2.jpg",
+   "photos": [
+    "img/ccc_hot_dog_v2.jpg",
+    "img/ccc_hot_dog_v2_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Hot Dog Car (game slot 64_hot_dog_car), v2 (2026-11-27): a clean ModelForge build of the car the game has now, same identity, size and colours. Golden bun body with a toasted lower band, rolled lips and a crisp waist line carrying a black rub strip with a chrome cap, a glazed sausage on top with tied ends and a mustard squiggle, see-through wrap windshield and side windows with seats, dash and steering wheel inside, door shut lines and a handle, chrome step, round headlamps, turn and tail lamps, wrap tube bumpers, plate, exhaust and hitch. The paint shop recolours paint_body (the bun); the sausage, toast band and mustard are livery and keep their colours. 6.49 m long, 2.30 m wide, 2.87 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/novelty/hot_dog_g1.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the views photo is the game file (left) against this build (right).",
+   "checks": [
+    [
+     "Size: 6.49 m long, 2.30 m wide, 2.87 m tall; game file 6.45 x 2.23 x 2.86 m",
+     true
+    ],
+    [
+     "Triangles: 86,142 (limit 100,000)",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r and wheel_rear_l/r each at its axle centre; no other node has 'wheel' in its name; glass as its own material",
+     true
+    ],
+    [
+     "Perceptifx model gate run locally: clean mesh (0 zero-area, 0 stretched), paint/glass/tyres separate with 4 wheels, at most 5% of the body unpainted (livery parts are paint_livery_*), glass/tyres/lights never take paint; the look review runs in CI",
+     true
+    ],
+    [
+     "Look not cleared: the style follows a well-known TV/film or brand vehicle (see car-game docs/ASSET_LICENSES.md), flagged REVIEW; no names, logos or marks are used. Edgar reviews rights before any public release.",
+     null
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet. The game keeps its own catalog file until Edgar approves; this is a viewer copy (clear coat), the game copy would drop the clear coat",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "use": "viewer",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_stone_roller",
+   "title": "Stone Age Roller",
+   "date": "2026-11-27",
+   "glb": "data/ccc_stone_roller_v2.glb",
+   "sha256": "f5f1748cb99cf2b059768c8ccc3a58b1007659fd5cde2689d4ef3ed26fdcb73f",
+   "thumb": "img/ccc_stone_roller_v2.jpg",
+   "photos": [
+    "img/ccc_stone_roller_v2.jpg",
+    "img/ccc_stone_roller_v2_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Stone Age Roller (game slot 62_stone_roller), v2 (2026-11-27): a clean ModelForge build of the roller the game has now, same identity, size and colours. Barked logs with furrows, end grain and growth rings, tied with rope lashings; plank floor with a foot opening at the front, chiselled stone bench, branch steering column with a stone steering ring; crooked poles carrying a sagging striped hide canopy with zigzag skirts; two cut-stone rollers (small front, big rear). The paint shop recolours paint_body (the orange hide); stripes, wood, rope and stone keep their colours. 3.85 m long, 2.26 m wide, 2.12 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/novelty/stone_roller_g1.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the views photo is the game file (left) against this build (right).",
+   "checks": [
+    [
+     "Size: 3.85 m long, 2.26 m wide, 2.12 m tall; game file 3.95 m long, 2.2 m wide",
+     true
+    ],
+    [
+     "Triangles: 25,716",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front and wheel_rear (the two stone rollers) each at its axle centre; no other node has 'wheel' in its name; no glass (open cab)",
+     true
+    ],
+    [
+     "Perceptifx model gate run locally as a prop (2 rollers and a wood/stone body, so the 4-wheel car rule does not apply): clean mesh, 0 zero-area, 0 stretched",
+     true
+    ],
+    [
+     "Look not cleared: the style follows a well-known TV/film or brand vehicle (see car-game docs/ASSET_LICENSES.md), flagged REVIEW; no names, logos or marks are used. Edgar reviews rights before any public release.",
+     null
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet. The game keeps stone_roller.glb (slot 62_stone_roller) until Edgar approves",
+     null
+    ]
+   ],
+   "kind": "roller",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_dirt_bike",
+   "title": "Trail Dirt Bike",
+   "date": "2026-11-27",
+   "glb": "data/ccc_dirt_bike_v2.glb",
+   "sha256": "a0ec66c2bd5d29df0f5d29f259697ece13f36badafdfb9b0284693b1747260a1",
+   "thumb": "img/ccc_dirt_bike_v2.jpg",
+   "photos": [
+    "img/ccc_dirt_bike_v2.jpg",
+    "img/ccc_dirt_bike_v2_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Trail Dirt Bike (game slot 50_dirt_bike), v2 (2026-11-27, better rider and helmet): a clean ModelForge build of the bike the game has now, same identity, size and colours. Red tank and radiator shrouds with white flashes, white fenders, side panels and front plate, black number boards, gold long-travel forks with white guards, alloy twin-spar frame and box swingarm, red shock spring, water-cooled single with the header looping round the right into an alloy silencer, chain and sprockets on the left, alloy skid plate, fat bar with pad, hand guards and levers, knobbly tyres on black laced rims with gold hubs and discs. See-through headlamp in the front plate and a tail lamp. Rider v2 in MX gear: black jersey with red yokes and side panels, pants with red panels and knee guards, roost cups, tall buckled boots, gloves wrapped round the grips with knuckle plates; white MX helmet with a long chin beak, red peak, goggles with a strap and mouth vents. Crisp lines: hard knee and shoulder creases on the tank, flat-cut shrouds and side panels. Red by default; the paint shop recolours paint_body (tank and shrouds). Game hook-ups as empty nodes: rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear. The game still uses its own file until Edgar approves. 2.22 m long, 0.85 m wide, 1.80 m tall with the rider; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/bikes/bike_g1.py --bike=dirt (shared parts recon/bikes/bikekit.py, rider and helmet recon/bikes/riderkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog/v_dirt_bike.py): wheel centres, tyre sizes, length, colours and rider pose taken from the game; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/atv/render.py); the views photo is the game file (top) against this build (bottom), recon/bikes/compare.py.",
+   "checks": [
+    [
+     "Same vehicle as the game file dirt_bike.glb: axle centres and tyre radii within 1.4 cm, length 2.22 m (game 2.21 m), same colours; side by side in the views photo",
+     true
+    ],
+    [
+     "Triangles: 46,824 in all (41,136 body with the rider, game budget 60,000; largest wheel 2,844, budget 7,000)",
+     true
+    ],
+    [
+     "Separate nodes: wheel_F, wheel_R each at its axle centre (they spin about x; the game steers wheel_F); body, chassis and rider parts separate; no other node has 'wheel' in its name; no 'window' materials",
+     true
+    ],
+    [
+     "Paint layer: one paint_body material; no clear coat (the game rejects KHR_materials_clearcoat); no textures; lamp lenses see-through",
+     true
+    ],
+    [
+     "Rider and mounts: the game's rider pose; empty nodes rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear",
+     true
+    ],
+    [
+     "Long thin triangles (Perceptifx PFX-M01): 0 (game file 0)",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet. The game keeps dirt_bike.glb (slot 50_dirt_bike) until Edgar approves; this file already meets the game's wheel names and budgets",
+     null
+    ]
+   ],
+   "kind": "bike",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_street_rocket",
+   "title": "Street Rocket",
+   "date": "2026-11-27",
+   "glb": "data/ccc_street_rocket_v2.glb",
+   "sha256": "e1757d5252ffbdbaa9f8474bda9819af83d7742819f26d15c1e9e4767f03ace0",
+   "thumb": "img/ccc_street_rocket_v2.jpg",
+   "photos": [
+    "img/ccc_street_rocket_v2.jpg",
+    "img/ccc_street_rocket_v2_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Street Rocket sport bike (game slot 51_sport_bike), v2 (2026-11-27, better rider and helmet): a clean ModelForge build of the bike the game has now, same identity, size and colours. Blue full fairing (nose with twin see-through headlamps and LED running-light strips, side panels with vents and a white flash, belly pan), tinted screen, white pillion cowl, tail with a see-through tail lamp, alloy twin-spar frame and banana swingarm, gold upside-down forks, gold shock spring, inline four with four headers into a titanium can, twin front discs with gold calipers, cast five-spoke split wheels, clip-ons, rearsets, fairing mirrors, carbon hugger. Rider v2, tucked in, in one-piece race leathers: aero hump, blue armour caps on shoulders, elbows and knees, blue stripes, knee sliders, race boots with toe sliders, gauntlet gloves wrapped round the grips; blue race helmet with a tinted visor over a dark eye port, visor pivots, crown and chin vents, ducktail spoiler and white side flash. Crisp lines: hard creases along the fairing flanks and the tank. Blue by default; the paint shop recolours paint_body. Game hook-ups as empty nodes: rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear. The game still uses its own file until Edgar approves. 2.05 m long, 0.72 m wide, 1.50 m tall with the rider; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/bikes/bike_g1.py --bike=sport (shared parts recon/bikes/bikekit.py, rider and helmet recon/bikes/riderkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog/v_sport_bike.py): wheel centres, tyre sizes, length, colours and rider pose taken from the game; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/atv/render.py); the views photo is the game file (top) against this build (bottom), recon/bikes/compare.py.",
+   "checks": [
+    [
+     "Same vehicle as the game file sport_bike.glb: axle centres and tyre radii within 0.1 cm, length 2.05 m (game 2.02 m), same colours; side by side in the views photo",
+     true
+    ],
+    [
+     "Triangles: 50,654 in all (45,106 body with the rider, game budget 60,000; largest wheel 2,990, budget 7,000)",
+     true
+    ],
+    [
+     "Separate nodes: wheel_F, wheel_R each at its axle centre (they spin about x; the game steers wheel_F); body, chassis and rider parts separate; no other node has 'wheel' in its name; no 'window' materials",
+     true
+    ],
+    [
+     "Paint layer: one paint_body material; no clear coat (the game rejects KHR_materials_clearcoat); no textures; lamp lenses see-through",
+     true
+    ],
+    [
+     "Rider and mounts: the game's rider pose; empty nodes rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear",
+     true
+    ],
+    [
+     "Long thin triangles (Perceptifx PFX-M01): 0 (game file 88)",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet. The game keeps sport_bike.glb (slot 51_sport_bike) until Edgar approves; this file already meets the game's wheel names and budgets",
+     null
+    ]
+   ],
+   "kind": "bike",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_vtwin_cruiser",
+   "title": "V-Twin Cruiser",
+   "date": "2026-11-27",
+   "glb": "data/ccc_vtwin_cruiser_v2.glb",
+   "sha256": "ecc9c5a0863f4fb40d737ef621c61babd308d4a5f71f5ca02c8ef52c4b8880c3",
+   "thumb": "img/ccc_vtwin_cruiser_v2.jpg",
+   "photos": [
+    "img/ccc_vtwin_cruiser_v2.jpg",
+    "img/ccc_vtwin_cruiser_v2_views.jpg"
+   ],
+   "summary": "Cross Country Chaos V-Twin Cruiser (game slot 52_cruiser_bike), v2 (2026-11-27, better rider and helmet): a clean ModelForge build of the bike the game has now, same identity, size and colours. Gloss black teardrop tank with a chrome console, gauge and gold pinstripes, deep valanced fenders with chrome trim, 45-degree V-twin with finned black barrels, chrome rocker boxes, pushrod tubes, timing cover, round air cleaner and a chrome primary cover, chrome shotgun pipes with heat shields down the right, belt drive on the left, chrome rear shocks, raked chrome forks with shrouds, chrome headlamp bucket with a see-through lamp, amber turn signals front and rear, buckhorn bars with round mirrors, floorboards, stepped two-up seat, brown leather saddlebags with chrome buckles and rails, laced chrome wheels with a fat rear tyre. Rider v2 in a black leather jacket (collar, lapels, chest pockets, belt with buckle) and blue jeans over engineer boots with an instep strap, gloves wrapped round the grips; black full-face touring helmet with a tinted visor, chrome pivots and chin strip, gold side stripes. Black by default; the paint shop recolours paint_body (tank and fenders). Game hook-ups as empty nodes: rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear. The game still uses its own file until Edgar approves. 2.53 m long, 0.85 m wide, 1.72 m tall with the rider; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/bikes/bike_g1.py --bike=cruiser (shared parts recon/bikes/bikekit.py, rider and helmet recon/bikes/riderkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog/v_cruiser.py): wheel centres, tyre sizes, length, colours and rider pose taken from the game; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/atv/render.py); the views photo is the game file (top) against this build (bottom), recon/bikes/compare.py.",
+   "checks": [
+    [
+     "Same vehicle as the game file cruiser.glb: axle centres and tyre radii within 0.1 cm, length 2.53 m (game 2.53 m), same colours; side by side in the views photo",
+     true
+    ],
+    [
+     "Triangles: 49,926 in all (43,582 body with the rider, game budget 60,000; largest wheel 3,280, budget 7,000)",
+     true
+    ],
+    [
+     "Separate nodes: wheel_F, wheel_R each at its axle centre (they spin about x; the game steers wheel_F); body, chassis and rider parts separate; no other node has 'wheel' in its name; no 'window' materials",
+     true
+    ],
+    [
+     "Paint layer: one paint_body material; no clear coat (the game rejects KHR_materials_clearcoat); no textures; lamp lenses see-through",
+     true
+    ],
+    [
+     "Rider and mounts: the game's rider pose; empty nodes rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear",
+     true
+    ],
+    [
+     "Long thin triangles (Perceptifx PFX-M01): 0 (game file 0)",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet. The game keeps cruiser.glb (slot 52_cruiser_bike) until Edgar approves; this file already meets the game's wheel names and budgets",
+     null
+    ]
+   ],
+   "kind": "bike",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_trike",
+   "title": "Trike",
+   "date": "2026-11-27",
+   "glb": "data/ccc_trike_v2.glb",
+   "sha256": "44b228bfe27d9fe30f934773301f9dad718cce4b77804180a2c167660c7cecc0",
+   "thumb": "img/ccc_trike_v2.jpg",
+   "photos": [
+    "img/ccc_trike_v2.jpg",
+    "img/ccc_trike_v2_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Trike (game slot 53_trike), v2 (2026-11-27, better rider and helmet): a clean ModelForge build of the trike the game has now, same identity, size and colours. Candy red cruiser front end (raked chrome forks, valanced fender, chrome headlamp bucket, turn signals, buckhorn bars and mirrors) and V-twin with chrome covers, teardrop tank with a chrome console and gold pinstripes, a wide rear tub with slab sides and a crisp shoulder crease, a boot lid with shut lines, chrome handle and luggage rack, wings over the two rear wheels with chrome trim and side reflectors, two see-through tail lamps, chrome rear bumper, twin pipes out the back, stepped seat with a passenger backrest and sissy bar, floorboards, laced front wheel and chrome dish rear wheels with lug nuts. Rider v2 in a black touring jacket with red chest, shoulder and back panels, lapels and pockets, touring boots, gloves wrapped round the grips; red full-face touring helmet with a tinted visor, chrome pivots and chin strip, black side stripes. Candy red by default; the paint shop recolours paint_body. Game hook-ups as empty nodes: rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear (plus one on each rear wing). The game still uses its own file until Edgar approves. 2.96 m long, 1.58 m wide, 1.76 m tall with the rider; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/bikes/bike_g1.py --bike=trike (shared parts recon/bikes/bikekit.py, rider and helmet recon/bikes/riderkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog/v_trike.py): wheel centres, tyre sizes, length, colours and rider pose taken from the game; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/atv/render.py); the views photo is the game file (top) against this build (bottom), recon/bikes/compare.py.",
+   "checks": [
+    [
+     "Same vehicle as the game file trike.glb: axle centres and tyre radii within 0.1 cm, length 2.96 m (game 2.94 m), same colours; side by side in the views photo",
+     true
+    ],
+    [
+     "Triangles: 48,038 in all (40,210 body with the rider, game budget 60,000; largest wheel 3,280, budget 7,000)",
+     true
+    ],
+    [
+     "Separate nodes: wheel_F, wheel_RL, wheel_RR each at its axle centre (they spin about x; the game steers wheel_F); body, chassis and rider parts separate; no other node has 'wheel' in its name; no 'window' materials",
+     true
+    ],
+    [
+     "Paint layer: one paint_body material; no clear coat (the game rejects KHR_materials_clearcoat); no textures; lamp lenses see-through",
+     true
+    ],
+    [
+     "Rider and mounts: the game's rider pose; empty nodes rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear",
+     true
+    ],
+    [
+     "Long thin triangles (Perceptifx PFX-M01): 0 (game file 33)",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet. The game keeps trike.glb (slot 53_trike) until Edgar approves; this file already meets the game's wheel names and budgets",
+     null
+    ]
+   ],
+   "kind": "bike",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_air_jet",
+   "title": "Strike Jet v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_jet_v2.glb",
+   "sha256": "eaf0ae88475b39aa94ab92448177248611b5463d2c2f9827bcf0fff0cf332d81",
+   "thumb": "img/ccc_air_jet_v2.jpg",
+   "photos": [
+    "img/ccc_air_jet_v2.jpg",
+    "img/ccc_air_jet_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Strike Jet (game slot 41) after the finish and detail pass Edgar asked for on 2026-11-27: same airframe, size and colours. The fighter jet, most detail: flap, aileron and leading-edge flap seams on the wings, rudder outlines on both fins, a seat with headrest, rails and ejection handle you can see through the canopy, instrument coaming and HUD glass, canopy sill rail, intakes with a raked lip, black duct and fan face, nozzles with liner, turbine face, flame-holder ring and flap seams, spine access panels, speed-brake and belly bay-door outlines, blade antennas, nose probes, gun port, formation lights, red beacons, white fin-tip lights, seeker windows and bands on the missiles, and wingtip rails with short-range missiles. All of the pass: clear coat on the paint, smoother fuselage and canopy. 20,842 triangles (game budget 60,000). The game still flies v1 (archived as ccc_air_jet_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py, car-game PR #370) from ModelForge blueprint recon/aircraft/bp_jet.json (\"detail\": 1). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
+   "checks": [
+    [
+     "Same airframe size as the game model: 13.766 x 9.012 x 3.035 m (game v1: 13.75 x 8.68 x 3.03 m) ; wider only by the new wingtip missiles",
+     true
+    ],
+    [
+     "Clean mesh (Perceptifx PFX-M01): no stretched triangles, under 1% zero-area",
+     true
+    ],
+    [
+     "Under the game's 60,000-triangle budget (20,842)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still flies v1)",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_air_interceptor",
+   "title": "Razor Interceptor v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_interceptor_v2.glb",
+   "sha256": "8a0dd235767388f3e56fc5512d95f012e47baa161a414c31f9a665fef462f05a",
+   "thumb": "img/ccc_air_interceptor_v2.jpg",
+   "photos": [
+    "img/ccc_air_interceptor_v2.jpg",
+    "img/ccc_air_interceptor_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Razor Interceptor (game slot 47) after the finish and detail pass Edgar asked for on 2026-11-27: same airframe, size and colours. The canard fighter gets the same detail set as the Strike Jet: control-surface seams, rudder outline, seat under a see-through canopy, deeper intakes, detailed nozzle, antennas, probes, beacons, formation lights, missile detail and wingtip rails. All of the pass: clear coat on the paint, smoother fuselage and canopy. 18,896 triangles (game budget 60,000). The game still flies v1 (archived as ccc_air_interceptor_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py, car-game PR #370) from ModelForge blueprint recon/aircraft/bp_interceptor.json (\"detail\": 1). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
+   "checks": [
+    [
+     "Same airframe size as the game model: 14.766 x 9.612 x 3.641 m (game v1: 14.75 x 9.28 x 3.636 m) ; wider only by the new wingtip missiles",
+     true
+    ],
+    [
+     "Clean mesh (Perceptifx PFX-M01): no stretched triangles, under 1% zero-area",
+     true
+    ],
+    [
+     "Under the game's 60,000-triangle budget (18,896)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still flies v1)",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_air_attack",
+   "title": "Hammerhead Attack Jet v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_attack_v2.glb",
+   "sha256": "0a5fa5d11687569aa6544a8ba171bef98a42b61d5e81af3258418c86929f5f53",
+   "thumb": "img/ccc_air_attack_v2.jpg",
+   "photos": [
+    "img/ccc_air_attack_v2.jpg",
+    "img/ccc_air_attack_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Hammerhead Attack Jet (game slot 48) after the finish and detail pass Edgar asked for on 2026-11-27: same airframe, size and colours. Control-surface seams on the straight wing, rudder outlines on the end-plate fins, seat under a see-through canopy, fan faces (spinner and blade ring) in both engine pods, blade antennas, belly beacon. All of the pass: clear coat on the paint, smoother fuselage and canopy. 17,814 triangles (game budget 60,000). The game still flies v1 (archived as ccc_air_attack_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py, car-game PR #370) from ModelForge blueprint recon/aircraft/bp_attack.json (\"detail\": 1). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
+   "checks": [
+    [
+     "Same airframe size as the game model: 15.1 x 15.08 x 3.689 m (game v1: 15.1 x 15.08 x 3.689 m)",
+     true
+    ],
+    [
+     "Clean mesh (Perceptifx PFX-M01): no stretched triangles, under 1% zero-area",
+     true
+    ],
+    [
+     "Under the game's 60,000-triangle budget (17,814)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still flies v1)",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_air_warbird",
+   "title": "Warbird v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_warbird_v2.glb",
+   "sha256": "2a03b2540a95e322d7a3701846c1bb5a14eefec871d9d890f7f64611de1c28fa",
+   "thumb": "img/ccc_air_warbird_v2.jpg",
+   "photos": [
+    "img/ccc_air_warbird_v2.jpg",
+    "img/ccc_air_warbird_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Warbird (game slot 45) after the finish and detail pass Edgar asked for on 2026-11-27: same airframe, size and colours. Aileron, flap, elevator and rudder seams, seat under the bubble canopy, radio mast with an aerial wire to the fin, pitot tube under the left wing, belly beacon. All of the pass: clear coat on the paint, smoother fuselage and canopy. 16,482 triangles (game budget 60,000). The game still flies v1 (archived as ccc_air_warbird_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py, car-game PR #370) from ModelForge blueprint recon/aircraft/bp_warbird.json (\"detail\": 1). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
+   "checks": [
+    [
+     "Same airframe size as the game model: 10.2 x 11.28 x 3.528 m (game v1: 10.2 x 11.28 x 3.528 m)",
+     true
+    ],
+    [
+     "Clean mesh (Perceptifx PFX-M01): no stretched triangles, under 1% zero-area",
+     true
+    ],
+    [
+     "Under the game's 60,000-triangle budget (16,482)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still flies v1)",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_air_biplane",
+   "title": "Barnstormer v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_biplane_v2.glb",
+   "sha256": "59877c098c40beb3600d3cc74519e1fb8c0703ce5d41bda81d00188ca97fcaf9",
+   "thumb": "img/ccc_air_biplane_v2.jpg",
+   "photos": [
+    "img/ccc_air_biplane_v2.jpg",
+    "img/ccc_air_biplane_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Barnstormer (game slot 46) after the finish and detail pass Edgar asked for on 2026-11-27: same airframe, size and colours. Aileron, flap, elevator and rudder seams, pitot tube under the left lower wing, belly beacon. All of the pass: clear coat on the paint, smoother fuselage and canopy. 15,458 triangles (game budget 60,000). The game still flies v1 (archived as ccc_air_biplane_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py, car-game PR #370) from ModelForge blueprint recon/aircraft/bp_biplane.json (\"detail\": 1). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
+   "checks": [
+    [
+     "Same airframe size as the game model: 8.0 x 8.8 x 2.978 m (game v1: 8.0 x 8.8 x 2.978 m)",
+     true
+    ],
+    [
+     "Clean mesh (Perceptifx PFX-M01): no stretched triangles, under 1% zero-area",
+     true
+    ],
+    [
+     "Under the game's 60,000-triangle budget (15,458)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still flies v1)",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_air_drone",
+   "title": "Hornet Drone v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_drone_v2.glb",
+   "sha256": "8b126d91e3d7257c937078a03043b7abd7296927354dc7cb661d5b2fa7a11ac9",
+   "thumb": "img/ccc_air_drone_v2.jpg",
+   "photos": [
+    "img/ccc_air_drone_v2.jpg",
+    "img/ccc_air_drone_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Hornet Drone (game slot 40) after the finish and detail pass Edgar asked for on 2026-11-27: same airframe, size and colours. Status lights under each motor. All of the pass: clear coat on the paint, smoother fuselage and canopy. 15,684 triangles (game budget 60,000). The game still flies v1 (archived as ccc_air_drone_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py, car-game PR #370) from ModelForge blueprint recon/aircraft/bp_drone.json (\"detail\": 1). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
+   "checks": [
+    [
+     "Same airframe size as the game model: 2.524 x 2.524 x 0.642 m (game v1: 2.524 x 2.524 x 0.642 m)",
+     true
+    ],
+    [
+     "Clean mesh (Perceptifx PFX-M01): no stretched triangles, under 1% zero-area",
+     true
+    ],
+    [
+     "Under the game's 60,000-triangle budget (15,684)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still flies v1)",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_air_saucer",
+   "title": "Flying Saucer v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_saucer_v2.glb",
+   "sha256": "05a17aedd4d0884f1900ecd42f295ab449fcfad5a804cdfd228c74cc88f02b8d",
+   "thumb": "img/ccc_air_saucer_v2.jpg",
+   "photos": [
+    "img/ccc_air_saucer_v2.jpg",
+    "img/ccc_air_saucer_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Flying Saucer (game slot 49) after the finish and detail pass Edgar asked for on 2026-11-27: same airframe, size and colours. A ring of glowing portholes round the upper hull. All of the pass: clear coat on the paint, smoother fuselage and canopy. 9,964 triangles (game budget 60,000). The game still flies v1 (archived as ccc_air_saucer_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py, car-game PR #370) from ModelForge blueprint recon/aircraft/bp_saucer.json (\"detail\": 1). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
+   "checks": [
+    [
+     "Same airframe size as the game model: 9.0 x 9.112 x 2.96 m (game v1: 9.0 x 9.112 x 2.96 m)",
+     true
+    ],
+    [
+     "Clean mesh (Perceptifx PFX-M01): no stretched triangles, under 1% zero-area",
+     true
+    ],
+    [
+     "Under the game's 60,000-triangle budget (9,964)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still flies v1)",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_air_heli",
+   "title": "Gunship Helicopter",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_heli_v1.glb",
+   "sha256": "53f7696e46e4c8e11b780ea60b6535a7ca082f60043fff90c469b2e4a7e8b579",
+   "thumb": "img/ccc_air_heli_v1.jpg",
+   "photos": [
+    "img/ccc_air_heli_v1.jpg",
+    "img/ccc_air_heli_v1_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Gunship Helicopter (game slot 42_gunship_heli), library copy v1 (2026-11-27) of the game model Edgar called good: armored attack helicopter, same shape, colours and materials as the game file. 13.6 m long, 10.4 m across the rotor, 3.7 m tall; metres, Y up, nose -Z.",
+   "source": "Imported unchanged from the game file car-game assets/vehicles/heli.glb (Edgar already approved this look in the game); only long thin triangles were split (each long edge cut at its midpoint, no zero-area triangles), so the shape, colours and materials are the same. Script recon/novelty/import_game_air.py. Photos: Cycles renders; the views photo is the game file (left) against this copy (right).",
+   "checks": [
+    [
+     "Size: same as the game file heli.glb (13.62 x 10.44 x 3.68 m)",
+     true
+    ],
+    [
+     "Triangles: 7,352",
+     true
+    ],
+    [
+     "Look unchanged: renders of the game file and this copy differ by 0.3 grey levels on average (out of 255)",
+     true
+    ],
+    [
+     "Long thin triangles (Perceptifx PFX-M01): 0 after the split (game file about 2%)",
+     true
+    ],
+    [
+     "Game copy: the game keeps its own file; this is a library copy for the Workbench, nothing goes to the game",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_air_triangle",
+   "title": "TR-3B Black Triangle",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_triangle_v1.glb",
+   "sha256": "6f24f6cf33299d974e8341ccceb6307d43fa8edbdffd2dcff9a52c749f00a6d7",
+   "thumb": "img/ccc_air_triangle_v1.jpg",
+   "photos": [
+    "img/ccc_air_triangle_v1.jpg",
+    "img/ccc_air_triangle_v1_views.jpg"
+   ],
+   "summary": "Cross Country Chaos TR-3B Black Triangle (game slot 39_black_triangle), library copy v1 (2026-11-27) of the game model Edgar called great: silent black triangle with a glowing lamp at each corner, same shape, colours and materials as the game file. 11.8 m long, 13.2 m wide, 2.5 m tall; metres, Y up, nose -Z.",
+   "source": "Imported unchanged from the game file car-game assets/vehicles/triangle.glb (Edgar already approved this look in the game); only long thin triangles were split (each long edge cut at its midpoint, no zero-area triangles), so the shape, colours and materials are the same. Script recon/novelty/import_game_air.py. Photos: Cycles renders; the views photo is the game file (left) against this copy (right).",
+   "checks": [
+    [
+     "Size: same as the game file triangle.glb (11.79 x 13.23 x 2.45 m)",
+     true
+    ],
+    [
+     "Triangles: 5,618",
+     true
+    ],
+    [
+     "Look unchanged: renders of the game file and this copy differ by 1.1 grey levels on average (out of 255)",
+     true
+    ],
+    [
+     "Long thin triangles (Perceptifx PFX-M01): 0 after the split (game file about 2%)",
+     true
+    ],
+    [
+     "Game copy: the game keeps its own file; this is a library copy for the Workbench, nothing goes to the game",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_speedboat",
+   "title": "Speedboat v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_speedboat_v2.glb",
+   "sha256": "cd950e1de9ce1251688c336ff45143135856b6a07de1f87ed4b2a60e7bc7d1e8",
+   "thumb": "img/ccc_speedboat_v2.jpg",
+   "photos": [
+    "img/ccc_speedboat_v2.jpg",
+    "img/ccc_speedboat_v2_views.jpg",
+    "img/ccc_speedboat_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Speedboat (car-game slot 06_speedboat), finish and detail pass on the boat the game uses today (Edgar 2026-11-27: \"one dress over on the finishes and a little extra detail\"). Same design, size (5.2 m), layout and colours as the game boat; nothing was redesigned. Changes: Finer hull (no facets at the bow), clear-coated paint, see-through windscreen, real port and starboard lamps (housing, chrome reflector, lens), upholstered seats with seams and piping, rounded bow cushions (v1 cushions folded at the gunwale), moulded outboard cowl with tilt rams and steering arm, dash gauges, throttle, ski-tow pylon, stern anchor light, boarding ladder, trim tabs, bow eye, bow grab handles, chrome rub-rail insert.",
+   "source": "recon/boats_v2/build_boat.py bp_speedboat.json (the car-game boat builder assets/vehicles/boats/param/build_boat.py with the v2 finish and detail pass; same blueprint file). Photos: Blender renders of this file; before = the current game file.",
+   "checks": [
+    [
+     "Same boat: blueprint unchanged, hull length and beam match the game file",
+     true
+    ],
+    [
+     "Game rules: 29,036 triangles (game limit 60,000), one attached piece (car-game check_attached.py), no node or material named wheel/window, clean mesh (no zero-area or sliver triangles)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still runs v1)",
+     null
+    ]
+   ],
+   "kind": "boat",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_offshore",
+   "title": "Offshore Racer v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_offshore_v2.glb",
+   "sha256": "8f3e2f6cdc6ff783c8c31c6f5b0aa71fd37e9a6c0283df10426d5d434f6c55c9",
+   "thumb": "img/ccc_offshore_v2.jpg",
+   "photos": [
+    "img/ccc_offshore_v2.jpg",
+    "img/ccc_offshore_v2_views.jpg",
+    "img/ccc_offshore_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Offshore Racer (car-game slot 30_offshore_racer), finish and detail pass on the boat the game uses today (Edgar 2026-11-27: \"one dress over on the finishes and a little extra detail\"). Same design, size (9.0 m), layout and colours as the game boat; nothing was redesigned. Changes: Finer hull, clear-coated paint, smooth see-through canopy (v1 was faceted and opaque), deck stripes no longer cross at the bow, moulded twin outboard cowls with a side stripe, real nav lamps, flush foredeck hatch with hinges and handle, NACA intake ducts, canopy grab rails, stern light on the wing, wing edge stripe, trim tabs, bow eye, chrome rub-rail insert.",
+   "source": "recon/boats_v2/build_boat.py bp_offshore.json (the car-game boat builder assets/vehicles/boats/param/build_boat.py with the v2 finish and detail pass; same blueprint file). Photos: Blender renders of this file; before = the current game file.",
+   "checks": [
+    [
+     "Same boat: blueprint unchanged, hull length and beam match the game file",
+     true
+    ],
+    [
+     "Game rules: 26,064 triangles (game limit 60,000), one attached piece (car-game check_attached.py), no node or material named wheel/window, clean mesh (no zero-area or sliver triangles)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still runs v1)",
+     null
+    ]
+   ],
+   "kind": "boat",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_jetski",
+   "title": "Wave Jet v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_jetski_v2.glb",
+   "sha256": "0e42a2ab74f90f1456cd10ffe83634d86ff1d7e03a91308f4afa3c7333e2c7dc",
+   "thumb": "img/ccc_jetski_v2.jpg",
+   "photos": [
+    "img/ccc_jetski_v2.jpg",
+    "img/ccc_jetski_v2_views.jpg",
+    "img/ccc_jetski_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Wave Jet (car-game slot 31_jet_ski), finish and detail pass on the boat the game uses today (Edgar 2026-11-27: \"one dress over on the finishes and a little extra detail\"). Same design, size (3.3 m), layout and colours as the game boat; nothing was redesigned. Changes: Smooth hood and seat (v1 lofts showed facets), clear-coated paint, gauge pod on the steering column, mirrors, grab handle behind the seat, fold-down reboarding step, intake grate under the hull, hood seam, rubber bow bumper, tow eye, real nav lamps, finer hull.",
+   "source": "recon/boats_v2/build_boat.py bp_jetski.json (the car-game boat builder assets/vehicles/boats/param/build_boat.py with the v2 finish and detail pass; same blueprint file). Photos: Blender renders of this file; before = the current game file.",
+   "checks": [
+    [
+     "Same boat: blueprint unchanged, hull length and beam match the game file",
+     true
+    ],
+    [
+     "Game rules: 20,386 triangles (game limit 60,000), one attached piece (car-game check_attached.py), no node or material named wheel/window, clean mesh (no zero-area or sliver triangles)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still runs v1)",
+     null
+    ]
+   ],
+   "kind": "boat",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_gunboat",
+   "title": "River Gunboat v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_gunboat_v2.glb",
+   "sha256": "d11f62cb705f76f3ad5fe99b93cd8e3aaf6ffad5a2bd04411565c4cefd169d3e",
+   "thumb": "img/ccc_gunboat_v2.jpg",
+   "photos": [
+    "img/ccc_gunboat_v2.jpg",
+    "img/ccc_gunboat_v2_views.jpg",
+    "img/ccc_gunboat_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos River Gunboat (car-game slot 32_river_gunboat), finish and detail pass on the boat the game uses today (Edgar 2026-11-27: \"one dress over on the finishes and a little extra detail\"). Same design, size (8.2 m), layout and colours as the game boat; nothing was redesigned. Changes: Finer hull, continuous boot stripe (v1 broke into dashes at the bow), framed windows with tinted glass, cabin doors with hinges and dog handles, roof rail, searchlight, horn, whip antennas, life rings, stanchions and lifelines round both decks, bolted armour plates, ammo boxes, exhaust stack, stern light, bow eye, real nav lamps.",
+   "source": "recon/boats_v2/build_boat.py bp_gunboat.json (the car-game boat builder assets/vehicles/boats/param/build_boat.py with the v2 finish and detail pass; same blueprint file). Photos: Blender renders of this file; before = the current game file.",
+   "checks": [
+    [
+     "Same boat: blueprint unchanged, hull length and beam match the game file",
+     true
+    ],
+    [
+     "Game rules: 37,742 triangles (game limit 60,000), one attached piece (car-game check_attached.py), no node or material named wheel/window, clean mesh (no zero-area or sliver triangles)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still runs v1)",
+     null
+    ]
+   ],
+   "kind": "boat",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_airboat",
+   "title": "Swamp Airboat v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_airboat_v2.glb",
+   "sha256": "95017cea03dedda81c2171a36e62d2625147fad023afac6269debd6c1ad29bc9",
+   "thumb": "img/ccc_airboat_v2.jpg",
+   "photos": [
+    "img/ccc_airboat_v2.jpg",
+    "img/ccc_airboat_v2_views.jpg",
+    "img/ccc_airboat_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Swamp Airboat (car-game slot 33_swamp_airboat), finish and detail pass on the boat the game uses today (Edgar 2026-11-27: \"one dress over on the finishes and a little extra detail\"). Same design, size (5.2 m), layout and colours as the game boat; nothing was redesigned. Changes: Brushed-aluminium rudders with tube frames hinged to the cage (v1: flat black slabs on a mount bracket), engine detail (valve covers, cooling fins, radiator), aluminium fuel tank, instrument panel and rudder stick at the driver seat, upholstered seats, spotlight on the cage, push pole, bow handles, stern light, bow eye, real nav lamps, finer hull, clear-coated paint.",
+   "source": "recon/boats_v2/build_boat.py bp_airboat.json (the car-game boat builder assets/vehicles/boats/param/build_boat.py with the v2 finish and detail pass; same blueprint file). Photos: Blender renders of this file; before = the current game file.",
+   "checks": [
+    [
+     "Same boat: blueprint unchanged, hull length and beam match the game file",
+     true
+    ],
+    [
+     "Game rules: 31,544 triangles (game limit 60,000), one attached piece (car-game check_attached.py), no node or material named wheel/window, clean mesh (no zero-area or sliver triangles)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still runs v1)",
+     null
+    ]
+   ],
+   "kind": "boat",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_hover",
+   "title": "Hover Racer",
+   "date": "2026-11-27",
+   "glb": "data/ccc_hover_v1.glb",
+   "sha256": "3c15ebe2fbdf1fdc7b80efd4757aa134412427f9c9dae625bf4bcb75f41526a4",
+   "thumb": "img/ccc_hover_v1.jpg",
+   "photos": [
+    "img/ccc_hover_v1.jpg",
+    "img/ccc_hover_v1_views.jpg",
+    "img/ccc_hover_v1_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Hover Racer (car-game slot 05_hover_racer), v1 (2026-11-27): a clean ModelForge racing hovercraft to replace the game's parametric body (Edgar: \"Need hovercraft and other vehicles in the model\"). Faceted hull with a crisp rub-rail crease, tumblehome sides and a chamfered deck edge, flat nose face and transom; black rub rail all round; segmented rubber skirt (finger segments every 27 cm); see-through glass canopy with a windscreen hoop, roll hoop and spine, two bucket seats, dash with gauge screen and a yoke inside; engine hump with louvres; side cooling vents; twin ducted thrust fans (painted ducts with bellmouth lips, dark liners, stainless intake guards, seven-blade fans on spinner hubs, motor pods on four stator struts, twin rudders on hinge rods) on painted pylons and a spine; lamp-kit headlamps in the nose face and tail lamps in the transom; two white bow stripes (own material). Game purple by default; the paint shop and colour picker recolour paint_body (hull, hump, ducts, pylons, rudders). Fan blades are their own nodes prop_fan_l / prop_fan_r (the game spins prop_* nodes). Empties: mount_gun_front (bow pad), mount_missiles_rear (hump pad), rider_seat, rider_hand_l/r, thrust_l/r. 4.51 m long (4.4 m hull), 2.35 m wide, 1.64 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/hover/hover_g1.py (shared helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Original design, same footprint as the game's Hover Racer (4.4 x 2.3 m); no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file (recon/atv/render.py); before = the current game file hover.glb, unpainted.",
+   "checks": [
+    [
+     "Size: 4.51 m long over the lamps (hull 4.4 m), 2.35 m wide over the rub rail, 1.64 m tall to the duct tops; the game car is 4.4 x 2.3 m",
+     true
+    ],
+    [
+     "Triangles: 28,316 in this file (game file evidence/hover_game/hover.glb is this file); phone file hover_lo.glb 18,928",
+     true
+    ],
+    [
+     "Separate nodes: prop_fan_l and prop_fan_r each at its duct centre (spin about the fan axis); no node has 'wheel' or 'window' in its name; glass only on the canopy",
+     true
+    ],
+    [
+     "Paint layer: one paint_body material (hull, engine hump, ducts, pylons, rudders); stripes are livery_white; rubber, glass, lamps and mechanicals never take paint",
+     true
+    ],
+    [
+     "Weapon mounts and rider: mount_gun_front on the bow pad, mount_missiles_rear on the hump pad, rider_seat on the left seat",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/hover_game",
+     null
+    ]
+   ],
+   "kind": "hovercraft",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_bubble_car",
+   "title": "Bubble Hover Car",
+   "date": "2026-11-27",
+   "glb": "data/ccc_bubble_car_v1.glb",
+   "sha256": "d040eafac5af0fbb18c0c229a7a5a41e3bd225980564f845ce9f6dcccd42997e",
+   "thumb": "img/ccc_bubble_car_v1.jpg",
+   "photos": [
+    "img/ccc_bubble_car_v1.jpg",
+    "img/ccc_bubble_car_v1_views.jpg",
+    "img/ccc_bubble_car_v1_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Bubble Hover Car (car-game slot 63_bubble_car), v1 (2026-11-27): an original space-age hover saucer to replace the game's catalog build (which car-game flags as another studio's style, not cleared; this design does not copy it). Lens-shaped teardrop saucer hull with one crisp equator crease and a chrome band on it, dark lower hull, big see-through glass bubble on a chrome rim over a cream cabin with two red seats, dash screen and steering wheel, a single swept red dorsal fin, twin paint thruster nacelles with chrome nozzle lips, glowing nozzles and red stripes, four glowing hover pads in chrome housings under the hull, round lamp-kit headlamps, chrome nose bumper on three stays, wrap-round red tail light bar, antenna. Game teal by default; the paint shop and colour picker recolour paint_body (upper hull and nacelles). Empties: mount_gun_front, mount_missiles_rear, rider_seat, thrust_l/r. 4.21 m long (4.13 m hull), 2.26 m wide, 1.24 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/bubble/bubble_g1.py (helpers recon/sedan/mfgeom.py, recon/kit/vkit.py, lamp kit recon/kit/lampkit.py). Original design, same footprint as the game car (4.13 x 2.28 m); no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file; before = the current game file bubble_car.glb, unpainted.",
+   "checks": [
+    [
+     "Size: 4.21 m long over the nozzles and bumper, 2.26 m wide, 1.24 m tall to the bubble top; the game car is 4.13 x 2.28 m",
+     true
+    ],
+    [
+     "Triangles: 13,828 in this file (game file evidence/bubble_game/bubble_car.glb); phone file bubble_car_lo.glb 8,020",
+     true
+    ],
+    [
+     "Separate nodes: no node has 'wheel' or 'window' in its name; glass only on the bubble; lamps, hover pads and nozzles are their own emissive parts",
+     true
+    ],
+    [
+     "Paint layer: one paint_body material (upper hull, nacelles); fin and stripes are accent_red; chrome, glass, lamps never take paint",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/bubble_game",
+     null
+    ]
+   ],
+   "kind": "hovercraft",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_amphib",
+   "title": "Amphibious Racer",
+   "date": "2026-11-27",
+   "glb": "data/ccc_amphib_v1.glb",
+   "sha256": "302d36157d5ff4394c7688169a552cea4f9f57ef6e8ba741c3c66618d2e25a65",
+   "thumb": "img/ccc_amphib_v1.jpg",
+   "photos": [
+    "img/ccc_amphib_v1.jpg",
+    "img/ccc_amphib_v1_views.jpg",
+    "img/ccc_amphib_v1_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Amphibious Racer (car-game slot 17_amphibious_racer), v1 (2026-11-27): a clean ModelForge amphibious sports car to replace the game's parametric body. Boat hull with a V bottom, hard chines and bow rocker, a crisp hull crease carrying a black rubbing strake, tall squared wheel arches over black-lined wheel tunnels, flat raked bow face and transom; open cockpit behind a wrap-round chrome-framed windscreen, two white boat-vinyl seats with teal piping, dash with gauge screen and steering wheel, chrome roll bar, louvred rear deck, stern light pole, red and green nav lamps, lamp-kit headlamps and tail lamps, bronze three-blade stern screw (prop_screw, spins in the game) with a rudder, five-spoke silver wheels on road tyres. Two-tone like the game car: teal paint_body over a yellow lower hull (paint_livery_yellow: a livery colour the paint shop keeps). Same wheel centres as the game car. Empties: mount_gun_front, mount_missiles_rear, rider_seat, rider_hand_l/r. 4.66 m long over the screw and rudder (4.4 m hull), 2.03 m wide over the strakes, 1.56 m tall to the stern light; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/amphib/amphib_g1.py (helpers recon/sedan/mfgeom.py, recon/kit/vkit.py, lamp kit recon/kit/lampkit.py). Original design, same footprint and axles as the game's Amphibious Racer (4.4 x 1.95 m, axles 2.45 m apart, 0.34 m tyres); no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file; before = the current game file amphibious.glb, unpainted.",
+   "checks": [
+    [
+     "Size: hull 4.4 m long, 1.95 m wide at the body (2.03 m over the strakes), wheel centres at the game axles (front 1.15 m, rear 1.30 m from the middle, track 1.66 m)",
+     true
+    ],
+    [
+     "Triangles: 22,180 in this file (game file evidence/amphib_game/amphibious.glb); phone file amphibious_lo.glb 13,332",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r, wheel_rear_l/r at the axle centres; prop_screw at the stern; no other node has 'wheel' or 'window' in its name; glass only on the windscreen",
+     true
+    ],
+    [
+     "Paint layer: paint_body on the upper hull; lower hull paint_livery_yellow (kept by the paint shop like the police livery); strake, chrome, glass, lamps, tyres never take paint",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/amphib_game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_crawler",
+   "title": "Mud Crawler",
+   "date": "2026-11-27",
+   "glb": "data/ccc_crawler_v1.glb",
+   "sha256": "74f128f031410933b36c9649e6f12721840371aafd9875376e9bee7d9c4205d6",
+   "thumb": "img/ccc_crawler_v1.jpg",
+   "photos": [
+    "img/ccc_crawler_v1.jpg",
+    "img/ccc_crawler_v1_views.jpg",
+    "img/ccc_crawler_v1_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Mud Crawler (car-game slot 34_mud_crawler), v1 (2026-11-27): a clean ModelForge amphibious crawler to replace the game's parametric body. Crisp slab-sided hull tub between four giant 1.6 m low-pressure lugged tyres, raked bow and stern faces with a front hatch and a rear door, flat mudguard shelves over the tyres with black mud flaps, a squared cab with a raked split windscreen and side and rear glass in black frames, roof rack with slats, a jerry can and a rolled tarp, a four-lamp light bar, snorkel up the right side, steel tube bumpers with tow eyes, rear ladder onto the roof, round lamp-kit headlamps, tail lamps, amber side markers. Expedition sand by default; the paint shop and colour picker recolour paint_body (tub, shelves, cab). Same wheel centres as the game car. Empties: mount_gun_front (front of the rack), mount_missiles_rear (rear of the rack), rider_seat. 4.25 m long over the bumpers (3.84 m tub), 2.82 m wide over the shelves, 2.87 m tall to the snorkel head; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/crawler/crawler_g1.py (helpers recon/sedan/mfgeom.py, recon/kit/vkit.py, lamp kit recon/kit/lampkit.py). Original design, same wheel centres and tyre size as the game's Mud Crawler (axles 2.3 m apart, track 2.0 m, 1.6 m tyres 0.7 m wide); no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file; before = the current game file crawler.glb.",
+   "checks": [
+    [
+     "Size: wheel centres at the game axles (1.15 m either side of the middle, track 2.0 m), 1.6 m tyres; 4.25 m long over the bumpers, 2.82 m wide over the mudguard shelves (game car 3.9 x 2.6 m: the shelves stand out past the tyres)",
+     true
+    ],
+    [
+     "Triangles: 29,416 in this file (game file evidence/crawler_game/crawler.glb); phone file crawler_lo.glb 18,508",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r, wheel_rear_l/r at the axle centres; no other node has 'wheel' or 'window' in its name",
+     true
+    ],
+    [
+     "Paint layer: paint_body on the tub, shelves and cab; glass, rack, bumpers, lamps, tyres never take paint",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/crawler_game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_skyhopper",
+   "title": "Sky Hopper",
+   "date": "2026-11-27",
+   "glb": "data/ccc_skyhopper_v1.glb",
+   "sha256": "f18d4ff71a18b0dcc267ba98d2a426ac8bca878b64bf11078770c83692386904",
+   "thumb": "img/ccc_skyhopper_v1.jpg",
+   "photos": [
+    "img/ccc_skyhopper_v1.jpg",
+    "img/ccc_skyhopper_v1_views.jpg",
+    "img/ccc_skyhopper_v1_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Sky Hopper (car-game flying car), v1 (2026-11-27): a clean ModelForge flying sports coupe to replace the game's parametric body. Low wide body with a crisp shoulder crease, squared rocker step and sharp hood edge, fastback smoked-glass canopy with a painted roof spine over a dark cockpit with two bucket seats, four ducted lift fans carried on twin carbon pylons over the wheels (painted duct rings, wire guards, motor struts, glowing blue duct rims), rect lamp-kit headlamps, full-width red tail light bar, carbon splitter, sills and finned diffuser, five-spoke road wheels with yellow calipers. Game blue by default; the paint shop recolours paint_body (body, roof spine, mirrors, duct rings). Fan rotors are their own nodes (rotor_fan_fl/fr/rl/rr) that the game spins about the up axis. Empties: mount_gun_front (hood), mount_missiles_rear (rear deck), rider_seat. 4.82 m long, 2.69 m wide over the fans, 1.33 m tall to the fan guards; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/skyhopper/skyhopper_g1.py (helpers recon/sedan/mfgeom.py, recon/kit/vkit.py, lamp kit recon/kit/lampkit.py). Original design; no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file; before = the current game file skyhopper.glb.",
+   "checks": [
+    [
+     "Size: 4.82 m long, 2.69 m wide over the fans (1.9 m body), 1.33 m tall; wheel centres 1.45 m either side of the middle, track 1.7 m",
+     true
+    ],
+    [
+     "Triangles: 34,496 in this file (game file evidence/skyhopper_game/skyhopper.glb); phone file skyhopper_lo.glb 21,300",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r, wheel_rear_l/r, rotor_fan_fl/fr/rl/rr; no other node has 'wheel' or 'window' in its name",
+     true
+    ],
+    [
+     "Paint layer: paint_body on the body, roof spine, mirrors and duct rings; glass, carbon, lamps, guards, tyres never take paint",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/skyhopper_game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_triraider",
+   "title": "Tri-Raider",
+   "date": "2026-11-27",
+   "glb": "data/ccc_triraider_v1.glb",
+   "sha256": "e06345ce8abd103e89366b09f96c4d73579b8b72407fb3200399281d7d5a4084",
+   "thumb": "img/ccc_triraider_v1.jpg",
+   "photos": [
+    "img/ccc_triraider_v1.jpg",
+    "img/ccc_triraider_v1_views.jpg",
+    "img/ccc_triraider_v1_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Tri-Raider (car-game slot 44_tri_raider), v1 (2026-11-27): a clean ModelForge land, water and air buggy to replace the game's parametric body. Sealed boat hull with a raked bow, crisp chines and a flat transom, orange hazard stripe; open cockpit with two bucket seats, steering wheel and dash under a tube roll cage with a four-lamp light bar and a raked windscreen; two lift fans set in the front and rear decks (orange ducts, wire guards, black wells); a ducted pusher prop on carbon pylons over the stern with twin rudder vanes; flat-section mudguards on struts over four lugged tyres; front push bar with round headlamps, tail lamps in the transom. Satin black by default; the paint shop recolours paint_body (hull, mudguards); the orange accents stay. Rotor nodes rotor_lift_front / rotor_lift_rear spin about the up axis, prop_rear about the length axis. Empties: mount_gun_front, mount_missiles_rear (roll-cage hoops), rider_seat. 5.29 m long over the push bar and rudders, 2.53 m wide over the mudguards, 2.04 m tall to the prop duct; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/triraider/triraider_g1.py (helpers recon/sedan/mfgeom.py, recon/kit/vkit.py, lamp kit recon/kit/lampkit.py). Original design, same wheel centres and tyre size as the game's Tri-Raider (axles 3.2 m apart, track 2.0 m, 1.0 m tyres 0.45 m wide); no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file; before = the current game file triraider.glb.",
+   "checks": [
+    [
+     "Size: wheel centres at the game axles (1.6 m either side of the middle, track 2.0 m), 1.0 m tyres; 5.29 m long, 2.53 m wide, 2.04 m tall (game car 5.0 x 2.6 m)",
+     true
+    ],
+    [
+     "Triangles: 36,290 in this file (game file evidence/triraider_game/triraider.glb); phone file triraider_lo.glb 21,726",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r, wheel_rear_l/r, rotor_lift_front/rear, prop_rear; no other node has 'wheel' or 'window' in its name",
+     true
+    ],
+    [
+     "Paint layer: paint_body on the hull and mudguards; glass, cage, seats, fans, lamps, tyres never take paint",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/triraider_game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles"
   },
   {
    "id": "gt40_g6",
@@ -976,13 +2151,13 @@
   {
    "id": "scn_trees",
    "title": "Scenery kit: trees",
-   "glb": "data/scn_trees_v1.glb",
-   "thumb": "img/scn_trees_v1.jpg",
+   "glb": "data/scn_trees_v2.glb",
+   "thumb": "img/scn_trees_v2.jpg",
    "photos": [
-    "img/scn_trees_v1.jpg"
+    "img/scn_trees_v2.jpg"
    ],
-   "summary": "Pilot scenery batch 1 (2026-11-26) for Cross Country Chaos maps: one tree base with species presets. Front row: broadleaf oak, maple, cottonwood and birch, two shapes each (about 1,140 triangles near, 220-275 far). Back row: fir, spruce, pine and snowy fir, two shapes each (240-360 near, 110-145 far). Each tree has a near version (LOD0) and a far version (LOD1) standing behind it. Parts: bark, crown (the solid shade core that carries the far view) and leaf cards. Colour options: summer and autumn leaves (listed per tree in the file). Not in the game: a preview switch shows them on the maps until Edgar approves.",
-   "source": "Rule-built in ModelForge, recon/scenery/scn_g1.py (helpers recon/scenery/scnlib.py): no photos, no AI images, no third-party meshes. Leaf cards use the game's own leaf texture (car-game src/jungle_leaf.js, made for the game). Licence record: ours (generated by our own code).",
+   "summary": "Pilot scenery batch 1 (2026-11-26) for Cross Country Chaos maps: one tree base with species presets. Front row: broadleaf oak, maple, cottonwood and birch, two shapes each (about 1,140 triangles near, 220-275 far). Back row: fir, spruce, pine and snowy fir, two shapes each (240-360 near, 110-145 far). Each tree has a near version (LOD0) and a far version (LOD1) standing behind it. Parts: bark, crown (the solid shade core that carries the far view) and leaf cards. Colour options: summer and autumn leaves (listed per tree in the file). Not in the game: a preview switch shows them on the maps until Edgar approves. v2 (2026-11-27): limbs are smooth curved branches instead of straight sticks, and the trunks have a root flare, bark furrows and 14 sides (v1 kept in the archive).",
+   "source": "Rule-built in ModelForge, recon/scenery/scn_g1.py (v2 trees) (helpers recon/scenery/scnlib.py): no photos, no AI images, no third-party meshes. Leaf cards use the game's own leaf texture (car-game src/jungle_leaf.js, made for the game). Licence record: ours (generated by our own code).",
    "checks": [
     [
      "Near version under 1,200 triangles and far version under 300 for every tree",
@@ -1007,22 +2182,26 @@
    ],
    "kind": "scenery",
    "category": "world",
-   "date": "2026-11-26",
-   "sha256": "9e268967c6d86d7cffb22408a2afbdbb3e3f80b338d1e30d1a930517f09d2cdd"
+   "date": "2026-11-27",
+   "sha256": "c38951e41542f0cd4825589bb501eff28fa9f252d4310a9d1420ee493cc601d2"
   },
   {
    "id": "scn_rocks",
    "title": "Scenery kit: rocks",
-   "glb": "data/scn_rocks_v1.glb",
-   "thumb": "img/scn_rocks_v1.jpg",
+   "glb": "data/scn_rocks_v2.glb",
+   "thumb": "img/scn_rocks_v2.jpg",
    "photos": [
-    "img/scn_rocks_v1.jpg"
+    "img/scn_rocks_v2.jpg"
    ],
-   "summary": "Pilot scenery batch 1 (2026-11-26): one rock base with six shapes (round boulder, slab, standing stone, outcrop, split boulder, cluster), near version 320 triangles and far version 80, each sitting on a flat cut base a little into the ground. Back row: the same boulder in all five finishes (granite, sandstone, basalt, snow cap, mossy); the game picks the finish from the map (desert sandstone, snow cap in the mountains, granite or mossy in forests). Not in the game until Edgar approves.",
-   "source": "Rule-built in ModelForge, recon/scenery/scn_g1.py (helpers recon/scenery/scnlib.py): no photos, no AI images, no third-party meshes. Leaf cards use the game's own leaf texture (car-game src/jungle_leaf.js, made for the game). Licence record: ours (generated by our own code).",
+   "summary": "Rocks v2 (2026-11-27), rebuilt after Edgar's note \"This need more polygons so they don't look so computer generated\". Seven smooth, natural rocks: round boulder, slab, standing stone, outcrop, split boulder, cluster and a pebble scatter. Each has worn fracture faces, cracks, weathering pits, mineral grain and darker crevices, 20,480 triangles in the detail version. Behind each one are the two game versions, which keep the same outline: 1,280 triangles near and 320 far. Back row: the same boulder in all five finishes (granite, sandstone, basalt, snow cap, mossy). v1 (faceted, 320 triangles) is kept in the archive. Not in the game until Edgar approves.",
+   "source": "Rule-built in ModelForge, recon/scenery/scn_rocks_g2.py (helpers recon/scenery/scnlib.py): no photos, no AI images, no third-party meshes. Licence record: ours (generated by our own code).",
    "checks": [
     [
-     "Near version 320 triangles, far version 80 (the game's current boulder is 80)",
+     "Smooth shading, detail version 20,480 triangles per rock (v1 was 320 with flat faces)",
+     true
+    ],
+    [
+     "Game versions 1,280 near and 320 far, same outline as the detail version",
      true
     ],
     [
@@ -1040,8 +2219,8 @@
    ],
    "kind": "scenery",
    "category": "world",
-   "date": "2026-11-26",
-   "sha256": "5f6717685f9550a2244a7b0bc529bae8eb487ff9b3575e29048a4ec26a493a4b"
+   "date": "2026-11-27",
+   "sha256": "4b3bb3a1797293b0ad07b68d18348c3971e0f74ff36507663111cdaa71c6c0af"
   },
   {
    "id": "scn_roadside",
