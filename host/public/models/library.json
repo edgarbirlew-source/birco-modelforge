@@ -697,44 +697,44 @@
   },
   {
    "id": "ccc_atv",
-   "title": "Sport ATV",
+   "title": "Sport Side-by-Side",
    "date": "2026-11-27",
-   "glb": "data/ccc_atv_v1.glb",
-   "sha256": "81876a29dd06e5928076b1b4f2e973972d88a6cefc17f1b17a4a509fb0613ad8",
-   "thumb": "img/ccc_atv_v1.jpg",
+   "glb": "data/ccc_atv_v2.glb",
+   "sha256": "2fcb47c8525d4f618867a9c8a70e325479c44e37e6815c45785ff04dc5c59361",
+   "thumb": "img/ccc_atv_v2.jpg",
    "photos": [
-    "img/ccc_atv_v1.jpg",
-    "img/ccc_atv_v1_views.jpg"
+    "img/ccc_atv_v2.jpg",
+    "img/ccc_atv_v2_views.jpg"
    ],
-   "summary": "Cross Country Chaos sport ATV (four-wheeler quad), v1 (2026-11-27), an original design built to Edgar's brief: chunky knobby tyres on black 12-inch beadlock-style wheels, long-travel double A-arm suspension at all four corners with red coil-over shocks, sculpted plastic body (two wings over each axle with a crisp raised ridge line from nose to tail, turned-down lips, a flat raked nose face), black side panels with vents and footwells with nerf bars, front and rear cargo racks, handlebar with hand guards, padded seat with a grip panel, twin LED headlights in the nose, LED tail lamp, exhaust on the right (header along the right side into a silencer under the right rear fender). Racing yellow by default; the paint shop and the colour picker recolour paint_body (body panels and hand guards); black plastics, frame and mechanicals keep their own colours. Game hook-ups as empty nodes: mount_gun_front (front rack), mount_missiles_rear (rear rack), rider_seat, rider_hand_l/r, rider_foot_l/r. 2.04 m long, 1.21 m wide, 1.15 m tall; metres, Y up, nose -Z. Not in the game yet: game files are in evidence/atv_game for the car-game side to drop in.",
-   "source": "Procedural Blender build recon/atv/atv_g1.py (shared helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Original design, generic sport-quad proportions (25x8-12 front and 25x10-12 rear tyres, 1.28 m wheelbase); no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders of this file (recon/atv/render.py).",
+   "summary": "Cross Country Chaos sport side-by-side (SXS / UTV), v2 (2026-11-27): rebuilt as the buggy in the game logo after Edgar said the v1 quad was the wrong vehicle. Original design, look taken from the logo only: red body and roll cage, black hood centre, nose and rear deck (two-tone), round headlamps either side of a wide LED bar in a black nose face, five round lamps on a roof light bar, red long-travel double A-arms at all four corners with gold coil-overs, gold skid plate, red half doors with black lowers and vents, two black bucket seats, steering wheel and gauge on the left, big knobby tyres on black wheels. Hood rack with the gun mount, rear cargo rack with the missile mount, exhaust on the right rear. Red by default; the paint shop and the colour picker recolour paint_body (body panels, doors, roll cage, A-arms). Game hook-ups as empty nodes: mount_gun_front, mount_missiles_rear, rider_seat (driver), passenger_seat, rider_hand_l/r, rider_foot_l/r. 3.29 m long, 1.66 m wide, 1.79 m tall (real side-by-side size); metres, Y up, nose -Z. Not in the game yet: game files are in evidence/sxs_game.",
+   "source": "Procedural Blender build recon/atv/sxs_g1.py (shared helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Original design; the CCC game logo was looked at for the vehicle type and colour scheme only, no measurements or pixels taken from it. Generic sport side-by-side proportions (2.34 m wheelbase, 0.80 m tyres); no scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders of this file (recon/atv/render.py).",
    "checks": [
     [
-     "Size: 2.04 m long, 1.21 m wide (over the tyres), 1.15 m tall (hand guards); brief asked about 2.0 x 1.2 x 1.2 m",
+     "Vehicle type: side-by-side like the game logo (two seats, roll cage, steering wheel), replacing the v1 quad Edgar rejected",
      true
     ],
     [
-     "Triangles: 29,584 in this full file (limit 30,000); phone file evidence/atv_game/atv_lo.glb 18,212",
+     "Size: 3.29 m long, 1.66 m wide (over the tyres), 1.79 m tall (roof lamps); real sport side-by-side size, so larger than the quad figures in the first brief",
      true
     ],
     [
-     "Separate nodes: wheel_front_l/r and wheel_rear_l/r each its own node at its axle centre (they spin about x); body panels, lamps (lenses separate) and paint as separate parts; no other node has 'wheel', 'glass' or 'window' in its name",
+     "Triangles: 29,968 in this full file (limit 30,000); phone file evidence/sxs_game/sxs_lo.glb 21,968",
      true
     ],
     [
-     "Paint layer: one paint_body material (body_front, body_rear, tank_cover, hand_guards); nothing else uses it. Glass only on the handlebar gauge cover",
+     "Separate nodes: wheel_front_l/r and wheel_rear_l/r each its own node at its axle centre (they spin about x); body panels, lamps (lenses separate) and paint as separate parts; the steering wheel node is named 'steering' so the game does not spin it; no other node has 'wheel', 'glass' or 'window' in its name",
      true
     ],
     [
-     "Weapon mounts and rider: mount_gun_front on the front rack pad, mount_missiles_rear on the rear rack pad, rider_seat on the seat top",
+     "Paint layer: one paint_body material (fenders, doors, roll cage, A-arms). Glass only on the dash gauge cover",
      true
     ],
     [
-     "Perceptifx model gate run locally: clean mesh (0 zero-area, 0 stretched), paint/glass/tyres separate with 4 wheels, every body panel takes paint (0.0% unpainted), glass/tyres/lights never take paint; the look review runs in CI",
+     "Weapon mounts and seats: mount_gun_front on the hood rack pad, mount_missiles_rear on the rear rack pad, rider_seat (driver, left) and passenger_seat on the seat cushions",
      true
     ],
     [
-     "Game copy: not in Cross Country Chaos yet. evidence/atv_game/atv.glb (full) and atv_lo.glb (phone) are ready for the car-game side to drop in and fit weapons",
+     "Game copy: not in Cross Country Chaos yet. evidence/sxs_game/sxs.glb (full) and sxs_lo.glb (phone) are ready for the car-game side to drop in and fit weapons",
      null
     ]
    ],
