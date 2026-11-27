@@ -1,0 +1,36 @@
+{
+ "id": "20261126T194552Z-8cd3bb",
+ "created": "2026-11-26T19:45:52.302Z",
+ "state": "open",
+ "model": {
+  "source": "library",
+  "id": "ccc_monster",
+  "title": "Monster Truck",
+  "sha256": "9f94d12ccca1f8b3b411c104c175736d456e249796a7475ac761740476f2cc38",
+  "version": 0
+ },
+ "page": "/models/?m=ccc_monster",
+ "view": "right side",
+ "part": "",
+ "note": "The line across the top of the tailgate doesn't belong there. Looks like the tailgate is openimg from a frame and that's now how a tailgate works.",
+ "from": "edit",
+ "correctionId": null,
+ "images": [
+  {
+   "n": 1,
+   "file": "1.jpg",
+   "bytes": 122021,
+   "kind": "picture",
+   "name": "18658.jpg",
+   "marks": [],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 763,
+   "height": 1600,
+   "url": "/api/issues/image?id=20261126T194552Z-8cd3bb&n=1"
+  }
+ ],
+ "github": null,
+ "history": []
+}
