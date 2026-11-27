@@ -694,6 +694,15 @@
    "glb": "/models/data/ccc_supercar_v12.glb"
   },
   {
+   "id": "ccc_supercar_v13",
+   "title": "Supercar v13",
+   "note": "v12 skin with trim mouldings, recon/supercar_clean/v13 (PR #260)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-27 by v14: Edgar on v13 \"Still lots of issues\" (headlights, holes in the hood, bad lines at windshield, vents and door handles); he chose a clean rebuild traced to the original. Kept as a rollback.",
+   "glb": "/models/data/ccc_supercar_v13.glb"
+  },
+  {
    "id": "ccc_supercar_v8",
    "title": "Supercar v8",
    "note": "the game's supercar on 2026-11-26 (AI scan, full paint)",

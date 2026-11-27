@@ -545,34 +545,35 @@
   },
   {
    "id": "ccc_supercar",
-   "title": "Supercar v13",
+   "title": "Supercar v14",
    "date": "2026-11-27",
-   "glb": "data/ccc_supercar_v13.glb",
-   "sha256": "f3c9415854da044abb930d17f7ada762f959bae953ee8284dd68dfe1fd2f83c8",
-   "thumb": "img/ccc_supercar_v13.jpg",
+   "glb": "data/ccc_supercar_v14.glb",
+   "sha256": "c1bf25f1ec4e737adfb37122a889c4a9aeeaa08b7969ae57735f850e05422912",
+   "thumb": "img/ccc_supercar_v14.jpg",
    "photos": [
-    "img/ccc_supercar_v13.jpg",
-    "img/ccc_supercar_v13_views.jpg",
-    "img/ccc_supercar_v13_before_after.jpg",
-    "img/ccc_supercar_v13_overlay.jpg"
+    "img/ccc_supercar_v14.jpg",
+    "img/ccc_supercar_v14_views.jpg",
+    "img/ccc_supercar_v14_before_after.jpg",
+    "img/ccc_supercar_v14_before_after_2.jpg",
+    "img/ccc_supercar_v14_overlay.jpg"
    ],
-   "summary": "v12 with trim added as real separate parts: gloss-black surrounds around the windshield, side windows and rear glass, dark-chrome bezels around the headlights and tail lights, and black mouldings along the intake, vent, arch, sill, splitter and diffuser edges. Both headlights are now the same clean shape (v12 had a white patch on one side only), and the paint/black borders are smoother and mirror-matched left to right. Same body shape, colours and wheels as v12.",
-   "source": "v12 skin + recon/supercar_clean/v13: class field mirrored left/right, clean headlamp shape on both sides (signed-distance cut), larger island removal, 40 smoothing passes on the borders, trim mouldings swept along every finished class border (smoothed, oval section). Evidence: evidence/supercar_v13.",
+   "summary": "The same supercar rebuilt clean: one solid, smooth, left/right-matched body traced from the original (no holes in the hood or cowl, no pockets), smooth glass with a straight windshield base and a black cowl strip with new wipers, louvred hood and engine vents, new wing with plate stands and tall end plates measured off the original, new mirrors and door handles, trim around the glass, lamps and black edges, and the clean ten-spoke wheels.",
+   "source": "recon/supercar_clean/v14: original scan volume with the wing, mirrors and wipers removed and the pockets filled, mirrored, smoothed and meshed (shell14.py); zones cut along clean lines (cut13.py), trim mouldings (trim13.py), procedural parts (parts14.py). Evidence: evidence/supercar_v14 (defect list and before/after per item).",
    "checks": [
     [
-     "Same car: outline matches the original game car 98.6% side, 99.0% front, 98.5% top (overlay in the photos)",
+     "Same car: outline vs the original game car 98.4% top, 97.5% side, 97.2% front (overlay in the photos)",
      true
     ],
     [
-     "Trim as separate parts around all glass, headlights, tail lights and the intake, vent, arch, sill, splitter and diffuser edges",
+     "Body is one closed solid: no holes in the hood, cowl or engine cover",
      true
     ],
     [
-     "Left and right sides match (headlights, rear corners, vents)",
+     "Defect list from v13 (16 items) with before/after for each",
      true
     ],
     [
-     "Owner look review on v13",
+     "Owner look review on v14",
      null
     ],
     [
