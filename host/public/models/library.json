@@ -545,34 +545,34 @@
   },
   {
    "id": "ccc_supercar",
-   "title": "Supercar v12",
+   "title": "Supercar v13",
    "date": "2026-11-27",
-   "glb": "data/ccc_supercar_v12.glb",
-   "sha256": "6745ef47c8e7146a081cbbc4314c3b2f02d0dce8101ed3f8640a56d38f67fe16",
-   "thumb": "img/ccc_supercar_v12.jpg",
+   "glb": "data/ccc_supercar_v13.glb",
+   "sha256": "f3c9415854da044abb930d17f7ada762f959bae953ee8284dd68dfe1fd2f83c8",
+   "thumb": "img/ccc_supercar_v13.jpg",
    "photos": [
-    "img/ccc_supercar_v12.jpg",
-    "img/ccc_supercar_v12_views.jpg",
-    "img/ccc_supercar_v12_before_after.jpg",
-    "img/ccc_supercar_v12_overlay.jpg"
+    "img/ccc_supercar_v13.jpg",
+    "img/ccc_supercar_v13_views.jpg",
+    "img/ccc_supercar_v13_before_after.jpg",
+    "img/ccc_supercar_v13_overlay.jpg"
    ],
-   "summary": "The same supercar rebuilt as clean geometry: the body is one closed, smooth skin fitted to the original game car (outline match 98.5 to 99% from the side, front and top), so there are no torn edges around the windows or arches and no see-through cabin. Clean round wheel wells, plain tinted glass, the same blue paint, black trim and lamps, and new clean ten-spoke black wheels with blue calipers at the original wheel size and positions.",
-   "source": "v8 scan rebuilt with recon/supercar_clean/v12: generalized winding number of the scan on a 7 mm grid (closes cracks and the open cabin), exact signed distance in a narrow band, wheel wells carved as cylinders sized from the original arches (fender skin kept), light SDF blur, marching cubes, decimation, parts and colours transferred from v11 with island removal and smooth border cuts; procedural wheels (ten spokes, centre-lock nut, blue calipers). Evidence: evidence/supercar_v12.",
+   "summary": "v12 with trim added as real separate parts: gloss-black surrounds around the windshield, side windows and rear glass, dark-chrome bezels around the headlights and tail lights, and black mouldings along the intake, vent, arch, sill, splitter and diffuser edges. Both headlights are now the same clean shape (v12 had a white patch on one side only), and the paint/black borders are smoother and mirror-matched left to right. Same body shape, colours and wheels as v12.",
+   "source": "v12 skin + recon/supercar_clean/v13: class field mirrored left/right, clean headlamp shape on both sides (signed-distance cut), larger island removal, 40 smoothing passes on the borders, trim mouldings swept along every finished class border (smoothed, oval section). Evidence: evidence/supercar_v13.",
    "checks": [
     [
      "Same car: outline matches the original game car 98.6% side, 99.0% front, 98.5% top (overlay in the photos)",
      true
     ],
     [
-     "Body is one closed smooth skin: no torn window or arch edges, no see-through cabin",
+     "Trim as separate parts around all glass, headlights, tail lights and the intake, vent, arch, sill, splitter and diffuser edges",
      true
     ],
     [
-     "Clean glass panes and clean wheels/tyres at the original wheel size and positions",
+     "Left and right sides match (headlights, rear corners, vents)",
      true
     ],
     [
-     "Owner look review on v12",
+     "Owner look review on v13",
      null
     ],
     [
