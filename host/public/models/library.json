@@ -1590,41 +1590,46 @@
   },
   {
    "id": "ccc_air_heli",
-   "title": "Gunship Helicopter",
+   "title": "Gunship Helicopter v2",
    "date": "2026-11-27",
-   "glb": "data/ccc_air_heli_v1.glb",
-   "sha256": "53f7696e46e4c8e11b780ea60b6535a7ca082f60043fff90c469b2e4a7e8b579",
-   "thumb": "img/ccc_air_heli_v1.jpg",
+   "glb": "data/ccc_air_heli_v2.glb",
+   "sha256": "0759c6b6ab63ea14f63b3da5a15e52a03c774ba99bfd26f29dbecb72b20f94e9",
+   "thumb": "img/ccc_air_heli_v2.jpg",
    "photos": [
-    "img/ccc_air_heli_v1.jpg",
-    "img/ccc_air_heli_v1_views.jpg"
+    "img/ccc_air_heli_v2.jpg",
+    "img/ccc_air_heli_v2_before_after.jpg"
    ],
-   "summary": "Cross Country Chaos Gunship Helicopter (game slot 42_gunship_heli), library copy v1 (2026-11-27) of the game model Edgar called good: armored attack helicopter, same shape, colours and materials as the game file. 13.6 m long, 10.4 m across the rotor, 3.7 m tall; metres, Y up, nose -Z.",
-   "source": "Imported unchanged from the game file car-game assets/vehicles/heli.glb (Edgar already approved this look in the game); only long thin triangles were split (each long edge cut at its midpoint, no zero-area triangles), so the shape, colours and materials are the same. Script recon/novelty/import_game_air.py. Photos: Cycles renders; the views photo is the game file (left) against this copy (right).",
+   "summary": "Cross Country Chaos Gunship Helicopter (game slot 42_gunship_heli) after the same finish and detail pass as the other aircraft (Edgar 2026-11-27: \"Make sure it has the same clean details as the other aircrafts\"): same airframe, size and colours. Clear coat on the paint; see-through tandem canopies with a gunner seat in front and a pilot seat behind (headrests, rails, instrument coamings, HUD glass) and sill rails; elevator hinge line and rudder outline; intake screens and exhaust liners with turbine faces in both engines, access-panel seams round the nacelles; rotor head with swashplate, pitch links and hub cap, white tips on the main and tail rotor blades (part of the spinning rotors); tube mouths in the rocket pods; nose sensor turret and gun muzzle ring; blade antennas on the boom and belly, nose pitot tubes; red anti-collision beacons on the spine and belly, green formation strips on the boom; crew steps. 19,958 triangles (game budget 60,000). The game still flies v1 (archived as ccc_air_heli_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py) from ModelForge blueprint recon/aircraft/bp_heli.json (\"detail\": 1), with the helicopter detail step added by recon/aircraft/heli_detail.py (the car-game builder has none; the car-game file is not edited). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
    "checks": [
     [
-     "Size: same as the game file heli.glb (13.62 x 10.44 x 3.68 m)",
+     "Same airframe size as the game model: 13.63 x 10.46 x 3.68 m (game v1: 13.62 x 10.44 x 3.68 m)",
      true
     ],
     [
-     "Triangles: 7,352",
+     "Clean mesh (Perceptifx PFX-M01): 0 zero-area, 0 stretched triangles",
      true
     ],
     [
-     "Look unchanged: renders of the game file and this copy differ by 0.3 grey levels on average (out of 255)",
+     "Under the game's 60,000-triangle budget (19,958)",
      true
     ],
     [
-     "Long thin triangles (Perceptifx PFX-M01): 0 after the split (game file about 2%)",
+     "Rotors stay their own spinning parts: rotor_main and spin_x_tail, with the new hub parts and blade tips inside them",
      true
     ],
     [
-     "Game copy: the game keeps its own file; this is a library copy for the Workbench, nothing goes to the game",
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still flies v1)",
      null
     ]
    ],
    "kind": "aircraft",
-   "category": "vehicles"
+   "category": "vehicles",
+   "use": "viewer"
   },
   {
    "id": "ccc_air_triangle",
