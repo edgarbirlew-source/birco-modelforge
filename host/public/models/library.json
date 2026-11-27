@@ -698,47 +698,43 @@
   {
    "id": "ccc_school_bus",
    "title": "School Bus",
-   "date": "2026-11-24",
-   "glb": "data/ccc_school_bus.glb",
-   "sha256": "a1a48f1fa327e71559b1a730f79dfce0223363506a965c82a00970e1dca2a838",
-   "thumb": "img/ccc_school_bus.jpg",
+   "date": "2026-11-27",
+   "glb": "data/ccc_school_bus_v2.glb",
+   "sha256": "3884cba1dd086ddd58c3cf382ba10f22c77f067375c1b2d53b4acf2cb62e89fc",
+   "thumb": "img/ccc_school_bus_v2.jpg",
    "photos": [
-    "img/ccc_school_bus.jpg",
-    "img/ccc_school_bus_views.jpg"
+    "img/ccc_school_bus_v2.jpg",
+    "img/ccc_school_bus_v2_views.jpg"
    ],
-   "summary": "Cross Country Chaos School Bus, the same file the game uses; it replaces the Battle School Bus catalog build. Full-size conventional yellow school bus; the body is one smooth flat paint the paint shop can recolour, while glass, trim, lights and chassis never take paint. Pick a colour in the vehicle viewer to try it.",
-   "source": "hyper3d Rodin Gen-2 from the car-game vector pack reference views (left, front, rear, right, top), maker badges painted out. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, chassis_mech, plate_number, satin_trim and lights; paint is one flat colour of the paint hue (extras paintHue), every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
+   "summary": "Cross Country Chaos School Bus, v2 (2026-11-27): a clean procedural rebuild of the game's bus (the v1 AI scan), same size, wheel positions, conventional nose and yellow. Flat slab sides with a crisp sill crease under the glass and three black rub rails, riveted panel seams at every pillar, a tight roof edge, flat front and back walls. Real window openings with black rubber surrounds and split aluminium sashes (you can look in: green bench seats, floor, ceiling, driver's seat and dash), two-leaf glass entrance door with steps, rear emergency door with handle and hinges. Tilt hood and fenders with a recessed chrome grille, headlamps and amber turn lamps, black bumpers, squared wheel arches with rubber lips. 8-light warning flashers front and back, SCHOOL BUS lettering, a stop arm on the driver's side, West Coast mirrors and hood crossview mirrors, roof hatch, steel wheels with rear duals. Yellow by default; the colour picker recolours the body and keeps the black lettering. The game still uses v1 until Edgar approves.",
+   "source": "Procedural Blender build recon/bus/bus_g1.py (shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's school bus file (ccc_school_bus.glb, v1): wheel centres, length, width, roof, hood and window heights. No scan, no textures, no photo pixels, no badges; lettering is vector geometry (paint_livery_black, DejaVu Sans Bold). Ambient occlusion baked to vertex colour. Photos: Cycles render and the self-review phone sheet of this file. Evidence: evidence/bus_g1.",
    "checks": [
     [
-     "Paint covers every body panel (Perceptifx PFX-M04, worst view 2.6% unpainted)",
+     "Size and stance: wheel centres within 3 mm of the game bus; length 10.463 m, width 3.267 m, height 3.782 m (all within 2%)",
      true
     ],
     [
-     "No old paint colour left on the body (Perceptifx PFX-M09, worst view 0.0%)",
+     "Outline against the AI-scan bus it replaces (not a photo test): side 0.934, front 0.931, top 0.967 (gate 0.90)",
      true
     ],
     [
-     "Stays unpainted: glass, tyres, wheels, lights, chrome, engine, chassis and plates (PFX-M05, 0.00% changed)",
+     "First-run self-review (engine/vehicle): 18 of 20 gates pass, including crisp lines (VG18), real lamps (VG19), recessed grille (VG20), finish (VG21) and line ends (VG22). Two known notes: VG12 proportions (the game bus is wider and longer in wheelbase than the bus type range; size kept as the game has it) and VG06 interior 10% (looks through a side window go out the far window across the open cabin)",
      true
     ],
     [
-     "Smooth flat paint: no drawn lines or blotches (PFX-M03 strokes 0.0%, PFX-M06 0.019)",
+     "Triangles: 95,910 in this file (under the 100k game budget, so the same file can be the game copy); Perceptifx M01 clean mesh, M04 paint coverage and M05 pass",
      true
     ],
     [
-     "72,835 triangles in all, four 4k-triangle wheels; wheel sizes and positions match the game (game loader check)",
+     "No textures, no photo pixels, one flat paint colour",
      true
     ],
     [
-     "File: quantized, one 2048 body texture, plain flat colours for glass, trim and chassis; 2.4 MB",
-     true
-    ],
-    [
-     "Owner look review",
+     "Owner look review of v2",
      null
     ],
     [
-     "Game copy: this same file is the game's School Bus (car-game PR #287)",
+     "Game copy: the game still uses v1 (car-game PR #287) until Edgar approves",
      null
     ]
    ],
