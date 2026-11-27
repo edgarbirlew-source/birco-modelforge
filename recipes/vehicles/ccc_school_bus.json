@@ -4,9 +4,9 @@
  "title": "School Bus",
  "type": "bus",
  "builder": {
-  "cmd": null,
-  "game_lod": null,
-  "_note": "No from-scratch builder yet; the game file is the cleaned AI scan. The first clean build adds its builder here."
+  "cmd": "python3 recon/bus/bus_g1.py OUT.glb",
+  "game_lod": "python3 recon/bus/bus_g1.py OUT.glb (95,910 triangles: the master is already under 100k; --q=0.8 for a lighter copy)",
+  "_note": "v2 2026-11-27: procedural rebuild of the game bus, same size and wheel centres."
  },
  "spec": {
   "_source": "The game's current file ccc_school_bus.glb (cleaned AI scan, 2026-11-25): overall size and wheel centres; nose +y, up +z, metres",
@@ -55,6 +55,12 @@
    "version": "v1",
    "glb": "host/public/models/data/ccc_school_bus.glb",
    "review": "game file (AI scan), no clean build yet",
+   "lessons": []
+  },
+  {
+   "version": "v2",
+   "glb": "host/public/models/data/ccc_school_bus_v2.glb",
+   "review": "procedural rebuild (recon/bus/bus_g1.py); self-review 18/20, known: VG12 proportions = the game bus's own wheelbase and width (kept as the game has it), VG06 10% (side looks cross the open cabin and leave through the far window). Waiting for Edgar's look review; not in the game.",
    "lessons": []
   }
  ]

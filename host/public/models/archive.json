@@ -791,6 +791,15 @@
    "from": "Models",
    "why": "Replaced in the library by the finish + detail pass v2 on 2026-11-27. v1 stays the game's Flying Saucer until Edgar approves v2. Kept for rollback and side-by-side.",
    "glb": "/models/data/ccc_air_saucer_v1.glb"
+  },
+  {
+   "id": "ccc_school_bus_v1",
+   "title": "School Bus v1 (AI scan)",
+   "note": "Rodin Gen-2 scan with the Perceptifx clean-up, sha256 a1a48f1f...; the file the game uses",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v2 on 2026-11-27 (procedural rebuild, recon/bus/bus_g1.py). Kept for rollback.",
+   "glb": "/models/data/ccc_school_bus.glb"
   }
  ]
 }
