@@ -560,6 +560,146 @@
     "livery_stripes"
    ],
    "reason": "the shaker mouth lip stands over the matte black hood panel"
+  },
+  {
+   "pair": [
+    "hood_dome",
+    "body_shell*"
+   ],
+   "reason": "power-dome bulge laid 1.5 mm on the hood skin"
+  },
+  {
+   "pair": [
+    "hood_dome",
+    "vents_hood"
+   ],
+   "reason": "vent slats set into the dome"
+  },
+  {
+   "pair": [
+    "vents_hood",
+    "body_shell*"
+   ],
+   "reason": "hood vent slats on the hood"
+  },
+  {
+   "pair": [
+    "flares",
+    "shut_lines"
+   ],
+   "reason": "door and hood shut lines run under the flare edges"
+  },
+  {
+   "pair": [
+    "flares",
+    "side_scoop*"
+   ],
+   "reason": "quarter scoop beside the rear flare"
+  },
+  {
+   "pair": [
+    "side_scoop*",
+    "side_scoop*"
+   ],
+   "reason": "scoop and its black mouth"
+  },
+  {
+   "pair": [
+    "side_scoop*",
+    "body_shell*"
+   ],
+   "reason": "quarter scoops laid on the skin"
+  },
+  {
+   "pair": [
+    "spoiler*",
+    "shut_lines"
+   ],
+   "reason": "deck lid shut line runs under the ducktail"
+  },
+  {
+   "pair": [
+    "spoiler*",
+    "lamp_*"
+   ],
+   "reason": "ducktail over the tail lamp panel"
+  },
+  {
+   "pair": [
+    "splitter*",
+    "flares"
+   ],
+   "reason": "side skirts meet the flares"
+  },
+  {
+   "pair": [
+    "splitter*",
+    "shut_lines"
+   ],
+   "reason": "skirts over the sill shut line"
+  },
+  {
+   "pair": [
+    "lamp_*",
+    "mech_*"
+   ],
+   "reason": "lamps in the recessed opening"
+  },
+  {
+   "pair": [
+    "flares",
+    "lamp_*"
+   ],
+   "reason": "side marker lamps near the flares"
+  },
+  {
+   "pair": [
+    "wing*",
+    "spoiler*"
+   ],
+   "reason": "wing stands on the deck spoiler"
+  },
+  {
+   "pair": [
+    "wing*",
+    "shut_lines"
+   ],
+   "reason": "wing stands across the deck lid line"
+  },
+  {
+   "pair": [
+    "diffuser*",
+    "bumper*"
+   ],
+   "reason": "diffuser under the rear bumper"
+  },
+  {
+   "pair": [
+    "diffuser*",
+    "plate*"
+   ],
+   "reason": "diffuser under the plate"
+  },
+  {
+   "pair": [
+    "vents*",
+    "livery*"
+   ],
+   "reason": "vents through the hood stripes"
+  },
+  {
+   "pair": [
+    "vents*",
+    "flares"
+   ],
+   "reason": "fender vents near the flares"
+  },
+  {
+   "pair": [
+    "vents*",
+    "shut_lines"
+   ],
+   "reason": "vents near the hood line"
   }
  ],
  "approved_small": [
@@ -638,6 +778,18 @@
   {
    "part": "window_reveal",
    "reason": "door / quarter glass dividers"
+  },
+  {
+   "part": "side_scoop_mouths",
+   "reason": "the black mouth inside each quarter scoop"
+  },
+  {
+   "part": "hood_scoop_mouths",
+   "reason": "the black mouth inside each hood scoop"
+  },
+  {
+   "part": "vents*",
+   "reason": "vent slats"
   }
  ]
 }
