@@ -545,37 +545,34 @@
   },
   {
    "id": "ccc_supercar",
-   "title": "Supercar v11",
+   "title": "Supercar v12",
    "date": "2026-11-27",
-   "glb": "data/ccc_supercar_v11.glb",
-   "sha256": "8df8fa46a60971292dbb969943fa883816a057f171ca5c3c002fd2c6151016ca",
-   "thumb": "img/ccc_supercar_v11.jpg",
+   "glb": "data/ccc_supercar_v12.glb",
+   "sha256": "6745ef47c8e7146a081cbbc4314c3b2f02d0dce8101ed3f8640a56d38f67fe16",
+   "thumb": "img/ccc_supercar_v12.jpg",
    "photos": [
-    "img/ccc_supercar_v11.jpg",
-    "img/ccc_supercar_v11_views.jpg",
-    "img/ccc_supercar_v11_before_after.jpg"
+    "img/ccc_supercar_v12.jpg",
+    "img/ccc_supercar_v12_views.jpg",
+    "img/ccc_supercar_v12_before_after.jpg",
+    "img/ccc_supercar_v12_overlay.jpg"
    ],
-   "summary": "v10 finished properly, same car: same shape, size, wheels and blue. The paint is now one clean, smooth colour with smooth shading (no blotches, no faceted triangles). Small stray patches of blue in the intakes and of black on the body are gone, and the borders between paint and trim follow smooth lines instead of a jagged triangle edge. The glass is clean dark tinted glass instead of a smeared picture of the inside. The headlamps are a clean light shape. Pick a colour in the vehicle viewer to try it.",
-   "source": "v10 with recon/supercar_clean/finish.py (+cut.py): flat untextured paint in v10's median blue with clear coat, flat satin trim, plain tinted glass, headlamp class from bright trim texels; small islands flipped to their surroundings, borders majority-tidied and then cut along a smoothed class field; light Taubin smoothing on paint and glass (capped at 8 mm, borders pinned) and smooth-by-angle normals. Evidence: evidence/supercar_v11.",
+   "summary": "The same supercar rebuilt as clean geometry: the body is one closed, smooth skin fitted to the original game car (outline match 98.5 to 99% from the side, front and top), so there are no torn edges around the windows or arches and no see-through cabin. Clean round wheel wells, plain tinted glass, the same blue paint, black trim and lamps, and new clean ten-spoke black wheels with blue calipers at the original wheel size and positions.",
+   "source": "v8 scan rebuilt with recon/supercar_clean/v12: generalized winding number of the scan on a 7 mm grid (closes cracks and the open cabin), exact signed distance in a narrow band, wheel wells carved as cylinders sized from the original arches (fender skin kept), light SDF blur, marching cubes, decimation, parts and colours transferred from v11 with island removal and smooth border cuts; procedural wheels (ten spokes, centre-lock nut, blue calipers). Evidence: evidence/supercar_v12.",
    "checks": [
     [
-     "Same car: same mesh shape (surface moved at most 8 mm), same size and wheel positions as v10",
+     "Same car: outline matches the original game car 98.6% side, 99.0% front, 98.5% top (overlay in the photos)",
      true
     ],
     [
-     "Paint is one smooth continuous colour, no texture blotches or faceted shading",
+     "Body is one closed smooth skin: no torn window or arch edges, no see-through cabin",
      true
     ],
     [
-     "Stray patches removed and paint/trim/glass borders smoothed",
+     "Clean glass panes and clean wheels/tyres at the original wheel size and positions",
      true
     ],
     [
-     "Glass is clean tinted panes, no baked picture of the interior",
-     true
-    ],
-    [
-     "Owner look review on v11",
+     "Owner look review on v12",
      null
     ],
     [

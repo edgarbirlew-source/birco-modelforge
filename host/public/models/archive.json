@@ -676,6 +676,15 @@
    "glb": "/models/data/ccc_supercar_v10.glb"
   },
   {
+   "id": "ccc_supercar_v11",
+   "title": "Supercar v11",
+   "note": "v10 with flat paint, smoothed borders and plain glass, recon/supercar_clean/finish.py (PR #258)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-27 by v12: Edgar said v11 \"Still several issues\" (torn window and arch edges, see-through cabin, lumpy paint, scanned wheels). Kept as a rollback.",
+   "glb": "/models/data/ccc_supercar_v11.glb"
+  },
+  {
    "id": "ccc_supercar_v8",
    "title": "Supercar v8",
    "note": "the game's supercar on 2026-11-26 (AI scan, full paint)",
