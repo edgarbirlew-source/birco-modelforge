@@ -31,3 +31,11 @@ tears 0.48%, GT40 limits 2.28% / 0.32%): the 2.8 mm shut-line tubes caught the g
 showed the shut lines were the cause (no shut lines 1.81% / 0.24%; no arch lips still FAIL 1.91% / 0.38%). Game LODs (Q < 0.8) now
 use 1.5 mm lines 0.4 mm off the paint: 1.80% / 0.28% PASS; gates.py on the new LOD0 unchanged (outline 0.925/0.949/0.972, smooth,
 overlap, orphan PASS). The master (Workbench file) is byte-identical (sha 83739b2b...).
+
+## v3: more polygons (2026-11-27)
+
+Edgar: the cars "need more polygons because of the curves and cuts". v3 = `--q=1.0 --qbody=1.5 --game`: 226,284 triangles
+(body 197,388 without wheels, under car-game's 220k cap for a car with a light model), v2 was 158,339. gates.py on v3:
+outline 0.926/0.948/0.971, smooth 0 folds of 208,290 edges (the arch cut edges are now declared crisp lines; without that one
+24 degree edge at the rear arch foot flagged), overlap and orphan PASS, size as before. A --q=1.6 master (295k) ran gates.py out of
+memory in the overlap step, so the library file is the game file. Light model for rivals: `--q=0.6 --qbody=0.75 --game` (94,809).

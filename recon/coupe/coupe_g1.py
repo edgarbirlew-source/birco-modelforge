@@ -42,6 +42,7 @@ def tube(path, r, seg=12, cap=True):
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 OUT = [a for a in ARGS if a.endswith('.glb')][0]
 AO = '--noao' not in ARGS
+GAME = '--game' in ARGS          # a game file: fine shut lines at any detail level (Perceptifx PFX-M11)
 _qa = [a for a in ARGS if a.startswith('--q=')]
 Q = float(_qa[0][4:]) if _qa else 1.0
 _qb = [a for a in ARGS if a.startswith('--qbody=')]
@@ -488,7 +489,7 @@ def lid_lines(hx, y_in, y_edge, z_face, sgn, ev, off, r):
 
 
 def build_shut_lines():
-    lines = []; r, off = (0.0028, 0.0016) if Q >= 0.8 else (0.0015, 0.0004)   # game LODs: finer, flatter lines (thicker tubes
+    lines = []; r, off = (0.0028, 0.0016) if Q >= 0.8 and not GAME else (0.0015, 0.0004)   # game LODs: finer, flatter lines (thicker tubes
     # caught the game's edge light as white tear lines: Perceptifx PFX-M11 seams 2.29% / tears 0.48%, fine lines 1.80% / 0.28%)
     ev = 2 if Q >= 0.8 else 4
     yf, yr = S['door_y']; zs = S['zsill']
@@ -669,6 +670,11 @@ def build_arch_lips():
                 if q is None or abs(q[0]) < 0.80: continue
                 path.append(q + nn * 0.001)
             if len(path) > 4: out.append(tube(np.array(path), 0.0065, 8))
+            fl = []                                     # the arch cut edge is a deliberate crisp line too (feet past the sill)
+            for py, pz in arch_profile(y, z, S['arch_r'], 160)[1:-1]:
+                q, nn = hit((3.0 * s, py, pz), (-s, 0, 0))
+                if q is not None and abs(q[0]) > 0.80: fl.append(q)
+            if len(fl) > 4: FEATURES.append(np.array(fl))
     return merge(*out)
 
 
