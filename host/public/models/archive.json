@@ -890,6 +890,15 @@
    "from": "Models",
    "why": "Replaced by v2 on 2026-11-27 (Edgar: the riders and helmets need to be better). Same bike; kept for rollback.",
    "glb": "/models/data/ccc_trike_v1.glb"
+  },
+  {
+   "id": "ccc_atv_v3",
+   "title": "Sport Side-by-Side v3 (race)",
+   "note": "Race buggy, recon/atv/sxs_g2.py, PR #278",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v4 on 2026-11-27: Edgar wanted a bigger, girthier Baja / military look. Kept for rollback.",
+   "glb": "/models/data/ccc_atv_v3.glb"
   }
  ]
 }
