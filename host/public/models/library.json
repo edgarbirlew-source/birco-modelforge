@@ -1444,6 +1444,45 @@
    "category": "vehicles"
   },
   {
+   "id": "ccc_bubble_car",
+   "title": "Bubble Hover Car",
+   "date": "2026-11-27",
+   "glb": "data/ccc_bubble_car_v1.glb",
+   "sha256": "d040eafac5af0fbb18c0c229a7a5a41e3bd225980564f845ce9f6dcccd42997e",
+   "thumb": "img/ccc_bubble_car_v1.jpg",
+   "photos": [
+    "img/ccc_bubble_car_v1.jpg",
+    "img/ccc_bubble_car_v1_views.jpg",
+    "img/ccc_bubble_car_v1_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Bubble Hover Car (car-game slot 63_bubble_car), v1 (2026-11-27): an original space-age hover saucer to replace the game's catalog build (which car-game flags as another studio's style, not cleared; this design does not copy it). Lens-shaped teardrop saucer hull with one crisp equator crease and a chrome band on it, dark lower hull, big see-through glass bubble on a chrome rim over a cream cabin with two red seats, dash screen and steering wheel, a single swept red dorsal fin, twin paint thruster nacelles with chrome nozzle lips, glowing nozzles and red stripes, four glowing hover pads in chrome housings under the hull, round lamp-kit headlamps, chrome nose bumper on three stays, wrap-round red tail light bar, antenna. Game teal by default; the paint shop and colour picker recolour paint_body (upper hull and nacelles). Empties: mount_gun_front, mount_missiles_rear, rider_seat, thrust_l/r. 4.21 m long (4.13 m hull), 2.26 m wide, 1.24 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/bubble/bubble_g1.py (helpers recon/sedan/mfgeom.py, recon/kit/vkit.py, lamp kit recon/kit/lampkit.py). Original design, same footprint as the game car (4.13 x 2.28 m); no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file; before = the current game file bubble_car.glb, unpainted.",
+   "checks": [
+    [
+     "Size: 4.21 m long over the nozzles and bumper, 2.26 m wide, 1.24 m tall to the bubble top; the game car is 4.13 x 2.28 m",
+     true
+    ],
+    [
+     "Triangles: 13,828 in this file (game file evidence/bubble_game/bubble_car.glb); phone file bubble_car_lo.glb 8,020",
+     true
+    ],
+    [
+     "Separate nodes: no node has 'wheel' or 'window' in its name; glass only on the bubble; lamps, hover pads and nozzles are their own emissive parts",
+     true
+    ],
+    [
+     "Paint layer: one paint_body material (upper hull, nacelles); fin and stripes are accent_red; chrome, glass, lamps never take paint",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/bubble_game",
+     null
+    ]
+   ],
+   "kind": "hovercraft",
+   "category": "vehicles"
+  },
+  {
    "id": "gt40_g6",
    "title": "GT40 G6 (preview)",
    "date": "2026-11-22",
