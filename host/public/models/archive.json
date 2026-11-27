@@ -845,6 +845,15 @@
    "from": "Models",
    "why": "Replaced by v3 on 2026-11-27: Edgar said \"Not good\" (cabin too long as a fastback, the game car's quarter flash and full-width grille lost). Kept for rollback.",
    "glb": "/models/data/ccc_chevy_v2.glb"
+  },
+  {
+   "id": "ccc_atv_v2",
+   "title": "Sport Side-by-Side v2",
+   "note": "First side-by-side, recon/atv/sxs_g1.py, PR #273",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v3 on 2026-11-27: Edgar said the SXS needed to be sportier and bigger. Kept for rollback.",
+   "glb": "/models/data/ccc_atv_v2.glb"
   }
  ]
 }

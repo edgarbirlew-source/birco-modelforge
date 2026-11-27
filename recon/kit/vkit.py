@@ -177,3 +177,15 @@ def ducted_fan(RI, RO, DL, q=1.0, blades=6, guard=True):
             GV.append(tube([(0.03 * math.cos(a), 0.03 * math.sin(a), zg), ((RI + 0.02) * math.cos(a), (RI + 0.02) * math.sin(a), zg - 0.008)], 0.005, 5, step=0.12))
         out['guard'] = merge(*GV)
     return out
+
+
+def lbox(c, size, ch=0.004, R=None, step=0.4):
+    """chamfered box split into pieces no longer than step along its longest axis (no long thin triangles: PFX-M01)"""
+    size = np.asarray(size, float); ax = int(np.argmax(size)); n = max(1, int(math.ceil(size[ax] / step)))
+    if n == 1: return cbox(c, size, ch, R)
+    out = []; s = size.copy(); s[ax] = size[ax] / n
+    for k in range(n):
+        off = np.zeros(3); off[ax] = -size[ax] / 2 + s[ax] * (k + 0.5)
+        if R is not None: off = np.asarray(R) @ off
+        out.append(cbox(np.asarray(c, float) + off, s, ch, R))
+    return merge(*out)

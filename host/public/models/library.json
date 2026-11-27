@@ -699,34 +699,34 @@
    "id": "ccc_atv",
    "title": "Sport Side-by-Side",
    "date": "2026-11-27",
-   "glb": "data/ccc_atv_v2.glb",
-   "sha256": "2fcb47c8525d4f618867a9c8a70e325479c44e37e6815c45785ff04dc5c59361",
-   "thumb": "img/ccc_atv_v2.jpg",
+   "glb": "data/ccc_atv_v3.glb",
+   "sha256": "6d0c063d36441e009301f9173daf7237435c3c74508bad914b4a728b41690f9d",
+   "thumb": "img/ccc_atv_v3.jpg",
    "photos": [
-    "img/ccc_atv_v2.jpg",
-    "img/ccc_atv_v2_views.jpg"
+    "img/ccc_atv_v3.jpg",
+    "img/ccc_atv_v3_views.jpg"
    ],
-   "summary": "Cross Country Chaos sport side-by-side (SXS / UTV), v2 (2026-11-27): rebuilt as the buggy in the game logo after Edgar said the v1 quad was the wrong vehicle. Original design, look taken from the logo only: red body and roll cage, black hood centre, nose and rear deck (two-tone), round headlamps either side of a wide LED bar in a black nose face, five round lamps on a roof light bar, red long-travel double A-arms at all four corners with gold coil-overs, gold skid plate, red half doors with black lowers and vents, two black bucket seats, steering wheel and gauge on the left, big knobby tyres on black wheels. Hood rack with the gun mount, rear cargo rack with the missile mount, exhaust on the right rear. Red by default; the paint shop and the colour picker recolour paint_body (body panels, doors, roll cage, A-arms). Game hook-ups as empty nodes: mount_gun_front, mount_missiles_rear, rider_seat (driver), passenger_seat, rider_hand_l/r, rider_foot_l/r. 3.29 m long, 1.66 m wide, 1.79 m tall (real side-by-side size); metres, Y up, nose -Z. Not in the game yet: game files are in evidence/sxs_game.",
-   "source": "Procedural Blender build recon/atv/sxs_g1.py (shared helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Original design; the CCC game logo was looked at for the vehicle type and colour scheme only, no measurements or pixels taken from it. Generic sport side-by-side proportions (2.34 m wheelbase, 0.80 m tyres); no scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders of this file (recon/atv/render.py).",
+   "summary": "Cross Country Chaos sport side-by-side (SXS / UTV), v3 (2026-11-27): the race-buggy rework after Edgar said v2 needed to be sportier and bigger (he sent four race-UTV photos, used for the look only). Pro-race long-travel stance: 39-inch knobby tyres pushed far outside a narrow body on long red A-arms up front and trailing arms at the back with gold coil-overs, 16 cm more ground clearance, a low wedge nose with a black centre panel, slit headlamps and a four-cell LED pod in a tube bumper hoop, side pods whose belt line and black lower rise toward the rear, side intakes, raked race cage with a flat roof panel and five roof lamps, exposed rear end with a spare tyre on the cage, high-mount silencer on the right, gold skid plate. Hood rack with the gun mount, rear cargo rack with the missile mount. Red by default; paint_body recolours the nose, front fenders, pods, cage, roof and arms. Game hook-ups as empty nodes: mount_gun_front, mount_missiles_rear, rider_seat (driver), passenger_seat, rider_hand_l/r, rider_foot_l/r. 3.69 m long, 2.17 m wide, 2.18 m tall; metres, Y up, nose -Z. Not in the game yet: game files are in evidence/sxs_game.",
+   "source": "Procedural Blender build recon/atv/sxs_g2.py (shared helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Original design; the CCC game logo and Edgar's four race-UTV photos (saved in project style_refs) were looked at for type, stance and colour only: no measurements, pixels, badges or liveries taken. No scan, no textures. Ambient occlusion baked to vertex colour. Photos: Cycles renders of this file (recon/atv/render.py).",
    "checks": [
     [
-     "Vehicle type: side-by-side like the game logo (two seats, roll cage, steering wheel), replacing the v1 quad Edgar rejected",
+     "Vehicle type: race side-by-side like the logo, sportier and bigger than v2 (wider long-travel stance, 39-inch tyres, higher clearance, wedge body, raked cage)",
      true
     ],
     [
-     "Size: 3.29 m long, 1.66 m wide (over the tyres), 1.79 m tall (roof lamps); real sport side-by-side size, so larger than the quad figures in the first brief",
+     "Size: 3.69 m long, 2.17 m wide (over the tyres), 2.18 m tall (roof lamps); v2 was 3.29 x 1.66 x 1.79 m",
      true
     ],
     [
-     "Triangles: 29,968 in this full file (limit 30,000); phone file evidence/sxs_game/sxs_lo.glb 21,968",
+     "Triangles: 27,108 in this full file (limit 30,000); phone file evidence/sxs_game/sxs_lo.glb 20,796",
      true
     ],
     [
-     "Separate nodes: wheel_front_l/r and wheel_rear_l/r each its own node at its axle centre (they spin about x); body panels, lamps (lenses separate) and paint as separate parts; the steering wheel node is named 'steering' so the game does not spin it; no other node has 'wheel', 'glass' or 'window' in its name",
+     "Separate nodes: wheel_front_l/r and wheel_rear_l/r each its own node at its axle centre (they spin about x); body panels, lamps (lenses separate) and paint as separate parts; the steering wheel node is 'steering' and the spare is 'spare_tyre', so the game spins neither; no other node has 'wheel', 'glass' or 'window' in its name",
      true
     ],
     [
-     "Paint layer: one paint_body material (fenders, doors, roll cage, A-arms). Glass only on the dash gauge cover",
+     "Paint layer: one paint_body material (nose, front fenders, side pods, cage, roof panel, arms). Glass only on the dash gauge cover",
      true
     ],
     [
@@ -1919,6 +1919,162 @@
     ]
    ],
    "kind": "hovercraft",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_amphib",
+   "title": "Amphibious Racer",
+   "date": "2026-11-27",
+   "glb": "data/ccc_amphib_v1.glb",
+   "sha256": "302d36157d5ff4394c7688169a552cea4f9f57ef6e8ba741c3c66618d2e25a65",
+   "thumb": "img/ccc_amphib_v1.jpg",
+   "photos": [
+    "img/ccc_amphib_v1.jpg",
+    "img/ccc_amphib_v1_views.jpg",
+    "img/ccc_amphib_v1_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Amphibious Racer (car-game slot 17_amphibious_racer), v1 (2026-11-27): a clean ModelForge amphibious sports car to replace the game's parametric body. Boat hull with a V bottom, hard chines and bow rocker, a crisp hull crease carrying a black rubbing strake, tall squared wheel arches over black-lined wheel tunnels, flat raked bow face and transom; open cockpit behind a wrap-round chrome-framed windscreen, two white boat-vinyl seats with teal piping, dash with gauge screen and steering wheel, chrome roll bar, louvred rear deck, stern light pole, red and green nav lamps, lamp-kit headlamps and tail lamps, bronze three-blade stern screw (prop_screw, spins in the game) with a rudder, five-spoke silver wheels on road tyres. Two-tone like the game car: teal paint_body over a yellow lower hull (paint_livery_yellow: a livery colour the paint shop keeps). Same wheel centres as the game car. Empties: mount_gun_front, mount_missiles_rear, rider_seat, rider_hand_l/r. 4.66 m long over the screw and rudder (4.4 m hull), 2.03 m wide over the strakes, 1.56 m tall to the stern light; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/amphib/amphib_g1.py (helpers recon/sedan/mfgeom.py, recon/kit/vkit.py, lamp kit recon/kit/lampkit.py). Original design, same footprint and axles as the game's Amphibious Racer (4.4 x 1.95 m, axles 2.45 m apart, 0.34 m tyres); no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file; before = the current game file amphibious.glb, unpainted.",
+   "checks": [
+    [
+     "Size: hull 4.4 m long, 1.95 m wide at the body (2.03 m over the strakes), wheel centres at the game axles (front 1.15 m, rear 1.30 m from the middle, track 1.66 m)",
+     true
+    ],
+    [
+     "Triangles: 22,180 in this file (game file evidence/amphib_game/amphibious.glb); phone file amphibious_lo.glb 13,332",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r, wheel_rear_l/r at the axle centres; prop_screw at the stern; no other node has 'wheel' or 'window' in its name; glass only on the windscreen",
+     true
+    ],
+    [
+     "Paint layer: paint_body on the upper hull; lower hull paint_livery_yellow (kept by the paint shop like the police livery); strake, chrome, glass, lamps, tyres never take paint",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/amphib_game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_crawler",
+   "title": "Mud Crawler",
+   "date": "2026-11-27",
+   "glb": "data/ccc_crawler_v1.glb",
+   "sha256": "74f128f031410933b36c9649e6f12721840371aafd9875376e9bee7d9c4205d6",
+   "thumb": "img/ccc_crawler_v1.jpg",
+   "photos": [
+    "img/ccc_crawler_v1.jpg",
+    "img/ccc_crawler_v1_views.jpg",
+    "img/ccc_crawler_v1_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Mud Crawler (car-game slot 34_mud_crawler), v1 (2026-11-27): a clean ModelForge amphibious crawler to replace the game's parametric body. Crisp slab-sided hull tub between four giant 1.6 m low-pressure lugged tyres, raked bow and stern faces with a front hatch and a rear door, flat mudguard shelves over the tyres with black mud flaps, a squared cab with a raked split windscreen and side and rear glass in black frames, roof rack with slats, a jerry can and a rolled tarp, a four-lamp light bar, snorkel up the right side, steel tube bumpers with tow eyes, rear ladder onto the roof, round lamp-kit headlamps, tail lamps, amber side markers. Expedition sand by default; the paint shop and colour picker recolour paint_body (tub, shelves, cab). Same wheel centres as the game car. Empties: mount_gun_front (front of the rack), mount_missiles_rear (rear of the rack), rider_seat. 4.25 m long over the bumpers (3.84 m tub), 2.82 m wide over the shelves, 2.87 m tall to the snorkel head; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/crawler/crawler_g1.py (helpers recon/sedan/mfgeom.py, recon/kit/vkit.py, lamp kit recon/kit/lampkit.py). Original design, same wheel centres and tyre size as the game's Mud Crawler (axles 2.3 m apart, track 2.0 m, 1.6 m tyres 0.7 m wide); no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file; before = the current game file crawler.glb.",
+   "checks": [
+    [
+     "Size: wheel centres at the game axles (1.15 m either side of the middle, track 2.0 m), 1.6 m tyres; 4.25 m long over the bumpers, 2.82 m wide over the mudguard shelves (game car 3.9 x 2.6 m: the shelves stand out past the tyres)",
+     true
+    ],
+    [
+     "Triangles: 29,416 in this file (game file evidence/crawler_game/crawler.glb); phone file crawler_lo.glb 18,508",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r, wheel_rear_l/r at the axle centres; no other node has 'wheel' or 'window' in its name",
+     true
+    ],
+    [
+     "Paint layer: paint_body on the tub, shelves and cab; glass, rack, bumpers, lamps, tyres never take paint",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/crawler_game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_skyhopper",
+   "title": "Sky Hopper",
+   "date": "2026-11-27",
+   "glb": "data/ccc_skyhopper_v1.glb",
+   "sha256": "f18d4ff71a18b0dcc267ba98d2a426ac8bca878b64bf11078770c83692386904",
+   "thumb": "img/ccc_skyhopper_v1.jpg",
+   "photos": [
+    "img/ccc_skyhopper_v1.jpg",
+    "img/ccc_skyhopper_v1_views.jpg",
+    "img/ccc_skyhopper_v1_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Sky Hopper (car-game flying car), v1 (2026-11-27): a clean ModelForge flying sports coupe to replace the game's parametric body. Low wide body with a crisp shoulder crease, squared rocker step and sharp hood edge, fastback smoked-glass canopy with a painted roof spine over a dark cockpit with two bucket seats, four ducted lift fans carried on twin carbon pylons over the wheels (painted duct rings, wire guards, motor struts, glowing blue duct rims), rect lamp-kit headlamps, full-width red tail light bar, carbon splitter, sills and finned diffuser, five-spoke road wheels with yellow calipers. Game blue by default; the paint shop recolours paint_body (body, roof spine, mirrors, duct rings). Fan rotors are their own nodes (rotor_fan_fl/fr/rl/rr) that the game spins about the up axis. Empties: mount_gun_front (hood), mount_missiles_rear (rear deck), rider_seat. 4.82 m long, 2.69 m wide over the fans, 1.33 m tall to the fan guards; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/skyhopper/skyhopper_g1.py (helpers recon/sedan/mfgeom.py, recon/kit/vkit.py, lamp kit recon/kit/lampkit.py). Original design; no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file; before = the current game file skyhopper.glb.",
+   "checks": [
+    [
+     "Size: 4.82 m long, 2.69 m wide over the fans (1.9 m body), 1.33 m tall; wheel centres 1.45 m either side of the middle, track 1.7 m",
+     true
+    ],
+    [
+     "Triangles: 34,496 in this file (game file evidence/skyhopper_game/skyhopper.glb); phone file skyhopper_lo.glb 21,300",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r, wheel_rear_l/r, rotor_fan_fl/fr/rl/rr; no other node has 'wheel' or 'window' in its name",
+     true
+    ],
+    [
+     "Paint layer: paint_body on the body, roof spine, mirrors and duct rings; glass, carbon, lamps, guards, tyres never take paint",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/skyhopper_game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_triraider",
+   "title": "Tri-Raider",
+   "date": "2026-11-27",
+   "glb": "data/ccc_triraider_v1.glb",
+   "sha256": "e06345ce8abd103e89366b09f96c4d73579b8b72407fb3200399281d7d5a4084",
+   "thumb": "img/ccc_triraider_v1.jpg",
+   "photos": [
+    "img/ccc_triraider_v1.jpg",
+    "img/ccc_triraider_v1_views.jpg",
+    "img/ccc_triraider_v1_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Tri-Raider (car-game slot 44_tri_raider), v1 (2026-11-27): a clean ModelForge land, water and air buggy to replace the game's parametric body. Sealed boat hull with a raked bow, crisp chines and a flat transom, orange hazard stripe; open cockpit with two bucket seats, steering wheel and dash under a tube roll cage with a four-lamp light bar and a raked windscreen; two lift fans set in the front and rear decks (orange ducts, wire guards, black wells); a ducted pusher prop on carbon pylons over the stern with twin rudder vanes; flat-section mudguards on struts over four lugged tyres; front push bar with round headlamps, tail lamps in the transom. Satin black by default; the paint shop recolours paint_body (hull, mudguards); the orange accents stay. Rotor nodes rotor_lift_front / rotor_lift_rear spin about the up axis, prop_rear about the length axis. Empties: mount_gun_front, mount_missiles_rear (roll-cage hoops), rider_seat. 5.29 m long over the push bar and rudders, 2.53 m wide over the mudguards, 2.04 m tall to the prop duct; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/triraider/triraider_g1.py (helpers recon/sedan/mfgeom.py, recon/kit/vkit.py, lamp kit recon/kit/lampkit.py). Original design, same wheel centres and tyre size as the game's Tri-Raider (axles 3.2 m apart, track 2.0 m, 1.0 m tyres 0.45 m wide); no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file; before = the current game file triraider.glb.",
+   "checks": [
+    [
+     "Size: wheel centres at the game axles (1.6 m either side of the middle, track 2.0 m), 1.0 m tyres; 5.29 m long, 2.53 m wide, 2.04 m tall (game car 5.0 x 2.6 m)",
+     true
+    ],
+    [
+     "Triangles: 36,290 in this file (game file evidence/triraider_game/triraider.glb); phone file triraider_lo.glb 21,726",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r, wheel_rear_l/r, rotor_lift_front/rear, prop_rear; no other node has 'wheel' or 'window' in its name",
+     true
+    ],
+    [
+     "Paint layer: paint_body on the hull and mudguards; glass, cage, seats, fans, lamps, tyres never take paint",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/triraider_game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
    "category": "vehicles"
   },
   {
