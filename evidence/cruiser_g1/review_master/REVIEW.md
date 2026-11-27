@@ -1,8 +1,8 @@
-# Self-review: Fifties Cruiser (ccc_chevy_v2.glb)
+# Self-review: Fifties Cruiser (ccc_chevy_v3.glb)
 
 **Verdict: READY**
 
-Recipe `recipes/vehicles/ccc_chevy.json`, type sedan, size L 4.979 x W 2.083 x H 1.678 m (body + wheels).
+Recipe `recipes/vehicles/ccc_chevy.json`, type sedan, size L 4.979 x W 2.082 x H 1.678 m (body + wheels).
 
 | Checklist | Answer | Why |
 |---|---|---|
@@ -18,7 +18,7 @@ Recipe `recipes/vehicles/ccc_chevy.json`, type sedan, size L 4.979 x W 2.083 x H
 | Colours and livery are the recipe default | yes |  |
 | Text and badges readable on a phone | not checked |  |
 | Left and right match | yes |  |
-| Game file under 100k triangles | not yet (needed for the game only) | no game file under 100k triangles (master is 165537 triangles and no game LOD was given (build it with --q)) |
+| Game file under 100k triangles | not yet (needed for the game only) | no game file under 100k triangles (master is 164677 triangles and no game LOD was given (build it with --q)) |
 | Workbench serves this exact file; approved masters untouched | yes |  |
 
 | Gate | Result |
@@ -46,7 +46,7 @@ Recipe `recipes/vehicles/ccc_chevy.json`, type sedan, size L 4.979 x W 2.083 x H
 | VG17 masters | PASS |
 
 Warnings (do not block):
-- VG04 attached: 6 hidden group(s) (interior, chassis, engine) do not touch the body: interior_steering/interior_trim 31.9 mm, interior_headliner 16.6 mm, interior_seats 95.0 mm, interior_seats 69.4 mm, exhaust 17.1 mm
+- VG04 attached: 6 hidden group(s) (interior, chassis, engine) do not touch the body: interior_steering/interior_trim 30.3 mm, interior_headliner 21.3 mm, interior_seats 95.0 mm, interior_seats 65.8 mm, exhaust 17.1 mm
 - VG13 game_lod: FAIL (blocks the game release only)
 
 ![phone views](phone_views.jpg)
