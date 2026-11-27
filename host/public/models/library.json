@@ -957,6 +957,190 @@
    "use": "viewer"
   },
   {
+   "id": "ccc_dirt_bike",
+   "title": "Trail Dirt Bike",
+   "date": "2026-11-27",
+   "glb": "data/ccc_dirt_bike_v1.glb",
+   "sha256": "d8e8eba5b232071107ce1260b91dec48a2e23148f9e135d465ba6ee5eb69a3e0",
+   "thumb": "img/ccc_dirt_bike_v1.jpg",
+   "photos": [
+    "img/ccc_dirt_bike_v1.jpg",
+    "img/ccc_dirt_bike_v1_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Trail Dirt Bike (game slot 50_dirt_bike), v1 (2026-11-27): a clean ModelForge build of the bike the game has now, same identity, size and colours. Red tank and radiator shrouds with white flashes, white fenders, side panels and front plate, black number boards, gold long-travel forks with white guards, alloy twin-spar frame and box swingarm, red shock spring, water-cooled single with the header looping round the right into an alloy silencer, chain and sprockets on the left, alloy skid plate, fat bar with pad, hand guards and levers, knobbly tyres on black laced rims with gold hubs and discs. See-through headlamp in the front plate and a tail lamp. Rider in black with red armour and a white full-face helmet with a tinted visor, as in the game. Crisp lines: hard knee and shoulder creases on the tank, flat-cut shrouds and side panels. Red by default; the paint shop recolours paint_body (tank and shrouds). Game hook-ups as empty nodes: rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear. The game still uses its own file until Edgar approves. 2.22 m long, 0.85 m wide, 1.81 m tall with the rider; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/bikes/bike_g1.py --bike=dirt (shared parts recon/bikes/bikekit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog/v_dirt_bike.py): wheel centres, tyre sizes, length, colours and rider pose taken from the game; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/atv/render.py); the views photo is the game file (top) against this build (bottom), recon/bikes/compare.py.",
+   "checks": [
+    [
+     "Same vehicle as the game file dirt_bike.glb: axle centres and tyre radii within 1.4 cm, length 2.22 m (game 2.21 m), same colours; side by side in the views photo",
+     true
+    ],
+    [
+     "Triangles: 27,416 in all (21,728 body, game budget 60,000; largest wheel 2,844, budget 7,000)",
+     true
+    ],
+    [
+     "Separate nodes: wheel_F, wheel_R each at its axle centre (they spin about x; the game steers wheel_F); body, chassis and rider parts separate; no other node has 'wheel' in its name; no 'window' materials",
+     true
+    ],
+    [
+     "Paint layer: one paint_body material; no clear coat (the game rejects KHR_materials_clearcoat); no textures; lamp lenses see-through",
+     true
+    ],
+    [
+     "Rider and mounts: the game's rider pose; empty nodes rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear",
+     true
+    ],
+    [
+     "Long thin triangles (Perceptifx PFX-M01): 0 (game file 0)",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet. The game keeps dirt_bike.glb (slot 50_dirt_bike) until Edgar approves; this file already meets the game's wheel names and budgets",
+     null
+    ]
+   ],
+   "kind": "bike",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_street_rocket",
+   "title": "Street Rocket",
+   "date": "2026-11-27",
+   "glb": "data/ccc_street_rocket_v1.glb",
+   "sha256": "5205cc9178c775d742d08155d54874bf044a2d028619968a677ced1e719138e0",
+   "thumb": "img/ccc_street_rocket_v1.jpg",
+   "photos": [
+    "img/ccc_street_rocket_v1.jpg",
+    "img/ccc_street_rocket_v1_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Street Rocket sport bike (game slot 51_sport_bike), v1 (2026-11-27): a clean ModelForge build of the bike the game has now, same identity, size and colours. Blue full fairing (nose with twin see-through headlamps and LED running-light strips, side panels with vents and a white flash, belly pan), tinted screen, white pillion cowl, tail with a see-through tail lamp, alloy twin-spar frame and banana swingarm, gold upside-down forks, gold shock spring, inline four with four headers into a titanium can, twin front discs with gold calipers, cast five-spoke split wheels, clip-ons, rearsets, fairing mirrors, carbon hugger. Rider tucked in, black suit with blue armour and a blue helmet, as in the game. Crisp lines: hard creases along the fairing flanks and the tank. Blue by default; the paint shop recolours paint_body. Game hook-ups as empty nodes: rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear. The game still uses its own file until Edgar approves. 2.05 m long, 0.63 m wide, 1.51 m tall with the rider; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/bikes/bike_g1.py --bike=sport (shared parts recon/bikes/bikekit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog/v_sport_bike.py): wheel centres, tyre sizes, length, colours and rider pose taken from the game; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/atv/render.py); the views photo is the game file (top) against this build (bottom), recon/bikes/compare.py.",
+   "checks": [
+    [
+     "Same vehicle as the game file sport_bike.glb: axle centres and tyre radii within 0.1 cm, length 2.05 m (game 2.02 m), same colours; side by side in the views photo",
+     true
+    ],
+    [
+     "Triangles: 32,378 in all (26,830 body, game budget 60,000; largest wheel 2,990, budget 7,000)",
+     true
+    ],
+    [
+     "Separate nodes: wheel_F, wheel_R each at its axle centre (they spin about x; the game steers wheel_F); body, chassis and rider parts separate; no other node has 'wheel' in its name; no 'window' materials",
+     true
+    ],
+    [
+     "Paint layer: one paint_body material; no clear coat (the game rejects KHR_materials_clearcoat); no textures; lamp lenses see-through",
+     true
+    ],
+    [
+     "Rider and mounts: the game's rider pose; empty nodes rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear",
+     true
+    ],
+    [
+     "Long thin triangles (Perceptifx PFX-M01): 0 (game file 88)",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet. The game keeps sport_bike.glb (slot 51_sport_bike) until Edgar approves; this file already meets the game's wheel names and budgets",
+     null
+    ]
+   ],
+   "kind": "bike",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_vtwin_cruiser",
+   "title": "V-Twin Cruiser",
+   "date": "2026-11-27",
+   "glb": "data/ccc_vtwin_cruiser_v1.glb",
+   "sha256": "d2fed44e38a3c1ab07b4009c518b568950c9376153ce35742fa49cbb55eb12b2",
+   "thumb": "img/ccc_vtwin_cruiser_v1.jpg",
+   "photos": [
+    "img/ccc_vtwin_cruiser_v1.jpg",
+    "img/ccc_vtwin_cruiser_v1_views.jpg"
+   ],
+   "summary": "Cross Country Chaos V-Twin Cruiser (game slot 52_cruiser_bike), v1 (2026-11-27): a clean ModelForge build of the bike the game has now, same identity, size and colours. Gloss black teardrop tank with a chrome console, gauge and gold pinstripes, deep valanced fenders with chrome trim, 45-degree V-twin with finned black barrels, chrome rocker boxes, pushrod tubes, timing cover, round air cleaner and a chrome primary cover, chrome shotgun pipes with heat shields down the right, belt drive on the left, chrome rear shocks, raked chrome forks with shrouds, chrome headlamp bucket with a see-through lamp, amber turn signals front and rear, buckhorn bars with round mirrors, floorboards, stepped two-up seat, brown leather saddlebags with chrome buckles and rails, laced chrome wheels with a fat rear tyre. Rider in black leather with denim armour and a black helmet, as in the game. Black by default; the paint shop recolours paint_body (tank and fenders). Game hook-ups as empty nodes: rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear. The game still uses its own file until Edgar approves. 2.53 m long, 0.82 m wide, 1.73 m tall with the rider; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/bikes/bike_g1.py --bike=cruiser (shared parts recon/bikes/bikekit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog/v_cruiser.py): wheel centres, tyre sizes, length, colours and rider pose taken from the game; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/atv/render.py); the views photo is the game file (top) against this build (bottom), recon/bikes/compare.py.",
+   "checks": [
+    [
+     "Same vehicle as the game file cruiser.glb: axle centres and tyre radii within 0.1 cm, length 2.53 m (game 2.53 m), same colours; side by side in the views photo",
+     true
+    ],
+    [
+     "Triangles: 35,438 in all (29,094 body, game budget 60,000; largest wheel 3,280, budget 7,000)",
+     true
+    ],
+    [
+     "Separate nodes: wheel_F, wheel_R each at its axle centre (they spin about x; the game steers wheel_F); body, chassis and rider parts separate; no other node has 'wheel' in its name; no 'window' materials",
+     true
+    ],
+    [
+     "Paint layer: one paint_body material; no clear coat (the game rejects KHR_materials_clearcoat); no textures; lamp lenses see-through",
+     true
+    ],
+    [
+     "Rider and mounts: the game's rider pose; empty nodes rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear",
+     true
+    ],
+    [
+     "Long thin triangles (Perceptifx PFX-M01): 0 (game file 0)",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet. The game keeps cruiser.glb (slot 52_cruiser_bike) until Edgar approves; this file already meets the game's wheel names and budgets",
+     null
+    ]
+   ],
+   "kind": "bike",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_trike",
+   "title": "Trike",
+   "date": "2026-11-27",
+   "glb": "data/ccc_trike_v1.glb",
+   "sha256": "479d4b94f8113ce60a2035254a5267d77a3efea38ca56dc22e7584a9ab78fa95",
+   "thumb": "img/ccc_trike_v1.jpg",
+   "photos": [
+    "img/ccc_trike_v1.jpg",
+    "img/ccc_trike_v1_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Trike (game slot 53_trike), v1 (2026-11-27): a clean ModelForge build of the trike the game has now, same identity, size and colours. Candy red cruiser front end (raked chrome forks, valanced fender, chrome headlamp bucket, turn signals, buckhorn bars and mirrors) and V-twin with chrome covers, teardrop tank with a chrome console and gold pinstripes, a wide rear tub with slab sides and a crisp shoulder crease, a boot lid with shut lines, chrome handle and luggage rack, wings over the two rear wheels with chrome trim and side reflectors, two see-through tail lamps, chrome rear bumper, twin pipes out the back, stepped seat with a passenger backrest and sissy bar, floorboards, laced front wheel and chrome dish rear wheels with lug nuts. Rider in black leather with red armour and a red helmet, as in the game. Candy red by default; the paint shop recolours paint_body. Game hook-ups as empty nodes: rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear (plus one on each rear wing). The game still uses its own file until Edgar approves. 2.96 m long, 1.58 m wide, 1.77 m tall with the rider; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/bikes/bike_g1.py --bike=trike (shared parts recon/bikes/bikekit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog/v_trike.py): wheel centres, tyre sizes, length, colours and rider pose taken from the game; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/atv/render.py); the views photo is the game file (top) against this build (bottom), recon/bikes/compare.py.",
+   "checks": [
+    [
+     "Same vehicle as the game file trike.glb: axle centres and tyre radii within 0.1 cm, length 2.96 m (game 2.94 m), same colours; side by side in the views photo",
+     true
+    ],
+    [
+     "Triangles: 33,238 in all (25,410 body, game budget 60,000; largest wheel 3,280, budget 7,000)",
+     true
+    ],
+    [
+     "Separate nodes: wheel_F, wheel_RL, wheel_RR each at its axle centre (they spin about x; the game steers wheel_F); body, chassis and rider parts separate; no other node has 'wheel' in its name; no 'window' materials",
+     true
+    ],
+    [
+     "Paint layer: one paint_body material; no clear coat (the game rejects KHR_materials_clearcoat); no textures; lamp lenses see-through",
+     true
+    ],
+    [
+     "Rider and mounts: the game's rider pose; empty nodes rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear",
+     true
+    ],
+    [
+     "Long thin triangles (Perceptifx PFX-M01): 0 (game file 33)",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet. The game keeps trike.glb (slot 53_trike) until Edgar approves; this file already meets the game's wheel names and budgets",
+     null
+    ]
+   ],
+   "kind": "bike",
+   "category": "vehicles"
+  },
+  {
    "id": "ccc_air_jet",
    "title": "Strike Jet v2",
    "date": "2026-11-27",
