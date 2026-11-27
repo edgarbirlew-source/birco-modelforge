@@ -730,6 +730,69 @@
    "glb": "/models/data/ccc_supercar_v8.glb"
   },
   {
+   "id": "ccc_air_jet_v1",
+   "title": "Strike Jet v1",
+   "note": "the game's Strike Jet on 2026-11-27 (car-game assets/vehicles/jet.glb)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by the finish + detail pass v2 on 2026-11-27. v1 stays the game's Strike Jet until Edgar approves v2. Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_air_jet_v1.glb"
+  },
+  {
+   "id": "ccc_air_interceptor_v1",
+   "title": "Razor Interceptor v1",
+   "note": "the game's Razor Interceptor on 2026-11-27 (car-game assets/vehicles/interceptor.glb)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by the finish + detail pass v2 on 2026-11-27. v1 stays the game's Razor Interceptor until Edgar approves v2. Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_air_interceptor_v1.glb"
+  },
+  {
+   "id": "ccc_air_attack_v1",
+   "title": "Hammerhead Attack Jet v1",
+   "note": "the game's Hammerhead Attack Jet on 2026-11-27 (car-game assets/vehicles/attack.glb)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by the finish + detail pass v2 on 2026-11-27. v1 stays the game's Hammerhead Attack Jet until Edgar approves v2. Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_air_attack_v1.glb"
+  },
+  {
+   "id": "ccc_air_warbird_v1",
+   "title": "Warbird v1",
+   "note": "the game's Warbird on 2026-11-27 (car-game assets/vehicles/warbird.glb)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by the finish + detail pass v2 on 2026-11-27. v1 stays the game's Warbird until Edgar approves v2. Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_air_warbird_v1.glb"
+  },
+  {
+   "id": "ccc_air_biplane_v1",
+   "title": "Barnstormer v1",
+   "note": "the game's Barnstormer on 2026-11-27 (car-game assets/vehicles/biplane.glb)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by the finish + detail pass v2 on 2026-11-27. v1 stays the game's Barnstormer until Edgar approves v2. Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_air_biplane_v1.glb"
+  },
+  {
+   "id": "ccc_air_drone_v1",
+   "title": "Hornet Drone v1",
+   "note": "the game's Hornet Drone on 2026-11-27 (car-game assets/vehicles/drone.glb)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by the finish + detail pass v2 on 2026-11-27. v1 stays the game's Hornet Drone until Edgar approves v2. Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_air_drone_v1.glb"
+  },
+  {
+   "id": "ccc_air_saucer_v1",
+   "title": "Flying Saucer v1",
+   "note": "the game's Flying Saucer on 2026-11-27 (car-game assets/vehicles/saucer.glb)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by the finish + detail pass v2 on 2026-11-27. v1 stays the game's Flying Saucer until Edgar approves v2. Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_air_saucer_v1.glb"
+  },
+  {
    "id": "ccc_school_bus_v1",
    "title": "School Bus v1 (AI scan)",
    "note": "Rodin Gen-2 scan with the Perceptifx clean-up, sha256 a1a48f1f...; the file the game uses",
