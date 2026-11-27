@@ -22,6 +22,7 @@
      "max_long_edge_share": 0.002,
      "max_tris": {
       "vehicle": 400000,
+      "vehicle_master": 2000000,
       "character": 300000,
       "prop": 200000
      }
