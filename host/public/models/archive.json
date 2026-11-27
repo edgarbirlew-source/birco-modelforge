@@ -728,6 +728,15 @@
    "from": "Models",
    "why": "Replaced in the library by the cleaned-up v10 on 2026-11-26 (same car, trim restored). v8 stays the game's supercar until Edgar approves v10. Kept for rollback.",
    "glb": "/models/data/ccc_supercar_v8.glb"
+  },
+  {
+   "id": "ccc_mopar_v1",
+   "title": "'70 Muscle Coupe v1",
+   "note": "Rodin Gen-2 scan with the Perceptifx clean-up, sha256 6ec47412...; the file the game uses",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v2 on 2026-11-27 (procedural Blender build, recon/coupe/coupe_g1.py). Kept for rollback.",
+   "glb": "/models/data/ccc_mopar.glb"
   }
  ]
 }

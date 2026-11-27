@@ -854,47 +854,51 @@
   {
    "id": "ccc_mopar",
    "title": "'70 Muscle Coupe",
-   "date": "2026-11-24",
-   "glb": "data/ccc_mopar.glb",
-   "sha256": "6ec47412de5f3a42d7843a6910543f7647a83aa32841903933c0189b3069b1d1",
-   "thumb": "img/ccc_mopar.jpg",
+   "date": "2026-11-27",
+   "glb": "data/ccc_mopar_v2.glb",
+   "sha256": "83739b2b5ad7c1fc6eda9b5ed2d7162b76844f3127e45c07c114d1914cd49023",
+   "thumb": "img/ccc_mopar_v2.jpg",
    "photos": [
-    "img/ccc_mopar.jpg",
-    "img/ccc_mopar_views.jpg"
+    "img/ccc_mopar_v2.jpg",
+    "img/ccc_mopar_v2_views.jpg"
    ],
-   "summary": "Cross Country Chaos '70 Muscle Coupe, the same file the game uses. A new shape of its own: fastback coupe with its own full-width grille, single headlamps and plain sides, body-colour nose and chrome bumpers, no badges. The purple body is one smooth flat paint the paint shop recolours; glass, chrome, wheels and lights never take paint.",
-   "source": "flux-1.1-pro concept image (new design, no maker badges or quad lamps), then hyper3d Rodin Gen-2 from that one image. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, satin_trim and lights; paint is one flat colour of the paint hue, every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
+   "summary": "Cross Country Chaos '70 Muscle Coupe, v2 (2026-11-27): a clean ModelForge build replacing the weak AI scan, same car: purple fastback hardtop on the same wheel positions, tyre size, length (4.90 m over the bumpers), width and roof height. Crisp lines: a long flat hood with crisp edges, a hard body crease the whole length of the side, a hip kick over the rear wheel, tight nose and tail turn-overs. Real parts: full-width chrome grille with four round see-through headlamps, twin hood scoops and hood pins, pressed chrome bumpers, full-width tail lamps with reverse lamps, plate in a pocket, twin exhaust tips, pillarless hardtop glass in black surrounds with bright reveals and chrome drip rails, chrome arch lips, pop-open fuel cap, body-colour racing mirrors, Rallye-style wheels, and an interior (buckets, bench, dash, wheel). Purple by default; the paint shop recolours the body. The game still uses v1 until Edgar approves.",
+   "source": "Procedural Blender build recon/coupe/coupe_g1.py (shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's muscle coupe file (ccc_mopar.glb, v1): wheel centres, tyre size, length, width, roof, windshield and backlight positions. No scan, no textures, no photo pixels, no badges. Ambient occlusion baked to vertex colour. Evidence: evidence/coupe_g1.",
    "checks": [
     [
-     "Paint covers every body panel (Perceptifx PFX-M04, worst view 0.3% unpainted)",
+     "Size and stance: wheel centres on the game car's (its scan centres were up to 4 cm lopsided; v2 uses their left/right means), length 4.93 m and width 2.11 m within 2% of the old file",
      true
     ],
     [
-     "No old paint colour left on the body (Perceptifx PFX-M09, worst view 0.0%)",
+     "Outline against the AI-scan car it replaces (not a photo test): side 0.926, front 0.948, top 0.971 (gate 0.90)",
      true
     ],
     [
-     "Stays unpainted: glass, tyres, wheels, lights and chrome (PFX-M05, 0.00% changed)",
+     "Smooth paint skin: no fold over 20 degrees away from the declared crisp lines (master and game file: 0)",
      true
     ],
     [
-     "Smooth flat paint: no drawn lines or blotches (PFX-M03 strokes 0.0%, PFX-M06 0.009)",
+     "Overlap and orphan tests pass on master and game file (engine/fuse/integrity_seams_coupe.json)",
      true
     ],
     [
-     "82,320 triangles in all, four wheels; wheel sizes and positions match the game (game loader check)",
+     "First-run self-review READY: lamps see-through with depth (VG19), grille depth (VG20), clear-coated paint (VG21), shut lines end on something (VG22), crisp body crease (VG18), interior (VG06)",
      true
     ],
     [
-     "File: quantized, one 2048 body texture, plain flat colours for glass, trim and chrome; 2.5 MB",
+     "Triangles: game file 94,809 (built with --q=0.6 --qbody=0.75, under 100k); this library master 158,339",
      true
     ],
     [
-     "Owner look review",
+     "No textures, no photo pixels, one flat paint colour",
+     true
+    ],
+    [
+     "Owner look review of v2",
      null
     ],
     [
-     "Game copy: this same file is the game's '70 Muscle Coupe (car-game PR #289)",
+     "Game copy: the game still uses v1 until Edgar approves",
      null
     ]
    ],

@@ -1,0 +1,419 @@
+{
+ "about": "Defined seams for the '70 Muscle Coupe (recon/coupe/coupe_g1.py), used by engine/fuse/integrity.py through recon/sedan/gates.py (MF_SEAMS). Every pair is a part laid on, set into or bolted to the other. Patterns are fnmatch patterns on part names. Built from the monster truck list (shared kit parts) plus the coupe's own parts.",
+ "seams": [
+  {
+   "pair": [
+    "body_shell*",
+    "body_shell*"
+   ],
+   "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "shut_lines"
+   ],
+   "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "window_trim"
+   ],
+   "reason": "black window surround laid 2.5 mm over the greenhouse skin"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "glass"
+   ],
+   "reason": "glass sits in the window opening on its black surround"
+  },
+  {
+   "pair": [
+    "glass",
+    "window_trim"
+   ],
+   "reason": "glass laid on its black surround"
+  },
+  {
+   "pair": [
+    "window_reveal",
+    "window_trim"
+   ],
+   "reason": "v7: bright reveal moulding seated on the outer edge of the black window surround"
+  },
+  {
+   "pair": [
+    "window_reveal",
+    "body_shell*"
+   ],
+   "reason": "v7: reveal moulding laps the painted edge of each window opening"
+  },
+  {
+   "pair": [
+    "window_reveal",
+    "glass"
+   ],
+   "reason": "v7: reveal moulding next to the glass edge"
+  },
+  {
+   "pair": [
+    "window_reveal",
+    "front_black*"
+   ],
+   "reason": "v7: cowl panel over the lower windshield reveal moulding"
+  },
+  {
+   "pair": [
+    "drip_rails",
+    "body_shell*"
+   ],
+   "reason": "v7: roof drip rail along the roof edge"
+  },
+  {
+   "pair": [
+    "drip_rails",
+    "window_*"
+   ],
+   "reason": "v7: drip rail runs over the windshield and door glass surround corners"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "front_black*"
+   ],
+   "reason": "black cowl panel laid over the windshield base, its front edge sunk 1 mm into the hood"
+  },
+  {
+   "pair": [
+    "glass",
+    "front_black*"
+   ],
+   "reason": "cowl panel over the lower edge of the windshield"
+  },
+  {
+   "pair": [
+    "window_trim",
+    "front_black*"
+   ],
+   "reason": "cowl panel over the lower windshield surround"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "lamp_*"
+   ],
+   "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+  },
+  {
+   "pair": [
+    "lamp_*",
+    "lamp_*"
+   ],
+   "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "grille*"
+   ],
+   "reason": "grille surround, insert and bars set into the nose"
+  },
+  {
+   "pair": [
+    "grille*",
+    "grille*"
+   ],
+   "reason": "egg-crate bars standing on the black grille back inside the chrome surround; chrome centre bar on the crate"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "door_handles"
+   ],
+   "reason": "door handles mounted in the door skin"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "mirror_*"
+   ],
+   "reason": "mirror foot bolted 7 mm into the door skin"
+  },
+  {
+   "pair": [
+    "mirror_*",
+    "mirror_*"
+   ],
+   "reason": "mirror glass in its housing"
+  },
+  {
+   "pair": [
+    "shut_lines",
+    "window_trim"
+   ],
+   "reason": "door gaps run up the greenhouse wall and end under the black window surround (v5, so no gap stops in open paint)"
+  },
+  {
+   "pair": [
+    "bumper*",
+    "bumper*"
+   ],
+   "reason": "bumpers on their brackets; step plate on the rear bumper"
+  },
+  {
+   "pair": [
+    "bumper*",
+    "plate"
+   ],
+   "reason": "number plate on the rear bumper"
+  },
+  {
+   "pair": [
+    "wheel_*",
+    "wheel_*"
+   ],
+   "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+  },
+  {
+   "pair": [
+    "arch_lips",
+    "body_shell*"
+   ],
+   "reason": "chrome arch lip moulding seated on the edge of each wheel opening"
+  },
+  {
+   "pair": [
+    "bumper*",
+    "body_shell*"
+   ],
+   "reason": "bumper wraps and brackets meet the nose and tail faces"
+  },
+  {
+   "pair": [
+    "hood_scoop*",
+    "body_shell*"
+   ],
+   "reason": "hood scoops set 8 mm into the hood; black mouths inside them"
+  },
+  {
+   "pair": [
+    "hood_scoop*",
+    "hood_scoop*"
+   ],
+   "reason": "black scoop mouth set inside each scoop lip"
+  },
+  {
+   "pair": [
+    "hood_pins",
+    "body_shell*"
+   ],
+   "reason": "hood pin plates sunk 3 mm into the hood; lanyard wires lie on it"
+  },
+  {
+   "pair": [
+    "hood_pins",
+    "hood_pins"
+   ],
+   "reason": "pin plate and its lanyard wire"
+  },
+  {
+   "pair": [
+    "fuel_cap",
+    "body_shell*"
+   ],
+   "reason": "pop-open fuel cap set 3 mm into the rear quarter"
+  },
+  {
+   "pair": [
+    "plate_pocket",
+    "body_shell*"
+   ],
+   "reason": "black plate pocket set into the tail panel"
+  },
+  {
+   "pair": [
+    "plate_pocket",
+    "plate"
+   ],
+   "reason": "number plate in its pocket"
+  },
+  {
+   "pair": [
+    "tail_panel",
+    "body_shell*"
+   ],
+   "reason": "black tail panel laid on the tail face"
+  },
+  {
+   "pair": [
+    "tail_panel",
+    "lamp_*"
+   ],
+   "reason": "tail and reverse lamps set into the black tail panel inside the shared chrome surround"
+  },
+  {
+   "pair": [
+    "exhaust",
+    "body_shell*"
+   ],
+   "reason": "exhaust tips leave from under the tail"
+  },
+  {
+   "pair": [
+    "grille*",
+    "lamp_*"
+   ],
+   "reason": "four headlamps set into the grille's outer bays"
+  },
+  {
+   "pair": [
+    "underbody",
+    "body_shell*"
+   ],
+   "reason": "axle tubes pass through the wheel wells into the hubs"
+  },
+  {
+   "pair": [
+    "underbody",
+    "wheel_*"
+   ],
+   "reason": "axle ends enter the wheel centres"
+  },
+  {
+   "pair": [
+    "interior_tub",
+    "body_shell*"
+   ],
+   "reason": "cabin floor and trim panels inside the body skin"
+  },
+  {
+   "pair": [
+    "seats",
+    "interior_tub"
+   ],
+   "reason": "seats bolted to the floor"
+  },
+  {
+   "pair": [
+    "dash",
+    "interior_tub"
+   ],
+   "reason": "dash on the firewall"
+  },
+  {
+   "pair": [
+    "dash",
+    "steering"
+   ],
+   "reason": "steering column into the dash"
+  },
+  {
+   "pair": [
+    "seats",
+    "underbody"
+   ],
+   "reason": "rear axle under the rear seat floor"
+  },
+  {
+   "pair": [
+    "interior_tub",
+    "underbody"
+   ],
+   "reason": "rear axle under the floor kick-up"
+  },
+  {
+   "pair": [
+    "shut_lines",
+    "window_reveal"
+   ],
+   "reason": "door gaps end under the bright reveal moulding"
+  },
+  {
+   "pair": [
+    "shut_lines",
+    "front_black*"
+   ],
+   "reason": "hood rear gap meets the cowl panel"
+  }
+ ],
+ "approved_small": [
+  {
+   "part": "wheel_*",
+   "reason": "eight lug nuts, eight pockets, beadlock bolts and 36 tread lugs per wheel are real separate pieces"
+  },
+  {
+   "part": "lamp_*",
+   "reason": "small lenses; driving lamp posts"
+  },
+  {
+   "part": "door_handles",
+   "reason": "one handle per door"
+  },
+  {
+   "part": "bumper_step",
+   "reason": "step plate on the rear bumper"
+  },
+  {
+   "part": "plate",
+   "reason": "number plate"
+  },
+  {
+   "part": "grille_bars",
+   "reason": "egg-crate bars (one row bar, five column bars)"
+  },
+  {
+   "part": "bumper_brackets",
+   "reason": "four brackets"
+  },
+  {
+   "part": "mirror_*",
+   "reason": "mirror glass"
+  },
+  {
+   "part": "hood_pins",
+   "reason": "two hood pins, each a plate and a lanyard"
+  },
+  {
+   "part": "hood_scoop*",
+   "reason": "two scoops and their mouths"
+  },
+  {
+   "part": "fuel_cap",
+   "reason": "fuel cap"
+  },
+  {
+   "part": "exhaust",
+   "reason": "two exhaust tips"
+  },
+  {
+   "part": "arch_lips",
+   "reason": "one lip per arch"
+  },
+  {
+   "part": "seats",
+   "reason": "two buckets, bench, console"
+  },
+  {
+   "part": "interior_tub",
+   "reason": "floor and trim panels"
+  },
+  {
+   "part": "steering",
+   "reason": "rim and column"
+  },
+  {
+   "part": "underbody",
+   "reason": "two axle tubes"
+  },
+  {
+   "part": "plate_pocket",
+   "reason": "plate pocket"
+  },
+  {
+   "part": "window_reveal",
+   "reason": "door / quarter glass dividers"
+  }
+ ]
+}
