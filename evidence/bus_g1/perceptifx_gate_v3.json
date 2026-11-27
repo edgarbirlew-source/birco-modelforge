@@ -50,34 +50,34 @@
       "actual": "worst side_left 0.2% unpainted",
       "detail": {
        "side_left": {
-        "unpainted_share": 0.002,
+        "unpainted_share": 0.0019,
         "dark_in_paint": 0.0,
-        "shell_px": 120857
+        "shell_px": 120854
        },
        "side_right": {
         "unpainted_share": 0.001,
         "dark_in_paint": 0.0,
-        "shell_px": 126856
+        "shell_px": 126855
        },
        "front": {
         "unpainted_share": 0.0007,
         "dark_in_paint": 0.0,
-        "shell_px": 262585
+        "shell_px": 262490
        },
        "rear": {
-        "unpainted_share": 0.0012,
+        "unpainted_share": 0.0011,
         "dark_in_paint": 0.0,
-        "shell_px": 405044
+        "shell_px": 405208
        },
        "top": {
-        "unpainted_share": 0.001,
+        "unpainted_share": 0.0011,
         "dark_in_paint": 0.0,
-        "shell_px": 2098464
+        "shell_px": 2099015
        },
        "three_quarter": {
         "unpainted_share": 0.0008,
         "dark_in_paint": 0.0,
-        "shell_px": 176390
+        "shell_px": 176370
        }
       }
      },
@@ -121,34 +121,34 @@
     "metrics": {
      "paint_coverage": {
       "side_left": {
-       "unpainted_share": 0.002,
+       "unpainted_share": 0.0019,
        "dark_in_paint": 0.0,
-       "shell_px": 120857
+       "shell_px": 120854
       },
       "side_right": {
        "unpainted_share": 0.001,
        "dark_in_paint": 0.0,
-       "shell_px": 126856
+       "shell_px": 126855
       },
       "front": {
        "unpainted_share": 0.0007,
        "dark_in_paint": 0.0,
-       "shell_px": 262585
+       "shell_px": 262490
       },
       "rear": {
-       "unpainted_share": 0.0012,
+       "unpainted_share": 0.0011,
        "dark_in_paint": 0.0,
-       "shell_px": 405044
+       "shell_px": 405208
       },
       "top": {
-       "unpainted_share": 0.001,
+       "unpainted_share": 0.0011,
        "dark_in_paint": 0.0,
-       "shell_px": 2098464
+       "shell_px": 2099015
       },
       "three_quarter": {
        "unpainted_share": 0.0008,
        "dark_in_paint": 0.0,
-       "shell_px": 176390
+       "shell_px": 176370
       }
      }
     },
@@ -179,8 +179,8 @@
      "ccc_school_bus_black_three_quarter_fold.png"
     ],
     "evidence": [],
-    "seconds": 98.8,
-    "glb_sha256": "863607dcfc9d2a4f955f82b6636fb587fddc44bc9baf0824812549942be6d7f0"
+    "seconds": 107.1,
+    "glb_sha256": "d237e9073e6601718058b23b0059c3e7d6c030e38c689f2af725a4137149c250"
    }
   }
  ]

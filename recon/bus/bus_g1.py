@@ -1033,7 +1033,8 @@ inter = bpy.data.objects.new('interior', None); G.COLL.objects.link(inter); inte
 fl, ce, wl, se, ds, sw, me = build_interior()
 add('interior_floor', fl, 'interior_floor', inter, sharp=40); add('interior_ceiling', ce, 'interior_ceiling', inter)
 add('interior_walls', wl, 'interior_panel', inter, sharp=40); add('seats', se, 'interior_seat_vinyl', inter)
-add('dash', ds, 'interior_dash', inter); add('steering_wheel', sw, 'interior_dash', inter); add('interior_rails', me, 'interior_metal', inter)
+add('dash', ds, 'interior_dash', inter); add('dash_steering', sw, 'interior_dash', inter); add('interior_rails', me, 'interior_metal', inter)
+# (steering wheel node is 'dash_steering', not '*wheel*': car-game spins any node named wheel)
 add('interior_steps', dsteps, 'interior_floor', inter, sharp=40)
 
 ch = bpy.data.objects.new('chassis', None); G.COLL.objects.link(ch); ch.parent = root
