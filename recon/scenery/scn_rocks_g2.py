@@ -12,7 +12,7 @@ LODs (same shape at every level, so a rock never changes outline when it swaps):
   lod0  20,480 triangles (detail view, Workbench, close-up hero rocks; the finish row uses 5,120)
   lod1   1,280 triangles (game near)
   lod2     320 triangles (game far; the game's old boulder was 80)
-Writes host/public/models/data/scn_rocks_v2.glb (and the game copy with --game DIR).
+Writes host/public/models/data/scn_rocks_v2.glb; with --game DIR also the game copy (near 1,280 and far 320 only, as lod0/lod1).
 
     python recon/scenery/scn_rocks_g2.py [--game DIR]
 """
@@ -192,9 +192,13 @@ def build(game_dir=None):
         l0, info = rock('round', 5, 0, mat, sub=4); info.update(family='rock_finish', shape='round', lod_tris=[l0[0].tris])
         K.variant(f'finish_{mat}', (x, 0, -16), [l0], info); rows.append((f'finish_{mat}', info)); x += 4.5
     path = os.path.join(OUT, 'scn_rocks_v2.glb')
+    if game_dir:  # game copy: no detail version and no finish row (the game tints the finish); lod0 = near 320, lod1 = far 80, smooth shaded
+        # (frame budget, Edgar 2026-11-27 iPad: 1,280 near more than doubled a forest map's triangles)
+        G = Kit('scn_rocks'); G.mat('rock', .92)
+        for si, shape in enumerate(SHAPES):
+            seed = 5 + si * 12; G.variant(shape, (si * 8, 0, 0), [rock(shape, seed, 2)[0], rock(shape, seed, 2, sub=1)[0]], dict(shape=shape, version=2, game=True), lod_dz=6)  # 320 near / 80 far: the old boulder was 80
+        os.makedirs(game_dir, exist_ok=True); G.write(os.path.join(game_dir, 'scn_rocks.glb'), dict(kit='scn_rocks', version=2, game=True))
     n = K.write(path, dict(kit='scn_rocks', version=2, finishes=list(MATS), lod_note='LOD1 and LOD2 stand behind LOD0'))
-    if game_dir:
-        os.makedirs(game_dir, exist_ok=True); open(os.path.join(game_dir, 'scn_rocks.glb'), 'wb').write(open(path, 'rb').read())
     return n, rows
 
 
