@@ -836,6 +836,15 @@
    "from": "Models",
    "why": "Replaced by v3 on 2026-11-27 (same bus with the front snow plow Edgar asked for). Kept for rollback.",
    "glb": "/models/data/ccc_school_bus_v2.glb"
+  },
+  {
+   "id": "ccc_atv_v2",
+   "title": "Sport Side-by-Side v2",
+   "note": "First side-by-side, recon/atv/sxs_g1.py, PR #273",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v3 on 2026-11-27: Edgar said the SXS needed to be sportier and bigger. Kept for rollback.",
+   "glb": "/models/data/ccc_atv_v2.glb"
   }
  ]
 }
