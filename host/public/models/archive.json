@@ -827,6 +827,15 @@
    "from": "Models",
    "why": "Replaced by the v2 side-by-side on 2026-11-27: Edgar said it should be a SXS like the game logo, not a four-wheeler. Kept for rollback.",
    "glb": "/models/data/ccc_atv_v1.glb"
+  },
+  {
+   "id": "ccc_school_bus_v2",
+   "title": "School Bus v2 (no plow)",
+   "note": "Procedural rebuild recon/bus/bus_g1.py --noplow, sha256 3884cba1...; approved by Edgar 2026-11-27",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v3 on 2026-11-27 (same bus with the front snow plow Edgar asked for). Kept for rollback.",
+   "glb": "/models/data/ccc_school_bus_v2.glb"
   }
  ]
 }

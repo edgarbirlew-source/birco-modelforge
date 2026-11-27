@@ -1,0 +1,187 @@
+{
+ "rules_version": "model-rules 2026-11-23.3",
+ "results": [
+  {
+   "id": "ccc_school_bus",
+   "blocking": true,
+   "glb": "data/ccc_school_bus_v3.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-23.3",
+    "model_id": "ccc_school_bus",
+    "kind": "vehicle",
+    "source": "ccc_school_bus_v3.glb",
+    "verdict": "UNVERIFIED",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "98,320 triangles, 0.03% zero-area, 0.000% stretched, size 3.27, 3.78, 11.30 m"
+     },
+     {
+      "rule": "PFX-M02",
+      "check": "parts_present",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Paint, glass and tyres are separate parts; 4 wheels",
+      "expected": "paint, glass and tyre are separate materials; 4 wheels",
+      "actual": "materials ['mech_flare_satin', 'paint_body', 'mech_arch_liner', 'chassis_mech', 'mech_bumper_black', 'trim_surround_black', 'glass', 'trim_sash_alu', 'chrome_bright', 'mech_grille_back', 'mech_grille_argent', 'lamp_amber', 'lamp_bulb', 'lamp_bucket_black', 'light_tail', 'lamp_reflector', 'lamp_head_lens', 'paint_livery_black', 'mech_mirror_satin', 'mirror_glass', 'satin_black', 'plate_number', 'mech_hatch', 'trim_rubrail_black', 'mech_stop_red', 'mech_stop_white', 'mech_exhaust', 'interior_dash', 'interior_ceiling', 'interior_floor', 'interior_metal', 'interior_panel', 'interior_seat_vinyl', 'mech_plow_black', 'mech_plow_steel', 'mech_marker_orange', 'chrome', 'rubber_tyre', 'mech_wheel_steel', 'mech_wheel_dark']; wheels 4"
+     },
+     {
+      "rule": "PFX-M03",
+      "check": "paint_texture_smooth",
+      "verdict": "UNVERIFIED",
+      "severity": "block",
+      "title": "Smooth realistic paint, no colored-pencil look",
+      "expected": "paint texture measured",
+      "actual": "no textured paint material"
+     },
+     {
+      "rule": "PFX-M04",
+      "check": "paint_coverage",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Every body panel takes paint",
+      "expected": "<= 5% of visible body unpainted per view (glass, lights, wheels excluded); no dark patches in paint",
+      "actual": "worst side_left 0.2% unpainted",
+      "detail": {
+       "side_left": {
+        "unpainted_share": 0.0019,
+        "dark_in_paint": 0.0,
+        "shell_px": 120854
+       },
+       "side_right": {
+        "unpainted_share": 0.001,
+        "dark_in_paint": 0.0,
+        "shell_px": 126855
+       },
+       "front": {
+        "unpainted_share": 0.0007,
+        "dark_in_paint": 0.0,
+        "shell_px": 262490
+       },
+       "rear": {
+        "unpainted_share": 0.0011,
+        "dark_in_paint": 0.0,
+        "shell_px": 405208
+       },
+       "top": {
+        "unpainted_share": 0.0011,
+        "dark_in_paint": 0.0,
+        "shell_px": 2099015
+       },
+       "three_quarter": {
+        "unpainted_share": 0.0008,
+        "dark_in_paint": 0.0,
+        "shell_px": 176370
+       }
+      }
+     },
+     {
+      "rule": "PFX-M05",
+      "check": "never_paint_untouched",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Glass, tyres and lights never take paint",
+      "expected": "<= 2% of glass/tyre/light pixels change colour when repainted",
+      "actual": "0.00% changed"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "UNVERIFIED",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture measured",
+      "actual": "no textured material"
+     },
+     {
+      "rule": "PFX-M09",
+      "check": "leftover_paint_color",
+      "verdict": "UNVERIFIED",
+      "severity": "block",
+      "title": "No old paint colour left on the body",
+      "expected": "textured paint material",
+      "actual": "no textured paint, so no original colour to look for"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {
+     "paint_coverage": {
+      "side_left": {
+       "unpainted_share": 0.0019,
+       "dark_in_paint": 0.0,
+       "shell_px": 120854
+      },
+      "side_right": {
+       "unpainted_share": 0.001,
+       "dark_in_paint": 0.0,
+       "shell_px": 126855
+      },
+      "front": {
+       "unpainted_share": 0.0007,
+       "dark_in_paint": 0.0,
+       "shell_px": 262490
+      },
+      "rear": {
+       "unpainted_share": 0.0011,
+       "dark_in_paint": 0.0,
+       "shell_px": 405208
+      },
+      "top": {
+       "unpainted_share": 0.0011,
+       "dark_in_paint": 0.0,
+       "shell_px": 2099015
+      },
+      "three_quarter": {
+       "unpainted_share": 0.0008,
+       "dark_in_paint": 0.0,
+       "shell_px": 176370
+      }
+     }
+    },
+    "renders": [
+     "ccc_school_bus_white_side_left.png",
+     "ccc_school_bus_white_side_left_fold.png",
+     "ccc_school_bus_white_side_right.png",
+     "ccc_school_bus_white_front.png",
+     "ccc_school_bus_white_rear.png",
+     "ccc_school_bus_white_top.png",
+     "ccc_school_bus_white_three_quarter.png",
+     "ccc_school_bus_white_three_quarter_fold.png",
+     "ccc_school_bus_red_side_left.png",
+     "ccc_school_bus_red_side_left_fold.png",
+     "ccc_school_bus_red_side_right.png",
+     "ccc_school_bus_red_front.png",
+     "ccc_school_bus_red_rear.png",
+     "ccc_school_bus_red_top.png",
+     "ccc_school_bus_red_three_quarter.png",
+     "ccc_school_bus_red_three_quarter_fold.png",
+     "ccc_school_bus_black_side_left.png",
+     "ccc_school_bus_black_side_left_fold.png",
+     "ccc_school_bus_black_side_right.png",
+     "ccc_school_bus_black_front.png",
+     "ccc_school_bus_black_rear.png",
+     "ccc_school_bus_black_top.png",
+     "ccc_school_bus_black_three_quarter.png",
+     "ccc_school_bus_black_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 107.1,
+    "glb_sha256": "d237e9073e6601718058b23b0059c3e7d6c030e38c689f2af725a4137149c250"
+   }
+  }
+ ]
+}
