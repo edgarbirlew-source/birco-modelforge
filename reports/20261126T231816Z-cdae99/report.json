@@ -1,0 +1,37 @@
+{
+ "id": "20261126T231816Z-cdae99",
+ "created": "2026-11-26T23:18:16.605Z",
+ "state": "open",
+ "model": {
+  "source": "library",
+  "id": "ccc_supercar",
+  "title": "Supercar v9",
+  "sha256": "80bad349f3c819268f62eea27bda70cd745134f0f4a3879b4f11bc6facfcab47",
+  "version": 0
+ },
+ "page": "Edit with instructions",
+ "view": "",
+ "part": "",
+ "note": "This is all wrong. Needs to look closer to a Lamborghini",
+ "from": "edit",
+ "correctionId": "d0284329-6129-48bd-bd16-a677b1c91a35",
+ "images": [],
+ "github": null,
+ "history": [],
+ "builder": {
+  "correctionId": "d0284329-6129-48bd-bd16-a677b1c91a35",
+  "at": "2026-11-26T23:18:16.604Z",
+  "clauses": [
+   {
+    "text": "This is all wrong.",
+    "parts": [],
+    "reason": "I could not tell which part this is about, and I could not turn it into a change I can make here (resize, move, reshape, smooth, look, colour or remove), so it needs a builder."
+   },
+   {
+    "text": "Needs to look closer to a Lamborghini",
+    "parts": [],
+    "reason": "I could not tell which part this is about, and I could not turn it into a change I can make here (resize, move, reshape, smooth, look, colour or remove), so it needs a builder."
+   }
+  ]
+ }
+}
