@@ -488,7 +488,8 @@ def lid_lines(hx, y_in, y_edge, z_face, sgn, ev, off, r):
 
 
 def build_shut_lines():
-    lines = []; r, off = 0.0028, 0.0016
+    lines = []; r, off = (0.0028, 0.0016) if Q >= 0.8 else (0.0015, 0.0004)   # game LODs: finer, flatter lines (thicker tubes
+    # caught the game's edge light as white tear lines: Perceptifx PFX-M11 seams 2.29% / tears 0.48%, fine lines 1.80% / 0.28%)
     ev = 2 if Q >= 0.8 else 4
     yf, yr = S['door_y']; zs = S['zsill']
     for s in (1, -1):
@@ -743,7 +744,11 @@ def wheel(side):
 
 
 # ------------------------------------------------------------------ assemble
+SKIP = set(filter(None, os.environ.get('MF_SKIP', '').split(',')))   # experiments only: leave named parts out
+
+
 def add(name, VF, m, parent, sharp=None):
+    if name in SKIP: return None
     return obj(name, VF[0], VF[1], [m], parent=parent, sharp=sharp)
 
 
