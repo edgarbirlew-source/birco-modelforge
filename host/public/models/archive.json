@@ -685,6 +685,15 @@
    "glb": "/models/data/ccc_supercar_v11.glb"
   },
   {
+   "id": "ccc_supercar_v12",
+   "title": "Supercar v12",
+   "note": "clean closed skin rebuilt from the scan, recon/supercar_clean/v12 (PR #259)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-27 by v13: Edgar asked for trim around all glass, headlights and tail lights; rough spots at the cowl vents, rear quarter, diffuser, arch lips and a one-sided white headlight patch also fixed. Kept as a rollback.",
+   "glb": "/models/data/ccc_supercar_v12.glb"
+  },
+  {
    "id": "ccc_supercar_v8",
    "title": "Supercar v8",
    "note": "the game's supercar on 2026-11-26 (AI scan, full paint)",
