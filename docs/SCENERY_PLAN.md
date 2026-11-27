@@ -90,6 +90,39 @@ core cone shows if seen up close (only used past 50 m); the leaf texture in Mode
 (the Perceptifx blotchy-texture rule measured the raw clump at 0.102 against a 0.08 limit), the game preview still uses its
 own atlas.
 
+### Rocks v2 and trees v2 (2026-11-27)
+
+Edgar on the v1 rocks (Edit with instructions, problem report 20261127T231110Z-9c470b): "This need more polygons so they don't
+look so computer generated". recon/scenery/scn_rocks_g2.py rebuilds the rock kit as smooth, dense, irregular stone:
+
+- Shape: a warped noise boulder with 5 to 12 fracture planes cut in, edges worn round (real rock breaks along planes).
+- Surface: fine grain bump, small weathering pits, a few crack lines, sandstone bedding grooves.
+- Colour per vertex, smooth shaded: mineral bands and grain, darker crevices and cracks, sun-bleached tops, contact shadow at the
+  foot, lichen flecks; snow and moss follow the up-facing surfaces with a ragged edge.
+- New pebble scatter for small sizes; cluster now has five stones of different sizes.
+- LODs with the same outline: 20,480 triangles (detail) / 1,280 (game near) / 320 (game far). The finish row uses 5,120 per rock so
+  the kit stays under the 200k Perceptifx limit (197,600).
+
+Trees v2 (scn_g1.py, near version only): limbs are smooth curved branches that grow out of the trunk instead of straight
+sticks, trunks have a root flare, bark furrows and 14 sides. Near version 2,658 triangles per broadleaf tree (was 940-1,142);
+far versions unchanged. Roadside pieces are man-made (poles, rails, signs) so their flat faces are correct and were left as is.
+
+v1 files stay in the archive (scn_rocks_v1, scn_trees_v1). Shots: evidence/scenery_g2 (close1 vs close1_v1_before, lods,
+trees_close2 vs trees_close_v1_before). The car-game preview still uses v1 until Edgar approves the look.
+
+### Game copies and frame budget (2026-11-27)
+
+Edgar approved rocks v2 and trees v2 for the game ("Rocks and trees look good"). The game copies are lighter than the ModelForge
+versions so a forest map stays inside the frame budget (the iPad choppiness fix of the same day): rocks 320 near / 80 far (smooth
+shaded, same outline; the detail 20,480 version stays in ModelForge), trees with the same curved limbs on fewer sides
+(`scn_g1.py --game DIR` and `scn_rocks_g2.py --game DIR`).
+
+### Cacti kit v1 (2026-11-27, for Edgar's look review)
+
+recon/scenery/scn_cacti_g1.py, library scn_cacti: tall saguaro with arms, young saguaro, saguaro spear, barrel, prickly pear,
+ocotillo, agave. Rounded ribs with darker grooves and pale spine lines, smooth shaded. Game versions: near 240-770 triangles,
+far 54-140 (today's cacti average 1,413, the heaviest scenery in the game). Not in the game until Edgar approves the look.
+
 ## 4. Owner decisions
 
 - Look review of the three kits in the Workbench, then whether the preview goes into the game for everyone.
