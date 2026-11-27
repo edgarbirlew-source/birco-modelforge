@@ -1,0 +1,322 @@
+{
+ "new": {
+  "file": "ccc_street_rocket_v2.glb",
+  "tris": 50654,
+  "body_tris": 45106,
+  "size_bike": [
+   0.633,
+   2.049,
+   1.05
+  ],
+  "size_with_rider": [
+   0.724,
+   2.049,
+   1.503
+  ],
+  "length": 2.049,
+  "wheels": {
+   "wheel_F": {
+    "centre": [
+     0,
+     0.7,
+     0.3
+    ],
+    "radius": 0.301,
+    "width": 0.154,
+    "tris": 2990
+   },
+   "wheel_R": {
+    "centre": [
+     0,
+     -0.7,
+     0.31
+    ],
+    "radius": 0.31,
+    "width": 0.19,
+    "tris": 2558
+   }
+  },
+  "nodes": [
+   "belly_pan",
+   "clip_ons",
+   "fairing_nose",
+   "fairing_sides",
+   "fairing_vents",
+   "front_fender",
+   "grips",
+   "lamp_head",
+   "lamp_head_bezel",
+   "lamp_head_bucket",
+   "lamp_head_bulb",
+   "lamp_head_reflector",
+   "lamp_tail",
+   "lamp_tail_bezel",
+   "lamp_tail_bulb",
+   "lamp_tail_reflector",
+   "led_drl",
+   "levers",
+   "livery_flashes",
+   "mirror_faces",
+   "mirror_heads",
+   "mirror_stems",
+   "pillion_cowl",
+   "plate_hanger",
+   "screen",
+   "seat",
+   "tail",
+   "tank",
+   "body",
+   "brake_calipers",
+   "drive_chain",
+   "engine_block",
+   "engine_cases",
+   "engine_covers",
+   "engine_head",
+   "exhaust_can",
+   "exhaust_headers",
+   "fork_lowers",
+   "fork_tubes",
+   "frame_spars",
+   "hugger",
+   "radiator",
+   "rearsets",
+   "shock_bodies",
+   "shock_eyes",
+   "shock_shafts",
+   "shock_springs",
+   "sprockets",
+   "swingarm",
+   "triple_clamps",
+   "chassis",
+   "mount_gun_front",
+   "mount_missiles_rear",
+   "rider_foot_l",
+   "rider_foot_r",
+   "rider",
+   "rider_armour",
+   "rider_boots",
+   "rider_gloves",
+   "rider_helmet",
+   "rider_helmet_graphic",
+   "rider_helmet_liner",
+   "rider_pants",
+   "rider_trim",
+   "rider_visor",
+   "rider_group",
+   "rider_hand_l",
+   "rider_hand_r",
+   "rider_seat",
+   "wheel_F",
+   "wheel_R",
+   "sport_bike"
+  ],
+  "materials": [
+   "paint_body",
+   "mech_alu_satin",
+   "mech_plastic_black",
+   "rubber_grip",
+   "lamp_head_lens",
+   "chrome_bright",
+   "lamp_bucket_black",
+   "lamp_bulb",
+   "lamp_reflector",
+   "light_tail",
+   "led_drl",
+   "livery_white",
+   "mirror_glass",
+   "glass_screen",
+   "mech_seat_vinyl",
+   "mech_caliper",
+   "mech_chain",
+   "mech_engine_alu",
+   "mech_engine_black",
+   "mech_gunmetal",
+   "mech_titanium",
+   "mech_exhaust_steel",
+   "mech_frame_black",
+   "fork_gold",
+   "mech_carbon",
+   "mech_shock_body",
+   "chrome",
+   "mech_spring_gold",
+   "rider_suit",
+   "rider_armour",
+   "rider_boots",
+   "rider_glove",
+   "helmet_gloss",
+   "helmet_graphic",
+   "rider_liner",
+   "rider_pants",
+   "rider_trim",
+   "glass_visor",
+   "rubber_tyre",
+   "rim_black",
+   "polished_alu",
+   "brake_disc"
+  ],
+  "paint": [
+   "paint_body"
+  ],
+  "clearcoat": [],
+  "textures": 0,
+  "thin": 0,
+  "rider_parts": 10
+ },
+ "game": {
+  "file": "sport_bike.glb",
+  "tris": 18380,
+  "body_tris": 14588,
+  "size_bike": [
+   0.68,
+   2.017,
+   1.08
+  ],
+  "size_with_rider": [
+   0.725,
+   2.017,
+   1.515
+  ],
+  "length": 2.017,
+  "wheels": {
+   "wheel_F": {
+    "centre": [
+     0,
+     0.7,
+     0.3
+    ],
+    "radius": 0.3,
+    "width": 0.184,
+    "tris": 1972
+   },
+   "wheel_R": {
+    "centre": [
+     0,
+     -0.7,
+     0.31
+    ],
+    "radius": 0.31,
+    "width": 0.179,
+    "tris": 1820
+   }
+  },
+  "nodes": [
+   "engine",
+   "exhaust",
+   "fairing",
+   "fairing_detail",
+   "forks",
+   "frame",
+   "lights",
+   "mount_bracket_0",
+   "mount_bracket_1",
+   "mount_bracket_3",
+   "rider",
+   "rider_helmet",
+   "screen",
+   "seat",
+   "wheel_F",
+   "wheel_R",
+   "sport_bike"
+  ],
+  "materials": [
+   "rim_gunmetal",
+   "metal_brushed",
+   "exhaust_tip",
+   "carbon_gloss",
+   "trim_black_gloss",
+   "paint_gloss",
+   "livery_white",
+   "fork_gold_anodised",
+   "rubber_tyre",
+   "frame_black_satin",
+   "spring_gold",
+   "led_drl",
+   "lens_clear",
+   "lens_red",
+   "lens_amber",
+   "suit_black_satin",
+   "armour_blue_satin",
+   "trim_black_satin",
+   "helmet_gloss",
+   "glass_tinted",
+   "seat_leather_satin",
+   "brake_disc",
+   "caliper"
+  ],
+  "paint": [
+   "paint_gloss"
+  ],
+  "clearcoat": [],
+  "textures": 0,
+  "thin": 88,
+  "rider_parts": 2
+ },
+ "checks": [
+  {
+   "check": "wheel nodes match the game (names)",
+   "ok": true,
+   "detail": "['wheel_F', 'wheel_R'] vs game ['wheel_F', 'wheel_R']"
+  },
+  {
+   "check": "axle centres (wheel node origins) and tyre radii within 1.5 cm of the game",
+   "ok": true,
+   "detail": "largest difference 0.1 cm"
+  },
+  {
+   "check": "length within 5 cm of the game file",
+   "ok": true,
+   "detail": "2.049 m vs game 2.017 m"
+  },
+  {
+   "check": "body triangles within the game budget (60,000)",
+   "ok": true,
+   "detail": "45,106 (game file 14,588)"
+  },
+  {
+   "check": "each wheel within the game wheel budget (7,000)",
+   "ok": true,
+   "detail": "largest wheel 2,990"
+  },
+  {
+   "check": "no non-wheel node named 'wheel' (the game spins those)",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "check": "no 'window' materials (game glass shader by name)",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "check": "one paint layer: paint_body",
+   "ok": true,
+   "detail": "paint_body"
+  },
+  {
+   "check": "no clear coat (the game rejects KHR_materials_clearcoat)",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "check": "no textures (analytic build, AO in vertex colour)",
+   "ok": true,
+   "detail": "0 images"
+  },
+  {
+   "check": "glass material present (visor / screen / lenses)",
+   "ok": true,
+   "detail": "yes"
+  },
+  {
+   "check": "long thin triangles (PFX-M01: edge > 0.25 L, thin < 0.02)",
+   "ok": true,
+   "detail": "0 (game file 88)"
+  },
+  {
+   "check": "rider hook-ups and weapon mounts present",
+   "ok": true,
+   "detail": "rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear"
+  }
+ ],
+ "passed": true
+}

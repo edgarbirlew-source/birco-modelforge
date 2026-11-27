@@ -854,6 +854,42 @@
    "from": "Models",
    "why": "Replaced by v3 on 2026-11-27: Edgar said the SXS needed to be sportier and bigger. Kept for rollback.",
    "glb": "/models/data/ccc_atv_v2.glb"
+  },
+  {
+   "id": "ccc_dirt_bike_v1",
+   "title": "Trail Dirt Bike v1 (first rider)",
+   "note": "Procedural build recon/bikes/bike_g1.py (rider v1, bikekit.rider), sha256 d8e8eba5...",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v2 on 2026-11-27 (Edgar: the riders and helmets need to be better). Same bike; kept for rollback.",
+   "glb": "/models/data/ccc_dirt_bike_v1.glb"
+  },
+  {
+   "id": "ccc_street_rocket_v1",
+   "title": "Street Rocket v1 (first rider)",
+   "note": "Procedural build recon/bikes/bike_g1.py (rider v1, bikekit.rider), sha256 5205cc91...",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v2 on 2026-11-27 (Edgar: the riders and helmets need to be better). Same bike; kept for rollback.",
+   "glb": "/models/data/ccc_street_rocket_v1.glb"
+  },
+  {
+   "id": "ccc_vtwin_cruiser_v1",
+   "title": "V-Twin Cruiser v1 (first rider)",
+   "note": "Procedural build recon/bikes/bike_g1.py (rider v1, bikekit.rider), sha256 d2fed44e...",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v2 on 2026-11-27 (Edgar: the riders and helmets need to be better). Same bike; kept for rollback.",
+   "glb": "/models/data/ccc_vtwin_cruiser_v1.glb"
+  },
+  {
+   "id": "ccc_trike_v1",
+   "title": "Trike v1 (first rider)",
+   "note": "Procedural build recon/bikes/bike_g1.py (rider v1, bikekit.rider), sha256 479d4b94...",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v2 on 2026-11-27 (Edgar: the riders and helmets need to be better). Same bike; kept for rollback.",
+   "glb": "/models/data/ccc_trike_v1.glb"
   }
  ]
 }

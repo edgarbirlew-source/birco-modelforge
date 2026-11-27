@@ -7,10 +7,10 @@ Needs `pip install bpy scipy`.
 
 | `--bike=` | library id | game slot / file | triangles (body + wheels) |
 |---|---|---|---|
-| `dirt` | `ccc_dirt_bike` Trail Dirt Bike | `50_dirt_bike` / `dirt_bike.glb` | 21,728 + 2 x 2,844 |
-| `sport` | `ccc_street_rocket` Street Rocket | `51_sport_bike` / `sport_bike.glb` | 26,830 + 2,990 + 2,558 |
-| `cruiser` | `ccc_vtwin_cruiser` V-Twin Cruiser | `52_cruiser_bike` / `cruiser.glb` | 29,094 + 3,280 + 3,064 |
-| `trike` | `ccc_trike` Trike | `53_trike` / `trike.glb` | 25,410 + 3,280 + 2 x 2,274 |
+| `dirt` | `ccc_dirt_bike` Trail Dirt Bike | `50_dirt_bike` / `dirt_bike.glb` | 41,136 + 2 x 2,844 |
+| `sport` | `ccc_street_rocket` Street Rocket | `51_sport_bike` / `sport_bike.glb` | 45,106 + 2,990 + 2,558 |
+| `cruiser` | `ccc_vtwin_cruiser` V-Twin Cruiser | `52_cruiser_bike` / `cruiser.glb` | 43,582 + 3,280 + 3,064 |
+| `trike` | `ccc_trike` Trike | `53_trike` / `trike.glb` | 40,210 + 3,280 + 2 x 2,274 |
 
     python3 recon/bikes/bike_g1.py out.glb --bike=dirt [--q=1.0] [--noao]     # deterministic: same code, same bytes
     python3 recon/bikes/check.py out.glb <car-game>/assets/vehicles/dirt_bike.glb checks.json
@@ -32,7 +32,15 @@ rider pose and colours. `check.py` holds the build to the game: axle centres and
   (shrouds, side panels, frame spars, swingarms, cases).
 - Wheels: `tyre` (street, knobby, fat, car), `wire_wheel` (laced, crossed spokes), `cast_wheel` (split spokes), `dish_wheel`
   (trike rear, lug nuts), `disc` + `caliper` (the caliper is a chassis part so it does not spin).
-- `finned_cylinder` for the V-twin, `fork_leg`, `mirror`, `grip`, and `rider` (two-bone arms and legs from the game's pose).
+- `finned_cylinder` for the V-twin, `fork_leg`, `mirror`, `grip`.
+
+## Rider (riderkit.py, v2)
+
+`rider(pose, outfit, helmet, grip)`: the game's pose (hip, knee, foot, shoulder, hand, head). `Sweep` lofts superellipse
+sections along a smooth path (torso, limbs, boots) and cuts raised panels (`patch`) and bands (`ring`) from it; `glove` closes
+four fingers and a thumb round the grip axis; `boot` per outfit; `helmet` per kind (`race`, `mx`, `touring`) from one shell
+function S(azimuth, height), so visor, port lining, goggles and graphics follow the shell. Outfits: `mx`, `leathers`,
+`jeans`, `touring`. Right side built once and mirrored.
 
 ## Game contract
 
