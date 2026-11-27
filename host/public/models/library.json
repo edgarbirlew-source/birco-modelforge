@@ -545,33 +545,37 @@
   },
   {
    "id": "ccc_supercar",
-   "title": "Supercar v10",
-   "date": "2026-11-26",
-   "glb": "data/ccc_supercar_v10.glb",
-   "sha256": "96181e96ce703a4cdf1c98cda305768681476f5d7a3b8863c4eac49572f27489",
-   "thumb": "img/ccc_supercar_v10.jpg",
+   "title": "Supercar v11",
+   "date": "2026-11-27",
+   "glb": "data/ccc_supercar_v11.glb",
+   "sha256": "8df8fa46a60971292dbb969943fa883816a057f171ca5c3c002fd2c6151016ca",
+   "thumb": "img/ccc_supercar_v11.jpg",
    "photos": [
-    "img/ccc_supercar_v10.jpg",
-    "img/ccc_supercar_v10_views.jpg",
-    "img/ccc_supercar_v10_before_after.jpg"
+    "img/ccc_supercar_v11.jpg",
+    "img/ccc_supercar_v11_views.jpg",
+    "img/ccc_supercar_v11_before_after.jpg"
    ],
-   "summary": "The game's supercar cleaned up, same car: same mesh, shape, size, blue paint and paint-shop setup as v8. The earlier paint-everything pass (v7) had turned the headlamps, front intakes, grille, splitter, side sills, rear panel and diffuser blue with dark blotches left in them; those parts are back the way Kathy's design renderings have them (dark intakes and carbon-look trim, headlamps visible). Wheel-arch lips stay paint. Pick a colour in the vehicle viewer to try it: the restored trim is neutral grey, so no old blue shows after a repaint.",
-   "source": "v8 (hyper3d Rodin scan of Kathy's renderings) with recon/supercar_clean/restore_trim.py: every v8 paint face that v6 had as trim goes back to trim (30,790 faces, matched by position, border tidied over neighbours, arch lips kept paint), drawn with a neutral grey copy of the v6 texture (material trim_restored). Mesh, UVs, paint texture and paintHue extras unchanged. Evidence: evidence/supercar_v10.",
+   "summary": "v10 finished properly, same car: same shape, size, wheels and blue. The paint is now one clean, smooth colour with smooth shading (no blotches, no faceted triangles). Small stray patches of blue in the intakes and of black on the body are gone, and the borders between paint and trim follow smooth lines instead of a jagged triangle edge. The glass is clean dark tinted glass instead of a smeared picture of the inside. The headlamps are a clean light shape. Pick a colour in the vehicle viewer to try it.",
+   "source": "v10 with recon/supercar_clean/finish.py (+cut.py): flat untextured paint in v10's median blue with clear coat, flat satin trim, plain tinted glass, headlamp class from bright trim texels; small islands flipped to their surroundings, borders majority-tidied and then cut along a smoothed class field; light Taubin smoothing on paint and glass (capped at 8 mm, borders pinned) and smooth-by-angle normals. Evidence: evidence/supercar_v11.",
    "checks": [
     [
-     "Same car: same mesh and vertex positions as v8 (no reshaping), same size and wheel positions",
+     "Same car: same mesh shape (surface moved at most 8 mm), same size and wheel positions as v10",
      true
     ],
     [
-     "Headlamps, intakes, grille, splitter, sills, rear panel and diffuser restored as trim, not blue paint",
+     "Paint is one smooth continuous colour, no texture blotches or faceted shading",
      true
     ],
     [
-     "Restored trim has no blue in it, so a repaint leaves no old colour on it",
+     "Stray patches removed and paint/trim/glass borders smoothed",
      true
     ],
     [
-     "Owner look review on v10",
+     "Glass is clean tinted panes, no baked picture of the interior",
+     true
+    ],
+    [
+     "Owner look review on v11",
      null
     ],
     [

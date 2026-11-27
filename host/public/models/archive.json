@@ -667,6 +667,15 @@
    "glb": "/models/data/ccc_supercar_v9.glb"
   },
   {
+   "id": "ccc_supercar_v10",
+   "title": "Supercar v10",
+   "note": "v8 with trim restored, recon/supercar_clean/restore_trim.py (PR #257)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-27 by v11: Edgar rated v10 about 6.5 (\"Not very smooth paint. Lots of misses and glass is messed up\"). Kept as a rollback.",
+   "glb": "/models/data/ccc_supercar_v10.glb"
+  },
+  {
    "id": "ccc_supercar_v8",
    "title": "Supercar v8",
    "note": "the game's supercar on 2026-11-26 (AI scan, full paint)",
