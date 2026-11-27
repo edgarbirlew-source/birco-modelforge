@@ -1401,6 +1401,49 @@
    "category": "vehicles"
   },
   {
+   "id": "ccc_hover",
+   "title": "Hover Racer",
+   "date": "2026-11-27",
+   "glb": "data/ccc_hover_v1.glb",
+   "sha256": "3c15ebe2fbdf1fdc7b80efd4757aa134412427f9c9dae625bf4bcb75f41526a4",
+   "thumb": "img/ccc_hover_v1.jpg",
+   "photos": [
+    "img/ccc_hover_v1.jpg",
+    "img/ccc_hover_v1_views.jpg",
+    "img/ccc_hover_v1_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Hover Racer (car-game slot 05_hover_racer), v1 (2026-11-27): a clean ModelForge racing hovercraft to replace the game's parametric body (Edgar: \"Need hovercraft and other vehicles in the model\"). Faceted hull with a crisp rub-rail crease, tumblehome sides and a chamfered deck edge, flat nose face and transom; black rub rail all round; segmented rubber skirt (finger segments every 27 cm); see-through glass canopy with a windscreen hoop, roll hoop and spine, two bucket seats, dash with gauge screen and a yoke inside; engine hump with louvres; side cooling vents; twin ducted thrust fans (painted ducts with bellmouth lips, dark liners, stainless intake guards, seven-blade fans on spinner hubs, motor pods on four stator struts, twin rudders on hinge rods) on painted pylons and a spine; lamp-kit headlamps in the nose face and tail lamps in the transom; two white bow stripes (own material). Game purple by default; the paint shop and colour picker recolour paint_body (hull, hump, ducts, pylons, rudders). Fan blades are their own nodes prop_fan_l / prop_fan_r (the game spins prop_* nodes). Empties: mount_gun_front (bow pad), mount_missiles_rear (hump pad), rider_seat, rider_hand_l/r, thrust_l/r. 4.51 m long (4.4 m hull), 2.35 m wide, 1.64 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/hover/hover_g1.py (shared helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Original design, same footprint as the game's Hover Racer (4.4 x 2.3 m); no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file (recon/atv/render.py); before = the current game file hover.glb, unpainted.",
+   "checks": [
+    [
+     "Size: 4.51 m long over the lamps (hull 4.4 m), 2.35 m wide over the rub rail, 1.64 m tall to the duct tops; the game car is 4.4 x 2.3 m",
+     true
+    ],
+    [
+     "Triangles: 28,316 in this file (game file evidence/hover_game/hover.glb is this file); phone file hover_lo.glb 18,928",
+     true
+    ],
+    [
+     "Separate nodes: prop_fan_l and prop_fan_r each at its duct centre (spin about the fan axis); no node has 'wheel' or 'window' in its name; glass only on the canopy",
+     true
+    ],
+    [
+     "Paint layer: one paint_body material (hull, engine hump, ducts, pylons, rudders); stripes are livery_white; rubber, glass, lamps and mechanicals never take paint",
+     true
+    ],
+    [
+     "Weapon mounts and rider: mount_gun_front on the bow pad, mount_missiles_rear on the hump pad, rider_seat on the left seat",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/hover_game",
+     null
+    ]
+   ],
+   "kind": "hovercraft",
+   "category": "vehicles"
+  },
+  {
    "id": "gt40_g6",
    "title": "GT40 G6 (preview)",
    "date": "2026-11-22",
