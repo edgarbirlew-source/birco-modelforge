@@ -1,5 +1,7 @@
 # Sport ATV for Cross Country Chaos (v1, 2026-11-27): files for the game side
 
+**Superseded 2026-11-27** by the side-by-side in `evidence/sxs_game` (Edgar: it should be a SXS like the logo). Kept for rollback.
+
 Built in ModelForge (recon/atv/atv_g1.py). Not shipped into car-game from here: the game side drops these in and fits the
 weapons. Workbench: https://modelforge-web-production.up.railway.app/workbench/?model=lib:ccc_atv
 
