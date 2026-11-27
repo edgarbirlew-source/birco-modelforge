@@ -552,6 +552,22 @@
    "passes_on": [
     "ccc_monster v8"
    ]
+  },
+  {
+   "id": "L-CR1",
+   "vehicle": "ccc_chevy v2",
+   "date": "2026-11-27",
+   "by": "Edgar",
+   "words": "Not good",
+   "cause": "the rebuild drifted from the car it replaces: the roof ran 0.6 m too far back as a fastback (backlight 14 cm high at y -1.6), the windshield 12 cm high, so the cabin filled the car like a van; the dark rear-quarter flash became a small silver wedge and the full-width grille-bumper face became a small grille in a painted wall. The outline IoU gate still passed (side 0.94) because an area score hides where the cabin sits",
+   "gates": [
+    "recon/sedan/gates.py profile: centreline top line within 8 cm of the reference at every 5 cm station (v2 fails at 14 cm)"
+   ],
+   "build_rule": "measure the roof, windshield, backlight, deck and face heights off the reference file per station before building; keep its liveries and face layout",
+   "caught_on": [
+    "ccc_chevy v2"
+   ],
+   "passes_on": []
   }
  ],
  "still_manual": [

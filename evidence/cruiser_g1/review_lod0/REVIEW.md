@@ -2,7 +2,7 @@
 
 **Verdict: READY**
 
-Recipe `recipes/vehicles/ccc_chevy.json`, type sedan, size L 4.979 x W 2.083 x H 1.678 m (body + wheels).
+Recipe `recipes/vehicles/ccc_chevy.json`, type sedan, size L 4.979 x W 2.082 x H 1.678 m (body + wheels).
 
 | Checklist | Answer | Why |
 |---|---|---|
@@ -46,7 +46,7 @@ Recipe `recipes/vehicles/ccc_chevy.json`, type sedan, size L 4.979 x W 2.083 x H
 | VG17 masters | PASS |
 
 Warnings (do not block):
-- VG04 attached: 6 hidden group(s) (interior, chassis, engine) do not touch the body: interior_steering/interior_trim 31.9 mm, interior_headliner 16.2 mm, interior_seats 95.0 mm, interior_seats 69.6 mm, exhaust 17.1 mm
+- VG04 attached: 6 hidden group(s) (interior, chassis, engine) do not touch the body: interior_steering/interior_trim 30.3 mm, interior_headliner 19.9 mm, interior_seats 95.0 mm, interior_seats 66.5 mm, exhaust 17.1 mm
 
 ![phone views](phone_views.jpg)
 

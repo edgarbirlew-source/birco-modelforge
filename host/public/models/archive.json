@@ -836,6 +836,15 @@
    "from": "Models",
    "why": "Replaced by v3 on 2026-11-27 (same bus with the front snow plow Edgar asked for). Kept for rollback.",
    "glb": "/models/data/ccc_school_bus_v2.glb"
+  },
+  {
+   "id": "ccc_chevy_v2",
+   "title": "Fifties Cruiser v2",
+   "note": "procedural cruiser_g1 build, sha256 92099004..., PR #271",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v3 on 2026-11-27: Edgar said \"Not good\" (cabin too long as a fastback, the game car's quarter flash and full-width grille lost). Kept for rollback.",
+   "glb": "/models/data/ccc_chevy_v2.glb"
   }
  ]
 }
