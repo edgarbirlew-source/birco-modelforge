@@ -31,7 +31,7 @@ def load_library(path):
         if not m.get('glb'):
             continue
         out.append({'id': m['id'], 'kind': KIND.get(m.get('kind'), 'prop'), 'glb': os.path.normpath(os.path.join(base, m['glb'])),
-                    'glb_rel': m['glb'], 'sha256': m.get('sha256'), 'master': bool(m.get('master'))})
+                    'glb_rel': m['glb'], 'sha256': m.get('sha256')})
     return out
 
 
@@ -291,7 +291,7 @@ def main(argv=None):
             rep = {'model_id': m['id'], 'kind': m['kind'], 'verdict': 'FAIL', 'rows': [{'rule': 'GLB', 'check': 'file', 'title': 'GLB matches its library hash', 'verdict': 'FAIL', 'severity': 'block', 'actual': 'sha256 differs from library.json'}]}
         else:
             subprocess.run(['node', os.path.join(HERE, 'flatten_glb.mjs'), m['glb'], flat], check=True, stdout=subprocess.DEVNULL)
-            rep = Q.run(flat, m['kind'], m['id'], mdir, a.rules, width=a.width, master=m.get('master', False))
+            rep = Q.run(flat, m['kind'], m['id'], mdir, a.rules, width=a.width)
             rep['glb_sha256'] = m['sha256'] or sha256(m['glb'])
             if a.ai and res['blocking']:  # AI review only for models this change adds or alters (cost)
                 res['ai'] = ai_review(rep, mdir, a.rules)

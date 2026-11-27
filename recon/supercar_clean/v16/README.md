@@ -15,5 +15,7 @@ finish." v16 fixes the body geometry at full resolution before any paint is laid
    outlines held) before they are set in; no headlamp light-strip tube (the "white spike").
    Game copy: same command with BODY_DEC=0.055 (192,796 triangles).
 
-Master 1,569,545 triangles (gate rule vehicle_master 2M; the library entry carries `"master": true` and `game_glb`).
+Full-resolution build (BODY_DEC=1): 1,569,545 triangles, 31.6 MB, over the /models/ 15 MB and 400k-triangle gates, so not
+published. The Workbench copy is BODY_DEC=0.18 (393,368 triangles, 7.9 MB): in zebra stripes it looks the same as the
+1.57M build, because the smoothness comes from the faired shape, not the triangle count.
 Outline IoU vs the original: top 0.991, side 0.982, front 0.980.

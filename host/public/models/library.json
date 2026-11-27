@@ -548,7 +548,7 @@
    "title": "Supercar v16",
    "date": "2026-11-27",
    "glb": "data/ccc_supercar_v16.glb",
-   "sha256": "5fce972f2f466e9cc1e8c9acad6fd5ccf3bbe7eba6db94f1ff3c86751ec328ee",
+   "sha256": "df7279c31a447cfa5bd87b079cc485bdf8685da596f7add91407d32331306c18",
    "thumb": "img/ccc_supercar_v16.jpg",
    "photos": [
     "img/ccc_supercar_v16.jpg",
@@ -556,8 +556,8 @@
     "img/ccc_supercar_v16_before_after.jpg",
     "img/ccc_supercar_v16_zebra.jpg"
    ],
-   "summary": "The same supercar with the body shape fixed before the paint: a 1.5 million triangle master (game copy 193k) whose panels are faired smooth (ripples up to about 60 cm across removed, creases held), exact circular wheel arches, smooth headlight and tail-light lenses, vent floors and engine cover, and no white spike in the headlights. Zebra-stripe before/after in the photos.",
-   "source": "recon/supercar_clean/v16: v14 full-resolution shell (1.46M triangles), fair16.py (thin-plate fairing, cut-off 0.6 m, curvature pins), post16.py (circular arches), class transfer, build16.py at full resolution (no decimation) with lens/vent/deck relaxing; game copy = same build with BODY_DEC=0.055. Evidence: evidence/supercar_v16.",
+   "summary": "The same supercar with the body shape fixed before the paint: built from the full 1.46 million triangle shell, its panels faired smooth (ripples up to about 60 cm across removed, creases held), exact circular wheel arches, smooth headlight and tail-light lenses, vent floors and engine cover, and no white spike in the headlights. This viewer copy is 393k triangles (the smoothness comes from the faired shape; a 1.57M copy looks the same in zebra stripes); game copy 193k. Zebra-stripe before/after in the photos.",
+   "source": "recon/supercar_clean/v16: v14 full-resolution shell (1.46M triangles), fair16.py (thin-plate fairing, cut-off 0.6 m, curvature pins), post16.py (circular arches), class transfer, build16.py (BODY_DEC=0.18 for this copy; 1.0 gives the 1.57M full-resolution master) with lens/vent/deck relaxing; game copy = same build with BODY_DEC=0.055. Evidence: evidence/supercar_v16.",
    "checks": [
     [
      "Same car: outline vs the original game car 99.1% top, 98.2% side, 98.0% front",
@@ -568,7 +568,7 @@
      true
     ],
     [
-     "Game copy under 200k triangles (192,796)",
+     "Game copy under 200k triangles (192,796, data/ccc_supercar_v16_game.glb)",
      true
     ],
     [
@@ -583,7 +583,6 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "master": true,
    "game_glb": "data/ccc_supercar_v16_game.glb"
   },
   {
