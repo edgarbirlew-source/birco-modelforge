@@ -907,6 +907,279 @@
    "use": "viewer"
   },
   {
+   "id": "ccc_air_jet",
+   "title": "Strike Jet v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_jet_v2.glb",
+   "sha256": "eaf0ae88475b39aa94ab92448177248611b5463d2c2f9827bcf0fff0cf332d81",
+   "thumb": "img/ccc_air_jet_v2.jpg",
+   "photos": [
+    "img/ccc_air_jet_v2.jpg",
+    "img/ccc_air_jet_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Strike Jet (game slot 41) after the finish and detail pass Edgar asked for on 2026-11-27: same airframe, size and colours. The fighter jet, most detail: flap, aileron and leading-edge flap seams on the wings, rudder outlines on both fins, a seat with headrest, rails and ejection handle you can see through the canopy, instrument coaming and HUD glass, canopy sill rail, intakes with a raked lip, black duct and fan face, nozzles with liner, turbine face, flame-holder ring and flap seams, spine access panels, speed-brake and belly bay-door outlines, blade antennas, nose probes, gun port, formation lights, red beacons, white fin-tip lights, seeker windows and bands on the missiles, and wingtip rails with short-range missiles. All of the pass: clear coat on the paint, smoother fuselage and canopy. 20,842 triangles (game budget 60,000). The game still flies v1 (archived as ccc_air_jet_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py, car-game PR #370) from ModelForge blueprint recon/aircraft/bp_jet.json (\"detail\": 1). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
+   "checks": [
+    [
+     "Same airframe size as the game model: 13.766 x 9.012 x 3.035 m (game v1: 13.75 x 8.68 x 3.03 m) ; wider only by the new wingtip missiles",
+     true
+    ],
+    [
+     "Clean mesh (Perceptifx PFX-M01): no stretched triangles, under 1% zero-area",
+     true
+    ],
+    [
+     "Under the game's 60,000-triangle budget (20,842)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still flies v1)",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_air_interceptor",
+   "title": "Razor Interceptor v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_interceptor_v2.glb",
+   "sha256": "8a0dd235767388f3e56fc5512d95f012e47baa161a414c31f9a665fef462f05a",
+   "thumb": "img/ccc_air_interceptor_v2.jpg",
+   "photos": [
+    "img/ccc_air_interceptor_v2.jpg",
+    "img/ccc_air_interceptor_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Razor Interceptor (game slot 47) after the finish and detail pass Edgar asked for on 2026-11-27: same airframe, size and colours. The canard fighter gets the same detail set as the Strike Jet: control-surface seams, rudder outline, seat under a see-through canopy, deeper intakes, detailed nozzle, antennas, probes, beacons, formation lights, missile detail and wingtip rails. All of the pass: clear coat on the paint, smoother fuselage and canopy. 18,896 triangles (game budget 60,000). The game still flies v1 (archived as ccc_air_interceptor_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py, car-game PR #370) from ModelForge blueprint recon/aircraft/bp_interceptor.json (\"detail\": 1). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
+   "checks": [
+    [
+     "Same airframe size as the game model: 14.766 x 9.612 x 3.641 m (game v1: 14.75 x 9.28 x 3.636 m) ; wider only by the new wingtip missiles",
+     true
+    ],
+    [
+     "Clean mesh (Perceptifx PFX-M01): no stretched triangles, under 1% zero-area",
+     true
+    ],
+    [
+     "Under the game's 60,000-triangle budget (18,896)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still flies v1)",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_air_attack",
+   "title": "Hammerhead Attack Jet v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_attack_v2.glb",
+   "sha256": "0a5fa5d11687569aa6544a8ba171bef98a42b61d5e81af3258418c86929f5f53",
+   "thumb": "img/ccc_air_attack_v2.jpg",
+   "photos": [
+    "img/ccc_air_attack_v2.jpg",
+    "img/ccc_air_attack_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Hammerhead Attack Jet (game slot 48) after the finish and detail pass Edgar asked for on 2026-11-27: same airframe, size and colours. Control-surface seams on the straight wing, rudder outlines on the end-plate fins, seat under a see-through canopy, fan faces (spinner and blade ring) in both engine pods, blade antennas, belly beacon. All of the pass: clear coat on the paint, smoother fuselage and canopy. 17,814 triangles (game budget 60,000). The game still flies v1 (archived as ccc_air_attack_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py, car-game PR #370) from ModelForge blueprint recon/aircraft/bp_attack.json (\"detail\": 1). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
+   "checks": [
+    [
+     "Same airframe size as the game model: 15.1 x 15.08 x 3.689 m (game v1: 15.1 x 15.08 x 3.689 m)",
+     true
+    ],
+    [
+     "Clean mesh (Perceptifx PFX-M01): no stretched triangles, under 1% zero-area",
+     true
+    ],
+    [
+     "Under the game's 60,000-triangle budget (17,814)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still flies v1)",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_air_warbird",
+   "title": "Warbird v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_warbird_v2.glb",
+   "sha256": "2a03b2540a95e322d7a3701846c1bb5a14eefec871d9d890f7f64611de1c28fa",
+   "thumb": "img/ccc_air_warbird_v2.jpg",
+   "photos": [
+    "img/ccc_air_warbird_v2.jpg",
+    "img/ccc_air_warbird_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Warbird (game slot 45) after the finish and detail pass Edgar asked for on 2026-11-27: same airframe, size and colours. Aileron, flap, elevator and rudder seams, seat under the bubble canopy, radio mast with an aerial wire to the fin, pitot tube under the left wing, belly beacon. All of the pass: clear coat on the paint, smoother fuselage and canopy. 16,482 triangles (game budget 60,000). The game still flies v1 (archived as ccc_air_warbird_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py, car-game PR #370) from ModelForge blueprint recon/aircraft/bp_warbird.json (\"detail\": 1). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
+   "checks": [
+    [
+     "Same airframe size as the game model: 10.2 x 11.28 x 3.528 m (game v1: 10.2 x 11.28 x 3.528 m)",
+     true
+    ],
+    [
+     "Clean mesh (Perceptifx PFX-M01): no stretched triangles, under 1% zero-area",
+     true
+    ],
+    [
+     "Under the game's 60,000-triangle budget (16,482)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still flies v1)",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_air_biplane",
+   "title": "Barnstormer v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_biplane_v2.glb",
+   "sha256": "59877c098c40beb3600d3cc74519e1fb8c0703ce5d41bda81d00188ca97fcaf9",
+   "thumb": "img/ccc_air_biplane_v2.jpg",
+   "photos": [
+    "img/ccc_air_biplane_v2.jpg",
+    "img/ccc_air_biplane_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Barnstormer (game slot 46) after the finish and detail pass Edgar asked for on 2026-11-27: same airframe, size and colours. Aileron, flap, elevator and rudder seams, pitot tube under the left lower wing, belly beacon. All of the pass: clear coat on the paint, smoother fuselage and canopy. 15,458 triangles (game budget 60,000). The game still flies v1 (archived as ccc_air_biplane_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py, car-game PR #370) from ModelForge blueprint recon/aircraft/bp_biplane.json (\"detail\": 1). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
+   "checks": [
+    [
+     "Same airframe size as the game model: 8.0 x 8.8 x 2.978 m (game v1: 8.0 x 8.8 x 2.978 m)",
+     true
+    ],
+    [
+     "Clean mesh (Perceptifx PFX-M01): no stretched triangles, under 1% zero-area",
+     true
+    ],
+    [
+     "Under the game's 60,000-triangle budget (15,458)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still flies v1)",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_air_drone",
+   "title": "Hornet Drone v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_drone_v2.glb",
+   "sha256": "8b126d91e3d7257c937078a03043b7abd7296927354dc7cb661d5b2fa7a11ac9",
+   "thumb": "img/ccc_air_drone_v2.jpg",
+   "photos": [
+    "img/ccc_air_drone_v2.jpg",
+    "img/ccc_air_drone_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Hornet Drone (game slot 40) after the finish and detail pass Edgar asked for on 2026-11-27: same airframe, size and colours. Status lights under each motor. All of the pass: clear coat on the paint, smoother fuselage and canopy. 15,684 triangles (game budget 60,000). The game still flies v1 (archived as ccc_air_drone_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py, car-game PR #370) from ModelForge blueprint recon/aircraft/bp_drone.json (\"detail\": 1). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
+   "checks": [
+    [
+     "Same airframe size as the game model: 2.524 x 2.524 x 0.642 m (game v1: 2.524 x 2.524 x 0.642 m)",
+     true
+    ],
+    [
+     "Clean mesh (Perceptifx PFX-M01): no stretched triangles, under 1% zero-area",
+     true
+    ],
+    [
+     "Under the game's 60,000-triangle budget (15,684)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still flies v1)",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_air_saucer",
+   "title": "Flying Saucer v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_saucer_v2.glb",
+   "sha256": "05a17aedd4d0884f1900ecd42f295ab449fcfad5a804cdfd228c74cc88f02b8d",
+   "thumb": "img/ccc_air_saucer_v2.jpg",
+   "photos": [
+    "img/ccc_air_saucer_v2.jpg",
+    "img/ccc_air_saucer_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Flying Saucer (game slot 49) after the finish and detail pass Edgar asked for on 2026-11-27: same airframe, size and colours. A ring of glowing portholes round the upper hull. All of the pass: clear coat on the paint, smoother fuselage and canopy. 9,964 triangles (game budget 60,000). The game still flies v1 (archived as ccc_air_saucer_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py, car-game PR #370) from ModelForge blueprint recon/aircraft/bp_saucer.json (\"detail\": 1). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
+   "checks": [
+    [
+     "Same airframe size as the game model: 9.0 x 9.112 x 2.96 m (game v1: 9.0 x 9.112 x 2.96 m)",
+     true
+    ],
+    [
+     "Clean mesh (Perceptifx PFX-M01): no stretched triangles, under 1% zero-area",
+     true
+    ],
+    [
+     "Under the game's 60,000-triangle budget (9,964)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still flies v1)",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
    "id": "gt40_g6",
    "title": "GT40 G6 (preview)",
    "date": "2026-11-22",
