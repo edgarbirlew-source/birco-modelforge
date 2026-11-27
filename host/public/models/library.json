@@ -1922,7 +1922,7 @@
    "title": "Amphibious Racer",
    "date": "2026-11-27",
    "glb": "data/ccc_amphib_v1.glb",
-   "sha256": "3c410a779181c2ce7977f0a4f67c471a3983fd656ba8c37b00a26bfbd55c95d9",
+   "sha256": "302d36157d5ff4394c7688169a552cea4f9f57ef6e8ba741c3c66618d2e25a65",
    "thumb": "img/ccc_amphib_v1.jpg",
    "photos": [
     "img/ccc_amphib_v1.jpg",
@@ -1950,6 +1950,45 @@
     ],
     [
      "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/amphib_game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_crawler",
+   "title": "Mud Crawler",
+   "date": "2026-11-27",
+   "glb": "data/ccc_crawler_v1.glb",
+   "sha256": "74f128f031410933b36c9649e6f12721840371aafd9875376e9bee7d9c4205d6",
+   "thumb": "img/ccc_crawler_v1.jpg",
+   "photos": [
+    "img/ccc_crawler_v1.jpg",
+    "img/ccc_crawler_v1_views.jpg",
+    "img/ccc_crawler_v1_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Mud Crawler (car-game slot 34_mud_crawler), v1 (2026-11-27): a clean ModelForge amphibious crawler to replace the game's parametric body. Crisp slab-sided hull tub between four giant 1.6 m low-pressure lugged tyres, raked bow and stern faces with a front hatch and a rear door, flat mudguard shelves over the tyres with black mud flaps, a squared cab with a raked split windscreen and side and rear glass in black frames, roof rack with slats, a jerry can and a rolled tarp, a four-lamp light bar, snorkel up the right side, steel tube bumpers with tow eyes, rear ladder onto the roof, round lamp-kit headlamps, tail lamps, amber side markers. Expedition sand by default; the paint shop and colour picker recolour paint_body (tub, shelves, cab). Same wheel centres as the game car. Empties: mount_gun_front (front of the rack), mount_missiles_rear (rear of the rack), rider_seat. 4.25 m long over the bumpers (3.84 m tub), 2.82 m wide over the shelves, 2.87 m tall to the snorkel head; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/crawler/crawler_g1.py (helpers recon/sedan/mfgeom.py, recon/kit/vkit.py, lamp kit recon/kit/lampkit.py). Original design, same wheel centres and tyre size as the game's Mud Crawler (axles 2.3 m apart, track 2.0 m, 1.6 m tyres 0.7 m wide); no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file; before = the current game file crawler.glb.",
+   "checks": [
+    [
+     "Size: wheel centres at the game axles (1.15 m either side of the middle, track 2.0 m), 1.6 m tyres; 4.25 m long over the bumpers, 2.82 m wide over the mudguard shelves (game car 3.9 x 2.6 m: the shelves stand out past the tyres)",
+     true
+    ],
+    [
+     "Triangles: 29,416 in this file (game file evidence/crawler_game/crawler.glb); phone file crawler_lo.glb 18,508",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r, wheel_rear_l/r at the axle centres; no other node has 'wheel' or 'window' in its name",
+     true
+    ],
+    [
+     "Paint layer: paint_body on the tub, shelves and cab; glass, rack, bumpers, lamps, tyres never take paint",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/crawler_game",
      null
     ]
    ],

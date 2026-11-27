@@ -257,7 +257,7 @@ NODES = {'root': root}
 for k in ('body', 'chassis'):
     e = bpy.data.objects.new(k, None); G.COLL.objects.link(e); e.parent = root; NODES[k] = e
 HV, HF, HMI = hull()
-put('rub_strake', strake(), 'mech_strake_black'); put('wheel_tunnel_liners', tunnels(), 'mech_liner_black', 'chassis')
+put('rub_strake', strake(), 'mech_strake_black'); put('arch_tunnel_liners', tunnels(), 'mech_liner_black', 'chassis')
 g_, f_ = windscreen(); put('windscreen_glass', g_, 'glass'); put('windscreen_frame', f_, 'chrome')
 se_, pp_, tb_, sc_, sw_, rb_ = cockpit()
 put('seats', se_, 'mech_seat_vinyl', sharp=40); put('seat_piping', pp_, 'mech_seat_piping', sharp=40)
