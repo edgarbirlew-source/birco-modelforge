@@ -957,6 +957,177 @@
    "use": "viewer"
   },
   {
+   "id": "ccc_groovy_van",
+   "title": "Groovy Van",
+   "date": "2026-11-27",
+   "glb": "data/ccc_groovy_van_v2.glb",
+   "sha256": "8ac23d231c97a57cc1372477cac6ed4d61a285cb5a6e38d275c0128abc3a58cc",
+   "thumb": "img/ccc_groovy_van_v2.jpg",
+   "photos": [
+    "img/ccc_groovy_van_v2.jpg",
+    "img/ccc_groovy_van_v2_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Groovy Van (game slot 61_groovy_van), v2 (2026-11-27): a clean ModelForge build of the van the game has now, same identity, size and colours. Crisp boxy sixties panel van: teal lower body, green upper body above a hard belt crease, orange side stripe and orange flowers, see-through windshield and cab windows with seats, dash and steering wheel inside, privacy glass in the rear, real door shut lines and a drip rail, round headlamps, slatted grille, chrome channel bumpers, black rub strip and arch flares, mirrors on arms, rear ladder and hinges, roof rack with a spare tyre, whitewall tyres with dish caps. The paint shop recolours paint_body (teal); the green, stripe and flowers are livery and keep their colours. 5.10 m long, 2.23 m wide, 2.27 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/novelty/groovy_van_g1.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the views photo is the game file (left) against this build (right).",
+   "checks": [
+    [
+     "Size: 5.10 m long, 2.23 m wide, 2.27 m tall; game file 5.10 x 2.24 x 2.25 m",
+     true
+    ],
+    [
+     "Triangles: 87,854 (limit 100,000)",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r and wheel_rear_l/r each at its axle centre; no other node has 'wheel' in its name; glass as its own material",
+     true
+    ],
+    [
+     "Perceptifx model gate run locally: clean mesh (0 zero-area, 0 stretched), paint/glass/tyres separate with 4 wheels, at most 5% of the body unpainted (livery parts are paint_livery_*), glass/tyres/lights never take paint; the look review runs in CI",
+     true
+    ],
+    [
+     "Look not cleared: the style follows a well-known TV/film or brand vehicle (see car-game docs/ASSET_LICENSES.md), flagged REVIEW; no names, logos or marks are used. Edgar reviews rights before any public release.",
+     null
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet. The game keeps its own catalog file until Edgar approves; this is a viewer copy (clear coat), the game copy would drop the clear coat",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "use": "viewer",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_shaggy_dog",
+   "title": "Shaggy Dog Van",
+   "date": "2026-11-27",
+   "glb": "data/ccc_shaggy_dog_v2.glb",
+   "sha256": "fca1dc730a7cba0c118192bdf537ab60d8469483f2e64a1ed723d2c03097e5aa",
+   "thumb": "img/ccc_shaggy_dog_v2.jpg",
+   "photos": [
+    "img/ccc_shaggy_dog_v2.jpg",
+    "img/ccc_shaggy_dog_v2_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Shaggy Dog Van (game slot 65_shaggy_dog_van), v2 (2026-11-27): a clean ModelForge build of the van the game has now, same identity, size and colours. A crisp van body wearing a shaggy dog coat: 2,531 separate fur locks in three tan tones over the body and roof, big black nose on the front with nostrils, mouth and a pink tongue hanging out, floppy dark ears at the windshield pillars, tail up at the back. See-through windshield with seats and dash inside, round headlamps, tail lamps, chrome wheels. The paint shop recolours paint_body (the main tan fur); the darker and lighter fur, nose, tongue and ears are livery and keep their colours. 5.57 m long, 2.27 m wide, 2.49 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/novelty/shaggy_dog_g1.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the views photo is the game file (left) against this build (right).",
+   "checks": [
+    [
+     "Size: 5.57 m long, 2.27 m wide, 2.49 m tall; game file 5.64 x 2.28 x 2.51 m",
+     true
+    ],
+    [
+     "Triangles: 89,604 (limit 100,000)",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r and wheel_rear_l/r each at its axle centre; no other node has 'wheel' in its name; glass as its own material",
+     true
+    ],
+    [
+     "Perceptifx model gate run locally: clean mesh (0 zero-area, 0 stretched), paint/glass/tyres separate with 4 wheels, at most 5% of the body unpainted (livery parts are paint_livery_*), glass/tyres/lights never take paint; the look review runs in CI",
+     true
+    ],
+    [
+     "Look not cleared: the style follows a well-known TV/film or brand vehicle (see car-game docs/ASSET_LICENSES.md), flagged REVIEW; no names, logos or marks are used. Edgar reviews rights before any public release.",
+     null
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet. The game keeps its own catalog file until Edgar approves; this is a viewer copy (clear coat), the game copy would drop the clear coat",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "use": "viewer",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_hot_dog",
+   "title": "Hot Dog Car",
+   "date": "2026-11-27",
+   "glb": "data/ccc_hot_dog_v2.glb",
+   "sha256": "b4a4e06d10ebf6957ccdb0c274ca1c56dd9eef38be5620f1061ed959a4994e30",
+   "thumb": "img/ccc_hot_dog_v2.jpg",
+   "photos": [
+    "img/ccc_hot_dog_v2.jpg",
+    "img/ccc_hot_dog_v2_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Hot Dog Car (game slot 64_hot_dog_car), v2 (2026-11-27): a clean ModelForge build of the car the game has now, same identity, size and colours. Golden bun body with a toasted lower band, rolled lips and a crisp waist line carrying a black rub strip with a chrome cap, a glazed sausage on top with tied ends and a mustard squiggle, see-through wrap windshield and side windows with seats, dash and steering wheel inside, door shut lines and a handle, chrome step, round headlamps, turn and tail lamps, wrap tube bumpers, plate, exhaust and hitch. The paint shop recolours paint_body (the bun); the sausage, toast band and mustard are livery and keep their colours. 6.49 m long, 2.30 m wide, 2.87 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/novelty/hot_dog_g1.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the views photo is the game file (left) against this build (right).",
+   "checks": [
+    [
+     "Size: 6.49 m long, 2.30 m wide, 2.87 m tall; game file 6.45 x 2.23 x 2.86 m",
+     true
+    ],
+    [
+     "Triangles: 86,142 (limit 100,000)",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r and wheel_rear_l/r each at its axle centre; no other node has 'wheel' in its name; glass as its own material",
+     true
+    ],
+    [
+     "Perceptifx model gate run locally: clean mesh (0 zero-area, 0 stretched), paint/glass/tyres separate with 4 wheels, at most 5% of the body unpainted (livery parts are paint_livery_*), glass/tyres/lights never take paint; the look review runs in CI",
+     true
+    ],
+    [
+     "Look not cleared: the style follows a well-known TV/film or brand vehicle (see car-game docs/ASSET_LICENSES.md), flagged REVIEW; no names, logos or marks are used. Edgar reviews rights before any public release.",
+     null
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet. The game keeps its own catalog file until Edgar approves; this is a viewer copy (clear coat), the game copy would drop the clear coat",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "use": "viewer",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_stone_roller",
+   "title": "Stone Age Roller",
+   "date": "2026-11-27",
+   "glb": "data/ccc_stone_roller_v2.glb",
+   "sha256": "f5f1748cb99cf2b059768c8ccc3a58b1007659fd5cde2689d4ef3ed26fdcb73f",
+   "thumb": "img/ccc_stone_roller_v2.jpg",
+   "photos": [
+    "img/ccc_stone_roller_v2.jpg",
+    "img/ccc_stone_roller_v2_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Stone Age Roller (game slot 62_stone_roller), v2 (2026-11-27): a clean ModelForge build of the roller the game has now, same identity, size and colours. Barked logs with furrows, end grain and growth rings, tied with rope lashings; plank floor with a foot opening at the front, chiselled stone bench, branch steering column with a stone steering ring; crooked poles carrying a sagging striped hide canopy with zigzag skirts; two cut-stone rollers (small front, big rear). The paint shop recolours paint_body (the orange hide); stripes, wood, rope and stone keep their colours. 3.85 m long, 2.26 m wide, 2.12 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/novelty/stone_roller_g1.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the views photo is the game file (left) against this build (right).",
+   "checks": [
+    [
+     "Size: 3.85 m long, 2.26 m wide, 2.12 m tall; game file 3.95 m long, 2.2 m wide",
+     true
+    ],
+    [
+     "Triangles: 25,716",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front and wheel_rear (the two stone rollers) each at its axle centre; no other node has 'wheel' in its name; no glass (open cab)",
+     true
+    ],
+    [
+     "Perceptifx model gate run locally as a prop (2 rollers and a wood/stone body, so the 4-wheel car rule does not apply): clean mesh, 0 zero-area, 0 stretched",
+     true
+    ],
+    [
+     "Look not cleared: the style follows a well-known TV/film or brand vehicle (see car-game docs/ASSET_LICENSES.md), flagged REVIEW; no names, logos or marks are used. Edgar reviews rights before any public release.",
+     null
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet. The game keeps stone_roller.glb (slot 62_stone_roller) until Edgar approves",
+     null
+    ]
+   ],
+   "kind": "roller",
+   "category": "vehicles"
+  },
+  {
    "id": "ccc_dirt_bike",
    "title": "Trail Dirt Bike",
    "date": "2026-11-27",
@@ -1412,6 +1583,82 @@
    "kind": "aircraft",
    "category": "vehicles",
    "use": "viewer"
+  },
+  {
+   "id": "ccc_air_heli",
+   "title": "Gunship Helicopter",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_heli_v1.glb",
+   "sha256": "53f7696e46e4c8e11b780ea60b6535a7ca082f60043fff90c469b2e4a7e8b579",
+   "thumb": "img/ccc_air_heli_v1.jpg",
+   "photos": [
+    "img/ccc_air_heli_v1.jpg",
+    "img/ccc_air_heli_v1_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Gunship Helicopter (game slot 42_gunship_heli), library copy v1 (2026-11-27) of the game model Edgar called good: armored attack helicopter, same shape, colours and materials as the game file. 13.6 m long, 10.4 m across the rotor, 3.7 m tall; metres, Y up, nose -Z.",
+   "source": "Imported unchanged from the game file car-game assets/vehicles/heli.glb (Edgar already approved this look in the game); only long thin triangles were split (each long edge cut at its midpoint, no zero-area triangles), so the shape, colours and materials are the same. Script recon/novelty/import_game_air.py. Photos: Cycles renders; the views photo is the game file (left) against this copy (right).",
+   "checks": [
+    [
+     "Size: same as the game file heli.glb (13.62 x 10.44 x 3.68 m)",
+     true
+    ],
+    [
+     "Triangles: 7,352",
+     true
+    ],
+    [
+     "Look unchanged: renders of the game file and this copy differ by 0.3 grey levels on average (out of 255)",
+     true
+    ],
+    [
+     "Long thin triangles (Perceptifx PFX-M01): 0 after the split (game file about 2%)",
+     true
+    ],
+    [
+     "Game copy: the game keeps its own file; this is a library copy for the Workbench, nothing goes to the game",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_air_triangle",
+   "title": "TR-3B Black Triangle",
+   "date": "2026-11-27",
+   "glb": "data/ccc_air_triangle_v1.glb",
+   "sha256": "6f24f6cf33299d974e8341ccceb6307d43fa8edbdffd2dcff9a52c749f00a6d7",
+   "thumb": "img/ccc_air_triangle_v1.jpg",
+   "photos": [
+    "img/ccc_air_triangle_v1.jpg",
+    "img/ccc_air_triangle_v1_views.jpg"
+   ],
+   "summary": "Cross Country Chaos TR-3B Black Triangle (game slot 39_black_triangle), library copy v1 (2026-11-27) of the game model Edgar called great: silent black triangle with a glowing lamp at each corner, same shape, colours and materials as the game file. 11.8 m long, 13.2 m wide, 2.5 m tall; metres, Y up, nose -Z.",
+   "source": "Imported unchanged from the game file car-game assets/vehicles/triangle.glb (Edgar already approved this look in the game); only long thin triangles were split (each long edge cut at its midpoint, no zero-area triangles), so the shape, colours and materials are the same. Script recon/novelty/import_game_air.py. Photos: Cycles renders; the views photo is the game file (left) against this copy (right).",
+   "checks": [
+    [
+     "Size: same as the game file triangle.glb (11.79 x 13.23 x 2.45 m)",
+     true
+    ],
+    [
+     "Triangles: 5,618",
+     true
+    ],
+    [
+     "Look unchanged: renders of the game file and this copy differ by 1.1 grey levels on average (out of 255)",
+     true
+    ],
+    [
+     "Long thin triangles (Perceptifx PFX-M01): 0 after the split (game file about 2%)",
+     true
+    ],
+    [
+     "Game copy: the game keeps its own file; this is a library copy for the Workbench, nothing goes to the game",
+     null
+    ]
+   ],
+   "kind": "aircraft",
+   "category": "vehicles"
   },
   {
    "id": "ccc_speedboat",
