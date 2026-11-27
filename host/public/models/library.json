@@ -1996,6 +1996,84 @@
    "category": "vehicles"
   },
   {
+   "id": "ccc_skyhopper",
+   "title": "Sky Hopper",
+   "date": "2026-11-27",
+   "glb": "data/ccc_skyhopper_v1.glb",
+   "sha256": "f18d4ff71a18b0dcc267ba98d2a426ac8bca878b64bf11078770c83692386904",
+   "thumb": "img/ccc_skyhopper_v1.jpg",
+   "photos": [
+    "img/ccc_skyhopper_v1.jpg",
+    "img/ccc_skyhopper_v1_views.jpg",
+    "img/ccc_skyhopper_v1_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Sky Hopper (car-game flying car), v1 (2026-11-27): a clean ModelForge flying sports coupe to replace the game's parametric body. Low wide body with a crisp shoulder crease, squared rocker step and sharp hood edge, fastback smoked-glass canopy with a painted roof spine over a dark cockpit with two bucket seats, four ducted lift fans carried on twin carbon pylons over the wheels (painted duct rings, wire guards, motor struts, glowing blue duct rims), rect lamp-kit headlamps, full-width red tail light bar, carbon splitter, sills and finned diffuser, five-spoke road wheels with yellow calipers. Game blue by default; the paint shop recolours paint_body (body, roof spine, mirrors, duct rings). Fan rotors are their own nodes (rotor_fan_fl/fr/rl/rr) that the game spins about the up axis. Empties: mount_gun_front (hood), mount_missiles_rear (rear deck), rider_seat. 4.82 m long, 2.69 m wide over the fans, 1.33 m tall to the fan guards; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/skyhopper/skyhopper_g1.py (helpers recon/sedan/mfgeom.py, recon/kit/vkit.py, lamp kit recon/kit/lampkit.py). Original design; no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file; before = the current game file skyhopper.glb.",
+   "checks": [
+    [
+     "Size: 4.82 m long, 2.69 m wide over the fans (1.9 m body), 1.33 m tall; wheel centres 1.45 m either side of the middle, track 1.7 m",
+     true
+    ],
+    [
+     "Triangles: 34,496 in this file (game file evidence/skyhopper_game/skyhopper.glb); phone file skyhopper_lo.glb 21,300",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r, wheel_rear_l/r, rotor_fan_fl/fr/rl/rr; no other node has 'wheel' or 'window' in its name",
+     true
+    ],
+    [
+     "Paint layer: paint_body on the body, roof spine, mirrors and duct rings; glass, carbon, lamps, guards, tyres never take paint",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/skyhopper_game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_triraider",
+   "title": "Tri-Raider",
+   "date": "2026-11-27",
+   "glb": "data/ccc_triraider_v1.glb",
+   "sha256": "e06345ce8abd103e89366b09f96c4d73579b8b72407fb3200399281d7d5a4084",
+   "thumb": "img/ccc_triraider_v1.jpg",
+   "photos": [
+    "img/ccc_triraider_v1.jpg",
+    "img/ccc_triraider_v1_views.jpg",
+    "img/ccc_triraider_v1_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Tri-Raider (car-game slot 44_tri_raider), v1 (2026-11-27): a clean ModelForge land, water and air buggy to replace the game's parametric body. Sealed boat hull with a raked bow, crisp chines and a flat transom, orange hazard stripe; open cockpit with two bucket seats, steering wheel and dash under a tube roll cage with a four-lamp light bar and a raked windscreen; two lift fans set in the front and rear decks (orange ducts, wire guards, black wells); a ducted pusher prop on carbon pylons over the stern with twin rudder vanes; flat-section mudguards on struts over four lugged tyres; front push bar with round headlamps, tail lamps in the transom. Satin black by default; the paint shop recolours paint_body (hull, mudguards); the orange accents stay. Rotor nodes rotor_lift_front / rotor_lift_rear spin about the up axis, prop_rear about the length axis. Empties: mount_gun_front, mount_missiles_rear (roll-cage hoops), rider_seat. 5.29 m long over the push bar and rudders, 2.53 m wide over the mudguards, 2.04 m tall to the prop duct; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/triraider/triraider_g1.py (helpers recon/sedan/mfgeom.py, recon/kit/vkit.py, lamp kit recon/kit/lampkit.py). Original design, same wheel centres and tyre size as the game's Tri-Raider (axles 3.2 m apart, track 2.0 m, 1.0 m tyres 0.45 m wide); no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file; before = the current game file triraider.glb.",
+   "checks": [
+    [
+     "Size: wheel centres at the game axles (1.6 m either side of the middle, track 2.0 m), 1.0 m tyres; 5.29 m long, 2.53 m wide, 2.04 m tall (game car 5.0 x 2.6 m)",
+     true
+    ],
+    [
+     "Triangles: 36,290 in this file (game file evidence/triraider_game/triraider.glb); phone file triraider_lo.glb 21,726",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r, wheel_rear_l/r, rotor_lift_front/rear, prop_rear; no other node has 'wheel' or 'window' in its name",
+     true
+    ],
+    [
+     "Paint layer: paint_body on the hull and mudguards; glass, cage, seats, fans, lamps, tyres never take paint",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/triraider_game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles"
+  },
+  {
    "id": "gt40_g6",
    "title": "GT40 G6 (preview)",
    "date": "2026-11-22",
