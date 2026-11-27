@@ -20,6 +20,7 @@ import mfgeom as G
 from mfgeom import loft, lathe, merge, obj, mat, patch
 import lampkit as LK
 import bikekit as K
+import riderkit as RK
 from bikekit import tube, cyl, cbox, prism, crisp_loft, arc_shell, ellip, n_
 
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
@@ -116,22 +117,28 @@ def common_materials(paint_rgb, metal=0.0, rough=0.28):
     LK.materials(master=False)       # see-through lenses by blended alpha (library + game files)
 
 
-def rider_materials(suit, accent, helmet, helmet_metal=0.3):
-    mat('rider_suit', suit, 0.0, 0.55); mat('rider_armour', accent, 0.0, 0.48)
-    mat('rider_boots', (24, 24, 26), 0.0, 0.5); mat('rider_trim', (30, 30, 32), 0.0, 0.6)
-    mat('helmet_gloss', helmet, helmet_metal, 0.14)
+def rider_materials(suit, accent, helmet, helmet_metal=0.3, graphic=(235, 236, 238), pants=None):
+    mat('rider_suit', suit, 0.0, 0.55); mat('rider_armour', accent, 0.0, 0.48); mat('rider_pants', pants or suit, 0.0, 0.62)
+    mat('rider_boots', (24, 24, 26), 0.0, 0.5); mat('rider_glove', (20, 20, 22), 0.0, 0.58); mat('rider_trim', (30, 30, 32), 0.0, 0.6)
+    mat('rider_liner', (8, 8, 9), 0.0, 0.7)
+    mat('helmet_gloss', helmet, helmet_metal, 0.14); mat('helmet_graphic', graphic, 0.1, 0.2)
     mat('glass_visor', (40, 44, 52), 0.6, 0.04)
     b = G.MATS['glass_visor'].node_tree.nodes['Principled BSDF']; b.inputs['Alpha'].default_value = 0.82
     try: G.MATS['glass_visor'].surface_render_method = 'BLENDED'
     except Exception: pass
 
 
-def put_rider(pose):
-    R = K.rider(pose)
-    for k, m in (('suit', 'rider_suit'), ('armour', 'rider_armour'), ('boots', 'rider_boots'), ('trim', 'rider_trim')):
-        for VF in R[k]: put('rider_' + k if k != 'suit' else 'rider', VF, m, 'rider', sharp=60)
-    for VF in R['helmet']: put('rider_helmet', VF, 'helmet_gloss', 'rider', sharp=60)
-    for VF in R['visor']: put('rider_visor', VF, 'glass_visor', 'rider')
+RIDER_MATS = {'suit': ('rider', 'rider_suit'), 'pants': ('rider_pants', 'rider_pants'), 'accent': ('rider_armour', 'rider_armour'),
+              'glove': ('rider_gloves', 'rider_glove'), 'boots': ('rider_boots', 'rider_boots'), 'trim': ('rider_trim', 'rider_trim'),
+              'chrome': ('rider_buckles', 'chrome'), 'helmet': ('rider_helmet', 'helmet_gloss'), 'graphic': ('rider_helmet_graphic', 'helmet_graphic'),
+              'liner': ('rider_helmet_liner', 'rider_liner'), 'visor': ('rider_visor', 'glass_visor')}
+
+
+def put_rider(pose, outfit, helmet, grip):
+    """rider v2 (recon/bikes/riderkit.py): shaped body, gloves round the grips, real boots, helmet with visor or goggles"""
+    R = RK.rider(pose, outfit, helmet, grip)
+    for k, (node, m) in RIDER_MATS.items():
+        for VF in R[k]: put(node, VF, m, 'rider', sharp=None if k == 'visor' else 50)
 
 
 # ------------------------------------------------------------------ wheels as game nodes
@@ -168,7 +175,7 @@ def build_dirt():
     common_materials((158, 8, 5), 0.0, 0.26)
     mat('plastic_white', (205, 207, 210), 0.0, 0.32); mat('fork_gold', (192, 128, 31), 0.8, 0.25); mat('rim_black', (22, 22, 24), 0.7, 0.3)
     mat('mech_caliper', (60, 62, 66), 0.6, 0.4); mat('mech_number_black', (24, 24, 26), 0.0, 0.5); mat('mech_radiator', (44, 46, 50), 0.6, 0.5)
-    rider_materials((10, 10, 11), (115, 10, 8), (217, 219, 224), 0.2)
+    rider_materials((10, 10, 11), (115, 10, 8), (217, 219, 224), 0.2, graphic=(150, 12, 10))
     ax = np.array([0, FA, RF]) - HEAD; axn = ax / np.linalg.norm(ax)
     # ---- frame: alloy twin spars + cradle, subframe
     def frame(s):
@@ -253,7 +260,7 @@ def build_dirt():
     # ---- wheels: 21-inch front, 18-inch rear, knobblies on black rims, gold hubs, petal-free plain discs
     moto_wheel('wheel_F', np.array([0, FA, RF]), RF, 0.09, 0.27, 'knobby', 'wire', 0.13, (0.05,), 2.6, hub_mat='fork_gold')
     moto_wheel('wheel_R', np.array([0, RA, RR]), RR, 0.12, 0.24, 'knobby', 'wire', 0.11, (0.06,), 3.6, hub_mat='fork_gold')
-    put_rider(dict(hip=(0.14, -0.14, 1.07), knee=(0.19, 0.20, 0.98), foot=(0.17, -0.04, 0.42), shoulder=(0.18, 0.18, 1.46), hand=(0.36, 0.44, 1.20), head=(0, 0.28, 1.66)))
+    put_rider(dict(hip=(0.14, -0.14, 1.07), knee=(0.19, 0.20, 0.98), foot=(0.17, -0.04, 0.42), shoulder=(0.18, 0.18, 1.46), hand=(0.36, 0.44, 1.20), head=(0, 0.28, 1.66)), 'mx', 'mx', (0.12, -0.025, 0.013))
     empty('rider_seat', (0, -0.14, 1.01), 'rider hip point on the seat top'); hand = lambda s: (s * 0.36, hb[1] - 0.065, hb[2] + 0.05)
     empty('rider_hand_l', hand(-1), 'left grip'); empty('rider_hand_r', hand(1), 'right grip')
     empty('rider_foot_l', (-0.19, -0.04, 0.42), 'left footpeg'); empty('rider_foot_r', (0.19, -0.04, 0.42), 'right footpeg')
@@ -275,7 +282,7 @@ def build_sport():
     try: G.MATS['glass_screen'].surface_render_method = 'BLENDED'
     except Exception: pass
     mat('led_drl', (240, 246, 255), 0.0, 0.2, emit=(220, 235, 255), estr=1.0)
-    rider_materials((8, 8, 9), (8, 26, 115), (5, 26, 140), 0.3)
+    rider_materials((8, 8, 9), (8, 26, 115), (5, 26, 140), 0.3, graphic=(232, 234, 238))
     ax = np.array([0, FA, RF]) - HEAD; axn = ax / np.linalg.norm(ax)
     # ---- frame: twin alloy spars (crisp plates) and banana swingarm
     def frame(s):
@@ -355,7 +362,7 @@ def build_sport():
     put('drive_chain', ch, 'mech_chain', 'chassis'); put('sprockets', sp, 'mech_gunmetal', 'chassis')
     moto_wheel('wheel_F', np.array([0, FA, RF]), RF, 0.12, 0.216, 'street', 'cast', 0.155, (0.07, -0.07), 2.5)
     moto_wheel('wheel_R', np.array([0, RA, RR]), RR, 0.19, 0.216, 'street', 'cast', 0.11, (-0.06,), 3.7)
-    put_rider(dict(hip=(0.13, -0.30, 1.02), knee=(0.20, 0.02, 0.78), foot=(0.17, -0.30, 0.47), shoulder=(0.17, 0.12, 1.28), hand=(0.24, 0.32, 0.92), head=(0, 0.30, 1.36)))
+    put_rider(dict(hip=(0.13, -0.30, 1.02), knee=(0.20, 0.02, 0.78), foot=(0.17, -0.30, 0.47), shoulder=(0.17, 0.12, 1.28), hand=(0.24, 0.32, 0.92), head=(0, 0.30, 1.36)), 'leathers', 'race', (0.12, -0.05, -0.02))
     empty('rider_seat', (0, -0.30, 0.975), 'rider hip point on the seat'); hand = lambda s: (s * 0.24, 0.32, 0.92)
     empty('rider_hand_l', hand(-1), 'left grip'); empty('rider_hand_r', hand(1), 'right grip')
     empty('rider_foot_l', (-0.20, -0.30, 0.44), 'left footpeg'); empty('rider_foot_r', (0.20, -0.30, 0.44), 'right footpeg')
@@ -426,7 +433,7 @@ def build_cruiser():
     common_materials((17, 17, 20), 0.7, 0.18)
     mat('pinstripe_gold', (196, 150, 48), 0.9, 0.3); mat('rim_black', (230, 232, 236), 1.0, 0.12)      # chrome rims
     mat('mech_caliper', (60, 62, 66), 0.6, 0.4); mat('mech_belt', (26, 26, 28), 0.0, 0.7); mat('mech_leather_bag', (44, 30, 22), 0.0, 0.6)
-    rider_materials((9, 8, 8), (16, 25, 52), (4, 4, 5), 0.3)
+    rider_materials((9, 8, 8), (16, 25, 52), (4, 4, 5), 0.3, graphic=(176, 138, 52), pants=(34, 48, 82))
     # ---- frame: gloss black tubes, chrome shocks
     def frame(s):
         put('frame', tube([HEAD + [s * 0.03, 0, -0.10], [s * 0.07, 0.40, 0.42], [s * 0.10, 0.25, 0.20], [s * 0.10, -0.16, 0.21], PIV + [s * 0.10, 0, -0.02]],
@@ -481,7 +488,7 @@ def build_cruiser():
     moto_wheel('wheel_R', np.array([0, RA, RR]), RR, 0.20, 0.215, 'fat', 'wire', 0.13, (0.08,), 3.6, hub_mat='polished_alu', spoke_mat='chrome')
     e = np.array(bar(1)[-1])
     put_rider(dict(hip=(0.15, -0.26, 0.82), knee=(0.20, 0.20, 0.88), foot=(0.20, 0.40, 0.31), shoulder=(0.20, -0.20, 1.36), hand=tuple(e - [0.04, 0.0, 0.0]),
-                   head=(0, -0.14, 1.58)))
+                   head=(0, -0.14, 1.58)), 'jeans', 'touring', (0.12, -0.02, 0.01))
     empty('rider_seat', (0, -0.26, 0.81), 'rider hip point on the seat')
     empty('rider_hand_l', tuple(e * [-1, 1, 1] + [0.04, 0, 0]), 'left grip'); empty('rider_hand_r', tuple(e - [0.04, 0, 0]), 'right grip')
     empty('rider_foot_l', (-0.24, 0.40, 0.30), 'left floorboard'); empty('rider_foot_r', (0.24, 0.40, 0.30), 'right floorboard')
@@ -498,7 +505,7 @@ def build_trike():
     common_materials((92, 4, 8), 0.7, 0.16)
     mat('pinstripe_gold', (196, 150, 48), 0.9, 0.3); mat('rim_black', (230, 232, 236), 1.0, 0.12)
     mat('mech_caliper', (60, 62, 66), 0.6, 0.4); mat('mech_tub_black', (30, 30, 32), 0.2, 0.5)
-    rider_materials((9, 8, 8), (90, 6, 9), (92, 4, 8), 0.6)
+    rider_materials((9, 8, 8), (90, 6, 9), (92, 4, 8), 0.6, graphic=(14, 14, 16))
     def frame(s):
         put('frame', tube([HEAD + [s * 0.03, 0, -0.10], [s * 0.08, 0.52, 0.40], [s * 0.12, 0.30, 0.22], [s * 0.18, -0.30, 0.26]], 0.024, bend=0.07), 'mech_frame_black', 'chassis')
         put('floorboards', cbox([s * 0.20, 0.56, 0.27], (0.13, 0.27, 0.022), 0.006), 'mech_plastic_black', 'chassis', sharp=35)
@@ -547,7 +554,7 @@ def build_trike():
         moto_wheel(nm, np.array([s * TR / 2, RA, RR]), RR, 0.26, 0.20, 'car', s, hub_mat='chrome', rim_mat='rim_black')
     e = np.array(bar(1)[-1])
     put_rider(dict(hip=(0.15, -0.20, 0.86), knee=(0.20, 0.30, 0.90), foot=(0.20, 0.56, 0.29), shoulder=(0.20, -0.14, 1.40), hand=tuple(e - [0.04, 0.0, 0.0]),
-                   head=(0, -0.08, 1.62)))
+                   head=(0, -0.08, 1.62)), 'touring', 'touring', (0.12, -0.02, 0.01))
     empty('rider_seat', (0, -0.20, 0.84), 'rider hip point on the seat')
     empty('rider_hand_l', tuple(e * [-1, 1, 1] + [0.04, 0, 0]), 'left grip'); empty('rider_hand_r', tuple(e - [0.04, 0, 0]), 'right grip')
     empty('rider_foot_l', (-0.20, 0.56, 0.28), 'left floorboard'); empty('rider_foot_r', (0.20, 0.56, 0.28), 'right floorboard')
