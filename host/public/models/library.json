@@ -1918,6 +1918,45 @@
    "category": "vehicles"
   },
   {
+   "id": "ccc_amphib",
+   "title": "Amphibious Racer",
+   "date": "2026-11-27",
+   "glb": "data/ccc_amphib_v1.glb",
+   "sha256": "3c410a779181c2ce7977f0a4f67c471a3983fd656ba8c37b00a26bfbd55c95d9",
+   "thumb": "img/ccc_amphib_v1.jpg",
+   "photos": [
+    "img/ccc_amphib_v1.jpg",
+    "img/ccc_amphib_v1_views.jpg",
+    "img/ccc_amphib_v1_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Amphibious Racer (car-game slot 17_amphibious_racer), v1 (2026-11-27): a clean ModelForge amphibious sports car to replace the game's parametric body. Boat hull with a V bottom, hard chines and bow rocker, a crisp hull crease carrying a black rubbing strake, tall squared wheel arches over black-lined wheel tunnels, flat raked bow face and transom; open cockpit behind a wrap-round chrome-framed windscreen, two white boat-vinyl seats with teal piping, dash with gauge screen and steering wheel, chrome roll bar, louvred rear deck, stern light pole, red and green nav lamps, lamp-kit headlamps and tail lamps, bronze three-blade stern screw (prop_screw, spins in the game) with a rudder, five-spoke silver wheels on road tyres. Two-tone like the game car: teal paint_body over a yellow lower hull (paint_livery_yellow: a livery colour the paint shop keeps). Same wheel centres as the game car. Empties: mount_gun_front, mount_missiles_rear, rider_seat, rider_hand_l/r. 4.66 m long over the screw and rudder (4.4 m hull), 2.03 m wide over the strakes, 1.56 m tall to the stern light; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/amphib/amphib_g1.py (helpers recon/sedan/mfgeom.py, recon/kit/vkit.py, lamp kit recon/kit/lampkit.py). Original design, same footprint and axles as the game's Amphibious Racer (4.4 x 1.95 m, axles 2.45 m apart, 0.34 m tyres); no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file; before = the current game file amphibious.glb, unpainted.",
+   "checks": [
+    [
+     "Size: hull 4.4 m long, 1.95 m wide at the body (2.03 m over the strakes), wheel centres at the game axles (front 1.15 m, rear 1.30 m from the middle, track 1.66 m)",
+     true
+    ],
+    [
+     "Triangles: 22,180 in this file (game file evidence/amphib_game/amphibious.glb); phone file amphibious_lo.glb 13,332",
+     true
+    ],
+    [
+     "Separate nodes: wheel_front_l/r, wheel_rear_l/r at the axle centres; prop_screw at the stern; no other node has 'wheel' or 'window' in its name; glass only on the windscreen",
+     true
+    ],
+    [
+     "Paint layer: paint_body on the upper hull; lower hull paint_livery_yellow (kept by the paint shop like the police livery); strake, chrome, glass, lamps, tyres never take paint",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos yet; waits on Edgar's OK. Files ready in evidence/amphib_game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles"
+  },
+  {
    "id": "gt40_g6",
    "title": "GT40 G6 (preview)",
    "date": "2026-11-22",
