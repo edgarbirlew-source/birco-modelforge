@@ -917,6 +917,15 @@
    "why": "Replaced by v2 on 2026-11-27: curved limbs and detailed trunks. Kept for rollback.",
    "glb": "/models/data/scn_trees_v1.glb",
    "from": "Models"
+  },
+  {
+   "id": "ccc_skyhopper_v1",
+   "title": "Sky Hopper v1",
+   "note": "First Sky Hopper, recon/skyhopper/skyhopper_g1.py, PR #276",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v2 on 2026-11-27: Edgar said it needed more detail. Kept for rollback.",
+   "glb": "/models/data/ccc_skyhopper_v1.glb"
   }
  ]
 }
