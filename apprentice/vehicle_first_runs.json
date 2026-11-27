@@ -85,9 +85,31 @@
     "VG19: amber park lamps only 2.8 cm deep (need 4 cm); real defect, fixed by standing them 3.6 cm proud"
    ],
    "notes": "Run 2: self-review READY (all applicable gates pass). Pass counts for run 1 were not saved."
+  },
+  {
+   "vehicle": "ccc_fastback70",
+   "glb": "recon/pony_v2/pony_g1.py --car=fastback70 run 1 (not kept; run 3 = host/public/models/data/ccc_fastback70_v2.glb)",
+   "built_by": "thread 'Build the special muscle and pony cars' (2026-11-27)",
+   "gated": "2026-11-27 21:50 UTC",
+   "rules_commit_when_gated": "619caf5",
+   "rules_frozen_at": "619caf5 (VG01-VG22, unchanged)",
+   "first_run_all": "FAIL",
+   "failed": [
+    "VG19 lamp_build",
+    "VG21 finish"
+   ],
+   "passed": null,
+   "gates": null,
+   "warnings": [],
+   "evidence": "evidence/pony_v2/fastback70/README.md",
+   "what_the_failures_were": [
+    "VG19: side marker lamps were flat lenses with nothing behind them (real defect, rebuilt with the lamp kit: bezel, reflector, bulb, see-through lens); run 2: the amber sport lamps in the grille were 3.6 cm deep (need 4 cm), real defect, stood out further",
+    "VG21: matte black hood panel colour 34/255 is a crushed black (under 0.02 linear); real defect, raised to 46/255"
+   ],
+   "notes": "Run 3: self-review READY. Perceptifx PFX-M04 then failed (front 10-18% unpainted: chin spoiler and sport slats in satin black); chin spoiler dropped (the game car has none), slats and shaker given mech_ materials (accessory / engine parts, not body panels), hood panel and stripes paint_livery_black (kept by the game paint shop)."
   }
  ],
- "first_run_pass_rate": "0/1 (monster truck: 5 review gates failed; 4 of the 5 failures are real defects, 1 partly a false alarm); muscle coupe: run 1 failed 2 gates (both real defects), run 2 READY",
+ "first_run_pass_rate": "0/1 (monster truck: 5 review gates failed; 4 of the 5 failures are real defects, 1 partly a false alarm); muscle coupe: run 1 failed 2 gates (both real defects), run 2 READY; '70 fastback: run 1 failed 2 gates (both real defects), run 3 READY",
  "rule_versions": [
   {
    "date": "2026-11-26",

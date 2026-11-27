@@ -961,6 +961,53 @@
    "use": "viewer"
   },
   {
+   "id": "ccc_fastback70",
+   "title": "'70 Fastback",
+   "date": "2026-11-27",
+   "glb": "data/ccc_fastback70_v2.glb",
+   "sha256": "5038bc98106021c651573d18d108f95e8159da383cef4b7339cfb035e595b470",
+   "thumb": "img/ccc_fastback70_v2.jpg",
+   "photos": [
+    "img/ccc_fastback70_v2.jpg",
+    "img/ccc_fastback70_v2_views.jpg"
+   ],
+   "summary": "Cross Country Chaos '70 Fastback (Edgar's favourite, game slot 70_fastback_70), v2 (2026-11-27): a clean procedural ModelForge build of the game's pony fastback, same identity, size, wheel positions and orange paint. Crisp lines: long flat hood with crisp edges, a hard body crease the whole length of the side, a hip over the rear wheel, tight nose and tail turn-overs. Real parts: a grille recessed 10 cm into the nose with the two round see-through headlamps in its outer ends and two amber sport lamps inboard, chrome lip ring, shaker scoop standing through the hood on a black flange, matte black hood panel and side stripes, hood pins, sport slats over the fastback backlight, chrome blade bumpers, black chin spoiler, three tall tail lamps a side on a recessed black panel with reverse lamps and the centre fuel cap, side marker lamps, twin exhaust tips, door and quarter glass in black surrounds with bright reveals, body-colour racing mirrors, dark five-slot wheels with brake discs and calipers, and an interior (buckets, bench, console, dash, wheel). No badges. Orange by default; the paint shop recolours the body. The game still uses its current file until Edgar approves.",
+   "source": "Procedural Blender build recon/pony_v2/pony_g1.py --car=fastback70 (forked from recon/coupe/coupe_g1.py; shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's file (car-game assets/vehicles/fastback70.glb): wheel centres, tyre size, length, width, roof, windshield and backlight positions. No scan, no textures, no photo pixels, no badges. Ambient occlusion baked to vertex colour. Evidence: evidence/pony_v2/fastback70.",
+   "checks": [
+    [
+     "Size and stance: wheel centres within 1 mm of the game car; overall 4.907 x 1.842 x 1.292 m against the game file 4.885 x 1.852 x 1.285 m (within 2.2 cm)",
+     true
+    ],
+    [
+     "Outline against the game car it replaces (not a photo test): side 0.958, front 0.958, top 0.987 (gate 0.90)",
+     true
+    ],
+    [
+     "Smooth paint skin: no fold over 20 degrees away from the declared crisp lines (master and game file: 0)",
+     true
+    ],
+    [
+     "Overlap and orphan tests pass on master and game file (engine/fuse/integrity_seams_pony.json)",
+     true
+    ],
+    [
+     "First-run self-review READY (VG01-VG22): see-through lamps with depth, grille depth, clear-coated paint, crisp body crease, interior",
+     true
+    ],
+    [
+     "Triangles: game file LOD0 96k (--q=0.6 --qbody=0.7, under 100k); master 175k for the Workbench",
+     true
+    ],
+    [
+     "Game copy: the game still uses its current fastback70.glb (MF-PONY2) until Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
    "id": "ccc_groovy_van",
    "title": "Groovy Van",
    "date": "2026-11-27",
