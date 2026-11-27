@@ -90,6 +90,26 @@ core cone shows if seen up close (only used past 50 m); the leaf texture in Mode
 (the Perceptifx blotchy-texture rule measured the raw clump at 0.102 against a 0.08 limit), the game preview still uses its
 own atlas.
 
+### Rocks v2 and trees v2 (2026-11-27)
+
+Edgar on the v1 rocks (Edit with instructions, problem report 20261127T231110Z-9c470b): "This need more polygons so they don't
+look so computer generated". recon/scenery/scn_rocks_g2.py rebuilds the rock kit as smooth, dense, irregular stone:
+
+- Shape: a warped noise boulder with 5 to 12 fracture planes cut in, edges worn round (real rock breaks along planes).
+- Surface: fine grain bump, small weathering pits, a few crack lines, sandstone bedding grooves.
+- Colour per vertex, smooth shaded: mineral bands and grain, darker crevices and cracks, sun-bleached tops, contact shadow at the
+  foot, lichen flecks; snow and moss follow the up-facing surfaces with a ragged edge.
+- New pebble scatter for small sizes; cluster now has five stones of different sizes.
+- LODs with the same outline: 20,480 triangles (detail) / 1,280 (game near) / 320 (game far). The finish row uses 5,120 per rock so
+  the kit stays under the 200k Perceptifx limit (197,600).
+
+Trees v2 (scn_g1.py, near version only): limbs are smooth curved branches that grow out of the trunk instead of straight
+sticks, trunks have a root flare, bark furrows and 14 sides. Near version 2,658 triangles per broadleaf tree (was 940-1,142);
+far versions unchanged. Roadside pieces are man-made (poles, rails, signs) so their flat faces are correct and were left as is.
+
+v1 files stay in the archive (scn_rocks_v1, scn_trees_v1). Shots: evidence/scenery_g2 (close1 vs close1_v1_before, lods,
+trees_close2 vs trees_close_v1_before). The car-game preview still uses v1 until Edgar approves the look.
+
 ## 4. Owner decisions
 
 - Look review of the three kits in the Workbench, then whether the preview goes into the game for everyone.
