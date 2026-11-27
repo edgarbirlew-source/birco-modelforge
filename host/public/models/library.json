@@ -2003,23 +2003,23 @@
    "id": "ccc_skyhopper",
    "title": "Sky Hopper",
    "date": "2026-11-27",
-   "glb": "data/ccc_skyhopper_v1.glb",
-   "sha256": "f18d4ff71a18b0dcc267ba98d2a426ac8bca878b64bf11078770c83692386904",
-   "thumb": "img/ccc_skyhopper_v1.jpg",
+   "glb": "data/ccc_skyhopper_v2.glb",
+   "sha256": "02f7fef248933c8bde1724be3c144f6aa0861aea8168e85cfa853600990bfd7a",
+   "thumb": "img/ccc_skyhopper_v2.jpg",
    "photos": [
-    "img/ccc_skyhopper_v1.jpg",
-    "img/ccc_skyhopper_v1_views.jpg",
-    "img/ccc_skyhopper_v1_before_after.jpg"
+    "img/ccc_skyhopper_v2.jpg",
+    "img/ccc_skyhopper_v2_views.jpg",
+    "img/ccc_skyhopper_v2_before_after.jpg"
    ],
-   "summary": "Cross Country Chaos Sky Hopper (car-game flying car), v1 (2026-11-27): a clean ModelForge flying sports coupe to replace the game's parametric body. Low wide body with a crisp shoulder crease, squared rocker step and sharp hood edge, fastback smoked-glass canopy with a painted roof spine over a dark cockpit with two bucket seats, four ducted lift fans carried on twin carbon pylons over the wheels (painted duct rings, wire guards, motor struts, glowing blue duct rims), rect lamp-kit headlamps, full-width red tail light bar, carbon splitter, sills and finned diffuser, five-spoke road wheels with yellow calipers. Game blue by default; the paint shop recolours paint_body (body, roof spine, mirrors, duct rings). Fan rotors are their own nodes (rotor_fan_fl/fr/rl/rr) that the game spins about the up axis. Empties: mount_gun_front (hood), mount_missiles_rear (rear deck), rider_seat. 4.82 m long, 2.69 m wide over the fans, 1.33 m tall to the fan guards; metres, Y up, nose -Z.",
-   "source": "Procedural Blender build recon/skyhopper/skyhopper_g1.py (helpers recon/sedan/mfgeom.py, recon/kit/vkit.py, lamp kit recon/kit/lampkit.py). Original design; no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file; before = the current game file skyhopper.glb.",
+   "summary": "Cross Country Chaos Sky Hopper (car-game flying car), v2 (2026-11-27, detail pass after Edgar said v1 needed more detail): a clean ModelForge flying sports coupe. Denser body and canopy curves; panel gaps cast onto the body (doors with a raked rear edge, hood, engine lid, fuel flap), chrome door handles; louvres on the hood, front fenders and engine lid, slatted quarter intakes and front intakes, centre grille slot, front canards; bigger three-cell headlamps in black pods with L-shaped DRL strips, C-shaped red tail light tubes, reverse bars, full-width tail bar, amber and red side markers; full cockpit under the smoked canopy (bolstered bucket seats with inserts, console, dash with two lit screens, yoke, roll hoop) and a black canopy frame; four ducted lift fans with nine blades, stator vanes, top and bottom guards, bright collars and glowing rims on twin carbon pylons; ten-spoke wheels with brake discs and yellow calipers; carbon splitter, sills and finned diffuser. Game blue by default; the paint shop recolours paint_body. Fan rotors rotor_fan_fl/fr/rl/rr spin about the up axis. Empties: mount_gun_front (hood), mount_missiles_rear (rear deck), rider_seat. 4.82 m long, 2.70 m wide over the fans, 1.33 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/skyhopper/skyhopper_g2.py (helpers recon/sedan/mfgeom.py, recon/kit/vkit.py, lamp kit recon/kit/lampkit.py; panel gaps and vents are ray-cast onto the body). Original design; no scan, no reference vehicle, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Rebuild is byte-identical. Photos: Cycles renders of this file; before = the current game file skyhopper.glb. v1 archived as ccc_skyhopper_v1.",
    "checks": [
     [
-     "Size: 4.82 m long, 2.69 m wide over the fans (1.9 m body), 1.33 m tall; wheel centres 1.45 m either side of the middle, track 1.7 m",
+     "Size: 4.82 m long, 2.70 m wide over the fans (1.9 m body), 1.33 m tall; wheel centres 1.45 m either side of the middle, track 1.7 m (unchanged from v1)",
      true
     ],
     [
-     "Triangles: 34,496 in this file (game file evidence/skyhopper_game/skyhopper.glb); phone file skyhopper_lo.glb 21,300",
+     "Triangles: 69,016 in this file (under the 100k LOD0 limit); lighter game file skyhopper_lo.glb 35,846 (--q=0.35)",
      true
     ],
     [
