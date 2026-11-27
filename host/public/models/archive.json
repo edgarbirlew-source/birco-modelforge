@@ -703,6 +703,15 @@
    "glb": "/models/data/ccc_supercar_v13.glb"
   },
   {
+   "id": "ccc_supercar_v14",
+   "title": "Supercar v14",
+   "note": "clean rebuild traced to the original, recon/supercar_clean/v14 (PR #261)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-27 by v15, which fixes v14's weak spots (headlights, front intakes and splitter, diffuser and exhausts, arch lips, tail lights) and brings the outline to 98%+. Kept as a rollback.",
+   "glb": "/models/data/ccc_supercar_v14.glb"
+  },
+  {
    "id": "ccc_supercar_v8",
    "title": "Supercar v8",
    "note": "the game's supercar on 2026-11-26 (AI scan, full paint)",
