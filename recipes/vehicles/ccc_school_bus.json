@@ -5,12 +5,13 @@
  "type": "bus",
  "builder": {
   "cmd": "python3 recon/bus/bus_g1.py OUT.glb",
-  "game_lod": "python3 recon/bus/bus_g1.py OUT.glb (95,910 triangles: the master is already under 100k; --q=0.8 for a lighter copy)",
-  "_note": "v2 2026-11-27: procedural rebuild of the game bus, same size and wheel centres."
+  "game_lod": "python3 recon/bus/bus_g1.py OUT.glb (98,320 triangles with the plow: the master is already under 100k); game Low: --q=0.6 (68,567)",
+  "_note": "v2 2026-11-27: procedural rebuild of the game bus, same size and wheel centres. v3 2026-11-27: adds the front snow plow (--noplow builds v2)."
  },
  "spec": {
   "_source": "The game's current file ccc_school_bus.glb (cleaned AI scan, 2026-11-25): overall size and wheel centres; nose +y, up +z, metres",
-  "length": 10.492,
+  "length": 11.303,
+  "_length_note": "v3 (2026-11-27): 11.303 m overall with the snow plow Edgar asked for (blade 0.81 m ahead of the bumper); the bus body is still 10.49 m",
   "width": 3.243,
   "height": 3.789,
   "wheel_centres": {
@@ -60,8 +61,14 @@
   {
    "version": "v2",
    "glb": "host/public/models/data/ccc_school_bus_v2.glb",
-   "review": "procedural rebuild (recon/bus/bus_g1.py); self-review 18/20, known: VG12 proportions = the game bus's own wheelbase and width (kept as the game has it), VG06 10% (side looks cross the open cabin and leave through the far window). Waiting for Edgar's look review; not in the game.",
+   "review": "procedural rebuild (recon/bus/bus_g1.py); self-review 18/20, known: VG12 proportions = the game bus's own wheelbase and width (kept as the game has it), VG06 10% (side looks cross the open cabin and leave through the far window). Edgar 2026-11-27: \"Bus is perfect\".",
    "lessons": []
+  },
+  {
+   "version": "v3",
+   "glb": "host/public/models/data/ccc_school_bus_v3.glb",
+   "review": "v2 + front snow plow (Edgar 2026-11-27: \"put a snow plow on the front\"); self-review 18/20, same two known notes as v2; 98,320 triangles; game Low: --q=0.6 (68,567). Shipped to car-game.",
+   "lessons": ["A bolt-on that adds length (plow) changes the overall size: update spec length and the game's L so the bus is not shrunk to fit the old length."]
   }
  ]
 }

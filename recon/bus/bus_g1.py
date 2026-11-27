@@ -16,7 +16,8 @@
 #              steel wheels with rear duals.
 #
 # Blender axes: +Y = nose, +Z = up, X = right. Exported Y-up (nose -Z), same frame as the game file.
-# usage: python3 bus_g1.py out.glb [--q=1.0] [--noao]       (--q: sampling density; the game LOD uses smaller values)
+# usage: python3 bus_g1.py out.glb [--q=1.0] [--noao] [--noplow]   (--q: sampling density; the game LOD uses smaller values;
+#        --noplow: v2 without the v3 snow plow)
 import sys, os, math, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'sedan'))
@@ -33,6 +34,7 @@ AO = '--noao' not in ARGS
 Q = 1.0
 _qa = [a for a in ARGS if a.startswith('--q=')]
 if _qa: Q = float(_qa[0][4:])
+PLOW = '--noplow' not in ARGS              # v3 (2026-11-27): snow plow on the front; --noplow builds v2
 
 # ------------------------------------------------------------------ SPEC (metres), measured from the game bus
 S = dict(
@@ -87,6 +89,9 @@ mat('interior_ceiling', (226, 222, 210), 0.0, 0.7)
 mat('interior_panel', (200, 198, 188), 0.0, 0.6)
 mat('interior_dash', (46, 46, 48), 0.0, 0.6)
 mat('interior_metal', (170, 172, 176), 0.8, 0.35)
+mat('mech_plow_black', (46, 46, 48), 0.2, 0.4)              # powder-coated plow blade, frame and ram
+mat('mech_plow_steel', (165, 168, 172), 0.85, 0.35)         # bolted cutting edge
+mat('mech_marker_orange', (240, 110, 20), 0.0, 0.35)         # blade-end markers
 LK.materials(master=False)   # see-through lenses by blended alpha (the game does not load transmission)
 
 YR, YF, RE, XS = S['YR'], S['YF'], S['RE'], S['XS']
@@ -672,6 +677,78 @@ def build_bumper_front():
     return (V, F), merge(*brk)
 
 
+# ------------------------------------------------------------------ snow plow (v3, Edgar 2026-11-27: "put a snow plow on the front")
+def plow_profile(yb, n):
+    """moldboard face in (y, z): cutting edge at the bottom, concave forward, curling over at the top"""
+    t = np.linspace(0, 1, n)[:, None]
+    p0, c, p2 = np.array([yb, 0.20]), np.array([yb - 0.42, 0.66]), np.array([yb + 0.04, 1.17])
+    return (1 - t) ** 2 * p0 + 2 * (1 - t) * t * c + t ** 2 * p2
+
+
+def build_plow(bf):
+    """straight municipal-style plow blade ahead of the front bumper: curved black moldboard with a bright steel cutting edge,
+    vertical back ribs and two cross rails, end plates, an A-frame pushing from plates bolted to the frame horns, a lift tower
+    with a hydraulic ram, and orange blade-end markers. bf = front face of the bumper (y). Returns {part: VF}."""
+    yb, XW, TH = bf + 0.80, 1.52, 0.03
+    n = max(10, int(18 * Q)); prof = plow_profile(yb, n)
+    tang = np.gradient(prof, axis=0); nrm = np.c_[tang[:, 1], -tang[:, 0]]; nrm /= np.linalg.norm(nrm, axis=1)[:, None]
+    if nrm[n // 2, 0] > 0: nrm = -nrm                      # normal pointing back (-y)
+    back = prof + nrm * TH
+    sec = np.r_[prof, back[::-1]]                          # closed section: face up, back down
+    out = {}
+    # moldboard: one closed sheet, split across x into <= 0.4 m pieces (crisp section, no long slivers)
+    xs = ysteps(-XW, XW, 0.40); m = len(sec); V = []; F = []
+    for x in xs: V += [(x, y, z) for y, z in sec]
+    for i in range(len(xs) - 1):
+        for j in range(m):
+            a, b = i * m + j, i * m + (j + 1) % m
+            F.append((a, b, b + m, a + m))
+    k = (len(xs) - 1) * m
+    F.append(tuple(range(m - 1, -1, -1))); F.append(tuple(range(k, k + m)))
+    out['plow_blade'] = (np.array(V, float), F)
+    # end plates: wings behind each blade end, from the face back to the rib line
+    yr = yb - 0.46
+    wing = np.r_[prof[::-1] + [-0.004, 0], [[yr, prof[0][1] + 0.06], [yr, prof[-1][1] - 0.10]]]
+    ends, ribs = [], []
+    for s in (1, -1):
+        x0, x1 = s * (XW - 0.012), s * (XW + 0.012)
+        V_, F_ = prism_x(wing, min(x0, x1), max(x0, x1)); ends.append((V_, F_))
+    # back ribs: from the back of the sheet to the rib line, between the cross rails
+    rib = np.r_[back[1:-1][::-1] + [0.004, 0], [[yr, back[1][1]], [yr, back[-2][1]]]]
+    for x in (-1.10, -0.55, 0.0, 0.55, 1.10):
+        ribs.append(prism_x(rib, x - 0.016, x + 0.016))
+    out['plow_ribs'] = merge(*ends, *ribs)
+    zr = [0.36, 0.86]
+    rails = [lbox((0, yr + 0.04, z), (2 * XW - 0.04, 0.08, 0.09), step=0.8) for z in zr]
+    out['plow_rails'] = merge(*rails)
+    out['plow_edge'] = lbox((0, yb + 0.012, 0.25), (2 * XW + 0.01, 0.028, 0.12), step=0.8)   # bolted steel cutting edge
+    bolts = []
+    for x in np.linspace(-XW + 0.12, XW - 0.12, 11):
+        V_, F_ = lathe([(0.0, 0.0), (0.016, 0.0), (0.016, 0.008), (0.0, 0.012)], 8, 'y'); bolts.append((V_ + [x, yb + 0.026, 0.27], F_))
+    out['plow_edge_bolts'] = merge(*bolts)
+    # push frame: plates on the frame horns under the bumper, A-frame out to the rails, cross tube, lift tower and ram
+    fr = []
+    for s in (1, -1):
+        fr.append(LK.box((s * 0.48, (5.0 + bf + 0.10) / 2 - 0.02, 0.47), (0.12, bf + 0.10 - 5.0 + 0.04, 0.22)))   # push plate
+        fr.append(LK.box((s * 0.48, bf + 0.10, 0.47), (0.20, 0.04, 0.30)))                                            # face plate
+        fr.append(stube(np.array([(s * 0.44, bf + 0.12, 0.46), (s * 0.92, yr + 0.04, 0.36)]), 0.045, 10))             # A-frame arm
+        fr.append(LK.box((s * 0.30, bf + 0.17, 0.76), (0.09, 0.09, 0.62)))                                            # tower post
+    fr.append(stube(np.array([(-0.70, yr - 0.16, 0.38), (0.70, yr - 0.16, 0.38)]), 0.04, 10))                         # A-frame cross tube
+    fr.append(LK.box((0, bf + 0.17, 1.09), (0.72, 0.10, 0.08)))                                                       # tower head
+    fr.append(LK.box((0, bf + 0.17, 0.47), (0.72, 0.08, 0.10)))                                                       # tower foot
+    out['plow_frame'] = merge(*fr)
+    top, pin = np.array([0, bf + 0.24, 1.04]), np.array([0, yr - 0.16, 0.42])
+    d = pin - top; out['plow_ram'] = stube(np.array([top, top + d * 0.55]), 0.055, 12)
+    out['plow_ram_rod'] = stube(np.array([top + d * 0.5, pin]), 0.026, 10)
+    mk, tip = [], []
+    for s in (1, -1):
+        b = np.array([s * (XW - 0.06), yr + 0.06, 0.90]); t_ = b + [0, 0, 0.82]
+        mk.append(stube(np.array([b, t_]), 0.011, 8)); mk.append(LK.box(b - [0, 0, 0.02], (0.05, 0.05, 0.08)))
+        tip.append(rbox(t_ + [0, 0, 0.05], (0.05, 0.05, 0.12), 0.012, 4))
+    out['plow_marker_rods'] = merge(*mk); out['plow_marker_tips'] = merge(*tip)
+    return out
+
+
 def nose_z(y, x):
     """height of the nose skin top at (y, |x|) (upper branch of the section: fender top, hood side, hood top)"""
     h = nose_half(y); i = int(np.argmax(h[:, 0] >= S['XF'] - 1e-6)); up = h[i:]
@@ -933,6 +1010,12 @@ KIT_MAT = {'lamp_head_bezel': 'chrome_bright', 'lamp_head_bucket': 'lamp_bucket_
            'grille_surround': 'chrome_bright', 'grille': 'mech_grille_back', 'grille_bars': 'mech_grille_argent', 'grille_centre_bar': 'chrome_bright'}
 for k, vfs in build_front().items(): add(k, merge(*vfs), KIT_MAT[k], body, sharp=40 if k.startswith('grille') else None)
 fb, fbr = build_bumper_front(); add('bumper_front', fb, 'mech_bumper_black', body, sharp=35); add('bumper_brackets', fbr, 'chassis_mech', body)
+if PLOW:
+    plow = bpy.data.objects.new('plow', None); G.COLL.objects.link(plow); plow.parent = root
+    PL_MAT = {'plow_blade': 'mech_plow_black', 'plow_ribs': 'mech_plow_black', 'plow_rails': 'mech_plow_black', 'plow_edge': 'mech_plow_steel',
+              'plow_edge_bolts': 'mech_plow_steel', 'plow_frame': 'chassis_mech', 'plow_ram': 'mech_plow_black', 'plow_ram_rod': 'chrome',
+              'plow_marker_rods': 'mech_plow_black', 'plow_marker_tips': 'mech_marker_orange'}
+    for k, vf in build_plow(float(np.max(np.asarray(fb[0])[:, 1]))).items(): fix_normals(add(k, vf, PL_MAT[k], plow, sharp=40))
 rb, rbr, plt = build_bumper_rear(); add('bumper_rear', rb, 'mech_bumper_black', body, sharp=35)
 add('bumper_rear_brackets', rbr, 'chassis_mech', body); add('plate', plt, 'plate_number', body)
 RL_MAT = {'lamp_tail_housing': 'lamp_bucket_black', 'lamp_tail_bezel': 'chrome_bright', 'lamp_tail_reflector': 'lamp_reflector',
@@ -969,7 +1052,7 @@ if AO:
     G.bake_ao(fixed={'side_glass': 0.98, 'windshield_glass': 0.98, 'door_entrance_glass': 0.98, 'glass_surrounds': 0.9,
                      'mirror_r_glass': 1.0, 'mirror_l_glass': 1.0, 'mirror_crossview_glass': 1.0, 'lamp_': 1.0, 'grille': 0.85,
                      'plate': 1.0, 'shut_lines': 0.8, 'livery_': 0.95, 'rub_rails': 0.9, 'sashes': 0.95, 'stop_arm': 0.95,
-                     'bumper_': 0.9, 'door_': 0.9}, samples=64)
+                     'bumper_': 0.9, 'door_': 0.9, 'plow_marker_tips': 1.0, 'plow_edge': 0.9}, samples=64)
 
 def relax_shade(o, iters=4):
     """even out the baked shade over a big flat skin (the end walls' irregular triangles after the window cuts left blotchy

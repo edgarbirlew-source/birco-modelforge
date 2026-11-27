@@ -35,7 +35,19 @@ Outline against the scan: side 0.934, front 0.931, top 0.967. The scan is wider 
 
 | use | command | triangles |
 |---|---|---|
-| Workbench master v2 (ccc_school_bus_v2.glb) | `python3 recon/bus/bus_g1.py out.glb` | 95,910 (under the 100k game budget) |
+| Workbench master v2 (ccc_school_bus_v2.glb, no plow) | `python3 recon/bus/bus_g1.py out.glb --noplow` | 95,910 (under the 100k game budget) |
+| Workbench master + game LOD0 v3 (ccc_school_bus_v3.glb, snow plow) | `python3 recon/bus/bus_g1.py out.glb` | 98,320 |
+| game Low v3 | `python3 recon/bus/bus_g1.py out.glb --q=0.6` | 68,567 |
+
+## v3 snow plow (2026-11-27, Edgar: "put a snow plow on the front")
+
+`build_plow()`: straight blade 3.04 m wide, cutting edge 0.81 m ahead of the front bumper and 20 cm off the ground, top under
+the headlamps. Curved moldboard (one closed sheet, quadratic profile curling forward), bolted steel cutting edge, five back
+ribs, two cross rails, end plates, A-frame from push plates on the frame horns, lift tower with a hydraulic ram, orange
+blade-end markers. Materials mech_plow_black / mech_plow_steel / mech_marker_orange (mech_ so Perceptifx M04 does not count
+them as unpainted body). The plow adds 0.81 m: overall length 11.303 m (recipe spec and the game's L updated so the bus is not
+shrunk to the old length). Gates v3: self-review 18/20 (same two notes), Perceptifx pass, outline vs the old bus 0.919/0.895/0.925
+(the plow is new).
 
 ## Gates (evidence/bus_g1)
 

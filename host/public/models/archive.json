@@ -818,6 +818,15 @@
    "from": "Models",
    "why": "Replaced by v2 on 2026-11-27 (procedural cruiser_g1 build, same size and colour). Kept for rollback.",
    "glb": "/models/data/ccc_chevy.glb"
+  },
+  {
+   "id": "ccc_school_bus_v2",
+   "title": "School Bus v2 (no plow)",
+   "note": "Procedural rebuild recon/bus/bus_g1.py --noplow, sha256 3884cba1...; approved by Edgar 2026-11-27",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v3 on 2026-11-27 (same bus with the front snow plow Edgar asked for). Kept for rollback.",
+   "glb": "/models/data/ccc_school_bus_v2.glb"
   }
  ]
 }

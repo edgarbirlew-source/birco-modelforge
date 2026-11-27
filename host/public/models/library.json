@@ -745,26 +745,30 @@
    "id": "ccc_school_bus",
    "title": "School Bus",
    "date": "2026-11-27",
-   "glb": "data/ccc_school_bus_v2.glb",
-   "sha256": "3884cba1dd086ddd58c3cf382ba10f22c77f067375c1b2d53b4acf2cb62e89fc",
-   "thumb": "img/ccc_school_bus_v2.jpg",
+   "glb": "data/ccc_school_bus_v3.glb",
+   "sha256": "863607dcfc9d2a4f955f82b6636fb587fddc44bc9baf0824812549942be6d7f0",
+   "thumb": "img/ccc_school_bus_v3.jpg",
    "photos": [
-    "img/ccc_school_bus_v2.jpg",
-    "img/ccc_school_bus_v2_views.jpg"
+    "img/ccc_school_bus_v3.jpg",
+    "img/ccc_school_bus_v3_views.jpg"
    ],
-   "summary": "Cross Country Chaos School Bus, v2 (2026-11-27): a clean procedural rebuild of the game's bus (the v1 AI scan), same size, wheel positions, conventional nose and yellow. Flat slab sides with a crisp sill crease under the glass and three black rub rails, riveted panel seams at every pillar, a tight roof edge, flat front and back walls. Real window openings with black rubber surrounds and split aluminium sashes (you can look in: green bench seats, floor, ceiling, driver's seat and dash), two-leaf glass entrance door with steps, rear emergency door with handle and hinges. Tilt hood and fenders with a recessed chrome grille, headlamps and amber turn lamps, black bumpers, squared wheel arches with rubber lips. 8-light warning flashers front and back, SCHOOL BUS lettering, a stop arm on the driver's side, West Coast mirrors and hood crossview mirrors, roof hatch, steel wheels with rear duals. Yellow by default; the colour picker recolours the body and keeps the black lettering. The game still uses v1 until Edgar approves.",
+   "summary": "Cross Country Chaos School Bus, v3 (2026-11-27): v2 (approved by Edgar) plus the front snow plow he asked for: a curved black moldboard 3.04 m wide with a bolted steel cutting edge, back ribs, end plates, an A-frame and lift tower with a hydraulic ram on the frame horns, and orange blade-end markers. v2 was a clean procedural rebuild of the game's bus (the v1 AI scan), same size, wheel positions, conventional nose and yellow. Flat slab sides with a crisp sill crease under the glass and three black rub rails, riveted panel seams at every pillar, a tight roof edge, flat front and back walls. Real window openings with black rubber surrounds and split aluminium sashes (you can look in: green bench seats, floor, ceiling, driver's seat and dash), two-leaf glass entrance door with steps, rear emergency door with handle and hinges. Tilt hood and fenders with a recessed chrome grille, headlamps and amber turn lamps, black bumpers, squared wheel arches with rubber lips. 8-light warning flashers front and back, SCHOOL BUS lettering, a stop arm on the driver's side, West Coast mirrors and hood crossview mirrors, roof hatch, steel wheels with rear duals. Yellow by default; the colour picker recolours the body and keeps the black lettering. Shipping to the game as v3.",
    "source": "Procedural Blender build recon/bus/bus_g1.py (shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's school bus file (ccc_school_bus.glb, v1): wheel centres, length, width, roof, hood and window heights. No scan, no textures, no photo pixels, no badges; lettering is vector geometry (paint_livery_black, DejaVu Sans Bold). Ambient occlusion baked to vertex colour. Photos: Cycles render and the self-review phone sheet of this file. Evidence: evidence/bus_g1.",
    "checks": [
     [
-     "Size and stance: wheel centres within 3 mm of the game bus; length 10.463 m, width 3.267 m, height 3.782 m (all within 2%)",
+     "v3 snow plow: blade 0.81 m ahead of the bumper, bottom edge 20 cm off the ground, top under the headlamps; mounted on the frame (no floating parts, self-review VG04 pass); 98,320 triangles (under 100k)",
      true
     ],
     [
-     "Outline against the AI-scan bus it replaces (not a photo test): side 0.934, front 0.931, top 0.967 (gate 0.90)",
+     "Size and stance: wheel centres within 3 mm of the game bus; length 10.463 m without the plow, 11.303 m with it, width 3.267 m, height 3.782 m (all within 2%)",
      true
     ],
     [
-     "First-run self-review (engine/vehicle): 18 of 20 gates pass, including crisp lines (VG18), real lamps (VG19), recessed grille (VG20), finish (VG21) and line ends (VG22). Two known notes: VG12 proportions (the game bus is wider and longer in wheelbase than the bus type range; size kept as the game has it) and VG06 interior 10% (looks through a side window go out the far window across the open cabin)",
+     "Outline against the AI-scan bus it replaces (not a photo test): side 0.934, front 0.931, top 0.967 (gate 0.90); v3 with the plow: side 0.919, front 0.895, top 0.925 (the plow is new, so the outline against the old bus drops by design)",
+     true
+    ],
+    [
+     "Self-review (v2 and v3 the same) (engine/vehicle): 18 of 20 gates pass, including crisp lines (VG18), real lamps (VG19), recessed grille (VG20), finish (VG21) and line ends (VG22). Two known notes: VG12 proportions (the game bus is wider and longer in wheelbase than the bus type range; size kept as the game has it) and VG06 interior 10% (looks through a side window go out the far window across the open cabin)",
      true
     ],
     [
