@@ -712,6 +712,15 @@
    "glb": "/models/data/ccc_supercar_v14.glb"
   },
   {
+   "id": "ccc_supercar_v15",
+   "title": "Supercar v15",
+   "note": "v14 with headlights, fascia, vents, tail and arches fixed, recon/supercar_clean/v15 (PR #262)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-27 by v16: Edgar on v15 \"Way too many issues\" (lumpy panels, rough arch, crumpled headlight with a white spike, ragged tail lights); he asked for far more polygons and the shape fixed before the finish. Kept as a rollback.",
+   "glb": "/models/data/ccc_supercar_v15.glb"
+  },
+  {
    "id": "ccc_supercar_v8",
    "title": "Supercar v8",
    "note": "the game's supercar on 2026-11-26 (AI scan, full paint)",
