@@ -508,8 +508,8 @@
     ]
    },
    "style": {
-    "character": "Muscle coupe: long hood with crisp edges, a hard fender-top line and a hip kick over the rear wheel. Crease check off until the first build.",
-    "crisp_lines": null
+    "character": "Muscle coupe: long hood with crisp edges, a hard fender-top line and a hip kick over the rear wheel. The body crease runs the whole side (coupe_g1.py, first build 2026-11-27).",
+    "crisp_lines": {"crease_deg": 8, "min_crease_m": 2.5}
    }
   }
  }

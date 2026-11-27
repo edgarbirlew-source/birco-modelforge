@@ -4,39 +4,47 @@
  "title": "'70 Muscle Coupe",
  "type": "coupe",
  "builder": {
-  "cmd": null,
-  "game_lod": null,
-  "_note": "No from-scratch builder yet; the game file is the cleaned AI scan. The first clean build adds its builder here."
+  "cmd": "python3 recon/coupe/coupe_g1.py {out}",
+  "game_lod": "python3 recon/coupe/coupe_g1.py {out_lod} --q=0.6 --qbody=0.75"
  },
  "spec": {
-  "_source": "The game's current file ccc_mopar.glb (cleaned AI scan, 2026-11-25): overall size and wheel centres; nose +y, up +z, metres",
+  "_source": "The game's current file ccc_mopar.glb (cleaned AI scan, 2026-11-25): overall size; wheel centres = left/right means of that file (its centres were up to 4 cm lopsided from scan noise, 2026-11-27); nose +y, up +z, metres",
   "length": 4.9,
   "width": 2.088,
   "height": 1.365,
   "wheel_centres": {
    "wheel_front_l": [
-    -0.847,
+    -0.846,
     1.513,
-    0.35
+    0.348
    ],
    "wheel_front_r": [
-    0.845,
+    0.846,
     1.513,
-    0.345
+    0.348
    ],
    "wheel_rear_l": [
-    -0.849,
+    -0.848,
     -1.288,
-    0.374
+    0.353
    ],
    "wheel_rear_r": [
-    0.846,
-    -1.289,
-    0.332
+    0.848,
+    -1.288,
+    0.353
    ]
   }
  },
- "livery": null,
+ "livery": {
+  "scheme": "plain purple paint (the game car's paintHue 265)",
+  "materials": {
+   "paint_body": [
+    90,
+    32,
+    168
+   ]
+  }
+ },
  "library": {
   "id": "ccc_mopar"
  },
@@ -44,7 +52,15 @@
   {
    "version": "v1",
    "glb": "host/public/models/data/ccc_mopar.glb",
-   "review": "game file (AI scan), no clean build yet",
+   "review": "replaced by v2 (clean build); kept for rollback as ccc_mopar_v1",
+   "lessons": []
+  },
+  {
+   "version": "v2",
+   "glb": "host/public/models/data/ccc_mopar_v2.glb",
+   "review": "pending",
+   "date": "2026-11-27",
+   "edgar": null,
    "lessons": []
   }
  ]
