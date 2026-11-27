@@ -1,0 +1,27 @@
+# Fifties Cruiser (cruiser_g1)
+
+Procedural Blender build of the Cross Country Chaos Fifties Cruiser (library `ccc_chevy`, game slot `04_classic_chevy`).
+It replaces the AI-scan car (v1, `ccc_chevy.glb`) with a clean model of the same identity: two-door pillarless hardtop,
+no tail fins, turquoise paint, hooded round headlamps, egg-crate grille with a chrome boss, rear fender skirts,
+whitewalls, chrome side spear with a silver quarter insert.
+
+Size and stance come from the v1 game file: wheel centres (±0.749, 1.659 / -1.275, 0.368), tyre radius 0.355,
+length 5.0 m, width 2.06 m, roof 1.69 m.
+
+## Build
+
+    python3 recon/cruiser/cruiser_g1.py out.glb                                   # library master (~166k tris)
+    python3 recon/cruiser/cruiser_g1.py out.glb --q=0.45 --qbody=0.5 --qring=1    # game file LOD0 (<100k)
+    python3 recon/cruiser/cruiser_g1.py out.glb --q=0.35 --qbody=0.5 --qring=1    # low file
+    python3 recon/cruiser/look.py in.glb sheet.jpg --views=front34,side,rear34    # Cycles contact sheet
+
+Flags: `--q` part detail, `--qbody` body skin stations, `--qring` section ring points, `--noao` skip the AO bake.
+The build is deterministic (same code, same bytes). Below `--qbody=0.5` or `--qring=1` the front arch lip creases over 20 degrees.
+
+## Gates
+
+    MF_SEAMS=engine/fuse/integrity_seams_cruiser.json MF_FEATURES=out.features.json \
+      python3 recon/sedan/gates.py out.glb host/public/models/data/ccc_chevy.glb gates.json
+    python3 -m engine.vehicle.self_review out.glb --recipe recipes/vehicles/ccc_chevy.json --out DIR
+
+Results are in `evidence/cruiser_g1`.

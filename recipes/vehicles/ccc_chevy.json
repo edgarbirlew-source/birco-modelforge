@@ -4,9 +4,9 @@
  "title": "Fifties Cruiser",
  "type": "sedan",
  "builder": {
-  "cmd": null,
-  "game_lod": null,
-  "_note": "No from-scratch builder yet; the game file is the cleaned AI scan. The first clean build adds its builder here."
+  "cmd": "python3 recon/cruiser/cruiser_g1.py {out}",
+  "game_lod": "python3 recon/cruiser/cruiser_g1.py {out} --q=0.45 --qbody=0.5 --qring=1",
+  "_note": "Procedural Blender build v2 (2026-11-27): same size, wheel centres, wheel size and turquoise as the game's AI-scan car; hardtop, hooded round headlamps, oval grille, bullet bumper, side spear + silver rear-quarter wedge, rear skirts, whitewalls, open windows over a trimmed interior."
  },
  "spec": {
   "_source": "The game's current file ccc_chevy.glb (cleaned AI scan, 2026-11-25): overall size and wheel centres; nose +y, up +z, metres",
@@ -36,7 +36,24 @@
    ]
   }
  },
- "livery": null,
+ "livery": {
+  "scheme": "turquoise with silver rear-quarter inserts (the game car's turquoise, paintHue 180)",
+  "materials": {
+   "paint_body": [
+    52,
+    176,
+    172
+   ],
+   "paint_livery_silver": [
+    196,
+    200,
+    204
+   ]
+  },
+  "required_parts": [
+   "livery_quarter_insert*"
+  ]
+ },
  "library": {
   "id": "ccc_chevy"
  },
@@ -47,5 +64,25 @@
    "review": "game file (AI scan), no clean build yet",
    "lessons": []
   }
- ]
+ ],
+ "style": {
+  "references": "the game's own Fifties Cruiser (ccc_chevy.glb, AI scan): identity, size and colours kept; no maker badges",
+  "build": {
+   "_doc": "the cruiser_g1.py SPEC keys that give this car its lines",
+   "NT": 12.0,
+   "NB": 8.0,
+   "crease_z": 1.035,
+   "crease_h": 0.005,
+   "crease_w": 0.035,
+   "crease_tuck_deg": 9.0,
+   "ridge_x": [
+    0.66,
+    0.86
+   ],
+   "dip_front": 0.055,
+   "dip_rear": 0.045,
+   "end_r": 0.028,
+   "roof_edge": 0.018
+  }
+ }
 }
