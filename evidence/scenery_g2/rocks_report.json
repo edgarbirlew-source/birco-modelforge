@@ -1,0 +1,264 @@
+[
+ [
+  "round",
+  {
+   "size": [
+    2.95,
+    2.04,
+    2.6
+   ],
+   "material": "granite",
+   "family": "rock",
+   "shape": "round",
+   "lod_tris": [
+    20480,
+    1280,
+    320
+   ],
+   "options": [
+    "granite",
+    "sandstone",
+    "basalt",
+    "snowcap",
+    "mossy"
+   ],
+   "version": 2
+  }
+ ],
+ [
+  "slab",
+  {
+   "size": [
+    4.28,
+    1.32,
+    3.11
+   ],
+   "material": "granite",
+   "family": "rock",
+   "shape": "slab",
+   "lod_tris": [
+    20480,
+    1280,
+    320
+   ],
+   "options": [
+    "granite",
+    "sandstone",
+    "basalt",
+    "snowcap",
+    "mossy"
+   ],
+   "version": 2
+  }
+ ],
+ [
+  "standing",
+  {
+   "size": [
+    2.05,
+    3.78,
+    1.87
+   ],
+   "material": "granite",
+   "family": "rock",
+   "shape": "standing",
+   "lod_tris": [
+    20480,
+    1280,
+    320
+   ],
+   "options": [
+    "granite",
+    "sandstone",
+    "basalt",
+    "snowcap",
+    "mossy"
+   ],
+   "version": 2
+  }
+ ],
+ [
+  "outcrop",
+  {
+   "size": [
+    7.24,
+    3.04,
+    4.83
+   ],
+   "material": "granite",
+   "family": "rock",
+   "shape": "outcrop",
+   "lod_tris": [
+    20480,
+    1280,
+    320
+   ],
+   "options": [
+    "granite",
+    "sandstone",
+    "basalt",
+    "snowcap",
+    "mossy"
+   ],
+   "version": 2
+  }
+ ],
+ [
+  "split",
+  {
+   "size": [
+    3.58,
+    2.12,
+    2.85
+   ],
+   "material": "granite",
+   "family": "rock",
+   "shape": "split",
+   "lod_tris": [
+    40960,
+    2560,
+    640
+   ],
+   "options": [
+    "granite",
+    "sandstone",
+    "basalt",
+    "snowcap",
+    "mossy"
+   ],
+   "version": 2
+  }
+ ],
+ [
+  "cluster",
+  {
+   "size": [
+    3.58,
+    1.76,
+    3.0
+   ],
+   "material": "granite",
+   "family": "rock",
+   "shape": "cluster",
+   "lod_tris": [
+    33280,
+    1920,
+    320
+   ],
+   "options": [
+    "granite",
+    "sandstone",
+    "basalt",
+    "snowcap",
+    "mossy"
+   ],
+   "version": 2
+  }
+ ],
+ [
+  "pebbles",
+  {
+   "size": [
+    2.26,
+    0.49,
+    2.07
+   ],
+   "material": "granite",
+   "family": "rock",
+   "shape": "pebbles",
+   "lod_tris": [
+    2880,
+    720,
+    400
+   ],
+   "options": [
+    "granite",
+    "sandstone",
+    "basalt",
+    "snowcap",
+    "mossy"
+   ],
+   "version": 2
+  }
+ ],
+ [
+  "finish_granite",
+  {
+   "size": [
+    2.95,
+    2.04,
+    2.6
+   ],
+   "material": "granite",
+   "family": "rock_finish",
+   "shape": "round",
+   "lod_tris": [
+    5120
+   ]
+  }
+ ],
+ [
+  "finish_sandstone",
+  {
+   "size": [
+    2.94,
+    2.02,
+    2.59
+   ],
+   "material": "sandstone",
+   "family": "rock_finish",
+   "shape": "round",
+   "lod_tris": [
+    5120
+   ]
+  }
+ ],
+ [
+  "finish_basalt",
+  {
+   "size": [
+    2.95,
+    2.04,
+    2.6
+   ],
+   "material": "basalt",
+   "family": "rock_finish",
+   "shape": "round",
+   "lod_tris": [
+    5120
+   ]
+  }
+ ],
+ [
+  "finish_snowcap",
+  {
+   "size": [
+    2.95,
+    2.04,
+    2.6
+   ],
+   "material": "snowcap",
+   "family": "rock_finish",
+   "shape": "round",
+   "lod_tris": [
+    5120
+   ]
+  }
+ ],
+ [
+  "finish_mossy",
+  {
+   "size": [
+    2.95,
+    2.04,
+    2.6
+   ],
+   "material": "mossy",
+   "family": "rock_finish",
+   "shape": "round",
+   "lod_tris": [
+    5120
+   ]
+  }
+ ]
+]

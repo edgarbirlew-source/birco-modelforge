@@ -100,6 +100,18 @@ def tube(part, path, radii, seg, col, cap_end=True, colf=None, rough=None):
             part.tri(rings[-1][s], rings[-1][s + 1], c0)
 
 
+def spline(path, radii, n):
+    """Catmull-Rom through path points -> n points, radii eased along (smooth curved limbs instead of straight sticks)"""
+    P = [np.asarray(p, float) for p in path]; P = [P[0] * 2 - P[1]] + P + [P[-1] * 2 - P[-2]]
+    out, rr = [], []
+    for i in range(n):
+        u = i / (n - 1) * (len(path) - 1); k = min(int(u), len(path) - 2); t = u - k
+        p0, p1, p2, p3 = P[k], P[k + 1], P[k + 2], P[k + 3]
+        out.append(.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+        rr.append(radii[k] + (radii[k + 1] - radii[k]) * (t * t * (3 - 2 * t)))
+    return out, rr
+
+
 def box(part, c, size, col, R=None, shade=True):
     """axis box (or rotated by 3x3 R) with flat normals; shade darkens the underside a little (baked light)"""
     c = np.asarray(c, float); h = np.asarray(size, float) / 2; R = np.eye(3) if R is None else np.asarray(R)
