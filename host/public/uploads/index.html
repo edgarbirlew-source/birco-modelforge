@@ -20,51 +20,115 @@ button[disabled]{opacity:.5}
 .item{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .item:first-child{border-top:0}.thumb{width:64px;height:64px;border-radius:6px;object-fit:cover;background:var(--bg);display:grid;place-items:center;font-size:11px;color:var(--mute)}
 .item b{display:block;word-break:break-all}.item small{color:var(--mute);display:block}.item .note{font-size:14px}
+.lbl{display:block;margin-top:12px;font-weight:600}.lbl+textarea{margin-top:6px}
+.plan{margin-top:8px;padding:10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.tick{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--mute)}.tick input{width:18px;height:18px}
+.build{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.build:first-child{border-top:0}
+.build b{display:block}.build small{display:block;color:var(--mute)}.build .st{font-size:13px;font-weight:600}.st.ok{color:var(--ok)}.st.bad{color:var(--bad)}.st.warn{color:var(--accent)}
+.build .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.build .row a,.build .row button{font-size:13px;padding:6px 10px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.build .row a.go{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
 .acts{display:flex;flex-direction:column;gap:6px}.acts a,.acts button{font-size:13px;padding:6px 10px;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:6px}
 </style></head><body>
 <div class="wrap">
 <h1>Uploads</h1>
-<p class="sub">Send photos, reference sheets or model files to ModelForge. Files are kept privately on the ModelForge server. After uploading, tell Claude in the ModelForge project what they are for.</p>
+<p class="sub">Send photos, reference sheets or model files to ModelForge, and type what you want made. ModelForge starts the build itself and puts the model in the Workbench. Files are kept privately on the ModelForge server.</p>
 <div class="card">
 <label class="pick">Choose photos or files<small>Camera roll, camera, or any file, up to 200 MB each</small><input id="file" type="file" multiple hidden></label>
 <div id="chosen"></div>
-<textarea id="note" placeholder="Optional note, e.g. front of the truck, Nov 2025"></textarea>
+<label for="note" class="lbl">What should ModelForge make?</label>
+<textarea id="note" placeholder="e.g. make a buffalo for the forest maps. Leave empty to only store the files."></textarea>
+<div id="plan" class="plan" hidden></div>
 <button class="primary" id="go" disabled>Upload</button>
 <div class="bar" hidden id="bar"><i></i></div><div id="msg"></div>
 </div>
-<div class="card"><h2 style="font-size:16px;margin:0 0 6px">Uploaded</h2><div id="list"><span class="sub">Loading…</span></div></div>
+<div class="card" id="buildsCard" hidden><h2 style="font-size:16px;margin:0 0 6px">Builds</h2><div id="builds"></div></div>
+<div class="card"><h2 style="font-size:16px;margin:0 0 6px">Uploaded</h2><p class="sub" style="margin:0 0 6px;font-size:13px">Tick photos here to build from files you already uploaded.</p><div id="list"><span class="sub">Loading…</span></div></div>
 </div>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const size = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
-let files = [];
-$('file').onchange = e => { files = [...e.target.files]; $('chosen').textContent = files.length ? files.map(f => f.name + ' (' + size(f.size) + ')').join(', ') : ''; $('go').disabled = !files.length; };
+let files = [], ticked = new Set(), GPU = null, INSTANT = false;
+const isPhoto = n => /\.(jpe?g|png|webp)$/i.test(n);
+function label() {
+  const want = $('note').value.trim();
+  if (files.length) $('go').textContent = want ? 'Upload and build' : 'Upload';
+  else $('go').textContent = ticked.size ? `Build from ${ticked.size} ticked photo${ticked.size > 1 ? 's' : ''}` : 'Upload';
+  $('go').disabled = !(files.length || (ticked.size && want));
+}
+let planT = null;
+async function plan() {
+  const want = $('note').value.trim(); label();
+  if (!want) { $('plan').hidden = true; return; }
+  clearTimeout(planT); planT = setTimeout(async () => {
+    try { const r = await (await fetch('/api/builds/read?text=' + encodeURIComponent(want))).json();
+      const size = r.size ? `, about ${r.size.length_m} m long (typical size, not measured)` : '';
+      $('plan').innerHTML = `ModelForge will make <b>${esc(r.name)}</b> (${esc(r.kind)})${r.purpose ? ' for ' + esc(r.purpose) : ''}${esc(size)} from the photos, on its own GPU builder` +
+        (GPU ? ` (about $${GPU.est} a build, inside your $${GPU.cap}/month GPU cap)` : '') + '. ' + (INSTANT ? 'It starts right away.' : 'The builder checks for new work every hour.') +
+        (r.smart ? ' When you start it, ModelForge also looks at the photos to pick the clearest one and to check the name and size.' : '') + ' When it is ready it shows under Builds with an Open in Workbench button.';
+      $('plan').hidden = false; } catch {}
+  }, 250);
+}
+$('note').oninput = plan;
+$('file').onchange = e => { files = [...e.target.files]; $('chosen').textContent = files.length ? files.map(f => f.name + ' (' + size(f.size) + ')').join(', ') : ''; label(); };
 function put(f, note, onp) { return new Promise((ok, bad) => { const x = new XMLHttpRequest(); x.open('POST', '/api/uploads');
   x.setRequestHeader('X-MF', '1'); x.setRequestHeader('X-Filename', encodeURIComponent(f.name)); x.setRequestHeader('X-Note', encodeURIComponent(note));
   if (f.type) x.setRequestHeader('Content-Type', f.type);
   x.upload.onprogress = e => e.lengthComputable && onp(e.loaded / e.total);
   x.onload = () => { let r = {}; try { r = JSON.parse(x.responseText); } catch {} x.status === 200 ? ok(r) : bad(new Error(r.error || ('error ' + x.status))); };
   x.onerror = () => bad(new Error('network error')); x.send(f); }); }
+async function startBuild(want, names) {
+  const r = await fetch('/api/builds', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ instruction: want, uploads: names }) });
+  const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'could not start the build');
+  return d.job;
+}
 $('go').onclick = async () => {
-  $('go').disabled = true; $('bar').hidden = false; $('msg').style.color = ''; let done = 0;
-  const note = $('note').value.trim();
-  try { for (const [i, f] of files.entries()) { $('msg').textContent = 'Uploading ' + (i + 1) + ' of ' + files.length + ': ' + f.name;
-      await put(f, note, p => $('bar').firstChild.style.width = Math.round(((i + p) / files.length) * 100) + '%'); done++; }
-    $('msg').style.color = 'var(--ok)'; $('msg').textContent = 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + '. Tell Claude in the ModelForge project what to do with ' + (done > 1 ? 'them' : 'it') + '.';
-    files = []; $('file').value = ''; $('chosen').textContent = ''; $('note').value = '';
-  } catch (e) { $('msg').style.color = 'var(--bad)'; $('msg').textContent = 'Upload stopped after ' + done + ' file(s): ' + e.message; }
-  $('bar').hidden = true; $('bar').firstChild.style.width = '0'; $('go').disabled = !files.length; load();
+  $('go').disabled = true; $('msg').style.color = ''; let done = 0; const names = [];
+  const want = $('note').value.trim();
+  try {
+    if (files.length) { $('bar').hidden = false;
+      for (const [i, f] of files.entries()) { $('msg').textContent = 'Uploading ' + (i + 1) + ' of ' + files.length + ': ' + f.name;
+        const r = await put(f, want, p => $('bar').firstChild.style.width = Math.round(((i + p) / files.length) * 100) + '%'); done++; if (r.name) names.push(r.name); } }
+    else names.push(...ticked);
+    if (want && names.some(isPhoto)) {
+      $('msg').textContent = 'Starting the build…';
+      const job = await startBuild(want, names.filter(isPhoto));
+      $('msg').style.color = 'var(--ok)'; $('msg').textContent = (done ? 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + '. ' : '') + `Build started: ${job.name}. ${job.step || ''} Follow it under Builds below.`;
+    } else if (want) { $('msg').style.color = 'var(--bad)'; $('msg').textContent = (done ? 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + ', but n' : 'N') + 'o build started: a build needs at least one photo (JPEG, PNG or WebP).'; }
+    else { $('msg').style.color = 'var(--ok)'; $('msg').textContent = 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + '. To have ModelForge build from them, tick them below and type what to make.'; }
+    files = []; $('file').value = ''; $('chosen').textContent = ''; $('note').value = ''; ticked.clear(); $('plan').hidden = true;
+  } catch (e) { $('msg').style.color = 'var(--bad)'; $('msg').textContent = (done ? 'Uploaded ' + done + ' file(s), then stopped: ' : 'Stopped: ') + e.message; }
+  $('bar').hidden = true; $('bar').firstChild.style.width = '0'; label(); load(); loadBuilds();
 };
+const BST = { queued: ['Waiting for the builder', 'warn'], building: ['Building', 'warn'], succeeded: ['Ready', 'ok'], failed: ['Did not finish', 'bad'] };
+let buildT = null;
+async function loadBuilds() {
+  try { const r = await fetch('/api/builds'); if (!r.ok) return; const d = await r.json(); GPU = d.gpu; INSTANT = d.instant;
+    $('buildsCard').hidden = !d.builds.length;
+    $('builds').innerHTML = d.builds.map(b => { const [t, c] = BST[b.status] || [b.status, 'warn'];
+      const wb = b.status === 'succeeded' ? `/workbench/?model=job-${encodeURIComponent(b.id)}` : null;
+      return `<div class="build">${b.images?.[0] ? `<img class="thumb" loading="lazy" alt="" src="${esc(b.images[0])}">` : '<div class="thumb">3D</div>'}
+      <div><b>${esc(b.name)}</b><small>“${esc(b.instruction || '')}” · ${new Date(b.created).toLocaleString()} · ${b.images?.length || 0} photo${b.images?.length === 1 ? '' : 's'}</small>
+      <div class="st ${c}">${esc(t)}${b.cost != null ? ` · GPU cost about $${Number(b.cost).toFixed(2)}` : ''}</div>
+      ${b.summary ? `<small>${esc(b.summary)}${b.photo_reason ? ' Photo used: ' + esc(b.photo_reason) : ''}</small>` : ''}
+      <small>${esc(b.status === 'failed' ? (b.error || '') : (b.step || ''))}</small>
+      <div class="row">${wb ? `<a class="go" href="${wb}">Open in Workbench</a><a href="/models/?m=job-${encodeURIComponent(b.id)}">See on Models</a>` : ''}${b.status === 'failed' ? `<button data-retry="${esc(b.id)}">Try again</button>` : ''}</div></div></div>`; }).join('');
+    $('builds').querySelectorAll('button[data-retry]').forEach(x => x.onclick = async () => { x.disabled = true; await fetch('/api/builds/retry?id=' + encodeURIComponent(x.dataset.retry), { method: 'POST', headers: { 'X-MF': '1' } }); loadBuilds(); });
+    clearTimeout(buildT); if (d.builds.some(b => b.status === 'queued' || b.status === 'building')) buildT = setTimeout(loadBuilds, 20000);
+  } catch {}
+}
 async function load() {
   const r = await fetch('/api/uploads'); if (r.status === 401) return location.href = '/login';
   const items = await r.json();
   $('list').innerHTML = items.length ? items.map(it => { const u = '/api/uploads/file?name=' + encodeURIComponent(it.name); const img = /^image\/(png|jpeg|webp|gif)$/.test(it.type);
     return `<div class="item">${img ? `<img class="thumb" loading="lazy" alt="" src="${u}">` : `<div class="thumb">${esc((it.original.split('.').pop() || 'file').toUpperCase().slice(0, 5))}</div>`}
-    <div><b>${esc(it.original)}</b><small>${size(it.size)} · ${new Date(it.uploaded).toLocaleString()}</small>${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}</div>
+    <div><b>${esc(it.original)}</b><small>${size(it.size)} · ${new Date(it.uploaded).toLocaleString()}</small>${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
+    ${isPhoto(it.name) ? `<label class="tick"><input type="checkbox" data-t="${esc(it.name)}"${ticked.has(it.name) ? ' checked' : ''}> Use for a build</label>` : ''}</div>
     <div class="acts"><a href="${u}&download">Save</a><button data-n="${esc(it.name)}">Delete</button></div></div>`; }).join('') : '<span class="sub">Nothing uploaded yet.</span>';
-  $('list').querySelectorAll('button[data-n]').forEach(b => b.onclick = async () => { if (b.dataset.armed) { await fetch('/api/uploads/delete?name=' + encodeURIComponent(b.dataset.n), { method: 'POST', headers: { 'X-MF': '1' } }); load(); } else { b.dataset.armed = 1; b.textContent = 'Tap again'; } });
+  $('list').querySelectorAll('input[data-t]').forEach(c => c.onchange = () => { c.checked ? ticked.add(c.dataset.t) : ticked.delete(c.dataset.t); label(); if (c.checked && !$('note').value.trim()) $('note').focus(); });
+  $('list').querySelectorAll('button[data-n]').forEach(b => b.onclick = async () => { if (b.dataset.armed) { await fetch('/api/uploads/delete?name=' + encodeURIComponent(b.dataset.n), { method: 'POST', headers: { 'X-MF': '1' } }); ticked.delete(b.dataset.n); load(); } else { b.dataset.armed = 1; b.textContent = 'Tap again'; } });
 }
+loadBuilds();
 load();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script><script src="/mf-shell.js?v=20261126" defer></script></body></html>
