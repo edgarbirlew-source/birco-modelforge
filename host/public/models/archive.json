@@ -809,6 +809,15 @@
    "from": "Models",
    "why": "Replaced by v2 on 2026-11-27 (procedural Blender build, recon/coupe/coupe_g1.py). Kept for rollback.",
    "glb": "/models/data/ccc_mopar.glb"
+  },
+  {
+   "id": "ccc_chevy_v1",
+   "title": "Fifties Cruiser v1",
+   "note": "Rodin Gen-2 scan with the Perceptifx clean-up, sha256 90690950...; the file the game uses",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v2 on 2026-11-27 (procedural cruiser_g1 build, same size and colour). Kept for rollback.",
+   "glb": "/models/data/ccc_chevy.glb"
   }
  ]
 }

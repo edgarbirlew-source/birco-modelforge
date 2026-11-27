@@ -4,7 +4,7 @@
 #             (this is a shape-and-stance check against the file it replaces, not a photo test)
 #   smooth    body paint skin: no visible crease sharper than 20 degrees between neighbouring faces (MF_FEATURES=OUT.features.json:
 #             up to the declared max_deg within tol of the build's declared crisp feature lines; away from the wheel
-#             arches; creases within 2 cm of glass, window trim, lamps or black inserts are hidden and counted apart)
+#             arches; creases within 2 cm of glass, window trim (window_trim* or trim_surround*), lamps or black inserts are hidden and counted apart)
 #   overlap / orphan   engine/fuse/integrity.py with the sedan seam list (engine/fuse/integrity_seams_sedan.json)
 #   paint     no textures anywhere, paint_body is one flat colour (no photo pixels)
 #   tris      LOD0 under 100k triangles
@@ -85,7 +85,7 @@ def main():
     # ---- smoothness of the paint skin
     worst = []; nbad = 0; nedge = 0; hidden = 0
     from scipy.spatial import cKDTree
-    cover = np.vstack([v[0] for n, v in N.items() if n.startswith(('window_trim', 'glass', 'lamp_', 'grille', 'front_black', 'rear_black', 'plate', 'fender_flares'))])
+    cover = np.vstack([v[0] for n, v in N.items() if n.startswith(('window_trim', 'trim_surround', 'glass', 'lamp_', 'grille', 'front_black', 'rear_black', 'plate', 'fender_flares'))])
     ctree = cKDTree(cover)
     feat = None; fpath = os.environ.get('MF_FEATURES')    # deliberate crisp feature lines declared by the build (see monster_g1.py)
     if fpath:

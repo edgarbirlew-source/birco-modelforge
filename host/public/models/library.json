@@ -845,47 +845,51 @@
   {
    "id": "ccc_chevy",
    "title": "Fifties Cruiser",
-   "date": "2026-11-24",
-   "glb": "data/ccc_chevy.glb",
-   "sha256": "906909506290dff9e14e9c85d865f53d2b82bdb852882b0e41cc226d66ab45a6",
-   "thumb": "img/ccc_chevy.jpg",
+   "date": "2026-11-27",
+   "glb": "data/ccc_chevy_v2.glb",
+   "sha256": "92099004def579c2795e49f56fd5e4c63616eb6f4fb9e63aa010c82576a572b7",
+   "thumb": "img/ccc_chevy_v2.jpg",
    "photos": [
-    "img/ccc_chevy.jpg",
-    "img/ccc_chevy_views.jpg"
+    "img/ccc_chevy_v2.jpg",
+    "img/ccc_chevy_v2_views.jpg"
    ],
-   "summary": "Cross Country Chaos fifties cruiser (the game's '57 Bel Air slot), the same file the game uses. A new shape of its own: hardtop sedan with no tail fins, its own oval grille and side trim, chrome bumpers, whitewalls and rear fender skirts, no badges. The turquoise body is one smooth flat paint the paint shop recolours; glass, chrome, wheels and lights never take paint.",
-   "source": "flux-1.1-pro concept image (new design, no fins or maker badges), then hyper3d Rodin Gen-2 from that one image; rear wheels are copies of the front wheels so the fender skirts stay on the body. Cleaned in Blender with the Perceptifx clean-up (car3/car_clean.py): faces sorted into paint_body, glass, chrome_trim, satin_trim and lights; paint is one flat colour of the paint hue, every other part a plain flat colour with no texture. Photos: Perceptifx QC renders of this file (red, then white).",
+   "summary": "Cross Country Chaos Fifties Cruiser (the game's '57 Bel Air slot), v2 (2026-11-27): the lumpy AI-scan car rebuilt as a clean procedural model, same identity, size and colour. Two-door pillarless hardtop with no tail fins, turquoise paint, hooded round headlamps in the fender ends, a wide egg-crate grille with a round chrome boss, amber park lamps, chrome bumpers with bullet guards, rear fender skirts, whitewalls on chrome full covers, a chrome side spear with a silver insert on the rear quarter, hood wind-splits and fender-top mirrors. Crisp belt crease and shut lines (doors, hood, deck lid, skirts); open windows over a real interior (bench seats, dash, steering wheel, door cards, headliner). No badges. The colour picker recolours the body and keeps the silver insert. The game still uses v1 until Edgar approves.",
+   "source": "Procedural Blender build recon/cruiser/cruiser_g1.py (shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's cruiser file (ccc_chevy.glb, v1): wheel centres, tyre size, length, width and roof height; colour from its paint. No scan, no textures, no photo pixels, no badges; the quarter insert is vector geometry (paint_livery_silver). Ambient occlusion baked to vertex colour. Photos: Cycles renders of this file (recon/cruiser/look.py). Gates: recon/sedan/gates.py with engine/fuse/integrity_seams_cruiser.json, evidence/cruiser_g1.",
    "checks": [
     [
-     "Paint covers every body panel (Perceptifx PFX-M04, worst view 3.9% unpainted)",
+     "Size and stance: wheel centres within 1 mm of the game car; overall size within 2.7 cm (length 5.002 m, width 2.083 m with mirrors, height 1.678 m)",
      true
     ],
     [
-     "No old paint colour left on the body (Perceptifx PFX-M09, worst view 0.0%)",
+     "Outline against the AI-scan car it replaces (not a photo test): side 0.94, front 0.92, top 0.98 (gate 0.90). Evidence: evidence/cruiser_g1",
      true
     ],
     [
-     "Stays unpainted: glass, tyres, wheels, lights and chrome (PFX-M05, 0.00% changed)",
+     "Smooth paint skin: no fold over 20 degrees away from the declared feature lines (master, game file and low file: 0)",
      true
     ],
     [
-     "Smooth flat paint: no drawn lines or blotches (PFX-M03 strokes 0.1%, PFX-M06 0.013)",
+     "Overlap and orphan tests pass on master, game file and low file: shut lines clear the headlamp pods, trim, lamps, bumpers and mirrors neither cut into the body nor float",
      true
     ],
     [
-     "82,320 triangles in all, four wheels; wheel sizes and positions match the game (game loader check)",
+     "Self-review VG01-VG22 READY on the master and the game file: real lamps with lens, reflector and depth (VG19), 7 cm deep grille (VG20), clear-coated paint (VG21), shut lines end on something (VG22), interior visible through the glass (VG06)",
      true
     ],
     [
-     "File: quantized, one 2048 body texture, plain flat colours for glass, trim and chrome; 2.5 MB",
+     "Triangles: game file 98,615 (built with --q=0.45 --qbody=0.5 --qring=1), low file 94,146 (under 100k); this library master 165,537",
      true
     ],
     [
-     "Owner look review",
+     "No textures, no photo pixels, one flat paint colour",
+     true
+    ],
+    [
+     "Owner look review of v2",
      null
     ],
     [
-     "Game copy: this same file is the game's '57 Bel Air (car-game PR #289)",
+     "Game copy: the game still uses v1 (car-game PR #289) until Edgar approves",
      null
     ]
    ],
