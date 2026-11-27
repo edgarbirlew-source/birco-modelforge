@@ -3,7 +3,7 @@
 For every entry: the GLB exists and matches its sha256, no listed check is marked failed (false), and the file
 passes its consumer contract again: characters = the Recon Games rig (bones, armature, mesh, clips, one tail), or the rig a character lists under "rig" (armature, bones, clips);
 vehicles = car-game contract (body + four wheel_* nodes, paint_body material, no meshopt/Draco/quantization, 15 MB max);
-a vehicle marked "use": "viewer" (a smoother copy for /models/ only) may use KHR_mesh_quantization, EXT_meshopt_compression and KHR_materials_clearcoat and must say where the game copy stands.
+a vehicle marked "use": "viewer" (a full-detail copy for /models/ only, up to 40 MB) may use KHR_mesh_quantization, EXT_meshopt_compression and KHR_materials_clearcoat and must say where the game copy stands.
 kind "bike" (motorcycles and the trike, category vehicles) needs 2 or 3 wheel_* nodes, paint_body, car-game extensions only, 15 MB max and a "Game copy" line.
 kind "boat" (car-game boats, category vehicles) needs a paint* material, no node named wheel, no required extension the game lacks, 15 MB max and a "Game copy" line.
 A vehicle marked "use": "preview" (a draft shown on /models/ and in the vehicle viewer, e.g. the GT40 and the F-350) skips the
@@ -84,7 +84,9 @@ def main():
             bad = set(j.get('extensionsUsed', [])) - CAR_EXT_OK - ({'KHR_mesh_quantization', 'KHR_materials_clearcoat', 'EXT_meshopt_compression'} if m.get('use') == 'viewer' else set())  # viewer copies may be quantized, meshopt-packed (all three viewers decode it) and clearcoated
             if bad: fails.append(f"{m['id']}: extensions the game does not load: {sorted(bad)}")
             if m.get('use') == 'viewer' and not any(c[1] is None and 'Game copy' in c[0] for c in m.get('checks', [])): fails.append(f"{m['id']}: viewer-only car must say where the game copy stands")
-            if len(b) > 15 * 1024 * 1024: fails.append(f"{m['id']}: over 15 MB")
+            # Edgar 2026-11-27: full-detail viewer cars need far more polygons for their curves and cuts (game copies stay light)
+            lim = 40 if m.get('use') == 'viewer' else 15
+            if len(b) > lim * 1024 * 1024: fails.append(f"{m['id']}: over {lim} MB")
         print(('PASS ' if not [f for f in fails if f.startswith(m['id'] + ':')] else 'FAIL ') + m['id'], f'{len(b):,} bytes')
     # categories: every library model sits in a known category
     cats = {c['id'] for c in lib.get('categories', [])}
