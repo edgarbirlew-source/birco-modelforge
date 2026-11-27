@@ -818,6 +818,15 @@
    "from": "Models",
    "why": "Replaced by v2 on 2026-11-27 (procedural cruiser_g1 build, same size and colour). Kept for rollback.",
    "glb": "/models/data/ccc_chevy.glb"
+  },
+  {
+   "id": "ccc_atv_v1",
+   "title": "Sport ATV v1 (quad)",
+   "note": "Four-wheeler quad, recon/atv/atv_g1.py, PR #267",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by the v2 side-by-side on 2026-11-27: Edgar said it should be a SXS like the game logo, not a four-wheeler. Kept for rollback.",
+   "glb": "/models/data/ccc_atv_v1.glb"
   }
  ]
 }
