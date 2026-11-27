@@ -4,6 +4,7 @@ For every entry: the GLB exists and matches its sha256, no listed check is marke
 passes its consumer contract again: characters = the Recon Games rig (bones, armature, mesh, clips, one tail), or the rig a character lists under "rig" (armature, bones, clips);
 vehicles = car-game contract (body + four wheel_* nodes, paint_body material, no meshopt/Draco/quantization, 15 MB max);
 a vehicle marked "use": "viewer" (a smoother copy for /models/ only) may use KHR_mesh_quantization, EXT_meshopt_compression and KHR_materials_clearcoat and must say where the game copy stands.
+kind "boat" (car-game boats, category vehicles) needs a paint* material, no node named wheel, no required extension the game lacks, 15 MB max and a "Game copy" line.
 A vehicle marked "use": "preview" (a draft shown on /models/ and in the vehicle viewer, e.g. the GT40 and the F-350) skips the
 car-game contract but needs at least 4 wheel nodes, a paint* material (the viewer's paint colour works on it), 15 MB max
 and a "Game copy" line that says where the game copy stands.
@@ -56,6 +57,14 @@ def main():
             if len([x for x in names if x and x.startswith('wheel')]) < 4: fails.append(f"{m['id']}: fewer than 4 wheel nodes")
             if not any((x.get('name') or '').startswith('paint') for x in j.get('materials', [])): fails.append(f"{m['id']}: no paint material for the viewer")
             if not any(c[1] is None and 'Game copy' in c[0] for c in m.get('checks', [])): fails.append(f"{m['id']}: preview car must say where the game copy stands")
+            if len(b) > 15 * 1024 * 1024: fails.append(f"{m['id']}: over 15 MB")
+        elif m['kind'] == 'boat':
+            # boats (car-game drive 'boat'): no wheels; the game spins any node named *wheel*, so none may carry it
+            if any('wheel' in (x or '').lower() for x in names): fails.append(f"{m['id']}: a boat node is named wheel (the game would spin it)")
+            if not any((x.get('name') or '').startswith('paint') for x in j.get('materials', [])): fails.append(f"{m['id']}: no paint material (the game repaints paint*)")
+            bad = set(j.get('extensionsRequired', [])) - CAR_EXT_OK - {'KHR_mesh_quantization'}
+            if bad: fails.append(f"{m['id']}: required extensions the game does not load: {sorted(bad)}")
+            if not any(c[1] is None and 'Game copy' in c[0] for c in m.get('checks', [])): fails.append(f"{m['id']}: boat must say where the game copy stands")
             if len(b) > 15 * 1024 * 1024: fails.append(f"{m['id']}: over 15 MB")
         elif m['kind'] == 'vehicle':
             wheels = [x for x in names if x and x.startswith('wheel')]

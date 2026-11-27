@@ -1349,6 +1349,181 @@
    "category": "world",
    "date": "2026-11-26",
    "sha256": "4381e2385b37aab66fef504417388259ba719cd7843bae8d90312439ffc78a33"
+  },
+  {
+   "id": "ccc_speedboat",
+   "title": "Speedboat v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_speedboat_v2.glb",
+   "sha256": "cd950e1de9ce1251688c336ff45143135856b6a07de1f87ed4b2a60e7bc7d1e8",
+   "thumb": "img/ccc_speedboat_v2.jpg",
+   "photos": [
+    "img/ccc_speedboat_v2.jpg",
+    "img/ccc_speedboat_v2_views.jpg",
+    "img/ccc_speedboat_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Speedboat (car-game slot 06_speedboat), finish and detail pass on the boat the game uses today (Edgar 2026-11-27: \"one dress over on the finishes and a little extra detail\"). Same design, size (5.2 m), layout and colours as the game boat; nothing was redesigned. Changes: Finer hull (no facets at the bow), clear-coated paint, see-through windscreen, real port and starboard lamps (housing, chrome reflector, lens), upholstered seats with seams and piping, rounded bow cushions (v1 cushions folded at the gunwale), moulded outboard cowl with tilt rams and steering arm, dash gauges, throttle, ski-tow pylon, stern anchor light, boarding ladder, trim tabs, bow eye, bow grab handles, chrome rub-rail insert.",
+   "source": "recon/boats_v2/build_boat.py bp_speedboat.json (the car-game boat builder assets/vehicles/boats/param/build_boat.py with the v2 finish and detail pass; same blueprint file). Photos: Blender renders of this file; before = the current game file.",
+   "checks": [
+    [
+     "Same boat: blueprint unchanged, hull length and beam match the game file",
+     true
+    ],
+    [
+     "Game rules: 29,036 triangles (game limit 60,000), one attached piece (car-game check_attached.py), no node or material named wheel/window, clean mesh (no zero-area or sliver triangles)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still runs v1)",
+     null
+    ]
+   ],
+   "kind": "boat",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_offshore",
+   "title": "Offshore Racer v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_offshore_v2.glb",
+   "sha256": "8f3e2f6cdc6ff783c8c31c6f5b0aa71fd37e9a6c0283df10426d5d434f6c55c9",
+   "thumb": "img/ccc_offshore_v2.jpg",
+   "photos": [
+    "img/ccc_offshore_v2.jpg",
+    "img/ccc_offshore_v2_views.jpg",
+    "img/ccc_offshore_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Offshore Racer (car-game slot 30_offshore_racer), finish and detail pass on the boat the game uses today (Edgar 2026-11-27: \"one dress over on the finishes and a little extra detail\"). Same design, size (9.0 m), layout and colours as the game boat; nothing was redesigned. Changes: Finer hull, clear-coated paint, smooth see-through canopy (v1 was faceted and opaque), deck stripes no longer cross at the bow, moulded twin outboard cowls with a side stripe, real nav lamps, flush foredeck hatch with hinges and handle, NACA intake ducts, canopy grab rails, stern light on the wing, wing edge stripe, trim tabs, bow eye, chrome rub-rail insert.",
+   "source": "recon/boats_v2/build_boat.py bp_offshore.json (the car-game boat builder assets/vehicles/boats/param/build_boat.py with the v2 finish and detail pass; same blueprint file). Photos: Blender renders of this file; before = the current game file.",
+   "checks": [
+    [
+     "Same boat: blueprint unchanged, hull length and beam match the game file",
+     true
+    ],
+    [
+     "Game rules: 26,064 triangles (game limit 60,000), one attached piece (car-game check_attached.py), no node or material named wheel/window, clean mesh (no zero-area or sliver triangles)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still runs v1)",
+     null
+    ]
+   ],
+   "kind": "boat",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_jetski",
+   "title": "Wave Jet v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_jetski_v2.glb",
+   "sha256": "0e42a2ab74f90f1456cd10ffe83634d86ff1d7e03a91308f4afa3c7333e2c7dc",
+   "thumb": "img/ccc_jetski_v2.jpg",
+   "photos": [
+    "img/ccc_jetski_v2.jpg",
+    "img/ccc_jetski_v2_views.jpg",
+    "img/ccc_jetski_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Wave Jet (car-game slot 31_jet_ski), finish and detail pass on the boat the game uses today (Edgar 2026-11-27: \"one dress over on the finishes and a little extra detail\"). Same design, size (3.3 m), layout and colours as the game boat; nothing was redesigned. Changes: Smooth hood and seat (v1 lofts showed facets), clear-coated paint, gauge pod on the steering column, mirrors, grab handle behind the seat, fold-down reboarding step, intake grate under the hull, hood seam, rubber bow bumper, tow eye, real nav lamps, finer hull.",
+   "source": "recon/boats_v2/build_boat.py bp_jetski.json (the car-game boat builder assets/vehicles/boats/param/build_boat.py with the v2 finish and detail pass; same blueprint file). Photos: Blender renders of this file; before = the current game file.",
+   "checks": [
+    [
+     "Same boat: blueprint unchanged, hull length and beam match the game file",
+     true
+    ],
+    [
+     "Game rules: 20,386 triangles (game limit 60,000), one attached piece (car-game check_attached.py), no node or material named wheel/window, clean mesh (no zero-area or sliver triangles)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still runs v1)",
+     null
+    ]
+   ],
+   "kind": "boat",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_gunboat",
+   "title": "River Gunboat v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_gunboat_v2.glb",
+   "sha256": "d11f62cb705f76f3ad5fe99b93cd8e3aaf6ffad5a2bd04411565c4cefd169d3e",
+   "thumb": "img/ccc_gunboat_v2.jpg",
+   "photos": [
+    "img/ccc_gunboat_v2.jpg",
+    "img/ccc_gunboat_v2_views.jpg",
+    "img/ccc_gunboat_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos River Gunboat (car-game slot 32_river_gunboat), finish and detail pass on the boat the game uses today (Edgar 2026-11-27: \"one dress over on the finishes and a little extra detail\"). Same design, size (8.2 m), layout and colours as the game boat; nothing was redesigned. Changes: Finer hull, continuous boot stripe (v1 broke into dashes at the bow), framed windows with tinted glass, cabin doors with hinges and dog handles, roof rail, searchlight, horn, whip antennas, life rings, stanchions and lifelines round both decks, bolted armour plates, ammo boxes, exhaust stack, stern light, bow eye, real nav lamps.",
+   "source": "recon/boats_v2/build_boat.py bp_gunboat.json (the car-game boat builder assets/vehicles/boats/param/build_boat.py with the v2 finish and detail pass; same blueprint file). Photos: Blender renders of this file; before = the current game file.",
+   "checks": [
+    [
+     "Same boat: blueprint unchanged, hull length and beam match the game file",
+     true
+    ],
+    [
+     "Game rules: 37,742 triangles (game limit 60,000), one attached piece (car-game check_attached.py), no node or material named wheel/window, clean mesh (no zero-area or sliver triangles)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still runs v1)",
+     null
+    ]
+   ],
+   "kind": "boat",
+   "category": "vehicles"
+  },
+  {
+   "id": "ccc_airboat",
+   "title": "Swamp Airboat v2",
+   "date": "2026-11-27",
+   "glb": "data/ccc_airboat_v2.glb",
+   "sha256": "95017cea03dedda81c2171a36e62d2625147fad023afac6269debd6c1ad29bc9",
+   "thumb": "img/ccc_airboat_v2.jpg",
+   "photos": [
+    "img/ccc_airboat_v2.jpg",
+    "img/ccc_airboat_v2_views.jpg",
+    "img/ccc_airboat_v2_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Swamp Airboat (car-game slot 33_swamp_airboat), finish and detail pass on the boat the game uses today (Edgar 2026-11-27: \"one dress over on the finishes and a little extra detail\"). Same design, size (5.2 m), layout and colours as the game boat; nothing was redesigned. Changes: Brushed-aluminium rudders with tube frames hinged to the cage (v1: flat black slabs on a mount bracket), engine detail (valve covers, cooling fins, radiator), aluminium fuel tank, instrument panel and rudder stick at the driver seat, upholstered seats, spotlight on the cage, push pole, bow handles, stern light, bow eye, real nav lamps, finer hull, clear-coated paint.",
+   "source": "recon/boats_v2/build_boat.py bp_airboat.json (the car-game boat builder assets/vehicles/boats/param/build_boat.py with the v2 finish and detail pass; same blueprint file). Photos: Blender renders of this file; before = the current game file.",
+   "checks": [
+    [
+     "Same boat: blueprint unchanged, hull length and beam match the game file",
+     true
+    ],
+    [
+     "Game rules: 31,544 triangles (game limit 60,000), one attached piece (car-game check_attached.py), no node or material named wheel/window, clean mesh (no zero-area or sliver triangles)",
+     true
+    ],
+    [
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still runs v1)",
+     null
+    ]
+   ],
+   "kind": "boat",
+   "category": "vehicles"
   }
  ],
  "categories": [
