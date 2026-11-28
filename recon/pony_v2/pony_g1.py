@@ -234,10 +234,39 @@ def hc(y):
     return h if h > 0.002 else 0.0
 
 
-def crease(z):
+def _ss5(t):
+    t = float(np.clip(t, 0, 1)); return t * t * t * (10 - 15 * t + 6 * t * t)     # C2 smoothstep (no curvature step in the zebra)
+
+
+def hop(y):
+    """v6 rear-quarter hop-up ('69 SportsRoof: the side line rises over the rear wheel and the quarter shoulder fills out):
+    0 at the door, 1 over the rear quarter"""
+    H = S.get('hopup')
+    return _ss5((H['y0'] - y) / (H['y0'] - H['y1'])) if H else 0.0
+
+
+def cz(y):
+    """crease height at station y (v6: rises by hopup dz over the rear quarter)"""
+    return S['crease_z'] + (S['hopup']['dz'] * hop(y) if S.get('hopup') else 0.0)
+
+
+def ghi(y):
+    """greenhouse inset from the body side at station y (v6: the fastback narrows towards the tail, gh_rear)"""
+    G = S.get('gh_rear')
+    if not G: return S['gh_inset']
+    return S['gh_inset'] + (G['g'] - S['gh_inset']) * _ss5((G['y0'] - y) / (G['y0'] - G['y1']))
+
+
+def wtop_y(y):
+    H = S.get('hopup')
+    return S['wtop'] + ((H['wtop'] - S['wtop']) * hop(y) if H and 'wtop' in H else 0.0)
+
+
+def crease(z, y=None):
     """the body crease: above it the side leans in crease_h over crease_w; below it the lower panel tucks under the line"""
-    z = np.asarray(z, float); zr, h, w = S['crease_z'], S['crease_h'], S['crease_w']
+    z = np.asarray(z, float); zr, h, w = (S['crease_z'] if y is None else cz(y)), S['crease_h'], S['crease_w']
     up = h * np.clip(1 - (z - zr) / w, 0, 1)
+    if S.get('crease_c1'): up = h * np.clip(1 - (z - zr) / w, 0, 1) ** 2      # v6: no slope step where the lean-in ends (a zebra line)
     tk = math.tan(math.radians(S['crease_tuck'])); d = S['crease_d']
     dn = h - d * (1 - np.exp(-np.clip(zr - z, 0, None) * tk / d))
     return np.where(z >= zr, up, dn)
@@ -254,14 +283,14 @@ def low(y, t):
     zc = zb + (zt - zb) * S['ZC']
     s, c = np.sin(t), np.cos(t)
     zs = np.where(s >= 0, zc + (zt - zc) * np.abs(s) ** (2 / NT), zc - (zc - zb) * np.abs(s) ** (2 / NB))
-    ww = np.where(s >= 0, w - S['wtop'] * np.abs(s) ** 3, w - S['wbot'] * np.abs(s) ** 4)
-    ww = ww + crease(zs) * crease_fade(y)
+    ww = np.where(s >= 0, w - wtop_y(y) * np.abs(s) ** 3, w - S['wbot'] * np.abs(s) ** 4)
+    ww = ww + crease(zs, y) * crease_fade(y)
     n = np.where(s >= 0, NT, NB)
     return ww * np.sign(c) * np.abs(c) ** (2 / n), zs
 
 
 def cut_t(y):
-    xg = float(HW(y)) - S['gh_inset']
+    xg = float(HW(y)) - ghi(y)
     t = np.linspace(0, math.pi / 2, 2000); x, _ = low(y, t)
     return float(np.interp(-xg, -x, t))
 
@@ -296,6 +325,7 @@ def resample(poly, n, w=0.12, ends=True):
 
 
 _CL = {}
+_CY = [0.0]
 
 
 def crease_locked(lowp, nl, f=1.0):
@@ -303,7 +333,7 @@ def crease_locked(lowp, nl, f=1.0):
     crease on each side, with the same split counts on every station: the fold is one clean line along the car (v4's
     snapped-or-skipped crease point left a saw-tooth in the zebra). Where the crease fades out at the nose and tail (f -> 0)
     the points slide back to the plain spacing along the same curve, so the end caps get the usual even ring."""
-    zr = S['crease_z']; z = lowp[:, 1]; x = lowp[:, 0]
+    zr = cz(_CY[0]); z = lowp[:, 1]; x = lowp[:, 0]
     iL = int(np.argmin(np.where(x < 0, np.abs(z - zr), 9.0))); iR = int(np.argmin(np.where(x > 0, np.abs(z - zr), 9.0)))
     if iL > iR: iL, iR = iR, iL
     iL = min(max(iL, 2), len(lowp) // 2 - 2); iR = max(min(iR, len(lowp) - 3), len(lowp) // 2 + 2)
@@ -324,7 +354,7 @@ def body_section(y, nc):
     tc = cut_t(y); M = nc // 2; nl = nc - M
     tl = np.linspace(math.pi - tc, 2 * math.pi + tc, 2400)
     zt, zb = float(ZT(y)), float(ZB(y)); zc = zb + (zt - zb) * S['ZC']
-    zz = np.unique(np.r_[np.linspace(zb + 0.002, zt - 0.002, 400), np.linspace(S['crease_z'] - 0.06, S['crease_z'] + 0.06, 121)])
+    zz = np.unique(np.r_[np.linspace(zb + 0.002, zt - 0.002, 400), np.linspace(cz(y) - 0.06, cz(y) + 0.06, 121)])
     zz = zz[(zz > zb) & (zz < zt)]
     sv = np.where(zz >= zc, ((zz - zc) / (zt - zc)) ** (NT / 2), -((zc - zz) / (zc - zb)) ** (NB / 2))
     asn = np.arcsin(np.clip(sv, -1, 1))
@@ -334,12 +364,13 @@ def body_section(y, nc):
     u = upper(y, 60, 400); wr = u['wall']; wl = wr[::-1] * [-1, 1]
     poly = np.r_[wr, u['cap'][1:-1], wl]
     up = resample(poly, M, 0.35 * min(1.0, u["H"] / 0.12), ends=False)
+    _CY[0] = y
     if S.get('crease_lock'):                   # v5: the crease is a fixed ring index on every station (no snapped / skipped points)
         lo = crease_locked(lowp, nl, crease_fade(y))
     else:
         lo = resample(lowp, nl, 0.30, ends=True)
     if crease_fade(y) > 0 and not S.get('crease_lock'):   # a ring point exactly on the crease on each side: the fold is one sharp line
-        zr = S['crease_z']
+        zr = cz(y)
         for sd in (1, -1):
             near = np.where((np.sign(lowp[:, 0]) == sd) & (np.abs(lowp[:, 1] - zr) < 0.004))[0]
             if not len(near): continue
@@ -353,12 +384,31 @@ def body_section(y, nc):
     return np.c_[R[:, 0], np.full(nc, y), R[:, 1]]
 
 
-def lean(y, z):
+def brow_g(z):
+    """v6 brow depth profile over height: a flat-bottomed band (the lamps sit wholly in it) that rises to the brow over ru
+    above and eases out over rd below, C2 both ways"""
+    B = S['brow']; z = np.atleast_1d(np.asarray(z, float)); dz = z - B['zc']
+    if 'su' in B: g = np.exp(-(dz / np.where(dz > 0, B['su'], B['sd'])) ** 2)      # gaussian band (no flat bottom)
+    else:
+        t = np.where(dz > 0, (dz - B['h0']) / B['ru'], (-dz - B['h0']) / B['rd'])
+        g = np.array([1.0 - _ss5(v) for v in t])
+    return g if g.size > 1 else float(g[0])
+
+
+def lean(y, z, x=None):
     """shark nose: over the last 0.30 m the face leans forward, the upper edge ahead of the lower valance (nose_lean m per m)"""
     k = S.get('nose_lean', 0.0)
     if not k: return np.zeros_like(np.asarray(z, float))
     w = float(np.clip((y - (S["nose"] - 0.60)) / 0.60, 0, 1)) ** 2       # over 0.6 m so the stations never fold back on each other
-    return k * w * (np.asarray(z, float) - S.get('lean_z', 0.72))
+    z = np.asarray(z, float); d = k * w * (z - S.get('lean_z', 0.72))
+    B = S.get('brow')
+    if B:      # v6 '69 face: the grille and lamps sit back in a recess under the peaked hood / fender-tip brow ("sugar scoops")
+        xw = 1.0
+        if x is not None:      # the fender sides stay put: the brow fades out over the last xin m to the side (the scoop wall)
+            xi = float(HW(min(y, S['nose']))) - abs(float(x))
+            xw = _ss5((xi - B.get('xout', 0.01)) / (B.get('xin', 0.13) - B.get('xout', 0.01)))
+        d = d - B['D'] * w * xw * brow_g(z)
+    return d
 
 
 def stations():
@@ -384,10 +434,10 @@ def feature_lines():
         yy = np.linspace(S['tail'], S['nose'], 220)
         for t in (math.pi / 4, -math.pi / 4):
             P_ = [low(y, np.array([t])) for y in yy]
-            FEATURES.append(np.array([[sd * float(px[0]), y + float(lean(y, pz[0])), float(pz[0])] for (px, pz), y in zip(P_, yy)]))
+            FEATURES.append(np.array([[sd * float(px[0]), y + float(lean(y, pz[0], px[0])), float(pz[0])] for (px, pz), y in zip(P_, yy)]))
         tt = np.linspace(-1.2, 1.2, 4000); cl = []
         for y in yy:
-            x, z = low(y, tt); i = int(np.argmin(np.abs(z - S['crease_z']))); cl.append([sd * x[i], y + float(lean(y, z[i])), z[i]])
+            x, z = low(y, tt); i = int(np.argmin(np.abs(z - cz(y)))); cl.append([sd * x[i], y + float(lean(y, z[i], x[i])), z[i]])
         FEATURES.append(np.array(cl))
     for (x_, y_, z_) in (S['wheel_front'], S['wheel_rear']):      # wheel-arch rims: the skin is cut there, a deliberate crisp edge
         for sd in (1, -1):
@@ -402,7 +452,7 @@ def feature_lines():
             FEATURES.append(np.c_[c[:, 0], np.full(len(c), y), c[:, 1]])
 
 
-def close_round(r, rp, rr=0.035, n=8):
+def close_round(r, rp, rr=0.035, n=8, plate=(0.9, 0.78, 0.64, 0.5, 0.36, 0.22, 0.08)):
     """square end: each point turns over on a circle of radius rr towards the ring's own edge normal, then a flat end plate"""
     c = r.mean(0); t = r - rp; t /= np.maximum(np.linalg.norm(t, axis=1, keepdims=True), 1e-9)
     T = np.roll(r, -1, 0) - np.roll(r, 1, 0); m = np.c_[T[:, 2], np.zeros(len(r)), -T[:, 0]]
@@ -416,7 +466,7 @@ def close_round(r, rp, rr=0.035, n=8):
     dy = ye - out[-1][:, 1]
     out = [o + np.c_[np.zeros(len(o)), dy * (k + 1) / n, np.zeros(len(o))] for k, o in enumerate(out)]
     e = out[-1]; ce = e.mean(0)
-    out += [ce + (e - ce) * kk for kk in (0.9, 0.78, 0.64, 0.5, 0.36, 0.22, 0.08)]
+    out += [ce + (e - ce) * kk for kk in plate]
     return out
 
 
@@ -425,15 +475,23 @@ def build_body():
     if S.get('crease_lock'): body_section(0.0, nc)        # fix the crease-locked point counts on the mid-car section
     ys = stations(); rings = [body_section(y, nc) for y in ys]
     FEATURES.append(rings[0]); FEATURES.append(rings[-1])
-    cb = close_round(rings[0], rings[1], S['end_r_back'], 11); cf = close_round(rings[-1], rings[-2], S['end_r'], 11)
+    cb = close_round(rings[0], rings[1], S['end_r_back'], 11); cf = close_round(rings[-1], rings[-2], S['end_r'], 11, *(() if not S.get('brow') else (tuple(np.linspace(0.96, 0.04, 24)),)))
     for c_ in (cb, cf): FEATURES.extend([c_[5], c_[10]])           # the crisp end turn-overs (tail and nose edges)
     rings = cb[::-1] + rings + cf
     if S.get('nose_lean'):                       # lean the nose after the end turn-over is built, so the face stays one clean plate
-        rings = [np.c_[r[:, 0], r[:, 1] + np.array([lean(min(yy, S['nose']), zz) for yy, zz in zip(r[:, 1], r[:, 2])]), r[:, 2]] for r in rings]
+        rings = [np.c_[r[:, 0], r[:, 1] + np.array([lean(min(yy, S['nose']), zz, xx) for xx, yy, zz in zip(r[:, 0], r[:, 1], r[:, 2])]), r[:, 2]] for r in rings]
         for k in range(len(FEATURES)):
             f_ = FEATURES[k]
             if f_.ndim == 2 and f_[:, 1].max() > S['nose'] - 0.61 and f_[:, 1].min() > S['nose'] - 0.61:
-                FEATURES[k] = np.c_[f_[:, 0], f_[:, 1] + np.array([lean(min(yy, S['nose']), zz) for yy, zz in zip(f_[:, 1], f_[:, 2])]), f_[:, 2]]
+                FEATURES[k] = np.c_[f_[:, 0], f_[:, 1] + np.array([lean(min(yy, S['nose']), zz, xx) for xx, yy, zz in zip(f_[:, 0], f_[:, 1], f_[:, 2])]), f_[:, 2]]
+    if S.get('brow'):       # v6: the brow edge and the lamp-pocket walls are deliberate crisp lines
+        B = S['brow']; xr = float(HW(S['nose'])); zt_ = B['zc'] + (B['h0'] + 0.5 * B['ru'] if 'h0' in B else B['su'])
+        xs_ = np.linspace(-xr + 0.02, xr - 0.02, 120)
+        FEATURES.append(np.array([[x, S['nose'] + float(lean(S['nose'], zt_, x)), zt_] for x in xs_]))
+        for sd in (1, -1):
+            for xx in (xr - B.get('xin', 0.13) * 0.3, xr - B.get('xin', 0.13) * 0.7):
+                zs_ = np.linspace(B['zc'] - B.get('h0', 0) - B.get('rd', B.get('sd')), B['zc'] + B.get('h0', 0) + B.get('ru', B.get('su')), 60)
+                FEATURES.append(np.array([[sd * xx, S['nose'] + float(lean(S['nose'], z, sd * xx)), z] for z in zs_]))
     V, F = loft(rings, cap0=True, cap1=True)
     return np.asarray(V), F
 
@@ -603,7 +661,7 @@ def face_grid(x0, x1, z0, z1, off, nx=16, nz=8, rear=False, rc=0.0):
 
 def build_cowl():
     """black cowl / wiper panel across the base of the windshield: covers the pillar feet and gives the hood a crisp back edge"""
-    xe = float(HW(Y_WS0)) - S['gh_inset'] + 0.008
+    xe = float(HW(Y_WS0)) - ghi(Y_WS0) + 0.008
     us = np.r_[np.linspace(-xe, -xe + 0.24, 13), np.linspace(-xe + 0.30, xe - 0.30, 9), np.linspace(xe - 0.24, xe, 13)]
     y0, y1 = Y_WS0 - 0.075, Y_WS0 + 0.075; vs = np.linspace(y0, y1, 9)
     ky = lambda u: 1.0 + 0.25 * (lambda t: t * t * (3 - 2 * t))(float(np.clip((abs(u) - (xe - 0.28)) / 0.24, 0, 1)))
@@ -634,7 +692,7 @@ def section_line(y, side, z_from, off, r, step=None):
     w = upper(y, 200, 40)['wall']; Lw = _arc(w); k_ = Lw <= 0.026
     if k_.sum() > 1: x, z = np.r_[x, w[k_][1:, 0]], np.r_[z, w[k_][1:, 1]]
     poly = np.c_[x, z]; seg = np.linalg.norm(np.diff(poly, axis=0), axis=1); L = np.r_[0, np.cumsum(seg)]
-    q = np.unique(np.r_[np.arange(0, L[-1], step), L[-1], np.interp(S['crease_z'], z, L) if z[0] < S['crease_z'] < z[-1] else L[-1]])
+    q = np.unique(np.r_[np.arange(0, L[-1], step), L[-1], np.interp(cz(y), z, L) if z[0] < cz(y) < z[-1] else L[-1]])
     P2 = np.c_[np.interp(q, L, x), np.interp(q, L, z)]
     T = np.gradient(P2, axis=0); T /= np.maximum(np.linalg.norm(T, axis=1, keepdims=True), 1e-9)
     N = np.c_[T[:, 1], -T[:, 0]]
@@ -1271,7 +1329,10 @@ def front_boss429():
     kit_on_face(gb, 0.0, GZ, out)
     q, n = hit((0.0, 4.0, GZ + 0.13), (0, -1, 0))
     ring = LK.frame_ring(RW + 0.02 + 0.012, RH + 0.01 + 0.012, 0.035, [(0.012, -0.030), (0.012, 0.004), (0.008, 0.009), (0.002, 0.007), (0.0, -0.030)], 5 if Q >= 0.8 else 4)
-    out.setdefault('grille_surround', []).append(LK.place(ring, np.array([0.0, q[1] - 0.004, GZ]), np.array([0, 1.0, 0])))
+    rv, rf = LK.place(ring, np.array([0.0, q[1] - 0.004, GZ]), np.array([0, 1.0, 0]))
+    if S.get('brow'):           # v6: the chrome ring follows the face set back under the brow
+        rv = np.asarray(rv, float).copy(); rv[:, 1] += [float(lean(S['nose'], v[2], v[0])) - float(lean(S['nose'], GZ + 0.13, v[0])) for v in rv]
+    out.setdefault('grille_surround', []).append((rv, rf))
     xs_ = G5[3] if G5 else (0.455, 0.690)
     for x in (-xs_[1], -xs_[0], xs_[0], xs_[1]):
         kit_on_face(pony_headlamp(0.068), x, GZ, out, sink=-0.030 if not G5 else -0.048, rename=HEAD)
@@ -1515,7 +1576,9 @@ def arch_cut(o):
         _m = _b.new(); _m.from_mesh(c.data); _b.ops.recalc_face_normals(_m, faces=_m.faces[:]); _m.to_mesh(c.data); _m.free()
         boolean(o, c); bpy.data.objects.remove(c); G.TRIS.pop('recess_cutter', None)
         yf = y1 if y1 > 0 else y0
-        FEATURES.append(np.c_[lp[:, 0], np.full(n_, S['nose'] + 0.03 if y1 > 0 else S['tail'] - 0.03), zc + lp[:, 1]])
+        yl = np.full(n_, S['nose'] + 0.03 if y1 > 0 else S['tail'] - 0.03)
+        if y1 > 0 and S.get('brow'): yl = yl - 0.03 + np.array([float(lean(S['nose'], zc + pz, px)) for px, pz in lp])
+        FEATURES.append(np.c_[lp[:, 0], yl, zc + lp[:, 1]])
     _m = _b.new(); _m.from_mesh(o.data)
     _b.ops.triangulate(_m, faces=_m.faces[:], quad_method='BEAUTY', ngon_method='BEAUTY')
     for _ in range(3): _b.ops.dissolve_degenerate(_m, dist=1e-4, edges=[e for e in _m.edges if min(v.co.z for v in e.verts) < 0.80])
@@ -1538,12 +1601,12 @@ if _fa:       # the shape guide (wire frame) the skin is built on: section rings
     _ys = np.unique(np.r_[np.arange(S['tail'] + 0.02, S['nose'] - 0.01, 0.10), [Y_WS0 - 0.005, Y_BL0 + 0.005]])
     _R = [body_section(float(y), 64) for y in _ys]
     if S.get('nose_lean'):
-        _R = [np.c_[r[:, 0], r[:, 1] + np.array([lean(min(yy, S['nose']), zz) for yy, zz in zip(r[:, 1], r[:, 2])]), r[:, 2]] for r in _R]
+        _R = [np.c_[r[:, 0], r[:, 1] + np.array([lean(min(yy, S['nose']), zz, xx) for xx, yy, zz in zip(r[:, 0], r[:, 1], r[:, 2])]), r[:, 2]] for r in _R]
     _long = [np.array([r[i] for r in _R]) for i in range(64)]
     _crv = {'top_centre': [[0.0, y, float(ZT(y) + hc(y))] for y in np.linspace(S['tail'], S['nose'], 300)],
             'bottom_centre': [[0.0, y, float(ZB(y))] for y in np.linspace(S['tail'], S['nose'], 200)]}
     for sd in (1, -1):
-        _crv['plan_%d' % sd] = [[sd * float(HW(y)), y, S['crease_z']] for y in np.linspace(S['tail'], S['nose'], 200)]
+        _crv['plan_%d' % sd] = [[sd * float(HW(y)), y, cz(y)] for y in np.linspace(S['tail'], S['nose'], 200)]
     json.dump({'rings': [r.round(4).tolist() for r in _R], 'long': [l.round(4).tolist() for l in _long], 'curves': _crv,
                'wheels': [list(S['wheel_front']), list(S['wheel_rear'])], 'tyre_r': S['tyre_r']}, open(_fa[0][8:], 'w'))
 
@@ -1583,7 +1646,7 @@ def split_panels(o):
         for sd in (1, -1):
             cl = []
             for y in yy:
-                x, z = low(y, tt); i = int(np.argmin(np.abs(z - S['crease_z']))); cl.append([sd * x[i], y + float(lean(y, z[i])), z[i]])
+                x, z = low(y, tt); i = int(np.argmin(np.abs(z - cz(y)))); cl.append([sd * x[i], y + float(lean(y, z[i], x[i])), z[i]])
             CL_.append(np.array(cl))
         for l in CL_:
             for i in range(len(l) - 1):

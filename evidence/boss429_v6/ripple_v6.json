@@ -1,0 +1,154 @@
+{
+ "rule": "reflection stripes along the car (1 cm steps, local quadratic over +-6 cm): every body panel and the glass p99 normal residual <= 0.35 deg and p99 position residual <= 0.3 mm",
+ "status": "PASS",
+ "parts": {
+  "body_shell_quarter_r": {
+   "samples": 1845,
+   "deg_p95": 0.104,
+   "deg_p99": 0.229,
+   "deg_max": 0.81,
+   "worst_at": [
+    0.859,
+    -2.218,
+    0.845
+   ],
+   "mm_p99": 0.041,
+   "mm_max": 0.07,
+   "status": "PASS"
+  },
+  "body_shell_fender_front_r": {
+   "samples": 1397,
+   "deg_p95": 0.045,
+   "deg_p99": 0.153,
+   "deg_max": 0.83,
+   "worst_at": [
+    0.891,
+    0.712,
+    0.8
+   ],
+   "mm_p99": 0.035,
+   "mm_max": 0.05,
+   "status": "PASS"
+  },
+  "body_shell_door_r": {
+   "samples": 1230,
+   "deg_p95": 0.024,
+   "deg_p99": 0.062,
+   "deg_max": 0.33,
+   "worst_at": [
+    0.758,
+    -0.308,
+    0.875
+   ],
+   "mm_p99": 0.032,
+   "mm_max": 0.05,
+   "status": "PASS"
+  },
+  "glass": {
+   "samples": 7445,
+   "deg_p95": 0.067,
+   "deg_p99": 0.11,
+   "deg_max": 0.22,
+   "worst_at": [
+    0.712,
+    0.382,
+    0.965
+   ],
+   "mm_p99": 0.039,
+   "mm_max": 0.08,
+   "status": "PASS"
+  },
+  "body_shell_roof": {
+   "samples": 3281,
+   "deg_p95": 0.125,
+   "deg_p99": 0.247,
+   "deg_max": 0.34,
+   "worst_at": [
+    0.144,
+    -0.038,
+    1.289
+   ],
+   "mm_p99": 0.064,
+   "mm_max": 0.09,
+   "status": "PASS"
+  },
+  "body_shell_hood": {
+   "samples": 1538,
+   "deg_p95": 0.172,
+   "deg_p99": 0.238,
+   "deg_max": 0.24,
+   "worst_at": [
+    0.045,
+    2.132,
+    0.795
+   ],
+   "mm_p99": 0.053,
+   "mm_max": 0.05,
+   "status": "PASS"
+  },
+  "body_shell_quarter_l": {
+   "samples": 1849,
+   "deg_p95": 0.094,
+   "deg_p99": 0.233,
+   "deg_max": 0.78,
+   "worst_at": [
+    -0.859,
+    -2.218,
+    0.845
+   ],
+   "mm_p99": 0.041,
+   "mm_max": 0.08,
+   "status": "PASS"
+  },
+  "body_shell_door_l": {
+   "samples": 1181,
+   "deg_p95": 0.025,
+   "deg_p99": 0.047,
+   "deg_max": 0.19,
+   "worst_at": [
+    -0.758,
+    -0.328,
+    0.875
+   ],
+   "mm_p99": 0.031,
+   "mm_max": 0.06,
+   "status": "PASS"
+  },
+  "body_shell_fender_front_l": {
+   "samples": 1397,
+   "deg_p95": 0.054,
+   "deg_p99": 0.154,
+   "deg_max": 0.84,
+   "worst_at": [
+    -0.892,
+    0.712,
+    0.8
+   ],
+   "mm_p99": 0.031,
+   "mm_max": 0.05,
+   "status": "PASS"
+  }
+ },
+ "worst": [
+  [
+   0.247,
+   "body_shell_roof"
+  ],
+  [
+   0.238,
+   "body_shell_hood"
+  ],
+  [
+   0.233,
+   "body_shell_quarter_l"
+  ],
+  [
+   0.229,
+   "body_shell_quarter_r"
+  ],
+  [
+   0.154,
+   "body_shell_fender_front_l"
+  ]
+ ]
+}
