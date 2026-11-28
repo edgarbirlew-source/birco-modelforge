@@ -1,0 +1,62 @@
+{
+ "cowl": {
+  "median": 5.45,
+  "p95": 7.66,
+  "max": 7.9
+ },
+ "deck_lid": {
+  "median": 0.3,
+  "p95": 3.72,
+  "max": 5.34
+ },
+ "door_l": {
+  "median": 0.52,
+  "p95": 1.89,
+  "max": 2.88
+ },
+ "door_r": {
+  "median": 0.5,
+  "p95": 2.16,
+  "max": 3.13
+ },
+ "fender_front_l": {
+  "median": 0.68,
+  "p95": 1.99,
+  "max": 3.16
+ },
+ "fender_front_r": {
+  "median": 0.71,
+  "p95": 2.09,
+  "max": 2.85
+ },
+ "hood": {
+  "median": 0.64,
+  "p95": 3.88,
+  "max": 6.37
+ },
+ "nose_panel": {
+  "median": 0.84,
+  "p95": 2.08,
+  "max": 3.75
+ },
+ "quarter_l": {
+  "median": 0.91,
+  "p95": 3.13,
+  "max": 5.22
+ },
+ "quarter_r": {
+  "median": 0.91,
+  "p95": 3.18,
+  "max": 5.23
+ },
+ "roof": {
+  "median": 1.7,
+  "p95": 4.41,
+  "max": 7.9
+ },
+ "tail_panel": {
+  "median": 4.39,
+  "p95": 5.78,
+  "max": 6.06
+ }
+}

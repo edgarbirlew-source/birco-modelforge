@@ -186,6 +186,11 @@ SPECS['boss429'] = _boss429()
 S = SPECS[CAR]
 S.setdefault('nose_hw', 0.0); S.setdefault('ZB0', 0.0)
 if '--spec' in ARGS: S.update(json.load(open(ARGS[ARGS.index('--spec') + 1])))
+_ds = [a for a in ARGS if a.startswith('--dumpspec=')]
+if _ds:          # the car's spec as JSON (before drop/hc_add), to be edited and passed back with --spec
+    json.dump({k: (np.asarray(v).tolist() if isinstance(v, (list, tuple, np.ndarray)) else v) for k, v in S.items()
+               if isinstance(v, (int, float, str, bool, list, tuple, np.ndarray)) or v is None}, open(_ds[0][11:], 'w'), indent=0)
+    sys.exit(0)
 
 G.reset(); SC = G.SC
 mat('paint_body', S['paint'], S.get('paint_metal', 0.35), S.get('paint_rough', 0.22), coat=1.0)            # clear coat over the paint (VG21)
@@ -656,6 +661,12 @@ def build_handles():
     return merge(*out)
 
 
+def P_rr(w, h, y, r=0.45, n=24):
+    """a rounded rectangle (half width w, half height h) in the x-z plane at y: superellipse, exponent 4"""
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False); c, s_ = np.cos(a), np.sin(a)
+    return np.c_[w * np.sign(c) * np.abs(c) ** 0.5, np.full(n, y), h * np.sign(s_) * np.abs(s_) ** 0.5]
+
+
 def build_mirrors():
     """body-colour racing mirrors: a foot on the door skin under the front corner of the glass (7 mm into it), a short stem,
     a bullet head pointing forward, mirror glass on its back"""
@@ -666,6 +677,19 @@ def build_mirrors():
         foot = rbox((0, 0, 0), (0.03, 0.10, 0.05), 0.012, 4); foot = (foot[0] + p + n * 0.008, foot[1])
         hc_ = p + n * 0.006 + [0, -0.01, 0.085]
         stem = tube([p + n * 0.012, p + n * 0.024 + [0, 0, 0.035], hc_ - n * 0.004 + [0, 0, -0.03]], 0.010, 10)
+        if S.get('mirror_style') == 'racing':
+            # '69-70 racing mirror (recon/boss429/v4/SPECS.md): 4.25 in pad, a squared-off housing that tapers to a rounded
+            # nose pointing forward, flat glass on its back; head about 5 x 3 in, body colour
+            hw_, hh_ = 0.064, 0.038; prof = []
+            for t_ in np.linspace(0, 1, 9):
+                ys_ = -0.012 + 0.085 * t_; k_ = 1 - 0.62 * t_ ** 1.6
+                prof.append((ys_, hw_ * k_, hh_ * (1 - 0.35 * t_ ** 1.6)))
+            rings_ = [P_rr(w_, h_, ys_) for ys_, w_, h_ in prof]
+            head = loft(rings_, cap0=True, cap1=True); head = (np.asarray(head[0]) + hc_ + [s * 0.02, 0, 0], head[1])
+            g0 = np.array([[x_, -0.0135, z_] for x_, z_ in P_rr(hw_ - 0.006, hh_ - 0.006, 0)[:, [0, 2]]])
+            gl = (np.vstack([g0, [[0, -0.0135, 0]]]) + hc_ + [s * 0.02, 0, 0], [(len(g0), (i_ + 1) % len(g0), i_) for i_ in range(len(g0))])
+            foot = rbox((0, 0, 0), (0.03, 0.108, 0.05), 0.012, 4); foot = (foot[0] + p + n * 0.008, foot[1])
+            parts.append((s, [foot, stem, head], gl)); continue
         R = 0.040
         prof = [(0.0, 0.072), (0.015, 0.066), (0.026, 0.050), (0.035, 0.025), (R, 0.0), (R, -0.012), (0.0, -0.012)]   # bullet nose forward
         head = lathe(prof, 20, 'y'); head = (np.asarray(head[0]) + hc_, head[1])
@@ -1239,7 +1263,9 @@ def rear_boss429():
 def hood_boss429():
     """the Boss 429 hood scoop: a big low flat scoop on the front half of the hood, open mouth facing forward; the '69
     SportsRoof dummy scoops on the rear quarters behind the doors; black chin spoiler"""
-    hs, hm = scoop(0.0, 0.95, 1.70, 0.66, 0.018, 0.085, r=0.016)
+    # size from the researched part (recon/boss429/v4/SPECS.md): 26-27.75 in long, 21.25-23 in wide, 3.5-4.5 in tall at the mouth
+    y1 = S.get('scoop_y1', 1.70); L_, W_, H_ = S.get('scoop_lwh', (0.75, 0.66, 0.085))
+    hs, hm = scoop(0.0, y1 - L_, y1, W_, 0.018, H_, r=0.016)
     sc, mo = quarter_scoops(y=-1.02, z=0.815, L=0.20, H=0.070, out_=0.028)
     return {'hood_scoop': (hs, 'paint_body'), 'hood_scoop_mouths': (hm, 'mech_scoop_black'),
             'side_scoops': (sc, 'paint_body'), 'side_scoop_mouths': (mo, 'mech_scoop_black')}
@@ -1510,6 +1536,19 @@ def split_panels(o):
     V = np.array([v.co[:] for v in me.vertices])
     for L in sorted(set(lab)):
         idx = np.nonzero(lab == L)[0]
+        # slivers the cuts leave that touch no other face of their panel (a few faces, under 1 cm2): dropped, not orphans
+        e2f = {}
+        for i in idx:
+            vs_ = me.polygons[i].vertices
+            for k_ in range(len(vs_)): e2f.setdefault(tuple(sorted((vs_[k_], vs_[(k_ + 1) % len(vs_)]))), []).append(i)
+        Gs = _nx.Graph(); Gs.add_nodes_from(idx.tolist())
+        for fs in e2f.values():
+            for a_ in fs[1:]:
+                if me.polygons[a_].material_index == me.polygons[fs[0]].material_index: Gs.add_edge(fs[0], a_)
+        drop = set()
+        for comp in _nx.connected_components(Gs):
+            if len(comp) < 12 and sum(me.polygons[i].area for i in comp) < 1e-4: drop |= comp
+        if drop: idx = np.array([i for i in idx if i not in drop])
         used = np.unique(np.concatenate([list(me.polygons[i].vertices) for i in idx])); remap = {int(v): k for k, v in enumerate(used)}
         Fp = [tuple(remap[v] for v in me.polygons[i].vertices) for i in idx]
         mi = [me.polygons[i].material_index for i in idx]
@@ -1596,6 +1635,58 @@ for nm, (x, y, z), side in (('wheel_front_l', S['wheel_front'], -1), ('wheel_fro
                        'brake_disc', 'brake_caliper'], mi=mi, parent=root)
     w.location = (side * x, y, z)
 
+# ------------------------------------------------------------------ photo warp (Edgar 2026-11-28: photo build is the shape authority)
+_wp = [a for a in ARGS if a.startswith('--warp=')]
+WARP = None
+if _wp:
+    _z = np.load(_wp[0][7:]); WARP = (_z['F'].astype(np.float64), np.asarray(_z['lo'], float), float(_z['h']))
+
+def warp_pts(Q):
+    """displacement of world points Q (n,3) from the smooth photo warp field (trilinear on a regular grid)"""
+    F, lo, h = WARP; g = (np.asarray(Q, float) - lo) / h; sh = np.array(F.shape[1:]) - 1
+    g = np.clip(g, 0, sh - 1e-6); i = np.floor(g).astype(int); t = g - i; out = np.zeros((len(g), 3))
+    for dx in (0, 1):
+        for dy in (0, 1):
+            for dz in (0, 1):
+                w = (t[:, 0] if dx else 1 - t[:, 0]) * (t[:, 1] if dy else 1 - t[:, 1]) * (t[:, 2] if dz else 1 - t[:, 2])
+                out += w[:, None] * F[:, i[:, 0] + dx, i[:, 1] + dy, i[:, 2] + dz].T
+    return out
+
+def apply_warp():
+    """move every part with the field: skin, glass, trim and bumpers bend with it; small parts (lamps, handles, badges) and the
+    wheels move whole, so they keep their exact shape; the panels then get one shared set of smooth normals again"""
+    for o in [o for o in SC.objects if o.type == 'MESH']:
+        me = o.data; n = len(me.vertices)
+        if not n: continue
+        M = np.array(o.matrix_world); Mi = np.linalg.inv(M)
+        V = np.empty(n * 3); me.vertices.foreach_get('co', V); V = V.reshape(-1, 3)
+        Wd = V @ M[:3, :3].T + M[:3, 3]
+        diag = np.linalg.norm(Wd.max(0) - Wd.min(0))
+        if o.name.startswith('wheel_') or diag < 0.35: D = np.repeat(warp_pts(Wd.mean(0)[None]), n, 0)
+        else: D = warp_pts(Wd)
+        Wn = Wd + D; L = Wn @ Mi[:3, :3].T + Mi[:3, 3]
+        me.vertices.foreach_set('co', L.ravel()); me.update()
+    pan = [o for o in SC.objects if o.type == 'MESH' and o.name.startswith('body_shell_')]
+    acc = {}
+    for o in pan:
+        me = o.data; M = np.array(o.matrix_world)
+        for f in me.polygons:
+            fn = np.array(f.normal[:]) * f.area
+            for v in f.vertices:
+                k = tuple(np.round(M[:3, :3] @ np.array(me.vertices[v].co[:]) + M[:3, 3], 5))
+                acc[k] = acc.get(k, 0) + fn
+    c40 = math.cos(math.radians(40))
+    for o in pan:
+        me = o.data; M = np.array(o.matrix_world); ln = []
+        for f in me.polygons:
+            fn = np.array(f.normal[:])
+            for li in range(f.loop_start, f.loop_start + f.loop_total):
+                v = me.loops[li].vertex_index
+                a = acc[tuple(np.round(M[:3, :3] @ np.array(me.vertices[v].co[:]) + M[:3, 3], 5))]; a = a / (np.linalg.norm(a) + 1e-12)
+                ln.append(tuple(map(float, a if a @ fn > c40 else fn)))
+        me.normals_split_custom_set(ln)
+
+if WARP is not None: apply_warp()
 for o in [o for o in SC.objects if o.type == 'MESH']: G.clean_mesh(o)
 for o in [o for o in SC.objects if o.type == 'MESH' and o.name in ('mirror_l', 'mirror_r')]: G.drop_loose(o)
 
@@ -1609,6 +1700,8 @@ SC['birco'] = json.dumps({'vehicle': S['name'], 'blueprint': 'pony_g1', 'car': C
                           'method': 'analytic one-skin fastback coupe body + parts laid on the skin + baked AO; no textures'})
 print('REPORT', json.dumps({'tris_total': int(sum(G.TRIS.values())), 'tris': {k: int(v) for k, v in sorted(G.TRIS.items(), key=lambda kv: -kv[1])}}))
 feature_lines()
+if WARP is not None:
+    for _i, _l in enumerate(FEATURES): FEATURES[_i] = np.asarray(_l, float) + warp_pts(np.asarray(_l, float))
 json.dump(dict(about='deliberate crisp lines of ' + S['name'] + ' (pony_g1.py feature_lines); recon/sedan/gates.py MF_FEATURES',
                tol=0.03, max_deg=40.0, lines=[np.round(np.asarray(l), 4).tolist() for l in FEATURES]),
           open(OUT.replace('.glb', '.features.json'), 'w'))
