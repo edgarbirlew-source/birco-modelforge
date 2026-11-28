@@ -1,0 +1,57 @@
+{
+ "id": "app_20261128T024621Z-b52c21_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.jpg",
+  "photo_1.jpg",
+  "photo_2.jpg",
+  "photo_3.jpg",
+  "photo_4.jpg"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 150000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261128T024621Z-b52c21: owner's instruction \"1969 Boss 429 Mustang\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261128T024621Z-b52c21",
+  "name": "Boss 429 Mustang",
+  "kind": "vehicle",
+  "purpose": null,
+  "instruction": "1969 Boss 429 Mustang",
+  "size": {
+   "length_m": 4.8,
+   "basis": "1969 Ford Mustang SportsRoof (Boss 429) overall length about 187.4 in / 4.76 m, not measured"
+  },
+  "faces": null,
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T024621Z-b52c21&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T024621Z-b52c21&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T024621Z-b52c21&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T024621Z-b52c21&n=3"
+   },
+   {
+    "n": 4,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T024621Z-b52c21&n=4"
+   }
+  ]
+ }
+}
