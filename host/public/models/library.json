@@ -2780,6 +2780,50 @@
    "category": "vehicles"
   },
   {
+   "id": "boss429_v7",
+   "title": "Boss 429 Mustang v7 ('69 identity pass)",
+   "date": "2026-11-28",
+   "glb": "data/boss429_v7.glb",
+   "sha256": "acd9e4765dc044387a19d183cfb2354b83dec77b2c68ec2a74ccc2a94ed23470",
+   "thumb": "img/boss429_v7_thumb.jpg",
+   "photos": [
+    "img/boss429_v7_photos_v6_v7.jpg",
+    "img/boss429_v7_overlay.jpg",
+    "img/boss429_v7_views.jpg"
+   ],
+   "summary": "Edgar's Boss 429 after his v6 review ('looks good but isn't a 69 Boss 429'). Each signature feature was checked against published descriptions of the 1969 Boss 429 and Edgar's photos (table in recon/boss429/v7/README.md). New: peaked front fender lines and a vee'd hood crown; the side body line now starts high at the fender tip and runs back slightly downward; BOSS 429 decals on both front fenders; broad Magnum 500 style spokes; dual colour-keyed racing mirrors. Kept, because they already match: size, black grille with high beams at its ends and low beams in the fender pockets, body-colour scoop at its published size, the quarter hop-up and scoop, the fastback with no louvres, the tail, no stripes. Gloss black. 450,000 triangles (preview, not a game model). v6 and earlier kept.",
+   "source": "Procedural build recon/pony_v2/pony_g1.py --car=boss429 --spec recon/boss429/v7/spec_boss429_v7.json --q=1.5 --qbody=2.0; spec from v6's by recon/boss429/v7/make_spec.py (sources and feature table in the README there). No photo pixels, no textures. The BOSS 429 lettering is a Ford mark: private development only, licence review before any public use. Geometry: ours.",
+   "checks": [
+    [
+     "Reflection stripes (recon/sedan/ripple.py, p99 0.35 deg or less): PASS on every panel and the glass, worst 0.34 deg (front fenders and quarters)",
+     true
+    ],
+    [
+     "Smooth (no crease over 20 deg off the declared lines), overlap and orphan: PASS",
+     true
+    ],
+    [
+     "Outline against Edgar's 5 photos (development photos, not an independent test): 0.923-0.947, within 0.3 points of v6 on each",
+     null
+    ],
+    [
+     "Still differs: no running-horse emblem in the grille (photos 1 and 5 show one), plain lettering instead of the outlined decal face, Magnum 500 approximated, height 0.6 in over and track 0.8 in under the published figures (kept at the photo fit)",
+     null
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: not in the game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "use": "preview",
+   "category": "vehicles"
+  },
+  {
    "id": "scn_trees",
    "title": "Scenery kit: trees",
    "glb": "data/scn_trees_v2.glb",
