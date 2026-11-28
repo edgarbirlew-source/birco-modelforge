@@ -1,0 +1,58 @@
+{
+ "id": "app_20261128T034236Z-398c96_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.jpg",
+  "photo_1.jpg",
+  "photo_2.jpg",
+  "photo_3.jpg",
+  "photo_4.jpg"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261128T034236Z-398c96: owner's instruction \"Very good but need to smooth out the glass and give a lot more detail.\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261128T034236Z-398c96",
+  "name": "Boss 429 Mustang (rebuilt)",
+  "kind": "vehicle",
+  "purpose": "",
+  "instruction": "Very good but need to smooth out the glass and give a lot more detail.",
+  "size": {
+   "length_m": 4.8,
+   "basis": "1969 Ford Mustang SportsRoof (Boss 429) overall length about 187.4 in / 4.76 m, not measured",
+   "applied": true
+  },
+  "faces": 300000,
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T034236Z-398c96&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T034236Z-398c96&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T034236Z-398c96&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T034236Z-398c96&n=3"
+   },
+   {
+    "n": 4,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T034236Z-398c96&n=4"
+   }
+  ]
+ }
+}
