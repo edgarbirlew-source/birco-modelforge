@@ -21,6 +21,7 @@ def write_glb(path,meshes,root=None):
         if m.get('UV') is not None:
             at['TEXCOORD_0']=acc(m['UV'].astype(np.float32),5126,'VEC2',34962)
             if m.get('tex') is not None: mat['pbrMetallicRoughness']['baseColorTexture']={'index':img(m['tex'])}
+            if m.get('mr_tex') is not None: mat['pbrMetallicRoughness']['metallicRoughnessTexture']={'index':img(m['mr_tex'])}; mat['pbrMetallicRoughness']['roughnessFactor']=1.0
             if m.get('normal_tex') is not None: mat['normalTexture']={'index':img(m['normal_tex'],'JPEG'),'scale':m.get('normal_scale',1.0)}
         j['materials'].append(mat)
         ind=acc(m['F'].astype(np.uint32).ravel(),5125,'SCALAR',34963)
