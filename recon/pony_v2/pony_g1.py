@@ -244,7 +244,9 @@ def crease(z):
 
 
 def crease_fade(y):
-    return float(min(np.clip((S['nose'] - 0.06 - y) / 0.12, 0, 1), np.clip((y - S['tail'] - 0.06) / 0.12, 0, 1)))
+    L_ = S.get('crease_fade_len', 0.12)          # v5: 0.40 m with a smoothstep; over 12 cm the tuck under the crease made a lump
+    f = float(min(np.clip((S['nose'] - 0.06 - y) / L_, 0, 1), np.clip((y - S['tail'] - 0.06) / L_, 0, 1)))
+    return f * f * (3 - 2 * f) if S.get('crease_fade_len') else f
 
 
 def low(y, t):
@@ -293,6 +295,31 @@ def resample(poly, n, w=0.12, ends=True):
     return np.c_[np.interp(q, L, poly[:, 0]), np.interp(q, L, poly[:, 1])]
 
 
+_CL = {}
+
+
+def crease_locked(lowp, nl, f=1.0):
+    """resample the lower section (left belt, under the floor, right belt) so that one fixed ring index lands exactly on the
+    crease on each side, with the same split counts on every station: the fold is one clean line along the car (v4's
+    snapped-or-skipped crease point left a saw-tooth in the zebra). Where the crease fades out at the nose and tail (f -> 0)
+    the points slide back to the plain spacing along the same curve, so the end caps get the usual even ring."""
+    zr = S['crease_z']; z = lowp[:, 1]; x = lowp[:, 0]
+    iL = int(np.argmin(np.where(x < 0, np.abs(z - zr), 9.0))); iR = int(np.argmin(np.where(x > 0, np.abs(z - zr), 9.0)))
+    if iL > iR: iL, iR = iR, iL
+    iL = min(max(iL, 2), len(lowp) // 2 - 2); iR = max(min(iR, len(lowp) - 3), len(lowp) // 2 + 2)
+    sg = np.diff(lowp, axis=0); sl = np.linalg.norm(sg, axis=1)
+    cr = sg[:-1, 0] * sg[1:, 1] - sg[:-1, 1] * sg[1:, 0]
+    ang = np.r_[0, np.abs(np.arctan2(cr, np.sum(sg[:-1] * sg[1:], axis=1)))]
+    L = np.r_[0, np.cumsum(sl + 0.30 * ang)]
+    if 'n' not in _CL:
+        n_ = nl - 1; a = max(3, int(round(n_ * L[iL] / L[-1]))); c = max(3, int(round(n_ * (L[-1] - L[iR]) / L[-1])))
+        _CL['n'] = (a, n_ - a - c, c)
+    a, b, c = _CL['n']
+    ql = np.r_[np.linspace(0, L[iL], a + 1), np.linspace(L[iL], L[iR], b + 1)[1:], np.linspace(L[iR], L[-1], c + 1)[1:]]
+    q = (1 - f) * np.linspace(0, L[-1], nl) + f * ql
+    return np.c_[np.interp(q, L, lowp[:, 0]), np.interp(q, L, lowp[:, 1])]
+
+
 def body_section(y, nc):
     tc = cut_t(y); M = nc // 2; nl = nc - M
     tl = np.linspace(math.pi - tc, 2 * math.pi + tc, 2400)
@@ -307,8 +334,11 @@ def body_section(y, nc):
     u = upper(y, 60, 400); wr = u['wall']; wl = wr[::-1] * [-1, 1]
     poly = np.r_[wr, u['cap'][1:-1], wl]
     up = resample(poly, M, 0.35 * min(1.0, u["H"] / 0.12), ends=False)
-    lo = resample(lowp, nl, 0.30, ends=True)
-    if crease_fade(y) > 0:                     # a ring point exactly on the crease on each side: the fold is one sharp line
+    if S.get('crease_lock'):                   # v5: the crease is a fixed ring index on every station (no snapped / skipped points)
+        lo = crease_locked(lowp, nl, crease_fade(y))
+    else:
+        lo = resample(lowp, nl, 0.30, ends=True)
+    if crease_fade(y) > 0 and not S.get('crease_lock'):   # a ring point exactly on the crease on each side: the fold is one sharp line
         zr = S['crease_z']
         for sd in (1, -1):
             near = np.where((np.sign(lowp[:, 0]) == sd) & (np.abs(lowp[:, 1] - zr) < 0.004))[0]
@@ -392,6 +422,7 @@ def close_round(r, rp, rr=0.035, n=8):
 
 def build_body():
     nc = int(176 * QB) // 4 * 4
+    if S.get('crease_lock'): body_section(0.0, nc)        # fix the crease-locked point counts on the mid-car section
     ys = stations(); rings = [body_section(y, nc) for y in ys]
     FEATURES.append(rings[0]); FEATURES.append(rings[-1])
     cb = close_round(rings[0], rings[1], S['end_r_back'], 11); cf = close_round(rings[-1], rings[-2], S['end_r'], 11)
@@ -423,10 +454,15 @@ def _arc(poly):
     return np.r_[0, np.cumsum(np.linalg.norm(np.diff(poly, axis=0), axis=1))]
 
 
-def side_glass_grid(y0, y1, d_bot, d_top, nr, nc, side=1):
+def side_glass_grid(y0, y1, d_bot, d_top, nr, nc, side=1, point=None):
+    """glass (or its surround) on the greenhouse wall from y0 back to y1, d_bot above the belt and d_top below the roof edge.
+    point=(ys, ye): the SportsRoof quarter window, whose lower edge rises from ys to meet the top edge at ye (a pointed tail)"""
     rows = []
     for y in np.linspace(y0, y1, nr):
         w = upper(y, 400, 40)['wall']; L = _arc(w); a_, b_ = d_bot, max(d_bot + 1e-4, L[-1] - d_top)
+        if point is not None and y < point[0]:
+            t = float(np.clip((point[0] - y) / (point[0] - point[1]), 0, 1)) ** 1.15
+            a_ = d_bot + (b_ - 0.004 - d_bot) * t
         ss = np.linspace(a_, b_, nc)
         rows.append(np.c_[np.interp(ss, L, w[:, 0]) * side, np.full(nc, y), np.interp(ss, L, w[:, 1])])
     return np.array(rows)
@@ -495,11 +531,14 @@ def build_glass():
     yC = S.get('qtr_end') or y_where_wall(0.17, False)      # quarter glass end: the SportsRoof has a short quarter window and a wide sail panel
     yD = S['door_y'][1] + 0.06                               # door glass / quarter glass split (no pillar, a thin divider)
     nr = max(10, int(40 * Q)); nc = max(6, int(12 * Q))
+    QP = S.get('qtr_point')                                  # v5: quarter window lower edge rises to a point (photos 1 and 3)
     for side in (1, -1):
-        tg = side_glass_grid(yA - 0.012, yC + 0.012, 0.03 - 0.012, PIL - REV, nr, nc, side)
+        tg = side_glass_grid(yA - 0.012, yC + 0.012, 0.03 - 0.012, PIL - REV, nr, nc, side,
+                             point=(QP[0], yC + 0.012) if QP else None)
         trim.append(laid(tg, 0.0025, OUT_SIDE))
         glass.append(laid(side_glass_grid(yA, yD + 0.008, 0.03, PIL, nr, nc, side), 0.0045, OUT_SIDE))
-        glass.append(laid(side_glass_grid(yD - 0.008, yC, 0.03, PIL, max(6, nr // 2), nc, side), 0.0045, OUT_SIDE))
+        glass.append(laid(side_glass_grid(yD - 0.008, yC + (0.03 if QP else 0.0), 0.03, PIL, max(6, nr // 2) * (2 if QP else 1), nc, side,
+                                          point=(QP[0], yC + 0.03) if QP else None), 0.0045, OUT_SIDE))
         bright.append(bead_loop(*grid_loop(tg, OUT_SIDE), RB, SB, 0.0025))
         dv = side_glass_grid(yD, yD - 0.0001, 0.03, PIL, 2, 12, side)[0]          # the bright divider between the two glasses
         nv = np.array([side, 0, 0.0]); bright.append(tube(dv + nv * 0.007, 0.0045, 6))
@@ -509,7 +548,8 @@ def build_glass():
     glass.append(laid(cap_grid(yt, yb + 0.02, PIL, int(40 * Q), int(36 * Q)), 0.0045, OUT_UP))
     bright.append(bead_loop(*grid_loop(wg, OUT_UP), RB, SB, 0.0025))
     BLI = 0.10                                                 # fastback backlight sits inside wide sail pillars
-    yt2 = y_where_h(S['roof_full'] - 0.035, False); yb2 = y_where_h(0.035, False)
+    yt2 = y_where_h(S['roof_full'] - 0.035, False); yb2 = y_where_h(S.get('bl_bottom_h', 0.035), False)
+    BLI = S.get('bl_inset', BLI)
     bg = cap_grid(yt2 - 0.022, yb2 + 0.005, BLI - REV, int(40 * Q), int(30 * Q))
     trim.append(laid(bg, 0.0025, OUT_UP))
     glass.append(laid(cap_grid(yt2, yb2 + 0.025, BLI, int(40 * Q), int(30 * Q)), 0.0045, OUT_UP))
@@ -1225,39 +1265,81 @@ def hood_widebody():
 def front_boss429():
     """'69 face: chrome-ringed recess across the nose, black egg-crate grille, four round sealed-beam lamps in chrome bezels
     (inner pair at the grille ends, outer pair in the fender tips), no badge"""
-    out = {}; GZ = 0.640
-    gb = grille_box(0.74, 0.180, 0.070, 5, 16, 0.008); gb.pop('grille_surround')
+    out = {}; G5 = S.get('grille_v5')
+    GZ, RW, RH = (G5[2], G5[0], G5[1]) if G5 else (0.640, 1.10, 0.190)
+    gb = grille_box(0.74 if not G5 else RW - 0.34, 0.180 if not G5 else RH - 0.020, 0.070, 5, 16, 0.008); gb.pop('grille_surround')
     kit_on_face(gb, 0.0, GZ, out)
     q, n = hit((0.0, 4.0, GZ + 0.13), (0, -1, 0))
-    ring = LK.frame_ring(1.12 + 0.012, 0.200 + 0.012, 0.035, [(0.012, -0.030), (0.012, 0.004), (0.008, 0.009), (0.002, 0.007), (0.0, -0.030)], 5 if Q >= 0.8 else 4)
+    ring = LK.frame_ring(RW + 0.02 + 0.012, RH + 0.01 + 0.012, 0.035, [(0.012, -0.030), (0.012, 0.004), (0.008, 0.009), (0.002, 0.007), (0.0, -0.030)], 5 if Q >= 0.8 else 4)
     out.setdefault('grille_surround', []).append(LK.place(ring, np.array([0.0, q[1] - 0.004, GZ]), np.array([0, 1.0, 0])))
-    for x in (-0.690, -0.455, 0.455, 0.690):
-        kit_on_face(pony_headlamp(0.068), x, GZ, out, sink=-0.030, rename=HEAD)
+    xs_ = G5[3] if G5 else (0.455, 0.690)
+    for x in (-xs_[1], -xs_[0], xs_[0], xs_[1]):
+        kit_on_face(pony_headlamp(0.068), x, GZ, out, sink=-0.030 if not G5 else -0.048, rename=HEAD)
     return out
 
 
 def bumpers_boss429():
     yF, yR = S['bumper_y']
     fb = LK.channel_bumper(0.835, 0.080, wrap=0.30, wrap_r=0.10, depth=0.06, q=Q)['bumper_front'][0]
-    fb = (np.asarray(fb[0]) + [0, yF - 0.006, 0.490], fb[1])
+    zf_, zr_ = S.get('bumper_z', (0.490, 0.535))
+    fb = (np.asarray(fb[0]) + [0, yF - 0.006, zf_], fb[1])
     V, F = LK.channel_bumper(0.800, 0.078, wrap=0.24, wrap_r=0.09, depth=0.06, q=Q)['bumper_front'][0]
-    rb = (np.asarray(V) * [-1, -1, 1] + [0, yR + 0.006, 0.535], [tuple(reversed(f)) for f in F])
+    rb = (np.asarray(V) * [-1, -1, 1] + [0, yR + 0.006, zr_], [tuple(reversed(f)) for f in F])
     br = []
     for x in (-0.48, 0.48):
-        br.append(rbox((x, (S['nose'] + yF - 0.06) / 2 - 0.03, 0.49), (0.06, yF - 0.06 - S['nose'] + 0.06, 0.05), 0.01, 3))
-        br.append(rbox((x, (S['tail'] + yR + 0.06) / 2 + 0.03, 0.535), (0.06, S['tail'] - yR - 0.06 + 0.06, 0.05), 0.01, 3))
+        br.append(rbox((x, (S['nose'] + yF - 0.06) / 2 - 0.03, zf_), (0.06, yF - 0.06 - S['nose'] + 0.06, 0.05), 0.01, 3))
+        br.append(rbox((x, (S['tail'] + yR + 0.06) / 2 + 0.03, zr_), (0.06, S['tail'] - yR - 0.06 + 0.06, 0.05), 0.01, 3))
     return fb, rb, merge(*br)
 
 
 def rear_boss429():
     """'69 tail: three tall lamps a side in chrome bezels on a black panel, pop-open fuel cap in the middle, plate under the
     bumper, two exhaust tips"""
-    out = tail_trio((0.345, 0.443, 0.541), 0.735, 0.084, 0.160, 1.26, 0.205, bezel_black=False, plate_z=0.370,
+    T5 = S.get('tail_v5')       # v5 (rear photo): tall narrow lenses near the panel ends, a black panel almost the full tail width
+    if T5: out = tail_trio(tuple(T5['xs']), T5['z'], T5['w'], T5['h'], T5['panel'][0], T5['panel'][1], bezel_black=False,
+                           plate_z=T5.get('plate_z', 0.370), exhausts=(-0.54, 0.54), ex_z=0.27)
+    else: out = tail_trio((0.345, 0.443, 0.541), 0.735, 0.084, 0.160, 1.26, 0.205, bezel_black=False, plate_z=0.370,
                     exhausts=(-0.54, 0.54), ex_z=0.27)
     cap = lathe([(0.0, 0.0), (0.055, 0.0), (0.055, 0.007), (0.049, 0.014), (0.034, 0.019), (0.0, 0.020)], 28, 'y')
-    q, n = hit((0.0, -4.0, 0.735), (0, 1, 0))
+    q, n = hit((0.0, -4.0, T5['z'] if T5 else 0.735), (0, 1, 0))
     out['fuel_cap'] = [(np.asarray(cap[0]) * [1, -1, 1] + q + [0, -0.012, 0], [tuple(reversed(f)) for f in cap[1]])]
     return out
+
+
+def scoop_flow(y0, y1, w, h, nx=56, ny=44):
+    """v5 Boss 429 scoop (reference photos + the reproduction part's size): a low flat-topped scoop whose sides roll down and
+    fade into the hood (no box edges), narrowing and sinking into the hood towards the rear; at the front a body-colour lip
+    over a wide dark mouth. Returns (scoop skin, mouth)."""
+    nx = max(24, int(nx * Q)); ny = max(20, int(ny * Q))
+    def hy(u):
+        s_ = np.clip(u / 0.62, 0, 1); return h * (3 * s_ ** 2 - 2 * s_ ** 3)
+    def half(u): return w / 2 * (0.78 + 0.22 * u)
+    def g(xr):                                   # xr = |x| / half width
+        core = 0.70; edge = 1.16
+        crown = 1 - 0.06 * np.minimum(xr, core) ** 2
+        f = np.where(xr <= core, 1.0, np.where(xr >= edge, 0.0, 0.5 * (1 + np.cos(np.pi * (xr - core) / (edge - core)))))
+        return crown * f
+    us = np.linspace(0, 1, ny); rows = []
+    for u in us:
+        y = y0 + (y1 - y0) * u; hw = half(u) * 1.16
+        xs = hw * np.sin(np.linspace(-np.pi / 2, np.pi / 2, nx))
+        zz = np.array([hood_z(x, y)[2] for x in xs]) + hy(u) * g(np.abs(xs) / half(u)) + 0.0012
+        rows.append(np.c_[xs, np.full(nx, y), zz])
+    top = np.array(rows)
+    # front lip: the last row rolls down 18 mm and tucks 6 mm back
+    last = top[-1]; hz = np.array([hood_z(x, y1)[2] for x in last[:, 0]]) + 0.0012
+    lip = []
+    for k, t in enumerate(np.linspace(0, 1, 7)[1:]):
+        dz = np.minimum(0.018 * np.sin(t * np.pi / 2), last[:, 2] - hz)
+        lip.append(np.c_[last[:, 0], np.full(nx, y1 + 0.004 * np.sin(t * np.pi) - 0.006 * t), last[:, 2] - dz])
+    skin = np.r_[top, np.array(lip)]
+    V, F = G.patch(skin)
+    # dark mouth: from under the lip down to the hood, set back 5 mm, over the flat middle of the scoop
+    ml = lip[-1]; keep = np.abs(ml[:, 0]) < half(1.0) * 0.92
+    a = ml[keep]; b = np.c_[a[:, 0], a[:, 1] - 0.004, np.array([hood_z(x, y1 - 0.01)[2] for x in a[:, 0]]) + 0.002]
+    a = a + [0, -0.004, 0]
+    Vm, Fm = G.patch(np.array([a, (a + b) / 2, b]))
+    return (V, F), (Vm, Fm)
 
 
 def hood_boss429():
@@ -1265,10 +1347,13 @@ def hood_boss429():
     SportsRoof dummy scoops on the rear quarters behind the doors; black chin spoiler"""
     # size from the researched part (recon/boss429/v4/SPECS.md): 26-27.75 in long, 21.25-23 in wide, 3.5-4.5 in tall at the mouth
     y1 = S.get('scoop_y1', 1.70); L_, W_, H_ = S.get('scoop_lwh', (0.75, 0.66, 0.085))
-    hs, hm = scoop(0.0, y1 - L_, y1, W_, 0.018, H_, r=0.016)
+    if S.get('scoop_style') == 'flow': hs, hm = scoop_flow(y1 - L_, y1, W_, H_)
+    else: hs, hm = scoop(0.0, y1 - L_, y1, W_, 0.018, H_, r=0.016)
     sc, mo = quarter_scoops(y=-1.02, z=0.815, L=0.20, H=0.070, out_=0.028)
-    return {'hood_scoop': (hs, 'paint_body'), 'hood_scoop_mouths': (hm, 'mech_scoop_black'),
-            'side_scoops': (sc, 'paint_body'), 'side_scoop_mouths': (mo, 'mech_scoop_black')}
+    out = {'hood_scoop': (hs, 'paint_body'), 'hood_scoop_mouths': (hm, 'mech_scoop_black'),
+           'side_scoops': (sc, 'paint_body'), 'side_scoop_mouths': (mo, 'mech_scoop_black')}
+    if S.get('ducktail_h'): out['spoiler_ducktail'] = (ducktail(S['ducktail_h'], S['tail'] + S.get('ducktail_len', 0.14)), 'paint_body')
+    return out
 
 
 RECESS = {'boss429': [(1.10, 0.190, 0.03, 0.640, 2.090, 3.0, 'mech_grille_recess')],
@@ -1399,8 +1484,14 @@ def add(name, VF, m, parent, sharp=None):
 
 
 def boolean(o, cutter, op='DIFFERENCE'):
-    m = o.modifiers.new('b', 'BOOLEAN'); m.operation = op; m.solver = 'EXACT'; m.object = cutter; m.material_mode = 'TRANSFER'
-    with bpy.context.temp_override(object=o, active_object=o): bpy.ops.object.modifier_apply(modifier=m.name)
+    keep = o.data.copy()
+    for k, jit in enumerate((0.0, 0.0007, -0.0011, 0.0017)):     # the exact solver can return nothing on a near-coincident
+        if k:                                                  # cut: restore the skin and nudge the cutter a fraction of a mm
+            o.data = keep.copy(); cutter.location = (jit * 0.3, jit * 0.7, jit)
+        m = o.modifiers.new('b', 'BOOLEAN'); m.operation = op; m.solver = 'EXACT'; m.object = cutter; m.material_mode = 'TRANSFER'
+        with bpy.context.temp_override(object=o, active_object=o): bpy.ops.object.modifier_apply(modifier=m.name)
+        if len(o.data.vertices): break
+    bpy.data.meshes.remove(keep)
 
 
 def arch_cut(o):
@@ -1414,7 +1505,9 @@ def arch_cut(o):
             c = obj('arch_cutter', Vc, Fc, ['wheel_well_satin'], smooth=False)
             _m = _b.new(); _m.from_mesh(c.data); _b.ops.recalc_face_normals(_m, faces=_m.faces[:]); _m.to_mesh(c.data); _m.free()
             boolean(o, c); bpy.data.objects.remove(c); G.TRIS.pop('arch_cutter', None)
-    for (w, h, r, zc, y0, y1, mname, *xo) in RECESS.get(CAR, []):     # recessed grille / tail openings: walls take the cutter's black
+    rec = RECESS.get(CAR, [])
+    if S.get('grille_v5'): g5 = S['grille_v5']; rec = [(g5[0], g5[1], 0.03, g5[2], 2.090, 3.0, 'mech_grille_recess')]
+    for (w, h, r, zc, y0, y1, mname, *xo) in rec:     # recessed grille / tail openings: walls take the cutter's black
         lp = LK.rrect(w, h, r, 6); n_ = len(lp); lp = lp + [xo[0] if xo else 0.0, 0.0]
         Vc = [(px, y0, zc + pz) for px, pz in lp] + [(px, y1, zc + pz) for px, pz in lp]
         Fc = [tuple(range(n_ - 1, -1, -1)), tuple(range(n_, 2 * n_))] + [(i, (i + 1) % n_, n_ + (i + 1) % n_, n_ + i) for i in range(n_)]
@@ -1484,6 +1577,23 @@ def split_panels(o):
     me = o.data
     with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o]):
         bpy.ops.object.shade_auto_smooth(angle=math.radians(40))
+    if S.get('crease_lock'):                       # v5: the body crease shades as one crisp line (smoothed across, the triangulated
+        from scipy.spatial import cKDTree           # fold showed a row of little triangles in the reflections)
+        pts = []; yy = np.linspace(S['tail'], S['nose'], 600); tt = np.linspace(-1.2, 1.2, 4000); CL_ = []
+        for sd in (1, -1):
+            cl = []
+            for y in yy:
+                x, z = low(y, tt); i = int(np.argmin(np.abs(z - S['crease_z']))); cl.append([sd * x[i], y + float(lean(y, z[i])), z[i]])
+            CL_.append(np.array(cl))
+        for l in CL_:
+            for i in range(len(l) - 1):
+                for t in np.linspace(0, 1, max(2, int(np.linalg.norm(l[i + 1] - l[i]) / 0.003) + 1)): pts.append(l[i] * (1 - t) + l[i + 1] * t)
+        ct = cKDTree(np.array(pts)); VV = np.array([v.co[:] for v in me.vertices]); near = ct.query(VV)[0] < 0.004
+        nsh = 0
+        for e in me.edges:
+            a_, b_ = e.vertices
+            if near[a_] and near[b_] and abs(VV[a_][1] - VV[b_][1]) > 1e-4: e.use_edge_sharp = True; nsh += 1
+        print('crease edges marked sharp', nsh)
     dg = bpy.context.evaluated_depsgraph_get(); ev = o.evaluated_get(dg).data
     CN = np.array([n.vector[:] for n in ev.corner_normals])            # the whole skin's shading normals, per face corner
     lab = []
