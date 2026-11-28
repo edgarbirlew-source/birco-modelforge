@@ -1,0 +1,97 @@
+{
+ "job": {
+  "id": "app_20261128T122046Z-f62626_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "left": "photo_2.png",
+   "back": "photo_3.png",
+   "right": "photo_0.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 400000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261128T122046Z-f62626: owner's instruction \"1969 boss 429 mustang\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261128T122046Z-f62626",
+   "name": "Boss 429 Mustang",
+   "kind": "vehicle",
+   "purpose": null,
+   "instruction": "1969 boss 429 mustang",
+   "size": {
+    "length_m": 4.8,
+    "basis": "typical 1969 Ford Mustang Boss 429 fastback, about 4.8 m long, not measured"
+   },
+   "faces": 400000,
+   "views": {
+    "front": 1,
+    "left": 2,
+    "back": 3,
+    "right": 0
+   },
+   "attempt": 1,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261128T122046Z-f62626&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261128T122046Z-f62626&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261128T122046Z-f62626&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261128T122046Z-f62626&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":8.1687051962}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":8.1687051962}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":8.1687051962,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "xwhs4beq3j6wfo",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 32.4,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 137.9,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 124.5,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 565812,
+  "faces": 1131704,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 400000,
+ "texture_s": 530.5,
+ "texture_from": "front view",
+ "pod_total_s": 1051.5,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1089.0,
+ "cost_usd_estimate": 0.0666,
+ "finished_utc": "2026-11-28T13:12:07Z"
+}
