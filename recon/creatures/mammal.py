@@ -31,6 +31,7 @@ def build_mammal(S):
     pts = np.array([[0, y - h, z] for (z, y, *_), h in zip(back, hh)])
     hu = list(hh * .95); hd = list(hh * 1.05)
     for e in tube(pts, ws, np.array(hu), np.array(hd), n=8): C.add('body', e, .04 * L)
+    if S.get('rump_round', 0): C.add('body', Ell(pts[0] + [0, hh[0] * .1, .02 * L], [ws[0] * 1.1, hh[0] * 1.15, .16 * L * S['rump_round']]), .06 * L)
     if S.get('belly', 0): C.add('body', Ell([0, pts[2, 1] - hd[2] * .4, 0], [W * .8, body_h * .35 * S['belly'], L * .3]), .1 * L)
     # neck: from the chest up and forward to the back of the skull
     na = math.radians(S.get('neck_angle', 35)); nl = S.get('neck_len', .45) * L
@@ -74,8 +75,8 @@ def build_mammal(S):
         et = eb + nrm(up * 1.0 + side * s * S.get('ear_out', .5) - hdir * .25) * ear * 2.2
         if S.get('ear_shape') == 'round':
             ec = eb + (et - eb) * .3
-            C.add('head', Ell(ec, [ear * .75, ear * .7, ear * .35]), .01 * L)
-            C.add('head', Ell(ec - hdir * ear * .25 + up * ear * .1, [ear * .45, ear * .42, ear * .2]), .004 * L, sub=True)
+            C.add('head', Ell(ec, [ear * .75, ear * .7, ear * .45]), .02 * L)
+            C.add('head', Ell(ec - hdir * ear * .32 + up * ear * .12, [ear * .42, ear * .38, ear * .16]), .006 * L, sub=True)
         else:
             C.add('head', Cone(eb, et, ear * .6, ear * .15), .01 * L)
             C.add('head', Cone(eb + (et - eb) * .25 - hdir * ear * .25, et - hdir * ear * .2, ear * .35, ear * .05), .004 * L, sub=True)
@@ -95,9 +96,9 @@ def build_mammal(S):
         hgt = top[1]
         if lt == 'bear':
             if front:
-                j = [top, [x, hgt * .5, z - .02 * L], [x, hgt * .12, z - .01 * L]]; r = [lw * 1.25, lw, lw * .95]
+                j = [top, [x, hgt * .5, z - .02 * L], [x, hgt * .14, z - .01 * L]]; r = [lw * 1.25, lw * .95, lw * .8]
             else:
-                j = [top, [x, hgt * .55, z - .06 * L], [x, hgt * .2, z + .04 * L], [x, hgt * .1, z + .02 * L]]; r = [lw * 1.5, lw * 1.05, lw * .85, lw * .9]
+                j = [top, [x, hgt * .55, z - .06 * L], [x, hgt * .2, z + .04 * L], [x, hgt * .1, z + .02 * L]]; r = [lw * 1.5, lw * 1.0, lw * .72, lw * .74]
             paw = np.array([x, lw * .45, j[-1][2] - lw * .55])
         else:
             if front:
@@ -116,7 +117,7 @@ def build_mammal(S):
         elif lt == 'paw':
             C.add(n, Ell(paw, [lw * .75, lw * .45, lw * .95]), .015 * L)
         else:
-            C.add(n, Ell(paw, [lw * 1.05, lw * .5, lw * 1.35]), .02 * L)
+            C.add(n, Ell(paw, [lw * S.get('paw_w', 1.05), lw * S.get('paw_h', .5), lw * 1.35]), .02 * L)
         LEGS[n] = (s, x, z, front, top, j, paw)
     # extra shapes from the spec (manes, dewlaps, humps ...)
     for part, shape, k in S.get('extra', lambda C, geo: [])(C, dict(hc=hc, hdir=hdir, up=up, skull=skull, hw=hw, n0=n0, hb=hb, pts=pts, hu=hu, hd=hd, L=L, W=W)):
@@ -153,7 +154,7 @@ def build_mammal(S):
     C.paint = paint
     # hard pieces: eyes, nose leather, hooves or claws
     for s, e in eyeP:
-        C.eye('head', e + side * s * hw * .04, hw * .13, side * s * .8 + hdir * .6, iris=cols.get('iris', 0x3a2410), pupil=S.get('pupil', 'round'))
+        C.eye('head', e + side * s * hw * .04, hw * S.get('eye_r', .13), side * s * .8 + hdir * .6, iris=cols.get('iris', 0x3a2410), pupil=S.get('pupil', 'round'), iris_d=S.get('iris_d', .72))
     dark = s2l(cols.get('hoof', 0x1e1a16))
     for n, (s, x, z, front, top, j, paw) in LEGS.items():
         if lt == 'hoof':
