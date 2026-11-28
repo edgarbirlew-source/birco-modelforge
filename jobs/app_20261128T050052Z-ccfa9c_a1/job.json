@@ -1,0 +1,66 @@
+{
+ "id": "app_20261128T050052Z-ccfa9c_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.jpg",
+  "photo_1.jpg",
+  "photo_2.jpg",
+  "photo_3.jpg",
+  "photo_4.jpg"
+ ],
+ "views": {
+  "left": "photo_3.jpg",
+  "right": "photo_1.jpg"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261128T050052Z-ccfa9c: owner's instruction \"Make a 1969 Boss 429 Mustang from these reference photos\". Owner-uploaded photos; built from the left, right views together.",
+ "app_build": {
+  "id": "20261128T050052Z-ccfa9c",
+  "name": "Boss 429 Mustang",
+  "kind": "vehicle",
+  "purpose": null,
+  "instruction": "Make a 1969 Boss 429 Mustang from these reference photos",
+  "size": {
+   "length_m": 4.76,
+   "basis": "1969 Ford Mustang Boss 429 fastback, about 4.76 m long, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "left": 3,
+   "right": 1
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T050052Z-ccfa9c&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T050052Z-ccfa9c&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T050052Z-ccfa9c&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T050052Z-ccfa9c&n=3"
+   },
+   {
+    "n": 4,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T050052Z-ccfa9c&n=4"
+   }
+  ]
+ }
+}
