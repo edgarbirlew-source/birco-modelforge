@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { repairSingleSeam } from './mesh-repair.mjs';
 import { runEdit } from './edit-plan.mjs';
 import { EditError } from './edit-engine.mjs';
+import { understandEdit } from './edit-understand.mjs';
+import { rebuildFrom } from './builds.mjs';
 import { focusOf, fileForBuilder } from './issues.mjs'; // a screenshot attached to the instruction: what its marks circled
 
 const DIR = process.env.MF_CORRECTIONS_DIR || '/data/corrections';
@@ -223,16 +225,22 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       const focus = b.issueId ? await focusOf(b.issueId).catch(() => null) : null;
       // the marks were drawn on this model: use them only if the report is for the same model
       const aim = focus && focus.model?.source === source && focus.model?.id === id && focus.hits.length ? focus : null;
-      try { r = await runEdit(original, instructions, { seamRepair: repairSingleSeam, focus: aim }); if (b.issueId) r.screenshot = { issueId: b.issueId, circled: aim ? [...new Set(aim.hits.map(h => h.name).filter(Boolean))] : [], used: !!aim }; }
+      try { r = await runEdit(original, instructions, { seamRepair: repairSingleSeam, focus: aim, understand: understandEdit, title: model.title }); if (b.issueId) r.screenshot = { issueId: b.issueId, circled: aim ? [...new Set(aim.hits.map(h => h.name).filter(Boolean))] : [], used: !!aim }; }
       catch (e) { if (!(e instanceof EditError) && !(e instanceof SyntaxError)) throw e; r = { changed: false, done: [], notDone: [{ step: 'Read the model', text: instructions, reason: String(e.message || 'The model could not be read.').slice(0, 220) }], checks: [] }; }
       // what the app could not do goes to a builder as a problem report, instead of only a refusal
+      // a photo-built model that needs a rebuild: its photos go straight back to the GPU builder with the owner's words
+      const rebuild = r.notDone.find(d => d.rebuild);
+      if (rebuild && source === 'generated') {
+        try { const job = await rebuildFrom(id, { instruction: instructions, brief: rebuild.reason }); if (job) { r.build = { id: job.id, name: job.name, status: job.status, step: job.step, open: '/workbench/?model=job-' + job.id }; rebuild.builder = false; } }
+        catch (e) { console.error('rebuild:', e.code || e.name, e.message); }
+      }
       const forBuilder = r.notDone.filter(d => d.builder);
       if (forBuilder.length) {
         try { const issueId = await fileForBuilder({ issueId: b.issueId, model: { ...model, title: model.title }, instructions, correctionId: record.id, notDone: forBuilder }); r.builder = { issueId, clauses: forBuilder.length }; }
         catch (e) { console.error('builder report:', e.code || e.name, e.message); r.builder = { issueId: null, clauses: forBuilder.length, error: 'Could not file it as a problem report. Use Report a problem to send it.' }; }
       }
       const gatesPassed = r.changed ? r.checks.every(c => c.pass !== false) : false;
-      const report = { done: r.done, notDone: r.notDone, checks: r.checks, size: r.size || null, changedParts: r.changedParts || [], gatesPassed, ...(r.screenshot ? { screenshot: r.screenshot } : {}), ...(r.builder ? { builder: r.builder } : {}) };
+      const report = { done: r.done, notDone: r.notDone, checks: r.checks, size: r.size || null, changedParts: r.changedParts || [], gatesPassed, ...(r.screenshot ? { screenshot: r.screenshot } : {}), ...(r.builder ? { builder: r.builder } : {}), ...(r.build ? { build: r.build } : {}), ...(r.interpreted ? { understood: { by: r.interpreted.by, text: r.interpreted.understood, commands: r.interpreted.used ? r.interpreted.commands : [] } } : {}) };
       const chain = base ? (base.chain || base.instructions) + '\n' + instructions : instructions;
       if (!r.changed) {
         const entry = await addRequest({ ...record, chain, createState: 'isolated', state: 'not_changed', created: new Date().toISOString(), report });
