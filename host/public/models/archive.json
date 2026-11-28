@@ -971,6 +971,24 @@
    "why": "Replaced by v3 on 2026-11-28: Edgar said the cacti need to be closed up and the intersections fixed (open stem ends, arms poking through trunks). Kept for rollback.",
    "glb": "/models/data/scn_cacti_v2.glb",
    "from": "Models"
+  },
+  {
+   "id": "cohen_avatar_v3",
+   "title": "Cohen avatar v3 (sharper face)",
+   "note": "sha256 9963ecbe...",
+   "category": "people",
+   "why": "Replaced by v4/v5 on 2026-11-28: Edgar said the face was blocky up close (stair-step head mesh, split shading normals). Kept for rollback.",
+   "glb": "/models/data/cohen_avatar_v3.glb",
+   "from": "Models"
+  },
+  {
+   "id": "cohen_avatar_v4",
+   "title": "Cohen avatar v4 (rigged, smooth face)",
+   "note": "sha256 2958694b...",
+   "category": "people",
+   "why": "Replaced by v5 on 2026-11-28: Edgar said the face was two-tone and the hands did not connect and lacked detail. Kept for rollback.",
+   "glb": "/models/data/cohen_avatar_v4.glb",
+   "from": "Models"
   }
  ]
 }
