@@ -1,0 +1,69 @@
+{
+ "schema": "birco-vehicle-recipe/1",
+ "id": "ccc_restomod69",
+ "title": "'69 Restomod",
+ "type": "coupe",
+ "builder": {
+  "cmd": "python3 recon/pony_v2/pony_g1.py {out} --car=restomod69",
+  "game_lod": "python3 recon/pony_v2/pony_g1.py {out_lod} --car=restomod69 --q=0.6 --qbody=0.7"
+ },
+ "spec": {
+  "_source": "The game's current file restomod69.glb (car-game assets/vehicles, MF-PONY2 sculpted model, 2026-11-21): overall size and wheel centres; nose +y, up +z, metres",
+  "length": 4.922,
+  "width": 2.022,
+  "height": 1.245,
+  "wheel_centres": {
+   "wheel_front_l": [
+    -0.84,
+    1.48,
+    0.35
+   ],
+   "wheel_front_r": [
+    0.84,
+    1.48,
+    0.35
+   ],
+   "wheel_rear_l": [
+    -0.84,
+    -1.26,
+    0.35
+   ],
+   "wheel_rear_r": [
+    0.84,
+    -1.26,
+    0.35
+   ]
+  }
+ },
+ "livery": {
+  "scheme": "blacked-out paint (the game car's paint main 0x0a0a0c, metallic)",
+  "materials": {
+   "paint_body": [
+    24,
+    24,
+    28
+   ]
+  }
+ },
+ "library": {
+  "id": "ccc_restomod69",
+  "game_slot": "71_restomod_69",
+  "game_file": "vehicles/restomod69.glb"
+ },
+ "history": [
+  {
+   "version": "v1",
+   "glb": "car-game assets/vehicles/restomod69.glb",
+   "review": "the game file today (MF-PONY2 sculpted model); not in the ModelForge library",
+   "lessons": []
+  },
+  {
+   "version": "v2",
+   "glb": "host/public/models/data/ccc_restomod69_v2.glb",
+   "review": "pending",
+   "date": "2026-11-27",
+   "edgar": null,
+   "lessons": []
+  }
+ ]
+}

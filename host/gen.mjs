@@ -18,7 +18,7 @@ const PRIOR = { usd: 1.60, note: 'image-to-3D runs made from Claude sessions on 
 const KINDS = { character: { tapose: true, mesh_mode: 'Quad' }, vehicle: { tapose: false, mesh_mode: 'Raw' }, object: { tapose: false, mesh_mode: 'Quad' } };
 const MAX_BODY = 25 * 1024 * 1024, MAX_IMG = 5;
 const ID = /^[0-9]{8}T[0-9]{6}Z-[a-f0-9]{6}$/;
-const FILE = /^(model\.glb|input_[0-4]\.jpg)$/;
+const FILE = /^(model\.glb|input_[0-4]\.(jpg|png|webp))$/;
 const token = () => process.env.REPLICATE_API_TOKEN || '';
 let busy = false; // one start at a time, so two taps can't both pass the cap check
 
@@ -42,11 +42,13 @@ async function rep(method, url, body, headers = {}) {
 async function readJob(id) { return JSON.parse(await readFile(join(GEN_DIR, id, 'job.json'), 'utf8')); }
 async function saveJob(job) { const p = join(GEN_DIR, job.id, 'job.json'); await writeFile(p + '.tmp', JSON.stringify(job, null, 1)); await rename(p + '.tmp', p); }
 const publicJob = j => ({ id: j.id, name: j.name, kind: j.kind, status: j.status, created: j.created, finished: j.finished || null, error: j.error || null, est: j.est,
-  images: j.images, model: j.model ? `/api/gen/file?id=${j.id}&f=model.glb` : null, bytes: j.bytes || null });
+  images: j.images, model: j.model ? `/api/gen/file?id=${j.id}&f=model.glb` : null, bytes: j.bytes || null,
+  // builds started from the Uploads screen (builds.mjs): the owner's own words and the builder's progress
+  route: j.route || 'replicate', instruction: j.instruction || null, purpose: j.purpose || null, step: j.step || null, cost: j.cost ?? null, size: j.size || null, engine: j.engine || null, summary: j.summary || null, photo_reason: j.photo_reason || null, understood_by: j.understood_by || null });
 
 const outputs = o => Array.isArray(o) ? o : typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.values(o).flat() : [];
 async function refresh(job) { // poll Replicate for a running job; download the GLB when it is done
-  if (!['starting', 'processing'].includes(job.status) || !token()) return job;
+  if (job.route === 'gpu' || !['starting', 'processing'].includes(job.status) || !token()) return job; // GPU builds report back by themselves
   if (Date.now() - (job.checked || 0) < 4000) return job;
   job.checked = Date.now();
   try {
@@ -124,7 +126,7 @@ async function sendFile(req, res, id, f, security) {
   if (!ID.test(id || '') || !FILE.test(f || '')) { res.writeHead(404, security); return res.end('Not found'); }
   const file = join(GEN_DIR, id, f);
   try { const st = await stat(file);
-    res.writeHead(200, { ...security, 'Content-Type': f.endsWith('.glb') ? 'model/gltf-binary' : 'image/jpeg', 'Content-Length': st.size, 'Cache-Control': 'private, max-age=86400', 'Content-Security-Policy': "default-src 'none'" });
+    res.writeHead(200, { ...security, 'Content-Type': f.endsWith('.glb') ? 'model/gltf-binary' : f.endsWith('.png') ? 'image/png' : f.endsWith('.webp') ? 'image/webp' : 'image/jpeg', 'Content-Length': st.size, 'Cache-Control': 'private, max-age=86400', 'Content-Security-Policy': "default-src 'none'" });
     if (req.method === 'HEAD') return res.end(); await pipeline(createReadStream(file), res);
   } catch { if (!res.headersSent) { res.writeHead(404, security); res.end('Not found'); } }
 }
@@ -139,3 +141,4 @@ export async function handleGen(req, res, url, { json, security }) {
   return false;
 }
 export const GEN = { EST, CAP, PRIOR, KINDS };
+export { GEN_DIR, ID, readJob, saveJob, publicJob };

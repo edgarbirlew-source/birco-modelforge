@@ -125,3 +125,13 @@ Select a stored model in Models, Workbench or the Vehicle viewer and choose **Ed
 Versions are append-only on the volume (`/data/corrections/versions/<source>__<id>/`). The current version is what the viewers load (same URL, so the Models page, Workbench and vehicle viewer all follow); add `?original=1` to a GLB URL for the shipped file. **Go back to …** switches to any earlier version or the original; nothing is deleted, the shipped file and the game copy are never replaced. If a rebuild ships a new file, the shipped file wins and the old in-app versions are kept but no longer shown. Rigged characters can be repainted; reshaping rigged parts is not supported yet. There is no photo-match gate in the app; it says so in each report.
 
 API (owner only, POST needs `X-MF: 1`): `GET /api/corrections?source&modelId` (model, edits, versions), `POST /api/corrections` (`instructions`, `sourceSha256`, `requestId`, optional `baseId` to build on an edited copy), `GET /api/corrections/preview?id`, `POST /api/corrections/accept {id}`, `POST /api/corrections/restore {source, modelId, version}` (0 = original). Tests: `node --test host/test-corrections.mjs host/test-edit.mjs`.
+
+## Builds from the Uploads screen (no Claude thread needed)
+
+Type what to make in the Uploads box ("make a buffalo for the forest maps"), pick photos (new or ticked ones already
+uploaded) and press Upload and build. `builds.mjs` reads the words (Claude via the server's `ANTHROPIC_API_KEY` when set:
+name, kind, typical size, best photo; otherwise a word reader) and queues the build as a model job. The workflow
+`.github/workflows/app-builds.yml` collects it (GitHub identity token, no secret in the app), runs Hunyuan3D-2 on the
+approved RunPod GPU ($10/month cap), scales it to the typical size, keeps a copy on `mf-gen-jobs` (`jobs/app_<id>_a<n>/`)
+and posts the GLB back. It then shows under Builds and opens at `/workbench/?model=job-<id>`. The workflow runs hourly;
+with `MF_GITHUB_TOKEN` (actions: write) on the server it starts at once. Test: `node test-builds.mjs`.
