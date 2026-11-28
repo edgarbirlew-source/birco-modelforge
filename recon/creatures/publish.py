@@ -68,6 +68,14 @@ CREATURES = {
 }
 
 
+def anim_line(glb):
+    import struct
+    d = open(glb, 'rb').read(); n = struct.unpack('<I', d[12:16])[0]; J = json.loads(d[20:20 + n])
+    names = [a['name'] for a in J.get('animations', [])]
+    return ("Animated (detail and game files): " + ", ".join(names) + " clips, skinned to the part joints plus knees and ankles"
+            " (press the clip buttons in the Workbench)") if names else "Not animated yet"
+
+
 def sha(p):
     return hashlib.sha256(open(p, 'rb').read()).hexdigest()
 
@@ -88,6 +96,7 @@ def main(ids):
             [f"Size: {sz[2]} m long, {sz[0]} m wide, {sz[1]} m tall (metres, Y up, nose -Z)" if 'ptero' not in cid else f"Size: {sz[0]} m wingspan, {sz[2]} m nose to tail", True],
             [f"Detail version {b['tris_detail']:,} triangles, smooth shaded, separate parts with pivots at the joints", True],
             [f"Game version data/{cid}_game.glb: {b['tris_game']:,} triangles, same outline and part names" + (" (game rig units: the game scales the animal by its length, like today's T-rex and long-neck)" if c.get('game') else ""), True],
+            [anim_line(glb), True],
             ["Look review (Edgar)", None],
             ["Game copy: not in Cross Country Chaos. The game keeps its current animals until Edgar approves", None],
         ]

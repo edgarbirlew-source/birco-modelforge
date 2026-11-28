@@ -2437,7 +2437,7 @@
    "title": "T-rex (new)",
    "date": "2026-11-28",
    "glb": "data/cr_trex_v1.glb",
-   "sha256": "733db116ad28b06f0444008f7cd4f70b197df3f0bfb8db60163facf4b7294fec",
+   "sha256": "6d6ee917707248e22418d28ec93223c57574b453a89dbb87aa7b1575bb85d4fa",
    "thumb": "img/cr_trex_v1.jpg",
    "photos": [
     "img/cr_trex_v1.jpg",
@@ -2459,6 +2459,10 @@
      true
     ],
     [
+     "Animated (detail and game files): Idle, Walk, Run, Sit, Lay clips, skinned to the part joints plus knees and ankles (press the clip buttons in the Workbench)",
+     true
+    ],
+    [
      "Look review (Edgar)",
      null
     ],
@@ -2475,7 +2479,7 @@
    "title": "Long-neck (new)",
    "date": "2026-11-28",
    "glb": "data/cr_longneck_v1.glb",
-   "sha256": "c833c8e7e05e29d9864c9876233a51e99bb6b3f8fc6aa4bf4cbbce44253dc869",
+   "sha256": "9f7ca8588802ed384adb9690dcad8117f996c5a0accc3e2de05f4aaba213a5a1",
    "thumb": "img/cr_longneck_v1.jpg",
    "photos": [
     "img/cr_longneck_v1.jpg",
@@ -2497,6 +2501,10 @@
      true
     ],
     [
+     "Animated (detail and game files): Idle, Walk, Run, Sit, Lay clips, skinned to the part joints plus knees and ankles (press the clip buttons in the Workbench)",
+     true
+    ],
+    [
      "Look review (Edgar)",
      null
     ],
@@ -2513,7 +2521,7 @@
    "title": "Three-horn",
    "date": "2026-11-28",
    "glb": "data/cr_triceratops_v1.glb",
-   "sha256": "26d36c55bb285b08b407d023097781d0b3c969e210f92d93941ab96ac6b3a53f",
+   "sha256": "e45d433d4c696469d8effea895cbccca77b65fe04c6a2fb2f37b164069597374",
    "thumb": "img/cr_triceratops_v1.jpg",
    "photos": [
     "img/cr_triceratops_v1.jpg",
@@ -2535,6 +2543,10 @@
      true
     ],
     [
+     "Animated (detail and game files): Idle, Walk, Run, Sit, Lay clips, skinned to the part joints plus knees and ankles (press the clip buttons in the Workbench)",
+     true
+    ],
+    [
      "Look review (Edgar)",
      null
     ],
@@ -2551,7 +2563,7 @@
    "title": "Plate-back",
    "date": "2026-11-28",
    "glb": "data/cr_stegosaurus_v1.glb",
-   "sha256": "45107bd357b6b048c1cc69ff95f4de8ea48e79370bf475f619c3d979763a5fe0",
+   "sha256": "6392248c7ddc7a583e5fdce15de6c0215733fd0360e2817c071c787723c2a6ac",
    "thumb": "img/cr_stegosaurus_v1.jpg",
    "photos": [
     "img/cr_stegosaurus_v1.jpg",
@@ -2573,6 +2585,10 @@
      true
     ],
     [
+     "Animated (detail and game files): Idle, Walk, Run, Sit, Lay clips, skinned to the part joints plus knees and ankles (press the clip buttons in the Workbench)",
+     true
+    ],
+    [
      "Look review (Edgar)",
      null
     ],
@@ -2589,7 +2605,7 @@
    "title": "Raptor",
    "date": "2026-11-28",
    "glb": "data/cr_raptor_v1.glb",
-   "sha256": "ff365fa986b51d3b767de2a78b351c2ec930d906ca0529335d6820b49c228e68",
+   "sha256": "1a11f5d0f694f3414f5efa84633924d91a44899a153030e9a5371d43c666a0f2",
    "thumb": "img/cr_raptor_v1.jpg",
    "photos": [
     "img/cr_raptor_v1.jpg",
@@ -2611,6 +2627,10 @@
      true
     ],
     [
+     "Animated (detail and game files): Idle, Walk, Run, Sit, Lay clips, skinned to the part joints plus knees and ankles (press the clip buttons in the Workbench)",
+     true
+    ],
+    [
      "Look review (Edgar)",
      null
     ],
@@ -2627,7 +2647,7 @@
    "title": "Pterosaur",
    "date": "2026-11-28",
    "glb": "data/cr_pterosaur_v1.glb",
-   "sha256": "4d296fa3d9b66c9dbd1ceb1e565573713001c36ae010e28ad196ff280186d2fe",
+   "sha256": "5db4706b6c896fbec8ee48bf06c827fc1c1869de5f10ad78b0f07dc2f1187c87",
    "thumb": "img/cr_pterosaur_v1.jpg",
    "photos": [
     "img/cr_pterosaur_v1.jpg",
@@ -2649,6 +2669,10 @@
      true
     ],
     [
+     "Animated (detail and game files): Idle, Flap, Glide clips, skinned to the part joints plus knees and ankles (press the clip buttons in the Workbench)",
+     true
+    ],
+    [
      "Look review (Edgar)",
      null
     ],
@@ -2665,7 +2689,7 @@
    "title": "Polar bear",
    "date": "2026-11-28",
    "glb": "data/cr_polar_bear_v1.glb",
-   "sha256": "3740f323793483642b03914d83245ef0fabf51649d065aaff6724b40f7b56746",
+   "sha256": "e38e5270bc1d6935e2c12e5d1867ba1f4cf553af47966bfee45bbd90907ba97a",
    "thumb": "img/cr_polar_bear_v1.jpg",
    "photos": [
     "img/cr_polar_bear_v1.jpg",
@@ -2687,6 +2711,10 @@
      true
     ],
     [
+     "Animated (detail and game files): Idle, Walk, Run, Sit, Lay clips, skinned to the part joints plus knees and ankles (press the clip buttons in the Workbench)",
+     true
+    ],
+    [
      "Look review (Edgar)",
      null
     ],
@@ -2703,7 +2731,7 @@
    "title": "Arctic wolf",
    "date": "2026-11-28",
    "glb": "data/cr_arctic_wolf_v1.glb",
-   "sha256": "008ffaea3b955f9e5f6457ccf18d210b9b64e5ca5bef3142b04504e7f874b62b",
+   "sha256": "672ab2c59f3f3617939ea44edb3cb11db7cb971175effe3dd1d8998be3056738",
    "thumb": "img/cr_arctic_wolf_v1.jpg",
    "photos": [
     "img/cr_arctic_wolf_v1.jpg",
@@ -2725,6 +2753,10 @@
      true
     ],
     [
+     "Animated (detail and game files): Idle, Walk, Run, Sit, Lay clips, skinned to the part joints plus knees and ankles (press the clip buttons in the Workbench)",
+     true
+    ],
+    [
      "Look review (Edgar)",
      null
     ],
@@ -2741,7 +2773,7 @@
    "title": "Elk",
    "date": "2026-11-28",
    "glb": "data/cr_elk_v1.glb",
-   "sha256": "2e2e2236c7ac06e0b165a54bd67f1aeb1cfe5a2ae4f7d613dfd1ba61a5a7ceaa",
+   "sha256": "f4219b99792bb625d0a4a41977485501cffbd9a3091deb9ec32f1d8e857292f6",
    "thumb": "img/cr_elk_v1.jpg",
    "photos": [
     "img/cr_elk_v1.jpg",
@@ -2763,6 +2795,10 @@
      true
     ],
     [
+     "Animated (detail and game files): Idle, Walk, Run, Sit, Lay clips, skinned to the part joints plus knees and ankles (press the clip buttons in the Workbench)",
+     true
+    ],
+    [
      "Look review (Edgar)",
      null
     ],
@@ -2779,7 +2815,7 @@
    "title": "White-tailed deer",
    "date": "2026-11-28",
    "glb": "data/cr_whitetail_deer_v1.glb",
-   "sha256": "59079fc02ad7dcf2a048f74bcef78426cc7f67d24dd8f3a3cbf08a389414b092",
+   "sha256": "9d5c0a23368b296dd02669c983c1a076eb72156d4f170d27cc39c24cbcb61a22",
    "thumb": "img/cr_whitetail_deer_v1.jpg",
    "photos": [
     "img/cr_whitetail_deer_v1.jpg",
@@ -2801,6 +2837,10 @@
      true
     ],
     [
+     "Animated (detail and game files): Idle, Walk, Run, Sit, Lay clips, skinned to the part joints plus knees and ankles (press the clip buttons in the Workbench)",
+     true
+    ],
+    [
      "Look review (Edgar)",
      null
     ],
@@ -2817,7 +2857,7 @@
    "title": "Moose",
    "date": "2026-11-28",
    "glb": "data/cr_moose_v1.glb",
-   "sha256": "112cfbec37f4b91cd60a1f6ad2c2402fa673adbe14b5875040e35f674386d33d",
+   "sha256": "3db9a5893e2bd748818ee8ebaf1a0689c3e763a8e692526c01af25855b61ba51",
    "thumb": "img/cr_moose_v1.jpg",
    "photos": [
     "img/cr_moose_v1.jpg",
@@ -2839,6 +2879,10 @@
      true
     ],
     [
+     "Animated (detail and game files): Idle, Walk, Run, Sit, Lay clips, skinned to the part joints plus knees and ankles (press the clip buttons in the Workbench)",
+     true
+    ],
+    [
      "Look review (Edgar)",
      null
     ],
@@ -2855,7 +2899,7 @@
    "title": "Grizzly bear",
    "date": "2026-11-28",
    "glb": "data/cr_grizzly_v1.glb",
-   "sha256": "c49357eb39692383b57711f9b8321a5ffcf691c593c6410a73660a5ec416b865",
+   "sha256": "cf9b63c586697203a3fab22886c7e9b3a3ee77865dc157bd801b34fed54a1f56",
    "thumb": "img/cr_grizzly_v1.jpg",
    "photos": [
     "img/cr_grizzly_v1.jpg",
@@ -2877,6 +2921,10 @@
      true
     ],
     [
+     "Animated (detail and game files): Idle, Walk, Run, Sit, Lay clips, skinned to the part joints plus knees and ankles (press the clip buttons in the Workbench)",
+     true
+    ],
+    [
      "Look review (Edgar)",
      null
     ],
@@ -2893,7 +2941,7 @@
    "title": "Black bear",
    "date": "2026-11-28",
    "glb": "data/cr_black_bear_v1.glb",
-   "sha256": "0eedbc8b2c3baff030acfa158f3aca17c4de1704726d1b7046bdde32519525e8",
+   "sha256": "3bac39aa9b2631be7906854609b14fa8b9698c20997fbe32cb1a497e0ea6e8a0",
    "thumb": "img/cr_black_bear_v1.jpg",
    "photos": [
     "img/cr_black_bear_v1.jpg",
@@ -2912,6 +2960,10 @@
     ],
     [
      "Game version data/cr_black_bear_v1_game.glb: 13,438 triangles, same outline and part names",
+     true
+    ],
+    [
+     "Animated (detail and game files): Idle, Walk, Run, Sit, Lay clips, skinned to the part joints plus knees and ankles (press the clip buttons in the Workbench)",
      true
     ],
     [
