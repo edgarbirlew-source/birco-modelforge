@@ -57,12 +57,13 @@ def arch(spec,front,k,edge_y,up=True):
             ex=side*tg[0]*xa+tg[1]*fwd; ez=tg[0]*fwd+tg[1]*xa*side*-1*-1
             ez=np.cross(ex,ya); ez*= np.sign(ez@fwd) if abs(ez@fwd)>1e-6 else 1
             ez=ez if (ez@ (fwd*np.cos(0)+0*xa))>-1 else -ez
-            ctr=front+xa*side*x_+fwd*z_+ya*(edge_y+(h/2 if up else -h/2))-ez*d/2
+            ey_=edge_y+(1 if up else -1)*0.0009*ti   # back teeth edges rise (curve of Spee), so they stay behind the cheeks/lips
+            ctr=front+xa*side*x_+fwd*z_+ya*(ey_+(h/2 if up else -h/2))-ez*d/2
             ctr=ctr+(-ez)*0.0006*ti
             Ps.append(P[:,0:1]*ex+P[:,1:2]*ya+P[:,2:3]*ez+ctr); Fs.append(Fq+o); o+=len(P)
             # colour: ivory, darker toward the gum and for back teeth (inside the mouth)
             g=(P[:,1]*(1 if up else -1))/(h/2)   # +1 at the gum
-            c=np.array([0.88,0.84,0.74])*(1-0.12*np.clip(g,0,1))[:,None]*(1-0.11*ti)
+            c=np.array([0.88,0.84,0.74])*(1-0.12*np.clip(g,0,1))[:,None]*(1-0.17*ti)
             c=c*(0.80+0.20*np.clip((P[:,2]/(d/2)),0,1))[:,None]   # back faces darker
             c=c*(1-0.18*np.clip((np.abs(P[:,0])/(w/2)-0.8)/0.2,0,1)**1.5)[:,None]   # shade between teeth
             Cs_.append(c)
@@ -70,7 +71,7 @@ def arch(spec,front,k,edge_y,up=True):
         pass
     return np.concatenate(Ps),np.concatenate(Fs),np.concatenate(Cs_)
 front_up=stom-fwd*0.0042
-tu,fu,cu=arch(UP,front_up,26.0,-0.0026,True)
+tu,fu,cu=arch(UP,front_up,26.0,-0.0010,True)
 tl,fl,cl=arch(LO,front_up-fwd*0.0022,30.0,0.0002,False)
 # fix winding so normals face outward
 def outward(P,Fq):

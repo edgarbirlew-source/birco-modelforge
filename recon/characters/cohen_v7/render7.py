@@ -13,6 +13,8 @@ for si,(nm,a,b) in enumerate(seg):
     f0,f1=int(round(a*30)),int(round(b*30)); d=WD+'out/s%d/'%si; os.makedirs(d,exist_ok=True)
     for j,fi in enumerate(range(f0,f1)):
         w={k:float(Wt[fi,i]) for i,k in enumerate(names)}
+        bl=(w['eyeBlinkLeft']+w['eyeBlinkRight'])/2   # he blinks both eyes together: share the blink, keep a little of each side
+        w['eyeBlinkLeft']=0.8*bl+0.2*w['eyeBlinkLeft']; w['eyeBlinkRight']=0.8*bl+0.2*w['eyeBlinkRight']
         V=posed(w); tiles=[]
         fr=cv2.imread(WD+'frames/%05d.jpg'%(fi+1))[30:820,0:720]; tiles.append(cv2.resize(fr,(360,400)))
         for R,t,box,sc in views:
