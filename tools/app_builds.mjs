@@ -43,10 +43,11 @@ async function poll() {
   } else if (process.env.MF_INSTRUCTION && process.env.MF_PHOTOS) { // photos the owner sent in chat, kept in a folder on the mf-gen-jobs branch
     const gh = { Authorization: 'Bearer ' + process.env.GITHUB_TOKEN, 'User-Agent': 'modelforge-app-builds' }, repo = process.env.GITHUB_REPOSITORY;
     const dir = String(process.env.MF_PHOTOS).replace(/[^\w./-]/g, '').replace(/\.\./g, '');
-    const ls = await (await fetch(`https://api.github.com/repos/${repo}/contents/${dir}?ref=mf-gen-jobs`, { headers: gh })).json();
+    let ref = process.env.GITHUB_REF_NAME || 'mf-gen-jobs', ls = await (await fetch(`https://api.github.com/repos/${repo}/contents/${dir}?ref=${encodeURIComponent(ref)}`, { headers: gh })).json();
+    if (!Array.isArray(ls)) { ref = 'mf-gen-jobs'; ls = await (await fetch(`https://api.github.com/repos/${repo}/contents/${dir}?ref=mf-gen-jobs`, { headers: gh })).json(); }
     const photos = [];
     for (const f of (Array.isArray(ls) ? ls : []).filter(f => /\.(jpe?g|png|webp)$/i.test(f.name)).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 16)) {
-      const r = await fetch(`https://api.github.com/repos/${repo}/contents/${f.path}?ref=mf-gen-jobs`, { headers: { ...gh, Accept: 'application/vnd.github.raw' } });
+      const r = await fetch(`https://api.github.com/repos/${repo}/contents/${f.path}?ref=${encodeURIComponent(ref)}`, { headers: { ...gh, Accept: 'application/vnd.github.raw' } });
       photos.push({ name: f.name, ext: f.name.split('.').pop().toLowerCase().replace('jpeg', 'jpg'), data: Buffer.from(await r.arrayBuffer()).toString('base64') });
     }
     if (!photos.length) throw new Error('no photos in ' + dir);

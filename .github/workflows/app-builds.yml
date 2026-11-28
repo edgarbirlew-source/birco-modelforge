@@ -16,7 +16,7 @@ on:
         description: 'Use uploads whose note or file name contains this (with instruction)'
         required: false
       photos:
-        description: 'Or: a folder on the mf-gen-jobs branch holding photos the owner sent in chat (with instruction); they are added to Uploads'
+        description: 'Or: a folder (on the branch this runs from, else mf-gen-jobs) holding photos the owner sent in chat (with instruction); they are added to Uploads'
         required: false
       faces:
         description: 'Polygon count, 10000 to 400000 (optional)'
