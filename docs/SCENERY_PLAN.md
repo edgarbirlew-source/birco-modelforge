@@ -245,3 +245,19 @@ cacti and roadside stay with the scenery thread. `recon/scenery/scn_farm_g1.py` 
 - All 33 models (11 x 3 LODs) report watertight, outward, one piece. File 47,160 triangles (PFX-M01 limit 200k).
 - Renders: `python recon/scenery/kit_look.py <kit.glb> <dir> --lod=0` (Blender bpy, one tile per variant + sheet).
   Evidence: evidence/scenery_farm/. Not in the game until Edgar approves.
+- Update (same day, before Edgar's review): stricter check `recon/scenery/check_welded.py` (weld by position like
+  check_closed.py; 0 open, 0 pinched edges, one piece). The union used to leave pinched edges where pieces met exactly
+  edge-on or face-on, so: blades are now one swept closed tube (`sweep()`), every piece is nudged by a fraction of a
+  millimetre (fixed seed) before the union, and painted bands and twine now sink into the surface instead of sitting
+  flush. All 33 farm models pass; 44,292 triangles.
+
+## Shrubs, grass and flowers kit v1 (2026-11-28)
+
+`recon/scenery/scn_shrubs_g1.py` -> `scn_shrubs_v1.glb` (library `scn_shrubs`), same method as the farm kit (imports its
+`Build`, `sweep`, `lathe`). Replaces what car-game src/flora.js `shrub()`/`tuft()`, src/fielddress.js and the alpine
+wildflower patches draw in code (46 maps, about 27,000 plants).
+- 10 variants: round bush, flowering bush, sagebrush, clipped hedge, grass tuft, tall grass with plumes, spinifex, fern,
+  wildflower patch (daisy, poppy, lupine, buttercup), reeds with cattails.
+- Leaf clumps: jittered icosphere -> convex hull (crisp facets). Blades, fronds, leaflets: tapering swept closed tubes.
+- All 30 models (10 x 3 LODs) pass check_welded.py. Triangles: detail 700-11,000, near 190-1,000, far 20-400; file 32,812.
+- Not in the game until Edgar approves.
