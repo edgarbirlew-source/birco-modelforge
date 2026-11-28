@@ -935,6 +935,15 @@
    "from": "Models",
    "why": "Replaced in the library by the finish + detail pass v2 on 2026-11-27. v1 stays the game's Gunship Helicopter until Edgar approves v2. Kept for rollback and side-by-side.",
    "glb": "/models/data/ccc_air_heli_v1.glb"
+  },
+  {
+   "id": "scn_cacti_v1",
+   "title": "Scenery kit: cacti v1 (smooth ribs, painted spines)",
+   "note": "sha256 361403b0...",
+   "category": "world",
+   "why": "Replaced by v2 on 2026-11-28: Edgar said the cacti need more detail. Kept for rollback.",
+   "glb": "/models/data/scn_cacti_v1.glb",
+   "from": "Models"
   }
  ]
 }

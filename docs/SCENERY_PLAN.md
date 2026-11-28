@@ -208,3 +208,12 @@ far 54-140 (today's cacti average 1,413, the heaviest scenery in the game). Not 
 | Sky Citadel | Battle | city |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.16M |
 | Dinosaur Jungle Crossing | Trip leg | forest | 583 | 1,020 | 220 | 222 |  |  |  |  |  |  |  | 1 | 18 |  |  | 1.55M |
 | Hollow Earth | Trip leg | desert |  |  | 414 | 764 | 800 |  |  |  |  |  |  | 1 | 18 |  |  | 1.50M |
+
+## Cacti v2 (2026-11-28)
+
+Edgar: "The cacti need more detail." `recon/scenery/scn_cacti_g2.py` replaces v1 in the library (`scn_cacti` -> `data/scn_cacti_v2.glb`; v1 kept in archive.json).
+- Ribs wander and pinch at growth rings; felt areoles on each rib crest with real 3D spine clusters (detail version only); corky grey base on old saguaros.
+- Saguaro arms start inside the trunk, swell out through a smooth collar where the ribs fade in, sag, then bend up; white flowers and red fruit on the crown.
+- Barrel (red spines, yellow flowers), prickly pear (thick pads, glochids, fruit), ocotillo (thorny canes, leaves, red tips), agave (teeth, tip spines).
+- Detail lod0 5,000-56,000 tris per plant (file 191,947, under the PFX-M01 200k limit); game near ~340-2,000, far ~96-410. `--game DIR` writes near/far as lod0/lod1.
+- Not in the game until Edgar approves.
