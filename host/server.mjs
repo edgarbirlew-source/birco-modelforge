@@ -12,6 +12,7 @@ import { handleGen } from './gen.mjs'; // on-screen image to 3D (AI 3D pipeline 
 import { handleCorrections, versionFileFor, libraryIdForPath } from './corrections.mjs';
 import { handleAppearance } from './appearance.mjs';
 import { handleBuilds } from './builds.mjs'; // Uploads screen: type what to make, ModelForge starts the build itself
+import { handleSounds } from './sounds.mjs'; // car engine sounds made from the owner's videos
 import { handleIssues } from './issues.mjs'; // problem reports with screenshots, tied to the model and view // per-part looks (tap a part: colour, finish, see-through, hide), saved apart from geometry
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
@@ -51,7 +52,7 @@ async function qcManifest() {
 }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.glb': 'model/gltf-binary', '.css': 'text/css', '.webp': 'image/webp', '.hdr': 'application/octet-stream' };
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.glb': 'model/gltf-binary', '.css': 'text/css', '.webp': 'image/webp', '.hdr': 'application/octet-stream', '.wav': 'audio/wav' };
 
 const sign = v => createHmac('sha256', SECRET).update(v).digest('base64url');
 const token = () => { const exp = Math.floor(Date.now() / 1000) + MAX_AGE; return `${exp}.${sign(String(exp))}`; };
@@ -210,6 +211,11 @@ http.createServer(async (req, res) => {
     if (!authed(req)) return json(res, 401, { error: 'Sign in to save looks.' });
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
     return handleAppearance(req, res, url, { json, send, root: ROOT });
+  }
+  if (path === '/api/sounds' || path.startsWith('/api/sounds/')) {
+    if (!authed(req)) return json(res, 401, { error: 'Sign in to use car sounds.' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
+    return handleSounds(req, res, url, { json, send, root: ROOT });
   }
   if (path.startsWith('/api/gen/')) { // image to 3D: sign-in required; POST also needs the app header (blocks cross-site posts)
     if (!authed(req)) return json(res, 401, { error: 'signed out' });

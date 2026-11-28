@@ -1,0 +1,76 @@
+// Car sounds: the sound maker (mf-sound.mjs) on a made-up V8 with a known idle and revs, plus the /api/sounds store
+// (versions, restore, owner approval, refusals). Run: node --test test-sounds.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Readable } from 'node:stream';
+import { buildSoundSet, encodeWav, decodeWav, analyse, clean, SOUND_FORMAT } from './public/mf-sound.mjs';
+
+process.env.MF_SOUNDS_DIR = await mkdtemp(join(tmpdir(), 'mf-sounds-'));
+const { handleSounds } = await import('./sounds.mjs');
+const ROOT = new URL('./public/', import.meta.url).pathname.replace(/\/$/, '');
+
+/* fake cross-plane V8: exhaust pulses at the firing rate (rpm / 60 * 4) with uneven strength (lope), some noise,
+   idle 800 rpm for 9 s, a blip to ~2400 rpm at 9-10.2 s, idle again, a gust of wind (low rumble) at 13-14 s */
+function fakeV8(sr = 48000) {
+  const T = 16, x = new Float32Array(T * sr); let ph = 0, k = 0, rumble = 0; const lump = [1, 0.6, 0.9, 0.7, 1, 0.5, 0.85, 0.65];
+  const rpmAt = t => t >= 9 && t < 10.2 ? 800 + 1600 * Math.sin(Math.PI * (t - 9) / 1.2) : 800;
+  for (let i = 0; i < x.length; i++) { const t = i / sr, f = rpmAt(t) / 60 * 4; ph += f / sr; if (ph >= 1) { ph -= 1; k = (k + 1) % 8; }
+    const a = ph * 6; x[i] = 0.3 * lump[k] * (rpmAt(t) > 900 ? 1.8 : 1) * a * Math.exp(1 - a) + 0.004 * (Math.random() * 2 - 1);
+    if (t >= 13 && t < 14) { rumble = rumble * 0.999 + 0.05 * (Math.random() * 2 - 1); x[i] += rumble * 2; } }
+  return x;
+}
+
+test('sound maker: idle rpm, seamless idle loop, rev found, wind flagged, honest notes', () => {
+  const sr = 48000, { manifest: m, buffers } = buildSoundSet(fakeV8(sr), sr, { cylinders: 8, title: 'Test V8' });
+  assert.equal(m.format, SOUND_FORMAT); assert.equal(m.approved, false);
+  assert.ok(Math.abs(m.engine.idleRpm - 800) / 800 < 0.06, `idle ${m.engine.idleRpm}`);
+  const idle = m.layers.find(l => l.name === 'idle'); assert.ok(idle && idle.seconds > 1.5, 'idle loop made');
+  assert.ok(idle.from + idle.seconds <= 9.05 || idle.from >= 10.2, 'idle loop does not include the rev');
+  const y = buffers['idle.wav'], steps = []; for (let i = 1; i < y.length; i++) steps.push(Math.abs(y[i] - y[i - 1])); steps.sort((a, b) => a - b);
+  assert.ok(Math.abs(y[0] - y[y.length - 1]) <= steps[Math.floor(steps.length * 0.999)], 'loop seam is no bigger than a normal step');
+  assert.equal(m.oneshots.length, 1, JSON.stringify(m.oneshots)); assert.ok(m.oneshots[0].from < 9.1 && m.oneshots[0].from + m.oneshots[0].seconds > 10.1, 'rev clip covers the blip');
+  assert.ok(m.report.flagged.some(f => f.to >= 13 && f.from <= 14 && /wind/.test(f.why)), 'gust flagged: ' + JSON.stringify(m.report.flagged));
+  assert.ok(m.report.notes.some(n => /coded/.test(n)), 'says the game voice fills in above the recording');
+  assert.equal(m.engine.synth, 'muscle_v8');
+});
+
+test('WAV round trip and analysis on silence does not crash', () => {
+  const y = Float32Array.from({ length: 4800 }, (_, i) => Math.sin(i / 10) * 0.5), w = encodeWav(y, 48000), r = decodeWav(w);
+  assert.equal(r.sampleRate, 48000); assert.ok(Math.abs(r.samples[100] - y[100]) < 1e-4);
+  const A = analyse(clean(new Float32Array(48000 * 4), 48000), 48000); assert.ok(A.frames.length > 10);
+  const { manifest } = buildSoundSet(new Float32Array(48000 * 4), 48000, {}); assert.ok(manifest.report.notes.length >= 1);
+});
+
+const call = async (method, path, body) => {
+  const req = Readable.from(body ? [Buffer.from(JSON.stringify(body))] : []); req.method = method; req.headers = { 'content-type': 'application/json' };
+  let out = {}; const res = {}; const json = (r, code, obj) => { out = { code, obj }; }; const send = (r, code, b, h) => { out = { code, body: b, headers: h }; };
+  await handleSounds(req, res, new URL('http://x' + path), { json, send, root: ROOT }); return out;
+};
+
+test('store: save, versions, restore, approve, files, refusals', async () => {
+  const sr = 48000, { manifest, buffers } = buildSoundSet(fakeV8(sr), sr, { cylinders: 8, title: 'Test V8' });
+  const files = Object.fromEntries(Object.entries(buffers).map(([k, y]) => [k, Buffer.from(encodeWav(y, sr)).toString('base64')]));
+  assert.equal((await call('POST', '/api/sounds', { car: 'Bad Name!', manifest, files })).code, 400);
+  assert.equal((await call('POST', '/api/sounds', { car: 'testcar', manifest: { format: 'x' }, files })).code, 400);
+  assert.equal((await call('POST', '/api/sounds', { car: 'testcar', manifest, files: { 'idle.wav': 'AAAA' } })).code, 400, 'missing pieces / not a WAV');
+  assert.equal((await call('POST', '/api/sounds', { car: 'testcar', manifest, files: { ...files, '../x.wav': files['idle.wav'] } })).code, 400, 'odd file names refused');
+  const a = await call('POST', '/api/sounds', { car: 'testcar', title: 'Test V8', manifest, files, note: 'one' }); assert.equal(a.code, 200); assert.equal(a.obj.v, 1);
+  const b = await call('POST', '/api/sounds', { car: 'testcar', title: 'Test V8', manifest, files, note: 'two' }); assert.equal(b.obj.v, 2);
+  const list = await call('GET', '/api/sounds'); const car = list.obj.saved.find(s => s.car === 'testcar'); assert.equal(car.current, 2); assert.equal(car.versions.length, 2);
+  assert.ok(list.obj.builtIn.some(s => s.car === 'comet63'), 'built-in Comet listed');
+  assert.equal((await call('POST', '/api/sounds/restore', { car: 'testcar', v: 1 })).obj.current, 1);
+  const set = await call('GET', '/api/sounds/set?car=testcar'); assert.equal(set.obj.v, 1); assert.equal(set.obj.manifest.approved, false);
+  const f = await call('GET', '/api/sounds/file?car=testcar&v=1&f=idle.wav'); assert.equal(f.code, 200); assert.equal(f.headers['Content-Type'], 'audio/wav');
+  assert.equal((await call('GET', '/api/sounds/file?car=testcar&v=1&f=../index.json')).code, 404);
+  const ap = await call('POST', '/api/sounds/approve', { car: 'testcar', v: 1, note: 'ok' }); assert.ok(ap.obj.approved.files.every(x => /^[0-9a-f]{64}$/.test(x.sha256)));
+  const after = (await call('GET', '/api/sounds')).obj.saved.find(s => s.car === 'testcar'); assert.ok(after.versions.find(v => v.v === 1).approved); assert.equal(after.versions.find(v => v.v === 2).approved, null, 'approval is for that version only');
+});
+
+test('built-in Comet set: manifest valid, every piece present and a WAV', async () => {
+  const dir = join(ROOT, 'sounds/lib/comet63_v1'), m = JSON.parse(await readFile(join(dir, 'manifest.json'), 'utf8'));
+  assert.equal(m.format, SOUND_FORMAT); assert.equal(m.approved, false);
+  for (const x of [...m.layers, ...m.oneshots]) { const r = decodeWav(new Uint8Array(await readFile(join(dir, x.file)))); assert.ok(r.samples.length > 1000, x.file); }
+});
