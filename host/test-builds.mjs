@@ -34,6 +34,12 @@ assert.ok(Math.abs(sc.scale - 1.5) < 1e-9 && Math.abs(sc.size[0] - 3) < 1e-9);
 const j2 = JSON.parse(sc.glb.toString('utf8', 20, 20 + sc.glb.readUInt32LE(12)));
 assert.deepEqual(j2.scenes[0].nodes, [1]); assert.deepEqual(j2.nodes[1].translation.map(v => v + 0), [0, 0.75, 0]); assert.equal(sc.glb.readUInt32LE(8), sc.glb.length);
 assert.equal(scaleGlb(Buffer.from('nope'), 3), null);
+// a builder material without metallicFactor (glTF default 1.0 = metal, renders near-black) is set to not metal
+{ const jm = JSON.parse(js.toString()); jm.materials = [{ pbrMetallicRoughness: { roughnessFactor: 0.9 } }, { pbrMetallicRoughness: { metallicFactor: 0.5 } }];
+  let jb = Buffer.from(JSON.stringify(jm)); jb = Buffer.concat([jb, Buffer.alloc((4 - jb.length % 4) % 4, 0x20)]);
+  const hm = Buffer.alloc(20); hm.write('glTF', 0, 'latin1'); hm.writeUInt32LE(2, 4); hm.writeUInt32LE(20 + jb.length + 8 + 36, 8); hm.writeUInt32LE(jb.length, 12); hm.write('JSON', 16, 'latin1');
+  const out = scaleGlb(Buffer.concat([hm, jb, bh, bin]), 3), jo = JSON.parse(out.glb.toString('utf8', 20, 20 + out.glb.readUInt32LE(12)));
+  assert.equal(jo.materials[0].pbrMetallicRoughness.metallicFactor, 0); assert.equal(jo.materials[1].pbrMetallicRoughness.metallicFactor, 0.5); }
 // a person is sized by height: the triangle above is 1 unit tall and 2 long, so it reads as lying down
 const sh = scaleGlb(glb, { height_m: 1.5, length_m: 0.5 });
 assert.equal(sh.by, 'height'); assert.ok(Math.abs(sh.scale - 1.5) < 1e-9 && Math.abs(sh.size[1] - 1.5) < 1e-9); assert.equal(sh.lying, true);
