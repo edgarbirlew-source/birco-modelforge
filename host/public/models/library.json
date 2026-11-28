@@ -379,6 +379,48 @@
    }
   },
   {
+   "id": "cohen_avatar_v3",
+   "title": "Cohen avatar v3 (sharper face)",
+   "date": "2026-11-28",
+   "glb": "data/cohen_avatar_v3.glb",
+   "sha256": "580344510e08c92346febc5601676374a7bd7a6b5ad86870b423993fc33083fa",
+   "thumb": "img/cohen_avatar_v3.jpg",
+   "photos": [
+    "img/cohen_avatar_v3.jpg",
+    "img/cohen_avatar_v3_before_after.jpg"
+   ],
+   "summary": "Avatar of Cohen, 1.5 m, standing upright (owner's height, not measured). Same shape, pose and size as the app build job-20261128T043857Z-956b19 (that version is kept unchanged). v3 replaces only the paint: a new 4096 px texture made from the full-size 3000x4000 photos instead of the 1280 px copies, with about 3x more texture on the head, so the eyes, mouth and hair are readable. Hoodie speckles and the black flecks at the collar are gone, texture islands are padded so no dark seams show when zoomed out.",
+   "source": "Shape: Hunyuan3D-2mv app build 20261128T043857Z-956b19 (owner photos). Texture: each owner photo lined up with the model by its outline (head lined up separately), colours projected and blended in ModelForge; uncovered spots (top of head, under the arms) filled from neighbouring colour, last resort the old texture. Owner photos, private.",
+   "checks": [
+    [
+     "Same mesh as the app build: 400,000 triangles, 1.50 m tall, feet on the ground, upright",
+     true
+    ],
+    [
+     "Base colour 4096 px, head about 3x the texture of the body; islands padded 24 px (no dark seam flecks)",
+     true
+    ],
+    [
+     "Photos used: 10 of 15 (front, sides, back, close front); top-down and odd-angle shots left out",
+     true
+    ],
+    [
+     "Known limits: back of the right arm and the shorts hem still show small blend marks; top of the head is filled, not photographed",
+     null
+    ],
+    [
+     "Look review (Edgar)",
+     null
+    ],
+    [
+     "Game copy: not in any game",
+     null
+    ]
+   ],
+   "kind": "avatar",
+   "category": "characters"
+  },
+  {
    "id": "dumpy_v2",
    "title": "Dumpy v2",
    "date": "2026-11-23",
