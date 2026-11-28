@@ -937,6 +937,15 @@
    "glb": "/models/data/ccc_air_heli_v1.glb"
   },
   {
+   "id": "scn_cacti_v1",
+   "title": "Scenery kit: cacti v1 (smooth ribs, painted spines)",
+   "note": "sha256 361403b0...",
+   "category": "world",
+   "why": "Replaced by v2 on 2026-11-28: Edgar said the cacti need more detail. Kept for rollback.",
+   "glb": "/models/data/scn_cacti_v1.glb",
+   "from": "Models"
+  },
+  {
    "id": "ccc_mopar_v2",
    "title": "'70 Muscle Coupe v2",
    "note": "recon/coupe/coupe_g1.py master (158,339 tris), sha256 83739b2b...; Edgar approved it for the game 2026-11-27",
