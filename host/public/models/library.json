@@ -418,7 +418,7 @@
     ]
    ],
    "kind": "avatar",
-   "category": "characters"
+   "category": "people"
   },
   {
    "id": "cohen_avatar_v4",
@@ -465,7 +465,7 @@
     ]
    ],
    "kind": "character",
-   "category": "characters",
+   "category": "people",
    "rig": {
     "armature": "cohen_avatar_rig",
     "bones": [
@@ -3377,6 +3377,10 @@
   {
    "id": "characters",
    "label": "Characters"
+  },
+  {
+   "id": "people",
+   "label": "People"
   },
   {
    "id": "vehicles",
