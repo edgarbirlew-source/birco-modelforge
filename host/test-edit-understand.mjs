@@ -115,4 +115,61 @@ const SRC = glbOf([['cactus__lod0__plant', box(0)], ['cactus__lod1__plant', box(
   assert.equal(await rebuildFrom('nope', {}), null);
   console.log('ok rebuild of a photo-built model queued with its photos');
 }
+// 6. stray pieces on a one-piece model (the buffalo's strand by the horn): found, the chosen one removed, never the whole model
+{
+  const { strayCandidates } = await import('./edit-engine.mjs');
+  const slab = (o, sz) => { const m = box(0); for (let i = 0; i < m.P.length; i += 3) for (let c = 0; c < 3; c++) m.P[i + c] = o[c] + m.P[i + c] * sz[c]; return m; };
+  const join_ = (...ms) => { const out = { P: [], C: [], U: [], I: [] }; for (const m of ms) { const n = out.P.length / 3; out.P.push(...m.P); out.C.push(...m.C); out.U.push(...m.U); out.I.push(...m.I.map(i => i + n)); } return out; };
+  const body = slab([0, 0, 0], [1, 1, 1]), fin = slab([0.3, 1.1, 0.4], [0.3, 0.3, 0.004]), crumb = slab([-0.4, 0.2, 0.2], [0.04, 0.04, 0.04]);
+  const ONE = glbOf([['scan_mesh.ply', join_(body, fin, crumb)]]), PLAIN = glbOf([['scan_mesh.ply', body]]);
+  const doc = await readGLB(ONE), c = strayCandidates(doc);
+  assert.deepEqual(c.map(x => x.kind).sort(), ['loose piece', 'thin sheet']);
+  const sheet = c.find(x => x.kind === 'thin sheet'); assert.ok(Math.abs(sheet.center[1] - 1.25) < 0.05, 'the sheet is found where it is'); assert.match(sheet.label, /^piece \d: thin sheet, about \d+ cm²/);
+  // by number
+  let r = await runEdit(ONE, `remove piece ${sheet.id}`);
+  assert.ok(r.changed, JSON.stringify(r.notDone)); assert.match(r.done[0].result, /thin sheet/); assert.ok(r.checks.every(k => k.pass !== false), JSON.stringify(r.checks));
+  let out = await readGLB(r.bytes); assert.ok(out.parts[0].prims[0].idx.length / 3 < 36, 'the sheet went'); assert.ok(out.parts[0].prims[0].idx.length / 3 >= 24, 'the body stayed');
+  // circled on a snapshot: the piece nearest the circled point
+  r = await runEdit(ONE, 'remove this', { focus: { hits: [{ name: 'scan_mesh.ply', node: 0, local: [-0.38, 0.22, 0.22] }] } });
+  assert.ok(r.changed); assert.match(r.done[0].result, /loose piece/);
+  // pictures only: the vision model sees the pictures and the list, and names the piece
+  let asked = null;
+  r = await runEdit(ONE, 'remove this', { pictures: [{ mime: 'image/jpeg', data: 'AAAA' }], understand: async a => { asked = a; return { by: 'Claude', understood: 'Take off the thin flap on top', commands: [`remove piece ${sheet.id}`], rebuild: null }; } });
+  assert.equal(asked.pictures.length, 1); assert.equal(asked.pieces.length, 2); assert.ok(r.interpreted.used); assert.match(r.done[0].result, /thin sheet/);
+  // two pieces and no way to tell: nothing removed, the list is shown
+  r = await runEdit(ONE, 'remove this', { understand: async () => null });
+  assert.equal(r.changed, false); assert.match(r.notDone[0].reason, /found 2 stray pieces.*piece 1/);
+  // the guard: the only part of a model is never deleted, and "remove this" on a clean model removes nothing
+  r = await runEdit(PLAIN, 'remove scan_mesh.ply'); assert.equal(r.changed, false); assert.match(r.notDone[0].reason, /delete the whole model/);
+  r = await runEdit(PLAIN, 'remove the stray bit'); assert.equal(r.changed, false); assert.match(r.notDone[0].reason, /no stray pieces/);
+  // the share guard: a "piece" may not take more than 15% of the part
+  const { plan: plan_ } = await import('./edit-plan.mjs'); assert.equal(plan_('remove this', doc).steps[0].op, 'pieces');
+  console.log('ok stray pieces: found, removed by number, by circled point or by the picture reader; whole model never deleted');
+}
+
+// 7. picture reader fallbacks: Gemini when Claude is not set, OpenAI when Gemini fails; each key only in its own header
+{
+  const seen = [];
+  const srv = http.createServer(async (req, res) => { let b = ''; for await (const c of req) b += c; seen.push({ url: req.url, h: req.headers, body: JSON.parse(b) });
+    if (req.url.includes(':generateContent')) {
+      if (srv.geminiDown) { res.writeHead(500); return res.end('{}'); }
+      res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ understood: 'Remove the flap', commands: ['remove piece 1'], rebuild_needed: false, rebuild_brief: '' }) }] } }] })); }
+    res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ understood: 'Remove the flap', commands: ['remove piece 2'], rebuild_needed: false, rebuild_brief: '' }) } }] })); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r)); const base = `http://127.0.0.1:${srv.address().port}`;
+  Object.assign(process.env, { GEMINI_API_KEY: 'gem-key', OPENAI_API_KEY: 'oai-key', MF_GEMINI_BASE_URL: base, MF_OPENAI_BASE_URL: base }); delete process.env.ANTHROPIC_API_KEY;
+  const doc = await readGLB(SRC), pics = [{ mime: 'image/png', data: 'iVBORw0KGgo=' }], logs = [], log = console.log; console.log = (...a) => logs.push(a.join(' '));
+  let u, u2; try {
+    u = await understandEdit({ text: 'remove this', doc, pictures: pics, pieces: ['piece 1: thin sheet, about 40 cm²'] });
+    srv.geminiDown = true; u2 = await understandEdit({ text: 'remove this', doc, pictures: pics, pieces: ['piece 1: thin sheet', 'piece 2: loose piece'] });
+  } finally { console.log = log; }
+  assert.equal(u.by, 'Gemini'); assert.deepEqual(u.commands, ['remove piece 1']); assert.equal(u2.by, 'OpenAI'); assert.deepEqual(u2.commands, ['remove piece 2']);
+  const g = seen[0], o = seen.at(-1);
+  assert.equal(g.h['x-goog-api-key'], 'gem-key'); assert.equal(g.body.contents[0].parts[0].inline_data.data, pics[0].data); assert.match(g.body.contents[0].parts.at(-1).text, /piece 1: thin sheet/);
+  assert.equal(o.h.authorization, 'Bearer oai-key'); assert.equal(o.body.messages[1].content[0].image_url.url, 'data:image/png;base64,' + pics[0].data);
+  for (const q of seen) { const b = JSON.stringify(q.body); assert.ok(!b.includes('gem-key') && !b.includes('oai-key'), 'keys only in headers'); }
+  assert.ok(logs.every(l => !l.includes('gem-key') && !l.includes('oai-key')), 'keys never logged');
+  srv.close(); for (const k of ['GEMINI_API_KEY', 'OPENAI_API_KEY', 'MF_GEMINI_BASE_URL', 'MF_OPENAI_BASE_URL']) delete process.env[k];
+  assert.equal(await understandEdit({ text: 'x', doc }), null, 'no keys: no call');
+  console.log('ok picture reader: Claude, then Gemini, then OpenAI; pictures sent, keys only in headers and never logged');
+}
 console.log('edit-understand tests passed');

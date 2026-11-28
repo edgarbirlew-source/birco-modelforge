@@ -3,7 +3,12 @@
    undone, Claude reads the owner's words with this model's part list (and what was circled) and rewrites them into
    plain commands the word reader runs, naming parts exactly. When the ask needs something no in-app edit can do,
    Claude says so and writes a short brief for a rebuild. Server side only: the key stays in the environment, is never
-   logged and never reaches the browser. Without a key (or if the call fails) the word reader's answer stands. */
+   logged and never reaches the browser. Without a key (or if the call fails) the word reader's answer stands.
+   Screenshots (2026-11-28, Edgar: "model forge needs to be able to make these edits from the screenshots utilizing the
+   attached APIs"): the pictures attached to an edit, with the owner's circles drawn on them, go along too, with the list
+   of stray pieces found on the model, so the vision model can say which piece is circled ("remove piece 2").
+   Claude first; if it is not set or fails, Gemini, then OpenAI (GEMINI_API_KEY, OPENAI_API_KEY). Each key is sent only
+   in its own provider's request header. */
 import { client } from './builds.mjs';
 import { bbox } from './edit-engine.mjs';
 
@@ -23,7 +28,8 @@ const COMMANDS = [
   'blend <part> into <part> | attach <part> | square up <part> | close the open seam',
   'paint <part> red | #1a3c6e',
   'make <part> chrome | matte | glossy | brushed metal | rubber | see-through | darker',
-  'remove <part>',
+  'remove <part>   (only a part named in the list; never the whole model)',
+  'remove piece <N>   (one of the stray pieces listed below: a strand, flap, thin sheet or loose bit that is not part of the subject)',
   'keep <part>   (lock it so nothing else changes it)',
 ];
 
@@ -34,7 +40,10 @@ const SYSTEM = 'You turn the owner\'s everyday words into edits for ModelForge, 
   'When parts come in game versions (names with lod0, lod1, lod2), detail and shape changes go on the lod0 detail versions only, unless the owner names the game versions. ' +
   'Vague asks map to the nearest real change: "more detail", "looks low-poly", "too simple", "less computer generated" = add more detail; "lumpy", "wavy" = smooth; "too small" = bigger; "too shiny" = matte. ' +
   'If the ask needs something these commands cannot make (new shapes such as spines, flowers, ribs, extra parts, a different design, or a better match to photos), ' +
-  'still give the commands that help, set rebuild_needed and write a short brief of what the rebuild must add. Never invent part names. Never give a command the editor does not list.';
+  'still give the commands that help, set rebuild_needed and write a short brief of what the rebuild must add. Never invent part names. Never give a command the editor does not list. ' +
+  'Pictures, when attached, are screenshots of this model with the owner\'s marks (usually red circles) drawn on them: what is inside the marks is what the words are about. ' +
+  'A photo-built model is often one single part; a stray strand, flap, sheet or loose bit on it is removed with "remove piece N", choosing the listed piece whose place and size match what is circled. ' +
+  'Never remove the only part of a one-part model. If nothing listed matches what is circled, say so in "understood" and give no remove command.';
 
 export function partList(doc, max = 250) {
   const live = doc.parts.filter(p => !p.removed);
@@ -44,22 +53,58 @@ export function partList(doc, max = 250) {
   return rows.join('\n');
 }
 
-/* Returns { understood, commands, rebuild: brief|null, by: 'Claude' } or null when Claude is not available. */
-export async function understandEdit({ text, doc, title, circled = [], notDone = [] }) {
+const KEYS = { claude: 'ANTHROPIC_API_KEY', gemini: 'GEMINI_API_KEY', openai: 'OPENAI_API_KEY' };
+const clean = (o, by) => {
+  const commands = (Array.isArray(o?.commands) ? o.commands : []).map(s => String(s).replace(/\s+/g, ' ').trim().slice(0, 300)).filter(Boolean).slice(0, 12);
+  return { understood: String(o?.understood || '').slice(0, 300), commands, rebuild: o?.rebuild_needed ? String(o.rebuild_brief || '').slice(0, 600) || 'A rebuild is needed for what the editor cannot change.' : null, by };
+};
+const jsonOf = t => { const m = String(t || '').match(/\{[\s\S]*\}/); return JSON.parse(m ? m[0] : t); };
+
+async function askClaude(user, pictures) {
   const c = await client().catch(() => null); if (!c) return null;
-  try {
-    const user = `Model: ${title || 'this model'}\nParts (name: width x height x length, triangles, material):\n${partList(doc)}\n` +
-      (circled.length ? `The owner circled: ${circled.join(', ')}\n` : '') +
-      (notDone.length ? `The plain word reader could not do: ${notDone.map(d => `"${d.text}" (${d.reason})`).join('; ')}\n` : '') +
-      `\nCommands the editor understands:\n${COMMANDS.map(s => '- ' + s).join('\n')}\n\nThe owner typed: "${text}"`;
-    const r = await c.beta.messages.create({
-      model: 'claude-opus-5-5', max_tokens: 3000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
-      output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
-      system: SYSTEM, messages: [{ role: 'user', content: user }],
-    });
-    if (r.stop_reason === 'refusal') throw new Error('declined');
-    const o = JSON.parse(r.content.find(b => b.type === 'text').text);
-    const commands = (Array.isArray(o.commands) ? o.commands : []).map(s => String(s).replace(/\s+/g, ' ').trim().slice(0, 300)).filter(Boolean).slice(0, 12);
-    return { understood: String(o.understood || '').slice(0, 300), commands, rebuild: o.rebuild_needed ? String(o.rebuild_brief || '').slice(0, 600) || 'A rebuild is needed for what the editor cannot change.' : null, by: 'Claude' };
-  } catch (e) { console.log('mf-edit understand fell back to the word reader: ' + String(e?.status || e?.name || 'error')); return null; }
+  const content = [...pictures.map(p => ({ type: 'image', source: { type: 'base64', media_type: p.mime, data: p.data } })), { type: 'text', text: user }];
+  const r = await c.beta.messages.create({
+    model: 'claude-opus-5-5', max_tokens: 3000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
+    output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
+    system: SYSTEM, messages: [{ role: 'user', content: pictures.length ? content : user }],
+  });
+  if (r.stop_reason === 'refusal') throw Object.assign(new Error('declined'), { status: 'declined' });
+  return clean(JSON.parse(r.content.find(b => b.type === 'text').text), 'Claude');
+}
+async function askGemini(user, pictures) {
+  const key = process.env.GEMINI_API_KEY; if (!key) return null;
+  const base = (process.env.MF_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, ''), model = process.env.MF_GEMINI_MODEL || 'gemini-2.5-flash';
+  const r = await fetch(`${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(90_000), headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [...pictures.map(p => ({ inline_data: { mime_type: p.mime, data: p.data } })), { text: user + '\n\nAnswer with one JSON object with the keys understood, commands, rebuild_needed and rebuild_brief.' }] }],
+      generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }) });
+  if (!r.ok) throw Object.assign(new Error('gemini'), { status: r.status });
+  const j = await r.json(), t = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+  return clean(jsonOf(t), 'Gemini');
+}
+async function askOpenAI(user, pictures) {
+  const key = process.env.OPENAI_API_KEY; if (!key) return null;
+  const base = (process.env.MF_OPENAI_BASE_URL || 'https://api.openai.com').replace(/\/$/, ''), model = process.env.MF_OPENAI_MODEL || 'gpt-4.1';
+  const r = await fetch(`${base}/v1/chat/completions`, { method: 'POST', signal: AbortSignal.timeout(90_000), headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+    body: JSON.stringify({ model, temperature: 0.2, response_format: { type: 'json_schema', json_schema: { name: 'edit_commands', strict: true, schema: SCHEMA } },
+      messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: [...pictures.map(p => ({ type: 'image_url', image_url: { url: `data:${p.mime};base64,${p.data}` } })), { type: 'text', text: user }] }] }) });
+  if (!r.ok) throw Object.assign(new Error('openai'), { status: r.status });
+  const j = await r.json(); return clean(jsonOf(j.choices?.[0]?.message?.content), 'OpenAI');
+}
+const ASK = { claude: askClaude, gemini: askGemini, openai: askOpenAI };
+
+/* Returns { understood, commands, rebuild: brief|null, by: 'Claude'|'Gemini'|'OpenAI' } or null when none is available. */
+export async function understandEdit({ text, doc, title, circled = [], notDone = [], pictures = [], pieces = [] }) {
+  const user = `Model: ${title || 'this model'}\nParts (name: width x height x length, triangles, material):\n${partList(doc)}\n` +
+    (pieces.length ? `Stray pieces found on the model (X runs front to back, Y is up, Z is side to side):\n${pieces.slice(0, 20).map(p => '- ' + p).join('\n')}\n` : '') +
+    (circled.length ? `The owner circled: ${circled.join(', ')}\n` : '') +
+    (pictures.length ? `${pictures.length} screenshot${pictures.length > 1 ? 's' : ''} of the model ${pictures.length > 1 ? 'are' : 'is'} attached, with the owner's marks drawn on ${pictures.length > 1 ? 'them' : 'it'}.${pictures[0].note ? ' Their note: "' + pictures[0].note.slice(0, 400) + '"' : ''}\n` : '') +
+    (notDone.length ? `The plain word reader could not do: ${notDone.map(d => `"${d.text}" (${d.reason})`).join('; ')}\n` : '') +
+    `\nCommands the editor understands:\n${COMMANDS.map(s => '- ' + s).join('\n')}\n\nThe owner typed: "${text}"`;
+  for (const name of ['claude', 'gemini', 'openai']) {
+    if (!process.env[KEYS[name]]) continue;
+    try { const u = await ASK[name](user, pictures); if (u) return u; }
+    catch (e) { console.log(`mf-edit understand: ${name} unavailable (${String(e?.status || e?.name || 'error').slice(0, 40)}), trying the next`); }
+  }
+  console.log('mf-edit understand fell back to the word reader');
+  return null;
 }

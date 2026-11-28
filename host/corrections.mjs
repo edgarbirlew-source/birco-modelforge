@@ -8,7 +8,7 @@ import { runEdit } from './edit-plan.mjs';
 import { EditError } from './edit-engine.mjs';
 import { understandEdit } from './edit-understand.mjs';
 import { rebuildFrom } from './builds.mjs';
-import { focusOf, fileForBuilder } from './issues.mjs'; // a screenshot attached to the instruction: what its marks circled
+import { focusOf, fileForBuilder, picturesOf } from './issues.mjs'; // a screenshot attached to the instruction: what its marks circled
 
 const DIR = process.env.MF_CORRECTIONS_DIR || '/data/corrections';
 const GEN = process.env.MF_GEN_DIR || '/data/gen';
@@ -225,7 +225,10 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       const focus = b.issueId ? await focusOf(b.issueId).catch(() => null) : null;
       // the marks were drawn on this model: use them only if the report is for the same model
       const aim = focus && focus.model?.source === source && focus.model?.id === id && focus.hits.length ? focus : null;
-      try { r = await runEdit(original, instructions, { seamRepair: repairSingleSeam, focus: aim, understand: understandEdit, title: model.title }); if (b.issueId) r.screenshot = { issueId: b.issueId, circled: aim ? [...new Set(aim.hits.map(h => h.name).filter(Boolean))] : [], used: !!aim }; }
+      // the pictures themselves, for the vision model to see what was circled (only pictures taken of this model)
+      const pictures = focus && focus.model?.source === source && focus.model?.id === id ? await picturesOf(b.issueId).catch(() => []) : [];
+      try { r = await runEdit(original, instructions, { seamRepair: repairSingleSeam, focus: aim, understand: understandEdit, title: model.title, pictures });
+        if (b.issueId) r.screenshot = { issueId: b.issueId, circled: aim ? [...new Set(aim.hits.map(h => h.name).filter(Boolean))] : [], used: !!aim, pictures: pictures.length, readBy: r.interpreted?.pictures ? r.interpreted.by : null }; }
       catch (e) { if (!(e instanceof EditError) && !(e instanceof SyntaxError)) throw e; r = { changed: false, done: [], notDone: [{ step: 'Read the model', text: instructions, reason: String(e.message || 'The model could not be read.').slice(0, 220) }], checks: [] }; }
       // what the app could not do goes to a builder as a problem report, instead of only a refusal
       // a photo-built model that needs a rebuild: its photos go straight back to the GPU builder with the owner's words
