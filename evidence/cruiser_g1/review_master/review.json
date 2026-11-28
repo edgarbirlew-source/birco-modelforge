@@ -1,7 +1,7 @@
 {
  "vehicle": "ccc_chevy",
  "title": "Fifties Cruiser",
- "model": "../../../tmp/claude-0/hd/b4.glb",
+ "model": "../../../tmp/claude-0/hd/b6.glb",
  "recipe": "recipes/vehicles/ccc_chevy.json",
  "stage": "review",
  "verdict": "READY",
@@ -49,7 +49,7 @@
     "L-HR1"
    ],
    "stage": "review",
-   "belt_z": 1.173,
+   "belt_z": 1.172,
    "separate_upper_shells": [],
    "cab_half_width_above_belt": 0.816,
    "body_half_width_below_belt": 1.023,
@@ -66,12 +66,12 @@
    "stage": "review",
    "rows": {
     "style": "curved",
-    "width_m": 1.557,
+    "width_m": 1.56,
     "height_m": 0.502,
-    "symmetry_iou": 0.999,
+    "symmetry_iou": 0.994,
     "top_edge_tilt_m": 0.0,
     "bottom_edge_tilt_m": 0.0,
-    "fill_of_box": 0.92,
+    "fill_of_box": 0.919,
     "width_top_over_bottom": 0.916
    },
    "rule": "curved windshield: symmetric (IoU >= 0.95), top and bottom level (<= 1 cm)"
@@ -106,7 +106,7 @@
       "interior_headliner"
      ],
      "pieces": 1,
-     "area_cm2": 22202.3,
+     "area_cm2": 22206.1,
      "gap_to_body_mm": 21.5
     },
     {
@@ -158,11 +158,11 @@
    "regions": {
     "windshield": {
      "shade": 0.982,
-     "area_m2": 1.063
+     "area_m2": 1.062
     },
     "side": {
      "shade": 0.982,
-     "area_m2": 1.968
+     "area_m2": 1.969
     },
     "rear": {
      "shade": 0.982,
@@ -199,20 +199,20 @@
    "stage": "review",
    "rays": 300,
    "hits": {
-    "interior": 227,
-    "body (empty shell)": 13,
-    "nothing": 44,
-    "other part": 16
+    "interior": 230,
+    "body (empty shell)": 10,
+    "nothing": 45,
+    "other part": 15
    },
-   "interior_fraction": 0.757,
+   "interior_fraction": 0.767,
    "interior_parts_found": true,
    "seen_through_glass": {
     "interior_trim": 84,
-    "interior_seats": 74,
-    "interior_floor": 64,
-    "trim_bright_reveal": 10,
-    "trim_surround_black": 6,
-    "interior_steering": 5
+    "interior_seats": 77,
+    "interior_floor": 65,
+    "trim_surround_black": 11,
+    "interior_steering": 4,
+    "trim_bright_reveal": 4
    },
    "rule": "at least 25% of looks in through the glass land on an interior part (seats, dash, cabin, steering)"
   },
@@ -228,8 +228,8 @@
    "stage": "review",
    "textures": 0,
    "textured_materials": [],
-   "paint_edges": 320671,
-   "wrinkle_edges": 3605,
+   "paint_edges": 320607,
+   "wrinkle_edges": 3606,
    "wrinkle_fraction": 0.0112,
    "rule": "no textures or photo pixels; at most 10% of paint edges fold more than 12 deg (scan wrinkles)"
   },
@@ -460,9 +460,9 @@
     "R8"
    ],
    "stage": "game",
-   "master_tris": 407939,
+   "master_tris": 385691,
    "game_tris": null,
-   "why": "master is 407939 triangles and no game LOD was given (build it with --q)",
+   "why": "master is 385691 triangles and no game LOD was given (build it with --q)",
    "rule": "game file under 100000 triangles (the master may be larger if a game LOD exists)"
   },
   {
@@ -547,7 +547,7 @@
    ],
    "stage": "review",
    "why": "this type does not ask for crisp lines yet (recipe style.crisp_lines)",
-   "crease_left_m": 4.73,
+   "crease_left_m": 4.77,
    "crease_right_m": 3.75,
    "crease_height_m": [
     1.04,
@@ -652,7 +652,7 @@
      "end": "front",
      "at_m": [
       -0.83,
-      2.41,
+      2.4,
       0.67
      ],
      "face_cm2": 290,
@@ -672,7 +672,7 @@
      "end": "front",
      "at_m": [
       0.83,
-      2.41,
+      2.4,
       0.67
      ],
      "face_cm2": 290,
@@ -829,7 +829,7 @@
    "question": "Game file under 100k triangles",
    "answer": "not yet (needed for the game only)",
    "because": [
-    "no game file under 100k triangles (master is 407939 triangles and no game LOD was given (build it with --q))"
+    "no game file under 100k triangles (master is 385691 triangles and no game LOD was given (build it with --q))"
    ]
   },
   {
@@ -838,11 +838,11 @@
    "because": []
   }
  ],
- "phone_views": "../../../tmp/claude-0/hd/review_b4/phone_views.jpg",
+ "phone_views": "../../../tmp/claude-0/hd/review_b6/phone_views.jpg",
  "size_m": [
   4.979,
   2.082,
   1.678
  ],
- "seconds": 50.3
+ "seconds": 47.8
 }

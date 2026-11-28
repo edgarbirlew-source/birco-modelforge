@@ -11,7 +11,7 @@ length 5.0 m, width 2.06 m, roof 1.69 m.
 
 ## Build
 
-    python3 recon/cruiser/cruiser_g1.py out.glb --q=2 --qbody=2.5 --qring=2       # library master v4 (~408k tris)
+    python3 recon/cruiser/cruiser_g1.py out.glb --q=1.8 --qbody=2.5 --qring=2       # library master v4 (~386k tris; PFX-M01 caps masters at 400k)
     python3 recon/cruiser/cruiser_g1.py out.glb                                   # v3 density (~166k tris)
     python3 recon/cruiser/cruiser_g1.py out.glb --q=0.45 --qbody=0.5 --qring=1    # game file LOD0 (<100k)
     python3 recon/cruiser/cruiser_g1.py out.glb --q=0.4 --qbody=0.5 --qring=1     # low file

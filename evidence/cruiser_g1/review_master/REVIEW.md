@@ -1,4 +1,4 @@
-# Self-review: Fifties Cruiser (b4.glb)
+# Self-review: Fifties Cruiser (b6.glb)
 
 **Verdict: READY**
 
@@ -18,7 +18,7 @@ Recipe `recipes/vehicles/ccc_chevy.json`, type sedan, size L 4.979 x W 2.082 x H
 | Colours and livery are the recipe default | yes |  |
 | Text and badges readable on a phone | not checked |  |
 | Left and right match | yes |  |
-| Game file under 100k triangles | not yet (needed for the game only) | no game file under 100k triangles (master is 407939 triangles and no game LOD was given (build it with --q)) |
+| Game file under 100k triangles | not yet (needed for the game only) | no game file under 100k triangles (master is 385691 triangles and no game LOD was given (build it with --q)) |
 | Workbench serves this exact file; approved masters untouched | yes |  |
 
 | Gate | Result |

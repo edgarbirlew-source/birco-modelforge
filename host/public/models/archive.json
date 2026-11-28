@@ -852,7 +852,7 @@
    "note": "procedural cruiser_g1 build, sha256 d2a2cdf7..., PR #279, 164,677 triangles",
    "category": "vehicles",
    "from": "Models",
-   "why": "Replaced by v4 on 2026-11-28: same shape with about 2.5 times the polygons (Edgar asked for more polygons for the curves and cuts). Kept for rollback.",
+   "why": "Replaced by v4 on 2026-11-28: same shape with about 2.3 times the polygons (Edgar asked for more polygons for the curves and cuts). Kept for rollback.",
    "glb": "/models/data/ccc_chevy_v3.glb"
   },
   {

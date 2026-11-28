@@ -1,7 +1,7 @@
 # Fifties Cruiser v4 evidence (cruiser_g1, 2026-11-28)
 
-v4 is v3's shape with about 2.5 times the polygons (Edgar, 2026-11-27: "needs more polygons because of the curves and cuts").
-The library master is now built with `--q=2 --qbody=2.5 --qring=2`: 407,939 triangles (v3: 164,677), 10.5 MB. The game file
+v4 is v3's shape with about 2.3 times the polygons (Edgar, 2026-11-27: "needs more polygons because of the curves and cuts").
+The library master is now built with `--q=1.8 --qbody=2.5 --qring=2`: 385,691 triangles (v3: 164,677), 10.0 MB, under the 400k library ceiling (PFX-M01). The game file
 stays under the 100k limit (97,568). Two fixes the denser build needed: the shell's sliver clean-up thresholds now follow face size
 (fixed thresholds cut real faces on the dense skin and left thin dark slits on the lower doors), and the AO bake gets two
 neighbour-averaging passes. The overlap test (engine/fuse/integrity.py) now casts its rays in chunks against only the triangles
@@ -14,7 +14,7 @@ v3 measures the roof, windshield, rear window, hood and trunk heights off the ga
 
 | file | size | profile | outline | smooth | overlap | orphan | tris | self-review |
 |---|---|---|---|---|---|---|---|---|
-| library master `ccc_chevy_v4.glb` (`--q=2 --qbody=2.5 --qring=2`) | PASS | PASS | PASS | PASS | PASS | PASS | over 100k (master only) | READY |
+| library master `ccc_chevy_v4.glb` (`--q=1.8 --qbody=2.5 --qring=2`) | PASS | PASS | PASS | PASS | PASS | PASS | over 100k (master only) | READY |
 | game LOD0 (`--q=0.45 --qbody=0.5 --qring=1`) | PASS | PASS | PASS | PASS | PASS | PASS | PASS | READY |
 | low (`--q=0.4 --qbody=0.5 --qring=1`) | PASS | PASS | PASS | PASS | PASS | PASS | PASS | READY |
 
