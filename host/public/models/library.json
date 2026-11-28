@@ -548,7 +548,7 @@
    "title": "Supercar v16",
    "date": "2026-11-27",
    "glb": "data/ccc_supercar_v16.glb",
-   "sha256": "df7279c31a447cfa5bd87b079cc485bdf8685da596f7add91407d32331306c18",
+   "sha256": "5fce972f2f466e9cc1e8c9acad6fd5ccf3bbe7eba6db94f1ff3c86751ec328ee",
    "thumb": "img/ccc_supercar_v16.jpg",
    "photos": [
     "img/ccc_supercar_v16.jpg",
@@ -556,8 +556,8 @@
     "img/ccc_supercar_v16_before_after.jpg",
     "img/ccc_supercar_v16_zebra.jpg"
    ],
-   "summary": "The same supercar with the body shape fixed before the paint: built from the full 1.46 million triangle shell, its panels faired smooth (ripples up to about 60 cm across removed, creases held), exact circular wheel arches, smooth headlight and tail-light lenses, vent floors and engine cover, and no white spike in the headlights. This viewer copy is 393k triangles (the smoothness comes from the faired shape; a 1.57M copy looks the same in zebra stripes); game copy 193k. Zebra-stripe before/after in the photos.",
-   "source": "recon/supercar_clean/v16: v14 full-resolution shell (1.46M triangles), fair16.py (thin-plate fairing, cut-off 0.6 m, curvature pins), post16.py (circular arches), class transfer, build16.py (BODY_DEC=0.18 for this copy; 1.0 gives the 1.57M full-resolution master) with lens/vent/deck relaxing; game copy = same build with BODY_DEC=0.055. Evidence: evidence/supercar_v16.",
+   "summary": "The same supercar with the body shape fixed before the paint: built from the full 1.46 million triangle shell, its panels faired smooth (ripples up to about 60 cm across removed, creases held), exact circular wheel arches, smooth headlight and tail-light lenses, vent floors and engine cover, and no white spike in the headlights. This viewer copy is the full-detail 1.57 million triangle build (Edgar 2026-11-27: more polygons for the curves and cuts); game copy stays light at 193k. Zebra-stripe before/after in the photos.",
+   "source": "recon/supercar_clean/v16: v14 full-resolution shell (1.46M triangles), fair16.py (thin-plate fairing, cut-off 0.6 m, curvature pins), post16.py (circular arches), class transfer, build16.py (BODY_DEC=1.0, the 1.57M full-resolution master, quantized for the viewer) with lens/vent/deck relaxing; game copy = same build with BODY_DEC=0.055. Evidence: evidence/supercar_v16.",
    "checks": [
     [
      "Same car: outline vs the original game car 99.1% top, 98.2% side, 98.0% front",
@@ -565,6 +565,10 @@
     ],
     [
      "Shape before finish: zebra-stripe review of the bare body, v15 vs v16 (in the photos)",
+     true
+    ],
+    [
+     "Full detail: 1.57M triangles in the viewer (viewer-car limit 2M triangles / 40 MB)",
      true
     ],
     [
@@ -909,14 +913,14 @@
    "id": "ccc_mopar",
    "title": "'70 Muscle Coupe",
    "date": "2026-11-27",
-   "glb": "data/ccc_mopar_v2.glb",
-   "sha256": "83739b2b5ad7c1fc6eda9b5ed2d7162b76844f3127e45c07c114d1914cd49023",
+   "glb": "data/ccc_mopar_v3.glb",
+   "sha256": "5909fdde7cf6efea45d5994464cf4bf30905600a0fee84ff7913d5ce445be1ca",
    "thumb": "img/ccc_mopar_v2.jpg",
    "photos": [
     "img/ccc_mopar_v2.jpg",
     "img/ccc_mopar_v2_views.jpg"
    ],
-   "summary": "Cross Country Chaos '70 Muscle Coupe, v2 (2026-11-27): a clean ModelForge build replacing the weak AI scan, same car: purple fastback hardtop on the same wheel positions, tyre size, length (4.90 m over the bumpers), width and roof height. Crisp lines: a long flat hood with crisp edges, a hard body crease the whole length of the side, a hip kick over the rear wheel, tight nose and tail turn-overs. Real parts: full-width chrome grille with four round see-through headlamps, twin hood scoops and hood pins, pressed chrome bumpers, full-width tail lamps with reverse lamps, plate in a pocket, twin exhaust tips, pillarless hardtop glass in black surrounds with bright reveals and chrome drip rails, chrome arch lips, pop-open fuel cap, body-colour racing mirrors, Rallye-style wheels, and an interior (buckets, bench, dash, wheel). Purple by default; the paint shop recolours the body. The game still uses v1 until Edgar approves.",
+   "summary": "Cross Country Chaos '70 Muscle Coupe, v3 (2026-11-27): more polygons for the curves and cuts (Edgar), 226k triangles (v2 158k), same shape. A clean ModelForge build replacing the weak AI scan, same car: purple fastback hardtop on the same wheel positions, tyre size, length (4.90 m over the bumpers), width and roof height. Crisp lines: a long flat hood with crisp edges, a hard body crease the whole length of the side, a hip kick over the rear wheel, tight nose and tail turn-overs. Real parts: full-width chrome grille with four round see-through headlamps, twin hood scoops and hood pins, pressed chrome bumpers, full-width tail lamps with reverse lamps, plate in a pocket, twin exhaust tips, pillarless hardtop glass in black surrounds with bright reveals and chrome drip rails, chrome arch lips, pop-open fuel cap, body-colour racing mirrors, Rallye-style wheels, and an interior (buckets, bench, dash, wheel). Purple by default; the paint shop recolours the body. v2 approved by Edgar 2026-11-27; v3 is the game file (car-game PR #378, light 95k build for rivals). Photos show v2 (same shape).",
    "source": "Procedural Blender build recon/coupe/coupe_g1.py (shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's muscle coupe file (ccc_mopar.glb, v1): wheel centres, tyre size, length, width, roof, windshield and backlight positions. No scan, no textures, no photo pixels, no badges. Ambient occlusion baked to vertex colour. Evidence: evidence/coupe_g1.",
    "checks": [
     [
@@ -924,11 +928,11 @@
      true
     ],
     [
-     "Outline against the AI-scan car it replaces (not a photo test): side 0.926, front 0.948, top 0.971 (gate 0.90)",
+     "Outline against the AI-scan car it replaces (not a photo test): v3 side 0.926, front 0.948, top 0.971 (gate 0.90)",
      true
     ],
     [
-     "Smooth paint skin: no fold over 20 degrees away from the declared crisp lines (master and game file: 0)",
+     "Smooth paint skin: no fold over 20 degrees away from the declared crisp lines (v3: 0 of 208,290 edges; the arch cut edges are declared crisp lines)",
      true
     ],
     [
@@ -940,7 +944,7 @@
      true
     ],
     [
-     "Triangles: game file 94,809 (built with --q=0.6 --qbody=0.75, under 100k); this library master 158,339",
+     "Triangles: v3 = this file and the game file, 226,284 (--q=1.0 --qbody=1.5 --game; body 197k under the game's 220k cap for a car with a light model); light model 94,809 (--q=0.6 --qbody=0.75 --game)",
      true
     ],
     [
@@ -948,11 +952,11 @@
      true
     ],
     [
-     "Owner look review of v2",
-     null
+     "Owner look review of v2: Edgar approved 2026-11-27 (\"Load this one into the game\")",
+     true
     ],
     [
-     "Game copy: the game still uses v1 until Edgar approves",
+     "Game copy: car-game mopar.glb = this v3 file (226k) and mopar_lo.glb = the 95k light build, car-game PR #378 after Edgar's OK of v2 and his ask for more polygons",
      null
     ]
    ],

@@ -4,8 +4,9 @@
  "title": "'70 Muscle Coupe",
  "type": "coupe",
  "builder": {
-  "cmd": "python3 recon/coupe/coupe_g1.py {out}",
-  "game_lod": "python3 recon/coupe/coupe_g1.py {out_lod} --q=0.6 --qbody=0.75"
+  "cmd": "python3 recon/coupe/coupe_g1.py {out} --q=1.0 --qbody=1.5 --game",
+  "game_lod": "python3 recon/coupe/coupe_g1.py {out_lod} --q=1.0 --qbody=1.5 --game",
+  "game_lo": "python3 recon/coupe/coupe_g1.py {out_lo} --q=0.6 --qbody=0.75 --game"
  },
  "spec": {
   "_source": "The game's current file ccc_mopar.glb (cleaned AI scan, 2026-11-25): overall size; wheel centres = left/right means of that file (its centres were up to 4 cm lopsided from scan noise, 2026-11-27); nose +y, up +z, metres",
@@ -58,10 +59,21 @@
   {
    "version": "v2",
    "glb": "host/public/models/data/ccc_mopar_v2.glb",
-   "review": "pending",
+   "review": "approved, shipped to game (car-game PR #378)",
+   "date": "2026-11-27",
+   "edgar": "2026-11-27: \"Load this one into the game\"",
+   "lessons": []
+  },
+  {
+   "version": "v3",
+   "glb": "host/public/models/data/ccc_mopar_v3.glb",
+   "review": "Edgar 2026-11-27: needs more polygons for the curves and cuts; v3 = same car, --q=1.0 --qbody=1.5 --game (226k)",
    "date": "2026-11-27",
    "edgar": null,
-   "lessons": []
+   "lessons": [
+    "Game files use --game (fine shut lines) or Perceptifx PFX-M11 flags white tear lines",
+    "gates.py overlap test on a ~300k master ran out of memory; v3 master = the game file"
+   ]
   }
  ]
 }

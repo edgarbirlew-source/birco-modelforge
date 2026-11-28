@@ -432,7 +432,7 @@ def check_mesh_integrity(model, rule, ctx):
     # a spike or torn vertex makes long AND thin triangles; big flat panels of a low-poly model are fine
     thin = area / np.maximum(e * e, 1e-18) < P.get('thin_ratio', 0.02)
     long_edges = float(((e > P.get('max_edge_share', 0.25) * size) & thin).mean())
-    max_tris = P.get('max_tris', {}).get(ctx['kind'], 400000)
+    max_tris = P.get('max_tris', {}).get(ctx['kind'] + '_viewer' if ctx.get('viewer') else ctx['kind'], P.get('max_tris', {}).get(ctx['kind'], 400000))   # full-detail viewer copies (game copy kept separately)
     no_uv = [p['mesh'] for p in model.meta['primitives'] if not p['has_uv'] and model.materials[p['material']].get('image')]
     problems = []
     if not finite: problems.append('NaN or infinite numbers in positions/UVs')
@@ -719,13 +719,13 @@ def load_rules(path):
     return data, [r for r in data['rules'] if r.get('status') == 'active']
 
 
-def run(flat_dir, kind, model_id, out_dir, rules_path=DEFAULT_RULES, width=1024, fold_width=320, points=None):
+def run(flat_dir, kind, model_id, out_dir, rules_path=DEFAULT_RULES, width=1024, fold_width=320, points=None, viewer=False):
     t0 = time.time()
     model = Model(flat_dir)
     data, rules = load_rules(rules_path)
     rules = [r for r in rules if kind in r.get('applies_to', [kind]) or 'all' in r.get('applies_to', [])]
     os.makedirs(out_dir, exist_ok=True)
-    ctx = {'kind': kind, 'metrics': {}, 'renders': {}, 'out_dir': out_dir, 'model_id': model_id}
+    ctx = {'kind': kind, 'metrics': {}, 'renders': {}, 'out_dir': out_dir, 'model_id': model_id, 'viewer': viewer}
     needs_render = any(r['check']['id'] in PAINT_CHECKS for r in rules)
     has_paint = 'paint' in model.classes()
     images = []

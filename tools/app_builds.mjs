@@ -66,7 +66,7 @@ async function prepare() {
   for (const b of list) {
     if (spent + RESERVE > CAP) { await status(b.id, { status: 'failed', error: `Not started: the GPU builder has used $${spent.toFixed(2)} of its $${CAP} monthly cap. Nothing was charged.` }); continue; }
     const name = jobName(b), photos = b.photos.map(p => `photo_${p.n}.${p.ext}`);
-    const job = { id: name, model: 'hunyuan3d_2', images: photos, device: 'gpu', texture: true, gpu_attempt: 1, gpu_max_faces: 150000, seed: 1234,
+    const job = { id: name, model: 'hunyuan3d_2', images: photos, device: 'gpu', texture: true, gpu_attempt: 1, gpu_max_faces: Math.min(+b.faces || 150000, 400000), seed: 1234,
       source: `ModelForge app build ${b.id}: owner's instruction "${b.instruction}". Owner-uploaded photos; the first is the input.`, app_build: b };
     for (const dir of [join(GJ, 'jobs', name), join(RUN, name)]) {
       await mkdir(dir, { recursive: true });
