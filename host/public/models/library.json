@@ -421,6 +421,85 @@
    "category": "characters"
   },
   {
+   "id": "cohen_avatar_v4",
+   "title": "Cohen avatar v4 (rigged, smooth face)",
+   "date": "2026-11-28",
+   "glb": "data/cohen_avatar_v4.glb",
+   "sha256": "2958694bf773cde1d4df55063515ba5ad7d085c3f8f9f27823281447e3c1aec2",
+   "thumb": "img/cohen_avatar_v4.jpg",
+   "photos": [
+    "img/cohen_avatar_v4.jpg",
+    "img/cohen_avatar_v4_before_after.jpg",
+    "img/cohen_avatar_v4_moves.jpg"
+   ],
+   "summary": "Avatar of Cohen, 1.5 m, rigged in an A-pose (arms out about 45 degrees) with the same 17-bone skeleton as the other Season 1 characters and 8 moves. v4 fixes the blocky face: the head surface was stair-stepped in 4 mm steps and its shading normals were split at every texture seam, which showed as square blocks and lines across the face; the head is now smoothed and rebuilt about 3x denser, and normals are continuous. The arms are rebuilt as separate sleeves (removes the bump on the back of the left shoulder and the line down the sleeve), the sides under the arms are closed, the shoes are proper black sneakers with laces, materials are matte (no metal). Repainted from the full-size photos. v3 and the original app build are kept unchanged.",
+   "source": "Shape: Hunyuan3D-2mv app build 20261128T043857Z-956b19 (owner photos), head remeshed and smoothed, arms, hands and sneakers rebuilt in ModelForge. Texture: owner photos projected and blended (same camera fits as v3). Rig, weights and moves made in Blender with the Season 1 move set. Owner photos, private.",
+   "checks": [
+    [
+     "181,000 triangles (library limit 200,000), 1.50 m tall, feet on the ground; mesh geometry_0, 3 materials (skin texture 4096 px, sneaker upper, sole), all metallic 0",
+     true
+    ],
+    [
+     "Head: smoothed and remeshed at 2.8 mm edges (was about 4 mm stair steps); no shading normal breaks at texture seams (0, was 12,000 in v3)",
+     true
+    ],
+    [
+     "Rig: armature cohen_avatar_rig, 17 bones (Season 1 humanoid names), skin weights on every vertex",
+     true
+    ],
+    [
+     "8 moves present: cheer, idle, interact, point, run, sit, talk, walk",
+     true
+    ],
+    [
+     "Known limits: sleeves are rebuilt shapes painted from the photos, so their folds are simpler than the real hoodie; small blend marks remain under the arms and at the shorts hem; top of the head is filled, not photographed",
+     null
+    ],
+    [
+     "Look review (Edgar)",
+     null
+    ],
+    [
+     "Game copy: not in any game",
+     null
+    ]
+   ],
+   "kind": "character",
+   "category": "characters",
+   "rig": {
+    "armature": "cohen_avatar_rig",
+    "bones": [
+     "hips",
+     "spine",
+     "chest",
+     "neck",
+     "head",
+     "upperarm.L",
+     "forearm.L",
+     "hand.L",
+     "upperarm.R",
+     "forearm.R",
+     "hand.R",
+     "thigh.L",
+     "shin.L",
+     "foot.L",
+     "thigh.R",
+     "shin.R",
+     "foot.R"
+    ],
+    "clips": [
+     "cheer",
+     "idle",
+     "interact",
+     "point",
+     "run",
+     "sit",
+     "talk",
+     "walk"
+    ]
+   }
+  },
+  {
    "id": "dumpy_v2",
    "title": "Dumpy v2",
    "date": "2026-11-23",
