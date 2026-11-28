@@ -140,6 +140,49 @@ SPECS['widebody'] = dict(
     rim_mat='wheel_dark', caliper=(190, 24, 20), wheel_style='spoke5', spokes=10, spoke_w=(0.036, 0.022),
 )
 SPECS['trackgt'] = None
+
+def _boss429():
+    """1969 Boss 429 SportsRoof (Edgar's photos, 2026-11-28): published size (length 4.76 m, wheelbase 2.743 m, track 1.49 m,
+    width 1.81 m); the top line, windshield, roof, fastback, deck, hood and overhangs measured from the near-orthographic side
+    photos (photo 2 stock car, photo 4) with perspective scaled out (recon/boss429/frame.py). Body width and underside follow the
+    '69 Restomod body (same SportsRoof shell) moved onto the Boss wheel positions."""
+    R0 = SPECS['restomod69']
+    kr, kb = [-2.408, -1.26, 1.48, 2.40], [-2.44, -1.373, 1.37, 2.17]
+    ym = lambda y: float(np.interp(y, kr, kb, left=kb[0] + (y - kr[0]), right=kb[-1] + (y - kr[-1])))
+    hwk = 0.905 / 0.896
+    _hw0 = P([(ym(y), w * hwk) for y, w in R0['HW']])
+    return dict(
+        name='boss_429', title='Boss 429 Mustang',
+        nose=2.170, tail=-2.440,
+        wheel_front=(0.745, 1.370, 0.320), wheel_rear=(0.745, -1.373, 0.320), tyre_r=0.320, tyre_w=0.220, rim_r=0.190,
+        arch_r=0.362, arch_up=0.015,
+        ZT=[(2.170, 0.775), (2.12, 0.818), (2.05, 0.850), (1.95, 0.878), (1.70, 0.894), (1.37, 0.904), (1.00, 0.911), (0.60, 0.917),
+            (0.40, 0.921), (0.10, 0.926), (-0.30, 0.934), (-0.80, 0.944), (-1.30, 0.953), (-1.80, 0.960), (-2.15, 0.964),
+            (-2.30, 0.961), (-2.440, 0.955)],
+        ZB=[(ym(y), z - 0.010) for y, z in R0['ZB']],
+        # plan: ends pulled in (outline check run 2, photos 3 and 5: nose and tail corners 10-14 % narrower than the middle)
+        HW=[(y, float(_hw0(y)) * (1 - (0.17 if y > 0 else 0.14) * min(max((abs(y) - 1.0) / 1.4, 0.0), 1.0) ** 1.5))
+            for y in np.unique(np.r_[np.linspace(-2.44, 2.17, 47), [-2.44, 2.17]])],
+        # windshield base 0.90 m behind the front axle, roof front 1.27 m, roof to 1.85 m, the fastback down to the deck 3.61 m back
+        # windshield header 5 cm further forward (outline check run 3, photos 1 and 5): a more upright screen on the same base
+        HC=[(1.00, 0.000), (0.470, 0.000), (0.447, 0.008), (0.41, 0.045), (0.36, 0.112), (0.30, 0.196), (0.24, 0.272), (0.20, 0.311),
+            (0.16, 0.339), (0.12, 0.355), (0.07, 0.365), (0.00, 0.370), (-0.10, 0.3715), (-0.30, 0.372), (-0.48, 0.366), (-0.65, 0.350), (-0.85, 0.322),
+            (-1.03, 0.296), (-1.30, 0.236), (-1.63, 0.156), (-1.90, 0.090), (-2.08, 0.040), (-2.18, 0.012), (-2.22, 0.002),
+            (-2.24, 0.000), (-2.50, 0.000)],
+        gh_inset=0.150, tumble=0.34, roof_full=0.372,
+        NT=14.0, NB=5.0, ZC=0.56, wtop=0.040, wbot=0.105,
+        crease_z=0.770, crease_h=0.010, crease_w=0.045, crease_tuck=14.0, crease_d=0.034,
+        end_r=0.03, end_r_back=0.03, roof_edge=0.012, shoulder_a=0.032,
+        door_y=(0.51, -0.80), zsill=0.255, handle_z=0.820,
+        hood_x=0.74, hood_y=(0.54, 2.170), hood_front_z=0.765,
+        deck_x=0.74, deck_y0=-2.27, deck_rear_z=0.908, nose_lean=0.30, lean_z=0.76,
+        drop=0.030, hc_add=0.030,             # outline check run 1 (2026-11-28): hood and deck 3 cm high, roof 2-3 cm low against the photos
+        bumper_y=(2.255, -2.503),
+        paint=(24, 24, 28), paint_metal=0.55, paint_rough=0.14,     # gloss black like all five photos (raised off crushed black)
+        rim_mat='chrome', caliper=(40, 40, 42), wheel_style='spoke5', spoke_w=(0.060, 0.040),   # Magnum 500 style chrome five-spoke
+        qtr_end=-0.78, panels=True, mirror_driver_only=True, chin_z=(0.300, 0.235),
+    )
+SPECS['boss429'] = _boss429()
 S = SPECS[CAR]
 S.setdefault('nose_hw', 0.0); S.setdefault('ZB0', 0.0)
 if '--spec' in ARGS: S.update(json.load(open(ARGS[ARGS.index('--spec') + 1])))
@@ -290,6 +333,8 @@ def stations():
              np.linspace(-0.40, 0.25, int(12 * QB)), np.linspace(0.25, Y_WS0 - 0.26, int(14 * QB)),
              np.linspace(Y_WS0 - 0.26, Y_WS0 - 0.004, 26), np.linspace(Y_WS0 + 0.02, n0 - 0.16, int(30 * QB)),
              np.linspace(n0 - 0.16, n0, max(6, int(12 * QB)))]
+    if S.get('panels'):       # Boss 429: the windshield sits 0.45 m further back than the stations above assume; dense rings over the header
+        parts.append(np.linspace(-0.30, Y_WS0 - 0.004, int(40 * QB)))
     return np.unique(np.round(np.concatenate(parts), 5))
 
 
@@ -615,7 +660,7 @@ def build_mirrors():
     """body-colour racing mirrors: a foot on the door skin under the front corner of the glass (7 mm into it), a short stem,
     a bullet head pointing forward, mirror glass on its back"""
     parts = []; y_m = S['door_y'][0] - 0.12
-    for s in (1, -1):
+    for s in ((-1,) if S.get('mirror_driver_only') else (1, -1)):     # '69 Boss: driver's mirror only (photos 1, 3, 5; none in photo 2)
         z = zbelt(y_m) - 0.035
         p, n = hit((3.0 * s, y_m, z), (-s, 0, 0))
         foot = rbox((0, 0, 0), (0.03, 0.10, 0.05), 0.012, 4); foot = (foot[0] + p + n * 0.008, foot[1])
@@ -717,13 +762,15 @@ def bumpers_fastback70():
 
 def chin_spoiler():
     """black chin spoiler under the front valance: a blade following the nose in plan, its top edge 1 cm into the skin"""
-    us = np.linspace(-0.80, 0.80, 33); rows = []
-    for z in (0.335, 0.290):
+    xw = min(0.80, float(HW(S['nose'])) - 0.07)          # stays on the nose face (a narrow nose must not reach the wheels)
+    us = np.linspace(-xw, xw, 33); rows = []
+    z0_, z1_ = S.get('chin_z', (0.335, 0.290))
+    for z in (z0_, z1_):
         row = []
         for x in us:
             p, n = hit((x, 4.0, z + 0.03), (0, -1, 0))
             yy = p[1] if p is not None else S['nose']
-            row.append((x, yy + 0.012 + (0.335 - z) * 0.5, z))
+            row.append((x, yy + 0.012 + (z0_ - z) * 0.5, z))
         rows.append(row)
     Gr = np.array(rows); Nn = np.zeros_like(Gr); Nn[..., 1] = 1.0
     return patch(Gr, 0.016, Nn)
@@ -1150,7 +1197,56 @@ def hood_widebody():
             'spoiler_ducktail': (ducktail(0.072), 'paint_body')}
 
 
-RECESS = {'fastback70': [(1.44, 0.250, 0.03, 0.655, 2.300, 3.0, 'mech_grille_recess'),
+# ------------------------------------------------------------------ Boss 429 ('69 SportsRoof, Edgar's photos 2026-11-28)
+def front_boss429():
+    """'69 face: chrome-ringed recess across the nose, black egg-crate grille, four round sealed-beam lamps in chrome bezels
+    (inner pair at the grille ends, outer pair in the fender tips), no badge"""
+    out = {}; GZ = 0.640
+    gb = grille_box(0.74, 0.180, 0.070, 5, 16, 0.008); gb.pop('grille_surround')
+    kit_on_face(gb, 0.0, GZ, out)
+    q, n = hit((0.0, 4.0, GZ + 0.13), (0, -1, 0))
+    ring = LK.frame_ring(1.12 + 0.012, 0.200 + 0.012, 0.035, [(0.012, -0.030), (0.012, 0.004), (0.008, 0.009), (0.002, 0.007), (0.0, -0.030)], 5 if Q >= 0.8 else 4)
+    out.setdefault('grille_surround', []).append(LK.place(ring, np.array([0.0, q[1] - 0.004, GZ]), np.array([0, 1.0, 0])))
+    for x in (-0.690, -0.455, 0.455, 0.690):
+        kit_on_face(pony_headlamp(0.068), x, GZ, out, sink=-0.030, rename=HEAD)
+    return out
+
+
+def bumpers_boss429():
+    yF, yR = S['bumper_y']
+    fb = LK.channel_bumper(0.835, 0.080, wrap=0.30, wrap_r=0.10, depth=0.06, q=Q)['bumper_front'][0]
+    fb = (np.asarray(fb[0]) + [0, yF - 0.006, 0.490], fb[1])
+    V, F = LK.channel_bumper(0.800, 0.078, wrap=0.24, wrap_r=0.09, depth=0.06, q=Q)['bumper_front'][0]
+    rb = (np.asarray(V) * [-1, -1, 1] + [0, yR + 0.006, 0.535], [tuple(reversed(f)) for f in F])
+    br = []
+    for x in (-0.48, 0.48):
+        br.append(rbox((x, (S['nose'] + yF - 0.06) / 2 - 0.03, 0.49), (0.06, yF - 0.06 - S['nose'] + 0.06, 0.05), 0.01, 3))
+        br.append(rbox((x, (S['tail'] + yR + 0.06) / 2 + 0.03, 0.535), (0.06, S['tail'] - yR - 0.06 + 0.06, 0.05), 0.01, 3))
+    return fb, rb, merge(*br)
+
+
+def rear_boss429():
+    """'69 tail: three tall lamps a side in chrome bezels on a black panel, pop-open fuel cap in the middle, plate under the
+    bumper, two exhaust tips"""
+    out = tail_trio((0.345, 0.443, 0.541), 0.735, 0.084, 0.160, 1.26, 0.205, bezel_black=False, plate_z=0.370,
+                    exhausts=(-0.54, 0.54), ex_z=0.27)
+    cap = lathe([(0.0, 0.0), (0.055, 0.0), (0.055, 0.007), (0.049, 0.014), (0.034, 0.019), (0.0, 0.020)], 28, 'y')
+    q, n = hit((0.0, -4.0, 0.735), (0, 1, 0))
+    out['fuel_cap'] = [(np.asarray(cap[0]) * [1, -1, 1] + q + [0, -0.012, 0], [tuple(reversed(f)) for f in cap[1]])]
+    return out
+
+
+def hood_boss429():
+    """the Boss 429 hood scoop: a big low flat scoop on the front half of the hood, open mouth facing forward; the '69
+    SportsRoof dummy scoops on the rear quarters behind the doors; black chin spoiler"""
+    hs, hm = scoop(0.0, 0.95, 1.70, 0.66, 0.018, 0.085, r=0.016)
+    sc, mo = quarter_scoops(y=-1.02, z=0.815, L=0.20, H=0.070, out_=0.028)
+    return {'hood_scoop': (hs, 'paint_body'), 'hood_scoop_mouths': (hm, 'mech_scoop_black'),
+            'side_scoops': (sc, 'paint_body'), 'side_scoop_mouths': (mo, 'mech_scoop_black')}
+
+
+RECESS = {'boss429': [(1.10, 0.190, 0.03, 0.640, 2.090, 3.0, 'mech_grille_recess')],
+          'fastback70': [(1.44, 0.250, 0.03, 0.655, 2.300, 3.0, 'mech_grille_recess'),
                          (0.062, 0.142, 0.012, 0.640, 2.330, 3.0, 'mech_grille_recess', 0.780), (0.062, 0.142, 0.012, 0.640, 2.330, 3.0, 'mech_grille_recess', -0.780)],
           'restomod69': [(1.24, 0.196, 0.03, 0.640, 2.320, 3.0, 'mech_grille_recess'),
                          (0.176, 0.176, 0.086, 0.640, 2.330, 3.0, 'mech_grille_recess', 0.765), (0.176, 0.176, 0.086, 0.640, 2.330, 3.0, 'mech_grille_recess', -0.765)],
@@ -1160,7 +1256,8 @@ RECESS = {'fastback70': [(1.44, 0.250, 0.03, 0.655, 2.300, 3.0, 'mech_grille_rec
                        (1.60, 0.130, 0.02, 0.818, -3.0, -2.388, 'mech_grille_recess'), (0.90, 0.150, 0.02, 0.405, -3.0, -2.372, 'mech_grille_recess')]}
 
 
-CARS = {'fastback70': dict(front=front_fastback70, bumpers=bumpers_fastback70, rear=rear_fastback70, hood=hood_fastback70,
+CARS = {'boss429': dict(front=front_boss429, bumpers=bumpers_boss429, rear=rear_boss429, hood=hood_boss429, chin=chin_spoiler),
+        'fastback70': dict(front=front_fastback70, bumpers=bumpers_fastback70, rear=rear_fastback70, hood=hood_fastback70,
                            stripes=stripes_fastback70),
         'restomod69': dict(front=front_restomod69, bumpers=None,          # the Scorched car runs no bumper bars: splitter and lip only
                            rear=rear_restomod69, hood=hood_restomod69, bumper_mat='paint_body'),
@@ -1317,6 +1414,20 @@ def arch_cut(o):
 root = bpy.data.objects.new(S['name'], None); G.COLL.objects.link(root)
 body = bpy.data.objects.new('body', None); G.COLL.objects.link(body); body.parent = root
 
+_fa = [a for a in ARGS if a.startswith('--frame=')]
+if _fa:       # the shape guide (wire frame) the skin is built on: section rings, long lines along them, the design curves
+    _ys = np.unique(np.r_[np.arange(S['tail'] + 0.02, S['nose'] - 0.01, 0.10), [Y_WS0 - 0.005, Y_BL0 + 0.005]])
+    _R = [body_section(float(y), 64) for y in _ys]
+    if S.get('nose_lean'):
+        _R = [np.c_[r[:, 0], r[:, 1] + np.array([lean(min(yy, S['nose']), zz) for yy, zz in zip(r[:, 1], r[:, 2])]), r[:, 2]] for r in _R]
+    _long = [np.array([r[i] for r in _R]) for i in range(64)]
+    _crv = {'top_centre': [[0.0, y, float(ZT(y) + hc(y))] for y in np.linspace(S['tail'], S['nose'], 300)],
+            'bottom_centre': [[0.0, y, float(ZB(y))] for y in np.linspace(S['tail'], S['nose'], 200)]}
+    for sd in (1, -1):
+        _crv['plan_%d' % sd] = [[sd * float(HW(y)), y, S['crease_z']] for y in np.linspace(S['tail'], S['nose'], 200)]
+    json.dump({'rings': [r.round(4).tolist() for r in _R], 'long': [l.round(4).tolist() for l in _long], 'curves': _crv,
+               'wheels': [list(S['wheel_front']), list(S['wheel_rear'])], 'tyre_r': S['tyre_r']}, open(_fa[0][8:], 'w'))
+
 V, F = build_body()
 shell = obj('body_shell', V, F, ['paint_body'], parent=body)
 import bmesh
@@ -1325,6 +1436,89 @@ bmesh.ops.triangulate(_bm, faces=_bm.faces[:], quad_method='BEAUTY')
 _bm.to_mesh(shell.data); _bm.free(); shell.data.update()
 arch_cut(shell)
 G.TRIS['body_shell'] = len(shell.data.polygons)
+
+
+# ------------------------------------------------------------------ skin panels (Edgar 2026-11-28: the skin made piece by piece)
+PANELS = {}
+
+
+def split_panels(o):
+    """cut the one continuous paint skin into its real body panels along the shut lines (hood, cowl, roof with its pillars and
+    sails, deck lid, nose and tail panels, front fenders, doors, rear quarters, floor pan). The skin is cut exactly on the
+    door, hood and deck planes first, so neighbouring panels share the very same edge (no gap, no step, no crossing); each
+    panel keeps the whole skin's shading normals, so the light runs across a seam without a break."""
+    import bmesh as _b
+    yf, yr = S['door_y']; hx, hy0 = S['hood_x'], S['hood_y'][0]; dx, dy0 = S['deck_x'], S['deck_y0']
+    bm = _b.new(); bm.from_mesh(o.data)
+    for co, no in (((0, yf, 0), (0, 1, 0)), ((0, yr, 0), (0, 1, 0)), ((0, hy0, 0), (0, 1, 0)), ((0, dy0, 0), (0, 1, 0)),
+                   ((hx, 0, 0), (1, 0, 0)), ((-hx, 0, 0), (1, 0, 0)), ((dx, 0, 0), (1, 0, 0)), ((-dx, 0, 0), (1, 0, 0))):
+        _b.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no, dist=1e-5)
+    _b.ops.triangulate(bm, faces=bm.faces[:], quad_method='BEAUTY', ngon_method='BEAUTY')
+    bm.to_mesh(o.data); bm.free(); o.data.update()
+    me = o.data
+    with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o]):
+        bpy.ops.object.shade_auto_smooth(angle=math.radians(40))
+    dg = bpy.context.evaluated_depsgraph_get(); ev = o.evaluated_get(dg).data
+    CN = np.array([n.vector[:] for n in ev.corner_normals])            # the whole skin's shading normals, per face corner
+    lab = []
+    for f in me.polygons:
+        c = np.array(f.center[:]); n = np.array(f.normal[:]); x, y, z = c; sd = 'r' if x > 0 else 'l'
+        mname = me.materials[f.material_index].name if me.materials else ''
+        if mname.startswith('mech_grille_recess'): L = 'nose_panel'          # walls of the grille opening belong to the nose
+        elif mname.startswith('wheel_well'): L = ('fender_front_' if y > 0 else 'quarter_') + sd   # each wheel-well liner stays whole
+        elif Y_BL0 - 0.02 < y < Y_WS0 + 0.02 and z > float(ZT(min(y, S['nose']))) + 0.004 and hc(y) > 0.003: L = 'roof'
+        elif (n[2] < -0.5 and z < S['zsill'] + 0.06) or (z < S['zsill'] + 0.02 and abs(x) < float(HW(y)) - 0.12): L = 'floor_pan'
+        elif y > S['nose'] - 0.004 or (n[1] > 0.55 and y > S['nose'] - 0.30): L = 'nose_panel'
+        elif y < S['tail'] + 0.004 or (n[1] < -0.55 and y < S['tail'] + 0.30): L = 'tail_panel'
+        elif abs(x) < hx - 1e-4 and y > hy0 + 1e-4 and n[2] > 0.3: L = 'hood'
+        elif abs(x) < hx - 1e-4 and y > Y_WS0 - 0.03 and n[2] > 0.3: L = 'cowl'
+        elif abs(x) < dx - 1e-4 and y < dy0 - 1e-4 and n[2] > 0.3: L = 'deck_lid'
+        elif abs(x) < dx - 1e-4 and y < Y_BL0 + 0.03 and n[2] > 0.3: L = 'roof'      # the strip between the backlight foot and the deck lid
+        elif y > yf: L = 'fender_front_' + sd
+        elif y > yr: L = 'door_' + sd
+        else: L = 'quarter_' + sd
+        lab.append(L)
+    lab = np.array(lab)
+    for _ in range(2):                                 # a lone face given another panel's name inside a panel takes its neighbours'
+        vf = {}
+        for f in me.polygons:
+            for v in f.vertices: vf.setdefault(v, []).append(f.index)
+        for f in me.polygons:
+            nb = [lab[g] for v in f.vertices for g in vf[v] if g != f.index]
+            if nb and lab[f.index] not in nb:
+                lab[f.index] = max(set(nb), key=nb.count)
+    import networkx as _nx                             # no stray bits: a small island of one panel joins the panel round it
+    for _ in range(3):
+        Gp = _nx.Graph(); Gp.add_nodes_from(range(len(me.polygons)))
+        ev_ = {}
+        for f in me.polygons:
+            for k_ in range(len(f.vertices)):
+                e_ = tuple(sorted((f.vertices[k_], f.vertices[(k_ + 1) % len(f.vertices)]))); ev_.setdefault(e_, []).append(f.index)
+        for fs in ev_.values():
+            for a_ in fs:
+                for b_ in fs:
+                    if a_ < b_ and lab[a_] == lab[b_]: Gp.add_edge(a_, b_)
+        moved = 0
+        for comp in _nx.connected_components(Gp):
+            if len(comp) >= 40: continue
+            nb = [lab[g] for fs in ev_.values() if any(x_ in comp for x_ in fs) for g in fs if g not in comp]
+            if nb: 
+                L2 = max(set(nb), key=nb.count)
+                for c_ in comp: lab[c_] = L2
+                moved += 1
+        if not moved: break
+    V = np.array([v.co[:] for v in me.vertices])
+    for L in sorted(set(lab)):
+        idx = np.nonzero(lab == L)[0]
+        used = np.unique(np.concatenate([list(me.polygons[i].vertices) for i in idx])); remap = {int(v): k for k, v in enumerate(used)}
+        Fp = [tuple(remap[v] for v in me.polygons[i].vertices) for i in idx]
+        mi = [me.polygons[i].material_index for i in idx]
+        po = obj('body_shell_' + L, V[used], Fp, [m.name for m in me.materials], mi=mi, parent=o.parent)
+        ln = np.concatenate([CN[me.polygons[i].loop_start: me.polygons[i].loop_start + me.polygons[i].loop_total] for i in idx])
+        po.data.normals_split_custom_set([tuple(map(float, n)) for n in ln])
+        PANELS[L] = po
+    G.TRIS.pop('body_shell', None)
+    bpy.data.objects.remove(o)
 
 
 def bvh_of(objs):
@@ -1336,7 +1530,11 @@ def bvh_of(objs):
     return BVHTree.FromPolygons([tuple(map(float, v)) for v in VV], FF)
 
 
-BVH = bvh_of([shell])
+if S.get('panels') and '--onepiece' not in ARGS:
+    _sh = shell; BVH = bvh_of([shell]); split_panels(_sh); shell = None
+    BVH = bvh_of(list(PANELS.values()))
+else:
+    BVH = bvh_of([shell])
 LK.materials(master=False)       # see-through lenses by blended alpha (the game does not load transmission)
 trim, glass, bright = build_glass()
 add('window_trim', trim, 'trim_surround_black', body, sharp=60); add('glass', glass, 'glass', body)
