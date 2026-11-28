@@ -1,0 +1,80 @@
+{
+ "cr_trex_v1": {
+  "id": "cr_trex_v1",
+  "tris_detail": 150970,
+  "tris_game": 19568,
+  "bytes_detail": 4948072,
+  "bytes_game": 704264,
+  "meters_per_unit": 0.8859931026493462,
+  "size_m": [
+   3.18,
+   5.42,
+   14.0
+  ]
+ },
+ "cr_longneck_v1": {
+  "id": "cr_longneck_v1",
+  "tris_detail": 166166,
+  "tris_game": 16800,
+  "bytes_detail": 5407408,
+  "bytes_game": 588124,
+  "meters_per_unit": 1.8528181042956058,
+  "size_m": [
+   7.81,
+   26.67,
+   40.0
+  ]
+ },
+ "cr_triceratops_v1": {
+  "id": "cr_triceratops_v1",
+  "tris_detail": 140180,
+  "tris_game": 15978,
+  "bytes_detail": 4585016,
+  "bytes_game": 574348,
+  "meters_per_unit": 0.9476221103968421,
+  "size_m": [
+   2.52,
+   3.03,
+   9.0
+  ]
+ },
+ "cr_stegosaurus_v1": {
+  "id": "cr_stegosaurus_v1",
+  "tris_detail": 138342,
+  "tris_game": 23140,
+  "bytes_detail": 4531008,
+  "bytes_game": 812152,
+  "meters_per_unit": 0.9854110011350307,
+  "size_m": [
+   2.04,
+   2.93,
+   8.5
+  ]
+ },
+ "cr_raptor_v1": {
+  "id": "cr_raptor_v1",
+  "tris_detail": 114590,
+  "tris_game": 14688,
+  "bytes_detail": 3769068,
+  "bytes_game": 546480,
+  "meters_per_unit": 0.9209742009419164,
+  "size_m": [
+   0.57,
+   1.59,
+   4.5
+  ]
+ },
+ "cr_pterosaur_v1": {
+  "id": "cr_pterosaur_v1",
+  "tris_detail": 96730,
+  "tris_game": 13930,
+  "bytes_detail": 3147112,
+  "bytes_game": 482428,
+  "meters_per_unit": 0.9995813948177794,
+  "size_m": [
+   7.5,
+   0.37,
+   2.28
+  ]
+ }
+}

@@ -935,6 +935,15 @@
    "from": "Models",
    "why": "Replaced by v2 on 2026-11-27: Edgar said it needed more detail. Kept for rollback.",
    "glb": "/models/data/ccc_skyhopper_v1.glb"
+  },
+  {
+   "id": "ccc_air_heli_v1",
+   "title": "Gunship Helicopter v1",
+   "note": "the game's Gunship Helicopter on 2026-11-27 (car-game assets/vehicles/heli.glb, long triangles split)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by the finish + detail pass v2 on 2026-11-27. v1 stays the game's Gunship Helicopter until Edgar approves v2. Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_air_heli_v1.glb"
   }
  ]
 }
