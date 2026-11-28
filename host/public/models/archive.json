@@ -962,6 +962,15 @@
    "from": "Models",
    "why": "Replaced on 2026-11-28 by v17: Edgar on v16 \"Needs to be cleaner. Sharper. Too many rippled areas or rough edges.\" Kept as a rollback.",
    "glb": "/models/data/ccc_supercar_v16.glb"
+  },
+  {
+   "id": "scn_cacti_v2",
+   "title": "Scenery kit: cacti v2 (open tubes)",
+   "note": "sha256 78b2035b...",
+   "category": "world",
+   "why": "Replaced by v3 on 2026-11-28: Edgar said the cacti need to be closed up and the intersections fixed (open stem ends, arms poking through trunks). Kept for rollback.",
+   "glb": "/models/data/scn_cacti_v2.glb",
+   "from": "Models"
   }
  ]
 }
