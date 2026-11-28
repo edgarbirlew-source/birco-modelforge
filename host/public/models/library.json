@@ -1513,7 +1513,7 @@
     ],
     [
      "Game copy: in Cross Country Chaos (slot 61_groovy_van) since 2026-11-28, approved by Edgar; same file plus a light groovy_van_lo.glb",
-     true
+     null
     ]
    ],
    "kind": "vehicle",
@@ -1560,7 +1560,7 @@
     ],
     [
      "Game copy: in Cross Country Chaos (slot 65_shaggy_dog_van) since 2026-11-28, approved by Edgar; same file plus a light shaggy_dog_lo.glb",
-     true
+     null
     ]
    ],
    "kind": "vehicle",
@@ -1607,7 +1607,7 @@
     ],
     [
      "Game copy: in Cross Country Chaos (slot 64_hot_dog_car) since 2026-11-28, approved by Edgar; same file plus a light hot_dog_lo.glb",
-     true
+     null
     ]
    ],
    "kind": "vehicle",
@@ -1654,7 +1654,7 @@
     ],
     [
      "Game copy: in Cross Country Chaos (slot 62_stone_roller) since 2026-11-28, approved by Edgar; same file plus a light stone_roller_lo.glb",
-     true
+     null
     ]
    ],
    "kind": "roller",
@@ -2153,7 +2153,7 @@
     ],
     [
      "Game copy: in Cross Country Chaos (slot 42_gunship_heli) since 2026-11-28 (car-game PR #392), approved by Edgar; lighter --lite build without rivets (evidence/heli_game/heli.glb, 24,656 tris)",
-     true
+     null
     ]
    ],
    "kind": "aircraft",
