@@ -1394,6 +1394,41 @@
    "use": "viewer"
   },
   {
+   "id": "ccc_endurance",
+   "title": "Endurance Racer",
+   "date": "2026-11-28",
+   "glb": "data/ccc_endurance_v1.glb",
+   "sha256": "45bd1248371a0979d8c5425b8ab1bfb76cfcdc8d2886ebe7653abd9070210173",
+   "thumb": "img/ccc_endurance_v1.jpg",
+   "photos": [
+    "img/ccc_endurance_v1.jpg",
+    "img/ccc_endurance_v1_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Endurance Racer, clean Blender build: low GT40-style Le Mans coupe at Edgar's accepted GT40 size (164.5 in long, 95 in wheelbase), roof-cut doors, door glass with body-colour sail panels, covered round head lamps, Kamm tail with round lamps and mesh, grey spoked wheels, vector Gulf-style blue and orange livery with number 6 roundels. Workbench only; the game keeps its current car until Edgar approves.",
+   "source": "Procedural build recon/sports/sports_g1.py (sports base, GT40 endurance spec and kit); recipe recipes/vehicles/ccc_endurance.json. Sizes from Edgar's accepted GT40 numbers (rule R1); look from the game's Endurance Racer and the GT40 test photos (look only). No marks, no photo pixels.",
+   "checks": [
+    [
+     "Size to spec: 4.18 m long (164.5 in), wheel centres within 5 mm of the 95 in wheelbase and 57.5/58.5 in track",
+     true
+    ],
+    [
+     "Outline against the game car it would replace: side 0.93, front 0.92, top 0.96 (all above 0.90)",
+     true
+    ],
+    [
+     "Vehicle self-review READY on the Workbench master and the game LOD (about 89k triangles, under the 100k budget)",
+     true
+    ],
+    [
+     "Game copy: the game keeps its current endurance.glb until Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
    "id": "ccc_groovy_van",
    "title": "Groovy Van",
    "date": "2026-11-27",

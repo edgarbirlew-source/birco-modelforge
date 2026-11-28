@@ -1,0 +1,74 @@
+{
+ "schema": "birco-vehicle-recipe/1",
+ "id": "ccc_endurance",
+ "title": "Endurance Racer",
+ "type": "sports",
+ "builder": {
+  "cmd": "python3 recon/sports/sports_g1.py {out}",
+  "game_lod": "python3 recon/sports/sports_g1.py {out} --q=0.62 --qbody=0.70",
+  "_note": "Procedural Blender build (2026-11-28): the sports base (recon/sports/sports_g1.py) with its GT40-style endurance spec and kit. The game's current file is the textured GT40 G6 scan fit (placeholder)."
+ },
+ "spec": {
+  "_source": "Edgar-accepted GT40 numbers (rule R1): L 164.5 in, W 70 in, H 40.5 in, WB 95 in, track 57.5 / 58.5 in. Nose +y, up +z, metres.",
+  "length": 4.178,
+  "width": 1.778,
+  "height": 1.029,
+  "wheel_centres": {
+   "wheel_front_l": [
+    -0.73,
+    1.207,
+    0.32
+   ],
+   "wheel_front_r": [
+    0.73,
+    1.207,
+    0.32
+   ],
+   "wheel_rear_l": [
+    -0.743,
+    -1.207,
+    0.34
+   ],
+   "wheel_rear_r": [
+    0.743,
+    -1.207,
+    0.34
+   ]
+  }
+ },
+ "livery": {
+  "scheme": "Gulf-style vector livery: blue paint, orange centre stripe and chin with a navy pinstripe, white number 6 roundels, no marks",
+  "materials": {
+   "paint_body": [
+    118,
+    186,
+    226
+   ],
+   "paint_livery_orange": [
+    244,
+    123,
+    32
+   ]
+  }
+ },
+ "colours": {
+  "default": "Gulf blue (118, 186, 226) with orange livery (Edgar's colour rule); paint_body recolours",
+  "_note": "Edgar's rule: every car offers colour options"
+ },
+ "library": {
+  "id": "ccc_endurance"
+ },
+ "style": {
+  "references": "The game's Endurance Racer (car-game assets/vehicles/endurance.glb, GT40 G6) and the GT40 test photos (look only, never sizes). No marks.",
+  "character": "Low mid-engine Le Mans coupe: high front fender crowns over a hood valley, wrap windshield, roof-cut doors, short door glass with a body-colour sail panel, Kamm tail with round lamps and mesh, magnesium-grey spoked wheels."
+ },
+ "history": [
+  {
+   "version": "v1",
+   "glb": "host/public/models/data/ccc_endurance_v1.glb",
+   "review": "pending",
+   "date": "2026-11-28",
+   "lessons": []
+  }
+ ]
+}
