@@ -548,6 +548,8 @@ async function load(id,preview=null){
   if(mixer){mixer.stopAllAction();mixer=null;}
   setAnims(parsed.animations||[]);
   const faceRig=attachFaceRig(document.getElementById('face-rig'),root,{stopAnims:()=>window.__mfStopAnims?.(),onFace:faceCloseup});
+  /* skinned models: pose the skeleton before measuring, otherwise the bounding box is taken from un-posed bone space and the camera frames only the legs */
+  root.updateMatrixWorld(true);root.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingBox?.();}});
   const box=new THREE.Box3().setFromObject(root);const c=box.getCenter(new THREE.Vector3());root.position.set(-c.x,-box.min.y,-c.z);scene.add(root);
   parts=[];root.traverse(o=>{if(o.isMesh){o.userData.mat=o.userData.mat||o.material;o.userData.home=o.position.clone();o.userData.homeS=o.scale.clone();parts.push(o);}});
   const groups={};for(const p of parts){const k=groupName(p);(groups[k]=groups[k]||[]).push(p);}
