@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { rigModel, isRigRequest, wantsFlip } from './rig.mjs';
 import { readGLB } from './edit-engine.mjs';
 const lib = JSON.parse(readFileSync(new URL('./public/models/library.json', import.meta.url)));
-const file = id => readFileSync(new URL('./public/models/' + lib.models.find(m => m.id === id).glb, import.meta.url));
+const file = id => readFileSync(new URL('./public/models/' + (lib.models.find(m => m.id === id)?.glb || 'data/' + id + '.glb'), import.meta.url)); // archived models keep their file
 assert.ok(isRigRequest('Rig it') && isRigRequest('rig it, front and back swapped') && isRigRequest('make it animated') && !isRigRequest('make the rig bumper red'));
 assert.ok(wantsFlip('Rig it, front and back swapped') && !wantsFlip('Rig it'));
 async function check(id, kind, type, clips, bones) {
