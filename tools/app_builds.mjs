@@ -6,9 +6,12 @@
 //   node tools/app_builds.mjs poll    WORK              queue a build from workflow inputs (if any), fetch queued builds + photos
 //   node tools/app_builds.mjs prepare WORK GJ RUN       cap check, write GPU jobs (GJ = mf-gen-jobs checkout, RUN = run folder)
 //   node tools/app_builds.mjs finish  WORK GJ RUN       copy results to GJ, scale, send the model (or the reason) to the app
+//   node tools/app_builds.mjs split   WORK GJ RUN       split each finished one-piece model into named parts (engine/parts),
+//                                                       send the split copy back; MF_SPLIT=id,id also splits builds made before
+import { execFileSync } from 'node:child_process';
 import { mkdir, writeFile, readFile, readdir, cp, stat } from 'node:fs/promises';
 import { existsSync, appendFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 const APP = process.env.MF_APP_URL || 'https://modelforge-web-production.up.railway.app';
 const CAP = +(process.env.GPU_CAP_USD || 10), RESERVE = 0.5; // a build is not started unless $0.50 of the month's cap is left
@@ -157,8 +160,42 @@ async function finish() {
 }
 const textured = f => f.endsWith('textured.glb');
 
+// The published-spec sheet for a subject, when one is kept (engine/parts/specs/*.json, "match": words in the build's name)
+async function specFor(text) {
+  const dir = new URL('../engine/parts/specs/', import.meta.url).pathname, t = String(text || '').toLowerCase();
+  for (const f of (await readdir(dir).catch(() => [])).filter(f => f.endsWith('.json'))) {
+    try { const j = JSON.parse(await readFile(join(dir, f), 'utf8')); if ((j.match || []).some(w => t.includes(String(w).toLowerCase()))) return join(dir, f); } catch {}
+  }
+  return null;
+}
+async function split() {
+  const todo = [];
+  for (const b of await builds()) { const f = join(GJ, 'jobs', jobName(b), 'out_gpu', 'app_model.glb'); if (existsSync(f)) todo.push({ id: b.id, name: b.name, kind: b.kind, instruction: b.instruction, file: f, keep: join(GJ, 'jobs', jobName(b), 'out_gpu') }); }
+  if (process.env.MF_SPLIT) {
+    const { builds: old } = await (await app('/api/inbox/builds/unsplit?ids=' + encodeURIComponent(process.env.MF_SPLIT))).json();
+    for (const b of old) {
+      if (todo.some(t => t.id === b.id)) continue;
+      const d = join(WORK, 'split_' + b.id); await mkdir(d, { recursive: true }); const f = join(d, 'model.glb');
+      await writeFile(f, Buffer.from(await (await app(b.model)).arrayBuffer())); todo.push({ ...b, file: f, keep: join(GJ, 'jobs', `app_${b.id}_split`) });
+    }
+  }
+  for (const b of todo) {
+    const out = join(WORK, `parts_${b.id}.glb`), rep = join(WORK, `parts_${b.id}.json`), prev = join(WORK, `parts_${b.id}.jpg`);
+    const spec = await specFor(`${b.name} ${b.instruction}`), kind = b.kind === 'vehicle' || /\b(car|truck|mustang|pickup|van|bus|sedan|coupe|jeep)\b/i.test(`${b.name} ${b.instruction}`) ? 'vehicle' : 'object';
+    try {
+      execFileSync('python', ['-m', 'engine.parts.split_parts', resolve(b.file), resolve(out), '--report', resolve(rep), '--preview', resolve(prev), '--kind', kind, ...(spec ? ['--spec', spec] : [])], { cwd: new URL('..', import.meta.url).pathname, stdio: 'inherit', timeout: 60 * 60e3 });
+    } catch (e) { console.log(b.id, 'split failed:', e.message); continue; }
+    const r = JSON.parse(await readFile(rep, 'utf8')), glb = await readFile(out);
+    await app(`/api/inbox/builds/parts?id=${encodeURIComponent(b.id)}&count=${r.count}`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: glb });
+    let subject = null; if (spec) try { subject = JSON.parse(await readFile(spec, 'utf8')).subject; } catch {}
+    await app(`/api/inbox/builds/parts?id=${encodeURIComponent(b.id)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ names: Object.keys(r.parts), spec: r.spec_check || [], subject }) });
+    await mkdir(b.keep, { recursive: true }); for (const f of [out, rep, prev]) if (existsSync(f)) await cp(f, join(b.keep, f.endsWith('.glb') ? 'model_parts.glb' : f.endsWith('.json') ? 'parts_report.json' : 'parts_preview.jpg'));
+    console.log(b.id, `split into ${r.count} parts and sent to the app`, spec ? '(spec checked)' : '(no spec sheet kept for this subject)');
+  }
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const run = { poll, prepare, finish }[cmd];
-  if (!run || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish WORK [GJ RUN]'); process.exit(2); }
+  const run = { poll, prepare, finish, split }[cmd];
+  if (!run || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish|split WORK [GJ RUN]'); process.exit(2); }
   await run();
 }

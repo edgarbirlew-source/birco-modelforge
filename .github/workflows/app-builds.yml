@@ -24,6 +24,9 @@ on:
       photos_ref:
         description: 'Branch holding the photos folder (optional; the app only takes builds from runs on main)'
         required: false
+      split:
+        description: 'Split builds already made into named parts: build ids, comma separated (optional)'
+        required: false
   schedule:
     - cron: '17 * * * *'
 
@@ -78,8 +81,27 @@ jobs:
       - name: Send results to the app
         if: always() && steps.poll.outputs.count != '0' && steps.prep.outputs.count != '0'
         run: node main/tools/app_builds.mjs finish work gj run
+      # Split each finished one-piece model into named parts (lamps, grille, glass, wheels, mirrors, body panels) so a
+      # tap in the Workbench picks a whole part. Free: SAM 2.1 on the runner's CPU, weights from the Ultralytics GitHub
+      # release. The build as made stays the model; the split copy is sent as a second file.
+      - uses: actions/setup-python@v5
+        if: always() && ((steps.prep.outputs.count && steps.prep.outputs.count != '0') || github.event.inputs.split)
+        with:
+          python-version: '3.11'
+      - name: Split into named parts
+        if: always() && ((steps.prep.outputs.count && steps.prep.outputs.count != '0') || github.event.inputs.split)
+        env:
+          MF_SPLIT: ${{ github.event.inputs.split }}
+          MF_SAM_WEIGHTS: sam2.1_b.pt
+        run: |
+          [ -d gj ] || { git clone -q --depth 1 --branch mf-gen-jobs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gj; git -C gj config user.name "modelforge-app-builds"; git -C gj config user.email "modelforge-app-builds@users.noreply.github.com"; }
+          mkdir -p work
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q ultralytics open3d trimesh scipy pillow networkx
+          sudo apt-get install -y -q libegl1 libgl1 libgomp1 >/dev/null 2>&1 || true
+          node main/tools/app_builds.mjs split work gj run
       - name: Keep a copy on mf-gen-jobs
-        if: always() && steps.poll.outputs.count != '0'
+        if: always() && ((steps.poll.outputs.count && steps.poll.outputs.count != '0') || github.event.inputs.split)
         run: |
           cd gj
           git add jobs 2>/dev/null || true

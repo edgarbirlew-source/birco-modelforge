@@ -327,6 +327,42 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       try { const st = await stat(f); res.writeHead(200, { ...security, 'Content-Type': 'application/octet-stream', 'Content-Length': st.size }); return await pipeline(createReadStream(f), res); }
       catch { if (!res.headersSent) return send(res, 404, 'Not found'); return; }
     }
+    // Part splitting (engine/parts): the workflow fetches a finished one-piece model, splits it into named parts and
+    // sends the split copy back as model_parts.glb. model.glb, the build as made, is never replaced.
+    if (p === '/api/inbox/builds/unsplit' && req.method === 'GET') {
+      const want = (url.searchParams.get('ids') || '').split(',').map(x => x.trim().replace(/^job-/, '')).filter(x => ID.test(x));
+      const all = (await gpuJobs()).filter(j => j.status === 'succeeded' && j.model && (want.length ? want.includes(j.id) : !j.parts && j.finished > new Date(Date.now() - 864e5).toISOString()));
+      return json(res, 200, { builds: all.slice(0, 4).map(j => ({ id: j.id, name: j.name, kind: j.kind, instruction: j.instruction, model: `/api/inbox/builds/model?id=${j.id}` })) });
+    }
+    if (p === '/api/inbox/builds/model' && req.method === 'GET') {
+      const id = url.searchParams.get('id') || ''; if (!ID.test(id)) return send(res, 404, 'Not found');
+      const f = join(GEN_DIR, id, 'model.glb');
+      try { const st = await stat(f); res.writeHead(200, { ...security, 'Content-Type': 'model/gltf-binary', 'Content-Length': st.size }); return await pipeline(createReadStream(f), res); }
+      catch { if (!res.headersSent) return send(res, 404, 'Not found'); return; }
+    }
+    if (p === '/api/inbox/builds/parts' && req.method === 'POST') {
+      const id = url.searchParams.get('id') || ''; if (!ID.test(id)) return json(res, 404, { error: 'not found' });
+      let job; try { job = await readJob(id); } catch { return json(res, 404, { error: 'not found' }); }
+      if (job.route !== 'gpu' || job.status !== 'succeeded') return json(res, 409, { error: 'not a finished build' });
+      if ((req.headers['content-type'] || '').startsWith('application/json')) { // the split report: part names and the spec checks
+        let b; try { b = await body(req); } catch { return json(res, 400, { error: 'bad request' }); }
+        const clean = v => String(v ?? '').slice(0, 300);
+        job.parts = { ...(job.parts || {}), names: (Array.isArray(b.names) ? b.names : []).slice(0, 200).map(x => clean(x).slice(0, 60)),
+          spec: (Array.isArray(b.spec) ? b.spec : []).slice(0, 30).map(r => ({ check: clean(r.check).slice(0, 40), expected_m: +r.expected_m || null, measured_m: r.measured_m == null ? null : +r.measured_m, off_pct: r.off_pct == null ? null : +r.off_pct, pass: r.pass == null ? null : !!r.pass, source: clean(r.source), note: r.note ? clean(r.note) : undefined })),
+          subject: b.subject ? clean(b.subject).slice(0, 120) : undefined };
+        await saveJob(job); return json(res, 200, { ok: true });
+      }
+      const len = +req.headers['content-length'] || 0; if (!len || len > MAX_GLB) return json(res, 413, { error: 'model missing or too large' });
+      const dest = join(GEN_DIR, id, 'model_parts.glb'); let got = 0, head = null;
+      req.on('data', c => { if (!head) head = c.subarray(0, 4); got += c.length; if (got > MAX_GLB) req.destroy(); });
+      try { await pipeline(req, createWriteStream(dest + '.part')); } catch { return json(res, 400, { error: 'upload interrupted' }); }
+      if (!head || head.toString('latin1') !== 'glTF') { await unlink(dest + '.part').catch(() => {}); return json(res, 400, { error: 'not a GLB file' }); }
+      await rename(dest + '.part', dest);
+      const count = +url.searchParams.get('count') || null;
+      job.parts = { ...(job.parts || {}), file: 'model_parts.glb', count, bytes: (await stat(dest)).size, at: now() };
+      (job.log ||= []).push({ at: now(), text: `Split into ${count || 'named'} parts (the one-piece model is kept)` });
+      await saveJob(job); console.log('mf-build-parts ' + JSON.stringify({ id, count })); return json(res, 200, { ok: true });
+    }
     if (p === '/api/inbox/builds/create' && req.method === 'POST') { // a builder (workflow run) queues a build from photos already uploaded
       let b; try { b = await body(req, 40 * 1024 * 1024); } catch { return json(res, 400, { error: 'bad request' }); }
       let names = Array.isArray(b.uploads) ? b.uploads : [];

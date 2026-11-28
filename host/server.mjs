@@ -216,6 +216,9 @@ http.createServer(async (req, res) => {
     if (path === '/api/gen/file' && url.searchParams.get('f') === 'model.glb' && req.method === 'GET') { // an accepted in-app edit replaces what the viewer gets, never the stored file
       const v = await versionFileFor(ROOT, 'generated', url.searchParams.get('id') || ''); if (v) return serveFile(req, res, path, v);
     }
+    if (path === '/api/gen/file' && url.searchParams.get('f') === 'model_parts.glb' && req.method === 'GET') { // the same for the split copy
+      const v = await versionFileFor(ROOT, 'generated', (url.searchParams.get('id') || '') + '~parts'); if (v) return serveFile(req, res, path, v);
+    }
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' });
     if (await handleGen(req, res, url, { json, security })) return;
     return json(res, 404, { error: 'not found' });

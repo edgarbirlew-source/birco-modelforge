@@ -184,6 +184,22 @@ try {
   res = await fetch(base + '/api/builds/retry?id=' + id, { method: 'POST', headers: H }); assert.equal(res.status, 409, 'a finished build is not rerun');
   console.log('ok builder inbox: list, photos, status, result; model ready');
 
+  // part splitting: the split copy is a second file; the build as made is never replaced
+  d = await (await fetch(base + `/api/inbox/builds/unsplit${K}&ids=job-${id}`)).json(); assert.equal(d.builds.length, 1); assert.equal(d.builds[0].id, id);
+  const back = Buffer.from(await (await fetch(base + d.builds[0].model + '&key=inbox-key')).arrayBuffer()); assert.ok(back.equals(glb), 'builder fetches the one-piece model');
+  res = await fetch(base + `/api/inbox/builds/parts${K}&id=${id}&count=3`, { method: 'POST', body: Buffer.from('nope') }); assert.equal(res.status, 400);
+  const pglb = Buffer.concat([Buffer.from('glTF'), Buffer.alloc(40, 7)]);
+  res = await fetch(base + `/api/inbox/builds/parts${K}&id=${id}&count=3`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: pglb }); assert.equal(res.status, 200);
+  res = await fetch(base + `/api/inbox/builds/parts${K}&id=${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ names: ['hood', 'headlamp_left', 'wheel_front_left'], spec: [{ check: 'width', expected_m: 1.821, measured_m: 2.267, off_pct: 24.5, pass: false, source: 'https://example.org' }], subject: 'test car' }) });
+  assert.equal(res.status, 200);
+  d = await (await fetch(base + '/api/builds', { headers: { cookie } })).json(); const sp = d.builds.find(x => x.id === id);
+  assert.equal(sp.parts.count, 3); assert.deepEqual(sp.parts.names, ['hood', 'headlamp_left', 'wheel_front_left']); assert.equal(sp.parts.spec[0].pass, false);
+  assert.ok(Buffer.from(await (await fetch(base + sp.parts.model, { headers: { cookie } })).arrayBuffer()).equals(pglb), 'split copy served');
+  assert.ok(Buffer.from(await (await fetch(base + sp.model, { headers: { cookie } })).arrayBuffer()).equals(glb), 'one-piece model unchanged');
+  res = await fetch(base + `/api/inbox/builds/parts?id=${id}`, { method: 'POST', body: pglb }); assert.equal(res.status, 403, 'parts need the builder identity');
+  d = await (await fetch(base + `/api/inbox/builds/unsplit${K}`)).json(); assert.ok(!d.builds.some(x => x.id === id), 'a split build is not split again');
+  console.log('ok part splitting: fetch model, split copy kept beside the build, report and spec checks shown');
+
   res = await fetch(base + '/api/builds', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a deer', uploads: [a] }) });
   const id2 = (await res.json()).job.id;
   await fetch(base + '/api/inbox/builds/status' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id2, status: 'failed', error: 'no GPU available' }) });

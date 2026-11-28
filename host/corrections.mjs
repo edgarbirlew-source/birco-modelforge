@@ -46,10 +46,10 @@ export async function findModel(root, source, id) {
     const opt = Array.from(html.matchAll(/<option value="([a-z0-9_]+)">([^<]+)<\/option>/gi)).find(m => m[1] === id);
     if (!opt || !/^gt40_/.test(id)) return null;
     file = join(root, 'workbench/data', id + '.glb'); title = opt[2];
-  } else if (source === 'generated' && RUN.test(id)) {
-    const job = await jsonFile(join(GEN, id, 'job.json'));
-    if (job.id !== id || job.status !== 'succeeded') return null;
-    file = join(GEN, id, 'model.glb'); title = job.name || 'Generated model';
+  } else if (source === 'generated' && RUN.test(id.replace(/~parts$/, ''))) { // "<build>~parts": the builder's split copy (model_parts.glb)
+    const run = id.replace(/~parts$/, ''), split = run !== id, job = await jsonFile(join(GEN, run, 'job.json'));
+    if (job.id !== run || job.status !== 'succeeded' || (split && job.parts?.file !== 'model_parts.glb')) return null;
+    file = join(GEN, run, split ? 'model_parts.glb' : 'model.glb'); title = (job.name || 'Generated model') + (split ? ' (in parts)' : '');
   } else return null;
   const shipped = await modelSHA(file);
   if (!shipped) return null;
