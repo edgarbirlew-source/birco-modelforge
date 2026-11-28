@@ -1,0 +1,32 @@
+{
+ "id": "20261127T235357Z-690919",
+ "created": "2026-11-27T23:53:57.133Z",
+ "state": "open",
+ "model": {
+  "source": "library",
+  "id": "scn_cacti",
+  "title": "Scenery kit: cacti",
+  "sha256": "361403b0bc896056066f5b3fd1ca22ad7a5f9f3f6b32699b6b75d87da68caf2f",
+  "version": 0
+ },
+ "page": "Edit with instructions",
+ "view": "",
+ "part": "",
+ "note": "Cacti need more detail",
+ "from": "edit",
+ "correctionId": "5f5213dc-6174-4f1f-b61d-fd8624efa4d5",
+ "images": [],
+ "github": null,
+ "history": [],
+ "builder": {
+  "correctionId": "5f5213dc-6174-4f1f-b61d-fd8624efa4d5",
+  "at": "2026-11-27T23:53:57.131Z",
+  "clauses": [
+   {
+    "text": "Cacti need more detail",
+    "parts": [],
+    "reason": "I could not tell which part this is about, and I could not turn it into a change I can make here (resize, move, reshape, smooth, look, colour or remove), so it needs a builder."
+   }
+  ]
+ }
+}
