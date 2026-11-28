@@ -500,6 +500,119 @@
    }
   },
   {
+   "id": "cohen_avatar_v5",
+   "title": "Cohen avatar v5 (hands with fingers, even face colour)",
+   "date": "2026-11-28",
+   "glb": "data/cohen_avatar_v5.glb",
+   "sha256": "454b05dd3e2d4fcdf8ecaa235ce7da90aae5d84425b2a8445381785f54adca53",
+   "thumb": "img/cohen_avatar_v5.jpg",
+   "photos": [
+    "img/cohen_avatar_v5.jpg",
+    "img/cohen_avatar_v5_before_after.jpg",
+    "img/cohen_avatar_v5_moves.jpg"
+   ],
+   "summary": "Avatar of Cohen, 1.5 m, rigged in an A-pose with the Season 1 17-bone skeleton, 8 moves, plus finger bones. v5 fixes the two-tone face: the front and side photos are colour-matched to each other and blended in two bands (broad colour smoothly, fine detail only where a photo sees the skin straight on), so the cheek-to-ear edge and the dark patch under the jaw are gone. The hands are new: palm, four fingers with three joints each, a thumb, knuckles and nails, skin-toned to the face, and they start inside the sleeve cuffs so there is no gap. Each finger has its own bones (30 finger bones) so hands can grip, point and open. Head and body shape are the same as v4; v4, v3 and the original app build are kept unchanged.",
+   "source": "Shape: v4 (Hunyuan3D-2mv app build 20261128T043857Z-956b19 from owner photos, head remeshed, sleeves and sneakers rebuilt). Hands: built in ModelForge (Blender, procedural, sized to the wrist and fitted joints). Texture: owner photos projected, colour-matched and blended. Rig and moves made in Blender. Owner photos, private.",
+   "checks": [
+    [
+     "190,144 triangles (library limit 200,000), 1.50 m tall, feet on the ground; 4 materials (skin texture 4096 px, hand skin, sneaker upper, sole), all metallic 0",
+     true
+    ],
+    [
+     "Face colour: photos gain-matched to the front photo and blended in two bands; no hard colour edge across the cheek, dark under-jaw patch removed",
+     true
+    ],
+    [
+     "Hands: palm, 4 fingers x 3 joints, thumb x 3, knuckles and nails, 11,000 triangles each, wrist goes up inside the sleeve cuff (no gap)",
+     true
+    ],
+    [
+     "Rig: armature cohen_avatar_rig, the 17 Season 1 bones unchanged plus 30 finger bones (thumb, index, middle, ring, pinky x 3 per hand), skin weights on every vertex",
+     true
+    ],
+    [
+     "8 moves present: cheer, idle, interact, point, run, sit, talk, walk",
+     true
+    ],
+    [
+     "Known limits: mouth and lips are being reworked separately with the facial animation; hands are built shapes (not from photos), so no skin creases or veins; sleeve folds simpler than the real hoodie; top of the head is filled, not photographed",
+     null
+    ],
+    [
+     "Look review (Edgar)",
+     null
+    ],
+    [
+     "Game copy: not in any game",
+     null
+    ]
+   ],
+   "kind": "character",
+   "category": "characters",
+   "rig": {
+    "armature": "cohen_avatar_rig",
+    "bones": [
+     "hips",
+     "spine",
+     "chest",
+     "neck",
+     "head",
+     "upperarm.L",
+     "forearm.L",
+     "hand.L",
+     "index1.L",
+     "index2.L",
+     "index3.L",
+     "middle1.L",
+     "middle2.L",
+     "middle3.L",
+     "ring1.L",
+     "ring2.L",
+     "ring3.L",
+     "pinky1.L",
+     "pinky2.L",
+     "pinky3.L",
+     "thumb1.L",
+     "thumb2.L",
+     "thumb3.L",
+     "upperarm.R",
+     "forearm.R",
+     "hand.R",
+     "index1.R",
+     "index2.R",
+     "index3.R",
+     "middle1.R",
+     "middle2.R",
+     "middle3.R",
+     "ring1.R",
+     "ring2.R",
+     "ring3.R",
+     "pinky1.R",
+     "pinky2.R",
+     "pinky3.R",
+     "thumb1.R",
+     "thumb2.R",
+     "thumb3.R",
+     "thigh.L",
+     "shin.L",
+     "foot.L",
+     "thigh.R",
+     "shin.R",
+     "foot.R"
+    ],
+    "clips": [
+     "cheer",
+     "idle",
+     "interact",
+     "point",
+     "run",
+     "sit",
+     "talk",
+     "walk"
+    ]
+   }
+  },
+  {
    "id": "dumpy_v2",
    "title": "Dumpy v2",
    "date": "2026-11-23",
