@@ -998,6 +998,42 @@
    "why": "Replaced by v6 on 2026-11-28: Edgar said the v5 hands and face were not good enough (tube-shaped fingers, blurred mouth and nose). Kept for rollback.",
    "glb": "/models/data/cohen_avatar_v5.glb",
    "from": "Models"
+  },
+  {
+   "id": "ccc_groovy_van_v2",
+   "title": "Groovy Van v2",
+   "note": "ModelForge library build of 2026-11-27 (recon/novelty/groovy_van_g1.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v3 on 2026-11-28 (reference research + vehicle self-review gates all passing). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_groovy_van_v2.glb"
+  },
+  {
+   "id": "ccc_shaggy_dog_v2",
+   "title": "Shaggy Dog Van v2",
+   "note": "ModelForge library build of 2026-11-27 (recon/novelty/shaggy_dog_g1.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v3 on 2026-11-28 (reference research + vehicle self-review gates all passing). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_shaggy_dog_v2.glb"
+  },
+  {
+   "id": "ccc_hot_dog_v2",
+   "title": "Hot Dog Car v2",
+   "note": "ModelForge library build of 2026-11-27 (recon/novelty/hot_dog_g1.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v3 on 2026-11-28 (reference research + vehicle self-review gates all passing). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_hot_dog_v2.glb"
+  },
+  {
+   "id": "ccc_stone_roller_v2",
+   "title": "Stone Age Roller v2",
+   "note": "ModelForge library build of 2026-11-27 (recon/novelty/stone_roller_g1.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v3 on 2026-11-28 (reference research + vehicle self-review gates all passing). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_stone_roller_v2.glb"
   }
  ]
 }

@@ -1,0 +1,57 @@
+{
+ "schema": "birco-vehicle-recipe/1",
+ "id": "ccc_hot_dog",
+ "title": "Hot Dog Car",
+ "type": "novelty",
+ "builder": {
+  "cmd": "python3 recon/novelty/hot_dog_g3.py {out}",
+  "_note": "Procedural Blender build v3 (2026-11-28), recon/novelty; references recon/novelty/SPECS.md"
+ },
+ "spec": {
+  "_source": "car-game catalog size for this vehicle (v2 build measured), nose +y, up +z, metres",
+  "length": 6.489,
+  "width": 2.297,
+  "height": 2.872,
+  "wheel_centres": {
+   "wheel_front_l": [
+    -0.9,
+    2.25,
+    0.42
+   ],
+   "wheel_front_r": [
+    0.9,
+    2.25,
+    0.42
+   ],
+   "wheel_rear_l": [
+    -0.9,
+    -2.15,
+    0.42
+   ],
+   "wheel_rear_r": [
+    0.9,
+    -2.15,
+    0.42
+   ]
+  }
+ },
+ "library": {
+  "id": "ccc_hot_dog"
+ },
+ "history": [
+  {
+   "version": "v2",
+   "date": "2026-11-27",
+   "self_review": "NEEDS FIXES (first run on 2026-11-28 with the new type)"
+  },
+  {
+   "version": "v3",
+   "date": "2026-11-28",
+   "self_review": "READY"
+  }
+ ],
+ "realism": {
+  "grille": false
+ },
+ "_grille_note": "shape car: the nose is the bun, no radiator opening (Wienermobile style, recon/novelty/SPECS.md)"
+}

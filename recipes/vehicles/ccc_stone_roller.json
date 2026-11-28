@@ -1,0 +1,54 @@
+{
+ "schema": "birco-vehicle-recipe/1",
+ "id": "ccc_stone_roller",
+ "title": "Stone Age Roller",
+ "type": "cart",
+ "builder": {
+  "cmd": "python3 recon/novelty/stone_roller_g3.py {out}",
+  "_note": "Procedural Blender build v3 (2026-11-28), recon/novelty; references recon/novelty/SPECS.md"
+ },
+ "spec": {
+  "_source": "car-game catalog size for this vehicle (v2 build measured), nose +y, up +z, metres",
+  "length": 3.845,
+  "width": 2.264,
+  "height": 2.121,
+  "wheel_centres": {
+   "wheel_front": [
+    0.0,
+    1.304,
+    0.411
+   ],
+   "wheel_rear": [
+    0.0,
+    -1.127,
+    0.622
+   ]
+  }
+ },
+ "library": {
+  "id": "ccc_stone_roller"
+ },
+ "history": [
+  {
+   "version": "v2",
+   "date": "2026-11-27",
+   "self_review": "NEEDS FIXES (first run on 2026-11-28 with the new type)"
+  },
+  {
+   "version": "v3",
+   "date": "2026-11-28",
+   "self_review": "READY"
+  }
+ ],
+ "not_applicable": {
+  "VG03": "open cart, no windshield",
+  "VG05": "no glass",
+  "VG06": "open cart, the seats are in plain view",
+  "VG19": "stone-age cart has no lamps",
+  "VG20": "no grille",
+  "VG21": "no painted metal: hide, wood and stone (the paint-shop colour slot is the hide canopy, which takes no clear coat)"
+ },
+ "realism": {
+  "grille": false
+ }
+}
