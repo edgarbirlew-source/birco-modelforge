@@ -17,15 +17,15 @@
    "rows": {
     "length": {
      "spec": 4.922,
-     "model": 4.947,
-     "diff": 0.025,
+     "model": 4.894,
+     "diff": -0.028,
      "limit": 0.098,
      "ok": true
     },
     "width": {
      "spec": 2.022,
-     "model": 2.027,
-     "diff": 0.005,
+     "model": 2.025,
+     "diff": 0.003,
      "limit": 0.05,
      "ok": true
     },
@@ -49,11 +49,11 @@
     "L-HR1"
    ],
    "stage": "review",
-   "belt_z": 0.922,
+   "belt_z": 0.92,
    "separate_upper_shells": [],
-   "cab_half_width_above_belt": 0.901,
-   "body_half_width_below_belt": 1.006,
-   "overhang_m": -0.105,
+   "cab_half_width_above_belt": 0.866,
+   "body_half_width_below_belt": 0.992,
+   "overhang_m": -0.126,
    "rule": "paint above the belt line belongs to a part that continues below it (one skin), and the cab is not wider than the body under it (<= 1 cm)"
   },
   {
@@ -66,13 +66,13 @@
    "stage": "review",
    "rows": {
     "style": "curved",
-    "width_m": 1.508,
-    "height_m": 0.327,
-    "symmetry_iou": 0.992,
-    "top_edge_tilt_m": 0.0038,
+    "width_m": 1.359,
+    "height_m": 0.329,
+    "symmetry_iou": 0.993,
+    "top_edge_tilt_m": 0.0068,
     "bottom_edge_tilt_m": 0.0,
-    "fill_of_box": 0.826,
-    "width_top_over_bottom": 0.791
+    "fill_of_box": 0.82,
+    "width_top_over_bottom": 0.757
    },
    "rule": "curved windshield: symmetric (IoU >= 0.95), top and bottom level (<= 1 cm)"
   },
@@ -87,7 +87,7 @@
    ],
    "stage": "review",
    "pieces": 255,
-   "groups": 15,
+   "groups": 16,
    "floating": [],
    "floating_count": 0,
    "tiny_loose_under_1cm2": 0,
@@ -99,9 +99,9 @@
       "seats",
       "steering"
      ],
-     "pieces": 8,
-     "area_cm2": 125385.0,
-     "gap_to_body_mm": 10.5
+     "pieces": 7,
+     "area_cm2": 107921.0,
+     "gap_to_body_mm": 11.3
     },
     {
      "parts": [
@@ -109,16 +109,16 @@
       "seats"
      ],
      "pieces": 4,
-     "area_cm2": 47522.8,
+     "area_cm2": 45415.6,
      "gap_to_body_mm": 16.1
     },
     {
      "parts": [
-      "seats"
+      "interior_tub"
      ],
      "pieces": 1,
-     "area_cm2": 6808.2,
-     "gap_to_body_mm": 87.8
+     "area_cm2": 14997.4,
+     "gap_to_body_mm": 74.9
     },
     {
      "parts": [
@@ -126,7 +126,15 @@
      ],
      "pieces": 1,
      "area_cm2": 6808.2,
-     "gap_to_body_mm": 90.4
+     "gap_to_body_mm": 20.5
+    },
+    {
+     "parts": [
+      "seats"
+     ],
+     "pieces": 1,
+     "area_cm2": 6808.2,
+     "gap_to_body_mm": 23.1
     },
     {
      "parts": [
@@ -134,7 +142,7 @@
      ],
      "pieces": 1,
      "area_cm2": 5093.3,
-     "gap_to_body_mm": 11.0
+     "gap_to_body_mm": 36.0
     },
     {
      "parts": [
@@ -142,7 +150,7 @@
      ],
      "pieces": 1,
      "area_cm2": 5093.3,
-     "gap_to_body_mm": 11.0
+     "gap_to_body_mm": 36.0
     },
     {
      "parts": [
@@ -158,11 +166,11 @@
      ],
      "pieces": 1,
      "area_cm2": 1002.4,
-     "gap_to_body_mm": 70.3
+     "gap_to_body_mm": 99.8
     }
    ],
    "warnings": [
-    "8 hidden group(s) (interior, chassis, engine) do not touch the body: dash/interior_tub/seats/steering 10.5 mm, interior_tub/seats 16.1 mm, seats 87.8 mm, seats 90.4 mm, interior_tub 11.0 mm"
+    "9 hidden group(s) (interior, chassis, engine) do not touch the body: dash/interior_tub/seats/steering 11.3 mm, interior_tub/seats 16.1 mm, interior_tub 74.9 mm, seats 20.5 mm, seats 23.1 mm"
    ],
    "rule": "every visible piece joins the body through touching pieces (gap <= 10 mm); wheels free; interior/chassis/engine gaps are warnings"
   },
@@ -177,15 +185,15 @@
    "regions": {
     "windshield": {
      "shade": 0.982,
-     "area_m2": 0.796
+     "area_m2": 0.623
     },
     "side": {
      "shade": 0.982,
-     "area_m2": 2.261
+     "area_m2": 2.418
     },
     "part:glass": {
      "shade": 0.982,
-     "area_m2": 3.057
+     "area_m2": 3.042
     }
    },
    "worst_shade": 0.982,
@@ -224,10 +232,10 @@
    "interior_fraction": 1.0,
    "interior_parts_found": true,
    "seen_through_glass": {
-    "seats": 187,
-    "interior_tub": 74,
-    "dash": 36,
-    "steering": 3
+    "seats": 143,
+    "interior_tub": 89,
+    "dash": 58,
+    "steering": 10
    },
    "rule": "at least 25% of looks in through the glass land on an interior part (seats, dash, cabin, steering)"
   },
@@ -243,9 +251,9 @@
    "stage": "review",
    "textures": 0,
    "textured_materials": [],
-   "paint_edges": 133503,
-   "wrinkle_edges": 5797,
-   "wrinkle_fraction": 0.0434,
+   "paint_edges": 307009,
+   "wrinkle_edges": 7251,
+   "wrinkle_fraction": 0.0236,
    "rule": "no textures or photo pixels; at most 10% of paint edges fold more than 12 deg (scan wrinkles)"
   },
   {
@@ -299,35 +307,35 @@
    "rows": [
     {
      "part": "mirror_l",
-     "gap_mm": 1.0,
+     "gap_mm": 1.3,
      "seated_via": null,
      "sunk_fraction": 0.0,
      "ok": true
     },
     {
      "part": "mirror_l_glass",
-     "gap_mm": 40.6,
+     "gap_mm": 42.9,
      "seated_via": "mirror_l",
      "sunk_fraction": 0.0,
      "ok": true
     },
     {
      "part": "mirror_r",
-     "gap_mm": 0.8,
+     "gap_mm": 1.6,
      "seated_via": null,
      "sunk_fraction": 0.0,
      "ok": true
     },
     {
      "part": "mirror_r_glass",
-     "gap_mm": 40.6,
+     "gap_mm": 42.9,
      "seated_via": "mirror_r",
      "sunk_fraction": 0.0,
      "ok": true
     },
     {
      "part": "spoiler_ducktail",
-     "gap_mm": 0.5,
+     "gap_mm": 0.4,
      "seated_via": null,
      "sunk_fraction": 0.0,
      "ok": true
@@ -407,7 +415,7 @@
       0.24,
       0.33
      ],
-     "model": 0.254,
+     "model": 0.257,
      "ok": 1.0
     },
     "w_over_l": {
@@ -415,7 +423,7 @@
       0.35,
       0.43
      ],
-     "model": 0.41,
+     "model": 0.414,
      "ok": 1.0
     },
     "wb_over_l": {
@@ -423,7 +431,7 @@
       0.52,
       0.63
      ],
-     "model": 0.554,
+     "model": 0.56,
      "ok": 1.0
     },
     "wheel_d_over_h": {
@@ -445,8 +453,8 @@
     "R8"
    ],
    "stage": "game",
-   "master_tris": 173049,
-   "game_tris": 95633,
+   "master_tris": 333473,
+   "game_tris": 94980,
    "game_file": "../../../tmp/claude-0/pony/restomod69/lod0.glb",
    "rule": "game file under 100000 triangles"
   },
@@ -525,8 +533,8 @@
     "L-MT1"
    ],
    "stage": "review",
-   "crease_left_m": 4.5,
-   "crease_right_m": 4.53,
+   "crease_left_m": 5.08,
+   "crease_right_m": 5.12,
    "crease_height_m": [
     0.76,
     0.76
@@ -546,7 +554,29 @@
     {
      "end": "front",
      "at_m": [
-      -0.74,
+      -0.76,
+      2.36,
+      0.64
+     ],
+     "face_cm2": 908,
+     "depth_cm": 7.4,
+     "materials": [
+      "lamp_drl",
+      "lamp_head_lens",
+      "chrome_bright.001",
+      "lamp_bucket_black.001",
+      "lamp_bulb.001",
+      "lamp_reflector"
+     ],
+     "lens_see_through": true,
+     "inner": true,
+     "ok": true,
+     "why": []
+    },
+    {
+     "end": "front",
+     "at_m": [
+      -0.5,
       2.35,
       0.64
      ],
@@ -568,7 +598,7 @@
     {
      "end": "front",
      "at_m": [
-      -0.52,
+      0.5,
       2.35,
       0.64
      ],
@@ -590,30 +620,8 @@
     {
      "end": "front",
      "at_m": [
-      0.52,
-      2.35,
-      0.64
-     ],
-     "face_cm2": 908,
-     "depth_cm": 7.4,
-     "materials": [
-      "lamp_drl",
-      "lamp_head_lens",
-      "chrome_bright.001",
-      "lamp_bucket_black.001",
-      "lamp_bulb.001",
-      "lamp_reflector"
-     ],
-     "lens_see_through": true,
-     "inner": true,
-     "ok": true,
-     "why": []
-    },
-    {
-     "end": "front",
-     "at_m": [
-      0.74,
-      2.35,
+      0.76,
+      2.36,
       0.64
      ],
      "face_cm2": 908,
@@ -638,7 +646,7 @@
       -2.45,
       0.72
      ],
-     "face_cm2": 4585,
+     "face_cm2": 4587,
      "depth_cm": 3.1,
      "materials": [
       "trim_surround_black",
@@ -655,7 +663,7 @@
     {
      "end": "front",
      "at_m": [
-      -0.9,
+      -0.87,
       2.13,
       0.56
      ],
@@ -675,7 +683,7 @@
     {
      "end": "front",
      "at_m": [
-      0.9,
+      0.87,
       2.13,
       0.56
      ],
@@ -695,7 +703,7 @@
     {
      "end": "rear",
      "at_m": [
-      -0.92,
+      -0.88,
       -2.22,
       0.56
      ],
@@ -715,7 +723,7 @@
     {
      "end": "rear",
      "at_m": [
-      0.92,
+      0.88,
       -2.22,
       0.56
      ],
@@ -802,7 +810,7 @@
  "failed": [],
  "fixes": [],
  "warnings": [
-  "VG04 attached: 8 hidden group(s) (interior, chassis, engine) do not touch the body: dash/interior_tub/seats/steering 10.5 mm, interior_tub/seats 16.1 mm, seats 87.8 mm, seats 90.4 mm, interior_tub 11.0 mm",
+  "VG04 attached: 9 hidden group(s) (interior, chassis, engine) do not touch the body: dash/interior_tub/seats/steering 11.3 mm, interior_tub/seats 16.1 mm, interior_tub 74.9 mm, seats 20.5 mm, seats 23.1 mm",
   "VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show"
  ],
  "checklist": [
@@ -879,9 +887,9 @@
  ],
  "phone_views": "../../../tmp/claude-0/pony/restomod69/review/phone_views.jpg",
  "size_m": [
-  4.947,
-  2.027,
+  4.894,
+  2.025,
   1.258
  ],
- "seconds": 54.6
+ "seconds": 79.0
 }

@@ -700,6 +700,97 @@
     "shut_lines"
    ],
    "reason": "vents near the hood line"
+  },
+  {
+   "pair": [
+    "diffuser",
+    "diffuser_fins"
+   ],
+   "reason": "the diffuser fins stand on the diffuser plate"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "diffuser"
+   ],
+   "reason": "carbon diffuser laid on the rear valance"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "vents_fender"
+   ],
+   "reason": "fender vents laid on the front fenders"
+  },
+  {
+   "pair": [
+    "vents_fender",
+    "flares"
+   ],
+   "reason": "the fender vent ends at the front flare"
+  },
+  {
+   "pair": [
+    "exhaust",
+    "diffuser"
+   ],
+   "reason": "exhaust tips beside the diffuser"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "canards"
+   ],
+   "reason": "carbon dive planes bolted to the nose corners"
+  },
+  {
+   "pair": [
+    "bumper_front",
+    "canards"
+   ],
+   "reason": "the dive planes meet the bumper ends"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "rocker_moulding"
+   ],
+   "reason": "bright rocker moulding laid on the sill"
+  },
+  {
+   "pair": [
+    "livery_stripes",
+    "rocker_moulding"
+   ],
+   "reason": "the moulding caps the black rocker band"
+  },
+  {
+   "pair": [
+    "rocker_moulding",
+    "shut_lines"
+   ],
+   "reason": "the moulding crosses the door shut lines"
+  },
+  {
+   "pair": [
+    "splitter",
+    "canards"
+   ],
+   "reason": "dive planes above the splitter"
+  },
+  {
+   "pair": [
+    "side_scoops",
+    "flares"
+   ],
+   "reason": "the Scorched car's quarter scoop runs into the rear flare"
+  },
+  {
+   "pair": [
+    "side_scoop_mouths",
+    "flares"
+   ],
+   "reason": "the scoop mouth sits at the front of the rear flare"
   }
  ],
  "approved_small": [
@@ -790,6 +881,18 @@
   {
    "part": "vents*",
    "reason": "vent slats"
+  },
+  {
+   "part": "diffuser_fins",
+   "reason": "seven separate diffuser fins"
+  },
+  {
+   "part": "vents_fender",
+   "reason": "three thin vent fins on each fender"
+  },
+  {
+   "part": "shut_lines",
+   "reason": "short hood shut-line ends between the leaning nose and the fender tips"
   }
  ]
 }

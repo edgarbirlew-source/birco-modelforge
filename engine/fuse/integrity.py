@@ -48,17 +48,31 @@ def _ray(m):
 
 
 def crossings(A, B, box):
-    """count edges of A (inside box) that pass through B's surface, and return the crossing points"""
+    """count edges of A (inside box) that pass through B's surface, and return the crossing points. Each edge is tested as a
+    segment against the triangles of B near it (centroid KD-tree), so a dense master (300k+ triangles) stays fast and small"""
     E = A.edges_unique; V = A.vertices; p0 = V[E[:, 0]]; p1 = V[E[:, 1]]
     k = np.all((np.minimum(p0, p1) <= box[1]) & (np.maximum(p0, p1) >= box[0]), axis=1)
     if not k.any(): return np.zeros((0, 3))
     p0, p1 = p0[k], p1[k]; d = p1 - p0; L = np.linalg.norm(d, axis=1); ok = L > 1e-9
-    p0, d, L = p0[ok], d[ok] / L[ok, None], L[ok]
-    loc, ri, _ = _ray(B).intersects_location(p0, d, multiple_hits=True)
-    if not len(ri): return np.zeros((0, 3))
-    t = ((loc - p0[ri]) * d[ri]).sum(1)
-    hit = (t > 1e-6) & (t < L[ri] - 1e-6)
-    return loc[hit]
+    p0, d, L = p0[ok], d[ok], L[ok]
+    T = B.triangles; C = T.mean(1); Tr = np.linalg.norm(T - C[:, None], axis=2).max(1)
+    kb = np.all((C + Tr[:, None] >= box[0] - 1e-3) & (C - Tr[:, None] <= box[1] + 1e-3), axis=1)
+    if not kb.any(): return np.zeros((0, 3))
+    T, C = T[kb], C[kb]; rmax = float(Tr[kb].max())
+    tree = cKDTree(C); out = [np.zeros((0, 3))]
+    for c0 in range(0, len(p0), 20000):
+        q0, dq, Lq = p0[c0:c0 + 20000], d[c0:c0 + 20000], L[c0:c0 + 20000]
+        lists = tree.query_ball_point(q0 + dq / 2, Lq / 2 + rmax)
+        si = np.repeat(np.arange(len(q0)), [len(l) for l in lists])
+        if not len(si): continue
+        ti = np.fromiter((t for l in lists for t in l), int, len(si))
+        o, dd = q0[si], dq[si]; a, b, c = T[ti, 0], T[ti, 1], T[ti, 2]
+        e1, e2 = b - a, c - a; h = np.cross(dd, e2); det = (e1 * h).sum(1); good = np.abs(det) > 1e-14
+        inv = np.where(good, 1.0 / np.where(good, det, 1.0), 0.0); sv = o - a
+        u = (sv * h).sum(1) * inv; q = np.cross(sv, e1); v = (dd * q).sum(1) * inv; t = (e2 * q).sum(1) * inv
+        hit = good & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 1e-6 / Lq[si]) & (t < 1 - 1e-6 / Lq[si])
+        out.append(o[hit] + dd[hit] * t[hit, None])
+    return np.vstack(out)
 
 
 def closeness(A, B, box, tree_B):
@@ -68,7 +82,7 @@ def closeness(A, B, box, tree_B):
     dk, _ = tree_B.query(P, distance_upper_bound=0.02)
     P = P[np.isfinite(dk)]
     if not len(P): return np.zeros((0, 3)), np.zeros(0)
-    _, d, _ = trimesh.proximity.closest_point(B, P)
+    d = np.concatenate([trimesh.proximity.closest_point(B, P[c0:c0 + 4000])[1] for c0 in range(0, len(P), 4000)])   # chunked (memory)
     return P[d < TOUCH], d[d < TOUCH]
 
 

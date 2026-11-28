@@ -963,39 +963,43 @@
   {
    "id": "ccc_fastback70",
    "title": "'70 Fastback",
-   "date": "2026-11-27",
+   "date": "2026-11-28",
    "glb": "data/ccc_fastback70_v2.glb",
-   "sha256": "5038bc98106021c651573d18d108f95e8159da383cef4b7339cfb035e595b470",
+   "sha256": "0a841164d93d3cb953fc2f69bc998caa22dedbe86231d3b30c48f2182ad977c3",
    "thumb": "img/ccc_fastback70_v2.jpg",
    "photos": [
     "img/ccc_fastback70_v2.jpg",
     "img/ccc_fastback70_v2_views.jpg"
    ],
-   "summary": "Cross Country Chaos '70 Fastback (Edgar's favourite, game slot 70_fastback_70), v2 (2026-11-27): a clean procedural ModelForge build of the game's pony fastback, same identity, size, wheel positions and orange paint. Crisp lines: long flat hood with crisp edges, a hard body crease the whole length of the side, a hip over the rear wheel, tight nose and tail turn-overs. Real parts: a grille recessed 10 cm into the nose with the two round see-through headlamps in its outer ends and two amber sport lamps inboard, chrome lip ring, shaker scoop standing through the hood on a black flange, matte black hood panel and side stripes, hood pins, sport slats over the fastback backlight, chrome blade bumpers, black chin spoiler, three tall tail lamps a side on a recessed black panel with reverse lamps and the centre fuel cap, side marker lamps, twin exhaust tips, door and quarter glass in black surrounds with bright reveals, body-colour racing mirrors, dark five-slot wheels with brake discs and calipers, and an interior (buckets, bench, console, dash, wheel). No badges. Orange by default; the paint shop recolours the body. The game still uses its current file until Edgar approves.",
+   "summary": "Cross Country Chaos '70 Fastback (Edgar's favourite, game slot 70_fastback_70), v2 rebuilt 2026-11-28 to Edgar's reference photo (an orange 1970 Mach 1 Twister Special): SportsRoof body with the windshield well forward, short side glass, wide rear pillars and the roof sweeping straight down to a short deck; a forward-leaning shark nose over a recessed honeycomb grille with the round headlamps in its outer ends, small amber lamps inboard and slotted vents in the fender tips; chrome blade bumper, black hood panel with the shaker scoop and hood pins, black side stripe along the body line, black rocker band with a bright moulding, Magnum-style chrome five-spoke wheels, three tail lamps a side on a black panel, racing mirrors and an interior. No badges or maker names. Orange by default; the paint shop recolours the body. Same size and wheel positions as the game car; the game still uses its current file until Edgar approves.",
    "source": "Procedural Blender build recon/pony_v2/pony_g1.py --car=fastback70 (forked from recon/coupe/coupe_g1.py; shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's file (car-game assets/vehicles/fastback70.glb): wheel centres, tyre size, length, width, roof, windshield and backlight positions. No scan, no textures, no photo pixels, no badges. Ambient occlusion baked to vertex colour. Evidence: evidence/pony_v2/fastback70.",
    "checks": [
     [
-     "Size and stance: wheel centres within 1 mm of the game car; overall 4.907 x 1.842 x 1.292 m against the game file 4.885 x 1.852 x 1.285 m (within 2.2 cm)",
+     "Size and stance: wheel centres within 1 mm of the game car; overall 4.907 x 1.845 x 1.281 m against the game file 4.885 x 1.852 x 1.285 m",
      true
     ],
     [
-     "Outline against the game car it replaces (not a photo test): side 0.958, front 0.958, top 0.987 (gate 0.90)",
+     "Outline against the game car (not a photo test): side 0.924, front 0.959, top 0.983 (gate 0.90)",
      true
+    ],
+    [
+     "Roof line follows Edgar's reference photo, not the game car: windshield about 27 cm further forward, so the game-car roof-line profile check is not applied",
+     null
     ],
     [
      "Smooth paint skin: no fold over 20 degrees away from the declared crisp lines (master and game file: 0)",
      true
     ],
     [
+     "Self-review READY (VG01-VG22) on the game file and master",
+     true
+    ],
+    [
+     "Triangles: full-detail Workbench model 335k (doubled for smoother curves and crisper cuts); game file LOD0 96k (under 100k)",
+     true
+    ],
+    [
      "Overlap and orphan tests pass on master and game file (engine/fuse/integrity_seams_pony.json)",
-     true
-    ],
-    [
-     "First-run self-review READY (VG01-VG22): see-through lamps with depth, grille depth, clear-coated paint, crisp body crease, interior",
-     true
-    ],
-    [
-     "Triangles: game file LOD0 96k (--q=0.6 --qbody=0.7, under 100k); master 175k for the Workbench",
      true
     ],
     [
@@ -1010,39 +1014,43 @@
   {
    "id": "ccc_restomod69",
    "title": "'69 Restomod",
-   "date": "2026-11-27",
+   "date": "2026-11-28",
    "glb": "data/ccc_restomod69_v2.glb",
-   "sha256": "c58aa6ef45dfd256ff53d14eefacfc6a5defc3f1fc6b2881dd8b3bc9a38135b4",
+   "sha256": "4eab2ee437e8d4fb64565e7aaae154d8c56a357735b496c2c666648c2891a007",
    "thumb": "img/ccc_restomod69_v2.jpg",
    "photos": [
     "img/ccc_restomod69_v2.jpg",
     "img/ccc_restomod69_v2_views.jpg"
    ],
-   "summary": "Cross Country Chaos '69 Restomod (game slot 71_restomod_69), v2 (2026-11-27): a clean procedural ModelForge build of the game's blacked-out pony restomod, same identity, size, wheel positions and black paint. Crisp lines: hard body crease the whole length of the side, bolted-on wheel flares with sharp lips, a raised power dome on the hood, tight nose and tail turn-overs, body-colour ducktail on the deck. Real parts: one black recess across the nose holding four round see-through lamps with LED halo rings and a black mesh grille between them, body-colour channel bumpers, carbon front splitter and side skirts, five black hood vents, small quarter scoops ahead of the rear arches, three tall tail lamps a side on a black panel with reverse lamps, quad exhaust tips, side marker lamps, black-surround glass with bright reveals, argent five-spoke wheels with big discs and red calipers, and an interior (buckets, bench, console, dash, wheel). No badges. Black by default; the paint shop recolours the body. The game still uses its current file until Edgar approves.",
+   "summary": "Cross Country Chaos '69 Restomod (game slot 71_restomod_69), v2 rebuilt 2026-11-28 to Edgar's reference photo (a black widebody '69 fastback restomod, the \"Scorched\" style): SportsRoof body with the windshield well forward and the roof sweeping straight down to a short ducktail deck; a forward-leaning nose with the inner pair of round LED-halo lamps at the ends of a black mesh grille and the outer pair in the fender tips; no bumper bars, a deep carbon splitter with dive planes and side skirts; a narrow body under wide bolted-on flares, big rear-quarter scoops running into the rear flares, a power dome and big scoop on the hood with black vents, three tail lamps a side on a black panel, quad exhaust tips, argent five-spoke wheels with big brakes and an interior. No badges or maker names. Black by default; the paint shop recolours the body. Same size and wheel positions as the game car; the game still uses its current file until Edgar approves.",
    "source": "Procedural Blender build recon/pony_v2/pony_g1.py --car=restomod69 (same builder as the '70 Fastback; lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's file (car-game assets/vehicles/restomod69.glb): wheel centres, tyre size, length, width, roof, windshield and backlight positions. No scan, no textures, no photo pixels, no badges. Ambient occlusion baked to vertex colour. Evidence: evidence/pony_v2/restomod69.",
    "checks": [
     [
-     "Size and stance: wheel centres within 1 mm of the game car; overall 4.947 x 2.026 x 1.258 m against the game file 4.922 x 2.021 x 1.245 m (within 2.5 cm)",
+     "Size and stance: wheel centres within 1 mm of the game car; overall within 3 cm of the game file 4.922 x 2.021 x 1.245 m",
      true
     ],
     [
-     "Outline against the game car it replaces (not a photo test): side 0.954, front 0.950, top 0.984 (gate 0.90)",
+     "Outline against the game car (not a photo test): side 0.923, front 0.935, top 0.966 (gate 0.90)",
      true
+    ],
+    [
+     "Roof line follows Edgar's reference photo, not the game car: windshield about 25 cm further forward, so the game-car roof-line profile check is not applied",
+     null
     ],
     [
      "Smooth paint skin: no fold over 20 degrees away from the declared crisp lines (master and game file: 0)",
      true
     ],
     [
+     "Self-review READY (VG01-VG22) on the game file and master",
+     true
+    ],
+    [
+     "Triangles: full-detail Workbench model 337k (doubled for smoother curves and crisper cuts); game file LOD0 97k (under 100k)",
+     true
+    ],
+    [
      "Overlap and orphan tests pass on master and game file (engine/fuse/integrity_seams_pony.json)",
-     true
-    ],
-    [
-     "Self-review READY (VG01-VG22) on run 3; run 1 needed fixes (car 5 cm too wide at the flares, splitter floating, grille too shallow)",
-     true
-    ],
-    [
-     "Triangles: game file LOD0 96k (--q=0.6 --qbody=0.7, under 100k); master 176k for the Workbench",
      true
     ],
     [

@@ -2,7 +2,7 @@
 
 **Verdict: READY**
 
-Recipe `recipes/vehicles/ccc_fastback70.json`, type coupe, size L 4.907 x W 1.834 x H 1.292 m (body + wheels).
+Recipe `recipes/vehicles/ccc_fastback70.json`, type coupe, size L 4.907 x W 1.842 x H 1.281 m (body + wheels).
 
 | Checklist | Answer | Why |
 |---|---|---|
@@ -46,7 +46,7 @@ Recipe `recipes/vehicles/ccc_fastback70.json`, type coupe, size L 4.907 x W 1.83
 | VG17 masters | PASS |
 
 Warnings (do not block):
-- VG04 attached: 8 hidden group(s) (interior, chassis, engine) do not touch the body: dash/interior_tub/seats/steering 17.3 mm, interior_tub/seats 30.9 mm, seats 90.5 mm, seats 92.9 mm, interior_tub 30.8 mm
+- VG04 attached: 9 hidden group(s) (interior, chassis, engine) do not touch the body: dash/interior_tub/seats/steering 20.1 mm, interior_tub/seats 30.9 mm, interior_tub 73.2 mm, seats 50.9 mm, seats 53.6 mm
 - VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show
 
 ![phone views](phone_views.jpg)
