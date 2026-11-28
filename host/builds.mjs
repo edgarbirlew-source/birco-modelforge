@@ -10,7 +10,7 @@
 //      If MF_GITHUB_TOKEN is set on the server the workflow is started at once; otherwise its hourly run picks it up.
 //   3. The result is saved as model.glb in the job: Models page "Made" list and /workbench/?model=job-<id>.
 import { randomBytes } from 'node:crypto';
-import { readFile, mkdir, readdir, stat, rename, copyFile, unlink } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, stat, rename, copyFile, unlink } from 'node:fs/promises';
 import { createReadStream, createWriteStream } from 'node:fs';
 import { pipeline } from 'node:stream/promises';
 import { join, extname } from 'node:path';
@@ -157,6 +157,27 @@ export async function createBuild({ instruction, uploads }) {
   await saveJob(job);
   console.log('mf-build ' + JSON.stringify({ id, name: job.name, kind: job.kind, photos: use.length, instruction: job.instruction, dispatched: started }));
   return [200, { ok: true, job: publicJob(job), skipped: names.length - use.length }];
+}
+
+/* The Models page "Make a 3D model" card (2026-11-28): with no Replicate key its pictures go to the GPU builder too.
+   Claude (or the word reader) reads the name and description and picks the clearest picture, which the builder uses. */
+const KIND_OF = { character: 'character', vehicle: 'vehicle', object: 'object' };
+export async function createFromImages({ images, kind, name, prompt }) {
+  const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
+  const tmp = []; for (const [i, b] of images.slice(0, MAX_PHOTOS).entries()) { const f = join(dir, `pick_${i}.jpg`); await writeFile(f, b); tmp.push({ file: f, ext: 'jpg' }); }
+  const words = [name, prompt].filter(Boolean).join(': ') || 'a ' + kind;
+  const r = await understand(/^\s*(make|build|create)\b/i.test(words) ? words : 'make ' + words, tmp);
+  const order = r.best_photo > 0 ? [r.best_photo, ...tmp.map((_, i) => i).filter(i => i !== r.best_photo)] : tmp.map((_, i) => i);
+  const inputs = [], urls = [];
+  for (const [n, i] of order.entries()) { await rename(tmp[i].file, join(dir, `input_${n}.jpg`)); inputs.push({ n, ext: 'jpg', from: 'models-page' }); urls.push(`/api/gen/file?id=${id}&f=input_${n}.jpg`); }
+  const started = await dispatch();
+  const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: (name || r.name).slice(0, 60), kind: KIND_OF[kind] || r.kind, purpose: r.purpose, instruction: prompt || r.instruction,
+    size: r.size, understood_by: r.by, summary: r.summary || null, photo_reason: r.photo_reason || null, prompt,
+    status: 'queued', step: nextRunNote(started), created: now(), attempt: 1, images: urls, inputs,
+    log: [{ at: now(), text: 'Queued from the Models page' + (started ? '; builder started' : '') }] };
+  await saveJob(job);
+  console.log('mf-build ' + JSON.stringify({ id, name: job.name, kind: job.kind, photos: inputs.length, from: 'models-page', dispatched: started }));
+  return [200, { ok: true, job: publicJob(job) }];
 }
 
 /* A rebuild asked for in Edit with instructions (2026-11-28): the same photos as an earlier photo-built model go back to
