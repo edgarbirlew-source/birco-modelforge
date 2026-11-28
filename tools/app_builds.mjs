@@ -125,6 +125,9 @@ export function scaleGlb(buf, size) {
   if (!sc.nodes.every(n => walk(n, 0)) || !isFinite(lo[0])) return null;
   const len = Math.max(hi[0] - lo[0], hi[2] - lo[2]), tall = hi[1] - lo[1];
   const s = heightM > 0 && tall > 0 ? heightM / tall : lengthM > 0 && len > 0 ? lengthM / len : 0; if (!(s > 0)) return null;
+  // The GPU builder's materials leave out metallicFactor, and glTF's default is 1.0 (fully metal): under the Workbench's
+  // room light that renders a photo-painted model almost black (Elk, 2026-11-28). Built models are never metal.
+  for (const m of j.materials || []) { const pb = m.pbrMetallicRoughness || (m.pbrMetallicRoughness = {}); if (pb.metallicFactor == null) pb.metallicFactor = 0; }
   j.nodes.push({ name: 'mf_real_size', scale: [s, s, s], translation: [-s * (lo[0] + hi[0]) / 2, -s * lo[1], -s * (lo[2] + hi[2]) / 2], children: sc.nodes });
   sc.nodes = [j.nodes.length - 1];
   let js = Buffer.from(JSON.stringify(j)); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 0x20)]);

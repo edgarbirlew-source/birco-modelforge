@@ -2892,6 +2892,58 @@
    "category": "creatures"
   },
   {
+   "id": "elk_v2",
+   "title": "Elk v2 (from Edgar's photos)",
+   "date": "2026-11-28",
+   "glb": "data/elk_v2.glb",
+   "sha256": "b47c63d6e53fbe236f5ed36cdf60d01f85f0668eb7d3834c3cc1e2fb9cccef7e",
+   "thumb": "img/elk_v2.jpg",
+   "photos": [
+    "img/elk_v2.jpg",
+    "img/elk_v2_before_after.jpg",
+    "img/elk_v2_views.jpg"
+   ],
+   "summary": "Edgar's own Elk from the Uploads builder (build 20261128T123814Z-d7b0d4, 7 photos), improved 2026-11-28. Same animal and pose. Fixed: it no longer renders dark (the build was marked as fully metal, which looks nearly black in the Workbench light); the blue patch and the ribbed, hollow-looking throat and chest are now one solid neck with the dark brown mane colour; the open pocket on the belly is closed; four cloven hooves with dewclaws added; the texture is re-baked at 4096 with shadows lifted and a fur-detail map. The original Elk build is kept as it was.",
+   "source": "Uploads build 20261128T123814Z-d7b0d4 (app_model.glb on mf-gen-jobs, Hunyuan3D-2 from Edgar's photo). Surface rebuilt from the build's own shape (closing only inside the throat and belly slots), colours copied from the build's own texture, hooves made in ModelForge (recon/elk_v2/hooves.py). Size is the builder's typical bull elk length (2.4 m), not measured.",
+   "checks": [
+    [
+     "One closed surface, 380,000 triangles plus four hoof parts (387,424 in all), smooth normals",
+     true
+    ],
+    [
+     "Throat, chest and belly slots closed; no blue left on the body",
+     true
+    ],
+    [
+     "Paint not metal (the build's missing metal setting made it render near-black)",
+     true
+    ],
+    [
+     "Texture 4096 x 4096 re-baked from the build's own colours, plus a fur-detail normal map",
+     true
+    ],
+    [
+     "Hooves: cloven, two toes and two dewclaws on each leg, planted feet on the ground",
+     true
+    ],
+    [
+     "Size 2.4 m long (typical bull elk from the builder, not measured)",
+     null
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: not in the game",
+     null
+    ]
+   ],
+   "kind": "creature",
+   "use": "preview",
+   "category": "creatures"
+  },
+  {
    "id": "cr_whitetail_deer_v1",
    "title": "White-tailed deer",
    "date": "2026-11-28",
