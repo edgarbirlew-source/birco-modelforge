@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 const tmp = mkdtempSync(join(tmpdir(), 'mf-up-'));
 const port = 18080 + Math.floor(Math.random() * 1000), base = `http://127.0.0.1:${port}`;
-const srv = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(port), MF_PASSWORD: 'test-pass', MF_INBOX_KEY: 'inbox-key', MF_UPLOAD_DIR: tmp, MF_GEN_DIR: mkdtempSync(join(tmpdir(), 'mf-gen-')), REPLICATE_API_TOKEN: '', MF_SPEND_CAP_USD: '' }, stdio: 'inherit' });
+const srv = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(port), MF_PASSWORD: 'test-pass', MF_INBOX_KEY: 'inbox-key', MF_UPLOAD_DIR: tmp, MF_GEN_DIR: mkdtempSync(join(tmpdir(), 'mf-gen-')), MF_REMOVED_DIR: mkdtempSync(join(tmpdir(), 'mf-rm-')), REPLICATE_API_TOKEN: '', MF_SPEND_CAP_USD: '' }, stdio: 'inherit' });
 await new Promise(r => setTimeout(r, 600));
 const ok = (c, m) => { if (!c) { console.error('FAIL', m); srv.kill(); process.exit(1); } console.log('ok', m); };
 try {
@@ -22,6 +22,21 @@ try {
   r = await fetch(base + '/../server.mjs', { headers: { cookie } }); ok(r.status === 404 || r.status === 303 || r.ok === false || !(await r.text()).includes('createHmac'), 'no path traversal');
   r = await fetch(base + '/%2e%2e/server.mjs', { headers: { cookie } }); ok(!(await r.text()).includes('createHmac'), 'no encoded path traversal');
   r = await fetch(base + '/', { headers: { cookie: 'mf_session=9999999999.forged' } , redirect: 'manual'}); ok(r.status === 303, 'forged cookie refused');
+  // Delete button (2026-11-28): models move to Deleted models, Restore brings them back, nothing is erased
+  { const RM = { cookie, 'X-MF': '1', 'Content-Type': 'application/json' };
+    r = await fetch(base + '/api/removed', {}); ok(r.status === 401, 'deleted list needs sign-in');
+    r = await fetch(base + '/api/removed/delete', { method: 'POST', headers: { cookie, 'Content-Type': 'application/json' }, body: '{"key":"boss429_v4"}' }); ok(r.status === 403, 'delete needs the app header');
+    r = await fetch(base + '/api/removed/delete', { method: 'POST', headers: RM, body: JSON.stringify({ key: '../server.mjs' }) }); ok(r.status === 400, 'delete refuses a key that is not a model id');
+    r = await fetch(base + '/api/removed/delete', { method: 'POST', headers: RM, body: JSON.stringify({ key: 'boss429_v4', title: 'Boss 429 Mustang v4', from: 'library' }) }); ok(r.ok, 'library model deleted');
+    r = await fetch(base + '/api/removed/delete', { method: 'POST', headers: RM, body: JSON.stringify({ key: 'job-20261128T120000Z-abc123', title: 'My build', from: 'build' }) }); ok(r.ok, 'app build deleted');
+    let d = await (await fetch(base + '/api/removed', { headers: { cookie } })).json(); ok(d.removed.boss429_v4?.title === 'Boss 429 Mustang v4' && d.removed['job-20261128T120000Z-abc123'] && d.removed.boss429_v4.at, 'both listed in Deleted models');
+    r = await fetch(base + '/models/data/boss429_v4.glb', { headers: { cookie } }); ok(r.ok, 'a deleted model file is kept (still served for Restore)');
+    r = await fetch(base + '/api/removed/restore', { method: 'POST', headers: RM, body: JSON.stringify({ key: 'boss429_v4' }) }); ok(r.ok, 'restore');
+    d = await (await fetch(base + '/api/removed', { headers: { cookie } })).json(); ok(!d.removed.boss429_v4 && d.removed['job-20261128T120000Z-abc123'], 'restored model back, the other stays deleted');
+    r = await fetch(base + '/api/removed/restore', { method: 'POST', headers: RM, body: JSON.stringify({ key: 'boss429_v4' }) }); ok(r.status === 404, 'restoring twice says not deleted');
+    const mh = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(mh.includes('/mf-remove.js') && mh.includes('id="delcard"') && mh.includes('deleteItem('), 'models page has Delete and Deleted models');
+    const wh = await (await fetch(base + '/workbench/', { headers: { cookie } })).text(); ok(wh.includes('/mf-remove.js') && wh.includes('id="wbdel"'), 'workbench has Delete');
+    const js = await (await fetch(base + '/mf-remove.js', { headers: { cookie } })).text(); ok(js.includes('does <b>not</b> take it out of the game') && js.includes('Nothing is erased'), 'confirm sheet warns about game models and says nothing is erased'); }
   // uploads
   const H = { cookie, 'X-MF': '1' };
   r = await fetch(base + '/api/uploads', { method: 'POST', body: 'x', headers: { 'X-MF': '1', 'X-Filename': 'a.jpg' } }); ok(r.status === 401, 'upload needs sign-in');

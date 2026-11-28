@@ -3,6 +3,7 @@
  "models": [
   {
    "id": "recon_v7",
+   "game": "Used by the Recon Games 7-9 and 10-12 games.",
    "title": "Recon the Raccoon v7",
    "date": "2026-11-23",
    "glb": "data/recon_v7.glb",
@@ -832,6 +833,7 @@
   },
   {
    "id": "ccc_hotrod",
+   "game": "In Cross Country Chaos as the '32 Hot Rod (car-game PR #293).",
    "title": "'32 Hot Rod",
    "date": "2026-11-26",
    "glb": "data/ccc_hotrod_v4.glb",
@@ -942,6 +944,7 @@
   },
   {
    "id": "ccc_atv",
+   "game": "In Cross Country Chaos as 54_baja_sxs (car-game PR #387).",
    "title": "Sport Side-by-Side",
    "date": "2026-11-27",
    "glb": "data/ccc_atv_v4.glb",
@@ -988,6 +991,7 @@
   },
   {
    "id": "ccc_school_bus",
+   "game": "In Cross Country Chaos as the School Bus with snow plow (car-game PR #380).",
    "title": "School Bus",
    "date": "2026-11-27",
    "glb": "data/ccc_school_bus_v3.glb",
@@ -1039,6 +1043,7 @@
   },
   {
    "id": "ccc_police",
+   "game": "In Cross Country Chaos as the Police Interceptor (car-game PRs #294 and #295).",
    "title": "Police Interceptor",
    "date": "2026-11-26",
    "glb": "data/ccc_police_v5.glb",
@@ -1152,6 +1157,7 @@
   },
   {
    "id": "ccc_mopar",
+   "game": "In Cross Country Chaos as the '70 Muscle Coupe (car-game PR #378).",
    "title": "'70 Muscle Coupe",
    "date": "2026-11-27",
    "glb": "data/ccc_mopar_v3.glb",
@@ -2909,6 +2915,7 @@
   },
   {
    "id": "boss429_v6",
+   "game": "In Cross Country Chaos as the '69 Big-Block Fastback, 74_bigblock_69 (car-game PR #414).",
    "title": "Boss 429 Mustang v6 (brow, hips, narrower fastback)",
    "date": "2026-11-28",
    "glb": "data/boss429_v6.glb",
