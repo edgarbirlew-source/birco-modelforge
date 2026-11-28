@@ -92,9 +92,10 @@ console.log('ok people: height, upright photos, views, multi-view GPU job');
 }
 
 // 2d. build from words alone: Gemini looks it up and draws the views (fake Gemini on localhost; key only in a header)
-const gemSeen = [];
+const gemSeen = []; let gemQuota = false;
 const tinyPng = jpeg.encode({ data: Buffer.alloc(8 * 8 * 4, 200), width: 8, height: 8 }, 90).data;
 const fakeGem = http.createServer(async (req, res) => { let b = ''; for await (const c of req) b += c; const body = JSON.parse(b); gemSeen.push({ url: req.url, key: req.headers['x-goog-api-key'], body });
+  if (gemQuota && !body.tools) { res.writeHead(429, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ error: { code: 429, status: 'RESOURCE_EXHAUSTED', message: 'You exceeded your current quota. limit: 0' } })); }
   res.writeHead(200, { 'Content-Type': 'application/json' });
   if (body.tools) return res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'A long, low black fastback with a big hood scoop.' }] } }] }));
   res.end(JSON.stringify({ candidates: [{ content: { parts: [{ inlineData: { mimeType: 'image/jpeg', data: Buffer.from(tinyPng).toString('base64') } }] } }] })); });
@@ -110,6 +111,19 @@ await new Promise(r => fakeGem.listen(0, '127.0.0.1', r));
   assert.ok(steps.length >= 4);
   delete process.env.GEMINI_API_KEY; delete process.env.MF_GEMINI_BASE_URL; gemSeen.length = 0;
   console.log('ok words alone: looked up and four views drawn');
+}
+{ // Gemini's image quota used up: says why, and falls back to OpenAI on its own
+  const { drawReferences } = await import('./references.mjs');
+  const oaiSeen = [], fakeOai = http.createServer(async (req, res) => { for await (const _ of req); oaiSeen.push({ url: req.url, auth: req.headers.authorization });
+    res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ data: [{ b64_json: Buffer.from(tinyPng).toString('base64') }] })); });
+  await new Promise(r => fakeOai.listen(0, '127.0.0.1', r));
+  gemQuota = true; process.env.GEMINI_API_KEY = 'gem-key'; process.env.MF_GEMINI_BASE_URL = `http://127.0.0.1:${fakeGem.address().port}`;
+  await assert.rejects(drawReferences('a timber wolf'), e => /Gemini: its quota or billing limit is used up/.test(e.why) && !/gem-key/.test(e.why));
+  process.env.OPENAI_API_KEY = 'oai-key'; process.env.MF_OPENAI_BASE_URL = `http://127.0.0.1:${fakeOai.address().port}`;
+  const d = await drawReferences('a timber wolf'); assert.equal(d.views.length, 4); assert.equal(d.by, 'OpenAI');
+  assert.ok(oaiSeen.some(x => x.url === '/v1/images/edits') && oaiSeen.every(x => x.auth === 'Bearer oai-key'));
+  gemQuota = false; fakeOai.close(); for (const k of ['GEMINI_API_KEY', 'MF_GEMINI_BASE_URL', 'OPENAI_API_KEY', 'MF_OPENAI_BASE_URL']) delete process.env[k]; gemSeen.length = 0;
+  console.log('ok words alone: Gemini quota used up -> plain reason, falls back to OpenAI');
 }
 
 // 3. the server flow

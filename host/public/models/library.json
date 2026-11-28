@@ -2301,6 +2301,54 @@
    ]
   },
   {
+   "id": "boss429_v2",
+   "title": "Boss 429 Mustang (repainted)",
+   "date": "2026-11-28",
+   "glb": "data/boss429_v2.glb",
+   "sha256": "d418c64c001469220f5e89984f194e8b92fb513b33b99264e3aca5ab862ff7c3",
+   "thumb": "img/boss429_v2.jpg",
+   "photos": [
+    "img/boss429_v2.jpg",
+    "img/boss429_v2_views.jpg",
+    "img/boss429_v2_colours.jpg"
+   ],
+   "summary": "Edgar's 1969 Boss 429 Mustang from the Uploads builder (build 20261128T050052Z-ccfa9c, Hunyuan3D-2mv from his left and right photos), repainted 2026-11-28. Same shape, nothing moved: the photo-painted texture is gone and the car is now real parts with clean materials: one solid body paint (black like all five of his photos by default; the paint colour can be changed), dark glass, chrome bumpers, black grille, round headlamps, three red tail lamps a side, rubber tyres and silver wheels. The nose and tail are still soft because the build only had side views; a straight front and a straight rear photo would sharpen them.",
+   "source": "Uploads build 20261128T050052Z-ccfa9c (app_model.glb on mf-gen-jobs, 300,000 triangles). Parts found by shape and by where the old texture was light (glass, wheels, headlamps); bumpers, grille, tail panel and tail lamps placed by height on the nose and tail. Flat materials only: no photo pixels in the paint. Size is the builder's typical length (4.76 m), not measured.",
+   "checks": [
+    [
+     "Geometry unchanged: the same 300,000 triangles as the build, closed surface, no holes (the black spots at the nose were dark texture, not holes)",
+     true
+    ],
+    [
+     "One solid body colour on the whole body (paint_body), no texture",
+     true
+    ],
+    [
+     "Glass dark and separate from the body (glass)",
+     true
+    ],
+    [
+     "Size 4.76 x 1.88 x 1.29 m, wheelbase 2.76 m (typical size from the builder, not measured)",
+     null
+    ],
+    [
+     "Nose and tail are soft: the build only had side photos",
+     null
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: not in the game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "use": "preview",
+   "category": "vehicles"
+  },
+  {
    "id": "scn_trees",
    "title": "Scenery kit: trees",
    "glb": "data/scn_trees_v2.glb",
