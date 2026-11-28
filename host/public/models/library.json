@@ -2915,7 +2915,7 @@
   },
   {
    "id": "boss429_v6",
-   "game": "In Cross Country Chaos as the '69 Big-Block Fastback, 74_bigblock_69 (car-game PR #414).",
+   "game": "Was the game's '69 Big-Block Fastback (74_bigblock_69, car-game PR #414); v7 replaced it (car-game PR #418) and v6 is kept there as the rollback.",
    "title": "Boss 429 Mustang v6 (brow, hips, narrower fastback)",
    "date": "2026-11-28",
    "glb": "data/boss429_v6.glb",
@@ -2960,6 +2960,7 @@
   },
   {
    "id": "boss429_v7",
+   "game": "In Cross Country Chaos as the '69 Big-Block Fastback, 74_bigblock_69 (car-game PR #418, fender lettering off in the game).",
    "title": "Boss 429 Mustang v7 ('69 identity pass)",
    "date": "2026-11-28",
    "glb": "data/boss429_v7.glb",
