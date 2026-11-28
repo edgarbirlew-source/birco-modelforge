@@ -94,7 +94,9 @@ def main(ids):
         e = dict(id=cid, title=c['title'], date='2026-11-28', glb=f'data/{cid}.glb', sha256=sha(glb), thumb=f'img/{cid}.jpg',
                  photos=[f'img/{cid}.jpg', f'img/{cid}_views.jpg'], summary=c['summary'],
                  source=COMMON_SRC + f" Script recon/creatures/{c['script']}.", checks=checks, kind='creature', category='creatures')
-        lib['models'] = [m for m in lib['models'] if m['id'] != cid] + [e]
+        ids = [m['id'] for m in lib['models']]
+        if cid in ids: lib['models'][ids.index(cid)] = e          # republish keeps the entry's place in the list
+        else: lib['models'].append(e)
         print('published', cid)
     json.dump(lib, open(os.path.join(LIB, 'library.json'), 'w'), indent=1, ensure_ascii=False)
     open(os.path.join(LIB, 'library.json'), 'a').write('\n')
