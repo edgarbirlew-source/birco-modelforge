@@ -1,7 +1,10 @@
 import numpy as np, trimesh, open3d as o3d
 W,H=375,500           # fit resolution
 FFULL=23/43.267*5000  # px at 3000x4000
-def load_mesh(path='/tmp/claude-0/cohen/out_gpu/app_model.glb'):
+import os
+ORIG='/tmp/claude-0/cohen/out_gpu/app_model.glb'
+def load_mesh(path=None):
+    path=path or os.environ.get('MESH',ORIG)
     s=trimesh.load(path)
     name=list(s.geometry)[0]; g=s.geometry[name]
     T=s.graph[s.graph.nodes_geometry[0]][0]

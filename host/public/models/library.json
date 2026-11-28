@@ -383,17 +383,17 @@
    "title": "Cohen avatar v3 (sharper face)",
    "date": "2026-11-28",
    "glb": "data/cohen_avatar_v3.glb",
-   "sha256": "580344510e08c92346febc5601676374a7bd7a6b5ad86870b423993fc33083fa",
+   "sha256": "9963ecbe42ea8ec0a2808555e4ed7097e105997fc4506acfba07f71910f23668",
    "thumb": "img/cohen_avatar_v3.jpg",
    "photos": [
     "img/cohen_avatar_v3.jpg",
     "img/cohen_avatar_v3_before_after.jpg"
    ],
-   "summary": "Avatar of Cohen, 1.5 m, standing upright (owner's height, not measured). Same shape, pose and size as the app build job-20261128T043857Z-956b19 (that version is kept unchanged). v3 replaces only the paint: a new 4096 px texture made from the full-size 3000x4000 photos instead of the 1280 px copies, with about 3x more texture on the head, so the eyes, mouth and hair are readable. Hoodie speckles and the black flecks at the collar are gone, texture islands are padded so no dark seams show when zoomed out.",
+   "summary": "Avatar of Cohen, 1.5 m, standing upright (owner's height, not measured). Same shape, pose and size as the app build job-20261128T043857Z-956b19 (that version is kept unchanged), reduced from 400,000 to 190,000 triangles to fit the library limit (shape moves less than 0.1 mm). v3 replaces only the paint: a new 4096 px texture made from the full-size 3000x4000 photos instead of the 1280 px copies, with about 3x more texture on the head, so the eyes, mouth and hair are readable. Hoodie speckles and the black flecks at the collar are gone, texture islands are padded so no dark seams show when zoomed out.",
    "source": "Shape: Hunyuan3D-2mv app build 20261128T043857Z-956b19 (owner photos). Texture: each owner photo lined up with the model by its outline (head lined up separately), colours projected and blended in ModelForge; uncovered spots (top of head, under the arms) filled from neighbouring colour, last resort the old texture. Owner photos, private.",
    "checks": [
     [
-     "Same mesh as the app build: 400,000 triangles, 1.50 m tall, feet on the ground, upright",
+     "Same shape as the app build, reduced to 190,000 triangles (library limit 200,000; shape within 0.1 mm), one closed piece, 1.50 m tall, feet on the ground, upright",
      true
     ],
     [
