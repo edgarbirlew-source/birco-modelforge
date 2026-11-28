@@ -1,0 +1,51 @@
+{
+ "job": {
+  "id": "app_20261128T000355Z-10ebe6_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.jpg",
+   "photo_1.jpg",
+   "photo_2.jpg"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 150000,
+  "seed": 1234,
+  "source": "ModelForge app build 20261128T000355Z-10ebe6: owner's instruction \"make a buffalo for the forest maps\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261128T000355Z-10ebe6",
+   "name": "Buffalo",
+   "kind": "creature",
+   "purpose": "Forest maps",
+   "instruction": "make a buffalo for the forest maps",
+   "size": {
+    "length_m": 3.3,
+    "basis": "Typical adult male American bison, about 3 to 3.5 m from nose to rump, not measured"
+   },
+   "attempt": 1,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T000355Z-10ebe6&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T000355Z-10ebe6&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T000355Z-10ebe6&n=2"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":8.9532798127}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":8.9532798127}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":8.9532798127,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "status": "failed",
+ "error": "<urlopen error [Errno -2] Name or service not known>",
+ "pod_lifetime_s": 0.4,
+ "finished_utc": "2026-11-28T00:04:14Z"
+}

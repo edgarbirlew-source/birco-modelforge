@@ -1,0 +1,44 @@
+{
+ "id": "app_20261128T000355Z-10ebe6_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.jpg",
+  "photo_1.jpg",
+  "photo_2.jpg"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 150000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261128T000355Z-10ebe6: owner's instruction \"make a buffalo for the forest maps\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261128T000355Z-10ebe6",
+  "name": "Buffalo",
+  "kind": "creature",
+  "purpose": "Forest maps",
+  "instruction": "make a buffalo for the forest maps",
+  "size": {
+   "length_m": 3.3,
+   "basis": "Typical adult male American bison, about 3 to 3.5 m from nose to rump, not measured"
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T000355Z-10ebe6&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T000355Z-10ebe6&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T000355Z-10ebe6&n=2"
+   }
+  ]
+ }
+}
