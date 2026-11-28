@@ -1,0 +1,78 @@
+{
+ "id": "20261128T034610Z-5a39e6",
+ "created": "2026-11-28T03:46:10.826Z",
+ "state": "open",
+ "model": {
+  "source": "generated",
+  "id": "20261128T010140Z-44cd57",
+  "title": "Cohen",
+  "sha256": "078dd39c9050054b3d78bcbda286a19491f74a300bc3d124f71b59e122c413b4",
+  "version": 0
+ },
+ "page": "/workbench/?model=job-20261128T010140Z-44cd57",
+ "view": "underneath",
+ "part": "",
+ "note": "Axis is wrong and we need way more polygons for humans.",
+ "from": "edit",
+ "correctionId": null,
+ "images": [
+  {
+   "n": 1,
+   "file": "1.jpg",
+   "bytes": 100640,
+   "kind": "picture",
+   "name": "19133.jpg",
+   "marks": [],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 1442,
+   "height": 1600,
+   "url": "/api/issues/image?id=20261128T034610Z-5a39e6&n=1"
+  },
+  {
+   "n": 2,
+   "file": "2.jpg",
+   "bytes": 100388,
+   "kind": "picture",
+   "name": "19131.jpg",
+   "marks": [],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 1442,
+   "height": 1600,
+   "url": "/api/issues/image?id=20261128T034610Z-5a39e6&n=2"
+  },
+  {
+   "n": 3,
+   "file": "3.jpg",
+   "bytes": 97489,
+   "kind": "picture",
+   "name": "19129.jpg",
+   "marks": [],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 1442,
+   "height": 1600,
+   "url": "/api/issues/image?id=20261128T034610Z-5a39e6&n=3"
+  },
+  {
+   "n": 4,
+   "file": "4.jpg",
+   "bytes": 98564,
+   "kind": "picture",
+   "name": "19127.jpg",
+   "marks": [],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 1442,
+   "height": 1600,
+   "url": "/api/issues/image?id=20261128T034610Z-5a39e6&n=4"
+  }
+ ],
+ "github": null,
+ "history": []
+}
