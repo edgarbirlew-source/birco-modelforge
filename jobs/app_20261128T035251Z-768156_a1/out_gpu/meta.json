@@ -1,0 +1,66 @@
+{
+ "job": {
+  "id": "app_20261128T035251Z-768156_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.jpg"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 150000,
+  "seed": 1234,
+  "source": "ModelForge app build 20261128T035251Z-768156: owner's instruction \"Make a model of an elk\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261128T035251Z-768156",
+   "name": "Elk",
+   "kind": "creature",
+   "purpose": null,
+   "instruction": "Make a model of an elk",
+   "size": {
+    "length_m": 2.4,
+    "basis": "typical adult bull Rocky Mountain elk, nose to rump about 2.1 to 2.7 m, not measured"
+   },
+   "faces": null,
+   "attempt": 1,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T035251Z-768156&n=0"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":8.4496870183}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":8.4496870183}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":8.4496870183,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "7ncagz2jzz9ilw",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 33.2,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0",
+ "model_load_s": 57.6,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 52.6,
+ "steps": 50,
+ "octree_resolution": 384,
+ "mesh": {
+  "vertices": 238674,
+  "faces": 477392,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 150000,
+ "texture_s": 170.6,
+ "texture_from": "the photo",
+ "pod_total_s": 428.6,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 485.0,
+ "cost_usd_estimate": 0.0296,
+ "finished_utc": "2026-11-28T04:19:45Z"
+}

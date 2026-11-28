@@ -1,0 +1,33 @@
+{
+ "id": "app_20261128T035251Z-768156_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.jpg"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 150000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261128T035251Z-768156: owner's instruction \"Make a model of an elk\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261128T035251Z-768156",
+  "name": "Elk",
+  "kind": "creature",
+  "purpose": null,
+  "instruction": "Make a model of an elk",
+  "size": {
+   "length_m": 2.4,
+   "basis": "typical adult bull Rocky Mountain elk, nose to rump about 2.1 to 2.7 m, not measured"
+  },
+  "faces": null,
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T035251Z-768156&n=0"
+   }
+  ]
+ }
+}

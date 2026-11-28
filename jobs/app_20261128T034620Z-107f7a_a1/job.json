@@ -1,0 +1,58 @@
+{
+ "id": "app_20261128T034620Z-107f7a_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.jpg",
+  "photo_1.jpg",
+  "photo_2.jpg",
+  "photo_3.jpg",
+  "photo_4.jpg"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261128T034620Z-107f7a: owner's instruction \"Axis is wrong and we need way more polygons for humans.\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261128T034620Z-107f7a",
+  "name": "Cohen (rebuilt)",
+  "kind": "character",
+  "purpose": "3D avatar",
+  "instruction": "Axis is wrong and we need way more polygons for humans.",
+  "size": {
+   "length_m": 0.5,
+   "basis": "typical teenage boy, about 1.6 m tall with a shoulder width of roughly 0.4 to 0.5 m as the longest horizontal side, not measured",
+   "applied": true
+  },
+  "faces": 300000,
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T034620Z-107f7a&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T034620Z-107f7a&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T034620Z-107f7a&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T034620Z-107f7a&n=3"
+   },
+   {
+    "n": 4,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T034620Z-107f7a&n=4"
+   }
+  ]
+ }
+}
