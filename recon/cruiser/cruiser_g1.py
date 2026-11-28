@@ -913,7 +913,8 @@ _m = bmesh.new(); _m.from_mesh(shell.data)            # arch-cut slivers that su
 bmesh.ops.remove_doubles(_m, verts=_m.verts[:], dist=2e-4); bmesh.ops.dissolve_degenerate(_m, dist=2e-4, edges=_m.edges[:])
 bmesh.ops.triangulate(_m, faces=_m.faces[:])
 _m.faces.ensure_lookup_table()
-_k = [f for f in _m.faces if f.calc_area() < 1e-6 or (f.calc_area() < 1e-5 and f.calc_center_median().z < 0.40) or (f.calc_area() < 1e-4 and any(len(e.link_faces) > 2 for e in f.edges))]   # 3-face edges
+_ka = 1.0 / max(1.0, QB * QR) ** 0.5      # thresholds follow face size: on the dense master the fixed ones cut real faces and left slits (2026-11-27)
+_k = [f for f in _m.faces if f.calc_area() < 1e-6 * _ka or (f.calc_area() < 1e-5 * _ka and f.calc_center_median().z < 0.40) or (f.calc_area() < 1e-4 * _ka and any(len(e.link_faces) > 2 for e in f.edges))]   # 3-face edges
 if _k: bmesh.ops.delete(_m, geom=_k, context='FACES')
 bmesh.ops.delete(_m, geom=[v for v in _m.verts if not v.link_faces], context='VERTS')
 _m.to_mesh(shell.data); _m.free(); shell.data.update(); G.drop_loose(shell)
@@ -921,7 +922,7 @@ _m.to_mesh(shell.data); _m.free(); shell.data.update(); G.drop_loose(shell)
 if AO:
     G.bake_ao(fixed={'bumper_': 0.95, 'glass': 0.98, 'trim_surround_black': 0.9, 'trim_surround_pillar_feet': 0.9, 'trim_bright_reveal': 1.0, 'mirror_r_glass': 1.0, 'mirror_l_glass': 1.0,
                      'lamp_': 1.0, 'grille': 0.85, 'plate': 1.0, 'shut_lines': 0.8, 'livery_': 0.97, 'side_trim': 1.0,
-                     'hood_windsplits': 1.0, 'door_handles': 1.0, 'deck_handle': 1.0}, samples=48)
+                     'hood_windsplits': 1.0, 'door_handles': 1.0, 'deck_handle': 1.0}, samples=48, smooth=2)
 
 SC['birco'] = json.dumps({'vehicle': S['name'], 'blueprint': 'cruiser_g1', 'base': 'hardtop',
                           'method': 'analytic one-skin body + parts laid on the skin + open windows over an interior + baked AO; no textures'})

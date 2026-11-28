@@ -849,16 +849,16 @@
   {
    "id": "ccc_chevy",
    "title": "Fifties Cruiser",
-   "date": "2026-11-27",
-   "glb": "data/ccc_chevy_v3.glb",
-   "sha256": "d2a2cdf7cd879e8215e04b5dea3eab4b4ed72695755afb71d5d8dc5f420c219a",
-   "thumb": "img/ccc_chevy_v3.jpg",
+   "date": "2026-11-28",
+   "glb": "data/ccc_chevy_v4.glb",
+   "sha256": "99517e84196f321c18b61ec1c99b1c0449b392b1e961a11f88fa53e12d90edb2",
+   "thumb": "img/ccc_chevy_v4.jpg",
    "photos": [
-    "img/ccc_chevy_v3.jpg",
-    "img/ccc_chevy_v3_views.jpg"
+    "img/ccc_chevy_v4.jpg",
+    "img/ccc_chevy_v4_views.jpg"
    ],
-   "summary": "Cross Country Chaos Fifties Cruiser (the game's '57 Bel Air slot), v3 (2026-11-27): v2 redone on Edgar's \"Not good\": its cabin ran most of the car's length as a fastback, like a van. v3 follows the game car's own lines, measured off its file station by station: windshield, a short roof, a steep notchback rear window and a long flat trunk; hood level with the fenders; a dark flash on each rear quarter widening to the tail; headlamps high in the fender ends over a full-width egg-crate grille and a heavy chrome bumper with bullet guards; small chrome mirrors on the fenders. Still a two-door pillarless hardtop with rear fender skirts, whitewalls, crisp belt and shut lines, and open windows over a real interior. Same size, wheel spots and turquoise as the game car; no badges. The colour picker recolours the body and keeps the dark flash. The game still uses v1 until Edgar approves.",
-   "source": "Procedural Blender build recon/cruiser/cruiser_g1.py (shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's cruiser file (ccc_chevy.glb, v1): wheel centres, tyre size, length, width, roof, windshield, rear window, hood and trunk heights at every 5 cm along the car; colour from its paint. No scan, no textures, no photo pixels, no badges; the quarter flash is vector geometry (paint_livery_dark). Ambient occlusion baked to vertex colour. Photos: Cycles renders of this file (recon/cruiser/look.py). Gates: recon/sedan/gates.py with engine/fuse/integrity_seams_cruiser.json, evidence/cruiser_g1.",
+   "summary": "Cross Country Chaos Fifties Cruiser (the game's '57 Bel Air slot), v4 (2026-11-28): v3's shape with about 2.5 times the polygons, on Edgar's ask for more polygons for the curves and cuts: denser body sections and rings, rounder lamps, grille, bumpers, mirrors and trim. v3 (2026-11-27) was v2 redone on Edgar's \"Not good\": its cabin ran most of the car's length as a fastback, like a van. v3 follows the game car's own lines, measured off its file station by station: windshield, a short roof, a steep notchback rear window and a long flat trunk; hood level with the fenders; a dark flash on each rear quarter widening to the tail; headlamps high in the fender ends over a full-width egg-crate grille and a heavy chrome bumper with bullet guards; small chrome mirrors on the fenders. Still a two-door pillarless hardtop with rear fender skirts, whitewalls, crisp belt and shut lines, and open windows over a real interior. Same size, wheel spots and turquoise as the game car; no badges. The colour picker recolours the body and keeps the dark flash. The game still uses v1 until Edgar approves.",
+   "source": "Procedural Blender build recon/cruiser/cruiser_g1.py --q=2 --qbody=2.5 --qring=2 (shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's cruiser file (ccc_chevy.glb, v1): wheel centres, tyre size, length, width, roof, windshield, rear window, hood and trunk heights at every 5 cm along the car; colour from its paint. No scan, no textures, no photo pixels, no badges; the quarter flash is vector geometry (paint_livery_dark). Ambient occlusion baked to vertex colour. Photos: Cycles renders of this file (recon/cruiser/look.py). Gates: recon/sedan/gates.py with engine/fuse/integrity_seams_cruiser.json, evidence/cruiser_g1.",
    "checks": [
     [
      "Size and stance: wheel centres within 1 mm of the game car; overall size within 3 cm",
@@ -881,11 +881,11 @@
      true
     ],
     [
-     "Self-review VG01-VG22 READY on the master and the game file (lamps, grille depth, paint finish, shut line ends, interior, mirrors seated)",
+     "Self-review VG01-VG22 READY on the v4 master and the game file (lamps, grille depth, paint finish, shut line ends, interior, mirrors seated)",
      true
     ],
     [
-     "Triangles: game file 97,568 (built with --q=0.45 --qbody=0.5 --qring=1), low file 95,700 (--q=0.4); this library master 164,677",
+     "Triangles: this library master 407,939 (v4, built with --q=2 --qbody=2.5 --qring=2; v3 was 164,677); game file 97,568 (--q=0.45 --qbody=0.5 --qring=1, under the 100k limit); low file (--q=0.4)",
      true
     ],
     [

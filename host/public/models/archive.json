@@ -847,6 +847,15 @@
    "glb": "/models/data/ccc_chevy_v2.glb"
   },
   {
+   "id": "ccc_chevy_v3",
+   "title": "Fifties Cruiser v3",
+   "note": "procedural cruiser_g1 build, sha256 d2a2cdf7..., PR #279, 164,677 triangles",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v4 on 2026-11-28: same shape with about 2.5 times the polygons (Edgar asked for more polygons for the curves and cuts). Kept for rollback.",
+   "glb": "/models/data/ccc_chevy_v3.glb"
+  },
+  {
    "id": "ccc_atv_v2",
    "title": "Sport Side-by-Side v2",
    "note": "First side-by-side, recon/atv/sxs_g1.py, PR #273",

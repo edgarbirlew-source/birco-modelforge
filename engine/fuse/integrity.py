@@ -39,6 +39,9 @@ def seam_ok(a, b, seams):
     return None
 
 
+CHUNK = 4000
+
+
 def _ray(m):
     try:
         from trimesh.ray.ray_pyembree import RayMeshIntersector
@@ -54,11 +57,17 @@ def crossings(A, B, box):
     if not k.any(): return np.zeros((0, 3))
     p0, p1 = p0[k], p1[k]; d = p1 - p0; L = np.linalg.norm(d, axis=1); ok = L > 1e-9
     p0, d, L = p0[ok], d[ok] / L[ok, None], L[ok]
-    loc, ri, _ = _ray(B).intersects_location(p0, d, multiple_hits=True)
-    if not len(ri): return np.zeros((0, 3))
-    t = ((loc - p0[ri]) * d[ri]).sum(1)
-    hit = (t > 1e-6) & (t < L[ri] - 1e-6)
-    return loc[hit]
+    TB = B.vertices[B.faces]; kb = np.all((TB.min(1) <= box[1]) & (TB.max(1) >= box[0]), axis=1)
+    if not kb.any(): return np.zeros((0, 3))
+    if not kb.all(): B = trimesh.Trimesh(B.vertices, B.faces[kb], process=False)   # only B's triangles in the shared box can be crossed
+    R = _ray(B); out = []
+    for s in range(0, len(p0), CHUNK):          # in chunks: one call with every edge of a 300k-triangle part ran the container out of memory
+        q0, qd, qL = p0[s:s + CHUNK], d[s:s + CHUNK], L[s:s + CHUNK]
+        loc, ri, _ = R.intersects_location(q0, qd, multiple_hits=True)
+        if not len(ri): continue
+        t = ((loc - q0[ri]) * qd[ri]).sum(1)
+        out.append(loc[(t > 1e-6) & (t < qL[ri] - 1e-6)])
+    return np.vstack(out) if out else np.zeros((0, 3))
 
 
 def closeness(A, B, box, tree_B):
@@ -68,7 +77,7 @@ def closeness(A, B, box, tree_B):
     dk, _ = tree_B.query(P, distance_upper_bound=0.02)
     P = P[np.isfinite(dk)]
     if not len(P): return np.zeros((0, 3)), np.zeros(0)
-    _, d, _ = trimesh.proximity.closest_point(B, P)
+    d = np.concatenate([trimesh.proximity.closest_point(B, P[s:s + CHUNK])[1] for s in range(0, len(P), CHUNK)])   # chunked, as above
     return P[d < TOUCH], d[d < TOUCH]
 
 

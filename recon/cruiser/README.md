@@ -11,13 +11,15 @@ length 5.0 m, width 2.06 m, roof 1.69 m.
 
 ## Build
 
-    python3 recon/cruiser/cruiser_g1.py out.glb                                   # library master (~166k tris)
+    python3 recon/cruiser/cruiser_g1.py out.glb --q=2 --qbody=2.5 --qring=2       # library master v4 (~408k tris)
+    python3 recon/cruiser/cruiser_g1.py out.glb                                   # v3 density (~166k tris)
     python3 recon/cruiser/cruiser_g1.py out.glb --q=0.45 --qbody=0.5 --qring=1    # game file LOD0 (<100k)
     python3 recon/cruiser/cruiser_g1.py out.glb --q=0.4 --qbody=0.5 --qring=1     # low file
     python3 recon/cruiser/look.py in.glb sheet.jpg --views=front34,side,rear34    # Cycles contact sheet
 
 Flags: `--q` part detail, `--qbody` body skin stations, `--qring` section ring points, `--noao` skip the AO bake.
 The build is deterministic (same code, same bytes). Below `--qbody=0.5` or `--qring=1` the front arch lip creases over 20 degrees; below `--q=0.4` the mirrors lose their seat (VG10).
+The shell's sliver clean-up thresholds scale with 1/sqrt(qbody*qring), and the AO bake is smoothed twice (dense-build streak fix).
 After export the build re-reads its own GLB, welds it the way the orphan gate does, and stitches back or removes any loose sliver.
 
 ## Gates

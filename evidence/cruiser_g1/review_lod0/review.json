@@ -1,7 +1,7 @@
 {
  "vehicle": "ccc_chevy",
  "title": "Fifties Cruiser",
- "model": "../../../tmp/claude-0/v3/lod0.glb",
+ "model": "../../../tmp/claude-0/hd/lod0.glb",
  "recipe": "recipes/vehicles/ccc_chevy.json",
  "stage": "review",
  "verdict": "READY",
@@ -835,11 +835,11 @@
    "because": []
   }
  ],
- "phone_views": "evidence/cruiser_g1/review_lod0/phone_views.jpg",
+ "phone_views": "../../../tmp/claude-0/hd/review_lod0/phone_views.jpg",
  "size_m": [
   4.979,
   2.082,
   1.678
  ],
- "seconds": 34.4
+ "seconds": 32.5
 }
