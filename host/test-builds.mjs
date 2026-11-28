@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { writeFileSync } from 'node:fs';
-import { readInstruction, understand } from './builds.mjs';
+import { readInstruction, understand, facesOf } from './builds.mjs';
 import { scaleGlb } from '../tools/app_builds.mjs';
 
 // 1. reading the owner's words
@@ -75,10 +75,15 @@ try {
   assert.equal(res.status, 403, 'app header required');
   res = await fetch(base + '/api/builds', { method: 'POST', headers: { 'X-MF': '1', 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'x', uploads: [a] }) });
   assert.equal(res.status, 401, 'sign-in required');
-  res = await fetch(base + '/api/builds', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a buffalo for the forest maps', uploads: [a, b, t, '../../etc/passwd'] }) });
+  res = await fetch(base + '/api/builds', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a buffalo for the forest maps', uploads: [a, b, t, '../../etc/passwd'], faces: '100000' }) });
   let d = await res.json(); assert.equal(res.status, 200, JSON.stringify(d));
   const id = d.job.id; assert.equal(d.job.status, 'queued'); assert.equal(d.job.name, 'Buffalo'); assert.equal(d.job.images.length, 2); assert.match(d.job.step, /every hour/);
+  assert.equal(d.job.faces, 100000, 'the polygon count chosen in the box');
   console.log('ok build queued from the Uploads screen');
+  // polygon count: the box, or typed in the words; kept within 10,000 to 400,000
+  assert.equal(facesOf('250000'), 250000); assert.equal(facesOf('', 'make a mustang at 300k triangles'), 300000); assert.equal(facesOf(null, 'use 100,000 polygons'), 100000);
+  assert.equal(facesOf('9000000'), 400000); assert.equal(facesOf('5'), 10000); assert.equal(facesOf('', 'make a buffalo'), null);
+  console.log('ok polygon count from the box or typed in the words');
 
   d = await (await fetch(base + '/api/gen/jobs', { headers: { cookie } })).json();
   assert.ok(d.jobs.some(j => j.id === id && j.status === 'queued' && j.route === 'gpu'), 'shows in the Made list');
@@ -88,7 +93,7 @@ try {
   assert.equal((await fetch(base + '/api/inbox/builds', { headers: { Authorization: 'Bearer a.b.c' } })).status, 403);
   const K = '?key=inbox-key';
   d = await (await fetch(base + '/api/inbox/builds' + K)).json();
-  assert.equal(d.builds.length, 1); assert.equal(d.builds[0].photos.length, 2); assert.equal(d.builds[0].size.length_m, 3);
+  assert.equal(d.builds.length, 1); assert.equal(d.builds[0].photos.length, 2); assert.equal(d.builds[0].size.length_m, 3); assert.equal(d.builds[0].faces, 100000, 'the builder gets the polygon count');
   const ph = Buffer.from(await (await fetch(base + d.builds[0].photos[0].url + '&key=inbox-key')).arrayBuffer()); assert.ok(ph.equals(jpg), 'photo comes back unchanged');
   res = await fetch(base + '/api/inbox/builds/status' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, status: 'building', step: 'Building on the GPU' }) });
   assert.equal(res.status, 200);
