@@ -326,29 +326,29 @@ class Creature:
         for j in range(seg): F.append([bc, (j + 1) % seg, j])
         self.add_hard(part, mat, V, F, col)
 
-    def eye(self, part, c, r, look, iris=0xc8901e, pupil='slit', seg=20):
+    def eye(self, part, c, r, look, iris=0xc8901e, pupil='slit', seg=20, iris_d=.72):
         """Glossy eyeball; placed at build time so its front always shows through the skin (pushed out along `look`)."""
         if not hasattr(self, 'eyes'): self.eyes = []
-        self.eyes.append((part, np.asarray(c, float), r, look, iris, pupil, seg))
+        self.eyes.append((part, np.asarray(c, float), r, look, iris, pupil, seg, iris_d))
 
     def _place_eyes(self):
-        for (part, c, r, look, iris, pupil, seg) in getattr(self, 'eyes', []):
+        for (part, c, r, look, iris, pupil, seg, iris_d) in getattr(self, 'eyes', []):
             Ld = nrm(look)
             for _ in range(60):
                 if self.field((c + Ld * r * .6)[None])[0] > r * .05: break
                 c = c + Ld * r * .12
-            self._eye_mesh(part, c, r, look, iris, pupil, seg)
+            self._eye_mesh(part, c, r, look, iris, pupil, seg, iris_d)
         self.eyes = []
 
-    def _eye_mesh(self, part, c, r, look, iris=0xc8901e, pupil='slit', seg=20):
+    def _eye_mesh(self, part, c, r, look, iris=0xc8901e, pupil='slit', seg=20, iris_d=.72):
         sp = trimesh.creation.uv_sphere(r, count=[seg, seg]); V = sp.vertices.copy(); F = sp.faces
         L = nrm(look); d = (V / r) @ L
         x, y, _ = frame_from(L, (0, 1, 0))
         u = (V / r) @ x; v = (V / r) @ y
         C = np.tile(s2l(0xe8dcc0) * .8, (len(V), 1))
         irisc = s2l(iris)
-        ir = d > .72
-        C[ir] = irisc * (.75 + .25 * np.clip((d[ir] - .72) / .28, 0, 1))[:, None]
+        ir = d > iris_d
+        C[ir] = irisc * (.75 + .25 * np.clip((d[ir] - iris_d) / (1 - iris_d), 0, 1))[:, None]
         if pupil == 'slit': pm = (d > .8) & (np.abs(u) < .09 + .05 * (d - .8) / .2)
         else: pm = d > .92
         C[pm] = s2l(0x050505)
