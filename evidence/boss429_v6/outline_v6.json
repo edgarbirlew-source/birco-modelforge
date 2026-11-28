@@ -1,0 +1,17 @@
+{
+ "note": "outline IoU of the model against each of the 5 development photos at its solved camera (not an independent test)",
+ "v6": [
+  0.9467,
+  0.9407,
+  0.9281,
+  0.9374,
+  0.9254
+ ],
+ "v5": [
+  0.946,
+  0.9391,
+  0.9262,
+  0.9327,
+  0.9217
+ ]
+}
