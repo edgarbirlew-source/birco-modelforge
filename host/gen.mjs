@@ -28,7 +28,11 @@ async function ledger() {
 const spent = L => +((L.prior?.usd || 0) + L.runs.reduce((a, r) => a + r.est, 0)).toFixed(2);
 async function quote() {
   const L = await ledger(), s = spent(L);
-  return { est: EST, spent: s, cap: CAP, remaining: +(CAP - s).toFixed(2), allowed: s + EST <= CAP + 1e-9, token_set: !!token(), kinds: Object.keys(KINDS), max_images: MAX_IMG };
+  if (!token()) { // no Replicate key: the owner's own GPU builder (the same route as the Uploads screen) makes the model
+    const { GPU } = await import('./builds.mjs');
+    return { route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', est_text: GPU.est, cap: GPU.cap, allowed: true, token_set: false, kinds: Object.keys(KINDS), max_images: MAX_IMG };
+  }
+  return { route: 'rodin', est: EST, spent: s, cap: CAP, remaining: +(CAP - s).toFixed(2), allowed: s + EST <= CAP + 1e-9, token_set: true, kinds: Object.keys(KINDS), max_images: MAX_IMG };
 }
 
 async function rep(method, url, body, headers = {}) {
@@ -93,8 +97,13 @@ async function start(req) {
   const kind = KINDS[b.kind] ? b.kind : null; if (!kind) return [400, { error: 'pick character, vehicle or object' }];
   const name = String(b.name || '').replace(/[^\w .,'()-]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || 'New model';
   const prompt = String(b.prompt || '').replace(/[\u0000-\u001f]+/g, ' ').trim().slice(0, 400);
+  if (!token()) { // Rodin stays dormant until REPLICATE_API_TOKEN is set; the GPU builder takes the run
+    if (!b.confirm || b.confirm.route !== 'gpu') return [409, { error: 'confirm on screen first', quote: await quote() }];
+    const { createFromImages } = await import('./builds.mjs');
+    const [code, out] = await createFromImages({ images: bufs, kind, name: String(b.name || '').trim() ? name : '', prompt });
+    return [code, { ...out, quote: await quote() }];
+  }
   if (!b.confirm || b.confirm.est !== EST) return [409, { error: 'confirm the cost on screen first', quote: await quote() }];
-  if (!token()) return [503, { error: 'Replicate key is not set on the ModelForge server (REPLICATE_API_TOKEN), so nothing was run or charged', quote: await quote() }];
   if (busy) return [429, { error: 'another run is starting, try again in a few seconds' }];
   busy = true;
   try {
