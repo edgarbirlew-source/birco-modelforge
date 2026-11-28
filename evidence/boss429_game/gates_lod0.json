@@ -1,0 +1,1449 @@
+{
+ "size": {
+  "ref_overall": [
+   1.887,
+   4.754,
+   1.296
+  ],
+  "new_overall": [
+   1.887,
+   4.754,
+   1.296
+  ],
+  "new_body": [
+   1.859,
+   4.754,
+   1.108
+  ],
+  "ref_wheels": {
+   "wheel_front_l": [
+    -0.746,
+    1.37,
+    0.334
+   ],
+   "wheel_front_r": [
+    0.746,
+    1.37,
+    0.334
+   ],
+   "wheel_rear_l": [
+    -0.746,
+    -1.373,
+    0.334
+   ],
+   "wheel_rear_r": [
+    0.746,
+    -1.373,
+    0.334
+   ]
+  },
+  "new_wheels": {
+   "wheel_front_l": [
+    -0.746,
+    1.37,
+    0.334
+   ],
+   "wheel_front_r": [
+    0.746,
+    1.37,
+    0.334
+   ],
+   "wheel_rear_l": [
+    -0.746,
+    -1.373,
+    0.334
+   ],
+   "wheel_rear_r": [
+    0.746,
+    -1.373,
+    0.334
+   ]
+  },
+  "wheel_centre_max_diff_m": 0.0,
+  "overall_max_diff_m": 0.0,
+  "status": "PASS"
+ },
+ "profile": {
+  "max_dz_m": -0.002,
+  "at_y": -2.225,
+  "tol_m": 0.08,
+  "stations": 92,
+  "off_stations": [],
+  "rule": "centreline top line (roof, windshield, backlight, hood, deck) within 8 cm of the car it replaces at every 5 cm station",
+  "status": "PASS"
+ },
+ "outline": {
+  "side": 0.9983,
+  "front": 0.9978,
+  "top": 0.9998,
+  "status": "PASS",
+  "rule": "IoU >= 0.90 in every view against the car it replaces (grey both, red only the old car, blue only the new one)"
+ },
+ "smooth": {
+  "edges": 176169,
+  "creases_over_20deg": 4,
+  "creases_hidden_under_trim": 113,
+  "feature_line_folds": 63,
+  "features": "/tmp/claude-0/boss/game/bigblock69.features.json",
+  "worst": [
+   [
+    27.7,
+    [
+     0.744,
+     2.178,
+     0.643
+    ]
+   ],
+   [
+    27.3,
+    [
+     -0.744,
+     2.178,
+     0.642
+    ]
+   ],
+   [
+    21.1,
+    [
+     0.699,
+     2.144,
+     0.608
+    ]
+   ],
+   [
+    20.9,
+    [
+     -0.699,
+     2.144,
+     0.608
+    ]
+   ]
+  ],
+  "status": "FAIL"
+ },
+ "paint": {
+  "textures": 0,
+  "status": "PASS"
+ },
+ "tris": {
+  "lod0": 214464,
+  "status": "FAIL"
+ },
+ "overlap": {
+  "status": "PASS",
+  "failing_pairs": 0,
+  "seam_pairs": 186,
+  "failures": [],
+  "seams": [
+   {
+    "a": "body_shell_cowl",
+    "b": "body_shell_fender_front_l_00f9bf",
+    "cross": 0,
+    "under1mm": 76,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_cowl",
+    "b": "body_shell_fender_front_r_0ea0bf",
+    "cross": 0,
+    "under1mm": 76,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_cowl",
+    "b": "body_shell_hood",
+    "cross": 0,
+    "under1mm": 818,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_cowl",
+    "b": "body_shell_roof",
+    "cross": 0,
+    "under1mm": 922,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_cowl",
+    "b": "front_black_cowl",
+    "cross": 370,
+    "under1mm": 1375,
+    "reason": "black cowl panel laid over the windshield base, its front edge sunk 1 mm into the hood"
+   },
+   {
+    "a": "body_shell_cowl",
+    "b": "shut_lines",
+    "cross": 395,
+    "under1mm": 829,
+    "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_deck_lid",
+    "b": "body_shell_quarter_l_f9a3f1",
+    "cross": 0,
+    "under1mm": 304,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_deck_lid",
+    "b": "body_shell_quarter_r_2c1841",
+    "cross": 0,
+    "under1mm": 303,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_deck_lid",
+    "b": "body_shell_roof",
+    "cross": 0,
+    "under1mm": 1788,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_deck_lid",
+    "b": "body_shell_tail_panel",
+    "cross": 0,
+    "under1mm": 460,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_deck_lid",
+    "b": "shut_lines",
+    "cross": 2011,
+    "under1mm": 4246,
+    "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_deck_lid",
+    "b": "spoiler_ducktail",
+    "cross": 298,
+    "under1mm": 895,
+    "reason": "deck spoiler on the deck lid"
+   },
+   {
+    "a": "body_shell_door_l",
+    "b": "body_shell_fender_front_l_00f9bf",
+    "cross": 0,
+    "under1mm": 362,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_door_l",
+    "b": "body_shell_floor_pan",
+    "cross": 0,
+    "under1mm": 358,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_door_l",
+    "b": "body_shell_quarter_l_f9a3f1",
+    "cross": 0,
+    "under1mm": 298,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_door_l",
+    "b": "body_shell_roof",
+    "cross": 0,
+    "under1mm": 571,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_door_l",
+    "b": "door_handles",
+    "cross": 56,
+    "under1mm": 59,
+    "reason": "door handles mounted in the door skin"
+   },
+   {
+    "a": "body_shell_door_l",
+    "b": "interior_tub",
+    "cross": 333,
+    "under1mm": 473,
+    "reason": "cabin floor and trim panels inside the body skin"
+   },
+   {
+    "a": "body_shell_door_l",
+    "b": "mirror_l",
+    "cross": 113,
+    "under1mm": 70,
+    "reason": "mirror foot bolted 7 mm into the door skin"
+   },
+   {
+    "a": "body_shell_door_l",
+    "b": "shut_lines",
+    "cross": 697,
+    "under1mm": 2702,
+    "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_door_l",
+    "b": "window_reveal",
+    "cross": 381,
+    "under1mm": 509,
+    "reason": "v7: reveal moulding laps the painted edge of each window opening"
+   },
+   {
+    "a": "body_shell_door_r",
+    "b": "body_shell_fender_front_r_0ea0bf",
+    "cross": 0,
+    "under1mm": 382,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_door_r",
+    "b": "body_shell_floor_pan",
+    "cross": 0,
+    "under1mm": 378,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_door_r",
+    "b": "body_shell_quarter_r_2c1841",
+    "cross": 0,
+    "under1mm": 294,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_door_r",
+    "b": "body_shell_roof",
+    "cross": 0,
+    "under1mm": 474,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_door_r",
+    "b": "door_handles",
+    "cross": 58,
+    "under1mm": 62,
+    "reason": "door handles mounted in the door skin"
+   },
+   {
+    "a": "body_shell_door_r",
+    "b": "interior_tub",
+    "cross": 332,
+    "under1mm": 467,
+    "reason": "cabin floor and trim panels inside the body skin"
+   },
+   {
+    "a": "body_shell_door_r",
+    "b": "shut_lines",
+    "cross": 701,
+    "under1mm": 2719,
+    "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_door_r",
+    "b": "window_reveal",
+    "cross": 315,
+    "under1mm": 541,
+    "reason": "v7: reveal moulding laps the painted edge of each window opening"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "body_shell_fender_front_l_2bc225",
+    "cross": 0,
+    "under1mm": 752,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "body_shell_floor_pan",
+    "cross": 0,
+    "under1mm": 303,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "body_shell_hood",
+    "cross": 0,
+    "under1mm": 404,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "body_shell_nose_panel_375ae6",
+    "cross": 0,
+    "under1mm": 64,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "body_shell_nose_panel_49ff63",
+    "cross": 0,
+    "under1mm": 228,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "body_shell_roof",
+    "cross": 0,
+    "under1mm": 219,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "bumper_front",
+    "cross": 42,
+    "under1mm": 13,
+    "reason": "bumper wraps and brackets meet the nose and tail faces"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "front_black_cowl",
+    "cross": 30,
+    "under1mm": 52,
+    "reason": "black cowl panel laid over the windshield base, its front edge sunk 1 mm into the hood"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "lamp_head",
+    "cross": 25,
+    "under1mm": 15,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "lamp_head_bezel",
+    "cross": 10,
+    "under1mm": 4,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "lamp_head_bucket",
+    "cross": 9,
+    "under1mm": 1,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "lamp_head_reflector_satin",
+    "cross": 61,
+    "under1mm": 49,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "lamp_side_bezel",
+    "cross": 69,
+    "under1mm": 23,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "lamp_side_bulb",
+    "cross": 16,
+    "under1mm": 25,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "lamp_side_reflector",
+    "cross": 34,
+    "under1mm": 68,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "shut_lines",
+    "cross": 661,
+    "under1mm": 2616,
+    "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_fender_front_l_00f9bf",
+    "b": "window_reveal",
+    "cross": 3,
+    "under1mm": 2,
+    "reason": "v7: reveal moulding laps the painted edge of each window opening"
+   },
+   {
+    "a": "body_shell_fender_front_l_2bc225",
+    "b": "body_shell_floor_pan",
+    "cross": 0,
+    "under1mm": 418,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_fender_front_l_2bc225",
+    "b": "underbody",
+    "cross": 54,
+    "under1mm": 0,
+    "reason": "axle tubes pass through the wheel wells into the hubs"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "body_shell_fender_front_r_392877",
+    "cross": 0,
+    "under1mm": 745,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "body_shell_floor_pan",
+    "cross": 0,
+    "under1mm": 328,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "body_shell_hood",
+    "cross": 0,
+    "under1mm": 404,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "body_shell_nose_panel_375ae6",
+    "cross": 0,
+    "under1mm": 64,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "body_shell_nose_panel_49ff63",
+    "cross": 0,
+    "under1mm": 235,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "body_shell_roof",
+    "cross": 0,
+    "under1mm": 199,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "bumper_front",
+    "cross": 42,
+    "under1mm": 13,
+    "reason": "bumper wraps and brackets meet the nose and tail faces"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "front_black_cowl",
+    "cross": 29,
+    "under1mm": 52,
+    "reason": "black cowl panel laid over the windshield base, its front edge sunk 1 mm into the hood"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "lamp_head",
+    "cross": 21,
+    "under1mm": 17,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "lamp_head_bezel",
+    "cross": 10,
+    "under1mm": 5,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "lamp_head_bucket",
+    "cross": 10,
+    "under1mm": 0,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "lamp_head_reflector_satin",
+    "cross": 61,
+    "under1mm": 52,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "lamp_side_bezel",
+    "cross": 69,
+    "under1mm": 21,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "lamp_side_bulb",
+    "cross": 16,
+    "under1mm": 25,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "lamp_side_reflector",
+    "cross": 34,
+    "under1mm": 64,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "shut_lines",
+    "cross": 677,
+    "under1mm": 2649,
+    "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_fender_front_r_0ea0bf",
+    "b": "window_reveal",
+    "cross": 3,
+    "under1mm": 2,
+    "reason": "v7: reveal moulding laps the painted edge of each window opening"
+   },
+   {
+    "a": "body_shell_fender_front_r_392877",
+    "b": "body_shell_floor_pan",
+    "cross": 0,
+    "under1mm": 442,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_fender_front_r_392877",
+    "b": "underbody",
+    "cross": 52,
+    "under1mm": 0,
+    "reason": "axle tubes pass through the wheel wells into the hubs"
+   },
+   {
+    "a": "body_shell_floor_pan",
+    "b": "body_shell_nose_panel_49ff63",
+    "cross": 0,
+    "under1mm": 302,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_floor_pan",
+    "b": "body_shell_quarter_l_ebc88d",
+    "cross": 0,
+    "under1mm": 397,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_floor_pan",
+    "b": "body_shell_quarter_l_f9a3f1",
+    "cross": 0,
+    "under1mm": 425,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_floor_pan",
+    "b": "body_shell_quarter_r_29d48a",
+    "cross": 0,
+    "under1mm": 391,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_floor_pan",
+    "b": "body_shell_quarter_r_2c1841",
+    "cross": 0,
+    "under1mm": 452,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_floor_pan",
+    "b": "chin_spoiler",
+    "cross": 158,
+    "under1mm": 113,
+    "reason": "chin spoiler bolted under the front valance"
+   },
+   {
+    "a": "body_shell_floor_pan",
+    "b": "exhaust",
+    "cross": 404,
+    "under1mm": 101,
+    "reason": "exhaust tips leave from under the tail"
+   },
+   {
+    "a": "body_shell_floor_pan",
+    "b": "shut_lines",
+    "cross": 1459,
+    "under1mm": 2717,
+    "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_hood",
+    "b": "body_shell_nose_panel_49ff63",
+    "cross": 0,
+    "under1mm": 436,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_hood",
+    "b": "front_black_cowl",
+    "cross": 269,
+    "under1mm": 890,
+    "reason": "black cowl panel laid over the windshield base, its front edge sunk 1 mm into the hood"
+   },
+   {
+    "a": "body_shell_hood",
+    "b": "grille_surround",
+    "cross": 348,
+    "under1mm": 306,
+    "reason": "grille surround, insert and bars set into the nose"
+   },
+   {
+    "a": "body_shell_hood",
+    "b": "hood_scoop",
+    "cross": 0,
+    "under1mm": 134,
+    "reason": "hood scoops set 8 mm into the hood; black mouths inside them"
+   },
+   {
+    "a": "body_shell_hood",
+    "b": "shut_lines",
+    "cross": 1027,
+    "under1mm": 2869,
+    "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_nose_panel_375ae6",
+    "b": "body_shell_nose_panel_49ff63",
+    "cross": 0,
+    "under1mm": 2735,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_nose_panel_375ae6",
+    "b": "lamp_head",
+    "cross": 0,
+    "under1mm": 2,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_nose_panel_375ae6",
+    "b": "lamp_head_bezel",
+    "cross": 53,
+    "under1mm": 22,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_nose_panel_375ae6",
+    "b": "lamp_head_bucket",
+    "cross": 190,
+    "under1mm": 17,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_nose_panel_375ae6",
+    "b": "lamp_head_reflector_satin",
+    "cross": 4,
+    "under1mm": 7,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_nose_panel_375ae6",
+    "b": "shut_lines",
+    "cross": 132,
+    "under1mm": 373,
+    "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_nose_panel_49ff63",
+    "b": "bumper_brackets",
+    "cross": 100,
+    "under1mm": 61,
+    "reason": "bumper wraps and brackets meet the nose and tail faces"
+   },
+   {
+    "a": "body_shell_nose_panel_49ff63",
+    "b": "bumper_front",
+    "cross": 120,
+    "under1mm": 14,
+    "reason": "bumper wraps and brackets meet the nose and tail faces"
+   },
+   {
+    "a": "body_shell_nose_panel_49ff63",
+    "b": "chin_spoiler",
+    "cross": 14,
+    "under1mm": 13,
+    "reason": "chin spoiler bolted under the front valance"
+   },
+   {
+    "a": "body_shell_nose_panel_49ff63",
+    "b": "lamp_head",
+    "cross": 54,
+    "under1mm": 43,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_nose_panel_49ff63",
+    "b": "lamp_head_bezel",
+    "cross": 105,
+    "under1mm": 36,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_nose_panel_49ff63",
+    "b": "lamp_head_bucket",
+    "cross": 89,
+    "under1mm": 59,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_nose_panel_49ff63",
+    "b": "lamp_head_reflector_satin",
+    "cross": 24,
+    "under1mm": 41,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_nose_panel_49ff63",
+    "b": "shut_lines",
+    "cross": 176,
+    "under1mm": 374,
+    "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_quarter_l_ebc88d",
+    "b": "body_shell_quarter_l_f9a3f1",
+    "cross": 0,
+    "under1mm": 734,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_quarter_l_ebc88d",
+    "b": "underbody",
+    "cross": 54,
+    "under1mm": 0,
+    "reason": "axle tubes pass through the wheel wells into the hubs"
+   },
+   {
+    "a": "body_shell_quarter_l_f9a3f1",
+    "b": "body_shell_quarter_r_2c1841",
+    "cross": 0,
+    "under1mm": 88,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_quarter_l_f9a3f1",
+    "b": "body_shell_roof",
+    "cross": 0,
+    "under1mm": 1048,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_quarter_l_f9a3f1",
+    "b": "body_shell_tail_panel",
+    "cross": 0,
+    "under1mm": 204,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_quarter_l_f9a3f1",
+    "b": "lamp_side_bezel",
+    "cross": 126,
+    "under1mm": 40,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_quarter_l_f9a3f1",
+    "b": "lamp_side_bulb",
+    "cross": 22,
+    "under1mm": 36,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_quarter_l_f9a3f1",
+    "b": "lamp_side_reflector",
+    "cross": 0,
+    "under1mm": 36,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_quarter_l_f9a3f1",
+    "b": "shut_lines",
+    "cross": 841,
+    "under1mm": 2422,
+    "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_quarter_l_f9a3f1",
+    "b": "side_scoop_mouths",
+    "cross": 9,
+    "under1mm": 2,
+    "reason": "quarter scoops laid on the skin"
+   },
+   {
+    "a": "body_shell_quarter_l_f9a3f1",
+    "b": "side_scoops",
+    "cross": 76,
+    "under1mm": 58,
+    "reason": "quarter scoops set on the skin"
+   },
+   {
+    "a": "body_shell_quarter_l_f9a3f1",
+    "b": "spoiler_ducktail",
+    "cross": 73,
+    "under1mm": 66,
+    "reason": "deck spoiler on the deck lid"
+   },
+   {
+    "a": "body_shell_quarter_r_29d48a",
+    "b": "body_shell_quarter_r_2c1841",
+    "cross": 0,
+    "under1mm": 748,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_quarter_r_29d48a",
+    "b": "underbody",
+    "cross": 46,
+    "under1mm": 0,
+    "reason": "axle tubes pass through the wheel wells into the hubs"
+   },
+   {
+    "a": "body_shell_quarter_r_2c1841",
+    "b": "body_shell_roof",
+    "cross": 0,
+    "under1mm": 1059,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_quarter_r_2c1841",
+    "b": "body_shell_tail_panel",
+    "cross": 0,
+    "under1mm": 199,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_quarter_r_2c1841",
+    "b": "lamp_side_bezel",
+    "cross": 126,
+    "under1mm": 41,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_quarter_r_2c1841",
+    "b": "lamp_side_bulb",
+    "cross": 22,
+    "under1mm": 36,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_quarter_r_2c1841",
+    "b": "lamp_side_reflector",
+    "cross": 0,
+    "under1mm": 39,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_quarter_r_2c1841",
+    "b": "shut_lines",
+    "cross": 841,
+    "under1mm": 2432,
+    "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_quarter_r_2c1841",
+    "b": "side_scoop_mouths",
+    "cross": 11,
+    "under1mm": 2,
+    "reason": "quarter scoops laid on the skin"
+   },
+   {
+    "a": "body_shell_quarter_r_2c1841",
+    "b": "side_scoops",
+    "cross": 74,
+    "under1mm": 58,
+    "reason": "quarter scoops set on the skin"
+   },
+   {
+    "a": "body_shell_quarter_r_2c1841",
+    "b": "spoiler_ducktail",
+    "cross": 85,
+    "under1mm": 127,
+    "reason": "deck spoiler on the deck lid"
+   },
+   {
+    "a": "body_shell_roof",
+    "b": "drip_rails",
+    "cross": 592,
+    "under1mm": 2403,
+    "reason": "v7: roof drip rail along the roof edge"
+   },
+   {
+    "a": "body_shell_roof",
+    "b": "shut_lines",
+    "cross": 332,
+    "under1mm": 2156,
+    "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_roof",
+    "b": "window_reveal",
+    "cross": 4723,
+    "under1mm": 4520,
+    "reason": "v7: reveal moulding laps the painted edge of each window opening"
+   },
+   {
+    "a": "body_shell_tail_panel",
+    "b": "bumper_rear",
+    "cross": 360,
+    "under1mm": 99,
+    "reason": "bumper wraps and brackets meet the nose and tail faces"
+   },
+   {
+    "a": "body_shell_tail_panel",
+    "b": "lamp_tail_bezel",
+    "cross": 1083,
+    "under1mm": 80,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_tail_panel",
+    "b": "lamp_tail_bulb",
+    "cross": 0,
+    "under1mm": 12,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_tail_panel",
+    "b": "plate_pocket",
+    "cross": 59,
+    "under1mm": 21,
+    "reason": "black plate pocket set into the tail panel"
+   },
+   {
+    "a": "body_shell_tail_panel",
+    "b": "shut_lines",
+    "cross": 67,
+    "under1mm": 219,
+    "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_tail_panel",
+    "b": "spoiler_ducktail",
+    "cross": 319,
+    "under1mm": 258,
+    "reason": "deck spoiler on the deck lid"
+   },
+   {
+    "a": "bumper_brackets",
+    "b": "bumper_front",
+    "cross": 68,
+    "under1mm": 0,
+    "reason": "bumpers on their brackets; step plate on the rear bumper"
+   },
+   {
+    "a": "bumper_brackets",
+    "b": "bumper_rear",
+    "cross": 68,
+    "under1mm": 16,
+    "reason": "bumpers on their brackets; step plate on the rear bumper"
+   },
+   {
+    "a": "bumper_rear",
+    "b": "lamp_tail_bezel",
+    "cross": 24,
+    "under1mm": 9,
+    "reason": "lamps set into the bumper"
+   },
+   {
+    "a": "bumper_rear",
+    "b": "tail_panel",
+    "cross": 17,
+    "under1mm": 4,
+    "reason": "Boss 429 v5: the rear bumper tucks right under the black lamp panel, as on the car (rear photo)"
+   },
+   {
+    "a": "dash",
+    "b": "interior_tub",
+    "cross": 74,
+    "under1mm": 8,
+    "reason": "dash on the firewall"
+   },
+   {
+    "a": "dash",
+    "b": "steering",
+    "cross": 22,
+    "under1mm": 2,
+    "reason": "steering column into the dash"
+   },
+   {
+    "a": "front_black_cowl",
+    "b": "glass",
+    "cross": 22,
+    "under1mm": 54,
+    "reason": "cowl panel over the lower edge of the windshield"
+   },
+   {
+    "a": "front_black_cowl",
+    "b": "shut_lines",
+    "cross": 330,
+    "under1mm": 481,
+    "reason": "hood rear gap meets the cowl panel"
+   },
+   {
+    "a": "front_black_cowl",
+    "b": "window_reveal",
+    "cross": 340,
+    "under1mm": 263,
+    "reason": "v7: cowl panel over the lower windshield reveal moulding"
+   },
+   {
+    "a": "glass",
+    "b": "window_reveal",
+    "cross": 1139,
+    "under1mm": 1095,
+    "reason": "v7: reveal moulding next to the glass edge"
+   },
+   {
+    "a": "glass",
+    "b": "window_trim",
+    "cross": 0,
+    "under1mm": 12,
+    "reason": "glass laid on its black surround"
+   },
+   {
+    "a": "grille",
+    "b": "lamp_head_bucket",
+    "cross": 24,
+    "under1mm": 12,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "grille_bars",
+    "b": "lamp_head",
+    "cross": 52,
+    "under1mm": 18,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "grille_bars",
+    "b": "lamp_head_bezel",
+    "cross": 162,
+    "under1mm": 60,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "grille_bars",
+    "b": "lamp_head_bucket",
+    "cross": 68,
+    "under1mm": 4,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "grille_bars",
+    "b": "lamp_head_reflector_satin",
+    "cross": 48,
+    "under1mm": 16,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "interior_tub",
+    "b": "seats",
+    "cross": 90,
+    "under1mm": 111,
+    "reason": "seats bolted to the floor"
+   },
+   {
+    "a": "interior_tub",
+    "b": "shut_lines",
+    "cross": 0,
+    "under1mm": 6,
+    "reason": "Boss 429 v5: the door rear gap runs past the quarter trim panel inside the lowered belt"
+   },
+   {
+    "a": "lamp_head",
+    "b": "lamp_head_bezel",
+    "cross": 0,
+    "under1mm": 384,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_head_bezel",
+    "b": "lamp_head_bucket",
+    "cross": 560,
+    "under1mm": 768,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_reverse",
+    "b": "lamp_tail_bezel",
+    "cross": 0,
+    "under1mm": 8,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_reverse_bulb",
+    "b": "lamp_reverse_reflector",
+    "cross": 64,
+    "under1mm": 36,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_reverse_bulb",
+    "b": "tail_panel",
+    "cross": 16,
+    "under1mm": 64,
+    "reason": "tail and reverse lamps set into the black tail panel inside the shared chrome surround"
+   },
+   {
+    "a": "lamp_reverse_reflector",
+    "b": "tail_panel",
+    "cross": 0,
+    "under1mm": 130,
+    "reason": "tail and reverse lamps set into the black tail panel inside the shared chrome surround"
+   },
+   {
+    "a": "lamp_side_amber",
+    "b": "lamp_side_bezel",
+    "cross": 0,
+    "under1mm": 108,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_side_amber",
+    "b": "lamp_side_bulb",
+    "cross": 88,
+    "under1mm": 72,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_side_bezel",
+    "b": "lamp_side_red",
+    "cross": 0,
+    "under1mm": 108,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_side_bulb",
+    "b": "lamp_side_red",
+    "cross": 88,
+    "under1mm": 72,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_side_bulb",
+    "b": "lamp_side_reflector",
+    "cross": 128,
+    "under1mm": 72,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_tail",
+    "b": "lamp_tail_bezel",
+    "cross": 0,
+    "under1mm": 332,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_tail_bezel",
+    "b": "tail_panel",
+    "cross": 232,
+    "under1mm": 96,
+    "reason": "tail and reverse lamps set into the black tail panel inside the shared chrome surround"
+   },
+   {
+    "a": "lamp_tail_bulb",
+    "b": "lamp_tail_reflector",
+    "cross": 216,
+    "under1mm": 72,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_tail_bulb",
+    "b": "tail_panel",
+    "cross": 121,
+    "under1mm": 0,
+    "reason": "tail and reverse lamps set into the black tail panel inside the shared chrome surround"
+   },
+   {
+    "a": "lamp_tail_reflector",
+    "b": "tail_panel",
+    "cross": 0,
+    "under1mm": 325,
+    "reason": "tail and reverse lamps set into the black tail panel inside the shared chrome surround"
+   },
+   {
+    "a": "shut_lines",
+    "b": "spoiler_ducktail",
+    "cross": 80,
+    "under1mm": 178,
+    "reason": "deck lid shut line runs under the ducktail"
+   },
+   {
+    "a": "wheel_front_l_495178",
+    "b": "wheel_front_l_846699",
+    "cross": 238,
+    "under1mm": 280,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_l_495178",
+    "b": "wheel_front_l_bb8f96",
+    "cross": 64,
+    "under1mm": 13,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_l_578000",
+    "b": "wheel_front_l_846699",
+    "cross": 100,
+    "under1mm": 271,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_l_578000",
+    "b": "wheel_front_l_bb8f96",
+    "cross": 27,
+    "under1mm": 8,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_l_578000",
+    "b": "wheel_front_l_eb71f7",
+    "cross": 98,
+    "under1mm": 22,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_l_846699",
+    "b": "wheel_front_l_bb8f96",
+    "cross": 64,
+    "under1mm": 34,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_r_170043",
+    "b": "wheel_front_r_35af97",
+    "cross": 64,
+    "under1mm": 13,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_r_170043",
+    "b": "wheel_front_r_ef31ba",
+    "cross": 236,
+    "under1mm": 280,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_r_2bb111",
+    "b": "wheel_front_r_8208e6",
+    "cross": 98,
+    "under1mm": 22,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_r_35af97",
+    "b": "wheel_front_r_8208e6",
+    "cross": 30,
+    "under1mm": 14,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_r_35af97",
+    "b": "wheel_front_r_ef31ba",
+    "cross": 62,
+    "under1mm": 34,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_r_8208e6",
+    "b": "wheel_front_r_ef31ba",
+    "cross": 100,
+    "under1mm": 271,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_l_2b9fe1",
+    "b": "wheel_rear_l_683e1e",
+    "cross": 27,
+    "under1mm": 8,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_l_2b9fe1",
+    "b": "wheel_rear_l_8c0710",
+    "cross": 64,
+    "under1mm": 34,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_l_2b9fe1",
+    "b": "wheel_rear_l_c0e34d",
+    "cross": 64,
+    "under1mm": 13,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_l_48d1ee",
+    "b": "wheel_rear_l_683e1e",
+    "cross": 98,
+    "under1mm": 22,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_l_683e1e",
+    "b": "wheel_rear_l_8c0710",
+    "cross": 100,
+    "under1mm": 271,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_l_8c0710",
+    "b": "wheel_rear_l_c0e34d",
+    "cross": 238,
+    "under1mm": 280,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_r_7d9138",
+    "b": "wheel_rear_r_909b57",
+    "cross": 98,
+    "under1mm": 22,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_r_909b57",
+    "b": "wheel_rear_r_a91f57",
+    "cross": 100,
+    "under1mm": 271,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_r_909b57",
+    "b": "wheel_rear_r_c14b4e",
+    "cross": 30,
+    "under1mm": 14,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_r_a91f57",
+    "b": "wheel_rear_r_ac5489",
+    "cross": 236,
+    "under1mm": 280,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_r_a91f57",
+    "b": "wheel_rear_r_c14b4e",
+    "cross": 62,
+    "under1mm": 34,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_r_ac5489",
+    "b": "wheel_rear_r_c14b4e",
+    "cross": 64,
+    "under1mm": 13,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "window_reveal",
+    "b": "window_trim",
+    "cross": 2604,
+    "under1mm": 1433,
+    "reason": "v7: bright reveal moulding seated on the outer edge of the black window surround"
+   }
+  ]
+ },
+ "orphan": {
+  "status": "PASS",
+  "orphans": 0,
+  "approved_small_pieces": 59,
+  "failures": []
+ },
+ "all": "FAIL"
+}
