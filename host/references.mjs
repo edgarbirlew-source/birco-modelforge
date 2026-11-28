@@ -42,6 +42,22 @@ export const VIEW_WORDS = {
   right: 'Straight SIDE view of the same subject: it faces the RIGHT edge of the picture (its front points right).',
 };
 
+// Why a provider refused, in plain words, from its error body (never includes the key). 429 means either a short-term
+// rate limit (worth one retry) or a used-up quota/billing limit (not worth retrying; move to the next provider).
+async function refusal(r, who) {
+  let body = null; try { body = await r.json(); } catch {}
+  const er = body?.error || {}, code = String(er.code || ''), st = String(er.status || er.type || ''), msg = String(er.message || '').slice(0, 300);
+  const quota = /insufficient_quota|billing|quota|limit: 0|exceeded your current/i.test(code + ' ' + st + ' ' + msg);
+  const plain = r.status === 429 ? (quota ? 'its quota or billing limit is used up' : 'it is busy (rate limit)')
+    : r.status === 401 || r.status === 403 ? 'the key was refused' : r.status === 400 ? 'it rejected the request' : `error ${r.status}`;
+  const wait = Math.min(20, +(r.headers.get('retry-after') || 0) || (/retry in ([\d.]+)s/i.exec(msg)?.[1] | 0) || 8);
+  return Object.assign(new Error(who + ' image'), { status: r.status, who, plain, quota, wait, detail: `${who} ${r.status} ${st || code}`.trim() + (msg ? ': ' + msg.replace(/\s+/g, ' ') : '') });
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function withRetry(f) { // one retry for a short-term rate limit
+  try { return await f(); } catch (e) { if (e?.status !== 429 || e.quota) throw e; await sleep(e.wait * 1000); return f(); }
+}
+
 async function geminiImage(text, ref) {
   const key = process.env.GEMINI_API_KEY; if (!key) return null;
   const model = process.env.MF_GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image';
@@ -49,7 +65,7 @@ async function geminiImage(text, ref) {
   const r = await fetch(`${GEM()}/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(120_000),
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { responseModalities: ['IMAGE'] } }) });
-  if (!r.ok) throw Object.assign(new Error('gemini image'), { status: r.status });
+  if (!r.ok) throw await refusal(r, 'Gemini');
   const j = await r.json(); const p = (j.candidates?.[0]?.content?.parts || []).find(p => p.inlineData || p.inline_data);
   const d = p?.inlineData || p?.inline_data; if (!d?.data) throw Object.assign(new Error('gemini gave no picture'), { status: 'empty' });
   return { buf: Buffer.from(d.data, 'base64'), mime: d.mimeType || d.mime_type || 'image/png', by: 'Gemini' };
@@ -63,14 +79,16 @@ async function openaiImage(text, ref) {
     r = await fetch(`${OAI()}/v1/images/edits`, { method: 'POST', signal: AbortSignal.timeout(180_000), headers: H, body: f }); }
   else r = await fetch(`${OAI()}/v1/images/generations`, { method: 'POST', signal: AbortSignal.timeout(180_000), headers: { ...H, 'Content-Type': 'application/json' },
     body: JSON.stringify({ model, prompt: text, size: '1024x1024', quality: 'medium', n: 1 }) });
-  if (!r.ok) throw Object.assign(new Error('openai image'), { status: r.status });
+  if (!r.ok) throw await refusal(r, 'OpenAI');
   const j = await r.json(); const b = j.data?.[0]?.b64_json; if (!b) throw Object.assign(new Error('openai gave no picture'), { status: 'empty' });
   return { buf: Buffer.from(b, 'base64'), mime: 'image/png', by: 'OpenAI' };
 }
 async function draw(text, ref, prefer) {
-  const order = prefer === 'OpenAI' ? [openaiImage, geminiImage] : [geminiImage, openaiImage]; let last = null;
-  for (const f of order) { try { const r = await f(text, ref); if (r) return r; } catch (e) { last = e; console.log('mf-refs draw failed: ' + String(e?.status || e?.name || 'error')); } }
-  if (last) throw last; return null;
+  const order = prefer === 'OpenAI' ? [openaiImage, geminiImage] : [geminiImage, openaiImage]; const fails = [];
+  for (const f of order) { try { const r = await withRetry(() => f(text, ref)); if (r) return r; }
+    catch (e) { fails.push(e); console.log('mf-refs draw failed: ' + String(e?.detail || e?.status || e?.name || 'error')); } }
+  if (fails.length) { const e = fails[fails.length - 1]; e.why = fails.map(x => x.who ? `${x.who}: ${x.plain}` : String(x?.status || x?.name || 'error')).join('; '); throw e; }
+  return null;
 }
 export const canDraw = () => !!(process.env.GEMINI_API_KEY || process.env.OPENAI_API_KEY);
 

@@ -258,7 +258,7 @@ async function wordsJob(job) {
     console.log('mf-build ' + JSON.stringify({ id: job.id, name: job.name, kind: job.kind, from: 'words', drawn: refs.views.length, views: views ? Object.keys(views) : null, dispatched: started }));
   } catch (e) {
     job.status = 'failed'; job.finished = now();
-    job.error = e?.status === 'nokey' ? 'Building from words needs a Gemini or OpenAI key on the server.' : `Could not draw the reference views (${String(e?.status || e?.name || 'error')}). Nothing was built; you can try again or add photos.`;
+    job.error = e?.status === 'nokey' ? 'Building from words needs a Gemini or OpenAI key on the server.' : `Could not draw the reference views (${e?.why || String(e?.status || e?.name || 'error')}). Nothing was built and nothing was charged; you can try again or add photos.`;
     job.log.push({ at: now(), text: job.error }); await saveJob(job).catch(() => {});
     console.log('mf-build words failed ' + JSON.stringify({ id: job.id, why: String(e?.status || e?.name || 'error') }));
   }
