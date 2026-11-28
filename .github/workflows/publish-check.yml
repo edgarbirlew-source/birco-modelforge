@@ -43,7 +43,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - run: npm ci --no-audit --no-fund   # @anthropic-ai/sdk (reads the Uploads screen instruction)
+        working-directory: host
       - run: node test.mjs
+        working-directory: host
+      - run: node test-builds.mjs   # Uploads screen builds: instruction reading (word reader + Claude against a fake API), queue, builder inbox, result, retry, real-size scaling
         working-directory: host
       - run: node test-connect.mjs   # BIRCO-APPLINK-HUB v1 + BIRCO-ASK v1 (Connect, ask API, company A vs B)
         working-directory: host
