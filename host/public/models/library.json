@@ -787,37 +787,37 @@
   },
   {
    "id": "ccc_supercar",
-   "title": "Supercar v17",
+   "title": "Supercar v18",
    "date": "2026-11-28",
-   "glb": "data/ccc_supercar_v17.glb",
-   "sha256": "373b6fce1dd863b6b40287decdd9dfc00f2de6f2100ab8801871fe11df7533c1",
-   "thumb": "img/ccc_supercar_v17.jpg",
+   "glb": "data/ccc_supercar_v18.glb",
+   "sha256": "dd48c51cc32b750bb450254d9654b53d09cdde8c0018f58422a37dcb3ee3fc95",
+   "thumb": "img/ccc_supercar_v18.jpg",
    "photos": [
-    "img/ccc_supercar_v17.jpg",
-    "img/ccc_supercar_v17_views.jpg",
-    "img/ccc_supercar_v17_before_after.jpg"
+    "img/ccc_supercar_v18.jpg",
+    "img/ccc_supercar_v18_views.jpg",
+    "img/ccc_supercar_v18_before_after.jpg"
    ],
-   "summary": "The same supercar with its body skin rebuilt from 457 traced cross-sections of the original: doors, rear quarters, roof, engine cover, rear deck and hood are smoothed only along the car's own lines, so ripples are gone while creases stay. Full detail 1.57 million triangles; game copy 195k. Nose, tail panel and lamp, grille and vent edges are still the v16 surfaces (next step). Before/after in the photos.",
-   "source": "recon/supercar_clean/v17 (sect.py, field.py, proj19.py) on the v16 shell, then the v16 build (build16.py, BODY_DEC=1.0 viewer, 0.055 game). Evidence: evidence/supercar_v17.",
+   "summary": "The same supercar with the rough spots from v16/v17 rebuilt as clean surfaces and parts: a crisp side intake with no dent in the door, a smooth nose with clean fascia openings and new headlamp units, a smooth rear with new tail lamp units and one clean dark rear panel, clean engine cover side channels and deck lip with straight louvres, clean rear and front bumper corners with one crisp bottom edge, and a smoother door top under the mirror. Full detail 1.51 million triangles; game copy 195k. Before/after close-ups in the photos.",
+   "source": "recon/supercar_clean/v18 (side intake, nose, tail, engine cover channels, deck lip, corners, mirror patch) on the v17 shell, then the v16 build with the v18 switches (BODY_DEC=1.0 viewer, 0.055 game). Evidence: evidence/supercar_v18.",
    "checks": [
     [
-     "Same car: outline vs the original game car 99.1% top, 98.2% side, 98.0% front",
+     "Same car: outline vs the original game car 98.4% top, 97.7% side, 97.9% front",
      true
     ],
     [
-     "Shape before finish: zebra-stripe before/after v16 vs v17 (in the photos)",
+     "Close-ups before/after v17 vs v18 at every spot Edgar flagged (in the photos)",
      true
     ],
     [
-     "Full detail: 1.57M triangles in the viewer (viewer-car limit 2M triangles / 40 MB)",
+     "Full detail: 1.51M triangles in the viewer (viewer-car limit 2M triangles / 40 MB)",
      true
     ],
     [
-     "Game copy under 200k triangles (195,319, data/ccc_supercar_v17_game.glb)",
+     "Game copy under 200k triangles (194,564, data/ccc_supercar_v18_game.glb)",
      true
     ],
     [
-     "Owner look review on v17",
+     "Owner look review on v18",
      null
     ],
     [
@@ -828,7 +828,7 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/ccc_supercar_v17_game.glb"
+   "game_glb": "data/ccc_supercar_v18_game.glb"
   },
   {
    "id": "ccc_hotrod",

@@ -1088,6 +1088,15 @@
    "from": "Models",
    "why": "Replaced by v3 on 2026-11-28: Edgar asked for the face to be cleaned up to the bison's standard (mouth, eyes, nostrils, antlers) and for the animals to be rigged. Kept for rollback.",
    "glb": "/models/data/elk_v2.glb"
+  },
+  {
+   "id": "ccc_supercar_v17",
+   "title": "Supercar v17",
+   "note": "v16 shell re-skinned from traced cross-sections, smoothed along the car's lines, recon/supercar_clean/v17 (PR #302)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-28 by v18: clean parts at the nose, fascia, headlamps, side intakes, tail, engine cover, corners and under the mirror (Edgar on v16: \"Needs to be cleaner. Sharper.\"). Kept as a rollback.",
+   "glb": "/models/data/ccc_supercar_v17.glb"
   }
  ]
 }
