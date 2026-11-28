@@ -682,7 +682,7 @@ document.getElementById('openfile').onclick=()=>document.getElementById('openfil
 document.getElementById('openfile-in').onchange=async e=>{const f=e.target.files[0];if(!f)return;const v='local:'+f.name;URLS[v]=URL.createObjectURL(f);LABELS[v]=f.name+' (this device only)';GENERATED[v]={id:null,title:LABELS[v],category:'characters'};await addLibrary();picker.value=v;load(v);};
 size();await addLibrary();
 const _up=new URLSearchParams(location.search).get('upload');
-const REPLACED={'lib:cohen_avatar_v3':'lib:cohen_avatar_v5','lib:cohen_avatar_v4':'lib:cohen_avatar_v5'};   /* old links to an archived version open the newest one */
+const REPLACED={'lib:cohen_avatar_v3':'lib:cohen_avatar_v6','lib:cohen_avatar_v4':'lib:cohen_avatar_v6','lib:cohen_avatar_v5':'lib:cohen_avatar_v6'};   /* old links to an archived version open the newest one */
 const _req=new URLSearchParams(location.search).get('model'),requested=REPLACED[_req]||_req||(_up?'upload:'+_up:null);
 if(requested&&Object.hasOwn(vehiclePage,requested)){location.replace('/workbench/gt40.html?model='+vehiclePage[requested]);}
 else {
