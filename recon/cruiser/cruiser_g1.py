@@ -5,7 +5,7 @@
 # Identity kept from the game's current car (host/public/models/data/ccc_chevy.glb, the cleaned AI scan, 2026-11-24): same size,
 # wheel centres and wheel size, turquoise paint (the file's paintHue 180), pillarless hardtop with one long door a side, hooded
 # round headlamps in the fender ends, a wide oval grille with a round centre boss, a chrome bumper with two bullet guards and the
-# plate in the middle, a chrome side spear from headlamp to tail and a silver wedge on each rear quarter, fender skirts on the rear
+# plate in the middle, a chrome side spear from headlamp to tail and a dark flash on each rear quarter, fender skirts on the rear
 # wheels, whitewall tyres on chrome full covers, fender-top mirrors. No maker badges or names.
 # Crisp lines (Edgar 2026-11-26): a sharp belt crease the length of the car, tight roof edge and end turn-overs, flat slab sides.
 # Realism (VG19-22): round headlamps and park lamps built as lamp assemblies (lampkit), a recessed grille, clear-coated paint,
@@ -56,33 +56,32 @@ S = dict(
     arch_r=0.43, skirt_z=0.43,                                # rear arches skirted down to just over the wheel centre
     # centre top of the lower body: hood and fenders, cowl, belt under the greenhouse, deck
     ZT=[(2.39, 0.90), (2.36, 0.985), (2.33, 1.04), (2.28, 1.075), (2.20, 1.10), (2.00, 1.125), (1.60, 1.145), (1.20, 1.16),
-        (0.80, 1.168), (0.00, 1.17), (-0.80, 1.165), (-1.40, 1.145), (-1.90, 1.12), (-2.20, 1.105), (-2.33, 1.09), (-2.38, 1.06),
+        (0.80, 1.155), (0.00, 1.15), (-0.80, 1.148), (-1.40, 1.145), (-1.90, 1.12), (-2.20, 1.105), (-2.33, 1.09), (-2.38, 1.06),
         (-2.41, 0.99)],
     ZB=[(2.39, 0.44), (2.36, 0.40), (2.28, 0.33), (2.10, 0.28), (1.60, 0.24), (1.00, 0.222), (-0.80, 0.222), (-1.60, 0.245),
         (-2.00, 0.30), (-2.25, 0.36), (-2.38, 0.40), (-2.41, 0.43)],
     HW=[(2.39, 0.90), (2.36, 0.935), (2.33, 0.962), (2.28, 0.985), (2.18, 1.003), (2.00, 1.012), (1.50, 1.018), (0.00, 1.02),
         (-1.50, 1.018), (-2.00, 1.012), (-2.20, 1.004), (-2.30, 0.99), (-2.36, 0.965), (-2.41, 0.93)],
-    # greenhouse height above the belt: windshield from the cowl (1.13) up to the roof, a long flat hardtop roof, the backlight
-    # sloping down to the deck at -1.86 (the game car's roof line: top 1.687 at y -0.1)
-    HC=[(1.30, 0.0), (1.13, 0.0), (1.10, 0.004), (1.07, 0.027), (1.02, 0.081), (0.94, 0.171), (0.86, 0.257), (0.78, 0.333), (0.70, 0.4),
-        (0.62, 0.446), (0.54, 0.473), (0.44, 0.487), (0.20, 0.494), (-0.20, 0.495), (-0.60, 0.491), (-0.82, 0.481), (-0.98, 0.457),
-        (-1.12, 0.409), (-1.28, 0.338), (-1.44, 0.257), (-1.60, 0.171), (-1.72, 0.1), (-1.80, 0.048), (-1.85, 0.011), (-1.88, 0.0),
-        (-2.00, 0.0)],
-    gh_inset=0.19, tumble=0.11, roof_full=0.495,
+    # greenhouse height above the belt, measured off the game car (v3): windshield from the cowl (1.13) up to the roof, a roof
+    # level from 0.55 to -1.1, then a steep notchback backlight down to the deck at -1.70 (long trunk behind it)
+    HC=[(1.30, 0.0), (1.13, 0.0), (1.10, 0.004), (1.07, 0.027), (1.02, 0.081), (0.94, 0.15), (0.85, 0.235), (0.75, 0.35), (0.68, 0.42),
+        (0.60, 0.47), (0.50, 0.50), (0.35, 0.513), (0.00, 0.515), (-0.60, 0.513), (-0.90, 0.505), (-1.05, 0.49), (-1.15, 0.455),
+        (-1.25, 0.40), (-1.35, 0.30), (-1.45, 0.20), (-1.55, 0.10), (-1.62, 0.045), (-1.67, 0.012), (-1.70, 0.0), (-1.85, 0.0)],
+    gh_inset=0.19, tumble=0.15, roof_full=0.515,
     NT=12.0, NB=11.0, ZC=0.55,
     crease_z=1.035, crease_h=0.005, crease_w=0.035, crease_tuck=9.0, crease_d=0.016,
-    end_r=0.028, end_r_back=0.028, roof_edge=0.018, shoulder_a=0.035,
+    end_r=0.028, end_r_back=0.028, roof_edge=0.05, shoulder_a=0.035,
     door_y=(1.06, -0.12), hood_x=0.56, hood_y=(1.16, 2.33), hood_front_z=0.895,
-    deck=(-1.93, -2.36, 0.66), deck_z=0.965,
+    deck=(-1.76, -2.36, 0.66), deck_z=0.965,
     spear_z=0.875,
-    ridge_x=(0.66, 0.86), dip_front=0.055, dip_rear=0.045,     # hood / deck below the fender ridges
+    ridge_x=(0.66, 0.86), dip_front=0.015, dip_rear=0.045,     # hood / deck below the fender ridges
     paint=(52, 176, 172),        # the game car's turquoise (paintHue 180); the paint shop and Workbench picker recolour paint_body
 )
 if '--spec' in ARGS: S.update(json.load(open(ARGS[ARGS.index('--spec') + 1])))
 
 G.reset(); SC = G.SC
 mat('paint_body', S['paint'], 0.35, 0.22, coat=1.0)
-mat('paint_livery_silver', (196, 200, 204), 0.6, 0.3, coat=1.0)      # rear quarter wedge inserts: livery paint, recolours leave them silver
+mat('paint_livery_dark', (46, 48, 50), 0.3, 0.3, coat=1.0)          # rear quarter flash: livery paint, recolours leave it dark
 mat('glass', (60, 70, 76), 0.0, 0.05)
 mat('trim_surround_black', (42, 42, 44), 0.0, 0.45)
 mat('satin_black', (44, 44, 46), 0.0, 0.6)
@@ -530,9 +529,9 @@ def build_mirrors():
     for s in (1, -1):
         x0, y0 = s * 0.90, Y_WS0 + 0.10
         p, n = hit((x0, y0, 3.0), (0, 0, -1))
-        foot = lathe([(0.0, -0.013), (0.044, -0.013), (0.042, 0.004), (0.030, 0.014), (0.014, 0.03), (0.0, 0.032)], 20, 'z'); Vf = np.asarray(foot[0], float).copy(); Vf[:, 2] -= (n[0] * Vf[:, 0] + n[1] * Vf[:, 1]) / max(n[2], 0.3); foot = (Vf + p, foot[1])   # broad flared base, sheared onto the fender's slope
-        hc_ = p + [s * 0.05, -0.01, 0.16]
-        stalk = tube([p + [0, 0, 0.02], p + [s * 0.02, 0, 0.08], hc_ + [-s * 0.02, 0.01, -0.03]], 0.008, 10)
+        foot = lathe([(0.0, -0.013), (0.05, -0.013), (0.047, 0.004), (0.030, 0.014), (0.014, 0.03), (0.0, 0.032)], 20, 'z'); Vf = np.asarray(foot[0], float).copy(); Vf[:, 2] -= (n[0] * Vf[:, 0] + n[1] * Vf[:, 1]) / max(n[2], 0.3); foot = (Vf + p, foot[1])   # broad flared base, sheared onto the fender's slope
+        hc_ = p + [s * 0.03, -0.01, 0.095]
+        stalk = tube([p + [0, 0, 0.02], p + [s * 0.015, 0, 0.05], hc_ + [-s * 0.02, 0.01, -0.03]], 0.008, 10)
         V, F = lathe([(0.0, 0.03), (0.04, 0.028), (0.058, 0.018), (0.064, 0.0), (0.064, -0.006), (0.0, -0.006)], 24, 'y')
         head = (np.asarray(V) + hc_ + [0, -0.012, 0], F)                 # domed back to the wind, flat face to the driver
         V, F = lathe([(0.0, 0.0), (0.058, 0.0), (0.058, -0.003), (0.0, -0.003)], 24, 'y')
@@ -554,7 +553,7 @@ def build_front():
     out = {}
     LKH = {'lamp_drive_housing': 'lamp_head_bucket', 'lamp_drive_rim': 'lamp_head_bezel', 'lamp_drive_reflector': 'lamp_head_reflector',
            'lamp_drive_bulb': 'lamp_head_bulb', 'lamp_drive': 'lamp_head'}
-    R, hx, hz = 0.088, 0.735, 0.85
+    R, hx, hz = 0.085, 0.80, 0.94
     pods = []
     for s in (1, -1):
         # painted headlamp nacelle: the fender end standing 9 cm proud of the grille face round the lamp (the hooded '50s
@@ -576,12 +575,12 @@ def build_front():
         for rr, dy in ((R + 0.012, -0.002), (R + 0.03, -0.002), (R + 0.03, 0.012), (R + 0.02, 0.018), (R + 0.012, 0.012)):
             rings.append(np.array([(s * hx + rr * math.cos(aa), y1 + dy + max(0.0, math.sin(aa)) ** 1.5 * 0.035, hz + rr * math.sin(aa)) for aa in a2]))
         out.setdefault('lamp_head_bezel', []).append(loft(rings))
-        kit_on_face(LK.turn_lamp(0.085, 0.05, r=0.022, stand=0.044, q=Q), s * 0.735, 0.66, out)
+        kit_on_face(LK.turn_lamp(0.085, 0.05, r=0.022, stand=0.044, q=Q), s * 0.83, 0.665, out)
     out['body_headlamp_pods'] = pods
-    kit_on_face(LK.egg_crate_grille(1.08, 0.20, 0.07, 0.026, rows=2, cols=9, depth=0.07, bar=0.014, recess=0.02, q=Q), 0.0, 0.725, out)
+    kit_on_face(LK.egg_crate_grille(1.42, 0.26, 0.07, 0.026, rows=2, cols=13, depth=0.07, bar=0.014, recess=0.02, q=Q), 0.0, 0.665, out)
     # round chrome centre boss on the grille's centre bar
     V, F = lathe([(0.0, 0.09), (0.03, 0.088), (0.055, 0.08), (0.068, 0.068), (0.07, 0.05), (0.05, 0.05), (0.05, 0.04), (0.0, 0.04)], 32 if Q >= 0.8 else 20, 'y')
-    kit_on_face({'grille_boss': [(V, F)]}, 0.0, 0.725, out)
+    kit_on_face({'grille_boss': [(V, F)]}, 0.0, 0.665, out)
     return out
 
 
@@ -593,8 +592,8 @@ def bumper(half_w, face_h, wrap, wrap_r, depth, rear=False):
 
 def build_bumpers():
     """big chrome bumpers wrapping round the corners; two bullet guards and the plate in the middle at the front; brackets"""
-    yF = S['nose'] + 0.09; zF = 0.49
-    fb = bumper(0.98, 0.19, 0.28, 0.13, 0.085); fb = (fb[0] + [0, yF, zF], fb[1])
+    yF = S['nose'] + 0.09; zF = 0.44
+    fb = bumper(0.98, 0.22, 0.28, 0.13, 0.085); fb = (fb[0] + [0, yF, zF], fb[1])
     guards = []
     for x in (-0.40, 0.40):
         V, F = lathe([(0.0, 0.0), (0.045, 0.0), (0.05, 0.02), (0.047, 0.045), (0.036, 0.062), (0.018, 0.072), (0.0, 0.075)], 24 if Q >= 0.8 else 16, 'y')
@@ -632,7 +631,7 @@ def build_rear():
 
 def build_spears():
     """chrome side spear from behind the headlamp to the tail, and the rear quarter wedge: an upper spear along the belt and a
-    lower one dropping to the tail lamp, the wedge between them filled with a silver insert (livery paint)"""
+    lower one dropping to the tail lamp, the wedge between them filled with a dark insert (livery paint)"""
     sp, wedge = [], []; off = 0.004
     ys = np.linspace(S['nose'] - 0.08, S['tail'] + 0.06, max(40, int(160 * Q)))
     for s in (1, -1):
@@ -643,8 +642,8 @@ def build_spears():
         sp.append(tube(np.array(path), np.linspace(0.006, 0.0075, len(path)), 8 if Q >= 0.8 else 6, cap=True))
         y0 = S['door_y'][1] - 0.04; y1 = S['tail'] + 0.10
         yw = np.linspace(y0, y1, max(24, int(70 * Q)))
-        zt = lambda y: S['crease_z'] - 0.022
-        zb = lambda y: S['crease_z'] - 0.022 - 0.13 * ((y0 - y) / (y0 - y1)) ** 0.8
+        zt = lambda y: S['crease_z'] - 0.014
+        zb = lambda y: S['crease_z'] - 0.030 - 0.12 * ((y0 - y) / (y0 - y1)) ** 0.8
         up, lo = [], []
         for y in yw:
             q, n = hit((3.0 * s, y, zt(y)), (-s, 0, 0)); up.append(q + n * off)
@@ -892,7 +891,7 @@ for k, vfs in tl.items(): add(k, merge(*vfs), KIT_MAT[k], body)
 add('plate_pocket', merge(*pl['plate_pocket']), 'mech_plate_pocket', body); add('plate', merge(*pl['plate']), 'plate_number', body)
 add('deck_handle', merge(*hd['deck_handle']), 'chrome', body); add('exhaust', ex, 'chrome', body)
 sp, wedge = build_spears()
-add('side_trim', sp, 'chrome', body); add('livery_quarter_insert', wedge, 'paint_livery_silver', body)
+add('side_trim', sp, 'chrome', body); add('livery_quarter_insert', wedge, 'paint_livery_dark', body)
 add('hood_windsplits', build_hood_trim(), 'chrome', body)
 it, seat, carp, headl, swh = build_interior()
 cab = bpy.data.objects.new('interior', None); G.COLL.objects.link(cab); cab.parent = body
@@ -914,7 +913,7 @@ _m = bmesh.new(); _m.from_mesh(shell.data)            # arch-cut slivers that su
 bmesh.ops.remove_doubles(_m, verts=_m.verts[:], dist=2e-4); bmesh.ops.dissolve_degenerate(_m, dist=2e-4, edges=_m.edges[:])
 bmesh.ops.triangulate(_m, faces=_m.faces[:])
 _m.faces.ensure_lookup_table()
-_k = [f for f in _m.faces if f.calc_area() < 1e-6 or (f.calc_area() < 1e-4 and any(len(e.link_faces) > 2 for e in f.edges))]   # 3-face edges
+_k = [f for f in _m.faces if f.calc_area() < 1e-6 or (f.calc_area() < 1e-5 and f.calc_center_median().z < 0.40) or (f.calc_area() < 1e-4 and any(len(e.link_faces) > 2 for e in f.edges))]   # 3-face edges
 if _k: bmesh.ops.delete(_m, geom=_k, context='FACES')
 bmesh.ops.delete(_m, geom=[v for v in _m.verts if not v.link_faces], context='VERTS')
 _m.to_mesh(shell.data); _m.free(); shell.data.update(); G.drop_loose(shell)
@@ -936,3 +935,38 @@ bpy.ops.wm.save_as_mainfile(filepath=OUT.replace('.glb', '.blend'))
 for o in SC.objects: o.select_set(True)
 bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', export_yup=True, export_apply=True, export_normals=True, export_extras=True,
                           export_materials='EXPORT', export_vertex_color='ACTIVE', export_all_vertex_colors=False)
+
+# orphan clean-up as the gate sees it: weld the exported shell, split into connected pieces and delete any piece under 50 cm2 from the
+# Blender shell (boolean slivers can join the skin in Blender yet fall apart after export), then export again
+import trimesh
+for _pass in range(3):
+    _sc = trimesh.load(OUT, force='scene'); _bad = []
+    for _nm, _g in _sc.geometry.items():
+        if not _nm.startswith('body_shell'): continue
+        _T = _sc.graph.get(_sc.graph.geometry_nodes[_nm][0])[0]
+        _m = trimesh.Trimesh(trimesh.transform_points(_g.vertices, _T), _g.faces, process=False); _m.merge_vertices(digits_vertex=6)
+        for _c in _m.split(only_watertight=False):
+            if _c.area < 0.005: _bad += [tuple(p) for p in _c.triangles_center]
+    if not _bad: break
+    _B = np.array(_bad); _B = np.c_[_B[:, 0], -_B[:, 2], _B[:, 1]]          # glTF y-up back to Blender z-up
+    _bm = bmesh.new(); _bm.from_mesh(shell.data); _bm.faces.ensure_lookup_table()
+    _ctr = np.array([tuple(shell.matrix_world @ f.calc_center_median()) for f in _bm.faces])
+    from scipy.spatial import cKDTree
+    _d, _i = cKDTree(_ctr).query(_B)
+    _kill = list({int(i) for d, i in zip(_d, _i) if d < 2e-3})
+    # first try to stitch the sliver back on (weld its corners to skin vertices within 1.5 mm); delete only what stays loose
+    _vs = {v for i in _kill for v in _bm.faces[i].verts}
+    _P = np.array([tuple(v.co) for v in _vs]); _all = list(_bm.verts); _A = np.array([tuple(v.co) for v in _all])
+    _near = {_all[j] for js in cKDTree(_A).query_ball_point(_P, 0.0015) for j in js}
+    bmesh.ops.remove_doubles(_bm, verts=list(_vs | _near), dist=0.0015)
+    bmesh.ops.dissolve_degenerate(_bm, dist=1e-5, edges=_bm.edges[:])
+    _bm.faces.ensure_lookup_table()
+    print('ORPHAN_FIX pass', _pass, 'pieces faces', len(_bad), 'welded near', len(_near))
+    if _pass == 2:
+        _ctr = np.array([tuple(shell.matrix_world @ f.calc_center_median()) for f in _bm.faces]); _d, _i = cKDTree(_ctr).query(_B)
+        bmesh.ops.delete(_bm, geom=[_bm.faces[int(i)] for d, i in zip(_d, _i) if d < 2e-3], context='FACES')
+    bmesh.ops.delete(_bm, geom=[v for v in _bm.verts if not v.link_faces], context='VERTS')
+    _bm.to_mesh(shell.data); _bm.free(); shell.data.update()
+    for o in SC.objects: o.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', export_yup=True, export_apply=True, export_normals=True, export_extras=True,
+                              export_materials='EXPORT', export_vertex_color='ACTIVE', export_all_vertex_colors=False)

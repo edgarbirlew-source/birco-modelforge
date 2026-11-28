@@ -820,6 +820,123 @@
    "glb": "/models/data/ccc_chevy.glb"
   },
   {
+   "id": "ccc_atv_v1",
+   "title": "Sport ATV v1 (quad)",
+   "note": "Four-wheeler quad, recon/atv/atv_g1.py, PR #267",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by the v2 side-by-side on 2026-11-27: Edgar said it should be a SXS like the game logo, not a four-wheeler. Kept for rollback.",
+   "glb": "/models/data/ccc_atv_v1.glb"
+  },
+  {
+   "id": "ccc_school_bus_v2",
+   "title": "School Bus v2 (no plow)",
+   "note": "Procedural rebuild recon/bus/bus_g1.py --noplow, sha256 3884cba1...; approved by Edgar 2026-11-27",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v3 on 2026-11-27 (same bus with the front snow plow Edgar asked for). Kept for rollback.",
+   "glb": "/models/data/ccc_school_bus_v2.glb"
+  },
+  {
+   "id": "ccc_chevy_v2",
+   "title": "Fifties Cruiser v2",
+   "note": "procedural cruiser_g1 build, sha256 92099004..., PR #271",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v3 on 2026-11-27: Edgar said \"Not good\" (cabin too long as a fastback, the game car's quarter flash and full-width grille lost). Kept for rollback.",
+   "glb": "/models/data/ccc_chevy_v2.glb"
+  },
+  {
+   "id": "ccc_atv_v2",
+   "title": "Sport Side-by-Side v2",
+   "note": "First side-by-side, recon/atv/sxs_g1.py, PR #273",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v3 on 2026-11-27: Edgar said the SXS needed to be sportier and bigger. Kept for rollback.",
+   "glb": "/models/data/ccc_atv_v2.glb"
+  },
+  {
+   "id": "ccc_dirt_bike_v1",
+   "title": "Trail Dirt Bike v1 (first rider)",
+   "note": "Procedural build recon/bikes/bike_g1.py (rider v1, bikekit.rider), sha256 d8e8eba5...",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v2 on 2026-11-27 (Edgar: the riders and helmets need to be better). Same bike; kept for rollback.",
+   "glb": "/models/data/ccc_dirt_bike_v1.glb"
+  },
+  {
+   "id": "ccc_street_rocket_v1",
+   "title": "Street Rocket v1 (first rider)",
+   "note": "Procedural build recon/bikes/bike_g1.py (rider v1, bikekit.rider), sha256 5205cc91...",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v2 on 2026-11-27 (Edgar: the riders and helmets need to be better). Same bike; kept for rollback.",
+   "glb": "/models/data/ccc_street_rocket_v1.glb"
+  },
+  {
+   "id": "ccc_vtwin_cruiser_v1",
+   "title": "V-Twin Cruiser v1 (first rider)",
+   "note": "Procedural build recon/bikes/bike_g1.py (rider v1, bikekit.rider), sha256 d2fed44e...",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v2 on 2026-11-27 (Edgar: the riders and helmets need to be better). Same bike; kept for rollback.",
+   "glb": "/models/data/ccc_vtwin_cruiser_v1.glb"
+  },
+  {
+   "id": "ccc_trike_v1",
+   "title": "Trike v1 (first rider)",
+   "note": "Procedural build recon/bikes/bike_g1.py (rider v1, bikekit.rider), sha256 479d4b94...",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v2 on 2026-11-27 (Edgar: the riders and helmets need to be better). Same bike; kept for rollback.",
+   "glb": "/models/data/ccc_trike_v1.glb"
+  },
+  {
+   "id": "ccc_atv_v3",
+   "title": "Sport Side-by-Side v3 (race)",
+   "note": "Race buggy, recon/atv/sxs_g2.py, PR #278",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v4 on 2026-11-27: Edgar wanted a bigger, girthier Baja / military look. Kept for rollback.",
+   "glb": "/models/data/ccc_atv_v3.glb"
+  },
+  {
+   "id": "scn_rocks_v1",
+   "title": "Scenery kit: rocks v1 (faceted)",
+   "note": "sha256 5f671768...",
+   "category": "world",
+   "why": "Replaced by v2 on 2026-11-27: Edgar said the rocks need more polygons so they don't look computer generated. Kept for rollback.",
+   "glb": "/models/data/scn_rocks_v1.glb",
+   "from": "Models"
+  },
+  {
+   "id": "scn_trees_v1",
+   "title": "Scenery kit: trees v1 (straight limbs)",
+   "note": "pilot batch 1",
+   "category": "world",
+   "why": "Replaced by v2 on 2026-11-27: curved limbs and detailed trunks. Kept for rollback.",
+   "glb": "/models/data/scn_trees_v1.glb",
+   "from": "Models"
+  },
+  {
+   "id": "ccc_skyhopper_v1",
+   "title": "Sky Hopper v1",
+   "note": "First Sky Hopper, recon/skyhopper/skyhopper_g1.py, PR #276",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v2 on 2026-11-27: Edgar said it needed more detail. Kept for rollback.",
+   "glb": "/models/data/ccc_skyhopper_v1.glb"
+  },
+  {
+   "id": "ccc_air_heli_v1",
+   "title": "Gunship Helicopter v1",
+   "note": "the game's Gunship Helicopter on 2026-11-27 (car-game assets/vehicles/heli.glb, long triangles split)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by the finish + detail pass v2 on 2026-11-27. v1 stays the game's Gunship Helicopter until Edgar approves v2. Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_air_heli_v1.glb"
+  },
+  {
    "id": "ccc_mopar_v2",
    "title": "'70 Muscle Coupe v2",
    "note": "recon/coupe/coupe_g1.py master (158,339 tris), sha256 83739b2b...; Edgar approved it for the game 2026-11-27",

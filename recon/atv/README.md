@@ -1,4 +1,8 @@
-# Sport ATV (recon/atv/atv_g1.py)
+# Sport side-by-side and the first quad (recon/atv)
+
+The current vehicle is the Baja / military side-by-side v4 (`sxs_g3.py`, Edgar: "bigger girthier off-road Baja look"); before it, the race side-by-side v3 (`sxs_g2.py`, "sportier and bigger"), and the side-by-side v2 (`sxs_g1.py`), the buggy from the game logo; Edgar rejected the first quad on 2026-11-27
+("It's supposed to be a SXS atv like the logo"). `sxs_g1.py` reuses the quad's helpers (tubes, prisms, crisp-profile shells,
+coil-overs, knobby wheel). Both builds are byte-identical on rebuild.
 
 Procedural Blender build of the Cross Country Chaos sport ATV (four-wheeler quad), the hot rod / monster truck way: clean
 analytic panels, real separate parts, baked ambient occlusion, no textures, no photo pixels, no badges. Original design from
@@ -6,8 +10,12 @@ Edgar's brief (2026-11-27); generic sport-quad proportions, no reference vehicle
 
 | use | command | triangles |
 |---|---|---|
-| full file (library `ccc_atv`, game `atv.glb`) | `python3 atv_g1.py out.glb` | 29,584 |
-| phone file (game `atv_lo.glb`) | `python3 atv_g1.py out.glb --q=0.5` | 18,212 |
+| Baja side-by-side v4 full file (library `ccc_atv`, game `sxs.glb`) | `python3 sxs_g3.py out.glb` | 29,986 |
+| Baja side-by-side v4 phone file (game `sxs_lo.glb`) | `python3 sxs_g3.py out.glb --q=0.5` | 23,404 |
+| race side-by-side v3 (archived `ccc_atv_v3`) | `python3 sxs_g2.py out.glb` | 27,108 |
+| side-by-side v2 (archived `ccc_atv_v2`) | `python3 sxs_g1.py out.glb` | 29,968 |
+| quad v1 full file (archived `ccc_atv_v1`, `atv.glb`) | `python3 atv_g1.py out.glb` | 29,584 |
+| quad v1 phone file (`atv_lo.glb`) | `python3 atv_g1.py out.glb --q=0.5` | 18,212 |
 | review renders | `python3 render.py out.glb dir [size] [--views=a,b] [--target=x,y,z,dist]` | |
 
 `--q` samples the same surfaces less densely (wheels, tubes, springs, body grid) and drops small detail on the phone file

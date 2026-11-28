@@ -37,6 +37,54 @@ def call(method, path, body=None):
         raise RuntimeError('%s %s -> HTTP %d: %s' % (method, path, e.code, e.read().decode()[:500]))
 
 
+USE_GQL = False   # set when the REST host cannot be reached (2026-11-28: rest.runpod.io stopped resolving on the runner)
+
+
+def gql(query, variables=None):
+    req = urllib.request.Request('https://api.runpod.io/graphql', method='POST',
+                                 data=json.dumps({'query': query, 'variables': variables or {}}).encode(),
+                                 headers={'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json', 'User-Agent': UA})
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            out = json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        raise RuntimeError('graphql HTTP %d: %s' % (e.code, e.read().decode()[:400].replace(KEY, '***')))
+    if out.get('errors'):
+        raise RuntimeError('graphql: ' + '; '.join(str(x.get('message')) for x in out['errors'])[:400])
+    return out['data']
+
+
+def create_pod(body):
+    """REST POST /pods, or the same pod through the GraphQL API (one GPU type per try, cheapest first)."""
+    if not USE_GQL:
+        return call('POST', '/pods', body)
+    q = ('mutation($input: PodFindAndDeployOnDemandInput) { podFindAndDeployOnDemand(input: $input) '
+         '{ id costPerHr machine { gpuDisplayName } } }')
+    cmd = body['dockerStartCmd']
+    args = cmd[0] + ' ' + cmd[1] + " '" + cmd[2].replace("'", "'\\''") + "'"
+    errs = []
+    for g in body['gpuTypeIds']:
+        inp = {'cloudType': body['cloudType'], 'gpuCount': 1, 'gpuTypeId': g, 'name': body['name'], 'imageName': body['imageName'],
+               'containerDiskInGb': body['containerDiskInGb'], 'volumeInGb': 0, 'ports': ','.join(body['ports']), 'dockerArgs': args,
+               'env': [{'key': k, 'value': v} for k, v in body['env'].items()]}
+        if body.get('allowedCudaVersions'):
+            inp['minCudaVersion'] = body['allowedCudaVersions'][0]
+        try:
+            pod = gql(q, {'input': inp})['podFindAndDeployOnDemand']
+            if pod and pod.get('id'):
+                return {'id': pod['id'], 'costPerHr': pod.get('costPerHr'), 'gpuTypeId': g}
+            errs.append(g + ': empty answer')
+        except RuntimeError as e:
+            errs.append(g + ': ' + str(e)[:120])
+    raise RuntimeError('graphql create: no instances available (%s)' % ' | '.join(errs)[:900])
+
+
+def delete_pod(pid):
+    if not USE_GQL:
+        return call('DELETE', '/pods/' + pid)
+    return gql('mutation($input: PodTerminateInput!) { podTerminate(input: $input) }', {'input': {'podId': pid}})
+
+
 def fetch(url, timeout=60):
     with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=timeout) as r:
         return r.read()
@@ -111,7 +159,7 @@ def run(jid, d):
             for c in clouds:
                 body['cloudType'] = c
                 try:
-                    pod = call('POST', '/pods', body); break
+                    pod = create_pod(body); break
                 except RuntimeError as e:
                     tries.append('%s: %s' % (c, str(e)[:160]))
                     if 'no instances' not in str(e).lower():
@@ -187,7 +235,7 @@ def run(jid, d):
         if pod and pod.get('id'):
             for _ in range(5):
                 try:
-                    call('DELETE', '/pods/' + pod['id']); meta['pod_deleted'] = True; break
+                    delete_pod(pod['id']); meta['pod_deleted'] = True; break
                 except Exception as e:
                     meta['pod_delete_error'] = str(e)[:300]; time.sleep(10)
         secs = time.time() - t0
@@ -214,6 +262,9 @@ def main():
         call('GET', '/pods'); KEY_CHECK += 'GET /pods accepted'
     except Exception as e:
         KEY_CHECK += 'GET /pods failed: ' + str(e)[:300]
+        global USE_GQL
+        if not isinstance(e, RuntimeError):   # the REST host is unreachable (not an HTTP answer): use the GraphQL API
+            USE_GQL = True; KEY_CHECK += '; using the GraphQL API for pods'
         # second opinion from RunPod's GraphQL API, to tell a bad key from a REST-only problem
         for label, url, hdr in [('graphql bearer', 'https://api.runpod.io/graphql', {'Authorization': 'Bearer ' + KEY}),
                                 ('graphql api_key', 'https://api.runpod.io/graphql?api_key=' + KEY, {})]:

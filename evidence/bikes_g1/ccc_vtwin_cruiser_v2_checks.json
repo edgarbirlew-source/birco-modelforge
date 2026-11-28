@@ -1,0 +1,326 @@
+{
+ "new": {
+  "file": "ccc_vtwin_cruiser_v2.glb",
+  "tris": 49926,
+  "body_tris": 43582,
+  "size_bike": [
+   0.818,
+   2.53,
+   1.52
+  ],
+  "size_with_rider": [
+   0.852,
+   2.53,
+   1.721
+  ],
+  "length": 2.53,
+  "wheels": {
+   "wheel_F": {
+    "centre": [
+     0,
+     0.88,
+     0.34
+    ],
+    "radius": 0.34,
+    "width": 0.134,
+    "tris": 3280
+   },
+   "wheel_R": {
+    "centre": [
+     0,
+     -0.8,
+     0.33
+    ],
+    "radius": 0.331,
+    "width": 0.2,
+    "tris": 3064
+   }
+  },
+  "nodes": [
+   "fender_trim",
+   "front_fender",
+   "gauge",
+   "gauge_lens",
+   "grips",
+   "handlebar",
+   "lamp_head",
+   "lamp_head_bucket",
+   "lamp_head_bulb",
+   "lamp_head_reflector",
+   "lamp_head_rim",
+   "lamp_tail",
+   "lamp_tail_bezel",
+   "lamp_tail_bulb",
+   "lamp_tail_reflector",
+   "lamp_turn",
+   "lamp_turn_bucket",
+   "lamp_turn_bulb",
+   "lamp_turn_rear",
+   "lamp_turn_rear_bucket",
+   "lamp_turn_rear_bulb",
+   "lamp_turn_rear_reflector",
+   "lamp_turn_rear_rim",
+   "lamp_turn_reflector",
+   "lamp_turn_rim",
+   "lamp_turn_stems",
+   "levers",
+   "mirror_faces",
+   "mirror_heads",
+   "mirror_stems",
+   "pinstripes",
+   "plate_bracket",
+   "rear_fender",
+   "risers",
+   "saddlebag_buckles",
+   "saddlebag_lids",
+   "saddlebags",
+   "seat",
+   "tank",
+   "tank_console",
+   "body",
+   "air_cleaner",
+   "belt_guard",
+   "belt_pulley",
+   "brake_calipers",
+   "drive_belt",
+   "engine_barrels",
+   "engine_cases",
+   "engine_covers",
+   "engine_fins",
+   "exhaust_pipes",
+   "exhaust_tips",
+   "floorboards",
+   "fork_lowers",
+   "fork_shrouds",
+   "fork_tubes",
+   "frame",
+   "heat_shields",
+   "lamp_mount",
+   "primary_cover",
+   "pushrod_tubes",
+   "rocker_boxes",
+   "saddlebag_rails",
+   "shock_bodies",
+   "shock_eyes",
+   "shock_shafts",
+   "shock_springs",
+   "swingarm",
+   "triple_clamps",
+   "chassis",
+   "mount_gun_front",
+   "mount_missiles_rear",
+   "rider_foot_l",
+   "rider_foot_r",
+   "rider",
+   "rider_boots",
+   "rider_buckles",
+   "rider_gloves",
+   "rider_helmet",
+   "rider_helmet_graphic",
+   "rider_helmet_liner",
+   "rider_pants",
+   "rider_trim",
+   "rider_visor",
+   "rider_group",
+   "rider_hand_l",
+   "rider_hand_r",
+   "rider_seat",
+   "wheel_F",
+   "wheel_R",
+   "cruiser"
+  ],
+  "materials": [
+   "chrome",
+   "paint_body",
+   "lamp_head_lens",
+   "rubber_grip",
+   "lamp_bulb",
+   "lamp_reflector",
+   "chrome_bright",
+   "light_tail",
+   "lamp_amber",
+   "mirror_glass",
+   "pinstripe_gold",
+   "mech_leather_bag",
+   "mech_seat_vinyl",
+   "polished_alu",
+   "mech_caliper",
+   "mech_belt",
+   "mech_engine_black",
+   "mech_alu_satin",
+   "mech_gunmetal",
+   "mech_plastic_black",
+   "mech_frame_black",
+   "rider_suit",
+   "rider_boots",
+   "rider_glove",
+   "helmet_gloss",
+   "helmet_graphic",
+   "rider_liner",
+   "rider_pants",
+   "rider_trim",
+   "glass_visor",
+   "rubber_tyre",
+   "rim_black",
+   "brake_disc"
+  ],
+  "paint": [
+   "paint_body"
+  ],
+  "clearcoat": [],
+  "textures": 0,
+  "thin": 0,
+  "rider_parts": 10
+ },
+ "game": {
+  "file": "cruiser.glb",
+  "tris": 19056,
+  "body_tris": 14664,
+  "size_bike": [
+   0.92,
+   2.53,
+   1.53
+  ],
+  "size_with_rider": [
+   0.92,
+   2.53,
+   1.735
+  ],
+  "length": 2.53,
+  "wheels": {
+   "wheel_F": {
+    "centre": [
+     0,
+     0.88,
+     0.34
+    ],
+    "radius": 0.34,
+    "width": 0.129,
+    "tris": 2196
+   },
+   "wheel_R": {
+    "centre": [
+     0,
+     -0.8,
+     0.33
+    ],
+    "radius": 0.33,
+    "width": 0.192,
+    "tris": 2196
+   }
+  },
+  "nodes": [
+   "bodywork",
+   "detail",
+   "engine",
+   "exhaust",
+   "frame",
+   "front",
+   "mount_bracket_1",
+   "mount_bracket_2",
+   "rider",
+   "rider_helmet",
+   "seat_bags",
+   "wheel_F",
+   "wheel_R",
+   "cruiser"
+  ],
+  "materials": [
+   "paint_gloss",
+   "chrome",
+   "pinstripe_gold",
+   "lens_amber",
+   "belt_black",
+   "rim_gunmetal",
+   "metal_brushed",
+   "trim_black_gloss",
+   "frame_black_satin",
+   "rubber_tyre",
+   "lens_clear",
+   "lens_red",
+   "suit_leather_black",
+   "jeans_denim_satin",
+   "trim_black_satin",
+   "helmet_gloss",
+   "glass_tinted",
+   "seat_leather_satin",
+   "saddlebag_leather_satin",
+   "brake_disc"
+  ],
+  "paint": [
+   "paint_gloss"
+  ],
+  "clearcoat": [],
+  "textures": 0,
+  "thin": 0,
+  "rider_parts": 2
+ },
+ "checks": [
+  {
+   "check": "wheel nodes match the game (names)",
+   "ok": true,
+   "detail": "['wheel_F', 'wheel_R'] vs game ['wheel_F', 'wheel_R']"
+  },
+  {
+   "check": "axle centres (wheel node origins) and tyre radii within 1.5 cm of the game",
+   "ok": true,
+   "detail": "largest difference 0.1 cm"
+  },
+  {
+   "check": "length within 5 cm of the game file",
+   "ok": true,
+   "detail": "2.53 m vs game 2.53 m"
+  },
+  {
+   "check": "body triangles within the game budget (60,000)",
+   "ok": true,
+   "detail": "43,582 (game file 14,664)"
+  },
+  {
+   "check": "each wheel within the game wheel budget (7,000)",
+   "ok": true,
+   "detail": "largest wheel 3,280"
+  },
+  {
+   "check": "no non-wheel node named 'wheel' (the game spins those)",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "check": "no 'window' materials (game glass shader by name)",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "check": "one paint layer: paint_body",
+   "ok": true,
+   "detail": "paint_body"
+  },
+  {
+   "check": "no clear coat (the game rejects KHR_materials_clearcoat)",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "check": "no textures (analytic build, AO in vertex colour)",
+   "ok": true,
+   "detail": "0 images"
+  },
+  {
+   "check": "glass material present (visor / screen / lenses)",
+   "ok": true,
+   "detail": "yes"
+  },
+  {
+   "check": "long thin triangles (PFX-M01: edge > 0.25 L, thin < 0.02)",
+   "ok": true,
+   "detail": "0 (game file 0)"
+  },
+  {
+   "check": "rider hook-ups and weapon mounts present",
+   "ok": true,
+   "detail": "rider_seat, rider_hand_l/r, rider_foot_l/r, mount_gun_front, mount_missiles_rear"
+  }
+ ],
+ "passed": true
+}

@@ -6,7 +6,7 @@
  "builder": {
   "cmd": "python3 recon/cruiser/cruiser_g1.py {out}",
   "game_lod": "python3 recon/cruiser/cruiser_g1.py {out} --q=0.45 --qbody=0.5 --qring=1",
-  "_note": "Procedural Blender build v2 (2026-11-27): same size, wheel centres, wheel size and turquoise as the game's AI-scan car; hardtop, hooded round headlamps, oval grille, bullet bumper, side spear + silver rear-quarter wedge, rear skirts, whitewalls, open windows over a trimmed interior."
+  "_note": "Procedural Blender build v3 (2026-11-27): roof, windshield, rear window, hood and trunk heights measured off the game's AI-scan car at every 5 cm (v2 drifted into a fastback); same size, wheel centres and turquoise; notchback hardtop, hooded round headlamps over a full-width egg-crate grille, bullet bumper, dark rear-quarter flash, rear skirts, whitewalls, open windows over a trimmed interior."
  },
  "spec": {
   "_source": "The game's current file ccc_chevy.glb (cleaned AI scan, 2026-11-25): overall size and wheel centres; nose +y, up +z, metres",
@@ -37,17 +37,17 @@
   }
  },
  "livery": {
-  "scheme": "turquoise with silver rear-quarter inserts (the game car's turquoise, paintHue 180)",
+  "scheme": "turquoise with a dark flash on each rear quarter (the game car's turquoise, paintHue 180)",
   "materials": {
    "paint_body": [
     52,
     176,
     172
    ],
-   "paint_livery_silver": [
-    196,
-    200,
-    204
+   "paint_livery_dark": [
+    46,
+    48,
+    50
    ]
   },
   "required_parts": [

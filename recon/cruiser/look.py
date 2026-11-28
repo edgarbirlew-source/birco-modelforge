@@ -10,7 +10,7 @@ SZ = int(([a[7:] for a in A if a.startswith('--size=')] or ['560'])[0])
 VIEWS = {
     'front34': (35, 12, 1.0), 'rear34': (145, 14, 1.0), 'side': (90, 2, 1.0), 'front': (0, 4, 1.0), 'rear': (180, 4, 1.0),
     'top': (90, 89, 1.0), 'front_close': (20, 8, 0.45), 'rear_close': (160, 10, 0.45), 'interior': (60, 28, 0.55),
-    'side_low': (75, 2, 0.6),
+    'side_low': (75, 2, 0.6), 'thumb': (38, 10, 1.3),
 }
 pick = ([a[8:] for a in A if a.startswith('--views=')] or ['front34,side,rear34,front,rear,top,front_close,rear_close'])[0].split(',')
 
@@ -67,10 +67,10 @@ for name in pick:
     else: cam.data.type = 'PERSP'
     cam.location = Vector(tgt + d * dist)
     cam.rotation_euler = (Vector(tgt) - cam.location).to_track_quat('-Z', 'Y').to_euler()
-    f = f'/tmp/claude-0/look_{name}.png'; sc.render.filepath = f
+    f = OUT + f'.look_{name}.png'; sc.render.filepath = f
     bpy.ops.render.render(write_still=True)
-    tiles.append(Image.open(f).convert('RGB'))
-cols = 2; rows = (len(tiles) + 1) // 2; tw, th = tiles[0].size
+    tiles.append(Image.open(f).convert('RGB')); os.remove(f)
+cols = int(([a[7:] for a in A if a.startswith('--cols=')] or ['2'])[0]); rows = (len(tiles) + cols - 1) // cols; tw, th = tiles[0].size
 sheet = Image.new('RGB', (tw * cols, th * rows), (255, 255, 255))
 for i, t in enumerate(tiles): sheet.paste(t, ((i % cols) * tw, (i // cols) * th))
 sheet.save(OUT, quality=88)
