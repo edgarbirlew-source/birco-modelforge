@@ -24,7 +24,8 @@ def keys(gt=False):
     K['ZR'] = tab([[1.38, 0.92], [1.55, 0.985], [1.85, 1.17], [2.25, 1.34], [2.55, 1.385], [2.85, 1.378], [3.2, 1.32], [3.6, 1.22], [4.0, 1.125], [4.25, 1.07], [4.45, 1.05], [4.62, 1.055], [4.74, 1.07], [4.81, 1.04]])
     K['WC'] = tab([[1.38, 0.82], [2.5, 0.80], [3.2, 0.83], [3.7, 0.88], [4.3, 0.9], [4.81, 0.9]])
     K['WR'] = tab([[1.38, 0.62], [2.4, 0.62], [3.2, 0.66], [3.8, 0.76], [4.4, 0.84], [4.81, 0.86]])
-    K['cab_u'] = (1.38, 4.81); K['peak_y'] = 0.5; K['k_shoulder'] = 0.03; K['zsill'] = 0.2
+    K['cab_u'] = (1.38, 4.81); K['peak_y'] = 0.5; K['k_shoulder'] = 0.014; K['zsill'] = 0.2
+    K.update(k_cab=0.03, k_join=0.016, k_nose=0.012, k_arch=0.006)      # crisper edges (Edgar 2026-11-28: "edges aren't crisp")
     K['flare'] = (0.065, 0.085) if wide else (0.025, 0.045)
     K['BULGE'] = dict(u=(0.35, 1.45), hw=0.36, h=0.03)
     # shark nose: the top leads, the face below leans back, the lower bumper comes forward again
