@@ -12,6 +12,7 @@ import { handleGen } from './gen.mjs'; // on-screen image to 3D (AI 3D pipeline 
 import { handleCorrections, versionFileFor, libraryIdForPath } from './corrections.mjs';
 import { handleAppearance } from './appearance.mjs';
 import { handleBuilds } from './builds.mjs'; // Uploads screen: type what to make, ModelForge starts the build itself
+import { handleRemoved } from './removed.mjs'; // Delete button: hide a model from the lists, restore from the Archive (files kept)
 import { handleIssues } from './issues.mjs'; // problem reports with screenshots, tied to the model and view // per-part looks (tap a part: colour, finish, see-through, hide), saved apart from geometry
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
@@ -210,6 +211,11 @@ http.createServer(async (req, res) => {
     if (!authed(req)) return json(res, 401, { error: 'Sign in to save looks.' });
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
     return handleAppearance(req, res, url, { json, send, root: ROOT });
+  }
+  if (path === '/api/removed' || path.startsWith('/api/removed/')) { // Delete button (models move to Deleted models; nothing is erased)
+    if (!authed(req)) return json(res, 401, { error: 'Sign in to delete or restore models.' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
+    try { return await handleRemoved(req, res, url, { json }); } catch (e) { console.error('removed route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong. Nothing was changed.' }); return; }
   }
   if (path.startsWith('/api/gen/')) { // image to 3D: sign-in required; POST also needs the app header (blocks cross-site posts)
     if (!authed(req)) return json(res, 401, { error: 'signed out' });
