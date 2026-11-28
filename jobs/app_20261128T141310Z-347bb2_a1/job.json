@@ -1,0 +1,34 @@
+{
+ "id": "app_20261128T141310Z-347bb2_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.jpg"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 80000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261128T141310Z-347bb2: owner's instruction \"Make only the round headlamp with its chrome bezel (Boss 429 Mustang part) from this photo, not the car\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261128T141310Z-347bb2",
+  "name": "Mustang Headlamp",
+  "kind": "object",
+  "purpose": "Boss 429 Mustang part",
+  "instruction": "Make only the round headlamp with its chrome bezel (Boss 429 Mustang part) from this photo, not the car",
+  "size": {
+   "length_m": 0.2,
+   "basis": "standard 7-inch round sealed-beam headlamp with chrome bezel, about 0.2 m across, not measured"
+  },
+  "faces": 80000,
+  "views": null,
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T141310Z-347bb2&n=0"
+   }
+  ]
+ }
+}
