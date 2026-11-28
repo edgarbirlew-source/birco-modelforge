@@ -38,3 +38,8 @@
 .mfc-mark button{min-height:44px;min-width:80px}
 .mfc-shot{padding:6px 8px;border-left:3px solid var(--accent,#e8590c)}
 .mfc-builder{margin:.5em 0;padding:.5em .7em;border-radius:8px;background:rgba(255,190,60,.15);border:1px solid rgba(255,190,60,.5)}
+.mfc-understood{margin:.5em 0;padding:.5em .7em;border-radius:8px;background:rgba(80,150,255,.12);border:1px solid rgba(80,150,255,.45)}
+.mfc-build{margin:.5em 0;padding:.5em .7em;border-radius:8px;background:rgba(60,190,110,.12);border:1px solid rgba(60,190,110,.5)}
+.mfc-build h4{margin:0 0 .3em}.mfc-build p{margin:0 0 .4em}
+.mfc-open{display:inline-block;padding:.35em .8em;border-radius:6px;background:var(--accent,#e8590c);color:#fff;text-decoration:none;font-weight:600}
+.mfc-open[hidden]{display:none}

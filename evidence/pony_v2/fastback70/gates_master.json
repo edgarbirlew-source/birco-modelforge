@@ -1,0 +1,812 @@
+{
+ "size": {
+  "ref_overall": [
+   1.852,
+   4.885,
+   1.285
+  ],
+  "new_overall": [
+   1.842,
+   4.907,
+   1.292
+  ],
+  "new_body": [
+   1.834,
+   4.907,
+   1.056
+  ],
+  "ref_wheels": {
+   "wheel_front_l": [
+    -0.75,
+    1.45,
+    0.335
+   ],
+   "wheel_front_r": [
+    0.75,
+    1.45,
+    0.335
+   ],
+   "wheel_rear_l": [
+    -0.75,
+    -1.29,
+    0.335
+   ],
+   "wheel_rear_r": [
+    0.75,
+    -1.29,
+    0.335
+   ]
+  },
+  "new_wheels": {
+   "wheel_front_l": [
+    -0.751,
+    1.45,
+    0.335
+   ],
+   "wheel_front_r": [
+    0.751,
+    1.45,
+    0.335
+   ],
+   "wheel_rear_l": [
+    -0.751,
+    -1.29,
+    0.335
+   ],
+   "wheel_rear_r": [
+    0.751,
+    -1.29,
+    0.335
+   ]
+  },
+  "wheel_centre_max_diff_m": 0.001,
+  "overall_max_diff_m": 0.021,
+  "status": "PASS"
+ },
+ "outline": {
+  "side": 0.9581,
+  "front": 0.9576,
+  "top": 0.9867,
+  "status": "PASS",
+  "rule": "IoU >= 0.90 in every view against the car it replaces (grey both, red only the old car, blue only the new one)"
+ },
+ "smooth": {
+  "edges": 105996,
+  "creases_over_20deg": 0,
+  "creases_hidden_under_trim": 89,
+  "feature_line_folds": 51,
+  "features": "/tmp/claude-0/pony/fastback70/master.features.json",
+  "worst": [],
+  "status": "PASS"
+ },
+ "paint": {
+  "textures": 0,
+  "status": "PASS"
+ },
+ "tris": {
+  "lod0": 174642,
+  "status": "FAIL"
+ },
+ "overlap": {
+  "status": "PASS",
+  "failing_pairs": 0,
+  "seam_pairs": 101,
+  "failures": [],
+  "seams": [
+   {
+    "a": "body_shell_43f81b",
+    "b": "body_shell_bf5066",
+    "cross": 0,
+    "under1mm": 1542,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_43f81b",
+    "b": "lamp_head_bucket",
+    "cross": 96,
+    "under1mm": 0,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_43f81b",
+    "b": "lamp_head_bulb",
+    "cross": 40,
+    "under1mm": 40,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_43f81b",
+    "b": "lamp_head_reflector",
+    "cross": 96,
+    "under1mm": 48,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_43f81b",
+    "b": "lamp_turn_bezel",
+    "cross": 0,
+    "under1mm": 64,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_a38919",
+    "b": "body_shell_bf5066",
+    "cross": 0,
+    "under1mm": 4633,
+    "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+   },
+   {
+    "a": "body_shell_a38919",
+    "b": "livery_stripes",
+    "cross": 618,
+    "under1mm": 574,
+    "reason": "matte black hood panel and side stripes laid 1.8 mm on the paint"
+   },
+   {
+    "a": "body_shell_a38919",
+    "b": "underbody",
+    "cross": 212,
+    "under1mm": 0,
+    "reason": "axle tubes pass through the wheel wells into the hubs"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "bumper_brackets",
+    "cross": 156,
+    "under1mm": 14,
+    "reason": "bumper wraps and brackets meet the nose and tail faces"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "bumper_front",
+    "cross": 200,
+    "under1mm": 158,
+    "reason": "bumper wraps and brackets meet the nose and tail faces"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "bumper_rear",
+    "cross": 296,
+    "under1mm": 71,
+    "reason": "bumper wraps and brackets meet the nose and tail faces"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "door_handles",
+    "cross": 110,
+    "under1mm": 102,
+    "reason": "door handles mounted in the door skin"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "drip_rails",
+    "cross": 506,
+    "under1mm": 1826,
+    "reason": "v7: roof drip rail along the roof edge"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "exhaust",
+    "cross": 182,
+    "under1mm": 32,
+    "reason": "exhaust tips leave from under the tail"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "front_black_cowl",
+    "cross": 521,
+    "under1mm": 851,
+    "reason": "black cowl panel laid over the windshield base, its front edge sunk 1 mm into the hood"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "grille_surround",
+    "cross": 1005,
+    "under1mm": 550,
+    "reason": "grille surround, insert and bars set into the nose"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "hood_pins",
+    "cross": 128,
+    "under1mm": 114,
+    "reason": "hood pin plates sunk 3 mm into the hood; lanyard wires lie on it"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "hood_scoop_mouths",
+    "cross": 49,
+    "under1mm": 2,
+    "reason": "hood scoops set 8 mm into the hood; black mouths inside them"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "hood_shaker",
+    "cross": 172,
+    "under1mm": 40,
+    "reason": "the shaker scoop stands on the engine through the hood opening, its flange ring laid on the hood"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "hood_shaker_flange",
+    "cross": 312,
+    "under1mm": 3024,
+    "reason": "the shaker scoop stands on the engine through the hood opening, its flange ring laid on the hood"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "lamp_side_bezel",
+    "cross": 196,
+    "under1mm": 84,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "lamp_side_bulb",
+    "cross": 44,
+    "under1mm": 128,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "lamp_side_reflector",
+    "cross": 48,
+    "under1mm": 140,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "lamp_tail_bezel",
+    "cross": 896,
+    "under1mm": 57,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "lamp_tail_bulb",
+    "cross": 0,
+    "under1mm": 6,
+    "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "livery_stripes",
+    "cross": 540,
+    "under1mm": 27203,
+    "reason": "matte black hood panel and side stripes laid 1.8 mm on the paint"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "mirror_l",
+    "cross": 84,
+    "under1mm": 56,
+    "reason": "mirror foot bolted 7 mm into the door skin"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "mirror_r",
+    "cross": 78,
+    "under1mm": 62,
+    "reason": "mirror foot bolted 7 mm into the door skin"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "plate_pocket",
+    "cross": 57,
+    "under1mm": 9,
+    "reason": "black plate pocket set into the tail panel"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "shut_lines",
+    "cross": 7458,
+    "under1mm": 10834,
+    "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+   },
+   {
+    "a": "body_shell_bf5066",
+    "b": "window_reveal",
+    "cross": 4612,
+    "under1mm": 4534,
+    "reason": "v7: reveal moulding laps the painted edge of each window opening"
+   },
+   {
+    "a": "bumper_brackets",
+    "b": "bumper_front",
+    "cross": 68,
+    "under1mm": 0,
+    "reason": "bumpers on their brackets; step plate on the rear bumper"
+   },
+   {
+    "a": "bumper_brackets",
+    "b": "bumper_rear",
+    "cross": 72,
+    "under1mm": 70,
+    "reason": "bumpers on their brackets; step plate on the rear bumper"
+   },
+   {
+    "a": "bumper_brackets",
+    "b": "grille_surround",
+    "cross": 48,
+    "under1mm": 34,
+    "reason": "grille openings in the bumper"
+   },
+   {
+    "a": "bumper_front",
+    "b": "grille_surround",
+    "cross": 46,
+    "under1mm": 12,
+    "reason": "grille openings in the bumper"
+   },
+   {
+    "a": "bumper_front",
+    "b": "lamp_side_bezel",
+    "cross": 44,
+    "under1mm": 46,
+    "reason": "lamps set into the bumper"
+   },
+   {
+    "a": "bumper_front",
+    "b": "lamp_side_reflector",
+    "cross": 0,
+    "under1mm": 2,
+    "reason": "lamps set into the bumper"
+   },
+   {
+    "a": "dash",
+    "b": "interior_tub",
+    "cross": 74,
+    "under1mm": 8,
+    "reason": "dash on the firewall"
+   },
+   {
+    "a": "dash",
+    "b": "steering",
+    "cross": 22,
+    "under1mm": 1,
+    "reason": "steering column into the dash"
+   },
+   {
+    "a": "front_black_cowl",
+    "b": "glass",
+    "cross": 22,
+    "under1mm": 49,
+    "reason": "cowl panel over the lower edge of the windshield"
+   },
+   {
+    "a": "front_black_cowl",
+    "b": "shut_lines",
+    "cross": 606,
+    "under1mm": 627,
+    "reason": "hood rear gap meets the cowl panel"
+   },
+   {
+    "a": "front_black_cowl",
+    "b": "window_reveal",
+    "cross": 340,
+    "under1mm": 242,
+    "reason": "v7: cowl panel over the lower windshield reveal moulding"
+   },
+   {
+    "a": "glass",
+    "b": "window_reveal",
+    "cross": 1096,
+    "under1mm": 740,
+    "reason": "v7: reveal moulding next to the glass edge"
+   },
+   {
+    "a": "grille",
+    "b": "grille_bars",
+    "cross": 652,
+    "under1mm": 8,
+    "reason": "egg-crate bars standing on the black grille back inside the chrome surround; chrome centre bar on the crate"
+   },
+   {
+    "a": "grille",
+    "b": "lamp_head_bucket",
+    "cross": 120,
+    "under1mm": 0,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "grille",
+    "b": "lamp_head_bulb",
+    "cross": 44,
+    "under1mm": 0,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "grille",
+    "b": "lamp_head_reflector",
+    "cross": 108,
+    "under1mm": 48,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "grille",
+    "b": "lamp_turn_bezel",
+    "cross": 72,
+    "under1mm": 2,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "grille",
+    "b": "lamp_turn_bulb",
+    "cross": 16,
+    "under1mm": 2,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "grille_bars",
+    "b": "lamp_head_bezel",
+    "cross": 448,
+    "under1mm": 122,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "grille_bars",
+    "b": "lamp_head_bucket",
+    "cross": 422,
+    "under1mm": 82,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "grille_bars",
+    "b": "lamp_head_bulb",
+    "cross": 76,
+    "under1mm": 42,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "grille_bars",
+    "b": "lamp_head_reflector",
+    "cross": 624,
+    "under1mm": 154,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "grille_bars",
+    "b": "lamp_turn_bezel",
+    "cross": 222,
+    "under1mm": 20,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "grille_bars",
+    "b": "lamp_turn_bulb",
+    "cross": 88,
+    "under1mm": 92,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "grille_bars",
+    "b": "lamp_turn_reflector",
+    "cross": 196,
+    "under1mm": 34,
+    "reason": "four headlamps set into the grille's outer bays"
+   },
+   {
+    "a": "hood_scoop_mouths",
+    "b": "hood_shaker",
+    "cross": 48,
+    "under1mm": 129,
+    "reason": "the shaker mouth sits in the shaker"
+   },
+   {
+    "a": "hood_scoop_mouths",
+    "b": "hood_shaker_flange",
+    "cross": 93,
+    "under1mm": 10,
+    "reason": "the shaker mouth sits in the shaker"
+   },
+   {
+    "a": "hood_scoop_mouths",
+    "b": "livery_stripes",
+    "cross": 73,
+    "under1mm": 7,
+    "reason": "the shaker mouth lip stands over the matte black hood panel"
+   },
+   {
+    "a": "hood_shaker",
+    "b": "hood_shaker_flange",
+    "cross": 442,
+    "under1mm": 163,
+    "reason": "shaker scoop and its flange ring"
+   },
+   {
+    "a": "hood_shaker",
+    "b": "livery_stripes",
+    "cross": 372,
+    "under1mm": 107,
+    "reason": "the shaker flange lies on the matte black hood panel"
+   },
+   {
+    "a": "hood_shaker_flange",
+    "b": "livery_stripes",
+    "cross": 644,
+    "under1mm": 394,
+    "reason": "the shaker flange lies on the matte black hood panel"
+   },
+   {
+    "a": "interior_tub",
+    "b": "seats",
+    "cross": 83,
+    "under1mm": 111,
+    "reason": "seats bolted to the floor"
+   },
+   {
+    "a": "lamp_head",
+    "b": "lamp_head_bezel",
+    "cross": 192,
+    "under1mm": 48,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_head_bezel",
+    "b": "lamp_head_bucket",
+    "cross": 192,
+    "under1mm": 336,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_reverse",
+    "b": "lamp_tail_bezel",
+    "cross": 0,
+    "under1mm": 8,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_reverse_bulb",
+    "b": "lamp_reverse_reflector",
+    "cross": 64,
+    "under1mm": 36,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_reverse_bulb",
+    "b": "tail_panel",
+    "cross": 20,
+    "under1mm": 66,
+    "reason": "tail and reverse lamps set into the black tail panel inside the shared chrome surround"
+   },
+   {
+    "a": "lamp_reverse_reflector",
+    "b": "tail_panel",
+    "cross": 0,
+    "under1mm": 132,
+    "reason": "tail and reverse lamps set into the black tail panel inside the shared chrome surround"
+   },
+   {
+    "a": "lamp_side_amber",
+    "b": "lamp_side_bezel",
+    "cross": 0,
+    "under1mm": 108,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_side_amber",
+    "b": "lamp_side_bulb",
+    "cross": 80,
+    "under1mm": 72,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_side_bezel",
+    "b": "lamp_side_red",
+    "cross": 0,
+    "under1mm": 108,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_side_bulb",
+    "b": "lamp_side_red",
+    "cross": 80,
+    "under1mm": 72,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_side_bulb",
+    "b": "lamp_side_reflector",
+    "cross": 128,
+    "under1mm": 72,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_tail",
+    "b": "lamp_tail_bezel",
+    "cross": 0,
+    "under1mm": 320,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_tail_bezel",
+    "b": "tail_panel",
+    "cross": 240,
+    "under1mm": 96,
+    "reason": "tail and reverse lamps set into the black tail panel inside the shared chrome surround"
+   },
+   {
+    "a": "lamp_tail_bulb",
+    "b": "lamp_tail_reflector",
+    "cross": 192,
+    "under1mm": 68,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_tail_bulb",
+    "b": "tail_panel",
+    "cross": 108,
+    "under1mm": 0,
+    "reason": "tail and reverse lamps set into the black tail panel inside the shared chrome surround"
+   },
+   {
+    "a": "lamp_tail_reflector",
+    "b": "tail_panel",
+    "cross": 0,
+    "under1mm": 325,
+    "reason": "tail and reverse lamps set into the black tail panel inside the shared chrome surround"
+   },
+   {
+    "a": "lamp_turn",
+    "b": "lamp_turn_bezel",
+    "cross": 0,
+    "under1mm": 92,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "lamp_turn_bulb",
+    "b": "lamp_turn_reflector",
+    "cross": 64,
+    "under1mm": 32,
+    "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+   },
+   {
+    "a": "livery_stripes",
+    "b": "shut_lines",
+    "cross": 382,
+    "under1mm": 434,
+    "reason": "the side stripe crosses the door shut lines"
+   },
+   {
+    "a": "shut_lines",
+    "b": "window_reveal",
+    "cross": 34,
+    "under1mm": 38,
+    "reason": "door gaps end under the bright reveal moulding"
+   },
+   {
+    "a": "shut_lines",
+    "b": "window_trim",
+    "cross": 18,
+    "under1mm": 38,
+    "reason": "door gaps run up the greenhouse wall and end under the black window surround (v5, so no gap stops in open paint)"
+   },
+   {
+    "a": "wheel_front_l_04254c",
+    "b": "wheel_front_l_54b383",
+    "cross": 224,
+    "under1mm": 56,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_l_463760",
+    "b": "wheel_front_l_cf15bb",
+    "cross": 264,
+    "under1mm": 408,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_l_54b383",
+    "b": "wheel_front_l_cf15bb",
+    "cross": 906,
+    "under1mm": 464,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_l_b5a826",
+    "b": "wheel_front_l_ec3017",
+    "cross": 64,
+    "under1mm": 13,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_r_0e9fcd",
+    "b": "wheel_front_r_80332f",
+    "cross": 64,
+    "under1mm": 13,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_r_43d262",
+    "b": "wheel_front_r_842fcc",
+    "cross": 906,
+    "under1mm": 464,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_r_43d262",
+    "b": "wheel_front_r_b1fd38",
+    "cross": 224,
+    "under1mm": 56,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_front_r_842fcc",
+    "b": "wheel_front_r_e2115c",
+    "cross": 304,
+    "under1mm": 408,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_l_7acbab",
+    "b": "wheel_rear_l_9cc100",
+    "cross": 224,
+    "under1mm": 56,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_l_9cc100",
+    "b": "wheel_rear_l_dab146",
+    "cross": 906,
+    "under1mm": 464,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_l_ab9d26",
+    "b": "wheel_rear_l_e3ff04",
+    "cross": 64,
+    "under1mm": 13,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_l_c44467",
+    "b": "wheel_rear_l_dab146",
+    "cross": 264,
+    "under1mm": 408,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_r_0677cf",
+    "b": "wheel_rear_r_d4d079",
+    "cross": 304,
+    "under1mm": 408,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_r_3eeaef",
+    "b": "wheel_rear_r_7899c6",
+    "cross": 64,
+    "under1mm": 13,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_r_556c33",
+    "b": "wheel_rear_r_a71fc9",
+    "cross": 224,
+    "under1mm": 56,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "wheel_rear_r_556c33",
+    "b": "wheel_rear_r_d4d079",
+    "cross": 906,
+    "under1mm": 464,
+    "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+   },
+   {
+    "a": "window_reveal",
+    "b": "window_trim",
+    "cross": 2501,
+    "under1mm": 1420,
+    "reason": "v7: bright reveal moulding seated on the outer edge of the black window surround"
+   }
+  ]
+ },
+ "orphan": {
+  "status": "PASS",
+  "orphans": 0,
+  "approved_small_pieces": 78,
+  "failures": []
+ },
+ "all": "FAIL"
+}

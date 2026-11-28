@@ -43,11 +43,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - run: npm ci --no-audit --no-fund   # @anthropic-ai/sdk (reads the Uploads screen instruction)
+        working-directory: host
       - run: node test.mjs
+        working-directory: host
+      - run: node test-builds.mjs   # Uploads screen builds: instruction reading (word reader + Claude against a fake API), queue, builder inbox, result, retry, real-size scaling
         working-directory: host
       - run: node test-connect.mjs   # BIRCO-APPLINK-HUB v1 + BIRCO-ASK v1 (Connect, ask API, company A vs B)
         working-directory: host
       - run: node test-gen.mjs   # on-screen image to 3D against a fake Replicate API (no paid runs): confirm, cap, ledger, result
+        working-directory: host
+      - run: node test-edit-understand.mjs   # everyday words in Edit with instructions: "add detail" edit, Claude rewriting words into commands (fake API), rebuild of a photo-built model
         working-directory: host
       - run: node --test test-corrections.mjs test-edit.mjs test-appearance.mjs test-issues.mjs   # in-app Edit with instructions + per-part looks (tap a part) + problem reports with screenshots: edits, checks, versions, rollback, geometry untouched by looks
         working-directory: host

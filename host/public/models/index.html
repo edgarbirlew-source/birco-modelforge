@@ -60,7 +60,7 @@ textarea{min-height:60px}
 
 <div class="card" id="make">
   <h2>Make a 3D model</h2>
-  <p class="sub">Pick up to 5 pictures of the same thing (front, sides, back, top on a plain background work best). ModelForge turns them into a textured 3D model with Rodin Gen-2. Each run is charged to your Replicate account, so you confirm the cost before it starts.</p>
+  <p class="sub">Pick up to 5 pictures of the same thing (front, sides, back, top on a plain background work best). ModelForge turns them into a textured 3D model on its own GPU builder, and you confirm before it starts.</p>
   <div class="kinds" id="kinds">
     <button data-k="character" class="on">Character</button><button data-k="vehicle">Vehicle</button><button data-k="object">Object</button>
   </div>
@@ -75,7 +75,7 @@ textarea{min-height:60px}
     <div class="row"><button class="primary" id="go">Start the run</button><button id="cancel">Cancel</button></div>
   </div>
   <div id="gmsg"></div>
-  <p class="note">The result is the raw model from Rodin. Rigging and moves (characters) or the wheel split and paint classes (vehicles) are the Blender finish step, which still runs through Claude.</p>
+  <p class="note">The result is the raw model from the builder. Rigging and moves (characters) or the wheel split and paint classes (vehicles) are the Blender finish step, which still runs through Claude.</p>
 </div>
 </div>
 
@@ -210,11 +210,12 @@ function renderDetails(it) {
 let LIB = [], JOBS = [], QUOTE = null;
 const itemHtml = it => `<div class="item" data-key="${esc(it.key)}">${it.thumb ? `<img alt="" src="${esc(it.thumb)}">` : '<div class="ph">3D</div>'}<div><b>${esc(it.title)}</b><small>${esc(it.sub)}</small>${it.tag ? `<span class="tag ${it.tagCls}">${esc(it.tag)}</span>` : ''}</div></div>`;
 function bindList(el, items) { el.onclick = e => { const k = e.target.closest('.item')?.dataset.key; const it = items.find(x => x.key === k); if (it) show(it); }; }
-const STATUS = { starting: ['Starting', 'warn'], processing: ['Making the model', 'warn'], succeeded: ['Ready', 'ok'], failed: ['Failed, not usable', 'bad'], canceled: ['Canceled', 'bad'] };
+const STATUS = { queued: ['Waiting for the builder', 'warn'], building: ['Building', 'warn'], starting: ['Starting', 'warn'], processing: ['Making the model', 'warn'], succeeded: ['Ready', 'ok'], failed: ['Failed, not usable', 'bad'], canceled: ['Canceled', 'bad'] };
 function jobItem(j) {
   const [t, c] = STATUS[j.status] || [j.status, 'warn'];
-  return { key: 'job-' + j.id, category: { character: 'characters', vehicle: 'vehicles', object: 'objects' }[j.kind] || 'objects', title: j.name, sub: `${j.kind} · ${new Date(j.created).toLocaleString()}`, tag: t, tagCls: c, thumb: j.images?.[0], glb: j.status === 'succeeded' ? j.model : null,
-    photos: j.images, summary: j.status === 'succeeded' ? 'Raw model from Rodin Gen-2, made from your pictures. Hidden sides are predicted, not measured.' : j.error ? 'This run did not finish: ' + j.error : 'Rodin is still making this model. It usually takes a few minutes; this list updates by itself.',
+  return { key: 'job-' + j.id, category: { character: 'characters', creature: 'creatures', vehicle: 'vehicles', object: 'objects', building: 'buildings', scenery: 'world' }[j.kind] || 'objects', title: j.name, sub: `${j.kind} · ${new Date(j.created).toLocaleString()}`, tag: t, tagCls: c, thumb: j.images?.[0], glb: j.status === 'succeeded' ? j.model : null,
+    photos: j.images, summary: j.route === 'gpu' ? (j.instruction ? `You asked: “${j.instruction}”. ` : '') + (j.status === 'succeeded' ? `Raw model from ${j.engine || 'the GPU builder'}, made from your pictures. Hidden sides are predicted, not measured.${j.size?.applied ? ` Scaled to about ${j.size.length_m} m long (${j.size.basis}).` : ''}` : j.error ? 'This build did not finish: ' + j.error : (j.step || 'The builder is working on it; this list updates by itself.')) :
+      j.status === 'succeeded' ? 'Raw model from Rodin Gen-2, made from your pictures. Hidden sides are predicted, not measured.' : j.error ? 'This run did not finish: ' + j.error : 'Rodin is still making this model. It usually takes a few minutes; this list updates by itself.',
     checks: j.status === 'succeeded' ? [['Model file received (' + (j.bytes ? (j.bytes / 1048576).toFixed(1) + ' MB' : '') + ')', true], ['Blender finish for the game (rig and moves, or wheels and paint)', null], ['Owner look review', null]] : [] };
 }
 const ARCHIVE = new URLSearchParams(location.search).get('view') === 'archive';
@@ -258,7 +259,7 @@ async function loadJobs() {
       else $('badge').textContent='That generated model is unavailable.';
     }
     if (sel?.key?.startsWith('job-')) { const now = JOBS.find(x => x.key === sel.key); if (now && (now.glb !== sel.glb || now.tag !== sel.tag)) show(now); }
-    clearTimeout(pollT); if (d.jobs.some(j => j.status === 'starting' || j.status === 'processing')) pollT = setTimeout(loadJobs, 8000);
+    clearTimeout(pollT); if (d.jobs.some(j => j.status === 'starting' || j.status === 'processing')) pollT = setTimeout(loadJobs, 8000); else if (d.jobs.some(j => j.status === 'queued' || j.status === 'building')) pollT = setTimeout(loadJobs, 30000);
   } catch { $('made').innerHTML = '<span class="note">Could not load the list.</span>'; }
 }
 
@@ -267,7 +268,12 @@ let kind = 'character', picked = [];
 $('kinds').onclick = e => { const k = e.target.dataset?.k; if (!k) return; kind = k; $('kinds').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); hideConfirm(); };
 function spendLine() {
   if (!QUOTE) return;
-  const q = QUOTE; let t = `Each run costs about $${q.est.toFixed(2)}. Spent so far $${q.spent.toFixed(2)} of your $${q.cap.toFixed(2)} cap ($${q.remaining.toFixed(2)} left).`;
+  const q = QUOTE;
+  if (q.route === 'gpu') { // no Replicate key: ModelForge's own GPU builder makes it (Hunyuan3D-2, the same as the Uploads screen)
+    $('spend').innerHTML = `<span>Built on ModelForge's own GPU, about $${esc(q.est_text)} a run from your $${q.cap}/month GPU cap. It uses the clearest of your pictures. Usually ready in 15 to 40 minutes.</span>`;
+    $('review').textContent = 'Review and build'; $('review').disabled = !picked.length; return;
+  }
+  let t = `Each run costs about $${q.est.toFixed(2)}. Spent so far $${q.spent.toFixed(2)} of your $${q.cap.toFixed(2)} cap ($${q.remaining.toFixed(2)} left).`;
   if (!q.allowed) t += ' The cap is reached, so new runs are blocked.';
   if (!q.token_set) t += ' The Replicate key is not set on the ModelForge server yet, so runs cannot start.';
   $('spend').innerHTML = `<span class="${q.allowed && q.token_set ? '' : 'bad'}">${esc(t)}</span>`;
@@ -290,7 +296,8 @@ function hideConfirm() { $('confirm').hidden = true; }
 $('review').onclick = async () => {
   QUOTE = await (await fetch('/api/gen/quote')).json(); spendLine(); if ($('review').disabled) return;
   const q = QUOTE;
-  $('ctext').innerHTML = `Start a Rodin Gen-2 run on ${picked.length} picture${picked.length > 1 ? 's' : ''} as a <b>${esc(kind)}</b>?<br>This charges about <b>$${q.est.toFixed(2)}</b> to your Replicate account. After it, spend so far will be $${(q.spent + q.est).toFixed(2)} of your $${q.cap.toFixed(2)} cap.`;
+  if (q.route === 'gpu') { $('ctext').innerHTML = `Build a <b>${esc(kind)}</b> from ${picked.length} picture${picked.length > 1 ? 's' : ''} on the ModelForge GPU?<br>About <b>$${esc(q.est_text)}</b> from your $${q.cap}/month GPU cap. The builder will not start if the month's cap is used up.`; $('go').textContent = 'Build it'; }
+  else $('ctext').innerHTML = `Start a Rodin Gen-2 run on ${picked.length} picture${picked.length > 1 ? 's' : ''} as a <b>${esc(kind)}</b>?<br>This charges about <b>$${q.est.toFixed(2)}</b> to your Replicate account. After it, spend so far will be $${(q.spent + q.est).toFixed(2)} of your $${q.cap.toFixed(2)} cap.`;
   $('confirm').hidden = false; $('confirm').scrollIntoView({ block: 'nearest' });
 };
 $('cancel').onclick = hideConfirm;
@@ -298,7 +305,7 @@ $('go').onclick = async () => {
   $('go').disabled = true; $('gmsg').textContent = 'Starting…';
   try {
     const r = await fetch('/api/gen/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MF': '1' },
-      body: JSON.stringify({ images: picked, kind, name: $('gname').value, prompt: $('gprompt').value, confirm: { est: QUOTE.est, spent: QUOTE.spent } }) });
+      body: JSON.stringify({ images: picked, kind, name: $('gname').value, prompt: $('gprompt').value, confirm: QUOTE.route === 'gpu' ? { route: 'gpu' } : { est: QUOTE.est, spent: QUOTE.spent } }) });
     const d = await r.json(); if (d.quote) { QUOTE = d.quote; spendLine(); }
     if (!r.ok) { $('gmsg').innerHTML = `<span class="bad">${esc(d.error || 'Could not start')}</span>`; return; }
     $('gmsg').innerHTML = '<span class="ok">Started. It shows under Made on this screen and opens when ready.</span>';

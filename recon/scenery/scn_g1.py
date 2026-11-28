@@ -120,8 +120,10 @@ def clump(core, leaf, c, r, cc, R, csy, cols, rng, cards=5, lod=0):
         leaf.quad(*q)
 
 
-def broadleaf(sp, seed, lod=0, season='leaf'):
+def broadleaf(sp, seed, lod=0, season='leaf', game=False):
     S = SPECIES[sp]; rng = Rng(seed * 7919 + 17)
+    # near version detail: trunk rings, trunk sides, limb rings, limb sides, twig rings, twig sides (game copy: lighter, same curves)
+    TR, TS, LR, LS, BR, BS = (7, 8, 6, 6, 4, 4) if game else (12, 14, 9, 10, 5, 7)
     H = rng.u(*S['h']); fh = H * S['fork']; r0 = .2 + H * .022
     bark, core, leaf = Part('bark', 'bark'), Part('crown', 'leaf_core'), Part('leaf', 'leaf_card')
     bcol = s2l(S['bark']); cols = [s2l(c) for c in S[season]]
@@ -140,13 +142,13 @@ def broadleaf(sp, seed, lod=0, season='leaf'):
         if birch and lod == 0 and k is not None and (math.sin(t * 60 + k) > .7): c = jit(c, .35)
         return c
     if lod == 0:  # v2 detail: curved trunk with root flare and bark furrows, 14 sides, 12 rings
-        tp, tr = spline(trunk, [r0 * 1.25, r0, r0 * .78, r0 * .45], 12); nr = len(tp)
+        tp, tr = spline(trunk, [r0 * 1.25, r0, r0 * .78, r0 * .45], TR); nr = len(tp)
         def rough0(k, s, nr=nr):
-            t = k / (nr - 1); ang = s / 14 * 2 * math.pi
+            t = k / (nr - 1); ang = s / TS * 2 * math.pi
             flare = .55 * max(0, math.cos(5 * ang + ph)) ** 2 * max(0, 1 - t * 5)
             furrow = (.07 if not birch else .02) * abs(math.sin(ang * 7 + t * 3 + ph))
             return flare + furrow - .035
-        tube(bark, tp, tr, 14, bcol, colf=lambda t: bark_col(t, t * 13), rough=rough0)
+        tube(bark, tp, tr, TS, bcol, colf=lambda t: bark_col(t, t * 13), rough=rough0)
     else:
         tube(bark, trunk, [r0 * 1.25, r0, r0 * .78, r0 * .45], seg, bcol, colf=lambda t: bark_col(t, t * 13), rough=rough)
     cc = np.array([top[0], fh + (H - fh) * .55, top[2]]); R = max(S['crown'][1] * 2.2, (H - fh) * .55)
@@ -162,8 +164,8 @@ def broadleaf(sp, seed, lod=0, season='leaf'):
         if lod == 0:  # curved limb: leaves the trunk steeper, bends out, tips droop a little; starts inside the trunk
             inner = base - d * r0 * .4 + np.array([0, -r0 * .6, 0])
             bend = base + d * L * .3 + np.array([0, L * .12, 0]); mid2 = base + d * L * .68 + np.array([0, L * .06, 0])
-            lp, lr = spline([inner, bend, mid2, end], [r0 * .7, r0 * .46, r0 * .3, r0 * .14], 9)
-            tube(bark, lp, lr, 10, bcol, colf=lambda t: bark_col(.4 + t))
+            lp, lr = spline([inner, bend, mid2, end], [r0 * .7, r0 * .46, r0 * .3, r0 * .14], LR)
+            tube(bark, lp, lr, LS, bcol, colf=lambda t: bark_col(.4 + t))
         else:
             tube(bark, [base, mid, end], [r0 * .62, r0 * .38, r0 * .16], 4, bcol, colf=lambda t: bark_col(.4 + t))
         tips.append((end, 1.0))
@@ -171,8 +173,8 @@ def broadleaf(sp, seed, lod=0, season='leaf'):
             for q in range(2):
                 m0 = base + (end - base) * rng.u(.45, .7); a2 = a + (q - .5) * 1.5 + (rng() - .5) * .5
                 d2 = nrm(np.array([math.cos(a2), .55 + rng() * .5, math.sin(a2)])); e2 = m0 + d2 * L * rng.u(.35, .5)
-                bp, br = spline([m0 - d2 * r0 * .15, m0 + d2 * L * .2 + np.array([0, L * .04, 0]), e2], [r0 * .28, r0 * .18, r0 * .08], 5)
-                tube(bark, bp, br, 7, bcol, colf=lambda t: bark_col(.6 + t))
+                bp, br = spline([m0 - d2 * r0 * .15, m0 + d2 * L * .2 + np.array([0, L * .04, 0]), e2], [r0 * .28, r0 * .18, r0 * .08], BR)
+                tube(bark, bp, br, BS, bcol, colf=lambda t: bark_col(.6 + t))
                 tips.append((e2, .8))
     tips.append((np.array([top[0] + lean * .2, H * .93, top[2]]), 1.05))
     CR = rng.u(*S['crown'])
@@ -451,8 +453,16 @@ def build(game_dir=None):
     report['scn_roadside'] = dict(bytes=K.write(os.path.join(OUT, 'scn_roadside_v1.glb'), dict(kit='scn_roadside', version=1)), variants=rows)
     if game_dir:
         os.makedirs(game_dir, exist_ok=True)
-        for k, v in (('scn_trees', 2), ('scn_roadside', 1)):  # rocks v2 come from scn_rocks_g2.py
-            open(os.path.join(game_dir, k + '.glb'), 'wb').write(open(os.path.join(OUT, f'{k}_v{v}.glb'), 'rb').read())
+        open(os.path.join(game_dir, 'scn_roadside.glb'), 'wb').write(open(os.path.join(OUT, 'scn_roadside_v1.glb'), 'rb').read())  # rocks: scn_rocks_g2.py
+        G = Kit('scn_trees'); G.mat('bark', .9); G.mat('leaf_core', .9)  # trees v2, game copy: same shapes, lighter near version (fewer sides)
+        G.mat('leaf_card', .8, tex=leaf_tile_png(2), mask=True, double=True); G.mat('frond_card', .8, tex=leaf_tile_png(1), mask=True, double=True)
+        for sp in SPECIES:
+            for seed in (1, 2):
+                G.variant(f'{sp}_{"ab"[seed - 1]}', (0, 0, 0), [broadleaf(sp, seed, 0, game=True)[0], broadleaf(sp, seed, 1)[0]], dict(game=True))
+        for kind in CONIFERS:
+            for seed in (1, 2):
+                G.variant(f'{kind}_{"ab"[seed - 1]}', (0, 0, 0), [conifer(kind, seed, 0)[0], conifer(kind, seed, 1)[0]], dict(game=True))
+        G.write(os.path.join(game_dir, 'scn_trees.glb'), dict(kit='scn_trees', version=2, game=True))
     return report
 
 

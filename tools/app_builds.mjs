@@ -1,0 +1,129 @@
+// Runs builds the owner started from the ModelForge app's Uploads screen ("make a buffalo for the forest maps").
+// Used by .github/workflows/app-builds.yml; the app is reached with this workflow's GitHub Actions identity token
+// (audience modelforge-issues), so no secret is stored in the app. GPU work uses the owner-approved RunPod route
+// (engine/gen3d/gpu/runpod_run.py, $10/month cap, key only in the RUNPOD_API_KEY Actions secret).
+//
+//   node tools/app_builds.mjs poll    WORK              queue a build from workflow inputs (if any), fetch queued builds + photos
+//   node tools/app_builds.mjs prepare WORK GJ RUN       cap check, write GPU jobs (GJ = mf-gen-jobs checkout, RUN = run folder)
+//   node tools/app_builds.mjs finish  WORK GJ RUN       copy results to GJ, scale, send the model (or the reason) to the app
+import { mkdir, writeFile, readFile, readdir, cp, stat } from 'node:fs/promises';
+import { existsSync, appendFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const APP = process.env.MF_APP_URL || 'https://modelforge-web-production.up.railway.app';
+const CAP = +(process.env.GPU_CAP_USD || 10), RESERVE = 0.5; // a build is not started unless $0.50 of the month's cap is left
+const [cmd, WORK, GJ, RUN] = process.argv.slice(2);
+const RUN_URL = process.env.GITHUB_RUN_ID ? `https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : null;
+
+let tok = null;
+async function auth() {
+  if (!tok) {
+    const r = await fetch(process.env.ACTIONS_ID_TOKEN_REQUEST_URL + '&audience=modelforge-issues', { headers: { Authorization: 'bearer ' + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN } });
+    if (!r.ok) throw new Error('id token ' + r.status); tok = (await r.json()).value;
+  }
+  return { Authorization: 'Bearer ' + tok };
+}
+async function app(path, opts = {}) {
+  const r = await fetch(APP + path, { ...opts, headers: { ...(await auth()), ...(opts.headers || {}) } });
+  if (!r.ok) throw new Error(path.split('?')[0] + ' -> ' + r.status + ' ' + (await r.text()).slice(0, 200));
+  return r;
+}
+const status = (id, body) => app('/api/inbox/builds/status', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, run: RUN_URL, ...body }) })
+  .catch(e => console.log('status not sent for', id, e.message));
+const out = (k, v) => process.env.GITHUB_OUTPUT && appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`);
+const jobName = b => `app_${b.id.replace(/[^\w-]/g, '_')}_a${b.attempt || 1}`;
+const builds = async () => { try { return JSON.parse(await readFile(join(WORK, 'builds.json'), 'utf8')); } catch { return []; } };
+
+async function poll() {
+  await mkdir(WORK, { recursive: true });
+  if (process.env.MF_INSTRUCTION && process.env.MF_MATCH) { // a builder queues a build from photos already uploaded
+    const r = await app('/api/inbox/builds/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: process.env.MF_INSTRUCTION, match: process.env.MF_MATCH }) });
+    console.log('queued', JSON.stringify((await r.json()).job?.id));
+  }
+  const { builds: list } = await (await app('/api/inbox/builds')).json();
+  const take = list.slice(-2); // oldest first, at most two builds per run
+  for (const b of take) {
+    const d = join(WORK, b.id); await mkdir(d, { recursive: true });
+    for (const p of b.photos) await writeFile(join(d, `photo_${p.n}.${p.ext}`), Buffer.from(await (await app(p.url)).arrayBuffer()));
+  }
+  await writeFile(join(WORK, 'builds.json'), JSON.stringify(take, null, 1));
+  console.log(take.length + ' queued build(s): ' + take.map(b => `${b.name} (${b.id})`).join(', '));
+  out('count', take.length);
+}
+
+async function monthSpend() {
+  const month = new Date().toISOString().slice(0, 7); let usd = 0;
+  for (const j of await readdir(join(GJ, 'jobs')).catch(() => [])) {
+    const f = join(GJ, 'jobs', j, 'gpu_attempts.jsonl'); if (!existsSync(f)) continue;
+    for (const l of (await readFile(f, 'utf8')).split('\n')) { try { const r = JSON.parse(l); if ((r.finished_utc || '').startsWith(month)) usd += r.cost_usd_estimate || 0; } catch {} }
+  }
+  return +usd.toFixed(2);
+}
+
+async function prepare() {
+  const list = await builds(); let spent = await monthSpend(); console.log(`GPU spend this month $${spent} of $${CAP}`);
+  await mkdir(RUN, { recursive: true }); const ready = [];
+  for (const b of list) {
+    if (spent + RESERVE > CAP) { await status(b.id, { status: 'failed', error: `Not started: the GPU builder has used $${spent.toFixed(2)} of its $${CAP} monthly cap. Nothing was charged.` }); continue; }
+    const name = jobName(b), photos = b.photos.map(p => `photo_${p.n}.${p.ext}`);
+    const job = { id: name, model: 'hunyuan3d_2', images: photos, device: 'gpu', texture: true, gpu_attempt: 1, gpu_max_faces: Math.min(+b.faces || 150000, 400000), seed: 1234,
+      source: `ModelForge app build ${b.id}: owner's instruction "${b.instruction}". Owner-uploaded photos; the first is the input.`, app_build: b };
+    for (const dir of [join(GJ, 'jobs', name), join(RUN, name)]) {
+      await mkdir(dir, { recursive: true });
+      for (const f of photos) await cp(join(WORK, b.id, f), join(dir, f));
+      await writeFile(join(dir, 'job.json'), JSON.stringify(job, null, 1));
+    }
+    await status(b.id, { status: 'building', step: 'Building on the GPU: cutting the subject out of the photo, making the shape, then painting it. Usually 15 to 40 minutes.' });
+    ready.push(b.id); spent += RESERVE;
+  }
+  out('count', ready.length);
+}
+
+// Puts the model at a believable size: longest horizontal side = the typical length, standing on the ground, centred.
+// Only when the file has plain top-level nodes (no rotations), so the box read from the accessors is the real box.
+export function scaleGlb(buf, lengthM) {
+  if (buf.toString('latin1', 0, 4) !== 'glTF') return null;
+  const jl = buf.readUInt32LE(12), j = JSON.parse(buf.toString('utf8', 20, 20 + jl)), rest = buf.subarray(20 + jl);
+  const sc = j.scenes?.[j.scene || 0]; if (!sc?.nodes?.length) return null;
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  const walk = (ni, depth) => { const n = j.nodes[ni];
+    if (n.matrix || n.rotation || n.scale || n.translation) return false;
+    if (n.mesh != null) for (const p of j.meshes[n.mesh].primitives) { const a = j.accessors[p.attributes.POSITION]; if (!a?.min) return false;
+      for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], a.min[k]); hi[k] = Math.max(hi[k], a.max[k]); } }
+    return (n.children || []).every(c => walk(c, depth + 1)); };
+  if (!sc.nodes.every(n => walk(n, 0)) || !isFinite(lo[0])) return null;
+  const len = Math.max(hi[0] - lo[0], hi[2] - lo[2]); if (!(len > 0)) return null;
+  const s = lengthM / len;
+  j.nodes.push({ name: 'mf_real_size', scale: [s, s, s], translation: [-s * (lo[0] + hi[0]) / 2, -s * lo[1], -s * (lo[2] + hi[2]) / 2], children: sc.nodes });
+  sc.nodes = [j.nodes.length - 1];
+  let js = Buffer.from(JSON.stringify(j)); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 0x20)]);
+  const head = Buffer.alloc(20); head.write('glTF', 0, 'latin1'); head.writeUInt32LE(2, 4); head.writeUInt32LE(20 + js.length + rest.length, 8); head.writeUInt32LE(js.length, 12); head.write('JSON', 16, 'latin1');
+  return { glb: Buffer.concat([head, js, rest]), scale: s, size: [(hi[0] - lo[0]) * s, (hi[1] - lo[1]) * s, (hi[2] - lo[2]) * s] };
+}
+
+async function finish() {
+  for (const b of await builds()) {
+    const name = jobName(b), src = join(RUN, name);
+    if (!existsSync(join(src, 'job.json'))) continue; // not started (cap) and already reported
+    for (const f of ['out_gpu', 'gpu_attempts.jsonl']) if (existsSync(join(src, f))) await cp(join(src, f), join(GJ, 'jobs', name, f), { recursive: true });
+    let meta = {}; try { meta = JSON.parse(await readFile(join(src, 'out_gpu', 'meta.json'), 'utf8')); } catch {}
+    const cost = meta.cost_usd_estimate ?? null;
+    const file = ['textured.glb', 'mesh.glb'].map(f => join(src, 'out_gpu', f)).find(f => existsSync(f));
+    if (meta.status !== 'done' || !file) {
+      await status(b.id, { status: 'failed', cost, error: 'The GPU builder did not finish: ' + String(meta.error || 'no model came back').slice(0, 250) + (cost ? ` (cost about $${cost.toFixed(2)})` : '') });
+      continue;
+    }
+    let glb = await readFile(file), scaled = 0;
+    if (b.size?.length_m) { const r = scaleGlb(glb, b.size.length_m); if (r) { glb = r.glb; scaled = 1; console.log(b.id, 'scaled x' + r.scale.toFixed(3), 'size m', r.size.map(v => v.toFixed(2)).join(' x ')); } }
+    await writeFile(join(GJ, 'jobs', name, 'out_gpu', 'app_model.glb'), glb);
+    await app(`/api/inbox/builds/result?id=${encodeURIComponent(b.id)}&scaled=${scaled}${cost != null ? '&cost=' + cost : ''}`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: glb });
+    console.log(b.id, 'model sent to the app', glb.length, 'bytes', textured(file) ? '(textured)' : '(shape only)');
+  }
+}
+const textured = f => f.endsWith('textured.glb');
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const run = { poll, prepare, finish }[cmd];
+  if (!run || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish WORK [GJ RUN]'); process.exit(2); }
+  await run();
+}

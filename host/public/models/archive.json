@@ -804,7 +804,7 @@
   {
    "id": "ccc_mopar_v1",
    "title": "'70 Muscle Coupe v1",
-   "note": "Rodin Gen-2 scan with the Perceptifx clean-up, sha256 6ec47412...; the file the game uses",
+   "note": "Rodin Gen-2 scan with the Perceptifx clean-up, sha256 6ec47412...; the game file until car-game PR #378",
    "category": "vehicles",
    "from": "Models",
    "why": "Replaced by v2 on 2026-11-27 (procedural Blender build, recon/coupe/coupe_g1.py). Kept for rollback.",
@@ -917,6 +917,42 @@
    "why": "Replaced by v2 on 2026-11-27: curved limbs and detailed trunks. Kept for rollback.",
    "glb": "/models/data/scn_trees_v1.glb",
    "from": "Models"
+  },
+  {
+   "id": "ccc_skyhopper_v1",
+   "title": "Sky Hopper v1",
+   "note": "First Sky Hopper, recon/skyhopper/skyhopper_g1.py, PR #276",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v2 on 2026-11-27: Edgar said it needed more detail. Kept for rollback.",
+   "glb": "/models/data/ccc_skyhopper_v1.glb"
+  },
+  {
+   "id": "ccc_air_heli_v1",
+   "title": "Gunship Helicopter v1",
+   "note": "the game's Gunship Helicopter on 2026-11-27 (car-game assets/vehicles/heli.glb, long triangles split)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by the finish + detail pass v2 on 2026-11-27. v1 stays the game's Gunship Helicopter until Edgar approves v2. Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_air_heli_v1.glb"
+  },
+  {
+   "id": "scn_cacti_v1",
+   "title": "Scenery kit: cacti v1 (smooth ribs, painted spines)",
+   "note": "sha256 361403b0...",
+   "category": "world",
+   "why": "Replaced by v2 on 2026-11-28: Edgar said the cacti need more detail. Kept for rollback.",
+   "glb": "/models/data/scn_cacti_v1.glb",
+   "from": "Models"
+  },
+  {
+   "id": "ccc_mopar_v2",
+   "title": "'70 Muscle Coupe v2",
+   "note": "recon/coupe/coupe_g1.py master (158,339 tris), sha256 83739b2b...; Edgar approved it for the game 2026-11-27",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v3 on 2026-11-27: same car with more polygons for the curves and cuts (Edgar). Kept for rollback.",
+   "glb": "/models/data/ccc_mopar_v2.glb"
   },
   {
    "id": "ccc_supercar_v16",

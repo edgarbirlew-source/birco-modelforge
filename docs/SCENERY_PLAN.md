@@ -110,6 +110,19 @@ far versions unchanged. Roadside pieces are man-made (poles, rails, signs) so th
 v1 files stay in the archive (scn_rocks_v1, scn_trees_v1). Shots: evidence/scenery_g2 (close1 vs close1_v1_before, lods,
 trees_close2 vs trees_close_v1_before). The car-game preview still uses v1 until Edgar approves the look.
 
+### Game copies and frame budget (2026-11-27)
+
+Edgar approved rocks v2 and trees v2 for the game ("Rocks and trees look good"). The game copies are lighter than the ModelForge
+versions so a forest map stays inside the frame budget (the iPad choppiness fix of the same day): rocks 320 near / 80 far (smooth
+shaded, same outline; the detail 20,480 version stays in ModelForge), trees with the same curved limbs on fewer sides
+(`scn_g1.py --game DIR` and `scn_rocks_g2.py --game DIR`).
+
+### Cacti kit v1 (2026-11-27, for Edgar's look review)
+
+recon/scenery/scn_cacti_g1.py, library scn_cacti: tall saguaro with arms, young saguaro, saguaro spear, barrel, prickly pear,
+ocotillo, agave. Rounded ribs with darker grooves and pale spine lines, smooth shaded. Game versions: near 240-770 triangles,
+far 54-140 (today's cacti average 1,413, the heaviest scenery in the game). Not in the game until Edgar approves the look.
+
 ## 4. Owner decisions
 
 - Look review of the three kits in the Workbench, then whether the preview goes into the game for everyone.
@@ -195,3 +208,12 @@ trees_close2 vs trees_close_v1_before). The car-game preview still uses v1 until
 | Sky Citadel | Battle | city |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 0.16M |
 | Dinosaur Jungle Crossing | Trip leg | forest | 583 | 1,020 | 220 | 222 |  |  |  |  |  |  |  | 1 | 18 |  |  | 1.55M |
 | Hollow Earth | Trip leg | desert |  |  | 414 | 764 | 800 |  |  |  |  |  |  | 1 | 18 |  |  | 1.50M |
+
+## Cacti v2 (2026-11-28)
+
+Edgar: "The cacti need more detail." `recon/scenery/scn_cacti_g2.py` replaces v1 in the library (`scn_cacti` -> `data/scn_cacti_v2.glb`; v1 kept in archive.json).
+- Ribs wander and pinch at growth rings; felt areoles on each rib crest with real 3D spine clusters (detail version only); corky grey base on old saguaros.
+- Saguaro arms start inside the trunk, swell out through a smooth collar where the ribs fade in, sag, then bend up; white flowers and red fruit on the crown.
+- Barrel (red spines, yellow flowers), prickly pear (thick pads, glochids, fruit), ocotillo (thorny canes, leaves, red tips), agave (teeth, tip spines).
+- Detail lod0 5,000-56,000 tris per plant (file 191,947, under the PFX-M01 200k limit); game near ~340-2,000, far ~96-410. `--game DIR` writes near/far as lod0/lod1.
+- Not in the game until Edgar approves.
