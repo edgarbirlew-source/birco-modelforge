@@ -18,9 +18,10 @@ const CAP = +(process.env.GPU_CAP_USD || 10), RESERVE = 0.5; // a build is not s
 const [cmd, WORK, GJ, RUN] = process.argv.slice(2);
 const RUN_URL = process.env.GITHUB_RUN_ID ? `https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : null;
 
-let tok = null;
-async function auth() {
-  if (!tok) {
+let tok = null, tokAt = 0;
+async function auth() { // GitHub identity tokens are short-lived: a fresh one every 4 minutes (a part split runs 30+ minutes)
+  if (!tok || Date.now() - tokAt > 4 * 60e3) {
+    tokAt = Date.now();
     const r = await fetch(process.env.ACTIONS_ID_TOKEN_REQUEST_URL + '&audience=modelforge-issues', { headers: { Authorization: 'bearer ' + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN } });
     if (!r.ok) throw new Error('id token ' + r.status); tok = (await r.json()).value;
   }
