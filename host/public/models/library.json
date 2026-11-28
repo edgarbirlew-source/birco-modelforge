@@ -545,26 +545,25 @@
   },
   {
    "id": "ccc_supercar",
-   "title": "Supercar v16",
-   "date": "2026-11-27",
-   "glb": "data/ccc_supercar_v16.glb",
-   "sha256": "5fce972f2f466e9cc1e8c9acad6fd5ccf3bbe7eba6db94f1ff3c86751ec328ee",
-   "thumb": "img/ccc_supercar_v16.jpg",
+   "title": "Supercar v17",
+   "date": "2026-11-28",
+   "glb": "data/ccc_supercar_v17.glb",
+   "sha256": "373b6fce1dd863b6b40287decdd9dfc00f2de6f2100ab8801871fe11df7533c1",
+   "thumb": "img/ccc_supercar_v17.jpg",
    "photos": [
-    "img/ccc_supercar_v16.jpg",
-    "img/ccc_supercar_v16_views.jpg",
-    "img/ccc_supercar_v16_before_after.jpg",
-    "img/ccc_supercar_v16_zebra.jpg"
+    "img/ccc_supercar_v17.jpg",
+    "img/ccc_supercar_v17_views.jpg",
+    "img/ccc_supercar_v17_before_after.jpg"
    ],
-   "summary": "The same supercar with the body shape fixed before the paint: built from the full 1.46 million triangle shell, its panels faired smooth (ripples up to about 60 cm across removed, creases held), exact circular wheel arches, smooth headlight and tail-light lenses, vent floors and engine cover, and no white spike in the headlights. This viewer copy is the full-detail 1.57 million triangle build (Edgar 2026-11-27: more polygons for the curves and cuts); game copy stays light at 193k. Zebra-stripe before/after in the photos.",
-   "source": "recon/supercar_clean/v16: v14 full-resolution shell (1.46M triangles), fair16.py (thin-plate fairing, cut-off 0.6 m, curvature pins), post16.py (circular arches), class transfer, build16.py (BODY_DEC=1.0, the 1.57M full-resolution master, quantized for the viewer) with lens/vent/deck relaxing; game copy = same build with BODY_DEC=0.055. Evidence: evidence/supercar_v16.",
+   "summary": "The same supercar with its body skin rebuilt from 457 traced cross-sections of the original: doors, rear quarters, roof, engine cover, rear deck and hood are smoothed only along the car's own lines, so ripples are gone while creases stay. Full detail 1.57 million triangles; game copy 195k. Nose, tail panel and lamp, grille and vent edges are still the v16 surfaces (next step). Before/after in the photos.",
+   "source": "recon/supercar_clean/v17 (sect.py, field.py, proj19.py) on the v16 shell, then the v16 build (build16.py, BODY_DEC=1.0 viewer, 0.055 game). Evidence: evidence/supercar_v17.",
    "checks": [
     [
      "Same car: outline vs the original game car 99.1% top, 98.2% side, 98.0% front",
      true
     ],
     [
-     "Shape before finish: zebra-stripe review of the bare body, v15 vs v16 (in the photos)",
+     "Shape before finish: zebra-stripe before/after v16 vs v17 (in the photos)",
      true
     ],
     [
@@ -572,11 +571,11 @@
      true
     ],
     [
-     "Game copy under 200k triangles (192,796, data/ccc_supercar_v16_game.glb)",
+     "Game copy under 200k triangles (195,319, data/ccc_supercar_v17_game.glb)",
      true
     ],
     [
-     "Owner look review on v16",
+     "Owner look review on v17",
      null
     ],
     [
@@ -587,7 +586,7 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/ccc_supercar_v16_game.glb"
+   "game_glb": "data/ccc_supercar_v17_game.glb"
   },
   {
    "id": "ccc_hotrod",
