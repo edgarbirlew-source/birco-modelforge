@@ -1,0 +1,104 @@
+{
+ "job": {
+  "id": "app_20261128T123814Z-d7b0d4_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.jpg",
+   "photo_1.jpg",
+   "photo_2.jpg",
+   "photo_3.jpg",
+   "photo_4.jpg",
+   "photo_5.jpg",
+   "photo_6.jpg"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 400000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261128T123814Z-d7b0d4: owner's instruction \"Elk\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261128T123814Z-d7b0d4",
+   "name": "Elk",
+   "kind": "creature",
+   "purpose": null,
+   "instruction": "Elk",
+   "size": {
+    "length_m": 2.4,
+    "basis": "typical adult bull elk, about 2.4 m nose to tail, not measured"
+   },
+   "faces": 400000,
+   "views": null,
+   "attempt": 1,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T123814Z-d7b0d4&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T123814Z-d7b0d4&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T123814Z-d7b0d4&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T123814Z-d7b0d4&n=3"
+    },
+    {
+     "n": 4,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T123814Z-d7b0d4&n=4"
+    },
+    {
+     "n": 5,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T123814Z-d7b0d4&n=5"
+    },
+    {
+     "n": 6,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T123814Z-d7b0d4&n=6"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":8.2357743462}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":8.2357743462}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":8.2357743462,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "2yehobv1fxp8f1",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "usd_per_hour": 0.34,
+ "job_uploaded_s": 34.0,
+ "device": "NVIDIA GeForce RTX 4090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0",
+ "model_load_s": 127.7,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 49.8,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 384120,
+  "faces": 768300,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 400000,
+ "texture_s": 291.8,
+ "texture_from": "the photo",
+ "pod_total_s": 668.2,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 705.4,
+ "cost_usd_estimate": 0.0666,
+ "finished_utc": "2026-11-28T12:52:06Z"
+}

@@ -1,0 +1,71 @@
+{
+ "id": "app_20261128T123814Z-d7b0d4_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.jpg",
+  "photo_1.jpg",
+  "photo_2.jpg",
+  "photo_3.jpg",
+  "photo_4.jpg",
+  "photo_5.jpg",
+  "photo_6.jpg"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 400000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261128T123814Z-d7b0d4: owner's instruction \"Elk\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261128T123814Z-d7b0d4",
+  "name": "Elk",
+  "kind": "creature",
+  "purpose": null,
+  "instruction": "Elk",
+  "size": {
+   "length_m": 2.4,
+   "basis": "typical adult bull elk, about 2.4 m nose to tail, not measured"
+  },
+  "faces": 400000,
+  "views": null,
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T123814Z-d7b0d4&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T123814Z-d7b0d4&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T123814Z-d7b0d4&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T123814Z-d7b0d4&n=3"
+   },
+   {
+    "n": 4,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T123814Z-d7b0d4&n=4"
+   },
+   {
+    "n": 5,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T123814Z-d7b0d4&n=5"
+   },
+   {
+    "n": 6,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T123814Z-d7b0d4&n=6"
+   }
+  ]
+ }
+}
