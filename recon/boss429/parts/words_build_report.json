@@ -1,0 +1,189 @@
+{
+ "count": 29,
+ "triangles": 400000,
+ "parts": {
+  "bumper_front": {
+   "triangles": 19033,
+   "surface_pct": 3.7
+  },
+  "bumper_rear": {
+   "triangles": 10235,
+   "surface_pct": 2.32
+  },
+  "deck_lid": {
+   "triangles": 15254,
+   "surface_pct": 5.26
+  },
+  "door_left": {
+   "triangles": 8223,
+   "surface_pct": 3.37
+  },
+  "door_right": {
+   "triangles": 8138,
+   "surface_pct": 3.3
+  },
+  "exhaust_left": {
+   "triangles": 1130,
+   "surface_pct": 0.11
+  },
+  "exhaust_right": {
+   "triangles": 1247,
+   "surface_pct": 0.12
+  },
+  "front_fender_left": {
+   "triangles": 17850,
+   "surface_pct": 4.08
+  },
+  "front_fender_right": {
+   "triangles": 19776,
+   "surface_pct": 4.4
+  },
+  "grille": {
+   "triangles": 2312,
+   "surface_pct": 0.64
+  },
+  "headlamp_left": {
+   "triangles": 790,
+   "surface_pct": 0.13
+  },
+  "headlamp_right": {
+   "triangles": 1445,
+   "surface_pct": 0.21
+  },
+  "hood": {
+   "triangles": 16665,
+   "surface_pct": 6.29
+  },
+  "hood_scoop": {
+   "triangles": 5271,
+   "surface_pct": 1.79
+  },
+  "interior": {
+   "triangles": 10662,
+   "surface_pct": 1.67
+  },
+  "mirror_left": {
+   "triangles": 1539,
+   "surface_pct": 0.17
+  },
+  "mirror_right": {
+   "triangles": 1496,
+   "surface_pct": 0.17
+  },
+  "nose_panel": {
+   "triangles": 8803,
+   "surface_pct": 1.3
+  },
+  "rear_quarter_left": {
+   "triangles": 20527,
+   "surface_pct": 4.73
+  },
+  "rear_quarter_right": {
+   "triangles": 18852,
+   "surface_pct": 4.53
+  },
+  "roof": {
+   "triangles": 34379,
+   "surface_pct": 12.76
+  },
+  "side_glass_left": {
+   "triangles": 2349,
+   "surface_pct": 0.45
+  },
+  "side_glass_right": {
+   "triangles": 3474,
+   "surface_pct": 0.61
+  },
+  "tail_panel": {
+   "triangles": 9576,
+   "surface_pct": 2.63
+  },
+  "underbody": {
+   "triangles": 82576,
+   "surface_pct": 21.13
+  },
+  "wheel_front_left": {
+   "triangles": 21871,
+   "surface_pct": 3.89
+  },
+  "wheel_front_right": {
+   "triangles": 18716,
+   "surface_pct": 3.39
+  },
+  "wheel_rear_left": {
+   "triangles": 18672,
+   "surface_pct": 3.42
+  },
+  "wheel_rear_right": {
+   "triangles": 19139,
+   "surface_pct": 3.43
+  }
+ },
+ "spec_check": [
+  {
+   "check": "length",
+   "expected_m": 4.76,
+   "measured_m": 4.8,
+   "off_pct": 0.8,
+   "pass": true,
+   "tol_pct": 3.0,
+   "source": "https://en.wikipedia.org/wiki/Boss_429_Mustang",
+   "note": "the builder already scales the model to this length, so it is not an independent check"
+  },
+  {
+   "check": "width",
+   "expected_m": 1.821,
+   "measured_m": 2.267,
+   "off_pct": 24.5,
+   "pass": false,
+   "tol_pct": 5.0,
+   "source": "https://en.wikipedia.org/wiki/Boss_429_Mustang"
+  },
+  {
+   "check": "height",
+   "expected_m": 1.28,
+   "measured_m": 1.46,
+   "off_pct": 14.1,
+   "pass": false,
+   "tol_pct": 5.0,
+   "source": "https://en.wikipedia.org/wiki/Boss_429_Mustang"
+  },
+  {
+   "check": "wheelbase",
+   "expected_m": 2.743,
+   "measured_m": 2.858,
+   "off_pct": 4.2,
+   "pass": false,
+   "tol_pct": 4.0,
+   "source": "https://www.ultimatecarpage.com/spec/8031/Ford-Mustang-Boss-429.html"
+  },
+  {
+   "check": "track_front",
+   "expected_m": 1.506,
+   "measured_m": 1.975,
+   "off_pct": 31.1,
+   "pass": false,
+   "tol_pct": 5.0,
+   "source": "https://www.ultimatecarpage.com/spec/8031/Ford-Mustang-Boss-429.html"
+  },
+  {
+   "check": "track_rear",
+   "expected_m": 1.486,
+   "measured_m": 1.977,
+   "off_pct": 33.0,
+   "pass": false,
+   "tol_pct": 5.0,
+   "source": "https://www.ultimatecarpage.com/spec/8031/Ford-Mustang-Boss-429.html"
+  },
+  {
+   "check": "mirror_size",
+   "expected_m": 0.267,
+   "measured_m": 0.214,
+   "off_pct": -19.7,
+   "pass": true,
+   "tol_pct": 35.0,
+   "source": "https://cgfordparts.com/products/outside-mirror-69-70-mustang-lh-4-25-base-length-holes-3-13-32-c9zz-17696-r",
+   "note": "69-70 Mustang outside mirror C9ZZ-17696-R, rectangular head, listed 10.5 x 4.25 x 3.75 (units not printed, read as inches); loose tolerance"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "match": [
+  "boss 429",
+  "boss429"
+ ],
+ "subject": "1969 Ford Mustang Boss 429 (SportsRoof)",
+ "gathered": "2026-11-28",
+ "dims": {
+  "length": {
+   "m": 4.76,
+   "tol": 0.03,
+   "source": "https://en.wikipedia.org/wiki/Boss_429_Mustang",
+   "note": "the builder already scales the model to this length, so it is not an independent check"
+  },
+  "width": {
+   "m": 1.821,
+   "tol": 0.05,
+   "source": "https://en.wikipedia.org/wiki/Boss_429_Mustang"
+  },
+  "height": {
+   "m": 1.28,
+   "tol": 0.05,
+   "source": "https://en.wikipedia.org/wiki/Boss_429_Mustang"
+  },
+  "wheelbase": {
+   "m": 2.743,
+   "tol": 0.04,
+   "source": "https://www.ultimatecarpage.com/spec/8031/Ford-Mustang-Boss-429.html"
+  },
+  "track_front": {
+   "m": 1.506,
+   "tol": 0.05,
+   "source": "https://www.ultimatecarpage.com/spec/8031/Ford-Mustang-Boss-429.html"
+  },
+  "track_rear": {
+   "m": 1.486,
+   "tol": 0.05,
+   "source": "https://www.ultimatecarpage.com/spec/8031/Ford-Mustang-Boss-429.html"
+  },
+  "mirror_size": {
+   "m": 0.267,
+   "tol": 0.35,
+   "source": "https://cgfordparts.com/products/outside-mirror-69-70-mustang-lh-4-25-base-length-holes-3-13-32-c9zz-17696-r",
+   "note": "69-70 Mustang outside mirror C9ZZ-17696-R, rectangular head, listed 10.5 x 4.25 x 3.75 (units not printed, read as inches); loose tolerance"
+  }
+ },
+ "parts": {
+  "wheels": "7 x 15 in (ultimatecarpage)",
+  "mirror": "rectangular head on a 4.25 in base (C9ZZ-17696-R)"
+ }
+}

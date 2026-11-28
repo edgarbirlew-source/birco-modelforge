@@ -441,7 +441,7 @@ window.__mfLooks=looks;
    workbench drafts. Archived models stay out. Library models load from /models/; drafts from this folder's data/. */
 const URLS=Object.create(null),LIB_IDS=Object.create(null),LABELS={candidate_c15:'F-350 truck C15 (draft)',gt40_g6:'GT40 G6 (preview)'};
 const WB_DRAFTS={vehicles:['candidate_c15','gt40_g6']},VIEWER={candidate_c15:'lib:f350_c15',gt40_g6:'lib:gt40_g6'};   /* VIEWER: vehicles that open in the vehicle viewer (paint, lights, views) */
-const GENERATED=Object.create(null);
+const GENERATED=Object.create(null);let PREFER_PARTS=null;
 const WB_CATS=[{id:'characters',label:'Characters'},{id:'vehicles',label:'Vehicles'},{id:'world',label:'Map and world pieces'},{id:'buildings',label:'Buildings'},{id:'objects',label:'Objects'}];
 async function addLibrary(){
   const sel=document.getElementById('model');const keep=sel.value;
@@ -455,9 +455,16 @@ async function addLibrary(){
         const jobs=(await r.json()).jobs;
         const j=Array.isArray(jobs)?jobs.find(x=>'job-'+x.id===requested&&x.status==='succeeded'&&x.model):null;
         if(j){
-          GENERATED[requested]={id:j.id,title:j.name||'Generated model',category:({character:'characters',vehicle:'vehicles'})[j.kind]||'objects'};
+          const cat=({character:'characters',vehicle:'vehicles'})[j.kind]||'objects', title=j.name||'Generated model';
+          GENERATED[requested]={id:j.id,title,category:cat};
           URLS[requested]='/api/gen/file?id='+encodeURIComponent(j.id)+'&f=model.glb';
-          LABELS[requested]=GENERATED[requested].title;
+          LABELS[requested]=title;
+          if(j.parts&&j.parts.model){ // split into named parts by the builder: open that, keep the one-piece build one tap away
+            const pv=requested+'~parts';
+            GENERATED[pv]={id:j.id+'~parts',title:title+' (in parts)',category:cat};URLS[pv]=j.parts.model;LABELS[pv]=GENERATED[pv].title;
+            GENERATED[requested].title=LABELS[requested]=title+' (one piece, as built)';
+            if(new URLSearchParams(location.search).get('piece')!=='1')PREFER_PARTS=pv;
+          }
         }
       }
     } catch(e) {}
@@ -655,7 +662,7 @@ if(requested&&Object.hasOwn(vehiclePage,requested)){location.replace('/workbench
 else {
   picker.disabled=false;
   const libraryAlias=requested?.startsWith('lib:')?Object.keys(LIB_IDS).find(v=>'lib:'+LIB_IDS[v]===requested):null;
-  const chosen=libraryAlias||requested;
+  const chosen=PREFER_PARTS||libraryAlias||requested;
   if(chosen&&![...picker.options].some(o=>!o.disabled&&o.value===chosen)){
     picker.selectedIndex=-1;st.textContent='That model is unavailable in Workbench. Select a different model above.';
   }else{
