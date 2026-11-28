@@ -1309,24 +1309,28 @@
   },
   {
    "id": "ccc_groovy_van",
-   "title": "Groovy Van",
-   "date": "2026-11-27",
-   "glb": "data/ccc_groovy_van_v2.glb",
-   "sha256": "8ac23d231c97a57cc1372477cac6ed4d61a285cb5a6e38d275c0128abc3a58cc",
-   "thumb": "img/ccc_groovy_van_v2.jpg",
+   "title": "Groovy Van v3",
+   "date": "2026-11-28",
+   "glb": "data/ccc_groovy_van_v3.glb",
+   "sha256": "541dfce4f23e044150af7baf9e6bbc6ebe61d68bd744aff48d109248981c3ae4",
+   "thumb": "img/ccc_groovy_van_v3.jpg",
    "photos": [
-    "img/ccc_groovy_van_v2.jpg",
-    "img/ccc_groovy_van_v2_views.jpg"
+    "img/ccc_groovy_van_v3.jpg",
+    "img/ccc_groovy_van_v3_before_after.jpg"
    ],
-   "summary": "Cross Country Chaos Groovy Van (game slot 61_groovy_van), v2 (2026-11-27): a clean ModelForge build of the van the game has now, same identity, size and colours. Crisp boxy sixties panel van: teal lower body, green upper body above a hard belt crease, orange side stripe and orange flowers, see-through windshield and cab windows with seats, dash and steering wheel inside, privacy glass in the rear, real door shut lines and a drip rail, round headlamps, slatted grille, chrome channel bumpers, black rub strip and arch flares, mirrors on arms, rear ladder and hinges, roof rack with a spare tyre, whitewall tyres with dish caps. The paint shop recolours paint_body (teal); the green, stripe and flowers are livery and keep their colours. 5.10 m long, 2.23 m wide, 2.27 m tall; metres, Y up, nose -Z.",
-   "source": "Procedural Blender build recon/novelty/groovy_van_g1.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the views photo is the game file (left) against this build (right).",
+   "summary": "Cross Country Chaos Groovy Van (game slot 61_groovy_van), v3 (2026-11-28), built against real-van references (recon/novelty/SPECS.md: the 60s Chevy Sportvan / Ford Econoline the cartoon van is usually traced to). New: every door is a closed outline (cab door over the front wheel, a curb-side cargo door, twin rear doors to the floor), chrome door handles and rear hinges as their own parts, marker lamps with a chrome reflector behind the lens, deeper turn lamps, tinted (not black) privacy glass, the spare tyre on a carrier tray clamped to two rack bars. Kept from v2: teal lower body, green upper body over a hard belt crease, orange stripe and flowers, see-through cab with seats and dash, round headlamps, slatted grille, chrome bumpers, rub strip, mirrors, ladder, roof rack, whitewalls. The paint shop colour slot is the same as v2. 5.10 m long, 2.23 m wide, 2.31 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/novelty/groovy_van_g3.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the before/after photo is v2 (top) against v3 (bottom). v3 passes the vehicle self-review gates VG01-VG22 (engine/vehicle/self_review.py with recipes/vehicles/ccc_groovy_van.json); gates that cannot apply are listed in the recipe's not_applicable with the reason.",
    "checks": [
     [
-     "Size: 5.10 m long, 2.23 m wide, 2.27 m tall; game file 5.10 x 2.24 x 2.25 m",
+     "Size: 5.10 m long, 2.23 m wide, 2.31 m tall; v2 5.10 m long, 2.23 m wide, 2.27 m tall",
      true
     ],
     [
-     "Triangles: 87,854 (limit 100,000)",
+     "Triangles: 89,578 (limit 100,000)",
+     true
+    ],
+    [
+     "Vehicle self-review (VG01-VG22): READY, no failing gate",
      true
     ],
     [
@@ -1352,24 +1356,28 @@
   },
   {
    "id": "ccc_shaggy_dog",
-   "title": "Shaggy Dog Van",
-   "date": "2026-11-27",
-   "glb": "data/ccc_shaggy_dog_v2.glb",
-   "sha256": "fca1dc730a7cba0c118192bdf537ab60d8469483f2e64a1ed723d2c03097e5aa",
-   "thumb": "img/ccc_shaggy_dog_v2.jpg",
+   "title": "Shaggy Dog Van v3",
+   "date": "2026-11-28",
+   "glb": "data/ccc_shaggy_dog_v3.glb",
+   "sha256": "51867c26ce04b10c9cede2c314fce61a7dc68de5e380dba3a59d3a890b12c045",
+   "thumb": "img/ccc_shaggy_dog_v3.jpg",
    "photos": [
-    "img/ccc_shaggy_dog_v2.jpg",
-    "img/ccc_shaggy_dog_v2_views.jpg"
+    "img/ccc_shaggy_dog_v3.jpg",
+    "img/ccc_shaggy_dog_v3_before_after.jpg"
    ],
-   "summary": "Cross Country Chaos Shaggy Dog Van (game slot 65_shaggy_dog_van), v2 (2026-11-27): a clean ModelForge build of the van the game has now, same identity, size and colours. A crisp van body wearing a shaggy dog coat: 2,531 separate fur locks in three tan tones over the body and roof, big black nose on the front with nostrils, mouth and a pink tongue hanging out, floppy dark ears at the windshield pillars, tail up at the back. See-through windshield with seats and dash inside, round headlamps, tail lamps, chrome wheels. The paint shop recolours paint_body (the main tan fur); the darker and lighter fur, nose, tongue and ears are livery and keep their colours. 5.57 m long, 2.27 m wide, 2.49 m tall; metres, Y up, nose -Z.",
-   "source": "Procedural Blender build recon/novelty/shaggy_dog_g1.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the views photo is the game file (left) against this build (right).",
+   "summary": "Cross Country Chaos Shaggy Dog Van (game slot 65_shaggy_dog_van), v3 (2026-11-28), built against references for the shag-carpet dog van (recon/novelty/SPECS.md: a Ford Econoline E-150 covered in shag carpeting with ears, nose, tongue and a tail). New: chrome door handles on escutcheon plates with the coat trimmed round them (cab door each side, cargo door on the curb side), tinted privacy glass, nostrils lifted off pure black so they keep their form, ear tufts rooted on the ears, darker fur shaded evenly. Kept from v2: about 2,500 separate fur locks in three tan tones, big black nose, pink tongue, floppy ears, tail, see-through cab, round headlamps, chrome wheels. The paint shop colour slot is the same as v2. 5.58 m long, 2.27 m wide, 2.49 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/novelty/shaggy_dog_g3.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the before/after photo is v2 (top) against v3 (bottom). v3 passes the vehicle self-review gates VG01-VG22 (engine/vehicle/self_review.py with recipes/vehicles/ccc_shaggy_dog.json); gates that cannot apply are listed in the recipe's not_applicable with the reason.",
    "checks": [
     [
-     "Size: 5.57 m long, 2.27 m wide, 2.49 m tall; game file 5.64 x 2.28 x 2.51 m",
+     "Size: 5.58 m long, 2.27 m wide, 2.49 m tall; v2 5.57 m long, 2.27 m wide, 2.49 m tall",
      true
     ],
     [
-     "Triangles: 89,604 (limit 100,000)",
+     "Triangles: 90,636 (limit 100,000)",
+     true
+    ],
+    [
+     "Vehicle self-review (VG01-VG22): READY, no failing gate",
      true
     ],
     [
@@ -1395,24 +1403,28 @@
   },
   {
    "id": "ccc_hot_dog",
-   "title": "Hot Dog Car",
-   "date": "2026-11-27",
-   "glb": "data/ccc_hot_dog_v2.glb",
-   "sha256": "b4a4e06d10ebf6957ccdb0c274ca1c56dd9eef38be5620f1061ed959a4994e30",
-   "thumb": "img/ccc_hot_dog_v2.jpg",
+   "title": "Hot Dog Car v3",
+   "date": "2026-11-28",
+   "glb": "data/ccc_hot_dog_v3.glb",
+   "sha256": "1e2a67d1622e00d01a8a868961c17e703aacdd6cff47a8ee5b19444cdd1e680e",
+   "thumb": "img/ccc_hot_dog_v3.jpg",
    "photos": [
-    "img/ccc_hot_dog_v2.jpg",
-    "img/ccc_hot_dog_v2_views.jpg"
+    "img/ccc_hot_dog_v3.jpg",
+    "img/ccc_hot_dog_v3_before_after.jpg"
    ],
-   "summary": "Cross Country Chaos Hot Dog Car (game slot 64_hot_dog_car), v2 (2026-11-27): a clean ModelForge build of the car the game has now, same identity, size and colours. Golden bun body with a toasted lower band, rolled lips and a crisp waist line carrying a black rub strip with a chrome cap, a glazed sausage on top with tied ends and a mustard squiggle, see-through wrap windshield and side windows with seats, dash and steering wheel inside, door shut lines and a handle, chrome step, round headlamps, turn and tail lamps, wrap tube bumpers, plate, exhaust and hitch. The paint shop recolours paint_body (the bun); the sausage, toast band and mustard are livery and keep their colours. 6.49 m long, 2.30 m wide, 2.87 m tall; metres, Y up, nose -Z.",
-   "source": "Procedural Blender build recon/novelty/hot_dog_g1.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the views photo is the game file (left) against this build (right).",
+   "summary": "Cross Country Chaos Hot Dog Car (game slot 64_hot_dog_car), v3 (2026-11-28), built against references for the 27 ft hot dog promo car (recon/novelty/SPECS.md). New: tall chrome side mirrors on arms at the windshield corners, chrome door handles on escutcheon plates as their own part, deeper turn lamps (4 cm, see-through lens over a reflector and bulb), sausage and ties shaded evenly. Kept from v2: golden bun body with toasted band and rolled lips, crisp waist with rub strip and chrome cap, glazed sausage with tied ends and mustard, see-through windshield and side windows with the cabin inside, round headlamps, tail lamps, wrap tube bumpers, plate, exhaust and hitch. The paint shop colour slot is the same as v2. 6.49 m long, 2.30 m wide, 2.87 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/novelty/hot_dog_g3.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the before/after photo is v2 (top) against v3 (bottom). v3 passes the vehicle self-review gates VG01-VG22 (engine/vehicle/self_review.py with recipes/vehicles/ccc_hot_dog.json); gates that cannot apply are listed in the recipe's not_applicable with the reason.",
    "checks": [
     [
-     "Size: 6.49 m long, 2.30 m wide, 2.87 m tall; game file 6.45 x 2.23 x 2.86 m",
+     "Size: 6.49 m long, 2.30 m wide, 2.87 m tall; v2 6.49 m long, 2.30 m wide, 2.87 m tall",
      true
     ],
     [
-     "Triangles: 86,142 (limit 100,000)",
+     "Triangles: 87,390 (limit 100,000)",
+     true
+    ],
+    [
+     "Vehicle self-review (VG01-VG22): READY, no failing gate",
      true
     ],
     [
@@ -1438,24 +1450,28 @@
   },
   {
    "id": "ccc_stone_roller",
-   "title": "Stone Age Roller",
-   "date": "2026-11-27",
-   "glb": "data/ccc_stone_roller_v2.glb",
-   "sha256": "f5f1748cb99cf2b059768c8ccc3a58b1007659fd5cde2689d4ef3ed26fdcb73f",
-   "thumb": "img/ccc_stone_roller_v2.jpg",
+   "title": "Stone Age Roller v3",
+   "date": "2026-11-28",
+   "glb": "data/ccc_stone_roller_v3.glb",
+   "sha256": "6f846dbfdacbc3365d3ed3f4ab337e269e6f1aef763c737b9ba31559879347d4",
+   "thumb": "img/ccc_stone_roller_v3.jpg",
    "photos": [
-    "img/ccc_stone_roller_v2.jpg",
-    "img/ccc_stone_roller_v2_views.jpg"
+    "img/ccc_stone_roller_v3.jpg",
+    "img/ccc_stone_roller_v3_before_after.jpg"
    ],
-   "summary": "Cross Country Chaos Stone Age Roller (game slot 62_stone_roller), v2 (2026-11-27): a clean ModelForge build of the roller the game has now, same identity, size and colours. Barked logs with furrows, end grain and growth rings, tied with rope lashings; plank floor with a foot opening at the front, chiselled stone bench, branch steering column with a stone steering ring; crooked poles carrying a sagging striped hide canopy with zigzag skirts; two cut-stone rollers (small front, big rear). The paint shop recolours paint_body (the orange hide); stripes, wood, rope and stone keep their colours. 3.85 m long, 2.26 m wide, 2.12 m tall; metres, Y up, nose -Z.",
-   "source": "Procedural Blender build recon/novelty/stone_roller_g1.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the views photo is the game file (left) against this build (right).",
+   "summary": "Cross Country Chaos Stone Age Roller (game slot 62_stone_roller), v3 (2026-11-28), checked against Flintmobile-style references (recon/novelty/SPECS.md: stone rollers front and back on log axles, logs forming the chassis, stone seat, wood frame carrying a hide roof). New: the hide canopy is one continuous sheet per colour band at four times the drape resolution, so it hangs smooth instead of faceted; same 16 scallops a side. Kept from v2: barked logs with end grain and rope lashings, plank floor with a foot opening, stone bench, branch steering column with a stone ring, crooked poles, small front and big rear stone rollers. The paint shop colour slot is the same as v2. 3.85 m long, 2.26 m wide, 2.12 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/novelty/stone_roller_g3.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the before/after photo is v2 (top) against v3 (bottom). v3 passes the vehicle self-review gates VG01-VG22 (engine/vehicle/self_review.py with recipes/vehicles/ccc_stone_roller.json); gates that cannot apply are listed in the recipe's not_applicable with the reason.",
    "checks": [
     [
-     "Size: 3.85 m long, 2.26 m wide, 2.12 m tall; game file 3.95 m long, 2.2 m wide",
+     "Size: 3.85 m long, 2.26 m wide, 2.12 m tall; v2 3.85 m long, 2.26 m wide, 2.12 m tall",
      true
     ],
     [
-     "Triangles: 25,716",
+     "Triangles: 43,232",
+     true
+    ],
+    [
+     "Vehicle self-review (VG01-VG22): READY, no failing gate",
      true
     ],
     [
