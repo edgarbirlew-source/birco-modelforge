@@ -1,0 +1,233 @@
+{
+ "agave__lod0__plant": {
+  "pieces": 27,
+  "tris": 5000,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 320,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "agave__lod1__plant": {
+  "pieces": 15,
+  "tris": 1088,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 80,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "agave__lod2__plant": {
+  "pieces": 9,
+  "tris": 164,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 20,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "barrel__lod0__plant": {
+  "pieces": 271,
+  "tris": 8140,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 4996,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "barrel__lod1__plant": {
+  "pieces": 5,
+  "tris": 560,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 420,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "barrel__lod2__plant": {
+  "pieces": 1,
+  "tris": 100,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 100,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "ocotillo__lod0__plant": {
+  "pieces": 855,
+  "tris": 28496,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 1280,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "ocotillo__lod1__plant": {
+  "pieces": 41,
+  "tris": 1700,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 320,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "ocotillo__lod2__plant": {
+  "pieces": 13,
+  "tris": 488,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 80,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "prickly_pear__lod0__plant": {
+  "pieces": 894,
+  "tris": 31014,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 18998,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "prickly_pear__lod1__plant": {
+  "pieces": 15,
+  "tris": 2618,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 1498,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "prickly_pear__lod2__plant": {
+  "pieces": 1,
+  "tris": 252,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 252,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "saguaro_spear__lod0__plant": {
+  "pieces": 454,
+  "tris": 9624,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 6000,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "saguaro_spear__lod1__plant": {
+  "pieces": 1,
+  "tris": 360,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 360,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "saguaro_spear__lod2__plant": {
+  "pieces": 1,
+  "tris": 110,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 110,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "saguaro_tall__lod0__plant": {
+  "pieces": 2378,
+  "tris": 46500,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 25996,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "saguaro_tall__lod1__plant": {
+  "pieces": 8,
+  "tris": 2600,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 2400,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "saguaro_tall__lod2__plant": {
+  "pieces": 1,
+  "tris": 420,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 420,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "saguaro_young__lod0__plant": {
+  "pieces": 1275,
+  "tris": 26102,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 14998,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "saguaro_young__lod1__plant": {
+  "pieces": 4,
+  "tris": 1618,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 1498,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ },
+ "saguaro_young__lod2__plant": {
+  "pieces": 1,
+  "tris": 280,
+  "open_pieces": 0,
+  "open_edges": 0,
+  "pinched_edges": 0,
+  "biggest": 280,
+  "inside_out": 0,
+  "floating": 0,
+  "crossing_vertices": 0
+ }
+}

@@ -217,3 +217,18 @@ Edgar: "The cacti need more detail." `recon/scenery/scn_cacti_g2.py` replaces v1
 - Barrel (red spines, yellow flowers), prickly pear (thick pads, glochids, fruit), ocotillo (thorny canes, leaves, red tips), agave (teeth, tip spines).
 - Detail lod0 5,000-56,000 tris per plant (file 191,947, under the PFX-M01 200k limit); game near ~340-2,000, far ~96-410. `--game DIR` writes near/far as lod0/lod1.
 - Not in the game until Edgar approves.
+
+## Cacti v3 (2026-11-28): closed solids, no intersections
+
+Edgar on v2: "Cacti need to be closed up and fix intersections" (Workbench screenshots: open stem bottoms and arm ends,
+arms poking through trunks, kinked elbows on the game versions). `recon/scenery/scn_cacti_g3.py` -> `scn_cacti_v3.glb`
+(v2 archived).
+- Saguaro, barrel, prickly pear: built as signed distance fields (`cactsdf.py`: ribbed spline stems with rounded ends,
+  lumpy pad ellipsoids) joined by a smooth union, meshed with marching cubes and simplified per LOD (each LOD simplifies
+  the previous one; pinched edges removed, holes closed). One closed solid per plant, arms blend into the trunk.
+- Ocotillo canes and agave leaves: closed tubes/blades (both ends capped) rising out of a closed crown/core; the cane
+  layout re-rolls until canes keep 2 cm apart above the crown; agave leaves on a golden-angle spiral.
+- v2 tubes were wound inside-out (negative volume): fixed (`outward()`), and checked.
+- `check_closed.py`: per variant and LOD, open edges, pinched edges, inside-out pieces, floating pieces (gap over 1 cm),
+  crossing structural pieces (winding-number test). v3: all 21 plant models pass.
+- Triangles: lod0 5,650-56,442, game near 360-2,720, far 100-488; file 188,845 (PFX-M01 limit 200k).
