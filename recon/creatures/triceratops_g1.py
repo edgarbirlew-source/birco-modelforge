@@ -50,28 +50,37 @@ def build():
     spine(C, pts, sp[:, 2], sp[:, 3], sp[:, 4], assign, k=.05, n=8)
     C.add('body', Ell([0, 1.42, -.4], [.85, .5, 1.2]), .3)  # belly
     # head: deep skull, cheek horns, parrot beak, nose horn base, brow horn bases
-    hs = np.array([[1.85, -2.4, .62, .5, .48], [1.84, -2.95, .58, .52, .46], [1.72, -3.5, .44, .48, .4], [1.55, -4.0, .28, .38, .32], [1.38, -4.35, .12, .22, .22]])
+    hs = np.array([[1.85, -2.4, .62, .5, .48], [1.84, -2.95, .58, .52, .46], [1.72, -3.5, .44, .48, .4], [1.55, -4.0, .26, .36, .3], [1.42, -4.3, .12, .2, .2]])
     hp = np.c_[np.zeros(len(hs)), hs[:, 0], hs[:, 1]]
     for e in tube(hp, hs[:, 2], hs[:, 3], hs[:, 4], n=6): C.add('head', e, .03)
+    C.add('head', Cone([0, 1.5, -4.22], [0, 1.2, -4.52], .11, .025), .05)                     # hooked parrot beak
     for s in (1, -1):
         C.add('head', Cone([.52 * s, 1.58, -2.6], [.78 * s, 1.4, -2.55], .15, .04), .06)       # cheek horn (jugal)
         C.add('head', Ell([.33 * s, 2.22, -3.0], [.15, .15, .17]), .08)                       # brow horn base
-        C.add('head', Ell([.45 * s, 2.0, -2.85], [.07, .06, .08]), .03, sub=True)            # eye socket
+        C.add('head', Ell([.55 * s, 2.02, -2.88], [.07, .06, .08]), .03, sub=True)            # eye socket
         C.add('head', Ell([.14 * s, 1.72, -3.95], [.06, .1, .12]), .03, sub=True)              # nostril
     C.add('head', Ell([0, 2.12, -3.8], [.12, .15, .16]), .07)                               # nose horn base
-    # frill: a broad shield leaning back over the neck, thick rim, two shallow windows, scalloped edge bumps
-    fc = np.array([0, 2.45, -1.95]); tilt = math.radians(56)
-    A = np.array([[1, 0, 0], [0, math.cos(tilt), math.sin(tilt)], [0, -math.sin(tilt), math.cos(tilt)]]).T  # local y leans back
-    C.add('head', Ell(fc, [1.28, 1.15, .1], A), .14)
-    for s in (1, -1):
-        C.add('head', Ell(fc + A @ [.42 * s, .18, .06], [.28, .3, .06], A), .06, sub=True)
+    # frill (Edgar 2026-11-28: "the flat part on the back is wrong"): a bony fan that grows out of the back of the skull,
+    # built from radial spokes that curve forward at the sides, a thick rim with knobs and a midline ridge (no flat disc)
+    tilt = math.radians(52)
+    fu = np.array([0, math.cos(tilt), math.sin(tilt)])          # up the frill (up and back)
+    fn = np.array([0, math.sin(tilt), -math.cos(tilt)])         # the frill's front face normal (up and forward)
+    B = np.array([0, 2.08, -2.32])                              # where the frill leaves the skull
     rim = []
-    for i in range(17):
-        a = -math.pi * .95 + i / 16 * math.pi * 1.9
-        q = fc + A @ [math.sin(a) * 1.24, -math.cos(a) * 1.1 + .02, 0]
-        rim.append((q, a))
-        C.add('head', Ell(q, [.1, .1, .07], A), .05)
-    C.add('head', Cone([0, 1.75, -2.4], fc + A @ [0, -.6, 0], .45, .35), .15)                 # skull into the frill
+    for i, a in enumerate(np.linspace(-1.35, 1.35, 9)):
+        ln = 1.3 - .12 * abs(a)
+        d = nrm(fu * math.cos(a) + np.array([1, 0, 0]) * math.sin(a) * 1.05 + fn * .28 * abs(math.sin(a)))
+        side = nrm(np.cross(d, fn)); nn = nrm(np.cross(side, d))
+        A = np.stack([side, nn, d], 1)
+        C.add('head', Ell(B + d * ln * .52, [.3, .085 + .03 * (1 - abs(a) / 1.35), ln * .56], A), .1)
+    for i, a in enumerate(np.linspace(-1.42, 1.42, 17)):
+        ln = 1.32 - .12 * abs(a)
+        d = nrm(fu * math.cos(a) + np.array([1, 0, 0]) * math.sin(a) * 1.05 + fn * .3 * abs(math.sin(a)))
+        q = B + d * ln
+        rim.append((q, d))
+        C.add('head', Ell(q, [.1, .1, .1]), .06)                                          # thick rim
+    C.add('head', Cone(B, B + fu * 1.15, .14, .07), .08)                                  # midline ridge
+    C.add('head', Cone([0, 1.75, -2.4], B + fu * .15, .5, .32), .15)                    # skull into the frill
     js = np.array([[1.5, -2.6, .42, .2, .3], [1.44, -3.25, .34, .16, .24], [1.36, -3.85, .22, .13, .17], [1.3, -4.22, .09, .08, .09]])
     jp = np.c_[np.zeros(len(js)), js[:, 0], js[:, 1]]
     for e in tube(jp, js[:, 2], js[:, 3], js[:, 4], n=6): C.add('jaw', e, .03)
@@ -95,7 +104,7 @@ def build():
         return a * .02 + b * .005
     C.disp = disp
 
-    back, belly, band, frillc, ring, cream, beak = (s2l(x) for x in (0x7a6142, 0xcdb894, 0x4a3828, 0xa8462a, 0x2e2118, 0xe0cfa0, 0x2b2622))
+    back, belly, band, frillc, ring, cream, beak = (s2l(x) for x in (0x7a6142, 0xcdb894, 0x4a3828, 0xa8462a, 0x2e2118, 0xe0cfa0, 0x5e5040))
 
     def paint(V, N, part):
         h = np.clip((N[:, 1] + .1) * 1.8, 0, 1) ** .8
@@ -107,31 +116,31 @@ def build():
         d1, d2, cid = cells(V * 16, 4)
         col = col * (.78 + .22 * np.clip((d2 - d1) * 3, 0, 1)[:, None]) * (.94 + .12 * cid[:, None])
         if part == 'head':
-            q = (V - fc) @ A; r = np.sqrt((q[:, 0] / 1.28) ** 2 + (q[:, 1] / 1.15) ** 2)
-            on = (np.abs(q[:, 2]) < .2) & (r < 1.15) & (q[:, 1] > -.55)
-            f = np.clip(1 - r * 1.1, 0, 1)
-            fr = frillc[None] * (.7 + .5 * f[:, None])
-            fr = np.where(((r > .62) & (r < .78))[:, None], ring[None], fr)
-            fr = np.where((r > .9)[:, None], cream[None], fr)
-            fr = fr * (.85 + .3 * fbm(V * 5, 2, 9)[:, None])
+            q = V - B; up_ = q @ fu; r = np.linalg.norm(q, axis=1)
+            on = (up_ > .25) & (V[:, 2] > -2.6)
+            wash = np.clip((r - .3) / .5, 0, 1) * np.clip((1.24 - r) / .25, 0, 1)              # warm wash inside the frill
+            spots = np.clip((fbm(V * 4.5, 2, 9) - .55) * 5, 0, 1)
+            fr = col * (1 - wash[:, None] * .45) + frillc[None] * wash[:, None] * .45
+            fr = fr * (1 - spots[:, None] * .35 * wash[:, None]) + ring[None] * spots[:, None] * .35 * wash[:, None]
+            edge = np.clip((r - 1.12) / .15, 0, 1)
+            fr = fr * (1 - edge[:, None] * .5) + ring[None] * edge[:, None] * .5
             col = np.where(on[:, None], fr, col)
-            bk = V[:, 2] < -4.0
-            col[bk] = beak * (.9 + .2 * fbm(V[bk] * 9, 2, 2))[:, None]
+            t = np.clip((-V[:, 2] - 4.1) / .15, 0, 1)[:, None]                            # beak blends in over 15 cm
+            col = col * (1 - t) + beak[None] * t * (.85 + .3 * fbm(V * 9, 2, 2))[:, None]
         if part == 'jaw':
-            bk = V[:, 2] < -3.95
-            col[bk] = beak
+            t = np.clip((-V[:, 2] - 3.95) / .15, 0, 1)[:, None]
+            col = col * (1 - t) + beak[None] * t
         return col
     C.paint = paint
 
     horn = s2l(0xd9c7a0)
     hornd = s2l(0x51432f)
     for s in (1, -1):
-        C.cone_spike('head', [.33 * s, 2.24, -3.0], [.46 * s, 2.7, -4.1], .13, horn, seg=12, curve=[0, -.45, 0], rings=8)
-        C.eye('head', [.46 * s, 2.0, -2.87], .05, [.85 * s, .2, -.5], iris=0x7a4a14, pupil='round')
-        for q, a in rim:
+        C.cone_spike('head', [.33 * s, 2.24, -3.0], [.44 * s, 2.72, -4.05], .15, horn, seg=12, curve=[0, -.45, 0], rings=8)
+        C.eye('head', [.55 * s, 2.02, -2.9], .05, [.85 * s, .2, -.5], iris=0x7a4a14, pupil='round')
+        for q, d in rim:
             if q[0] * s < -.05: continue
-            d = A @ [math.sin(a), -math.cos(a), 0]
-            C.cone_spike('head', q, q + d * .2, .07, horn, seg=7, rings=3)
+            C.cone_spike('head', q - d * .02, q + d * .17, .075, horn, seg=8, rings=3)
     C.cone_spike('head', [0, 2.12, -3.8], [0, 2.45, -4.12], .1, horn, seg=10, curve=[0, 0, .2], rings=6)
     # toenails
     for n, (x, y, z) in LEG.items():

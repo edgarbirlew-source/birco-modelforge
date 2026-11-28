@@ -49,15 +49,15 @@ def build():
         if z > -.75: return 'body'
         return 'neck'
     spine(C, pts, sp[:, 2], sp[:, 3], sp[:, 4], assign, k=.015, n=8)
-    hs = np.array([[1.63, -1.15, .1, .1, .08], [1.62, -1.35, .088, .09, .065], [1.58, -1.55, .066, .07, .05], [1.54, -1.72, .042, .048, .035], [1.52, -1.8, .02, .025, .02]])
+    hs = np.array([[1.64, -1.14, .115, .11, .09], [1.635, -1.3, .105, .105, .085], [1.6, -1.45, .088, .09, .07], [1.57, -1.57, .068, .072, .056], [1.555, -1.65, .048, .052, .042]])  # Edgar 2026-11-28: less pointy
     hp = np.c_[np.zeros(len(hs)), hs[:, 0], hs[:, 1]]
-    for e in tube(hp, hs[:, 2], hs[:, 3], hs[:, 4], n=6): C.add('head', e, .01)
+    for e in tube(hp, hs[:, 2], hs[:, 3], hs[:, 4], n=6): C.add('head', e, .02)
     for s in (1, -1):
         C.add('head', Ell([.075 * s, 1.705, -1.3], [.035, .022, .06]), .012)               # brow
         C.add('head', Ell([.085 * s, 1.685, -1.29], [.026, .022, .028]), .008, sub=True)   # eye socket
-        C.add('head', Ell([.03 * s, 1.58, -1.75], [.012, .01, .018]), .006, sub=True)      # nostril
+        C.add('head', Ell([.032 * s, 1.6, -1.62], [.012, .01, .018]), .006, sub=True)      # nostril
         C.add('head', Ell([.07 * s, 1.6, -1.2], [.02, .035, .045]), .02)                    # jaw muscle
-    js = np.array([[1.55, -1.22, .075, .04, .06], [1.53, -1.45, .06, .03, .045], [1.5, -1.65, .04, .025, .03], [1.49, -1.77, .02, .015, .02]])
+    js = np.array([[1.55, -1.2, .075, .04, .07], [1.53, -1.4, .066, .035, .06], [1.51, -1.55, .05, .03, .045], [1.5, -1.62, .034, .02, .03]])
     jp = np.c_[np.zeros(len(js)), js[:, 0], js[:, 1]]
     for e in tube(jp, js[:, 2], js[:, 3], js[:, 4], n=6): C.add('jaw', e, .01)
     for s, n in ((1, 'L'), (-1, 'R')):
@@ -95,14 +95,14 @@ def build():
             m = np.exp(-((np.abs(V[:, 0]) - .08) / .04) ** 2 - ((V[:, 1] - 1.64) / .05) ** 2) * (V[:, 2] < -1.22)
             col = col * (1 - m[:, None] * .6) + face[None] * m[:, None] * .6
         if part in ('head', 'jaw'):
-            inner = ((N[:, 1] < -.4) if part == 'head' else (N[:, 1] > .4)) & (np.abs(V[:, 0]) < np.interp(V[:, 2], [-1.8, -1.2], [.015, .06]))
+            inner = ((N[:, 1] < -.4) if part == 'head' else (N[:, 1] > .4)) & (np.abs(V[:, 0]) < np.interp(V[:, 2], [-1.65, -1.2], [.03, .065]))
             col[inner] = mouth
         return col
     C.paint = paint
     ivory, claw = s2l(0xd8cba4), s2l(0x1e1a16)
     quill = lambda Vq: np.where((Vq[:, 1] > Vq[:, 1].min() + .6 * np.ptp(Vq[:, 1]))[:, None], s2l(0x2a3e6a)[None], s2l(0x16161c)[None]) * np.ones((len(Vq), 3))
     for s in (1, -1):
-        for i, z in enumerate(np.linspace(-1.27, -1.76, 11)):
+        for i, z in enumerate(np.linspace(-1.27, -1.6, 10)):
             w = np.interp(z, hs[::-1, 1], hs[::-1, 2]) * .82; yb = np.interp(z, hs[::-1, 1], hs[::-1, 0] - hs[::-1, 4]) + .015
             C.cone_spike('head', [w * s, yb, z], [w * s, yb - .035, z - .008], .008, ivory, seg=6, rings=3, curve=[0, 0, .3])
         C.eye('head', [.088 * s, 1.685, -1.295], .019, [.85 * s, .15, -.5], iris=0xd9a21a)

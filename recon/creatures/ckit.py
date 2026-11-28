@@ -242,6 +242,7 @@ class Creature:
 
     def build(self, targets=(150000, 15000)):
         """Returns lods: list of dict part -> (V world, F, N, C, mat)."""
+        self._place_eyes()
         skin = self.mesh_field()
         loose = [n for n in self.order if self.parts[n]['loose']]
         lm = {n: self.mesh_field([n]) for n in loose}
@@ -297,7 +298,9 @@ class Creature:
     def add_hard(self, part, mat, V, F, C, N=None):
         V = np.asarray(V, float); F = np.asarray(F, int)
         if N is None:
-            m = trimesh.Trimesh(V, F, process=False); N = m.vertex_normals.copy()
+            m = trimesh.Trimesh(V, F, process=False)
+            if m.volume < 0: m.invert()          # outward winding (the Workbench culls back faces)
+            V, F, N = m.vertices.copy(), m.faces.copy(), m.vertex_normals.copy()
         C = np.broadcast_to(np.asarray(C, float), V.shape).copy() if np.asarray(C).ndim == 1 else np.asarray(C, float)
         self.hard.append((part, mat, V, F, C, N))
 
@@ -322,7 +325,20 @@ class Creature:
         self.add_hard(part, mat, V, F, col)
 
     def eye(self, part, c, r, look, iris=0xc8901e, pupil='slit', seg=20):
-        """Glossy eyeball with iris and pupil painted in vertex colour, looking along `look`."""
+        """Glossy eyeball; placed at build time so its front always shows through the skin (pushed out along `look`)."""
+        if not hasattr(self, 'eyes'): self.eyes = []
+        self.eyes.append((part, np.asarray(c, float), r, look, iris, pupil, seg))
+
+    def _place_eyes(self):
+        for (part, c, r, look, iris, pupil, seg) in getattr(self, 'eyes', []):
+            Ld = nrm(look)
+            for _ in range(60):
+                if self.field((c + Ld * r * .6)[None])[0] > r * .05: break
+                c = c + Ld * r * .12
+            self._eye_mesh(part, c, r, look, iris, pupil, seg)
+        self.eyes = []
+
+    def _eye_mesh(self, part, c, r, look, iris=0xc8901e, pupil='slit', seg=20):
         sp = trimesh.creation.uv_sphere(r, count=[seg, seg]); V = sp.vertices.copy(); F = sp.faces
         L = nrm(look); d = (V / r) @ L
         x, y, _ = frame_from(L, (0, 1, 0))
@@ -471,4 +487,5 @@ def leaf_plate(C, part, base, height, width, thick, col, lean=0.0, splay=0.0, nu
     V = V @ (Rz @ Rx).T + base
     import trimesh as _t
     m = _t.Trimesh(V, np.array(F), process=True)
+    if m.volume < 0: m.invert()
     C.add_hard(part, mat, m.vertices, m.faces, col(m.vertices) if callable(col) else col, N=m.vertex_normals.copy())
