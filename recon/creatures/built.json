@@ -128,5 +128,44 @@
    0.95,
    1.75
   ]
+ },
+ "cr_moose_v1": {
+  "id": "cr_moose_v1",
+  "tris_detail": 118462,
+  "tris_game": 19462,
+  "bytes_detail": 3860976,
+  "bytes_game": 667732,
+  "meters_per_unit": 0.9667420077141019,
+  "size_m": [
+   0.77,
+   1.98,
+   3.0
+  ]
+ },
+ "cr_grizzly_v1": {
+  "id": "cr_grizzly_v1",
+  "tris_detail": 112436,
+  "tris_game": 13436,
+  "bytes_detail": 3676692,
+  "bytes_game": 473908,
+  "meters_per_unit": 0.9294268562974293,
+  "size_m": [
+   1.14,
+   1.43,
+   2.3
+  ]
+ },
+ "cr_black_bear_v1": {
+  "id": "cr_black_bear_v1",
+  "tris_detail": 112436,
+  "tris_game": 13438,
+  "bytes_detail": 3677780,
+  "bytes_game": 473932,
+  "meters_per_unit": 0.7289586649771407,
+  "size_m": [
+   0.77,
+   0.95,
+   1.7
+  ]
  }
 }

@@ -46,16 +46,25 @@ CREATURES = {
         "snowshoe paws with five curved black claws each and a creamy coat with soft fur clumps. Built with the shared "
         "four-legged animal builder recon/creatures/mammal.py.")),
     'cr_arctic_wolf_v1': dict(title='Arctic wolf', script='batch2.py', views='side,front34,rear34,head', summary=(
-        "White wolf for the arctic maps (about 1.75 m nose to tail tip, 0.8 m at the shoulder). Lean deep-chested body, "
+        "White wolf for the arctic maps (about 1.75 m nose to tail tip, 0.95 m tall to the ear tips). Lean deep-chested body, "
         "long legs with padded paws and claws, upright pointed ears, amber eyes, black nose, a bushy low-carried tail and a "
         "thick creamy-white coat.")),
     'cr_elk_v1': dict(title='Elk', script='batch2.py', views='side,front34,rear34,head', summary=(
-        "Bull elk for the forest and mountain maps (about 2.6 m long, 1.5 m at the shoulder). Tan body, dark chocolate neck "
+        "Bull elk for the forest and mountain maps (about 2.6 m long, 1.7 m tall to the antler tips). Tan body, dark chocolate neck "
         "mane and head, pale rump patch, dark legs and hooves, and a big rack of antlers sweeping back with six points a side.")),
     'cr_whitetail_deer_v1': dict(title='White-tailed deer', script='batch2.py', views='side,front34,rear34,head', summary=(
-        "White-tailed buck for the forest maps (about 1.9 m long, 1 m at the shoulder). Slim body on long thin legs, "
+        "White-tailed buck for the forest maps (about 1.9 m long, 1.4 m tall to the antler tips). Slim body on long thin legs, "
         "reddish-brown coat with a white belly, throat and muzzle band, big ears, dark eyes and forward-curving antlers with "
         "upright tines.")),
+    'cr_moose_v1': dict(title='Moose', script='batch2.py', views='side,front34,rear34,head', summary=(
+        "Bull moose for the northern forest maps (about 3 m long, 2 m tall to the antler tips). Tall shoulder hump, long pale legs, "
+        "near-black coat, long overhanging nose and broad flat palm antlers with a fringe of points.")),
+    'cr_grizzly_v1': dict(title='Grizzly bear', script='batch2.py', views='side,front34,rear34,head', summary=(
+        "Grizzly for the mountain and forest maps (about 2.3 m long, 1.4 m tall over the shoulder hump). Big shoulder hump, broad head with "
+        "round ears, brown coat with a paler muzzle, dark legs and long curved claws.")),
+    'cr_black_bear_v1': dict(title='Black bear', script='batch2.py', views='side,front34,rear34,head', summary=(
+        "Black bear for the forest maps (about 1.7 m long, 0.95 m tall). Black coat, tan muzzle, taller round ears "
+        "and short curved claws.")),
 }
 
 
