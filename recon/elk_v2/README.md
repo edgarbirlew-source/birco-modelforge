@@ -25,3 +25,12 @@ Steps (run from a folder holding `in/app_model.glb`, scripts in `tools/`):
    dewclaws (`hooves.py`, sized from each leg's own width, planted feet on the ground), writes the GLB with smooth normals
    and the same real-size node as the build.
 `render.py` (Blender) and a three.js page with the Workbench's lights were used for the checks.
+
+## Hooves, second pass (same day)
+Edgar's close-ups showed the first hooves (`hooves.py`, separate lofted parts) as grey blocks stuck on the legs with the
+leg end showing below. `make_v3.py out.glb` replaces them: `hoofshape.py` moves the body's own leg-end vertices into a
+hoof (flare to a flat sole about 11.1 x 8.9 cm, i.e. a bull elk track of roughly 4 to 4.5 in long, an estimate from track
+guides such as https://a-z-animals.com/blog/elk-tracks-identification-guide-for-snow-mud-and-more/; pointed toes; a cleft
+at the front, heel and sole; a hairline over the coronet; dewclaw bumps on the back). The texture paints the hoof wall
+dark with growth lines, and a metal/roughness map makes only the hooves glossy. Light and dark flecks are replaced by
+the surrounding fur colour. `hooves.py` stays only as the leg-tip finder (`fit`, `TIPS`).
