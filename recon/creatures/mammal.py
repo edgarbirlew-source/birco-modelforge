@@ -130,7 +130,7 @@ def build_mammal(S):
     C.disp = disp
     cols = S['colors']
     def paint(V, N, part):
-        h = np.clip((N[:, 1] + .2) * 1.4, 0, 1)
+        c0, ck = S.get('countershade', (.2, 1.4)); h = np.clip((N[:, 1] + c0) * ck, 0, 1)
         top_c, under_c = s2l(cols['back']), s2l(cols['belly'])
         col = under_c[None] * (1 - h[:, None]) + top_c[None] * h[:, None]
         if 'legs' in cols and part.startswith('leg'):
@@ -188,11 +188,28 @@ def _nose_pad(nose, mw, hdir, up, col):
 
 
 def antler_branch(C, part, pts, r0, r1, col, n=4):
-    """Antler beam/tine as a chain of tapered cones (hard, horn material)."""
-    P, _ = catmull(np.asarray(pts, float), n)
-    for i in range(len(P) - 1):
-        ra = r0 + (r1 - r0) * i / (len(P) - 1); rb = r0 + (r1 - r0) * (i + 1) / (len(P) - 1)
-        C.cone_spike(part, P[i], P[i + 1] + (P[i + 1] - P[i]) * .25, ra, col, seg=8, rings=2) if i == len(P) - 2 else _seg(C, part, P[i], P[i + 1], ra, rb, col)
+    """Antler beam or tine as one smooth swept tube (hard, horn material) with a rounded tip."""
+    import trimesh
+    P, _ = catmull(np.asarray(pts, float), max(n, 3) * 3)
+    m = len(P); seg = 10
+    T = np.gradient(P, axis=0); T = T / np.linalg.norm(T, axis=1, keepdims=True)
+    ref = np.array([0, 1., 0]) if abs(T[0][1]) < .9 else np.array([1., 0, 0])
+    V = []; x = nrm(np.cross(T[0], ref))
+    for k in range(m):
+        x = nrm(x - T[k] * (x @ T[k])); y = np.cross(T[k], x)
+        r = (r0 + (r1 - r0) * k / (m - 1)) * (1 + .06 * math.sin(k * 1.7))       # slight burr / knobbly variation
+        for a in np.linspace(0, 2 * math.pi, seg, endpoint=False):
+            V.append(P[k] + (x * math.cos(a) + y * math.sin(a)) * r)
+    V.append(P[0] - T[0] * r0 * .3); V.append(P[-1] + T[-1] * r1 * 1.6)
+    F = []
+    for k in range(m - 1):
+        for a in range(seg):
+            b = (a + 1) % seg; i0 = k * seg
+            F += [[i0 + a, i0 + seg + a, i0 + b], [i0 + b, i0 + seg + a, i0 + seg + b]]
+    c0, c1 = len(V) - 2, len(V) - 1; last = (m - 1) * seg
+    for a in range(seg):
+        b = (a + 1) % seg; F += [[c0, a, b], [c1, last + b, last + a]]
+    C.add_hard(part, 'horn', np.array(V), np.array(F), col)
 
 
 def _seg(C, part, a, b, ra, rb, col, seg=8):

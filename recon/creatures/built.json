@@ -89,5 +89,83 @@
    1.3,
    2.5
   ]
+ },
+ "cr_elk_v1": {
+  "id": "cr_elk_v1",
+  "tris_detail": 118318,
+  "tris_game": 19318,
+  "bytes_detail": 3854032,
+  "bytes_game": 658544,
+  "meters_per_unit": 0.9578359382335502,
+  "size_m": [
+   0.73,
+   1.74,
+   2.6
+  ]
+ },
+ "cr_whitetail_deer_v1": {
+  "id": "cr_whitetail_deer_v1",
+  "tris_detail": 116798,
+  "tris_game": 17798,
+  "bytes_detail": 3802092,
+  "bytes_game": 607032,
+  "meters_per_unit": 1.108380648840622,
+  "size_m": [
+   0.49,
+   1.42,
+   1.9
+  ]
+ },
+ "cr_arctic_wolf_v1": {
+  "id": "cr_arctic_wolf_v1",
+  "tris_detail": 112221,
+  "tris_game": 13220,
+  "bytes_detail": 3664384,
+  "bytes_game": 463328,
+  "meters_per_unit": 0.9093317448423508,
+  "size_m": [
+   0.42,
+   0.95,
+   1.75
+  ]
+ },
+ "cr_moose_v1": {
+  "id": "cr_moose_v1",
+  "tris_detail": 118462,
+  "tris_game": 19462,
+  "bytes_detail": 3860976,
+  "bytes_game": 667732,
+  "meters_per_unit": 0.9667420077141019,
+  "size_m": [
+   0.77,
+   1.98,
+   3.0
+  ]
+ },
+ "cr_grizzly_v1": {
+  "id": "cr_grizzly_v1",
+  "tris_detail": 112436,
+  "tris_game": 13436,
+  "bytes_detail": 3676692,
+  "bytes_game": 473908,
+  "meters_per_unit": 0.9294268562974293,
+  "size_m": [
+   1.14,
+   1.43,
+   2.3
+  ]
+ },
+ "cr_black_bear_v1": {
+  "id": "cr_black_bear_v1",
+  "tris_detail": 112436,
+  "tris_game": 13438,
+  "bytes_detail": 3677780,
+  "bytes_game": 473932,
+  "meters_per_unit": 0.7289586649771407,
+  "size_m": [
+   0.77,
+   0.95,
+   1.7
+  ]
  }
 }
