@@ -40,6 +40,7 @@ def tube(path, r, seg=12, cap=True):
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 OUT = [a for a in ARGS if a.endswith('.glb')][0]
 AO = '--noao' not in ARGS
+GAME = '--game' in ARGS          # a game file: fine shut lines at any detail level (Perceptifx PFX-M11, as coupe_g1)
 _qa = [a for a in ARGS if a.startswith('--q=')]
 Q = float(_qa[0][4:]) if _qa else 1.5          # full-detail master (Edgar 2026-11-27: more polygons for the curves and cuts)
 _qb = [a for a in ARGS if a.startswith('--qbody=')]
@@ -737,7 +738,7 @@ def lid_lines(hx, y_in, y_edge, z_face, sgn, ev, off, r):
 
 
 def build_shut_lines():
-    lines = []; r, off = 0.0028, 0.0016
+    lines = []; r, off = (0.0015, 0.0004) if GAME else (0.0028, 0.0016)   # game files: finer, flatter lines (thick tubes read as white tear lines)
     ev = 2 if Q >= 0.8 else 4
     yf, yr = S['door_y']; zs = S['zsill']
     for s in (1, -1):
