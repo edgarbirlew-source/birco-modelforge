@@ -34,6 +34,7 @@ figure{margin:0;display:grid;gap:6px}figure img{border-radius:6px;border:1px sol
 figcaption{font-size:.84rem;color:var(--muted)}
 .figs{display:grid;gap:18px}
 .status{font-size:.84rem;color:var(--muted);min-height:1.2em}
+.outfit{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel)}.outfit-head{font-weight:600}.outfit-row{display:grid;gap:4px}.outfit-label{font-size:.82rem;font-weight:600;color:var(--muted)}.outfit-opts,.outfit-sw,.outfit-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.outfit-opts button.on{outline:2px solid var(--accent,#2f6fed);font-weight:600}.outfit .sw{width:28px;height:28px;min-width:28px;padding:0;border-radius:50%;border:2px solid var(--line)}.outfit .sw.on{border-color:var(--accent,#2f6fed);box-shadow:0 0 0 2px var(--accent,#2f6fed)}.outfit input[type=color]{width:34px;height:30px;padding:0;border:0;background:none}
 .face-rig{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel)}.face-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.face-rig fieldset{border:1px solid var(--line);border-radius:6px;margin:0;padding:6px 8px;display:grid;gap:4px;min-width:0;align-content:start}.face-rig legend{font-weight:600;font-size:.82rem}.face-rig label{display:grid;font-size:.8rem;color:var(--muted)}.face-rig input[type=range]{width:100%}
 </style>
 
@@ -67,6 +68,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
       <canvas id="view"></canvas>
       <div class="status" id="status" role="status">Loading…</div>
       <div id="face-rig" class="face-rig" hidden></div>
+      <div id="outfit" class="outfit" hidden></div>
       <div id="mfc-slot" class="mfc-panel" hidden></div>
       <button id="original-model" type="button" hidden>Show before</button>
     </div>
@@ -410,6 +412,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { PartLooks, stampKeys } from '/mf-parts.js?v=20261126';
+import { OutfitPanel } from '/mf-layers.js?v=20261128';
 // Hosted app: AI meshes ship without surface normals; without them most phone GPUs light every pixel black.
 function mfFixNormals(root){root.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();});return root;}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
@@ -438,9 +441,20 @@ const looks=new PartLooks({canvas:cv,camera:cam,controls:ctl,mount:document.getE
   assign:(m,mat)=>{m.userData.mat=mat;if(mode==='clay'&&mat!==m.userData.mfOrig){setMode('mats');return;}m.material=mode==='clay'?CLAY:mat;},
   onSelect:ms=>{const k=ms.length?Object.keys(GROUPS).find(k=>GROUPS[k].includes(ms[0])):null;sel=k||null;showSel();if(k)document.querySelector(`#parts div[data-k="${CSS.escape(k)}"]`)?.scrollIntoView({block:'nearest'});}});
 window.__mfLooks=looks;
+/* Layered people (Edgar 2026-11-28): swap hair, top, bottoms and shoes, and recolour each; saved with the model's look */
+const outfit=new OutfitPanel(document.getElementById('outfit'),{status:t=>{st.textContent=t;},
+  orig:m=>m.userData.mat||m.material,
+  assign:(m,mat)=>{if(m.userData.mat){m.userData.mat=mat;m.material=mode==='clay'?CLAY:mat;}else m.material=mat;},
+  post:async(asset,fit)=>{
+    const q='source='+encodeURIComponent(asset.source)+'&modelId='+encodeURIComponent(asset.id);
+    const g=await fetch('/api/appearance?'+q,{credentials:'same-origin'});const cur=g.ok?await g.json():{};
+    const look={...(cur.look||{parts:{},regions:[]}),outfit:fit};
+    const r=await fetch('/api/appearance',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MF':'1'},body:JSON.stringify({source:asset.source,modelId:asset.id,sourceSha256:asset.sha256,look,note:'Outfit'})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j;}});
+window.__mfOutfit=outfit;
 /* Workbench lists every model in the library (/models/library.json) by the Models page's categories, plus the two
    workbench drafts. Archived models stay out. Library models load from /models/; drafts from this folder's data/. */
-const URLS=Object.create(null),LIB_IDS=Object.create(null),LABELS={candidate_c15:'F-350 truck C15 (draft)',gt40_g6:'GT40 G6 (preview)'};
+const URLS=Object.create(null),LIB_IDS=Object.create(null),WARDROBE=Object.create(null),LABELS={candidate_c15:'F-350 truck C15 (draft)',gt40_g6:'GT40 G6 (preview)'};
 const WB_DRAFTS={vehicles:['candidate_c15','gt40_g6']},VIEWER={candidate_c15:'lib:f350_c15',gt40_g6:'lib:gt40_g6'};   /* VIEWER: vehicles that open in the vehicle viewer (paint, lights, views) */
 const GENERATED=Object.create(null);let PREFER_PARTS=null;
 const WB_CATS=[{id:'characters',label:'Characters'},{id:'people',label:'People'},{id:'vehicles',label:'Vehicles'},{id:'world',label:'Map and world pieces'},{id:'buildings',label:'Buildings'},{id:'objects',label:'Objects'}];
@@ -478,7 +492,7 @@ async function addLibrary(){
     const g=document.createElement('optgroup');g.label=c.label;
     for(const m of (d.models||[]).filter(m=>m.category===c.id&&m.glb)){
       const v=m.wb_id||('lib:'+m.id);if(!m.wb_id)URLS[v]=new URL(m.glb,location.origin+'/models/').pathname;LABELS[v]=m.title||m.id;   // wb_id: a workbench draft (data/) that is also in the library
-      LIB_IDS[v]=m.id;
+      LIB_IDS[v]=m.id;if(m.wardrobe)WARDROBE[v]=new URL(m.wardrobe,location.origin+'/models/').pathname;
       if(m.category==='vehicles')VIEWER[v]='lib:'+m.id;
       const o=document.createElement('option');o.value=v;o.textContent=LABELS[v];g.appendChild(o);}
     for(const [v,j] of Object.entries(GENERATED))if(j.category===c.id){const o=document.createElement('option');o.value=v;o.textContent=j.title;g.appendChild(o);}
@@ -518,7 +532,7 @@ async function load(id,preview=null){
   const seq=++loadSeq, title=contextFor(id), key=preview||id;
   const gen=GENERATED[id], modelId=LIB_IDS[id]||gen?.id;
   window.mfSetAssetNavigation?.(LIB_IDS[id]||(gen?.id?id:''));
-  activeId=null;activeAsset=null;window.mfCorrections?.set(null);looks.detach();
+  activeId=null;activeAsset=null;window.mfCorrections?.set(null);looks.detach();outfit.detach();
   const partControls=document.getElementById('part-controls');partControls.inert=true;
   backOriginal.hidden=true;
   st.textContent='Loading '+title+'…';
@@ -572,6 +586,9 @@ async function load(id,preview=null){
     } else if(modelId)st.textContent+=' · Correction unavailable: could not verify this model’s version.';
     rigButtons(preview?null:activeAsset,parsed);
     looks.attach(root,null,preview?null:activeAsset,{readOnly:preview?'This is an edited copy that is not accepted yet, so looks cannot be saved on it. Accept it as a version first, or Show before.':activeAsset?'':'This draft is not a saved library model, so looks can be tried here but not saved.'});
+    if(!preview){let saved=null;const a=activeAsset;
+      if(a){try{const r=await fetch('/api/appearance?source='+encodeURIComponent(a.source)+'&modelId='+encodeURIComponent(a.id),{credentials:'same-origin'});if(r.ok)saved=(await r.json()).look?.outfit||null;}catch(e){}}
+      if(seq===loadSeq)await outfit.attach(root,{wardrobeUrl:WARDROBE[id]||null,loader:new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),asset:a,saved});}
     return true;
   }catch(e){
     if(seq===loadSeq){

@@ -492,6 +492,135 @@
    }
   },
   {
+   "id": "cohen_layers_v1",
+   "title": "Cohen in layers (swap hair, clothes, shoes)",
+   "date": "2026-11-28",
+   "glb": "data/cohen_layers_v1.glb",
+   "sha256": "0189af4e5826f3eafc68d526bd3cd485bb05c932d8b725d92d24618af4228330",
+   "wardrobe": "data/cohen_layers_v1.wardrobe.glb",
+   "thumb": "img/cohen_layers_v1.jpg",
+   "photos": [
+    "img/cohen_layers_v1.jpg",
+    "img/cohen_layers_v1_outfits.jpg"
+   ],
+   "summary": "Cohen v6 rebuilt in layers so his hair, top, bottoms and shoes can be swapped or recoloured in the Workbench (Outfit panel). Each layer is its own part on the same 47-bone rig with the same 8 moves: body and head, hands, hair, top, bottoms, shoes. Underneath the clothes there is now a complete body (torso, arms, legs, feet, scalp under the hair), so nothing is hollow when a layer is swapped. Choices: hair (Cohen's hair, buzz cut, beanie), top (grey hoodie, T-shirt, long-sleeve top), bottoms (black shorts, long trousers), shoes (black sneakers, high-tops, boots); every layer takes any colour, and photo layers keep their folds when recoloured. The default outfit looks the same as v6.",
+   "source": "Shape: v4 (Hunyuan3D-2mv app build 20261128T043857Z-956b19 from owner photos, head remeshed, sleeves and sneakers rebuilt). Hands: cut from the MakeHuman base mesh (CC0, released September 2020 by Data Collection AB, Joel Palmius, Jonas Hauquier; makehumancommunity/makehuman data/3dobjs/base.obj), scaled to Cohen, fingers relaxed, subdivided and coloured in ModelForge. Texture: owner photos projected, colour-matched and blended. Rig and moves made in Blender. Owner photos, private. Layers: split from v6 by colour and position (ModelForge, CPU, $0); body under the clothes, scalp and the extra clothes built in ModelForge (Blender + distance-field shells) and skinned to the same rig. Scripts recon/characters/cohen_layers/.",
+   "checks": [
+    [
+     "229,164 triangles with the default outfit (character limit 300,000), 1.50 m tall; Perceptifx gate PASS (clean mesh, textures, no doubled parts)",
+     true
+    ],
+    [
+     "6 layers, each its own named part on the same 47-bone rig: body and head, hands, hair, top, bottoms, shoes",
+     true
+    ],
+    [
+     "Wardrobe: 7 extra pieces (buzz cut, beanie, T-shirt, long-sleeve top, long trousers, boots, high-tops) in a separate file on the same rig; any layer takes any colour",
+     true
+    ],
+    [
+     "Complete body under the clothes (torso, arms, legs, feet, scalp under the hair): no holes when a layer is swapped",
+     true
+    ],
+    [
+     "Poke-through check (skin painted bright, 16 views): default outfit at rest 0 to 3 pixels per view; swapped outfits during the walk about 20 pixels per view of 250,000, at the collar and shoulder tops",
+     true
+    ],
+    [
+     "All 8 moves play with every outfit (cheer, idle, interact, point, run, sit, talk, walk)",
+     true
+    ],
+    [
+     "Outfit choices and colours save with the model and come back after reload",
+     true
+    ],
+    [
+     "Known limits: extra clothes are plain shapes (no folds or seams), T-shirt hem is boxy, small dark specks can show at the collar and shoulders while moving; the hoodie, shorts, sneakers and hair keep the photo look",
+     null
+    ],
+    [
+     "Look review (Edgar)",
+     null
+    ],
+    [
+     "Game copy: not in any game",
+     null
+    ]
+   ],
+   "kind": "character",
+   "category": "people",
+   "rig": {
+    "armature": "cohen_avatar_rig",
+    "bones": [
+     "hips",
+     "spine",
+     "chest",
+     "neck",
+     "head",
+     "upperarm.L",
+     "forearm.L",
+     "hand.L",
+     "thumb1.L",
+     "thumb2.L",
+     "thumb3.L",
+     "index1.L",
+     "index2.L",
+     "index3.L",
+     "middle1.L",
+     "middle2.L",
+     "middle3.L",
+     "ring1.L",
+     "ring2.L",
+     "ring3.L",
+     "pinky1.L",
+     "pinky2.L",
+     "pinky3.L",
+     "upperarm.R",
+     "forearm.R",
+     "hand.R",
+     "thumb1.R",
+     "thumb2.R",
+     "thumb3.R",
+     "index1.R",
+     "index2.R",
+     "index3.R",
+     "middle1.R",
+     "middle2.R",
+     "middle3.R",
+     "ring1.R",
+     "ring2.R",
+     "ring3.R",
+     "pinky1.R",
+     "pinky2.R",
+     "pinky3.R",
+     "thigh.L",
+     "shin.L",
+     "foot.L",
+     "thigh.R",
+     "shin.R",
+     "foot.R"
+    ],
+    "clips": [
+     "cheer",
+     "idle",
+     "interact",
+     "point",
+     "run",
+     "sit",
+     "talk",
+     "walk"
+    ]
+   },
+   "layers": [
+    "body",
+    "hands",
+    "hair",
+    "top",
+    "bottoms",
+    "shoes"
+   ]
+  },
+  {
    "id": "dumpy_v2",
    "title": "Dumpy v2",
    "date": "2026-11-23",

@@ -5,7 +5,7 @@ import { readFile, mkdtemp } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readGLB, sha } from './edit-engine.mjs';
-import { resolveLook, gltfWithLook, packTris, unpackTris, cleanLookDoc, finishOf, alikeKey, niceName, hexToLinear, linearToHex } from './public/mf-look.mjs';
+import { resolveLook, gltfWithLook, packTris, unpackTris, cleanLookDoc, cleanOutfit, finishOf, alikeKey, niceName, hexToLinear, linearToHex } from './public/mf-look.mjs';
 
 process.env.MF_APPEARANCE_DIR = await mkdtemp(join(tmpdir(), 'mf-look-'));
 const { bakeLook, handleAppearance, carryLook } = await import('./appearance.mjs');
@@ -109,4 +109,21 @@ test('a saved look follows a rebuilt model by node name (monster v7 -> v8: a new
   const r = await carryLook(ROOT, look, sha(v7), v8); assert.ok(r.carried); assert.equal(r.look.regions.length, 0);
   const moved = Object.keys(r.look.parts).map(k => b.nodes[+/^n(\d+)/.exec(k)[1]].name);
   assert.deepEqual(moved, ['mirror_l', 'wheel_front_l', 'wheel_rear_r']);
+});
+
+test('layered people: the outfit (layer choices + colours) saves, survives a part-look save and is checked', async () => {
+  assert.equal(cleanOutfit(null), null);
+  assert.deepEqual(cleanOutfit({ layers: { hair: 'buzz' }, colors: { top: '#23407A' } }), { layers: { hair: 'buzz' }, colors: { top: '#23407a' } });
+  assert.throws(() => cleanOutfit({ layers: { hair: '../x' } }));
+  assert.throws(() => cleanOutfit({ colors: { top: 'red' } }));
+  const GLB = await readFile(join(ROOT, 'models/data/cohen_layers_v1.glb')), sha256 = sha(GLB), id = 'cohen_layers_v1';
+  let r = await call('POST', '/api/appearance', { source: 'library', modelId: id, sourceSha256: sha256, look: { parts: {}, outfit: { layers: { top: 'tshirt', hair: 'beanie' }, colors: { hair: '#aa2222' } } } });
+  assert.equal(r.code, 201);
+  r = await call('GET', `/api/appearance?source=library&modelId=${id}`); assert.equal(r.out.look.outfit.layers.top, 'tshirt'); assert.equal(r.out.look.outfit.colors.hair, '#aa2222');
+  const j = (await readGLB(GLB)).json, body = nodeIx(j, 'body__base');
+  r = await call('POST', '/api/appearance', { source: 'library', modelId: id, sourceSha256: sha256, look: { parts: { [`n${body}.p0`]: { color: '#c08a70' } } } });
+  assert.equal(r.code, 201);
+  r = await call('GET', `/api/appearance?source=library&modelId=${id}`); assert.equal(r.out.look.outfit.layers.hair, 'beanie', 'a part-look save keeps the outfit');
+  const layers = new Set(j.nodes.map(n => n.extras?.mf_layer).filter(Boolean));
+  for (const L of ['body', 'hands', 'hair', 'top', 'bottoms', 'shoes']) assert.ok(layers.has(L), L);
 });

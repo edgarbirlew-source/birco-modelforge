@@ -163,7 +163,8 @@ export async function handleAppearance(req, res, url, { json, send, root }) {
     if (p !== '/api/appearance') return json(res, 404, { error: 'Not found.' });
     if (b.sourceSha256 !== t.info.sha256) return json(res, 409, { error: 'The model changed since you opened it. Reload, then save the look again.' });
     let look; try { look = cleanLookDoc(b.look); } catch (e) { return json(res, 400, { error: e.message }); }
-    if (!Object.keys(look.parts).length && !look.regions.length) return json(res, 400, { error: 'Nothing is changed yet. Pick a part and change it first, or choose Original look.' });
+    if (!b.look || !('outfit' in b.look)) { const prev = ix.versions.find(v => v.n === ix.current)?.look?.outfit; if (prev) look.outfit = prev; }   // saving part looks keeps the saved outfit
+    if (!Object.keys(look.parts).length && !look.regions.length && !look.outfit && !(b.look && 'outfit' in b.look && ix.current)) return json(res, 400, { error: 'Nothing is changed yet. Pick a part and change it first, or choose Original look.' });
     for (const r of look.regions) if (isEmptyLook(r.look)) return json(res, 400, { error: `${r.label} has no change yet.` });
     const n = ix.versions.reduce((m, v) => Math.max(m, v.n), 0) + 1;
     ix.versions.push({ n, created: new Date().toISOString(), note: String(b.note || '').trim().slice(0, 120) || 'Look ' + n, look, baseSha256: t.info.sha256, geometryVersion: t.info.version });
