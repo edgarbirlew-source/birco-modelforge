@@ -194,3 +194,16 @@ export async function focusOf(id) {
   const hits = i.images.flatMap(im => im.hits).filter(h => h.node != null || h.name);
   return hits.length ? { issueId: i.id, hits, model: i.model } : { issueId: i.id, hits: [], model: i.model };
 }
+/* The report's pictures themselves (2026-11-28, Edgar: edits from screenshots "utilizing the attached APIs"): the bytes
+   go to the vision model on the server so it can see what was circled. Up to four pictures, marks burned in. */
+const MIME = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+export async function picturesOf(id, max = 4) {
+  const i = await load(id); if (!i) return [];
+  const out = [];
+  for (const im of i.images.slice(0, max)) {
+    const ext = String(im.file).split('.').pop(); if (!MIME[ext] || !/^\d+\.(jpg|png|webp)$/.test(im.file)) continue;
+    const bytes = await readFile(join(DIR, i.id, im.file)).catch(() => null); if (!bytes) continue;
+    out.push({ mime: MIME[ext], data: bytes.toString('base64'), kind: im.kind, marks: (im.marks || []).length, view: im.view || '', note: i.note || '' });
+  }
+  return out;
+}

@@ -163,6 +163,102 @@ export function islandsOf(prim) {
   for (let v = 0; v < t.map.length; v++) { const r = find(t.map[v]); (groups.get(r) || groups.set(r, []).get(r)).push(v); }
   return [...groups.values()].map(vs => { const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity]; for (const v of vs) for (let c = 0; c < 3; c++) { mn[c] = Math.min(mn[c], prim.pos[v * 3 + c]); mx[c] = Math.max(mx[c], prim.pos[v * 3 + c]); } return { verts: vs, box: { min: mn, max: mx, size: mx.map((v, c) => v - mn[c]), center: mx.map((v, c) => (v + mn[c]) / 2) } }; });
 }
+/* Stray pieces on a one-piece model (2026-11-28, the GPU buffalo's thin sheet off one horn). A photo-to-3D model often
+   carries thin sheets or loose bits that are not part of the subject. Two kinds are found:
+     loose piece  a separate island much smaller than the main body
+     thin sheet   a patch whose surface has its back side within a hair's breadth (thickness under 0.6% of the model's
+                  size) and that covers a real area: a fin of skin, not the tip of a horn
+   Each candidate gets an id, its triangles, area, centre and size, and a plain description of where it is. */
+export function strayCandidates(doc, { maxTris = 600_000 } = {}) {
+  const live = doc.parts.filter(p => !p.removed), all = bbox(live), L = Math.max(...all.size), out = [];
+  const where = c => { const f = k => (c[k] - all.min[k]) / (all.size[k] || 1);
+    const x = f(0), y = f(1), z = f(2), w = (v, lo, hi, a, b, m) => v < lo ? a : v > hi ? b : m;
+    return `${w(y, 0.33, 0.66, 'low', 'high', 'middle height')}, ${w(x, 0.25, 0.75, 'at the −X end', 'at the +X end', 'middle along X')}, ${w(z, 0.25, 0.75, 'at the −Z side', 'at the +Z side', 'middle along Z')}`; };
+  let tris = 0; for (const pt of live) for (const p of pt.prims) tris += p.idx.length / 3;
+  if (tris > maxTris) return out;
+  for (const pt of live) for (const p of pt.prims) {
+    const T = topoW(p), { WP, W, nw, Tw } = T, nt = Tw.length / 3;
+    const FA = new Float64Array(nt), N = new Float64Array(nw * 3);
+    for (let t = 0; t < nt; t++) { const n = triN(WP, Tw[t * 3], Tw[t * 3 + 1], Tw[t * 3 + 2]), a = Tw[t * 3] * 3, b = Tw[t * 3 + 1] * 3, c = Tw[t * 3 + 2] * 3;
+      const ux = WP[b] - WP[a], uy = WP[b + 1] - WP[a + 1], uz = WP[b + 2] - WP[a + 2], vx = WP[c] - WP[a], vy = WP[c + 1] - WP[a + 1], vz = WP[c + 2] - WP[a + 2];
+      FA[t] = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2; for (const v of [a, b, c]) for (let k = 0; k < 3; k++) N[v + k] += n[k] * FA[t]; }
+    for (let v = 0; v < nw; v++) { const l = Math.hypot(N[v * 3], N[v * 3 + 1], N[v * 3 + 2]) || 1; for (let k = 0; k < 3; k++) N[v * 3 + k] /= l; }
+    const area = FA.reduce((s, a) => s + a, 0);
+    // islands
+    const par = new Int32Array(nw).map((_, i) => i), find = x => { while (par[x] !== x) x = par[x] = par[par[x]]; return x; };
+    for (let t = 0; t < nt; t++) { par[find(Tw[t * 3])] = find(Tw[t * 3 + 1]); par[find(Tw[t * 3 + 1])] = find(Tw[t * 3 + 2]); }
+    const isl = new Map(); for (let t = 0; t < nt; t++) { const r = find(Tw[t * 3]); let s = isl.get(r); if (!s) isl.set(r, s = { tris: [], area: 0 }); s.tris.push(t); s.area += FA[t]; }
+    const biggest = Math.max(...[...isl.values()].map(s => s.area));
+    for (const s of isl.values()) if (s.area < 0.02 * biggest) out.push(cand('loose piece', pt, p, s.tris, s.area));
+    // thin sheets: thickness along the inward normal
+    const cell = Math.max(L / 100, 1e-3), G = new Map(), gk = (i, j, k) => i + ',' + j + ',' + k;
+    for (let t = 0; t < nt; t++) { const mn = [0, 1, 2].map(c => Math.min(WP[Tw[t * 3] * 3 + c], WP[Tw[t * 3 + 1] * 3 + c], WP[Tw[t * 3 + 2] * 3 + c])), mx = [0, 1, 2].map(c => Math.max(WP[Tw[t * 3] * 3 + c], WP[Tw[t * 3 + 1] * 3 + c], WP[Tw[t * 3 + 2] * 3 + c]));
+      for (let i = Math.floor(mn[0] / cell); i <= Math.floor(mx[0] / cell); i++) for (let j = Math.floor(mn[1] / cell); j <= Math.floor(mx[1] / cell); j++) for (let k = Math.floor(mn[2] / cell); k <= Math.floor(mx[2] / cell); k++) { const key = gk(i, j, k); let l = G.get(key); if (!l) G.set(key, l = []); l.push(t); } }
+    // thickness of every point; a sheet is seeded where it is very thin (0.6% of the model's size) and then followed
+    // out to where it is still thin (1.5%), so a whole strand goes, not just its thinnest middle
+    const thr = 0.006 * L, thr2 = 2.5 * thr, TH = new Float64Array(nw);
+    for (let v = 0; v < nw; v++) TH[v] = rayHit(WP, Tw, G, gk, cell, [WP[v * 3], WP[v * 3 + 1], WP[v * 3 + 2]], [-N[v * 3], -N[v * 3 + 1], -N[v * 3 + 2]], 1.2 * thr2, v);
+    const minA = 1e-4 * L * L; // about 11 cm² on a 3.3 m animal
+    const clusters = lim => { const ok = v => TH[v] < lim, par2 = new Int32Array(nw).map((_, i) => i), f2 = x => { while (par2[x] !== x) x = par2[x] = par2[par2[x]]; return x; };
+      for (let t = 0; t < nt; t++) { const a = Tw[t * 3], b = Tw[t * 3 + 1], c = Tw[t * 3 + 2]; if (ok(a) && ok(b)) par2[f2(a)] = f2(b); if (ok(b) && ok(c)) par2[f2(b)] = f2(c); if (ok(a) && ok(c)) par2[f2(a)] = f2(c); }
+      const cl = new Map(); for (let t = 0; t < nt; t++) { const a = Tw[t * 3], b = Tw[t * 3 + 1], c = Tw[t * 3 + 2], n = ok(a) + ok(b) + ok(c); if (n < 2) continue;
+        const r = f2(ok(a) ? a : b); let s = cl.get(r); if (!s) cl.set(r, s = { tris: [], area: 0, seed: 0, root: r }); s.tris.push(t); s.area += FA[t];
+        if ((TH[a] < thr) + (TH[b] < thr) + (TH[c] < thr) >= 2) s.seed += FA[t]; }
+      return [...cl.values()]; };
+    const sheets = [], wide = clusters(thr2);
+    for (const s of wide) { if (s.seed < minA) continue;
+      if (s.area < 0.05 * area) sheets.push(s);
+      else { const vs = new Set(s.tris.flatMap(t => [Tw[t * 3], Tw[t * 3 + 1], Tw[t * 3 + 2]])); // too big when followed out: keep the very thin core
+        for (const c of clusters(thr)) if (c.area >= minA && c.area < 0.05 * area && vs.has(Tw[c.tris[0] * 3])) sheets.push(c); } }
+    for (const s of sheets) {
+      // one ring more, so the root of the sheet goes with it
+      const vs = new Set(s.tris.flatMap(t => [Tw[t * 3], Tw[t * 3 + 1], Tw[t * 3 + 2]])), grown = [];
+      for (let t = 0; t < nt; t++) if (vs.has(Tw[t * 3]) || vs.has(Tw[t * 3 + 1]) || vs.has(Tw[t * 3 + 2])) grown.push(t);
+      out.push(cand('thin sheet', pt, p, grown, grown.reduce((a, t) => a + FA[t], 0)));
+    }
+    function cand(kind, part, prim, list, a) {
+      const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+      for (const t of list) for (let e = 0; e < 3; e++) { const v = Tw[t * 3 + e] * 3; for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], WP[v + k]); mx[k] = Math.max(mx[k], WP[v + k]); } }
+      const center = mx.map((v, k) => (v + mn[k]) / 2), size = mx.map((v, k) => v - mn[k]);
+      return { kind, part, prim, tris: list, area: a, center, size, where: where(center) };
+    }
+  }
+  out.sort((a, b) => b.area - a.area).forEach((c, i) => { c.id = i + 1; c.label = `piece ${c.id}: ${c.kind}, about ${Math.round(c.area * 1e4)} cm², ${Math.round(Math.max(...c.size) * 100)} cm across, ${c.where}`; });
+  return out;
+}
+function topoW(p) { const { map, n } = weld(p, 'pos'), WP = new Float64Array(n * 3); for (let i = 0; i < map.length; i++) for (let c = 0; c < 3; c++) WP[map[i] * 3 + c] = p.pos[i * 3 + c]; return { W: map, nw: n, WP, Tw: Uint32Array.from(p.idx, i => map[i]) }; }
+function rayHit(WP, T, G, gk, cell, o, d, maxd, skip) {
+  let best = Infinity; const seen = new Set(), step = cell * 0.5, n = Math.ceil(maxd / step);
+  for (let s = 0; s <= n; s++) {
+    const l = G.get(gk(Math.floor((o[0] + d[0] * s * step) / cell), Math.floor((o[1] + d[1] * s * step) / cell), Math.floor((o[2] + d[2] * s * step) / cell))); if (!l) continue;
+    for (const t of l) { if (seen.has(t)) continue; seen.add(t); const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2]; if (a === skip || b === skip || c === skip) continue;
+      const A = [WP[a * 3], WP[a * 3 + 1], WP[a * 3 + 2]], e1 = [WP[b * 3] - A[0], WP[b * 3 + 1] - A[1], WP[b * 3 + 2] - A[2]], e2 = [WP[c * 3] - A[0], WP[c * 3 + 1] - A[1], WP[c * 3 + 2] - A[2]];
+      const h = [d[1] * e2[2] - d[2] * e2[1], d[2] * e2[0] - d[0] * e2[2], d[0] * e2[1] - d[1] * e2[0]], det = e1[0] * h[0] + e1[1] * h[1] + e1[2] * h[2]; if (Math.abs(det) < 1e-14) continue;
+      const f = 1 / det, sv = [o[0] - A[0], o[1] - A[1], o[2] - A[2]], u = f * (sv[0] * h[0] + sv[1] * h[1] + sv[2] * h[2]); if (u < 0 || u > 1) continue;
+      const q = [sv[1] * e1[2] - sv[2] * e1[1], sv[2] * e1[0] - sv[0] * e1[2], sv[0] * e1[1] - sv[1] * e1[0]], v = f * (d[0] * q[0] + d[1] * q[1] + d[2] * q[2]); if (v < 0 || u + v > 1) continue;
+      const tt = f * (e2[0] * q[0] + e2[1] * q[1] + e2[2] * q[2]); if (tt > 1e-6 && tt < best) best = tt; }
+    if (best < s * step - cell) break;
+  }
+  return best;
+}
+/* Take some triangles out of a primitive and close each hole they leave with a fan, so the skin stays closed. */
+function cutTris(prim, list) {
+  const drop = new Set(list), { map } = weld(prim, 'pos'), keep = [], I = prim.idx;
+  for (let t = 0; t < I.length / 3; t++) if (!drop.has(t)) keep.push(I[t * 3], I[t * 3 + 1], I[t * 3 + 2]);
+  // boundary edges of what is left that were inside before
+  const count = idx => { const m = new Map(); for (let t = 0; t < idx.length; t += 3) for (let e = 0; e < 3; e++) { const a = map[idx[t + e]], b = map[idx[t + (e + 1) % 3]], k = a < b ? a + ',' + b : b + ',' + a; m.set(k, (m.get(k) || 0) + 1); } return m; };
+  const before = count(I), after = count(keep), next = new Map(), rep = new Map();
+  for (let t = 0; t < keep.length; t += 3) for (let e = 0; e < 3; e++) { const ia = keep[t + e], ib = keep[t + (e + 1) % 3], a = map[ia], b = map[ib], k = a < b ? a + ',' + b : b + ',' + a;
+    if (after.get(k) === 1 && before.get(k) === 2) { next.set(a, b); rep.set(a, ia); rep.set(b, rep.get(b) ?? ib); } }
+  let filled = 0;
+  while (next.size) { const start = next.keys().next().value, loop = [start]; let v = next.get(start); next.delete(start);
+    while (v !== undefined && v !== start && loop.length < 100000) { loop.push(v); const w = next.get(v); next.delete(v); v = w; }
+    if (v !== start || loop.length < 3) continue;
+    for (let i = 1; i + 1 < loop.length; i++) keep.push(rep.get(loop[0]), rep.get(loop[i + 1]), rep.get(loop[i])); filled++; }
+  prim.idx = Uint32Array.from(keep); prim.idxChanged = true;
+  return filled;
+}
+
 /* Move only some vertices of a primitive (a piece inside a bigger mesh). f gets and returns world positions. */
 function moveVerts(pt, prim, verts, f) { pt.changed = true; prim.resmooth = true; const P = prim.pos; for (const v of verts) { const r = f(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]); P[v * 3] = r[0]; P[v * 3 + 1] = r[1]; P[v * 3 + 2] = r[2]; } }
 function triN(P, i, j, k) { i *= 3; j *= 3; k *= 3; const ux = P[j] - P[i], uy = P[j + 1] - P[i + 1], uz = P[j + 2] - P[i + 2], vx = P[k] - P[i], vy = P[k + 1] - P[i + 1], vz = P[k + 2] - P[i + 2], n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx], l = Math.hypot(...n) || 1; return n.map(v => v / l); }
@@ -415,6 +511,13 @@ export const OPS = {
   remove(ctx, { parts }) {
     for (const pt of parts) { if (pt.node < 0) fail('This part is not placed by the scene, so it cannot be removed here.'); const n = ctx.doc.json.nodes[pt.node]; delete n.mesh; pt.removed = true; }
     return 'removed from the copy (still in the original)';
+  },
+  removePieces(ctx, { pieces }) { // stray pieces found by strayCandidates: their triangles go, holes are closed (one cut per primitive, so indices stay valid)
+    const by = new Map(); for (const c of pieces) { if (ctx.protect.has(c.part)) continue; const a = by.get(c.prim) || []; a.push(c); by.set(c.prim, a); }
+    const out = [];
+    for (const [prim, cs] of by) { cs[0].part.changed = true; const holes = cutTris(prim, [...new Set(cs.flatMap(c => c.tris))]);
+      out.push(cs.map(c => `piece ${c.id} (${c.kind}, ${Math.round(c.area * 1e4)} cm², ${c.tris.length} triangles)`).join(' and ') + ` taken off${holes ? `, ${holes} opening${holes > 1 ? 's' : ''} closed` : ''}`); }
+    return out.join('; ');
   },
   /* "more detail" (2026-11-28): split every triangle into four. The original points stay exactly where they are; each
      new point sits on the curve its neighbours describe (Loop's edge rule), except on sharp edges and open borders,

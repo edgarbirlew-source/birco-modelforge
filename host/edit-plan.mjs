@@ -1,7 +1,7 @@
 /* Reads plain-English (typed or dictated) correction instructions and turns them into edit-engine steps.
    Deterministic, no paid model call. Every clause ends up either as a step that ran (with measured numbers)
    or as a specific note saying why it was not done. */
-import { readGLB, writeGLB, OPS, checks, bbox, sha, EditError, islandsOf } from './edit-engine.mjs';
+import { readGLB, writeGLB, OPS, checks, bbox, sha, EditError, islandsOf, strayCandidates } from './edit-engine.mjs';
 import { finishOf, FINISH_RE, FINISHES, gltfWithLook } from './public/mf-look.mjs'; // the same finishes as the tap-a-part panel
 
 const COLORS = { red: [0.6, 0.02, 0.02], 'candy red': [0.55, 0.01, 0.02], maroon: [0.25, 0.01, 0.02], burgundy: [0.25, 0.01, 0.04], orange: [0.9, 0.25, 0.01], 'gulf orange': [0.95, 0.35, 0.05],
@@ -205,6 +205,9 @@ const LOOK_KEYS = m => JSON.stringify([m.alphaMode || 'OPAQUE', (m.pbrMetallicRo
 
 // "the cacti need more detail", "it looks low-poly": more, finer triangles on the named parts (OPS.detail)
 const DETAIL_RE = /\b(?:more|add(?:ing)?|extra|finer|higher|better|lacks?|needs?|missing|no)\s+(?:\w+\s+)?(?:detail|details|polygons?|polys?|resolution|res|definition|triangles|geometry)\b|\bmore detailed\b|\b(?:low[- ]?poly|lo[- ]?fi|too simple|too plain|subdivide|tessellate|high(?:er)?[- ]?poly|less (?:blocky|faceted|computer[- ]generated|low[- ]?poly))\b/i;
+// a stray bit on a photo-built model (2026-11-28, the buffalo's strand by the horn): "remove the stray piece", "piece 2"
+const STRAY_RE = /\b(?:stray|fragments?|slivers?|shards?|artifacts?|artefacts?|debris|junk|strands?|flaps?|(?:thin |loose |floating |broken |extra |weird |odd )(?:sheet|piece|bit|chunk|blob|thing)s?|sticking out|poking out|hanging (?:off|down|out))\b/i;
+const PIECE_IDS = c => [...c.matchAll(/\bpieces?\s+((?:#?\d+(?:\s*(?:,|and|&)\s*)?)+)/gi)].flatMap(m => m[1].match(/\d+/g).map(Number));
 const INTENTS = [
   ['protect', /\b(keep|leave|don'?t (?:change|touch|move)|do not (?:change|touch|move)|preserve|protect|lock)\b/i],
   ['square', /\b(?:not|isn'?t|aren'?t|never|out of)\s+(?:square|straight|level|even|plumb|upright)\b|\bsquare (?:it |them |that )?(?:up|off)\b|\bmake (?:it |them |the [a-z ]{2,30} )?(?:square|straight|level)\b|\b(straighten|crooked|slanted|skewed|lopsided|tilted|wonky)\b/i],
@@ -282,7 +285,16 @@ export function plan(text, doc, focus = null) {
       else if (!/\b(shape|everything else|rest|colou?r|moves?|size|proportions?)\b/i.test(clause)) skipped.push({ text: clause, reason: 'I could not find which part to keep. Name it, for example "keep the wheels".' });
       continue;
     }
-    const acts = intents.filter(i => i !== 'protect');
+    let acts = intents.filter(i => i !== 'protect');
+    // stray pieces: a removal that names no part, or names a stray bit or a numbered piece, works on the stray pieces found
+    // on the model, never on the whole part (a photo-built model is one part: "remove" used to delete all of it)
+    const ids = PIECE_IDS(clause), stray = STRAY_RE.test(clause);
+    if ((stray || ids.length) && !named.parts.length && !acts.includes('remove') && !acts.includes('look') && !acts.includes('paint')) acts = ['remove'];
+    if (acts.includes('remove') && (ids.length || stray || !targets) && !sideOf(clause)) {
+      steps.push({ op: 'pieces', clause, label: ids.length ? ids.map(n => 'piece ' + n).join(', ') : 'stray piece', ids: ids.length ? ids : null, points: F?.points || [], parts: named.parts });
+      acts = acts.filter(a => a !== 'remove' && !((stray || ids.length) && ['attach', 'smooth', 'move', 'scale'].includes(a))); // "the jagged strand sticking out" is one removal, not a smooth too
+      if (!acts.length) continue;
+    }
     if (acts.includes('look')) { // "the windshield is blacked out and not translucent like the side windows"
       const likeM = clause.match(LIKE_RE), body = likeM ? clause.replace(likeM[0], ' ') : clause;
       const find = txt => { const n = partsIn(txt, doc); if (n.parts.length) return { parts: n.parts, feats: [] }; const f = n.unknown.map(w => featureOf(w, txt, doc, whole)).filter(Boolean); return f.length ? { parts: [], feats: f } : null; };
@@ -375,7 +387,7 @@ export function plan(text, doc, focus = null) {
   return { steps, skipped, protect, protectNames: [...new Set(protectNames)] };
 }
 
-const LABEL = { look: 'Change the look', square: 'Square up', attach: 'Attach', close_seam: 'Close open seam', remove: 'Remove part', trim: 'Remove a section', chop: 'Chop / lower the top', taper: 'Taper the sides inward', rake_rear: 'Slope the back', rake_front: 'Slope the front', round: 'Round the top edges', blend: 'Blend into the body', smooth: 'Smooth the surface', detail: 'Add detail (finer mesh)', scale: 'Resize', move: 'Move', paint: 'Change paint' };
+const LABEL = { pieces: 'Remove a stray piece', look: 'Change the look', square: 'Square up', attach: 'Attach', close_seam: 'Close open seam', remove: 'Remove part', trim: 'Remove a section', chop: 'Chop / lower the top', taper: 'Taper the sides inward', rake_rear: 'Slope the back', rake_front: 'Slope the front', round: 'Round the top edges', blend: 'Blend into the body', smooth: 'Smooth the surface', detail: 'Add detail (finer mesh)', scale: 'Resize', move: 'Move', paint: 'Change paint' };
 
 /* Look changes: see-through, darker, glossy, matte, or "like" another part. A complaint ("blacked out") gets the fix it implies. */
 function lookStep(s, doc, ctx, protect, done, notDone) {
@@ -460,18 +472,47 @@ function featureStep(s, doc, ctx, protect, done, notDone) {
 // a kit with game versions (name__lod0__, __lod1__ ...): "more detail" on the whole model means the detail versions only, so the game ones stay light
 const detailTargets = parts => { const lod0 = parts.filter(p => /(^|_)lod0(_|$)/i.test(p.name)); return lod0.length && parts.some(p => /(^|_)lod[1-9](_|$)/i.test(p.name)) ? lod0 : parts; };
 
+/* Stray pieces: the ones named by number, else the one nearest what was circled on a snapshot, else the only one found.
+   Never more than a small share of a part's triangles, so a mistake cannot hollow out the model. */
+const unresolved = s => s.op === 'pieces' && !s.ids && !s.points?.length;
+function piecesSteps(list, doc, ctx, protect, done, notDone, cands) {
+  const live = doc.parts.filter(p => !p.removed), L = Math.max(...bbox(live).size), picks = new Map();
+  for (const s of list) {
+    const pool = cands.filter(c => !s.parts.length || s.parts.includes(c.part));
+    let pick = [];
+    if (s.ids) { pick = pool.filter(c => s.ids.includes(c.id)); const miss = s.ids.filter(n => !pick.some(c => c.id === n)); if (miss.length) notDone.push({ step: LABEL.pieces, text: s.clause, reason: `There is no stray piece ${miss.join(', ')} on this model${pool.length ? '. The ones I found: ' + pool.map(c => c.label).join('; ') : ''}.` }); }
+    else if (s.points.length) { const d = c => Math.min(...s.points.map(p => Math.hypot(...[0, 1, 2].map(k => Math.max(0, Math.abs(p[k] - c.center[k]) - c.size[k] / 2))))); const best = pool.map(c => [d(c), c]).sort((a, b) => a[0] - b[0])[0]; if (best && best[0] <= 0.08 * L) pick = [best[1]]; }
+    else if (pool.length === 1) pick = pool;
+    if (!pick.length) { if (!s.ids) notDone.push({ step: LABEL.pieces, text: s.clause, reason: pool.length ? `I found ${pool.length} stray piece${pool.length > 1 ? 's' : ''} but could not tell which one you mean${s.points.length ? ' (none is near what you circled)' : ''}: ${pool.map(c => c.label).join('; ')}. Say which, for example “remove piece 1”, or circle it on a snapshot of the 3D view.` : `I found no stray pieces on this model (no loose bits and no thin sheets sticking out), so nothing was removed. Name the part to remove, or circle the bit on a snapshot of the 3D view.` }); continue; }
+    for (const c of pick) { if (protect.has(c.part)) { notDone.push({ step: LABEL.pieces, text: s.clause, reason: `You asked me to keep ${c.part.name} unchanged, and piece ${c.id} is part of it.` }); continue; } picks.set(c.id, { c, s }); }
+  }
+  if (!picks.size) return;
+  // guard: a small share of each part's surface
+  const byPrim = new Map(); for (const { c } of picks.values()) { const a = byPrim.get(c.prim) || []; a.push(c); byPrim.set(c.prim, a); }
+  const areaOf = (prim, tris) => { let a = 0; const P = prim.pos, I = prim.idx; for (const t of tris) { const i = I[t * 3] * 3, j = I[t * 3 + 1] * 3, k = I[t * 3 + 2] * 3, u = [0, 1, 2].map(c => P[j + c] - P[i + c]), v = [0, 1, 2].map(c => P[k + c] - P[i + c]); a += Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) / 2; } return a; };
+  for (const [prim, cs] of byPrim) { const share = areaOf(prim, [...new Set(cs.flatMap(c => c.tris))]) / (areaOf(prim, Array.from({ length: prim.idx.length / 3 }, (_, t) => t)) || 1);
+    if (share > 0.15) { const clause = picks.get(cs[0].id)?.s.clause || ''; for (const c of cs) picks.delete(c.id); notDone.push({ step: LABEL.pieces, text: clause, reason: `That would take ${Math.round(100 * share)}% of the surface of ${cs[0].part.name} away, more than the 15% a stray-piece removal may take, so nothing was removed. Name the part to remove it whole.` }); } }
+  if (!picks.size) return;
+  const result = OPS.removePieces(ctx, { pieces: [...picks.values()].map(x => x.c) });
+  done.push({ step: LABEL.pieces, target: [...picks.values()].map(x => x.c.label).join('; '), result, clause: [...new Set([...picks.values()].map(x => x.s.clause))].join(' / ') });
+}
+
 /* Run instructions on a copy of the model bytes. Throws EditError for unreadable models. */
-export async function runEdit(source, text, { seamRepair, focus = null, understand = null, title = null } = {}) {
+export async function runEdit(source, text, { seamRepair, focus = null, understand = null, title = null, pictures = [] } = {}) {
   let bytes = source, seamNote = null, interpreted = null;
   const doc0 = await readGLB(Buffer.from(source));
-  let pre = plan(text, doc0, focus);
-  // the word reader left something undone: Claude reads the words with this model's parts and rewrites them as commands
-  if (understand && (pre.skipped.length || !pre.steps.length)) {
-    const u = await understand({ text, doc: doc0, title, circled: focusParts(focus, doc0)?.parts.map(p => p.name) || [], notDone: pre.skipped });
+  let pre = plan(text, doc0, focus), cands0 = null;
+  const stray0 = () => cands0 || (cands0 = strayCandidates(doc0));
+  // the word reader left something undone, or could not tell which stray piece, or there are pictures to look at: the
+  // vision model reads the words (and the screenshots, and the stray pieces found) and rewrites them as commands
+  const score = p => p.steps.filter(s => !unresolved(s)).length * 10 + p.steps.filter(unresolved).length * (stray0().length === 1 ? 10 : 1) - p.skipped.length;
+  const hits = !!focus?.hits?.length;
+  if (understand && (pre.skipped.length || !pre.steps.length || pre.steps.some(unresolved) && stray0().length > 1 || pictures.length && !hits)) {
+    const u = await understand({ text, doc: doc0, title, circled: focusParts(focus, doc0)?.parts.map(p => p.name) || [], notDone: pre.skipped, pictures, pieces: stray0().map(c => c.label) });
     if (u) {
-      interpreted = { by: u.by, understood: u.understood, commands: u.commands, rebuild: u.rebuild, used: false, original: text };
+      interpreted = { by: u.by, understood: u.understood, commands: u.commands, rebuild: u.rebuild, used: false, original: text, pictures: pictures.length };
       if (u.commands.length) { const alt = plan(u.commands.join('\n'), doc0, focus);
-        if (alt.steps.length > pre.steps.length || (alt.steps.length === pre.steps.length && alt.skipped.length < pre.skipped.length)) { text = u.commands.join('\n'); pre = alt; interpreted.used = true; } }
+        if (score(alt) > score(pre)) { text = u.commands.join('\n'); pre = alt; interpreted.used = true; } }
     }
   }
   const withMeaning = r => interpreted ? { ...r, interpreted } : r;
@@ -484,7 +525,10 @@ export async function runEdit(source, text, { seamRepair, focus = null, understa
   const done = [], notDone = skipped.filter(s => !(interpreted?.rebuild && s.builder)).map(s => ({ step: 'Not done', text: s.text, reason: s.reason, ...(s.builder ? { builder: true, parts: s.parts || [] } : {}) }));
   if (interpreted?.rebuild) notDone.push({ step: 'Needs a rebuild', text: interpreted.original || text, reason: interpreted.rebuild, builder: true, rebuild: true, parts: [...new Set(skipped.flatMap(s => s.parts || []))] });
   const ctx = { doc, protect, paintable: mi => { const m = doc.json.materials?.[mi]; return m && !PROTECTED_MATS.test(m.name || ''); } };
+  const pieceSteps = steps.filter(s => s.op === 'pieces');
+  if (pieceSteps.length) piecesSteps(pieceSteps, doc, ctx, protect, done, notDone, bytes === source && cands0 ? cands0.map(c => ({ ...c, part: doc.parts[doc0.parts.indexOf(c.part)], prim: doc.parts[doc0.parts.indexOf(c.part)].prims[c.part.prims.indexOf(c.prim)] })) : strayCandidates(doc));
   for (const s of steps) {
+    if (s.op === 'pieces') continue;
     if (s.op === 'close_seam') { (seamNote?.ok ? done : notDone).push(seamNote?.ok ? { step: LABEL.close_seam, target: 'model', result: seamNote.text } : { step: LABEL.close_seam, text: s.clause, reason: seamNote?.text || 'No seam found.' }); continue; }
     if (s.op === 'look') { lookStep(s, doc, ctx, protect, done, notDone); continue; }
     if (s.features) { featureStep(s, doc, ctx, protect, done, notDone); continue; }
@@ -534,7 +578,10 @@ export async function runEdit(source, text, { seamRepair, focus = null, understa
       }
       else if (s.op === 'scale') result = OPS.scale(ctx, { parts: moving, axis: s.axis, factor: s.factor, anchor: parts.length === 1 && /wheel|tyre|tire|lamp|light|hub/i.test(parts[0].name) ? 'center' : 'base' });
       else if (s.op === 'move') result = OPS.move(ctx, { parts: moving, delta: s.delta });
-      else if (s.op === 'remove') result = OPS.remove(ctx, { parts });
+      else if (s.op === 'remove') { // guard: never the whole model
+        const left = doc.parts.filter(p => !p.removed && !parts.includes(p));
+        if (!left.length) { notDone.push({ step: LABEL.remove, text: s.clause, reason: `That would delete the whole model (${parts.map(p => p.name).join(', ')}), so I did not. To take off a stray bit, circle it on a snapshot or say “remove the stray piece”. To get rid of the model itself, delete it from the library.` }); continue; }
+        result = OPS.remove(ctx, { parts }); }
       else if (s.op === 'trim') result = OPS.trim(ctx, { parts, side: s.side });
       const extra = moving.length > parts.length ? ` (moved with it: ${moving.filter(p => !parts.includes(p)).map(p => p.name).join(', ')})` : '';
       done.push({ step: LABEL[s.op], target: s.label, result: result + extra, clause: s.clause });
