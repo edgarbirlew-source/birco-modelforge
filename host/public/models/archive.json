@@ -1000,6 +1000,51 @@
    "from": "Models"
   },
   {
+   "id": "ccc_hover_v1",
+   "title": "Hover Racer v1",
+   "note": "First Hover Racer, recon/hover/hover_g1.py",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by the v2 detail pass on 2026-11-28 (Edgar wants more detail on every vehicle, after the Sky Hopper). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_hover_v1.glb"
+  },
+  {
+   "id": "ccc_bubble_car_v1",
+   "title": "Bubble Hover Car v1",
+   "note": "First Bubble Hover Car, recon/bubble/bubble_g1.py",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by the v2 detail pass on 2026-11-28 (Edgar wants more detail on every vehicle, after the Sky Hopper). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_bubble_car_v1.glb"
+  },
+  {
+   "id": "ccc_amphib_v1",
+   "title": "Amphibious Racer v1",
+   "note": "First Amphibious Racer, recon/amphib/amphib_g1.py",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by the v2 detail pass on 2026-11-28 (Edgar wants more detail on every vehicle, after the Sky Hopper). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_amphib_v1.glb"
+  },
+  {
+   "id": "ccc_crawler_v1",
+   "title": "Mud Crawler v1",
+   "note": "First Mud Crawler, recon/crawler/crawler_g1.py",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by the v2 detail pass on 2026-11-28 (Edgar wants more detail on every vehicle, after the Sky Hopper). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_crawler_v1.glb"
+  },
+  {
+   "id": "ccc_triraider_v1",
+   "title": "Tri-Raider v1",
+   "note": "First Tri-Raider, recon/triraider/triraider_g1.py",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by the v2 detail pass on 2026-11-28 (Edgar wants more detail on every vehicle, after the Sky Hopper). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_triraider_v1.glb"
+  },
+  {
    "id": "ccc_groovy_van_v2",
    "title": "Groovy Van v2",
    "note": "ModelForge library build of 2026-11-27 (recon/novelty/groovy_van_g1.py)",

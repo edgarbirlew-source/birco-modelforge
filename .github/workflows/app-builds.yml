@@ -2,7 +2,7 @@ name: app-builds (run builds started in the ModelForge app)
 
 # The owner types what to make on the app's Uploads screen ("make a buffalo for the forest maps") and the app queues
 # a build. This workflow collects queued builds (signing in to the app with its GitHub identity token, so no secret
-# is stored in the app), makes each one on the owner-approved RunPod GPU (Hunyuan3D-2, textured; $10/month cap,
+# is stored in the app), makes each one on the owner-approved RunPod GPU (Hunyuan3D-2, textured; $40/month cap,
 # approved 2026-11-03), keeps a copy on the mf-gen-jobs branch, and sends the model back to the app, where it opens in
 # the Workbench. It runs every hour, or at once when the app holds MF_GITHUB_TOKEN. A builder can also queue a build
 # from photos already uploaded with workflow_dispatch (instruction + match on the upload note or file name).
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       instruction:
-        description: 'What to make, e.g. make a buffalo for the forest maps (optional)'
+        description: 'What to make, e.g. make a buffalo for the forest maps (optional; alone = build from words: the app draws reference views first)'
         required: false
       match:
         description: 'Use uploads whose note or file name contains this (with instruction)'
@@ -34,14 +34,37 @@ permissions:
   contents: write
   id-token: write
 
-concurrency:
-  group: app-builds
-  cancel-in-progress: false
-
 jobs:
+  # Queue a builder's dispatch at once, outside the one-at-a-time GPU queue. GitHub keeps only one pending run per
+  # concurrency group, so while a long GPU run was going, each new dispatch cancelled the one waiting before it and
+  # that build was never queued (2026-11-28: Stegosaurus and raptor lost this way).
+  queue:
+    if: github.event.inputs.instruction != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node main/tools/app_builds.mjs poll work
+        env:
+          MF_QUEUE_ONLY: '1'
+          MF_INSTRUCTION: ${{ github.event.inputs.instruction }}
+          MF_MATCH: ${{ github.event.inputs.match }}
+          MF_PHOTOS: ${{ github.event.inputs.photos }}
+          MF_FACES: ${{ github.event.inputs.faces }}
+          MF_PHOTOS_REF: ${{ github.event.inputs.photos_ref }}
+          GITHUB_TOKEN: ${{ github.token }}
   build:
+    needs: queue
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 220
+    concurrency:
+      group: app-builds
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,11 +75,6 @@ jobs:
       - id: poll
         run: node main/tools/app_builds.mjs poll work
         env:
-          MF_INSTRUCTION: ${{ github.event.inputs.instruction }}
-          MF_MATCH: ${{ github.event.inputs.match }}
-          MF_PHOTOS: ${{ github.event.inputs.photos }}
-          MF_FACES: ${{ github.event.inputs.faces }}
-          MF_PHOTOS_REF: ${{ github.event.inputs.photos_ref }}
           GITHUB_TOKEN: ${{ github.token }}
       - name: Check out the jobs branch (copies of inputs and outputs, monthly GPU spend)
         if: steps.poll.outputs.count != '0'
