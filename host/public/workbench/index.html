@@ -443,6 +443,7 @@ const looks=new PartLooks({canvas:cv,camera:cam,controls:ctl,mount:document.getE
 window.__mfLooks=looks;
 /* Layered people (Edgar 2026-11-28): swap hair, top, bottoms and shoes, and recolour each; saved with the model's look */
 const outfit=new OutfitPanel(document.getElementById('outfit'),{status:t=>{st.textContent=t;},
+  changed:()=>{if(looks.sel)looks.select(null);},
   orig:m=>m.userData.mat||m.material,
   assign:(m,mat)=>{if(m.userData.mat){m.userData.mat=mat;m.material=mode==='clay'?CLAY:mat;}else m.material=mat;},
   post:async(asset,fit)=>{

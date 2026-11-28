@@ -55,8 +55,8 @@ function meanLum(mesh, tex) {
 }
 
 export class OutfitPanel {
-  constructor(el, { status, post, orig, assign } = {}) { this.el = el; this.status = status || (() => {}); this.post = post; this.orig = orig || (m => m.material); this.assign = assign || ((m, mat) => { m.material = mat; }); this.root = null; this.choice = {}; this.colors = {}; this.options = {}; }
-  detach() { this.root = null; this.options = {}; this.choice = {}; this.colors = {}; if (this.el) { this.el.hidden = true; this.el.textContent = ''; } }
+  constructor(el, { status, post, orig, assign, changed } = {}) { this.el = el; this.changed = changed || (() => {}); this.status = status || (() => {}); this.post = post; this.orig = orig || (m => m.material); this.assign = assign || ((m, mat) => { m.material = mat; }); this.root = null; this.choice = {}; this.colors = {}; this.options = {}; }
+  detach() { this.root = null; this.scalp = null; this.options = {}; this.choice = {}; this.colors = {}; if (this.el) { this.el.hidden = true; this.el.textContent = ''; } }
   /* root: the loaded avatar scene; wardrobeUrl: optional GLB with more choices; asset: {source,id,sha256} for saving */
   async attach(root, { wardrobeUrl = null, loader = null, asset = null, saved = null } = {}) {
     this.detach(); if (!isLayered(root)) return false;
@@ -78,6 +78,7 @@ export class OutfitPanel {
     const u = o.userData, L = u.mf_layer;
     const meshes = []; o.traverse(m => { if (m.isMesh) meshes.push(m); });
     for (const m of meshes) { const mt = this.orig(m) || m.material; m.userData.mfLayerBase = m.userData.mfLayerBase || { color: mt.color.clone(), map: mt.map, name: mt.name || '' }; }
+    for (const m of meshes) if (/^scalp/.test(m.userData.mfLayerBase.name)) (this.scalp = this.scalp || []).push(m);
     (this.options[L] = this.options[L] || []).push({ id: u.mf_option, label: u.mf_label || u.mf_option, def: u.mf_default !== false, node: o, meshes });
   }
   /* Wardrobe meshes were skinned to an identical copy of the rig: point them at this avatar's own bones by name. */
@@ -103,12 +104,19 @@ export class OutfitPanel {
     }
   }
   show(L, id) {
-    for (const opt of this.options[L] || []) opt.node.visible = opt.id === id;
+    for (const opt of this.options[L] || []) { const on = opt.id === id; opt.node.visible = on; for (const m of opt.meshes) m.visible = on; }
+    if (this.choice[L] !== id) this.changed(L);   /* a piece picked for restyling may just have been taken off */
     this.choice[L] = id; if (this.colors[L]) this.paint(L, this.colors[L]);
   }
   paint(L, hex) {
     const opt = (this.options[L] || []).find(o => o.id === this.choice[L]); if (!opt) return;
     this.colors[L] = hex;
+    if (L === 'hair') for (const m of this.scalp || []) {   /* the scalp under the hair follows the hair colour (no brown under grey hair) */
+      if (!m.userData.mfLayerOwn) { const c = (this.orig(m) || m.material).clone(); m.userData.mfLayerOwn = c; this.assign(m, c); }
+      const M = m.userData.mfLayerOwn, b = m.userData.mfLayerBase;
+      if (hex) { const lin = hexLin(hex); M.color.setRGB(lin[0] * 0.55, lin[1] * 0.55, lin[2] * 0.55, THREE.LinearSRGBColorSpace); } else M.color.copy(b.color);
+      M.needsUpdate = true;
+    }
     for (const m of opt.meshes) {
       const base = m.userData.mfLayerBase;
       if (!m.userData.mfLayerOwn) { const c = (this.orig(m) || m.material).clone(); m.userData.mfLayerOwn = c; this.assign(m, c); }
