@@ -1043,6 +1043,15 @@
    "from": "Models",
    "why": "Replaced by the v2 detail pass on 2026-11-28 (Edgar wants more detail on every vehicle, after the Sky Hopper). Kept for rollback and side-by-side.",
    "glb": "/models/data/ccc_triraider_v1.glb"
+  },
+  {
+   "id": "elk_v2",
+   "title": "Elk v2 (from Edgar's photos)",
+   "note": "Throat, belly, hooves and lighting fix of Edgar's Elk build, 2026-11-28 (PRs #330-#335)",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by v3 on 2026-11-28: Edgar asked for the face to be cleaned up to the bison's standard (mouth, eyes, nostrils, antlers) and for the animals to be rigged. Kept for rollback.",
+   "glb": "/models/data/elk_v2.glb"
   }
  ]
 }

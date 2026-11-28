@@ -34,3 +34,24 @@ guides such as https://a-z-animals.com/blog/elk-tracks-identification-guide-for-
 at the front, heel and sole; a hairline over the coronet; dewclaw bumps on the back). The texture paints the hoof wall
 dark with growth lines, and a metal/roughness map makes only the hooves glossy. Light and dark flecks are replaced by
 the surrounding fur colour. `hooves.py` stays only as the leg-tip finder (`fit`, `TIPS`).
+
+## Elk v3: face clean-up and rig (2026-11-28 evening)
+Edgar wanted the face cleaned up to the standard of his bison build, and every animal rigged. The photo bull was bugling,
+so the build had an open ring-shaped mouth, no eyes, a blunt box nose, white smears on the antlers and white blobs at the
+ear bases. Reference sheet with sources: `SPECS.md`. Library id `elk_v3`; `elk_v2` moved to the archive for rollback.
+
+Steps (same folder layout as above):
+1. `vox_sdf.py 0.004 9 300` is `vox.py` stopped before marching cubes: it saves the signed distance (`sdf_base.npy`).
+2. `face_edit.py` works on that distance field in a box round the head: closes the mouth (local closing, then a full
+   signed distance and hard smoothing of the muzzle only), lengthens the face 6 % in front of the eyes and tapers the
+   muzzle 15 % toward the nose (exact inverse warp), tucks the chin under the upper lip, then carves eye sockets with
+   almond eyeballs, brow and cheek, tear-gland slits, comma nostrils, a lip line, and adds a knobbly burr ring at each
+   antler base. It saves the feature positions (`face_marks.npy`) for the paint step. `sec.py` draws head sections.
+3. Reduce to 380,000 triangles, `bakepos.py`, `transfer.py`, `colourfix.py` as before.
+4. `make_v4.py out.glb`: v3's clean-up (now on the padded image: v3 median-filtered across UV island borders, which is
+   what painted the black specks along seams), softens the flat colour cells on the face and adds a fine fur grain,
+   paints the eyes (dark iris, horizontal pupil, gloss 0.08), lid rims, glands, nostrils, nose pad, lip line, burrs,
+   antlers (geodesic distance from the burr and from each tine tip: dark base, brown beam, ivory polished tips) and tones
+   the ear-base blobs; the fur normal map is rebuilt from the final colour.
+5. `node rig_it.mjs in.glb out.glb` runs the app's own Rig it (`host/rig.mjs`, kind creature): 16 bones, Idle, Walk,
+   Run, Sit, Lay.
