@@ -805,6 +805,27 @@
     "plate_pocket"
    ],
    "reason": "Boss 429: plate frame on the tail panel"
+  },
+  {
+   "pair": [
+    "grille*",
+    "shut_lines"
+   ],
+   "reason": "Boss 429 v5: the taller grille opening reaches the hood front gap, which runs along the top of the chrome surround"
+  },
+  {
+   "pair": [
+    "bumper*",
+    "tail_panel"
+   ],
+   "reason": "Boss 429 v5: the rear bumper tucks right under the black lamp panel, as on the car (rear photo)"
+  },
+  {
+   "pair": [
+    "interior_tub",
+    "shut_lines"
+   ],
+   "reason": "Boss 429 v5: the door rear gap runs past the quarter trim panel inside the lowered belt"
   }
  ],
  "approved_small": [
