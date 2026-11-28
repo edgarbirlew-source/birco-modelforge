@@ -442,7 +442,7 @@ window.__mfLooks=looks;
 const URLS=Object.create(null),LIB_IDS=Object.create(null),LABELS={candidate_c15:'F-350 truck C15 (draft)',gt40_g6:'GT40 G6 (preview)'};
 const WB_DRAFTS={vehicles:['candidate_c15','gt40_g6']},VIEWER={candidate_c15:'lib:f350_c15',gt40_g6:'lib:gt40_g6'};   /* VIEWER: vehicles that open in the vehicle viewer (paint, lights, views) */
 const GENERATED=Object.create(null);let PREFER_PARTS=null;
-const WB_CATS=[{id:'characters',label:'Characters'},{id:'vehicles',label:'Vehicles'},{id:'world',label:'Map and world pieces'},{id:'buildings',label:'Buildings'},{id:'objects',label:'Objects'}];
+const WB_CATS=[{id:'characters',label:'Characters'},{id:'people',label:'People'},{id:'vehicles',label:'Vehicles'},{id:'world',label:'Map and world pieces'},{id:'buildings',label:'Buildings'},{id:'objects',label:'Objects'}];
 async function addLibrary(){
   const sel=document.getElementById('model');const keep=sel.value;
   let d={models:[],categories:WB_CATS};
@@ -455,7 +455,7 @@ async function addLibrary(){
         const jobs=(await r.json()).jobs;
         const j=Array.isArray(jobs)?jobs.find(x=>'job-'+x.id===requested&&x.status==='succeeded'&&x.model):null;
         if(j){
-          const cat=({character:'characters',vehicle:'vehicles'})[j.kind]||'objects', title=j.name||'Generated model';
+          const cat=j.kind==='character'&&/\b(avatars?|person|people|human|man|men|woman|women|kids?|boys?|girls?|teens?|teenagers?|child|children|sons?|daughters?|wife|husband|mom|mum|dad|father|mother|grandma|grandpa|baby|portrait|selfie|myself)\b/i.test([j.name,j.instruction,j.purpose].filter(Boolean).join(' '))?'people':({character:'characters',vehicle:'vehicles'})[j.kind]||'objects', title=j.name||'Generated model';
           GENERATED[requested]={id:j.id,title,category:cat};
           URLS[requested]='/api/gen/file?id='+encodeURIComponent(j.id)+'&f=model.glb';
           LABELS[requested]=title;

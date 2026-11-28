@@ -27,7 +27,7 @@ button[disabled]{opacity:.5;cursor:default}
 .tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;border:1px solid currentColor;margin-top:2px}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
 ul.checks{list-style:none;margin:6px 0 0;padding:0}ul.checks li{padding:3px 0;border-top:1px solid var(--line);font-size:14px}ul.checks li:first-child{border-top:0}
-.pics{display:flex;gap:8px;overflow-x:auto;margin-top:8px}.pics img{height:110px;border-radius:6px;border:1px solid var(--line)}
+.pics{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pics img{height:110px;max-width:100%;object-fit:contain;border-radius:6px;border:1px solid var(--line)}
 label.pick{display:block;border:2px dashed var(--line);border-radius:6px;padding:18px 12px;text-align:center;cursor:pointer;font-weight:600}
 label.pick small{display:block;font-weight:400;color:var(--mute)}
 input[type=text],textarea{width:100%;font:inherit;padding:9px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
@@ -38,8 +38,9 @@ textarea{min-height:60px}
 #confirm p{margin:0 0 8px}
 #gmsg{margin-top:8px;font-size:14px}
 .note{font-size:13px;color:var(--mute)}
-.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:0 0 10px;-webkit-overflow-scrolling:touch}
-.cats button{flex:0 0 auto;min-height:44px;white-space:nowrap}
+/* stacked, not a sideways strip (Edgar 2026-11-28): every category fits the screen width, wrapping to more rows on a phone */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:0 0 10px}
+.cats button{min-height:44px;white-space:normal;text-align:left;margin:0}
 .cats button small{opacity:.8;margin-left:4px}
 .arch{display:block;margin-top:10px;font-size:13px;color:var(--mute)}
 </style></head><body>
@@ -87,7 +88,7 @@ window.__mfStep = 'imports loaded';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 // lists always revalidate: before 2026-11-23 they were cached for a day, and a phone kept an old library.json without categories, which stopped this page
 const getJSON = async u => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(u + ' could not be loaded (' + r.status + ')'); return r.json(); };
-const DEFAULT_CATS = [{ id: 'characters', label: 'Characters' }, { id: 'vehicles', label: 'Vehicles' }, { id: 'world', label: 'Map and world pieces' }, { id: 'buildings', label: 'Buildings' }, { id: 'objects', label: 'Objects' }];
+const DEFAULT_CATS = [{ id: 'characters', label: 'Characters' }, { id: 'people', label: 'People' }, { id: 'vehicles', label: 'Vehicles' }, { id: 'world', label: 'Map and world pieces' }, { id: 'buildings', label: 'Buildings' }, { id: 'objects', label: 'Objects' }];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -199,7 +200,7 @@ function bindList(el, items) { el.onclick = e => { const k = e.target.closest('.
 const STATUS = { queued: ['Waiting for the builder', 'warn'], building: ['Building', 'warn'], starting: ['Starting', 'warn'], processing: ['Making the model', 'warn'], succeeded: ['Ready', 'ok'], failed: ['Failed, not usable', 'bad'], canceled: ['Canceled', 'bad'] };
 function jobItem(j) {
   const [t, c] = STATUS[j.status] || [j.status, 'warn'];
-  return { key: 'job-' + j.id, category: { character: 'characters', creature: 'creatures', vehicle: 'vehicles', object: 'objects', building: 'buildings', scenery: 'world' }[j.kind] || 'objects', title: j.name, sub: `${j.kind} · ${new Date(j.created).toLocaleString()}`, tag: t, tagCls: c, thumb: j.images?.[0], glb: j.status === 'succeeded' ? j.model : null,
+  return { key: 'job-' + j.id, category: jobCat(j), title: j.name, sub: `${j.kind} · ${new Date(j.created).toLocaleString()}`, tag: t, tagCls: c, thumb: j.images?.[0], glb: j.status === 'succeeded' ? j.model : null,
     photos: j.images, summary: j.route === 'gpu' ? (j.instruction ? `You asked: “${j.instruction}”. ` : '') + (j.status === 'succeeded' ? `Raw model from ${j.engine || 'the GPU builder'}, made from your pictures. Hidden sides are predicted, not measured.${j.size?.applied ? ` Scaled to about ${j.size.length_m} m long (${j.size.basis}).` : ''}` : j.error ? 'This build did not finish: ' + j.error : (j.step || 'The builder is working on it; this list updates by itself.')) :
       j.status === 'succeeded' ? 'Raw model from Rodin Gen-2, made from your pictures. Hidden sides are predicted, not measured.' : j.error ? 'This run did not finish: ' + j.error : 'Rodin is still making this model. It usually takes a few minutes; this list updates by itself.',
     checks: j.status === 'succeeded' ? [['Model file received (' + (j.bytes ? (j.bytes / 1048576).toFixed(1) + ' MB' : '') + ')', true], ['Blender finish for the game (rig and moves, or wheels and paint)', null], ['Owner look review', null]] : [] };
@@ -207,6 +208,9 @@ function jobItem(j) {
 const ARCHIVE = new URLSearchParams(location.search).get('view') === 'archive';
 let CATS = [], curCat = null;
 const catOf = it => it.category || 'objects';
+// real people (avatars of family, friends, the owner) go to People; cartoon/game characters stay in Characters
+const PEOPLE = /\b(avatars?|person|people|human|man|men|woman|women|kids?|boys?|girls?|teens?|teenagers?|child|children|sons?|daughters?|wife|husband|mom|mum|dad|father|mother|grandma|grandpa|baby|portrait|selfie|myself)\b/i;
+const jobCat = j => j.kind === 'character' && PEOPLE.test([j.name, j.instruction, j.purpose].filter(Boolean).join(' ')) ? 'people' : ({ character: 'characters', creature: 'creatures', vehicle: 'vehicles', object: 'objects', building: 'buildings', scenery: 'world' }[j.kind] || 'objects');
 function renderCats() {
   const items = ARCHIVE ? LIB : [...LIB, ...JOBS];
   const n = id => items.filter(x => catOf(x) === id).length;
@@ -221,6 +225,7 @@ function renderCats() {
 $('cats').onclick = e => { const c = e.target.closest('button')?.dataset.c; if (!c) return; curCat = c; renderCats(); };
 async function loadLib() {
   const d = await getJSON('library.json'); CATS = Array.isArray(d.categories) && d.categories.length ? d.categories : DEFAULT_CATS;
+  if (!CATS.some(c => c.id === 'people')) CATS.splice(Math.max(1, CATS.findIndex(c => c.id === 'characters') + 1), 0, { id: 'people', label: 'People' });
   if (ARCHIVE) {
     const a = await getJSON('archive.json');
     LIB = a.models.map(m => ({ ...m, key: m.id, sub: `${m.from} · ${m.why}`, tag: 'Archived', tagCls: 'warn', summary: m.note || m.title, source: `Archived 2026-11-23 from the ${m.from}: ${m.why}. The file is kept, not deleted.` }));

@@ -427,7 +427,7 @@
     ]
    ],
    "kind": "character",
-   "category": "characters",
+   "category": "people",
    "rig": {
     "armature": "cohen_avatar_rig",
     "bones": [
@@ -3369,6 +3369,10 @@
   {
    "id": "characters",
    "label": "Characters"
+  },
+  {
+   "id": "people",
+   "label": "People"
   },
   {
    "id": "vehicles",
