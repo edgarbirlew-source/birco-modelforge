@@ -57,6 +57,9 @@ async function poll() {
     if (!photos.length) throw new Error('no photos in ' + dir);
     const r = await app('/api/inbox/builds/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: process.env.MF_INSTRUCTION, photos, faces, note: process.env.MF_NOTE || '' }) });
     const j = await r.json(); console.log('queued', JSON.stringify(j.job?.id), photos.length, 'photos', JSON.stringify(j.job?.views || null));
+  } else if (process.env.MF_INSTRUCTION) { // words alone: the app looks the subject up, draws front/side/back views, then queues the build
+    const r = await app('/api/inbox/builds/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: process.env.MF_INSTRUCTION, faces }) });
+    const j = await r.json(); console.log('queued from words', JSON.stringify(j.job?.id), j.job?.status || JSON.stringify(j));
   }
   const { builds: list } = await (await app('/api/inbox/builds')).json();
   const take = list.slice(-2); // oldest first, at most two builds per run

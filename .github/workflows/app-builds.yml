@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       instruction:
-        description: 'What to make, e.g. make a buffalo for the forest maps (optional)'
+        description: 'What to make, e.g. make a buffalo for the forest maps (optional; alone = build from words: the app draws reference views first)'
         required: false
       match:
         description: 'Use uploads whose note or file name contains this (with instruction)'
