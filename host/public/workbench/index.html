@@ -59,6 +59,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
         <button data-v="front34">3/4</button><button data-v="side">Side</button><button data-v="front">Front</button><button data-v="rear">Rear</button><button data-v="top">Top</button>
         <button id="c7c10" hidden title="Switch between C14 and C15, same camera (C14 is in the archive)">C14 vs C15</button>
         <select id="seamv" hidden aria-label="Seam close-up"><option value="">Seam close-up…</option></select>
+        <span id="anims" hidden role="group" aria-label="Animations" title="Animated animals: play each move"></span>
       </div>
       <canvas id="view"></canvas>
       <div class="status" id="status" role="status">Loading…</div>
@@ -473,6 +474,19 @@ async function addLibrary(){
   if([...sel.options].some(o=>o.value===keep))sel.value=keep;
 }
 let mixer=null;const clock=new THREE.Clock();
+/* animated models (creatures: Idle, Walk, Run, Sit, Lay; flyers: Flap, Glide): one button per clip, plus Still */
+function setAnims(clips){
+  const bar=document.getElementById('anims');bar.textContent='';
+  if(!clips.length){bar.hidden=true;return;}
+  mixer=new THREE.AnimationMixer(root);let cur=null;
+  const play=(clip,btn)=>{const a=clip?mixer.clipAction(clip):null;if(cur&&cur!==a)cur.fadeOut(.25);
+    if(a){a.reset().fadeIn(.25).play();}else if(cur){cur.stop();mixer.stopAllAction();}
+    cur=a;for(const b of bar.children)b.classList.toggle('on',b===btn);};
+  for(const c of clips){const b=document.createElement('button');b.type='button';b.textContent=c.name;b.dataset.clip=c.name;b.onclick=()=>play(c,b);bar.appendChild(b);}
+  const still=document.createElement('button');still.type='button';still.textContent='Still';still.onclick=()=>play(null,still);bar.appendChild(still);
+  bar.hidden=false;
+  const first=clips.find(c=>/^idle$/i.test(c.name))||clips[0];play(first,[...bar.children].find(b=>b.dataset.clip===first.name));
+}
 const b64buf=t=>{const s=atob(t.trim());const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer;};
 const picker=document.getElementById('model'), backOriginal=document.getElementById('original-model');
 let loadSeq=0, activeId=null, activeAsset=null;
@@ -519,7 +533,7 @@ async function load(id,preview=null){
   root.position.copy(entry.origin);
   root.traverse(o=>{if(o.isMesh&&o.userData.home){o.position.copy(o.userData.home);o.scale.copy(o.userData.homeS);}});
   if(mixer){mixer.stopAllAction();mixer=null;}
-  const idle=(parsed.animations||[]).find(a=>a.name==='idle')||null;if(idle){mixer=new THREE.AnimationMixer(root);mixer.clipAction(idle).play();}
+  setAnims(parsed.animations||[]);
   const box=new THREE.Box3().setFromObject(root);const c=box.getCenter(new THREE.Vector3());root.position.set(-c.x,-box.min.y,-c.z);scene.add(root);
   parts=[];root.traverse(o=>{if(o.isMesh){o.userData.mat=o.userData.mat||o.material;o.userData.home=o.position.clone();o.userData.homeS=o.scale.clone();parts.push(o);}});
   const groups={};for(const p of parts){const k=groupName(p);(groups[k]=groups[k]||[]).push(p);}
