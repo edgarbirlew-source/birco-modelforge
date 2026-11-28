@@ -233,3 +233,4 @@ http.createServer(async (req, res) => {
   }
   return serveFile(req, res, path);
 }).listen(PORT, () => console.log(`ModelForge listening on ${PORT}`));
+if (process.env.MF_KEYCHECK === '1') setTimeout(() => import('./references.mjs').then(m => m.keyCheck()).catch(() => {}), 3000); // one-off image key check, see references.mjs

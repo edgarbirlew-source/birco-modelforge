@@ -46,7 +46,7 @@ export const VIEW_WORDS = {
 // rate limit (worth one retry) or a used-up quota/billing limit (not worth retrying; move to the next provider).
 async function refusal(r, who) {
   let body = null; try { body = await r.json(); } catch {}
-  const er = body?.error || {}, code = String(er.code || ''), st = String(er.status || er.type || ''), msg = String(er.message || '').slice(0, 300);
+  const er = body?.error || {}, code = String(er.code || ''), st = String(er.status || er.type || ''), msg = String(er.message || '').slice(0, 700);
   const quota = /insufficient_quota|billing|quota|limit: 0|exceeded your current/i.test(code + ' ' + st + ' ' + msg);
   const plain = r.status === 429 ? (quota ? 'its quota or billing limit is used up' : 'it is busy (rate limit)')
     : r.status === 401 || r.status === 403 ? 'the key was refused' : r.status === 400 ? 'it rejected the request' : `error ${r.status}`;
@@ -109,4 +109,24 @@ export async function drawReferences(subject, { onStep = () => {} } = {}) {
   }
   const by = [...new Set(out.map(o => o.by))].join(' and ');
   return { views: out, description, by, cost: +(out.length * REF_COST_PER_VIEW).toFixed(2) };
+}
+
+// One-off key check (runs at start-up only when MF_KEYCHECK=1): which account each key belongs to, and one tiny drawing
+// per key with the exact refusal text. Logs org/project ids and error text only, never the keys. Costs at most about
+// $0.04 (Gemini) + $0.01 (OpenAI low quality) per run.
+export async function keyCheck(log = console.log) {
+  if (process.env.OPENAI_API_KEY) {
+    try { const r = await fetch(`${OAI()}/v1/models`, { headers: { Authorization: 'Bearer ' + process.env.OPENAI_API_KEY }, signal: AbortSignal.timeout(30_000) });
+      log('mf-keycheck OpenAI key: ' + JSON.stringify({ models: r.status, organization: r.headers.get('openai-organization'), project: r.headers.get('openai-project') })); } catch (e) { log('mf-keycheck OpenAI models failed ' + (e?.name || '')); }
+    try { const r = await fetch(`${OAI()}/v1/images/generations`, { method: 'POST', signal: AbortSignal.timeout(180_000), headers: { Authorization: 'Bearer ' + process.env.OPENAI_API_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: process.env.MF_OPENAI_IMAGE_MODEL || 'gpt-image-1', prompt: 'a small red cube on white', size: '1024x1024', quality: 'low', n: 1 }) });
+      const t = await r.text(); log('mf-keycheck OpenAI image: ' + r.status + ' ' + (r.ok ? 'drew a picture' : t.replace(/\s+/g, ' ').slice(0, 900))); } catch (e) { log('mf-keycheck OpenAI image failed ' + (e?.name || '')); }
+  } else log('mf-keycheck OpenAI: no key');
+  if (process.env.GEMINI_API_KEY) {
+    const model = process.env.MF_GEMINI_IMAGE_MODEL || 'gemini-2.5-flash-image';
+    try { const r = await fetch(`${GEM()}/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(120_000),
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
+        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'a small red cube on white' }] }], generationConfig: { responseModalities: ['IMAGE'] } }) });
+      const t = await r.text(); log('mf-keycheck Gemini image (' + model + '): ' + r.status + ' ' + (r.ok ? 'drew a picture' : t.replace(/\s+/g, ' ').slice(0, 1500))); } catch (e) { log('mf-keycheck Gemini image failed ' + (e?.name || '')); }
+  } else log('mf-keycheck Gemini: no key');
 }
