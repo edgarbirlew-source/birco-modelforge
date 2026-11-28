@@ -10,9 +10,10 @@ _d,_i=cKDTree(Vm[lp]).query(Vm[lp],k=2); _m=(Vm[lp]+Vm[lp[_i[:,1]]])/2; Vm[lp]=_
 eyeV=G['eyeV']; eyeF=G['eyeF']; col0=np.load(O+'head_col.npy')
 F=np.r_[G['F'],M['F'],eyeF+len(Vm)]
 tag=M['tag']
-_nt=int((tag==2).sum()); _u=np.r_[np.tile(np.linspace(-1,1,40),2),np.tile(np.linspace(-1,1,40),2)][:_nt]; _v=np.r_[np.zeros(40),np.ones(40),np.ones(40),np.zeros(40)][:_nt]
+_nt=int((tag==2).sum()); _u=np.linspace(-1,1,_nt); _v=np.zeros(_nt)
 _tc=np.array([0.74,0.70,0.63])[None]*(1-0.55*np.abs(_u)**2)[:,None]*(1-0.18*_v)[:,None]
 _tc*=(0.82+0.18*np.abs(np.cos(_u*np.pi*3.5)))[:,None]
+_tc=M['tcol'] if 'tcol' in M.files else _tc
 COL=np.r_[col0[:nA],np.tile([0.20,0.07,0.07],(int((tag==1).sum()),1)),_tc,col0[nA:]]
 GAIN={'mouthSmileLeft':1.8,'mouthSmileRight':1.8,'eyeSquintLeft':1.3,'eyeSquintRight':1.3}
 def posed(w):
