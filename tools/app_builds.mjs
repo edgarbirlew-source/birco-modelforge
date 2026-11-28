@@ -1,7 +1,7 @@
 // Runs builds the owner started from the ModelForge app's Uploads screen ("make a buffalo for the forest maps").
 // Used by .github/workflows/app-builds.yml; the app is reached with this workflow's GitHub Actions identity token
 // (audience modelforge-issues), so no secret is stored in the app. GPU work uses the owner-approved RunPod route
-// (engine/gen3d/gpu/runpod_run.py, $10/month cap, key only in the RUNPOD_API_KEY Actions secret).
+// (engine/gen3d/gpu/runpod_run.py, $40/month cap (raised from $10 by Edgar 2026-11-28), key only in the RUNPOD_API_KEY Actions secret).
 //
 //   node tools/app_builds.mjs poll    WORK              queue a build from workflow inputs (if any), fetch queued builds + photos
 //   node tools/app_builds.mjs prepare WORK GJ RUN       cap check, write GPU jobs (GJ = mf-gen-jobs checkout, RUN = run folder)
@@ -14,7 +14,7 @@ import { existsSync, appendFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const APP = process.env.MF_APP_URL || 'https://modelforge-web-production.up.railway.app';
-const CAP = +(process.env.GPU_CAP_USD || 10), RESERVE = 0.5; // a build is not started unless $0.50 of the month's cap is left
+const CAP = +(process.env.GPU_CAP_USD || 40), RESERVE = 0.5; // a build is not started unless $0.50 of the month's cap is left
 const [cmd, WORK, GJ, RUN] = process.argv.slice(2);
 const RUN_URL = process.env.GITHUB_RUN_ID ? `https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : null;
 
