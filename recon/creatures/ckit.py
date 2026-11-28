@@ -453,6 +453,9 @@ def save(C, lods, cid, length=None, axis=2, meters=None):
         meters = length / (zs.max() - zs.min())
     n0 = C.to_gltf(lods[0], os.path.join(out, f'{cid}.glb'), meters=meters)
     n1 = C.to_gltf(lods[1], os.path.join(out, f'{cid}_game.glb'), meters=1.0)
+    if getattr(C, 'animate', True):                     # skin + Idle/Walk/Run/Sit/Lay (or Flap/Glide) clips, see rig.py
+        from rig import rig_glb
+        for f in (f'{cid}.glb', f'{cid}_game.glb'): rig_glb(os.path.join(out, f), os.path.join(out, f))
     allv = np.concatenate([P['V'] for k, P in lods[0].items() if not isinstance(k, tuple)]) * meters
     size = allv.max(0) - allv.min(0)
     info = dict(id=cid, tris_detail=tri_count(lods[0]), tris_game=tri_count(lods[1]), bytes_detail=n0, bytes_game=n1,
