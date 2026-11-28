@@ -1,6 +1,6 @@
 """Finishing pass for an animal words/photo build (Hunyuan3D-2 GLB), before Rig it.
 
-  python3 finish.py build.glb rigged_once.glb out.glb [--preview=dir] [--eye=0.11]
+  python3 finish.py build.glb rigged_once.glb out.glb [--preview=dir] [--eye=0.11] [--eyes=z,y,r | --eyes=none] [--eyeball]
 
 1. Stray pieces: drops loose parts under 10% of the body's area that float clear of it (Edgar 2026-11-28: a spare tail
    piece floated beside the Brachiosaurus).
@@ -120,7 +120,20 @@ if opt('eyes', '') == 'none': eyes = []
 rep['eyes'] = [{'centre_m': [round(float(x), 3) for x in e], 'radius_m': round(float(r), 3)} for e, _ in eyes]
 up = np.array([0, 1., 0])
 if opt('eyes', '') == 'none': eyes = []  # the build already has good eyes
+BALL = '--eyeball' in A; balls = []
+if BALL:
+    VN0 = trimesh.Trimesh(V, F, process=False).vertex_normals
 for e, out in eyes:
+    if BALL:  # a real glossy eyeball set into a socket with raised lids (head texels are too coarse for painted eyes)
+        near_e = np.linalg.norm(V - e, axis=1) < 1.5 * r; n = VN0[near_e].mean(0); n /= np.linalg.norm(n)
+        n = n + .25 * fwd; n /= np.linalg.norm(n)  # look a little forward, like a real animal
+        d = np.linalg.norm(P - e, axis=1)
+        sock = d < 1.0 * r; C[sock] = np.array([.04, .03, .02], np.float32)
+        lid = (d >= 1.0 * r) & (d < 1.45 * r); C[lid] *= (.45 + .55 * ((d[lid] - r) / (.45 * r)))[:, None]
+        dv = np.linalg.norm(V - e, axis=1)
+        ring = (dv > .8 * r) & (dv < 1.5 * r); V[ring] += n * (.16 * r * np.sin(np.pi * (dv[ring] - .8 * r) / (.7 * r)))[:, None]
+        ins = dv <= .8 * r; V[ins] -= n * (.12 * r * (1 - dv[ins] / (.8 * r)))[:, None]
+        balls.append((e - n * .42 * r, n)); continue
     d = np.linalg.norm(P - e, axis=1); facing = (N @ out) > .1
     # thin soft lid shadow, wet dark eye with a faint amber iris edge, small soft highlight
     lid = facing & (d < 1.25 * r) & (d >= r); C[lid] *= (.55 + .45 * ((d[lid] - r) / (.25 * r)))[:, None]
@@ -138,7 +151,27 @@ out_tex = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
 sh = np.array([-(V[:, 0].min() + V[:, 0].max()) / 2, -V[:, 1].min(), -(V[:, 2].min() + V[:, 2].max()) / 2]); V = V + sh
 rep['recentred_by_m'] = [round(float(x), 3) for x in sh]
 fm = trimesh.Trimesh(V, F, process=False); Nv = fm.vertex_normals
-size = write_glb(OUT, [{'name': 'body', 'P': V, 'F': F, 'N': Nv, 'UV': np.c_[UV[:, 0], 1 - UV[:, 1]], 'tex': out_tex, 'rough': .85, 'metal': 0.0}])
+parts = [{'name': 'body', 'P': V, 'F': F, 'N': Nv, 'UV': np.c_[UV[:, 0], 1 - UV[:, 1]], 'tex': out_tex, 'rough': .85, 'metal': 0.0}]
+if balls:  # eyeballs: UV sphere around the look axis; v = angle from the axis / pi -> pupil, amber iris, dark rim
+    nu, nv = 48, 32; th = np.linspace(0, np.pi, nv + 1); ph = np.linspace(0, 2 * np.pi, nu + 1)
+    TH, PH = np.meshgrid(th, ph, indexing='ij'); loc = np.c_[(np.sin(TH) * np.cos(PH)).ravel(), (np.sin(TH) * np.sin(PH)).ravel(), np.cos(TH).ravel()]
+    uv = np.c_[(PH / (2 * np.pi)).ravel(), (TH / np.pi).ravel()]
+    q = [(i * (nu + 1) + j, (i + 1) * (nu + 1) + j, (i + 1) * (nu + 1) + j + 1, i * (nu + 1) + j + 1) for i in range(nv) for j in range(nu)]
+    fs = np.array([(a, b, c) for a, b, c, _ in q] + [(a, c, d) for a, _, c, d in q])
+    a = np.linspace(0, 180, 256)[:, None]  # degrees from the look axis, one row per image line
+    t = np.clip((a - 11) / 19, 0, 1); col = np.array([.62, .42, .12]) * (1 - t) + np.array([.30, .17, .05]) * t  # amber iris, darker out
+    col = np.where(a < 11, np.array([.02, .015, .01]), col)  # pupil
+    col = np.where((a >= 30) & (a < 36), np.array([.05, .035, .02]), col)  # dark iris rim
+    col = np.where(a >= 36, np.array([.10, .07, .04]), col)  # rest of the ball (mostly inside the socket)
+    fib = 1 + .18 * np.random.default_rng(3).standard_normal(64)  # radial iris fibres
+    eimg = np.clip(col[:, None, :] * np.where(((a >= 11) & (a < 30))[:, :, None], fib[None, :, None], 1), 0, 1)
+    eye_tex = Image.fromarray((eimg * 255).astype(np.uint8)).resize((128, 256))
+    EP, EF, EN, EU = [], [], [], []
+    for c, n in balls:
+        x = np.cross(n, up); x /= np.linalg.norm(x); y = np.cross(n, x); R = np.c_[x, y, n]
+        k = sum(len(p) for p in EP); EP.append(c + sh + (loc @ R.T) * r); EN.append(loc @ R.T); EF.append(fs + k); EU.append(uv)
+    parts.append({'name': 'eyes', 'P': np.vstack(EP), 'F': np.vstack(EF), 'N': np.vstack(EN), 'UV': np.vstack(EU), 'tex': eye_tex, 'rough': .08, 'metal': 0.0})
+size = write_glb(OUT, parts)
 rep['out_bytes'] = size; rep['size_m'] = [round(float(x), 2) for x in np.ptp(V, 0)]
 if PREV: out_tex.resize((768, 768)).save(PREV + '/tex_after.jpg'); Image.fromarray((tex * 255).astype(np.uint8)).resize((768, 768)).save(PREV + '/tex_before.jpg')
 print(json.dumps(rep))
