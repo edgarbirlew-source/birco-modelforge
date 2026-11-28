@@ -243,6 +243,8 @@ class Creature:
     def build(self, targets=(150000, 15000)):
         """Returns lods: list of dict part -> (V world, F, N, C, mat)."""
         self._place_eyes()
+        for fn in getattr(self, 'late', []): fn(self)      # hard pieces that need the finished field (nose pads ...)
+        self.late = []
         skin = self.mesh_field()
         loose = [n for n in self.order if self.parts[n]['loose']]
         lm = {n: self.mesh_field([n]) for n in loose}

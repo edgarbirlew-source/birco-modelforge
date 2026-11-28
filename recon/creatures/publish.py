@@ -40,6 +40,11 @@ CREATURES = {
         "Long pale beak, a tall red-to-gold crest sweeping back from the head, fuzzy brown coat, leathery wing membranes "
         "with fine fibres and a darker trailing edge, clawed fingers at the wrists and trailing legs. Its origin is the "
         "body's centre (it flies), not the ground.")),
+    'cr_polar_bear_v1': dict(title='Polar bear', script='batch2.py', views='side,front34,rear34,head', summary=(
+        "Polar bear for the arctic maps (about 2.5 m long, 1.3 m at the shoulder). Heavy barrel body with a high rump, long "
+        "low-carried neck, narrow tapered head with a Roman-nose profile, small round ears, black nose pad and dark eyes, broad "
+        "snowshoe paws with five curved black claws each and a creamy coat with soft fur clumps. Built with the shared "
+        "four-legged animal builder recon/creatures/mammal.py.")),
 }
 
 
