@@ -3413,7 +3413,7 @@
    "title": "Elk v3 (from Edgar's photos)",
    "date": "2026-11-28",
    "glb": "data/elk_v3.glb",
-   "sha256": "4de18cfb8d690e93555490d738133bf70d25be074ed8ebb078e315e8afb5c193",
+   "sha256": "b545591b24650500fa47fa1064e5f14c12ffaf1c428d093fa302f9831ccc188c",
    "thumb": "img/elk_v3.jpg",
    "photos": [
     "img/elk_v3.jpg",
@@ -3425,7 +3425,7 @@
    "source": "Uploads build 20261128T123814Z-d7b0d4 (app_model.glb on mf-gen-jobs, Hunyuan3D-2 from Edgar's photo). Surface rebuilt from the build's own shape (closing only inside the throat and belly slots), colours copied from the build's own texture, hooves and the v3 face made in ModelForge (recon/elk_v2/hoofshape.py, face_edit.py, make_v4.py), rigged with the app's own Rig it (host/rig.mjs). Size is the builder's typical bull elk length (2.4 m), not measured.",
    "checks": [
     [
-     "One closed surface, 380,000 triangles, smooth normals; hooves, eyes, nostrils and burrs are part of the one surface",
+     "One closed surface, 195,000 triangles (library limit 200,000), smooth normals; hooves, eyes, nostrils and burrs are part of the one surface",
      true
     ],
     [

@@ -47,7 +47,7 @@ Steps (same folder layout as above):
    muzzle 15 % toward the nose (exact inverse warp), tucks the chin under the upper lip, then carves eye sockets with
    almond eyeballs, brow and cheek, tear-gland slits, comma nostrils, a lip line, and adds a knobbly burr ring at each
    antler base. It saves the feature positions (`face_marks.npy`) for the paint step. `sec.py` draws head sections.
-3. Reduce to 380,000 triangles, `bakepos.py`, `transfer.py`, `colourfix.py` as before.
+3. Reduce to 195,000 triangles, `bakepos.py`, `transfer.py`, `colourfix.py` as before.
 4. `make_v4.py out.glb`: v3's clean-up (now on the padded image: v3 median-filtered across UV island borders, which is
    what painted the black specks along seams), softens the flat colour cells on the face and adds a fine fur grain,
    paints the eyes (dark iris, horizontal pupil, gloss 0.08), lid rims, glands, nostrils, nose pad, lip line, burrs,
