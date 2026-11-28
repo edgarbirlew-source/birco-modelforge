@@ -908,7 +908,7 @@
     "img/ccc_mopar_v2.jpg",
     "img/ccc_mopar_v2_views.jpg"
    ],
-   "summary": "Cross Country Chaos '70 Muscle Coupe, v3 (2026-11-27): more polygons for the curves and cuts (Edgar), 226k triangles (v2 158k), same shape. A clean ModelForge build replacing the weak AI scan, same car: purple fastback hardtop on the same wheel positions, tyre size, length (4.90 m over the bumpers), width and roof height. Crisp lines: a long flat hood with crisp edges, a hard body crease the whole length of the side, a hip kick over the rear wheel, tight nose and tail turn-overs. Real parts: full-width chrome grille with four round see-through headlamps, twin hood scoops and hood pins, pressed chrome bumpers, full-width tail lamps with reverse lamps, plate in a pocket, twin exhaust tips, pillarless hardtop glass in black surrounds with bright reveals and chrome drip rails, chrome arch lips, pop-open fuel cap, body-colour racing mirrors, Rallye-style wheels, and an interior (buckets, bench, dash, wheel). Purple by default; the paint shop recolours the body. v2 approved by Edgar 2026-11-27 and shipped to the game (car-game PR #378); v3 is the high-detail game file (the light 95k build serves rivals). Photos show v2 (same shape).",
+   "summary": "Cross Country Chaos '70 Muscle Coupe, v3 (2026-11-27): more polygons for the curves and cuts (Edgar), 226k triangles (v2 158k), same shape. A clean ModelForge build replacing the weak AI scan, same car: purple fastback hardtop on the same wheel positions, tyre size, length (4.90 m over the bumpers), width and roof height. Crisp lines: a long flat hood with crisp edges, a hard body crease the whole length of the side, a hip kick over the rear wheel, tight nose and tail turn-overs. Real parts: full-width chrome grille with four round see-through headlamps, twin hood scoops and hood pins, pressed chrome bumpers, full-width tail lamps with reverse lamps, plate in a pocket, twin exhaust tips, pillarless hardtop glass in black surrounds with bright reveals and chrome drip rails, chrome arch lips, pop-open fuel cap, body-colour racing mirrors, Rallye-style wheels, and an interior (buckets, bench, dash, wheel). Purple by default; the paint shop recolours the body. v2 approved by Edgar 2026-11-27; v3 is the game file (car-game PR #378, light 95k build for rivals). Photos show v2 (same shape).",
    "source": "Procedural Blender build recon/coupe/coupe_g1.py (shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's muscle coupe file (ccc_mopar.glb, v1): wheel centres, tyre size, length, width, roof, windshield and backlight positions. No scan, no textures, no photo pixels, no badges. Ambient occlusion baked to vertex colour. Evidence: evidence/coupe_g1.",
    "checks": [
     [
@@ -944,7 +944,7 @@
      true
     ],
     [
-     "Game copy: v2 LOD0 shipped in car-game PR #378 after Edgar's OK; the v3 high-detail swap follows in its own car-game PR",
+     "Game copy: car-game mopar.glb = this v3 file (226k) and mopar_lo.glb = the 95k light build, car-game PR #378 after Edgar's OK of v2 and his ask for more polygons",
      null
     ]
    ],
