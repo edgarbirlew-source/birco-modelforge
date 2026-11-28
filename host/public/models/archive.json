@@ -953,6 +953,15 @@
    "from": "Models",
    "why": "Replaced by v3 on 2026-11-27: same car with more polygons for the curves and cuts (Edgar). Kept for rollback.",
    "glb": "/models/data/ccc_mopar_v2.glb"
+  },
+  {
+   "id": "ccc_supercar_v16",
+   "title": "Supercar v16",
+   "note": "v14 shell faired (thin-plate, 0.6 m), circular arches, lens/vent/deck relax, recon/supercar_clean/v16 (PR #265, full detail PR #289)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-28 by v17: Edgar on v16 \"Needs to be cleaner. Sharper. Too many rippled areas or rough edges.\" Kept as a rollback.",
+   "glb": "/models/data/ccc_supercar_v16.glb"
   }
  ]
 }
