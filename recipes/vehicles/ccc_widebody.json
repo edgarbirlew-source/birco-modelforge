@@ -1,0 +1,69 @@
+{
+ "schema": "birco-vehicle-recipe/1",
+ "id": "ccc_widebody",
+ "title": "Widebody Pony",
+ "type": "coupe",
+ "builder": {
+  "cmd": "python3 recon/pony_v2/pony_g1.py {out} --car=widebody",
+  "game_lod": "python3 recon/pony_v2/pony_g1.py {out_lod} --car=widebody --q=0.6 --qbody=0.7"
+ },
+ "spec": {
+  "_source": "The game's current file widebody.glb (car-game assets/vehicles, MF-PONY2 sculpted model, 2026-11-21): overall size and wheel centres; nose +y, up +z, metres",
+  "length": 4.818,
+  "width": 2.086,
+  "height": 1.385,
+  "wheel_centres": {
+   "wheel_front_l": [
+    -0.85,
+    1.475,
+    0.36
+   ],
+   "wheel_front_r": [
+    0.85,
+    1.475,
+    0.36
+   ],
+   "wheel_rear_l": [
+    -0.87,
+    -1.245,
+    0.36
+   ],
+   "wheel_rear_r": [
+    0.87,
+    -1.245,
+    0.36
+   ]
+  }
+ },
+ "livery": {
+  "scheme": "red paint (the game car's paint main 0x8c0505)",
+  "materials": {
+   "paint_body": [
+    140,
+    5,
+    5
+   ]
+  }
+ },
+ "library": {
+  "id": "ccc_widebody",
+  "game_slot": "72_widebody_pony",
+  "game_file": "vehicles/widebody.glb"
+ },
+ "history": [
+  {
+   "version": "v1",
+   "glb": "car-game assets/vehicles/widebody.glb",
+   "review": "the game file today (MF-PONY2 sculpted model); not in the ModelForge library",
+   "lessons": []
+  },
+  {
+   "version": "v2",
+   "glb": "host/public/models/data/ccc_widebody_v2.glb",
+   "review": "pending",
+   "date": "2026-11-27",
+   "edgar": null,
+   "lessons": []
+  }
+ ]
+}

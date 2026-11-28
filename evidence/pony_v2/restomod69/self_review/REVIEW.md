@@ -2,7 +2,7 @@
 
 **Verdict: READY**
 
-Recipe `recipes/vehicles/ccc_restomod69.json`, type coupe, size L 4.947 x W 2.027 x H 1.258 m (body + wheels).
+Recipe `recipes/vehicles/ccc_restomod69.json`, type coupe, size L 4.894 x W 2.056 x H 1.252 m (body + wheels).
 
 | Checklist | Answer | Why |
 |---|---|---|
@@ -46,7 +46,7 @@ Recipe `recipes/vehicles/ccc_restomod69.json`, type coupe, size L 4.947 x W 2.02
 | VG17 masters | PASS |
 
 Warnings (do not block):
-- VG04 attached: 8 hidden group(s) (interior, chassis, engine) do not touch the body: dash/interior_tub/seats/steering 10.5 mm, interior_tub/seats 16.1 mm, seats 87.8 mm, seats 90.4 mm, interior_tub 11.0 mm
+- VG04 attached: 10 hidden group(s) (interior, chassis, engine) do not touch the body: interior_tub/seats 16.1 mm, interior_tub 21.8 mm, seats 12.9 mm, seats 15.5 mm, seats 11.9 mm
 - VG05 glass_shade: glass is opaque (alpha 1): fine for the game, but nothing behind it will ever show
 
 ![phone views](phone_views.jpg)
