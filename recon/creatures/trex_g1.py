@@ -45,9 +45,9 @@ def build():
         [.2, 4.16, 1.12, .8, 1.0],
         [-1.1, 4.14, 1.22, .82, 1.06],
         [-2.1, 4.3, 1.1, .8, 1.12],
-        [-2.95, 4.65, .88, .72, .9],
-        [-3.6, 5.05, .76, .64, .74],
-        [-4.15, 5.35, .68, .58, .6],
+        [-2.95, 4.65, .95, .78, .95],
+        [-3.6, 5.05, .88, .72, .85],
+        [-4.15, 5.4, .82, .66, .7],
     ])
     pts = np.c_[np.zeros(len(sp)), sp[:, 1], sp[:, 0]]
 
@@ -69,32 +69,31 @@ def build():
     # belly / ribcage hint and hip muscle masses
     C.add('body', Ell([0, 3.55, -1.4], [.8, .55, 1.1]), .35)
     # ---- head: deep boxy skull, brow horns, cheek bosses, nasal crest
+    # Edgar 2026-11-28: head "fatter and girthier and less pointed": deep, broad skull, blunt rounded snout, deep jaw
     hs = np.array([  # z, y, w, up, down
-        [-4.1, 5.5, .74, .6, .45],
-        [-4.7, 5.55, .7, .58, .42],
-        [-5.3, 5.47, .58, .5, .36],
-        [-5.95, 5.3, .45, .4, .28],
-        [-6.4, 5.18, .34, .3, .22],
-        [-6.62, 5.12, .2, .18, .14],
+        [-4.05, 5.55, .9, .66, .5],
+        [-4.6, 5.6, .86, .66, .48],
+        [-5.2, 5.52, .74, .6, .44],
+        [-5.75, 5.4, .6, .52, .4],
+        [-6.15, 5.28, .48, .44, .36],
+        [-6.38, 5.22, .36, .34, .3],
     ])
     hp = np.c_[np.zeros(len(hs)), hs[:, 1], hs[:, 0]]
     for e in tube(hp, hs[:, 2], hs[:, 3], hs[:, 4], n=6):
-        C.add('head', e, .04)
+        C.add('head', e, .07)
     for s in (1, -1):
-        C.add('head', Ell([.55 * s, 5.93, -4.88], [.15, .09, .3]), .06)                         # heavy brow ridge over the eye
-        C.add('head', Ell([.43 * s, 6.06, -5.12], [.06, .07, .08]), .06)                       # small horn boss in front of the eye
-        C.add('head', Ell([.6 * s, 5.18, -4.45], [.12, .2, .34]), .1)                        # cheek (jugal) boss
-        C.add('head', Ell([.62 * s, 5.76, -4.92], [.09, .07, .11]), .04, sub=True)               # eye socket (deep under the brow)
-        C.add('head', Ell([.2 * s, 5.26, -6.5], [.06, .05, .09]), .025, sub=True)              # nostril
-        C.add('head', Ell([.66 * s, 5.45, -4.2], [.1, .18, .14]), .06, sub=True)               # temporal hollow behind the eye
-        for z in np.linspace(-5.25, -6.2, 4):                                                   # rough nasal ridges
+        C.add('head', Ell([.62 * s, 6.1, -4.75], [.18, .1, .34]), .08)                         # heavy brow ridge over the eye
+        C.add('head', Ell([.78 * s, 5.3, -4.35], [.14, .25, .36]), .1)                         # cheek (jugal) boss
+        C.add('head', Ell([.72 * s, 5.92, -4.8], [.09, .07, .11]), .04, sub=True)              # eye socket under the brow
+        C.add('head', Ell([.25 * s, 5.42, -6.42], [.07, .06, .1]), .03, sub=True)              # nostril
+        for z in np.linspace(-5.2, -6.1, 4):                                                    # rough nasal ridges
             y = np.interp(z, hs[::-1, 0], hs[::-1, 1] + hs[::-1, 3])
-            C.add('head', Ell([.13 * s, y - .02, z], [.06, .04, .13]), .05)
-    # ---- jaw (separate so the game can open it)
-    js = np.array([[-4.3, 5.04, .5, .24, .36], [-4.8, 5.0, .58, .22, .38], [-5.6, 4.98, .47, .17, .28], [-6.25, 4.97, .33, .13, .18], [-6.55, 4.98, .2, .1, .12]])
+            C.add('head', Ell([.16 * s, y - .03, z], [.07, .04, .14]), .06)
+    # ---- jaw (separate so the game can open it): deep, curved lower edge
+    js = np.array([[-4.2, 4.98, .6, .2, .55], [-4.8, 4.98, .6, .2, .52], [-5.5, 4.98, .52, .18, .44], [-6.05, 5.0, .4, .16, .34], [-6.33, 5.02, .28, .14, .25]])
     jp = np.c_[np.zeros(len(js)), js[:, 1], js[:, 0]]
     for e in tube(jp, js[:, 2], js[:, 3], js[:, 4], n=6):
-        C.add('jaw', e, .04)
+        C.add('jaw', e, .06)
     # ---- legs: drumstick thigh, calf, long shin, metatarsus, three toes
     for s, n in ((1, 'L'), (-1, 'R')):
         L = 'legR' + n; x = .95 * s
@@ -128,7 +127,7 @@ def build():
 
     def paint(V, N, part):
         h = np.clip((N[:, 1] + .05) * 2.0, 0, 1) ** .8                                   # up-facing = back colour
-        if part in ('legRL', 'legRR', 'legFL', 'legFR'): h = np.clip(h + .35 * np.clip((1.6 - V[:, 1]) / 1.2, 0, 1), 0, 1)
+        if part in ('legRL', 'legRR', 'legFL', 'legFR'): h = np.clip(h + .15 * np.clip((1.6 - V[:, 1]) / 1.2, 0, 1), 0, 1)
         col = belly[None] * (1 - h[:, None]) + back[None] * h[:, None]
         n1 = fbm(V * 1.3, 3, 3)
         col = col * (.82 + .36 * n1[:, None])
@@ -143,11 +142,11 @@ def build():
         edge = np.clip((d2 - d1) * 3.2, 0, 1)
         col = col * (.78 + .22 * edge[:, None]) * (.94 + .12 * cid[:, None])
         if part == 'head':
-            bz = np.exp(-(((np.abs(V[:, 0]) - .5) / .2) ** 2 + ((V[:, 1] - 5.95) / .18) ** 2 + ((V[:, 2] + 4.9) / .35) ** 2))
-            col = col * (1 - bz[:, None] * .5) + brow[None] * bz[:, None] * .5
+            bz = np.exp(-(((np.abs(V[:, 0]) - .64) / .22) ** 2 + ((V[:, 1] - 6.08) / .18) ** 2 + ((V[:, 2] + 4.8) / .38) ** 2))
+            col = col * (1 - bz[:, None] * .25) + brow[None] * bz[:, None] * .25
         if part in ('head', 'jaw'):
-            lip = (N[:, 1] < -.35) if part == 'head' else (N[:, 1] > .35)
-            inner = lip & (np.abs(V[:, 0]) < np.interp(V[:, 2], [-6.6, -4.2], [.12, .45]))
+            lip = ((N[:, 1] < -.5) if part == 'head' else (N[:, 1] > .5)) & (V[:, 2] > -6.2)
+            inner = lip & (np.abs(V[:, 0]) < np.interp(V[:, 2], [-6.5, -4.2], [.22, .62]))
             col[inner] = mouth * (.7 + .3 * fbm(V[inner] * 6, 2, 2))[:, None]
         return col
     C.paint = paint
@@ -156,15 +155,15 @@ def build():
     ivory = s2l(0xc9b688); claw = s2l(0x2b2620)
     for s in (1, -1):
         rng = np.random.default_rng(7 if s > 0 else 8)
-        for i, z in enumerate(np.linspace(-4.6, -6.45, 12) + rng.uniform(-.04, .04, 12)):
+        for i, z in enumerate(np.linspace(-4.65, -6.25, 12) + rng.uniform(-.04, .04, 12)):
             w = np.interp(z, hs[::-1, 0], hs[::-1, 2]) * .84
-            yb = np.interp(z, hs[::-1, 0], hs[::-1, 1] - hs[::-1, 4]) + .13
-            ln = (.1 + .1 * np.sin(np.pi * (i + 2.5) / 14)) * rng.uniform(.75, 1.15)
-            C.cone_spike('head', [w * s, yb, z], [w * s * 1.03, yb - ln - .1, z - .03], .04 + .02 * ln / .2, ivory, seg=7, curve=[0, 0, .25], flat=.6)
-        for i, z in enumerate(np.linspace(-4.7, -6.3, 11)):
+            yb = np.interp(z, hs[::-1, 0], hs[::-1, 1] - hs[::-1, 4]) + .16
+            ln = (.22 + .08 * np.sin(np.pi * (i + 2.5) / 14)) * rng.uniform(.85, 1.12)
+            C.cone_spike('head', [w * s, yb, z], [w * s * 1.02, yb - ln, z - .03], .05 + .02 * ln / .3, ivory, seg=8, curve=[0, 0, .25], flat=.65)
+        for i, z in enumerate(np.linspace(-4.75, -6.15, 10)):
             w = np.interp(z, js[::-1, 0], js[::-1, 2]) * .78
-            yb = np.interp(z, js[::-1, 0], js[::-1, 1] + js[::-1, 3]) - .06
-            C.cone_spike('jaw', [w * s, yb, z], [w * s, yb + .14, z - .02], .035, ivory, seg=6, flat=.6)
+            yb = np.interp(z, js[::-1, 0], js[::-1, 1] + js[::-1, 3]) - .08
+            C.cone_spike('jaw', [w * s, yb, z], [w * s, yb + .16, z - .02], .04, ivory, seg=6, flat=.6)
         x = .95 * s
         for dx, tz in ((-.24, -1.0), (0, -1.12), (.24, -.98)):
             b = np.array([x + dx * s, .1, tz]); d = nrm(np.array([dx * s * .3, -.05, -1.0]))
@@ -173,7 +172,7 @@ def build():
         for dx in (-.04, .05):
             b = np.array([ax + (.14 + dx) * s, 3.2, -3.66])
             C.cone_spike('legF' + ('L' if s > 0 else 'R'), b, b + [0, -.13, -.1], .035, claw, seg=6, curve=[0, -.3, .2])
-        C.eye('head', [.6 * s, 5.76, -4.93], .065, [.7 * s, .12, -.7], iris=0xc98a18)
+        C.eye('head', [.72 * s, 5.92, -4.82], .07, [.55 * s, .12, -.83], iris=0xc98a18)
     return C
 
 

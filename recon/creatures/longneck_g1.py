@@ -76,16 +76,16 @@ def build():
         [13.5, -6.35, .46, .44, .42],
         [13.62, -6.85, .44, .5, .36],
         [13.55, -7.35, .38, .4, .3],
-        [13.42, -7.85, .32, .3, .24],
-        [13.36, -8.1, .22, .2, .17],
+        [13.42, -7.85, .29, .29, .24],
+        [13.36, -8.1, .2, .2, .17],
     ])
     hp = np.c_[np.zeros(len(hs)), hs[:, 0], hs[:, 1]]
     for e in tube(hp, hs[:, 2], hs[:, 3], hs[:, 4], n=6): C.add('head', e, .05)
-    C.add('head', Ell([0, 14.12, -6.95], [.3, .26, .4]), .16)                # nasal arch
+    C.add('head', Ell([0, 13.96, -7.0], [.27, .2, .58]), .22)               # nasal arch: low ridge sloping into the snout
     for s in (1, -1):
         C.add('head', Ell([.36 * s, 13.82, -6.6], [.075, .06, .1]), .04, sub=True)   # eye socket
         C.add('head', Ell([.38 * s, 13.95, -6.55], [.11, .07, .16]), .06)         # brow
-        C.add('head', Ell([.14 * s, 14.3, -6.95], [.07, .06, .1]), .03, sub=True)   # nostril on top of the arch
+        C.add('head', Ell([.13 * s, 14.13, -7.05], [.07, .05, .1]), .03, sub=True)   # nostril on top of the arch
     js = np.array([[13.32, -6.45, .4, .14, .24], [13.28, -7.1, .36, .12, .2], [13.2, -7.7, .28, .1, .15], [13.2, -8.02, .2, .08, .1]])
     jp = np.c_[np.zeros(len(js)), js[:, 0], js[:, 1]]
     for e in tube(jp, js[:, 2], js[:, 3], js[:, 4], n=6): C.add('jaw', e, .04)

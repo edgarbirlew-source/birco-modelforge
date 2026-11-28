@@ -1,40 +1,40 @@
 {
  "cr_trex_v1": {
   "id": "cr_trex_v1",
-  "tris_detail": 150970,
-  "tris_game": 19568,
-  "bytes_detail": 4948072,
-  "bytes_game": 704264,
-  "meters_per_unit": 0.8859931026493462,
+  "tris_detail": 151102,
+  "tris_game": 19702,
+  "bytes_detail": 4948812,
+  "bytes_game": 706860,
+  "meters_per_unit": 0.8936100427111926,
   "size_m": [
-   3.18,
-   5.42,
+   3.21,
+   5.59,
    14.0
   ]
  },
  "cr_longneck_v1": {
   "id": "cr_longneck_v1",
-  "tris_detail": 166166,
+  "tris_detail": 166164,
   "tris_game": 16800,
-  "bytes_detail": 5407408,
-  "bytes_game": 588124,
-  "meters_per_unit": 1.8528181042956058,
+  "bytes_detail": 5407536,
+  "bytes_game": 587652,
+  "meters_per_unit": 1.8510679831093775,
   "size_m": [
    7.81,
-   26.67,
+   26.31,
    40.0
   ]
  },
  "cr_triceratops_v1": {
   "id": "cr_triceratops_v1",
-  "tris_detail": 140180,
-  "tris_game": 15978,
-  "bytes_detail": 4585016,
-  "bytes_game": 574348,
-  "meters_per_unit": 0.9476221103968421,
+  "tris_detail": 140306,
+  "tris_game": 16106,
+  "bytes_detail": 4590444,
+  "bytes_game": 577876,
+  "meters_per_unit": 0.94478952672881,
   "size_m": [
-   2.52,
-   3.03,
+   2.26,
+   2.89,
    9.0
   ]
  },
@@ -53,14 +53,14 @@
  },
  "cr_raptor_v1": {
   "id": "cr_raptor_v1",
-  "tris_detail": 114590,
-  "tris_game": 14688,
-  "bytes_detail": 3769068,
-  "bytes_game": 546480,
-  "meters_per_unit": 0.9209742009419164,
+  "tris_detail": 114506,
+  "tris_game": 14604,
+  "bytes_detail": 3765560,
+  "bytes_game": 541764,
+  "meters_per_unit": 0.9481882203533284,
   "size_m": [
-   0.57,
-   1.59,
+   0.59,
+   1.66,
    4.5
   ]
  },
@@ -75,6 +75,19 @@
    7.5,
    0.37,
    2.28
+  ]
+ },
+ "cr_polar_bear_v1": {
+  "id": "cr_polar_bear_v1",
+  "tris_detail": 112437,
+  "tris_game": 13460,
+  "bytes_detail": 3673140,
+  "bytes_game": 472904,
+  "meters_per_unit": 0.8686560069695027,
+  "size_m": [
+   0.95,
+   1.33,
+   2.5
   ]
  }
 }
