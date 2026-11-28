@@ -1321,14 +1321,14 @@
    "id": "ccc_widebody",
    "title": "Widebody Pony",
    "date": "2026-11-28",
-   "glb": "data/ccc_widebody_mf3.glb",
-   "sha256": "900c32bac57309dc879887d5f202b3511c3b82d28783ac64b6b99089368453e0",
-   "thumb": "img/ccc_widebody_mf3.jpg",
+   "glb": "data/ccc_widebody_mf4.glb",
+   "sha256": "0d5ec66b9552e5eadd503ba39e73230fe9c3b679691df2f452e912f223207111",
+   "thumb": "img/ccc_widebody_mf4.jpg",
    "photos": [
-    "img/ccc_widebody_mf3.jpg",
-    "img/ccc_widebody_mf3_views.jpg"
+    "img/ccc_widebody_mf4.jpg",
+    "img/ccc_widebody_mf4_views.jpg"
    ],
-   "summary": "Cross Country Chaos Widebody Pony (game slot 72_widebody_pony): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Not in the game yet: the game keeps its current file until Edgar approves.",
+   "summary": "Cross Country Chaos Widebody Pony (game slot 72_widebody_pony): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Second pass (2026-11-28, after Edgar: \"edges aren't crisp, window trim needs to be better aligned\"): the skin is now cut exactly on the window outlines and the black window trim is built from that same edge, so it sits on the glass line all the way round; finer body build with tighter edge blends and gentler decimation, so the shoulder, hood and fender edges are crisper and the fender reflections run smooth. Not in the game yet: the game keeps its current file until Edgar approves.",
    "source": "Sculpted-volume body engine recon/pony (signed field + marching cubes, from branch mf-pony/sculpted-body, MF-PONY1/2; docs/PONY_MF1.md), rebuilt with bash recon/pony/run.sh widebody; look reference Edgar's own photo (2026-11-21). No badges, no photo pixels.",
    "checks": [
     [
@@ -1336,11 +1336,15 @@
      true
     ],
     [
-     "Triangles: about 98k (game budget 100k)",
+     "Triangles: about 99k (game budget 100k)",
      true
     ],
     [
      "Lamps: clear and red lenses are see-through with a polished bowl behind; head lamps have a dark projector",
+     true
+    ],
+    [
+     "Window trim follows the exact glass edge (skin cut along the window outline, trim tube built from the same loop)",
      true
     ],
     [
@@ -1364,14 +1368,14 @@
    "id": "ccc_trackgt",
    "title": "Track Pony GT",
    "date": "2026-11-28",
-   "glb": "data/ccc_trackgt_mf3.glb",
-   "sha256": "a5f5cf6016e16e0326a4017a2519d9de81770bf22af7f04d6c4db054ed3ed87a",
-   "thumb": "img/ccc_trackgt_mf3.jpg",
+   "glb": "data/ccc_trackgt_mf4.glb",
+   "sha256": "a205f295963ce700539275bd2aea62b32a220a72dd7ad9ec463074c3424e8851",
+   "thumb": "img/ccc_trackgt_mf4.jpg",
    "photos": [
-    "img/ccc_trackgt_mf3.jpg",
-    "img/ccc_trackgt_mf3_views.jpg"
+    "img/ccc_trackgt_mf4.jpg",
+    "img/ccc_trackgt_mf4_views.jpg"
    ],
-   "summary": "Cross Country Chaos Track Pony GT (game slot 73_track_pony_gt): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Not in the game yet: the game keeps its current file until Edgar approves.",
+   "summary": "Cross Country Chaos Track Pony GT (game slot 73_track_pony_gt): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Second pass (2026-11-28, after Edgar: \"edges aren't crisp, window trim needs to be better aligned\"): the skin is now cut exactly on the window outlines and the black window trim is built from that same edge, so it sits on the glass line all the way round; finer body build with tighter edge blends and gentler decimation, so the shoulder, hood and fender edges are crisper and the fender reflections run smooth. Not in the game yet: the game keeps its current file until Edgar approves.",
    "source": "Sculpted-volume body engine recon/pony (signed field + marching cubes, from branch mf-pony/sculpted-body, MF-PONY1/2; docs/PONY_MF1.md), rebuilt with bash recon/pony/run.sh trackgt; look reference Edgar's own photo (2026-11-21). No badges, no photo pixels.",
    "checks": [
     [
@@ -1379,11 +1383,15 @@
      true
     ],
     [
-     "Triangles: about 98k (game budget 100k)",
+     "Triangles: about 99k (game budget 100k)",
      true
     ],
     [
      "Lamps: clear and red lenses are see-through with a polished bowl behind; head lamps have a dark projector",
+     true
+    ],
+    [
+     "Window trim follows the exact glass edge (skin cut along the window outline, trim tube built from the same loop)",
      true
     ],
     [

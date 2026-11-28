@@ -17,5 +17,22 @@ for k, nm in enumerate(d['names']):
     ca_ = np.bincount(lab_[F_[:, 0]], weights=A_, minlength=nc_)
     F_ = F_[ca_[lab_[F_[:, 0]]] >= 5e-3]     # and no loose crumbs under 50 cm2 (the orphan rule)
     blib.from_arrays('body' if nm == 'paint_gloss' else f'body_{nm}', V_, F_, str(nm), L, n=d[f'n_{k}'] if f'n_{k}' in d else None)
+k_ = 0; import bmesh as _bm; from mathutils import Vector as _Vec
+tb_ = _bm.new()
+while f'trim_v_{k_}' in d:        # window trim on the exact glass outline (make_body cuts the skin on it)
+    Pt, Nt = d[f'trim_v_{k_}'], d[f'trim_n_{k_}']; k_ += 1
+    seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.r_[Pt, Pt[:1]], axis=0), axis=1))]
+    keep_ = [0]
+    for i in range(1, len(Pt)):
+        if seg[i] - seg[keep_[-1]] >= 0.04: keep_.append(i)
+    Q_, N_ = Pt[keep_], Nt[keep_]
+    for _ in range(3):      # even out the loop so the tube does not dip in and out of the skin (dashes along the belt)
+        Q_ = 0.5 * Q_ + 0.25 * (np.roll(Q_, 1, 0) + np.roll(Q_, -1, 0))
+        N_ = 0.5 * N_ + 0.25 * (np.roll(N_, 1, 0) + np.roll(N_, -1, 0))
+    N_ = N_ / np.maximum(np.linalg.norm(N_, axis=1, keepdims=True), 1e-9)
+    Q_ = Q_ + N_ * 0.0036
+    path = [(q[1], L / 2 - q[0], q[2]) for q in Q_]; path.append(path[0])
+    blib.tube(tb_, path, 0.0065, 6, 0, caps=False)
+if k_: blib.obj('trim_windows', tb_, ['trim_black_gloss'])
 P.build(B)
 blib.export(out); print('wrote', out)
