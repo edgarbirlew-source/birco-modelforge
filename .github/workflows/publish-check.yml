@@ -55,6 +55,8 @@ jobs:
         working-directory: host
       - run: node test-edit-understand.mjs   # everyday words in Edit with instructions: "add detail" edit, Claude rewriting words into commands (fake API), rebuild of a photo-built model
         working-directory: host
+      - run: node test-rig.mjs   # Rig it: person, four-legged animal and car from the library rigged and read back; rocks refused
+        working-directory: host
       - run: node --test test-corrections.mjs test-edit.mjs test-appearance.mjs test-issues.mjs   # in-app Edit with instructions + per-part looks (tap a part) + problem reports with screenshots: edits, checks, versions, rollback, geometry untouched by looks
         working-directory: host
 
