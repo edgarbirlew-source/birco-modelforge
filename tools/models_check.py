@@ -43,7 +43,8 @@ def main():
             miss = [x for x in rig['bones'] if x not in names]
             if miss: fails.append(f"{m['id']}: missing bones {miss}")
             if rig['armature'] not in names: fails.append(f"{m['id']}: no armature {rig['armature']}")
-            if 'geometry_0' not in names and not any(x.get('name') == 'geometry_0' for x in j.get('meshes', [])): fails.append(f"{m['id']}: no mesh geometry_0")
+            # layered people ("layers" listed) have one mesh per layer instead of geometry_0, checked below
+            if not m.get('layers') and 'geometry_0' not in names and not any(x.get('name') == 'geometry_0' for x in j.get('meshes', [])): fails.append(f"{m['id']}: no mesh geometry_0")
             clips = {a.get('name') for a in j.get('animations', [])}
             if not set(rig['clips']) <= clips: fails.append(f"{m['id']}: missing moves {sorted(set(rig['clips']) - clips)}")
         elif m['kind'] == 'character':
@@ -94,6 +95,28 @@ def main():
         if m.get('category') not in cats: fails.append(f"{m['id']}: category {m.get('category')!r} is not one of {sorted(cats)}")
         # Edgar 2026-11-28: avatars of real people sit in People, not Characters (cartoon/game characters)
         if (m.get('kind') == 'avatar' or '_avatar' in m['id']) and m.get('category') != 'people': fails.append(f"{m['id']}: a person avatar belongs in the People category")
+    # Edgar 2026-11-28: person avatars are built in layers (hair, clothes, shoes swap). New People characters must list
+    # their layers; every listed layer is a node with extras mf_layer, and the wardrobe file shares the avatar's rig.
+    for m in lib['models']:
+        if m.get('category') != 'people' or m.get('kind') != 'character': continue
+        if not m.get('layers'):
+            if m.get('date', '') > '2026-11-28': fails.append(f"{m['id']}: person avatars are built in layers (list them under \"layers\")")
+            continue
+        b, j = gltf(os.path.join(LIB, m['glb']))
+        have = {(x.get('extras') or {}).get('mf_layer') for x in j.get('nodes', [])}
+        for L in m['layers']:
+            if L not in have: fails.append(f"{m['id']}: layer {L} has no node with mf_layer")
+        bones = {j['nodes'][i].get('name') for s in j.get('skins', []) for i in s['joints']}
+        if m.get('wardrobe'):
+            wp = os.path.join(LIB, m['wardrobe'])
+            if not os.path.isfile(wp): fails.append(f"{m['id']}: wardrobe {m['wardrobe']} missing"); continue
+            _, w = gltf(wp)
+            opts = [(x.get('extras') or {}) for x in w.get('nodes', []) if (x.get('extras') or {}).get('mf_option')]
+            if not opts: fails.append(f"{m['id']}: wardrobe has no options")
+            for o in opts:
+                if o.get('mf_layer') not in m['layers']: fails.append(f"{m['id']}: wardrobe option {o.get('mf_option')} is on unknown layer {o.get('mf_layer')}")
+            wb = {w['nodes'][i].get('name') for s in w.get('skins', []) for i in s['joints']} - {'neutral_bone'}
+            if wb - bones: fails.append(f"{m['id']}: wardrobe uses bones the avatar lacks: {sorted(wb - bones)[:5]}")
     # archive: hidden list of old models; every file is kept, none is also in the library or back in the workbench picker
     arch = json.load(open(os.path.join(LIB, 'archive.json')))['models']
     pub = os.path.join(ROOT, 'host', 'public')

@@ -141,5 +141,16 @@ export function cleanLookDoc(d) {
     const n = unpackTris(r.tris).length; if (!n) continue;
     regions.push({ id: String(r.id || 'a' + (regions.length + 1)).replace(/[^\w-]/g, '').slice(0, 24) || 'a' + (regions.length + 1), part: r.part, tris: r.tris, count: n, label: String(r.label || 'Area ' + (regions.length + 1)).slice(0, 60), look: cleanOne(r.look) });
   }
-  return { format: LOOK_FORMAT, parts, regions, names: Object.fromEntries(Object.entries(d.names || {}).filter(([k]) => parseKey(k)).map(([k, v]) => [k, String(v).slice(0, 80)])) };
+  const out = { format: LOOK_FORMAT, parts, regions, names: Object.fromEntries(Object.entries(d.names || {}).filter(([k]) => parseKey(k)).map(([k, v]) => [k, String(v).slice(0, 80)])) };
+  const fit = cleanOutfit(d.outfit); if (fit) out.outfit = fit;
+  return out;
+}
+/* Layered people: which option each layer shows and its colour ({layers:{hair:'buzz'}, colors:{top:'#23407a'}}). Never geometry. */
+const WORD = /^[a-z][a-z0-9_]{0,31}$/;
+export function cleanOutfit(o) {
+  if (!o || typeof o !== 'object') return null;
+  const layers = {}, colors = {};
+  for (const [k, v] of Object.entries(o.layers || {}).slice(0, 16)) { if (!WORD.test(k) || !WORD.test(String(v))) throw new Error('Unknown outfit choice.'); layers[k] = String(v); }
+  for (const [k, v] of Object.entries(o.colors || {}).slice(0, 16)) { if (!WORD.test(k) || !HEX.test(String(v))) throw new Error('A colour must look like #1a2b3c.'); colors[k] = String(v).toLowerCase(); }
+  return Object.keys(layers).length || Object.keys(colors).length ? { layers, colors } : null;
 }
