@@ -56,26 +56,12 @@ textarea{min-height:60px}
 </div>
 
 <div class="card"><h2 id="libh">Library</h2><div class="cats" id="cats" role="tablist" aria-label="Categories"></div><div class="list" id="lib"><span class="note">Loading…</span></div><a class="arch" id="archlink" href="?view=archive">Archive: old, rejected and unfinished models</a></div>
-<div class="card" id="madecard"><h2>Made on this screen</h2><div class="list" id="made"><span class="note">Loading…</span></div></div>
+<div class="card" id="madecard"><h2>Your builds</h2><div class="list" id="made"><span class="note">Loading…</span></div></div>
 
 <div class="card" id="make">
   <h2>Make a 3D model</h2>
-  <p class="sub">Pick up to 5 pictures of the same thing (front, sides, back, top on a plain background work best). ModelForge turns them into a textured 3D model on its own GPU builder, and you confirm before it starts.</p>
-  <div class="kinds" id="kinds">
-    <button data-k="character" class="on">Character</button><button data-k="vehicle">Vehicle</button><button data-k="object">Object</button>
-  </div>
-  <input type="text" id="gname" maxlength="60" placeholder="Name, e.g. Chip the squirrel">
-  <textarea id="gprompt" maxlength="400" placeholder="Optional description, e.g. cartoon squirrel, 12 inches tall, red vest"></textarea>
-  <label class="pick" style="margin-top:8px">Choose pictures<small>Up to 5 images. They are resized on your phone before sending.</small><input id="gfile" type="file" accept="image/*" multiple hidden></label>
-  <div id="chosen"></div>
-  <div id="spend" class="note" style="margin-top:8px"></div>
-  <button class="primary" id="review" style="width:100%;margin-top:10px" disabled>Review cost and start</button>
-  <div id="confirm" hidden>
-    <p id="ctext"></p>
-    <div class="row"><button class="primary" id="go">Start the run</button><button id="cancel">Cancel</button></div>
-  </div>
-  <div id="gmsg"></div>
-  <p class="note">The result is the raw model from the builder. Rigging and moves (characters) or the wheel split and paint classes (vehicles) are the Blender finish step, which still runs through Claude.</p>
+  <p class="sub">Building now happens in one place: <b>Uploads</b>. There you can add up to 16 photos of the same thing (it builds from the front, side and back views together), or just type what you want and ModelForge looks it up and draws its own reference views.</p>
+  <a href="/uploads/" style="display:block;background:var(--accent);color:#fff;font-weight:600;text-align:center;margin-top:10px;padding:12px;border-radius:10px;text-decoration:none">Go to Uploads</a>
 </div>
 </div>
 
@@ -227,9 +213,9 @@ function renderCats() {
   if (!curCat || !CATS.some(c => c.id === curCat)) curCat = (CATS.find(c => n(c.id)) || CATS[0]).id;
   $('cats').innerHTML = CATS.map(c => `<button role="tab" aria-selected="${c.id === curCat}" class="${c.id === curCat ? 'on' : ''}" data-c="${esc(c.id)}">${esc(c.label)}<small>${n(c.id)}</small></button>`).join('');
   const list = LIB.filter(x => catOf(x) === curCat);
-  $('lib').innerHTML = list.length ? list.map(itemHtml).join('') : `<span class="note">${ARCHIVE ? 'Nothing archived here.' : 'Nothing in this category yet. Use Make a 3D model below to add one.'}</span>`;
+  $('lib').innerHTML = list.length ? list.map(itemHtml).join('') : `<span class="note">${ARCHIVE ? 'Nothing archived here.' : 'Nothing in this category yet. Build one on the Uploads screen.'}</span>`;
   bindList($('lib'), list);
-  if (!ARCHIVE) { const jobs = JOBS.filter(x => catOf(x) === curCat); $('made').innerHTML = jobs.length ? jobs.map(itemHtml).join('') : `<span class="note">${JOBS.length ? 'Nothing made in this category yet.' : 'Nothing yet. Use Make a 3D model below.'}</span>`; bindList($('made'), jobs); }
+  if (!ARCHIVE) { const jobs = JOBS.filter(x => catOf(x) === curCat); $('made').innerHTML = jobs.length ? jobs.map(itemHtml).join('') : `<span class="note">${JOBS.length ? 'Nothing made in this category yet.' : 'Nothing yet. Build one on the Uploads screen.'}</span>`; bindList($('made'), jobs); }
   if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === sel.key));
 }
 $('cats').onclick = e => { const c = e.target.closest('button')?.dataset.c; if (!c) return; curCat = c; renderCats(); };
@@ -263,56 +249,7 @@ async function loadJobs() {
   } catch { $('made').innerHTML = '<span class="note">Could not load the list.</span>'; }
 }
 
-// ---------- make a 3D model ----------
-let kind = 'character', picked = [];
-$('kinds').onclick = e => { const k = e.target.dataset?.k; if (!k) return; kind = k; $('kinds').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); hideConfirm(); };
-function spendLine() {
-  if (!QUOTE) return;
-  const q = QUOTE;
-  if (q.route === 'gpu') { // no Replicate key: ModelForge's own GPU builder makes it (Hunyuan3D-2, the same as the Uploads screen)
-    $('spend').innerHTML = `<span>Built on ModelForge's own GPU, about $${esc(q.est_text)} a run from your $${q.cap}/month GPU cap. It uses the clearest of your pictures. Usually ready in 15 to 40 minutes.</span>`;
-    $('review').textContent = 'Review and build'; $('review').disabled = !picked.length; return;
-  }
-  let t = `Each run costs about $${q.est.toFixed(2)}. Spent so far $${q.spent.toFixed(2)} of your $${q.cap.toFixed(2)} cap ($${q.remaining.toFixed(2)} left).`;
-  if (!q.allowed) t += ' The cap is reached, so new runs are blocked.';
-  if (!q.token_set) t += ' The Replicate key is not set on the ModelForge server yet, so runs cannot start.';
-  $('spend').innerHTML = `<span class="${q.allowed && q.token_set ? '' : 'bad'}">${esc(t)}</span>`;
-  $('review').disabled = !picked.length || !q.allowed || !q.token_set;
-}
-async function toJpeg(file) {
-  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null);
-  if (!bmp) throw new Error(file.name + ' could not be read as a picture');
-  const k = Math.min(1, 1024 / Math.max(bmp.width, bmp.height)), c = document.createElement('canvas');
-  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', 0.9);
-}
-$('gfile').onchange = async e => {
-  const files = [...e.target.files].slice(0, 5); hideConfirm(); $('gmsg').textContent = '';
-  if (e.target.files.length > 5) $('gmsg').textContent = 'Only the first 5 pictures are used.';
-  try { picked = []; for (const f of files) picked.push(await toJpeg(f)); } catch (err) { picked = []; $('gmsg').innerHTML = `<span class="bad">${esc(err.message)}</span>`; }
-  $('chosen').innerHTML = picked.map(d => `<img alt="" src="${d}">`).join(''); spendLine(); e.target.value = '';
-};
-function hideConfirm() { $('confirm').hidden = true; }
-$('review').onclick = async () => {
-  QUOTE = await (await fetch('/api/gen/quote')).json(); spendLine(); if ($('review').disabled) return;
-  const q = QUOTE;
-  if (q.route === 'gpu') { $('ctext').innerHTML = `Build a <b>${esc(kind)}</b> from ${picked.length} picture${picked.length > 1 ? 's' : ''} on the ModelForge GPU?<br>About <b>$${esc(q.est_text)}</b> from your $${q.cap}/month GPU cap. The builder will not start if the month's cap is used up.`; $('go').textContent = 'Build it'; }
-  else $('ctext').innerHTML = `Start a Rodin Gen-2 run on ${picked.length} picture${picked.length > 1 ? 's' : ''} as a <b>${esc(kind)}</b>?<br>This charges about <b>$${q.est.toFixed(2)}</b> to your Replicate account. After it, spend so far will be $${(q.spent + q.est).toFixed(2)} of your $${q.cap.toFixed(2)} cap.`;
-  $('confirm').hidden = false; $('confirm').scrollIntoView({ block: 'nearest' });
-};
-$('cancel').onclick = hideConfirm;
-$('go').onclick = async () => {
-  $('go').disabled = true; $('gmsg').textContent = 'Starting…';
-  try {
-    const r = await fetch('/api/gen/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MF': '1' },
-      body: JSON.stringify({ images: picked, kind, name: $('gname').value, prompt: $('gprompt').value, confirm: QUOTE.route === 'gpu' ? { route: 'gpu' } : { est: QUOTE.est, spent: QUOTE.spent } }) });
-    const d = await r.json(); if (d.quote) { QUOTE = d.quote; spendLine(); }
-    if (!r.ok) { $('gmsg').innerHTML = `<span class="bad">${esc(d.error || 'Could not start')}</span>`; return; }
-    $('gmsg').innerHTML = '<span class="ok">Started. It shows under Made on this screen and opens when ready.</span>';
-    picked = []; $('chosen').innerHTML = ''; hideConfirm(); spendLine(); await loadJobs(); const it = JOBS.find(x => x.key === 'job-' + d.job.id); if (it) { curCat = catOf(it); renderCats(); show(it); }
-  } catch { $('gmsg').innerHTML = '<span class="bad">Could not reach ModelForge. Nothing was started.</span>'; }
-  finally { $('go').disabled = false; }
-};
+function spendLine() {} // building moved to the Uploads screen
 
 window.__mfStep = 'loading the list';
 try { await loadLib(); window.__mfModelsReady = true; } catch (e) { $('lib').innerHTML = `<span class="note bad">Could not load the list: ${esc(e.message)}. Reload to try again.</span>`; throw e; }
