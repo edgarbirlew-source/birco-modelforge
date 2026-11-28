@@ -1,0 +1,164 @@
+{
+ "job": {
+  "id": "app_20261128T043857Z-956b19_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.jpg",
+   "photo_1.jpg",
+   "photo_2.jpg",
+   "photo_3.jpg",
+   "photo_4.jpg",
+   "photo_5.jpg",
+   "photo_6.jpg",
+   "photo_7.jpg",
+   "photo_8.jpg",
+   "photo_9.jpg",
+   "photo_10.jpg",
+   "photo_11.jpg",
+   "photo_12.jpg",
+   "photo_13.jpg",
+   "photo_14.jpg"
+  ],
+  "views": {
+   "front": "photo_0.jpg",
+   "left": "photo_12.jpg",
+   "back": "photo_1.jpg",
+   "right": "photo_8.jpg"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 400000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261128T043857Z-956b19: owner's instruction \"Make a 3D avatar of Cohen, a young teen, standing upright with feet on the ground, 1.5 m tall, from photos of him from all sides\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261128T043857Z-956b19",
+   "name": "Cohen",
+   "kind": "character",
+   "purpose": "3D avatar",
+   "instruction": "Make a 3D avatar of Cohen, a young teen, standing upright with feet on the ground, 1.5 m tall, from photos of him from all sides",
+   "size": {
+    "height_m": 1.5,
+    "length_m": null,
+    "basis": "young teen, owner said 1.5 m tall, not measured"
+   },
+   "faces": 400000,
+   "views": {
+    "front": 0,
+    "left": 12,
+    "back": 1,
+    "right": 8
+   },
+   "attempt": 1,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T043857Z-956b19&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T043857Z-956b19&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T043857Z-956b19&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T043857Z-956b19&n=3"
+    },
+    {
+     "n": 4,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T043857Z-956b19&n=4"
+    },
+    {
+     "n": 5,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T043857Z-956b19&n=5"
+    },
+    {
+     "n": 6,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T043857Z-956b19&n=6"
+    },
+    {
+     "n": 7,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T043857Z-956b19&n=7"
+    },
+    {
+     "n": 8,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T043857Z-956b19&n=8"
+    },
+    {
+     "n": 9,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T043857Z-956b19&n=9"
+    },
+    {
+     "n": 10,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T043857Z-956b19&n=10"
+    },
+    {
+     "n": 11,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T043857Z-956b19&n=11"
+    },
+    {
+     "n": 12,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T043857Z-956b19&n=12"
+    },
+    {
+     "n": 13,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T043857Z-956b19&n=13"
+    },
+    {
+     "n": 14,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T043857Z-956b19&n=14"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":8.3512065849}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":8.3512065849}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":8.3512065849,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "jjjo15d5q3zxbw",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 32.3,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 212.6,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 128.0,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 296772,
+  "faces": 593540,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 400000,
+ "texture_s": 533.0,
+ "texture_from": "front view",
+ "pod_total_s": 1152.2,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1202.9,
+ "cost_usd_estimate": 0.0735,
+ "finished_utc": "2026-11-28T04:59:52Z"
+}
