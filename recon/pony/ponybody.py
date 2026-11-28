@@ -93,8 +93,13 @@ def glass_level(u, ay, z, K):
     g = np.maximum.reduce([W['ws_u'][0] - u, u - W['ws_u'][1], W['ws_z'] - z, ay - lim])
     t = np.clip((u - W['rw_u'][0]) / (W['rw_u'][1] - W['rw_u'][0]), 0, 1)
     g = np.minimum(g, np.maximum.reduce([W['rw_u'][0] - u, u - W['rw_u'][1], W['rw_z'] - z, ay - (W['rw_hw'][0] + (W['rw_hw'][1] - W['rw_hw'][0]) * t)]))
+    # side glass stops a pillar's width short of the windshield and rear window edges (Edgar 2026-11-28: without this
+    # the windows ran into one sheet and the A and C pillars turned to glass, showing the cabin through the corners)
+    pw = K.get('pillar_w', 0.06)
+    rlim = W['rw_hw'][0] + (W['rw_hw'][1] - W['rw_hw'][0]) * t
+    keep = np.maximum(np.where(u < W['ws_u'][1] + 0.12, lim + pw - ay, -1.0), np.where(u > W['rw_u'][0] - 0.12, rlim + pw - ay, -1.0))
     for p in W['side']:
-        g = np.minimum(g, np.where(ay > K.get('side_glass_ay', 0.35), poly2d(u, z, p), 1.0))
+        g = np.minimum(g, np.where(ay > K.get('side_glass_ay', 0.35), np.maximum(poly2d(u, z, p), keep), 1.0))
     return g
 
 
