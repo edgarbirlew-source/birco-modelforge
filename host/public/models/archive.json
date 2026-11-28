@@ -804,7 +804,7 @@
   {
    "id": "ccc_mopar_v1",
    "title": "'70 Muscle Coupe v1",
-   "note": "Rodin Gen-2 scan with the Perceptifx clean-up, sha256 6ec47412...; the file the game uses",
+   "note": "Rodin Gen-2 scan with the Perceptifx clean-up, sha256 6ec47412...; the game file until car-game PR #378",
    "category": "vehicles",
    "from": "Models",
    "why": "Replaced by v2 on 2026-11-27 (procedural Blender build, recon/coupe/coupe_g1.py). Kept for rollback.",
@@ -944,6 +944,15 @@
    "why": "Replaced by v2 on 2026-11-28: Edgar said the cacti need more detail. Kept for rollback.",
    "glb": "/models/data/scn_cacti_v1.glb",
    "from": "Models"
+  },
+  {
+   "id": "ccc_mopar_v2",
+   "title": "'70 Muscle Coupe v2",
+   "note": "recon/coupe/coupe_g1.py master (158,339 tris), sha256 83739b2b...; Edgar approved it for the game 2026-11-27",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by v3 on 2026-11-27: same car with more polygons for the curves and cuts (Edgar). Kept for rollback.",
+   "glb": "/models/data/ccc_mopar_v2.glb"
   }
  ]
 }

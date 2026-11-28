@@ -4,8 +4,11 @@ Clean procedural build of the Cross Country Chaos muscle coupe (library id `ccc_
 replacing the cleaned AI scan (v1, `host/public/models/data/ccc_mopar.glb`, still the game's file).
 
     pip install bpy scipy trimesh rtree networkx
-    python3 recon/coupe/coupe_g1.py out.glb                      # library master (~158k triangles)
-    python3 recon/coupe/coupe_g1.py out.glb --q=0.6 --qbody=0.75   # game LOD0 (~95k, under 100k)
+    python3 recon/coupe/coupe_g1.py out.glb --q=1.0 --qbody=1.5 --game   # v3: library file = game file (~226k, body 197k)
+    python3 recon/coupe/coupe_g1.py out.glb --q=0.6 --qbody=0.75 --game  # game light model for rivals (~95k)
+    python3 recon/coupe/coupe_g1.py out.glb                               # v2 library master (~158k, thicker shut lines)
+
+`--game` = fine shut lines (1.5 mm, 0.4 mm off the paint): thicker ones read as white tear lines in the game (Perceptifx PFX-M11).
 
 Measured from the v1 game file (x right, y nose, z up, metres): bumpers at +-2.45 (length 4.90), body half width ~1.00-1.02
 (hip kick over the rear wheel), roof 1.36, belt ~0.97, windshield base y 0.77, roof y 0.25 to -0.45, fastback backlight down to
