@@ -61,6 +61,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
         <button id="c7c10" hidden title="Switch between C14 and C15, same camera (C14 is in the archive)">C14 vs C15</button>
         <select id="seamv" hidden aria-label="Seam close-up"><option value="">Seam close-up…</option></select>
         <span id="anims" hidden role="group" aria-label="Animations" title="Animated animals: play each move"></span>
+        <button id="rigit" type="button" hidden title="Add a skeleton and moves (people, four-legged animals, vehicle wheels and propellers). Runs on ModelForge for free and saves a new version; the original is kept.">Rig it</button><button id="rigflip" type="button" hidden title="The moves face the wrong way: rig again from the original with front and back swapped">Wrong way round?</button>
         <button id="openfile" type="button" title="Open a .glb file from this device. It is not uploaded anywhere.">Open file</button><input id="openfile-in" type="file" accept=".glb,model/gltf-binary" hidden>
       </div>
       <canvas id="view"></canvas>
@@ -562,12 +563,14 @@ async function load(id,preview=null){
   if(faceRig)faceCloseup(); /* after the camera presets above, which would otherwise reset the view */
   const _sv=document.getElementById('seamv');if(truckOnly(id)&&_sv&&_sv.value&&!preview)seamView(_sv.value);
   if((/^(mug_|teacup_|dress_|pink_)/.test(id)||id.startsWith('lib:'))&&mode==='clay')document.getElementById('mats').click(); /* objects open in their real materials */
+    try{const rg=JSON.parse(sessionStorage.getItem('mf.rigged')||'null');if(rg&&rg.id===modelId&&!preview){sessionStorage.removeItem('mf.rigged');st.textContent+=' · Rigged (version '+rg.v+'): '+rg.text+(rg.notes?.length?' '+rg.notes.join(' '):'')+' The original is kept: Edit with instructions › Versions goes back.';}}catch(e){}
     activeId=id;partControls.inert=!!preview;
     if(preview){backOriginal.hidden=false;st.textContent+=' · Original unchanged';}
     else if(modelId&&entry.sha256){
       activeAsset={source:gen?'generated':'library',id:modelId,title,sha256:entry.sha256};
       window.mfCorrections?.set(activeAsset);
     } else if(modelId)st.textContent+=' · Correction unavailable: could not verify this model’s version.';
+    rigButtons(preview?null:activeAsset,parsed);
     looks.attach(root,null,preview?null:activeAsset,{readOnly:preview?'This is an edited copy that is not accepted yet, so looks cannot be saved on it. Accept it as a version first, or Show before.':activeAsset?'':'This draft is not a saved library model, so looks can be tried here but not saved.'});
     return true;
   }catch(e){
@@ -577,6 +580,26 @@ async function load(id,preview=null){
     }
     return false;
   }
+}
+/* Rig it (2026-11-28): one tap sends the model to the ModelForge server, which adds a skeleton and moves and keeps the
+   result as a new version (the original stays as version 0, see Edit with instructions > Versions). Free: no GPU. */
+const rigBtn=document.getElementById('rigit'),rigFlip=document.getElementById('rigflip');
+function rigButtons(asset,parsed){
+  const made=parsed?.scene?.userData?.rig?.made==='Rig it'||(parsed?.scenes||[]).some(s=>s.userData?.rig?.made==='Rig it'), moves=(parsed?.animations||[]).length;
+  rigBtn.hidden=!asset||!!moves; rigBtn.disabled=false; rigFlip.hidden=!asset||!made||!['humanoid','quadruped'].includes(parsed?.scene?.userData?.rig?.type);
+  rigBtn.onclick=()=>rigRun(asset,'Rig it'); rigFlip.onclick=()=>rigRun(asset,'Rig it, front and back swapped');
+}
+async function rigRun(asset,words){
+  if(!asset)return;rigBtn.disabled=rigFlip.disabled=true;const was=st.textContent;st.textContent='Rigging '+asset.title+'… (runs on ModelForge, no cost; big models take up to a minute)';
+  const post=async(p,b)=>{const r=await fetch(p,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MF':'1'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));return j;};
+  try{
+    const j=await post('/api/corrections',{source:asset.source,modelId:asset.id,sourceSha256:asset.sha256,instructions:words,requestId:crypto.randomUUID()}),c=j.correction,rep=c?.report||{};
+    if(c?.state!=='preview_ready'){st.textContent='Not rigged: '+((rep.notDone||[]).map(d=>d.reason).join(' ')||'nothing was changed.');rigBtn.disabled=rigFlip.disabled=false;return;}
+    if(rep.gatesPassed===false){const bad=(rep.checks||[]).filter(x=>x.pass===false).map(x=>x.name).join(', ');st.textContent='Rigged copy failed a check ('+bad+'), so it was not saved. Nothing changed.';rigBtn.disabled=rigFlip.disabled=false;return;}
+    const a=await post('/api/corrections/accept',{id:c.id});
+    try{sessionStorage.setItem('mf.rigged',JSON.stringify({id:asset.id,v:a.version,text:(rep.done||[]).map(d=>d.result).join(' '),notes:(rep.checks||[]).filter(x=>x.pass===null).map(x=>x.detail)}));}catch(e){}
+    st.textContent='Rigged and saved as version '+a.version+'. Loading the moves…';setTimeout(()=>location.reload(),500);
+  }catch(e){st.textContent='Rig it did not finish: '+e.message+' Nothing changed.';rigBtn.disabled=rigFlip.disabled=false;void was;}
 }
 backOriginal.onclick=()=>{if(picker.value)load(picker.value);};
 window.addEventListener('mf:show-preview',e=>{

@@ -7,6 +7,7 @@ import { repairSingleSeam } from './mesh-repair.mjs';
 import { runEdit } from './edit-plan.mjs';
 import { EditError } from './edit-engine.mjs';
 import { understandEdit } from './edit-understand.mjs';
+import { rigModel, isRigRequest, wantsFlip } from './rig.mjs'; // "Rig it": skeleton + moves, saved as a new version like any edit
 import { rebuildFrom } from './builds.mjs';
 import { focusOf, fileForBuilder, picturesOf } from './issues.mjs'; // a screenshot attached to the instruction: what its marks circled
 
@@ -34,12 +35,12 @@ async function modelSHA(file) {
 }
 
 export async function findModel(root, source, id) {
-  let file, title;
+  let file, title, kind = '';
   if (source === 'library' && ID.test(id)) {
     const catalog = await jsonFile(join(root, 'models/library.json'));
     const item = catalog.models.find(m => m.id === id);
     if (!item || !/^data\/[a-z0-9][a-z0-9_.-]{0,90}\.glb$/i.test(item.glb)) return null;
-    file = join(root, 'models', item.glb); title = item.title;
+    file = join(root, 'models', item.glb); title = item.title; kind = item.kind || '';
   } else if (source === 'workbench' && ID.test(id)) {
     // A model explicitly offered by the production vehicle viewer, not an arbitrary upload.
     const html = await readFile(join(root, 'workbench/gt40.html'), 'utf8');
@@ -49,13 +50,13 @@ export async function findModel(root, source, id) {
   } else if (source === 'generated' && RUN.test(id.replace(/~parts$/, ''))) { // "<build>~parts": the builder's split copy (model_parts.glb)
     const run = id.replace(/~parts$/, ''), split = run !== id, job = await jsonFile(join(GEN, run, 'job.json'));
     if (job.id !== run || job.status !== 'succeeded' || (split && job.parts?.file !== 'model_parts.glb')) return null;
-    file = join(GEN, run, split ? 'model_parts.glb' : 'model.glb'); title = (job.name || 'Generated model') + (split ? ' (in parts)' : '');
+    file = join(GEN, run, split ? 'model_parts.glb' : 'model.glb'); title = (job.name || 'Generated model') + (split ? ' (in parts)' : ''); kind = job.kind || '';
   } else return null;
   const shipped = await modelSHA(file);
   if (!shipped) return null;
   const v = await currentVersion(source, id, shipped);
-  if (v) return { info: { source, id, title: String(title || id).slice(0, 140), sha256: v.sha256, version: v.n }, file: v.file, shipped };
-  return { info: { source, id, title: String(title || id).slice(0, 140), sha256: shipped, version: 0 }, file, shipped };
+  if (v) return { info: { source, id, title: String(title || id).slice(0, 140), sha256: v.sha256, version: v.n }, file: v.file, shipped, shippedFile: file, kind };
+  return { info: { source, id, title: String(title || id).slice(0, 140), sha256: shipped, version: 0 }, file, shipped, shippedFile: file, kind };
 }
 
 /* ---------- accepted versions: append-only, the shipped file is never replaced ---------- */
@@ -227,7 +228,12 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       const aim = focus && focus.model?.source === source && focus.model?.id === id && focus.hits.length ? focus : null;
       // the pictures themselves, for the vision model to see what was circled (only pictures taken of this model)
       const pictures = focus && focus.model?.source === source && focus.model?.id === id ? await picturesOf(b.issueId).catch(() => []) : [];
-      try { r = await runEdit(original, instructions, { seamRepair: repairSingleSeam, focus: aim, understand: understandEdit, title: model.title, pictures });
+      const rig = isRigRequest(instructions) && !b.baseId;
+      try { if (rig) { // "rig it, front and back swapped" on an already rigged version: start again from the original as built
+          const opts = { kind: target.kind, title: model.title, flip: wantsFlip(instructions) };
+          r = await rigModel(original, opts);
+          if (r.already && opts.flip && model.version) { r = await rigModel(await readFile(target.shippedFile), opts); if (r.changed) r.done.push({ step: 'Rig it', target: 'model', result: 'Started again from the original as built, front and back swapped.' }); } }
+        else r = await runEdit(original, instructions, { seamRepair: repairSingleSeam, focus: aim, understand: understandEdit, title: model.title, pictures });
         if (b.issueId) r.screenshot = { issueId: b.issueId, circled: aim ? [...new Set(aim.hits.map(h => h.name).filter(Boolean))] : [], used: !!aim, pictures: pictures.length, readBy: r.interpreted?.pictures ? r.interpreted.by : null }; }
       catch (e) { if (!(e instanceof EditError) && !(e instanceof SyntaxError)) throw e; r = { changed: false, done: [], notDone: [{ step: 'Read the model', text: instructions, reason: String(e.message || 'The model could not be read.').slice(0, 220) }], checks: [] }; }
       // what the app could not do goes to a builder as a problem report, instead of only a refusal
