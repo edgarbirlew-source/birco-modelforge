@@ -1429,6 +1429,41 @@
    "use": "viewer"
   },
   {
+   "id": "ccc_dually",
+   "title": "Edgar's Dually",
+   "date": "2026-11-28",
+   "glb": "data/ccc_dually_game.glb",
+   "sha256": "a6d32f953ad463369fd8893f7a5a8ac7c9f6d1beecea68c437050886aafc19a1",
+   "thumb": "img/ccc_dually_game.jpg",
+   "photos": [
+    "img/ccc_dually_game.jpg",
+    "img/ccc_dually_game_views.jpg"
+   ],
+   "summary": "Edgar's Dually from Cross Country Chaos in the Workbench, the same shape and look as the game: black crew-cab dually pickup with camper shell, cab lights and LED head lamps, badges removed (the game's public file). Workbench only; nothing in the game changes.",
+   "source": "From car-game assets/vehicles_public/f350.glb (car-game main, 2026-11-27) through tools/vehicles/workbench_copy.py: materials renamed to ModelForge classes (paint_body, paint_livery_satin_black, mech_*), 13 zero-area triangles dropped and edges over 0.8 m split, shape unchanged. Built from Edgar's photos of his own truck (car-game docs/ASSET_LICENSES.md keeps the source and licence record; Ford shape under review).",
+   "checks": [
+    [
+     "Same shape as the game file: only material names changed, zero-area triangles dropped and long edges split",
+     true
+    ],
+    [
+     "Perceptifx: clean mesh (0.00% zero-area, 0.00% stretched) and every body panel takes paint (worst view 2.4% unpainted)",
+     true
+    ],
+    [
+     "Black paint recolours in the Workbench (paint_body); satin black trim keeps its colour",
+     true
+    ],
+    [
+     "Game copy: no change to the game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
    "id": "ccc_groovy_van",
    "title": "Groovy Van",
    "date": "2026-11-27",
