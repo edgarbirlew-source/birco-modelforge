@@ -138,7 +138,7 @@ async function load() {
     return `<div class="item">${img ? `<img class="thumb" loading="lazy" alt="" src="${u}">` : `<div class="thumb">${esc((it.original.split('.').pop() || 'file').toUpperCase().slice(0, 5))}</div>`}
     <div><b>${esc(it.original)}</b><small>${size(it.size)} · ${new Date(it.uploaded).toLocaleString()}</small>${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
     ${isPhoto(it.name) ? `<label class="tick"><input type="checkbox" data-t="${esc(it.name)}"${ticked.has(it.name) ? ' checked' : ''}> Use for a build</label>` : ''}</div>
-    <div class="acts"><a href="${u}&download">Save</a><button data-n="${esc(it.name)}">Delete</button></div></div>`; }).join('') : '<span class="sub">Nothing uploaded yet.</span>';
+    <div class="acts">${/\.glb$/i.test(it.name) ? `<a href="/workbench/?upload=${encodeURIComponent(it.name)}">Open in Workbench</a>` : ''}<a href="${u}&download">Save</a><button data-n="${esc(it.name)}">Delete</button></div></div>`; }).join('') : '<span class="sub">Nothing uploaded yet.</span>';
   $('list').querySelectorAll('input[data-t]').forEach(c => c.onchange = () => { c.checked ? ticked.add(c.dataset.t) : ticked.delete(c.dataset.t); label(); if (c.checked && !$('note').value.trim()) $('note').focus(); });
   $('list').querySelectorAll('button[data-n]').forEach(b => b.onclick = async () => { if (b.dataset.armed) { await fetch('/api/uploads/delete?name=' + encodeURIComponent(b.dataset.n), { method: 'POST', headers: { 'X-MF': '1' } }); ticked.delete(b.dataset.n); load(); } else { b.dataset.armed = 1; b.textContent = 'Tap again'; } });
 }
