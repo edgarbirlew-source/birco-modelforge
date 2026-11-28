@@ -1,0 +1,34 @@
+{
+ "id": "app_20261128T134841Z-450b97_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.jpg"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 150000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261128T134841Z-450b97: owner's instruction \"Make only the wheel and tyre (Boss 429 Mustang part, chrome Magnum 500 wheel, Goodyear tyre) from this photo, not the car\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261128T134841Z-450b97",
+  "name": "Magnum 500 Wheel",
+  "kind": "object",
+  "purpose": "Wheel and tyre part for a Boss 429 Mustang",
+  "instruction": "Make only the wheel and tyre (Boss 429 Mustang part, chrome Magnum 500 wheel, Goodyear tyre) from this photo, not the car",
+  "size": {
+   "length_m": 0.66,
+   "basis": "typical 15-inch Magnum 500 wheel with Goodyear Polyglas GT tyre, about 0.66 m overall diameter, not measured"
+  },
+  "faces": 150000,
+  "views": null,
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T134841Z-450b97&n=0"
+   }
+  ]
+ }
+}

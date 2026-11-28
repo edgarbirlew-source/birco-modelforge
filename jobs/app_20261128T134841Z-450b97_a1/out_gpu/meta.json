@@ -1,0 +1,67 @@
+{
+ "job": {
+  "id": "app_20261128T134841Z-450b97_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.jpg"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 150000,
+  "seed": 1234,
+  "source": "ModelForge app build 20261128T134841Z-450b97: owner's instruction \"Make only the wheel and tyre (Boss 429 Mustang part, chrome Magnum 500 wheel, Goodyear tyre) from this photo, not the car\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261128T134841Z-450b97",
+   "name": "Magnum 500 Wheel",
+   "kind": "object",
+   "purpose": "Wheel and tyre part for a Boss 429 Mustang",
+   "instruction": "Make only the wheel and tyre (Boss 429 Mustang part, chrome Magnum 500 wheel, Goodyear tyre) from this photo, not the car",
+   "size": {
+    "length_m": 0.66,
+    "basis": "typical 15-inch Magnum 500 wheel with Goodyear Polyglas GT tyre, about 0.66 m overall diameter, not measured"
+   },
+   "faces": 150000,
+   "views": null,
+   "attempt": 1,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T134841Z-450b97&n=0"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":7.9918267853}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":7.9918267853}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":7.9918267853,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "w79fzqklfoq0if",
+ "gpu": "NVIDIA RTX A4500",
+ "usd_per_hour": 0.19,
+ "job_uploaded_s": 33.4,
+ "device": "NVIDIA RTX A4500",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0",
+ "model_load_s": 123.8,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 59.7,
+ "steps": 50,
+ "octree_resolution": 384,
+ "mesh": {
+  "vertices": 487509,
+  "faces": 975014,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 150000,
+ "texture_s": 777.3,
+ "texture_from": "the photo",
+ "pod_total_s": 1154.2,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1214.7,
+ "cost_usd_estimate": 0.0641,
+ "finished_utc": "2026-11-28T14:10:04Z"
+}
