@@ -1,0 +1,36 @@
+{
+ "id": "20261128T024041Z-56303d",
+ "created": "2026-11-28T02:40:41.576Z",
+ "state": "open",
+ "model": {
+  "source": "library",
+  "id": "scn_shrubs",
+  "title": "Scenery kit: shrubs, grass and flowers",
+  "sha256": "fbaf6b2e82013f65cf9b854907707ae7fcad90d4ed9b133d9243850a1d3072c2",
+  "version": 0
+ },
+ "page": "/models/?m=scn_shrubs",
+ "view": "front left corner",
+ "part": "",
+ "note": "These trees or shrubs need more detail. More polygons would help.",
+ "from": "edit",
+ "correctionId": null,
+ "images": [
+  {
+   "n": 1,
+   "file": "1.jpg",
+   "bytes": 181398,
+   "kind": "picture",
+   "name": "19080.jpg",
+   "marks": [],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 1442,
+   "height": 1600,
+   "url": "/api/issues/image?id=20261128T024041Z-56303d&n=1"
+  }
+ ],
+ "github": null,
+ "history": []
+}
