@@ -1308,6 +1308,162 @@
    "use": "viewer"
   },
   {
+   "id": "ccc_widebody",
+   "title": "Widebody Pony",
+   "date": "2026-11-28",
+   "glb": "data/ccc_widebody_mf3.glb",
+   "sha256": "900c32bac57309dc879887d5f202b3511c3b82d28783ac64b6b99089368453e0",
+   "thumb": "img/ccc_widebody_mf3.jpg",
+   "photos": [
+    "img/ccc_widebody_mf3.jpg",
+    "img/ccc_widebody_mf3_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Widebody Pony (game slot 72_widebody_pony): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Not in the game yet: the game keeps its current file until Edgar approves.",
+   "source": "Sculpted-volume body engine recon/pony (signed field + marching cubes, from branch mf-pony/sculpted-body, MF-PONY1/2; docs/PONY_MF1.md), rebuilt with bash recon/pony/run.sh widebody; look reference Edgar's own photo (2026-11-21). No badges, no photo pixels.",
+   "checks": [
+    [
+     "Same shape as the game car: outline side/front/top 1.00 against car-game assets/vehicles/widebody.glb, wheel centres and size unchanged",
+     true
+    ],
+    [
+     "Triangles: about 98k (game budget 100k)",
+     true
+    ],
+    [
+     "Lamps: clear and red lenses are see-through with a polished bowl behind; head lamps have a dark projector",
+     true
+    ],
+    [
+     "Perceptifx: clean mesh (0.00% zero-area) and every body panel takes paint (black cladding and the GT's carbon doors are livery paint that keeps its colour; grille mesh, underbody and carbon aero are hardware)",
+     true
+    ],
+    [
+     "Overlap and orphan tests (recon/sedan/gates.py) still fail by the engine design: parts are set into the sculpted body and the body is split by material into touching regions, same as the game file today",
+     null
+    ],
+    [
+     "Game copy: the game keeps its current widebody.glb until Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_trackgt",
+   "title": "Track Pony GT",
+   "date": "2026-11-28",
+   "glb": "data/ccc_trackgt_mf3.glb",
+   "sha256": "a5f5cf6016e16e0326a4017a2519d9de81770bf22af7f04d6c4db054ed3ed87a",
+   "thumb": "img/ccc_trackgt_mf3.jpg",
+   "photos": [
+    "img/ccc_trackgt_mf3.jpg",
+    "img/ccc_trackgt_mf3_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Track Pony GT (game slot 73_track_pony_gt): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Not in the game yet: the game keeps its current file until Edgar approves.",
+   "source": "Sculpted-volume body engine recon/pony (signed field + marching cubes, from branch mf-pony/sculpted-body, MF-PONY1/2; docs/PONY_MF1.md), rebuilt with bash recon/pony/run.sh trackgt; look reference Edgar's own photo (2026-11-21). No badges, no photo pixels.",
+   "checks": [
+    [
+     "Same shape as the game car: outline side/front/top 1.00 against car-game assets/vehicles/trackgt.glb, wheel centres and size unchanged",
+     true
+    ],
+    [
+     "Triangles: about 98k (game budget 100k)",
+     true
+    ],
+    [
+     "Lamps: clear and red lenses are see-through with a polished bowl behind; head lamps have a dark projector",
+     true
+    ],
+    [
+     "Perceptifx: clean mesh (0.00% zero-area) and every body panel takes paint (black cladding and the GT's carbon doors are livery paint that keeps its colour; grille mesh, underbody and carbon aero are hardware)",
+     true
+    ],
+    [
+     "Overlap and orphan tests (recon/sedan/gates.py) still fail by the engine design: parts are set into the sculpted body and the body is split by material into touching regions, same as the game file today",
+     null
+    ],
+    [
+     "Game copy: the game keeps its current trackgt.glb until Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_endurance",
+   "title": "Endurance Racer",
+   "date": "2026-11-28",
+   "glb": "data/ccc_endurance_v1.glb",
+   "sha256": "45bd1248371a0979d8c5425b8ab1bfb76cfcdc8d2886ebe7653abd9070210173",
+   "thumb": "img/ccc_endurance_v1.jpg",
+   "photos": [
+    "img/ccc_endurance_v1.jpg",
+    "img/ccc_endurance_v1_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Endurance Racer, clean Blender build: low GT40-style Le Mans coupe at Edgar's accepted GT40 size (164.5 in long, 95 in wheelbase), roof-cut doors, door glass with body-colour sail panels, covered round head lamps, Kamm tail with round lamps and mesh, grey spoked wheels, vector Gulf-style blue and orange livery with number 6 roundels. Workbench only; the game keeps its current car until Edgar approves.",
+   "source": "Procedural build recon/sports/sports_g1.py (sports base, GT40 endurance spec and kit); recipe recipes/vehicles/ccc_endurance.json. Sizes from Edgar's accepted GT40 numbers (rule R1); look from the game's Endurance Racer and the GT40 test photos (look only). No marks, no photo pixels.",
+   "checks": [
+    [
+     "Size to spec: 4.18 m long (164.5 in), wheel centres within 5 mm of the 95 in wheelbase and 57.5/58.5 in track",
+     true
+    ],
+    [
+     "Outline against the game car it would replace: side 0.93, front 0.92, top 0.96 (all above 0.90)",
+     true
+    ],
+    [
+     "Vehicle self-review READY on the Workbench master and the game LOD (about 89k triangles, under the 100k budget)",
+     true
+    ],
+    [
+     "Game copy: the game keeps its current endurance.glb until Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_dually",
+   "title": "Edgar's Dually",
+   "date": "2026-11-28",
+   "glb": "data/ccc_dually_game.glb",
+   "sha256": "a6d32f953ad463369fd8893f7a5a8ac7c9f6d1beecea68c437050886aafc19a1",
+   "thumb": "img/ccc_dually_game.jpg",
+   "photos": [
+    "img/ccc_dually_game.jpg",
+    "img/ccc_dually_game_views.jpg"
+   ],
+   "summary": "Edgar's Dually from Cross Country Chaos in the Workbench, the same shape and look as the game: black crew-cab dually pickup with camper shell, cab lights and LED head lamps, badges removed (the game's public file). Workbench only; nothing in the game changes.",
+   "source": "From car-game assets/vehicles_public/f350.glb (car-game main, 2026-11-27) through tools/vehicles/workbench_copy.py: materials renamed to ModelForge classes (paint_body, paint_livery_satin_black, mech_*), 13 zero-area triangles dropped and edges over 0.8 m split, shape unchanged. Built from Edgar's photos of his own truck (car-game docs/ASSET_LICENSES.md keeps the source and licence record; Ford shape under review).",
+   "checks": [
+    [
+     "Same shape as the game file: only material names changed, zero-area triangles dropped and long edges split",
+     true
+    ],
+    [
+     "Perceptifx: clean mesh (0.00% zero-area, 0.00% stretched) and every body panel takes paint (worst view 2.4% unpainted)",
+     true
+    ],
+    [
+     "Black paint recolours in the Workbench (paint_body); satin black trim keeps its colour",
+     true
+    ],
+    [
+     "Game copy: no change to the game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
    "id": "ccc_groovy_van",
    "title": "Groovy Van v3",
    "date": "2026-11-28",
