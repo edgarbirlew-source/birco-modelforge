@@ -1,0 +1,67 @@
+{
+ "job": {
+  "id": "app_20261128T131310Z-63b634_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.jpg"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 80000,
+  "seed": 1234,
+  "source": "ModelForge app build 20261128T131310Z-63b634: owner's instruction \"Make only the three-bar red tail lamp cluster (Boss 429 Mustang part, one side) from this photo, not the car\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261128T131310Z-63b634",
+   "name": "Mustang Tail Lamp",
+   "kind": "object",
+   "purpose": "Boss 429 Mustang part, one side tail lamp cluster",
+   "instruction": "Make only the three-bar red tail lamp cluster (Boss 429 Mustang part, one side) from this photo, not the car",
+   "size": {
+    "length_m": 0.45,
+    "basis": "typical 1969-70 Mustang three-bar tail lamp assembly, about 45 cm wide, not measured"
+   },
+   "faces": 80000,
+   "views": null,
+   "attempt": 1,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "jpg",
+     "url": "/api/inbox/builds/photo?id=20261128T131310Z-63b634&n=0"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":8.1001312629}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":8.1001312629}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":8.1001312629,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "7bmqxf305781vb",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 31.0,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0",
+ "model_load_s": 281.5,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 55.4,
+ "steps": 50,
+ "octree_resolution": 384,
+ "mesh": {
+  "vertices": 227513,
+  "faces": 455022,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 80000,
+ "texture_s": 579.6,
+ "texture_from": "the photo",
+ "pod_total_s": 1204.6,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1225.2,
+ "cost_usd_estimate": 0.0749,
+ "finished_utc": "2026-11-28T13:34:37Z"
+}

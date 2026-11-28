@@ -1,0 +1,34 @@
+{
+ "id": "app_20261128T131310Z-63b634_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.jpg"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 80000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261128T131310Z-63b634: owner's instruction \"Make only the three-bar red tail lamp cluster (Boss 429 Mustang part, one side) from this photo, not the car\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261128T131310Z-63b634",
+  "name": "Mustang Tail Lamp",
+  "kind": "object",
+  "purpose": "Boss 429 Mustang part, one side tail lamp cluster",
+  "instruction": "Make only the three-bar red tail lamp cluster (Boss 429 Mustang part, one side) from this photo, not the car",
+  "size": {
+   "length_m": 0.45,
+   "basis": "typical 1969-70 Mustang three-bar tail lamp assembly, about 45 cm wide, not measured"
+  },
+  "faces": 80000,
+  "views": null,
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261128T131310Z-63b634&n=0"
+   }
+  ]
+ }
+}
