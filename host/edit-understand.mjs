@@ -43,6 +43,7 @@ const SYSTEM = 'You turn the owner\'s everyday words into edits for ModelForge, 
   'still give the commands that help, set rebuild_needed and write a short brief of what the rebuild must add. Never invent part names. Never give a command the editor does not list. ' +
   'Pictures, when attached, are screenshots of this model with the owner\'s marks (usually red circles) drawn on them: what is inside the marks is what the words are about. ' +
   'A photo-built model is often one single part; a stray strand, flap, sheet or loose bit on it is removed with "remove piece N", choosing the listed piece whose place and size match what is circled. ' +
+  'If the owner asks for a different polygon or triangle count on a photo-built model ("rebuild it at 300k triangles"), set rebuild_needed and keep the number in the brief; "add more detail" alone is the in-app finer mesh. ' +
   'Never remove the only part of a one-part model. If nothing listed matches what is circled, say so in "understood" and give no remove command.';
 
 export function partList(doc, max = 250) {

@@ -136,7 +136,15 @@ function nextRunNote(started) {
 }
 
 /* ---------- create a build from uploaded photos ---------- */
-export async function createBuild({ instruction, uploads }) {
+/* Polygon count (2026-11-28, Edgar: "How can I manually type in the polygon count?"): the triangles the GPU builder
+   keeps, from the Uploads box or typed in the words ("at 300k triangles", "100,000 polygons"). 10,000 to 400,000. */
+export const FACES = { min: 10_000, max: 400_000, standard: 150_000 };
+export function facesOf(v, text = '') {
+  let n = Number(String(v ?? '').replace(/[\s,_]/g, ''));
+  if (!(n > 0)) { const m = String(text).match(/(\d[\d,.]*)\s*(k|thousand)?\s*(?:triangles|tris|polygons|polys|faces|poly)\b/i); if (m) n = parseFloat(m[1].replace(/,/g, '')) * (m[2] ? 1000 : 1); }
+  return n > 0 ? Math.round(Math.min(FACES.max, Math.max(FACES.min, n))) : null;
+}
+export async function createBuild({ instruction, uploads, faces }) {
   if (!readInstruction(instruction).instruction) return [400, { error: 'Type what ModelForge should make, for example "make a buffalo for the forest maps".' }];
   const names = (Array.isArray(uploads) ? uploads : []).map(String).filter(Boolean);
   const photos = [];
@@ -151,7 +159,7 @@ export async function createBuild({ instruction, uploads }) {
   for (const [i, p] of use.entries()) { await copyFile(p.file, join(dir, `input_${i}.${p.ext}`)); images.push(`/api/gen/file?id=${id}&f=input_${i}.${p.ext}`); }
   const started = await dispatch();
   const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: r.name, kind: r.kind, purpose: r.purpose, instruction: r.instruction, size: r.size,
-    understood_by: r.by, summary: r.summary || null, photo_reason: r.photo_reason || null,
+    understood_by: r.by, summary: r.summary || null, photo_reason: r.photo_reason || null, faces: facesOf(faces, instruction),
     status: 'queued', step: nextRunNote(started), created: now(), attempt: 1, images, inputs: use.map((p, i) => ({ n: i, ext: p.ext, upload: p.name })),
     log: [{ at: now(), text: 'Queued from the Uploads screen' + (started ? '; builder started' : '') }] };
   await saveJob(job);
@@ -193,7 +201,7 @@ export async function rebuildFrom(genId, { instruction, brief }) {
   for (const [i, n] of files.entries()) { const ext = n.split('.').pop(); await copyFile(join(GEN_DIR, genId, n), join(dir, `input_${i}.${ext}`)); inputs.push({ n: i, ext, from: genId }); images.push(`/api/gen/file?id=${id}&f=input_${i}.${ext}`); }
   const started = await dispatch(), words = String(instruction || '').replace(/\s+/g, ' ').trim().slice(0, 300);
   const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: String(old.name || 'Model').slice(0, 50) + ' (rebuilt)', kind: old.kind || 'object', purpose: old.purpose || '',
-    instruction: words, size: old.size || null, understood_by: 'Claude', summary: String(brief || '').slice(0, 300) || null, rebuild_of: genId, faces: 300000,
+    instruction: words, size: old.size || null, understood_by: 'Claude', summary: String(brief || '').slice(0, 300) || null, rebuild_of: genId, faces: facesOf(null, instruction) || 300000,
     status: 'queued', step: nextRunNote(started), created: now(), attempt: 1, images, inputs,
     log: [{ at: now(), text: 'Rebuild asked for in Edit with instructions' + (started ? '; builder started' : '') }] };
   await saveJob(job);
