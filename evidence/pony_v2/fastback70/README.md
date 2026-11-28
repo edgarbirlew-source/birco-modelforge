@@ -38,3 +38,6 @@ Full-detail master doubled to about 336k triangles (`--q=1.5 --qbody=1.7` defaul
 Gates on the rebuild (master and LOD0): size, outline (side about 0.92), smooth (0 folds), overlap and orphan PASS, self-review READY,
 Perceptifx measured checks pass. The roof-line profile check against the game car now fails by design: the roof follows Edgar's photo,
 not the game file. `{c}_v2_views.jpg`: four views of the rebuild; `{c}_game_vs_v2.jpg`: against the game file.
+
+## Gap pass 2026-11-28
+Fixes for the gaps listed after the reference rebuild: chrome-bucket headlamps (pony_headlamp: stepped chrome bucket lip, satin bowl, sealed-beam bulb and shield on the '70; dark projector with an inner LED halo ring on the restomod), lower and less slabby stance (SPECS drop / hc_add, tighter arches, NB 5-5.6 and wbot 0.105 tuck, deeper shoulder crease), and on the restomod bigger quarter scoops and fuller rear hips. The flat white headlamp discs in earlier sheets were partly a Cycles render artefact in look.py (faint-alpha BLEND lens); look.py now renders lamp lenses as clear glass. Side by side with Edgar's photo: fastback70_vs_reference.jpg. Gates as before: all pass except the game-car roof-line profile (by design) and the master triangle count (LOD rule; LOD0 passes).

@@ -53,7 +53,7 @@ SPECS['fastback70'] = dict(
     name='fastback_70', title="'70 Fastback",
     nose=2.370, tail=-2.378,                     # 3 cm end turn-overs put the faces at +2.40 / -2.408 (game body)
     wheel_front=(0.750, 1.450, 0.335), wheel_rear=(0.750, -1.290, 0.335), tyre_r=0.335, tyre_w=0.235, rim_r=0.19,
-    arch_r=0.368, arch_up=0.02,
+    arch_r=0.358, arch_up=0.02,
     # centre top of the lower body: long flat hood to a crisp front edge, cowl, belt rising to the high fastback deck
     ZT=[(2.370, 0.832), (2.30, 0.840), (2.20, 0.846), (2.00, 0.853), (1.60, 0.862), (1.20, 0.871), (0.90, 0.882), (0.64, 0.900),
         (0.40, 0.910), (0.00, 0.924), (-0.50, 0.940), (-1.00, 0.958), (-1.50, 0.978), (-1.90, 0.998), (-2.05, 1.002),
@@ -71,8 +71,8 @@ SPECS['fastback70'] = dict(
         (-0.50, 0.287), (-0.75, 0.248), (-1.00, 0.206), (-1.25, 0.163), (-1.50, 0.118), (-1.72, 0.075), (-1.90, 0.038),
         (-2.02, 0.014), (-2.08, 0.004), (-2.10, 0.001), (-2.12, 0.0), (-2.30, 0.0)],
     gh_inset=0.125, tumble=0.34, roof_full=0.343,
-    NT=14.0, NB=6.5, ZC=0.56, wtop=0.040, wbot=0.085,
-    crease_z=0.770, crease_h=0.010, crease_w=0.045, crease_tuck=14.0, crease_d=0.028,
+    NT=14.0, NB=5.6, ZC=0.56, wtop=0.040, wbot=0.105,
+    crease_z=0.770, crease_h=0.010, crease_w=0.045, crease_tuck=14.0, crease_d=0.034,
     end_r=0.03, end_r_back=0.03, roof_edge=0.012, shoulder_a=0.032,
     door_y=(0.86, -0.30), zsill=0.27,
     hood_x=0.76, hood_y=(0.97, 2.370), hood_front_z=0.818,
@@ -81,12 +81,13 @@ SPECS['fastback70'] = dict(
     paint=(238, 130, 18),      # the game car's orange (paintHue main 0xee8212)
     rim_mat='chrome', caliper=(40, 40, 42), wheel_style='spoke5', spoke_w=(0.074, 0.050),   # Magnum-style chrome five-spoke
     qtr_end=-0.72,
+    drop=0.032,      # 2026-11-28 stance pass: lower belt and roof, tighter arches, tucked lower body
 )
 SPECS['restomod69'] = dict(
     name='restomod_69', title="'69 Restomod",
     nose=2.400, tail=-2.408,
     wheel_front=(0.840, 1.480, 0.350), wheel_rear=(0.840, -1.260, 0.350), tyre_r=0.350, tyre_w=0.300, rim_r=0.240,
-    arch_r=0.388, arch_up=0.02,
+    arch_r=0.378, arch_up=0.02,
     ZT=[(2.400, 0.806), (2.30, 0.816), (2.20, 0.838), (2.10, 0.856), (1.90, 0.866), (1.50, 0.874), (1.00, 0.882), (0.75, 0.888),
         (0.40, 0.900), (0.00, 0.912), (-0.50, 0.926), (-1.00, 0.942), (-1.50, 0.958), (-1.95, 0.973), (-2.15, 0.971),
         (-2.32, 0.966), (-2.408, 0.962)],
@@ -100,8 +101,8 @@ SPECS['restomod69'] = dict(
         (-0.50, 0.278), (-0.75, 0.240), (-1.00, 0.200), (-1.25, 0.158), (-1.50, 0.115), (-1.72, 0.073), (-1.90, 0.037),
         (-2.02, 0.013), (-2.08, 0.004), (-2.10, 0.001), (-2.12, 0.000), (-2.30, 0.000)],
     gh_inset=0.150, tumble=0.34, roof_full=0.332,
-    NT=14.0, NB=6.5, ZC=0.56, wtop=0.040, wbot=0.085,
-    crease_z=0.770, crease_h=0.010, crease_w=0.045, crease_tuck=14.0, crease_d=0.028,
+    NT=14.0, NB=5.0, ZC=0.56, wtop=0.040, wbot=0.105,
+    crease_z=0.770, crease_h=0.010, crease_w=0.045, crease_tuck=14.0, crease_d=0.034,
     end_r=0.03, end_r_back=0.03, roof_edge=0.012, shoulder_a=0.032,
     door_y=(0.88, -0.32), zsill=0.26, handle_z=0.80, handle_mat='trim_surround_black',
     hood_x=0.78, hood_y=(1.00, 2.400), hood_front_z=0.770,
@@ -109,6 +110,7 @@ SPECS['restomod69'] = dict(
     bumper_y=(2.474, -2.448),
     paint=(24, 24, 28), paint_metal=0.6, paint_rough=0.16,   # blacked out (game paint main 0x0a0a0c, metallic 0.55), raised a little off crushed black
     rim_mat='wheel_argent', caliper=(190, 24, 20), wheel_style='spoke5', qtr_end=-0.74,
+    drop=0.020, hc_add=0.014,
 )
 SPECS['widebody'] = dict(
     name='widebody_pony', title='Widebody Pony',
@@ -166,6 +168,12 @@ mat('mech_scoop_black', (40, 40, 42), 0.0, 0.7)                # scoop mouths an
 mat('interior_black', (34, 32, 32), 0.0, 0.75)                 # cabin tub, dash
 mat('interior_seat', (46, 40, 38), 0.0, 0.55)                  # vinyl buckets and bench
 
+if S.get('drop'):          # lower the whole upper body (belt, hood, deck, shoulder) by 'drop' m; wheels, sills and arches stay put
+    d_ = S['drop']; S['ZT'] = [(y, z - d_) for y, z in S['ZT']]
+    for k_ in ('hood_front_z', 'deck_rear_z', 'lean_z', 'crease_z', 'handle_z'):
+        if S.get(k_): S[k_] -= d_
+if S.get('hc_add'):        # taller greenhouse by hc_add m at the roof, scaled down the screen and the fastback
+    f_ = 1 + S['hc_add'] / S['roof_full']; S['HC'] = [(y, z * f_) for y, z in S['HC']]; S['roof_full'] += S['hc_add']
 ZT, ZB, HW, HCp = P(S['ZT']), P(S['ZB']), P(S['HW']), P(S['HC'])
 S['nose_hw'] = S['nose_hw'] or float(HW(S['nose'])) - 0.06; S['ZB0'] = S['ZB0'] or float(ZB(S['nose']))
 NT, NB = S['NT'], S['NB']
@@ -631,7 +639,8 @@ def kit_on_face(P, x, z, out, sink=0.0, rear=False, rename=None):
 
 
 HEAD = {'lamp_head_bucket': 'lamp_head_bucket', 'lamp_drive_rim': 'lamp_head_bezel', 'lamp_drive_reflector': 'lamp_head_reflector',
-        'lamp_drive_bulb': 'lamp_head_bulb', 'lamp_drive': 'lamp_head'}
+        'lamp_drive_bulb': 'lamp_head_bulb', 'lamp_drive': 'lamp_head', 'lamp_head_reflector_satin': 'lamp_head_reflector_satin',
+        'lamp_projector': 'lamp_projector', 'lamp_projector_ring': 'lamp_projector_ring', 'lamp_drl': 'lamp_drl'}
 
 def grille_box(w, h, t, rows, cols, bar=0.010, frame=0.022, frame_mat='grille_surround'):
     """recessed grille opening: a surround standing t proud of the face, black back, a crate of thin bars t deep"""
@@ -645,6 +654,35 @@ def grille_box(w, h, t, rows, cols, bar=0.010, frame=0.022, frame_mat='grille_su
     return P
 
 
+def pony_headlamp(R, depth=0.060, projector=False, halo_r=0.0):
+    """round headlamp in a chrome bucket: a wide stepped chrome bucket lip, a satin (not mirror-white) reflector bowl, and either a
+    sealed-beam bulb and shield ('70) or a dark projector lens in a chrome ring with an LED halo ring round it (restomod); thin clear
+    lens in front so the insides read instead of a flat white disc"""
+    seg = 32 if Q >= 0.8 else 18; P = {}
+    LK.add_to(P, 'lamp_head_bucket', lathe([(0.0, -depth), (R * 0.6, -depth + 0.004), (R * 0.92, -depth * 0.6), (R * 1.02, -depth * 0.2),
+                                            (R * 1.04, -0.006)], seg, 'y'))
+    LK.add_to(P, 'lamp_drive_rim', lathe([(R * 1.00, -0.012), (R * 1.10, -0.006), (R * 1.17, 0.004), (R * 1.17, 0.010), (R * 1.12, 0.016),
+                                          (R * 1.03, 0.017), (R * 0.97, 0.011), (R * 0.955, 0.002)], seg, 'y'))
+    LK.add_to(P, 'lamp_head_reflector_satin', lathe([(R * 0.96, 0.001), (R * 0.80, -0.012), (R * 0.58, -0.026), (R * 0.40, -0.033),
+                                                     (R * 0.20, -0.036), (0.0, -0.037)], seg, 'y'))
+    if projector:
+        LK.add_to(P, 'lamp_projector_ring', lathe([(R * 0.46, -0.020), (R * 0.47, -0.004), (R * 0.45, 0.000), (R * 0.37, 0.000),
+                                                   (R * 0.36, -0.004)], seg, 'y'))
+        LK.add_to(P, 'lamp_projector', LK.ball(R * 0.36, (0, -0.012, 0), seg, 8))
+        if halo_r:
+            a = np.linspace(0, 2 * math.pi, 48)
+            LK.add_to(P, 'lamp_drl', tube(np.c_[R * halo_r * np.cos(a), np.full(48, -0.004), R * halo_r * np.sin(a)], 0.0042, 6, cap=False))
+    else:
+        LK.add_to(P, 'lamp_drive_bulb', LK.ball(R * 0.14, (0, -0.020, 0), 12, 6))
+        LK.add_to(P, 'lamp_projector_ring', lathe([(0.0, -0.002), (R * 0.20, -0.004), (R * 0.22, -0.012)], 16, 'y'))   # chrome shield cap
+    nr = 9 if Q >= 0.8 else 6; prof = []
+    for i in range(nr + 1):
+        rr = R * 0.955 * (1 - i / nr); dome = 0.006 * (1 - (rr / R) ** 2)
+        prof.append((rr, 0.004 + dome + (0.0010 if (i % 2 and i < nr) else 0.0)))
+    LK.add_to(P, 'lamp_drive', lathe(prof, seg, 'y'))
+    return P
+
+
 def front_fastback70():
     """'70 fastback face: a wide recessed black grille between the fenders with the two round headlamps in its outer ends and the
     two rectangular sport lamps inboard of them; a thin chrome blade bumper under it and a black chin spoiler"""
@@ -655,7 +693,7 @@ def front_fastback70():
     ring = LK.frame_ring(1.44 + 0.012, 0.250 + 0.012, 0.035, [(0.016, -0.030), (0.016, 0.004), (0.010, 0.010), (0.002, 0.008), (0.0, -0.030)], 5 if Q >= 0.8 else 4)
     out.setdefault('grille_surround', []).append(LK.place(ring, np.array([0.0, q[1], GZ]), np.array([0, 1.0, 0])))
     for x in (-0.585, 0.585):
-        kit_on_face(LK.round_lamp(0.090, depth=0.055, q=Q, housing='lamp_head_bucket'), x, GZ, out, sink=-0.022, rename=HEAD)
+        kit_on_face(pony_headlamp(0.090), x, GZ, out, sink=-0.022, rename=HEAD)
     for x in (-0.36, 0.36):
         kit_on_face(LK.turn_lamp(0.13, 0.055, stand=0.044, q=Q), x, GZ, out, sink=-0.004)
     for sd in (1, -1):                                              # '70 fender-tip vents outboard of the grille: black slots, three bars
@@ -841,7 +879,7 @@ def side_markers():
 
 
 # ------------------------------------------------------------------ shared pony parts: flares, splitter, skirts, ducktail, dome, halo lamps
-def flare(yc, zc, R, out, band, side, lip=0.012):
+def flare(yc, zc, R, out, band, side, lip=0.012, full=1.2):
     """bolt-on body-colour fender flare round one arch: a band from the arch edge out to R+band, standing 'out' proud of the skin at
     the arch edge and blending into it at the outer rim, with a lip turning in under the edge"""
     zc = zc + S['arch_up']
@@ -854,7 +892,7 @@ def flare(yc, zc, R, out, band, side, lip=0.012):
             r = R + 0.004 + band * t; y, z = yc + r * math.cos(a), zc + r * math.sin(a)
             q, n = hit((3.0 * side, y, z), (-side, 0, 0))
             bx = q[0] if q is not None else side * float(HW(y))
-            b = out * (1 - t * t * (3 - 2 * t)) ** 1.2
+            b = out * (1 - t * t * (3 - 2 * t)) ** full      # full < 1.2: a fuller, more muscular hip
             Gr[i, j + 1] = (bx + side * (b + 0.0015), y, z)
         y, z = yc + (R + 0.004) * math.cos(a), zc + (R + 0.004) * math.sin(a)
         Gr[i, 0] = (Gr[i, 1, 0] - side * lip, y - (R + 0.004) * math.cos(a) * 0.0, z)
@@ -864,11 +902,11 @@ def flare(yc, zc, R, out, band, side, lip=0.012):
     return patch(Gr, 0.004, n)
 
 
-def flares(fo, ro, fb=0.12, rb=0.13):
+def flares(fo, ro, fb=0.12, rb=0.13, rfull=1.2):
     out = []
     for s_ in (1, -1):
         out.append(flare(S['wheel_front'][1], S['wheel_front'][2], S['arch_r'], fo, fb, s_))
-        out.append(flare(S['wheel_rear'][1], S['wheel_rear'][2], S['arch_r'], ro, rb, s_))
+        out.append(flare(S['wheel_rear'][1], S['wheel_rear'][2], S['arch_r'], ro, rb, s_, full=rfull))
     return merge(*out)
 
 
@@ -939,8 +977,7 @@ def front_restomod69():
     gb = grille_box(0.80, 0.180, 0.075, 5, 16, 0.008); gb.pop('grille_surround')
     kit_on_face(gb, 0.0, GZ, out)
     for x in (-0.765, -0.505, 0.505, 0.765):                     # '69 quad lamps: inner pair at the grille ends, outer pair in the fender tips
-        kit_on_face(LK.round_lamp(0.070, depth=0.055, q=Q, housing='lamp_head_bucket'), x, GZ, out, sink=-0.030, rename=HEAD)
-        out.setdefault('lamp_drl', []).append(halo(x, GZ, 0.074, 0.032))
+        kit_on_face(pony_headlamp(0.070, projector=True, halo_r=0.72), x, GZ, out, sink=-0.030, rename=HEAD)
     return out
 
 
@@ -1013,7 +1050,7 @@ def canards():
 
 
 def hood_restomod69():
-    sc, mo = quarter_scoops(y=-0.630, L=0.24, H=0.200, out_=0.075)  # the Scorched car's big rear-quarter scoops
+    sc, mo = quarter_scoops(y=-0.585, z=0.640, L=0.32, H=0.290, out_=0.088)  # the Scorched car's big rear-quarter scoops
     hs, hm = scoop(0.0, 1.70, 2.12, 0.52, 0.020, 0.062, r=0.018)    # big hood scoop at the front of the dome
     vent = []
     for k in range(5):
@@ -1023,7 +1060,7 @@ def hood_restomod69():
     return {'hood_dome': (hood_dome(0.34, 1.06, 1.66, 0.024), 'paint_body'), 'side_scoops': (sc, 'paint_body'),
             'hood_scoop': (hs, 'paint_body'), 'hood_scoop_mouths': (hm, 'mech_scoop_black'), 'canards': (canards(), 'carbon_gloss'),
             'side_scoop_mouths': (mo, 'mech_scoop_black'), 'vents_hood': (merge(*vent), 'mech_grille_back'),
-            'flares': (flares(0.092, 0.110, 0.110, 0.165), 'paint_body'), 'splitter': (splitter(0.09, 0.222), 'carbon_gloss'),
+            'flares': (flares(0.092, 0.124, 0.110, 0.235, rfull=0.85), 'paint_body'), 'splitter': (splitter(0.09, 0.222), 'carbon_gloss'),
             'spoiler_ducktail': (ducktail(0.038), 'paint_body')}
 
 
@@ -1142,6 +1179,8 @@ def build_interior():
         tub.append(rbox((s * xd, -0.05, 0.62), (0.05, 1.50, 0.52), 0.02, 3))
         tub.append(rbox((s * (xd - 0.20), yr + 0.19, 0.68), (0.05, 0.50, 0.46), 0.02, 3))
     tub.append(rbox((0, yr - 0.13, 0.72), (2 * xd - 0.44, 0.08, 0.52), 0.02, 3))
+    if S.get('drop'):                                               # tub walls follow a lowered belt down
+        tub = [(np.where(np.asarray(V_)[:, 2:3] > 0.6, np.asarray(V_) - [0, 0, S['drop']], np.asarray(V_)), F_) for V_, F_ in tub]
     seats = []
     for s in (1, -1):
         ys_ = yw - 0.85                                             # front buckets sit a fixed reach behind the windshield foot
@@ -1315,7 +1354,10 @@ mat('carbon_gloss', (48, 48, 52), 0.4, 0.22)
 mat('mech_diffuser_carbon', (46, 46, 50), 0.4, 0.3)          # rear diffuser: aero hardware under the tail, not a body panel                  # carbon splitter, skirts, wings
 mat('lamp_drl', (240, 246, 255), 0.0, 0.2, emit=(235, 242, 255), estr=1.2)
 mat('paint_livery_black', (46, 46, 48), 0.0, 0.78)                # matte black hood panel and side stripe
-KIT_MAT = {'lamp_head_bezel': 'chrome_bright', 'lamp_head_bucket': 'lamp_bucket_black', 'lamp_head_reflector': 'lamp_reflector',
+mat('lamp_reflector_satin', (150, 154, 160), 1.0, 0.24)     # headlamp bowls: satin, so they read as metal and not a white disc
+mat('lamp_projector_lens', (44, 46, 52), 0.1, 0.04)
+KIT_MAT = {'lamp_head_bezel': 'chrome_bright', 'lamp_head_bucket': 'chrome_bright', 'lamp_head_reflector_satin': 'lamp_reflector_satin',
+           'lamp_projector': 'lamp_projector_lens', 'lamp_projector_ring': 'chrome_bright', 'lamp_head_reflector': 'lamp_reflector',
            'lamp_head_bulb': 'lamp_bulb', 'lamp_head': 'lamp_head_lens', 'lamp_turn_bezel': 'chrome_bright',
            'lamp_turn_reflector': 'lamp_reflector', 'lamp_turn_bulb': 'lamp_bulb', 'lamp_turn': 'lamp_amber',
            'grille_surround': 'chrome_bright', 'grille_frame_black': 'trim_surround_black', 'grille': 'mech_grille_back',
@@ -1327,6 +1369,7 @@ KIT_MAT = {'lamp_head_bezel': 'chrome_bright', 'lamp_head_bucket': 'lamp_bucket_
            'lamp_drl': 'lamp_drl', 'lamp_drl_bezel': 'trim_surround_black', 'diffuser': 'mech_diffuser_carbon',
            'diffuser_fins': 'mech_diffuser_carbon', 'lamp_tail_bezel_black': 'trim_surround_black'}
 LK.materials(master=False)       # again, now light_tail / lamp_reverse exist and get their see-through lenses
+G.MATS['lamp_head_lens'].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.14   # thin clear headlamp lens
 CK = CARS[CAR]
 for k, vfs in list(CK['front']().items()) + list(CK['rear']().items()):
     add(k, merge(*vfs), KIT_MAT[k], body, sharp=40 if k.startswith('grille_') else None)

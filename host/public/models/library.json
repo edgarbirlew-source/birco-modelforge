@@ -965,21 +965,21 @@
    "title": "'70 Fastback",
    "date": "2026-11-28",
    "glb": "data/ccc_fastback70_v2.glb",
-   "sha256": "0a841164d93d3cb953fc2f69bc998caa22dedbe86231d3b30c48f2182ad977c3",
+   "sha256": "05068efb04fa34082ca8a95c748855513579a94b95d95147e014ccfcfb5ebc79",
    "thumb": "img/ccc_fastback70_v2.jpg",
    "photos": [
     "img/ccc_fastback70_v2.jpg",
     "img/ccc_fastback70_v2_views.jpg"
    ],
-   "summary": "Cross Country Chaos '70 Fastback (Edgar's favourite, game slot 70_fastback_70), v2 rebuilt 2026-11-28 to Edgar's reference photo (an orange 1970 Mach 1 Twister Special): SportsRoof body with the windshield well forward, short side glass, wide rear pillars and the roof sweeping straight down to a short deck; a forward-leaning shark nose over a recessed honeycomb grille with the round headlamps in its outer ends, small amber lamps inboard and slotted vents in the fender tips; chrome blade bumper, black hood panel with the shaker scoop and hood pins, black side stripe along the body line, black rocker band with a bright moulding, Magnum-style chrome five-spoke wheels, three tail lamps a side on a black panel, racing mirrors and an interior. No badges or maker names. Orange by default; the paint shop recolours the body. Same size and wheel positions as the game car; the game still uses its current file until Edgar approves.",
+   "summary": "Cross Country Chaos '70 Fastback (Edgar's favourite, game slot 70_fastback_70), v2 rebuilt 2026-11-28 to Edgar's reference photo (an orange 1970 Mach 1 Twister Special): SportsRoof body with the windshield well forward, short side glass, wide rear pillars and the roof sweeping straight down to a short deck; a forward-leaning shark nose over a recessed honeycomb grille with the round headlamps in its outer ends, small amber lamps inboard and slotted vents in the fender tips; chrome blade bumper, black hood panel with the shaker scoop and hood pins, black side stripe along the body line, black rocker band with a bright moulding, Magnum-style chrome five-spoke wheels, three tail lamps a side on a black panel, racing mirrors and an interior. No badges or maker names. Orange by default; the paint shop recolours the body. Same size and wheel positions as the game car; the game still uses its current file until Edgar approves. Gap pass 2026-11-28: round headlamps in chrome buckets with satin bowls; belt and roof lowered, arch gaps tightened and the lower body tucked in for a lower, less slabby stance.",
    "source": "Procedural Blender build recon/pony_v2/pony_g1.py --car=fastback70 (forked from recon/coupe/coupe_g1.py; shared helpers recon/sedan/mfgeom.py, lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's file (car-game assets/vehicles/fastback70.glb): wheel centres, tyre size, length, width, roof, windshield and backlight positions. No scan, no textures, no photo pixels, no badges. Ambient occlusion baked to vertex colour. Evidence: evidence/pony_v2/fastback70.",
    "checks": [
     [
-     "Size and stance: wheel centres within 1 mm of the game car; overall 4.907 x 1.845 x 1.281 m against the game file 4.885 x 1.852 x 1.285 m",
+     "Size and stance: wheel centres within 1 mm of the game car; overall 4.907 x 1.848 x 1.249 m against the game file 4.885 x 1.852 x 1.285 m (roof 3.2 cm lower, Mach 1 stance)",
      true
     ],
     [
-     "Outline against the game car (not a photo test): side 0.924, front 0.959, top 0.983 (gate 0.90)",
+     "Outline against the game car (not a photo test): side 0.914, front 0.936, top 0.983 (gate 0.90)",
      true
     ],
     [
@@ -1016,21 +1016,21 @@
    "title": "'69 Restomod",
    "date": "2026-11-28",
    "glb": "data/ccc_restomod69_v2.glb",
-   "sha256": "4eab2ee437e8d4fb64565e7aaae154d8c56a357735b496c2c666648c2891a007",
+   "sha256": "0cc876161ea354e4b863ee21c88b67d5d6ed3abdb445dded440173a280d594c1",
    "thumb": "img/ccc_restomod69_v2.jpg",
    "photos": [
     "img/ccc_restomod69_v2.jpg",
     "img/ccc_restomod69_v2_views.jpg"
    ],
-   "summary": "Cross Country Chaos '69 Restomod (game slot 71_restomod_69), v2 rebuilt 2026-11-28 to Edgar's reference photo (a black widebody '69 fastback restomod, the \"Scorched\" style): SportsRoof body with the windshield well forward and the roof sweeping straight down to a short ducktail deck; a forward-leaning nose with the inner pair of round LED-halo lamps at the ends of a black mesh grille and the outer pair in the fender tips; no bumper bars, a deep carbon splitter with dive planes and side skirts; a narrow body under wide bolted-on flares, big rear-quarter scoops running into the rear flares, a power dome and big scoop on the hood with black vents, three tail lamps a side on a black panel, quad exhaust tips, argent five-spoke wheels with big brakes and an interior. No badges or maker names. Black by default; the paint shop recolours the body. Same size and wheel positions as the game car; the game still uses its current file until Edgar approves.",
+   "summary": "Cross Country Chaos '69 Restomod (game slot 71_restomod_69), v2 rebuilt 2026-11-28 to Edgar's reference photo (a black widebody '69 fastback restomod, the \"Scorched\" style): SportsRoof body with the windshield well forward and the roof sweeping straight down to a short ducktail deck; a forward-leaning nose with the inner pair of round LED-halo lamps at the ends of a black mesh grille and the outer pair in the fender tips; no bumper bars, a deep carbon splitter with dive planes and side skirts; a narrow body under wide bolted-on flares, big rear-quarter scoops running into the rear flares, a power dome and big scoop on the hood with black vents, three tail lamps a side on a black panel, quad exhaust tips, argent five-spoke wheels with big brakes and an interior. No badges or maker names. Black by default; the paint shop recolours the body. Same size and wheel positions as the game car; the game still uses its current file until Edgar approves. Gap pass 2026-11-28: round headlamps in chrome buckets with satin bowls, a dark projector and an LED halo ring inside each lamp; belt and roof lowered, arch gaps tightened and the lower body tucked in for a lower, less slabby stance; bigger rear-quarter scoops (32 x 29 cm) and fuller rear hips.",
    "source": "Procedural Blender build recon/pony_v2/pony_g1.py --car=restomod69 (same builder as the '70 Fastback; lamp and grille kit recon/kit/lampkit.py). Size and stance from the game's file (car-game assets/vehicles/restomod69.glb): wheel centres, tyre size, length, width, roof, windshield and backlight positions. No scan, no textures, no photo pixels, no badges. Ambient occlusion baked to vertex colour. Evidence: evidence/pony_v2/restomod69.",
    "checks": [
     [
-     "Size and stance: wheel centres within 1 mm of the game car; overall within 3 cm of the game file 4.922 x 2.021 x 1.245 m",
+     "Size and stance: wheel centres within 1 mm of the game car; overall within 3.5 cm of the game file 4.922 x 2.021 x 1.245 m",
      true
     ],
     [
-     "Outline against the game car (not a photo test): side 0.923, front 0.935, top 0.966 (gate 0.90)",
+     "Outline against the game car (not a photo test): side 0.926, front 0.929, top 0.966 (gate 0.90)",
      true
     ],
     [
@@ -1046,7 +1046,7 @@
      true
     ],
     [
-     "Triangles: full-detail Workbench model 337k (doubled for smoother curves and crisper cuts); game file LOD0 97k (under 100k)",
+     "Triangles: full-detail Workbench model 341k (doubled for smoother curves and crisper cuts); game file LOD0 99.5k (under 100k)",
      true
     ],
     [

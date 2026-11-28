@@ -26,6 +26,15 @@ for m in bpy.data.materials:          # multiply baked AO (vertex colour) into b
     mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'; mix.blend_type = 'MULTIPLY'; mix.inputs['Factor'].default_value = 1.0
     mix.inputs['A'].default_value = b.inputs['Base Color'].default_value
     nt.links.new(ca.outputs['Color'], mix.inputs['B']); nt.links.new(mix.outputs['Result'], b.inputs['Base Color'])
+for m in bpy.data.materials:          # see-through lamp lenses (glTF BLEND alpha): Cycles shows a faint alpha lens as a white disc,
+    if not (m.use_nodes and m.name.startswith(('lamp_', 'light_'))): continue      # the Workbench shows the lamp inside; render them as clear glass
+    nt = m.node_tree; b = nt.nodes.get('Principled BSDF')
+    if not b or not b.inputs['Alpha'].is_linked: continue
+    fac = [n for n in nt.nodes if n.type == 'MATH']
+    if not fac or fac[0].inputs[1].default_value >= 0.99: continue
+    for l in list(nt.links):
+        if l.to_socket == b.inputs['Alpha']: nt.links.remove(l)
+    b.inputs['Alpha'].default_value = 1.0; b.inputs['Transmission Weight'].default_value = 1.0; b.inputs['Roughness'].default_value = 0.02
 for o in list(sc.objects):
     for h in ([a[7:] for a in A if a.startswith('--hide=')] or [''])[0].split(','):
         if h and o.name.startswith(h): bpy.data.objects.remove(o); break
