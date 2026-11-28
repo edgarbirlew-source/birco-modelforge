@@ -17,6 +17,7 @@ import { join, extname } from 'node:path';
 import { GEN_DIR, ID, readJob, saveJob, publicJob } from './gen.mjs';
 import { verifyActionsToken } from './issues.mjs';
 import { uprightPhoto } from './photo-prep.mjs';
+import { drawReferences, canDraw, REF_COST_PER_VIEW } from './references.mjs';
 
 const UPLOAD_DIR = process.env.MF_UPLOAD_DIR || '/data/uploads';
 const REPO = process.env.MF_GITHUB_REPO || 'edgarbirlew-source/birco-modelforge';
@@ -180,7 +181,7 @@ export function pickViews(per) {
   return Object.keys(v).length >= 2 ? v : null;
 }
 const padBox = b => { const w = b[2] - b[0], h = b[3] - b[1], m = 0.08; return [b[0] - w * m, b[1] - h * m, b[2] + w * m, b[3] + h * m]; };
-async function intake(id, dir, instruction, use, { from } = {}) {
+async function intake(id, dir, instruction, use, { from, labels } = {}) {
   const src = [];
   for (const [i, p] of use.entries()) {
     const up = await uprightPhoto(await readFile(p.file), PHOTO_SIDE).catch(() => ({ changed: false }));
@@ -189,7 +190,7 @@ async function intake(id, dir, instruction, use, { from } = {}) {
     src.push({ file: f, ext, name: p.name });
   }
   const r = await understand(instruction, src);
-  const per = r.photos || src.map(() => ({ view: 'other', whole: true, box: null }));
+  const per = r.photos || src.map((_, i) => ({ view: labels?.[i] || 'other', whole: true, box: null })); // drawn views keep the view they were drawn as when Claude is not there to check
   const order = [r.best_photo > 0 ? r.best_photo : 0, ...src.map((_, i) => i).filter(i => i !== (r.best_photo > 0 ? r.best_photo : 0))];
   const inputs = [], images = [], perNew = [];
   for (const [n, i] of order.entries()) {
@@ -201,7 +202,7 @@ async function intake(id, dir, instruction, use, { from } = {}) {
     inputs.push({ n, ext, view: q.view || null, ...(s.name ? { upload: s.name } : {}), ...(from ? { from } : {}) });
     images.push(`/api/gen/file?id=${id}&f=input_${n}.${ext}`); perNew.push(q);
   }
-  return { r, inputs, images, views: r.by === 'Claude' ? pickViews(perNew) : null };
+  return { r, inputs, images, views: r.by === 'Claude' || labels ? pickViews(perNew) : null };
 }
 export async function createBuild({ instruction, uploads, faces }) {
   if (!readInstruction(instruction).instruction) return [400, { error: 'Type what ModelForge should make, for example "make a buffalo for the forest maps".' }];
@@ -209,7 +210,10 @@ export async function createBuild({ instruction, uploads, faces }) {
   const photos = [];
   for (const n of names) { const f = storedUpload(n); const ext = f && PHOTO[extname(n).toLowerCase()]; if (!f || !ext) continue;
     try { await stat(f); photos.push({ file: f, ext, name: n }); } catch {} }
-  if (!photos.length) return [400, { error: 'Pick at least one photo (JPEG, PNG or WebP) to build from.' }];
+  if (!photos.length) {
+    if (!names.length && canDraw()) return createFromWords({ instruction, faces });
+    return [400, { error: 'Pick at least one photo (JPEG, PNG or WebP) to build from.' }];
+  }
   const use = photos.slice(0, MAX_PHOTOS);
   const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
   const { r, inputs, images, views } = await intake(id, dir, instruction, use);
@@ -221,6 +225,43 @@ export async function createBuild({ instruction, uploads, faces }) {
   await saveJob(job);
   console.log('mf-build ' + JSON.stringify({ id, name: job.name, kind: job.kind, photos: use.length, views: views ? Object.keys(views) : null, instruction: job.instruction, dispatched: started }));
   return [200, { ok: true, job: publicJob(job), skipped: names.length - use.length }];
+}
+
+/* Build from words alone (no photo): see references.mjs. The job shows at once as "Making reference pictures"; the
+   views are drawn in the background, read like uploaded photos, and the build is then queued for the GPU builder. */
+export async function createFromWords({ instruction, faces }) {
+  const base = readInstruction(instruction);
+  const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
+  const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: base.name, kind: base.kind, purpose: base.purpose, instruction: base.instruction, size: base.size,
+    from_words: true, faces: facesOf(faces, instruction), status: 'preparing', step: 'Looking up what it looks like, then drawing front, side and back reference views (about a minute).',
+    created: now(), attempt: 1, images: [], inputs: [], log: [{ at: now(), text: 'Started from words alone on the Uploads screen' }] };
+  await saveJob(job);
+  wordsJob(job).catch(() => {});
+  return [200, { ok: true, job: publicJob(job) }];
+}
+export const subjectOf = t => String(t || '').replace(/^(please\s+)?(make|build|create|model|generate)\s+(me\s+)?((a|an|the)\s+)?/i, '')
+  .replace(/,?\s*(at|with)?\s*\d[\d,.]*\s*k?\s*(triangles|polygons|polys|tris|faces)\b/ig, '').replace(/\s+/g, ' ').trim();
+async function wordsJob(job) {
+  const dir = join(GEN_DIR, job.id), step = async t => { job.step = t; await saveJob(job).catch(() => {}); };
+  try {
+    const refs = await drawReferences(subjectOf(job.instruction) || job.name, { onStep: t => step(t + '…') });
+    const tmp = [];
+    for (const [i, v] of refs.views.entries()) { const f = join(dir, `draw_${i}.${v.ext}`); await writeFile(f, v.buf); tmp.push({ file: f, ext: v.ext }); }
+    const { r, inputs, images, views } = await intake(job.id, dir, job.instruction, tmp, { from: 'drawn', labels: refs.views.map(v => v.view) });
+    for (const t of tmp) await unlink(t.file).catch(() => {});
+    const started = await dispatch();
+    Object.assign(job, { name: r.name || job.name, kind: r.kind || job.kind, purpose: r.purpose || job.purpose, size: r.size || job.size, understood_by: r.by, summary: r.summary || null,
+      inputs, images, views, refs: { by: refs.by, cost: refs.cost, looked_up: !!refs.description, description: refs.description },
+      status: 'queued', step: `Reference views drawn by ${refs.by} (about $${refs.cost.toFixed(2)}). ` + nextRunNote(started) });
+    job.log.push({ at: now(), text: `Drew ${refs.views.length} reference views (${refs.by})` + (refs.description ? ', after looking it up' : '') + (started ? '; builder started' : '') });
+    await saveJob(job);
+    console.log('mf-build ' + JSON.stringify({ id: job.id, name: job.name, kind: job.kind, from: 'words', drawn: refs.views.length, views: views ? Object.keys(views) : null, dispatched: started }));
+  } catch (e) {
+    job.status = 'failed'; job.finished = now();
+    job.error = e?.status === 'nokey' ? 'Building from words needs a Gemini or OpenAI key on the server.' : `Could not draw the reference views (${String(e?.status || e?.name || 'error')}). Nothing was built; you can try again or add photos.`;
+    job.log.push({ at: now(), text: job.error }); await saveJob(job).catch(() => {});
+    console.log('mf-build words failed ' + JSON.stringify({ id: job.id, why: String(e?.status || e?.name || 'error') }));
+  }
 }
 
 /* The Models page "Make a 3D model" card (2026-11-28): with no Replicate key its pictures go to the GPU builder too.
@@ -346,7 +387,8 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
   if (!authed(req)) return json(res, 401, { error: 'signed out' });
   if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' });
   if (p === '/api/builds' && req.method === 'GET') return json(res, 200, { builds: (await gpuJobs()).map(publicJob), gpu: GPU, instant: !!process.env.MF_GITHUB_TOKEN });
-  if (p === '/api/builds/read' && req.method === 'GET') return json(res, 200, { ...readInstruction(url.searchParams.get('text')), smart: !!process.env.ANTHROPIC_API_KEY });
+  if (p === '/api/builds/read' && req.method === 'GET') return json(res, 200, { ...readInstruction(url.searchParams.get('text')), smart: !!process.env.ANTHROPIC_API_KEY,
+    words: canDraw() ? { by: process.env.GEMINI_API_KEY ? 'Gemini' : 'OpenAI', cost: +(4 * REF_COST_PER_VIEW).toFixed(2) } : null });
   if (p === '/api/builds' && req.method === 'POST') {
     let b; try { b = await body(req); } catch { return json(res, 400, { error: 'bad request' }); }
     const [code, out] = await createBuild(b); return json(res, code, out);
@@ -355,6 +397,11 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     const id = url.searchParams.get('id') || ''; if (!ID.test(id)) return json(res, 404, { error: 'not found' });
     let job; try { job = await readJob(id); } catch { return json(res, 404, { error: 'not found' }); }
     if (job.route !== 'gpu' || !['failed', 'building'].includes(job.status)) return json(res, 409, { error: 'only a failed or stuck build can be tried again' });
+    if (job.from_words && !(job.inputs || []).length) { // the reference views were never drawn: draw them again
+      job.status = 'preparing'; job.error = null; job.finished = null; job.step = 'Drawing the reference views again…';
+      (job.log ||= []).push({ at: now(), text: 'Tried again by the owner' }); await saveJob(job); wordsJob(job).catch(() => {});
+      return json(res, 200, { ok: true, job: publicJob(job) });
+    }
     const started = await dispatch();
     job.status = 'queued'; job.attempt = (job.attempt || 1) + 1; job.error = null; job.finished = null; job.step = nextRunNote(started);
     (job.log ||= []).push({ at: now(), text: 'Tried again by the owner' }); await saveJob(job);

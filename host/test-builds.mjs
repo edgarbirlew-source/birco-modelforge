@@ -91,11 +91,32 @@ console.log('ok people: height, upright photos, views, multi-view GPU job');
   console.log('ok Claude reads the instruction and picks the photo; falls back to the word reader');
 }
 
+// 2d. build from words alone: Gemini looks it up and draws the views (fake Gemini on localhost; key only in a header)
+const gemSeen = [];
+const tinyPng = jpeg.encode({ data: Buffer.alloc(8 * 8 * 4, 200), width: 8, height: 8 }, 90).data;
+const fakeGem = http.createServer(async (req, res) => { let b = ''; for await (const c of req) b += c; const body = JSON.parse(b); gemSeen.push({ url: req.url, key: req.headers['x-goog-api-key'], body });
+  res.writeHead(200, { 'Content-Type': 'application/json' });
+  if (body.tools) return res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'A long, low black fastback with a big hood scoop.' }] } }] }));
+  res.end(JSON.stringify({ candidates: [{ content: { parts: [{ inlineData: { mimeType: 'image/jpeg', data: Buffer.from(tinyPng).toString('base64') } }] } }] })); });
+await new Promise(r => fakeGem.listen(0, '127.0.0.1', r));
+{
+  const { drawReferences, canDraw } = await import('./references.mjs');
+  assert.equal(canDraw(), false);
+  process.env.GEMINI_API_KEY = 'gem-key'; process.env.MF_GEMINI_BASE_URL = `http://127.0.0.1:${fakeGem.address().port}`;
+  const steps = [], d = await drawReferences('1969 Boss 429 Mustang', { onStep: t => steps.push(t) });
+  assert.deepEqual(d.views.map(v => v.view), ['front', 'left', 'back', 'right']); assert.equal(d.by, 'Gemini'); assert.equal(d.cost, 0.16); assert.match(d.description, /hood scoop/);
+  assert.ok(gemSeen[0].body.tools[0].google_search, 'looked up with Google Search'); assert.ok(gemSeen.every(x => x.key === 'gem-key'));
+  assert.match(gemSeen[2].body.contents[0].parts[1].text, /LEFT edge/); assert.ok(gemSeen[2].body.contents[0].parts[0].inline_data, 'side views are drawn from the front view');
+  assert.ok(steps.length >= 4);
+  delete process.env.GEMINI_API_KEY; delete process.env.MF_GEMINI_BASE_URL; gemSeen.length = 0;
+  console.log('ok words alone: looked up and four views drawn');
+}
+
 // 3. the server flow
 const tmp = mkdtempSync(join(tmpdir(), 'mf-builds-'));
 const port = 19900 + Math.floor(Math.random() * 90), base = `http://127.0.0.1:${port}`;
 const srv = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(port), MF_PASSWORD: 'p', MF_GEN_DIR: join(tmp, 'gen'), MF_UPLOAD_DIR: join(tmp, 'up'),
-  MF_INBOX_KEY: 'inbox-key', MF_GITHUB_TOKEN: '', ANTHROPIC_API_KEY: '' }, stdio: ['ignore', 'inherit', 'inherit'] });
+  MF_INBOX_KEY: 'inbox-key', MF_GITHUB_TOKEN: '', ANTHROPIC_API_KEY: '', GEMINI_API_KEY: 'gem-key', MF_GEMINI_BASE_URL: `http://127.0.0.1:${fakeGem.address().port}` }, stdio: ['ignore', 'inherit', 'inherit'] });
 await new Promise(r => setTimeout(r, 700));
 try {
   let res = await fetch(base + '/login', { method: 'POST', body: 'password=p', headers: { 'content-type': 'application/x-www-form-urlencoded' }, redirect: 'manual' });
@@ -158,5 +179,15 @@ try {
   const ups = await (await fetch(base + '/api/uploads', { headers: { cookie } })).json();
   assert.ok((ups.files || ups.uploads || ups).some?.(u => u.note === 'Cohen' && u.original === 'c1.jpg'), 'shows on the Uploads screen');
   console.log('ok retry and builder-queued builds');
+  // words alone through the app: shows at once as preparing, then queued with the drawn views
+  d = await (await fetch(base + '/api/builds/read?text=' + encodeURIComponent('make a 1969 Boss 429 Mustang'), { headers: { cookie } })).json();
+  assert.equal(d.words.by, 'Gemini');
+  res = await fetch(base + '/api/builds', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a 1969 Boss 429 Mustang at 300k triangles', uploads: [] }) });
+  d = await res.json(); assert.equal(res.status, 200, JSON.stringify(d)); assert.equal(d.job.status, 'preparing'); assert.ok(d.job.from_words); assert.equal(d.job.faces, 300000);
+  const wid = d.job.id; let w;
+  for (let i = 0; i < 40; i++) { await new Promise(r => setTimeout(r, 100)); w = (await (await fetch(base + '/api/builds', { headers: { cookie } })).json()).builds.find(x => x.id === wid); if (w.status !== 'preparing') break; }
+  assert.equal(w.status, 'queued', JSON.stringify(w)); assert.equal(w.images.length, 4); assert.equal(w.refs.by, 'Gemini'); assert.match(w.step, /drawn by Gemini/); assert.deepEqual(w.views, ['front', 'left', 'back', 'right'], 'multi-view from the drawn views');
+  d = await (await fetch(base + '/api/inbox/builds' + K)).json(); assert.ok(d.builds.some(x => x.id === wid && x.photos.length === 4), 'the builder gets the drawn views');
+  console.log('ok build from words alone through the app');
   console.log('PASS test-builds');
-} finally { srv.kill(); }
+} finally { srv.kill(); fakeGem.close(); }
