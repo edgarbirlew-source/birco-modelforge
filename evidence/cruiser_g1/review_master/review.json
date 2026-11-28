@@ -1,7 +1,7 @@
 {
  "vehicle": "ccc_chevy",
  "title": "Fifties Cruiser",
- "model": "host/public/models/data/ccc_chevy_v3.glb",
+ "model": "../../../tmp/claude-0/hd/b6.glb",
  "recipe": "recipes/vehicles/ccc_chevy.json",
  "stage": "review",
  "verdict": "READY",
@@ -49,7 +49,7 @@
     "L-HR1"
    ],
    "stage": "review",
-   "belt_z": 1.171,
+   "belt_z": 1.172,
    "separate_upper_shells": [],
    "cab_half_width_above_belt": 0.816,
    "body_half_width_below_belt": 1.023,
@@ -66,12 +66,12 @@
    "stage": "review",
    "rows": {
     "style": "curved",
-    "width_m": 1.553,
-    "height_m": 0.505,
-    "symmetry_iou": 0.988,
+    "width_m": 1.56,
+    "height_m": 0.502,
+    "symmetry_iou": 0.994,
     "top_edge_tilt_m": 0.0,
     "bottom_edge_tilt_m": 0.0,
-    "fill_of_box": 0.915,
+    "fill_of_box": 0.919,
     "width_top_over_bottom": 0.916
    },
    "rule": "curved windshield: symmetric (IoU >= 0.95), top and bottom level (<= 1 cm)"
@@ -87,7 +87,7 @@
    ],
    "stage": "review",
    "pieces": 239,
-   "groups": 16,
+   "groups": 15,
    "floating": [],
    "floating_count": 0,
    "tiny_loose_under_1cm2": 0,
@@ -106,8 +106,8 @@
       "interior_headliner"
      ],
      "pieces": 1,
-     "area_cm2": 22231.5,
-     "gap_to_body_mm": 21.3
+     "area_cm2": 22206.1,
+     "gap_to_body_mm": 21.5
     },
     {
      "parts": [
@@ -131,7 +131,7 @@
      ],
      "pieces": 1,
      "area_cm2": 658.4,
-     "gap_to_body_mm": 17.1
+     "gap_to_body_mm": 17.0
     },
     {
      "parts": [
@@ -139,11 +139,11 @@
      ],
      "pieces": 1,
      "area_cm2": 658.4,
-     "gap_to_body_mm": 17.1
+     "gap_to_body_mm": 17.0
     }
    ],
    "warnings": [
-    "6 hidden group(s) (interior, chassis, engine) do not touch the body: interior_steering/interior_trim 30.3 mm, interior_headliner 21.3 mm, interior_seats 95.0 mm, interior_seats 65.8 mm, exhaust 17.1 mm"
+    "6 hidden group(s) (interior, chassis, engine) do not touch the body: interior_steering/interior_trim 30.3 mm, interior_headliner 21.5 mm, interior_seats 95.0 mm, interior_seats 65.8 mm, exhaust 17.0 mm"
    ],
    "rule": "every visible piece joins the body through touching pieces (gap <= 10 mm); wheels free; interior/chassis/engine gaps are warnings"
   },
@@ -158,11 +158,11 @@
    "regions": {
     "windshield": {
      "shade": 0.982,
-     "area_m2": 1.073
+     "area_m2": 1.062
     },
     "side": {
      "shade": 0.982,
-     "area_m2": 1.958
+     "area_m2": 1.969
     },
     "rear": {
      "shade": 0.982,
@@ -199,20 +199,20 @@
    "stage": "review",
    "rays": 300,
    "hits": {
-    "interior": 225,
-    "body (empty shell)": 11,
-    "nothing": 49,
+    "interior": 230,
+    "body (empty shell)": 10,
+    "nothing": 45,
     "other part": 15
    },
-   "interior_fraction": 0.75,
+   "interior_fraction": 0.767,
    "interior_parts_found": true,
    "seen_through_glass": {
-    "interior_trim": 83,
-    "interior_seats": 75,
-    "interior_floor": 66,
-    "trim_bright_reveal": 8,
-    "trim_surround_black": 7,
-    "interior_steering": 1
+    "interior_trim": 84,
+    "interior_seats": 77,
+    "interior_floor": 65,
+    "trim_surround_black": 11,
+    "interior_steering": 4,
+    "trim_bright_reveal": 4
    },
    "rule": "at least 25% of looks in through the glass land on an interior part (seats, dash, cabin, steering)"
   },
@@ -228,9 +228,9 @@
    "stage": "review",
    "textures": 0,
    "textured_materials": [],
-   "paint_edges": 94372,
-   "wrinkle_edges": 2038,
-   "wrinkle_fraction": 0.0216,
+   "paint_edges": 320607,
+   "wrinkle_edges": 3606,
+   "wrinkle_fraction": 0.0112,
    "rule": "no textures or photo pixels; at most 10% of paint edges fold more than 12 deg (scan wrinkles)"
   },
   {
@@ -311,28 +311,28 @@
     },
     {
      "part": "mirror_l",
-     "gap_mm": 3.5,
+     "gap_mm": 2.8,
      "seated_via": null,
      "sunk_fraction": 0.0,
      "ok": true
     },
     {
      "part": "mirror_l_glass",
-     "gap_mm": 41.4,
+     "gap_mm": 41.0,
      "seated_via": "mirror_l",
      "sunk_fraction": 0.0,
      "ok": true
     },
     {
      "part": "mirror_r",
-     "gap_mm": 3.5,
+     "gap_mm": 2.8,
      "seated_via": null,
      "sunk_fraction": 0.0,
      "ok": true
     },
     {
      "part": "mirror_r_glass",
-     "gap_mm": 42.0,
+     "gap_mm": 41.1,
      "seated_via": "mirror_r",
      "sunk_fraction": 0.0,
      "ok": true
@@ -460,9 +460,9 @@
     "R8"
    ],
    "stage": "game",
-   "master_tris": 164677,
+   "master_tris": 385691,
    "game_tris": null,
-   "why": "master is 164677 triangles and no game LOD was given (build it with --q)",
+   "why": "master is 385691 triangles and no game LOD was given (build it with --q)",
    "rule": "game file under 100000 triangles (the master may be larger if a game LOD exists)"
   },
   {
@@ -547,11 +547,11 @@
    ],
    "stage": "review",
    "why": "this type does not ask for crisp lines yet (recipe style.crisp_lines)",
-   "crease_left_m": 4.16,
-   "crease_right_m": 4.37,
+   "crease_left_m": 4.77,
+   "crease_right_m": 3.75,
    "crease_height_m": [
-    1.02,
-    1.02
+    1.04,
+    1.04
    ],
    "character": "Sedan: a crisp shoulder (belt) line from headlamp to tail lamp and sharp hood and trunk edges; not a soft pebble. Crease check off until the sedan base is rebuilt (the approved police car predates the rule)."
   },
@@ -611,7 +611,7 @@
      "at_m": [
       -0.79,
       -2.41,
-      0.84
+      0.85
      ],
      "face_cm2": 867,
      "depth_cm": 3.1,
@@ -632,7 +632,7 @@
      "at_m": [
       0.79,
       -2.41,
-      0.84
+      0.85
      ],
      "face_cm2": 867,
      "depth_cm": 3.1,
@@ -655,7 +655,7 @@
       2.4,
       0.67
      ],
-     "face_cm2": 289,
+     "face_cm2": 290,
      "depth_cm": 5.0,
      "materials": [
       "chrome_bright",
@@ -675,7 +675,7 @@
       2.4,
       0.67
      ],
-     "face_cm2": 289,
+     "face_cm2": 290,
      "depth_cm": 5.0,
      "materials": [
       "chrome_bright",
@@ -761,7 +761,7 @@
  "failed": [],
  "fixes": [],
  "warnings": [
-  "VG04 attached: 6 hidden group(s) (interior, chassis, engine) do not touch the body: interior_steering/interior_trim 30.3 mm, interior_headliner 21.3 mm, interior_seats 95.0 mm, interior_seats 65.8 mm, exhaust 17.1 mm",
+  "VG04 attached: 6 hidden group(s) (interior, chassis, engine) do not touch the body: interior_steering/interior_trim 30.3 mm, interior_headliner 21.5 mm, interior_seats 95.0 mm, interior_seats 65.8 mm, exhaust 17.0 mm",
   "VG13 game_lod: FAIL (blocks the game release only)"
  ],
  "checklist": [
@@ -829,7 +829,7 @@
    "question": "Game file under 100k triangles",
    "answer": "not yet (needed for the game only)",
    "because": [
-    "no game file under 100k triangles (master is 164677 triangles and no game LOD was given (build it with --q))"
+    "no game file under 100k triangles (master is 385691 triangles and no game LOD was given (build it with --q))"
    ]
   },
   {
@@ -838,11 +838,11 @@
    "because": []
   }
  ],
- "phone_views": "evidence/cruiser_g1/review_master/phone_views.jpg",
+ "phone_views": "../../../tmp/claude-0/hd/review_b6/phone_views.jpg",
  "size_m": [
   4.979,
   2.082,
   1.678
  ],
- "seconds": 39.6
+ "seconds": 47.8
 }

@@ -4,9 +4,9 @@
  "title": "Fifties Cruiser",
  "type": "sedan",
  "builder": {
-  "cmd": "python3 recon/cruiser/cruiser_g1.py {out}",
+  "cmd": "python3 recon/cruiser/cruiser_g1.py {out} --q=1.8 --qbody=2.5 --qring=2",
   "game_lod": "python3 recon/cruiser/cruiser_g1.py {out} --q=0.45 --qbody=0.5 --qring=1",
-  "_note": "Procedural Blender build v3 (2026-11-27): roof, windshield, rear window, hood and trunk heights measured off the game's AI-scan car at every 5 cm (v2 drifted into a fastback); same size, wheel centres and turquoise; notchback hardtop, hooded round headlamps over a full-width egg-crate grille, bullet bumper, dark rear-quarter flash, rear skirts, whitewalls, open windows over a trimmed interior."
+  "_note": "v4 (2026-11-28): library master at --q=1.8 --qbody=2.5 --qring=2 (~386k triangles, under the 400k library ceiling) for smoother curves; game file unchanged at the game_lod flags (<100k). Procedural Blender build v3 (2026-11-27): roof, windshield, rear window, hood and trunk heights measured off the game's AI-scan car at every 5 cm (v2 drifted into a fastback); same size, wheel centres and turquoise; notchback hardtop, hooded round headlamps over a full-width egg-crate grille, bullet bumper, dark rear-quarter flash, rear skirts, whitewalls, open windows over a trimmed interior."
  },
  "spec": {
   "_source": "The game's current file ccc_chevy.glb (cleaned AI scan, 2026-11-25): overall size and wheel centres; nose +y, up +z, metres",

@@ -169,9 +169,11 @@ def clean_mesh(o):
     bm.to_mesh(o.data); bm.free(); o.data.update()
 
 
-def bake_ao(fixed=None, samples=64):
+def bake_ao(fixed=None, samples=64, smooth=0):
     """ambient occlusion -> vertex colour (grey 0.38..1). fixed: {object name: shade} for parts laid on the paint
-    (glass, lamp lenses, trim): a bake would see them as shut in (hot rod v4 lesson), so they get a set shade."""
+    (glass, lamp lenses, trim): a bake would see them as shut in (hot rod v4 lesson), so they get a set shade.
+    smooth: neighbour-averaging passes over each baked mesh (cruiser hi-poly 2026-11-27: at ~400k triangles single noisy
+    dark vertices on long thin loft triangles showed as dark streaks on the doors)."""
     fixed = fixed or {}
     SC.render.engine = 'CYCLES'; SC.cycles.device = 'CPU'; SC.cycles.samples = samples
     meshes = [o for o in SC.objects if o.type == 'MESH']
@@ -188,6 +190,12 @@ def bake_ao(fixed=None, samples=64):
             bpy.ops.object.bake(type='AO', target='VERTEX_COLORS')
             ca.data.foreach_get('color', a); a = a.reshape(-1, 4)
             g = 0.38 + 0.62 * a[:, 0] ** 0.8
+            if smooth and len(o.data.edges):
+                E = np.zeros(len(o.data.edges) * 2, int); o.data.edges.foreach_get('vertices', E); E = E.reshape(-1, 2)
+                deg = np.bincount(E.ravel(), minlength=n).astype(float)
+                for _ in range(smooth):
+                    acc = np.bincount(E[:, 0], g[E[:, 1]], n) + np.bincount(E[:, 1], g[E[:, 0]], n)
+                    g = np.where(deg > 0, 0.5 * g + 0.5 * acc / np.maximum(deg, 1), g)
         else:
             a = a.reshape(-1, 4); g = np.full(len(a), shade)
         a[:, 0] = a[:, 1] = a[:, 2] = g; a[:, 3] = 1; ca.data.foreach_set('color', a.reshape(-1))
