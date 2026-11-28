@@ -179,7 +179,7 @@ try {
   res = await fetch(base + `/api/inbox/builds/result${K}&id=${id}&cost=0.07&scaled=1`, { method: 'POST', body: glb }); assert.equal(res.status, 200);
   d = await (await fetch(base + '/api/builds', { headers: { cookie } })).json();
   const done = d.builds.find(x => x.id === id);
-  assert.equal(done.status, 'succeeded'); assert.equal(done.cost, 0.07); assert.ok(done.size.applied); assert.equal(d.gpu.cap, 10);
+  assert.equal(done.status, 'succeeded'); assert.equal(done.cost, 0.07); assert.ok(done.size.applied); assert.equal(d.gpu.cap, 40);
   const m = Buffer.from(await (await fetch(base + done.model, { headers: { cookie } })).arrayBuffer()); assert.ok(m.equals(glb), 'model served for the Workbench');
   res = await fetch(base + '/api/builds/retry?id=' + id, { method: 'POST', headers: H }); assert.equal(res.status, 409, 'a finished build is not rerun');
   console.log('ok builder inbox: list, photos, status, result; model ready');
@@ -225,5 +225,11 @@ try {
   assert.equal(w.status, 'queued', JSON.stringify(w)); assert.equal(w.images.length, 4); assert.equal(w.refs.by, 'Gemini'); assert.match(w.step, /drawn by Gemini/); assert.deepEqual(w.views, ['front', 'left', 'back', 'right'], 'multi-view from the drawn views');
   d = await (await fetch(base + '/api/inbox/builds' + K)).json(); assert.ok(d.builds.some(x => x.id === wid && x.photos.length === 4), 'the builder gets the drawn views');
   console.log('ok build from words alone through the app');
+  // a builder run can queue a words build too (instruction only), and a match with no uploads is refused, never a paid words build
+  res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a Tyrannosaurus rex', faces: 300000 }) });
+  d = await res.json(); assert.equal(res.status, 200, JSON.stringify(d)); assert.equal(d.job.status, 'preparing'); assert.ok(d.job.from_words);
+  res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a moose', match: 'no-such-upload' }) });
+  assert.equal(res.status, 400);
+  console.log('ok builder-queued words build');
   console.log('PASS test-builds');
 } finally { srv.kill(); fakeGem.close(); }

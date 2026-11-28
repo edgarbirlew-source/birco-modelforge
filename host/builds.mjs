@@ -6,7 +6,7 @@
 //      shows on the Models page and opens in the Workbench). Status: queued.
 //   2. The GitHub workflow .github/workflows/app-builds.yml signs in to the app with its GitHub identity token,
 //      collects queued builds, and runs each on the owner-approved RunPod GPU (Hunyuan3D-2, textured, ~$0.05-0.40,
-//      inside the $10/month GPU cap). It reports progress (building) and posts the finished GLB back.
+//      inside the $40/month GPU cap). It reports progress (building) and posts the finished GLB back.
 //      If MF_GITHUB_TOKEN is set on the server the workflow is started at once; otherwise its hourly run picks it up.
 //   3. The result is saved as model.glb in the job: Models page "Made" list and /workbench/?model=job-<id>.
 import { randomBytes } from 'node:crypto';
@@ -24,7 +24,7 @@ const REPO = process.env.MF_GITHUB_REPO || 'edgarbirlew-source/birco-modelforge'
 const WORKFLOW = 'app-builds.yml';
 const MAX_PHOTOS = 16, PHOTO_SIDE = 1280, MAX_GLB = 80 * 1024 * 1024;
 const PHOTO = { '.jpg': 'jpg', '.jpeg': 'jpg', '.png': 'png', '.webp': 'webp' };
-export const GPU = { est: '0.05 to 0.40', cap: 10 }; // owner-approved RunPod GPU, $10/month cap (2026-11-03)
+export const GPU = { est: '0.05 to 0.40', cap: 40 }; // owner-approved RunPod GPU, $40/month cap (Edgar raised it from $10 on 2026-11-28)
 
 /* ---------- reading the instruction ---------- */
 const KIND_WORDS = {
@@ -382,7 +382,7 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
         for (const n of all.sort()) { if (n.endsWith('.meta.json') || n.endsWith('.part')) continue;
           let meta = {}; try { meta = JSON.parse(await readFile(join(UPLOAD_DIR, n + '.meta.json'), 'utf8')); } catch {}
           if ((meta.note || '').toLowerCase().includes(re) || n.toLowerCase().includes(re)) hits.push(n); }
-        names = hits; }
+        names = hits; if (!hits.length) return json(res, 400, { error: 'no upload matches ' + JSON.stringify(b.match) }); }
       const [code, out] = await createBuild({ instruction: b.instruction, uploads: names, faces: b.faces }); return json(res, code, out);
     }
     if (p === '/api/inbox/builds/status' && req.method === 'POST') {

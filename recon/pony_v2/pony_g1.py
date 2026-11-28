@@ -40,6 +40,7 @@ def tube(path, r, seg=12, cap=True):
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 OUT = [a for a in ARGS if a.endswith('.glb')][0]
 AO = '--noao' not in ARGS
+GAME = '--game' in ARGS          # a game file: fine shut lines at any detail level (Perceptifx PFX-M11, as coupe_g1)
 _qa = [a for a in ARGS if a.startswith('--q=')]
 Q = float(_qa[0][4:]) if _qa else 1.5          # full-detail master (Edgar 2026-11-27: more polygons for the curves and cuts)
 _qb = [a for a in ARGS if a.startswith('--qbody=')]
@@ -248,7 +249,10 @@ def hop(y):
 
 def cz(y):
     """crease height at station y (v6: rises by hopup dz over the rear quarter)"""
-    return S['crease_z'] + (S['hopup']['dz'] * hop(y) if S.get('hopup') else 0.0)
+    z = S['crease_z'] + (S['hopup']['dz'] * hop(y) if S.get('hopup') else 0.0)
+    CF = S.get('crease_front')     # v7 '69: the body line starts high at the fender tip and runs back slightly downward to the door
+    if CF: z += CF['dz'] * _ss5((y - CF['y0']) / (S['nose'] - CF['y0']))
+    return z
 
 
 def ghi(y):
@@ -287,7 +291,19 @@ def low(y, t):
     ww = np.where(s >= 0, w - wtop_y(y) * np.abs(s) ** 3, w - S['wbot'] * np.abs(s) ** 4)
     ww = ww + crease(zs, y) * crease_fade(y)
     n = np.where(s >= 0, NT, NB)
-    return ww * np.sign(c) * np.abs(c) ** (2 / n), zs
+    x = ww * np.sign(c) * np.abs(c) ** (2 / n)
+    return x, zs + fender_peak(x, y) * (s >= 0)
+
+
+def fender_peak(x, y):
+    """v7 '69 front: 'peaked front fender lines' (a raised ridge along each fender top, just outboard of the hood shut line)
+    and a 'vee'd' hood (a soft centre crown), from the cowl forward to the nose. C2 in y and smooth in x."""
+    FP = S.get('fender_peak')
+    if not FP: return 0.0
+    r = _ss5((y - (Y_WS0 + FP.get('y0', 0.05))) / FP.get('ramp', 0.40))
+    if r <= 0: return 0.0
+    ax = np.abs(np.asarray(x, float))
+    return r * (FP['h'] * np.exp(-((ax - FP['xp']) / FP['sx']) ** 2) + FP.get('vee', 0.0) * np.exp(-(ax / FP.get('vx', 0.18)) ** 2))
 
 
 def cut_t(y):
@@ -335,13 +351,14 @@ def crease_locked(lowp, nl, f=1.0):
     snapped-or-skipped crease point left a saw-tooth in the zebra). Where the crease fades out at the nose and tail (f -> 0)
     the points slide back to the plain spacing along the same curve, so the end caps get the usual even ring."""
     zr = cz(_CY[0]); z = lowp[:, 1]; x = lowp[:, 0]
-    iL = int(np.argmin(np.where(x < 0, np.abs(z - zr), 9.0))); iR = int(np.argmin(np.where(x > 0, np.abs(z - zr), 9.0)))
+    side = np.abs(x) > 0.8 * np.abs(x).max()                  # v7: only the body side can hold the crease (not the top near the cut)
+    iL = int(np.argmin(np.where((x < 0) & side, np.abs(z - zr), 9.0))); iR = int(np.argmin(np.where((x > 0) & side, np.abs(z - zr), 9.0)))
     if iL > iR: iL, iR = iR, iL
     iL = min(max(iL, 2), len(lowp) // 2 - 2); iR = max(min(iR, len(lowp) - 3), len(lowp) // 2 + 2)
     sg = np.diff(lowp, axis=0); sl = np.linalg.norm(sg, axis=1)
     cr = sg[:-1, 0] * sg[1:, 1] - sg[:-1, 1] * sg[1:, 0]
     ang = np.r_[0, np.abs(np.arctan2(cr, np.sum(sg[:-1] * sg[1:], axis=1)))]
-    L = np.r_[0, np.cumsum(sl + 0.30 * ang)]
+    L = np.r_[0, np.cumsum(sl + S.get('cl_angw', 0.30) * ang)]   # v7: 0.12 keeps more points on the flat side below the crease
     if 'n' not in _CL:
         n_ = nl - 1; a = max(3, int(round(n_ * L[iL] / L[-1]))); c = max(3, int(round(n_ * (L[-1] - L[iR]) / L[-1])))
         _CL['n'] = (a, n_ - a - c, c)
@@ -490,7 +507,7 @@ def build_body():
         xs_ = np.linspace(-xr + 0.02, xr - 0.02, 120)
         FEATURES.append(np.array([[x, S['nose'] + float(lean(S['nose'], zt_, x)), zt_] for x in xs_]))
         for sd in (1, -1):
-            for xx in (xr - B.get('xin', 0.13) * 0.3, xr - B.get('xin', 0.13) * 0.7):
+            for xx in [xr - B.get('xin', 0.13) * f_ for f_ in (0.2, 0.4, 0.55, 0.7, 0.85)]:
                 zs_ = np.linspace(B['zc'] - B.get('h0', 0) - B.get('rd', B.get('sd')), B['zc'] + B.get('h0', 0) + B.get('ru', B.get('su')), 60)
                 FEATURES.append(np.array([[sd * xx, S['nose'] + float(lean(S['nose'], z, sd * xx)), z] for z in zs_]))
     V, F = loft(rings, cap0=True, cap1=True)
@@ -738,7 +755,7 @@ def lid_lines(hx, y_in, y_edge, z_face, sgn, ev, off, r):
 
 
 def build_shut_lines():
-    lines = []; r, off = 0.0028, 0.0016
+    lines = []; r, off = (0.0015, 0.0004) if GAME else (0.0028, 0.0016)   # game files: finer, flatter lines (thick tubes read as white tear lines)
     ev = 2 if Q >= 0.8 else 4
     yf, yr = S['door_y']; zs = S['zsill']
     for s in (1, -1):
@@ -1418,6 +1435,28 @@ def scoop_flow(y0, y1, w, h, nx=56, ny=44):
     return (V, F), (Vm, Fm)
 
 
+def decal_text(text='BOSS\n429', y=0.86, z=0.58, size=0.075, off=0.0012):
+    """v7: the 'BOSS 429' decals on both front fenders (the car's only outside identification, per the published
+    descriptions); a flat text mesh laid on the fender skin, reading left to right from each side"""
+    cu = bpy.data.curves.new('decal_txt', 'FONT'); cu.body = text; cu.size = size; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
+    cu.space_line = 0.95; cu.extrude = 0.0004; cu.resolution_u = 6
+    ob = bpy.data.objects.new('decal_txt', cu); bpy.context.scene.collection.objects.link(ob)
+    dg = bpy.context.evaluated_depsgraph_get(); me = ob.evaluated_get(dg).to_mesh()
+    import bmesh as _b
+    bm = _b.new(); bm.from_mesh(me); _b.ops.triangulate(bm, faces=bm.faces[:]); bm.to_mesh(me); bm.free()
+    TV = np.array([v.co[:] for v in me.vertices]); TF = [tuple(p.vertices) for p in me.polygons]
+    ob.evaluated_get(dg).to_mesh_clear(); bpy.data.objects.remove(ob); bpy.data.curves.remove(cu)
+    out = []
+    for sd in (1, -1):
+        V = []
+        for u, v, w in TV:
+            q, n = hit((3.0 * sd, y + sd * u, z + v), (-sd, 0, 0))
+            V.append(q + n * (off + w + 0.0004))
+        F = TF if sd > 0 else [tuple(reversed(f)) for f in TF]
+        out.append((np.array(V), F))
+    return merge(*out)
+
+
 def hood_boss429():
     """the Boss 429 hood scoop: a big low flat scoop on the front half of the hood, open mouth facing forward; the '69
     SportsRoof dummy scoops on the rear quarters behind the doors; black chin spoiler"""
@@ -1428,6 +1467,7 @@ def hood_boss429():
     sc, mo = quarter_scoops(y=-1.02, z=0.815, L=0.20, H=0.070, out_=0.028)
     out = {'hood_scoop': (hs, 'paint_body'), 'hood_scoop_mouths': (hm, 'mech_scoop_black'),
            'side_scoops': (sc, 'paint_body'), 'side_scoop_mouths': (mo, 'mech_scoop_black')}
+    if S.get('decal_boss'): out['decal_boss429'] = (decal_text(**S['decal_boss']), 'paint_livery_white')
     if S.get('ducktail_h'): out['spoiler_ducktail'] = (ducktail(S['ducktail_h'], S['tail'] + S.get('ducktail_len', 0.14)), 'paint_body')
     return out
 
@@ -1683,6 +1723,8 @@ def split_panels(o):
         elif Y_BL0 - 0.02 < y < Y_WS0 + 0.02 and z > float(ZT(min(y, S['nose']))) + 0.004 and hc(y) > 0.003: L = 'roof'
         elif (n[2] < -0.5 and z < S['zsill'] + 0.06) or (z < S['zsill'] + 0.02 and abs(x) < float(HW(y)) - 0.12): L = 'floor_pan'
         elif y > S['nose'] - 0.004 or (n[1] > 0.55 and y > S['nose'] - 0.30): L = 'nose_panel'
+        elif S.get('fender_peak') and y > S['nose'] - 0.16 and y > S['nose'] + float(lean(S['nose'], z, x)) - 0.006:
+            L = 'nose_panel'                       # v7: the face set back under the brow (its pocket walls lean sideways)
         elif y < S['tail'] + 0.004 or (n[1] < -0.55 and y < S['tail'] + 0.30): L = 'tail_panel'
         elif abs(x) < hx - 1e-4 and y > hy0 + 1e-4 and n[2] > 0.3: L = 'hood'
         elif abs(x) < hx - 1e-4 and y > Y_WS0 - 0.03 and n[2] > 0.3: L = 'cowl'
@@ -1779,6 +1821,7 @@ mat('carbon_gloss', (48, 48, 52), 0.4, 0.22)
 mat('mech_diffuser_carbon', (46, 46, 50), 0.4, 0.3)          # rear diffuser: aero hardware under the tail, not a body panel                  # carbon splitter, skirts, wings
 mat('lamp_drl', (240, 246, 255), 0.0, 0.2, emit=(235, 242, 255), estr=1.2)
 mat('paint_livery_black', (46, 46, 48), 0.0, 0.78)                # matte black hood panel and side stripe
+mat('paint_livery_white', (232, 232, 228), 0.0, 0.45)                # v7: the white 'BOSS 429' fender decals
 mat('lamp_reflector_satin', (150, 154, 160), 1.0, 0.24)     # headlamp bowls: satin, so they read as metal and not a white disc
 mat('lamp_projector_lens', (44, 46, 52), 0.1, 0.04)
 KIT_MAT = {'lamp_head_bezel': 'chrome_bright', 'lamp_head_bucket': 'chrome_bright', 'lamp_head_reflector_satin': 'lamp_reflector_satin',

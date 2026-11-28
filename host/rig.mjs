@@ -208,7 +208,7 @@ function quadSkeleton(doc, P, box, flip) {
   let rear = runs[0], frontRun = runs[runs.length - 1];
   if (runs.length > 2) { let gi = 0, gw = -1; for (let i = 0; i + 1 < runs.length; i++) { const g = runs[i + 1][0] - runs[i][1]; if (g > gw) { gw = g; gi = i; } }
     rear = [runs[0][0], runs[gi][1]]; frontRun = [runs[gi + 1][0], runs[runs.length - 1][1]]; }
-  if (runs.length === 1) { const [a, b] = runs[0]; if (b - a < 6) return { refuse: 'I found only one pair of legs, so this does not look like a four-legged animal.' }; rear = [a, a + Math.floor((b - a) * .3)]; frontRun = [b - Math.floor((b - a) * .3), b]; notes.push('The front and back legs overlap from the side, so the leg split is estimated.'); }
+  if (runs.length === 1) { const [a, b] = runs[0]; if (b - a < 6) return bipedSkeleton(fr, P, H, facing, notes, runs[0], { A, Y, Fz, n, f0, f1, L, rc, NB, low }); rear = [a, a + Math.floor((b - a) * .3)]; frontRun = [b - Math.floor((b - a) * .3), b]; notes.push('The front and back legs overlap from the side, so the leg split is estimated.'); }
   const binF = b => f0 + (b + .5) / NB * L;
   const between = []; for (let b = rear[1] + 1; b < frontRun[0]; b++) if (low[b] != null) between.push(low[b]);
   const belly = between.length ? pct(between, .5) : .45 * H;
@@ -260,6 +260,80 @@ function quadSkeleton(doc, P, box, flip) {
   const regionOf = p => ({ a: dot(sub(p, fr.c), fr.L), y: dot(sub(p, fr.c), fr.U), f: dot(sub(p, fr.c), fr.F) });
   return { kind: 'quadruped', fr, H, L, J, bones, parent, seg, region, regionOf, P, notes, facing, rc, belly, zone, rumpF, tail: !!J.tail1,
     extra: { length_m: +L.toFixed(3), belly: +(belly / H).toFixed(3) } };
+}
+
+/* Two-legged animal with a level body (T-rex, raptor, big birds walking): one pair of legs under the hips, the body
+   reaching forward to the neck and head and back into the tail. Same bone names as the four-legged rig, back legs only. */
+function bipedSkeleton(fr, P, H, facing, notes, run, d) {
+  const { A, Y, Fz, n, f0, f1, L, rc, NB, low } = d, binF = b => f0 + (b + .5) / NB * L;
+  if (L < 1.1 * H) return { refuse: 'I found one pair of legs and the body is not long and level, so this looks like an animal standing upright. Upright animals are not supported yet.' };
+  const zR = [binF(run[0]) - .03 * L, binF(run[1]) + .03 * L], fR = (zR[0] + zR[1]) / 2;
+  // belly: the lowest body point just in front of and behind the legs
+  const near = []; for (let b = 0; b < NB; b++) { const f = binF(b); if (low[b] != null && Math.abs(f - fR) > .08 * L && Math.abs(f - fR) < .22 * L) near.push(low[b]); }
+  const belly = near.length ? Math.min(.75 * H, pct(near, .5)) : .5 * H;
+  const region = new Int8Array(n);
+  for (let i = 0; i < n; i++) if (Y[i] < belly + .03 * H && Fz[i] >= zR[0] - .05 * L && Fz[i] <= zR[1] + .05 * L) region[i] = A[i] >= rc ? 3 : 4;
+  const P3 = i => toW(fr, A[i], Y[i], Fz[i]), J = {}, cen = ix => [0, 1, 2].map(c => mean(ix.map(i => P3(i)[c])));
+  const midY = (lo, hi) => { const ix = []; for (let i = 0; i < n; i++) if (Fz[i] >= lo && Fz[i] < hi && Y[i] > belly) ix.push(Y[i]); return ix.length ? (belly + pct(ix, .95)) / 2 : (belly + H) / 2; };
+  const ahead = f1 - fR, fC = fR + .38 * ahead, fN = fR + .62 * ahead;
+  J.hips = toW(fr, rc, midY(fR - .04 * L, fR + .04 * L), fR);
+  J.chest = toW(fr, rc, midY(fC - .03 * L, fC + .03 * L), fC);
+  J.neck = toW(fr, rc, midY(fN - .03 * L, fN + .03 * L), fN);
+  const tip = []; for (let i = 0; i < n; i++) if (Fz[i] > f1 - .08 * L) tip.push(i);
+  const headC = tip.length > 10 ? cen(tip) : toW(fr, rc, .8 * H, f1 - .04 * L);
+  J.head = lerp(J.neck, headC, .55); J._nose = toW(fr, dot(sub(headC, fr.c), fr.L), dot(sub(headC, fr.c), fr.U), f1);
+  for (let i = 0; i < n; i++) if (!region[i] && Fz[i] > fN - .03 * L) region[i] = 5;
+  const rumpF = zR[0] - .02 * L, tailLen = rumpF - f0;
+  if (tailLen > .08 * L) {
+    const end = []; for (let i = 0; i < n; i++) if (Fz[i] < f0 + .03 * L) end.push(i);
+    J.tail1 = toW(fr, rc, midY(rumpF - .03 * L, rumpF + .03 * L), rumpF);
+    const tailTip = end.length > 4 ? cen(end) : toW(fr, rc, belly, f0);
+    J.tail2 = lerp(J.tail1, tailTip, .45); J.tail3 = lerp(J.tail1, tailTip, .75); J._tailtip = tailTip;
+    for (let i = 0; i < n; i++) if (!region[i] && Fz[i] < rumpF - .02 * L) region[i] = 6;
+  }
+  for (const [k, rg] of [['RL', 3], ['RR', 4]]) {
+    const leg = []; for (let i = 0; i < n; i++) if (region[i] === rg) leg.push(i);
+    if (leg.length < 20) return { refuse: `I could not find the ${k === 'RL' ? 'left' : 'right'} leg.` };
+    const at = (lo, hi) => { const ix = leg.filter(i => Y[i] >= lo && Y[i] < hi); return ix.length > 6 ? cen(ix) : null; };
+    const up = at(belly - .08 * H, belly + .02 * H) || cen(leg), ua = dot(sub(up, fr.c), fr.L), uf = dot(sub(up, fr.c), fr.F), by = dot(sub(J.hips, fr.c), fr.U);
+    J['leg' + k] = toW(fr, rc + (ua - rc) * .8, (belly + by) / 2, uf);
+    const kneeY = belly * .52, ankY = belly * .16;
+    J['leg' + k + '_knee'] = at(kneeY - .03 * H, kneeY + .03 * H) || toW(fr, ua, kneeY, uf);
+    J['leg' + k + '_ankle'] = at(ankY - .02 * H, ankY + .02 * H) || toW(fr, ua, ankY, uf);
+    const foot = leg.filter(i => Y[i] < ankY);
+    J['_toe' + k] = foot.length ? toW(fr, mean(foot.map(i => A[i])), 0, pct(foot.map(i => Fz[i]), .95)) : toW(fr, ua, 0, uf + .04 * L);
+  }
+  const tails = J.tail1 ? ['tail1', 'tail2', 'tail3'] : [], legs = ['RL', 'RR'];
+  const bones = ['hips', 'chest', 'neck', 'head', ...tails, ...legs.flatMap(k => ['leg' + k, 'leg' + k + '_knee', 'leg' + k + '_ankle'])];
+  const parent = { chest: 'hips', neck: 'chest', head: 'neck', tail1: 'hips', tail2: 'tail1', tail3: 'tail2' };
+  for (const k of legs) Object.assign(parent, { ['leg' + k]: 'hips', ['leg' + k + '_knee']: 'leg' + k, ['leg' + k + '_ankle']: 'leg' + k + '_knee' });
+  const seg = { hips: ['hips', 'chest'], chest: ['chest', 'neck'], neck: ['neck', 'head'], head: ['head', '_nose'], ...(J.tail1 ? { tail1: ['tail1', 'tail2'], tail2: ['tail2', 'tail3'], tail3: ['tail3', '_tailtip'] } : {}) };
+  for (const k of legs) Object.assign(seg, { ['leg' + k]: ['leg' + k, 'leg' + k + '_knee'], ['leg' + k + '_knee']: ['leg' + k + '_knee', 'leg' + k + '_ankle'], ['leg' + k + '_ankle']: ['leg' + k + '_ankle', '_toe' + k] });
+  const regionOf = p => ({ a: dot(sub(p, fr.c), fr.L), y: dot(sub(p, fr.c), fr.U), f: dot(sub(p, fr.c), fr.F) });
+  return { kind: 'biped', fr, H, L, J, bones, parent, seg, region, regionOf, P, notes, facing, rc, belly, zone: { F: [Infinity, Infinity], R: zR }, rumpF, tail: !!J.tail1,
+    extra: { length_m: +L.toFixed(3), belly: +(belly / H).toFixed(3), legs: 2 } };
+}
+
+/* walk on two legs: hips bob, body and tail counter-swing, head stays steady */
+function bipedClips(sk) {
+  const { fr, H, J } = sk, Lt = fr.L, U = fr.U;
+  const body = (G, pitch = 0, roll = 0, yaw = 0) => { G.hips = qmul(qaa(U, yaw), qmul(qaa(fr.F, roll), qaa(Lt, pitch))); G.chest = qmul(G.hips, qaa(Lt, pitch * -.3)); };
+  const neck = (G, nod, turn) => { G.neck = qmul(G.chest, qmul(qaa(U, turn * .5), qaa(Lt, nod * .5))); G.head = qmul(G.neck, qmul(qaa(U, turn * .5), qaa(Lt, nod * .5))); };
+  const tail = (G, sway, lift) => { if (!sk.tail) return; G.tail1 = qmul(G.hips, qmul(qaa(U, sway), qaa(Lt, lift))); G.tail2 = qmul(G.tail1, qmul(qaa(U, sway * 1.2), qaa(Lt, lift * .6))); G.tail3 = qmul(G.tail2, qmul(qaa(U, sway * 1.4), qaa(Lt, lift * .4))); };
+  const leg = (G, k, top, mid, low) => { G['leg' + k] = qmul(G.hips, qaa(Lt, top)); G['leg' + k + '_knee'] = qmul(G['leg' + k], qaa(Lt, -mid)); G['leg' + k + '_ankle'] = qmul(G['leg' + k + '_knee'], qaa(Lt, low)); };
+  const stride = (G, t, swing, lift) => { for (const [k, ph] of [['RL', 0], ['RR', .5]]) { const u = 2 * Math.PI * (t + ph), s = Math.sin(u), up = Math.max(0, Math.cos(u)) ** 1.3; leg(G, k, -swing * s, lift * up, .7 * lift * up); } };
+  const legLen = len(sub(J.legRL, J.legRL_ankle));
+  return {
+    Idle: [3, t => { const s = Math.sin(2 * Math.PI * t), G = {}; body(G, .8 * s); neck(G, 4 * s, 12 * Math.sin(2 * Math.PI * t + 1)); tail(G, 8 * s, 0); for (const k of ['RL', 'RR']) leg(G, k, 0, 0, 0); return { G, plant: true, off: mulS(U, .004 * H * s) }; }],
+    Walk: [1.4, t => { const G = {}, s = Math.sin(2 * Math.PI * t); body(G, 0, 3 * s, 4 * s); neck(G, 3 * Math.sin(4 * Math.PI * t), -6 * s); tail(G, -10 * s, 0);
+      stride(G, t, 22, 38); return { G, plant: true, off: mulS(U, -.012 * H * Math.cos(4 * Math.PI * t)) }; }],
+    Run: [.75, t => { const G = {}, s = Math.sin(2 * Math.PI * t); body(G, 6 + 3 * Math.sin(4 * Math.PI * t), 2 * s, 3 * s); neck(G, -10, -4 * s); tail(G, -8 * s, -6);
+      stride(G, t, 38, 70); return { G, plant: true, lift: .05 * H * Math.max(0, Math.sin(4 * Math.PI * t)) }; }],
+    Sit: [3, t => { const s = Math.sin(2 * Math.PI * t), G = {}; body(G, -6); neck(G, 14 + 2 * s, 10 * Math.sin(2 * Math.PI * t + 1)); tail(G, 3 * s, 8);
+      for (const k of ['RL', 'RR']) leg(G, k, -55, 125, 75); return { G, plant: true }; }],
+    Lay: [3, t => { const s = Math.sin(2 * Math.PI * t), G = {}; body(G, 0); neck(G, 6 + s, 8 * Math.sin(2 * Math.PI * t + 1)); tail(G, 5 * s, 6);
+      for (const k of ['RL', 'RR']) leg(G, k, -70, 150, 85); return { G, plant: false, off: mulS(U, -sk.belly * .9) }; }],
+  };
 }
 
 /* ---------- skin weights ---------- */
@@ -384,7 +458,7 @@ function frameOut(sk, fn, t) {
   const r = fn(t), G = r.G; for (const b of sk.bones) if (!G[b]) { const p = sk.parent[b]; G[b] = p ? G[p] || Q0 : Q0; }
   // fill parents first so children default to their parent's turn
   let off = r.off || [0, 0, 0];
-  const feet = sk.kind === 'humanoid' ? ['foot.L', 'foot.R'] : (r.plant === 'front' ? ['legFL_ankle', 'legFR_ankle'] : LEGS.map(k => 'leg' + k + '_ankle'));
+  const feet = sk.kind === 'humanoid' ? ['foot.L', 'foot.R'] : sk.kind === 'biped' ? ['legRL_ankle', 'legRR_ankle'] : (r.plant === 'front' ? ['legFL_ankle', 'legFR_ankle'] : LEGS.map(k => 'leg' + k + '_ankle'));
   if (r.plant) { const W = fk(sk, G, [0, 0, 0]), lowest = Math.min(...feet.map(f => dot(sub(W[f], sk.fr.c), sk.fr.U))), rest = Math.min(...feet.map(f => dot(sub(sk.J[f], sk.fr.c), sk.fr.U))); off = add(off, mulS(sk.fr.U, rest - lowest)); }
   if (r.lift) off = add(off, mulS(sk.fr.U, r.lift));
   if (r.seat) off = add(off, mulS(sk.fr.F, -.15 * r.seat));
@@ -585,7 +659,7 @@ export async function rigModel(bytes, { kind = '', title = '', flip = false } = 
   }
   const sk = type === 'humanoid' ? humanSkeleton(doc, P, box, flip) : quadSkeleton(doc, P, box, flip);
   if (sk.refuse) return out({ type, notDone: [{ step: 'Rig it', text: 'Rig it', reason: sk.refuse + ' Nothing was changed.' }] });
-  const clips = sk.kind === 'humanoid' ? humanClips(sk) : quadClips(sk);
+  const clips = sk.kind === 'humanoid' ? humanClips(sk) : sk.kind === 'biped' ? bipedClips(sk) : quadClips(sk);
   const { worst, verts } = writeSkinned(doc, sk, clips);
   prune(json);
   json.asset = { ...(json.asset || {}), version: '2.0' };
@@ -593,13 +667,13 @@ export async function rigModel(bytes, { kind = '', title = '', flip = false } = 
   const b2 = writeGLB(doc), re = await readGLB(b2);
   const reClips = (re.json.animations || []).map(a => a.name), reJoints = re.json.skins?.[0]?.joints?.length || 0;
   const checks = [
-    { name: 'Skeleton built', pass: reJoints === sk.bones.length, detail: `${reJoints} bones (${sk.kind === 'humanoid' ? 'person' : 'four-legged'}), facing ${sk.facing}` },
+    { name: 'Skeleton built', pass: reJoints === sk.bones.length, detail: `${reJoints} bones (${sk.kind === 'humanoid' ? 'person' : sk.kind === 'biped' ? 'two-legged animal' : 'four-legged'}), facing ${sk.facing}` },
     { name: 'Every point follows the skeleton', pass: worst < 1e-5, detail: `${verts.toLocaleString('en-US')} points, weights add up to 1` },
     { name: 'Shape at rest is unchanged', pass: sameBox(before, boxOf(allPoints(re, 120000, true))), detail: 'size and position before and after' },
     { name: 'Reopens with its moves', pass: reClips.length === Object.keys(clips).length && re.json.skins?.length === 1, detail: reClips.join(', ') },
     ...sk.notes.map(t => ({ name: 'Note', pass: null, detail: t }))];
   return { changed: true, bytes: b2, sha256: sha(b2), type: sk.kind, clips: Object.keys(clips), bones: sk.bones, facing: sk.facing,
-    done: [{ step: 'Rig it', target: sk.kind === 'humanoid' ? 'person' : 'four-legged animal', result: `${sk.bones.length}-bone skeleton and moves: ${Object.keys(clips).join(', ')}. Front found ${sk.facing}.` }],
+    done: [{ step: 'Rig it', target: sk.kind === 'humanoid' ? 'person' : sk.kind === 'biped' ? 'two-legged animal' : 'four-legged animal', result: `${sk.bones.length}-bone skeleton and moves: ${Object.keys(clips).join(', ')}. Front found ${sk.facing}.` }],
     notDone: [], checks, seconds: (Date.now() - t0) / 1000 };
 }
 function sameBox(a, b) { const tol = 1e-3 * Math.max(...a.size); return [0, 1, 2].every(c => Math.abs(a.mn[c] - b.mn[c]) < tol && Math.abs(a.mx[c] - b.mx[c]) < tol); }
