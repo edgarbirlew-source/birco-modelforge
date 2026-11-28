@@ -185,6 +185,9 @@ async function split() {
     }
   }
   for (const b of todo) {
+    // Animals and people stay one skin so Rig it can bend them; the split found 94% one body on a Triceratops and took 23
+    // minutes of runner time per build, which held up the next builds in the queue. Only named via MF_SPLIT are split anyway.
+    if (['creature', 'character'].includes(b.kind) && !String(process.env.MF_SPLIT || '').split(',').includes(b.id)) { console.log(b.id, `not split (${b.kind}: kept as one skin for Rig it)`); continue; }
     const out = join(WORK, `parts_${b.id}.glb`), rep = join(WORK, `parts_${b.id}.json`), prev = join(WORK, `parts_${b.id}.jpg`);
     const spec = await specFor(`${b.name} ${b.instruction}`), kind = b.kind === 'vehicle' || /\b(car|truck|mustang|pickup|van|bus|sedan|coupe|jeep)\b/i.test(`${b.name} ${b.instruction}`) ? 'vehicle' : 'object';
     try {

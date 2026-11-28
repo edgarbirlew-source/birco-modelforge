@@ -36,7 +36,7 @@ IN = 0.0254
 WB = 95.0 * IN; TF, TR = 57.5 * IN, 58.5 * IN
 SPEC = dict(
     name='endurance_racer',
-    nose=2.170, tail=-2.008,                       # 4.178 m = 164.5 in; front overhang 0.96, rear 0.80
+    nose=2.125, tail=-2.008,                       # overall 4.18 m = 164.5 in with the round nose cap (+5 cm) and exhaust tips
     wheel_front=(TF / 2, WB / 2, 0.320), wheel_rear=(TR / 2, -WB / 2, 0.340),
     tyre_front=(0.320, 0.215), tyre_rear=(0.340, 0.265), rim_d=15 * IN,
     arch_front=0.362, arch_rear=0.382,
@@ -50,7 +50,7 @@ SPEC = dict(
         (0.40, 0.848), (0.0, 0.850), (-0.40, 0.862), (-0.80, 0.880), (-1.20, 0.889), (-1.60, 0.887), (-1.90, 0.878),
         (-2.03, 0.868)],
     # fender crowns above the section top (front fenders over the hood valley, rear haunches over the deck)
-    FB=[(2.19, 0.04), (2.12, 0.095), (2.00, 0.135), (1.70, 0.158), (1.40, 0.162), (1.10, 0.145), (0.90, 0.100), (0.70, 0.040),
+    FB=[(2.19, 0.05), (2.12, 0.120), (2.00, 0.175), (1.70, 0.215), (1.40, 0.222), (1.10, 0.200), (0.90, 0.130), (0.70, 0.050),
         (0.50, 0.0), (-0.30, 0.0), (-0.55, 0.040), (-0.85, 0.105), (-1.20, 0.135), (-1.60, 0.130), (-1.90, 0.110), (-2.03, 0.095)],
     UC=[(2.2, 0.70), (0.5, 0.74), (-0.5, 0.80), (-2.1, 0.80)],      # crown position across the half width
     # greenhouse height above its base: raked wrap windshield, short roof, fastback down to the engine deck
@@ -60,6 +60,8 @@ SPEC = dict(
     gh_inset=0.13, tumble=0.34, roof_full=0.352,
     NT=3.6, NB=4.5, ZC=0.42,
     door=(0.80, -0.47),
+    exhaust_in=0.205,                # tips stand 2 cm proud of the Kamm tail
+    side_glass_end=-0.50,            # door glass only, black pillar at the door's rear edge, body-colour sail panel behind (game look)
     paint=(118, 186, 226),           # powder blue (paint shop recolours it)
     orange=(244, 123, 32),           # stripe and chin: livery (the colour pickers leave *livery* alone)
     number='6',
@@ -115,7 +117,7 @@ mat('mech_mesh', (60, 62, 66), 0.6, 0.45)
 mat('chrome', (235, 237, 240), 1.0, 0.1)
 mat('polished_alu', (220, 222, 226), 1.0, 0.18)
 mat('rubber_tyre', (42, 42, 43), 0.0, 0.88)
-mat('wheel_centre_orange', (200, 78, 30), 0.35, 0.35)
+mat('wheel_centre_mag', (92, 94, 100), 0.6, 0.38)          # cast magnesium grey, as the game's Endurance Racer
 mat('wheel_well_satin', (42, 42, 43), 0.0, 0.75)
 mat('chassis_mech', (44, 44, 46), 0.2, 0.55)
 mat('interior_black', (44, 44, 46), 0.0, 0.8)
@@ -275,13 +277,14 @@ def y_where_h(h, front=True):
 def build_glass():
     """black surround and glass laid on the skin: wrap windshield, door glass, rear quarter glass, small rear window"""
     trim, glass = [], []
-    yA = y_where_h(0.12, True); yC = max(y_where_h(0.12, False), -0.98)
+    yA = y_where_h(0.12, True); yC = max(y_where_h(0.12, False), S.get('side_glass_end', -0.98))
     d0, d1 = S['door']
     nr = max(8, int(36 * Q)); nc = max(6, int(12 * Q))
     for side in (1, -1):
         trim.append(laid(side_glass_grid(yA + 0.02, yC - 0.02, 0.04, 0.95, max(nr, 30), max(nc, 18), side), 0.0025, OUT_SIDE))   # fine grid: the frame left after the cut keeps its corners
         glass.append(laid(side_glass_grid(yA - 0.01, d1 + 0.03, 0.09, 0.90, nr, nc, side), 0.0045, OUT_SIDE))
-        glass.append(laid(side_glass_grid(d1 - 0.05, yC + 0.03, 0.12, 0.86, max(6, nr // 3), nc, side), 0.0045, OUT_SIDE))
+        if yC < d1 - 0.12:                                   # rear quarter glass only when the opening runs past the door
+            glass.append(laid(side_glass_grid(d1 - 0.05, yC + 0.03, 0.12, 0.86, max(6, nr // 3), nc, side), 0.0045, OUT_SIDE))
     yt = y_where_h(S['roof_full'] - 0.03, True); yb = y_where_h(0.010, True)
     trim.append(laid(cap_grid(yt + 0.03, yb - 0.005, 0.040, int(40 * Q), int(36 * Q)), 0.0025, OUT_UP))
     glass.append(laid(cap_grid(yt, yb + 0.02, 0.070, int(40 * Q), int(36 * Q)), 0.0045, OUT_UP))
@@ -357,13 +360,16 @@ def build_shut_lines(yA, yC):
             zt = upper(y, 60, 60)['wall'][0, 1] + 0.012
             lines.append(surf_line([(X, y, z) for z in np.linspace(zt, zsill, 50)], d, off, r))
         lines.append(surf_line([(X, y, zsill) for y in np.linspace(d0, d1, 90)], d, off, r))     # door bottom
+        if yA + 0.03 < d0 - 0.02:              # door front ahead of the side glass: run the line back along the belt to the surround
+            ys_ = np.linspace(d0, yA + 0.03, 40)
+            lines.append(surf_line([(X, y, upper(y, 60, 60)['wall'][0, 1] + 0.012) for y in ys_], d, off, r))
         # the door is cut into the roof: a line along the roof from the windshield surround to the rear, joined to the
         # side surround at both ends (the GT40's signature roof doors)
         xr = lambda y: upper(y, 40, 600)['cap'][0, 0] * 0.70
         ys = np.linspace(yA + 0.04, d1, 70)
         lines.append(surf_line([(s * xr(y), y, 3.0) for y in ys], (0, 0, -1), off, r))
         for y in (d1,):
-            lines.append(surf_line([(s * x, y, 3.0) for x in np.linspace(xr(y), xr(y) / 0.70 * 0.98, 14)], (0, 0, -1), off, r))
+            lines.append(surf_line([(s * x, y, 3.0) for x in np.linspace(xr(y), xr(y) / 0.70 * 1.0, 14)], (0, 0, -1), off, r))
     # front clam: across the cowl in front of the windshield, the two door-front lines close it at the sides
     yc = Y_WS0 + 0.035
     hw = float(HW(yc)) - 0.02
@@ -520,12 +526,12 @@ def build_rear():
     us = np.linspace(-W_ / 2, W_ / 2, int(30 * Q) + 10)[::-1]; vs = np.linspace(Z_ - H_ / 2, Z_ + H_ / 2, int(8 * Q) + 7)
     CUTTERS.append(recess('tail_grille', 'tail_grille_surround', f, us, vs, (0, 1, 0), 0.065, np.array([0, -1.0, 0]), out))
     p, n = hit((0.0, -4.0, Z_), (0, 1, 0))
-    bars = [rbox((0, p[1] + 0.05, z), (W_ - 0.04, 0.006, 0.005), 0.001, 1) for z in np.linspace(Z_ - H_ / 2 + 0.015, Z_ + H_ / 2 - 0.015, 8)]
+    bars = [rbox((0, p[1] + 0.058, z), (W_ - 0.04, 0.026, 0.005), 0.001, 1) for z in np.linspace(Z_ - H_ / 2 + 0.026, Z_ + H_ / 2 - 0.020, 8)]
     out.setdefault('tail_grille_bars', []).append(merge(*bars))
     ex = []
     for x in (-0.13, -0.045, 0.045, 0.13):
         V, F = lathe([(0.0, 0.0), (0.030, 0.0), (0.030, 0.22), (0.027, 0.225), (0.024, 0.22), (0.024, 0.01), (0.0, 0.01)], 18)
-        ex.append((xf(V, rotm('Z', math.pi), (x, yT + 0.18, 0.30)), F))
+        ex.append((xf(V, rotm('Z', math.pi), (x, yT + S.get('exhaust_in', 0.18), 0.30)), F))
     out['exhaust'] = [merge(*ex)]
     return out
 
@@ -1089,7 +1095,7 @@ if KIT == 'gt40':
     for k, vfs in list(build_front().items()) + list(build_rear().items()) + list(build_scoops().items()):
         add(k, merge(*vfs), KIT_MAT[k], body, sharp=40 if 'grille' in k else None)
     n_cut = sum(cut_under(shell, D, 0.09) for D in CUTTERS)
-    print('POCKETS', n_cut)
+    print('POCKETS', n_cut, 'islands', G.drop_loose(shell, min_faces=40))      # slivers the pocket cut leaves (Kamm tail strip)
     o_, n_ = build_stripe(); add('livery_stripe', o_, 'paint_livery_orange', body); add('livery_pinstripe', n_, 'paint_livery_navy', body)
     o_, n_ = build_chin(); ch_o = add('livery_chin', o_, 'paint_livery_orange', body); add('livery_chin_pinstripe', n_, 'paint_livery_navy', body)
     for D in CUTTERS: cut_under(ch_o, D, 0.09)          # the chin paint stops at the openings
@@ -1134,7 +1140,7 @@ tb, st, ds, al = build_interior()
 add('interior_tub', tb, 'interior_black', cab); add('seat_buckets', st, 'interior_seat', cab)
 add('dash', ds, 'interior_black', cab); add('interior_steering', al, 'interior_alu', cab)
 
-WMATS = ['rubber_tyre', 'polished_alu', 'wheel_centre_orange', 'polished_alu', 'chrome', 'wheel_well_satin'] if KIT == 'gt40' else \
+WMATS = ['rubber_tyre', 'polished_alu', 'wheel_centre_mag', 'polished_alu', 'chrome', 'wheel_well_satin'] if KIT == 'gt40' else \
         ['rubber_tyre', 'wheel_black_satin', 'wheel_black_satin', 'wheel_black_satin', 'chrome', 'brake_disc']
 for nm, (x, y, z), side, (R, W) in (('wheel_front_l', S['wheel_front'], -1, S['tyre_front']), ('wheel_front_r', S['wheel_front'], 1, S['tyre_front']),
                                     ('wheel_rear_l', S['wheel_rear'], -1, S['tyre_rear']), ('wheel_rear_r', S['wheel_rear'], 1, S['tyre_rear'])):

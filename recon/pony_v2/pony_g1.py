@@ -119,26 +119,27 @@ SPECS['widebody'] = dict(
     wheel_front=(0.850, 1.475, 0.360), wheel_rear=(0.870, -1.245, 0.360), tyre_r=0.360, tyre_w=0.296, tyre_w_rear=0.330, rim_r=0.252,
     arch_r=0.415, arch_up=0.02,
     # modern pony: short nose dropping to a tall flat face, high belt, high short deck
-    ZT=[(2.373, 0.770), (2.30, 0.796), (2.20, 0.822), (2.10, 0.846), (2.00, 0.870), (1.90, 0.893), (1.75, 0.915), (1.50, 0.940),
+    ZT=[(2.373, 0.735), (2.30, 0.766), (2.20, 0.800), (2.10, 0.830), (2.00, 0.858), (1.90, 0.884), (1.75, 0.910), (1.50, 0.938),
         (1.25, 0.962), (1.05, 0.975), (0.85, 0.984), (0.40, 0.990), (0.00, 1.000), (-0.50, 1.014), (-1.00, 1.032), (-1.50, 1.052),
         (-1.80, 1.064), (-2.05, 1.066), (-2.25, 1.064), (-2.383, 1.058)],
     ZB=[(2.373, 0.262), (2.25, 0.226), (2.05, 0.204), (1.90, 0.195), (-1.90, 0.195), (-2.05, 0.212), (-2.20, 0.232), (-2.383, 0.290)],
-    HW=[(2.373, 0.760), (2.30, 0.812), (2.20, 0.858), (2.10, 0.886), (1.95, 0.905), (1.60, 0.914), (1.00, 0.918), (0.40, 0.917),
+    HW=[(2.373, 0.610), (2.30, 0.712), (2.20, 0.795), (2.10, 0.852), (1.95, 0.895), (1.60, 0.914), (1.00, 0.918), (0.40, 0.917),
         (0.00, 0.918), (-0.50, 0.928), (-1.00, 0.936), (-1.50, 0.942), (-1.90, 0.944), (-2.10, 0.940), (-2.25, 0.928), (-2.383, 0.902)],
-    HC=[(1.20, 0.000), (0.865, 0.000), (0.845, 0.003), (0.80, 0.021), (0.70, 0.071), (0.55, 0.143), (0.40, 0.214), (0.28, 0.272),
-        (0.18, 0.317), (0.08, 0.348), (-0.05, 0.368), (-0.25, 0.364), (-0.45, 0.352), (-0.60, 0.333), (-0.80, 0.299), (-1.00, 0.261),
+    HC=[(1.20, 0.000), (0.905, 0.000), (0.885, 0.003), (0.84, 0.019), (0.74, 0.063), (0.58, 0.133), (0.42, 0.203), (0.28, 0.262),
+        (0.16, 0.308), (0.04, 0.342), (-0.10, 0.364), (-0.25, 0.368), (-0.42, 0.360), (-0.60, 0.338), (-0.80, 0.302), (-1.00, 0.262),
         (-1.20, 0.217), (-1.40, 0.169), (-1.55, 0.126), (-1.68, 0.077), (-1.76, 0.035), (-1.80, 0.012), (-1.83, 0.003), (-1.85, 0.000),
         (-2.20, 0.000)],
     gh_inset=0.080, tumble=0.30, roof_full=0.368,
-    NT=16.0, NB=10.0, ZC=0.56, wtop=0.036, wbot=0.060,
-    crease_z=0.820, crease_h=0.006, crease_w=0.045, crease_tuck=11.0, crease_d=0.018,
+    NT=14.0, NB=6.0, ZC=0.56, wtop=0.040, wbot=0.100,
+    crease_z=0.830, crease_h=0.010, crease_w=0.040, crease_tuck=14.0, crease_d=0.034,
     end_r=0.03, end_r_back=0.03, roof_edge=0.012, shoulder_a=0.032,
     door_y=(0.60, -0.70), zsill=0.25, handle_z=0.875, handle_mat='trim_surround_black',
     hood_x=0.74, hood_y=(0.86, 2.373), hood_front_z=0.800,
-    deck_x=0.72, deck_y0=-1.86, deck_rear_z=1.058,
+    deck_x=0.72, deck_y0=-1.86, deck_rear_z=1.058, nose_lean=0.22, lean_z=0.55,     # shark brow over the grille (game car)
+    brow=dict(D=0.070, zc=0.47, su=0.17, sd=0.11, xin=0.16, xout=0.01),
     bumper_y=(2.45, -2.45),
     paint=(140, 5, 5), paint_metal=0.45, paint_rough=0.18,      # the game car's red (paint main 0x8c0505)
-    rim_mat='wheel_dark', caliper=(190, 24, 20), wheel_style='spoke5', spokes=10, spoke_w=(0.036, 0.022),
+    reveal_mat='trim_surround_black', rim_mat='wheel_dark', caliper=(190, 24, 20), wheel_style='spoke5', spokes=10, spoke_w=(0.036, 0.022),
 )
 SPECS['trackgt'] = None
 
@@ -1277,30 +1278,44 @@ def hex_mesh(w, h, a=0.022, t=0.045, bar=0.006):
     return {'grille': [LK.lens_grid(w + 0.004, h + 0.004, 0.02, 0.004, 8, 4, dome=0)], 'grille_bars': [merge(*bars)]}
 
 
+def led_headlamp(w, h, slant, sd):
+    """modern slim LED headlamp: smoked black housing tilted up to the outer corner, three projector cells in chrome rings, an
+    L-shaped LED daytime strip along the top and down the outer end, clear lens over it all (local frame, back at y=0)"""
+    P = {}; t = 0.030; seg = 20 if Q >= 0.8 else 12
+    LK.add_to(P, 'lamp_drl_bezel', LK.lens_grid(w + 0.004, h + 0.004, 0.010, 0.006, 6, 3, dome=0))   # smoked black back
+    LK.add_to(P, 'lamp_drl_bezel', LK.frame_ring(w, h, 0.010, [(0.008, -0.003), (0.008, t - 0.004), (0.004, t + 0.002), (0.0, t - 0.002)], 4))
+    for k in range(3):
+        x = -w / 2 + w * (0.30 + 0.20 * k) * (1 if sd > 0 else 1)
+        x = x if sd > 0 else -x
+        LK.add_to(P, 'lamp_projector_ring', (lathe([(h * 0.30, 0.004), (h * 0.31, 0.016), (h * 0.26, 0.018), (h * 0.24, 0.012)], seg, 'y')[0] + [x, 0, -h * 0.08], lathe([(h * 0.30, 0.004), (h * 0.31, 0.016), (h * 0.26, 0.018), (h * 0.24, 0.012)], seg, 'y')[1]))
+        V_, F_ = LK.ball(h * 0.24, (x, 0.012, -h * 0.08), seg, 7); LK.add_to(P, 'lamp_projector', (V_, F_))
+    xo = sd * (w / 2 - 0.010); zt = h / 2 - 0.008
+    LK.add_to(P, 'lamp_drl', tube([(-xo * 0.85, 0.020, zt), (xo, 0.020, zt), (xo, 0.020, -h / 2 + 0.010)], 0.0040, 6))
+    LK.add_to(P, 'lamp_drive', LK.lens_grid(w + 0.002, h + 0.002, 0.010, t, 6, 3, dome=0.003))
+    rot = rotm('Y', sd * math.radians(slant))
+    return {k: [(xf(np.asarray(V), rot, (0, 0, 0)), F) for V, F in v] for k, v in P.items()}
+
+
 def front_widebody():
     """modern pony face: a tall flat nose with an upper honeycomb grille, a body-colour bar, a lower honeycomb grille, finned corner
     intakes, and slim LED headlamps across the top corners with a light bar under each"""
     out = {}
-    kit_on_face(hex_mesh(1.20, 0.180, 0.022, 0.050), 0.0, 0.545, out)
-    kit_on_face(hex_mesh(1.06, 0.084, 0.020, 0.045), 0.0, 0.335, out)
+    kit_on_face(hex_mesh(1.02, 0.180, 0.022, 0.050), 0.0, 0.545, out)
+    kit_on_face(hex_mesh(0.86, 0.084, 0.020, 0.045), 0.0, 0.335, out)
     for sd in (1, -1):
-        fins = [LK.box((-0.040 + 0.027 * k, 0.026, 0.0), (0.006, 0.048, 0.13)) for k in range(4)]
-        kit_on_face({'grille': [LK.lens_grid(0.104, 0.144, 0.02, 0.004, 4, 4, dome=0)], 'grille_bars': [merge(*fins)]}, sd * 0.645, 0.360, out)
-        P = LK.rect_headlamp(0.29, 0.044, r=0.012, cells=3, bezel=0.010, stand=0.044, q=Q)
-        P['lamp_drl_bezel'] = P.pop('lamp_head_bezel')
-        kit_on_face(P, sd * 0.555, 0.702, out)
-        q, n = hit((sd * 0.555, 4.0, 0.659), (0, -1, 0))
-        out.setdefault('lamp_drl', []).append(tube([(sd * 0.425, q[1] + 0.006, 0.659), (sd * 0.690, q[1] + 0.006, 0.659)], 0.0042, 8))
+        fins = [LK.box((-0.060 + 0.030 * k, 0.026, 0.0), (0.007, 0.048, 0.15)) for k in range(5)]
+        kit_on_face({'grille': [LK.lens_grid(0.150, 0.170, 0.02, 0.004, 4, 4, dome=0)], 'grille_bars': [merge(*fins)]}, sd * 0.540, 0.370, out)
+        kit_on_face(led_headlamp(0.28, 0.062, -7.0, sd), sd * 0.470, 0.690, out, sink=-0.004, rename=HEAD)
     return out
 
 
 def rear_widebody():
     """tail: a black band across the tail with three upright LED bars a side (the inner one with a reverse lamp in its foot), plate
     pocket under it, a carbon diffuser with fins between the two pairs of exhaust tips"""
-    out = tail_trio((0.605, 0.675, 0.745), 0.818, 0.046, 0.096, 1.58, 0.118, plate_z=0.585,
+    out = tail_trio((0.585, 0.650, 0.715), 0.818, 0.044, 0.112, 1.58, 0.134, rev=False, plate_z=0.585,
                     exhausts=(-0.705, -0.612, 0.612, 0.705), ex_z=0.385, ex_y=0.165)
-    fins = [LK.box((-0.36 + 0.12 * k, 0.026, -0.01), (0.008, 0.034, 0.12)) for k in range(7)]
-    kit_on_face({'diffuser': [rbox((0, 0.005, 0), (0.86, 0.010, 0.135), 0.006, 3)], 'diffuser_fins': [merge(*fins)]}, 0.0, 0.405, out, rear=True)
+    fins = [LK.box((-0.48 + 0.12 * k, 0.034, -0.01), (0.008, 0.050, 0.15)) for k in range(9)]
+    kit_on_face({'diffuser': [rbox((0, 0.005, 0), (1.10, 0.010, 0.165), 0.006, 3)], 'diffuser_fins': [merge(*fins)]}, 0.0, 0.405, out, rear=True)
     return out
 
 
@@ -1462,9 +1477,9 @@ RECESS = {'boss429': [(1.10, 0.190, 0.03, 0.640, 2.090, 3.0, 'mech_grille_recess
                          (0.062, 0.142, 0.012, 0.640, 2.330, 3.0, 'mech_grille_recess', 0.780), (0.062, 0.142, 0.012, 0.640, 2.330, 3.0, 'mech_grille_recess', -0.780)],
           'restomod69': [(1.24, 0.196, 0.03, 0.640, 2.320, 3.0, 'mech_grille_recess'),
                          (0.176, 0.176, 0.086, 0.640, 2.330, 3.0, 'mech_grille_recess', 0.765), (0.176, 0.176, 0.086, 0.640, 2.330, 3.0, 'mech_grille_recess', -0.765)],
-          'widebody': [(1.24, 0.200, 0.03, 0.545, 2.310, 3.0, 'mech_grille_recess'), (1.10, 0.100, 0.03, 0.335, 2.320, 3.0, 'mech_grille_recess'),
-                       (0.11, 0.150, 0.02, 0.360, 2.330, 3.0, 'mech_grille_recess', 0.645), (0.11, 0.150, 0.02, 0.360, 2.330, 3.0, 'mech_grille_recess', -0.645),
-                       (0.315, 0.066, 0.012, 0.702, 2.362, 3.0, 'mech_grille_recess', 0.555), (0.315, 0.066, 0.012, 0.702, 2.362, 3.0, 'mech_grille_recess', -0.555),
+          'widebody': [(1.06, 0.200, 0.03, 0.545, 2.310, 3.0, 'mech_grille_recess'), (0.90, 0.100, 0.03, 0.335, 2.320, 3.0, 'mech_grille_recess'),
+                       (0.155, 0.175, 0.02, 0.370, 2.270, 3.0, 'mech_grille_recess', 0.540), (0.155, 0.175, 0.02, 0.370, 2.270, 3.0, 'mech_grille_recess', -0.540),
+                       (0.295, 0.066, 0.012, 0.690, 2.330, 3.0, 'mech_grille_recess', 0.470), (0.295, 0.066, 0.012, 0.690, 2.330, 3.0, 'mech_grille_recess', -0.470),
                        (1.60, 0.130, 0.02, 0.818, -3.0, -2.388, 'mech_grille_recess'), (0.90, 0.150, 0.02, 0.405, -3.0, -2.372, 'mech_grille_recess')]}
 
 
@@ -1792,7 +1807,7 @@ else:
 LK.materials(master=False)       # see-through lenses by blended alpha (the game does not load transmission)
 trim, glass, bright = build_glass()
 add('window_trim', trim, 'trim_surround_black', body, sharp=60); add('glass', glass, 'glass', body)
-add('window_reveal', bright, 'chrome_bright', body); add('drip_rails', build_drip_rails(), 'chrome_bright', body)
+add('window_reveal', bright, S.get('reveal_mat', 'chrome_bright'), body); add('drip_rails', build_drip_rails(), S.get('reveal_mat', 'chrome_bright'), body)
 add('front_black_cowl', build_cowl(), 'satin_black', body, sharp=60)
 add('shut_lines', build_shut_lines(), 'satin_black', body)
 add('door_handles', build_handles(), S.get('handle_mat', 'chrome_bright'), body)

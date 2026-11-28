@@ -28,11 +28,17 @@ Scripts: `recon/characters/cohen_layers/` (Blender 4.5 as the `bpy` pip module, 
 1. `dump.py`, `joints.py`: mesh, texture, weights and joint positions from the rigged avatar.
 2. `seg.py`, `seg2.py`, `segfin.py`: label every face (head skin, hair, top, bottoms, leg skin, socks, hands, shoes)
    from colour and height, then per-direction boundary fits (hairline, collar, hem, sock line) and smoothing.
-3. `build_base.py SRC.glb CLASSES.npy out/base.glb`: split into layers, build the under-body (distance-field tubes
-   capped by the scan, pushed inside every garment over rest + sampled frames of each move), scalp under the hair,
-   re-skin, export (armature in POSE mode so the moves are kept).
-4. `build_wardrobe.py out/base.blend out/base_ub.npz out/wardrobe.glb`: extra clothes as distance-field shells
-   around the body, skinned from the skin under them, then pushed out wherever the skin comes within 4 mm in any move.
+3. `build_base.py SRC.glb CLASSES.npy out/base.glb`: split into layers along smooth lines (hairline and neck line
+   are fitted per direction and the faces are cut along them, so no zig-zag triangle edges), build the under-body
+   (distance-field tubes capped by the scan, plus a jaw fill that closes the open chin underneath, pushed inside every
+   photo garment over rest + sampled frames of each move; the neck and jaw stay visible skin), scalp under the hair,
+   snap the head's lower edge and the wrists onto the body, blend the edge texels into the body skin colour, clear
+   hair-coloured texels below the hairline (so a hair recolour leaves no brown band), re-skin, export (armature in POSE
+   mode so the moves are kept).
+4. `build_wardrobe.py out/base.blend out/base_ub.npz out/wardrobe.glb` (uses `garment_util.py`): each extra piece is
+   the under-body surface offset outward and smoothed, then cut along a smooth field (collar, sleeve ends, hem), given
+   a rolled edge and a 2.8 mm thickness, skinned from the skin under it, then pushed out wherever the skin comes within
+   6 mm in any move.
 5. `gate.py file.blend <options> [move]`: paints the under-body magenta and counts what shows from 16 views.
    `rc.py`: colour renders for the library pictures (no owner photos).
 
@@ -40,5 +46,11 @@ Private inputs (owner photos, work files) stay in `MF_WORK` (default `/tmp/mf_la
 
 ## Known limits (v1)
 
-Extra clothes are plain shapes without folds or seams; a few pixels of skin can show at the collar and shoulder tops
-while moving. Segmentation thresholds in `seg*.py` are tuned on Cohen; a new person needs them checked on renders.
+Extra clothes are plain shapes without folds or seams. The face shape, lips and chin colouring come from the source
+avatar (v6); the jaw's lower outline still follows the scan. Segmentation thresholds in `seg*.py` are tuned on Cohen;
+a new person needs them checked on close-ups (front, back, side, every outfit) before it is shown.
+
+## Workbench gotchas
+
+Hidden outfit pieces must not be picked or highlighted (`mf-parts.js` checks that every parent is visible); swapping a
+piece clears a restyle selection on it. The `scalp` material follows the hair colour.

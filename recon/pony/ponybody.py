@@ -1,0 +1,152 @@
+"""Shared pony-car body: one field for all four cars, driven by a key table K (each car's body_<car>.py).
+
+Shape language (what makes it read as this family and not a Mopar slab):
+  side wall widest at a crisp character crease, leaning in above it and tucking under below it; the crease and
+  shoulder kick up over the rear wheel (hip); fender tops stand proud of the hood (fender peaks); a fastback cabin
+  whose sail panels run wide into a short ducktail deck; the grille is a deep opening under a jutting hood brow;
+  the tail lamps sit in a recessed panel. Optional: bolt-on/blended flares, side scoops, hood bulge/vents.
+"""
+import numpy as np
+from .field import tab, smax, smin, ssub, sstep, rbox, poly2d
+
+
+def _in_poly(px, py, poly):
+    poly = np.asarray(poly); n = len(poly); inside = np.zeros(px.shape, bool); j = n - 1
+    for i in range(n):
+        xi, yi = poly[i]; xj, yj = poly[j]
+        c = ((yi > py) != (yj > py)) & (px < (xj - xi) * (py - yi) / (yj - yi + 1e-12) + xi)
+        inside ^= c; j = i
+    return inside
+
+
+def flare_add(K, U, Z):
+    """extra half-width of the flares round each wheel (0 away from them)"""
+    S = K['SPEC']; out = 0.0
+    for ua, R, w in ((S['FA'], S['ARCH_R'][0], K.get('flare', (0, 0))[0]), (S['RA'], S['ARCH_R'][1], K.get('flare', (0, 0))[1])):
+        if not w: continue
+        d = np.sqrt((U - ua) ** 2 + ((Z - S['AZ']) * 1.25) ** 2)
+        out = out + w * (1 - sstep((d - (R + 0.06)) / 0.22))
+    return out
+
+
+def field(G, K):
+    U, AY, Z = G.U, G.AY, G.Z; S = K['SPEC']
+    zc, zs = K['ZC'](U), K['ZS'](U)
+    hw = K['HW'](U) + flare_add(K, U, Z) * sstep((zs + 0.02 - Z) / 0.12)
+    up = np.clip((Z - zc) / np.maximum(zs - zc, 0.03), 0, 1.4)
+    dn = np.clip((zc - Z) / np.maximum(zc - K.get('zsill', 0.22), 0.05), 0, 1.2)
+    wall = hw - K['LEAN_UP'](U) * up ** 1.15 - K['TUCK'](U) * dn ** 1.6
+    side = AY - wall
+    zd = K['ZD'](U)
+    top = Z - (zd + K.get('crown', 0.012) * (1 - np.clip(AY / 0.8, 0, 1) ** 2) + (zs - zd) * sstep((AY - K.get('peak_y', 0.45)) / 0.3))
+    if 'BULGE' in K:     # raised hood centre (power dome)
+        b = K['BULGE']; top = top - b['h'] * sstep((U - b['u'][0]) / 0.25) * (1 - sstep((U - b['u'][1]) / 0.08)) * (1 - sstep((AY - b['hw']) / 0.1))
+    hull = smax(side, top, K.get('k_shoulder', 0.022))
+    hull = smax(hull, K['ZB'](U) - Z, 0.04)
+    hull = smax(hull, K['nose_u'](AY, Z) - U, K.get('k_nose', 0.025))
+    hull = smax(hull, U - K['tail_u'](AY, Z), 0.02)
+    zr = K['ZR'](U); wc, wr = K['WC'](U), K['WR'](U)
+    t = np.clip((Z - zs) / np.maximum(zr - zs, 0.05), 0, 1)
+    wcab = wc - (wc - wr) * t ** 1.5
+    cab = smax(AY - wcab, Z - (zr - 0.05 * np.clip(AY / np.maximum(wr, 0.3), 0, 1.2) ** 2.2), K.get('k_cab', 0.06))
+    cab = smax(cab, 0.6 - Z, 0.0)
+    cab = smax(cab, np.maximum(K['cab_u'][0] - U, U - K['cab_u'][1]), 0.0)
+    F = smin(hull, cab, K.get('k_join', 0.03))
+    for r in K.get('recess', []):     # grille openings, lamp pockets, vents, tail panel, side scoops: (centre, half, radius, k)
+        F = ssub(F, rbox(U, AY, Z, r[0], r[1], r[2]), r[3])
+    for r in K.get('pockets', []):    # crisp openings cut into the nose or tail face along the car: dict(at, poly (ay, z), depth, r, k)
+        F = ssub(F, pocket(U, AY, Z, K, r), r.get('k', 0.006))
+    for ua, R in ((S['FA'], S['ARCH_R'][0]), (S['RA'], S['ARCH_R'][1])):
+        d = np.sqrt((U - ua) ** 2 + (Z - S['AZ']) ** 2)
+        F = ssub(F, np.maximum(d - R, K.get('well_y', 0.42) - AY), K.get('k_arch', 0.012))
+    return F
+
+
+def pocket(U, AY, Z, K, r):
+    """opening of outline poly (in ay, z) sunk depth metres into the nose ('at' = 'nose') or tail face, or the side
+    ('at' = 'side', poly in (u, z), depth inward from the wall at hw)"""
+    if r['at'] == 'side':
+        d2 = poly2d(U, Z, r['poly']) - r.get('r', 0.0)
+        return np.maximum(d2, (r['hw'] - r['depth']) - AY)
+    d2 = poly2d(AY, Z, r['poly']) - r.get('r', 0.0)
+    if r['at'] == 'nose':
+        return np.maximum(d2, U - (K['nose_u'](AY, Z) + r['depth']))
+    return np.maximum(d2, (K['tail_u'](AY, Z) - r['depth']) - U)
+
+
+def in_pocket(u, ay, z, K, r, shrink=0.002, sunk=0.006):
+    """faces inside a pocket outline and sunk below the face (walls and floor of the opening)"""
+    if r['at'] == 'side':
+        return (poly2d(u, z, r['poly']) < r.get('r', 0.0) - shrink) & (ay < r['hw'] - sunk)
+    inside = poly2d(ay, z, r['poly']) < r.get('r', 0.0) - shrink
+    if r['at'] == 'nose':
+        nu_ = K['nose_u'](ay, z); return inside & (u > nu_ + sunk) & (u < nu_ + r['depth'] + 0.03)
+    tu = K['tail_u'](ay, z); return inside & (u < tu - sunk) & (u > tu - r['depth'] - 0.03)
+
+
+def glass_level(u, ay, z, K):
+    """signed level of the window openings (negative on glass): windshield, rear window and side glass. The body mesh is
+    cut exactly along its zero line (mesh.split_levelset), so glass edges are straight lines, not face staircases, and
+    the window trim follows the same line"""
+    W = K['glass']
+    lim = K['WC'](u) - W['ws_in'] - 0.09 * np.clip((z - W['ws_z']) / 0.35, 0, 1)
+    g = np.maximum.reduce([W['ws_u'][0] - u, u - W['ws_u'][1], W['ws_z'] - z, ay - lim])
+    t = np.clip((u - W['rw_u'][0]) / (W['rw_u'][1] - W['rw_u'][0]), 0, 1)
+    g = np.minimum(g, np.maximum.reduce([W['rw_u'][0] - u, u - W['rw_u'][1], W['rw_z'] - z, ay - (W['rw_hw'][0] + (W['rw_hw'][1] - W['rw_hw'][0]) * t)]))
+    for p in W['side']:
+        g = np.minimum(g, np.where(ay > K.get('side_glass_ay', 0.35), poly2d(u, z, p), 1.0))
+    return g
+
+
+def crease_levels(u, ay, z, K):
+    """signed levels whose zero lines are the body's crisp creases: the shoulder (where the side wall meets the top,
+    the smax in field) and the character crease (z = ZC, where the wall turns from leaning in to tucking under).
+    make_body cuts the skin along them and decimates each side separately, so a row of triangle edges runs exactly on
+    every crease and the reflection breaks there cleanly instead of smearing across big triangles"""
+    S = K['SPEC']; zc, zs = K['ZC'](u), K['ZS'](u)
+    hw = K['HW'](u) + flare_add(K, u, z) * sstep((zs + 0.02 - z) / 0.12)
+    up = np.clip((z - zc) / np.maximum(zs - zc, 0.03), 0, 1.4)
+    dn = np.clip((zc - z) / np.maximum(zc - K.get('zsill', 0.22), 0.05), 0, 1.2)
+    side = ay - (hw - K['LEAN_UP'](u) * up ** 1.15 - K['TUCK'](u) * dn ** 1.6)
+    zd = K['ZD'](u)
+    top = z - (zd + K.get('crown', 0.012) * (1 - np.clip(ay / 0.8, 0, 1) ** 2) + (zs - zd) * sstep((ay - K.get('peak_y', 0.45)) / 0.3))
+    if 'BULGE' in K:
+        b = K['BULGE']; top = top - b['h'] * sstep((u - b['u'][0]) / 0.25) * (1 - sstep((u - b['u'][1]) / 0.08)) * (1 - sstep((ay - b['hw']) / 0.1))
+    return [side - top, np.where(ay > 0.45, z - zc, 1.0)]
+
+
+def classify(c, n, K):
+    u, y, z = c[:, 0], c[:, 1], c[:, 2]; ay = np.abs(y); nu, ny, nz = n[:, 0], n[:, 1], n[:, 2]; S = K['SPEC']
+    m = np.full(len(c), 'paint_gloss', dtype=object)
+    sidef = np.abs(ny) > 0.35
+    for rule in K.get('paint_rules', []):      # (material, fn(u, ay, z, nu, ny, nz) -> mask), applied in order
+        m[rule[1](u, ay, z, nu, ny, nz)] = rule[0]
+    W = K['glass']
+    if K.get('exact_glass', True):
+        m[glass_level(u, ay, z, K) < 0] = 'glass_tinted'
+        ws = rw = sg = np.zeros(len(c), bool)
+    else:
+        ws = (u > W['ws_u'][0]) & (u < W['ws_u'][1]) & (z > W['ws_z']) & (nz > 0.25) & (ay < K['WC'](u) - W['ws_in'] - 0.09 * np.clip((z - W['ws_z']) / 0.35, 0, 1))
+        rw = (u > W['rw_u'][0]) & (u < W['rw_u'][1]) & (nz > 0.4) & (ay < W['rw_hw'][0] + (W['rw_hw'][1] - W['rw_hw'][0]) * np.clip((u - W['rw_u'][0]) / (W['rw_u'][1] - W['rw_u'][0]), 0, 1)) & (z > W['rw_z'])
+        sg = sidef & np.any([_in_poly(u, z, p) for p in W['side']], axis=0)
+    m[ws | rw | sg] = 'glass_tinted'
+    for rule in K.get('late_rules', []):
+        m[rule[1](u, ay, z, nu, ny, nz)] = rule[0]
+    for r in K.get('pockets', []):
+        if r.get('mat'): m[in_pocket(u, ay, z, K, r)] = r['mat']
+    for ua, R in ((S['FA'], S['ARCH_R'][0]), (S['RA'], S['ARCH_R'][1])):
+        d = np.hypot(u - ua, z - S['AZ']); m[(d < R + 0.005) & (ay < K['HW'](u) - 0.02)] = 'trim_black_satin'
+    m[(nz < -0.5) & (z < 0.42)] = 'underbody'
+    return m
+
+
+class Body:
+    """module-like wrapper so parts and tools can use B.field / B.SPEC / B.K"""
+    def __init__(self, K):
+        self.K = K; self.SPEC = K['SPEC']
+        for k, v in K.items():
+            if k.isupper(): setattr(self, k, v)
+    def field(self, G): return field(G, self.K)
+    def classify(self, c, n): return classify(c, n, self.K)
+    def glass_level(self, P): return glass_level(P[:, 0], np.abs(P[:, 1]), P[:, 2], self.K)
+    def crease_levels(self, P): return crease_levels(P[:, 0], np.abs(P[:, 1]), P[:, 2], self.K)

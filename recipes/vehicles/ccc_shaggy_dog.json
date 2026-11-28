@@ -1,0 +1,61 @@
+{
+ "schema": "birco-vehicle-recipe/1",
+ "id": "ccc_shaggy_dog",
+ "title": "Shaggy Dog Van",
+ "type": "van",
+ "builder": {
+  "cmd": "python3 recon/novelty/shaggy_dog_g3.py {out}",
+  "_note": "Procedural Blender build v3 (2026-11-28), recon/novelty; references recon/novelty/SPECS.md"
+ },
+ "spec": {
+  "_source": "car-game catalog size for this vehicle (v2 build measured), nose +y, up +z, metres",
+  "length": 5.574,
+  "width": 2.271,
+  "height": 2.489,
+  "wheel_centres": {
+   "wheel_front_l": [
+    -0.84,
+    1.45,
+    0.37
+   ],
+   "wheel_front_r": [
+    0.84,
+    1.45,
+    0.37
+   ],
+   "wheel_rear_l": [
+    -0.84,
+    -1.55,
+    0.37
+   ],
+   "wheel_rear_r": [
+    0.84,
+    -1.55,
+    0.37
+   ]
+  }
+ },
+ "library": {
+  "id": "ccc_shaggy_dog"
+ },
+ "history": [
+  {
+   "version": "v2",
+   "date": "2026-11-27",
+   "self_review": "NEEDS FIXES (first run on 2026-11-28 with the new type)"
+  },
+  {
+   "version": "v3",
+   "date": "2026-11-28",
+   "self_review": "READY"
+  }
+ ],
+ "not_applicable": {
+  "VG07": "the coat is shag carpet (RM Sotheby's lot r0467: 'covered in shag carpeting'), tufted by design; the van shell under it is smooth",
+  "VG21": "no painted metal shows: the whole body wears the carpet coat, which takes no clear coat; dark parts checked separately (nostrils raised to albedo 0.02)",
+  "VG20": "the front is the dog's face (nose, tongue, fur) over the grille, as on the film van"
+ },
+ "realism": {
+  "grille": false
+ }
+}

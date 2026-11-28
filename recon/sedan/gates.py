@@ -60,7 +60,7 @@ def main():
         out_ = {}
         for n, v in parts.items():
             if n.startswith(('wheel_', 'q_wheel_')):
-                k = n.replace('q_', '').split('.')[0]
+                k = n.replace('q_', '').split('.')[0].split('__')[0]
                 k = {'wheel_FL': 'wheel_front_l', 'wheel_FR': 'wheel_front_r', 'wheel_RL': 'wheel_rear_l', 'wheel_RR': 'wheel_rear_r'}.get(k, k)   # car-game pony files
                 c = (v[0].min(0) + v[0].max(0)) / 2; out_.setdefault(k, []).append(c)
         return {k: np.mean(c, 0).round(3).tolist() for k, c in out_.items()}

@@ -444,7 +444,8 @@ function quadClips(sk) {
     Sit: [3, t => { const s = Math.sin(2 * Math.PI * t), G = {}; body(G, -32); neck(G, 22 + s, 8 * Math.sin(2 * Math.PI * t + 1)); tail(G, 4 * s, 30);
       for (const k of ['FL', 'FR']) leg(G, k, 32, 0, 0); for (const k of ['RL', 'RR']) leg(G, k, -55, 140, -80); return { G, plant: 'front', sitDrop: .55 * legLen }; }],
     Lay: [3, t => { const s = Math.sin(2 * Math.PI * t), G = {}; body(G, 0); neck(G, -10 + s, 6 * Math.sin(2 * Math.PI * t + 1)); tail(G, 6 * s, 10);
-      for (const k of ['FL', 'FR']) leg(G, k, -70, 140, -60); for (const k of ['RL', 'RR']) leg(G, k, 60, 150, -60); return { G, plant: false, off: mulS(U, -sk.belly * .92) }; }],
+      // sphinx pose: elbows tucked back under the chest, forearms flat forward; thighs forward, shins folded back under the hips
+      for (const k of ['FL', 'FR']) leg(G, k, 45, -135, 85); for (const k of ['RL', 'RR']) leg(G, k, -75, -165, -85); return { G, plant: false, off: mulS(U, -sk.belly * .92) }; }],
   };
 }
 

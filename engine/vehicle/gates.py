@@ -827,13 +827,21 @@ def g_line_ends(x):
 
 GATES = [g_size, g_cab, g_windshield, g_attached, g_glass, g_interior, g_clean, g_palette, g_legible, g_seated, g_details, g_props, g_lod, g_symmetry, g_laid_on, g_crisp, g_lamps, g_front_depth, g_finish, g_line_ends]
 
+GATE_IDS = dict(g_size='VG01', g_cab='VG02', g_windshield='VG03', g_attached='VG04', g_glass='VG05', g_interior='VG06', g_clean='VG07',
+                g_palette='VG08', g_legible='VG09', g_seated='VG10', g_details='VG11', g_props='VG12', g_lod='VG13', g_symmetry='VG14',
+                g_laid_on='VG15', g_crisp='VG18', g_lamps='VG19', g_front_depth='VG20', g_finish='VG21', g_line_ends='VG22')
+
 
 def run(glb, recipe, lod=None, only=None, stage='review'):
     r = load_recipe(recipe) if isinstance(recipe, str) else recipe
     x = Ctx(glb, r)
     out = []
+    na = r.get('not_applicable', {})   # {gate id: why}; for vehicles with no such part at all (open stone-age cart: no glass, no lamps)
     for g in GATES:
         if only and g.__name__[2:] not in only: continue
+        gid = GATE_IDS.get(g.__name__)
+        if gid in na:
+            out.append(result(gid, g.__name__[2:], 'SKIP', [], why='recipe: not applicable, ' + na[gid])); continue
         try:
             res = g(x, lod) if g is g_lod else g(x)
         except Exception as e:

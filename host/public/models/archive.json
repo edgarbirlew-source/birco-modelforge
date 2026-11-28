@@ -1043,6 +1043,87 @@
    "from": "Models",
    "why": "Replaced by the v2 detail pass on 2026-11-28 (Edgar wants more detail on every vehicle, after the Sky Hopper). Kept for rollback and side-by-side.",
    "glb": "/models/data/ccc_triraider_v1.glb"
+  },
+  {
+   "id": "ccc_groovy_van_v2",
+   "title": "Groovy Van v2",
+   "note": "ModelForge library build of 2026-11-27 (recon/novelty/groovy_van_g1.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v3 on 2026-11-28 (reference research + vehicle self-review gates all passing). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_groovy_van_v2.glb"
+  },
+  {
+   "id": "ccc_shaggy_dog_v2",
+   "title": "Shaggy Dog Van v2",
+   "note": "ModelForge library build of 2026-11-27 (recon/novelty/shaggy_dog_g1.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v3 on 2026-11-28 (reference research + vehicle self-review gates all passing). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_shaggy_dog_v2.glb"
+  },
+  {
+   "id": "ccc_hot_dog_v2",
+   "title": "Hot Dog Car v2",
+   "note": "ModelForge library build of 2026-11-27 (recon/novelty/hot_dog_g1.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v3 on 2026-11-28 (reference research + vehicle self-review gates all passing). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_hot_dog_v2.glb"
+  },
+  {
+   "id": "ccc_stone_roller_v2",
+   "title": "Stone Age Roller v2",
+   "note": "ModelForge library build of 2026-11-27 (recon/novelty/stone_roller_g1.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v3 on 2026-11-28 (reference research + vehicle self-review gates all passing). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_stone_roller_v2.glb"
+  },
+  {
+   "id": "elk_v2",
+   "title": "Elk v2 (from Edgar's photos)",
+   "note": "Throat, belly, hooves and lighting fix of Edgar's Elk build, 2026-11-28 (PRs #330-#335)",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by v3 on 2026-11-28: Edgar asked for the face to be cleaned up to the bison's standard (mouth, eyes, nostrils, antlers) and for the animals to be rigged. Kept for rollback.",
+   "glb": "/models/data/elk_v2.glb"
+  },
+  {
+   "id": "ccc_supercar_v17",
+   "title": "Supercar v17",
+   "note": "v16 shell re-skinned from traced cross-sections, smoothed along the car's lines, recon/supercar_clean/v17 (PR #302)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-28 by v18: clean parts at the nose, fascia, headlamps, side intakes, tail, engine cover, corners and under the mirror (Edgar on v16: \"Needs to be cleaner. Sharper.\"). Kept as a rollback.",
+   "glb": "/models/data/ccc_supercar_v17.glb"
+  },
+  {
+   "id": "cr_triceratops_v1",
+   "title": "Three-horn",
+   "note": "New three-horned dinosaur for the jungle maps (about 9 m). Big bony frill with a scalloped edge and a bold rust, black and cream pattern, two long brow horns an",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_triceratops on 2026-11-28: Edgar asked for realistic animals like his bison build (the kit-built ones looked cartoonish). Kept for rollback.",
+   "glb": "/models/data/cr_triceratops_v1.glb"
+  },
+  {
+   "id": "cr_longneck_v1",
+   "title": "Long-neck (new)",
+   "note": "New long-neck for the Dinosaur Jungle maps, replacing the stand-in the game builds in code. Tall neck rising from high shoulders, small head with a raised arch ",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_brachiosaurus on 2026-11-28: Edgar asked for realistic animals like his bison build (the kit-built ones looked cartoonish). Kept for rollback.",
+   "glb": "/models/data/cr_longneck_v1.glb"
+  },
+  {
+   "id": "cr_black_bear_v1",
+   "title": "Black bear",
+   "note": "Black bear for the forest maps (about 1.7 m long, 0.95 m tall). Black coat, tan muzzle, taller round ears and short curved claws.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_black_bear on 2026-11-28: Edgar asked for realistic animals like his bison build (the kit-built ones looked cartoonish). Kept for rollback.",
+   "glb": "/models/data/cr_black_bear_v1.glb"
   }
  ]
 }
