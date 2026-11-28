@@ -179,7 +179,7 @@ try {
   res = await fetch(base + `/api/inbox/builds/result${K}&id=${id}&cost=0.07&scaled=1`, { method: 'POST', body: glb }); assert.equal(res.status, 200);
   d = await (await fetch(base + '/api/builds', { headers: { cookie } })).json();
   const done = d.builds.find(x => x.id === id);
-  assert.equal(done.status, 'succeeded'); assert.equal(done.cost, 0.07); assert.ok(done.size.applied); assert.equal(d.gpu.cap, 10);
+  assert.equal(done.status, 'succeeded'); assert.equal(done.cost, 0.07); assert.ok(done.size.applied); assert.equal(d.gpu.cap, 40);
   const m = Buffer.from(await (await fetch(base + done.model, { headers: { cookie } })).arrayBuffer()); assert.ok(m.equals(glb), 'model served for the Workbench');
   res = await fetch(base + '/api/builds/retry?id=' + id, { method: 'POST', headers: H }); assert.equal(res.status, 409, 'a finished build is not rerun');
   console.log('ok builder inbox: list, photos, status, result; model ready');

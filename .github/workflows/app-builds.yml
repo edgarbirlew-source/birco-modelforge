@@ -2,7 +2,7 @@ name: app-builds (run builds started in the ModelForge app)
 
 # The owner types what to make on the app's Uploads screen ("make a buffalo for the forest maps") and the app queues
 # a build. This workflow collects queued builds (signing in to the app with its GitHub identity token, so no secret
-# is stored in the app), makes each one on the owner-approved RunPod GPU (Hunyuan3D-2, textured; $10/month cap,
+# is stored in the app), makes each one on the owner-approved RunPod GPU (Hunyuan3D-2, textured; $40/month cap,
 # approved 2026-11-03), keeps a copy on the mf-gen-jobs branch, and sends the model back to the app, where it opens in
 # the Workbench. It runs every hour, or at once when the app holds MF_GITHUB_TOKEN. A builder can also queue a build
 # from photos already uploaded with workflow_dispatch (instruction + match on the upload note or file name).
