@@ -34,6 +34,7 @@ figure{margin:0;display:grid;gap:6px}figure img{border-radius:6px;border:1px sol
 figcaption{font-size:.84rem;color:var(--muted)}
 .figs{display:grid;gap:18px}
 .status{font-size:.84rem;color:var(--muted);min-height:1.2em}
+.face-rig{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel)}.face-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.face-rig fieldset{border:1px solid var(--line);border-radius:6px;margin:0;padding:6px 8px;display:grid;gap:4px;min-width:0;align-content:start}.face-rig legend{font-weight:600;font-size:.82rem}.face-rig label{display:grid;font-size:.8rem;color:var(--muted)}.face-rig input[type=range]{width:100%}
 </style>
 
 <div class="wrap">
@@ -60,9 +61,11 @@ figcaption{font-size:.84rem;color:var(--muted)}
         <button id="c7c10" hidden title="Switch between C14 and C15, same camera (C14 is in the archive)">C14 vs C15</button>
         <select id="seamv" hidden aria-label="Seam close-up"><option value="">Seam close-up…</option></select>
         <span id="anims" hidden role="group" aria-label="Animations" title="Animated animals: play each move"></span>
+        <button id="openfile" type="button" title="Open a .glb file from this device. It is not uploaded anywhere.">Open file</button><input id="openfile-in" type="file" accept=".glb,model/gltf-binary" hidden>
       </div>
       <canvas id="view"></canvas>
       <div class="status" id="status" role="status">Loading…</div>
+      <div id="face-rig" class="face-rig" hidden></div>
       <div id="mfc-slot" class="mfc-panel" hidden></div>
       <button id="original-model" type="button" hidden>Show before</button>
     </div>
@@ -401,6 +404,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { attachFaceRig, faceRigInfo, findEyes } from './face-rig.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -458,6 +462,8 @@ async function addLibrary(){
       }
     } catch(e) {}
   }
+  const up=new URLSearchParams(location.search).get('upload');   /* a .glb in the private Uploads store (sign-in required) */
+  if(/^[0-9TZ-]+_[A-Za-z0-9._-]+\.glb$/i.test(up||'')){const v='upload:'+up;URLS[v]='/api/uploads/file?name='+encodeURIComponent(up);LABELS[v]=up.replace(/^[0-9TZ-]+_/,'')+' (private upload)';GENERATED[v]={id:null,title:LABELS[v],category:'characters'};}
   const cats=Array.isArray(d.categories)&&d.categories.length?d.categories:WB_CATS;
   sel.innerHTML='';
   for(const c of cats){
@@ -477,14 +483,14 @@ let mixer=null;const clock=new THREE.Clock();
 /* animated models (creatures: Idle, Walk, Run, Sit, Lay; flyers: Flap, Glide): one button per clip, plus Still */
 function setAnims(clips){
   const bar=document.getElementById('anims');bar.textContent='';
-  if(!clips.length){bar.hidden=true;return;}
+  if(!clips.length){bar.hidden=true;window.__mfStopAnims=null;return;}
   mixer=new THREE.AnimationMixer(root);let cur=null;
   const play=(clip,btn)=>{const a=clip?mixer.clipAction(clip):null;if(cur&&cur!==a)cur.fadeOut(.25);
     if(a){a.reset().fadeIn(.25).play();}else if(cur){cur.stop();mixer.stopAllAction();}
     cur=a;for(const b of bar.children)b.classList.toggle('on',b===btn);};
   for(const c of clips){const b=document.createElement('button');b.type='button';b.textContent=c.name;b.dataset.clip=c.name;b.onclick=()=>play(c,b);bar.appendChild(b);}
   const still=document.createElement('button');still.type='button';still.textContent='Still';still.onclick=()=>play(null,still);bar.appendChild(still);
-  bar.hidden=false;
+  bar.hidden=false;window.__mfStopAnims=()=>play(null,still);
   const first=clips.find(c=>/^idle$/i.test(c.name))||clips[0];play(first,[...bar.children].find(b=>b.dataset.clip===first.name));
 }
 const b64buf=t=>{const s=atob(t.trim());const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer;};
@@ -503,7 +509,7 @@ function contextFor(id){
 async function load(id,preview=null){
   const seq=++loadSeq, title=contextFor(id), key=preview||id;
   const gen=GENERATED[id], modelId=LIB_IDS[id]||gen?.id;
-  window.mfSetAssetNavigation?.(LIB_IDS[id]||(gen?id:''));
+  window.mfSetAssetNavigation?.(LIB_IDS[id]||(gen?.id?id:''));
   activeId=null;activeAsset=null;window.mfCorrections?.set(null);looks.detach();
   const partControls=document.getElementById('part-controls');partControls.inert=true;
   backOriginal.hidden=true;
@@ -534,14 +540,17 @@ async function load(id,preview=null){
   root.traverse(o=>{if(o.isMesh&&o.userData.home){o.position.copy(o.userData.home);o.scale.copy(o.userData.homeS);}});
   if(mixer){mixer.stopAllAction();mixer=null;}
   setAnims(parsed.animations||[]);
+  const faceRig=attachFaceRig(document.getElementById('face-rig'),root,{stopAnims:()=>window.__mfStopAnims?.(),onFace:faceCloseup});
   const box=new THREE.Box3().setFromObject(root);const c=box.getCenter(new THREE.Vector3());root.position.set(-c.x,-box.min.y,-c.z);scene.add(root);
   parts=[];root.traverse(o=>{if(o.isMesh){o.userData.mat=o.userData.mat||o.material;o.userData.home=o.position.clone();o.userData.homeS=o.scale.clone();parts.push(o);}});
   const groups={};for(const p of parts){const k=groupName(p);(groups[k]=groups[k]||[]).push(p);}
   GROUPS=groups;buildList();applyMode();history=[];future=[];sel=null;showSel();
+  if(faceRig&&mode==='clay')setMode('mats');
   let tris=0;for(const p of parts)tris+=(p.geometry.index?p.geometry.index.count:p.geometry.attributes.position.count)/3;
   st.textContent=`${title}${preview?' (edited copy)':''} · ${Object.keys(groups).length} parts · ${Math.round(tris).toLocaleString()} triangles`;
   /* small objects (e.g. a mug): scale the truck-sized camera presets to the model */
   {const sz=box.getSize(new THREE.Vector3());const md=Math.max(sz.x,sz.y,sz.z),k=md>12?md/9:Math.min(1,md/6.5*2.5); /* scenery kits (rows of trees, rocks, signs) are wider than a truck: step the cameras back */if(Math.abs(k-FITK)>1e-3||!loadedOnce){FITK=k;cam.near=Math.max(0.0005,0.05*k);cam.far=Math.max(200,k*60);cam.updateProjectionMatrix();ctl.minDistance=0.02*k;view('front34');loadedOnce=true;}}
+  if(faceRig)faceCloseup(); /* after the camera presets above, which would otherwise reset the view */
   const _sv=document.getElementById('seamv');if(truckOnly(id)&&_sv&&_sv.value&&!preview)seamView(_sv.value);
   if((/^(mug_|teacup_|dress_|pink_)/.test(id)||id.startsWith('lib:'))&&mode==='clay')document.getElementById('mats').click(); /* objects open in their real materials */
     activeId=id;partControls.inert=!!preview;
@@ -633,8 +642,15 @@ document.getElementById('c7c10').onclick=()=>{const m=document.getElementById('m
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTimeout(setBg,0)});
 (function loop(){requestAnimationFrame(loop);const dt=clock.getDelta();if(mixer)mixer.update(dt);ctl.update();R.render(scene,cam);})();
 window.__mfView={camera:cam,controls:ctl,baseAspect:16/9,reset:()=>view('front34')}; // hosted app: phone controls (mf-mobile.js)
+function faceCloseup(){if(!root)return;root.updateMatrixWorld(true);const rig=faceRigInfo(root),e=Object.values(findEyes(root,rig)).map(o=>o.getWorldPosition(new THREE.Vector3()));if(!e.length)return;
+  const up=new THREE.Vector3(...(rig?.up||[0,1,0])).normalize(),fwd=new THREE.Vector3(...(rig?.right||[1,0,0])).cross(up).normalize(); /* face looks along right x up */
+  const m=e[0].clone().add(e[e.length-1]).multiplyScalar(.5).addScaledVector(up,-0.03);ctl.target.copy(m);
+  cam.position.copy(m).addScaledVector(fwd,0.55).addScaledVector(new THREE.Vector3().crossVectors(up,fwd),0.12).addScaledVector(up,0.02);ctl.update();}
+document.getElementById('openfile').onclick=()=>document.getElementById('openfile-in').click();
+document.getElementById('openfile-in').onchange=async e=>{const f=e.target.files[0];if(!f)return;const v='local:'+f.name;URLS[v]=URL.createObjectURL(f);LABELS[v]=f.name+' (this device only)';GENERATED[v]={id:null,title:LABELS[v],category:'characters'};await addLibrary();picker.value=v;load(v);};
 size();await addLibrary();
-const requested=new URLSearchParams(location.search).get('model');
+const _up=new URLSearchParams(location.search).get('upload');
+const requested=new URLSearchParams(location.search).get('model')||(_up?'upload:'+_up:null);
 if(requested&&Object.hasOwn(vehiclePage,requested)){location.replace('/workbench/gt40.html?model='+vehiclePage[requested]);}
 else {
   picker.disabled=false;
