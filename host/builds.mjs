@@ -382,7 +382,7 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
         for (const n of all.sort()) { if (n.endsWith('.meta.json') || n.endsWith('.part')) continue;
           let meta = {}; try { meta = JSON.parse(await readFile(join(UPLOAD_DIR, n + '.meta.json'), 'utf8')); } catch {}
           if ((meta.note || '').toLowerCase().includes(re) || n.toLowerCase().includes(re)) hits.push(n); }
-        names = hits; }
+        names = hits; if (!hits.length) return json(res, 400, { error: 'no upload matches ' + JSON.stringify(b.match) }); }
       const [code, out] = await createBuild({ instruction: b.instruction, uploads: names, faces: b.faces }); return json(res, code, out);
     }
     if (p === '/api/inbox/builds/status' && req.method === 'POST') {
