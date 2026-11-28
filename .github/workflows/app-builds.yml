@@ -21,6 +21,9 @@ on:
       faces:
         description: 'Polygon count, 10000 to 400000 (optional)'
         required: false
+      photos_ref:
+        description: 'Branch holding the photos folder (optional; the app only takes builds from runs on main)'
+        required: false
   schedule:
     - cron: '17 * * * *'
 
@@ -50,6 +53,7 @@ jobs:
           MF_MATCH: ${{ github.event.inputs.match }}
           MF_PHOTOS: ${{ github.event.inputs.photos }}
           MF_FACES: ${{ github.event.inputs.faces }}
+          MF_PHOTOS_REF: ${{ github.event.inputs.photos_ref }}
           GITHUB_TOKEN: ${{ github.token }}
       - name: Check out the jobs branch (copies of inputs and outputs, monthly GPU spend)
         if: steps.poll.outputs.count != '0'

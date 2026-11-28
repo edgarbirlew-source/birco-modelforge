@@ -43,7 +43,7 @@ async function poll() {
   } else if (process.env.MF_INSTRUCTION && process.env.MF_PHOTOS) { // photos the owner sent in chat, kept in a folder on the mf-gen-jobs branch
     const gh = { Authorization: 'Bearer ' + process.env.GITHUB_TOKEN, 'User-Agent': 'modelforge-app-builds' }, repo = process.env.GITHUB_REPOSITORY;
     const dir = String(process.env.MF_PHOTOS).replace(/[^\w./-]/g, '').replace(/\.\./g, '');
-    let ref = process.env.GITHUB_REF_NAME || 'mf-gen-jobs', ls = await (await fetch(`https://api.github.com/repos/${repo}/contents/${dir}?ref=${encodeURIComponent(ref)}`, { headers: gh })).json();
+    let ref = process.env.MF_PHOTOS_REF || process.env.GITHUB_REF_NAME || 'mf-gen-jobs', ls = await (await fetch(`https://api.github.com/repos/${repo}/contents/${dir}?ref=${encodeURIComponent(ref)}`, { headers: gh })).json();
     if (!Array.isArray(ls)) { ref = 'mf-gen-jobs'; ls = await (await fetch(`https://api.github.com/repos/${repo}/contents/${dir}?ref=mf-gen-jobs`, { headers: gh })).json(); }
     const photos = [];
     for (const f of (Array.isArray(ls) ? ls : []).filter(f => /\.(jpe?g|png|webp)$/i.test(f.name)).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 16)) {
