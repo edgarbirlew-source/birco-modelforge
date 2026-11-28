@@ -142,7 +142,10 @@ def main():
             if a > 20: nbad += 1; worst.append((a, [round(float(x), 3) for x in mid]))
         bm.free()
     worst.sort(key=lambda w: -w[0])
+    from collections import Counter
+    where = Counter(tuple(round(c, 1) for c in p) for a, p in worst).most_common(12)      # where the creases are (10 cm cells)
     res['smooth'] = dict(edges=nedge, creases_over_20deg=nbad, creases_hidden_under_trim=hidden, feature_line_folds=nfeat, features=fpath, worst=[(round(a, 1), p) for a, p in worst[:8]],
+                         where=[(list(k), n) for k, n in where],
                          status='PASS' if nbad == 0 else 'FAIL')
     # ---- paint / textures / triangles
     texs = len(bpy.data.images)
@@ -158,7 +161,7 @@ def main():
     res['all'] = 'PASS' if all(res[k]['status'] == 'PASS' for k in ('size', 'outline', 'profile', 'smooth', 'paint', 'tris', 'overlap', 'orphan')) else 'FAIL'
     json.dump(res, open(out, 'w'), indent=1, default=float)
     print('GATES', json.dumps({k: (res[k]['status'] if isinstance(res[k], dict) else res[k]) for k in res}))
-    print('size', res['size']); print('outline', res['outline']); print('profile', {k: res['profile'][k] for k in ('max_dz_m', 'at_y', 'status')}); print('smooth', {k: res['smooth'][k] for k in ('edges', 'creases_over_20deg', 'worst')})
+    print('size', res['size']); print('outline', res['outline']); print('profile', {k: res['profile'][k] for k in ('max_dz_m', 'at_y', 'status')}); print('smooth', {k: res['smooth'][k] for k in ('edges', 'creases_over_20deg', 'worst', 'where')})
     print('tris', res['tris'], 'paint', res['paint'])
     print('overlap', res['overlap']['status'], res['overlap']['failing_pairs'], [(f['a'], f['b'], f['crossing_points'], f['points_under_1mm']) for f in res['overlap']['failures']])
     print('orphan', res['orphan']['status'], res['orphan']['failures'][:10])
