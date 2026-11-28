@@ -1684,41 +1684,46 @@
   },
   {
    "id": "ccc_air_heli",
-   "title": "Gunship Helicopter",
+   "title": "Gunship Helicopter v3",
    "date": "2026-11-27",
-   "glb": "data/ccc_air_heli_v1.glb",
-   "sha256": "53f7696e46e4c8e11b780ea60b6535a7ca082f60043fff90c469b2e4a7e8b579",
-   "thumb": "img/ccc_air_heli_v1.jpg",
+   "glb": "data/ccc_air_heli_v3.glb",
+   "sha256": "c9a61c89fa75a142103263a275b33f10161d610ddd2ddabae2d06155dcaa8e1f",
+   "thumb": "img/ccc_air_heli_v3.jpg",
    "photos": [
-    "img/ccc_air_heli_v1.jpg",
-    "img/ccc_air_heli_v1_views.jpg"
+    "img/ccc_air_heli_v3.jpg",
+    "img/ccc_air_heli_v3_before_after.jpg"
    ],
-   "summary": "Cross Country Chaos Gunship Helicopter (game slot 42_gunship_heli), library copy v1 (2026-11-27) of the game model Edgar called good: armored attack helicopter, same shape, colours and materials as the game file. 13.6 m long, 10.4 m across the rotor, 3.7 m tall; metres, Y up, nose -Z.",
-   "source": "Imported unchanged from the game file car-game assets/vehicles/heli.glb (Edgar already approved this look in the game); only long thin triangles were split (each long edge cut at its midpoint, no zero-area triangles), so the shape, colours and materials are the same. Script recon/novelty/import_game_air.py. Photos: Cycles renders; the views photo is the game file (left) against this copy (right).",
+   "summary": "Cross Country Chaos Gunship Helicopter (game slot 42_gunship_heli), v3 (2026-11-28): Edgar asked for door seams, trim pieces and everything that makes it look real. Same airframe, size and colours as the game. Doors and bays on both flanks (nose avionics, ammunition, forward and aft equipment bays) with shut lines, hinges, flush handles and rivet rows; access panels on the engine deck, tail cone, boom and both engine cowls; rivet rings at the fuselage panel joints. Canopies: see-through, centre spine frames, sill rails, hinges; gunner and pilot stations with seats, headrests, side consoles, instrument panels with lit screens, glare shields and sticks. Engines: intake lip rings and screens, cooling louvres, exhaust liners with turbine faces and deflector hoods. Rotor head with grips, lead-lag dampers, pitch links, swashplate and a mast fairing; white blade tips; tail rotor hub with pitch links and a gearbox fairing; drive-shaft cover along the boom; tail skid. Wire-strike cutters above the canopy and under the chin; rocket pods with tube mouths, bands, pylons and sway braces; gun with cooling shroud; nose sensor turret; antennas, nose pitot, grab handles, static ports, kick-in steps, fuel cap; skid shoes, step pads and saddles; red beacons and green formation lights. Clear coat on the paint. 29,832 triangles; lighter game copy evidence/heli_game/heli.glb 24,656 (no rivet heads). The game still flies v1 (archived as ccc_air_heli_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py) from ModelForge blueprint recon/aircraft/bp_heli.json (\"detail\": 1), with the helicopter detail step in recon/aircraft/heli_detail.py (the car-game file is not edited; --lite builds the game copy). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
    "checks": [
     [
-     "Size: same as the game file heli.glb (13.62 x 10.44 x 3.68 m)",
+     "Same airframe size as the game model: 13.63 x 10.46 x 3.68 m (game v1: 13.62 x 10.44 x 3.68 m)",
      true
     ],
     [
-     "Triangles: 7,352",
+     "Clean mesh (Perceptifx PFX-M01): 0.000% stretched, 0.03% zero-area, on both the full file and the game copy",
      true
     ],
     [
-     "Look unchanged: renders of the game file and this copy differ by 0.3 grey levels on average (out of 255)",
+     "Triangles: 29,832 here, 24,656 in the game copy (game budget 60,000)",
      true
     ],
     [
-     "Long thin triangles (Perceptifx PFX-M01): 0 after the split (game file about 2%)",
+     "Rotors stay their own spinning parts: rotor_main and spin_x_tail, with the hub parts and blade tips inside them",
      true
     ],
     [
-     "Game copy: the game keeps its own file; this is a library copy for the Workbench, nothing goes to the game",
+     "Owner look review on v3",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves (game still flies v1)",
      null
     ]
    ],
    "kind": "aircraft",
-   "category": "vehicles"
+   "category": "vehicles",
+   "use": "viewer"
   },
   {
    "id": "ccc_air_triangle",
