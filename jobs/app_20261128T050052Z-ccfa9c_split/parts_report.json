@@ -1,0 +1,208 @@
+{
+ "source": "/home/runner/work/birco-modelforge/birco-modelforge/work/split_20261128T050052Z-ccfa9c/model.glb",
+ "out": "/home/runner/work/birco-modelforge/birco-modelforge/work/parts_20261128T050052Z-ccfa9c.glb",
+ "parts": {
+  "bumper_front": {
+   "triangles": 10025,
+   "surface_pct": 2.72
+  },
+  "bumper_rear": {
+   "triangles": 7711,
+   "surface_pct": 2.17
+  },
+  "deck_lid": {
+   "triangles": 3711,
+   "surface_pct": 2.72
+  },
+  "door_left": {
+   "triangles": 13359,
+   "surface_pct": 5.68
+  },
+  "door_right": {
+   "triangles": 9860,
+   "surface_pct": 4.8
+  },
+  "exhaust_left": {
+   "triangles": 424,
+   "surface_pct": 0.1
+  },
+  "front_fender_left": {
+   "triangles": 12927,
+   "surface_pct": 4.02
+  },
+  "front_fender_right": {
+   "triangles": 16233,
+   "surface_pct": 4.85
+  },
+  "grille": {
+   "triangles": 3158,
+   "surface_pct": 0.89
+  },
+  "headlamp_left": {
+   "triangles": 615,
+   "surface_pct": 0.19
+  },
+  "headlamp_right": {
+   "triangles": 387,
+   "surface_pct": 0.13
+  },
+  "hood": {
+   "triangles": 12088,
+   "surface_pct": 6.98
+  },
+  "interior": {
+   "triangles": 25370,
+   "surface_pct": 6.05
+  },
+  "mirror_left": {
+   "triangles": 1005,
+   "surface_pct": 0.17
+  },
+  "mirror_right": {
+   "triangles": 839,
+   "surface_pct": 0.15
+  },
+  "nose_panel": {
+   "triangles": 2423,
+   "surface_pct": 0.68
+  },
+  "rear_quarter_left": {
+   "triangles": 11916,
+   "surface_pct": 4.12
+  },
+  "rear_quarter_right": {
+   "triangles": 10752,
+   "surface_pct": 3.71
+  },
+  "rear_window": {
+   "triangles": 1498,
+   "surface_pct": 1.98
+  },
+  "roof": {
+   "triangles": 14152,
+   "surface_pct": 8.14
+  },
+  "side_glass_left": {
+   "triangles": 2882,
+   "surface_pct": 0.88
+  },
+  "side_glass_right": {
+   "triangles": 1956,
+   "surface_pct": 0.37
+  },
+  "tail_panel": {
+   "triangles": 4343,
+   "surface_pct": 2.25
+  },
+  "trim_rear_right": {
+   "triangles": 233,
+   "surface_pct": 0.08
+  },
+  "underbody": {
+   "triangles": 73911,
+   "surface_pct": 22.57
+  },
+  "wheel_front_left": {
+   "triangles": 15289,
+   "surface_pct": 3.27
+  },
+  "wheel_front_right": {
+   "triangles": 12270,
+   "surface_pct": 2.66
+  },
+  "wheel_rear_left": {
+   "triangles": 14791,
+   "surface_pct": 3.19
+  },
+  "wheel_rear_right": {
+   "triangles": 13351,
+   "surface_pct": 2.68
+  },
+  "windshield": {
+   "triangles": 2521,
+   "surface_pct": 1.81
+  }
+ },
+ "count": 30,
+ "triangles": 300000,
+ "seen_pct": 59.0,
+ "info": {
+  "front_low": true,
+  "axles": [
+   0.174,
+   0.195,
+   0.78,
+   0.776
+  ],
+  "belt": 0.704,
+  "mirrors": 5
+ },
+ "seconds": 1636,
+ "spec_check": [
+  {
+   "check": "length",
+   "expected_m": 4.76,
+   "measured_m": 4.76,
+   "off_pct": 0.0,
+   "pass": true,
+   "tol_pct": 3.0,
+   "source": "https://en.wikipedia.org/wiki/Boss_429_Mustang",
+   "note": "the builder already scales the model to this length, so it is not an independent check"
+  },
+  {
+   "check": "width",
+   "expected_m": 1.821,
+   "measured_m": 1.859,
+   "off_pct": 2.1,
+   "pass": true,
+   "tol_pct": 5.0,
+   "source": "https://en.wikipedia.org/wiki/Boss_429_Mustang"
+  },
+  {
+   "check": "height",
+   "expected_m": 1.28,
+   "measured_m": 1.294,
+   "off_pct": 1.1,
+   "pass": true,
+   "tol_pct": 5.0,
+   "source": "https://en.wikipedia.org/wiki/Boss_429_Mustang"
+  },
+  {
+   "check": "wheelbase",
+   "expected_m": 2.743,
+   "measured_m": 2.779,
+   "off_pct": 1.3,
+   "pass": true,
+   "tol_pct": 4.0,
+   "source": "https://www.ultimatecarpage.com/spec/8031/Ford-Mustang-Boss-429.html"
+  },
+  {
+   "check": "track_front",
+   "expected_m": 1.506,
+   "measured_m": 1.504,
+   "off_pct": -0.1,
+   "pass": true,
+   "tol_pct": 5.0,
+   "source": "https://www.ultimatecarpage.com/spec/8031/Ford-Mustang-Boss-429.html"
+  },
+  {
+   "check": "track_rear",
+   "expected_m": 1.486,
+   "measured_m": 1.501,
+   "off_pct": 1.0,
+   "pass": true,
+   "tol_pct": 5.0,
+   "source": "https://www.ultimatecarpage.com/spec/8031/Ford-Mustang-Boss-429.html"
+  },
+  {
+   "check": "mirror_size",
+   "expected_m": 0.267,
+   "measured_m": 0.204,
+   "off_pct": -23.8,
+   "pass": true,
+   "tol_pct": 35.0,
+   "source": "https://cgfordparts.com/products/outside-mirror-69-70-mustang-lh-4-25-base-length-holes-3-13-32-c9zz-17696-r",
+   "note": "69-70 Mustang outside mirror C9ZZ-17696-R, rectangular head, listed 10.5 x 4.25 x 3.75 (units not printed, read as inches); loose tolerance"
+  }
+ ]
+}
