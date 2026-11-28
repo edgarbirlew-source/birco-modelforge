@@ -1,0 +1,78 @@
+{
+ "id": "20261128T011652Z-d0dc88",
+ "created": "2026-11-28T01:16:52.865Z",
+ "state": "open",
+ "model": {
+  "source": "generated",
+  "id": "20261128T000355Z-10ebe6",
+  "title": "Buffalo",
+  "sha256": "1d0a09991b48615a6c83c6595aab1be869282de9477f97faef0e43fc0f953d0a",
+  "version": 0
+ },
+ "page": "/models/?m=job-20261128T000355Z-10ebe6",
+ "view": "front right corner",
+ "part": "",
+ "note": "Remove extra piece from antler/horn",
+ "from": "edit",
+ "correctionId": null,
+ "images": [
+  {
+   "n": 1,
+   "file": "1.jpg",
+   "bytes": 135238,
+   "kind": "picture",
+   "name": "19061.jpg",
+   "marks": [],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 1600,
+   "height": 1596,
+   "url": "/api/issues/image?id=20261128T011652Z-d0dc88&n=1"
+  },
+  {
+   "n": 2,
+   "file": "2.jpg",
+   "bytes": 157743,
+   "kind": "picture",
+   "name": "19058.jpg",
+   "marks": [],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 1600,
+   "height": 1596,
+   "url": "/api/issues/image?id=20261128T011652Z-d0dc88&n=2"
+  },
+  {
+   "n": 3,
+   "file": "3.jpg",
+   "bytes": 165073,
+   "kind": "picture",
+   "name": "19055.jpg",
+   "marks": [],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 1600,
+   "height": 1596,
+   "url": "/api/issues/image?id=20261128T011652Z-d0dc88&n=3"
+  },
+  {
+   "n": 4,
+   "file": "4.jpg",
+   "bytes": 143336,
+   "kind": "picture",
+   "name": "19052.jpg",
+   "marks": [],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 1600,
+   "height": 1596,
+   "url": "/api/issues/image?id=20261128T011652Z-d0dc88&n=4"
+  }
+ ],
+ "github": null,
+ "history": []
+}
