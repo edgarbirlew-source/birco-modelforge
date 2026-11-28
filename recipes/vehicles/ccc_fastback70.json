@@ -1,0 +1,69 @@
+{
+ "schema": "birco-vehicle-recipe/1",
+ "id": "ccc_fastback70",
+ "title": "'70 Fastback",
+ "type": "coupe",
+ "builder": {
+  "cmd": "python3 recon/pony_v2/pony_g1.py {out} --car=fastback70",
+  "game_lod": "python3 recon/pony_v2/pony_g1.py {out_lod} --car=fastback70 --q=0.6 --qbody=0.75"
+ },
+ "spec": {
+  "_source": "The game's current file fastback70.glb (car-game assets/vehicles, MF-PONY2 sculpted model, 2026-11-21): overall size and wheel centres; nose +y, up +z, metres",
+  "length": 4.885,
+  "width": 1.852,
+  "height": 1.285,
+  "wheel_centres": {
+   "wheel_front_l": [
+    -0.75,
+    1.45,
+    0.335
+   ],
+   "wheel_front_r": [
+    0.75,
+    1.45,
+    0.335
+   ],
+   "wheel_rear_l": [
+    -0.75,
+    -1.29,
+    0.335
+   ],
+   "wheel_rear_r": [
+    0.75,
+    -1.29,
+    0.335
+   ]
+  }
+ },
+ "livery": {
+  "scheme": "orange paint (the game car's paint main 0xee8212) with a matte black hood panel and side stripes",
+  "materials": {
+   "paint_body": [
+    238,
+    130,
+    18
+   ]
+  }
+ },
+ "library": {
+  "id": "ccc_fastback70",
+  "game_slot": "70_fastback_70",
+  "game_file": "vehicles/fastback70.glb"
+ },
+ "history": [
+  {
+   "version": "v1",
+   "glb": "car-game assets/vehicles/fastback70.glb",
+   "review": "the game file today (MF-PONY2 sculpted model); not in the ModelForge library",
+   "lessons": []
+  },
+  {
+   "version": "v2",
+   "glb": "host/public/models/data/ccc_fastback70_v2.glb",
+   "review": "pending",
+   "date": "2026-11-27",
+   "edgar": null,
+   "lessons": []
+  }
+ ]
+}
