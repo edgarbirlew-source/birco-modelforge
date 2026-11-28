@@ -1590,36 +1590,36 @@
   },
   {
    "id": "ccc_air_heli",
-   "title": "Gunship Helicopter v2",
+   "title": "Gunship Helicopter v3",
    "date": "2026-11-27",
-   "glb": "data/ccc_air_heli_v2.glb",
-   "sha256": "0759c6b6ab63ea14f63b3da5a15e52a03c774ba99bfd26f29dbecb72b20f94e9",
-   "thumb": "img/ccc_air_heli_v2.jpg",
+   "glb": "data/ccc_air_heli_v3.glb",
+   "sha256": "c9a61c89fa75a142103263a275b33f10161d610ddd2ddabae2d06155dcaa8e1f",
+   "thumb": "img/ccc_air_heli_v3.jpg",
    "photos": [
-    "img/ccc_air_heli_v2.jpg",
-    "img/ccc_air_heli_v2_before_after.jpg"
+    "img/ccc_air_heli_v3.jpg",
+    "img/ccc_air_heli_v3_before_after.jpg"
    ],
-   "summary": "Cross Country Chaos Gunship Helicopter (game slot 42_gunship_heli) after the same finish and detail pass as the other aircraft (Edgar 2026-11-27: \"Make sure it has the same clean details as the other aircrafts\"): same airframe, size and colours. Clear coat on the paint; see-through tandem canopies with a gunner seat in front and a pilot seat behind (headrests, rails, instrument coamings, HUD glass) and sill rails; elevator hinge line and rudder outline; intake screens and exhaust liners with turbine faces in both engines, access-panel seams round the nacelles; rotor head with swashplate, pitch links and hub cap, white tips on the main and tail rotor blades (part of the spinning rotors); tube mouths in the rocket pods; nose sensor turret and gun muzzle ring; blade antennas on the boom and belly, nose pitot tubes; red anti-collision beacons on the spine and belly, green formation strips on the boom; crew steps. 19,958 triangles (game budget 60,000). The game still flies v1 (archived as ccc_air_heli_v1).",
-   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py) from ModelForge blueprint recon/aircraft/bp_heli.json (\"detail\": 1), with the helicopter detail step added by recon/aircraft/heli_detail.py (the car-game builder has none; the car-game file is not edited). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
+   "summary": "Cross Country Chaos Gunship Helicopter (game slot 42_gunship_heli), v3 (2026-11-28): Edgar asked for door seams, trim pieces and everything that makes it look real. Same airframe, size and colours as the game. Doors and bays on both flanks (nose avionics, ammunition, forward and aft equipment bays) with shut lines, hinges, flush handles and rivet rows; access panels on the engine deck, tail cone, boom and both engine cowls; rivet rings at the fuselage panel joints. Canopies: see-through, centre spine frames, sill rails, hinges; gunner and pilot stations with seats, headrests, side consoles, instrument panels with lit screens, glare shields and sticks. Engines: intake lip rings and screens, cooling louvres, exhaust liners with turbine faces and deflector hoods. Rotor head with grips, lead-lag dampers, pitch links, swashplate and a mast fairing; white blade tips; tail rotor hub with pitch links and a gearbox fairing; drive-shaft cover along the boom; tail skid. Wire-strike cutters above the canopy and under the chin; rocket pods with tube mouths, bands, pylons and sway braces; gun with cooling shroud; nose sensor turret; antennas, nose pitot, grab handles, static ports, kick-in steps, fuel cap; skid shoes, step pads and saddles; red beacons and green formation lights. Clear coat on the paint. 29,832 triangles; lighter game copy evidence/heli_game/heli.glb 24,656 (no rivet heads). The game still flies v1 (archived as ccc_air_heli_v1).",
+   "source": "Rule-built in Blender by the game's own aircraft builder (car-game assets/vehicles/aircraft/param/build_air.py) from ModelForge blueprint recon/aircraft/bp_heli.json (\"detail\": 1), with the helicopter detail step in recon/aircraft/heli_detail.py (the car-game file is not edited; --lite builds the game copy). Original design, no real aircraft copied, no photos, no third-party meshes. Licence record: ours.",
    "checks": [
     [
      "Same airframe size as the game model: 13.63 x 10.46 x 3.68 m (game v1: 13.62 x 10.44 x 3.68 m)",
      true
     ],
     [
-     "Clean mesh (Perceptifx PFX-M01): 0 zero-area, 0 stretched triangles",
+     "Clean mesh (Perceptifx PFX-M01): 0.000% stretched, 0.03% zero-area, on both the full file and the game copy",
      true
     ],
     [
-     "Under the game's 60,000-triangle budget (19,958)",
+     "Triangles: 29,832 here, 24,656 in the game copy (game budget 60,000)",
      true
     ],
     [
-     "Rotors stay their own spinning parts: rotor_main and spin_x_tail, with the new hub parts and blade tips inside them",
+     "Rotors stay their own spinning parts: rotor_main and spin_x_tail, with the hub parts and blade tips inside them",
      true
     ],
     [
-     "Owner look review on v2",
+     "Owner look review on v3",
      null
     ],
     [
