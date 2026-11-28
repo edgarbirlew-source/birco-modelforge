@@ -1308,6 +1308,92 @@
    "use": "viewer"
   },
   {
+   "id": "ccc_widebody",
+   "title": "Widebody Pony",
+   "date": "2026-11-28",
+   "glb": "data/ccc_widebody_mf3.glb",
+   "sha256": "900c32bac57309dc879887d5f202b3511c3b82d28783ac64b6b99089368453e0",
+   "thumb": "img/ccc_widebody_mf3.jpg",
+   "photos": [
+    "img/ccc_widebody_mf3.jpg",
+    "img/ccc_widebody_mf3_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Widebody Pony (game slot 72_widebody_pony): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Not in the game yet: the game keeps its current file until Edgar approves.",
+   "source": "Sculpted-volume body engine recon/pony (signed field + marching cubes, from branch mf-pony/sculpted-body, MF-PONY1/2; docs/PONY_MF1.md), rebuilt with bash recon/pony/run.sh widebody; look reference Edgar's own photo (2026-11-21). No badges, no photo pixels.",
+   "checks": [
+    [
+     "Same shape as the game car: outline side/front/top 1.00 against car-game assets/vehicles/widebody.glb, wheel centres and size unchanged",
+     true
+    ],
+    [
+     "Triangles: about 98k (game budget 100k)",
+     true
+    ],
+    [
+     "Lamps: clear and red lenses are see-through with a polished bowl behind; head lamps have a dark projector",
+     true
+    ],
+    [
+     "Perceptifx: clean mesh (0.00% zero-area) and every body panel takes paint (black cladding and the GT's carbon doors are livery paint that keeps its colour; grille mesh, underbody and carbon aero are hardware)",
+     true
+    ],
+    [
+     "Overlap and orphan tests (recon/sedan/gates.py) still fail by the engine design: parts are set into the sculpted body and the body is split by material into touching regions, same as the game file today",
+     null
+    ],
+    [
+     "Game copy: the game keeps its current widebody.glb until Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_trackgt",
+   "title": "Track Pony GT",
+   "date": "2026-11-28",
+   "glb": "data/ccc_trackgt_mf3.glb",
+   "sha256": "a5f5cf6016e16e0326a4017a2519d9de81770bf22af7f04d6c4db054ed3ed87a",
+   "thumb": "img/ccc_trackgt_mf3.jpg",
+   "photos": [
+    "img/ccc_trackgt_mf3.jpg",
+    "img/ccc_trackgt_mf3_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Track Pony GT (game slot 73_track_pony_gt): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Not in the game yet: the game keeps its current file until Edgar approves.",
+   "source": "Sculpted-volume body engine recon/pony (signed field + marching cubes, from branch mf-pony/sculpted-body, MF-PONY1/2; docs/PONY_MF1.md), rebuilt with bash recon/pony/run.sh trackgt; look reference Edgar's own photo (2026-11-21). No badges, no photo pixels.",
+   "checks": [
+    [
+     "Same shape as the game car: outline side/front/top 1.00 against car-game assets/vehicles/trackgt.glb, wheel centres and size unchanged",
+     true
+    ],
+    [
+     "Triangles: about 98k (game budget 100k)",
+     true
+    ],
+    [
+     "Lamps: clear and red lenses are see-through with a polished bowl behind; head lamps have a dark projector",
+     true
+    ],
+    [
+     "Perceptifx: clean mesh (0.00% zero-area) and every body panel takes paint (black cladding and the GT's carbon doors are livery paint that keeps its colour; grille mesh, underbody and carbon aero are hardware)",
+     true
+    ],
+    [
+     "Overlap and orphan tests (recon/sedan/gates.py) still fail by the engine design: parts are set into the sculpted body and the body is split by material into touching regions, same as the game file today",
+     null
+    ],
+    [
+     "Game copy: the game keeps its current trackgt.glb until Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
    "id": "ccc_groovy_van",
    "title": "Groovy Van",
    "date": "2026-11-27",
