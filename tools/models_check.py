@@ -92,6 +92,8 @@ def main():
     cats = {c['id'] for c in lib.get('categories', [])}
     for m in lib['models']:
         if m.get('category') not in cats: fails.append(f"{m['id']}: category {m.get('category')!r} is not one of {sorted(cats)}")
+        # Edgar 2026-11-28: avatars of real people sit in People, not Characters (cartoon/game characters)
+        if (m.get('kind') == 'avatar' or '_avatar' in m['id']) and m.get('category') != 'people': fails.append(f"{m['id']}: a person avatar belongs in the People category")
     # archive: hidden list of old models; every file is kept, none is also in the library or back in the workbench picker
     arch = json.load(open(os.path.join(LIB, 'archive.json')))['models']
     pub = os.path.join(ROOT, 'host', 'public')
