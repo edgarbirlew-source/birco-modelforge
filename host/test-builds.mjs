@@ -151,6 +151,12 @@ try {
   d = await (await fetch(base + '/api/inbox/builds' + K)).json(); assert.equal(d.builds[0].attempt, 2, 'retry is a new paid attempt');
   res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a bison', match: 'buffalo' }) });
   d = await res.json(); assert.equal(res.status, 200); assert.equal(d.job.images.length, 2, 'builder queues from uploads whose note matches');
+  // photos the owner sent in chat: the builder hands them over, they become uploads, and the build uses them
+  res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ instruction: 'make a boy, 1.5 m tall', faces: 400000, note: 'Cohen', photos: [{ name: 'c1.jpg', ext: 'jpg', data: jpg.toString('base64') }, { name: '../x.exe', ext: 'exe', data: 'AAAA' }] }) });
+  d = await res.json(); assert.equal(res.status, 200, JSON.stringify(d)); assert.equal(d.job.images.length, 1, 'only photos are kept'); assert.equal(d.job.faces, 400000); assert.equal(d.job.size.height_m, 1.5);
+  const ups = await (await fetch(base + '/api/uploads', { headers: { cookie } })).json();
+  assert.ok((ups.files || ups.uploads || ups).some?.(u => u.note === 'Cohen' && u.original === 'c1.jpg'), 'shows on the Uploads screen');
   console.log('ok retry and builder-queued builds');
   console.log('PASS test-builds');
 } finally { srv.kill(); }

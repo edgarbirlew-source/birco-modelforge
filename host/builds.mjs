@@ -287,15 +287,26 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       catch { if (!res.headersSent) return send(res, 404, 'Not found'); return; }
     }
     if (p === '/api/inbox/builds/create' && req.method === 'POST') { // a builder (workflow run) queues a build from photos already uploaded
-      let b; try { b = await body(req); } catch { return json(res, 400, { error: 'bad request' }); }
+      let b; try { b = await body(req, 40 * 1024 * 1024); } catch { return json(res, 400, { error: 'bad request' }); }
       let names = Array.isArray(b.uploads) ? b.uploads : [];
+      if (Array.isArray(b.photos) && b.photos.length) { // photos the owner sent in chat: saved as ordinary uploads (they show on the Uploads screen), then built
+        await mkdir(UPLOAD_DIR, { recursive: true }); names = [];
+        for (const [i, ph] of b.photos.slice(0, MAX_PHOTOS).entries()) {
+          const ext = PHOTO['.' + String(ph.ext || '').toLowerCase()]; const buf = Buffer.from(String(ph.data || ''), 'base64'); if (!ext || !buf.length) continue;
+          const original = String(ph.name || `photo_${i}.${ext}`).replace(/[^A-Za-z0-9._-]+/g, '_').slice(-80);
+          const n = new Date().toISOString().replace(/[:.]/g, '-') + '_' + i + '_' + original.replace(/^[._]+/, '');
+          await writeFile(join(UPLOAD_DIR, n), buf);
+          await writeFile(join(UPLOAD_DIR, n + '.meta.json'), JSON.stringify({ original, note: String(b.note || '').slice(0, 200), type: ext === 'jpg' ? 'image/jpeg' : 'image/' + ext, uploaded: now() }));
+          names.push(n);
+        }
+      }
       if (b.match) { const re = String(b.match).toLowerCase(); let all = []; try { all = await readdir(UPLOAD_DIR); } catch {}
         const hits = [];
         for (const n of all.sort()) { if (n.endsWith('.meta.json') || n.endsWith('.part')) continue;
           let meta = {}; try { meta = JSON.parse(await readFile(join(UPLOAD_DIR, n + '.meta.json'), 'utf8')); } catch {}
           if ((meta.note || '').toLowerCase().includes(re) || n.toLowerCase().includes(re)) hits.push(n); }
         names = hits; }
-      const [code, out] = await createBuild({ instruction: b.instruction, uploads: names }); return json(res, code, out);
+      const [code, out] = await createBuild({ instruction: b.instruction, uploads: names, faces: b.faces }); return json(res, code, out);
     }
     if (p === '/api/inbox/builds/status' && req.method === 'POST') {
       let b; try { b = await body(req); } catch { return json(res, 400, { error: 'bad request' }); }

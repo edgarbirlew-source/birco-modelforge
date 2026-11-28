@@ -48,7 +48,7 @@ async function saveJob(job) { const p = join(GEN_DIR, job.id, 'job.json'); await
 const publicJob = j => ({ id: j.id, name: j.name, kind: j.kind, status: j.status, created: j.created, finished: j.finished || null, error: j.error || null, est: j.est,
   images: j.images, model: j.model ? `/api/gen/file?id=${j.id}&f=model.glb` : null, bytes: j.bytes || null,
   // builds started from the Uploads screen (builds.mjs): the owner's own words and the builder's progress
-  route: j.route || 'replicate', instruction: j.instruction || null, purpose: j.purpose || null, step: j.step || null, cost: j.cost ?? null, size: j.size || null, engine: j.engine || null, summary: j.summary || null, photo_reason: j.photo_reason || null, understood_by: j.understood_by || null, faces: j.faces || null });
+  route: j.route || 'replicate', instruction: j.instruction || null, purpose: j.purpose || null, step: j.step || null, cost: j.cost ?? null, size: j.size || null, engine: j.engine || null, summary: j.summary || null, photo_reason: j.photo_reason || null, understood_by: j.understood_by || null, faces: j.faces || null, views: j.views ? Object.keys(j.views) : null });
 
 const outputs = o => Array.isArray(o) ? o : typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.values(o).flat() : [];
 async function refresh(job) { // poll Replicate for a running job; download the GLB when it is done

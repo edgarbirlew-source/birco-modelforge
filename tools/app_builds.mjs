@@ -36,9 +36,22 @@ const builds = async () => { try { return JSON.parse(await readFile(join(WORK, '
 
 async function poll() {
   await mkdir(WORK, { recursive: true });
+  const faces = process.env.MF_FACES || undefined;
   if (process.env.MF_INSTRUCTION && process.env.MF_MATCH) { // a builder queues a build from photos already uploaded
-    const r = await app('/api/inbox/builds/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: process.env.MF_INSTRUCTION, match: process.env.MF_MATCH }) });
+    const r = await app('/api/inbox/builds/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: process.env.MF_INSTRUCTION, match: process.env.MF_MATCH, faces }) });
     console.log('queued', JSON.stringify((await r.json()).job?.id));
+  } else if (process.env.MF_INSTRUCTION && process.env.MF_PHOTOS) { // photos the owner sent in chat, kept in a folder on the mf-gen-jobs branch
+    const gh = { Authorization: 'Bearer ' + process.env.GITHUB_TOKEN, 'User-Agent': 'modelforge-app-builds' }, repo = process.env.GITHUB_REPOSITORY;
+    const dir = String(process.env.MF_PHOTOS).replace(/[^\w./-]/g, '').replace(/\.\./g, '');
+    const ls = await (await fetch(`https://api.github.com/repos/${repo}/contents/${dir}?ref=mf-gen-jobs`, { headers: gh })).json();
+    const photos = [];
+    for (const f of (Array.isArray(ls) ? ls : []).filter(f => /\.(jpe?g|png|webp)$/i.test(f.name)).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 16)) {
+      const r = await fetch(`https://api.github.com/repos/${repo}/contents/${f.path}?ref=mf-gen-jobs`, { headers: { ...gh, Accept: 'application/vnd.github.raw' } });
+      photos.push({ name: f.name, ext: f.name.split('.').pop().toLowerCase().replace('jpeg', 'jpg'), data: Buffer.from(await r.arrayBuffer()).toString('base64') });
+    }
+    if (!photos.length) throw new Error('no photos in ' + dir);
+    const r = await app('/api/inbox/builds/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: process.env.MF_INSTRUCTION, photos, faces, note: process.env.MF_NOTE || '' }) });
+    const j = await r.json(); console.log('queued', JSON.stringify(j.job?.id), photos.length, 'photos', JSON.stringify(j.job?.views || null));
   }
   const { builds: list } = await (await app('/api/inbox/builds')).json();
   const take = list.slice(-2); // oldest first, at most two builds per run
