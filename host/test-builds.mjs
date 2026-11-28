@@ -8,8 +8,10 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { writeFileSync } from 'node:fs';
-import { readInstruction, understand, facesOf } from './builds.mjs';
-import { scaleGlb } from '../tools/app_builds.mjs';
+import { readInstruction, understand, facesOf, pickViews, heightOf } from './builds.mjs';
+import { scaleGlb, gpuJob } from '../tools/app_builds.mjs';
+import { jpegOrientation, uprightPhoto } from './photo-prep.mjs';
+import jpeg from 'jpeg-js';
 
 // 1. reading the owner's words
 let r = readInstruction('make a buffalo for the forest maps');
@@ -32,7 +34,39 @@ assert.ok(Math.abs(sc.scale - 1.5) < 1e-9 && Math.abs(sc.size[0] - 3) < 1e-9);
 const j2 = JSON.parse(sc.glb.toString('utf8', 20, 20 + sc.glb.readUInt32LE(12)));
 assert.deepEqual(j2.scenes[0].nodes, [1]); assert.deepEqual(j2.nodes[1].translation.map(v => v + 0), [0, 0.75, 0]); assert.equal(sc.glb.readUInt32LE(8), sc.glb.length);
 assert.equal(scaleGlb(Buffer.from('nope'), 3), null);
-console.log('ok real-size scaling');
+// a person is sized by height: the triangle above is 1 unit tall and 2 long, so it reads as lying down
+const sh = scaleGlb(glb, { height_m: 1.5, length_m: 0.5 });
+assert.equal(sh.by, 'height'); assert.ok(Math.abs(sh.scale - 1.5) < 1e-9 && Math.abs(sh.size[1] - 1.5) < 1e-9); assert.equal(sh.lying, true);
+assert.equal(scaleGlb(glb, { length_m: 3 }).by, 'length');
+console.log('ok real-size scaling (length, or height for people)');
+
+// 2a. people: height from the words; phone photos stood upright (EXIF turn note) and cut to the subject
+r = readInstruction('Make a 3d avatar of Cohen, 1.4 to 1.6 m tall'); assert.equal(r.kind, 'character'); assert.equal(r.size.height_m, 1.5);
+assert.equal(heightOf('150 cm'), 1.5); assert.equal(heightOf('a car'), null); assert.equal(readInstruction('make a boy').size.height_m, 1.7);
+{
+  const w = 40, hh = 20, px = Buffer.alloc(w * hh * 4); // left half red, right half blue, stored sideways
+  for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) { const q = (y * w + x) * 4; px[q] = x < w / 2 ? 250 : 0; px[q + 2] = x < w / 2 ? 0 : 250; px[q + 3] = 255; }
+  const raw = Buffer.from(jpeg.encode({ data: px, width: w, height: hh }, 95).data);
+  const tiff = Buffer.from([0x4d, 0x4d, 0, 42, 0, 0, 0, 8, 0, 1, 0x01, 0x12, 0, 3, 0, 0, 0, 1, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0]);
+  const app1 = Buffer.concat([Buffer.from([0xff, 0xe1]), Buffer.from([0, 0]), Buffer.from('Exif\0\0', 'latin1'), tiff]); app1.writeUInt16BE(app1.length - 2, 2);
+  const turned = Buffer.concat([raw.subarray(0, 2), app1, raw.subarray(2)]);
+  assert.equal(jpegOrientation(turned), 6); assert.equal(jpegOrientation(raw), 1); assert.equal(jpegOrientation(Buffer.from('png')), null);
+  const u = await uprightPhoto(turned, 1600); assert.ok(u.changed); assert.equal(u.width, 20); assert.equal(u.height, 40, 'stood upright: taller than wide');
+  const d = jpeg.decode(u.buf, { formatAsRGBA: true }); // rotated clockwise: the red (left) half is now on top
+  assert.ok(d.data[(2 * 20 + 10) * 4] > 200 && d.data[(37 * 20 + 10) * 4 + 2] > 200, 'red on top, blue below');
+  const c = await uprightPhoto(raw, 1600, [0, 0, 0.5, 1]); assert.ok(c.changed); assert.equal(c.width, 20, 'cut to the box');
+  assert.equal((await uprightPhoto(raw, 1600)).changed, false, 'an upright small photo is left alone');
+}
+// views: two or more straight, whole views make a multi-view build
+assert.deepEqual(pickViews([{ view: 'three_quarter', whole: true }, { view: 'left', whole: true }, { view: 'right', whole: true }, { view: 'front', whole: false }]), { left: 1, right: 2 });
+assert.equal(pickViews([{ view: 'front', whole: true }, { view: 'three_quarter', whole: true }]), null);
+{
+  const b = { id: 'x', instruction: 'make a car', faces: 400000, views: { left: 1, right: 2 }, photos: [0, 1, 2].map(n => ({ n, ext: 'jpg' })) };
+  const g = gpuJob(b, 'app_x'); assert.equal(g.model, 'hunyuan3d_2mv'); assert.deepEqual(g.views, { left: 'photo_1.jpg', right: 'photo_2.jpg' });
+  assert.equal(g.gpu_octree_resolution, 512); assert.equal(g.gpu_max_faces, 400000);
+  const g1 = gpuJob({ ...b, views: null, faces: null }, 'app_x'); assert.equal(g1.model, 'hunyuan3d_2'); assert.equal(g1.views, undefined); assert.equal(g1.gpu_max_faces, 150000); assert.equal(g1.gpu_octree_resolution, undefined);
+}
+console.log('ok people: height, upright photos, views, multi-view GPU job');
 
 // 2b. Claude reading the instruction and picking the photo (fake API on localhost; no key leaves the process)
 {
@@ -49,6 +83,8 @@ console.log('ok real-size scaling');
   assert.equal(u.by, 'Claude'); assert.equal(u.name, 'American Bison'); assert.equal(u.best_photo, 1); assert.equal(u.size.length_m, 3.2); assert.match(u.size.basis, /not measured/);
   const call = seen[0].body; assert.equal(call.model, 'claude-opus-5-5'); assert.equal(call.output_config.format.type, 'json_schema');
   assert.equal(call.messages[0].content.filter(c => c.type === 'image').length, 2); assert.ok(seen[0].h['x-api-key'] === 'test-key' || String(seen[0].h.authorization).endsWith('test-key'));
+  assert.equal(u.photos.length, 2); assert.equal(u.photos[0].view, 'other', 'no labels: other');
+  assert.ok(call.output_config.format.schema.required.includes('photos') && call.output_config.format.schema.required.includes('height_m'));
   fake.close(); process.env.ANTHROPIC_BASE_URL = 'http://127.0.0.1:9';
   const v = await understand('make a deer', [{ file: f0, ext: 'jpg' }]); assert.equal(v.by, 'word reader'); assert.equal(v.name, 'Deer');
   delete process.env.ANTHROPIC_API_KEY; delete process.env.ANTHROPIC_BASE_URL;

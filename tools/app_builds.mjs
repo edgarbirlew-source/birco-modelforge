@@ -65,23 +65,40 @@ async function prepare() {
   await mkdir(RUN, { recursive: true }); const ready = [];
   for (const b of list) {
     if (spent + RESERVE > CAP) { await status(b.id, { status: 'failed', error: `Not started: the GPU builder has used $${spent.toFixed(2)} of its $${CAP} monthly cap. Nothing was charged.` }); continue; }
-    const name = jobName(b), photos = b.photos.map(p => `photo_${p.n}.${p.ext}`);
-    const job = { id: name, model: 'hunyuan3d_2', images: photos, device: 'gpu', texture: true, gpu_attempt: 1, gpu_max_faces: Math.min(+b.faces || 150000, 400000), seed: 1234,
-      source: `ModelForge app build ${b.id}: owner's instruction "${b.instruction}". Owner-uploaded photos; the first is the input.`, app_build: b };
+    const name = jobName(b), job = gpuJob(b, name), photos = job.images;
     for (const dir of [join(GJ, 'jobs', name), join(RUN, name)]) {
       await mkdir(dir, { recursive: true });
       for (const f of photos) await cp(join(WORK, b.id, f), join(dir, f));
       await writeFile(join(dir, 'job.json'), JSON.stringify(job, null, 1));
     }
-    await status(b.id, { status: 'building', step: 'Building on the GPU: cutting the subject out of the photo, making the shape, then painting it. Usually 15 to 40 minutes.' });
+    await status(b.id, { status: 'building', step: job.views
+      ? `Building on the GPU from the ${Object.keys(job.views).join(', ')} views together: cutting the subject out of each photo, making the shape, then painting it. Usually 15 to 40 minutes.`
+      : 'Building on the GPU: cutting the subject out of the photo, making the shape, then painting it. Usually 15 to 40 minutes.' });
     ready.push(b.id); spent += RESERVE;
   }
   out('count', ready.length);
 }
 
-// Puts the model at a believable size: longest horizontal side = the typical length, standing on the ground, centred.
+// The GPU job for one build. With two or more straight views (front/left/back/right, labelled by Claude in the app)
+// it uses Hunyuan3D-2mv, which builds from all of them together; otherwise Hunyuan3D-2 from the first (clearest) photo.
+// A high polygon count (300k+) also gets a finer shape grid (octree 512), so small parts such as hands, hair and
+// mirrors come through before the mesh is reduced to the count asked for.
+export function gpuJob(b, name) {
+  const photos = b.photos.map(p => `photo_${p.n}.${p.ext}`), file = n => { const p = b.photos.find(q => q.n === n); return p ? `photo_${p.n}.${p.ext}` : null; };
+  const views = {}; for (const [k, n] of Object.entries(b.views || {})) { const f = file(n); if (f && ['front', 'left', 'back', 'right'].includes(k)) views[k] = f; }
+  const mv = Object.keys(views).length >= 2, faces = Math.min(+b.faces || 150000, 400000);
+  return { id: name, model: mv ? 'hunyuan3d_2mv' : 'hunyuan3d_2', images: photos, ...(mv ? { views } : {}), device: 'gpu', texture: true, gpu_attempt: 1,
+    gpu_max_faces: faces, ...(faces >= 300000 ? { gpu_octree_resolution: 512 } : {}), seed: 1234,
+    source: `ModelForge app build ${b.id}: owner's instruction "${b.instruction}". Owner-uploaded photos; ` +
+      (mv ? `built from the ${Object.keys(views).join(', ')} views together.` : 'the first is the input.'), app_build: b };
+}
+
+// Puts the model at a believable size, standing on the ground, centred: a person or upright character by its height
+// (size.height_m, top of head to feet), anything else by its longest horizontal side (size.length_m or a number).
 // Only when the file has plain top-level nodes (no rotations), so the box read from the accessors is the real box.
-export function scaleGlb(buf, lengthM) {
+// lying: true when a character's height is not its biggest side (it may be lying down; reported, not guessed at).
+export function scaleGlb(buf, size) {
+  const lengthM = typeof size === 'number' ? size : size?.length_m, heightM = typeof size === 'object' ? size?.height_m : null;
   if (buf.toString('latin1', 0, 4) !== 'glTF') return null;
   const jl = buf.readUInt32LE(12), j = JSON.parse(buf.toString('utf8', 20, 20 + jl)), rest = buf.subarray(20 + jl);
   const sc = j.scenes?.[j.scene || 0]; if (!sc?.nodes?.length) return null;
@@ -92,13 +109,14 @@ export function scaleGlb(buf, lengthM) {
       for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], a.min[k]); hi[k] = Math.max(hi[k], a.max[k]); } }
     return (n.children || []).every(c => walk(c, depth + 1)); };
   if (!sc.nodes.every(n => walk(n, 0)) || !isFinite(lo[0])) return null;
-  const len = Math.max(hi[0] - lo[0], hi[2] - lo[2]); if (!(len > 0)) return null;
-  const s = lengthM / len;
+  const len = Math.max(hi[0] - lo[0], hi[2] - lo[2]), tall = hi[1] - lo[1];
+  const s = heightM > 0 && tall > 0 ? heightM / tall : lengthM > 0 && len > 0 ? lengthM / len : 0; if (!(s > 0)) return null;
   j.nodes.push({ name: 'mf_real_size', scale: [s, s, s], translation: [-s * (lo[0] + hi[0]) / 2, -s * lo[1], -s * (lo[2] + hi[2]) / 2], children: sc.nodes });
   sc.nodes = [j.nodes.length - 1];
   let js = Buffer.from(JSON.stringify(j)); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 0x20)]);
   const head = Buffer.alloc(20); head.write('glTF', 0, 'latin1'); head.writeUInt32LE(2, 4); head.writeUInt32LE(20 + js.length + rest.length, 8); head.writeUInt32LE(js.length, 12); head.write('JSON', 16, 'latin1');
-  return { glb: Buffer.concat([head, js, rest]), scale: s, size: [(hi[0] - lo[0]) * s, (hi[1] - lo[1]) * s, (hi[2] - lo[2]) * s] };
+  return { glb: Buffer.concat([head, js, rest]), scale: s, by: heightM > 0 ? 'height' : 'length', lying: heightM > 0 && tall < len,
+    size: [(hi[0] - lo[0]) * s, (hi[1] - lo[1]) * s, (hi[2] - lo[2]) * s] };
 }
 
 async function finish() {
@@ -114,7 +132,7 @@ async function finish() {
       continue;
     }
     let glb = await readFile(file), scaled = 0;
-    if (b.size?.length_m) { const r = scaleGlb(glb, b.size.length_m); if (r) { glb = r.glb; scaled = 1; console.log(b.id, 'scaled x' + r.scale.toFixed(3), 'size m', r.size.map(v => v.toFixed(2)).join(' x ')); } }
+    if (b.size?.length_m || b.size?.height_m) { const r = scaleGlb(glb, b.size); if (r) { glb = r.glb; scaled = 1; console.log(b.id, 'scaled by ' + r.by + ' x' + r.scale.toFixed(3), 'size m', r.size.map(v => v.toFixed(2)).join(' x '), r.lying ? 'WARNING: wider than tall' : ''); } }
     await writeFile(join(GJ, 'jobs', name, 'out_gpu', 'app_model.glb'), glb);
     await app(`/api/inbox/builds/result?id=${encodeURIComponent(b.id)}&scaled=${scaled}${cost != null ? '&cost=' + cost : ''}`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: glb });
     console.log(b.id, 'model sent to the app', glb.length, 'bytes', textured(file) ? '(textured)' : '(shape only)');
