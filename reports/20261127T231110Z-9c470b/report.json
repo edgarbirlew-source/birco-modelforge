@@ -1,0 +1,32 @@
+{
+ "id": "20261127T231110Z-9c470b",
+ "created": "2026-11-27T23:11:10.068Z",
+ "state": "open",
+ "model": {
+  "source": "library",
+  "id": "scn_rocks",
+  "title": "Scenery kit: rocks",
+  "sha256": "5f6717685f9550a2244a7b0bc529bae8eb487ff9b3575e29048a4ec26a493a4b",
+  "version": 0
+ },
+ "page": "Edit with instructions",
+ "view": "",
+ "part": "",
+ "note": "This need more polygons so they don't look so computer generated",
+ "from": "edit",
+ "correctionId": "0950bc7a-86e6-4f41-9095-a6fddec6e98d",
+ "images": [],
+ "github": null,
+ "history": [],
+ "builder": {
+  "correctionId": "0950bc7a-86e6-4f41-9095-a6fddec6e98d",
+  "at": "2026-11-27T23:11:10.065Z",
+  "clauses": [
+   {
+    "text": "This need more polygons so they don't look so computer generated",
+    "parts": [],
+    "reason": "I could not tell which part this is about, and I could not turn it into a change I can make here (resize, move, reshape, smooth, look, colour or remove), so it needs a builder."
+   }
+  ]
+ }
+}
