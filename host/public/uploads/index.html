@@ -36,12 +36,12 @@ button[disabled]{opacity:.5}
 <label class="pick">Choose photos or files<small>Camera roll, camera, or any file, up to 200 MB each</small><input id="file" type="file" multiple hidden></label>
 <div id="chosen"></div>
 <label for="note" class="lbl">What should ModelForge make?</label>
-<textarea id="note" placeholder="e.g. make a buffalo for the forest maps. Leave empty to only store the files."></textarea>
+<textarea id="note" placeholder="e.g. make a buffalo for the forest maps, or with no photos: make a 1969 Boss 429 Mustang. Leave empty to only store the files."></textarea>
 <label for="faces" class="lbl">Detail (triangles)</label>
 <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><select id="faces" style="font-size:15px;padding:8px;border-radius:6px">
 <option value="50000">Game, light: 50,000</option><option value="100000">Game car limit: 100,000</option><option value="150000" selected>Standard: 150,000</option><option value="300000">High: 300,000</option><option value="400000">Maximum: 400,000</option><option value="custom">Type a number…</option></select>
 <input id="facesN" type="number" inputmode="numeric" min="10000" max="400000" step="10000" placeholder="e.g. 250000" hidden style="font-size:15px;padding:8px;width:150px;border-radius:6px"></div>
-<small class="sub" style="display:block;margin:4px 0 8px">How many triangles the builder keeps, 10,000 to 400,000. A car's detail version in the game may have up to 100,000; more is for close-ups in the Workbench. More triangles give a finer mesh but cannot add what the photo does not show.</small>
+<small class="sub" style="display:block;margin:4px 0 8px">How many triangles the builder keeps, 10,000 to 400,000. A car's detail version in the game may have up to 100,000; more is for close-ups in the Workbench. More triangles give a finer mesh but cannot add what the photos do not show. <b>Best results:</b> add straight photos from the front, both sides and the back (up to 16); ModelForge builds from all of them together.</small>
 <div id="plan" class="plan" hidden></div>
 <button class="primary" id="go" disabled>Upload</button>
 <div class="bar" hidden id="bar"><i></i></div><div id="msg"></div>
@@ -58,8 +58,8 @@ const isPhoto = n => /\.(jpe?g|png|webp)$/i.test(n);
 function label() {
   const want = $('note').value.trim();
   if (files.length) $('go').textContent = want ? 'Upload and build' : 'Upload';
-  else $('go').textContent = ticked.size ? `Build from ${ticked.size} ticked photo${ticked.size > 1 ? 's' : ''}` : 'Upload';
-  $('go').disabled = !(files.length || (ticked.size && want));
+  else $('go').textContent = ticked.size ? `Build from ${ticked.size} ticked photo${ticked.size > 1 ? 's' : ''}` : want && WORDS ? 'Build from my words' : 'Upload';
+  $('go').disabled = !(files.length || (ticked.size && want) || (want && WORDS));
 }
 $('faces').onchange = () => { $('facesN').hidden = $('faces').value !== 'custom'; if (!$('facesN').hidden) $('facesN').focus(); };
 let planT = null;
@@ -68,13 +68,17 @@ async function plan() {
   if (!want) { $('plan').hidden = true; return; }
   clearTimeout(planT); planT = setTimeout(async () => {
     try { const r = await (await fetch('/api/builds/read?text=' + encodeURIComponent(want))).json();
-      const size = r.size ? `, about ${r.size.length_m} m long (typical size, not measured)` : '';
-      $('plan').innerHTML = `ModelForge will make <b>${esc(r.name)}</b> (${esc(r.kind)})${r.purpose ? ' for ' + esc(r.purpose) : ''}${esc(size)} from the photos, on its own GPU builder` +
+      WORDS = !!r.words; label();
+      const size = r.size?.height_m ? `, about ${r.size.height_m} m tall` : r.size?.length_m ? `, about ${r.size.length_m} m long (typical size, not measured)` : '';
+      const noPhotos = !files.length && !ticked.size;
+      $('plan').innerHTML = `ModelForge will make <b>${esc(r.name)}</b> (${esc(r.kind)})${r.purpose ? ' for ' + esc(r.purpose) : ''}${esc(size)} ` +
+        (noPhotos ? (r.words ? `from your words: it looks up what it looks like, draws front, side and back reference views (about $${r.words.cost} on your ${esc(r.words.by)} account), then builds from them` : 'once you add photos (to build from words alone, ModelForge needs a Gemini or OpenAI key)') : 'from the photos') + ', on its own GPU builder' +
         (GPU ? ` (about $${GPU.est} a build, inside your $${GPU.cap}/month GPU cap)` : '') + '. ' + (INSTANT ? 'It starts right away.' : 'The builder checks for new work every hour.') +
         (r.smart ? ' When you start it, ModelForge also looks at the photos to pick the clearest one and to check the name and size.' : '') + ' When it is ready it shows under Builds with an Open in Workbench button.';
       $('plan').hidden = false; } catch {}
   }, 250);
 }
+let WORDS = false;
 $('note').oninput = plan;
 $('file').onchange = e => { files = [...e.target.files]; $('chosen').textContent = files.length ? files.map(f => f.name + ' (' + size(f.size) + ')').join(', ') : ''; label(); };
 function put(f, note, onp) { return new Promise((ok, bad) => { const x = new XMLHttpRequest(); x.open('POST', '/api/uploads');
@@ -96,7 +100,11 @@ $('go').onclick = async () => {
       for (const [i, f] of files.entries()) { $('msg').textContent = 'Uploading ' + (i + 1) + ' of ' + files.length + ': ' + f.name;
         const r = await put(f, want, p => $('bar').firstChild.style.width = Math.round(((i + p) / files.length) * 100) + '%'); done++; if (r.name) names.push(r.name); } }
     else names.push(...ticked);
-    if (want && names.some(isPhoto)) {
+    if (want && !names.length && WORDS) {
+      $('msg').textContent = 'Starting the build from your words…';
+      const job = await startBuild(want, []);
+      $('msg').style.color = 'var(--ok)'; $('msg').textContent = `Build started: ${job.name}. ${job.step || ''} Follow it under Builds below.`;
+    } else if (want && names.some(isPhoto)) {
       $('msg').textContent = 'Starting the build…';
       const job = await startBuild(want, names.filter(isPhoto));
       $('msg').style.color = 'var(--ok)'; $('msg').textContent = (done ? 'Uploaded ' + done + ' file' + (done > 1 ? 's' : '') + '. ' : '') + `Build started: ${job.name}. ${job.step || ''} Follow it under Builds below.`;
@@ -106,7 +114,7 @@ $('go').onclick = async () => {
   } catch (e) { $('msg').style.color = 'var(--bad)'; $('msg').textContent = (done ? 'Uploaded ' + done + ' file(s), then stopped: ' : 'Stopped: ') + e.message; }
   $('bar').hidden = true; $('bar').firstChild.style.width = '0'; label(); load(); loadBuilds();
 };
-const BST = { queued: ['Waiting for the builder', 'warn'], building: ['Building', 'warn'], succeeded: ['Ready', 'ok'], failed: ['Did not finish', 'bad'] };
+const BST = { preparing: ['Making reference pictures', 'warn'], queued: ['Waiting for the builder', 'warn'], building: ['Building', 'warn'], succeeded: ['Ready', 'ok'], failed: ['Did not finish', 'bad'] };
 let buildT = null;
 async function loadBuilds() {
   try { const r = await fetch('/api/builds'); if (!r.ok) return; const d = await r.json(); GPU = d.gpu; INSTANT = d.instant;
@@ -114,13 +122,13 @@ async function loadBuilds() {
     $('builds').innerHTML = d.builds.map(b => { const [t, c] = BST[b.status] || [b.status, 'warn'];
       const wb = b.status === 'succeeded' ? `/workbench/?model=job-${encodeURIComponent(b.id)}` : null;
       return `<div class="build">${b.images?.[0] ? `<img class="thumb" loading="lazy" alt="" src="${esc(b.images[0])}">` : '<div class="thumb">3D</div>'}
-      <div><b>${esc(b.name)}</b><small>“${esc(b.instruction || '')}” · ${new Date(b.created).toLocaleString()} · ${b.images?.length || 0} photo${b.images?.length === 1 ? '' : 's'}</small>
-      <div class="st ${c}">${esc(t)}${b.faces ? ` · ${Number(b.faces).toLocaleString()} triangles` : ''}${b.cost != null ? ` · GPU cost about $${Number(b.cost).toFixed(2)}` : ''}</div>
+      <div><b>${esc(b.name)}</b><small>“${esc(b.instruction || '')}” · ${new Date(b.created).toLocaleString()} · ${b.images?.length || 0} ${b.from_words ? 'drawn view' : 'photo'}${b.images?.length === 1 ? '' : 's'}</small>
+      <div class="st ${c}">${esc(t)}${b.views ? ` · built from the ${esc(b.views.join(", "))} views together` : ""}${b.faces ? ` · ${Number(b.faces).toLocaleString()} triangles` : ''}${b.cost != null ? ` · GPU cost about $${Number(b.cost).toFixed(2)}` : ''}</div>
       ${b.summary ? `<small>${esc(b.summary)}${b.photo_reason ? ' Photo used: ' + esc(b.photo_reason) : ''}</small>` : ''}
       <small>${esc(b.status === 'failed' ? (b.error || '') : (b.step || ''))}</small>
       <div class="row">${wb ? `<a class="go" href="${wb}">Open in Workbench</a><a href="/models/?m=job-${encodeURIComponent(b.id)}">See on Models</a>` : ''}${b.status === 'failed' ? `<button data-retry="${esc(b.id)}">Try again</button>` : ''}</div></div></div>`; }).join('');
     $('builds').querySelectorAll('button[data-retry]').forEach(x => x.onclick = async () => { x.disabled = true; await fetch('/api/builds/retry?id=' + encodeURIComponent(x.dataset.retry), { method: 'POST', headers: { 'X-MF': '1' } }); loadBuilds(); });
-    clearTimeout(buildT); if (d.builds.some(b => b.status === 'queued' || b.status === 'building')) buildT = setTimeout(loadBuilds, 20000);
+    clearTimeout(buildT); if (d.builds.some(b => ['preparing', 'queued', 'building'].includes(b.status))) buildT = setTimeout(loadBuilds, 20000);
   } catch {}
 }
 async function load() {

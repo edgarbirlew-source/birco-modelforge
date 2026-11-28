@@ -106,7 +106,7 @@ def pack_raw(d):
 def pack(d):
     # Images are re-encoded as WebP (alpha kept) at most 768 px on the long side; the models condition on ~518 px.
     # This keeps the job small enough to travel in the pod's environment. job.json is rewritten to the new names.
-    from PIL import Image
+    from PIL import Image, ImageOps
     job = json.load(open(os.path.join(d, 'job.json')))
     ren = {}
     b = io.BytesIO()
@@ -119,7 +119,7 @@ def pack(d):
                 continue
             if f.lower().endswith(('.png', '.jpg', '.jpeg', '.webp')):
                 side = 1536 if job.get('model') == 'trellis2' else 768   # TRELLIS.2 conditions on 1024 px crops
-                im = Image.open(p); im.thumbnail((side, side))
+                im = ImageOps.exif_transpose(Image.open(p)); im.thumbnail((side, side))   # phone photos: obey the camera's turn note (else a person lies on their side)
                 bb = io.BytesIO(); im.save(bb, format='WEBP', quality=90)
                 nf = os.path.splitext(f)[0] + '.webp'; ren[f] = nf; add(nf, bb.getvalue())
         if 'images' in job:

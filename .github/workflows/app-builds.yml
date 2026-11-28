@@ -13,7 +13,13 @@ on:
         description: 'What to make, e.g. make a buffalo for the forest maps (optional)'
         required: false
       match:
-        description: 'Use uploads whose note or file name contains this (needed with instruction)'
+        description: 'Use uploads whose note or file name contains this (with instruction)'
+        required: false
+      photos:
+        description: 'Or: a folder (on the branch this runs from, else mf-gen-jobs) holding photos the owner sent in chat (with instruction); they are added to Uploads'
+        required: false
+      faces:
+        description: 'Polygon count, 10000 to 400000 (optional)'
         required: false
   schedule:
     - cron: '17 * * * *'
@@ -42,6 +48,9 @@ jobs:
         env:
           MF_INSTRUCTION: ${{ github.event.inputs.instruction }}
           MF_MATCH: ${{ github.event.inputs.match }}
+          MF_PHOTOS: ${{ github.event.inputs.photos }}
+          MF_FACES: ${{ github.event.inputs.faces }}
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Check out the jobs branch (copies of inputs and outputs, monthly GPU spend)
         if: steps.poll.outputs.count != '0'
         run: |

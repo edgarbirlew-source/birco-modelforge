@@ -16,11 +16,13 @@ import { pipeline } from 'node:stream/promises';
 import { join, extname } from 'node:path';
 import { GEN_DIR, ID, readJob, saveJob, publicJob } from './gen.mjs';
 import { verifyActionsToken } from './issues.mjs';
+import { uprightPhoto } from './photo-prep.mjs';
+import { drawReferences, canDraw, REF_COST_PER_VIEW } from './references.mjs';
 
 const UPLOAD_DIR = process.env.MF_UPLOAD_DIR || '/data/uploads';
 const REPO = process.env.MF_GITHUB_REPO || 'edgarbirlew-source/birco-modelforge';
 const WORKFLOW = 'app-builds.yml';
-const MAX_PHOTOS = 5, MAX_GLB = 80 * 1024 * 1024;
+const MAX_PHOTOS = 16, PHOTO_SIDE = 1280, MAX_GLB = 80 * 1024 * 1024;
 const PHOTO = { '.jpg': 'jpg', '.jpeg': 'jpg', '.png': 'png', '.webp': 'webp' };
 export const GPU = { est: '0.05 to 0.40', cap: 10 }; // owner-approved RunPod GPU, $10/month cap (2026-11-03)
 
@@ -30,7 +32,7 @@ const KIND_WORDS = {
   vehicle: /\b(car|truck|pickup|van|bus|suv|sedan|coupe|jeep|tractor|bike|motorcycle|atv|boat|plane|jet|helicopter|tank|trailer|wagon)s?\b/i,
   building: /\b(house|barn|shed|building|cabin|garage|church|tower|shop|store|station|warehouse|silo|lighthouse)s?\b/i,
   scenery: /\b(tree|rock|boulder|bush|shrub|cactus|fence|sign|pole|bridge|stump|log|plant|flower)s?\b/i,
-  character: /\b(person|man|woman|kid|driver|rider|character|figure|statue)s?\b/i,
+  character: /\b(person|man|woman|kid|boy|girl|teen|teenager|child|son|daughter|avatar|driver|rider|character|figure|statue)s?\b/i,
 };
 // Typical full-grown size, longest horizontal length in metres, so a creature arrives at a believable scale.
 // A typical value, not a measurement of the animal in the photos; the Workbench can rescale it.
@@ -39,6 +41,12 @@ const SIZES = { buffalo: 3.0, bison: 3.0, moose: 3.0, elk: 2.4, deer: 1.8, bear:
   elephant: 6.0, giraffe: 4.5, zebra: 2.4, rhino: 3.8, hippo: 4.0, camel: 3.0, kangaroo: 1.6, alligator: 3.5, crocodile: 4.0,
   turtle: 0.5, rabbit: 0.4, squirrel: 0.4, raccoon: 0.8, beaver: 1.0, antelope: 1.6, mammoth: 5.5 };
 
+// "1.4 to 1.6 m tall" -> 1.5, "1.5m" -> 1.5, "150 cm" -> 1.5
+export function heightOf(t) {
+  const m = /(\d+(?:\.\d+)?)\s*(?:(?:to|-|–)\s*(\d+(?:\.\d+)?)\s*)?(m|metres?|meters?|cm)\b/i.exec(String(t)); if (!m) return null;
+  let v = m[2] ? (+m[1] + +m[2]) / 2 : +m[1]; if (/^cm$/i.test(m[3])) v /= 100;
+  return v > 0.2 && v < 30 ? +v.toFixed(2) : null;
+}
 const titleCase = s => s.replace(/\b[a-z]/g, c => c.toUpperCase());
 export function readInstruction(text) {
   const t = String(text || '').replace(/[\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 600);
@@ -52,7 +60,9 @@ export function readInstruction(text) {
   const name = titleCase(subject.split(' ').slice(0, 6).join(' ')).replace(/[^\w .,'()-]+/g, ' ').trim().slice(0, 60) || 'New model';
   const kind = Object.keys(KIND_WORDS).find(k => KIND_WORDS[k].test(subject)) || Object.keys(KIND_WORDS).find(k => KIND_WORDS[k].test(t)) || 'object';
   const sizeWord = Object.keys(SIZES).find(w => new RegExp('\\b' + w + 's?\\b', 'i').test(subject));
-  return { instruction: t, name, kind, purpose, size: sizeWord ? { length_m: SIZES[sizeWord], basis: `typical full-grown ${sizeWord}, not measured` } : null };
+  let size = sizeWord ? { length_m: SIZES[sizeWord], basis: `typical full-grown ${sizeWord}, not measured` } : null;
+  if (kind === 'character') { const h = heightOf(t); size = { height_m: h || 1.7, basis: h ? 'height the owner gave' : 'typical adult height, not measured' }; }
+  return { instruction: t, name, kind, purpose, size };
 }
 
 /* ---------- understanding the instruction with Claude (owner's ANTHROPIC_API_KEY on the server) ----------
@@ -61,16 +71,23 @@ export function readInstruction(text) {
    server: it is never logged, stored with the build, or sent to the page. Without a key, or if the call fails, the
    word reader above is used and the build still runs. */
 const KINDS = ['creature', 'vehicle', 'building', 'scenery', 'character', 'object'];
+export const VIEWS = ['front', 'back', 'left', 'right', 'three_quarter', 'close_up', 'other'];
 const UNDERSTAND_SCHEMA = { type: 'object', additionalProperties: false,
-  required: ['name', 'kind', 'purpose', 'length_m', 'size_basis', 'best_photo', 'photo_reason', 'summary'],
+  required: ['name', 'kind', 'purpose', 'length_m', 'height_m', 'size_basis', 'best_photo', 'photo_reason', 'photos', 'summary'],
   properties: {
     name: { type: 'string', description: 'Short model name, 1 to 4 words, title case, e.g. "Buffalo"' },
     kind: { type: 'string', enum: KINDS },
     purpose: { type: 'string', description: 'Where or how it will be used, from the owner\'s words, or empty' },
     length_m: { type: 'number', description: 'Typical real length of the longest horizontal side in metres, or 0 if unknown' },
-    size_basis: { type: 'string', description: 'Why that length, e.g. "typical adult male American bison"' },
+    height_m: { type: 'number', description: 'Standing height in metres, top of head to feet, for a person or upright character (use the owner\'s figure if given, e.g. "1.4 to 1.6 m" -> 1.5); 0 for anything else' },
+    size_basis: { type: 'string', description: 'Why that size, e.g. "typical adult male American bison" or "young teen, owner said 1.4 to 1.6 m"' },
     best_photo: { type: 'integer', description: 'Index (0-based) of the photo that shows the whole subject most clearly from a side or three-quarter view' },
     photo_reason: { type: 'string' },
+    photos: { type: 'array', description: 'One entry per photo, in the same order', items: { type: 'object', additionalProperties: false,
+      required: ['view', 'whole', 'box'], properties: {
+        view: { type: 'string', enum: VIEWS, description: 'Which way the subject faces the camera. front: faces the camera. back: faces away. left: straight side view, the subject faces the LEFT edge of the picture (a car\'s nose points left, a person looks toward the left edge). right: straight side view, facing the RIGHT edge. Use these four only when the view is within about 20 degrees of straight on; otherwise three_quarter. close_up: only part of the subject. other: screenshots, wrong subject, unclear.' },
+        whole: { type: 'boolean', description: 'The whole subject is in the picture, nothing important cut off' },
+        box: { type: 'array', items: { type: 'number' }, description: 'Subject bounding box [left, top, right, bottom] as fractions 0 to 1 of the picture width and height' } } } },
     summary: { type: 'string', description: 'One plain sentence telling the owner what ModelForge will make' },
   } };
 let anthropic = null;
@@ -85,7 +102,7 @@ export async function understand(text, photos = []) {
   const c = await client().catch(() => null); if (!c) return { ...base, by: 'word reader' };
   try {
     const images = [];
-    for (const p of photos.slice(0, MAX_PHOTOS)) { const b = await readFile(p.file); if (b.length <= 4.5 * 1024 * 1024) images.push({ type: 'image', source: { type: 'base64', media_type: MEDIA[p.ext], data: b.toString('base64') } }); else images.push(null); }
+    for (const p of photos.slice(0, MAX_PHOTOS)) { const b = await readFile(p.file); if (b.length <= 3.5 * 1024 * 1024) images.push({ type: 'image', source: { type: 'base64', media_type: MEDIA[p.ext], data: b.toString('base64') } }); else images.push(null); }
     const content = [];
     images.forEach((im, i) => { content.push({ type: 'text', text: `Photo ${i}:` }); content.push(im || { type: 'text', text: '(too large to show)' }); });
     content.push({ type: 'text', text: `The owner typed: "${base.instruction}"` });
@@ -93,16 +110,25 @@ export async function understand(text, photos = []) {
       model: 'claude-opus-5-5', max_tokens: 4000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
       output_config: { effort: 'low', format: { type: 'json_schema', schema: UNDERSTAND_SCHEMA } },
       system: 'You read build requests for ModelForge, a photo-to-3D modelling app for a racing game. The owner types what to make and uploads reference photos. ' +
-        'Work out what to make, what kind it is, the typical real size of a full-grown example, and which single photo a single-image 3D generator should use. ' +
-        'Prefer a photo with the whole subject in view, little cut off, from the side or a three-quarter angle, with the subject large and clear of other objects.',
+        'Work out what to make, what kind it is, its real size (a typical full-grown example unless the owner gives a size; for a person or character give the standing height), ' +
+        'which single photo a single-image 3D generator should use, and for every photo which way the subject faces and where it is. ' +
+        'The best single photo has the whole subject in view, little cut off, from the side or a three-quarter angle, large and clear of other objects. ' +
+        'Several straight views (front, left, right, back) of the same subject let a multi-view 3D generator build it far more accurately, so label views carefully; ' +
+        'left and right mean which edge of the picture the subject faces. Ignore other people, pets and furniture in the room: the subject is what the owner named.',
       messages: [{ role: 'user', content }],
     });
     if (r.stop_reason === 'refusal') throw new Error('declined');
     const t = r.content.find(b => b.type === 'text'); const o = JSON.parse(t.text);
     const best = Number.isInteger(o.best_photo) && o.best_photo >= 0 && o.best_photo < photos.length ? o.best_photo : 0;
-    return { instruction: base.instruction, name: String(o.name || base.name).replace(/[^\w .,'()-]+/g, ' ').trim().slice(0, 60) || base.name,
+    const height = o.height_m > 0.2 && o.height_m < 30 ? +(+o.height_m).toFixed(2) : 0;
+    const per = photos.map((_, i) => { const q = Array.isArray(o.photos) ? o.photos[i] : null;
+      return { view: VIEWS.includes(q?.view) ? q.view : 'other', whole: q?.whole !== false, box: Array.isArray(q?.box) && q.box.length === 4 && q.box.every(v => isFinite(v)) ? q.box.map(v => +(+v).toFixed(3)) : null }; });
+    const size = height && ['character'].includes(KINDS.includes(o.kind) ? o.kind : base.kind)
+      ? { height_m: height, length_m: o.length_m > 0 && o.length_m < 500 ? +(+o.length_m).toFixed(2) : null, basis: String(o.size_basis || 'typical height').slice(0, 160) + ', not measured' }
+      : o.length_m > 0 && o.length_m < 500 ? { length_m: +(+o.length_m).toFixed(2), basis: String(o.size_basis || 'typical size').slice(0, 160) + ', not measured' } : base.size;
+    return { photos: per, instruction: base.instruction, name: String(o.name || base.name).replace(/[^\w .,'()-]+/g, ' ').trim().slice(0, 60) || base.name,
       kind: KINDS.includes(o.kind) ? o.kind : base.kind, purpose: String(o.purpose || '').slice(0, 120) || base.purpose,
-      size: o.length_m > 0 && o.length_m < 500 ? { length_m: +(+o.length_m).toFixed(2), basis: String(o.size_basis || 'typical size').slice(0, 160) + ', not measured' } : base.size,
+      size,
       best_photo: best, photo_reason: String(o.photo_reason || '').slice(0, 200), summary: String(o.summary || '').slice(0, 300), by: 'Claude' };
   } catch (e) { console.log('mf-build understand fell back to the word reader: ' + String(e?.status || e?.name || 'error')); return { ...base, by: 'word reader' }; }
 }
@@ -144,27 +170,98 @@ export function facesOf(v, text = '') {
   if (!(n > 0)) { const m = String(text).match(/(\d[\d,.]*)\s*(k|thousand)?\s*(?:triangles|tris|polygons|polys|faces|poly)\b/i); if (m) n = parseFloat(m[1].replace(/,/g, '')) * (m[2] ? 1000 : 1); }
   return n > 0 ? Math.round(Math.min(FACES.max, Math.max(FACES.min, n))) : null;
 }
+/* Photo intake (2026-11-28, multi-view + people fix). Every photo is stood upright first (phone photos are saved
+   sideways with a turn note; the first Cohen came out lying down because the builder ignored it) and made no larger
+   than the builder needs. Claude then names the subject, picks the clearest photo and says which way the subject faces
+   in each photo. Photos are cut to the subject. When there are at least two straight views (front, left, back, right)
+   the build uses Hunyuan3D-2mv, which builds from all of them together instead of guessing the unseen sides. */
+const VIEW_KEYS = ['front', 'left', 'back', 'right'];
+export function pickViews(per) {
+  const v = {}; for (const k of VIEW_KEYS) { const i = per.findIndex(q => q.view === k && q.whole); if (i >= 0) v[k] = i; }
+  return Object.keys(v).length >= 2 ? v : null;
+}
+const padBox = b => { const w = b[2] - b[0], h = b[3] - b[1], m = 0.08; return [b[0] - w * m, b[1] - h * m, b[2] + w * m, b[3] + h * m]; };
+async function intake(id, dir, instruction, use, { from, labels } = {}) {
+  const src = [];
+  for (const [i, p] of use.entries()) {
+    const up = await uprightPhoto(await readFile(p.file), PHOTO_SIDE).catch(() => ({ changed: false }));
+    const ext = up.changed ? 'jpg' : p.ext, f = join(dir, `src_${i}.${ext}`);
+    if (up.changed) await writeFile(f, up.buf); else await copyFile(p.file, f);
+    src.push({ file: f, ext, name: p.name });
+  }
+  const r = await understand(instruction, src);
+  const per = r.photos || src.map((_, i) => ({ view: labels?.[i] || 'other', whole: true, box: null })); // drawn views keep the view they were drawn as when Claude is not there to check
+  const order = [r.best_photo > 0 ? r.best_photo : 0, ...src.map((_, i) => i).filter(i => i !== (r.best_photo > 0 ? r.best_photo : 0))];
+  const inputs = [], images = [], perNew = [];
+  for (const [n, i] of order.entries()) {
+    const s = src[i], q = per[i] || {}; let ext = s.ext; const dest = () => join(dir, `input_${n}.${ext}`);
+    if (s.ext === 'jpg' && q.box && q.whole) {
+      const c = await uprightPhoto(await readFile(s.file), PHOTO_SIDE, padBox(q.box)).catch(() => ({ changed: false }));
+      if (c.changed) { await writeFile(dest(), c.buf); await unlink(s.file).catch(() => {}); } else await rename(s.file, dest());
+    } else await rename(s.file, dest());
+    inputs.push({ n, ext, view: q.view || null, ...(s.name ? { upload: s.name } : {}), ...(from ? { from } : {}) });
+    images.push(`/api/gen/file?id=${id}&f=input_${n}.${ext}`); perNew.push(q);
+  }
+  return { r, inputs, images, views: r.by === 'Claude' || labels ? pickViews(perNew) : null };
+}
 export async function createBuild({ instruction, uploads, faces }) {
   if (!readInstruction(instruction).instruction) return [400, { error: 'Type what ModelForge should make, for example "make a buffalo for the forest maps".' }];
   const names = (Array.isArray(uploads) ? uploads : []).map(String).filter(Boolean);
   const photos = [];
   for (const n of names) { const f = storedUpload(n); const ext = f && PHOTO[extname(n).toLowerCase()]; if (!f || !ext) continue;
     try { await stat(f); photos.push({ file: f, ext, name: n }); } catch {} }
-  if (!photos.length) return [400, { error: 'Pick at least one photo (JPEG, PNG or WebP) to build from.' }];
-  let use = photos.slice(0, MAX_PHOTOS);
-  const r = await understand(instruction, use);
-  if (r.best_photo > 0) use = [use[r.best_photo], ...use.filter((_, i) => i !== r.best_photo)]; // the builder uses the first photo
+  if (!photos.length) {
+    if (!names.length && canDraw()) return createFromWords({ instruction, faces });
+    return [400, { error: 'Pick at least one photo (JPEG, PNG or WebP) to build from.' }];
+  }
+  const use = photos.slice(0, MAX_PHOTOS);
   const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
-  const images = [];
-  for (const [i, p] of use.entries()) { await copyFile(p.file, join(dir, `input_${i}.${p.ext}`)); images.push(`/api/gen/file?id=${id}&f=input_${i}.${p.ext}`); }
+  const { r, inputs, images, views } = await intake(id, dir, instruction, use);
   const started = await dispatch();
   const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: r.name, kind: r.kind, purpose: r.purpose, instruction: r.instruction, size: r.size,
-    understood_by: r.by, summary: r.summary || null, photo_reason: r.photo_reason || null, faces: facesOf(faces, instruction),
-    status: 'queued', step: nextRunNote(started), created: now(), attempt: 1, images, inputs: use.map((p, i) => ({ n: i, ext: p.ext, upload: p.name })),
+    understood_by: r.by, summary: r.summary || null, photo_reason: r.photo_reason || null, faces: facesOf(faces, instruction), views,
+    status: 'queued', step: nextRunNote(started), created: now(), attempt: 1, images, inputs,
     log: [{ at: now(), text: 'Queued from the Uploads screen' + (started ? '; builder started' : '') }] };
   await saveJob(job);
-  console.log('mf-build ' + JSON.stringify({ id, name: job.name, kind: job.kind, photos: use.length, instruction: job.instruction, dispatched: started }));
+  console.log('mf-build ' + JSON.stringify({ id, name: job.name, kind: job.kind, photos: use.length, views: views ? Object.keys(views) : null, instruction: job.instruction, dispatched: started }));
   return [200, { ok: true, job: publicJob(job), skipped: names.length - use.length }];
+}
+
+/* Build from words alone (no photo): see references.mjs. The job shows at once as "Making reference pictures"; the
+   views are drawn in the background, read like uploaded photos, and the build is then queued for the GPU builder. */
+export async function createFromWords({ instruction, faces }) {
+  const base = readInstruction(instruction);
+  const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
+  const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: base.name, kind: base.kind, purpose: base.purpose, instruction: base.instruction, size: base.size,
+    from_words: true, faces: facesOf(faces, instruction), status: 'preparing', step: 'Looking up what it looks like, then drawing front, side and back reference views (about a minute).',
+    created: now(), attempt: 1, images: [], inputs: [], log: [{ at: now(), text: 'Started from words alone on the Uploads screen' }] };
+  await saveJob(job);
+  wordsJob(job).catch(() => {});
+  return [200, { ok: true, job: publicJob(job) }];
+}
+export const subjectOf = t => String(t || '').replace(/^(please\s+)?(make|build|create|model|generate)\s+(me\s+)?((a|an|the)\s+)?/i, '')
+  .replace(/,?\s*(at|with)?\s*\d[\d,.]*\s*k?\s*(triangles|polygons|polys|tris|faces)\b/ig, '').replace(/\s+/g, ' ').trim();
+async function wordsJob(job) {
+  const dir = join(GEN_DIR, job.id), step = async t => { job.step = t; await saveJob(job).catch(() => {}); };
+  try {
+    const refs = await drawReferences(subjectOf(job.instruction) || job.name, { onStep: t => step(t + '…') });
+    const tmp = [];
+    for (const [i, v] of refs.views.entries()) { const f = join(dir, `draw_${i}.${v.ext}`); await writeFile(f, v.buf); tmp.push({ file: f, ext: v.ext }); }
+    const { r, inputs, images, views } = await intake(job.id, dir, job.instruction, tmp, { from: 'drawn', labels: refs.views.map(v => v.view) });
+    for (const t of tmp) await unlink(t.file).catch(() => {});
+    const started = await dispatch();
+    Object.assign(job, { name: r.name || job.name, kind: r.kind || job.kind, purpose: r.purpose || job.purpose, size: r.size || job.size, understood_by: r.by, summary: r.summary || null,
+      inputs, images, views, refs: { by: refs.by, cost: refs.cost, looked_up: !!refs.description, description: refs.description },
+      status: 'queued', step: `Reference views drawn by ${refs.by} (about $${refs.cost.toFixed(2)}). ` + nextRunNote(started) });
+    job.log.push({ at: now(), text: `Drew ${refs.views.length} reference views (${refs.by})` + (refs.description ? ', after looking it up' : '') + (started ? '; builder started' : '') });
+    await saveJob(job);
+    console.log('mf-build ' + JSON.stringify({ id: job.id, name: job.name, kind: job.kind, from: 'words', drawn: refs.views.length, views: views ? Object.keys(views) : null, dispatched: started }));
+  } catch (e) {
+    job.status = 'failed'; job.finished = now();
+    job.error = e?.status === 'nokey' ? 'Building from words needs a Gemini or OpenAI key on the server.' : `Could not draw the reference views (${String(e?.status || e?.name || 'error')}). Nothing was built; you can try again or add photos.`;
+    job.log.push({ at: now(), text: job.error }); await saveJob(job).catch(() => {});
+    console.log('mf-build words failed ' + JSON.stringify({ id: job.id, why: String(e?.status || e?.name || 'error') }));
+  }
 }
 
 /* The Models page "Make a 3D model" card (2026-11-28): with no Replicate key its pictures go to the GPU builder too.
@@ -174,13 +271,11 @@ export async function createFromImages({ images, kind, name, prompt }) {
   const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
   const tmp = []; for (const [i, b] of images.slice(0, MAX_PHOTOS).entries()) { const f = join(dir, `pick_${i}.jpg`); await writeFile(f, b); tmp.push({ file: f, ext: 'jpg' }); }
   const words = [name, prompt].filter(Boolean).join(': ') || 'a ' + kind;
-  const r = await understand(/^\s*(make|build|create)\b/i.test(words) ? words : 'make ' + words, tmp);
-  const order = r.best_photo > 0 ? [r.best_photo, ...tmp.map((_, i) => i).filter(i => i !== r.best_photo)] : tmp.map((_, i) => i);
-  const inputs = [], urls = [];
-  for (const [n, i] of order.entries()) { await rename(tmp[i].file, join(dir, `input_${n}.jpg`)); inputs.push({ n, ext: 'jpg', from: 'models-page' }); urls.push(`/api/gen/file?id=${id}&f=input_${n}.jpg`); }
+  const { r, inputs, images: urls, views } = await intake(id, dir, /^\s*(make|build|create)\b/i.test(words) ? words : 'make ' + words, tmp, { from: 'models-page' });
+  for (const t of tmp) await unlink(t.file).catch(() => {});
   const started = await dispatch();
   const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: (name || r.name).slice(0, 60), kind: KIND_OF[kind] || r.kind, purpose: r.purpose, instruction: prompt || r.instruction,
-    size: r.size, understood_by: r.by, summary: r.summary || null, photo_reason: r.photo_reason || null, prompt,
+    size: r.size, understood_by: r.by, summary: r.summary || null, photo_reason: r.photo_reason || null, prompt, views,
     status: 'queued', step: nextRunNote(started), created: now(), attempt: 1, images: urls, inputs,
     log: [{ at: now(), text: 'Queued from the Models page' + (started ? '; builder started' : '') }] };
   await saveJob(job);
@@ -197,11 +292,13 @@ export async function rebuildFrom(genId, { instruction, brief }) {
   const files = (await readdir(join(GEN_DIR, genId)).catch(() => [])).filter(n => /^input_\d+\.(jpg|png|webp)$/.test(n)).sort().slice(0, MAX_PHOTOS);
   if (!files.length) return null;
   const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
-  const inputs = [], images = [];
-  for (const [i, n] of files.entries()) { const ext = n.split('.').pop(); await copyFile(join(GEN_DIR, genId, n), join(dir, `input_${i}.${ext}`)); inputs.push({ n: i, ext, from: genId }); images.push(`/api/gen/file?id=${id}&f=input_${i}.${ext}`); }
-  const started = await dispatch(), words = String(instruction || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  const words = String(instruction || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  // the photos are read again (upright, views, size), so a rebuild of an older model gets the multi-view build too
+  const old_files = files.map(n => ({ file: join(GEN_DIR, genId, n), ext: n.split('.').pop() }));
+  const { r, inputs, images, views } = await intake(id, dir, `make ${old.name || 'the model'}: ${old.instruction || ''}. ${words}`.slice(0, 600), old_files, { from: genId });
+  const started = await dispatch();
   const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: String(old.name || 'Model').slice(0, 50) + ' (rebuilt)', kind: old.kind || 'object', purpose: old.purpose || '',
-    instruction: words, size: old.size || null, understood_by: 'Claude', summary: String(brief || '').slice(0, 300) || null, rebuild_of: genId, faces: facesOf(null, instruction) || 300000,
+    instruction: words, size: r.by === 'Claude' && r.size ? r.size : old.size || null, views, understood_by: 'Claude', summary: String(brief || '').slice(0, 300) || null, rebuild_of: genId, faces: facesOf(null, instruction) || 300000,
     status: 'queued', step: nextRunNote(started), created: now(), attempt: 1, images, inputs,
     log: [{ at: now(), text: 'Rebuild asked for in Edit with instructions' + (started ? '; builder started' : '') }] };
   await saveJob(job);
@@ -219,7 +316,7 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     if (p === '/api/inbox/builds' && req.method === 'GET') {
       const all = await gpuJobs();
       return json(res, 200, { builds: all.filter(j => j.status === 'queued').map(j => ({ id: j.id, name: j.name, kind: j.kind, purpose: j.purpose, instruction: j.instruction,
-        size: j.size, faces: j.faces || null, attempt: j.attempt || 1, photos: (j.inputs || []).map(x => ({ n: x.n, ext: x.ext, url: `/api/inbox/builds/photo?id=${j.id}&n=${x.n}` })) })) });
+        size: j.size, faces: j.faces || null, views: j.views || null, attempt: j.attempt || 1, photos: (j.inputs || []).map(x => ({ n: x.n, ext: x.ext, url: `/api/inbox/builds/photo?id=${j.id}&n=${x.n}` })) })) });
     }
     if (p === '/api/inbox/builds/photo' && req.method === 'GET') {
       const id = url.searchParams.get('id') || '', n = +url.searchParams.get('n');
@@ -231,15 +328,26 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       catch { if (!res.headersSent) return send(res, 404, 'Not found'); return; }
     }
     if (p === '/api/inbox/builds/create' && req.method === 'POST') { // a builder (workflow run) queues a build from photos already uploaded
-      let b; try { b = await body(req); } catch { return json(res, 400, { error: 'bad request' }); }
+      let b; try { b = await body(req, 40 * 1024 * 1024); } catch { return json(res, 400, { error: 'bad request' }); }
       let names = Array.isArray(b.uploads) ? b.uploads : [];
+      if (Array.isArray(b.photos) && b.photos.length) { // photos the owner sent in chat: saved as ordinary uploads (they show on the Uploads screen), then built
+        await mkdir(UPLOAD_DIR, { recursive: true }); names = [];
+        for (const [i, ph] of b.photos.slice(0, MAX_PHOTOS).entries()) {
+          const ext = PHOTO['.' + String(ph.ext || '').toLowerCase()]; const buf = Buffer.from(String(ph.data || ''), 'base64'); if (!ext || !buf.length) continue;
+          const original = String(ph.name || `photo_${i}.${ext}`).replace(/[^A-Za-z0-9._-]+/g, '_').slice(-80);
+          const n = new Date().toISOString().replace(/[:.]/g, '-') + '_' + i + '_' + original.replace(/^[._]+/, '');
+          await writeFile(join(UPLOAD_DIR, n), buf);
+          await writeFile(join(UPLOAD_DIR, n + '.meta.json'), JSON.stringify({ original, note: String(b.note || '').slice(0, 200), type: ext === 'jpg' ? 'image/jpeg' : 'image/' + ext, uploaded: now() }));
+          names.push(n);
+        }
+      }
       if (b.match) { const re = String(b.match).toLowerCase(); let all = []; try { all = await readdir(UPLOAD_DIR); } catch {}
         const hits = [];
         for (const n of all.sort()) { if (n.endsWith('.meta.json') || n.endsWith('.part')) continue;
           let meta = {}; try { meta = JSON.parse(await readFile(join(UPLOAD_DIR, n + '.meta.json'), 'utf8')); } catch {}
           if ((meta.note || '').toLowerCase().includes(re) || n.toLowerCase().includes(re)) hits.push(n); }
         names = hits; }
-      const [code, out] = await createBuild({ instruction: b.instruction, uploads: names }); return json(res, code, out);
+      const [code, out] = await createBuild({ instruction: b.instruction, uploads: names, faces: b.faces }); return json(res, code, out);
     }
     if (p === '/api/inbox/builds/status' && req.method === 'POST') {
       let b; try { b = await body(req); } catch { return json(res, 400, { error: 'bad request' }); }
@@ -279,7 +387,8 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
   if (!authed(req)) return json(res, 401, { error: 'signed out' });
   if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' });
   if (p === '/api/builds' && req.method === 'GET') return json(res, 200, { builds: (await gpuJobs()).map(publicJob), gpu: GPU, instant: !!process.env.MF_GITHUB_TOKEN });
-  if (p === '/api/builds/read' && req.method === 'GET') return json(res, 200, { ...readInstruction(url.searchParams.get('text')), smart: !!process.env.ANTHROPIC_API_KEY });
+  if (p === '/api/builds/read' && req.method === 'GET') return json(res, 200, { ...readInstruction(url.searchParams.get('text')), smart: !!process.env.ANTHROPIC_API_KEY,
+    words: canDraw() ? { by: process.env.GEMINI_API_KEY ? 'Gemini' : 'OpenAI', cost: +(4 * REF_COST_PER_VIEW).toFixed(2) } : null });
   if (p === '/api/builds' && req.method === 'POST') {
     let b; try { b = await body(req); } catch { return json(res, 400, { error: 'bad request' }); }
     const [code, out] = await createBuild(b); return json(res, code, out);
@@ -288,6 +397,11 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     const id = url.searchParams.get('id') || ''; if (!ID.test(id)) return json(res, 404, { error: 'not found' });
     let job; try { job = await readJob(id); } catch { return json(res, 404, { error: 'not found' }); }
     if (job.route !== 'gpu' || !['failed', 'building'].includes(job.status)) return json(res, 409, { error: 'only a failed or stuck build can be tried again' });
+    if (job.from_words && !(job.inputs || []).length) { // the reference views were never drawn: draw them again
+      job.status = 'preparing'; job.error = null; job.finished = null; job.step = 'Drawing the reference views again…';
+      (job.log ||= []).push({ at: now(), text: 'Tried again by the owner' }); await saveJob(job); wordsJob(job).catch(() => {});
+      return json(res, 200, { ok: true, job: publicJob(job) });
+    }
     const started = await dispatch();
     job.status = 'queued'; job.attempt = (job.attempt || 1) + 1; job.error = null; job.finished = null; job.step = nextRunNote(started);
     (job.log ||= []).push({ at: now(), text: 'Tried again by the owner' }); await saveJob(job);

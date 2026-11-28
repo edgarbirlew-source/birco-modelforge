@@ -127,7 +127,8 @@ def main():
     rm = BackgroundRemover()
 
     def load(f):
-        im = Image.open(os.path.join(jd, f))
+        from PIL import ImageOps
+        im = ImageOps.exif_transpose(Image.open(os.path.join(jd, f)))   # upright, whatever the camera's turn note says
         return rm(im.convert('RGB')) if im.mode != 'RGBA' else im
     if mv:
         cond = {v: load(f) for v, f in job['views'].items()}
