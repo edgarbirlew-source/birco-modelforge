@@ -1,0 +1,118 @@
+// Offline test of everyday words in Edit with instructions (node test-edit-understand.mjs): the "add detail" edit,
+// Claude rewriting a request into commands (fake API on localhost; the key never leaves the process), the fallback to the
+// word reader, and a rebuild of a photo-built model going back to the GPU queue. No network, no GPU.
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+const gen = mkdtempSync(join(tmpdir(), 'mf-eu-')); process.env.MF_GEN_DIR = gen;
+const { readGLB, writeGLB, OPS, checks } = await import('./edit-engine.mjs');
+const { runEdit, plan } = await import('./edit-plan.mjs');
+const { understandEdit } = await import('./edit-understand.mjs');
+const { rebuildFrom } = await import('./builds.mjs');
+
+// a two-part model: a coloured, textured box ("cactus__lod0__plant") and its game version ("cactus__lod1__plant")
+function box(cx) {
+  const P = [], C = [], U = [], I = [];
+  const f = (o, a, b) => { const n = P.length / 3; for (const [s, t] of [[0, 0], [1, 0], [1, 1], [0, 1]]) { P.push(cx + o[0] + a[0] * s + b[0] * t, o[1] + a[1] * s + b[1] * t, o[2] + a[2] * s + b[2] * t); C.push(0.3, 0.6, 0.2); U.push(s, t); } I.push(n, n + 1, n + 2, n, n + 2, n + 3); };
+  f([0, 0, 1], [1, 0, 0], [0, 1, 0]); f([1, 0, 0], [-1, 0, 0], [0, 1, 0]); f([0, 0, 0], [0, 0, 1], [0, 1, 0]); f([1, 0, 1], [0, 0, -1], [0, 1, 0]); f([0, 1, 1], [1, 0, 0], [0, 0, -1]); f([0, 0, 0], [1, 0, 0], [0, 0, 1]);
+  return { P, C, U, I };
+}
+function glbOf(meshes) {
+  const json = { asset: { version: '2.0' }, scene: 0, scenes: [{ nodes: meshes.map((_, i) => i) }], nodes: [], meshes: [], accessors: [], bufferViews: [], buffers: [] }, bins = []; let off = 0;
+  const add = (arr, T, type, comp, target) => { const b = Buffer.from(new T(arr).buffer); json.bufferViews.push({ buffer: 0, byteOffset: off, byteLength: b.length, target }); bins.push(b); off += b.length;
+    const n = { VEC3: 3, VEC2: 2, SCALAR: 1 }[type], acc = { bufferView: json.bufferViews.length - 1, componentType: comp, count: arr.length / n, type };
+    if (type === 'VEC3' && comp === 5126 && target === 34962) { acc.min = [0, 1, 2].map(c => Math.min(...arr.filter((_, i) => i % 3 === c))); acc.max = [0, 1, 2].map(c => Math.max(...arr.filter((_, i) => i % 3 === c))); }
+    json.accessors.push(acc); return json.accessors.length - 1; };
+  meshes.forEach(([name, m], i) => { json.nodes.push({ name, mesh: i }); json.meshes.push({ name, primitives: [{ attributes: { POSITION: add(m.P, Float32Array, 'VEC3', 5126, 34962), COLOR_0: add(m.C, Float32Array, 'VEC3', 5126, 34962), TEXCOORD_0: add(m.U, Float32Array, 'VEC2', 5126, 34962) }, indices: add(m.I, Uint32Array, 'SCALAR', 5125, 34963) }] }); });
+  const bin = Buffer.concat(bins); json.buffers[0] = { byteLength: bin.length };
+  let js = Buffer.from(JSON.stringify(json)); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 0x20)]);
+  const h = Buffer.alloc(20); h.write('glTF'); h.writeUInt32LE(2, 4); h.writeUInt32LE(28 + js.length + bin.length, 8); h.writeUInt32LE(js.length, 12); h.write('JSON', 16);
+  const bh = Buffer.alloc(8); bh.writeUInt32LE(bin.length); bh.write('BIN\0', 4);
+  return Buffer.concat([h, js, bh, bin]);
+}
+const SRC = glbOf([['cactus__lod0__plant', box(0)], ['cactus__lod1__plant', box(3)]]);
+
+// 1. the detail edit: 4x triangles, every attribute at the new count, corners where they were, model still readable
+{
+  const doc = await readGLB(SRC), ctx = { doc, protect: new Set() }, p0 = doc.parts[0];
+  const corners = Array.from(p0.prims[0].pos);
+  const msg = OPS.detail(ctx, { parts: [p0] });
+  assert.match(msg, /12 → 48 triangles/);
+  assert.deepEqual(Array.from(p0.prims[0].pos.slice(0, corners.length)), corners, 'original points stay put');
+  assert.ok(checks(doc).every(c => c.pass !== false), JSON.stringify(checks(doc)));
+  const out = await readGLB(writeGLB(doc)), j = out.json, prim = j.meshes[0].primitives[0], n = j.accessors[prim.attributes.POSITION].count;
+  assert.equal(j.accessors[prim.indices].count, 48 * 3);
+  for (const a of ['COLOR_0', 'TEXCOORD_0']) assert.equal(j.accessors[prim.attributes[a]].count, n, a + ' count');
+  assert.equal(out.parts[1].prims[0].idx.length, 36, 'the game version is untouched');
+  // a box has only sharp edges: new points sit on the flat faces, so the outline is unchanged
+  const b = out.parts[0].prims[0].pos; assert.ok(b.every((v, i) => v >= -1e-6 && v <= 1 + 1e-6));
+  assert.throws(() => OPS.detail({ doc, protect: new Set() }, { parts: [doc.parts[1]], maxTris: 50 }), /more than the 50/);
+  console.log('ok detail edit: finer mesh, colours and texture carried, sharp edges kept, size cap');
+}
+
+// 2. the word reader: "more detail" on the whole model goes to the detail versions only
+{
+  const doc = await readGLB(SRC);
+  for (const t of ['The cacti need more detail', 'it looks low-poly', 'add a lot more detail']) {
+    const { steps, skipped } = plan(t, doc); assert.equal(skipped.length, 0, t); assert.deepEqual(steps.map(s => s.op), ['detail'], t);
+  }
+  const r = await runEdit(SRC, 'The cacti need more detail');
+  assert.ok(r.changed); assert.deepEqual(r.changedParts, ['cactus__lod0__plant']); assert.match(r.done[0].result, /12 → 48/);
+  console.log('ok "the cacti need more detail" adds detail to the detail versions, game versions stay light');
+}
+
+// 3. Claude rewriting the words (stubbed): used when it does more than the word reader, rebuild noted
+{
+  let asked = null;
+  const stub = (out) => async a => { asked = a; return out; };
+  let r = await runEdit(SRC, 'it looks like a toy', { understand: stub({ by: 'Claude', understood: 'Make the cactus look real', commands: ['add more detail to cactus__lod0__plant', 'make cactus__lod0__plant matte'], rebuild: null }) });
+  assert.ok(asked && asked.doc.parts.length === 2, 'Claude gets the part list'); assert.ok(r.changed); assert.equal(r.interpreted.used, true); assert.ok(r.done.some(d => d.step.startsWith('Add detail')));
+  r = await runEdit(SRC, 'give the cacti spines and flowers', { understand: stub({ by: 'Claude', understood: 'Add spines and flowers', commands: ['add more detail to cactus__lod0__plant'], rebuild: 'Add spine clusters along each rib and a few flowers on top.' }) });
+  const nd = r.notDone.find(d => d.rebuild); assert.ok(nd && nd.builder); assert.match(nd.reason, /spine clusters/); assert.equal(nd.text, 'give the cacti spines and flowers');
+  // the word reader already did everything: Claude is not asked
+  asked = null; await runEdit(SRC, 'remove cactus__lod1__plant', { understand: stub(null) }); assert.equal(asked, null);
+  // Claude unavailable: the word reader's answer stands
+  r = await runEdit(SRC, 'it looks like a toy', { understand: async () => null }); assert.equal(r.changed, false); assert.ok(!r.interpreted);
+  console.log('ok Claude rewrites everyday words into commands, notes rebuilds, and is only asked when needed');
+}
+
+// 4. the real call, against a fake API: structured output, part list in the prompt, key only in the auth header
+{
+  const seen = [];
+  const fake = http.createServer(async (req, res) => { let b = ''; for await (const c of req) b += c; seen.push({ h: req.headers, body: JSON.parse(b) });
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ id: 'msg_1', type: 'message', role: 'assistant', model: 'claude-opus-5-5', stop_reason: 'end_turn', usage: { input_tokens: 1, output_tokens: 1 },
+      content: [{ type: 'text', text: JSON.stringify({ understood: 'More detail on every cactus', commands: ['add more detail to cactus__lod0__plant'], rebuild_needed: false, rebuild_brief: '' }) }] })); });
+  await new Promise(r => fake.listen(0, '127.0.0.1', r));
+  process.env.ANTHROPIC_API_KEY = 'test-key'; process.env.ANTHROPIC_BASE_URL = `http://127.0.0.1:${fake.address().port}`;
+  const doc = await readGLB(SRC), logs = [], log = console.log; console.log = (...a) => { logs.push(a.join(' ')); };
+  let u; try { u = await understandEdit({ text: 'The cacti need more detail', doc, title: 'Scenery kit: cacti' }); } finally { console.log = log; }
+  assert.equal(u.by, 'Claude'); assert.deepEqual(u.commands, ['add more detail to cactus__lod0__plant']); assert.equal(u.rebuild, null);
+  const call = seen[0].body; assert.equal(call.model, 'claude-opus-5-5'); assert.equal(call.output_config.format.type, 'json_schema');
+  assert.match(call.messages[0].content, /cactus__lod0__plant: 1\.00 x 1\.00 x 1\.00 m, 12 triangles/); assert.ok(!JSON.stringify(call).includes('test-key'));
+  assert.ok(seen[0].h['x-api-key'] === 'test-key' || String(seen[0].h.authorization).endsWith('test-key'));
+  fake.close(); process.env.ANTHROPIC_BASE_URL = 'http://127.0.0.1:9';
+  const logs2 = []; console.log = (...a) => { logs2.push(a.join(' ')); };
+  try { assert.equal(await understandEdit({ text: 'x', doc }), null); } finally { console.log = log; }
+  assert.ok(logs2.every(l => !l.includes('test-key')), 'the key is never logged');
+  delete process.env.ANTHROPIC_API_KEY; delete process.env.ANTHROPIC_BASE_URL;
+  assert.equal(await understandEdit({ text: 'x', doc }), null, 'no key: no call');
+  console.log('ok Claude call: part list in, commands out, key never logged; falls back without a key');
+}
+
+// 5. a rebuild of a photo-built model goes back to the GPU queue with the same photos
+{
+  const old = '20261128T000000Z-abcdef', d = join(gen, old); mkdirSync(d, { recursive: true });
+  writeFileSync(join(d, 'job.json'), JSON.stringify({ id: old, route: 'gpu', name: 'Buffalo', kind: 'creature', status: 'succeeded', size: { length_m: 3 } }));
+  writeFileSync(join(d, 'input_0.jpg'), Buffer.from([0xff, 0xd8, 0xff])); writeFileSync(join(d, 'input_1.png'), Buffer.from([0x89, 0x50]));
+  const log = console.log; console.log = () => {};
+  let j; try { j = await rebuildFrom(old, { instruction: 'the horns need more detail', brief: 'Sharper horns.' }); } finally { console.log = log; }
+  assert.equal(j.status, 'queued'); assert.equal(j.name, 'Buffalo (rebuilt)');
+  const saved = JSON.parse(readFileSync(join(gen, j.id, 'job.json'), 'utf8'));
+  assert.equal(saved.rebuild_of, old); assert.equal(saved.faces, 300000); assert.equal(saved.route, 'gpu'); assert.deepEqual(readdirSync(join(gen, j.id)).filter(n => n.startsWith('input_')).sort(), ['input_0.jpg', 'input_1.png']);
+  assert.equal(await rebuildFrom('nope', {}), null);
+  console.log('ok rebuild of a photo-built model queued with its photos');
+}
+console.log('edit-understand tests passed');

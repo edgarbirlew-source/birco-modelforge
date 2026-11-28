@@ -161,12 +161,24 @@
   function report(r,box){
    box.replaceChildren();const rep=r.report;
    if(!rep){box.append(el('p',{},r.state==='preview_ready'?'Edited copy ready.':'Nothing was changed.'));return;}
+   if(rep.understood?.text){const u=el('p',{class:'mfc-understood'});u.append(el('strong',{},'Understood: '),root.createTextNode(rep.understood.text+(rep.understood.commands?.length?' Ran: '+rep.understood.commands.join('; ')+'.':'')));box.append(u);}
    if(rep.done?.length){box.append(el('h4',{},'Done'));const ul=el('ul',{class:'mfc-done'});for(const d of rep.done){const li=el('li');li.append(el('strong',{},d.step),root.createTextNode(' · '+(d.target||'')+': '+d.result));ul.append(li);}box.append(ul);}
    if(rep.notDone?.length){box.append(el('h4',{},rep.done?.length?'Not done':'Nothing was changed'));const ul=el('ul',{class:'mfc-notdone'});for(const d of rep.notDone){const li=el('li');li.append(el('strong',{},d.step||'Not done'),root.createTextNode(' · “'+(d.text||'').slice(0,120)+'”: '+d.reason));ul.append(li);}box.append(ul);}
+   if(rep.build){buildCard(rep.build,box);}
    if(rep.builder){box.append(el('p',{class:'mfc-builder'},rep.builder.issueId?'Sent to a builder: what I could not do is saved as problem report '+rep.builder.issueId+' with your words'+(rep.screenshot?' and pictures':'')+'. It is listed under Report a problem for this model and goes to GitHub at the next copy.':rep.builder.error));}
    if(rep.screenshot){box.append(el('p',{class:'mfc-shot'},rep.screenshot.used?'Screenshot: aimed at what you circled ('+(rep.screenshot.circled.map(nn).join(', ')||'the circled area')+'). Saved with the model’s problem list.':'Screenshot saved with the model’s problem list'+(rep.screenshot.circled?.length?'':' (nothing circled on a snapshot of this model, so the words alone chose the part)')+'.'));}
    if(rep.checks?.length){box.append(el('h4',{},'Checks'));const ul=el('ul',{class:'mfc-checks'});for(const c of rep.checks){const li=el('li',{class:c.pass===true?'ok':c.pass===false?'bad':'warn'});li.append(el('span',{},c.pass===true?'✓ ':c.pass===false?'✕ ':'… '),root.createTextNode(c.name+(c.detail?' ('+c.detail+')':'')));ul.append(li);}box.append(ul);}
    if(rep.size){const n=['width','height','length'],f=v=>(v*100).toFixed(1)+' cm';const diff=rep.size.before.map((v,i)=>Math.abs(v-rep.size.after[i])>0.0005?n[i]+' '+f(v)+' → '+f(rep.size.after[i]):null).filter(Boolean);box.append(el('p',{},diff.length?'Overall size: '+diff.join(', ')+'.':'Overall size unchanged.'));}
+  }
+  // a rebuild started from here: its progress, and an Open button once the model is back
+  const BST={queued:'Waiting for the builder',building:'Building on the GPU',succeeded:'Ready',failed:'Did not finish'};
+  function buildCard(b,box){
+   const card=el('div',{class:'mfc-build'}),line=el('p',{}),open=el('a',{href:b.open,class:'mfc-open',target:'_top'},'Open in Workbench');
+   card.append(el('h4',{},'Rebuild started: '+b.name),line,open);box.append(card);
+   const show=j=>{line.textContent=(BST[j.status]||j.status)+(j.step&&j.status!=='succeeded'?' · '+j.step:'')+(j.error?' · '+j.error:'')+(j.cost!=null?' · cost about $'+(+j.cost).toFixed(2):'');open.hidden=j.status!=='succeeded';};
+   show(b);
+   const tick=async()=>{if(!card.isConnected)return;try{const r=await fetch('/api/builds',{credentials:'same-origin',cache:'no-store'});const j=(await r.json()).builds?.find(x=>x.id===b.id);if(j){show(j);if(j.status==='succeeded'||j.status==='failed')return;}}catch{}setTimeout(tick,20000);};
+   setTimeout(tick,20000);
   }
   function actions(r){
    const acts=el('div',{class:'mfc-panel'});

@@ -416,7 +416,53 @@ export const OPS = {
     for (const pt of parts) { if (pt.node < 0) fail('This part is not placed by the scene, so it cannot be removed here.'); const n = ctx.doc.json.nodes[pt.node]; delete n.mesh; pt.removed = true; }
     return 'removed from the copy (still in the original)';
   },
+  /* "more detail" (2026-11-28): split every triangle into four. The original points stay exactly where they are; each
+     new point sits on the curve its neighbours describe (Loop's edge rule), except on sharp edges and open borders,
+     where it sits on the straight edge so crisp lines stay crisp. Colours and texture coordinates are carried over. */
+  detail(ctx, { parts, levels = 1, maxTris = 1_500_000 }) {
+    const tris = pt => pt.prims.reduce((n, p) => n + p.idx.length / 3, 0), before = parts.reduce((n, pt) => n + tris(pt), 0);
+    const all = ctx.doc.parts.filter(p => !p.removed).reduce((n, pt) => n + tris(pt), 0);
+    let lv = levels; while (lv > 1 && all + before * (4 ** lv - 1) > maxTris) lv--;
+    if (all + before * (4 ** lv - 1) > maxTris) fail(`That would take the model from ${all.toLocaleString('en-US')} to about ${(all + before * 3).toLocaleString('en-US')} triangles, more than the ${maxTris.toLocaleString('en-US')} the app can edit. Name fewer parts.`);
+    const crease = Math.cos(35 * Math.PI / 180), out = [];
+    for (const pt of parts) {
+      pt.changed = true; const t0 = tris(pt);
+      for (const p of pt.prims) for (let l = 0; l < lv; l++) subdivide(ctx.doc, p, crease);
+      out.push(`${pt.name} ${t0.toLocaleString('en-US')} → ${tris(pt).toLocaleString('en-US')} triangles`);
+    }
+    return out.join('; ') + ' (finer curves; original points and sharp edges kept)';
+  },
 };
+const SKIP_ATTR = /^(POSITION|NORMAL|TANGENT|JOINTS_\d+|WEIGHTS_\d+)$/;
+function subdivide(doc, p, crease) {
+  const P = p.pos, idx = p.idx, nv = P.length / 3, { map } = weld(p, 'pos');
+  if (!p.extra) { p.extra = {}; for (const [name, a] of Object.entries(p.p.attributes || {})) if (!SKIP_ATTR.test(name)) { const acc = doc.json.accessors[a]; p.extra[name] = { type: acc.type, data: accessor(doc, a) }; } }
+  // per welded edge: the far corners of the faces on it, and whether the faces meet at a sharp angle
+  const fn = []; for (let t = 0; t < idx.length; t += 3) fn.push(triN(P, idx[t], idx[t + 1], idx[t + 2]));
+  const wedge = new Map(), wk = (a, b) => a < b ? a * 4294967296 + b : b * 4294967296 + a;
+  for (let t = 0; t < idx.length; t += 3) for (let e = 0; e < 3; e++) {
+    const a = map[idx[t + e]], b = map[idx[t + (e + 1) % 3]], k = wk(a, b); let w = wedge.get(k); if (!w) wedge.set(k, w = { opp: [], faces: [] });
+    w.opp.push(idx[t + (e + 2) % 3]); w.faces.push(t / 3);
+  }
+  const point = new Map(); // welded edge -> new position, so both sides of a colour or texture seam get the same point
+  const edgePoint = (i, j) => { const k = wk(map[i], map[j]); let q = point.get(k); if (q) return q; const w = wedge.get(k);
+    let smooth = w.opp.length === 2; if (smooth) { const [n1, n2] = w.faces.map(f => fn[f]); smooth = n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2] >= crease; }
+    q = [0, 1, 2].map(c => smooth ? 0.375 * (P[i * 3 + c] + P[j * 3 + c]) + 0.125 * (P[w.opp[0] * 3 + c] + P[w.opp[1] * 3 + c]) : 0.5 * (P[i * 3 + c] + P[j * 3 + c]));
+    point.set(k, q); return q; };
+  const mid = new Map(), pos = Array.from(P), flat = Array.from(P), nor = p.nor ? Array.from(p.nor) : null, ex = Object.values(p.extra).map(x => ({ x, d: DIMS[x.type], out: Array.from(x.data) }));
+  const vert = (i, j) => { const k = i < j ? i * 4294967296 + j : j * 4294967296 + i; let v = mid.get(k); if (v !== undefined) return v; v = pos.length / 3; mid.set(k, v);
+    pos.push(...edgePoint(i, j)); for (let c = 0; c < 3; c++) flat.push(0.5 * (P[i * 3 + c] + P[j * 3 + c]));
+    if (nor) { const n = [0, 1, 2].map(c => p.nor[i * 3 + c] + p.nor[j * 3 + c]), l = Math.hypot(...n) || 1; nor.push(n[0] / l, n[1] / l, n[2] / l); }
+    for (const e of ex) for (let c = 0; c < e.d; c++) e.out.push(0.5 * (e.x.data[i * e.d + c] + e.x.data[j * e.d + c]));
+    return v; };
+  const ni = [];
+  for (let t = 0; t < idx.length; t += 3) { const a = idx[t], b = idx[t + 1], c = idx[t + 2], ab = vert(a, b), bc = vert(b, c), ca = vert(c, a); ni.push(a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca); }
+  p.pos = Float64Array.from(pos); p.orig = Float64Array.from(flat); p.idx = Uint32Array.from(ni);
+  if (nor) { p.nor = Float64Array.from(nor); p.origNor = p.nor.slice(); }
+  for (const e of ex) e.x.data = Float64Array.from(e.out);
+  p.idxChanged = true; p.vertsChanged = true; p.resmooth = true; delete p.fields;
+  return nv;
+}
 
 OPS.move.describe = delta => { const d = []; if (delta[1]) d.push((delta[1] > 0 ? 'up ' : 'down ') + cm(Math.abs(delta[1]))); if (delta[2]) d.push((delta[2] < 0 ? 'forward ' : 'back ') + cm(Math.abs(delta[2]))); if (delta[0]) d.push((delta[0] < 0 ? 'left ' : 'right ') + cm(Math.abs(delta[0]))); return 'moved ' + d.join(', '); };
 
@@ -506,6 +552,10 @@ export function writeGLB(doc) {
       prim.attributes.POSITION = addAcc(local, 'VEC3', mn, mx);
       if (p.idxChanged) { json.accessors.push({ bufferView: addView(Buffer.from(Uint32Array.from(p.idx).buffer), 34963), componentType: 5125, count: p.idx.length, type: 'SCALAR' }); prim.indices = json.accessors.length - 1; }
       if (p.nor && !trimOnly) { const ln = new Float64Array(p.nor.length); for (let i = 0; i < ln.length; i += 3) { xf(nt, p.nor, i, ln, 0); const l = Math.hypot(ln[i], ln[i + 1], ln[i + 2]) || 1; ln[i] /= l; ln[i + 1] /= l; ln[i + 2] /= l; } prim.attributes.NORMAL = addAcc(ln, 'VEC3'); }
+      if (p.vertsChanged) { // more points than before: every other per-point attribute is written again at the new count
+        for (const [name, x] of Object.entries(p.extra || {})) prim.attributes[name] = addAcc(x.data, x.type);
+        delete prim.attributes.TANGENT; // viewers rebuild tangents when a normal map needs them
+      }
       if (prim.targets) delete prim.targets; // morph targets would no longer line up with the edited shape
     }
   }

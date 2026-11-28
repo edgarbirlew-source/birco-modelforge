@@ -74,7 +74,7 @@ const UNDERSTAND_SCHEMA = { type: 'object', additionalProperties: false,
     summary: { type: 'string', description: 'One plain sentence telling the owner what ModelForge will make' },
   } };
 let anthropic = null;
-async function client() {
+export async function client() {
   if (!process.env.ANTHROPIC_API_KEY) return null;
   if (!anthropic) { const { default: Anthropic } = await import('@anthropic-ai/sdk'); anthropic = new Anthropic({ timeout: 45_000, maxRetries: 1 }); }
   return anthropic;
@@ -159,6 +159,27 @@ export async function createBuild({ instruction, uploads }) {
   return [200, { ok: true, job: publicJob(job), skipped: names.length - use.length }];
 }
 
+/* A rebuild asked for in Edit with instructions (2026-11-28): the same photos as an earlier photo-built model go back to
+   the GPU builder with the owner's words, at twice the face count so finer shapes can come through. The new model
+   appears beside the old one; nothing is replaced. Returns the public job, or null when the model has no photos kept. */
+export async function rebuildFrom(genId, { instruction, brief }) {
+  if (!ID.test(genId || '')) return null;
+  let old; try { old = await readJob(genId); } catch { return null; }
+  const files = (await readdir(join(GEN_DIR, genId)).catch(() => [])).filter(n => /^input_\d+\.(jpg|png|webp)$/.test(n)).sort().slice(0, MAX_PHOTOS);
+  if (!files.length) return null;
+  const id = newId(), dir = join(GEN_DIR, id); await mkdir(dir, { recursive: true });
+  const inputs = [], images = [];
+  for (const [i, n] of files.entries()) { const ext = n.split('.').pop(); await copyFile(join(GEN_DIR, genId, n), join(dir, `input_${i}.${ext}`)); inputs.push({ n: i, ext, from: genId }); images.push(`/api/gen/file?id=${id}&f=input_${i}.${ext}`); }
+  const started = await dispatch(), words = String(instruction || '').replace(/\s+/g, ' ').trim().slice(0, 300);
+  const job = { id, route: 'gpu', engine: 'Hunyuan3D-2 on the ModelForge GPU', name: String(old.name || 'Model').slice(0, 50) + ' (rebuilt)', kind: old.kind || 'object', purpose: old.purpose || '',
+    instruction: words, size: old.size || null, understood_by: 'Claude', summary: String(brief || '').slice(0, 300) || null, rebuild_of: genId, faces: 300000,
+    status: 'queued', step: nextRunNote(started), created: now(), attempt: 1, images, inputs,
+    log: [{ at: now(), text: 'Rebuild asked for in Edit with instructions' + (started ? '; builder started' : '') }] };
+  await saveJob(job);
+  console.log('mf-build ' + JSON.stringify({ id, rebuild_of: genId, photos: files.length, dispatched: started }));
+  return publicJob(job);
+}
+
 /* ---------- routes ---------- */
 export async function handleBuilds(req, res, url, { json, send, security, authed, inboxKeyOk }) {
   const p = url.pathname;
@@ -169,7 +190,7 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     if (p === '/api/inbox/builds' && req.method === 'GET') {
       const all = await gpuJobs();
       return json(res, 200, { builds: all.filter(j => j.status === 'queued').map(j => ({ id: j.id, name: j.name, kind: j.kind, purpose: j.purpose, instruction: j.instruction,
-        size: j.size, attempt: j.attempt || 1, photos: (j.inputs || []).map(x => ({ n: x.n, ext: x.ext, url: `/api/inbox/builds/photo?id=${j.id}&n=${x.n}` })) })) });
+        size: j.size, faces: j.faces || null, attempt: j.attempt || 1, photos: (j.inputs || []).map(x => ({ n: x.n, ext: x.ext, url: `/api/inbox/builds/photo?id=${j.id}&n=${x.n}` })) })) });
     }
     if (p === '/api/inbox/builds/photo' && req.method === 'GET') {
       const id = url.searchParams.get('id') || '', n = +url.searchParams.get('n');

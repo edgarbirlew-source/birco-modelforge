@@ -203,6 +203,8 @@ const LIKE_RE = /\b(?:just )?(?:like|same as|the same as|to match|matching)\s+(?
 const isGlass = (doc, pt, q) => /glass|window|windshield|windscreen|lens/i.test(doc.json.materials?.[q.material]?.name || '') || /glass|window/i.test(pt.name) || (doc.json.materials?.[q.material]?.pbrMetallicRoughness?.baseColorFactor?.[3] ?? 1) < 1 || doc.json.materials?.[q.material]?.alphaMode === 'BLEND';
 const LOOK_KEYS = m => JSON.stringify([m.alphaMode || 'OPAQUE', (m.pbrMetallicRoughness?.baseColorFactor || [1, 1, 1, 1]).map(v => +v.toFixed(3)), +(m.pbrMetallicRoughness?.roughnessFactor ?? 1).toFixed(3), +(m.pbrMetallicRoughness?.metallicFactor ?? 1).toFixed(3)]);
 
+// "the cacti need more detail", "it looks low-poly": more, finer triangles on the named parts (OPS.detail)
+const DETAIL_RE = /\b(?:more|add(?:ing)?|extra|finer|higher|better|lacks?|needs?|missing|no)\s+(?:\w+\s+)?(?:detail|details|polygons?|polys?|resolution|res|definition|triangles|geometry)\b|\bmore detailed\b|\b(?:low[- ]?poly|lo[- ]?fi|too simple|too plain|subdivide|tessellate|high(?:er)?[- ]?poly|less (?:blocky|faceted|computer[- ]generated|low[- ]?poly))\b/i;
 const INTENTS = [
   ['protect', /\b(keep|leave|don'?t (?:change|touch|move)|do not (?:change|touch|move)|preserve|protect|lock)\b/i],
   ['square', /\b(?:not|isn'?t|aren'?t|never|out of)\s+(?:square|straight|level|even|plumb|upright)\b|\bsquare (?:it |them |that )?(?:up|off)\b|\bmake (?:it |them |the [a-z ]{2,30} )?(?:square|straight|level)\b|\b(straighten|crooked|slanted|skewed|lopsided|tilted|wonky)\b/i],
@@ -217,6 +219,7 @@ const INTENTS = [
   ['rake_front', /\b(slope|rake|angle|lay back|lean back)\b.{0,40}\b(windshield|windscreen|front)\b/i],
   ['round', /\b(round|rounder|rounded|crown|curv|soften|softer|less (?:flat|square|boxy)|too (?:flat|square|boxy|sharp)|boxy|camper|flat roof|sharp edges?)\b/i],
   ['blend', /\b(blend|flow|merge|transition|tie (?:in|into)|fair (?:in|into)|doesn'?t (?:match|blend|fit|flow)|does not (?:match|blend|fit|flow)|sits? on top|stuck on|tacked on|added on|bolted on|dropped on|separate (?:piece|part)|camper|seam line|step between)\b/i],
+  ['detail', DETAIL_RE],
   ['smooth', /\b(smooth|wrinkl|lump|bump|ripple|dent|wav|jagged|rough|faceted|blocky)\w*/i],
   ['scale', /\b(bigger|larger|smaller|wider|narrower|taller|shorter|longer|thinner|fatter|resize|scale|enlarge|shrink|grow|width|height|length)\b/i],
   ['move', /\b(move|shift|raise|lift|lower|drop|push|pull|slide|nudge)\b/i],
@@ -231,7 +234,7 @@ const builderNote = (clause, doc, F) => { const m = mentioned(clause, doc), n = 
   const about = m.words.length ? 'the ' + m.words.join(' and ') + ' (' + parts.map(p => p.name).join(', ') + ')' : parts.length ? parts.map(p => p.name).join(', ') : null;
   return { text: clause, builder: true, parts: parts.map(p => p.name), reason: (about ? `This is about ${about}, but` : 'I could not tell which part this is about, and') + ' I could not turn it into a change I can make here (resize, move, reshape, smooth, look, colour or remove), so it needs a builder.' }; };
 const acts0 = clause => INTENTS.filter(([k, re]) => re.test(clause)).map(([k]) => k);
-export const CAN_DO = 'make glass see-through or darker, make a finish glossy or matte, or chrome, brushed metal, rubber or tinted film, resize (wider, taller, longer, a %, or cm/inches), move parts, square up a windshield or window, attach a floating mirror or part, chop or lower a roof, taper boxy sides, slope a back or windshield, round flat tops, blend a part into the body under it, smooth lumps or wrinkles, change paint colour, remove a part, and close an open seam';
+export const CAN_DO = 'make glass see-through or darker, make a finish glossy or matte, or chrome, brushed metal, rubber or tinted film, resize (wider, taller, longer, a %, or cm/inches), move parts, square up a windshield or window, attach a floating mirror or part, chop or lower a roof, add detail (a finer, smoother mesh), taper boxy sides, slope a back or windshield, round flat tops, blend a part into the body under it, smooth lumps or wrinkles, change paint colour, remove a part, and close an open seam';
 
 /* Marks drawn on a viewer snapshot (problem reports, 2026-11-26): the parts they circle, and for a one-piece model the
    area around the circled points, so "fix this" / "this is lumpy" works on what was circled. Points come in the
@@ -325,13 +328,15 @@ export function plan(text, doc, focus = null) {
     if (want.has('paint')) { want.delete('scale'); want.delete('move'); }
     if (want.has('square')) ['taper', 'round', 'scale', 'move'].forEach(a => want.delete(a));
     if (want.has('attach')) ['move', 'blend'].forEach(a => want.delete(a));
+    if (want.has('detail')) { if (!/\bsmooth/i.test(clause)) want.delete('smooth'); ['round', 'scale', 'move'].forEach(a => want.delete(a)); } // "less blocky" / "needs more detail" is about the mesh, not the size
     if (feats.length && !named.parts.length) {
       lastFeats = feats; lastParts = null;
-      for (const op of ['remove', 'square', 'attach', 'chop', 'taper', 'rake_rear', 'rake_front', 'round', 'blend', 'smooth', 'scale', 'move', 'paint', 'close_seam'].filter(o => want.has(o))) {
+      for (const op of ['remove', 'square', 'attach', 'chop', 'taper', 'rake_rear', 'rake_front', 'round', 'blend', 'smooth', 'detail', 'scale', 'move', 'paint', 'close_seam'].filter(o => want.has(o))) {
         const step = { op, clause, label: feats.map(f => f.label).join(' and '), features: feats, parts: [...new Set(feats.flatMap(f => f.parts))] };
         if (op === 'move') { const d = moveDelta(clause); if (!d) { skipped.push({ text: clause, reason: 'Say which way to move it: up, down, forward, back, left or right, and optionally how far.' }); continue; } step.delta = d; }
         if (op === 'scale') Object.assign(step, scaleOf(clause, bbox(step.parts)));
         if (op === 'smooth') step.strength = /\b(a (?:little|bit)|slightly|light)\b/i.test(clause) ? 4 : /\b(a lot|much|really|heavily|very)\b/i.test(clause) ? 20 : 10;
+        if (op === 'detail') step.levels = /\b(a lot|much|lots|way|really|very|heavily)\b/i.test(clause) ? 2 : 1;
         if (op === 'paint') { const c = colorOf(clause); if (!c) { skipped.push({ text: clause, reason: 'Say which colour, for example "paint the mirror chrome" or a hex code like #1a3c6e.' }); continue; } step.color = c; }
         steps.push(step);
       }
@@ -348,7 +353,7 @@ export function plan(text, doc, focus = null) {
     if (side) { want.delete('remove'); steps.push({ op: 'trim', clause, label: targets.map(p => p.name).join(', '), parts: targets, side, named: true }); if (![...want].length) continue; }
     const region = targets ? null : circled && F.big && F.box && !named.unknown.length ? { name: 'circled area', box: F.box } : regionOf(clause, bbox(whole));
     const tparts = cabZone ? cabZone.parts : targets || whole, label = cabZone ? 'the cab (upper ' + Math.round(cabZone.box.size[1] * 100) + ' cm of ' + cabZone.parts.map(p => p.name).join(', ') + ')' : targets ? targets.map(p => p.name).join(', ') : region ? 'the ' + region.name + ' of the model' : 'the whole model';
-    for (const op of ['close_seam', 'remove', 'square', 'attach', 'chop', 'taper', 'rake_rear', 'rake_front', 'round', 'blend', 'smooth', 'scale', 'move', 'paint']) {
+    for (const op of ['close_seam', 'remove', 'square', 'attach', 'chop', 'taper', 'rake_rear', 'rake_front', 'round', 'blend', 'smooth', 'detail', 'scale', 'move', 'paint']) {
       if (!want.has(op)) continue;
       if (cabZone && !['chop', 'taper', 'rake_rear', 'rake_front', 'round', 'smooth', 'paint', 'square'].includes(op)) { skipped.push({ text: clause, reason: `On this model the cab is one skin with ${cabZone.parts.map(p => p.name).join(', ')}, so “${LABEL[op]}” would change the whole body. Chop, taper, slope, round, smooth and paint work on the cab area.` }); continue; }
       if (region?.name === 'circled area' && !['smooth', 'round', 'taper', 'rake_rear', 'rake_front'].includes(op)) { skipped.push({ text: clause, reason: `You circled part of ${F.parts.map(p => p.name).join(', ')}, which is one piece with the rest of the model, so “${LABEL[op]}” would change all of it. On a circled area I can smooth, round, taper or slope; to resize or move just that spot it needs to be its own part. Name the whole part (for example “make the ${F.parts[0].name.replace(/_/g, ' ')} bigger”) to change all of it.` }); continue; }
@@ -363,13 +368,14 @@ export function plan(text, doc, focus = null) {
       if (recipe && !/\d/.test(clause) && !/\b(slightly|a bit|a little|a lot|much)\b/i.test(clause)) step.amount = { taper: 0.16, round: 0.12, rake_rear: 0.12 }[op] ?? step.amount;
       if (op === 'smooth') step.strength = /\b(a (?:little|bit)|slightly|light)\b/i.test(clause) ? 4 : /\b(a lot|much|really|heavily|very)\b/i.test(clause) ? 20 : 10;
       if (op === 'blend') step.intoWords = refs.join(' ') || null;
+      if (op === 'detail') step.levels = /\b(a lot|much|lots|way|really|very|heavily|twice|two levels)\b/i.test(clause) ? 2 : 1;
       steps.push(step);
     }
   }
   return { steps, skipped, protect, protectNames: [...new Set(protectNames)] };
 }
 
-const LABEL = { look: 'Change the look', square: 'Square up', attach: 'Attach', close_seam: 'Close open seam', remove: 'Remove part', trim: 'Remove a section', chop: 'Chop / lower the top', taper: 'Taper the sides inward', rake_rear: 'Slope the back', rake_front: 'Slope the front', round: 'Round the top edges', blend: 'Blend into the body', smooth: 'Smooth the surface', scale: 'Resize', move: 'Move', paint: 'Change paint' };
+const LABEL = { look: 'Change the look', square: 'Square up', attach: 'Attach', close_seam: 'Close open seam', remove: 'Remove part', trim: 'Remove a section', chop: 'Chop / lower the top', taper: 'Taper the sides inward', rake_rear: 'Slope the back', rake_front: 'Slope the front', round: 'Round the top edges', blend: 'Blend into the body', smooth: 'Smooth the surface', detail: 'Add detail (finer mesh)', scale: 'Resize', move: 'Move', paint: 'Change paint' };
 
 /* Look changes: see-through, darker, glossy, matte, or "like" another part. A complaint ("blacked out") gets the fix it implies. */
 function lookStep(s, doc, ctx, protect, done, notDone) {
@@ -435,6 +441,7 @@ function featureStep(s, doc, ctx, protect, done, notDone) {
         for (const r of res) r.done ? done.push({ step: LABEL.attach, target: f.label, result: r.text, clause: s.clause }) : notDone.push({ step: LABEL.attach, text: s.clause, reason: 'Not changed: ' + r.why + '.' });
         continue;
       } else if (s.op === 'smooth') result = OPS.smooth(ctx, { parts: f.parts, strength: s.strength, region: { min: f.box.min.map(v => v - 0.02), max: f.box.max.map(v => v + 0.02) } });
+      else if (s.op === 'detail') result = OPS.detail(ctx, { parts: f.parts, levels: s.levels || 1 }); // a feature found by shape: its whole part gets the finer mesh
       else if (s.op === 'move' && f.items) result = OPS.moveIslands(ctx, { items: f.items, delta: s.delta });
       else if (s.op === 'scale' && f.items) result = OPS.scaleIslands(ctx, { items: f.items, factor: s.factor, axis: s.axis });
       else if (f.kind === 'region' && ['round', 'taper', 'rake_front', 'rake_rear', 'chop'].includes(s.op)) {
@@ -450,17 +457,32 @@ function featureStep(s, doc, ctx, protect, done, notDone) {
   }
 }
 
+// a kit with game versions (name__lod0__, __lod1__ ...): "more detail" on the whole model means the detail versions only, so the game ones stay light
+const detailTargets = parts => { const lod0 = parts.filter(p => /(^|_)lod0(_|$)/i.test(p.name)); return lod0.length && parts.some(p => /(^|_)lod[1-9](_|$)/i.test(p.name)) ? lod0 : parts; };
+
 /* Run instructions on a copy of the model bytes. Throws EditError for unreadable models. */
-export async function runEdit(source, text, { seamRepair, focus = null } = {}) {
-  let bytes = source, seamNote = null;
-  const pre = plan(text, await readGLB(Buffer.from(source)), focus);
+export async function runEdit(source, text, { seamRepair, focus = null, understand = null, title = null } = {}) {
+  let bytes = source, seamNote = null, interpreted = null;
+  const doc0 = await readGLB(Buffer.from(source));
+  let pre = plan(text, doc0, focus);
+  // the word reader left something undone: Claude reads the words with this model's parts and rewrites them as commands
+  if (understand && (pre.skipped.length || !pre.steps.length)) {
+    const u = await understand({ text, doc: doc0, title, circled: focusParts(focus, doc0)?.parts.map(p => p.name) || [], notDone: pre.skipped });
+    if (u) {
+      interpreted = { by: u.by, understood: u.understood, commands: u.commands, rebuild: u.rebuild, used: false, original: text };
+      if (u.commands.length) { const alt = plan(u.commands.join('\n'), doc0, focus);
+        if (alt.steps.length > pre.steps.length || (alt.steps.length === pre.steps.length && alt.skipped.length < pre.skipped.length)) { text = u.commands.join('\n'); pre = alt; interpreted.used = true; } }
+    }
+  }
+  const withMeaning = r => interpreted ? { ...r, interpreted } : r;
   if (pre.steps.some(s => s.op === 'close_seam')) {
     try { const r = await seamRepair(bytes); bytes = r.bytes; seamNote = { ok: true, text: `open edges ${r.openBefore} → ${r.openAfter}, ${r.trianglesAdded} triangles added` }; }
     catch (e) { seamNote = { ok: false, text: String(e.message || e).slice(0, 220) }; }
   }
   const doc = await readGLB(Buffer.from(bytes));
   const { steps, skipped, protect, protectNames } = plan(text, doc, focus);
-  const done = [], notDone = skipped.map(s => ({ step: 'Not done', text: s.text, reason: s.reason, ...(s.builder ? { builder: true, parts: s.parts || [] } : {}) }));
+  const done = [], notDone = skipped.filter(s => !(interpreted?.rebuild && s.builder)).map(s => ({ step: 'Not done', text: s.text, reason: s.reason, ...(s.builder ? { builder: true, parts: s.parts || [] } : {}) }));
+  if (interpreted?.rebuild) notDone.push({ step: 'Needs a rebuild', text: interpreted.original || text, reason: interpreted.rebuild, builder: true, rebuild: true, parts: [...new Set(skipped.flatMap(s => s.parts || []))] });
   const ctx = { doc, protect, paintable: mi => { const m = doc.json.materials?.[mi]; return m && !PROTECTED_MATS.test(m.name || ''); } };
   for (const s of steps) {
     if (s.op === 'close_seam') { (seamNote?.ok ? done : notDone).push(seamNote?.ok ? { step: LABEL.close_seam, target: 'model', result: seamNote.text } : { step: LABEL.close_seam, text: s.clause, reason: seamNote?.text || 'No seam found.' }); continue; }
@@ -505,6 +527,7 @@ export async function runEdit(source, text, { seamRepair, focus = null } = {}) {
       else if (s.op === 'rake_front') result = OPS.rake(ctx, { parts: moving, amount: s.amount, end: 'front', region });
       else if (s.op === 'round') result = OPS.round(ctx, { parts: moving, amount: s.amount, region });
       else if (s.op === 'smooth') result = OPS.smooth(ctx, { parts, strength: s.strength, region: s.region });
+      else if (s.op === 'detail') result = OPS.detail(ctx, { parts: s.named ? parts : detailTargets(parts), levels: s.levels || 1 });
       else if (s.op === 'scale' && parts.length > 1 && s.named) { // several named parts (four wheels, two lamps): each grows about its own centre
         const each = []; for (const p of parts) { const round = /wheel|tyre|tire|lamp|light|hub/i.test(p.name); each.push(p.name + ': ' + OPS.scale(ctx, { parts: carried(doc, [p], protect), axis: s.axis, factor: s.factor, anchor: round ? 'center' : 'base' })); }
         result = each.join('; ');
@@ -519,12 +542,12 @@ export async function runEdit(source, text, { seamRepair, focus = null } = {}) {
     } catch (e) { if (!(e instanceof EditError)) throw e; notDone.push({ step: LABEL[s.op], text: s.clause, reason: e.message }); }
   }
   const touched = doc.parts.filter(p => p.changed || p.removed);
-  if (!done.length) return { changed: false, done, notDone, checks: [], protectNames };
+  if (!done.length) return withMeaning({ changed: false, done, notDone, checks: [], protectNames });
   const gate = checks(doc), before = bbox(doc.parts, 'orig'), live = doc.parts.filter(p => !p.removed), after = bbox(live.length ? live : doc.parts);
   const out = (touched.length || ctx.materialsChanged) ? writeGLB(doc) : Buffer.from(bytes);
   const untouched = doc.parts.filter(p => !p.changed && !p.removed).length;
   gate.push({ name: 'Parts you did not ask about stay exactly as they were', pass: true, detail: `${untouched} of ${doc.parts.length} parts untouched${protectNames.length ? '; locked by you: ' + protectNames.join(', ') : ''}` });
   gate.push({ name: 'Photo match', pass: null, detail: 'Not run in the app: this model has no camera-matched reference photos. Compare the before and after views yourself.' });
-  return { changed: true, bytes: out, sha256: sha(out), done, notDone, checks: gate, protectNames,
-    size: { before: before.size.map(v => +v.toFixed(3)), after: after.size.map(v => +v.toFixed(3)) }, changedParts: touched.map(p => p.name) };
+  return withMeaning({ changed: true, bytes: out, sha256: sha(out), done, notDone, checks: gate, protectNames,
+    size: { before: before.size.map(v => +v.toFixed(3)), after: after.size.map(v => +v.toFixed(3)) }, changedParts: touched.map(p => p.name) });
 }
