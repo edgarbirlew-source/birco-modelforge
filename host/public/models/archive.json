@@ -989,6 +989,15 @@
    "why": "Replaced by v5 on 2026-11-28: Edgar said the face was two-tone and the hands did not connect and lacked detail. Kept for rollback.",
    "glb": "/models/data/cohen_avatar_v4.glb",
    "from": "Models"
+  },
+  {
+   "id": "cohen_avatar_v5",
+   "title": "Cohen photo avatar v5",
+   "note": "sha256 454b05dd...",
+   "category": "people",
+   "why": "Replaced by v6 on 2026-11-28: Edgar said the v5 hands and face were not good enough (tube-shaped fingers, blurred mouth and nose). Kept for rollback.",
+   "glb": "/models/data/cohen_avatar_v5.glb",
+   "from": "Models"
   }
  ]
 }
