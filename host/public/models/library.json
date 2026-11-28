@@ -496,7 +496,7 @@
    "title": "Cohen in layers (swap hair, clothes, shoes)",
    "date": "2026-11-28",
    "glb": "data/cohen_layers_v1.glb",
-   "sha256": "0189af4e5826f3eafc68d526bd3cd485bb05c932d8b725d92d24618af4228330",
+   "sha256": "eba93758ed042e89d9d33f715114788ef2763361d735b99cf6c9e1e278a12567",
    "wardrobe": "data/cohen_layers_v1.wardrobe.glb",
    "thumb": "img/cohen_layers_v1.jpg",
    "photos": [
@@ -507,7 +507,7 @@
    "source": "Shape: v4 (Hunyuan3D-2mv app build 20261128T043857Z-956b19 from owner photos, head remeshed, sleeves and sneakers rebuilt). Hands: cut from the MakeHuman base mesh (CC0, released September 2020 by Data Collection AB, Joel Palmius, Jonas Hauquier; makehumancommunity/makehuman data/3dobjs/base.obj), scaled to Cohen, fingers relaxed, subdivided and coloured in ModelForge. Texture: owner photos projected, colour-matched and blended. Rig and moves made in Blender. Owner photos, private. Layers: split from v6 by colour and position (ModelForge, CPU, $0); body under the clothes, scalp and the extra clothes built in ModelForge (Blender + distance-field shells) and skinned to the same rig. Scripts recon/characters/cohen_layers/.",
    "checks": [
     [
-     "229,164 triangles with the default outfit (character limit 300,000), 1.50 m tall; Perceptifx gate PASS (clean mesh, textures, no doubled parts)",
+     "233,779 triangles with the default outfit (character limit 300,000), 1.50 m tall; Perceptifx gate PASS (clean mesh, textures, no doubled parts)",
      true
     ],
     [
@@ -535,7 +535,7 @@
      true
     ],
     [
-     "Known limits: extra clothes are plain shapes (no folds or seams), T-shirt hem is boxy, small dark specks can show at the collar and shoulders while moving; the hoodie, shorts, sneakers and hair keep the photo look",
+     "Fixes after Edgar's close-ups (2026-11-28): clean closed collars and sleeve ends, no back hole or shoulder shards, no ghost shell from hidden pieces, smooth hairline with no zig-zag seams, recoloured hair has no brown band or grey side patch, chin underside closed, neck and wrist joins blended; checked in close-ups front, back and side for each outfit", true], ["Known limits: extra clothes are plain shapes (no folds or seams); face width, lips and chin colouring come from the v6 face (face threads own them); the jaw outline follows the scan; small specks can show at the collar and shoulders while moving",
      null
     ],
     [

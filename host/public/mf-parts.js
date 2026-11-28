@@ -33,6 +33,8 @@ export function stampKeys(gltf) {
   });
 }
 
+/* shown on screen: the mesh and every parent visible (layered people hide a whole outfit piece by its node) */
+const shown = o => { for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; };
 const OVERLAY = () => new THREE.MeshBasicMaterial({ color: 0xff7a2e, transparent: true, opacity: 0.35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: THREE.DoubleSide, toneMapped: false });
 
 export class PartLooks {
@@ -46,7 +48,7 @@ export class PartLooks {
     window.__mfLooks = this; // problem reports (mf-corrections.js) snapshot this viewer and find what a drawn mark circles
     this.lit = 0; // the picked part glows for about 1.5 s, then keeps a faint tint so its real colour shows; while a slider moves it goes clear
     const pulse = () => { requestAnimationFrame(pulse); if (!this.overlays.length) return; const t = performance.now() - this.lit;
-      const a = performance.now() < (this.quiet || 0) ? 0 : t < 1600 ? 0.2 + 0.22 * (0.5 + 0.5 * Math.sin(t / 160)) : 0.07; for (const ov of this.overlays) ov.material.opacity = a; };
+      const a = performance.now() < (this.quiet || 0) ? 0 : t < 1600 ? 0.2 + 0.22 * (0.5 + 0.5 * Math.sin(t / 160)) : 0.07; for (const ov of this.overlays) { ov.material.opacity = a; ov.visible = shown(ov.userData.mfSrc); } };
     pulse();
   }
 
@@ -133,7 +135,7 @@ export class PartLooks {
      with. local = the point in the part's own node space, so the server can find it in the GLB. */
   hitAt(nx, ny, camera = this.o.camera) {
     const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(nx * 2 - 1, -ny * 2 + 1), camera);
-    const h = ray.intersectObjects(this.meshes.filter(m => m.visible), false)[0]; if (!h) return null;
+    const h = ray.intersectObjects(this.meshes.filter(shown), false)[0]; if (!h) return null;
     const m = h.object, loc = m.worldToLocal(h.point.clone());
     return { name: m.userData.mfNodeName || m.name || '', node: Number.isInteger(m.userData.mfNode) ? m.userData.mfNode : null, nice: niceName(m.userData.mfNodeName || m.name || ''), point: h.point.toArray().map(v => +v.toFixed(4)), local: m.isSkinnedMesh ? null : loc.toArray().map(v => +v.toFixed(4)) };
   }
@@ -142,7 +144,7 @@ export class PartLooks {
     const r = this.o.canvas.getBoundingClientRect(), ray = new THREE.Raycaster();
     ray.setFromCamera(new THREE.Vector2((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1), this.o.camera);
     for (const m of this.meshes) if (m.isSkinnedMesh) { m.computeBoundingSphere(); m.computeBoundingBox?.(); } // a rigged model's pose moves it away from its cached bounds (Stand, moves)
-    const hits = ray.intersectObjects(this.meshes.filter(m => m.visible), false).filter(h => { const mt = Array.isArray(h.object.material) ? h.object.material[h.face?.materialIndex ?? 0] : h.object.material; return mt?.visible !== false || this.compare; });
+    const hits = ray.intersectObjects(this.meshes.filter(shown), false).filter(h => { const mt = Array.isArray(h.object.material) ? h.object.material[h.face?.materialIndex ?? 0] : h.object.material; return mt?.visible !== false || this.compare; });
     const h = hits[0];
     if (!h) { this.select(null); return; }
     if (this.o.controls) this.o.controls.autoRotate = false;
@@ -190,7 +192,7 @@ export class PartLooks {
       let ov;
       if (m.isSkinnedMesh) { ov = new THREE.SkinnedMesh(g, OVERLAY()); ov.bind(m.skeleton, m.bindMatrix); m.parent.add(ov); ov.position.copy(m.position); ov.quaternion.copy(m.quaternion); ov.scale.copy(m.scale); }
       else { ov = new THREE.Mesh(g, OVERLAY()); m.add(ov); }
-      ov.userData.mfOverlay = true; ov.raycast = () => {}; ov.renderOrder = 999; ov.frustumCulled = false; this.overlays.push(ov);
+      ov.userData.mfOverlay = true; ov.userData.mfSrc = m; ov.raycast = () => {}; ov.renderOrder = 999; ov.frustumCulled = false; this.overlays.push(ov);
     };
     if (s.type === 'parts') for (const m of this.meshes) { if (s.keys.includes(m.userData.mfKey)) add(m, null); }
     else { const a = this.look.regions.find(x => x.id === s.id); const m = a && this.meshes.find(x => x.userData.mfKey === a.part); if (m) add(m, a.tris); }

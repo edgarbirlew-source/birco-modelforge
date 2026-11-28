@@ -1,6 +1,6 @@
-# Wardrobe options for the layered avatar: each option is a separate skinned mesh on the same rig.
 import os; WORK=os.environ.get('MF_WORK','/tmp/mf_layers')  # private work folder (never committed)
-import bpy, bmesh, sys, json, math, numpy as np
+# Wardrobe options for the layered avatar: each option is a separate skinned mesh on the same rig.
+import bpy, bmesh, sys, os, json, math, numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from skimage import measure
@@ -136,6 +136,95 @@ UBT=ub_tris()
 LEGT=tri_world([body],matfilter={'cohen_skin'},zr=(0,0.5))
 SHOET=tri_world([OB['shoes__photo']]); SHORTT=tri_world([OB['bottoms__photo']]); HANDT=tri_world([OB['hands__base']])
 def zcut(T,zr): c=T.mean(1)[:,2]; return T[(c>=zr[0])&(c<=zr[1])]
+
+# ---- v2 clothes: cut from the under-body surface (smooth cut lines, offset outward, rolled edge)
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import garment_util as GU
+UBV,UBF=np.load(UBN)['V'],np.load(UBN)['F']
+def bvh_of(objs,zr=None):
+    bm=bmesh.new()
+    for ob in objs:
+        t=bmesh.new(); t.from_mesh(ob.data); t.transform(ob.matrix_world)
+        if zr:
+            t.faces.ensure_lookup_table(); bmesh.ops.delete(t,geom=[f for f in t.faces if not (zr[0]<=f.calc_center_median().z<=zr[1])],context='FACES')
+        me=bpy.data.meshes.new('t'); t.to_mesh(me); bm.from_mesh(me); t.free()
+    return BVHTree.FromBMesh(bm)
+def stay_out(V,F,bvhs,clear,rounds=3,mask=None):
+    for _ in range(rounds):
+        N=GU.vnormals(V,F); push=np.zeros(len(V))
+        for B in bvhs:
+            for i,p in enumerate(V):
+                if mask is not None and not mask[i]: continue
+                loc,nr,fi,dd=B.find_nearest(Vector(p),0.05)
+                if loc is None: continue
+                s=(Vector(p)-loc).dot(Vector(N[i]))   # garment's own outward normal: photo meshes' normals are not reliable
+                if s<clear: push[i]=max(push[i],min(clear-s,0.04))
+        print('  stay_out push max mm',round(push.max()*1000,1),'n',int((push>1e-4).sum()))
+        if push.max()<2e-4: break
+        nb=[[] for _ in range(len(V))]
+        for a,b,c in F: nb[a]+= [b,c]; nb[b]+=[a,c]; nb[c]+=[a,b]
+        for _ in range(3): push=np.maximum(push,0.75*np.array([push[x].max() if x else 0 for x in nb]))
+        for _ in range(10): push=0.5*push+0.5*np.array([push[x].mean() if x else 0 for x in nb])
+        V=V+N*push[:,None]; V=GU.smooth(V,F,3,0.4)
+    return V
+def arm_d(P):
+    best=np.full(len(P),9.0); sarc=np.zeros(len(P)); side=np.zeros(len(P))
+    for s,sg in (('L',1),('R',-1)):
+        j=L[s]; t1,d1,L1=seg_param(P,j['sh'],j['el']); t2,d2,L2=seg_param(P,j['el'],j['wr'])
+        d=np.minimum(d1,d2); sa=np.where(d2<d1,L1+t2*L2,t1*L1)
+        m=(d<best)&(P[:,0]*sg>0); best=np.where(m,d,best); sarc=np.where(m,sa,sarc); side=np.where(m,sg,side)
+    return best,sarc,side
+def drape(V,F,z_top=1.0,z_bot=0.55):
+    # a shirt hangs straight down from the chest: below z_top no horizontal section is narrower than the one above it
+    d,_,_=arm_d(V); tor=(V[:,2]<z_top)&(V[:,2]>z_bot)&~((d<0.09)&(np.abs(V[:,0])>0.12))
+    sl=(V[:,2]>z_top-0.03)&(V[:,2]<z_top)&tor
+    cy=V[sl,1].mean() if sl.any() else 0.0
+    th=np.arctan2(V[:,0],V[:,1]-cy); r=np.hypot(V[:,0],V[:,1]-cy)
+    NT,NZ=72,int((z_top-z_bot)/0.01)+1
+    ti=((th+np.pi)/(2*np.pi)*NT).astype(int)%NT; zi=np.clip(((z_top-V[:,2])/0.01).astype(int),0,NZ-1)
+    R=np.zeros((NZ,NT))
+    np.maximum.at(R,(zi[tor],ti[tor]),r[tor])
+    for k in range(NT):   # fill empty bins from the bin above
+        for j in range(1,NZ):
+            if R[j,k]==0: R[j,k]=R[j-1,k]
+    R=np.maximum.accumulate(R,axis=0)
+    from scipy.ndimage import gaussian_filter1d
+    R=gaussian_filter1d(R,1.5,axis=1,mode='wrap')
+    tgt=R[zi,ti]; grow=np.where(tor,np.maximum(0,tgt-r),0)
+    w=np.clip((z_top-V[:,2])/0.08,0,1)   # blend in below the chest
+    grow*=w
+    V=V.copy(); V[:,0]+=np.sin(th)*grow; V[:,1]+=np.cos(th)*grow
+    return GU.smooth(V,F,4,0.5)
+def garment(name,f_fn,gap_fn,clear_objs=(),clear=0.004,thick=0.0028,target=10000,draped=False):
+    # offset and smooth the WHOLE under-body first, then cut: the cut line lies on a smooth surface and nothing is
+    # smoothed after the cut, so the collar, sleeve ends and hem come out as clean lines
+    f0=f_fn(UBV); N=GU.vnormals(UBV,UBF)
+    V=UBV+N*gap_fn(UBV)[:,None]; V=GU.smooth(V,UBF,10,0.5)
+    if draped: V=drape(V,UBF)
+    if clear_objs:
+        region=f0<0.03
+        V=stay_out(V,UBF,[bvh_of(list(o) if isinstance(o,(list,tuple)) else [o]) for o in clear_objs],clear,mask=region)
+    V,F=GU.clip(V,UBF,f0); V,F=GU.biggest(V,F)
+    V=GU.smooth_boundary(V,F,6)
+    me=bpy.data.meshes.new(name); me.from_pydata(V.tolist(),[],F.tolist()); me.validate()
+    o=bpy.data.objects.new(name,me); bpy.context.scene.collection.objects.link(o)
+    for x in bpy.data.objects: x.select_set(x==o)
+    bpy.context.view_layer.objects.active=o
+    bm=bmesh.new(); bm.from_mesh(o.data)   # the cut leaves slivers next to the line: merge them before thickening
+    bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=0.0012); bmesh.ops.dissolve_degenerate(bm,dist=0.0005,edges=bm.edges)
+    bmesh.ops.triangulate(bm,faces=bm.faces); bm.to_mesh(o.data); bm.free()
+    m=o.modifiers.new('sol','SOLIDIFY'); m.thickness=thick; m.offset=-1; m.use_rim=True; m.use_even_offset=False; bpy.ops.object.modifier_apply(modifier='sol')
+    for p in o.data.polygons: p.use_smooth=True
+    print(name,'tris',len(o.data.polygons)); return o
+def f_top(hem,smax_fn):
+    def f(P):
+        z=P[:,2]; y=P[:,1]; r=np.hypot(P[:,0],P[:,1]-0.03)
+        fh=hem-z
+        fn=z-(1.145+0.45*(y-0.03))-2.0*np.maximum(0,r-0.065)
+        d,sarc,side=arm_d(P); onarm=(d<0.09)&(np.abs(P[:,0])>0.12)
+        fs=np.where(onarm,sarc-smax_fn(P),-1.0)
+        return np.maximum(np.maximum(fh,fn),fs)
+    return f
 # ---- high-tops: sneaker + ankle collar
 coll=build('hightop_collar',(-0.26,-0.14,0.04),(0.26,0.14,0.25),[zcut(UBT,(0,0.3)),zcut(LEGT,(0,0.3)),SHOET],0.004,lambda P:np.maximum(0.06-P[:,2],P[:,2]-0.215),target=3000)
 hs=OB['shoes__photo'].copy(); hs.data=OB['shoes__photo'].data.copy(); bpy.context.scene.collection.objects.link(hs)
@@ -148,9 +237,13 @@ for i,m in enumerate(hs.data.materials):
     if m.name=='cohen_skin': hs.data.materials[i]=mat('sock',(30,28,30),0.9)
 hs.name='shoes__hightops'; hs.data.name=hs.name; hs['mf_label']='High-top sneakers'
 items.append(hs); HTT=tri_world([hs])
-# ---- trousers: loose on the legs, snug at the waist (every top goes over it), over sneakers and high-tops
-tg=lambda P:np.where(P[:,2]>0.60,0.004+0.009*np.clip((0.66-P[:,2])/0.06,0,1),0.013)
-o=build('bottoms__trousers',(-0.27,-0.21,0.09),(0.27,0.21,0.76),[zcut(UBT,(0,0.8)),LEGT,zcut(SHOET,(0.1,0.3)),zcut(HTT,(0.1,0.3))],tg,lambda P:np.maximum(0.118-P[:,2],P[:,2]-0.745),target=10000)
+# ---- trousers: cut from the under-body between the waist and the ankles, looser down the legs
+def f_trou(P):
+    z=P[:,2]; d,_,_=arm_d(P)
+    return np.maximum(np.maximum(z-0.705,0.128-z),np.where(np.abs(P[:,0])>0.2,0.075-d,-1.0))
+gt=lambda P:0.005+0.008*np.clip((0.66-P[:,2])/0.08,0,1)+0.005*np.clip((0.32-P[:,2])/0.2,0,1)
+LEGSO=OB['body__base']
+o=garment('bottoms__trousers',f_trou,gt,clear_objs=[LEGSO],clear=0.004,target=10000)
 o['mf_label']='Long trousers'; o.data.materials.append(mat('trousers',(45,62,98),0.85)); items.append(o)
 TRT=tri_world([o])
 # ---- boots: over the sneaker, the ankle and the trouser hem (trousers tuck in)
@@ -158,11 +251,14 @@ o=build('shoes__boots',(-0.27,-0.22,-0.01),(0.27,0.14,0.29),[zcut(UBT,(0,0.3)),z
 o['mf_label']='Boots'; m1=mat('boot_leather',(92,58,34),0.6); m2=mat('boot_sole',(28,24,22),0.9); o.data.materials.append(m1); o.data.materials.append(m2)
 for p in o.data.polygons: p.material_index=1 if (o.matrix_world@p.center).z<0.028 else 0
 items.append(o)
-# ---- tops: over both bottoms options
-TOPT=[zcut(UBT,(0.5,1.4)),zcut(SHORTT,(0.5,0.8)),zcut(TRT,(0.5,0.8))]
-o=build('top__tshirt',(-0.36,-0.2,0.58),(0.36,0.22,1.32),TOPT,0.011,top_clip(smax_up=0.55*UPL),target=10000)
+# ---- tops: cut from the under-body (crew collar, sleeve ends, hem), clear of every bottoms option
+TROU=[x for x in items if x.name=='bottoms__trousers'][0]
+gtee=lambda P:np.full(len(P),0.012)
+o=garment('top__tshirt',f_top(0.655,lambda P:np.full(len(P),0.55*UPL)),gtee,clear_objs=[OB['bottoms__photo'],TROU],clear=0.005,target=10000,draped=True)
 o['mf_label']='T-shirt'; o.data.materials.append(mat('tshirt',(235,235,232),0.85)); items.append(o)
-o=build('top__longsleeve',(-0.50,-0.2,0.58),(0.50,0.22,1.32),TOPT+[HANDT],0.011,top_clip(smax_fore=0.93),target=12000)
+FL=np.linalg.norm(L['L']['wr']-L['L']['el'])
+gls=lambda P:np.full(len(P),0.010)
+o=garment('top__longsleeve',f_top(0.655,lambda P:np.full(len(P),UPL+0.93*FL)),gls,clear_objs=[OB['bottoms__photo'],TROU,OB['hands__base']],clear=0.005,target=12000,draped=True)
 o['mf_label']='Long-sleeve top'; o.data.materials.append(mat('longsleeve',(40,70,140),0.85)); items.append(o)
 # ---- hair options (from the photo-hair shell; direction from the head centre)
 hc=Vector((0.0,0.005,1.355))
@@ -275,7 +371,7 @@ def push_out(G, clear=0.004, rounds=2, cap=0.006):
             if need[i]>0 and corr[i]: v.co=v.co+(mi@corr[i][4]).normalized()*need[i]
         G.data.update(); print('pushed out',G.name,'round',rnd,int((need>1e-4).sum()),'verts, max mm',round(float(need.max())*1000,1))
 for o in items:
-    if o.name.split('__')[0] in ('top','bottoms'): push_out(o)
+    if o.name.split('__')[0] in ('top','bottoms') and not os.environ.get('NOPUSH'): push_out(o)
 for x in list(bpy.data.objects):
     if x.type=='MESH' and '__' not in x.name: bpy.data.objects.remove(x)
 bpy.ops.wm.save_as_mainfile(filepath=OUT.replace('.glb','.blend'))
