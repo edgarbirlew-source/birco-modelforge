@@ -232,3 +232,16 @@ arms poking through trunks, kinked elbows on the game versions). `recon/scenery/
 - `check_closed.py`: per variant and LOD, open edges, pinched edges, inside-out pieces, floating pieces (gap over 1 cm),
   crossing structural pieces (winding-number test). v3: all 21 plant models pass.
 - Triangles: lod0 5,650-56,442, game near 360-2,720, far 100-488; file 188,845 (PFX-M01 limit 200k).
+
+## Farm and ranch kit v1 (2026-11-28)
+
+Split with the scenery thread: this kit (and shrubs, grass and flowers next) is built by the creatures thread; trees, rocks,
+cacti and roadside stay with the scenery thread. `recon/scenery/scn_farm_g1.py` -> `scn_farm_v1.glb` (library `scn_farm`).
+- 11 variants: red gambrel barn, old grey barn with lean-to, concrete stave silo, blue steel silo, grain bin, round bale,
+  three-bale stack, square bale stack, windpump with stock tank, water tower, wind turbine (78 m hub).
+- Each variant and LOD is ONE closed solid: closed boxes, prisms, lathes and convex hulls joined by a manifold3d boolean
+  union (flat zero-volume slivers from touching coplanar faces are dropped). Each face takes the colour of the piece it
+  lies on (closest point; needs `pip install rtree`), with fbm weathering and darkening near the ground. Flat shaded.
+- All 33 models (11 x 3 LODs) report watertight, outward, one piece. File 47,160 triangles (PFX-M01 limit 200k).
+- Renders: `python recon/scenery/kit_look.py <kit.glb> <dir> --lod=0` (Blender bpy, one tile per variant + sheet).
+  Evidence: evidence/scenery_farm/. Not in the game until Edgar approves.
