@@ -85,6 +85,16 @@ LG.MASTERS, keep = f.name, LG.MASTERS
 t('VG17 fails when an approved master file changed', LG.masters()['status'] == 'FAIL')
 LG.MASTERS = keep; os.unlink(f.name)
 
+# not_applicable: a recipe can switch off a gate that cannot apply, with a reason, and it shows as SKIP (never PASS)
+RS = os.path.join(os.path.dirname(__file__), '..', 'recipes', 'vehicles', 'ccc_stone_roller.json')
+rs = G.run(os.path.join(D, 'ccc_stone_roller_v3.glb'), RS); gs = {g['id']: g for g in rs['gates']}
+t('stone roller v3: windshield gate SKIPPED with the recipe reason', gs['VG03']['status'] == 'SKIP' and 'open cart' in gs['VG03']['why'])
+r0 = G.load_recipe(RS); r0.pop('not_applicable')
+t('stone roller v3: without not_applicable the windshield gate FAILS', {g['id']: g['status'] for g in G.run(os.path.join(D, 'ccc_stone_roller_v3.glb'), r0)['gates']}['VG03'] == 'FAIL')
+t('stone roller v2 hide canopy FAILS clean skin, v3 PASSES', st('ccc_stone_roller_v2.glb', RS, 'VG07') == 'FAIL' and st('ccc_stone_roller_v3.glb', RS, 'VG07') == 'PASS')
+RG = os.path.join(os.path.dirname(__file__), '..', 'recipes', 'vehicles', 'ccc_groovy_van.json')
+t('groovy van v2 door line ends FAIL, v3 closed outlines PASS', st('ccc_groovy_van_v2.glb', RG, 'VG22') == 'FAIL' and st('ccc_groovy_van_v3.glb', RG, 'VG22') == 'PASS')
+
 # batch refuses paid GPU builders without approval and never touches the library
 with tempfile.TemporaryDirectory() as td:
     rp = os.path.join(td, 'r.json'); json.dump({'id': 'x', 'type': 'sedan', 'builder': {'cmd': 'python engine/gen3d/gpu/runpod_run.py {out}'}}, open(rp, 'w'))

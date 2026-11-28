@@ -998,6 +998,96 @@
    "why": "Replaced by v6 on 2026-11-28: Edgar said the v5 hands and face were not good enough (tube-shaped fingers, blurred mouth and nose). Kept for rollback.",
    "glb": "/models/data/cohen_avatar_v5.glb",
    "from": "Models"
+  },
+  {
+   "id": "ccc_hover_v1",
+   "title": "Hover Racer v1",
+   "note": "First Hover Racer, recon/hover/hover_g1.py",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by the v2 detail pass on 2026-11-28 (Edgar wants more detail on every vehicle, after the Sky Hopper). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_hover_v1.glb"
+  },
+  {
+   "id": "ccc_bubble_car_v1",
+   "title": "Bubble Hover Car v1",
+   "note": "First Bubble Hover Car, recon/bubble/bubble_g1.py",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by the v2 detail pass on 2026-11-28 (Edgar wants more detail on every vehicle, after the Sky Hopper). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_bubble_car_v1.glb"
+  },
+  {
+   "id": "ccc_amphib_v1",
+   "title": "Amphibious Racer v1",
+   "note": "First Amphibious Racer, recon/amphib/amphib_g1.py",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by the v2 detail pass on 2026-11-28 (Edgar wants more detail on every vehicle, after the Sky Hopper). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_amphib_v1.glb"
+  },
+  {
+   "id": "ccc_crawler_v1",
+   "title": "Mud Crawler v1",
+   "note": "First Mud Crawler, recon/crawler/crawler_g1.py",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by the v2 detail pass on 2026-11-28 (Edgar wants more detail on every vehicle, after the Sky Hopper). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_crawler_v1.glb"
+  },
+  {
+   "id": "ccc_triraider_v1",
+   "title": "Tri-Raider v1",
+   "note": "First Tri-Raider, recon/triraider/triraider_g1.py",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by the v2 detail pass on 2026-11-28 (Edgar wants more detail on every vehicle, after the Sky Hopper). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_triraider_v1.glb"
+  },
+  {
+   "id": "ccc_groovy_van_v2",
+   "title": "Groovy Van v2",
+   "note": "ModelForge library build of 2026-11-27 (recon/novelty/groovy_van_g1.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v3 on 2026-11-28 (reference research + vehicle self-review gates all passing). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_groovy_van_v2.glb"
+  },
+  {
+   "id": "ccc_shaggy_dog_v2",
+   "title": "Shaggy Dog Van v2",
+   "note": "ModelForge library build of 2026-11-27 (recon/novelty/shaggy_dog_g1.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v3 on 2026-11-28 (reference research + vehicle self-review gates all passing). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_shaggy_dog_v2.glb"
+  },
+  {
+   "id": "ccc_hot_dog_v2",
+   "title": "Hot Dog Car v2",
+   "note": "ModelForge library build of 2026-11-27 (recon/novelty/hot_dog_g1.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v3 on 2026-11-28 (reference research + vehicle self-review gates all passing). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_hot_dog_v2.glb"
+  },
+  {
+   "id": "ccc_stone_roller_v2",
+   "title": "Stone Age Roller v2",
+   "note": "ModelForge library build of 2026-11-27 (recon/novelty/stone_roller_g1.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v3 on 2026-11-28 (reference research + vehicle self-review gates all passing). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_stone_roller_v2.glb"
+  },
+  {
+   "id": "elk_v2",
+   "title": "Elk v2 (from Edgar's photos)",
+   "note": "Throat, belly, hooves and lighting fix of Edgar's Elk build, 2026-11-28 (PRs #330-#335)",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by v3 on 2026-11-28: Edgar asked for the face to be cleaned up to the bison's standard (mouth, eyes, nostrils, antlers) and for the animals to be rigged. Kept for rollback.",
+   "glb": "/models/data/elk_v2.glb"
   }
  ]
 }

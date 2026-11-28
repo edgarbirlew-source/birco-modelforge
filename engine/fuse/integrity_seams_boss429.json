@@ -928,6 +928,10 @@
   {
    "part": "shut_lines",
    "reason": "short hood shut-line ends between the leaning nose and the fender tips"
+  },
+  {
+   "part": "decal_boss429",
+   "reason": "Boss 429 v7: the 'BOSS 429' fender decals, each letter a separate thin piece laid on the fender skin"
   }
  ]
 }

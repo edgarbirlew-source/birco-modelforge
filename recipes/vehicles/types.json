@@ -509,7 +509,177 @@
    },
    "style": {
     "character": "Muscle coupe: long hood with crisp edges, a hard fender-top line and a hip kick over the rear wheel. The body crease runs the whole side (coupe_g1.py, first build 2026-11-27).",
-    "crisp_lines": {"crease_deg": 8, "min_crease_m": 2.5}
+    "crisp_lines": {
+     "crease_deg": 8,
+     "min_crease_m": 2.5
+    }
+   }
+  },
+  "van": {
+   "base_builder": "recon/novelty/nvkit.py BoxBody",
+   "windshield": "flat",
+   "_source": "Full-size 1960s-80s US vans (Chevy Sportvan / Ford Econoline, references in recon/novelty/SPECS.md). Ranges are estimates that also fit the game catalog's chunkier van sizes.",
+   "proportions": {
+    "h_over_l": [
+     0.38,
+     0.5
+    ],
+    "w_over_l": [
+     0.36,
+     0.46
+    ],
+    "wb_over_l": [
+     0.45,
+     0.65
+    ],
+    "wheel_d_over_h": [
+     0.26,
+     0.36
+    ]
+   },
+   "required": {
+    "glass": [
+     "mat:glass"
+    ],
+    "head lamps": [
+     "lamp_head*",
+     "mat:lamp_head*"
+    ],
+    "tail lamps": [
+     "lamp_tail*",
+     "mat:light_tail*"
+    ],
+    "mirrors": [
+     "mirror*"
+    ],
+    "door": [
+     "door*"
+    ],
+    "door handles": [
+     "door_handle*",
+     "handle*"
+    ],
+    "plate": [
+     "plate*"
+    ],
+    "four wheels": [
+     "wheel_*:4"
+    ],
+    "interior": [
+     "interior*",
+     "seat*",
+     "mat:interior*"
+    ]
+   },
+   "style": {
+    "character": "Full-size van: flat slab sides with a pronounced beltline crease, upright windshield, square roof edge, twin rear doors to the floor.",
+    "crisp_lines": {
+     "crease_deg": 8,
+     "min_crease_m": 2.5
+    }
+   }
+  },
+  "novelty": {
+   "base_builder": "recon/novelty/nvkit.py",
+   "windshield": "curved",
+   "_source": "Shape cars (Wienermobile style): the body is a character shape, so body proportion ranges do not apply; parts a road vehicle needs are still required.",
+   "proportions": {
+    "h_over_l": [
+     0.25,
+     0.6
+    ],
+    "w_over_l": [
+     0.25,
+     0.6
+    ],
+    "wb_over_l": [
+     0.4,
+     0.75
+    ],
+    "wheel_d_over_h": [
+     0.2,
+     0.45
+    ]
+   },
+   "required": {
+    "glass": [
+     "mat:glass"
+    ],
+    "head lamps": [
+     "lamp_head*",
+     "mat:lamp_head*"
+    ],
+    "tail lamps": [
+     "lamp_tail*",
+     "mat:light_tail*"
+    ],
+    "mirrors": [
+     "mirror*"
+    ],
+    "door": [
+     "door*"
+    ],
+    "door handles": [
+     "door_handle*",
+     "handle*"
+    ],
+    "plate": [
+     "plate*"
+    ],
+    "four wheels": [
+     "wheel_*:4"
+    ],
+    "interior": [
+     "interior*",
+     "seat*",
+     "mat:interior*"
+    ]
+   },
+   "style": {
+    "character": "Shape car: the character shape is the body, smooth and glossy, with real road-car parts set into it.",
+    "crisp_lines": null
+   }
+  },
+  "cart": {
+   "base_builder": "recon/novelty/stone_roller_g1.py",
+   "windshield": "none",
+   "_source": "Stone-age open cart (Flintmobile style, recon/novelty/SPECS.md): log frame, two stone rollers, stone bench, hide canopy on poles.",
+   "proportions": {
+    "h_over_l": [
+     0.4,
+     0.65
+    ],
+    "w_over_l": [
+     0.45,
+     0.65
+    ],
+    "wb_over_l": [
+     0.5,
+     0.75
+    ],
+    "wheel_d_over_h": [
+     0.4,
+     0.65
+    ]
+   },
+   "required": {
+    "rollers": [
+     "wheel_*:2"
+    ],
+    "seat": [
+     "seat*"
+    ],
+    "frame": [
+     "logs*",
+     "frame*"
+    ],
+    "canopy": [
+     "canopy*"
+    ]
+   },
+   "style": {
+    "character": "Stone-age cart: chunky log frame, round stone rollers, hide canopy; carved, not machined.",
+    "crisp_lines": null
    }
   }
  }

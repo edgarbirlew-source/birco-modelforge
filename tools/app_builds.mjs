@@ -1,7 +1,7 @@
 // Runs builds the owner started from the ModelForge app's Uploads screen ("make a buffalo for the forest maps").
 // Used by .github/workflows/app-builds.yml; the app is reached with this workflow's GitHub Actions identity token
 // (audience modelforge-issues), so no secret is stored in the app. GPU work uses the owner-approved RunPod route
-// (engine/gen3d/gpu/runpod_run.py, $10/month cap, key only in the RUNPOD_API_KEY Actions secret).
+// (engine/gen3d/gpu/runpod_run.py, $40/month cap (raised from $10 by Edgar 2026-11-28), key only in the RUNPOD_API_KEY Actions secret).
 //
 //   node tools/app_builds.mjs poll    WORK              queue a build from workflow inputs (if any), fetch queued builds + photos
 //   node tools/app_builds.mjs prepare WORK GJ RUN       cap check, write GPU jobs (GJ = mf-gen-jobs checkout, RUN = run folder)
@@ -14,7 +14,7 @@ import { existsSync, appendFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const APP = process.env.MF_APP_URL || 'https://modelforge-web-production.up.railway.app';
-const CAP = +(process.env.GPU_CAP_USD || 10), RESERVE = 0.5; // a build is not started unless $0.50 of the month's cap is left
+const CAP = +(process.env.GPU_CAP_USD || 40), RESERVE = 0.5; // a build is not started unless $0.50 of the month's cap is left
 const [cmd, WORK, GJ, RUN] = process.argv.slice(2);
 const RUN_URL = process.env.GITHUB_RUN_ID ? `https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : null;
 
@@ -57,7 +57,11 @@ async function poll() {
     if (!photos.length) throw new Error('no photos in ' + dir);
     const r = await app('/api/inbox/builds/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: process.env.MF_INSTRUCTION, photos, faces, note: process.env.MF_NOTE || '' }) });
     const j = await r.json(); console.log('queued', JSON.stringify(j.job?.id), photos.length, 'photos', JSON.stringify(j.job?.views || null));
+  } else if (process.env.MF_INSTRUCTION) { // words alone: the app looks the subject up, draws front/side/back views, then queues the build
+    const r = await app('/api/inbox/builds/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: process.env.MF_INSTRUCTION, faces }) });
+    const j = await r.json(); console.log('queued from words', JSON.stringify(j.job?.id), j.job?.status || JSON.stringify(j));
   }
+  if (process.env.MF_QUEUE_ONLY) return; // the queue job only adds the build; the one-at-a-time build job collects it
   const { builds: list } = await (await app('/api/inbox/builds')).json();
   const take = list.slice(-2); // oldest first, at most two builds per run
   for (const b of take) {
@@ -181,6 +185,9 @@ async function split() {
     }
   }
   for (const b of todo) {
+    // Animals and people stay one skin so Rig it can bend them; the split found 94% one body on a Triceratops and took 23
+    // minutes of runner time per build, which held up the next builds in the queue. Only named via MF_SPLIT are split anyway.
+    if (['creature', 'character'].includes(b.kind) && !String(process.env.MF_SPLIT || '').split(',').includes(b.id)) { console.log(b.id, `not split (${b.kind}: kept as one skin for Rig it)`); continue; }
     const out = join(WORK, `parts_${b.id}.glb`), rep = join(WORK, `parts_${b.id}.json`), prev = join(WORK, `parts_${b.id}.jpg`);
     const spec = await specFor(`${b.name} ${b.instruction}`), kind = b.kind === 'vehicle' || /\b(car|truck|mustang|pickup|van|bus|sedan|coupe|jeep)\b/i.test(`${b.name} ${b.instruction}`) ? 'vehicle' : 'object';
     try {
