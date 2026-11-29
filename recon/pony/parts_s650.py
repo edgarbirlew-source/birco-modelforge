@@ -33,6 +33,9 @@ def materials(gt):
         try: m.surface_render_method = 'BLENDED'
         except Exception: pass
     blib.mat('lamp_projector_lens', (0.03, 0.032, 0.036), 0.1, 0.04)
+    blib.mat('plate_blank', (0.80, 0.80, 0.78), 0.0, 0.45)
+    blib.mat('led_tail', (0.9, 0.02, 0.02), 0.0, 0.3); b = blib.MATS['led_tail'].node_tree.nodes['Principled BSDF']
+    b.inputs['Emission Color'].default_value = (1.0, 0.02, 0.02, 1); b.inputs['Emission Strength'].default_value = 2.0
     # material classes for the paint shop and Perceptifx PFX-M04: black cladding and the GT's carbon doors are livery paint
     # (keep their colour in the game), grille mesh, underbody and the carbon aero kit are openings / hardware, never paint
     for old, new in (('paint_gloss', 'paint_body'), ('trim_black_satin', 'paint_livery_satin_black'), ('carbon_charcoal', 'paint_livery_carbon'),
@@ -78,7 +81,8 @@ def build(B):
                 if poly2d(np.array([y]), np.array([z]), P)[0] > -cell * 0.45: continue
                 p = C.surf((-0.4, y, z), (1, 0, 0), 2.0)
                 if p is None: continue
-                lathe(bm, [(0.0, cell * 0.52), (0.016, cell * 0.52), (0.016, cell * 0.36)], 6, 0, axis_pos=tuple(V(p[0] - 0.03, y, z)), axis='y', a0=math.pi / 6)
+                # mf14 (Edgar: cells stuck out): thin-walled cells set just proud of the pocket floor, not a chunky block
+                lathe(bm, [(0.0, cell * 0.50), (0.010, cell * 0.50), (0.010, cell * 0.44), (0.0, cell * 0.44)], 6, 0, axis_pos=tuple(V(p[0] - 0.010, y, z)), axis='y', a0=math.pi / 6)
     r = pk['side_intake']
     for sx in (1, -1):
         P = np.array(r['poly'])                     # fins follow the pocket outline, 1.5 cm inside its edge, all one height
@@ -101,12 +105,38 @@ def build(B):
             if q: box(bm, q, (0.026, 0.012, 0.056), 0, rot=R)
             r_ = C.tail_pt(sx * yc, 0.818, 0.001)                     # polished bowl behind the see-through red lens
             if r_: box(bm, r_, (0.03, 0.010, 0.06), 1, rot=R)
+        # mf14 (Edgar: rear needs more detail): a gloss-black housing frame round each cluster, a lit LED strip inside
+        # every bar, and a small clear reversing lamp low in each bumper corner
+        for yc in (0.585, 0.672, 0.759):
+            q = C.tail_pt(sx * yc, 0.818, 0.012)
+            if q: box(bm, q, (0.006, 0.010, 0.046), 2, rot=R)
+        for zz in (0.758, 0.878):
+            a, b_ = C.tail_pt(sx * 0.53, zz, 0.004), C.tail_pt(sx * 0.81, zz, 0.004)
+            if a and b_: sweep(bm, [a, (a + b_) / 2 + Vector((0, 0.003, 0)), b_], [(-0.004, -0.004), (0.004, -0.004), (0.004, 0.004), (-0.004, 0.004)], 3)
+        q = C.tail_pt(sx * 0.40, 0.505, 0.002)
+        if q:
+            cm.rbox(bm, q + Vector((0, -0.003, 0)), (0.05, 0.004, 0.014), 5, 0.006)    # white lens in front (Blender -y = rearward)
+            cm.rbox(bm, q + Vector((0, 0.003, 0)), (0.06, 0.006, 0.022), 3, 0.006)      # black housing behind it
     # mf11: no light bar across the band; neither reference sheet (GTD, red widebody) has one
-    obj('light_tail', bm, ['lens_red', 'lamp_reflector'])
+    obj('light_tail', bm, ['lens_red', 'lamp_reflector', 'led_tail', 'trim_black_gloss', 'lens_clear', 'led_drl'])
+    bm = bmesh.new()                                # mf14: blank plate in its recess (no text, no emblem)
+    q = C.tail_pt(0.0, 0.595, 0.004)
+    if q: cm.rbox(bm, q + Vector((0, -0.002, 0)), (0.18, 0.003, 0.055), 0, 0.006); cm.rbox(bm, q + Vector((0, 0.002, 0)), (0.188, 0.003, 0.062), 1, 0.006)
+    obj('plate', bm, ['plate_blank', 'trim_black_gloss'])
+    if gt:      # GTD sheet: hex mesh across the tail panel between the clusters
+        bm = bmesh.new(); cell = 0.036
+        for i, z in enumerate(np.arange(0.775, 0.865, cell * 0.87)):
+            for y in np.arange(-0.47 + (cell / 2 if i % 2 else 0), 0.47, cell):
+                p = C.surf((L + 0.3, y, z), (-1, 0, 0))
+                if p is not None:
+                    lathe(bm, [(0.0, cell * 0.50), (-0.008, cell * 0.50), (-0.008, cell * 0.44), (0.0, cell * 0.44)], 6, 0, axis_pos=tuple(V(p[0] + 0.008, y, z)), axis='y', a0=math.pi / 6)
+        obj('tail_mesh', bm, ['trim_black_gloss'], sharp=40)
     bm = bmesh.new()
-    for yy in np.linspace(-0.36, 0.36, 5):         # mf11 review: fins hung below the bumper; now inside the diffuser pocket
-        q = C.tail_pt(yy, 0.41, 0.03)                  # mf12: shallower and higher, the lower rear corners poked out of the tucked bumper
-        if q: box(bm, q, (0.005, 0.035, 0.05), 0)
+    for yy in np.linspace(-0.42, 0.42, 7):         # mf11 review: fins hung below the bumper; now inside the diffuser pocket
+        q = C.tail_pt(yy, 0.395, 0.03)                 # mf14 (Edgar: rear detail): seven taller fins filling the diffuser height
+        if q: box(bm, q, (0.004, 0.04, 0.072), 0)
+    q = C.tail_pt(0.0, 0.468, 0.03)                    # a carbon cross blade along the top of the diffuser
+    if q: box(bm, q, (0.43, 0.04, 0.006), 0)
     obj('diffuser_fins', bm, ['carbon_gloss'])
     bm = bmesh.new()
     if gt:      # mf11 (GTD reference sheet): one big rectangular tip a side in the pipe pocket
