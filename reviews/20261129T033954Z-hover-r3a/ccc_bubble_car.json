@@ -1,0 +1,75 @@
+{
+ "id": "ccc_bubble_car",
+ "title": "Bubble Hover Car",
+ "at": "2026-11-29T03:40:42.670Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A clean, readable retro space-age bubble saucer with a glass dome, red seats, red dorsal fin, twin glowing thrusters and chrome hover pads that matches the brief well in both the Workbench and in-game builds.",
+   "problems": [
+    {
+     "part": "Hover pads (in-game)",
+     "problem": "The pads read as plain mirror-chrome discs reflecting the sky, with no visible cyan glow like the Workbench render. Hanging well below the dark lower hull, they look more like loose pucks than glowing hover units in chrome housings.",
+     "severity": "minor"
+    },
+    {
+     "part": "Nose bumper (in-game)",
+     "problem": "The chrome bumper sits low under the nose lip and its side returns run back along the hull as a thin rail. In side and front-three-quarter views the stays are not visible, so it reads as a hook or loop hanging off the nose rather than a mounted bumper.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail light bar (in-game)",
+     "problem": "The wrap-round red tail light bar is not visible in the in-game rear-three-quarter view. The rear reads only as yellow nozzles and teal paint.",
+     "severity": "minor"
+    },
+    {
+     "part": "Nacelle nozzles (in-game)",
+     "problem": "The nozzles are flat, unshaded yellow discs with no lip definition, so they look a little like stickers at close range. The body-colour trim is intentional, but some rim depth would help.",
+     "severity": "minor"
+    },
+    {
+     "part": "Cabin seats (in-game)",
+     "problem": "Through the dome the seats render as washed-out pink blocks, and the dash and console read faintly. The interior detail is largely lost behind the glass.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Bubble Hover Car is a solid, original design with a clean silhouette, no holes, no z-fighting and nothing badly detached, and it reads well behind the game's weapon mounts. The in-game file loses some character: the hover pads do not glow, the nose bumper hangs awkwardly, and the tail light and nozzle detail are flat. These are polish items, so it can ship, but a quick pass on pad glow and bumper stays would lift it."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A retro-futuristic 1950s space-age hover car with a bubble canopy dome, twin rear thrusters, and a dorsal fin.",
+   "problems": [
+    {
+     "part": "headlamps",
+     "problem": "The in-game headlights appear as flat, unlit body-coloured discs lacking lens material or emission, especially when contrasted with the glowing rear thruster nozzles.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Excellent execution of a classic retro-futuristic flying saucer car. The curvature is clean and smooth with no smoothing artifacts, the glass bubble and interior are clearly legible, and the game hardpoints for weapons mount securely to the chassis."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A retro-futuristic bubble-topped hover car, reading clearly as a playful, space-age flying saucer racer with all major features present.",
+   "problems": [],
+   "summary": "The in-game model is clean, readable, and fits the intended style perfectly. All key shapes and features are present and well-proportioned, with no visible holes, floating parts, or major geometry issues. While the in-game version is simplified (missing some fine details and chrome trims from the workbench model), this is consistent with the game's style and technical constraints. It's ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": true,
+ "pictures": [
+  "ccc_bubble_car_v2.jpg",
+  "ccc_bubble_car_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

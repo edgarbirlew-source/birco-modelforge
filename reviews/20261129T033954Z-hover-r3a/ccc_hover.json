@@ -1,0 +1,95 @@
+{
+ "id": "ccc_hover",
+ "title": "Hover Racer",
+ "at": "2026-11-29T03:40:23.442Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A cheerful racing hovercraft with twin ducted fans, a glass canopy and a fat black skirt that reads clearly as the Hover Racer, but in game the weapon placement and paint colour drift from the brief.",
+   "problems": [
+    {
+     "part": "Missile mount (in-game, side deck beside canopy)",
+     "problem": "The missile and its grey and olive bracket blocks sit on the side deck next to the cockpit, not on the hump pad where mount_missiles_rear is meant to be. The olive block hangs over the deck edge down the hull side and looks loose or clipping. In the side view the missile overlaps the canopy glass li",
+     "severity": "major"
+    },
+    {
+     "part": "Gun mount (in-game, behind cockpit between fans)",
+     "problem": "The gun is on a post behind the cockpit firing forward over the canopy, not on the bow pad (mount_gun_front). Its barrel tip ends right at the canopy roll hoop and looks likely to clip it.",
+     "severity": "major"
+    },
+    {
+     "part": "Hull paint (in-game)",
+     "problem": "The default paint renders as a hot pink or magenta, not the violet game purple seen in the Workbench renders. It is also blown out, so the faceted hull, tumblehome and chamfered deck edge read as a flat glowing blob with little shading.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps / DRL strips (in-game nose face)",
+     "problem": "The lamps and DRL strips take on the purple paint tint and barely read as lights. Only a single small red tail lamp shows on the transom, not the specified tail light bar.",
+     "severity": "minor"
+    },
+    {
+     "part": "Skirt (in-game)",
+     "problem": "The finger segments soften into vague bumps under the dark material. The skirt reads as a plain rubber tube, not a segmented skirt.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear bomb rack (in-game, behind fans)",
+     "problem": "The bomb rack and its yellow-black platform stick out well past the transom behind the rudders. It looks bolted on, with no visible attachment to the hull.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The hovercraft itself is solid: the hull, rub rail, canopy, fans and rudders all look clean and well proportioned. In game, the weapon mounts are not where the model's empties say they should be: the missiles sit beside the cockpit, the gun sits behind it, and their brackets look loose and close to the canopy. Fix the mount placement and check that the default paint comes out purple rather than hot pink before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Racing hovercraft with weapon loadouts",
+   "problems": [
+    {
+     "part": "roof gun / canopy",
+     "problem": "The center-mounted machine gun barrel on the rear hump clips directly through the glass canopy and roll hoop structure.",
+     "severity": "major"
+    },
+    {
+     "part": "side missile launcher / canopy",
+     "problem": "The starboard missile and its mounting block penetrate straight through the canopy glass and frame.",
+     "severity": "major"
+    },
+    {
+     "part": "hull deck",
+     "problem": "The in-game hull shader appears over-saturated and blown out, losing all surface definition and bevel crispness across the bow.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear bomb rack",
+     "problem": "The rear bomb rack mount intersects the lower transom skirt line awkwardly right beneath the fan rudders.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While the underlying hovercraft geometry and fan assemblies are decent, the weapon mount empties cause severe clipping in-game, with both the roof gun barrel and side missile punching directly through the glass cockpit canopy."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, modern racing hovercraft with twin rear fans, a glass canopy, and a bright purple hull, matching the intended Cross Country Chaos Hover Racer design very well.",
+   "problems": [],
+   "summary": "The in-game model is clean, cohesive, and matches the intended design closely. All major features are present and well-proportioned, with no visible floating parts, holes, or major geometry errors. The paint, skirt, and fan details are crisp and appropriate for the game's style. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_hover_v2.jpg",
+  "ccc_hover_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}
