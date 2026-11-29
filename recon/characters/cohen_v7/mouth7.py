@@ -39,10 +39,10 @@ def superq(w,h,d,e1=0.4,e2=0.35,nu=14,nv=10):
             a_=i*nv*2+j; b_=i*nv*2+(j+1)%(nv*2); c_=(i+1)*nv*2+j; d_=(i+1)*nv*2+(j+1)%(nv*2); Fq+=[[a_,c_,b_],[b_,c_,d_]]
     return P,np.array(Fq),(U.ravel())
 # widths, crown heights, thickness (m); central, lateral, canine, premolar 1, premolar 2
-UP=[(0.0085,0.0102,0.0068),(0.0065,0.0088,0.0060),(0.0076,0.0098,0.0078),(0.0069,0.0080,0.0088),(0.0066,0.0074,0.0088)]
-LO=[(0.0050,0.0088,0.0058),(0.0055,0.0090,0.0060),(0.0068,0.0098,0.0074),(0.0068,0.0080,0.0076),(0.0070,0.0076,0.0080)]
+UP=[(0.0085,0.0102,0.0068),(0.0065,0.0088,0.0060),(0.0076,0.0098,0.0078),(0.0069,0.0080,0.0088),(0.0066,0.0074,0.0088),(0.0100,0.0070,0.0100)]   # + first molar (Edgar 16:53Z: no teeth past the front ones)
+LO=[(0.0050,0.0088,0.0058),(0.0055,0.0090,0.0060),(0.0068,0.0098,0.0074),(0.0068,0.0080,0.0076),(0.0070,0.0076,0.0080),(0.0108,0.0070,0.0100)]
 K4=85000.0
-def arch(spec,front,k,edge_y,up=True):
+def arch(spec,front,k,edge_y,up=True,K4=K4):
     Ps=[];Fs=[];Cs_=[];o=0
     for side in (1,-1):
         s_=0.00015
@@ -71,9 +71,12 @@ def arch(spec,front,k,edge_y,up=True):
     if side==-1:
         pass
     return np.concatenate(Ps),np.concatenate(Fs),np.concatenate(Cs_)
-front_up=stom-fwd*0.0058   # set back 1.6 mm (Edgar 00:21Z: teeth protrude)
-tu,fu,cu=arch(UP,front_up,26.0,-0.0010,True)
-tl,fl,cl=arch(LO,front_up-fwd*0.0036,30.0,0.0002,False)
+# Edgar 16:53Z: big black gaps beside the teeth in a smile, front teeth look buck. The old arch (k 26, x^4 85000) swung back so fast
+# that the canine sat 10 mm and the premolars 17-24 mm behind the incisors, leaving nothing at the (now wider) mouth corners.
+# Broader arch matching typical teen dentition: canine ~x16.5/8.7 mm deep, premolars x20-23, first molar x26; front set back 0.8 mm more.
+front_up=stom-fwd*0.0078
+tu,fu,cu=arch(UP,front_up,24.0,-0.0022,True,K4=30000.0)   # incisal edge 2.2 mm below stomion: his upper crowns show fully under the lifted lip
+tl,fl,cl=arch(LO,front_up-fwd*0.0030,27.0,0.0002,False,K4=36000.0)
 # fix winding so normals face outward
 def outward(P,Fq):
     m=trimesh.Trimesh(P,Fq,process=False); trimesh.repair.fix_normals(m,multibody=True); return m.faces
