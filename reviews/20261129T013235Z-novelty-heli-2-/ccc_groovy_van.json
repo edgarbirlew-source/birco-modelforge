@@ -1,0 +1,94 @@
+{
+ "id": "ccc_groovy_van",
+ "title": "Groovy Van v3",
+ "at": "2026-11-29T01:33:40.655Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A cartoon 60s Chevy/Econoline-style hippie van with teal lower body, green upper body, orange stripe and flowers, which matches the brief well in the studio render but loses some of it in game.",
+   "problems": [
+    {
+     "part": "Rear twin doors / rear panel",
+     "problem": "In game the whole rear face renders dark navy blue, unlike the teal-and-green rear in the studio render. The two-tone body and the orange stripe stop dead at the rear corners, so the rear doors look like they are on the wrong material or paint slot.",
+     "severity": "major"
+    },
+    {
+     "part": "Cab and side glass",
+     "problem": "In game the windscreen and cab windows render as opaque reflective blue, so the see-through cab with seats and dash shown in the studio render cannot be seen at all. The glass material or transparency does not survive the in-game shader.",
+     "severity": "major"
+    },
+    {
+     "part": "Belt crease at A-pillar / cab door",
+     "problem": "Behind the mirror, where the green upper body meets the teal, the edge is ragged and streaky, with green brush-like bleeding into the teal. It is not the hard, clean crease the brief asks for (clearly visible in ingame_front34 and ingame_side).",
+     "severity": "minor"
+    },
+    {
+     "part": "Front wheel arch",
+     "problem": "The front tyre sits noticeably lower in its arch than the rear tyre, leaving a large black void above it. The front wheel looks under-filled and uneven compared with the rear.",
+     "severity": "minor"
+    },
+    {
+     "part": "Curb-side cargo door",
+     "problem": "A stray horizontal outline line runs across the middle of the cargo door, through the flower to the lower handle. It makes the door read as two panels or a seam artefact rather than one closed door outline.",
+     "severity": "minor"
+    },
+    {
+     "part": "Nose paint",
+     "problem": "The front fascia and hood read as a much brighter, almost neon cyan than the teal body sides. The colour step at the front corners looks like a material mismatch rather than lighting.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The van's shape, chrome details, flowers, wheels and accessories are charming and on-brief, and the studio render looks close to finished. In game, though, the rear doors come out navy blue instead of teal and green, and the glass turns opaque so the modelled cab interior is lost. Fix those material problems, plus the ragged green/teal edge at the cab and the low front wheel, before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A cartoon 1960s mystery-style forward-control van (Chevy Sportvan / Ford Econoline) with flower power decor, roof rack, and whitewall tyres.",
+   "problems": [
+    {
+     "part": "Front cowl / A-pillar base",
+     "problem": "Severe mesh pinching and non-planar topology crumpling where the hood, front fender, and A-pillar meet, resulting in deep shading dents and distorted reflections.",
+     "severity": "major"
+    },
+    {
+     "part": "Front wheel arch",
+     "problem": "The front wheel arch has an oversized black spat/skirt hanging down that obscures the upper half of the wheel, creating a mismatched silhouette compared to the open rear arch.",
+     "severity": "major"
+    },
+    {
+     "part": "Beltline paint / UV mapping",
+     "problem": "The orange beltline stripe ends abruptly on the front fender with jagged green texture bleeding across the cowl; the stripe is also entirely missing in the neutral 3/4 studio renders.",
+     "severity": "major"
+    },
+    {
+     "part": "Side cargo door",
+     "problem": "The single curb-side cargo door features two separate door handles placed on opposite sides of the same panel without a dividing split seam.",
+     "severity": "minor"
+    },
+    {
+     "part": "Flower decorations",
+     "problem": "Several 3D flower meshes are placed directly across functional door shutlines and over the lower rub strip rather than sitting cleanly on individual body panels.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The groovy van nails the intended cartoon vibe and proportions, but it needs topology fixes on the crumpled cowl, correction of the front wheel arch skirt, cleanup of the cargo door handles, and fixed UV/paint alignment before release."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_groovy_van_v3.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "ccc_air_heli",
+ "title": "Gunship Helicopter v3",
+ "at": "2026-11-29T01:36:47.591Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A green tandem-seat attack helicopter with skids, stub-wing rocket pods, a chin gun and a four-blade rotor; it matches the game airframe and colours, but much of the requested v3 detail does not read in the render.",
+   "problems": [
+    {
+     "part": "Main rotor blades",
+     "problem": "The blades are a uniform grey from root to tip. The specified white blade tips are not visible in any view.",
+     "severity": "major"
+    },
+    {
+     "part": "Fuselage flanks, engine deck and tail boom",
+     "problem": "The door shut lines, hinges, access panels and rivet rings that are the point of v3 are barely or not at all readable at this distance. The flanks look almost as plain as the game copy, apart from a light trim stripe.",
+     "severity": "major"
+    },
+    {
+     "part": "Tail rotor",
+     "problem": "The tail rotor is very small and thin and hard to make out against the fin. Its hub, pitch links and gearbox fairing cannot be confirmed.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wire-strike cutters and antennas",
+     "problem": "The cutters above the canopy and under the chin, and most antennas, are not clearly visible. They may be missing or too small to read.",
+     "severity": "minor"
+    },
+    {
+     "part": "Paint",
+     "problem": "The olive paint looks slightly muddy and flat, with little clear-coat sheen. The green formation lights are visible, but no red beacons are clearly visible.",
+     "severity": "minor"
+    },
+    {
+     "part": "Game copy (game_copy_4views)",
+     "problem": "The canopy renders mostly dark and opaque in the side and top views, and the cockpit interior is only visible from the rear three-quarter view. The panel details are not visible on the lighter copy.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The airframe, proportions, skids, rocket pods, gun and see-through tandem canopy with seats all look solid, and nothing is floating or broken. However, the white blade tips are missing, and the door seams, panels and rivets that justify v3 are not readable, so it looks little different from the plain version. Add the blade tips and make the panel lines read before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Military attack / gunship helicopter",
+   "problems": [
+    {
+     "part": "port stub wing and weapon pod",
+     "problem": "The entire left (port) stub wing, pylon, and rocket pod are missing from the model, leaving the helicopter completely asymmetrical and missing half its primary ordnance.",
+     "severity": "major"
+    },
+    {
+     "part": "tail rotor assembly",
+     "problem": "The tail rotor is incorrectly modeled or oriented; instead of a vertical anti-torque rotor with hub, pitch links, and blades parallel to the vertical fin, there is an awkward horizontal bar/blade protruding sideways.",
+     "severity": "major"
+    },
+    {
+     "part": "main rotor blades",
+     "problem": "Three of the four main rotor blades have white painted tips, but the forward-facing blade is missing its white tip marking, resulting in inconsistent texture mapping across the rotor disc.",
+     "severity": "minor"
+    },
+    {
+     "part": "rocket pod",
+     "problem": "The rocket pod lacks modeled tube mouths or launch openings as described in the specification, appearing as a plain capped cylinder.",
+     "severity": "minor"
+    },
+    {
+     "part": "wire-strike cutters",
+     "problem": "Wire-strike protection cutters requested above the canopy and under the chin are absent.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While the cockpit interior, canopy transparency, and chin turret show good detail improvements, the model cannot be released with the entire port wing and rocket pod missing, an incorrectly oriented tail rotor, and mismatched rotor blade tip textures."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_air_heli_v3.jpg",
+  "extra game_copy_4views.jpg"
+ ]
+}

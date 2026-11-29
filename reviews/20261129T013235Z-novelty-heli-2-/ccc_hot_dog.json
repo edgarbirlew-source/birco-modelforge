@@ -1,0 +1,59 @@
+{
+ "id": "ccc_hot_dog",
+ "title": "Hot Dog Car v3",
+ "at": "2026-11-29T01:34:37.966Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A clean, glossy cartoon hot dog promo car: a glazed red sausage with a mustard zigzag riding in a golden bun-shaped vintage body, matching the intended novelty design closely.",
+   "problems": [
+    {
+     "part": "Sausage nose / bun hood junction",
+     "problem": "A small dark blue-grey flat piece sticks out from under the sausage nose onto the bun hood. It is visible in the studio front 3/4 view and the in-game front 3/4 view, and looks like cabin or windshield geometry poking through below the sausage.",
+     "severity": "minor"
+    },
+    {
+     "part": "Windshield and side windows (in game)",
+     "problem": "The studio render shows see-through glass with the cabin inside, but in game the windows read as solid glossy blue panels and the interior is not visible from normal angles. This is likely a game-shader or glass-opacity mismatch.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sausage tied ends",
+     "problem": "The tied ends show only as small red nubs at the nose and tail. They are easy to miss and don't clearly read as tied casing ends.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The hot dog car looks polished and on-brand: smooth surfaces, centred wheels sitting on the ground, a well-seated sausage, and all the listed parts present, including the new mirrors, handles and turn lamps. The main thing worth tidying is the small dark piece poking out under the sausage nose. It is also worth checking why the glass reads as opaque blue in game. Neither blocks release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "Novelty hot dog promotional car (Wienermobile style)",
+   "problems": [
+    {
+     "part": "windows",
+     "problem": "In-game glass shader appears heavily opaque/reflective, obscuring the interior modeled cabin visible in the preview render.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "High-quality model that cleanly captures the classic promotional hot dog vehicle aesthetic. Mesh topology is smooth, proportions fit the cartoon racing style, wheels sit well in the arches, and all new v3 features (detailed mirrors, door hardware, and lighting assemblies) are well integrated."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_hot_dog_v3.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

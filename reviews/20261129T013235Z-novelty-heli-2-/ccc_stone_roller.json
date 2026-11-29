@@ -1,0 +1,84 @@
+{
+ "id": "ccc_stone_roller",
+ "title": "Stone Age Roller v3",
+ "at": "2026-11-29T01:35:17.974Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A clean, cartoon Flintmobile-style log buggy with stone rollers, plank floor, stone bench, branch steering column and a scalloped two-tone hide canopy, matching its intended novelty design and spec closely.",
+   "problems": [
+    {
+     "part": "Stone bench, seat back and rollers (in-game)",
+     "problem": "Under the game lighting the stone parts read as near-black and murky rather than stone grey. The seat back in particular becomes a dark featureless box, so the stone-age material is lost compared with the studio render.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rollers (side silhouette)",
+     "problem": "The roller rims show visible polygon flats on their outline in the side view, which slightly undercuts the otherwise smooth look.",
+     "severity": "minor"
+    },
+    {
+     "part": "Seat back",
+     "problem": "The seat back is a plain rectangular block with a hard silhouette, plainer than the rest of the hand-crafted detailing.",
+     "severity": "minor"
+    },
+    {
+     "part": "Steering ring and log end caps",
+     "problem": "Both are clearly octagonal. This reads as stylised but is a little low-poly next to the smoothed canopy.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model is solid: the canopy now hangs smoothly with even scallops, the poles meet the roof and frame, and the rollers sit on the ground and are centred under the log chassis. There are no floating parts, holes or flickering overlaps. The only notes are cosmetic: the stone reads very dark in-game, and a few faceted round parts could be smoother. It is fine to ship as is."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A cartoon prehistoric roller cart inspired by the Flintmobile, featuring log framing, a striped hide canopy, and stone rollers.",
+   "problems": [
+    {
+     "part": "front roller",
+     "problem": "A large, bright white untextured faceted plate or stray mesh element protrudes from the bottom-front of the roller drum, clearly visible against the dark tread and road surface.",
+     "severity": "major"
+    },
+    {
+     "part": "seat cushion",
+     "problem": "Stray vertices or severe UV texture stretching create jagged white horizontal spikes and streaks extending out from the side of the seat bench into open air over the rear wheel.",
+     "severity": "major"
+    },
+    {
+     "part": "chassis side log",
+     "problem": "There is a conspicuous black triangular artifact (inverted polygon or texture mapping glitch) on the side log just forward of the rear upright post.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear roller and seat intersection",
+     "problem": "The stone seat bench penetrates deeply into the rotating cylinder of the rear roller with no clearance or wheel well casing.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear axle stub",
+     "problem": "The lower log end cap and rope wrapping below the main chassis rail appear disconnected and float in mid-air alongside the rear wheel.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has two major visual bugs that must be corrected before release: a prominent untextured white mesh block clipping through the front roller, and corrupted geometry/UV stretching on the side of the seat cushion."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_stone_roller_v3.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

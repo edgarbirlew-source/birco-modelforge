@@ -1,0 +1,84 @@
+{
+ "id": "ccc_shaggy_dog",
+ "title": "Shaggy Dog Van v3",
+ "at": "2026-11-29T01:34:08.768Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as a cartoon furry dog van with a big black nose, pink tongue, ears and tail, but in game the coat looks like sparse, spiky shingles over bare orange paint rather than shaggy carpet.",
+   "problems": [
+    {
+     "part": "Fur coat (whole body, especially lower doors, sills, front corners and rear door",
+     "problem": "The locks are spread too thinly. Large areas of bare base paint show between the clumps in every in-game view, so the van looks patchy and half-covered. The lower body band and sills are almost bare.",
+     "severity": "major"
+    },
+    {
+     "part": "Fur locks (shape and shading)",
+     "problem": "Each lock is a flat, pointed diamond card with a dark outline. In game they read as hard scales or pinecone shards rather than soft shag. The three tan tones are too close together, so they turn to noise against the orange paint.",
+     "severity": "major"
+    },
+    {
+     "part": "Ears (both sides, at the A-pillars)",
+     "problem": "The ears lie flat and upright against the A-pillar and front door like a stuck-on brown panel. They partly cover the cab side window and do not read as floppy ears hanging from the head.",
+     "severity": "minor"
+    },
+    {
+     "part": "Windscreen / cab glass",
+     "problem": "The spec calls for a see-through cab, and the studio render shows the seats. In game the windscreen reads as opaque reflective blue, so the privacy tint seems to have been applied to the windscreen as well.",
+     "severity": "minor"
+    },
+    {
+     "part": "Nose / nostrils",
+     "problem": "In game the nose is a glossy black blob with no visible nostril detail, despite the v3 fix that lifted the nostrils off pure black.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail",
+     "problem": "The tail hangs over the top corner of the rear window rather than coming from a clear root, so it looks a little stuck on.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The novelty idea works: the nose, tongue, headlamp eyes, chrome wheels and new door handles all look good, and the wheels sit correctly. The fur coat is the hero feature, though, and in game it is too sparse and too spiky, leaving lots of bare orange paint so the van looks mangy rather than shaggy. Make the coat denser with softer lock shapes, rework the ears so they hang, and check the windscreen tint before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Novelty dog-themed shag van inspired by the Mutt Cutts van from Dumb and Dumber",
+   "problems": [
+    {
+     "part": "tail / rear window",
+     "problem": "The base of the tail intersects and clips directly through the upper frame and glass of the rear window instead of mounting to the roof or rear body panel above it, which is prominently visible from the racing chase camera.",
+     "severity": "major"
+    },
+    {
+     "part": "left side door handles",
+     "problem": "There are redundant/misplaced door handles along the driver's side wall with fur clumps clipping through them, and no corresponding door shut lines.",
+     "severity": "minor"
+    },
+    {
+     "part": "fur mesh / styling",
+     "problem": "Fur clumps are modeled as rigid faceted shingles/flakes rather than soft locks, giving the van a pinecone or thatched-roof appearance exacerbated by harsh silhouette lines in-game.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "A fun and instantly recognizable novelty design with good proportions, well-fitted wheels, and charming facial details. However, it needs a fix before release because the tail clips directly into the rear window glass right in the player's primary chase-camera view."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_shaggy_dog_v3.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}
