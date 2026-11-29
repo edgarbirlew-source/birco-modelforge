@@ -1,0 +1,1134 @@
+{
+ "_doc": "Tree generator presets (recon/trees/treegen.py). Ids match core/flora/species/<id>.json (botanical profile, plant-variation lane). Lengths in metres. 'leaf' = outline recipe for texart.py; 'tree' = skeleton recipe; 'bark' = bark texture recipe. Sources per species: recon/trees/SPECIES.md.",
+ "live_oak": {
+  "name": "Southern live oak",
+  "latin": "Quercus virginiana",
+  "habit": "broadleaf-evergreen",
+  "foliage": "broadleaf",
+  "arrange": "alternate",
+  "spray_leaves": 8,
+  "cell_m": 0.7,
+  "leaf": {
+   "w": 0.24,
+   "widest": 0.45,
+   "round": 0.85,
+   "veins": 6,
+   "vein_ang": 55,
+   "petiole": 0.06,
+   "front": [
+    52,
+    78,
+    38
+   ],
+   "back": [
+    150,
+    158,
+    128
+   ],
+   "var": [
+    7,
+    9,
+    6
+   ],
+   "petiole_col": [
+    100,
+    95,
+    55
+   ]
+  },
+  "twig_col": [
+   95,
+   80,
+   62
+  ],
+  "roughness": 0.5,
+  "bark": {
+   "kind": "blocky",
+   "tile_m": 0.55,
+   "stops": [
+    [
+     0,
+     [
+      30,
+      26,
+      22
+     ]
+    ],
+    [
+     0.5,
+     [
+      72,
+      64,
+      56
+     ]
+    ],
+    [
+     1,
+     [
+      112,
+      104,
+      94
+     ]
+    ]
+   ],
+   "moss": 0.15
+  },
+  "fruit": {
+   "kind": "acorn",
+   "n": 4,
+   "size": 0.012,
+   "col": [
+    80,
+    60,
+    40
+   ]
+  },
+  "tree": {
+   "height": 15.0,
+   "spread": 24.0,
+   "dbh": 1.1,
+   "shape": "spreading",
+   "trunk_frac": 0.22,
+   "leader": false,
+   "scaffolds": [
+    4,
+    6
+   ],
+   "scaffold_angle": [
+    55,
+    75
+   ],
+   "scaffold_len": 0.75,
+   "droop": 0.35,
+   "lean": 0.05,
+   "levels": 4,
+   "branches": [
+    0,
+    9,
+    22,
+    9
+   ],
+   "len_ratio": [
+    1,
+    0.75,
+    0.45,
+    0.3
+   ],
+   "down": [
+    0,
+    60,
+    50,
+    45
+   ],
+   "curve": [
+    8,
+    25,
+    20,
+    15
+   ],
+   "gravi": [
+    0,
+    -0.15,
+    -0.05,
+    0.05
+   ],
+   "flare": 0.7,
+   "lobes": 6,
+   "leaf_density": 2.0,
+   "crown_top": 0.85
+  },
+  "leaf_len": 0.065,
+  "shoots": 7,
+  "sub": 3
+ },
+ "white_oak": {
+  "name": "White oak",
+  "latin": "Quercus alba",
+  "habit": "deciduous",
+  "foliage": "broadleaf",
+  "arrange": "alternate",
+  "spray_leaves": 6,
+  "cell_m": 0.9,
+  "leaf": {
+   "w": 0.36,
+   "widest": 0.62,
+   "round": 0.75,
+   "lobes": 3.5,
+   "depth": 0.72,
+   "lobe_start": 0.12,
+   "lobe_end": 0.98,
+   "phase": 0.05,
+   "veins": 5,
+   "vein_ang": 52,
+   "petiole": 0.06,
+   "lean": 0.12,
+   "front": [
+    78,
+    108,
+    50
+   ],
+   "back": [
+    158,
+    170,
+    138
+   ],
+   "var": [
+    8,
+    9,
+    6
+   ],
+   "petiole_col": [
+    120,
+    120,
+    60
+   ]
+  },
+  "twig_col": [
+   105,
+   88,
+   70
+  ],
+  "roughness": 0.65,
+  "bark": {
+   "kind": "furrowed",
+   "tile_m": 0.6,
+   "stops": [
+    [
+     0,
+     [
+      50,
+      47,
+      43
+     ]
+    ],
+    [
+     0.45,
+     [
+      118,
+      113,
+      104
+     ]
+    ],
+    [
+     1,
+     [
+      170,
+      166,
+      156
+     ]
+    ]
+   ],
+   "moss": 0.08
+  },
+  "fruit": {
+   "kind": "acorn",
+   "n": 3,
+   "size": 0.014,
+   "col": [
+    140,
+    105,
+    60
+   ]
+  },
+  "tree": {
+   "height": 24.0,
+   "spread": 22.0,
+   "dbh": 0.9,
+   "shape": "rounded",
+   "trunk_frac": 0.32,
+   "leader": false,
+   "scaffolds": [
+    3,
+    5
+   ],
+   "scaffold_angle": [
+    35,
+    55
+   ],
+   "scaffold_len": 0.65,
+   "droop": 0.15,
+   "lean": 0.03,
+   "levels": 4,
+   "branches": [
+    0,
+    10,
+    20,
+    8
+   ],
+   "len_ratio": [
+    1,
+    0.65,
+    0.42,
+    0.28
+   ],
+   "down": [
+    0,
+    50,
+    50,
+    45
+   ],
+   "curve": [
+    6,
+    22,
+    18,
+    15
+   ],
+   "gravi": [
+    0,
+    0.0,
+    0.02,
+    0.06
+   ],
+   "flare": 0.5,
+   "lobes": 5,
+   "leaf_density": 1.0,
+   "crown_top": 1.0
+  },
+  "leaf_len": 0.15,
+  "shoots": 6,
+  "sub": 2
+ },
+ "red_maple": {
+  "name": "Red maple",
+  "latin": "Acer rubrum",
+  "habit": "deciduous",
+  "foliage": "broadleaf",
+  "arrange": "opposite",
+  "spray_leaves": 6,
+  "cell_m": 0.75,
+  "leaf": {
+   "palmate": true,
+   "core": 0.3,
+   "cy": 0.36,
+   "sinus": 22,
+   "sharp": 1.5,
+   "teeth": 46,
+   "tooth": 0.03,
+   "lobe_list": [
+    [
+     0,
+     0.62,
+     36
+    ],
+    [
+     52,
+     0.55,
+     30
+    ],
+    [
+     -52,
+     0.55,
+     30
+    ],
+    [
+     108,
+     0.3,
+     24
+    ],
+    [
+     -108,
+     0.3,
+     24
+    ]
+   ],
+   "petiole": 0.26,
+   "front": [
+    72,
+    112,
+    46
+   ],
+   "back": [
+    176,
+    190,
+    168
+   ],
+   "var": [
+    8,
+    10,
+    6
+   ],
+   "petiole_col": [
+    160,
+    45,
+    38
+   ],
+   "vein_mul": [
+    1.15,
+    1.12,
+    1.05
+   ]
+  },
+  "twig_col": [
+   125,
+   50,
+   40
+  ],
+  "roughness": 0.7,
+  "bark": {
+   "kind": "ridged_flat",
+   "tile_m": 0.45,
+   "stops": [
+    [
+     0,
+     [
+      91,
+      90,
+      87
+     ]
+    ],
+    [
+     0.5,
+     [
+      109,
+      108,
+      105
+     ]
+    ],
+    [
+     1,
+     [
+      132,
+      130,
+      125
+     ]
+    ]
+   ],
+   "moss": 0.05,
+   "cavity_albedo": 0.12
+  },
+  "tree": {
+   "height": 19.5,
+   "spread": 9.5,
+   "dbh": 0.5,
+   "shape": "oval",
+   "trunk_frac": 0.3,
+   "leader": true,
+   "levels": 4,
+   "branches": [
+    0,
+    26,
+    10,
+    7
+   ],
+   "len_ratio": [
+    1,
+    0.42,
+    0.42,
+    0.3
+   ],
+   "down": [
+    0,
+    42,
+    45,
+    40
+   ],
+   "curve": [
+    5,
+    18,
+    18,
+    15
+   ],
+   "gravi": [
+    0,
+    0.1,
+    0.05,
+    0.05
+   ],
+   "flare": 0.3,
+   "lobes": 4,
+   "leaf_density": 1.0,
+   "crown_top": 1.0
+  },
+  "leaf_len": 0.09,
+  "shoots": 7,
+  "sub": 2
+ },
+ "sweetgum": {
+  "name": "Sweetgum",
+  "latin": "Liquidambar styraciflua",
+  "habit": "deciduous",
+  "foliage": "broadleaf",
+  "arrange": "alternate",
+  "spray_leaves": 6,
+  "cell_m": 0.9,
+  "leaf": {
+   "palmate": true,
+   "core": 0.18,
+   "cy": 0.4,
+   "sinus": 26,
+   "sharp": 1.15,
+   "teeth": 70,
+   "tooth": 0.018,
+   "lobe_list": [
+    [
+     0,
+     0.6,
+     25
+    ],
+    [
+     62,
+     0.6,
+     25
+    ],
+    [
+     -62,
+     0.6,
+     25
+    ],
+    [
+     122,
+     0.46,
+     23
+    ],
+    [
+     -122,
+     0.46,
+     23
+    ]
+   ],
+   "petiole": 0.3,
+   "front": [
+    58,
+    98,
+    40
+   ],
+   "back": [
+    120,
+    150,
+    92
+   ],
+   "var": [
+    7,
+    9,
+    6
+   ],
+   "petiole_col": [
+    110,
+    120,
+    55
+   ]
+  },
+  "twig_col": [
+   110,
+   95,
+   70
+  ],
+  "roughness": 0.45,
+  "bark": {
+   "kind": "ridged_flat",
+   "tile_m": 0.5,
+   "stops": [
+    [
+     0,
+     [
+      40,
+      36,
+      32
+     ]
+    ],
+    [
+     0.5,
+     [
+      92,
+      84,
+      76
+     ]
+    ],
+    [
+     1,
+     [
+      138,
+      130,
+      120
+     ]
+    ]
+   ],
+   "moss": 0.06
+  },
+  "fruit": {
+   "kind": "gumball",
+   "n": 3,
+   "size": 0.018,
+   "col": [
+    100,
+    112,
+    52
+   ]
+  },
+  "tree": {
+   "height": 24.0,
+   "spread": 13.0,
+   "dbh": 0.65,
+   "shape": "pyramidal",
+   "trunk_frac": 0.25,
+   "leader": true,
+   "levels": 4,
+   "branches": [
+    0,
+    34,
+    9,
+    6
+   ],
+   "len_ratio": [
+    1,
+    0.42,
+    0.4,
+    0.3
+   ],
+   "down": [
+    0,
+    65,
+    45,
+    40
+   ],
+   "curve": [
+    4,
+    15,
+    15,
+    12
+   ],
+   "gravi": [
+    0,
+    0.05,
+    0.05,
+    0.05
+   ],
+   "flare": 0.35,
+   "lobes": 4,
+   "leaf_density": 1.0,
+   "crown_top": 1.0
+  },
+  "leaf_len": 0.13,
+  "shoots": 6,
+  "sub": 2
+ },
+ "tulip_poplar": {
+  "name": "Tulip poplar (tulip tree)",
+  "latin": "Liriodendron tulipifera",
+  "habit": "deciduous",
+  "foliage": "broadleaf",
+  "arrange": "alternate",
+  "spray_leaves": 6,
+  "cell_m": 0.9,
+  "leaf": {
+   "palmate": true,
+   "core": 0.34,
+   "cy": 0.38,
+   "sinus": 30,
+   "sharp": 0.9,
+   "pointed": true,
+   "lobe_list": [
+    [
+     0,
+     0.44,
+     30
+    ],
+    [
+     42,
+     0.58,
+     24
+    ],
+    [
+     -42,
+     0.58,
+     24
+    ],
+    [
+     104,
+     0.5,
+     26
+    ],
+    [
+     -104,
+     0.5,
+     26
+    ]
+   ],
+   "petiole": 0.36,
+   "front": [
+    80,
+    118,
+    48
+   ],
+   "back": [
+    150,
+    172,
+    120
+   ],
+   "var": [
+    8,
+    9,
+    6
+   ],
+   "petiole_col": [
+    120,
+    125,
+    60
+   ]
+  },
+  "twig_col": [
+   110,
+   85,
+   62
+  ],
+  "roughness": 0.55,
+  "bark": {
+   "kind": "furrowed",
+   "tile_m": 0.55,
+   "stops": [
+    [
+     0,
+     [
+      55,
+      52,
+      48
+     ]
+    ],
+    [
+     0.45,
+     [
+      120,
+      116,
+      108
+     ]
+    ],
+    [
+     1,
+     [
+      165,
+      162,
+      152
+     ]
+    ]
+   ],
+   "moss": 0.04
+  },
+  "tree": {
+   "height": 30.0,
+   "spread": 12.0,
+   "dbh": 0.9,
+   "shape": "oval_tall",
+   "trunk_frac": 0.45,
+   "leader": true,
+   "levels": 4,
+   "branches": [
+    0,
+    30,
+    9,
+    6
+   ],
+   "len_ratio": [
+    1,
+    0.33,
+    0.42,
+    0.3
+   ],
+   "down": [
+    0,
+    55,
+    45,
+    40
+   ],
+   "curve": [
+    3,
+    16,
+    16,
+    12
+   ],
+   "gravi": [
+    0,
+    0.06,
+    0.05,
+    0.05
+   ],
+   "flare": 0.35,
+   "lobes": 4,
+   "leaf_density": 1.0,
+   "crown_top": 1.0
+  },
+  "leaf_len": 0.12,
+  "shoots": 6,
+  "sub": 2
+ },
+ "southern_magnolia": {
+  "name": "Southern magnolia",
+  "latin": "Magnolia grandiflora",
+  "habit": "broadleaf-evergreen",
+  "foliage": "broadleaf",
+  "arrange": "tip_whorl",
+  "spray_leaves": 7,
+  "cell_m": 0.9,
+  "leaf": {
+   "w": 0.23,
+   "widest": 0.5,
+   "round": 0.8,
+   "acuminate": 0.25,
+   "veins": 9,
+   "vein_ang": 62,
+   "petiole": 0.06,
+   "front": [
+    38,
+    62,
+    28
+   ],
+   "back": [
+    150,
+    98,
+    58
+   ],
+   "var": [
+    6,
+    8,
+    5
+   ],
+   "petiole_col": [
+    130,
+    95,
+    60
+   ],
+   "vein_mul": [
+    1.25,
+    1.2,
+    1.1
+   ]
+  },
+  "twig_col": [
+   110,
+   90,
+   70
+  ],
+  "roughness": 0.32,
+  "bark": {
+   "kind": "smooth",
+   "tile_m": 0.5,
+   "stops": [
+    [
+     0,
+     [
+      70,
+      68,
+      62
+     ]
+    ],
+    [
+     0.5,
+     [
+      118,
+      116,
+      108
+     ]
+    ],
+    [
+     1,
+     [
+      150,
+      148,
+      140
+     ]
+    ]
+   ],
+   "moss": 0.05
+  },
+  "bloom": {
+   "kind": "magnolia",
+   "size": 0.11
+  },
+  "tree": {
+   "height": 18.0,
+   "spread": 10.0,
+   "dbh": 0.6,
+   "shape": "pyramidal_dense",
+   "trunk_frac": 0.12,
+   "leader": true,
+   "levels": 3,
+   "branches": [
+    0,
+    40,
+    9
+   ],
+   "len_ratio": [
+    1,
+    0.4,
+    0.45
+   ],
+   "down": [
+    0,
+    60,
+    45
+   ],
+   "curve": [
+    3,
+    12,
+    14
+   ],
+   "gravi": [
+    0,
+    0.08,
+    0.06
+   ],
+   "flare": 0.3,
+   "lobes": 4,
+   "leaf_density": 1.3,
+   "crown_top": 1.0
+  },
+  "leaf_len": 0.19,
+  "shoots": 5,
+  "sub": 1
+ },
+ "flowering_dogwood": {
+  "name": "Flowering dogwood",
+  "latin": "Cornus florida",
+  "habit": "deciduous",
+  "foliage": "broadleaf",
+  "arrange": "opposite",
+  "spray_leaves": 5,
+  "cell_m": 0.7,
+  "leaf": {
+   "w": 0.3,
+   "widest": 0.42,
+   "round": 0.75,
+   "acuminate": 0.35,
+   "veins": 5,
+   "vein_ang": 28,
+   "petiole": 0.08,
+   "front": [
+    74,
+    110,
+    50
+   ],
+   "back": [
+    160,
+    176,
+    150
+   ],
+   "var": [
+    8,
+    9,
+    6
+   ],
+   "petiole_col": [
+    130,
+    110,
+    60
+   ]
+  },
+  "twig_col": [
+   120,
+   75,
+   60
+  ],
+  "roughness": 0.65,
+  "bark": {
+   "kind": "blocky",
+   "tile_m": 0.3,
+   "stops": [
+    [
+     0,
+     [
+      38,
+      34,
+      30
+     ]
+    ],
+    [
+     0.5,
+     [
+      86,
+      80,
+      74
+     ]
+    ],
+    [
+     1,
+     [
+      128,
+      122,
+      114
+     ]
+    ]
+   ],
+   "moss": 0.05
+  },
+  "bloom": {
+   "kind": "dogwood",
+   "n": 5,
+   "size": 0.045
+  },
+  "fruit": {
+   "kind": "drupe",
+   "n": 3,
+   "size": 0.005,
+   "col": [
+    200,
+    30,
+    30
+   ]
+  },
+  "tree": {
+   "height": 7.0,
+   "spread": 7.5,
+   "dbh": 0.22,
+   "shape": "layered",
+   "trunk_frac": 0.22,
+   "leader": false,
+   "scaffolds": [
+    3,
+    4
+   ],
+   "scaffold_angle": [
+    40,
+    60
+   ],
+   "scaffold_len": 0.6,
+   "droop": 0.05,
+   "lean": 0.04,
+   "levels": 4,
+   "branches": [
+    0,
+    8,
+    14,
+    7
+   ],
+   "len_ratio": [
+    1,
+    0.6,
+    0.45,
+    0.3
+   ],
+   "down": [
+    0,
+    65,
+    55,
+    45
+   ],
+   "curve": [
+    8,
+    15,
+    15,
+    12
+   ],
+   "gravi": [
+    0,
+    -0.02,
+    0.0,
+    0.08
+   ],
+   "flare": 0.3,
+   "lobes": 3,
+   "leaf_density": 0.9,
+   "crown_top": 1.0
+  },
+  "leaf_len": 0.1,
+  "shoots": 6,
+  "sub": 2
+ },
+ "loblolly_pine": {
+  "name": "Loblolly pine",
+  "latin": "Pinus taeda",
+  "habit": "conifer",
+  "foliage": "needle",
+  "cell_m": 0.6,
+  "needle": {
+   "col": [
+    92,
+    118,
+    52
+   ],
+   "per": 3,
+   "fascicles": 60,
+   "len": 0.36,
+   "w": 0.0032
+  },
+  "twig_col": [
+   130,
+   95,
+   65
+  ],
+  "roughness": 0.6,
+  "bark": {
+   "kind": "plates",
+   "tile_m": 0.7,
+   "stops": [
+    [
+     0,
+     [
+      26,
+      20,
+      17
+     ]
+    ],
+    [
+     0.4,
+     [
+      70,
+      46,
+      34
+     ]
+    ],
+    [
+     1,
+     [
+      128,
+      84,
+      60
+     ]
+    ]
+   ],
+   "plate": [
+    126,
+    76,
+    50
+   ],
+   "weather": [
+    112,
+    98,
+    88
+   ],
+   "moss": 0.0
+  },
+  "fruit": {
+   "kind": "cone",
+   "n": 2,
+   "size": 0.05
+  },
+  "tree": {
+   "height": 28.0,
+   "spread": 10.0,
+   "dbh": 0.6,
+   "shape": "pine_crown",
+   "trunk_frac": 0.55,
+   "leader": true,
+   "levels": 3,
+   "branches": [
+    0,
+    30,
+    10
+   ],
+   "len_ratio": [
+    1,
+    0.3,
+    0.4
+   ],
+   "down": [
+    0,
+    70,
+    40
+   ],
+   "curve": [
+    3,
+    20,
+    18
+   ],
+   "gravi": [
+    0,
+    0.12,
+    0.15
+   ],
+   "flare": 0.25,
+   "lobes": 3,
+   "whorls": true,
+   "leaf_density": 1.0,
+   "crown_top": 1.0
+  }
+ }
+}

@@ -1,0 +1,183 @@
+{
+  "prototypeHashes": {
+    "tree_red_maple_lod1_v1.glb": "71b97da55aa67711b819b06ba2855eb9a429cfca69501c072d4b1b58db8aa5a5",
+    "tree_red_maple_lod2_v1.glb": "b6e6f0a6fd33d3d8d1399168dbbfc2851fe7003ecb6679405b719d8e21dc509b",
+    "tree_red_maple_lod3_v1.glb": "263c71708e200e8d758fbc1a2f278847930a1e3f0225ad557707604bf80f3860",
+    "tree_red_maple_v1.glb": "9e03f6953a769d9c1a7a140773112d321e43ad252eabbc2b541e32cca4a9f812"
+  },
+  "chromium": "156.0.8078.79",
+  "three": "160",
+  "original": {
+    "distance": 28,
+    "live": [
+      0
+    ],
+    "level": 0,
+    "triangles": 30784,
+    "colored": 0
+  },
+  "baselineErrors": [
+    {
+      "program": "Vertex shader is not compiled.\n",
+      "vertex": "ERROR: 0:529: 'objectTangent' : undeclared identifier\nERROR: 0:529: '=' : dimension mismatch\nERROR: 0:529: '=' : cannot convert from 'const highp float' to 'highp 3-component vector of float'\n",
+      "fragment": ""
+    },
+    {
+      "program": "Vertex shader is not compiled.\n",
+      "vertex": "ERROR: 0:530: 'objectTangent' : undeclared identifier\nERROR: 0:530: '=' : dimension mismatch\nERROR: 0:530: '=' : cannot convert from 'const highp float' to 'highp 3-component vector of float'\n",
+      "fragment": ""
+    }
+  ],
+  "transitions": [
+    {
+      "distance": 28,
+      "live": [
+        0
+      ],
+      "level": 0,
+      "triangles": 30784,
+      "colored": 12902
+    },
+    {
+      "distance": 48,
+      "live": [
+        1
+      ],
+      "level": 1,
+      "triangles": 15772,
+      "colored": 4564
+    },
+    {
+      "distance": 82,
+      "live": [
+        2
+      ],
+      "level": 2,
+      "triangles": 3196,
+      "colored": 1304
+    },
+    {
+      "distance": 130,
+      "live": [
+        3
+      ],
+      "level": 3,
+      "triangles": 4,
+      "colored": 503
+    },
+    {
+      "distance": 82,
+      "live": [
+        2
+      ],
+      "level": 2,
+      "triangles": 3196,
+      "colored": 1304
+    },
+    {
+      "distance": 48,
+      "live": [
+        1
+      ],
+      "level": 1,
+      "triangles": 15772,
+      "colored": 4564
+    },
+    {
+      "distance": 28,
+      "live": [
+        0
+      ],
+      "level": 0,
+      "triangles": 30784,
+      "colored": 12902
+    }
+  ],
+  "panel": [
+    {
+      "distance": 28,
+      "live": [
+        0
+      ],
+      "level": 0,
+      "triangles": 30784,
+      "colored": 16182
+    },
+    {
+      "distance": 48,
+      "live": [
+        1
+      ],
+      "level": 1,
+      "triangles": 15772,
+      "colored": 16881
+    },
+    {
+      "distance": 82,
+      "live": [
+        2
+      ],
+      "level": 2,
+      "triangles": 3196,
+      "colored": 13965
+    },
+    {
+      "distance": 130,
+      "live": [
+        3
+      ],
+      "level": 3,
+      "triangles": 4,
+      "colored": 13614
+    }
+  ],
+  "shaderErrors": [],
+  "installed": [
+    {
+      "mesh": "tree_red_maple__lod0__bark",
+      "mode": "exact",
+      "normalMap": true
+    },
+    {
+      "mesh": "tree_red_maple__lod0__leaves",
+      "mode": "exact",
+      "normalMap": true
+    },
+    {
+      "mesh": "tree_red_maple__lod0__bark",
+      "mode": "tangent-rotated",
+      "normalMap": true
+    },
+    {
+      "mesh": "tree_red_maple__lod0__leaves",
+      "mode": "tangent-rotated",
+      "normalMap": true
+    },
+    {
+      "mesh": "tree_red_maple__lod1__bark",
+      "mode": "tangent-rotated",
+      "normalMap": true
+    },
+    {
+      "mesh": "tree_red_maple__lod1__leaves",
+      "mode": "tangent-rotated",
+      "normalMap": true
+    },
+    {
+      "mesh": "tree_red_maple__lod2__bark",
+      "mode": "tangent-rotated",
+      "normalMap": true
+    },
+    {
+      "mesh": "tree_red_maple__lod2__leaves",
+      "mode": "tangent-rotated",
+      "normalMap": true
+    },
+    {
+      "mesh": "tree_red_maple__lod3__billboard",
+      "mode": "tangent-rotated",
+      "normalMap": false
+    }
+  ],
+  "pass": true
+}

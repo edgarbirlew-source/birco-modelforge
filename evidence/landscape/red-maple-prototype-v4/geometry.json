@@ -1,0 +1,101 @@
+{
+  "tree_red_maple_lod1_v1.glb": {
+    "bytes": 3883360,
+    "sha256": "71b97da55aa67711b819b06ba2855eb9a429cfca69501c072d4b1b58db8aa5a5",
+    "bounds_m": [
+      [
+        -5.551083087921143,
+        -0.27229875326156616,
+        -5.062207221984863
+      ],
+      [
+        5.574523448944092,
+        20.01251792907715,
+        5.708611011505127
+      ]
+    ],
+    "size_m": [
+      11.125606536865234,
+      20.284816682338715,
+      10.77081823348999
+    ],
+    "parts": {
+      "tree_red_maple__lod1__bark": {
+        "triangles": 9372,
+        "watertight": true,
+        "consistent_winding": true,
+        "shells": 157,
+        "signed_volume_m3": 2.2965309
+      },
+      "tree_red_maple__lod1__leaves": {
+        "triangles": 6400
+      }
+    }
+  },
+  "tree_red_maple_lod2_v1.glb": {
+    "bytes": 1982872,
+    "sha256": "b6e6f0a6fd33d3d8d1399168dbbfc2851fe7003ecb6679405b719d8e21dc509b",
+    "bounds_m": [
+      [
+        -5.316598415374756,
+        -0.27229875326156616,
+        -4.737299919128418
+      ],
+      [
+        5.548878192901611,
+        19.516155242919922,
+        5.991826057434082
+      ]
+    ],
+    "size_m": [
+      10.865476608276367,
+      19.788453996181488,
+      10.7291259765625
+    ],
+    "parts": {
+      "tree_red_maple__lod2__bark": {
+        "triangles": 1436,
+        "watertight": true,
+        "consistent_winding": true,
+        "shells": 17,
+        "signed_volume_m3": 1.9752699
+      },
+      "tree_red_maple__lod2__leaves": {
+        "triangles": 1760
+      }
+    }
+  },
+  "tree_red_maple_v1.glb": {
+    "bytes": 6331180,
+    "sha256": "9e03f6953a769d9c1a7a140773112d321e43ad252eabbc2b541e32cca4a9f812",
+    "bounds_m": [
+      [
+        -5.405908584594727,
+        -0.27235841751098633,
+        -4.693710803985596
+      ],
+      [
+        5.156048774719238,
+        19.57473373413086,
+        5.336146831512451
+      ]
+    ],
+    "size_m": [
+      10.561957359313965,
+      19.847092151641846,
+      10.029857635498047
+    ],
+    "parts": {
+      "tree_red_maple__lod0__bark": {
+        "triangles": 17184,
+        "watertight": true,
+        "consistent_winding": true,
+        "shells": 267,
+        "signed_volume_m3": 2.361983
+      },
+      "tree_red_maple__lod0__leaves": {
+        "triangles": 13600
+      }
+    }
+  }
+}

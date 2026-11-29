@@ -1,0 +1,61 @@
+{
+ "rules_version": "model-rules 2026-11-23.3",
+ "results": [
+  {
+   "id": "ls-tdec-red-maple",
+   "blocking": true,
+   "glb": "tree_red_maple_v1.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-23.3",
+    "model_id": "ls-tdec-red-maple",
+    "kind": "prop",
+    "source": "tree_red_maple_v1.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "30,784 triangles, 0.00% zero-area, 0.000% stretched, size 10.56, 19.85, 10.03 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "leaves: 0.050"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "ls-tdec-red-maple_look_side_left.png",
+     "ls-tdec-red-maple_look_side_left_fold.png",
+     "ls-tdec-red-maple_look_side_right.png",
+     "ls-tdec-red-maple_look_front.png",
+     "ls-tdec-red-maple_look_rear.png",
+     "ls-tdec-red-maple_look_top.png",
+     "ls-tdec-red-maple_look_three_quarter.png",
+     "ls-tdec-red-maple_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 15.2,
+    "glb_sha256": "9e03f6953a769d9c1a7a140773112d321e43ad252eabbc2b541e32cca4a9f812"
+   }
+  }
+ ]
+}

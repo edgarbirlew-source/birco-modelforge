@@ -1,0 +1,61 @@
+{
+ "rules_version": "model-rules 2026-11-23.3",
+ "results": [
+  {
+   "id": "ls-tdec-red-maple-billboard",
+   "blocking": true,
+   "glb": "tree_red_maple_lod3_v1.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-23.3",
+    "model_id": "ls-tdec-red-maple-billboard",
+    "kind": "prop",
+    "source": "tree_red_maple_lod3_v1.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "4 triangles, 0.00% zero-area, 0.000% stretched, size 10.98, 20.44, 10.98 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "billboard: 0.060"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "ls-tdec-red-maple-billboard_look_side_left.png",
+     "ls-tdec-red-maple-billboard_look_side_left_fold.png",
+     "ls-tdec-red-maple-billboard_look_side_right.png",
+     "ls-tdec-red-maple-billboard_look_front.png",
+     "ls-tdec-red-maple-billboard_look_rear.png",
+     "ls-tdec-red-maple-billboard_look_top.png",
+     "ls-tdec-red-maple-billboard_look_three_quarter.png",
+     "ls-tdec-red-maple-billboard_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 8.7,
+    "glb_sha256": "263c71708e200e8d758fbc1a2f278847930a1e3f0225ad557707604bf80f3860"
+   }
+  }
+ ]
+}
