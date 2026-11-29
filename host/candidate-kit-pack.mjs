@@ -8,6 +8,7 @@ const arrays = ['nodes', 'meshes', 'materials', 'textures', 'images', 'samplers'
 const stableId = /^[a-z0-9_-]+$/;
 const levelId = /^lod[0-9]+$/;
 const shaPattern = /^[0-9a-f]{64}$/;
+const allowedMaterialExtensions = new Set(['KHR_materials_clearcoat']);
 
 function pad(b, fill = 0) {
   return b.length % 4 ? Buffer.concat([b, Buffer.alloc(4 - b.length % 4, fill)]) : b;
@@ -33,7 +34,7 @@ function parseGlb(input, expectedSha, id) {
     throw new Error('Invalid embedded BIN length: ' + id);
   }
   const d = JSON.parse(input.toString('utf8', 20, binHeader));
-  if (d.extensionsUsed?.length || d.extensionsRequired?.length || d.extensions
+  if ([...d.extensionsUsed || [], ...d.extensionsRequired || []].some(name => !allowedMaterialExtensions.has(name)) || d.extensions
       || d.skins?.length || d.animations?.length || d.cameras?.length || d.asset?.version !== '2.0') {
     throw new Error('Unsupported extended or rigged source: ' + id);
   }
@@ -52,7 +53,7 @@ function remap(record, kind, offsets, binaryOffset) {
   const shift = (obj, key, dest) => {
     if (obj && Object.hasOwn(obj, key)) obj[key] += offsets[dest];
   };
-  reject(record);
+  if (kind !== 'materials') reject(record);
   if (kind === 'nodes') {
     if ('skin' in record || 'camera' in record) throw new Error('Skin/camera not supported');
     shift(record, 'mesh', 'meshes');
@@ -69,8 +70,11 @@ function remap(record, kind, offsets, binaryOffset) {
   } else if (kind === 'materials') {
     const pbr = record.pbrMetallicRoughness;
     reject(pbr);
+    if (Object.keys(record.extensions || {}).some(name => !allowedMaterialExtensions.has(name))) throw new Error('Unhandled GLB material extension');
+    const clearcoat = record.extensions?.KHR_materials_clearcoat;
     for (const tex of [record.emissiveTexture, record.normalTexture, record.occlusionTexture,
-      pbr?.baseColorTexture, pbr?.metallicRoughnessTexture]) {
+      pbr?.baseColorTexture, pbr?.metallicRoughnessTexture, clearcoat?.clearcoatTexture,
+      clearcoat?.clearcoatRoughnessTexture, clearcoat?.clearcoatNormalTexture]) {
       reject(tex);
       shift(tex, 'index', 'textures');
     }
@@ -113,7 +117,7 @@ export function packStaticKit({ id, title, members }, { gallery = false } = {}) 
   const out = { asset: { version: '2.0', generator: 'ModelForge static kit packer' }, scene: 0,
     scenes: [{ name: title, nodes: rootNodes }], extras: { modelForgeKit: index },
     ...Object.fromEntries(arrays.map(name => [name, []])) };
-  const binaries = [];
+  const binaries = [], used = new Set(), required = new Set();
   let len = 0;
   for (const [col, member] of members.entries()) {
     const { id: assetId, title: label, version, revision, levels } = member;
@@ -132,6 +136,8 @@ export function packStaticKit({ id, title, members }, { gallery = false } = {}) 
       const levelName = level.id;
       if (!levelId.test(levelName)) throw new Error('Invalid level ID: ' + levelName);
       const { d, scene, bytes } = parseGlb(level.bytes, level.sha256, assetId + '/' + levelName);
+      for (const extension of d.extensionsUsed || []) used.add(extension);
+      for (const extension of d.extensionsRequired || []) required.add(extension);
       const levelInfo = { id: levelName, sourceSha256: level.sha256 };
       const child = out.nodes.length;
       children.push(child);
@@ -151,6 +157,8 @@ export function packStaticKit({ id, title, members }, { gallery = false } = {}) 
   }
   for (const key of arrays) if (!out[key].length) delete out[key];
   out.buffers = [{ byteLength: len }];
+  if (used.size) out.extensionsUsed = [...used].sort();
+  if (required.size) out.extensionsRequired = [...required].sort();
   const doc = pad(Buffer.from(JSON.stringify(out)), 32);
   const binHeader = Buffer.alloc(8);
   binHeader.writeUInt32LE(len, 0);

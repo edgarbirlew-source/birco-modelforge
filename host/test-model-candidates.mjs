@@ -16,12 +16,13 @@ test('signed-in candidate reviews persist on storage and bind to exact revisions
   const model = 'sports-ball-tennis-type-2';
   const link = '/models/?m=candidate-' + model;
   const login = '/login?next=models&m=candidate-' + model;
-  let child;
+  let child, stderr = '';
   async function start() {
     child = spawn(process.execPath, ['server.mjs'], {
       cwd: new URL('.', import.meta.url),
       env: { ...process.env, PORT: String(port), MF_PASSWORD: password, MF_CANDIDATE_DECISIONS_DIR: storage },
     });
+    child.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-4000); });
     await Promise.race([
       once(child.stdout, 'data'),
       once(child, 'exit').then(() => { throw new Error('Test server stopped before listening'); }),
@@ -67,7 +68,7 @@ test('signed-in candidate reviews persist on storage and bind to exact revisions
       assert.equal(kit.memberIds.length, 5);
       assert.equal((await request(kit.glb)).status, 401);
       const response = await request(kit.glb, { headers });
-      assert.equal(response.status, 200);
+      assert.equal(response.status, 200, kit.id + ': ' + stderr);
       assert.equal(response.headers.get('cache-control'), 'private, no-store');
       const file = Buffer.from(await response.arrayBuffer());
       assert.equal(file.toString('ascii', 0, 4), 'glTF');
