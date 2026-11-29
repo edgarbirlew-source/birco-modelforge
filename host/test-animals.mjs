@@ -46,11 +46,14 @@ test('fix note asks for a targeted fix only', () => {
   assert.doesNotMatch(fixNote({ animal: 'x', part: 'Ears', note: 'y', only: false }), /Change only/);
   assert.equal(qcOf([['a', true], ['b', null]]).label, '1 waiting');
 });
-test('page wiring: data-feature keys, problem-report endpoint, Animals tab', () => {
+test('page wiring: data-feature keys, problem-report endpoint, reached from Models (no Animals tab)', () => {
   const html = readFileSync('public/animals/index.html', 'utf8'), js = readFileSync('public/animals/animals.mjs', 'utf8');
   for (const k of ['search', 'category_filter', 'species_filter', 'thumbnails', 'preview3d', 'rotate360', 'zoom_pan', 'wireframe', 'skeleton', 'texture_preview', 'animation_select', 'expression_select', 'anim_speed', 'anim_loop', 'lighting_bg', 'style_select', 'poly_count', 'texture_res', 'rig_status', 'anim_count', 'qc_status', 'export', 'version_history', 'correction'])
     assert.ok(html.includes(`data-feature="${k}"`), 'feature marked: ' + k);
   assert.ok(js.includes("fetch('/api/issues'") && js.includes("'X-MF': '1'"), 'fix requests go to the problem reports');
   assert.ok(!/stopPropagation/.test(js), 'never stops pointer events on the canvas (OrbitControls needs pointerup)');
-  assert.ok(readFileSync('public/mf-shell.js', 'utf8').includes("href: '/animals/'"), 'Animals tab in the shell');
+  // Edgar 2026-11-29: the Animals tab repeated Models; the Animal library opens from Models and the switcher instead
+  assert.ok(!readFileSync('public/mf-shell.js', 'utf8').includes("href: '/animals/'"), 'no separate Animals tab in the shell');
+  assert.ok(readFileSync('public/models/index.html', 'utf8').includes('id="animal-lib" href="/animals/"'), 'Models links the Animal library');
+  assert.ok(html.includes('/mf-switcher.js') && js.includes('window.mfSwitcher('), 'Previous / Next and search over the viewer');
 });
