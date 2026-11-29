@@ -1,0 +1,59 @@
+{
+ "id": "app_20261129T152735Z-7ce880_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "back": "photo_2.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 150000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261129T152735Z-7ce880: owner's instruction \"make a Nile crocodile for the animal library, adult, realistic, 4.5 m long, low sprawled legs, rows of bony scutes along the back, tail with a double crest, eyes and nostrils on top of the long head, olive and dark grey scaly armoured skin, mouth closed with teeth showing along the jaw, lying on the ground on all four legs, head forward\". Owner-uploaded photos; built from the front, back views together.",
+ "app_build": {
+  "id": "20261129T152735Z-7ce880",
+  "name": "Nile Crocodile",
+  "kind": "creature",
+  "purpose": "animal library",
+  "instruction": "make a Nile crocodile for the animal library, adult, realistic, 4.5 m long, low sprawled legs, rows of bony scutes along the back, tail with a double crest, eyes and nostrils on top of the long head, olive and dark grey scaly armoured skin, mouth closed with teeth showing along the jaw, lying on the ground on all four legs, head forward",
+  "size": {
+   "length_m": 4.5,
+   "basis": "adult Nile crocodile, owner said 4.5 m long, not measured"
+  },
+  "faces": null,
+  "views": {
+   "front": 0,
+   "back": 2
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152735Z-7ce880&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152735Z-7ce880&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152735Z-7ce880&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152735Z-7ce880&n=3"
+   }
+  ]
+ }
+}

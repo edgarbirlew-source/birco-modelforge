@@ -1,0 +1,61 @@
+{
+ "id": "app_20261129T154108Z-79db69_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "back": "photo_3.png",
+  "right": "photo_0.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 150000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261129T154108Z-79db69: owner's instruction \"make an original fantasy unicorn (our own design, not from any film or show): realistic white horse body about 1.6 m at the shoulder, single long spiral horn on the forehead, silver mane and tail, cloven hooves, standing on all four legs, for the fantasy and prehistoric library\". Owner-uploaded photos; built from the front, back, right views together.",
+ "app_build": {
+  "id": "20261129T154108Z-79db69",
+  "name": "Fantasy Unicorn",
+  "kind": "creature",
+  "purpose": "fantasy and prehistoric library",
+  "instruction": "make an original fantasy unicorn (our own design, not from any film or show): realistic white horse body about 1.6 m at the shoulder, single long spiral horn on the forehead, silver mane and tail, cloven hooves, standing on all four legs, for the fantasy and prehistoric library",
+  "size": {
+   "length_m": 2.5,
+   "basis": "realistic horse body about 1.6 m at the shoulder as owner said, so roughly 2.5 m nose to tail like a large horse, not measured"
+  },
+  "faces": null,
+  "views": {
+   "front": 1,
+   "back": 3,
+   "right": 0
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T154108Z-79db69&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T154108Z-79db69&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T154108Z-79db69&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T154108Z-79db69&n=3"
+   }
+  ]
+ }
+}
