@@ -1736,6 +1736,15 @@
    "from": "Models",
    "why": "Replaced by cr_stegosaurus_v2 on 2026-11-29: working mouth (inside, tongue, teeth) with Eat, Browse and Roar, and the shoulder/haunch crease in Run fixed. Kept for rollback.",
    "glb": "/models/data/cr_stegosaurus_v1.glb"
+  },
+  {
+   "id": "cr2_triceratops_v5",
+   "title": "Triceratops (realistic) (v5)",
+   "note": "Realistic Triceratops for the jungle maps, replacing the cartoon Three-horn. 8.5 m long, 4.7 m to the tips of the brow horns: two long brow horns, short nose horn, scalloped frill, parrot beak, wrinkled grey-brown hide, heavy legs with blunt toes. Eyes added in the finishing pass. Rigged with Idle, Walk, Run, Sit and Lay. Now with a working mouth: the beak opens, with a tongue, throat and cheeks inside. New moves Eat, Browse (reach up and bite) and Roar. The mouth stays shut at rest. Mouth v4 (Edgar 2026-11-29 05:07Z \"holes need to be filled ... needs teeth or something. Tongue\"): the front of the beak stays whole when the mouth opens (the line now runs under the beak), horn-coloured beak inside, rows of cheek teeth, a tongue and skin-coloured mouth corners. Skin detail (Edgar 2026-11-29 14:49Z: \"add another layer of texture. Try to show the wrinkles in the skin and skin texture\"): pebbly scales all over, larger scutes along the back, and wrinkle creases ringing the neck, tail, body and legs, baked as a normal map plus darker creases in the paint by recon/creatures_v2/skin_detail.py; beak, horns, claws and bright crests keep their smooth finish.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_triceratops_v6 on 2026-11-29: real eyeballs instead of the painted eyes (Edgar: fix eyes on triceratops). Kept for rollback.",
+   "glb": "/models/data/cr2_triceratops_v5.glb"
   }
  ]
 }
