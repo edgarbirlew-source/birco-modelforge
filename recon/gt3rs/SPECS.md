@@ -69,3 +69,8 @@ bumper ends and the ground; the profile was traced from it with the wheel centre
   diffuser, exhausts, and the oval head lamps with four-point lights moved onto the photo fenders by a per-side plane fit.
   Game copy `dec.py out.glb game.glb 0.38` (94,737 tris), master at 0.6. All gates PASS. v4 archived.
   Known gaps: soft surfaces from the photo mesh, no fender-top vents or rear quarter intakes yet, side window frames not black.
+- v5 review: Claude 3, Gemini 2, OpenAI 5 (lumpy photo-scan surface, ragged zone edges); proportions judged right.
+- v6 (2026-11-29, Edgar chose "crisp body fitted to photo shape"): the hand-built body's ZT, HW, FB, HC and gh_inset refitted to
+  sections of the v5 photo body (rounder nose in plan, nose and lid ~10 cm higher, windscreen foot at 0.95, wider cabin, roof
+  sloping from the B-pillar to the tail, lower rear hips). Side outline now follows Edgar's side photo. All gates PASS, 98,123
+  tris. v5 archived.
