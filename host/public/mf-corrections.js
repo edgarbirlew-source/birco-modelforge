@@ -133,7 +133,7 @@
   const READ=[['auto','Auto'],['claude','Claude'],['gemini','Gemini'],['openai','OpenAI'],['all','All three']];
   const readers=el('fieldset',{class:'mfc-readers'}),readHelp=el('small',{class:'mfc-readhelp'});
   readers.append(el('legend',{},'Who reads it'));
-  let reader='auto';try{const v=localStorage.getItem('mf.reader');if(READ.some(r=>r[0]===v))reader=v;}catch(e){}
+  let reader='all';try{const v=localStorage.getItem('mf.reader');if(READ.some(r=>r[0]===v))reader=v;}catch(e){} // Edgar 2026-11-29: use all three APIs by default
   const radios={};
   for(const [v,t] of READ){const lab=el('label',{class:'mfc-chip'}),r=el('input',{type:'radio',name:'mfc-reader',value:v});r.checked=v===reader;
    r.onchange=()=>{if(r.checked){reader=v;try{localStorage.setItem('mf.reader',v);}catch(e){}sayReader();}};radios[v]={r,lab};lab.append(r,root.createTextNode(' '+t));readers.append(lab);}
