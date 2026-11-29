@@ -1,0 +1,91 @@
+{
+ "id": "red_maple",
+ "common": "Red maple",
+ "scientific": "Acer rubrum",
+ "family": "Sapindaceae",
+ "form": "tree",
+ "habit": "deciduous",
+ "archetype": "ovate",
+ "dims": {
+  "mature_height_m": {
+   "min": 18.29,
+   "max": 22.86
+  },
+  "mature_spread_m": {
+   "min": 7.62,
+   "max": 10.67
+  },
+  "trunk_dbh_m": null,
+  "growth_rate": "fast",
+  "crown": "oval, round, upright; moderate density",
+  "published": {
+   "mature_height_ft": [
+    60,
+    75
+   ],
+   "mature_spread_ft": [
+    25,
+    35
+   ],
+   "source": "ufl_st041"
+  },
+  "provenance": "sourced",
+  "nursery_sizes": "ANSI Z60.1 classes, see engine/growth.mjs (generic, not species-specific)",
+  "trunk_dbh_note": "not stated in the cited fact sheet; the engine estimates trunk diameter and labels it estimate"
+ },
+ "colours": {
+  "leaf_spring": "#9bc46a",
+  "leaf_summer": "#3f6b2c",
+  "leaf_autumn": [
+   "#c1271f",
+   "#e0602a",
+   "#e8b52f"
+  ],
+  "bark": "#8b8b84",
+  "flower": [
+   "#b3202a",
+   "#d9607a"
+  ]
+ },
+ "bloom": {
+  "months": [
+   2,
+   3
+  ],
+  "note": "red or pink, late winter to early spring, before new leaves emerge",
+  "before_leaves": true
+ },
+ "region": {
+  "usda_zones": [
+   "4A",
+   "9B"
+  ],
+  "native_to": [
+   "Eastern United States",
+   "GA",
+   "FL",
+   "TN",
+   "NC",
+   "SC"
+  ],
+  "invasive_in": [],
+  "sun": [
+   "full sun",
+   "partial sun",
+   "partial shade"
+  ],
+  "drought_tolerance": "moderate",
+  "water": "moderate"
+ },
+ "sources": [
+  {
+   "id": "ufl_st041",
+   "title": "UF/IFAS EDIS ST041: Acer rubrum: Red Maple (Gilman & Watson tree fact sheet)",
+   "url": "https://edis.ifas.ufl.edu/pdf/ST/ST04100.pdf",
+   "accessed": "2026-11-29"
+  }
+ ],
+ "schema": "birco-flora-species-1",
+ "status": "sourced",
+ "registry_id": "ls-tdec-red-maple"
+}

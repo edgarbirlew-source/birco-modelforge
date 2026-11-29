@@ -1,0 +1,86 @@
+{
+ "id": "live_oak",
+ "common": "Southern live oak",
+ "scientific": "Quercus virginiana",
+ "family": "Fagaceae",
+ "form": "tree",
+ "habit": "semi_evergreen",
+ "archetype": "spreading",
+ "dims": {
+  "mature_height_m": {
+   "min": 18.29,
+   "max": 24.38
+  },
+  "mature_spread_m": {
+   "min": 18.29,
+   "max": 36.58
+  },
+  "trunk_dbh_m": null,
+  "growth_rate": "moderate",
+  "crown": "spreading, round, symmetrical, dense",
+  "published": {
+   "mature_height_ft": [
+    60,
+    80
+   ],
+   "mature_spread_ft": [
+    60,
+    120
+   ],
+   "source": "ufl_st564"
+  },
+  "provenance": "sourced",
+  "nursery_sizes": "ANSI Z60.1 classes, see engine/growth.mjs (generic, not species-specific)",
+  "trunk_dbh_note": "not stated in the cited fact sheet; the engine estimates trunk diameter and labels it estimate"
+ },
+ "colours": {
+  "leaf_spring": "#6f8f3f",
+  "leaf_summer": "#3b5527",
+  "leaf_autumn": [
+   "#3b5527"
+  ],
+  "leaf_winter": "#4b5a2c",
+  "bark": "#4f4740",
+  "flower": [
+   "#b9b66a"
+  ]
+ },
+ "bloom": {
+  "months": [
+   3
+  ],
+  "note": "catkins, early spring, not showy; old leaves drop in spring as new ones emerge"
+ },
+ "region": {
+  "usda_zones": [
+   "7B",
+   "10B"
+  ],
+  "native_to": [
+   "Atlantic and Gulf coastal states",
+   "GA",
+   "FL",
+   "SC",
+   "NC",
+   "TX"
+  ],
+  "invasive_in": [],
+  "sun": [
+   "full sun",
+   "partial shade"
+  ],
+  "drought_tolerance": "high",
+  "water": "low"
+ },
+ "sources": [
+  {
+   "id": "ufl_st564",
+   "title": "UF/IFAS EDIS ST564: Quercus virginiana: Southern Live Oak (Gilman & Watson tree fact sheet)",
+   "url": "https://ask.ifas.ufl.edu/publication/st564",
+   "accessed": "2026-11-29"
+  }
+ ],
+ "schema": "birco-flora-species-1",
+ "status": "sourced",
+ "registry_id": "ls-tdec-live-oak"
+}

@@ -1,0 +1,85 @@
+{
+ "id": "loblolly_pine",
+ "common": "Loblolly pine",
+ "scientific": "Pinus taeda",
+ "family": "Pinaceae",
+ "form": "tree",
+ "habit": "evergreen_conifer",
+ "archetype": "pine",
+ "dims": {
+  "mature_height_m": {
+   "min": 15.24,
+   "max": 24.38
+  },
+  "mature_spread_m": {
+   "min": 9.14,
+   "max": 10.67
+  },
+  "trunk_dbh_m": null,
+  "growth_rate": "fast",
+  "crown": "oval, open, irregular; self-prunes lower branches in stands",
+  "published": {
+   "mature_height_ft": [
+    50,
+    80
+   ],
+   "mature_spread_ft": [
+    30,
+    35
+   ],
+   "source": "ufl_st478",
+   "note": "capable of more than 150 ft"
+  },
+  "provenance": "sourced",
+  "nursery_sizes": "ANSI Z60.1 classes, see engine/growth.mjs (generic, not species-specific)",
+  "trunk_dbh_note": "not stated in the cited fact sheet; the engine estimates trunk diameter and labels it estimate"
+ },
+ "colours": {
+  "leaf_spring": "#5d7a32",
+  "leaf_summer": "#4b6a2c",
+  "leaf_autumn": [
+   "#4b6a2c"
+  ],
+  "leaf_winter": "#56693a",
+  "bark": "#6e4a33",
+  "flower": [
+   "#c8b24a"
+  ]
+ },
+ "bloom": {
+  "months": [],
+  "note": "yellow, not showy"
+ },
+ "region": {
+  "usda_zones": [
+   "6B",
+   "9B"
+  ],
+  "native_to": [
+   "Southeastern United States",
+   "GA",
+   "FL",
+   "TN",
+   "NC",
+   "SC",
+   "TX"
+  ],
+  "invasive_in": [],
+  "sun": [
+   "full sun"
+  ],
+  "drought_tolerance": "moderate",
+  "water": "moderate"
+ },
+ "sources": [
+  {
+   "id": "ufl_st478",
+   "title": "UF/IFAS EDIS ST478: Pinus taeda: Loblolly Pine (Gilman & Watson tree fact sheet)",
+   "url": "https://ask.ifas.ufl.edu/publication/st478",
+   "accessed": "2026-11-29"
+  }
+ ],
+ "schema": "birco-flora-species-1",
+ "status": "sourced",
+ "registry_id": "ls-tevg-loblolly-pine"
+}
