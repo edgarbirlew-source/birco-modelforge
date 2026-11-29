@@ -14,9 +14,9 @@ OUT, Q, AO, ARGS = args()
 G.reset(); SC = G.SC
 
 S = dict(name='groovy_van', YF=2.45, YR=-2.45, FA=1.38, RA=-1.52, WX=0.83, WR=0.36, TW=0.25, RIM=0.22,
-         belt=1.36, paint=(26, 140, 158), upper=(31, 107, 26))
-mat('paint_body', S['paint'], 0.3, 0.24, coat=1.0)                # paint shop / Workbench picker recolour this (lower body)
-mat('paint_livery_green', S['upper'], 0.3, 0.26, coat=1.0)        # upper body and roof
+         belt=1.36, paint=(166, 204, 46), upper=(38, 160, 200))   # v4 (sheet 11_mystery_machine): lime lower body, blue upper and roof
+mat('paint_body', S['paint'], 0.3, 0.24, coat=1.0)                # paint shop / Workbench picker recolour this (v4: lime lower body)
+mat('paint_livery_green', S['upper'], 0.3, 0.26, coat=1.0)        # v4: blue upper body, roof and the waves (sheet)
 mat('paint_livery_orange', (242, 97, 5), 0.1, 0.32, coat=1.0)           # belt stripe, petals
 mat('paint_livery_yellow', (242, 204, 13), 0.1, 0.32, coat=1.0)         # flower centres
 mat('wheel_well_satin', (42, 42, 43), 0.0, 0.75)
@@ -29,7 +29,7 @@ mat('satin_black', (44, 44, 46), 0.0, 0.6)
 mat('rubber_trim_black', (40, 40, 42), 0.0, 0.55)
 mat('rubber_tyre', (40, 40, 41), 0.0, 0.9)
 mat('tyre_whitewall', (232, 230, 222), 0.0, 0.6)
-mat('rim_painted', (226, 224, 216), 0.2, 0.35)
+mat('rim_painted', (240, 118, 22), 0.2, 0.35)                    # v4: orange wheels (sheet)
 mat('chassis_mech', (46, 46, 48), 0.2, 0.55)
 mat('light_tail', (190, 14, 18), 0.0, 0.2, emit=(150, 8, 10))
 mat('lamp_reverse', (225, 228, 232), 0.0, 0.1)
@@ -151,9 +151,25 @@ def band_end(z0, z1, y_from, d, half, off=0.002, step=0.05):
     return patch(Gr if d > 0 else Gr[:, ::-1], 0.002, Nn if d > 0 else Nn[:, ::-1])
 
 
-stripe = band_side(BELT - 0.085, BELT - 0.025, 1.92, -2.36, off=0.003, step=0.02) + [band_end(BELT - 0.085, BELT - 0.025, -4.0, 1, 0.86)]
-stripe.append(band_end(1.02, 1.07, 4.0, -1, 0.70))                       # across the nose under the cowl
-add('livery_stripe', merge(*stripe), 'paint_livery_orange', body)
+def wave_side(ya, yb, z0, step=0.02, off=0.003):
+    # v4: blue splash waves rising out of the rocker into the lime band (sheet 11_mystery_machine), raised enamel like the flowers
+    out = []
+    for s in (1, -1):
+        rows = []
+        for y in np.linspace(ya, yb, max(2, int(abs(yb - ya) / step))):
+            ph = (y - ya) / 0.62 * 2 * math.pi
+            z1 = z0 + 0.10 + 0.24 * (0.5 + 0.5 * math.sin(ph)) ** 1.6
+            p0, n0 = HT.on((s * 2.0, y, z0), (-s, 0, 0), off); p1, n1 = HT.on((s * 2.0, y, z1), (-s, 0, 0), off)
+            rows.append((p0, p1, (n0 + n1) / 2))
+        A = np.array([r[0] for r in rows]); B = np.array([r[1] for r in rows]); N = np.array([r[2] for r in rows])
+        Gr = np.stack([A, B], 1); Nn = np.stack([N, N], 1)
+        out.append(patch(Gr if s > 0 else Gr[:, ::-1], 0.002, Nn if s > 0 else Nn[:, ::-1]))
+    return out
+
+
+WZ0 = 0.47
+waves = wave_side(S['FA'] + 0.60, 2.20, WZ0) + wave_side(S['RA'] + 0.60, S['FA'] - 0.60, WZ0) + wave_side(-2.30, S['RA'] - 0.60, WZ0)
+add('livery_waves', merge(*waves), 'paint_livery_green', body)
 
 
 def flower(c, n, r, up=(0, 0, 1)):
@@ -171,10 +187,12 @@ def flower(c, n, r, up=(0, 0, 1)):
 
 PET, CTR = [], []
 for s in (1, -1):
-    for (y, z, r) in ((-0.40, 0.95, 0.20), (0.15, 0.80, 0.14), (-1.05, 0.74, 0.12), (0.55, 1.08, 0.11), (-1.90, 1.00, 0.16)):
+    for (y, z, r) in ((-0.95, 1.00, 0.24), (0.62, 1.02, 0.17), (-1.95, 1.08, 0.12)):   # v4: fewer, bigger flowers (sheet)
         p, nn = HT.on((s * 2.0, y, z), (-s, 0, 0), 0.001)
         a_, b_ = flower(p, nn, r); PET += a_; CTR += b_
-p, nn = HT.on((-0.42, -4.0, 0.98), (0, 1, 0), 0.001); a_, b_ = flower(p, nn, 0.16); PET += a_; CTR += b_
+for x_, r_ in ((-0.45, 0.14), (0.40, 0.12)):
+    p, nn = HT.on((x_, -4.0, 1.02), (0, 1, 0), 0.001); a_, b_ = flower(p, nn, r_); PET += a_; CTR += b_
+p, nn = HT.on((0.0, 4.0, 1.06), (0, -1, 0), 0.001); a_, b_ = flower(p, nn, 0.19); PET += a_; CTR += b_   # v4: flower on the nose (sheet)
 add('livery_flower_petals', merge(*PET), 'paint_livery_orange', body); add('livery_flower_centres', merge(*CTR), 'paint_livery_yellow', body)
 
 
@@ -349,18 +367,7 @@ for y in (1.30, 0.70, 0.10, -0.50, -1.10, -1.70): RK.append(tube([(-0.85, y, 2.0
 for s in (1, -1):
     for y in (1.40, -0.35, -2.10): RK.append(rbox((s * 0.85, y, 1.955), (0.08, 0.10, 0.02), 0.006, 2))
 add('roof_rack', merge(*RK), 'chrome', body)
-Vs, Fs, ms = wheel(0.34, 0.22, 0.22, 1, seg=int(40 * max(Q, 0.6)) // 2 * 2, cap='dish', whitewall=True)
-Vs = np.asarray(Vs); Vs[:, 0] -= (Vs[:, 0].min() + Vs[:, 0].max()) / 2
-keep = [i for i, m_ in enumerate(ms) if m_ != 4]                       # v3: drop the hidden back disc (it floated inside the tyre)
-Fs = [Fs[i] for i in keep]; ms = [ms[i] for i in keep]
-Vs = np.asarray(xf(Vs, rotm('Y', -math.pi / 2), (0, 1.0, 0)))         # whitewall and dish cap face up
-Vs[:, 2] += 2.046 - Vs[:, 2].min()                                      # tread sits on the carrier tray that spans two rack bars
-spare = obj('roof_rack_spare_tyre', Vs, Fs, ['rubber_tyre', 'tyre_whitewall', 'rim_painted', 'chrome', 'wheel_well_satin'], mi=ms, parent=body)
-add('roof_rack_spare_strap', merge(tube([(-0.36, 1.0, 2.044), (-0.36, 1.0, 2.277), (0.36, 1.0, 2.277), (0.36, 1.0, 2.044)], 0.01, 6)), 'satin_black', body)
-CT_ = [sbox((0, 1.0, 2.040), (0.74, 0.70, 0.012))]                              # spare carrier tray, bolted to the bars at y 0.70 and 1.30
-for y in (0.70, 1.30):
-    for x in (-0.30, 0.30): CT_.append(sbox((x, y, 2.022), (0.05, 0.05, 0.04)))   # U-bolt clamps round the crossbar
-add('roof_rack_spare_carrier', merge(*CT_), 'chrome', body)
+# v4: no spare tyre on the roof (sheet 11_mystery_machine shows only the roof bars)
 
 # under body: chassis rails and axle hints seen in the arches
 UB = []
@@ -370,7 +377,7 @@ add('underbody', merge(*UB), 'chassis_mech', body)
 
 # ------------------------------------------------------------------ wheels
 for nm, y, side in (('wheel_front_l', S['FA'], -1), ('wheel_front_r', S['FA'], 1), ('wheel_rear_l', S['RA'], -1), ('wheel_rear_r', S['RA'], 1)):
-    Vw, Fw, mw = wheel(S['WR'], S['TW'], S['RIM'], side, seg=int(56 * max(Q, 0.6)) // 2 * 2, cap='dish', whitewall=True)
+    Vw, Fw, mw = wheel(S['WR'], S['TW'], S['RIM'], side, seg=int(56 * max(Q, 0.6)) // 2 * 2, cap='dish', whitewall=False)   # v4: orange wheels, black walls
     w = obj(nm, Vw, Fw, ['rubber_tyre', 'tyre_whitewall', 'rim_painted', 'chrome', 'wheel_well_satin'], mi=mw, parent=root)
     xm = (np.asarray(Vw)[:, 0].min() + np.asarray(Vw)[:, 0].max()) / 2
     w.location = (side * S['WX'] - xm, y, S['WR'])

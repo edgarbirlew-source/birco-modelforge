@@ -95,6 +95,23 @@ COL=np.r_[COL[:len(COL)-len(G['eyeV'])],np.zeros((len(eyeV),3)),np.concatenate(_
 HAIR=None
 if not __import__('os').environ.get('NO_HAIR') and __import__('os').path.exists(O+'hair7.npz'):
     HAIR=dict(np.load(O+'hair7.npz')); _h0=len(Vm)+len(eyeV)+len(linV); HAIR['tip']=HAIR['tip']*np.clip(HAIR['dring']/10,0,1)   # edges stay attached
+    # trim the sides (Edgar 04:54Z "too poofy"): the scan's hair volume bulges out past the temples; pull the hair-covered sides
+    # in toward the skull (sideways), most at the widest point, none on the crown, face or ears, smoothly blended
+    HAIR_TRIM=float(__import__('os').environ.get('HAIR_TRIM','0.010'))
+    if HAIR_TRIM>0:
+        _V=Vm[:nA]; _c=(Vm[nS+234]+Vm[nS+454])/2; _x=(_V-_c)@G['xa']; _y=(_V-_c)@G['ya']; _z=(_V-_c)@G['fwd']
+        _hw=np.abs(_x).max()
+        _side=np.clip((np.abs(_x)-0.040)/0.025,0,1)**1.3
+        _ht=np.clip((_y+0.025)/0.015,0,1)*np.clip((0.085-_y)/0.03,0,1)      # from ear-top height up, fading before the crown
+        _tw=HAIR['H'].astype(float)*_side*_ht
+        _Ft=G['F'][(G['F']<nA).all(1)]; _Ia=np.r_[_Ft[:,0],_Ft[:,1],_Ft[:,2],_Ft[:,1],_Ft[:,2],_Ft[:,0]]; _Ib=np.r_[_Ft[:,1],_Ft[:,2],_Ft[:,0],_Ft[:,0],_Ft[:,1],_Ft[:,2]]
+        import scipy.sparse as _sp2; _Ad=_sp2.csr_matrix((np.ones(len(_Ia)),(_Ia,_Ib)),shape=(nA,nA)); _Ad.data[:]=1; _dg=np.asarray(_Ad.sum(1)).ravel()+1e-9
+        for _ in range(20): _tw=(_Ad@_tw)/_dg
+        _dr=np.zeros(nA); _dr[HAIR['idx']]=HAIR['dring']
+        _tw*=HAIR['H']*np.clip((_dr-3)/10,0,1)   # keep the hairline edge where it is (no gap to the face or ears)
+        Vm[:nA]-=(np.sign(_x)*_tw*HAIR_TRIM)[:,None]*G['xa'][None]
+        HAIR['V']=HAIR['V']-(np.sign(_x[HAIR['idx']])*_tw[HAIR['idx']]*HAIR_TRIM)[:,None]*G['xa'][None]
+        HAIR['V']-=(np.sign(_x[HAIR['idx']])*_tw[HAIR['idx']]*0.0012)[:,None]*G['xa'][None]   # and a thinner shell there
     F=np.r_[F,HAIR['F']+_h0]; COL=np.r_[COL,HAIR['col']]; HAIR['off']=HAIR['V']-Vm[HAIR['idx']]
 # ---- eye definition (Edgar 02:22Z): lash lines on the lid margins, a lid crease, socket depth, all as distance fields so the shader draws them crisp per pixel ----
 _EUP=[[133,173,157,158,159,160,161,246,33],[362,398,384,385,386,387,388,466,263]]   # inner corner -> outer corner
