@@ -308,9 +308,10 @@ def mirrors_wipers():
     body, glass, wip = [], [], []
     for sx in (-1, 1):
         a = (sx * 0.99, cab_y_at(ZT + 0.45) - 0.01, ZT + 0.45); b = (sx * 1.22, 0.86, ZT + 0.55)   # arm starts at the cab's front corner (it began 8 cm ahead of the raked screen and floated)
-        if sx > 0: a = (1.06 + 0.05, 0.76, ZT + 0.45)              # snorkel side: the arm hid behind the snorkel and the mirror read as floating (review 2026-11-29), so it grows out of the snorkel
-        body.append(K.tube([a, b], 0.022 if GAME else 0.014, 6, step=0.05))
         c = np.array([sx * 1.28, 0.86, ZT + 0.62])
+        if sx > 0:   # snorkel side: the arm hid behind the snorkel and the mirror read as floating (reviews 2026-11-29), so a short clamp holds the head against the snorkel's outer face
+            a = (1.06 + 0.04, 0.74, ZT + 0.42); b = (1.16, 0.78, ZT + 0.47); c = np.array([1.20, 0.78, ZT + 0.53])
+        body.append(K.tube([a, b], 0.022 if GAME else 0.014, 6, step=0.05))
         body.append(K.lbox(c, (0.12, 0.06, 0.24), 0.02)); glass.append(K.lbox(c + [0, -0.032, 0], (0.10, 0.004, 0.21), 0.002))
     for x in (-0.80, 0.12):
         z = ZT + 0.24; y = cab_y_at(z) + 0.03
