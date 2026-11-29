@@ -35,7 +35,13 @@ const clean = (o, by, model) => {
   const verdict = o?.verdict === 'ready' && !problems.some(p => p.severity === 'major') ? 'ready' : 'fix first';
   return { by, model, verdict, score, looks_like: String(o?.looks_like || '').slice(0, 300), problems, summary: String(o?.summary || '').slice(0, 800) };
 };
-const why = async (r, name) => { let m = ''; try { const j = await r.json(); m = j?.error?.message || j?.error?.code || j?.error?.status || ''; } catch {} return { by: name, error: ('HTTP ' + r.status + (m ? ': ' + String(m) : '')).replace(/\s+/g, ' ').slice(0, 200) }; };
+const why = async (r, name) => {
+  let m = '', code = '';
+  try { const j = await r.json(); m = j?.error?.message || j?.error?.status || ''; code = j?.error?.code || j?.error?.type || ''; } catch {}
+  // which account answered (names only, never the key), so the owner can fix the right OpenAI organisation / project
+  const acct = ['openai-organization', 'openai-project'].map(h => r.headers?.get?.(h) ? h.replace('openai-', '') + ' ' + r.headers.get(h) : '').filter(Boolean).join(', ');
+  return { by: name, error: ('HTTP ' + r.status + (code ? ' ' + code : '') + (m ? ': ' + String(m) : '') + (acct ? ' [' + acct + ']' : '')).replace(/\s+/g, ' ').slice(0, 300) };
+};
 const pause = ms => new Promise(r => setTimeout(r, ms));
 let geminiPick = null;
 /* The configured Gemini model can be retired (HTTP 404): then use the newest Gemini pro/flash model the key can call. */

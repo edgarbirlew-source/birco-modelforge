@@ -83,6 +83,7 @@ st = (stations(YF, YF - 0.12, 0.012) + stations(YF - 0.12, 1.96, 0.04 / Q) + sta
 V, F, mi = BB.build(st, cell)
 root = empty(S['name'], None); body = empty('body', root)
 shell = obj('body_shell', V, F, ['paint_body', 'paint_livery_green', 'tmp_ws', 'tmp_side', 'tmp_priv'], mi=mi, parent=body, sharp=35)
+belt_split(shell, BELT, 'paint_body', 'paint_livery_green')   # clean belt edge round the front corners (release review)
 HT = Hits(V, F)
 arch_cut(shell, [(S['FA'], S['WR']), (S['RA'], S['WR'])], 0.46, 0.60, 1.10)
 gl = open_tagged(shell, ['tmp_ws', 'tmp_side'], inset=0.010, gasket_r=0.016, parent=body)
@@ -150,7 +151,7 @@ def band_end(z0, z1, y_from, d, half, off=0.002, step=0.05):
     return patch(Gr if d > 0 else Gr[:, ::-1], 0.002, Nn if d > 0 else Nn[:, ::-1])
 
 
-stripe = band_side(BELT - 0.085, BELT - 0.025, 1.92, -2.36) + [band_end(BELT - 0.085, BELT - 0.025, -4.0, 1, 0.86)]
+stripe = band_side(BELT - 0.085, BELT - 0.025, 1.92, -2.36, off=0.003, step=0.02) + [band_end(BELT - 0.085, BELT - 0.025, -4.0, 1, 0.86)]
 stripe.append(band_end(1.02, 1.07, 4.0, -1, 0.70))                       # across the nose under the cowl
 add('livery_stripe', merge(*stripe), 'paint_livery_orange', body)
 
