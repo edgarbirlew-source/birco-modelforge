@@ -86,6 +86,18 @@ if band.any() and sole.any():
     t2 = cKDTree(P[band][:, [0, 2]]); _, j = t2.query(P[sole][:, [0, 2]]); C[sole] = C[band][j] * .8
 rep['texels_repainted_pct'] = round(100 * fix.mean(), 2); rep['sole_texels_pct'] = round(100 * sole.mean(), 2)
 
+# ---------- 2c. painted-on marks to remove (--erase=z,y,r;z,y,r: forward position, height, radius in metres, both sides) ----------
+# a build sometimes paints cartoon lines or dots on the face; they take the median skin colour of the ring around them
+rep['erased'] = 0
+for spec in [x for x in opt('erase', '').split(';') if x]:
+    ze_, ye_, re_ = map(float, spec.split(',')); dyz = np.hypot(P[:, 1] - ye_, P[:, 2] - ze_)
+    for side in (1, -1):
+        sd = (P[:, 0] * side > 0)
+        ins, ring = sd & (dyz < re_), sd & (dyz >= re_) & (dyz < 1.6 * re_)
+        if ins.any() and ring.sum() > 10:
+            rc_ = C[ring]; lum_ = rc_ @ np.array([.3, .59, .11], np.float32); skin = np.median(rc_[lum_ >= np.median(lum_)], 0)  # the lighter half: skin, not the mark
+            w_ = np.clip((re_ - dyz[ins]) / (.3 * re_), 0, 1)[:, None]; C[ins] = C[ins] * (1 - w_) + skin * w_; rep['erased'] += int(ins.sum())
+
 # ---------- 3. eyes ----------
 b = open(RIG, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); nodes = j['nodes']
 par = {c: i for i, nd in enumerate(nodes) for c in nd.get('children', [])}
@@ -98,7 +110,7 @@ def wpos(i):
     return p
 byname = {nd.get('name'): i for i, nd in enumerate(nodes)}
 Hj, Nj = wpos(byname['head']), wpos(byname['neck'])
-fwd = np.array([0, 0, 1.]) if 'legFL' in byname and wpos(byname['legFL'])[2] > wpos(byname['legRL'])[2] else np.array([0, 0, -1.])
+fwd = np.array([0, 0, 1.]) if Hj[2] > wpos(byname['hips'])[2] else np.array([0, 0, -1.])  # head in front of the hips
 L = np.ptp(V @ fwd); rho = max(.12 * L, 1.1 * np.linalg.norm(Hj - Nj))
 near = np.linalg.norm(V - Hj, axis=1) < rho
 cand = near & (V[:, 1] < Hj[1] + .12 * rho)
@@ -147,9 +159,51 @@ for e, out in eyes:
 img = np.zeros((H, W, 3), np.float32); img[ty, tx] = C
 _, (iy, ix) = ndimage.distance_transform_edt(~cov, return_indices=True); img = img[iy, ix]
 out_tex = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
+def trim_to(V, F, UV, target):
+    """Collapse the shortest inner edges (never on a UV seam or open edge) until F has at most target faces.
+    Each collapse moves one end to the midpoint (UV too: both ends sit in the same UV patch) and drops 2 faces."""
+    V, UV, F = V.copy(), UV.copy(), F.copy()
+    for _ in range(20):
+        need = (len(F) - target + 1) // 2
+        if need <= 0: break
+        e = np.sort(np.vstack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1)
+        eu, cnt = np.unique(e, axis=0, return_counts=True)
+        lock = np.zeros(len(V), bool); lock[eu[cnt != 2].ravel()] = True
+        inner = eu[(cnt == 2) & ~lock[eu[:, 0]] & ~lock[eu[:, 1]]]
+        inner = inner[np.argsort(np.linalg.norm(V[inner[:, 0]] - V[inner[:, 1]], axis=1))]
+        vf = [[] for _ in range(len(V))]
+        for fi, f in enumerate(F):
+            for v in f: vf[v].append(fi)
+        touched = np.zeros(len(V), bool); dead = np.zeros(len(F), bool); remap = np.arange(len(V)); done = 0
+        fn = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]])
+        for a, b in inner:
+            if done >= need: break
+            if touched[a] or touched[b]: continue
+            fa, fb = set(vf[a]), set(vf[b]); shared = fa & fb
+            if len(shared) != 2: continue
+            na = set(F[list(fa)].ravel()) - {a}; nb = set(F[list(fb)].ravel()) - {b}
+            if len(na & nb) != 2: continue  # link condition: keeps the surface manifold
+            m = (V[a] + V[b]) / 2; ok = True
+            for fi in (fa | fb) - shared:
+                f = np.where((F[fi] == a) | (F[fi] == b), -1, F[fi]); P = np.array([m if v < 0 else V[v] for v in f])
+                n2 = np.cross(P[1] - P[0], P[2] - P[0]); n1 = fn[fi]
+                if np.dot(n1, n2) <= .5 * np.linalg.norm(n1) * np.linalg.norm(n2): ok = False; break
+            if not ok: continue
+            V[a] = m; UV[a] = (UV[a] + UV[b]) / 2; remap[b] = a
+            for fi in shared: dead[fi] = True
+            for v in na | nb | {a, b}: touched[v] = True
+            done += 1
+        if not done: break
+        F = remap[F][~dead]
+    used = np.unique(F); idx = -np.ones(len(V), int); idx[used] = np.arange(len(used))
+    return V[used], idx[F], UV[used]
 # centre left-right and front-back on the origin, feet on the ground (rig and game expect this)
 sh = np.array([-(V[:, 0].min() + V[:, 0].max()) / 2, -V[:, 1].min(), -(V[:, 2].min() + V[:, 2].max()) / 2]); V = V + sh
 rep['recentred_by_m'] = [round(float(x), 3) for x in sh]
+BUDGET = int(opt('budget', '200000'))  # Perceptifx PFX-M01: whole model (body + eyeballs) within 200,000 triangles
+eye_tris = 2 * 2 * 48 * 32 if balls else 0
+if len(F) + eye_tris > BUDGET:
+    n0 = len(F); V, F, UV = trim_to(V, F, UV, BUDGET - eye_tris); rep['trimmed_faces'] = n0 - len(F)
 fm = trimesh.Trimesh(V, F, process=False); Nv = fm.vertex_normals
 parts = [{'name': 'body', 'P': V, 'F': F, 'N': Nv, 'UV': np.c_[UV[:, 0], 1 - UV[:, 1]], 'tex': out_tex, 'rough': .85, 'metal': 0.0}]
 if balls:  # eyeballs: UV sphere around the look axis; v = angle from the axis / pi -> pupil, amber iris, dark rim
@@ -159,7 +213,8 @@ if balls:  # eyeballs: UV sphere around the look axis; v = angle from the axis /
     q = [(i * (nu + 1) + j, (i + 1) * (nu + 1) + j, (i + 1) * (nu + 1) + j + 1, i * (nu + 1) + j + 1) for i in range(nv) for j in range(nu)]
     fs = np.array([(a, b, c) for a, b, c, _ in q] + [(a, c, d) for a, _, c, d in q])
     a = np.linspace(0, 180, 256)[:, None]  # degrees from the look axis, one row per image line
-    t = np.clip((a - 11) / 19, 0, 1); col = np.array([.62, .42, .12]) * (1 - t) + np.array([.30, .17, .05]) * t  # amber iris, darker out
+    IRIS = {'amber': ([.62, .42, .12], [.30, .17, .05]), 'dark': ([.20, .12, .06], [.07, .045, .025])}[opt('iris', 'amber')]  # deer, bears: dark brown
+    t = np.clip((a - 11) / 19, 0, 1); col = np.array(IRIS[0]) * (1 - t) + np.array(IRIS[1]) * t  # iris, darker out
     col = np.where(a < 11, np.array([.02, .015, .01]), col)  # pupil
     col = np.where((a >= 30) & (a < 36), np.array([.05, .035, .02]), col)  # dark iris rim
     col = np.where(a >= 36, np.array([.10, .07, .04]), col)  # rest of the ball (mostly inside the socket)

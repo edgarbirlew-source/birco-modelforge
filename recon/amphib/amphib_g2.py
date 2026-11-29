@@ -36,7 +36,7 @@ n_ = lambda k, lo=4: max(lo, int(round(k * Q)))
 # unpainted spots and thin gaps, and wants a dense paint mesh, so the game file paints the small inserts in body colour, leaves out the
 # panel-gap lines and thin light bars (a pixel or two at race distance) and builds the painted panels at a finer pitch.
 GAME = '--game' in ARGS
-PD = 1.8 if GAME else 1.0
+PD = 1.0 if GAME else 1.0   # game: stations about 4 cm apart, matching the flank rows (1.8 made tall slivers that streaked)
 GAME_PART = {'cockpit_coaming': 'paint_body', 'stern_pole': None, 'lamp_stern': None, 'lamp_head_bezel': 'paint_body', 'lamp_tail_bezel': 'paint_livery_yellow', 'panel_gaps': None, 'door_handles': None, 'wipers': None, 'mirror_glass': None, 'lamp_drl': None, 'lamp_tail_bar': None, 'exhaust_cleats': None, 'intake_wells': None, 'intake_slats': None, 'deck_louvres': None}
 
 G.reset(); SC = G.SC
@@ -113,6 +113,10 @@ def hull_ring(y):
         right = right[:-2] + [(xe * u, ze + CROWN * (1 - u * u) ** 1.145) for u in (0.86, 0.73, 0.60, 0.48, 0.37, 0.27, 0.18, 0.09)]
     zz = np.maximum.accumulate([p[1] for p in right[:8]])          # never fold: z rises from keel to strake
     right = [(p[0], float(z)) for p, z in zip(right[:8], zz)] + right[8:]
+    if GAME:   # game file: extra rows up the flank and the lower side (about 4 cm apart), so the tall thin side strips do not shade as vertical streaks (release review 2026-11-29)
+        def fill(a, b, k):   # same point count at every station (the loft needs it)
+            return [(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t) for t in np.linspace(0, 1, k + 1)[1:-1]]
+        right = right[:4] + fill(right[3], right[4], 5) + right[4:8] + fill(right[7], right[8], 7) + right[8:]
     loop = right + [(0.0, ze + CROWN)] + [(-x, z) for x, z in right[::-1][:-1]]
     return np.array([(x, y, z) for x, z in loop])
 
@@ -179,13 +183,13 @@ def tunnels():
 def windscreen():
     """wrap-round speedboat windscreen: raked glass band on a chrome frame"""
     ys_c, rake = 0.62, 0.55
-    a = np.linspace(-1, 1, n_(18, 10)); base = []
+    a = np.linspace(-1, 1, 49 if GAME else n_(18, 10)); base = []   # game: fine columns through the wrap-round corners (18 read as faceted foil)
     for u in a:
         x = u * 0.82; y = ys_c - 0.30 * (abs(u) ** 2.2)
         base.append((x, y, deck_z(x, y) + 0.01))
     base = np.array(base); h = 0.42
     top = base + [0, -h * rake, h]; top[:, 0] *= 0.94
-    Gd = np.stack([base, (base + top) / 2, top]); nr = np.zeros_like(Gd); nr[..., 1] = 1
+    Gd = np.stack([base + (top - base) * t for t in np.linspace(0, 1, 5 if GAME else 3)]); nr = np.zeros_like(Gd); nr[..., 1] = 1
     glass = patch(Gd, 0.008, nr)
     frame = merge(K.tube(top + [0, 0, 0.012], 0.014, 6, step=0.1), K.tube(base + [0, 0.0, 0.004], 0.016, 6, step=0.1),
                   K.tube([base[0], top[0]], 0.014, 6), K.tube([base[-1], top[-1]], 0.014, 6))

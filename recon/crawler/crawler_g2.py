@@ -109,7 +109,7 @@ def shelves():
     return merge(*sh), merge(*fl)
 
 
-def bow(p0, p1, out, sag, n=5):
+def bow(p0, p1, out, sag, n=5):   # 5 points (13 made every face count as flat-shaded in the game QC; the 'hammered' tub side in the review is the tyre lugs' game shadow)
     """points from p0 to p1 (2-D) bowed outward by sag in the middle (a sine arch); the half-arch from an edge to the
     centre line when p1 sits on x = 0, so the mirrored section stays smooth across the middle"""
     p0, p1, out = np.asarray(p0, float), np.asarray(p1, float), np.asarray(out, float)
@@ -147,8 +147,8 @@ def cab_y_at(z):
 def glazing():
     """glass panes laid 6 mm proud of the cab with black frames: split windscreen, two side windows a side, rear window"""
     gl, fr = [], []
-    def pane(corners, n_out):
-        c = np.asarray(corners, float); n = np.asarray(n_out, float); n /= np.linalg.norm(n)
+    def pane(corners, n_out, lift=0.0):
+        c = np.asarray(corners, float); n = np.asarray(n_out, float); n /= np.linalg.norm(n); c = c + n * lift
         us = np.linspace(0, 1, 5)[:, None, None]; vs = np.linspace(0, 1, 3)[None, :, None]      # 5 x 3 grid: no long thin rim triangles
         Gd = (1 - us) * ((1 - vs) * c[0] + vs * c[3]) + us * ((1 - vs) * c[1] + vs * c[2]) + n * 0.006
         nr = np.broadcast_to(n, Gd.shape).copy()
@@ -167,7 +167,7 @@ def glazing():
             yb2 = min(yb, cab_y_at(z1) - 0.08)
             c = [(xa, ya, z0), (xa, yb, z0), (xb, yb2, z1), (xb, ya, z1)]
             if sx < 0: c = c[::-1]
-            pane(c, (sx, 0, 0.05))
+            pane(c, (sx, 0, 0.05), 0.016 if GAME else 0.0)   # game: clear of the 12 mm side crown (the glass was buried and the windows read as paint)
     z0, z1 = ZT + 0.30, CAB_Z1 - 0.14
     pane([(0.7, CAB_Y0, z0), (-0.7, CAB_Y0, z0), (-0.7, CAB_Y0, z1), (0.7, CAB_Y0, z1)], (0, -1, 0))
     return merge(*gl), merge(*fr)
@@ -307,7 +307,7 @@ def cab_vents():
 def mirrors_wipers():
     body, glass, wip = [], [], []
     for sx in (-1, 1):
-        a = (sx * 1.00, 0.80, ZT + 0.45); b = (sx * 1.22, 0.86, ZT + 0.55)
+        a = (sx * 0.99, cab_y_at(ZT + 0.45) - 0.01, ZT + 0.45); b = (sx * 1.22, 0.86, ZT + 0.55)   # arm starts at the cab's front corner (it began 8 cm ahead of the raked screen and floated)
         body.append(K.tube([a, b], 0.014, 6, step=0.05))
         c = np.array([sx * 1.28, 0.86, ZT + 0.62])
         body.append(K.lbox(c, (0.12, 0.06, 0.24), 0.02)); glass.append(K.lbox(c + [0, -0.032, 0], (0.10, 0.004, 0.21), 0.002))
