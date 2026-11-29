@@ -1637,6 +1637,51 @@
    "from": "Models",
    "why": "Replaced by gt3rs_v7 on 2026-11-29 after the 3-API review (Claude 4, Gemini 3, OpenAI 6: flat roof into a long deck, faint light bar, chrome lamp bowls, loose exhausts). Kept for rollback.",
    "glb": "/models/data/gt3rs_v6.glb"
+  },
+  {
+   "id": "cr2_trex_v2",
+   "title": "T-rex (realistic) (v2)",
+   "note": "Realistic Tyrannosaurus rex for the Dinosaur Jungle maps, replacing the kit-built T-rex. 12.3 m long: deep skull with brow ridges, glossy amber eyeballs, small two-fingered arms, heavy legs with three-toed clawed feet, long tail. Working mouth: rows of sharp teeth in both jaws, tongue, dark lip skin at the corners, dark inside sealed to the lips; the jaw opens on its own bone. Two-legged rig with Idle, Walk, Run, Sit, Lay, Eat, Browse and Roar.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_trex_v3 on 2026-11-29: skin detail layer (scales and wrinkles) added. Kept for rollback.",
+   "glb": "/models/data/cr2_trex_v2.glb"
+  },
+  {
+   "id": "cr2_utahraptor_v2",
+   "title": "Utahraptor (realistic) (v2)",
+   "note": "Realistic Utahraptor for the jungle maps, replacing the kit-built raptor. 4.9 m long: long low head, glossy eyeballs, grasping clawed arms, long stiff tail, sickle-clawed feet. Working mouth: rows of sharp teeth, tongue, folded skin webbing at the corners, dark inside sealed to the lips; the jaw opens on its own bone. Two-legged rig with Idle, Walk, Run, Sit, Lay, Eat, Browse and Roar.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_utahraptor_v3 on 2026-11-29: skin detail layer (scales and wrinkles) added. Kept for rollback.",
+   "glb": "/models/data/cr2_utahraptor_v2.glb"
+  },
+  {
+   "id": "cr2_brachiosaurus_v5",
+   "title": "Brachiosaurus (realistic) (v5)",
+   "note": "Realistic Brachiosaurus, replacing the cartoon Long-neck. 22 m long with the long upright neck, small head with the raised nose crest, deep chest, longer front legs than back legs, pillar feet and olive hide. Fixes from Edgar's 22:31 review: the floating tail piece is gone, the bare paint patches are refilled, and eyes are added. Edgar 23:26: eyes needed to be better, so they are now real glossy eyeballs (amber iris, black pupil, highlight) set in sockets with raised lids. Rigged with Idle, Walk, Run, Sit and Lay. v2 has a working mouth: the jaw opens on its own bone, with a dark red palate, tongue, throat, cheeks and small peg teeth at the front. New moves: Browse (neck stretches up into the treetops, bites, pulls and chews), Eat (head down, bites and chews) and Roar. The mouth stays shut at rest. Mouth v4 and nostrils (Edgar 2026-11-29 05:07Z \"no nostrils\"): two nostrils (moved in v5, below); peg teeth, tongue, darker inside and skin at the corners. v5 (Edgar 2026-11-29 14:00Z: \"they need to go on the end of his snout\"): the two nostrils now sit on the front of the snout tip, close to the middle, instead of on top of the head.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_brachiosaurus_v6 on 2026-11-29: skin detail layer (scales and wrinkles) added. Kept for rollback.",
+   "glb": "/models/data/cr2_brachiosaurus_v5.glb"
+  },
+  {
+   "id": "cr2_triceratops_v4",
+   "title": "Triceratops (realistic) (v4)",
+   "note": "Realistic Triceratops for the jungle maps, replacing the cartoon Three-horn. 8.5 m long, 4.7 m to the tips of the brow horns: two long brow horns, short nose horn, scalloped frill, parrot beak, wrinkled grey-brown hide, heavy legs with blunt toes. Eyes added in the finishing pass. Rigged with Idle, Walk, Run, Sit and Lay. Now with a working mouth: the beak opens, with a tongue, throat and cheeks inside. New moves Eat, Browse (reach up and bite) and Roar. The mouth stays shut at rest. Mouth v4 (Edgar 2026-11-29 05:07Z \"holes need to be filled ... needs teeth or something. Tongue\"): the front of the beak stays whole when the mouth opens (the line now runs under the beak), horn-coloured beak inside, rows of cheek teeth, a tongue and skin-coloured mouth corners.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_triceratops_v5 on 2026-11-29: skin detail layer (scales and wrinkles) added. Kept for rollback.",
+   "glb": "/models/data/cr2_triceratops_v4.glb"
+  },
+  {
+   "id": "cr2_pteranodon_v4",
+   "title": "Pteranodon (realistic) (v4)",
+   "note": "Realistic Pteranodon for the dinosaur and jungle maps, v3: long wings that narrow to sharp swept-back tips (v2 ended in round paddles), with the full colour and skin pass from v2. Seabird-style colouring: dark slate-brown back, cream belly and throat; dark charcoal-brown wings with paler undersides, a darker trailing edge, fine fibres running out along the span and branching blood vessels; a crest going from grey to deep red and orange with dark bands; an ivory beak with a grey-black tip; dark scaly legs and feet. Skin grain, scales and membrane wrinkles are in a normal map so they catch the light. 7 m wingspan, rigged with Idle, Walk, Flap and Glide. Now with a working mouth: the long beak opens (toothless, as in the fossils), with a tongue and throat. New moves Eat, Browse (reach up and bite) and Roar; the jaw also moves a little with each breath in Idle.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_pteranodon_v5 on 2026-11-29: skin detail layer (scales and wrinkles) added. Kept for rollback.",
+   "glb": "/models/data/cr2_pteranodon_v4.glb"
   }
  ]
 }
