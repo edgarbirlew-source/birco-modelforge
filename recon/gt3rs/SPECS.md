@@ -61,3 +61,20 @@ bumper ends and the ground; the profile was traced from it with the wheel centre
 - v4 (2026-11-29): bigger upright oval lamps (0.30 x 0.26 m), taller blunter nose, wing chord 0.42 m. v3 archived.
   Edgar 2026-11-29: hand-building won't get the details; next step is a body from his photos (Hunyuan3D jobs
   gt3rs_w34_hy2 and gt3rs_sides_hy2mv on mf-gen-jobs) with these parts fitted on top.
+- v5 (2026-11-29): body from Edgar's photo. Hunyuan3D-2 turbo on the white front 3/4 photo (job gt3rs_w34_hy2, free CPU
+  runner, 2.5 h), then `photo_build.py mesh.glb gt3rs_v4.glb out.glb`: axes into the builder frame, scaled to the data sheet
+  (4.572 x 2.027 with mirrors x 1.292 m), tyre contact patches stretched onto the published axles, light Taubin smoothing,
+  blob wheels cut out. Faces are labelled by zone (paint, black lower front/rear and sills, glass above the belt line, the
+  dark recess under the ducktail with the red light bar in it). Kit parts on top: wheels and calipers, swan-neck wing,
+  diffuser, exhausts, and the oval head lamps with four-point lights moved onto the photo fenders by a per-side plane fit.
+  Game copy `dec.py out.glb game.glb 0.38` (94,737 tris), master at 0.6. All gates PASS. v4 archived.
+  Known gaps: soft surfaces from the photo mesh, no fender-top vents or rear quarter intakes yet, side window frames not black.
+- v5 review: Claude 3, Gemini 2, OpenAI 5 (lumpy photo-scan surface, ragged zone edges); proportions judged right.
+- v6 (2026-11-29, Edgar chose "crisp body fitted to photo shape"): the hand-built body's ZT, HW, FB, HC and gh_inset refitted to
+  sections of the v5 photo body (rounder nose in plan, nose and lid ~10 cm higher, windscreen foot at 0.95, wider cabin, roof
+  sloping from the B-pillar to the tail, lower rear hips). Side outline now follows Edgar's side photo. All gates PASS, 98,123
+  tris. v5 archived.
+- v6 review: Claude 4, Gemini 3, OpenAI 6 (flat roof into a long deck, faint red-on-red light bar, chrome lamp bowls, loose exhausts).
+- v7 (2026-11-29): side glass tapers up to the rear (`dlo_kick`, glass to -1.26), light bar one piece across the car as a dark
+  band with a red line (`mirror=False`, `strips`, `kit_mat`), satin black head lamp rings, exhausts at z 0.40 in the black
+  rear panel, diffuser flush at z 0.162 with fins hanging below (`fins_down`), ducktail hx 0.66. All gates PASS, 98,433 tris.

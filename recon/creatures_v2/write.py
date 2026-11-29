@@ -1,6 +1,6 @@
 import json,struct,io,numpy as np
 def write_glb(path,meshes,root=None,extras=None):
-    """meshes: list of dict(name, P, F, N, UV=None, tex=PIL|None, color=(r,g,b,a), rough, metal, normal_tex=None, attrs={"_NAME": float array}, double=False). root: dict for a parent node (scale/translation). extras: dict stored as the file's extras (e.g. the mouth hinge for Rig it)."""
+    """meshes: list of dict(name, P, F, N, UV=None, tex=PIL|None, color=(r,g,b,a), rough, metal, normal_tex=None, attrs={"_NAME": float array}, double=False, spec=None). root: dict for a parent node (scale/translation). extras: dict stored as the file's extras (e.g. the mouth hinge for Rig it)."""
     bin_=bytearray(); bvs=[]; accs=[]; j={'asset':{'version':'2.0','generator':'BIRCO ModelForge elk_fix'},'scene':0,'scenes':[{'nodes':[]}],'nodes':[],'meshes':[],'materials':[],'accessors':accs,'bufferViews':bvs,'images':[],'textures':[],'samplers':[{'magFilter':9729,'minFilter':9987,'wrapS':33071,'wrapT':33071}]}
     def add(data,target=None):
         while len(bin_)%4: bin_.append(0)
@@ -24,6 +24,8 @@ def write_glb(path,meshes,root=None,extras=None):
             if m.get('tex') is not None: mat['pbrMetallicRoughness']['baseColorTexture']={'index':img(m['tex'])}
             if m.get('mr_tex') is not None: mat['pbrMetallicRoughness']['metallicRoughnessTexture']={'index':img(m['mr_tex'])}; mat['pbrMetallicRoughness']['roughnessFactor']=1.0
             if m.get('normal_tex') is not None: mat['normalTexture']={'index':img(m['normal_tex'],'JPEG'),'scale':m.get('normal_scale',1.0)}
+        if m.get('spec') is not None:   # KHR_materials_specular: 0 = no shine at all (inside of a mouth stays dark under bright light)
+            mat['extensions']={'KHR_materials_specular':{'specularFactor':float(m['spec'])}}; j.setdefault('extensionsUsed',[]).append('KHR_materials_specular') if 'KHR_materials_specular' not in j.get('extensionsUsed',[]) else None
         j['materials'].append(mat)
         ind=acc(m['F'].astype(np.uint32).ravel(),5125,'SCALAR',34963)
         j['meshes'].append({'name':m['name'],'primitives':[{'attributes':at,'indices':ind,'material':len(j['materials'])-1}]})

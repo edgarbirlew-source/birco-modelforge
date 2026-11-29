@@ -37,6 +37,8 @@ canvas.track{width:100%;height:120px;display:block;border:1px solid var(--line);
 <h2>Make a car sound</h2>
 <label class="pick">Choose a video or sound clip<small>Phone video is fine. The sound is processed on this phone or computer; the video itself is not uploaded.</small><input id="file" type="file" accept="video/*,audio/*,.mp4,.mov,.m4a,.mp3,.wav,.aac,.ogg,.webm" hidden></label>
 <div id="chosen" class="small" style="margin-top:6px"></div>
+<div class="small" style="margin-top:8px">Or bring a clip from your <b>Audio.com</b> library: <span id="acState">checking…</span></div>
+<div id="acList" class="small"></div>
 <div class="two">
   <div><label class="lbl" for="title">Car</label><input id="title" type="text" placeholder="e.g. 1963 Mercury Comet"></div>
   <div><label class="lbl" for="cyl">Engine</label><select id="cyl"><option value="8" selected>V8</option><option value="6">6 cylinder</option><option value="4">4 cylinder</option><option value="2">V-twin (bike)</option><option value="1">Single (bike)</option></select></div>
@@ -76,21 +78,50 @@ const toBuf = (y, sr) => { const b = audio().createBuffer(1, y.length, sr); b.co
 
 // models to attach to: the library list (the same one the Models page shows)
 fetch('/models/library.json').then(r => r.json()).then(j => { for (const m of j.models || []) $('model').insertAdjacentHTML('beforeend', `<option value="${esc(m.id)}">${esc(m.title)}</option>`); }).catch(() => {});
-$('file').onchange = () => { const f = $('file').files[0]; $('chosen').textContent = f ? `${f.name} (${(f.size / 1048576).toFixed(1)} MB)` : ''; $('make').disabled = !f; if (f && !$('title').value) $('title').value = f.name.replace(/\.[^.]+$/, ''); };
+$('file').onchange = () => { fromAudiocom = null; const f = $('file').files[0]; $('chosen').textContent = f ? `${f.name} (${(f.size / 1048576).toFixed(1)} MB)` : ''; $('make').disabled = !f; if (f && !$('title').value) $('title').value = f.name.replace(/\.[^.]+$/, ''); };
 $('model').onchange = () => { const o = $('model').selectedOptions[0]; if ($('model').value && !$('title').value) $('title').value = o.textContent; };
 
+let fromAudiocom = null; // { bytes, name, size } when the clip came from Audio.com instead of a file
 $('make').onclick = async () => {
-  const f = $('file').files[0]; if (!f) return; $('make').disabled = true; $('msg').className = ''; $('msg').textContent = 'Reading the sound…';
+  const f = $('file').files[0]; if (!f && !fromAudiocom) return; $('make').disabled = true; $('msg').className = ''; $('msg').textContent = 'Reading the sound…';
   try {
-    const bytes = await f.arrayBuffer(), c = audio(); let ab;
+    const src = f ? { bytes: await f.arrayBuffer(), name: f.name, size: f.size } : fromAudiocom;
+    const bytes = src.bytes, c = audio(); let ab;
     try { ab = await c.decodeAudioData(bytes.slice(0)); } catch (e) { throw new Error('This browser could not read the sound in that file. Try a different clip, or send it from a computer.'); }
     if (ab.duration < 3) throw new Error('That clip is under 3 seconds. Record at least 15 seconds of idle.');
     $('msg').textContent = 'Finding the idle and the revs…'; await new Promise(r => setTimeout(r, 30));
     const ch = []; for (let i = 0; i < ab.numberOfChannels; i++) ch.push(ab.getChannelData(i));
-    clip = { mono: toMono(ch), sr: ab.sampleRate, name: f.name, bytes: f.size }; build(null); $('msg').textContent = ''; $('listen').disabled = false;
+    clip = { mono: toMono(ch), sr: ab.sampleRate, name: src.name, bytes: src.size }; build(null); $('msg').textContent = ''; $('listen').disabled = false;
   } catch (e) { $('msg').className = 'bad'; $('msg').textContent = e.message; }
   $('make').disabled = false;
 };
+
+// Audio.com: sign in once (the server keeps the token), list the owner's audio, pull one clip in as if it were a file
+async function audiocom() {
+  const st = await fetch('/api/audiocom/status', { credentials: 'same-origin' }).then(r => r.json()).catch(() => null);
+  const q = new URLSearchParams(location.search).get('audiocom');
+  const note = { connected: 'Connected.', declined: 'Sign-in was cancelled.', expired: 'That sign-in took too long. Try again.' }[q] || '';
+  if (!st) { $('acState').textContent = 'not available right now.'; return; }
+  if (!st.connected) { $('acState').innerHTML = (note ? esc(note) + ' ' : '') + '<a href="/api/audiocom/connect">Connect Audio.com</a>'; return; }
+  $('acState').innerHTML = esc(note) + ' <button id="acShow">Show my audio</button> <button id="acOff">Disconnect</button>';
+  $('acOff').onclick = async () => { await fetch('/api/audiocom/disconnect', { method: 'POST', headers: { 'X-MF': '1' }, credentials: 'same-origin' }); audiocom(); $('acList').textContent = ''; };
+  $('acShow').onclick = async () => {
+    $('acList').textContent = 'Loading your audio…';
+    const r = await fetch('/api/audiocom/list', { credentials: 'same-origin' }); const j = await r.json().catch(() => ({}));
+    if (!r.ok) { $('acList').textContent = j.error || 'Could not list your audio.'; return; }
+    if (!j.items.length) { $('acList').textContent = 'No audio on your Audio.com account yet.'; return; }
+    $('acList').innerHTML = '<ul class="notes">' + j.items.map(a => `<li>${esc(a.title)} <span class="small">${a.seconds ? a.seconds + ' s' : ''} ${esc(a.category)}</span> ${a.ready ? `<button data-ac="${esc(a.id)}" data-t="${esc(a.title)}">Use</button>` : '<span class="small">(still processing)</span>'}</li>`).join('') + '</ul>';
+    for (const b of $('acList').querySelectorAll('button[data-ac]')) b.onclick = async () => {
+      b.disabled = true; $('chosen').textContent = 'Downloading ' + b.dataset.t + ' from Audio.com…';
+      const r = await fetch('/api/audiocom/audio?id=' + encodeURIComponent(b.dataset.ac), { credentials: 'same-origin' });
+      if (!r.ok) { const e = await r.json().catch(() => ({})); $('chosen').textContent = e.error || 'Could not download it.'; b.disabled = false; return; }
+      const bytes = await r.arrayBuffer(); $('file').value = ''; fromAudiocom = { bytes, name: b.dataset.t, size: bytes.byteLength };
+      $('chosen').textContent = `${b.dataset.t} from Audio.com (${(bytes.byteLength / 1048576).toFixed(1)} MB)`; if (!$('title').value) $('title').value = b.dataset.t;
+      $('make').disabled = false; b.disabled = false; $('make').click();
+    };
+  };
+}
+audiocom();
 
 function build(hints) {
   const cyl = +$('cyl').value, title = $('title').value.trim() || clip.name;
