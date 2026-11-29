@@ -1,0 +1,97 @@
+{
+ "id": "ccc_trackgt",
+ "title": "Track Pony GT",
+ "at": "2026-11-29T06:28:56.621Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A modern muscle-track coupe in the Mustang GTD mould, with a white/pale-silver body, bronze five-spoke rims, honeycomb grille, swan-neck wing and diffuser, matching the brief well overall but with some soft, lumpy surfacing left at the corners.",
+   "problems": [
+    {
+     "part": "Rear quarters / tail corners",
+     "problem": "In the rear and rear three-quarter views the rounded tail corners still show wavy, dented shading where the flares meet the tail panel, especially beside the tail lamps and above the exhaust corners. It reads as lumpy rather than one crisp blended surface.",
+     "severity": "major"
+    },
+    {
+     "part": "Front fender-to-headlamp corners",
+     "problem": "In the front close-up the fender tops bulge unevenly around the outer headlamp corners, with a pinched, wavy highlight on the right side. The nose-to-fender transition still looks soft and uneven.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing",
+     "problem": "In the top view the wing blade sits at or slightly behind the rear edge of the deck, not visibly further forward. In profile it reads as a small blade on a tall single post, which looks fragile and does not match the brief's 'further forward and lower'.",
+     "severity": "minor"
+    },
+    {
+     "part": "Body sides",
+     "problem": "The profile is very slab-sided, and the door and lower body show flat, unshaped reflections. The rear quarter slot reads as a thin dark crease rather than a defined vent.",
+     "severity": "minor"
+    },
+    {
+     "part": "Licence plates",
+     "problem": "The rear plate is a blank bright white rectangle that looks like a placeholder.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tyres",
+     "problem": "The tyres read light grey rather than rubber black next to the bronze rims. This slightly weakens the wheel read.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The car reads clearly as a GTD-style track pony, and the grille, lamps, diffuser, exhausts and bronze wheels all land well. The tail corners and the front fender corners still have visibly wavy surfacing, which is the main thing to fix. The wing position also does not yet match the 'further forward and lower' brief."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "2025 Ford Mustang GTD-inspired widebody track car",
+   "problems": [
+    {
+     "part": "wheels / tyres",
+     "problem": "The outer tyre profile is noticeably faceted with visible polygonal stepping along the circumference in the side profile view.",
+     "severity": "major"
+    },
+    {
+     "part": "front nose / hood overhang",
+     "problem": "The leading edge of the hood creates an awkward, hollow undercut above the upper grille opening, leaving an unfinished gap between the hood and bumper fascia.",
+     "severity": "minor"
+    },
+    {
+     "part": "side door / rocker panel",
+     "problem": "The vertical door shut line cuts abruptly through the rocker sill with an unnatural black line/gap that looks like disconnected geometry.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear bumper / diffuser cutouts",
+     "problem": "Uneven pinching and lumpy surface shading are visible around the lower rear bumper corners and the exhaust/diffuser cutouts.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear licence plate",
+     "problem": "The licence plate area is a completely untextured, stark white blank rectangle.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The aggressive GTD styling, vents, and aero elements capture the intended track pony concept well, but low-segment tyre faceting and pinching around the nose and rear fascia need cleanup before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, modern muscle car with a clear resemblance to a 2025 Mustang GTD, featuring crisp edges, clean window outlines, and polished details.",
+   "problems": [],
+   "summary": "This model is clean, polished, and matches the intended design closely. The body lines are crisp, the glass and trim are well-aligned, and all major features are present and well-executed. The wheels, lights, and vents are all in the correct places and proportions, and there are no visible mesh or texture defects. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_trackgt_mf16.jpg",
+  "ccc_trackgt_mf16_views.jpg"
+ ]
+}
