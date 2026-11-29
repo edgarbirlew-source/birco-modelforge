@@ -1,0 +1,58 @@
+{
+ "id": "ccc_groovy_van",
+ "title": "Groovy Van v3",
+ "at": "2026-11-29T01:12:56.458Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A cartoon 60s Chevy/Econoline-style hippie van with a teal lower body, green upper body, orange stripe and flower decals, very close to the intended Groovy Van design, but the rear panel renders the wrong colour in-game.",
+   "problems": [
+    {
+     "part": "Rear face / twin rear doors",
+     "problem": "In the in-game rear 3/4 shot the whole rear face (doors and upper panel) renders flat navy blue. The studio render shows it teal below and green above like the rest of the body. The rear faces look assigned to the wrong material or paint-shop slot, so the back of the van does not match the body.",
+     "severity": "major"
+    },
+    {
+     "part": "Belt crease at the A-pillar / cab door, both sides",
+     "problem": "Where the green upper paint meets the teal just behind the front wheel arch and below the mirror, jagged green streaks bleed into the teal and the orange stripe tapers raggedly. This is clearly visible in the in-game front and side shots and looks like texture bleed, not a hard crease.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front wheel arch",
+     "problem": "The front wheel sits noticeably lower in its arch than the rear wheel does in its own. This leaves a large black gap above the front tyre in the side views, so the wheels look inconsistently placed.",
+     "severity": "minor"
+    },
+    {
+     "part": "Curb-side cargo door",
+     "problem": "A horizontal panel line runs from the lower handle across the door and cuts through a flower decal. It reads like a drawer seam and makes the door outline look busy rather than a clean single door.",
+     "severity": "minor"
+    },
+    {
+     "part": "Windscreen / see-through cab",
+     "problem": "In-game, the windscreen and cab side glass read as opaque reflective blue. The seats and dash that are visible in the studio render can barely be seen, so the see-through cab feature is mostly lost.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The van is charming and well built, with good proportions, a solid chrome trim set, a clean roof rack, ladder and whitewalls, and it reads clearly as the Groovy Van. In the game, though, the whole rear face renders navy blue instead of the teal/green paint, which looks like a wrong material or paint-slot assignment and must be fixed. While fixing that, clean up the green paint bleed at the A-pillar and even out the front wheel's position in its arch."
+  },
+  {
+   "by": "Gemini",
+   "error": "HTTP 404"
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429"
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_groovy_van_v3.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

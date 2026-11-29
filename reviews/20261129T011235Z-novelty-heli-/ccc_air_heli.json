@@ -1,0 +1,56 @@
+{
+ "id": "ccc_air_heli",
+ "title": "Gunship Helicopter v3",
+ "at": "2026-11-29T01:14:05.867Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "An olive-green attack helicopter with tandem cockpits, stub-wing rocket pods, a chin gun, skids and a four-blade rotor; the v3 master largely matches the brief, but the game copy that will actually ship looks noticeably plainer than a 'v3 minus rivet heads' copy should.",
+   "problems": [
+    {
+     "part": "Game copy canopy",
+     "problem": "In all four game-copy views the canopy reads as opaque dark glossy segments. No seats, headrests or lit instrument screens show through it, unlike the see-through canopy with visible crew stations in the v3 render. The brief says only rivet heads were removed, so the shipping model visibly loses the",
+     "severity": "major"
+    },
+    {
+     "part": "Game copy nose and chin",
+     "problem": "The chin gun with its cooling shroud and the wire-strike cutters are hard to make out or missing in the game-copy side and perspective views. The nose ends in a small cone and stub, while the v3 render shows a clear forward-pointing gun.",
+     "severity": "major"
+    },
+    {
+     "part": "Main rotor blade tips",
+     "problem": "The brief asks for white blade tips, but the blades are uniform grey to the ends in both the v3 render and the game copy.",
+     "severity": "minor"
+    },
+    {
+     "part": "Game copy paint",
+     "problem": "The top view shows camouflage patches that do not appear on the v3 master, which is a more uniform olive. The paint should be consistent between the two versions.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail rotor",
+     "problem": "The tail rotor is very small and thin next to the fin and barely reads from the side or rear in either version. The hub, pitch links and gearbox fairing are not legible.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The v3 master looks convincing: there are no floating parts, the skids sit on the ground, the colours are right and the cockpit interior shows through the canopy. However, the lighter game copy that will actually fly looks much plainer than described. Its canopy is opaque with no visible cockpit, and the chin gun and cutters are hard to see. Re-export the game copy so it matches v3 apart from the rivet heads, and add the white rotor-blade tips before release."
+  },
+  {
+   "by": "Gemini",
+   "error": "HTTP 404"
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429"
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_air_heli_v3.jpg",
+  "extra game_copy_4views.jpg"
+ ]
+}

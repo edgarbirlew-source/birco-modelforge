@@ -1,0 +1,68 @@
+{
+ "id": "ccc_shaggy_dog",
+ "title": "Shaggy Dog Van v3",
+ "at": "2026-11-29T01:13:12.937Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A cartoon Econoline-style van with a dog nose, tongue, ears and tail that reads as the shaggy dog van, but its coat looks like spiky brown shingles or pine-cone scales over bare orange paint rather than shag carpet.",
+   "problems": [
+    {
+     "part": "Fur locks (whole body)",
+     "problem": "In game the locks render as flat, hard-edged diamond cards with dark outlines and pointed tips. They look like faceted shards or scales hanging off the van, not soft shag carpet.",
+     "severity": "major"
+    },
+    {
+     "part": "Fur coverage, lower sides, wheel arches and front fascia",
+     "problem": "The coat is patchy and leaves large areas of bare orange paint. The lower door and rocker panels, the area round both wheel arches, the front corners and between the headlamps are all bare, so the van looks half-dressed rather than fully carpeted.",
+     "severity": "major"
+    },
+    {
+     "part": "Ears",
+     "problem": "The ears are flat, rigid brown slabs standing beside the windscreen pillars. They read as open panels or doors, not floppy dog ears, and the ear tufts are just a few sparse spike cards stuck on the flat surface.",
+     "severity": "major"
+    },
+    {
+     "part": "Roof edge fringe",
+     "problem": "The fur along the roof perimeter sticks out horizontally as a thin, flat thatch overhang that shows clearly against the sky in side and rear views.",
+     "severity": "minor"
+    },
+    {
+     "part": "Fur colour",
+     "problem": "The 'three tan tones' read in game as fairly dark brown, with heavy dark edges against the bright orange paint. The coat looks muddy rather than a clean tan shag.",
+     "severity": "minor"
+    },
+    {
+     "part": "Nose",
+     "problem": "The nostrils are hard to read. The nose still looks like a mostly uniform black blob from the front three-quarter view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear",
+     "problem": "The rear doors have only scattered fur, and the bare painted area round the tail lamps and plate looks unfinished.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The van body, wheels, glass, lamps, chrome handles, nose, tongue and tail are all in place and fit well. The fur is the problem: it looks like spiky brown scales, leaves big bare paint patches on the lower body and front, and the ears are flat slabs. Thicken and soften the coat, cover the bare areas, and give the ears a floppy shape before release."
+  },
+  {
+   "by": "Gemini",
+   "error": "HTTP 404"
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429"
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_shaggy_dog_v3.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

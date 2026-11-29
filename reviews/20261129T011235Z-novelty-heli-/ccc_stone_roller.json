@@ -1,0 +1,48 @@
+{
+ "id": "ccc_stone_roller",
+ "title": "Stone Age Roller v3",
+ "at": "2026-11-29T01:13:45.897Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "It reads clearly as a Flintstones-style log-and-stone roller car with a scalloped hide canopy, and it matches the brief well: log chassis with rope lashings, plank floor, stone bench, branch steering column with a stone ring, a small front roller and a big rear roller.",
+   "problems": [
+    {
+     "part": "Front and rear stone rollers",
+     "problem": "The roller outlines are visibly polygonal, especially in the side render and the in-game side view. Their edges show distinct flat segments rather than a round silhouette.",
+     "severity": "minor"
+    },
+    {
+     "part": "Stone bench and seat back (in game)",
+     "problem": "Under in-game lighting the stone reads almost black, with streaky dark texturing. The seat back becomes a flat dark slab and the stone looks muddy compared with the grey in the studio render.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear roller under the bench",
+     "problem": "The stone housing around the big rear roller merges into the bench as one dark mass. From the rear 3/4 view it is hard to tell the bench from the roller.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The v3 canopy now hangs smoothly with clean scallops, and the log chassis, lashings, planks, poles and steering column are all well attached, with no floating parts or gaps. The rollers sit on the ground and are centred under the logs. The remaining issues are cosmetic: the roller outlines are slightly polygonal and the stone reads quite dark in game, so it can ship, but lightening the stone colour would help it read better."
+  },
+  {
+   "by": "Gemini",
+   "error": "HTTP 404"
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429"
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_stone_roller_v3.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

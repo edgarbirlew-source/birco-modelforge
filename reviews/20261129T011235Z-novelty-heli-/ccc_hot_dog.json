@@ -1,0 +1,48 @@
+{
+ "id": "ccc_hot_dog",
+ "title": "Hot Dog Car v3",
+ "at": "2026-11-29T01:13:27.727Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A clean, glossy cartoon Wienermobile-style promo car, with a glazed red sausage sitting in a golden bun body on a retro chassis; it matches the described v3 design well.",
+   "problems": [
+    {
+     "part": "Cowl / windshield base between sausage nose and bun",
+     "problem": "A small dark blue-grey flat piece shows in the gap under the front of the sausage, near the right side. It reads as a sliver of windshield or cowl poking out rather than a finished detail.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sausage-to-bun contact",
+     "problem": "The sausage sits on the bun's top lip with only a soft shadow seam. In the studio rear three-quarter view the contact looks slightly perched rather than nested.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side mirror arm",
+     "problem": "The thin chrome arm runs from the mirror head down to the bun lip at an angle and is barely readable. In side and front views the mirror head looks attached to the sausage flank rather than to the windshield corner.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This is a polished, colourful novelty car. It has smooth surfaces, centred wheels sitting on the ground, and all the listed parts present: mirrors, door handles, turn lamps, tail lamps, plate, exhaust and hitch. The only things worth a quick look are the small dark sliver under the sausage nose and how the mirror arm reads. Neither blocks release."
+  },
+  {
+   "by": "Gemini",
+   "error": "HTTP 404"
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429"
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_hot_dog_v3.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}
