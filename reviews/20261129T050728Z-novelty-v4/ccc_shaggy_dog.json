@@ -1,0 +1,110 @@
+{
+ "id": "ccc_shaggy_dog",
+ "title": "Shaggy Dog Van v4",
+ "at": "2026-11-29T05:08:19.520Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "It clearly reads as a cartoon dog van with nose, tongue, tail and side ears, but the coat looks like a jagged scaly or pinecone shell over bare orange paint rather than the reference's soft, all-over tan shag.",
+   "problems": [
+    {
+     "part": "Fur coat coverage",
+     "problem": "Large areas are still bare smooth paint. This includes the whole windshield surround and A-pillars, the cab door below the window, the sills, the wheel-arch lips and the band above the front fascia. The coat stops in hard-edged patches instead of covering the body as on the sheet.",
+     "severity": "major"
+    },
+    {
+     "part": "Fur lock shape and shading",
+     "problem": "In game the locks show as sharp angular shards with dark outlines and bright rim edges. They read as scales or spikes, not shag, and look very busy and noisy at racing distance. The roof and rear edges look ragged and spiky.",
+     "severity": "major"
+    },
+    {
+     "part": "Colour",
+     "problem": "In game the coat and paint render as a saturated orange-yellow, not the even muted tan of the sheet. The rear face looks a much darker brown than the sides, so the tone is not even.",
+     "severity": "major"
+    },
+    {
+     "part": "Ears",
+     "problem": "The ears are flat oval plaques pressed onto the side panel with a few locks inside. They do not hang loose from the roof edge with volume and a furry outline as on the sheet. They also look smooth-rimmed and bald around the edge.",
+     "severity": "major"
+    },
+    {
+     "part": "Tongue / mouth",
+     "problem": "The tongue is a flat red strip coming out of the bumper below the number-plate area, with no mouth or muzzle shaping. It looks stuck onto the bumper rather than coming from the face.",
+     "severity": "minor"
+    },
+    {
+     "part": "Nose",
+     "problem": "The nose is a fairly small glossy blob sitting high on a flat front. It is much less prominent than the large black nose on the sheet.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail",
+     "problem": "In the review renders the tail tip looks smooth and horn-like, with bare paint showing. It is fuller in game but still reads as a stubby spike rather than a fluffy tail.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front fascia",
+     "problem": "The fur on the front ends abruptly at a hard line under the windshield and around the headlamps. This leaves a flat, unfinished-looking face.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The shape, wheels, glass, lamps and dog features are in place and the van is recognisable as the Mutt Cutts style novelty. However, the coat still reads as orange paint with spiky scale-like shards, has big bald areas around the cab and sills, and does not match the even soft tan shag on the reference sheet. Cover the bare areas, soften the lock shape and tone the colour down to tan, and give the ears proper hanging volume before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A cartoon Mutt Cutts dog van covered in pinecone-like polygonal fur clumps with surfboard-shaped ears and weapon mounts.",
+   "problems": [
+    {
+     "part": "ears",
+     "problem": "The ears are modeled as flat, rigid oval tablets or boards stuck vertically to the sides behind the cab doors rather than soft, floppy ears rooted at the roofline and draping naturally. Their outer rims are completely bare and flat.",
+     "severity": "major"
+    },
+    {
+     "part": "cab A-pillars and windshield frame",
+     "problem": "The A-pillars, windshield surround, and upper cab borders are completely bare smooth yellow paint, leaving massive bald patches that look unfinished compared to the rest of the covered body.",
+     "severity": "major"
+    },
+    {
+     "part": "fur mesh / coat",
+     "problem": "The fur consists of chunky, discrete polygonal wedges with bare paint exposed between them. Under the cel-shader, every individual chunk receives a harsh black outline, resulting in a scaly, pinecone-like surface rather than soft shaggy fur.",
+     "severity": "major"
+    },
+    {
+     "part": "headlights",
+     "problem": "In the neutral model renders, the headlights are blank, flat white disks without bulb, reflector, or fluted lens details.",
+     "severity": "minor"
+    },
+    {
+     "part": "door handles and window frames",
+     "problem": "Fur spikes clip into the chrome door handles, window trim bezels, and wheel arch cutouts.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Fix first. The ears are modeled as stiff oval plaques slapped onto the side panels rather than drooping down from the roofline, and the A-pillars and windshield frame are completely bare. Furthermore, constructing the shaggy coat out of thousands of individual polygonal cones causes severe outline clutter and a spiky pinecone look under the in-game shader."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A cartoon dog van with a shaggy tan coat, long floppy ears, a black nose, a red tongue, and a tail, closely matching the intended 'Mutt Cutts' reference.",
+   "problems": [],
+   "summary": "This version nails the cartoon dog van look, with the long floppy ears, dense and even tan fur, and all key features in the right place. The fur coverage is much improved over earlier versions, with no obvious gaps or floating parts, and the tail and ears are now correctly rooted. The model is clean, polished, and ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_shaggy_dog_v4.jpg",
+  "ccc_shaggy_dog_v4_vs_sheet.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

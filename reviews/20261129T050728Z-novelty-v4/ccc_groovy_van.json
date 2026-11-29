@@ -1,0 +1,90 @@
+{
+ "id": "ccc_groovy_van",
+ "title": "Groovy Van v4",
+ "at": "2026-11-29T05:07:54.125Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A clean cartoon 60s panel van in the Mystery Machine scheme, with a blue roof and upper body over a lime lower body, blue sill waves, orange flowers and orange wheels; it clearly matches the reference sheet's identity, though the waves and flowers are smaller and tamer than on the sheet.",
+   "problems": [
+    {
+     "part": "Side waves",
+     "problem": "The blue waves are a short raised relief strip between the wheels only, sitting on the rub strip. They do not rise from the sills or run under the arches the way the sheet's large splash shapes do, so the side reads much plainer than the reference.",
+     "severity": "minor"
+    },
+    {
+     "part": "Blue corner tabs at the front and rear quarters",
+     "problem": "The small blue pieces carrying the marker lamps ahead of the front wheels and behind the rear wheels read as isolated stuck-on tabs. They are not part of a continuous wave or skirt, so they look like leftover fragments.",
+     "severity": "minor"
+    },
+    {
+     "part": "Flowers",
+     "problem": "The brief asks for fewer, bigger flowers, but each side still has three, and the rear-door and front-quarter ones are small. The nose flower on the reference renders reads yellow-gold and is hard to see against the yellow nose; in-game it shows orange as intended.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lower body colour",
+     "problem": "In-game the lime body renders as a saturated lemon yellow rather than the sheet's yellow-green lime. In the reference renders the nose looks noticeably more yellow than the sides.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lower edges and arches",
+     "problem": "The sheet has blue along the lower skirts and around the wheel openings. The model uses plain black arch flares with lime down to the sill, losing some of the two-tone framing.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "I found no floating parts, holes, z-fighting or misplaced wheels; the body is smooth and the wheels sit centred in their arches. The v4 colour flip and the orange wheels with black walls match the reference sheet well, and it reads instantly as the groovy mystery van. It can ship. A later pass could enlarge the waves into proper sill splashes, tidy the lone blue corner tabs, go bigger and fewer on the flowers, and pull the lime slightly greener."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Cartoon mystery-solving van (Mystery Machine homage)",
+   "problems": [
+    {
+     "part": "front wheel arches",
+     "problem": "Massive black semi-circular fender covers/spats obscure the upper half of the front wheels; they do not match the open rear arches, look mismatched, and clash with the intended design.",
+     "severity": "major"
+    },
+    {
+     "part": "side wave graphics",
+     "problem": "The blue waves and side graphics are modeled as bulbous 3D extruded geometry rather than surface livery/textures, awkwardly clipping through door shutlines and side rub strips, with bizarre disconnected blue blocks near the front and rear corners.",
+     "severity": "major"
+    },
+    {
+     "part": "front nose and fascia",
+     "problem": "Noticeable pinching and uneven shading artifacts across the front hood and lower corners of the front bumper area.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear license plate",
+     "problem": "The license plate is a blank untextured white rectangle.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall silhouette and retro van styling capture the cartoon mystery van vibe well, but the huge black front wheel arch covers drastically hurt the look and must be removed to match the open rear arches. Additionally, the extruded 3D wave geometry looks clunky and clips through body seams instead of behaving like clean surface livery."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A cartoon-style van clearly modeled after the Mystery Machine, with a blue upper body, lime lower body, blue waves, orange flowers, and orange wheels, matching the intended design and reference sheet closely.",
+   "problems": [],
+   "summary": "This model is clean, polished, and matches the reference sheet and intended design very well. The proportions, colours, and details (flowers, waves, wheels) are all correct for the game's cartoon style. No floating parts, holes, or major geometry or texture issues are visible. It's ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_groovy_van_v4.jpg",
+  "ccc_groovy_van_v4_vs_sheet.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

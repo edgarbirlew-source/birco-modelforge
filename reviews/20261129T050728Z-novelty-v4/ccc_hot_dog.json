@@ -1,0 +1,80 @@
+{
+ "id": "ccc_hot_dog",
+ "title": "Hot Dog Car v4",
+ "at": "2026-11-29T05:08:42.470Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Reads clearly as a cartoon hot dog promo car with a yellow bun body and an orange sausage on top, but the front does not match the v4 reference: a round orange nose ball still sits in front of the windshield instead of the glass filling the sausage front.",
+   "problems": [
+    {
+     "part": "Sausage nose / windshield",
+     "problem": "An orange ball protrudes at the front of the sausage and covers roughly the lower half of the windshield. In the front and three-quarter renders the windshield frame arches over it, and the ball appears to intersect the glass bubble. It reads as a leftover v3 sausage tip, not the 'windshield fills t",
+     "severity": "major"
+    },
+    {
+     "part": "Sausage rear tip",
+     "problem": "A small red nub sits on the very rear tip of the sausage (in-game rear 3/4 shot and render 4). It looks like a remnant of the removed tie and should be removed or blended in.",
+     "severity": "minor"
+    },
+    {
+     "part": "Bun / sausage junction at nose",
+     "problem": "In the straight-on front view, the area where the sausage nose meets the bun hood and fenders shows lumpy, wavy highlights instead of a clean, smooth blend.",
+     "severity": "minor"
+    },
+    {
+     "part": "Bun body shape",
+     "problem": "The bun is a flat-decked vintage car body with a brown lower band. Unlike the sheet, it does not cradle the sausage sides or extend past its ends with rounded bun lips. This is acceptable as stylisation, but it reads more 'old car with sausage on the roof' than 'sausage in a bun'.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side window frames near windshield",
+     "problem": "The side window frames near the windshield have heavy dark vertical strips where they meet the windshield bubble. These look slightly slotted or unfinished in the front view.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Colours, wheels, mirrors, chrome and overall proportions are solid, and the car looks fun in game. However, the main v4 change is not done: an orange nose ball still blocks the lower windshield and appears to cut into the glass. Remove or flatten that nose ball so the windshield fills the front as on the sheet, clean up the red nub on the rear tip, and it should be ready."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "Hot Dog Car / Wienermobile novelty vehicle",
+   "problems": [
+    {
+     "part": "windshield / sausage nose",
+     "problem": "The bulbous orange sausage tip cuts significantly into the lower center of the front windshield canopy, creating an awkward visual obstruction from the cockpit perspective.",
+     "severity": "minor"
+    },
+    {
+     "part": "studio render lighting",
+     "problem": "The studio front render suffers from severe exposure blowout across the front fascia, washing out the headlight bezel and lamp details (though correctly rendered in-game).",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Excellent cartoon adaptation of the iconic Wienermobile promo vehicle. Surfaces are smoothly shaded without faceted artifacts, wheel arches fit the four-wheel setup cleanly, and details like chrome trim, mirrors, and exhaust are properly placed and grounded. Ready for release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A cartoon hot dog car with a yellow bun body and an orange sausage top, closely matching the intended reference sheet for the game's novelty vehicle.",
+   "problems": [],
+   "summary": "This model is cleanly built and matches the intended design from the reference sheet, with the correct yellow bun and orange sausage, and no floating or misplaced parts. The windshield fills the sausage nose as specified, and all new details (mirrors, door handles, deeper turn lamps) are present and well-integrated. Surfaces are smooth and colours are vibrant, with no visible holes, gaps, or geometry issues. It's ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_hot_dog_v4.jpg",
+  "ccc_hot_dog_v4_vs_sheet.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

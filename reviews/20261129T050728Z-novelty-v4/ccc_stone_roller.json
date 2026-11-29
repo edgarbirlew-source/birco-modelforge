@@ -1,0 +1,75 @@
+{
+ "id": "ccc_stone_roller",
+ "title": "Stone Age Roller v4",
+ "at": "2026-11-29T05:09:05.602Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "It reads clearly as a cartoon Flintmobile-style log car with stone rollers, a scalloped red hide canopy and a wood bench, and it matches the reference sheet's layout and colours apart from the documented bigger rear roller.",
+   "problems": [
+    {
+     "part": "Rear stone roller / bench seat",
+     "problem": "The big rear roller rises above the frame logs, and its top sits right under the bench base. In the in-game three-quarter views, dark stone shows between the backrest and the floor planks, so the roller appears to pass into the seat box rather than clear it.",
+     "severity": "minor"
+    },
+    {
+     "part": "Canopy material",
+     "problem": "In game the hide canopy renders as glossy, plastic-looking red with strong specular streaks across the scallops. A hide should read more matte. In the studio renders the same canopy looks salmon-pink rather than red.",
+     "severity": "minor"
+    },
+    {
+     "part": "Canopy top surface",
+     "problem": "The rear three-quarter render shows visible seam lines and slight ridging across the canopy sheet, so it does not read as one smooth drape.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front roller (studio front view)",
+     "problem": "In the straight-on front render the front roller looks very pale cream, close to white. In game it shades correctly as grey stone, so this is probably lighting, but it is worth a quick check that the old lamp-material issue is fully gone.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Stone Age Roller now matches its reference sheet: red scalloped canopy, wood bench, log chassis with rope lashings, and stone rollers that sit on the ground and read as dark stone in game. The remaining issues are small: the rear roller nearly or slightly intersects the seat base, and the canopy is glossy and a little seamy. It can ship, but tightening the seat clearance and reducing the canopy shine would polish it."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 8,
+   "looks_like": "Flintstones-style prehistoric stone roller / footmobile car",
+   "problems": [
+    {
+     "part": "Right chassis log",
+     "problem": "A distinct black triangular mesh artifact / inverted face / hole is visible on the outer face of the log just forward of the rear axle mount.",
+     "severity": "major"
+    },
+    {
+     "part": "Driver seat base",
+     "problem": "A thin wood sliver/bracket extends forward horizontally from beneath the seat cushion into empty air without connecting cleanly to the frame or bench structure.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The v4 redesign is a major visual improvement, featuring clean red canopy draping, improved wood textures, and properly matte stone rollers that no longer glow. However, there is a prominent black triangular hole/flipped normal on the right side log chassis that needs patching before it is game-ready."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A cartoon Stone Age car with a red hide canopy, log frame, and large stone rollers, closely matching the reference sheet and intended Flintmobile style.",
+   "problems": [],
+   "summary": "This model is a strong match to the reference, with all key features present: the red canopy, wood bench, log chassis, and stone rollers are all correct and well executed. The canopy drapes smoothly, the logs and ropes look solid, and the rollers are sized and placed as intended. No visible mesh, placement, or shading issues. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_stone_roller_v4.jpg",
+  "ccc_stone_roller_v4_vs_sheet.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}
