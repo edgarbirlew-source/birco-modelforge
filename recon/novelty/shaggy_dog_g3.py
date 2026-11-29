@@ -19,11 +19,11 @@ RNG = random.Random(65)
 
 S = dict(name='shaggy_dog', YF=2.50, YR=-2.50, FA=1.45, RA=-1.55, WX=0.84, WR=0.37, TW=0.26, RIM=0.22)
 mat('paint_body', (158, 122, 77), 0.0, 0.78)                       # coat: paint shop / Workbench picker recolour this
-mat('paint_livery_fur_dark', (87, 61, 36), 0.0, 0.85)
-mat('paint_livery_fur_mid', (128, 94, 56), 0.0, 0.82)
+mat('paint_livery_fur_dark', (112, 82, 50), 0.0, 0.88)   # v4: tones closer to the coat (sheet: one even tan)
+mat('paint_livery_fur_mid', (138, 105, 66), 0.0, 0.86)
 mat('paint_livery_nose', (24, 24, 26), 0.2, 0.12, coat=1.0)
 mat('mech_nostril', (40, 38, 38), 0.0, 0.8)
-mat('paint_livery_tongue', (217, 77, 102), 0.0, 0.28, coat=0.6)
+mat('paint_livery_tongue', (196, 48, 58), 0.0, 0.28, coat=0.6)   # v4: red tongue as on the sheet
 mat('mech_mouth', (40, 18, 20), 0.0, 0.7)
 mat('wheel_well_satin', (42, 42, 43), 0.0, 0.75)
 mat('tmp_ws', (0, 0, 0)); mat('tmp_side', (0, 0, 0)); mat('tmp_priv', (0, 0, 0))
@@ -144,18 +144,22 @@ add('face_tongue_groove', tube([(0, y - 0.0, z + 0.024) for y, z in path[:5]], 0
 
 # ------------------------------------------------------------------ ears and tail
 EAR = []
+# v4 (2026-11-29, game reference sheet 10_mutt_cutts): long floppy ears hang flat down each side just behind the cab door,
+# from the roof edge to below the belt line (v3 hung short ears beside the windshield pillar)
+EY = 0.42
 for s in (1, -1):
-    path = [(s * 0.94, 1.50, 2.00), (s * 0.99, 1.49, 1.99), (s * 1.05, 1.44, 1.86), (s * 1.08, 1.37, 1.60), (s * 1.08, 1.32, 1.36), (s * 1.06, 1.30, 1.18), (s * 1.04, 1.31, 1.08)]
-    widths = [0.10, 0.12, 0.26, 0.34, 0.36, 0.30, 0.12]   # v3.1: root sunk into the roof edge (self-review VG04)
     rings = []
-    for (x, y, z), wv in zip(path, widths):
+    for z, wv, off in ((2.06, 0.20, -0.03), (1.98, 0.38, 0.03), (1.80, 0.54, 0.085), (1.50, 0.60, 0.095), (1.20, 0.60, 0.095),
+                       (0.98, 0.52, 0.09), (0.84, 0.36, 0.085), (0.78, 0.16, 0.08)):
+        p_, n_ = BB.side(EY, min(z, 1.96), 1, off=off)
+        x = p_[0] + (0.04 * (z - 1.96) / 0.10 if z > 1.96 else 0.0)
         sec = LK.rrect(wv, 0.07, 0.03, 4)
-        rings.append(np.c_[np.full(len(sec), x) + sec[:, 1] * s * 0.8, y + sec[:, 0], np.full(len(sec), z)])
+        rings.append(np.c_[(np.full(len(sec), x) + sec[:, 1] * 0.8) * s, EY + sec[:, 0] - 0.04 * (1.96 - min(z, 1.96)), np.full(len(sec), z)])
     EAR.append(loft(rings, cap0=True, cap1=True))
-add('face_ears', merge(*EAR), 'paint_livery_fur_dark', body)
+add('face_ears', merge(*EAR), 'paint_livery_fur_mid', body)
 # release review 2026-11-29: the v3 tail rooted on the rear window glass; now it grows from the rear roof edge above the window
 tail_path = np.array([(0, YR + 0.07, 1.98), (0, YR - 0.07, 2.07), (0, YR - 0.17, 2.21), (0.02, YR - 0.21, 2.36), (0.05, YR - 0.17, 2.46)])
-add('face_tail', tube(tail_path, [0.09, 0.085, 0.07, 0.05, 0.025], 10), 'paint_livery_fur_mid', body)
+add('face_tail', tube(tail_path, [0.13, 0.13, 0.12, 0.10, 0.05], 10), 'paint_livery_fur_mid', body)   # v4: fuller tail (sheet)
 
 # ------------------------------------------------------------------ bumpers, plate, mirrors, wipers, under body
 for nm, y, rear in (('bumper_front', YF + 0.02, False), ('bumper_rear', YR - 0.02, True)):
@@ -217,7 +221,8 @@ def clear_side(y, z, L, s=1):
         if abs(y - hy) < 0.15 and lo < hz + 0.07 and z > hz - 0.09: return False
     for (a, b) in (WIN_CAB, WIN_REAR):
         if a - 0.06 < y < b + 0.06 and lo < 1.84 and z > 1.36: return False
-    if y > 1.56 and z > 1.32: return False                                       # windshield pillar / ear root
+    if y > 1.56 and z > 1.32: return False                                       # windshield pillar
+    if abs(y - (EY - 0.04)) < 0.36 and z > 0.72: return False                    # under the ear
     for ya in (S['FA'], S['RA']):
         dy = abs(y - ya); r = 0.47 + 0.10
         if dy < r and lo < S['WR'] + 0.02 + math.sqrt(max(r * r - dy * dy, 0)): return False
@@ -290,18 +295,21 @@ for (x, z) in poisson(-0.92, 0.92, 0.56, 2.0, DMIN, RNG, tries=int(8000 * max(Q,
     FUR[tone()].append(lock(p, nn, (0, -0.1, -1.0), L, 0.09 + 0.03 * RNG.random(), RNG))
 # tufts on the ears and the tail
 for s in (1, -1):
-    for k in range(int(44 * max(Q, 0.5))):
-        # v3: root each tuft on the ear itself (v2 used a fixed plane, so a few tufts hung 1 cm off the ear)
-        EP = [(0.99, 1.50, 2.02, 0.10), (1.05, 1.44, 1.86, 0.26), (1.08, 1.37, 1.60, 0.34), (1.08, 1.32, 1.36, 0.36), (1.06, 1.30, 1.18, 0.30)]
-        t = 0.15 + 0.85 * RNG.random(); i = min(int(t * (len(EP) - 1)), len(EP) - 2); f = t * (len(EP) - 1) - i
-        ex, ey, ez, ew = [EP[i][c] * (1 - f) + EP[i + 1][c] * f for c in range(4)]
-        y = ey + RNG.uniform(-0.35, 0.35) * ew
-        FUR[1].append(lock((s * (ex + 0.020), y, ez), (s, 0, 0), (0, 0, -1), 0.12 + 0.06 * RNG.random(), 0.08, RNG))
+    for k in range(int(70 * max(Q, 0.5))):
+        # v4: tufts rooted on the outer face of the long side ear (outer face = ear centre line + half its thickness)
+        z = 0.86 + 1.06 * RNG.random()
+        off = 0.03 + 0.065 * min(1.0, (1.96 - z) / 0.16)
+        p_, n_ = BB.side(EY, z, 1, off=off)
+        w = 0.56 if 0.95 < z < 1.85 else 0.32
+        y = EY - 0.04 * (1.96 - z) + RNG.uniform(-0.4, 0.4) * w
+        FUR[1].append(lock((s * (p_[0] + 0.028), y, z), (s, 0, 0), (0, RNG.uniform(-0.15, 0.15), -1), 0.12 + 0.07 * RNG.random(), 0.08, RNG))
 for k in range(int(48 * max(Q, 0.5))):
     t = RNG.random() * 0.95; i = t * (len(tail_path) - 1); i0 = int(i); f = i - i0
     c = tail_path[i0] * (1 - f) + tail_path[min(i0 + 1, len(tail_path) - 1)] * f
-    a = RNG.random() * 2 * math.pi; n_ = np.array([math.cos(a), 0.3 * math.sin(a), math.sin(a)])
-    FUR[2].append(lock(c + n_ * 0.05, n_, (0, -0.3, -1.0), 0.10 + 0.05 * RNG.random(), 0.07, RNG))
+    tdir = tail_path[min(i0 + 1, len(tail_path) - 1)] - tail_path[i0]; tdir = tdir / np.linalg.norm(tdir)
+    a = RNG.random() * 2 * math.pi; n_ = np.array([math.cos(a), math.sin(a), 0.3 * math.cos(2 * a)])
+    n_ = n_ - tdir * (n_ @ tdir); n_ = n_ / np.linalg.norm(n_)          # v4: square to the tail, so the tuft roots on its surface
+    FUR[2].append(lock(c + n_ * 0.8 * float(np.interp(i, range(5), [0.13, 0.13, 0.12, 0.10, 0.05])), n_, (0, -0.3, -1.0), 0.10 + 0.05 * RNG.random(), 0.07, RNG))
 for k, mname in ((0, 'paint_body'), (1, 'paint_livery_fur_dark'), (2, 'paint_livery_fur_mid')):
     if FUR[k]:
         o = recalc(add('fur_' + ('coat', 'dark', 'mid')[k], merge(*FUR[k]), mname, body, sharp=None))

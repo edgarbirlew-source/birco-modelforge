@@ -16,7 +16,7 @@
    "note": "ModelForge library build of 2026-11-29 (shaggy_dog_g3.py)",
    "category": "vehicles",
    "from": "Models",
-   "why": "Replaced in the library by v3.2 on 2026-11-29 (softer, fuller coat after release review run 3). Kept for rollback and side-by-side.",
+   "why": "Replaced in the library by v4 on 2026-11-29 (rebuilt against the game reference sheet 10_mutt_cutts). Kept for rollback and side-by-side.",
    "glb": "/models/data/ccc_shaggy_dog_v3_1.glb"
   },
   {
