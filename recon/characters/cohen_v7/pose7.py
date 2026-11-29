@@ -120,8 +120,166 @@ def _lobes():
     return notch,lobe,np.sign(x)
 _NOTCH,_LOBE,_SX=_lobes()
 Vm[:nA]+=(-_NOTCH*0.0025+_LOBE*0.0020)[:,None]*(_SX[:,None]*G['xa'][None])
-HAIR=None
-if not __import__('os').environ.get('NO_HAIR') and __import__('os').path.exists(O+'hair7.npz'):
+# ears as their own part (Edgar 18:21Z): real cartilage relief instead of a flat flap. In ear coordinates (ellipse around each ear,
+# u=0 centre, 1 at the rim): helix rim rolls out, scapha groove inside it, antihelix ridge, deep concha bowl in front of/below the
+# centre, tragus bump at the front edge. Displacement is lateral (out of the head side); concha and grooves get contact shadow.
+# Ears are never moved by any expression or jaw shape (checked: 0 mm on every morph) - EAR_LOCK below zeroes them for good.
+NEW_EAR=not __import__('os').environ.get('OLD_EAR')   # ear7.py: ears as their own shells (the scan ear is smoothed away under them)
+EAR_RELIEF=float(__import__('os').environ.get('EAR_RELIEF','0.0' if NEW_EAR else '1.0'))
+def _ear_relief():
+    V=Vm[:nA]; c=(Vm[nS+234]+Vm[nS+454])/2; y=(V-c)@G['ya']; z=(V-c)@G['fwd']
+    u=np.sqrt(((y+0.016)/0.026)**2+((z+0.022)/0.016)**2)
+    m=np.clip((EAR_W-0.12)/0.25,0,1)
+    g=lambda c_,s_: np.exp(-((u-c_)/s_)**2)
+    helix=0.0016*g(0.92,0.10); scapha=-0.0010*g(0.74,0.07); anti=0.0010*g(0.56,0.08)
+    cb=np.exp(-(((y+0.020)/0.008)**2+((z+0.016)/0.006)**2))     # concha bowl: in front of and below the ear centre
+    trag=0.0014*np.exp(-(((y+0.024)/0.004)**2+((z+0.005)/0.0035)**2))
+    d=(helix+scapha+anti-0.0030*cb+trag)*m
+    ao=np.clip(0.30*cb+0.18*g(0.74,0.06)*m+0.10*g(0.98,0.05),0,0.4)*m
+    return d,ao
+_ERD,_EAO=_ear_relief()
+Vm[:nA]+=(_ERD*EAR_RELIEF*_ES)[:,None]*G['xa'][None]
+COL[:nA]*=(1-_EAO*EAR_RELIEF)[:,None]
+EAR_LOCK=np.clip(EAR_W/0.15,0,1)
+HAIR=None; EARM=None
+# Edgar 17:49Z: the base head must be BALD. The scan/photo head carried the hair volume in its shape (164 mm wide, 202 mm long
+# above the ears vs ~150/187 for a bald head his age), and a hair layer on top of that baked-in hair would never line up.
+# Shrink everything under the old hair mask inward to a skull (~7 mm sides/back, ~10 mm crown), tapered to zero over the
+# 18 mm next to the hairline, smoothed as a field; repaint it as scalp skin. Hair comes back later as its own model.
+BALD=not __import__('os').environ.get('NO_BALD')
+if BALD and __import__('os').path.exists(O+'hair7.npz'):
+    import scipy.sparse as _sp2
+    from scipy.sparse.csgraph import dijkstra as _dij
+    _hz7=np.load(O+'hair7.npz'); _H=_hz7['H'].astype(bool)[:nA]
+    _V=Vm[:nA]; _c=(Vm[nS+234]+Vm[nS+454])/2; _x=(_V-_c)@G['xa']; _y=(_V-_c)@G['ya']; _z=(_V-_c)@G['fwd']
+    _Ft=G['F'][(G['F']<nA).all(1)]; _Ia=np.r_[_Ft[:,0],_Ft[:,1],_Ft[:,2]]; _Ib=np.r_[_Ft[:,1],_Ft[:,2],_Ft[:,0]]
+    _el=np.linalg.norm(_V[_Ia]-_V[_Ib],axis=1)+1e-7
+    _G=_sp2.csr_matrix((np.r_[_el,_el],(np.r_[_Ia,_Ib],np.r_[_Ib,_Ia])),shape=(nA,nA))
+    _Ad=_G.copy(); _Ad.data[:]=1; _dg=np.maximum(np.asarray(_Ad.sum(1)).ravel(),1.0)
+    _bnd=np.where(~_H)[0]; _bnd=_bnd[np.asarray((_Ad[_bnd]@_H.astype(float))).ravel()>0]   # skin verts touching the hair
+    _dh=np.full(nA,0.0); _dd=_dij(_G,indices=_bnd,min_only=True,limit=0.05); _dh[_H]=np.minimum(_dd[_H],0.05)
+    BALD_SIDE=float(__import__('os').environ.get('BALD_SIDE','0.0070')); BALD_TOP=float(__import__('os').environ.get('BALD_TOP','0.0130'))
+    _top=np.clip((_y-0.05)/0.05,0,1)
+    _tl=0.018+0.017*np.clip(_z/0.05,0,1)               # 18 mm taper at the sides/back, up to 35 mm over the forehead
+    _t=(BALD_SIDE+(BALD_TOP-BALD_SIDE)*_top)*np.clip(_dh/_tl,0,1)**1.3*_H
+    _t*=np.clip(1-EAR_W[:nA]/0.3,0,1)          # ears are not hair
+    for _ in range(25): _t=np.where(_H,(_Ad@_t+_t)/(_dg+1),0.0)
+    # the scan skull carries the hair's lumps, strand ridges and a fold along the old hair edge: Taubin-smooth the scalp surface
+    # itself (no shrink), fully inside the scalp, fading out over ~1.5 cm toward the face, ears and neck
+    _fp0=np.zeros(nA,bool); _fp0[nS:nS+int(G['nface'])]=True
+    _ybr0=float(((Vm[nS+105]+Vm[nS+334])/2-_c)@G['ya'])
+    _gw=np.where(_fp0,np.clip((_y-(_ybr0+0.03))/0.015,0,1),1.0)*np.clip((_y+0.025)/0.015,0,1)*np.clip(1-EAR_W[:nA]/0.05,0,1)
+    _gw=np.maximum(_gw,_H*np.clip(_dh/0.01,0,1))*np.clip(1-EAR_W[:nA]/0.05,0,1)
+    for _ in range(8): _gw=(_Ad@_gw+_gw)/(_dg+1)
+    _P0=Vm[:nA].copy(); _P=_P0.copy(); _has=(np.asarray(_Ad.sum(1)).ravel()>0)[:,None]
+    for _ in range(int(__import__('os').environ.get('BALD_SMOOTH','150'))):
+        _L=((_Ad@_P)/_dg[:,None]-_P)*_has; _P=_P+0.5*_gw[:,None]*_L
+    import trimesh as _tm0
+    _n0=_tm0.Trimesh(_P0,_Ft,process=False).vertex_normals
+    _sh=((_P0-_P)*_n0).sum(1); _m=_gw>0.7; _shm=float(np.median(_sh[_m])) if _m.any() else 0.0
+    _P=_P+_n0*(_shm*_gw)[:,None]          # put back the average shrink so the skull keeps its size (lumps go, size stays)
+    Vm[:nA]=_P; _V=Vm[:nA]
+    import trimesh as _tm2
+    _nrm=_tm2.Trimesh(_V,_Ft,process=False).vertex_normals
+    Vm[:nA]-=_t[:,None]*_nrm
+    # the side hair over/above the ears is outside the old hair mask: pull the whole skull (not the face) into a bald
+    # head envelope, horizontal ellipse half-breadth A (148-150 mm breadth), back B (glabella-occiput ~188 mm), rounding over the crown
+    _V=Vm[:nA]; _x=(_V-_c)@G['xa']; _y=(_V-_c)@G['ya']; _z=(_V-_c)@G['fwd']
+    BALD_A=float(__import__('os').environ.get('BALD_A','0.0745')); BALD_B=float(__import__('os').environ.get('BALD_B','0.111'))
+    _round=np.sqrt(np.clip(1-(np.clip(_y-0.03,0,None)/0.090)**2,0.02,1))
+    _rb=np.sqrt(np.clip(1-((_y-0.025)/np.where(_y>0.025,0.095,0.085))**2,0.05,1))   # back rounds over the crown AND tucks in toward the nape (occipital bulge)
+    _A=BALD_A*_round; _B=BALD_B*_rb
+    _zb=np.minimum(_z,0.0)                                   # front half: only breadth (the face/forehead keeps its depth)
+    _r=np.sqrt((_x/_A)**2+(_zb/_B)**2)
+    _keep=np.clip((_z-0.005)/0.035,0,1)*(1-np.clip((_y-0.05)/0.03,0,1))   # face front stays (wide ramp: no ridge where the pull starts)
+    _low=np.clip((_y+0.035)/0.02,0,1)*(1-np.clip(EAR_W[:nA]/0.3,0,1)*0)   # not the jaw/neck
+    _ex=np.clip(1-1/np.maximum(_r,1e-6),0,None)*(1-_keep)*_low   # fraction to pull in toward the axis
+    for _ in range(80): _ex=(_Ad@_ex+_ex)/(_dg+1)
+    _dirx=-_x[:,None]*G['xa'][None]-_zb[:,None]*G['fwd'][None]
+    Vm[:nA]+=_ex[:,None]*_dirx
+    # final clean-up over the skull only (ears/face excluded): removes the small dents the envelope pull leaves, size kept
+    _P0=Vm[:nA].copy(); _P=_P0.copy(); _g2=_gw*np.clip(1-_keep,0,1)
+    for _ in range(int(__import__('os').environ.get('BALD_SMOOTH2','40'))):
+        _L=((_Ad@_P)/_dg[:,None]-_P)*_has; _P=_P+0.5*_g2[:,None]*_L
+    _n0=_tm0.Trimesh(_P0,_Ft,process=False).vertex_normals; _sh=((_P0-_P)*_n0).sum(1); _m=_g2>0.7
+    _P=_P+_n0*((float(np.median(_sh[_m])) if _m.any() else 0.0)*_g2)[:,None]; Vm[:nA]=_P
+    # scalp skin: his forehead tone, a touch cooler/paler on the crown; blends into the old paint over the hairline taper
+    _fsel=np.arange(nS,nS+int(G['nface'])); _fsel=_fsel[(~_H[_fsel])&(np.linalg.norm(Vm[_fsel]-(Vm[nS+151]+Vm[nS+9])/2,axis=1)<0.02)]
+    _skn=np.nanmedian(COL[_fsel],0)
+    _scalp=_skn[None]*(1-0.06*_top[:,None])*np.array([0.98,0.97,0.99])[None]
+    _wb=np.clip(_dh/0.006,0,1)*_H
+    for _ in range(4): _wb=(_Ad@_wb+_wb)/(_dg+1)
+    COL[:nA]=COL[:nA]*(1-_wb[:,None])+_scalp*_wb[:,None]
+    # photo hair paint also sits outside the old hair mask (temples, above/behind the ears, nape, the fringe painted on the upper
+    # forehead): everything of the head that is not face, ear or neck becomes scalp skin, with a soft edge
+    _V=Vm[:nA]; _y=(_V-_c)@G['ya']; _z=(_V-_c)@G['fwd']; _x=(_V-_c)@G['xa']
+    _fp=np.zeros(nA,bool); _fp[nS:nS+int(G['nface'])]=True
+    _ybrow=float(((Vm[nS+105]+Vm[nS+334])/2-_c)@G['ya'])
+    _up=np.clip((_y-(_ybrow+float(__import__('os').environ.get('BALD_FH','0.010'))))/0.008,0,1)   # whole forehead above the brows: the fringe paint (shadow, a light parting strip) goes
+    _tmp=np.clip((np.abs(_x)-0.049)/0.008,0,1)*np.clip((_y-(_ybrow-0.028))/0.010,0,1)   # temples beside the eyes/brows
+    _tmp=np.maximum(_tmp,np.clip((np.abs(_x)-0.054)/0.006,0,1)*np.clip((_y+0.028)/0.010,0,1)*np.clip((0.03-_z)/0.01,0,1))   # sideburns in front of the ears
+    _sc=np.where(_fp,np.maximum(_up,_tmp),1.0)*np.clip((_y+0.040)/0.012,0,1)*np.clip(1-EAR_W[:nA]/0.35,0,1)
+    _sc=np.maximum(_sc,_wb)
+    for _ in range(6): _sc=(_Ad@_sc+_sc)/(_dg+1)
+    _sc=np.clip(_sc*1.15,0,1)
+    # scalp colour = his own skin diffused in from the edges (forehead, temples, behind the ears, nape), so it matches everywhere
+    # instead of one flat tone with seams; then evened toward the forehead tone and a touch darker on the crown
+    _fh=np.nanmedian(COL[:nA][(np.linalg.norm(Vm[:nA]-Vm[nS+6],axis=1)<0.006)|(np.linalg.norm(Vm[:nA]-Vm[nS+117],axis=1)<0.006)|(np.linalg.norm(Vm[:nA]-Vm[nS+346],axis=1)<0.006)],0)   # clean skin (nose bridge, under the eyes): the photo forehead sat under the fringe
+    _fix=(_sc<0.03)&np.isfinite(COL[:nA]).all(1); _Cd=np.where(_fix[:,None],COL[:nA],_fh[None])
+    for _ in range(400): _Cd=np.where(_fix[:,None],_Cd,(_Ad@_Cd)/_dg[:,None])
+    _mw=np.where(_fp,0.2,0.6)[:,None]; _sk2=(_mw*_Cd+(1-_mw)*_fh[None])*1.04*(1-0.05*_top[:,None])   # forehead: mostly clean skin (diffusion would pull the brow colour up)
+    COL[:nA]=COL[:nA]*(1-_sc[:,None])+_sk2*_sc[:,None]
+    BALD_SKIN=_sc
+    BALD_INFO=dict(t_max=float(_t.max()),n=int(_H.sum()))
+# ---- HAIR LAYER (Edgar 18:21Z): hair is its own mesh on the bald skull, never baked into it. It is a child of the head: each
+# hair vertex hangs off one skull vertex (idx) by its own offset, so it follows the skin under it (brows, forehead), turns with
+# the head, and lags behind with a spring (render7 hair_lag). Styles and colours swap without touching the head.
+#   HAIR_STYLE: none | photo (his hair from the photos) | short (half the volume) | buzz (~2 mm)
+#   HAIR_MELANIN 0..1 (eumelanin: blond -> black), HAIR_PHEO 0..1 (red), HAIR_ROUGH 0..1 (matte -> glossy sheen); photo colour if unset
+HAIR_STYLES={'photo':dict(thick=1.0,keep_fringe=True),'short':dict(thick=0.55,keep_fringe=False),'buzz':dict(thick=0.22,keep_fringe=False)}
+def hair_rgb(mel,pheo):
+    """simple melanin model: albedo from eumelanin (brown-black) and pheomelanin (red-yellow) amounts, linear rgb"""
+    eu=np.array([0.42,0.30,0.20])*(1-mel)**2.2+np.array([0.035,0.028,0.022])*(1-(1-mel)**2.2)
+    return np.clip(eu*(1-0.6*pheo)+pheo*np.array([0.50,0.22,0.08])*(1-0.7*mel),0,1)
+HAIR_STYLE=__import__('os').environ.get('HAIR_STYLE','none')
+if BALD and HAIR_STYLE in HAIR_STYLES and __import__('os').path.exists(O+'hair7.npz'):
+    _st=HAIR_STYLES[HAIR_STYLE]
+    HAIR=dict(np.load(O+'hair7.npz')); _h0=len(Vm)+len(eyeV)+len(linV)
+    HAIR['tip']=HAIR['tip']*np.clip(HAIR['dring']/10,0,1)
+    _off=HAIR['V']-Vm[HAIR['idx']]                    # the hair volume that came off the skull (0 at the hairline, 7-13 mm above)
+    _n=__import__('trimesh').Trimesh(Vm[:nA],G['F'][(G['F']<nA).all(1)],process=False).vertex_normals[HAIR['idx']]
+    _d=np.maximum((_off*_n).sum(1),0.0015)            # never inside the skull: at least 1.5 mm proud
+    _hy=(Vm[HAIR['idx']]-(Vm[nS+234]+Vm[nS+454])/2)@G['ya']
+    _cap=float(__import__('os').environ.get('HAIR_CAPS','0.008'))+(float(__import__('os').environ.get('HAIR_CAPT','0.012'))-float(__import__('os').environ.get('HAIR_CAPS','0.008')))*np.clip((_hy-0.04)/0.05,0,1)
+    _d=np.minimum(_d,_cap)                            # real hair thickness on a bald skull (~8 mm sides/back, ~12 mm crown), no helmet
+    _tg=_off-(_off*_n).sum(1)[:,None]*_n; _tl=np.linalg.norm(_tg,axis=1); _tg*=np.minimum(1,0.010/np.maximum(_tl,1e-9))[:,None]
+    _off=_tg+_d[:,None]*_n
+    _off=_off*_st['thick']+_n*0.0012*(1-_st['thick']) # thinner styles: shrink toward the skull but stay just proud of it
+    if not _st['keep_fringe']:                        # no fringe: cut the hairline back to the scalp edge
+        _hc=(Vm[nS+234]+Vm[nS+454])/2; _ybr=float(((Vm[nS+105]+Vm[nS+334])/2-_hc)@G['ya'])
+        _q=Vm[HAIR['idx']]-_hc; _qx=_q@G['xa']; _qy=_q@G['ya']; _qz=_q@G['fwd']
+        # natural hairline: rounded across the forehead, rising a little at the temples, then down in front of the ears
+        _wf=np.clip((_qz-0.015)/0.025,0,1)
+        _yl=_ybr+0.030+0.008*np.clip(np.abs(_qx)/0.05,0,1)**2-0.09*np.clip((0.045-_qz)/0.04,0,1)**1.5-0.2*np.clip((0.01-_qz)/0.02,0,1)   # rounded hairline curving down the temples
+        _sd=_qy-_yl                                     # signed distance above the hairline
+        HAIR['F']=HAIR['F'][~(_sd<0)[HAIR['F']].any(1)]
+        HAIR['dring']=np.minimum(HAIR['dring'],np.clip(_sd/0.0015,0,99))   # feather the new edge too
+        _off=_off*np.clip(HAIR['dring']/5,0.25,1)[:,None]                    # thins to the scalp at the hairline (no ledge)
+    _ez=EAR_W[HAIR['idx']]>0.30; HAIR['F']=HAIR['F'][~_ez[HAIR['F']].any(1)]   # no hair over the ears
+    _mel=__import__('os').environ.get('HAIR_MELANIN')
+    if _mel is not None:
+        _rgb=hair_rgb(float(_mel),float(__import__('os').environ.get('HAIR_PHEO','0.15')))
+        _lum=HAIR['col'].mean(1,keepdims=True); _lum=_lum/np.median(_lum)    # keep the photo's strand light/dark variation
+        HAIR['col']=np.clip(_rgb[None]*_lum**0.6,0,1)
+    # root-to-tip gradient: roots a touch darker (shadowed, denser), tips lighter
+    HAIR['col']=HAIR['col']*(0.86+0.22*HAIR['tip'])[:,None]
+    _fe=np.clip(HAIR['dring']/float(__import__('os').environ.get('HAIR_FEATHER','3.0')),0,1)[:,None]*(1-0.35*(_st['thick']<0.3))   # buzz: scalp shows through   # clean soft edge: the outer rings fade into the scalp colour under them
+    HAIR['col']=HAIR['col']*_fe+COL[HAIR['idx']]*(1-_fe)
+    HAIR['rough']=float(__import__('os').environ.get('HAIR_ROUGH','0.5'))
+    HAIR['V']=Vm[HAIR['idx']]+_off; HAIR['off']=_off
+    F=np.r_[F,HAIR['F']+_h0]; COL=np.r_[COL,HAIR['col']]
+    print('hair layer',HAIR_STYLE,'verts',len(HAIR['idx']),'faces',len(HAIR['F']),'thick mm max',round(float(np.linalg.norm(_off,axis=1).max())*1000,1))
+if not BALD and not __import__('os').environ.get('NO_HAIR') and __import__('os').path.exists(O+'hair7.npz'):
     HAIR=dict(np.load(O+'hair7.npz')); _h0=len(Vm)+len(eyeV)+len(linV); HAIR['tip']=HAIR['tip']*np.clip(HAIR['dring']/10,0,1)   # edges stay attached
     # head shape under and with the hair (Edgar 04:54Z "too poofy", 05:32Z "hair messed up on the sides, ears tucked in more,
     # top of head too high"): one smooth envelope instead of separate trims (those left ledges). Everything outside the face front
@@ -228,6 +386,12 @@ for e in range(2):
     col*= (1-0.62*np.clip((upc+0.05)/0.35,0,1))[:,None]   # upper lid and lash shadow
     ECOL.append(col)
 COL[len(Vm):len(Vm)+len(eyeV)]=np.concatenate(ECOL)
+# corneal bulge (Edgar 18:21Z): the clear cornea stands ~0.6 mm proud of the eyeball over the iris, so highlights slide across it
+CORNEA=float(__import__('os').environ.get('CORNEA','0.0006'))
+for e in range(2):
+    ctr,Re,ic_,ri=EY[e,:3],EY[e,3],EY[e,4:7],EY[e,7]*0.91; sl=slice(e*nE,(e+1)*nE); P=eyeV[sl]
+    g=(ic_-ctr)/np.linalg.norm(ic_-ctr); ca=((P-ctr)/Re)@g; rr=np.sqrt(np.clip(1-ca*ca,0,1))*Re
+    b_=CORNEA*np.clip(1-(rr/(ri*1.12))**2,0,1)**0.8*(ca>0); eyeV[sl]=P+((P-ctr)/Re)*b_[:,None]
 # ---- tighten under the jaw (Edgar 00:03Z "turkey neck"): lift the soft hammock under the jaw up to a crisp jawline, smooth the seam paint ----
 import scipy.sparse as _ssp
 JAW_LIFT=float(__import__('os').environ.get('JAW_LIFT','1'))
@@ -294,6 +458,8 @@ Vm[:nA]+=(UPLIP_W2[:nA,None]*(G['fwd']*UPLIP_POUT+G['ya']*0.00015)[None])
 Vm[:nA]+=LIP_ROLL[:nA,None]*G['fwd'][None]*0.00035                       # the roll is a small ridge, so it catches light
 _fz=np.arange(nS,nS+int(G['nface']))
 _near=[_fz[np.linalg.norm(Vm[_fz]-EY[e,:3],axis=1)<EY[e,3]+0.008] for e in range(2)]
+_NEAR_R0=[np.linalg.norm(Vm[_near[e]]-EY[e,:3],axis=1) for e in range(2)]
+_NEAR_W=[np.clip(1-(_NEAR_R0[e]-EY[e,3])/0.0035,0,1)**1.5 for e in range(2)]   # 1 on the lid margin, 0 by 3.5 mm out
 def _rotm(axis,deg):
     a=np.radians(deg); axis=axis/np.linalg.norm(axis); K=np.array([[0,-axis[2],axis[1]],[axis[2],0,-axis[0]],[-axis[1],axis[0],0]])
     return np.eye(3)+np.sin(a)*K+(1-np.cos(a))*K@K
@@ -419,8 +585,19 @@ def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0),hair_lag=(0.0,0.0)):
     _smw=(w.get('mouthSmileLeft',0.0)+w.get('mouthSmileRight',0.0))/2
     if _smw>0:
         for k_ in ('mouthLowerDownLeft','mouthLowerDownRight'): w[k_]=max(w.get(k_,0.0),float(__import__('os').environ.get('SMILE_LOWER','0.9'))*_smw)
+    # jaw couplings (Edgar 18:21Z): opening the jaw also lifts the upper lip a little and rounds the lips (funnel); smiling holds the
+    # funnel back; pucker/funnel narrow the jaw-driven stretch. Keeps the lips alive instead of a hinged "chomp".
+    _jw=w.get('jawOpen',0.0)
+    if _jw>0:
+        for k_ in ('mouthUpperUpLeft','mouthUpperUpRight'): w[k_]=max(w.get(k_,0.0),0.30*_jw)
+        w['mouthFunnel']=min(1.0,w.get('mouthFunnel',0.0)+0.12*_jw*(1-min(1.0,2*_smw)))
+        for k_ in ('mouthSmileLeft','mouthSmileRight'): w[k_]=w.get(k_,0.0)*(1-0.15*min(1.0,_jw*2))
+    _pf=max(w.get('mouthPucker',0.0),w.get('mouthFunnel',0.0))
+    if _pf>0:
+        for k_ in ('mouthStretchLeft','mouthStretchRight'): w[k_]=w.get(k_,0.0)*(1-0.6*_pf)
     for k,v in w.items():
         if v and k in names: V=V+Dm[names.index(k)]*v*GAIN.get(k,1.0)
+    if _jw>0: V=V+DSUB*_jw
     V=_corners(V,w)
     # the rest seal only applies to a closed mouth: as the jaw opens, the lips return to where the photos put them (upper lip back up off the teeth)
     _o=min(1.0,2.5*w.get('jawOpen',0.0)+2.0*w.get('lipGap',0.0)+1.5*max(w.get('mouthUpperUpLeft',0.0),w.get('mouthUpperUpRight',0.0)))
@@ -438,9 +615,13 @@ def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0),hair_lag=(0.0,0.0)):
     # Edgar 16:53Z: in his smile the upper lip rises off the teeth and thins, showing most of each upper crown; ours stayed down over them
     if _sm>0: V[:len(UPLIP_IN)]+=(UPLIP_IN[:,None]*_sm)*(G['ya']*float(__import__('os').environ.get('SMILE_ULIFT','0.0040'))-G['fwd']*0.0004)[None]
     # closed lids never sink into the eyeball
+    # lids blink along the eyeball's arc (Edgar 18:21Z): lid skin close to the globe keeps its rest distance from the eye centre as it
+    # moves, so it slides over the sphere (and over the corneal bulge) instead of cutting a straight chord through it
     for e in range(2):
-        ids=_near[e]; d=V[ids]-EY[e,:3]; r=np.linalg.norm(d,axis=1); lim=EY[e,3]+0.0007
-        m=r<lim; V[ids[m]]=EY[e,:3]+d[m]/r[m,None]*lim
+        ids=_near[e]; d=V[ids]-EY[e,:3]; r=np.linalg.norm(d,axis=1); r0=_NEAR_R0[e]
+        tgt=np.maximum(EY[e,3]+0.0007+CORNEA*0.6,r0*_NEAR_W[e]+r*(1-_NEAR_W[e]))
+        V[ids]=EY[e,:3]+d/r[:,None]*tgt[:,None]
+    V[:nA]=V[:nA]*(1-EAR_LOCK[:,None])+Vm[:nA]*EAR_LOCK[:,None]   # ears never move with expressions or the jaw
     E=eyeV.copy()
     if gaze[0] or gaze[1]:
         Rg=_rotm(_ya,gaze[0])@_rotm(_xa,-gaze[1])
@@ -454,6 +635,7 @@ def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0),hair_lag=(0.0,0.0)):
                 Hh=Hh*(1-t_)+((Hh-HEAD_PIV)@Rl.T+HEAD_PIV)*t_
         A=np.r_[A,Hh]
     if LASH is not None: A=np.r_[A,_lashV(V)]
+    if EARM is not None: A=np.r_[A,EARM['V']]   # ears: own shells, rigid on the head
     if any(head):
         Rh=_rotm(_ya,head[0])@_rotm(_xa,head[1])@_rotm(_fw,head[2]); A=(A-HEAD_PIV)@Rh.T+HEAD_PIV
     return A
@@ -463,16 +645,18 @@ def _mat():
     skin=z.copy(); fp=np.arange(nS,nS+int(G['nface'])); skin[fp]=1.0
     ch=Vm[nS+152]; below=(Vm[:nA]-ch)@G['ya']<0.0; skin[:nA][below]=np.maximum(skin[:nA][below],1.0)
     lip=z.copy(); lip[_fi[_inL]]=1.0; lip[:len(LOLIP_W)]=np.maximum(lip[:len(LOLIP_W)],LOLIP_W); lip[:len(UPLIP_W2)]=np.maximum(lip[:len(UPLIP_W2)],UPLIP_W2)
+    if 'BALD_SKIN' in globals(): skin[:nA]=np.maximum(skin[:nA],BALD_SKIN)   # scalp gets the same skin detail as the face
     skin=np.clip(skin-lip,0,1)
     g=lambda c,r: np.exp(-(np.linalg.norm(A0-c,axis=1)/r)**2)
     freck=np.clip(g(Vm[nS+6],0.016)+g(Vm[nS+1],0.012)+0.8*g(Vm[nS+50]+G['ya']*0.008,0.016)+0.8*g(Vm[nS+280]+G['ya']*0.008,0.016),0,1)
     rosy=np.clip(g(Vm[nS+50],0.02)+g(Vm[nS+280],0.02)+0.7*g(Vm[nS+1],0.009),0,1)
     eye=z.copy(); e0=len(Vm); eye[e0:e0+len(eyeV)]=1.0
     hair=z.copy()
-    if HAIR is not None: _h0=len(Vm)+len(eyeV)+len(linV); hair[_h0:_h0+len(HAIR['idx'])]=1.0
+    htip=z.copy()
+    if HAIR is not None: _h0=len(Vm)+len(eyeV)+len(linV); hair[_h0:_h0+len(HAIR['idx'])]=1.0; htip[_h0:_h0+len(HAIR['idx'])]=HAIR['tip']
     pad=lambda a,v: np.r_[a,np.full((n-len(a),)+a.shape[1:],v)]
-    return {'eyu':pad(EYE_U,0.2),'eyl':pad(EYE_L,0.2),'eyt':pad(EYE_T,0.0),'eya':pad(EYE_A,0.0),'lipsd':pad(LIP_SD,0.05),'lipz':pad(LIP_Z,0.0),'skinc':pad(_skinc,0.5),'lipcol':_lipU,'rest':A0,'skin':skin,'lip':lip,'freck':freck,'rosy':rosy,'eye':eye,'hair':hair,'crown':Vm[nS+10]-G['fwd']*0.06+G['ya']*0.04,'ax':(G['xa'],G['ya'],G['fwd'])}
-if HAIR is not None:
+    return {'eyu':pad(EYE_U,0.2),'eyl':pad(EYE_L,0.2),'eyt':pad(EYE_T,0.0),'eya':pad(EYE_A,0.0),'lipsd':pad(LIP_SD,0.05),'lipz':pad(LIP_Z,0.0),'skinc':pad(_skinc,0.5),'lipcol':_lipU,'rest':A0,'skin':skin,'lip':lip,'freck':freck,'rosy':rosy,'eye':eye,'hair':hair,'htip':htip,'hrough':(HAIR['rough'] if HAIR is not None and 'rough' in HAIR else 0.5),'crown':Vm[nS+10]-G['fwd']*0.06+G['ya']*0.04,'ax':(G['xa'],G['ya'],G['fwd'])}
+if HAIR is not None and not BALD:
     # under the fringe the skin is forehead (seen between the strands), shaded a little by the hair; scalp colour elsewhere
     _hc0=(Vm[nS+234]+Vm[nS+454])/2; _zf=(Vm[:nA]-_hc0)@G['fwd']; _fr=np.clip((_zf+0.01)/0.02,0,1)[:,None]
     _fh=(Vm[nS+151]+Vm[nS+9])/2; _fsel=np.arange(nS,nS+int(G['nface']))[(HAIR['wsc'][nS:nS+int(G['nface'])]==0)&(np.linalg.norm(Vm[nS:nS+int(G['nface'])]-_fh,axis=1)<0.02)]
@@ -510,4 +694,41 @@ for (_w_,_sg_),_li in zip(CORNER,(61,291)):
     _pc=Vm[nS+_li]+_sg_*G['xa']*0.0018+G['ya']*0.0008; _dd=np.linalg.norm(Vm[:nA]-_pc,axis=1)
     _sh=float(__import__('os').environ.get('CORNER_SH','0.15'))*np.exp(-(_dd/0.0032)**2)
     COL[:nA]*=(1-_sh)[:,None]; _skinc[:nA]*=(1-_sh)[:,None]
+# ---- "chompy" mouth fixes (Edgar 18:21Z) ----
+# 1) jaw skinning falloff: the jawOpen shape is smoothed as a field over the lower cheeks, nasolabial area and under the chin, so
+#    the skin stretches gradually from the moving jaw to the still midface (no hinge line). Lips, teeth and the mouth inside keep theirs.
+JAW_SMOOTH=int(__import__('os').environ.get('JAW_SMOOTH','30'))
+if 'jawOpen' in names and JAW_SMOOTH>0 and '_Ad' in globals():
+    _ji=names.index('jawOpen'); _D=Dm[_ji][:nA].copy()
+    _hc=(Vm[nS+234]+Vm[nS+454])/2; _mc=(Vm[nS+61]+Vm[nS+291])/2
+    _y=(Vm[:nA]-_mc)@G['ya']; _dm=np.linalg.norm(Vm[:nA]-_mc,axis=1)
+    _ynose=float((Vm[nS+2]-_mc)@G['ya'])
+    _sw=np.clip((_dm-0.012)/0.010,0,1)*np.clip((_ynose-_y)/0.008,0,1)*(1-EAR_LOCK)   # outside the lips, below the nose
+    _sw*=np.clip(1-np.abs((Vm[:nA]-_hc)@G['xa'])/0.075,0,1)**0.5
+    for _ in range(JAW_SMOOTH): _D=_D+0.5*_sw[:,None]*((_Ad@_D)/_dg[:,None]-_D)
+    Dm[_ji][:nA]=_D
+    # 2) under-chin (submental / upper neck) corrective driven by jawOpen: the soft tissue between chin and throat follows the
+    #    chin down part way and bunches forward a little instead of staying put and creasing
+    _chin=Vm[nS+152]; _cy=(Vm[:nA]-_chin)@G['ya']; _cz=(Vm[:nA]-_chin)@G['fwd']
+    _sub=np.clip(-_cy/0.006,0,1)*np.clip(1+_cy/0.045,0,1)*np.clip((_cz+0.055)/0.03,0,1)*np.clip(1-np.abs((Vm[:nA]-_hc)@G['xa'])/0.055,0,1)
+    for _ in range(10): _sub=(_Ad@_sub+_sub)/(_dg+1)
+    _Dc=Dm[_ji][nS+152]
+    DSUB=np.zeros_like(Vm); DSUB[:nA]=_sub[:,None]*(0.30*_Dc[None]+G['fwd'][None]*0.0008)
+else: DSUB=np.zeros_like(Vm)
+# 3) mouth interior occlusion: teeth and tongue darken with depth behind the lips (back molars, tongue root sit in shadow)
+_ti=np.where(tag==2)[0]; _td=np.clip((((Vm[lp].mean(0)-Vm[_ti])@G['fwd'])-0.006)/0.025,0,1)
+COL[_ti]*=(1-float(__import__('os').environ.get('MOUTH_AO','0.25'))*_td)[:,None]
+EARM=None
+if NEW_EAR and '_Ad' in globals():
+    _we=np.maximum(np.clip(EAR_W[:nA]/0.25,0,1),np.clip(_NOTCH/0.25,0,1))
+    for _ in range(int(__import__('os').environ.get('EAR_FLAT','80'))): Vm[:nA]=Vm[:nA]+0.5*_we[:,None]*((_Ad@Vm[:nA])/_dg[:,None]-Vm[:nA])
+    import ear7 as _ear7
+    _eo=len(posed({}))
+    # old scan ear paint (its shadows, the dark lobe spot) becomes plain skin diffused from around it; the new ears cover the root
+    _fx=(_we<0.02)&np.isfinite(COL[:nA]).all(1); _Ce=COL[:nA].copy()
+    for _ in range(150): _Ce=np.where(_fx[:,None],_Ce,(_Ad@_Ce)/_dg[:,None])
+    COL[:nA]=COL[:nA]*(1-_we[:,None])+_Ce*_we[:,None]
+    _skinc[:nA]=_skinc[:nA]*(1-_we[:,None])+_Ce*_we[:,None]
+    _EV,_EF,_EC=_ear7.place_ears(Vm,G,nS,nA,COL,angle=float(__import__('os').environ.get('EAR_ANGLE','18')),L=float(__import__('os').environ.get('EAR_L','0.051')))
+    EARM={'V':_EV,'n':len(_EV)}; F=np.r_[F,_EF+_eo]; COL=np.r_[COL,_EC]
 MAT=_mat()
