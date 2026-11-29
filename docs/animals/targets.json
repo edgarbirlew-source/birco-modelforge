@@ -1835,5 +1835,11 @@
     "20261128T195424Z-21cf6c"
    ]
   }
- ]
+ ],
+ "pause": {
+  "since": "2026-11-29T15:43Z",
+  "until": "2026-12-02 (Edgar's credits reset)",
+  "by": "Edgar",
+  "note": "Mass asset library paused: no new builds, GPU or API runs. Where this lane stopped: viability assessment, 191-animal master list, permanent registry and tracker are merged (PR #470). First on resume: refresh the GPU ledger snapshot (--refresh-gpu), take the pilot lane's picks (snake = rattlesnake, bear = black bear reusing cr2_black_bear_v4), then the owner decisions in docs/ANIMAL_LIBRARY_VIABILITY.md section 10."
+ }
 }
