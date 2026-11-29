@@ -232,7 +232,7 @@ def build(B):
         bm = bmesh.new()
         span = 0.86 if gt else 0.84; uw = 4.50 if gt else 4.66; zw = 1.24 if gt else 1.30      # mf19 (release review, GTD sheet): GT wing over the deck, not behind the tail
         sec = [(-0.17, 0.0), (-0.1, 0.03), (0.05, 0.03), (0.17, -0.005), (0.16, -0.02), (0.0, -0.01), (-0.16, -0.012)]
-        sweep(bm, [V(uw, y, zw + 0.02 * (abs(y) / span) ** 2) for y in np.linspace(span, -span, 17)], sec, 0, up=Vector((0, 0, 1)))
+        sweep(bm, [V(uw, y, zw + (0.0 if gt else 0.02) * (abs(y) / span) ** 2) for y in np.linspace(span, -span, 17)], sec, 0, up=Vector((0, 0, 1)))   # mf20: GT blade straight (review: centre read as sagging)
         for sx in (1, -1):
             box(bm, V(uw, sx * (span + 0.006), zw - 0.01), (0.004, 0.15, 0.05) if gt else (0.005, 0.17, 0.06), 0)           # end plates (mf19: GT thinner)
             for yy in (0.36,):
