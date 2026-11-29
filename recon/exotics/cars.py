@@ -408,7 +408,7 @@ def sto():
         HC=[(1.25, 0.000), (0.95, 0.000), (0.90, 0.054), (0.86, 0.099), (0.76, 0.133), (0.66, 0.165), (0.56, 0.192), (0.46, 0.217),
             (0.36, 0.237), (0.26, 0.250), (0.16, 0.257), (0.06, 0.260), (-0.14, 0.256), (-0.34, 0.245), (-0.54, 0.227), (-0.70, 0.204),
             (-0.90, 0.159), (-1.10, 0.111), (-1.30, 0.071), (-1.50, 0.036), (-1.66, 0.013), (-1.74, 0.000), (-2.4, 0.000)],
-        gh_inset=0.23, tumble=0.40, roof_full=0.260,
+        gh_inset=0.25, tumble=0.52, roof_full=0.260,
         NT=5.5, NB=3.6, ZC=0.40,                         # crisp, faceted Lamborghini section (Y and hexagon design language)
         door=(0.80, -0.48), zsill=0.24,
         side_glass_rear=-0.62,
@@ -417,7 +417,7 @@ def sto():
         interior=dict(y_seat=-0.35, y_dash=0.56, z_dash=0.78, hw=0.78, y_front=0.76, y_rear=-0.80, x_seat=0.36),
         front=dict(
             # Y headlamp: slim lamp swept up and back along the cofango edge, with the Y daytime-running strip
-            lamps=[dict(q=[(0.50, 0.610), (0.86, 0.640), (0.90, 0.690), (0.56, 0.660)], depth=0.045, nu=18, nv=6,
+            lamps=[dict(q=[(0.40, 0.585), (0.88, 0.615), (0.93, 0.690), (0.50, 0.650)], depth=0.05, nu=20, nv=6,
                         strips=[[(0.05, 0.30), (0.50, 0.40), (0.95, 0.70)], [(0.50, 0.40), (0.62, 0.85)]],
                         projectors=[(0.70, 0.50, 0.026), (0.84, 0.55, 0.022)])],
             # big corner intakes (brake cooling) and the wide centre radiator mouth of the cofango
