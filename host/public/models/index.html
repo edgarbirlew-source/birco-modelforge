@@ -13,13 +13,7 @@ h1{font-size:24px;margin:4px 0 2px}h2{font-size:18px;margin:0 0 8px}.sub{color:v
 #badge{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:6px;font-size:13px;pointer-events:none}
 #loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none}
 #loading[hidden]{display:none}
-#model-rotation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 0;padding:0;border:0;min-inline-size:0}
-.rotation-axis{display:grid;grid-template-columns:1fr 3.6em;grid-template-areas:"label angle" "slider slider";align-items:center;min-width:0;font-size:14px}
-.rotation-axis span{grid-area:label}.rotation-axis output{grid-area:angle;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
-.rotation-axis input{grid-area:slider;width:100%;min-width:0;min-height:44px;margin:0;accent-color:var(--accent);touch-action:pan-y}
-@media(max-width:550px){#view:not(.mf-full):not(.mfp-pinned){height:min(62vh,max(200px,calc(100dvh - 405px - env(safe-area-inset-bottom,0px))))!important}#model-rotation{grid-template-columns:1fr;gap:0}.rotation-axis{grid-template-columns:6.6em minmax(0,1fr) 3.6em;grid-template-areas:"label slider angle";gap:8px}}
-#view.mf-full+#model-rotation{position:fixed;z-index:1001;bottom:max(66px,calc(env(safe-area-inset-bottom,0px) + 59px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));max-width:540px;margin:auto;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
-@media(max-height:500px){#view.mf-full+#model-rotation{grid-template-columns:repeat(3,minmax(0,1fr))}.rotation-axis{grid-template-columns:1fr 3.6em;grid-template-areas:"label angle" "slider slider";gap:0}}
+@media(max-width:550px){#view:not(.mf-full):not(.mfp-pinned){height:min(62vh,max(200px,calc(100dvh - 405px - env(safe-area-inset-bottom,0px))))!important}}
 [hidden]{display:none!important} /* .row and other display rules must not show hidden parts (cars showed Recon's Moves) */
 .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
 button{font:inherit;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;cursor:pointer}
@@ -64,11 +58,6 @@ details.mfdet .mfdet-body{padding:0 12px 10px;max-height:50vh;overflow:auto}
 
 <div class="card">
   <div id="view"><span id="badge">Pick a model</span><div id="loading" hidden>Loading…</div></div>
-  <fieldset id="model-rotation" aria-label="Rotate model" hidden>
-    <div class="rotation-axis"><span><label for="pitch-x">Pitch (X)</label></span><input id="pitch-x" type="range" min="-180" max="180" value="0"><output for="pitch-x">0°</output></div>
-    <div class="rotation-axis"><span><label for="turn-y">Turn (Y)</label></span><input id="turn-y" type="range" min="-180" max="180" value="0"><output for="turn-y">0°</output></div>
-    <div class="rotation-axis"><span><label for="roll-z">Roll (Z)</label></span><input id="roll-z" type="range" min="-180" max="180" value="0"><output for="roll-z">0°</output></div>
-  </fieldset>
   <div id="mfc-slot" class="mfc-panel" hidden></div>
   <div class="row" id="moves" hidden></div>
   <div id="mfp-slot"></div>
@@ -87,7 +76,7 @@ details.mfdet .mfdet-body{padding:0 12px 10px;max-height:50vh;overflow:auto}
 </div>
 </div>
 
-<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261129" defer></script><script src="/mf-shell.js?v=20261128" defer></script>
+<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261129f" defer></script><script src="/mf-shell.js?v=20261128" defer></script>
 <script>/* report page errors to the server log and on screen, so a phone-only failure is never silent */(function () {
   var n = 0; function rep(m) { m = String(m).slice(0, 500); var lib = document.getElementById('lib');
     if (lib && !window.__mfModelsReady) lib.innerHTML = '<span class="note bad">The page hit a problem: ' + m.replace(/[&<>"']/g, '') + '. It was reported, and a reload may fix it.</span>';
@@ -105,7 +94,6 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { candidateBadge, candidateItem, candidateDecisionFeedback, saveCandidateDecision } from './candidates.mjs?v=kit1';
-import { modelRotation } from '/mf-model-rotation.mjs';
 import { PartLooks } from '/mf-parts.js?v=20261129s';
 window.__mfStep = 'imports loaded';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
@@ -131,23 +119,19 @@ const ctl = new OrbitControls(cam, R.domElement); ctl.enableDamping = true; ctl.
 const grid = new THREE.GridHelper(10, 20, 0x888888, 0xbbbbbb); grid.material.opacity = .35; grid.material.transparent = true; scene.add(grid);
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 let shown = null, mixer = null, action = null; const cache = {}, clock = new THREE.Clock();
-const rotation = modelRotation($('model-rotation'), ([pitch, , roll], interactive) => {
-  grid.visible = !pitch && !roll;
-  if (interactive) window.__mfView.pauseSpin?.();
-});
 // skinned meshes (Recon) only report their true size once the skeleton has been posed
 function boxOf(obj) { obj.updateMatrixWorld(true); obj.traverse(o => { if (o.isSkinnedMesh) o.skeleton.update(); }); return new THREE.Box3().setFromObject(obj); }
 function frame(obj) {
   const b = boxOf(obj), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
   const d = Math.max(s.x, s.y, s.z) * 1.7 * Math.max(1, (4 / 3) / cam.aspect);
+  cam.up.set(0, 1, 0); // free turn may have tipped the camera
   ctl.target.copy(c); cam.position.set(c.x + d * .75, c.y + d * .35, c.z + d * .9); cam.near = d / 200; cam.far = d * 30; cam.updateProjectionMatrix();
   grid.position.y = b.min.y; grid.scale.setScalar(Math.max(0.2, d / 6));
 }
 window.__mfView = {
-  camera: cam, controls: ctl, baseAspect: 4 / 3, modelAxes: true,
+  camera: cam, controls: ctl, baseAspect: 4 / 3, noTurnSlider: true, // drag turns the model any way (mf-mobile.js free turn); no X/Y/Z sliders
   reset() {
     if (!shown) return;
-    rotation.setModel(shown);
     // Drain any remaining drag inertia before restoring the original camera.
     ctl.enableDamping = false; ctl.update(); ctl.enableDamping = true;
     frame(shown); ctl.update();
@@ -246,7 +230,6 @@ async function show(item) {
     const back=document.createElement('button');back.type='button';back.textContent='Show before';back.onclick=()=>show(item.previewBase);
     $('details').prepend(back);
   }
-  rotation.setModel(null);
   if (!glb || item.candidate) {
     if (shown) scene.remove(shown);
     shown = null; mixer = null; action = null; $('moves').hidden = true; looks.detach();
@@ -265,7 +248,7 @@ async function show(item) {
       moves.hidden = false; moves.onclick = e => { const m = e.target.dataset?.m; if (m === undefined) return; if (m === '') { mixer.stopAllAction(); action = null; g.scene.traverse(o => { if (o.isSkinnedMesh) o.skeleton.pose(); }); moves.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === '')); } else playMove(g, m); };
       playMove(g, g.animations.some(a => a.name === 'idle') ? 'idle' : g.animations[0].name);
     } else moves.hidden = true;
-    rotation.setModel(shown); frame(shown); $('loading').hidden = true;
+    frame(shown); $('loading').hidden = true;
     const asset = src && g.sourceSHA ? {source:src,id:src==='generated'?item.key.slice(4):item.key,title:item.title,sha256:g.sourceSHA} : null;
     if (asset) window.mfCorrections?.set(asset);
     looks.attach(g.scene, g, asset, { readOnly: item.candidate ? 'Candidate export is view-only.' : ARCHIVE ? 'Archived models are view-only: you can try looks here, but they are not saved. Open a library model to save a look.' : item.previewBase ? 'This is an edited copy that is not accepted yet, so looks cannot be saved on it. Accept it as a version first, or Show before.' : '' });
@@ -328,7 +311,7 @@ async function deleteItem(it) {
   if (sel && sel !== it && sel.previewBase !== it) { renderCats(); return; } // deleted from its card while another model is open: keep that one
   sel = null; renderCats();
   if (next && wasLib) show(next);
-  else { if (shown) scene.remove(shown); shown = null; rotation.setModel(null); looks.detach(); $('moves').hidden = true; $('badge').textContent = 'Deleted. Restore it from the Archive page.'; $('details').innerHTML = `<p class="note" style="margin-top:12px">“${esc(it.title)}” is in Deleted models on the <a href="?view=archive">Archive page</a>. Nothing was erased.</p>`; if (!ARCHIVE) { const url = new URL(location.href); url.searchParams.delete('m'); history.replaceState(null, '', url); } }
+  else { if (shown) scene.remove(shown); shown = null; looks.detach(); $('moves').hidden = true; $('badge').textContent = 'Deleted. Restore it from the Archive page.'; $('details').innerHTML = `<p class="note" style="margin-top:12px">“${esc(it.title)}” is in Deleted models on the <a href="?view=archive">Archive page</a>. Nothing was erased.</p>`; if (!ARCHIVE) { const url = new URL(location.href); url.searchParams.delete('m'); history.replaceState(null, '', url); } }
 }
 async function restoreItem(it, btn) {
   btn.disabled = true; btn.textContent = 'Restoring…';
