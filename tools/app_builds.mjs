@@ -63,12 +63,12 @@ async function poll() {
   }
   if (process.env.MF_QUEUE_ONLY) return; // the queue job only adds the build; the one-at-a-time build job collects it
   const { builds: list } = await (await app('/api/inbox/builds')).json();
-  // oldest first, at most MF_TAKE (default 3) per run; builds whose name has a word from MF_FIRST or the repo file
+  // oldest first, at most MF_TAKE (default 6) per run, built side by side; builds whose name has a word from MF_FIRST or the repo file
   // .github/app-builds-first.txt (comma or line separated) jump the queue, so the owner's priority holds for scheduled runs too
   let words = process.env.MF_FIRST || ''; try { if (!words) words = await readFile(new URL('../.github/app-builds-first.txt', import.meta.url), 'utf8'); } catch {}
   const first = words.toLowerCase().split(/[,\n]/).map(w => w.trim()).filter(w => w && !w.startsWith('#'));
   const hit = b => first.some(w => (b.name || '').toLowerCase().includes(w));
-  const order = list.slice().reverse(), n = Math.max(1, Math.min(4, +(process.env.MF_TAKE || 3)));
+  const order = list.slice().reverse(), n = Math.max(1, Math.min(8, +(process.env.MF_TAKE || 6)));
   const take = [...order.filter(hit), ...order.filter(b => !hit(b))].slice(0, n);
   for (const b of take) {
     const d = join(WORK, b.id); await mkdir(d, { recursive: true });
