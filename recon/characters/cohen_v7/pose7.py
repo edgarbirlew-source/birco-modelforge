@@ -365,6 +365,22 @@ def smile_col(sm):
     c[:nA]*=(1-0.20*k*_FOLD-0.10*k*_LID)[:,None]
     c[:nA]=c[:nA]*(1+0.05*k*_AP)[:,None]+np.array([0.035,-0.005,-0.005])[None]*(k*_AP)[:,None]
     return c
+# Edgar 14:08Z "corners of his mouth still look too stiff": his corners travel 3-9x further than the morph rig moves them
+# (video, head pose removed: lateral std 1.8 mm vs 0.5, vertical 4 mm vs 0.5). Free corner handles, in mm, per side:
+# cornerOutA/B slide each corner out (and back round the teeth), cornerUpA/B lift it; the lips stretch between.
+_FW=float(np.linalg.norm(Vm[nS+234]-Vm[nS+454]))
+_mid=(Vm[nS+234]+Vm[nS+454])/2; _xs=(Vm-_mid)@G['xa']
+_mv=(tag==0)|(tag==1); _mv[nA:]&=(tag[nA:]==1)
+CORNER=[]
+for _li in (61,291):
+    _c=Vm[nS+_li]; _sg=np.sign((_c-_mid)@G['xa']); _d=np.linalg.norm(Vm-_c,axis=1)
+    _w=np.exp(-(_d/float(__import__('os').environ.get('CORNER_R','0.011')))**2)*np.clip(0.5+_sg*_xs/0.008,0,1)*_mv
+    CORNER.append((_w,_sg))
+def _corners(V,w):
+    for (cw,sg),s_ in zip(CORNER,'AB'):
+        o=w.get('cornerOut'+s_,0.0)*0.001; u=w.get('cornerUp'+s_,0.0)*0.001
+        if o or u: V+=cw[:,None]*(o*(sg*G['xa']-0.35*G['fwd'])+u*G['ya']-0.25*abs(u)*G['fwd'])[None]
+    return V
 def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0),hair_lag=(0.0,0.0)):
     V=Vm.copy(); w=dict(w)
     if gaze[1]<0:   # looking down: upper lids come down with the iris
@@ -374,6 +390,7 @@ def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0),hair_lag=(0.0,0.0)):
     if w.get('cheekSquint',0): V=V+_DCHEEK*w['cheekSquint']
     for k,v in w.items():
         if v and k in names: V=V+Dm[names.index(k)]*v*GAIN.get(k,1.0)
+    V=_corners(V,w)
     # the rest seal only applies to a closed mouth: as the jaw opens, the lips return to where the photos put them (upper lip back up off the teeth)
     _o=min(1.0,2.5*w.get('jawOpen',0.0)+2.0*w.get('lipGap',0.0)+1.5*max(w.get('mouthUpperUpLeft',0.0),w.get('mouthUpperUpRight',0.0)))
     if _o>0: V[lp]-=_sealD*_o
@@ -430,4 +447,9 @@ if HAIR is not None:
     _wf=np.maximum(HAIR['wsc'],HAIR['H'].astype(float)*_fr[:,0])   # the whole fringe zone, edge included (gaps between strands)
     for _ in range(3): _wf=np.maximum(_wf,((_Ad@_wf)/_dg)*_fr[:,0])
     COL[:nA]=COL[:nA]*(1-_wf[:,None])+_sc*_wf[:,None]   # scalp only where the hair covers (was overwriting the whole head paint)
+# a small soft pocket of shadow just outside each mouth corner (commissure), so the corner reads as a fold, not a drawn point
+for (_w_,_sg_),_li in zip(CORNER,(61,291)):
+    _pc=Vm[nS+_li]+_sg_*G['xa']*0.0020; _dd=np.linalg.norm(Vm[:nA]-_pc,axis=1)
+    _sh=float(__import__('os').environ.get('CORNER_SH','0.30'))*np.exp(-(_dd/0.0032)**2)
+    COL[:nA]*=(1-_sh)[:,None]; _skinc[:nA]*=(1-_sh)[:,None]
 MAT=_mat()
