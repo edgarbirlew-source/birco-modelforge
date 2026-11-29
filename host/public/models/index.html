@@ -7,6 +7,9 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
 .wrap{max-width:980px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-left,0px)) 40px}
 h1{font-size:24px;margin:4px 0 2px}h2{font-size:18px;margin:0 0 8px}.sub{color:var(--mute);margin:0 0 12px}
+/* Edgar 2026-11-29: the category picker sits up by the title (it replaced the long help line), so the view gets the room */
+.tophead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:2px 0 10px}.tophead h1{margin:0}
+.topcat{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--mute);flex:1 1 220px;max-width:420px}.topcat select{flex:1;min-width:0;min-height:44px;font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--accent);border-radius:6px;padding:6px 10px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:14px}
 #view{position:relative;height:min(62vh,520px);border-radius:6px;overflow:hidden;background:var(--view)}
 #view canvas{display:block;width:100%;height:100%}
@@ -53,8 +56,8 @@ details.mfdet>summary small{font-weight:400;color:var(--mute);margin-left:6px}
 details.mfdet .mfdet-body{padding:0 12px 10px;max-height:50vh;overflow:auto}
 </style></head><body>
 <div class="wrap">
-<h1>Models</h1>
-<p class="sub">Open a scene kit and choose an asset to preview or review. Each decision applies to that asset’s exact revision.</p>
+<div class="tophead"><h1>Models</h1><label class="topcat"><span>Category</span><select id="topcat" aria-label="Category"></select></label></div>
+<p class="sub" hidden>Open a scene kit and choose an asset to preview or review. Each decision applies to that asset’s exact revision.</p>
 
 <div class="card">
   <div id="view"><span id="badge">Pick a model</span><div id="loading" hidden>Loading…</div></div>
@@ -392,9 +395,13 @@ function renderCats() {
   if (!ARCHIVE) { const jobs = JOBS.filter(x => catOf(x) === curCat); $('made').innerHTML = jobs.length ? jobs.map(itemHtml).join('') : `<span class="note">${JOBS.length ? 'Nothing made in this category yet.' : 'Nothing yet. Build one on the Uploads screen.'}</span>`; bindList($('made'), jobs); }
   if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === (sel.kit?.key || sel.key)));
   $('animal-lib').hidden = ARCHIVE || curCat !== 'creatures';
+  $('topcat').innerHTML = CATS.map(c => `<option value="${esc(c.id)}"${c.id === curCat ? ' selected' : ''}>${esc(c.label)} (${n(c.id)})</option>`).join('');
   sw?.refresh();
 }
 $('cats').onclick = e => { const c = e.target.closest('button')?.dataset.c; if (!c) return; curCat = c; try { sessionStorage.setItem(CAT_KEY, c); } catch {} renderCats(); };
+// top category picker: same as the category buttons, and it opens the first model of that category right away
+$('topcat').onchange = e => { const c = e.target.value; if (!c) return; curCat = c; try { sessionStorage.setItem(CAT_KEY, c); } catch {} renderCats();
+  if (!sel || catOf(sel.kit || sel.previewBase || sel) !== c) { const f = (ARCHIVE ? LIB : [...LIB, ...JOBS.filter(x => x.glb)]).find(x => catOf(x) === c); if (f) show(f); } };
 async function loadLib() {
   const d = await getJSON('library.json'); CATS = Array.isArray(d.categories) && d.categories.length ? d.categories : DEFAULT_CATS;
   if (!CATS.some(c => c.id === 'people')) CATS.splice(Math.max(1, CATS.findIndex(c => c.id === 'characters') + 1), 0, { id: 'people', label: 'People' });
@@ -410,7 +417,7 @@ async function loadLib() {
     LIB = a.models.filter(m => !rm[m.id]).map(m => ({ ...archItem(m), tag: 'Archived', tagCls: 'warn' }));
     renderDeleted();
     document.querySelector('h1').textContent = 'Archive'; $('libh').textContent = 'Archived models';
-    document.querySelector('.sub').innerHTML = 'Models you deleted (with Restore), then old, rejected and unfinished models taken out of the library. No file here was erased. <a href="/models/">Back to the library</a>';
+    document.querySelector('.sub').hidden = false; document.querySelector('.sub').innerHTML = 'Models you deleted (with Restore), then old, rejected and unfinished models taken out of the library. No file here was erased. <a href="/models/">Back to the library</a>';
     $('archlink').hidden = true; $('madecard').hidden = true; $('make').hidden = true;
   } else { await window.mfRemove.load(); FINISHED = new Set(d.models.flatMap(m => String(m.source || '').match(/\b\d{8}T\d{6}Z-[0-9a-f]{6}\b/g) || [])); LIB = d.models.filter(m => !window.mfRemove.has(m.id)).map(m => ({ ...m, wb: true, key: m.id, rmKey: m.id, rmFrom: 'library', game: window.mfRemove.gameNote(m), sub: `${m.kind} · ${m.date}`, glb: m.glb, tag: !m.checks.every(c => c[1] !== false) ? 'Check failed' : m.use === 'preview' ? 'Draft' : 'Checks pass', tagCls: !m.checks.every(c => c[1] !== false) ? 'bad' : m.use === 'preview' ? 'warn' : 'ok' })); }
   if (!ARCHIVE) {
