@@ -4213,7 +4213,7 @@
    "checks": [
     [
      "Outline against Edgar's 9 photos, per photo (recon/comet/photo_gates.py, pass 0.90): PENDING",
-     true
+     null
     ],
     [
      "Smooth (no crease over 20 deg off the declared lines), overlap, orphan, size, profile, paint: all PASS on the game copy (evidence/comet_g1/gates_game_lod.json)",
