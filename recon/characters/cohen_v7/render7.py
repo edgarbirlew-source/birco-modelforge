@@ -18,7 +18,7 @@ gv=(rb('eyeLookUpLeft')+rb('eyeLookUpRight')-rb('eyeLookDownLeft')-rb('eyeLookDo
 okb=TK['ok'].astype(bool); gh=np.interp(ix,ix[okb],gh[okb]); gv=np.interp(ix,ix[okb],gv[okb])
 GAZE=np.c_[np.clip(savgol_filter((gh-np.median(gh))*32,5,1),-28,28),np.clip(savgol_filter((gv-np.median(gv))*24,5,1),-20,18)]
 BOOST={'browInnerUp':1.4,'browOuterUpLeft':1.4,'browOuterUpRight':1.4,'browDownLeft':1.3,'browDownRight':1.3,'eyeSquintLeft':1.5,'eyeSquintRight':1.5,
-       'mouthSmileLeft':1.25,'mouthSmileRight':1.25,'eyeWideLeft':1.3,'eyeWideRight':1.3,
+       'mouthSmileLeft':1.4,'mouthSmileRight':1.4,'eyeWideLeft':1.3,'eyeWideRight':1.3,
        # more mouth on speech (Edgar 00:03Z: mouth doesn't move enough)
        'jawOpen':1.45,'mouthLowerDownLeft':2.0,'mouthLowerDownRight':2.0,'mouthUpperUpLeft':1.7,'mouthUpperUpRight':1.7,
        'mouthFunnel':1.2,'mouthPucker':1.1,'mouthStretchLeft':1.6,'mouthStretchRight':1.6,'mouthRollLower':1.5,'mouthRollUpper':1.5,
@@ -32,9 +32,11 @@ _R11,_t11=np.load(O+'paint_cams.npy',allow_pickle=True).item()[11]
 def mwidth(V):
     pc=V[nS+np.array([61,291,234,454])]@_R11.T+_t11; uv=pc[:,:2]/pc[:,2:]
     return np.linalg.norm(uv[0]-uv[1])/np.linalg.norm(uv[2]-uv[3])
+import trimesh as _tmh
+_V0=posed({}); NREF=_tmh.Trimesh(_V0,F,process=False).vertex_normals.copy()
 MWR=np.load(WD+'mw_ratio.npy'); _g=np.isfinite(MWR); _ix=np.arange(len(MWR)); MWR=savgol_filter(np.interp(_ix,_ix[_g],MWR[_g]),7,2); MW_BASE=np.nanpercentile(MWR,15); MW_REST=mwidth(posed({}))
 STRETCH_PER=mwidth(posed({'mouthStretchLeft':1,'mouthStretchRight':1}))-MW_REST
-WIDTH_GAIN=1.0; REST_WIDE=0.15   # rest mouth a touch wider (his front photos average 0.36 of face width, model 0.346)
+WIDTH_GAIN=1.0; UPPER_LIFT=0.55; SMILE_TALK=0.45; REST_WIDE=0.15   # rest mouth a touch wider (his front photos average 0.36 of face width, model 0.346)
 print('width base',MW_BASE,'rest',MW_REST,'stretch per',STRETCH_PER)
 os.makedirs(WD+'out',exist_ok=True); parts=[]
 for si,(nm,a,b) in enumerate(seg):
@@ -51,12 +53,16 @@ for si,(nm,a,b) in enumerate(seg):
             need=(MWR[fi]-MW_BASE)*WIDTH_GAIN - (mwidth(posed(w))-MW_REST)
             st=float(np.clip(need/STRETCH_PER,0,1)); w['mouthStretchLeft']=min(1,w['mouthStretchLeft']+st); w['mouthStretchRight']=min(1,w['mouthStretchRight']+st)
         w['mouthStretchLeft']=max(w['mouthStretchLeft'],REST_WIDE); w['mouthStretchRight']=max(w['mouthStretchRight'],REST_WIDE)
+        for k_ in ('mouthUpperUpLeft','mouthUpperUpRight'): w[k_]=max(w[k_],UPPER_LIFT*w['jawOpen'])   # talking lifts his upper lip off the teeth
+        if nm=='Spoken line':   # he smiles while he talks (Edgar 00:30Z)
+            for k_ in ('mouthSmileLeft','mouthSmileRight'): w[k_]=max(w[k_],SMILE_TALK)
         sm=(w['mouthSmileLeft']+w['mouthSmileRight'])/2   # a real smile lifts the cheeks and narrows the eyes
-        w['eyeSquintLeft']=max(w['eyeSquintLeft'],0.6*sm); w['eyeSquintRight']=max(w['eyeSquintRight'],0.6*sm)
+        w['eyeSquintLeft']=max(w['eyeSquintLeft'],0.75*sm); w['eyeSquintRight']=max(w['eyeSquintRight'],0.75*sm); w['cheekSquint']=min(1.0,1.2*sm)
+        for k_ in ('eyeBlinkLeft','eyeBlinkRight'): w[k_]=min(1.0,w[k_]+0.12*sm)   # smiling eyes
         V=posed(w,gaze=tuple(GAZE[fi]),head=tuple(HEAD[fi])); tiles=[]
         fr=cv2.imread(WD+'frames/%05d.jpg'%(fi+1))[30:820,0:720]; tiles.append(cv2.resize(fr,(360,400)))
         for R,t,box,sc in views:
-            im,_=render(V,F,R,t,box,sc,col=COL); tiles.append(cv2.resize(im,(360,400)))
+            im,_=render(V,F,R,t,box,sc,col=smile_col(sm)); tiles.append(cv2.resize(im,(360,400)))
         img=np.hstack(tiles); bar=np.full((40,1080,3),255,np.uint8)
         cv2.putText(bar,'%s   (left: his video, middle/right: new head)'%nm,(10,28),cv2.FONT_HERSHEY_SIMPLEX,0.7,(20,20,20),2,cv2.LINE_AA)
         cv2.imwrite(d+'%04d.jpg'%j,np.vstack([bar,img]))

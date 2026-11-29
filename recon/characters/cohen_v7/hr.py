@@ -17,7 +17,7 @@ def pnp(X,k,LM):
     R,_=cv2.Rodrigues(rv); return R,tv.ravel(),e
 def head_cam(k):
     K,E,C=cam(heads[k]['p'],3000,4000); return E[:3,:3],E[:3,3]
-def render(V,F,R,t,box,scale=1.0,col=None,light='plain'):
+def render(V,F,R,t,box,scale=1.0,col=None,light='plain',nref=None):
     # box: x0,y0,x1,y1 in full-res photo pixels; output (x1-x0)*scale wide
     x0,y0,x1,y1=box; w=int((x1-x0)*scale); h=int((y1-y0)*scale)
     K=KF.copy()*scale; K[2,2]=1; K[0,2]=(1500-x0)*scale; K[1,2]=(2000-y0)*scale
@@ -34,5 +34,9 @@ def render(V,F,R,t,box,scale=1.0,col=None,light='plain'):
     else:
         base=col[f[...,0]]*b0[...,None]+col[f[...,1]]*bu[...,0:1]+col[f[...,2]]*bu[...,1:2]
         sh=0.97+0.08*np.clip(Ncam@L1,0,1)
+        if nref is not None:   # show shape changes (cheeks lifting, creases) as relative shading against the rest pose, painted shading stays
+            Nr=nref[f[...,0]]*b0[...,None]+nref[f[...,1]]*bu[...,0:1]+nref[f[...,2]]*bu[...,1:2]; Nr/=np.linalg.norm(Nr,axis=-1,keepdims=True)+1e-9
+            la=lambda n: 0.35+0.65*np.clip((n@R.T)@L1,0,1)
+            sh=sh*np.clip(la(N)/la(Nr),0.70,1.30)**1.6
     img=np.where(hit[...,None],base*sh[...,None],np.array([0.91,0.92,0.93]))
     return (np.clip(img,0,1)*255).astype(np.uint8)[...,::-1].copy(), hit
