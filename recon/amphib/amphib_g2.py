@@ -32,8 +32,15 @@ PAINT = (20, 179, 166)           # game teal 0x14b3a6
 if _ca: PAINT = tuple(int(c) for c in _ca[0][8:].split(','))
 n_ = lambda k, lo=4: max(lo, int(round(k * Q)))
 
+# --game: the car-game file. The in-game paint check (car-game Perceptifx PFX-M11..M15) reads small dark parts inside the paint as
+# unpainted spots and thin gaps, and wants a dense paint mesh, so the game file paints the small inserts in body colour, leaves out the
+# panel-gap lines and thin light bars (a pixel or two at race distance) and builds the painted panels at a finer pitch.
+GAME = '--game' in ARGS
+PD = 1.8 if GAME else 1.0
+GAME_PART = {'cockpit_coaming': 'paint_body', 'stern_pole': None, 'lamp_stern': None, 'lamp_head_bezel': 'paint_body', 'lamp_tail_bezel': 'paint_livery_yellow', 'panel_gaps': None, 'door_handles': None, 'wipers': None, 'mirror_glass': None, 'lamp_drl': None, 'lamp_tail_bar': None, 'exhaust_cleats': None, 'intake_wells': None, 'intake_slats': None, 'deck_louvres': None}
+
 G.reset(); SC = G.SC
-mat('paint_body', PAINT, 0.3, 0.22)
+mat('paint_body', PAINT, *((0.0, 0.95) if GAME else (0.3, 0.22)))   # game: satin (no clear-coat glint line on every crisp edge)
 mat('paint_livery_yellow', (242, 196, 24), 0.1, 0.28)           # lower hull (game second colour 0xf2c418)
 mat('mech_strake_black', (30, 30, 32), 0.0, 0.6)
 mat('mech_liner_black', (34, 34, 36), 0.0, 0.85)
@@ -63,6 +70,9 @@ LK.materials(master=False)
 
 PARTS = {}
 def put(name, VF, m, parent='body', sharp=None):
+    if GAME and name in GAME_PART:
+        m = GAME_PART[name]
+        if m is None: return
     if name in PARTS: PARTS[name][0].append(VF)
     else: PARTS[name] = ([VF], m, parent, sharp)
 
@@ -99,6 +109,8 @@ def hull_ring(y):
     right = [(0.0, lo(zk)), (chx * 0.5, lo(zk + 0.055)), (chx, lo(zk + 0.11)), (chx + 0.02, lo(zk + 0.13)),          # V bottom, crisp chine
              (hw - 0.02, lo(zs - 0.14)), (hw - 0.004, lo(zs - 0.02)), (hw, lo(zs)), (hw - 0.006, max(zs + 0.015, za + 0.004)),   # flare to the strake crease
              (xe + 0.006, ze - 0.03), (xe, ze - 0.01), (xe - 0.03, ze + 0.004), (xe * 0.6, ze + CROWN * 0.6), (xe * 0.28, ze + CROWN * 0.92)]
+    if GAME:   # same crown, sampled finer so the deck shades smoothly (z = CROWN * (1 - u^2)^1.145 runs through the two points above)
+        right = right[:-2] + [(xe * u, ze + CROWN * (1 - u * u) ** 1.145) for u in (0.86, 0.73, 0.60, 0.48, 0.37, 0.27, 0.18, 0.09)]
     zz = np.maximum.accumulate([p[1] for p in right[:8]])          # never fold: z rises from keel to strake
     right = [(p[0], float(z)) for p, z in zip(right[:8], zz)] + right[8:]
     loop = right + [(0.0, ze + CROWN)] + [(-x, z) for x, z in right[::-1][:-1]]
@@ -106,9 +118,9 @@ def hull_ring(y):
 
 
 def stations():
-    ys = list(np.linspace(YS, YN, n_(110, 40)))
+    ys = list(np.linspace(YS, YN, n_(110 * PD, 40)))
     for (_, yc, _) in (WF, WR):
-        ys += list(yc + np.linspace(-RA - 0.01, RA + 0.01, n_(44, 16)))
+        ys += list(yc + np.linspace(-RA - 0.01, RA + 0.01, n_(44 * PD, 16)))
         ys += [yc - RA - 0.004, yc + RA + 0.004]
     ys += [YS + 0.01, YS + 0.03, YN - 0.01, YN - 0.03]
     return np.unique(np.round(ys, 4))
@@ -369,7 +381,14 @@ for name, (vfs, m, par, sharp) in PARTS.items():
     o = obj(name, V, F, [m], parent=NODES[par], sharp=sharp)
     bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(o.data); bm.free()
 
-o = obj('hull', HV, HF, ['paint_body', 'paint_livery_yellow'], mi=HMI, parent=NODES['body'], sharp=28)
+if GAME:   # game file: the wheel-arch roofs (paint faces facing down) in the black liner colour, so the shadowed arch is not a hole in the paint
+    _V = np.asarray(HV, float)
+    for k, f in enumerate(HF):
+        if HMI[k] == 0:
+            p0, p1, p2 = _V[f[0]], _V[f[1]], _V[f[2]]; n = np.cross(p1 - p0, p2 - p0); ln = np.linalg.norm(n)
+            if ln > 0 and abs(n[2] / ln) > 0.25 and any(abs(_V[list(f), 1].mean() - yc) < RA + 0.02 for (_, yc, _) in (WF, WR)) and _V[list(f), 2].mean() < float(np.mean([DECK(_V[i][1]) for i in f])) - 0.05: HMI[k] = 2
+            elif ln > 0 and abs(n[1] / ln) > 0.6 and _V[list(f), 1].mean() < YS + 0.35: HMI[k] = 1   # transom in the yellow livery: the game's rear weapon bracket and the tail lamps sit on it
+o = obj('hull', HV, HF, ['paint_body', 'paint_livery_yellow', 'mech_liner_black'], mi=HMI, parent=NODES['body'], sharp=28)
 bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(o.data); bm.free()
 o = obj('prop_screw', *pr_, ['mech_bronze'], parent=root, sharp=40); o.location = (0, YS - 0.04, 0.36)
 for nm, (x, y, z), side, w in (('wheel_front_l', WF, -1, TW_F), ('wheel_front_r', WF, 1, TW_F),
@@ -388,7 +407,7 @@ for nm, loc, about in (('mount_gun_front', (0.0, 1.45, deck_z(0, 1.45) + 0.005),
 
 for o in [o for o in SC.objects if o.type == 'MESH']: G.clean_mesh(o)
 if AO:
-    G.bake_ao(fixed={'lamp_': 1.0, 'windscreen_glass': 0.98, 'dash_screen': 1.0}, samples=32)
+    G.bake_ao(fixed={'lamp_': 1.0, 'windscreen_glass': 0.98, 'dash_screen': 1.0, **({'hull': 1.0, 'cockpit_coaming': 1.0, 'mirrors': 1.0} if GAME else {})}, samples=32)
 SC['birco'] = json.dumps({'vehicle': 'amphib', 'blueprint': 'amphib_g2', 'base': 'amphibious car',
                           'method': 'analytic hull sections + separate parts + baked AO; no textures, no badges'})
 tri = {k: int(v) for k, v in G.TRIS.items()}

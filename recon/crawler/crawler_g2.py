@@ -32,8 +32,15 @@ PAINT = (196, 178, 140)          # expedition sand (the colour the game file sho
 if _ca: PAINT = tuple(int(c) for c in _ca[0][8:].split(','))
 n_ = lambda k, lo=4: max(lo, int(round(k * Q)))
 
+# --game: the car-game file. The in-game paint check (car-game Perceptifx PFX-M11..M15) reads small dark parts inside the paint as
+# unpainted spots and thin gaps, and wants a dense paint mesh, so the game file paints the small inserts in body colour, leaves out the
+# panel-gap lines and thin light bars (a pixel or two at race distance) and builds the painted panels at a finer pitch.
+GAME = '--game' in ARGS
+PD = 1.0 if GAME else 1.0
+GAME_PART = {'mud_flaps': None, 'lamp_head_rim': 'paint_body', 'lamp_head_housing': 'paint_body', 'tread_plates': None, 'tie_downs': None, 'side_steps': None, 'rear_ladder': None, 'lamp_head_bezel': 'paint_body', 'lamp_tail_bezel': 'paint_body', 'panel_gaps': None, 'door_handles': None, 'door_hinges': None, 'mirror_glass': None, 'wipers': None, 'hatch_seams': None, 'lamp_markers': None, 'vent_wells': None, 'vent_slats': None}
+
 G.reset(); SC = G.SC
-mat('paint_body', PAINT, 0.1, 0.35)
+mat('paint_body', PAINT, *((0.0, 0.95) if GAME else (0.1, 0.35)))   # game: satin (no clear-coat glint line on every crisp edge)
 mat('mech_plastic_black', (38, 38, 40), 0.0, 0.6)          # mudguards' flaps, window frames, cladding
 mat('mech_rack_black', (46, 46, 48), 0.3, 0.45)
 mat('mech_steel_black', (44, 44, 47), 0.5, 0.45)            # bumpers, ladder
@@ -59,6 +66,9 @@ LK.materials(master=False)
 
 PARTS = {}
 def put(name, VF, m, parent='body', sharp=None):
+    if GAME and name in GAME_PART:
+        m = GAME_PART[name]
+        if m is None: return
     if name in PARTS: PARTS[name][0].append(VF)
     else: PARTS[name] = ([VF], m, parent, sharp)
 
@@ -77,6 +87,9 @@ def tub():
         zb = ZB + 0.55 * t_f ** 1.3 + 0.40 * t_r ** 1.3          # bow and stern rake up from the bottom
         hw = HWT
         pts = [(0.0, zb), (hw - 0.14, zb), (hw - 0.02, zb + 0.10), (hw, zb + 0.13), (hw, ZT - 0.02), (hw - 0.02, ZT), (0.0, ZT)]
+        if GAME:   # game file: the same panels with a slight sheet-metal crown (12 mm sides, 20-30 mm across the deck, roof and floor), so they shade like pressed steel
+            pts = (bow((hw - 0.14, zb), (0.0, zb), (0, -1), 0.02)[::-1] + [(hw - 0.02, zb + 0.10), (hw, zb + 0.13)]
+                   + bow((hw, zb + 0.13), (hw, ZT - 0.02), (1, 0), 0.012)[1:] + bow((hw - 0.02, ZT), (0.0, ZT), (0, 1), 0.03))
         loop = pts + [(-x, z) for x, z in pts[::-1][1:-1]]
         return np.array([(x, y, z) for x, z in loop])
     ys = np.unique(np.r_[np.linspace(YR, YF, n_(40, 12)), [YR + 0.01, YF - 0.01]])
@@ -90,10 +103,18 @@ def shelves():
         for yc in (TY, -TY):
             x0, x1 = HWT - 0.02, TX + TW / 2 + 0.06
             sh.append(K.lbox((sx * (x0 + x1) / 2, yc, ZT - 0.02), (x1 - x0, 1.86, 0.05), 0.012))
-            for dy in (-0.93, 0.93):
+            for dy in (() if GAME else (-0.93, 0.93)):   # game file: no turned-down lips (the deep slot between them read as a gap)
                 sh.append(K.lbox((sx * (x0 + x1) / 2 + sx * 0.01, yc + dy, ZT - 0.10), (x1 - x0 - 0.02, 0.05, 0.16), 0.012))
             fl.append(K.lbox((sx * (TX), yc - 0.98, ZT - 0.45), (TW * 0.9, 0.02, 0.62), 0.006))
     return merge(*sh), merge(*fl)
+
+
+def bow(p0, p1, out, sag, n=5):
+    """points from p0 to p1 (2-D) bowed outward by sag in the middle (a sine arch); the half-arch from an edge to the
+    centre line when p1 sits on x = 0, so the mirrored section stays smooth across the middle"""
+    p0, p1, out = np.asarray(p0, float), np.asarray(p1, float), np.asarray(out, float)
+    half = abs(p1[0]) < 1e-9 and abs(p0[0]) > 1e-9
+    return [tuple(p0 + (p1 - p0) * t + out * sag * math.sin(math.pi * (t / 2 if half else t))) for t in np.linspace(0, 1, n)]
 
 
 def cab():
@@ -102,6 +123,9 @@ def cab():
         hw0, hw1 = 1.02, 0.94
         zt = CAB_Z1
         pts = [(0.0, ZT), (hw0, ZT), (hw0, ZT + 0.06), (hw1 + 0.02, zt - 0.05), (hw1 - 0.03, zt), (0.0, zt + 0.02)]
+        if GAME:
+            pts = ([(0.0, ZT), (hw0, ZT)] + bow((hw0, ZT + 0.06), (hw1 + 0.02, zt - 0.05), (1, 0), 0.012)
+                   + bow((hw1 - 0.03, zt), (0.0, zt + 0.02), (0, 1), 0.03))
         loop = pts + [(-x, z) for x, z in pts[::-1][1:-1]]
         return [(x, y, z) for x, z in loop]
     rings = []
@@ -194,6 +218,7 @@ def bumpers():
         out.append(K.tube([(-0.58, yb, z - 0.25), (0.58, yb, z - 0.25)], 0.035, n_(10, 6), step=0.15))
         for x in (-0.40, 0.40):
             out.append(K.tube([(x, yb, z), (x, yb, z - 0.25)], 0.03, 6))
+            if GAME: continue                               # game file: no tow eyes (small dark rings read as dark spots)
             a = np.linspace(0, 2 * math.pi, 10, endpoint=False)
             out.append(K.loop_tube(np.c_[np.full(10, x * 0.6), yb + sgn * 0.06 + 0.04 * np.cos(a), z - 0.35 + 0.04 * np.sin(a)], 0.012, 5))
     return merge(*out)
@@ -376,6 +401,7 @@ for name, (vfs, m, par, sharp) in PARTS.items():
     V, F = merge(*vfs)
     o = obj(name, V, F, [m], parent=NODES[par], sharp=sharp)
     bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(o.data); bm.free()
+    if GAME and m == 'paint_body' and name != 'mudguards': D.densify(o, {'tub_ribs': 0.30, 'cab': 0.11}.get(name, 0.08))
 
 for nm, (x, y), side in (('wheel_front_l', (TX, TY), -1), ('wheel_front_r', (TX, TY), 1), ('wheel_rear_l', (TX, -TY), -1), ('wheel_rear_r', (TX, -TY), 1)):
     V, F, mi = K.wheel(TR, TW, RIM, side, Q, tread='lug', lugs=n_(22, 14), spokes=6, lug_h=0.065, dish=0.15)
@@ -390,7 +416,7 @@ for nm, loc, about in (('mount_gun_front', (0.0, 0.25, CAB_Z1 + 0.11), 'front of
 
 for o in [o for o in SC.objects if o.type == 'MESH']: G.clean_mesh(o)
 if AO:
-    G.bake_ao(fixed={'lamp_': 1.0, 'cab_glass': 0.98}, samples=32)
+    G.bake_ao(fixed={'lamp_': 1.0, 'cab_glass': 0.98, **({'hull_tub': 1.0, 'cab': 1.0, 'mudguards': 1.0, 'tub_ribs': 1.0} if GAME else {})}, samples=32)   # game: no baked AO on the paint (the game shades it; baked AO read as blotches)
 SC['birco'] = json.dumps({'vehicle': 'crawler', 'blueprint': 'crawler_g2', 'base': 'amphibious crawler',
                           'method': 'analytic slab sections + separate parts + baked AO; no textures, no badges'})
 tri = {k: int(v) for k, v in G.TRIS.items()}
