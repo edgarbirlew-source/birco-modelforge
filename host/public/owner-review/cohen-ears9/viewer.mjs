@@ -1,4 +1,4 @@
-// Cohen ears9 private review: approved v7 head and the ears-only candidate, one shared camera.
+// Cohen ears private review: approved v7 head, ears9 and ears10 candidates, one shared camera.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -6,13 +6,13 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const BASE = '/owner-review/cohen-ears9/';
 const $ = id => document.getElementById(id);
-const camera = new THREE.PerspectiveCamera(24, 3 / 4, 0.01, 20);
+const camera = new THREE.PerspectiveCamera(24, 2 / 3, 0.01, 20);
 const target = new THREE.Vector3();
 const loader = new GLTFLoader();
 
 function makeView(canvas, file) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); // three canvases at once: keep phones light
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene();
@@ -32,7 +32,7 @@ function makeView(canvas, file) {
   return { renderer, scene, controls, canvas, ready };
 }
 
-const views = [makeView($('left'), 'cohen_v7_approved_baseline.glb'), makeView($('right'), 'cohen_v7_ears9_candidate.glb')];
+const views = [makeView($('left'), 'cohen_v7_approved_baseline.glb'), makeView($('right'), 'cohen_v7_ears9_candidate.glb'), makeView($('third'), 'cohen_v7_ears10_candidate.glb')];
 
 // Same head frame as the v8 page. His right ear is on -x (head faces +z).
 const HEAD = [0, 0.0, -0.035], EAR_R = [-0.075, 0.0, -0.035], EAR_L = [0.075, 0.0, -0.035];
