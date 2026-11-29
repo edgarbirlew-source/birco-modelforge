@@ -508,7 +508,9 @@ function primWeights(sk, prim, G, cell) {
   }
   const joints = new Uint8Array(nv * 4), weights = new Float32Array(nv * 4);
   for (let i = 0; i < nv; i++) {
-    const w = map[i], row = Array.from({ length: B }, (_, j) => [cur[w * B + j], j]).sort((a, b) => b[0] - a[0]).slice(0, 4);
+    // the jaw bone moves only what the mouth pass marked (_JAW): its bone runs hinge -> snout tip, so by distance alone it
+    // took the front of the upper beak/nose with it and opened a hole there (Edgar 2026-11-29 05:07Z, Triceratops beak)
+    const w = map[i], row = Array.from({ length: B }, (_, j) => [j === bi.jaw ? 0 : cur[w * B + j], j]).sort((a, b) => b[0] - a[0]).slice(0, 4);
     const s = row.reduce((t, r) => t + r[0], 0) || 1;
     for (let k = 0; k < 4; k++) { joints[i * 4 + k] = row[k][1]; weights[i * 4 + k] = row[k][0] / s; }
     const jw = prim.jaw ? Math.min(1, Math.max(0, prim.jaw[i])) : 0;
