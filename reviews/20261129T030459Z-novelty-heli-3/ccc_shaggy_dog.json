@@ -1,0 +1,84 @@
+{
+ "id": "ccc_shaggy_dog",
+ "title": "Shaggy Dog Van v3.1",
+ "at": "2026-11-29T03:06:46.413Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A boxy Econoline-style van with a dog face (black nose, pink tongue, round headlamp eyes, ears and tail) that reads clearly as the shaggy dog van, but in game the coat looks like sparse, sharp, faceted shards over bare yellow paint rather than a thick shag carpet.",
+   "problems": [
+    {
+     "part": "Fur coat, overall look",
+     "problem": "In all three in-game shots the locks render as flat, pointed, hard-edged triangular shards with dark outlines, so the van looks covered in spikes, scales or wood shavings rather than soft shag. The faceting is obvious at normal camera distance.",
+     "severity": "major"
+    },
+    {
+     "part": "Fur coverage, front fenders, cab doors and lower body",
+     "problem": "Despite the denser count, large areas of bare yellow paint still show in game: the whole front wing and cab door below the window, the area around both wheel arches, the lower sills along the full length, and the front corners beside the headlamps. It reads as patchy and unfinished, not carpeted.",
+     "severity": "major"
+    },
+    {
+     "part": "Fur coverage, rear doors",
+     "problem": "The rear face is mostly bare brown paint, with only a few locks along the edges and under the window.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ears",
+     "problem": "Each ear is a flat, stiff brown slab standing beside the A-pillar, angled out from the body. From the side it looks like an open door panel or mud flap rather than a floppy ear. There is a visible gap between the ear and the body along its length, and only a few locks sit on it.",
+     "severity": "minor"
+    },
+    {
+     "part": "Bonnet fur",
+     "problem": "The locks on the bonnet lie in regular overlapping rows like roof shingles. This contrasts with the hanging locks on the sides and looks mechanical.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail",
+     "problem": "The tail is now rooted on the rear roof edge as intended, but it is a thin, curved brown strip with a few shards stuck on. It looks sparse next to the body coat.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The dog-van concept reads well: the nose, tongue, headlamp eyes, tail placement, chrome wheels and bumpers all work, and the wheels sit correctly in the arches. However, in the game's lighting the coat looks like sharp, faceted spikes, with lots of bare paint on the front wings, cab doors, lower sills and rear doors, so it does not sell as shag carpet. Soften or round the lock shapes, fill the bare zones, and make the ears hang against the body before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 7,
+   "looks_like": "Novelty shaggy dog van inspired by the Mutt Cutts van from Dumb and Dumber",
+   "problems": [
+    {
+     "part": "Front tongue",
+     "problem": "The tongue hangs too low, extending below the tire contact line in the rest pose (clearly visible in the orthographic front render). On the track, it risks dragging and clipping through the road surface during movement or suspension compression.",
+     "severity": "major"
+    },
+    {
+     "part": "Floppy ears",
+     "problem": "The backside of the ears is modeled as an entirely flat, untextured brown slab, looking unfinished compared to the heavy dimensional fur on the rest of the vehicle.",
+     "severity": "minor"
+    },
+    {
+     "part": "Curb side fur coverage",
+     "problem": "There is an awkward, bare diamond-shaped gap in the fur tufts directly above the middle cargo door handle, exposing the plain yellow bodywork.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "A fun and instantly recognizable novelty van with good proportions and well-aligned wheels, but the tongue must be shortened so it does not penetrate or scrape the track surface."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429 credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_shaggy_dog_v3_1.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

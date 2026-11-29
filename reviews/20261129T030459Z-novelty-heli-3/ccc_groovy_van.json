@@ -1,0 +1,84 @@
+{
+ "id": "ccc_groovy_van",
+ "title": "Groovy Van v3.1",
+ "at": "2026-11-29T03:05:59.180Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A clean, recognisable cartoon 60s Econoline/Sportvan-style 'mystery van' in teal and green with an orange stripe and flowers, closely matching its brief, with the requested v3.1 belt-line and stripe fixes applied.",
+   "problems": [
+    {
+     "part": "Orange belt stripe, curb-side front corner by the mirror",
+     "problem": "In the in-game front 3/4 view the stripe end at the A-pillar corner still shows a small ragged step with a teal fleck, rather than a perfectly clean wrap. It reads only up close.",
+     "severity": "minor"
+    },
+    {
+     "part": "Curb-side cargo door",
+     "problem": "A thin chrome horizontal line runs across the door at handle height and passes through the large flower. It reads like a stray trim or seam line rather than part of the closed door outline.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps (studio render)",
+     "problem": "The headlamps blow out to flat white discs in the front studio view. In game they render properly with a chrome bezel, so this is cosmetic.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front wheel arches",
+     "problem": "The arch interiors are quite deep and dark above the front tyres, which leaves a visible black gap. The wheels are centred and grounded, though.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Groovy Van is in good shape: the belt-line crease is clean, the stripe now follows the front corner, and the wheels sit centred and grounded. Doors, handles, lamps, rack, ladder and spare all read well. The only issues are small: a slight ragged stripe end by the mirror and an odd horizontal chrome line across the cargo door, neither of which blocks release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 7,
+   "looks_like": "A groovy cartoon mystery van based on 1960s forward-control vans (Chevy Sportvan / Ford Econoline) with a two-tone teal and green finish, 3D orange flower appliques, whitewall tyres, and a roof rack.",
+   "problems": [
+    {
+     "part": "Right rear wheel arch / flower applique",
+     "problem": "The small orange flower placed just forward of the rear wheel arch overhangs the arch cutout, leaving its lower petal floating in mid-air over empty space.",
+     "severity": "major"
+    },
+    {
+     "part": "Front wheel arches / fender flares",
+     "problem": "The front wheel wells feature large, dark fender flares/shrouds that are completely absent from the rear arches; furthermore, the front flare hangs down so low that it encroaches awkwardly over the top of the front tyre and obscures the whitewall.",
+     "severity": "minor"
+    },
+    {
+     "part": "Beltline stripe / front corner transition",
+     "problem": "The orange side stripe terminates abruptly at the front cowl corner with an awkward pointed artifact instead of resolving cleanly or connecting smoothly with the horizontal orange bar on the nose.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side cargo door seam / flower applique",
+     "problem": "The central flower applique on the side is placed directly across the functional door cut line, causing the door seam to awkwardly slice through the 3D flower petals.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear license plate",
+     "problem": "The rear license plate is an untextured blank white rectangle.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "A vibrant, stylish cartoon van that captures the classic mystery-machine aesthetic well, but requires fixes before release: specifically repositioning the rear-arch flower so its petal doesn't float into the wheel well, cleaning up the front stripe corner transition, and adjusting the front wheel flares."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429 credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_groovy_van_v3_1.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

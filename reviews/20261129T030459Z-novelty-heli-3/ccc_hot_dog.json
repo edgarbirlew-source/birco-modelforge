@@ -1,0 +1,53 @@
+{
+ "id": "ccc_hot_dog",
+ "title": "Hot Dog Car v3",
+ "at": "2026-11-29T03:07:36.036Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A clean, glossy cartoon hot dog promo car: an orange-red sausage with mustard on a golden bun-shaped vintage body, a close match to the intended novelty design.",
+   "problems": [
+    {
+     "part": "Windshield base / hood under sausage nose",
+     "problem": "A small dark blue-grey flat slab sticks out from under the front of the sausage onto the bun hood. It is clearest in the in-game front three-quarter view and also shows in the studio render. It looks like the windshield glass or cowl poking through the sausage underside.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sausage tied ends",
+     "problem": "The tied ends read only as tiny red nubs at the nose and tail. They do not look like a twisted or tied sausage end at game distance.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail section",
+     "problem": "The sausage overhangs the bun at the rear and its underside sits close to the rolled bun lip. Contact looks acceptable, but there is no visible seat or pad, so it reads slightly as perched rather than nestled.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Hot Dog Car is clean, colourful and well built. The wheels sit centred in the arches, and the new mirrors and door handles are visible. Bumpers, lamps, plate, exhaust and hitch are all present. The only flaw worth a quick look is the small dark piece clipping out under the sausage nose; the rest are small polish points, so it can go into the game."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 10,
+   "looks_like": "Oscar Mayer Wienermobile / hot dog novelty promotional car",
+   "problems": [],
+   "summary": "Outstanding model that captures the iconic novelty hot dog car design perfectly for an arcade racer. The sausage curvature, bun body, and mustard ribbon have clean, smooth topology with no pinching or faceting. Chrome trim, bumpers, mirrors, door handles, and lighting fixtures are neatly mounted and accurately aligned. The cabin interior is visible through clean glass, and the wheels are properly proportioned, centered in the arches, and grounded."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429 credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_hot_dog_v3.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

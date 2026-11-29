@@ -1,0 +1,69 @@
+{
+ "id": "ccc_stone_roller",
+ "title": "Stone Age Roller v3",
+ "at": "2026-11-29T03:07:59.297Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A clear Flintmobile-style stone-age buggy with a log chassis, plank floor, stone seat over a big rear stone roller, a small front roller, a branch steering column and a scalloped two-tone hide canopy on crooked poles, matching the brief well.",
+   "problems": [
+    {
+     "part": "Stone rollers (especially the big rear roller)",
+     "problem": "The roller rims show visible straight segments in the in-game rear 3/4 and side views. The stylised stone suits this, but the faceting is noticeable up close.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear roller tread texture",
+     "problem": "In both in-game 3/4 views the dark streaks across the roller face look stretched and smeared diagonally, not like stone grain.",
+     "severity": "minor"
+    },
+    {
+     "part": "Stone seat colour in game",
+     "problem": "In game the seat reads as near-black with a bright white top slab. It looks muddier and less like stone than the grey studio render.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The v3 canopy hangs smoothly with even scallops. The logs, lashings, end grain, planks, poles and steering all join cleanly, and both rollers sit on the ground. The only issues are cosmetic: slightly faceted rollers, a stretched texture on the rear roller and a dark seat in game lighting. None of these blocks release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Flintstones-style prehistoric log roller kart with hide canopy",
+   "problems": [
+    {
+     "part": "front roller",
+     "problem": "A large, untextured white curved polygon shell is clipping directly through the bottom and front of the front roller, protruding downward into the ground.",
+     "severity": "major"
+    },
+    {
+     "part": "seat bench",
+     "problem": "A flat white rectangular mesh artifact penetrates and protrudes horizontally through the side of the seat cushion.",
+     "severity": "major"
+    },
+    {
+     "part": "side chassis log",
+     "problem": "A stray black triangular polygon artifact is floating just above the longitudinal log between the rear wheel and middle rope tie.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall thematic sculpt and materials fit the cartoon arcade style well, but it cannot be released due to severe geometric bugs: a broken white mesh protruding from the front roller, clipping mesh on the side of the seat, and a stray floating polygon over the side log."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429 credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_stone_roller_v3.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}
