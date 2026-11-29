@@ -31,10 +31,18 @@ _qa = [a for a in ARGS if a.startswith('--q=')]; Q = float(_qa[0][4:]) if _qa el
 _ca = [a for a in ARGS if a.startswith('--paint=')]
 PAINT = (26, 26, 30)             # the game's Tri-Raider satin black (vehicles.js paint.main 0x111114, lifted a touch to read)
 if _ca: PAINT = tuple(int(c) for c in _ca[0][8:].split(','))
+if '--game' in sys.argv and not _ca: PAINT = (64, 64, 70)   # game file: charcoal, so the paint reads in the game's light (near-black hid every panel)
 n_ = lambda k, lo=4: max(lo, int(round(k * Q)))
 
+# --game: the car-game file. The in-game paint check (car-game Perceptifx PFX-M11..M15) reads small dark parts inside the paint as
+# unpainted spots and thin gaps, and wants a dense paint mesh, so the game file paints the small inserts in body colour, leaves out the
+# panel-gap lines and thin light bars (a pixel or two at race distance) and builds the painted panels at a finer pitch.
+GAME = '--game' in ARGS
+PD = 2.8 if GAME else 1.0
+GAME_PART = {'tow_hooks': None, 'grab_handles': None, 'mirror_antenna': None, 'hull_stripe': None, 'mudguards': 'mech_carbon', 'lamp_head_bezel': 'paint_body', 'lamp_tail_bezel': 'paint_body', 'panel_gaps': None, 'lamp_drl': None, 'lamp_tail_bar': None, 'lamp_side_amber': None, 'mirror_glass': None, 'intake_wells': None, 'intake_slats': None, 'lift_guard_front': None, 'lift_guard_rear': None, 'prop_guard': None}
+
 G.reset(); SC = G.SC
-mat('paint_body', PAINT, 0.35, 0.32)
+mat('paint_body', PAINT, *((0.0, 0.95) if GAME else (0.35, 0.32)))   # game: satin (no clear-coat glint line on every crisp edge)
 mat('paint_livery_orange', (255, 112, 18), 0.1, 0.35)         # hazard accents: hull stripe and fan ducts (never repainted)
 mat('mech_vent_black', (30, 30, 32), 0.0, 0.7)               # cockpit floor, fan wells, coaming
 mat('mech_seat', (44, 44, 48), 0.0, 0.8)
@@ -61,6 +69,9 @@ LK.materials(master=False)
 
 PARTS = {}
 def put(name, VF, m, parent='body', sharp=None):
+    if GAME and name in GAME_PART:
+        m = GAME_PART[name]
+        if m is None: return
     if name in PARTS: PARTS[name][0].append(VF)
     else: PARTS[name] = ([VF], m, parent, sharp)
 
@@ -81,6 +92,8 @@ def hull_ring(y):
     hw = float(HW(y)); kz = float(KZ(y)); dz = float(DZ(y)); cz = kz + 0.10
     right = [(0.0, kz), (hw * 0.40, kz + 0.035), (hw * 0.82, cz), (hw * 0.86, cz + 0.012), (hw, cz + 0.06), (hw, dz - 0.07),
              (hw - 0.012, dz - 0.01), (hw - 0.03, dz), (hw * 0.5, dz + 0.012)]
+    if GAME:   # same deck crown sampled finer (z = dz + 0.015 (1 - u^2) runs through the point above)
+        right = right[:-1] + [(hw * u, dz + 0.015 * (1 - u * u)) for u in (0.85, 0.72, 0.60, 0.48, 0.37, 0.27, 0.18, 0.09)]
     zz = np.maximum.accumulate([p[1] for p in right[:7]])
     right = [(p[0], float(z)) for p, z in zip(right[:7], zz)] + right[7:]
     loop = right + [(0.0, dz + 0.015)] + [(-x, z) for x, z in right[::-1][:-1]]
@@ -88,7 +101,7 @@ def hull_ring(y):
 
 
 def hull():
-    ys = list(np.linspace(YS, YN, n_(100, 36))) + [YS + 0.01, YS + 0.03, YN - 0.01, YN - 0.03]
+    ys = list(np.linspace(YS, YN, n_(100 * PD, 36))) + [YS + 0.01, YS + 0.03, YN - 0.01, YN - 0.03]
     return K.section_loft([hull_ring(y) for y in np.unique(np.round(ys, 4))])
 
 
@@ -316,7 +329,16 @@ root = bpy.data.objects.new('triraider', None); G.COLL.objects.link(root)
 NODES = {'root': root}
 for k in ('body', 'chassis'):
     e = bpy.data.objects.new(k, None); G.COLL.objects.link(e); e.parent = root; NODES[k] = e
-put('hull', HULL, 'paint_body', sharp=28)
+if GAME:   # game file: the hull underside (faces looking down) in black carbon; deep shadow on dark paint read as dark spots
+    _V, _F = np.asarray(HULL[0], float), [list(f) for f in HULL[1]]
+    _nz = [np.cross(_V[f[1]] - _V[f[0]], _V[f[2]] - _V[f[0]]) for f in _F]
+    _dn = [n[2] / (np.linalg.norm(n) + 1e-12) < -0.30 for n in _nz]
+    # and the rear engine deck (upward faces behind the rear lift fan) in carbon: it is seen through the spinning rear prop
+    _dn = [d or (n[2] / (np.linalg.norm(n) + 1e-12) > 0.5 and _V[f, 1].mean() < -1.75) for d, n, f in zip(_dn, _nz, _F)]
+    put('hull', (_V, [f for f, d in zip(_F, _dn) if not d]), 'paint_body', sharp=28)
+    put('hull_lower', (_V, [f for f, d in zip(_F, _dn) if d]), 'mech_carbon', sharp=28)
+else:
+    put('hull', HULL, 'paint_body', sharp=28)
 put('hull_stripe', stripe(), 'paint_livery_orange', sharp=40)
 fl_, cm_ = cockpit(); put('cockpit_floor', fl_, 'mech_vent_black', sharp=40); put('cockpit_coaming', cm_, 'mech_vent_black')
 put('seats', seats(), 'mech_seat', sharp=40)
@@ -358,6 +380,7 @@ for name, (vfs, m, par, sharp) in PARTS.items():
     V, F = merge(*vfs)
     o = obj(name, V, F, [m], parent=NODES[par], sharp=sharp)
     bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(o.data); bm.free()
+    if GAME and name == 'hull': D.densify(o, 0.09)   # game: fine even paint mesh (the carbon mudguards took half the paint triangles)
 
 for k, y in LIFT.items():
     V, F = lf['blades']
@@ -377,7 +400,7 @@ for nm, loc, about in (('mount_gun_front', (0.0, 0.74, 1.66), 'front roll-cage h
 
 for o in [o for o in SC.objects if o.type == 'MESH']: G.clean_mesh(o)
 if AO:
-    G.bake_ao(fixed={'lamp_': 1.0, 'windscreen': 0.98, 'lift_guard': 0.95, 'prop_guard': 0.95, 'rotor_lift': 0.8, 'prop_rear': 0.8}, samples=32)
+    G.bake_ao(fixed={'lamp_': 1.0, 'windscreen': 0.98, 'lift_guard': 0.95, 'prop_guard': 0.95, 'rotor_lift': 0.8, 'prop_rear': 0.8, **({'hull': 1.0} if GAME else {})}, samples=32)
 SC['birco'] = json.dumps({'vehicle': 'triraider', 'blueprint': 'triraider_g2', 'base': 'amphibious flying buggy',
                           'method': 'analytic hull sections + separate parts + baked AO; no textures, no badges'})
 tri = {k: int(v) for k, v in G.TRIS.items()}

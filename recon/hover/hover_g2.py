@@ -42,8 +42,19 @@ def n_(k, lo=4):
     return max(lo, int(round(k * Q)))
 
 
+# --game: the car-game file. The in-game paint check (car-game Perceptifx PFX-M11..M15) reads small dark parts inside the paint as
+# unpainted spots and thin gaps, and wants a dense paint mesh, so the game file paints the small inserts in body colour, leaves out the
+# panel-gap lines and thin light bars (a pixel or two at race distance) and builds the painted hull at a finer pitch.
+GAME = '--game' in ARGS
+PD = 3.0 if GAME else 1.0
+GAME_PART = {'duct_l': 'mech_gunmetal', 'duct_r': 'mech_gunmetal', 'pylons': 'mech_gunmetal', 'lamp_head_bucket': 'paint_body', 'panel_gaps': None, 'fuel_cap': None, 'lamp_drl': None, 'lamp_tail_bar': None, 'deck_fittings': None, 'mirror_glass': None, 'deck_pads': None, 'deck_pad_ribs': None, 'livery_stripes': None, 'mount_pads': None, 'rudders': 'mech_rubrail_black', 'fan_collar_l': None, 'fan_collar_r': None,
+             'hump_louvres': None, 'intake_wells': None, 'intake_slats': None,
+             'lamp_head_bezel': 'paint_body', 'lamp_tail_bezel': 'paint_body', 'fan_guard_l': None, 'fan_guard_r': None}
+
+
 G.reset(); SC = G.SC
-mat('paint_body', PAINT, 0.35, 0.24)                       # metallic gloss; no clear coat (car-game does not load KHR_materials_clearcoat)
+mat('paint_body', PAINT, *((0.0, 0.95) if GAME else (0.35, 0.24)))   # game: satin, so the game's clear coat does not
+# draw a white glint line along every crisp edge (the in-game seam check counts them)                       # metallic gloss; no clear coat (car-game does not load KHR_materials_clearcoat)
 mat('livery_white', (236, 237, 240), 0.0, 0.3)             # accent stripes: own material so the paint shop recolours around them
 mat('mech_skirt_rubber', (34, 34, 36), 0.0, 0.88)          # skirt: heavy rubberised fabric
 mat('mech_rubrail_black', (30, 30, 32), 0.0, 0.6)
@@ -73,6 +84,9 @@ PARTS = {}
 
 
 def put(name, VF, m, parent='body', sharp=None):
+    if GAME and name in GAME_PART:
+        m = GAME_PART[name]
+        if m is None: return
     if name in PARTS: PARTS[name][0].append(VF)
     else: PARTS[name] = ([VF], m, parent, sharp)
 
@@ -155,6 +169,8 @@ def hull_ring(y):
              (hw - 0.015, rz - 0.055), (hw, rz - 0.012), (hw, rz), (hw - 0.012, rz + 0.012),   # flared lower side up to the crisp rail
              (xe + 0.012, ze - 0.03), (xe, ze - 0.012), (xe - 0.035, ze + 0.004),       # tumblehome side, crisp deck edge
              (xe * 0.55, ze + CROWN * 0.62), (xe * 0.25, ze + CROWN * 0.92)]
+    if GAME:   # same crown, sampled finer so the deck shades smoothly (z = CROWN * (1 - u^2)^1.3 runs through the two points above)
+        right = right[:11] + [(xe * u, ze + CROWN * (1 - u * u) ** 1.3) for u in (0.88, 0.76, 0.64, 0.52, 0.40, 0.29, 0.19, 0.10)]
     pts = right + [(-x, z) for x, z in right[1:][::-1]] + [(0.0, ze + CROWN)]
     # ring order: closed loop (x, z); drop the duplicated centre-top
     loop = right + [(0.0, ze + CROWN)] + [(-x, z) for x, z in right[::-1][:-1]]
@@ -174,7 +190,7 @@ def end_cap(ring, inward, steps=3):
 
 
 def hull():
-    ys = list(np.linspace(YS, YN, n_(120, 40)))
+    ys = list(np.linspace(YS, YN, n_(120 * PD, 40)))
     ys += [YS + 0.01, YS + 0.03, YN - 0.01, YN - 0.03]
     ys = np.unique(np.round(ys, 4))
     rings = [hull_ring(y) for y in ys]
@@ -457,7 +473,7 @@ def lamps():
     out = {}
     zl = (ZB + float(DE(YN))) / 2 + 0.03
     for x in (-0.27, 0.27):
-        P_ = LK.rect_headlamp(0.24, 0.075, r=0.012, cells=2 if Q >= 0.8 else 1, bezel=0.010, stand=0.040, q=min(Q, 0.7))
+        P_ = LK.rect_headlamp(0.24, 0.075, r=0.012, cells=2 if Q >= 0.8 else 1, bezel=0.010, stand=0.014 if GAME else 0.040, q=min(Q, 0.7))
         for k, vfs in P_.items():
             for VF in vfs: LK.add_to(out, k, LK.place(VF, (x, YN, zl), (0, 1, 0)))
     zt = (ZB + float(DE(YS))) / 2 + 0.03
@@ -563,7 +579,12 @@ NODES = {'root': root}
 for k in ('body', 'chassis'):
     e = bpy.data.objects.new(k, None); G.COLL.objects.link(e); e.parent = root; NODES[k] = e
 
-put('hull', HULL, 'paint_body', sharp=25)
+if GAME:   # game file: the flared lower hull under the rub rail in black, so the black rail is an edge of the paint, not a gap inside it
+    _V = np.asarray(HULL[0]); _lo = [f for f in HULL[1] if _V[list(f), 2].mean() < float(RAIL(_V[list(f), 1].mean())) - 0.004]
+    _up = [f for f in HULL[1] if _V[list(f), 2].mean() >= float(RAIL(_V[list(f), 1].mean())) - 0.004]
+    put('hull', (_V, _up), 'paint_body', sharp=25); put('hull_lower', (_V, _lo), 'mech_rubrail_black', sharp=25)
+else:
+    put('hull', HULL, 'paint_body', sharp=25)
 put('livery_stripes', stripes(), 'livery_white', sharp=40)
 put('rub_rail', rub_rail(), 'mech_rubrail_black')
 put('skirt', skirt(), 'mech_skirt_rubber', 'chassis', sharp=50)
