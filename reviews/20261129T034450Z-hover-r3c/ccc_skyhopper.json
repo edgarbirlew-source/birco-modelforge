@@ -1,0 +1,77 @@
+{
+ "id": "ccc_skyhopper",
+ "title": "Sky Hopper",
+ "at": "2026-11-29T03:46:22.231Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A clean, glossy blue sports coupe with four ducted lift fans on short pylons at the corners; it reads clearly as an arcade flying car and is close to the brief, but several detail-pass features are not visible.",
+   "problems": [
+    {
+     "part": "Canopy / cockpit",
+     "problem": "The smoked canopy renders almost opaque black from every angle, including the low front three-quarter and side views. The promised bucket seats, console, dash screens, yoke and roll hoop cannot be seen; only a faint cyan line hints at a screen. Lighten or thin the tint so the interior reads.",
+     "severity": "major"
+    },
+    {
+     "part": "Wheels / brakes",
+     "problem": "The yellow brake calipers and brake discs are not visible behind any wheel. The rims read as dark multi-spoke discs, and the ten-spoke design is hard to make out against the black tyres.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps",
+     "problem": "The headlamps read as plain white rectangles beside the grille. The three-cell layout and the L-shaped DRL strips do not show up at normal viewing distance.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail lights",
+     "problem": "The tail lights look like simple red rectangular boxes, not C-shaped light tubes. The full-width tail bar is only a thin, faint red line.",
+     "severity": "minor"
+    },
+    {
+     "part": "Body side panels",
+     "problem": "The doors and flanks are large flat slabs with very faint panel gaps. The raked door edge, fuel flap and chrome handles barely register, so the sides still look sparse for a detail pass.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lift fans",
+     "problem": "The 'glowing' rims read as pale blue-white bands with no visible emission, and the nine blades and stator vanes merge into a grey mesh from most angles.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Sky Hopper is solid, with sound geometry, wheels seated in their arches, firmly mounted fan pylons and no floating parts. However, the canopy is so dark that the whole new cockpit is invisible. Several lighting and brake details from the detail pass also don't read in the renders. Lighten the canopy glass and strengthen the light and caliper details before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "a futuristic flying sports coupe equipped with four ducted lift fans on pylons and road wheels",
+   "problems": [
+    {
+     "part": "canopy glass",
+     "problem": "The canopy tint is quite dark and reflective, obscuring much of the interior details (roll hoop, console, lit screens) unless viewed under direct bright lighting.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "High-quality model that cleanly delivers the requested flying sports car concept. Topology is smooth with clean highlights, panel seams are well-defined, fan assemblies and mounting pylons are structurally sound, and wheels fit the arches properly. Ready for in-game integration."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A futuristic flying sports coupe with four ducted lift fans, detailed bodywork, and a sporty, cartoonish style that matches the intended Cross Country Chaos vehicle.",
+   "problems": [],
+   "summary": "This model is clean, detailed, and visually striking, with all the specified features present and well-executed. The bodywork is smooth, the fans are well-integrated, and there are no visible geometry or texture issues. It is ready for release into the game."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_skyhopper_v2.jpg",
+  "ccc_skyhopper_v2_views.jpg"
+ ]
+}
