@@ -105,8 +105,8 @@ def build(B):
     obj('light_tail', bm, ['lens_red', 'lamp_reflector'])
     bm = bmesh.new()
     for yy in np.linspace(-0.36, 0.36, 5):         # mf11 review: fins hung below the bumper; now inside the diffuser pocket
-        q = C.tail_pt(yy, 0.40, 0.045)
-        if q: box(bm, q, (0.005, 0.05, 0.06), 0)
+        q = C.tail_pt(yy, 0.41, 0.03)                  # mf12: shallower and higher, the lower rear corners poked out of the tucked bumper
+        if q: box(bm, q, (0.005, 0.035, 0.05), 0)
     obj('diffuser_fins', bm, ['carbon_gloss'])
     bm = bmesh.new()
     if gt:      # mf11 (GTD reference sheet): one big rectangular tip a side in the pipe pocket
