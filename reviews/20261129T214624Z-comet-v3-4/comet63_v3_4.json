@@ -1,0 +1,95 @@
+{
+ "id": "comet63_v3_4",
+ "title": "Mercury Comet two-door v3.4 review (year provisional)",
+ "at": "2026-11-29T21:46:49.295Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A clean, recognisable early-60s Mercury Comet two-door with quad headlights, a ribbed chrome grille, triple round tail lamps and a chrome lamp band, closely matching the brief for the v3.4 corner, tail and nose rework.",
+   "problems": [
+    {
+     "part": "Deck lid 'Comet' script (rear view and rear close-up)",
+     "problem": "The script sits right at the foot of the back glass and reads as partly cut off or smeared against the gasket. It looks like it overlaps the glass edge or z-fights with the deck surface.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front and rear chrome bumpers",
+     "problem": "The bumpers render almost pure white with no reflection detail, so they read as flat white blocks rather than chrome, especially the rear bumper wrap onto the quarters.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear bumper side wrap",
+     "problem": "The bumper ends wrap a long way forward along the lower rear quarters as a thick slab. They look bulkier than the slim lamp-band styling above them.",
+     "severity": "minor"
+    },
+    {
+     "part": "White colour option",
+     "problem": "The white paint, chrome trim and bumpers merge into one bright mass. The side spear, grille surround and bumper edges almost disappear.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front licence plate",
+     "problem": "The front plate hangs below the bumper on a thin bracket and looks slightly detached from the bumper face.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The v3.4 Comet looks finished: the windshield and back-glass corners are smooth with no visible hooks or ledges, the tail lamp band, raised rear bumper and plate placement read correctly, and the wheels sit well in the arches. Remaining issues are cosmetic: a possibly clipped deck script, blown-out chrome that looks flat white, slightly heavy rear bumper wraps, and trim that gets lost in the white colour option. It can go in, but these are worth tidying when convenient."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "1963 Mercury Comet two-door hardtop / custom coupe",
+   "problems": [
+    {
+     "part": "underbody / wheel arches",
+     "problem": "Large, crude, solid black rectangular blocks are protruding straight down to the ground plane behind the front and rear wheels, looking like unfinished geometry, collision boxes, or unshaped mudflaps.",
+     "severity": "major"
+    },
+    {
+     "part": "rear fascia / bumper",
+     "problem": "Duplicate license plate recesses: there is a blank white plate/panel mounted centrally within the taillight band, and a second full license plate bracket hanging beneath the rear bumper.",
+     "severity": "minor"
+    },
+    {
+     "part": "doors / B-pillar shut line",
+     "problem": "The trailing shut line of both doors has an uneven, sharp vertical crease and stepped ledge mismatch against the rear quarter panel.",
+     "severity": "minor"
+    },
+    {
+     "part": "front wheel arches",
+     "problem": "The front wheels are visibly not centered within their wheel arches, sitting too close to the rear and lower edge of the opening.",
+     "severity": "minor"
+    },
+    {
+     "part": "side chrome trim",
+     "problem": "The thin chrome waistline strip along the front fender and door fails to align cleanly in height and thickness with the wider 'Comet' stripe running across the rear quarter.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The glass reveals and pillar transitions are clean, but the car cannot be released with the large solid black rectangular blocks hanging beneath the chassis/wheel arches and the redundant dual license plate areas on the rear."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized but clearly recognizable early 1960s Mercury Comet two-door, matching the intended reference very well.",
+   "problems": [],
+   "summary": "This model is cleanly built and matches the intended Comet design closely, with all major details present and well-placed. The new glass openings and trim are smoothly integrated, and the body lines are crisp without visible mesh errors or floating parts. Colour options are consistent and appealing. It is ready for release into the game."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 2,
+ "release": true,
+ "pictures": [
+  "comet63_v3_4.jpg",
+  "comet63_v3_4_views.jpg",
+  "comet63_v3_4_colours.jpg"
+ ]
+}
