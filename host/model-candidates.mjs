@@ -5,11 +5,11 @@ import { join } from 'node:path';
 import { packStaticKit } from './candidate-kit-pack.mjs';
 
 const route = '/api/model-candidates';
-const kits = [
+const batchKits = [
   { id: 'batch-01-world', title: 'Scene kit: map and world pieces', category: 'world' },
   { id: 'batch-01-objects', title: 'Scene kit: everyday objects', category: 'objects' },
 ];
-const kitMembers = (staged, kit) => staged.filter(item => item.batch === '01' && item.category === kit.category);
+const kitMembers = (staged, kit) => kit.memberIds.map(id => staged.find(item => item.id === id));
 const kitCache = new Map();
 
 function kitExport(root, staged, kit) {
@@ -76,6 +76,44 @@ function candidate(id, version, rawLevels, fields) {
 }
 
 let catalog;
+async function readWorkOrderKits(root, staged) {
+  let manifest;
+  try {
+    manifest = await jsonFile(join(root, 'owner-review/numbered-pdfs.json'));
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+  if (!Array.isArray(manifest.kits)) throw new Error('Invalid work order kit manifest');
+  const kitIds = new Set(batchKits.map(kit => kit.id));
+  const candidateIds = new Set(staged.map(item => item.id));
+  return manifest.kits.map(({ id, title, category, models }) => {
+    if (typeof id !== 'string' || !idPattern.test(id) || kitIds.has(id) || typeof title !== 'string' || !title
+        || typeof category !== 'string' || !category || !Array.isArray(models) || models.length < 2) {
+      throw new Error('Invalid work order kit ' + id);
+    }
+    kitIds.add(id);
+    const memberIds = models.map(model => {
+      if (typeof model.id !== 'string' || !idPattern.test(model.id) || candidateIds.has(model.id)
+          || !/^v[1-9][0-9]*$/.test(model.version) || typeof model.title !== 'string' || !model.title || !Array.isArray(model.levels)
+          || model.levels.some(level => !/^lod[0-9]+$/.test(level.id))
+          || new Set(model.levels.map(level => level.id)).size !== model.levels.length) {
+        throw new Error('Invalid work order candidate ' + model.id);
+      }
+      const levels = model.levels.map(({ id: level, sha256 }) => ({
+        id: level, sha256,
+        path: `owner-review/numbered-pdfs/${id}/${model.id}/${model.version}/${level}.glb`,
+      }));
+      staged.push(candidate(model.id, model.version, levels, {
+        title: model.title, category, summary: model.summary, references: model.references,
+      }));
+      candidateIds.add(model.id);
+      return model.id;
+    });
+    return { id, title, category, memberIds };
+  });
+}
+
 async function readCatalog(root) {
   const [batch, pending, library] = await Promise.all([
     jsonFile(join(root, batchPath)),
@@ -102,7 +140,11 @@ async function readCatalog(root) {
       { title: model.title, category: model.category, summary: model.summary, source: model.source, thumb: model.thumb,
         photos: model.photos, checks: model.checks }));
   }
-  return { staged, seeded };
+  const kits = batchKits.map(kit => ({
+    ...kit, memberIds: staged.filter(item => item.batch === '01' && item.category === kit.category).map(item => item.id),
+  })).filter(kit => kit.memberIds.length > 1);
+  kits.push(...await readWorkOrderKits(root, staged));
+  return { staged, seeded, kits };
 }
 
 async function readBody(req) {
@@ -116,13 +158,13 @@ async function readBody(req) {
 
 export async function handleModelCandidates(req, res, url, { json, serveFile, root }) {
   catalog ??= readCatalog(root).catch(error => { catalog = undefined; throw error; });
-  const { staged, seeded } = await catalog;
+  const { staged, seeded, kits } = await catalog;
   if (url.pathname === route && req.method === 'GET') {
     const decisions = await loadDecisions();
     return json(res, 200, { kits: kits.map(kit => ({
-      ...kit, memberIds: kitMembers(staged, kit).map(item => item.id),
+      ...kit,
       glb: route + '/kit?' + new URLSearchParams({ id: kit.id }),
-    })).filter(kit => kit.memberIds.length > 1), candidates: staged.map(model => ({
+    })), candidates: staged.map(model => ({
       ...model,
       levels: model.levels.map(({ path, ...level }) => level),
       decision: decisions[model.revision] ?? seeded.get(model.revision) ?? null,
@@ -130,7 +172,7 @@ export async function handleModelCandidates(req, res, url, { json, serveFile, ro
   }
   if (url.pathname === route + '/kit' && ['GET', 'HEAD'].includes(req.method)) {
     const kit = kits.find(item => item.id === url.searchParams.get('id'));
-    if (!kit || kitMembers(staged, kit).length < 2) return json(res, 404, { error: 'Kit unavailable.' });
+    if (!kit) return json(res, 404, { error: 'Kit unavailable.' });
     const bytes = await kitExport(root, staged, kit);
     res.writeHead(200, { 'Content-Type': 'model/gltf-binary', 'Content-Length': bytes.length, 'Cache-Control': 'private, no-store' });
     return res.end(req.method === 'HEAD' ? undefined : bytes);

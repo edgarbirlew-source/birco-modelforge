@@ -1,0 +1,144 @@
+{
+  "kits": [
+    {
+      "id": "pdf-02-maples",
+      "title": "Scene kit: maples",
+      "category": "world",
+      "models": [
+        {
+          "id": "ls-tdec-red-maple",
+          "title": "Red maple",
+          "version": "v1",
+          "summary": "Procedural Acer rubrum specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "UF/IFAS Extension",
+              "url": "https://ask.ifas.ufl.edu/publication/ST041"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "9e03f6953a769d9c1a7a140773112d321e43ad252eabbc2b541e32cca4a9f812"
+            }
+          ]
+        },
+        {
+          "id": "ls-tdec-sugar-maple",
+          "title": "Sugar maple",
+          "version": "v1",
+          "summary": "Procedural Acer saccharum specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/acer-saccharum/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "057cf4311a9810ba6ba0d26c0d9d7fb802eb4a616fc44ed1257aca4f40e26020"
+            }
+          ]
+        },
+        {
+          "id": "ls-tdec-silver-maple",
+          "title": "Silver maple",
+          "version": "v1",
+          "summary": "Procedural Acer saccharinum specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/acer-saccharinum/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "808cfdf0c3becdacc0578c9f2788b5a45f1518f224f6470745814727927ee914"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdf-03-city",
+      "title": "Scene kit: city buildings",
+      "category": "world",
+      "models": [
+        {
+          "id": "world-city-glazed-setback-skyscraper",
+          "title": "Glazed setback skyscraper",
+          "version": "v1",
+          "summary": "Original generic tower. PDF 03 page 1, City > skyscrapers. Dimensions are design targets.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "9199f484382c69a48dd5b6bb1ac231c03a6b9c8c7138f7848401b056d71dffd1"
+            }
+          ]
+        },
+        {
+          "id": "world-city-limestone-office",
+          "title": "Limestone office building",
+          "version": "v1",
+          "summary": "Original generic office building. PDF 03 page 1, City > offices. Dimensions are design targets.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "ed062398514e5270ae00ab2b238e09c846ed06e3a11b9c6089a4b37a3d6e53ce"
+            }
+          ]
+        },
+        {
+          "id": "world-city-brick-apartment-building",
+          "title": "Terraced masonry apartments",
+          "version": "v1",
+          "summary": "Original generic apartment block. PDF 03 page 1, City > apartments. Dimensions are design targets.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "9d21b1e41b28931852c326138bcb76e8e4f092285eebc44441b1845348d9f970"
+            }
+          ]
+        },
+        {
+          "id": "world-city-art-deco-hotel",
+          "title": "Art Deco hotel",
+          "version": "v1",
+          "summary": "Original hotel exterior. PDF 03 page 1, City > hotels. Dimensions are design targets.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "189bc47d42e04d66e13e06375cc370ea4c31692660a9d35daa5d7c6305548704"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

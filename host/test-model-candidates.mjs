@@ -2,10 +2,71 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createHash } from 'node:crypto';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+
+test('numbered work orders expose private, selectable kit members with exact source hashes', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'mf-work-order-kits-'));
+  try {
+    const version = 'v1';
+    const doc = Buffer.from(JSON.stringify({
+      asset: { version: '2.0' }, scene: 0, scenes: [{ nodes: [0] }],
+      nodes: [{ mesh: 0 }], meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
+      buffers: [{ byteLength: 36 }], bufferViews: [{ buffer: 0, byteLength: 36 }],
+      accessors: [{ bufferView: 0, componentType: 5126, count: 3, type: 'VEC3', min: [0, 0, 0], max: [1, 1, 0] }],
+    }));
+    const jsonLength = 4 * Math.ceil(doc.length / 4);
+    const glb = Buffer.alloc(28 + jsonLength + 36);
+    glb.write('glTF', 0);
+    glb.writeUInt32LE(2, 4);
+    glb.writeUInt32LE(glb.length, 8);
+    glb.writeUInt32LE(jsonLength, 12);
+    glb.write('JSON', 16);
+    glb.fill(32, 20, 20 + jsonLength);
+    doc.copy(glb, 20);
+    glb.writeUInt32LE(36, 20 + jsonLength);
+    glb.write('BIN\0', 24 + jsonLength);
+    glb.writeFloatLE(1, 40 + jsonLength);
+    glb.writeFloatLE(1, 56 + jsonLength);
+    const sha256 = createHash('sha256').update(glb).digest('hex');
+    const kit = {
+      id: 'pdf-03-city', title: 'City buildings', category: 'world',
+      models: ['tower', 'office'].map(id => ({ id, title: id, version, levels: [{ id: 'lod0', sha256 }] })),
+    };
+    for (const model of kit.models) {
+      const path = join(root, 'owner-review/numbered-pdfs', kit.id, model.id, version);
+      await mkdir(path, { recursive: true });
+      await writeFile(join(path, 'lod0.glb'), glb);
+    }
+    await mkdir(join(root, 'models'));
+    for (const file of ['owner-review/batch-01.json', 'models/library.json', 'models/pending.json']) {
+      await writeFile(join(root, file), JSON.stringify({ models: [] }));
+    }
+    await writeFile(join(root, 'owner-review/numbered-pdfs.json'), JSON.stringify({ kits: [kit] }));
+    const { handleModelCandidates } = await import('./model-candidates.mjs');
+    const route = '/api/model-candidates';
+    const list = await handleModelCandidates({ method: 'GET' }, {}, new URL('http://example.test' + route), {
+      root, json: (_res, status, body) => { assert.equal(status, 200); return body; },
+    });
+    assert.deepEqual(list.kits.map(entry => entry.memberIds), [['tower', 'office']]);
+    assert.equal(list.candidates[0].levels[0].sha256, sha256);
+    const bytes = await handleModelCandidates({ method: 'GET' }, {
+      writeHead: (status, headers) => {
+        assert.equal(status, 200);
+        assert.equal(headers['Cache-Control'], 'private, no-store');
+      },
+      end: buffer => buffer,
+    }, new URL('http://example.test' + list.kits[0].glb), { root });
+    const packed = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
+    assert.deepEqual(packed.extras.modelForgeKit.members.map(member =>
+      [member.assetId, member.revision, member.levels[0].sourceSha256]),
+    list.candidates.map(candidate => [candidate.id, candidate.revision, sha256]));
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
 
 test('signed-in candidate reviews persist on storage and bind to exact revisions', async () => {
   const storage = await mkdtemp(join(tmpdir(), 'mf-candidate-test-'));
@@ -62,9 +123,10 @@ test('signed-in candidate reviews persist on storage and bind to exact revisions
       assert.equal(createHash('sha256').update(Buffer.from(await file.arrayBuffer())).digest('hex'), level.sha256);
     }
     const registered = await request(route, { headers }).then(response => response.json());
-    assert.equal(registered.kits.length, 2);
+    const batchKits = registered.kits.filter(kit => kit.id.startsWith('batch-01-'));
+    assert.equal(batchKits.length, 2);
     const memberIds = new Set();
-    for (const kit of registered.kits) {
+    for (const kit of batchKits) {
       assert.equal(kit.memberIds.length, 5);
       assert.equal((await request(kit.glb)).status, 401);
       const response = await request(kit.glb, { headers });

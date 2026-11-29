@@ -1,0 +1,101 @@
+[
+  {
+    "id": "pdf-02-maples",
+    "bytes": 20812308,
+    "sha256": "0ab1ab2e7f31060718392c837818edcf079a4a3fb38dc5b828e37694c6ec0f1b",
+    "khronos": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "members": [
+      {
+        "assetId": "ls-tdec-red-maple",
+        "revision": "108cbc65fc570ff9daf005f2edefa5cfa0b80d1fc5281a08e393c8e60c1d5dd5",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "9e03f6953a769d9c1a7a140773112d321e43ad252eabbc2b541e32cca4a9f812",
+            "node": 1
+          }
+        ]
+      },
+      {
+        "assetId": "ls-tdec-sugar-maple",
+        "revision": "103163ffb5136b893c7a3f79d8172affab30b1129a6c0ec605925ace9f9ebc98",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "057cf4311a9810ba6ba0d26c0d9d7fb802eb4a616fc44ed1257aca4f40e26020",
+            "node": 6
+          }
+        ]
+      },
+      {
+        "assetId": "ls-tdec-silver-maple",
+        "revision": "4b15711e7e8981ea9d766120770bec4d08386a1ca69fe2972260d23dd874f19e",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "808cfdf0c3becdacc0578c9f2788b5a45f1518f224f6470745814727927ee914",
+            "node": 11
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pdf-03-city",
+    "bytes": 6757488,
+    "sha256": "85a425bf258ec9bb4413acc622663c3552ee3065fb6531fbc8dde5268cada4e5",
+    "khronos": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "members": [
+      {
+        "assetId": "world-city-glazed-setback-skyscraper",
+        "revision": "09d26456627370b9eec4153596e7818710a73c3b49be3beeaf0df9ecc9cb1977",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "9199f484382c69a48dd5b6bb1ac231c03a6b9c8c7138f7848401b056d71dffd1",
+            "node": 1
+          }
+        ]
+      },
+      {
+        "assetId": "world-city-limestone-office",
+        "revision": "8d8e6b9db9b34c5285848f3e60f987d27eef463a74453803668e5e2c57e2ddeb",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "ed062398514e5270ae00ab2b238e09c846ed06e3a11b9c6089a4b37a3d6e53ce",
+            "node": 24
+          }
+        ]
+      },
+      {
+        "assetId": "world-city-brick-apartment-building",
+        "revision": "27b44d2276edbca9df0a70a77a5d6bf2948ba8cdea28404bf914aec9cd42c193",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "9d21b1e41b28931852c326138bcb76e8e4f092285eebc44441b1845348d9f970",
+            "node": 44
+          }
+        ]
+      },
+      {
+        "assetId": "world-city-art-deco-hotel",
+        "revision": "e9711cbf1d4b51a5fe361163273f89ed70ab1dd587464f6731ccc841a19a63c3",
+        "levels": [
+          {
+            "id": "lod0",
+            "sourceSha256": "189bc47d42e04d66e13e06375cc370ea4c31692660a9d35daa5d7c6305548704",
+            "node": 65
+          }
+        ]
+      }
+    ]
+  }
+]
