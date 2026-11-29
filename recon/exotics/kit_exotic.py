@@ -446,3 +446,49 @@ def rbox_path(path, w):
     for k in range(len(path)):
         L.append([path[k] + [-w / 2, 0, 0], path[k] + [w / 2, 0, 0], path[k] + [w / 2, 0, -0.012], path[k] + [-w / 2, 0, -0.012]])
     return loft([np.array(r) for r in L], cap0=True, cap1=True)
+
+
+def _rr_ring(xc, zb, w, h, r, n=6):
+    """closed rounded-rectangle section in the x-z plane: bottom edge at zb (sunk into the skin), top at zb + h"""
+    r = max(1e-4, min(r, w / 2 - 1e-4, h / 2 - 1e-4)); pts = []
+    for cx, cz, a0 in ((xc + w / 2 - r, zb + h - r, 0.0), (xc - w / 2 + r, zb + h - r, 90.0),
+                       (xc - w / 2 + r, zb + r, 180.0), (xc + w / 2 - r, zb + r, 270.0)):
+        for a in np.linspace(math.radians(a0), math.radians(a0 + 90), n):
+            pts.append((cx + r * math.cos(a), cz + r * math.sin(a)))
+    return pts
+
+
+def x_roof_scoop():
+    """Huracan STO roof scoop: a raised body-colour snorkel on the roof centre, mouth facing forward, tapering back into the fin"""
+    RS = S.get('roof_scoop')
+    if not RS: return None, None
+    y0, y1, w, h = RS['y0'], RS['y1'], RS['w'], RS['h']
+    rings = []; nn = int(16 * Q) + 8
+    for t in np.linspace(0, 1, nn):
+        y = y0 + (y1 - y0) * t
+        p, _ = hit((0.0, y, 3.0), (0, 0, -1)); zs = p[2] if p is not None else 1.1
+        hh = h * (1.0 - 0.55 * t ** 1.6)                    # tall at the mouth, eases down toward the fin
+        ww = w * (1.0 - 0.75 * t ** 1.3)
+        rings.append([(x, y, z) for x, z in _rr_ring(0.0, zs - 0.03, ww, hh + 0.03, 0.035 * (1 - 0.6 * t))])
+    shell = loft(rings, cap0=False, cap1=True)
+    # the mouth: a dark recessed opening inside the front edge
+    p, _ = hit((0.0, y0, 3.0), (0, 0, -1)); zs = p[2] if p is not None else 1.1
+    m_ring = [(x, y0 - 0.002, z) for x, z in _rr_ring(0.0, zs + 0.006, w - 0.03, h - 0.018, 0.025)]
+    back = [(x, y0 - 0.08, z) for x, y_, z in m_ring]
+    mouth = loft([m_ring, back], cap0=False, cap1=True)
+    return shell, mouth
+
+
+def x_fin():
+    """the STO shark fin: a thin body-colour blade along the engine cover centre, from the roof scoop back to the wing"""
+    FN = S.get('fin')
+    if not FN: return None
+    y0, y1, h, t = FN['y0'], FN['y1'], FN['h'], FN['t']
+    RS = S.get('roof_scoop'); h0 = RS['h'] * 0.45 if RS else h
+    rings = []
+    for k in np.linspace(0, 1, int(20 * Q) + 10):
+        y = y0 + (y1 - y0) * k
+        p, _ = hit((0.0, y, 3.0), (0, 0, -1)); zs = p[2] if p is not None else 1.0
+        hh = h0 + (h - h0) * min(1.0, k * 3)
+        rings.append([(x, y, z) for x, z in _rr_ring(0.0, zs - 0.02, t, hh + 0.02, t * 0.49, 4)])
+    return loft(rings, cap0=True, cap1=True)

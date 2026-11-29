@@ -982,6 +982,10 @@ else:
     if w_: add('wing', w_, S.get('wing', {}).get('mat', 'mech_carbon'), body, sharp=50)
     dk = x_ducktail()
     if dk: add('ducktail_spoiler', dk, 'paint_body', body)
+    rs, rm = x_roof_scoop()
+    if rs is not None: add('roof_scoop', rs, 'paint_body', body); add('roof_scoop_mouth', rm, 'mech_intake_black', body)
+    fn = x_fin()
+    if fn is not None: add('shark_fin', fn, 'paint_body', body)
     add('brake_calipers', x_calipers(), 'caliper_blue', body)
     et, eg = x_engine_glass()
     if eg:
