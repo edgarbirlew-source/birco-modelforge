@@ -102,7 +102,11 @@ void mfWind(inout vec3 p, inout vec3 n){
 }
 `,
   begin: 'vec3 transformed = vec3( position ); vec3 mfN = objectNormal; mfWind(transformed, mfN);',
-  normal: 'vec3 objectNormal = vec3( normal ); { vec3 _p = position; mfWind(_p, objectNormal); }'
+  normal: `vec3 objectNormal = vec3( normal ); { vec3 _p = position; mfWind(_p, objectNormal); }
+#ifdef USE_TANGENT
+vec3 objectTangent = vec3( tangent.xyz );
+{ vec3 _p = position; mfWind(_p, objectTangent); }
+#endif`
 };
 
 // Falling leaves / petals: deterministic particle paths from canopy points (section 24). Each particle: spawn time,

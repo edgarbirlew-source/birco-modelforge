@@ -20,4 +20,18 @@ for glb in /tmp/modelforge-maple/tree_red_maple*_v1.glb; do
 done
 ```
 
-This remains a prototype. Woody branch junctions still use intersecting shells. GPU shader playback, transition testing on target devices, three-API review and owner approval remain pending.
+## Browser wind check
+
+In headless Chromium 156 with Three.js r160 and SwiftShader, the original wind shader failed to compile both normal-mapped master materials because its replacement normal chunk omitted `objectTangent`. The fix rotates the tangent with the normal while retaining the glTF handedness. The browser regression compiles both materials and renders all 30,784 triangles of the exact master with no shader errors.
+
+A separate test scene rendered all four fixed-hash exports in distance order and back again with the tangent correction. The billboard shows a darker overlap when enlarged. [Browser results](webgl-lod.json) · [Four rendered LODs](webgl-lod.jpg)
+
+A transform-feedback probe of the original deformation recorded a worst CPU/WebGL position delta of 1.683 mm and a normal-vector delta of 0.000500. Both exceed the probe limits of 0.05 mm and 0.000020. The largest deltas occurred under storm wind without contacts. [Parity measurements](webgl-wind-parity.json)
+
+Run the browser regression from the repository root with Playwright and Chromium installed. Set `MODELFORGE_CHROMIUM` if using a system Chromium.
+
+```sh
+node tests/landscape_red_maple_wind_webgl_test.mjs
+```
+
+This remains a prototype. Woody branch junctions still use intersecting shells. CPU/WebGL parity, target-device transitions, reviewer votes and owner approval remain open.
