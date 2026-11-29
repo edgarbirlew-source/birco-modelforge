@@ -1583,6 +1583,60 @@
    "from": "Models",
    "why": "Replaced by gt3rs_v6 on 2026-11-29 after the 3-API review (Claude 3, Gemini 2, OpenAI 5: lumpy photo-scan surfaces, ragged zone edges). Edgar chose a crisp body fitted to the photo shape. Kept for rollback.",
    "glb": "/models/data/gt3rs_v5.glb"
+  },
+  {
+   "id": "exo_gdf_supercar",
+   "title": "Supercar from the GDF sheet (work in progress) p1",
+   "note": "Hand-fitted to the GDF 02_supercar sheet (recon/exotics cars.py gdf_supercar). The front, glass and rear did not match the sheet.",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Taken out 2026-11-29: Edgar chose the real Huracan STO from his photos, and said models this rough must never be shown to him.",
+   "glb": "/models/data/exo_gdf_supercar_p1.glb"
+  },
+  {
+   "id": "exo_sto_c1",
+   "title": "Lamborghini Huracan STO (from Edgar's photos) c1",
+   "note": "Raw photo-to-3D body with face labels and kit wheels (recon/exotics/sto_photo). 3-API review: Claude 3, Gemini 2, OpenAI 4, all fix first (lumpy panels, ragged paint edges, patch lamps, shapeless rear).",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Taken out 2026-11-29 14:20Z: Edgar said it should never have been shown to him. The photo mesh is a shape reference only.",
+   "glb": "/models/data/exo_sto_c1.glb"
+  },
+  {
+   "id": "cr2_brachiosaurus_v4",
+   "title": "Brachiosaurus (realistic) (v4)",
+   "note": "Realistic Brachiosaurus, replacing the cartoon Long-neck. 22 m long with the long upright neck, small head with the raised nose crest, deep chest, longer front legs than back legs, pillar feet and olive hide. Fixes from Edgar's 22:31 review: the floating tail piece is gone, the bare paint patches are refilled, and eyes are added. Edgar 23:26: eyes needed to be better, so they are now real glossy eyeballs (amber iris, black pupil, highlight) set in sockets with raised lids. Rigged with Idle, Walk, Run, Sit and Lay. v2 has a working mouth: the jaw opens on its own bone, with a dark red palate, tongue, throat, cheeks and small peg teeth at the front. New moves: Browse (neck stretches up into the treetops, bites, pulls and chews), Eat (head down, bites and chews) and Roar. The mouth stays shut at rest. Mouth v4 and nostrils (Edgar 2026-11-29 05:07Z \"no nostrils\"): two nostrils high on the head just in front of the eyes, set into hollows with raised rims; peg teeth, tongue, darker inside and skin at the corners.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_brachiosaurus_v5 on 2026-11-29: nostrils moved from the top of the head to the end of the snout. Kept for rollback.",
+   "glb": "/models/data/cr2_brachiosaurus_v4.glb"
+  },
+  {
+   "id": "cr2_trex_v1",
+   "title": "T-rex (realistic) (v1)",
+   "note": "Realistic Tyrannosaurus rex for the Dinosaur Jungle maps, replacing the kit-built T-rex. 12.3 m long: deep skull with brow ridges, glossy amber eyeballs, small two-fingered arms, heavy legs with three-toed clawed feet, long tail. Working mouth: rows of sharp teeth in both jaws, tongue, dark lip skin at the corners, dark inside sealed to the lips; the jaw opens on its own bone. Two-legged rig with Idle, Walk, Run, Sit, Lay, Eat, Browse and Roar.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_trex_v2 on 2026-11-29: corner webbing removed and the back of the throat made dark. Kept for rollback.",
+   "glb": "/models/data/cr2_trex_v1.glb"
+  },
+  {
+   "id": "cr2_utahraptor_v1",
+   "title": "Utahraptor (realistic) (v1)",
+   "note": "Realistic Utahraptor for the jungle maps, replacing the kit-built raptor. 4.9 m long: long low head, glossy eyeballs, grasping clawed arms, long stiff tail, sickle-clawed feet. Working mouth: rows of sharp teeth, tongue, dark lip skin at the corners, dark inside sealed to the lips; the jaw opens on its own bone. Two-legged rig with Idle, Walk, Run, Sit, Lay, Eat, Browse and Roar.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_utahraptor_v2 on 2026-11-29: eye moved under the brow, corner webbing rebuilt with folds, back of the throat made dark. Kept for rollback.",
+   "glb": "/models/data/cr2_utahraptor_v1.glb"
+  },
+  {
+   "id": "gt3rs_v6",
+   "title": "911 GT3 RS (992) v6",
+   "note": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. v6 (Edgar 2026-11-29: crisp body fitted to the photo shape) is the clean hand-built body with its sections refitted to the photo-built v5 body: nose rounder in plan and higher, front lid and fenders at the photo's heights, windscreen further forward, wider cabin, roof sloping to the tail like the side photo, softer rear hips. Size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). Parts: upright oval headlamps with four-point lights, front lid radiator exits, fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits, swan-neck rear wing, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app.",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by gt3rs_v7 on 2026-11-29 after the 3-API review (Claude 4, Gemini 3, OpenAI 6: flat roof into a long deck, faint light bar, chrome lamp bowls, loose exhausts). Kept for rollback.",
+   "glb": "/models/data/gt3rs_v6.glb"
   }
  ]
 }

@@ -59,7 +59,7 @@ def keys(gt=False):
         dict(name='pipes', at='tail', poly=([(0.565, 0.325), (0.74, 0.325), (0.74, 0.44), (0.565, 0.44)] if gt else [(0.54, 0.33), (0.71, 0.33), (0.71, 0.435), (0.54, 0.435)]), depth=0.09, r=0.02, k=0.012, mat='carbon_gloss'),   # mf15: WB tips pulled inboard of the tucked corner
         # mf14 (Edgar: rear needs more detail): plate recess in the tail, body colour (no plate text or emblems)
         dict(name='plate', at='tail', poly=[(-0.215, 0.525), (0.215, 0.525), (0.215, 0.665), (-0.215, 0.665)], depth=0.018, r=0.01, k=0.01, mat=None),
-        dict(name='side_intake', at='nose', poly=[(0.585, 0.272), (0.745, 0.296), (0.775, 0.452), (0.645, 0.44)], depth=0.08, r=0.012, k=0.012, mat='grille_mesh'),
+        dict(name='side_intake', at='nose', poly=[(0.585, 0.272), (0.745, 0.296), (0.775, 0.452), (0.645, 0.44)], depth=0.05, r=0.012, k=0.012, mat='grille_mesh'),   # mf22: 0.08 cut through the corner into the wheel well (see-through in side view)
     ]
     LAMP = [(0.565 + 0.039 * k, 0.698 + 0.0068 * k) for k in range(9)]      # mf12: DRL runs along the lamp's top edge
     if gt:     # mf19 (release review: lumpy fender corners over the lamps): the GT lamp ends inboard of the rounded nose corner

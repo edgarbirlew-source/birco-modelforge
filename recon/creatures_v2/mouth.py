@@ -4,7 +4,8 @@ to look real"; the Brachiosaurus has to reach up and eat the tops off trees).
   python3 mouth.py finished.glb out.glb [--corner=0.15] [--line=0.35] [--teeth=sharp|peg|canine|none]
                    [--tongue=1] [--gape=1] [--cheek=0.45] [--eyes=x,y,z] [--preview=dir]
                    v4: [--teeth=beak|browse] [--tipdrop=f] [--crease=1] [--beak=f] [--lipcolor=r,g,b] [--tonguelen=f]
-                       [--nostrils=fz,fx,r] [--eyeball=r]   (the last copy of an option wins)
+                       [--nostrils=fz,fx,r[,fy]] [--eyeball=r]
+                   v5: [--web=1] [--eyeshift=dz,dy] [--backdark=f]   (the last copy of an option wins)
 
 Input: finish.py output (or a later pass): metres, Y up, head toward +Z, an 'eyes' mesh (two eyeballs) and a 'body'.
   1. Head and snout: the eyes give the head (eye spacing = head scale); the snout tip is the most forward point below
@@ -91,14 +92,55 @@ if EYEBALL:
 nost = []
 if opt('nostrils', ''):
     from eyeball import sink
-    fz_, fx_, fr_ = (float(v) for v in opt('nostrils', '').split(',')); rN = fr_ * sep
+    nv = [float(v) for v in opt('nostrils', '').split(',')]; fz_, fx_, fr_ = nv[:3]; rN = fr_ * sep
     VN = trimesh.Trimesh(V, F, process=False).vertex_normals
-    q = near & (np.abs(V[:, 0] - fx_ * sep) < .06 * sep) & (np.abs(V[:, 2] - (ez + fz_ * Lh)) < .06 * sep)
-    c0 = V[q][V[q][:, 1].argmax()].copy()
-    for sx in (1, -1):   # the second one mirrors the first, so the pair is even
-        q = near & (np.abs(V[:, 0] - sx * c0[0]) < .03 * sep) & (np.abs(V[:, 2] - c0[2]) < .03 * sep)
-        c_ = np.array([sx * c0[0], V[q, 1].max(), c0[2]]); n_ = sink(V, VN, c_, rN * 1.15, np.zeros(3)); nost.append((c_ - n_ * .06 * rN, n_))
+    if len(nv) > 3:   # 4th value fy: on the FRONT of the snout tip, fy of the way from the mouth line up to the snout top
+        # (Edgar 2026-11-29 14:00Z on the Brachiosaurus: "they need to go on the end of his snout", not on top of the head)
+        ty = ymouth[-1] + nv[3] * (ytop[-1] - ymouth[-1])
+        q = near & (np.abs(V[:, 0] - fx_ * sep) < .04 * sep) & (np.abs(V[:, 1] - ty) < .04 * sep) & (V[:, 2] > ez)
+        c0 = V[q][V[q][:, 2].argmax()].copy()
+        for sx in (1, -1):
+            q = near & (np.abs(V[:, 0] - sx * c0[0]) < .03 * sep) & (np.abs(V[:, 1] - c0[1]) < .03 * sep) & (V[:, 2] > ez)
+            c_ = np.array([sx * c0[0], c0[1], V[q, 2].max()]); n_ = sink(V, VN, c_, rN * 1.15, np.zeros(3))
+            # sit the opening just proud of the real (pressed) surface: the nearest vertex can lie behind the triangles
+            # between vertices, which buried one of the pair
+            hit, _, _ = trimesh.Trimesh(V, F, process=False).ray.intersects_location([c_ + n_ * rN], [-n_])
+            if len(hit): c_ = hit[np.argmin(np.linalg.norm(hit - c_, axis=1))]
+            nost.append((c_ + n_ * .02 * rN, n_))
+    else:             # on top of the head, fz of the eye-to-tip length forward of the eyes
+        q = near & (np.abs(V[:, 0] - fx_ * sep) < .06 * sep) & (np.abs(V[:, 2] - (ez + fz_ * Lh)) < .06 * sep)
+        c0 = V[q][V[q][:, 1].argmax()].copy()
+        for sx in (1, -1):   # the second one mirrors the first, so the pair is even
+            q = near & (np.abs(V[:, 0] - sx * c0[0]) < .03 * sep) & (np.abs(V[:, 2] - c0[2]) < .03 * sep)
+            c_ = np.array([sx * c0[0], V[q, 1].max(), c0[2]]); n_ = sink(V, VN, c_, rN * 1.15, np.zeros(3)); nost.append((c_ - n_ * .06 * rN, n_))
     rep['nostrils'] = [np.round(c_, 3).tolist() for c_, _ in nost]
+
+# --eyeshift=dz,dy: move the eyeballs forward/up (m) to where the build's painted socket is, and press a socket there
+# (Edgar 2026-11-29 14:04Z on the Utahraptor: the eye goes under the brow, where he drew an X). The mouth is still laid
+# out from the original eye spot.
+if opt('eyeshift', '') and 'eyes' in others:
+    from eyeball import sink
+    dz_, dy_ = (float(v) for v in opt('eyeshift', '').split(',')); E_ = others['eyes']; Ev = np.array(E_.vertices)
+    VN = trimesh.Trimesh(V, F, process=False).vertex_normals; bmesh = trimesh.Trimesh(V, F, process=False); moved = []
+    def surf(y, z, sx):   # outermost skin point at this height and depth on one side
+        h, _, _ = bmesh.ray.intersects_location([[sx * 3 * sep, y, z]], [[-sx, 0, 0]]); return h[np.argmax(sx * h[:, 0])] if len(h) else None
+    for sx in (1, -1):
+        m = sx * Ev[:, 0] > 0; c_ = Ev[m].mean(0); r_ = np.ptp(Ev[m], 0).max() / 2
+        s0, s1 = surf(c_[1], c_[2], sx), surf(c_[1] + dy_, c_[2] + dz_, sx)
+        inset = (sx * s0[0] - sx * c_[0]) if s0 is not None else .3 * r_
+        new_c = np.array([sx * (sx * s1[0] - inset), c_[1] + dy_, c_[2] + dz_])
+        sink(V, VN, s1, r_ * 1.25, np.zeros(3)); Ev[m] += new_c - c_; moved.append(np.round(new_c, 3).tolist())
+        # paint over the old spot with the skin round it, so no dark mark is left where the eye was
+        from PIL import ImageDraw, ImageFilter
+        dv = np.linalg.norm(V - c_, axis=1); W_, H_ = tex.size; tx = lambda uv: np.c_[uv[:, 0] % 1 * (W_ - 1), (1 - uv[:, 1]) % 1 * (H_ - 1)]
+        ring = (dv > 2.0 * r_) & (dv < 3.2 * r_); ti_ = np.asarray(tex.convert('RGB')); rp = tx(UV[ring]).astype(int)
+        col = tuple(int(v) for v in np.median(ti_[rp[:, 1], rp[:, 0]], 0)); patch = tex.convert('RGB').copy(); dr = ImageDraw.Draw(patch)
+        mask = Image.new('L', tex.size, 0); dm = ImageDraw.Draw(mask)
+        for f_ in F[(dv[F] < 2.0 * r_).any(1)]:
+            pg = [tuple(p) for p in tx(UV[f_])]
+            if np.ptp(np.array(pg)[:, 0]) < W_ / 4: dr.polygon(pg, fill=col); dm.polygon(pg, fill=255)
+        tex = Image.composite(patch, tex.convert('RGB'), mask.filter(ImageFilter.GaussianBlur(3)))
+    E_.vertices = Ev; rep['eyes_moved_to'] = moved
 
 # ---------- 2. cut the skin exactly along the mouth line ----------
 # Every edge that crosses the line y = ym(z) (forward of the corner, on the head) gets a new point right on the line and
@@ -187,7 +229,7 @@ jaw[back] = np.maximum(jaw[back], .45 * ss(zc - .35 * Lh, zc, V2[back, 2]) * ss(
 hinge = np.array([0, ym_at(zc) + .15 * (ytop[0] - ybot[0]), zc - .3 * Lh])
 # cheeks: skin between the two lips near the corners (--cheek share of the mouth from the corner); flat while shut,
 # it stretches like a real cheek when the jaw drops
-CHEEK = float(opt('cheek', '0.45')); span = tip[2] - zc; rows = 5; cP, cU, cJ, cF, cS = [], [], [], [], []
+CHEEK = float(opt('cheek', '0.45')); WEB = opt('web', '0') == '1'; span = tip[2] - zc; rows = 9 if WEB else 5; cP, cU, cJ, cF, cS, wUV = [], [], [], [], [], []
 lip_ids = {w: np.nonzero(on_lip & (np.r_[np.full(nV0, -1), wid] == w))[0][0] for w in path}
 # the animal's own skin colour by the lips (from its texture), for lip skin and beak edges
 _ti = np.asarray(tex.convert('RGB'), float) / 255; _lu = UV[[lip_ids[w] for w in path]]
@@ -202,9 +244,15 @@ for side in (0, 1):
         run.append(w)
     if len(run) < 2: continue
     base = len(V2) + sum(len(p) for p in cP); pts, uvs, js = [], [], []
-    for w in run:
+    RP = V[[lip_ids[w] for w in run]]; ra = np.r_[0, np.cumsum(np.linalg.norm(np.diff(RP, axis=0), axis=1))]; ra /= max(ra[-1], 1e-9)
+    for kk, w in enumerate(run):
         i = lip_ids[w]
-        for r_ in range(rows): pts.append(V[i]); uvs.append(UV[i]); js.append(r_ / (rows - 1) * Jz(V[i, 2])); cS.append(i)
+        for r_ in range(rows):
+            u = r_ / (rows - 1); p_ = V[i].copy()
+            if WEB:   # a real web: its front edge curves back in a concave arc, it sags into the mouth, with soft folds
+                f_ = ra[kk] * (1 - .8 * ra[kk] ** 1.2 * np.sin(np.pi * u)); p_ = np.array([np.interp(f_, ra, RP[:, c]) for c in range(3)])
+                p_[0] *= 1 - (.05 + .06 * np.sin(2 * np.pi * ra[kk] * 3.5) ** 2) * np.sin(np.pi * u) * (1 - .5 * ra[kk])
+            pts.append(p_); uvs.append(UV[i]); js.append(u * Jz(p_[2])); cS.append(i); wUV.append((ra[kk], u))
     for k in range(len(run) - 1):
         if jump[k if side == 0 else len(path) - 2 - k]: continue
         for r_ in range(rows - 1):
@@ -243,6 +291,7 @@ n_skin = len(V2)
 # cheeks and lip rolls are their own part: dark lip skin, seen from both sides (Edgar 2026-11-29 05:07Z: the light
 # skin-textured cheek panels read as white blocky bars and see-through stripes on the buck and bear)
 LP = np.vstack(cP); LJ = np.concatenate(cJ); LF = np.array(cF) - n_skin; rep['lip_faces'] = len(LF)
+n_web = sum(len(p) for p in cP[:len(cP) - 2])   # the cheek/web points come before the two lip rolls
 
 # ---------- 3. inside of the mouth ----------
 # Palate and floor are filled right up to the lip line (their rims sit on the cut), so nothing can be seen through.
@@ -345,14 +394,33 @@ LN = np.vstack(([BN[np.array(cS)]] if cS else []) + [np.array(bN)])   # cheeks s
 nrm = lambda P_, F_: trimesh.Trimesh(P_, F_, process=False).vertex_normals
 parts = [{'name': 'body', 'P': V2, 'F': F2, 'N': BN, 'UV': np.c_[UV2[:, 0], 1 - UV2[:, 1]], 'tex': tex,
           'normal_tex': ntex, 'rough': .78 if ntex is not None else .85, 'metal': 0.0, 'attrs': {'_JAW': jaw}}]
-parts.append({'name': 'mouth', 'P': MP, 'F': MF, 'N': nrm(MP, MF), 'color': (.035, .008, .007, 1), 'rough': .9, 'metal': 0.0,
-              'double': True, 'attrs': {'_JAW': MJ}})
+# the back of the mouth goes almost black and nothing inside shines (Edgar 2026-11-29 14:01Z, T-rex and Utahraptor:
+# "darken the back of his throat"; the grey he saw was the light's reflection off the inside)
+MN = nrm(MP, MF); bk = MP[MF].mean(1)[:, 2] < zc + float(opt('backdark', '0.35')) * span
+parts.append({'name': 'mouth', 'P': MP, 'F': MF[~bk], 'N': MN, 'color': (.03, .007, .006, 1), 'rough': 1.0, 'metal': 0.0,
+              'double': True, 'spec': .25, 'attrs': {'_JAW': MJ}})
+if bk.any():
+    parts.append({'name': 'mouth_back', 'P': MP, 'F': MF[bk], 'N': MN, 'color': (.006, .0015, .0012, 1), 'rough': 1.0, 'metal': 0.0,
+                  'double': True, 'spec': 0.0, 'attrs': {'_JAW': MJ}})
 for k_, (P_, F_, J_) in enumerate(beak_parts):
     parts.append({'name': 'beak_inside_%d' % k_, 'P': P_, 'F': F_, 'N': nrm(P_, F_), 'color': tuple(.6 * c for c in SKIN) + (1,), 'rough': .6,
                   'metal': 0.0, 'double': True, 'attrs': {'_JAW': J_}})
-parts.append({'name': 'lips', 'P': LP, 'F': LF, 'N': LN, 'color': LIPC + (1,), 'rough': .7, 'metal': 0.0,
+wf = (LF < n_web).all(1) if WEB else np.zeros(len(LF), bool)
+parts.append({'name': 'lips', 'P': LP, 'F': LF[~wf], 'N': LN, 'color': LIPC + (1,), 'rough': .7, 'metal': 0.0,
               'double': True, 'attrs': {'_JAW': LJ}})
-parts.append({'name': 'throat', 'P': thP, 'F': thF, 'N': nrm(thP, thF), 'color': (.025, .006, .005, 1), 'rough': .6, 'metal': 0.0,
+if wf.any():
+    # the web's own skin: fine folds running parallel to its curved free edge, mottled scales, a darker rim at the edge
+    # (Edgar 2026-11-29 14:04Z: "the webbing needs to have more detail or actually look like mouth webbing")
+    g_ = np.random.default_rng(7); R_ = 256; ax_, ay_ = np.meshgrid(np.linspace(0, 1, R_), np.linspace(0, 1, R_))
+    nz = np.asarray(Image.fromarray((g_.random((32, 32)) * 255).astype(np.uint8)).resize((R_, R_), Image.BICUBIC), float) / 255
+    fine = g_.random((R_, R_)) * .5 + .5
+    fold = np.sin(2 * np.pi * (ax_ * 11 + .35 * nz)) * (.35 + .65 * np.sin(np.pi * ay_))
+    rim = ss(.86, .97, ax_); shade = (.82 + .2 * fold) * (.9 + .1 * fine) * (1 - .45 * rim) * (1 - .25 * ss(.3, 0, ax_))
+    base = np.array([(.8 * c) ** (1 / 2.2) for c in SKIN]) * np.array([1.06, .97, .95])   # a touch warmer than the head
+    wtex = Image.fromarray((np.clip(base[None, None] * shade[..., None], 0, 1) * 255).astype(np.uint8))
+    parts.append({'name': 'webbing', 'P': LP[:n_web], 'F': LF[wf], 'N': LN[:n_web], 'UV': np.array(wUV), 'tex': wtex, 'rough': .85,
+                  'metal': 0.0, 'double': True, 'spec': .3, 'attrs': {'_JAW': LJ[:n_web]}})
+parts.append({'name': 'throat', 'P': thP, 'F': thF, 'N': nrm(thP, thF), 'color': (.003, .0008, .0006, 1), 'rough': 1.0, 'metal': 0.0, 'spec': 0.0,
               'double': True, 'attrs': {'_JAW': thJ}})
 if TONGUE:
     parts.append({'name': 'tongue', 'P': tP, 'F': tF, 'N': nrm(tP, tF), 'color': (.17, .045, .04, 1), 'rough': .55, 'metal': 0.0,
@@ -366,7 +434,11 @@ if nost:   # dark oval openings lying in the pressed hollows, long along the hea
         a_ = np.cross(n_, [1., 0, 0]); a_ /= np.linalg.norm(a_); b_ = np.cross(n_, a_)
         th = np.linspace(0, np.pi, nv_ + 1); ph = np.linspace(0, 2 * np.pi, nu_ + 1); T_, P_ = np.meshgrid(th, ph, indexing='ij')
         loc = (np.sin(T_) * np.cos(P_))[..., None] * a_ * 1.5 + (np.sin(T_) * np.sin(P_))[..., None] * b_ + np.cos(T_)[..., None] * n_ * .12
-        k0 = sum(len(p) for p in NP); NP.append(c_ + rN * loc.reshape(-1, 3))
+        q_ = c_ + rN * loc.reshape(-1, 3)
+        # lay the oval onto the skin (a flat oval on a curved snout poked out in a second spot on the Brachiosaurus)
+        hit, ri, _ = bm.ray.intersects_location(q_ + n_ * .6 * rN, np.tile(-n_, (len(q_), 1)), multiple_hits=False)
+        q_[ri] = hit + n_ * .04 * rN
+        k0 = sum(len(p) for p in NP); NP.append(q_)
         NF += [(k0 + i * (nu_ + 1) + j, k0 + (i + 1) * (nu_ + 1) + j, k0 + (i + 1) * (nu_ + 1) + j + 1) for i in range(nv_) for j in range(nu_)]
         NF += [(k0 + i * (nu_ + 1) + j, k0 + (i + 1) * (nu_ + 1) + j + 1, k0 + i * (nu_ + 1) + j + 1) for i in range(nv_) for j in range(nu_)]
     NP = np.vstack(NP); NF = np.array(NF)

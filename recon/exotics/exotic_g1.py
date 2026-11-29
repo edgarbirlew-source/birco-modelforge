@@ -264,11 +264,21 @@ def orient(n, Gr, out):
     return n * s
 
 
+Y_DLO_END = -9.0
+def dlo_lift(y, ss):
+    """S['dlo_kick'] = (length, lift): over the last `length` m of the side glass the window's lower edge rises by `lift` of the
+    greenhouse wall, so the quarter window tapers to the rear like a 911's instead of ending in a vertical cut"""
+    k = S.get('dlo_kick')
+    if not k: return ss
+    t = float(np.clip((Y_DLO_END + k[0] - y) / k[0], 0, 1)); lo = k[1] * t * t * (3 - 2 * t)
+    return lo + np.asarray(ss) * (1 - lo)
+
+
 def side_glass_grid(y0, y1, s0, s1, nr, nc, side=1):
     rows = []
     for y in np.linspace(y0, y1, nr):
         w = upper(y, 400, 40)['wall']; L = np.linspace(0, 1, len(w))
-        ss = np.linspace(s0, s1, nc)
+        ss = dlo_lift(y, np.linspace(s0, s1, nc))
         rows.append(np.c_[np.interp(ss, L, w[:, 0]) * side, np.full(nc, y), np.interp(ss, L, w[:, 1])])
     return np.array(rows)
 
@@ -304,8 +314,8 @@ def y_where_h(h, front=True):
 def side_rows(ys, ss, side):
     rows = []
     for y in ys:
-        w = upper(y, 400, 40)['wall']; L = np.linspace(0, 1, len(w))
-        rows.append(np.c_[np.interp(ss, L, w[:, 0]) * side, np.full(len(ss), y), np.interp(ss, L, w[:, 1])])
+        w = upper(y, 400, 40)['wall']; L = np.linspace(0, 1, len(w)); sy = dlo_lift(y, ss)
+        rows.append(np.c_[np.interp(sy, L, w[:, 0]) * side, np.full(len(ss), y), np.interp(sy, L, w[:, 1])])
     return np.array(rows)
 
 
@@ -342,7 +352,8 @@ def build_glass():
     Each surround is one welded frame cut along grid lines (no face-cut ragged edges); the glass covers the opening and
     runs halfway under the frame, so the skin cut beneath it is always hidden."""
     trim, glass = [], []
-    yA = y_where_h(0.12, True); yC = max(y_where_h(0.12, False), S.get('side_glass_rear', -0.98))
+    global Y_DLO_END
+    yA = y_where_h(0.12, True); yC = max(y_where_h(0.12, False), S.get('side_glass_rear', -0.98)); Y_DLO_END = yC
     d0, d1 = S['door']
     nr = max(8, int(36 * Q)); nc = max(6, int(12 * Q))
     y0, y1, s0, s1, wa, wb = yA + 0.005, yC - 0.005, 0.03, 0.96, 0.035, 0.07
@@ -950,6 +961,7 @@ KIT_MAT = {'lamp_head_bezel': 'chrome_bright', 'lamp_head_bucket': 'lamp_bucket_
            'intake_fins': 'mech_carbon', 'side_skirt': 'mech_carbon', 'splitter': 'mech_carbon', 'diffuser': 'mech_carbon',
            'engine_louvres': 'mech_carbon', 'engine_vent': 'mech_intake_black',
            'lamp_head_pocket': 'lamp_bucket_black'}
+KIT_MAT.update(S.get('kit_mat', {}))                   # per-car material overrides (e.g. a satin black lamp ring)
 if KIT == 'gt40':
     add('shut_lines', build_shut_lines(yA, yC), 'satin_black', body)
     for s, mparts, mg in build_mirrors():

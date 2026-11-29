@@ -215,6 +215,40 @@ export function buildSoundSet(raw, sr, { cylinders = 8, title = 'Engine', loopSe
   return { manifest, buffers, analysis: A };
 }
 
+/* Take voices and crowd murmur out from under an engine (Edgar 2026-11-29: "In all three I can hear background crowd noise").
+   In a spectrogram exhaust pulses are vertical (every frequency at once, many times a second) and voices are horizontal
+   (held tones and formants for a syllable). Median filters split the two; above `crossover` Hz only the vertical part is
+   kept, below it (the engine's own low rumble) nothing is touched. Only samples in [from, to) seconds are changed, with a
+   0.1 s blend at each end, so a blip or lift-off with rising pitch can be left as recorded. Nothing is added. */
+export function devoice(x, sr, { from = 0, to = Infinity, crossover = 210, holdMs = 270, spreadHz = 330, power = 3 } = {}) {
+  const N = sr > 32000 ? 2048 : 1024, H = N / 4, nb = N / 2 + 1, a = Math.max(0, Math.round(from * sr)), b = Math.min(x.length, Math.round(to * sr));
+  if (b - a < N * 2) return Float32Array.from(x);
+  const fft = (re, im) => { const n = re.length; for (let i = 1, j = 0; i < n; i++) { let bit = n >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (let len = 2; len <= n; len <<= 1) { const ang = -2 * Math.PI / len, wr = Math.cos(ang), wi = Math.sin(ang), h = len >> 1;
+      for (let i = 0; i < n; i += len) { let cr = 1, ci = 0; for (let k = 0; k < h; k++) { const p = i + k, q = p + h, vr = re[q] * cr - im[q] * ci, vi = re[q] * ci + im[q] * cr;
+        re[q] = re[p] - vr; im[q] = im[p] - vi; re[p] += vr; im[p] += vi; const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t; } } } };
+  const s0 = Math.max(0, a - N), s1 = Math.min(x.length, b + N), F = Math.max(1, Math.floor((s1 - s0 - N) / H) + 1);
+  const win = new Float64Array(N); for (let i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / N);
+  const RE = [], IM = [], MAG = [];
+  for (let f = 0; f < F; f++) { const re = new Float64Array(N), im = new Float64Array(N), m = new Float32Array(nb), o = s0 + f * H;
+    for (let i = 0; i < N; i++) re[i] = (x[o + i] || 0) * win[i]; fft(re, im); for (let k = 0; k < nb; k++) m[k] = Math.hypot(re[k], im[k]); RE.push(re); IM.push(im); MAG.push(m); }
+  const hL = Math.max(1, Math.round(holdMs / 1000 * sr / H / 2)), pL = Math.max(1, Math.round(spreadHz / (sr / N) / 2)), xb = crossover / (sr / N);
+  const tmp = new Float32Array(2 * Math.max(hL, pL) + 1), med = n => { const v = tmp.subarray(0, n).sort(); return v[n >> 1]; };
+  const y = new Float64Array(s1 - s0), ws = new Float64Array(s1 - s0);
+  for (let f = 0; f < F; f++) { const re = RE[f], im = IM[f];
+    for (let k = 0; k < nb; k++) { const t = Math.min(1, Math.max(0, (k - xb) / (xb * 0.4))); if (t <= 0) continue;
+      for (let j = -hL; j <= hL; j++) tmp[j + hL] = MAG[Math.min(F - 1, Math.max(0, f + j))][k]; const hz = med(2 * hL + 1);
+      for (let j = -pL; j <= pL; j++) tmp[j + pL] = MAG[f][Math.min(nb - 1, Math.max(0, k + j))]; const vt = med(2 * pL + 1);
+      const g = (1 - t) + t * vt ** power / (hz ** power + vt ** power + 1e-20);
+      re[k] *= g; im[k] *= g; if (k > 0 && k < N / 2) { re[N - k] *= g; im[N - k] *= g; } }
+    for (let i = 0; i < N; i++) im[i] = -im[i]; fft(re, im);
+    for (let i = 0, o = f * H; i < N && o + i < y.length; i++) { y[o + i] += re[i] / N * win[i]; ws[o + i] += win[i] * win[i]; } }
+  const out = Float32Array.from(x), fade = Math.round(0.1 * sr);
+  for (let i = a; i < b; i++) { const j = i - s0; if (ws[j] < 1e-3) continue; const w = Math.min(1, (i - a) / fade + (a === 0 ? 1 : 0), (b - i) / fade + (b === x.length ? 1 : 0));
+    out[i] = (1 - w) * x[i] + w * y[j] / ws[j]; }
+  return out;
+}
+
 // ---------- 5. WAV ----------
 export function encodeWav(y, sr) { const n = y.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
   w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);

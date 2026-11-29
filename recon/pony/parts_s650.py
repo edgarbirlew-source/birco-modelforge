@@ -78,6 +78,23 @@ def build(B):
         cm.wheels(C, 0.26, (0.29, 0.33), 'track', ('rubber_tyre', 'rim_metal', 'rim_metal', 'brake_disc', 'caliper', 'trim_black_satin'))
     else:
         cm.wheels(C, 0.26, (0.29, 0.34), 'forged10', ('rubber_tyre', 'rim_metal', 'rim_polished', 'brake_disc', 'caliper', 'trim_black_satin'))
+    # mf22 (release review: daylight through the front corner, past the wheel): black liner shells inside the four
+    # arches, from the inner well wall out to just inside the body side, so nothing shows through the wheel wells
+    bm = bmesh.new(); WY = B.K.get('well_y', 0.42)
+    for ua, R in ((S['FA'], S['ARCH_R'][0]), (S['RA'], S['ARCH_R'][1])):
+        rr = R + 0.006; ths = np.linspace(math.radians(-25), math.radians(205), 40)
+        for sx in (1, -1):
+            rows = []
+            for th in ths:
+                u_, z_ = ua - rr * math.cos(th), S['AZ'] + rr * math.sin(th)
+                q = C.on_side(u_, z_, 0.0)
+                yo = (q[1] - 0.015) if q else WY + 0.25
+                yo = max(yo, WY + 0.05)
+                rows.append([bm.verts.new(V(u_, sx * y_, z_)) for y_ in np.linspace(WY - 0.01, yo, 4)])
+            for a, b in zip(rows, rows[1:]):
+                for k in range(3):
+                    f = (a[k], a[k + 1], b[k + 1], b[k]); bm.faces.new(f if sx > 0 else f[::-1])
+    two_sided(bm); obj('arch_liners', bm, ['trim_black_satin'])
     # slim head lamps sit in their pocket: black housing (the pocket walls), a clear LED strip along the top, a projector
     # lens at the outer end and three running-light fangs hanging from the strip
     bm = bmesh.new()

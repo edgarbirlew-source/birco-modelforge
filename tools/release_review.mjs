@@ -54,12 +54,13 @@ for (const id of ids) {
   await writeFile(join(out, id + '.json'), JSON.stringify(rev, null, 1) + '\n');
   const cell = x => x.error ? `no answer (${x.error})` : `${x.verdict}, ${x.score}/10`;
   const by = n => rev.reviews.find(x => x.by === n) || { error: 'missing' };
-  rows.push(`| ${entry.title} | ${cell(by('Claude'))} | ${cell(by('Gemini'))} | ${cell(by('OpenAI'))} | ${rev.all_ready ? 'all three ready' : rev.all_answered ? 'fix first' : 'incomplete'} |`);
+  const votes = rev.reviews.filter(x => !x.error && x.verdict === 'ready').length;   // Edgar 2026-11-29: a vote, 2 of 3 "ready" releases the car
+  rows.push(`| ${entry.title} | ${cell(by('Claude'))} | ${cell(by('Gemini'))} | ${cell(by('OpenAI'))} | ${votes >= 2 ? `release (${votes} of 3 ready)` : rev.all_answered ? `fix first (${votes} of 3 ready)` : `incomplete (${votes} ready so far)`} |`);
   details.push(`### ${entry.title} (\`${id}\`)\n\nPictures: ${rev.pictures.join(', ')}\n\n` + rev.reviews.map(x => x.error ? `**${x.by}**: no answer (${x.error})` :
     `**${x.by}** (${x.model}): ${x.verdict}, ${x.score}/10. ${x.summary}\n` + x.problems.map(p => `- ${p.severity}: ${p.part ? p.part + ': ' : ''}${p.problem}`).join('\n')).join('\n\n'));
   if (!rev.all_answered) failed++;
   console.log(`${id}: ` + rev.reviews.map(x => `${x.by} ${x.error ? 'no answer' : x.verdict + ' ' + x.score}`).join(', '));
 }
-const md = `# Release review: Claude, Gemini and OpenAI\n\n${new Date().toISOString()}\n\n| Model | Claude | Gemini | OpenAI | Result |\n|---|---|---|---|---|\n${rows.join('\n')}\n\n${details.join('\n\n')}\n`;
+const md = `# Release review: Claude, Gemini and OpenAI\n\n${new Date().toISOString()}\n\n| Model | Claude | Gemini | OpenAI | Result (2 of 3 ready = release) |\n|---|---|---|---|---|\n${rows.join('\n')}\n\n${details.join('\n\n')}\n`;
 await writeFile(join(out, 'summary.md'), md);
 if (failed) { console.log(`${failed} model(s) without three answers`); process.exitCode = 1; }
