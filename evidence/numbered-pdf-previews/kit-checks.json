@@ -2,7 +2,7 @@
   {
     "id": "pdf-02-maples",
     "bytes": 20812308,
-    "sha256": "0ab1ab2e7f31060718392c837818edcf079a4a3fb38dc5b828e37694c6ec0f1b",
+    "sha256": "5d116b9f14db2db5eb3dae0348c639b234c6f5ab3d4d87e412111347d8f0447a",
     "khronos": {
       "errors": 0,
       "warnings": 0
@@ -46,7 +46,7 @@
   {
     "id": "pdf-03-city",
     "bytes": 6757488,
-    "sha256": "85a425bf258ec9bb4413acc622663c3552ee3065fb6531fbc8dde5268cada4e5",
+    "sha256": "23d0939ad9bc6da44c0a734c17c806c85200c8b62ee17d8df55e44f8c04425e9",
     "khronos": {
       "errors": 0,
       "warnings": 0

@@ -32,7 +32,7 @@ test('numbered work orders expose private, selectable kit members with exact sou
     glb.writeFloatLE(1, 56 + jsonLength);
     const sha256 = createHash('sha256').update(glb).digest('hex');
     const kit = {
-      id: 'pdf-03-city', title: 'City buildings', category: 'world',
+      id: 'pdf-03-city', title: 'City buildings', category: 'world', spacing: 48,
       models: ['tower', 'office'].map(id => ({ id, title: id, version, levels: [{ id: 'lod0', sha256 }] })),
     };
     for (const model of kit.models) {
@@ -60,7 +60,9 @@ test('numbered work orders expose private, selectable kit members with exact sou
       end: buffer => buffer,
     }, new URL('http://example.test' + list.kits[0].glb), { root });
     const packed = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
-    assert.deepEqual(packed.extras.modelForgeKit.members.map(member =>
+    const members = packed.extras.modelForgeKit.members;
+    assert.deepEqual(members.map(member => packed.nodes[member.node].translation), [[0, 0, 0], [48, 0, 0]]);
+    assert.deepEqual(members.map(member =>
       [member.assetId, member.revision, member.levels[0].sourceSha256]),
     list.candidates.map(candidate => [candidate.id, candidate.revision, sha256]));
   } finally {

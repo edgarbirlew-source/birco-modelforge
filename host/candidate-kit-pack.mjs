@@ -107,11 +107,12 @@ function chunk(name, bytes) {
  * With gallery=false, wrapper transforms remain identity (viewer isolates member + level).
  * Output Buffer; glTF top-level extras.modelForgeKit indexes each member/level node.
  */
-export function packStaticKit({ id, title, members }, { gallery = false } = {}) {
+export function packStaticKit({ id, title, members }, { gallery = false, spacing = 1.5 } = {}) {
   if (!stableId.test(id) || !Array.isArray(members) || members.length < 2
       || new Set(members.map(m => m.id)).size !== members.length) {
     throw new Error('Kit requires a stable ID and multiple distinct members');
   }
+  if (!Number.isFinite(spacing) || spacing <= 0) throw new Error('Kit spacing must be positive');
   const index = { id, version: 1, members: [] };
   const rootNodes = [];
   const out = { asset: { version: '2.0', generator: 'ModelForge static kit packer' }, scene: 0,
@@ -130,7 +131,7 @@ export function packStaticKit({ id, title, members }, { gallery = false } = {}) 
     rootNodes.push(parent);
     const memberIndex = { ...info, levels: [], node: parent };
     index.members.push(memberIndex);
-    out.nodes.push({ name: assetId, children, ...(gallery ? { translation: [col * 1.5, 0, 0] } : {}),
+    out.nodes.push({ name: assetId, children, ...(gallery ? { translation: [col * spacing, 0, 0] } : {}),
       extras: { modelForgeMember: info } });
     for (const [row, level] of levels.entries()) {
       const levelName = level.id;
@@ -143,7 +144,7 @@ export function packStaticKit({ id, title, members }, { gallery = false } = {}) 
       children.push(child);
       memberIndex.levels.push({ ...levelInfo, node: child });
       const wrapper = { name: assetId + '__' + levelName, children: [],
-        ...(gallery ? { translation: [0, 0, row * 1.5] } : {}), extras: { modelForgeLOD: levelInfo } };
+        ...(gallery ? { translation: [0, 0, row * spacing] } : {}), extras: { modelForgeLOD: levelInfo } };
       out.nodes.push(wrapper);
       const offsets = Object.fromEntries(arrays.map(key => [key, out[key].length]));
       wrapper.children = scene.nodes.map(n => n + offsets.nodes);

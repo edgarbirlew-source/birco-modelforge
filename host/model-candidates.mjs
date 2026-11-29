@@ -21,7 +21,7 @@ function kitExport(root, staged, kit) {
           id: level.id, sha256: level.sha256, bytes: await readFile(join(root, level.path)),
         }))),
       })));
-      return packStaticKit({ id: kit.id, title: kit.title, members }, { gallery: true });
+      return packStaticKit({ id: kit.id, title: kit.title, members }, { gallery: true, spacing: kit.spacing });
     })().catch(error => { kitCache.delete(kit.id); throw error; });
     kitCache.set(kit.id, work);
   }
@@ -87,9 +87,10 @@ async function readWorkOrderKits(root, staged) {
   if (!Array.isArray(manifest.kits)) throw new Error('Invalid work order kit manifest');
   const kitIds = new Set(batchKits.map(kit => kit.id));
   const candidateIds = new Set(staged.map(item => item.id));
-  return manifest.kits.map(({ id, title, category, models }) => {
+  return manifest.kits.map(({ id, title, category, models, spacing }) => {
     if (typeof id !== 'string' || !idPattern.test(id) || kitIds.has(id) || typeof title !== 'string' || !title
-        || typeof category !== 'string' || !category || !Array.isArray(models) || models.length < 2) {
+        || typeof category !== 'string' || !category || !Array.isArray(models) || models.length < 2
+        || (spacing !== undefined && (!Number.isFinite(spacing) || spacing <= 0))) {
       throw new Error('Invalid work order kit ' + id);
     }
     kitIds.add(id);
@@ -110,7 +111,7 @@ async function readWorkOrderKits(root, staged) {
       candidateIds.add(model.id);
       return model.id;
     });
-    return { id, title, category, memberIds };
+    return { id, title, category, memberIds, spacing };
   });
 }
 
