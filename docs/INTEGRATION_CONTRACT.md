@@ -29,6 +29,12 @@ ModelForge owns modeling workflows, masters, versions, validation and export. Th
   - `/api/appearance/glb?source=library&modelId=<id>[&version=n]`: the GLB with the look written into its materials (areas become extra primitives reusing the same vertex data). Use this when a look has areas.
 - The game's own paint shop keeps working on the shipped GLB; adopting these options is a game-side change through the game's PR process.
 
+## 4b. Creature paint (2026-11-29)
+- Animals and dinosaurs can be painted per body part in the Workbench (🎨 Paint): back, belly & chest, head, crest/frill/horns, legs, feet & claws, tail, wings, plus optional spots or stripes. Colours fade into each other (Fade 0 = sharp, 1 = soft). Built for kid-friendly colour games (Edgar 2026-11-29).
+- Stored in the look as `paint` (`modelforge-paint/1`): `{ regions: { back: "#ff6fb5", belly: "#8e44ff", ... }, fade: 0.6, detail: 0.75, pattern?: { type: "spots"|"stripes", color, size }, name? }`. A region left out keeps the shipped skin, so an empty paint is the shipped look exactly. `/api/appearance/options` lists `paint` on each option that has one.
+- The game applies a paint with `host/public/mf-paint.mjs` (no dependencies): `paintField()` from the skinned body mesh (bind-pose positions, normals, JOINTS_0/WEIGHTS_0 and bone names) -> `paintColors(field, paint)` gives one linear RGBA per vertex -> a vertex attribute `mfPaint` read by the shader lines in `PAINT_GLSL` (MeshStandardMaterial `onBeforeCompile`). The skin texture's light/dark detail stays under the new colour. Eyes, mouth, teeth and throat meshes are never painted. Region rules follow Rig it bone names (hips, chest, neck, head, jaw, tail*, leg*, leg*_ankle, wing*).
+- Nothing reaches Cross Country Chaos until Edgar approves; adopting paint in the game is a game-side PR.
+
 ## 5. Open items
 - The game loader (`src/glb.js`) validates whole vehicles (wheel detection). A component-preview path (load one GLB at a given socket on an existing vehicle) is needed for fender test item 9. This is a game-side change, done by a game thread through its own PR process (`tools/merge-pr.sh`), not by ModelForge.
 - Same-camera parity test (gate F): a shared camera file `{position, target, fov}` read by both Studio and a game test.

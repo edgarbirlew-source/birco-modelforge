@@ -1513,6 +1513,24 @@
    "glb": "/models/data/cr2_brachiosaurus_v3.glb"
   },
   {
+   "id": "cr_trex_v1",
+   "title": "T-rex (new) (kit-built)",
+   "note": "New T-rex for the Dinosaur Jungle maps, replacing the stand-in the game builds in code. Deep boxy skull with heavy brow ridges and small horn bosses, deep-set amber eyes, rows of uneven teeth behind the lips, jaw as its own part so it can open in a roar, drumstick thighs, three-toed feet with claws, tiny two-fingered arms, a ridge of knobbly scales down the back and stripes across the back and tail. Keeps the game's colours (olive back, tan belly) and the game's exact joint layout, so it can replace the current T-rex without code changes.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_trex_v1 on 2026-11-29: realistic build from the app (Edgar 2026-11-28 23:45Z: T-rex, raptor and pterodactyl next; animals must be realistic and fully working). Kept for rollback.",
+   "glb": "/models/data/cr_trex_v1.glb"
+  },
+  {
+   "id": "cr_raptor_v1",
+   "title": "Raptor (kit-built)",
+   "note": "New pack hunter for the jungle maps (about 4.5 m nose to tail). Long low head with small serrated teeth, golden eyes, a crest of dark blue-black quills from the head down the back, quill fringes on the forearms, three-clawed hands, a raised sickle claw on each foot, and dark stripes over a sandy back.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_utahraptor_v1 on 2026-11-29: realistic build from the app (Edgar 2026-11-28 23:45Z: T-rex, raptor and pterodactyl next; animals must be realistic and fully working). Kept for rollback.",
+   "glb": "/models/data/cr_raptor_v1.glb"
+  },
+  {
    "id": "ccc_groovy_van_v4",
    "title": "Groovy Van v4",
    "note": "ModelForge library build of 2026-11-29 (groovy_van_g3.py)",
