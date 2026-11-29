@@ -20,9 +20,9 @@ test('all three are asked; ready only when all three answer ready with no major 
   const fake = (by, o) => async (user, pics) => { seen.push(by); assert.match(user, /Hot Dog/); assert.equal(pics.length, 1); return { by, model: 'm', verdict: 'ready', score: 8, looks_like: '', summary: 's', problems: [], ...o }; };
   const req = checkRequest({ id: 'ccc_hot_dog', title: 'Hot Dog Car v3', pictures: [{ mime: 'image/png', data: PNG }] });
   let r = await reviewModel(req, { claude: fake('Claude'), gemini: fake('Gemini'), openai: fake('OpenAI') });
-  assert.deepEqual(seen.sort(), ['Claude', 'Gemini', 'OpenAI']); assert.ok(r.all_answered && r.all_ready);
+  assert.deepEqual(seen.sort(), ['Claude', 'Gemini', 'OpenAI']); assert.ok(r.all_answered && r.all_ready && r.release); assert.equal(r.ready_votes, 3);
   r = await reviewModel(req, { claude: fake('Claude'), gemini: fake('Gemini', { verdict: 'fix first' }), openai: fake('OpenAI') });
-  assert.ok(r.all_answered && !r.all_ready);
+  assert.ok(r.all_answered && !r.all_ready); assert.equal(r.ready_votes, 2); assert.ok(r.release, 'two of three ready releases (Edgar 2026-11-29)');
   r = await reviewModel(req, { claude: fake('Claude'), gemini: async () => { throw Object.assign(new Error('x'), { status: 500 }); }, openai: fake('OpenAI') });
   assert.ok(!r.all_answered && !r.all_ready); assert.equal(r.reviews[1].by, 'Gemini'); assert.equal(r.reviews[1].error, '500');
 });
