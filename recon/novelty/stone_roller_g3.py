@@ -16,8 +16,8 @@ OUT, Q, AO, ARGS = args()
 G.reset(); SC = G.SC
 RNG = random.Random(62)
 S = dict(name='stone_roller', FA=1.30, RA=-1.12, RF=0.40, RR=0.62, WF=1.25, WRr=1.75)
-mat('paint_body', (204, 62, 50), 0.0, 0.62)                         # v4 (sheet 15_flintstones_car): red canopy: paint shop / Workbench picker recolour this
-mat('canopy_stripe_satin', (172, 46, 38), 0.0, 0.66)                   # v4: darker red, not brown
+mat('paint_body', (204, 62, 50), 0.0, 0.85)                         # v4 (sheet 15_flintstones_car): red canopy: paint shop / Workbench picker recolour this
+mat('canopy_stripe_satin', (172, 46, 38), 0.0, 0.88)                   # v4: darker red, not brown
 mat('wood_bark_satin', (66, 44, 26), 0.0, 0.85)
 mat('wood_bark_dark', (44, 30, 18), 0.0, 0.9)
 mat('wood_endgrain_satin', (186, 140, 88), 0.0, 0.7)
@@ -134,7 +134,7 @@ def put(m, vf): PARTS.setdefault(m, []).append(vf)
 LOGS = []
 for s in (1, -1):
     LOGS.append(((s * 0.98, 1.88, 0.66), (s * 0.98, -1.80, 0.70), 0.10))
-for y, z in ((1.85, 0.66), (0.55, 0.68), (-0.55, 0.69), (-1.75, 0.70)):
+for y, z in ((1.85, 0.66), (0.55, 0.68), (-0.40, 0.69), (-1.75, 0.70)):   # v4.1: middle cross log moved back off the big roller (release review)
     LOGS.append(((-1.10, y, z + 0.0), (1.10, y, z), 0.085))
 for p0, p1, r in LOGS:
     b, e, rg = log(p0, p1, r, RNG, n=int(14 * max(Q, 0.6)))
@@ -153,7 +153,7 @@ for s in (1, -1):
 # rope lashings at every rail / cross-log joint and on the hangers
 ROPE = []
 for s in (1, -1):
-    for y, z in ((1.85, 0.66), (0.55, 0.68), (-0.55, 0.69), (-1.75, 0.70)):
+    for y, z in ((1.85, 0.66), (0.55, 0.68), (-0.40, 0.69), (-1.75, 0.70)):
         ROPE.append(lashing((s * 0.98, y, z), (0, 1, 0), 0.10, 0.22, turns=4))
         ROPE.append(lashing((s * 0.98, y, z), (1, 0, 0), 0.085, 0.20, turns=3))
 for vf in ROPE: put('rope_satin', vf)
@@ -165,6 +165,7 @@ for i in range(11):
     y = 1.55 - 0.27 * i; w = 0.12 + 0.02 * RNG.random(); z = 0.775 + 0.01 * RNG.random()
     V_, F_ = rbox((0, y, z), (1.84 + 0.04 * RNG.random(), 2 * w - 0.012, 0.055), 0.008, 3)
     V_ = np.asarray(V_); V_[:, 2] += 0.01 * (V_[:, 0] / 0.92) * (RNG.random() - 0.5)   # boards not quite flat
+    if i >= 8: continue                                            # v4.1: no boards through the big rear roller (release review); RNG draws kept so the rest is unchanged
     PL[i % 2].append((V_, F_))
     for s in (1, -1):                                                # wooden pegs into the rails
         Vp_, Fp_ = lathe([(0.0, 0.032), (0.018, 0.032), (0.02, 0.022), (0.02, -0.02)], 8, 'z')
@@ -179,9 +180,9 @@ def chisel_block(c, size, rng, rad=0.02, jit=0.012):
     return V_, F_
 
 
-put('wood_seat_dark', chisel_block((0, -0.675, 0.91), (1.70, 0.55, 0.22), RNG))     # bench base (v4: wood bench, sheet)
-put('wood_seat_satin', chisel_block((0, -0.70, 1.06), (1.76, 0.70, 0.08), RNG, 0.015))    # seat slab
-put('wood_seat_satin', chisel_block((0, -1.05, 1.36), (1.70, 0.11, 0.50), RNG))           # backrest
+put('wood_seat_dark', chisel_block((0, -0.175, 0.91), (1.70, 0.55, 0.22), RNG))   # v4.1: bench 0.5 m forward, clear of the rear roller (release review)     # bench base (v4: wood bench, sheet)
+put('wood_seat_satin', chisel_block((0, -0.19, 1.06), (1.76, 0.60, 0.08), RNG, 0.015))    # seat slab
+put('wood_seat_satin', chisel_block((0, -0.53, 1.36), (1.70, 0.11, 0.50), RNG))           # backrest
 b, e, rg = log((0, 0.92, 0.80), (0, 0.70, 1.20), 0.045, RNG, n=10, step=0.08, bend=0.01)   # branch steering column
 put('wood_bark_satin', b); [put('wood_endgrain_satin', v) for v in e]
 a = np.linspace(0, 2 * np.pi, 11, endpoint=False)
