@@ -51,16 +51,16 @@ def build(B):
             p = C.surf((-0.4, sx * y, z), (1, 0, 0), 2.0)
             if p is not None: path.append(V(p[0] - 0.022, sx * y, z + 0.012))
         if sx < 0: path = path[::-1]
-        sweep(bm, path, [(-0.008, -0.004), (0.008, -0.004), (0.008, 0.004), (-0.008, 0.004)], 1)
+        sweep(bm, path, [(-0.008, -0.006), (0.008, -0.006), (0.008, 0.006), (-0.008, 0.006)], 1)
         for k in (1, 3, 5):
             y, z = B.K['LAMP'][k]; p = C.surf((-0.4, sx * y, z), (1, 0, 0), 2.0)
-            if p is not None: box(bm, V(p[0] - 0.024, sx * y, z - 0.004), (0.006, 0.005, 0.011), 1)
+            if p is not None: box(bm, V(p[0] - 0.024, sx * y, z - 0.024), (0.006, 0.007, 0.024), 1)   # tri-bar fangs down to the housing floor
         y, z = B.K['LAMP'][7]; p = C.surf((-0.4, sx * y, z), (1, 0, 0), 2.0)
         if p is not None:
-            lathe(bm, [(0.0, 0.0), (0.0, 0.02), (-0.01, 0.019), (-0.016, 0.0)], 20, 0, axis_pos=tuple(V(p[0] - 0.016, sx * y, z - 0.006)), axis='y')
+            lathe(bm, [(0.0, 0.0), (0.0, 0.028), (-0.012, 0.027), (-0.016, 0.0)], 20, 0, axis_pos=tuple(V(p[0] - 0.016, sx * y, z - 0.022)), axis='y')
             # behind the clear lens: a polished bowl and a dark projector ball (polish 2026-11-28)
-            lathe(bm, [(0.0, 0.0175), (-0.012, 0.016), (-0.022, 0.009), (-0.026, 0.0)], 20, 2, axis_pos=tuple(V(p[0] - 0.016, sx * y, z - 0.006)), axis='y')
-            lathe(bm, [(-0.004, 0.0), (-0.004, 0.0085), (-0.010, 0.0098), (-0.016, 0.0085), (-0.018, 0.0)], 16, 3, axis_pos=tuple(V(p[0] - 0.016, sx * y, z - 0.006)), axis='y')
+            lathe(bm, [(0.0, 0.026), (-0.014, 0.024), (-0.026, 0.013), (-0.03, 0.0)], 20, 2, axis_pos=tuple(V(p[0] - 0.016, sx * y, z - 0.022)), axis='y')
+            lathe(bm, [(-0.004, 0.0), (-0.004, 0.012), (-0.010, 0.014), (-0.016, 0.012), (-0.018, 0.0)], 16, 3, axis_pos=tuple(V(p[0] - 0.016, sx * y, z - 0.022)), axis='y')
     obj('light_head', bm, ['lens_clear', 'led_drl', 'lamp_reflector', 'lamp_projector_lens'])
     # grille: honeycomb of small hex cells across the opening, and vertical fins in the lower intakes
     bm = bmesh.new(); pk = {r['name']: r for r in B.K['pockets']}
@@ -93,6 +93,8 @@ def build(B):
             if q: box(bm, q, (0.017, 0.012, 0.052), 0)
             r_ = C.tail_pt(sx * yc, 0.818, 0.001)                     # polished bowl behind the see-through red lens
             if r_: box(bm, r_, (0.006, 0.010, 0.046), 1)
+    path = [q for q in (C.tail_pt(yy, 0.775, 0.006) for yy in np.linspace(-0.58, 0.58, 25)) if q]   # light bar across the band
+    if len(path) > 2: sweep(bm, [V(*q) if not isinstance(q, Vector) else q for q in path], [(-0.006, -0.007), (0.006, -0.007), (0.006, 0.007), (-0.006, 0.007)], 0)
     obj('light_tail', bm, ['lens_red', 'lamp_reflector'])
     bm = bmesh.new()
     for yy in np.linspace(-0.42, 0.42, 7):
@@ -110,10 +112,13 @@ def build(B):
     obj('exhaust', bm, ['exhaust_tip'])
     # carbon splitter + side skirts + diffuser fins
     bm = bmesh.new(); pts = []
-    for y in np.linspace(0.95, -0.95, 33):
-        p = C.surf((-0.3, y, 0.27), (1, 0, 0))
-        if p is not None: pts.append((p[0], y))
-    outer = [V(u - (0.07 if not gt else 0.09), y, 0.19) for u, y in pts]; inner = [V(u + 0.3, y * 0.95, 0.19) for u, y in pts]
+    YS = 0.80                                       # 2026-11-29 review: blade ends stuck out past the bumper corners; now
+    for y in np.linspace(YS, -YS, 33):              # they stop inside the corner and taper to flush with the bumper face
+        hits = [C.surf((-0.3, y, zz), (1, 0, 0)) for zz in (0.215, 0.23, 0.245)]   # below the intake openings, so the
+        hits = [h[0] for h in hits if h is not None]                                # blade line does not step back behind them
+        if hits: pts.append((min(hits), y))
+    off = 0.07 if not gt else 0.09
+    outer = [V(u - off * np.clip((YS - abs(y)) / 0.32, 0, 1) ** 1.5 - 0.006, y, 0.19) for u, y in pts]; inner = [V(u + 0.3, y * 0.95, 0.19) for u, y in pts]
     vo = [bm.verts.new(p) for p in outer]; vi = [bm.verts.new(p) for p in inner]
     vo2 = [bm.verts.new(p + Vector((0, 0, 0.016))) for p in outer]; vi2 = [bm.verts.new(p + Vector((0, 0, 0.016))) for p in inner]
     for k in range(len(pts) - 1):

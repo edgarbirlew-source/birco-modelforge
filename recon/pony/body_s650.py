@@ -36,7 +36,7 @@ def keys(gt=False):
     # front face openings (outline in |y|, z; cut straight back from the nose surface, crisp edges)
     K['pockets'] = [
         dict(name='grille', at='nose', poly=[(-0.50, 0.445), (0.50, 0.445), (0.605, 0.605), (0.555, 0.645), (-0.555, 0.645), (-0.605, 0.605)], depth=0.10, r=0.012, k=0.006, mat='grille_mesh'),
-        dict(name='lamp', at='nose', poly=[(0.535, 0.652), (0.885, 0.708), (0.905, 0.742), (0.56, 0.698)], depth=0.05, r=0.006, k=0.004, mat='trim_black_gloss'),
+        dict(name='lamp', at='nose', poly=[(0.535, 0.630), (0.885, 0.668), (0.905, 0.742), (0.56, 0.698)], depth=0.06, r=0.006, k=0.004, mat='trim_black_gloss'),
         dict(name='intake', at='nose', poly=[(-0.44, 0.255), (0.44, 0.255), (0.50, 0.372), (-0.50, 0.372)], depth=0.09, r=0.012, k=0.006, mat='grille_mesh'),
         dict(name='tail_band', at='tail', poly=[(-0.80, 0.752), (0.80, 0.752), (0.85, 0.80), (0.83, 0.884), (-0.83, 0.884), (-0.85, 0.80)], depth=0.035, r=0.008, k=0.005, mat='trim_black_gloss'),
         dict(name='diffuser', at='tail', poly=[(-0.50, 0.30), (0.50, 0.30), (0.54, 0.48), (-0.54, 0.48)], depth=0.12, r=0.015, k=0.008, mat='carbon_gloss'),
