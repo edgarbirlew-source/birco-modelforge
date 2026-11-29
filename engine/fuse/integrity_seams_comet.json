@@ -1,0 +1,644 @@
+{
+ "about": "Defined seams for the 1963 Comet sedan (recon/comet/comet_g1.py, library id comet63_v1), used by engine/fuse/integrity.py through recon/sedan/gates.py (MF_SEAMS). Every pair is a part physically laid on, set into, welded or bolted to the other, so the surfaces are meant to touch; each is still reported under 'seams' with its counts. Patterns are fnmatch patterns on part names.",
+ "seams": [
+  {
+   "pair": [
+    "body_shell*",
+    "body_shell*"
+   ],
+   "reason": "the paint skin and the wheel-well faces of the same body (one mesh, two materials)"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "shut_lines"
+   ],
+   "reason": "door, hood, deck lid and skirt gaps drawn as a dark groove half sunk into the paint"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "trim_surround_black"
+   ],
+   "reason": "black window surround laid 2.5 mm over the greenhouse skin round each opening"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "glass"
+   ],
+   "reason": "glass sits in the window opening on its black surround"
+  },
+  {
+   "pair": [
+    "glass",
+    "trim_surround_black"
+   ],
+   "reason": "glass laid on its black surround"
+  },
+  {
+   "pair": [
+    "trim_bright_reveal",
+    "trim_surround_black"
+   ],
+   "reason": "bright reveal moulding seated on the outer edge of the black window surround"
+  },
+  {
+   "pair": [
+    "trim_bright_reveal",
+    "body_shell*"
+   ],
+   "reason": "reveal moulding laps the painted edge of each window opening"
+  },
+  {
+   "pair": [
+    "trim_bright_reveal",
+    "glass"
+   ],
+   "reason": "reveal moulding and the chrome division bar next to the glass edge"
+  },
+  {
+   "pair": [
+    "shut_lines",
+    "trim_surround_black"
+   ],
+   "reason": "door gaps end under the window surround"
+  },
+  {
+   "pair": [
+    "shut_lines",
+    "trim_bright_reveal"
+   ],
+   "reason": "door gaps end under the reveal moulding"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "body_headlamp_pods"
+   ],
+   "reason": "headlamp nacelles sunk 4 cm into the fender ends"
+  },
+  {
+   "pair": [
+    "body_headlamp_pods",
+    "lamp_*"
+   ],
+   "reason": "headlamps set into the nacelle mouths, chrome bezel on the nacelle"
+  },
+  {
+   "pair": [
+    "body_headlamp_pods",
+    "shut_lines"
+   ],
+   "reason": "hood gap round the nose passes the nacelle roots"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "lamp_*"
+   ],
+   "reason": "lamp bezels and buckets set into the nose and tail panels"
+  },
+  {
+   "pair": [
+    "lamp_*",
+    "lamp_*"
+   ],
+   "reason": "lamp assemblies: bezel, bucket, reflector, bulb and lens nest inside each other"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "grille*"
+   ],
+   "reason": "grille surround and backing set into the nose"
+  },
+  {
+   "pair": [
+    "grille*",
+    "grille*"
+   ],
+   "reason": "grille surround, backing, bars, centre bar and boss are one assembly"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "door_handles"
+   ],
+   "reason": "door handles bolted to the door skin"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "mirror_*"
+   ],
+   "reason": "mirror feet bolted to the fender tops"
+  },
+  {
+   "pair": [
+    "mirror_*",
+    "mirror_*"
+   ],
+   "reason": "mirror glass in its chrome head"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "side_trim"
+   ],
+   "reason": "side spears, wedge spears, rocker and skirt mouldings clipped to the skin"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "livery_quarter_insert"
+   ],
+   "reason": "silver wedge insert laid on the rear quarter"
+  },
+  {
+   "pair": [
+    "side_trim",
+    "livery_quarter_insert"
+   ],
+   "reason": "wedge spears frame the silver insert"
+  },
+  {
+   "pair": [
+    "side_trim",
+    "shut_lines"
+   ],
+   "reason": "spears cross the door and skirt gaps"
+  },
+  {
+   "pair": [
+    "side_trim",
+    "door_handles"
+   ],
+   "reason": "door handle above the side spear"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "hood_windsplits"
+   ],
+   "reason": "chrome windsplits laid on the hood"
+  },
+  {
+   "pair": [
+    "hood_windsplits",
+    "shut_lines"
+   ],
+   "reason": "windsplits end at the hood gap"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "deck_handle"
+   ],
+   "reason": "deck lid handle on the tail panel"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "plate*"
+   ],
+   "reason": "rear plate in its pocket on the tail panel"
+  },
+  {
+   "pair": [
+    "plate*",
+    "plate*"
+   ],
+   "reason": "plate in its black pocket"
+  },
+  {
+   "pair": [
+    "bumper*",
+    "bumper*"
+   ],
+   "reason": "bumper face, guards, brackets, plate pocket"
+  },
+  {
+   "pair": [
+    "bumper*",
+    "plate*"
+   ],
+   "reason": "front plate on the bumper"
+  },
+  {
+   "pair": [
+    "bumper*",
+    "body_shell*"
+   ],
+   "reason": "bumper brackets bolted to the nose and tail"
+  },
+  {
+   "pair": [
+    "bumper*",
+    "lamp_*"
+   ],
+   "reason": "park lamps just above the front bumper"
+  },
+  {
+   "pair": [
+    "bumper*",
+    "grille*"
+   ],
+   "reason": "grille surround sits on the bumper's top lip"
+  },
+  {
+   "pair": [
+    "bumper*",
+    "body_headlamp_pods"
+   ],
+   "reason": "bumper wraps under the nacelles"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "exhaust"
+   ],
+   "reason": "tail pipes under the rear valance"
+  },
+  {
+   "pair": [
+    "bumper*",
+    "exhaust"
+   ],
+   "reason": "tail pipes under the rear bumper"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "underbody"
+   ],
+   "reason": "frame rails and tank under the floor"
+  },
+  {
+   "pair": [
+    "underbody",
+    "wheel_*"
+   ],
+   "reason": "axle ends at the wheel hubs"
+  },
+  {
+   "pair": [
+    "wheel_*",
+    "wheel_*"
+   ],
+   "reason": "tyre, whitewall, cover, cap and flutes of one wheel"
+  },
+  {
+   "pair": [
+    "interior*",
+    "interior*"
+   ],
+   "reason": "seats, door cards, floor, dash, headliner and steering wheel are one trimmed cabin"
+  },
+  {
+   "pair": [
+    "interior*",
+    "body_shell*"
+   ],
+   "reason": "door cards, floor, dash and headliner fixed to the inside of the body"
+  },
+  {
+   "pair": [
+    "interior*",
+    "trim_*"
+   ],
+   "reason": "door cards and dash meet the window surrounds"
+  },
+  {
+   "pair": [
+    "interior*",
+    "glass"
+   ],
+   "reason": "dash top under the windshield, door card tops under the door glass"
+  },
+  {
+   "pair": [
+    "trim_surround_pillar_feet",
+    "body_shell*"
+   ],
+   "reason": "chrome pillar-foot moulding laid on the greenhouse corner where it meets the belt, against the window surround"
+  },
+  {
+   "pair": [
+    "trim_surround_pillar_feet",
+    "trim_surround_black"
+   ],
+   "reason": "chrome pillar-foot moulding laid on the greenhouse corner where it meets the belt, against the window surround"
+  },
+  {
+   "pair": [
+    "trim_surround_pillar_feet",
+    "trim_bright_reveal"
+   ],
+   "reason": "chrome pillar-foot moulding laid on the greenhouse corner where it meets the belt, against the window surround"
+  },
+  {
+   "pair": [
+    "trim_surround_pillar_feet",
+    "glass"
+   ],
+   "reason": "chrome pillar-foot moulding laid on the greenhouse corner where it meets the belt, against the window surround"
+  },
+  {
+   "pair": [
+    "trim_surround_pillar_feet",
+    "shut_lines"
+   ],
+   "reason": "chrome pillar-foot moulding laid on the greenhouse corner where it meets the belt, against the window surround"
+  },
+  {
+   "pair": [
+    "trim_surround_pillar_feet",
+    "interior*"
+   ],
+   "reason": "chrome pillar-foot moulding laid on the greenhouse corner where it meets the belt, against the window surround"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "hood_trim"
+   ],
+   "reason": "hood ornament spear, antenna base and cowl louvres laid on the paint"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "cowl_vent"
+   ],
+   "reason": "black cowl vent panel laid 2.5 mm over the cowl"
+  },
+  {
+   "pair": [
+    "cowl_vent",
+    "hood_trim"
+   ],
+   "reason": "chrome louvre slats sit on the cowl vent panel"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "badge_*"
+   ],
+   "reason": "chrome scripts and letters stand on the paint"
+  },
+  {
+   "pair": [
+    "livery_quarter_insert",
+    "badge_*"
+   ],
+   "reason": "COMET letters sit on the dark quarter insert"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "deck_emblem"
+   ],
+   "reason": "deck emblem on the deck lid"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "trim_fender_tips"
+   ],
+   "reason": "ribbed chrome fender tips on the front corners"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "lamp_*"
+   ],
+   "reason": "lamp housings set into the front and tail faces"
+  },
+  {
+   "pair": [
+    "lamp_*",
+    "lamp_*"
+   ],
+   "reason": "lamp parts nest inside one another (bezel, bucket, reflector, lens, halo)"
+  },
+  {
+   "pair": [
+    "lamp_*",
+    "grille*"
+   ],
+   "reason": "headlamp cups set into the grille mesh"
+  },
+  {
+   "pair": [
+    "lamp_*",
+    "tail_panel_*"
+   ],
+   "reason": "tail lamp band meets the chrome centre panel"
+  },
+  {
+   "pair": [
+    "tail_panel_*",
+    "tail_panel_*"
+   ],
+   "reason": "ribbed panel inside its chrome frame"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "tail_panel_*"
+   ],
+   "reason": "centre panel set into the tail face"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "wheel_wells"
+   ],
+   "reason": "wheel-well liners meet the arch edges"
+  },
+  {
+   "pair": [
+    "wheel_wells",
+    "underbody"
+   ],
+   "reason": "liners meet the axles and frame rails"
+  },
+  {
+   "pair": [
+    "wheel_wells",
+    "interior_*"
+   ],
+   "reason": "floor and liners meet"
+  },
+  {
+   "pair": [
+    "lamp_park",
+    "bumper_front"
+   ],
+   "reason": "park lamps set into the front bumper"
+  },
+  {
+   "pair": [
+    "mirror_*",
+    "body_shell*"
+   ],
+   "reason": "door mirror bases bolted to the doors"
+  },
+  {
+   "pair": [
+    "mirror_*",
+    "mirror_*"
+   ],
+   "reason": "mirror glass in its head"
+  },
+  {
+   "pair": [
+    "body_fin_tips",
+    "body_shell*"
+   ],
+   "reason": "painted fin tips grow out of the fin tops (welded on, same paint)"
+  },
+  {
+   "pair": [
+    "livery_quarter_insert",
+    "shut_lines"
+   ],
+   "reason": "the quarter spear and its insert run across the rear door gap, as on the real car"
+  },
+  {
+   "pair": [
+    "side_trim",
+    "shut_lines"
+   ],
+   "reason": "the quarter spear and rocker moulding cross the door gaps, as on the real car"
+  },
+  {
+   "pair": [
+    "interior_dice",
+    "interior_*"
+   ],
+   "reason": "dice cord hangs from the headliner"
+  },
+  {
+   "pair": [
+    "interior_dice",
+    "glass"
+   ],
+   "reason": "dice hang just behind the windshield"
+  }
+ ],
+ "approved_small": [
+  {
+   "part": "wheel_*",
+   "reason": "flutes on each wheel cover and the centre cap are separate pieces"
+  },
+  {
+   "part": "lamp_*",
+   "reason": "bulbs, small lenses and park lamps"
+  },
+  {
+   "part": "door_handles",
+   "reason": "one handle and push button per door"
+  },
+  {
+   "part": "plate*",
+   "reason": "number plates"
+  },
+  {
+   "part": "bumper_guards",
+   "reason": "bullet guards and posts"
+  },
+  {
+   "part": "bumper_brackets",
+   "reason": "four brackets"
+  },
+  {
+   "part": "grille*",
+   "reason": "egg-crate bars and centre boss"
+  },
+  {
+   "part": "mirror_*",
+   "reason": "mirror glass, foot, stalk and head"
+  },
+  {
+   "part": "interior*",
+   "reason": "seat pleats, horn ring spokes, dash strip"
+  },
+  {
+   "part": "side_trim",
+   "reason": "spears, wedge spears, rocker and skirt mouldings per side"
+  },
+  {
+   "part": "hood_windsplits",
+   "reason": "two windsplits"
+  },
+  {
+   "part": "deck_handle",
+   "reason": "deck lid handle"
+  },
+  {
+   "part": "exhaust",
+   "reason": "two tail pipes"
+  },
+  {
+   "part": "trim_bright_reveal",
+   "reason": "division bars between door glass and quarter glass"
+  },
+  {
+   "part": "underbody",
+   "reason": "axles, rails, tank"
+  },
+  {
+   "part": "livery_quarter_insert",
+   "reason": "one wedge insert per side"
+  },
+  {
+   "part": "body_headlamp_pods",
+   "reason": "one nacelle per side"
+  },
+  {
+   "part": "trim_surround_pillar_feet",
+   "reason": "four short pillar-foot mouldings"
+  },
+  {
+   "part": "badge_*",
+   "reason": "chrome script and letters: each glyph is its own small raised piece on the paint (Comet scripts, C O M E T letters)"
+  },
+  {
+   "part": "interior_dice",
+   "reason": "fuzzy dice: two small cubes and their cords hanging from the header"
+  },
+  {
+   "part": "hood_trim",
+   "reason": "hood ornament spear, antenna base and mast, 26 cowl louvre slats"
+  },
+  {
+   "part": "trim_fender_tips",
+   "reason": "five ribbed chrome bars per front corner"
+  },
+  {
+   "part": "deck_emblem",
+   "reason": "one small deck emblem"
+  },
+  {
+   "part": "lamp_park",
+   "reason": "two park lamps in the front bumper"
+  },
+  {
+   "part": "tail_panel_*",
+   "reason": "ribbed tail panel flutes"
+  },
+  {
+   "part": "body_fin_tips",
+   "reason": "one pointed fin tip per side"
+  },
+  {
+   "part": "cowl_vent",
+   "reason": "one cowl vent panel"
+  },
+  {
+   "part": "door_handles",
+   "reason": "handle and push button on each of four doors"
+  }
+ ]
+}

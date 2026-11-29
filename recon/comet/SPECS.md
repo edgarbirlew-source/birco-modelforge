@@ -1,0 +1,54 @@
+# 1963 Mercury Comet four-door sedan: spec sheet (comet_g1)
+
+Owner photos: 9 parking-lot photos sent by Edgar 2026-11-28 (front, front 3/4 both sides, side, rear 3/4 both sides, rear,
+hood top, deck top). The car is customised: dark navy paint, lowered, polished 10-spoke alloys with low-profile tyres and blue
+brake calipers, LED halo headlamp inserts, fuzzy dice, a snake emblem on each front fender, a trunk-mounted sound system.
+The photos decide what this particular car has fitted; published figures decide the size (rule R1).
+
+## Which year the photos match
+
+Edgar calls it a 1963. The photos agree:
+
+| Feature in the photos | 1963 Comet | 1964 Comet | Source |
+|---|---|---|---|
+| Four headlamps, side by side, in a full-width grille | yes (four headlamps; the Falcon had two) | grille restyled "similar to the Lincoln Continental"; stacked lamps came in 1965 | Wikipedia "Mercury Comet"; oldride.com 1963 Comet |
+| Canted rear fins over the tail lamps | "stubby tail fins" | "gone were the stubby tail fins" | curbsideclassic.com 1964 Comet article |
+| Three round tail lamps a side (six) | S-22 had "six bullet-shaped taillights"; lamps protrude from the rear deck panel | new rear | Wikipedia; oldride.com |
+| "Comet" script moved to the rear quarter | from 1961 on | | Wikipedia |
+
+So the photos match a **1963 Comet** (four-door sedan, likely Custom trim with S-22-style six tail lamps). This is a reading of
+written descriptions; no source gave a front/rear photo comparison, so treat the year as "photos consistent with 1963".
+
+## Size
+
+| Item | Value used | Status | Source |
+|---|---|---|---|
+| Wheelbase | 114 in (2.896 m) | published | oldride.com chassis table ("Comet" sedan 114 in; wagon 109.5 in); curbsideclassic ("114 inch wheelbase") |
+| Overall length | 194.8 in (4.95 m) | published | oldride.com chassis table |
+| Width | 70.5 in body (1.79 m) | **estimate** | no published figure found in the sources read |
+| Height | 53.7 in (1.363 m) as built | **estimate** | stock height not found; the photographed car is lowered |
+| Track | 55.5 in (1.41 m) | **estimate** | not published in the sources read |
+| Tyres | 235/45R18 size on 18 in alloys (r 0.335 m) | **photo estimate** | stock was 6.00 x 13 (oldride.com); this car runs aftermarket wheels |
+| Headlamps | 4 x 5-3/4 in round sealed beams | common for US quad lamps of the period | Boss 429 spec sheet (same lamp size) |
+| Shipping weight | 2,644 lb (Comet 4-dr sedan) | published, not used in the model | oldride.com |
+
+Sources:
+- https://en.wikipedia.org/wiki/Mercury_Comet
+- https://www.oldride.com/library/1963_mercury_comet.html
+- https://uniquecarsandparts.com.au/specifications/mercury/1964_mercury_comet.htm
+- https://curbsideclassic.com/uncategorized/curbside-classic-1964-mercury-comet-to-the-moon-and-back
+
+## Parts (photo authority unless noted)
+
+- Body: four doors, thin B pillar, chrome-framed door glass, near-flat roof, upright rear window, long flat deck between
+  canted fins, sharp belt crease.
+- Front: quad lamps in chrome cups, full-width fine mesh grille, ribbed chrome fender tips, "Comet" script on the hood lip
+  (car's left), rectangular park lamps in the bumper, plain wraparound chrome bumper, plate in the centre.
+- Side: three chrome hash marks behind each front arch, chrome spear with a dark insert and C O M E T letters on each rear
+  quarter, rocker moulding, door mirrors at the front door corners, antenna on the left front fender, oval fender emblem
+  (the owner's snake badge, kept generic).
+- Rear: three round red lamps a side in a horizontal band under the fins, ribbed chrome centre panel, "Comet" script on the
+  deck (car's right), deck emblem, plate on the bumper, wraparound chrome bumper.
+- Wheels: polished 10-spoke (five split pairs) alloys, low-profile tyres, discs and blue calipers.
+- Interior: black front and rear bench seats, black dash, steering wheel, fuzzy dice from the windshield header.
+- Not modelled: the trunk speaker box, the driver, maker badges other than the Comet script and letters.
