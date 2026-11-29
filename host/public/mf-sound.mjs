@@ -154,8 +154,10 @@ export function buildSoundSet(raw, sr, { cylinders = 8, title = 'Engine', loopSe
       const inside = F.filter(f => f.t >= c.start + 0.05 && f.t <= c.end - 0.05), good = inside.filter(ok);
       if (good.length < Math.max(8, inside.length * 0.7)) { notes.push(`Gemini's loop ${c.start}-${c.end} s skipped: ${inside.length - good.length} of ${inside.length} frames there are noisy.`); continue; }
       const measured = median(good.map(f => f.rpm)), len = Math.min(c.end - c.start - 0.15, 3.0); if (len < 0.8) continue;
-      const near = measured < idle * 1.25, rpm = near ? idle : measured;
-      if (c.rpm && Math.abs(Math.log(c.rpm / rpm)) > Math.log(1.3)) notes.push(`Loop ${c.start}-${c.end} s: Gemini heard about ${Math.round(c.rpm)} rpm, the pulse count says ${rpm}; using ${rpm}.`);
+      // idle if either reading says idle: a held rev is loud and clearly faster, while the pulse count can slip to a harmonic on a lumpy idle
+      const gIdle = c.rpm && c.rpm < idle * 1.25 && !inside.some(f => f.rev), near = measured < idle * 1.25 || gIdle, rpm = near ? idle : measured;
+      if (gIdle && measured >= idle * 1.25) notes.push(`Loop ${c.start}-${c.end} s: the pulse count read ${measured} rpm, but Gemini heard idle (about ${Math.round(c.rpm)} rpm) and the engine is no louder than idle there; used as idle.`);
+      else if (c.rpm && Math.abs(Math.log(c.rpm / rpm)) > Math.log(1.3)) notes.push(`Loop ${c.start}-${c.end} s: Gemini heard about ${Math.round(c.rpm)} rpm, the pulse count says ${rpm}; using ${rpm}.`);
       const L = makeLoop(x, sr, Math.round((c.start + 0.05) * sr), Math.round(len * sr), 120 / rpm);
       if (near) { if (!idleLoop) idleLoop = { ...L, gemini: c }; }
       else if (!geminiSteady.some(g => Math.abs(Math.log(g.rpm / rpm)) < Math.log(1.12))) geminiSteady.push({ ...L, rpm, gemini: c });
