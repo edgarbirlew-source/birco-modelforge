@@ -69,8 +69,9 @@ def side_lines(C, us, z0, z1, name='shut_lines', lean=0.03):
     bm = bmesh.new()
     for sx in (1, -1):
         for uu in us:
-            ln = [q for q in (C.on_side(uu - lean * (z - 0.3), z, 0.001) for z in np.linspace(z0, z1, 14)) if q]
-            if len(ln) > 2: tube(bm, [C.V(u, sx * y, z) for u, y, z in ln], 0.0035, 4, 0)
+            # dense samples, lifted a touch: with 14 samples the tube dipped into the curved skin and showed as broken bits
+            ln = [q for q in (C.on_side(uu - lean * (z - 0.3), z, 0.0022) for z in np.linspace(z0, z1, 32)) if q]
+            if len(ln) > 2: tube(bm, [C.V(u, sx * y, z) for u, y, z in ln], 0.0032, 4, 0)
     return obj(name, bm, ['trim_black_gloss'])
 
 

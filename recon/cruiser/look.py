@@ -63,7 +63,9 @@ cam.data.lens = 50
 from PIL import Image
 tiles = []
 for name in pick:
-    az, el, zoom = VIEWS[name]
+    if name.startswith('s:'):     # spot close-up  s:az:el:dist:u:y:z  (u metres back from the nose, y to the side, z up)
+        az, el, dd, su, sy, sz = (float(x) for x in name[2:].split(':')); zoom = dd / (L * 1.25)
+    else: az, el, zoom = VIEWS[name]
     # Blender frame of the import: glTF Y-up nose -Z becomes Blender +Y nose? check by bounds: use our frame (nose +Y in Blender)
     a, e = math.radians(az), math.radians(el)
     d = np.array([math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)])
@@ -72,6 +74,7 @@ for name in pick:
     if name == 'rear_close': tgt = np.array([c[0], lo[1] + 0.3, lo[2] + 0.7])
     if name == 'win_close': tgt = np.array([c[0] + (hi[0] - lo[0]) / 2, c[1] + 0.15, lo[2] + 0.95 * (hi[2] - lo[2])])
     if name == 'fender_close': tgt = np.array([c[0] + (hi[0] - lo[0]) / 2, hi[1] - 1.0, lo[2] + 0.45 * (hi[2] - lo[2])])
+    if name.startswith('s:'): tgt = np.array([sy, hi[1] - su, sz])
     if name == 'interior': tgt = np.array([c[0], c[1] + 0.2, lo[2] + 1.0])
     dist = L * 1.25 * zoom
     if name in ('side', 'front', 'rear', 'top'): cam.data.type = 'ORTHO'; cam.data.ortho_scale = (hi[1] - lo[1]) * 1.08 if name in ('side', 'top') else (hi[0] - lo[0]) * 1.5
