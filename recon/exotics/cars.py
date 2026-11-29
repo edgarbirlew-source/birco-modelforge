@@ -419,11 +419,11 @@ def gt3rs():
         tumble=0.26, roof_full=0.368,
         NT=4.2, NB=3.4, ZC=0.40, fb_sig=0.26, gh_blend=0.07,
         door=(0.70, -0.55), zsill=0.22,
-        rear_glass=(-0.62, -1.38, 0.06), side_glass_rear=-1.16,
+        rear_glass=(-0.62, -1.38, 0.06), side_glass_rear=-1.26, dlo_kick=(0.50, 0.60),     # quarter window tapers up to the rear
         paint=GUARDS_RED, orange=GULF_ORANGE, metal=0.2,
         interior=dict(y_seat=-0.10, y_dash=0.48, z_dash=0.84, hw=0.70, y_front=0.62, y_rear=-0.62, x_seat=0.36),
         front=dict(
-            head_ovals=[dict(x=0.665, z=0.672, rx=0.150, rz=0.128, drl=0.085)],      # upright oval LED lamps, four-point light
+            head_ovals=[dict(x=0.665, z=0.700, rx=0.150, rz=0.128, drl=0.085)],      # upright oval LED lamps, four-point light
             intakes=[dict(q=[(0.46, 0.15), (0.80, 0.17), (0.78, 0.43), (0.48, 0.41)], depth=0.11, slats=1, name='grille_side')],
             centre=[dict(q=[(-0.38, 0.15), (0.38, 0.15), (0.36, 0.41), (-0.36, 0.41)], depth=0.11, hbars=1)],
             # two big radiator exits in the front lid, and the slatted vents on top of each front fender
@@ -435,13 +435,14 @@ def gt3rs():
                           dict(q=[(-1.60, 0.25), (-1.75, 0.26), (-1.78, 0.55), (-1.62, 0.55)], depth=0.10, min_dot=0.10)],   # rear arch exit
                   skirt=True),
         rear=dict(
-            lamps=[dict(q=[(0.0, 0.726), (0.86, 0.726), (0.86, 0.780), (0.0, 0.778)], depth=0.025, bezel='lamp_tail_pocket', nu=24, nv=5)],      # full-width light bar
+            lamps=[dict(q=[(-0.86, 0.722), (0.86, 0.722), (0.86, 0.784), (-0.86, 0.784)], depth=0.025, bezel='lamp_tail_pocket', nu=48, nv=5, mirror=False,
+                        strips=[[(u / 40, 0.5) for u in range(1, 40)]], strip_off=-0.0015, strip_w=0.009)],      # full-width smoked light bar with a red line laid on it
             grille=dict(q=[(0.88, 0.22), (-0.88, 0.22), (-0.84, 0.52), (0.84, 0.52)], depth=0.10, bars=5),
-            exhausts=[dict(x=0.065, z=0.30, r=0.048, dy=0.10)],
-            diffuser=dict(w=1.60, fins=6, gap=0.20),
+            exhausts=[dict(x=0.075, z=0.40, r=0.050, dy=0.10)],          # twin centre pipes in the black lower panel
+            diffuser=dict(w=1.60, fins=6, gap=0.20, z=0.162, fins_down=True, fin_h=0.05),   # flush under the tail, fins hang below
             louvres=dict(y0=-1.62, y1=-1.96, xin=0.56, hx=0.20, n=11, w=0.022, depth=0.018)),
         wing=dict(kind='swan', y=-2.05, z=1.226, chord=0.42, span=1.62, aoa=0.10, post_x=0.26, post_r=0.034, mat='mech_carbon'),
-        ducktail=dict(y0=-2.02, y1=-2.20, hx=0.80, h=0.025),
+        ducktail=dict(y0=-2.02, y1=-2.20, hx=0.66, h=0.025),      # inside the narrower v6 tail (no corner spikes)
         front_lid=dict(yn=2.12, hx=0.52),
         engine_lid=dict(y0=-1.42, y1=-2.10, hx=0.58),
         mirror=dict(back=0.12, reach=0.06, drop=0.04, size=(0.17, 0.07, 0.085)),
@@ -449,6 +450,7 @@ def gt3rs():
         caliper=(230, 190, 30),                                       # yellow ceramic brake calipers
         livery_gulf=dict(hw=0.13, segs=[(2.20, 0.75), (-0.30, -1.30), (-1.70, -2.20)]),
         game_lod=(0.62, 0.70),
+        kit_mat={'lamp_head_bezel': 'satin_black', 'lamp_tail': 'lamp_bucket_black', 'lamp_tail_bulb': 'light_tail'},   # dark lamp rings; smoked light bar with a red line
         sources='recon/gt3rs/SPECS.md',
     )
     return S
