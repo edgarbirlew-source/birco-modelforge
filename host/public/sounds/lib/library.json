@@ -6,7 +6,12 @@
    "title": "1963 Mercury Comet (parking-lot video)",
    "dir": "comet63_v1",
    "idleRpm": 761,
-   "approved": null
+   "approved": null,
+   "model": {
+    "source": "library",
+    "modelId": "comet63_v1"
+   },
+   "note": "Idle only. Edgar 2026-11-29: driving sound from the pitched-up idle 'sounds like blowing bubbles'; needs a held-rev recording before any game use."
   }
  ]
 }
