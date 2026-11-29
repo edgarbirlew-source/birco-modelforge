@@ -21,6 +21,19 @@ _ed=np.r_[_cn['UV'][_OUT],_cn['UV'][_INN]];
 _dE=np.min(np.linalg.norm(_UV[:,None]-_ed[None],axis=2),1)
 _wl=np.where(_inU,np.clip(_dE/0.009,0,1)**1.5,0.0)
 UPLIP_W=np.zeros(len(Vm)); UPLIP_W[_fi]=_wl
+# his upper lip is fuller than the fit (video: upper red height 0.054 of face width talking, model 0.044): grow the red up over the border
+_oc=_cn['UV'][_OUT]; _segd=np.full(len(_UV),9.0)
+for _a,_b in zip(_oc[:-1],_oc[1:]):
+    _u=np.clip(((_UV-_a)@(_b-_a))/((_b-_a)@(_b-_a)),0,1); _segd=np.minimum(_segd,np.linalg.norm(_UV-(_a+_u[:,None]*(_b-_a)),axis=1))
+_cw=np.clip(1-np.abs(_UV[:,0]-0.5)/0.11,0,1)**0.7     # fade toward the mouth corners
+UPLIP_X=float(__import__('os').environ.get('UPLIP_X','0.0075'))
+_wx=np.where(~_inU&(_UV[:,1]<0.70),np.clip(1-_segd/UPLIP_X,0,1)*_cw,0.0)
+UPLIP_W2=np.zeros(len(Vm)); UPLIP_W2[_fi]=np.maximum(_wl,_wx)
+# inner weight (near the mouth opening): used to evert the lip while talking so it never rolls in
+_ic=_cn['UV'][_INN]; _segi=np.full(len(_UV),9.0)
+for _a,_b in zip(_ic[:-1],_ic[1:]):
+    _u=np.clip(((_UV-_a)@(_b-_a))/((_b-_a)@(_b-_a)),0,1); _segi=np.minimum(_segi,np.linalg.norm(_UV-(_a+_u[:,None]*(_b-_a)),axis=1))
+UPLIP_IN=np.zeros(len(Vm)); UPLIP_IN[_fi]=np.where(_inU|(_segi<0.004),np.clip(1-_segi/0.02,0,1),0)*_cw
 tag=M['tag']
 _nt=int((tag==2).sum()); _u=np.linspace(-1,1,_nt); _v=np.zeros(_nt)
 _tc=np.array([0.74,0.70,0.63])[None]*(1-0.55*np.abs(_u)**2)[:,None]*(1-0.18*_v)[:,None]
@@ -111,11 +124,12 @@ COL[:nA]=_c*_band[:,None]+COL[:nA]*(1-_band[:,None])
 _LOUT=[61,146,91,181,84,17,314,405,321,375,291]; _LINN=[308,324,318,402,317,14,87,178,88,95,78]
 _inL=_Path(np.r_[_cn['UV'][_LOUT],_cn['UV'][_LINN]]).contains_points(_UV)
 _lipc=np.median(COL[_fi[_inL]],0); print('lip colour',_lipc) if __name__=='__main__' else None
+UPLIP_EVF=0.0014; UPLIP_EVD=0.0010
 UPLIP_POUT=float(__import__('os').environ.get('UPLIP_POUT','0.0007'))
-COL[:len(Vm)]=COL[:len(Vm)]*(1-0.75*UPLIP_W[:,None])+0.75*UPLIP_W[:,None]*_lipc[None]
-Vm[:nA]+=(UPLIP_W[:nA,None]*(G['fwd']*UPLIP_POUT+G['ya']*0.00015)[None])
+COL[:len(Vm)]=COL[:len(Vm)]*(1-0.75*UPLIP_W2[:,None])+0.75*UPLIP_W2[:,None]*_lipc[None]
+Vm[:nA]+=(UPLIP_W2[:nA,None]*(G['fwd']*UPLIP_POUT+G['ya']*0.00015)[None])
 # smooth the paint along the upper-lip border (removes dark specks left from the old thin lip line)
-_lb=(UPLIP_W[:nA]>0).astype(float)
+_lb=(UPLIP_W2[:nA]>0).astype(float)
 for _ in range(3): _lb=np.maximum(_lb,(_A@_lb)/_deg)
 _c=COL[:nA].copy()
 for _ in range(6): _c=np.where(_lb[:,None]>0,(_A@_c)/_deg[:,None],_c)
@@ -164,6 +178,9 @@ def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0)):
     # the rest seal only applies to a closed mouth: as the jaw opens, the lips return to where the photos put them (upper lip back up off the teeth)
     _o=min(1.0,2.5*w.get('jawOpen',0.0)+1.5*max(w.get('mouthUpperUpLeft',0.0),w.get('mouthUpperUpRight',0.0)))
     if _o>0: V[lp]-=_sealD*_o
+    # talking: the upper lip everts (rolls out and down) instead of tucking in over the teeth (Edgar 01:12Z)
+    _ev=min(1.0,1.6*w.get('jawOpen',0.0)+0.6*(w.get('mouthSmileLeft',0.0)+w.get('mouthSmileRight',0.0))/2+0.8*max(w.get('mouthUpperUpLeft',0.0),w.get('mouthUpperUpRight',0.0)))
+    if _ev>0: V[:len(UPLIP_IN)]+=(UPLIP_IN[:,None]*_ev)*(G['fwd']*UPLIP_EVF-G['ya']*UPLIP_EVD)[None]
     # closed lids never sink into the eyeball
     for e in range(2):
         ids=_near[e]; d=V[ids]-EY[e,:3]; r=np.linalg.norm(d,axis=1); lim=EY[e,3]+0.0007
