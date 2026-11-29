@@ -2,7 +2,7 @@
 # v4-v5 way: the reference mesh is only a SHAPE authority; it is scaled per axis to the car's published length, width and
 # height (rule R1: spec wins on size), sliced every 2 cm along the car, and the traced lines are smoothed with smoothing
 # splines (noisy keys made ripples on the Boss 429 v4) before they become the builder's keys.
-# usage: python3 fitprof.py REF.glb --car=c8 OUT.json [--flip] [--plot=sheet.png]
+# usage: python3 fitprof.py REF.glb --car=c8 OUT.json [--flip] [--keepup] [--plot=sheet.png]
 # Writes a spec override for exotic_g1.py --spec=OUT.json (the car's own lamps, openings and wheels are kept).
 import sys, os, json, math
 import numpy as np
@@ -36,7 +36,7 @@ def frame(m, flip):
         pass
     # the up axis may be upside down: the wheels/floor side is the side with the widest low footprint; a car's roof is narrow
     z = Q[:, 2]; lo = z < np.percentile(z, 12); hi = z > np.percentile(z, 88)
-    if np.ptp(Q[hi, 0]) > np.ptp(Q[lo, 0]) * 1.15: Q[:, 2] = -Q[:, 2]
+    if '--keepup' not in A and np.ptp(Q[hi, 0]) > np.ptp(Q[lo, 0]) * 1.15: Q[:, 2] = -Q[:, 2]   # --keepup: a big rear wing makes the top wide
     Q -= (Q.max(0) + Q.min(0)) / 2
     if flip: Q[:, 1] = -Q[:, 1]; Q[:, 0] = -Q[:, 0]
     L, W, H = PUB
