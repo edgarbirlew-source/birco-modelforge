@@ -1,0 +1,112 @@
+{
+ "id": "ccc_widebody",
+ "title": "Widebody Pony",
+ "at": "2026-11-29T03:48:22.502Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Reads clearly as a red modern widebody muscle/pony coupe with hex grilles, a hood scoop and a tri-bar tail light bar, which matches the brief, but the rear lower end and a few add-on parts look unfinished.",
+   "problems": [
+    {
+     "part": "Exhaust tips (rear bumper, both sides)",
+     "problem": "The exhausts read as bent, tangled black tubes sticking out of the bumper corners rather than clean round tips set into the diffuser. The left one in particular looks loose and crumpled.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear diffuser fins",
+     "problem": "The fins hang below the bumper as a row of separate black slabs with uneven spacing. From the rear and rear three-quarter views they look tacked on rather than built into the bumper.",
+     "severity": "major"
+    },
+    {
+     "part": "Hood scoop",
+     "problem": "The scoop is a flat black box with a separate red plate jutting forward at its front edge. It looks stuck onto the hood instead of blended into it.",
+     "severity": "minor"
+    },
+    {
+     "part": "Nose in side profile",
+     "problem": "From the side, the front end is a busy cluster of grey/black protrusions (lamp fangs, splitter, intake edges) that pokes ahead of the fender line. It reads untidy compared with the clean flanks.",
+     "severity": "minor"
+    },
+    {
+     "part": "Roof edge / side window trim",
+     "problem": "In the side view a dark trim line runs along the roof edge from the windshield back onto the deck, well past the glass. It reads like a stray strip rather than window trim.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front bumper corners",
+     "problem": "Small orange marker dots on the lower bumper corners look like isolated specks and do not line up with the lamp pockets.",
+     "severity": "minor"
+    },
+    {
+     "part": "Body panels (front fender/door)",
+     "problem": "There are slight waves in the reflections across the front fender and the door front edge. A vertical crease behind the front wheel breaks the smooth surface.",
+     "severity": "minor"
+    },
+    {
+     "part": "Top view rear glass",
+     "problem": "The rear window is a very large flat dark slab that dominates the roof from above. The side glass shows only as thin slivers, so the roof looks mostly glass.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The body shape, paint, wheels, lamps and tail light bar look good, and the car is close. However, the exhaust tips and diffuser fins at the rear look loose and messy and need rebuilding as clean parts set into the bumper before release. Tidying the hood scoop, the roof-edge trim line and the busy nose profile would lift it further."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Modern widebody American muscle car / pony car",
+   "problems": [
+    {
+     "part": "front bumper / passenger side fender flare",
+     "problem": "A stray yellow polygon spike/artifact is floating in mid-air off the side corner of the front bumper.",
+     "severity": "major"
+    },
+    {
+     "part": "headlights",
+     "problem": "The white LED bar segments protrude directly through the fascia and float outside the lamp recesses with no outer protective lens.",
+     "severity": "major"
+    },
+    {
+     "part": "exhaust pipes",
+     "problem": "The exhaust tips on both sides inside the rear diffuser are misaligned, mangled, and clipping clumsily through the diffuser housing and strakes.",
+     "severity": "major"
+    },
+    {
+     "part": "rear bumper / right quarter panel",
+     "problem": "There is a stray orange artifact protruding from the outer edge of the bumper corner.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear diffuser",
+     "problem": "The vertical diffuser strakes are unevenly spaced, chunky, and exhibit irregular faceting along their lower edges.",
+     "severity": "minor"
+    },
+    {
+     "part": "front bumper corners",
+     "problem": "Lumpy and pinched topology around the lower side air ducts and grille perimeter causes distorted reflection highlights.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The widebody pony car has good general proportions, but it cannot be released due to floating vertex artifacts sticking out of the bumper corners, headlights protruding past the bodywork without enclosing lenses, and badly clipped exhaust tips inside the diffuser."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, widebody modern muscle car with crisp edges, clean window outlines, and detailed lighting, matching the intended Cross Country Chaos Widebody Pony design very well.",
+   "problems": [],
+   "summary": "This model is cleanly built and visually polished, with crisp body edges, smooth reflections, and well-defined window and trim lines. All the fixes described in the brief are present: the glass and pillar work is tidy, the lamp housings and intakes are sharply cut, and the wheels are properly centered and grounded. No floating parts, holes, or major mesh issues are visible. It's ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_widebody_mf10.jpg",
+  "ccc_widebody_mf10_views.jpg"
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "ccc_trackgt",
+ "title": "Track Pony GT",
+ "at": "2026-11-29T03:48:01.678Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A white widebody modern muscle coupe with a tall swan-neck wing, bronze rims, honeycomb grille and a red full-width tail bar; it reads clearly as the intended track-prepped pony car, but the nose is let down by weak lamps.",
+   "problems": [
+    {
+     "part": "Headlamps / front lamp pockets",
+     "problem": "The headlamps read only as a thin row of tiny white dots along the top edge of the bumper. The deeper lamps, see-through lenses, polished bowls and bigger projector in the brief are not visible from any angle. In the front view the outer lamp corners look jagged and broken, with small fang pieces st",
+     "severity": "major"
+    },
+    {
+     "part": "Hood scoops",
+     "problem": "From above, the two hood vents are flat dark rectangles with no visible depth or opening. In the 3/4 views they look stuck on rather than cut into the hood.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear side markers",
+     "problem": "Small red slivers on the rear bumper corners look like loose fragments sitting proud of the surface rather than integrated reflectors. They show clearly in both rear views.",
+     "severity": "minor"
+    },
+    {
+     "part": "Exhausts / diffuser",
+     "problem": "The left exhaust pair pokes out sideways from the diffuser area and looks loosely placed against the fins. The tips are not cleanly set into the bumper.",
+     "severity": "minor"
+    },
+    {
+     "part": "Mirrors (top view)",
+     "problem": "The mirror stalks show as thin black sticks projecting well outside the body line, which looks spindly and unattached.",
+     "severity": "minor"
+    },
+    {
+     "part": "Paint / overall colour",
+     "problem": "The flat white body with very little gloss or contrast looks plain and slightly unfinished for a colourful arcade racer. The bronze rims also look somewhat matte.",
+     "severity": "minor"
+    },
+    {
+     "part": "Glass proportions (top view)",
+     "problem": "The rear glass is very large compared with the narrow windshield, so the roof reads oddly from above.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The body shape, tail lamp bar, splitter, wing and wheel fitment are now solid, and the wheels sit correctly in the arches. The front lamps still barely read as headlamps and have ragged outer corners, so the car looks eyeless from the front. Fix the headlamps and tidy the small stray bits (rear markers, exhaust tips, flat hood vents) before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Modern American muscle car / pony car race car (heavily inspired by a track-tuned Ford Mustang GT/Dark Horse with GT3 rear wing and widebody aero)",
+   "problems": [
+    {
+     "part": "Rear bumper / right-rear side marker",
+     "problem": "In the straight rear view, a red marker light on the car's right side (viewer's left) is floating entirely detached in mid-air off the bumper edge.",
+     "severity": "major"
+    },
+    {
+     "part": "Front bumper / left-front side marker",
+     "problem": "In the front view, an amber side marker prism on the car's left side (viewer's right) is protruding awkwardly out of the bumper seam into thin air.",
+     "severity": "major"
+    },
+    {
+     "part": "Exhaust pipes",
+     "problem": "In the rear cutout on the car's right side (viewer's left), an exhaust pipe is skewed downwards at a crooked angle, misaligned with the rest of the tip assembly.",
+     "severity": "major"
+    },
+    {
+     "part": "Headlights",
+     "problem": "The three LED blocks in each headlight bucket look like crude, unchamfered solid cubes rather than integrated projector optics or light bars.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear diffuser",
+     "problem": "Diffuser vertical strakes are very chunky and faceted, lacking the thin, crisp definition expected of track-grade aero.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall pony car proportions, roofline, ducktail, and paintwork are significantly improved, but it cannot be marked ready due to detached floating marker lights at the front and rear corners, as well as a crooked, misaligned exhaust pipe in the rear valance."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A modern, muscular pony car with a race-inspired body kit, large rear wing, and distinctive LED lighting, matching the intended Track Pony GT design very closely.",
+   "problems": [],
+   "summary": "This model is clean, crisp, and visually striking, with all the intended design updates present and well executed. The body lines are sharp, the window trim and pillar treatment are accurate, and the lighting elements are detailed and modern. The wheels, stance, and paint all read well, and there are no visible geometry or texture issues. It's ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_trackgt_mf10.jpg",
+  "ccc_trackgt_mf10_views.jpg"
+ ]
+}
