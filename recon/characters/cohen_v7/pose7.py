@@ -61,6 +61,7 @@ _tc=M['tcol'] if 'tcol' in M.files else _tc
 COL=np.r_[col0[:nA],np.tile([0.20,0.07,0.07],(int((tag==1).sum()),1)),_tc,col0[nA:]]
 # mouth inside: pink mucosa just behind the lips fading to a deep dark throat (was one flat dark red)
 _pi=np.where(tag==1)[0]; _lc=Vm[lp].mean(0); _dp=np.clip(((_lc-Vm[_pi])@G['fwd'])/0.03,0,1)
+_lat=np.abs((Vm[_pi]-_lc)@G['xa']); _dp=np.clip(_dp-0.55*np.clip((_lat-0.010)/0.015,0,1),0,1)   # Edgar 16:53Z: cheek lining at the sides is pink, not a black hole
 COL[_pi]=np.array([0.36,0.15,0.15])[None]*(1-_dp[:,None])**2.2+np.array([0.07,0.02,0.02])[None]*(1-(1-_dp[:,None])**1.4)
 GAIN={'mouthSmileLeft':1.8,'mouthSmileRight':1.8,'eyeSquintLeft':1.3,'eyeSquintRight':1.3}
 # ---- eyes: clean procedural eyeballs (sclera, iris in his colour from photo 11, pupil) instead of smeared photo paint ----
@@ -406,6 +407,11 @@ def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0),hair_lag=(0.0,0.0)):
     elif gaze[1]>0:  # looking up: lids open with it
         for k in ('eyeWideLeft','eyeWideRight'): w[k]=w.get(k,0.0)+0.018*gaze[1]
     if w.get('cheekSquint',0): V=V+_DCHEEK*w['cheekSquint']
+    # Edgar 16:53Z: in a real smile the lower lip pulls down and out to the sides, showing the lower teeth (it was staying up, so the
+    # upper teeth looked buck)
+    _smw=(w.get('mouthSmileLeft',0.0)+w.get('mouthSmileRight',0.0))/2
+    if _smw>0:
+        for k_ in ('mouthLowerDownLeft','mouthLowerDownRight'): w[k_]=max(w.get(k_,0.0),float(__import__('os').environ.get('SMILE_LOWER','0.9'))*_smw)
     for k,v in w.items():
         if v and k in names: V=V+Dm[names.index(k)]*v*GAIN.get(k,1.0)
     V=_corners(V,w)
@@ -421,6 +427,8 @@ def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0),hair_lag=(0.0,0.0)):
     # smiling: the upper lip lifts and stretches thinner over the teeth, rolling out at the border (not tucking in)
     _sm=(w.get('mouthSmileLeft',0.0)+w.get('mouthSmileRight',0.0))/2
     if _sm>0: V[:len(UPLIP_W2)]+=(UPLIP_W2[:,None]*_sm)*(G['ya']*0.0007+G['fwd']*0.0003)[None]
+    # Edgar 16:53Z: in his smile the upper lip rises off the teeth and thins, showing most of each upper crown; ours stayed down over them
+    if _sm>0: V[:len(UPLIP_IN)]+=(UPLIP_IN[:,None]*_sm)*(G['ya']*float(__import__('os').environ.get('SMILE_ULIFT','0.0040'))-G['fwd']*0.0004)[None]
     # closed lids never sink into the eyeball
     for e in range(2):
         ids=_near[e]; d=V[ids]-EY[e,:3]; r=np.linalg.norm(d,axis=1); lim=EY[e,3]+0.0007
