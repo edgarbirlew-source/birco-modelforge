@@ -1,0 +1,69 @@
+{
+ "by": "Gemini",
+ "model": "gemini-3.8-flash",
+ "at": "2026-11-29T03:27:19.726Z",
+ "seconds": 20.93,
+ "engineHeard": true,
+ "summary": "A cammed V8 engine idles with a distinct exhaust lope before receiving a moderate throttle blip. Background voices are present throughout much of the middle and later parts of the recording, but the opening idle stretch is clean.",
+ "idleRpm": 720,
+ "pulse": {
+  "firingMs": 20.8,
+  "cycleMs": 166.7,
+  "lope": "distinct, uneven cam lope with syncopated rhythmic exhaust thumps"
+ },
+ "segments": [
+  {
+   "start": 0,
+   "end": 6.8,
+   "kind": "idle",
+   "rpm": 720,
+   "clean": true,
+   "note": "deep, lumpy V8 exhaust idle with no background interference"
+  },
+  {
+   "start": 6.8,
+   "end": 12.4,
+   "kind": "idle",
+   "rpm": 720,
+   "clean": false,
+   "note": "engine continues idling while voices speak over the exhaust note"
+  },
+  {
+   "start": 12.4,
+   "end": 15.8,
+   "kind": "blip",
+   "rpm": 2200,
+   "clean": true,
+   "note": "quick throttle stab rising to moderate rpm and returning to idle"
+  },
+  {
+   "start": 15.8,
+   "end": 20.9,
+   "kind": "idle",
+   "rpm": 730,
+   "clean": false,
+   "note": "idle settles back down with speech continuing in the background"
+  }
+ ],
+ "loops": [
+  {
+   "start": 1,
+   "end": 5.5,
+   "rpm": 720,
+   "confidence": 0.85,
+   "why": "clean, consistent cammed idle without speech or handling noise"
+  }
+ ],
+ "notUsable": [
+  {
+   "start": 6.8,
+   "end": 12.4,
+   "why": "prominent voices talking over the engine"
+  },
+  {
+   "start": 15.8,
+   "end": 20.9,
+   "why": "ongoing conversation and speech over idle"
+  }
+ ]
+}

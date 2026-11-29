@@ -73,9 +73,12 @@ test('store: save, versions, restore, approve, files, refusals', async () => {
 });
 
 test('built-in Comet set: manifest valid, every piece present and a WAV', async () => {
-  const dir = join(ROOT, 'sounds/lib/comet63_v1'), m = JSON.parse(await readFile(join(dir, 'manifest.json'), 'utf8'));
+  for (const v of ['comet63_v1', 'comet63_v2']) { const dir = join(ROOT, 'sounds/lib/' + v), m = JSON.parse(await readFile(join(dir, 'manifest.json'), 'utf8'));
   assert.equal(m.format, SOUND_FORMAT); assert.equal(m.approved, false);
-  for (const x of [...m.layers, ...m.oneshots]) { const r = decodeWav(new Uint8Array(await readFile(join(dir, x.file)))); assert.ok(r.samples.length > 1000, x.file); }
+  for (const x of [...m.layers, ...m.oneshots]) { const r = decodeWav(new Uint8Array(await readFile(join(dir, x.file)))); assert.ok(r.samples.length > 1000, x.file); } }
+  const lib = JSON.parse(await readFile(join(ROOT, 'sounds/lib/library.json'), 'utf8')).sounds.find(s => s.car === 'comet63'); assert.equal(lib.dir, 'comet63_v2');
+  const m2 = JSON.parse(await readFile(join(ROOT, 'sounds/lib/comet63_v2/manifest.json'), 'utf8'));
+  assert.equal(m2.listen.by, 'Gemini'); assert.equal(m2.engine.handoff, false); assert.equal(m2.engine.maxStretch, 1.5); assert.ok(m2.oneshots.every(o => o.kind === 'blip'));
 });
 
 test('Gemini marks: its loop, its blip and its "not the engine" stretch are used; seam still locked on the waveform', () => {

@@ -1,0 +1,165 @@
+{
+ "format": "modelforge-sound/1",
+ "title": "1963 Mercury Comet",
+ "created": "2026-11-29T03:28:54.782Z",
+ "sampleRate": 48000,
+ "engine": {
+  "cylinders": 8,
+  "strokes": 4,
+  "idleRpm": 761,
+  "idleRpmMeasured": true,
+  "topRecordedRpm": 761,
+  "maxStretch": 1.5,
+  "coveredRpm": [
+   507,
+   1142
+  ],
+  "synth": "muscle_v8",
+  "synthNote": "Above the top recorded layer the game blends into this coded voice. It is not from the recording.",
+  "handoff": false
+ },
+ "layers": [
+  {
+   "name": "idle",
+   "file": "idle.wav",
+   "rpm": 761,
+   "kind": "loop",
+   "seconds": 2.875,
+   "from": 1.05,
+   "loopMatch": 0.67
+  }
+ ],
+ "oneshots": [
+  {
+   "name": "rev 1",
+   "kind": "blip",
+   "file": "rev_1.wav",
+   "peakRpm": 2200,
+   "peakRpmEstimated": true,
+   "blips": 1,
+   "seconds": 3.75,
+   "from": 12.25,
+   "noisy": false,
+   "note": "quick throttle stab rising to moderate rpm and returning to idle"
+  }
+ ],
+ "levelDb": -0.4,
+ "source": {
+  "file": "comet.mp4",
+  "sha256": "598f99532fc29f8811276ca0ea6797b4b5ae57945ad4c87a9e2c117b03e75708",
+  "driveId": "1H4b44bQlM5tBDefR6L5Uqd644w0-_5N8",
+  "decodedBy": "ffmpeg",
+  "seconds": 20.93,
+  "cleanShare": 0.48
+ },
+ "report": {
+  "flagged": [
+   {
+    "from": 6.9,
+    "to": 12.4,
+    "why": "Gemini: prominent voices talking over the engine"
+   },
+   {
+    "from": 15.1,
+    "to": 15.1,
+    "why": "wind or phone handling (rumble under 50 Hz)"
+   },
+   {
+    "from": 15.7,
+    "to": 15.7,
+    "why": "wind or phone handling (rumble under 50 Hz)"
+   },
+   {
+    "from": 15.9,
+    "to": 17.7,
+    "why": "Gemini: ongoing conversation and speech over idle"
+   },
+   {
+    "from": 17.8,
+    "to": 17.8,
+    "why": "wind or phone handling (rumble under 50 Hz)"
+   },
+   {
+    "from": 17.9,
+    "to": 18.5,
+    "why": "Gemini: ongoing conversation and speech over idle"
+   },
+   {
+    "from": 18.6,
+    "to": 18.6,
+    "why": "wind or phone handling (rumble under 50 Hz)"
+   },
+   {
+    "from": 18.7,
+    "to": 20.1,
+    "why": "Gemini: ongoing conversation and speech over idle"
+   },
+   {
+    "from": 20.2,
+    "to": 20.7,
+    "why": "wind or phone handling (rumble under 50 Hz)"
+   }
+  ],
+  "notes": [
+   "Loop 1-5.5 s: the pulse count read 997 rpm, but Gemini heard idle (about 720 rpm) and the engine is no louder than idle there; used as idle.",
+   "Only recorded up to about 761 rpm (held). Each loop is pitched at most 1.5x, so the recording covers up to about 1142 rpm. Record the engine held at about 2,000, 3,500 and 4,500 rpm to cover the rest."
+  ]
+ },
+ "listen": {
+  "by": "Gemini",
+  "model": "gemini-3.8-flash",
+  "at": "2026-11-29T03:27:19.726Z",
+  "summary": "A cammed V8 engine idles with a distinct exhaust lope before receiving a moderate throttle blip. Background voices are present throughout much of the middle and later parts of the recording, but the opening idle stretch is clean.",
+  "pulse": {
+   "firingMs": 20.8,
+   "cycleMs": 166.7,
+   "lope": "distinct, uneven cam lope with syncopated rhythmic exhaust thumps"
+  },
+  "idleRpm": 720,
+  "segments": [
+   {
+    "start": 0,
+    "end": 6.8,
+    "kind": "idle",
+    "rpm": 720,
+    "clean": true,
+    "note": "deep, lumpy V8 exhaust idle with no background interference"
+   },
+   {
+    "start": 6.8,
+    "end": 12.4,
+    "kind": "idle",
+    "rpm": 720,
+    "clean": false,
+    "note": "engine continues idling while voices speak over the exhaust note"
+   },
+   {
+    "start": 12.4,
+    "end": 15.8,
+    "kind": "blip",
+    "rpm": 2200,
+    "clean": true,
+    "note": "quick throttle stab rising to moderate rpm and returning to idle"
+   },
+   {
+    "start": 15.8,
+    "end": 20.9,
+    "kind": "idle",
+    "rpm": 730,
+    "clean": false,
+    "note": "idle settles back down with speech continuing in the background"
+   }
+  ],
+  "loops": [
+   {
+    "start": 1,
+    "end": 5.5,
+    "rpm": 720,
+    "confidence": 0.85,
+    "why": "clean, consistent cammed idle without speech or handling noise"
+   }
+  ]
+ },
+ "approved": false,
+ "approvalNote": "Not in the game until Edgar listens and approves."
+}
