@@ -1,0 +1,63 @@
+{
+ "id": "app_20261128T195425Z-199dad_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 200000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261128T195425Z-199dad: owner's instruction \"make a grizzly bear for the forest and mountain maps, adult male, realistic, 2.1 m long, 1.0 m tall at the shoulder, big muscular shoulder hump, dished face profile, thick brown fur with silver tips, long front claws, standing on all four legs, head forward\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261128T195425Z-199dad",
+  "name": "Grizzly Bear",
+  "kind": "creature",
+  "purpose": "forest and mountain maps",
+  "instruction": "make a grizzly bear for the forest and mountain maps, adult male, realistic, 2.1 m long, 1.0 m tall at the shoulder, big muscular shoulder hump, dished face profile, thick brown fur with silver tips, long front claws, standing on all four legs, head forward",
+  "size": {
+   "length_m": 2.1,
+   "basis": "adult male grizzly, owner said 2.1 m long and 1.0 m at the shoulder, not measured"
+  },
+  "faces": 200000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T195425Z-199dad&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T195425Z-199dad&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T195425Z-199dad&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T195425Z-199dad&n=3"
+   }
+  ]
+ }
+}

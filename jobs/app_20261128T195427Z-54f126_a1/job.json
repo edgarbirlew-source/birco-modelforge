@@ -1,0 +1,63 @@
+{
+ "id": "app_20261128T195427Z-54f126_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 200000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261128T195427Z-54f126: owner's instruction \"make a bull moose for the forest and snow maps, realistic, 3.0 m long, 1.9 m tall at the shoulder, wide palmate antlers about 1.5 m across, long drooping muzzle, dewlap bell under the throat, shoulder hump, long legs, dark brown coat with lighter legs, standing on all four legs, head forward\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261128T195427Z-54f126",
+  "name": "Bull Moose",
+  "kind": "creature",
+  "purpose": "forest and snow maps",
+  "instruction": "make a bull moose for the forest and snow maps, realistic, 3.0 m long, 1.9 m tall at the shoulder, wide palmate antlers about 1.5 m across, long drooping muzzle, dewlap bell under the throat, shoulder hump, long legs, dark brown coat with lighter legs, standing on all four legs, head forward",
+  "size": {
+   "length_m": 3,
+   "basis": "owner said 3.0 m long, 1.9 m at the shoulder, not measured"
+  },
+  "faces": 200000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T195427Z-54f126&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T195427Z-54f126&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T195427Z-54f126&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T195427Z-54f126&n=3"
+   }
+  ]
+ }
+}
