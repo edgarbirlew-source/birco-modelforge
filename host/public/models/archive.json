@@ -1583,6 +1583,33 @@
    "from": "Models",
    "why": "Replaced by gt3rs_v6 on 2026-11-29 after the 3-API review (Claude 3, Gemini 2, OpenAI 5: lumpy photo-scan surfaces, ragged zone edges). Edgar chose a crisp body fitted to the photo shape. Kept for rollback.",
    "glb": "/models/data/gt3rs_v5.glb"
+  },
+  {
+   "id": "cr2_brachiosaurus_v4",
+   "title": "Brachiosaurus (realistic) (v4)",
+   "note": "Realistic Brachiosaurus, replacing the cartoon Long-neck. 22 m long with the long upright neck, small head with the raised nose crest, deep chest, longer front legs than back legs, pillar feet and olive hide. Fixes from Edgar's 22:31 review: the floating tail piece is gone, the bare paint patches are refilled, and eyes are added. Edgar 23:26: eyes needed to be better, so they are now real glossy eyeballs (amber iris, black pupil, highlight) set in sockets with raised lids. Rigged with Idle, Walk, Run, Sit and Lay. v2 has a working mouth: the jaw opens on its own bone, with a dark red palate, tongue, throat, cheeks and small peg teeth at the front. New moves: Browse (neck stretches up into the treetops, bites, pulls and chews), Eat (head down, bites and chews) and Roar. The mouth stays shut at rest. Mouth v4 and nostrils (Edgar 2026-11-29 05:07Z \"no nostrils\"): two nostrils high on the head just in front of the eyes, set into hollows with raised rims; peg teeth, tongue, darker inside and skin at the corners.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_brachiosaurus_v5 on 2026-11-29: nostrils moved from the top of the head to the end of the snout. Kept for rollback.",
+   "glb": "/models/data/cr2_brachiosaurus_v4.glb"
+  },
+  {
+   "id": "cr2_trex_v1",
+   "title": "T-rex (realistic) (v1)",
+   "note": "Realistic Tyrannosaurus rex for the Dinosaur Jungle maps, replacing the kit-built T-rex. 12.3 m long: deep skull with brow ridges, glossy amber eyeballs, small two-fingered arms, heavy legs with three-toed clawed feet, long tail. Working mouth: rows of sharp teeth in both jaws, tongue, dark lip skin at the corners, dark inside sealed to the lips; the jaw opens on its own bone. Two-legged rig with Idle, Walk, Run, Sit, Lay, Eat, Browse and Roar.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_trex_v2 on 2026-11-29: corner webbing removed and the back of the throat made dark. Kept for rollback.",
+   "glb": "/models/data/cr2_trex_v1.glb"
+  },
+  {
+   "id": "cr2_utahraptor_v1",
+   "title": "Utahraptor (realistic) (v1)",
+   "note": "Realistic Utahraptor for the jungle maps, replacing the kit-built raptor. 4.9 m long: long low head, glossy eyeballs, grasping clawed arms, long stiff tail, sickle-clawed feet. Working mouth: rows of sharp teeth, tongue, dark lip skin at the corners, dark inside sealed to the lips; the jaw opens on its own bone. Two-legged rig with Idle, Walk, Run, Sit, Lay, Eat, Browse and Roar.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_utahraptor_v2 on 2026-11-29: eye moved under the brow, corner webbing rebuilt with folds, back of the throat made dark. Kept for rollback.",
+   "glb": "/models/data/cr2_utahraptor_v1.glb"
   }
  ]
 }
