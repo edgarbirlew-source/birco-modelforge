@@ -61,6 +61,7 @@ _tc=M['tcol'] if 'tcol' in M.files else _tc
 COL=np.r_[col0[:nA],np.tile([0.20,0.07,0.07],(int((tag==1).sum()),1)),_tc,col0[nA:]]
 # mouth inside: pink mucosa just behind the lips fading to a deep dark throat (was one flat dark red)
 _pi=np.where(tag==1)[0]; _lc=Vm[lp].mean(0); _dp=np.clip(((_lc-Vm[_pi])@G['fwd'])/0.03,0,1)
+_lat=np.abs((Vm[_pi]-_lc)@G['xa']); _dp=np.clip(_dp-0.55*np.clip((_lat-0.010)/0.015,0,1),0,1)   # Edgar 16:53Z: cheek lining at the sides is pink, not a black hole
 COL[_pi]=np.array([0.36,0.15,0.15])[None]*(1-_dp[:,None])**2.2+np.array([0.07,0.02,0.02])[None]*(1-(1-_dp[:,None])**1.4)
 GAIN={'mouthSmileLeft':1.8,'mouthSmileRight':1.8,'eyeSquintLeft':1.3,'eyeSquintRight':1.3}
 # ---- eyes: clean procedural eyeballs (sclera, iris in his colour from photo 11, pupil) instead of smeared photo paint ----
@@ -267,6 +268,13 @@ LOLIP_W=np.zeros(len(Vm)); LOLIP_W[_fi]=_lw*np.clip(_cwl*1.5,0,1)
 LOLIP_IN=np.zeros(len(Vm)); LOLIP_IN[_fi]=np.where(_inL|(_sdli<0.004),np.clip(1-_sdli/0.018,0,1),0)*_cwl
 COL[:len(Vm)]=COL[:len(Vm)]*(1-0.45*LOLIP_W[:,None])+0.45*LOLIP_W[:,None]*(_lipc*np.array([1.0,0.95,0.96]))[None]
 Vm[:nA]+=LOLIP_W[:nA,None]*(G['fwd']*0.0007-G['ya']*0.0003)[None]
+# Edgar 17:16Z: fatten the bottom lip a little, toward the upper lip and outward: the red body swells forward and its top edge rises
+LOLIP_FAT=float(__import__('os').environ.get('LOLIP_FAT','1.3'))
+_lb=LOLIP_W[:nA]*np.clip(LOLIP_IN[:nA]/max(LOLIP_IN.max(),1e-6),0,1)**0.7*np.clip(_cwl.max()*0+LOLIP_W[:nA],0,1)   # smooth: upper part of the lower lip, fading to the corners
+_lbody=LOLIP_W[:nA]*(1-np.clip(LOLIP_IN[:nA]/max(LOLIP_IN.max(),1e-6)*1.6,0,1))**1.2   # the lip body swells, the edge meeting the upper lip stays put
+Vm[:nA]+=LOLIP_FAT*(_lbody[:,None]*G['fwd'][None]*0.0012)
+# the upward fullness only shows once the lips part (closed, it would push through the upper lip)
+LOLIP_UP=np.zeros(len(Vm)); LOLIP_UP[:nA]=LOLIP_FAT*_lb*0.0006
 UPLIP_POUT=float(__import__('os').environ.get('UPLIP_POUT','0.0007'))
 # smooth the photo paint around the upper lip first (removes dark specks of the old thin lip line), THEN paint the crisp red on top
 _lb=(np.maximum(UPLIP_W2,LIP_ROLL)[:nA]>0).astype(float)
@@ -365,6 +373,24 @@ def smile_col(sm):
     c[:nA]*=(1-0.20*k*_FOLD-0.10*k*_LID)[:,None]
     c[:nA]=c[:nA]*(1+0.05*k*_AP)[:,None]+np.array([0.035,-0.005,-0.005])[None]*(k*_AP)[:,None]
     return c
+# Edgar 15:57Z "mouth too narrow corner to corner": mouth width / outer eye corners is 0.58 in his front photos and video
+# (photos 0,9,10,11,13 median 0.56-0.58, video median 0.586) vs 0.516 on the model. Widen the rest mouth: stretch the lips
+# laterally (linear to the corners, easing out past them), sliding every vertex along the face surface so nothing lifts off.
+MOUTH_WIDEN=float(__import__('os').environ.get('MOUTH_WIDEN','0.15'))
+if MOUTH_WIDEN:
+    import trimesh as _tm
+    _mc=(Vm[nS+61]+Vm[nS+291])/2; _xc=float(np.linalg.norm(Vm[nS+61]-Vm[nS+291])/2)
+    _hx=(Vm-_mc)@G['xa']; _hy=(Vm-_mc)@G['ya']; _ax=np.abs(_hx)
+    _prof=np.where(_ax<=_xc,_ax,_xc*np.exp(-((_ax-_xc)/0.012)**2))
+    _env=np.exp(-(_hy/0.016)**2)*((tag==0)|(tag==1))*((Vm-_mc)@G['fwd']>-0.03)
+    _dxw=MOUTH_WIDEN*np.sign(_hx)*_prof*_env
+    _Fh=F[(F<nA).all(1)]; _surf=_tm.Trimesh(Vm[:nA].copy(),_Fh,process=False)
+    _new=Vm+_dxw[:,None]*G['xa'][None]
+    _mv=np.where((np.abs(_dxw)>1e-5)&(np.arange(len(Vm))<nA))[0]
+    _cp,_,_=_tm.proximity.closest_point(_surf,_new[_mv])
+    _new[_mv]=_cp
+    _pv=np.where((np.abs(_dxw)>1e-5)&(tag==1))[0]; _new[_pv]-=(np.abs(_dxw[_pv])*0.5)[:,None]*G['fwd'][None]
+    Vm[:]=_new
 # Edgar 14:08Z "corners of his mouth still look too stiff": his corners travel 3-9x further than the morph rig moves them
 # (video, head pose removed: lateral std 1.8 mm vs 0.5, vertical 4 mm vs 0.5). Free corner handles, in mm, per side:
 # cornerOutA/B slide each corner out (and back round the teeth), cornerUpA/B lift it; the lips stretch between.
@@ -388,6 +414,11 @@ def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0),hair_lag=(0.0,0.0)):
     elif gaze[1]>0:  # looking up: lids open with it
         for k in ('eyeWideLeft','eyeWideRight'): w[k]=w.get(k,0.0)+0.018*gaze[1]
     if w.get('cheekSquint',0): V=V+_DCHEEK*w['cheekSquint']
+    # Edgar 16:53Z: in a real smile the lower lip pulls down and out to the sides, showing the lower teeth (it was staying up, so the
+    # upper teeth looked buck)
+    _smw=(w.get('mouthSmileLeft',0.0)+w.get('mouthSmileRight',0.0))/2
+    if _smw>0:
+        for k_ in ('mouthLowerDownLeft','mouthLowerDownRight'): w[k_]=max(w.get(k_,0.0),float(__import__('os').environ.get('SMILE_LOWER','0.9'))*_smw)
     for k,v in w.items():
         if v and k in names: V=V+Dm[names.index(k)]*v*GAIN.get(k,1.0)
     V=_corners(V,w)
@@ -399,10 +430,13 @@ def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0),hair_lag=(0.0,0.0)):
     # lower lip parts from the upper teeth as soon as the jaw opens (no biting look); it stays full, rolling slightly out
     _lv=min(1.0,3.0*w.get('jawOpen',0.0)+1.2*max(w.get('mouthLowerDownLeft',0.0),w.get('mouthLowerDownRight',0.0)))*(1-0.7*min(1.0,w.get('mouthClose',0.0)*3)); _lv=max(_lv,w.get('lipGap',0.0))
     if _lv>0: V[:len(LOLIP_IN)]+=(LOLIP_IN[:,None]*_lv)*(-G['ya']*0.0022+G['fwd']*0.0006)[None]
+    if _lv>0.3: V+=LOLIP_UP[:,None]*min(1.0,(_lv-0.3)/0.4)*G['ya'][None]
     if _ev>0: V[:len(UPLIP_IN)]+=(UPLIP_IN[:,None]*_ev)*(G['fwd']*UPLIP_EVF-G['ya']*UPLIP_EVD)[None]
     # smiling: the upper lip lifts and stretches thinner over the teeth, rolling out at the border (not tucking in)
     _sm=(w.get('mouthSmileLeft',0.0)+w.get('mouthSmileRight',0.0))/2
     if _sm>0: V[:len(UPLIP_W2)]+=(UPLIP_W2[:,None]*_sm)*(G['ya']*0.0007+G['fwd']*0.0003)[None]
+    # Edgar 16:53Z: in his smile the upper lip rises off the teeth and thins, showing most of each upper crown; ours stayed down over them
+    if _sm>0: V[:len(UPLIP_IN)]+=(UPLIP_IN[:,None]*_sm)*(G['ya']*float(__import__('os').environ.get('SMILE_ULIFT','0.0040'))-G['fwd']*0.0004)[None]
     # closed lids never sink into the eyeball
     for e in range(2):
         ids=_near[e]; d=V[ids]-EY[e,:3]; r=np.linalg.norm(d,axis=1); lim=EY[e,3]+0.0007

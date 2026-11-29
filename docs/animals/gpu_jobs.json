@@ -1,0 +1,798 @@
+{
+ "_doc": "Snapshot of the GPU build ledger (mf-gen-jobs branch, jobs/*/gpu_attempts.jsonl). cost_usd = pod price per hour x pod lifetime, as recorded by engine/gen3d/gpu/runpod_run.py (an estimate from RunPod list prices, not an invoice). Refresh: python3 tools/animal_registry.py --refresh-gpu",
+ "source_commit": "3dcaa066325f32e1a7420c897053ea698b5ba4fa",
+ "jobs": {
+  "20261128T000355Z-10ebe6": {
+   "name": "Buffalo",
+   "kind": "creature",
+   "model": "hunyuan3d_2",
+   "attempts": [
+    {
+     "status": "failed",
+     "gpu": null,
+     "usd_per_hour": null,
+     "pod_lifetime_s": 0.4,
+     "cost_usd_estimate": null,
+     "finished_utc": "2026-11-28T00:04:14Z"
+    },
+    {
+     "status": "done",
+     "gpu": "NVIDIA L4",
+     "usd_per_hour": 0.69,
+     "pod_lifetime_s": 552.5,
+     "cost_usd_estimate": 0.1059,
+     "finished_utc": "2026-11-28T00:23:09Z"
+    }
+   ],
+   "cost_usd": 0.1059
+  },
+  "20261128T001329Z-8bdcc3": {
+   "name": "Buffalo",
+   "kind": "creature",
+   "model": "hunyuan3d_2",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA L4",
+     "usd_per_hour": 0.69,
+     "pod_lifetime_s": 597.9,
+     "cost_usd_estimate": 0.1146,
+     "finished_utc": "2026-11-28T00:33:07Z"
+    }
+   ],
+   "cost_usd": 0.1146
+  },
+  "20261128T010140Z-44cd57": {
+   "name": "Cohen",
+   "kind": "character",
+   "model": "hunyuan3d_2",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA RTX 4000 Ada Generation",
+     "usd_per_hour": 0.28,
+     "pod_lifetime_s": 583.9,
+     "cost_usd_estimate": 0.0454,
+     "finished_utc": "2026-11-28T03:12:41Z"
+    }
+   ],
+   "cost_usd": 0.0454
+  },
+  "20261128T024621Z-b52c21": {
+   "name": "Boss 429 Mustang",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA RTX 4000 Ada Generation",
+     "usd_per_hour": 0.2,
+     "pod_lifetime_s": 689.4,
+     "cost_usd_estimate": 0.0383,
+     "finished_utc": "2026-11-28T03:24:10Z"
+    }
+   ],
+   "cost_usd": 0.0383
+  },
+  "20261128T034236Z-398c96": {
+   "name": "Boss 429 Mustang (rebuilt)",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2",
+   "attempts": [
+    {
+     "status": "failed",
+     "gpu": "NVIDIA L40S",
+     "usd_per_hour": 0.79,
+     "pod_lifetime_s": 1045.4,
+     "cost_usd_estimate": 0.2294,
+     "finished_utc": "2026-11-28T04:01:22Z"
+    }
+   ],
+   "cost_usd": 0.2294
+  },
+  "20261128T034620Z-107f7a": {
+   "name": "Cohen (rebuilt)",
+   "kind": "character",
+   "model": "hunyuan3d_2",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 519.0,
+     "cost_usd_estimate": 0.0317,
+     "finished_utc": "2026-11-28T04:11:40Z"
+    }
+   ],
+   "cost_usd": 0.0317
+  },
+  "20261128T035251Z-768156": {
+   "name": "Elk",
+   "kind": "creature",
+   "model": "hunyuan3d_2",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 485.0,
+     "cost_usd_estimate": 0.0296,
+     "finished_utc": "2026-11-28T04:19:45Z"
+    }
+   ],
+   "cost_usd": 0.0296
+  },
+  "20261128T043857Z-956b19": {
+   "name": "Cohen",
+   "kind": "character",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 1202.9,
+     "cost_usd_estimate": 0.0735,
+     "finished_utc": "2026-11-28T04:59:52Z"
+    }
+   ],
+   "cost_usd": 0.0735
+  },
+  "20261128T050052Z-ccfa9c": {
+   "name": "Boss 429 Mustang",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA RTX A5000",
+     "usd_per_hour": 0.16,
+     "pod_lifetime_s": 836.8,
+     "cost_usd_estimate": 0.0372,
+     "finished_utc": "2026-11-28T05:15:38Z"
+    }
+   ],
+   "cost_usd": 0.0372
+  },
+  "20261128T122046Z-f62626": {
+   "name": "Boss 429 Mustang",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 1089.0,
+     "cost_usd_estimate": 0.0666,
+     "finished_utc": "2026-11-28T13:12:07Z"
+    }
+   ],
+   "cost_usd": 0.0666
+  },
+  "20261128T123814Z-d7b0d4": {
+   "name": "Elk",
+   "kind": "creature",
+   "model": "hunyuan3d_2",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 4090",
+     "usd_per_hour": 0.34,
+     "pod_lifetime_s": 705.4,
+     "cost_usd_estimate": 0.0666,
+     "finished_utc": "2026-11-28T12:52:06Z"
+    }
+   ],
+   "cost_usd": 0.0666
+  },
+  "20261128T131310Z-63b634": {
+   "name": "Mustang Tail Lamp",
+   "kind": "object",
+   "model": "hunyuan3d_2",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 1225.2,
+     "cost_usd_estimate": 0.0749,
+     "finished_utc": "2026-11-28T13:34:37Z"
+    }
+   ],
+   "cost_usd": 0.0749
+  },
+  "20261128T133536Z-2d3538": {
+   "name": "Boss 429 Side Mirror",
+   "kind": "object",
+   "model": "hunyuan3d_2",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA RTX A5000",
+     "usd_per_hour": 0.16,
+     "pod_lifetime_s": 660.2,
+     "cost_usd_estimate": 0.0293,
+     "finished_utc": "2026-11-28T13:47:34Z"
+    }
+   ],
+   "cost_usd": 0.0293
+  },
+  "20261128T134841Z-450b97": {
+   "name": "Magnum 500 Wheel",
+   "kind": "object",
+   "model": "hunyuan3d_2",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA RTX A4500",
+     "usd_per_hour": 0.19,
+     "pod_lifetime_s": 1214.7,
+     "cost_usd_estimate": 0.0641,
+     "finished_utc": "2026-11-28T14:10:04Z"
+    }
+   ],
+   "cost_usd": 0.0641
+  },
+  "20261128T141310Z-347bb2": {
+   "name": "Mustang Headlamp",
+   "kind": "object",
+   "model": "hunyuan3d_2",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 688.1,
+     "cost_usd_estimate": 0.0421,
+     "finished_utc": "2026-11-28T14:25:44Z"
+    }
+   ],
+   "cost_usd": 0.0421
+  },
+  "20261128T193837Z-2bfb20": {
+   "name": "Triceratops",
+   "kind": "creature",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA RTX A4500",
+     "usd_per_hour": 0.19,
+     "pod_lifetime_s": 846.3,
+     "cost_usd_estimate": 0.0447,
+     "finished_utc": "2026-11-28T19:54:45Z"
+    }
+   ],
+   "cost_usd": 0.0447
+  },
+  "20261128T193937Z-0df1e4": {
+   "name": "Brachiosaurus",
+   "kind": "creature",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 4090",
+     "usd_per_hour": 0.34,
+     "pod_lifetime_s": 607.6,
+     "cost_usd_estimate": 0.0574,
+     "finished_utc": "2026-11-28T20:31:35Z"
+    }
+   ],
+   "cost_usd": 0.0574
+  },
+  "20261128T195415Z-64a523": {
+   "name": "American Black Bear",
+   "kind": "creature",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 1781.3,
+     "cost_usd_estimate": 0.1089,
+     "finished_utc": "2026-11-28T21:01:16Z"
+    }
+   ],
+   "cost_usd": 0.1089
+  },
+  "20261128T195418Z-3abf5f": {
+   "name": "Ford GT90",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 838.5,
+     "cost_usd_estimate": 0.0512,
+     "finished_utc": "2026-11-28T21:48:37Z"
+    }
+   ],
+   "cost_usd": 0.0512
+  },
+  "20261128T195418Z-d98b12": {
+   "name": "Corvette C8 Stingray",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 901.8,
+     "cost_usd_estimate": 0.0551,
+     "finished_utc": "2026-11-28T22:03:38Z"
+    }
+   ],
+   "cost_usd": 0.0551
+  },
+  "20261128T195419Z-514cc8": {
+   "name": "Ferrari 458 Italia",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA L40S",
+     "usd_per_hour": 0.79,
+     "pod_lifetime_s": 596.6,
+     "cost_usd_estimate": 0.1309,
+     "finished_utc": "2026-11-28T23:10:10Z"
+    }
+   ],
+   "cost_usd": 0.1309
+  },
+  "20261128T195420Z-cdae23": {
+   "name": "Ferrari F40",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 706.0,
+     "cost_usd_estimate": 0.0431,
+     "finished_utc": "2026-11-28T23:21:56Z"
+    }
+   ],
+   "cost_usd": 0.0431
+  },
+  "20261128T195421Z-3b6959": {
+   "name": "White-Tailed Deer Buck",
+   "kind": "creature",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 1112.0,
+     "cost_usd_estimate": 0.068,
+     "finished_utc": "2026-11-29T00:41:39Z"
+    }
+   ],
+   "cost_usd": 0.068
+  },
+  "20261128T195422Z-88ab83": {
+   "name": "Lancia Stratos Zero",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "failed",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 2076.7,
+     "cost_usd_estimate": 0.1269,
+     "finished_utc": "2026-11-29T01:16:16Z"
+    }
+   ],
+   "cost_usd": 0.1269
+  },
+  "20261128T195424Z-21cf6c": {
+   "name": "Pteranodon",
+   "kind": "creature",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 1055.3,
+     "cost_usd_estimate": 0.0645,
+     "finished_utc": "2026-11-29T01:33:52Z"
+    }
+   ],
+   "cost_usd": 0.0645
+  },
+  "20261128T195424Z-dd9a1d": {
+   "name": "Arctic Wolf",
+   "kind": "creature",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "failed",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 129.7,
+     "cost_usd_estimate": 0.0079,
+     "finished_utc": "2026-11-29T01:40:12Z"
+    }
+   ],
+   "cost_usd": 0.0079
+  },
+  "20261128T195425Z-199dad": {
+   "name": "Grizzly Bear",
+   "kind": "creature",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA L40S",
+     "usd_per_hour": 0.79,
+     "pod_lifetime_s": 814.1,
+     "cost_usd_estimate": 0.1786,
+     "finished_utc": "2026-11-29T01:51:37Z"
+    }
+   ],
+   "cost_usd": 0.1786
+  },
+  "20261128T195426Z-c41d38": {
+   "name": "Jaguar C-X75",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 885.6,
+     "cost_usd_estimate": 0.0541,
+     "finished_utc": "2026-11-29T01:52:48Z"
+    }
+   ],
+   "cost_usd": 0.0541
+  },
+  "20261128T195427Z-54f126": {
+   "name": "Bull Moose",
+   "kind": "creature",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA L40S",
+     "usd_per_hour": 0.79,
+     "pod_lifetime_s": 617.7,
+     "cost_usd_estimate": 0.1356,
+     "finished_utc": "2026-11-29T01:48:20Z"
+    }
+   ],
+   "cost_usd": 0.1356
+  },
+  "20261128T195430Z-227e9b": {
+   "name": "Corvette Sting Ray",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.5,
+     "pod_lifetime_s": 618.4,
+     "cost_usd_estimate": 0.0859,
+     "finished_utc": "2026-11-29T01:48:21Z"
+    }
+   ],
+   "cost_usd": 0.0859
+  },
+  "20261128T195430Z-ea7a07": {
+   "name": "Polar Bear",
+   "kind": "creature",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA RTX 4000 Ada Generation",
+     "usd_per_hour": 0.2,
+     "pod_lifetime_s": 1480.6,
+     "cost_usd_estimate": 0.0823,
+     "finished_utc": "2026-11-29T02:02:43Z"
+    }
+   ],
+   "cost_usd": 0.0823
+  },
+  "20261128T203408Z-cd417b": {
+   "name": "Corvette C8 Stingray",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA L40S",
+     "usd_per_hour": 0.79,
+     "pod_lifetime_s": 556.7,
+     "cost_usd_estimate": 0.1222,
+     "finished_utc": "2026-11-29T03:21:09Z"
+    }
+   ],
+   "cost_usd": 0.1222
+  },
+  "20261128T203409Z-05f342": {
+   "name": "Ford GT90",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 939.6,
+     "cost_usd_estimate": 0.0574,
+     "finished_utc": "2026-11-29T03:27:32Z"
+    }
+   ],
+   "cost_usd": 0.0574
+  },
+  "20261128T203414Z-291923": {
+   "name": "Corvette Sting Ray",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA RTX A4500",
+     "usd_per_hour": 0.25,
+     "pod_lifetime_s": 520.2,
+     "cost_usd_estimate": 0.0361,
+     "finished_utc": "2026-11-29T03:20:32Z"
+    }
+   ],
+   "cost_usd": 0.0361
+  },
+  "20261128T203414Z-f03e76": {
+   "name": "Jaguar C-X75",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA RTX 4000 Ada Generation",
+     "usd_per_hour": 0.28,
+     "pod_lifetime_s": 648.0,
+     "cost_usd_estimate": 0.0504,
+     "finished_utc": "2026-11-29T03:22:40Z"
+    }
+   ],
+   "cost_usd": 0.0504
+  },
+  "20261128T203416Z-d8c7d2": {
+   "name": "Ferrari 458 Italia",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "failed",
+     "gpu": "NVIDIA GeForce RTX 4090",
+     "usd_per_hour": 0.34,
+     "pod_lifetime_s": 173.2,
+     "cost_usd_estimate": 0.0164,
+     "finished_utc": "2026-11-29T05:21:29Z"
+    }
+   ],
+   "cost_usd": 0.0164
+  },
+  "20261128T203419Z-6c31de": {
+   "name": "Ferrari F40",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA RTX A5000",
+     "usd_per_hour": 0.27,
+     "pod_lifetime_s": 504.1,
+     "cost_usd_estimate": 0.0378,
+     "finished_utc": "2026-11-29T05:27:00Z"
+    }
+   ],
+   "cost_usd": 0.0378
+  },
+  "20261128T203422Z-c87415": {
+   "name": "Lancia Stratos Zero",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.5,
+     "pod_lifetime_s": 567.9,
+     "cost_usd_estimate": 0.0789,
+     "finished_utc": "2026-11-29T05:28:03Z"
+    }
+   ],
+   "cost_usd": 0.0789
+  },
+  "20261129T014102Z-0d6a61": {
+   "name": "Tyrannosaurus Rex",
+   "kind": "creature",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA RTX A5000",
+     "usd_per_hour": 0.27,
+     "pod_lifetime_s": 526.8,
+     "cost_usd_estimate": 0.0395,
+     "finished_utc": "2026-11-29T03:20:39Z"
+    }
+   ],
+   "cost_usd": 0.0395
+  },
+  "20261129T014224Z-e289b7": {
+   "name": "Utahraptor",
+   "kind": "creature",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA RTX A5000",
+     "usd_per_hour": 0.27,
+     "pod_lifetime_s": 523.7,
+     "cost_usd_estimate": 0.0393,
+     "finished_utc": "2026-11-29T03:20:36Z"
+    }
+   ],
+   "cost_usd": 0.0393
+  },
+  "20261129T031309Z-dedde5": {
+   "name": "Corvette C8 Stingray",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA RTX A5000",
+     "usd_per_hour": 0.27,
+     "pod_lifetime_s": 629.1,
+     "cost_usd_estimate": 0.0472,
+     "finished_utc": "2026-11-29T05:29:05Z"
+    }
+   ],
+   "cost_usd": 0.0472
+  },
+  "20261129T031954Z-c961e9": {
+   "name": "Porsche 911 GT3 RS",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 1162.6,
+     "cost_usd_estimate": 0.071,
+     "finished_utc": "2026-11-29T05:37:58Z"
+    }
+   ],
+   "cost_usd": 0.071
+  },
+  "20261129T033622Z-9828ce": {
+   "name": "Corvette Sting Ray",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "failed",
+     "gpu": "NVIDIA GeForce RTX 4090",
+     "usd_per_hour": 0.34,
+     "pod_lifetime_s": 173.5,
+     "cost_usd_estimate": 0.0164,
+     "finished_utc": "2026-11-29T05:21:29Z"
+    }
+   ],
+   "cost_usd": 0.0164
+  },
+  "20261129T033637Z-08e229": {
+   "name": "Ferrari F40",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA L4",
+     "usd_per_hour": 0.69,
+     "pod_lifetime_s": 871.2,
+     "cost_usd_estimate": 0.167,
+     "finished_utc": "2026-11-29T08:11:10Z"
+    }
+   ],
+   "cost_usd": 0.167
+  },
+  "20261129T033652Z-3510ee": {
+   "name": "Jaguar C-X75",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA RTX A5000",
+     "usd_per_hour": 0.27,
+     "pod_lifetime_s": 1054.1,
+     "cost_usd_estimate": 0.0791,
+     "finished_utc": "2026-11-29T08:14:13Z"
+    }
+   ],
+   "cost_usd": 0.0791
+  },
+  "20261129T033704Z-178baa": {
+   "name": "Ferrari 458 Italia",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "failed",
+     "gpu": "NVIDIA GeForce RTX 4090",
+     "usd_per_hour": 0.34,
+     "pod_lifetime_s": 188.4,
+     "cost_usd_estimate": 0.0178,
+     "finished_utc": "2026-11-29T07:59:48Z"
+    }
+   ],
+   "cost_usd": 0.0178
+  },
+  "20261129T040311Z-84ddd2": {
+   "name": "Corvette C8 Stingray",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA L40S",
+     "usd_per_hour": 0.79,
+     "pod_lifetime_s": 649.0,
+     "cost_usd_estimate": 0.1424,
+     "finished_utc": "2026-11-29T08:07:28Z"
+    }
+   ],
+   "cost_usd": 0.1424
+  },
+  "20261129T040315Z-94123f": {
+   "name": "Ferrari 458 Italia",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA GeForce RTX 3090",
+     "usd_per_hour": 0.22,
+     "pod_lifetime_s": 1848.2,
+     "cost_usd_estimate": 0.1129,
+     "finished_utc": "2026-11-29T08:27:28Z"
+    }
+   ],
+   "cost_usd": 0.1129
+  },
+  "20261129T040317Z-657b72": {
+   "name": "Ferrari F40",
+   "kind": "vehicle",
+   "model": "hunyuan3d_2mv",
+   "attempts": [
+    {
+     "status": "done",
+     "gpu": "NVIDIA RTX 4000 Ada Generation",
+     "usd_per_hour": 0.28,
+     "pod_lifetime_s": 849.7,
+     "cost_usd_estimate": 0.0661,
+     "finished_utc": "2026-11-29T08:10:49Z"
+    }
+   ],
+   "cost_usd": 0.0661
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "in": "ccc_police_v5.glb",
+ "out": "/home/claude/work/out_ccc_police_v5.glb",
+ "spec": {
+  "objects": "body_shell|rear_black",
+  "lid": {
+   "v0": 1.95,
+   "w": 0.7,
+   "z_rear": 1.075,
+   "r": 0.06
+  },
+  "bumper": {
+   "z": 0.56,
+   "wrap": 0.5
+  }
+ },
+ "paths": {
+  "lid": 982,
+  "bumper0": 599
+ },
+ "cuts": [
+  {
+   "mesh": "body_shell",
+   "faces_before": 43040,
+   "faces_after": 48158,
+   "blades": 2
+  }
+ ],
+ "paint_meshes": [
+  "body_shell",
+  "rear_black"
+ ],
+ "removed_old_lines": [
+  {
+   "mesh": "shut_lines",
+   "faces_before": 4368,
+   "faces_removed": 1112,
+   "rule": "v > 1.920"
+  }
+ ]
+}

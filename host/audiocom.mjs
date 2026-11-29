@@ -23,21 +23,38 @@ async function save(s) { const d = dir(), t = join(d, '.' + randomUUID() + '.tmp
 const redirectFor = req => `https://${String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim()}/api/audiocom/callback`;
 const okHost = u => { try { const x = new URL(u); return x.protocol === 'https:' && (x.hostname === 'audio.com' || x.hostname.endsWith('.audio.com')); } catch { return false; } };
 
-async function endpoints(f) { // discovery, with the documented URLs as fallback
-  let m = {}; try { const r = await f(AUTH + '/.well-known/oauth-authorization-server', { signal: AbortSignal.timeout(15_000) }); if (r.ok) m = await r.json(); } catch { }
+async function meta(f, u) { try { const r = await f(u, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15_000) }); if (r.ok) { const j = await r.json(); if (j && typeof j === 'object') return j; } } catch { } return null; }
+let found = null; // discovery result, kept for the process lifetime
+async function endpoints(f) { // discovery: the API's protected-resource note names the sign-in server; then that server's own metadata
+  if (found) return found;
+  const bases = [];
+  for (const u of [API + '/.well-known/oauth-protected-resource', API + '/.well-known/oauth-protected-resource/mcp']) {
+    const pr = await meta(f, u); for (const a of pr?.authorization_servers || []) if (okHost(a)) bases.push(String(a).replace(/\/$/, '')); }
+  bases.push(API, AUTH);
+  let m = {};
+  for (const base of [...new Set(bases)]) { for (const w of ['/.well-known/oauth-authorization-server', '/.well-known/openid-configuration']) { const j = await meta(f, base + w); if (j?.authorization_endpoint || j?.registration_endpoint) { m = j; break; } } if (m.authorization_endpoint || m.registration_endpoint) break; }
   const pick = (k, d) => okHost(m[k]) ? m[k] : d;
-  return { authorize: pick('authorization_endpoint', AUTH + '/auth/authorize'), token: pick('token_endpoint', AUTH + '/auth/token'), register: pick('registration_endpoint', AUTH + '/auth/client') };
+  // the API docs: "dynamic client registration is supported (POST /auth/client, discovery at /.well-known/oauth-authorization-server)"
+  const register = [...new Set([m.registration_endpoint, API + '/auth/client', AUTH + '/auth/client', API + '/auth/register', AUTH + '/auth/register'].filter(okHost))];
+  const out = { authorize: pick('authorization_endpoint', AUTH + '/auth/authorize'), token: pick('token_endpoint', AUTH + '/auth/token'), register, discovered: !!(m.authorization_endpoint || m.registration_endpoint) };
+  if (out.discovered) found = out;
+  return out;
 }
 
 async function client(s, redirect, f, ep) {
   if (process.env.AUDIO_COM_CLIENT_ID) return { client_id: process.env.AUDIO_COM_CLIENT_ID, client_secret: process.env.AUDIO_COM_CLIENT_SECRET || '', redirect };
   if (s.client?.client_id && s.client.redirect === redirect) return s.client;
-  const r = await f(ep.register, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20_000),
-    body: JSON.stringify({ client_name: 'ModelForge', redirect_uris: [redirect], grant_types: ['authorization_code', 'refresh_token'], response_types: ['code'], token_endpoint_auth_method: 'none', scope: 'public' }) });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.client_id) throw new Error('audio.com would not register ModelForge (HTTP ' + r.status + ')');
-  s.client = { client_id: String(j.client_id), client_secret: j.client_secret ? String(j.client_secret) : '', redirect }; await save(s);
-  return s.client;
+  const tried = [];
+  for (const u of ep.register) {
+    const r = await f(u, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(20_000),
+      body: JSON.stringify({ client_name: 'ModelForge', redirect_uris: [redirect], grant_types: ['authorization_code', 'refresh_token'], response_types: ['code'], token_endpoint_auth_method: 'none', scope: 'public' }) });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.client_id) { s.client = { client_id: String(j.client_id), client_secret: j.client_secret ? String(j.client_secret) : '', redirect }; await save(s); return s.client; }
+    tried.push(new URL(u).host + new URL(u).pathname + ' ' + r.status + (j?.message || j?.error_description || j?.error ? ' (' + String(j.message || j.error_description || j.error).slice(0, 80) + ')' : ''));
+    if (r.status !== 404 && r.status !== 405) break; // a real answer (e.g. 400/422): that is the endpoint, stop guessing
+  }
+  console.error('audiocom register failed:', tried.join('; '));
+  throw new Error('audio.com would not register ModelForge: ' + tried.join('; '));
 }
 
 async function tokenCall(s, form, f) {

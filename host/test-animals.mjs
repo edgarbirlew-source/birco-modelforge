@@ -1,0 +1,56 @@
+// Animal library page (host/public/animals): the list joins every library creature to an animal, versions group by
+// animal, search and filters work, a tapped point names a body part, and the fix note keeps the rest unchanged.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { buildCatalog, filterAnimals, partOf, fixNote, modelKey, qcOf, isKit } from './public/animals/animals-core.mjs';
+const J = f => JSON.parse(readFileSync(f, 'utf8'));
+const library = J('public/models/library.json'), archive = J('public/models/archive.json');
+const lists = [['roster', { roster: J('public/animals/roster.json') }]];
+if (existsSync('public/animals/registry.json')) lists.push(['registry', { registry: J('public/animals/registry.json') }]);
+
+for (const [name, list] of lists) test(`every library creature shows on the animal page (${name})`, () => {
+  const cat = buildCatalog({ ...list, library, archive });
+  const shown = new Set(cat.animals.flatMap(a => a.versions.map(v => v.id)));
+  for (const m of library.models.filter(m => m.category === 'creatures' && !isKit(m))) assert.ok(shown.has(m.id), m.id + ' is on the animal page');
+  for (const id of shown) assert.ok(!/^cr_/.test(id), id + ': rejected kit-built animals never show (Edgar 2026-11-29)');
+  for (const a of cat.animals) if (a.model) assert.equal(a.model.where, 'library', a.name + ' current model is a library model');
+  assert.ok(cat.animals.length >= 150, 'at least 150 animals listed');
+});
+test('versions group by animal, newest library model first', () => {
+  const cat = buildCatalog({ roster: J('public/animals/roster.json'), library, archive });
+  const trex = cat.animals.find(a => a.id === 'tyrannosaurus_rex');
+  assert.ok(trex.model && /^cr2_trex_v\d+$/.test(trex.model.id));
+  assert.ok(!trex.versions.some(v => v.id === 'cr_trex_v1'), 'rejected kit T-rex never shows, not even as an older version');
+  const bear = cat.animals.find(a => a.id === 'black_bear'); assert.ok(bear.versions.some(v => v.id === 'cr2_black_bear_v3'));
+  const cat2 = buildCatalog({ roster: J('public/animals/roster.json'), library, archive, removed: new Set(['cr2_black_bear_v3', bear.model.id]) });
+  const bear2 = cat2.animals.find(a => a.id === 'black_bear'); assert.ok(!bear2.versions.some(v => v.id === 'cr2_black_bear_v3' || v.id === bear.model.id), 'deleted models never show');
+  assert.equal(cat.animals.find(a => a.id === 'polar_bear').model, null, 'kit-only polar bear shows as not built');
+  assert.equal(modelKey('cr2_black_bear_v4'), 'blackbear'); assert.equal(modelKey('elk_v3'), 'elk');
+});
+test('search and filters', () => {
+  const cat = buildCatalog({ roster: J('public/animals/roster.json'), library, archive });
+  assert.deepEqual(filterAnimals(cat.animals, { q: 'ursus maritimus' }).map(a => a.id), ['polar_bear']);
+  assert.ok(filterAnimals(cat.animals, { group: 'birds' }).every(a => a.group === 'birds'));
+  assert.ok(filterAnimals(cat.animals, { status: 'built' }).every(a => a.model));
+  assert.ok(filterAnimals(cat.animals, { rig: 'snake' }).some(a => a.id === 'cobra'));
+});
+test('tapped point names the body part', () => {
+  assert.equal(partOf('eyes_rigged', 'head'), 'Eyes'); assert.equal(partOf('body_rigged', 'jaw'), 'Mouth and jaw');
+  assert.equal(partOf('body_rigged', 'legFL_ankle'), 'Front feet'); assert.equal(partOf('body_rigged', 'legRR_knee'), 'Back legs');
+  assert.equal(partOf('body_rigged', 'tail2'), 'Tail'); assert.equal(partOf('teeth_rigged', 'jaw'), 'Teeth');
+});
+test('fix note asks for a targeted fix only', () => {
+  const n = fixNote({ animal: 'Gray wolf', model: 'cr2_gray_wolf_v1', part: 'Ears', note: 'too round', only: true, clip: 'Idle' });
+  assert.match(n, /Change only the ears/); assert.match(n, /do not rebuild the animal/); assert.match(n, /move Idle/);
+  assert.doesNotMatch(fixNote({ animal: 'x', part: 'Ears', note: 'y', only: false }), /Change only/);
+  assert.equal(qcOf([['a', true], ['b', null]]).label, '1 waiting');
+});
+test('page wiring: data-feature keys, problem-report endpoint, Animals tab', () => {
+  const html = readFileSync('public/animals/index.html', 'utf8'), js = readFileSync('public/animals/animals.mjs', 'utf8');
+  for (const k of ['search', 'category_filter', 'species_filter', 'thumbnails', 'preview3d', 'rotate360', 'zoom_pan', 'wireframe', 'skeleton', 'texture_preview', 'animation_select', 'expression_select', 'anim_speed', 'anim_loop', 'lighting_bg', 'style_select', 'poly_count', 'texture_res', 'rig_status', 'anim_count', 'qc_status', 'export', 'version_history', 'correction'])
+    assert.ok(html.includes(`data-feature="${k}"`), 'feature marked: ' + k);
+  assert.ok(js.includes("fetch('/api/issues'") && js.includes("'X-MF': '1'"), 'fix requests go to the problem reports');
+  assert.ok(!/stopPropagation/.test(js), 'never stops pointer events on the canvas (OrbitControls needs pointerup)');
+  assert.ok(readFileSync('public/mf-shell.js', 'utf8').includes("href: '/animals/'"), 'Animals tab in the shell');
+});

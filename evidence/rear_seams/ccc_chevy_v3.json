@@ -1,0 +1,39 @@
+{
+ "in": "ccc_chevy_v3.glb",
+ "out": "/home/claude/work/out_ccc_chevy_v3.glb",
+ "spec": {
+  "lid": {
+   "v0": 1.8,
+   "w": 0.66,
+   "z_rear": 0.575,
+   "r": 0.06
+  },
+  "bumper": {
+   "z": 0.33,
+   "wrap": 0.4
+  }
+ },
+ "paths": {
+  "lid": 1210,
+  "bumper0": 621
+ },
+ "cuts": [
+  {
+   "mesh": "body_shell",
+   "faces_before": 65179,
+   "faces_after": 71140,
+   "blades": 2
+  }
+ ],
+ "paint_meshes": [
+  "body_shell"
+ ],
+ "removed_old_lines": [
+  {
+   "mesh": "shut_lines",
+   "faces_before": 10688,
+   "faces_removed": 1792,
+   "rule": "v > 1.770"
+  }
+ ]
+}
