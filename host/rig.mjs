@@ -314,6 +314,120 @@ function bipedSkeleton(fr, P, H, facing, notes, run, d) {
     extra: { length_m: +L.toFixed(3), belly: +(belly / H).toFixed(3), legs: 2 } };
 }
 
+/* ================================================================== winged (pterosaurs, big birds, bats, dragons) */
+/* Wings spread wider than the animal is long. Body along the front-back line, wings as three-bone chains out to each
+   tip, hind legs when they reach the ground. Clips: Idle and Walk on the ground, Flap and Glide in the air. */
+function flyerSkeleton(P, box, flip) {
+  const H = box.size[1], y0 = box.mn[1], span = box.size[0], notes = [];
+  let F = [0, 0, 1];
+  let fr = frameOf(F, [box.center[0], y0, box.center[2]]); let { A, Y, Fz, n } = local(P, fr);
+  const rc = pct(A, .5), half = Math.max(.08 * span, .12 * box.size[2]);
+  const isBody = i => Math.abs(A[i] - rc) < half;
+  let bodyIx = []; for (let i = 0; i < n; i++) if (isBody(i)) bodyIx.push(i);
+  const bf = bodyIx.map(i => Fz[i]), bmin = pct(bf, .002), bmax = pct(bf, .998), bl = bmax - bmin;
+  const endH = (lo, hi) => pct(bodyIx.filter(i => Fz[i] >= lo && Fz[i] < hi).map(i => Y[i]), .95);
+  let facing = 'from the taller end (head)';
+  if (endH(bmin - 1, bmin + .3 * bl) > endH(bmax - .3 * bl, bmax + 1) * 1.03) F = [0, 0, -1];
+  if (flip) { F = mulS(F, -1); facing += ', turned round on request'; }
+  fr = frameOf(F, [box.center[0], y0, box.center[2]]); ({ A, Y, Fz, n } = local(P, fr));
+  const rc2 = pct(A, .5), body = i => Math.abs(A[i] - rc2) < half;
+  bodyIx = []; for (let i = 0; i < n; i++) if (body(i)) bodyIx.push(i);
+  const f0 = pct(bodyIx.map(i => Fz[i]), .002), f1 = pct(bodyIx.map(i => Fz[i]), .998), L = f1 - f0;
+  const P3 = i => toW(fr, A[i], Y[i], Fz[i]), J = {}, cen = ix => [0, 1, 2].map(c => mean(ix.map(i => P3(i)[c])));
+  const region = new Int8Array(n); // 0 body, 3/4 legs, 5 head and neck, 6 tail, 7/8 wings left/right
+  // wings: everything out past the body, with the shoulder where the wing meets it
+  const wingAt = (s, a0, a1) => { const ix = []; for (let i = 0; i < n; i++) { const d = (A[i] - rc2) * s; if (d >= a0 && d < a1) ix.push(i); } return ix; };
+  const sh = {}, wf = [];
+  for (const [s, k] of [[1, 'L'], [-1, 'R']]) {
+    const root = wingAt(s, half, half + .06 * span), tip = wingAt(s, .45 * span, span);
+    if (root.length < 20 || tip.length < 5) return { refuse: 'I could not find both wings.' };
+    const rc3 = cen(root), at = f => { const ix = wingAt(s, f * span - .03 * span, f * span + .03 * span); return ix.length > 5 ? cen(ix) : null; };
+    J['wing' + k + '1'] = rc3; J['wing' + k + '2'] = at(.2) || lerp(rc3, cen(tip), .4); J['wing' + k + '3'] = at(.34) || lerp(rc3, cen(tip), .7); J['_wingtip' + k] = cen(tip);
+    sh[k] = rc3; wf.push(dot(sub(rc3, fr.c), fr.F));
+    for (let i = 0; i < n; i++) if ((A[i] - rc2) * s >= half * .9 && (Y[i] > .15 * H || (A[i] - rc2) * s > 2 * half)) region[i] = k === 'L' ? 7 : 8; // toes spread wide stay with the legs
+  }
+  const fW = mean(wf);
+  // legs: body points that reach the ground
+  const legsIx = bodyIx.filter(i => Y[i] < .08 * H && !region[i]);
+  let fR = fW - .15 * L, belly = .35 * H, hasLegs = legsIx.length > 30;
+  if (hasLegs) {
+    fR = pct(legsIx.map(i => Fz[i]), .5);
+    const near = bodyIx.filter(i => Math.abs(Fz[i] - fR) > .1 * L && Math.abs(Fz[i] - fR) < .3 * L && !region[i]).map(i => Y[i]);
+    // belly: lowest body point beside the legs, or a third of the way up
+    belly = Math.max(.12 * H, Math.min(.6 * H, near.length ? pct(near, .05) : .35 * H));
+    for (const i of bodyIx) if (!region[i] && Y[i] < belly && Math.abs(Fz[i] - fR) < .2 * L) region[i] = A[i] >= rc2 ? 3 : 4;
+  } else notes.push('No legs reach the ground, so this flyer has no walking legs.');
+  const midY = (lo, hi) => { const ys = bodyIx.filter(i => Fz[i] >= lo && Fz[i] < hi && Y[i] > belly).map(i => Y[i]); return ys.length ? (pct(ys, .05) + pct(ys, .95)) / 2 : (belly + H) / 2; };
+  J.hips = toW(fr, rc2, midY(fR - .05 * L, fR + .05 * L), fR);
+  J.chest = toW(fr, rc2, midY(fW - .05 * L, fW + .05 * L), Math.max(fW, fR + .1 * L));
+  const cf = dot(sub(J.chest, fr.c), fr.F), fN = cf + .3 * (f1 - cf);
+  J.neck = toW(fr, rc2, midY(fN - .04 * L, fN + .04 * L), fN);
+  const tipIx = bodyIx.filter(i => Fz[i] > f1 - .12 * L), headC = tipIx.length > 10 ? cen(tipIx) : toW(fr, rc2, .8 * H, f1 - .05 * L);
+  J.head = lerp(J.neck, headC, .5); J._nose = toW(fr, dot(sub(headC, fr.c), fr.L), dot(sub(headC, fr.c), fr.U), f1);
+  for (const i of bodyIx) if (!region[i] && Fz[i] > fN - .04 * L) region[i] = 5;
+  const rumpF = fR - .08 * L, tailLen = rumpF - f0;
+  if (tailLen > .1 * L) {
+    const end = bodyIx.filter(i => Fz[i] < f0 + .04 * L);
+    J.tail1 = toW(fr, rc2, midY(rumpF - .03 * L, rumpF + .03 * L), rumpF); const tt = end.length > 4 ? cen(end) : toW(fr, rc2, belly, f0);
+    J.tail2 = lerp(J.tail1, tt, .5); J._tailtip = tt;
+    for (const i of bodyIx) if (!region[i] && Fz[i] < rumpF - .02 * L) region[i] = 6;
+  }
+  const legs = hasLegs ? ['RL', 'RR'] : [];
+  for (const [k, rg] of [['RL', 3], ['RR', 4]].filter(([k]) => legs.includes(k))) {
+    const leg = bodyIx.filter(i => region[i] === rg);
+    if (leg.length < 20) return { refuse: `I could not find the ${k === 'RL' ? 'left' : 'right'} leg.` };
+    const at = (lo, hi) => { const ix = leg.filter(i => Y[i] >= lo && Y[i] < hi); return ix.length > 6 ? cen(ix) : null; };
+    const up = at(belly - .06 * H, belly + .02 * H) || cen(leg), ua = dot(sub(up, fr.c), fr.L), uf = dot(sub(up, fr.c), fr.F);
+    J['leg' + k] = toW(fr, rc2 + (ua - rc2) * .8, belly, uf);
+    const kneeY = belly * .55, ankY = belly * .18;
+    J['leg' + k + '_knee'] = at(kneeY - .03 * H, kneeY + .03 * H) || toW(fr, ua, kneeY, uf);
+    J['leg' + k + '_ankle'] = at(ankY - .02 * H, ankY + .02 * H) || toW(fr, ua, ankY, uf);
+    const foot = leg.filter(i => Y[i] < ankY);
+    J['_toe' + k] = foot.length ? toW(fr, mean(foot.map(i => A[i])), 0, pct(foot.map(i => Fz[i]), .95)) : toW(fr, ua, 0, uf + .04 * L);
+  }
+  const tails = J.tail1 ? ['tail1', 'tail2'] : [], wings = ['L', 'R'].flatMap(k => ['wing' + k + '1', 'wing' + k + '2', 'wing' + k + '3']);
+  const bones = ['hips', 'chest', 'neck', 'head', ...tails, ...wings, ...legs.flatMap(k => ['leg' + k, 'leg' + k + '_knee', 'leg' + k + '_ankle'])];
+  const parent = { chest: 'hips', neck: 'chest', head: 'neck', tail1: 'hips', tail2: 'tail1' };
+  const seg = { hips: ['hips', 'chest'], chest: ['chest', 'neck'], neck: ['neck', 'head'], head: ['head', '_nose'], ...(J.tail1 ? { tail1: ['tail1', 'tail2'], tail2: ['tail2', '_tailtip'] } : {}) };
+  for (const k of ['L', 'R']) { Object.assign(parent, { ['wing' + k + '1']: 'chest', ['wing' + k + '2']: 'wing' + k + '1', ['wing' + k + '3']: 'wing' + k + '2' });
+    Object.assign(seg, { ['wing' + k + '1']: ['wing' + k + '1', 'wing' + k + '2'], ['wing' + k + '2']: ['wing' + k + '2', 'wing' + k + '3'], ['wing' + k + '3']: ['wing' + k + '3', '_wingtip' + k] }); }
+  for (const k of legs) { Object.assign(parent, { ['leg' + k]: 'hips', ['leg' + k + '_knee']: 'leg' + k, ['leg' + k + '_ankle']: 'leg' + k + '_knee' });
+    Object.assign(seg, { ['leg' + k]: ['leg' + k, 'leg' + k + '_knee'], ['leg' + k + '_knee']: ['leg' + k + '_knee', 'leg' + k + '_ankle'], ['leg' + k + '_ankle']: ['leg' + k + '_ankle', '_toe' + k] }); }
+  const regionOf = p => ({ a: dot(sub(p, fr.c), fr.L), y: dot(sub(p, fr.c), fr.U), f: dot(sub(p, fr.c), fr.F) });
+  return { kind: 'flyer', fr, H, L, J, bones, parent, seg, region, regionOf, P, notes, facing, rc: rc2, belly, zone: { F: [Infinity, Infinity], R: [fR - .1 * L, fR + .1 * L] }, rumpF, tail: !!J.tail1, legs: hasLegs,
+    extra: { length_m: +L.toFixed(3), span_m: +span.toFixed(3), legs: legs.length } };
+}
+/* ground: stand and walk with the wings folded up and back; air: wingbeats and a soaring glide (lifted to flying height) */
+function flyerClips(sk) {
+  const { fr, H, J } = sk, Lt = fr.L, U = fr.U, F = fr.F;
+  const body = (G, pitch = 0, roll = 0, yaw = 0) => { G.hips = qmul(qaa(U, yaw), qmul(qaa(F, roll), qaa(Lt, pitch))); G.chest = G.hips; };
+  const neck = (G, nod, turn) => { G.neck = qmul(G.chest, qmul(qaa(U, turn * .5), qaa(Lt, nod * .5))); G.head = qmul(G.neck, qmul(qaa(U, turn * .5), qaa(Lt, nod * .5))); };
+  const tail = (G, sway, lift) => { if (!sk.tail) return; G.tail1 = qmul(G.hips, qmul(qaa(U, sway), qaa(Lt, lift))); G.tail2 = qmul(G.tail1, qmul(qaa(U, sway), qaa(Lt, lift))); };
+  // one wing: raise (+ up), sweep (+ back), then the outer bones bend further by `bend` (down) and fold back by `fold`
+  const wing = (G, k, raise, sweep, bend = 0, fold = 0) => { const s = k === 'L' ? 1 : -1;
+    G['wing' + k + '1'] = qmul(G.chest, qmul(qaa(U, s * sweep), qaa(F, s * raise)));
+    G['wing' + k + '2'] = qmul(G['wing' + k + '1'], qmul(qaa(U, s * fold * .5), qaa(F, -s * bend * .5)));
+    G['wing' + k + '3'] = qmul(G['wing' + k + '2'], qmul(qaa(U, s * fold * .5), qaa(F, -s * bend * .5))); };
+  const leg = (G, k, top, mid, low) => { if (!sk.legs) return; G['leg' + k] = qmul(G.hips, qaa(Lt, top)); G['leg' + k + '_knee'] = qmul(G['leg' + k], qaa(Lt, -mid)); G['leg' + k + '_ankle'] = qmul(G['leg' + k + '_knee'], qaa(Lt, low)); };
+  const tuck = G => { leg(G, 'RL', -60, 90, 40); leg(G, 'RR', -60, 90, 40); };
+  const air = .9 * H;
+  return {
+    Idle: [3, t => { const s = Math.sin(2 * Math.PI * t), G = {}; body(G, .8 * s); neck(G, 4 * s, 14 * Math.sin(2 * Math.PI * t + 1)); tail(G, 4 * s, 0);
+      for (const k of 'LR') wing(G, k, 12 + 2 * s, 50, -10, 75); leg(G, 'RL', 0, 0, 0); leg(G, 'RR', 0, 0, 0); return { G, plant: sk.legs, off: mulS(U, .004 * H * s) }; }],
+    Walk: [1.2, t => { const G = {}, s = Math.sin(2 * Math.PI * t); body(G, 0, 3 * s, 4 * s); neck(G, 4 * Math.sin(4 * Math.PI * t), -6 * s); tail(G, -6 * s, 0);
+      for (const k of 'LR') wing(G, k, 12 + 3 * (k === 'L' ? s : -s), 50, -10, 75);
+      for (const [k, ph] of [['RL', 0], ['RR', .5]]) { const u = 2 * Math.PI * (t + ph), up = Math.max(0, Math.cos(u)) ** 1.3; leg(G, k, -20 * Math.sin(u), 35 * up, 25 * up); }
+      return { G, plant: sk.legs, off: mulS(U, -.01 * H * Math.cos(4 * Math.PI * t)) }; }],
+    Flap: [.9, t => { const u = 2 * Math.PI * t, s = Math.sin(u), G = {}; body(G, -4 + 3 * Math.cos(u)); neck(G, 6, 0); tail(G, 0, 4); tuck(G);
+      // downstroke straight and strong, upstroke with the outer wing bent back
+      for (const k of 'LR') wing(G, k, 38 * s, 0, s < 0 ? 0 : 25 * s, s < 0 ? 0 : 20 * s);
+      return { G, plant: false, off: mulS(U, air + .05 * H * Math.cos(u)) }; }],
+    Glide: [4, t => { const u = 2 * Math.PI * t, s = Math.sin(u), G = {}; body(G, -2, 8 * s, 4 * s); neck(G, 4, 10 * s); tail(G, 3 * s, 2); tuck(G);
+      for (const k of 'LR') wing(G, k, 6 + (k === 'L' ? 3 : -3) * s, 0, -4, 0);
+      return { G, plant: false, off: mulS(U, air + .03 * H * s) }; }],
+  };
+}
+
 /* walk on two legs: hips bob, body and tail counter-swing, head stays steady */
 function bipedClips(sk) {
   const { fr, H, J } = sk, Lt = fr.L, U = fr.U;
@@ -348,10 +462,13 @@ function bonesFor(sk, p, nearRegion) {
   }
   const k = LEGS[nearRegion - 1];
   if (nearRegion >= 1 && nearRegion <= 4) return [k[0] === 'F' ? 'chest' : 'hips', 'leg' + k, 'leg' + k + '_knee', 'leg' + k + '_ankle'];
+  if (nearRegion === 7 || nearRegion === 8) { const k = nearRegion === 7 ? 'L' : 'R'; return ['chest', 'wing' + k + '1', 'wing' + k + '2', 'wing' + k + '3']; }
+  if (sk.kind === 'flyer' && (nearRegion === 3 || nearRegion === 4)) { const k = nearRegion === 3 ? 'RL' : 'RR'; return ['hips', 'leg' + k, 'leg' + k + '_knee', 'leg' + k + '_ankle']; }
   if (nearRegion === 5) return ['chest', 'neck', 'head'];
   if (nearRegion === 6) return ['hips', 'tail1', 'tail2'];
   const r = sk.regionOf(p), list = ['hips', 'chest', 'neck'];
   if (sk.tail && r.f < sk.zone.R[0]) list.push('tail1');
+  if (sk.kind === 'flyer') { if (sk.legs && r.y < sk.belly + .1 * sk.H && Math.abs(r.f - (sk.zone.R[0] + sk.zone.R[1]) / 2) < .15 * sk.L) list.push(r.a >= sk.rc ? 'legRL' : 'legRR'); return list; }
   if (r.y < sk.belly + .25 * (sk.H - sk.belly)) { const side = r.a >= sk.rc ? 0 : 1; if (Math.abs(r.f - (sk.zone.F[0] + sk.zone.F[1]) / 2) < .12 * sk.L) list.push('leg' + LEGS[side]); if (Math.abs(r.f - (sk.zone.R[0] + sk.zone.R[1]) / 2) < .12 * sk.L) list.push('leg' + LEGS[2 + side]); }
   return list;
 }
@@ -459,7 +576,7 @@ function frameOut(sk, fn, t) {
   const r = fn(t), G = r.G; for (const b of sk.bones) if (!G[b]) { const p = sk.parent[b]; G[b] = p ? G[p] || Q0 : Q0; }
   // fill parents first so children default to their parent's turn
   let off = r.off || [0, 0, 0];
-  const feet = sk.kind === 'humanoid' ? ['foot.L', 'foot.R'] : sk.kind === 'biped' ? ['legRL_ankle', 'legRR_ankle'] : (r.plant === 'front' ? ['legFL_ankle', 'legFR_ankle'] : LEGS.map(k => 'leg' + k + '_ankle'));
+  const feet = sk.kind === 'humanoid' ? ['foot.L', 'foot.R'] : (sk.kind === 'biped' || sk.kind === 'flyer') ? ['legRL_ankle', 'legRR_ankle'] : (r.plant === 'front' ? ['legFL_ankle', 'legFR_ankle'] : LEGS.map(k => 'leg' + k + '_ankle'));
   if (r.plant) { const W = fk(sk, G, [0, 0, 0]), lowest = Math.min(...feet.map(f => dot(sub(W[f], sk.fr.c), sk.fr.U))), rest = Math.min(...feet.map(f => dot(sub(sk.J[f], sk.fr.c), sk.fr.U))); off = add(off, mulS(sk.fr.U, rest - lowest)); }
   if (r.lift) off = add(off, mulS(sk.fr.U, r.lift));
   if (r.seat) off = add(off, mulS(sk.fr.F, -.15 * r.seat));
@@ -623,13 +740,19 @@ function invAffine(m) { // inverse of a column-major 4x4 affine matrix
 const xf = (m, p, w) => [m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12] * w, m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13] * w, m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14] * w];
 
 /* ================================================================== entry point */
-function classify(doc, kind, P, box) {
+const FLYER_WORDS = /pter|bird|eagle|hawk|falcon|owl|\bbat\b|dragon|wing/i;
+function classify(doc, kind, P, box, title = '') {
   const k = String(kind || '');
   const hasSpin = (doc.json.nodes || []).some(n => SPIN.test(n.name || '') && !NOT_SPIN.test(n.name || ''));
   if (VEHICLE_KINDS.test(k)) return 'vehicle';
   if (PERSON_KINDS.test(k)) return 'humanoid';
   const horiz = Math.max(box.size[0], box.size[2]);
-  if (ANIMAL_KINDS.test(k)) return box.size[1] > 1.3 * horiz ? 'humanoid-shaped animal' : 'quadruped';
+  // Winged: widest across x, but what touches the ground sits in the middle (feet under the body, wingtips in the air).
+  // An animal lying along x instead has feet at both ends. Or it is named as a flyer.
+  const yg = box.mn[1] + .06 * box.size[1];
+  let a = Infinity, b = -Infinity; for (let i = 0; i < P.length; i += 3) if (P[i + 1] < yg) { if (P[i] < a) a = P[i]; if (P[i] > b) b = P[i]; }
+  const winged = FLYER_WORDS.test(title) || (box.size[0] > 1.15 * box.size[2] && box.size[0] > 1.15 * box.size[1] && b - a < .3 * box.size[0]);
+  if (ANIMAL_KINDS.test(k)) return winged ? 'flyer' : box.size[1] > 1.3 * horiz ? 'humanoid-shaped animal' : 'quadruped';
   if (hasSpin && doc.parts.length > 3) return 'vehicle';
   if (/^(scenery|building|object)$/i.test(k)) return 'none';
   if (box.size[1] > 1.4 * horiz) return 'humanoid';
@@ -644,7 +767,7 @@ export async function rigModel(bytes, { kind = '', title = '', flip = false } = 
     return out({ already: true, clips: names, notDone: [{ step: 'Rig it', text: 'Rig it', reason: `This model already moves${names.length ? ': ' + names.join(', ') : ''}. Use the move buttons above the view. To rig it again from scratch, go back to the original in Versions first.` }] });
   }
   if (!doc.parts.length) return out({ notDone: [{ step: 'Rig it', text: 'Rig it', reason: 'This file has no shapes to rig.' }] });
-  const P = allPoints(doc, 120000), box = boxOf(P), type = classify(doc, kind, P, box), before = box;
+  const P = allPoints(doc, 120000), box = boxOf(P), type = classify(doc, kind, P, box, title), before = box;
   const t0 = Date.now();
   if (type === 'none' || type === 'humanoid-shaped animal') return out({ type, notDone: [{ step: 'Rig it', text: 'Rig it', reason: type === 'none' ? 'Rig it works on people and characters, four-legged animals, and vehicles that have separate wheels or propellers. This model is none of those, so nothing was changed.' : 'This animal stands upright like a person (a bird, a T-rex or a bear on its hind legs). Rig it does four-legged animals and people so far; upright animals are not supported yet, so nothing was changed.' }] });
   if (type === 'vehicle') {
@@ -658,9 +781,9 @@ export async function rigModel(bytes, { kind = '', title = '', flip = false } = 
       ...(v.wheels.length ? [{ name: 'Note', pass: null, detail: 'Doors are not hinged yet, so they stay shut.' }] : [])];
     return { changed: true, bytes: b2, sha256: sha(b2), type, clips: v.clips, done: [{ step: 'Rig it', target: 'vehicle', result: `Moves added: ${v.clips.join(', ')}. ` + [v.wheels.length ? v.wheels.length + ' wheel' + (v.wheels.length === 1 ? '' : 's') + ' turn on their own axles' + (v.steer.length ? ' and the front wheels steer' : '') : '', v.props.length ? v.props.length + ' propeller or rotor part' + (v.props.length > 1 ? 's spin' : ' spins') : ''].filter(Boolean).join('; ') + '.' }], notDone: [], checks, seconds: (Date.now() - t0) / 1000 };
   }
-  const sk = type === 'humanoid' ? humanSkeleton(doc, P, box, flip) : quadSkeleton(doc, P, box, flip);
+  const sk = type === 'humanoid' ? humanSkeleton(doc, P, box, flip) : type === 'flyer' ? flyerSkeleton(P, box, flip) : quadSkeleton(doc, P, box, flip);
   if (sk.refuse) return out({ type, notDone: [{ step: 'Rig it', text: 'Rig it', reason: sk.refuse + ' Nothing was changed.' }] });
-  const clips = sk.kind === 'humanoid' ? humanClips(sk) : sk.kind === 'biped' ? bipedClips(sk) : quadClips(sk);
+  const clips = sk.kind === 'humanoid' ? humanClips(sk) : sk.kind === 'biped' ? bipedClips(sk) : sk.kind === 'flyer' ? flyerClips(sk) : quadClips(sk);
   const { worst, verts } = writeSkinned(doc, sk, clips);
   prune(json);
   json.asset = { ...(json.asset || {}), version: '2.0' };
@@ -668,13 +791,13 @@ export async function rigModel(bytes, { kind = '', title = '', flip = false } = 
   const b2 = writeGLB(doc), re = await readGLB(b2);
   const reClips = (re.json.animations || []).map(a => a.name), reJoints = re.json.skins?.[0]?.joints?.length || 0;
   const checks = [
-    { name: 'Skeleton built', pass: reJoints === sk.bones.length, detail: `${reJoints} bones (${sk.kind === 'humanoid' ? 'person' : sk.kind === 'biped' ? 'two-legged animal' : 'four-legged'}), facing ${sk.facing}` },
+    { name: 'Skeleton built', pass: reJoints === sk.bones.length, detail: `${reJoints} bones (${sk.kind === 'humanoid' ? 'person' : sk.kind === 'biped' ? 'two-legged animal' : sk.kind === 'flyer' ? 'winged animal' : 'four-legged'}), facing ${sk.facing}` },
     { name: 'Every point follows the skeleton', pass: worst < 1e-5, detail: `${verts.toLocaleString('en-US')} points, weights add up to 1` },
     { name: 'Shape at rest is unchanged', pass: sameBox(before, boxOf(allPoints(re, 120000, true))), detail: 'size and position before and after' },
     { name: 'Reopens with its moves', pass: reClips.length === Object.keys(clips).length && re.json.skins?.length === 1, detail: reClips.join(', ') },
     ...sk.notes.map(t => ({ name: 'Note', pass: null, detail: t }))];
   return { changed: true, bytes: b2, sha256: sha(b2), type: sk.kind, clips: Object.keys(clips), bones: sk.bones, facing: sk.facing,
-    done: [{ step: 'Rig it', target: sk.kind === 'humanoid' ? 'person' : sk.kind === 'biped' ? 'two-legged animal' : 'four-legged animal', result: `${sk.bones.length}-bone skeleton and moves: ${Object.keys(clips).join(', ')}. Front found ${sk.facing}.` }],
+    done: [{ step: 'Rig it', target: sk.kind === 'humanoid' ? 'person' : sk.kind === 'biped' ? 'two-legged animal' : sk.kind === 'flyer' ? 'winged animal' : 'four-legged animal', result: `${sk.bones.length}-bone skeleton and moves: ${Object.keys(clips).join(', ')}. Front found ${sk.facing}.` }],
     notDone: [], checks, seconds: (Date.now() - t0) / 1000 };
 }
 function sameBox(a, b) { const tol = 1e-3 * Math.max(...a.size); return [0, 1, 2].every(c => Math.abs(a.mn[c] - b.mn[c]) < tol && Math.abs(a.mx[c] - b.mx[c]) < tol); }

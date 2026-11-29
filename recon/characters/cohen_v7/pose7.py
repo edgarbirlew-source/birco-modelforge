@@ -27,7 +27,18 @@ for _a,_b in zip(_oc[:-1],_oc[1:]):
     _u=np.clip(((_UV-_a)@(_b-_a))/((_b-_a)@(_b-_a)),0,1); _segd=np.minimum(_segd,np.linalg.norm(_UV-(_a+_u[:,None]*(_b-_a)),axis=1))
 _cw=np.clip(1-np.abs(_UV[:,0]-0.5)/0.11,0,1)**0.7     # fade toward the mouth corners
 UPLIP_X=float(__import__('os').environ.get('UPLIP_X','0.0075'))
-_wx=np.where(~_inU&(_UV[:,1]<0.70),np.clip(1-_segd/UPLIP_X,0,1)*_cw,0.0)
+# Edgar 02:22Z: crisp upper-lip definition. The red now stops at a sharp vermilion border shaped as a Cupid's bow
+# (two peaks over landmarks 37/267, a dip at 0), instead of fading out linearly.
+LIP_BOW=float(__import__('os').environ.get('LIP_BOW','0.0028')); LIP_DIP=float(__import__('os').environ.get('LIP_DIP','0.0026'))
+_gx=lambda u0,s: np.exp(-((_UV[:,0]-u0)/s)**2)
+_ext=UPLIP_X*0.55+LIP_BOW*(_gx(0.4718,0.018)+_gx(0.5282,0.018))-LIP_DIP*_gx(0.5,0.008)
+_ext=_ext*np.clip(_cw*1.6,0,1)
+_out=~_inU&(_UV[:,1]<0.70)
+_wx=np.where(_out,np.clip((_ext-_segd)/0.0025+0.5,0,1),0.0)
+# signed distance to the border (+ = skin side): drives the darker red line and the pale "white roll" ridge just above it
+_sb=np.where(_out,_segd-_ext,-0.004)
+LIP_ROLL=np.zeros(len(Vm)); LIP_ROLL[_fi]=np.where(_out,np.exp(-((_sb-0.0050)/0.0040)**2),0)*np.clip(_cw*1.4,0,1)
+LIP_LINE=np.zeros(len(Vm)); LIP_LINE[_fi]=np.exp(-((_sb+0.0030)/0.0032)**2)*np.clip(_cw*1.4,0,1)*(_out|_inU)
 UPLIP_W2=np.zeros(len(Vm)); UPLIP_W2[_fi]=np.maximum(_wl,_wx)
 # inner weight (near the mouth opening): used to evert the lip while talking so it never rolls in
 _ic=_cn['UV'][_INN]; _segi=np.full(len(_UV),9.0)
@@ -40,6 +51,9 @@ _tc=np.array([0.74,0.70,0.63])[None]*(1-0.55*np.abs(_u)**2)[:,None]*(1-0.18*_v)[
 _tc*=(0.82+0.18*np.abs(np.cos(_u*np.pi*3.5)))[:,None]
 _tc=M['tcol'] if 'tcol' in M.files else _tc
 COL=np.r_[col0[:nA],np.tile([0.20,0.07,0.07],(int((tag==1).sum()),1)),_tc,col0[nA:]]
+# mouth inside: pink mucosa just behind the lips fading to a deep dark throat (was one flat dark red)
+_pi=np.where(tag==1)[0]; _lc=Vm[lp].mean(0); _dp=np.clip(((_lc-Vm[_pi])@G['fwd'])/0.03,0,1)
+COL[_pi]=np.array([0.52,0.24,0.24])[None]*(1-_dp[:,None])**1.4+np.array([0.07,0.02,0.02])[None]*(1-(1-_dp[:,None])**1.4)
 GAIN={'mouthSmileLeft':1.8,'mouthSmileRight':1.8,'eyeSquintLeft':1.3,'eyeSquintRight':1.3}
 # ---- eyes: clean procedural eyeballs (sclera, iris in his colour from photo 11, pupil) instead of smeared photo paint ----
 import cv2,json as _js
@@ -77,6 +91,55 @@ for e in range(2):
 linV=np.concatenate(_LV); linF=np.concatenate(_LF)
 F=np.r_[G['F'],M['F'],eyeF+len(Vm),linF+len(Vm)+len(eyeV)]
 COL=np.r_[COL[:len(COL)-len(G['eyeV'])],np.zeros((len(eyeV),3)),np.concatenate(_LC)]
+# hair layer (hair7.py): separate shell mesh after the liner; the head under it is painted as scalp
+HAIR=None
+if not __import__('os').environ.get('NO_HAIR') and __import__('os').path.exists(O+'hair7.npz'):
+    HAIR=dict(np.load(O+'hair7.npz')); _h0=len(Vm)+len(eyeV)+len(linV); HAIR['tip']=HAIR['tip']*np.clip(HAIR['dring']/10,0,1)   # edges stay attached
+    F=np.r_[F,HAIR['F']+_h0]; COL=np.r_[COL,HAIR['col']]; HAIR['off']=HAIR['V']-Vm[HAIR['idx']]
+# ---- eye definition (Edgar 02:22Z): lash lines on the lid margins, a lid crease, socket depth, all as distance fields so the shader draws them crisp per pixel ----
+_EUP=[[133,173,157,158,159,160,161,246,33],[362,398,384,385,386,387,388,466,263]]   # inner corner -> outer corner
+_ELO=[[133,155,154,153,145,144,163,7,33],[362,382,381,380,374,373,390,249,263]]
+def _pdist(poly):
+    pc=_cn['UV'][poly]; L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pc,axis=0),axis=1))]; d=np.full(len(_UV),9.0); tt=np.zeros(len(_UV))
+    for i,(a,b) in enumerate(zip(pc[:-1],pc[1:])):
+        u=np.clip(((_UV-a)@(b-a))/((b-a)@(b-a)),0,1); dd=np.linalg.norm(_UV-(a+u[:,None]*(b-a)),axis=1); m=dd<d; d[m]=dd[m]; tt[m]=(L[i]+u[m]*(L[i+1]-L[i]))/L[-1]
+    return d,tt
+EYE_U=np.full(len(Vm),0.2); EYE_L=np.full(len(Vm),0.2); EYE_T=np.zeros(len(Vm)); EYE_A=np.zeros(len(Vm))
+for e in range(2):
+    du,tu=_pdist(_EUP[e]); dl,tl=_pdist(_ELO[e]); up=du<dl
+    m=np.minimum(du,dl)<0.06; EYE_U[_fi[m]]=np.where(up[m],du[m],0.2); EYE_L[_fi[m]]=np.where(~up[m],dl[m],0.2)
+    EYE_T[_fi[m]]=np.where(up[m],tu[m],tl[m]); EYE_A[_fi[m]]=1.0
+# crease: a soft fold ~5 mm above the upper lid margin, pushed in slightly so it reads as depth, not paint
+EYE_CREASE_D=float(__import__('os').environ.get('EYE_CREASE_D','0.028'))
+_cz=EYE_A*np.exp(-((EYE_U-EYE_CREASE_D)/0.007)**2)*np.clip(np.sin(np.pi*np.clip(EYE_T,0,1))*1.6,0,1)
+Vm[:nA]-=(_cz[:nA,None]*G['fwd'][None])*0.0005
+# lash strips (Edgar 02:22Z "eyes look flat/detached"): a thin dark ribbon rooted on each lid margin, so the lid edge reads as a lash line
+# from every angle and overlaps the top of the eyeball. Rooted on the posed skin, so it blinks with the lids.
+LASH=None
+if not __import__('os').environ.get('NO_LASH'):
+    _lr=[];_lo=[];_lf=[];_lc=[]; _n0=len(Vm)+len(eyeV)+len(linV)+(len(HAIR['idx']) if HAIR is not None else 0)
+    for e,li in ((0,1),(1,2)):
+        l=np.array(G['loops'][li],int); ids=nS+l; ctr=Vm[ids].mean(0)
+        dup=EYE_U[ids]; dlo=EYE_L[ids]; up=dup<=dlo; tt=np.clip(EYE_T[ids],0,1)
+        ur=Vm[ids]-ctr; ur-=np.outer(ur@G['fwd'],G['fwd']); ur/=np.linalg.norm(ur,axis=1,keepdims=True)
+        L=np.where(up,0.0005+0.0009*np.clip(tt,0,1)**0.8,0.00040+0.0002*tt)*np.clip(np.minimum(tt,1-tt)/0.16,0.08,1)
+        off_r=-ur*0.00025+G['fwd'][None]*0.0002                      # root: tucked just over the eyeball edge
+        off_t=ur*(L*0.55)[:,None]+G['fwd'][None]*(L*0.85)[:,None]     # tip: out and forward (lashes curl away from the eye)
+        k=len(_lr)*0; base=_n0+sum(len(x) for x in _lr)*2
+        n=len(ids); i0=np.arange(n); i1=(i0+1)%n; same=up[i0]==up[i1]
+        q=np.c_[i0,i1,i1+n,i0+n][same]+base
+        _lf.append(np.r_[q[:,[0,1,2]],q[:,[0,2,3]],q[:,[0,2,1]],q[:,[0,3,2]]])   # two-sided
+        _lr.append(ids); _lo.append((off_r,off_t))
+        c=np.where(up[:,None],np.array([0.12,0.085,0.07])[None],np.array([0.24,0.18,0.15])[None]); _lc+= [c,c*1.15]
+    LASH={'ids':np.concatenate(_lr),'or':np.concatenate([o[0] for o in _lo]),'ot':np.concatenate([o[1] for o in _lo])}
+    _nl=[len(x) for x in _lr]
+    LASH['order']=_nl
+    F=np.r_[F,np.concatenate(_lf)]; COL=np.r_[COL,np.concatenate(_lc)]
+def _lashV(V):
+    out=[];j=0
+    for n in LASH['order']:
+        sl=slice(j,j+n); r=V[LASH['ids'][sl]]; out+=[r+LASH['or'][sl],r+LASH['ot'][sl]]; j+=n
+    return np.concatenate(out)
 _X=np.load(O+'face_final.npz')['X']; _C=np.load(O+'paint_cams.npy',allow_pickle=True).item()
 _R,_t=_C[11]; _pc=_X@_R.T+_t; _uv=_pc[:,:2]/_pc[:,2:]*2658.08+[1500,2000]
 _im=cv2.imread('/tmp/claude-0/cohen/orig/o11.jpg')[...,::-1].astype(float)/255
@@ -85,21 +148,26 @@ for ic,ring in ((468,range(469,473)),(473,range(474,478))):
     c=_uv[ic]; r=np.mean([np.linalg.norm(_uv[j]-c) for j in ring])
     yy,xx=np.mgrid[int(c[1]-r):int(c[1]+r)+1,int(c[0]-r):int(c[0]+r)+1]; d=np.hypot(xx-c[0],yy-c[1]); m=(d>r*0.45)&(d<r*0.85)
     _cols.append(np.median(_im[yy[m],xx[m]],0))
-IRIS_MEAS=np.mean(_cols,0); IRIS=np.array([0.16,0.29,0.47])   # blue-grey, as in his photos (measured ring is shadowed by lashes)
+IRIS_MEAS=np.mean(_cols,0); IRIS=np.array([0.16,0.29,0.47]); IRIS=(0.85*IRIS+0.15*IRIS.mean())*0.82   # deeper and a little less saturated (it read as painted)   # blue-grey, as in his photos (measured ring is shadowed by lashes)
 ECOL=[]
 for e in range(2):
     ctr,Re,ic_,ri=EY[e,:3],EY[e,3],EY[e,4:7],EY[e,7]
     P=eyeV[e*nE:(e+1)*nE]; g=(ic_-ctr)/np.linalg.norm(ic_-ctr); ca=((P-ctr)/Re)@g; rr=np.sqrt(np.clip(1-ca*ca,0,1))*Re
-    upc=((P-ctr)/Re)@G['ya']; sclera=np.array([0.54,0.50,0.48])*(0.80+0.12*np.clip(ca,0,1)-0.22*np.clip(upc,0,1))[:,None]
-    iris=IRIS[None]*(1.15-0.45*np.clip(rr/ri,0,1)**2)[:,None]
+    upc=((P-ctr)/Re)@G['ya']; sclera=np.array([0.50,0.465,0.45])*(0.80+0.12*np.clip(ca,0,1)-0.22*np.clip(upc,0,1))[:,None]
+    iris=IRIS[None]*(0.98-0.40*np.clip(rr/ri,0,1)**2)[:,None]*(1+0.22*np.clip(-((P-ctr)/Re)@G['ya']/0.5,0,1))[:,None]   # light pools in the lower iris under the cornea
+    _u=np.cross(g,G['ya']); _u/=np.linalg.norm(_u); _v=np.cross(g,_u); _d=(P-ctr)/Re
+    _th=np.arctan2(_d@_v,_d@_u); _rn=np.clip(rr/ri,0,1)
+    _fib=0.5+0.5*np.sin(_th*37+5*np.sin(_th*7+e)+_rn*6)   # radial iris fibres
+    iris=iris*(0.80+0.32*_fib)[:,None]*(1-0.25*np.clip((_rn-0.55)/0.35,0,1))[:,None]   # darker outer iris
+    iris=iris+np.array([0.10,0.08,0.02])[None]*np.exp(-((_rn-0.55)/0.07)**2)[:,None]*0.6   # faint warm collarette ring
     col=np.where(((ca>0)&(rr<ri))[:,None],iris,sclera)
     col=np.where(((ca>0)&(rr<ri*0.46))[:,None],np.array([0.04,0.04,0.05]),col)
     limb=(ca>0)&(rr>=ri*0.88)&(rr<ri*1.06); col[limb]*=0.55
     nas=(EY[1-e,:3]-ctr); nas-=nas@g*g; nas/=np.linalg.norm(nas); sn=((P-ctr)/Re)@nas
     car=0.7*np.clip((sn-0.72)/0.20,0,1)*(ca<0.75); col=col*(1-car[:,None])+np.array([0.50,0.32,0.30])[None]*car[:,None]   # pink inner corner (caruncle), hides the socket gap
-    col*= (1-0.55*np.clip((upc+0.15)/0.40,0,1))[:,None]   # upper lid and lash shadow
+    col*= (1-0.62*np.clip((upc+0.05)/0.35,0,1))[:,None]   # upper lid and lash shadow
     ECOL.append(col)
-COL[len(COL)-len(linV)-len(eyeV):len(COL)-len(linV)]=np.concatenate(ECOL)
+COL[len(Vm):len(Vm)+len(eyeV)]=np.concatenate(ECOL)
 # ---- tighten under the jaw (Edgar 00:03Z "turkey neck"): lift the soft hammock under the jaw up to a crisp jawline, smooth the seam paint ----
 import scipy.sparse as _ssp
 JAW_LIFT=float(__import__('os').environ.get('JAW_LIFT','1'))
@@ -126,14 +194,22 @@ _inL=_Path(np.r_[_cn['UV'][_LOUT],_cn['UV'][_LINN]]).contains_points(_UV)
 _lipc=np.median(COL[_fi[_inL]],0); print('lip colour',_lipc) if __name__=='__main__' else None
 UPLIP_EVF=0.0014; UPLIP_EVD=0.0010
 UPLIP_POUT=float(__import__('os').environ.get('UPLIP_POUT','0.0007'))
-COL[:len(Vm)]=COL[:len(Vm)]*(1-0.75*UPLIP_W2[:,None])+0.75*UPLIP_W2[:,None]*_lipc[None]
-Vm[:nA]+=(UPLIP_W2[:nA,None]*(G['fwd']*UPLIP_POUT+G['ya']*0.00015)[None])
-# smooth the paint along the upper-lip border (removes dark specks left from the old thin lip line)
-_lb=(UPLIP_W2[:nA]>0).astype(float)
+# smooth the photo paint around the upper lip first (removes dark specks of the old thin lip line), THEN paint the crisp red on top
+_lb=(np.maximum(UPLIP_W2,LIP_ROLL)[:nA]>0).astype(float)
 for _ in range(3): _lb=np.maximum(_lb,(_A@_lb)/_deg)
 _c=COL[:nA].copy()
 for _ in range(6): _c=np.where(_lb[:,None]>0,(_A@_c)/_deg[:,None],_c)
 COL[:nA]=_c
+_skinc=COL[:len(Vm)].copy()
+_sdv=np.where(_inU,-_segd,_segd)-_ext
+LIP_SD=np.full(len(Vm),0.05); LIP_SD[_fi]=_sdv
+LIP_Z=np.zeros(len(Vm)); LIP_Z[_fi]=np.where((_out|_inU)&(_UV[:,1]<0.70),np.clip((0.014-_sdv)/0.004,0,1),0)*np.clip(_cw*2.5,0,1)
+_lipU=_lipc*np.array([1.03,0.98,0.99])   # upper lip a touch deeper than the lower (less light falls on it)
+COL[:len(Vm)]=COL[:len(Vm)]*(1-0.78*UPLIP_W2[:,None])+0.78*UPLIP_W2[:,None]*_lipU[None]
+COL[:len(Vm)]*=(1-0.10*LIP_LINE[:,None]*np.array([0.7,1.0,1.0])[None])          # deeper red right at the border
+COL[:len(Vm)]=COL[:len(Vm)]*(1+0.08*LIP_ROLL[:,None])+0.012*LIP_ROLL[:,None]  # pale skin roll above it
+Vm[:nA]+=(UPLIP_W2[:nA,None]*(G['fwd']*UPLIP_POUT+G['ya']*0.00015)[None])
+Vm[:nA]+=LIP_ROLL[:nA,None]*G['fwd'][None]*0.00035                       # the roll is a small ridge, so it catches light
 _fz=np.arange(nS,nS+int(G['nface']))
 _near=[_fz[np.linalg.norm(Vm[_fz]-EY[e,:3],axis=1)<EY[e,3]+0.008] for e in range(2)]
 def _rotm(axis,deg):
@@ -170,8 +246,12 @@ def smile_col(sm):
     c[:nA]*=(1-0.20*k*_FOLD-0.10*k*_LID)[:,None]
     c[:nA]=c[:nA]*(1+0.05*k*_AP)[:,None]+np.array([0.035,-0.005,-0.005])[None]*(k*_AP)[:,None]
     return c
-def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0)):
-    V=Vm.copy()
+def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0),hair_lag=(0.0,0.0)):
+    V=Vm.copy(); w=dict(w)
+    if gaze[1]<0:   # looking down: upper lids come down with the iris
+        for k in ('eyeBlinkLeft','eyeBlinkRight'): w[k]=min(1.0,w.get(k,0.0)+0.015*(-gaze[1]))
+    elif gaze[1]>0:  # looking up: lids open with it
+        for k in ('eyeWideLeft','eyeWideRight'): w[k]=w.get(k,0.0)+0.018*gaze[1]
     if w.get('cheekSquint',0): V=V+_DCHEEK*w['cheekSquint']
     for k,v in w.items():
         if v and k in names: V=V+Dm[names.index(k)]*v*GAIN.get(k,1.0)
@@ -181,6 +261,9 @@ def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0)):
     # talking: the upper lip everts (rolls out and down) instead of tucking in over the teeth (Edgar 01:12Z)
     _ev=min(1.0,1.6*w.get('jawOpen',0.0)+0.6*(w.get('mouthSmileLeft',0.0)+w.get('mouthSmileRight',0.0))/2+0.8*max(w.get('mouthUpperUpLeft',0.0),w.get('mouthUpperUpRight',0.0)))
     if _ev>0: V[:len(UPLIP_IN)]+=(UPLIP_IN[:,None]*_ev)*(G['fwd']*UPLIP_EVF-G['ya']*UPLIP_EVD)[None]
+    # smiling: the upper lip lifts and stretches thinner over the teeth, rolling out at the border (not tucking in)
+    _sm=(w.get('mouthSmileLeft',0.0)+w.get('mouthSmileRight',0.0))/2
+    if _sm>0: V[:len(UPLIP_W2)]+=(UPLIP_W2[:,None]*_sm)*(G['ya']*0.0007+G['fwd']*0.0003)[None]
     # closed lids never sink into the eyeball
     for e in range(2):
         ids=_near[e]; d=V[ids]-EY[e,:3]; r=np.linalg.norm(d,axis=1); lim=EY[e,3]+0.0007
@@ -190,6 +273,31 @@ def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0)):
         Rg=_rotm(_ya,gaze[0])@_rotm(_xa,-gaze[1])
         for e in range(2): sl=slice(e*nE,(e+1)*nE); E[sl]=(E[sl]-EY[e,:3])@Rg.T+EY[e,:3]
     A=np.r_[V,E,linV]
+    if HAIR is not None:   # hair rides on the skin under it (brows, forehead) plus its own follow-through lag when the head turns
+        Hh=V[HAIR['idx']]+HAIR['off']
+        if hair_lag[0] or hair_lag[1]:
+            for ax_,ang in ((_ya,hair_lag[0]),(_xa,hair_lag[1])):
+                Rl=_rotm(ax_,ang); t_=HAIR['tip'][:,None]
+                Hh=Hh*(1-t_)+((Hh-HEAD_PIV)@Rl.T+HEAD_PIV)*t_
+        A=np.r_[A,Hh]
+    if LASH is not None: A=np.r_[A,_lashV(V)]
     if any(head):
         Rh=_rotm(_ya,head[0])@_rotm(_xa,head[1])@_rotm(_fw,head[2]); A=(A-HEAD_PIV)@Rh.T+HEAD_PIV
     return A
+# ---- material maps for the detail shader (skin7.py via hr.render mat=MAT) ----
+def _mat():
+    A0=posed({}); n=len(A0); z=np.zeros(n)
+    skin=z.copy(); fp=np.arange(nS,nS+int(G['nface'])); skin[fp]=1.0
+    ch=Vm[nS+152]; below=(Vm[:nA]-ch)@G['ya']<0.0; skin[:nA][below]=np.maximum(skin[:nA][below],1.0)
+    lip=z.copy(); lip[_fi[_inL]]=1.0; lip[:len(UPLIP_W2)]=np.maximum(lip[:len(UPLIP_W2)],UPLIP_W2)
+    skin=np.clip(skin-lip,0,1)
+    g=lambda c,r: np.exp(-(np.linalg.norm(A0-c,axis=1)/r)**2)
+    freck=np.clip(g(Vm[nS+6],0.016)+g(Vm[nS+1],0.012)+0.8*g(Vm[nS+50]+G['ya']*0.008,0.016)+0.8*g(Vm[nS+280]+G['ya']*0.008,0.016),0,1)
+    rosy=np.clip(g(Vm[nS+50],0.02)+g(Vm[nS+280],0.02)+0.7*g(Vm[nS+1],0.009),0,1)
+    eye=z.copy(); e0=len(Vm); eye[e0:e0+len(eyeV)]=1.0
+    hair=z.copy()
+    if HAIR is not None: _h0=len(Vm)+len(eyeV)+len(linV); hair[_h0:_h0+len(HAIR['idx'])]=1.0
+    pad=lambda a,v: np.r_[a,np.full((n-len(a),)+a.shape[1:],v)]
+    return {'eyu':pad(EYE_U,0.2),'eyl':pad(EYE_L,0.2),'eyt':pad(EYE_T,0.0),'eya':pad(EYE_A,0.0),'lipsd':pad(LIP_SD,0.05),'lipz':pad(LIP_Z,0.0),'skinc':pad(_skinc,0.5),'lipcol':_lipU,'rest':A0,'skin':skin,'lip':lip,'freck':freck,'rosy':rosy,'eye':eye,'hair':hair,'crown':Vm[nS+10]-G['fwd']*0.06+G['ya']*0.04,'ax':(G['xa'],G['ya'],G['fwd'])}
+if HAIR is not None: COL[:nA]=COL[:nA]*(1-HAIR['wsc'][:,None])+HAIR['scalp'][None]*HAIR['wsc'][:,None]   # scalp only where the hair covers (was overwriting the whole head paint)
+MAT=_mat()

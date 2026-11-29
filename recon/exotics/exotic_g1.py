@@ -11,7 +11,7 @@
 # Blender axes: +Y = nose, +Z = up, X = right. Exported Y-up (nose -Z), the frame the game uses.
 # Each car (Corvette / Ferrari look-alikes, real concept cars) is a spec in recon/exotics/cars.py: size from published specs,
 # profile curves drawn to the car's design, openings / lamps / wings as data (kit_exotic.py). No badges or makers' marks.
-# usage: python3 exotic_g1.py out.glb --car=c8 [--q=1.0] [--qbody=1.0] [--noao] [--paint=r,g,b] [--nolivery]
+# usage: python3 exotic_g1.py out.glb --car=c8 [--q=1.0] [--qbody=1.0] [--noao] [--paint=r,g,b] [--livery=gulf]
 import sys, os, math, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'sedan')); sys.path.insert(0, os.path.join(HERE, '..', 'kit'))
@@ -78,7 +78,8 @@ for a in ARGS:
         SPEC.update({k: ([tuple(p) for p in v] if isinstance(v, list) else v) for k, v in _o.items()})
 for a in ARGS:
     if a.startswith('--paint='): SPEC['paint'] = tuple(int(v) for v in a[8:].split(','))
-if '--nolivery' in ARGS: SPEC['livery'] = None
+SPEC['livery'] = None                                   # each car's own colour, no stripes by default
+if '--livery=gulf' in ARGS: SPEC['paint'] = (118, 186, 226); SPEC['livery'] = SPEC.get('livery_gulf')
 S = SPEC
 
 
@@ -147,6 +148,28 @@ def low(y, t):
     fb = max(0.0, float(FB(y)))
     zs = zs + np.where(s >= 0, fb * np.exp(-((u - float(UC(y))) / 0.24) ** 2) * np.abs(s) ** 0.55, 0.0)
     return x, zs
+
+
+# the body must cover the wheels: wherever the fender top over a tyre sits lower than the arch opening needs, raise the
+# fender crown there (a smooth bump along the car), so the arch never cuts a hole through the hood or deck (Edgar, F40 v1)
+for _k, _t in (('arch_front', 'tyre_front'), ('arch_rear', 'tyre_rear')):      # arch hugs the tyre: about 4.5 cm clear, no more
+    S[_k] = min(S[_k], (S[_t][0] + 0.045) / (math.cos(math.pi / 6) if S.get('arch_sides', 96) == 6 else 1.0))   # a hexagon's flats clear the tyre
+def _cover_deficit(wh, r):
+    x, y, z = wh; need = z + 0.015 + r + 0.022            # 2.2 cm of sheet metal over the arch crown
+    t = np.linspace(0.02, math.pi - 0.02, 400); xs, zs = low(y, t)
+    m = (np.abs(np.abs(xs) - x) < 0.06) & (xs > 0)
+    return need - (float(zs[m].min()) if m.any() else 0.0)
+_FB0 = FB; _BUMPS = []
+def FB(y):
+    return _FB0(y) + sum(d * math.exp(-((y - yc) / sg) ** 2) for yc, d, sg in _BUMPS)
+for _it in range(8):
+    _new = []
+    for wh, r in ((S['wheel_front'], S['arch_front']), (S['wheel_rear'], S['arch_rear'])):
+        dfc = _cover_deficit(wh, r)
+        if dfc > 0.003: _new.append((wh[1], min(dfc, 0.05), r * 1.05))
+    if not _new: break
+    _BUMPS += _new
+if _BUMPS: print('FENDER COVER: crowns raised', [(round(a, 2), round(b, 3)) for a, b, _ in _BUMPS])
 
 
 def cut_t(y):
@@ -263,23 +286,75 @@ def y_where_h(h, front=True):
     return float(np.interp(h, hs[::-1], ys[::-1])) if front else float(np.interp(h, hs, ys))
 
 
+def side_rows(ys, ss, side):
+    rows = []
+    for y in ys:
+        w = upper(y, 400, 40)['wall']; L = np.linspace(0, 1, len(w))
+        rows.append(np.c_[np.interp(ss, L, w[:, 0]) * side, np.full(len(ss), y), np.interp(ss, L, w[:, 1])])
+    return np.array(rows)
+
+
+def cap_rows(ys, cols):
+    """cols: list of (side, inset) for a point `inset` in from the cap edge on that side, or (0, t) for t * (edge - inner)"""
+    rows = []
+    for y in ys:
+        c = upper(y, 40, 600)['cap']; e = c[0, 0]; inner = max(v for sd, v in cols if sd != 0)
+        xs = np.array([sd * (e - v) if sd != 0 else v * (e - inner) for sd, v in cols])
+        rows.append(np.c_[xs, np.full(len(xs), y), np.interp(-np.abs(xs), -c[:, 0], c[:, 1])])
+    return np.array(rows)
+
+
+def laid_keep(Gr, off, out, keep):
+    """laid() with only the cells where keep[i, j] is true; one welded piece (shared grid vertices)"""
+    V, F = laid(Gr, off, out)
+    nc = Gr.shape[1]; F2 = []
+    for f in F:
+        i, j = min(f) // nc, min(f) % nc
+        if keep[i, j]: F2.append(f)
+    used = sorted({k for f in F2 for k in f}); rm = {k: n for n, k in enumerate(used)}
+    return np.asarray(V)[used], [tuple(rm[k] for k in f) for f in F2]
+
+
+def ring_keep(nr, nc, r0, r1, c0, c1, extra_rows=()):
+    """cells outside the inner box rows r0..r1-1, cols c0..c1-1 (plus whole extra rows, e.g. a B-pillar)"""
+    k = np.ones((nr - 1, nc - 1), bool); k[r0:r1, c0:c1] = False
+    for r in extra_rows: k[r, :] = True
+    return k
+
+
 def build_glass():
-    """black surround and glass laid on the skin: wrap windshield, door glass, rear quarter glass, small rear window"""
+    """black surround and glass laid on the skin: wrap windshield, door glass, rear quarter glass, small rear window.
+    Each surround is one welded frame cut along grid lines (no face-cut ragged edges); the glass covers the opening and
+    runs halfway under the frame, so the skin cut beneath it is always hidden."""
     trim, glass = [], []
     yA = y_where_h(0.12, True); yC = max(y_where_h(0.12, False), S.get('side_glass_rear', -0.98))
     d0, d1 = S['door']
     nr = max(8, int(36 * Q)); nc = max(6, int(12 * Q))
+    y0, y1, s0, s1, wa, wb = yA + 0.005, yC - 0.005, 0.03, 0.96, 0.035, 0.07
+    n1 = max(4, int(nr * (y0 - d1) / (y0 - y1))); n2 = max(3, nr - n1)
+    ys = np.r_[y0, np.linspace(y0 - wa, d1 + 0.012, n1), np.linspace(d1 - 0.012, y1 + wa, n2), y1]
+    ss = np.r_[s0, np.linspace(s0 + wb, s1 - wb, nc), s1]
+    ip = n1                                       # B-pillar cell row (between d1+0.012 and d1-0.012)
+    keep = ring_keep(len(ys), len(ss), 1, len(ys) - 2, 1, len(ss) - 2, extra_rows=(ip,))
     for side in (1, -1):
-        trim.append(laid(side_glass_grid(yA + 0.02, yC - 0.02, 0.04, 0.95, max(nr, 30), max(nc, 18), side), 0.0025, OUT_SIDE))   # fine grid: the frame left after the cut keeps its corners
-        glass.append(laid(side_glass_grid(yA - 0.01, d1 + 0.03, 0.09, 0.90, nr, nc, side), 0.0045, OUT_SIDE))
-        glass.append(laid(side_glass_grid(d1 - 0.05, yC + 0.03, 0.12, 0.86, max(6, nr // 3), nc, side), 0.0045, OUT_SIDE))
+        trim.append(laid_keep(side_rows(ys, ss, side), 0.0025, OUT_SIDE, keep))
+        glass.append(laid(side_glass_grid(y0 - wa / 2, d1 + 0.006, s0 + wb / 2, s1 - wb / 2, nr, nc, side), 0.0045, OUT_SIDE))
+        glass.append(laid(side_glass_grid(d1 - 0.006, y1 + wa / 2, s0 + wb / 2, s1 - wb / 2, max(6, nr // 3), nc, side), 0.0045, OUT_SIDE))
     yt = y_where_h(S['roof_full'] - 0.03, True); yb = y_where_h(S.get('ws_foot', 0.025), True)
-    trim.append(laid(cap_grid(yt + 0.03, yb - 0.005, 0.040, int(40 * Q), int(36 * Q)), 0.0025, OUT_UP))
-    glass.append(laid(cap_grid(yt, yb + 0.02, 0.070, int(40 * Q), int(36 * Q)), 0.0045, OUT_UP))
+    ny, nx = int(40 * Q), int(36 * Q)
+    def cap_frame(ya, yb_, wy0, wy1, xa, xb):
+        ys_ = np.r_[ya, np.linspace(ya + np.sign(yb_ - ya) * wy0, yb_ - np.sign(yb_ - ya) * wy1, ny), yb_]
+        cols = [(1, xa), (1, xb)] + [(0, t) for t in np.linspace(1, -1, nx)[1:-1]] + [(-1, xb), (-1, xa)]
+        k = ring_keep(len(ys_), len(cols), 1, len(ys_) - 2, 1, len(cols) - 2)
+        return laid_keep(cap_rows(ys_, cols), 0.0025, OUT_UP, k)
+    # windshield (a = y from the roof edge to the cowl, b = inset from the cap edge)
+    wt, wbt = 0.035, 0.030
+    trim.append(cap_frame(yt, yb, wt, wbt, 0.035, 0.070))
+    glass.append(laid(cap_grid(yt + wt / 2, yb - wbt / 2, 0.0525, ny, nx), 0.0045, OUT_UP))
     # small rear window, inset between the buttresses
-    r0, r1, rx = S.get('rear_glass', (-0.50, -0.86, 0.20))
-    trim.append(laid(cap_grid(r0, r1, rx, int(16 * Q) + 4, int(20 * Q) + 4), 0.0025, OUT_UP))
-    glass.append(laid(cap_grid(r0 - 0.025, r1 + 0.025, rx + 0.03, int(16 * Q) + 4, int(20 * Q) + 4), 0.0045, OUT_UP))
+    r0, r1, rx = S.get('rear_glass', (-0.50, -0.86, 0.20)); w_ = 0.03
+    trim.append(cap_frame(r0, r1, w_, w_, rx, rx + w_))
+    glass.append(laid(cap_grid(r0 - w_ / 2, r1 + w_ / 2, rx + w_ / 2, int(16 * Q) + 4, int(20 * Q) + 4), 0.0045, OUT_UP))
     return merge(*trim), merge(*glass), (yA, yC)
 
 
@@ -684,11 +759,11 @@ def build_interior():
     tub.append(rbox((0, yc, 0.30), (0.22, L - 0.1, 0.26), 0.04, 3))
     for s in (1, -1):
         x = s * xs
-        seats.append(rbox((x, ys, 0.22), (0.42, 0.46, 0.10), 0.04, 4))
-        b = rbox((0, 0, 0), (0.44, 0.08, 0.56), 0.04, 4)
-        seats.append((xf(b[0], rotm('X', -0.42), (x, ys - 0.26, 0.46)), b[1]))
-        seats.append(rbox((x + 0.20, ys - 0.03, 0.27), (0.04, 0.42, 0.12), 0.015, 3))
-        seats.append(rbox((x - 0.20, ys - 0.03, 0.27), (0.04, 0.42, 0.12), 0.015, 3))
+        seats.append(rbox((x, ys, 0.21), (0.38, 0.44, 0.09), 0.04, 4))            # low bucket seats sized to a real sports car
+        b = rbox((0, 0, 0), (0.40, 0.08, 0.50), 0.04, 4)
+        seats.append((xf(b[0], rotm('X', -0.45), (x, ys - 0.25, 0.42)), b[1]))
+        seats.append(rbox((x + 0.18, ys - 0.03, 0.25), (0.04, 0.40, 0.10), 0.015, 3))
+        seats.append(rbox((x - 0.18, ys - 0.03, 0.25), (0.04, 0.40, 0.10), 0.015, 3))
     dash.append(rbox((0, yd, zd), (2 * hwd - 0.04, 0.30, 0.10), 0.03, 4))
     dash.append(rbox((0, yd - 0.10, zd - 0.09), (2 * hwd - 0.12, 0.06, 0.16), 0.02, 3))
     cx, cy, cz = dr * xs, yd - 0.26, zd - 0.08
@@ -822,7 +897,7 @@ def cut_under(o, glass_vf, off_max=0.012, any_vertex=False):
 
 
 # glass inset 3 cm from the surround edge, so shrink the cut to the glass itself
-n_shell = cut_under(shell, glass); n_trim = cut_under(tr_o, glass, 0.004)
+n_shell = cut_under(shell, glass); n_trim = 0          # the surround is a clean frame now: never cut
 print('CUT', n_shell, n_trim)
 
 KIT_MAT = {'lamp_head_bezel': 'chrome_bright', 'lamp_head_bucket': 'lamp_bucket_black', 'lamp_head_reflector': 'lamp_reflector',
@@ -944,7 +1019,21 @@ for _ys in (np.linspace(Y_BL0 + 0.005, Y_BL0 + 0.55, 50), np.linspace(Y_WS0 - 0.
     _tp = [(float(upper(y, 8, 8)['wall'][-1, 0]), y, float(upper(y, 8, 8)['wall'][-1, 1])) for y in _ys if hc(y) < 0.14]
     if len(_tp) > 1:                                                     # and the buttress top edge above it while the glasshouse is low
         for _s in (1, -1): FEATURES.append(np.array([(_s * x, y, z) for x, y, z in _tp]))
-json.dump(dict(about='deliberate crisp lines of ' + S['name'] + ' (exotic_g1.py): Kamm tail turn-over and deck lip, cowl line, greenhouse foot, nose outline', tol=0.04, max_deg=88.0,
+# the roof's side edge over the rear quarters (glasshouse top to the buttress): a crisp line on the fastback cars
+_ys = np.linspace(Y_BL0 + 0.005, Y_PEAK, 60)
+_tp = [(float(upper(y, 8, 8)['wall'][-1, 0]), y, float(upper(y, 8, 8)['wall'][-1, 1])) for y in _ys]
+for _s in (1, -1): FEATURES.append(np.array([(_s * x, y, z) for x, y, z in _tp]))
+# the fender crowns: the peaked line along the top of each fender over the wheels (Edgar: crisp lines, real depth)
+_tt = np.linspace(0.02, math.pi / 2, 600)
+for _wh in (S['wheel_front'], S['wheel_rear']):
+    _cr = []
+    for y in np.linspace(_wh[1] - 0.75, _wh[1] + 0.75, 60):
+        if not (min(S['tail'], S['nose']) + 0.08 < y < max(S['tail'], S['nose']) - 0.08) or float(FB(y)) < 0.025: continue
+        _x, _z = low(y, _tt); _m = _x > 0.35 * float(HW(y))
+        if _m.any(): k = int(np.argmax(np.where(_m, _z, -9))); _cr.append((float(_x[k]), y, float(_z[k])))
+    if len(_cr) > 1:
+        for _s in (1, -1): FEATURES.append(np.array([(_s * x, y, z) for x, y, z in _cr]))
+json.dump(dict(about='deliberate crisp lines of ' + S['name'] + ' (exotic_g1.py): Kamm tail turn-over and deck lip, cowl line, greenhouse foot, nose outline, fender crowns', tol=0.04, max_deg=88.0,
                lines=[np.round(np.asarray(l), 4).tolist() for l in FEATURES]), open(OUT.replace('.glb', '.features.json'), 'w'))
 SC['birco'] = json.dumps({'vehicle': S['name'], 'blueprint': 'exotic_g1', 'base': 'sports', 'car': CAR,
                           'method': 'analytic one-skin mid-engine coupe base + parts laid on the skin + vector livery + baked AO; no textures'})

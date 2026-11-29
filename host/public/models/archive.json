@@ -1142,6 +1142,96 @@
    "from": "Models",
    "why": "Replaced on 2026-11-28 by v19: Edgar circled the roof edge at the rear glass, dents on the rear fender tops and marks on the haunch sides. Kept as a rollback.",
    "glb": "/models/data/ccc_supercar_v18.glb"
+  },
+  {
+   "id": "exo_c8_v1",
+   "title": "American Mid-Engine GT (C8-style) v1",
+   "note": "first procedural build, recon/exotics (PR #373)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v2: Edgar on v1 - Gulf paint belongs to the GT40 only, tyres poking through the fenders, ragged glass and trim edges, lamps down the fender sides, the C8 read like a C6/C7. Kept as a rollback.",
+   "glb": "/models/data/exo_c8_v1.glb"
+  },
+  {
+   "id": "exo_c2_v1",
+   "title": "Split-Window Sting Coupe ('63 Corvette-style) v1",
+   "note": "first procedural build, recon/exotics (PR #373)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v2: Edgar on v1 - Gulf paint belongs to the GT40 only, tyres poking through the fenders, ragged glass and trim edges, lamps down the fender sides, the '63 looked nothing like one. Kept as a rollback.",
+   "glb": "/models/data/exo_c2_v1.glb"
+  },
+  {
+   "id": "exo_f40_v1",
+   "title": "Twin-Turbo Berlinetta (F40-style) v1",
+   "note": "first procedural build, recon/exotics (PR #373)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v2: Edgar on v1 - Gulf paint belongs to the GT40 only, tyres poking through the fenders, ragged glass and trim edges, lamps down the fender sides, lines and details needed cleaning up. Kept as a rollback.",
+   "glb": "/models/data/exo_f40_v1.glb"
+  },
+  {
+   "id": "exo_f458_v1",
+   "title": "Italian V8 Berlinetta (458-style) v1",
+   "note": "first procedural build, recon/exotics (PR #373)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v2: Edgar on v1 - Gulf paint belongs to the GT40 only, tyres poking through the fenders, ragged glass and trim edges, lamps down the fender sides, lines and details needed cleaning up. Kept as a rollback.",
+   "glb": "/models/data/exo_f458_v1.glb"
+  },
+  {
+   "id": "exo_cx75_v1",
+   "title": "Jaguar C-X75 concept (2010) v1",
+   "note": "first procedural build, recon/exotics (PR #373)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v2: Edgar on v1 - Gulf paint belongs to the GT40 only, tyres poking through the fenders, ragged glass and trim edges, lamps down the fender sides, lines and details needed cleaning up. Kept as a rollback.",
+   "glb": "/models/data/exo_cx75_v1.glb"
+  },
+  {
+   "id": "exo_gt90_v1",
+   "title": "Ford GT90 concept (1995) v1",
+   "note": "first procedural build, recon/exotics (PR #373)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v2: Edgar on v1 - Gulf paint belongs to the GT40 only, tyres poking through the fenders, ragged glass and trim edges, lamps down the fender sides, lines and details needed cleaning up. Kept as a rollback.",
+   "glb": "/models/data/exo_gt90_v1.glb"
+  },
+  {
+   "id": "exo_stratos0_v1",
+   "title": "Lancia Stratos Zero concept (1970) v1",
+   "note": "first procedural build, recon/exotics (PR #373)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v2: Edgar on v1 - Gulf paint belongs to the GT40 only, tyres poking through the fenders, ragged glass and trim edges, lamps down the fender sides, the Stratos read like a C6/C7. Kept as a rollback.",
+   "glb": "/models/data/exo_stratos0_v1.glb"
+  },
+  {
+   "id": "cr_pterosaur_v1",
+   "title": "Pterosaur",
+   "note": "New flying reptile for the skies over the jungle maps (7.5 m wingspan), modelled gliding with its wings spread. Long pale beak, a tall red-to-gold crest sweeping back from the head, fuzzy brown coat, leathery wing membranes with fine fibres and a darker trailing edge, clawed fingers at the wrists and trailing legs. Its origin is the body's centre (it flies), not the ground.",
+   "category": "creatures",
+   "why": "Replaced by cr2_pteranodon on 2026-11-29: Edgar asked for realistic animals like his bison build (the kit-built ones looked cartoonish). Kept for rollback.",
+   "glb": "/models/data/cr_pterosaur_v1.glb",
+   "from": "Models"
+  },
+  {
+   "id": "cr_whitetail_deer_v1",
+   "title": "White-tailed deer",
+   "note": "White-tailed buck for the forest maps (about 1.9 m long, 1.4 m tall to the antler tips). Slim body on long thin legs, reddish-brown coat with a white belly, throat and muzzle band, big ears, dark eyes and forward-curving antlers with upright tines.",
+   "category": "creatures",
+   "why": "Replaced by cr2_whitetail_deer on 2026-11-29: Edgar asked for realistic animals like his bison build (the kit-built ones looked cartoonish). Kept for rollback.",
+   "glb": "/models/data/cr_whitetail_deer_v1.glb",
+   "from": "Models"
+  },
+  {
+   "id": "cr2_pteranodon",
+   "title": "Pteranodon (realistic) v1",
+   "note": "Realistic Pteranodon for the dinosaur and jungle maps, replacing the kit-built pterosaur. 6.5 m wingspan, tall swept-back crest, long toothless beak, sandy skin with a pale throat, folded wings it walks on when grounded. Rigged with its own winged-animal skeleton: Idle and Walk with wings folded, Flap and Glide in the air.",
+   "category": "creatures",
+   "why": "Replaced by cr2_pteranodon_v2 on 2026-11-29: Edgar - \"needs more detail and texture and color\" (one flat beige all over). Kept for rollback.",
+   "glb": "/models/data/cr2_pteranodon.glb",
+   "from": "Models"
   }
  ]
 }
