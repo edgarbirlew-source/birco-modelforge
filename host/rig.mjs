@@ -511,6 +511,12 @@ function primWeights(sk, prim, G, cell) {
     const w = map[i], row = Array.from({ length: B }, (_, j) => [cur[w * B + j], j]).sort((a, b) => b[0] - a[0]).slice(0, 4);
     const s = row.reduce((t, r) => t + r[0], 0) || 1;
     for (let k = 0; k < 4; k++) { joints[i * 4 + k] = row[k][1]; weights[i * 4 + k] = row[k][0] / s; }
+    const jw = prim.jaw ? Math.min(1, Math.max(0, prim.jaw[i])) : 0;
+    if (jw > 0 && bi.jaw != null) { // mouth: the jaw takes its share, the head side keeps the rest (top three)
+      const keep = [0, 1, 2].map(k => [weights[i * 4 + k] * (1 - jw), joints[i * 4 + k]]).filter(r => r[1] !== bi.jaw);
+      const row2 = [[jw, bi.jaw], ...keep].slice(0, 4); while (row2.length < 4) row2.push([0, 0]); const s2 = row2.reduce((t, r) => t + r[0], 0) || 1;
+      for (let k = 0; k < 4; k++) { joints[i * 4 + k] = row2[k][1]; weights[i * 4 + k] = row2[k][0] / s2; }
+    }
     // weights stored as float: make the four add to exactly 1 in 32-bit, as the glTF rules ask
     const sum = weights[i * 4] + weights[i * 4 + 1] + weights[i * 4 + 2]; weights[i * 4 + 3] = Math.max(0, 1 - sum);
   }
@@ -564,6 +570,36 @@ function quadClips(sk) {
       // sphinx pose: elbows tucked back under the chest, forearms flat forward; thighs forward, shins folded back under the hips
       for (const k of ['FL', 'FR']) leg(G, k, 45, -135, 85); for (const k of ['RL', 'RR']) leg(G, k, -75, -165, -85); return { G, plant: false, off: mulS(U, -sk.belly * .92) }; }],
   };
+}
+
+/* ---------- mouth: a jaw bone under the head when the model carries jaw weights (recon/creatures_v2/mouth.py) ---------- */
+function addJaw(json, sk) {
+  const m = json.extras?.mouth, hasW = (json.meshes || []).some(me => me.primitives.some(p => p.attributes?._JAW != null));
+  if (!m || !hasW || !sk.J.head || !Array.isArray(m.hinge)) return null;
+  sk.J.jaw = m.hinge.map(Number); sk.J._jawtip = (m.tip || sk.J._nose || sk.J.head).map(Number);
+  sk.bones.push('jaw'); sk.parent.jaw = 'head'; sk.seg.jaw = ['jaw', '_jawtip'];
+  sk.notes.push('Mouth: the jaw opens (Eat, Browse, Roar, and a little with each breath in Idle).');
+  return { gape: +m.gape_deg || 28 };
+}
+function mouthClips(sk, clips, mouth) {
+  const Lt = sk.fr.L, U = sk.fr.U, g = mouth.gape, out = {};
+  const headRot = G => G.head || G.neck || G.chest || G.hips || Q0;
+  const jaw = (G, deg) => { G.jaw = qmul(headRot(G), qaa(Lt, deg)); };   // + opens (the front of the jaw drops)
+  const extra = { Idle: t => 1 + 1.5 * (.5 + .5 * Math.sin(2 * Math.PI * t)), Walk: () => 1.5, Run: t => 6 + 2 * Math.sin(4 * Math.PI * t) };
+  for (const [name, [dur, fn]] of Object.entries(clips)) out[name] = [dur, t => { const r = fn(t); jaw(r.G, extra[name] ? extra[name](t) : 1); return r; }];
+  const ease = x => x * x * (3 - 2 * x), hold = (t, a, b, c, d) => t < a ? 0 : t < b ? ease((t - a) / (b - a)) : t < c ? 1 : t < d ? 1 - ease((t - c) / (d - c)) : 0;
+  const base = clips.Idle[1];
+  // Eat: head down to the ground, a few bites and chews, back up
+  out.Eat = [5, t => { const r = base(0), G = r.G, k = hold(t, .05, .3, .75, .95), chew = Math.max(0, Math.sin(2 * Math.PI * 6 * t));
+    G.neck = qmul(G.chest || G.hips || Q0, qaa(Lt, 38 * k)); G.head = qmul(G.neck, qaa(Lt, 22 * k)); jaw(G, 2 + k * (.15 + .55 * chew) * g); return r; }];
+  // Browse: neck up, reach into the treetops, bite and pull back, chew with the head up
+  out.Browse = [6, t => { const r = base(0), G = r.G, k = hold(t, .05, .3, .8, .97), pull = hold(t, .42, .48, .5, .6);
+    const bite = t > .3 && t < .45 ? Math.sin(Math.PI * (t - .3) / .15) : 0, chew = t > .55 && t < .8 ? Math.max(0, Math.sin(2 * Math.PI * 5 * (t - .55) / .25)) : 0;
+    G.neck = qmul(G.chest || G.hips || Q0, qaa(Lt, -44 * k + 8 * pull)); G.head = qmul(G.neck, qaa(Lt, 30 * k - 6 * pull)); jaw(G, 2 + (bite * .9 + chew * .35) * g); return r; }];
+  // Roar: head up and forward, mouth wide, a shake, then close
+  out.Roar = [3, t => { const r = base(0), G = r.G, k = hold(t, .05, .25, .7, .9), shake = 6 * k * Math.sin(2 * Math.PI * 7 * t);
+    G.neck = qmul(G.chest || G.hips || Q0, qmul(qaa(U, shake * .5), qaa(Lt, -12 * k))); G.head = qmul(G.neck, qmul(qaa(U, shake * .5), qaa(Lt, -14 * k))); jaw(G, 2 + k * 1.25 * g); return r; }];
+  return out;
 }
 
 /* forward kinematics for one frame: world joint positions given world rotations G (rest has no rotation) */
@@ -625,7 +661,9 @@ function writeSkinned(doc, sk, clips) {
   for (const pt of parts) {
     const old = json.meshes[pt.mesh], prims = [];
     for (const p of pt.prims) {
+      const jawAcc = old.primitives[p.k].attributes?._JAW; p.jaw = jawAcc != null && sk.J.jaw ? accessorF(doc, jawAcc) : null;
       const prim = JSON.parse(JSON.stringify(old.primitives[p.k])), { joints, weights } = primWeights(sk, p, G, .04 * sk.H);
+      delete prim.attributes._JAW;
       for (let i = 0; i < weights.length; i += 4) worst = Math.max(worst, Math.abs(1 - (weights[i] + weights[i + 1] + weights[i + 2] + weights[i + 3])));
       verts += p.pos.length / 3;
       prim.attributes.POSITION = acc(Float32Array.from(p.pos), 'VEC3', 5126, { target: 34962, minmax: true });
@@ -783,7 +821,9 @@ export async function rigModel(bytes, { kind = '', title = '', flip = false } = 
   }
   const sk = type === 'humanoid' ? humanSkeleton(doc, P, box, flip) : type === 'flyer' ? flyerSkeleton(P, box, flip) : quadSkeleton(doc, P, box, flip);
   if (sk.refuse) return out({ type, notDone: [{ step: 'Rig it', text: 'Rig it', reason: sk.refuse + ' Nothing was changed.' }] });
-  const clips = sk.kind === 'humanoid' ? humanClips(sk) : sk.kind === 'biped' ? bipedClips(sk) : sk.kind === 'flyer' ? flyerClips(sk) : quadClips(sk);
+  const mouth = sk.kind !== 'humanoid' && addJaw(json, sk);
+  let clips = sk.kind === 'humanoid' ? humanClips(sk) : sk.kind === 'biped' ? bipedClips(sk) : sk.kind === 'flyer' ? flyerClips(sk) : quadClips(sk);
+  if (mouth) clips = mouthClips(sk, clips, mouth);
   const { worst, verts } = writeSkinned(doc, sk, clips);
   prune(json);
   json.asset = { ...(json.asset || {}), version: '2.0' };
