@@ -7,7 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { buildCatalog, filterAnimals, partOf, PARTS, FACE_CLIP, RIGS, fixNote, versionOf } from './animals-core.mjs?v=20261129a';
+import { buildCatalog, filterAnimals, partOf, PARTS, FACE_CLIP, RIGS, fixNote, versionOf } from './animals-core.mjs?v=20261129b';
 window.__mfStep = 'imports loaded';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 
@@ -436,8 +436,7 @@ async function start() {
   const roster = registry ? null : await getJSON('/animals/roster.json');
   const removed = await fetch('/api/removed', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).catch(() => null);
   const gone = new Set(Object.keys(removed?.removed || removed || {}));
-  const lib = { ...library, models: (library.models || []).filter(m => !gone.has(m.id)) };
-  CAT = buildCatalog({ registry, roster, library: lib, archive: archive || { models: [] } });
+  CAT = buildCatalog({ registry, roster, library, archive: archive || { models: [] }, removed: gone });
   $('fgroup').innerHTML = '<option value="">All groups</option>' + CAT.groups.map(g => `<option value="${esc(g.id)}">${esc(g.label)}</option>`).join('');
   const rigs = [...new Set(CAT.animals.map(a => a.rig).filter(Boolean))];
   $('frig').innerHTML = '<option value="">All body types</option>' + rigs.map(r => `<option value="${esc(r)}">${esc(RIGS[r] || r)}</option>`).join('');
