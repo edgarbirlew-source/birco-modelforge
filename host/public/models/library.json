@@ -3907,7 +3907,7 @@
   },
   {
    "id": "exo_c8_v4",
-   "title": "Mid-Engine V8 Coupe (C8-style) v4 photo candidate",
+   "title": "American Mid-Engine GT (C8-style) v4 photo candidate",
    "date": "2026-11-29",
    "glb": "data/exo_c8_v4_game.glb",
    "sha256": "9097535117de6f5acc04034aa8219c4bda7dff255a42c9f9698d867148c8178a",
@@ -3921,6 +3921,10 @@
     [
      "Game export triangle count 185,347 (limit 200,000)",
      true
+    ],
+    [
+     "Game copy: this export is the game-ready copy candidate; not in the game until the release review passes and Edgar approves",
+     null
     ],
     [
      "Size from published specs (R1)",
@@ -4048,6 +4052,10 @@
      true
     ],
     [
+     "Game copy: this export is the game-ready copy candidate; not in the game until the release review passes and Edgar approves",
+     null
+    ],
+    [
      "Size from published specs (R1)",
      true
     ],
@@ -4128,6 +4136,10 @@
     [
      "Game export triangle count 184,307 (limit 200,000)",
      true
+    ],
+    [
+     "Game copy: this export is the game-ready copy candidate; not in the game until the release review passes and Edgar approves",
+     null
     ],
     [
      "Size from published specs (R1)",
