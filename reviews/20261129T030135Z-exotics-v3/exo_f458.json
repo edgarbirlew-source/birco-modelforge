@@ -1,0 +1,102 @@
+{
+ "id": "exo_f458",
+ "title": "Italian V8 Berlinetta (458-style) v3",
+ "at": "2026-11-29T03:02:40.012Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A clean, glossy red mid-engine supercar with sound proportions and wheel fitment, but its bulbous nose, small slit headlights, jagged grille, round single tail lamps and big black rear slab read more as a generic 80s/90s exotic than a 458-style berlinetta.",
+   "problems": [
+    {
+     "part": "Front grille mesh",
+     "problem": "The lower grille shows a sawtooth/zig-zag pattern that reads as jagged teeth or a crumpled panel, not the egg-crate mesh the v3 brief asks for. It is very visible in the front and 3/4 views.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear diffuser / underbody",
+     "problem": "Dark diffuser fins and underbody pieces hang below and behind the rear bumper. They show clearly in the rear 3/4 and side views (black slats under the tail), so the diffuser is not tucked under the tail as v3 intended and looks loose.",
+     "severity": "major"
+    },
+    {
+     "part": "Headlights",
+     "problem": "The headlights are small slashes set inboard on the hood surface with separate vertical lamps below. A 458 has long swept headlights sitting at the fender tops, so the front face loses the intended identity.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear fascia",
+     "problem": "A large flat black rectangular panel takes up most of the rear, with single round lamps and three exhaust tips in a triangle. It looks blocky and dated rather than like a 458 diffuser and lamp layout.",
+     "severity": "minor"
+    },
+    {
+     "part": "Mirrors",
+     "problem": "The mirror heads are orange-red blocks that read like marker lamps from the front. From the rear they show white/clear faces, so they look unfinished.",
+     "severity": "minor"
+    },
+    {
+     "part": "Nose / hood surface",
+     "problem": "The nose is rounded and bulbous, with faint uneven shading and creases across the hood. It lacks the crisp, low, pointed 458 front.",
+     "severity": "minor"
+    },
+    {
+     "part": "Engine cover",
+     "problem": "The two louvred vents and the raised rectangular panel on the rear deck look boxy and stuck on rather than blended into the body.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear spoiler",
+     "problem": "No visible rear lip or spoiler, although the brief lists a wing or spoiler as a separate part.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The body is clean and the wheels sit well in their arches with dark tubs, so the base model is solid. The front grille pattern looks like jagged teeth, the diffuser pieces still hang visibly below the tail, and the slit headlights and blocky rear stop it reading as a 458. Fix the grille mesh, tuck the diffuser fully under the tail and rework the headlights and rear fascia before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Mid-engine sports car loosely inspired by a Ferrari 458 Italia, but with crude detailing and boxy lower styling.",
+   "problems": [
+    {
+     "part": "Front lower grille",
+     "problem": "The vertical slats inside the central intake are lumpy, warped, and unevenly modeled rather than clean and uniform.",
+     "severity": "major"
+    },
+    {
+     "part": "Side mirrors",
+     "problem": "Mirrors are undersized, primitive blocky rectangles mounted on thin flat stalks, appearing placeholder and unfinished.",
+     "severity": "major"
+    },
+    {
+     "part": "Door / Side flanks",
+     "problem": "Pronounced surface waviness and pinching along the doors and rear fenders, accompanied by a crude, unrefined rectangular side scoop.",
+     "severity": "major"
+    },
+    {
+     "part": "Headlights",
+     "problem": "Light clusters are sharply faceted, flat angular cutouts lacking realistic lenses or depth.",
+     "severity": "minor"
+    },
+    {
+     "part": "Engine cover and rear deck",
+     "problem": "The raised black intake scoops on the rear deck and flat rear glass treatment look heavy, unblended, and low-detail.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While the basic mid-engine sports car silhouette and wheel placement are acceptable, the model suffers from distorted front grille geometry, tiny placeholder-quality side mirrors, and noticeable surface pinching along the body sides that prevent it from being release-ready."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429 credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "exo_f458_v3_thumb.jpg",
+  "exo_f458_v3_views.jpg"
+ ]
+}

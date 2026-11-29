@@ -1,0 +1,102 @@
+{
+ "id": "exo_c8",
+ "title": "American Mid-Engine GT (C8-style) v3",
+ "at": "2026-11-29T03:01:57.383Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A clean, glossy red mid-engine supercar with a big door-to-quarter intake. It reads more like a soft 90s Testarossa/Pontiac-style wedge than a sharp, creased C8 Corvette.",
+   "problems": [
+    {
+     "part": "Diffuser / rear underbody",
+     "problem": "The 'tucked' diffuser still shows as dark slatted plates hanging below and behind the rear bumper. They are clearly visible as loose-looking fins in the rear 3/4 view and as a low dark slab poking out behind the rear wheel in the side view, nearly at ground level.",
+     "severity": "major"
+    },
+    {
+     "part": "Roof / cabin top (top view)",
+     "problem": "A rounded, blobby dark-red mound sits over the left half of the cabin in the top view. It breaks the roof symmetry and looks like a stray or malformed mesh.",
+     "severity": "major"
+    },
+    {
+     "part": "Mirrors",
+     "problem": "The mirrors are small orange-red boxes on thin stalks planted on the front fender tops, well ahead of the A-pillars. In the front and thumbnail views they look tacked on or floating rather than attached to the door or pillar.",
+     "severity": "minor"
+    },
+    {
+     "part": "Roof edge trim",
+     "problem": "A thin silver strip runs along the roof edge and overhangs past the rear deck in the side view, looking like a separate loose sliver.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear deck / rear glass",
+     "problem": "In the straight rear view the roof and engine cover read as two separate shapes with background showing between them. Either the rear glass or buttress is see-through, or there is a gap that should be closed.",
+     "severity": "minor"
+    },
+    {
+     "part": "Overall body styling",
+     "problem": "The surfaces are soft and rounded, with a long flat roof, a rounded nose and chevron tail lamps. The sharp creases, angular lamps and stacked quad-exhaust character of a C8 are largely missing, so the car does not strongly read as the intended Corvette look-alike.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front lower intakes / grille",
+     "problem": "The egg-crate mesh reads as a flat dark band with small teeth rather than real depth, which looks slightly unfinished up close.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The paint, wheels, wheel-arch fit and big side intake are good, and the car is close. Before release, fix the diffuser plates hanging below the tail and the odd lump on the roof. Ideally also mount the mirrors properly and sharpen the body to read more like a C8."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A heavily distorted mid-engine sports car loosely referencing a C8 Corvette or modern Ferrari, plagued by severe mesh and styling issues.",
+   "problems": [
+    {
+     "part": "Roof / rear canopy",
+     "problem": "In the rear orthographic render, an entire duplicate roof/canopy panel is floating completely detached in mid-air above the rear deck.",
+     "severity": "major"
+    },
+    {
+     "part": "Side air intakes",
+     "problem": "The mid-engine side air intakes are crude, sharply recessed geometric cutouts with flat dark backing rather than properly sculpted, aerodynamic ducts.",
+     "severity": "major"
+    },
+    {
+     "part": "Headlights",
+     "problem": "The headlight assemblies are bulging, blobby chrome-rimmed pods awkwardly draped over the fender creases, looking melted rather than integrated modern light clusters.",
+     "severity": "major"
+    },
+    {
+     "part": "Front hood and nose",
+     "problem": "The front hood features an odd square panel shutline with two flat rectangular black patches that lack depth, bevels, or modeled ducting.",
+     "severity": "minor"
+    },
+    {
+     "part": "Body surfacing",
+     "problem": "Reflections across the door panels, front fenders, and nose show wavy, uneven topology and pinched surface normals.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear fascia and taillights",
+     "problem": "The rear end is excessively flat and slab-sided, with taillights reduced to basic stacked illuminated strips and an unrefined lower black valence with generic exhaust tips.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Cannot be released. A major hierarchy/export error has left a detached roof piece floating above the car in the rear view. Furthermore, the headlights, side intake recesses, and hood surfacing are crude and miss the sharp, aggressive character of a modern C8-style GT."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "exo_c8_v3_thumb.jpg",
+  "exo_c8_v3_views.jpg"
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "id": "exo_gt90",
+ "title": "Ford GT90 concept (1995) v3",
+ "at": "2026-11-29T03:03:25.376Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A white wedge-shaped mid-engine supercar that clearly reads as the Ford GT90, with its twin hood vents, triangular nose intake, hexagonal wheel arches, louvred engine cover and quad centre exhausts all in place.",
+   "problems": [
+    {
+     "part": "Side intakes behind the doors",
+     "problem": "The dark intake panels sit inside a white frame whose rear edge appears to stand slightly proud of the body side, like a bolted-on plate rather than a recess. It is most visible in the rear three-quarter view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear diffuser fins",
+     "problem": "The fins hang visibly below the rear bumper line, close to the ground, in the rear three-quarter view. They read as loose strips rather than a diffuser tucked under the tail.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail lamps",
+     "problem": "The red lamp strips are very thin and small for the width of the tail, so the rear looks plain and hard to read at racing distance.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear haunch surfaces (top view)",
+     "problem": "There is some slightly uneven, wavy shading over the rear fenders where the surface should be crisp flat New Edge planes.",
+     "severity": "minor"
+    },
+    {
+     "part": "Brake calipers",
+     "problem": "Calipers are barely visible behind the spokes in any view. Consider a coloured or brighter finish so the named part actually shows.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This v3 is a convincing GT90. The v2 issues look fixed: the body covers the wheels, the arches clear the tyres, the wheel wells are dark and the grille has a mesh. The wheels sit properly in their arches and on the ground. The few remaining issues are small polish items: the side intake frames, diffuser fins hanging a little low, thin tail lamps and slight waviness on the rear haunches. None of them block release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A heavily distorted and loosely proportioned interpretation of the Ford GT90 concept, lacking its signature New Edge canopy and rear design details.",
+   "problems": [
+    {
+     "part": "side mirrors",
+     "problem": "Severe placement asymmetry: the left mirror is mounted near the A-pillar base, while the right mirror is awkwardly perched on top of the front fender cowl on a vertical stalk.",
+     "severity": "major"
+    },
+    {
+     "part": "exhaust tips and rear fascia",
+     "problem": "The exhaust pipes are arranged in a generic 2x2 square cluster inside a rectangular recess, missing the GT90's signature central quad exhaust configured inside a triangular ceramic heat shield.",
+     "severity": "major"
+    },
+    {
+     "part": "front and rear wheel arches",
+     "problem": "Fender cutouts are jagged and faceted with sharp, unnatural polygon folds and overhangs that do not follow clean wheel radii.",
+     "severity": "major"
+    },
+    {
+     "part": "greenhouse / canopy",
+     "problem": "The GT90 is iconic for its continuous one-piece glass bubble canopy, but here it is broken into conventional flat facets, thick pillars, and separate flat window frames.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear taillights",
+     "problem": "The taillights are simplified into straight horizontal red bars rather than capturing the concept's distinct angular New Edge rear styling.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Not ready for release. The model suffers from severe mesh issues around the wheel openings, mismatched mirror placement, and misses key defining visual traits of the Ford GT90 such as the triangular exhaust cluster and continuous glass dome canopy."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429 credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "exo_gt90_v3_thumb.jpg",
+  "exo_gt90_v3_views.jpg"
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "exo_stratos0",
+ "title": "Lancia Stratos Zero concept (1970) v3",
+ "at": "2026-11-29T03:03:53.568Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A low red mid-engined wedge with a louvred engine deck, strip lamps and a windshield-entry cabin; it reads as a Stratos Zero-inspired concept, but the body is softer and more bulbous than the real knife-edged wedge.",
+   "problems": [
+    {
+     "part": "Wheel-well tubs / fender sides",
+     "problem": "Flat olive-brown patches show on the outer body skin behind and around the front wheels and at the front corners, clearly visible in the thumbnail, the front 3/4 view and as dark wedges in the front view. The new dark wheel-well tub geometry is poking through or z-fighting with the red body shell in",
+     "severity": "major"
+    },
+    {
+     "part": "Overall body form",
+     "problem": "The real Stratos Zero has crisp flat planes and a sharp, knife-like nose. Here the shoulders and fender tops are puffy and rounded, and the nose is blunt and bulbous, especially in the front view, so it loses the defining origami wedge character.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear view / cabin",
+     "problem": "In the straight rear view, bright background shows through a wide band between the roof and the tail deck, so the roof reads as a separate floating wing. Check that this is only see-through glass and not an open gap in the shell.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear lamps",
+     "problem": "The rear uses two plain chrome strips. The real car's distinctive full-width band of small round tail lamps is missing, which makes the tail look generic.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front lamp strips",
+     "problem": "In the top view, the chrome lamp strips wrap around the front corners onto the fender sides, against the v2 brief to keep lamps and trim off the fender sides.",
+     "severity": "minor"
+    },
+    {
+     "part": "Mirrors",
+     "problem": "No mirrors are visible, although they are listed as a separate named part.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Proportions and the main features (louvred deck, strip lamps, windshield entry, tucked diffuser) are in place, and the wheels sit well in their arches. The blocking problem is the dark wheel-tub geometry bleeding through the outer fender skin as olive patches, which must be fixed before release. Sharpening the body planes and nose and adding the real round-lamp tail bar would make it read much more like the actual Stratos Zero."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "1970 Lancia Stratos Zero concept car",
+   "problems": [
+    {
+     "part": "bodywork / fenders",
+     "problem": "Stray guide curves or wireframe edges are floating in mid-air above the front fenders, above the rear deck, and hovering outside the rear fender silhouettes in both side and rear orthographic views.",
+     "severity": "major"
+    },
+    {
+     "part": "cabin / rear bulkhead",
+     "problem": "In the rear orthographic view, there is a massive see-through void beneath the canopy roof revealing the background, showing that the rear cabin wall / engine bulkhead is completely missing or unclosed.",
+     "severity": "major"
+    },
+    {
+     "part": "rear engine louvers",
+     "problem": "In side profile, the engine deck louvers poke jaggedly above the bodyline like a row of saw-teeth instead of sitting recessed or flush with the rear deck surface.",
+     "severity": "major"
+    },
+    {
+     "part": "front wheel arches and wheels",
+     "problem": "Front wheels look undersized for the cavernous wheel openings, leaving unnatural empty voids in front of and behind the tires.",
+     "severity": "minor"
+    },
+    {
+     "part": "front light strips",
+     "problem": "The chrome/lens strip along the nose is lumpy and faceted rather than a crisp, flush continuous light bar.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model captures the extreme wedge profile of the Stratos Zero, but rogue floating construction curves/splines were left visible in the scene, the rear engine louvers poke awkwardly out of the deck in profile, and the cabin lacks a rear bulkhead, creating a glaring hollow see-through gap in the rear view."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429 credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "exo_stratos0_v3_thumb.jpg",
+  "exo_stratos0_v3_views.jpg"
+ ]
+}

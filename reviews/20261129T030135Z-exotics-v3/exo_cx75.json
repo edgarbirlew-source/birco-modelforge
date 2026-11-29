@@ -1,0 +1,102 @@
+{
+ "id": "exo_cx75",
+ "title": "Jaguar C-X75 concept (2010) v3",
+ "at": "2026-11-29T03:03:03.659Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A clean white mid-engine concept supercar with a teardrop cabin and twin engine-cover vents that reads loosely as the C-X75, though the swollen, bulbous nose and blocky lower intakes make it heavier and less sleek than the real car.",
+   "problems": [
+    {
+     "part": "Wheels / tyres vs body width",
+     "problem": "In the front view, tall dark tyre slabs stick out beyond the body sides on both left and right, well outside the fender outline. The body does not cover the wheels, which was a stated v2/v3 goal.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear diffuser / undertray",
+     "problem": "In the rear three-quarter and side views, dark diffuser strakes and an undertray slab hang down below the tail and reach the ground. They read as loose plates rather than being tucked under the tail as v3 intended.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear wheel area (rear view)",
+     "problem": "Small yellow/orange pieces (likely brake calipers) are visible poking out at the extreme sides of the rear view, outside the bodywork.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front bonnet / nose",
+     "problem": "The bonnet is a single swollen dome with a long dark shut line that converges to a point. It reads like a crack, and the nose looks bulbous rather than the C-X75's low, sharp front. The surface also shows slight waviness around the front arches.",
+     "severity": "major"
+    },
+    {
+     "part": "Front lower intakes / grille",
+     "problem": "The egg-crate grille and side intakes render as flat dark boxes with chunky slots. The front lower edge looks blocky and unfinished compared with the smooth bodywork.",
+     "severity": "minor"
+    },
+    {
+     "part": "Mirrors",
+     "problem": "The small white stubs sitting on top of the front fenders near the cowl look like stray posts rather than the C-X75's slim door-mounted mirrors.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side intake behind door",
+     "problem": "The louvred side intake is a hard-edged dark rectangle pasted onto the flank. It does not blend into the sculpted side scallop of the real car.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall silhouette, cabin, rear lamps and engine-cover vents are on track, and the wheels sit properly in their arches from the side. However, the tyres poke out past the body in the front view, and the diffuser and undertray still hang visibly below the tail, which are the exact problems v3 was meant to fix. Tighten the track width or widen the arches, tuck the diffuser up under the tail, and refine the bulbous nose and bonnet shut line before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A heavily distorted kit-car or prototype vaguely inspired by 1960s endurance racers, bearing very little resemblance to the Jaguar C-X75 concept.",
+   "problems": [
+    {
+     "part": "front fascia and grille",
+     "problem": "Completely misses the iconic oval Jaguar grille and sculpted nose of the C-X75, featuring instead an awkward lower mouth with vertical teeth and a flattened front hood.",
+     "severity": "major"
+    },
+    {
+     "part": "front fenders",
+     "problem": "Exaggerated, bulbous pontoon-style fenders rise far too high above the hood and windshield base, completely throwing off the front silhouette.",
+     "severity": "major"
+    },
+    {
+     "part": "greenhouse / roofline",
+     "problem": "The canopy is blocky, flat-sided, and tall with angular A-pillars and mismatched window cutouts rather than the sleek, continuous teardrop canopy of the C-X75.",
+     "severity": "major"
+    },
+    {
+     "part": "side air intakes",
+     "problem": "The organic, flowing turbine intakes of the C-X75 behind the doors are replaced by generic, crude rectangular recessed slots.",
+     "severity": "major"
+    },
+    {
+     "part": "wheel arches and tubs",
+     "problem": "Dark wheel well liners/tubs stick out awkwardly around the arches, creating stepped and disjointed cutouts around the wheels.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear deck and louvers",
+     "problem": "The rear decklid has two harsh rectangular slatted vents and a flat truncated tail rather than the tapered, elegant aero profile of the real concept.",
+     "severity": "major"
+    }
+   ],
+   "summary": "This revision does not capture the flowing, aerodynamic proportions or signature styling cues of the 2010 Jaguar C-X75. The pontoon front fenders, missing signature grille, blocky greenhouse, and crude side intakes require a substantial rebuild."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429 credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "exo_cx75_v3_thumb.jpg",
+  "exo_cx75_v3_views.jpg"
+ ]
+}
