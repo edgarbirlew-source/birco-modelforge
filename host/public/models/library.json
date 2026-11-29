@@ -4249,18 +4249,19 @@
    "category": "vehicles"
   },
   {
-   "id": "gt3rs_v1",
-   "title": "911 GT3 RS (992) v1",
+   "id": "gt3rs_v2",
+   "title": "911 GT3 RS (992) v2",
    "date": "2026-11-29",
-   "glb": "data/gt3rs_v1.glb",
-   "sha256": "d7ad7bcca778884eb2c45e9cd066f1c4d7598ee4a0f745c7da45f8022007b7ed",
-   "thumb": "img/gt3rs_v1_thumb.jpg",
+   "glb": "data/gt3rs_v2.glb",
+   "sha256": "e949eae06366017645e549db85ab9df5981d192fffbb68822c8785874b75ba5d",
+   "thumb": "img/gt3rs_v2_thumb.jpg",
    "photos": [
-    "img/gt3rs_v1_views.jpg",
-    "img/gt3rs_v1_vs_photos.jpg",
-    "img/gt3rs_v1_side_outline.jpg"
+    "img/gt3rs_v2_vs_photos.jpg",
+    "img/gt3rs_v2_before_after.jpg",
+    "img/gt3rs_v2_views.jpg",
+    "img/gt3rs_v2_side_outline.jpg"
    ],
-   "summary": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. Shape from Edgar's two photo sheets (white car and black Manthey car); size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). 911 parts of its own: upright oval headlamps with four-point lights on raised front fenders, front lid set down between them with two radiator exit vents, slatted fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits behind every wheel, swan-neck rear wing with upper flap, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app.",
+   "summary": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. Shape from Edgar's two photo sheets (white car and black Manthey car); size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). 911 parts of its own: upright oval headlamps with four-point lights on raised front fenders, front lid set down between them with two radiator exit vents, slatted fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits behind every wheel, swan-neck rear wing with upper flap, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app. v2 answers the first 3-API release review (Claude 4, Gemini 3, OpenAI 6): the cabin narrows toward the tail like a 911 teardrop instead of a wide box, wider rear hips over the rear wheels, taller front fenders standing above the front lid, bigger rear window, cleaner lower front intakes, full-span wing with slimmer end plates, one continuous rear light bar, 10-spoke centre-lock wheels.",
    "source": "Procedural build recon/exotics/exotic_g1.py --car=gt3rs (data gt3rs() in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); profile traced from Edgar's white side photo (recon/gt3rs/photos/w_side.jpg); game copy --q=0.62 --qbody=0.7. No photo pixels, no textures. Geometry: ours. No logos or badges.",
    "checks": [
     [
@@ -4276,15 +4277,15 @@
      true
     ],
     [
-     "Game copy under 100k triangles (98,665)",
+     "Game copy under 100k triangles (99,166)",
      true
     ],
     [
-     "Owner look review on v1",
+     "Owner look review on v2",
      null
     ],
     [
-     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29)",
+     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29); v1 scored 4/3/6, fix first",
      null
     ],
     [
@@ -4295,7 +4296,7 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/gt3rs_v1_game.glb"
+   "game_glb": "data/gt3rs_v2_game.glb"
   }
  ],
  "categories": [
