@@ -385,6 +385,73 @@ def stratos0():
     return S
 
 
+# ------------------------------------------------------------------ Real car: Porsche 911 GT3 RS (992, 2023), rear-engine coupe
+# Shape from Edgar's two photo sheets (white car and black Manthey car, recon/gt3rs/); size from Porsche's data sheet
+# (recon/gt3rs/SPECS.md). No badges, no GT3 RS lettering, no crest.
+GUARDS_RED = (196, 16, 22)
+WHITE_911 = (236, 236, 234)
+
+
+def gt3rs():
+    tf, tr = tyre(275, 35, 20), tyre(335, 30, 21)
+    S = axle(4.572, 1.014, 2.457, 1.630, 1.582, tf, tr)        # nose +2.286 / tail -2.286; axles +1.272 / -1.185
+    S.update(
+        name='rear_engine_gt_rs', label='911 GT3 RS (992)',
+        rim_d=21 * IN, arch_front=0.395, arch_rear=0.410, arch_sides=96, arch_sy=1.0,
+        # centre top: low nose, front lid between raised fenders, cowl, cabin belt, fastback deck, short tail lip (side photo trace)
+        ZT=[(2.30, 0.40), (2.286, 0.453), (2.27, 0.460), (2.17, 0.470), (2.00, 0.500), (1.84, 0.530), (1.65, 0.640), (1.49, 0.670),
+            (1.30, 0.705), (1.00, 0.800), (0.80, 0.850), (0.30, 0.890), (-0.30, 0.910), (-0.90, 0.950), (-1.40, 1.000),
+            (-1.62, 0.935), (-1.815, 0.888), (-2.00, 0.876), (-2.12, 0.878), (-2.18, 0.862), (-2.225, 0.825), (-2.258, 0.760), (-2.280, 0.680), (-2.292, 0.573),
+            (-2.30, 0.45)],
+        ZB=[(2.30, 0.26), (2.28, 0.19), (2.24, 0.148), (2.144, 0.131), (1.654, 0.140), (0.226, 0.129), (-0.684, 0.134), (-1.678, 0.148),
+            (-2.116, 0.179), (-2.253, 0.274), (-2.30, 0.38)],
+        HW=[(2.30, 0.68), (2.25, 0.80), (2.15, 0.875), (2.00, 0.920), (1.70, 0.945), (1.30, 0.950), (0.90, 0.925), (0.30, 0.905),
+            (-0.30, 0.915), (-0.80, 0.945), (-1.20, 0.950), (-1.60, 0.948), (-2.00, 0.930), (-2.20, 0.912), (-2.30, 0.880)],
+        # the 911's front fenders stand above the front lid, headlamps on their noses; small haunch over the rear wheels
+        FB=[(2.30, 0.0), (2.24, 0.050), (2.17, 0.080), (2.00, 0.110), (1.84, 0.160), (1.65, 0.185), (1.49, 0.180), (1.30, 0.160), (1.00, 0.085), (0.80, 0.020), (0.72, 0.0),
+            (-0.70, 0.0), (-1.00, 0.020), (-1.30, 0.050), (-1.60, 0.060), (-1.90, 0.045), (-2.15, 0.020), (-2.30, 0.0)],      # rear hips
+        UC=[(2.4, 0.72), (1.9, 0.80), (1.5, 0.86), (0.9, 0.86), (-2.4, 0.86)],
+        # greenhouse: raked windshield, roof peak over the B-pillar, long fastback over the engine
+        HC=[(1.20, 0.0), (0.80, 0.0), (0.76, 0.006), (0.60, 0.085), (0.45, 0.150), (0.30, 0.230), (0.16, 0.322), (0.00, 0.357), (-0.18, 0.379),
+            (-0.41, 0.360), (-0.68, 0.294), (-0.91, 0.214), (-1.14, 0.116), (-1.30, 0.045), (-1.38, 0.008), (-1.40, 0.0), (-2.4, 0.0)],
+        gh_inset=0.17, tumble=0.26, roof_full=0.379,
+        NT=4.2, NB=3.4, ZC=0.40, fb_sig=0.22,
+        door=(0.70, -0.55), zsill=0.22,
+        rear_glass=(-0.74, -1.28, 0.10), side_glass_rear=-1.02,
+        paint=GUARDS_RED, orange=GULF_ORANGE, metal=0.2,
+        interior=dict(y_seat=-0.10, y_dash=0.48, z_dash=0.84, hw=0.70, y_front=0.62, y_rear=-0.62, x_seat=0.36),
+        front=dict(
+            head_ovals=[dict(x=0.665, z=0.665, rx=0.125, rz=0.095, drl=0.066)],      # upright oval LED lamps, four-point light
+            intakes=[dict(q=[(0.47, 0.15), (0.88, 0.18), (0.86, 0.46), (0.49, 0.43)], depth=0.11, slats=4, name='grille_side')],
+            centre=[dict(q=[(-0.38, 0.15), (0.38, 0.15), (0.36, 0.41), (-0.36, 0.41)], depth=0.11, hbars=1)],
+            # two big radiator exits in the front lid, and the slatted vents on top of each front fender
+            hood_vents=[dict(q=[(0.07, 2.05), (0.38, 2.02), (0.40, 1.74), (0.09, 1.70)], depth=0.07, slats=4),
+                        dict(q=[(0.58, 1.42), (0.80, 1.42), (0.80, 0.98), (0.60, 1.00)], depth=0.05, slats=8)],
+            splitter=dict(w=1.72, z=0.15, zb=0.12)),
+        side=dict(scoops=[dict(q=[(-0.67, 0.57), (-0.73, 0.56), (-0.92, 0.81), (-0.86, 0.83)], depth=0.08, min_dot=0.10),   # rear quarter intake
+                          dict(q=[(0.90, 0.20), (0.74, 0.20), (0.74, 0.48), (0.86, 0.52)], depth=0.10, min_dot=0.10),        # front arch exit
+                          dict(q=[(-1.60, 0.25), (-1.75, 0.26), (-1.78, 0.55), (-1.62, 0.55)], depth=0.10, min_dot=0.10)],   # rear arch exit
+                  skirt=True),
+        rear=dict(
+            lamps=[dict(q=[(0.02, 0.728), (0.84, 0.728), (0.84, 0.778), (0.02, 0.774)], depth=0.025, nu=24, nv=5)],      # full-width light bar
+            grille=dict(q=[(0.88, 0.22), (-0.88, 0.22), (-0.84, 0.52), (0.84, 0.52)], depth=0.10, bars=5),
+            exhausts=[dict(x=0.065, z=0.30, r=0.048, dy=0.10)],
+            diffuser=dict(w=1.60, fins=6, gap=0.20),
+            louvres=dict(y0=-1.62, y1=-1.96, xin=0.32, hx=0.46, n=9, w=0.028)),
+        wing=dict(kind='swan', y=-2.05, z=1.238, chord=0.38, span=1.52, aoa=0.10, post_x=0.30, mat='mech_carbon'),
+        ducktail=dict(y0=-2.02, y1=-2.20, hx=0.80, h=0.025),
+        front_lid=dict(yn=2.12, hx=0.52),
+        engine_lid=dict(y0=-1.42, y1=-2.10, hx=0.58),
+        mirror=dict(back=0.12, reach=0.06, drop=0.04, size=(0.17, 0.07, 0.085)),
+        wheel=dict(spokes=5, style='twin', mat='wheel_gunmetal', centre_lock=True, twist=0.0),
+        caliper=(230, 190, 30),                                       # yellow ceramic brake calipers
+        livery_gulf=dict(hw=0.13, segs=[(2.20, 0.75), (-0.30, -1.30), (-1.70, -2.20)]),
+        game_lod=(0.62, 0.70),
+        sources='recon/gt3rs/SPECS.md',
+    )
+    return S
+
+
 # ------------------------------------------------------------------ Lamborghini Huracan STO (2021), the CCC Supercar (Edgar 2026-11-29)
 VERDE_SCANDAL = (96, 186, 40)
 BLU_LE_MANS = (24, 74, 190)        # the CCC Supercar's own blue (the original game car)
@@ -542,10 +609,11 @@ def gdf_supercar():
 # published length, width, height (m) used to size reference meshes (fitprof.py); sources in SPECS.md
 PUBLISHED = dict(c8=(4.630, 1.934, 1.234), f40=(4.358, 1.970, 1.124), f458=(4.527, 1.937, 1.213), cx75=(4.647, 2.020, 1.204),
                  gt90=(4.470, 1.963, 1.140), c2=(4.453, 1.768, 1.260), stratos0=(3.581, 1.727, 0.846),
-                 sto=(4.549, 1.945, 1.220), gdf_supercar=(4.549, 1.945, 1.220))
+                 sto=(4.549, 1.945, 1.220), gdf_supercar=(4.549, 1.945, 1.220),
+                 gt3rs=(4.572, 1.900, 1.322))
 
 
-CARS = dict(c8=c8, f40=f40, f458=f458, cx75=cx75, gt90=gt90, c2=c2, stratos0=stratos0, sto=sto, gdf_supercar=gdf_supercar)
+CARS = dict(c8=c8, f40=f40, f458=f458, cx75=cx75, gt90=gt90, c2=c2, stratos0=stratos0, sto=sto, gdf_supercar=gdf_supercar, gt3rs=gt3rs)
 
 
 def get(name):
