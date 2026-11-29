@@ -1,0 +1,77 @@
+{
+ "id": "ccc_widebody",
+ "title": "Widebody Pony",
+ "at": "2026-11-29T01:41:35.549Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A dark gunmetal widebody modern muscle coupe with a hood scoop, mesh grille, LED brow lamps, flared arches and a slatted rear diffuser; it matches the intended Widebody Pony well and shows no clear sign of the issues the polish passes targeted.",
+   "problems": [
+    {
+     "part": "Paint / overall colour",
+     "problem": "Single flat gunmetal grey with near-black wheels and trim reads muted and low-contrast for a colourful arcade racer; body detail is lost at distance.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wheels",
+     "problem": "Rims and tyres are nearly the same black, so the spoke design barely reads in the side and three-quarter views.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear deck / rear glass (top view)",
+     "problem": "The rear glass and deck read as one large flat dark rectangle from above, with little separation between the glass, C pillars and decklid.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail lamps",
+     "problem": "The red tail lenses are small clusters at the outer corners only, and the see-through LED lens effect is hard to make out in the rear view.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The body is clean in these renders: no floating pieces, holes, overlaps or misaligned window trim are visible, the wheels sit centred in the arches, and the pillars, door shut lines, louvre and ducktail look tidy. The remaining notes are styling ones: a dull monotone colour, wheels that are hard to read, and a rear deck that lacks definition from above. It is fine to ship, but a brighter livery would suit the game better."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Modern widebody American muscle car coupe",
+   "problems": [
+    {
+     "part": "Front lower bumper corners and intake vents",
+     "problem": "Severe mesh pinching, crumpled topology, and warped shading artifacts around the lower chin, front corners, and outer vent openings",
+     "severity": "major"
+    },
+    {
+     "part": "Wheels / rims",
+     "problem": "In direct side profile, the wheels render as completely flat, unshaded black discs, losing all rim depth and spoke definition",
+     "severity": "minor"
+    },
+    {
+     "part": "Front fender vent transition",
+     "problem": "The transition where the front flare merges into the vertical side vent and rocker panel appears sharp, jagged, and awkwardly resolved",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear window frame",
+     "problem": "The rear window sits deeply recessed within an abrupt, boxy tray rather than having a smoothly integrated windshield flush or bevel",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While the overall silhouette, separated pillars, and clean ducktail edge are improvements, the model cannot be approved due to noticeable topology pinching and warped surface reflections across the lower front bumper and outer intake vents. Cleaning up the front bumper mesh flow and giving the wheel materials proper response under direct lighting will make this model track-ready."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_widebody_mf6.jpg",
+  "ccc_widebody_mf6_views.jpg"
+ ]
+}

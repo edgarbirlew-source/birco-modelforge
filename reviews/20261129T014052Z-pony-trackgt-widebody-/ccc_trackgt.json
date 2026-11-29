@@ -1,0 +1,87 @@
+{
+ "id": "ccc_trackgt",
+ "title": "Track Pony GT",
+ "at": "2026-11-29T01:41:17.141Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A widebody muscle-car track build with a tall rear wing, hood vents and fender louvres; it reads clearly as the Track Pony GT, but the top view shows see-through and missing surfaces.",
+   "problems": [
+    {
+     "part": "Roof / cabin (top view)",
+     "problem": "From directly above, the roof between the rear deck and windshield looks open or transparent: the dark cabin floor and seat shapes show through instead of a painted roof panel with glass.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear wing (top view)",
+     "problem": "The wing blade spanning the deck is not visible from above; only the two upright mounts show. This points to a single-sided or flipped-normal blade that vanishes from some angles.",
+     "severity": "major"
+    },
+    {
+     "part": "Windshield (top view)",
+     "problem": "The windshield shows a speckled, crackled noise pattern from above instead of clean glass. This looks like overlapping glass and trim surfaces fighting, or a leftover decimation artefact.",
+     "severity": "major"
+    },
+    {
+     "part": "Wheels",
+     "problem": "Rims and tyres are almost the same crushed black. In the side view the wheels read as flat black discs with no visible spoke or tyre separation, which goes against the brief's 'blacks lifted' note.",
+     "severity": "minor"
+    },
+    {
+     "part": "Body colour",
+     "problem": "The overall dark gunmetal paint is muddy and low-contrast for a colourful arcade racer. The body lines and vents get lost at gameplay distance.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing uprights",
+     "problem": "The uprights are very thin and tall for the blade. The wing looks spindly and could shimmer or alias in game.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "From the three-quarter and side angles the car looks solid: crisp shoulder lines, a clean front fascia, well-placed louvres, and wheels sitting properly in the arches. The top view gives it away, though: the roof appears see-through to the cabin, the wing blade disappears, and the windshield shows speckled artefacts. Fix those surfaces and lift the wheel blacks before it goes in."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A heavily modified modern muscle car / track-spec pony car with a widebody kit, front splitter, hood vents, and a high rear GT wing.",
+   "problems": [
+    {
+     "part": "door panel",
+     "problem": "The outer door skin has a mismatched flat matte material or broken normals/specular shading, creating an unsightly rectangular patch that fails to match the gloss metallic reflections of the adjacent body panels.",
+     "severity": "major"
+    },
+    {
+     "part": "rear spoiler struts",
+     "problem": "The upright mounting struts for the rear wing appear fragile and awkwardly perched at the extreme trailing edge of the rear deck lid.",
+     "severity": "minor"
+    },
+    {
+     "part": "wheels and brakes",
+     "problem": "The wheels are completely pitch black with flat, featureless 5-spoke geometry and no visible brake calipers or rotors behind the wide open spokes.",
+     "severity": "minor"
+    },
+    {
+     "part": "door shut line",
+     "problem": "The trailing shut line of the door is barely defined and fades out completely toward the bottom rocker.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The car has great proportions and an aggressive stance, but the door skin suffers from a major shading/material assignment defect that leaves a conspicuous flat grey box across the side profile."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_trackgt_mf6.jpg",
+  "ccc_trackgt_mf6_views.jpg"
+ ]
+}
