@@ -578,27 +578,28 @@ function addJaw(json, sk) {
   if (!m || !hasW || !sk.J.head || !Array.isArray(m.hinge)) return null;
   sk.J.jaw = m.hinge.map(Number); sk.J._jawtip = (m.tip || sk.J._nose || sk.J.head).map(Number);
   sk.bones.push('jaw'); sk.parent.jaw = 'head'; sk.seg.jaw = ['jaw', '_jawtip'];
-  sk.notes.push('Mouth: the jaw opens (Eat, Browse, Roar, and a little with each breath in Idle).');
+  sk.notes.push('Mouth: the jaw opens (Eat, Browse, Roar, a pant in Run); shut at rest.');
   return { gape: +m.gape_deg || 28 };
 }
 function mouthClips(sk, clips, mouth) {
   const Lt = sk.fr.L, U = sk.fr.U, g = mouth.gape, out = {};
   const headRot = G => G.head || G.neck || G.chest || G.hips || Q0;
   const jaw = (G, deg) => { G.jaw = qmul(headRot(G), qaa(Lt, deg)); };   // + opens (the front of the jaw drops)
-  const extra = { Idle: t => 1 + 1.5 * (.5 + .5 * Math.sin(2 * Math.PI * t)), Walk: () => 1.5, Run: t => 6 + 2 * Math.sin(4 * Math.PI * t) };
-  for (const [name, [dur, fn]] of Object.entries(clips)) out[name] = [dur, t => { const r = fn(t); jaw(r.G, extra[name] ? extra[name](t) : 1); return r; }];
+  // shut at rest (animals breathe through the nose; an open crack shows the inside of the mouth), a pant when running
+  const extra = { Run: t => 3 + 1.5 * Math.sin(4 * Math.PI * t) };
+  for (const [name, [dur, fn]] of Object.entries(clips)) out[name] = [dur, t => { const r = fn(t); jaw(r.G, extra[name] ? extra[name](t) : 0); return r; }];
   const ease = x => x * x * (3 - 2 * x), hold = (t, a, b, c, d) => t < a ? 0 : t < b ? ease((t - a) / (b - a)) : t < c ? 1 : t < d ? 1 - ease((t - c) / (d - c)) : 0;
   const base = clips.Idle[1];
   // Eat: head down to the ground, a few bites and chews, back up
   out.Eat = [5, t => { const r = base(0), G = r.G, k = hold(t, .05, .3, .75, .95), chew = Math.max(0, Math.sin(2 * Math.PI * 6 * t));
-    G.neck = qmul(G.chest || G.hips || Q0, qaa(Lt, 38 * k)); G.head = qmul(G.neck, qaa(Lt, 22 * k)); jaw(G, 2 + k * (.15 + .55 * chew) * g); return r; }];
+    G.neck = qmul(G.chest || G.hips || Q0, qaa(Lt, 38 * k)); G.head = qmul(G.neck, qaa(Lt, 22 * k)); jaw(G, k * (.15 + .55 * chew) * g); return r; }];
   // Browse: neck up, reach into the treetops, bite and pull back, chew with the head up
   out.Browse = [6, t => { const r = base(0), G = r.G, k = hold(t, .05, .3, .8, .97), pull = hold(t, .42, .48, .5, .6);
     const bite = t > .3 && t < .45 ? Math.sin(Math.PI * (t - .3) / .15) : 0, chew = t > .55 && t < .8 ? Math.max(0, Math.sin(2 * Math.PI * 5 * (t - .55) / .25)) : 0;
-    G.neck = qmul(G.chest || G.hips || Q0, qaa(Lt, -44 * k + 8 * pull)); G.head = qmul(G.neck, qaa(Lt, 30 * k - 6 * pull)); jaw(G, 2 + (bite * .9 + chew * .35) * g); return r; }];
+    G.neck = qmul(G.chest || G.hips || Q0, qaa(Lt, -44 * k + 8 * pull)); G.head = qmul(G.neck, qaa(Lt, 30 * k - 6 * pull)); jaw(G, (bite * .9 + chew * .35) * g); return r; }];
   // Roar: head up and forward, mouth wide, a shake, then close
   out.Roar = [3, t => { const r = base(0), G = r.G, k = hold(t, .05, .25, .7, .9), shake = 6 * k * Math.sin(2 * Math.PI * 7 * t);
-    G.neck = qmul(G.chest || G.hips || Q0, qmul(qaa(U, shake * .5), qaa(Lt, -12 * k))); G.head = qmul(G.neck, qmul(qaa(U, shake * .5), qaa(Lt, -14 * k))); jaw(G, 2 + k * 1.25 * g); return r; }];
+    G.neck = qmul(G.chest || G.hips || Q0, qmul(qaa(U, shake * .5), qaa(Lt, -12 * k))); G.head = qmul(G.neck, qmul(qaa(U, shake * .5), qaa(Lt, -14 * k))); jaw(G, k * 1.25 * g); return r; }];
   return out;
 }
 
@@ -687,11 +688,15 @@ function writeSkinned(doc, sk, clips) {
   for (const [name, [dur, fn]] of Object.entries(clips)) {
     const nf = Math.round(dur * FPS), T = Float32Array.from({ length: nf + 1 }, (_, k) => k / FPS), frames = [];
     for (let k = 0; k <= nf; k++) frames.push(frameOut(sk, fn, (k % nf) / nf));
-    const input = acc(T, 'SCALAR', 5126, { minmax: true }), samplers = [], channels = [];
+    const input = acc(T, 'SCALAR', 5126, { minmax: true }), samplers = [], channels = []; let hold2 = null;
     for (const b of sk.bones) {
       const Q = new Float32Array((nf + 1) * 4); let moved = false;
       frames.forEach((f, k) => { let q = f.L[b]; if (k && dot4(q, Q.subarray((k - 1) * 4, k * 4)) < 0) q = q.map(x => -x); Q.set(q, k * 4); if (Math.abs(q[3]) < .99999) moved = true; });
-      if (!moved) continue;
+      // a bone this clip leaves still gets a two-key hold, so a player switching clips puts it back (Edgar 2026-11-29: a
+      // jaw left open by Roar stayed open in Idle)
+      if (!moved) { hold2 = hold2 || acc(Float32Array.from([0, dur]), 'SCALAR', 5126, { minmax: true });
+        samplers.push({ input: hold2, output: acc(Float32Array.from([...Q.subarray(0, 4), ...Q.subarray(0, 4)]), 'VEC4'), interpolation: 'LINEAR' });
+        channels.push({ sampler: samplers.length - 1, target: { node: nodeOf[b], path: 'rotation' } }); continue; }
       samplers.push({ input, output: acc(Q, 'VEC4'), interpolation: 'LINEAR' }); channels.push({ sampler: samplers.length - 1, target: { node: nodeOf[b], path: 'rotation' } });
     }
     const Tr = new Float32Array((nf + 1) * 3); frames.forEach((f, k) => Tr.set(add(restT(rootB), f.off), k * 3));

@@ -392,6 +392,9 @@ if GAME:   # game file: the wheel-arch roofs (paint faces facing down) in the bl
             p0, p1, p2 = _V[f[0]], _V[f[1]], _V[f[2]]; n = np.cross(p1 - p0, p2 - p0); ln = np.linalg.norm(n)
             if ln > 0 and abs(n[2] / ln) > 0.25 and any(abs(_V[list(f), 1].mean() - yc) < RA + 0.02 for (_, yc, _) in (WF, WR)) and _V[list(f), 2].mean() < float(np.mean([DECK(_V[i][1]) for i in f])) - 0.05: HMI[k] = 2
             elif ln > 0 and abs(n[1] / ln) > 0.6 and _V[list(f), 1].mean() < YS + 0.35: HMI[k] = 1   # transom in the yellow livery: the game's rear weapon bracket and the tail lamps sit on it
+        if HMI[k] != 2:   # any hull face inside a wheel tunnel (the yellow lower hull showed through the black liners, release review 2026-11-29)
+            c = _V[list(f)].mean(0)
+            if any(math.hypot(c[1] - yc, c[2] - cz) < RA + 0.012 and c[2] > cz - 0.02 for (_, yc, cz) in (WF, WR)): HMI[k] = 2
 o = obj('hull', HV, HF, ['paint_body', 'paint_livery_yellow', 'mech_liner_black'], mi=HMI, parent=NODES['body'], sharp=28)
 bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(o.data); bm.free()
 o = obj('prop_screw', *pr_, ['mech_bronze'], parent=root, sharp=40); o.location = (0, YS - 0.04, 0.36)

@@ -97,6 +97,27 @@ def x_front():
         if hb: bars += slats(fc, d, hb, 0.045, r=0.006, horiz=True, lo=0.2, hi=0.8)
         bars += slats(fc, d, vb, 0.045, r=0.004)
         if bars: out.setdefault('grille_bars', []).append(merge(*bars))
+    for HO in F_.get('head_ovals', []):                  # 911-style upright oval headlamps on the fender noses, four-point light inside
+        for s in (1, -1):
+            cx, cz, rx, rz = s * HO['x'], HO['z'], HO['rx'], HO['rz']
+            def fo(u, v, cx=cx, cz=cz, rx=rx, rz=rz):
+                du, dv = (u - cx) / rx, (v - cz) / rz; k_ = math.hypot(du, dv)
+                if k_ > 1: u, v = cx + (u - cx) / k_, cz + (v - cz) / k_
+                return (u, 6.0, v)
+            us = np.linspace(cx - rx, cx + rx, int(12 * Q) + 7); vs = np.linspace(cz - rz, cz + rz, int(10 * Q) + 7)
+            if s < 0: us = us[::-1]
+            CUTTERS.append(recess('lamp_head_pocket', 'lamp_head_bezel', fo, us, vs, d, 0.05, fd, out, min_dot=0.05, shape='oval', lip=0.0045))
+            p, n = hit((cx, 6.0, cz), d)
+            if p is None: continue
+            kit_at(LK.round_lamp(rx * 0.92, depth=0.05, q=Q), p, n, out, sink=0.024,
+                   rename={'lamp_drive_housing': 'lamp_head_bucket', 'lamp_drive_rim': 'lamp_head_bezel', 'lamp_drive_reflector': 'lamp_head_reflector',
+                           'lamp_drive_bulb': 'lamp_head_bulb', 'lamp_drive': 'lamp_head'})
+            e1 = np.array([1.0, 0, 0]) - n * n[0]; e1 /= np.linalg.norm(e1); e2 = np.cross(n, e1)
+            r0 = HO.get('drl', 0.05)
+            for a in (0.25, 0.75, 1.25, 1.75):
+                t = np.cos(a * math.pi) * e1 + np.sin(a * math.pi) * e2
+                c0 = p - n * 0.014 + t * r0 * 0.55; c1 = p - n * 0.014 + t * r0
+                out.setdefault('lamp_head_bulb', []).append(tube(np.array([c0, c1]), 0.0055, 6))
     for (x, z, R) in F_.get('round_lamps', []):          # small round lamps (fog / park) in their own pockets
         for s in (1, -1): lamp_pocket(s * x, z, R, False, 'turn', out, lens_name='lamp_turn')
     for V in F_.get('hood_vents', []):
@@ -236,12 +257,31 @@ def x_wing():
     rings = [np.c_[np.full(len(prof), x), yw + prof[:, 0], zt + prof[:, 1]] for x in np.linspace(-span / 2, span / 2, 8)]
     parts.append(loft(rings, cap0=True, cap1=True))
     kind = W_.get('kind', 'posts')
+    if kind == 'swan':               # upper flap element (the drag-reduction flap) over the trailing edge
+        fc = chord * 0.45; pr2 = np.c_[fc / 2 * np.cos(a), th * 0.8 / 2 * np.sin(a) * (1 + 0.6 * np.cos(a))]
+        a2 = aoa + 0.35
+        pr2 = pr2 @ np.array([[math.cos(a2), -math.sin(a2)], [math.sin(a2), math.cos(a2)]]).T
+        y2, z2 = yw - chord * 0.55, zt + 0.045
+        rings2 = [np.c_[np.full(len(pr2), x), y2 + pr2[:, 0], z2 + pr2[:, 1]] for x in np.linspace(-span / 2 + 0.01, span / 2 - 0.01, 8)]
+        parts.append(loft(rings2, cap0=True, cap1=True))
     for s in (1, -1):
         if kind == 'plates':            # F40 style: tall end plates that run down into the rear fenders
             p, n = hit((s * (span / 2 - 0.01), yw, 3.0), (0, 0, -1))
             zb = p[2] - 0.02 if p is not None else zt - 0.2
             h = zt + 0.04 - zb
             parts.append(rbox((s * span / 2, yw - 0.01, zb + h / 2), (0.016, chord + 0.08, h), 0.005, 2))
+        elif kind == 'swan':            # 911 GT3 RS style: swan-neck uprights rise from the deck and hang the wing from its top
+            parts.append(rbox((s * span / 2, yw - 0.02, zt - 0.06), (0.012, chord + 0.14, 0.20), 0.004, 2))       # tall end plates
+            px = s * W_.get('post_x', 0.30)
+            p, n = hit((px, yw + 0.30, 3.0), (0, 0, -1))
+            if p is None: continue
+            top = zt + 0.07
+            path = [p - [0, 0, 0.01], p + [0, -0.02, 0.10], (px, yw + 0.20, top - 0.06), (px, yw + 0.08, top), (px, yw - 0.02, top - 0.01),
+                    (px, yw - 0.06, zt + th * 0.3)]
+            for k_ in range(len(path) - 1):
+                a_, b_ = np.asarray(path[k_], float), np.asarray(path[k_ + 1], float)
+                c_ = (a_ + b_) / 2; L_ = float(np.linalg.norm(b_ - a_))
+                parts.append(tube(np.array([a_, b_]), 0.021, 8))
         else:
             parts.append(rbox((s * span / 2, yw, zt - 0.03), (0.012, chord + 0.06, 0.16), 0.004, 2))
             p, n = hit((s * W_.get('post_x', 0.42), yw + 0.10, 3.0), (0, 0, -1))
