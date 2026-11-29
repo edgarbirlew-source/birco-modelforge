@@ -313,7 +313,7 @@ document.getElementById('save').onclick=()=>{const s=readSpec(),o={};for(const k
 const VIEWS={front34:[[4.6,1.6,-4.9],[0,0.5,0]],front34r:[[4.6,1.6,4.9],[0,0.5,0]],side:[[0,0.9,-8],[0,0.5,0]],sider:[[0,0.9,8],[0,0.5,0]],front:[[8,1.0,0],[0,0.5,0]],rear:[[-8,1.2,0],[0,0.5,0]],
   rear34:[[-4.8,1.7,-4.6],[0,0.5,0]],rear34r:[[-4.8,1.7,4.6],[0,0.5,0]],top:[[0.01,9,0],[0,0,0]],
   nose:[[3.6,1.2,-1.6],[1.6,0.45,0]],wheel:[[1.4,0.45,-2.2],[1.2,0.33,-0.74]],roof:[[1.4,2.4,-1.6],[0,0.9,0]],tail:[[-3.4,1.2,-1.4],[-1.8,0.5,0]]};
-function view(v){const p=VIEWS[v];if(!p)return;view.last=v;if(photoAspect)photoCam(null);cam.position.set(...p[0]).multiplyScalar(VK);ctl.target.set(...p[1]).multiplyScalar(VK);ctl.update();}
+function view(v){const p=VIEWS[v];if(!p)return;cam.up.set(0,1,0);view.last=v;if(photoAspect)photoCam(null);cam.position.set(...p[0]).multiplyScalar(VK);ctl.target.set(...p[1]).multiplyScalar(VK);ctl.update();}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
 sel.onchange=e=>{const v=e.target.value;try{history.replaceState(null,'','?model='+encodeURIComponent(v));}catch(_){}load(v).catch(err=>st.textContent='Could not load the model: '+err.message);};
 // ---- lamps (G5): lamp materials carry extras {lamp: head|tail|turn|gauges, glow, strength_on, brake_strength}
@@ -368,4 +368,4 @@ await addLibrary();
 {const q=pickOf(new URLSearchParams(location.search).get('model'));if(q)sel.value=q;}
 load(sel.value).catch(e=>st.textContent='Could not load the model: '+e.message);
 </script>
-<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261123" defer></script><script src="/mf-shell.js?v=20261128" defer></script></body></html>
+<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261129f" defer></script><script src="/mf-shell.js?v=20261128" defer></script></body></html>

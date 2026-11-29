@@ -59,6 +59,7 @@ let envI = 1;
 
 function boxOf(obj) { obj.updateMatrixWorld(true); obj.traverse(o => { if (o.isSkinnedMesh) o.skeleton.update(); }); return new THREE.Box3().setFromObject(obj); }
 function frame(obj) {
+  cam.up.set(0, 1, 0); // free turn may have tipped the camera
   const b = boxOf(obj), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
   const d = Math.max(s.x, s.y, s.z) * 1.7 * Math.max(1, (4 / 3) / cam.aspect);
   ctl.target.copy(c); cam.position.set(c.x + d * .75, c.y + d * .35, c.z + d * .9); cam.near = d / 300; cam.far = d * 40; cam.updateProjectionMatrix();

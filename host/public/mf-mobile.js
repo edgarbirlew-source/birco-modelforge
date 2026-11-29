@@ -11,6 +11,46 @@
     else stage.style.position = 'relative';
     // gentler, predictable touch: one finger turns, two fingers zoom and move
     ctl.rotateSpeed = 0.8; ctl.zoomSpeed = 0.9; ctl.panSpeed = 0.8; ctl.screenSpacePanning = true;
+    // FREE TURN (Edgar 2026-11-29): one finger or the left mouse button grabs the model and turns it any way at once,
+    // over the top and underneath too, like holding it in your hand. No picking X, then Y, then Z. Two fingers, the wheel
+    // and the right mouse button (or Shift/Ctrl + drag) still zoom and move, as before. Only the camera moves; models are never changed.
+    if (!V.axisTurn) freeTurn();
+    function freeTurn() {
+      const el = ctl.domElement; if (!el || ctl.__mfFree) return; ctl.__mfFree = true;
+      ctl.enableRotate = false; // the trackball below replaces the orbit turn (which stops at the top and bottom)
+      const Q = cam.quaternion.constructor, V3 = cam.position.constructor;
+      const qa = new Q(), qb = new Q(), ax = new V3(), up = new V3(), off = new V3();
+      const ptrs = new Map(); let last = null, vel = null, raf = 0;
+      const k = () => 2 * Math.PI * 0.8 / Math.max(200, el.clientHeight); // same feel as the old one-finger turn
+      function turn(dx, dy) {
+        if (!dx && !dy) return;
+        cam.updateMatrixWorld();
+        up.setFromMatrixColumn(cam.matrixWorld, 1).normalize(); ax.setFromMatrixColumn(cam.matrixWorld, 0).normalize();
+        qa.setFromAxisAngle(up, -dx * k()); qb.setFromAxisAngle(ax, -dy * k()); qa.multiply(qb);
+        off.copy(cam.position).sub(ctl.target).applyQuaternion(qa);
+        cam.up.copy(up).applyQuaternion(qa); cam.position.copy(ctl.target).add(off); cam.lookAt(ctl.target);
+        ctl.update(); ctl.dispatchEvent({ type: 'change' });
+      }
+      function glide() { raf = 0; if (!vel || last) return; vel.x *= 0.88; vel.y *= 0.88; if (Math.hypot(vel.x, vel.y) < 0.05) { vel = null; return; } turn(vel.x, vel.y); raf = requestAnimationFrame(glide); }
+      const isTurn = e => e.pointerType === 'touch' || e.pointerType === 'pen' ? ptrs.size === 1 : e.button === 0 && !e.shiftKey && !e.ctrlKey && !e.metaKey;
+      el.addEventListener('pointerdown', e => {
+        ptrs.set(e.pointerId, 1); vel = null;
+        if (ctl.enabled === false || !isTurn(e)) { last = null; return; }
+        last = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() };
+        if (ctl.autoRotate) V.pauseSpin ? V.pauseSpin() : (ctl.autoRotate = false);
+      });
+      el.addEventListener('pointermove', e => {
+        if (!last || e.pointerId !== last.id) return;
+        if (ptrs.size > 1) { last = null; return; } // second finger: zoom and move instead
+        const dx = e.clientX - last.x, dy = e.clientY - last.y, t = performance.now(), dt = Math.max(8, t - last.t);
+        last.x = e.clientX; last.y = e.clientY; last.t = t; vel = { x: dx * 16 / dt, y: dy * 16 / dt };
+        turn(dx, dy);
+      });
+      const end = e => { ptrs.delete(e.pointerId); if (!last || e.pointerId !== last.id) return; if (performance.now() - last.t > 80) vel = null; last = null; if (vel && !raf) raf = requestAnimationFrame(glide); };
+      el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+      // views, Reset and Spin stand the model upright again
+      V.upright = () => { vel = null; cam.up.set(0, 1, 0); ctl.update(); };
+    }
     const bar = document.createElement('div'); bar.className = 'mf-bar';
     const mk = (label, title) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.title = title; b.setAttribute('aria-label', title); bar.appendChild(b); return b; };
     const left = mk('⟲', 'Turn left'), right = mk('⟳', 'Turn right'), spin = mk('Spin', 'Spin the model'), reset = mk('Reset', 'Reset the view'), full = mk('⤢', 'Full screen');
@@ -29,13 +69,13 @@
     let hold = null; const startHold = d => { stopHold(); turnBy(d * 0.26); hold = setInterval(() => turnBy(d * 0.05), 30); };
     const stopHold = () => { clearInterval(hold); hold = null; };
     for (const [b, d] of [[left, 1], [right, -1]]) { b.addEventListener('pointerdown', e => { e.preventDefault(); startHold(d); }); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, stopHold); }
-    spin.onclick = () => { ctl.autoRotate = !ctl.autoRotate; ctl.autoRotateSpeed = 2.5; sync(); };
-    reset.onclick = () => { V.pauseSpin(); V.reset?.(); sync(); };
+    spin.onclick = () => { V.upright?.(); ctl.autoRotate = !ctl.autoRotate; ctl.autoRotateSpeed = 2.5; sync(); };
+    reset.onclick = () => { V.pauseSpin(); V.upright?.(); V.reset?.(); sync(); };
     full.onclick = () => { const kOf = () => Math.max(1, (V.baseAspect || 16 / 9) / cam.aspect), k0 = kOf(); setTimeout(() => { const o = cam.position.clone().sub(ctl.target).multiplyScalar(kOf() / k0); cam.position.copy(ctl.target).add(o); ctl.update(); }, 120); const on = !stage.classList.contains('mf-full'); stage.classList.toggle('mf-full', on); document.body.classList.toggle('mf-lock', on); full.textContent = on ? '✕' : '⤢'; full.title = on ? 'Exit full screen' : 'Full screen'; window.dispatchEvent(new Event('resize')); setTimeout(() => window.dispatchEvent(new Event('resize')), 50); };
-    if (V.modelAxes) { sync(); return; }
+    if (V.noTurnSlider) { sync(); return; }
     // turn slider under the viewer: drag to walk around the model
     const turn = document.createElement('label'); turn.className = 'mf-turn'; turn.innerHTML = '<span>Turn</span><input type="range" min="-180" max="180" step="1" aria-label="Turn the model">';
-    const hint = document.createElement('div'); hint.className = 'mf-hint'; hint.textContent = 'One finger turns the model, two fingers zoom and move. Or use the slider and buttons.';
+    const hint = document.createElement('div'); hint.className = 'mf-hint'; hint.textContent = 'Drag with one finger (or the mouse) to turn the model any way you like. Two fingers zoom and move.';
     stage.after(turn); turn.after(hint);
     slider = turn.querySelector('input');
     slider.addEventListener('input', () => { V.pauseSpin(); const o = cam.position.clone().sub(ctl.target); const now = Math.atan2(o.x, o.z); turnBy(slider.value * Math.PI / 180 - now); });
