@@ -1,0 +1,33 @@
+{
+ "in": "/tmp/claude-0/ph/f40/game5.glb",
+ "out": "f40.glb",
+ "spec": {
+  "objects": "body_shell|trim_black",
+  "bumper": {
+   "z": 0.47,
+   "wrap": 0.45
+  }
+ },
+ "paths": {
+  "bumper0": 646
+ },
+ "cuts": [
+  {
+   "mesh": "body_shell",
+   "faces_before": 55097,
+   "faces_after": 56735,
+   "blades": 1
+  },
+  {
+   "mesh": "trim_black",
+   "faces_before": 54178,
+   "faces_after": 55623,
+   "blades": 1
+  }
+ ],
+ "paint_meshes": [
+  "body_shell",
+  "trim_black"
+ ],
+ "removed_old_lines": []
+}

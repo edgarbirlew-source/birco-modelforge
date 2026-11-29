@@ -1,0 +1,40 @@
+{
+ "in": "/tmp/claude-0/ph/f458/game5.glb",
+ "out": "f458.glb",
+ "spec": {
+  "objects": "body_shell|trim_black",
+  "lid": {
+   "v0": 1.3,
+   "w": 0.48,
+   "z_rear": 0.9,
+   "r": 0.06
+  },
+  "bumper": {
+   "z": 0.6,
+   "wrap": 0.45
+  }
+ },
+ "paths": {
+  "lid": 689,
+  "bumper0": 719
+ },
+ "cuts": [
+  {
+   "mesh": "body_shell",
+   "faces_before": 107958,
+   "faces_after": 112542,
+   "blades": 2
+  },
+  {
+   "mesh": "trim_black",
+   "faces_before": 20919,
+   "faces_after": 21003,
+   "blades": 2
+  }
+ ],
+ "paint_meshes": [
+  "body_shell",
+  "trim_black"
+ ],
+ "removed_old_lines": []
+}

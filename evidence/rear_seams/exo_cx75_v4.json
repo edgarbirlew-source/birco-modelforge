@@ -1,0 +1,33 @@
+{
+ "in": "/home/claude/birco-modelforge/host/public/models/data/exo_cx75_v3_game.glb",
+ "out": "cx75.glb",
+ "spec": {
+  "objects": "body_shell",
+  "bumper": {
+   "z": 0.6,
+   "wrap": 0.45
+  }
+ },
+ "paths": {
+  "bumper0": 635
+ },
+ "cuts": [
+  {
+   "mesh": "body_shell",
+   "faces_before": 54586,
+   "faces_after": 56828,
+   "blades": 1
+  }
+ ],
+ "paint_meshes": [
+  "body_shell"
+ ],
+ "removed_old_lines": [
+  {
+   "mesh": "shut_lines",
+   "faces_before": 5792,
+   "faces_removed": 0,
+   "rule": "v > 1.873"
+  }
+ ]
+}

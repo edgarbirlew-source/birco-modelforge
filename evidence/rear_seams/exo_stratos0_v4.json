@@ -1,0 +1,33 @@
+{
+ "in": "/home/claude/birco-modelforge/host/public/models/data/exo_stratos0_v3_game.glb",
+ "out": "stratos0.glb",
+ "spec": {
+  "objects": "body_shell",
+  "bumper": {
+   "z": 0.535,
+   "wrap": 0.4
+  }
+ },
+ "paths": {
+  "bumper0": 580
+ },
+ "cuts": [
+  {
+   "mesh": "body_shell",
+   "faces_before": 50094,
+   "faces_after": 52058,
+   "blades": 1
+  }
+ ],
+ "paint_meshes": [
+  "body_shell"
+ ],
+ "removed_old_lines": [
+  {
+   "mesh": "shut_lines",
+   "faces_before": 4736,
+   "faces_removed": 872,
+   "rule": "v > 1.400"
+  }
+ ]
+}

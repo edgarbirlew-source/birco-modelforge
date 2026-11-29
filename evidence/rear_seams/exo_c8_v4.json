@@ -1,0 +1,40 @@
+{
+ "in": "c8_pre.glb",
+ "out": "c8.glb",
+ "spec": {
+  "objects": "body_shell|trim_black",
+  "lid": {
+   "v0": 1.7,
+   "w": 0.55,
+   "z_rear": 0.86,
+   "r": 0.06
+  },
+  "bumper": {
+   "z": 0.45,
+   "wrap": 0.4
+  }
+ },
+ "paths": {
+  "lid": 1577,
+  "bumper0": 520
+ },
+ "cuts": [
+  {
+   "mesh": "body_shell",
+   "faces_before": 70461,
+   "faces_after": 76822,
+   "blades": 2
+  },
+  {
+   "mesh": "trim_black",
+   "faces_before": 38833,
+   "faces_after": 39818,
+   "blades": 2
+  }
+ ],
+ "paint_meshes": [
+  "body_shell",
+  "trim_black"
+ ],
+ "removed_old_lines": []
+}

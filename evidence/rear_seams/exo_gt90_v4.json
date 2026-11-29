@@ -1,0 +1,33 @@
+{
+ "in": "/home/claude/birco-modelforge/host/public/models/data/exo_gt90_v3_game.glb",
+ "out": "gt90.glb",
+ "spec": {
+  "objects": "body_shell",
+  "bumper": {
+   "z": 0.71,
+   "wrap": 0.45
+  }
+ },
+ "paths": {
+  "bumper0": 683
+ },
+ "cuts": [
+  {
+   "mesh": "body_shell",
+   "faces_before": 48632,
+   "faces_after": 50932,
+   "blades": 1
+  }
+ ],
+ "paint_meshes": [
+  "body_shell"
+ ],
+ "removed_old_lines": [
+  {
+   "mesh": "shut_lines",
+   "faces_before": 7840,
+   "faces_removed": 632,
+   "rule": "v > 1.790"
+  }
+ ]
+}
