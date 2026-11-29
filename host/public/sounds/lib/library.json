@@ -4,16 +4,17 @@
   {
    "car": "comet63",
    "title": "1963 Mercury Comet (parking-lot video)",
-   "dir": "comet63_v2",
-   "idleRpm": 761,
+   "dir": "comet63_v3",
+   "idleRpm": 757,
    "approved": null,
    "model": {
     "source": "library",
     "modelId": "comet63_v1"
    },
-   "note": "v2: Gemini listened (clean idle 0-6.8 s, one blip 12.4-15.8 s, voices over the rest); idle loop and blip cut there. Idle only: each loop pitched at most 1.5x, so it covers up to about 1,140 rpm. Needs the engine held at 2,000 / 3,500 / 4,500 rpm before any game use.",
+   "note": "v3: crowd voices taken out from under the idle (Edgar heard talking in the v2 idle loop at about 0, 2 and 2.5 s); same Gemini cuts as v2. Idle only, each loop pitched at most 1.5x (up to about 1,140 rpm). Needs the engine held at 2,000 / 3,500 / 4,500 rpm before any game use.",
    "previous": [
-    "comet63_v1"
+    "comet63_v1",
+    "comet63_v2"
    ]
   }
  ]
