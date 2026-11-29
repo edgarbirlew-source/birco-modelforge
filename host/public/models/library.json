@@ -497,34 +497,34 @@
    "title": "Cohen in layers (swap hair, clothes, shoes)",
    "date": "2026-11-28",
    "glb": "data/cohen_layers_v1.glb",
-   "sha256": "eba93758ed042e89d9d33f715114788ef2763361d735b99cf6c9e1e278a12567",
-   "wardrobe": "data/cohen_layers_v1.wardrobe.glb",
+   "sha256": "0ca2e7d68a032f2147f93b5ca21de7838a796ae5f699fccd29cd9cea7d37b8e3",
+   "closet": "closet/cohen_layers_v1.closet.json",
    "thumb": "img/cohen_layers_v1.jpg",
    "photos": [
     "img/cohen_layers_v1.jpg",
     "img/cohen_layers_v1_outfits.jpg"
    ],
-   "summary": "Cohen v6 rebuilt in layers so his hair, top, bottoms and shoes can be swapped or recoloured in the Workbench (Outfit panel). Each layer is its own part on the same 47-bone rig with the same 8 moves: body and head, hands, hair, top, bottoms, shoes. Underneath the clothes there is now a complete body (torso, arms, legs, feet, scalp under the hair), so nothing is hollow when a layer is swapped. Choices: hair (Cohen's hair, buzz cut, beanie), top (grey hoodie, T-shirt, long-sleeve top), bottoms (black shorts, long trousers), shoes (black sneakers, high-tops, boots); every layer takes any colour, and photo layers keep their folds when recoloured. The default outfit looks the same as v6.",
+   "summary": "Cohen with a closet: his body and hands are the base, and every hairstyle, top, bottom and pair of shoes is its own 3D model on the same 47-bone rig with the same 8 moves, picked in the Workbench Outfit panel (the 3D view stays pinned in sight while you choose, on a phone too). Closet: hair (Cohen's hair, buzz cut, beanie, baseball cap), tops (grey hoodie, T-shirt, long-sleeve top, tank top), bottoms (black shorts, shorts, long trousers), shoes (black sneakers, high-tops, boots); every item takes any colour, and photo items keep their folds when recoloured. Every opening (hems, cuffs, waist, collars, hat edges) is one clean line and every piece has thickness.",
    "source": "Shape: v4 (Hunyuan3D-2mv app build 20261128T043857Z-956b19 from owner photos, head remeshed, sleeves and sneakers rebuilt). Hands: cut from the MakeHuman base mesh (CC0, released September 2020 by Data Collection AB, Joel Palmius, Jonas Hauquier; makehumancommunity/makehuman data/3dobjs/base.obj), scaled to Cohen, fingers relaxed, subdivided and coloured in ModelForge. Texture: owner photos projected, colour-matched and blended. Rig and moves made in Blender. Owner photos, private. Layers: split from v6 by colour and position (ModelForge, CPU, $0); body under the clothes, scalp and the extra clothes built in ModelForge (Blender + distance-field shells) and skinned to the same rig. Scripts recon/characters/cohen_layers/.",
    "checks": [
     [
-     "233,779 triangles with the default outfit (character limit 300,000), 1.50 m tall; Perceptifx gate PASS (clean mesh, textures, no doubled parts)",
+     "281,280 triangles with the default outfit, 281,428 with the heaviest mix (character limit 300,000), 1.50 m tall; Perceptifx gate PASS",
      true
     ],
     [
-     "6 layers, each its own named part on the same 47-bone rig: body and head, hands, hair, top, bottoms, shoes",
+     "Closet: 14 items, each its own GLB on the same 47-bone rig (4 hair, 4 tops, 3 bottoms, 3 shoes), listed in closet/cohen_layers_v1.closet.json with one default per layer; items load when first picked",
      true
     ],
     [
-     "Wardrobe: 7 extra pieces (buzz cut, beanie, T-shirt, long-sleeve top, long trousers, boots, high-tops) in a separate file on the same rig; any layer takes any colour",
+     "Any item takes any colour, including the black photo shorts (Edgar 2026-11-29: shorts colour did not change)",
      true
     ],
     [
-     "Complete body under the clothes (torso, arms, legs, feet, scalp under the hair): no holes when a layer is swapped",
+     "Fixes after Edgar's close-ups (2026-11-29): hoodie hem and cuffs cut straight; trouser cuffs and waist one clean line with no pale spikes; black shorts get a clean waistband (no torn edge or skin gap under the hoodie); sneakers get a sock cuff and the high-top collar no longer shows inside-out; boots go over the trousers; cap, beanie and buzz cut rebuilt as clean domes (no torn brim, no tufts poking through); tank top has real armholes; shirts hang straight with no lump at the hips; the torn skin marks at the knees and ankles from the scan are blended out. Checked in close-ups front, back and side",
      true
     ],
     [
-     "Poke-through check (skin painted bright, 16 views): default outfit at rest 0 to 3 pixels per view; swapped outfits during the walk about 20 pixels per view of 250,000, at the collar and shoulder tops",
+     "Complete body under the clothes (torso, arms, legs, feet, scalp under the hair): no holes when an item is swapped",
      true
     ],
     [
@@ -536,11 +536,7 @@
      true
     ],
     [
-     "Fixes after Edgar's close-ups (2026-11-28): clean closed collars and sleeve ends, no back hole or shoulder shards, no ghost shell from hidden pieces, smooth hairline with no zig-zag seams, recoloured hair has no brown band or grey side patch, chin underside closed, neck and wrist joins blended; checked in close-ups front, back and side for each outfit",
-     true
-    ],
-    [
-     "Known limits: extra clothes are plain shapes (no folds or seams); face width, lips and chin colouring come from the v6 face (face threads own them); the jaw outline follows the scan; small specks can show at the collar and shoulders while moving",
+     "Known limits: modelled clothes are plain shapes (no folds or seams); the head, face and hair-to-neck join are still v6 and move to the new face when the face thread exports it; a faint line can show at the front of the knees",
      null
     ],
     [
@@ -1322,14 +1318,14 @@
    "id": "ccc_widebody",
    "title": "Widebody Pony",
    "date": "2026-11-28",
-   "glb": "data/ccc_widebody_mf11.glb",
-   "sha256": "c4c719b3f9b5552308fb89626e9d8a760341eb1f796b7f54b9418abeb89cef12",
-   "thumb": "img/ccc_widebody_mf11.jpg",
+   "glb": "data/ccc_widebody_mf13.glb",
+   "sha256": "66c38139d14e01ba086dd1eaba1ba1474a7e38681916481e01be602c3c6951df",
+   "thumb": "img/ccc_widebody_mf13.jpg",
    "photos": [
-    "img/ccc_widebody_mf11.jpg",
-    "img/ccc_widebody_mf11_views.jpg"
+    "img/ccc_widebody_mf13.jpg",
+    "img/ccc_widebody_mf13_views.jpg"
    ],
-   "summary": "Cross Country Chaos Widebody Pony (game slot 72_widebody_pony): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Second pass (2026-11-28, after Edgar: \"edges aren't crisp, window trim needs to be better aligned\"): the skin is now cut exactly on the window outlines and the black window trim is built from that same edge, so it sits on the glass line all the way round; finer body build with tighter edge blends and gentler decimation, so the shoulder, hood and fender edges are crisper and the fender reflections run smooth. Pillar fix (same evening, Edgar's screenshots): the windshield, side and rear glass are separate windows again with painted A and C pillars between them, so the corners no longer show the cabin through them. Close-up pass (2026-11-29, Edgar's six circled spots): clean ducktail edge (roof and deck no longer overlap there), no fuel disc on the curved hip, unbroken door shut lines, softer nose-to-fender corner, louvre bay moved clear of the wheel arch with slats standing proud, wider C pillars so the side glass does not show from above. Release-review pass (2026-11-29, after the Claude and Gemini reviews): the lower front side intakes sit clear of the bumper corners (no more pinched corner where the intake met the fender flare), glossier silver rims and lifted tyres so the spokes read, and the review pictures now show the real red paint and wheel colours (the old look sheets had dropped every base colour). Second review pass and Edgar's circled screenshots (2026-11-29): side windows and A and C pillars come from one clean window outline (an earlier pillar rule had cut a step into the side glass and left a fat, bent A pillar); grille, intakes, lamp pockets, louvre bay and side vents are cut on exact outlines so their black edges are clean lines; the rear deck lip is one smooth piece that fades out before the corners (no black wedge, no rippled edge); the rear flares run all the way to the tail; the front splitter is one continuous blade that tapers flush into the bumper corners; deeper head lamps with tri-bar LED fangs and a bigger projector; a red light bar joins the two tail lamp clusters. Rear corners (late 2026-11-29): the roof sails no longer run past the rounded tail corners (that left a dark folded wedge), softer deck-to-tail edge, side window tops follow the roof line, darker glass. Not in the game yet: the game keeps its current file until Edgar approves. mf11 (2026-11-29): matched against Edgar's reference sheet (red widebody; no Shelby names or badges): raised wing on swan necks, quad tips spaced apart, tail bowed in plan. Both: diffuser fins inside the bumper, no floating side markers, no full-width light bar, taller tail lamp bars, darker glass.",
+   "summary": "Cross Country Chaos Widebody Pony (game slot 72_widebody_pony): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Second pass (2026-11-28, after Edgar: \"edges aren't crisp, window trim needs to be better aligned\"): the skin is now cut exactly on the window outlines and the black window trim is built from that same edge, so it sits on the glass line all the way round; finer body build with tighter edge blends and gentler decimation, so the shoulder, hood and fender edges are crisper and the fender reflections run smooth. Pillar fix (same evening, Edgar's screenshots): the windshield, side and rear glass are separate windows again with painted A and C pillars between them, so the corners no longer show the cabin through them. Close-up pass (2026-11-29, Edgar's six circled spots): clean ducktail edge (roof and deck no longer overlap there), no fuel disc on the curved hip, unbroken door shut lines, softer nose-to-fender corner, louvre bay moved clear of the wheel arch with slats standing proud, wider C pillars so the side glass does not show from above. Release-review pass (2026-11-29, after the Claude and Gemini reviews): the lower front side intakes sit clear of the bumper corners (no more pinched corner where the intake met the fender flare), glossier silver rims and lifted tyres so the spokes read, and the review pictures now show the real red paint and wheel colours (the old look sheets had dropped every base colour). Second review pass and Edgar's circled screenshots (2026-11-29): side windows and A and C pillars come from one clean window outline (an earlier pillar rule had cut a step into the side glass and left a fat, bent A pillar); grille, intakes, lamp pockets, louvre bay and side vents are cut on exact outlines so their black edges are clean lines; the rear deck lip is one smooth piece that fades out before the corners (no black wedge, no rippled edge); the rear flares run all the way to the tail; the front splitter is one continuous blade that tapers flush into the bumper corners; deeper head lamps with tri-bar LED fangs and a bigger projector; a red light bar joins the two tail lamp clusters. Rear corners (late 2026-11-29): the roof sails no longer run past the rounded tail corners (that left a dark folded wedge), softer deck-to-tail edge, side window tops follow the roof line, darker glass. Not in the game yet: the game keeps its current file until Edgar approves. mf11 (2026-11-29): matched against Edgar's reference sheet (red widebody; no Shelby names or badges): raised wing on swan necks, quad tips spaced apart, tail bowed in plan. Both: diffuser fins inside the bumper, no floating side markers, no full-width light bar, taller tail lamp bars, darker glass. mf12: three wide tail lamp bars a side leaning outward, taller swept headlamps with a three-part light strip on top, tail corners rounded in more. mf13 (Edgar close-ups 2026-11-29): more triangles for smoother panels (about 148k, under the 200k game limit), window trim follows the glass every 1.5 cm (no kinked corners), slim door handle on the skin, rounder mirror housing.",
    "source": "Sculpted-volume body engine recon/pony (signed field + marching cubes, from branch mf-pony/sculpted-body, MF-PONY1/2; docs/PONY_MF1.md), rebuilt with bash recon/pony/run.sh widebody; look reference Edgar's own photo (2026-11-21). No badges, no photo pixels.",
    "checks": [
     [
@@ -1373,14 +1369,14 @@
    "id": "ccc_trackgt",
    "title": "Track Pony GT",
    "date": "2026-11-28",
-   "glb": "data/ccc_trackgt_mf11.glb",
-   "sha256": "2dc6a9147a7b9ee69c744156757f5142a870ac740b63253a0de9420fb32f8b15",
-   "thumb": "img/ccc_trackgt_mf11.jpg",
+   "glb": "data/ccc_trackgt_mf13.glb",
+   "sha256": "1bc7d6fea0d02a960c783aca941165eedef0f91248fa515288b7771405a1021e",
+   "thumb": "img/ccc_trackgt_mf13.jpg",
    "photos": [
-    "img/ccc_trackgt_mf11.jpg",
-    "img/ccc_trackgt_mf11_views.jpg"
+    "img/ccc_trackgt_mf13.jpg",
+    "img/ccc_trackgt_mf13_views.jpg"
    ],
-   "summary": "Cross Country Chaos Track Pony GT (game slot 73_track_pony_gt): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Second pass (2026-11-28, after Edgar: \"edges aren't crisp, window trim needs to be better aligned\"): the skin is now cut exactly on the window outlines and the black window trim is built from that same edge, so it sits on the glass line all the way round; finer body build with tighter edge blends and gentler decimation, so the shoulder, hood and fender edges are crisper and the fender reflections run smooth. Pillar fix (same evening, Edgar's screenshots): the windshield, side and rear glass are separate windows again with painted A and C pillars between them, so the corners no longer show the cabin through them. Close-up pass (2026-11-29, Edgar's six circled spots): clean ducktail edge (roof and deck no longer overlap there), no fuel disc on the curved hip, unbroken door shut lines, softer nose-to-fender corner, louvre bay moved clear of the wheel arch with slats standing proud, wider C pillars so the side glass does not show from above. Release-review pass (2026-11-29, after the Claude and Gemini reviews): lower doors are body colour (the dark carbon patch had a stepped edge), brighter glossier bronze rims and lifted tyres so the spokes read, and the review pictures now show the real paint and wheel colours (the old look sheets had dropped every base colour, so the car looked grey with black wheels). Second review pass and Edgar's circled screenshots (2026-11-29): side windows and A and C pillars come from one clean window outline (an earlier pillar rule had cut a step into the side glass and left a fat, bent A pillar); grille, intakes, lamp pockets, louvre bay and side vents are cut on exact outlines so their black edges are clean lines; the rear deck lip is one smooth piece that fades out before the corners (no black wedge, no rippled edge); the rear flares run all the way to the tail; the front splitter is one continuous blade that tapers flush into the bumper corners; deeper head lamps with tri-bar LED fangs and a bigger projector; a red light bar joins the two tail lamp clusters. Rear corners (late 2026-11-29): the roof sails no longer run past the rounded tail corners (that left a dark folded wedge), softer deck-to-tail edge, side window tops follow the roof line, darker glass. Not in the game yet: the game keeps its current file until Edgar approves. mf11 (2026-11-29): matched against Edgar's reference sheet (2025 Mustang GTD): horizontal fender vent blades, rear quarter slot, one big rectangular exhaust a side, mesh panel between the tail lamps, wing further forward and lower. Both: diffuser fins inside the bumper, no floating side markers, no full-width light bar, taller tail lamp bars, darker glass.",
+   "summary": "Cross Country Chaos Track Pony GT (game slot 73_track_pony_gt): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Second pass (2026-11-28, after Edgar: \"edges aren't crisp, window trim needs to be better aligned\"): the skin is now cut exactly on the window outlines and the black window trim is built from that same edge, so it sits on the glass line all the way round; finer body build with tighter edge blends and gentler decimation, so the shoulder, hood and fender edges are crisper and the fender reflections run smooth. Pillar fix (same evening, Edgar's screenshots): the windshield, side and rear glass are separate windows again with painted A and C pillars between them, so the corners no longer show the cabin through them. Close-up pass (2026-11-29, Edgar's six circled spots): clean ducktail edge (roof and deck no longer overlap there), no fuel disc on the curved hip, unbroken door shut lines, softer nose-to-fender corner, louvre bay moved clear of the wheel arch with slats standing proud, wider C pillars so the side glass does not show from above. Release-review pass (2026-11-29, after the Claude and Gemini reviews): lower doors are body colour (the dark carbon patch had a stepped edge), brighter glossier bronze rims and lifted tyres so the spokes read, and the review pictures now show the real paint and wheel colours (the old look sheets had dropped every base colour, so the car looked grey with black wheels). Second review pass and Edgar's circled screenshots (2026-11-29): side windows and A and C pillars come from one clean window outline (an earlier pillar rule had cut a step into the side glass and left a fat, bent A pillar); grille, intakes, lamp pockets, louvre bay and side vents are cut on exact outlines so their black edges are clean lines; the rear deck lip is one smooth piece that fades out before the corners (no black wedge, no rippled edge); the rear flares run all the way to the tail; the front splitter is one continuous blade that tapers flush into the bumper corners; deeper head lamps with tri-bar LED fangs and a bigger projector; a red light bar joins the two tail lamp clusters. Rear corners (late 2026-11-29): the roof sails no longer run past the rounded tail corners (that left a dark folded wedge), softer deck-to-tail edge, side window tops follow the roof line, darker glass. Not in the game yet: the game keeps its current file until Edgar approves. mf11 (2026-11-29): matched against Edgar's reference sheet (2025 Mustang GTD): horizontal fender vent blades, rear quarter slot, one big rectangular exhaust a side, mesh panel between the tail lamps, wing further forward and lower. Both: diffuser fins inside the bumper, no floating side markers, no full-width light bar, taller tail lamp bars, darker glass. mf12: three wide tail lamp bars a side leaning outward, taller swept headlamps with a three-part light strip on top, tail corners rounded in more; slim upper grille and big lower intake like the GTD. mf13 (Edgar close-ups 2026-11-29): more triangles for smoother panels (about 148k, under the 200k game limit), window trim follows the glass every 1.5 cm (no kinked corners), slim door handle on the skin, rounder mirror housing.",
    "source": "Sculpted-volume body engine recon/pony (signed field + marching cubes, from branch mf-pony/sculpted-body, MF-PONY1/2; docs/PONY_MF1.md), rebuilt with bash recon/pony/run.sh trackgt; look reference Edgar's own photo (2026-11-21). No badges, no photo pixels.",
    "checks": [
     [
@@ -1492,24 +1488,24 @@
   },
   {
    "id": "ccc_groovy_van",
-   "title": "Groovy Van v3.1",
+   "title": "Groovy Van v4",
    "date": "2026-11-29",
-   "glb": "data/ccc_groovy_van_v3_1.glb",
-   "sha256": "87581b5bc6e29a8a91b62d4fb0458bb5211803a159bd66a10b406c6131494200",
-   "thumb": "img/ccc_groovy_van_v3_1.jpg",
+   "glb": "data/ccc_groovy_van_v4.glb",
+   "sha256": "d4f108ddae99ce91feb17956e9d54453a6d1ae8fbf0bdf57a96ce199eb99f8d2",
+   "thumb": "img/ccc_groovy_van_v4.jpg",
    "photos": [
-    "img/ccc_groovy_van_v3_1.jpg",
-    "img/ccc_groovy_van_v3_before_after.jpg"
+    "img/ccc_groovy_van_v4.jpg",
+    "img/ccc_groovy_van_v4_vs_sheet.jpg"
    ],
-   "summary": "v3.1 (2026-11-29, after the Claude/Gemini release review): the green/teal edge is cut exactly along the belt line round the front corners (it was a sawtooth by the mirror), and the orange stripe follows the front corner closely (no teal notch); nothing else changed. Cross Country Chaos Groovy Van (game slot 61_groovy_van), v3 (2026-11-28), built against real-van references (recon/novelty/SPECS.md: the 60s Chevy Sportvan / Ford Econoline the cartoon van is usually traced to). New: every door is a closed outline (cab door over the front wheel, a curb-side cargo door, twin rear doors to the floor), chrome door handles and rear hinges as their own parts, marker lamps with a chrome reflector behind the lens, deeper turn lamps, tinted (not black) privacy glass, the spare tyre on a carrier tray clamped to two rack bars. Kept from v2: teal lower body, green upper body over a hard belt crease, orange stripe and flowers, see-through cab with seats and dash, round headlamps, slatted grille, chrome bumpers, rub strip, mirrors, ladder, roof rack, whitewalls. The paint shop colour slot is the same as v2. 5.10 m long, 2.23 m wide, 2.31 m tall; metres, Y up, nose -Z.",
+   "summary": "v4 (2026-11-29, built against the game's own reference sheet 11_mystery_machine on the BIRCO Drive, Edgar's rule): blue upper body and roof over a lime lower body (v3 had them the other way round, green over teal), blue waves rising from the sills, fewer and bigger orange flowers including one on the nose and two on the rear doors, orange wheels with black walls, no spare tyre on the roof, no belt stripe. Second photo: the sheet (top) against v4 (bottom). Lettering stays off. The paint shop recolours the lime lower body. v3.1 (2026-11-29, after the Claude/Gemini release review): the green/teal edge is cut exactly along the belt line round the front corners (it was a sawtooth by the mirror), and the orange stripe follows the front corner closely (no teal notch); nothing else changed. Cross Country Chaos Groovy Van (game slot 61_groovy_van), v3 (2026-11-28), built against real-van references (recon/novelty/SPECS.md: the 60s Chevy Sportvan / Ford Econoline the cartoon van is usually traced to). New: every door is a closed outline (cab door over the front wheel, a curb-side cargo door, twin rear doors to the floor), chrome door handles and rear hinges as their own parts, marker lamps with a chrome reflector behind the lens, deeper turn lamps, tinted (not black) privacy glass, the spare tyre on a carrier tray clamped to two rack bars. Kept from v2: teal lower body, green upper body over a hard belt crease, orange stripe and flowers, see-through cab with seats and dash, round headlamps, slatted grille, chrome bumpers, rub strip, mirrors, ladder, roof rack, whitewalls. The paint shop colour slot is the same as v2. 5.10 m long, 2.23 m wide, 2.31 m tall; metres, Y up, nose -Z.",
    "source": "Procedural Blender build recon/novelty/groovy_van_g3.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the before/after photo is v2 (top) against v3 (bottom). v3 passes the vehicle self-review gates VG01-VG22 (engine/vehicle/self_review.py with recipes/vehicles/ccc_groovy_van.json); gates that cannot apply are listed in the recipe's not_applicable with the reason.",
    "checks": [
     [
-     "Size: 5.10 m long, 2.23 m wide, 2.31 m tall; v2 5.10 m long, 2.23 m wide, 2.27 m tall",
+     "Size: 5.10 m long, 2.23 m wide, 2.04 m tall to the roof bars (v4 has no roof spare); v2 5.10 m long, 2.23 m wide, 2.27 m tall",
      true
     ],
     [
-     "Triangles: 91,926 (limit 100,000)",
+     "Triangles: 83,806 (limit 100,000)",
      true
     ],
     [
@@ -1539,16 +1535,16 @@
   },
   {
    "id": "ccc_shaggy_dog",
-   "title": "Shaggy Dog Van v3.1",
+   "title": "Shaggy Dog Van v4",
    "date": "2026-11-29",
-   "glb": "data/ccc_shaggy_dog_v3_1.glb",
-   "sha256": "203bdacefbd66915eb1ba8ee73ce65dc66475bb7045c0fdf8e2597facf777b50",
-   "thumb": "img/ccc_shaggy_dog_v3_1.jpg",
+   "glb": "data/ccc_shaggy_dog_v4.glb",
+   "sha256": "77cc64ff63f2e5b56bdca8ebca78944a3637a80e225bb0705be5ac7be781e95b",
+   "thumb": "img/ccc_shaggy_dog_v4.jpg",
    "photos": [
-    "img/ccc_shaggy_dog_v3_1.jpg",
-    "img/ccc_shaggy_dog_v3_before_after.jpg"
+    "img/ccc_shaggy_dog_v4.jpg",
+    "img/ccc_shaggy_dog_v4_vs_sheet.jpg"
    ],
-   "summary": "v3.1 (2026-11-29, after the Claude/Gemini release review): the tail now grows from the rear roof edge (it was rooted on the rear window), and the coat is denser (3,175 locks, was 2,521) so less bare paint shows; the ear roots are sunk into the roof edge so the ears sit on the body. Cross Country Chaos Shaggy Dog Van (game slot 65_shaggy_dog_van), v3 (2026-11-28), built against references for the shag-carpet dog van (recon/novelty/SPECS.md: a Ford Econoline E-150 covered in shag carpeting with ears, nose, tongue and a tail). New: chrome door handles on escutcheon plates with the coat trimmed round them (cab door each side, cargo door on the curb side), tinted privacy glass, nostrils lifted off pure black so they keep their form, ear tufts rooted on the ears, darker fur shaded evenly. Kept from v2: about 2,500 separate fur locks in three tan tones, big black nose, pink tongue, floppy ears, tail, see-through cab, round headlamps, chrome wheels. The paint shop colour slot is the same as v2. 5.58 m long, 2.27 m wide, 2.49 m tall; metres, Y up, nose -Z.",
+   "summary": "v4 (2026-11-29, built against the game's own reference sheet 10_mutt_cutts on the BIRCO Drive, Edgar's rule): long floppy ears hang flat down each side just behind the cab doors (v3 had short ears by the windshield), one even tan coat (the fur tones are close to the coat, so gaps no longer show as paint), broader locks shaded smooth, shorter locks round the arches and sills, red tongue, fuller tail. Second photo: the sheet (top) against v4 (bottom). Lettering stays off. v3.1 (2026-11-29, after the Claude/Gemini release review): the tail now grows from the rear roof edge (it was rooted on the rear window), and the coat is denser (3,175 locks, was 2,521) so less bare paint shows; the ear roots are sunk into the roof edge so the ears sit on the body. Cross Country Chaos Shaggy Dog Van (game slot 65_shaggy_dog_van), v3 (2026-11-28), built against references for the shag-carpet dog van (recon/novelty/SPECS.md: a Ford Econoline E-150 covered in shag carpeting with ears, nose, tongue and a tail). New: chrome door handles on escutcheon plates with the coat trimmed round them (cab door each side, cargo door on the curb side), tinted privacy glass, nostrils lifted off pure black so they keep their form, ear tufts rooted on the ears, darker fur shaded evenly. Kept from v2: about 2,500 separate fur locks in three tan tones, big black nose, pink tongue, floppy ears, tail, see-through cab, round headlamps, chrome wheels. The paint shop colour slot is the same as v2. 5.58 m long, 2.27 m wide, 2.49 m tall; metres, Y up, nose -Z.",
    "source": "Procedural Blender build recon/novelty/shaggy_dog_g3.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the before/after photo is v2 (top) against v3 (bottom). v3 passes the vehicle self-review gates VG01-VG22 (engine/vehicle/self_review.py with recipes/vehicles/ccc_shaggy_dog.json); gates that cannot apply are listed in the recipe's not_applicable with the reason.",
    "checks": [
     [
@@ -1556,7 +1552,7 @@
      true
     ],
     [
-     "Triangles: 98,548 (limit 100,000)",
+     "Triangles: 95,312 (limit 100,000)",
      true
     ],
     [
@@ -1586,24 +1582,24 @@
   },
   {
    "id": "ccc_hot_dog",
-   "title": "Hot Dog Car v3",
+   "title": "Hot Dog Car v4",
    "date": "2026-11-28",
-   "glb": "data/ccc_hot_dog_v3.glb",
-   "sha256": "4be4b2987550ff6f859b9e2fbb28e54903c8e4f62eaf838b769a51ff5ce0c1a5",
-   "thumb": "img/ccc_hot_dog_v3.jpg",
+   "glb": "data/ccc_hot_dog_v4.glb",
+   "sha256": "69181dc462b22572de636bdf754695877fa6b69be22b2b3edb07f54ee1341951",
+   "thumb": "img/ccc_hot_dog_v4.jpg",
    "photos": [
-    "img/ccc_hot_dog_v3.jpg",
-    "img/ccc_hot_dog_v3_before_after.jpg"
+    "img/ccc_hot_dog_v4.jpg",
+    "img/ccc_hot_dog_v4_vs_sheet.jpg"
    ],
-   "summary": "Cross Country Chaos Hot Dog Car (game slot 64_hot_dog_car), v3 (2026-11-28), built against references for the 27 ft hot dog promo car (recon/novelty/SPECS.md). New: tall chrome side mirrors on arms at the windshield corners, chrome door handles on escutcheon plates as their own part, deeper turn lamps (4 cm, see-through lens over a reflector and bulb), sausage and ties shaded evenly. Kept from v2: golden bun body with toasted band and rolled lips, crisp waist with rub strip and chrome cap, glazed sausage with tied ends and mustard, see-through windshield and side windows with the cabin inside, round headlamps, tail lamps, wrap tube bumpers, plate, exhaust and hitch. Built 3 % narrower than the first v3 cut to match the game catalog width (2.23 m), so the game copy is this exact file. The paint shop colour slot is the same as v2. 6.49 m long, 2.24 m wide, 2.87 m tall; metres, Y up, nose -Z.",
+   "summary": "v4 (2026-11-29, built against the game's own reference sheet 09_wienermobile on the BIRCO Drive, Edgar's rule): yellow bun and orange sausage (v3 golden and red), no mustard squiggle, the windshield fills the sausage's front (v3 had a sausage tip and tie in front of a smaller windshield). The cab floor no longer pokes out under the sausage nose (release review). Still four wheels: the sheet shows twin rear axles, but the game drives four wheel nodes. Second photo: the sheet (top) against v4 (bottom). Logos stay off. Cross Country Chaos Hot Dog Car (game slot 64_hot_dog_car), v3 (2026-11-28), built against references for the 27 ft hot dog promo car (recon/novelty/SPECS.md). New: tall chrome side mirrors on arms at the windshield corners, chrome door handles on escutcheon plates as their own part, deeper turn lamps (4 cm, see-through lens over a reflector and bulb), sausage and ties shaded evenly. Kept from v2: golden bun body with toasted band and rolled lips, crisp waist with rub strip and chrome cap, glazed sausage with tied ends and mustard, see-through windshield and side windows with the cabin inside, round headlamps, tail lamps, wrap tube bumpers, plate, exhaust and hitch. Built 3 % narrower than the first v3 cut to match the game catalog width (2.23 m), so the game copy is this exact file. The paint shop colour slot is the same as v2. 6.49 m long, 2.24 m wide, 2.87 m tall; metres, Y up, nose -Z.",
    "source": "Procedural Blender build recon/novelty/hot_dog_g3.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the before/after photo is v2 (top) against v3 (bottom). v3 passes the vehicle self-review gates VG01-VG22 (engine/vehicle/self_review.py with recipes/vehicles/ccc_hot_dog.json); gates that cannot apply are listed in the recipe's not_applicable with the reason.",
    "checks": [
     [
-     "Size: 6.49 m long, 2.24 m wide, 2.87 m tall; v2 6.49 m long, 2.24 m wide, 2.87 m tall",
+     "Size: 6.49 m long, 2.24 m wide, 2.81 m tall; v4 is 6 cm lower with the mustard gone",
      true
     ],
     [
-     "Triangles: 87,410 (limit 100,000)",
+     "Triangles: 83,966 (limit 100,000)",
      true
     ],
     [
@@ -1633,16 +1629,16 @@
   },
   {
    "id": "ccc_stone_roller",
-   "title": "Stone Age Roller v3",
+   "title": "Stone Age Roller v4",
    "date": "2026-11-28",
-   "glb": "data/ccc_stone_roller_v3.glb",
-   "sha256": "6f846dbfdacbc3365d3ed3f4ab337e269e6f1aef763c737b9ba31559879347d4",
-   "thumb": "img/ccc_stone_roller_v3.jpg",
+   "glb": "data/ccc_stone_roller_v4.glb",
+   "sha256": "8647987150046a8ac099001d7f5c03e0000602397821b800d947748c59b36e46",
+   "thumb": "img/ccc_stone_roller_v4.jpg",
    "photos": [
-    "img/ccc_stone_roller_v3.jpg",
-    "img/ccc_stone_roller_v3_before_after.jpg"
+    "img/ccc_stone_roller_v4.jpg",
+    "img/ccc_stone_roller_v4_vs_sheet.jpg"
    ],
-   "summary": "Cross Country Chaos Stone Age Roller (game slot 62_stone_roller), v3 (2026-11-28), checked against Flintmobile-style references (recon/novelty/SPECS.md: stone rollers front and back on log axles, logs forming the chassis, stone seat, wood frame carrying a hide roof). New: the hide canopy is one continuous sheet per colour band at four times the drape resolution, so it hangs smooth instead of faceted; same 16 scallops a side. Kept from v2: barked logs with end grain and rope lashings, plank floor with a foot opening, stone bench, branch steering column with a stone ring, crooked poles, small front and big rear stone rollers. The paint shop colour slot is the same as v2. 3.85 m long, 2.26 m wide, 2.12 m tall; metres, Y up, nose -Z.",
+   "summary": "v4 (2026-11-29, checked against the game's own reference sheet 15_flintstones_car on the BIRCO Drive, an SVG concept sheet, Edgar's rule): red canopy (v3 orange and brown) and a wood bench seat (v3 stone). The pale stone on the rollers no longer glows white in the game (its material name ended in _light, which the game reads as a lamp; the release review's 'white mesh on the roller'). Kept: the log frame, poles and stone rollers; the sheet draws both rollers the same size, the game's catalog build has the bigger one at the rear and that stays so the handling does not change. Second photo: the sheet (top) against v4 (bottom). Cross Country Chaos Stone Age Roller (game slot 62_stone_roller), v3 (2026-11-28), checked against Flintmobile-style references (recon/novelty/SPECS.md: stone rollers front and back on log axles, logs forming the chassis, stone seat, wood frame carrying a hide roof). New: the hide canopy is one continuous sheet per colour band at four times the drape resolution, so it hangs smooth instead of faceted; same 16 scallops a side. Kept from v2: barked logs with end grain and rope lashings, plank floor with a foot opening, stone bench, branch steering column with a stone ring, crooked poles, small front and big rear stone rollers. The paint shop colour slot is the same as v2. 3.85 m long, 2.26 m wide, 2.12 m tall; metres, Y up, nose -Z.",
    "source": "Procedural Blender build recon/novelty/stone_roller_g3.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the before/after photo is v2 (top) against v3 (bottom). v3 passes the vehicle self-review gates VG01-VG22 (engine/vehicle/self_review.py with recipes/vehicles/ccc_stone_roller.json); gates that cannot apply are listed in the recipe's not_applicable with the reason.",
    "checks": [
     [
@@ -4199,32 +4195,32 @@
   },
   {
    "id": "comet63_v1",
-   "title": "1963 Mercury Comet sedan v2",
+   "title": "Mercury Comet two-door v3 (year provisional)",
    "date": "2026-11-29",
-   "glb": "data/comet63_v2.glb",
-   "sha256": "9156651ad990bf6a4777865e7d71ece7b66c0cfc8dfd9ee4c6e74f5c4ac758b8",
-   "thumb": "img/comet63_v2.jpg",
+   "glb": "data/comet63_v3.glb",
+   "sha256": "bf48cba48ce0780fe8bedbbd472c1f6ec544d9619949a3801b2b6989ae8eaf33",
+   "thumb": "img/comet63_v3.jpg",
    "photos": [
-    "img/comet63_v2_views.jpg",
+    "img/comet63_v3_views.jpg",
     "img/comet63_v1_colours.jpg"
    ],
-   "summary": "Edgar's parking-lot 1963 Mercury Comet four-door sedan, v2 (2026-11-29, after Edgar's review: roof 1.6 in lower, deck rolls down to the tail between the fins, hood flush with the fenders with no dip at the front, interior visible through the side glass): dark navy custom, lowered, on polished 10-spoke alloys with low-profile tyres and blue brake calipers. Quad headlamps with LED halo rings in chrome cups, full-width fine grille, ribbed chrome fender tips, Comet script on the hood lip and deck, three chrome hash marks behind the front arches, rear-quarter spear with dark insert and C O M E T letters, canted stubby fins over three round tail lamps a side, ribbed chrome tail panel, wraparound bumpers, chrome door mirrors, antenna, black bench seats and fuzzy dice. Navy by default; colour options black, red, turquoise and white (colours photo). Wheels are separate nodes at their axle centres. 4.95 m long (published 194.8 in), 114 in wheelbase (published); width 70.5 in (published 70.4 in); height 52.1 in on this lowered car (published stock 54.5 in); track estimated. Metres, Y up, nose -Z.",
+   "summary": "Edgar's parking-lot Mercury Comet, v3 candidate (2026-11-29, after Edgar's review): rebuilt as a two-door (one long door and one handle a side, continuous rear quarter); no fins or spoiler tips: the deck is flat and rolls down at the tail like the hood rolls down at the nose; full-width tail band with three round red lamps a side and chrome grille panels in the middle; fine-mesh grille; roof 52.1 in; hood flush with no front dip. Year is provisional (the grille and tail band match a 1964 Comet sheet better than the 1963 S-22; not confirmed by Edgar). Dark navy custom, lowered, polished 10-spoke alloys with low-profile tyres and blue calipers, quad headlamps with LED halo rings, Comet script on hood and deck, hash marks, rear-quarter spear with C O M E T letters, wraparound bumpers, black bench seats and fuzzy dice. Navy by default; colour options black, red, turquoise and white. Wheels are separate nodes at their axle centres. 4.95 m long, 114 in wheelbase (published); width 70.5 in (published 70.4 in); height 52.1 in lowered (published stock 54.5 in); track estimated. Metres, Y up, nose -Z. v2 file kept (data/comet63_v2.glb).",
    "source": "Procedural Blender build recon/comet/comet_g1.py (analytic one-skin body from the sedan/cruiser method, lamp kit recon/kit/lampkit.py). Sizes and year from recon/comet/SPECS.md (sources listed there); the 9 owner photos decide fitted parts. No scan, no textures, no photo pixels, no maker badges other than the Comet script and letters. Ambient occlusion baked to vertex colour. Owner photos and video are private and not in the repo.",
    "checks": [
     [
-     "Outline against Edgar's 9 photos, per photo (recon/comet/photo_gates.py, pass 0.90; development photos, not an independent test): worst 0.909 front 3/4 right, others 0.924-0.960; all 9 pass (rear 3/4 left re-solved from the earlier cameras, 0.932)",
+     "Outline against Edgar's 9 photos, per photo (recon/comet/photo_gates.py, pass 0.90; development photos, not an independent test): all 9 pass, worst 0.911 front 3/4 right, rear 3/4 left 0.935, rear 0.960, deck top 0.945",
      true
     ],
     [
-     "Smooth (no crease over 20 deg off the declared lines), overlap and orphan: PASS on the game copy (evidence/comet_g1/gates_game_lod.json)",
+     "Smooth (no crease over 20 deg off the declared lines), overlap, orphan, size, profile, paint: all PASS on the game copy (evidence/comet_g1/gates_game_lod.json)",
      true
     ],
     [
-     "Triangles: Workbench master about 193k; game copy (--q=0.3 --qbody=0.65) 97,754, under 100k",
+     "Triangles: Workbench master 189,065; game copy (--q=0.3 --qbody=0.65) 96,260, under 100k",
      true
     ],
     [
-     "Still differs: tail lamp band is plain chrome (the car has red lamp housings with chrome grille panels), trunk speaker box and driver not modelled, snake fender badge kept as a plain oval, track estimated",
+     "Still differs: front bumper heavier than the car's, hash-mark spacing and the C-pillar/quarter window length not yet checked against the photos, trunk speaker box and driver not modelled, snake fender badge kept as a plain oval, track estimated",
      null
     ],
     [

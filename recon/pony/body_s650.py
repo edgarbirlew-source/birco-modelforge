@@ -34,21 +34,26 @@ def keys(gt=False):
     # 2026-11-29 (Edgar's rear screenshots: boxy, stuck-on tail): gentler lower tuck so the deck no longer overhangs the bumper,
     # and a wider, rounder corner so the tail panel wraps into the hips
     # mf11 (Edgar: Widebody tail panel flat and squared off): the tail is bowed in plan, the centre leads the corners
-    K['tail_u'] = lambda ay, z: (4.81 - 0.035 * sstep((0.62 - z) / 0.35) - 0.20 * sstep((ay - 0.6) / 0.36) ** 1.6
+    K['tail_u'] = lambda ay, z: (4.81 - 0.035 * sstep((0.62 - z) / 0.35) - 0.32 * sstep((ay - 0.55) / 0.42) ** 1.5
                                  - 0.07 * np.clip(ay / 0.62, 0, 1) ** 2)
     rec = [] if gt else [((1.46, 1.06, 0.66), (0.05, 0.16, 0.12), 0.02, 0.01)]        # side vent behind the front wheel (the GT has the louvre bay there)
     # front face openings (outline in |y|, z; cut straight back from the nose surface, crisp edges)
     K['pockets'] = [
-        dict(name='grille', at='nose', poly=[(-0.50, 0.445), (0.50, 0.445), (0.605, 0.605), (0.555, 0.645), (-0.555, 0.645), (-0.605, 0.605)], depth=0.10, r=0.012, k=0.006, mat='grille_mesh'),
-        dict(name='lamp', at='nose', poly=[(0.535, 0.630), (0.885, 0.668), (0.905, 0.742), (0.56, 0.698)], depth=0.06, r=0.006, k=0.004, mat='trim_black_gloss'),
-        dict(name='intake', at='nose', poly=[(-0.44, 0.255), (0.44, 0.255), (0.50, 0.372), (-0.50, 0.372)], depth=0.09, r=0.012, k=0.006, mat='grille_mesh'),
-        dict(name='tail_band', at='tail', poly=[(-0.80, 0.752), (0.80, 0.752), (0.85, 0.80), (0.83, 0.884), (-0.83, 0.884), (-0.85, 0.80)], depth=0.035, r=0.008, k=0.005,
+        # mf12 (GTD sheet): the GT's upper grille is a slim band between the lamps and its lower intake is the big opening
+        dict(name='grille', at='nose', poly=([(-0.53, 0.525), (0.53, 0.525), (0.605, 0.605), (0.555, 0.645), (-0.555, 0.645), (-0.605, 0.605)] if gt else
+                                             [(-0.50, 0.445), (0.50, 0.445), (0.605, 0.605), (0.555, 0.645), (-0.555, 0.645), (-0.605, 0.605)]), depth=0.10, r=0.012, k=0.006, mat='grille_mesh'),
+        dict(name='lamp', at='nose', poly=[(0.52, 0.615), (0.86, 0.638), (0.915, 0.742), (0.89, 0.768), (0.55, 0.708)], depth=0.06, r=0.006, k=0.004, mat='trim_black_gloss'),   # mf12: taller swept unit (sheets)
+        dict(name='intake', at='nose', poly=([(-0.46, 0.255), (0.46, 0.255), (0.53, 0.455), (-0.53, 0.455)] if gt else
+                                              [(-0.44, 0.255), (0.44, 0.255), (0.50, 0.372), (-0.50, 0.372)]), depth=0.09, r=0.012, k=0.006, mat='grille_mesh'),
+        # mf12 (red sheet): the widebody's panel between the lamps is body colour; only the lamp housings are black
+        dict(name='tail_band', at='tail', poly=([(-0.80, 0.752), (0.80, 0.752), (0.85, 0.80), (0.83, 0.884), (-0.83, 0.884), (-0.85, 0.80)] if gt else
+                                                [(0.52, 0.752), (0.80, 0.752), (0.85, 0.80), (0.83, 0.884), (0.50, 0.884)]), depth=0.035, r=0.008, k=0.005,
              mat='grille_mesh' if gt else 'trim_black_gloss'),          # mf11: GTD's tail panel between the lamps is mesh
         dict(name='diffuser', at='tail', poly=[(-0.50, 0.30), (0.50, 0.30), (0.54, 0.48), (-0.54, 0.48)], depth=0.12, r=0.015, k=0.008, mat='carbon_gloss'),
         dict(name='pipes', at='tail', poly=[(0.565, 0.325), (0.74, 0.325), (0.74, 0.44), (0.565, 0.44)], depth=0.09, r=0.02, k=0.008, mat='carbon_gloss'),
         dict(name='side_intake', at='nose', poly=[(0.585, 0.272), (0.745, 0.296), (0.775, 0.452), (0.645, 0.44)], depth=0.08, r=0.012, k=0.006, mat='grille_mesh'),
     ]
-    LAMP = [(0.555 + 0.042 * k, 0.677 + 0.0062 * k) for k in range(9)]
+    LAMP = [(0.565 + 0.039 * k, 0.698 + 0.0068 * k) for k in range(9)]      # mf12: DRL runs along the lamp's top edge
     K['LAMP'] = LAMP
     if gt:
         rec += [((0.80, 0.28, 0.92), (0.2, 0.11, 0.035), 0.03, 0.01),                 # twin hood vents

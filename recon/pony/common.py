@@ -259,8 +259,8 @@ def handle_flush(C, u, z, mat='trim_black_gloss'):
     """modern flush door handle: a dark pull bar in a shallow scoop"""
     bm = bmesh.new()
     for sx in (1, -1):
-        h = C.on_side(u, z, 0.004)
-        if h: box(bm, C.V(h[0], sx * h[1], h[2]), (0.006, 0.075, 0.013), 0)
+        h = C.on_side(u, z, 0.0015)       # 2026-11-29 (Edgar close-up): sat 4 mm proud as a black box; now a slim bar on the skin
+        if h: box(bm, C.V(h[0], sx * h[1], h[2]), (0.0035, 0.07, 0.011), 0)
     return obj('door_handles', bm, [mat])
 
 
@@ -271,7 +271,7 @@ def mirror_modern(C, u, z, mat='paint_gloss', base='trim_black_gloss'):
         m = C.on_side(u, z, 0.0)
         if not m: continue
         c = C.V(m[0] + 0.03, sx * (m[1] + 0.12), m[2] + 0.07)
-        rbox(bm, c, (0.11, 0.05, 0.055), 0, 0.03)
+        rbox(bm, c, (0.11, 0.05, 0.055), 0, 0.045)        # 2026-11-29: rounder housing (Edgar: blocky)
         box(bm, c + Vector((0, -0.05, 0)), (0.095, 0.004, 0.045), 1)       # glass faces back
         tube(bm, [C.V(m[0], sx * (m[1] - 0.01), m[2]), c + Vector((-sx * 0.04, -0.01, -0.03))], 0.014, 6, 1)
     return obj('mirrors', bm, [mat, base])

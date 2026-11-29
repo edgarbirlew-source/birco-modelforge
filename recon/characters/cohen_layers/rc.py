@@ -21,7 +21,7 @@ tiles=[]
 for nm,ang in (('front',0),('left',90),('back',180),('q',315)):
     co=bpy.data.objects.new('cam'+nm,cam); sc.collection.objects.link(co)
     t=math.radians(ang); co.location=(3*math.sin(t),-3*math.cos(t),(zlo+zhi)/2); co.rotation_euler=(math.radians(90),0,t)
-    sc.camera=co; p=fos.path.join(WORK,'_c{nm}.png'); sc.render.filepath=p; bpy.ops.render.render(write_still=True); tiles.append(Image.open(p).convert('RGB'))
+    sc.camera=co; p=os.path.join(WORK,f'_c{nm}.png'); sc.render.filepath=p; bpy.ops.render.render(write_still=True); tiles.append(Image.open(p).convert('RGB'))
 o=Image.new('RGB',(sum(t.width for t in tiles),tiles[0].height)); x=0
 for t in tiles: o.paste(t,(x,0)); x+=t.width
 o.save(a[1])

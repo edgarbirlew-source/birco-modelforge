@@ -11,6 +11,15 @@
    "glb": "/models/data/ccc_shaggy_dog_v3.glb"
   },
   {
+   "id": "ccc_shaggy_dog_v3_1",
+   "title": "Shaggy Dog Van v3.1",
+   "note": "ModelForge library build of 2026-11-29 (shaggy_dog_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4 on 2026-11-29 (rebuilt against the game reference sheet 10_mutt_cutts). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_shaggy_dog_v3_1.glb"
+  },
+  {
    "id": "ccc_groovy_van_v3",
    "title": "Groovy Van v3",
    "note": "ModelForge library build of 2026-11-28 (groovy_van_g3.py)",
@@ -18,6 +27,15 @@
    "from": "Models",
    "why": "Replaced in the library by v3.1 on 2026-11-29 (fixes from the release review). Kept for rollback and side-by-side.",
    "glb": "/models/data/ccc_groovy_van_v3.glb"
+  },
+  {
+   "id": "ccc_groovy_van_v3_1",
+   "title": "Groovy Van v3.1",
+   "note": "ModelForge library build of 2026-11-29 (groovy_van_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4 on 2026-11-29 (rebuilt against the game reference sheet 11_mystery_machine). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_groovy_van_v3_1.glb"
   },
   {
    "id": "ccc_hotrod_v3",
@@ -1090,6 +1108,15 @@
    "glb": "/models/data/ccc_hot_dog_v2.glb"
   },
   {
+   "id": "ccc_hot_dog_v3",
+   "title": "Hot Dog Car v3",
+   "note": "ModelForge library build of 2026-11-28 (hot_dog_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4 on 2026-11-29 (rebuilt against the game reference sheet 09_wienermobile). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_hot_dog_v3.glb"
+  },
+  {
    "id": "ccc_stone_roller_v2",
    "title": "Stone Age Roller v2",
    "note": "ModelForge library build of 2026-11-27 (recon/novelty/stone_roller_g1.py)",
@@ -1097,6 +1124,15 @@
    "from": "Models",
    "why": "Replaced in the library by v3 on 2026-11-28 (reference research + vehicle self-review gates all passing). Kept for rollback and side-by-side.",
    "glb": "/models/data/ccc_stone_roller_v2.glb"
+  },
+  {
+   "id": "ccc_stone_roller_v3",
+   "title": "Stone Age Roller v3",
+   "note": "ModelForge library build of 2026-11-28 (stone_roller_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4 on 2026-11-29 (checked against the game reference sheet 15_flintstones_car). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_stone_roller_v3.glb"
   },
   {
    "id": "elk_v2",
