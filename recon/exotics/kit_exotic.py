@@ -92,8 +92,10 @@ def x_front():
         c = [tuple(p) for p in C['q']]
         CUTTERS.append(quad_recess('grille', 'grille_surround', c, FRONT, d, C.get('depth', 0.085), fd, out, nu=24, nv=8, lipw=0.006))
         fc = quad_map(c, FRONT); bars = []
-        if C.get('hbars'): bars += slats(fc, d, C['hbars'], 0.045, r=0.006, horiz=True, lo=0.2, hi=0.8)
-        if C.get('vbars'): bars += slats(fc, d, C['vbars'], 0.045, r=0.005)
+        hb, vb = C.get('hbars'), C.get('vbars')
+        if not vb: vb = max(6, int(14 * abs(c[1][0] - c[0][0])))     # egg-crate mesh so the opening reads as a grille, not a flat panel
+        if hb: bars += slats(fc, d, hb, 0.045, r=0.006, horiz=True, lo=0.2, hi=0.8)
+        bars += slats(fc, d, vb, 0.045, r=0.004)
         if bars: out.setdefault('grille_bars', []).append(merge(*bars))
     for (x, z, R) in F_.get('round_lamps', []):          # small round lamps (fog / park) in their own pockets
         for s in (1, -1): lamp_pocket(s * x, z, R, False, 'turn', out, lens_name='lamp_turn')
@@ -193,10 +195,10 @@ def x_rear():
     D_ = R_.get('diffuser')
     if D_:
         Dw = D_['w'] * 0.82                                # a modest diffuser: inside the tail, short fins (Edgar: too big)
-        fins = [rbox((0, yT + 0.17, D_.get('z', 0.13)), (Dw, 0.30, 0.014), 0.005, 2)]
+        fins = [rbox((0, yT + 0.24, D_.get('z', 0.13)), (Dw, 0.30, 0.014), 0.005, 2)]          # tucked under the tail, nothing behind it
         for x in np.linspace(-Dw / 2 + 0.12, Dw / 2 - 0.12, D_.get('fins', 6)):
             if abs(x) < D_.get('gap', 0.25): continue
-            fins.append(rbox((x, yT + 0.15, D_.get('z', 0.13) + 0.04), (0.010, 0.26, 0.085), 0.003, 2))
+            fins.append(rbox((x, yT + 0.22, D_.get('z', 0.13) + 0.035), (0.010, 0.22, 0.07), 0.003, 2))
         out['diffuser'] = [merge(*fins)]
     LV = R_.get('louvres')
     if LV:
@@ -279,7 +281,7 @@ def x_shut_lines():
     lines = []; r, off = 0.0026, 0.0012
     d0, d1 = S['door']; zsill = S.get('zsill', 0.24)
     yA = y_where_h(0.12, True)
-    for s in (1, -1):
+    for s in ((1, -1) if S.get('doors', True) else ()):
         X = 3.0 * s; d = (-s, 0, 0)
         zt = upper(d1, 60, 60)['wall'][0, 1] + 0.012
         lines.append(surf_line([(X, d1, z) for z in np.linspace(zt, zsill, 50)], d, off, r))

@@ -792,37 +792,38 @@
   },
   {
    "id": "ccc_supercar",
-   "title": "Supercar v20",
+   "title": "Supercar v21",
    "date": "2026-11-29",
-   "glb": "data/ccc_supercar_v20.glb",
-   "sha256": "7029ee2ff9226669ae99c6cad6e743b93176811dd5001402ea16ef65255aa988",
-   "thumb": "img/ccc_supercar_v20.jpg",
+   "glb": "data/ccc_supercar_v21.glb",
+   "sha256": "3884ab31e0ed558052abe41d114ee04679c9e043bb9d6035a3a3d8ce16ebdca1",
+   "thumb": "img/ccc_supercar_v21.jpg",
    "photos": [
-    "img/ccc_supercar_v20.jpg",
-    "img/ccc_supercar_v20_views.jpg",
-    "img/ccc_supercar_v20_before_after.jpg"
+    "img/ccc_supercar_v21.jpg",
+    "img/ccc_supercar_v21_views.jpg",
+    "img/ccc_supercar_v21_details.jpg",
+    "img/ccc_supercar_v21_before_after.jpg"
    ],
-   "summary": "The same supercar with Edgar's v19 notes fixed: the hood's 2-5 mm lumps (the \"modelling clay\" look in the Materials light) are gone, left and right now match; the tail lamps and the dark rear panel no longer run into each other (the panel's top corners step down under the lamps with a clean painted band between), each lamp has one clean chrome bezel (no second ring or red strip on the paint), the pits along the band between the lamps and the lumps on the rear corners are gone. Full detail 1.51 million triangles; game copy 188k. Before/after in the photos.",
-   "source": "recon/supercar_clean/v20 (hood.py, rearsym.py, tail3.py, cuthook3.py) on the v19 skin, then the v18 build (BODY_DEC=1.0 viewer, 0.045 game). Evidence: evidence/supercar_v20.",
+   "summary": "The same supercar with Edgar's v20 close-ups fixed: smoother reflections on the doors, behind the side windows, at the A-pillar base and on the haunches (the file now keeps 16-bit surface normals, which removes the blotchy swirls in glossy paint), the headlamp openings follow the lamps with no dark gap, the tail lamp outer ends are closed, the lamp bezels have clean tips, the arches end on the sill line with no blue slivers, and the mirrors are rebuilt (shaped housing, dark glass in a black rim, slim stalk). Full detail 1.52 million triangles; game copy 193k. Before/after and close-ups in the photos.",
+   "source": "recon/supercar_clean/v21 (flank.py, zfit.py, fillslit.py, lampedge.py, fixbezel.py, parts16.py, cuthook4.py) on the v20 skin, then the v18 build (BODY_DEC=1.0 viewer, 0.045 game). Evidence: evidence/supercar_v21.",
    "checks": [
     [
-     "Same car: outline vs the original game car 98.4% top, 97.6% side, 97.9% front",
+     "Same car: outline vs the original game car 98.4% top, 97.7% side, 97.8% front",
      true
     ],
     [
-     "Before/after v19 vs v20 at the hood, tail lamps, rear panel and rear corners (in the photos)",
+     "Before/after v20 vs v21 at the paint reflections, headlamp, tail lamp end, mirror and arch ends (in the photos)",
      true
     ],
     [
-     "Full detail: 1.51M triangles in the viewer (viewer-car limit 2M triangles / 40 MB)",
+     "Full detail: 1.52M triangles in the viewer (viewer-car limit 2M triangles / 40 MB)",
      true
     ],
     [
-     "Game copy under 200k triangles (187,928, data/ccc_supercar_v20_game.glb)",
+     "Game copy under 200k triangles (192,955, data/ccc_supercar_v21_game.glb)",
      true
     ],
     [
-     "Owner look review on v20",
+     "Owner look review on v21",
      null
     ],
     [
@@ -833,7 +834,7 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/ccc_supercar_v20_game.glb"
+   "game_glb": "data/ccc_supercar_v21_game.glb"
   },
   {
    "id": "ccc_hotrod",
@@ -1491,16 +1492,16 @@
   },
   {
    "id": "ccc_groovy_van",
-   "title": "Groovy Van v3",
-   "date": "2026-11-28",
-   "glb": "data/ccc_groovy_van_v3.glb",
-   "sha256": "541dfce4f23e044150af7baf9e6bbc6ebe61d68bd744aff48d109248981c3ae4",
-   "thumb": "img/ccc_groovy_van_v3.jpg",
+   "title": "Groovy Van v3.1",
+   "date": "2026-11-29",
+   "glb": "data/ccc_groovy_van_v3_1.glb",
+   "sha256": "87581b5bc6e29a8a91b62d4fb0458bb5211803a159bd66a10b406c6131494200",
+   "thumb": "img/ccc_groovy_van_v3_1.jpg",
    "photos": [
-    "img/ccc_groovy_van_v3.jpg",
+    "img/ccc_groovy_van_v3_1.jpg",
     "img/ccc_groovy_van_v3_before_after.jpg"
    ],
-   "summary": "Cross Country Chaos Groovy Van (game slot 61_groovy_van), v3 (2026-11-28), built against real-van references (recon/novelty/SPECS.md: the 60s Chevy Sportvan / Ford Econoline the cartoon van is usually traced to). New: every door is a closed outline (cab door over the front wheel, a curb-side cargo door, twin rear doors to the floor), chrome door handles and rear hinges as their own parts, marker lamps with a chrome reflector behind the lens, deeper turn lamps, tinted (not black) privacy glass, the spare tyre on a carrier tray clamped to two rack bars. Kept from v2: teal lower body, green upper body over a hard belt crease, orange stripe and flowers, see-through cab with seats and dash, round headlamps, slatted grille, chrome bumpers, rub strip, mirrors, ladder, roof rack, whitewalls. The paint shop colour slot is the same as v2. 5.10 m long, 2.23 m wide, 2.31 m tall; metres, Y up, nose -Z.",
+   "summary": "v3.1 (2026-11-29, after the Claude/Gemini release review): the green/teal edge is cut exactly along the belt line round the front corners (it was a sawtooth by the mirror), and the orange stripe follows the front corner closely (no teal notch); nothing else changed. Cross Country Chaos Groovy Van (game slot 61_groovy_van), v3 (2026-11-28), built against real-van references (recon/novelty/SPECS.md: the 60s Chevy Sportvan / Ford Econoline the cartoon van is usually traced to). New: every door is a closed outline (cab door over the front wheel, a curb-side cargo door, twin rear doors to the floor), chrome door handles and rear hinges as their own parts, marker lamps with a chrome reflector behind the lens, deeper turn lamps, tinted (not black) privacy glass, the spare tyre on a carrier tray clamped to two rack bars. Kept from v2: teal lower body, green upper body over a hard belt crease, orange stripe and flowers, see-through cab with seats and dash, round headlamps, slatted grille, chrome bumpers, rub strip, mirrors, ladder, roof rack, whitewalls. The paint shop colour slot is the same as v2. 5.10 m long, 2.23 m wide, 2.31 m tall; metres, Y up, nose -Z.",
    "source": "Procedural Blender build recon/novelty/groovy_van_g3.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the before/after photo is v2 (top) against v3 (bottom). v3 passes the vehicle self-review gates VG01-VG22 (engine/vehicle/self_review.py with recipes/vehicles/ccc_groovy_van.json); gates that cannot apply are listed in the recipe's not_applicable with the reason.",
    "checks": [
     [
@@ -1508,7 +1509,7 @@
      true
     ],
     [
-     "Triangles: 89,578 (limit 100,000)",
+     "Triangles: 91,926 (limit 100,000)",
      true
     ],
     [
@@ -1538,16 +1539,16 @@
   },
   {
    "id": "ccc_shaggy_dog",
-   "title": "Shaggy Dog Van v3",
-   "date": "2026-11-28",
-   "glb": "data/ccc_shaggy_dog_v3.glb",
-   "sha256": "51867c26ce04b10c9cede2c314fce61a7dc68de5e380dba3a59d3a890b12c045",
-   "thumb": "img/ccc_shaggy_dog_v3.jpg",
+   "title": "Shaggy Dog Van v3.1",
+   "date": "2026-11-29",
+   "glb": "data/ccc_shaggy_dog_v3_1.glb",
+   "sha256": "203bdacefbd66915eb1ba8ee73ce65dc66475bb7045c0fdf8e2597facf777b50",
+   "thumb": "img/ccc_shaggy_dog_v3_1.jpg",
    "photos": [
-    "img/ccc_shaggy_dog_v3.jpg",
+    "img/ccc_shaggy_dog_v3_1.jpg",
     "img/ccc_shaggy_dog_v3_before_after.jpg"
    ],
-   "summary": "Cross Country Chaos Shaggy Dog Van (game slot 65_shaggy_dog_van), v3 (2026-11-28), built against references for the shag-carpet dog van (recon/novelty/SPECS.md: a Ford Econoline E-150 covered in shag carpeting with ears, nose, tongue and a tail). New: chrome door handles on escutcheon plates with the coat trimmed round them (cab door each side, cargo door on the curb side), tinted privacy glass, nostrils lifted off pure black so they keep their form, ear tufts rooted on the ears, darker fur shaded evenly. Kept from v2: about 2,500 separate fur locks in three tan tones, big black nose, pink tongue, floppy ears, tail, see-through cab, round headlamps, chrome wheels. The paint shop colour slot is the same as v2. 5.58 m long, 2.27 m wide, 2.49 m tall; metres, Y up, nose -Z.",
+   "summary": "v3.1 (2026-11-29, after the Claude/Gemini release review): the tail now grows from the rear roof edge (it was rooted on the rear window), and the coat is denser (3,175 locks, was 2,521) so less bare paint shows; the ear roots are sunk into the roof edge so the ears sit on the body. Cross Country Chaos Shaggy Dog Van (game slot 65_shaggy_dog_van), v3 (2026-11-28), built against references for the shag-carpet dog van (recon/novelty/SPECS.md: a Ford Econoline E-150 covered in shag carpeting with ears, nose, tongue and a tail). New: chrome door handles on escutcheon plates with the coat trimmed round them (cab door each side, cargo door on the curb side), tinted privacy glass, nostrils lifted off pure black so they keep their form, ear tufts rooted on the ears, darker fur shaded evenly. Kept from v2: about 2,500 separate fur locks in three tan tones, big black nose, pink tongue, floppy ears, tail, see-through cab, round headlamps, chrome wheels. The paint shop colour slot is the same as v2. 5.58 m long, 2.27 m wide, 2.49 m tall; metres, Y up, nose -Z.",
    "source": "Procedural Blender build recon/novelty/shaggy_dog_g3.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the before/after photo is v2 (top) against v3 (bottom). v3 passes the vehicle self-review gates VG01-VG22 (engine/vehicle/self_review.py with recipes/vehicles/ccc_shaggy_dog.json); gates that cannot apply are listed in the recipe's not_applicable with the reason.",
    "checks": [
     [
@@ -1555,7 +1556,7 @@
      true
     ],
     [
-     "Triangles: 90,636 (limit 100,000)",
+     "Triangles: 98,548 (limit 100,000)",
      true
     ],
     [
@@ -3273,21 +3274,21 @@
    "category": "creatures"
   },
   {
-   "id": "cr2_brachiosaurus",
+   "id": "cr2_brachiosaurus_v2",
    "title": "Brachiosaurus (realistic)",
-   "date": "2026-11-28",
-   "glb": "data/cr2_brachiosaurus.glb",
-   "sha256": "be75329fac97e50468819fc5b07413bcef7c31e472cc141be21ce1bac3efbb52",
-   "thumb": "img/cr2_brachiosaurus.jpg",
+   "date": "2026-11-29",
+   "glb": "data/cr2_brachiosaurus_v2.glb",
+   "sha256": "e3c7b15647a7f324fbdb4310115fa751d32a198313601cde132c5e2a28b07c80",
+   "thumb": "img/cr2_brachiosaurus_v2.jpg",
    "photos": [
-    "img/cr2_brachiosaurus.jpg",
-    "img/cr2_brachiosaurus_moves.jpg"
+    "img/cr2_brachiosaurus_v2.jpg",
+    "img/cr2_brachiosaurus_v2_moves.jpg"
    ],
-   "summary": "Realistic Brachiosaurus, replacing the cartoon Long-neck. 22 m long with the long upright neck, small head with the raised nose crest, deep chest, longer front legs than back legs, pillar feet and olive hide. Fixes from Edgar's 22:31 review: the floating tail piece is gone, the bare paint patches are refilled, and eyes are added. Edgar 23:26: eyes needed to be better, so they are now real glossy eyeballs (amber iris, black pupil, highlight) set in sockets with raised lids. Rigged with Idle, Walk, Run, Sit and Lay.",
-   "source": "App words build 20261128T193937Z-0df1e4 (mf-gen-jobs app_model.glb): reference views drawn by the app from the words \"Brachiosaurus dinosaur, realistic\", shape by Hunyuan3D-2mv on the RunPod GPU, scaled to the real animal. Finished in ModelForge with recon/creatures_v2/finish.py (floating pieces removed, bare and odd paint patches refilled from neighbouring skin, soles darkened, eyes added) and rigged with Rig it (host/rig.mjs). Licence record: generated by our own pipeline from AI-drawn views; no photos, scans or third-party meshes.",
+   "summary": "Realistic Brachiosaurus, replacing the cartoon Long-neck. 22 m long with the long upright neck, small head with the raised nose crest, deep chest, longer front legs than back legs, pillar feet and olive hide. Fixes from Edgar's 22:31 review: the floating tail piece is gone, the bare paint patches are refilled, and eyes are added. Edgar 23:26: eyes needed to be better, so they are now real glossy eyeballs (amber iris, black pupil, highlight) set in sockets with raised lids. Rigged with Idle, Walk, Run, Sit and Lay. v2 has a working mouth: the jaw opens on its own bone, with a dark red palate, tongue, throat, cheeks and small peg teeth at the front. New moves: Browse (neck stretches up into the treetops, bites, pulls and chews), Eat (head down, bites and chews) and Roar; the jaw also moves a little with each breath in Idle.",
+   "source": "App words build 20261128T193937Z-0df1e4 (mf-gen-jobs app_model.glb): reference views drawn by the app from the words \"Brachiosaurus dinosaur, realistic\", shape by Hunyuan3D-2mv on the RunPod GPU, scaled to the real animal. Finished in ModelForge with recon/creatures_v2/finish.py (floating pieces removed, bare and odd paint patches refilled from neighbouring skin, soles darkened, eyes added) and rigged with Rig it (host/rig.mjs). Mouth added with recon/creatures_v2/mouth.py (skin cut along the lips, inside of the mouth and teeth built from the head's own shape) and rigged again with Rig it (jaw bone). Licence record: generated by our own pipeline from AI-drawn views; no photos, scans or third-party meshes.",
    "checks": [
     [
-     "One surface, 194,426 triangles (library limit 200,000), paint not metal, texture 2048 x 2048",
+     "Body, mouth, teeth and eyes together 198,948 triangles (library limit 200,000), paint not metal, texture 2048 x 2048",
      true
     ],
     [
@@ -3295,11 +3296,15 @@
      true
     ],
     [
-     "Eyes: separate glossy eyeballs (22 cm, amber iris, black pupil) in sockets with raised lids, moving with the head",
+     "Mouth: lips cut cleanly, opens up to about 35 degrees, palate, tongue, throat and cheek walls inside, 24 peg teeth; whole model within 200,000 triangles",
      true
     ],
     [
-     "Rigged: 18 bones, Idle, Walk, Run, Sit, Lay (press the clip buttons in the Workbench); shape at rest unchanged",
+     "Rigged: 19 bones including a jaw, Idle, Walk, Run, Sit, Lay, Eat, Browse, Roar (press the clip buttons in the Workbench); shape at rest unchanged",
+     true
+    ],
+    [
+     "Eyes: separate glossy eyeballs (22 cm, amber iris, black pupil) in sockets with raised lids, moving with the head",
      true
     ],
     [
@@ -3307,8 +3312,8 @@
      null
     ],
     [
-     "Look review (Edgar): approved 2026-11-28 (\"Looks good\")",
-     true
+     "Look review (Edgar): v1 approved 2026-11-28; mouth and new moves to check",
+     null
     ],
     [
      "Game copy: not in Cross Country Chaos until Edgar approves",
@@ -3445,18 +3450,18 @@
    "category": "creatures"
   },
   {
-   "id": "cr2_pteranodon_v2",
+   "id": "cr2_pteranodon_v3",
    "title": "Pteranodon (realistic)",
    "date": "2026-11-29",
-   "glb": "data/cr2_pteranodon_v2.glb",
-   "sha256": "2bce39ea89277ce41adb004ce24ca05e5e76097f32a31c0304eba097ca3a7fa3",
-   "thumb": "img/cr2_pteranodon_v2.jpg",
+   "glb": "data/cr2_pteranodon_v3.glb",
+   "sha256": "85f92385a11caeec3f3a2a36a228b4dbdedc64797c00f99637efd0a9ef5d1bc6",
+   "thumb": "img/cr2_pteranodon_v3.jpg",
    "photos": [
-    "img/cr2_pteranodon_v2.jpg",
-    "img/cr2_pteranodon_v2_moves.jpg"
+    "img/cr2_pteranodon_v3.jpg",
+    "img/cr2_pteranodon_v3_moves.jpg"
    ],
-   "summary": "Realistic Pteranodon for the dinosaur and jungle maps, v2 with a full colour and skin pass after Edgar's review (v1 was one flat beige). Seabird-style colouring: dark slate-brown back, cream belly and throat; dark charcoal-brown wings with paler undersides, a darker trailing edge, fine fibres running out along the span and branching blood vessels; a crest going from grey to deep red and orange with dark bands; an ivory beak with a grey-black tip; dark scaly legs and feet. Skin grain, scales and membrane wrinkles are in a normal map so they catch the light. 6.5 m wingspan, rigged with Idle, Walk, Flap and Glide.",
-   "source": "App words build 20261128T195424Z-21cf6c (mf-gen-jobs app_model.glb): reference views drawn by the app from the words \"Pteranodon longiceps, realistic\", shape by Hunyuan3D-2mv on the RunPod GPU, scaled to a 6.5 m wingspan. Finished in ModelForge with recon/creatures_v2/finish.py (bare and odd paint patches refilled from neighbouring skin, painted-on eye marks erased, glossy eyeballs set in sockets with raised lids, feet on the ground) then painted with recon/creatures_v2/paint_pteranodon.py (colours from region and surface direction following museum reconstructions, all computed, no photo pixels) and rigged with Rig it (host/rig.mjs). Licence record: generated by our own pipeline from AI-drawn views; no photos, scans or third-party meshes.",
+   "summary": "Realistic Pteranodon for the dinosaur and jungle maps, v3: long wings that narrow to sharp swept-back tips (v2 ended in round paddles), with the full colour and skin pass from v2. Seabird-style colouring: dark slate-brown back, cream belly and throat; dark charcoal-brown wings with paler undersides, a darker trailing edge, fine fibres running out along the span and branching blood vessels; a crest going from grey to deep red and orange with dark bands; an ivory beak with a grey-black tip; dark scaly legs and feet. Skin grain, scales and membrane wrinkles are in a normal map so they catch the light. 7 m wingspan, rigged with Idle, Walk, Flap and Glide.",
+   "source": "App words build 20261128T195424Z-21cf6c (mf-gen-jobs app_model.glb): reference views drawn by the app from the words \"Pteranodon longiceps, realistic\", shape by Hunyuan3D-2mv on the RunPod GPU, scaled to a 6.5 m wingspan. Finished in ModelForge with recon/creatures_v2/finish.py (bare and odd paint patches refilled from neighbouring skin, painted-on eye marks erased, glossy eyeballs set in sockets with raised lids, feet on the ground) then the wingtips drawn out to points with recon/creatures_v2/wingtips.py, then painted with recon/creatures_v2/paint_pteranodon.py (colours from region and surface direction following museum reconstructions, all computed, no photo pixels) and rigged with Rig it (host/rig.mjs). Licence record: generated by our own pipeline from AI-drawn views; no photos, scans or third-party meshes.",
    "checks": [
     [
      "One model 200,000 triangles: body 193,856 (the shortest 6,144 inside edges merged, none on a paint seam) plus eyeballs 6,144; paint not metal, texture 2048 x 2048",
@@ -3467,11 +3472,15 @@
      true
     ],
     [
+     "Wingtips: each wing narrows along the wing finger to a sharp point that sweeps back (Edgar 2026-11-29: rounded tips looked cartoonish)",
+     true
+    ],
+    [
      "Rigged as a winged animal: 18 bones (body, neck, head, two 3-joint wings, legs, tail), Idle, Walk, Flap, Glide (press the clip buttons in the Workbench); shape at rest unchanged",
      true
     ],
     [
-     "Size 6.5 m wingspan (Pteranodon 5.6 to 7 m). Body 4.96 m nose to tail and 3.36 m tall to the crest tip are on the large side because the build stands with its wings half open",
+     "Size 7.0 m wingspan (Pteranodon 5.6 to 7 m). Body 4.96 m nose to tail and 3.36 m tall to the crest tip are on the large side because the build stands with its wings half open",
      null
     ],
     [
@@ -3835,15 +3844,15 @@
   },
   {
    "id": "exo_c8",
-   "title": "American Mid-Engine GT (C8-style) v2",
+   "title": "American Mid-Engine GT (C8-style) v3",
    "date": "2026-11-29",
-   "glb": "data/exo_c8_v2.glb",
-   "sha256": "8cd50c06d4d3d0e15f0b8e648fd1683ab063653b0489a20a7b4e6cb34419bbfa",
-   "thumb": "img/exo_c8_v2_thumb.jpg",
+   "glb": "data/exo_c8_v3.glb",
+   "sha256": "362df0ef3b4d572dfa3efbd573b9662506f61988f50708681e17258ff7159206",
+   "thumb": "img/exo_c8_v3_thumb.jpg",
    "photos": [
-    "img/exo_c8_v2_views.jpg"
+    "img/exo_c8_v3_views.jpg"
    ],
-   "summary": "Corvette look-alike: mid-engine C8-style coupe (no badges). Built for Cross Country Chaos at its published size (4.630 x 1.934 x 1.234 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain Torch red by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats, crisp flat sides and the big door-to-quarter intake. v1 kept as the rollback.",
+   "summary": "Corvette look-alike: mid-engine C8-style coupe (no badges). Built for Cross Country Chaos at its published size (4.630 x 1.934 x 1.234 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain Torch red by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats, crisp flat sides and the big door-to-quarter intake. v3 (Claude and Gemini release review of v2): whole top lifts over the wheels (no pontoon fenders), dark wheel-well tubs, diffuser tucked under the tail, egg-crate grille mesh. v2 kept as the rollback.",
    "source": "Procedural build recon/exotics/exotic_g1.py --car=c8 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7 No photo pixels, no textures. Geometry: ours. Look-alike with no logos or badges.",
    "checks": [
     [
@@ -3851,15 +3860,15 @@
      true
     ],
     [
-     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v2)",
+     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v3)",
      true
     ],
     [
-     "Game copy under 100k triangles (95,360)",
+     "Game copy under 100k triangles (96,004)",
      true
     ],
     [
-     "Owner look review on v2",
+     "Owner look review on v3",
      null
     ],
     [
@@ -3874,19 +3883,19 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/exo_c8_v2_game.glb"
+   "game_glb": "data/exo_c8_v3_game.glb"
   },
   {
    "id": "exo_c2",
-   "title": "Split-Window Sting Coupe ('63 Corvette-style) v2",
+   "title": "Split-Window Sting Coupe ('63 Corvette-style) v3",
    "date": "2026-11-29",
-   "glb": "data/exo_c2_v2.glb",
-   "sha256": "3d88076fc760daa41f1b65a3561985274e0bc04df3f5342b71e3de9f1e00d2e2",
-   "thumb": "img/exo_c2_v2_thumb.jpg",
+   "glb": "data/exo_c2_v3.glb",
+   "sha256": "fbcf2ae4b8edb7f2582a04b872182036aa02d5a78a4d1ea713e1708d3a0c90ad",
+   "thumb": "img/exo_c2_v3_thumb.jpg",
    "photos": [
-    "img/exo_c2_v2_views.jpg"
+    "img/exo_c2_v3_views.jpg"
    ],
-   "summary": "Corvette look-alike: '63 split-window Sting Ray-style coupe (no badges). Built for Cross Country Chaos at its published size (4.453 x 1.768 x 1.260 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain Ermine white by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats, long peaked fenders, hidden headlamp pods, split rear window. v1 kept as the rollback.",
+   "summary": "Corvette look-alike: '63 split-window Sting Ray-style coupe (no badges). Built for Cross Country Chaos at its published size (4.453 x 1.768 x 1.260 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain Ermine white by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats, long peaked fenders, hidden headlamp pods, split rear window. v3 (Claude and Gemini release review of v2): whole top lifts over the wheels (no pontoon fenders), dark wheel-well tubs, diffuser tucked under the tail, egg-crate grille mesh. v2 kept as the rollback.",
    "source": "Procedural build recon/exotics/exotic_g1.py --car=c2 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7 No photo pixels, no textures. Geometry: ours. Look-alike with no logos or badges.",
    "checks": [
     [
@@ -3894,15 +3903,15 @@
      true
     ],
     [
-     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v2)",
+     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v3)",
      true
     ],
     [
-     "Game copy under 100k triangles (99,679)",
+     "Game copy under 100k triangles (97,052)",
      true
     ],
     [
-     "Owner look review on v2",
+     "Owner look review on v3",
      null
     ],
     [
@@ -3917,19 +3926,19 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/exo_c2_v2_game.glb"
+   "game_glb": "data/exo_c2_v3_game.glb"
   },
   {
    "id": "exo_f40",
-   "title": "Twin-Turbo Berlinetta (F40-style) v2",
+   "title": "Twin-Turbo Berlinetta (F40-style) v3",
    "date": "2026-11-29",
-   "glb": "data/exo_f40_v2.glb",
-   "sha256": "b2831a9a72b988589fbb0453da61fc2402b2460425781d80d524d32d98024e27",
-   "thumb": "img/exo_f40_v2_thumb.jpg",
+   "glb": "data/exo_f40_v3.glb",
+   "sha256": "fb6c657c79d151db5950ec01ad2c3339f683a93a0b9e6a26517ff639a1213ac0",
+   "thumb": "img/exo_f40_v3_thumb.jpg",
    "photos": [
-    "img/exo_f40_v2_views.jpg"
+    "img/exo_f40_v3_views.jpg"
    ],
-   "summary": "Ferrari look-alike: F40-style twin-turbo berlinetta with the big wing (no badges). Built for Cross Country Chaos at its published size (4.358 x 1.970 x 1.124 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain Rosso corsa red by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats. v1 kept as the rollback.",
+   "summary": "Ferrari look-alike: F40-style twin-turbo berlinetta with the big wing (no badges). Built for Cross Country Chaos at its published size (4.358 x 1.970 x 1.124 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain Rosso corsa red by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats. v3 (Claude and Gemini release review of v2): whole top lifts over the wheels (no pontoon fenders), dark wheel-well tubs, diffuser tucked under the tail, egg-crate grille mesh. v2 kept as the rollback.",
    "source": "Procedural build recon/exotics/exotic_g1.py --car=f40 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.55 --qbody=0.64 No photo pixels, no textures. Geometry: ours. Look-alike with no logos or badges.",
    "checks": [
     [
@@ -3937,15 +3946,15 @@
      true
     ],
     [
-     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v2)",
+     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v3)",
      true
     ],
     [
-     "Game copy under 100k triangles (94,411)",
+     "Game copy under 100k triangles (95,040)",
      true
     ],
     [
-     "Owner look review on v2",
+     "Owner look review on v3",
      null
     ],
     [
@@ -3960,19 +3969,19 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/exo_f40_v2_game.glb"
+   "game_glb": "data/exo_f40_v3_game.glb"
   },
   {
    "id": "exo_f458",
-   "title": "Italian V8 Berlinetta (458-style) v2",
+   "title": "Italian V8 Berlinetta (458-style) v3",
    "date": "2026-11-29",
-   "glb": "data/exo_f458_v2.glb",
-   "sha256": "e8166a04df9a5748117fa9276f694a9f7b7cd875c2ac6de85d21f1c3cb09d560",
-   "thumb": "img/exo_f458_v2_thumb.jpg",
+   "glb": "data/exo_f458_v3.glb",
+   "sha256": "8077aef44a68426aeee29507f9bb7a296feaa19e47b55666a3e67e32cdd7318a",
+   "thumb": "img/exo_f458_v3_thumb.jpg",
    "photos": [
-    "img/exo_f458_v2_views.jpg"
+    "img/exo_f458_v3_views.jpg"
    ],
-   "summary": "Ferrari look-alike: 458-style V8 berlinetta (no badges). Built for Cross Country Chaos at its published size (4.527 x 1.937 x 1.213 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain Rosso corsa red by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats. v1 kept as the rollback.",
+   "summary": "Ferrari look-alike: 458-style V8 berlinetta (no badges). Built for Cross Country Chaos at its published size (4.527 x 1.937 x 1.213 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain Rosso corsa red by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats. v3 (Claude and Gemini release review of v2): whole top lifts over the wheels (no pontoon fenders), dark wheel-well tubs, diffuser tucked under the tail, egg-crate grille mesh. v2 kept as the rollback.",
    "source": "Procedural build recon/exotics/exotic_g1.py --car=f458 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7 No photo pixels, no textures. Geometry: ours. Look-alike with no logos or badges.",
    "checks": [
     [
@@ -3980,15 +3989,15 @@
      true
     ],
     [
-     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v2)",
+     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v3)",
      true
     ],
     [
-     "Game copy under 100k triangles (95,333)",
+     "Game copy under 100k triangles (95,965)",
      true
     ],
     [
-     "Owner look review on v2",
+     "Owner look review on v3",
      null
     ],
     [
@@ -4003,19 +4012,19 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/exo_f458_v2_game.glb"
+   "game_glb": "data/exo_f458_v3_game.glb"
   },
   {
    "id": "exo_cx75",
-   "title": "Jaguar C-X75 concept (2010) v2",
+   "title": "Jaguar C-X75 concept (2010) v3",
    "date": "2026-11-29",
-   "glb": "data/exo_cx75_v2.glb",
-   "sha256": "e3d61a78d9d999ab815051d0dbc380263f2240da358df7531a300038f9a42408",
-   "thumb": "img/exo_cx75_v2_thumb.jpg",
+   "glb": "data/exo_cx75_v3.glb",
+   "sha256": "fddf3dd0563d2373c6fad3c6133966d7d79e98df8b8447f39ac57b34ca99e6f2",
+   "thumb": "img/exo_cx75_v3_thumb.jpg",
    "photos": [
-    "img/exo_cx75_v2_views.jpg"
+    "img/exo_cx75_v3_views.jpg"
    ],
-   "summary": "Real concept supercar: Jaguar C-X75 (2010 Paris show car). Built for Cross Country Chaos at its published size (4.647 x 2.020 x 1.204 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain white by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats. v1 kept as the rollback.",
+   "summary": "Real concept supercar: Jaguar C-X75 (2010 Paris show car). Built for Cross Country Chaos at its published size (4.647 x 2.020 x 1.204 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain white by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats. v3 (Claude and Gemini release review of v2): whole top lifts over the wheels (no pontoon fenders), dark wheel-well tubs, diffuser tucked under the tail, egg-crate grille mesh. v2 kept as the rollback.",
    "source": "Procedural build recon/exotics/exotic_g1.py --car=cx75 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.73 No photo pixels, no textures. Geometry: ours. Real concept car name: private development, Edgar reviews rights before any public use.",
    "checks": [
     [
@@ -4023,15 +4032,15 @@
      true
     ],
     [
-     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v2)",
+     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v3)",
      true
     ],
     [
-     "Game copy under 100k triangles (96,660)",
+     "Game copy under 100k triangles (96,828)",
      true
     ],
     [
-     "Owner look review on v2",
+     "Owner look review on v3",
      null
     ],
     [
@@ -4046,19 +4055,19 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/exo_cx75_v2_game.glb"
+   "game_glb": "data/exo_cx75_v3_game.glb"
   },
   {
    "id": "exo_gt90",
-   "title": "Ford GT90 concept (1995) v2",
+   "title": "Ford GT90 concept (1995) v3",
    "date": "2026-11-29",
-   "glb": "data/exo_gt90_v2.glb",
-   "sha256": "7d57667f2de2f0ebc1b131d4827d9bf577728e1c9898bfa959ecbe7e87031490",
-   "thumb": "img/exo_gt90_v2_thumb.jpg",
+   "glb": "data/exo_gt90_v3.glb",
+   "sha256": "fe1a3fdaf93958eaf2aa4ed7da441d501327f19419a5b463057df973fde843d6",
+   "thumb": "img/exo_gt90_v3_thumb.jpg",
    "photos": [
-    "img/exo_gt90_v2_views.jpg"
+    "img/exo_gt90_v3_views.jpg"
    ],
-   "summary": "Real concept supercar: Ford GT90 (1995 Detroit show car), New Edge styling. Built for Cross Country Chaos at its published size (4.470 x 1.963 x 1.140 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain white by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats, hexagon arches clear the tyres. v1 kept as the rollback.",
+   "summary": "Real concept supercar: Ford GT90 (1995 Detroit show car), New Edge styling. Built for Cross Country Chaos at its published size (4.470 x 1.963 x 1.140 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain white by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats, hexagon arches clear the tyres. v3 (Claude and Gemini release review of v2): whole top lifts over the wheels (no pontoon fenders), dark wheel-well tubs, diffuser tucked under the tail, egg-crate grille mesh. v2 kept as the rollback.",
    "source": "Procedural build recon/exotics/exotic_g1.py --car=gt90 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7 No photo pixels, no textures. Geometry: ours. Real concept car name: private development, Edgar reviews rights before any public use.",
    "checks": [
     [
@@ -4066,15 +4075,15 @@
      true
     ],
     [
-     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v2)",
+     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v3)",
      true
     ],
     [
-     "Game copy under 100k triangles (92,438)",
+     "Game copy under 100k triangles (93,114)",
      true
     ],
     [
-     "Owner look review on v2",
+     "Owner look review on v3",
      null
     ],
     [
@@ -4089,19 +4098,19 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/exo_gt90_v2_game.glb"
+   "game_glb": "data/exo_gt90_v3_game.glb"
   },
   {
    "id": "exo_stratos0",
-   "title": "Lancia Stratos Zero concept (1970) v2",
+   "title": "Lancia Stratos Zero concept (1970) v3",
    "date": "2026-11-29",
-   "glb": "data/exo_stratos0_v2.glb",
-   "sha256": "97e60d98ec52f36fe331f9de66e0b5838f74b0b66284bd1f3ea2440b2cb32d3c",
-   "thumb": "img/exo_stratos0_v2_thumb.jpg",
+   "glb": "data/exo_stratos0_v3.glb",
+   "sha256": "d202d9a33464669bdfe2cb83bbaddabc4fc75bc9929cadd05b6dd2090613fd70",
+   "thumb": "img/exo_stratos0_v3_thumb.jpg",
    "photos": [
-    "img/exo_stratos0_v2_views.jpg"
+    "img/exo_stratos0_v3_views.jpg"
    ],
-   "summary": "Real concept supercar: Bertone Lancia Stratos Zero (1970), 84 cm tall wedge. Built for Cross Country Chaos at its published size (3.581 x 1.727 x 0.846 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain Rosso red by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats, a true 84 cm wedge with the windshield starting over the front wheels. v1 kept as the rollback.",
+   "summary": "Real concept supercar: Bertone Lancia Stratos Zero (1970), 84 cm tall wedge. Built for Cross Country Chaos at its published size (3.581 x 1.727 x 0.846 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain Rosso red by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats, a true 84 cm wedge with the windshield starting over the front wheels. v3 (Claude and Gemini release review of v2): whole top lifts over the wheels (no pontoon fenders), dark wheel-well tubs, diffuser tucked under the tail, egg-crate grille mesh, no side doors (entry through the windshield). v2 kept as the rollback.",
    "source": "Procedural build recon/exotics/exotic_g1.py --car=stratos0 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7 No photo pixels, no textures. Geometry: ours. Real concept car name: private development, Edgar reviews rights before any public use.",
    "checks": [
     [
@@ -4109,15 +4118,15 @@
      true
     ],
     [
-     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v2)",
+     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v3)",
      true
     ],
     [
-     "Game copy under 100k triangles (89,223)",
+     "Game copy under 100k triangles (86,912)",
      true
     ],
     [
-     "Owner look review on v2",
+     "Owner look review on v3",
      null
     ],
     [
@@ -4132,24 +4141,24 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/exo_stratos0_v2_game.glb"
+   "game_glb": "data/exo_stratos0_v3_game.glb"
   },
   {
    "id": "comet63_v1",
-   "title": "1963 Mercury Comet sedan v1",
+   "title": "1963 Mercury Comet sedan v2",
    "date": "2026-11-29",
-   "glb": "data/comet63_v1.glb",
-   "sha256": "dc17d2979cbe1545d588d9aca6cd8821b87615749e8373e5abf30375c2cd03fc",
-   "thumb": "img/comet63_v1.jpg",
+   "glb": "data/comet63_v2.glb",
+   "sha256": "9156651ad990bf6a4777865e7d71ece7b66c0cfc8dfd9ee4c6e74f5c4ac758b8",
+   "thumb": "img/comet63_v2.jpg",
    "photos": [
-    "img/comet63_v1_views.jpg",
+    "img/comet63_v2_views.jpg",
     "img/comet63_v1_colours.jpg"
    ],
-   "summary": "Edgar's parking-lot 1963 Mercury Comet four-door sedan, v1 (2026-11-29): dark navy custom, lowered, on polished 10-spoke alloys with low-profile tyres and blue brake calipers. Quad headlamps with LED halo rings in chrome cups, full-width fine grille, ribbed chrome fender tips, Comet script on the hood lip and deck, three chrome hash marks behind the front arches, rear-quarter spear with dark insert and C O M E T letters, canted stubby fins over three round tail lamps a side, ribbed chrome tail panel, wraparound bumpers, chrome door mirrors, antenna, black bench seats and fuzzy dice. Navy by default; colour options black, red, turquoise and white (colours photo). Wheels are separate nodes at their axle centres. 4.95 m long (published 194.8 in), 114 in wheelbase (published); width, height and track are estimates. Metres, Y up, nose -Z.",
+   "summary": "Edgar's parking-lot 1963 Mercury Comet four-door sedan, v2 (2026-11-29, after Edgar's review: roof 1.6 in lower, deck rolls down to the tail between the fins, hood flush with the fenders with no dip at the front, interior visible through the side glass): dark navy custom, lowered, on polished 10-spoke alloys with low-profile tyres and blue brake calipers. Quad headlamps with LED halo rings in chrome cups, full-width fine grille, ribbed chrome fender tips, Comet script on the hood lip and deck, three chrome hash marks behind the front arches, rear-quarter spear with dark insert and C O M E T letters, canted stubby fins over three round tail lamps a side, ribbed chrome tail panel, wraparound bumpers, chrome door mirrors, antenna, black bench seats and fuzzy dice. Navy by default; colour options black, red, turquoise and white (colours photo). Wheels are separate nodes at their axle centres. 4.95 m long (published 194.8 in), 114 in wheelbase (published); width 70.5 in (published 70.4 in); height 52.1 in on this lowered car (published stock 54.5 in); track estimated. Metres, Y up, nose -Z.",
    "source": "Procedural Blender build recon/comet/comet_g1.py (analytic one-skin body from the sedan/cruiser method, lamp kit recon/kit/lampkit.py). Sizes and year from recon/comet/SPECS.md (sources listed there); the 9 owner photos decide fitted parts. No scan, no textures, no photo pixels, no maker badges other than the Comet script and letters. Ambient occlusion baked to vertex colour. Owner photos and video are private and not in the repo.",
    "checks": [
     [
-     "Outline against Edgar's 9 photos, per photo (recon/comet/photo_gates.py, pass 0.90; development photos, not an independent test): worst 0.903 left side, 0.904 front 3/4 right, then 0.925-0.960; all 9 pass",
+     "Outline against Edgar's 9 photos, per photo (recon/comet/photo_gates.py, pass 0.90; development photos, not an independent test): worst 0.909 front 3/4 right, others 0.924-0.960; all 9 pass (rear 3/4 left re-solved from the earlier cameras, 0.932)",
      true
     ],
     [
@@ -4157,15 +4166,19 @@
      true
     ],
     [
-     "Triangles: Workbench master about 200k; game copy (--q=0.33 --qbody=0.6) 97,447, under 100k",
+     "Triangles: Workbench master about 193k; game copy (--q=0.3 --qbody=0.65) 97,754, under 100k",
      true
     ],
     [
-     "Still differs: trunk speaker box and driver not modelled, owner's snake fender badge kept as a plain oval, width/height/track estimated",
+     "Still differs: tail lamp band is plain chrome (the car has red lamp housings with chrome grille panels), trunk speaker box and driver not modelled, snake fender badge kept as a plain oval, track estimated",
      null
     ],
     [
      "Engine sound: from the engine sounds thread",
+     null
+    ],
+    [
+     "Release review (Claude, Gemini, OpenAI)",
      null
     ],
     [

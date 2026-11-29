@@ -40,3 +40,26 @@ From Edgar's parking-lot video (Drive file `1H4b44bQlM5tBDefR6L5Uqd644w0-_5N8`, 
 Idle about 761 rpm (lumpy), 2.4 s idle loop from 3.1 s, rev clips at 12.6 s (3 blips) and 15.0 s (2 blips), 95 % clean,
 wind/handling flagged after 15 s when the camera moves. Only idle is recorded, so above ~1,000-1,450 rpm the game uses its
 coded muscle V8. **Not approved, not in the game.** Next recording: see "What to record" on the Sounds page.
+
+## RPM loops, pitch, crossfade and one-shots (Edgar 2026-11-29)
+
+Edgar asked for a loop-based engine: each steady engine speed is a seamless loop, live rpm drives pitch, neighbouring loops
+crossfade, and quick blips and lift-off crackle are separate one-shots. Gemini does the listening.
+
+- **Gemini listens** (`host/sound-listen.mjs`): the clip's audio goes to Gemini (key stays on Railway) from the Sounds page
+  ("Have Gemini listen", `POST /api/sounds/listen`) or from the `sound-listen` workflow (`tools/sound/listen.mjs`, results on the
+  `sound-listens` branch). Gemini returns segments (idle, steady, blip, crackle, pull_away, noise), loop candidates, the pulse
+  timing and what is not the engine. Its JSON is range-checked (`cleanHints`) and never trusted blindly.
+- **Loops are locked on the waveform**: `buildSoundSet(..., { hints })` cuts each loop at Gemini's marks, then moves the end
+  (within one engine cycle) to where the waveform matches the start and crossfades a quarter cycle (15-60 ms). The rpm of each loop
+  comes from the pulse count; if Gemini heard a different rpm the notes say so. Gemini's noise marks keep those stretches out.
+- **Player** (`SampleEngine`, same in car-game `src/engine_samples.js`): each loop plays at rpm / loop rpm, held to
+  1/maxStretch .. maxStretch (`engine.maxStretch`, default 1.5); loops crossfade with equal power on a log-rpm scale.
+  `engine.coveredRpm` says how far the recording reaches. A recorded-only set (`engine.handoff: false`) holds its pitch above
+  that; other sets hand the top end to the coded voice.
+- **One-shots** have a `kind`: `blip` (rev_N.wav; old sets: every one-shot), `crackle` (crackle_N.wav), `pull_away`
+  (pullaway_N.wav). `trigger(kind)` plays one (taking turns between clips); during a blip or pull-away the loops dip, since the
+  clip has its own idle in it. The game triggers a blip on a throttle stab while stopped, crackle on lift-off from high revs,
+  pull-away when a stopped car moves off on full throttle.
+- To cover the whole rev range the car must be recorded held at about 2,000, 3,500 and 4,500 rpm: no amount of stretching an
+  idle makes a believable 4,000 rpm (Edgar: "sounds like it's blowing bubbles").

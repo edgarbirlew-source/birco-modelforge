@@ -13,6 +13,7 @@ import { handleCorrections, versionFileFor, libraryIdForPath } from './correctio
 import { handleAppearance } from './appearance.mjs';
 import { handleBuilds } from './builds.mjs'; // Uploads screen: type what to make, ModelForge starts the build itself
 import { handleSounds } from './sounds.mjs'; // car engine sounds made from the owner's videos
+import { handleSoundListen } from './sound-listen.mjs'; // Gemini listens to an engine clip and marks loops, blips and crackle
 import { handleRemoved } from './removed.mjs'; // Delete button: hide a model from the lists, restore from the Archive (files kept)
 import { handleFaceReview } from './face-review.mjs'; // Claude, Gemini and OpenAI review a person avatar's expressions (owner only)
 import { handleReleaseReview } from './release-review.mjs'; // Claude, Gemini and OpenAI review a model before it goes into the game
@@ -164,6 +165,10 @@ http.createServer(async (req, res) => {
     try { return await handleBuilds(req, res, url, { json, send, security, authed: r => !!PASSWORD && authed(r), inboxKeyOk: k => !!INBOX_KEY && !!k && same(sign('k:' + k), sign('k:' + INBOX_KEY)) }); }
     catch (e) { console.error('builds route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong. Nothing was started.' }); return; }
   }
+  if (path === '/api/inbox/sound-listen') { // sound-listen workflow (GitHub Actions identity): Gemini listens to an engine clip
+    try { return await handleSoundListen(req, res, url, { json }); }
+    catch (e) { console.error('sound listen route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; }
+  }
   if (path === '/api/inbox/release-review') { // release-review workflow (GitHub Actions identity): three AI reviews of a model
     try { return await handleReleaseReview(req, res, url, { json }); }
     catch (e) { console.error('release review route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; }
@@ -230,6 +235,7 @@ http.createServer(async (req, res) => {
   if (path === '/api/sounds' || path.startsWith('/api/sounds/')) {
     if (!authed(req)) return json(res, 401, { error: 'Sign in to use car sounds.' });
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
+    if (path === '/api/sounds/listen') { try { return await handleSoundListen(req, res, url, { json }); } catch (e) { console.error('sound listen route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; } }
     return handleSounds(req, res, url, { json, send, root: ROOT });
   }
   if (path === '/api/removed' || path.startsWith('/api/removed/')) { // Delete button (models move to Deleted models; nothing is erased)
