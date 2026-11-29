@@ -199,7 +199,8 @@ _lock = lock
 
 def lock(p, n, d, L, w, rng):
     # v3.2 (release review 3: locks read as sharp shards with bare paint between): broader, flatter locks, shaded smooth
-    return _lock(p, n, d, L, w * 1.35, rng)
+    n = np.asarray(n, float); n = n / np.linalg.norm(n)
+    return _lock(np.asarray(p, float) - n * 0.18 * w, n, d, L, w * 1.35, rng)   # sunk so the broader lock stands no further off
 
 
 def tone():
