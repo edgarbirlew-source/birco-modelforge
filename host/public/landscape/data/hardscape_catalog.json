@@ -1,0 +1,726 @@
+{
+ "_doc": "Written by recon/landscape/lsc_hardscape_g1.py. One entry per accessory; sizes are the LOD0 solid bounds in metres (below_grade = depth buried under the ground line).",
+ "glb": "data/lsc_hardscape_v1.glb",
+ "items": [
+  {
+   "id": "lsc_hardscape#planter_square",
+   "node": "planter_square",
+   "title": "Concrete planter 24 in",
+   "category": "planters",
+   "sub": "container",
+   "dims_m": {
+    "w": 0.64,
+    "h": 0.61,
+    "d": 0.64,
+    "below_grade": 0.0
+   },
+   "tris": [
+    44,
+    44,
+    44
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#planter_pot_round",
+   "node": "planter_pot_round",
+   "title": "Terracotta pot 20 in",
+   "category": "planters",
+   "sub": "container",
+   "dims_m": {
+    "w": 0.538,
+    "h": 0.433,
+    "d": 0.538,
+    "below_grade": 0.0
+   },
+   "tris": [
+    332,
+    192,
+    108
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#planter_trough",
+   "node": "planter_trough",
+   "title": "Cedar planter box 4 ft",
+   "category": "planters",
+   "sub": "container",
+   "dims_m": {
+    "w": 1.239,
+    "h": 0.424,
+    "d": 0.426,
+    "below_grade": 0.0
+   },
+   "tris": [
+    264,
+    264,
+    264
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#raised_bed_4x8",
+   "node": "raised_bed_4x8",
+   "title": "Cedar raised bed 4 x 8 ft",
+   "category": "planters",
+   "sub": "raised bed",
+   "dims_m": {
+    "w": 2.439,
+    "h": 0.3,
+    "d": 1.219,
+    "below_grade": 0.0
+   },
+   "tris": [
+    464,
+    464,
+    464
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#edging_steel",
+   "node": "edging_steel",
+   "title": "Steel edging 8 ft",
+   "category": "edging",
+   "sub": "steel",
+   "dims_m": {
+    "w": 2.439,
+    "h": 0.015,
+    "d": 0.013,
+    "below_grade": 0.127
+   },
+   "tris": [
+    110,
+    110,
+    110
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#edging_brick_soldier",
+   "node": "edging_brick_soldier",
+   "title": "Brick soldier edging 8 ft",
+   "category": "edging",
+   "sub": "brick",
+   "dims_m": {
+    "w": 2.38,
+    "h": 0.051,
+    "d": 0.08,
+    "below_grade": 0.156
+   },
+   "tris": [
+    380,
+    380,
+    380
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#edging_stone",
+   "node": "edging_stone",
+   "title": "Fieldstone edging 8 ft",
+   "category": "edging",
+   "sub": "stone",
+   "dims_m": {
+    "w": 2.474,
+    "h": 0.106,
+    "d": 0.161,
+    "below_grade": 0.06
+   },
+   "tris": [
+    2730,
+    1762,
+    1762
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#trellis_panel",
+   "node": "trellis_panel",
+   "title": "Cedar trellis 2 x 6 ft",
+   "category": "structures",
+   "sub": "trellis",
+   "dims_m": {
+    "w": 0.647,
+    "h": 2.129,
+    "d": 0.046,
+    "below_grade": 0.0
+   },
+   "tris": [
+    1308,
+    1308,
+    1308
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#arbor_arch",
+   "node": "arbor_arch",
+   "title": "Garden arbor 4 ft",
+   "category": "structures",
+   "sub": "arbor",
+   "dims_m": {
+    "w": 1.539,
+    "h": 2.295,
+    "d": 0.91,
+    "below_grade": 0.0
+   },
+   "tris": [
+    1654,
+    1326,
+    1106
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#pergola_10x10",
+   "node": "pergola_10x10",
+   "title": "Cedar pergola 10 x 10 ft",
+   "category": "structures",
+   "sub": "pergola",
+   "dims_m": {
+    "w": 3.349,
+    "h": 2.768,
+    "d": 3.449,
+    "below_grade": 0.0
+   },
+   "tris": [
+    2476,
+    2476,
+    2476
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#gazebo_octagon_12",
+   "node": "gazebo_octagon_12",
+   "title": "Octagon gazebo 12 ft",
+   "category": "structures",
+   "sub": "gazebo",
+   "dims_m": {
+    "w": 3.785,
+    "h": 3.809,
+    "d": 3.785,
+    "below_grade": 0.0
+   },
+   "tris": [
+    2818,
+    2818,
+    2818
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#bench_park",
+   "node": "bench_park",
+   "title": "Park bench 6 ft",
+   "category": "furniture",
+   "sub": "bench",
+   "dims_m": {
+    "w": 1.829,
+    "h": 0.883,
+    "d": 0.559,
+    "below_grade": 0.0
+   },
+   "tris": [
+    648,
+    648,
+    648
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#bench_backless",
+   "node": "bench_backless",
+   "title": "Stone bench 5 ft",
+   "category": "furniture",
+   "sub": "bench",
+   "dims_m": {
+    "w": 1.524,
+    "h": 0.457,
+    "d": 0.406,
+    "below_grade": 0.0
+   },
+   "tris": [
+    44,
+    44,
+    44
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#picnic_table",
+   "node": "picnic_table",
+   "title": "Picnic table 6 ft",
+   "category": "furniture",
+   "sub": "table",
+   "dims_m": {
+    "w": 1.83,
+    "h": 0.746,
+    "d": 1.558,
+    "below_grade": 0.0
+   },
+   "tris": [
+    644,
+    644,
+    644
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#fountain_tiered",
+   "node": "fountain_tiered",
+   "title": "Three-tier fountain",
+   "category": "water features",
+   "sub": "fountain",
+   "dims_m": {
+    "w": 1.829,
+    "h": 1.96,
+    "d": 1.829,
+    "below_grade": 0.0
+   },
+   "tris": [
+    1436,
+    814,
+    476
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#bird_bath",
+   "node": "bird_bath",
+   "title": "Bird bath",
+   "category": "water features",
+   "sub": "bird bath",
+   "dims_m": {
+    "w": 0.62,
+    "h": 0.71,
+    "d": 0.62,
+    "below_grade": 0.0
+   },
+   "tris": [
+    476,
+    276,
+    156
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#rain_garden_basin",
+   "node": "rain_garden_basin",
+   "title": "Rain garden basin 10 ft",
+   "category": "water features",
+   "sub": "rain garden",
+   "dims_m": {
+    "w": 3.848,
+    "h": 0.15,
+    "d": 3.848,
+    "below_grade": 0.25
+   },
+   "tris": [
+    5006,
+    2564,
+    1166
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#path_light",
+   "node": "path_light",
+   "title": "Path light 18 in",
+   "category": "lighting",
+   "sub": "path",
+   "dims_m": {
+    "w": 0.18,
+    "h": 0.46,
+    "d": 0.18,
+    "below_grade": 0.15
+   },
+   "tris": [
+    358,
+    220,
+    140
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#bollard_light",
+   "node": "bollard_light",
+   "title": "LED bollard 30 in",
+   "category": "lighting",
+   "sub": "bollard",
+   "dims_m": {
+    "w": 0.192,
+    "h": 0.752,
+    "d": 0.192,
+    "below_grade": 0.0
+   },
+   "tris": [
+    84,
+    84,
+    84
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#lamp_post",
+   "node": "lamp_post",
+   "title": "Lamp post 8 ft",
+   "category": "lighting",
+   "sub": "post",
+   "dims_m": {
+    "w": 0.3,
+    "h": 2.653,
+    "d": 0.3,
+    "below_grade": 0.0
+   },
+   "tris": [
+    454,
+    338,
+    268
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#street_light",
+   "node": "street_light",
+   "title": "Street light 25 ft",
+   "category": "lighting",
+   "sub": "street",
+   "dims_m": {
+    "w": 2.749,
+    "h": 7.62,
+    "d": 0.44,
+    "below_grade": 0.0
+   },
+   "tris": [
+    260,
+    220,
+    196
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#fence_privacy_6ft",
+   "node": "fence_privacy_6ft",
+   "title": "Privacy fence 6 ft (8 ft bay)",
+   "category": "fences",
+   "sub": "wood",
+   "dims_m": {
+    "w": 2.527,
+    "h": 1.879,
+    "d": 0.13,
+    "below_grade": 0.0
+   },
+   "tris": [
+    1492,
+    1492,
+    1492
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#fence_picket_4ft",
+   "node": "fence_picket_4ft",
+   "title": "Picket fence 3 ft (8 ft bay)",
+   "category": "fences",
+   "sub": "wood",
+   "dims_m": {
+    "w": 2.547,
+    "h": 1.259,
+    "d": 0.14,
+    "below_grade": 0.0
+   },
+   "tris": [
+    1080,
+    1080,
+    1080
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#fence_split_rail",
+   "node": "fence_split_rail",
+   "title": "Split-rail fence (10 ft bay)",
+   "category": "fences",
+   "sub": "wood",
+   "dims_m": {
+    "w": 3.248,
+    "h": 1.219,
+    "d": 0.148,
+    "below_grade": 0.0
+   },
+   "tris": [
+    264,
+    232,
+    184
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#fence_wrought_iron",
+   "node": "fence_wrought_iron",
+   "title": "Ornamental steel fence 4 ft (8 ft bay)",
+   "category": "fences",
+   "sub": "metal",
+   "dims_m": {
+    "w": 2.518,
+    "h": 1.419,
+    "d": 0.08,
+    "below_grade": 0.0
+   },
+   "tris": [
+    2134,
+    2134,
+    2134
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#fence_chain_link",
+   "node": "fence_chain_link",
+   "title": "Chain-link fence 4 ft (10 ft bay)",
+   "category": "fences",
+   "sub": "metal",
+   "dims_m": {
+    "w": 3.128,
+    "h": 1.309,
+    "d": 0.076,
+    "below_grade": 0.0
+   },
+   "tris": [
+    256,
+    256,
+    256
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#stone_wall_dry",
+   "node": "stone_wall_dry",
+   "title": "Dry-stack stone wall 30 in (8 ft)",
+   "category": "walls",
+   "sub": "stone",
+   "dims_m": {
+    "w": 2.48,
+    "h": 0.843,
+    "d": 0.543,
+    "below_grade": 0.019
+   },
+   "tris": [
+    3368,
+    2326,
+    2326
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#retaining_wall_block",
+   "node": "retaining_wall_block",
+   "title": "Block retaining wall 32 in (8 ft)",
+   "category": "walls",
+   "sub": "retaining",
+   "dims_m": {
+    "w": 2.443,
+    "h": 0.889,
+    "d": 0.415,
+    "below_grade": 0.002
+   },
+   "tris": [
+    874,
+    722,
+    722
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#paver_brick_herringbone",
+   "node": "paver_brick_herringbone",
+   "title": "Brick pavers, herringbone (4 x 4 ft)",
+   "category": "paving",
+   "sub": "brick",
+   "dims_m": {
+    "w": 1.219,
+    "h": 0.003,
+    "d": 1.219,
+    "below_grade": 0.058
+   },
+   "tris": [
+    2528,
+    2528,
+    2528
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#paver_running_bond",
+   "node": "paver_running_bond",
+   "title": "Concrete pavers, running bond (4 x 4 ft)",
+   "category": "paving",
+   "sub": "concrete",
+   "dims_m": {
+    "w": 1.219,
+    "h": 0.003,
+    "d": 1.219,
+    "below_grade": 0.058
+   },
+   "tris": [
+    2540,
+    2540,
+    2540
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#paver_square_slab",
+   "node": "paver_square_slab",
+   "title": "Concrete slabs 24 in (4 x 4 ft)",
+   "category": "paving",
+   "sub": "concrete",
+   "dims_m": {
+    "w": 1.219,
+    "h": 0.002,
+    "d": 1.219,
+    "below_grade": 0.049
+   },
+   "tris": [
+    140,
+    140,
+    140
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#stepping_stone",
+   "node": "stepping_stone",
+   "title": "Flagstone stepping stone 18 in",
+   "category": "paving",
+   "sub": "stone",
+   "dims_m": {
+    "w": 0.457,
+    "h": 0.025,
+    "d": 0.536,
+    "below_grade": 0.04
+   },
+   "tris": [
+    52,
+    36,
+    24
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#bridge_garden_arched",
+   "node": "bridge_garden_arched",
+   "title": "Arched garden bridge 8 ft",
+   "category": "structures",
+   "sub": "bridge",
+   "dims_m": {
+    "w": 2.544,
+    "h": 1.165,
+    "d": 1.044,
+    "below_grade": 0.044
+   },
+   "tris": [
+    3708,
+    2816,
+    2388
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#sprinkler_spray_popup",
+   "node": "sprinkler_spray_popup",
+   "title": "Pop-up spray head 4 in",
+   "category": "irrigation",
+   "sub": "spray",
+   "dims_m": {
+    "w": 0.06,
+    "h": 0.12,
+    "d": 0.058,
+    "below_grade": 0.15
+   },
+   "tris": [
+    182,
+    182,
+    182
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#sprinkler_rotor",
+   "node": "sprinkler_rotor",
+   "title": "Rotor sprinkler head",
+   "category": "irrigation",
+   "sub": "rotor",
+   "dims_m": {
+    "w": 0.08,
+    "h": 0.1,
+    "d": 0.08,
+    "below_grade": 0.2
+   },
+   "tris": [
+    194,
+    194,
+    194
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  },
+  {
+   "id": "lsc_hardscape#valve_box",
+   "node": "valve_box",
+   "title": "Irrigation valve box",
+   "category": "irrigation",
+   "sub": "valve",
+   "dims_m": {
+    "w": 0.503,
+    "h": 0.015,
+    "d": 0.376,
+    "below_grade": 0.3
+   },
+   "tris": [
+    44,
+    44,
+    44
+   ],
+   "status": "finished-candidate",
+   "source": "lsc_hardscape_v1.glb"
+  }
+ ]
+}
