@@ -230,6 +230,9 @@ function renderDeleted() {
 
 // ---------- lists ----------
 let LIB = [], JOBS = [], QUOTE = null;
+// Raw app builds that were finished into a library model (its source names the build) stay off the list, so only the
+// finished, rigged model shows (Edgar 2026-11-29 opened the plain beige raw Pteranodon build instead of the coloured v2).
+let FINISHED = new Set();
 const itemHtml = it => `<div class="item" data-key="${esc(it.key)}">${it.thumb ? `<img alt="" src="${esc(it.thumb)}">` : '<div class="ph">3D</div>'}<div>${it.rmKey && !it.deleted ? `<button type="button" class="mf-rm-mini" data-del="1" aria-label="Delete ${esc(it.title)}">Delete</button>` : ''}<b>${esc(it.title)}</b><small>${esc(it.sub)}</small>${it.tag ? `<span class="tag ${it.tagCls}">${esc(it.tag)}</span>` : ''}</div></div>`;
 function bindList(el, items) { el.onclick = e => { const k = e.target.closest('.item')?.dataset.key; const it = items.find(x => x.key === k); if (!it) return; if (e.target.closest('[data-del]')) { deleteItem(it); return; } show(it); }; }
 const STATUS = { queued: ['Waiting for the builder', 'warn'], building: ['Building', 'warn'], starting: ['Starting', 'warn'], processing: ['Making the model', 'warn'], succeeded: ['Ready', 'ok'], failed: ['Failed, not usable', 'bad'], canceled: ['Canceled', 'bad'] };
@@ -275,7 +278,7 @@ async function loadLib() {
     document.querySelector('h1').textContent = 'Archive'; $('libh').textContent = 'Archived models';
     document.querySelector('.sub').innerHTML = 'Models you deleted (with Restore), then old, rejected and unfinished models taken out of the library. No file here was erased. <a href="/models/">Back to the library</a>';
     $('archlink').hidden = true; $('madecard').hidden = true; $('make').hidden = true;
-  } else { await window.mfRemove.load(); LIB = d.models.filter(m => !window.mfRemove.has(m.id)).map(m => ({ ...m, wb: true, key: m.id, rmKey: m.id, rmFrom: 'library', game: window.mfRemove.gameNote(m), sub: `${m.kind} · ${m.date}`, glb: m.glb, tag: !m.checks.every(c => c[1] !== false) ? 'Check failed' : m.use === 'preview' ? 'Draft' : 'Checks pass', tagCls: !m.checks.every(c => c[1] !== false) ? 'bad' : m.use === 'preview' ? 'warn' : 'ok' })); }
+  } else { await window.mfRemove.load(); FINISHED = new Set(d.models.flatMap(m => String(m.source || '').match(/\b\d{8}T\d{6}Z-[0-9a-f]{6}\b/g) || [])); LIB = d.models.filter(m => !window.mfRemove.has(m.id)).map(m => ({ ...m, wb: true, key: m.id, rmKey: m.id, rmFrom: 'library', game: window.mfRemove.gameNote(m), sub: `${m.kind} · ${m.date}`, glb: m.glb, tag: !m.checks.every(c => c[1] !== false) ? 'Check failed' : m.use === 'preview' ? 'Draft' : 'Checks pass', tagCls: !m.checks.every(c => c[1] !== false) ? 'bad' : m.use === 'preview' ? 'warn' : 'ok' })); }
   const want = new URLSearchParams(location.search).get('m'), first = !ARCHIVE && want?.startsWith('job-') ? null : (LIB.find(x => x.key === want) || LIB[0]);
   if (first) curCat = catOf(first);
   renderCats(); if (first) show(first);
@@ -284,7 +287,7 @@ let pollT = null;
 async function loadJobs() {
   try {
     const r = await fetch('/api/gen/jobs'); if (r.status === 401) { location.href = '/login'; return; }
-    const d = await r.json(); QUOTE = d.quote; JOBS = d.jobs.filter(j => !window.mfRemove.has('job-' + j.id)).map(jobItem); spendLine();
+    const d = await r.json(); QUOTE = d.quote; JOBS = d.jobs.filter(j => !window.mfRemove.has('job-' + j.id) && !FINISHED.has(j.id)).map(jobItem); spendLine();
     renderCats();
     const wanted=new URLSearchParams(location.search).get('m');
     if (!sel && wanted?.startsWith('job-')) {
