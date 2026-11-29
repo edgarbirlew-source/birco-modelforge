@@ -1,0 +1,85 @@
+{
+ "id": "ccc_crawler",
+ "title": "Mud Crawler",
+ "at": "2026-11-29T04:06:09.974Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A chunky sand-coloured amphibious crawler with a boxy cab, wide mudguard shelves and four huge lugged tyres; it reads clearly as the intended Mud Crawler, but the in-game build shows shading faults on the hull.",
+   "problems": [
+    {
+     "part": "Tub side panel between the wheels (in-game side view)",
+     "problem": "The flat side of the tub shows blotchy, dimpled, faceted shading where it should be a clean slab. It looks like bad normals or uneven tessellation on the crowned panel, and it is very visible from the side.",
+     "severity": "major"
+    },
+    {
+     "part": "Mudguard shelves (all in-game views)",
+     "problem": "The shelves render as separate planks with visible cross gaps and lines. This contradicts the 'no seams' game build and reads as a broken or segmented mesh rather than a flat shelf.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wheel hubs (in-game front34 and rear34)",
+     "problem": "At three-quarter angles the rims read as empty chrome rings over a dark hollow, with the hub cap barely visible. They look unfinished compared with the Workbench wheels.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shelves vs cab colour (in-game front34)",
+     "problem": "The shelves read noticeably paler and whiter than the cab and tub, although paint_body is meant to cover all three evenly.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear face (in-game rear34)",
+     "problem": "The rear face is a blank wall with only the tail lamps. Even without seams, the rear door shape is not readable, so the stern looks plain next to the front.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Workbench model is solid and well detailed, and the game version keeps the right silhouette, proportions and wheel placement. However, the in-game tub side shows lumpy, faceted shading, and the shelves look split into planks. Fix the hull normals and smoothing, merge the shelf surfaces, then it should be ready."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Sherp ATV / amphibious balloon-tyre exploration vehicle",
+   "problems": [
+    {
+     "part": "driver-side (left) wing mirror",
+     "problem": "The mirror is floating completely detached in mid-air off the A-pillar/cab with no mounting arm or bracket connecting it to the vehicle body (visible across both Workbench and in-game renders).",
+     "severity": "major"
+    },
+    {
+     "part": "tub side panel",
+     "problem": "Severe normal and smoothing artifacts cause an ugly, jagged diagonal diamond/faceted pattern across the flat vertical hull between the wheels in the in-game model.",
+     "severity": "major"
+    },
+    {
+     "part": "mudguard shelves",
+     "problem": "The flat horizontal mudguard shelves in the in-game model are broken into segmented planks with harsh visible seams and slits across the surface rather than being a clean continuous plate.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The left wing mirror is completely unattached and hovering in empty space, and the central tub hull suffers from broken surface normals causing heavy diagonal shading artifacts in-game. Fix the floating mirror mount and smooth the tub normals before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A chunky, cartoon-style amphibious mud crawler with oversized tires and expedition gear, matching the intended design very well.",
+   "problems": [],
+   "summary": "The in-game model is clean, crisp, and visually robust, with all major shapes and proportions correct for the Mud Crawler's intended look. The wheels are well-centered in their arches, and there are no visible floating parts, holes, or major geometry issues. The simplified game version omits small details like seams, handles, and tread plates, but this is consistent with the game's style and the provided brief. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_crawler_v2.jpg",
+  "ccc_crawler_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

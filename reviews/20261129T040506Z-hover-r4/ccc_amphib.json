@@ -1,0 +1,64 @@
+{
+ "id": "ccc_amphib",
+ "title": "Amphibious Racer",
+ "at": "2026-11-29T04:06:38.045Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A cheerful two-tone teal-and-yellow amphibious roadster with a boat-hull lower body, open cockpit, chrome windscreen and roll bar, which matches its brief well in the game and on the Workbench.",
+   "problems": [
+    {
+     "part": "Teal body paint (in-game)",
+     "problem": "The near-matte teal looks very bright cyan under the game lighting. Large flat areas of the bonnet and rear deck lose most of their shading, so the body form reads flatter than in the Workbench render.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wheel tunnel liners",
+     "problem": "The black arch liners hang below the yellow hull line at the rear edge of each arch, reading like stubby mud flaps. This is clearest in the side view.",
+     "severity": "minor"
+    },
+    {
+     "part": "mount_missiles_rear placement",
+     "problem": "The game's missile pod sits tight against the left seat back and roll-bar upright and visually crowds the cockpit. It does not clearly clip, but a little more clearance would read cleaner.",
+     "severity": "minor"
+    },
+    {
+     "part": "Seat backs",
+     "problem": "In side profile the seat backs stand as tall, thin white slabs that rise above the windscreen and nearly reach the roll bar, which looks slightly stiff.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Amphibious Racer is clean and well built. The wheels sit centred in their arches, the hull, windscreen, lamps, prop and rudder all sit where they should, and there are no floating parts or holes. Only small polish points remain, such as the over-bright cyan, the low-hanging arch liners and a crowded missile mount, so it is fine to ship as is."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 10,
+   "looks_like": "an arcade amphibious sports car with boat-hull styling, armed with vehicle combat weapon mounts",
+   "problems": [],
+   "summary": "The amphibious racer translates cleanly into the game engine. The two-tone teal and yellow hull is smooth and vibrant, wheel arches and ride height are properly aligned with all four wheels grounded, and the weapon hardpoints (machine gun on the roll bar, flank missile, and stern depth charge rack) fit neatly onto the chassis without clipping."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "This model clearly reads as a cartoonish amphibious sports car, closely matching the intended design with a distinct boat hull, open cockpit, and playful proportions.",
+   "problems": [],
+   "summary": "The in-game model is clean and visually appealing, with all major features present and no visible geometry or texture issues. Wheels are well-placed and centered, and the hull shape is smooth and consistent. The simplified game version omits some fine details from the Workbench model, but this is intentional and does not affect the overall quality for gameplay. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": true,
+ "pictures": [
+  "ccc_amphib_v2.jpg",
+  "ccc_amphib_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

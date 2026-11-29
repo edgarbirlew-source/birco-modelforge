@@ -1,0 +1,100 @@
+{
+ "id": "ccc_hover",
+ "title": "Hover Racer",
+ "at": "2026-11-29T04:05:46.170Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A clean, chunky racing hovercraft with twin ducted fans, glass canopy and a segmented black skirt; it reads clearly as the intended Hover Racer and sits well with the game's weapon mounts.",
+   "problems": [
+    {
+     "part": "Hull paint (in-game)",
+     "problem": "The paint draws as a hot, glowing magenta-pink with strong specular hotspots on the deck and nose. It is not the near-matte game purple seen on the Workbench model, so it looks over-saturated next to the rest of the scene.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hull sides and engine hump (in-game)",
+     "problem": "The louvred side intakes and hump louvres seen on the Workbench model are not visible in the in-game side view. The hull flank and hump read as plain blank slabs, so the in-game model loses much of the v2 detail.",
+     "severity": "minor"
+    },
+    {
+     "part": "Nose headlamps (in-game)",
+     "problem": "The headlamps show only as thin dim purple strips in the nose face, with no clear lamp lenses. From the front the nose looks blank.",
+     "severity": "minor"
+    },
+    {
+     "part": "Transom tail lamps (in-game)",
+     "problem": "Only a small single red lamp is visible on the transom. The described tail light bar does not read in-game.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side missile mount",
+     "problem": "The game's missile and its grey bracket sit beside the cockpit and overlap the canopy rim, not on the hump pad (mount_missiles_rear). Check the empty's position or whether the game uses it.",
+     "severity": "minor"
+    },
+    {
+     "part": "Whip antenna",
+     "problem": "The antenna on the fan spine, visible in the Workbench renders, is not visible in any in-game shot.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Hover Racer builds and draws correctly in-game: the fans, ducts, rudders, canopy and skirt are solid, with no floating parts, holes or flicker. The main weaknesses are a glossy over-bright magenta paint and some v2 details (side louvres, headlamps, tail bar) that are lost or very faint in the game file. It can ship, but tone down the paint shine and check the missile mount position."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A futuristic ducted-fan racing hovercraft armed with combat kart weapons.",
+   "problems": [
+    {
+     "part": "thrust fan ducts",
+     "problem": "In the game build, the twin fan ducts are floating in mid-air above the rear deck; the mounting pylons and connecting spine visible in the workbench render are completely missing.",
+     "severity": "major"
+    },
+    {
+     "part": "rear bomb mount and left thrust fan rudders",
+     "problem": "The bomb rack is mounted directly behind the left fan exhaust, blocking the airflow and physically intersecting/interfering with the rudder swing range.",
+     "severity": "major"
+    },
+    {
+     "part": "headlamps",
+     "problem": "The front lighting recesses appear as dark, untextured hollows with no visible lens geometry, DRL textures, or reflectors.",
+     "severity": "minor"
+    },
+    {
+     "part": "side missile mount",
+     "problem": "The green weapon bracket is placed flush against the side of the canopy, clipping awkwardly into the body and completely obstructing the right wing mirror.",
+     "severity": "minor"
+    },
+    {
+     "part": "front deck and bow normals",
+     "problem": "Specular highlights reveal noticeable pinching and wavy shading across the chamfered deck edge and nose curve.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The game-ready build has lost its fan support pylons, leaving the heavy propulsion ducts floating above the hull. Additionally, the weapon placements cause severe clearance issues with the steering rudders and side mirror, and the front lights appear untextured."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, modern racing hovercraft with twin rear fans, a clear canopy, and a bold purple paint job, matching the intended Cross Country Chaos Hover Racer design very well.",
+   "problems": [],
+   "summary": "The in-game model is clean and visually striking, with all major features present and well-proportioned. The skirt, hull, fans, and canopy are all solid and well-integrated, and the wheels (fans) are centered and not floating. No visible holes, gaps, or floating geometry. Colours and materials look correct for the game style. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_hover_v2.jpg",
+  "ccc_hover_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}
