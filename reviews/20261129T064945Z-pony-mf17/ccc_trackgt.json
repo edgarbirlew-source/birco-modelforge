@@ -1,0 +1,92 @@
+{
+ "id": "ccc_trackgt",
+ "title": "Track Pony GT",
+ "at": "2026-11-29T06:50:10.899Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A white Mustang-GTD-style pony track car with bronze rims, hex-mesh grille, hood vents, fender louvres and a tall rear wing; it matches the intended Track Pony GT design well.",
+   "problems": [
+    {
+     "part": "Rear quarters / hips",
+     "problem": "Reflections behind the door and around the rear flare look slightly wavy and soft compared with the crisp front fender, so the surface reads a little lumpy in the rear three-quarter view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear bumper corners",
+     "problem": "The lower rear corners and the tail edge are rounded and blobby, with a soft, slightly melted look around the exhaust and diffuser area rather than a clean crease.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wheels / arches",
+     "problem": "The tyres look a touch small for the arches, leaving a visible gap above the rear wheel in the side view, so the car sits a little high and undertyred for a track build.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps",
+     "problem": "The head lamp strips read as thin dark slots with a small white dot. The see-through LED lens, bowl and tri-bar fang detail barely shows at normal viewing distance.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing",
+     "problem": "In the side view the wing sits far back and high on thin stalks with a boxy endplate, which looks a bit disconnected from the deck. It reads acceptably from other angles.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Track Pony GT now reads as a clean, coherent Mustang-style track car: window trim, pillars, grille, vents, wing and tail mesh all look tidy, with no floating parts or holes. Remaining issues are cosmetic: slightly soft rear quarter reflections, rounded rear bumper corners, slightly small tyres and headlamps that don't show their detail. It is fine to ship, and these can be tidied in a later pass."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A heavily modified track-focused modern muscle car inspired by the Mustang GTD, featuring a widebody kit, hood vents, and a high-mount rear wing.",
+   "problems": [
+    {
+     "part": "Headlight assemblies",
+     "problem": "The front light pockets appear as raw, hollow geometry cutouts with floating LED bars and no outer clear lens or detailed housing, giving the nose an unfinished look.",
+     "severity": "major"
+    },
+    {
+     "part": "Wheels",
+     "problem": "The five-spoke gold rims are excessively flat with no barrel depth, bead lip, or center hub detailing, making them look like basic extruded polygons.",
+     "severity": "major"
+    },
+    {
+     "part": "Front bumper and fender transition",
+     "problem": "Visible shading pinch lines and uneven smoothing where the front bumper wraps around the wheel arch and meets the front fascia corners.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing uprights",
+     "problem": "The rear spoiler stanchions are very blocky, sharp-edged flat extrusions that look unrefined compared to the curved decklid.",
+     "severity": "minor"
+    },
+    {
+     "part": "License plate",
+     "problem": "The rear license plate area is an untextured blank white rectangular card.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall silhouette and aggressive proportions work well for Cross Country Chaos, but the unfinished, lensless hollow headlight pockets and extremely flat, low-detail wheel rims prevent it from being release-ready."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, modern muscle car coupe with clear Mustang GTD inspiration, matching the intended Track Pony GT design.",
+   "problems": [],
+   "summary": "This model is cleanly built and matches the intended design closely, with crisp edges, smooth surfaces, and all key features present and well-placed. The glass, trim, and body lines are sharp and consistent, and the wheels sit properly in their arches. No floating, missing, or misplaced parts are visible. It is ready for release into the game."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_trackgt_mf17.jpg",
+  "ccc_trackgt_mf17_views.jpg"
+ ]
+}

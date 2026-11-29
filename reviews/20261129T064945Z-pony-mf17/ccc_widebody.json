@@ -1,0 +1,97 @@
+{
+ "id": "ccc_widebody",
+ "title": "Widebody Pony",
+ "at": "2026-11-29T06:50:37.074Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A red widebody modern pony-car coupe with a hex-mesh grille, hood scoop, side vents and a raised swan-neck wing; it reads clearly as the intended Widebody Pony, but the tail end looks less finished than the front.",
+   "problems": [
+    {
+     "part": "Rear fascia / tail panel",
+     "problem": "In the rear close-up the tail panel shows wavy, rippled reflections across the area between the lamps and above the plate. The surface reads lumpy and slab-like rather than a crisp bowed tail, and the lower corners bulge unevenly.",
+     "severity": "major"
+    },
+    {
+     "part": "Tail lamps",
+     "problem": "The lamp pockets read as flat red blocks with three black bars. There is no visible see-through lens depth, bowl or projector, so the described LED lens work does not come across.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing",
+     "problem": "In the side and top views the wing and its endplates overhang past the tail. The swan-neck uprights sit right at the deck edge, so the wing looks perched behind the car rather than mounted on the deck.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear quarter / C pillar side",
+     "problem": "The side view shows extra vertical crease lines on the rear quarter behind the door. They read like stray seams rather than a single clean door shut line.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front bumper corners",
+     "problem": "Reflections around the lower intakes and bumper corners are slightly uneven and soft. The front edges are not fully crisp.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear glass (top view)",
+     "problem": "From above, the rear glass is a very large flat black rectangle covering most of the deck. It looks like a painted panel rather than shaped glass.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The front half is strong: clean grille, intakes, splitter, headlamps and well-seated silver wheels, with good red paint. The rear fascia still has visibly rippled, lumpy surfacing, and the tail lamps lack the promised lens depth, so the back looks unfinished next to the front. Smooth the tail panel and give the lamps real depth, and it should be ready."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Modern widebody muscle coupe (Mustang-inspired)",
+   "problems": [
+    {
+     "part": "Rear bumper / exhaust",
+     "problem": "Severe asymmetry between left and right sides: the driver's side (viewer's right) has dual circular exhaust tips set in a bezel, while the passenger's side has an open, hollow rectangular cavity with no exhaust pipes.",
+     "severity": "major"
+    },
+    {
+     "part": "Taillights",
+     "problem": "The taillight housings are mismatched and asymmetrical: the driver's side features a wide, prominent black surround, whereas the passenger's side has a different shape and barely any outer bezel.",
+     "severity": "major"
+    },
+    {
+     "part": "Door and rear quarter panels",
+     "problem": "Visible faceting and wavy surface pinching along the door flanks and lower rocker area in the side profile view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing",
+     "problem": "The rear spoiler blade and mounting struts are very blocky with thick, blunt cross-sections and no aerodynamic profile.",
+     "severity": "minor"
+    },
+    {
+     "part": "License plate",
+     "problem": "Appears as a blank, stark white placeholder rectangle with no texture or frame integration.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has solid muscle car proportions and detailed front grilles, but the rear end is broken and asymmetrical—the taillight housings and lower exhaust cutouts do not match between the left and right sides. Fix the rear symmetry before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, widebody modern muscle car with a strong resemblance to a late-model Mustang, featuring crisp edges, clean window outlines, and detailed lighting.",
+   "problems": [],
+   "summary": "This model is cleanly built and matches the intended design closely, with crisp edges, smooth reflections, and well-defined details throughout. The window trim, lamp housings, and body panel lines are all sharp and properly aligned, with no visible floating pieces, holes, or geometry errors. The wheels are centered and sit well in their arches, and all surfaces are smooth and polished. This is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_widebody_mf17.jpg",
+  "ccc_widebody_mf17_views.jpg"
+ ]
+}
