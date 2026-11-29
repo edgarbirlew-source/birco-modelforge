@@ -73,6 +73,7 @@ jobs:
       - run: pip install numpy scipy trimesh rtree opencv-python-headless scikit-image fast-simplification
       - run: python tests/trust_test.py
       - run: python tests/landscape_registry_test.py   # Landscape Library registry: unique permanent ids, evidence before status, no unsourced sizes, tracker in sync
+      - run: OPENBLAS_NUM_THREADS=1 python tests/landscape_pilot_test.py
       - run: python tests/vehicle_gates_test.py   # vehicle first-run gates: every complaint on the hot rod and police car stays caught
       - run: python tests/kathy_supercar_test.py   # MF-KATHY2b: supercar fixtures + ortho cameras
       - run: python tests/kathy_hull_fit_test.py   # MF-KATHY2c: outline hull fit (synthetic solid)

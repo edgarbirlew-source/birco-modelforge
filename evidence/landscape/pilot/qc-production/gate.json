@@ -1,0 +1,173 @@
+{
+ "rules_version": "model-rules 2026-11-23.3",
+ "results": [
+  {
+   "id": "ls-rock-granite-boulder",
+   "blocking": true,
+   "glb": "ls-rock-granite-boulder-v1.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-23.3",
+    "model_id": "ls-rock-granite-boulder",
+    "kind": "prop",
+    "source": "ls-rock-granite-boulder-v1.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "8,000 triangles, 0.00% zero-area, 0.000% stretched, size 1.60, 1.05, 1.49 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "rock_matte: 0.018"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "ls-rock-granite-boulder_look_side_left.png",
+     "ls-rock-granite-boulder_look_side_left_fold.png",
+     "ls-rock-granite-boulder_look_side_right.png",
+     "ls-rock-granite-boulder_look_front.png",
+     "ls-rock-granite-boulder_look_rear.png",
+     "ls-rock-granite-boulder_look_top.png",
+     "ls-rock-granite-boulder_look_three_quarter.png",
+     "ls-rock-granite-boulder_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 15.0,
+    "glb_sha256": "eb901ce9496630f4b2d79585da3fdb6425d53ce31e4bbb5f5f3d3e58813d2356"
+   }
+  },
+  {
+   "id": "ls-rock-sandstone-boulder",
+   "blocking": true,
+   "glb": "ls-rock-sandstone-boulder-v1.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-23.3",
+    "model_id": "ls-rock-sandstone-boulder",
+    "kind": "prop",
+    "source": "ls-rock-sandstone-boulder-v1.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "7,998 triangles, 0.00% zero-area, 0.000% stretched, size 2.49, 1.12, 1.70 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "rock_matte: 0.016"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "ls-rock-sandstone-boulder_look_side_left.png",
+     "ls-rock-sandstone-boulder_look_side_left_fold.png",
+     "ls-rock-sandstone-boulder_look_side_right.png",
+     "ls-rock-sandstone-boulder_look_front.png",
+     "ls-rock-sandstone-boulder_look_rear.png",
+     "ls-rock-sandstone-boulder_look_top.png",
+     "ls-rock-sandstone-boulder_look_three_quarter.png",
+     "ls-rock-sandstone-boulder_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 12.8,
+    "glb_sha256": "16ac814eccdcf9598f755671cbdab3a92a65636f48f957267deb0e3e5a7b32ca"
+   }
+  },
+  {
+   "id": "ls-terr-georgia-red-clay-soil",
+   "blocking": true,
+   "glb": "ls-terr-georgia-red-clay-soil-v1.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-23.3",
+    "model_id": "ls-terr-georgia-red-clay-soil",
+    "kind": "prop",
+    "source": "ls-terr-georgia-red-clay-soil-v1.glb",
+    "verdict": "PASS",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "6,720 triangles, 0.00% zero-area, 0.000% stretched, size 2.00, 0.09, 2.00 m"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "georgia_red_clay: 0.062"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "ls-terr-georgia-red-clay-soil_look_side_left.png",
+     "ls-terr-georgia-red-clay-soil_look_side_left_fold.png",
+     "ls-terr-georgia-red-clay-soil_look_side_right.png",
+     "ls-terr-georgia-red-clay-soil_look_front.png",
+     "ls-terr-georgia-red-clay-soil_look_rear.png",
+     "ls-terr-georgia-red-clay-soil_look_top.png",
+     "ls-terr-georgia-red-clay-soil_look_three_quarter.png",
+     "ls-terr-georgia-red-clay-soil_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 7.9,
+    "glb_sha256": "1fc61cc0e2e57270c2cfac1ef6d62342ab543d7d00cf77ce51971d71f6f0388c"
+   }
+  }
+ ]
+}
