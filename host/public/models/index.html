@@ -43,6 +43,10 @@ textarea{min-height:60px}
 .cats button{min-height:44px;white-space:normal;text-align:left;margin:0}
 .cats button small{opacity:.8;margin-left:4px}
 .arch{display:block;margin-top:10px;font-size:13px;color:var(--mute)}
+details.mfdet{border:1px solid var(--line);border-radius:6px;margin:4px 0 6px;background:var(--bg)}
+details.mfdet>summary{cursor:pointer;padding:10px 12px;min-height:44px;font-weight:600;list-style-position:inside}
+details.mfdet>summary small{font-weight:400;color:var(--mute);margin-left:6px}
+details.mfdet .mfdet-body{padding:0 12px 10px;max-height:50vh;overflow:auto}
 </style></head><body>
 <div class="wrap">
 <h1>Models</h1>
@@ -186,14 +190,21 @@ window.addEventListener('mf:show-preview',e=>{
   if(asset.id!==expected)return;
   show({...sel,title:sel.title+' · edited copy (after)',glb:url,summary:'Edited copy, not saved yet. Choose Show before to compare, or open Edit with instructions to accept it as a version.',source:'',checks:[],photos:[],wb:false,previewBase:sel});
 });
+function detailsOpen() { try { return localStorage.getItem('mf.models.detailsOpen') === '1'; } catch { return false; } }
 function renderDetails(it) {
   const checks = (it.checks || []).map(([n, ok]) => `<li><span class="${ok === true ? 'ok' : ok === false ? 'bad' : 'warn'}">${ok === true ? '✓ Pass' : ok === false ? '✕ Fail' : '… Waiting'}</span> · ${esc(n)}</li>`).join('');
-  $('details').innerHTML = `<h2 style="margin-top:12px">${esc(it.title)}</h2><p style="margin:0 0 6px">${esc(it.summary || '')}</p>` +
+  // Long notes, source, checks and photos fold away behind "Details" (Edgar 2026-11-29): picking a model and the view stay close together.
+  const nChecks = (it.checks || []).length, nFail = (it.checks || []).filter(c => c[1] === false).length;
+  const inner = (it.summary ? `<p style="margin:0 0 6px">${esc(it.summary)}</p>` : '') +
     (it.source ? `<p class="note" style="margin:0 0 6px">${esc(it.source)}</p>` : '') +
     (checks ? `<b>Checks</b><ul class="checks">${checks}</ul>` : '') +
-    (it.photos?.length ? `<div class="pics">${it.photos.map(p => `<img alt="" src="${esc(p)}">`).join('')}</div>` : '') +
+    (it.photos?.length ? `<div class="pics">${it.photos.map(p => `<img alt="" src="${esc(p)}">`).join('')}</div>` : '');
+  const what = [it.summary || it.source ? 'notes' : '', nChecks ? `${nChecks} check${nChecks === 1 ? '' : 's'}${nFail ? `, ${nFail} failed` : ''}` : '', it.photos?.length ? 'photos' : ''].filter(Boolean).join(' · ');
+  $('details').innerHTML = `<h2 style="margin-top:12px">${esc(it.title)}</h2>` +
+    (inner ? `<details class="mfdet" id="mfdet"${detailsOpen() ? ' open' : ''}><summary>Details <small>${esc(what)}</small></summary><div class="mfdet-body">${inner}</div></details>` : '') +
     (it.glb || it.rmKey ? `<div class="row">${it.glb ? `${it.wb && it.category === 'vehicles' ? `<a href="/workbench/gt40.html?model=lib:${encodeURIComponent(it.key)}"><button>Paint, lights and views</button></a>` : ''}${it.wb ? `<a href="/workbench/?model=lib:${encodeURIComponent(it.key)}"><button>Open in Workbench</button></a>` : ''}<a href="${esc(it.glb)}" download="${esc(it.key)}.glb"><button>Download GLB</button></a>` : ''}${it.rmKey && !it.previewBase ? (it.deleted ? '<button type="button" class="primary" id="restorebtn">Restore</button>' : '<button type="button" class="mf-rm-btn" id="delbtn">Delete</button>') : ''}</div>` : '') +
     (it.deleted ? `<p class="note">Deleted ${esc(new Date(it.deleted.at).toLocaleString())}. Restore puts it back where it was.</p>` : '');
+  const det = $('mfdet'); if (det) det.addEventListener('toggle', () => { try { localStorage.setItem('mf.models.detailsOpen', det.open ? '1' : '0'); } catch {} });
   const del = $('delbtn'); if (del) del.onclick = () => deleteItem(it);
   const res = $('restorebtn'); if (res) res.onclick = () => restoreItem(it, res);
 }

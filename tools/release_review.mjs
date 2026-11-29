@@ -2,6 +2,7 @@
 // Sends each library model's pictures to the app's /api/inbox/release-review, where Claude, Gemini and OpenAI each review
 // it, and writes <out>/<id>.json plus <out>/summary.md. Runs in .github/workflows/release-review.yml, which signs in
 // with its GitHub Actions identity token (audience modelforge-release-review): no secret is stored anywhere.
+// Ids may also be candidates in host/public/models/pending.json (not shown in the app until they pass).
 // Pictures: the library entry's thumb and photos, plus any JPEG/PNG in reviews/pictures/<id>/ (e.g. in-game shots), with
 // reviews/pictures/<id>/about.txt added to the description when present.
 // Usage: node tools/release_review.mjs <out dir> <id> [<id> ...]
@@ -36,6 +37,8 @@ export async function picturesFor(entry) {
 }
 
 const lib = JSON.parse(await readFile(join(MODELS, 'library.json'), 'utf8')).models;
+// candidates not yet shown to anyone (host/public/models/pending.json): reviewed before they reach the library
+if (existsSync(join(MODELS, 'pending.json'))) lib.push(...JSON.parse(await readFile(join(MODELS, 'pending.json'), 'utf8')).models.filter(m => !lib.some(x => x.id === m.id)));
 const tok = await appToken();
 await mkdir(out, { recursive: true });
 const rows = [], details = [];

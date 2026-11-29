@@ -32,6 +32,7 @@ jobs:
       - run: python tools/publish_check.py
       - run: npm install --no-save --no-package-lock eslint@9 && node tools/pages_script_check.mjs   # page scripts: no undeclared names (2026-11-23 Models page break)
       - run: python tools/models_check.py   # AI 3D models on /models/ (Recon v5, CCC supercar): file hash, rig or car contract, no failed check
+      - run: python tools/animal_registry.py --check   # Animal Asset Library: no duplicate animal ids/names; warns when the registry needs a refresh
 
   # Issue #72: the web server's smoke test, including the read-only QC access (public GETs stay public,
   # every other page, write route and unpublished model still needs sign-in).
@@ -57,7 +58,7 @@ jobs:
         working-directory: host
       - run: node test-rig.mjs   # Rig it: person, four-legged animal and car from the library rigged and read back; rocks refused
         working-directory: host
-      - run: node --test test-corrections.mjs test-edit.mjs test-appearance.mjs test-issues.mjs test-sounds.mjs test-release-review.mjs test-face-review.mjs   # car sounds (Sounds page store + sound maker) + Edit with instructions + per-part looks (tap a part) + problem reports with screenshots: edits, checks, versions, rollback, geometry untouched by looks
+      - run: node --test test-corrections.mjs test-edit.mjs test-appearance.mjs test-issues.mjs test-sounds.mjs test-release-review.mjs test-face-review.mjs test-animals.mjs   # animal library page + car sounds (Sounds page store + sound maker) + Edit with instructions + per-part looks (tap a part) + problem reports with screenshots: edits, checks, versions, rollback, geometry untouched by looks
         working-directory: host
 
   # PROJECT HEAD 2026-11-10: change attribution, stable reference points, geometry lock, independence labels.
@@ -71,6 +72,7 @@ jobs:
           python-version: '3.12'
       - run: pip install numpy scipy trimesh rtree opencv-python-headless scikit-image fast-simplification
       - run: python tests/trust_test.py
+      - run: python tests/landscape_registry_test.py   # Landscape Library registry: unique permanent ids, evidence before status, no unsourced sizes, tracker in sync
       - run: python tests/vehicle_gates_test.py   # vehicle first-run gates: every complaint on the hot rod and police car stays caught
       - run: python tests/kathy_supercar_test.py   # MF-KATHY2b: supercar fixtures + ortho cameras
       - run: python tests/kathy_hull_fit_test.py   # MF-KATHY2c: outline hull fit (synthetic solid)
