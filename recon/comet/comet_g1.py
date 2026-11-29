@@ -720,8 +720,11 @@ def build_rear():
         if q_ is not None: pts.append(q_ + n_ * 0.004)
     out.setdefault('tail_panel_chrome', []).append(tube(np.array(pts), 0.0055, 8))
     # centre section: chrome with horizontal ribs (back-up lamps behind it)
-    kit_on_face({'tail_panel_chrome': [LK.frame_ring(0.21, hh_ - 0.004, 0.01, [(0.008, -0.004), (0.008, 0.014), (0.004, 0.017), (0.0, 0.015), (0.0, 0.003)], 4)],
-                 'tail_panel_ribs': [LK.lens_grid(0.21, hh_ - 0.004, 0.01, 0.008, 2, 2, dome=0.0, ribs=6, rib_h=0.003)]},
+    # v3.1: the centre is the same fine chrome grille as the side panels with a slim chrome frame (a plain ribbed
+    # plate read as a second licence plate in the release review); the car's centre is grille, not a plate
+    Gc = LK.egg_crate_grille(0.21, hh_ - 0.012, 0.008, 0.010, rows=4, cols=(10 if Q >= 0.8 else 6), depth=0.022, bar=0.004, recess=0.004, q=Q)
+    kit_on_face({'tail_' + k: v for k, v in Gc.items()}, 0.0, zc, out, rear=True, sink=0.01)
+    kit_on_face({'tail_panel_chrome': [LK.frame_ring(0.21, hh_ - 0.004, 0.01, [(0.008, -0.004), (0.008, 0.014), (0.004, 0.017), (0.0, 0.015), (0.0, 0.003)], 4)]},
                 0.0, zc, out, rear=True, sink=0.006)
     plate = {}
     kit_on_face({'plate_pocket': [LK.frame_ring(0.31, 0.15, 0.012, [(0.012, -0.004), (0.012, 0.012), (0.007, 0.015), (0.0, 0.013), (0.0, 0.002)], 4)],
