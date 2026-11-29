@@ -86,6 +86,18 @@ if band.any() and sole.any():
     t2 = cKDTree(P[band][:, [0, 2]]); _, j = t2.query(P[sole][:, [0, 2]]); C[sole] = C[band][j] * .8
 rep['texels_repainted_pct'] = round(100 * fix.mean(), 2); rep['sole_texels_pct'] = round(100 * sole.mean(), 2)
 
+# ---------- 2c. painted-on marks to remove (--erase=z,y,r;z,y,r: forward position, height, radius in metres, both sides) ----------
+# a build sometimes paints cartoon lines or dots on the face; they take the median skin colour of the ring around them
+rep['erased'] = 0
+for spec in [x for x in opt('erase', '').split(';') if x]:
+    ze_, ye_, re_ = map(float, spec.split(',')); dyz = np.hypot(P[:, 1] - ye_, P[:, 2] - ze_)
+    for side in (1, -1):
+        sd = (P[:, 0] * side > 0)
+        ins, ring = sd & (dyz < re_), sd & (dyz >= re_) & (dyz < 1.6 * re_)
+        if ins.any() and ring.sum() > 10:
+            rc_ = C[ring]; lum_ = rc_ @ np.array([.3, .59, .11], np.float32); skin = np.median(rc_[lum_ >= np.median(lum_)], 0)  # the lighter half: skin, not the mark
+            w_ = np.clip((re_ - dyz[ins]) / (.3 * re_), 0, 1)[:, None]; C[ins] = C[ins] * (1 - w_) + skin * w_; rep['erased'] += int(ins.sum())
+
 # ---------- 3. eyes ----------
 b = open(RIG, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); nodes = j['nodes']
 par = {c: i for i, nd in enumerate(nodes) for c in nd.get('children', [])}
@@ -98,7 +110,7 @@ def wpos(i):
     return p
 byname = {nd.get('name'): i for i, nd in enumerate(nodes)}
 Hj, Nj = wpos(byname['head']), wpos(byname['neck'])
-fwd = np.array([0, 0, 1.]) if 'legFL' in byname and wpos(byname['legFL'])[2] > wpos(byname['legRL'])[2] else np.array([0, 0, -1.])
+fwd = np.array([0, 0, 1.]) if Hj[2] > wpos(byname['hips'])[2] else np.array([0, 0, -1.])  # head in front of the hips
 L = np.ptp(V @ fwd); rho = max(.12 * L, 1.1 * np.linalg.norm(Hj - Nj))
 near = np.linalg.norm(V - Hj, axis=1) < rho
 cand = near & (V[:, 1] < Hj[1] + .12 * rho)
@@ -159,7 +171,8 @@ if balls:  # eyeballs: UV sphere around the look axis; v = angle from the axis /
     q = [(i * (nu + 1) + j, (i + 1) * (nu + 1) + j, (i + 1) * (nu + 1) + j + 1, i * (nu + 1) + j + 1) for i in range(nv) for j in range(nu)]
     fs = np.array([(a, b, c) for a, b, c, _ in q] + [(a, c, d) for a, _, c, d in q])
     a = np.linspace(0, 180, 256)[:, None]  # degrees from the look axis, one row per image line
-    t = np.clip((a - 11) / 19, 0, 1); col = np.array([.62, .42, .12]) * (1 - t) + np.array([.30, .17, .05]) * t  # amber iris, darker out
+    IRIS = {'amber': ([.62, .42, .12], [.30, .17, .05]), 'dark': ([.20, .12, .06], [.07, .045, .025])}[opt('iris', 'amber')]  # deer, bears: dark brown
+    t = np.clip((a - 11) / 19, 0, 1); col = np.array(IRIS[0]) * (1 - t) + np.array(IRIS[1]) * t  # iris, darker out
     col = np.where(a < 11, np.array([.02, .015, .01]), col)  # pupil
     col = np.where((a >= 30) & (a < 36), np.array([.05, .035, .02]), col)  # dark iris rim
     col = np.where(a >= 36, np.array([.10, .07, .04]), col)  # rest of the ball (mostly inside the socket)
