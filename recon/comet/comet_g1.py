@@ -63,18 +63,16 @@ S = dict(
         (-2.48, 0.39), (-2.49, 0.44)],
     HW=[(2.36, 0.83), (2.33, 0.865), (2.28, 0.882), (2.15, 0.89), (1.80, 0.893), (0.00, 0.895), (-1.80, 0.895), (-2.20, 0.893),
         (-2.38, 0.885), (-2.46, 0.87), (-2.49, 0.84)],
-    # greenhouse height above the belt: windshield from the cowl (0.80) up to the roof, roof level 0.30..-0.85,
+    # greenhouse height above the belt (v2: 9% lower after Edgar's 'cab too tall'; overall 52.1 in, lowered car vs 54.5 in stock): windshield from the cowl (0.80) up to the roof, roof level 0.30..-0.85,
     # upright sedan backlight down to the deck at -1.43
-    HC=[(0.95, 0.0), (0.80, 0.0), (0.775, 0.008), (0.74, 0.045), (0.66, 0.13), (0.56, 0.235), (0.46, 0.33), (0.38, 0.39),
-        (0.28, 0.425), (0.12, 0.44), (0.0, 0.443), (-0.60, 0.443), (-0.82, 0.437), (-0.95, 0.42), (-1.05, 0.385),
-        (-1.14, 0.32), (-1.24, 0.22), (-1.33, 0.12), (-1.39, 0.05), (-1.42, 0.012), (-1.44, 0.0), (-1.60, 0.0)],
-    gh_inset=0.185, tumble=0.18, roof_full=0.443,
+    HC=[(0.95, 0.0), (0.8, 0.0), (0.775, 0.007), (0.74, 0.041), (0.66, 0.118), (0.56, 0.214), (0.46, 0.3), (0.38, 0.355), (0.28, 0.387), (0.12, 0.4), (0.0, 0.403), (-0.6, 0.403), (-0.82, 0.398), (-0.95, 0.382), (-1.05, 0.35), (-1.14, 0.291), (-1.24, 0.2), (-1.33, 0.109), (-1.39, 0.046), (-1.42, 0.011), (-1.44, 0.0), (-1.6, 0.0)],
+    gh_inset=0.185, tumble=0.18, roof_full=0.403,
     NT=12.0, NB=10.0, ZC=0.55,
     crease_z=0.815, crease_h=0.005, crease_w=0.035, crease_tuck=9.0, crease_d=0.016,
     end_r=0.024, end_r_back=0.024, roof_edge=0.045, shoulder_a=0.03,
     door_y=(0.80, -0.92), door_b=-0.21, hood_x=0.74, hood_y=(0.95, 2.31), hood_front_z=0.775,
     deck=(-1.50, -2.44, 0.70), deck_z=0.86,
-    ridge_x=(0.70, 0.875), dip_front=0.028, dip_rear=0.075, fin_end=0.5,    # hood below the fender tops; deck well below the fins
+    ridge_x=(0.70, 0.875), dip_front=0.0, dip_rear=0.075, fin_end=0.33, deck_roll=0.5,    # hood below the fender tops; deck well below the fins
     lamp_z=0.62, lamp_x=(0.545, 0.715), tail_lamp_z=0.715, deck_low=0.79,
     paint=(22, 30, 70),          # dark navy (photos); the paint picker recolours paint_body
 )
@@ -148,7 +146,7 @@ def low(y, t):
     if D > 0:      # hood and deck lid sit lower than the fender tops: crisp fender ridges run the length of the car ('50s look)
         ax = np.abs(x); h0, h1 = S['ridge_x']
         wx = np.clip((h1 - ax) / (h1 - h0), 0, 1); wx = wx * wx * (3 - 2 * wx)
-        wz = np.clip((zs - (zt - 0.12)) / 0.12, 0, 1)
+        bz = max(0.12, 1.6 * D); wz = np.clip((zs - (zt - bz)) / bz, 0, 1)      # band wider than the dip: the fin inner wall never folds over
         zs = zs - D * wx * wz * (s >= 0)
     return x, zs
 
@@ -156,7 +154,8 @@ def low(y, t):
 def dip(y):
     sm = lambda t: (lambda u: u * u * (3 - 2 * u))(float(np.clip(t, 0, 1)))
     f = S['dip_front'] * sm((y - Y_WS0 - 0.02) / 0.30) * sm((S['nose'] - 0.03 - y) / 0.28)   # eases out before the nose turn-over
-    r = S['dip_rear'] * sm((Y_BL0 - 0.02 - y) / 0.30) * (S['fin_end'] + (1 - S['fin_end']) * sm((y - S['tail'] - 0.004) / 0.10))   # notch eases to fin_end at the plate; closes just before the tail plate (no fold); fin_tips carry the fins on
+    roll = 1 + S['deck_roll'] * sm((Y_BL0 - 0.20 - y) / (Y_BL0 - 0.20 - S['tail']))     # v2 (Edgar): the deck rolls down toward the tail between the fins
+    r = S['dip_rear'] * roll * sm((Y_BL0 - 0.02 - y) / 0.30) * (S['fin_end'] + (1 - S['fin_end']) * sm((y - S['tail'] - 0.004) / 0.22))   # notch eases to fin_end at the plate; closes just before the tail plate (no fold); fin_tips carry the fins on
     return f + r
 
 
@@ -1003,7 +1002,7 @@ def open_windows(o, glass_obj):
     kill = []
     for f in bm.faces:
         c = f.calc_center_median(); n = f.normal
-        if c.z < 1.10: continue
+        if c.z < zbelt(c.y) + 0.004: continue     # only the greenhouse (was a fixed 1.10 m, which left a toothed band of paint under every pane)
         loc, _, _, d = bv.ray_cast(c, n, 0.009)
         if loc is not None:
             # keep a face if any of its corners would show past the glass edge (or only reaches another pane at a corner)

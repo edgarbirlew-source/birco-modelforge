@@ -25,8 +25,8 @@ written descriptions; no source gave a front/rear photo comparison, so treat the
 |---|---|---|---|
 | Wheelbase | 114 in (2.896 m) | published | oldride.com chassis table ("Comet" sedan 114 in; wagon 109.5 in); curbsideclassic ("114 inch wheelbase") |
 | Overall length | 194.8 in (4.95 m) | published | oldride.com chassis table |
-| Width | 70.5 in body (1.79 m) | **estimate** | no published figure found in the sources read |
-| Height | 53.7 in (1.363 m) as built | **estimate** | stock height not found; the photographed car is lowered |
+| Width | 70.5 in body (1.79 m) | published 70.4 in (classicdecoder), 1788 mm (carsales), 70.6 in (conceptcarz) | |
+| Height | 52.1 in (1.323 m) as built (v2; v1 was 53.7 in) | published stock 54.5 in; this car's figure is a **photo estimate** | carsales 1384 mm and classicdecoder 54.5 in (neither names the four-door); the car is lowered, and the front/rear photo outlines put v1 about 3% too tall, mostly in the greenhouse (Edgar 2026-11-29: "cab too tall") |
 | Track | 55.5 in (1.41 m) | **estimate** | not published in the sources read |
 | Tyres | 235/45R18 size on 18 in alloys (r 0.335 m) | **photo estimate** | stock was 6.00 x 13 (oldride.com); this car runs aftermarket wheels |
 | Headlamps | 4 x 5-3/4 in round sealed beams | common for US quad lamps of the period | Boss 429 spec sheet (same lamp size) |
@@ -36,6 +36,8 @@ Sources:
 - https://en.wikipedia.org/wiki/Mercury_Comet
 - https://www.oldride.com/library/1963_mercury_comet.html
 - https://uniquecarsandparts.com.au/specifications/mercury/1964_mercury_comet.htm
+- https://www.carsales.com.au/research/mercury/comet/1963/custom
+- https://classicdecoder.com/research/1963-mercury-comet
 - https://curbsideclassic.com/uncategorized/curbside-classic-1964-mercury-comet-to-the-moon-and-back
 
 ## Parts (photo authority unless noted)
