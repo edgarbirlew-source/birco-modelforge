@@ -19,19 +19,29 @@
       const el = ctl.domElement; if (!el || ctl.__mfFree) return; ctl.__mfFree = true;
       ctl.enableRotate = false; // the trackball below replaces the orbit turn (which stops at the top and bottom)
       const Q = cam.quaternion.constructor, V3 = cam.position.constructor;
-      const qa = new Q(), qb = new Q(), ax = new V3(), up = new V3(), off = new V3();
+      const qa = new Q(), qb = new Q(), ax = new V3(), off = new V3(), Y = new V3(0, 1, 0);
       const ptrs = new Map(); let last = null, vel = null, raf = 0;
       const k = () => 2 * Math.PI * 0.8 / Math.max(200, el.clientHeight); // same feel as the old one-finger turn
+      // Turntable with no limits (fix 2026-11-29, Edgar: "all kinds of messed up"): left/right turns the model around its
+      // own upright line, up/down tips it toward or away from you, right over the top and underneath. The horizon never
+      // tilts sideways (the first free turn rolled it, so circles left the model lying crooked and Spin snapped it back).
+      // cam.up is always straight up or, after going over the top, straight down, so Spin and the turn buttons agree with it.
       function turn(dx, dy) {
         if (!dx && !dy) return;
-        cam.updateMatrixWorld();
-        up.setFromMatrixColumn(cam.matrixWorld, 1).normalize(); ax.setFromMatrixColumn(cam.matrixWorld, 0).normalize();
-        qa.setFromAxisAngle(up, -dx * k()); qb.setFromAxisAngle(ax, -dy * k()); qa.multiply(qb);
-        off.copy(cam.position).sub(ctl.target).applyQuaternion(qa);
-        cam.up.copy(up).applyQuaternion(qa); cam.position.copy(ctl.target).add(off); cam.lookAt(ctl.target);
+        const sgn = cam.up.y < 0 ? -1 : 1; cam.up.set(0, sgn, 0);
+        off.copy(cam.position).sub(ctl.target);
+        if (dx) { qa.setFromAxisAngle(Y, -dx * k() * sgn); off.applyQuaternion(qa); }
+        if (dy) {
+          cam.updateMatrixWorld(); ax.setFromMatrixColumn(cam.matrixWorld, 0); ax.y = 0;
+          if (ax.lengthSq() < 1e-8) ax.set(-off.z, 0, off.x); ax.normalize();
+          const hx = off.x, hz = off.z;
+          qb.setFromAxisAngle(ax, -dy * k()); off.applyQuaternion(qb);
+          if (hx * off.x + hz * off.z < 0) cam.up.set(0, -sgn, 0); // went over the top or under the bottom: keep the picture the same way up
+        }
+        cam.position.copy(ctl.target).add(off); cam.lookAt(ctl.target);
         ctl.update(); ctl.dispatchEvent({ type: 'change' });
       }
-      function glide() { raf = 0; if (!vel || last) return; vel.x *= 0.88; vel.y *= 0.88; if (Math.hypot(vel.x, vel.y) < 0.05) { vel = null; return; } turn(vel.x, vel.y); raf = requestAnimationFrame(glide); }
+      function glide() { raf = 0; if (!vel || last) return; vel.x *= 0.85; vel.y *= 0.85; if (Math.hypot(vel.x, vel.y) < 0.1) { vel = null; return; } turn(vel.x, vel.y); raf = requestAnimationFrame(glide); }
       const isTurn = e => e.pointerType === 'touch' || e.pointerType === 'pen' ? ptrs.size === 1 : e.button === 0 && !e.shiftKey && !e.ctrlKey && !e.metaKey;
       el.addEventListener('pointerdown', e => {
         ptrs.set(e.pointerId, 1); vel = null;
@@ -43,12 +53,13 @@
         if (!last || e.pointerId !== last.id) return;
         if (ptrs.size > 1) { last = null; return; } // second finger: zoom and move instead
         const dx = e.clientX - last.x, dy = e.clientY - last.y, t = performance.now(), dt = Math.max(8, t - last.t);
-        last.x = e.clientX; last.y = e.clientY; last.t = t; vel = { x: dx * 16 / dt, y: dy * 16 / dt };
+        last.x = e.clientX; last.y = e.clientY; last.t = t;
+        const cap = v => Math.max(-20, Math.min(20, v * 16 / dt)); vel = vel ? { x: vel.x * 0.5 + cap(dx) * 0.5, y: vel.y * 0.5 + cap(dy) * 0.5 } : { x: cap(dx), y: cap(dy) }; // smooth, capped let-go glide
         turn(dx, dy);
       });
       const end = e => { ptrs.delete(e.pointerId); if (!last || e.pointerId !== last.id) return; if (performance.now() - last.t > 80) vel = null; last = null; if (vel && !raf) raf = requestAnimationFrame(glide); };
       el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
-      // views, Reset and Spin stand the model upright again
+      // views and Reset stand the model upright again
       V.upright = () => { vel = null; cam.up.set(0, 1, 0); ctl.update(); };
     }
     const bar = document.createElement('div'); bar.className = 'mf-bar';
@@ -65,11 +76,11 @@
       }
     };
     V.pauseSpin = () => { ctl.autoRotate = false; sync(); };
-    const turnBy = rad => { const o = cam.position.clone().sub(ctl.target); const r = Math.hypot(o.x, o.z), a = Math.atan2(o.x, o.z) + rad; o.x = r * Math.sin(a); o.z = r * Math.cos(a); cam.position.copy(ctl.target).add(o); ctl.update(); sync(); };
+    const turnBy = rad => { if (cam.up.y < 0) rad = -rad; const o = cam.position.clone().sub(ctl.target); const r = Math.hypot(o.x, o.z), a = Math.atan2(o.x, o.z) + rad; o.x = r * Math.sin(a); o.z = r * Math.cos(a); cam.position.copy(ctl.target).add(o); ctl.update(); sync(); };
     let hold = null; const startHold = d => { stopHold(); turnBy(d * 0.26); hold = setInterval(() => turnBy(d * 0.05), 30); };
     const stopHold = () => { clearInterval(hold); hold = null; };
     for (const [b, d] of [[left, 1], [right, -1]]) { b.addEventListener('pointerdown', e => { e.preventDefault(); startHold(d); }); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, stopHold); }
-    spin.onclick = () => { V.upright?.(); ctl.autoRotate = !ctl.autoRotate; ctl.autoRotateSpeed = 2.5; sync(); };
+    spin.onclick = () => { ctl.autoRotate = !ctl.autoRotate; ctl.autoRotateSpeed = 2.5; sync(); };
     reset.onclick = () => { V.pauseSpin(); V.upright?.(); V.reset?.(); sync(); };
     full.onclick = () => { const kOf = () => Math.max(1, (V.baseAspect || 16 / 9) / cam.aspect), k0 = kOf(); setTimeout(() => { const o = cam.position.clone().sub(ctl.target).multiplyScalar(kOf() / k0); cam.position.copy(ctl.target).add(o); ctl.update(); }, 120); const on = !stage.classList.contains('mf-full'); stage.classList.toggle('mf-full', on); document.body.classList.toggle('mf-lock', on); full.textContent = on ? '✕' : '⤢'; full.title = on ? 'Exit full screen' : 'Full screen'; window.dispatchEvent(new Event('resize')); setTimeout(() => window.dispatchEvent(new Event('resize')), 50); };
     if (V.noTurnSlider) { sync(); return; }
