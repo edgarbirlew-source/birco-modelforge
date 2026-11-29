@@ -1,6 +1,6 @@
 import json,struct,io,numpy as np
-def write_glb(path,meshes,root=None):
-    """meshes: list of dict(name, P, F, N, UV=None, tex=PIL|None, color=(r,g,b,a), rough, metal, normal_tex=None). root: dict for a parent node (scale/translation)."""
+def write_glb(path,meshes,root=None,extras=None):
+    """meshes: list of dict(name, P, F, N, UV=None, tex=PIL|None, color=(r,g,b,a), rough, metal, normal_tex=None, attrs={"_NAME": float array}, double=False). root: dict for a parent node (scale/translation). extras: dict stored as the file's extras (e.g. the mouth hinge for Rig it)."""
     bin_=bytearray(); bvs=[]; accs=[]; j={'asset':{'version':'2.0','generator':'BIRCO ModelForge elk_fix'},'scene':0,'scenes':[{'nodes':[]}],'nodes':[],'meshes':[],'materials':[],'accessors':accs,'bufferViews':bvs,'images':[],'textures':[],'samplers':[{'magFilter':9729,'minFilter':9987,'wrapS':33071,'wrapT':33071}]}
     def add(data,target=None):
         while len(bin_)%4: bin_.append(0)
@@ -17,7 +17,8 @@ def write_glb(path,meshes,root=None):
     kids=[]
     for m in meshes:
         at={'POSITION':acc(m['P'].astype(np.float32),5126,'VEC3',34962,True),'NORMAL':acc(m['N'].astype(np.float32),5126,'VEC3',34962)}
-        mat={'name':m['name'],'pbrMetallicRoughness':{'baseColorFactor':list(m.get('color',(1,1,1,1))),'metallicFactor':m.get('metal',0.0),'roughnessFactor':m.get('rough',0.8)},'doubleSided':False}
+        for k,v in (m.get('attrs') or {}).items(): at[k]=acc(np.asarray(v,np.float32),5126,'SCALAR',34962)
+        mat={'name':m['name'],'pbrMetallicRoughness':{'baseColorFactor':list(m.get('color',(1,1,1,1))),'metallicFactor':m.get('metal',0.0),'roughnessFactor':m.get('rough',0.8)},'doubleSided':bool(m.get('double',False))}
         if m.get('UV') is not None:
             at['TEXCOORD_0']=acc(m['UV'].astype(np.float32),5126,'VEC2',34962)
             if m.get('tex') is not None: mat['pbrMetallicRoughness']['baseColorTexture']={'index':img(m['tex'])}
@@ -29,6 +30,7 @@ def write_glb(path,meshes,root=None):
         j['nodes'].append({'name':m['name'],'mesh':len(j['meshes'])-1}); kids.append(len(j['nodes'])-1)
     if root: j['nodes'].append(dict(root,children=kids)); j['scenes'][0]['nodes']=[len(j['nodes'])-1]
     else: j['scenes'][0]['nodes']=kids
+    if extras: j['extras']=extras
     while len(bin_)%4: bin_.append(0)
     j['buffers']=[{'byteLength':len(bin_)}]
     js=json.dumps(j).encode(); js+=b' '*((4-len(js)%4)%4)
