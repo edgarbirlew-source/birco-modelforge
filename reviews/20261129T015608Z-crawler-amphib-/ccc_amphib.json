@@ -1,0 +1,75 @@
+{
+ "id": "ccc_amphib",
+ "title": "Amphibious Racer",
+ "at": "2026-11-29T01:56:52.709Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A two-tone teal-over-yellow open amphibious sports car with a boat-style bow and transom that clearly matches the brief, but the in-game build is let down by streaky shading across the teal bodywork.",
+   "problems": [
+    {
+     "part": "Teal body sides and rear deck (in-game file)",
+     "problem": "Strong vertical streaks run down the doors, front wings and rear quarters in all three in-game shots, like hair or stretched texture. It looks like broken or split normals or shading artifacts from the dense hull stations, not near-matte paint, and it is the most visible thing on the car.",
+     "severity": "major"
+    },
+    {
+     "part": "Bow face above the front bumper (in-game)",
+     "problem": "The yellow lower hull spills up into a blotchy crescent on the bow, above the black strake. The yellow-to-teal edge is soft and patchy instead of a crisp hull crease, so the nose looks smeared.",
+     "severity": "minor"
+    },
+    {
+     "part": "Windscreen (in-game)",
+     "problem": "The glass shows large blocky, faceted reflections, so it reads as crumpled foil rather than a clean wrap-round screen.",
+     "severity": "minor"
+    },
+    {
+     "part": "Seats (in-game)",
+     "problem": "The seats render as flat bright white with little shading or teal piping visible, so they look unfinished next to the Workbench version.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The design, proportions, wheel placement, arches and two-tone livery all read well, and the wheels sit correctly in their tunnels. However, the in-game file shows heavy vertical streaking across the teal paint that would be obvious in every race, so the normals or smoothing on the game export need fixing. Tidy the yellow bleed on the bow and the glass reflections at the same time, then it should be ready."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Amphicar / amphibious sports car with combat weapon mounts",
+   "problems": [
+    {
+     "part": "hull bodysides",
+     "problem": "Severe vertex normal / smoothing artifacts create prominent dark vertical stripes and pinching along the turquoise side flanks above the chine line in-game.",
+     "severity": "major"
+    },
+    {
+     "part": "windscreen glass",
+     "problem": "In-game windshield displays heavily faceted polygons and broken reflection normals rather than a clean, smooth curved surface.",
+     "severity": "major"
+    },
+    {
+     "part": "rear weapon rack / stern screw",
+     "problem": "The rear bomb rack mount intrudes directly into the space of the rudder and propeller assembly.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While the base concept and proportions match an amphibious runabout, the in-game export suffers from critical shading bugs: the entire hull side exhibits ugly vertical normal pinching, and the windshield has broken, faceted geometry shading."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_amphib_v2.jpg",
+  "ccc_amphib_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

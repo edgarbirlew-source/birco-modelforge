@@ -1,0 +1,90 @@
+{
+ "id": "ccc_crawler",
+ "title": "Mud Crawler",
+ "at": "2026-11-29T01:56:32.625Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A chunky sand-coloured six-seat-style amphibious crawler with giant lugged tyres, mudguard shelves, snorkel and light bar; it reads clearly as the intended Mud Crawler, but the in-game file loses some key details and shows surface problems.",
+   "problems": [
+    {
+     "part": "Cab side windows (in-game)",
+     "problem": "In all three in-game shots the cab side windows show only as thin outlined panels in body paint, with no dark glass. The Workbench model has glazed side windows, and the brief calls for side glass. The glass material seems to be missing or swapped for paint_body on the sides, so the cab reads as a w",
+     "severity": "major"
+    },
+    {
+     "part": "Tub side panels between the wheels (ingame_side)",
+     "problem": "The flank of the tub has blotchy, lumpy shading with a faceted, hammered look, instead of the gentle crown described. This looks like bad normals or too much crowning on a low-density mesh, and it is very visible at the side camera angle.",
+     "severity": "major"
+    },
+    {
+     "part": "Mudguard shelves (in-game)",
+     "problem": "The shelves render as a row of separate strips with dark lines between them, like planks, rather than one flat slab. With seams removed from the game file this banding looks like faceting or split-normal artefacts. At the outer ends the strips step slightly unevenly.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wheel faces (ingame_front34 / rear34)",
+     "problem": "From three-quarter angles the outer face shows only a bright rim ring around a dark, empty-looking hole; the spoked hub is only visible from straight side-on. The hub is recessed too deep or culled at angles, so the wheels look hollow.",
+     "severity": "minor"
+    },
+    {
+     "part": "Paint colour (in-game)",
+     "problem": "The default 'expedition sand' reads as pale lemon yellow in the front34 and side shots, and only as sand in the rear34 shot. The near-matte paint is washing out under game lighting.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tyre lugs (in-game)",
+     "problem": "The tread lugs read as separate small blocks studded around the tyre with dark gaps between them, rather than a continuous lugged tread. The tyres look spiked rather than mud tyres.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Workbench model is clean and well detailed, and the in-game silhouette, wheels, snorkel, bumpers and light bar all read well. The game file is not ready yet: the cab side glass is missing and shows as painted panels, and the tub flanks show lumpy, faceted shading. Fix those two problems and check the shelf banding, the hollow-looking wheel faces and the washed-out sand colour before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "An amphibious extreme-terrain 4x4 crawler with oversized balloon tires and a roof rack.",
+   "problems": [
+    {
+     "part": "left side mirror (vehicle left / viewer right in front view)",
+     "problem": "The mirror stalk does not connect to the cab A-pillar; the entire mirror assembly is floating in mid-air.",
+     "severity": "major"
+    },
+    {
+     "part": "cab side windows",
+     "problem": "The side windows are filled with the opaque yellow body paint material instead of the glass shader used on the front windscreen and rear window.",
+     "severity": "major"
+    },
+    {
+     "part": "tub hull side panel",
+     "problem": "Severe diagonal faceting and broken normal shading artifacts are clearly visible across the flat vertical side wall between the wheels.",
+     "severity": "major"
+    },
+    {
+     "part": "roof weapon mount / roof rack",
+     "problem": "The game-mounted missile assembly penetrates and clips straight through the roof rack bars and cargo.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Cannot release yet. The left wing mirror is floating completely detached from the cab, the side window panels are missing their glass material (rendered as solid yellow body paint), and the lower tub side has broken shading and faceted triangulation artifacts."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_crawler_v2.jpg",
+  "ccc_crawler_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}
