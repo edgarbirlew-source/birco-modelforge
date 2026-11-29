@@ -24,6 +24,10 @@ BOOST={'browInnerUp':1.4,'browOuterUpLeft':1.4,'browOuterUpRight':1.4,'browDownL
        'mouthFunnel':1.2,'mouthPucker':1.1,'mouthStretchLeft':1.6,'mouthStretchRight':1.6,'mouthRollLower':1.5,'mouthRollUpper':1.5,
        'mouthPressLeft':1.5,'mouthPressRight':1.5,'mouthShrugLower':1.4,'mouthShrugUpper':1.4}
 REST_LID=0.2
+# inner-lip gap from his video landmarks (13 upper inner, 14 lower inner) relative to face width -> 0..1 lip parting
+_LMv=np.load(O+'clip/lm.npy'); _fw=np.linalg.norm(_LMv[:,234,:2]-_LMv[:,454,:2],axis=1)
+_g=np.linalg.norm(_LMv[:,13,:2]-_LMv[:,14,:2],axis=1)/np.maximum(_fw,1e-6); _g=np.where(np.isfinite(_g),_g,0)
+GAP=np.clip((_g-0.008)/0.035,0,1)
 views=[]
 for k in (11,7):
     R,t=C[k]; pc=X@R.T+t; uv=pc[:,:2]/pc[:,2:]*FFULL+[1500,2000]; c=uv[[1,10,152,234,454]].mean(0); s=np.ptp(uv[:,1])*1.15
@@ -106,6 +110,7 @@ for si,(nm,a,b) in enumerate(seg):
                     g_=('eyes' if k_.startswith('eye') else 'brows' if k_.startswith('brow') else 'jaw' if k_.startswith('jaw') else 'mouth' if k_.startswith('mouth') else None)
                     if g_ and k_ in WPREV: w[k_]=WPREV[k_]+ALPHA[g_]*(w[k_]-WPREV[k_])
             WPREV=dict(w)
+        w['lipGap']=float(GAP[fi]); w['jawOpen']=max(w.get('jawOpen',0.0),0.42*float(GAP[fi]))   # Edgar 03:06Z: his lips part (dark gap) whenever his video shows it, even if the solved jaw is small
         V=posed(w,gaze=tuple(GAZE[fi]),head=tuple(HEAD[fi])); tiles=[]
         fr=cv2.imread(WD+'frames/%05d.jpg'%(fi+1))[30:820,0:720]; tiles.append(cv2.resize(fr,(360,400)))
         for R,t,box,sc in views:

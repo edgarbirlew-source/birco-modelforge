@@ -42,11 +42,12 @@ canvas.track{width:100%;height:120px;display:block;border:1px solid var(--line);
   <div><label class="lbl" for="cyl">Engine</label><select id="cyl"><option value="8" selected>V8</option><option value="6">6 cylinder</option><option value="4">4 cylinder</option><option value="2">V-twin (bike)</option><option value="1">Single (bike)</option></select></div>
 </div>
 <label class="lbl" for="model">Attach to a model (optional)</label><select id="model"><option value="">Not attached yet</option></select>
-<div class="row"><button class="primary" id="make" disabled>Make sound</button></div>
+<div class="row"><button class="primary" id="make" disabled>Make sound</button><button id="listen" disabled>Have Gemini listen</button></div>
+<div class="small">Have Gemini listen: the clip's sound (not the video) goes to Gemini, which marks the clean idle, held revs, blips and lift-off crackle and anything that is not the engine. The loops are then cut at those marks and joined on the engine's own beat.</div>
 <div id="msg"></div>
 <div id="result" hidden>
   <canvas class="track" id="track" width="1400" height="240" aria-label="Engine speed through the clip"></canvas>
-  <div class="small">Orange line: engine speed found in the clip. Grey bars: stretches spoiled by wind, handling or talking. Green: the part used for the idle loop. Blue: revs.</div>
+  <div class="small">Orange line: engine speed found in the clip. Grey bars: stretches spoiled by wind, handling or talking. Green: the parts used as loops. Blue: blips, crackle and pull-away clips.</div>
   <ul class="notes" id="found"></ul>
   <div class="drive" id="drive1"></div>
   <div class="row"><button class="primary" id="save" disabled>Save to this car</button><span id="saveMsg" class="small"></span></div>
@@ -57,20 +58,19 @@ canvas.track{width:100%;height:120px;display:block;border:1px solid var(--line);
 <ul class="notes">
 <li>About one minute, phone held still near the back of the car, out of the wind. No music or talking.</li>
 <li>15 seconds of steady idle.</li>
-<li>10 seconds held at a fast idle, about 2,000 to 2,500 rpm.</li>
-<li>3 or 4 slow revs from idle up to about 4,000 rpm and back down.</li>
-<li>2 or 3 quick blips.</li>
-<li>If you can: the car driving past slowly, then hard.</li>
+<li>The engine held steady for 6 to 10 seconds each at about 2,000, 3,500 and 4,500 rpm (a helper can hold the gas while you record). These become the loops the game blends between.</li>
+<li>2 or 3 quick blips, and one big rev let go suddenly so the exhaust crackles.</li>
+<li>If you can: the car pulling away from a stop.</li>
 </ul></div>
 
 <div class="card"><h2>Car sounds</h2><div id="list" class="small">Loading…</div></div>
 </div>
 <script type="module">
-import { buildSoundSet, encodeWav, toMono, SampleEngine } from '/mf-sound.mjs?v=20261128';
+import { buildSoundSet, encodeWav, toMono, SampleEngine } from '/mf-sound.mjs?v=20261129';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'car';
-let ctx = null, made = null, engines = [];
+let ctx = null, made = null, engines = [], clip = null; // clip = { mono, sr, name, bytes } of the last decoded file
 const audio = () => { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== 'running') ctx.resume(); return ctx; };
 const toBuf = (y, sr) => { const b = audio().createBuffer(1, y.length, sr); b.copyToChannel(y, 0); return b; };
 
@@ -87,11 +87,28 @@ $('make').onclick = async () => {
     if (ab.duration < 3) throw new Error('That clip is under 3 seconds. Record at least 15 seconds of idle.');
     $('msg').textContent = 'Finding the idle and the revs…'; await new Promise(r => setTimeout(r, 30));
     const ch = []; for (let i = 0; i < ab.numberOfChannels; i++) ch.push(ab.getChannelData(i));
-    const cyl = +$('cyl').value, title = $('title').value.trim() || f.name;
-    made = buildSoundSet(toMono(ch), ab.sampleRate, { cylinders: cyl, title, source: { file: f.name, bytes: f.size, decodedBy: 'browser' } });
-    made.sr = ab.sampleRate; showResult(made); $('msg').textContent = ''; $('save').disabled = !made.manifest.layers.length;
+    clip = { mono: toMono(ch), sr: ab.sampleRate, name: f.name, bytes: f.size }; build(null); $('msg').textContent = ''; $('listen').disabled = false;
   } catch (e) { $('msg').className = 'bad'; $('msg').textContent = e.message; }
   $('make').disabled = false;
+};
+
+function build(hints) {
+  const cyl = +$('cyl').value, title = $('title').value.trim() || clip.name;
+  made = buildSoundSet(clip.mono, clip.sr, { cylinders: cyl, title, hints, source: { file: clip.name, bytes: clip.bytes, decodedBy: 'browser' } });
+  made.sr = clip.sr; showResult(made); $('save').disabled = !made.manifest.layers.length;
+}
+/* Gemini listens: the clip goes up as 16 kHz mono WAV (enough for an exhaust note, about 2 MB a minute), at most 2 minutes */
+$('listen').onclick = async () => {
+  if (!clip) return; $('listen').disabled = true; $('msg').className = ''; $('msg').textContent = 'Gemini is listening… (up to a minute)';
+  try {
+    const k = Math.max(1, Math.round(clip.sr / 16000)), sr = clip.sr / k, n = Math.min(Math.floor(clip.mono.length / k), Math.floor(sr * 120)), y = new Float32Array(n);
+    for (let i = 0; i < n; i++) { let a = 0; for (let j = 0; j < k; j++) a += clip.mono[i * k + j]; y[i] = a / k; }
+    const r = await fetch('/api/sounds/listen', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-MF': '1' },
+      body: JSON.stringify({ mime: 'audio/wav', data: b64(encodeWav(y, Math.round(sr))), seconds: n / sr, cylinders: +$('cyl').value, title: $('title').value.trim() || clip.name }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Gemini could not listen to this clip.');
+    build(j); $('msg').className = 'okc'; $('msg').textContent = 'Gemini listened. The pieces below are cut at its marks.';
+  } catch (e) { $('msg').className = 'bad'; $('msg').textContent = e.message; }
+  $('listen').disabled = false;
 };
 
 function drawTrack(cv, m) {
@@ -105,10 +122,12 @@ function drawTrack(cv, m) {
 }
 function findings(m) {
   const L = [], idle = m.layers.find(l => l.name === 'idle');
+  if (m.listen) L.push(`<b>${esc(m.listen.by)} listened</b>${m.listen.model ? ' (' + esc(m.listen.model) + ')' : ''}: ${esc(m.listen.summary)}${m.listen.pulse && m.listen.pulse.lope ? ' Rhythm: ' + esc(m.listen.pulse.lope) : ''}`);
   L.push(`Idle about <b>${m.engine.idleRpm} rpm</b> (measured from the firing beat; ${m.engine.cylinders} cylinders assumed).`);
+  if (m.engine.coveredRpm) L.push(`Each loop is pitched at most ${m.engine.maxStretch}x, so the recording covers about ${m.engine.coveredRpm[0]} to ${m.engine.coveredRpm[1]} rpm.`);
   if (idle) L.push(`Idle loop: ${idle.seconds.toFixed(1)} s cut from ${idle.from.toFixed(1)} s, joined where the sound matches (match ${Math.round(idle.loopMatch * 100)} %).`);
   for (const l of m.layers) if (l !== idle) L.push(`Held ${l.rpm} rpm loop: ${l.seconds.toFixed(1)} s from ${l.from.toFixed(1)} s.`);
-  for (const o of m.oneshots) L.push(`${esc(o.name)}: ${o.blips} blip${o.blips > 1 ? 's' : ''} at ${o.from.toFixed(1)} s${o.peakRpm ? `, peak about ${o.peakRpm} rpm (estimate)` : ''}.`);
+  for (const o of m.oneshots) L.push(`${esc(o.name)}: ${(o.kind || 'blip') === 'blip' ? `${o.blips || 1} blip${o.blips > 1 ? 's' : ''}` : o.kind === 'crackle' ? 'lift-off crackle' : 'pull-away'} at ${o.from.toFixed(1)} s${o.peakRpm ? `, peak about ${o.peakRpm} rpm (estimate)` : ''}${o.note ? ' (' + esc(o.note) + ')' : ''}.`);
   L.push(`${Math.round(m.source.cleanShare * 100)} % of the clip is clean engine sound.`);
   for (const n of m.report.notes) L.push(esc(n));
   return L.map(x => `<li>${x}</li>`).join('');
@@ -116,27 +135,29 @@ function findings(m) {
 function showResult(r) { $('result').hidden = false; drawTrack($('track'), r.manifest); $('found').innerHTML = findings(r.manifest);
   const bufs = Object.fromEntries(Object.entries(r.buffers).map(([k, y]) => [k, toBuf(y, r.sr)])); mountDrive($('drive1'), r.manifest, bufs); }
 
-/* test drive: idle by default, hold Gas to rev (the rpm rises and falls like the game's), or set rpm with the slider.
-   Above the top recorded layer the game blends into its coded engine voice; here that part is shown, not played. */
+/* test drive, played the way the game plays it: the loops follow the rpm (each pitched at most maxStretch) and crossfade
+   between bands; Blip plays a recorded blip; letting go of Gas from high revs plays the recorded lift-off crackle. */
 function mountDrive(el, m, bufs) {
-  const id = Math.random().toString(36).slice(2), shots = m.oneshots.map(o => `<button data-shot="${esc(o.name)}">Play ${esc(o.name)}</button>`).join('');
+  const kinds = new Set(m.oneshots.map(o => o.kind || 'blip')), label = { blip: 'Blip', crackle: 'Lift off (crackle)', pull_away: 'Pull away' };
+  const shots = [...kinds].map(k => `<button data-kind="${k}">${label[k] || k}</button>`).join('');
   el.innerHTML = `<div class="row" style="margin-top:0"><button data-run>▶ Start engine</button>${shots}</div>
     <label class="small" style="display:block;margin-top:8px">Engine speed: <b data-rpm>${m.engine.idleRpm}</b> rpm <span data-mix></span></label>
-    <input type="range" data-slider min="${Math.round(m.engine.idleRpm * 0.9)}" max="${Math.round(Math.max(m.engine.idleRpm * 4, 3500))}" value="${m.engine.idleRpm}" step="10" aria-label="Engine speed">
+    <input type="range" data-slider min="${Math.round(m.engine.idleRpm * 0.9)}" max="${Math.round(Math.max(m.engine.idleRpm * 4, 4500))}" value="${m.engine.idleRpm}" step="10" aria-label="Engine speed">
     <button class="gas" data-gas>Hold for gas</button>`;
   let E = null, gas = 0, rpm = m.engine.idleRpm, manual = false, raf = 0;
   const q = s => el.querySelector(s);
-  const tick = () => { if (!E) return; const idle = m.engine.idleRpm, top = Math.max(idle * 4, 3500);
+  const tick = () => { if (!E) return; const idle = m.engine.idleRpm, top = Math.max(idle * 4, 4500), cap = E.covered()[1];
     if (!manual) rpm += ((gas ? top * 0.85 : idle) - rpm) * (gas ? 0.05 : 0.07); q('[data-rpm]').textContent = Math.round(rpm); q('[data-slider]').value = rpm;
-    const mix = E.setRpm(rpm, gas); q('[data-mix]').textContent = mix > 0.02 ? `· above the recording: here you hear the recording sped up; in the game the coded ${m.engine.synth} voice takes over (${Math.round(mix * 100)} %)` : '';
+    E.setRpm(rpm, gas); q('[data-mix]').textContent = rpm > cap * 1.02 ? `· past the recording (${Math.round(cap)} rpm): the pitch stops rising here. Record the engine held higher to fill this in.` : '';
     raf = requestAnimationFrame(tick); };
   const start = () => { for (const e of engines) e.stop(); E = new SampleEngine(audio(), m, bufs, null, { handoff: false }); engines.push(E); q('[data-run]').textContent = '■ Stop engine'; tick(); };
   const stop = () => { if (E) { E.stop(); const e = E; setTimeout(() => e.dispose(), 400); } E = null; cancelAnimationFrame(raf); q('[data-run]').textContent = '▶ Start engine'; };
   q('[data-run]').onclick = () => E ? stop() : start();
   q('[data-slider]').oninput = e => { manual = true; rpm = +e.target.value; if (!E) start(); };
-  const down = e => { e.preventDefault(); manual = false; gas = 1; q('[data-gas]').classList.add('on'); if (!E) start(); }, up = () => { gas = 0; q('[data-gas]').classList.remove('on'); };
+  const down = e => { e.preventDefault(); manual = false; gas = 1; q('[data-gas]').classList.add('on'); if (!E) start(); },
+    up = () => { if (gas && E && rpm > m.engine.idleRpm * 1.6) E.trigger('crackle'); gas = 0; q('[data-gas]').classList.remove('on'); }; // lift-off from high revs: the recorded crackle
   q('[data-gas]').addEventListener('pointerdown', down); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) q('[data-gas]').addEventListener(ev, up);
-  el.querySelectorAll('[data-shot]').forEach(b => b.onclick = () => { const c = audio(), o = m.oneshots.find(x => x.name === b.dataset.shot), s = c.createBufferSource(); s.buffer = bufs[o.file]; s.connect(c.destination); s.start(); });
+  el.querySelectorAll('[data-kind]').forEach(b => b.onclick = () => { if (!E) start(); E.trigger(b.dataset.kind); });
 }
 
 const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };

@@ -12,6 +12,7 @@ Look-alikes carry no logos, badges, prancing horses, crossed flags or brand name
 | Jaguar C-X75 concept 2010 (`cx75`) | 4647 | 2020 | 1204 | 2725 | 1700 / 1660 (estimate) | 265/30R21, 365/25R22 (estimate from show car) | real concept, kept as a concept car |
 | Ford GT90 concept 1995 (`gt90`) | 4470 | 1963 | 1140 | 2946 | 1660 / 1640 (estimate) | 255/40R18, 335/35R19 (estimate) | real concept |
 | Lancia Stratos Zero concept 1970 (`stratos0`) | 3581 | 1727 | 846 | 2220 | 1360 / 1360 (estimate) | 185/60R13, 225/55R14 (estimate) | real concept, wedge only 84 cm tall |
+| Lamborghini Huracán STO 2021 (`sto`), the CCC Supercar | 4549 | 1945 (2236 with mirrors) | 1220 | 2620 | 1668 / 1620 (CarExpert); 1688 / 1647 (conceptcarz) | 245/30R20 8.5J, 305/30R20 11J | real car; one source gives 4459 long, three give 4549: 4549 used |
 
 All sizes in mm. "Estimate" means no source we could reach gave the figure; it is set to fit the published width and photos.
 
@@ -27,6 +28,17 @@ All sizes in mm. "Estimate" means no source we could reach gave the figure; it i
 - GT90: en.wikipedia.org/wiki/Ford_GT90; autoblog.com forgotten concept 1995 Ford GT90.
 - Stratos Zero: en.wikipedia.org/wiki/Lancia_Stratos_Zero; cardesignnews.com concept car of the week; domusweb.it;
   allcarindex.com Stratos Zero.
+- Huracán STO (sizes): carexpert.com.au STO exterior and dimensions (width with mirrors, tracks 1668/1620, tyres, rims, 116 mm
+  ground clearance, 1339 kg); auto-data.net, conceptcarz.com and guideautoweb.com STO specs (4549 long, tracks 1688/1647);
+  tiresize.com 2024 Huracán STO (245/30R20, 305/30R20). Track used: 1668/1620, because 1647 + 305 mm tyres would be wider than
+  the 1945 mm body.
+- Huracán STO (design): designboom.com 2020-11-19 STO launch ("cofango" one-piece bonnet, fenders and bumper; bonnet air
+  ducts; cofango louvres venting the front wheelhouses; shark fin on the rear bonnet; rear hood with integrated air scoop);
+  autodesignmagazine.com 2020-11 design gallery (front wings integrate the louvres; new front splitter; dual-profile rear wing
+  with a central duct, front edge manually set in three positions; rear diffuser); lamborghini.com Borkert track impressions
+  (rear fender with NACA air intake); topgear.com 12 best details (big roof scoop ducting air onto the engine; wing and fin
+  standard; carbon louvre over the front wheel). Positions of the lamps, vents and exhausts are not published in these
+  sources: they are design estimates, to be set from Edgar's photos.
 
 ## Builder
 `python3 recon/exotics/exotic_g1.py out.glb --car=<id> [--paint=r,g,b] [--nolivery] [--spec=fit.json] [--q=0.62 --qbody=0.70]`.
