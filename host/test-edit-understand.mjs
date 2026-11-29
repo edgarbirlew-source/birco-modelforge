@@ -229,4 +229,23 @@ const SRC = glbOf([['cactus__lod0__plant', box(0)], ['cactus__lod1__plant', box(
   const r2 = await runEdit(RIG, 'make body 10% wider'); assert.equal(r2.changed, false); assert.match(r2.notDone[0].reason, /rigged/);
   console.log('ok more detail on a rigged model: bone weights and face shapes carried, other reshapes still refused');
 }
+
+// 10. team (one makes it, two check it): the checkers get the words and what was done, text only, and can disagree
+{
+  const srv = http.createServer(async (req, res) => { let b = ''; for await (const c of req) b += c; const body = JSON.parse(b);
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    if (req.url.includes(':generateContent')) { assert.ok(!body.contents[0].parts.some(p => p.inline_data), 'checks send no pictures'); assert.match(body.contents[0].parts[0].text, /Claude did:\n- Change paint: body/); return res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ agrees: true, note: 'Right part.', commands: ['ignored'] }) }] } }] })); }
+    res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ agrees: false, note: 'Too dark.', commands: ['paint body #7a4a24'] }) } }] })); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r)); const base = `http://127.0.0.1:${srv.address().port}`;
+  Object.assign(process.env, { GEMINI_API_KEY: 'g', OPENAI_API_KEY: 'o', MF_GEMINI_BASE_URL: base, MF_OPENAI_BASE_URL: base }); delete process.env.ANTHROPIC_API_KEY;
+  const { checkEdit, teamOf } = await import('./edit-understand.mjs');
+  assert.deepEqual(teamOf(), { maker: 'gemini', checkers: ['openai'] }, 'without Claude, Gemini makes it and OpenAI checks');
+  process.env.ANTHROPIC_API_KEY = 'a'; assert.deepEqual(teamOf(), { maker: 'claude', checkers: ['gemini', 'openai'] }); delete process.env.ANTHROPIC_API_KEY;
+  const doc = await readGLB(SRC), done = [{ step: 'Change paint', target: 'body', result: 'tinted' }];
+  const g = await checkEdit({ text: 'make it brown', doc, by: 'Claude', done, ai: 'gemini' }), o = await checkEdit({ text: 'make it brown', doc, by: 'Claude', done, ai: 'openai' });
+  assert.deepEqual(g, { by: 'Gemini', agrees: true, note: 'Right part.', commands: [] }); assert.deepEqual(o, { by: 'OpenAI', agrees: false, note: 'Too dark.', commands: ['paint body #7a4a24'] });
+  assert.equal(await checkEdit({ text: 'x', doc, by: 'Claude', done, ai: 'claude' }), null, 'no key: no check');
+  srv.close(); for (const k of ['GEMINI_API_KEY', 'OPENAI_API_KEY', 'MF_GEMINI_BASE_URL', 'MF_OPENAI_BASE_URL']) delete process.env[k];
+  console.log('ok team: one reader makes it, the others check what was done and can disagree with their own commands');
+}
 console.log('edit-understand tests passed');

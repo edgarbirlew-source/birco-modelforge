@@ -45,7 +45,7 @@ name (tap it to find any model by typing; recent ones first) and a big mic. Say 
 bear", "side view", "make it roar" (plays a move the model has), or a change ("make the tail thinner and paint it brown"). Changes run Edit with instructions
 straight away and only make an edited copy; nothing is saved until Accept. Start with "ask Gemini to ...", "use
 OpenAI ...", "Claude ..." or "all three ..." to pick who reads it; the Edit dialog has the same choice (Auto, Claude,
-Gemini, OpenAI, All three; All three is the default), remembered on the device. "Add more detail" now works on rigged animals too (bone weights and face shapes carried to the new points). All three makes one copy per reader to compare side by side.
+Gemini, OpenAI, All three, Team; Team is the default: Claude makes the copy, Gemini and OpenAI check it, and one that disagrees offers its own version in one tap), remembered on the device. "Add more detail" now works on rigged animals too (bone weights and face shapes carried to the new points). All three makes one copy per reader to compare side by side.
 A reader that is not connected or does not answer changes nothing and says why. The browser turns speech into words;
 no audio is recorded or uploaded by ModelForge. Keys on a computer: [ and ] step models, / finds one, M is the mic.
 

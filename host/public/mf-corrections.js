@@ -130,17 +130,17 @@
   const stop=dictate(field,mic,speechMsg);
   /* who reads the words (Edgar 2026-11-29: use the three APIs, each one of them): Auto, one of the three, or all three
      side by side, each making its own edited copy to compare. The choice is remembered on this device. */
-  const READ=[['auto','Auto'],['claude','Claude'],['gemini','Gemini'],['openai','OpenAI'],['all','All three']];
+  const READ=[['team','Team'],['auto','Auto'],['claude','Claude'],['gemini','Gemini'],['openai','OpenAI'],['all','All three']];
   const readers=el('fieldset',{class:'mfc-readers'}),readHelp=el('small',{class:'mfc-readhelp'});
   readers.append(el('legend',{},'Who reads it'));
-  let reader='all';try{const v=localStorage.getItem('mf.reader');if(READ.some(r=>r[0]===v))reader=v;}catch(e){} // Edgar 2026-11-29: use all three APIs by default
+  let reader='team';try{const v=localStorage.getItem('mf.reader');if(READ.some(r=>r[0]===v))reader=v;}catch(e){} // Edgar 2026-11-29: one makes it, two check it, by default
   const radios={};
   for(const [v,t] of READ){const lab=el('label',{class:'mfc-chip'}),r=el('input',{type:'radio',name:'mfc-reader',value:v});r.checked=v===reader;
    r.onchange=()=>{if(r.checked){reader=v;try{localStorage.setItem('mf.reader',v);}catch(e){}sayReader();}};radios[v]={r,lab};lab.append(r,root.createTextNode(' '+t));readers.append(lab);}
   let have=null;
   function sayReader(){const n={claude:'Claude',gemini:'Gemini',openai:'OpenAI'};
    for(const k of Object.keys(n)){const off=have&&have[k]===false;radios[k].r.disabled=off;radios[k].lab.classList.toggle('off',off);radios[k].lab.title=off?n[k]+' is not connected to ModelForge':'';}
-   readHelp.textContent=reader==='auto'?'Auto: the built-in word reader first, then Claude, Gemini or OpenAI when it needs help.':reader==='all'?'All three: Claude, Gemini and OpenAI each read your words and make their own edited copy. Compare them and accept the one you like.':n[reader]+' reads your words and makes the edited copy.';}
+   readHelp.textContent=reader==='team'?'Team: Claude makes the edited copy, then Gemini and OpenAI check it against your words. If one disagrees, you can make its version with one tap.':reader==='auto'?'Auto: the built-in word reader first, then Claude, Gemini or OpenAI when it needs help.':reader==='all'?'All three: Claude, Gemini and OpenAI each read your words and make their own edited copy. Compare them and accept the one you like.':n[reader]+' reads your words and makes the edited copy.';}
   function setReader(v){if(!radios[v])return;reader=v;radios[v].r.checked=true;try{localStorage.setItem('mf.reader',v);}catch(e){}sayReader();}
   sayReader();
   const shotHead=el('h3',{},'Screenshots (optional)'),shotHelp=el('small',{},'Snap the view and circle the problem, then say “fix this”: the change goes to what you circled. Pictures are saved with the model’s problem list.');
@@ -177,6 +177,18 @@
    box.replaceChildren();const rep=r.report;
    if(!rep){box.append(el('p',{},r.state==='preview_ready'?'Edited copy ready.':'Nothing was changed.'));return;}
    if(rep.understood?.error){box.append(el('p',{class:'mfc-error'},rep.understood.error));}
+   if(rep.reviews?.length){const ul=el('ul',{class:'mfc-reviews'});
+    for(const v of rep.reviews){const li=el('li');
+     li.append(el('strong',{},v.error?v.by:v.agrees?'✓ '+v.by+' agrees':'✕ '+v.by+' disagrees'),root.createTextNode(v.error?' did not answer the check.':v.note?': '+v.note:'.'));
+     if(!v.error&&!v.agrees&&v.ai&&r.model){const b=mkButton('Make '+v.by+'’s version'),out=el('div');
+      b.onclick=async()=>{b.disabled=true;b.textContent=v.by+' is making its copy…';
+       try{const j=await post('/api/corrections',{source:r.model.source,modelId:r.model.id,sourceSha256:r.model.sha256,instructions:r.instructions,requestId:crypto.randomUUID(),ai:v.ai});
+        const c=j.correction;b.remove();out.replaceChildren(el('h4',{},v.by+'’s version: '+(c.state==='preview_ready'?(c.report?.gatesPassed===false?'copy made, but a check failed':'edited copy ready'):'nothing changed')));
+        const bx=el('div');report(c,bx,true);out.append(actions(c,v.by),bx);}
+       catch(e){b.disabled=false;b.textContent='Make '+v.by+'’s version';out.textContent=e.message;}};
+      li.append(el('div',{class:'mfc-panel'},''),out);li.lastChild.previousSibling.append(b);}
+     ul.append(li);}
+    box.append(el('h4',{},'Checked by'),ul);}
    if(rep.understood?.text){const u=el('p',{class:'mfc-understood'});u.append(el('strong',{},(rep.understood.by?rep.understood.by+' understood: ':'Understood: ')),root.createTextNode(rep.understood.text+(rep.understood.commands?.length?' Ran: '+rep.understood.commands.join('; ')+'.':'')));box.append(u);}
    if(rep.done?.length){box.append(el('h4',{},'Done'));const ul=el('ul',{class:'mfc-done'});for(const d of rep.done){const li=el('li');li.append(el('strong',{},d.step),root.createTextNode(' · '+(d.target||'')+': '+d.result));ul.append(li);}box.append(ul);}
    if(rep.notDone?.length){box.append(el('h4',{},rep.done?.length?'Not done':'Nothing was changed'));const ul=el('ul',{class:'mfc-notdone'});for(const d of rep.notDone){const li=el('li');li.append(el('strong',{},d.step||'Not done'),root.createTextNode(' · “'+(d.text||'').slice(0,120)+'”: '+d.reason));ul.append(li);}box.append(ul);}
