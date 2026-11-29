@@ -1126,6 +1126,15 @@
    "glb": "/models/data/ccc_stone_roller_v2.glb"
   },
   {
+   "id": "ccc_stone_roller_v3",
+   "title": "Stone Age Roller v3",
+   "note": "ModelForge library build of 2026-11-28 (stone_roller_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4 on 2026-11-29 (checked against the game reference sheet 15_flintstones_car). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_stone_roller_v3.glb"
+  },
+  {
    "id": "elk_v2",
    "title": "Elk v2 (from Edgar's photos)",
    "note": "Throat, belly, hooves and lighting fix of Edgar's Elk build, 2026-11-28 (PRs #330-#335)",
