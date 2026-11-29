@@ -1583,6 +1583,24 @@
    "from": "Models",
    "why": "Replaced by gt3rs_v6 on 2026-11-29 after the 3-API review (Claude 3, Gemini 2, OpenAI 5: lumpy photo-scan surfaces, ragged zone edges). Edgar chose a crisp body fitted to the photo shape. Kept for rollback.",
    "glb": "/models/data/gt3rs_v5.glb"
+  },
+  {
+   "id": "exo_gdf_supercar",
+   "title": "Supercar from the GDF sheet (work in progress) p1",
+   "note": "Hand-fitted to the GDF 02_supercar sheet (recon/exotics cars.py gdf_supercar). The front, glass and rear did not match the sheet.",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Taken out 2026-11-29: Edgar chose the real Huracan STO from his photos, and said models this rough must never be shown to him.",
+   "glb": "/models/data/exo_gdf_supercar_p1.glb"
+  },
+  {
+   "id": "exo_sto_c1",
+   "title": "Lamborghini Huracan STO (from Edgar's photos) c1",
+   "note": "Raw photo-to-3D body with face labels and kit wheels (recon/exotics/sto_photo). 3-API review: Claude 3, Gemini 2, OpenAI 4, all fix first (lumpy panels, ragged paint edges, patch lamps, shapeless rear).",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Taken out 2026-11-29 14:20Z: Edgar said it should never have been shown to him. The photo mesh is a shape reference only.",
+   "glb": "/models/data/exo_sto_c1.glb"
   }
  ]
 }
