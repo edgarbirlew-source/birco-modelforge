@@ -1,0 +1,18 @@
+{
+ "schema": "birco-accessory/1",
+ "id": "camper_shell_01",
+ "version": "1.0.0",
+ "name": "Bed camper shell with side windows and brake light",
+ "category": "bed",
+ "mount": "bed",
+ "file": "evidence/truck_pilot_01/base/accessories/camper_shell_01.glb",
+ "build": "split from the C15 source by engine/customize/prep_base.py (profile split_accessories)",
+ "removable": true,
+ "license": "BIRCO-owned (part of the in-house C15 build)",
+ "brand": "",
+ "sku": "",
+ "partner_url": "",
+ "disclosure_text": "",
+ "seat_gap_max_mm": 10.0,
+ "seat_note": "shell rests on a bulb seal strip about 10 mm thick (seal not modelled); the C15 shell bottom is flat while the bed-rail caps vary by about 10 mm"
+}

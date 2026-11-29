@@ -1,0 +1,175 @@
+{
+ "schema": "birco-lift-sweep/1",
+ "recipe": "pilot_dually_01 with lift/tyre replaced",
+ "limit": "no intersection and >= 10 mm tyre gap at straight and game lock (25.8 deg)",
+ "grid": [
+  {
+   "lift_in": 0,
+   "tyre_in": 31.9,
+   "pass_game_lock": true,
+   "worst_gap_mm_game": 18.7,
+   "pass_35deg": true,
+   "ride_change_in": 0.005,
+   "overall_height_m": 2.1379,
+   "hits": []
+  },
+  {
+   "lift_in": 0,
+   "tyre_in": 33,
+   "pass_game_lock": true,
+   "worst_gap_mm_game": 18.7,
+   "pass_35deg": true,
+   "ride_change_in": 0.555,
+   "overall_height_m": 2.1519,
+   "hits": []
+  },
+  {
+   "lift_in": 0,
+   "tyre_in": 35,
+   "pass_game_lock": false,
+   "worst_gap_mm_game": 0.4,
+   "pass_35deg": false,
+   "ride_change_in": 1.555,
+   "overall_height_m": 2.1773,
+   "hits": [
+    "body_bumper_powdercoat"
+   ]
+  },
+  {
+   "lift_in": 0,
+   "tyre_in": 37,
+   "pass_game_lock": false,
+   "worst_gap_mm_game": 0.1,
+   "pass_35deg": false,
+   "ride_change_in": 2.555,
+   "overall_height_m": 2.2027,
+   "hits": [
+    "body_bumper_powdercoat"
+   ]
+  },
+  {
+   "lift_in": 2,
+   "tyre_in": 31.9,
+   "pass_game_lock": true,
+   "worst_gap_mm_game": 18.7,
+   "pass_35deg": true,
+   "ride_change_in": 2.005,
+   "overall_height_m": 2.1887,
+   "hits": []
+  },
+  {
+   "lift_in": 2,
+   "tyre_in": 33,
+   "pass_game_lock": true,
+   "worst_gap_mm_game": 18.7,
+   "pass_35deg": true,
+   "ride_change_in": 2.555,
+   "overall_height_m": 2.2027,
+   "hits": []
+  },
+  {
+   "lift_in": 2,
+   "tyre_in": 35,
+   "pass_game_lock": true,
+   "worst_gap_mm_game": 18.7,
+   "pass_35deg": true,
+   "ride_change_in": 3.555,
+   "overall_height_m": 2.2281,
+   "hits": []
+  },
+  {
+   "lift_in": 2,
+   "tyre_in": 37,
+   "pass_game_lock": false,
+   "worst_gap_mm_game": 0.0,
+   "pass_35deg": false,
+   "ride_change_in": 4.555,
+   "overall_height_m": 2.2535,
+   "hits": [
+    "body_bumper_powdercoat"
+   ]
+  },
+  {
+   "lift_in": 4,
+   "tyre_in": 31.9,
+   "pass_game_lock": true,
+   "worst_gap_mm_game": 22.2,
+   "pass_35deg": true,
+   "ride_change_in": 4.005,
+   "overall_height_m": 2.2395,
+   "hits": []
+  },
+  {
+   "lift_in": 4,
+   "tyre_in": 33,
+   "pass_game_lock": true,
+   "worst_gap_mm_game": 20.8,
+   "pass_35deg": true,
+   "ride_change_in": 4.555,
+   "overall_height_m": 2.2535,
+   "hits": []
+  },
+  {
+   "lift_in": 4,
+   "tyre_in": 35,
+   "pass_game_lock": true,
+   "worst_gap_mm_game": 18.7,
+   "pass_35deg": true,
+   "ride_change_in": 5.555,
+   "overall_height_m": 2.2789,
+   "hits": []
+  },
+  {
+   "lift_in": 4,
+   "tyre_in": 37,
+   "pass_game_lock": true,
+   "worst_gap_mm_game": 18.1,
+   "pass_35deg": true,
+   "ride_change_in": 6.555,
+   "overall_height_m": 2.3043,
+   "hits": []
+  },
+  {
+   "lift_in": 6,
+   "tyre_in": 31.9,
+   "pass_game_lock": true,
+   "worst_gap_mm_game": 11.8,
+   "pass_35deg": false,
+   "ride_change_in": 6.005,
+   "overall_height_m": 2.2903,
+   "hits": [
+    "body_steel_underbody"
+   ]
+  },
+  {
+   "lift_in": 6,
+   "tyre_in": 33,
+   "pass_game_lock": true,
+   "worst_gap_mm_game": 19.0,
+   "pass_35deg": true,
+   "ride_change_in": 6.555,
+   "overall_height_m": 2.3043,
+   "hits": []
+  },
+  {
+   "lift_in": 6,
+   "tyre_in": 35,
+   "pass_game_lock": true,
+   "worst_gap_mm_game": 22.2,
+   "pass_35deg": true,
+   "ride_change_in": 7.555,
+   "overall_height_m": 2.3297,
+   "hits": []
+  },
+  {
+   "lift_in": 6,
+   "tyre_in": 37,
+   "pass_game_lock": true,
+   "worst_gap_mm_game": 22.2,
+   "pass_35deg": true,
+   "ride_change_in": 8.555,
+   "overall_height_m": 2.3551,
+   "hits": []
+  }
+ ]
+}

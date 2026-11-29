@@ -1,0 +1,951 @@
+{
+ "1ded9f27d0ae46e9a7f4c871eef7ed8e": {
+  "uri": "https://api.sketchfab.com/v3/models/1ded9f27d0ae46e9a7f4c871eef7ed8e",
+  "uid": "1ded9f27d0ae46e9a7f4c871eef7ed8e",
+  "name": "2010 Ford Super Duty",
+  "staffpickedAt": null,
+  "viewCount": 263,
+  "likeCount": 5,
+  "animationCount": 0,
+  "viewerUrl": "https://sketchfab.com/3d-models/1ded9f27d0ae46e9a7f4c871eef7ed8e",
+  "embedUrl": "https://sketchfab.com/models/1ded9f27d0ae46e9a7f4c871eef7ed8e/embed",
+  "commentCount": 10,
+  "isDownloadable": true,
+  "publishedAt": "2021-05-17T17:54:51.200865",
+  "tags": [
+   {
+    "name": "truck",
+    "slug": "truck",
+    "uri": "https://api.sketchfab.com/v3/tags/truck"
+   },
+   {
+    "name": "suv",
+    "slug": "suv",
+    "uri": "https://api.sketchfab.com/v3/tags/suv"
+   },
+   {
+    "name": "sedan",
+    "slug": "sedan",
+    "uri": "https://api.sketchfab.com/v3/tags/sedan"
+   },
+   {
+    "name": "omega",
+    "slug": "omega",
+    "uri": "https://api.sketchfab.com/v3/tags/omega"
+   },
+   {
+    "name": "intruder",
+    "slug": "intruder",
+    "uri": "https://api.sketchfab.com/v3/tags/intruder"
+   },
+   {
+    "name": "car",
+    "slug": "car",
+    "uri": "https://api.sketchfab.com/v3/tags/car"
+   }
+  ],
+  "categories": [
+   {
+    "name": "art-abstract"
+   },
+   {
+    "name": "cars-vehicles"
+   }
+  ],
+  "thumbnails": {
+   "images": [
+    {
+     "uid": "23cdc52ff0024b0cab1e7fc5b7e84b45",
+     "size": 65988,
+     "width": 1920,
+     "url": "https://media.sketchfab.com/models/1ded9f27d0ae46e9a7f4c871eef7ed8e/thumbnails/5db41783a0804c21a4ebe12c114f2c7a/4113200292c645b395b3df6f576b7c5d.jpeg",
+     "height": 1080
+    },
+    {
+     "uid": "35d31d9f01704c948d9c8d348c175c70",
+     "size": 24908,
+     "width": 1024,
+     "url": "https://media.sketchfab.com/models/1ded9f27d0ae46e9a7f4c871eef7ed8e/thumbnails/5db41783a0804c21a4ebe12c114f2c7a/5b5aa2471f2a4b06baf83c8a16805fcb.jpeg",
+     "height": 576
+    },
+    {
+     "uid": "6d5cc8f9a5e440f0800038a9e5e4db08",
+     "size": 15210,
+     "width": 720,
+     "url": "https://media.sketchfab.com/models/1ded9f27d0ae46e9a7f4c871eef7ed8e/thumbnails/5db41783a0804c21a4ebe12c114f2c7a/2498f20c79394aa7acdcbd59bc5dd837.jpeg",
+     "height": 405
+    },
+    {
+     "uid": "464d8693a75b45fe8dc7cca9f1630b8a",
+     "size": 3579,
+     "width": 256,
+     "url": "https://media.sketchfab.com/models/1ded9f27d0ae46e9a7f4c871eef7ed8e/thumbnails/5db41783a0804c21a4ebe12c114f2c7a/e01eecf26ed446d1b3be3607de2676c8.jpeg",
+     "height": 144
+    },
+    {
+     "uid": "c21f6f7820b94f6bbdb59fdb010e7902",
+     "size": 750,
+     "width": 64,
+     "url": "https://media.sketchfab.com/models/1ded9f27d0ae46e9a7f4c871eef7ed8e/thumbnails/5db41783a0804c21a4ebe12c114f2c7a/756df5bed9f745ccb45a6ebef50df820.jpeg",
+     "height": 36
+    }
+   ]
+  },
+  "user": {
+   "uid": "cbf8cd445787454e87cec9450a16ad6c",
+   "username": "David_Holiday",
+   "displayName": "David_Holiday",
+   "profileUrl": "https://sketchfab.com/David_Holiday",
+   "account": "basic",
+   "avatar": {
+    "uri": "https://api.sketchfab.com/v3/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17",
+    "images": [
+     {
+      "size": 2012,
+      "width": 32,
+      "url": "https://media.sketchfab.com/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17/7a948d9c0c0e4927966759e850ef2dc8.png",
+      "height": 32
+     },
+     {
+      "size": 3830,
+      "width": 48,
+      "url": "https://media.sketchfab.com/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17/f5b1f9670b2248858c21866f579c9a36.png",
+      "height": 48
+     },
+     {
+      "size": 10819,
+      "width": 90,
+      "url": "https://media.sketchfab.com/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17/553d3b53ca8c47e982dfc8614373e2d0.png",
+      "height": 90
+     },
+     {
+      "size": 12764,
+      "width": 100,
+      "url": "https://media.sketchfab.com/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17/b8c01bc28d0342f39c5d77604dbe5921.png",
+      "height": 100
+     }
+    ]
+   },
+   "uri": "https://api.sketchfab.com/v3/users/cbf8cd445787454e87cec9450a16ad6c"
+  },
+  "description": "2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty2010 Ford Super Duty",
+  "faceCount": 218534,
+  "createdAt": "2021-05-17T17:38:55.738946",
+  "vertexCount": 148138,
+  "isAgeRestricted": false,
+  "archives": {
+   "glb": {
+    "textureCount": 11,
+    "size": 12294848,
+    "type": "glb",
+    "textureMaxResolution": 2048,
+    "faceCount": 218118,
+    "vertexCount": 263728
+   },
+   "gltf": {
+    "textureCount": 11,
+    "size": 5760567,
+    "type": "gltf",
+    "textureMaxResolution": 2048,
+    "faceCount": 218118,
+    "vertexCount": 263728
+   },
+   "source": {
+    "textureCount": null,
+    "size": 9479454,
+    "type": "source",
+    "textureMaxResolution": null,
+    "faceCount": null,
+    "vertexCount": null
+   },
+   "usdz": {
+    "textureCount": null,
+    "size": 6884204,
+    "type": "usdz",
+    "textureMaxResolution": null,
+    "faceCount": null,
+    "vertexCount": null
+   }
+  },
+  "license": "by"
+ },
+ "de5b3f50a0e94dbf98be9584e01201ed": {
+  "uri": "https://api.sketchfab.com/v3/models/de5b3f50a0e94dbf98be9584e01201ed",
+  "uid": "de5b3f50a0e94dbf98be9584e01201ed",
+  "name": "Low poly Pickup truck v3",
+  "staffpickedAt": null,
+  "viewCount": 186,
+  "likeCount": 7,
+  "animationCount": 0,
+  "viewerUrl": "https://sketchfab.com/3d-models/de5b3f50a0e94dbf98be9584e01201ed",
+  "embedUrl": "https://sketchfab.com/models/de5b3f50a0e94dbf98be9584e01201ed/embed",
+  "commentCount": 0,
+  "isDownloadable": true,
+  "publishedAt": "2021-09-07T03:22:54.966356",
+  "tags": [
+   {
+    "name": "pickup",
+    "slug": "pickup",
+    "uri": "https://api.sketchfab.com/v3/tags/pickup"
+   },
+   {
+    "name": "blender",
+    "slug": "blender",
+    "uri": "https://api.sketchfab.com/v3/tags/blender"
+   },
+   {
+    "name": "low",
+    "slug": "low",
+    "uri": "https://api.sketchfab.com/v3/tags/low"
+   },
+   {
+    "name": "poly",
+    "slug": "poly",
+    "uri": "https://api.sketchfab.com/v3/tags/poly"
+   }
+  ],
+  "categories": [
+   {
+    "name": "cars-vehicles"
+   }
+  ],
+  "thumbnails": {
+   "images": [
+    {
+     "uid": "2de32d3777514e9c9577896702c796ff",
+     "size": 110290,
+     "width": 1920,
+     "url": "https://media.sketchfab.com/models/de5b3f50a0e94dbf98be9584e01201ed/thumbnails/a0958ae4cedd4fcd96edd689beeab1ba/58ec05b20c8c42cfb8d81caf6dee7595.jpeg",
+     "height": 1080
+    },
+    {
+     "uid": "0c0bba7000354856ac34c7c3048fa951",
+     "size": 38218,
+     "width": 1024,
+     "url": "https://media.sketchfab.com/models/de5b3f50a0e94dbf98be9584e01201ed/thumbnails/a0958ae4cedd4fcd96edd689beeab1ba/6488fb2a070a44cbb911ace0f82d1042.jpeg",
+     "height": 576
+    },
+    {
+     "uid": "1f6f02bd14fd42818468856d54b1f2ac",
+     "size": 20567,
+     "width": 720,
+     "url": "https://media.sketchfab.com/models/de5b3f50a0e94dbf98be9584e01201ed/thumbnails/a0958ae4cedd4fcd96edd689beeab1ba/55b8f80d5d0b4ce28542c33a6fe238f3.jpeg",
+     "height": 405
+    },
+    {
+     "uid": "04914a6032e14c429761fca1e2d55cdc",
+     "size": 4453,
+     "width": 256,
+     "url": "https://media.sketchfab.com/models/de5b3f50a0e94dbf98be9584e01201ed/thumbnails/a0958ae4cedd4fcd96edd689beeab1ba/47a5bdfe01b4427291079bbb23714dc9.jpeg",
+     "height": 144
+    },
+    {
+     "uid": "b4e9a2eb4ff245d098bef46feb35141c",
+     "size": 1090,
+     "width": 64,
+     "url": "https://media.sketchfab.com/models/de5b3f50a0e94dbf98be9584e01201ed/thumbnails/a0958ae4cedd4fcd96edd689beeab1ba/747c0a300eed49e78c99d5c2efc91235.jpeg",
+     "height": 36
+    }
+   ]
+  },
+  "user": {
+   "uid": "928428c034ca4892a028c9aacb6414c4",
+   "username": "Adityakm",
+   "displayName": "Aditya Graphical",
+   "profileUrl": "https://sketchfab.com/Adityakm",
+   "account": "basic",
+   "avatar": {
+    "uri": "https://api.sketchfab.com/v3/avatars/bf1fb98191bf4c74844d6589c41d9e7f",
+    "images": [
+     {
+      "size": 1421,
+      "width": 32,
+      "url": "https://media.sketchfab.com/avatars/bf1fb98191bf4c74844d6589c41d9e7f/086a14d5f8fc4695823abc5bd493b94b.png",
+      "height": 32
+     },
+     {
+      "size": 2712,
+      "width": 48,
+      "url": "https://media.sketchfab.com/avatars/bf1fb98191bf4c74844d6589c41d9e7f/a10dcb723b034ab692a9fb8cd7604ebb.png",
+      "height": 48
+     },
+     {
+      "size": 7142,
+      "width": 90,
+      "url": "https://media.sketchfab.com/avatars/bf1fb98191bf4c74844d6589c41d9e7f/ff5763d2cd3142edad20d49f440e9ef5.png",
+      "height": 90
+     },
+     {
+      "size": 8440,
+      "width": 100,
+      "url": "https://media.sketchfab.com/avatars/bf1fb98191bf4c74844d6589c41d9e7f/ce8ce4992a70492399c2c26398dff13b.png",
+      "height": 100
+     }
+    ]
+   },
+   "uri": "https://api.sketchfab.com/v3/users/928428c034ca4892a028c9aacb6414c4"
+  },
+  "description": "Low poly Pickup truck v3 made in blender it has obj and fbx file with textures",
+  "faceCount": 8663,
+  "createdAt": "2021-09-07T03:17:48.522965",
+  "vertexCount": 5130,
+  "isAgeRestricted": false,
+  "archives": {
+   "glb": {
+    "textureCount": 3,
+    "size": 1474572,
+    "type": "glb",
+    "textureMaxResolution": 4096,
+    "faceCount": 8663,
+    "vertexCount": 17083
+   },
+   "gltf": {
+    "textureCount": 3,
+    "size": 986234,
+    "type": "gltf",
+    "textureMaxResolution": 4096,
+    "faceCount": 8663,
+    "vertexCount": 17083
+   },
+   "source": {
+    "textureCount": null,
+    "size": 8656229,
+    "type": "source",
+    "textureMaxResolution": null,
+    "faceCount": null,
+    "vertexCount": null
+   },
+   "usdz": {
+    "textureCount": null,
+    "size": 3122369,
+    "type": "usdz",
+    "textureMaxResolution": null,
+    "faceCount": null,
+    "vertexCount": null
+   }
+  },
+  "license": "by"
+ },
+ "c27dc71df79e4403a68697bc970e0183": {
+  "uri": "https://api.sketchfab.com/v3/models/c27dc71df79e4403a68697bc970e0183",
+  "uid": "c27dc71df79e4403a68697bc970e0183",
+  "name": "Ford F250 Police-Unmarked",
+  "staffpickedAt": null,
+  "viewCount": 158,
+  "likeCount": 0,
+  "animationCount": 0,
+  "viewerUrl": "https://sketchfab.com/3d-models/c27dc71df79e4403a68697bc970e0183",
+  "embedUrl": "https://sketchfab.com/models/c27dc71df79e4403a68697bc970e0183/embed",
+  "commentCount": 0,
+  "isDownloadable": true,
+  "publishedAt": "2021-02-12T15:00:34.658941",
+  "tags": [
+   {
+    "name": "range",
+    "slug": "range",
+    "uri": "https://api.sketchfab.com/v3/tags/range"
+   },
+   {
+    "name": "rover",
+    "slug": "rover",
+    "uri": "https://api.sketchfab.com/v3/tags/rover"
+   }
+  ],
+  "categories": [
+   {
+    "name": "art-abstract"
+   },
+   {
+    "name": "cars-vehicles"
+   }
+  ],
+  "thumbnails": {
+   "images": [
+    {
+     "uid": "33d6dbc0615f47f889a39220ac10bd3a",
+     "size": 55906,
+     "width": 1920,
+     "url": "https://media.sketchfab.com/models/c27dc71df79e4403a68697bc970e0183/thumbnails/f92ff43e7add4b6f8d2f765716bb6206/cdba1292833d4d0495c36e3e3d642848.jpeg",
+     "height": 1080
+    },
+    {
+     "uid": "2be3f9442cb14b559bfcafb97c7feb26",
+     "size": 19507,
+     "width": 1024,
+     "url": "https://media.sketchfab.com/models/c27dc71df79e4403a68697bc970e0183/thumbnails/f92ff43e7add4b6f8d2f765716bb6206/2c6d42bbe5394d309242556b6cd92b2e.jpeg",
+     "height": 576
+    },
+    {
+     "uid": "80e9167952c045dcbc24364f596f35ef",
+     "size": 11766,
+     "width": 720,
+     "url": "https://media.sketchfab.com/models/c27dc71df79e4403a68697bc970e0183/thumbnails/f92ff43e7add4b6f8d2f765716bb6206/ead87b52f471487eacc939d85f5ffe06.jpeg",
+     "height": 405
+    },
+    {
+     "uid": "e0b6ba96e96b4a6e8b025701cb76962a",
+     "size": 2739,
+     "width": 256,
+     "url": "https://media.sketchfab.com/models/c27dc71df79e4403a68697bc970e0183/thumbnails/f92ff43e7add4b6f8d2f765716bb6206/d7694eac8ead494d9299887b56b831c6.jpeg",
+     "height": 144
+    },
+    {
+     "uid": "101c6d3a52194c66866c3aca9a1cd04c",
+     "size": 685,
+     "width": 64,
+     "url": "https://media.sketchfab.com/models/c27dc71df79e4403a68697bc970e0183/thumbnails/f92ff43e7add4b6f8d2f765716bb6206/c9a9760f2e31481dbde3c64b98c72020.jpeg",
+     "height": 36
+    }
+   ]
+  },
+  "user": {
+   "uid": "cbf8cd445787454e87cec9450a16ad6c",
+   "username": "David_Holiday",
+   "displayName": "David_Holiday",
+   "profileUrl": "https://sketchfab.com/David_Holiday",
+   "account": "basic",
+   "avatar": {
+    "uri": "https://api.sketchfab.com/v3/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17",
+    "images": [
+     {
+      "size": 2012,
+      "width": 32,
+      "url": "https://media.sketchfab.com/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17/7a948d9c0c0e4927966759e850ef2dc8.png",
+      "height": 32
+     },
+     {
+      "size": 3830,
+      "width": 48,
+      "url": "https://media.sketchfab.com/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17/f5b1f9670b2248858c21866f579c9a36.png",
+      "height": 48
+     },
+     {
+      "size": 10819,
+      "width": 90,
+      "url": "https://media.sketchfab.com/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17/553d3b53ca8c47e982dfc8614373e2d0.png",
+      "height": 90
+     },
+     {
+      "size": 12764,
+      "width": 100,
+      "url": "https://media.sketchfab.com/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17/b8c01bc28d0342f39c5d77604dbe5921.png",
+      "height": 100
+     }
+    ]
+   },
+   "uri": "https://api.sketchfab.com/v3/users/cbf8cd445787454e87cec9450a16ad6c"
+  },
+  "description": "UPLOAD\nFinished\n2\nPROCESSING\nOur 3d elves are working hard\u2026\n3\nREADY TO PUBLISH\n\nEDIT 3D SETTINGS\n\nDUPLICATE (PRO)\n\nRE-UPLOAD",
+  "faceCount": 234105,
+  "createdAt": "2021-02-12T14:55:56.059416",
+  "vertexCount": 198558,
+  "isAgeRestricted": false,
+  "archives": {
+   "glb": {
+    "textureCount": 8,
+    "size": 15315708,
+    "type": "glb",
+    "textureMaxResolution": 512,
+    "faceCount": 232140,
+    "vertexCount": 357288
+   },
+   "gltf": {
+    "textureCount": 8,
+    "size": 1263762,
+    "type": "gltf",
+    "textureMaxResolution": 512,
+    "faceCount": 232140,
+    "vertexCount": 357288
+   },
+   "source": {
+    "textureCount": null,
+    "size": 681762,
+    "type": "source",
+    "textureMaxResolution": null,
+    "faceCount": null,
+    "vertexCount": null
+   },
+   "usdz": {
+    "textureCount": null,
+    "size": 997527,
+    "type": "usdz",
+    "textureMaxResolution": null,
+    "faceCount": null,
+    "vertexCount": null
+   }
+  },
+  "license": "by"
+ },
+ "8164d1322d7e4e9d857d71c79a90db17": {
+  "uri": "https://api.sketchfab.com/v3/models/8164d1322d7e4e9d857d71c79a90db17",
+  "uid": "8164d1322d7e4e9d857d71c79a90db17",
+  "name": "Pickup",
+  "staffpickedAt": null,
+  "viewCount": 671,
+  "likeCount": 35,
+  "animationCount": 0,
+  "viewerUrl": "https://sketchfab.com/3d-models/8164d1322d7e4e9d857d71c79a90db17",
+  "embedUrl": "https://sketchfab.com/models/8164d1322d7e4e9d857d71c79a90db17/embed",
+  "commentCount": 0,
+  "isDownloadable": true,
+  "publishedAt": "2020-11-27T00:47:17.564526",
+  "tags": [
+   {
+    "name": "pickup",
+    "slug": "pickup",
+    "uri": "https://api.sketchfab.com/v3/tags/pickup"
+   },
+   {
+    "name": "sportscar",
+    "slug": "sportscar",
+    "uri": "https://api.sketchfab.com/v3/tags/sportscar"
+   },
+   {
+    "name": "offroad",
+    "slug": "offroad",
+    "uri": "https://api.sketchfab.com/v3/tags/offroad"
+   },
+   {
+    "name": "xyz",
+    "slug": "xyz",
+    "uri": "https://api.sketchfab.com/v3/tags/xyz"
+   },
+   {
+    "name": "xyz-school",
+    "slug": "xyz-school",
+    "uri": "https://api.sketchfab.com/v3/tags/xyz-school"
+   },
+   {
+    "name": "car",
+    "slug": "car",
+    "uri": "https://api.sketchfab.com/v3/tags/car"
+   },
+   {
+    "name": "xyz-school-draftpunk-4",
+    "slug": "xyz-school-draftpunk-4",
+    "uri": "https://api.sketchfab.com/v3/tags/xyz-school-draftpunk-4"
+   }
+  ],
+  "categories": [
+   {
+    "name": "cars-vehicles"
+   }
+  ],
+  "thumbnails": {
+   "images": [
+    {
+     "uid": "52e56594c5754637a1cf62f8f5bfecdc",
+     "size": 58790,
+     "width": 1920,
+     "url": "https://media.sketchfab.com/models/8164d1322d7e4e9d857d71c79a90db17/thumbnails/ffa0988a27624544866721c4606f10fe/7a7d59535b614fcb898fe3f8fdeb833c.jpeg",
+     "height": 1080
+    },
+    {
+     "uid": "60e8fdeef39b4829af148a912f5112b5",
+     "size": 20288,
+     "width": 1024,
+     "url": "https://media.sketchfab.com/models/8164d1322d7e4e9d857d71c79a90db17/thumbnails/ffa0988a27624544866721c4606f10fe/6e9de03484a949148738cf47b2463d7b.jpeg",
+     "height": 576
+    },
+    {
+     "uid": "10d4a7db647e4addbbc9bcfd1059179a",
+     "size": 12178,
+     "width": 720,
+     "url": "https://media.sketchfab.com/models/8164d1322d7e4e9d857d71c79a90db17/thumbnails/ffa0988a27624544866721c4606f10fe/8648195b934c48b4bce52026749da06b.jpeg",
+     "height": 405
+    },
+    {
+     "uid": "94973fe561a1486aa8cf3b72b8674234",
+     "size": 2866,
+     "width": 256,
+     "url": "https://media.sketchfab.com/models/8164d1322d7e4e9d857d71c79a90db17/thumbnails/ffa0988a27624544866721c4606f10fe/904a761f656a40b1ad42306412ebfec9.jpeg",
+     "height": 144
+    },
+    {
+     "uid": "c3fdd4e5c57b4ed2a59f6ebcc4cbec86",
+     "size": 649,
+     "width": 64,
+     "url": "https://media.sketchfab.com/models/8164d1322d7e4e9d857d71c79a90db17/thumbnails/ffa0988a27624544866721c4606f10fe/1d74a96356d04e9b94e8318a01626ba1.jpeg",
+     "height": 36
+    }
+   ]
+  },
+  "user": {
+   "uid": "ca69b2b0609945cf816c1bce07cba2a7",
+   "username": "glebchik20",
+   "displayName": "glebchik20",
+   "profileUrl": "https://sketchfab.com/glebchik20",
+   "account": "basic",
+   "avatar": {
+    "uri": "https://api.sketchfab.com/v3/avatars/35c8a17bfe4545648f2367a0b2bbb337",
+    "images": [
+     {
+      "size": 573,
+      "width": 32,
+      "url": "https://media.sketchfab.com/avatars/35c8a17bfe4545648f2367a0b2bbb337/a7abaf2ab8324eef9cf7ed9f0f867cbb.jpeg",
+      "height": 32
+     },
+     {
+      "size": 842,
+      "width": 48,
+      "url": "https://media.sketchfab.com/avatars/35c8a17bfe4545648f2367a0b2bbb337/605f45e4f0314a0a975dbd1e154c4af7.jpeg",
+      "height": 48
+     },
+     {
+      "size": 1907,
+      "width": 90,
+      "url": "https://media.sketchfab.com/avatars/35c8a17bfe4545648f2367a0b2bbb337/0cd2f75ad35449c2872cce149e174894.jpeg",
+      "height": 90
+     },
+     {
+      "size": 2302,
+      "width": 100,
+      "url": "https://media.sketchfab.com/avatars/35c8a17bfe4545648f2367a0b2bbb337/88d378d37f3740a687b4266a48172a3f.jpeg",
+      "height": 100
+     }
+    ]
+   },
+   "uri": "https://api.sketchfab.com/v3/users/ca69b2b0609945cf816c1bce07cba2a7"
+  },
+  "description": "Homework \"detail\" for XYZ School",
+  "faceCount": 43824,
+  "createdAt": "2020-11-27T00:00:37.184889",
+  "vertexCount": 22947,
+  "isAgeRestricted": false,
+  "archives": {
+   "glb": {
+    "textureCount": 0,
+    "size": 2314008,
+    "type": "glb",
+    "textureMaxResolution": 0,
+    "faceCount": 43738,
+    "vertexCount": 54920
+   },
+   "gltf": {
+    "textureCount": 0,
+    "size": 859875,
+    "type": "gltf",
+    "textureMaxResolution": 0,
+    "faceCount": 43738,
+    "vertexCount": 54920
+   },
+   "source": {
+    "textureCount": null,
+    "size": 1470431,
+    "type": "source",
+    "textureMaxResolution": null,
+    "faceCount": null,
+    "vertexCount": null
+   },
+   "usdz": {
+    "textureCount": null,
+    "size": 1442369,
+    "type": "usdz",
+    "textureMaxResolution": null,
+    "faceCount": null,
+    "vertexCount": null
+   }
+  },
+  "license": "by"
+ },
+ "2ddf67a348834f58b99594893b7dc011": {
+  "uri": "https://api.sketchfab.com/v3/models/2ddf67a348834f58b99594893b7dc011",
+  "uid": "2ddf67a348834f58b99594893b7dc011",
+  "name": "Ford F250 Super Duty",
+  "staffpickedAt": null,
+  "viewCount": 207,
+  "likeCount": 0,
+  "animationCount": 0,
+  "viewerUrl": "https://sketchfab.com/3d-models/2ddf67a348834f58b99594893b7dc011",
+  "embedUrl": "https://sketchfab.com/models/2ddf67a348834f58b99594893b7dc011/embed",
+  "commentCount": 0,
+  "isDownloadable": true,
+  "publishedAt": "2021-04-08T20:15:37.580987",
+  "tags": [
+   {
+    "name": "omega",
+    "slug": "omega",
+    "uri": "https://api.sketchfab.com/v3/tags/omega"
+   },
+   {
+    "name": "intruder",
+    "slug": "intruder",
+    "uri": "https://api.sketchfab.com/v3/tags/intruder"
+   }
+  ],
+  "categories": [
+   {
+    "name": "art-abstract"
+   },
+   {
+    "name": "cars-vehicles"
+   }
+  ],
+  "thumbnails": {
+   "images": [
+    {
+     "uid": "8949f4e1df5f43f3b6be3def06af838d",
+     "size": 51632,
+     "width": 1920,
+     "url": "https://media.sketchfab.com/models/2ddf67a348834f58b99594893b7dc011/thumbnails/d73961dd9625492bbbcc5864f192ddb6/c029839fe4194a8d9071d347968cb25f.jpeg",
+     "height": 1080
+    },
+    {
+     "uid": "f4776c50676740eab4b6c15e039ca5d5",
+     "size": 18845,
+     "width": 1024,
+     "url": "https://media.sketchfab.com/models/2ddf67a348834f58b99594893b7dc011/thumbnails/d73961dd9625492bbbcc5864f192ddb6/12ae5646bcae4bf7a30bb62dd3adfa28.jpeg",
+     "height": 576
+    },
+    {
+     "uid": "785493b0d5b3441ea0feb014c644d452",
+     "size": 11468,
+     "width": 720,
+     "url": "https://media.sketchfab.com/models/2ddf67a348834f58b99594893b7dc011/thumbnails/d73961dd9625492bbbcc5864f192ddb6/0a52d5b4c06249a18bd61ed2fffdbaa7.jpeg",
+     "height": 405
+    },
+    {
+     "uid": "eb2e12aa74684691af9d3458e72ecd90",
+     "size": 2687,
+     "width": 256,
+     "url": "https://media.sketchfab.com/models/2ddf67a348834f58b99594893b7dc011/thumbnails/d73961dd9625492bbbcc5864f192ddb6/3e4ac373ff284e14bc84c3bcdff7b96b.jpeg",
+     "height": 144
+    },
+    {
+     "uid": "6f2d4a2ce4464be39761d19d28f516f6",
+     "size": 610,
+     "width": 64,
+     "url": "https://media.sketchfab.com/models/2ddf67a348834f58b99594893b7dc011/thumbnails/d73961dd9625492bbbcc5864f192ddb6/04d651915bd94cf58a35403468344562.jpeg",
+     "height": 36
+    }
+   ]
+  },
+  "user": {
+   "uid": "cbf8cd445787454e87cec9450a16ad6c",
+   "username": "David_Holiday",
+   "displayName": "David_Holiday",
+   "profileUrl": "https://sketchfab.com/David_Holiday",
+   "account": "basic",
+   "avatar": {
+    "uri": "https://api.sketchfab.com/v3/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17",
+    "images": [
+     {
+      "size": 2012,
+      "width": 32,
+      "url": "https://media.sketchfab.com/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17/7a948d9c0c0e4927966759e850ef2dc8.png",
+      "height": 32
+     },
+     {
+      "size": 3830,
+      "width": 48,
+      "url": "https://media.sketchfab.com/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17/f5b1f9670b2248858c21866f579c9a36.png",
+      "height": 48
+     },
+     {
+      "size": 10819,
+      "width": 90,
+      "url": "https://media.sketchfab.com/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17/553d3b53ca8c47e982dfc8614373e2d0.png",
+      "height": 90
+     },
+     {
+      "size": 12764,
+      "width": 100,
+      "url": "https://media.sketchfab.com/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17/b8c01bc28d0342f39c5d77604dbe5921.png",
+      "height": 100
+     }
+    ]
+   },
+   "uri": "https://api.sketchfab.com/v3/users/cbf8cd445787454e87cec9450a16ad6c"
+  },
+  "description": "TEXAS BOOYYYYYYYYYYYYYYYYYYYYYYYYYYYYY\nSO IN MY WORDSSS<YEEEEEEEEEEEEEEEEEEEEEHAWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+  "faceCount": 170128,
+  "createdAt": "2021-04-08T20:05:40.560068",
+  "vertexCount": 92654,
+  "isAgeRestricted": false,
+  "archives": {
+   "glb": {
+    "textureCount": 9,
+    "size": 6540048,
+    "type": "glb",
+    "textureMaxResolution": 512,
+    "faceCount": 169499,
+    "vertexCount": 133231
+   },
+   "gltf": {
+    "textureCount": 9,
+    "size": 1765091,
+    "type": "gltf",
+    "textureMaxResolution": 512,
+    "faceCount": 169499,
+    "vertexCount": 133231
+   },
+   "source": {
+    "textureCount": null,
+    "size": 1947952,
+    "type": "source",
+    "textureMaxResolution": null,
+    "faceCount": null,
+    "vertexCount": null
+   },
+   "usdz": {
+    "textureCount": null,
+    "size": 2350017,
+    "type": "usdz",
+    "textureMaxResolution": null,
+    "faceCount": null,
+    "vertexCount": null
+   }
+  },
+  "license": "by"
+ },
+ "642f8d3c610343be9935e0f71decbf3b": {
+  "uri": "https://api.sketchfab.com/v3/models/642f8d3c610343be9935e0f71decbf3b",
+  "uid": "642f8d3c610343be9935e0f71decbf3b",
+  "name": "Ford F350 STATE POLICE- Dually",
+  "staffpickedAt": null,
+  "viewCount": 160,
+  "likeCount": 1,
+  "animationCount": 0,
+  "viewerUrl": "https://sketchfab.com/3d-models/642f8d3c610343be9935e0f71decbf3b",
+  "embedUrl": "https://sketchfab.com/models/642f8d3c610343be9935e0f71decbf3b/embed",
+  "commentCount": 3,
+  "isDownloadable": true,
+  "publishedAt": "2021-04-01T16:25:17.399126",
+  "tags": [
+   {
+    "name": "omega",
+    "slug": "omega",
+    "uri": "https://api.sketchfab.com/v3/tags/omega"
+   },
+   {
+    "name": "intruder",
+    "slug": "intruder",
+    "uri": "https://api.sketchfab.com/v3/tags/intruder"
+   }
+  ],
+  "categories": [
+   {
+    "name": "art-abstract"
+   },
+   {
+    "name": "cars-vehicles"
+   }
+  ],
+  "thumbnails": {
+   "images": [
+    {
+     "uid": "0af96909131f467882889e660ad378d5",
+     "size": 59760,
+     "width": 1920,
+     "url": "https://media.sketchfab.com/models/642f8d3c610343be9935e0f71decbf3b/thumbnails/a3ea771dbcef4b5eac20704e2fc15e1b/a867e975ce414d39ba5f39701fec9a76.jpeg",
+     "height": 1080
+    },
+    {
+     "uid": "b9473646da9540eca3624d75fde298e3",
+     "size": 21452,
+     "width": 1024,
+     "url": "https://media.sketchfab.com/models/642f8d3c610343be9935e0f71decbf3b/thumbnails/a3ea771dbcef4b5eac20704e2fc15e1b/dbac53937d654d72bfdb6dd956ba3e46.jpeg",
+     "height": 576
+    },
+    {
+     "uid": "58a0e1e9b42c400e86853ed7b591eedd",
+     "size": 13036,
+     "width": 720,
+     "url": "https://media.sketchfab.com/models/642f8d3c610343be9935e0f71decbf3b/thumbnails/a3ea771dbcef4b5eac20704e2fc15e1b/971c2b062d024acd87544aaaa7f27926.jpeg",
+     "height": 405
+    },
+    {
+     "uid": "9872db680c8c4322a8f7eeac0405b9f1",
+     "size": 2950,
+     "width": 256,
+     "url": "https://media.sketchfab.com/models/642f8d3c610343be9935e0f71decbf3b/thumbnails/a3ea771dbcef4b5eac20704e2fc15e1b/367d5fa3a6704725895a8ae8be739e94.jpeg",
+     "height": 144
+    },
+    {
+     "uid": "afd355b2b205430d82a26933702abbd9",
+     "size": 625,
+     "width": 64,
+     "url": "https://media.sketchfab.com/models/642f8d3c610343be9935e0f71decbf3b/thumbnails/a3ea771dbcef4b5eac20704e2fc15e1b/b61891e28f38487d8830328fdd433fc9.jpeg",
+     "height": 36
+    }
+   ]
+  },
+  "user": {
+   "uid": "cbf8cd445787454e87cec9450a16ad6c",
+   "username": "David_Holiday",
+   "displayName": "David_Holiday",
+   "profileUrl": "https://sketchfab.com/David_Holiday",
+   "account": "basic",
+   "avatar": {
+    "uri": "https://api.sketchfab.com/v3/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17",
+    "images": [
+     {
+      "size": 2012,
+      "width": 32,
+      "url": "https://media.sketchfab.com/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17/7a948d9c0c0e4927966759e850ef2dc8.png",
+      "height": 32
+     },
+     {
+      "size": 3830,
+      "width": 48,
+      "url": "https://media.sketchfab.com/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17/f5b1f9670b2248858c21866f579c9a36.png",
+      "height": 48
+     },
+     {
+      "size": 10819,
+      "width": 90,
+      "url": "https://media.sketchfab.com/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17/553d3b53ca8c47e982dfc8614373e2d0.png",
+      "height": 90
+     },
+     {
+      "size": 12764,
+      "width": 100,
+      "url": "https://media.sketchfab.com/avatars/54c3ad60e14a45b2bf0b0cdae62a6a17/b8c01bc28d0342f39c5d77604dbe5921.png",
+      "height": 100
+     }
+    ]
+   },
+   "uri": "https://api.sketchfab.com/v3/users/cbf8cd445787454e87cec9450a16ad6c"
+  },
+  "description": "Thank you to dogman1 for recommending this.",
+  "faceCount": 701356,
+  "createdAt": "2021-04-01T16:16:12.005523",
+  "vertexCount": 395382,
+  "isAgeRestricted": false,
+  "archives": {
+   "glb": {
+    "textureCount": 6,
+    "size": 21780724,
+    "type": "glb",
+    "textureMaxResolution": 1024,
+    "faceCount": 701230,
+    "vertexCount": 546647
+   },
+   "gltf": {
+    "textureCount": 6,
+    "size": 9898921,
+    "type": "gltf",
+    "textureMaxResolution": 1024,
+    "faceCount": 701230,
+    "vertexCount": 546647
+   },
+   "source": {
+    "textureCount": null,
+    "size": 18765849,
+    "type": "source",
+    "textureMaxResolution": null,
+    "faceCount": null,
+    "vertexCount": null
+   },
+   "usdz": {
+    "textureCount": null,
+    "size": 14544160,
+    "type": "usdz",
+    "textureMaxResolution": null,
+    "faceCount": null,
+    "vertexCount": null
+   }
+  },
+  "license": "by"
+ }
+}

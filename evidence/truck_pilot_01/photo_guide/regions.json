@@ -1,0 +1,31 @@
+{
+ "_note": "pixel boxes on photoA_crop_from_C15_side_by_side.jpg (owner photo A, 20241127_081836, as cut out in the C15 evidence)",
+ "paint": [
+  [
+   290,
+   270,
+   380,
+   380
+  ],
+  [
+   470,
+   300,
+   570,
+   420
+  ]
+ ],
+ "rim": [
+  [
+   775,
+   640,
+   860,
+   720
+  ]
+ ],
+ "_bands": {
+  "rim": [
+   65,
+   95
+  ]
+ }
+}

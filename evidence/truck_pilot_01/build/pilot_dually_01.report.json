@@ -1,0 +1,446 @@
+{
+ "schema": "birco-truck-build-report/1",
+ "recipe": "engine/customize/recipes/pilot_dually_01.json",
+ "recipe_id": "pilot_dually_01",
+ "checks": {
+  "base_file_matches_recipe": {
+   "pass": true,
+   "base": "base_truck_01",
+   "version": "1.0.0",
+   "base_geometry_hash": "a7ffb8b9ed66122b50a4a908c098a906d5e7f2c5626022dbf6217cb89a5eef6d"
+  },
+  "paint_has_no_photo_texture": {
+   "pass": true,
+   "textures_on_paint": 0
+  },
+  "decals_on_panel": {
+   "pass": true,
+   "limit": "every vertex 0.5-3.0 mm from the panel",
+   "decals": {
+    "bedside_L": {
+     "tris": 618,
+     "verts_off_panel": 0,
+     "gap_mm_min": 1.5,
+     "gap_mm_max": 1.5
+    },
+    "bedside_R": {
+     "tris": 618,
+     "verts_off_panel": 0,
+     "gap_mm_min": 1.5,
+     "gap_mm_max": 1.5
+    },
+    "tailgate": {
+     "tris": 994,
+     "verts_off_panel": 0,
+     "gap_mm_min": 1.5,
+     "gap_mm_max": 1.5
+    }
+   }
+  },
+  "accessory_camper_shell_01_seated": {
+   "pass": true,
+   "limit_mm": 10.0,
+   "note": "shell rests on a bulb seal strip about 10 mm thick (seal not modelled); the C15 shell bottom is flat while the bed-rail caps vary by about 10 mm",
+   "contact_gap_mm": 8.01,
+   "mount": "bed"
+  },
+  "accessory_camper_shell_01_no_clipping": {
+   "pass": true,
+   "intersecting_triangle_pairs": 0,
+   "by_part": {}
+  },
+  "accessory_roof_light_bar_01_seated": {
+   "pass": true,
+   "limit_mm": 2.0,
+   "note": "feet are stretched to the roof; soles sit 0.5 mm above the paint",
+   "contact_gap_mm": 0.49,
+   "mount": "roof"
+  },
+  "accessory_roof_light_bar_01_no_clipping": {
+   "pass": true,
+   "intersecting_triangle_pairs": 0,
+   "by_part": {}
+  },
+  "ride_height_change": {
+   "pass": true,
+   "expected_in": 4.555,
+   "measured_in": 4.555,
+   "limit_in": 0.25,
+   "tyre_diameter_in": {
+    "from": 31.89,
+    "to": 33.0
+   }
+  },
+  "tyre_clearance_game_lock": {
+   "pass": true,
+   "limit": "no intersection and >= 10 mm gap, straight and at the game lock (25.8 deg)",
+   "worst_gap_mm": 20.8,
+   "worst_gap_mm_stock": 18.7
+  },
+  "tyre_clearance_35deg_info": {
+   "pass": true,
+   "note": "informational: real-truck lock; the game never steers past 25.8 deg",
+   "worst_gap_mm": 20.8
+  },
+  "base_meshes_unchanged": {
+   "pass": true,
+   "changed": [],
+   "base_meshes": 31
+  },
+  "game_file_budget": {
+   "pass": true,
+   "limit_mb": 15,
+   "file_mb": 3.84
+  },
+  "game_body_tri_budget": {
+   "pass": true,
+   "limit": 60000,
+   "body": 51509
+  },
+  "game_wheel_tri_budget": {
+   "pass": true,
+   "limit": 7000,
+   "FL": 6499,
+   "FR": 6499,
+   "RL": 6497,
+   "RR": 6496
+  },
+  "no_compression_extensions": {
+   "pass": true,
+   "required": []
+  },
+  "four_wheel_nodes": {
+   "pass": true
+  },
+  "no_brand_mark_parts": {
+   "pass": true,
+   "found": [],
+   "removed": [
+    "badges_176e7b",
+    "badges_39df7a",
+    "badges_c15_fender_L",
+    "badges_c15_fender_R",
+    "badges_c15_door_L",
+    "badges_c15_door_R",
+    "grille_4",
+    "grille_5",
+    "grille_6",
+    "grille_7"
+   ]
+  }
+ },
+ "notes": [],
+ "clearance_before_lift": {
+  "FL": {
+   "straight": {
+    "min_gap_mm": 46.5,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "game_lock_L": {
+    "min_gap_mm": 41.2,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "game_lock_R": {
+    "min_gap_mm": 101.4,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "lock35_L": {
+    "min_gap_mm": 36.6,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "lock35_R": {
+    "min_gap_mm": 61.8,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "hub_contact_info": {
+    "rim_hub_vs_body_pairs": 0,
+    "note": "rim/hub against the axle and underbody: expected contact, not counted"
+   }
+  },
+  "FR": {
+   "straight": {
+    "min_gap_mm": 40.9,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "game_lock_L": {
+    "min_gap_mm": 70.2,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "game_lock_R": {
+    "min_gap_mm": 39.4,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "lock35_L": {
+    "min_gap_mm": 46.1,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "lock35_R": {
+    "min_gap_mm": 38.1,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "hub_contact_info": {
+    "rim_hub_vs_body_pairs": 0,
+    "note": "rim/hub against the axle and underbody: expected contact, not counted"
+   }
+  },
+  "RL": {
+   "straight": {
+    "min_gap_mm": 18.7,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "hub_contact_info": {
+    "rim_hub_vs_body_pairs": 0,
+    "note": "rim/hub against the axle and underbody: expected contact, not counted"
+   }
+  },
+  "RR": {
+   "straight": {
+    "min_gap_mm": 25.5,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "hub_contact_info": {
+    "rim_hub_vs_body_pairs": 0,
+    "note": "rim/hub against the axle and underbody: expected contact, not counted"
+   }
+  }
+ },
+ "clearance_after_lift": {
+  "FL": {
+   "straight": {
+    "min_gap_mm": 64.8,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "game_lock_L": {
+    "min_gap_mm": 62.6,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "game_lock_R": {
+    "min_gap_mm": 65.9,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "lock35_L": {
+    "min_gap_mm": 49.6,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "lock35_R": {
+    "min_gap_mm": 49.2,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "hub_contact_info": {
+    "rim_hub_vs_body_pairs": 0,
+    "note": "rim/hub against the axle and underbody: expected contact, not counted"
+   }
+  },
+  "FR": {
+   "straight": {
+    "min_gap_mm": 65.9,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "game_lock_L": {
+    "min_gap_mm": 70.4,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "game_lock_R": {
+    "min_gap_mm": 71.4,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "lock35_L": {
+    "min_gap_mm": 50.9,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "lock35_R": {
+    "min_gap_mm": 54.8,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "hub_contact_info": {
+    "rim_hub_vs_body_pairs": 0,
+    "note": "rim/hub against the axle and underbody: expected contact, not counted"
+   }
+  },
+  "RL": {
+   "straight": {
+    "min_gap_mm": 20.8,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "hub_contact_info": {
+    "rim_hub_vs_body_pairs": 0,
+    "note": "rim/hub against the axle and underbody: expected contact, not counted"
+   }
+  },
+  "RR": {
+   "straight": {
+    "min_gap_mm": 25.5,
+    "intersections": 0,
+    "intersecting_parts": {}
+   },
+   "hub_contact_info": {
+    "rim_hub_vs_body_pairs": 0,
+    "note": "rim/hub against the axle and underbody: expected contact, not counted"
+   }
+  }
+ },
+ "performance": {
+  "file_bytes": 4027320,
+  "file_mb": 3.84,
+  "triangles_total": 77500,
+  "triangles_by_game_part": {
+   "body": 51509,
+   "wheel_FL": 6499,
+   "wheel_FR": 6499,
+   "wheel_RL": 6497,
+   "wheel_RR": 6496
+  },
+  "gltf_primitives": 43,
+  "materials": 35,
+  "textures": 0,
+  "texture_bytes": 0,
+  "game_draw_calls_estimate": 5,
+  "game_draw_calls_note": "car-game parseGLB merges every non-wheel node into one body part and each wheel_* subtree into one part: 1 body + 4 wheels"
+ },
+ "accessories": {
+  "camper_shell_01": {
+   "mount": "bed",
+   "origin_gltf": [
+    0.0,
+    0.9773,
+    2.0105
+   ],
+   "tris": 1124,
+   "intersections_by_body_part": {},
+   "contact_gap_mm": 8.01,
+   "body_intersections": 0
+  },
+  "roof_light_bar_01": {
+   "mount": "roof",
+   "origin_gltf": [
+    0.0,
+    1.9548,
+    -0.5895
+   ],
+   "tris": 1152,
+   "feet": {
+    "acc_roof_light_bar_01_foot_L": {
+     "roof_below_mm": 29.4
+    },
+    "acc_roof_light_bar_01_foot_R": {
+     "roof_below_mm": 29.4
+    }
+   },
+   "intersections_by_body_part": {},
+   "contact_gap_mm": 0.49,
+   "body_intersections": 0
+  }
+ },
+ "resolved": {
+  "mounts_gltf_after_lift": {
+   "bed": [
+    0.0,
+    1.083,
+    2.0105
+   ],
+   "bumper_F": [
+    0.0,
+    0.7424,
+    -3.2379
+   ],
+   "hitch": [
+    0.0,
+    0.6157,
+    3.4605
+   ],
+   "roof": [
+    0.0,
+    2.0405,
+    -0.1895
+   ],
+   "suspension": [
+    0.0,
+    0.5207,
+    -0.0
+   ],
+   "hub_FL": [
+    -0.95,
+    0.4191,
+    -2.1895
+   ],
+   "hub_FR": [
+    0.95,
+    0.4191,
+    -2.1895
+   ],
+   "hub_RL": [
+    -0.9125,
+    0.4191,
+    2.1895
+   ],
+   "hub_RR": [
+    0.9125,
+    0.4191,
+    2.1895
+   ]
+  },
+  "accessory_origins_gltf": {
+   "camper_shell_01": [
+    0.0,
+    1.093,
+    2.0105
+   ],
+   "roof_light_bar_01": [
+    0.0,
+    2.0705,
+    -0.5895
+   ]
+  },
+  "wheel_centres_gltf": {
+   "FL": [
+    -0.95,
+    0.4191,
+    -2.1895
+   ],
+   "FR": [
+    0.95,
+    0.4191,
+    -2.1895
+   ],
+   "RL": [
+    -0.9125,
+    0.4191,
+    2.1895
+   ],
+   "RR": [
+    0.9125,
+    0.4191,
+    2.1895
+   ]
+  },
+  "overall_height_m": 2.2535
+ },
+ "output": {
+  "glb": "evidence/truck_pilot_01/build/pilot_dually_01.glb",
+  "sha256": "83387f8fcf8e246a29f5fd584cdef36a7e6419de149903c9dfa37b4b14d29001"
+ },
+ "pass": true
+}

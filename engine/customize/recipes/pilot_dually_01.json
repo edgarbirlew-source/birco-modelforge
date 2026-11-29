@@ -1,0 +1,100 @@
+{
+ "schema": "birco-truck-recipe/1",
+ "id": "pilot_dually_01",
+ "title": "Pilot: black crew-cab dually, camper shell, roof light bar, 4 in lift on 33 in tyres",
+ "status": "PILOT - customizable truck, not a certified F-350 replica",
+ "base": {
+  "id": "base_truck_01",
+  "version": "1.0.0",
+  "file": "evidence/truck_pilot_01/base/base_truck_01.glb",
+  "base_geometry_hash": "a7ffb8b9ed66122b50a4a908c098a906d5e7f2c5626022dbf6217cb89a5eef6d"
+ },
+ "paint": {
+  "body": {
+   "srgb": "#282c32",
+   "metallic": 0.55,
+   "roughness": 0.32,
+   "clearcoat": 1.0,
+   "source": "evidence/truck_pilot_01/photo_guide/photo_guide.json hint 'paint' (owner photo A, mid-tone median); metallic/clear coat chosen for a factory metallic black"
+  }
+ },
+ "materials": {
+  "wheel_rim": {
+   "srgb": "#c9cac6",
+   "metallic": 1.0,
+   "roughness": 0.28,
+   "source": "photo A shows light polished steel dually wheels (hint 'rim' #6a6c6a in shade, P65-P95), not the C15 black wheels; metal base colour set to polished steel"
+  }
+ },
+ "decals": [
+  {
+   "id": "bedside_L",
+   "text": "4X4",
+   "side": "L",
+   "centre_gltf": [
+    -1.0,
+    1.15,
+    2.75
+   ],
+   "height_m": 0.085,
+   "srgb": "#b3262c",
+   "source": "position of the owner truck's bed-side decal (C15 lettering slot), generic text"
+  },
+  {
+   "id": "bedside_R",
+   "text": "4X4",
+   "side": "R",
+   "centre_gltf": [
+    1.0,
+    1.15,
+    2.75
+   ],
+   "height_m": 0.085,
+   "srgb": "#b3262c",
+   "source": "mirror of bedside_L"
+  },
+  {
+   "id": "tailgate",
+   "text": "DUALLY",
+   "side": "rear",
+   "centre_gltf": [
+    0.0,
+    1.0,
+    3.3
+   ],
+   "height_m": 0.07,
+   "srgb": "#c8c9cc",
+   "source": "tailgate lettering slot (brand lettering removed), generic word"
+  }
+ ],
+ "accessories": [
+  {
+   "id": "camper_shell_01",
+   "version": "1.0.0",
+   "mount": "bed",
+   "offset_m": [
+    0,
+    0.01,
+    0
+   ],
+   "note": "raised 10 mm onto a seal-strip gap: at 0-8 mm the C15 shell clips the bed-rail caps"
+  },
+  {
+   "id": "roof_light_bar_01",
+   "version": "1.0.0",
+   "mount": "roof",
+   "offset_m": [
+    0,
+    0.03,
+    -0.4
+   ]
+  }
+ ],
+ "lift": {
+  "id": "lift_kit_01",
+  "lift_in": 4.0,
+  "tire_diameter_in": 33.0,
+  "track_spacer_mm": 0,
+  "tire_width_scale": 1.0
+ }
+}
