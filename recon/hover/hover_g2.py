@@ -286,10 +286,18 @@ def canopy_section(y, grow=0.0, nside=4, ntop=5, ncorner=4, nbot=5):
     return np.array([(x, y, z) for x, z in pts])
 
 
+CY_COWL = 0.88      # game file: the glass stops here and a painted cowl closes the low nose of the canopy (seen through at a grazing angle the glass tip read as a dark spot)
+
+
 def canopy():
-    ys = np.linspace(CY0, CY1, n_(26, 14))
+    ys = np.linspace(CY0, CY_COWL if GAME else CY1, n_(26, 14))
     rings = [canopy_section(y) for y in ys]
     return loft(rings, cap0=True, cap1=True)
+
+
+def canopy_cowl():
+    ys = np.linspace(CY_COWL, CY1, 6)
+    return loft([canopy_section(y) for y in ys], cap0=True, cap1=True)
 
 
 def canopy_frame():
@@ -589,6 +597,7 @@ put('livery_stripes', stripes(), 'livery_white', sharp=40)
 put('rub_rail', rub_rail(), 'mech_rubrail_black')
 put('skirt', skirt(), 'mech_skirt_rubber', 'chassis', sharp=50)
 put('canopy_glass', canopy(), 'glass', sharp=30)
+if GAME: put('canopy_cowl', canopy_cowl(), 'paint_body', sharp=30)
 put('canopy_frame', canopy_frame(), 'mech_canopy_frame')
 tub_, seats_, acc_, scr_, yoke_ = cockpit()
 put('cockpit_tub', tub_, 'mech_interior', sharp=40); put('seats', seats_, 'mech_seat_vinyl', sharp=40)
