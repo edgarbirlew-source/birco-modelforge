@@ -16,12 +16,13 @@ test('signed-in candidate reviews persist on storage and bind to exact revisions
   const model = 'sports-ball-tennis-type-2';
   const link = '/models/?m=candidate-' + model;
   const login = '/login?next=models&m=candidate-' + model;
-  let child;
+  let child, stderr = '';
   async function start() {
     child = spawn(process.execPath, ['server.mjs'], {
       cwd: new URL('.', import.meta.url),
       env: { ...process.env, PORT: String(port), MF_PASSWORD: password, MF_CANDIDATE_DECISIONS_DIR: storage },
     });
+    child.stderr.on('data', chunk => { stderr = (stderr + chunk).slice(-4000); });
     await Promise.race([
       once(child.stdout, 'data'),
       once(child, 'exit').then(() => { throw new Error('Test server stopped before listening'); }),
@@ -60,6 +61,36 @@ test('signed-in candidate reviews persist on storage and bind to exact revisions
       assert.equal(file.headers.get('cache-control'), 'private, no-store');
       assert.equal(createHash('sha256').update(Buffer.from(await file.arrayBuffer())).digest('hex'), level.sha256);
     }
+    const registered = await request(route, { headers }).then(response => response.json());
+    assert.equal(registered.kits.length, 2);
+    const memberIds = new Set();
+    for (const kit of registered.kits) {
+      assert.equal(kit.memberIds.length, 5);
+      assert.equal((await request(kit.glb)).status, 401);
+      const response = await request(kit.glb, { headers });
+      assert.equal(response.status, 200, kit.id + ': ' + stderr);
+      assert.equal(response.headers.get('cache-control'), 'private, no-store');
+      const file = Buffer.from(await response.arrayBuffer());
+      assert.equal(file.toString('ascii', 0, 4), 'glTF');
+      assert.equal(file.readUInt32LE(8), file.length);
+      const gltf = JSON.parse(file.toString('utf8', 20, 20 + file.readUInt32LE(12)));
+      const members = gltf.extras.modelForgeKit.members;
+      assert.equal(members.length, kit.memberIds.length);
+      for (const member of members) {
+        assert.equal(memberIds.has(member.assetId), false);
+        memberIds.add(member.assetId);
+        const original = items.find(item => item.id === member.assetId);
+        assert.equal(member.revision, original.revision);
+        assert.deepEqual(member.levels.map(({id,sourceSha256}) => [id,sourceSha256]), original.levels.map(({id,sha256}) => [id,sha256]));
+        assert.equal(gltf.nodes[member.node].extras.modelForgeMember.assetId, original.id);
+        assert.deepEqual(gltf.nodes[member.node].children, member.levels.map(level => level.node));
+      }
+      const head = await request(kit.glb, { headers, method: 'HEAD' });
+      assert.equal(head.status, 200);
+      assert.equal(head.headers.get('content-length'), String(file.length));
+    }
+    assert.equal(memberIds.size, 10);
+    assert.equal((await request(route + '/kit?id=unknown', { headers })).status, 404);
     const vote = (decision, revision = tennis.revision, extra = { 'X-MF': '1' }) => request(route + '/decision', {
       method: 'POST', headers: { ...headers, ...extra, 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: model, revision, decision }),

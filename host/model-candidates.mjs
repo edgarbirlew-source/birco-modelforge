@@ -2,7 +2,31 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import { packStaticKit } from './candidate-kit-pack.mjs';
+
 const route = '/api/model-candidates';
+const kits = [
+  { id: 'batch-01-world', title: 'Scene kit: map and world pieces', category: 'world' },
+  { id: 'batch-01-objects', title: 'Scene kit: everyday objects', category: 'objects' },
+];
+const kitMembers = (staged, kit) => staged.filter(item => item.batch === '01' && item.category === kit.category);
+const kitCache = new Map();
+
+function kitExport(root, staged, kit) {
+  if (!kitCache.has(kit.id)) {
+    const work = (async () => {
+      const members = await Promise.all(kitMembers(staged, kit).map(async item => ({
+        id: item.id, title: item.title, version: item.version, revision: item.revision,
+        levels: await Promise.all(item.levels.map(async level => ({
+          id: level.id, sha256: level.sha256, bytes: await readFile(join(root, level.path)),
+        }))),
+      })));
+      return packStaticKit({ id: kit.id, title: kit.title, members }, { gallery: true });
+    })().catch(error => { kitCache.delete(kit.id); throw error; });
+    kitCache.set(kit.id, work);
+  }
+  return kitCache.get(kit.id);
+}
 const storeDir = process.env.MF_CANDIDATE_DECISIONS_DIR || '/data/candidate-decisions';
 const storePath = join(storeDir, 'decisions.json');
 const batchPath = 'owner-review/batch-01.json';
@@ -95,11 +119,21 @@ export async function handleModelCandidates(req, res, url, { json, serveFile, ro
   const { staged, seeded } = await catalog;
   if (url.pathname === route && req.method === 'GET') {
     const decisions = await loadDecisions();
-    return json(res, 200, { candidates: staged.map(model => ({
+    return json(res, 200, { kits: kits.map(kit => ({
+      ...kit, memberIds: kitMembers(staged, kit).map(item => item.id),
+      glb: route + '/kit?' + new URLSearchParams({ id: kit.id }),
+    })).filter(kit => kit.memberIds.length > 1), candidates: staged.map(model => ({
       ...model,
       levels: model.levels.map(({ path, ...level }) => level),
       decision: decisions[model.revision] ?? seeded.get(model.revision) ?? null,
     })) });
+  }
+  if (url.pathname === route + '/kit' && ['GET', 'HEAD'].includes(req.method)) {
+    const kit = kits.find(item => item.id === url.searchParams.get('id'));
+    if (!kit || kitMembers(staged, kit).length < 2) return json(res, 404, { error: 'Kit unavailable.' });
+    const bytes = await kitExport(root, staged, kit);
+    res.writeHead(200, { 'Content-Type': 'model/gltf-binary', 'Content-Length': bytes.length, 'Cache-Control': 'private, no-store' });
+    return res.end(req.method === 'HEAD' ? undefined : bytes);
   }
   if (url.pathname === route + '/file' && ['GET', 'HEAD'].includes(req.method)) {
     const model = staged.find(item => item.id === url.searchParams.get('id') && item.revision === url.searchParams.get('revision'));

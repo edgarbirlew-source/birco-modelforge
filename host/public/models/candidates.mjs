@@ -1,3 +1,5 @@
+const CANDIDATES_PATH = '/api/model-candidates';
+
 export function candidateItem(candidate) {
   return {
     ...candidate,
@@ -14,13 +16,62 @@ export function candidateBadge(item) {
   return item.status === 'Fix First' ? ['Fix First', 'warn'] : ['Awaiting decision', 'warn'];
 }
 
-export async function saveCandidateDecision(item, decision) {
-  const response = await fetch('/api/model-candidates/decision', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-MF': '1' },
-    body: JSON.stringify({ id: item.id, revision: item.revision, decision }),
-  });
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error || 'Could not save the decision.');
-  return result.decision;
+// Render in a persistent, visible status region for the selected kit asset.
+// Older manifest approvals lack a saved timestamp and must not imply a new write.
+export function candidateDecisionFeedback(item) {
+  const revision = item.version ? ` · ${item.version}` : '';
+  if (item.saving) return { text: 'Saving decision…' + revision, tone: 'warn' };
+  if (item.voteError) return { text: item.voteError + revision, tone: 'bad' };
+  const [state, tone] = candidateBadge(item);
+  const saved = item.decision?.at && item.decision.id === item.id &&
+    item.decision.version === item.version && item.revision &&
+    (!item.decision.revision || item.decision.revision === item.revision) && ['approve', 'deny'].includes(item.decision.decision);
+  return { text: state + (saved ? ' · saved' : '') + revision, tone };
+}
+
+async function parseResponse(response, fallback) {
+  const result = await response.json().catch(() => null);
+  if (!response.ok || !result) throw new Error(typeof result?.error === 'string' ? result.error : fallback);
+  return result;
+}
+
+function matchesDecision(value, item, decision) {
+  return value && value.id === item.id && value.version === item.version &&
+    value.decision === decision && typeof value.at === 'string' && value.at.length > 0;
+}
+
+export async function saveCandidateDecision(item, decision, request = globalThis.fetch) {
+  if (!item.id || !item.version || !item.revision || !['approve', 'deny'].includes(decision)) {
+    throw new Error('The asset revision is missing. Reload Models before deciding.');
+  }
+  // Snapshot immediately: kit selection can change while the save is in flight.
+  const versioned = { id: item.id, version: item.version, revision: item.revision };
+  let acknowledged;
+  try {
+    const response = await request(CANDIDATES_PATH + '/decision', {
+      method: 'POST',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json', 'X-MF': '1' },
+      body: JSON.stringify({ id: versioned.id, revision: versioned.revision, decision }),
+    });
+    acknowledged = await parseResponse(response, 'Could not save the decision. Try again.');
+  } catch (error) {
+    if (error instanceof TypeError) throw new Error('Could not confirm the decision. Check your connection and reload Models.');
+    throw error;
+  }
+  const unconfirmed = 'The decision was sent, but I could not confirm it. Reload Models before retrying.';
+  if (!matchesDecision(acknowledged.decision, versioned, decision)) throw new Error(unconfirmed);
+
+  try {
+    const response = await request(CANDIDATES_PATH, { cache: 'no-store' });
+    const result = await parseResponse(response, unconfirmed);
+    const stored = result.candidates?.find(candidate => candidate.id === versioned.id &&
+      candidate.version === versioned.version && candidate.revision === versioned.revision)?.decision;
+    if (!matchesDecision(stored, versioned, decision) || stored.at !== acknowledged.decision.at) {
+      throw new Error(unconfirmed);
+    }
+    return { ...stored, revision: versioned.revision };
+  } catch {
+    throw new Error(unconfirmed);
+  }
 }

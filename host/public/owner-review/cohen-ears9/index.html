@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0F2437">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Cohen ears review · ModelForge</title>
+  <link rel="stylesheet" href="/owner-review/cohen-review.css">
+  <script src="/mf-shell.js" defer></script>
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+  <script type="module" src="/owner-review/cohen-ears9/viewer.mjs"></script>
+  <style>
+    .pair canvas { aspect-ratio: 3 / 4; max-height: 72vh; touch-action: none; }
+    figcaption { font-weight: 650; color: var(--ink); }
+    .group { margin: 12px 0 0; }
+    .group h3 { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .btns button[aria-pressed="true"] { background: #fdf2e8; border-color: #e8590c; }
+    .sheet img { width: 100%; height: auto; border-radius: 5px; border: 1px solid var(--line); background: #fff; }
+    .sheet { margin: 12px 0 0; }
+    .banner { border: 1px solid #e8590c; background: #fff7ef; border-radius: 6px; padding: 10px 12px; margin-bottom: 14px; }
+    ul.notes { padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <div><p class="eyebrow">Private · person avatar · not released</p><h1>Cohen ears review</h1></div>
+      <p>The ears-only change on the approved v7 face, 2026-11-29.</p>
+    </header>
+    <p class="banner"><b>For your review, not approved.</b> Only the two ears changed. Every point of the face outside the ears is identical to the approved v7 head. The live avatar, the library and the game are unchanged. There's no hair layer, rig or talking in this pass.</p>
+
+    <section class="panel">
+      <div class="pair">
+        <figure><canvas id="left" aria-label="Approved v7 head, drag to turn"></canvas><figcaption>Approved v7 (before)</figcaption></figure>
+        <figure><canvas id="right" aria-label="v7 with new ears, drag to turn"></canvas><figcaption>New ears (candidate)</figcaption></figure>
+      </div>
+      <p id="loading" role="status">Loading both heads…</p>
+      <p style="color:var(--muted);font-size:.86rem">Both heads use the same camera and scale. Drag or zoom either one and the other follows.</p>
+      <div class="group"><h3>View</h3><div class="btns" id="views">
+        <button data-view="front">Front</button>
+        <button data-view="profR">Right profile (his right ear)</button><button data-view="profL">Left profile (his left ear)</button>
+        <button data-view="q34R">¾ right</button><button data-view="q34L">¾ left</button>
+        <button data-view="low">Low angle</button><button data-view="back">Behind</button></div></div>
+      <div class="group"><h3>Ear close-up</h3><div class="btns">
+        <button id="close" aria-pressed="false">Close-up off</button></div></div>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
+      <h2>What changed</h2>
+      <ul class="notes">
+        <li>Each ear is grown out of the same head surface, so there's no separate shell. The two ears were fitted separately, and neither is a mirror of the other.</li>
+        <li>His right ear was traced on photo 6 and sticks out at 30°, set from photo 11. His left ear was traced on photo 2 and sticks out at 20°. Both are about 46 to 48 mm tall.</li>
+        <li>The folds come from his own ear in the photos, with a rolled rim and a deeper bowl. The back of each ear folds under to the scalp with no gap.</li>
+        <li>Only 563 of the 61,901 head points moved, all of them in the two ears.</li>
+      </ul>
+      <h2 style="margin-top:14px">Known limits</h2>
+      <ul class="notes">
+        <li>The colour is still the approved paint, which is soft at the ears. The folds show best in the unpainted column of the sheets.</li>
+        <li>From behind (photo 3), the approved head's painted hair is fuller than his real hair, so the ears show less than in the photo. That gets fixed in the later scalp and hair pass.</li>
+        <li>Not tested with the rig yet. When it's added, the ears must not move with any expression.</li>
+      </ul>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
+      <h2>Photos vs model</h2>
+      <p>Columns: his photo, the approved v7, new ears with paint, new ears unpainted. Each row uses that photo's own camera. Photo 10 (low angle) wasn't used for fitting.</p>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_ears9_full_sheet.jpg" alt="Photos of Cohen next to the approved v7 head and the new-ears head, with and without paint" loading="lazy" width="1600" height="3262"></figure>
+      <h2 style="margin-top:22px">Ear close-ups</h2>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_ears9_ear_closeups.jpg" alt="Ear close-ups: photo, approved v7, new ears painted and unpainted" loading="lazy" width="1440" height="2880"></figure>
+    </section>
+  </main>
+</body>
+</html>
