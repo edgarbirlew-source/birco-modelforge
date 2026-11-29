@@ -36,8 +36,11 @@ import trimesh as _tmh
 _V0=posed({}); NREF=_tmh.Trimesh(_V0,F,process=False).vertex_normals.copy()
 MWR=np.load(WD+'mw_ratio.npy'); _g=np.isfinite(MWR); _ix=np.arange(len(MWR)); MWR=savgol_filter(np.interp(_ix,_ix[_g],MWR[_g]),7,2); MW_BASE=np.nanpercentile(MWR,15); MW_REST=mwidth(posed({}))
 STRETCH_PER=mwidth(posed({'mouthStretchLeft':1,'mouthStretchRight':1}))-MW_REST
-WIDTH_GAIN=1.0; UPPER_LIFT=0.55; SMILE_TALK=0.45; REST_WIDE=0.15   # rest mouth a touch wider (his front photos average 0.36 of face width, model 0.346)
+WIDTH_GAIN=0.4; UPPER_LIFT=0.55; SMILE_TALK=0.45; REST_WIDE=0.15   # rest mouth a touch wider (his front photos average 0.36 of face width, model 0.346)
 print('width base',MW_BASE,'rest',MW_REST,'stretch per',STRETCH_PER)
+USE_MAT=not os.environ.get('NO_MAT')
+RFP=O+'refine/refine.json'; RFN=json.load(open(RFP))['channels'] if os.path.exists(RFP) and not os.environ.get('NO_REFINE') else {}
+print('refine channels',len(RFN))
 os.makedirs(WD+'out',exist_ok=True); parts=[]
 for si,(nm,a,b) in enumerate(seg):
     f0,f1=int(round(a*30)),int(round(b*30)); d=WD+'out/s%d/'%si; os.makedirs(d,exist_ok=True)
@@ -59,10 +62,24 @@ for si,(nm,a,b) in enumerate(seg):
         sm=(w['mouthSmileLeft']+w['mouthSmileRight'])/2   # a real smile lifts the cheeks and narrows the eyes
         w['eyeSquintLeft']=max(w['eyeSquintLeft'],0.75*sm); w['eyeSquintRight']=max(w['eyeSquintRight'],0.75*sm); w['cheekSquint']=min(1.0,1.2*sm)
         for k_ in ('eyeBlinkLeft','eyeBlinkRight'): w[k_]=min(1.0,w[k_]+0.12*sm)   # smiling eyes
+        # blink follows through: lower lid and cheek rise a little, brows dip (natural blink coupling)
+        bl=(w['eyeBlinkLeft']+w['eyeBlinkRight'])/2
+        for k_ in ('eyeSquintLeft','eyeSquintRight'): w[k_]=min(1.0,w[k_]+0.25*max(0,bl-REST_LID))
+        w['cheekSquint']=min(1.0,w.get('cheekSquint',0)+0.12*max(0,bl-REST_LID))
+        for k_ in ('browDownLeft','browDownRight'): w[k_]=min(1.0,w[k_]+0.10*max(0,bl-REST_LID))
+        # measured corrections from refine7.py (his clip vs our render, same tracker): gain then clamp
+        for k_,cc in RFN.items():
+            if k_ in w: w[k_]=min(cc['clamp'],w[k_]*cc['gain'])
+        # smooth mouth/jaw/brow transitions frame to frame (blinks stay crisp)
+        if j>0:
+            for k_ in w:
+                if k_.startswith(('mouth','jaw')): w[k_]=WPREV[k_]+0.55*(w[k_]-WPREV[k_])
+                elif k_.startswith('brow'): w[k_]=WPREV[k_]+0.45*(w[k_]-WPREV[k_])
+        WPREV=dict(w)
         V=posed(w,gaze=tuple(GAZE[fi]),head=tuple(HEAD[fi])); tiles=[]
         fr=cv2.imread(WD+'frames/%05d.jpg'%(fi+1))[30:820,0:720]; tiles.append(cv2.resize(fr,(360,400)))
         for R,t,box,sc in views:
-            im,_=render(V,F,R,t,box,sc,col=smile_col(sm)); tiles.append(cv2.resize(im,(360,400)))
+            im,_=render(V,F,R,t,box,sc,col=smile_col(sm),mat=MAT if USE_MAT else None); tiles.append(cv2.resize(im,(360,400)))
         img=np.hstack(tiles); bar=np.full((40,1080,3),255,np.uint8)
         cv2.putText(bar,'%s   (left: his video, middle/right: new head)'%nm,(10,28),cv2.FONT_HERSHEY_SIMPLEX,0.7,(20,20,20),2,cv2.LINE_AA)
         cv2.imwrite(d+'%04d.jpg'%j,np.vstack([bar,img]))

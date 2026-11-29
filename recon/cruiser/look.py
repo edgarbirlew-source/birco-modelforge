@@ -60,7 +60,8 @@ sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = int((
 try: sc.cycles.use_denoising = True
 except Exception: pass
 sc.render.resolution_x = SZ; sc.render.resolution_y = int(SZ * 0.62); sc.render.film_transparent = False
-sc.view_settings.view_transform = 'Standard'
+sc.view_settings.view_transform = ([a[7:] for a in A if a.startswith('--view=')] or ['Standard'])[0]
+sc.view_settings.exposure = float(([a[11:] for a in A if a.startswith('--exposure=')] or ['0'])[0])
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.lens = 50
 from PIL import Image

@@ -3835,32 +3835,35 @@
   },
   {
    "id": "exo_c8",
-   "title": "American Mid-Engine GT (C8-style) v1",
-   "date": "2026-11-28",
-   "glb": "data/exo_c8_v1.glb",
-   "sha256": "6fa700c95d48c37a5d0b69a03ea09fa4f2d2adc6af04654dfb895de7444680e6",
-   "thumb": "img/exo_c8_v1_thumb.jpg",
+   "title": "American Mid-Engine GT (C8-style) v2",
+   "date": "2026-11-29",
+   "glb": "data/exo_c8_v2.glb",
+   "sha256": "8cd50c06d4d3d0e15f0b8e648fd1683ab063653b0489a20a7b4e6cb34419bbfa",
+   "thumb": "img/exo_c8_v2_thumb.jpg",
    "photos": [
-    "img/exo_c8_v1_views.jpg",
-    "img/exo_colours_v1.jpg"
+    "img/exo_c8_v2_views.jpg"
    ],
-   "summary": "Corvette look-alike: mid-engine C8-style coupe (no badges). Built for Cross Country Chaos at its published size (4.630 x 1.934 x 1.234 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Gulf blue with an orange stripe by default; any paint colour, stripe on or off (colour sheet in the photos). v1 is drawn from specs and descriptions; v2 will fit the side profile to a shape reference.",
-   "source": "Procedural build recon/exotics/exotic_g1.py --car=c8 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7. No photo pixels, no textures. Geometry: ours. Look-alike with no logos or badges.",
+   "summary": "Corvette look-alike: mid-engine C8-style coupe (no badges). Built for Cross Country Chaos at its published size (4.630 x 1.934 x 1.234 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain Torch red by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats, crisp flat sides and the big door-to-quarter intake. v1 kept as the rollback.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=c8 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7 No photo pixels, no textures. Geometry: ours. Look-alike with no logos or badges.",
    "checks": [
     [
      "Size from published specs (R1): length, width, height within tolerance",
      true
     ],
     [
-     "Game copy gates (recon/sedan/gates.py): smooth, overlap, stray pieces, no textures, all PASS (evidence/exotics_v1/c8_gates.json)",
+     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v2)",
      true
     ],
     [
-     "Game copy under 100k triangles (97,037)",
+     "Game copy under 100k triangles (95,360)",
      true
     ],
     [
-     "Owner look review on v1",
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29)",
      null
     ],
     [
@@ -3871,36 +3874,39 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/exo_c8_v1_game.glb"
+   "game_glb": "data/exo_c8_v2_game.glb"
   },
   {
    "id": "exo_c2",
-   "title": "Split-Window Sting Coupe ('63 Corvette-style) v1",
-   "date": "2026-11-28",
-   "glb": "data/exo_c2_v1.glb",
-   "sha256": "fc3cd8e5ace460e7b2964dfe7a818b85a6d8cb7a52ad650f2c9ee3f1fcd945ec",
-   "thumb": "img/exo_c2_v1_thumb.jpg",
+   "title": "Split-Window Sting Coupe ('63 Corvette-style) v2",
+   "date": "2026-11-29",
+   "glb": "data/exo_c2_v2.glb",
+   "sha256": "3d88076fc760daa41f1b65a3561985274e0bc04df3f5342b71e3de9f1e00d2e2",
+   "thumb": "img/exo_c2_v2_thumb.jpg",
    "photos": [
-    "img/exo_c2_v1_views.jpg",
-    "img/exo_colours_v1.jpg"
+    "img/exo_c2_v2_views.jpg"
    ],
-   "summary": "Corvette look-alike: '63 split-window Sting Ray-style coupe (no badges). Built for Cross Country Chaos at its published size (4.453 x 1.768 x 1.260 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Gulf blue with an orange stripe by default; any paint colour, stripe on or off (colour sheet in the photos). v1 is drawn from specs and descriptions; v2 will fit the side profile to a shape reference.",
-   "source": "Procedural build recon/exotics/exotic_g1.py --car=c2 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7. No photo pixels, no textures. Geometry: ours. Look-alike with no logos or badges.",
+   "summary": "Corvette look-alike: '63 split-window Sting Ray-style coupe (no badges). Built for Cross Country Chaos at its published size (4.453 x 1.768 x 1.260 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain Ermine white by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats, long peaked fenders, hidden headlamp pods, split rear window. v1 kept as the rollback.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=c2 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7 No photo pixels, no textures. Geometry: ours. Look-alike with no logos or badges.",
    "checks": [
     [
      "Size from published specs (R1): length, width, height within tolerance",
      true
     ],
     [
-     "Game copy gates (recon/sedan/gates.py): smooth, overlap, stray pieces, no textures, all PASS (evidence/exotics_v1/c2_gates.json)",
+     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v2)",
      true
     ],
     [
-     "Game copy under 100k triangles (99,644)",
+     "Game copy under 100k triangles (99,679)",
      true
     ],
     [
-     "Owner look review on v1",
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29)",
      null
     ],
     [
@@ -3911,36 +3917,39 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/exo_c2_v1_game.glb"
+   "game_glb": "data/exo_c2_v2_game.glb"
   },
   {
    "id": "exo_f40",
-   "title": "Twin-Turbo Berlinetta (F40-style) v1",
-   "date": "2026-11-28",
-   "glb": "data/exo_f40_v1.glb",
-   "sha256": "2c8d3e148f6cb64219a279fe288220045f905b6b6bd15c55170e16f60bc6962a",
-   "thumb": "img/exo_f40_v1_thumb.jpg",
+   "title": "Twin-Turbo Berlinetta (F40-style) v2",
+   "date": "2026-11-29",
+   "glb": "data/exo_f40_v2.glb",
+   "sha256": "b2831a9a72b988589fbb0453da61fc2402b2460425781d80d524d32d98024e27",
+   "thumb": "img/exo_f40_v2_thumb.jpg",
    "photos": [
-    "img/exo_f40_v1_views.jpg",
-    "img/exo_colours_v1.jpg"
+    "img/exo_f40_v2_views.jpg"
    ],
-   "summary": "Ferrari look-alike: F40-style twin-turbo berlinetta with the big wing (no badges). Built for Cross Country Chaos at its published size (4.358 x 1.970 x 1.124 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Gulf blue with an orange stripe by default; any paint colour, stripe on or off (colour sheet in the photos). v1 is drawn from specs and descriptions; v2 will fit the side profile to a shape reference.",
-   "source": "Procedural build recon/exotics/exotic_g1.py --car=f40 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.55 --qbody=0.64. No photo pixels, no textures. Geometry: ours. Look-alike with no logos or badges.",
+   "summary": "Ferrari look-alike: F40-style twin-turbo berlinetta with the big wing (no badges). Built for Cross Country Chaos at its published size (4.358 x 1.970 x 1.124 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain Rosso corsa red by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats. v1 kept as the rollback.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=f40 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.55 --qbody=0.64 No photo pixels, no textures. Geometry: ours. Look-alike with no logos or badges.",
    "checks": [
     [
      "Size from published specs (R1): length, width, height within tolerance",
      true
     ],
     [
-     "Game copy gates (recon/sedan/gates.py): smooth, overlap, stray pieces, no textures, all PASS (evidence/exotics_v1/f40_gates.json)",
+     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v2)",
      true
     ],
     [
-     "Game copy under 100k triangles (94,858)",
+     "Game copy under 100k triangles (94,411)",
      true
     ],
     [
-     "Owner look review on v1",
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29)",
      null
     ],
     [
@@ -3951,36 +3960,39 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/exo_f40_v1_game.glb"
+   "game_glb": "data/exo_f40_v2_game.glb"
   },
   {
    "id": "exo_f458",
-   "title": "Italian V8 Berlinetta (458-style) v1",
-   "date": "2026-11-28",
-   "glb": "data/exo_f458_v1.glb",
-   "sha256": "27ba112f43848ff448251b1a67e801643350719788872d4913686466659b35a3",
-   "thumb": "img/exo_f458_v1_thumb.jpg",
+   "title": "Italian V8 Berlinetta (458-style) v2",
+   "date": "2026-11-29",
+   "glb": "data/exo_f458_v2.glb",
+   "sha256": "e8166a04df9a5748117fa9276f694a9f7b7cd875c2ac6de85d21f1c3cb09d560",
+   "thumb": "img/exo_f458_v2_thumb.jpg",
    "photos": [
-    "img/exo_f458_v1_views.jpg",
-    "img/exo_colours_v1.jpg"
+    "img/exo_f458_v2_views.jpg"
    ],
-   "summary": "Ferrari look-alike: 458-style V8 berlinetta (no badges). Built for Cross Country Chaos at its published size (4.527 x 1.937 x 1.213 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Gulf blue with an orange stripe by default; any paint colour, stripe on or off (colour sheet in the photos). v1 is drawn from specs and descriptions; v2 will fit the side profile to a shape reference.",
-   "source": "Procedural build recon/exotics/exotic_g1.py --car=f458 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7. No photo pixels, no textures. Geometry: ours. Look-alike with no logos or badges.",
+   "summary": "Ferrari look-alike: 458-style V8 berlinetta (no badges). Built for Cross Country Chaos at its published size (4.527 x 1.937 x 1.213 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain Rosso corsa red by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats. v1 kept as the rollback.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=f458 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7 No photo pixels, no textures. Geometry: ours. Look-alike with no logos or badges.",
    "checks": [
     [
      "Size from published specs (R1): length, width, height within tolerance",
      true
     ],
     [
-     "Game copy gates (recon/sedan/gates.py): smooth, overlap, stray pieces, no textures, all PASS (evidence/exotics_v1/f458_gates.json)",
+     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v2)",
      true
     ],
     [
-     "Game copy under 100k triangles (96,197)",
+     "Game copy under 100k triangles (95,333)",
      true
     ],
     [
-     "Owner look review on v1",
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29)",
      null
     ],
     [
@@ -3991,36 +4003,39 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/exo_f458_v1_game.glb"
+   "game_glb": "data/exo_f458_v2_game.glb"
   },
   {
    "id": "exo_cx75",
-   "title": "Jaguar C-X75 concept (2010) v1",
-   "date": "2026-11-28",
-   "glb": "data/exo_cx75_v1.glb",
-   "sha256": "eb9370a5bfde85a84a084ae5ac777c588b251fa2d998ad8d338a2ced9b518a2b",
-   "thumb": "img/exo_cx75_v1_thumb.jpg",
+   "title": "Jaguar C-X75 concept (2010) v2",
+   "date": "2026-11-29",
+   "glb": "data/exo_cx75_v2.glb",
+   "sha256": "e3d61a78d9d999ab815051d0dbc380263f2240da358df7531a300038f9a42408",
+   "thumb": "img/exo_cx75_v2_thumb.jpg",
    "photos": [
-    "img/exo_cx75_v1_views.jpg",
-    "img/exo_colours_v1.jpg"
+    "img/exo_cx75_v2_views.jpg"
    ],
-   "summary": "Real concept supercar: Jaguar C-X75 (2010 Paris show car). Built for Cross Country Chaos at its published size (4.647 x 2.020 x 1.204 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Gulf blue with an orange stripe by default; any paint colour, stripe on or off (colour sheet in the photos). v1 is drawn from specs and descriptions; v2 will fit the side profile to a shape reference.",
-   "source": "Procedural build recon/exotics/exotic_g1.py --car=cx75 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.73. No photo pixels, no textures. Geometry: ours. Real concept car name: private development, Edgar reviews rights before any public use.",
+   "summary": "Real concept supercar: Jaguar C-X75 (2010 Paris show car). Built for Cross Country Chaos at its published size (4.647 x 2.020 x 1.204 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain white by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats. v1 kept as the rollback.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=cx75 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.73 No photo pixels, no textures. Geometry: ours. Real concept car name: private development, Edgar reviews rights before any public use.",
    "checks": [
     [
      "Size from published specs (R1): length, width, height within tolerance",
      true
     ],
     [
-     "Game copy gates (recon/sedan/gates.py): smooth, overlap, stray pieces, no textures, all PASS (evidence/exotics_v1/cx75_gates.json)",
+     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v2)",
      true
     ],
     [
-     "Game copy under 100k triangles (97,486)",
+     "Game copy under 100k triangles (96,660)",
      true
     ],
     [
-     "Owner look review on v1",
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29)",
      null
     ],
     [
@@ -4031,36 +4046,39 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/exo_cx75_v1_game.glb"
+   "game_glb": "data/exo_cx75_v2_game.glb"
   },
   {
    "id": "exo_gt90",
-   "title": "Ford GT90 concept (1995) v1",
-   "date": "2026-11-28",
-   "glb": "data/exo_gt90_v1.glb",
-   "sha256": "59cb607c04dad14a043cbd170ad3b7eb64d514d5e1f0d8af539e714330a23840",
-   "thumb": "img/exo_gt90_v1_thumb.jpg",
+   "title": "Ford GT90 concept (1995) v2",
+   "date": "2026-11-29",
+   "glb": "data/exo_gt90_v2.glb",
+   "sha256": "7d57667f2de2f0ebc1b131d4827d9bf577728e1c9898bfa959ecbe7e87031490",
+   "thumb": "img/exo_gt90_v2_thumb.jpg",
    "photos": [
-    "img/exo_gt90_v1_views.jpg",
-    "img/exo_colours_v1.jpg"
+    "img/exo_gt90_v2_views.jpg"
    ],
-   "summary": "Real concept supercar: Ford GT90 (1995 Detroit show car), New Edge styling. Built for Cross Country Chaos at its published size (4.470 x 1.963 x 1.140 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Gulf blue with an orange stripe by default; any paint colour, stripe on or off (colour sheet in the photos). v1 is drawn from specs and descriptions; v2 will fit the side profile to a shape reference.",
-   "source": "Procedural build recon/exotics/exotic_g1.py --car=gt90 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7. No photo pixels, no textures. Geometry: ours. Real concept car name: private development, Edgar reviews rights before any public use.",
+   "summary": "Real concept supercar: Ford GT90 (1995 Detroit show car), New Edge styling. Built for Cross Country Chaos at its published size (4.470 x 1.963 x 1.140 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain white by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats, hexagon arches clear the tyres. v1 kept as the rollback.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=gt90 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7 No photo pixels, no textures. Geometry: ours. Real concept car name: private development, Edgar reviews rights before any public use.",
    "checks": [
     [
      "Size from published specs (R1): length, width, height within tolerance",
      true
     ],
     [
-     "Game copy gates (recon/sedan/gates.py): smooth, overlap, stray pieces, no textures, all PASS (evidence/exotics_v1/gt90_gates.json)",
+     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v2)",
      true
     ],
     [
-     "Game copy under 100k triangles (93,800)",
+     "Game copy under 100k triangles (92,438)",
      true
     ],
     [
-     "Owner look review on v1",
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29)",
      null
     ],
     [
@@ -4071,36 +4089,39 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/exo_gt90_v1_game.glb"
+   "game_glb": "data/exo_gt90_v2_game.glb"
   },
   {
    "id": "exo_stratos0",
-   "title": "Lancia Stratos Zero concept (1970) v1",
-   "date": "2026-11-28",
-   "glb": "data/exo_stratos0_v1.glb",
-   "sha256": "30ac853e5692e3d610949661722cad3ba983f92778d22fad197433a9d81fe92c",
-   "thumb": "img/exo_stratos0_v1_thumb.jpg",
+   "title": "Lancia Stratos Zero concept (1970) v2",
+   "date": "2026-11-29",
+   "glb": "data/exo_stratos0_v2.glb",
+   "sha256": "97e60d98ec52f36fe331f9de66e0b5838f74b0b66284bd1f3ea2440b2cb32d3c",
+   "thumb": "img/exo_stratos0_v2_thumb.jpg",
    "photos": [
-    "img/exo_stratos0_v1_views.jpg",
-    "img/exo_colours_v1.jpg"
+    "img/exo_stratos0_v2_views.jpg"
    ],
-   "summary": "Real concept supercar: Bertone Lancia Stratos Zero (1970), 84 cm tall wedge. Built for Cross Country Chaos at its published size (3.581 x 1.727 x 0.846 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Gulf blue with an orange stripe by default; any paint colour, stripe on or off (colour sheet in the photos). v1 is drawn from specs and descriptions; v2 will fit the side profile to a shape reference.",
-   "source": "Procedural build recon/exotics/exotic_g1.py --car=stratos0 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7. No photo pixels, no textures. Geometry: ours. Real concept car name: private development, Edgar reviews rights before any public use.",
+   "summary": "Real concept supercar: Bertone Lancia Stratos Zero (1970), 84 cm tall wedge. Built for Cross Country Chaos at its published size (3.581 x 1.727 x 0.846 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Plain Rosso red by default (Gulf blue and orange belongs to the GT40 only; pick any colour in the app). v2 (Edgar's v1 review): body covers the wheels, clean one-piece window frames, lamps and trim kept off the fender sides, smaller diffuser, splitter follows the nose, lower seats, a true 84 cm wedge with the windshield starting over the front wheels. v1 kept as the rollback.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=stratos0 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7 No photo pixels, no textures. Geometry: ours. Real concept car name: private development, Edgar reviews rights before any public use.",
    "checks": [
     [
      "Size from published specs (R1): length, width, height within tolerance",
      true
     ],
     [
-     "Game copy gates (recon/sedan/gates.py): smooth, overlap, stray pieces, no textures, all PASS (evidence/exotics_v1/stratos0_gates.json)",
+     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS (v2)",
      true
     ],
     [
-     "Game copy under 100k triangles (88,867)",
+     "Game copy under 100k triangles (89,223)",
      true
     ],
     [
-     "Owner look review on v1",
+     "Owner look review on v2",
+     null
+    ],
+    [
+     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29)",
      null
     ],
     [
@@ -4111,7 +4132,7 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/exo_stratos0_v1_game.glb"
+   "game_glb": "data/exo_stratos0_v2_game.glb"
   },
   {
    "id": "comet63_v1",

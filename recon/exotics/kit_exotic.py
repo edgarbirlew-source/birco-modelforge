@@ -11,7 +11,7 @@ def quad_map(c, plane):
     return f
 
 
-def quad_recess(name, lip, c, plane, d, depth, fd, out, nu=14, nv=8, lipw=0.005, min_dot=0.05):
+def quad_recess(name, lip, c, plane, d, depth, fd, out, nu=14, nv=8, lipw=0.005, min_dot=0.12):
     f = quad_map(c, plane)
     return recess(name, lip, f, np.linspace(0, 1, max(4, int(nu * Q) + 4)), np.linspace(0, 1, max(4, int(nv * Q) + 4)), d, depth, fd, out,
                   min_dot=min_dot, lip=lipw)
@@ -21,7 +21,9 @@ def strip_on(f, pts_uv, d, off, r, out, key):
     path = []
     for u, v in pts_uv:
         p, n = hit(f(u, v), d)
-        if p is not None: path.append(p + n * off)
+        if p is None or float(np.dot(n, -np.asarray(d, float))) < 0.15: continue     # only on the face the ray looks at, never down the fender
+        if path and np.linalg.norm(p - path[-1]) > 0.25: continue
+        path.append(p + n * off)
     if len(path) >= 2: out.setdefault(key, []).append(tube(np.array(path), r, 6))
 
 
@@ -58,7 +60,7 @@ def x_front():
                                        nu=L.get('nu', 16), nv=L.get('nv', 6), lipw=0.004))
             f = quad_map(c, FRONT)
             out.setdefault('lamp_head', []).append(masked_patch(f, np.linspace(0, 1, int(L.get('nu', 16) * Q) + 4),
-                                                                np.linspace(0, 1, int(L.get('nv', 6) * Q) + 4), d, -0.004, fd, 0.05))
+                                                                np.linspace(0, 1, int(L.get('nv', 6) * Q) + 4), d, -0.004, fd, 0.12))
             for st in L.get('strips', []):
                 pts = st if s > 0 else [(1 - u, v) for u, v in st]
                 strip_on(f, pts, d, -0.022, L.get('strip_r', 0.006), out, 'lamp_head_bulb')
@@ -66,8 +68,10 @@ def x_front():
                 uu = u if s > 0 else 1 - u
                 p, n = hit(f(uu, v), d)
                 if p is not None:
-                    V_, F2 = lathe([(0.0, 0.012), (R * 0.7, 0.010), (R, 0.0), (R, -0.02), (0.0, -0.02)], 20, 'y')
-                    out.setdefault('lamp_head_bulb', []).append((V_ * [1, -1, 1] + p + n * -0.020, F2))
+                    V_, F2 = lathe([(0.0, -0.004), (R * 0.8, -0.003), (R, 0.0), (R, -0.02), (0.0, -0.02)], 20, 'y')
+                    out.setdefault('lamp_head_reflector', []).append((V_ * [1, -1, 1] + p + n * -0.012, F2))
+                    V_, F2 = lathe([(0.0, -0.001), (R * 0.45, -0.002), (R * 0.5, -0.006), (0.0, -0.006)], 16, 'y')
+                    out.setdefault('lamp_head_bulb', []).append((V_ * [1, -1, 1] + p + n * -0.012, F2))
     for I in F_.get('intakes', []):
         for s in (1, -1):
             c = mq(I['q'], s)
@@ -103,9 +107,16 @@ def x_front():
                 out.setdefault('intake_fins', []).append(merge(*slats(f, (0, 0, -1), V['slats'], 0.012, r=0.004, horiz=True)))
     sp = F_.get('splitter')
     if sp:
-        p, n = hit((0.0, 6.0, sp.get('z', 0.14)), d)
-        parts = [rbox((0, p[1] - sp.get('back', 0.02), sp.get('zb', 0.098)), (sp['w'], 0.16, 0.018), 0.006, 3)]
-        out.setdefault('splitter', []).append(merge(*parts))
+        zr = sp.get('z', 0.14); zb_ = sp.get('zb', 0.098); xs_ = np.linspace(-sp['w'] / 2, sp['w'] / 2, int(40 * Q) + 9)
+        fr = []
+        for x in xs_:
+            q_, _ = hit((x, 6.0, zr), d)
+            fr.append(None if q_ is None else q_[1])
+        rows = [(x, yf) for x, yf in zip(xs_, fr) if yf is not None]
+        if len(rows) > 3:
+            G1 = np.array([[(x, yf + 0.02, zb_), (x, yf - 0.16, zb_)] for x, yf in rows]).transpose(1, 0, 2)
+            n_ = np.zeros_like(G1); n_[..., 2] = 1.0
+            out.setdefault('splitter', []).append(patch(G1, 0.016, n_))
     return out
 
 
@@ -125,15 +136,18 @@ def x_side():
             if fins: out.setdefault('intake_fins', []).append(merge(*fins))
         if S.get('side', {}).get('skirt', True):
             y0 = S['wheel_front'][1] - S['arch_front'] - 0.02; y1 = S['wheel_rear'][1] + S['arch_rear'] + 0.02
-            zs = S.get('side', {}).get('skirt_z', (0.105, 0.14, 0.19))
+            zs = S.get('side', {}).get('skirt_z', (0.15, 0.18, 0.21))
             Gr = []
             for y in np.linspace(y0, y1, int(30 * Q) + 6):
                 row = []
                 for z in zs:
-                    p, n = hit((3.0 * s, y, z), (-s, 0, 0)); row.append(p + n * 0.015 if p is not None else np.array([s * 1.0, y, z]))
-                Gr.append(row)
+                    p, n = hit((3.0 * s, y, z), (-s, 0, 0))
+                    if p is None or abs(n[0]) < 0.5: row = None; break        # only where the sill faces sideways: no slab
+                    row.append(p + n * 0.003)
+                if row: Gr.append(row)
+            if len(Gr) < 4: continue
             Gr = np.array(Gr); n_ = np.zeros_like(Gr); n_[..., 0] = s
-            V, F = patch(Gr, 0.02, n_)
+            V, F = patch(Gr, 0.008, n_)
             if s < 0: F = [tuple(reversed(f_)) for f_ in F]
             out.setdefault('side_skirt', []).append((V, F))
     return out
@@ -151,7 +165,7 @@ def x_rear():
                                        nu=L.get('nu', 16), nv=L.get('nv', 5), lipw=0.004))
             f = quad_map(c, REAR)
             out.setdefault('lamp_tail', []).append(masked_patch(f, np.linspace(0, 1, int(L.get('nu', 16) * Q) + 4),
-                                                                np.linspace(0, 1, int(L.get('nv', 5) * Q) + 4), d, -0.003, fd, 0.05))
+                                                                np.linspace(0, 1, int(L.get('nv', 5) * Q) + 4), d, -0.003, fd, 0.30))
             for st in L.get('strips', [[(0.04, 0.5), (0.96, 0.5)]]):
                 strip_on(f, st, d, -0.016, 0.006, out, 'lamp_tail_bulb')
     for (x, z, R) in R_.get('round_lamps', []):
@@ -164,21 +178,25 @@ def x_rear():
         out.setdefault('tail_grille_bars', []).append(merge(*slats(fg, d, G_.get('bars', 7), 0.07, r=0.004, horiz=True, lo=0.1, hi=0.9)))
     ex = []; yT = S['tail']
     for E in R_.get('exhausts', []):
-        x, z, r = E['x'], E['z'], E['r']; dy = E.get('dy', 0.13)
+        x, z, r = E['x'], E['z'], E['r']
+        q_, _ = hit((x, -6.0, z), (0, 1, 0))
+        yS = q_[1] if q_ is not None else yT + E.get('dy', 0.13)
+        dy = (yS - 0.02) - yT + 0.16                      # the tip stands 2 cm proud of the body, the rest is inside
         for s in ((1, -1) if E.get('mirror', True) and x != 0 else (1,)):
             if E.get('shape', 'round') == 'round':
                 V, F = lathe([(0.0, 0.0), (r, 0.0), (r, 0.16), (r - 0.005, 0.165), (r - 0.010, 0.16), (r - 0.010, 0.01), (0.0, 0.01)], 24)
                 ex.append((xf(V, rotm('Z', math.pi), (s * x, yT + dy, z)), F))
             else:
                 w, h = E['w'], E['h']
-                ex.append(rbox((s * x, yT + dy - 0.06, z), (w, 0.14, h), 0.012, 3))
+                ex.append(rbox((s * x, yS + 0.05, z), (w, 0.14, h), 0.012, 3))
     if ex: out['exhaust'] = [merge(*ex)]
     D_ = R_.get('diffuser')
     if D_:
-        fins = [rbox((0, yT + 0.20, D_.get('z', 0.13)), (D_['w'], 0.42, 0.016), 0.005, 2)]
-        for x in np.linspace(-D_['w'] / 2 + 0.15, D_['w'] / 2 - 0.15, D_.get('fins', 6)):
+        Dw = D_['w'] * 0.82                                # a modest diffuser: inside the tail, short fins (Edgar: too big)
+        fins = [rbox((0, yT + 0.17, D_.get('z', 0.13)), (Dw, 0.30, 0.014), 0.005, 2)]
+        for x in np.linspace(-Dw / 2 + 0.12, Dw / 2 - 0.12, D_.get('fins', 6)):
             if abs(x) < D_.get('gap', 0.25): continue
-            fins.append(rbox((x, yT + 0.16, D_.get('z', 0.13) + 0.07), (0.012, 0.34, 0.16), 0.004, 2))
+            fins.append(rbox((x, yT + 0.15, D_.get('z', 0.13) + 0.04), (0.010, 0.26, 0.085), 0.003, 2))
         out['diffuser'] = [merge(*fins)]
     LV = R_.get('louvres')
     if LV:
@@ -283,6 +301,14 @@ def x_shut_lines():
         lines.append(surf_line([(x, yc, 3.0) for x in np.linspace(-hx, hx, 90)], (0, 0, -1), off, r))
         for s in (1, -1): lines.append(surf_line([(s * hx, y, 3.0) for y in np.linspace(yc, yn, 80)], (0, 0, -1), off, r))
         lines.append(surf_line([(x, yn, 3.0) for x in np.linspace(-hx, hx, 90)], (0, 0, -1), off, r))
+    for q in S.get('lamp_doors', []):      # hidden headlamps ('63 style): the rotating pod's outline cut into the nose
+        for sd in (1, -1):
+            c = np.array(mq(q, sd), float); loop = []
+            for k in range(4):
+                a_, b_ = c[k], c[(k + 1) % 4]
+                loop += [(a_ + (b_ - a_) * t) for t in np.linspace(0, 1, 24)[:-1]]
+            loop.append(loop[0])
+            lines.append(surf_line([(x, y, 3.0) for x, y in loop], (0, 0, -1), off, r))
     EC = S.get('engine_lid')
     if EC:
         for y in (EC['y0'], EC['y1']): lines.append(surf_line([(x, y, 3.0) for x in np.linspace(-EC['hx'], EC['hx'], 60)], (0, 0, -1), off, r))
