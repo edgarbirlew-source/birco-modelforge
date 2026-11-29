@@ -1124,6 +1124,15 @@
    "from": "Models",
    "why": "Replaced by cr2_black_bear on 2026-11-28: Edgar asked for realistic animals like his bison build (the kit-built ones looked cartoonish). Kept for rollback.",
    "glb": "/models/data/cr_black_bear_v1.glb"
+  },
+  {
+   "id": "ccc_supercar_v18",
+   "title": "Supercar v18",
+   "note": "clean parts at the nose, fascia, headlamps, side intakes, tail, engine cover, corners and under the mirror, recon/supercar_clean/v18 (PR #362)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-28 by v19: Edgar circled the roof edge at the rear glass, dents on the rear fender tops and marks on the haunch sides. Kept as a rollback.",
+   "glb": "/models/data/ccc_supercar_v18.glb"
   }
  ]
 }
