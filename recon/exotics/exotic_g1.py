@@ -11,7 +11,7 @@
 # Blender axes: +Y = nose, +Z = up, X = right. Exported Y-up (nose -Z), the frame the game uses.
 # Each car (Corvette / Ferrari look-alikes, real concept cars) is a spec in recon/exotics/cars.py: size from published specs,
 # profile curves drawn to the car's design, openings / lamps / wings as data (kit_exotic.py). No badges or makers' marks.
-# usage: python3 exotic_g1.py out.glb --car=c8 [--q=1.0] [--qbody=1.0] [--noao] [--paint=r,g,b] [--nolivery]
+# usage: python3 exotic_g1.py out.glb --car=c8 [--q=1.0] [--qbody=1.0] [--noao] [--paint=r,g,b] [--livery=gulf]
 import sys, os, math, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'sedan')); sys.path.insert(0, os.path.join(HERE, '..', 'kit'))
@@ -78,7 +78,8 @@ for a in ARGS:
         SPEC.update({k: ([tuple(p) for p in v] if isinstance(v, list) else v) for k, v in _o.items()})
 for a in ARGS:
     if a.startswith('--paint='): SPEC['paint'] = tuple(int(v) for v in a[8:].split(','))
-if '--nolivery' in ARGS: SPEC['livery'] = None
+SPEC['livery'] = None                                   # each car's own colour, no stripes by default
+if '--livery=gulf' in ARGS: SPEC['paint'] = (118, 186, 226); SPEC['livery'] = SPEC.get('livery_gulf')
 S = SPEC
 
 
@@ -147,6 +148,28 @@ def low(y, t):
     fb = max(0.0, float(FB(y)))
     zs = zs + np.where(s >= 0, fb * np.exp(-((u - float(UC(y))) / 0.24) ** 2) * np.abs(s) ** 0.55, 0.0)
     return x, zs
+
+
+# the body must cover the wheels: wherever the fender top over a tyre sits lower than the arch opening needs, raise the
+# fender crown there (a smooth bump along the car), so the arch never cuts a hole through the hood or deck (Edgar, F40 v1)
+for _k, _t in (('arch_front', 'tyre_front'), ('arch_rear', 'tyre_rear')):      # arch hugs the tyre: about 4.5 cm clear, no more
+    S[_k] = min(S[_k], S[_t][0] + 0.045)
+def _cover_deficit(wh, r):
+    x, y, z = wh; need = z + 0.015 + r + 0.022            # 2.2 cm of sheet metal over the arch crown
+    t = np.linspace(0.02, math.pi - 0.02, 400); xs, zs = low(y, t)
+    m = (np.abs(np.abs(xs) - x) < 0.06) & (xs > 0)
+    return need - (float(zs[m].min()) if m.any() else 0.0)
+_FB0 = FB; _BUMPS = []
+def FB(y):
+    return _FB0(y) + sum(d * math.exp(-((y - yc) / sg) ** 2) for yc, d, sg in _BUMPS)
+for _it in range(8):
+    _new = []
+    for wh, r in ((S['wheel_front'], S['arch_front']), (S['wheel_rear'], S['arch_rear'])):
+        dfc = _cover_deficit(wh, r)
+        if dfc > 0.003: _new.append((wh[1], min(dfc, 0.05), r * 1.05))
+    if not _new: break
+    _BUMPS += _new
+if _BUMPS: print('FENDER COVER: crowns raised', [(round(a, 2), round(b, 3)) for a, b, _ in _BUMPS])
 
 
 def cut_t(y):
@@ -263,23 +286,56 @@ def y_where_h(h, front=True):
     return float(np.interp(h, hs[::-1], ys[::-1])) if front else float(np.interp(h, hs, ys))
 
 
+def cap_band(y0, y1, xa, xb, side, nr, nc):
+    """strip of the roof/glass cap between insets xa and xb from the edge on one side (side=0: full width at inset xa)"""
+    rows = []
+    for y in np.linspace(y0, y1, nr):
+        c = upper(y, 40, 600)['cap']; e = c[0, 0]
+        xs = np.linspace(e - xa, -(e - xa), nc) if side == 0 else side * np.linspace(e - xa, e - xb, nc)
+        rows.append(np.c_[xs, np.full(nc, y), np.interp(-np.abs(xs), -c[:, 0], c[:, 1])])
+    return np.array(rows)
+
+
+def frame(grid, a0, a1, b0, b1, wa0, wa1, wb, nr, nc):
+    """a clean window frame: four bands round the opening, cut along grid lines (never by deleting faces), so its inner and
+    outer edges are straight and smooth. grid(a0, a1, b0, b1, nr, nc) makes a patch over the parameter box."""
+    da = 1 if a1 > a0 else -1
+    ia0, ia1 = a0 + da * wa0, a1 - da * wa1
+    return [grid(a0, ia0, b0, b1, 4, nc), grid(ia1, a1, b0, b1, 4, nc),
+            grid(ia0, ia1, b0, b0 + wb, nr, 4), grid(ia0, ia1, b1 - wb, b1, nr, 4)]
+
+
 def build_glass():
-    """black surround and glass laid on the skin: wrap windshield, door glass, rear quarter glass, small rear window"""
+    """black surround and glass laid on the skin: wrap windshield, door glass, rear quarter glass, small rear window.
+    Each surround is a frame of four bands with straight edges; the glass covers the opening and runs halfway under the
+    frame, so the skin cut beneath it (ragged) is always hidden."""
     trim, glass = [], []
     yA = y_where_h(0.12, True); yC = max(y_where_h(0.12, False), S.get('side_glass_rear', -0.98))
     d0, d1 = S['door']
     nr = max(8, int(36 * Q)); nc = max(6, int(12 * Q))
     for side in (1, -1):
-        trim.append(laid(side_glass_grid(yA + 0.02, yC - 0.02, 0.04, 0.95, max(nr, 30), max(nc, 18), side), 0.0025, OUT_SIDE))   # fine grid: the frame left after the cut keeps its corners
-        glass.append(laid(side_glass_grid(yA - 0.01, d1 + 0.03, 0.09, 0.90, nr, nc, side), 0.0045, OUT_SIDE))
-        glass.append(laid(side_glass_grid(d1 - 0.05, yC + 0.03, 0.12, 0.86, max(6, nr // 3), nc, side), 0.0045, OUT_SIDE))
+        G = lambda a0, a1, b0, b1, r_, c_, side=side: side_glass_grid(a0, a1, b0, b1, r_, c_, side)
+        y0, y1, s0, s1 = yA + 0.005, yC - 0.005, 0.03, 0.96
+        for g in frame(G, y0, y1, s0, s1, 0.035, 0.035, 0.07, nr, nc): trim.append(laid(g, 0.0025, OUT_SIDE))
+        glass.append(laid(side_glass_grid(y0 - 0.017, d1 + 0.012, s0 + 0.035, s1 - 0.035, nr, nc, side), 0.0045, OUT_SIDE))
+        glass.append(laid(side_glass_grid(d1 - 0.012, y1 + 0.017, s0 + 0.035, s1 - 0.035, max(6, nr // 3), nc, side), 0.0045, OUT_SIDE))
+        # B-pillar: a black bar between the door glass and the quarter glass
+        trim.append(laid(side_glass_grid(d1 + 0.012, d1 - 0.012, s0, s1, 3, nc, side), 0.0030, OUT_SIDE))
     yt = y_where_h(S['roof_full'] - 0.03, True); yb = y_where_h(S.get('ws_foot', 0.025), True)
-    trim.append(laid(cap_grid(yt + 0.03, yb - 0.005, 0.040, int(40 * Q), int(36 * Q)), 0.0025, OUT_UP))
-    glass.append(laid(cap_grid(yt, yb + 0.02, 0.070, int(40 * Q), int(36 * Q)), 0.0045, OUT_UP))
+    # windshield: a = y from the roof edge (yt) to the cowl (yb); b = inset from the cap edge
+    ny, nx = int(40 * Q), int(36 * Q)
+    wt, wbt, ws_ = 0.035, 0.030, 0.035
+    trim.append(laid(cap_band(yt, yt + wt, 0.035, 0, 0, 4, nx), 0.0025, OUT_UP))
+    trim.append(laid(cap_band(yb - wbt, yb, 0.035, 0, 0, 4, nx), 0.0025, OUT_UP))
+    for sd in (1, -1): trim.append(laid(cap_band(yt + wt, yb - wbt, 0.035, 0.035 + ws_, sd, ny, 4), 0.0025, OUT_UP))
+    glass.append(laid(cap_grid(yt + wt / 2, yb - wbt / 2, 0.035 + ws_ / 2, ny, nx), 0.0045, OUT_UP))
     # small rear window, inset between the buttresses
     r0, r1, rx = S.get('rear_glass', (-0.50, -0.86, 0.20))
-    trim.append(laid(cap_grid(r0, r1, rx, int(16 * Q) + 4, int(20 * Q) + 4), 0.0025, OUT_UP))
-    glass.append(laid(cap_grid(r0 - 0.025, r1 + 0.025, rx + 0.03, int(16 * Q) + 4, int(20 * Q) + 4), 0.0045, OUT_UP))
+    nry, nrx = int(16 * Q) + 4, int(20 * Q) + 4; w_ = 0.03
+    trim.append(laid(cap_band(r0, r0 - w_, rx, 0, 0, 4, nrx), 0.0025, OUT_UP))
+    trim.append(laid(cap_band(r1 + w_, r1, rx, 0, 0, 4, nrx), 0.0025, OUT_UP))
+    for sd in (1, -1): trim.append(laid(cap_band(r0 - w_, r1 + w_, rx, rx + w_, sd, nry, 4), 0.0025, OUT_UP))
+    glass.append(laid(cap_grid(r0 - w_ / 2, r1 + w_ / 2, rx + w_ / 2, nry, nrx), 0.0045, OUT_UP))
     return merge(*trim), merge(*glass), (yA, yC)
 
 
@@ -822,7 +878,7 @@ def cut_under(o, glass_vf, off_max=0.012, any_vertex=False):
 
 
 # glass inset 3 cm from the surround edge, so shrink the cut to the glass itself
-n_shell = cut_under(shell, glass); n_trim = cut_under(tr_o, glass, 0.004)
+n_shell = cut_under(shell, glass); n_trim = 0          # the surround is a clean frame now: never cut
 print('CUT', n_shell, n_trim)
 
 KIT_MAT = {'lamp_head_bezel': 'chrome_bright', 'lamp_head_bucket': 'lamp_bucket_black', 'lamp_head_reflector': 'lamp_reflector',

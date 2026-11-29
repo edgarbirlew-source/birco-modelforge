@@ -5,6 +5,16 @@
 IN = 0.0254
 GULF_BLUE = (118, 186, 226)
 GULF_ORANGE = (244, 123, 32)
+# Each car's own default colour (Edgar 2026-11-29: Gulf blue/orange is the GT40's scheme, an option only here).
+TORCH_RED = (196, 18, 28)          # C8 Stingray launch colour
+RIVERSIDE_RED = (150, 18, 24)      # 1963 Sting Ray
+ROSSO_CORSA = (200, 14, 14)        # F40
+GIALLO_MODENA = (246, 196, 18)     # 458 Italia
+LIQUID_SILVER = (178, 182, 188)    # C-X75 show car silver
+SHOW_WHITE = (238, 238, 236)       # GT90 show car
+BRONZE = (168, 104, 58)            # Stratos Zero metallic bronze (option)
+ERMINE_WHITE = (236, 234, 226)     # 1963 Sting Ray white
+# Edgar 2026-11-29: 'just give me red sports cars or white sports cars and let us pick the colour' -> red or white defaults
 
 
 def tyre(w_mm, aspect, rim_in):
@@ -43,7 +53,7 @@ def c8():
         NT=4.6, NB=3.4, ZC=0.40,
         door=(0.86, -0.50), zsill=0.24,
         rear_glass=(-0.92, -1.10, 0.30),
-        paint=GULF_BLUE, orange=GULF_ORANGE, metal=0.35,
+        paint=TORCH_RED, orange=GULF_ORANGE, metal=0.25,
         interior=dict(y_seat=-0.35, y_dash=0.55, z_dash=0.82, hw=0.78, y_front=0.75, y_rear=-0.80, x_seat=0.36),
         front=dict(
             lamps=[dict(q=[(0.46, 0.640), (0.90, 0.675), (0.93, 0.725), (0.52, 0.700)], depth=0.045, nu=18, nv=6,
@@ -65,7 +75,7 @@ def c8():
         mirror=dict(back=0.02, reach=0.07, drop=0.06, size=(0.17, 0.07, 0.075)),
         wheel=dict(spokes=5, style='twin', mat='wheel_gunmetal', centre_lock=False, twist=0.010),
         caliper=(200, 30, 30),
-        livery=dict(hw=0.13, segs=[(2.27, 0.84), (-0.04, -0.88), (-2.00, -2.31)]),
+        livery_gulf=dict(hw=0.13, segs=[(2.27, 0.84), (-0.04, -0.88), (-2.00, -2.31)]),
         sources='SPECS.md#c8',
     )
     return S
@@ -94,7 +104,7 @@ def f40():
         NT=5.0, NB=3.4, ZC=0.40,
         door=(0.64, -0.46), zsill=0.24,
         rear_glass=(-0.55, -0.68, 0.30),
-        paint=GULF_BLUE, orange=GULF_ORANGE, metal=0.2,
+        paint=ROSSO_CORSA, orange=GULF_ORANGE, metal=0.15,
         interior=dict(y_seat=-0.35, y_dash=0.40, z_dash=0.74, hw=0.78, y_front=0.60, y_rear=-0.75, x_seat=0.36),
         front=dict(
             lamps=[dict(q=[(0.52, 0.470), (0.88, 0.495), (0.88, 0.540), (0.55, 0.525)], depth=0.04, nu=14, nv=6,
@@ -120,7 +130,7 @@ def f40():
         mirror=dict(back=0.02, reach=0.06, drop=0.04, size=(0.13, 0.06, 0.065)),
         wheel=dict(spokes=5, style='single', mat='wheel_silver', centre_lock=True, thick=1.9, twist=0.0),
         caliper=(40, 40, 44),
-        livery=dict(hw=0.13, segs=[(2.15, 0.64), (-0.08, -0.50), (-1.90, -2.15)]),
+        livery_gulf=dict(hw=0.13, segs=[(2.15, 0.64), (-0.08, -0.50), (-1.90, -2.15)]),
         game_lod=(0.55, 0.64),                                       # --q, --qbody for the game copy (LOD0 under 100k, smooth gate)
         sources='SPECS.md#f40',
     )
@@ -151,7 +161,7 @@ def f458():
         NT=4.0, NB=3.4, ZC=0.40,
         door=(0.84, -0.46), zsill=0.24,
         rear_glass=(-0.88, -1.06, 0.30),
-        paint=GULF_BLUE, orange=GULF_ORANGE, metal=0.35,
+        paint=ROSSO_CORSA, orange=GULF_ORANGE, metal=0.25,
         interior=dict(y_seat=-0.35, y_dash=0.58, z_dash=0.80, hw=0.78, y_front=0.78, y_rear=-0.80, x_seat=0.36),
         front=dict(
             lamps=[dict(q=[(0.46, 0.630), (0.80, 0.680), (0.84, 0.745), (0.52, 0.695)], depth=0.05, nu=18, nv=6,
@@ -174,7 +184,7 @@ def f458():
         mirror=dict(back=0.02, reach=0.07, drop=0.06, size=(0.16, 0.07, 0.075)),
         wheel=dict(spokes=5, style='twin', mat='wheel_silver', centre_lock=False, twist=0.012),
         caliper=(232, 190, 20),
-        livery=dict(hw=0.13, segs=[(2.22, 0.84), (-0.08, -0.85), (-1.90, -2.27)]),
+        livery_gulf=dict(hw=0.13, segs=[(2.22, 0.84), (-0.08, -0.85), (-1.90, -2.27)]),
         sources='SPECS.md#f458',
     )
     return S
@@ -203,7 +213,7 @@ def cx75():
         NT=3.1, NB=3.2, ZC=0.42,
         door=(0.90, -0.42), zsill=0.24,
         rear_glass=(-1.00, -1.40, 0.28),
-        paint=GULF_BLUE, orange=GULF_ORANGE, metal=0.45,
+        paint=SHOW_WHITE, orange=GULF_ORANGE, metal=0.65,
         interior=dict(y_seat=-0.30, y_dash=0.62, z_dash=0.76, hw=0.70, y_front=0.85, y_rear=-0.75, x_seat=0.34),
         front=dict(
             lamps=[dict(q=[(0.46, 0.475), (0.88, 0.525), (0.90, 0.560), (0.50, 0.515)], depth=0.04, nu=18, nv=5,
@@ -222,7 +232,7 @@ def cx75():
         mirror=dict(back=0.0, reach=0.10, drop=0.05, size=(0.14, 0.06, 0.06)),
         wheel=dict(spokes=10, style='y', mat='wheel_silver', centre_lock=True, twist=0.05),
         caliper=(230, 230, 230),
-        livery=dict(hw=0.12, segs=[(2.22, 0.98), (0.10, -0.95), (-2.05, -2.33)]),
+        livery_gulf=dict(hw=0.12, segs=[(2.22, 0.98), (0.10, -0.95), (-2.05, -2.33)]),
         game_lod=(0.62, 0.73),                                       # --q, --qbody for the game copy (LOD0 under 100k, smooth gate)
         sources='SPECS.md#cx75',
     )
@@ -252,7 +262,7 @@ def gt90():
         NT=5.6, NB=3.6, ZC=0.40,
         door=(0.70, -0.52), zsill=0.24,
         rear_glass=(-0.80, -1.05, 0.28),
-        paint=GULF_BLUE, orange=GULF_ORANGE, metal=0.3,
+        paint=SHOW_WHITE, orange=GULF_ORANGE, metal=0.15,
         interior=dict(y_seat=-0.38, y_dash=0.48, z_dash=0.78, hw=0.78, y_front=0.68, y_rear=-0.82, x_seat=0.36),
         front=dict(
             lamps=[dict(q=[(0.40, 0.520), (0.80, 0.545), (0.79, 0.610), (0.70, 0.615)], depth=0.045, nu=14, nv=6,
@@ -274,7 +284,7 @@ def gt90():
         mirror=dict(back=0.02, reach=0.08, drop=0.05, size=(0.15, 0.06, 0.07)),
         wheel=dict(spokes=6, style='single', mat='wheel_polished', centre_lock=False, thick=1.5, twist=0.02),
         caliper=(40, 40, 44),
-        livery=dict(hw=0.13, segs=[(2.20, 0.74), (-0.05, -0.75), (-1.92, -2.20)]),
+        livery_gulf=dict(hw=0.13, segs=[(2.20, 0.74), (-0.05, -0.75), (-1.92, -2.20)]),
         sources='SPECS.md#gt90',
     )
     return S
@@ -305,7 +315,7 @@ def c2():
         door=(0.24, -0.70), zsill=0.28,
         rear_glass=(-0.98, -1.58, 0.22),
         split_rear=dict(y0=-0.96, y1=-1.60, w=0.055),
-        paint=GULF_BLUE, orange=GULF_ORANGE, metal=0.25,
+        paint=ERMINE_WHITE, orange=GULF_ORANGE, metal=0.2,
         drive=-1,
         interior=dict(y_seat=-0.40, y_dash=0.08, z_dash=0.76, hw=0.70, y_front=0.22, y_rear=-0.72, x_seat=0.28, lift=0.04),
         front=dict(
@@ -323,7 +333,7 @@ def c2():
         mirror=dict(back=-0.10, reach=0.06, drop=0.05, size=(0.10, 0.05, 0.065)),
         wheel=dict(spokes=8, style='single', mat='wheel_polished', centre_lock=True, nut_sides=3, thick=0.8, twist=0.0),
         caliper=(60, 60, 62),
-        livery=dict(hw=0.13, segs=[(2.18, 0.32), (-0.30, -0.92), (-1.64, -2.20)]),
+        livery_gulf=dict(hw=0.13, segs=[(2.18, 0.32), (-0.30, -0.92), (-1.64, -2.20)]),
         sources='SPECS.md#c2',
     )
     return S
@@ -349,7 +359,7 @@ def stratos0():
         NT=6.0, NB=4.0, ZC=0.36,
         door=(0.55, -0.40), zsill=0.22,
         rear_glass=(-0.72, -0.86, 0.30),
-        paint=GULF_BLUE, orange=GULF_ORANGE, metal=0.3,
+        paint=ROSSO_CORSA, orange=GULF_ORANGE, metal=0.6,
         interior=dict(y_seat=-0.36, y_dash=0.25, z_dash=0.46, hw=0.74, y_front=0.40, y_rear=-0.72, x_seat=0.33, zs=0.62),
         front=dict(
             lamps=[dict(q=[(0.06, 0.320), (0.80, 0.332), (0.80, 0.355), (0.06, 0.345)], depth=0.025, nu=24, nv=4,
@@ -366,7 +376,7 @@ def stratos0():
         mirror=False,
         wheel=dict(spokes=7, style='single', mat='wheel_polished', centre_lock=False, thick=1.2, twist=0.0),
         caliper=(60, 60, 62),
-        livery=dict(hw=0.12, segs=[(1.66, 0.66), (-1.66, -1.72)]),
+        livery_gulf=dict(hw=0.12, segs=[(1.66, 0.66), (-1.66, -1.72)]),
         sources='SPECS.md#stratos0',
     )
     return S
