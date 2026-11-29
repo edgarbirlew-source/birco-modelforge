@@ -16,8 +16,8 @@ OUT, Q, AO, ARGS = args()
 G.reset(); SC = G.SC
 RNG = random.Random(62)
 S = dict(name='stone_roller', FA=1.30, RA=-1.12, RF=0.40, RR=0.62, WF=1.25, WRr=1.75)
-mat('paint_body', (204, 107, 13), 0.0, 0.62)                        # hide canopy: paint shop / Workbench picker recolour this
-mat('canopy_stripe_satin', (77, 31, 10), 0.0, 0.7)
+mat('paint_body', (204, 62, 50), 0.0, 0.85)                         # v4 (sheet 15_flintstones_car): red canopy: paint shop / Workbench picker recolour this
+mat('canopy_stripe_satin', (172, 46, 38), 0.0, 0.88)                   # v4: darker red, not brown
 mat('wood_bark_satin', (66, 44, 26), 0.0, 0.85)
 mat('wood_bark_dark', (44, 30, 18), 0.0, 0.9)
 mat('wood_endgrain_satin', (186, 140, 88), 0.0, 0.7)
@@ -26,8 +26,10 @@ mat('wood_plank_satin', (140, 96, 54), 0.0, 0.7)
 mat('wood_plank_dark_satin', (112, 74, 40), 0.0, 0.72)
 mat('stone_grey_satin', (98, 92, 84), 0.0, 0.85)
 mat('stone_dark_satin', (70, 66, 60), 0.0, 0.9)
-mat('stone_light_satin', (122, 116, 106), 0.0, 0.85)
+mat('stone_pale_satin', (122, 116, 106), 0.0, 0.85)                  # v4: was stone_light_satin; the game reads '_light' as a lamp and lit it white (release review)
 mat('rope_satin', (168, 140, 90), 0.0, 0.9)
+mat('wood_seat_satin', (168, 118, 66), 0.0, 0.7)                     # v4: wood bench (sheet)
+mat('wood_seat_dark', (120, 80, 44), 0.0, 0.75)
 
 
 def rough_ring(c, ax, r, n, amp, rng, base=None):
@@ -94,7 +96,7 @@ def drum(R, W, nfac, rng):
     rad = np.array([R * (0.95 + 0.06 * rng.random()) for _ in range(nfac)])
     ch = 0.05 * R / 0.5
     xs = [-W / 2, -W / 2 + ch, W / 2 - ch, W / 2]
-    out = {'stone_grey_satin': [], 'stone_dark_satin': [], 'stone_light_satin': []}
+    out = {'stone_grey_satin': [], 'stone_dark_satin': [], 'stone_pale_satin': []}
     # facets: each facet is its own flat quad strip (verts not shared between facets -> hard arris)
     for k in range(nfac):
         a0, a1 = ang[k], ang[(k + 1) % nfac] + (2 * math.pi if k == nfac - 1 else 0)
@@ -105,7 +107,7 @@ def drum(R, W, nfac, rng):
             sh = ch if i in (0, 3) else 0.0
             Vf += [P(x, a0, r0 - sh), P(x, a1, r1 - sh)]
         for i in range(3): b = 2 * i; Ff.append((b, b + 1, b + 3, b + 2))
-        m = 'stone_dark_satin' if rng.random() < 0.35 else ('stone_light_satin' if rng.random() < 0.25 else 'stone_grey_satin')
+        m = 'stone_dark_satin' if rng.random() < 0.35 else ('stone_pale_satin' if rng.random() < 0.25 else 'stone_grey_satin')
         out[m].append((np.array(Vf), Ff[1:2]))
         out['stone_grey_satin'].append((np.array(Vf), [Ff[0], Ff[2]]))      # chamfers
     # end faces: ring of the chamfer edge -> carved groove -> raised hub -> axle peg hole
@@ -120,7 +122,7 @@ def drum(R, W, nfac, rng):
         nn_ = nfac
         out['stone_grey_satin'].append((Ve[:2 * nn_], Fe[:nn_]))
         Vg = Ve; out['stone_dark_satin'].append((Vg, Fe[nn_:4 * nn_]))         # the carved groove
-        out['stone_light_satin'].append((Vg, Fe[4 * nn_:]))                    # raised hub
+        out['stone_pale_satin'].append((Vg, Fe[4 * nn_:]))                    # raised hub
     return out
 
 
@@ -132,7 +134,7 @@ def put(m, vf): PARTS.setdefault(m, []).append(vf)
 LOGS = []
 for s in (1, -1):
     LOGS.append(((s * 0.98, 1.88, 0.66), (s * 0.98, -1.80, 0.70), 0.10))
-for y, z in ((1.85, 0.66), (0.55, 0.68), (-0.55, 0.69), (-1.75, 0.70)):
+for y, z in ((1.85, 0.66), (0.55, 0.68), (-0.40, 0.69), (-1.75, 0.70)):   # v4.1: middle cross log moved back off the big roller (release review)
     LOGS.append(((-1.10, y, z + 0.0), (1.10, y, z), 0.085))
 for p0, p1, r in LOGS:
     b, e, rg = log(p0, p1, r, RNG, n=int(14 * max(Q, 0.6)))
@@ -151,7 +153,7 @@ for s in (1, -1):
 # rope lashings at every rail / cross-log joint and on the hangers
 ROPE = []
 for s in (1, -1):
-    for y, z in ((1.85, 0.66), (0.55, 0.68), (-0.55, 0.69), (-1.75, 0.70)):
+    for y, z in ((1.85, 0.66), (0.55, 0.68), (-0.40, 0.69), (-1.75, 0.70)):
         ROPE.append(lashing((s * 0.98, y, z), (0, 1, 0), 0.10, 0.22, turns=4))
         ROPE.append(lashing((s * 0.98, y, z), (1, 0, 0), 0.085, 0.20, turns=3))
 for vf in ROPE: put('rope_satin', vf)
@@ -163,6 +165,7 @@ for i in range(11):
     y = 1.55 - 0.27 * i; w = 0.12 + 0.02 * RNG.random(); z = 0.775 + 0.01 * RNG.random()
     V_, F_ = rbox((0, y, z), (1.84 + 0.04 * RNG.random(), 2 * w - 0.012, 0.055), 0.008, 3)
     V_ = np.asarray(V_); V_[:, 2] += 0.01 * (V_[:, 0] / 0.92) * (RNG.random() - 0.5)   # boards not quite flat
+    if i >= 8: continue                                            # v4.1: no boards through the big rear roller (release review); RNG draws kept so the rest is unchanged
     PL[i % 2].append((V_, F_))
     for s in (1, -1):                                                # wooden pegs into the rails
         Vp_, Fp_ = lathe([(0.0, 0.032), (0.018, 0.032), (0.02, 0.022), (0.02, -0.02)], 8, 'z')
@@ -177,9 +180,9 @@ def chisel_block(c, size, rng, rad=0.02, jit=0.012):
     return V_, F_
 
 
-put('stone_grey_satin', chisel_block((0, -0.675, 0.91), (1.70, 0.55, 0.22), RNG))          # bench base
-put('stone_light_satin', chisel_block((0, -0.70, 1.06), (1.76, 0.70, 0.08), RNG, 0.015))   # seat slab
-put('stone_grey_satin', chisel_block((0, -1.05, 1.36), (1.70, 0.11, 0.50), RNG))           # backrest
+put('wood_seat_dark', chisel_block((0, -0.175, 0.91), (1.70, 0.55, 0.22), RNG))   # v4.1: bench 0.5 m forward, clear of the rear roller (release review)     # bench base (v4: wood bench, sheet)
+put('wood_seat_satin', chisel_block((0, -0.19, 1.06), (1.76, 0.60, 0.08), RNG, 0.015))    # seat slab
+put('wood_seat_satin', chisel_block((0, -0.53, 1.36), (1.70, 0.11, 0.50), RNG))           # backrest
 b, e, rg = log((0, 0.92, 0.80), (0, 0.70, 1.20), 0.045, RNG, n=10, step=0.08, bend=0.01)   # branch steering column
 put('wood_bark_satin', b); [put('wood_endgrain_satin', v) for v in e]
 a = np.linspace(0, 2 * np.pi, 11, endpoint=False)
@@ -246,8 +249,8 @@ for x, y in POLES:
 
 NAME = {'paint_body': 'canopy_hide', 'canopy_stripe_satin': 'canopy_stripes', 'wood_bark_satin': 'logs_bark', 'wood_bark_dark': 'logs_bark_dark',
         'wood_endgrain_satin': 'logs_end_grain', 'wood_ring_dark': 'logs_growth_rings', 'wood_plank_satin': 'floor_planks',
-        'wood_plank_dark_satin': 'floor_planks_dark', 'stone_grey_satin': 'seat_stone', 'stone_light_satin': 'seat_stone_light',
-        'stone_dark_satin': 'steer_stone_ring', 'rope_satin': 'rope_lashings'}
+        'wood_plank_dark_satin': 'floor_planks_dark', 'stone_grey_satin': 'seat_stone', 'stone_pale_satin': 'seat_stone_pale',
+        'stone_dark_satin': 'steer_stone_ring', 'rope_satin': 'rope_lashings', 'wood_seat_satin': 'seat_bench', 'wood_seat_dark': 'seat_bench_base'}
 for m, vfs in PARTS.items():
     o = add(NAME[m], merge(*vfs), m, body, sharp=35)
     if m in ('paint_body', 'canopy_stripe_satin'): recalc(o)

@@ -124,13 +124,15 @@ def opening_levels(u, ay, z, K):
         if r['at'] == 'side':
             g = poly2d(u, z, r['poly']) - r.get('r', 0.0) + 0.002; g = np.where(ay < r['hw'] - r['depth'] - 0.05, 1.0, g)
         else:
-            g = poly2d(ay, z, r['poly']) - r.get('r', 0.0) + 0.002
+            # mf14 (Edgar's close-ups: ragged rims): the paint line sits open_out outside the opening on the smooth face,
+            # so the rounded lip (too sharp for the grid, it came out saw-toothed) is all black surround, not a jagged edge
+            g = poly2d(ay, z, r['poly']) - r.get('r', 0.0) - K.get('open_out', -0.002)
             if r['at'] == 'nose': g = np.where(u > K['nose_u'](ay, z) + r['depth'] + 0.04, 1.0, g)
             else: g = np.where(u < K['tail_u'](ay, z) - r['depth'] - 0.04, 1.0, g)
         out.append((r['mat'], g))
     for sc in K.get('side_cuts', []):       # dict(mat, c=(u, z), h=(half u, half z), r): vents and louvre bays in the side wall
         qx = np.abs(u - sc['c'][0]) - sc['h'][0] + sc['r']; qz = np.abs(z - sc['c'][1]) - sc['h'][1] + sc['r']
-        g = np.hypot(np.maximum(qx, 0), np.maximum(qz, 0)) + np.minimum(np.maximum(qx, qz), 0) - sc['r'] + 0.002
+        g = np.hypot(np.maximum(qx, 0), np.maximum(qz, 0)) + np.minimum(np.maximum(qx, qz), 0) - sc['r'] - K.get('open_out', -0.002)
         out.append((sc['mat'], np.where(ay < K['HW'](u) - 0.3, 1.0, g)))
     return out
 

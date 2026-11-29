@@ -24,7 +24,7 @@ while f'trim_v_{k_}' in d:        # window trim on the exact glass outline (make
     seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(np.r_[Pt, Pt[:1]], axis=0), axis=1))]
     keep_ = [0]
     for i in range(1, len(Pt)):
-        if seg[i] - seg[keep_[-1]] >= 0.04: keep_.append(i)
+        if seg[i] - seg[keep_[-1]] >= 0.015: keep_.append(i)      # 2026-11-29 (Edgar close-ups): 4 cm steps showed as kinked corners
     Q_, N_ = Pt[keep_], Nt[keep_]
     for _ in range(3):      # even out the loop so the tube does not dip in and out of the skin (dashes along the belt)
         Q_ = 0.5 * Q_ + 0.25 * (np.roll(Q_, 1, 0) + np.roll(Q_, -1, 0))
@@ -32,7 +32,7 @@ while f'trim_v_{k_}' in d:        # window trim on the exact glass outline (make
     N_ = N_ / np.maximum(np.linalg.norm(N_, axis=1, keepdims=True), 1e-9)
     Q_ = Q_ + N_ * 0.0036
     path = [(q[1], L / 2 - q[0], q[2]) for q in Q_]; path.append(path[0])
-    blib.tube(tb_, path, 0.0065, 6, 0, caps=False)
+    blib.tube(tb_, path, 0.0065, 8, 0, caps=False)
 if k_: blib.obj('trim_windows', tb_, ['trim_black_gloss'])
 P.build(B)
 blib.export(out); print('wrote', out)

@@ -246,7 +246,7 @@ RX = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], float)          # local (x, y,
 def pylons():
     out = []
     for sx in (-1, 1):
-        out.append(K.plank((sx * 0.42, -2.02, deck_z(0.42, -2.02) - 0.01), (sx * 0.40, PC[1], PC[2] - 0.30), 0.10, 0.05, up=(0, 1, 0)))
+        out.append(K.plank((sx * 0.42, -2.02, deck_z(0.42, -2.02) - 0.01), (sx * 0.36, PC[1], PC[2] - 0.27), 0.10, 0.05, up=(0, 1, 0)))   # ends at r 0.45, inside the duct wall (r 0.50 stopped short of it: review 2026-11-29)
         out.append(K.plank((sx * 0.20, -2.30, deck_z(0.2, -2.30) - 0.01), (sx * 0.16, PC[1], PC[2] - PRO + 0.01), 0.08, 0.04, up=(0, 1, 0)))
     rud = []
     for x in (-0.16, 0.16):

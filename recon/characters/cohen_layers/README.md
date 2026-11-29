@@ -7,5 +7,5 @@ writes `joints.json` there, which the other scripts read.
 
     python joints.py -- cohen_avatar_v6.glb
     python build_base.py -- cohen_avatar_v6.glb cls_v6.npy out/base.glb
-    python build_wardrobe.py -- out/base.blend out/base_ub.npz out/wardrobe.glb
-    python gate.py -- out/wardrobe.blend body__base,hands__base,hair__beanie,top__longsleeve,bottoms__photo,shoes__hightops walk
+    python build_closet.py -- out/base.blend out/base_ub.npz closet cohen_layers_v1
+    python gate.py -- closet/cohen_layers_v1_closet.blend body__base,hands__base,hair__beanie,top__longsleeve,bottoms__photo,shoes__hightops walk

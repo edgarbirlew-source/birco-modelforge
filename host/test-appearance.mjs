@@ -124,6 +124,43 @@ test('layered people: the outfit (layer choices + colours) saves, survives a par
   r = await call('POST', '/api/appearance', { source: 'library', modelId: id, sourceSha256: sha256, look: { parts: { [`n${body}.p0`]: { color: '#c08a70' } } } });
   assert.equal(r.code, 201);
   r = await call('GET', `/api/appearance?source=library&modelId=${id}`); assert.equal(r.out.look.outfit.layers.hair, 'beanie', 'a part-look save keeps the outfit');
+  // the base GLB holds the body and hands; hair, tops, bottoms and shoes are separate closet items
   const layers = new Set(j.nodes.map(n => n.extras?.mf_layer).filter(Boolean));
+  const closet = JSON.parse(await readFile(join(ROOT, 'models/closet/cohen_layers_v1.closet.json'), 'utf8'));
+  for (const it of closet.items) layers.add(it.layer);
   for (const L of ['body', 'hands', 'hair', 'top', 'bottoms', 'shoes']) assert.ok(layers.has(L), L);
+  for (const L of ['hair', 'top', 'bottoms', 'shoes']) assert.equal(closet.items.filter(it => it.layer === L && it.default).length, 1, `one default ${L}`);
+});
+
+test('creature paint: body-part colours save as look.paint, survive a part-look save, and the maths fades and keeps the real skin by default', async () => {
+  const { cleanPaint, paintField, paintColors, fadedShares, REGION_IDS, boneRegion } = await import('./public/mf-paint.mjs');
+  assert.equal(cleanPaint(null), null);
+  assert.deepEqual(cleanPaint({ regions: { back: '#FF6FB5', belly: '#8e44ff', head: null }, fade: 0.6 }).regions, { back: '#ff6fb5', belly: '#8e44ff' });
+  assert.throws(() => cleanPaint({ regions: { roof: '#ffffff' } }));
+  assert.throws(() => cleanPaint({ regions: { back: 'pink' } }));
+  assert.throws(() => cleanPaint({ regions: {}, pattern: { type: 'plaid', color: '#000000' } }));
+  assert.equal(boneRegion('legFL_ankle'), 'feet'); assert.equal(boneRegion('legRR_knee'), 'legs'); assert.equal(boneRegion('wingL2'), 'wings'); assert.equal(boneRegion('jaw'), 'head'); assert.equal(boneRegion('tail2'), 'tail');
+  // a little skinned "animal": a body tube along +z (hips -> chest -> neck -> head) with a tail behind
+  const bones = [{ name: 'hips', pos: [0, 1, 0], parent: -1 }, { name: 'chest', pos: [0, 1, 1], parent: 0 }, { name: 'neck', pos: [0, 1.2, 1.6], parent: 1 }, { name: 'head', pos: [0, 1.4, 2], parent: 2 }, { name: 'tail1', pos: [0, 1, -0.5], parent: 0 }];
+  const pos = [], joints = [], weights = [];
+  for (let z = -1.5; z <= 2.2; z += 0.05) for (let a = 0; a < 24; a++) { const t = a / 24 * Math.PI * 2; pos.push(Math.cos(t) * 0.4, 1 + Math.sin(t) * 0.4, z); const b = z > 1.9 ? 3 : z < -0.4 ? 4 : z > 0.5 ? 1 : 0; joints.push(b, 0, 0, 0); weights.push(1, 0, 0, 0); }
+  const f = paintField({ pos: new Float32Array(pos), joints: new Uint16Array(joints), weights: new Float32Array(weights), bones });
+  for (const r of ['back', 'belly', 'head', 'tail']) assert.ok(f.present.includes(r), r);
+  const NR = REGION_IDS.length, at = (z, up) => { let best = 0, bd = 9; for (let i = 0; i < f.n; i++) { const d = Math.abs(pos[i * 3 + 2] - z) + Math.abs(pos[i * 3 + 1] - (up ? 1.4 : 0.6)) + Math.abs(pos[i * 3]); if (d < bd) { bd = d; best = i; } } return best; };
+  const top = at(0.2, true), under = at(0.2, false);
+  assert.ok(f.w[top * NR + REGION_IDS.indexOf('back')] > 0.9 && f.w[under * NR + REGION_IDS.indexOf('belly')] > 0.9, 'back on top, belly underneath');
+  const none = paintColors(f, { regions: {} }); assert.ok(none.every((v, i) => i % 4 !== 3 || v === 0), 'no paint = the real skin everywhere');
+  const pp = paintColors(f, { regions: { back: '#ff6fb5', belly: '#8e44ff' }, fade: 0 });
+  assert.ok(pp[top * 4] > pp[top * 4 + 2] && pp[under * 4 + 2] > pp[under * 4], 'pink back, purple belly');
+  const soft = fadedShares(f, f.size * 0.08), side = at(0.2, false) ; // the flank between them gets a mix when faded
+  let mixed = 0; for (let i = 0; i < f.n; i++) { const b = soft[i * NR + REGION_IDS.indexOf('back')]; if (b > 0.2 && b < 0.8) mixed++; } assert.ok(mixed > f.n * 0.05, 'fade makes a band where back and belly melt together');
+  // saved on a model through the appearance store, kept by a later part-look save, listed in the game options
+  const GLB = await readFile(join(ROOT, 'models/data/cohen_layers_v1.glb')), sha256 = sha(GLB), id = 'cohen_layers_v1';
+  let r = await call('POST', '/api/appearance', { source: 'library', modelId: id, sourceSha256: sha256, look: { parts: {}, paint: { regions: { back: '#ff6fb5', belly: '#8e44ff' }, fade: 0.6, pattern: { type: 'spots', color: '#ffe23d', size: 0.3 } } } });
+  assert.equal(r.code, 201);
+  r = await call('GET', `/api/appearance?source=library&modelId=${id}`); assert.equal(r.out.look.paint.regions.belly, '#8e44ff'); assert.equal(r.out.look.paint.pattern.type, 'spots');
+  const j = (await readGLB(GLB)).json, body = nodeIx(j, 'body__base');
+  r = await call('POST', '/api/appearance', { source: 'library', modelId: id, sourceSha256: sha256, look: { parts: { [`n${body}.p0`]: { color: '#c08a70' } } } });
+  r = await call('GET', `/api/appearance?source=library&modelId=${id}`); assert.equal(r.out.look.paint.regions.back, '#ff6fb5', 'a part-look save keeps the paint');
+  r = await call('GET', `/api/appearance/options?source=library&modelId=${id}`); assert.ok(r.out.options.some(o => o.paint?.regions?.back === '#ff6fb5'), 'game options carry the paint');
 });
