@@ -272,11 +272,13 @@ async function show(item) {
   } catch (e) { if (request === selectionRequest) $('loading').textContent = e.message; }
 }
 window.addEventListener('mf:show-preview',e=>{
-  const {url,asset}=e.detail||{};
-  if(!url||!asset||!sel||sel.previewBase)return;
-  const expected=sel.key.startsWith('job-')?sel.key.slice(4):sel.key;
+  const {url,asset,who}=e.detail||{};
+  // a second View (another reader's copy) replaces the copy on show instead of being ignored (Edgar 2026-11-29)
+  const base=sel?.previewBase||sel;
+  if(!url||!asset||!base)return;
+  const expected=base.key.startsWith('job-')?base.key.slice(4):base.key;
   if(asset.id!==expected)return;
-  show({...sel,title:sel.title+' · edited copy (after)',glb:url,summary:'Edited copy, not saved yet. Choose Show before to compare, or open Edit with instructions to accept it as a version.',source:'',checks:[],photos:[],wb:false,previewBase:sel});
+  show({...base,title:base.title+' · '+(who?who+'’s ':'')+'edited copy (after)',glb:url,summary:'Edited copy, not saved yet. Choose Show before to compare, or open Edit with instructions to accept it as a version.',source:'',checks:[],photos:[],wb:false,previewBase:base});
 });
 function detailsOpen() { try { return localStorage.getItem('mf.models.detailsOpen') === '1'; } catch { return false; } }
 function renderDetails(it) {

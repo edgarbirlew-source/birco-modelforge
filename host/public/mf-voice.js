@@ -7,6 +7,7 @@
      "next" / "next animal" / "previous" / "go back"           -> the next or previous model in the list
      "open the triceratops" / "show me the black bear"        -> jump straight to that model
      "front view" / "side view" / "rear view" / "top view"     -> turn the camera
+     "eat" / "make it roar" / "play walk" / "stop"              -> play a move the model already has
      "ask Gemini to make the horns longer" / "all three: ..."  -> pick who reads it (Claude, Gemini, OpenAI, all three)
      anything else ("make the tail thinner and paint it brown") -> Edit with instructions, run straight away.
    Edits always make an edited copy first; nothing is saved until Accept. */
@@ -167,6 +168,11 @@
       if (/^(?:go back|back|previous|previous one|previous model|previous animal|last one|the one before)(?: one| model| animal| please)?$/.test(low)) { step(-1); return say('Back: ' + (picker().selectedOptions[0]?.textContent || ''), [], 2500); }
       const v = low.match(/^(?:show (?:me )?(?:the )?|go to (?:the )?|turn to (?:the )?)?(front|side|rear|back|top|three quarter|3 4|corner)(?: view| side)?$/);
       if (v) { const b = document.querySelector(`[data-v="${VIEWS[v[1]]}"]`); if (b) { b.click(); return say((v[1] === 'back' ? 'Rear' : v[1][0].toUpperCase() + v[1].slice(1)) + ' view', [], 2000); } }
+      // moves the model already has: "eat", "make it roar", "play walk", "stop"
+      const mv = low.match(/^(?:(?:make|have|let) (?:it|him|her|them|the \w+) |play (?:the )?|show (?:me )?(?:it |the \w+ )?|start )?(\w+?)(?:ing)?(?: animation| move)?$/);
+      if (mv) { const bar = $('anims'), want = mv[1].replace(/^(stop|freeze|still)$/, 'still');
+        const btn = bar && !bar.hidden ? [...bar.children].find(x => { const n = norm(x.textContent); return n === want || n === want + 'e' || n.replace(/e$/, '') === want || n === want.replace(/(.)\1$/, '$1'); }) : null;
+        if (btn) { btn.click(); return say(btn.textContent === 'Still' ? 'Stopped.' : 'Playing ' + btn.textContent + '.', [], 2500); } }
       if (/^(?:show (?:me )?)?(?:the )?(?:results|copies|edits)$/.test(low)) { window.mfCorrections?.results?.(); return hide(); }
       const open = low.match(/^(?:open|show(?: me)?|go to|load|switch to|pull up|bring up|find|jump to)\s+(.+)$/);
       if (open) {

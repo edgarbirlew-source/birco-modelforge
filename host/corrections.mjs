@@ -5,8 +5,8 @@ import { link, mkdir, readFile, readdir, rename, stat, unlink, writeFile, copyFi
 import { join } from 'node:path';
 import { repairSingleSeam } from './mesh-repair.mjs';
 import { runEdit } from './edit-plan.mjs';
-import { EditError } from './edit-engine.mjs';
-import { understandEdit, READERS, readersAvailable } from './edit-understand.mjs';
+import { EditError, readGLB } from './edit-engine.mjs';
+import { understandEdit, checkEdit, teamOf, READERS, readersAvailable } from './edit-understand.mjs';
 import { rigModel, isRigRequest, wantsFlip } from './rig.mjs'; // "Rig it": skeleton + moves, saved as a new version like any edit
 import { rebuildFrom } from './builds.mjs';
 import { focusOf, fileForBuilder, picturesOf } from './issues.mjs'; // a screenshot attached to the instruction: what its marks circled
@@ -197,7 +197,7 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       typeof b.instructions !== 'string' || typeof b.requestId !== 'string' || !UUID.test(b.requestId)) return json(res, 400, { error: 'Model, revision, description and request ID are required.' });
     if (b.instructions.length > 2400 || !b.instructions.trim()) return json(res, 400, { error: 'Enter correction instructions, up to 2,400 characters.' });
     if (b.baseId != null && (typeof b.baseId !== 'string' || !UUID.test(b.baseId))) return json(res, 400, { error: 'Invalid edited copy.' });
-    if (b.ai != null && b.ai !== 'auto' && !Object.hasOwn(READERS, b.ai)) return json(res, 400, { error: 'Pick Claude, Gemini, OpenAI or Auto to read the instructions.' });
+    if (b.ai != null && b.ai !== 'auto' && b.ai !== 'team' && !Object.hasOwn(READERS, b.ai)) return json(res, 400, { error: 'Pick Team, Claude, Gemini, OpenAI or Auto to read the instructions.' });
     if (b.issueId != null && (typeof b.issueId !== 'string' || !/^\d{8}T\d{6}Z-[a-f0-9]{6}$/.test(b.issueId))) return json(res, 400, { error: 'Invalid screenshot report.' });
   }
   const source = b ? b.source : url.searchParams.get('source') || '';
@@ -235,7 +235,15 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
           const opts = { kind: target.kind, title: model.title, flip: wantsFlip(instructions) };
           r = await rigModel(original, opts);
           if (r.already && opts.flip && model.version) { r = await rigModel(await readFile(target.shippedFile), opts); if (r.changed) r.done.push({ step: 'Rig it', target: 'model', result: 'Started again from the original as built, front and back swapped.' }); } }
-        else r = await runEdit(original, instructions, { seamRepair: repairSingleSeam, focus: aim, understand: a => understandEdit({ ...a, ai: record.ai || 'auto' }), ask: !!record.ai, title: model.title, pictures });
+        else {
+          // team (Edgar 2026-11-29, "one makes it, two check it"): the first connected reader makes the copy, the others check it
+          const team = record.ai === 'team' ? teamOf() : null, maker = team ? team.maker : record.ai;
+          r = await runEdit(original, instructions, { seamRepair: repairSingleSeam, focus: aim, understand: a => understandEdit({ ...a, ai: maker || 'auto' }), ask: !!maker, title: model.title, pictures });
+          if (team?.checkers.length && r.interpreted && !r.interpreted.error) {
+            const doc = await readGLB(original).catch(() => null);
+            if (doc) r.reviews = (await Promise.all(team.checkers.map(ai => checkEdit({ text: instructions, doc, title: model.title, by: r.interpreted.by, done: r.done, notDone: r.notDone, ai })))).filter(Boolean).map(v => ({ ...v, ai: Object.keys(READERS).find(k => READERS[k] === v.by) }));
+          }
+        }
         if (b.issueId) r.screenshot = { issueId: b.issueId, circled: aim ? [...new Set(aim.hits.map(h => h.name).filter(Boolean))] : [], used: !!aim, pictures: pictures.length, readBy: r.interpreted?.pictures ? r.interpreted.by : null }; }
       catch (e) { if (!(e instanceof EditError) && !(e instanceof SyntaxError)) throw e; r = { changed: false, done: [], notDone: [{ step: 'Read the model', text: instructions, reason: String(e.message || 'The model could not be read.').slice(0, 220) }], checks: [] }; }
       // what the app could not do goes to a builder as a problem report, instead of only a refusal
@@ -251,7 +259,7 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
         catch (e) { console.error('builder report:', e.code || e.name, e.message); r.builder = { issueId: null, clauses: forBuilder.length, error: 'Could not file it as a problem report. Use Report a problem to send it.' }; }
       }
       const gatesPassed = r.changed ? r.checks.every(c => c.pass !== false) : false;
-      const report = { done: r.done, notDone: r.notDone, checks: r.checks, size: r.size || null, changedParts: r.changedParts || [], gatesPassed, ...(r.screenshot ? { screenshot: r.screenshot } : {}), ...(r.builder ? { builder: r.builder } : {}), ...(r.build ? { build: r.build } : {}), ...(r.interpreted ? { understood: { by: r.interpreted.by, text: r.interpreted.understood, commands: r.interpreted.used ? r.interpreted.commands : [], ...(r.interpreted.error ? { error: r.interpreted.error } : {}) } } : {}), ...(record.ai ? { reader: READERS[record.ai] } : {}) };
+      const report = { done: r.done, notDone: r.notDone, checks: r.checks, size: r.size || null, changedParts: r.changedParts || [], gatesPassed, ...(r.screenshot ? { screenshot: r.screenshot } : {}), ...(r.builder ? { builder: r.builder } : {}), ...(r.build ? { build: r.build } : {}), ...(r.interpreted ? { understood: { by: r.interpreted.by, text: r.interpreted.understood, commands: r.interpreted.used ? r.interpreted.commands : [], ...(r.interpreted.error ? { error: r.interpreted.error } : {}) } } : {}), ...(record.ai && record.ai !== 'team' ? { reader: READERS[record.ai] } : {}), ...(r.reviews ? { reviews: r.reviews } : {}) };
       const chain = base ? (base.chain || base.instructions) + '\n' + instructions : instructions;
       if (!r.changed) {
         const entry = await addRequest({ ...record, chain, createState: 'isolated', state: 'not_changed', created: new Date().toISOString(), report });

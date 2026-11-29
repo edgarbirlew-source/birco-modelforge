@@ -203,4 +203,49 @@ const SRC = glbOf([['cactus__lod0__plant', box(0)], ['cactus__lod1__plant', box(
   srv.close(); for (const k of ['ANTHROPIC_API_KEY', 'ANTHROPIC_BASE_URL', 'GEMINI_API_KEY', 'MF_GEMINI_BASE_URL', 'MF_OPENAI_BASE_URL']) delete process.env[k];
   console.log('ok picked reader: only that one asked, always asked, a failed reader changes nothing and says why');
 }
+
+// 9. more detail on a rigged animal (2026-11-29): bone weights and face shapes carried to every new point
+{
+  const m = box(0), n = m.P.length / 3;
+  const J = new Uint16Array(n * 4), W = new Float32Array(n * 4), T = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { const up = m.P[i * 3 + 1] > 0.5; J[i * 4] = up ? 1 : 0; W[i * 4] = 1; T[i * 3 + 1] = up ? 0.2 : 0; }
+  const doc0 = await readGLB(glbOf([['body', m]])), j = doc0.json, bins = [];
+  const add = (buf, comp, type, count, target) => { j.bufferViews.push({ buffer: 0, byteLength: buf.length, target }); doc0.views.push(Buffer.from(buf.buffer)); j.accessors.push({ bufferView: j.bufferViews.length - 1, componentType: comp, count, type }); return j.accessors.length - 1; };
+  const prim = j.meshes[0].primitives[0];
+  prim.attributes.JOINTS_0 = add(J, 5123, 'VEC4', n, 34962); prim.attributes.WEIGHTS_0 = add(W, 5126, 'VEC4', n, 34962);
+  const ta = add(T, 5126, 'VEC3', n, 34962); j.accessors[ta].min = [0, 0, 0]; j.accessors[ta].max = [0, 0.2, 0]; prim.targets = [{ POSITION: ta }]; j.meshes[0].weights = [0];
+  j.nodes.push({ name: 'root' }, { name: 'top' }); j.nodes[1].children = [2]; j.scenes[0].nodes.push(1); j.skins = [{ joints: [1, 2] }]; j.nodes[0].skin = 0;
+  const { writeGLB: w } = await import('./edit-engine.mjs'); const RIG = w(doc0);
+  const r = await runEdit(RIG, 'add more detail');
+  assert.ok(r.changed, JSON.stringify(r.notDone)); assert.match(r.done[0].result, /12 → 48/);
+  const out = await readGLB(r.bytes), oj = out.json, op = oj.meshes[0].primitives[0], cnt = oj.accessors[op.attributes.POSITION].count;
+  assert.equal(oj.accessors[op.attributes.JOINTS_0].count, cnt); assert.equal(oj.accessors[op.attributes.JOINTS_0].componentType, 5123);
+  assert.equal(op.targets.length, 1); assert.equal(oj.accessors[op.targets[0].POSITION].count, cnt);
+  // every point's weights add up to one, and points between top and bottom share both bones
+  const wb = out.views[oj.accessors[op.attributes.WEIGHTS_0].bufferView], wts = new Float32Array(wb.buffer.slice(wb.byteOffset, wb.byteOffset + wb.length));
+  for (let i = 0; i < cnt; i++) assert.ok(Math.abs(wts[i * 4] + wts[i * 4 + 1] + wts[i * 4 + 2] + wts[i * 4 + 3] - 1) < 1e-4, 'weights sum to 1');
+  assert.ok(Array.from({ length: cnt }, (_, i) => wts[i * 4]).some(v => Math.abs(v - 0.5) < 1e-4), 'a point between the bones is shared half and half');
+  // other edits on a rigged part are still refused
+  const r2 = await runEdit(RIG, 'make body 10% wider'); assert.equal(r2.changed, false); assert.match(r2.notDone[0].reason, /rigged/);
+  console.log('ok more detail on a rigged model: bone weights and face shapes carried, other reshapes still refused');
+}
+
+// 10. team (one makes it, two check it): the checkers get the words and what was done, text only, and can disagree
+{
+  const srv = http.createServer(async (req, res) => { let b = ''; for await (const c of req) b += c; const body = JSON.parse(b);
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    if (req.url.includes(':generateContent')) { assert.ok(!body.contents[0].parts.some(p => p.inline_data), 'checks send no pictures'); assert.match(body.contents[0].parts[0].text, /Claude did:\n- Change paint: body/); return res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ agrees: true, note: 'Right part.', commands: ['ignored'] }) }] } }] })); }
+    res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ agrees: false, note: 'Too dark.', commands: ['paint body #7a4a24'] }) } }] })); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r)); const base = `http://127.0.0.1:${srv.address().port}`;
+  Object.assign(process.env, { GEMINI_API_KEY: 'g', OPENAI_API_KEY: 'o', MF_GEMINI_BASE_URL: base, MF_OPENAI_BASE_URL: base }); delete process.env.ANTHROPIC_API_KEY;
+  const { checkEdit, teamOf } = await import('./edit-understand.mjs');
+  assert.deepEqual(teamOf(), { maker: 'gemini', checkers: ['openai'] }, 'without Claude, Gemini makes it and OpenAI checks');
+  process.env.ANTHROPIC_API_KEY = 'a'; assert.deepEqual(teamOf(), { maker: 'claude', checkers: ['gemini', 'openai'] }); delete process.env.ANTHROPIC_API_KEY;
+  const doc = await readGLB(SRC), done = [{ step: 'Change paint', target: 'body', result: 'tinted' }];
+  const g = await checkEdit({ text: 'make it brown', doc, by: 'Claude', done, ai: 'gemini' }), o = await checkEdit({ text: 'make it brown', doc, by: 'Claude', done, ai: 'openai' });
+  assert.deepEqual(g, { by: 'Gemini', agrees: true, note: 'Right part.', commands: [] }); assert.deepEqual(o, { by: 'OpenAI', agrees: false, note: 'Too dark.', commands: ['paint body #7a4a24'] });
+  assert.equal(await checkEdit({ text: 'x', doc, by: 'Claude', done, ai: 'claude' }), null, 'no key: no check');
+  srv.close(); for (const k of ['GEMINI_API_KEY', 'OPENAI_API_KEY', 'MF_GEMINI_BASE_URL', 'MF_OPENAI_BASE_URL']) delete process.env[k];
+  console.log('ok team: one reader makes it, the others check what was done and can disagree with their own commands');
+}
 console.log('edit-understand tests passed');

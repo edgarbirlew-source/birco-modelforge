@@ -10,6 +10,18 @@
    Claude first; if it is not set or fails, Gemini, then OpenAI (GEMINI_API_KEY, OPENAI_API_KEY). Each key is sent only
    in its own provider's request header. */
 import { client } from './builds.mjs';
+import { geminiModels } from './release-review.mjs';
+/* Gemini retires model names (2026-11-29: gemini-2.5-flash now answers 404). Try the configured one, and on a 404
+   use the newest pro/flash model the key can see; remember the pick until the server restarts. */
+let geminiPick = null;
+async function geminiCall(body, timeout) {
+  const key = process.env.GEMINI_API_KEY, base = (process.env.MF_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, '');
+  const call = m => fetch(`${base}/v1beta/models/${encodeURIComponent(m)}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(timeout), headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body) });
+  let r = await call(geminiPick || process.env.MF_GEMINI_MODEL || 'gemini-2.5-flash');
+  if (r.status === 404) for (const m of (await geminiModels(base, key).catch(() => [])).slice(0, 4)) { r = await call(m); if (r.status !== 404) { if (r.ok) geminiPick = m; break; } }
+  if (!r.ok) throw Object.assign(new Error('gemini'), { status: r.status });
+  const j = await r.json(); return (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+}
 import { bbox } from './edit-engine.mjs';
 
 const SCHEMA = { type: 'object', additionalProperties: false, required: ['understood', 'commands', 'rebuild_needed', 'rebuild_brief'], properties: {
@@ -74,12 +86,8 @@ async function askClaude(user, pictures) {
 }
 async function askGemini(user, pictures) {
   const key = process.env.GEMINI_API_KEY; if (!key) return null;
-  const base = (process.env.MF_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, ''), model = process.env.MF_GEMINI_MODEL || 'gemini-2.5-flash';
-  const r = await fetch(`${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(90_000), headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [...pictures.map(p => ({ inline_data: { mime_type: p.mime, data: p.data } })), { text: user + '\n\nAnswer with one JSON object with the keys understood, commands, rebuild_needed and rebuild_brief.' }] }],
-      generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }) });
-  if (!r.ok) throw Object.assign(new Error('gemini'), { status: r.status });
-  const j = await r.json(), t = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+  const t = await geminiCall({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [...pictures.map(p => ({ inline_data: { mime_type: p.mime, data: p.data } })), { text: user + '\n\nAnswer with one JSON object with the keys understood, commands, rebuild_needed and rebuild_brief.' }] }],
+    generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }, 90_000);
   return clean(jsonOf(t), 'Gemini');
 }
 async function askOpenAI(user, pictures) {
@@ -123,3 +131,36 @@ export async function understandEdit({ text, doc, title, circled = [], notDone =
   console.log('mf-edit understand fell back to the word reader');
   return null;
 }
+
+/* ---------- one makes it, two check it (Edgar 2026-11-29: "shouldn't they judge each other") ----------
+   After one reader's edit, each of the other readers gets the owner's words, the part list and what was actually done,
+   and says whether it matches. Text only (no pictures), so a check costs a fraction of a reading. A reader that
+   disagrees gives the commands it would run instead, so the owner can make that version with one tap. */
+const CHECK_SCHEMA = { type: 'object', additionalProperties: false, required: ['agrees', 'note', 'commands'], properties: {
+  agrees: { type: 'boolean', description: 'True if what was done is what the owner asked for (right parts, right kind and size of change).' },
+  note: { type: 'string', description: 'One plain sentence for the owner: what is right, or what was missed or misread.' },
+  commands: { type: 'array', items: { type: 'string' }, description: 'If you disagree: the commands you would run instead, exact part names. Empty if you agree.' },
+} };
+const CHECK_SYSTEM = 'You check another assistant\'s work in ModelForge, a 3D model editor. The owner said something; the other assistant turned it into edits that were run. ' +
+  'Say whether what was done matches what the owner asked for: the right parts, the right kind of change, a sensible amount. Small wording differences do not matter. ' +
+  'Agree when it is a reasonable reading. If you disagree, say why in one plain sentence and give the commands you would run instead, using only the listed commands and exact part names.';
+export async function checkEdit({ text, doc, title, by, done = [], notDone = [], ai }) {
+  if (!READERS[ai] || !process.env[KEYS[ai]]) return null;
+  const user = `Model: ${title || 'this model'}\nParts (name: width x height x length, triangles, material):\n${partList(doc, 150)}\n\nCommands the editor understands:\n${COMMANDS.map(s => '- ' + s).join('\n')}\n\n` +
+    `The owner said: "${text}"\n\n${by} did:\n${done.length ? done.map(d => `- ${d.step}: ${d.target}${d.result ? ' (' + String(d.result).slice(0, 160) + ')' : ''}`).join('\n') : '- nothing'}\n` +
+    (notDone.length ? `Not done:\n${notDone.map(d => `- ${d.text}: ${d.reason}`).join('\n')}\n` : '');
+  const out = o => ({ by: READERS[ai], agrees: !!o?.agrees, note: String(o?.note || '').slice(0, 300), commands: o?.agrees ? [] : (Array.isArray(o?.commands) ? o.commands : []).map(s => String(s).replace(/\s+/g, ' ').trim().slice(0, 300)).filter(Boolean).slice(0, 12) });
+  try {
+    if (ai === 'claude') { const c = await client().catch(() => null); if (!c) return null;
+      const r = await c.beta.messages.create({ model: 'claude-opus-5-5', max_tokens: 1500, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: 'low', format: { type: 'json_schema', schema: CHECK_SCHEMA } }, system: CHECK_SYSTEM, messages: [{ role: 'user', content: user }] });
+      return out(JSON.parse(r.content.find(b => b.type === 'text').text)); }
+    if (ai === 'gemini') return out(jsonOf(await geminiCall({ systemInstruction: { parts: [{ text: CHECK_SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: user + '\n\nAnswer with one JSON object with the keys agrees, note and commands.' }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }, 60_000)));
+    const base = (process.env.MF_OPENAI_BASE_URL || 'https://api.openai.com').replace(/\/$/, ''), model = process.env.MF_OPENAI_MODEL || 'gpt-4.1';
+    const r = await fetch(`${base}/v1/chat/completions`, { method: 'POST', signal: AbortSignal.timeout(60_000), headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.OPENAI_API_KEY },
+      body: JSON.stringify({ model, temperature: 0.2, response_format: { type: 'json_schema', json_schema: { name: 'edit_check', strict: true, schema: CHECK_SCHEMA } }, messages: [{ role: 'system', content: CHECK_SYSTEM }, { role: 'user', content: user }] }) });
+    if (!r.ok) throw Object.assign(new Error('openai'), { status: r.status });
+    const j = await r.json(); return out(jsonOf(j.choices?.[0]?.message?.content));
+  } catch (e) { console.log(`mf-edit check: ${ai} unavailable (${String(e?.status || e?.name || 'error').slice(0, 40)})`); return { by: READERS[ai], error: 'did not answer' }; }
+}
+/* the reader that makes the edit in "team" mode: Claude first, else Gemini, else OpenAI; the others check */
+export function teamOf() { const have = Object.keys(READERS).filter(k => process.env[KEYS[k]]); return { maker: have[0] || null, checkers: have.slice(1) }; }

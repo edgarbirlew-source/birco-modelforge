@@ -548,7 +548,7 @@ export async function runEdit(source, text, { seamRepair, focus = null, understa
     const blocked = s.parts.filter(p => protect.has(p));
     const parts = s.parts.filter(p => !protect.has(p) && !p.removed);
     if (!parts.length) { notDone.push({ step: LABEL[s.op], text: s.clause, reason: `You asked me to keep ${blocked.map(p => p.name).join(', ')} unchanged, so I left ${blocked.length > 1 ? 'them' : 'it'} alone.` }); continue; }
-    if (parts.some(p => p.skinned) && !['paint', 'remove'].includes(s.op)) { notDone.push({ step: LABEL[s.op], text: s.clause, reason: 'This part is rigged for animation; reshaping rigged parts in the app is not available yet. Paint changes work.' }); continue; }
+    if (parts.some(p => p.skinned) && !['paint', 'remove', 'detail'].includes(s.op)) { notDone.push({ step: LABEL[s.op], text: s.clause, reason: 'This part is rigged for animation; reshaping rigged parts in the app is not available yet. Colour changes and more detail work.' }); continue; }
     let result = null;
     try {
       const geo = ['chop', 'taper', 'rake_rear', 'rake_front', 'round', 'blend', 'scale', 'move'].includes(s.op);
