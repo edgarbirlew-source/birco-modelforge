@@ -1223,6 +1223,15 @@
    "why": "Replaced by cr2_whitetail_deer on 2026-11-29: Edgar asked for realistic animals like his bison build (the kit-built ones looked cartoonish). Kept for rollback.",
    "glb": "/models/data/cr_whitetail_deer_v1.glb",
    "from": "Models"
+  },
+  {
+   "id": "cr2_pteranodon",
+   "title": "Pteranodon (realistic) v1",
+   "note": "Realistic Pteranodon for the dinosaur and jungle maps, replacing the kit-built pterosaur. 6.5 m wingspan, tall swept-back crest, long toothless beak, sandy skin with a pale throat, folded wings it walks on when grounded. Rigged with its own winged-animal skeleton: Idle and Walk with wings folded, Flap and Glide in the air.",
+   "category": "creatures",
+   "why": "Replaced by cr2_pteranodon_v2 on 2026-11-29: Edgar - \"needs more detail and texture and color\" (one flat beige all over). Kept for rollback.",
+   "glb": "/models/data/cr2_pteranodon.glb",
+   "from": "Models"
   }
  ]
 }
