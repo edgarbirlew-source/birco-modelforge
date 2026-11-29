@@ -112,7 +112,9 @@ export async function reviewModel({ id, title, about, pics }, ask = ASK) {
   const names = ['claude', 'gemini', 'openai'];
   const out = await Promise.all(names.map(n => ask[n](user, pics).catch(e => ({ by: { claude: 'Claude', gemini: 'Gemini', openai: 'OpenAI' }[n], error: String(e?.status || e?.name || 'error').slice(0, 60) }))));
   const answered = out.filter(r => !r.error);
-  return { id, title, at: new Date().toISOString(), reviews: out, all_answered: answered.length === 3, all_ready: answered.length === 3 && answered.every(r => r.verdict === 'ready') };
+  return { id, title, at: new Date().toISOString(), reviews: out, all_answered: answered.length === 3, all_ready: answered.length === 3 && answered.every(r => r.verdict === 'ready'),
+    // Edgar 2026-11-29: a vote. Two of the three reviewers saying ready releases the car.
+    ready_votes: answered.filter(r => r.verdict === 'ready').length, release: answered.filter(r => r.verdict === 'ready').length >= 2 };
 }
 
 async function readBody(req, limit) {
