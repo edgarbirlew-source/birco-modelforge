@@ -30,7 +30,7 @@ button[disabled]{opacity:.5;cursor:default}
 .item{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--bg)}
 .item.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .item img,.item .ph{width:64px;height:64px;border-radius:6px;object-fit:cover;background:var(--view);display:grid;place-items:center;font-size:11px;color:var(--mute)}
-.candidate-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.candidate-actions button{min-height:44px}.candidate-actions button[aria-pressed=true]{border-color:currentColor;font-weight:700}.candidate-actions .note{margin:0;flex-basis:100%}
+.kit-controls label{display:block;margin-top:8px}.kit-controls select{display:block;max-width:100%;min-height:44px}.kit-decision-status{min-height:1.4em;font-weight:700;margin:0;flex-basis:100%}.kit-decision-status.bad{color:var(--bad,#b42318)}.candidate-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.candidate-actions button{min-height:44px}.candidate-actions button[aria-pressed=true]{border-color:currentColor;font-weight:700}.candidate-actions .note{margin:0;flex-basis:100%}
 .item b{display:block;line-height:1.25}.item small{display:block;color:var(--mute);font-size:12px}
 .tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;border:1px solid currentColor;margin-top:2px}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
@@ -58,7 +58,7 @@ details.mfdet .mfdet-body{padding:0 12px 10px;max-height:50vh;overflow:auto}
 </style></head><body>
 <div class="wrap">
 <h1>Models</h1>
-<p class="sub">Tap a model to preview it. Candidate decisions apply to the revision on the card.</p>
+<p class="sub">Open a scene kit and choose an asset to preview or review. Each decision applies to that asset’s exact revision.</p>
 
 <div class="card">
   <div id="view"><span id="badge">Pick a model</span><div id="loading" hidden>Loading…</div></div>
@@ -102,7 +102,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { candidateBadge, candidateItem, saveCandidateDecision } from './candidates.mjs';
+import { candidateBadge, candidateItem, candidateDecisionFeedback, saveCandidateDecision } from './candidates.mjs?v=kit1';
 import { modelRotation } from '/mf-model-rotation.mjs';
 import { PartLooks } from '/mf-parts.js?v=20261129b';
 window.__mfStep = 'imports loaded';
@@ -181,10 +181,54 @@ function playMove(g, name) {
   document.querySelectorAll('#moves button').forEach(b => b.classList.toggle('on', b.dataset.m === name));
 }
 let sel = null, selectionRequest = 0;
+const kitAssets = new Map(), kitLoads = new Map();
+function loadKit(url) {
+  if (!kitLoads.has(url)) kitLoads.set(url, loadModel(url).catch(error => { kitLoads.delete(url); throw error; }));
+  return kitLoads.get(url);
+}
+function kitItem(kit, assets) {
+  const members = kit.memberIds.map(id => assets.find(asset => asset.id === id)).filter(Boolean);
+  if (members.length < 2) return null;
+  const item = { ...kit, key: 'kit-' + kit.id, members, sub: members.length + ' selectable assets', tag: 'Scene kit', tagCls: 'ok' };
+  members.forEach(member => { member.kit = item; member.levelId = member.levels[0].id; kitAssets.set(member.key, member); });
+  return item;
+}
+function isolateKitMember(g, item) {
+  const level = item.levels.find(level => level.id === item.levelId);
+  let entry;
+  g.scene.traverse(node => {
+    if (node.userData?.modelForgeMember?.assetId === item.id && node.userData.modelForgeMember.revision === item.revision) {
+      entry = node.children.find(child => child.userData?.modelForgeLOD?.id === level.id && child.userData?.modelForgeLOD?.sourceSha256 === level.sha256);
+    }
+  });
+  if (!entry) throw new Error('This asset revision is not in the kit. Reload Models.');
+  const member = entry.clone(true);
+  member.position.set(0, 0, 0);
+  const b = boxOf(member), c = b.getCenter(new THREE.Vector3());
+  const holder = new THREE.Group();
+  holder.position.y = c.y - b.min.y;
+  member.position.copy(c).negate();
+  holder.add(member);
+  return { ...g, scene: member, holder, animations: [], sourceSHA: level.sha256 };
+}
+function decisionUI(item) {
+  if (sel !== item) return;
+  const status = $('member-decision-status');
+  if (!status) return;
+  const view = candidateDecisionFeedback(item);
+  status.textContent = view.text;
+  status.className = 'kit-decision-status ' + view.tone;
+  $('details').querySelectorAll('[data-member-decision]').forEach(button => {
+    button.disabled = !!item.saving;
+    button.setAttribute('aria-pressed', String(button.dataset.memberDecision === item.decision?.decision));
+  });
+}
 async function show(item) {
+  if (item.members) item = item.selected || item.members[0];
+  if (item.kit) item.kit.selected = item;
   const request = ++selectionRequest;
-  const glb = item.glb;
-  const revisionHash = item.candidate ? item.levels.find(level => level.glb === glb).sha256 : null;
+  const glb = item.kit?.glb || item.glb;
+  const revisionHash = item.candidate ? item.levels.find(level => item.kit ? level.id === item.levelId : level.glb === glb).sha256 : null;
   const src = !ARCHIVE && !item.candidate && !item.previewBase && glb ? (item.key.startsWith('job-') ? 'generated' : 'library') : null;
   window.mfCorrections?.set(null);
   const original = item.previewBase || item;
@@ -193,7 +237,7 @@ async function show(item) {
     history.replaceState(null,'',url);
     window.mfSetAssetNavigation?.(original.glb ? original.key : '');
   }
-  sel = item; document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === item.key));
+  sel = item; document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === (item.kit?.key || item.key)));
   $('badge').textContent = item.title; renderDetails(item);
   if(item.previewBase){
     const back=document.createElement('button');back.type='button';back.textContent='Show before';back.onclick=()=>show(item.previewBase);
@@ -207,7 +251,8 @@ async function show(item) {
   if (!glb) { $('loading').hidden = true; return; }
   $('loading').hidden = false; $('loading').textContent = 'Loading ' + item.title + '…';
   try {
-    const g = await loadModel(glb); if (request !== selectionRequest || sel !== item) return;
+    let g = await (item.kit ? loadKit(glb) : loadModel(glb)); if (request !== selectionRequest || sel !== item) return;
+    if (item.kit) g = isolateKitMember(g, item);
     if (item.candidate && g.sourceSHA !== revisionHash) throw new Error('The export does not match this candidate revision. Reload Models.');
     if (shown) scene.remove(shown); shown = g.holder; scene.add(shown);
     mixer = g.animations.length ? new THREE.AnimationMixer(g.scene) : null; action = null;
@@ -241,16 +286,28 @@ function renderDetails(it) {
     (checks ? `<b>Checks</b><ul class="checks">${checks}</ul>` : '') +
     (it.photos?.length ? `<div class="pics">${it.photos.map(p => `<img alt="" src="${esc(p)}">`).join('')}</div>` : '');
   const what = [it.summary || it.source ? 'notes' : '', nChecks ? `${nChecks} check${nChecks === 1 ? '' : 's'}${nFail ? `, ${nFail} failed` : ''}` : '', it.photos?.length ? 'photos' : ''].filter(Boolean).join(' · ');
-  $('details').innerHTML = `<h2 style="margin-top:12px">${esc(it.title)}</h2>` +
-    (inner ? `<details class="mfdet" id="mfdet"${detailsOpen() ? ' open' : ''}><summary>Details <small>${esc(what)}</small></summary><div class="mfdet-body">${inner}</div></details>` : '') +
-    (it.candidate && it.levels.length > 1 ? `<label>Detail level <select id="candidate-lod">${it.levels.map(level => `<option value="${esc(level.id)}"${level.glb === it.glb ? ' selected' : ''}>LOD ${esc(level.id.slice(3))}</option>`).join('')}</select></label>` : '') +
-    (it.glb || it.rmKey ? `<div class="row">${it.glb ? `${it.wb && it.category === 'vehicles' ? `<a href="/workbench/gt40.html?model=lib:${encodeURIComponent(it.key)}"><button>Paint, lights and views</button></a>` : ''}${it.wb ? `<a href="/workbench/?model=lib:${encodeURIComponent(it.key)}"><button>Open in Workbench</button></a>` : ''}<a href="${esc(it.glb)}" download="${esc(it.candidate ? it.id + '-' + it.version + '-' + it.levels.find(level => level.glb === it.glb).id : it.key)}.glb"><button>Download GLB</button></a>` : ''}${it.rmKey && !it.previewBase ? (it.deleted ? '<button type="button" class="primary" id="restorebtn">Restore</button>' : '<button type="button" class="mf-rm-btn" id="delbtn">Delete</button>') : ''}</div>` : '') +
+  const kitControls = it.kit ? '<div class="kit-controls"><label>Asset in kit <select id="kit-member">' +
+    it.kit.members.map(member => '<option value="' + esc(member.id) + '"' + (member === it ? ' selected' : '') + '>' + esc(member.title) + '</option>').join('') + '</select></label></div>' : '';
+  const voteControls = it.candidate ? '<div class="candidate-actions"><button type="button" data-member-decision="approve" class="ok">Approve</button><button type="button" data-member-decision="deny" class="bad">Deny</button><p id="member-decision-status" class="kit-decision-status" role="status" aria-live="polite"></p></div>' : '';
+  $('details').innerHTML = kitControls + `<h2 style="margin-top:12px">${esc(it.title)}</h2>` +
+    voteControls + (inner ? `<details class="mfdet" id="mfdet"${detailsOpen() ? ' open' : ''}><summary>Details <small>${esc(what)}</small></summary><div class="mfdet-body">${inner}</div></details>` : '') +
+    (it.candidate && it.levels.length > 1 ? `<label>Detail level <select id="candidate-lod">${it.levels.map(level => `<option value="${esc(level.id)}"${(it.kit ? level.id === it.levelId : level.glb === it.glb) ? ' selected' : ''}>LOD ${esc(level.id.slice(3))}</option>`).join('')}</select></label>` : '') +
+    (it.glb || it.rmKey ? `<div class="row">${it.glb ? `${it.wb && it.category === 'vehicles' ? `<a href="/workbench/gt40.html?model=lib:${encodeURIComponent(it.key)}"><button>Paint, lights and views</button></a>` : ''}${it.wb ? `<a href="/workbench/?model=lib:${encodeURIComponent(it.key)}"><button>Open in Workbench</button></a>` : ''}<a href="${esc(it.kit?.glb || it.glb)}" download="${esc(it.kit?.id || (it.candidate ? it.id + '-' + it.version + '-' + it.levels.find(level => level.glb === it.glb).id : it.key))}.glb"><button>${it.kit ? 'Download kit GLB' : 'Download GLB'}</button></a>` : ''}${it.rmKey && !it.previewBase ? (it.deleted ? '<button type="button" class="primary" id="restorebtn">Restore</button>' : '<button type="button" class="mf-rm-btn" id="delbtn">Delete</button>') : ''}</div>` : '') +
     (it.deleted ? `<p class="note">Deleted ${esc(new Date(it.deleted.at).toLocaleString())}. Restore puts it back where it was.</p>` : '');
   const levelPicker = $('candidate-lod');
   if (levelPicker) levelPicker.onchange = () => {
     const level = it.levels.find(level => level.id === levelPicker.value);
-    if (level) { it.glb = level.glb; show(it); }
+    if (level) { if (it.kit) it.levelId = level.id; else it.glb = level.glb; show(it); }
   };
+  const memberPicker = $('kit-member');
+  if (memberPicker) memberPicker.onchange = () => {
+    const member = it.kit.members.find(candidate => candidate.id === memberPicker.value);
+    if (member) show(member);
+  };
+  $('details').querySelectorAll('[data-member-decision]').forEach(button => {
+    button.onclick = () => decide(it, button.dataset.memberDecision);
+  });
+  decisionUI(it);
   const det = $('mfdet'); if (det) det.addEventListener('toggle', () => { try { localStorage.setItem('mf.models.detailsOpen', det.open ? '1' : '0'); } catch {} });
   const del = $('delbtn'); if (del) del.onclick = () => deleteItem(it);
   const res = $('restorebtn'); if (res) res.onclick = () => restoreItem(it, res);
@@ -283,7 +340,7 @@ function renderDeleted() {
   card.hidden = false;
   $('dellist').innerHTML = DELETED.length ? DELETED.map(itemHtml).join('') : '<span class="note">Nothing deleted. The Delete button is under each model on the Models page.</span>';
   bindList($('dellist'), DELETED);
-  if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === sel.key));
+  if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === (sel.kit?.key || sel.key)));
 }
 
 // ---------- lists ----------
@@ -304,10 +361,11 @@ async function decide(it, decision) {
   if (it.saving) return;
   it.saving = true;
   it.voteError = '';
-  renderCats();
+  decisionUI(it);
+  if (!it.kit) renderCats();
   try { it.decision = await saveCandidateDecision(it, decision); }
   catch (error) { it.voteError = error.message; }
-  finally { it.saving = false; renderCats(); }
+  finally { it.saving = false; decisionUI(it); if (!it.kit) renderCats(); }
 }
 function bindList(el, items) {
   el.onclick = event => {
@@ -315,10 +373,10 @@ function bindList(el, items) {
     const it = items.find(item => item.key === key);
     if (!it) return;
     const decision = event.target.closest('[data-decision]')?.dataset.decision;
-    if (decision) { decide(it, decision); return; }
+    if (decision) { if (sel !== it) show(it); decide(it, decision); return; }
     if (event.target.closest('[data-del]')) { deleteItem(it); return; }
     show(it);
-    if (event.target.closest('[data-preview]')) $('view').scrollIntoView({ block: 'center' });
+    if (it.members || event.target.closest('[data-preview]')) $('view').scrollIntoView({ block: 'center' });
   };
 }
 const STATUS = { queued: ['Waiting for the builder', 'warn'], building: ['Building', 'warn'], starting: ['Starting', 'warn'], processing: ['Making the model', 'warn'], succeeded: ['Ready', 'ok'], failed: ['Failed, not usable', 'bad'], canceled: ['Canceled', 'bad'] };
@@ -344,7 +402,7 @@ function renderCats() {
   $('lib').innerHTML = list.length ? list.map(itemHtml).join('') : `<span class="note">${ARCHIVE ? 'Nothing archived here.' : 'Nothing in this category yet. Build one on the Uploads screen.'}</span>`;
   bindList($('lib'), list);
   if (!ARCHIVE) { const jobs = JOBS.filter(x => catOf(x) === curCat); $('made').innerHTML = jobs.length ? jobs.map(itemHtml).join('') : `<span class="note">${JOBS.length ? 'Nothing made in this category yet.' : 'Nothing yet. Build one on the Uploads screen.'}</span>`; bindList($('made'), jobs); }
-  if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === sel.key));
+  if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === (sel.kit?.key || sel.key)));
 }
 $('cats').onclick = e => { const c = e.target.closest('button')?.dataset.c; if (!c) return; curCat = c; renderCats(); };
 async function loadLib() {
@@ -368,13 +426,15 @@ async function loadLib() {
   if (!ARCHIVE) {
     try {
       const staged = await getJSON('/api/model-candidates');
-      LIB.unshift(...staged.candidates.map(candidateItem));
+      const assets = staged.candidates.map(candidateItem);
+      const sceneKits = (staged.kits || []).map(kit => kitItem(kit, assets)).filter(Boolean);
+      LIB.unshift(...sceneKits, ...assets.filter(asset => !asset.kit));
     } catch {
       $('candidate-error').hidden = false;
       $('candidate-error').textContent = 'Candidate review is unavailable. Reload Models to try again.';
     }
   }
-  const want = new URLSearchParams(location.search).get('m'), first = !ARCHIVE && want?.startsWith('job-') ? null : (LIB.find(x => x.key === want) || LIB[0]);
+  const want = new URLSearchParams(location.search).get('m'), first = !ARCHIVE && want?.startsWith('job-') ? null : (kitAssets.get(want) || LIB.find(x => x.key === want) || LIB.find(x => !x.members) || LIB[0]);
   if (first) curCat = catOf(first);
   renderCats(); if (first) show(first);
 }
