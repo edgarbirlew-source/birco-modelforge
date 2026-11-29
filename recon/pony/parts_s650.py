@@ -230,14 +230,16 @@ def build(B):
     # mf11: both cars carry a raised wing (GTD sheet for the GT; the red sheet's widebody wears a big wing on swan necks too)
     if True:
         bm = bmesh.new()
-        span = 0.86 if gt else 0.84; uw = 4.62 if gt else 4.66; zw = 1.31 if gt else 1.30      # mf11: GTD wing sits further forward and lower (side photo)
+        span = 0.86 if gt else 0.84; uw = 4.50 if gt else 4.66; zw = 1.24 if gt else 1.30      # mf19 (release review, GTD sheet): GT wing over the deck, not behind the tail
         sec = [(-0.17, 0.0), (-0.1, 0.03), (0.05, 0.03), (0.17, -0.005), (0.16, -0.02), (0.0, -0.01), (-0.16, -0.012)]
         sweep(bm, [V(uw, y, zw + 0.02 * (abs(y) / span) ** 2) for y in np.linspace(span, -span, 17)], sec, 0, up=Vector((0, 0, 1)))
         for sx in (1, -1):
-            box(bm, V(uw, sx * (span + 0.006), zw - 0.01), (0.005, 0.17, 0.06), 0)           # end plates
+            box(bm, V(uw, sx * (span + 0.006), zw - 0.01), (0.004, 0.15, 0.05) if gt else (0.005, 0.17, 0.06), 0)           # end plates (mf19: GT thinner)
             for yy in (0.36,):
-                d = C.surf((4.45, sx * yy, 1.6), (0, 0, -1)); zb = d[2] if d is not None else 1.04
-                path = [V(4.42, sx * yy, zb), V(4.5, sx * yy, zb + 0.18), V(uw - 0.08, sx * yy, zw + 0.11), V(uw + 0.02, sx * yy, zw + 0.03)]
+                ub = uw - 0.10 if gt else 4.42
+                d = C.surf((ub + 0.03, sx * yy, 1.6), (0, 0, -1)); zb = d[2] if d is not None else 1.04
+                path = ([V(ub, sx * yy, zb - 0.01), V(ub + 0.03, sx * yy, zb + 0.08), V(uw - 0.05, sx * yy, zw + 0.06), V(uw + 0.02, sx * yy, zw + 0.03)] if gt else
+                        [V(4.42, sx * yy, zb), V(4.5, sx * yy, zb + 0.18), V(uw - 0.08, sx * yy, zw + 0.11), V(uw + 0.02, sx * yy, zw + 0.03)])
                 sweep(bm, path, [(-0.006, -0.05), (0.006, -0.05), (0.006, 0.05), (-0.006, 0.05)], 0, up=Vector((1, 0, 0)))
         obj('rear_wing', bm, ['carbon_gloss'], sharp=50)
     if gt:

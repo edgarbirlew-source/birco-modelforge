@@ -48,7 +48,7 @@ def keys(gt=False):
         # mf12 (GTD sheet): the GT's upper grille is a slim band between the lamps and its lower intake is the big opening
         dict(name='grille', at='nose', poly=([(-0.53, 0.525), (0.53, 0.525), (0.605, 0.605), (0.555, 0.645), (-0.555, 0.645), (-0.605, 0.605)] if gt else
                                              [(-0.50, 0.445), (0.50, 0.445), (0.605, 0.605), (0.555, 0.645), (-0.555, 0.645), (-0.605, 0.605)]), depth=0.10, r=0.012, k=0.012, mat='grille_mesh'),
-        dict(name='lamp', at='nose', poly=[(0.52, 0.615), (0.86, 0.638), (0.915, 0.742), (0.89, 0.768), (0.55, 0.708)], depth=0.06, r=0.006, k=0.012, mat='trim_black_gloss'),   # mf12: taller swept unit (sheets)
+        dict(name='lamp', at='nose', poly=([(0.52, 0.615), (0.825, 0.636), (0.872, 0.734), (0.848, 0.760), (0.55, 0.708)] if gt else [(0.52, 0.615), (0.86, 0.638), (0.915, 0.742), (0.89, 0.768), (0.55, 0.708)]), depth=0.06, r=0.006, k=0.012, mat='trim_black_gloss'),   # mf12: taller swept unit (sheets)
         dict(name='intake', at='nose', poly=([(-0.46, 0.255), (0.46, 0.255), (0.53, 0.455), (-0.53, 0.455)] if gt else
                                               [(-0.44, 0.255), (0.44, 0.255), (0.50, 0.372), (-0.50, 0.372)]), depth=0.09, r=0.012, k=0.012, mat='grille_mesh'),
         # mf12 (red sheet): the widebody's panel between the lamps is body colour; only the lamp housings are black
@@ -62,6 +62,8 @@ def keys(gt=False):
         dict(name='side_intake', at='nose', poly=[(0.585, 0.272), (0.745, 0.296), (0.775, 0.452), (0.645, 0.44)], depth=0.08, r=0.012, k=0.012, mat='grille_mesh'),
     ]
     LAMP = [(0.565 + 0.039 * k, 0.698 + 0.0068 * k) for k in range(9)]      # mf12: DRL runs along the lamp's top edge
+    if gt:     # mf19 (release review: lumpy fender corners over the lamps): the GT lamp ends inboard of the rounded nose corner
+        LAMP = [(0.565 + 0.035 * k, 0.698 + 0.0061 * k) for k in range(9)]
     K['LAMP'] = LAMP
     if gt:
         rec += [((0.80, 0.28, 0.92), (0.2, 0.11, 0.035), 0.03, 0.01),                 # twin hood vents
