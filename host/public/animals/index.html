@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Animal library · ModelForge</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#0F2437"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ModelForge">
+<style>
+:root{--bg:var(--mf-bg,#e9edf2);--panel:var(--mf-surface,#fff);--ink:var(--mf-ink,#0f1d2e);--mute:var(--mf-muted,#566579);--line:var(--mf-line,#d3dae4);--accent:var(--mf-accent,#e8590c);--view:#e3eaf3;--ok:#1d7a4c;--bad:#c42b2b;--warn:#a15c00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--mf-bg,#0a131e);--panel:var(--mf-surface,#111d2b);--ink:var(--mf-ink,#e3eaf3);--mute:var(--mf-muted,#93a3b8);--line:var(--mf-line,#253850);--accent:var(--mf-accent,#ff7a2e);--view:#172638;--ok:#4cc38a;--bad:#ff6b6b;--warn:#f0b35a}}
+:root[data-theme="dark"]{--bg:var(--mf-bg,#0a131e);--panel:var(--mf-surface,#111d2b);--ink:var(--mf-ink,#e3eaf3);--mute:var(--mf-muted,#93a3b8);--line:var(--mf-line,#253850);--accent:var(--mf-accent,#ff7a2e);--view:#172638;--ok:#4cc38a;--bad:#ff6b6b;--warn:#f0b35a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+[hidden]{display:none!important}
+.wrap{max-width:1280px;margin:0 auto;padding:12px max(12px,env(safe-area-inset-left,0px)) 40px}
+h1{font-size:24px;margin:2px 0 0}h2{font-size:19px;margin:0}h3{font-size:16px;margin:10px 0 4px}
+.sub,.note{color:var(--mute)}.sub{margin:0 0 10px;font-size:14px}.note{font-size:13px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:12px}
+button,select{font:inherit;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 11px;cursor:pointer}
+button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button[disabled]{opacity:.5;cursor:default}
+input[type=search],textarea{width:100%;font:inherit;padding:9px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:84px;margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+/* desktop: viewer on the right stays in view while the list scrolls; phone: viewer first, list under it */
+@media (min-width:1000px){.grid2{grid-template-columns:minmax(330px,1fr) minmax(480px,1.35fr);align-items:start}#viewcol{position:sticky;top:64px;order:2}#listcol{order:1}}
+/* viewer */
+#view{position:relative;height:min(56vh,560px);min-height:280px;border-radius:6px;overflow:hidden;background:var(--view);touch-action:none}
+#view canvas{display:block;width:100%;height:100%}
+#badge{position:absolute;left:8px;top:8px;right:96px;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:6px;font-size:13px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:max-content;max-width:calc(100% - 104px)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none;text-align:center;padding:20px}
+#view:has(.mf-bar) .vbtns{display:none}
+.vbtns{position:absolute;right:8px;top:8px;display:flex;gap:6px}
+.vbtns button{background:rgba(0,0,0,.55);color:#fff;border-color:transparent;padding:4px 9px;min-height:36px}
+#pick{position:absolute;left:8px;bottom:8px;background:var(--accent);color:#fff;padding:4px 9px;border-radius:6px;font-size:13px;font-weight:600;pointer-events:none}
+/* tool tabs under the viewer: one panel open at a time, so nothing long sits between the list and the 3D view */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+@media (min-width:520px){.tabs{grid-template-columns:repeat(8,1fr)}}
+.tabs button{padding:6px 2px;font-size:13px;min-height:42px}
+.pane{margin-top:8px;border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--bg)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;margin:0}
+.seg button+button{border-left:1px solid var(--line)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px;margin:0}.kv dt{color:var(--mute)}.kv dd{margin:0}
+.tex{display:flex;flex-wrap:wrap;gap:8px}.tex figure{margin:0;width:112px;font-size:12px;color:var(--mute);cursor:pointer}
+.tex canvas{width:112px;height:112px;border-radius:6px;border:1px solid var(--line);display:block;background:#888}
+ul.flat{list-style:none;margin:0;padding:0}ul.flat li{padding:6px 0;border-top:1px solid var(--line);font-size:14px}ul.flat li:first-child{border-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:5px 10px;font-size:13px;min-height:36px}
+label.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-top:8px}
+/* list */
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.filters select{width:100%}
+.count{font-size:13px;color:var(--mute);margin:8px 0 6px}
+.list{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.item{border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;overflow:hidden;text-align:left;padding:0;display:block;width:100%}
+.item.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.item .th{aspect-ratio:4/3;background:var(--view);display:grid;place-items:center;color:var(--mute);font:600 22px "Barlow Condensed",system-ui,sans-serif;overflow:hidden}
+.item .th img{width:100%;height:100%;object-fit:cover;display:block}
+.item .tx{padding:6px 8px 8px}.item b{display:block;line-height:1.2;font-size:14px}.item small{display:block;color:var(--mute);font-size:12px;line-height:1.3}
+.item.planned{opacity:.8}
+.item.planned .th{display:none}
+.item.planned .tx{padding:8px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:4px;border:1px solid currentColor;margin-top:3px}
+.grp{grid-column:1/-1;font:600 15px "Barlow Condensed",system-ui,sans-serif;margin:8px 0 0;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+dialog{border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:min(94vw,900px);padding:12px}
+dialog img,dialog canvas{max-width:100%;max-height:75vh;display:block;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+</style></head><body>
+<div class="wrap">
+<h1>Animal library</h1>
+<p class="sub">Every animal, built and planned. Pick one to see it in 3D.</p>
+
+<div class="grid2">
+<section id="viewcol" class="card" aria-label="Viewer">
+  <div id="view" data-feature="preview3d"><span id="badge">Pick an animal</span>
+    <div class="vbtns"><button type="button" id="resetv" data-feature="zoom_pan" title="Reset the view" aria-label="Reset the view">⟲</button><button type="button" id="spin" data-feature="rotate360" class="on" title="Turn by itself" aria-label="Turn by itself">↻</button></div>
+    <div id="loading">Pick an animal from the list.</div><span id="pick" hidden></span></div>
+  <div class="row" style="justify-content:space-between;margin-top:8px"><h2 id="aname">No animal picked</h2>
+    <div class="seg" role="group" aria-label="Realistic or stylized" data-feature="style_select"><button type="button" data-style="real" class="on">Realistic</button><button type="button" data-style="toon">Stylized</button></div></div>
+  <p class="note" id="aline" style="margin:2px 0 0"></p>
+  <div class="tabs" role="tablist" id="tabs">
+    <button type="button" data-t="moves" class="on">Moves</button><button type="button" data-t="faces">Faces</button><button type="button" data-t="look">Look</button><button type="button" data-t="tex">Textures</button>
+    <button type="button" data-t="stats">Stats</button><button type="button" data-t="export">Export</button><button type="button" data-t="vers">Versions</button><button type="button" data-t="fix">Fix it</button></div>
+  <div class="pane" data-p="moves">
+    <div class="chips" id="clips" data-feature="animation_select"><span class="note">Pick an animal first.</span></div>
+    <div class="row"><button type="button" id="playb">Pause</button><div class="seg" data-feature="anim_loop"><button type="button" data-loop="1" class="on">Loop</button><button type="button" data-loop="0">Once</button></div></div>
+    <label class="note" style="display:block;margin-top:8px">Speed <b id="spdv">1.0×</b><input type="range" id="spd" data-feature="anim_speed" min="0.1" max="2" step="0.05" value="1"></label>
+    <label class="note" style="display:block">Time <b id="timev">0.0 s</b><input type="range" id="time" min="0" max="1" step="0.001" value="0"></label>
+  </div>
+  <div class="pane" data-p="faces" hidden>
+    <div id="faces" data-feature="expression_select"></div>
+  </div>
+  <div class="pane" data-p="look" hidden>
+    <b>Show</b><div class="chips" id="modes" style="margin-top:4px"><button type="button" data-mode="normal" class="on">Normal</button><button type="button" data-mode="clay">Clay (shape only)</button><button type="button" data-mode="texture">Texture only</button></div>
+    <div class="chips" style="margin-top:6px"><button type="button" id="wire" data-feature="wireframe">Wireframe</button><button type="button" id="skel" data-feature="skeleton">Skeleton</button><button type="button" id="gridb" class="on">Ground grid</button></div>
+    <b style="display:block;margin-top:10px">Lighting</b><div class="chips" id="lights" data-feature="lighting_bg" style="margin-top:4px"><button type="button" data-l="studio" class="on">Studio</button><button type="button" data-l="day">Daylight</button><button type="button" data-l="overcast">Overcast</button><button type="button" data-l="sunset">Sunset</button><button type="button" data-l="night">Night</button></div>
+    <label class="note" style="display:block;margin-top:6px">Brightness <input type="range" id="expo" min="0.3" max="2.2" step="0.05" value="1"></label>
+    <b style="display:block;margin-top:6px">Background</b><div class="chips" id="bgs" style="margin-top:4px"><button type="button" data-bg="auto" class="on">Page</button><button type="button" data-bg="#ffffff">White</button><button type="button" data-bg="#7f8790">Grey</button><button type="button" data-bg="#0b0f14">Black</button><button type="button" data-bg="#9fc6e8">Sky</button><button type="button" data-bg="#00b140">Green screen</button></div>
+    <p class="note" id="stylenote" style="margin:8px 0 0"></p>
+  </div>
+  <div class="pane" data-p="tex" hidden><div id="texs" data-feature="texture_preview" class="tex"><span class="note">Pick an animal first.</span></div></div>
+  <div class="pane" data-p="stats" hidden><dl class="kv" id="stats"><dt>Animal</dt><dd>none picked</dd><dt>Triangles</dt><dd data-feature="poly_count">–</dd><dt>Textures</dt><dd data-feature="texture_res">–</dd><dt>Rig</dt><dd data-feature="rig_status">–</dd><dt>Moves</dt><dd data-feature="anim_count">–</dd><dt>Checks</dt><dd data-feature="qc_status">–</dd></dl></div>
+  <div class="pane" data-p="export" hidden><div id="exports" data-feature="export"><span class="note">Pick an animal first.</span></div></div>
+  <div class="pane" data-p="vers" hidden><ul class="flat" id="vers" data-feature="version_history"><li class="note">Pick an animal first.</li></ul></div>
+  <div class="pane" data-p="fix" data-feature="correction" hidden>
+    <p class="note" style="margin:0 0 6px">Say what is wrong and ModelForge fixes only that part. A picture of the view goes with it.</p>
+    <b>Which part?</b> <span class="note">Tap the animal, or pick one here.</span>
+    <div class="chips" id="parts" style="margin-top:6px"></div>
+    <textarea id="fixnote" maxlength="3000" placeholder="For example: the ears are too round, make them pointed like a real wolf's"></textarea>
+    <label class="chk"><input type="checkbox" id="onlypart" checked> <span>Only change this part. Keep everything else exactly as it is.</span></label>
+    <div class="row"><button type="button" class="primary" id="sendfix">Send the fix request</button><span class="note" id="fixmsg"></span></div>
+    <h3>Fix requests for this animal</h3><ul class="flat" id="fixes"><li class="note">None yet.</li></ul>
+  </div>
+</section>
+
+<section id="listcol" class="card" aria-label="Animals">
+  <input type="search" id="q" data-feature="search" placeholder="Search animals, species or groups" aria-label="Search animals" autocomplete="off">
+  <div class="filters">
+    <select id="fgroup" data-feature="category_filter" aria-label="Group"><option value="">All groups</option></select>
+    <select id="fstatus" aria-label="Status"><option value="">Built and planned</option><option value="built">Built (has a 3D model)</option><option value="planned">Planned only</option><option value="approved">Look approved</option><option value="waiting">Waiting for review</option></select>
+    <select id="frig" data-feature="species_filter" aria-label="Body type"><option value="">All body types</option></select>
+    <select id="fsort" aria-label="Sort"><option value="group">By group</option><option value="name">A to Z</option><option value="built">Built first</option></select>
+  </div>
+  <p class="count" id="count">Loading…</p>
+  <div class="list" id="list" data-feature="thumbnails"></div>
+  <p class="note" id="srcnote" style="margin-top:10px"></p>
+</section>
+</div>
+</div>
+<dialog id="dlg"><div id="dlgin"></div><div class="row" style="justify-content:flex-end"><button type="button" id="dlgx">Close</button></div></dialog>
+
+<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261123" defer></script><script src="/mf-shell.js?v=20261129" defer></script>
+<script>/* report page errors to the server log and on screen, so a phone-only failure is never silent */(function () {
+  var n = 0; function rep(m) { m = String(m).slice(0, 500); var l = document.getElementById('count');
+    if (l && !window.__mfAnimalsReady) l.innerHTML = '<span class="bad">The page hit a problem: ' + m.replace(/[&<>"']/g, '') + '. It was reported, and a reload may fix it.</span>';
+    if (n++ > 4) return; try { fetch('/api/client-log', { method: 'POST', keepalive: true, headers: { 'X-MF': '1', 'Content-Type': 'text/plain' }, body: JSON.stringify({ page: location.pathname + location.search, msg: m, step: window.__mfStep || '', ua: navigator.userAgent }) }); } catch (e) {} }
+  addEventListener('error', function (e) { var t = e.target; if (e.message) rep(e.message + ' @ ' + (e.filename || '') + ':' + (e.lineno || '')); else if (t && t.tagName === 'SCRIPT') rep('could not load ' + (t.src || 'a page script')); }, true);
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; rep('rejection: ' + (r && (r.message || r) || 'unknown')); });
+})();</script>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="module" src="./animals.mjs?v=20261129a"></script>
+</body></html>
