@@ -1,0 +1,97 @@
+{
+ "id": "ccc_widebody",
+ "title": "Widebody Pony",
+ "at": "2026-11-29T06:11:00.410Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A red widebody muscle-car coupe with a raised swan-neck wing, hood scoop, honeycomb grille and tri-bar tail lamps that reads clearly as the intended Widebody Pony, but the tail end is noticeably rougher than the front and sides.",
+   "problems": [
+    {
+     "part": "Tail lamp clusters",
+     "problem": "In the straight rear view both tail lamp housings sit on the rounded rear corners like stuck-on blocks. Their black outlines cross over the body silhouette edge instead of being recessed into the panel, so they look like they poke out of the corners.",
+     "severity": "major"
+    },
+    {
+     "part": "Tail panel / rear corners",
+     "problem": "The rear panel and lower rear corners show wavy, lumpy reflections, most visibly at lower left around the bumper and on the right corner beside the lamp. This is not the smooth surface the polish pass describes.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear diffuser / exhaust",
+     "problem": "The black diffuser reads as a separate box hung under the bumper. The quad tips sit at its outer ends, partly outside the bumper line rather than integrated into it.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing",
+     "problem": "In the top and side views the wing blade and endplates overhang behind the tail. The single thin uprights look spindly against the chunky body. The uprights are also red-brown rather than matching the black blade or the body paint.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hood scoop",
+     "problem": "The front lip of the scoop is a flat orange-red strip that reads as a separate sliver sitting in front of the scoop rather than part of it.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side profile tail",
+     "problem": "From the side, the rear overhang looks tall and boxy, with a dark square block at the tail end. It is less resolved than the sculpted front.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear glass / cabin",
+     "problem": "The back window is very dark, and the rear view shows a hazy grey band behind the wing. Cabin and roof detail are hard to read there.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The front, sides, wheels and glass are in good shape now: rims read well, the window trim and pillars look clean, and the grille and splitter are tidy. The tail still needs work: the tail lamp pods stick out at the rounded corners and the rear panel reflections are lumpy. Fix those, plus the small wing and scoop details, before it goes in."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A widebody modern muscle car (Mustang-inspired) in red with a large GT rear wing, front splitter, and aggressive widebody arches.",
+   "problems": [
+    {
+     "part": "rear taillights",
+     "problem": "Severe asymmetry and material error between the rear light clusters: the left cluster (car's left / viewer's right) sits inside a recessed black bezel with three LED bars, whereas the right cluster (car's right / viewer's left) is missing the black housing material entirely (showing bare red body pa",
+     "severity": "major"
+    },
+    {
+     "part": "rear decklid / fascia",
+     "problem": "Noticeable shading pinch and uneven topology running horizontally across the rear trunk lid directly above the license plate recess.",
+     "severity": "major"
+    },
+    {
+     "part": "front bumper and nose",
+     "problem": "Lumpy, pinched reflections and harsh faceting across the nose cone above the main grille and along the lower intake edges and front splitter.",
+     "severity": "minor"
+    },
+    {
+     "part": "hood scoop",
+     "problem": "The black hood scoop looks like a crude, blocky primitive placed on top of the hood bulge rather than an integrated vent or cleanly modeled intake scoop.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The car has good overall proportions and an aggressive stance, but it cannot be approved due to a broken/asymmetric taillight cluster with missing black housing materials, alongside noticeable surface pinching across the rear deck and front bumper."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, widebody modern muscle car with aggressive fender flares, a large rear wing, and crisp, clean details matching the intended Cross Country Chaos Widebody Pony.",
+   "problems": [],
+   "summary": "This model is polished and matches the intended design closely, with crisp edges, clean window outlines, and all major features present and well-placed. The bodywork, glass, and trim are smooth and free of visible defects, and the wheels sit correctly in their arches. Colours are vibrant and the details like the headlamps, tail lamps, and diffuser are sharp. It is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_widebody_mf15.jpg",
+  "ccc_widebody_mf15_views.jpg"
+ ]
+}

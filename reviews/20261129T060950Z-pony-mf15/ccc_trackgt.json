@@ -1,0 +1,87 @@
+{
+ "id": "ccc_trackgt",
+ "title": "Track Pony GT",
+ "at": "2026-11-29T06:10:22.663Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A widebody modern pony-car track special with a honeycomb grille, hood vents, a tall rear wing and bronze rims; it reads clearly as the intended Mustang GTD-style Track Pony GT.",
+   "problems": [
+    {
+     "part": "Rear quarter / tail corners",
+     "problem": "Reflections ripple faintly on the rounded tail corners and on the left rear bumper corner in the rear views. The surface there is not quite as smooth as the front fenders.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear quarter slot behind door",
+     "problem": "The dark vertical slot behind the door looks like a thin gap or split in the body rather than a shaped intake, especially in the front three-quarter view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Exhausts",
+     "problem": "The rectangular exhaust tips are small and tucked into the bumper corners, so they don't read as one big exhaust a side as the reference intends.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail / wing in profile",
+     "problem": "In side view the tail is a tall, flat slab and the wing looks perched right at the back edge on one visible post. The rear looks boxy and the wing does not read as moved forward and lower.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side doors",
+     "problem": "There are extra vertical lines and a small step near the bottom of the door in side view. The door shut lines look slightly busy rather than one clean cut.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The car is coherent and well finished. Nothing is floating, the wheels sit properly in their arches, there are clean black cut-outs, and the lamps, grille and diffuser read nicely. What remains is small: slight rippling on the rear corners, a slot behind the door that looks like a gap, undersized exhaust tips and a somewhat boxy tail in profile. It can go in as is, and these could be tidied in a later pass."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Ford Mustang GTD / modern muscle track car",
+   "problems": [
+    {
+     "part": "taillights",
+     "problem": "The taillights are asymmetrical: the driver side (viewer's right in rear view) has all three vertical red bars, but the passenger side (viewer's left) is missing the inner bar and only has two.",
+     "severity": "major"
+    },
+    {
+     "part": "front nose / headlight cavity",
+     "problem": "In side profile, the pronounced overhanging hood/bumper brow reveals a hollow see-through gap behind the headlamp and above the grille.",
+     "severity": "minor"
+    },
+    {
+     "part": "license plate",
+     "problem": "The rear license plate is a stark, untextured blank white rectangle.",
+     "severity": "minor"
+    },
+    {
+     "part": "front upper bumper",
+     "problem": "The leading edge of the bumper directly above the upper honeycomb grille dips and appears slightly wavy in the front view.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has good proportions and aggressive GTD styling, but it cannot be approved while the iconic tri-bar taillights are asymmetrical with a missing bar on the passenger side cluster, along with a hollow gap visible through the front nose profile."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, modern muscle car coupe with racing modifications, closely matching a 2025 Mustang GTD inspiration and the intended Track Pony GT design.",
+   "problems": [],
+   "summary": "This model is clean, crisp, and well-finished for a polished arcade racer. The body lines are sharp, the window trim is accurately aligned, and all major surfaces are smooth and intentional. The wheels are properly seated and centered, and the glass and pillar work is tidy with no visible holes or gaps. Colours are vibrant and the bronze rims stand out well. No major defects are visible—this is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_trackgt_mf15.jpg",
+  "ccc_trackgt_mf15_views.jpg"
+ ]
+}
