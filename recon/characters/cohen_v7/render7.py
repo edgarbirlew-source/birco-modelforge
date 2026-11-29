@@ -23,7 +23,7 @@ BOOST={'browInnerUp':1.4,'browOuterUpLeft':1.4,'browOuterUpRight':1.4,'browDownL
        'jawOpen':1.45,'mouthLowerDownLeft':2.0,'mouthLowerDownRight':2.0,'mouthUpperUpLeft':1.7,'mouthUpperUpRight':1.7,
        'mouthFunnel':1.2,'mouthPucker':1.1,'mouthStretchLeft':1.6,'mouthStretchRight':1.6,'mouthRollLower':1.5,'mouthRollUpper':1.5,
        'mouthPressLeft':1.5,'mouthPressRight':1.5,'mouthShrugLower':1.4,'mouthShrugUpper':1.4}
-REST_LID=0.2
+REST_LID=0.32   # Edgar 05:02Z: eyes slightly more closed
 # inner-lip gap from his video landmarks (13 upper inner, 14 lower inner) relative to face width -> 0..1 lip parting
 _LMv=np.load(O+'clip/lm.npy'); _fw=np.linalg.norm(_LMv[:,234,:2]-_LMv[:,454,:2],axis=1)
 _g=np.linalg.norm(_LMv[:,13,:2]-_LMv[:,14,:2],axis=1)/np.maximum(_fw,1e-6); _g=np.where(np.isfinite(_g),_g,0)
