@@ -1,4 +1,4 @@
-// Cohen ears private review: approved v7 head, ears9 and ears10 candidates, one shared camera.
+// Cohen ears private review: approved v7 head and the ears9/10/11 candidates, one shared camera.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -32,7 +32,14 @@ function makeView(canvas, file) {
   return { renderer, scene, controls, canvas, ready };
 }
 
-const views = [makeView($('left'), 'cohen_v7_approved_baseline.glb'), makeView($('right'), 'cohen_v7_ears9_candidate.glb'), makeView($('third'), 'cohen_v7_ears10_candidate.glb')];
+const views = [makeView($('left'), 'cohen_v7_approved_baseline.glb'), makeView($('third'), 'cohen_v7_ears10_candidate.glb'), makeView($('fourth'), 'cohen_v7_ears11_candidate.glb')];
+// ears9 is loaded only when asked for, so phones carry three heads by default
+$('show9').onclick = () => {
+  const fig = $('right').closest('figure'), on = fig.hidden;
+  fig.hidden = !on; document.querySelector('.pair').classList.toggle('four', on);
+  $('show9').setAttribute('aria-pressed', String(on)); $('show9').textContent = on ? 'Hide ears9' : 'Show ears9 too';
+  if (on && !views.some(v => v.canvas.id === 'right')) { const v = makeView($('right'), 'cohen_v7_ears9_candidate.glb'); views.splice(1, 0, v); v.controls.target.copy(target); }
+};
 
 // Same head frame as the v8 page. His right ear is on -x (head faces +z).
 const HEAD = [0, 0.0, -0.035], EAR_R = [-0.075, 0.0, -0.035], EAR_L = [0.075, 0.0, -0.035];
@@ -58,6 +65,7 @@ $('close').onclick = () => { close = !close; apply(); };
 
 function frame() {
   for (const v of views) {
+    if (v.canvas.closest('figure').hidden) continue;
     const w = v.canvas.clientWidth, h = v.canvas.clientHeight, pr = v.renderer.getPixelRatio();
     if (v.canvas.width !== Math.round(w * pr) || v.canvas.height !== Math.round(h * pr)) v.renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
