@@ -147,6 +147,42 @@ def smooth(P, it=3, closed=False):
     return P
 
 
+def side_profile(car, u, v0, zlo, zhi=9.0, tail_only=False):
+    """outer skin of the section at u (car frame), from the deck at v0 round the tail down to zlo (ordered)"""
+    segs = car.section(car.w(u, 0, 0), car.U)
+    C = np.array([car.c((a + b) / 2) for a, b in segs]) if segs else np.zeros((0, 3))
+    sel = C[(C[:, 1] >= v0 - 0.01) & (C[:, 2] >= zlo - 0.01) & (C[:, 2] <= zhi + 0.01)] if len(C) else C
+    if len(sel) == 0: raise SystemExit('lid side section empty at u=%.2f' % u)
+    out = []
+    if not tail_only:
+        vb = np.round(sel[:, 1], 2)
+        for vv in np.unique(vb):
+            q = sel[vb == vv]; out.append(q[np.argmax(q[:, 2])])
+    zb = np.round(sel[:, 2], 2)
+    for zz in np.unique(zb):
+        q = sel[zb == zz]; out.append(q[np.argmax(q[:, 1])])
+    O = np.unique(np.round(np.array(out), 3), axis=0)
+    if tail_only:
+        O = O[np.argsort(-O[:, 2])]               # top of the tail face down
+    else:
+        piv = np.array([0, v0, zlo])
+        ang = np.arctan2(O[:, 2] - piv[2], O[:, 1] - piv[1])
+        O = O[np.argsort(-ang)]                   # from the deck (high angle) round to the tail face (low angle)
+    keep = [O[0]]
+    for p in O[1:]:
+        if np.linalg.norm(p - keep[-1]) > 0.004: keep.append(p)
+    return np.array(keep)
+
+
+def tail_cross(car, z, u_from, u_to):
+    """horizontal run across the tail face at height z from u_from to u_to (car frame, rearmost skin)"""
+    segs = car.section(car.w(0, 0, z), car.Z)
+    lo, hi = sorted((u_from, u_to))
+    vmax = max(car.c((a + b) / 2)[1] for a, b in segs)
+    E = envelope(car, segs, lambda c: lo - 0.005 <= c[0] <= hi + 0.005 and c[1] > vmax - 0.25, 0, 1, 1 if u_to > u_from else -1)
+    return None if E is None else np.array([car.c(p) for p in E])
+
+
 def lid_path(car, L):
     """deck-lid outline: front edge across the deck at v0, sides at u=+-w running back over the deck and down the tail
     face to z_rear, rear edge across the tail face at z_rear. Returns a closed polyline (world)."""
@@ -161,36 +197,29 @@ def lid_path(car, L):
             k = round(m[0], 2); zs[k] = max(zs.get(k, -9), m[2])
     zmax_front = max(zs.values()) if zs else 9
     front = envelope(car, segs, lambda c: abs(c[0]) <= w and c[2] > zmax_front - 0.25, 0, 2, 1)
+    step = L.get('step')                      # {'z': z_step, 'w': w_tail}: lid narrows on the tail face (between lamps)
     sides = []
     for s in (1, -1):
-        segs = car.section(car.w(s * w, 0, 0), car.U)
-        # outer top/rear skin: for each v keep the highest point, then for the tail face (where the skin turns down)
-        # keep the rearmost point for each z
-        cand = [((a + b) / 2) for a, b in segs]
-        C = np.array([car.c(p) for p in cand]) if cand else np.zeros((0, 3))
-        sel = C[(C[:, 1] >= v0 - 0.01) & (C[:, 2] >= zr - 0.01)]
-        if len(sel) == 0: raise SystemExit('lid side section empty at u=%.2f' % (s * w))
-        out = []
-        vb = np.round(sel[:, 1], 2)
-        for vv in np.unique(vb):
-            q = sel[vb == vv]; out.append(q[np.argmax(q[:, 2])])
-        zb = np.round(sel[:, 2], 2)
-        for zz in np.unique(zb):
-            q = sel[zb == zz]; out.append(q[np.argmax(q[:, 1])])
-        O = np.unique(np.round(np.array(out), 3), axis=0)
-        # order along the outline: by angle around a point in front of / below the tail corner
-        piv = np.array([0, v0, zr])
-        ang = np.arctan2(O[:, 2] - piv[2], O[:, 1] - piv[1])
-        O = O[np.argsort(-ang)]                     # from the deck (high angle) round to the tail face (low angle)
-        keep = [O[0]]
-        for p in O[1:]:
-            if np.linalg.norm(p - keep[-1]) > 0.004: keep.append(p)
-        sides.append(np.array([car.w(*p) for p in keep]))
+        if step:
+            up = side_profile(car, s * w, v0, step['z'])
+            cross = tail_cross(car, step['z'], s * w, s * step['w'])
+            low = side_profile(car, s * step['w'], v0, zr, zhi=step['z'], tail_only=True)
+            pts = np.vstack([p for p in (up, cross, low) if p is not None and len(p)])
+        else:
+            pts = side_profile(car, s * w, v0, zr)
+        sides.append(np.array([car.w(*p) for p in pts]))
     # rear edge: horizontal plane z = zr on the tail face within |u| <= w
     segs = car.section(car.w(0, 0, zr), car.Z)
     vmax = max(car.c((a + b) / 2)[1] for a, b in segs)
-    rear = envelope(car, segs, lambda c: abs(c[0]) <= w and c[1] > vmax - 0.25, 0, 1, -1)
+    wr = step['w'] if step else w
+    rear = envelope(car, segs, lambda c: abs(c[0]) <= wr and c[1] > vmax - 0.25, 0, 1, -1)
     if front is None or rear is None: raise SystemExit('lid front/rear section empty')
+    if L.get('open_bottom'):                  # the bumper break forms the lid's bottom edge: U-shaped open path
+        R, Lf = sides[0], sides[1][::-1]
+        P = resample(np.vstack([R[::-1], front[::-1], Lf[::-1]]), 0.004)
+        n_it = max(2, int((rad / 0.004) ** 2 / 2))
+        P = smooth(P, min(n_it, 400), closed=False)
+        return np.array([car.nearest(p)[0] for p in P]), False
     # loop: front (u: -w -> +w), right side (+w) front -> rear, rear (u: +w -> -w), left side rear -> front
     R, Lf = sides[0], sides[1][::-1]
     loop = np.vstack([front, R, rear, Lf])
