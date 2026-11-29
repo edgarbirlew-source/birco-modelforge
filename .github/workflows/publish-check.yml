@@ -32,6 +32,7 @@ jobs:
       - run: python tools/publish_check.py
       - run: npm install --no-save --no-package-lock eslint@9 && node tools/pages_script_check.mjs   # page scripts: no undeclared names (2026-11-23 Models page break)
       - run: python tools/models_check.py   # AI 3D models on /models/ (Recon v5, CCC supercar): file hash, rig or car contract, no failed check
+      - run: python tools/animal_registry.py --check   # Animal Asset Library: no duplicate animal ids/names; warns when the registry needs a refresh
 
   # Issue #72: the web server's smoke test, including the read-only QC access (public GETs stay public,
   # every other page, write route and unpublished model still needs sign-in).

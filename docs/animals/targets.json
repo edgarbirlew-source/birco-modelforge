@@ -1,0 +1,1839 @@
+{
+ "_doc": "Master target list for the ModelForge Animal Asset Library. Hand-edited source for tools/animal_registry.py, which writes host/public/animals/registry.json. RULES: asset_id is permanent: never renumber, never reuse; a new animal gets the next free number at the end. Before adding an animal, run `python3 tools/animal_registry.py --find <name>` so an existing entry or alias is reused (duplicate prevention). variant_of = reuses that animal's rig and animation set. library = id prefixes of library.json/archive.json models that are versions of this animal; gpu_jobs = app build ids (mf-gen-jobs branch).",
+ "version": 1,
+ "groups": [
+  {
+   "id": "primates",
+   "label": "Primates"
+  },
+  {
+   "id": "large_cats",
+   "label": "Large Cats"
+  },
+  {
+   "id": "bears",
+   "label": "Bears"
+  },
+  {
+   "id": "canines",
+   "label": "Canines and Predators"
+  },
+  {
+   "id": "safari",
+   "label": "African and Safari Animals"
+  },
+  {
+   "id": "north_american",
+   "label": "North American and Woodland Animals"
+  },
+  {
+   "id": "australian_tropical",
+   "label": "Australian and Tropical Animals"
+  },
+  {
+   "id": "farm_domestic",
+   "label": "Farm and Domestic Animals"
+  },
+  {
+   "id": "reptiles_amphibians",
+   "label": "Reptiles and Amphibians"
+  },
+  {
+   "id": "marine",
+   "label": "Marine Animals"
+  },
+  {
+   "id": "birds",
+   "label": "Birds"
+  },
+  {
+   "id": "insects_small",
+   "label": "Insects and Other Small Creatures"
+  },
+  {
+   "id": "prehistoric",
+   "label": "Dinosaurs and Prehistoric (existing CCC work)"
+  }
+ ],
+ "animals": [
+  {
+   "asset_id": "MFA-0001",
+   "id": "gorilla",
+   "name": "Gorilla",
+   "group": "primates",
+   "species": "Gorilla gorilla",
+   "rig": "primate",
+   "priority": "pilot"
+  },
+  {
+   "asset_id": "MFA-0002",
+   "id": "orangutan",
+   "name": "Orangutan",
+   "group": "primates",
+   "species": "Pongo pygmaeus",
+   "rig": "primate",
+   "priority": "pilot"
+  },
+  {
+   "asset_id": "MFA-0003",
+   "id": "chimpanzee",
+   "name": "Chimpanzee",
+   "group": "primates",
+   "species": "Pan troglodytes",
+   "rig": "primate"
+  },
+  {
+   "asset_id": "MFA-0004",
+   "id": "baboon",
+   "name": "Baboon",
+   "group": "primates",
+   "species": "Papio anubis",
+   "rig": "primate"
+  },
+  {
+   "asset_id": "MFA-0005",
+   "id": "mandrill",
+   "name": "Mandrill",
+   "group": "primates",
+   "species": "Mandrillus sphinx",
+   "rig": "primate"
+  },
+  {
+   "asset_id": "MFA-0006",
+   "id": "spider_monkey",
+   "name": "Spider monkey",
+   "group": "primates",
+   "species": "Ateles geoffroyi",
+   "rig": "primate"
+  },
+  {
+   "asset_id": "MFA-0007",
+   "id": "capuchin_monkey",
+   "name": "Capuchin monkey",
+   "group": "primates",
+   "species": "Cebus imitator",
+   "rig": "primate"
+  },
+  {
+   "asset_id": "MFA-0008",
+   "id": "howler_monkey",
+   "name": "Howler monkey",
+   "group": "primates",
+   "species": "Alouatta palliata",
+   "rig": "primate"
+  },
+  {
+   "asset_id": "MFA-0009",
+   "id": "macaque",
+   "name": "Macaque",
+   "group": "primates",
+   "species": "Macaca mulatta",
+   "rig": "primate"
+  },
+  {
+   "asset_id": "MFA-0010",
+   "id": "lemur",
+   "name": "Lemur",
+   "group": "primates",
+   "species": "Lemur catta",
+   "rig": "primate"
+  },
+  {
+   "asset_id": "MFA-0011",
+   "id": "gibbon",
+   "name": "Gibbon",
+   "group": "primates",
+   "species": "Hylobates lar",
+   "rig": "primate"
+  },
+  {
+   "asset_id": "MFA-0012",
+   "id": "lion",
+   "name": "Lion",
+   "group": "large_cats",
+   "species": "Panthera leo",
+   "rig": "quadruped",
+   "priority": "pilot"
+  },
+  {
+   "asset_id": "MFA-0013",
+   "id": "tiger",
+   "name": "Tiger",
+   "group": "large_cats",
+   "species": "Panthera tigris",
+   "rig": "quadruped",
+   "variant_of": "lion"
+  },
+  {
+   "asset_id": "MFA-0014",
+   "id": "leopard",
+   "name": "Leopard",
+   "group": "large_cats",
+   "species": "Panthera pardus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0015",
+   "id": "cheetah",
+   "name": "Cheetah",
+   "group": "large_cats",
+   "species": "Acinonyx jubatus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0016",
+   "id": "jaguar",
+   "name": "Jaguar",
+   "group": "large_cats",
+   "species": "Panthera onca",
+   "rig": "quadruped",
+   "variant_of": "leopard"
+  },
+  {
+   "asset_id": "MFA-0017",
+   "id": "snow_leopard",
+   "name": "Snow leopard",
+   "group": "large_cats",
+   "species": "Panthera uncia",
+   "rig": "quadruped",
+   "variant_of": "leopard"
+  },
+  {
+   "asset_id": "MFA-0018",
+   "id": "cougar",
+   "name": "Cougar",
+   "group": "large_cats",
+   "species": "Puma concolor",
+   "rig": "quadruped",
+   "aliases": [
+    "mountain lion",
+    "puma",
+    "panther"
+   ]
+  },
+  {
+   "asset_id": "MFA-0019",
+   "id": "bobcat",
+   "name": "Bobcat",
+   "group": "large_cats",
+   "species": "Lynx rufus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0020",
+   "id": "lynx",
+   "name": "Lynx",
+   "group": "large_cats",
+   "species": "Lynx canadensis",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0021",
+   "id": "grizzly_bear",
+   "name": "Grizzly bear",
+   "group": "bears",
+   "species": "Ursus arctos horribilis",
+   "rig": "quadruped",
+   "priority": "pilot",
+   "aliases": [
+    "brown bear",
+    "bear"
+   ],
+   "library": [
+    "cr2_grizzly",
+    "cr_grizzly"
+   ],
+   "gpu_jobs": [
+    "20261128T195425Z-199dad"
+   ]
+  },
+  {
+   "asset_id": "MFA-0022",
+   "id": "black_bear",
+   "name": "Black bear",
+   "group": "bears",
+   "species": "Ursus americanus",
+   "rig": "quadruped",
+   "library": [
+    "cr2_black_bear",
+    "cr_black_bear"
+   ],
+   "gpu_jobs": [
+    "20261128T195415Z-64a523"
+   ]
+  },
+  {
+   "asset_id": "MFA-0023",
+   "id": "polar_bear",
+   "name": "Polar bear",
+   "group": "bears",
+   "species": "Ursus maritimus",
+   "rig": "quadruped",
+   "library": [
+    "cr2_polar_bear",
+    "cr_polar_bear"
+   ],
+   "gpu_jobs": [
+    "20261128T195430Z-ea7a07"
+   ]
+  },
+  {
+   "asset_id": "MFA-0024",
+   "id": "giant_panda",
+   "name": "Giant panda",
+   "group": "bears",
+   "species": "Ailuropoda melanoleuca",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0025",
+   "id": "sloth_bear",
+   "name": "Sloth bear",
+   "group": "bears",
+   "species": "Melursus ursinus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0026",
+   "id": "red_panda",
+   "name": "Red panda",
+   "group": "bears",
+   "species": "Ailurus fulgens",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0027",
+   "id": "gray_wolf",
+   "name": "Gray wolf",
+   "group": "canines",
+   "species": "Canis lupus",
+   "rig": "quadruped",
+   "priority": "pilot",
+   "aliases": [
+    "wolf",
+    "grey wolf",
+    "timber wolf"
+   ]
+  },
+  {
+   "asset_id": "MFA-0028",
+   "id": "arctic_wolf",
+   "name": "Arctic wolf",
+   "group": "canines",
+   "species": "Canis lupus arctos",
+   "rig": "quadruped",
+   "variant_of": "gray_wolf",
+   "library": [
+    "cr2_arctic_wolf",
+    "cr_arctic_wolf"
+   ],
+   "gpu_jobs": [
+    "20261128T195424Z-dd9a1d"
+   ],
+   "notes": "GPU words build 20261128T195424Z-dd9a1d failed after 130 s; only the rejected kit v1 exists."
+  },
+  {
+   "asset_id": "MFA-0029",
+   "id": "red_fox",
+   "name": "Red fox",
+   "group": "canines",
+   "species": "Vulpes vulpes",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0030",
+   "id": "arctic_fox",
+   "name": "Arctic fox",
+   "group": "canines",
+   "species": "Vulpes lagopus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0031",
+   "id": "coyote",
+   "name": "Coyote",
+   "group": "canines",
+   "species": "Canis latrans",
+   "rig": "quadruped",
+   "variant_of": "gray_wolf"
+  },
+  {
+   "asset_id": "MFA-0032",
+   "id": "jackal",
+   "name": "Jackal",
+   "group": "canines",
+   "species": "Lupulella mesomelas",
+   "rig": "quadruped",
+   "variant_of": "gray_wolf"
+  },
+  {
+   "asset_id": "MFA-0033",
+   "id": "hyena",
+   "name": "Hyena",
+   "group": "canines",
+   "species": "Crocuta crocuta",
+   "rig": "quadruped",
+   "aliases": [
+    "spotted hyena"
+   ]
+  },
+  {
+   "asset_id": "MFA-0034",
+   "id": "african_wild_dog",
+   "name": "African wild dog",
+   "group": "canines",
+   "species": "Lycaon pictus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0035",
+   "id": "dingo",
+   "name": "Dingo",
+   "group": "canines",
+   "species": "Canis familiaris dingo",
+   "rig": "quadruped",
+   "variant_of": "gray_wolf"
+  },
+  {
+   "asset_id": "MFA-0036",
+   "id": "african_elephant",
+   "name": "African elephant",
+   "group": "safari",
+   "species": "Loxodonta africana",
+   "rig": "quadruped",
+   "priority": "pilot",
+   "aliases": [
+    "elephant"
+   ]
+  },
+  {
+   "asset_id": "MFA-0037",
+   "id": "asian_elephant",
+   "name": "Asian elephant",
+   "group": "safari",
+   "species": "Elephas maximus",
+   "rig": "quadruped",
+   "variant_of": "african_elephant"
+  },
+  {
+   "asset_id": "MFA-0038",
+   "id": "giraffe",
+   "name": "Giraffe",
+   "group": "safari",
+   "species": "Giraffa camelopardalis",
+   "rig": "quadruped",
+   "priority": "pilot"
+  },
+  {
+   "asset_id": "MFA-0039",
+   "id": "zebra",
+   "name": "Zebra",
+   "group": "safari",
+   "species": "Equus quagga",
+   "rig": "quadruped",
+   "priority": "pilot"
+  },
+  {
+   "asset_id": "MFA-0040",
+   "id": "rhinoceros",
+   "name": "Rhinoceros",
+   "group": "safari",
+   "species": "Ceratotherium simum",
+   "rig": "quadruped",
+   "aliases": [
+    "rhino"
+   ]
+  },
+  {
+   "asset_id": "MFA-0041",
+   "id": "hippopotamus",
+   "name": "Hippopotamus",
+   "group": "safari",
+   "species": "Hippopotamus amphibius",
+   "rig": "quadruped",
+   "aliases": [
+    "hippo"
+   ]
+  },
+  {
+   "asset_id": "MFA-0042",
+   "id": "wildebeest",
+   "name": "Wildebeest",
+   "group": "safari",
+   "species": "Connochaetes taurinus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0043",
+   "id": "gazelle",
+   "name": "Gazelle",
+   "group": "safari",
+   "species": "Eudorcas thomsonii",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0044",
+   "id": "impala",
+   "name": "Impala",
+   "group": "safari",
+   "species": "Aepyceros melampus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0045",
+   "id": "african_buffalo",
+   "name": "African buffalo",
+   "group": "safari",
+   "species": "Syncerus caffer",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0046",
+   "id": "warthog",
+   "name": "Warthog",
+   "group": "safari",
+   "species": "Phacochoerus africanus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0047",
+   "id": "meerkat",
+   "name": "Meerkat",
+   "group": "safari",
+   "species": "Suricata suricatta",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0048",
+   "id": "ostrich",
+   "name": "Ostrich",
+   "group": "safari",
+   "species": "Struthio camelus",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0049",
+   "id": "okapi",
+   "name": "Okapi",
+   "group": "safari",
+   "species": "Okapia johnstoni",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0050",
+   "id": "raccoon",
+   "name": "Raccoon",
+   "group": "north_american",
+   "species": "Procyon lotor",
+   "rig": "quadruped",
+   "priority": "pilot",
+   "notes": "Generic raccoon only. Recon the Raccoon (library recon_v7) is an approved character asset and is never altered by this library; a generic raccoon may borrow its rig, never its files."
+  },
+  {
+   "asset_id": "MFA-0051",
+   "id": "beaver",
+   "name": "Beaver",
+   "group": "north_american",
+   "species": "Castor canadensis",
+   "rig": "quadruped",
+   "priority": "pilot"
+  },
+  {
+   "asset_id": "MFA-0052",
+   "id": "river_otter",
+   "name": "River otter",
+   "group": "north_american",
+   "species": "Lontra canadensis",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0053",
+   "id": "skunk",
+   "name": "Skunk",
+   "group": "north_american",
+   "species": "Mephitis mephitis",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0054",
+   "id": "squirrel",
+   "name": "Squirrel",
+   "group": "north_american",
+   "species": "Sciurus carolinensis",
+   "rig": "quadruped",
+   "aliases": [
+    "gray squirrel"
+   ]
+  },
+  {
+   "asset_id": "MFA-0055",
+   "id": "chipmunk",
+   "name": "Chipmunk",
+   "group": "north_american",
+   "species": "Tamias striatus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0056",
+   "id": "rabbit",
+   "name": "Rabbit",
+   "group": "north_american",
+   "species": "Sylvilagus floridanus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0057",
+   "id": "hare",
+   "name": "Hare",
+   "group": "north_american",
+   "species": "Lepus americanus",
+   "rig": "quadruped",
+   "variant_of": "rabbit"
+  },
+  {
+   "asset_id": "MFA-0058",
+   "id": "moose",
+   "name": "Moose",
+   "group": "north_american",
+   "species": "Alces alces",
+   "rig": "quadruped",
+   "library": [
+    "cr2_moose",
+    "cr_moose"
+   ],
+   "gpu_jobs": [
+    "20261128T195427Z-54f126"
+   ]
+  },
+  {
+   "asset_id": "MFA-0059",
+   "id": "elk",
+   "name": "Elk",
+   "group": "north_american",
+   "species": "Cervus canadensis",
+   "rig": "quadruped",
+   "library": [
+    "elk",
+    "cr_elk",
+    "cr2_elk"
+   ],
+   "gpu_jobs": [
+    "20261128T035251Z-768156",
+    "20261128T123814Z-d7b0d4"
+   ],
+   "notes": "elk_v3 was built from Edgar's own photos."
+  },
+  {
+   "asset_id": "MFA-0060",
+   "id": "white_tailed_deer",
+   "name": "White-tailed deer",
+   "group": "north_american",
+   "species": "Odocoileus virginianus",
+   "rig": "quadruped",
+   "aliases": [
+    "whitetail",
+    "buck",
+    "deer"
+   ],
+   "library": [
+    "cr2_whitetail_deer",
+    "cr_whitetail_deer"
+   ],
+   "gpu_jobs": [
+    "20261128T195421Z-3b6959"
+   ]
+  },
+  {
+   "asset_id": "MFA-0061",
+   "id": "bison",
+   "name": "Bison",
+   "group": "north_american",
+   "species": "Bison bison",
+   "rig": "quadruped",
+   "aliases": [
+    "buffalo",
+    "american bison"
+   ],
+   "library": [
+    "cr2_bison",
+    "buffalo"
+   ],
+   "gpu_jobs": [
+    "20261128T000355Z-10ebe6",
+    "20261128T001329Z-8bdcc3"
+   ],
+   "notes": "Edgar uploaded 3 bison photos (project files buffalo-references/); two GPU builds exist (raw, not finished into the library)."
+  },
+  {
+   "asset_id": "MFA-0062",
+   "id": "mountain_goat",
+   "name": "Mountain goat",
+   "group": "north_american",
+   "species": "Oreamnos americanus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0063",
+   "id": "bighorn_sheep",
+   "name": "Bighorn sheep",
+   "group": "north_american",
+   "species": "Ovis canadensis",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0064",
+   "id": "badger",
+   "name": "Badger",
+   "group": "north_american",
+   "species": "Taxidea taxus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0065",
+   "id": "porcupine",
+   "name": "Porcupine",
+   "group": "north_american",
+   "species": "Erethizon dorsatum",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0066",
+   "id": "opossum",
+   "name": "Opossum",
+   "group": "north_american",
+   "species": "Didelphis virginiana",
+   "rig": "quadruped",
+   "aliases": [
+    "possum"
+   ]
+  },
+  {
+   "asset_id": "MFA-0067",
+   "id": "groundhog",
+   "name": "Groundhog",
+   "group": "north_american",
+   "species": "Marmota monax",
+   "rig": "quadruped",
+   "aliases": [
+    "woodchuck"
+   ]
+  },
+  {
+   "asset_id": "MFA-0068",
+   "id": "wolverine",
+   "name": "Wolverine",
+   "group": "north_american",
+   "species": "Gulo gulo",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0069",
+   "id": "armadillo",
+   "name": "Armadillo",
+   "group": "north_american",
+   "species": "Dasypus novemcinctus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0070",
+   "id": "kangaroo",
+   "name": "Kangaroo",
+   "group": "australian_tropical",
+   "species": "Osphranter rufus",
+   "rig": "biped"
+  },
+  {
+   "asset_id": "MFA-0071",
+   "id": "wallaby",
+   "name": "Wallaby",
+   "group": "australian_tropical",
+   "species": "Notamacropus rufogriseus",
+   "rig": "biped",
+   "variant_of": "kangaroo"
+  },
+  {
+   "asset_id": "MFA-0072",
+   "id": "koala",
+   "name": "Koala",
+   "group": "australian_tropical",
+   "species": "Phascolarctos cinereus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0073",
+   "id": "wombat",
+   "name": "Wombat",
+   "group": "australian_tropical",
+   "species": "Vombatus ursinus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0074",
+   "id": "tasmanian_devil",
+   "name": "Tasmanian devil",
+   "group": "australian_tropical",
+   "species": "Sarcophilus harrisii",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0075",
+   "id": "platypus",
+   "name": "Platypus",
+   "group": "australian_tropical",
+   "species": "Ornithorhynchus anatinus",
+   "rig": "reptile"
+  },
+  {
+   "asset_id": "MFA-0076",
+   "id": "echidna",
+   "name": "Echidna",
+   "group": "australian_tropical",
+   "species": "Tachyglossus aculeatus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0077",
+   "id": "sloth",
+   "name": "Sloth",
+   "group": "australian_tropical",
+   "species": "Bradypus variegatus",
+   "rig": "primate"
+  },
+  {
+   "asset_id": "MFA-0078",
+   "id": "anteater",
+   "name": "Anteater",
+   "group": "australian_tropical",
+   "species": "Myrmecophaga tridactyla",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0079",
+   "id": "tapir",
+   "name": "Tapir",
+   "group": "australian_tropical",
+   "species": "Tapirus terrestris",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0080",
+   "id": "capybara",
+   "name": "Capybara",
+   "group": "australian_tropical",
+   "species": "Hydrochoerus hydrochaeris",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0081",
+   "id": "pangolin",
+   "name": "Pangolin",
+   "group": "australian_tropical",
+   "species": "Smutsia temminckii",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0082",
+   "id": "chinchilla",
+   "name": "Chinchilla",
+   "group": "australian_tropical",
+   "species": "Chinchilla lanigera",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0083",
+   "id": "horse",
+   "name": "Horse",
+   "group": "farm_domestic",
+   "species": "Equus ferus caballus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0084",
+   "id": "donkey",
+   "name": "Donkey",
+   "group": "farm_domestic",
+   "species": "Equus africanus asinus",
+   "rig": "quadruped",
+   "variant_of": "horse"
+  },
+  {
+   "asset_id": "MFA-0085",
+   "id": "mule",
+   "name": "Mule",
+   "group": "farm_domestic",
+   "species": "Equus asinus x caballus",
+   "rig": "quadruped",
+   "variant_of": "horse"
+  },
+  {
+   "asset_id": "MFA-0086",
+   "id": "cow",
+   "name": "Cow",
+   "group": "farm_domestic",
+   "species": "Bos taurus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0087",
+   "id": "bull",
+   "name": "Bull",
+   "group": "farm_domestic",
+   "species": "Bos taurus",
+   "rig": "quadruped",
+   "variant_of": "cow",
+   "notes": "Same species as Cow: shares the cow rig and animation set; separate model for horns, mass and hump."
+  },
+  {
+   "asset_id": "MFA-0088",
+   "id": "pig",
+   "name": "Pig",
+   "group": "farm_domestic",
+   "species": "Sus scrofa domesticus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0089",
+   "id": "sheep",
+   "name": "Sheep",
+   "group": "farm_domestic",
+   "species": "Ovis aries",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0090",
+   "id": "goat",
+   "name": "Goat",
+   "group": "farm_domestic",
+   "species": "Capra hircus",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0091",
+   "id": "llama",
+   "name": "Llama",
+   "group": "farm_domestic",
+   "species": "Lama glama",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0092",
+   "id": "alpaca",
+   "name": "Alpaca",
+   "group": "farm_domestic",
+   "species": "Vicugna pacos",
+   "rig": "quadruped",
+   "variant_of": "llama"
+  },
+  {
+   "asset_id": "MFA-0093",
+   "id": "camel",
+   "name": "Camel",
+   "group": "farm_domestic",
+   "species": "Camelus dromedarius",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0094",
+   "id": "domestic_cat",
+   "name": "Domestic cat",
+   "group": "farm_domestic",
+   "species": "Felis catus",
+   "rig": "quadruped",
+   "aliases": [
+    "cat",
+    "house cat"
+   ]
+  },
+  {
+   "asset_id": "MFA-0095",
+   "id": "german_shepherd",
+   "name": "German shepherd",
+   "group": "farm_domestic",
+   "species": "Canis familiaris",
+   "rig": "quadruped",
+   "variant_of": "gray_wolf"
+  },
+  {
+   "asset_id": "MFA-0096",
+   "id": "golden_retriever",
+   "name": "Golden retriever",
+   "group": "farm_domestic",
+   "species": "Canis familiaris",
+   "rig": "quadruped",
+   "variant_of": "labrador"
+  },
+  {
+   "asset_id": "MFA-0097",
+   "id": "bulldog",
+   "name": "Bulldog",
+   "group": "farm_domestic",
+   "species": "Canis familiaris",
+   "rig": "quadruped",
+   "variant_of": "gray_wolf"
+  },
+  {
+   "asset_id": "MFA-0098",
+   "id": "labrador",
+   "name": "Labrador",
+   "group": "farm_domestic",
+   "species": "Canis familiaris",
+   "rig": "quadruped",
+   "aliases": [
+    "labrador retriever"
+   ],
+   "variant_of": "gray_wolf"
+  },
+  {
+   "asset_id": "MFA-0099",
+   "id": "chicken",
+   "name": "Chicken",
+   "group": "farm_domestic",
+   "species": "Gallus gallus domesticus",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0100",
+   "id": "rooster",
+   "name": "Rooster",
+   "group": "farm_domestic",
+   "species": "Gallus gallus domesticus",
+   "rig": "bird",
+   "variant_of": "chicken"
+  },
+  {
+   "asset_id": "MFA-0101",
+   "id": "turkey",
+   "name": "Turkey",
+   "group": "farm_domestic",
+   "species": "Meleagris gallopavo",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0102",
+   "id": "duck",
+   "name": "Duck",
+   "group": "farm_domestic",
+   "species": "Anas platyrhynchos",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0103",
+   "id": "goose",
+   "name": "Goose",
+   "group": "farm_domestic",
+   "species": "Anser anser domesticus",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0104",
+   "id": "alligator",
+   "name": "Alligator",
+   "group": "reptiles_amphibians",
+   "species": "Alligator mississippiensis",
+   "rig": "reptile",
+   "variant_of": "crocodile"
+  },
+  {
+   "asset_id": "MFA-0105",
+   "id": "crocodile",
+   "name": "Crocodile",
+   "group": "reptiles_amphibians",
+   "species": "Crocodylus niloticus",
+   "rig": "reptile",
+   "priority": "pilot"
+  },
+  {
+   "asset_id": "MFA-0106",
+   "id": "komodo_dragon",
+   "name": "Komodo dragon",
+   "group": "reptiles_amphibians",
+   "species": "Varanus komodoensis",
+   "rig": "reptile"
+  },
+  {
+   "asset_id": "MFA-0107",
+   "id": "iguana",
+   "name": "Iguana",
+   "group": "reptiles_amphibians",
+   "species": "Iguana iguana",
+   "rig": "reptile"
+  },
+  {
+   "asset_id": "MFA-0108",
+   "id": "chameleon",
+   "name": "Chameleon",
+   "group": "reptiles_amphibians",
+   "species": "Chamaeleo calyptratus",
+   "rig": "reptile"
+  },
+  {
+   "asset_id": "MFA-0109",
+   "id": "gecko",
+   "name": "Gecko",
+   "group": "reptiles_amphibians",
+   "species": "Eublepharis macularius",
+   "rig": "reptile"
+  },
+  {
+   "asset_id": "MFA-0110",
+   "id": "bearded_dragon",
+   "name": "Bearded dragon",
+   "group": "reptiles_amphibians",
+   "species": "Pogona vitticeps",
+   "rig": "reptile"
+  },
+  {
+   "asset_id": "MFA-0111",
+   "id": "cobra",
+   "name": "Cobra",
+   "group": "reptiles_amphibians",
+   "species": "Naja naja",
+   "rig": "snake"
+  },
+  {
+   "asset_id": "MFA-0112",
+   "id": "rattlesnake",
+   "name": "Rattlesnake",
+   "group": "reptiles_amphibians",
+   "species": "Crotalus atrox",
+   "rig": "snake"
+  },
+  {
+   "asset_id": "MFA-0113",
+   "id": "python",
+   "name": "Python",
+   "group": "reptiles_amphibians",
+   "species": "Python bivittatus",
+   "rig": "snake",
+   "priority": "pilot",
+   "aliases": [
+    "snake"
+   ]
+  },
+  {
+   "asset_id": "MFA-0114",
+   "id": "anaconda",
+   "name": "Anaconda",
+   "group": "reptiles_amphibians",
+   "species": "Eunectes murinus",
+   "rig": "snake",
+   "variant_of": "python"
+  },
+  {
+   "asset_id": "MFA-0115",
+   "id": "tortoise",
+   "name": "Tortoise",
+   "group": "reptiles_amphibians",
+   "species": "Chelonoidis niger",
+   "rig": "reptile"
+  },
+  {
+   "asset_id": "MFA-0116",
+   "id": "sea_turtle",
+   "name": "Sea turtle",
+   "group": "reptiles_amphibians",
+   "species": "Chelonia mydas",
+   "rig": "reptile"
+  },
+  {
+   "asset_id": "MFA-0117",
+   "id": "box_turtle",
+   "name": "Box turtle",
+   "group": "reptiles_amphibians",
+   "species": "Terrapene carolina",
+   "rig": "reptile",
+   "variant_of": "tortoise"
+  },
+  {
+   "asset_id": "MFA-0118",
+   "id": "frog",
+   "name": "Frog",
+   "group": "reptiles_amphibians",
+   "species": "Lithobates catesbeianus",
+   "rig": "reptile"
+  },
+  {
+   "asset_id": "MFA-0119",
+   "id": "toad",
+   "name": "Toad",
+   "group": "reptiles_amphibians",
+   "species": "Anaxyrus americanus",
+   "rig": "reptile",
+   "variant_of": "frog"
+  },
+  {
+   "asset_id": "MFA-0120",
+   "id": "salamander",
+   "name": "Salamander",
+   "group": "reptiles_amphibians",
+   "species": "Ambystoma maculatum",
+   "rig": "reptile"
+  },
+  {
+   "asset_id": "MFA-0121",
+   "id": "axolotl",
+   "name": "Axolotl",
+   "group": "reptiles_amphibians",
+   "species": "Ambystoma mexicanum",
+   "rig": "reptile"
+  },
+  {
+   "asset_id": "MFA-0122",
+   "id": "bottlenose_dolphin",
+   "name": "Bottlenose dolphin",
+   "group": "marine",
+   "species": "Tursiops truncatus",
+   "rig": "marine_mammal",
+   "priority": "pilot",
+   "aliases": [
+    "dolphin"
+   ]
+  },
+  {
+   "asset_id": "MFA-0123",
+   "id": "orca",
+   "name": "Orca",
+   "group": "marine",
+   "species": "Orcinus orca",
+   "rig": "marine_mammal",
+   "aliases": [
+    "killer whale"
+   ]
+  },
+  {
+   "asset_id": "MFA-0124",
+   "id": "humpback_whale",
+   "name": "Humpback whale",
+   "group": "marine",
+   "species": "Megaptera novaeangliae",
+   "rig": "marine_mammal"
+  },
+  {
+   "asset_id": "MFA-0125",
+   "id": "blue_whale",
+   "name": "Blue whale",
+   "group": "marine",
+   "species": "Balaenoptera musculus",
+   "rig": "marine_mammal"
+  },
+  {
+   "asset_id": "MFA-0126",
+   "id": "great_white_shark",
+   "name": "Great white shark",
+   "group": "marine",
+   "species": "Carcharodon carcharias",
+   "rig": "fish"
+  },
+  {
+   "asset_id": "MFA-0127",
+   "id": "hammerhead_shark",
+   "name": "Hammerhead shark",
+   "group": "marine",
+   "species": "Sphyrna mokarran",
+   "rig": "fish",
+   "variant_of": "great_white_shark"
+  },
+  {
+   "asset_id": "MFA-0128",
+   "id": "tiger_shark",
+   "name": "Tiger shark",
+   "group": "marine",
+   "species": "Galeocerdo cuvier",
+   "rig": "fish",
+   "variant_of": "great_white_shark"
+  },
+  {
+   "asset_id": "MFA-0129",
+   "id": "stingray",
+   "name": "Stingray",
+   "group": "marine",
+   "species": "Hypanus americanus",
+   "rig": "fish"
+  },
+  {
+   "asset_id": "MFA-0130",
+   "id": "manta_ray",
+   "name": "Manta ray",
+   "group": "marine",
+   "species": "Mobula birostris",
+   "rig": "fish"
+  },
+  {
+   "asset_id": "MFA-0131",
+   "id": "octopus",
+   "name": "Octopus",
+   "group": "marine",
+   "species": "Octopus vulgaris",
+   "rig": "tentacle"
+  },
+  {
+   "asset_id": "MFA-0132",
+   "id": "squid",
+   "name": "Squid",
+   "group": "marine",
+   "species": "Loligo vulgaris",
+   "rig": "tentacle"
+  },
+  {
+   "asset_id": "MFA-0133",
+   "id": "jellyfish",
+   "name": "Jellyfish",
+   "group": "marine",
+   "species": "Aurelia aurita",
+   "rig": "tentacle"
+  },
+  {
+   "asset_id": "MFA-0134",
+   "id": "seahorse",
+   "name": "Seahorse",
+   "group": "marine",
+   "species": "Hippocampus kuda",
+   "rig": "fish"
+  },
+  {
+   "asset_id": "MFA-0135",
+   "id": "clownfish",
+   "name": "Clownfish",
+   "group": "marine",
+   "species": "Amphiprion ocellaris",
+   "rig": "fish"
+  },
+  {
+   "asset_id": "MFA-0136",
+   "id": "tuna",
+   "name": "Tuna",
+   "group": "marine",
+   "species": "Thunnus thynnus",
+   "rig": "fish"
+  },
+  {
+   "asset_id": "MFA-0137",
+   "id": "salmon",
+   "name": "Salmon",
+   "group": "marine",
+   "species": "Salmo salar",
+   "rig": "fish"
+  },
+  {
+   "asset_id": "MFA-0138",
+   "id": "lobster",
+   "name": "Lobster",
+   "group": "marine",
+   "species": "Homarus americanus",
+   "rig": "multi_leg"
+  },
+  {
+   "asset_id": "MFA-0139",
+   "id": "crab",
+   "name": "Crab",
+   "group": "marine",
+   "species": "Callinectes sapidus",
+   "rig": "multi_leg"
+  },
+  {
+   "asset_id": "MFA-0140",
+   "id": "seal",
+   "name": "Seal",
+   "group": "marine",
+   "species": "Phoca vitulina",
+   "rig": "marine_mammal",
+   "aliases": [
+    "harbor seal"
+   ]
+  },
+  {
+   "asset_id": "MFA-0141",
+   "id": "sea_lion",
+   "name": "Sea lion",
+   "group": "marine",
+   "species": "Zalophus californianus",
+   "rig": "marine_mammal",
+   "variant_of": "seal"
+  },
+  {
+   "asset_id": "MFA-0142",
+   "id": "walrus",
+   "name": "Walrus",
+   "group": "marine",
+   "species": "Odobenus rosmarus",
+   "rig": "marine_mammal"
+  },
+  {
+   "asset_id": "MFA-0143",
+   "id": "manatee",
+   "name": "Manatee",
+   "group": "marine",
+   "species": "Trichechus manatus",
+   "rig": "marine_mammal"
+  },
+  {
+   "asset_id": "MFA-0144",
+   "id": "sea_otter",
+   "name": "Sea otter",
+   "group": "marine",
+   "species": "Enhydra lutris",
+   "rig": "quadruped"
+  },
+  {
+   "asset_id": "MFA-0145",
+   "id": "bald_eagle",
+   "name": "Bald eagle",
+   "group": "birds",
+   "species": "Haliaeetus leucocephalus",
+   "rig": "bird",
+   "priority": "pilot",
+   "aliases": [
+    "eagle"
+   ]
+  },
+  {
+   "asset_id": "MFA-0146",
+   "id": "golden_eagle",
+   "name": "Golden eagle",
+   "group": "birds",
+   "species": "Aquila chrysaetos",
+   "rig": "bird",
+   "variant_of": "bald_eagle"
+  },
+  {
+   "asset_id": "MFA-0147",
+   "id": "hawk",
+   "name": "Hawk",
+   "group": "birds",
+   "species": "Buteo jamaicensis",
+   "rig": "bird",
+   "aliases": [
+    "red-tailed hawk"
+   ]
+  },
+  {
+   "asset_id": "MFA-0148",
+   "id": "falcon",
+   "name": "Falcon",
+   "group": "birds",
+   "species": "Falco peregrinus",
+   "rig": "bird",
+   "aliases": [
+    "peregrine falcon"
+   ]
+  },
+  {
+   "asset_id": "MFA-0149",
+   "id": "owl",
+   "name": "Owl",
+   "group": "birds",
+   "species": "Bubo virginianus",
+   "rig": "bird",
+   "aliases": [
+    "great horned owl"
+   ]
+  },
+  {
+   "asset_id": "MFA-0150",
+   "id": "raven",
+   "name": "Raven",
+   "group": "birds",
+   "species": "Corvus corax",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0151",
+   "id": "crow",
+   "name": "Crow",
+   "group": "birds",
+   "species": "Corvus brachyrhynchos",
+   "rig": "bird",
+   "variant_of": "raven"
+  },
+  {
+   "asset_id": "MFA-0152",
+   "id": "parrot",
+   "name": "Parrot",
+   "group": "birds",
+   "species": "Psittacus erithacus",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0153",
+   "id": "macaw",
+   "name": "Macaw",
+   "group": "birds",
+   "species": "Ara macao",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0154",
+   "id": "cockatoo",
+   "name": "Cockatoo",
+   "group": "birds",
+   "species": "Cacatua galerita",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0155",
+   "id": "toucan",
+   "name": "Toucan",
+   "group": "birds",
+   "species": "Ramphastos toco",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0156",
+   "id": "flamingo",
+   "name": "Flamingo",
+   "group": "birds",
+   "species": "Phoenicopterus roseus",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0157",
+   "id": "peacock",
+   "name": "Peacock",
+   "group": "birds",
+   "species": "Pavo cristatus",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0158",
+   "id": "pelican",
+   "name": "Pelican",
+   "group": "birds",
+   "species": "Pelecanus occidentalis",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0159",
+   "id": "penguin",
+   "name": "Penguin",
+   "group": "birds",
+   "species": "Aptenodytes forsteri",
+   "rig": "bird",
+   "aliases": [
+    "emperor penguin"
+   ]
+  },
+  {
+   "asset_id": "MFA-0160",
+   "id": "woodpecker",
+   "name": "Woodpecker",
+   "group": "birds",
+   "species": "Dryocopus pileatus",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0161",
+   "id": "hummingbird",
+   "name": "Hummingbird",
+   "group": "birds",
+   "species": "Archilochus colubris",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0162",
+   "id": "cardinal",
+   "name": "Cardinal",
+   "group": "birds",
+   "species": "Cardinalis cardinalis",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0163",
+   "id": "blue_jay",
+   "name": "Blue jay",
+   "group": "birds",
+   "species": "Cyanocitta cristata",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0164",
+   "id": "pigeon",
+   "name": "Pigeon",
+   "group": "birds",
+   "species": "Columba livia",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0165",
+   "id": "swan",
+   "name": "Swan",
+   "group": "birds",
+   "species": "Cygnus olor",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0166",
+   "id": "seagull",
+   "name": "Seagull",
+   "group": "birds",
+   "species": "Larus argentatus",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0167",
+   "id": "emu",
+   "name": "Emu",
+   "group": "birds",
+   "species": "Dromaius novaehollandiae",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0168",
+   "id": "roadrunner",
+   "name": "Roadrunner",
+   "group": "birds",
+   "species": "Geococcyx californianus",
+   "rig": "bird"
+  },
+  {
+   "asset_id": "MFA-0169",
+   "id": "butterfly",
+   "name": "Butterfly",
+   "group": "insects_small",
+   "species": "Danaus plexippus",
+   "rig": "insect"
+  },
+  {
+   "asset_id": "MFA-0170",
+   "id": "dragonfly",
+   "name": "Dragonfly",
+   "group": "insects_small",
+   "species": "Anax junius",
+   "rig": "insect"
+  },
+  {
+   "asset_id": "MFA-0171",
+   "id": "honeybee",
+   "name": "Honeybee",
+   "group": "insects_small",
+   "species": "Apis mellifera",
+   "rig": "insect"
+  },
+  {
+   "asset_id": "MFA-0172",
+   "id": "bumblebee",
+   "name": "Bumblebee",
+   "group": "insects_small",
+   "species": "Bombus terrestris",
+   "rig": "insect",
+   "variant_of": "honeybee"
+  },
+  {
+   "asset_id": "MFA-0173",
+   "id": "wasp",
+   "name": "Wasp",
+   "group": "insects_small",
+   "species": "Vespula vulgaris",
+   "rig": "insect",
+   "variant_of": "honeybee"
+  },
+  {
+   "asset_id": "MFA-0174",
+   "id": "ant",
+   "name": "Ant",
+   "group": "insects_small",
+   "species": "Camponotus pennsylvanicus",
+   "rig": "insect"
+  },
+  {
+   "asset_id": "MFA-0175",
+   "id": "ladybug",
+   "name": "Ladybug",
+   "group": "insects_small",
+   "species": "Coccinella septempunctata",
+   "rig": "insect",
+   "aliases": [
+    "ladybird"
+   ]
+  },
+  {
+   "asset_id": "MFA-0176",
+   "id": "grasshopper",
+   "name": "Grasshopper",
+   "group": "insects_small",
+   "species": "Schistocerca americana",
+   "rig": "insect"
+  },
+  {
+   "asset_id": "MFA-0177",
+   "id": "praying_mantis",
+   "name": "Praying mantis",
+   "group": "insects_small",
+   "species": "Mantis religiosa",
+   "rig": "insect"
+  },
+  {
+   "asset_id": "MFA-0178",
+   "id": "beetle",
+   "name": "Beetle",
+   "group": "insects_small",
+   "species": "Lucanus cervus",
+   "rig": "insect"
+  },
+  {
+   "asset_id": "MFA-0179",
+   "id": "firefly",
+   "name": "Firefly",
+   "group": "insects_small",
+   "species": "Photinus pyralis",
+   "rig": "insect"
+  },
+  {
+   "asset_id": "MFA-0180",
+   "id": "caterpillar",
+   "name": "Caterpillar",
+   "group": "insects_small",
+   "species": "Danaus plexippus (larva)",
+   "rig": "soft_body"
+  },
+  {
+   "asset_id": "MFA-0181",
+   "id": "tarantula",
+   "name": "Tarantula",
+   "group": "insects_small",
+   "species": "Aphonopelma chalcodes",
+   "rig": "multi_leg"
+  },
+  {
+   "asset_id": "MFA-0182",
+   "id": "scorpion",
+   "name": "Scorpion",
+   "group": "insects_small",
+   "species": "Hadrurus arizonensis",
+   "rig": "multi_leg"
+  },
+  {
+   "asset_id": "MFA-0183",
+   "id": "snail",
+   "name": "Snail",
+   "group": "insects_small",
+   "species": "Cornu aspersum",
+   "rig": "soft_body"
+  },
+  {
+   "asset_id": "MFA-0184",
+   "id": "earthworm",
+   "name": "Earthworm",
+   "group": "insects_small",
+   "species": "Lumbricus terrestris",
+   "rig": "soft_body"
+  },
+  {
+   "asset_id": "MFA-0185",
+   "id": "centipede",
+   "name": "Centipede",
+   "group": "insects_small",
+   "species": "Scolopendra heros",
+   "rig": "multi_leg"
+  },
+  {
+   "asset_id": "MFA-0186",
+   "id": "tyrannosaurus_rex",
+   "name": "Tyrannosaurus rex",
+   "group": "prehistoric",
+   "species": "Tyrannosaurus rex",
+   "rig": "biped",
+   "aliases": [
+    "t-rex",
+    "trex"
+   ],
+   "library": [
+    "cr2_trex",
+    "cr_trex"
+   ],
+   "gpu_jobs": [
+    "20261129T014102Z-0d6a61"
+   ],
+   "notes": "Owned by the 'Build dinosaurs and map creatures' thread; registry only records it."
+  },
+  {
+   "asset_id": "MFA-0187",
+   "id": "brachiosaurus",
+   "name": "Brachiosaurus",
+   "group": "prehistoric",
+   "species": "Brachiosaurus altithorax",
+   "rig": "quadruped",
+   "aliases": [
+    "long-neck",
+    "longneck"
+   ],
+   "library": [
+    "cr2_brachiosaurus",
+    "cr_longneck"
+   ],
+   "gpu_jobs": [
+    "20261128T193937Z-0df1e4"
+   ]
+  },
+  {
+   "asset_id": "MFA-0188",
+   "id": "triceratops",
+   "name": "Triceratops",
+   "group": "prehistoric",
+   "species": "Triceratops horridus",
+   "rig": "quadruped",
+   "aliases": [
+    "three-horn"
+   ],
+   "library": [
+    "cr2_triceratops",
+    "cr_triceratops"
+   ],
+   "gpu_jobs": [
+    "20261128T193837Z-2bfb20"
+   ]
+  },
+  {
+   "asset_id": "MFA-0189",
+   "id": "stegosaurus",
+   "name": "Stegosaurus",
+   "group": "prehistoric",
+   "species": "Stegosaurus stenops",
+   "rig": "quadruped",
+   "aliases": [
+    "plate-back"
+   ],
+   "library": [
+    "cr2_stegosaurus",
+    "cr_stegosaurus"
+   ],
+   "notes": "Only the kit v1 (rejected style) exists; no realistic build yet."
+  },
+  {
+   "asset_id": "MFA-0190",
+   "id": "utahraptor",
+   "name": "Utahraptor",
+   "group": "prehistoric",
+   "species": "Utahraptor ostrommaysi",
+   "rig": "biped",
+   "aliases": [
+    "raptor"
+   ],
+   "library": [
+    "cr2_utahraptor",
+    "cr_raptor"
+   ],
+   "gpu_jobs": [
+    "20261129T014224Z-e289b7"
+   ]
+  },
+  {
+   "asset_id": "MFA-0191",
+   "id": "pteranodon",
+   "name": "Pteranodon",
+   "group": "prehistoric",
+   "species": "Pteranodon longiceps",
+   "rig": "flyer",
+   "aliases": [
+    "pterosaur",
+    "pterodactyl"
+   ],
+   "library": [
+    "cr2_pteranodon",
+    "cr_pterosaur"
+   ],
+   "gpu_jobs": [
+    "20261128T195424Z-21cf6c"
+   ]
+  }
+ ]
+}
