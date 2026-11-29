@@ -47,7 +47,7 @@ def n_(k, lo=4):
 # panel-gap lines and thin light bars (a pixel or two at race distance) and builds the painted hull at a finer pitch.
 GAME = '--game' in ARGS
 PD = 3.0 if GAME else 1.0
-GAME_PART = {'duct_l': 'mech_gunmetal', 'duct_r': 'mech_gunmetal', 'pylons': 'mech_gunmetal', 'lamp_head_bucket': 'paint_body', 'panel_gaps': None, 'fuel_cap': None, 'lamp_drl': None, 'lamp_tail_bar': None, 'deck_fittings': None, 'mirror_glass': None, 'deck_pads': None, 'deck_pad_ribs': None, 'livery_stripes': None, 'mount_pads': None, 'rudders': 'mech_rubrail_black', 'fan_collar_l': None, 'fan_collar_r': None,
+GAME_PART = {'duct_l': 'mech_gunmetal', 'duct_r': 'mech_gunmetal', 'lamp_head_bucket': 'paint_body', 'panel_gaps': None, 'fuel_cap': None, 'lamp_drl': None, 'lamp_tail_bar': None, 'deck_fittings': None, 'mirror_glass': None, 'deck_pads': None, 'deck_pad_ribs': None, 'livery_stripes': None, 'mount_pads': None, 'rudders': 'mech_rubrail_black', 'fan_collar_l': None, 'fan_collar_r': None,
              'hump_louvres': None, 'intake_wells': None, 'intake_slats': None,
              'lamp_head_bezel': 'paint_body', 'lamp_tail_bezel': 'paint_body', 'fan_guard_l': None, 'fan_guard_r': None}
 
@@ -286,10 +286,18 @@ def canopy_section(y, grow=0.0, nside=4, ntop=5, ncorner=4, nbot=5):
     return np.array([(x, y, z) for x, z in pts])
 
 
+CY_COWL = 0.88      # game file: the glass stops here and a painted cowl closes the low nose of the canopy (seen through at a grazing angle the glass tip read as a dark spot)
+
+
 def canopy():
-    ys = np.linspace(CY0, CY1, n_(26, 14))
+    ys = np.linspace(CY0, CY_COWL if GAME else CY1, n_(26, 14))
     rings = [canopy_section(y) for y in ys]
     return loft(rings, cap0=True, cap1=True)
+
+
+def canopy_cowl():
+    ys = np.linspace(CY_COWL, CY1, 6)
+    return loft([canopy_section(y) for y in ys], cap0=True, cap1=True)
 
 
 def canopy_frame():
@@ -458,8 +466,8 @@ def pylons():
         out.append(loft(rings, cap0=True, cap1=True))
     # spine between the ducts (a crisp box faired into both duct sides)
     out.append(cbox((0, FY, FZ), (2 * (FX - RO) + 0.06, 0.30, 0.14), 0.02))
-    # strut from the spine down to the deck
-    out.append(cbox((0, FY, (FZ + deck_z(0, FY)) / 2 - 0.02), (0.10, 0.26, FZ - deck_z(0, FY) - 0.04), 0.015))
+    # strut from the spine down to the deck (not in the game file: in the spine's shadow it reads as a dark plate on the deck)
+    if not GAME: out.append(cbox((0, FY, (FZ + deck_z(0, FY)) / 2 - 0.02), (0.10, 0.26, FZ - deck_z(0, FY) - 0.04), 0.015))
     return merge(*out)
 
 
@@ -589,6 +597,7 @@ put('livery_stripes', stripes(), 'livery_white', sharp=40)
 put('rub_rail', rub_rail(), 'mech_rubrail_black')
 put('skirt', skirt(), 'mech_skirt_rubber', 'chassis', sharp=50)
 put('canopy_glass', canopy(), 'glass', sharp=30)
+if GAME: put('canopy_cowl', canopy_cowl(), 'paint_body', sharp=30)
 put('canopy_frame', canopy_frame(), 'mech_canopy_frame')
 tub_, seats_, acc_, scr_, yoke_ = cockpit()
 put('cockpit_tub', tub_, 'mech_interior', sharp=40); put('seats', seats_, 'mech_seat_vinyl', sharp=40)

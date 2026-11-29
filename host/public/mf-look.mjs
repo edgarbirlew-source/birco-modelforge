@@ -5,6 +5,7 @@
    - typed Edit with instructions (edit-plan.mjs: "make the mirror chrome").
    A look never changes geometry: only material values (MF-R002). */
 
+import { cleanPaint, isEmptyPaint } from './mf-paint.mjs';
 export const LOOK_FORMAT = 'modelforge-appearance/1';
 
 /* Finishes a person can pick. Values are glTF metallic-roughness terms; colour is sRGB hex (null = keep the part's colour). */
@@ -143,6 +144,7 @@ export function cleanLookDoc(d) {
   }
   const out = { format: LOOK_FORMAT, parts, regions, names: Object.fromEntries(Object.entries(d.names || {}).filter(([k]) => parseKey(k)).map(([k, v]) => [k, String(v).slice(0, 80)])) };
   const fit = cleanOutfit(d.outfit); if (fit) out.outfit = fit;
+  const paint = cleanPaint(d.paint); if (paint && !isEmptyPaint(paint)) out.paint = paint;   // creature paint (mf-paint.mjs): colours per body part, never geometry
   return out;
 }
 /* Layered people: which option each layer shows and its colour ({layers:{hair:'buzz'}, colors:{top:'#23407a'}}). Never geometry. */

@@ -2,8 +2,9 @@
    clothing and shoes can be changed").
    A layered avatar GLB has one mesh per layer, each node tagged in glTF extras:
      { mf_layer: 'body'|'hands'|'hair'|'top'|'bottoms'|'shoes', mf_option: 'photo'|..., mf_label: 'Grey hoodie', mf_default: true }
-   Extra choices live in a wardrobe GLB (same skeleton, same bone names, mf_default false). This panel loads the
-   wardrobe, binds its meshes to the avatar's own skeleton, and lets a person swap each layer and change its colour.
+   Closet (Edgar 2026-11-29): every hairstyle, top, bottom and pair of shoes is its own GLB on the same rig, listed in a
+   closet file { items: [{ layer, id, label, file, default }] }; an item is fetched the first time it is picked and its
+   meshes are bound to the avatar's own skeleton by bone name. (Older avatars keep one wardrobe GLB with all extras.)
    Choices are saved as part of the model's look (appearance store, field "outfit"); geometry is never changed. */
 import * as THREE from 'three';
 
@@ -28,18 +29,22 @@ export function layerNodes(root) {
 export const isLayered = root => layerNodes(root).length > 0;
 
 /* A grey copy of a photo texture, so one material can take any colour and keep its folds and shading. */
-const grayCache = new WeakMap();
-function grayMap(tex) {
+const grayCache = new Map();
+/* Grey copy of a photo texture for recolouring, levelled per piece: the piece's average brightness becomes mid-grey and
+   its shading keeps a capped contrast, so even near-black photo clothes (the shorts) take any colour. */
+function grayMap(tex, meanLin = 0.5) {
   if (!tex?.image) return null;
-  if (grayCache.has(tex)) return grayCache.get(tex);
+  const mS = 255 * (meanLin <= 0.0031308 ? 12.92 * meanLin : 1.055 * Math.pow(meanLin, 1 / 2.4) - 0.055);
+  const key = tex.uuid + ':' + Math.round(mS);
+  if (grayCache.has(key)) return grayCache.get(key);
   const img = tex.image, w = img.width, h = img.height;
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   const g = c.getContext('2d'); g.drawImage(img, 0, 0);
-  const d = g.getImageData(0, 0, w, h), p = d.data;
-  for (let i = 0; i < p.length; i += 4) { const l = 0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2]; p[i] = p[i + 1] = p[i + 2] = l; }
+  const d = g.getImageData(0, 0, w, h), p = d.data, gain = Math.min(188 / Math.max(mS, 1), 1.6);
+  for (let i = 0; i < p.length; i += 4) { const l = 0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2]; p[i] = p[i + 1] = p[i + 2] = Math.max(0, Math.min(255, 188 + (l - mS) * gain)); }
   g.putImageData(d, 0, 0);
   const t = new THREE.CanvasTexture(c); t.flipY = tex.flipY; t.colorSpace = tex.colorSpace; t.wrapS = tex.wrapS; t.wrapT = tex.wrapT; t.channel = tex.channel;
-  grayCache.set(tex, t); return t;
+  grayCache.set(key, t); return t;
 }
 /* Mean brightness (linear) of a textured mesh, from its own texture under its own UVs. */
 function meanLum(mesh, tex) {
@@ -58,10 +63,20 @@ export class OutfitPanel {
   constructor(el, { status, post, orig, assign, changed } = {}) { this.el = el; this.changed = changed || (() => {}); this.status = status || (() => {}); this.post = post; this.orig = orig || (m => m.material); this.assign = assign || ((m, mat) => { m.material = mat; }); this.root = null; this.choice = {}; this.colors = {}; this.options = {}; }
   detach() { this.root = null; this.scalp = null; this.options = {}; this.choice = {}; this.colors = {}; if (this.el) { this.el.hidden = true; this.el.textContent = ''; } }
   /* root: the loaded avatar scene; wardrobeUrl: optional GLB with more choices; asset: {source,id,sha256} for saving */
-  async attach(root, { wardrobeUrl = null, loader = null, asset = null, saved = null } = {}) {
+  async attach(root, { wardrobeUrl = null, closetUrl = null, loader = null, asset = null, saved = null } = {}) {
     this.detach(); if (!isLayered(root)) return false;
-    this.root = root; this.asset = asset;
+    this.root = root; this.asset = asset; this.loader = loader;
     for (const o of layerNodes(root)) this.add(o);
+    if (closetUrl && loader) {
+      try {
+        const r = await fetch(closetUrl, { credentials: 'same-origin' }); if (!r.ok) throw new Error('closet list ' + r.status);
+        const c = await r.json(); if (this.root !== root) return false;
+        for (const it of c.items || []) {
+          if (this.options[it.layer]?.some(o => o.id === it.id)) continue;
+          (this.options[it.layer] = this.options[it.layer] || []).push({ id: it.id, label: it.label || it.id, def: !!it.default, node: null, meshes: [], file: new URL(it.file, new URL(closetUrl, location.href)).href });
+        }
+      } catch (e) { this.status('The closet could not be loaded: ' + e.message); }
+    }
     if (wardrobeUrl && loader) {
       try {
         const w = await loader.loadAsync(wardrobeUrl);
@@ -82,8 +97,9 @@ export class OutfitPanel {
     (this.options[L] = this.options[L] || []).push({ id: u.mf_option, label: u.mf_label || u.mf_option, def: u.mf_default !== false, node: o, meshes });
   }
   /* Wardrobe meshes were skinned to an identical copy of the rig: point them at this avatar's own bones by name. */
-  bindWardrobe(wscene) {
-    const bones = {}; let host = null;
+  bindWardrobe(wscene) { for (const o of this.bindScene(wscene)) this.add(o); }
+  bindScene(wscene) {
+    const bones = {}; let host = null, out = [];
     this.root.traverse(o => { if (o.isBone) bones[o.name] = o; if (o.isSkinnedMesh && !host) host = o; });
     const take = [];
     wscene.traverse(o => { if (o.userData?.mf_layer && o.userData?.mf_option) take.push(o); });
@@ -100,11 +116,31 @@ export class OutfitPanel {
       o.removeFromParent(); o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.set(1, 1, 1);
       if (o.isSkinnedMesh) o.bindMode = host.bindMode;
       host.parent.add(o); o.visible = false;
-      this.add(o);
+      out.push(o);
     }
+    return out;
+  }
+  /* fetch a closet item the first time it is worn */
+  load(opt) {
+    if (opt.node || !opt.file || !this.loader) return Promise.resolve(opt);
+    const root = this.root;
+    return opt.loading = opt.loading || this.loader.loadAsync(opt.file).then(g => {
+      if (this.root !== root) return opt;
+      const got = this.bindScene(g.scene); const n = got.find(o => o.userData.mf_option === opt.id) || got[0];
+      if (!n) throw new Error('no outfit piece in ' + opt.file);
+      const meshes = []; n.traverse(m => { if (m.isMesh) meshes.push(m); });
+      for (const m of meshes) { const mt = this.orig(m) || m.material; m.userData.mfLayerBase = { color: mt.color.clone(), map: mt.map, name: mt.name || '' }; }
+      opt.node = n; opt.meshes = meshes; return opt;
+    }).catch(e => { opt.loading = null; this.status('Could not load ' + opt.label + ': ' + e.message); return opt; });
   }
   show(L, id) {
-    for (const opt of this.options[L] || []) { const on = opt.id === id; opt.node.visible = on; for (const m of opt.meshes) m.visible = on; }
+    const want = (this.options[L] || []).find(o => o.id === id);
+    if (want && !want.node && want.file) {
+      this.choice[L] = id;
+      this.load(want).then(() => { if (this.choice[L] === id && want.node) { this.choice[L] = null; this.show(L, id); } });
+      return;
+    }
+    for (const opt of this.options[L] || []) { if (!opt.node) continue; const on = opt.id === id; opt.node.visible = on; for (const m of opt.meshes) m.visible = on; }
     if (this.choice[L] !== id) this.changed(L);   /* a piece picked for restyling may just have been taken off */
     this.choice[L] = id; if (this.colors[L]) this.paint(L, this.colors[L]);
   }
@@ -123,8 +159,8 @@ export class OutfitPanel {
       const M = m.userData.mfLayerOwn, lin = hex ? hexLin(hex) : null;
       if (!hex) { M.color.copy(base.color); M.map = base.map; M.needsUpdate = true; continue; }
       if (base.map) {   /* photo texture: grey copy x colour, scaled so the average comes out as the picked colour */
-        const k = 1 / (m.userData.mfLum ?? (m.userData.mfLum = meanLum(m, base.map)));
-        M.map = grayMap(base.map); M.color.setRGB(Math.min(4, lin[0] * k), Math.min(4, lin[1] * k), Math.min(4, lin[2] * k), THREE.LinearSRGBColorSpace);
+        const mean = m.userData.mfLum ?? (m.userData.mfLum = meanLum(m, base.map)), k = 1 / toLin(188 / 255);   /* levelled map averages mid-grey */
+        M.map = grayMap(base.map, mean); M.color.setRGB(Math.min(4, lin[0] * k), Math.min(4, lin[1] * k), Math.min(4, lin[2] * k), THREE.LinearSRGBColorSpace);
       } else if (/sole/i.test(base.name)) continue;   /* soles keep their colour */
       else M.color.setRGB(lin[0], lin[1], lin[2], THREE.LinearSRGBColorSpace);
       M.needsUpdate = true;

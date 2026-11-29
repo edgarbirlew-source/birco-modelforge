@@ -127,6 +127,10 @@ ZT, ZB, HW, HCp, FB, UC = P(S['ZT']), P(S['ZB']), P(S['HW']), P(S['HC']), P(S['F
 NT, NB = S['NT'], S['NB']
 Y_WS0 = min(y for y, h in S['HC'] if h == 0 and y > 0)
 Y_BL0 = max(y for y, h in S['HC'] if h == 0 and y < 0)
+_GI = S['gh_inset']
+def GI(y):                                         # greenhouse inset from the body side: a number, or (y, inset) pairs so a
+    if isinstance(_GI, (int, float)): return float(_GI)          # cabin can narrow toward the tail (911 teardrop)
+    a = sorted(_GI); return float(np.interp(y, [q[0] for q in a], [q[1] for q in a]))
 
 
 def hc(y):
@@ -184,7 +188,7 @@ if _BUMPS: print('FENDER COVER: crowns raised', [(round(a, 2), round(b, 3)) for 
 
 
 def cut_t(y):
-    xg = float(HW(y)) - S['gh_inset']
+    xg = float(HW(y)) - GI(y)
     t = np.linspace(0, math.pi / 2, 2000); x, _ = low(y, t)
     return float(np.interp(-xg, -x, t))
 
@@ -198,7 +202,7 @@ def upper(y, n_wall, n_cap):
     p0 = np.array([x0, z0]); p3 = np.array([x0 * k, z0 + H])
     d0 = np.array([xd[1] - xd[0], zd[1] - zd[0]]); d0 /= max(np.linalg.norm(d0), 1e-9)
     d3 = np.array([(xd[1] - xd[0]) * k, zd[1] - zd[0]]); d3 /= max(np.linalg.norm(d3), 1e-9)
-    a = min(0.04, 0.45 * math.hypot(H, run))
+    a = min(S.get('gh_blend', 0.04), 0.45 * math.hypot(H, run))
     p1 = p0 + d0 * a; p2 = p3 - d3 * a
     s = np.linspace(0, 1, n_wall)[:, None]
     wr = (1 - s) ** 3 * p0 + 3 * (1 - s) ** 2 * s * p1 + 3 * (1 - s) * s ** 2 * p2 + s ** 3 * p3
@@ -750,7 +754,7 @@ def build_interior():
         x_, z_ = low(y_, tt); m_ = (z_ > 0.12) & (z_ < 0.20)
         if m_.any(): xfl = min(xfl, float(np.abs(x_[m_]).min()))
     hfl = min(hw, xfl - 0.05)
-    hwd = min(hw, float(HW(yd)) - S['gh_inset'] - 0.07)          # dash ends inside the windshield's lower corners
+    hwd = min(hw, float(HW(yd)) - GI(yd) - 0.07)          # dash ends inside the windshield's lower corners
     zc_ = []
     for y_ in np.linspace(yd - 0.15, yd + 0.15, 7):            # the dash stays under the windshield / cowl skin
         c_ = upper(y_, 40, 400)['cap']; m_ = np.abs(c_[:, 0]) <= hwd
