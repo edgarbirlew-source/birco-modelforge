@@ -14,6 +14,7 @@ import { handleAppearance } from './appearance.mjs';
 import { handleBuilds } from './builds.mjs'; // Uploads screen: type what to make, ModelForge starts the build itself
 import { handleSounds } from './sounds.mjs'; // car engine sounds made from the owner's videos
 import { handleRemoved } from './removed.mjs'; // Delete button: hide a model from the lists, restore from the Archive (files kept)
+import { handleReleaseReview } from './release-review.mjs'; // Claude, Gemini and OpenAI review a model before it goes into the game
 import { handleIssues } from './issues.mjs'; // problem reports with screenshots, tied to the model and view // per-part looks (tap a part: colour, finish, see-through, hide), saved apart from geometry
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public');
@@ -161,6 +162,10 @@ http.createServer(async (req, res) => {
     if (!PASSWORD && !path.startsWith('/api/inbox/')) return send(res, 503, 'ModelForge is not configured yet (MF_PASSWORD missing).');
     try { return await handleBuilds(req, res, url, { json, send, security, authed: r => !!PASSWORD && authed(r), inboxKeyOk: k => !!INBOX_KEY && !!k && same(sign('k:' + k), sign('k:' + INBOX_KEY)) }); }
     catch (e) { console.error('builds route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong. Nothing was started.' }); return; }
+  }
+  if (path === '/api/inbox/release-review') { // release-review workflow (GitHub Actions identity): three AI reviews of a model
+    try { return await handleReleaseReview(req, res, url, { json }); }
+    catch (e) { console.error('release review route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; }
   }
   if (path.startsWith('/api/inbox')) { // read-only access for Claude sessions with the inbox key
     if (!INBOX_KEY || !same(sign('k:' + (url.searchParams.get('key') || '')), sign('k:' + INBOX_KEY))) return send(res, 403, 'Forbidden');

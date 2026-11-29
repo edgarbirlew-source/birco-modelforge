@@ -1,0 +1,50 @@
+# Release review (Edgar 2026-11-29): before any car or vehicle goes into the game it is reviewed by the 3 APIs attached
+# to ModelForge (Claude, Gemini, OpenAI). This workflow sends each library model's pictures to the app, which holds the
+# keys, and saves the three answers on the release-reviews branch (reviews/<run>/<id>.json + summary.md) and in the run
+# summary. It signs in to the app with its GitHub Actions identity token, so no secret is stored in GitHub.
+# Run: Actions > release-review > Run workflow, ids = comma-separated library ids (e.g. ccc_groovy_van,ccc_hot_dog).
+name: release-review
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { description: 'comma-separated library ids', required: true }
+      tag: { description: 'short name for this run (folder on the release-reviews branch)', default: '' }
+permissions:
+  contents: write
+  id-token: write
+concurrency:
+  group: release-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Review
+        env:
+          IDS: ${{ inputs.ids }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set +e
+          T=$(date -u +%Y%m%dT%H%M%SZ); [ -n "$TAG" ] && T="$T-$(echo "$TAG" | tr -c 'A-Za-z0-9_-' '-' | cut -c1-40)"
+          echo "T=$T" >> "$GITHUB_ENV"
+          node main/tools/release_review.mjs "out/$T" $(echo "$IDS" | tr ',' ' '); code=$?
+          [ -f "out/$T/summary.md" ] && cat "out/$T/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_ENV"
+      - name: Save on the release-reviews branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d "out/$T" ] || exit 0
+          mkdir rr && cd rr && git init -q && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name "modelforge-release-review"; git config user.email "modelforge-release-review@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin release-reviews >/dev/null; then git fetch -q --depth 5 origin release-reviews && git checkout -q -b release-reviews FETCH_HEAD
+          else git checkout -q --orphan release-reviews && printf '# ModelForge release reviews\n\nClaude, Gemini and OpenAI reviews, one folder per run under reviews/, written by .github/workflows/release-review.yml.\n' > README.md && git add README.md && git commit -qm "Start release-reviews branch"; fi
+          mkdir -p reviews && cp -r "../out/$T" reviews/ && git add reviews && git commit -qm "Release review $T" && git push -q origin HEAD:release-reviews
+      - name: Result
+        run: exit ${code:-1}
