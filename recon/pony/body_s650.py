@@ -7,6 +7,10 @@ from .field import tab, sstep
 from .ponybody import Body
 
 
+def _bow(t):
+    t = np.clip(t, 0.0, 1.0); return t * t * (6 - 8 * t + 3 * t * t)     # 0 -> 1, parabolic at 0, flat with no curvature at 1
+
+
 def keys(gt=False):
     wide = not gt
     SPEC = dict(L=4.81, W=2.10 if wide else 2.04, H=1.40, FA=0.93, RA=3.65, AZ=0.36, TYRE_R=0.36, ARCH_R=(0.415, 0.425),
@@ -35,7 +39,9 @@ def keys(gt=False):
     # and a wider, rounder corner so the tail panel wraps into the hips
     # mf11 (Edgar: Widebody tail panel flat and squared off): the tail is bowed in plan, the centre leads the corners
     K['tail_u'] = lambda ay, z: (4.81 - 0.035 * sstep((0.62 - z) / 0.35) - 0.32 * sstep((ay - 0.55) / 0.42) ** 1.5
-                                 - 0.07 * np.clip(ay / 0.62, 0, 1) ** 2)
+                                 - 0.07 * _bow(ay / 0.85))
+    # mf18 (release review: rippled tail panel, lumpy lower corners): the plan bow was a parabola clipped at |y| 0.62, a slope
+    # break there that showed as eye-shaped reflections either side of the plate; _bow is a C2 parabola that levels off smoothly
     rec = [] if gt else [((1.46, 1.06, 0.66), (0.05, 0.16, 0.12), 0.02, 0.01)]        # side vent behind the front wheel (the GT has the louvre bay there)
     # front face openings (outline in |y|, z; cut straight back from the nose surface, crisp edges)
     K['pockets'] = [

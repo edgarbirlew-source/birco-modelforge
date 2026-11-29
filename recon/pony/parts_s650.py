@@ -34,6 +34,14 @@ def materials(gt):
         m = blib.MATS[nm]; m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = a
         try: m.surface_render_method = 'BLENDED'
         except Exception: pass
+    blib.mat('lens_head_glass', (0.02, 0.022, 0.025), 0.0, 0.03); m = blib.MATS['lens_head_glass']
+    m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.12      # mf18: near-clear glossy cover, the DRL shows through
+    try: m.surface_render_method = 'BLENDED'
+    except Exception: pass
+    blib.mat('lens_red_smoke', (0.30, 0.01, 0.015), 0.0, 0.05); m = blib.MATS['lens_red_smoke']
+    m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.22      # mf18: thin glossy cover over the tail clusters
+    try: m.surface_render_method = 'BLENDED'
+    except Exception: pass
     blib.mat('lamp_projector_lens', (0.03, 0.032, 0.036), 0.1, 0.04)
     blib.mat('plate_blank', (0.80, 0.80, 0.78), 0.0, 0.45)
     blib.mat('led_tail', (0.9, 0.02, 0.02), 0.0, 0.3); b = blib.MATS['led_tail'].node_tree.nodes['Principled BSDF']
@@ -44,6 +52,23 @@ def materials(gt):
                      ('grille_mesh', 'mech_grille_mesh'), ('underbody', 'mech_underbody'), ('carbon_gloss', 'mech_carbon_aero')):
         if old in blib.MATS: blib.MATS[old].name = new
     blib.mat('interior_seat_satin', (0.16, 0.17, 0.18) if gt else (0.36, 0.03, 0.02), 0.0, 0.55)   # grey race buckets / red leather
+
+
+def lens_cover(bm, C, poly, face_u, sx, mi, inset=0.004, step=0.012):
+    """mf18 (release review: lamps read as hollow pockets with no lens): a clear cover lens just inside the opening, a
+    grid over the outline (poly in |y|, z) that follows the unpocketed face face_u(ay, z), so the lamp parts sit behind glass"""
+    from .field import poly2d
+    P = np.asarray(poly, float); ys = np.arange(P[:, 0].min(), P[:, 0].max() + step, step); zs = np.arange(P[:, 1].min(), P[:, 1].max() + step, step)
+    Y, Z = np.meshgrid(ys, zs); ok = poly2d(Y.ravel(), Z.ravel(), P).reshape(Y.shape) < -inset
+    vs = {}
+    for i in range(len(zs)):
+        for j in range(len(ys)):
+            if ok[i, j]: vs[i, j] = bm.verts.new(C.V(float(face_u(np.array([ys[j]]), np.array([zs[i]]))[0]), sx * ys[j], zs[i]))
+    for i in range(len(zs) - 1):
+        for j in range(len(ys) - 1):
+            q = [(i, j), (i, j + 1), (i + 1, j + 1), (i + 1, j)]
+            if all(k in vs for k in q):
+                f = bm.faces.new([vs[k] for k in (q if sx > 0 else q[::-1])]); f.material_index = mi
 
 
 def build(B):
@@ -72,6 +97,10 @@ def build(B):
             # behind the clear lens: a polished bowl and a dark projector ball (polish 2026-11-28)
             lathe(bm, [(0.0, 0.026), (-0.014, 0.024), (-0.026, 0.013), (-0.03, 0.0)], 20, 2, axis_pos=tuple(V(p[0] - 0.016, sx * y, z - 0.022)), axis='y')
             lathe(bm, [(-0.004, 0.0), (-0.004, 0.012), (-0.010, 0.014), (-0.016, 0.012), (-0.018, 0.0)], 16, 3, axis_pos=tuple(V(p[0] - 0.016, sx * y, z - 0.022)), axis='y')
+    lp = {r['name']: r for r in B.K['pockets']}['lamp']
+    lb = bmesh.new()
+    for sx in (1, -1): lens_cover(lb, C, lp['poly'], lambda ay, z: B.K['nose_u'](ay, z) + 0.004, sx, 0)
+    two_sided(lb); obj('lens_head', lb, ['lens_head_glass'])
     obj('light_head', bm, ['lens_clear', 'led_drl', 'lamp_reflector', 'lamp_projector_lens'])
     # grille: honeycomb of small hex cells across the opening, and vertical fins in the lower intakes
     bm = bmesh.new(); pk = {r['name']: r for r in B.K['pockets']}
@@ -120,6 +149,11 @@ def build(B):
             cm.rbox(bm, q + Vector((0, -0.003, 0)), (0.05, 0.004, 0.014), 5, 0.006)    # white lens in front (Blender -y = rearward)
             cm.rbox(bm, q + Vector((0, 0.003, 0)), (0.06, 0.006, 0.022), 3, 0.006)      # black housing behind it
     # mf11: no light bar across the band; neither reference sheet (GTD, red widebody) has one
+    tb = {r['name']: r for r in B.K['pockets']}['tail_band']
+    lb = bmesh.new()
+    for sx in (1, -1): lens_cover(lb, C, [(y, z) for y, z in tb['poly'] if y >= 0.0] if not gt else [(0.47, 0.752), (0.74, 0.752), (0.78, 0.80), (0.76, 0.884), (0.45, 0.884)],
+                                  lambda ay, z: B.K['tail_u'](ay, z) - 0.004, sx, 0)
+    two_sided(lb); obj('lens_tail', lb, ['lens_red_smoke'])
     obj('light_tail', bm, ['lens_red', 'lamp_reflector', 'led_tail', 'trim_black_gloss', 'lens_clear', 'led_drl'])
     bm = bmesh.new()                                # mf14: blank plate in its recess (no text, no emblem)
     q = C.tail_pt(0.0, 0.595, 0.004)
