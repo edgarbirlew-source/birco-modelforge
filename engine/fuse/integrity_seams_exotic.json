@@ -1,0 +1,819 @@
+{
+ "about": "Defined seams for the exotics (recon/exotics/exotic_g1.py: Corvette/Ferrari look-alikes and concept cars), used by engine/fuse/integrity.py through recon/sedan/gates.py (MF_SEAMS). Built from the coupe list plus the exotic kit's parts. Every pair is a part laid on, set into or bolted to the other.",
+ "seams": [
+  {
+   "pair": [
+    "body_shell*",
+    "body_shell*"
+   ],
+   "reason": "the paint skin and the wheel-well liner faces of the same body (one mesh, two materials)"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "shut_lines"
+   ],
+   "reason": "door and hood gaps drawn as a dark groove half sunk into the paint"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "window_trim"
+   ],
+   "reason": "black window surround laid 2.5 mm over the greenhouse skin"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "glass"
+   ],
+   "reason": "glass sits in the window opening on its black surround"
+  },
+  {
+   "pair": [
+    "glass",
+    "window_trim"
+   ],
+   "reason": "glass laid on its black surround"
+  },
+  {
+   "pair": [
+    "window_reveal",
+    "window_trim"
+   ],
+   "reason": "v7: bright reveal moulding seated on the outer edge of the black window surround"
+  },
+  {
+   "pair": [
+    "window_reveal",
+    "body_shell*"
+   ],
+   "reason": "v7: reveal moulding laps the painted edge of each window opening"
+  },
+  {
+   "pair": [
+    "window_reveal",
+    "glass"
+   ],
+   "reason": "v7: reveal moulding next to the glass edge"
+  },
+  {
+   "pair": [
+    "window_reveal",
+    "front_black*"
+   ],
+   "reason": "v7: cowl panel over the lower windshield reveal moulding"
+  },
+  {
+   "pair": [
+    "drip_rails",
+    "body_shell*"
+   ],
+   "reason": "v7: roof drip rail along the roof edge"
+  },
+  {
+   "pair": [
+    "drip_rails",
+    "window_*"
+   ],
+   "reason": "v7: drip rail runs over the windshield and door glass surround corners"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "front_black*"
+   ],
+   "reason": "black cowl panel laid over the windshield base, its front edge sunk 1 mm into the hood"
+  },
+  {
+   "pair": [
+    "glass",
+    "front_black*"
+   ],
+   "reason": "cowl panel over the lower edge of the windshield"
+  },
+  {
+   "pair": [
+    "window_trim",
+    "front_black*"
+   ],
+   "reason": "cowl panel over the lower windshield surround"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "lamp_*"
+   ],
+   "reason": "headlamp and turn lamp bezels sunk 3 mm into the nose face with their buckets, reflectors, bulbs and lenses inside; driving lamp bodies stand just in front of the fascia"
+  },
+  {
+   "pair": [
+    "lamp_*",
+    "lamp_*"
+   ],
+   "reason": "lamp kit layers (recon/kit/lampkit.py): bezel, bucket, reflector bowls, bulbs and shields, lens; rim, housing and post"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "grille*"
+   ],
+   "reason": "grille surround, insert and bars set into the nose"
+  },
+  {
+   "pair": [
+    "grille*",
+    "grille*"
+   ],
+   "reason": "egg-crate bars standing on the black grille back inside the chrome surround; chrome centre bar on the crate"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "door_handles"
+   ],
+   "reason": "door handles mounted in the door skin"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "mirror_*"
+   ],
+   "reason": "mirror foot bolted 7 mm into the door skin"
+  },
+  {
+   "pair": [
+    "mirror_*",
+    "mirror_*"
+   ],
+   "reason": "mirror glass in its housing"
+  },
+  {
+   "pair": [
+    "shut_lines",
+    "window_trim"
+   ],
+   "reason": "door gaps run up the greenhouse wall and end under the black window surround (v5, so no gap stops in open paint)"
+  },
+  {
+   "pair": [
+    "bumper*",
+    "bumper*"
+   ],
+   "reason": "bumpers on their brackets; step plate on the rear bumper"
+  },
+  {
+   "pair": [
+    "bumper*",
+    "plate"
+   ],
+   "reason": "number plate on the rear bumper"
+  },
+  {
+   "pair": [
+    "wheel_*",
+    "wheel_*"
+   ],
+   "reason": "tyre on its rim; lugs on the tyre; cap, lug nuts, pockets and beadlock bolts on the wheel"
+  },
+  {
+   "pair": [
+    "arch_lips",
+    "body_shell*"
+   ],
+   "reason": "chrome arch lip moulding seated on the edge of each wheel opening"
+  },
+  {
+   "pair": [
+    "bumper*",
+    "body_shell*"
+   ],
+   "reason": "bumper wraps and brackets meet the nose and tail faces"
+  },
+  {
+   "pair": [
+    "hood_scoop*",
+    "body_shell*"
+   ],
+   "reason": "hood scoops set 8 mm into the hood; black mouths inside them"
+  },
+  {
+   "pair": [
+    "hood_scoop*",
+    "hood_scoop*"
+   ],
+   "reason": "black scoop mouth set inside each scoop lip"
+  },
+  {
+   "pair": [
+    "hood_pins",
+    "body_shell*"
+   ],
+   "reason": "hood pin plates sunk 3 mm into the hood; lanyard wires lie on it"
+  },
+  {
+   "pair": [
+    "hood_pins",
+    "hood_pins"
+   ],
+   "reason": "pin plate and its lanyard wire"
+  },
+  {
+   "pair": [
+    "fuel_cap",
+    "body_shell*"
+   ],
+   "reason": "pop-open fuel cap set 3 mm into the rear quarter"
+  },
+  {
+   "pair": [
+    "plate_pocket",
+    "body_shell*"
+   ],
+   "reason": "black plate pocket set into the tail panel"
+  },
+  {
+   "pair": [
+    "plate_pocket",
+    "plate"
+   ],
+   "reason": "number plate in its pocket"
+  },
+  {
+   "pair": [
+    "tail_panel",
+    "body_shell*"
+   ],
+   "reason": "black tail panel laid on the tail face"
+  },
+  {
+   "pair": [
+    "tail_panel",
+    "lamp_*"
+   ],
+   "reason": "tail and reverse lamps set into the black tail panel inside the shared chrome surround"
+  },
+  {
+   "pair": [
+    "exhaust",
+    "body_shell*"
+   ],
+   "reason": "exhaust tips leave from under the tail"
+  },
+  {
+   "pair": [
+    "grille*",
+    "lamp_*"
+   ],
+   "reason": "four headlamps set into the grille's outer bays"
+  },
+  {
+   "pair": [
+    "underbody",
+    "body_shell*"
+   ],
+   "reason": "axle tubes pass through the wheel wells into the hubs"
+  },
+  {
+   "pair": [
+    "underbody",
+    "wheel_*"
+   ],
+   "reason": "axle ends enter the wheel centres"
+  },
+  {
+   "pair": [
+    "interior_tub",
+    "body_shell*"
+   ],
+   "reason": "cabin floor and trim panels inside the body skin"
+  },
+  {
+   "pair": [
+    "seats",
+    "interior_tub"
+   ],
+   "reason": "seats bolted to the floor"
+  },
+  {
+   "pair": [
+    "dash",
+    "interior_tub"
+   ],
+   "reason": "dash on the firewall"
+  },
+  {
+   "pair": [
+    "dash",
+    "steering"
+   ],
+   "reason": "steering column into the dash"
+  },
+  {
+   "pair": [
+    "seats",
+    "underbody"
+   ],
+   "reason": "rear axle under the rear seat floor"
+  },
+  {
+   "pair": [
+    "interior_tub",
+    "underbody"
+   ],
+   "reason": "rear axle under the floor kick-up"
+  },
+  {
+   "pair": [
+    "shut_lines",
+    "window_reveal"
+   ],
+   "reason": "door gaps end under the bright reveal moulding"
+  },
+  {
+   "pair": [
+    "shut_lines",
+    "front_black*"
+   ],
+   "reason": "hood rear gap meets the cowl panel"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "intake_lips*"
+   ],
+   "reason": "lip tube round every opening, half sunk on the cut skin edge"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "intakes*"
+   ],
+   "reason": "intake pocket pressed into the skin under the cut"
+  },
+  {
+   "pair": [
+    "intakes*",
+    "intake_lips*"
+   ],
+   "reason": "pocket wall meets its own lip"
+  },
+  {
+   "pair": [
+    "intake_fins*",
+    "intakes*"
+   ],
+   "reason": "fins stand in the pocket"
+  },
+  {
+   "pair": [
+    "intake_fins*",
+    "intake_lips*"
+   ],
+   "reason": "fin ends touch the lip"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "tail_grille*"
+   ],
+   "reason": "rear mesh opening set into the tail"
+  },
+  {
+   "pair": [
+    "tail_grille*",
+    "tail_grille*"
+   ],
+   "reason": "rear opening, surround and bars"
+  },
+  {
+   "pair": [
+    "exhaust*",
+    "tail_grille*"
+   ],
+   "reason": "tail pipes sit in the rear opening"
+  },
+  {
+   "pair": [
+    "exhaust*",
+    "body_shell*"
+   ],
+   "reason": "tail pipes through the tail skin"
+  },
+  {
+   "pair": [
+    "exhaust*",
+    "diffuser*"
+   ],
+   "reason": "pipes above the diffuser floor"
+  },
+  {
+   "pair": [
+    "lamp_*",
+    "intake*"
+   ],
+   "reason": "headlamp leg runs down into the intake corner"
+  },
+  {
+   "pair": [
+    "lamp_*",
+    "grille*"
+   ],
+   "reason": "lamp next to the grille opening"
+  },
+  {
+   "pair": [
+    "livery_*",
+    "body_shell*"
+   ],
+   "reason": "vector livery laid 2.2 mm over the paint"
+  },
+  {
+   "pair": [
+    "livery_*",
+    "livery_*"
+   ],
+   "reason": "stripe and its pinstripes"
+  },
+  {
+   "pair": [
+    "livery_*",
+    "shut_lines"
+   ],
+   "reason": "stripe crosses the lid shut lines"
+  },
+  {
+   "pair": [
+    "livery_*",
+    "intake*"
+   ],
+   "reason": "stripe stops at an opening's lip"
+  },
+  {
+   "pair": [
+    "livery_*",
+    "ducktail_spoiler"
+   ],
+   "reason": "stripe runs over the spoiler lip"
+  },
+  {
+   "pair": [
+    "livery_*",
+    "*engine_cover"
+   ],
+   "reason": "stripe meets the engine cover frame"
+  },
+  {
+   "pair": [
+    "ducktail_spoiler",
+    "body_shell*"
+   ],
+   "reason": "spoiler lip laid on the deck"
+  },
+  {
+   "pair": [
+    "ducktail_spoiler",
+    "shut_lines"
+   ],
+   "reason": "spoiler on the lid edge"
+  },
+  {
+   "pair": [
+    "ducktail_spoiler",
+    "lamp_*"
+   ],
+   "reason": "spoiler lip over the tail lamp top"
+  },
+  {
+   "pair": [
+    "diffuser",
+    "body_shell*"
+   ],
+   "reason": "diffuser floor bolted under the tail"
+  },
+  {
+   "pair": [
+    "diffuser",
+    "underbody"
+   ],
+   "reason": "diffuser on the floor"
+  },
+  {
+   "pair": [
+    "splitter",
+    "body_shell*"
+   ],
+   "reason": "splitter blade under the nose"
+  },
+  {
+   "pair": [
+    "splitter",
+    "grille*"
+   ],
+   "reason": "splitter below the openings"
+  },
+  {
+   "pair": [
+    "side_skirt",
+    "body_shell*"
+   ],
+   "reason": "skirt laid 1.5 cm proud of the sill"
+  },
+  {
+   "pair": [
+    "side_skirt",
+    "shut_lines"
+   ],
+   "reason": "door bottom line on the skirt top"
+  },
+  {
+   "pair": [
+    "*engine_cover",
+    "body_shell*"
+   ],
+   "reason": "engine cover glass and frame on the deck"
+  },
+  {
+   "pair": [
+    "*engine_cover",
+    "*engine_cover"
+   ],
+   "reason": "glass on its frame"
+  },
+  {
+   "pair": [
+    "engine",
+    "body_shell*"
+   ],
+   "reason": "engine bay under the glass cover"
+  },
+  {
+   "pair": [
+    "engine_louvres",
+    "body_shell*"
+   ],
+   "reason": "louvre slats over the vent pocket"
+  },
+  {
+   "pair": [
+    "engine_louvres",
+    "engine_vent"
+   ],
+   "reason": "slats over the vent"
+  },
+  {
+   "pair": [
+    "engine_vent",
+    "body_shell*"
+   ],
+   "reason": "vent pocket in the deck"
+  },
+  {
+   "pair": [
+    "engine_louvres",
+    "livery_*"
+   ],
+   "reason": "stripe stops at the louvres"
+  },
+  {
+   "pair": [
+    "wing",
+    "body_shell*"
+   ],
+   "reason": "wing posts / end plates bolted to the deck"
+  },
+  {
+   "pair": [
+    "wing",
+    "shut_lines"
+   ],
+   "reason": "wing foot on the lid"
+  },
+  {
+   "pair": [
+    "wing",
+    "engine_louvres"
+   ],
+   "reason": "wing plates beside the louvres"
+  },
+  {
+   "pair": [
+    "brake_calipers",
+    "wheel_*"
+   ],
+   "reason": "calipers straddle the brake discs inside the wheels"
+  },
+  {
+   "pair": [
+    "brake_calipers",
+    "underbody"
+   ],
+   "reason": "caliper brackets on the axle"
+  },
+  {
+   "pair": [
+    "bumper_chrome",
+    "body_shell*"
+   ],
+   "reason": "chrome blade bumpers bolted to the nose and tail"
+  },
+  {
+   "pair": [
+    "bumper_chrome",
+    "grille*"
+   ],
+   "reason": "bumper blade beside the grille"
+  },
+  {
+   "pair": [
+    "rear_window_split_bar",
+    "*"
+   ],
+   "reason": "split-window centre bar laid over the rear glass and roof"
+  },
+  {
+   "pair": [
+    "mirror_*",
+    "shut_lines"
+   ],
+   "reason": "mirror foot on the door line"
+  },
+  {
+   "pair": [
+    "mirror_*",
+    "window_trim"
+   ],
+   "reason": "mirror foot on the window frame"
+  },
+  {
+   "pair": [
+    "mirror_*",
+    "body_shell*"
+   ],
+   "reason": "mirror foot on the door"
+  },
+  {
+   "pair": [
+    "interior_*",
+    "seat_*"
+   ],
+   "reason": "seats on the tub floor"
+  },
+  {
+   "pair": [
+    "dash",
+    "interior_*"
+   ],
+   "reason": "dash and steering wheel"
+  },
+  {
+   "pair": [
+    "interior_*",
+    "interior_*"
+   ],
+   "reason": "tub panels"
+  },
+  {
+   "pair": [
+    "lamp_*",
+    "shut_lines"
+   ],
+   "reason": "lamp edge on a lid line"
+  },
+  {
+   "pair": [
+    "intake*",
+    "shut_lines"
+   ],
+   "reason": "opening edge on a door or lid line"
+  },
+  {
+   "pair": [
+    "intake*",
+    "lamp_*"
+   ],
+   "reason": "vent beside the lamp"
+  },
+  {
+   "pair": [
+    "shut_lines",
+    "*engine_cover"
+   ],
+   "reason": "lid line round the glass cover"
+  }
+ ],
+ "approved_small": [
+  {
+   "part": "wheel_*",
+   "reason": "eight lug nuts, eight pockets, beadlock bolts and 36 tread lugs per wheel are real separate pieces"
+  },
+  {
+   "part": "lamp_*",
+   "reason": "small lenses; driving lamp posts"
+  },
+  {
+   "part": "door_handles",
+   "reason": "one handle per door"
+  },
+  {
+   "part": "bumper_step",
+   "reason": "step plate on the rear bumper"
+  },
+  {
+   "part": "plate",
+   "reason": "number plate"
+  },
+  {
+   "part": "grille_bars",
+   "reason": "egg-crate bars (one row bar, five column bars)"
+  },
+  {
+   "part": "bumper_brackets",
+   "reason": "four brackets"
+  },
+  {
+   "part": "mirror_*",
+   "reason": "mirror glass"
+  },
+  {
+   "part": "hood_pins",
+   "reason": "two hood pins, each a plate and a lanyard"
+  },
+  {
+   "part": "hood_scoop*",
+   "reason": "two scoops and their mouths"
+  },
+  {
+   "part": "fuel_cap",
+   "reason": "fuel cap"
+  },
+  {
+   "part": "exhaust",
+   "reason": "two exhaust tips"
+  },
+  {
+   "part": "arch_lips",
+   "reason": "one lip per arch"
+  },
+  {
+   "part": "seats",
+   "reason": "two buckets, bench, console"
+  },
+  {
+   "part": "interior_tub",
+   "reason": "floor and trim panels"
+  },
+  {
+   "part": "steering",
+   "reason": "rim and column"
+  },
+  {
+   "part": "underbody",
+   "reason": "two axle tubes"
+  },
+  {
+   "part": "plate_pocket",
+   "reason": "plate pocket"
+  },
+  {
+   "part": "window_reveal",
+   "reason": "door / quarter glass dividers"
+  },
+  {
+   "part": "livery_*",
+   "reason": "the stripe is cut into nose, roof and deck pieces round the glass and openings; short deck pieces are small"
+  },
+  {
+   "part": "intake_fins",
+   "reason": "fins in the side scoops and vents"
+  },
+  {
+   "part": "grille_bars*",
+   "reason": "slats in each intake"
+  },
+  {
+   "part": "tail_grille_bars",
+   "reason": "rear mesh bars"
+  },
+  {
+   "part": "brake_calipers",
+   "reason": "four calipers"
+  },
+  {
+   "part": "engine_louvres",
+   "reason": "louvre slats"
+  },
+  {
+   "part": "bumper_chrome",
+   "reason": "chrome blade bumpers, two per end ('63 style)"
+  },
+  {
+   "part": "diffuser",
+   "reason": "diffuser fins"
+  },
+  {
+   "part": "splitter",
+   "reason": "splitter blade"
+  }
+ ]
+}

@@ -48,17 +48,17 @@ def field(G, K):
     zr = K['ZR'](U); wc, wr = K['WC'](U), K['WR'](U)
     t = np.clip((Z - zs) / np.maximum(zr - zs, 0.05), 0, 1)
     wcab = wc - (wc - wr) * t ** 1.5
-    cab = smax(AY - wcab, Z - (zr - 0.05 * np.clip(AY / np.maximum(wr, 0.3), 0, 1.2) ** 2.2), 0.06)
+    cab = smax(AY - wcab, Z - (zr - 0.05 * np.clip(AY / np.maximum(wr, 0.3), 0, 1.2) ** 2.2), K.get('k_cab', 0.06))
     cab = smax(cab, 0.6 - Z, 0.0)
     cab = smax(cab, np.maximum(K['cab_u'][0] - U, U - K['cab_u'][1]), 0.0)
-    F = smin(hull, cab, 0.03)
+    F = smin(hull, cab, K.get('k_join', 0.03))
     for r in K.get('recess', []):     # grille openings, lamp pockets, vents, tail panel, side scoops: (centre, half, radius, k)
         F = ssub(F, rbox(U, AY, Z, r[0], r[1], r[2]), r[3])
     for r in K.get('pockets', []):    # crisp openings cut into the nose or tail face along the car: dict(at, poly (ay, z), depth, r, k)
         F = ssub(F, pocket(U, AY, Z, K, r), r.get('k', 0.006))
     for ua, R in ((S['FA'], S['ARCH_R'][0]), (S['RA'], S['ARCH_R'][1])):
         d = np.sqrt((U - ua) ** 2 + (Z - S['AZ']) ** 2)
-        F = ssub(F, np.maximum(d - R, K.get('well_y', 0.42) - AY), 0.012)
+        F = ssub(F, np.maximum(d - R, K.get('well_y', 0.42) - AY), K.get('k_arch', 0.012))
     return F
 
 
@@ -84,6 +84,42 @@ def in_pocket(u, ay, z, K, r, shrink=0.002, sunk=0.006):
     tu = K['tail_u'](ay, z); return inside & (u < tu - sunk) & (u > tu - r['depth'] - 0.03)
 
 
+def glass_level(u, ay, z, K):
+    """signed level of the window openings (negative on glass): windshield, rear window and side glass. The body mesh is
+    cut exactly along its zero line (mesh.split_levelset), so glass edges are straight lines, not face staircases, and
+    the window trim follows the same line"""
+    W = K['glass']
+    lim = K['WC'](u) - W['ws_in'] - 0.09 * np.clip((z - W['ws_z']) / 0.35, 0, 1)
+    g = np.maximum.reduce([W['ws_u'][0] - u, u - W['ws_u'][1], W['ws_z'] - z, ay - lim])
+    t = np.clip((u - W['rw_u'][0]) / (W['rw_u'][1] - W['rw_u'][0]), 0, 1)
+    g = np.minimum(g, np.maximum.reduce([W['rw_u'][0] - u, u - W['rw_u'][1], W['rw_z'] - z, ay - (W['rw_hw'][0] + (W['rw_hw'][1] - W['rw_hw'][0]) * t)]))
+    # side glass stops a pillar's width short of the windshield and rear window edges (Edgar 2026-11-28: without this
+    # the windows ran into one sheet and the A and C pillars turned to glass, showing the cabin through the corners)
+    pw = K.get('pillar_w', 0.06)
+    rlim = W['rw_hw'][0] + (W['rw_hw'][1] - W['rw_hw'][0]) * t
+    keep = np.maximum(np.where(u < W['ws_u'][1] + 0.12, lim + pw - ay, -1.0), np.where(u > W['rw_u'][0] - 0.12, rlim + pw - ay, -1.0))
+    for p in W['side']:
+        g = np.minimum(g, np.where(ay > K.get('side_glass_ay', 0.35), np.maximum(poly2d(u, z, p), keep), 1.0))
+    return g
+
+
+def crease_levels(u, ay, z, K):
+    """signed levels whose zero lines are the body's crisp creases: the shoulder (where the side wall meets the top,
+    the smax in field) and the character crease (z = ZC, where the wall turns from leaning in to tucking under).
+    make_body cuts the skin along them and decimates each side separately, so a row of triangle edges runs exactly on
+    every crease and the reflection breaks there cleanly instead of smearing across big triangles"""
+    S = K['SPEC']; zc, zs = K['ZC'](u), K['ZS'](u)
+    hw = K['HW'](u) + flare_add(K, u, z) * sstep((zs + 0.02 - z) / 0.12)
+    up = np.clip((z - zc) / np.maximum(zs - zc, 0.03), 0, 1.4)
+    dn = np.clip((zc - z) / np.maximum(zc - K.get('zsill', 0.22), 0.05), 0, 1.2)
+    side = ay - (hw - K['LEAN_UP'](u) * up ** 1.15 - K['TUCK'](u) * dn ** 1.6)
+    zd = K['ZD'](u)
+    top = z - (zd + K.get('crown', 0.012) * (1 - np.clip(ay / 0.8, 0, 1) ** 2) + (zs - zd) * sstep((ay - K.get('peak_y', 0.45)) / 0.3))
+    if 'BULGE' in K:
+        b = K['BULGE']; top = top - b['h'] * sstep((u - b['u'][0]) / 0.25) * (1 - sstep((u - b['u'][1]) / 0.08)) * (1 - sstep((ay - b['hw']) / 0.1))
+    return [side - top, np.where(ay > 0.45, z - zc, 1.0)]
+
+
 def classify(c, n, K):
     u, y, z = c[:, 0], c[:, 1], c[:, 2]; ay = np.abs(y); nu, ny, nz = n[:, 0], n[:, 1], n[:, 2]; S = K['SPEC']
     m = np.full(len(c), 'paint_gloss', dtype=object)
@@ -91,9 +127,13 @@ def classify(c, n, K):
     for rule in K.get('paint_rules', []):      # (material, fn(u, ay, z, nu, ny, nz) -> mask), applied in order
         m[rule[1](u, ay, z, nu, ny, nz)] = rule[0]
     W = K['glass']
-    ws = (u > W['ws_u'][0]) & (u < W['ws_u'][1]) & (z > W['ws_z']) & (nz > 0.25) & (ay < K['WC'](u) - W['ws_in'] - 0.09 * np.clip((z - W['ws_z']) / 0.35, 0, 1))
-    rw = (u > W['rw_u'][0]) & (u < W['rw_u'][1]) & (nz > 0.4) & (ay < W['rw_hw'][0] + (W['rw_hw'][1] - W['rw_hw'][0]) * np.clip((u - W['rw_u'][0]) / (W['rw_u'][1] - W['rw_u'][0]), 0, 1)) & (z > W['rw_z'])
-    sg = sidef & np.any([_in_poly(u, z, p) for p in W['side']], axis=0)
+    if K.get('exact_glass', True):
+        m[glass_level(u, ay, z, K) < 0] = 'glass_tinted'
+        ws = rw = sg = np.zeros(len(c), bool)
+    else:
+        ws = (u > W['ws_u'][0]) & (u < W['ws_u'][1]) & (z > W['ws_z']) & (nz > 0.25) & (ay < K['WC'](u) - W['ws_in'] - 0.09 * np.clip((z - W['ws_z']) / 0.35, 0, 1))
+        rw = (u > W['rw_u'][0]) & (u < W['rw_u'][1]) & (nz > 0.4) & (ay < W['rw_hw'][0] + (W['rw_hw'][1] - W['rw_hw'][0]) * np.clip((u - W['rw_u'][0]) / (W['rw_u'][1] - W['rw_u'][0]), 0, 1)) & (z > W['rw_z'])
+        sg = sidef & np.any([_in_poly(u, z, p) for p in W['side']], axis=0)
     m[ws | rw | sg] = 'glass_tinted'
     for rule in K.get('late_rules', []):
         m[rule[1](u, ay, z, nu, ny, nz)] = rule[0]
@@ -113,3 +153,5 @@ class Body:
             if k.isupper(): setattr(self, k, v)
     def field(self, G): return field(G, self.K)
     def classify(self, c, n): return classify(c, n, self.K)
+    def glass_level(self, P): return glass_level(P[:, 0], np.abs(P[:, 1]), P[:, 2], self.K)
+    def crease_levels(self, P): return crease_levels(P[:, 0], np.abs(P[:, 1]), P[:, 2], self.K)

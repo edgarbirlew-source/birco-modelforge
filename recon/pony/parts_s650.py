@@ -150,7 +150,7 @@ def build(B):
         sweep(bm, [V(u0 + (u1 - u0) * i / 8, 0, zb + 0.03 * i / 8) for i in range(9)][::-1], sec, 0)
         box(bm, V(u0 - 0.004, 0, zb + 0.04), (0.14, 0.006, 0.022), 1)
         obj('hood_scoop', bm, ['trim_black_gloss', 'grille_mesh'], sharp=50)
-    cm.window_trim(C, B.K['glass']['side'], 'trim_black_gloss', 0.008)
+    # window trim: assemble.py runs it along the exact glass outline from make_body (2026-11-28)
     cm.side_lines(C, (1.80, 3.12), 0.24, 0.97, lean=0.0)
     cm.mirror_modern(C, 1.9, 1.0, 'paint_gloss' if not gt else 'carbon_gloss')
     cm.handle_flush(C, 2.78, 0.875)

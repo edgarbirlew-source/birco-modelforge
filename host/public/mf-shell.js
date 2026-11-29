@@ -11,6 +11,7 @@
     { href: '/models/', label: 'Models', icon: '◆' },
     { href: '/workbench/', label: 'Workbench', icon: '▦' },
     { href: '/uploads/', label: 'Uploads', icon: '⇧' },
+    { href: '/sounds/', label: 'Sounds', icon: '♪' },
     { href: '/status/', label: 'Status', icon: '✓' }
   ];
   // Same order and words as the spec. Sections ModelForge does not have yet show "Coming soon".
