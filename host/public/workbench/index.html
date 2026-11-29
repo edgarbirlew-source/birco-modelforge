@@ -408,7 +408,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
 
 <style>.truck-reports{display:grid;gap:22px}select{max-width:100%}</style>
 <link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261123" defer></script><script src="/mf-shell.js?v=20261128" defer></script>
-<link rel="stylesheet" href="/mf-corrections.css"><script src="/mf-corrections.js"></script><script src="/mf-remove.js?v=20261128"></script>
+<link rel="stylesheet" href="/mf-corrections.css"><script src="/mf-corrections.js"></script><script src="/mf-remove.js?v=20261128"></script><script src="/mf-switcher.js?v=20261129"></script>
 <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -555,6 +555,7 @@ function contextFor(id){
 }
 async function load(id,preview=null){
   const seq=++loadSeq, title=contextFor(id), key=preview||id;
+  window.__mfSw?.refresh();
   const gen=GENERATED[id], modelId=LIB_IDS[id]||gen?.id;
   window.mfSetAssetNavigation?.(LIB_IDS[id]||(gen?.id?id:''));
   activeId=null;activeAsset=null;window.mfCorrections?.set(null);looks.detach();outfit.detach();paint.detach();document.body.classList.remove('dressing');
@@ -750,6 +751,16 @@ function faceCloseup(){if(!root)return;root.updateMatrixWorld(true);const rig=fa
 document.getElementById('openfile').onclick=()=>document.getElementById('openfile-in').click();
 document.getElementById('openfile-in').onchange=async e=>{const f=e.target.files[0];if(!f)return;const v='local:'+f.name;URLS[v]=URL.createObjectURL(f);LABELS[v]=f.name+' (this device only)';GENERATED[v]={id:null,title:LABELS[v],category:'characters'};await addLibrary();picker.value=v;load(v);};
 size();await addLibrary();
+/* Model switcher (Edgar 2026-11-29): Previous / Next through the same category, and one tap on the name opens every
+   model with search and Recent, so he moves animal to animal or car to car without leaving the Workbench. The old
+   drop-down stays as the source of truth (hidden): the switcher only sets it and fires its change. */
+if(window.mfSwitcher){
+  const swItems=()=>[...picker.querySelectorAll('optgroup')].flatMap(g=>[...g.children].filter(o=>!o.disabled&&o.value).map(o=>{const m=LIBM[o.value];
+    return{v:o.value,title:o.textContent,group:g.label,thumb:m?.thumb?new URL(m.thumb,location.origin+'/models/').pathname:null,sub:g.label+(m?.date?' · '+m.date:'')};}));
+  window.__mfSw=window.mfSwitcher({mount:cv.closest('.mf-stage')||cv,sticky:true,key:'wb',items:swItems,current:()=>picker.value,
+    pick:v=>{picker.value=v;picker.dispatchEvent(new Event('change'));}});
+  picker.hidden=true;
+}
 const _up=new URLSearchParams(location.search).get('upload');
 const REPLACED={'lib:cohen_avatar_v3':'lib:cohen_avatar_v6','lib:cohen_avatar_v4':'lib:cohen_avatar_v6','lib:cohen_avatar_v5':'lib:cohen_avatar_v6'};   /* old links to an archived version open the newest one */
 const _req=new URLSearchParams(location.search).get('model'),requested=REPLACED[_req]||_req||(_up?'upload:'+_up:null);
