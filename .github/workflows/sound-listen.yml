@@ -32,8 +32,9 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           set +e
-          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
-          T=$(date -u +%Y%m%dT%H%M%SZ); [ -n "$TAG" ] && T="$T-$(echo "$TAG" | tr -c 'A-Za-z0-9_-' '-' | cut -c1-40)"
+          command -v ffprobe >/dev/null || { sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          ffprobe -version | head -1
+          T=$(date -u +%Y%m%dT%H%M%SZ); [ -n "$TAG" ] && T="$T-$(printf %s "$TAG" | tr -c 'A-Za-z0-9_-' '-' | cut -c1-40)"
           echo "T=$T" >> "$GITHUB_ENV"
           cd main && node tools/sound/listen.mjs "../out/$T" $(echo "$CLIPS" | tr ',' ' '); code=$?; cd ..
           [ -f "out/$T/summary.md" ] && cat "out/$T/summary.md" >> "$GITHUB_STEP_SUMMARY"

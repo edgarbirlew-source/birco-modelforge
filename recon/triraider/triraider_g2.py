@@ -405,6 +405,7 @@ SC['birco'] = json.dumps({'vehicle': 'triraider', 'blueprint': 'triraider_g2', '
                           'method': 'analytic hull sections + separate parts + baked AO; no textures, no badges'})
 tri = {k: int(v) for k, v in G.TRIS.items()}
 print('REPORT', json.dumps({'tris_total': int(sum(tri.values())), 'tris': dict(sorted(tri.items(), key=lambda kv: -kv[1]))}))
+if GAME: G.MATS['mech_carbon'].name = 'mech_carbon_satin'   # car-game shades 'satin' names like tyre rubber (class 5): the near-black carbon read as glossy navy sky reflection (release review 2026-11-29)
 for o in SC.objects: o.select_set(True)
 bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', export_yup=True, export_apply=True, export_normals=True, export_extras=True,
                           export_materials='EXPORT', export_vertex_color='ACTIVE', export_all_vertex_colors=False)

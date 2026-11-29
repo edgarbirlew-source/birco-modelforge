@@ -1331,6 +1331,51 @@
    "from": "Models",
    "why": "Replaced by cr2_pteranodon_v3 on 2026-11-29: Edgar - \"The wings should come to a point. The rounded looks cartoonish\". Kept for rollback.",
    "glb": "/models/data/cr2_pteranodon_v2.glb"
+  },
+  {
+   "id": "cr2_brachiosaurus",
+   "title": "Brachiosaurus (realistic) v1",
+   "note": "Realistic Brachiosaurus, replacing the cartoon Long-neck. 22 m long with the long upright neck, small head with the raised nose crest, deep chest, longer front legs than back legs, pillar feet and olive hide. Fixes from Edgar's 22:31 review: the floating tail piece is gone, the bare paint patches are refilled, and eyes are added. Edgar 23:26: eyes needed to be better, so they are now real glossy eyeballs (amber iris, black pupil, highlight) set in sockets with raised lids. Rigged with Idle, Walk, Run, Sit and Lay.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_brachiosaurus_v2 on 2026-11-29: Edgar - \"needs a mouth because we will need him reaching up to eat the tops off trees\". Kept for rollback (look approved 2026-11-28).",
+   "glb": "/models/data/cr2_brachiosaurus.glb"
+  },
+  {
+   "id": "cr2_triceratops",
+   "title": "Triceratops (realistic) (before the mouth)",
+   "note": "Realistic Triceratops for the jungle maps, replacing the cartoon Three-horn. 8.5 m long, 4.7 m to the tips of the brow horns: two long brow horns, short nose horn, scalloped frill, parrot beak, wrinkled grey-brown hide, heavy legs with blunt toes. Eyes added in the finishing pass. Rigged with Idle, Walk, Run, Sit and Lay.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_triceratops_v2 on 2026-11-29: Edgar - \"All creatures/animals need mouths and to be fully operational to look real\". Kept for rollback.",
+   "glb": "/models/data/cr2_triceratops.glb"
+  },
+  {
+   "id": "cr2_pteranodon_v3",
+   "title": "Pteranodon (realistic) (before the mouth)",
+   "note": "Realistic Pteranodon for the dinosaur and jungle maps, v3: long wings that narrow to sharp swept-back tips (v2 ended in round paddles), with the full colour and skin pass from v2. Seabird-style colouring: dark slate-brown back, cream belly and throat; dark charcoal-brown wings with paler undersides, a darker trailing edge, fine fibres running out along the span and branching blood vessels; a crest going from grey to deep red and orange with dark bands; an ivory beak with a grey-black tip; dark scaly legs and feet. Skin grain, scales and membrane wrinkles are in a normal map so they catch the light. 7 m wingspan, rigged with Idle, Walk, Flap and Glide.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_pteranodon_v4 on 2026-11-29: Edgar - \"All creatures/animals need mouths and to be fully operational to look real\". Kept for rollback.",
+   "glb": "/models/data/cr2_pteranodon_v3.glb"
+  },
+  {
+   "id": "cr2_whitetail_deer",
+   "title": "White-tailed deer (realistic) (before the mouth)",
+   "note": "Realistic white-tailed buck for the forest and farm maps, replacing the kit-built one. 1.9 m long, reddish-brown coat, white throat patch and muzzle band, big ears, dark hooves and a full rack of antlers. Real dark glossy eyes. Rigged with Idle, Walk, Run, Sit and Lay.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_whitetail_deer_v2 on 2026-11-29: Edgar - \"All creatures/animals need mouths and to be fully operational to look real\". Kept for rollback.",
+   "glb": "/models/data/cr2_whitetail_deer.glb"
+  },
+  {
+   "id": "cr2_black_bear",
+   "title": "Black bear (realistic) (before the mouth)",
+   "note": "Realistic American black bear for the forest maps, replacing the kit-built one. 1.7 m long, 1.09 m tall at the hump: black coat, tan muzzle, round ears, claws, dark soles. Rigged with Idle, Walk, Run, Sit and Lay.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_black_bear_v2 on 2026-11-29: Edgar - \"All creatures/animals need mouths and to be fully operational to look real\". Kept for rollback.",
+   "glb": "/models/data/cr2_black_bear.glb"
   }
  ]
 }
