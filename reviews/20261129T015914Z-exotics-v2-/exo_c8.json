@@ -1,0 +1,117 @@
+{
+ "id": "exo_c8",
+ "title": "American Mid-Engine GT (C8-style) v2",
+ "at": "2026-11-29T01:59:31.621Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A clean, well-built 80s/90s wedge supercar (closer to a Testarossa or 3000GT than a Corvette) whose low nose, thin lamps, flat rear deck and squared tail miss most of the C8 identity it is meant to have.",
+   "problems": [
+    {
+     "part": "Rear diffuser / undertray",
+     "problem": "The black diffuser strakes stick out below and behind the rear bumper as a separate slab, clearly visible poking past the body in the rear three-quarter and side views. It reads as a loose piece rather than part of the bumper, despite the v2 note asking for a smaller diffuser.",
+     "severity": "major"
+    },
+    {
+     "part": "Overall silhouette / C8 identity",
+     "problem": "The car lacks the C8's defining features: no sharp angular headlamps, no pinched nose, no tall rear haunches, no buttress cab-forward rear glass, no ducktail spoiler and no stacked angular tail lamps. The rear is a flat box deck with a Testarossa-like rectangular louvre panel.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear wing / spoiler",
+     "problem": "No spoiler or ducktail is visible, although a wing or spoiler is listed as a required named part.",
+     "severity": "major"
+    },
+    {
+     "part": "Hood vents near headlights",
+     "problem": "The two small dark vents beside the headlamps look stuck on and awkwardly placed on the hood corners, and they cut into the lamp area.",
+     "severity": "minor"
+    },
+    {
+     "part": "Mirrors",
+     "problem": "The mirrors sit far forward on thin stalks at the fender and A-pillar corner, sticking out wide like add-ons. A C8 has door-mounted mirrors.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front lower intakes",
+     "problem": "The lower fascia openings are flat, muddy grey-brown panels with no visible grille mesh or depth, so they look unfinished.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side intake",
+     "problem": "The door-to-quarter intake is a flat dark polygon with little visible depth or inner surface. It reads as a decal rather than an opening.",
+     "severity": "minor"
+    },
+    {
+     "part": "Paint colour",
+     "problem": "In the thumbnail and several views the body reads as washed-out salmon or pink rather than a saturated Torch red.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail lamps",
+     "problem": "The tail lamps are small thin strips set on a plain rear face. They do not match the C8's large angular light clusters, and the rear looks sparse.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model is tidy: the wheels sit well in their arches, the glass and frames are clean and the surfaces are smooth. However, it does not read as a C8 Corvette, it has no spoiler, and the rear diffuser protrudes as a loose-looking slab. Rework the nose, rear haunches and tail lamps toward the C8 shape, add the ducktail, tuck in the diffuser and deepen the paint red before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A loosely C8-inspired concept sports car with unrefined body surfacing, blocky intakes, and an awkward glasshouse taper.",
+   "problems": [
+    {
+     "part": "Roof and greenhouse",
+     "problem": "The top view reveals extreme, unnatural inward pinching of the canopy and rear glasshouse, creating an awkward hourglass distortion rather than a clean automotive roofline.",
+     "severity": "major"
+    },
+    {
+     "part": "Side air intakes",
+     "problem": "The door-to-quarter intake is modelled as a flat, harsh recess without proper scoop volume, duct curvature, or mesh grille depth.",
+     "severity": "major"
+    },
+    {
+     "part": "Headlights",
+     "problem": "The headlamp assemblies are strange chrome-rimmed pods that sit awkwardly on top of the front fenders rather than integrating cleanly into the bodywork.",
+     "severity": "major"
+    },
+    {
+     "part": "Wing mirrors",
+     "problem": "The mirrors are tiny, primitive rectangular blocks mounted on spindly perpendicular pegs with no aerodynamic shaping or mirror glass definition.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front bumper intakes",
+     "problem": "The lower air dam and corner intakes are flat, faceted inserts that lack depth, bevels, and proper grille texturing.",
+     "severity": "minor"
+    },
+    {
+     "part": "Body paint shader",
+     "problem": "The default paint reads as a desaturated salmon-pink rather than the intended vibrant Torch Red.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear fascia and exhaust",
+     "problem": "The rear bumper is dominated by a flat, slatted black trapezoid with four tiny exhaust tips placed awkwardly inside, looking primitive compared to the rest of the car.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While v2 makes progress on wheel fitment and stance, the model suffers from severe topological issues—particularly the deformed pinched roofline in top view, flat unconvincing side scoops, and crude detailing on the lights, mirrors, and front grilles."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "exo_c8_v2_thumb.jpg",
+  "exo_c8_v2_views.jpg"
+ ]
+}

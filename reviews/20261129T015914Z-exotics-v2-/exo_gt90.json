@@ -1,0 +1,107 @@
+{
+ "id": "exo_gt90",
+ "title": "Ford GT90 concept (1995) v2",
+ "at": "2026-11-29T02:01:10.843Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A white mid-engine supercar with hexagon arches, a louvred engine cover and a central quad exhaust that loosely suggests the GT90, but its soft, bulbous front end and odd nose details lose the sharp New Edge look.",
+   "problems": [
+    {
+     "part": "front fenders / nose",
+     "problem": "The front fenders swell into rounded, blobby bulges, most obvious in the top and front views, and the nose wraps around soft headlamp pods. The real GT90 has flat planes and crisp triangular creases, so the front reads more like a generic 90s kit car than a GT90.",
+     "severity": "major"
+    },
+    {
+     "part": "mirrors",
+     "problem": "The mirrors stand on thin stalks far forward on top of the front fenders, well ahead of the A-pillar. They look misplaced and nearly detached. They belong on the doors or at the base of the A-pillar.",
+     "severity": "major"
+    },
+    {
+     "part": "rear diffuser",
+     "problem": "In the rear three-quarter view, the diffuser strakes hang well below the bumper like loose fins and look close to the ground. The brief asked for a smaller diffuser, and this one still looks oversized and detached.",
+     "severity": "major"
+    },
+    {
+     "part": "hood vents",
+     "problem": "The two angled black vents on the hood read as a frowning face. Their edges look pasted on rather than cut into the bonnet surface.",
+     "severity": "minor"
+    },
+    {
+     "part": "front bumper intakes / splitter",
+     "problem": "The lower intakes and splitter are a muddy brown-grey that clashes with the clean white body and black trim, so they look untextured.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear quarter roofline",
+     "problem": "In the side view, a thin wavy strip or gap runs along the top edge of the rear deck behind the cabin, suggesting misaligned panels or a shut line that doesn't follow the surface.",
+     "severity": "minor"
+    },
+    {
+     "part": "A-pillars / windscreen sides",
+     "problem": "In the front view, the glass side panels and pillars stick up and out past the fender line as pale translucent fins, which looks unfinished.",
+     "severity": "minor"
+    },
+    {
+     "part": "side intakes",
+     "problem": "The black side intake boxes behind the doors look like dark boxes set into the body rather than shaped ducts that blend into the panels.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The wheels sit well in the new hexagon arches, and the rear end with its louvres, slim tail lamps and quad exhaust is close to the GT90. The front end is too soft and bulbous for New Edge styling, the mirrors sit in the wrong place on the fenders, and the diffuser still hangs down too far. Sharpen the nose and fenders, move the mirrors to the doors and tidy the diffuser and lower trim colour before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A generic futuristic Le Mans prototype mashup rather than the Ford GT90 concept",
+   "problems": [
+    {
+     "part": "front fenders",
+     "problem": "Front fenders bulge excessively into exaggerated high pontoons, ruining the iconic flat, continuous wedge profile of the GT90.",
+     "severity": "major"
+    },
+    {
+     "part": "rear fascia & exhaust",
+     "problem": "Features a generic rectangular black mesh panel with 2x2 exhaust tips instead of the GT90's signature triangular ceramic exhaust housing.",
+     "severity": "major"
+    },
+    {
+     "part": "side intakes",
+     "problem": "Side intakes are rectangular with vertical strakes instead of the GT90's characteristic triangular ducting.",
+     "severity": "major"
+    },
+    {
+     "part": "wheel arches",
+     "problem": "Wheel arches have sharp, awkward hexagonal cuts that look uneven and clip awkwardly into the fender geometry.",
+     "severity": "minor"
+    },
+    {
+     "part": "engine cover",
+     "problem": "Engine deck uses generic horizontal slats instead of the distinctive glass canopy exposing the quad-turbo V12.",
+     "severity": "minor"
+    },
+    {
+     "part": "mirrors",
+     "problem": "Side mirrors are crude rectangular boxes placed inconsistently on the front cowl/fender boundary.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model completely misses the defining New Edge triangular design language and silhouette of the 1995 Ford GT90, suffering from oversized pontoon fenders, incorrect side intakes, and an inaccurate rear exhaust layout."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "exo_gt90_v2_thumb.jpg",
+  "exo_gt90_v2_views.jpg"
+ ]
+}

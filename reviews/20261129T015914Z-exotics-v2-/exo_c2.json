@@ -1,0 +1,92 @@
+{
+ "id": "exo_c2",
+ "title": "Split-Window Sting Coupe ('63 Corvette-style) v2",
+ "at": "2026-11-29T01:59:52.248Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A clean, well-built white 1960s long-hood fastback coupe whose split rear window, quad round tail lamps and hood vents nod to a '63 Sting Ray, but whose rounded, bulbous nose and soft fenders read more like a Toyota 2000GT or Ferrari GTO than a Corvette.",
+   "problems": [
+    {
+     "part": "Nose / front fenders",
+     "problem": "The front is rounded and bulbous, with soft headlamp humps and a recessed low grille. It is missing the sharp, pointed, knife-edged Sting Ray nose with flat rotating headlamp pods, so the car's identity is lost from the front and front 3/4 views.",
+     "severity": "major"
+    },
+    {
+     "part": "Body sides",
+     "problem": "There is no wraparound beltline crease running around the body. The fenders are smooth bulges rather than the long peaked fender lines the v2 brief asks for.",
+     "severity": "major"
+    },
+    {
+     "part": "Nose surface around headlamp pods",
+     "problem": "Uneven, lumpy shading and pinched creases appear where the fender tops blend into the nose and bumper, visible in the thumbnail and the front 3/4 view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front hood panel",
+     "problem": "In the front view, a rectangular panel outline near the windscreen base and across the nose looks like a stray shut line that does not follow the body form.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear valance",
+     "problem": "A small round part hangs below the centre of the rear bumper in the rear and rear 3/4 views. It looks loose or detached rather than like an integrated exhaust.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front bumper / grille",
+     "problem": "The front bumper is a thin chrome strip over a shallow grille slot, with tiny round lamps at the corners. These read as generic and do not match the Sting Ray's twin bumperettes and wide grille.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model is tidy and game-ready technically: the wheels sit well in their arches, the glass and split rear window are clean, and the tail lamps and vents are good. However, the nose and fender shapes do not read as a '63 Sting Ray, and the brief's peaked fenders and character crease are not really there. Reshape the nose into a pointed edge with flat headlamp pods, add the beltline crease, smooth the lumps around the nose, and fix the hanging part under the rear before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "1963 Corvette Sting Ray Split-Window Coupe",
+   "problems": [
+    {
+     "part": "nose and front fascia",
+     "problem": "Lumpy, pinched, and uneven surface topology across the nose peak, pop-up headlight covers, and lower intake surround.",
+     "severity": "major"
+    },
+    {
+     "part": "rear split window",
+     "problem": "The split rear glass panels and center spine are modeled with sharp, flat planar facets and recessed borders rather than flowing smoothly into the compound curves of the boat-tail roofline.",
+     "severity": "major"
+    },
+    {
+     "part": "side vents",
+     "problem": "The fender vents are crude rectangular box cutouts straddling the door shut line instead of the proper vertical gill slats of the C2 design.",
+     "severity": "minor"
+    },
+    {
+     "part": "front wheel stance and track width",
+     "problem": "The front wheels sit excessively tucked within the wheel wells with overly narrow track width and skinny tires, appearing misaligned in the direct front view.",
+     "severity": "minor"
+    },
+    {
+     "part": "A-pillar and door glass",
+     "problem": "The side glass framing is thick and blocky where it meets the cowl, giving the greenhouse an unfinished appearance.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While the iconic '63 split-window silhouette is recognizable, the model suffers from lumpy topology and pinching across the nose, an unrefined flat rear split-window integration, crude rectangular side vents, and an overly sunken front wheel stance."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "exo_c2_v2_thumb.jpg",
+  "exo_c2_v2_views.jpg"
+ ]
+}

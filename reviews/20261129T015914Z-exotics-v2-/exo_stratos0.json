@@ -1,0 +1,102 @@
+{
+ "id": "exo_stratos0",
+ "title": "Lancia Stratos Zero concept (1970) v2",
+ "at": "2026-11-29T02:01:33.518Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A clean, low red mid-engine wedge supercar that reads as a 1970s/80s concept, but it is taller in the cabin and more conventional than the razor-flat Stratos Zero, with a separate bonnet panel ahead of the screen.",
+   "problems": [
+    {
+     "part": "Front fender sides / wheel arch surrounds",
+     "problem": "Large beige/tan patches show behind and around the front wheels and on the nose flanks in the thumb, the 3/4 view and the front view. They look like an unpainted inner surface or the wrong material showing through, not red bodywork.",
+     "severity": "major"
+    },
+    {
+     "part": "Front splitter / lower nose",
+     "problem": "The lower nose band under the chrome lamp strips is the same muddy beige and reads as an unfinished, untextured surface rather than a black or body-coloured splitter.",
+     "severity": "major"
+    },
+    {
+     "part": "Nose and tail tips (side view)",
+     "problem": "Chrome lamp and trim pieces stick out past the body outline at the very front and rear tips in profile. They look loose or bolted on rather than flush with the panels.",
+     "severity": "major"
+    },
+    {
+     "part": "Overall silhouette / windshield",
+     "problem": "The Stratos Zero's defining feature is one continuous wedge, with the windshield running almost from the nose. Here there is a distinct flat bonnet panel ahead of the glass, and the roof rises to a noticeable hump. It reads as a generic wedge car rather than the Zero.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear deck louvres",
+     "problem": "The engine cover uses plain rectangular slats. The real car's distinctive stepped/triangular louvre pattern is missing, so the rear lacks its signature look.",
+     "severity": "minor"
+    },
+    {
+     "part": "Paint",
+     "problem": "The body renders as a soft salmon/pink in the main thumbnail rather than a saturated Rosso red. The material looks flat and slightly washed out.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear centre light bar",
+     "problem": "A bright white bar above the rear fascia blows out to near-white in the rear view and looks like a stretched or emissive glitch rather than a lamp.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model is tidy, the wheels sit well in the arches, and the v2 fixes to the wheel covering and window frames show. However, the beige untextured-looking areas on the front fenders and nose, and the chrome lamp pieces jutting past the body at both ends, need fixing. The profile should also be pushed flatter, with the glass starting nearer the nose, so it reads as the Stratos Zero rather than a generic wedge supercar."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "a generic 1970s Le Mans endurance prototype mixed with a wedge concept, rather than the Bertone Lancia Stratos Zero",
+   "problems": [
+    {
+     "part": "body / front fenders",
+     "problem": "The iconic design of the Stratos Zero is defined by an unbroken, ultra-flat straight wedge plane from the nose to the roof peak. This model instead features bulbous raised front pontoon fenders with a sunken center hood, completely breaking the vehicle's signature silhouette.",
+     "severity": "major"
+    },
+    {
+     "part": "doors / shut lines",
+     "problem": "The model has conventional vertical side door cutlines. The real Stratos Zero has no side doors at all—entry is entirely through the front-hinged windscreen hatch.",
+     "severity": "major"
+    },
+    {
+     "part": "wheel arches / inner liners",
+     "problem": "Front and rear wheel wells have huge hollow openings revealing raw, untextured light grey internal shell geometry with no proper darkened wheel well tubs.",
+     "severity": "major"
+    },
+    {
+     "part": "rear fascia",
+     "problem": "The rear is modeled as an empty, sunken black box with two tiny generic exhaust tips, completely omitting the Stratos Zero's distinctive triangular light-cluster surround and mesh venting.",
+     "severity": "major"
+    },
+    {
+     "part": "paint / materials",
+     "problem": "The paint material looks like a chalky, washed-out salmon pink rather than rich Rosso red or the concept's original metallic bronze/orange.",
+     "severity": "minor"
+    },
+    {
+     "part": "greenhouse / side windows",
+     "problem": "The greenhouse roof arches upwards with heavy framing and divided side glass, conflicting with the flat, geometric faceted glass surfaces of the real concept.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This v2 model fundamentally fails to capture the iconic geometry of the Bertone Lancia Stratos Zero. Rather than an unbroken, ultra-low razor wedge without doors, it features bulbous front fenders, sunken bonnet, standard side doors, and hollow unlined wheel wells. A substantial remodel of the body form is required."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "exo_stratos0_v2_thumb.jpg",
+  "exo_stratos0_v2_views.jpg"
+ ]
+}

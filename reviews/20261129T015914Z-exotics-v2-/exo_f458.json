@@ -1,0 +1,102 @@
+{
+ "id": "exo_f458",
+ "title": "Italian V8 Berlinetta (458-style) v2",
+ "at": "2026-11-29T02:00:30.757Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A clean, well-proportioned mid-engined berlinetta with a 458-style triple exhaust, but the coral-pink paint, retro round tail lamps and boxy front make it read more like a generic 90s concept supercar than a 458.",
+   "problems": [
+    {
+     "part": "Body paint",
+     "problem": "In every view the body renders as washed-out salmon/coral pink, not Rosso Corsa red. It reads as the wrong colour for the default livery.",
+     "severity": "major"
+    },
+    {
+     "part": "Front centre grille / intake panel",
+     "problem": "The large central lower intake is filled with a flat grey surface that looks wrinkled and lumpy, clearly visible in the front and front 3/4 views. It looks like unpainted placeholder geometry rather than a mesh or open intake.",
+     "severity": "major"
+    },
+    {
+     "part": "Front corner intakes",
+     "problem": "The side lower intakes are also grey and blotchy inside, with no mesh or depth, so the nose looks unfinished.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear diffuser strakes",
+     "problem": "In the rear 3/4 view the dark diffuser fins hang down and stick out behind the bumper like a separate loose tray. The diffuser was meant to be smaller, but it still reads as detached.",
+     "severity": "major"
+    },
+    {
+     "part": "Front fascia / headlamps",
+     "problem": "The small boomerang headlamps, the separate blue vertical lamp strips and the squared-off lower bumper do not match the swept, slim 458 face, which weakens the look-alike.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear deck / spoiler",
+     "problem": "There is no visible rear lip spoiler. A raised pale block on the rear deck reads oddly in the straight rear view, and the tall round lamps give a retro GT look rather than a 458.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side intake behind door",
+     "problem": "The small black rectangle on the door/rear quarter looks like a flat decal rather than a recessed intake.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape, wheel fitment, glass and interior are solid, and the v2 fixes for wheel coverage and window frames look good. The paint reads pink instead of Rosso Corsa, the front intakes are grey, lumpy placeholder surfaces, and the rear diffuser fins look detached, so it needs another pass before release. Tightening the front fascia and adding a rear lip would also make it read more clearly as a 458."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "mid-engine prototype concept car with exaggerated front fender blisters and a blocky rear",
+   "problems": [
+    {
+     "part": "paint material",
+     "problem": "Color is a dull, desaturated coral pink rather than vibrant Rosso Corsa red, with flat shading lacking automotive clearcoat gloss.",
+     "severity": "major"
+    },
+    {
+     "part": "front lower intake",
+     "problem": "The center intake cutout features pinched, crumpled geometry and uneven shading artifacts across the interior surface.",
+     "severity": "major"
+    },
+    {
+     "part": "front fenders and hood",
+     "problem": "Front fenders bulge excessively high above the hood into vintage prototype-style pontoons, departing heavily from the sleek 458 berlinetta profile.",
+     "severity": "major"
+    },
+    {
+     "part": "rear fascia",
+     "problem": "The rear end is excessively flat and slab-sided; the giant corrugated black grille insert looks crude and unfinished.",
+     "severity": "major"
+    },
+    {
+     "part": "side air intakes",
+     "problem": "The intake behind each door is just a plain rectangular hole stamped into the flank with no contoured ducting or mesh insert.",
+     "severity": "minor"
+    },
+    {
+     "part": "wheels and stance",
+     "problem": "Wheels are slightly undersized with excessive gap in the large arches, giving the car an awkward stance.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While v2 improves coverage over v1, the model suffers from washed-out salmon paint, awkward prototype-like front fender bulges, pinching artifacts in the front intake, and an unfinished, boxy rear panel that misses the sleek lines of a modern Italian V8 berlinetta."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "exo_f458_v2_thumb.jpg",
+  "exo_f458_v2_views.jpg"
+ ]
+}
