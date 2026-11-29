@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import { FINISHES, resolveLook, niceName, alikeKey, kindOf, partKey, packTris, unpackTris, describeLook, isEmptyLook, linearToHex } from '/mf-look.mjs';
 
-const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/mf-parts.css?v=20261126'; document.head.appendChild(css);
+const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/mf-parts.css?v=20261129s'; document.head.appendChild(css);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clone = o => JSON.parse(JSON.stringify(o));
 const GENERIC = /^(geometry|mesh|object|node|default|model|scene|group|material|tripo|rodin|hunyuan|untitled)?[_ .-]*\d*$/i;
