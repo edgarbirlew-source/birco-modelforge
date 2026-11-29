@@ -61,3 +61,11 @@ bumper ends and the ground; the profile was traced from it with the wheel centre
 - v4 (2026-11-29): bigger upright oval lamps (0.30 x 0.26 m), taller blunter nose, wing chord 0.42 m. v3 archived.
   Edgar 2026-11-29: hand-building won't get the details; next step is a body from his photos (Hunyuan3D jobs
   gt3rs_w34_hy2 and gt3rs_sides_hy2mv on mf-gen-jobs) with these parts fitted on top.
+- v5 (2026-11-29): body from Edgar's photo. Hunyuan3D-2 turbo on the white front 3/4 photo (job gt3rs_w34_hy2, free CPU
+  runner, 2.5 h), then `photo_build.py mesh.glb gt3rs_v4.glb out.glb`: axes into the builder frame, scaled to the data sheet
+  (4.572 x 2.027 with mirrors x 1.292 m), tyre contact patches stretched onto the published axles, light Taubin smoothing,
+  blob wheels cut out. Faces are labelled by zone (paint, black lower front/rear and sills, glass above the belt line, the
+  dark recess under the ducktail with the red light bar in it). Kit parts on top: wheels and calipers, swan-neck wing,
+  diffuser, exhausts, and the oval head lamps with four-point lights moved onto the photo fenders by a per-side plane fit.
+  Game copy `dec.py out.glb game.glb 0.38` (94,737 tris), master at 0.6. All gates PASS. v4 archived.
+  Known gaps: soft surfaces from the photo mesh, no fender-top vents or rear quarter intakes yet, side window frames not black.
