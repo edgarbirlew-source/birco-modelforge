@@ -1,0 +1,1 @@
+The ingame_*.jpg pictures are the car-game file (built with --game) as the game draws it on the Home Circuit, with the game's own weapon mounts on top. The game file differs from the Workbench model on purpose: near-matte paint, dark fan ducts and rudders, no panel seams, stripes, deck pads or fan guards. Judge the in-game pictures for release.
