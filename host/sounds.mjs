@@ -12,7 +12,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const DIR = process.env.MF_SOUNDS_DIR || '/data/sounds';
-const CAR = /^[a-z0-9][a-z0-9_]{0,59}$/, FILE = /^(idle|steady_\d{2,5}|rev_\d{1,2})\.wav$/;
+const CAR = /^[a-z0-9][a-z0-9_]{0,59}$/, FILE = /^(idle|steady_\d{2,5}|rev_\d{1,2}|crackle_\d{1,2}|pullaway_\d{1,2})\.wav$/;
 const MAX_BODY = 24 * 1024 * 1024, MAX_FILES = 16;
 const sha = b => createHash('sha256').update(b).digest('hex');
 async function body(req) { const parts = []; let n = 0; for await (const c of req) { n += c.length; if (n > MAX_BODY) throw new RangeError('too large'); parts.push(c); } return JSON.parse(Buffer.concat(parts).toString('utf8')); }

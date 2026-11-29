@@ -1153,6 +1153,15 @@
    "glb": "/models/data/cr_black_bear_v1.glb"
   },
   {
+   "id": "ccc_supercar_v20",
+   "title": "Supercar v20",
+   "note": "hood, rear face, tail lamps and rear panel, recon/supercar_clean/v20 (PR #393)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v21: Edgar's ten close-ups of v20 (swirly reflections on the sides, a notch at the tail lamp ends, a gap above the headlamps, slivers at the arch ends, a crude mirror). Kept as a rollback.",
+   "glb": "/models/data/ccc_supercar_v20.glb"
+  },
+  {
    "id": "ccc_supercar_v19",
    "title": "Supercar v19",
    "note": "roof edge, rear fender tops and haunch sides smoothed, recon/supercar_clean/v19 (PR #380)",
@@ -1331,6 +1340,15 @@
    "from": "Models",
    "why": "Replaced by cr2_pteranodon_v3 on 2026-11-29: Edgar - \"The wings should come to a point. The rounded looks cartoonish\". Kept for rollback.",
    "glb": "/models/data/cr2_pteranodon_v2.glb"
+  },
+  {
+   "id": "cr2_brachiosaurus",
+   "title": "Brachiosaurus (realistic) v1",
+   "note": "Realistic Brachiosaurus, replacing the cartoon Long-neck. 22 m long with the long upright neck, small head with the raised nose crest, deep chest, longer front legs than back legs, pillar feet and olive hide. Fixes from Edgar's 22:31 review: the floating tail piece is gone, the bare paint patches are refilled, and eyes are added. Edgar 23:26: eyes needed to be better, so they are now real glossy eyeballs (amber iris, black pupil, highlight) set in sockets with raised lids. Rigged with Idle, Walk, Run, Sit and Lay.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_brachiosaurus_v2 on 2026-11-29: Edgar - \"needs a mouth because we will need him reaching up to eat the tops off trees\". Kept for rollback (look approved 2026-11-28).",
+   "glb": "/models/data/cr2_brachiosaurus.glb"
   }
  ]
 }
