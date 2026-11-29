@@ -1,0 +1,105 @@
+{
+ "id": "ccc_shaggy_dog",
+ "title": "Shaggy Dog Van v4.1",
+ "at": "2026-11-29T06:13:13.028Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A boxy van covered in tan shaggy locks with a black nose, red tongue, side ears and a tail; it clearly reads as the dog van, but the ears, tail and in-game fur fall well short of the reference sheet's plush, fully covered look.",
+   "problems": [
+    {
+     "part": "Ears",
+     "problem": "Despite the v4.1 change, both ears still read as flat oval plaques or surfboards stuck mid-side behind the cab doors, with fur tufts on the face. They do not droop from the roof edge the way the sheet's floppy ears do, and from the front view they are almost invisible.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear panel / rear doors",
+     "problem": "In game, the area between the tail lights and around the rear window is mostly bare brown paint with fur only round the edges. The sheet shows the rear fully furred.",
+     "severity": "major"
+    },
+    {
+     "part": "Fur coverage – cab, sills, arch lips",
+     "problem": "In the in-game shots, large patches of smooth bare paint still show below the cab door window, along the sills, round the wheel arches and on the windshield frame, so the bald cab and sills from v4 are not fully fixed.",
+     "severity": "major"
+    },
+    {
+     "part": "Fur rendering in game",
+     "problem": "In game the locks render as hard-edged spiky shards with dark outlines and still look strongly orange rather than a muted tan. The renders read as soft carpet, but the in-game result looks like scales or feathers.",
+     "severity": "major"
+    },
+    {
+     "part": "Tail",
+     "problem": "In the renders the tail is a thin curved horn or spike. In game it is a lumpy dark-brown shape that does not match the coat colour. The sheet's tail is a fluffy, matching tan.",
+     "severity": "minor"
+    },
+    {
+     "part": "Nose / mouth / tongue",
+     "problem": "The nose is a small glossy blob compared with the sheet's large nose, with no muzzle dots. The tongue is a flat red strip hanging from the bumper below the plate rather than coming out of a mouth.",
+     "severity": "minor"
+    },
+    {
+     "part": "Coat tone",
+     "problem": "The tail and the rear fur render noticeably darker brown than the side and front coat in game, so the coat is not one even tan as intended.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The van reads as the shaggy dog van and the wheels, glass and lamps are fine, but the ears still look like flat plaques and the rear and lower cab are visibly bald in game. The fur renders as orange spiky scales under game lighting rather than soft tan shag. Fix the rear and sill coverage, the ear shape and placement, and the in-game fur look before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A cartoon Ford Econoline dog van based on the Mutt Cutts van from Dumb and Dumber, carrying roof/rear combat ordnance.",
+   "problems": [
+    {
+     "part": "ears",
+     "problem": "The ears look like rigid oval surfboards or foam pads slapped flat against the body panels rather than hanging soft dog ears. They have a thick, completely bald smooth rim with geometry fur clumps only stuck in the middle, looking unfinished and stiff.",
+     "severity": "major"
+    },
+    {
+     "part": "fur mesh / cel-shading interaction",
+     "problem": "Because the fur is modeled as thousands of individual protruding polygonal cones/clumps, the game's black cel-shading outline shader outlines every single lock. In-game, this makes the coat read as a hard pinecone, hedgehog quill armor, or dragon scales rather than soft shag carpeting.",
+     "severity": "major"
+    },
+    {
+     "part": "headlights",
+     "problem": "The headlights are flat, untextured white/grey discs lacking lens refraction, fluting lines, or internal bulb housing details.",
+     "severity": "minor"
+    },
+    {
+     "part": "front muzzle / nose",
+     "problem": "The black nose is an undersized hemisphere stuck onto a flat wall of fur rather than forming a dimensional canine muzzle, weakening the iconic dog-face profile.",
+     "severity": "minor"
+    },
+    {
+     "part": "tail",
+     "problem": "The tail is rigid and facet-heavy, resembling a curved horn or chunk of crust rather than a wagging or bushy dog tail.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While v4.1 improves overall coverage, the model needs rework before release. The ears resemble rigid oval boards with bald borders rather than floppy fur ears, the headlights are blank untextured discs, and individual geometry fur clumps react terribly with the engine's cel outline shader, reading like spiky pinecone scales instead of shaggy fur."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A cartoon shaggy dog van, closely matching the reference sheet and intended design for a novelty arcade racing vehicle.",
+   "problems": [],
+   "summary": "This version fixes the previous bald spots: the fur now covers the pillars, sills, and windshield frame, and the ears are thicker and more rounded as requested. The tan colour is less saturated and matches the reference sheet well in-game. All major features (ears, nose, tongue, tail, fur coverage) are present and well placed, with no floating or missing parts, holes, or odd geometry visible. The model is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_shaggy_dog_v4_1.jpg",
+  "ccc_shaggy_dog_v4_1_vs_sheet.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

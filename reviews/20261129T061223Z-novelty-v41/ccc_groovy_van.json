@@ -1,0 +1,90 @@
+{
+ "id": "ccc_groovy_van",
+ "title": "Groovy Van v4.1",
+ "at": "2026-11-29T06:12:48.884Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Reads clearly as a cartoon Mystery Machine-style van with a blue top, lime body, orange flowers and orange wheels, but the blue waves are a small raised strip rather than the sheet's waves rising from the sills.",
+   "problems": [
+    {
+     "part": "Blue wave strip (both sides)",
+     "problem": "The waves are a thick, glossy, raised extrusion sitting mid-panel on the rub strip, with a band of lime visible below them. They do not rise from the sill as the sheet and the v4 brief require. In the in-game side view the strip looks like a stuck-on block, with lumpy highlights along its peaks. Thi",
+     "severity": "major"
+    },
+    {
+     "part": "Blue wave strip vs cargo door",
+     "problem": "The cargo door outline and its seam line run straight through the wave strip, so the raised wave crosses an opening door. This underlines that it is a separate piece rather than paint.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lower body ahead of and behind the arches",
+     "problem": "Removing the end wave pieces leaves the nose sill and rear quarter as plain lime. The sheet's continuous blue lower edge is lost, so the van reads less like the reference at a distance.",
+     "severity": "minor"
+    },
+    {
+     "part": "Nose / front fascia",
+     "problem": "In the studio renders the nose shades to a pale, washed-out yellow, clearly different from the lime sides. The nose flower turns a gold-yellow that barely shows against it. In game it is orange and saturated, so check the material and colour consistency of the front panel.",
+     "severity": "minor"
+    },
+    {
+     "part": "Flowers",
+     "problem": "The flowers are fewer and smaller than on the sheet, with one very small flower near the rear on each side. They read a bit sparse against the sheet's big flowers.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The van is clean, well-proportioned and instantly recognisable, with good wheels, chrome, rack, ladder and lamps, and no floating or broken geometry. The main issue is the blue wave strip: it is a raised, floating band with lime beneath it and the door seam running through it, so it still reads as a stuck-on piece rather than waves rising from the sills. Rework it as flush paint or a sill-hugging shape and even out the washed-out nose colour, and it will be ready."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A cartoon 1960s Mystery Machine-style van with custom mounted weapons",
+   "problems": [
+    {
+     "part": "front wheel arches",
+     "problem": "The front wheel arches are fitted with massive solid black fender spats/covers that hide the upper half of the front wheels, creating an awkward asymmetry with the open rear arches and deviating drastically from the reference van design.",
+     "severity": "major"
+    },
+    {
+     "part": "side wave mouldings",
+     "problem": "The blue waves are modelled as puffy, bulging 3D volumes rather than painted graphics, and the horizontal black rub strip awkwardly clips straight through the middle of the wave peaks.",
+     "severity": "major"
+    },
+    {
+     "part": "front fascia and hood",
+     "problem": "The front end extends out into an elongated, stepped snout with sharp pinched triangular creases running down from the A-pillar base, rather than a proper flat cab-over van front.",
+     "severity": "minor"
+    },
+    {
+     "part": "flower decorations",
+     "problem": "The orange flowers are thick 3D floating badges glued over functional panel shut lines (notably across the cargo door seam) instead of being mapped textures.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While the colours and overall groovy theme are immediately recognizable, the model suffers from strange mesh choices: massive black spats blocking the front wheels, chunky 3D puffy wave geometry intersected by the rub strip, and an awkward stepped snout with pinched shading on the front nose."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A cartoon-style Mystery Machine-inspired van, closely matching the intended reference with correct blue-over-lime colour split, blue waves, orange flowers, and orange wheels.",
+   "problems": [],
+   "summary": "This version fixes the previous issues: the blue wave pieces ahead of the front wheel and behind the rear wheel are gone, and the waves now run cleanly between the arches. The colour split, flower placement, and overall proportions match the reference well. No floating, poking, or missing parts are visible, and the wheels are well positioned. This is a polished, game-ready novelty van."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_groovy_van_v4_1.jpg",
+  "ccc_groovy_van_v4_1_vs_sheet.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}
