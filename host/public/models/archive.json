@@ -1736,6 +1736,60 @@
    "from": "Models",
    "why": "Replaced by cr_stegosaurus_v2 on 2026-11-29: working mouth (inside, tongue, teeth) with Eat, Browse and Roar, and the shoulder/haunch crease in Run fixed. Kept for rollback.",
    "glb": "/models/data/cr_stegosaurus_v1.glb"
+  },
+  {
+   "id": "cr_stegosaurus_v2",
+   "title": "Plate-back",
+   "note": "New plate-backed dinosaur for the jungle maps (about 8.5 m). Two staggered rows of seventeen plates, tallest over the hips, coloured dark at the base through re",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Edgar 2026-11-29 15:54Z rejected the kit-built animals again (\"the shitty assets or animals that we deleted\"): kit look (recon/creatures ckit.py) is not wanted; needs a realistic rebuild. Kept for rollback.",
+   "glb": "/models/data/cr_stegosaurus_v2.glb"
+  },
+  {
+   "id": "cr_polar_bear_v2",
+   "title": "Polar bear",
+   "note": "Polar bear for the arctic maps (about 2.5 m long, 1.3 m at the shoulder). Heavy barrel body with a high rump, long low-carried neck, narrow tapered head with a ",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Edgar 2026-11-29 15:54Z rejected the kit-built animals again (\"the shitty assets or animals that we deleted\"): kit look (recon/creatures ckit.py) is not wanted; needs a realistic rebuild. Kept for rollback.",
+   "glb": "/models/data/cr_polar_bear_v2.glb"
+  },
+  {
+   "id": "cr_arctic_wolf_v2",
+   "title": "Arctic wolf",
+   "note": "White wolf for the arctic maps (about 1.75 m nose to tail tip, 0.95 m tall to the ear tips). Lean deep-chested body, long legs with padded paws and claws, uprig",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Edgar 2026-11-29 15:54Z rejected the kit-built animals again (\"the shitty assets or animals that we deleted\"): kit look (recon/creatures ckit.py) is not wanted; needs a realistic rebuild. Kept for rollback.",
+   "glb": "/models/data/cr_arctic_wolf_v2.glb"
+  },
+  {
+   "id": "cr_elk_v2",
+   "title": "Elk",
+   "note": "Bull elk for the forest and mountain maps (about 2.6 m long, 1.7 m tall to the antler tips). Tan body, dark chocolate neck mane and head, pale rump patch, dark ",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Edgar 2026-11-29 15:54Z rejected the kit-built animals again (\"the shitty assets or animals that we deleted\"): kit look (recon/creatures ckit.py) is not wanted; needs a realistic rebuild. Kept for rollback.",
+   "glb": "/models/data/cr_elk_v2.glb"
+  },
+  {
+   "id": "cr_moose_v2",
+   "title": "Moose",
+   "note": "Bull moose for the northern forest maps (about 3 m long, 2 m tall to the antler tips). Tall shoulder hump, long pale legs, near-black coat, long overhanging nos",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Edgar 2026-11-29 15:54Z rejected the kit-built animals again (\"the shitty assets or animals that we deleted\"): kit look (recon/creatures ckit.py) is not wanted; needs a realistic rebuild. Kept for rollback.",
+   "glb": "/models/data/cr_moose_v2.glb"
+  },
+  {
+   "id": "cr_grizzly_v2",
+   "title": "Grizzly bear",
+   "note": "Grizzly for the mountain and forest maps (about 2.3 m long, 1.4 m tall over the shoulder hump). Big shoulder hump, broad head with round ears, brown coat with a",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Edgar 2026-11-29 15:54Z rejected the kit-built animals again (\"the shitty assets or animals that we deleted\"): kit look (recon/creatures ckit.py) is not wanted; needs a realistic rebuild. Kept for rollback.",
+   "glb": "/models/data/cr_grizzly_v2.glb"
   }
  ]
 }
