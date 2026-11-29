@@ -49,6 +49,9 @@ def fit_one(args):
     mesh = PF.load_mesh(model)
     _, yaw, pitch = VIEWS[key]
     inits = [[yaw + dy, pitch + dp, 0, d, f, 0, 0, 0.6] for dy in (-12, 12) for dp in (-5, 5) for d, f in ((5.5, 420), (8.0, 650))]
+    prev = os.environ.get('MF_INIT_DIR')       # also start from a previous build's solved camera (a lone solve can land in a worse camera)
+    if prev and os.path.exists(os.path.join(prev, key + '_fit.json')):
+        inits.append(list(json.load(open(os.path.join(prev, key + '_fit.json')))['camera'].values()))
     p, score = PF.fit(mesh, mask, inits)
     H, W = mask.shape; mm = PF.render(mesh, p, W, H)
     cv2.imwrite(prefix + '_overlay.png', PF.overlay(rgba, mask, mm))
