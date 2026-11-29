@@ -1,0 +1,64 @@
+{
+ "id": "ccc_mopar_v4",
+ "title": "'70 Muscle Coupe v4 (trunk + bumper lines)",
+ "at": "2026-11-29T15:58:01.356Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A purple 1970s Mopar-style muscle coupe whose rear now shows a convincing deck-lid shut line and a tail-panel break above the chrome bumper, matching the requested change.",
+   "problems": [
+    {
+     "part": "Rear bumper (lower right end, first close-up)",
+     "problem": "Faint blotchy dark streaks in the chrome shading suggest slightly uneven normals or wavy geometry on the bumper's underside curve.",
+     "severity": "minor"
+    },
+    {
+     "part": "Right rear quarter / C-pillar blend (first close-up)",
+     "problem": "Slight wavy shading where the quarter panel rolls into the rear deck, visible in the highlight.",
+     "severity": "minor"
+    },
+    {
+     "part": "Deck-lid and tail-panel grooves",
+     "problem": "The grooves read correctly as dark gaps, but at 5.5 mm they become very thin hairlines in the wider rear views. They may disappear at in-game camera distance.",
+     "severity": "minor"
+    },
+    {
+     "part": "Review coverage",
+     "problem": "Only rear close-ups are of v4; the full turnaround is of v2, so the unchanged front and sides of the v4 file cannot be checked directly from these renders.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The new trunk seam and the line above the bumper are cut cleanly, follow the deck lid and tail panel properly, and read as real panel gaps with no floating tubes, holes or flicker. Only small shading wobbles on the bumper and rear quarter are visible, plus a risk that the thin seams fade at gameplay distance. It is fine to replace v3 with this version."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 10,
+   "looks_like": "1970 Dodge Charger / Mopar muscle coupe",
+   "problems": [],
+   "summary": "The modeled panel gaps for the trunk lid and lower rear tail panel / bumper break are cleanly integrated, well-proportioned, and resolve the missing shut line issue without causing any shading artifacts or geometry errors. The model is clean and ready for release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized 1970s muscle coupe with accurate new trunk and bumper shut lines, matching the intended update.",
+   "problems": [],
+   "summary": "The new trunk and bumper shut lines are clean, even, and convincingly deep, reading well as real panel gaps from all angles. There are no floating or misplaced parts, holes, or visible mesh issues. The rest of the model remains polished and consistent with the approved version. This is a solid, game-ready update."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": true,
+ "ready_votes": 3,
+ "release": true,
+ "pictures": [
+  "ccc_mopar_v4.jpg",
+  "ccc_mopar_v4_rear_views.jpg",
+  "ccc_mopar_v2_views.jpg"
+ ]
+}

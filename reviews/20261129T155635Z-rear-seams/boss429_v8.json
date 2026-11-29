@@ -1,0 +1,80 @@
+{
+ "id": "boss429_v8",
+ "title": "Boss 429 Mustang v8 (trunk + valance lines)",
+ "at": "2026-11-29T15:57:44.590Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A dark 1969 Boss 429 Mustang fastback from the rear, faithful to the approved v7, but the new deck-lid and valance shut lines this version exists to add barely read in these renders.",
+   "problems": [
+    {
+     "part": "Deck-lid seam (rear deck behind fastback glass)",
+     "problem": "The seam does not read as a dark gap. The sides of the deck show only faint shading creases, and there is no distinct line across the front of the lid behind the glass trim. In the top-down rear view it looks like a soft raised slab, not a cut 12 mm groove with a near-black floor.",
+     "severity": "major"
+    },
+    {
+     "part": "Valance break under chrome rear bumper",
+     "problem": "No clear horizontal groove is visible below the bumper in the close-up or the straight-on rear view. The lower panel merges into the bumper shadow, so the requested valance line is not evident.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear deck surface around the seam",
+     "problem": "There is uneven, wavy shading on the deck near the left and right edges, with a sharp crease highlight at the right rear quarter where the deck meets the tail panel. It suggests the groove cut has disturbed the surface smoothing.",
+     "severity": "minor"
+    },
+    {
+     "part": "Review renders",
+     "problem": "The model is only shown in near-black paint. The claim that the grooves read on any paint colour cannot be checked, because a dark floor on dark paint is the hardest case to see.",
+     "severity": "minor"
+    },
+    {
+     "part": "Exhaust tips",
+     "problem": "The tips splay outward at an angle below the bumper and look somewhat detached from the underbody.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The car itself is the approved v7 and still looks good, but the whole point of v8 is visible trunk and valance shut lines, and in these renders they are either too faint or not there. Make the deck-lid outline, including the cross line behind the glass, and the valance break clearly read as dark gaps. Smooth out the waviness around the cut, then re-render on a light paint colour to prove it. Until then, keep v7 in the game."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "1969 Ford Mustang Boss 429 fastback",
+   "problems": [
+    {
+     "part": "rear decklid / quarter panel transition",
+     "problem": "Slight surface pinching and sharp specular reflection where the new trunk shut line terminates near the upper corner of the quarter panel haunch",
+     "severity": "minor"
+    },
+    {
+     "part": "fuel filler cap",
+     "problem": "Center gas cap on the rear fascia is an untextured blank disc",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The trunk and rear valance shut lines successfully add the requested panel definition without introducing mesh tears or geometry errors. The model holds its muscle car proportions well and is ready for integration."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "This model reads as a stylized Boss 429 Mustang fastback with clear, realistic trunk and valance shut lines added to the rear deck and tail panel.",
+   "problems": [],
+   "summary": "The new trunk and valance shut lines are clean, consistent, and visually convincing from all angles. There are no visible geometry or shading issues, and the lines read well against the paint. The rest of the model remains solid and polished. This is ready for game release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 2,
+ "release": true,
+ "pictures": [
+  "boss429_v8.jpg",
+  "boss429_v8_rear_views.jpg",
+  "boss429_v7_views.jpg"
+ ]
+}

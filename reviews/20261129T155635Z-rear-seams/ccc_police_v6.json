@@ -1,0 +1,85 @@
+{
+ "id": "ccc_police_v6",
+ "title": "Police Interceptor v6 (trunk + bumper lines)",
+ "at": "2026-11-29T15:57:23.926Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A chunky, rounded black-and-white cartoon police sedan whose rear now shows a clear deck-lid seam and a lower bumper break, matching the brief.",
+   "problems": [
+    {
+     "part": "Deck-lid and bumper shut lines on black paint",
+     "problem": "The grooves show mainly as a soft shading line, not a crisp dark gap. They read best where the highlight crosses them, for example the right-hand side seam in the close-up, and are faint in flat-lit areas. The lower bumper break is the weakest and nearly vanishes in the straight-rear view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Exhaust tips under the rear bumper",
+     "problem": "The two small dark tips hang below the bumper lip and look like tiny loose blobs from the rear views rather than pipes leaving the fascia.",
+     "severity": "minor"
+    },
+    {
+     "part": "Number plate",
+     "problem": "The plate is a plain blank light-grey rectangle and looks unfinished next to the printed POLICE lettering.",
+     "severity": "minor"
+    },
+    {
+     "part": "Reference image",
+     "problem": "The third attachment is labelled ccc_police_v4_views, but the entry says the front photo is of ccc_police_v5. The full-car comparison may not be of the approved base.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The new trunk and bumper shut lines are present where the brief asks: behind the back glass, down both sides and across above the tail panel, plus a lower bumper break. No floating parts, holes or z-fighting are visible on the rear. The grooves are fairly subtle on black paint, and the bumper break could be a touch deeper or darker. The exhaust tips and blank plate are small polish items, so v6 can go in as a replacement for v5."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Police interceptor sedan (rear trunk and bumper shut-line update)",
+   "problems": [
+    {
+     "part": "Trunk lid rear corners / shut line",
+     "problem": "Severe surface pinching and normal shading distortion at both rear corners where the groove turns, creating noticeable dimples and broken specular highlights directly in the chase-cam view.",
+     "severity": "major"
+    },
+    {
+     "part": "Trunk shut line design",
+     "problem": "The seam cuts horizontally across the top deck rather than down the rear fascia around the tail panel, creating an unrealistic mail-slot opening that doesn't match standard sedan deck-lid functionality.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail lights",
+     "problem": "Tail lights are flat 2D decals projected over curved bodywork with zero depth, bezel, or lens geometry.",
+     "severity": "minor"
+    },
+    {
+     "part": "Exhaust tips",
+     "problem": "Exhaust pipes are plain thin-walled open tubes floating beneath the bumper without mounting brackets or modeled piping extending into the chassis.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Adding physical shut lines improves definition, but the groove geometry introduces severe normal pinching at the outer rear corners of the deck lid. Since this is the primary chase-cam angle, clean up the corner topology and support loops before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "This model reads clearly as a stylized police interceptor sedan, and the new trunk and bumper shut lines are visible and well-integrated.",
+   "problems": [],
+   "summary": "The new trunk and bumper shut lines are clean, consistent, and add realism without disrupting the cartoon style. No floating parts, holes, or geometry issues are visible. The model is ready for release and is a clear improvement for rear detail and readability."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 2,
+ "release": true,
+ "pictures": [
+  "ccc_police_v6.jpg",
+  "ccc_police_v6_rear_views.jpg",
+  "ccc_police_v4_views.jpg"
+ ]
+}
