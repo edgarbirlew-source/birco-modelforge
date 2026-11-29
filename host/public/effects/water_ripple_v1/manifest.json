@@ -1,0 +1,33 @@
+{
+  "format": "modelforge-effect-flipbook/1",
+  "id": "vfx-water-impact-ripple",
+  "version": 1,
+  "status": "unreviewed_candidate",
+  "source": "Original ModelForge CPU recipe. No third-party source assets.",
+  "rights": "pending_owner_review",
+  "mode": "baked_flipbook",
+  "loop": true,
+  "seed": 2863,
+  "frames": 48,
+  "fps": 24,
+  "columns": 8,
+  "rows": 6,
+  "duration_s": 2.0,
+  "order": "row-major, starting top left",
+  "color_space": "sRGB",
+  "alpha": "straight",
+  "tiers": {
+    "desktop": {
+      "file": "water-ripple-desktop.png",
+      "sha256": "423cc479e8fccbaca62fa64ad9fe45007b48a690ca11070951d0bbf6b6e615ab",
+      "bytes": 357478,
+      "frame_pixels": 144
+    },
+    "mobile": {
+      "file": "water-ripple-mobile.png",
+      "sha256": "e4c0187ddc678ba99fb7212a80dafcaf60e81b364fe15406977176a553f8ffe3",
+      "bytes": 100934,
+      "frame_pixels": 64
+    }
+  }
+}

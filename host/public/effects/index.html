@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>ModelForge Effects</title>
+  <link rel="stylesheet" href="/mf-mobile.css">
+  <style>
+    body { margin:0; color:var(--mf-ink,#0f1d2e); background:var(--mf-bg,#e9edf2); font:15px/1.5 system-ui,sans-serif }
+    main { max-width:680px; margin:auto; padding:16px 16px 40px }
+    h1 { font-size:22px; margin:4px 0 }
+    .card { background:var(--mf-surface,#fff); border:1px solid var(--mf-line,#d3dae4); border-radius:6px; padding:14px }
+    .small { font-size:13px; color:var(--mf-muted,#566579) }
+    canvas { display:block; width:100%; max-width:360px; height:auto; margin:12px auto; background:#263a48; border-radius:6px }
+    .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:10px }
+    .range { display:grid; gap:4px }
+    input,button,select { font:inherit; accent-color:var(--mf-accent,#e8590c) }
+    button { padding:8px 12px; border:1px solid var(--mf-line,#d3dae4); border-radius:6px; color:inherit; background:var(--mf-bg,#e9edf2) }
+    .downloads { display:flex; flex-wrap:wrap; gap:8px 16px; margin:12px 0 }
+  </style>
+  <script src="/mf-shell.js" defer></script>
+  <script src="/effects/ripple-preview.mjs" type="module"></script>
+</head>
+<body>
+  <main>
+    <h1>Environmental effects</h1>
+    <section class="card" aria-labelledby="effect-title">
+      <h2 id="effect-title">Water impact ripple</h2>
+      <p class="small" id="effect-status" aria-live="polite">Loading…</p>
+      <canvas id="ripple" width="360" height="360" aria-label="Animated water ripple preview"></canvas>
+      <fieldset id="effect-controls" disabled>
+        <legend>Preview controls</legend>
+        <div class="controls">
+          <button id="effect-play" type="button">Play</button>
+          <label>Loop <input id="effect-loop" type="checkbox" checked></label>
+          <label class="range">Frame <input id="effect-frame" type="range" min="0" value="11"></label>
+          <label class="range">Speed <input id="effect-speed" type="range" min=".5" max="2" value="1" step=".1"></label>
+          <label class="range">Intensity <input id="effect-intensity" type="range" min=".2" max="1" value="1" step=".05"></label>
+          <label class="range">Scale <input id="effect-scale" type="range" min=".5" max="1" value=".95" step=".05"></label>
+          <label>Tint <input id="effect-color" type="color" value="#80b6c1"></label>
+          <label>Background <select id="effect-bg"><option value="#263a48">Dark</option><option value="#dee5ed">Light</option></select></label>
+        </div>
+      </fieldset>
+      <div class="downloads">
+        <a href="water_ripple_v1/water-ripple-desktop.png" download>Desktop atlas</a>
+        <a href="water_ripple_v1/water-ripple-mobile.png" download>Mobile atlas</a>
+        <a href="water_ripple_v1/manifest.json" download>Flipbook metadata</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
