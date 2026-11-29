@@ -19,10 +19,12 @@
     .group { margin: 12px 0 0; }
     .group h3 { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
     .btns { display: flex; flex-wrap: wrap; gap: 6px; }
-    .btns button[aria-pressed="true"] { background: #fdf2e8; border-color: #e8590c; }
+    .btns button[aria-pressed="true"] { background: #fdf2e8; border-color: #e8590c; color: #4a1d03; }
     .sheet img { width: 100%; height: auto; border-radius: 5px; border: 1px solid var(--line); background: #fff; }
     .sheet { margin: 12px 0 0; }
-    .banner { border: 1px solid #e8590c; background: #fff7ef; border-radius: 6px; padding: 10px 12px; margin-bottom: 14px; }
+    /* light cards always carry their own dark text (the app theme can make --ink light) */
+    .banner { border: 1px solid #e8590c; background: #fff7ef; color: #2b1a0e; border-radius: 6px; padding: 10px 12px; margin-bottom: 14px; }
+    .banner b { color: #8a3206; }
     ul.notes { padding-left: 20px; }
   </style>
 </head>
