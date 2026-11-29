@@ -166,7 +166,7 @@ def wheel(name, pos, R, rr, width, style, side, mats=('rubber_tyre', 'rim_metal'
             for i in range(2): bm.faces.new((vs[2 * i], vs[2 * i + 1], vs[2 * i + 3], vs[2 * i + 2])).material_index = 5
     else:
         n = {'five': 5, 'deep5': 5, 'forged10': 10, 'track': 5, 'rally': 5}.get(style, spokes)
-        dish_d = {'deep5': 0.11, 'five': 0.06, 'forged10': 0.05, 'track': 0.045, 'rally': 0.035}.get(style, 0.05)
+        dish_d = {'deep5': 0.11, 'five': 0.06, 'forged10': 0.05, 'track': 0.075, 'rally': 0.035}.get(style, 0.05)
         lathe(bm, [(face - 0.03, rr - 0.02), (face - dish_d - 0.05, rr * 0.5), (-hw * 0.5, rr * 0.45)], 48, 5 if style == 'rally' else 1)     # inner barrel face
         lathe(bm, [(-0.02, 0.0), (-0.02, 0.17), (0.005, 0.17), (0.005, 0.0)], 40, 3)                              # brake disc
         for k in range(n):
@@ -177,6 +177,8 @@ def wheel(name, pos, R, rr, width, style, side, mats=('rubber_tyre', 'rim_metal'
             q = [v - Vector((0.035, 0, 0)) for v in p]; vs = [bm.verts.new(v) for v in p + q]
             for ix in [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]: bm.faces.new([vs[i] for i in ix]).material_index = 1
         lathe(bm, [(face - dish_d - 0.02, 0.0), (face - dish_d - 0.02, 0.09), (face - dish_d + 0.012, 0.085), (face - dish_d + 0.018, 0.04), (face - dish_d + 0.022, 0.0)], 30, 1)
+        if style == 'track':   # mf18 (release review: flat rims, no hub): a six-sided centre-lock nut on the deeper dish
+            lathe(bm, [(face - dish_d + 0.02, 0.0), (face - dish_d + 0.02, 0.042), (face - dish_d + 0.04, 0.040), (face - dish_d + 0.046, 0.026), (face - dish_d + 0.048, 0.0)], 6, 2)
         for k in range(5):
             a = 2 * math.pi * k / 5 + math.pi / 5
             lathe(bm, [(face - dish_d + 0.012, 0.0), (face - dish_d + 0.012, 0.011), (face - dish_d + 0.026, 0.009), (face - dish_d + 0.026, 0.0)], 8, 2,
