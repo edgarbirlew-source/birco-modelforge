@@ -37,4 +37,6 @@ def write_glb(path,meshes,root=None,extras=None):
     j['buffers']=[{'byteLength':len(bin_)}]
     js=json.dumps(j).encode(); js+=b' '*((4-len(js)%4)%4)
     out=struct.pack('<III',0x46546C67,2,12+8+len(js)+8+len(bin_))+struct.pack('<II',len(js),0x4E4F534A)+js+struct.pack('<II',len(bin_),0x004E4942)+bytes(bin_)
-    open(path,'wb').write(out); return len(out)
+    with open(path, 'wb') as output:
+        output.write(out)
+    return len(out)

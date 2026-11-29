@@ -520,8 +520,13 @@ function primWeights(sk, prim, G, cell) {
       const row2 = [[jw, bi.jaw], ...keep].slice(0, 4); while (row2.length < 4) row2.push([0, 0]); const s2 = row2.reduce((t, r) => t + r[0], 0) || 1;
       for (let k = 0; k < 4; k++) { joints[i * 4 + k] = row2[k][1]; weights[i * 4 + k] = row2[k][0] / s2; }
     }
-    // weights stored as float: make the four add to exactly 1 in 32-bit, as the glTF rules ask
-    const sum = weights[i * 4] + weights[i * 4 + 1] + weights[i * 4 + 2]; weights[i * 4 + 3] = Math.max(0, 1 - sum);
+    // Apply the floating-point remainder to an active influence. A zero-weight slot must name joint 0.
+    const offset = i * 4;
+    const trailingWeight = weights[offset + 1] + weights[offset + 2] + weights[offset + 3];
+    weights[offset] = Math.max(0, 1 - trailingWeight);
+    for (let slot = offset; slot < offset + 4; slot++) {
+      if (weights[slot] === 0) joints[slot] = 0;
+    }
   }
   return { joints, weights };
 }

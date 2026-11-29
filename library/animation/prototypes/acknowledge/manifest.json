@@ -1,0 +1,114 @@
+{
+  "id": "mf-motion-acknowledge-v1",
+  "name": "Acknowledge",
+  "category": "gesture",
+  "stage": "unreviewed_prototype",
+  "version": 1,
+  "duration_seconds": 1.2,
+  "source_fps": 30,
+  "source_frames": 37,
+  "root_motion": "none",
+  "contacts": [
+    "foot.L",
+    "foot.R"
+  ],
+  "rig_family": "ModelForge Season 1 17-bone humanoid",
+  "license": "Original BIRCO-authored motion; internal prototype",
+  "source_script": "recon/characters/cohen_v4/anim.py",
+  "artifacts": {
+    "cohen-acknowledge.bvh": {
+      "bytes": 21112,
+      "sha256": "58e494dd0479e60c76db740bb76b905a35af1a7bdbc7dfcb379e74d6e92cd661"
+    },
+    "cohen-acknowledge.glb": {
+      "bytes": 19976,
+      "sha256": "181528d361b0589fc4080dff3734f49e25853fdb10d382930b4c621a0d21ed5f"
+    },
+    "dumpy_v2-acknowledge.bvh": {
+      "bytes": 21227,
+      "sha256": "d5aaf4d39f2fa25ba39e57ed3f7b718cc7cc72ce82b424cb5e58518e37399c44"
+    },
+    "dumpy_v2-acknowledge.glb": {
+      "bytes": 19760,
+      "sha256": "9724cb9e5d9dd17f9a0537615ce23b6b1426e390fe1e59f83fe59a4b92ddfd9f"
+    }
+  },
+  "validation": {
+    "cohen": {
+      "rig": "host/public/models/data/cohen.glb",
+      "sha256": "1f4e7870149d408ae6b7d5097cfc76d01e35f1d7b77b93558012766b0b5066ed",
+      "checks": {
+        "bvh": {
+          "mode": "bvh",
+          "file": "cohen-acknowledge.bvh",
+          "animated_frames": 37,
+          "sampled_duration_seconds": 1.2,
+          "head_excursion_degrees": 12.368,
+          "ending_head_delta_degrees": 0.0,
+          "foot_motion_m": 0.0,
+          "hip_motion_m": 0.0
+        },
+        "model": {
+          "mode": "model",
+          "file": "cohen-acknowledge-model.glb",
+          "animated_frames": 30,
+          "sampled_duration_seconds": 1.2083,
+          "head_excursion_degrees": 12.322,
+          "ending_head_delta_degrees": 0.0,
+          "foot_motion_m": 0.0,
+          "hip_motion_m": 0.0
+        },
+        "khronos": {
+          "numErrors": 0,
+          "numWarnings": 0
+        },
+        "three_r160": {
+          "duration": 1.2000000476837158,
+          "tracks": 51,
+          "peakHeadDegrees": 12.367988972023696
+        }
+      }
+    },
+    "dumpy_v2": {
+      "rig": "host/public/models/data/dumpy_v2.glb",
+      "sha256": "48959ae11d68092467c7f95e426a1db2e506dcde69cac9a893f24e8293c0606b",
+      "checks": {
+        "bvh": {
+          "mode": "bvh",
+          "file": "dumpy_v2-acknowledge.bvh",
+          "animated_frames": 37,
+          "sampled_duration_seconds": 1.2,
+          "head_excursion_degrees": 12.368,
+          "ending_head_delta_degrees": 0.0,
+          "foot_motion_m": 0.0,
+          "hip_motion_m": 0.0
+        },
+        "model": {
+          "mode": "model",
+          "file": "dumpy_v2-acknowledge-model.glb",
+          "animated_frames": 30,
+          "sampled_duration_seconds": 1.2083,
+          "head_excursion_degrees": 12.322,
+          "ending_head_delta_degrees": 0.0,
+          "foot_motion_m": 0.0,
+          "hip_motion_m": 0.0
+        },
+        "khronos": {
+          "numErrors": 0,
+          "numWarnings": 0
+        },
+        "three_r160": {
+          "duration": 1.2000000476837158,
+          "tracks": 51,
+          "peakHeadDegrees": 12.367982222654547
+        }
+      }
+    }
+  },
+  "reviewers": {
+    "status": "not_run",
+    "passed": 0
+  },
+  "owner_approval": "not_requested",
+  "model_geometry_bundled": false
+}

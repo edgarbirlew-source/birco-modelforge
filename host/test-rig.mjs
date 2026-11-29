@@ -13,7 +13,20 @@ async function check(id, kind, type, clips, bones) {
   assert.deepEqual(r.clips, clips); assert.ok(r.checks.every(c => c.pass !== false), id + ' checks ' + JSON.stringify(r.checks));
   const re = await readGLB(r.bytes);
   assert.deepEqual(re.json.animations.map(a => a.name), clips);
-  if (bones) { assert.equal(re.json.skins[0].joints.length, bones); assert.ok(re.json.meshes.every(m => m.primitives.every(p => p.attributes.JOINTS_0 != null && p.attributes.WEIGHTS_0 != null))); }
+  if (bones) {
+    assert.equal(re.json.skins[0].joints.length, bones);
+    for (const mesh of re.json.meshes) for (const primitive of mesh.primitives) {
+      const joints = re.json.accessors[primitive.attributes.JOINTS_0];
+      const weights = re.json.accessors[primitive.attributes.WEIGHTS_0];
+      assert.equal(joints.count, weights.count, id + ': every joint slot has a weight');
+      const jointView = re.views[joints.bufferView], weightView = re.views[weights.bufferView];
+      for (let slot = 0; slot < joints.count * 4; slot++) {
+        if (weightView.readFloatLE((weights.byteOffset || 0) + slot * 4) === 0) {
+          assert.equal(jointView[(joints.byteOffset || 0) + slot], 0, id + ': zero-weight slots must use joint 0');
+        }
+      }
+    }
+  }
   const again = await rigModel(r.bytes, { kind }); assert.equal(again.changed, false); assert.equal(again.already, true);
   console.log('ok', id, type, clips.join(','), r.seconds + 's');
 }

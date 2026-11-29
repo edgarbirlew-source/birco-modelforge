@@ -25,6 +25,7 @@ import sys, json, numpy as np, trimesh
 from PIL import Image
 sys.path.insert(0, __file__.rsplit('/', 1)[0]); from write import write_glb
 from trim import trim_to
+from mouth_export import mouth_surface, throat_rest_normals
 
 A = sys.argv[1:]; IN, OUT = A[0], A[1]
 opt = lambda k, d: ([a.split('=', 1)[1] for a in A if a.startswith('--' + k + '=')] or [d])[-1]   # the last one given wins
@@ -72,7 +73,7 @@ if opt('crease', '0') == '1':
         if q.any(): zx[i] = V[q, 2].max()
     best, yc = 0, None
     for i in range(2, 28):
-        if np.isnan(zx[i]): continue
+        if np.isnan(zx[i]) or not np.isfinite(zx[:i]).any() or not np.isfinite(zx[i + 1:]).any(): continue
         dep = min(np.nanmax(zx[:i]), np.nanmax(zx[i + 1:])) - zx[i]
         if dep > best: best, yc = dep, (yb_[i] + yb_[i + 1]) / 2
     if yc is not None and best > .03 * Lh:
@@ -397,14 +398,14 @@ parts = [{'name': 'body', 'P': V2, 'F': F2, 'N': BN, 'UV': np.c_[UV2[:, 0], 1 - 
 # the back of the mouth goes almost black and nothing inside shines (Edgar 2026-11-29 14:01Z, T-rex and Utahraptor:
 # "darken the back of his throat"; the grey he saw was the light's reflection off the inside)
 MN = nrm(MP, MF); bk = MP[MF].mean(1)[:, 2] < zc + float(opt('backdark', '0.35')) * span
-parts.append({'name': 'mouth', 'P': MP, 'F': MF[~bk], 'N': MN, 'color': (.03, .007, .006, 1), 'rough': 1.0, 'metal': 0.0,
-              'double': True, 'spec': .25, 'attrs': {'_JAW': MJ}})
+if (~bk).any():
+    parts.append(mouth_surface('mouth', MP, MF[~bk], MN, MJ, color=(.03, .007, .006, 1), rough=1.0, metal=0.0, spec=.25))
 if bk.any():
-    parts.append({'name': 'mouth_back', 'P': MP, 'F': MF[bk], 'N': MN, 'color': (.006, .0015, .0012, 1), 'rough': 1.0, 'metal': 0.0,
-                  'double': True, 'spec': 0.0, 'attrs': {'_JAW': MJ}})
+    parts.append(mouth_surface('mouth_back', MP, MF[bk], MN, MJ, color=(.006, .0015, .0012, 1), rough=1.0, metal=0.0, spec=0.0))
 for k_, (P_, F_, J_) in enumerate(beak_parts):
-    parts.append({'name': 'beak_inside_%d' % k_, 'P': P_, 'F': F_, 'N': nrm(P_, F_), 'color': tuple(.6 * c for c in SKIN) + (1,), 'rough': .6,
-                  'metal': 0.0, 'double': True, 'attrs': {'_JAW': J_}})
+    if len(F_):
+        parts.append(mouth_surface('beak_inside_%d' % k_, P_, F_, nrm(P_, F_), J_,
+                                   color=tuple(.6 * c for c in SKIN) + (1,), rough=.6, metal=0.0))
 wf = (LF < n_web).all(1) if WEB else np.zeros(len(LF), bool)
 parts.append({'name': 'lips', 'P': LP, 'F': LF[~wf], 'N': LN, 'color': LIPC + (1,), 'rough': .7, 'metal': 0.0,
               'double': True, 'attrs': {'_JAW': LJ}})
@@ -420,7 +421,9 @@ if wf.any():
     wtex = Image.fromarray((np.clip(base[None, None] * shade[..., None], 0, 1) * 255).astype(np.uint8))
     parts.append({'name': 'webbing', 'P': LP[:n_web], 'F': LF[wf], 'N': LN[:n_web], 'UV': np.array(wUV), 'tex': wtex, 'rough': .85,
                   'metal': 0.0, 'double': True, 'spec': .3, 'attrs': {'_JAW': LJ[:n_web]}})
-parts.append({'name': 'throat', 'P': thP, 'F': thF, 'N': nrm(thP, thF), 'color': (.003, .0008, .0006, 1), 'rough': 1.0, 'metal': 0.0, 'spec': 0.0,
+# Preserve the collapsed throat corners and their different weights so they can open with the jaw.
+thN = throat_rest_normals(thP, nrm(thP, thF))
+parts.append({'name': 'throat', 'P': thP, 'F': thF, 'N': thN, 'color': (.003, .0008, .0006, 1), 'rough': 1.0, 'metal': 0.0, 'spec': 0.0,
               'double': True, 'attrs': {'_JAW': thJ}})
 if TONGUE:
     parts.append({'name': 'tongue', 'P': tP, 'F': tF, 'N': nrm(tP, tF), 'color': (.17, .045, .04, 1), 'rough': .55, 'metal': 0.0,
