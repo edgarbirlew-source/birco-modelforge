@@ -6,7 +6,7 @@ names=list(M['names']); Dm=M['D']; Vm=M['V']; nA=int(M['nA'])
 # seal the closed mouth at rest: each inner-lip point meets its partner on the other lip (no slit to see teeth through)
 from scipy.spatial import cKDTree
 nS=int(G['nS']); lp=np.array(G['loops'][3],int)+nS; Vm=Vm.copy()
-_d,_i=cKDTree(Vm[lp]).query(Vm[lp],k=2); _m=(Vm[lp]+Vm[lp[_i[:,1]]])/2; Vm[lp]=_m
+_d,_i=cKDTree(Vm[lp]).query(Vm[lp],k=2); _m=(Vm[lp]+Vm[lp[_i[:,1]]])/2; _sealD=_m-Vm[lp]; Vm[lp]=_m
 eyeV=G['eyeV']; eyeF=G['eyeF']; col0=np.load(O+'head_col.npy')
 tag=M['tag']
 _nt=int((tag==2).sum()); _u=np.linspace(-1,1,_nt); _v=np.zeros(_nt)
@@ -101,10 +101,43 @@ def _rotm(axis,deg):
     return np.eye(3)+np.sin(a)*K+(1-np.cos(a))*K@K
 _xa,_ya,_fw=G['xa'],G['ya'],G['fwd']
 HEAD_PIV=(Vm[nS+234]+Vm[nS+454])/2-_ya*0.045-_fw*0.015
+# cheek raise for a real (Duchenne) smile: the cheek pads lift up and forward under the eyes
+def _cheek():
+    D=np.zeros_like(Vm); V=Vm[:nA]
+    for a,b in ((50,280),):
+        for ci in (a,b):
+            c=Vm[nS+ci]; r=np.linalg.norm(V-c,axis=1); g=np.exp(-(r/0.019)**2)
+            ey=min(EY[:,1]); g*=np.clip((ey-0.004-V[:,1])/0.006,0,1)**0.5 if False else 1.0
+            D[:nA]+=g[:,None]*(G["ya"]*0.0045+G["fwd"]*0.0018)[None]
+    return D
+_DCHEEK=_cheek()
+# smile colour cues (flat render shows little shape): warm cheek apples, nasolabial fold and lower-lid crease shadows
+def _smile_maps():
+    V=Vm[:nA]; ap=np.zeros(nA); fold=np.zeros(nA); lid=np.zeros(nA)
+    for ci in (50,280): ap+=np.exp(-(np.linalg.norm(V-Vm[nS+ci],axis=1)/0.017)**2)
+    for a,b,side in ((129,61,-1),(358,291,1)):
+        A=Vm[nS+a]+G['xa']*side*0.004; B=Vm[nS+b]+G['xa']*side*0.006-G['ya']*0.002
+        u=np.clip(((V-A)@(B-A))/((B-A)@(B-A)),0,1); d=np.linalg.norm(V-(A+u[:,None]*(B-A)),axis=1)
+        fold=np.maximum(fold,np.exp(-(d/0.0022)**2)*np.clip(u*4,0,1)*np.clip((1.05-u)*6,0,1))
+    for ci in (145,374):
+        c=Vm[nS+ci]-G['ya']*0.0045; d=V-c; d=np.sqrt((d@G['xa']/2.2)**2+(d@G['ya'])**2+(d@G['fwd'])**2)
+        lid=np.maximum(lid,np.exp(-(d/0.0018)**2))
+    return ap,fold,lid
+_AP,_FOLD,_LID=_smile_maps()
+def smile_col(sm):
+    if sm<=0.01: return COL
+    c=COL.copy(); k=float(np.clip(sm,0,1))
+    c[:nA]*=(1-0.20*k*_FOLD-0.10*k*_LID)[:,None]
+    c[:nA]=c[:nA]*(1+0.05*k*_AP)[:,None]+np.array([0.035,-0.005,-0.005])[None]*(k*_AP)[:,None]
+    return c
 def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0)):
     V=Vm.copy()
+    if w.get('cheekSquint',0): V=V+_DCHEEK*w['cheekSquint']
     for k,v in w.items():
-        if v: V=V+Dm[names.index(k)]*v*GAIN.get(k,1.0)
+        if v and k in names: V=V+Dm[names.index(k)]*v*GAIN.get(k,1.0)
+    # the rest seal only applies to a closed mouth: as the jaw opens, the lips return to where the photos put them (upper lip back up off the teeth)
+    _o=min(1.0,2.5*w.get('jawOpen',0.0)+1.5*max(w.get('mouthUpperUpLeft',0.0),w.get('mouthUpperUpRight',0.0)))
+    if _o>0: V[lp]-=_sealD*_o
     # closed lids never sink into the eyeball
     for e in range(2):
         ids=_near[e]; d=V[ids]-EY[e,:3]; r=np.linalg.norm(d,axis=1); lim=EY[e,3]+0.0007
