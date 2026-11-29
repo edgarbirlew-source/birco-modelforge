@@ -1,0 +1,85 @@
+{
+ "id": "ccc_amphib",
+ "title": "Amphibious Racer",
+ "at": "2026-11-29T03:43:18.849Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A cheerful teal-and-yellow open-top amphibious sports car with a boat-hull lower body, wraparound windscreen, white boat seats and roll bar, closely matching the brief and reading clearly in-game.",
+   "problems": [
+    {
+     "part": "Wheel arch roofs (in-game side view)",
+     "problem": "A thin diagonal yellow sliver shows inside the top of the rear arch, and a fainter one inside the front arch. The yellow hull crease or livery appears to poke through or past the black arch-roof surface.",
+     "severity": "minor"
+    },
+    {
+     "part": "Body paint (in-game)",
+     "problem": "Under the game lighting the near-matte teal comes out as a very saturated, flat cyan with almost no shading on the large deck surfaces. It reads more toy-like than the Workbench teal.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wheel arch liners",
+     "problem": "The black arch liners hang well below the body line, behind and in front of each tyre, like mud flaps. This is acceptable for the squared-arch design but makes the arches look slightly detached from the hull in side view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Stern screw and rudder (in-game rear)",
+     "problem": "Under the transom, the prop and rudder read only as a small brown and black blob, and the rudder plate sits behind the game's bomb mount. It is barely legible as a boat stern.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Amphibious Racer is clean and well proportioned: the wheels are centred in their arches, the hull, strakes, windscreen, seats and nav lamps all read well, and the game's weapon mounts sit sensibly on it. The only visible faults are small yellow slivers inside the wheel arches and a rather flat cyan paint in-game, neither of which blocks release. Worth a quick touch-up of the arch roofs in a later pass."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Amphicar-inspired amphibious sports car with boat hull and weapon mounts",
+   "problems": [
+    {
+     "part": "wheel arches / inner wheel wells",
+     "problem": "Bright yellow lower-hull geometry is poking through the black inner lining of both the front and rear wheel arches.",
+     "severity": "major"
+    },
+    {
+     "part": "windscreen glass",
+     "problem": "The glass shader in-game is completely opaque silver/reflective, obscuring the dashboard, steering wheel, and cockpit interior from front angles.",
+     "severity": "major"
+    },
+    {
+     "part": "rear deck",
+     "problem": "With all louvres, panel seams, fuel cap, and cleats removed for the game export, the rear deck appears as an unfinished, featureless flat slab.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear transom / tail lamps",
+     "problem": "Tail lamp lenses are flat rectangular planes sitting across the cyan/yellow color split without bezels or housing geometry.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The amphibious hull concept fits the game well, but clipping yellow hull geometry inside the wheel wells and an opaque windshield material must be fixed before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "This model clearly reads as a cartoonish amphibious sports car, matching the intended design with a boat-like hull and playful, clean proportions.",
+   "problems": [],
+   "summary": "The in-game model is visually strong and fits the game's style, with all major features present and no visible errors. The wheels are well-placed and centered, the hull is smooth and clean, and the two-tone paint is crisp. All elements are cohesive and nothing appears unfinished or broken. This is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_amphib_v2.jpg",
+  "ccc_amphib_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}
