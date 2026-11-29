@@ -1,0 +1,85 @@
+{
+  "format": "modelforge-interface-sfx/1",
+  "version": 1,
+  "status": "unreviewed_candidate",
+  "source": {
+    "recipe": "tools/sound/make_interface_sounds.mjs",
+    "kind": "original procedural synthesis",
+    "thirdPartyAssets": []
+  },
+  "rights": {
+    "review": "pending_owner_review"
+  },
+  "sampleRate": 48000,
+  "channels": 1,
+  "masterEncoding": "PCM signed 16-bit little-endian",
+  "deliveryEncoding": "Ogg Vorbis",
+  "assets": [
+    {
+      "id": "sfx-ui-confirm",
+      "event": "ui.confirm",
+      "title": "Confirm",
+      "use": "Affirm a successful selection or save.",
+      "seconds": 0.35,
+      "loop": false,
+      "stats": {
+        "peakDbfs": -12,
+        "rmsDbfs": -23.88
+      },
+      "master": {
+        "file": "sfx-ui-confirm.wav",
+        "bytes": 33644,
+        "sha256": "6ba82c62cc029573c18b5a079493bd414677dc9d3d6696a34416ca2a41c83bfe"
+      },
+      "delivery": {
+        "file": "sfx-ui-confirm.ogg",
+        "bytes": 5159,
+        "sha256": "6b37fc663d28e63f41fc7b8434539baefc74925dfe91c66a0176a6590d83d142"
+      }
+    },
+    {
+      "id": "sfx-ui-warning",
+      "event": "ui.warning",
+      "title": "Warning",
+      "use": "Call attention to a blocked action or invalid input.",
+      "seconds": 0.4,
+      "loop": false,
+      "stats": {
+        "peakDbfs": -11,
+        "rmsDbfs": -22.65
+      },
+      "master": {
+        "file": "sfx-ui-warning.wav",
+        "bytes": 38444,
+        "sha256": "70d049050eedc8b5b3fe5ef5c2bfef879c05be658843afd3343ba741d3732d94"
+      },
+      "delivery": {
+        "file": "sfx-ui-warning.ogg",
+        "bytes": 5193,
+        "sha256": "36402e2ca9fae5afb55fbf401a9511107d17e97e181b130a49a7411557159619"
+      }
+    },
+    {
+      "id": "sfx-ui-dismiss",
+      "event": "ui.dismiss",
+      "title": "Dismiss",
+      "use": "Acknowledge closing a panel or cancelling an interaction.",
+      "seconds": 0.24,
+      "loop": false,
+      "stats": {
+        "peakDbfs": -14,
+        "rmsDbfs": -25.79
+      },
+      "master": {
+        "file": "sfx-ui-dismiss.wav",
+        "bytes": 23084,
+        "sha256": "37f6e9d19737936b012957a99d12fc046c2b49b23ba37364b47687bf0b6d12f8"
+      },
+      "delivery": {
+        "file": "sfx-ui-dismiss.ogg",
+        "bytes": 4665,
+        "sha256": "7e6c65be90c3b3f476495050ba659a33d09d8009367641e87af4935eeb94d0f7"
+      }
+    }
+  ]
+}

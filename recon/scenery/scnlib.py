@@ -158,10 +158,12 @@ def ico(sub=1):
     return np.array(V), F
 
 
-def vnoise3(p, seed=0):
-    """smooth value noise in 3D (numpy), p: (n,3)"""
+def vnoise3(p, seed=0, period=None):
+    """Smooth 3D value noise, optionally wrapping the lattice on x, y, z."""
     p = np.asarray(p, float); i = np.floor(p).astype(int); f = p - i; f = f * f * (3 - 2 * f)
     def h(ix, iy, iz):
+        if period is not None:
+            ix, iy, iz = ix % period[0], iy % period[1], iz % period[2]
         v = np.sin(ix * 127.1 + iy * 311.7 + iz * 74.7 + seed * 19.19) * 43758.5453
         return v - np.floor(v)
     out = 0
@@ -173,10 +175,14 @@ def vnoise3(p, seed=0):
     return out
 
 
-def fbm(p, oct=4, seed=0):
+def fbm(p, oct=4, seed=0, period=None):
+    """Octave noise with an optional positive integer period in base lattice cells."""
     s, a, tot = 0, 1, 0
     for o in range(oct):
-        s = s + a * vnoise3(np.asarray(p) * (2 ** o), seed + o); tot += a; a *= .5
+        frequency = 2 ** o
+        octave_period = tuple(c * frequency for c in period) if period is not None else None
+        s = s + a * vnoise3(np.asarray(p) * frequency, seed + o, octave_period)
+        tot += a; a *= .5
     return s / tot
 
 
