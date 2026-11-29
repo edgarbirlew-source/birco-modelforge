@@ -223,7 +223,7 @@ def main():
             bpy.context.view_layer.objects.active = obj
             if lod == 0:
                 bpy.ops.wm.save_as_mainfile(filepath=str(destination / 'master.blend'), compress=True)
-            blib.export(str(destination / f'lod{lod}.glb'))
+            blib.export(str(destination / f'lod{lod}.glb'), tangents=True)
 
 
 if __name__ == '__main__':

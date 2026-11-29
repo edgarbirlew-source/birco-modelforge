@@ -20,4 +20,6 @@ blender -b -t 2 --python-exit-code 1 --python domains/arch/build_cmu.py -- /tmp/
 blender -b -t 2 --python-exit-code 1 --python domains/arch/check_cmu.py -- /tmp/cmu-build /tmp/cmu-check.json
 ```
 
+The GLBs include explicit tangent attributes for their normal maps. This resolves the portability warning from the initial exports. The rebuilt files passed Blender and PerceptiFX again. Khronos reported zero errors and warnings across all four. [Khronos results](../../evidence/cmu_prototype/gltf-validator.json)
+
 The prototypes are for visualization. City-block assembly, IFC/BIM import, target hardware performance and a separate physics collision asset remain untested. All three release-review votes are missing. Owner approval and integration authorization remain pending.
