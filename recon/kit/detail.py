@@ -142,3 +142,23 @@ def densify(o, max_edge, rounds=6):
         bmesh.ops.subdivide_edges(bm, edges=long_, cuts=1, use_grid_fill=True)
     bmesh.ops.triangulate(bm, faces=bm.faces[:])
     bm.to_mesh(o.data); bm.free(); o.data.update()
+
+
+def tuck_under(objs, glass, margin=0.02):
+    """push the vertices of cabin parts (seats, headrests) that poke up through a canopy back down under it (margin below
+    the glass), so nothing shows through the bubble. Works on finished Blender objects in world space; returns the count."""
+    import bpy
+    from mathutils.bvhtree import BVHTree
+    from mathutils import Vector
+    dg = bpy.context.evaluated_depsgraph_get(); gi = glass.matrix_world.inverted(); bvh = BVHTree.FromObject(glass, dg)
+    up, dn, moved = Vector((0, 0, 1)), Vector((0, 0, -1)), 0
+    for o in objs:
+        M, Mi = o.matrix_world, o.matrix_world.inverted()
+        for v in o.data.vertices:
+            w = M @ v.co; loc = gi @ w
+            h = bvh.ray_cast(loc, dn)
+            if h[0] is None or bvh.ray_cast(loc, up)[0] is not None: continue
+            hz = (glass.matrix_world @ h[0]).z
+            w.z = hz - margin; v.co = Mi @ w; moved += 1
+        o.data.update()
+    return moved

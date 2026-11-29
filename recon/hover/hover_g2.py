@@ -642,6 +642,8 @@ for nm, loc, about in (('mount_gun_front', (0.0, 1.55, deck_z(0, 1.55) + 0.012),
     e.empty_display_type = 'ARROWS'; e.empty_display_size = 0.1; e['about'] = about
 
 for o in [o for o in SC.objects if o.type == 'MESH']: G.clean_mesh(o)
+_ob = {o.name: o for o in SC.objects if o.type == 'MESH'}   # seats and headrests stay under the canopy (release review 2026-11-29: they poked through)
+print('tucked under the canopy:', D.tuck_under([_ob[k] for k in ('seats', 'seat_headrests') if k in _ob], _ob['canopy_glass'], 0.02))
 if AO:
     G.bake_ao(fixed={'lamp_': 1.0, 'canopy_glass': 0.98, 'livery_stripes': 0.97, 'dash_screen': 1.0, 'fan_guard': 0.95,
                      'prop_fan': 0.8}, samples=32)
