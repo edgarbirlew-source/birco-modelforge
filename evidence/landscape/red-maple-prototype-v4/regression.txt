@@ -1,0 +1,5 @@
+tree_red_maple_v1.glb: 30,784 triangles, 267 closed woody shells, valid tangent basis
+tree_red_maple_lod1_v1.glb: 15,772 triangles, 157 closed woody shells, valid tangent basis
+tree_red_maple_lod2_v1.glb: 3,196 triangles, 17 closed woody shells, valid tangent basis
+red maple prototype geometry budgets and bounds OK
+billboard retains both silhouettes, one alpha atlas and four triangles

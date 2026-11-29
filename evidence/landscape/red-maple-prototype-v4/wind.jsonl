@@ -1,0 +1,7 @@
+{"mesh":"tree_red_maple__lod1__bark","maxStrain":0.005311353061069224,"maxBaseOffset":0,"maxOffset":{"0":0.48012889889924,"1":0.9345356856561622,"2":0.7574011457043278}}
+{"mesh":"tree_red_maple__lod1__leaves","maxStrain":0.0000032082981814562928,"maxBaseOffset":0,"maxOffset":{"3":1.4526469328514136}}
+{"mesh":"tree_red_maple__lod2__bark","maxStrain":0.00531180981713586,"maxBaseOffset":0,"maxOffset":{"0":0.48012889889924,"1":0.9345356856561622}}
+{"mesh":"tree_red_maple__lod2__leaves","maxStrain":0.0000023694734521129135,"maxBaseOffset":0,"maxOffset":{"3":1.5651560018527886}}
+{"mesh":"tree_red_maple__lod3__billboard","maxStrain":0.002398571301710506,"maxBaseOffset":0,"maxOffset":{"0":0.14739752571664108}}
+{"mesh":"tree_red_maple__lod0__bark","maxStrain":0.00531481752082541,"maxBaseOffset":0,"maxOffset":{"0":0.48012889889924,"1":0.9345356856561622,"2":0.7574011457043278,"3":0.329157592846453}}
+{"mesh":"tree_red_maple__lod0__leaves","maxStrain":0.000004722248070798685,"maxBaseOffset":0,"maxOffset":{"3":1.2237914000430834}}
