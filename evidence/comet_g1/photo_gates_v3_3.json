@@ -1,0 +1,62 @@
+{
+ "model": "master.glb",
+ "pass_mark": 0.9,
+ "note": "development photos (the model was built from them); not an independent test",
+ "worst_first": [
+  {
+   "photo": "19353",
+   "view": "front 3/4, right side",
+   "iou": 0.9144,
+   "pass": true
+  },
+  {
+   "photo": "19352",
+   "view": "rear 3/4, right side",
+   "iou": 0.9207,
+   "pass": true
+  },
+  {
+   "photo": "19351",
+   "view": "rear 3/4, left side",
+   "iou": 0.9301,
+   "pass": true
+  },
+  {
+   "photo": "19350",
+   "view": "left side",
+   "iou": 0.9315,
+   "pass": true
+  },
+  {
+   "photo": "19349",
+   "view": "front 3/4, left side",
+   "iou": 0.933,
+   "pass": true
+  },
+  {
+   "photo": "19354",
+   "view": "front, low",
+   "iou": 0.933,
+   "pass": true
+  },
+  {
+   "photo": "19357",
+   "view": "rear, high (deck)",
+   "iou": 0.9483,
+   "pass": true
+  },
+  {
+   "photo": "19356",
+   "view": "rear",
+   "iou": 0.9657,
+   "pass": true
+  },
+  {
+   "photo": "19355",
+   "view": "front, high (hood)",
+   "iou": 0.9686,
+   "pass": true
+  }
+ ],
+ "segmentation": {}
+}

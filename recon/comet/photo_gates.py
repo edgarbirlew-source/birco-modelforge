@@ -44,7 +44,9 @@ def cut(src, dst):
 
 def fit_one(args):
     import photo_fit as PF
-    key, model, cutp, prefix = args
+    key, model, cutp, prefix = args[:4]
+    if len(args) > 4 and args[4] and os.path.exists(prefix + '_fit.json'):   # --reuse: keep photos already solved by an interrupted run
+        return json.load(open(prefix + '_fit.json'))
     rgba = cv2.imread(cutp, cv2.IMREAD_UNCHANGED); mask = rgba[:, :, 3] > 128
     mesh = PF.load_mesh(model)
     _, yaw, pitch = VIEWS[key]
@@ -71,7 +73,7 @@ if __name__ == '__main__':
     for k, f in files.items():
         dst = os.path.join(out, k + '_cut.png')
         if not (reuse and os.path.exists(dst)): seg[k] = cut(f, dst)
-    jobs = [(k, model, os.path.join(out, k + '_cut.png'), os.path.join(out, k)) for k in VIEWS]
+    jobs = [(k, model, os.path.join(out, k + '_cut.png'), os.path.join(out, k), reuse) for k in VIEWS]
     with ProcessPoolExecutor(4) as ex: res = list(ex.map(fit_one, jobs))
     res.sort(key=lambda r: r['iou'])
     table = [{'photo': r['photo'], 'view': r['view'], 'iou': r['iou'], 'pass': bool(r['iou'] >= PASS)} for r in res]
