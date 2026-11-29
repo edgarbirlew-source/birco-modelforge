@@ -1,0 +1,63 @@
+{
+ "id": "app_20261128T195420Z-cdae23_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 200000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261128T195420Z-cdae23: owner's instruction \"Shape reference for a car: a 1987 Ferrari F40 coupe with its big rear wing, plain paint, no logos or badges. Whole car, accurate proportions.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261128T195420Z-cdae23",
+  "name": "Ferrari F40",
+  "kind": "vehicle",
+  "purpose": "Shape reference car for the racing game, plain paint without logos or badges",
+  "instruction": "Shape reference for a car: a 1987 Ferrari F40 coupe with its big rear wing, plain paint, no logos or badges. Whole car, accurate proportions.",
+  "size": {
+   "length_m": 4.36,
+   "basis": "1987 Ferrari F40 coupe, about 4.36 m long, not measured"
+  },
+  "faces": 200000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T195420Z-cdae23&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T195420Z-cdae23&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T195420Z-cdae23&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T195420Z-cdae23&n=3"
+   }
+  ]
+ }
+}
