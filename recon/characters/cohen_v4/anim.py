@@ -182,9 +182,24 @@ def talk(t):  # loop 2 s: nods, small hand gestures
     arm_pose(G,'R',swing=-20-8*math.sin(2*w),elbow=-55-15*math.sin(2*w+0.6),side=6)
     arm_pose(G,'L',swing=2+3*math.sin(w),elbow=-14-6*math.sin(w),side=2)
     return G,T
+def acknowledge(t):
+    """Two restrained nods with a slight glance, returning to the source stance."""
+    first = env(t, 0.10, 0.28, 0.32, 0.53)
+    second = env(t, 0.54, 0.68, 0.72, 0.91)
+    glance = env(t, 0.03, 0.18, 0.78, 1.14)
+    pose = {
+        'chest': rx(2 * first + second),
+        'neck': rx(5 * first + 3 * second) @ rz(2 * glance),
+        'head': rx(12 * first + 8 * second) @ rz(3 * glance),
+    }
+    return pose, V()
+
+
 CLIPS={'talk':(2.0,True,talk),'walk':(0.9,True,lambda t:locomotion(t,False)),'run':(0.5,True,lambda t:locomotion(t,True)),
        'idle':(3.0,True,idle),'interact':(1.3,False,interact),'cheer':(1.2,False,cheer),
        'point':(1.6,False,point),'sit':(3.0,True,sit)}
+if only and 'acknowledge' in only:
+    CLIPS['acknowledge'] = (1.2, False, acknowledge)
 arm.animation_data_create()
 for a in list(bpy.data.actions): bpy.data.actions.remove(a)
 for name,(dur,loop,fn) in CLIPS.items():
