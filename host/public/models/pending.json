@@ -135,6 +135,56 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer"
+  },
+  {
+   "id": "comet63_v3_3",
+   "title": "Mercury Comet two-door v3.3 (trunk + bumper lines, year provisional)",
+   "date": "2026-11-29",
+   "glb": "data/comet63_v3_3.glb",
+   "sha256": "de50a308f6fcc11d6210ee9a406c7c547365fc977bd9ce54db96144b15e1aced",
+   "thumb": "img/comet63_v3_3.jpg",
+   "photos": [
+    "img/comet63_v3_3_views.jpg",
+    "img/comet63_v3_3_colours.jpg"
+   ],
+   "summary": "Candidate (not in the game, not yet in the library). Edgar's Mercury Comet v3.2 with real rear shut lines (Edgar 2026-11-29: most cars miss trunk and rear bumper lines): the trunk lid outline runs across behind the back glass, back along both sides of the deck and across under the deck lip over the lamp band; the body/bumper break runs round the tail on the paint just above the chrome rear blade and 40 cm forward along the quarters. Both are grooves 5.5 mm wide and 12 mm deep cut into the paint with a near-black floor (shut_gap), replacing the old thin tubes on the deck. Everything else as v3.2 (two-door, deck rolls down, overhanging deck lip, bullet tail lamps, segmented chrome centre). Navy by default; black, red, turquoise and white options. When it passes review it replaces data/comet63_v3_2.glb in the library entry comet63_v1 (same link); v3.2 stays as rollback.",
+   "source": "recon/comet/comet_g1.py (master --qbody=0.85, game copy --q=0.3 --qbody=0.55) then recon/comet/rear_seams_comet.py (shared cutter tools/vehicles/rear_seams.py, spec tools/vehicles/rear_seams_specs/comet63_v1.json). Reports evidence/rear_seams/comet63_v3_3_*.json. Owner photos and video are private and not in the repo.",
+   "checks": [
+    [
+     "Outline against Edgar's 9 photos, per photo (pass 0.90; development photos): all 9 pass, worst 0.914 front 3/4 right (evidence/comet_g1/photo_gates_v3_3.json)",
+     true
+    ],
+    [
+     "Sedan gates on the game copy: size, profile, outline, smooth, paint, overlap, orphan all PASS (evidence/comet_g1/gates_game_lod_v3_3.json)",
+     true
+    ],
+    [
+     "Triangles: master 180,298 (under 200k); game copy 95,367 (under 100k)",
+     true
+    ],
+    [
+     "Close-up self-check at rear 3/4, straight rear and Edgar's rear-left deck angle: grooves continuous, no torn or dashed cuts",
+     true
+    ],
+    [
+     "Still differs: chrome rear bumper crease not cut (a groove in the low-poly bumper came out dashed, so it was left out), deck lip shallower than the car's, front bumper heavy, track estimated",
+     null
+    ],
+    [
+     "Release review by Claude, Gemini and OpenAI (2 of 3 ready releases)",
+     null
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game: not exported to the game; waits for Edgar's approval",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles"
   }
  ]
 }
