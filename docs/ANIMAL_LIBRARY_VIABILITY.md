@@ -22,16 +22,16 @@ Files from this lane:
 ## 1. Existing ModelForge creature work
 
 Live in the library today (`host/public/models/library.json`, kind `creature`): 14 models covering 13 registry animals.
-Older versions preserved in `archive.json` for rollback: 26. All 40 belong to a registry entry (the check fails otherwise).
+Older versions preserved in `archive.json` for rollback: 31. All 45 belong to a registry entry (the check fails otherwise).
 
 | Animal | Current model | How it was made | Facts read from the file | State |
 |---|---|---|---|---|
-| T-rex | cr2_trex_v2 | words build + finish + mouth + Rig it | 193,688 tris, 2048 px colour, 14 joints, 8 clips | waiting on Edgar's look |
-| Brachiosaurus | cr2_brachiosaurus_v5 | same | 193,260 tris, 19 joints, 8 clips | waiting on look |
-| Triceratops | cr2_triceratops_v4 | same | 192,696 tris, 19 joints, 8 clips | waiting on look |
-| Utahraptor | cr2_utahraptor_v2 | same | 194,012 tris, 14 joints, 8 clips | waiting on look |
-| Pteranodon | cr2_pteranodon_v4 | same + paint pass + normal map | 198,516 tris, 19 joints, 7 clips (flyer) | look approved 2026-11-29 03:42Z; game PR #425 waiting |
-| Black bear | cr2_black_bear_v4 | same | 193,004 tris, 17 joints, 8 clips | waiting on look (mouth v4) |
+| T-rex | cr2_trex_v3 | words build + finish + mouth + skin detail + Rig it | 193,688 tris, 2048 px colour + normal map, 14 joints, 8 clips | waiting on Edgar's look |
+| Brachiosaurus | cr2_brachiosaurus_v6 | same | 193,260 tris, colour + normal, 19 joints, 8 clips | waiting on look |
+| Triceratops | cr2_triceratops_v5 | same | 192,696 tris, colour + normal, 19 joints, 8 clips | waiting on look |
+| Utahraptor | cr2_utahraptor_v3 | same | 194,012 tris, colour + normal, 14 joints, 8 clips | waiting on look |
+| Pteranodon | cr2_pteranodon_v5 | same + paint pass + skin detail | 198,516 tris, 19 joints, 7 clips (flyer) | v4 look approved 2026-11-29 03:42Z; v5 (skin detail, PR #466) waiting on look |
+| Black bear | cr2_black_bear_v4 | words build + finish + mouth + Rig it | 193,004 tris, 17 joints, 8 clips | waiting on look (mouth v4) |
 | White-tailed deer | cr2_whitetail_deer_v4 | same | 192,204 tris, 17 joints, 8 clips | waiting on look (mouth v4) |
 | Elk | elk_v3 | Hunyuan3D-2 from Edgar's photos, rebuilt surface | 194,998 tris, 4096 px colour + normal + gloss, 16 joints, 5 clips | waiting on look |
 | Polar bear, grizzly, moose, arctic wolf, Stegosaurus | cr_*_v1 | v1 creature kit (simple shapes) | 112k-138k tris, vertex colour only, 17-19 joints, 5 clips | **style rejected by Edgar 2026-11-28**: need realistic rebuilds |
@@ -57,7 +57,7 @@ a raw GPU mesh as a finished animal.
 
 | Engine | Where it runs | Used for | Quality evidence | Verdict |
 |---|---|---|---|---|
-| Hunyuan3D-2mv (multi-view) | own RunPod GPU, $40/month cap | all realistic v2 animals | 7 animals reached rigged and animated; textures 2048 px colour only | **Main engine**: keep |
+| Hunyuan3D-2mv (multi-view) | own RunPod GPU, $40/month cap | all realistic v2 animals | 7 animals reached rigged and animated; textures 2048 px colour, normal maps only after the skin detail pass (PR #466) | **Main engine**: keep |
 | Hunyuan3D-2 (single photo) | own RunPod GPU | elk, bison from Edgar's photos | elk_v3 is the best-textured animal (4096 px + normal map) after rework | Keep for animals Edgar has photos of |
 | TRELLIS / TRELLIS.2 | own RunPod GPU (gen3d-trellis2 branches) | F-350 tests only | lumpier surfaces on hard bodies; not tried on animals | Try on 2 pilot animals before using at scale |
 | Replicate (any model) | paid API | none | — | **Not used** (Edgar 2026-11-29: own RunPod route only) |
