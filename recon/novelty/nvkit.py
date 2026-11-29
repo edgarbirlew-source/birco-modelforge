@@ -209,6 +209,21 @@ def arch_cut(o, wheels, R, x_in, x_out, zlift=0.02, n=96):
     tidy(o)
 
 
+def belt_split(o, z, below, above, y_min=None, y_max=None):
+    """Cut the skin exactly along the plane z (release review 2026-11-29: the green/teal edge was a sawtooth where coarse
+    corner faces crossed the belt). Faces in slots `below`/`above` are then re-assigned by which side of z they lie on,
+    optionally only between y_min and y_max."""
+    names = [m.name for m in o.data.materials]; ib, ia = names.index(below), names.index(above)
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-5, plane_co=(0, 0, z), plane_no=(0, 0, 1))
+    for f in bm.faces:
+        if f.material_index not in (ib, ia): continue
+        c = f.calc_center_median()
+        if (y_min is not None and c.y < y_min) or (y_max is not None and c.y > y_max): continue
+        f.material_index = ia if c.z >= z else ib
+    bm.to_mesh(o.data); bm.free(); o.data.update()
+
+
 def tidy(o, dist=1e-4):
     _m = bmesh.new(); _m.from_mesh(o.data)
     bmesh.ops.triangulate(_m, faces=_m.faces[:], quad_method='BEAUTY', ngon_method='BEAUTY')
