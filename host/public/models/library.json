@@ -4187,6 +4187,10 @@
     [
      "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29)",
      null
+    ],
+    [
+     "Game copy: none yet (Workbench pass 1 only); goes to car-game only after Edgar approves",
+     null
     ]
    ],
    "kind": "vehicle",
