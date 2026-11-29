@@ -3942,6 +3942,49 @@
    "game_glb": "data/exo_c8_v3_game.glb"
   },
   {
+   "id": "exo_c8_v4",
+   "title": "American Mid-Engine GT (C8-style) v4 photo candidate",
+   "date": "2026-11-29",
+   "glb": "data/exo_c8_v4_game.glb",
+   "sha256": "de802a22e0e5bd98aeabcc6a52e1dfa770665e37b74e00710f65615926a2fb9d",
+   "thumb": "img/exo_c8_v4_thumb.jpg",
+   "photos": [
+    "img/exo_c8_v4_views.jpg"
+   ],
+   "summary": "Candidate rebuilt from Edgar's reference photos of a stock 2022 Corvette C8 Stingray 3LT coupe (no badges). Body shape from a photo build (Hunyuan3D-2mv on our RunPod route) fitted to published size 4.630 x 1.933 x 1.234 m, wheelbase and tyre sizes; clean parts measured on the straight front and rear photos and set into real recesses. Front: headlamp units, outer intakes and centre grille. Rear: tail lamp housings with red light blades, corner mesh vents, black lower fascia, quad exhaust tips. Plain red by default, any colour selectable. v3 stays as it was; this is a separate candidate and is not in the game.",
+   "source": "recon/exotics/photo_fit: stage1p.py + stage2.py (photo build fit, run_all.sh) then stage3_c8.py (kit3.py helpers). Photos: recon/exotics/refs/c8/. No photo pixels in paint, no textures.",
+   "checks": [
+    [
+     "Game export triangle count 185,347 (limit 200,000)",
+     true
+    ],
+    [
+     "Game copy: this export is the game-ready copy candidate; not in the game until the release review passes and Edgar approves",
+     null
+    ],
+    [
+     "Size from published specs (R1)",
+     true
+    ],
+    [
+     "Side-by-side against the reference angles (photos tab)",
+     true
+    ],
+    [
+     "Three-API release review",
+     null
+    ],
+    [
+     "Owner look review",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer",
+   "game_glb": "data/exo_c8_v4_game.glb"
+  },
+  {
    "id": "exo_c2",
    "title": "Split-Window Sting Coupe ('63 Corvette-style) v3",
    "date": "2026-11-29",
@@ -4028,6 +4071,49 @@
    "game_glb": "data/exo_f40_v3_game.glb"
   },
   {
+   "id": "exo_f40_v4",
+   "title": "Twin-Turbo Berlinetta (F40-style) v4 photo candidate",
+   "date": "2026-11-29",
+   "glb": "data/exo_f40_v4_game.glb",
+   "sha256": "24430243895800c7f1326d2b65a6d72ea19f7e6fb159d279cee5addce83c01b8",
+   "thumb": "img/exo_f40_v4_thumb.jpg",
+   "photos": [
+    "img/exo_f40_v4_views.jpg"
+   ],
+   "summary": "Candidate rebuilt from Edgar's reference photos of a stock 1990 Ferrari F40 road car (no badges). Body shape from a photo build (Hunyuan3D-2mv on our RunPod route) fitted to published size 4.358 x 1.970 x 1.124 m, wheelbase and tyre sizes; clean parts measured on the straight front and rear photos and set into real recesses. Rear: black mesh panel set into the tail, four round lamps, triple exhaust in an oval surround, quarter louvres. Front: corner lamp units behind smoked covers, lower centre grille and outer ducts, hood NACA-style vents. Plain red by default, any colour selectable. v3 stays as it was; this is a separate candidate and is not in the game.",
+   "source": "recon/exotics/photo_fit: stage1p.py + stage2.py (photo build fit, run_all.sh) then stage3_f40.py + stage3_f40_front.py (kit3.py helpers). Photos: recon/exotics/refs/f40/. No photo pixels in paint, no textures.",
+   "checks": [
+    [
+     "Game export triangle count 184,395 (limit 200,000)",
+     true
+    ],
+    [
+     "Game copy: this export is the game-ready copy candidate; not in the game until the release review passes and Edgar approves",
+     null
+    ],
+    [
+     "Size from published specs (R1)",
+     true
+    ],
+    [
+     "Side-by-side against the reference angles (photos tab)",
+     true
+    ],
+    [
+     "Three-API release review",
+     null
+    ],
+    [
+     "Owner look review",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer",
+   "game_glb": "data/exo_f40_v4_game.glb"
+  },
+  {
    "id": "exo_f458",
    "title": "Italian V8 Berlinetta (458-style) v3",
    "date": "2026-11-29",
@@ -4069,6 +4155,49 @@
    "category": "vehicles",
    "use": "viewer",
    "game_glb": "data/exo_f458_v3_game.glb"
+  },
+  {
+   "id": "exo_f458_v4",
+   "title": "Italian V8 Berlinetta (458-style) v4 photo candidate",
+   "date": "2026-11-29",
+   "glb": "data/exo_f458_v4_game.glb",
+   "sha256": "7d62372819f6faf653ae1c6e64f589741772304e7d95714f5f76e1f33cddc8fb",
+   "thumb": "img/exo_f458_v4_thumb.jpg",
+   "photos": [
+    "img/exo_f458_v4_views.jpg"
+   ],
+   "summary": "Candidate rebuilt from Edgar's reference photos of a stock 2011 Ferrari 458 Italia coupe (no badges). Body shape from a photo build (Hunyuan3D-2mv on our RunPod route) fitted to published size 4.527 x 1.937 x 1.213 m, wheelbase and tyre sizes; clean parts measured on the straight front and rear photos and set into real recesses. Front: swept headlamp units with projector and light strip, lower grille with the two curved blades. Rear: one round lamp per side, black mesh panels, diffuser with fins, triple exhaust, rear fog lamps. Plain red by default, any colour selectable. v3 stays as it was; this is a separate candidate and is not in the game.",
+   "source": "recon/exotics/photo_fit: stage1p.py + stage2.py (photo build fit, run_all.sh) then stage3_f458.py (kit3.py helpers). Photos: recon/exotics/refs/f458/. No photo pixels in paint, no textures.",
+   "checks": [
+    [
+     "Game export triangle count 184,307 (limit 200,000)",
+     true
+    ],
+    [
+     "Game copy: this export is the game-ready copy candidate; not in the game until the release review passes and Edgar approves",
+     null
+    ],
+    [
+     "Size from published specs (R1)",
+     true
+    ],
+    [
+     "Side-by-side against the reference angles (photos tab)",
+     true
+    ],
+    [
+     "Three-API release review",
+     null
+    ],
+    [
+     "Owner look review",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer",
+   "game_glb": "data/exo_f458_v4_game.glb"
   },
   {
    "id": "exo_cx75",
