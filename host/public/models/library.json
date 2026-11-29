@@ -3954,40 +3954,40 @@
   },
   {
    "id": "comet63_v1",
-   "title": "Mercury Comet two-door v3.2 (year provisional)",
+   "title": "Mercury Comet two-door v3.3 (year provisional)",
    "date": "2026-11-29",
-   "glb": "data/comet63_v3_2.glb",
-   "sha256": "863b5e96bc84047afcaea6d6ff3359f6e72dd062fdf45aae08e5627fb3b134f5",
-   "thumb": "img/comet63_v3_2.jpg",
+   "glb": "data/comet63_v3_3.glb",
+   "sha256": "de50a308f6fcc11d6210ee9a406c7c547365fc977bd9ce54db96144b15e1aced",
+   "thumb": "img/comet63_v3_3.jpg",
    "photos": [
-    "img/comet63_v3_2_views.jpg",
-    "img/comet63_v3_1_colours.jpg"
+    "img/comet63_v3_3_views.jpg",
+    "img/comet63_v3_3_colours.jpg"
    ],
-   "summary": "Edgar's parking-lot Mercury Comet, v3.2 candidate (2026-11-29, after Edgar's review): rebuilt as a two-door (one long door and one handle a side, continuous rear quarter); no fins or spoiler tips: the deck is flat and rolls down at the tail like the hood rolls down at the nose; tail from Edgar's close-up (photo 19800, v3.2): the deck lid's trailing lip overhangs the full-width lamp band, three chrome bullet tail lamps a side in a red housing, segmented chrome centre panels between them, slimmer rear bumper; fine-mesh grille; roof 52.1 in; hood flush with no front dip. Year is provisional (the grille and tail band match a 1964 Comet sheet better than the 1963 S-22; not confirmed by Edgar). Dark navy custom, lowered, polished 10-spoke alloys with low-profile tyres and blue calipers, quad headlamps with LED halo rings, Comet script on hood and deck, hash marks, rear-quarter spear with C O M E T letters, wraparound bumpers, black bench seats and fuzzy dice. Navy by default; colour options black, red, turquoise and white. Wheels are separate nodes at their axle centres. 4.95 m long, 114 in wheelbase (published); width 70.5 in (published 70.4 in); height 52.1 in lowered (published stock 54.5 in); track estimated. Metres, Y up, nose -Z. v2, v3 and v3.1 files kept for rollback.",
-   "source": "Procedural Blender build recon/comet/comet_g1.py (analytic one-skin body from the sedan/cruiser method, lamp kit recon/kit/lampkit.py). Sizes and year from recon/comet/SPECS.md (sources listed there); the 9 owner photos decide fitted parts. No scan, no textures, no photo pixels, no maker badges other than the Comet script and letters. Ambient occlusion baked to vertex colour. Owner photos and video are private and not in the repo.",
+   "summary": "Edgar's Mercury Comet v3.2 with real rear shut lines (Edgar 2026-11-29: most cars miss trunk and rear bumper lines): the trunk lid outline runs across behind the back glass, back along both sides of the deck and across under the deck lip over the lamp band; the body/bumper break runs round the tail on the paint just above the chrome rear blade and 40 cm forward along the quarters. Both are grooves 5.5 mm wide and 12 mm deep cut into the paint with a near-black floor (shut_gap), replacing the old thin tubes on the deck. Everything else as v3.2 (two-door, deck rolls down, overhanging deck lip, bullet tail lamps, segmented chrome centre). Navy by default; black, red, turquoise and white options. v2, v3, v3.1 and v3.2 files kept for rollback. Not in the game.",
+   "source": "recon/comet/comet_g1.py (master --qbody=0.85, game copy --q=0.3 --qbody=0.55) then recon/comet/rear_seams_comet.py (shared cutter tools/vehicles/rear_seams.py, spec tools/vehicles/rear_seams_specs/comet63_v1.json). Reports evidence/rear_seams/comet63_v3_3_*.json. Owner photos and video are private and not in the repo.",
    "checks": [
     [
-     "Outline against Edgar's 9 photos, per photo (recon/comet/photo_gates.py, pass 0.90; development photos, not an independent test): all 9 pass on v3.2, worst 0.916 front 3/4 right, rear 3/4 left 0.930, rear 0.966",
+     "Outline against Edgar's 9 photos, per photo (pass 0.90; development photos): all 9 pass, worst 0.914 front 3/4 right (evidence/comet_g1/photo_gates_v3_3.json)",
      true
     ],
     [
-     "Smooth (no crease over 20 deg off the declared lines), overlap, orphan, size, profile, paint: all PASS on the game copy (evidence/comet_g1/gates_game_lod.json)",
+     "Sedan gates on the game copy: size, profile, outline, smooth, paint, overlap, orphan all PASS (evidence/comet_g1/gates_game_lod_v3_3.json)",
      true
     ],
     [
-     "Triangles: Workbench master 197,011 (under 200k); game copy (--q=0.3 --qbody=0.65) 99,878, under 100k",
+     "Triangles: master 180,298 (under 200k); game copy 95,367 (under 100k)",
      true
     ],
     [
-     "Still differs: the deck lip is shallower than the car's, chrome centre ribs barely read, rear bumper still rounder than the car's creased blade, front bumper heavy, trunk speaker box and driver not modelled, snake fender badge kept as a plain oval, track estimated",
-     null
+     "Close-up self-check at rear 3/4, straight rear and Edgar's rear-left deck angle: grooves continuous, no torn or dashed cuts",
+     true
     ],
     [
-     "Engine sound: from the engine sounds thread",
-     null
+     "Release review 2026-11-29 19:19Z (2 of 3 ready = release): Claude fix first 6/10 (trunk and bumper grooves too thin to read at this picture size; greyish side paint; cream blocks on seats; square tyres), Gemini ready 9/10, OpenAI ready 9/10. Loaded in the Workbench on Edgar's go-ahead (19:16Z); not in the game",
+     true
     ],
     [
-     "Release review (Claude, Gemini, OpenAI) on v3.2, 2026-11-29: Claude fix first 6/10, Gemini fix first 5/10, OpenAI ready 9/10 (reviews/20261129T144459Z-comet-v3-2)",
+     "Still differs: chrome rear bumper crease not cut (a groove in the low-poly bumper came out dashed, so it was left out), deck lip shallower than the car's, front bumper heavy, track estimated",
      null
     ],
     [
@@ -3995,7 +3995,7 @@
      null
     ],
     [
-     "Game copy: not in the game",
+     "Game copy: not in the game; waits for Edgar's approval",
      null
     ]
    ],
