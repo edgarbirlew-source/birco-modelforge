@@ -1,0 +1,112 @@
+{
+ "id": "ccc_trackgt",
+ "title": "Track Pony GT",
+ "at": "2026-11-29T07:48:28.804Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A white, widebody muscle-coupe track car with bronze rims, honeycomb grille, hood vents and a tall rear wing; it reads clearly as the intended Mustang-GTD-style Track Pony GT, but the rear quarters and some corners still look soft and unfinished.",
+   "problems": [
+    {
+     "part": "Rear quarter / C pillar side (side view)",
+     "problem": "A dark vertical slot and fold sit just behind the door shut line above the rear arch, and the panel around it bulges unevenly. It reads as a crease or tear in the skin rather than a clean quarter vent.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear deck and tail corners (side and rear 3/4 views)",
+     "problem": "The tail volume is lumpy, with a raised hump behind the rear wheel and a boxy, wavy transition into the rounded rear corners. The surface lacks the crisp, smooth flow of the front fenders.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear wing (side view)",
+     "problem": "From the side the wing reads as a small black box on a thin stalk perched at the very tail edge. It is not as far forward or as low as the brief asks.",
+     "severity": "minor"
+    },
+    {
+     "part": "Mirrors (top view)",
+     "problem": "The mirror stalks stick out as long thin dark rods well beyond the body sides at the A pillars, which looks like loose geometry from above.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front bumper corners and splitter (front 3/4 and front views)",
+     "problem": "The white outer bumper corners are blocky and faceted around the corner intakes. The black splitter blade reads as a separate dark plate under the nose rather than tapering flush.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail lamps (rear 3/4 view)",
+     "problem": "The outer tail lamp bars wrap onto the side corner and look slightly detached from the mesh panel between them.",
+     "severity": "minor"
+    },
+    {
+     "part": "Licence plate",
+     "problem": "The plate is a plain white, featureless rectangle that looks like a placeholder.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The car reads well overall: good stance, the wheels sit properly in their arches, the bronze rims and the honeycomb front end look strong, and the window trim is clean. The rear quarters still show a crease and lumpy surfacing behind the doors and around the tail, which spoils the polished look, and the wing placement and mirror stalks need tidying. Fix the rear bodywork before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Track Pony GT (Mustang GTD inspired modern muscle racecar) in gloss white with gold wheels and a rear wing",
+   "problems": [
+    {
+     "part": "Roof panel / Top projection",
+     "problem": "In the top-down orthographic view, the entire roof section renders as an empty black void/hole, whereas in all perspective renders the roof is solid white bodywork. This points to inverted normals, missing geometry, or backface culling issues.",
+     "severity": "major"
+    },
+    {
+     "part": "Doors / Side panels",
+     "problem": "The vehicle completely lacks rear and bottom door shut lines; the door surface seamlessly merges into the rear quarter flare with only a door handle floating on the smooth flank.",
+     "severity": "major"
+    },
+    {
+     "part": "Taillights",
+     "problem": "The tri-bar LED taillight clusters are asymmetrical in the rear view. The right cluster bars are heavily slanted while the left cluster bars are nearly vertical rather than symmetrically mirrored.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear fascia / Light bar",
+     "problem": "The design brief specifies a red light bar joining the two tail lamp clusters, but the panel between them is entirely black honeycomb mesh with no connecting light bar.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front wheels / Tires",
+     "problem": "In the front straight-on view, the front tires exhibit noticeable distortion and awkward camber/wobble along the outer and lower tread profiles.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side windows",
+     "problem": "The side glass runs in a single unbroken pane from the A-pillar to the C-pillar without a B-pillar or division line for the door glass.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear bumper / License plate",
+     "problem": "The license plate area is an untextured blank white rectangle, and the lower exhaust port tunnels have inconsistent, messy geometry inside.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has solid proportions and clean front/rear styling passes, but it cannot be approved due to a broken roof mesh/normals in the top projection and missing door shut lines on the bodyside."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, modern muscle car with clear Mustang GTD inspiration, matching the intended Track Pony GT design very closely.",
+   "problems": [],
+   "summary": "This model is clean, polished, and matches the design brief and reference well. All major surfaces are smooth, edges are crisp, and the details like the window trim, vents, and lights are well-executed. The wheels are properly seated and sized, and the paint and rim colours are vibrant and readable. No floating parts, holes, or misalignments are visible. This is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_trackgt_mf20.jpg",
+  "ccc_trackgt_mf20_views.jpg"
+ ]
+}
