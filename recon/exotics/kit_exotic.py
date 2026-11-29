@@ -301,6 +301,14 @@ def x_shut_lines():
         lines.append(surf_line([(x, yc, 3.0) for x in np.linspace(-hx, hx, 90)], (0, 0, -1), off, r))
         for s in (1, -1): lines.append(surf_line([(s * hx, y, 3.0) for y in np.linspace(yc, yn, 80)], (0, 0, -1), off, r))
         lines.append(surf_line([(x, yn, 3.0) for x in np.linspace(-hx, hx, 90)], (0, 0, -1), off, r))
+    for q in S.get('lamp_doors', []):      # hidden headlamps ('63 style): the rotating pod's outline cut into the nose
+        for sd in (1, -1):
+            c = np.array(mq(q, sd), float); loop = []
+            for k in range(4):
+                a_, b_ = c[k], c[(k + 1) % 4]
+                loop += [(a_ + (b_ - a_) * t) for t in np.linspace(0, 1, 24)[:-1]]
+            loop.append(loop[0])
+            lines.append(surf_line([(x, y, 3.0) for x, y in loop], (0, 0, -1), off, r))
     EC = S.get('engine_lid')
     if EC:
         for y in (EC['y0'], EC['y1']): lines.append(surf_line([(x, y, 3.0) for x in np.linspace(-EC['hx'], EC['hx'], 60)], (0, 0, -1), off, r))

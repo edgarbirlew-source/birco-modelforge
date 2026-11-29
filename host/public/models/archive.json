@@ -1133,6 +1133,69 @@
    "from": "Models",
    "why": "Replaced on 2026-11-28 by v19: Edgar circled the roof edge at the rear glass, dents on the rear fender tops and marks on the haunch sides. Kept as a rollback.",
    "glb": "/models/data/ccc_supercar_v18.glb"
+  },
+  {
+   "id": "exo_c8_v1",
+   "title": "American Mid-Engine GT (C8-style) v1",
+   "note": "first procedural build, recon/exotics (PR #373)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v2: Edgar on v1 - Gulf paint belongs to the GT40 only, tyres poking through the fenders, ragged glass and trim edges, lamps down the fender sides, the C8 read like a C6/C7. Kept as a rollback.",
+   "glb": "/models/data/exo_c8_v1.glb"
+  },
+  {
+   "id": "exo_c2_v1",
+   "title": "Split-Window Sting Coupe ('63 Corvette-style) v1",
+   "note": "first procedural build, recon/exotics (PR #373)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v2: Edgar on v1 - Gulf paint belongs to the GT40 only, tyres poking through the fenders, ragged glass and trim edges, lamps down the fender sides, the '63 looked nothing like one. Kept as a rollback.",
+   "glb": "/models/data/exo_c2_v1.glb"
+  },
+  {
+   "id": "exo_f40_v1",
+   "title": "Twin-Turbo Berlinetta (F40-style) v1",
+   "note": "first procedural build, recon/exotics (PR #373)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v2: Edgar on v1 - Gulf paint belongs to the GT40 only, tyres poking through the fenders, ragged glass and trim edges, lamps down the fender sides, lines and details needed cleaning up. Kept as a rollback.",
+   "glb": "/models/data/exo_f40_v1.glb"
+  },
+  {
+   "id": "exo_f458_v1",
+   "title": "Italian V8 Berlinetta (458-style) v1",
+   "note": "first procedural build, recon/exotics (PR #373)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v2: Edgar on v1 - Gulf paint belongs to the GT40 only, tyres poking through the fenders, ragged glass and trim edges, lamps down the fender sides, lines and details needed cleaning up. Kept as a rollback.",
+   "glb": "/models/data/exo_f458_v1.glb"
+  },
+  {
+   "id": "exo_cx75_v1",
+   "title": "Jaguar C-X75 concept (2010) v1",
+   "note": "first procedural build, recon/exotics (PR #373)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v2: Edgar on v1 - Gulf paint belongs to the GT40 only, tyres poking through the fenders, ragged glass and trim edges, lamps down the fender sides, lines and details needed cleaning up. Kept as a rollback.",
+   "glb": "/models/data/exo_cx75_v1.glb"
+  },
+  {
+   "id": "exo_gt90_v1",
+   "title": "Ford GT90 concept (1995) v1",
+   "note": "first procedural build, recon/exotics (PR #373)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v2: Edgar on v1 - Gulf paint belongs to the GT40 only, tyres poking through the fenders, ragged glass and trim edges, lamps down the fender sides, lines and details needed cleaning up. Kept as a rollback.",
+   "glb": "/models/data/exo_gt90_v1.glb"
+  },
+  {
+   "id": "exo_stratos0_v1",
+   "title": "Lancia Stratos Zero concept (1970) v1",
+   "note": "first procedural build, recon/exotics (PR #373)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v2: Edgar on v1 - Gulf paint belongs to the GT40 only, tyres poking through the fenders, ragged glass and trim edges, lamps down the fender sides, the Stratos read like a C6/C7. Kept as a rollback.",
+   "glb": "/models/data/exo_stratos0_v1.glb"
   }
  ]
 }
