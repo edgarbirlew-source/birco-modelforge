@@ -211,6 +211,7 @@ try {
     { const sm = (await loadScript('public/mf-shell.js')).__mfShellModel; ok(sm.activeHref('/animals/') === '/models/', 'Animal library page counts as Models in the bar');
       const mp = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(mp.includes('id="animal-lib"') && mp.includes('href="/animals/"'), 'Models page links the Animal library (Animals tab removed)'); }
     { const pc = (await import('node:fs')).readFileSync('public/mf-parts.css', 'utf8'); ok(/\.mfp \*[^{]*\{box-sizing:border-box\}/.test(pc), 'Parts and looks: inputs size inside their box, so Save look is never covered (Edgar 2026-11-29, Fold)'); }
+    { const mp = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(mp.includes('<div class="tophead"><h1>Models</h1><label class="topcat">') && mp.includes('id="topcat"') && mp.includes('<p class="sub" hidden>'), 'Models: category picker up by the title, long help line gone (Edgar 2026-11-29)'); }
     // model switcher (Edgar 2026-11-29): Previous / Next in the same category, search, on Models, Animals and Workbench
     { const sw = (await loadScript('public/mf-switcher.js')).mfSwitcher;
       const L = [{ v: 'a', title: 'Lion', group: 'Animals' }, { v: 'b', title: 'Tiger', group: 'Animals' }, { v: 'c', title: 'Zebra', group: 'Animals' }, { v: 'm', title: 'Boss 429 Mustang', group: 'Vehicles' }, { v: 'l', title: 'Italian V8 Berlinetta', group: 'Vehicles', sub: 'Lamborghini' }];
