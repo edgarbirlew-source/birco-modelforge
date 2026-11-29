@@ -1,0 +1,87 @@
+{
+ "id": "ccc_widebody",
+ "title": "Widebody Pony",
+ "at": "2026-11-29T07:19:43.170Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A red widebody muscle/pony coupe with a honeycomb grille, hood scoop, raised swan-neck wing and tri-bar tail lamps; it clearly reads as the intended Widebody Pony, with only small finish issues left.",
+   "problems": [
+    {
+     "part": "Hood scoop",
+     "problem": "The scoop reads as a flat dark slab sitting on the hood. Its front lip shows a beige or tan coloured face that does not match the black or red, so it looks pasted on rather than blended in.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front fenders and hood surface",
+     "problem": "Reflections on the front fender tops and the nose-to-fender corners still break up slightly into blotchy, wavy patches instead of running as smooth highlights.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side mirrors",
+     "problem": "The mirrors are simple boxy red blocks. They are crude next to the more detailed lamps and grille.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps",
+     "problem": "From the front three-quarter view the lenses read as fairly flat dark strips with small LED dashes. The 'deeper' lamp bowls and projector are hard to see.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing",
+     "problem": "The swan-neck uprights look very thin relative to the large blade and appear to just touch the deck. In side view the wing looks small and perched high, with little visible mounting.",
+     "severity": "minor"
+    },
+    {
+     "part": "Exhaust tips",
+     "problem": "The quad tips are tiny and tucked into the diffuser ends, so they barely read from normal viewing distance.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The car is coherent and attractive. The wheels sit properly in the arches, the windows and pillars are clean, and there are no floating pieces, holes or broken geometry visible. What remains is polish: the mismatched tan lip on the hood scoop, slightly wavy fender reflections, blocky mirrors and very small exhaust tips. None of these blocks release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A modern widebody American pony/muscle car (heavily inspired by a modern Ford Mustang GT/Dark Horse) featuring an aggressive widebody kit, front splitter, hood scoop, rear wing, and rear diffuser.",
+   "problems": [
+    {
+     "part": "rear license plate",
+     "problem": "The license plate is currently a plain flat white box with no graphics, numbering, or frame detail.",
+     "severity": "minor"
+    },
+    {
+     "part": "exhaust tips",
+     "problem": "The quad exhaust tips recessed within the lower bumper corners are very dark and lack distinct metallic definition or depth.",
+     "severity": "minor"
+    },
+    {
+     "part": "front bumper cheeks",
+     "problem": "Slightly abrupt, faceted polygon transitions where the front fender flares blend into the outer bumper air ducts.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Solid, aggressive widebody design that cleanly executes the arcade muscle car aesthetic. Window trim, pillars, and panel gaps are properly resolved, wheel alignment and stance look great, and the lighting elements are clean."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, widebody modern muscle car with aggressive fenders, a large rear wing, and crisp, clean details—matches the intended Cross Country Chaos Widebody Pony design very well.",
+   "problems": [],
+   "summary": "This model is polished and visually consistent with the game's style and the provided description. The bodywork is smooth, edges are crisp, and all major features (windows, lights, vents, wing, wheels) are properly placed and finished. No visible holes, floating parts, or geometry errors. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": true,
+ "pictures": [
+  "ccc_widebody_mf18.jpg",
+  "ccc_widebody_mf18_views.jpg"
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "ccc_trackgt",
+ "title": "Track Pony GT",
+ "at": "2026-11-29T07:19:14.813Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A white widebody modern pony-car GT with bronze rims, honeycomb grille, tri-bar tail lamps and a tall swan-neck wing; it reads clearly as the intended Mustang-GTD-style track pony, but a few areas still look rough or off-brief.",
+   "problems": [
+    {
+     "part": "Rear wing",
+     "problem": "The side and top views show the wing sitting at the very tail with its blade overhanging behind the bumper on tall stalks. This contradicts the brief's 'wing further forward and lower', and from the side it looks tacked on behind the car.",
+     "severity": "major"
+    },
+    {
+     "part": "Front fender peaks / headlamp corners",
+     "problem": "In the front view the fender tops rising over the headlamps are lumpy and faceted at the outer corners. The nose-to-fender transition still looks pinched rather than a soft, clean blend.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear quarter / C-pillar area",
+     "problem": "In the rear three-quarter view a dark vertical crease runs down the rear quarter behind the door, and the surface around the sail looks folded, not smoothly blended.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps",
+     "problem": "The lamps read as thin dark slits with small LED dots. From normal game distance the 'deeper head lamps with bigger projector' barely register.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hood scoops",
+     "problem": "The two hood vents are flat raised rectangles with dark tops. They look simplistic next to the rest of the detailing.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rims",
+     "problem": "The bronze five-spoke wheels are flat and matte-looking, with little depth between the spokes. They lack the glossy read the brief describes.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear licence plate",
+     "problem": "The plate is a plain white blank that looks unfinished.",
+     "severity": "minor"
+    },
+    {
+     "part": "Top-view nose outline",
+     "problem": "The hood and bumper outline from above has notched, stepped corners at the front instead of a smooth curve.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Track Pony GT is close: the window trim, pillars, grille mesh, tail light bar and diffuser all read well and the wheels sit correctly in the arches. The wing still sits behind the tail rather than forward and lower as briefed, and the front fender corners over the headlamps look lumpy. Fix those two and tidy the rear quarter crease before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "2025 Ford Mustang GTD / modern GT track car",
+   "problems": [
+    {
+     "part": "rear bumper lower exhaust cutouts",
+     "problem": "Minor shading pinching and uneven edge beveling around the outer corners of the lower exhaust recesses",
+     "severity": "minor"
+    },
+    {
+     "part": "front bumper lower side intake",
+     "problem": "The interior cavity of the front lower corner intake appears slightly shallow and hollow when viewed from the side profile",
+     "severity": "minor"
+    }
+   ],
+   "summary": "High-quality, clean track-car model with sharp character lines, smooth surface reflections, and properly fitted aero components. Window trim, pillars, and lighting clusters are all neatly integrated with no major defects."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, muscular modern pony car with racing modifications, matching the Track Pony GT description very well.",
+   "problems": [],
+   "summary": "This model is clean, crisp, and matches the intended design closely. All body panels, glass, and trim are well-aligned, with no floating or intersecting geometry. The wheels are properly placed and sized, and the paint and rim colours are vibrant and readable. No visible defects or unfinished areas—this is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_trackgt_mf18.jpg",
+  "ccc_trackgt_mf18_views.jpg"
+ ]
+}
