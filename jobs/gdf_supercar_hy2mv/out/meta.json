@@ -1,0 +1,48 @@
+{
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv-turbo",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "device": "cpu (float32)",
+ "model_load_s": 203.8,
+ "preprocess_s": 7.1,
+ "inference_s": 6638.4,
+ "steps": 5,
+ "octree_resolution": 256,
+ "mesh": {
+  "vertices": 150872,
+  "faces": 301898,
+  "watertight": false,
+  "bbox_extent": [
+   1.1828,
+   0.559,
+   1.9835
+  ],
+  "components": 9
+ },
+ "status": "done",
+ "job": {
+  "id": "gdf_supercar_hy2mv",
+  "model": "hunyuan3d_2mv",
+  "views": {
+   "front": "sheet_front.png",
+   "back": "sheet_back.png",
+   "left": "sheet_left.png",
+   "right": "sheet_right.png"
+  },
+  "source": "CCC game design file (GDF) 02_supercar six-view sheet, BIRCO shared Drive 'Realistic Vehicle References - Tripo Uploads/02_supercar' (01_front, 02_rear, 03_left, 04_right), AI-generated design renders owned by the project. Upscaled x2. Shape authority for the Supercar rebuild; scale to 4549 x 1945 x 1220 mm.",
+  "subfolder": "hunyuan3d-dit-v2-mv-turbo",
+  "steps": 5,
+  "octree_resolution": 256,
+  "dtype": "float32",
+  "seed": 1234
+ },
+ "inputs_sha256": {
+  "sheet_front.png": "aa919ca81a8510e6561f1130acdff1c4fadb25822581d23ec671af4e217b5bd0",
+  "sheet_back.png": "7a6c28f5da40e15bfe099d065fc2e6e58c90218afeca86c437ae97cee47a04e2",
+  "sheet_left.png": "5e35e98a5670c332706df774b110594f3b49ac36146a4e3c7c5f464532a95c84",
+  "sheet_right.png": "84a53a31e5b0850b90d8bbe0c3e041c2293b8e5a536c028b101fe4ab4dbe5dd1"
+ },
+ "total_s": 6888.9,
+ "runner": "GitHub Actions 1000007281",
+ "finished_utc": "2026-11-29T05:47:02Z"
+}
