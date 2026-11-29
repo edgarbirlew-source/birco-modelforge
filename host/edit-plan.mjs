@@ -498,7 +498,9 @@ function piecesSteps(list, doc, ctx, protect, done, notDone, cands) {
 }
 
 /* Run instructions on a copy of the model bytes. Throws EditError for unreadable models. */
-export async function runEdit(source, text, { seamRepair, focus = null, understand = null, title = null, pictures = [] } = {}) {
+/* ask: the owner picked a reader (Claude, Gemini or OpenAI) for this edit, so it is always asked, even when the word
+   reader could do it alone, and its commands are used whenever they do at least as much. */
+export async function runEdit(source, text, { seamRepair, focus = null, understand = null, title = null, pictures = [], ask = false } = {}) {
   let bytes = source, seamNote = null, interpreted = null;
   const doc0 = await readGLB(Buffer.from(source));
   let pre = plan(text, doc0, focus), cands0 = null;
@@ -507,15 +509,17 @@ export async function runEdit(source, text, { seamRepair, focus = null, understa
   // vision model reads the words (and the screenshots, and the stray pieces found) and rewrites them as commands
   const score = p => p.steps.filter(s => !unresolved(s)).length * 10 + p.steps.filter(unresolved).length * (stray0().length === 1 ? 10 : 1) - p.skipped.length;
   const hits = !!focus?.hits?.length;
-  if (understand && (pre.skipped.length || !pre.steps.length || pre.steps.some(unresolved) && stray0().length > 1 || pictures.length && !hits)) {
+  if (understand && (ask || pre.skipped.length || !pre.steps.length || pre.steps.some(unresolved) && stray0().length > 1 || pictures.length && !hits)) {
     const u = await understand({ text, doc: doc0, title, circled: focusParts(focus, doc0)?.parts.map(p => p.name) || [], notDone: pre.skipped, pictures, pieces: stray0().map(c => c.label) });
-    if (u) {
+    if (u?.error) interpreted = { by: u.by, error: u.error, understood: '', commands: [], rebuild: null, used: false, original: text, pictures: pictures.length };
+    else if (u) {
       interpreted = { by: u.by, understood: u.understood, commands: u.commands, rebuild: u.rebuild, used: false, original: text, pictures: pictures.length };
       if (u.commands.length) { const alt = plan(u.commands.join('\n'), doc0, focus);
-        if (score(alt) > score(pre)) { text = u.commands.join('\n'); pre = alt; interpreted.used = true; } }
+        if (alt.steps.length && (ask ? score(alt) >= score(pre) : score(alt) > score(pre))) { text = u.commands.join('\n'); pre = alt; interpreted.used = true; } }
     }
   }
   const withMeaning = r => interpreted ? { ...r, interpreted } : r;
+  if (ask && interpreted?.error) return { changed: false, done: [], notDone: [{ step: 'Not asked', text, reason: interpreted.error }], checks: [], protectNames: [], interpreted };
   if (pre.steps.some(s => s.op === 'close_seam')) {
     try { const r = await seamRepair(bytes); bytes = r.bytes; seamNote = { ok: true, text: `open edges ${r.openBefore} → ${r.openAfter}, ${r.trianglesAdded} triangles added` }; }
     catch (e) { seamNote = { ok: false, text: String(e.message || e).slice(0, 220) }; }

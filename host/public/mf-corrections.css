@@ -43,3 +43,16 @@
 .mfc-build h4{margin:0 0 .3em}.mfc-build p{margin:0 0 .4em}
 .mfc-open{display:inline-block;padding:.35em .8em;border-radius:6px;background:var(--accent,#e8590c);color:#fff;text-decoration:none;font-weight:600}
 .mfc-open[hidden]{display:none}
+/* who reads it: Auto, Claude, Gemini, OpenAI, All three (2026-11-29) */
+#mfc-dialog .mfc-readers{border:1px solid var(--line,#999);border-radius:8px;margin:6px 0 2px;padding:6px 8px 8px;display:flex;flex-wrap:wrap;gap:6px}
+#mfc-dialog .mfc-readers legend{font-weight:600;font-size:.9rem;padding:0 4px}
+#mfc-dialog .mfc-chip{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:4px 12px;border:1px solid var(--line,#999);border-radius:99px;cursor:pointer;background:var(--chip,transparent);touch-action:manipulation}
+#mfc-dialog .mfc-chip:has(input:checked){border-color:var(--accent,#e8590c);color:var(--accent,#e8590c);font-weight:600}
+#mfc-dialog .mfc-chip.off{opacity:.45;cursor:default}
+#mfc-dialog .mfc-chip input{accent-color:var(--accent,#e8590c);margin:0}
+#mfc-dialog .mfc-readhelp{display:block;color:var(--muted,#888);margin-bottom:6px}
+#mfc-dialog:has(.mfc-compare){width:min(97vw,1100px)}
+#mfc-dialog .mfc-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:8px}
+#mfc-dialog .mfc-card{border:1px solid var(--line,#999);border-radius:8px;padding:10px;min-width:0}
+#mfc-dialog .mfc-card h4{margin:0 0 4px;font-size:1.05rem}
+#mfc-dialog .mfc-cardst{margin:0 0 6px;font-weight:600}

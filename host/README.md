@@ -40,6 +40,15 @@ on the `modelforge-web` service (Railway `set-variables`), waits for the redeplo
 
 ## Problem reports with screenshots (2026-11-26)
 
+**Voice and quick switching (Workbench, 2026-11-29).** A bar over the 3D view has previous / next model, the model's
+name (tap it to find any model by typing; recent ones first) and a big mic. Say "next", "go back", "open the black
+bear", "side view", or a change ("make the tail thinner and paint it brown"). Changes run Edit with instructions
+straight away and only make an edited copy; nothing is saved until Accept. Start with "ask Gemini to ...", "use
+OpenAI ...", "Claude ..." or "all three ..." to pick who reads it; the Edit dialog has the same choice (Auto, Claude,
+Gemini, OpenAI, All three), remembered on the device. All three makes one copy per reader to compare side by side.
+A reader that is not connected or does not answer changes nothing and says why. The browser turns speech into words;
+no audio is recorded or uploaded by ModelForge. Keys on a computer: [ and ] step models, / finds one, M is the mic.
+
 Every model viewer (Models page, Workbench, Paint/lights/views) has **Report a problem** next to Edit with instructions.
 The owner snaps the 3D view or adds pictures (phone screenshots, photos, or paste on a computer; up to 6, shrunk to
 1600 px on the phone), circles the problem with a finger, and writes or dictates a note. A circle drawn on a snapshot

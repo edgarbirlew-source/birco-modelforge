@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { repairSingleSeam } from './mesh-repair.mjs';
 import { runEdit } from './edit-plan.mjs';
 import { EditError } from './edit-engine.mjs';
-import { understandEdit } from './edit-understand.mjs';
+import { understandEdit, READERS, readersAvailable } from './edit-understand.mjs';
 import { rigModel, isRigRequest, wantsFlip } from './rig.mjs'; // "Rig it": skeleton + moves, saved as a new version like any edit
 import { rebuildFrom } from './builds.mjs';
 import { focusOf, fileForBuilder, picturesOf } from './issues.mjs'; // a screenshot attached to the instruction: what its marks circled
@@ -19,7 +19,8 @@ const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{1
 const DATE_LIMIT = 150;
 const MAX_BYTES = 30000;
 const shaMemo = new Map();
-let activeRepair = false;
+let activeRepair = 0; // edits running now; up to three at once so "All three" readers can run side by side
+const MAX_EDITS = 3;
 async function jsonFile(file) { return JSON.parse(await readFile(file, 'utf8')); }
 async function modelSHA(file) {
   const st = await stat(file);
@@ -196,6 +197,7 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       typeof b.instructions !== 'string' || typeof b.requestId !== 'string' || !UUID.test(b.requestId)) return json(res, 400, { error: 'Model, revision, description and request ID are required.' });
     if (b.instructions.length > 2400 || !b.instructions.trim()) return json(res, 400, { error: 'Enter correction instructions, up to 2,400 characters.' });
     if (b.baseId != null && (typeof b.baseId !== 'string' || !UUID.test(b.baseId))) return json(res, 400, { error: 'Invalid edited copy.' });
+    if (b.ai != null && b.ai !== 'auto' && !Object.hasOwn(READERS, b.ai)) return json(res, 400, { error: 'Pick Claude, Gemini, OpenAI or Auto to read the instructions.' });
     if (b.issueId != null && (typeof b.issueId !== 'string' || !/^\d{8}T\d{6}Z-[a-f0-9]{6}$/.test(b.issueId))) return json(res, 400, { error: 'Invalid screenshot report.' });
   }
   const source = b ? b.source : url.searchParams.get('source') || '';
@@ -204,9 +206,9 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
     const target = await findModel(root, source, id).catch(err => { if (err.code === 'ENOENT') return null; throw err; });
     if (!target) return json(res, 404, { error: 'Choose a saved model that still exists.' });
     const model=target.info;
-    if (!b) return json(res, 200, { model, corrections: await loadRequests(id, source), versions: await versionsFor(source, id, target.shipped) });
+    if (!b) return json(res, 200, { model, corrections: await loadRequests(id, source), versions: await versionsFor(source, id, target.shipped), readers: readersAvailable() });
     if (model.sha256 !== b.sourceSha256) return json(res, 409, { error: 'The model version changed. Reload before running an edit.' });
-    const instructions = b.instructions.trim(), record={id:b.requestId,model,instructions,...(b.baseId?{baseId:b.baseId}:{}),...(b.issueId?{issueId:b.issueId}:{})};
+    const instructions = b.instructions.trim(), record={id:b.requestId,model,instructions,...(b.ai&&b.ai!=='auto'?{ai:b.ai}:{}),...(b.baseId?{baseId:b.baseId}:{}),...(b.issueId?{issueId:b.issueId}:{})};
     const prior=await priorRequest(record.id);
     if(prior) return sameRequest(prior,record) ? json(res,200,{correction:prior}) : json(res,409,{error:'That request was already used for another edit.'});
     let baseFile = target.file, base = null;
@@ -215,8 +217,8 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       if (base?.state !== 'preview_ready' || base.model?.source !== source || base.model?.id !== id || base.model?.sha256 !== model.sha256) return json(res, 409, { error: 'That edited copy belongs to another model version. Start again from the current model.' });
       baseFile = join(DIR, base.id + '.preview.glb');
     }
-    if(activeRepair)return json(res,429,{error:'Another edit is running. Try again in a few seconds.'});
-    activeRepair=true;
+    if(activeRepair>=MAX_EDITS)return json(res,429,{error:'Other edits are running. Try again in a few seconds.'});
+    activeRepair++;
     try{
       const fs=await stat(baseFile);
       if(fs.size>40*1024*1024)return json(res,422,{error:'This model is over 40 MB, too large for in-app edits.'});
@@ -233,7 +235,7 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
           const opts = { kind: target.kind, title: model.title, flip: wantsFlip(instructions) };
           r = await rigModel(original, opts);
           if (r.already && opts.flip && model.version) { r = await rigModel(await readFile(target.shippedFile), opts); if (r.changed) r.done.push({ step: 'Rig it', target: 'model', result: 'Started again from the original as built, front and back swapped.' }); } }
-        else r = await runEdit(original, instructions, { seamRepair: repairSingleSeam, focus: aim, understand: understandEdit, title: model.title, pictures });
+        else r = await runEdit(original, instructions, { seamRepair: repairSingleSeam, focus: aim, understand: a => understandEdit({ ...a, ai: record.ai || 'auto' }), ask: !!record.ai, title: model.title, pictures });
         if (b.issueId) r.screenshot = { issueId: b.issueId, circled: aim ? [...new Set(aim.hits.map(h => h.name).filter(Boolean))] : [], used: !!aim, pictures: pictures.length, readBy: r.interpreted?.pictures ? r.interpreted.by : null }; }
       catch (e) { if (!(e instanceof EditError) && !(e instanceof SyntaxError)) throw e; r = { changed: false, done: [], notDone: [{ step: 'Read the model', text: instructions, reason: String(e.message || 'The model could not be read.').slice(0, 220) }], checks: [] }; }
       // what the app could not do goes to a builder as a problem report, instead of only a refusal
@@ -249,7 +251,7 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
         catch (e) { console.error('builder report:', e.code || e.name, e.message); r.builder = { issueId: null, clauses: forBuilder.length, error: 'Could not file it as a problem report. Use Report a problem to send it.' }; }
       }
       const gatesPassed = r.changed ? r.checks.every(c => c.pass !== false) : false;
-      const report = { done: r.done, notDone: r.notDone, checks: r.checks, size: r.size || null, changedParts: r.changedParts || [], gatesPassed, ...(r.screenshot ? { screenshot: r.screenshot } : {}), ...(r.builder ? { builder: r.builder } : {}), ...(r.build ? { build: r.build } : {}), ...(r.interpreted ? { understood: { by: r.interpreted.by, text: r.interpreted.understood, commands: r.interpreted.used ? r.interpreted.commands : [] } } : {}) };
+      const report = { done: r.done, notDone: r.notDone, checks: r.checks, size: r.size || null, changedParts: r.changedParts || [], gatesPassed, ...(r.screenshot ? { screenshot: r.screenshot } : {}), ...(r.builder ? { builder: r.builder } : {}), ...(r.build ? { build: r.build } : {}), ...(r.interpreted ? { understood: { by: r.interpreted.by, text: r.interpreted.understood, commands: r.interpreted.used ? r.interpreted.commands : [], ...(r.interpreted.error ? { error: r.interpreted.error } : {}) } } : {}), ...(record.ai ? { reader: READERS[record.ai] } : {}) };
       const chain = base ? (base.chain || base.instructions) + '\n' + instructions : instructions;
       if (!r.changed) {
         const entry = await addRequest({ ...record, chain, createState: 'isolated', state: 'not_changed', created: new Date().toISOString(), report });
@@ -259,7 +261,7 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       const entry=await addRequest({...record,chain,op:'edit',createState:'isolated',state:'preview_ready',created:new Date().toISOString(),report,
        preview:{url:'/api/corrections/preview?id='+record.id,sha256:r.sha256}});
       return entry?json(res,entry.fresh?201:200,{correction:entry.record}):json(res,409,{error:'That request ID belongs to another edit.'});
-    }finally{activeRepair=false;}
+    }finally{activeRepair--;}
   } catch (err) {
     console.error('correction store:', err.code || err.name, err.message);
     return json(res, 503, { error: 'Could not reach saved corrections. Nothing was started.' });
