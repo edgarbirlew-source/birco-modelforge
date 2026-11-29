@@ -16,7 +16,7 @@ from nvkit import *
 
 OUT, Q, AO, ARGS = args()
 G.reset(); SC = G.SC
-XS = 0.955
+XS = 0.93                     # v3 game fit: 2.24 m over the waist trim (game catalog 2.23 m; 0.955 gave 2.30 m, 12 % over the 2.25 m collision width at L 7.1)
 S = dict(name='hot_dog', FA=2.25, RA=-2.15, WX=0.90, WR=0.42, TW=0.26, RIM=0.25, waist=0.74)
 mat('paint_body', (229, 143, 31), 0.15, 0.40, coat=0.5)              # golden bun: paint shop / Workbench picker recolour this
 mat('paint_livery_toast', (110, 52, 16), 0.0, 0.55)

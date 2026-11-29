@@ -156,7 +156,7 @@ async function loadList() {
   const rows = [...j.builtIn.map(s => ({ ...s, kind: 'built' })), ...j.saved.map(s => ({ ...s, kind: 'saved' }))];
   if (!rows.length) { $('list').textContent = 'No car sounds yet.'; return; }
   $('list').innerHTML = rows.map((s, i) => `<div class="set" data-i="${i}"><b>${esc(s.title)}${s.approved ? '<span class="pill ok">Approved</span>' : '<span class="pill">Not approved</span>'}</b>
-    <span class="small">${s.kind === 'built' ? 'Made by Claude from your video' : `Version ${s.current} of ${s.versions.length}`}${s.idleRpm ? ` · idle about ${s.idleRpm} rpm` : ''}</span>
+    <span class="small">${s.kind === 'built' ? 'Made by Claude from your video' + (s.model ? ' · attached to model ' + esc(s.model.modelId) : '') + (s.note ? ' · ' + esc(s.note) : '') : `Version ${s.current} of ${s.versions.length}`}${s.idleRpm ? ` · idle about ${s.idleRpm} rpm` : ''}</span>
     <div class="row"><button data-open>Listen</button>${s.kind === 'saved' ? `${s.versions.length > 1 ? `<select data-ver aria-label="Version">${s.versions.map(v => `<option value="${v.v}" ${v.v === s.current ? 'selected' : ''}>Version ${v.v}${v.approved ? ' (approved)' : ''}</option>`).join('')}</select><button data-restore>Use this version</button>` : ''}<button data-approve>Approve for the game</button>` : ''}</div>
     <div data-drive></div><div class="small" data-m></div></div>`).join('');
   $('list').querySelectorAll('.set').forEach(div => { const s = rows[+div.dataset.i], ver = () => div.querySelector('[data-ver]') ? +div.querySelector('[data-ver]').value : s.current;

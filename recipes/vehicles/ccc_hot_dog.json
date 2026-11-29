@@ -8,9 +8,9 @@
   "_note": "Procedural Blender build v3 (2026-11-28), recon/novelty; references recon/novelty/SPECS.md"
  },
  "spec": {
-  "_source": "car-game catalog size for this vehicle (v2 build measured), nose +y, up +z, metres",
+  "_source": "car-game catalog size for this vehicle (v2 build measured), nose +y, up +z, metres; width 2.23 m = the game catalog file (v3 first build was 2.30 m, which the game scaled to 2.51 m, 12 % over its 2.25 m collision width)",
   "length": 6.489,
-  "width": 2.297,
+  "width": 2.23,
   "height": 2.872,
   "wheel_centres": {
    "wheel_front_l": [
