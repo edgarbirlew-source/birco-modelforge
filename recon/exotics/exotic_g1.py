@@ -127,6 +127,10 @@ ZT, ZB, HW, HCp, FB, UC = P(S['ZT']), P(S['ZB']), P(S['HW']), P(S['HC']), P(S['F
 NT, NB = S['NT'], S['NB']
 Y_WS0 = min(y for y, h in S['HC'] if h == 0 and y > 0)
 Y_BL0 = max(y for y, h in S['HC'] if h == 0 and y < 0)
+_GI = S['gh_inset']
+def GI(y):                                         # greenhouse inset from the body side: a number, or (y, inset) pairs so a
+    if isinstance(_GI, (int, float)): return float(_GI)          # cabin can narrow toward the tail (911 teardrop)
+    a = sorted(_GI); return float(np.interp(y, [q[0] for q in a], [q[1] for q in a]))
 
 
 def hc(y):
@@ -146,7 +150,18 @@ def low(y, t):
     x = ww * np.sign(c) * np.abs(c) ** (2 / n)
     u = np.abs(x) / w
     fb = max(0.0, float(FB(y)))
-    zs = zs + np.where(s >= 0, fb * np.exp(-((u - float(UC(y))) / 0.24) ** 2) * np.abs(s) ** 0.55, 0.0)
+    zs = zs + np.where(s >= 0, fb * np.exp(-((u - float(UC(y))) / S.get('fb_sig', 0.24)) ** 2) * np.abs(s) ** 0.55, 0.0)
+    SR = S.get('side_recess')
+    if SR:                                         # Huracan side: lower door and quarter set in behind a crisp diagonal from the
+        fy, fz = np.array(SR['front'])[:, 0], np.array(SR['front'])[:, 1]       # front arch, under a haunch line running back
+        ty, tz = np.array(SR['top'])[:, 0], np.array(SR['top'])[:, 1]           # to the tail lamp (Edgar's red lines, pass 1)
+        o = np.argsort(fz); yl = np.interp(zs, fz[o], fy[o])
+        o = np.argsort(ty); zl = np.interp(y, ty[o], tz[o])
+        sm = lambda v: np.clip(v, 0, 1) ** 2 * (3 - 2 * np.clip(v, 0, 1))
+        wv = SR.get('w', 0.012)
+        D = SR['d'] * sm((yl - y) / wv) * sm((zl - zs) / wv) * float(sm(np.array((y - SR['y_end']) / 0.30)))
+        D = D * sm((np.abs(x) / w - 0.55) / 0.25)                     # only on the side wall
+        x = x - np.sign(x) * D
     return x, zs
 
 
@@ -173,7 +188,7 @@ if _BUMPS: print('FENDER COVER: crowns raised', [(round(a, 2), round(b, 3)) for 
 
 
 def cut_t(y):
-    xg = float(HW(y)) - S['gh_inset']
+    xg = float(HW(y)) - GI(y)
     t = np.linspace(0, math.pi / 2, 2000); x, _ = low(y, t)
     return float(np.interp(-xg, -x, t))
 
@@ -187,7 +202,7 @@ def upper(y, n_wall, n_cap):
     p0 = np.array([x0, z0]); p3 = np.array([x0 * k, z0 + H])
     d0 = np.array([xd[1] - xd[0], zd[1] - zd[0]]); d0 /= max(np.linalg.norm(d0), 1e-9)
     d3 = np.array([(xd[1] - xd[0]) * k, zd[1] - zd[0]]); d3 /= max(np.linalg.norm(d3), 1e-9)
-    a = min(0.04, 0.45 * math.hypot(H, run))
+    a = min(S.get('gh_blend', 0.04), 0.45 * math.hypot(H, run))
     p1 = p0 + d0 * a; p2 = p3 - d3 * a
     s = np.linspace(0, 1, n_wall)[:, None]
     wr = (1 - s) ** 3 * p0 + 3 * (1 - s) ** 2 * s * p1 + 3 * (1 - s) * s ** 2 * p2 + s ** 3 * p3
@@ -739,7 +754,7 @@ def build_interior():
         x_, z_ = low(y_, tt); m_ = (z_ > 0.12) & (z_ < 0.20)
         if m_.any(): xfl = min(xfl, float(np.abs(x_[m_]).min()))
     hfl = min(hw, xfl - 0.05)
-    hwd = min(hw, float(HW(yd)) - S['gh_inset'] - 0.07)          # dash ends inside the windshield's lower corners
+    hwd = min(hw, float(HW(yd)) - GI(yd) - 0.07)          # dash ends inside the windshield's lower corners
     zc_ = []
     for y_ in np.linspace(yd - 0.15, yd + 0.15, 7):            # the dash stays under the windshield / cowl skin
         c_ = upper(y_, 40, 400)['cap']; m_ = np.abs(c_[:, 0]) <= hwd
@@ -862,7 +877,7 @@ def arch_cut(o):
         for s_ in (-1, 1):
             bpy.ops.mesh.primitive_cylinder_add(vertices=S.get('arch_sides', 96), radius=r, depth=0.62, location=(s_ * (x + 0.09), y, z + 0.015), rotation=(0, math.pi / 2, 0))
             if S.get('arch_sides', 96) == 6:          # flat-topped hexagon arch: spin the cutter 30 deg about its own axis first
-                c_ = bpy.context.active_object; c_.rotation_mode = 'ZYX'; c_.rotation_euler = (0, math.pi / 2, math.pi / 6)
+                c_ = bpy.context.active_object; c_.rotation_mode = 'ZYX'; c_.rotation_euler = (0, math.pi / 2, S.get('arch_spin', math.pi / 6))
                 bpy.ops.object.transform_apply(location=False, rotation=True, scale=False); c_.scale = (1, S.get('arch_sy', 1.0), 1)
             c = bpy.context.active_object; c.data.materials.append(G.MATS['wheel_well_satin'])
             m = o.modifiers.new('arch', 'BOOLEAN'); m.operation = 'DIFFERENCE'; m.solver = 'EXACT'; m.object = c; m.material_mode = 'TRANSFER'
@@ -933,7 +948,8 @@ KIT_MAT = {'lamp_head_bezel': 'chrome_bright', 'lamp_head_bucket': 'lamp_bucket_
            'lamp_head_rim': 'chrome_bright', 'grille_surround': 'satin_black', 'grille_surround_side': 'satin_black',
            'tail_grille_surround': 'satin_black', 'intakes': 'mech_intake_black', 'intake_lips': 'satin_black',
            'intake_fins': 'mech_carbon', 'side_skirt': 'mech_carbon', 'splitter': 'mech_carbon', 'diffuser': 'mech_carbon',
-           'engine_louvres': 'mech_carbon', 'engine_vent': 'mech_intake_black'}
+           'engine_louvres': 'mech_carbon', 'engine_vent': 'mech_intake_black',
+           'lamp_head_pocket': 'lamp_bucket_black'}
 if KIT == 'gt40':
     add('shut_lines', build_shut_lines(yA, yC), 'satin_black', body)
     for s, mparts, mg in build_mirrors():
@@ -982,6 +998,10 @@ else:
     if w_: add('wing', w_, S.get('wing', {}).get('mat', 'mech_carbon'), body, sharp=50)
     dk = x_ducktail()
     if dk: add('ducktail_spoiler', dk, 'paint_body', body)
+    rs, rm = x_roof_scoop()
+    if rs is not None: add('roof_scoop', rs, 'paint_body', body); add('roof_scoop_mouth', rm, 'mech_intake_black', body)
+    fn = x_fin()
+    if fn is not None: add('shark_fin', fn, 'paint_body', body)
     add('brake_calipers', x_calipers(), 'caliper_blue', body)
     et, eg = x_engine_glass()
     if eg:

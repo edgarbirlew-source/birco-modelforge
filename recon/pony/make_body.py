@@ -14,6 +14,11 @@ fixed = None
 Bo = getattr(M, 'B', None)
 if Bo is not None and Bo.K.get('exact_glass', True):   # 2026-11-28: cut the skin exactly on the window outlines (Edgar: trim misaligned)
     v, f, g_ = split_levelset(v, f, Bo.glass_level(v)); fixed = np.abs(g_) < 1e-12
+if Bo is not None and Bo.K.get('exact_openings', False):   # 2026-11-29: same exact cut on grille, intake, lamp and vent outlines
+    for li in range(len(Bo.opening_levels(v[:1]))):
+        nv0 = len(v); v, f, go = split_levelset(v, f, Bo.opening_levels(v)[li])
+        fixed = np.r_[fixed, np.zeros(len(v) - nv0, bool)] if fixed is not None else np.zeros(len(v), bool)
+        fixed |= np.abs(go) < 1e-12
 groups = None
 if Bo is not None and Bo.K.get('crease_cut', False):    # 2026-11-28: triangle edges on the shoulder and side creases (crisp edges)
     for li in range(2):
