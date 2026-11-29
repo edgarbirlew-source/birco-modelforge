@@ -1,0 +1,85 @@
+{
+ "id": "ccc_restomod69_v3",
+ "title": "'69 Restomod v3 (trunk + bumper lines)",
+ "at": "2026-11-29T16:05:25.753Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A blacked-out late-60s fastback restomod with a ducktail and triple-segment tail lamps; the new rear shut lines are there and read as real seams, but the close-up exposes a badly modelled rear wheel flare.",
+   "problems": [
+    {
+     "part": "Right rear wheel-arch flare",
+     "problem": "In the close-up rear 3/4 the flare surface is lumpy and wrinkled, with crumpled, wavy shading and pinched folds where it meets the quarter panel and the sail. It reads like melted or collapsed geometry, not a smooth painted flare. It is also visible on the left flare in the top-down rear view. It is",
+     "severity": "major"
+    },
+    {
+     "part": "Right rear quarter, end of ducktail",
+     "problem": "A thin dark diagonal line runs from the ducktail corner down the quarter panel. It looks like the deck-lid groove runs past the lid and onto the quarter, or like a stray cut. The deck seam should stop at the lid edge.",
+     "severity": "minor"
+    },
+    {
+     "part": "Deck-lid seam",
+     "problem": "The groove under the ducktail is very subtle on this near-black paint and reads more as a panel step than a dark gap. Check on a light paint colour that it shows as an actual shut line.",
+     "severity": "minor"
+    },
+    {
+     "part": "Exhaust tips",
+     "problem": "The quad tips hang below the rear valance with no visible hanger or cut-out, so they look slightly detached from the body in the straight-on rear view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear side marker",
+     "problem": "The small lower-quarter marker light is tiny and sits right at the edge of the flare bulge, so it looks stuck on rather than set into the bodywork.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The requested trunk and rear fascia shut lines are present: the deck-lid outline and the break between the plate and the lamp panel both show, and the old deck tubes are gone. The rear wheel flares have a wrinkled, lumpy surface that looks broken in the close-up and needs smoothing before release. Also tidy up the stray seam running onto the quarter panel."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "1969 Ford Mustang Fastback restomod with widebody flares",
+   "problems": [
+    {
+     "part": "rear fender flares",
+     "problem": "Severe surface pinching, lumpiness, and dented topology where the widebody haunches blend into the rear quarter panels, causing warped specular highlights.",
+     "severity": "major"
+    },
+    {
+     "part": "rear window trim",
+     "problem": "The silver window frame trim is uneven, wavy, and faceted along the edges.",
+     "severity": "minor"
+    },
+    {
+     "part": "headlights",
+     "problem": "The front lamp lenses are flat white discs with simple circular dots, lacking depth or proper glass/reflector definition.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While the new rear shut lines and fascia cutouts are cleanly cut and well defined, the rear widebody flares suffer from severe topology pinching and surface distortion under lighting that needs smoothing before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized restomod muscle car with new, realistic trunk and bumper shut lines at the rear, matching the intended update.",
+   "problems": [],
+   "summary": "The new rear shut lines are clean, well-placed, and read as realistic grooves from all angles. There are no visible floating parts, holes, or geometry errors, and the rest of the model remains solid and polished. This update is ready for release and improves the realism without introducing any defects."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "pictures": [
+  "ccc_restomod69_v3.jpg",
+  "ccc_restomod69_v3_rear_views.jpg",
+  "ccc_restomod69_v2_views.jpg"
+ ]
+}

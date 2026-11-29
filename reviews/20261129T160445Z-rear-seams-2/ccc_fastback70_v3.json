@@ -1,0 +1,64 @@
+{
+ "id": "ccc_fastback70_v3",
+ "title": "'70 Fastback v3 (trunk + bumper lines)",
+ "at": "2026-11-29T16:05:00.399Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A 1970 Mustang-style orange fastback seen from the rear: the deck lid now reads as a separate panel with a crisp dark shut line, which matches the intended v3 change.",
+   "problems": [
+    {
+     "part": "Deck-lid seam",
+     "problem": "The groove reads clearly as a real gap from rear 3/4, straight-rear and top views. The front edge runs very close to the rear-window chrome trim, so at a distance the two lines can merge into one double line.",
+     "severity": "minor"
+    },
+    {
+     "part": "Valance break under rear bumper",
+     "problem": "The break below the chrome bumper is faint. From straight behind it is hard to tell apart from the bumper's own shadow, so it may disappear at game distance.",
+     "severity": "minor"
+    },
+    {
+     "part": "Deck-lid surface",
+     "problem": "There is a soft horizontal light band across the middle of the lid in the rear 3/4 view, suggesting slight waviness in the lid surface around the cut. It looks smooth otherwise.",
+     "severity": "minor"
+    },
+    {
+     "part": "Exhaust tips",
+     "problem": "The pipes hang well below the valance with no visible hanger or connection to the body, so from some low angles they look slightly detached. This is unchanged from v2.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The new trunk shut line is cleanly cut, sits flush in the paint and reads as a real gap on the orange paint, with no holes, z-fighting or leftover tubes visible. The bumper valance line is subtler and could be made a touch more visible. Nothing blocks release, and the rest of the car matches the approved v2."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "1970 Ford Mustang SportsRoof / Mach 1 fastback",
+   "problems": [],
+   "summary": "The updated rear shut lines for the deck lid and lower valance are cleanly cut and recessed with realistic depth, replacing the previous floating tubes without introducing shading artifacts or mesh distortion. The vehicle is clean, well-proportioned, and ready for release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "This model reads clearly as a stylized 1970s fastback muscle car, with the new trunk and bumper shut lines adding realism while matching the cartoon aesthetic.",
+   "problems": [],
+   "summary": "The new trunk and bumper shut lines are clean, well-placed, and consistent across all views, with no visible holes, floating geometry, or odd shading. The grooves are the right width and depth to read as real panel gaps in-game. All other details remain crisp and appropriate for the style. This is a solid, polished update—ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": true,
+ "ready_votes": 3,
+ "release": true,
+ "pictures": [
+  "ccc_fastback70_v3.jpg",
+  "ccc_fastback70_v3_rear_views.jpg",
+  "ccc_fastback70_v2_views.jpg"
+ ]
+}
