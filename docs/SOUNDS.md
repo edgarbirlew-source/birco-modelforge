@@ -63,3 +63,9 @@ crossfade, and quick blips and lift-off crackle are separate one-shots. Gemini d
   pull-away when a stopped car moves off on full throttle.
 - To cover the whole rev range the car must be recorded held at about 2,000, 3,500 and 4,500 rpm: no amount of stretching an
   idle makes a believable 4,000 rpm (Edgar: "sounds like it's blowing bubbles").
+
+### Voices under the engine (comet63_v3)
+Gemini called the Comet idle clean, but Edgar heard crowd talk under the v2 idle loop. `devoice(x, sr, {from, to})` in
+`mf-sound.mjs` (CLI: `make_engine_sound.mjs --devoice 0-12`) splits the spectrogram with median filters: exhaust pulses are
+vertical, voices are horizontal. Above about 210 Hz only the vertical part is kept; the engine's low rumble is untouched.
+Use it only over idle or held-rpm stretches: a blip's rising pitch is a slanted line and would be thinned.

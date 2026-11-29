@@ -6,7 +6,7 @@ import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
-import { buildSoundSet, encodeWav, decodeWav, analyse, clean, SOUND_FORMAT, SampleEngine } from './public/mf-sound.mjs';
+import { buildSoundSet, encodeWav, decodeWav, analyse, clean, devoice, SOUND_FORMAT, SampleEngine } from './public/mf-sound.mjs';
 import { cleanHints, checkRequest, handleSoundListen, listen } from './sound-listen.mjs';
 
 process.env.MF_SOUNDS_DIR = await mkdtemp(join(tmpdir(), 'mf-sounds-'));
@@ -73,12 +73,25 @@ test('store: save, versions, restore, approve, files, refusals', async () => {
 });
 
 test('built-in Comet set: manifest valid, every piece present and a WAV', async () => {
-  for (const v of ['comet63_v1', 'comet63_v2']) { const dir = join(ROOT, 'sounds/lib/' + v), m = JSON.parse(await readFile(join(dir, 'manifest.json'), 'utf8'));
+  for (const v of ['comet63_v1', 'comet63_v2', 'comet63_v3']) { const dir = join(ROOT, 'sounds/lib/' + v), m = JSON.parse(await readFile(join(dir, 'manifest.json'), 'utf8'));
   assert.equal(m.format, SOUND_FORMAT); assert.equal(m.approved, false);
   for (const x of [...m.layers, ...m.oneshots]) { const r = decodeWav(new Uint8Array(await readFile(join(dir, x.file)))); assert.ok(r.samples.length > 1000, x.file); } }
-  const lib = JSON.parse(await readFile(join(ROOT, 'sounds/lib/library.json'), 'utf8')).sounds.find(s => s.car === 'comet63'); assert.equal(lib.dir, 'comet63_v2');
+  const lib = JSON.parse(await readFile(join(ROOT, 'sounds/lib/library.json'), 'utf8')).sounds.find(s => s.car === 'comet63'); assert.equal(lib.dir, 'comet63_v3');
   const m2 = JSON.parse(await readFile(join(ROOT, 'sounds/lib/comet63_v2/manifest.json'), 'utf8'));
   assert.equal(m2.listen.by, 'Gemini'); assert.equal(m2.engine.handoff, false); assert.equal(m2.engine.maxStretch, 1.5); assert.ok(m2.oneshots.every(o => o.kind === 'blip'));
+});
+
+test('devoice: a held voice-like tone over the engine is taken out, the engine pulses and rumble stay', () => {
+  const sr = 48000, eng = fakeV8(sr).subarray(0, 6 * sr), x = Float32Array.from(eng);
+  for (let i = 0; i < x.length; i++) { const t = i / sr; if (t > 2 && t < 4) x[i] += 0.05 * (Math.sin(2 * Math.PI * 440 * t) + 0.6 * Math.sin(2 * Math.PI * 660 * t)) * Math.sin(Math.PI * (t - 2) / 2); }
+  const y = devoice(x, sr, { from: 0, to: 6 });
+  // energy of the tone: project onto 440 Hz over 2.5-3.5 s; energy of the engine: everything in the same window before the tone was added
+  const amp = (z, f) => { let c = 0, s = 0; for (let i = 2.5 * sr; i < 3.5 * sr; i++) { c += z[i] * Math.cos(2 * Math.PI * f * i / sr); s += z[i] * Math.sin(2 * Math.PI * f * i / sr); } return Math.hypot(c, s) / sr; };
+  const rms = (z, a, b) => { let e = 0; for (let i = a * sr; i < b * sr; i++) e += z[i] * z[i]; return Math.sqrt(e / ((b - a) * sr)); };
+  const toneIn = amp(x, 440) - amp(eng, 440), toneOut = amp(y, 440) - amp(eng, 440);
+  assert.ok(toneOut < toneIn * 0.3, `tone ${toneIn.toFixed(4)} -> ${toneOut.toFixed(4)}`);
+  const engDb = 20 * Math.log10(rms(y, 0.5, 1.8) / rms(eng, 0.5, 1.8)); assert.ok(Math.abs(engDb) < 3, 'engine level kept: ' + engDb.toFixed(2) + ' dB');
+  const z = devoice(x, sr, { from: 4.5, to: 6 }); assert.equal(z[3 * sr], x[3 * sr]); // outside the range nothing changes
 });
 
 test('Gemini marks: its loop, its blip and its "not the engine" stretch are used; seam still locked on the waveform', () => {
