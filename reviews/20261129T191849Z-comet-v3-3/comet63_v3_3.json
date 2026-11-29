@@ -1,0 +1,85 @@
+{
+ "id": "comet63_v3_3",
+ "title": "Mercury Comet two-door v3.3 (trunk + bumper lines, year provisional)",
+ "at": "2026-11-29T19:19:10.804Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A clean, well-proportioned early-60s Mercury Comet two-door with good chrome, bullet tail lamps and a believable stance, but the new trunk and rear bumper shut lines, which are the whole point of v3.3, barely read or do not read at all.",
+   "problems": [
+    {
+     "part": "Trunk lid shut lines (rear deck)",
+     "problem": "In the rear three-quarter, rear and top views there is no clearly readable outline across behind the back glass or along the sides of the deck. The deck reads as one unbroken panel. At 5.5 mm wide the groove disappears at game viewing distance, whereas the hood outline does show in the top view.",
+     "severity": "major"
+    },
+    {
+     "part": "Body/bumper break at the tail",
+     "problem": "The groove above the chrome rear blade and its 40 cm run forward along the quarters cannot be told apart from the chrome edge and its reflection in the rear and side views. It adds no visible detail.",
+     "severity": "major"
+    },
+    {
+     "part": "Side paint (all colours)",
+     "problem": "The vertical body sides render noticeably flatter and greyer than the deck and hood: mauve-grey on navy, brownish on black and washed-out pink on red. The car looks two-toned and muddy instead of one glossy colour.",
+     "severity": "minor"
+    },
+    {
+     "part": "White option",
+     "problem": "Blows out almost completely under this lighting, so the body loses its shape and the shut lines and the side spear are lost.",
+     "severity": "minor"
+    },
+    {
+     "part": "Interior",
+     "problem": "Two small bright cream blocks sit on the front seats and are clearly visible through the windscreen from every front angle. They look like placeholder objects.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tyres (front/rear views)",
+     "problem": "Seen head-on, the tyres read as flat, square dark blocks with sharp corners instead of rounded sidewalls.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Apart from the new feature, the car itself is in good shape: wheels sit well in the arches, the chrome and lamps are crisp, and nothing is floating or broken. The trunk and rear bumper shut lines this version was made for are essentially invisible in the renders, so widen or darken them (around 1.5–2x width) until they read like the hood outline. While doing that, fix the greyish side paint and remove the cream blocks on the seats."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "1960s Mercury Comet two-door sedan",
+   "problems": [
+    {
+     "part": "front and rear license plates",
+     "problem": "Plates are completely blank white rectangles without text or framing details.",
+     "severity": "minor"
+    },
+    {
+     "part": "front lower chassis / inner splash guards",
+     "problem": "The rectangular geometry visible below the front bumper appears somewhat blocky from direct front elevation.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model is cleanly executed with smooth surfacing, sharp panel shut lines on the trunk and bumpers, accurate retro proportions, and crisp chrome detailing across all colour variants. It is ready for inclusion in the game."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A clean, stylized Mercury Comet two-door coupe with accurate trunk and bumper shut lines, matching the intended 1960s design.",
+   "problems": [],
+   "summary": "This model is a strong upgrade over v3.2, with the new trunk and bumper shut lines clearly visible and well-integrated into the body. All panels fit tightly, the wheels are well-centered, and the surface finish is smooth and consistent. Colour options are vibrant and suit the arcade style. No floating, missing, or misplaced parts are visible. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 2,
+ "release": true,
+ "pictures": [
+  "comet63_v3_3.jpg",
+  "comet63_v3_3_views.jpg",
+  "comet63_v3_3_colours.jpg"
+ ]
+}
