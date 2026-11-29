@@ -81,6 +81,10 @@ def qmat(q):
                      [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
 
 
+HIP_TOP = (.05, .95)                                              # leg share: 0 at pivot + .05 upper leg, 1 at pivot - .95 upper leg
+HIP_SOFT = 2.6                                                    # leg-to-body blend width, in units of Rig.blend
+
+
 def smooth(e0, e1, x):
     t = np.clip((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t)
 
@@ -125,6 +129,8 @@ class Rig:
         self.tail_len = float(tv[:, 2].max() - self.world['tail1'][2]) if len(tv) and 'tail1' in self.world else 0.0
         self.tail_tip_h = float(tv[np.argmax(tv[:, 2]), 1] - self.ground) if len(tv) else 0.0
         self.blend = .07 * float(self.hi[1] - self.lo[1])        # width of the soft band across each joint
+        teeth = (J['scenes'][0].get('extras', {}).get('mouth') or {}).get('teeth', 'canine')
+        self.jaw_open = 34 if teeth == 'canine' else 22             # Roar: wide for meat-eaters, a bugle/bellow for the rest
 
     def _w(self, n):
         p = self.parent.get(n); return self.local[n] + (self.world[p] if p else 0) if p else self.local[n].copy()
@@ -204,17 +210,107 @@ class Rig:
             W = np.einsum('nk,nkj->nj', g, L[k]) + 1e-9
             own = self._hard(n, V, mat); W = W / W.sum(1, keepdims=True)
             far = (d[:, 0] > r)[:, None]; W = np.where(far, own, W)
+            if self.legs and self.kind == 'quad': W = self._soft_hips(V, W)
         else:
             W = self._hard(n, V, mat)
         idx = np.argsort(-W, axis=1)[:, :4]; w = np.take_along_axis(W, idx, 1); w /= w.sum(1, keepdims=True)
         return idx.astype(np.uint16), w.astype(np.float32)
 
+    def _soft_hips(self, V, W):
+        """Four-legged animals: the leg-to-body share is blurred over a much wider band than the other joints, like a shoulder
+        blade and haunch sliding under the skin, so a swinging leg rolls the skin over the shoulder instead of folding a crease
+        into it. The knee/ankle split inside each leg is then redone by height, so knees stay crisp."""
+        js = self.joints(); ji = {j: i for i, j in enumerate(js)}
+        T, L = self._tree()
+        lc = L.copy()
+        for n in self.legs:                                            # collapse each leg's hip/knee/ankle into its hip column
+            lc[:, ji[n]] += lc[:, ji[n + '_knee']] + lc[:, ji[n + '_ankle']]; lc[:, ji[n + '_knee']] = 0; lc[:, ji[n + '_ankle']] = 0
+        rb = self.blend * HIP_SOFT
+        d, k = T.query(V, k=96); g = np.exp(-(d / rb) ** 2) + 1e-12
+        Wb = np.einsum('nk,nkj->nj', g, lc[k]); Wb /= Wb.sum(1, keepdims=True)
+        out = W.copy(); legsum = np.zeros(len(V))
+        for n, (kn, an) in self.legs.items():
+            p = self.world[n]; b = .05 * (p[1] - self.ground)
+            s1 = smooth(kn[1] + b, kn[1] - b, V[:, 1]); s2 = smooth(an[1] + b, an[1] - b, V[:, 1])
+            # leg share: the wide blend above the knee, the sharp one below it (feet never drift to the body)
+            sharp = W[:, ji[n]] + W[:, ji[n + '_knee']] + W[:, ji[n + '_ankle']]
+            share = Wb[:, ji[n]] + s1 * np.clip(sharp - Wb[:, ji[n]], 0, None)
+            # skin above the hip/shoulder pivot stays with the body: turning it with the leg swings it the other way, into the
+            # body skin, which is the crease seen over the shoulders in Run
+            up = p[1] - kn[1]; share = share * smooth(p[1] + HIP_TOP[0] * up, p[1] - HIP_TOP[1] * up, V[:, 1])
+            out[:, ji[n]] = share * (1 - s1); out[:, ji[n + '_knee']] = share * (s1 - s2); out[:, ji[n + '_ankle']] = share * s2
+            legsum += share
+        rest = [ji[j] for j in js if not any(j == n or j.startswith(n + '_') for n in self.legs)]
+        # what the legs give up goes to the non-leg bones in the wide field's proportions (mostly body): the sharp field's tiny
+        # tail/neck leftovers inside a haunch or shoulder must not be blown up to fill it
+        rs = W[:, rest].sum(1, keepdims=True)
+        mix = W[:, rest] + Wb[:, rest] * (1 - rs)
+        mix[:, rest.index(ji['body'])] += 1e-4                         # where neither field has a non-leg bone: the body
+        out[:, rest] = mix / mix.sum(1, keepdims=True) * np.clip(1 - legsum, 0, 1)[:, None]
+        out = np.clip(out, 0, None); return out / (out.sum(1, keepdims=True) + 1e-12)
+
     # ------------------------------------------------------------- clips
     def clips(self):
         if self.kind == 'flyer':
             return dict(Idle=(3.0, self.fly_glide(idle=True)), Flap=(.8, self.fly_flap), Glide=(3.0, self.fly_glide()))
-        return dict(Idle=(3.0, self.idle), Walk=(1.2 if self.kind == 'quad' else 1.4, self.walk), Run=(.6 if self.kind == 'quad' else .7, self.run),
-                    Sit=(3.0, self.sit), Lay=(3.0, self.lay))
+        c = dict(Idle=(3.0, self.idle), Walk=(1.2 if self.kind == 'quad' else 1.4, self.walk), Run=(.6 if self.kind == 'quad' else .7, self.run),
+                 Sit=(3.0, self.sit), Lay=(3.0, self.lay))
+        if 'jaw' in self.names and 'neck' in self.names:                # mouth clips, as host/rig.mjs gives the photo-built animals
+            c.update(Eat=(4.0, self.eat), Browse=(4.0, self.browse), Roar=(3.0, self.roar))
+        return c
+
+    # ----- mouth: negative x opens the jaw (its tip points forward, -z)
+    def _reach_ground(self):
+        """Neck/head bend (degrees, negative = down) and body pitch that bring the mouth to the ground, found numerically."""
+        if getattr(self, '_reach', None) is not None: return self._reach
+        pts = np.concatenate([self._skinV('head'), self._skinV('jaw')])
+        hard = [V for (_, V, m) in self.geo.get('head', []) if m == 'horn']          # antlers / horns / beak on the head
+        hard = np.concatenate(hard) if hard else np.zeros((0, 3))
+        hard = hard[hard[:, 1] > self.world['head'][1] + .5 * (self._skinV('head')[:, 1].max() - self.world['head'][1])]  # not the nose pad
+        n0, h0 = self.world['neck'], self.world['head']; b0 = self.world['body']
+        def pose(P0, a, hb, bp):
+            R1 = qmat(quat(a)); R2 = qmat(quat(a + hb)); Rb = qmat(quat(bp))
+            hp = n0 + R1 @ (h0 - n0); P = hp + (P0 - h0) @ R2.T; return b0 + (P - b0) @ Rb.T
+        best = None
+        for hb in (-20, -5, 10, 25, 40):                               # antlered heads tip back so the antlers clear the ground
+            for bp in (0, -4, -8, -12):
+                for a in range(0, -64, -2):                            # past ~60 degrees the head tucks under the chest
+                    if pose(pts, a, hb, bp)[:, 1].min() - self.ground < .03 * self.H:
+                        clear = pose(hard, a, hb, bp)[:, 1].min() - self.ground if len(hard) else 1.0
+                        if best is None or clear > best[0] + 1e-6: best = (clear, (a, hb, bp))
+                        break
+                else: continue
+                break
+            if best and best[0] > .1 * self.H: break
+        self._reach = best[1] if best else (-62, 10, -10); return self._reach
+
+    def eat(self, t):
+        a, hb, bp = self._reach_ground()
+        # 0-.2 lower the head, .2-.8 bite and chew at the ground, .8-1 lift it back up
+        d = smooth(0, .2, t) * (1 - smooth(.8, 1, t))
+        chew = d * max(0., math.sin(2 * math.pi * 6 * t)) if .25 < t < .78 else 0.
+        P = {'body': (bp * d, 0, 0), 'neck': (a * d, 4 * d * math.sin(2 * math.pi * 2 * t), 0), 'head': (hb * d + 4 * chew, 0, 0), 'jaw': (-14 * chew, 0, 0)}
+        for n in self.legs:
+            if n.startswith('legF'): P[n] = (-bp * d, 0, 0)               # front feet stay planted while the shoulders dip
+        self._tail(P, 4 * math.sin(2 * math.pi * t))
+        return P, (0, 0, 0)
+
+    def browse(self, t):
+        # reach forward and up (leaves, a high branch), nibble, pull back
+        d = smooth(0, .25, t) * (1 - smooth(.75, 1, t))
+        nib = d * max(0., math.sin(2 * math.pi * 5 * t)) if .3 < t < .72 else 0.
+        P = {'neck': (24 * d, 6 * d * math.sin(2 * math.pi * t), 0), 'head': (-8 * d - 5 * nib, 0, 0), 'jaw': (-12 * nib, 0, 0)}
+        self._tail(P, 4 * math.sin(2 * math.pi * t))
+        return P, (0, 0, 0)
+
+    def roar(self, t):
+        # draw back, then head forward-up with the jaw wide and a shake, then close
+        d = smooth(.1, .3, t) * (1 - smooth(.75, .95, t))
+        shake = d * math.sin(2 * math.pi * 7 * t)
+        P = {'body': (-3 * smooth(0, .15, t) * (1 - smooth(.25, .4, t)) + 2 * d, 0, 0), 'neck': (8 * d, 4 * shake, 0),
+             'head': (6 * d, 3 * shake, 2 * shake), 'jaw': (-self.jaw_open * d, 0, 0)}
+        self._tail(P, 3 * shake, ang_x=-6 * d)
+        return P, (0, 0, 0)
 
     def _tail(self, P, ang_y, ang_x=0.):
         for i, t in enumerate([n for n in self.names if n.startswith('tail')]):
@@ -244,17 +340,19 @@ class Rig:
 
     def idle(self, t):
         s = math.sin(2 * math.pi * t)
-        P = {'neck': (2 * s, 6 * math.sin(2 * math.pi * t + 1), 0), 'head': (-2 * s, 8 * math.sin(2 * math.pi * t + 1.5), 0), 'jaw': (max(0, 4 * math.sin(4 * math.pi * t)), 0, 0)}
+        P = {'neck': (2 * s, 6 * math.sin(2 * math.pi * t + 1), 0), 'head': (-2 * s, 8 * math.sin(2 * math.pi * t + 1.5), 0), 'jaw': (-max(0, 4 * math.sin(4 * math.pi * t)), 0, 0)}
         self._tail(P, 6 * math.sin(2 * math.pi * t))
         for a in self.arms: P[a] = (6 * s, 0, 0)
         return P, (0, .006 * self.H * s, 0)
 
-    def _gait(self, t, phases, hip, knee, ankle, front_knee=None):
+    def _gait(self, t, phases, hip, knee, ankle, front_knee=None, fwd=1.0):
+        """fwd scales the forward half of each leg swing: a big forward swing folds the skin in front of the shoulder/haunch."""
         P = {}
         for n, ph in phases.items():
             if n not in self.legs: continue
             u = 2 * math.pi * (t + ph); s = math.sin(u); lift = max(0., math.cos(u)) ** 1.4
             kn = (front_knee if (front_knee and n.startswith('legF')) else knee)
+            if s > 0: s *= fwd
             P[n] = (hip * s, 0, 0); P[n + '_knee'] = (-kn * lift, 0, 0); P[n + '_ankle'] = (ankle * lift + .3 * hip * s, 0, 0)
         return P
 
@@ -272,7 +370,7 @@ class Rig:
 
     def run(self, t):
         if self.kind == 'quad':
-            P = self._gait(t, {'legRL': 0, 'legRR': .08, 'legFL': .5, 'legFR': .58}, 34, 75, 50, front_knee=85)
+            P = self._gait(t, {'legRL': 0, 'legRR': .08, 'legFL': .5, 'legFR': .58}, 32, 75, 50, front_knee=85, fwd=.5)
             P['body'] = (7 * math.sin(2 * math.pi * t), 0, 0); bob = .05 * self.H * math.sin(2 * math.pi * t + 1)
             P['neck'] = (-8 * math.sin(2 * math.pi * t), 0, 0); P['head'] = (5 * math.sin(2 * math.pi * t), 0, 0)
         else:
@@ -334,7 +432,7 @@ class Rig:
         def f(t):
             s = math.sin(2 * math.pi * t)
             P = {'body': (0, 0, 5 * s), 'wingL': (0, 0, 3 + 3 * s), 'wingR': (0, 0, -3 + 3 * s), 'neck': (0, (14 if idle else 4) * math.sin(2 * math.pi * t + 1), 0)}
-            if idle: P['jaw'] = (max(0, 6 * math.sin(4 * math.pi * t)), 0, 0)
+            if idle: P['jaw'] = (-max(0, 6 * math.sin(4 * math.pi * t)), 0, 0)
             return P, (0, .01 * self.span * s, 0)
         return f
 
@@ -377,7 +475,7 @@ def rig_glb(src, dst, pose=None, pose_t=0.0):
     for name, (dur, fn) in clips.items():
         nf = int(round(dur * FPS)); T = np.arange(nf + 1) / FPS
         frames = [fn((k % nf) / nf) for k in range(nf + 1)]                  # last frame = first: clean loop
-        used = sorted(set(k for P, _ in frames for k in P) & set(js))
+        used = list(js)                       # every joint keyed in every clip: switching clips never leaves a jaw open or a leg bent
         ch, sm = [], []
         ta = W.acc(T.astype(np.float32), 'SCALAR', mm=True)
         for j in used:
