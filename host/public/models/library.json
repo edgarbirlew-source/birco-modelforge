@@ -4140,6 +4140,40 @@
    "game_glb": "data/exo_stratos0_v3_game.glb"
   },
   {
+   "id": "exo_gdf_supercar",
+   "title": "Supercar from the GDF sheet (work in progress) p1",
+   "date": "2026-11-29",
+   "glb": "data/exo_gdf_supercar_p1.glb",
+   "sha256": "a36fe7298a28880a82a70e2941e1bee817c7df6edde67ff275c9fac4f9837ae9",
+   "thumb": "img/exo_gdf_supercar_p1_thumb.jpg",
+   "photos": [
+    "img/exo_gdf_supercar_p1_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Supercar (slot 02_supercar) rebuilt to the game design file's six-view sheet (Edgar 2026-11-29: use the GDF sheet design). Pass 1 is hand-fitted: the side silhouette matches the sheet within about 3 cm; the front V hood and fangs, the cabin glass and the black lower rear are not right yet. Next pass uses the sheet views themselves through multi-view image-to-3D as the body shape. Not for the game yet.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=gdf_supercar (data in recon/exotics/cars.py). Shape reference: GDF 02_supercar sheet (BIRCO shared Drive). No photo pixels, no textures.",
+   "checks": [
+    [
+     "Size 4.549 x 1.945 x 1.22 m (body; wing adds height)",
+     true
+    ],
+    [
+     "Matches the GDF sheet at front, rear, side and top",
+     null
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29)",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
    "id": "comet63_v1",
    "title": "1963 Mercury Comet sedan v2",
    "date": "2026-11-29",
