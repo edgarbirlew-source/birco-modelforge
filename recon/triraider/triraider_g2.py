@@ -38,8 +38,8 @@ n_ = lambda k, lo=4: max(lo, int(round(k * Q)))
 # unpainted spots and thin gaps, and wants a dense paint mesh, so the game file paints the small inserts in body colour, leaves out the
 # panel-gap lines and thin light bars (a pixel or two at race distance) and builds the painted panels at a finer pitch.
 GAME = '--game' in ARGS
-PD = 2.8 if GAME else 1.0
-GAME_PART = {'tow_hooks': None, 'grab_handles': None, 'mirror_antenna': None, 'hull_stripe': None, 'mudguards': 'mech_carbon', 'lamp_head_bezel': 'paint_body', 'lamp_tail_bezel': 'paint_body', 'panel_gaps': None, 'lamp_drl': None, 'lamp_tail_bar': None, 'lamp_side_amber': None, 'mirror_glass': None, 'intake_wells': None, 'intake_slats': None, 'lift_guard_front': None, 'lift_guard_rear': None, 'prop_guard': None}
+PD = 4.0 if GAME else 1.0
+GAME_PART = {'tow_hooks': None, 'skid_plate': None, 'grab_handles': None, 'mirror_antenna': None, 'hull_stripe': None, 'mudguards': 'mech_carbon', 'lamp_head_bezel': 'paint_body', 'lamp_tail_bezel': 'paint_body', 'panel_gaps': None, 'lamp_drl': None, 'lamp_tail_bar': None, 'lamp_side_amber': None, 'mirror_glass': None, 'intake_wells': None, 'intake_slats': None, 'lift_guard_front': None, 'lift_guard_rear': None, 'prop_guard': None}
 
 G.reset(); SC = G.SC
 mat('paint_body', PAINT, *((0.0, 0.95) if GAME else (0.35, 0.32)))   # game: satin (no clear-coat glint line on every crisp edge)
@@ -332,7 +332,7 @@ for k in ('body', 'chassis'):
 if GAME:   # game file: the hull underside (faces looking down) in black carbon; deep shadow on dark paint read as dark spots
     _V, _F = np.asarray(HULL[0], float), [list(f) for f in HULL[1]]
     _nz = [np.cross(_V[f[1]] - _V[f[0]], _V[f[2]] - _V[f[0]]) for f in _F]
-    _dn = [n[2] / (np.linalg.norm(n) + 1e-12) < -0.30 for n in _nz]
+    _dn = [n[2] / (np.linalg.norm(n) + 1e-12) < -0.05 or (n[2] / (np.linalg.norm(n) + 1e-12) < 0.35 and _V[f, 1].mean() > 1.95) for n, f in zip(_nz, _F)]   # and the lower nose (a clean bash-plate area, not a ragged edge)
     # and the rear engine deck (upward faces behind the rear lift fan) in carbon: it is seen through the spinning rear prop
     _dn = [d or (n[2] / (np.linalg.norm(n) + 1e-12) > 0.5 and _V[f, 1].mean() < -1.75) for d, n, f in zip(_dn, _nz, _F)]
     put('hull', (_V, [f for f, d in zip(_F, _dn) if not d]), 'paint_body', sharp=28)
@@ -380,7 +380,7 @@ for name, (vfs, m, par, sharp) in PARTS.items():
     V, F = merge(*vfs)
     o = obj(name, V, F, [m], parent=NODES[par], sharp=sharp)
     bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bm.to_mesh(o.data); bm.free()
-    if GAME and name == 'hull': D.densify(o, 0.09)   # game: fine even paint mesh (the carbon mudguards took half the paint triangles)
+    if GAME and name == 'hull': D.densify(o, 0.13)   # game: fine even paint mesh (the carbon mudguards took half the paint triangles)
 
 for k, y in LIFT.items():
     V, F = lf['blades']
