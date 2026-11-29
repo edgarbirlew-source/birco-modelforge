@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { buildCatalog, filterAnimals, partOf, fixNote, modelKey, qcOf } from './public/animals/animals-core.mjs';
+import { buildCatalog, filterAnimals, partOf, fixNote, modelKey, qcOf, isKit } from './public/animals/animals-core.mjs';
 const J = f => JSON.parse(readFileSync(f, 'utf8'));
 const library = J('public/models/library.json'), archive = J('public/models/archive.json');
 const lists = [['roster', { roster: J('public/animals/roster.json') }]];
@@ -12,7 +12,8 @@ if (existsSync('public/animals/registry.json')) lists.push(['registry', { regist
 for (const [name, list] of lists) test(`every library creature shows on the animal page (${name})`, () => {
   const cat = buildCatalog({ ...list, library, archive });
   const shown = new Set(cat.animals.flatMap(a => a.versions.map(v => v.id)));
-  for (const m of library.models.filter(m => m.category === 'creatures')) assert.ok(shown.has(m.id), m.id + ' is on the animal page');
+  for (const m of library.models.filter(m => m.category === 'creatures' && !isKit(m))) assert.ok(shown.has(m.id), m.id + ' is on the animal page');
+  for (const id of shown) assert.ok(!/^cr_/.test(id), id + ': rejected kit-built animals never show (Edgar 2026-11-29)');
   for (const a of cat.animals) if (a.model) assert.equal(a.model.where, 'library', a.name + ' current model is a library model');
   assert.ok(cat.animals.length >= 150, 'at least 150 animals listed');
 });
@@ -20,7 +21,11 @@ test('versions group by animal, newest library model first', () => {
   const cat = buildCatalog({ roster: J('public/animals/roster.json'), library, archive });
   const trex = cat.animals.find(a => a.id === 'tyrannosaurus_rex');
   assert.ok(trex.model && /^cr2_trex_v\d+$/.test(trex.model.id));
-  assert.ok(trex.versions.some(v => v.id === 'cr_trex_v1' && v.where === 'archive'), 'kit T-rex kept as an older version');
+  assert.ok(!trex.versions.some(v => v.id === 'cr_trex_v1'), 'rejected kit T-rex never shows, not even as an older version');
+  const bear = cat.animals.find(a => a.id === 'black_bear'); assert.ok(bear.versions.some(v => v.id === 'cr2_black_bear_v3'));
+  const cat2 = buildCatalog({ roster: J('public/animals/roster.json'), library, archive, removed: new Set(['cr2_black_bear_v3', bear.model.id]) });
+  const bear2 = cat2.animals.find(a => a.id === 'black_bear'); assert.ok(!bear2.versions.some(v => v.id === 'cr2_black_bear_v3' || v.id === bear.model.id), 'deleted models never show');
+  assert.equal(cat.animals.find(a => a.id === 'polar_bear').model, null, 'kit-only polar bear shows as not built');
   assert.equal(modelKey('cr2_black_bear_v4'), 'blackbear'); assert.equal(modelKey('elk_v3'), 'elk');
 });
 test('search and filters', () => {
