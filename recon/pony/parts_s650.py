@@ -100,18 +100,18 @@ def build(B):
     from mathutils import Matrix
     for sx in (1, -1):              # mf12 (GTD and red sheets): three wide bars a side, tops leaning outward, filling the band height
         R = Matrix.Rotation(sx * 0.21, 3, 'Y')
-        for yc in (0.585, 0.672, 0.759):
+        for yc in (0.535, 0.615, 0.695):   # mf16 (reviewers: outer bar hid round the corner): inboard
             q = C.tail_pt(sx * yc, 0.818, 0.008)
             if q: box(bm, q, (0.026, 0.012, 0.056), 0, rot=R)
             r_ = C.tail_pt(sx * yc, 0.818, 0.001)                     # polished bowl behind the see-through red lens
             if r_: box(bm, r_, (0.03, 0.010, 0.06), 1, rot=R)
         # mf14 (Edgar: rear needs more detail): a gloss-black housing frame round each cluster, a lit LED strip inside
         # every bar, and a small clear reversing lamp low in each bumper corner
-        for yc in (0.585, 0.672, 0.759):
+        for yc in (0.535, 0.615, 0.695):   # mf16 (reviewers: outer bar hid round the corner): inboard
             q = C.tail_pt(sx * yc, 0.818, 0.012)
             if q: box(bm, q, (0.006, 0.010, 0.046), 2, rot=R)
         for zz in (0.758, 0.878):
-            a, b_ = C.tail_pt(sx * 0.53, zz, 0.004), C.tail_pt(sx * 0.81, zz, 0.004)
+            a, b_ = C.tail_pt(sx * 0.49, zz, 0.004), C.tail_pt(sx * 0.74, zz, 0.004)
             if a and b_: sweep(bm, [a, (a + b_) / 2 + Vector((0, 0.003, 0)), b_], [(-0.004, -0.004), (0.004, -0.004), (0.004, 0.004), (-0.004, 0.004)], 3)
         q = None                                    # mf15: reversing lamps dropped (both reviewers: pasted-on blocks; not on either sheet)
         if q:
