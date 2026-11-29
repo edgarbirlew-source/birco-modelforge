@@ -17,7 +17,7 @@ def pnp(X,k,LM):
     R,_=cv2.Rodrigues(rv); return R,tv.ravel(),e
 def head_cam(k):
     K,E,C=cam(heads[k]['p'],3000,4000); return E[:3,:3],E[:3,3]
-def render(V,F,R,t,box,scale=1.0,col=None,light='plain',nref=None):
+def render(V,F,R,t,box,scale=1.0,col=None,light='plain',nref=None,mat=None):
     # box: x0,y0,x1,y1 in full-res photo pixels; output (x1-x0)*scale wide
     x0,y0,x1,y1=box; w=int((x1-x0)*scale); h=int((y1-y0)*scale)
     K=KF.copy()*scale; K[2,2]=1; K[0,2]=(1500-x0)*scale; K[1,2]=(2000-y0)*scale
@@ -38,5 +38,13 @@ def render(V,F,R,t,box,scale=1.0,col=None,light='plain',nref=None):
             Nr=nref[f[...,0]]*b0[...,None]+nref[f[...,1]]*bu[...,0:1]+nref[f[...,2]]*bu[...,1:2]; Nr/=np.linalg.norm(Nr,axis=-1,keepdims=True)+1e-9
             la=lambda n: 0.35+0.65*np.clip((n@R.T)@L1,0,1)
             sh=sh*np.clip(la(N)/la(Nr),0.70,1.30)**1.6
+    if mat is not None and col is not None:   # skin/lip/eye detail (skin7.py) from rest-pose positions
+        import skin7
+        ip=lambda A: A[f[...,0]]*b0[...,None]+A[f[...,1]]*bu[...,0:1]+A[f[...,2]]*bu[...,1:2] if A.ndim==2 else A[f[...,0]]*b0+A[f[...,1]]*bu[...,0]+A[f[...,2]]*bu[...,1]
+        Pr=ip(mat['rest']); mats={k:ip(mat[k]) for k in ('skin','lip','freck','eye','rosy')}
+        cc=-R.T@t; Pw=ip(V); Vd=cc[None,None]-Pw; Vd/=np.linalg.norm(Vd,axis=-1,keepdims=True)+1e-9
+        Lw=R.T@L1; Lw=Lw/np.linalg.norm(Lw)
+        Lw=(Lw*0.6+Vd*0.4); Lw/=np.linalg.norm(Lw,axis=-1,keepdims=True)
+        base=skin7.shade(base,Pr,mats,N,Vd,Lw,mat['ax'])
     img=np.where(hit[...,None],base*sh[...,None],np.array([0.91,0.92,0.93]))
     return (np.clip(img,0,1)*255).astype(np.uint8)[...,::-1].copy(), hit

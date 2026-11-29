@@ -63,7 +63,8 @@ def arch(spec,front,k,edge_y,up=True):
             Ps.append(P[:,0:1]*ex+P[:,1:2]*ya+P[:,2:3]*ez+ctr); Fs.append(Fq+o); o+=len(P)
             # colour: ivory, darker toward the gum and for back teeth (inside the mouth)
             g=(P[:,1]*(1 if up else -1))/(h/2)   # +1 at the gum
-            c=np.array([0.77,0.71,0.61])*(1-0.12*np.clip(g,0,1))[:,None]*(1-0.17*ti)
+            c=np.array([0.77,0.71,0.61])*(1-0.30*np.clip(g,0,1)**1.5)[:,None]*(1-0.17*ti)   # lip/gum shadow near the gum line
+            _te=np.clip((-g-0.55)/0.45,0,1)[:,None]; c=c*(1-0.45*_te)+np.array([0.58,0.58,0.57])*0.45*_te   # translucent, greyer biting edge
             c=c*(0.80+0.20*np.clip((P[:,2]/(d/2)),0,1))[:,None]   # back faces darker
             c=c*(1-0.18*np.clip((np.abs(P[:,0])/(w/2)-0.8)/0.2,0,1)**1.5)[:,None]   # shade between teeth
             Cs_.append(c)

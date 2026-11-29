@@ -40,6 +40,9 @@ _tc=np.array([0.74,0.70,0.63])[None]*(1-0.55*np.abs(_u)**2)[:,None]*(1-0.18*_v)[
 _tc*=(0.82+0.18*np.abs(np.cos(_u*np.pi*3.5)))[:,None]
 _tc=M['tcol'] if 'tcol' in M.files else _tc
 COL=np.r_[col0[:nA],np.tile([0.20,0.07,0.07],(int((tag==1).sum()),1)),_tc,col0[nA:]]
+# mouth inside: pink mucosa just behind the lips fading to a deep dark throat (was one flat dark red)
+_pi=np.where(tag==1)[0]; _lc=Vm[lp].mean(0); _dp=np.clip(((_lc-Vm[_pi])@G['fwd'])/0.03,0,1)
+COL[_pi]=np.array([0.52,0.24,0.24])[None]*(1-_dp[:,None])**1.4+np.array([0.07,0.02,0.02])[None]*(1-(1-_dp[:,None])**1.4)
 GAIN={'mouthSmileLeft':1.8,'mouthSmileRight':1.8,'eyeSquintLeft':1.3,'eyeSquintRight':1.3}
 # ---- eyes: clean procedural eyeballs (sclera, iris in his colour from photo 11, pupil) instead of smeared photo paint ----
 import cv2,json as _js
@@ -92,6 +95,11 @@ for e in range(2):
     P=eyeV[e*nE:(e+1)*nE]; g=(ic_-ctr)/np.linalg.norm(ic_-ctr); ca=((P-ctr)/Re)@g; rr=np.sqrt(np.clip(1-ca*ca,0,1))*Re
     upc=((P-ctr)/Re)@G['ya']; sclera=np.array([0.54,0.50,0.48])*(0.80+0.12*np.clip(ca,0,1)-0.22*np.clip(upc,0,1))[:,None]
     iris=IRIS[None]*(1.15-0.45*np.clip(rr/ri,0,1)**2)[:,None]
+    _u=np.cross(g,G['ya']); _u/=np.linalg.norm(_u); _v=np.cross(g,_u); _d=(P-ctr)/Re
+    _th=np.arctan2(_d@_v,_d@_u); _rn=np.clip(rr/ri,0,1)
+    _fib=0.5+0.5*np.sin(_th*37+5*np.sin(_th*7+e)+_rn*6)   # radial iris fibres
+    iris=iris*(0.80+0.32*_fib)[:,None]*(1-0.25*np.clip((_rn-0.55)/0.35,0,1))[:,None]   # darker outer iris
+    iris=iris+np.array([0.10,0.08,0.02])[None]*np.exp(-((_rn-0.55)/0.07)**2)[:,None]*0.6   # faint warm collarette ring
     col=np.where(((ca>0)&(rr<ri))[:,None],iris,sclera)
     col=np.where(((ca>0)&(rr<ri*0.46))[:,None],np.array([0.04,0.04,0.05]),col)
     limb=(ca>0)&(rr>=ri*0.88)&(rr<ri*1.06); col[limb]*=0.55
@@ -193,3 +201,16 @@ def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0)):
     if any(head):
         Rh=_rotm(_ya,head[0])@_rotm(_xa,head[1])@_rotm(_fw,head[2]); A=(A-HEAD_PIV)@Rh.T+HEAD_PIV
     return A
+# ---- material maps for the detail shader (skin7.py via hr.render mat=MAT) ----
+def _mat():
+    A0=posed({}); n=len(A0); z=np.zeros(n)
+    skin=z.copy(); fp=np.arange(nS,nS+int(G['nface'])); skin[fp]=1.0
+    ch=Vm[nS+152]; below=(Vm[:nA]-ch)@G['ya']<0.0; skin[:nA][below]=np.maximum(skin[:nA][below],1.0)
+    lip=z.copy(); lip[_fi[_inL]]=1.0; lip[:len(UPLIP_W2)]=np.maximum(lip[:len(UPLIP_W2)],UPLIP_W2)
+    skin=np.clip(skin-lip,0,1)
+    g=lambda c,r: np.exp(-(np.linalg.norm(A0-c,axis=1)/r)**2)
+    freck=np.clip(g(Vm[nS+6],0.016)+g(Vm[nS+1],0.012)+0.8*g(Vm[nS+50]+G['ya']*0.008,0.016)+0.8*g(Vm[nS+280]+G['ya']*0.008,0.016),0,1)
+    rosy=np.clip(g(Vm[nS+50],0.02)+g(Vm[nS+280],0.02)+0.7*g(Vm[nS+1],0.009),0,1)
+    eye=z.copy(); e0=len(Vm); eye[e0:e0+len(eyeV)]=1.0
+    return {'rest':A0,'skin':skin,'lip':lip,'freck':freck,'rosy':rosy,'eye':eye,'ax':(G['xa'],G['ya'],G['fwd'])}
+MAT=_mat()
