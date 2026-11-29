@@ -1628,6 +1628,15 @@
    "from": "Models",
    "why": "Replaced by cr2_utahraptor_v2 on 2026-11-29: eye moved under the brow, corner webbing rebuilt with folds, back of the throat made dark. Kept for rollback.",
    "glb": "/models/data/cr2_utahraptor_v1.glb"
+  },
+  {
+   "id": "gt3rs_v6",
+   "title": "911 GT3 RS (992) v6",
+   "note": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. v6 (Edgar 2026-11-29: crisp body fitted to the photo shape) is the clean hand-built body with its sections refitted to the photo-built v5 body: nose rounder in plan and higher, front lid and fenders at the photo's heights, windscreen further forward, wider cabin, roof sloping to the tail like the side photo, softer rear hips. Size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). Parts: upright oval headlamps with four-point lights, front lid radiator exits, fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits, swan-neck rear wing, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app.",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by gt3rs_v7 on 2026-11-29 after the 3-API review (Claude 4, Gemini 3, OpenAI 6: flat roof into a long deck, faint light bar, chrome lamp bowls, loose exhausts). Kept for rollback.",
+   "glb": "/models/data/gt3rs_v6.glb"
   }
  ]
 }

@@ -74,3 +74,7 @@ bumper ends and the ground; the profile was traced from it with the wheel centre
   sections of the v5 photo body (rounder nose in plan, nose and lid ~10 cm higher, windscreen foot at 0.95, wider cabin, roof
   sloping from the B-pillar to the tail, lower rear hips). Side outline now follows Edgar's side photo. All gates PASS, 98,123
   tris. v5 archived.
+- v6 review: Claude 4, Gemini 3, OpenAI 6 (flat roof into a long deck, faint red-on-red light bar, chrome lamp bowls, loose exhausts).
+- v7 (2026-11-29): side glass tapers up to the rear (`dlo_kick`, glass to -1.26), light bar one piece across the car as a dark
+  band with a red line (`mirror=False`, `strips`, `kit_mat`), satin black head lamp rings, exhausts at z 0.40 in the black
+  rear panel, diffuser flush at z 0.162 with fins hanging below (`fins_down`), ducktail hx 0.66. All gates PASS, 98,433 tris.

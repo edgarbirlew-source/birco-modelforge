@@ -181,7 +181,7 @@ def x_rear():
     REAR = lambda a, b: (a, -6.0, b)
     d = (0, 1, 0); fd = np.array([0, -1.0, 0])
     for L in R_.get('lamps', []):
-        for s in (1, -1):
+        for s in ((1, -1) if L.get('mirror', True) else (1,)):     # mirror=False: one piece across the car (q spans both sides)
             c = [(s * p[0], p[1]) for p in L['q']]          # rays look forward from behind: swap the winding on +x
             if s > 0: c = [c[1], c[0], c[3], c[2]]
             CUTTERS.append(quad_recess('lamp_tail_reflector', L.get('bezel', 'lamp_tail_bezel'), c, REAR, d, L.get('depth', 0.032), fd, out,
@@ -190,7 +190,7 @@ def x_rear():
             out.setdefault('lamp_tail', []).append(masked_patch(f, np.linspace(0, 1, int(L.get('nu', 16) * Q) + 4),
                                                                 np.linspace(0, 1, int(L.get('nv', 5) * Q) + 4), d, -0.003, fd, 0.30))
             for st in L.get('strips', [[(0.04, 0.5), (0.96, 0.5)]]):
-                strip_on(f, st, d, -0.016, 0.006, out, 'lamp_tail_bulb')
+                strip_on(f, st, d, L.get('strip_off', -0.016), L.get('strip_w', 0.006), out, 'lamp_tail_bulb')
     for (x, z, R) in R_.get('round_lamps', []):
         for s in (1, -1): lamp_pocket(s * x, z, R, True, 'tail', out, lens_name='lamp_tail')
     for G_ in ([R_['grille']] if R_.get('grille') else []) + R_.get('corner_vents', []):
@@ -224,7 +224,7 @@ def x_rear():
         fins = [rbox((0, yT + 0.24, D_.get('z', 0.13)), (Dw, 0.30, 0.014), 0.005, 2)]          # tucked under the tail, nothing behind it
         for x in np.linspace(-Dw / 2 + 0.12, Dw / 2 - 0.12, D_.get('fins', 6)):
             if abs(x) < D_.get('gap', 0.25): continue
-            fins.append(rbox((x, yT + 0.24 - fl / 2 + 0.11, D_.get('z', 0.13) + fh / 2), (0.010, fl, fh), 0.003, 2))
+            fins.append(rbox((x, yT + 0.24 - fl / 2 + 0.11, D_.get('z', 0.13) + (-fh / 2 if D_.get('fins_down') else fh / 2)), (0.010, fl, fh), 0.003, 2))
         out['diffuser'] = [merge(*fins)]
     LV = R_.get('louvres')
     if LV:
