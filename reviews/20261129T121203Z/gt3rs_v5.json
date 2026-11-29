@@ -1,0 +1,175 @@
+{
+ "id": "gt3rs_v5",
+ "title": "911 GT3 RS (992) v5",
+ "at": "2026-11-29T12:12:26.009Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "From a distance it reads as a red 992 911 with a big rear wing, but up close it is a lumpy photo-scan blob with ragged painted-on zones and floating bolt-on parts, well short of a crisp GT3 RS.",
+   "problems": [
+    {
+     "part": "Whole body surface",
+     "problem": "The Hunyuan photo-to-3D shell is wavy and dented everywhere: the bonnet, front fenders, doors and rear haunches ripple. The paint also has a speckled, noisy shading pattern. It reads as melted clay rather than smooth car panels.",
+     "severity": "major"
+    },
+    {
+     "part": "Headlamps",
+     "problem": "Instead of clean upright oval lamps with four-point lights, the fronts show blue blotches with jagged, frayed edges. They look painted onto the lumpy fender, not like fitted kit parts, and no four-point detail is readable.",
+     "severity": "major"
+    },
+    {
+     "part": "Black lower front and rear bumper zones",
+     "problem": "The zone labelling leaves sawtooth, stair-stepped edges between red and black. The front intake area is a grey smear with a crude red stripe, not a defined splitter and intakes.",
+     "severity": "major"
+    },
+    {
+     "part": "Glass zone",
+     "problem": "The windscreen and side window boundaries are ragged. In the top view the grey glass zone bleeds back over most of the roof, and the window outlines do not follow the cabin shape.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear diffuser",
+     "problem": "A flat black plate sits on the ground and sticks out behind the rear bumper. It looks detached and floating under the tail (side and rear 3/4 views) rather than integrated into the bumper.",
+     "severity": "major"
+    },
+    {
+     "part": "Exhausts",
+     "problem": "The two centre exhausts are not readable. The rear view shows only a row of lumpy dark blobs along the lower bumper.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear wing",
+     "problem": "The wing is a plain flat plank on thin posts. Compared with the photos it sits too far back and too low, and lacks the swan-neck and endplate shape. Edgar's side outline also shows the wing silhouette off from the real car.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear light bar",
+     "problem": "The full-width light bar is present but is a wobbly red streak following the bumpy ducktail, not a crisp, straight lamp strip.",
+     "severity": "minor"
+    },
+    {
+     "part": "Missing details",
+     "problem": "The bonnet and front fender vents, door-top and rear-quarter intakes, and the front-wheel louvres that define the GT3 RS are missing or just mushy bumps. The wheels are plain black discs with no visible centre-lock or calipers from most angles.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall proportions and stance of the 911 are roughly right, but the scanned body is too lumpy, and the zone painting (lights, glass, black lower trim) has ragged, jagged edges everywhere. The diffuser plate floats out behind the car, the exhausts can't be seen, and the headlamps don't look like the clean fitted parts described. It needs the body smoothed or retopologised and the zones and kit parts redone cleanly before it goes into the game."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "Melted plastic toy or raw, uncleaned photogrammetry scan of a sports car",
+   "problems": [
+    {
+     "part": "Body shell",
+     "problem": "Entire surface is heavily lumpy, wavy, and dented with no crisp character lines or proper hard-surface reflection flow due to uncleaned AI photo-to-3D generation.",
+     "severity": "major"
+    },
+    {
+     "part": "Headlights",
+     "problem": "Headlights are crude, blurry blue blobs projected or painted onto distorted fenders rather than modeled 3D headlight units with lenses and housings.",
+     "severity": "major"
+    },
+    {
+     "part": "Front bumper and lower intake",
+     "problem": "Lower apron is a melted, deformed mass with wavy material boundaries separating the red paint from the dark intake area; lacks modeled grilles or vents.",
+     "severity": "major"
+    },
+    {
+     "part": "Windows and pillars",
+     "problem": "Window borders are jagged, wobbly, and unevenly extruded into the roof and pillars rather than clean, flush glass panes.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear fascia and light bar",
+     "problem": "Ducktail spoiler, rear light bar, and lower diffuser are warped and blobby with ragged texture seam transitions and indistinct exhaust exits.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear wing",
+     "problem": "Wing struts and endplates are overly simplified flat geometry slapped onto the wobbly decklid, failing to capture the distinct swan-neck aerodynamics and scale of the real car.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side mirrors",
+     "problem": "Mirrors are distorted, asymmetrical blobs fusing into the doors without clean stalks or mirror faces.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model suffers from severe mesh distortion typical of raw image-to-3D AI generation, resulting in a melted, lumpy appearance across all body panels. The vehicle needs a full manual retopology to achieve crisp hard-surface car edges, properly modeled light assemblies, and clean material delineations before it is usable in the game."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as a cartoonish, simplified Porsche 911 GT3 RS (992), but with several major shape and finish issues compared to the real car.",
+   "problems": [
+    {
+     "part": "Front bumper and splitter",
+     "problem": "The front bumper is overly rounded and lacks the crisp, aggressive lines and intakes of the real GT3 RS. The splitter is too soft and undefined.",
+     "severity": "major"
+    },
+    {
+     "part": "Headlights",
+     "problem": "Headlights are too small, too far apart, and not shaped or positioned like the real car's distinctive oval units. The four-point DRL detail is missing.",
+     "severity": "major"
+    },
+    {
+     "part": "Fenders and arches",
+     "problem": "Fender flares are lumpy and uneven, lacking the sharp, wide, and squared-off look of the reference. Wheel arches are not well defined and are too circular.",
+     "severity": "major"
+    },
+    {
+     "part": "Wheels and tyres",
+     "problem": "Wheels are too small relative to the arches, and the tyres lack the low-profile, wide look of the real car. The centre-lock detail is present but lacks definition.",
+     "severity": "major"
+    },
+    {
+     "part": "Side profile and roofline",
+     "problem": "The side window and roofline are too rounded and high, missing the flatter, more aggressive stance of the GT3 RS. The rear quarter window shape is off.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear wing and supports",
+     "problem": "The rear wing is too thick and blocky, with supports that are oversized and lack the correct swan-neck shape. The mounting is not accurate.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear diffuser and exhausts",
+     "problem": "The diffuser is very basic and blocky, missing the complex fins and cutouts. Exhausts are not clearly visible or defined.",
+     "severity": "major"
+    },
+    {
+     "part": "Surface quality",
+     "problem": "Body surfaces are wavy and lumpy, especially on the doors and fenders, giving an unfinished look.",
+     "severity": "major"
+    },
+    {
+     "part": "Paint and materials",
+     "problem": "Paint is flat and muddy, with rough transitions between body and black zones. Glass is not reflective enough and lacks realism.",
+     "severity": "minor"
+    },
+    {
+     "part": "Taillights and light bar",
+     "problem": "The rear light bar is present but not crisp or bright, and the taillights lack definition.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model is a recognizable attempt at a GT3 RS, but the proportions, surface quality, and key details are not up to the standard for a polished arcade racer. Major shape and finish issues need to be addressed, especially around the fenders, wheels, lights, and wing. Refine the body surfaces, sharpen the details, and improve the materials for a release-ready version."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "gt3rs_v5_thumb.jpg",
+  "gt3rs_v5_vs_photos.jpg",
+  "gt3rs_v5_views.jpg",
+  "gt3rs_v5_side_outline.jpg"
+ ]
+}
