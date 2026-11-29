@@ -6,7 +6,7 @@ Spec sheet with sources: `SPECS.md` (photos match a 1963; wheelbase and length p
 Build (procedural Blender, pip bpy; analytic one-skin body plus kit parts, AO baked to vertex colour, no textures):
 
     python3 recon/comet/comet_g1.py out.glb                      # master, about 200k tris (Workbench)
-    python3 recon/comet/comet_g1.py out.glb --q=0.33 --qbody=0.6  # game copy, under 100k tris
+    python3 recon/comet/comet_g1.py out.glb --q=0.3 --qbody=0.65  # game copy, under 100k tris
     python3 recon/comet/comet_g1.py out.glb --spec p.json         # override SPEC values (paint colour etc.)
 
 Gates:
