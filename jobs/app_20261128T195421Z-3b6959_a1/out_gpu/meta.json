@@ -1,0 +1,96 @@
+{
+ "job": {
+  "id": "app_20261128T195421Z-3b6959_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "left": "photo_0.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 200000,
+  "seed": 1234,
+  "source": "ModelForge app build 20261128T195421Z-3b6959: owner's instruction \"make a white-tailed deer buck for the forest and farm maps, realistic, 1.9 m long, 0.95 m tall at the shoulder, eight-point antlers, reddish brown summer coat, white throat patch, white underside of the tail, slender legs, standing on all four legs, head forward\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261128T195421Z-3b6959",
+   "name": "White-Tailed Deer Buck",
+   "kind": "creature",
+   "purpose": "forest and farm maps",
+   "instruction": "make a white-tailed deer buck for the forest and farm maps, realistic, 1.9 m long, 0.95 m tall at the shoulder, eight-point antlers, reddish brown summer coat, white throat patch, white underside of the tail, slender legs, standing on all four legs, head forward",
+   "size": {
+    "length_m": 1.9,
+    "basis": "owner said 1.9 m long, 0.95 m at the shoulder, not measured"
+   },
+   "faces": 200000,
+   "views": {
+    "front": 1,
+    "left": 0,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261128T195421Z-3b6959&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261128T195421Z-3b6959&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261128T195421Z-3b6959&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261128T195421Z-3b6959&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":7.3783070774}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":7.3783070774}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":7.3783070774,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "pcrj4cn8sszokm",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 47.5,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 207.8,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 91.1,
+ "steps": 50,
+ "octree_resolution": 384,
+ "mesh": {
+  "vertices": 196594,
+  "faces": 393192,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 200000,
+ "texture_s": 451.9,
+ "texture_from": "front view",
+ "pod_total_s": 1064.3,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1112.0,
+ "cost_usd_estimate": 0.068,
+ "finished_utc": "2026-11-29T00:41:39Z"
+}

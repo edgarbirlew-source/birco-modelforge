@@ -1,0 +1,63 @@
+{
+ "id": "app_20261128T195424Z-21cf6c_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_2.png",
+  "back": "photo_3.png",
+  "right": "photo_0.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 200000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261128T195424Z-21cf6c: owner's instruction \"make a Pteranodon longiceps for the dinosaur maps, modern scientific reconstruction, wingspan 6.5 m, walking on the ground on all four limbs with the wings folded up along the arms, long toothless beak, tall crest sweeping back from the skull, short fuzzy body, 1.8 m tall standing, head forward\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261128T195424Z-21cf6c",
+  "name": "Pteranodon",
+  "kind": "creature",
+  "purpose": "dinosaur maps",
+  "instruction": "make a Pteranodon longiceps for the dinosaur maps, modern scientific reconstruction, wingspan 6.5 m, walking on the ground on all four limbs with the wings folded up along the arms, long toothless beak, tall crest sweeping back from the skull, short fuzzy body, 1.8 m tall standing, head forward",
+  "size": {
+   "length_m": 6.5,
+   "basis": "owner said wingspan 6.5 m and 1.8 m tall standing; longest horizontal dimension is the wingspan, not measured"
+  },
+  "faces": 200000,
+  "views": {
+   "front": 1,
+   "left": 2,
+   "back": 3,
+   "right": 0
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T195424Z-21cf6c&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T195424Z-21cf6c&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T195424Z-21cf6c&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T195424Z-21cf6c&n=3"
+   }
+  ]
+ }
+}
