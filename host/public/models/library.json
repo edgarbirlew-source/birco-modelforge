@@ -4187,6 +4187,10 @@
     [
      "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29)",
      null
+    ],
+    [
+     "Game copy: not in Cross Country Chaos until Edgar approves (viewer-only work in progress)",
+     null
     ]
    ],
    "kind": "vehicle",
