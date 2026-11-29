@@ -187,7 +187,7 @@ try {
     r2 = await fetch(base + '/models/data/recon_v5.glb', { headers: { cookie, 'if-none-match': tag } }); ok(r2.status === 304, 'unchanged model is not downloaded again (304)');
     r2 = await fetch(base + '/models/', { headers: { cookie, 'if-none-match': '"stale"' } }); ok(r2.status === 200, 'changed page is sent in full');
     const sw = await (await fetch(base + '/sw.js', { headers: { cookie } })).text();
-    ok(sw.includes("CACHE = 'mf-v4'") && sw.includes("cache: 'no-cache'") && sw.includes('e.respondWith(fetch(net)') && sw.includes('caches.delete') && sw.includes('skipWaiting') && sw.includes('clients.claim'), 'service worker is network first, clears old caches and takes over at once'); }
+    ok(sw.includes("CACHE = 'mf-v5'") && sw.includes("cache: 'no-cache'") && sw.includes('e.respondWith(fetch(net)') && sw.includes('caches.delete') && sw.includes('skipWaiting') && sw.includes('clients.claim'), 'service worker is network first, clears old caches and takes over at once'); }
   // 2026-11-23 phone fix: a day-cached library.json without categories stopped the page; lists now revalidate and errors are reported
   { const mh = await (await fetch(base + '/models/', { headers: { cookie } })).text();
     ok(mh.includes("getJSON('library.json')") && mh.includes("fetch(u, { cache: 'no-cache' })") && mh.includes('DEFAULT_CATS') && mh.includes('/api/client-log'), 'models page: lists revalidate, old lists without categories still work, errors are reported');
