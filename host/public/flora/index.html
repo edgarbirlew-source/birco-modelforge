@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plant Lab</title>
+<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261123" defer></script><script src="/mf-shell.js?v=20261128" defer></script>
+<style>
+:root{--bg:#e9edf2;--panel:#fff;--ink:#0f1d2e;--muted:#566579;--line:#d3dae4;--acc:#e8590c;--chip:#f3f5f8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a131e;--panel:#111d2b;--ink:#e3eaf3;--muted:#93a3b8;--line:#253850;--acc:#ff7a2e;--chip:#172638}}
+:root[data-theme="dark"]{--bg:#0a131e;--panel:#111d2b;--ink:#e3eaf3;--muted:#93a3b8;--line:#253850;--acc:#ff7a2e;--chip:#172638}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "IBM Plex Sans",system-ui,sans-serif}
+#app{display:grid;grid-template-columns:340px 1fr;height:calc(100vh - 56px);min-height:420px}
+#side{overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:12px 14px 80px}
+#view{position:relative;min-width:0}#view canvas{display:block;width:100%;height:100%;touch-action:none}
+h1{font-size:22px;margin:2px 0 2px}h2{font-size:16px;margin:14px 0 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.sub{color:var(--muted);font-size:12px;margin:0 0 8px}
+label.row{display:grid;grid-template-columns:22px 1fr 74px;align-items:center;gap:6px;margin:3px 0;font-size:13px}
+label.row input[type=range]{width:100%}label.row .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+.lock{appearance:none;width:20px;height:20px;border:1px solid var(--line);border-radius:4px;background:var(--chip);cursor:pointer;position:relative}
+.lock:checked{background:var(--acc);border-color:var(--acc)}.lock:checked::after{content:"🔒";position:absolute;font-size:11px;left:3px;top:1px}
+select,button,input[type=number]{font:inherit;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+button{cursor:pointer}button.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.btns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.seg{display:flex;flex-wrap:wrap;gap:4px}.seg button{padding:5px 8px;font-size:12px}.seg button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{padding:3px 4px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:600}
+.est{color:var(--acc);font-size:11px}.warn{color:#b3261e;font-size:12px}.note{color:var(--muted);font-size:11.5px}
+#hud{position:absolute;left:10px;top:10px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12px;max-width:min(420px,70%)}
+#drawer{display:none}
+a{color:var(--acc)}
+@media (max-width:850px){#app{grid-template-columns:1fr;grid-template-rows:55vh auto;height:auto}#view{height:55vh;order:0}#side{order:1;border-right:0;border-top:1px solid var(--line);padding-bottom:110px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <aside id="side">
+  <h1>Plant Lab</h1>
+  <p class="sub">Procedural variation, growth, seasons, condition and wind for the landscape library. Georgia plants first. Sizes come from cited fact sheets; growth projections are estimates.</p>
+  <h2>Plant</h2>
+  <div class="grid2"><select id="zone" title="USDA hardiness zone"></select><label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="native"> Native to Georgia</label></div>
+  <select id="species" style="width:100%;margin-top:6px"></select>
+  <h2>Variation</h2>
+  <div class="btns"><label style="display:flex;gap:6px;align-items:center">Seed <input type="number" id="seed" value="1" style="width:90px"></label><button class="acc" id="reroll" title="New random seed; locked values stay">New seed</button><button id="unlockAll">Unlock all</button></div>
+  <div id="params"></div>
+  <h2>Growth, season and condition</h2>
+  <div class="note">Show the landscape at</div>
+  <div class="seg" id="proj"></div>
+  <div class="grid2" style="margin-top:6px"><select id="stage"></select><select id="season"></select><select id="condition"></select><select id="pruning"></select></div>
+  <div class="btns"><button id="playYear">Play a year</button></div>
+  <h2>Wind and touch</h2>
+  <div class="seg" id="wind"></div>
+  <label class="row"><span></span><span>Wind direction</span><input type="range" id="windDir" min="0" max="359" value="30"></label>
+  <div class="btns"><button id="walk" title="Drag on the ground to walk through grass and shrubs">Walk through: off</button><button id="cut">Cut down</button><button id="breakB">Break a branch</button><button id="pick">Pick flowers</button><button id="regrow">Regrow</button><button id="burn">Fire</button></div>
+  <h2>View</h2>
+  <div class="seg" id="viewMode"><button data-v="one" class="on">One plant</button><button data-v="grove">25 of the same species</button></div>
+  <div class="seg" style="margin-top:6px" id="units"><button data-u="imperial" class="on">Feet</button><button data-u="metric">Metres</button></div>
+  <h2>Size and data</h2>
+  <div id="dims"></div>
+  <div id="proto"></div>
+  <div id="src"></div>
+  <p class="note" id="disc"></p>
+ </aside>
+ <main id="view"><div id="hud"></div></main>
+</div>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import * as F from './engine/core.mjs';
+import { buildPlant } from './engine/build.mjs';
+import { drawSprig } from './engine/sprig.mjs';
+import { WIND_LEVELS, WIND_GLSL, fallingParticles, particleAt } from './engine/wind.mjs';
+
+const $ = id => document.getElementById(id);
+const S = { units: 'imperial', view: 'one', wind: 'breeze', locks: {}, seed: 1, proj: null, walk: false, contact: null, busy: false };
+let species = [], sp = null, variant = null;
+
+// ---------- three ----------
+const view = $('view'); const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.shadowMap.enabled = true; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#bcd3e6'); scene.fog = new THREE.Fog('#bcd3e6', 80, 260);
+const cam = new THREE.PerspectiveCamera(45, 1, 0.05, 800); cam.position.set(18, 9, 22);
+const ctl = new OrbitControls(cam, renderer.domElement); ctl.target.set(0, 6, 0); ctl.enableDamping = true;
+window.__mfView = { camera: cam, controls: ctl, baseAspect: 16 / 9, reset: () => frame() };
+scene.add(new THREE.HemisphereLight('#dfeeff', '#5b5238', 1.1));
+const sun = new THREE.DirectionalLight('#fff4e0', 2.2); sun.position.set(30, 50, 20); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, far: 150 }); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(160, 64), new THREE.MeshStandardMaterial({ color: '#7d8a4f', roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const scaleRing = new THREE.Group(); scene.add(scaleRing); // 6 ft person silhouette for scale
+{ const m = new THREE.MeshStandardMaterial({ color: '#33414f' }); const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 1.3, 4, 8), m); body.position.y = 0.86; const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), m); head.position.y = 1.72; scaleRing.add(body, head); scaleRing.position.set(3, 0, 2); }
+
+const U = { uT: { value: 0 }, uLevel: { value: new THREE.Vector4() }, uGust: { value: 0 }, uDir: { value: new THREE.Vector2(1, 0) } };
+function windMaterial(part, plant) {
+  const leafy = part.name !== 'bark';
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: part.name === 'bark' ? 0.95 : 0.7, side: leafy ? THREE.DoubleSide : THREE.FrontSide, metalness: 0 });
+  if (part.name === 'leaf' && sp.form !== 'grass') { mat.map = sprigTexture(sp.id); mat.alphaTest = 0.45; }
+  const local = { uOrigin: { value: new THREE.Vector2(plant.position.x, plant.position.z) }, uHeight: { value: Math.max(0.3, plant.userData.height) }, uContact: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 0)) } };
+  plant.userData.contactU = plant.userData.contactU || []; plant.userData.contactU.push(local.uContact);
+  mat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U, local);
+    sh.vertexShader = WIND_GLSL.header + sh.vertexShader.replace('#include <beginnormal_vertex>', WIND_GLSL.normal).replace('#include <begin_vertex>', WIND_GLSL.begin);
+  };
+  mat.customProgramCacheKey = () => 'mfwind' + part.name + (mat.map ? 'm' : '');
+  return mat;
+}
+function meshFor(part, plant) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(part.positions, 3)); g.setAttribute('normal', new THREE.BufferAttribute(part.normals, 3));
+  const col = part.colors.slice(); for (let i = 0; i < col.length; i++) col[i] = Math.pow(Math.max(0, col[i]), 2.2); // sRGB -> linear
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setAttribute('windA', new THREE.BufferAttribute(part.windA, 4)); g.setAttribute('windB', new THREE.BufferAttribute(part.windB, 4)); g.setAttribute('windC', new THREE.BufferAttribute(part.windC, 4));
+  g.setAttribute('branch', new THREE.BufferAttribute(part.branch, 1)); g.setAttribute('uv', new THREE.BufferAttribute(part.uvs, 2)); g.setIndex(new THREE.BufferAttribute(part.indices, 1));
+  g.computeBoundingSphere(); g.boundingSphere.radius *= 1.4; // sway headroom so culling never clips
+  const m = new THREE.Mesh(g, windMaterial(part, plant)); m.castShadow = true; m.receiveShadow = true; m.name = part.name; return m;
+}
+const sprigs = {};
+function sprigTexture(id) { if (sprigs[id]) return sprigs[id]; const c = document.createElement('canvas'); c.width = c.height = 512; drawSprig(c.getContext('2d'), 512, id);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return (sprigs[id] = t); }
+const world = new THREE.Group(); scene.add(world);
+let plants = []; let particles = null, particleData = [];
+
+function makePlantObject(v, pos, lod) {
+  const g = new THREE.Group(); g.position.copy(pos); g.userData = { variant: v, height: v.params.height_m };
+  const b = buildPlant(sp, v, { lod }); g.userData.build = b; for (const p of b.parts) g.add(meshFor(p, g)); return g;
+}
+function clearWorld() { for (const p of plants) { world.remove(p); p.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); } plants = []; }
+
+function opts() {
+  const o = { seed: S.seed, locks: { ...S.locks }, season: $('season').value, condition: $('condition').value, pruning: $('pruning').value };
+  if (S.proj) { const P = F.PROJECTIONS.find(p => p.id === S.proj); if (P.years == null) o.stage = 'mature'; else o.years = P.years; } else o.stage = $('stage').value;
+  return o;
+}
+function rebuild(keepCam) {
+  if (!sp) return; clearWorld(); variant = F.resolveVariant(sp, opts());
+  if (S.view === 'one') { plants.push(makePlantObject(variant, new THREE.Vector3(), 0)); }
+  else { // 25 seeds, same species, same locks: shows variation without copies
+    const sp_ = Math.max(1.2, variant.params.canopy_width_m * 1.05); let k = 0;
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { const v = F.resolveVariant(sp, { ...opts(), seed: S.seed * 100 + k++ });
+      const jit = F.rng(k * 31); plants.push(makePlantObject(v, new THREE.Vector3((i - 2) * sp_ + jit.range(-0.25, 0.25) * sp_, 0, (j - 2) * sp_ + jit.range(-0.25, 0.25) * sp_), sp.form === 'grass' ? 0 : 1)); }
+  }
+  for (const p of plants) world.add(p);
+  makeParticles(); showInfo(); if (!keepCam) frame();
+}
+function frame() { const h = variant ? Math.max(variant.params.height_m, variant.params.canopy_width_m * 0.7) : 10; const span = S.view === 'grove' ? Math.max(h, (variant.params.canopy_width_m * 5)) * 0.9 : h;
+  ctl.target.set(0, (variant ? variant.params.height_m : 6) * 0.45, 0); cam.position.set(span * 1.1, span * 0.55 + 1.5, span * 1.3); cam.near = Math.max(0.02, span / 500); cam.updateProjectionMatrix(); scaleRing.position.set(Math.max(1.2, (variant.params.canopy_width_m / 2) + 1), 0, 1.2); }
+
+function makeParticles() {
+  if (particles) { scene.remove(particles); particles.geometry.dispose(); particles = null; }
+  const st = variant.state; const L = WIND_LEVELS[S.wind];
+  const pts = []; for (const p of plants) for (const q of p.userData.build[st.falling > 0 || !st.flowering ? 'leafPoints' : 'flowerPoints']) pts.push([q[0] + p.position.x, q[1], q[2] + p.position.z]);
+  const n = Math.round(Math.min(1500, pts.length * 3) * (st.falling + (st.flowering ? 0.3 : 0)) * L.falling);
+  particleData = fallingParticles(pts, S.wind, n, S.seed);
+  if (!n) return;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  const rgb = st.falling > 0 ? st.autumn_rgbs[0] : F.hex((sp.colours.flower || ['#fff'])[Math.min((sp.colours.flower || []).length - 1, variant.params.flower_colour)] || '#ffffff');
+  particles = new THREE.Points(g, new THREE.PointsMaterial({ color: new THREE.Color(...rgb), size: sp.form === 'grass' ? 0.02 : 0.07, sizeAttenuation: true })); scene.add(particles);
+}
+
+// ---------- UI ----------
+const P_UI = ['height_m', 'canopy_width_m', 'trunk_dbh_m', 'canopy_density', 'branch_count', 'branch_angle_deg', 'branch_length', 'trunk_curvature', 'root_flare', 'leaf_density', 'leaf_size', 'leaf_colour', 'flower_colour', 'flower_density', 'lean_deg', 'lean_azimuth_deg', 'health'];
+function rangeFor(k) {
+  const d = F.PARAMS[k]; if (k === 'height_m') return [0.05, sp.dims.mature_height_m.max * 1.3, 0.05];
+  if (k === 'canopy_width_m') return [0.05, sp.dims.mature_spread_m.max * 1.1, 0.05]; if (k === 'trunk_dbh_m') return [0.005, 2.5, 0.005];
+  if (k === 'flower_colour') return [0, Math.max(0, (sp.colours.flower || []).length - 1), 1];
+  return [d.min, d.max, d.kind === 'int' ? 1 : (d.max - d.min) / 100];
+}
+const fmtP = (k, v) => { const d = F.PARAMS[k]; if (d.kind === 'length') return F.fmtLen(v, S.units); if (d.kind === 'deg') return Math.round(v) + '°'; if (d.kind === 'int' || d.kind === 'index') return String(Math.round(v)); return (+v).toFixed(2); };
+function drawParams() {
+  const box = $('params'); box.innerHTML = '';
+  for (const k of P_UI) {
+    const [lo, hi, step] = rangeFor(k); const v = S.locks[k] ?? variant.params[k];
+    const row = document.createElement('label'); row.className = 'row';
+    row.innerHTML = `<input type="checkbox" class="lock" title="Lock ${F.PARAMS[k].label}" ${S.locks[k] != null ? 'checked' : ''}><span>${F.PARAMS[k].label}</span><span class="val"></span><span></span><input type="range" min="${lo}" max="${hi}" step="${step}" value="${v}" style="grid-column:2/4">`;
+    const [lock, , val, , rng_] = row.children; val.textContent = fmtP(k, v);
+    lock.onchange = () => { if (lock.checked) S.locks[k] = +rng_.value; else delete S.locks[k]; rebuild(true); };
+    rng_.oninput = () => { val.textContent = fmtP(k, +rng_.value); };
+    rng_.onchange = () => { S.locks[k] = +rng_.value; lock.checked = true; rebuild(true); drawParams(); };
+    box.appendChild(row);
+  }
+}
+function showInfo() {
+  const u = S.units, v = variant, d = sp.dims, inst = F.installSpec(sp);
+  $('hud').innerHTML = `<b>${sp.common}</b> <i>${sp.scientific}</i> · seed ${S.seed}${S.view === 'grove' ? ' (25 seeds)' : ''} · ${F.CONDITION_LABEL[v.params.condition]} · ${F.SEASONS.find(s => s.id === v.params.season).label} · ${WIND_LEVELS[S.wind].label}<br>This plant: ${F.fmtLen(v.params.height_m, u)} tall, ${F.fmtLen(v.params.canopy_width_m, u)} wide, trunk ${sp.form === 'tree' ? F.fmtLen(v.params.trunk_dbh_m, u) + ' <span class="est">estimate</span>' : 'n/a'} · ${plants.reduce((s, p) => s + p.userData.build.stats.triangles, 0).toLocaleString()} triangles` + (v.warnings.length ? `<div class="warn">${v.warnings.join('<br>')}</div>` : '');
+  $('dims').innerHTML = `<table><tr><th>Mature height</th><td>${F.fmtRange(d.mature_height_m.min, d.mature_height_m.max, u)}</td></tr><tr><th>Mature spread</th><td>${F.fmtRange(d.mature_spread_m.min, d.mature_spread_m.max, u)}</td></tr>
+   <tr><th>Growth rate</th><td>${d.growth_rate}</td></tr><tr><th>Leaf habit</th><td>${sp.habit.replace(/_/g, ' ')}</td></tr><tr><th>USDA zones</th><td>${sp.region.usda_zones.join(' to ')}</td></tr>
+   <tr><th>Native to</th><td>${sp.region.native_to.join(', ')}</td></tr><tr><th>Invasive</th><td>${sp.region.invasive_in.length ? sp.region.invasive_in.join(', ') : 'not flagged in cited sources'}</td></tr>
+   <tr><th>Sun</th><td>${sp.region.sun.join(', ')}</td></tr><tr><th>Drought tolerance</th><td>${sp.region.drought_tolerance}</td></tr><tr><th>Crown</th><td>${d.crown}</td></tr>
+   <tr><th>Nursery size</th><td>${inst.note}${inst.estimate ? ' <span class="est">estimate</span>' : ''}</td></tr><tr><th>Trunk diameter</th><td>not in the cited sheet; shown as <span class="est">estimate</span></td></tr></table>`;
+  const pr = F.projection(sp);
+  $('proto').innerHTML = `<h2>Growth projection</h2><table><tr><th></th><th>Height</th><th>Spread</th></tr>${pr.map(p => `<tr><td>${p.label}</td><td>${F.fmtLen(p.height_m, u)}</td><td>${F.fmtLen(p.spread_m, u)}</td></tr>`).join('')}</table><p class="note"><span class="est">Estimates.</span> ${F.GROWTH_ASSUMPTION}</p>`;
+  $('src').innerHTML = `<h2>Sources</h2>` + [...sp.sources, F.NURSERY_SOURCE].map(s => `<div class="note">• <a href="${s.url}" target="_blank" rel="noopener">${s.title}</a> (read ${s.accessed})</div>`).join('');
+}
+function seg(el, items, cur, on) { el.innerHTML = ''; for (const [id, label] of items) { const b = document.createElement('button'); b.textContent = label; b.className = id === cur ? 'on' : ''; b.onclick = () => { for (const x of el.children) x.className = ''; b.className = 'on'; on(id); }; el.appendChild(b); } }
+function fillSel(el, items, cur) { el.innerHTML = items.map(([v, l]) => `<option value="${v}"${v === cur ? ' selected' : ''}>${l}</option>`).join(''); }
+function filterList() {
+  const list = F.filterSpecies(species, { zone: $('zone').value || null, nativeTo: $('native').checked ? 'GA' : null });
+  const cur = sp && list.includes(sp) ? sp.id : (list[0] || {}).id; fillSel($('species'), list.map(s => [s.id, `${s.common} (${s.scientific})`]), cur);
+  if (!list.length) { $('species').innerHTML = '<option>No plant matches</option>'; return; }
+  if (!sp || sp.id !== cur) { sp = list.find(s => s.id === cur); S.locks = {}; rebuild(); drawParams(); }
+}
+
+async function init() {
+  const idx = await (await fetch('species/index.json', { cache: 'no-cache' })).json();
+  species = await Promise.all(idx.species.map(async id => (await fetch(`species/${id}.json`, { cache: 'no-cache' })).json()));
+  fillSel($('zone'), [['', 'Any zone'], ...F.REGIONS.GA.zones.map(z => [z, 'Zone ' + z + ' (Georgia)'])], '');
+  fillSel($('stage'), F.STAGES.map(s => [s.id, s.label]), 'mature'); fillSel($('season'), F.SEASONS.map(s => [s.id, s.label]), 'summer');
+  fillSel($('condition'), F.CONDITIONS.map(c => [c, F.CONDITION_LABEL[c]]), 'healthy'); fillSel($('pruning'), F.PRUNING.map(p => [p, F.PRUNING_LABEL[p]]), 'natural');
+  seg($('proj'), [['', 'Stage below'], ...F.PROJECTIONS.map(p => [p.id, p.label.replace(' projected', '').replace(' established', '').replace('Day-one installed', 'Day one')])], '', id => { S.proj = id || null; rebuild(); });
+  seg($('wind'), Object.entries(WIND_LEVELS).map(([k, l]) => [k, l.label]), S.wind, id => { S.wind = id; makeParticles(); showInfo(); });
+  for (const b of $('viewMode').children) b.onclick = () => { for (const x of $('viewMode').children) x.className = ''; b.className = 'on'; S.view = b.dataset.v; rebuild(); };
+  for (const b of $('units').children) b.onclick = () => { for (const x of $('units').children) x.className = ''; b.className = 'on'; S.units = b.dataset.u; showInfo(); drawParams(); };
+  $('disc').textContent = F.DISCLAIMER;
+  for (const id of ['stage', 'season', 'condition', 'pruning']) $(id).onchange = () => rebuild(true);
+  $('zone').onchange = filterList; $('native').onchange = filterList; $('species').onchange = () => { sp = species.find(s => s.id === $('species').value); S.locks = {}; rebuild(); drawParams(); };
+  $('seed').onchange = () => { S.seed = +$('seed').value || 1; rebuild(true); drawParams(); };
+  $('reroll').onclick = () => { S.seed = 1 + Math.floor(Math.random() * 99999); $('seed').value = S.seed; rebuild(true); drawParams(); };
+  $('unlockAll').onclick = () => { S.locks = {}; rebuild(true); drawParams(); };
+  $('walk').onclick = () => { S.walk = !S.walk; $('walk').textContent = 'Walk through: ' + (S.walk ? 'on (drag on the ground)' : 'off'); ctl.enabled = !S.walk; };
+  $('playYear').onclick = playYear; $('cut').onclick = cutDown; $('breakB').onclick = breakBranch; $('pick').onclick = pickFlowers; $('regrow').onclick = regrow; $('burn').onclick = burn;
+  filterList();
+}
+
+// ---------- seasonal transition ----------
+async function playYear() { const order = ['dormant', 'early_spring', 'spring_bloom', 'summer', 'early_autumn', 'peak_autumn', 'late_autumn', 'winter', 'snow'];
+  for (const s of order) { $('season').value = s; rebuild(true); await wait(1400); } }
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const anim = []; // {t0, dur, fn(u), done}
+function animate(dur, fn) { return new Promise(res => anim.push({ t0: performance.now(), dur, fn, res })); }
+
+// ---------- interactions (section 24) ----------
+async function cutDown() {
+  if (S.busy || S.view !== 'one' || sp.form !== 'tree') return; S.busy = true; const tree = plants[0];
+  const az = (variant.params.lean_azimuth_deg + 90) * Math.PI / 180; const axis = new THREE.Vector3(Math.sin(az), 0, -Math.cos(az));
+  const hinge = new THREE.Group(); hinge.position.set(0, 0.4, 0); world.add(hinge); world.remove(tree); tree.position.y = -0.4; hinge.add(tree);
+  const stump = makePlantObject(F.resolveVariant(sp, { ...opts(), condition: 'cut' }), new THREE.Vector3(), 0); world.add(stump); plants.push(stump);
+  await animate(2600, u => { const e = u * u * u; hinge.setRotationFromAxisAngle(axis, e * Math.PI / 2 * 0.96); });
+  S.busy = false; S.felled = hinge;
+}
+async function breakBranch() {
+  if (S.busy || S.view !== 'one') return; const tree = plants[0]; const sk = tree.userData.build.skeleton.filter(s => !s.broken && s.pivot[1] > 1.5); if (!sk.length) return;
+  S.busy = true; const limb = sk[Math.floor(Math.random() * sk.length)];
+  const falling = new THREE.Group(); world.add(falling);
+  for (const m of [...tree.children]) {
+    const g = m.geometry, br = g.getAttribute('branch'), idx = g.index.array; const keep = [], take = [];
+    for (let i = 0; i < idx.length; i += 3) (br.getX(idx[i]) === limb.id ? take : keep).push(idx[i], idx[i + 1], idx[i + 2]);
+    if (!take.length) continue; g.setIndex(keep);
+    const g2 = g.clone(); g2.setIndex(take); const piece = new THREE.Mesh(g2, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.9 })); piece.castShadow = true; falling.add(piece);
+  }
+  const pv = new THREE.Vector3(...limb.pivot); const tip = new THREE.Vector3(...limb.tip); const out = tip.clone().sub(pv).setY(0).normalize();
+  falling.position.copy(pv); for (const c of falling.children) c.position.sub(pv);
+  const drop = Math.min(pv.y, tip.y) - 0.15; const spin = new THREE.Vector3(out.z, 0, -out.x);
+  await animate(1500, u => { falling.position.set(pv.x + out.x * u * 1.5, pv.y - drop * u * u, pv.z + out.z * u * 1.5); falling.setRotationFromAxisAngle(spin, -u * 1.1); });
+  S.busy = false;
+}
+function pickFlowers() { for (const p of plants) { const f = p.children.find(m => m.name === 'flower'); if (f) { f.visible = false; } } $('hud').insertAdjacentHTML('beforeend', '<div class="note">Flowers picked. They come back with the next season or a rebuild.</div>'); }
+async function regrow() {
+  if (S.busy) return; S.busy = true; if (S.felled) { world.remove(S.felled); S.felled = null; }
+  const steps = ['seedling', 'sapling', 'young', 'established']; S.proj = null; for (const st of steps) { $('stage').value = st; rebuild(true); await wait(900); } S.busy = false;
+}
+async function burn() {
+  if (S.busy) return; S.busy = true; const mats = []; for (const p of plants) for (const m of p.children) mats.push(m.material);
+  const glow = new THREE.PointLight('#ff6a1a', 0, 30); glow.position.set(0, (variant.params.height_m || 2) * 0.4, 0); scene.add(glow);
+  await animate(3200, u => { for (const m of mats) { m.color.setRGB(1 - 0.85 * u, 1 - 0.9 * u, 1 - 0.92 * u); m.emissive.setRGB(0.6 * Math.sin(u * Math.PI), 0.15 * Math.sin(u * Math.PI), 0); } glow.intensity = 40 * Math.sin(u * Math.PI); });
+  scene.remove(glow); $('condition').value = 'burned'; rebuild(true); S.busy = false;
+}
+
+// walk-through contact: drag on ground -> contact sphere 0.6 m (person) that bends grass and shrub stems away; springs back
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let dragging = false; const walker = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 1.7, 12), new THREE.MeshStandardMaterial({ color: '#2b3b4b', transparent: true, opacity: 0.55 })); walker.visible = false; walker.position.y = 0.85; scene.add(walker);
+renderer.domElement.addEventListener('pointerdown', e => { if (!S.walk) return; dragging = true; moveWalker(e); });
+renderer.domElement.addEventListener('pointermove', e => { if (S.walk && dragging) moveWalker(e); });
+addEventListener('pointerup', () => { dragging = false; });
+function moveWalker(e) { const r = renderer.domElement.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, cam);
+  const hit = ray.intersectObject(ground)[0]; if (hit) { walker.position.set(hit.point.x, 0.85, hit.point.z); walker.visible = true; S.contact = { x: hit.point.x, z: hit.point.z, t: performance.now() }; } }
+
+// ---------- loop ----------
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+addEventListener('resize', resize); new ResizeObserver(resize).observe(view); resize();
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const t = clock.getElapsedTime(); const L = WIND_LEVELS[S.wind]; const dz = $('windDir').value * Math.PI / 180;
+  U.uT.value = t; U.uLevel.value.set(L.trunk_deg, L.branch_deg, L.leaf_deg, L.freq); U.uGust.value = L.gust; U.uDir.value.set(Math.cos(dz), Math.sin(dz));
+  const now = performance.now();
+  for (let i = anim.length - 1; i >= 0; i--) { const a = anim[i]; const u = Math.min(1, (now - a.t0) / a.dur); a.fn(u); if (u >= 1) { anim.splice(i, 1); a.res(); } }
+  const push = S.contact ? Math.max(0, 1 - (now - S.contact.t) / 1800) : 0; // spring back over ~2 s after the walker stops
+  for (const p of plants) if (p.userData.contactU) for (const cu of p.userData.contactU) cu.value[0].set(S.contact ? S.contact.x - p.position.x : 0, S.contact ? S.contact.z - p.position.z : 0, push > 0 ? 0.7 : 0, push);
+  if (particles) { const a = particles.geometry.attributes.position; for (let i = 0; i < particleData.length; i++) { const q = particleAt(particleData[i], t, +$('windDir').value); a.setXYZ(i, q[0], q[1], q[2]); } a.needsUpdate = true; }
+  ctl.update(); renderer.render(scene, cam);
+});
+init().catch(e => { $('hud').textContent = 'Plant Lab failed to load: ' + e.message; fetch('/api/client-log', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ page: 'flora', error: String(e) }) }).catch(() => {}); });
+</script>
+</body>
+</html>

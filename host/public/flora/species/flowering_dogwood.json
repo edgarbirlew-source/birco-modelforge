@@ -1,0 +1,91 @@
+{
+ "id": "flowering_dogwood",
+ "common": "Flowering dogwood",
+ "scientific": "Cornus florida",
+ "family": "Cornaceae",
+ "form": "tree",
+ "habit": "deciduous",
+ "archetype": "layered",
+ "dims": {
+  "mature_height_m": {
+   "min": 6.1,
+   "max": 9.14
+  },
+  "mature_spread_m": {
+   "min": 7.62,
+   "max": 9.14
+  },
+  "trunk_dbh_m": null,
+  "growth_rate": "moderate",
+  "crown": "round, symmetrical, moderate density; horizontal layered branches",
+  "published": {
+   "mature_height_ft": [
+    20,
+    30
+   ],
+   "mature_spread_ft": [
+    25,
+    30
+   ],
+   "source": "ufl_st185"
+  },
+  "provenance": "sourced",
+  "nursery_sizes": "ANSI Z60.1 classes, see engine/growth.mjs (generic, not species-specific)",
+  "trunk_dbh_note": "not stated in the cited fact sheet; the engine estimates trunk diameter and labels it estimate"
+ },
+ "colours": {
+  "leaf_spring": "#93b860",
+  "leaf_summer": "#476d33",
+  "leaf_autumn": [
+   "#8e1f2c",
+   "#b23a3a",
+   "#7a2440"
+  ],
+  "bark": "#6c5f57",
+  "flower": [
+   "#f4f1e6"
+  ]
+ },
+ "bloom": {
+  "months": [
+   3,
+   4
+  ],
+  "note": "white/cream bracts, mid spring",
+  "before_leaves": true
+ },
+ "region": {
+  "usda_zones": [
+   "5A",
+   "9A"
+  ],
+  "native_to": [
+   "Eastern United States",
+   "GA",
+   "FL",
+   "TN",
+   "NC",
+   "SC"
+  ],
+  "invasive_in": [],
+  "sun": [
+   "full sun",
+   "partial sun",
+   "partial shade",
+   "shade tolerant"
+  ],
+  "drought_tolerance": "moderate",
+  "water": "moderate"
+ },
+ "sources": [
+  {
+   "id": "ufl_st185",
+   "title": "UF/IFAS EDIS ST185: Cornus florida: Flowering Dogwood (Gilman & Watson tree fact sheet)",
+   "url": "https://ask.ifas.ufl.edu/publication/st185",
+   "accessed": "2026-11-29"
+  }
+ ],
+ "schema": "birco-flora-species-1",
+ "status": "sourced",
+ "registry_id": "ls-torn-flowering-dogwood"
+}
