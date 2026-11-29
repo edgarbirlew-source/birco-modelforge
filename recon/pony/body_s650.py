@@ -52,8 +52,8 @@ def keys(gt=False):
                 ((1.42, 1.05, 0.725), (0.13, 0.16, 0.105), 0.03, 0.01)]                # fender louvre bay (clear of the wheel arch)
     K['recess'] = rec
     K['glass'] = dict(ws_u=(1.56, 2.26), ws_z=0.99, ws_in=0.07, rw_u=(2.88, 4.2), rw_hw=(0.56, 0.64), rw_z=1.06,
-                      side=[[[1.84, 0.995], [2.30, 1.295], [2.95, 1.325], [3.52, 1.07]]])
-    K['pillar_keep'] = False; K['exact_openings'] = True; K['flare_to_tail'] = True       # 2026-11-29: pillars from the outline, exact opening edges
+                      side=[[[1.84, 0.995], [2.30, 1.268], [2.55, 1.300], [2.82, 1.302], [3.02, 1.280], [3.52, 1.07]]])   # top follows the roof line
+    K['pillar_keep'] = False; K['exact_openings'] = True; K['flare_to_tail'] = True; K['cab_to_tail'] = True; K['k_tail'] = 0.03       # 2026-11-29: pillars from the outline, exact opening edges
     ZC, HW = K['ZC'], K['HW']
     K['paint_rules'] = []
     # 2026-11-29: GT lower doors are body colour (the face-classified carbon patch had a jaggy edge and read as a flat grey patch to the reviewers)

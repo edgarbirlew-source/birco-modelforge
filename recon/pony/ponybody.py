@@ -47,13 +47,15 @@ def field(G, K):
     hull = smax(side, top, K.get('k_shoulder', 0.022))
     hull = smax(hull, K['ZB'](U) - Z, 0.04)
     hull = smax(hull, K['nose_u'](AY, Z) - U, K.get('k_nose', 0.025))
-    hull = smax(hull, U - K['tail_u'](AY, Z), 0.02)
+    hull = smax(hull, U - K['tail_u'](AY, Z), K.get('k_tail', 0.02))
     zr = K['ZR'](U); wc, wr = K['WC'](U), K['WR'](U)
     t = np.clip((Z - zs) / np.maximum(zr - zs, 0.05), 0, 1)
     wcab = wc - (wc - wr) * t ** 1.5
     cab = smax(AY - wcab, Z - (zr - 0.05 * np.clip(AY / np.maximum(wr, 0.3), 0, 1.2) ** 2.2), K.get('k_cab', 0.06))
     cab = smax(cab, 0.6 - Z, 0.0)
     cab = smax(cab, np.maximum(K['cab_u'][0] - U, U - K['cab_u'][1]), 0.0)
+    if K.get('cab_to_tail'):   # 2026-11-29 (Edgar's rear-corner circles): the roof sails ran to cab_u[1] past the rounded tail
+        cab = smax(cab, U - K['tail_u'](AY, Z), K.get('k_tail', 0.02))   # corners and stuck out there as a dark folded wedge
     F = smin(hull, cab, K.get('k_join', 0.03))
     for r in K.get('recess', []):     # grille openings, lamp pockets, vents, tail panel, side scoops: (centre, half, radius, k)
         F = ssub(F, rbox(U, AY, Z, r[0], r[1], r[2]), r[3])
