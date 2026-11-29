@@ -2,7 +2,7 @@
    Fade slider, spots and stripes, tap the animal to pick a part, live preview, undo, and saved looks that reapply to
    any animal. The maths lives in mf-paint.mjs (shared with the game). Geometry is never changed. */
 import * as THREE from 'three';
-import { PAINT_REGIONS, PALETTE, PRESETS, paintField, paintColors, regionAt, cleanPaint, isEmptyPaint, PAINT_GLSL } from '/mf-paint.mjs?v=20261129';
+import { PAINT_REGIONS, REGION_IDS, PALETTE, PRESETS, paintField, paintColors, regionAt, cleanPaint, isEmptyPaint, PAINT_GLSL } from '/mf-paint.mjs?v=20261129';
 
 const STORE = 'mf.paint.saved.v1';
 const toLin = c => c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
@@ -14,11 +14,12 @@ export function paintableMeshes(root) {
   root?.traverse(o => { if (!o.isMesh || !o.geometry?.attributes?.position) return;
     const nm = (o.name + ' ' + (o.parent?.name || '') + ' ' + (o.material?.name || '')).toLowerCase();
     if (/eye|mouth|teeth|tooth|throat|tongue|gum|claw_hard|nail/.test(nm)) return;
-    if (!o.material?.map && !/body|skin|hide/.test(nm)) return;
+    if (!o.material?.map && !/body|skin|hide|lip/.test(nm)) return;
+    o.userData.mfPaintSkin = /lip/.test(nm); // lips are skin: they take the head's colour with the body
     out.push(o); });
   // biggest first; tiny loose bits are left alone
   out.sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count);
-  return out.filter(m => m.geometry.attributes.position.count > Math.max(500, out[0]?.geometry.attributes.position.count * 0.05));
+  return out.filter(m => m.userData.mfPaintSkin || m.geometry.attributes.position.count > Math.max(500, out[0]?.geometry.attributes.position.count * 0.05));
 }
 export const isCreature = (root, entry) => {
   if (entry && /creature|animal/i.test((entry.kind || '') + ' ' + (entry.category || ''))) return true;
@@ -38,6 +39,7 @@ export function fieldOf(mesh) {
       return { name: b.name, pos: [v.x, v.y, v.z], parent: sk.bones.indexOf(b.parent) }; });
   }
   const f = paintField({ pos: new Float32Array(pos), nrm: nor, joints, weights, bones });
+  if (mesh.userData.mfPaintSkin) { const NR = REGION_IDS.length, h = REGION_IDS.indexOf('head'); f.w.fill(0); for (let i = 0; i < f.n; i++) f.w[i * NR + h] = 1; f._fade = null; f.present = ['head']; }
   mesh.userData.mfPaintField = f; return f;
 }
 
