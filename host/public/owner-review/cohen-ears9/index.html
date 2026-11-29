@@ -11,7 +11,9 @@
   <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
   <script type="module" src="/owner-review/cohen-ears9/viewer.mjs"></script>
   <style>
-    .pair canvas { aspect-ratio: 3 / 4; max-height: 72vh; touch-action: none; }
+    .pair { grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: 6px; }
+    .pair canvas { aspect-ratio: 2 / 3; max-height: 72vh; touch-action: none; }
+    @media (max-width: 760px) { figcaption { font-size: .74rem; } }
     figcaption { font-weight: 650; color: var(--ink); }
     .group { margin: 12px 0 0; }
     .group h3 { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
@@ -29,15 +31,17 @@
       <div><p class="eyebrow">Private · person avatar · not released</p><h1>Cohen ears review</h1></div>
       <p>The ears-only change on the approved v7 face, 2026-11-29.</p>
     </header>
+    <p class="banner"><b>New: ears10.</b> Same ear position you approved in ears9, with much more detail: a rolled rim with the groove inside it, the inner ridge and its upper branch, a deep bowl and ear opening, the small bumps in front of and below the opening, a fuller lobe, and colour taken sharply from his own ear photos (photo 6 for the right ear, photo 2 for the left). The face is untouched.</p>
     <p class="banner"><b>For your review, not approved.</b> Only the two ears changed. Every point of the face outside the ears is identical to the approved v7 head. The live avatar, the library and the game are unchanged. There's no hair layer, rig or talking in this pass.</p>
 
     <section class="panel">
       <div class="pair">
         <figure><canvas id="left" aria-label="Approved v7 head, drag to turn"></canvas><figcaption>Approved v7 (before)</figcaption></figure>
-        <figure><canvas id="right" aria-label="v7 with new ears, drag to turn"></canvas><figcaption>New ears (candidate)</figcaption></figure>
+        <figure><canvas id="right" aria-label="v7 with ears9, drag to turn"></canvas><figcaption>Ears9 (position approved)</figcaption></figure>
+        <figure><canvas id="third" aria-label="v7 with ears10, drag to turn"></canvas><figcaption>Ears10 (more detail, new)</figcaption></figure>
       </div>
-      <p id="loading" role="status">Loading both heads…</p>
-      <p style="color:var(--muted);font-size:.86rem">Both heads use the same camera and scale. Drag or zoom either one and the other follows.</p>
+      <p id="loading" role="status">Loading the three heads…</p>
+      <p style="color:var(--muted);font-size:.86rem">All three heads use the same camera and scale. Drag or zoom any one and the others follow.</p>
       <div class="group"><h3>View</h3><div class="btns" id="views">
         <button data-view="front">Front</button>
         <button data-view="profR">Right profile (his right ear)</button><button data-view="profL">Left profile (his left ear)</button>
@@ -64,10 +68,24 @@
     </section>
 
     <section class="panel" style="margin-top:16px">
-      <h2>Photos vs model</h2>
+      <h2>Ears10 ear close-ups</h2>
+      <p>Columns: his photo, the approved v7, ears10 with paint, ears10 unpainted.</p>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_ears10_ear_closeups.jpg" alt="Ear close-ups: photo, approved v7, ears10 painted and unpainted" loading="lazy" width="1440" height="2880"></figure>
+      <h2 style="margin-top:22px">Ears10 photos vs model</h2>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_ears10_full_sheet.jpg" alt="Photos of Cohen next to the approved v7 head and the ears10 head" loading="lazy" width="1600" height="3262"></figure>
+      <h2 style="margin-top:14px">Ears10 known limits</h2>
+      <ul class="notes">
+        <li>From the front and low angle, the inside of the ear uses his side-photo colour stretched a little, because no photo looks straight into the ear.</li>
+        <li>The unpainted view shows faint streaks in the fine detail.</li>
+        <li>It's heavier than ears9 (7.8 MB, about 250k triangles) because the ear mesh is finer. The game copy will be reduced later.</li>
+      </ul>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
+      <h2>Ears9 photos vs model</h2>
       <p>Columns: his photo, the approved v7, new ears with paint, new ears unpainted. Each row uses that photo's own camera. Photo 10 (low angle) wasn't used for fitting.</p>
       <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_ears9_full_sheet.jpg" alt="Photos of Cohen next to the approved v7 head and the new-ears head, with and without paint" loading="lazy" width="1600" height="3262"></figure>
-      <h2 style="margin-top:22px">Ear close-ups</h2>
+      <h2 style="margin-top:22px">Ears9 ear close-ups</h2>
       <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_ears9_ear_closeups.jpg" alt="Ear close-ups: photo, approved v7, new ears painted and unpainted" loading="lazy" width="1440" height="2880"></figure>
     </section>
   </main>
