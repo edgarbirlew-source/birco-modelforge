@@ -1,0 +1,79 @@
+{
+ "id": "ccc_stone_roller",
+ "title": "Stone Age Roller v3",
+ "at": "2026-11-29T03:29:01.567Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A cartoon Flintmobile-style log buggy with a scalloped two-tone hide canopy on four crooked poles, a stone bench over a big rear stone roller and a smaller front roller, matching the intended stone-age novelty design well.",
+   "problems": [
+    {
+     "part": "Stone bench and rear roller surfaces",
+     "problem": "In-game, the dark stone of the bench and the rear roller tread shows long streaky, stretched-looking texture stripes rather than a stone surface, most visible in the rear three-quarter shot.",
+     "severity": "minor"
+    },
+    {
+     "part": "Bench top slab",
+     "problem": "The pale top slab of the stone bench has odd dark slash marks and a hard white wedge where it meets the steering area, so it reads as a texture glitch rather than carved stone.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rope lashings at log ends",
+     "problem": "The rope rings at the front and rear chassis corners stand proud of the log ends like loose cages, and in the rear three-quarter view they look slightly detached from the log.",
+     "severity": "minor"
+    },
+    {
+     "part": "Log end caps",
+     "problem": "The end-grain caps are visibly octagonal and faceted up close, unlike the now-smooth canopy.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The v3 canopy now hangs smoothly with even scallops, and the chassis, poles, plank floor, steering branch and rollers are all in place and sit properly on the ground. The remaining issues are cosmetic: streaky texturing on the stone bench and rollers, a glitchy-looking bench top, and slightly loose-looking rope lashings. It can go in as is, but a texture pass on the stone parts would polish it."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Flintmobile-style prehistoric log and stone cart with a scalloped canvas canopy",
+   "problems": [
+    {
+     "part": "front roller / underside",
+     "problem": "Stray untextured white geometry is clipping through the underside of the front roller assembly (also visible in the preview render as a stray pale cylinder under the front chassis).",
+     "severity": "major"
+    },
+    {
+     "part": "right chassis log",
+     "problem": "A stray black triangular polygon/artifact is floating just above the log near the rear axle lashing.",
+     "severity": "minor"
+    },
+    {
+     "part": "stone seat",
+     "problem": "Severe horizontal texture stretching and an untextured white band/streak appear along the outer flank of the seat bench where it meets the rear wheel arch.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall Flintstones-inspired design and updated canopy look great, but the model cannot be released yet due to stray mesh geometry clipping through the front roller, a floating polygon over the right side log, and UV stretching on the side of the stone bench."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A cartoonish, Flintstones-inspired stone age car with log chassis, stone rollers, a stone seat, and a smoothly draped hide canopy—matches the intended design very well.",
+   "problems": [],
+   "summary": "This model is a strong, polished take on the classic stone age cartoon car, with all key features present and well-executed. The new canopy drape is smooth and visually appealing, and the logs, ropes, and stone elements are cohesive and clean. No visible mesh or texture issues; it is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_stone_roller_v3.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

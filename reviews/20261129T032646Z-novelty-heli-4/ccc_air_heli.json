@@ -1,0 +1,113 @@
+{
+ "id": "ccc_air_heli",
+ "title": "Gunship Helicopter v3",
+ "at": "2026-11-29T03:29:55.822Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "An olive-green tandem-seat attack helicopter with skids, stub-wing rocket pods, a chin gun and a four-blade main rotor; v3 matches the brief well, but the lighter game copy visibly drops some of the promised detail.",
+   "problems": [
+    {
+     "part": "Game copy canopy",
+     "problem": "In game_copy_4views the canopy reads as an opaque dark brown shell with no visible seats, consoles, lit screens or spine frames. The brief says the game copy only removes rivet heads, so the see-through canopy and cockpit appear to have been lost or broken in that copy.",
+     "severity": "major"
+    },
+    {
+     "part": "Tail rotor",
+     "problem": "In both the v3 render and the game-copy side and top views, the tail rotor barely registers as blades: only a thin rod and hub stick out at the fin. It reads as missing or far too small for the airframe.",
+     "severity": "major"
+    },
+    {
+     "part": "Main rotor blade tips",
+     "problem": "The white blade tips called for in the brief are not visible in any view; the blades read as plain uniform grey.",
+     "severity": "minor"
+    },
+    {
+     "part": "Paint",
+     "problem": "The camouflage patches on the boom and flanks are low-contrast brownish smudges that look muddy rather than a crisp colourful arcade scheme.",
+     "severity": "minor"
+    },
+    {
+     "part": "Fine detail (rivets, handles, louvres, wire cutters)",
+     "problem": "Most of the added trim, such as shut lines, hinges, louvres and wire-strike cutters, is not readable at these render distances. The 'looks real' upgrade is hard to see apart from the canopy interior on v3.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The v3 airframe is clean, well proportioned and sits properly on its skids, with no floating parts. However, the game copy appears to have lost the see-through cockpit, and the tail rotor is barely visible in every view. Fix those two issues and make the white blade tips show, and it should be ready."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Military attack/gunship helicopter with tandem cockpit, chin-mounted cannon, and rocket pods",
+   "problems": [
+    {
+     "part": "Tail rotor / vertical stabilizer",
+     "problem": "The tail rotor is mounted horizontally and clips directly through the middle of the vertical stabilizer fin, with blades protruding out both the leading and trailing edges. A helicopter tail rotor must be mounted on a gearbox on the side of the fin and spin in a vertical plane.",
+     "severity": "major"
+    },
+    {
+     "part": "Tail rotor hub",
+     "problem": "Lacks the requested tail rotor gearbox fairing, hub details, and pitch links; it currently resembles a primitive bar slicing through the fin.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Version 3 brings huge visual improvements over the original game model, featuring an excellent transparent tandem cockpit with interior seating and consoles, chin gun turret, detailed rocket pods, and crisp panel line/rivet details. However, it cannot be released into the game until the tail rotor is fixed: it is rotated 90 degrees onto the wrong axis and severely clips through the vertical tail fin."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a stylized attack helicopter and matches the intended gunship shape and proportions, but lacks the detailed realism requested for v3.",
+   "problems": [
+    {
+     "part": "doors and bays",
+     "problem": "No visible shut lines, hinges, handles, or rivet rows on the doors, bays, or access panels; surfaces are smooth and lack realism.",
+     "severity": "major"
+    },
+    {
+     "part": "canopies",
+     "problem": "Canopies are not see-through and interior details (seats, panels, controls) are missing or not visible.",
+     "severity": "major"
+    },
+    {
+     "part": "rotor head and tail rotor",
+     "problem": "Rotor head and tail rotor lack visible mechanical detail (pitch links, swashplate, dampers, etc.); appear as simple shapes.",
+     "severity": "major"
+    },
+    {
+     "part": "engine and exhausts",
+     "problem": "No visible intake rings, screens, louvres, or exhaust/turbine detail.",
+     "severity": "major"
+    },
+    {
+     "part": "surface detail",
+     "problem": "No rivet rings, panel lines, or surface detail such as antennas, pitot, grab handles, static ports, or step pads.",
+     "severity": "major"
+    },
+    {
+     "part": "lighting and paint",
+     "problem": "No visible clear coat effect, beacon lights, or formation lights.",
+     "severity": "minor"
+    },
+    {
+     "part": "weapons and sensors",
+     "problem": "Rocket pods and gun lack detailed features (tube mouths, bands, sway braces, cooling shroud); nose sensor turret is very simple.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model is clean and the proportions are good, but it is missing nearly all the realism and detail requested for v3. There are no visible panel lines, rivets, or access features, and the canopies are not transparent. The rotor and engine areas are too simple for this version. Please add the required detail passes before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_air_heli_v3.jpg",
+  "extra game_copy_4views.jpg"
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "id": "ccc_shaggy_dog",
+ "title": "Shaggy Dog Van v3.1",
+ "at": "2026-11-29T03:30:30.787Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A clearly readable cartoon shag-carpet dog van with a big black nose, pink tongue, floppy ears and a tail, but in-game the coat reads as sparse, hard-edged shingles over large areas of bare orange paint rather than a dense shaggy carpet.",
+   "problems": [
+    {
+     "part": "Fur coat – cab and front quarter",
+     "problem": "In the in-game front 3/4 and side shots, the cab door, front fender, area below the windscreen and lower sills are mostly bare paint, with only scattered locks. The cargo sides are dense, so the coat looks patchy and unfinished, despite v3.1's aim of showing less bare paint.",
+     "severity": "major"
+    },
+    {
+     "part": "Fur coat – rear panel",
+     "problem": "In-game, the rear doors are largely bare brown paint, with fur only around the edges and under the window. The back of the van barely reads as furry.",
+     "severity": "major"
+    },
+    {
+     "part": "Fur locks – overall look",
+     "problem": "Individual locks render as flat, sharp-edged faceted shards with dark outlines, like shingles or pine-cone scales, rather than soft, flowing shag. This is most noticeable on the hood and roof edge in-game.",
+     "severity": "minor"
+    },
+    {
+     "part": "Fur coverage – lower body",
+     "problem": "The locks stop well above the sills and around the wheel arches, leaving a clean bare band along the bottom of both sides that looks like a coverage cutoff.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ears",
+     "problem": "The ears now sit on the body, but each hangs flat over the cab door window. From the side it reads as a brown panel or door cover rather than a floppy ear, and it hides the cab window.",
+     "severity": "minor"
+    },
+    {
+     "part": "Roof edge locks",
+     "problem": "Locks along the roof perimeter fan straight outward like a thatch fringe, giving a spiky silhouette rather than a draped coat.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The dog-van concept reads well, and the v3.1 fixes to the tail and ear roots look correct: the tail grows from the rear roof edge and the ears sit on the body. However, in the game itself large bare patches remain on the cab, front fender, sills and rear doors, so the van still doesn't look like it's covered in shag carpet. Extend dense fur coverage to the cab, rear panel and lower body, and consider softer, less faceted locks before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "Shaggy Dog Van (novelty Ford Econoline covered in shag carpeting with dog ears, nose, tongue, and tail)",
+   "problems": [
+    {
+     "part": "side cargo door fur trimming",
+     "problem": "The fur trim around the central side door handle leaves an excessively large, jagged triangular gap exposing bare body paint above the handle.",
+     "severity": "minor"
+    },
+    {
+     "part": "ears",
+     "problem": "The fur locks on the outer/rear surfaces of the floppy ears are sparsely placed onto flat brown geometry rather than forming a continuous coat.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Ready for release. Version 3.1 successfully resolves previous issues: the tail is now properly rooted onto the rear roof edge, the ear bases are cleanly anchored, and the overall fur density is significantly improved. Alignment, wheels, and novelty cartoon elements look cohesive in-game."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A cartoonish van fully covered in shaggy dog fur, with floppy ears, a tail, a big nose, and a tongue, matching the intended novelty 'shaggy dog van' design very well.",
+   "problems": [],
+   "summary": "This model is a strong match for the intended shaggy dog van, with dense, well-placed fur, all novelty features (ears, nose, tongue, tail) correctly positioned and integrated. The fur is now dense enough to cover the body well, and the new door handles and glass look polished. No visible geometry, placement, or texture issues. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_shaggy_dog_v3_1.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}
