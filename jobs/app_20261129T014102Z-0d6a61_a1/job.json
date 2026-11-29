@@ -1,0 +1,63 @@
+{
+ "id": "app_20261129T014102Z-0d6a61_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_2.png",
+  "back": "photo_3.png",
+  "right": "photo_0.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 200000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261129T014102Z-0d6a61: owner's instruction \"make a Tyrannosaurus rex for the dinosaur maps, modern scientific reconstruction, 12.3 m long, 3.7 m tall at the hips, walking on two legs with the body level and the long heavy tail held straight back, massive deep skull with forward-facing eyes, tiny two-fingered arms, scaly skin in natural browns, mouth closed showing lip-covered teeth\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261129T014102Z-0d6a61",
+  "name": "Tyrannosaurus Rex",
+  "kind": "creature",
+  "purpose": "dinosaur maps",
+  "instruction": "make a Tyrannosaurus rex for the dinosaur maps, modern scientific reconstruction, 12.3 m long, 3.7 m tall at the hips, walking on two legs with the body level and the long heavy tail held straight back, massive deep skull with forward-facing eyes, tiny two-fingered arms, scaly skin in natural browns, mouth closed showing lip-covered teeth",
+  "size": {
+   "length_m": 12.3,
+   "basis": "owner said 12.3 m long, 3.7 m tall at the hips, not measured"
+  },
+  "faces": 200000,
+  "views": {
+   "front": 1,
+   "left": 2,
+   "back": 3,
+   "right": 0
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T014102Z-0d6a61&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T014102Z-0d6a61&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T014102Z-0d6a61&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T014102Z-0d6a61&n=3"
+   }
+  ]
+ }
+}

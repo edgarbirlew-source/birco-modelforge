@@ -1,0 +1,98 @@
+{
+ "job": {
+  "id": "app_20261128T203414Z-f03e76_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "left": "photo_0.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 150000,
+  "seed": 1234,
+  "source": "ModelForge app build 20261128T203414Z-f03e76: owner's instruction \"Shape reference for a car: the 2010 Jaguar C-X75 concept supercar, plain paint, no logos or badges. Whole car, accurate proportions.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261128T203414Z-f03e76",
+   "name": "Jaguar C-X75",
+   "kind": "vehicle",
+   "purpose": "Shape reference car for the racing game, plain paint with no logos or badges",
+   "instruction": "Shape reference for a car: the 2010 Jaguar C-X75 concept supercar, plain paint, no logos or badges. Whole car, accurate proportions.",
+   "size": {
+    "length_m": 4.65,
+    "basis": "2010 Jaguar C-X75 concept, about 4.65 m long, not measured"
+   },
+   "faces": null,
+   "views": {
+    "front": 1,
+    "left": 0,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261128T203414Z-f03e76&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261128T203414Z-f03e76&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261128T203414Z-f03e76&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261128T203414Z-f03e76&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":6.5563005774}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":6.5563005774}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":6.5563005774,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "aulkgzh4h81s79",
+ "gpu": "NVIDIA RTX 4000 Ada Generation",
+ "usd_per_hour": 0.28,
+ "job_uploaded_s": 37.8,
+ "device": "NVIDIA RTX 4000 Ada Generation",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 59.5,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 91.5,
+ "steps": 50,
+ "octree_resolution": 384,
+ "mesh": {
+  "vertices": 312308,
+  "faces": 624704,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 150000,
+ "texture_s": 126.5,
+ "texture_from": "front view",
+ "pod_total_s": 592.5,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 648.0,
+ "cost_usd_estimate": 0.0504,
+ "finished_utc": "2026-11-29T03:22:40Z"
+}

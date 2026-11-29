@@ -1,0 +1,63 @@
+{
+ "id": "app_20261129T014224Z-e289b7_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 200000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261129T014224Z-e289b7: owner's instruction \"make a Utahraptor raptor dinosaur for the dinosaur maps, modern scientific reconstruction, 6 m long, 1.5 m tall at the hips, walking on two legs with the body level and the stiff tail held straight back, big sickle claw on each foot, long arms with three clawed fingers, short feather coat in natural browns and greys, mouth closed, forward-facing eyes\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261129T014224Z-e289b7",
+  "name": "Utahraptor",
+  "kind": "creature",
+  "purpose": "dinosaur maps in the racing game",
+  "instruction": "make a Utahraptor raptor dinosaur for the dinosaur maps, modern scientific reconstruction, 6 m long, 1.5 m tall at the hips, walking on two legs with the body level and the stiff tail held straight back, big sickle claw on each foot, long arms with three clawed fingers, short feather coat in natural browns and greys, mouth closed, forward-facing eyes",
+  "size": {
+   "length_m": 6,
+   "basis": "owner said 6 m long, 1.5 m tall at the hips, not measured"
+  },
+  "faces": 200000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T014224Z-e289b7&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T014224Z-e289b7&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T014224Z-e289b7&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T014224Z-e289b7&n=3"
+   }
+  ]
+ }
+}

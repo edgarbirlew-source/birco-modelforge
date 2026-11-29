@@ -1,0 +1,97 @@
+{
+ "job": {
+  "id": "app_20261129T014224Z-e289b7_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "left": "photo_0.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 200000,
+  "seed": 1234,
+  "source": "ModelForge app build 20261129T014224Z-e289b7: owner's instruction \"make a Utahraptor raptor dinosaur for the dinosaur maps, modern scientific reconstruction, 6 m long, 1.5 m tall at the hips, walking on two legs with the body level and the stiff tail held straight back, big sickle claw on each foot, long arms with three clawed fingers, short feather coat in natural browns and greys, mouth closed, forward-facing eyes\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261129T014224Z-e289b7",
+   "name": "Utahraptor",
+   "kind": "creature",
+   "purpose": "dinosaur maps in the racing game",
+   "instruction": "make a Utahraptor raptor dinosaur for the dinosaur maps, modern scientific reconstruction, 6 m long, 1.5 m tall at the hips, walking on two legs with the body level and the stiff tail held straight back, big sickle claw on each foot, long arms with three clawed fingers, short feather coat in natural browns and greys, mouth closed, forward-facing eyes",
+   "size": {
+    "length_m": 6,
+    "basis": "owner said 6 m long, 1.5 m tall at the hips, not measured"
+   },
+   "faces": 200000,
+   "views": {
+    "front": 1,
+    "left": 0,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T014224Z-e289b7&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T014224Z-e289b7&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T014224Z-e289b7&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T014224Z-e289b7&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":6.5563005774}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":6.5563005774}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":6.5563005774,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "zaqksi2byoegxa",
+ "gpu": "NVIDIA RTX A5000",
+ "usd_per_hour": 0.27,
+ "job_uploaded_s": 37.5,
+ "device": "NVIDIA RTX A5000",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 52.9,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 78.0,
+ "steps": 50,
+ "octree_resolution": 384,
+ "mesh": {
+  "vertices": 90578,
+  "faces": 181148,
+  "watertight": true,
+  "components": 2
+ },
+ "texture_s": 131.7,
+ "texture_from": "front view",
+ "pod_total_s": 464.1,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 523.7,
+ "cost_usd_estimate": 0.0393,
+ "finished_utc": "2026-11-29T03:20:36Z"
+}
