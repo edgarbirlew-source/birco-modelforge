@@ -24,11 +24,7 @@ test('signed-in ModelForge performs an isolated edit, preserves source and refus
  const root=await mkdtemp(join(tmpdir(),'mf-correction-test-'));
  t.after(()=>rm(root,{recursive:true,force:true}));
  const serverPath=join(root,'server.mjs'), asset=join(root,'public/models/data/test.glb');
-<<<<<<< HEAD
- for(const name of ['server.mjs','corrections.mjs','connect.mjs','gen.mjs','mesh-repair.mjs','edit-engine.mjs','edit-plan.mjs','edit-understand.mjs','rig.mjs','appearance.mjs','issues.mjs','builds.mjs','photo-prep.mjs','references.mjs','sounds.mjs']) await copyFile(new URL(name,import.meta.url),join(root,name));
-=======
- for(const name of ['server.mjs','corrections.mjs','connect.mjs','gen.mjs','mesh-repair.mjs','edit-engine.mjs','edit-plan.mjs','edit-understand.mjs','rig.mjs','appearance.mjs','issues.mjs','builds.mjs','photo-prep.mjs','references.mjs','removed.mjs']) await copyFile(new URL(name,import.meta.url),join(root,name));
->>>>>>> origin/main
+ for(const name of ['server.mjs','corrections.mjs','connect.mjs','gen.mjs','mesh-repair.mjs','edit-engine.mjs','edit-plan.mjs','edit-understand.mjs','rig.mjs','appearance.mjs','issues.mjs','builds.mjs','photo-prep.mjs','references.mjs','removed.mjs','sounds.mjs']) await copyFile(new URL(name,import.meta.url),join(root,name));
  await mkdir(join(root,'public/models/data'),{recursive:true});
  await copyFile(new URL('public/mf-look.mjs',import.meta.url),join(root,'public/mf-look.mjs'));
  const vendor='public/vendor/three/addons/libs';
