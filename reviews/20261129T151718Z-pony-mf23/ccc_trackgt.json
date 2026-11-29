@@ -1,0 +1,79 @@
+{
+ "id": "ccc_trackgt",
+ "title": "Track Pony GT",
+ "at": "2026-11-29T15:17:39.784Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A clean, modern pony-car track GT in white with bronze rims, hex-mesh grille, hood vents and a big rear wing, which closely matches the intended Mustang GTD-inspired Track Pony GT.",
+   "problems": [
+    {
+     "part": "Rear wing",
+     "problem": "It still sits at the very tail on tall uprights, and from above the blade overhangs past the rear bumper. This does not clearly read as 'further forward and lower' as the brief asks. In the side view it shows as a stubby black block at the tail.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear quarter slot",
+     "problem": "The thin vertical dark slot just behind the door, ahead of the rear arch, reads more like a panel gap or crack than a deliberate vent.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shoulders (top view)",
+     "problem": "Dark curved slivers run along both shoulders beside the cabin from above. They read as a seam or as side glass peeking through rather than a clean styling line.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps",
+     "problem": "The headlamp slits are very thin for a 'deeper' lamp. At game distance the tri-bar fangs and projector may not read.",
+     "severity": "minor"
+    },
+    {
+     "part": "Paint",
+     "problem": "The plain white/silver body is clean but quite bland for a colourful arcade game, and it washes out under the bright lighting.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The car is well built: the window trim sits on the glass line, the grille and vent edges are crisp, the wheels sit centred in their arches and the rear is tidy with no visible holes or floating parts. Remaining issues are small: wing placement versus the brief, a quarter slot that reads like a gap, faint shoulder slivers from above, and thin headlamps. It can go in, but a brighter livery and a nudge of the wing forward would make it stronger."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "Ford Mustang GTD / modern track-focused muscle car",
+   "problems": [
+    {
+     "part": "rear license plate",
+     "problem": "The rear plate is currently an untextured blank white rectangle.",
+     "severity": "minor"
+    },
+    {
+     "part": "front bumper lower splitter",
+     "problem": "Slightly thick and flat front splitter profile compared to the sculpted front fascia.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Excellent cleanup and polish pass. Body surfacing is smooth with crisp feature lines, proper A and C-pillars, well-defined aerodynamic ducting, and correctly seated wheels with striking bronze rims."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, modern muscle car coupe with racing features, matching the Track Pony GT's intended look and details very closely.",
+   "problems": [],
+   "summary": "This model is clean, crisp, and well-finished for an arcade racer. The bodywork, window outlines, and trim are all sharp and well-aligned, and the glass and pillar fixes are clearly in place. The wheels are now bright and readable, and all the vents, lamps, and intakes are cut cleanly with no floating or broken geometry visible. No major defects or unfinished areas stand out. This is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": true,
+ "ready_votes": 3,
+ "release": true,
+ "pictures": [
+  "ccc_trackgt_mf23.jpg",
+  "ccc_trackgt_mf23_views.jpg"
+ ]
+}

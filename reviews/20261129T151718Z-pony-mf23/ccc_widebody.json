@@ -1,0 +1,89 @@
+{
+ "id": "ccc_widebody",
+ "title": "Widebody Pony",
+ "at": "2026-11-29T15:18:02.491Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A red widebody muscle coupe with a honeycomb grille, a hood scoop, tri-bar tail lamps and a raised swan-neck wing, which matches the Widebody Pony brief well.",
+   "problems": [
+    {
+     "part": "Hood scoop",
+     "problem": "The scoop reads as a flat black box set on the hood, with a pale beige-grey front lip (front and 3/4 views). It does not look blended into the hood.",
+     "severity": "minor"
+    },
+    {
+     "part": "Exhaust tips",
+     "problem": "The brief asks for quad tips spaced apart, but in the rear view the tips are small dark blobs tucked at the bumper ends beside the diffuser and barely read as four exhausts.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear fascia",
+     "problem": "The tail panel between the lamp clusters is a large plain, slightly boxy red surface. It looks flatter and less finished than the detailed front end.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wheels/arches",
+     "problem": "The rims look slightly small for the widebody flares, leaving a visible gap above the tyres in the side view and making the stance a little high for an arcade widebody.",
+     "severity": "minor"
+    },
+    {
+     "part": "Mirrors",
+     "problem": "From the top view the mirrors show only as thin red stalks at the A pillars, so they barely read from the chase camera above.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The body is clean and smooth, the window trim and pillars sit properly, the wheels are centred and grounded, and the paint and rim colours read well. Nothing is floating, broken or z-fighting, so it can go in. A later pass could make the hood scoop and exhaust tips more convincing and add a little detail to the plain rear panel."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Modern widebody American muscle car / pony car",
+   "problems": [
+    {
+     "part": "tail lights",
+     "problem": "Severe asymmetry between left and right clusters: the driver-side cluster sits inside a distinct black recessed housing, whereas the passenger-side cluster lacks the housing entirely and sits directly on the painted red fascia.",
+     "severity": "major"
+    },
+    {
+     "part": "rear bumper and rear quarter panels",
+     "problem": "Lumpy, pinched, and faceted topology across the rear bumper corners, above the diffuser, and along the flare transitions into the rear fascia.",
+     "severity": "major"
+    },
+    {
+     "part": "side mirrors",
+     "problem": "Mirror stalks are excessively thin and the mirror housings are undersized compared to the aggressive widebody proportions.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear diffuser and exhaust",
+     "problem": "Diffuser fins and exhaust openings are blocky and unevenly detailed.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Cannot be released due to an obvious modeling mismatch where one taillight cluster has a black housing surround while the opposite side is missing it, along with messy, pinched topology on the rear bumper and quarter flares."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, widebody modern muscle car with a strong resemblance to a late-model pony car, matching the intended design very well.",
+   "problems": [],
+   "summary": "This model is clean and polished, with crisp edges, smooth reflections, and all the intended details present and well-executed. The glass, trim, and pillar work are clean, and the body lines are sharp without any visible holes, floating parts, or geometry issues. Colours and materials read well, and the wheels are properly placed. It is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 2,
+ "release": true,
+ "pictures": [
+  "ccc_widebody_mf23.jpg",
+  "ccc_widebody_mf23_views.jpg"
+ ]
+}
