@@ -9,7 +9,9 @@ import { client } from './builds.mjs';
 
 const MAX_PICTURES = 12, MAX_BYTES = 3 * 1024 * 1024;
 const MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
-export const SHADER_KEYS = ['skin_pores', 'skin_mottle', 'freckles', 'cheek_nose_redness', 'skin_sheen', 'lip_grain', 'eye_wetness', 'eye_catchlight', 'iris_detail', 'mouth_depth', 'teeth_shading'];
+export const SHADER_KEYS = ['skin_pores', 'skin_mottle', 'freckles', 'cheek_nose_redness', 'skin_sheen', 'lip_grain', 'eye_wetness', 'eye_catchlight', 'iris_detail', 'mouth_depth', 'teeth_shading',
+  // Edgar 02:22Z: upper-lip border, eye definition and the hair layer get their own levels
+  'lip_border', 'lip_roll', 'lash_line', 'lid_crease', 'socket_shadow', 'hair_strands', 'hair_sheen'];
 
 export const SCHEMA = { type: 'object', additionalProperties: false, required: ['score', 'summary', 'problems', 'channels', 'couplings', 'smoothing', 'shader'], properties: {
   score: { type: 'integer', description: 'How natural the avatar\'s expressions look against the reference, 1 (uncanny) to 10 (indistinguishable).' },
@@ -34,7 +36,8 @@ export const SYSTEM = 'You are a facial animation supervisor reviewing a realist
   'Pictures come in pairs: a face crop of the reference video frame, then the avatar render of the same frame (front and three-quarter). ' +
   'You also get the tracked blendshape weights that drive the avatar. Find what makes the avatar look goofy or uncanny compared with the real face: ' +
   'over- or under-driven mouth corners, lip compression, cheek lift, jaw opening, blink depth, lids that do not follow through with the cheek and squint, ' +
-  'glassy or stiff eyes, flat inner mouth and teeth, waxy or airbrushed skin. Answer with concrete numeric fixes that the pipeline can apply: ' +
+  'glassy or stiff eyes, flat inner mouth and teeth, waxy or airbrushed skin; upper-lip definition (Cupid\'s bow, vermilion border contrast, lift and roll), ' +
+  'eye definition (lid and lash line, crease and socket depth, iris and pupil depth, blink/gaze/squint follow-through) and the hairline and hair layer. Close-up pairs of lips, eyes and hair may follow. Answer with concrete numeric fixes that the pipeline can apply: ' +
   'per-blendshape gain and clamp, corrective couplings, smoothing per group and shader multipliers. Use only shape names from the given list. Be conservative: change only what you can see.';
 
 const num = (v, lo, hi, d) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };

@@ -22,14 +22,38 @@ def pick(name,key,fn):
 picks=[('blink peak',)+pick('Blink','eyeBlinkLeft',np.argmax),('smile peak',)+pick('Smile','mouthSmileLeft',np.argmax),
        ('speech, mouth most open',)+pick('Spoken line','jawOpen',np.argmax),('speech, mid word',)+pick('Spoken line',None,lambda a:len(a)//3)]
 pics=[]
-for lab,si,f0,j in picks:
+for lab,si,f0,j in picks[:3]:
     ref=face_crop(f0+j); ren=cv2.imread(WD+'out/s%d/%04d.jpg'%(si,j))[40:,360:1080]
     if ref is None: continue
     pics.append({'mime':'image/jpeg','data':b64(ref),'label':f'{lab}: REFERENCE video face crop'})
     pics.append({'mime':'image/jpeg','data':b64(ren),'label':f'{lab}: AVATAR render of the same frame (left front, right three-quarter)'})
+# close-ups (Edgar 02:22Z): upper lip, eyes and hairline, reference next to avatar front, found with MediaPipe on both pictures (local)
+import mediapipe as mp
+from mediapipe.tasks import python as mpt
+from mediapipe.tasks.python import vision
+_det=vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(base_options=mpt.BaseOptions(model_asset_path='/tmp/claude-0/dl/mp/face_landmarker.task'),num_faces=1))
+def _lm(im):
+    r=_det.detect(mp.Image(image_format=mp.ImageFormat.SRGB,data=cv2.cvtColor(im,cv2.COLOR_BGR2RGB).copy()))
+    return None if not r.face_landmarks else np.array([[p.x*im.shape[1],p.y*im.shape[0]] for p in r.face_landmarks[0]])
+ZONES={'upper lip and mouth':[61,291,0,17,164],'eyes, lids and lashes':[70,300,33,263,145,374],'hairline and hair edge':[54,284,10,67,297]}
+def _zone(im,P,ids,pad=0.25,up=0.0):
+    q=P[ids]; x0,y0=q.min(0); x1,y1=q.max(0); w=x1-x0; h=max(y1-y0,w*0.3)
+    y0-=up*w; return cv2.resize(im[int(max(0,y0-pad*h)):int(y1+pad*h),int(max(0,x0-pad*w)):int(x1+pad*w)],None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC)
+for lab,si,f0,j in picks[1:2]:
+    ref=face_crop(f0+j); ren=cv2.imread(WD+'out/s%d/%04d.jpg'%(si,j))[40:,360:720]
+    Pr,Pa=_lm(ref),_lm(ren)
+    if Pr is None or Pa is None: continue
+    for zn,ids in ZONES.items():
+        upx=0.35 if zn.startswith('hair') else 0.0
+        pics.append({'mime':'image/jpeg','data':b64(_zone(ref,Pr,ids,up=upx)),'label':f'{lab}, close-up of {zn}: REFERENCE'})
+        pics.append({'mime':'image/jpeg','data':b64(_zone(ren,Pa,ids,up=upx)),'label':f'{lab}, close-up of {zn}: AVATAR front'})
+pics=pics[:12]
 rf=json.load(open(RF+'refine.json'))
 ctx=('Reference video line: "Hi I\'m Cohen, let\'s explore". Owner feedback: expressions look goofy/uncanny; lids do not follow through with cheek/squint; eyes glassy/stiff; '
-     'mouth corners, lip compression, cheek lift and jaw over-driven or misaligned; inner mouth/teeth flat; skin waxy.\n'
+     'mouth corners, lip compression, cheek lift and jaw over-driven or misaligned; inner mouth/teeth flat; skin waxy. '
+     'Latest owner focus: (1) upper lip: crisp Cupid\'s bow, vermilion border contrast, natural lift and roll in smiles and speech; '
+     '(2) eyes: lid and lash-line definition, socket and crease depth, iris and pupil depth, blink/gaze/squint follow-through, not flat or detached; '
+     '(3) hair: a separate layer with a clean hairline boundary, its own motion and shading. Shader levels lip_border, lip_roll, lash_line, lid_crease, socket_shadow, hair_strands, hair_sheen control these.\n'
      'Tracked comparison (MediaPipe on the reference vs on the avatar render, 90th percentile while active, correlation):\n'+
      '\n'.join(f"{k}: reference {v['ref_p90']}, avatar {v['render_p90']}, corr {v['corr']}" for k,v in rf['channels'].items())+
      '\nMean absolute error per segment: '+json.dumps(rf['scores']))

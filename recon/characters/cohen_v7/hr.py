@@ -41,7 +41,7 @@ def render(V,F,R,t,box,scale=1.0,col=None,light='plain',nref=None,mat=None):
     if mat is not None and col is not None:   # skin/lip/eye detail (skin7.py) from rest-pose positions
         import skin7
         ip=lambda A: A[f[...,0]]*b0[...,None]+A[f[...,1]]*bu[...,0:1]+A[f[...,2]]*bu[...,1:2] if A.ndim==2 else A[f[...,0]]*b0+A[f[...,1]]*bu[...,0]+A[f[...,2]]*bu[...,1]
-        Pr=ip(mat['rest']); mats={k:ip(mat[k]) for k in ('skin','lip','freck','eye','rosy')}
+        Pr=ip(mat['rest']); mats={k:ip(mat[k]) for k in ('skin','lip','freck','eye','rosy','hair','lipsd','lipz','skinc','eyu','eyl','eyt','eya') if k in mat}; mats['crown']=mat.get('crown'); mats['lipcol']=mat.get('lipcol')
         cc=-R.T@t; Pw=ip(V); Vd=cc[None,None]-Pw; Vd/=np.linalg.norm(Vd,axis=-1,keepdims=True)+1e-9
         Lw=R.T@L1; Lw=Lw/np.linalg.norm(Lw)
         Lw=(Lw*0.6+Vd*0.4); Lw/=np.linalg.norm(Lw,axis=-1,keepdims=True)
