@@ -137,8 +137,8 @@ def build(B):
         bm = bmesh.new()
         for sx in (1, -1):
             for k in range(5):
-                uu = 1.25 + k * 0.06; q = C.on_side(uu, 0.68, -0.03)
-                if q: box(bm, V(uu, sx * q[1], 0.68), (0.03, 0.006, 0.13), 0)
+                uu = 1.32 + k * 0.05; q = C.on_side(uu, 0.725, 0.0)          # stands on the bay floor
+                if q: box(bm, V(uu, sx * (q[1] + 0.008), 0.725), (0.02, 0.012, 0.085), 0)
         obj('louvres', bm, ['paint_gloss'])
     else:
         # raised hood scoop near the front of the power dome
@@ -156,5 +156,5 @@ def build(B):
     cm.handle_flush(C, 2.78, 0.875)
     cm.panel_seams(C, hood=(0.3, 1.5, 0.66), deck=(4.34, 4.74, 0.6))
     cm.wipers(C, 1.62)
-    cm.fuel_door(C, 3.9, 0.87, 0.07, -1)
+    # no fuel door: a flat disc cannot sit flush on the curved rear hip (Edgar 2026-11-29 circled it)
     cm.side_markers(C, 0.42, 4.58, 0.56)

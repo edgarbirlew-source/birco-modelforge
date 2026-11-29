@@ -97,7 +97,7 @@ def glass_level(u, ay, z, K):
     # the windows ran into one sheet and the A and C pillars turned to glass, showing the cabin through the corners)
     pw = K.get('pillar_w', 0.06)
     rlim = W['rw_hw'][0] + (W['rw_hw'][1] - W['rw_hw'][0]) * t
-    keep = np.maximum(np.where(u < W['ws_u'][1] + 0.12, lim + pw - ay, -1.0), np.where(u > W['rw_u'][0] - 0.12, rlim + pw - ay, -1.0))
+    keep = np.maximum(np.where(u < W['ws_u'][1] + 0.12, lim + pw - ay, -1.0), np.where(u > W['rw_u'][0] - 0.12, rlim + K.get('pillar_w_rear', 0.12) - ay, -1.0))
     for p in W['side']:
         g = np.minimum(g, np.where(ay > K.get('side_glass_ay', 0.35), np.maximum(poly2d(u, z, p), keep), 1.0))
     return g
