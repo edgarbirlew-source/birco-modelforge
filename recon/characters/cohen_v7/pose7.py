@@ -8,6 +8,19 @@ from scipy.spatial import cKDTree
 nS=int(G['nS']); lp=np.array(G['loops'][3],int)+nS; Vm=Vm.copy()
 _d,_i=cKDTree(Vm[lp]).query(Vm[lp],k=2); _m=(Vm[lp]+Vm[lp[_i[:,1]]])/2; _sealD=_m-Vm[lp]; Vm[lp]=_m
 eyeV=G['eyeV']; eyeF=G['eyeF']; col0=np.load(O+'head_col.npy')
+# upper-lip vermilion (Edgar 01:04Z "tucking his top lip"): the red of the upper lip was painted too thin and sat flat.
+# Region between the outer and inner upper-lip contours in canonical UV space; pout it forward and paint it lip-pink.
+from matplotlib.path import Path as _Path
+_cn=np.load(O+'canon.npz'); _UV=G['UVs']
+_OUT=[61,185,40,39,37,0,267,269,270,409,291]; _INN=[308,415,310,311,312,13,82,81,80,191,78]
+_poly=_Path(np.r_[_cn['UV'][_OUT],_cn['UV'][_INN]])
+_inU=_poly.contains_points(_UV)
+_fi=np.arange(nS,nS+len(_UV))
+# soft weight: distance (in UV) inside the polygon edge, 0 at the outer contour -> 1 in the middle
+_ed=np.r_[_cn['UV'][_OUT],_cn['UV'][_INN]]; 
+_dE=np.min(np.linalg.norm(_UV[:,None]-_ed[None],axis=2),1)
+_wl=np.where(_inU,np.clip(_dE/0.009,0,1)**1.5,0.0)
+UPLIP_W=np.zeros(len(Vm)); UPLIP_W[_fi]=_wl
 tag=M['tag']
 _nt=int((tag==2).sum()); _u=np.linspace(-1,1,_nt); _v=np.zeros(_nt)
 _tc=np.array([0.74,0.70,0.63])[None]*(1-0.55*np.abs(_u)**2)[:,None]*(1-0.18*_v)[:,None]
@@ -94,6 +107,19 @@ Vm[:nA]+=_L[:,None]*G['ya'][None]
 _c=COL[:nA].copy()
 for _ in range(12): _c=np.where(_band[:,None]>0,(_A@_c)/_deg[:,None],_c)
 COL[:nA]=_c*_band[:,None]+COL[:nA]*(1-_band[:,None])
+# lower-lip vermilion colour is right in the paint; give the upper lip the same tone, and pout it slightly
+_LOUT=[61,146,91,181,84,17,314,405,321,375,291]; _LINN=[308,324,318,402,317,14,87,178,88,95,78]
+_inL=_Path(np.r_[_cn['UV'][_LOUT],_cn['UV'][_LINN]]).contains_points(_UV)
+_lipc=np.median(COL[_fi[_inL]],0); print('lip colour',_lipc) if __name__=='__main__' else None
+UPLIP_POUT=float(__import__('os').environ.get('UPLIP_POUT','0.0007'))
+COL[:len(Vm)]=COL[:len(Vm)]*(1-0.75*UPLIP_W[:,None])+0.75*UPLIP_W[:,None]*_lipc[None]
+Vm[:nA]+=(UPLIP_W[:nA,None]*(G['fwd']*UPLIP_POUT+G['ya']*0.00015)[None])
+# smooth the paint along the upper-lip border (removes dark specks left from the old thin lip line)
+_lb=(UPLIP_W[:nA]>0).astype(float)
+for _ in range(3): _lb=np.maximum(_lb,(_A@_lb)/_deg)
+_c=COL[:nA].copy()
+for _ in range(6): _c=np.where(_lb[:,None]>0,(_A@_c)/_deg[:,None],_c)
+COL[:nA]=_c
 _fz=np.arange(nS,nS+int(G['nface']))
 _near=[_fz[np.linalg.norm(Vm[_fz]-EY[e,:3],axis=1)<EY[e,3]+0.008] for e in range(2)]
 def _rotm(axis,deg):
