@@ -91,7 +91,7 @@ async function loadGltf(url) {
 }
 
 async function showVersion(animal, ver, why = '') {
-  sel = animal; markSel();
+  sel = animal; markSel(); window.__mfAnimSw?.refresh();
   $('aname').textContent = animal.name;
   const st = animal.status;
   $('aline').innerHTML = `${esc(animal.species || '')}${animal.species ? ' · ' : ''}${esc(groupLabel(animal.group))} · ${esc(RIGS[animal.rig] || animal.rig || '')} · <span class="${st.cls}">${esc(st.label)}</span>` +
@@ -423,6 +423,7 @@ function renderList() {
   $('list').innerHTML = html || '<span class="note">No animal matches. Clear the search or the filters.</span>';
   markSel();
   for (const k of ['fgroup', 'fstatus', 'frig', 'fsort']) store.set(k, $(k).value);
+  try { sessionStorage.setItem('mf.animals.q', $('q').value); } catch {}
 }
 function markSel() { document.querySelectorAll('#list .item').forEach(e => e.classList.toggle('sel', e.dataset.id === sel?.id)); }
 $('list').onclick = e => { const id = e.target.closest('.item')?.dataset.id; const a = CAT.animals.find(x => x.id === id); if (!a) return; showVersion(a, a.model);
@@ -442,10 +443,23 @@ async function start() {
   $('frig').innerHTML = '<option value="">All body types</option>' + rigs.map(r => `<option value="${esc(r)}">${esc(RIGS[r] || r)}</option>`).join('');
   for (const k of ['fgroup', 'fstatus', 'frig', 'fsort']) { const v = store.get(k, ''); if (v && [...$(k).options].some(o => o.value === v)) $(k).value = v; }
   $('srcnote').textContent = CAT.source === 'registry' ? 'List from the animal registry.' : 'List from the animal work order; built animals come from the ModelForge library.';
+  try { $('q').value = sessionStorage.getItem('mf.animals.q') || ''; } catch {}
   renderList();
+  mountSwitcher();
   const p = new URLSearchParams(location.search), want = CAT.animals.find(a => a.id === p.get('a')) || CAT.animals.find(a => a.versions.some(v => v.id === p.get('m')));
   const first = want || CAT.animals.find(a => a.model && a.status.id === 'approved') || CAT.animals.find(a => a.model);
   if (first) { const v = first.versions.find(x => x.id === (p.get('v') || p.get('m'))) || first.model; showVersion(first, v); }
   window.__mfAnimalsReady = true;
+  document.querySelector('#list .item.sel')?.scrollIntoView({ block: 'nearest' }); // back from the Workbench: the list opens at the animal
+}
+// Previous / Next and a searchable pick list over the viewer (Edgar 2026-11-29): built animals, group by group,
+// so going from the lion to the tiger is one tap. Recent is shared with the Models page and the Workbench.
+function mountSwitcher() {
+  if (!window.mfSwitcher || window.__mfAnimSw) return;
+  const built = () => CAT.groups.flatMap(g => CAT.animals.filter(a => a.group === g.id && a.model)).concat(CAT.animals.filter(a => a.model && !CAT.groups.some(g => g.id === a.group)));
+  window.__mfAnimSw = window.mfSwitcher({ mount: $('view'), key: 'animals', noun: 'animal', across: true,
+    items: () => built().map(a => ({ v: 'lib:' + a.model.id, title: a.name, group: groupLabel(a.group) || 'Other', thumb: a.model.thumb || null, sub: (a.species ? a.species + ' · ' : '') + a.status.label })),
+    current: () => sel?.model ? 'lib:' + sel.model.id : '',
+    pick: v => { const a = CAT.animals.find(x => x.model && 'lib:' + x.model.id === v); if (a) showVersion(a, a.model); } });
 }
 start().catch(e => { $('count').innerHTML = `<span class="bad">Could not load the animals: ${esc(e.message)}. Reload to try again.</span>`; });

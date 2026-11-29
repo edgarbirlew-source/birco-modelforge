@@ -51,6 +51,8 @@ textarea{min-height:60px}
 .cats button{min-height:44px;white-space:normal;text-align:left;margin:0}
 .cats button small{opacity:.8;margin-left:4px}
 .arch{display:block;margin-top:10px;font-size:13px;color:var(--mute)}
+.mfsw-bar{scroll-margin-top:calc(var(--mf-shell-h,56px) + 8px)}
+#animal-lib{display:block;margin:0 0 10px;padding:10px 12px;border:1px solid var(--accent);border-radius:6px;font-weight:600;color:var(--accent);text-decoration:none;min-height:44px}
 details.mfdet{border:1px solid var(--line);border-radius:6px;margin:4px 0 6px;background:var(--bg)}
 details.mfdet>summary{cursor:pointer;padding:10px 12px;min-height:44px;font-weight:600;list-style-position:inside}
 details.mfdet>summary small{font-weight:400;color:var(--mute);margin-left:6px}
@@ -73,7 +75,7 @@ details.mfdet .mfdet-body{padding:0 12px 10px;max-height:50vh;overflow:auto}
   <div id="details"></div>
 </div>
 
-<div class="card"><h2 id="libh">Library</h2><p class="note bad" id="candidate-error" role="status" hidden></p><div class="cats" id="cats" role="tablist" aria-label="Categories"></div><div class="list" id="lib"><span class="note">Loading…</span></div><a class="arch" id="archlink" href="?view=archive">Archive: old, rejected, unfinished and deleted models</a></div>
+<div class="card"><h2 id="libh">Library</h2><p class="note bad" id="candidate-error" role="status" hidden></p><div class="cats" id="cats" role="tablist" aria-label="Categories"></div><a id="animal-lib" href="/animals/" hidden>Open the full Animal library: every animal, built and planned, with moves, faces and fix requests ›</a><div class="list" id="lib"><span class="note">Loading…</span></div><a class="arch" id="archlink" href="?view=archive">Archive: old, rejected, unfinished and deleted models</a></div>
 <div class="card" id="delcard" hidden><h2>Deleted models</h2><p class="sub">Models you deleted. Nothing was erased: tap one to look at it, then Restore puts it back on the Models list and in the Workbench.</p><div class="list" id="dellist"></div></div>
 
 <div class="card" id="madecard"><h2>Your builds</h2><div class="list" id="made"><span class="note">Loading…</span></div></div>
@@ -95,7 +97,7 @@ details.mfdet .mfdet-body{padding:0 12px 10px;max-height:50vh;overflow:auto}
   setTimeout(function () { if (!window.__mfModelsReady) rep('the page script did not finish in 20 s (last step: ' + (window.__mfStep || 'not started') + ')'); }, 20000);
 })();</script>
 <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
-<link rel="stylesheet" href="/mf-corrections.css"><script src="/mf-corrections.js"></script><script src="/mf-remove.js?v=20261128"></script>
+<link rel="stylesheet" href="/mf-corrections.css"><script src="/mf-corrections.js"></script><script src="/mf-remove.js?v=20261128"></script><script src="/mf-switcher.js?v=20261129"></script>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -238,6 +240,7 @@ async function show(item) {
     window.mfSetAssetNavigation?.(original.glb ? original.key : '');
   }
   sel = item; document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === (item.kit?.key || item.key)));
+  sw?.refresh();
   $('badge').textContent = item.title; renderDetails(item);
   if(item.previewBase){
     const back=document.createElement('button');back.type='button';back.textContent='Show before';back.onclick=()=>show(item.previewBase);
@@ -376,7 +379,7 @@ function bindList(el, items) {
     if (decision) { if (sel !== it) show(it); decide(it, decision); return; }
     if (event.target.closest('[data-del]')) { deleteItem(it); return; }
     show(it);
-    if (it.members || event.target.closest('[data-preview]')) $('view').scrollIntoView({ block: 'center' });
+    toViewer();
   };
 }
 const STATUS = { queued: ['Waiting for the builder', 'warn'], building: ['Building', 'warn'], starting: ['Starting', 'warn'], processing: ['Making the model', 'warn'], succeeded: ['Ready', 'ok'], failed: ['Failed, not usable', 'bad'], canceled: ['Canceled', 'bad'] };
@@ -403,8 +406,10 @@ function renderCats() {
   bindList($('lib'), list);
   if (!ARCHIVE) { const jobs = JOBS.filter(x => catOf(x) === curCat); $('made').innerHTML = jobs.length ? jobs.map(itemHtml).join('') : `<span class="note">${JOBS.length ? 'Nothing made in this category yet.' : 'Nothing yet. Build one on the Uploads screen.'}</span>`; bindList($('made'), jobs); }
   if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === (sel.kit?.key || sel.key)));
+  $('animal-lib').hidden = ARCHIVE || curCat !== 'creatures';
+  sw?.refresh();
 }
-$('cats').onclick = e => { const c = e.target.closest('button')?.dataset.c; if (!c) return; curCat = c; renderCats(); };
+$('cats').onclick = e => { const c = e.target.closest('button')?.dataset.c; if (!c) return; curCat = c; try { sessionStorage.setItem(CAT_KEY, c); } catch {} renderCats(); };
 async function loadLib() {
   const d = await getJSON('library.json'); CATS = Array.isArray(d.categories) && d.categories.length ? d.categories : DEFAULT_CATS;
   if (!CATS.some(c => c.id === 'people')) CATS.splice(Math.max(1, CATS.findIndex(c => c.id === 'characters') + 1), 0, { id: 'people', label: 'People' });
@@ -436,8 +441,32 @@ async function loadLib() {
   }
   const want = new URLSearchParams(location.search).get('m'), first = !ARCHIVE && want?.startsWith('job-') ? null : (kitAssets.get(want) || LIB.find(x => x.key === want) || LIB.find(x => !x.members) || LIB[0]);
   if (first) curCat = catOf(first);
-  renderCats(); if (first) show(first);
+  if (!want) { try { const c = sessionStorage.getItem(CAT_KEY); if (c && CATS.some(x => x.id === c)) curCat = c; } catch {} }
+  renderCats(); if (first && (want || catOf(first) === curCat)) show(first);
+  else if (!want) { const f = LIB.find(x => catOf(x) === curCat); if (f) show(f); }
+  restoreScroll();
 }
+// ---------- switching models without scrolling (Edgar 2026-11-29) ----------
+// One bar over the view: Previous / Next through the category, and the name opens every model with search and Recent.
+// The Workbench has the same bar and shares Recent, so a model opened in one is one tap away in the other.
+const CAT_KEY = 'mf.models.cat' + (ARCHIVE ? '.archive' : '');
+const swV = it => ARCHIVE ? 'arch:' + it.key : it.candidate || it.key.startsWith('job-') ? it.key : 'lib:' + it.key;
+const swAll = () => (ARCHIVE ? [...DELETED.filter(x => x.glb), ...LIB] : [...LIB, ...JOBS.filter(x => x.glb)]);
+const catLabel = id => CATS.find(c => c.id === id)?.label || 'Other';
+const sw = window.mfSwitcher ? window.mfSwitcher({ mount: $('view'), key: ARCHIVE ? 'models-archive' : 'models',
+  items: () => { const order = id => { const i = CATS.findIndex(c => c.id === id); return i < 0 ? 99 : i; };
+    return swAll().map((it, i) => ({ it, i })).sort((a, b) => order(catOf(a.it)) - order(catOf(b.it)) || a.i - b.i)
+      .map(({ it }) => ({ v: swV(it), title: it.title, group: it.deleted ? 'Deleted' : catLabel(catOf(it)), thumb: it.thumb || null, sub: (it.deleted ? 'Deleted · ' : catLabel(catOf(it)) + ' · ') + (it.tag || '') })); },
+  current: () => sel ? swV(sel.previewBase || sel.kit || sel) : '',
+  pick: v => { const it = swAll().find(x => swV(x) === v); if (!it) return; if (!it.deleted && catOf(it) !== curCat) { curCat = catOf(it); renderCats(); } show(it); },
+  extra: g => !ARCHIVE && (!g || g === catLabel('creatures')) ? '<a class="mfsw-extra" href="/animals/">Open the full Animal library (built and planned animals) ›</a>' : '' }) : null;
+function toViewer() { const b = sw?.bar || $('view'), r = b.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * 0.5) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+// coming back from the Workbench (Back, or the Models tab): the list opens where it was, same category and model
+const SCROLL_KEY = 'mf.models.scroll' + (ARCHIVE ? '.archive' : '');
+addEventListener('pagehide', () => { try { sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ y: scrollY, m: sel ? (sel.previewBase || sel).key : '' })); } catch {} });
+function restoreScroll() { try { const s = JSON.parse(sessionStorage.getItem(SCROLL_KEY) || 'null'); const want = new URLSearchParams(location.search).get('m');
+  if (s && s.y > 0 && (!want || want === s.m)) requestAnimationFrame(() => scrollTo(0, s.y)); } catch {} }
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 let pollT = null;
 async function loadJobs() {
   try {

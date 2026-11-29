@@ -207,7 +207,17 @@ try {
     for (const m of veh) { const r2 = await fetch(base + new URL(m.glb, 'http://x/models/').pathname, { headers: { cookie } }); ok(r2.ok && r2.headers.get('content-type') === 'model/gltf-binary', 'vehicle file served after sign-in: ' + m.glb); }
     // vehicle viewer (old GT40 page): no own tab, lists every library vehicle, paint colour and shine, colour/clay/wireframe
     const tabs2 = (await loadScript('public/mf-shell.js')).__mfShellModel.TABS;
-    ok(!tabs2.some(t => /gt40/i.test(t.href + t.label)) && tabs2.length === 6 && tabs2.some(t => t.href === '/animals/'), 'bottom bar: no GT40 tab (Models, Animals, Workbench, Uploads, Sounds, Status)');
+    ok(!tabs2.some(t => /gt40/i.test(t.href + t.label)) && tabs2.length === 5 && !tabs2.some(t => t.href === '/animals/'), 'bottom bar: no GT40 tab and no Animals tab (Models, Workbench, Uploads, Sounds, Status)');
+    { const sm = (await loadScript('public/mf-shell.js')).__mfShellModel; ok(sm.activeHref('/animals/') === '/models/', 'Animal library page counts as Models in the bar');
+      const mp = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(mp.includes('id="animal-lib"') && mp.includes('href="/animals/"'), 'Models page links the Animal library (Animals tab removed)'); }
+    // model switcher (Edgar 2026-11-29): Previous / Next in the same category, search, on Models, Animals and Workbench
+    { const sw = (await loadScript('public/mf-switcher.js')).mfSwitcher;
+      const L = [{ v: 'a', title: 'Lion', group: 'Animals' }, { v: 'b', title: 'Tiger', group: 'Animals' }, { v: 'c', title: 'Zebra', group: 'Animals' }, { v: 'm', title: 'Boss 429 Mustang', group: 'Vehicles' }, { v: 'l', title: 'Italian V8 Berlinetta', group: 'Vehicles', sub: 'Lamborghini' }];
+      ok(sw.neighbour(L, 'a', 1).v === 'b' && sw.neighbour(L, 'c', 1).v === 'a' && sw.neighbour(L, 'a', -1).v === 'c' && sw.neighbour(L, 'm', 1).v === 'l' && sw.neighbour(L, 'c', 1, true).v === 'm', 'switcher: Next and Previous stay in the category and wrap round');
+      ok(sw.matches(L[3], 'mustang') && sw.matches(L[4], 'lamborghini') && sw.matches(L[1], 'tig') && !sw.matches(L[0], 'zebra'), 'switcher: search finds by name, category or note');
+      for (const u of ['/models/', '/animals/']) { const h = await (await fetch(base + u, { headers: { cookie } })).text(); ok(h.includes('/mf-switcher.js'), u + ' loads the model switcher'); }
+      // the Workbench has its own switcher with the microphone (mf-voice.js, PR #511), so it does not load a second one
+      const wbs = await (await fetch(base + '/workbench/', { headers: { cookie } })).text(); ok(wbs.includes('/mf-voice.js') && !wbs.includes('/mf-switcher.js'), 'Workbench has one model switcher (the voice bar)'); }
     const vh = await (await fetch(base + '/workbench/gt40.html', { headers: { cookie } })).text();
     ok(['<h1>Vehicle viewer</h1>', 'id="M_col"', 'id="M_clay"', 'id="M_wire"', 'id="pcol"', 'id="pgloss"', 'data-fin="matte"', 'id="porig"', 'id="B_lights"', 'id="B_brake"', 'id="B_turn"', 'id="B_night"', 'setMeshoptDecoder(MeshoptDecoder)', 'mf-mobile.js', 'function tpCanvas', 'userData.paintHue'].every(x => vh.includes(x)), 'vehicle viewer: paint colour, shine, colour/clay/wireframe, lamps, phone controls');
     { const src = vh.slice(vh.indexOf('const sel=document.getElementById'), vh.indexOf('const LAMP='));

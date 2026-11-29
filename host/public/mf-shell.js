@@ -7,9 +7,10 @@
 // copied in (MF-D3). Colors come from CSS variables with the spec values as fallbacks.
 (function () {
   if (window.__mfShell) return; window.__mfShell = true;
+  // No Animals tab (Edgar 2026-11-29: it repeated the Models list). The Animal library opens from Models > Animals and
+  // creatures, and from the switcher; its page counts as Models in the bar.
   var TABS = [
     { href: '/models/', label: 'Models', icon: '◆' },
-    { href: '/animals/', label: 'Animals', icon: '❋' },
     { href: '/workbench/', label: 'Workbench', icon: '▦' },
     { href: '/uploads/', label: 'Uploads', icon: '⇧' },
     { href: '/sounds/', label: 'Sounds', icon: '♪' },
@@ -84,6 +85,7 @@
       if (hit) best = t.href;
     });
     if (!best) TABS.forEach(function (t) { if (!best && t.href.slice(-1) === '/' && path.indexOf(t.href) === 0) best = t.href; }); // the vehicle viewer (/workbench/gt40.html) sits under Workbench
+    if (!best && path.indexOf('/animals/') === 0) best = '/models/';
     return best;
   }
   // BIRCO-APPLINK-HUB v1: opened from PontiMax Assistant IQ (?from=pmiq) -> small text link back to the hub.
