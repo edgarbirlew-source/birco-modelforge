@@ -17,6 +17,16 @@ pick = ([a[8:] for a in A if a.startswith('--views=')] or ['front34,side,rear34,
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=GLB)
 sc = bpy.context.scene
+_pa = [a[8:] for a in A if a.startswith('--paint=')]
+if _pa:                                # repaint the body colour for colour-option sheets (linear RGB, as in the glTF)
+    for m in bpy.data.materials:
+        if m.use_nodes and m.name.startswith('paint_body') and m.node_tree.nodes.get('Principled BSDF'):
+            col = [float(v) for v in _pa[0].split(',')] + [1.0]
+            m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = col
+            for n in m.node_tree.nodes:                 # glTF import: base colour factor x vertex colour in a MIX node
+                if n.type == 'MIX':
+                    for i_ in n.inputs:
+                        if i_.type == 'RGBA' and not i_.is_linked: i_.default_value = col
 for m in bpy.data.materials:          # multiply baked AO (vertex colour) into base colour
     if not m.use_nodes: continue
     nt = m.node_tree; b = nt.nodes.get('Principled BSDF')
