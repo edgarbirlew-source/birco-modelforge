@@ -102,33 +102,46 @@ COL=np.r_[COL[:len(COL)-len(G['eyeV'])],np.zeros((len(eyeV),3)),np.concatenate(_
 # hair layer (hair7.py): separate shell mesh after the liner; the head under it is painted as scalp
 # ears (Edgar 05:02Z "ears are way off"): in his front photo the ears stand out from the head (top at eye level, lobe at the nose base);
 # the scan ears lie flat. Flare each ear out from its root, rim most; and keep the hair layer off them (see HAIR below).
-EAR_FLARE=float(__import__('os').environ.get('EAR_FLARE','0.008'))
+EAR_FLARE=float(__import__('os').environ.get('EAR_FLARE','0.004'))
 def _ears():
     V=Vm[:nA]; c=(Vm[nS+234]+Vm[nS+454])/2; x=(V-c)@G['xa']; y=(V-c)@G['ya']; z=(V-c)@G['fwd']
     w=np.exp(-(((y+0.016)/0.026)**2+((z+0.022)/0.016)**2))*np.clip((np.abs(x)-0.058)/0.02,0,1)
     w=np.where(w>0.03,w,0.0); return w,np.sign(x)
 EAR_W,_ES=_ears()
 Vm[:nA]+=(EAR_W*_ES*EAR_FLARE)[:,None]*G['xa'][None]-(EAR_W*0.002)[:,None]*G['fwd'][None]
+# free earlobes (Edgar 05:32Z "ear lobes too connected"): a small hollow where the lobe meets the cheek, shaded, and the lobe itself
+# eased out from the head so its lower edge shows as a separate edge
+def _lobes():
+    V=Vm[:nA]; c=(Vm[nS+234]+Vm[nS+454])/2; x=(V-c)@G['xa']; y=(V-c)@G['ya']; z=(V-c)@G['fwd']
+    side=np.clip((np.abs(x)-0.045)/0.01,0,1)
+    notch=np.exp(-(((y+0.040)/0.006)**2+((z+0.010)/0.007)**2))*side*(EAR_W<0.2)
+    lobe=EAR_W*np.clip((-0.026-y)/0.01,0,1)
+    return notch,lobe,np.sign(x)
+_NOTCH,_LOBE,_SX=_lobes()
+Vm[:nA]+=(-_NOTCH*0.0025+_LOBE*0.0020)[:,None]*(_SX[:,None]*G['xa'][None])
 HAIR=None
 if not __import__('os').environ.get('NO_HAIR') and __import__('os').path.exists(O+'hair7.npz'):
     HAIR=dict(np.load(O+'hair7.npz')); _h0=len(Vm)+len(eyeV)+len(linV); HAIR['tip']=HAIR['tip']*np.clip(HAIR['dring']/10,0,1)   # edges stay attached
-    # trim the sides (Edgar 04:54Z "too poofy"): the scan's hair volume bulges out past the temples; pull the hair-covered sides
-    # in toward the skull (sideways), most at the widest point, none on the crown, face or ears, smoothly blended
-    HAIR_TRIM=float(__import__('os').environ.get('HAIR_TRIM','0.017'))
+    # head shape under and with the hair (Edgar 04:54Z "too poofy", 05:32Z "hair messed up on the sides, ears tucked in more,
+    # top of head too high"): one smooth envelope instead of separate trims (those left ledges). Everything outside the face front
+    # (skull, hair shell, ears) is pulled in sideways to a target half-width W(y), and the crown is lowered a little. The field is
+    # smoothed over the mesh so there is no step anywhere; the ears ride with the head side, so they sit closer.
+    HAIR_TRIM=float(__import__('os').environ.get('HAIR_TRIM','1'))
+    _V=Vm[:nA]; _c=(Vm[nS+234]+Vm[nS+454])/2; _x=(_V-_c)@G['xa']; _y=(_V-_c)@G['ya']; _z=(_V-_c)@G['fwd']
+    _Ft=G['F'][(G['F']<nA).all(1)]; _Ia=np.r_[_Ft[:,0],_Ft[:,1],_Ft[:,2],_Ft[:,1],_Ft[:,2],_Ft[:,0]]; _Ib=np.r_[_Ft[:,1],_Ft[:,2],_Ft[:,0],_Ft[:,0],_Ft[:,1],_Ft[:,2]]
+    import scipy.sparse as _sp2; _Ad=_sp2.csr_matrix((np.ones(len(_Ia)),(_Ia,_Ib)),shape=(nA,nA)); _Ad.data[:]=1; _dg=np.asarray(_Ad.sum(1)).ravel()+1e-9
     if HAIR_TRIM>0:
-        _V=Vm[:nA]; _c=(Vm[nS+234]+Vm[nS+454])/2; _x=(_V-_c)@G['xa']; _y=(_V-_c)@G['ya']; _z=(_V-_c)@G['fwd']
-        _hw=np.abs(_x).max()
-        _side=np.clip((np.abs(_x)-0.040)/0.025,0,1)**1.3
-        _ht=np.clip((_y+0.025)/0.015,0,1)*np.clip((0.085-_y)/0.03,0,1)      # from ear-top height up, fading before the crown
-        _tw=HAIR['H'].astype(float)*_side*_ht
-        _Ft=G['F'][(G['F']<nA).all(1)]; _Ia=np.r_[_Ft[:,0],_Ft[:,1],_Ft[:,2],_Ft[:,1],_Ft[:,2],_Ft[:,0]]; _Ib=np.r_[_Ft[:,1],_Ft[:,2],_Ft[:,0],_Ft[:,0],_Ft[:,1],_Ft[:,2]]
-        import scipy.sparse as _sp2; _Ad=_sp2.csr_matrix((np.ones(len(_Ia)),(_Ia,_Ib)),shape=(nA,nA)); _Ad.data[:]=1; _dg=np.asarray(_Ad.sum(1)).ravel()+1e-9
-        for _ in range(20): _tw=(_Ad@_tw)/_dg
-        _dr=np.zeros(nA); _dr[HAIR['idx']]=HAIR['dring']
-        _tw*=HAIR['H']*np.clip((_dr-3)/10,0,1)   # keep the hairline edge where it is (no gap to the face or ears)
-        Vm[:nA]-=(np.sign(_x)*_tw*HAIR_TRIM)[:,None]*G['xa'][None]
-        HAIR['V']=HAIR['V']-(np.sign(_x[HAIR['idx']])*_tw[HAIR['idx']]*HAIR_TRIM)[:,None]*G['xa'][None]
-        HAIR['V']-=(np.sign(_x[HAIR['idx']])*_tw[HAIR['idx']]*0.0012)[:,None]*G['xa'][None]   # and a thinner shell there
+        W=0.077+0.003*np.clip((_y+0.01)/0.03,0,1)                         # ear level -> temple (with hair)
+        _top=np.clip((_y-0.045)/0.06,0,1); W=W*np.sqrt(np.clip(1-_top**2*0.55,0.05,1))   # round over toward the crown
+        _keep=np.clip((_z-0.0)/0.012,0,1)*(1-np.clip((_y-0.05)/0.02,0,1))    # face front (below the hair) stays
+        _low=np.clip((_y+0.045)/0.02,0,1)                                    # nothing below the earlobes (jaw/neck)
+        ex=np.clip(np.abs(_x)-W,0,None)*(1-_keep)*_low
+        for _ in range(35): ex=(_Ad@ex)/_dg
+        ex*=HAIR_TRIM
+        dy=0.006*np.clip((_y-0.045)/0.04,0,1)**1.5*HAIR_TRIM                 # lower the crown ~6 mm
+        for _ in range(10): dy=(_Ad@dy)/_dg
+        D=-(np.sign(_x)*ex)[:,None]*G['xa'][None]-dy[:,None]*G['ya'][None]
+        Vm[:nA]+=D; HAIR['V']=HAIR['V']+D[HAIR['idx']]
     # stringier fringe (Edgar 05:02Z): cut the front edge into strand tips of uneven length (skin shows between them) and stripe the colour
     _hc=(Vm[nS+234]+Vm[nS+454])/2; _hx=(HAIR['V']-_hc)@G['xa']; _hz=(HAIR['V']-_hc)@G['fwd']
     _front=np.clip((_hz+0.01)/0.02,0,1)
@@ -139,16 +152,8 @@ if not __import__('os').environ.get('NO_HAIR') and __import__('os').path.exists(
     _str=0.5+0.5*np.sin(2*np.pi*_hx/0.0022+2.0*np.sin(2*np.pi*_hx/0.009))
     _fw2=_front*np.clip(1-HAIR['dring']/18,0,1)
     HAIR['col']=HAIR['col']*(1-_fw2*(0.10-0.20*_str))[:,None]
-    _ez=EAR_W[HAIR['idx']]>0.15; HAIR['F']=HAIR['F'][~_ez[HAIR['F']].any(1)]   # no hair over the ears
+    _ez=EAR_W[HAIR['idx']]>0.30; HAIR['F']=HAIR['F'][~_ez[HAIR['F']].any(1)]   # no hair over the ears
     HAIR['wsc']=HAIR['wsc']*(EAR_W<0.15)
-    # the scan's hair volume bulges out above and behind the ears and hides their tops from the front: cap the head width there
-    if HAIR_TRIM>0:
-        _V=Vm[:nA]; _x=(_V-_c)@G['xa']; _y=(_V-_c)@G['ya']; _z=(_V-_c)@G['fwd']
-        _zone=np.clip((_y+0.012)/0.01,0,1)*np.clip((0.05-_y)/0.02,0,1)*np.clip((_z+0.075)/0.02,0,1)*np.clip((0.0-_z)/0.015,0,1)*(EAR_W<0.15)
-        _cap=0.072; _ex=np.clip(np.abs(_x)-_cap,0,None)*_zone
-        for _ in range(8): _ex=(_Ad@_ex)/_dg
-        Vm[:nA]-=(np.sign(_x)*_ex)[:,None]*G['xa'][None]
-        HAIR['V']=HAIR['V']-(np.sign(_x[HAIR['idx']])*_ex[HAIR['idx']])[:,None]*G['xa'][None]
     F=np.r_[F,HAIR['F']+_h0]; COL=np.r_[COL,HAIR['col']]; HAIR['off']=HAIR['V']-Vm[HAIR['idx']]
 # ---- eye definition (Edgar 02:22Z): lash lines on the lid margins, a lid crease, socket depth, all as distance fields so the shader draws them crisp per pixel ----
 _EUP=[[133,173,157,158,159,160,161,246,33],[362,398,384,385,386,387,388,466,263]]   # inner corner -> outer corner
@@ -350,6 +355,7 @@ def _folds():
 _FD,_FH,_FN,_FS=_folds()
 COL[:nA]*=(1-_FD)[:,None]*np.array([1.0,0.985,0.985])[None]+0.0
 COL[:nA]=COL[:nA]*(1+_FH[:,None])
+COL[:nA]*=(1-0.28*_NOTCH)[:,None]   # shadow behind/under the free lobe
 _nrm=_tm.Trimesh(Vm[:nA],G['F'][(G['F']<nA).all(1)],process=False).vertex_normals
 Vm[:nA]-=_nrm*_FN[:,None]
 _FOLD=np.maximum(_FOLD,_FS/0.20)
