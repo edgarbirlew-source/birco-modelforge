@@ -39,3 +39,24 @@ test('sign-in: only the release-review workflow with its own audience', async ()
   assert.equal(await verifyActionsToken(tok({ ...good, job_workflow_ref: good.job_workflow_ref.replace('release-review', 'app-issues') }), opt), null);
   assert.equal(await verifyActionsToken(tok(good), { getKeys, now }), null, 'the issues default does not accept it');
 });
+
+test('Gemini: a retired model (404) moves to the newest pro/flash model the key can call; errors carry the reason', async () => {
+  const http = await import('node:http');
+  const calls = [];
+  const srv = http.createServer((req, res) => {
+    calls.push(req.method + ' ' + req.url.split('?')[0]);
+    if (req.method === 'GET') { res.end(JSON.stringify({ models: [{ name: 'models/gemini-2.0-flash', supportedGenerationMethods: ['generateContent'] }, { name: 'models/gemini-3.0-pro', supportedGenerationMethods: ['generateContent'] }, { name: 'models/gemini-3.0-pro-tts', supportedGenerationMethods: ['generateContent'] }, { name: 'models/text-embedding-9', supportedGenerationMethods: ['embedContent'] }] })); return; }
+    if (req.url.includes('gemini-3.0-pro:')) { res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"verdict":"ready","score":9,"looks_like":"a van","problems":[],"summary":"ok"}' }] } }] })); return; }
+    res.statusCode = 404; res.end(JSON.stringify({ error: { message: 'model not found' } }));
+  });
+  await new Promise(r => srv.listen(0, r));
+  const env = { ...process.env };
+  Object.assign(process.env, { GEMINI_API_KEY: 'k', MF_GEMINI_BASE_URL: 'http://127.0.0.1:' + srv.address().port, MF_GEMINI_MODEL: 'gemini-1.0-old' });
+  delete process.env.MF_REVIEW_GEMINI_MODEL;
+  try {
+    const { ASK } = await import('./release-review.mjs');
+    const r = await ASK.gemini('Model: van', [{ mime: 'image/png', data: PNG }]);
+    assert.equal(r.verdict, 'ready'); assert.equal(r.model, 'gemini-3.0-pro');
+    assert.deepEqual(calls.slice(0, 3), ['POST /v1beta/models/gemini-1.0-old:generateContent', 'GET /v1beta/models', 'POST /v1beta/models/gemini-3.0-pro:generateContent']);
+  } finally { process.env = env; srv.close(); }
+});
