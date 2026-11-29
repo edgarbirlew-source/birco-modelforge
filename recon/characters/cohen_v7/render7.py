@@ -1,0 +1,68 @@
+# Side-by-side test video: his clip (face crop) | new head front | new head three-quarter, driven by the tracked weights.
+import sys,json,os,subprocess,numpy as np,cv2; sys.path.insert(0,'/tmp/claude-0/cohen/src')
+from hr import *
+from pose7 import *
+WD=O+'clip/'; Wt=np.load(WD+'weights.npy'); seg=json.load(open(WD+'segments.json'))['segments_s']
+C=np.load(O+'paint_cams.npy',allow_pickle=True).item(); X=np.load(O+'face_final.npz')['X']
+from scipy.signal import savgol_filter
+from scipy.spatial.transform import Rotation as Rr
+PZ=np.load(WD+'pose.npz'); TK=np.load(WD+'track.npz'); bn=list(TK['names']); bs=TK['bs']; okp=PZ['ok'].astype(bool)
+eul=np.array([Rr.from_matrix(m[:3,:3]).as_euler('YXZ',degrees=True) if k else [np.nan]*3 for m,k in zip(PZ['M'],okp)])
+ix=np.arange(len(eul))
+for j in range(3): eul[:,j]=np.interp(ix,ix[okp],eul[okp,j])
+eul=eul-np.median(eul[okp],0); eul=np.stack([savgol_filter(eul[:,j],9,2) for j in range(3)],1)
+HEAD=np.c_[np.clip(eul[:,0]*0.8,-28,28),np.clip(eul[:,1]*0.8,-18,18),np.clip(eul[:,2]*0.8,-12,12)]
+def rb(k): return bs[:,bn.index(k)]
+gh=(rb('eyeLookOutLeft')-rb('eyeLookInLeft')+rb('eyeLookInRight')-rb('eyeLookOutRight'))/2
+gv=(rb('eyeLookUpLeft')+rb('eyeLookUpRight')-rb('eyeLookDownLeft')-rb('eyeLookDownRight'))/2
+okb=TK['ok'].astype(bool); gh=np.interp(ix,ix[okb],gh[okb]); gv=np.interp(ix,ix[okb],gv[okb])
+GAZE=np.c_[np.clip(savgol_filter((gh-np.median(gh))*32,5,1),-28,28),np.clip(savgol_filter((gv-np.median(gv))*24,5,1),-20,18)]
+BOOST={'browInnerUp':1.4,'browOuterUpLeft':1.4,'browOuterUpRight':1.4,'browDownLeft':1.3,'browDownRight':1.3,'eyeSquintLeft':1.5,'eyeSquintRight':1.5,
+       'mouthSmileLeft':1.25,'mouthSmileRight':1.25,'eyeWideLeft':1.3,'eyeWideRight':1.3,
+       # more mouth on speech (Edgar 00:03Z: mouth doesn't move enough)
+       'jawOpen':1.45,'mouthLowerDownLeft':2.0,'mouthLowerDownRight':2.0,'mouthUpperUpLeft':1.7,'mouthUpperUpRight':1.7,
+       'mouthFunnel':1.2,'mouthPucker':1.1,'mouthStretchLeft':1.6,'mouthStretchRight':1.6,'mouthRollLower':1.5,'mouthRollUpper':1.5,
+       'mouthPressLeft':1.5,'mouthPressRight':1.5,'mouthShrugLower':1.4,'mouthShrugUpper':1.4}
+REST_LID=0.2
+views=[]
+for k in (11,7):
+    R,t=C[k]; pc=X@R.T+t; uv=pc[:,:2]/pc[:,2:]*FFULL+[1500,2000]; c=uv[[1,10,152,234,454]].mean(0); s=np.ptp(uv[:,1])*1.15
+    box=(int(c[0]-s*0.5),int(c[1]-s*0.62),int(c[0]+s*0.5),int(c[1]+s*0.5)); views.append((R,t,box,360/(box[2]-box[0])))
+_R11,_t11=np.load(O+'paint_cams.npy',allow_pickle=True).item()[11]
+def mwidth(V):
+    pc=V[nS+np.array([61,291,234,454])]@_R11.T+_t11; uv=pc[:,:2]/pc[:,2:]
+    return np.linalg.norm(uv[0]-uv[1])/np.linalg.norm(uv[2]-uv[3])
+MWR=np.load(WD+'mw_ratio.npy'); _g=np.isfinite(MWR); _ix=np.arange(len(MWR)); MWR=savgol_filter(np.interp(_ix,_ix[_g],MWR[_g]),7,2); MW_BASE=np.nanpercentile(MWR,15); MW_REST=mwidth(posed({}))
+STRETCH_PER=mwidth(posed({'mouthStretchLeft':1,'mouthStretchRight':1}))-MW_REST
+WIDTH_GAIN=1.0; REST_WIDE=0.15   # rest mouth a touch wider (his front photos average 0.36 of face width, model 0.346)
+print('width base',MW_BASE,'rest',MW_REST,'stretch per',STRETCH_PER)
+os.makedirs(WD+'out',exist_ok=True); parts=[]
+for si,(nm,a,b) in enumerate(seg):
+    f0,f1=int(round(a*30)),int(round(b*30)); d=WD+'out/s%d/'%si; os.makedirs(d,exist_ok=True)
+    for j,fi in enumerate(range(f0,f1)):
+        w={k:float(Wt[fi,i]) for i,k in enumerate(names)}
+        bl=(w['eyeBlinkLeft']+w['eyeBlinkRight'])/2   # he blinks both eyes together: share the blink, keep a little of each side
+        w['eyeBlinkLeft']=0.8*bl+0.2*w['eyeBlinkLeft']; w['eyeBlinkRight']=0.8*bl+0.2*w['eyeBlinkRight']
+        for k_ in ('eyeBlinkLeft','eyeBlinkRight'): w[k_]=REST_LID+(1-REST_LID)*w[k_]   # relaxed upper lid rests over the top of the iris
+        for k_,b_ in BOOST.items():
+            if k_ in w: w[k_]=min(1.0,w[k_]*b_)
+        # mouth width: match how far his corners spread in the video (Edgar 00:21Z: mouth not wide enough corner to corner)
+        if np.isfinite(MWR[fi]):
+            need=(MWR[fi]-MW_BASE)*WIDTH_GAIN - (mwidth(posed(w))-MW_REST)
+            st=float(np.clip(need/STRETCH_PER,0,1)); w['mouthStretchLeft']=min(1,w['mouthStretchLeft']+st); w['mouthStretchRight']=min(1,w['mouthStretchRight']+st)
+        w['mouthStretchLeft']=max(w['mouthStretchLeft'],REST_WIDE); w['mouthStretchRight']=max(w['mouthStretchRight'],REST_WIDE)
+        sm=(w['mouthSmileLeft']+w['mouthSmileRight'])/2   # a real smile lifts the cheeks and narrows the eyes
+        w['eyeSquintLeft']=max(w['eyeSquintLeft'],0.6*sm); w['eyeSquintRight']=max(w['eyeSquintRight'],0.6*sm)
+        V=posed(w,gaze=tuple(GAZE[fi]),head=tuple(HEAD[fi])); tiles=[]
+        fr=cv2.imread(WD+'frames/%05d.jpg'%(fi+1))[30:820,0:720]; tiles.append(cv2.resize(fr,(360,400)))
+        for R,t,box,sc in views:
+            im,_=render(V,F,R,t,box,sc,col=COL); tiles.append(cv2.resize(im,(360,400)))
+        img=np.hstack(tiles); bar=np.full((40,1080,3),255,np.uint8)
+        cv2.putText(bar,'%s   (left: his video, middle/right: new head)'%nm,(10,28),cv2.FONT_HERSHEY_SIMPLEX,0.7,(20,20,20),2,cv2.LINE_AA)
+        cv2.imwrite(d+'%04d.jpg'%j,np.vstack([bar,img]))
+    out=WD+'out/seg%d.mp4'%si
+    subprocess.run(['ffmpeg','-loglevel','error','-y','-framerate','30','-i',d+'%04d.jpg','-ss',str(f0/30),'-t',str((f1-f0)/30),'-i','/tmp/claude-0/cohen/video/clip.mp4',
+                    '-map','0:v','-map','1:a','-c:v','libx264','-pix_fmt','yuv420p','-crf','20','-c:a','aac','-shortest',out],check=True)
+    parts.append(out); print('segment',nm,f1-f0,'frames done',flush=True)
+open(WD+'out/list.txt','w').write(''.join("file '%s'\n"%p for p in parts))
+subprocess.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i',WD+'out/list.txt','-c','copy',WD+'out/cohen_head_video_test_1.mp4'],check=True)

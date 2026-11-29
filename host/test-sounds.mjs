@@ -15,11 +15,12 @@ const ROOT = new URL('./public/', import.meta.url).pathname.replace(/\/$/, '');
 /* fake cross-plane V8: exhaust pulses at the firing rate (rpm / 60 * 4) with uneven strength (lope), some noise,
    idle 800 rpm for 9 s, a blip to ~2400 rpm at 9-10.2 s, idle again, a gust of wind (low rumble) at 13-14 s */
 function fakeV8(sr = 48000) {
+  let seed = 12345; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648; // seeded, so every run hears the same clip
   const T = 16, x = new Float32Array(T * sr); let ph = 0, k = 0, rumble = 0; const lump = [1, 0.6, 0.9, 0.7, 1, 0.5, 0.85, 0.65];
   const rpmAt = t => t >= 9 && t < 10.2 ? 800 + 1600 * Math.sin(Math.PI * (t - 9) / 1.2) : 800;
   for (let i = 0; i < x.length; i++) { const t = i / sr, f = rpmAt(t) / 60 * 4; ph += f / sr; if (ph >= 1) { ph -= 1; k = (k + 1) % 8; }
-    const a = ph * 6; x[i] = 0.3 * lump[k] * (rpmAt(t) > 900 ? 1.8 : 1) * a * Math.exp(1 - a) + 0.004 * (Math.random() * 2 - 1);
-    if (t >= 13 && t < 14) { rumble = rumble * 0.999 + 0.05 * (Math.random() * 2 - 1); x[i] += rumble * 2; } }
+    const a = ph * 6; x[i] = 0.3 * lump[k] * (rpmAt(t) > 900 ? 1.8 : 1) * a * Math.exp(1 - a) + 0.004 * (rnd() * 2 - 1);
+    if (t >= 13 && t < 14) { rumble = rumble * 0.9995 + 0.03 * (rnd() * 2 - 1); x[i] += rumble * 2; } }
   return x;
 }
 

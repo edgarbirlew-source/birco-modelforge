@@ -56,7 +56,9 @@ textarea{min-height:60px}
   <div id="details"></div>
 </div>
 
-<div class="card"><h2 id="libh">Library</h2><div class="cats" id="cats" role="tablist" aria-label="Categories"></div><div class="list" id="lib"><span class="note">Loading…</span></div><a class="arch" id="archlink" href="?view=archive">Archive: old, rejected and unfinished models</a></div>
+<div class="card"><h2 id="libh">Library</h2><div class="cats" id="cats" role="tablist" aria-label="Categories"></div><div class="list" id="lib"><span class="note">Loading…</span></div><a class="arch" id="archlink" href="?view=archive">Archive: old, rejected, unfinished and deleted models</a></div>
+<div class="card" id="delcard" hidden><h2>Deleted models</h2><p class="sub">Models you deleted. Nothing was erased: tap one to look at it, then Restore puts it back on the Models list and in the Workbench.</p><div class="list" id="dellist"></div></div>
+
 <div class="card" id="madecard"><h2>Your builds</h2><div class="list" id="made"><span class="note">Loading…</span></div></div>
 
 <div class="card" id="make">
@@ -76,7 +78,7 @@ textarea{min-height:60px}
   setTimeout(function () { if (!window.__mfModelsReady) rep('the page script did not finish in 20 s (last step: ' + (window.__mfStep || 'not started') + ')'); }, 20000);
 })();</script>
 <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
-<link rel="stylesheet" href="/mf-corrections.css"><script src="/mf-corrections.js"></script>
+<link rel="stylesheet" href="/mf-corrections.css"><script src="/mf-corrections.js"></script><script src="/mf-remove.js?v=20261128"></script>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -190,17 +192,50 @@ function renderDetails(it) {
     (it.source ? `<p class="note" style="margin:0 0 6px">${esc(it.source)}</p>` : '') +
     (checks ? `<b>Checks</b><ul class="checks">${checks}</ul>` : '') +
     (it.photos?.length ? `<div class="pics">${it.photos.map(p => `<img alt="" src="${esc(p)}">`).join('')}</div>` : '') +
-    (it.glb ? `<div class="row">${it.wb && it.category === 'vehicles' ? `<a href="/workbench/gt40.html?model=lib:${encodeURIComponent(it.key)}"><button>Paint, lights and views</button></a>` : ''}${it.wb ? `<a href="/workbench/?model=lib:${encodeURIComponent(it.key)}"><button>Open in Workbench</button></a>` : ''}<a href="${esc(it.glb)}" download="${esc(it.key)}.glb"><button>Download GLB</button></a></div>` : '');
+    (it.glb || it.rmKey ? `<div class="row">${it.glb ? `${it.wb && it.category === 'vehicles' ? `<a href="/workbench/gt40.html?model=lib:${encodeURIComponent(it.key)}"><button>Paint, lights and views</button></a>` : ''}${it.wb ? `<a href="/workbench/?model=lib:${encodeURIComponent(it.key)}"><button>Open in Workbench</button></a>` : ''}<a href="${esc(it.glb)}" download="${esc(it.key)}.glb"><button>Download GLB</button></a>` : ''}${it.rmKey && !it.previewBase ? (it.deleted ? '<button type="button" class="primary" id="restorebtn">Restore</button>' : '<button type="button" class="mf-rm-btn" id="delbtn">Delete</button>') : ''}</div>` : '') +
+    (it.deleted ? `<p class="note">Deleted ${esc(new Date(it.deleted.at).toLocaleString())}. Restore puts it back where it was.</p>` : '');
+  const del = $('delbtn'); if (del) del.onclick = () => deleteItem(it);
+  const res = $('restorebtn'); if (res) res.onclick = () => restoreItem(it, res);
+}
+// ---------- delete (moves to Deleted models on the Archive page) and restore ----------
+async function deleteItem(it) {
+  const ok = await window.mfRemove.ask({ key: it.rmKey, title: it.title, from: it.rmFrom, game: it.game });
+  if (!ok) return;
+  const wasLib = LIB.includes(it), pool = wasLib ? LIB : JOBS, i = pool.indexOf(it), same = pool.filter(x => catOf(x) === catOf(it)), j = same.indexOf(it);
+  if (i >= 0) pool.splice(i, 1);
+  const rest = same.filter(x => x !== it), next = rest[Math.min(Math.max(j, 0), rest.length - 1)] || null; // the model that was next to it
+  if (ARCHIVE) { DELETED.unshift({ ...it, wb: false, tag: 'Deleted', tagCls: 'bad', deleted: window.mfRemove.list()[it.rmKey] || { at: new Date().toISOString() } }); renderDeleted(); }
+  if (sel && sel !== it && sel.previewBase !== it) { renderCats(); return; } // deleted from its card while another model is open: keep that one
+  sel = null; renderCats();
+  if (next && wasLib) show(next);
+  else { if (shown) scene.remove(shown); shown = null; looks.detach(); $('moves').hidden = true; $('badge').textContent = 'Deleted. Restore it from the Archive page.'; $('details').innerHTML = `<p class="note" style="margin-top:12px">“${esc(it.title)}” is in Deleted models on the <a href="?view=archive">Archive page</a>. Nothing was erased.</p>`; if (!ARCHIVE) { const url = new URL(location.href); url.searchParams.delete('m'); history.replaceState(null, '', url); } }
+}
+async function restoreItem(it, btn) {
+  btn.disabled = true; btn.textContent = 'Restoring…';
+  try { await window.mfRemove.restore(it.rmKey); } catch (e) { btn.disabled = false; btn.textContent = 'Restore'; alertLine('Not restored: ' + e.message); return; }
+  DELETED = DELETED.filter(x => x !== it); renderDeleted();
+  $('details').innerHTML = `<p class="note ok" style="margin-top:12px">“${esc(it.title)}” is back${it.rmFrom === 'archive' ? ' in the Archive' : ' on the <a href="/models/">Models list</a> and in the Workbench'}.</p>`;
+  $('badge').textContent = it.title + ' (restored)';
+  if (it.rmFrom === 'archive') { LIB.push({ ...it, deleted: null, tag: 'Archived', tagCls: 'warn' }); renderCats(); }
+}
+function alertLine(t) { const p = document.createElement('p'); p.className = 'note bad'; p.textContent = t; $('details').prepend(p); }
+let DELETED = [];
+function renderDeleted() {
+  const card = $('delcard'); if (!ARCHIVE) { card.hidden = true; return; }
+  card.hidden = false;
+  $('dellist').innerHTML = DELETED.length ? DELETED.map(itemHtml).join('') : '<span class="note">Nothing deleted. The Delete button is under each model on the Models page.</span>';
+  bindList($('dellist'), DELETED);
+  if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === sel.key));
 }
 
 // ---------- lists ----------
 let LIB = [], JOBS = [], QUOTE = null;
-const itemHtml = it => `<div class="item" data-key="${esc(it.key)}">${it.thumb ? `<img alt="" src="${esc(it.thumb)}">` : '<div class="ph">3D</div>'}<div><b>${esc(it.title)}</b><small>${esc(it.sub)}</small>${it.tag ? `<span class="tag ${it.tagCls}">${esc(it.tag)}</span>` : ''}</div></div>`;
-function bindList(el, items) { el.onclick = e => { const k = e.target.closest('.item')?.dataset.key; const it = items.find(x => x.key === k); if (it) show(it); }; }
+const itemHtml = it => `<div class="item" data-key="${esc(it.key)}">${it.thumb ? `<img alt="" src="${esc(it.thumb)}">` : '<div class="ph">3D</div>'}<div>${it.rmKey && !it.deleted ? `<button type="button" class="mf-rm-mini" data-del="1" aria-label="Delete ${esc(it.title)}">Delete</button>` : ''}<b>${esc(it.title)}</b><small>${esc(it.sub)}</small>${it.tag ? `<span class="tag ${it.tagCls}">${esc(it.tag)}</span>` : ''}</div></div>`;
+function bindList(el, items) { el.onclick = e => { const k = e.target.closest('.item')?.dataset.key; const it = items.find(x => x.key === k); if (!it) return; if (e.target.closest('[data-del]')) { deleteItem(it); return; } show(it); }; }
 const STATUS = { queued: ['Waiting for the builder', 'warn'], building: ['Building', 'warn'], starting: ['Starting', 'warn'], processing: ['Making the model', 'warn'], succeeded: ['Ready', 'ok'], failed: ['Failed, not usable', 'bad'], canceled: ['Canceled', 'bad'] };
 function jobItem(j) {
   const [t, c] = STATUS[j.status] || [j.status, 'warn'];
-  return { key: 'job-' + j.id, category: jobCat(j), title: j.name, sub: `${j.kind} · ${new Date(j.created).toLocaleString()}`, tag: t, tagCls: c, thumb: j.images?.[0], glb: j.status === 'succeeded' ? j.model : null,
+  return { key: 'job-' + j.id, rmKey: 'job-' + j.id, rmFrom: 'build', category: jobCat(j), title: j.name, sub: `${j.kind} · ${new Date(j.created).toLocaleString()}`, tag: t, tagCls: c, thumb: j.images?.[0], glb: j.status === 'succeeded' ? j.model : null,
     photos: j.images, summary: j.route === 'gpu' ? (j.instruction ? `You asked: “${j.instruction}”. ` : '') + (j.status === 'succeeded' ? `Raw model from ${j.engine || 'the GPU builder'}, made from your pictures. Hidden sides are predicted, not measured.${j.size?.applied ? ` Scaled to about ${j.size.length_m} m long (${j.size.basis}).` : ''}` : j.error ? 'This build did not finish: ' + j.error : (j.step || 'The builder is working on it; this list updates by itself.')) :
       j.status === 'succeeded' ? 'Raw model from Rodin Gen-2, made from your pictures. Hidden sides are predicted, not measured.' : j.error ? 'This run did not finish: ' + j.error : 'Rodin is still making this model. It usually takes a few minutes; this list updates by itself.',
     checks: j.status === 'succeeded' ? [['Model file received (' + (j.bytes ? (j.bytes / 1048576).toFixed(1) + ' MB' : '') + ')', true], ['Blender finish for the game (rig and moves, or wheels and paint)', null], ['Owner look review', null]] : [] };
@@ -228,11 +263,19 @@ async function loadLib() {
   if (!CATS.some(c => c.id === 'people')) CATS.splice(Math.max(1, CATS.findIndex(c => c.id === 'characters') + 1), 0, { id: 'people', label: 'People' });
   if (ARCHIVE) {
     const a = await getJSON('archive.json');
-    LIB = a.models.map(m => ({ ...m, key: m.id, sub: `${m.from} · ${m.why}`, tag: 'Archived', tagCls: 'warn', summary: m.note || m.title, source: `Archived 2026-11-23 from the ${m.from}: ${m.why}. The file is kept, not deleted.` }));
+    const rm = await window.mfRemove.load();
+    const libItem = m => ({ ...m, wb: false, key: m.id, rmKey: m.id, rmFrom: 'library', game: window.mfRemove.gameNote(m), sub: `${m.kind} · ${m.date}`, tag: 'Deleted', tagCls: 'bad', deleted: rm[m.id] });
+    const archItem = m => ({ ...m, key: m.id, rmKey: m.id, rmFrom: 'archive', sub: `${m.from} · ${m.why}`, summary: m.note || m.title, source: `Archived 2026-11-23 from the ${m.from}: ${m.why}. The file is kept, not deleted.` });
+    DELETED = Object.keys(rm).map(k => { const lm = d.models.find(m => m.id === k); if (lm) return libItem(lm); const am = a.models.find(m => m.id === k); if (am) return { ...archItem(am), tag: 'Deleted', tagCls: 'bad', deleted: rm[k] };
+      return k.startsWith('job-') ? null : { key: k, rmKey: k, rmFrom: rm[k].from, title: rm[k].title || k, sub: 'no longer in the library', tag: 'Deleted', tagCls: 'bad', deleted: rm[k], summary: 'This model is not in the library any more, so there is nothing to show. Restore just clears it from this list.' }; }).filter(Boolean);
+    try { const r = await fetch('/api/gen/jobs'); if (r.ok) { const jd = await r.json(); for (const j of jd.jobs || []) if (rm['job-' + j.id]) DELETED.push({ ...jobItem(j), sub: 'your build · ' + new Date(j.created).toLocaleDateString(), tag: 'Deleted', tagCls: 'bad', deleted: rm['job-' + j.id] }); } } catch {}
+    DELETED.sort((x, y) => String(y.deleted?.at).localeCompare(String(x.deleted?.at)));
+    LIB = a.models.filter(m => !rm[m.id]).map(m => ({ ...archItem(m), tag: 'Archived', tagCls: 'warn' }));
+    renderDeleted();
     document.querySelector('h1').textContent = 'Archive'; $('libh').textContent = 'Archived models';
-    document.querySelector('.sub').innerHTML = 'Old, rejected and unfinished models, taken out of the library. Nothing here was deleted. <a href="/models/">Back to the library</a>';
+    document.querySelector('.sub').innerHTML = 'Models you deleted (with Restore), then old, rejected and unfinished models taken out of the library. No file here was erased. <a href="/models/">Back to the library</a>';
     $('archlink').hidden = true; $('madecard').hidden = true; $('make').hidden = true;
-  } else LIB = d.models.map(m => ({ ...m, wb: true, key: m.id, sub: `${m.kind} · ${m.date}`, glb: m.glb, tag: !m.checks.every(c => c[1] !== false) ? 'Check failed' : m.use === 'preview' ? 'Draft' : 'Checks pass', tagCls: !m.checks.every(c => c[1] !== false) ? 'bad' : m.use === 'preview' ? 'warn' : 'ok' }));
+  } else { await window.mfRemove.load(); LIB = d.models.filter(m => !window.mfRemove.has(m.id)).map(m => ({ ...m, wb: true, key: m.id, rmKey: m.id, rmFrom: 'library', game: window.mfRemove.gameNote(m), sub: `${m.kind} · ${m.date}`, glb: m.glb, tag: !m.checks.every(c => c[1] !== false) ? 'Check failed' : m.use === 'preview' ? 'Draft' : 'Checks pass', tagCls: !m.checks.every(c => c[1] !== false) ? 'bad' : m.use === 'preview' ? 'warn' : 'ok' })); }
   const want = new URLSearchParams(location.search).get('m'), first = !ARCHIVE && want?.startsWith('job-') ? null : (LIB.find(x => x.key === want) || LIB[0]);
   if (first) curCat = catOf(first);
   renderCats(); if (first) show(first);
@@ -241,7 +284,7 @@ let pollT = null;
 async function loadJobs() {
   try {
     const r = await fetch('/api/gen/jobs'); if (r.status === 401) { location.href = '/login'; return; }
-    const d = await r.json(); QUOTE = d.quote; JOBS = d.jobs.map(jobItem); spendLine();
+    const d = await r.json(); QUOTE = d.quote; JOBS = d.jobs.filter(j => !window.mfRemove.has('job-' + j.id)).map(jobItem); spendLine();
     renderCats();
     const wanted=new URLSearchParams(location.search).get('m');
     if (!sel && wanted?.startsWith('job-')) {

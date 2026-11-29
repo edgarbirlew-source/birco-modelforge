@@ -289,7 +289,7 @@ def main():
     except Exception as e:
         KEY_CHECK += '; account check failed: ' + str(e)[:150].replace(KEY, '***')
     print(KEY_CHECK)
-    root = sys.argv[1]
+    root = sys.argv[1]; todo = []
     for jid in sorted(os.listdir(root)):
         d = os.path.join(root, jid); jp = os.path.join(d, 'job.json')
         if not os.path.isfile(jp):
@@ -303,7 +303,13 @@ def main():
             prev = json.load(open(mp))
             if prev.get('status') == 'done' or prev.get('job', {}).get('gpu_attempt', 1) >= job.get('gpu_attempt', 1):
                 continue
-        run(jid, d)
+        todo.append((jid, d))
+    # Each job has its own pod, so they run side by side: same cost, the run ends when the slowest job does
+    # (Edgar 2026-11-29: "Can we not do multiples at one time?"). GPU_PARALLEL=1 goes back to one after another.
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=max(1, int(os.environ.get('GPU_PARALLEL', '6')))) as ex:
+        for f in [ex.submit(run, jid, d) for jid, d in todo]:
+            f.result()
 
 
 if __name__ == '__main__':

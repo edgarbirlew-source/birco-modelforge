@@ -27,6 +27,12 @@ on:
       split:
         description: 'Split builds already made into named parts: build ids, comma separated (optional)'
         required: false
+      first:
+        description: 'Build these first: words in the build name, comma separated (optional; default .github/app-builds-first.txt)'
+        required: false
+      take:
+        description: 'Builds per run, 1 to 8, built at the same time (optional, default 6)'
+        required: false
   schedule:
     - cron: '17 * * * *'
 
@@ -76,6 +82,8 @@ jobs:
         run: node main/tools/app_builds.mjs poll work
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          MF_FIRST: ${{ github.event.inputs.first }}
+          MF_TAKE: ${{ github.event.inputs.take }}
       - name: Check out the jobs branch (copies of inputs and outputs, monthly GPU spend)
         if: steps.poll.outputs.count != '0'
         run: |

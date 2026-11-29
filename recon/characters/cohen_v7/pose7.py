@@ -1,0 +1,119 @@
+# Posed v7 head: weights dict -> vertices; scene assembly shared by tests and the video retarget.
+import sys,numpy as np; sys.path.insert(0,'/tmp/claude-0/cohen/src')
+O='/tmp/claude-0/cohen/v8/'
+G=np.load(O+'head_geo_c.npz',allow_pickle=True); M=np.load(O+'mouth7.npz')
+names=list(M['names']); Dm=M['D']; Vm=M['V']; nA=int(M['nA'])
+# seal the closed mouth at rest: each inner-lip point meets its partner on the other lip (no slit to see teeth through)
+from scipy.spatial import cKDTree
+nS=int(G['nS']); lp=np.array(G['loops'][3],int)+nS; Vm=Vm.copy()
+_d,_i=cKDTree(Vm[lp]).query(Vm[lp],k=2); _m=(Vm[lp]+Vm[lp[_i[:,1]]])/2; Vm[lp]=_m
+eyeV=G['eyeV']; eyeF=G['eyeF']; col0=np.load(O+'head_col.npy')
+tag=M['tag']
+_nt=int((tag==2).sum()); _u=np.linspace(-1,1,_nt); _v=np.zeros(_nt)
+_tc=np.array([0.74,0.70,0.63])[None]*(1-0.55*np.abs(_u)**2)[:,None]*(1-0.18*_v)[:,None]
+_tc*=(0.82+0.18*np.abs(np.cos(_u*np.pi*3.5)))[:,None]
+_tc=M['tcol'] if 'tcol' in M.files else _tc
+COL=np.r_[col0[:nA],np.tile([0.20,0.07,0.07],(int((tag==1).sum()),1)),_tc,col0[nA:]]
+GAIN={'mouthSmileLeft':1.8,'mouthSmileRight':1.8,'eyeSquintLeft':1.3,'eyeSquintRight':1.3}
+# ---- eyes: clean procedural eyeballs (sclera, iris in his colour from photo 11, pupil) instead of smeared photo paint ----
+import cv2,json as _js
+EY=G['eyes']
+import trimesh as _tm
+_sp=_tm.creation.icosphere(6,1.0); nE=len(_sp.vertices)
+eyeV=np.concatenate([_sp.vertices*EY[e,3]+EY[e,:3] for e in range(2)]); eyeF=np.concatenate([_sp.faces+e*nE for e in range(2)])
+import open3d as _o3d
+LINER_X=float(__import__('os').environ.get('LINER_X','0.008'))
+# socket liner: a pink-red shell just behind each eyeball, so the inner eye corner never shows a hole into the head
+_ls=_tm.creation.icosphere(4,1.0); _fwd=G['fwd']; _LV=[];_LF=[];_LC=[]
+for e in range(2):
+    dn=_ls.vertices; keep=((dn@_fwd)<0.55)|((dn@_fwd)<0.92)&(dn@(EY[1-e,:3]-EY[e,:3])>0.004); fk=_ls.faces[keep[_ls.faces].all(1)]
+    _LF.append(fk+e*len(dn)); _nas=EY[1-e,:3]-EY[e,:3]; _nas-=(_nas@_fwd)*_fwd; _nas/=np.linalg.norm(_nas); _sn=dn@_nas
+    _r=EY[e,3]+0.0010+LINER_X*np.clip((_sn-0.35)/0.35,0,1)
+    _o=EY[e,:3]-_fwd*0.0020; _hit=np.full(len(dn),np.inf)
+    for _pose in ({},{'eyeBlinkLeft':1,'eyeBlinkRight':1},{'eyeSquintLeft':1.3,'eyeSquintRight':1.3},{'eyeWideLeft':1,'eyeWideRight':1}):
+        _Vp=Vm[:nA].copy()
+        for _k,_v in _pose.items(): _Vp+=Dm[names.index(_k)][:nA]*_v
+        _sc=_o3d.t.geometry.RaycastingScene(); _sc.add_triangles(_o3d.core.Tensor(_Vp.astype(np.float32)),_o3d.core.Tensor(G['F'].astype(np.uint32)))
+        _hit=np.minimum(_hit,_sc.cast_rays(_o3d.core.Tensor(np.c_[np.tile(_o,(len(dn),1)),dn].astype(np.float32)))['t_hit'].numpy())
+    _r=np.maximum(np.minimum(_r,_hit-0.0006),EY[e,3]+0.0003)   # stay under the skin
+    # and never cover anything seen from the front: keep the largest radius whose point is hidden (toward +fwd) by skin or eyeball at rest
+    _sc=_o3d.t.geometry.RaycastingScene(); _sc.add_triangles(_o3d.core.Tensor(Vm[:nA].astype(np.float32)),_o3d.core.Tensor(G['F'].astype(np.uint32)))
+    _sc.add_triangles(_o3d.core.Tensor(eyeV[e*nE:(e+1)*nE].astype(np.float32)),_o3d.core.Tensor(_sp.faces.astype(np.uint32)))
+    _rb=np.full(len(dn),EY[e,3]+0.0010)
+    for _f in np.linspace(0,1,13)[1:]:
+        _rc=EY[e,3]+0.0010+(_r-EY[e,3]-0.0010)*_f; _P=dn*_rc[:,None]+_o
+        _hid=np.isfinite(_sc.cast_rays(_o3d.core.Tensor(np.c_[_P,np.tile(_fwd,(len(dn),1))].astype(np.float32)))['t_hit'].numpy())
+        _rb=np.where(_hid&(_rb>=_rc-(_r-EY[e,3]-0.0010)/12-1e-9),_rc,_rb)
+    _r=np.minimum(_r,_rb)
+    _LV.append(dn*_r[:,None]+_o)
+    _pk=np.clip((_sn-0.80)/0.12,0,1)[:,None]   # sclera tone, pink only right at the inner corner (caruncle)
+    _LC.append((np.array([0.50,0.45,0.43])[None]*(1-_pk)+np.array([0.58,0.36,0.34])[None]*_pk)*(0.60+0.40*np.clip(dn@_fwd+0.1,0,1))[:,None])
+linV=np.concatenate(_LV); linF=np.concatenate(_LF)
+F=np.r_[G['F'],M['F'],eyeF+len(Vm),linF+len(Vm)+len(eyeV)]
+COL=np.r_[COL[:len(COL)-len(G['eyeV'])],np.zeros((len(eyeV),3)),np.concatenate(_LC)]
+_X=np.load(O+'face_final.npz')['X']; _C=np.load(O+'paint_cams.npy',allow_pickle=True).item()
+_R,_t=_C[11]; _pc=_X@_R.T+_t; _uv=_pc[:,:2]/_pc[:,2:]*2658.08+[1500,2000]
+_im=cv2.imread('/tmp/claude-0/cohen/orig/o11.jpg')[...,::-1].astype(float)/255
+_cols=[]
+for ic,ring in ((468,range(469,473)),(473,range(474,478))):
+    c=_uv[ic]; r=np.mean([np.linalg.norm(_uv[j]-c) for j in ring])
+    yy,xx=np.mgrid[int(c[1]-r):int(c[1]+r)+1,int(c[0]-r):int(c[0]+r)+1]; d=np.hypot(xx-c[0],yy-c[1]); m=(d>r*0.45)&(d<r*0.85)
+    _cols.append(np.median(_im[yy[m],xx[m]],0))
+IRIS_MEAS=np.mean(_cols,0); IRIS=np.array([0.16,0.29,0.47])   # blue-grey, as in his photos (measured ring is shadowed by lashes)
+ECOL=[]
+for e in range(2):
+    ctr,Re,ic_,ri=EY[e,:3],EY[e,3],EY[e,4:7],EY[e,7]
+    P=eyeV[e*nE:(e+1)*nE]; g=(ic_-ctr)/np.linalg.norm(ic_-ctr); ca=((P-ctr)/Re)@g; rr=np.sqrt(np.clip(1-ca*ca,0,1))*Re
+    upc=((P-ctr)/Re)@G['ya']; sclera=np.array([0.54,0.50,0.48])*(0.80+0.12*np.clip(ca,0,1)-0.22*np.clip(upc,0,1))[:,None]
+    iris=IRIS[None]*(1.15-0.45*np.clip(rr/ri,0,1)**2)[:,None]
+    col=np.where(((ca>0)&(rr<ri))[:,None],iris,sclera)
+    col=np.where(((ca>0)&(rr<ri*0.46))[:,None],np.array([0.04,0.04,0.05]),col)
+    limb=(ca>0)&(rr>=ri*0.88)&(rr<ri*1.06); col[limb]*=0.55
+    nas=(EY[1-e,:3]-ctr); nas-=nas@g*g; nas/=np.linalg.norm(nas); sn=((P-ctr)/Re)@nas
+    car=0.7*np.clip((sn-0.72)/0.20,0,1)*(ca<0.75); col=col*(1-car[:,None])+np.array([0.50,0.32,0.30])[None]*car[:,None]   # pink inner corner (caruncle), hides the socket gap
+    col*= (1-0.55*np.clip((upc+0.15)/0.40,0,1))[:,None]   # upper lid and lash shadow
+    ECOL.append(col)
+COL[len(COL)-len(linV)-len(eyeV):len(COL)-len(linV)]=np.concatenate(ECOL)
+# ---- tighten under the jaw (Edgar 00:03Z "turkey neck"): lift the soft hammock under the jaw up to a crisp jawline, smooth the seam paint ----
+import scipy.sparse as _ssp
+JAW_LIFT=float(__import__('os').environ.get('JAW_LIFT','1'))
+def _tighten():
+    V=Vm[:nA]; ch=V[nS+152]; y=(V-ch)@G['ya']; x=(V-ch)@G['xa']; z=(V-ch)@G['fwd']
+    yt=0.003+0.026*np.clip(np.abs(x)/0.047,0,1.3)**2+0.10*np.clip(-z-0.0,0,None)*np.clip(np.abs(x)/0.04,0,1)
+    wz=np.clip((z+0.046)/0.012,0,1)          # fade out toward the throat
+    wy=np.clip((y+0.022)/0.012,0,1)          # only near chin level, never the neck below
+    L=np.clip(yt-y,0,0.009)*wz*wy*JAW_LIFT
+    Ff=G['F']; Ff=Ff[(Ff<nA).all(1)]; A=_ssp.coo_matrix((np.ones(len(Ff)*6),(np.r_[Ff[:,0],Ff[:,1],Ff[:,2],Ff[:,1],Ff[:,2],Ff[:,0]],np.r_[Ff[:,1],Ff[:,2],Ff[:,0],Ff[:,0],Ff[:,1],Ff[:,2]])),shape=(nA,nA)).tocsr()
+    A.data[:]=1; deg=np.asarray(A.sum(1)).ravel()+1e-9
+    for _ in range(25): L=0.5*L+0.5*(A@L)/deg
+    band=((L>0.0003)|((np.abs(y+0.004)<0.012)&(z<0.005)&(z>-0.05)&(np.abs(x)<0.06))).astype(float)
+    for _ in range(4): band=np.maximum(band,(A@band)/deg)
+    return L,A,deg,band
+_L,_A,_deg,_band=_tighten()
+Vm[:nA]+=_L[:,None]*G['ya'][None]
+_c=COL[:nA].copy()
+for _ in range(12): _c=np.where(_band[:,None]>0,(_A@_c)/_deg[:,None],_c)
+COL[:nA]=_c*_band[:,None]+COL[:nA]*(1-_band[:,None])
+_fz=np.arange(nS,nS+int(G['nface']))
+_near=[_fz[np.linalg.norm(Vm[_fz]-EY[e,:3],axis=1)<EY[e,3]+0.008] for e in range(2)]
+def _rotm(axis,deg):
+    a=np.radians(deg); axis=axis/np.linalg.norm(axis); K=np.array([[0,-axis[2],axis[1]],[axis[2],0,-axis[0]],[-axis[1],axis[0],0]])
+    return np.eye(3)+np.sin(a)*K+(1-np.cos(a))*K@K
+_xa,_ya,_fw=G['xa'],G['ya'],G['fwd']
+HEAD_PIV=(Vm[nS+234]+Vm[nS+454])/2-_ya*0.045-_fw*0.015
+def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0)):
+    V=Vm.copy()
+    for k,v in w.items():
+        if v: V=V+Dm[names.index(k)]*v*GAIN.get(k,1.0)
+    # closed lids never sink into the eyeball
+    for e in range(2):
+        ids=_near[e]; d=V[ids]-EY[e,:3]; r=np.linalg.norm(d,axis=1); lim=EY[e,3]+0.0007
+        m=r<lim; V[ids[m]]=EY[e,:3]+d[m]/r[m,None]*lim
+    E=eyeV.copy()
+    if gaze[0] or gaze[1]:
+        Rg=_rotm(_ya,gaze[0])@_rotm(_xa,-gaze[1])
+        for e in range(2): sl=slice(e*nE,(e+1)*nE); E[sl]=(E[sl]-EY[e,:3])@Rg.T+EY[e,:3]
+    A=np.r_[V,E,linV]
+    if any(head):
+        Rh=_rotm(_ya,head[0])@_rotm(_xa,head[1])@_rotm(_fw,head[2]); A=(A-HEAD_PIV)@Rh.T+HEAD_PIV
+    return A

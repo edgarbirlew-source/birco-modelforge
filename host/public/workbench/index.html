@@ -63,7 +63,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
         <select id="seamv" hidden aria-label="Seam close-up"><option value="">Seam close-up…</option></select>
         <span id="anims" hidden role="group" aria-label="Animations" title="Animated animals: play each move"></span>
         <button id="rigit" type="button" hidden title="Add a skeleton and moves (people, four-legged animals, vehicle wheels and propellers). Runs on ModelForge for free and saves a new version; the original is kept.">Rig it</button><button id="rigflip" type="button" hidden title="The moves face the wrong way: rig again from the original with front and back swapped">Wrong way round?</button>
-        <button id="openfile" type="button" title="Open a .glb file from this device. It is not uploaded anywhere.">Open file</button><input id="openfile-in" type="file" accept=".glb,model/gltf-binary" hidden>
+        <button id="wbdel" type="button" class="mf-rm-btn" hidden title="Delete this model: it leaves the Models list and the Workbench and goes to Deleted models on the Archive page, where Restore brings it back. Nothing is erased.">Delete</button><button id="openfile" type="button" title="Open a .glb file from this device. It is not uploaded anywhere.">Open file</button><input id="openfile-in" type="file" accept=".glb,model/gltf-binary" hidden>
       </div>
       <canvas id="view"></canvas>
       <div class="status" id="status" role="status">Loading…</div>
@@ -401,8 +401,13 @@ figcaption{font-size:.84rem;color:var(--muted)}
 </div>
 
 <style>.truck-reports{display:grid;gap:22px}select{max-width:100%}</style>
+<<<<<<< HEAD
 <link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261123" defer></script><script src="/mf-shell.js?v=20261128" defer></script>
 <link rel="stylesheet" href="/mf-corrections.css"><script src="/mf-corrections.js"></script>
+=======
+<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261123" defer></script><script src="/mf-shell.js?v=20261126" defer></script>
+<link rel="stylesheet" href="/mf-corrections.css"><script src="/mf-corrections.js"></script><script src="/mf-remove.js?v=20261128"></script>
+>>>>>>> origin/main
 <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -457,12 +462,14 @@ window.__mfOutfit=outfit;
    workbench drafts. Archived models stay out. Library models load from /models/; drafts from this folder's data/. */
 const URLS=Object.create(null),LIB_IDS=Object.create(null),WARDROBE=Object.create(null),LABELS={candidate_c15:'F-350 truck C15 (draft)',gt40_g6:'GT40 G6 (preview)'};
 const WB_DRAFTS={vehicles:['candidate_c15','gt40_g6']},VIEWER={candidate_c15:'lib:f350_c15',gt40_g6:'lib:gt40_g6'};   /* VIEWER: vehicles that open in the vehicle viewer (paint, lights, views) */
-const GENERATED=Object.create(null);let PREFER_PARTS=null;
+const GENERATED=Object.create(null),LIBM=Object.create(null);let PREFER_PARTS=null;
 const WB_CATS=[{id:'characters',label:'Characters'},{id:'people',label:'People'},{id:'vehicles',label:'Vehicles'},{id:'world',label:'Map and world pieces'},{id:'buildings',label:'Buildings'},{id:'objects',label:'Objects'}];
 async function addLibrary(){
   const sel=document.getElementById('model');const keep=sel.value;
   let d={models:[],categories:WB_CATS};
   try{const r=await fetch('/models/library.json',{cache:'no-cache'});if(r.ok)d=await r.json();}catch(e){}
+  await globalThis.mfRemove?.load();const gone=k=>!!globalThis.mfRemove?.has(k);   /* Delete button: deleted models leave the picker (restore from the Archive page) */
+  d.models=(d.models||[]).filter(m=>!gone(m.id));
   const requested=new URLSearchParams(location.search).get('model');
   if (/^job-\d{8}T\d{6}Z-[\da-f]{6}$/i.test(requested||'')) {
     try {
@@ -470,7 +477,7 @@ async function addLibrary(){
       if(r.ok){
         const jobs=(await r.json()).jobs;
         const j=Array.isArray(jobs)?jobs.find(x=>'job-'+x.id===requested&&x.status==='succeeded'&&x.model):null;
-        if(j){
+        if(j&&!gone('job-'+j.id)){
           const cat=j.kind==='character'&&/\b(avatars?|person|people|human|man|men|woman|women|kids?|boys?|girls?|teens?|teenagers?|child|children|sons?|daughters?|wife|husband|mom|mum|dad|father|mother|grandma|grandpa|baby|portrait|selfie|myself)\b/i.test([j.name,j.instruction,j.purpose].filter(Boolean).join(' '))?'people':({character:'characters',vehicle:'vehicles'})[j.kind]||'objects', title=j.name||'Generated model';
           GENERATED[requested]={id:j.id,title,category:cat};
           URLS[requested]='/api/gen/file?id='+encodeURIComponent(j.id)+'&f=model.glb';
@@ -493,11 +500,11 @@ async function addLibrary(){
     const g=document.createElement('optgroup');g.label=c.label;
     for(const m of (d.models||[]).filter(m=>m.category===c.id&&m.glb)){
       const v=m.wb_id||('lib:'+m.id);if(!m.wb_id)URLS[v]=new URL(m.glb,location.origin+'/models/').pathname;LABELS[v]=m.title||m.id;   // wb_id: a workbench draft (data/) that is also in the library
-      LIB_IDS[v]=m.id;if(m.wardrobe)WARDROBE[v]=new URL(m.wardrobe,location.origin+'/models/').pathname;
+      LIB_IDS[v]=m.id;LIBM[v]=m;if(m.wardrobe)WARDROBE[v]=new URL(m.wardrobe,location.origin+'/models/').pathname;
       if(m.category==='vehicles')VIEWER[v]='lib:'+m.id;
       const o=document.createElement('option');o.value=v;o.textContent=LABELS[v];g.appendChild(o);}
     for(const [v,j] of Object.entries(GENERATED))if(j.category===c.id){const o=document.createElement('option');o.value=v;o.textContent=j.title;g.appendChild(o);}
-    for(const v of (WB_DRAFTS[c.id]||[]).filter(v=>![...g.children].some(o=>o.value===v))){const o=document.createElement('option');o.value=v;o.textContent=LABELS[v];g.appendChild(o);}
+    for(const v of (WB_DRAFTS[c.id]||[]).filter(v=>![...g.children].some(o=>o.value===v)&&!gone((VIEWER[v]||'').replace(/^lib:/,'')))){const o=document.createElement('option');o.value=v;o.textContent=LABELS[v];g.appendChild(o);}
     if(!g.children.length){const o=document.createElement('option');o.disabled=true;o.textContent='None yet';g.appendChild(o);}
     sel.appendChild(g);}
   if([...sel.options].some(o=>o.value===keep))sel.value=keep;
@@ -663,6 +670,23 @@ document.getElementById('versions').onchange=async e=>{
 };
 listV();
 const vehiclePage=Object.freeze({gt40_g6:'gt40_g6_lod0',gt40_g5_real:'gt40_g5_lod0',gt40_g4_photoreal:'gt40_g4_lod0'});
+/* Delete button: library models and your builds; files opened from this device or Uploads have nothing to delete */
+function delKey(v){if(!v)return null;if(LIB_IDS[v])return{key:LIB_IDS[v],from:'library',m:LIBM[v]};const j=v.replace(/~parts$/,'');if(/^job-/.test(j)&&GENERATED[j])return{key:j,from:'build',m:null};const lv=VIEWER[v];if(lv&&/^lib:/.test(lv)&&!/^lib:/.test(v))return{key:lv.slice(4),from:'library',m:null};return null;}
+const wbdel=document.getElementById('wbdel');
+function delShow(){wbdel.hidden=!delKey(picker.value);}
+wbdel.onclick=async()=>{
+  const v=picker.value,k=delKey(v);if(!k||!window.mfRemove)return;
+  const title=(LABELS[v]||k.key).replace(/ \((one piece, as built|in parts)\)$/,'');
+  if(!await window.mfRemove.ask({key:k.key,title,from:k.from,game:window.mfRemove.gameNote(k.m)}))return;
+  const pos=[...picker.options].filter(o=>!o.disabled).findIndex(o=>o.value===v);   /* open the model that was next to it */
+  for(const x of Object.keys(GENERATED))if(x.replace(/~parts$/,'')===k.key)delete GENERATED[x];
+  await addLibrary();
+  const opts=[...picker.options].filter(o=>!o.disabled),next=opts[Math.min(Math.max(pos,0),opts.length-1)];
+  st.textContent='Deleted \u201c'+title+'\u201d. It is in Deleted models on the Archive page (Models, then Archive), where Restore brings it back.';
+  if(next){picker.value=next.value;const url=new URL(location.href);url.searchParams.set('model',next.value);window.history.replaceState(null,'',url);const msg=st.textContent;await load(next.value);st.textContent=msg;}
+  delShow();
+};
+picker.addEventListener('change',delShow);
 picker.onchange=()=>{
   const id=picker.value;
   if(Object.hasOwn(vehiclePage,id)){location.href='/workbench/gt40.html?model='+vehiclePage[id];return;}
@@ -710,7 +734,7 @@ else {
   if(chosen&&![...picker.options].some(o=>!o.disabled&&o.value===chosen)){
     picker.selectedIndex=-1;st.textContent='That model is unavailable in Workbench. Select a different model above.';
   }else{
-    picker.value=chosen||'candidate_c15';const reqView=new URLSearchParams(location.search).get('view');Promise.resolve(load(picker.value)).then(()=>{if(reqView&&['front34','side','front','rear','top'].includes(reqView))view(reqView);}); /* ?view=side etc. opens that view */
+    picker.value=chosen||([...picker.options].some(o=>o.value==='candidate_c15')?'candidate_c15':[...picker.options].find(o=>!o.disabled)?.value||'');delShow();const reqView=new URLSearchParams(location.search).get('view');Promise.resolve(load(picker.value)).then(()=>{if(reqView&&['front34','side','front','rear','top'].includes(reqView))view(reqView);}); /* ?view=side etc. opens that view */
   }
 }
 </script>

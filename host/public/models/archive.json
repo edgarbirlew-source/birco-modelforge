@@ -1097,6 +1097,42 @@
    "from": "Models",
    "why": "Replaced on 2026-11-28 by v18: clean parts at the nose, fascia, headlamps, side intakes, tail, engine cover, corners and under the mirror (Edgar on v16: \"Needs to be cleaner. Sharper.\"). Kept as a rollback.",
    "glb": "/models/data/ccc_supercar_v17.glb"
+  },
+  {
+   "id": "cr_triceratops_v1",
+   "title": "Three-horn",
+   "note": "New three-horned dinosaur for the jungle maps (about 9 m). Big bony frill with a scalloped edge and a bold rust, black and cream pattern, two long brow horns an",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_triceratops on 2026-11-28: Edgar asked for realistic animals like his bison build (the kit-built ones looked cartoonish). Kept for rollback.",
+   "glb": "/models/data/cr_triceratops_v1.glb"
+  },
+  {
+   "id": "cr_longneck_v1",
+   "title": "Long-neck (new)",
+   "note": "New long-neck for the Dinosaur Jungle maps, replacing the stand-in the game builds in code. Tall neck rising from high shoulders, small head with a raised arch ",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_brachiosaurus on 2026-11-28: Edgar asked for realistic animals like his bison build (the kit-built ones looked cartoonish). Kept for rollback.",
+   "glb": "/models/data/cr_longneck_v1.glb"
+  },
+  {
+   "id": "cr_black_bear_v1",
+   "title": "Black bear",
+   "note": "Black bear for the forest maps (about 1.7 m long, 0.95 m tall). Black coat, tan muzzle, taller round ears and short curved claws.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_black_bear on 2026-11-28: Edgar asked for realistic animals like his bison build (the kit-built ones looked cartoonish). Kept for rollback.",
+   "glb": "/models/data/cr_black_bear_v1.glb"
+  },
+  {
+   "id": "ccc_supercar_v18",
+   "title": "Supercar v18",
+   "note": "clean parts at the nose, fascia, headlamps, side intakes, tail, engine cover, corners and under the mirror, recon/supercar_clean/v18 (PR #362)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-28 by v19: Edgar circled the roof edge at the rear glass, dents on the rear fender tops and marks on the haunch sides. Kept as a rollback.",
+   "glb": "/models/data/ccc_supercar_v18.glb"
   }
  ]
 }
