@@ -4194,8 +4194,8 @@
    "source": "Procedural Blender build recon/comet/comet_g1.py (analytic one-skin body from the sedan/cruiser method, lamp kit recon/kit/lampkit.py). Sizes and year from recon/comet/SPECS.md (sources listed there); the 9 owner photos decide fitted parts. No scan, no textures, no photo pixels, no maker badges other than the Comet script and letters. Ambient occlusion baked to vertex colour. Owner photos and video are private and not in the repo.",
    "checks": [
     [
-     "Outline against Edgar's 9 photos, per photo (recon/comet/photo_gates.py, pass 0.90): PENDING",
-     null
+     "Outline against Edgar's 9 photos, per photo (recon/comet/photo_gates.py, pass 0.90; development photos, not an independent test): all 9 pass on v3.2, worst 0.916 front 3/4 right, rear 3/4 left 0.930, rear 0.966",
+     true
     ],
     [
      "Smooth (no crease over 20 deg off the declared lines), overlap, orphan, size, profile, paint: all PASS on the game copy (evidence/comet_g1/gates_game_lod.json)",
@@ -4214,7 +4214,7 @@
      null
     ],
     [
-     "Release review (Claude, Gemini, OpenAI): v3 run 2026-11-29 Claude fix first 7/10, Gemini fix first 5/10, OpenAI ready 9/10; colour sheet and centre tail panel fixed in v3.1, re-run pending",
+     "Release review (Claude, Gemini, OpenAI) on v3.2, 2026-11-29: Claude fix first 6/10, Gemini fix first 5/10, OpenAI ready 9/10 (reviews/20261129T144459Z-comet-v3-2)",
      null
     ],
     [
