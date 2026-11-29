@@ -14,6 +14,7 @@ import { handleAppearance } from './appearance.mjs';
 import { handleBuilds } from './builds.mjs'; // Uploads screen: type what to make, ModelForge starts the build itself
 import { handleSounds } from './sounds.mjs'; // car engine sounds made from the owner's videos
 import { handleSoundListen } from './sound-listen.mjs'; // Gemini listens to an engine clip and marks loops, blips and crackle
+import { handleAudiocom } from './audiocom.mjs'; // the owner's audio.com library, for the Sounds page
 import { handleRemoved } from './removed.mjs'; // Delete button: hide a model from the lists, restore from the Archive (files kept)
 import { handleFaceReview } from './face-review.mjs'; // Claude, Gemini and OpenAI review a person avatar's expressions (owner only)
 import { handleReleaseReview } from './release-review.mjs'; // Claude, Gemini and OpenAI review a model before it goes into the game
@@ -231,6 +232,11 @@ http.createServer(async (req, res) => {
     if (!authed(req)) return json(res, 401, { error: 'Sign in to save looks.' });
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
     return handleAppearance(req, res, url, { json, send, root: ROOT });
+  }
+  if (path.startsWith('/api/audiocom/')) {
+    if (!authed(req)) return path === '/api/audiocom/callback' ? send(res, 303, '', { Location: '/login' }) : json(res, 401, { error: 'Sign in first.' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
+    return handleAudiocom(req, res, url, { json, send });
   }
   if (path === '/api/sounds' || path.startsWith('/api/sounds/')) {
     if (!authed(req)) return json(res, 401, { error: 'Sign in to use car sounds.' });

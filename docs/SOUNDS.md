@@ -69,3 +69,11 @@ Gemini called the Comet idle clean, but Edgar heard crowd talk under the v2 idle
 `mf-sound.mjs` (CLI: `make_engine_sound.mjs --devoice 0-12`) splits the spectrogram with median filters: exhaust pulses are
 vertical, voices are horizontal. Above about 210 Hz only the vertical part is kept; the engine's low rumble is untouched.
 Use it only over idle or held-rpm stretches: a blip's rising pitch is a slanted line and would be thinned.
+
+## Audio.com (Edgar 2026-11-29)
+The Sounds page can take a clip straight from the owner's audio.com library. **Connect Audio.com** signs in once (OAuth 2.1 +
+PKCE, scope `public`); the token stays on the server in `MF_AUDIOCOM_DIR` (default `/data/audiocom`). ModelForge registers
+itself with audio.com (dynamic client registration), or uses `AUDIO_COM_CLIENT_ID` / `AUDIO_COM_CLIENT_SECRET` from Railway
+when they are set (redirect URL `https://<host>/api/audiocom/callback`). **Show my audio** lists `/v1/audio/list`; **Use**
+downloads that audio's `play.url` (audio.com hosts only) through `/api/audiocom/audio` and runs the normal sound maker on it.
+Code: `host/audiocom.mjs`; API reference: audio.com Public API (OpenAPI 3.0).

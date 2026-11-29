@@ -169,3 +169,35 @@ test('player: RPM bands crossfade, pitch held to maxStretch, one-shots by kind, 
   const H = new SampleEngine(fakeCtx(), { ...m, engine: { idleRpm: 800 } }, { 'idle.wav': buf, 'steady_2000.wav': buf, 'steady_3500.wav': buf }, null);
   assert.equal(H.setRpm(3500), 0); assert.equal(H.setRpm(9000), 1, 'a set that allows hand-over gives the top end to the coded voice');
 });
+
+test('Audio.com: registers ModelForge, PKCE sign-in, lists the owner audio, fetches a clip only from audio.com', async () => {
+  process.env.MF_AUDIOCOM_DIR = await mkdtemp(join(tmpdir(), 'mf-ac-')); delete process.env.AUDIO_COM_CLIENT_ID;
+  const { handleAudiocom } = await import('./audiocom.mjs');
+  const calls = [], audio = { id: '42', title: 'Comet held 2000', play: { url: 'https://s3.audio.com/audio/42.mp3', duration: 9500 }, category: 'recording' };
+  let playUrl = audio.play.url;
+  const fake = async (u, o = {}) => { calls.push([u, o]); const J = (code, b) => ({ ok: code < 300, status: code, json: async () => b, headers: new Map([['content-type', 'audio/mpeg']]), arrayBuffer: async () => new TextEncoder().encode('ID3fake').buffer });
+    if (u.endsWith('/.well-known/oauth-authorization-server')) return J(404, {});
+    if (u === 'https://audio.com/auth/client') return J(201, { client_id: 'cid1' });
+    if (u === 'https://audio.com/auth/token') return J(200, { access_token: 'tok', refresh_token: 'ref', expires_in: 3600 });
+    if (u.startsWith('https://api.audio.com/v1/audio/list')) return J(o.headers.Authorization === 'Bearer tok' ? 200 : 401, [audio]);
+    if (u.startsWith('https://api.audio.com/v1/audio/view')) return J(200, { ...audio, play: { ...audio.play, url: playUrl } });
+    if (u === playUrl) return J(200, null);
+    return J(404, {}); };
+  const run = async (path, method = 'GET') => { let out; const res = {}; const send = (r, code, body, h = {}) => { out = { code, body, h }; }; const json = (r, code, obj) => { out = { code, obj }; };
+    await handleAudiocom({ method, headers: { host: 'mf.example' } }, res, new URL('http://x' + path), { json, send, fetchImpl: fake }); return out; };
+  assert.equal((await run('/api/audiocom/list')).code, 401);
+  const c = await run('/api/audiocom/connect'); assert.equal(c.code, 302);
+  const loc = new URL(c.h.Location); assert.equal(loc.origin + loc.pathname, 'https://audio.com/auth/authorize');
+  assert.equal(loc.searchParams.get('client_id'), 'cid1'); assert.equal(loc.searchParams.get('code_challenge_method'), 'S256');
+  assert.equal(loc.searchParams.get('redirect_uri'), 'https://mf.example/api/audiocom/callback'); assert.equal(loc.searchParams.get('scope'), 'public');
+  assert.equal((await run('/api/audiocom/callback?code=x&state=wrong')).h.Location, '/sounds/?audiocom=expired');
+  const c2 = new URL((await run('/api/audiocom/connect')).h.Location);
+  assert.equal((await run('/api/audiocom/callback?code=abc&state=' + c2.searchParams.get('state'))).h.Location, '/sounds/?audiocom=connected');
+  const tok = calls.find(([u, o]) => u === 'https://audio.com/auth/token'); assert.ok(String(tok[1].body).includes('code_verifier='));
+  assert.equal((await run('/api/audiocom/status')).obj.connected, true);
+  const l = await run('/api/audiocom/list'); assert.deepEqual(l.obj.items[0], { id: '42', title: 'Comet held 2000', seconds: 9.5, category: 'recording', ready: true });
+  const a = await run('/api/audiocom/audio?id=42'); assert.equal(a.code, 200); assert.equal(a.h['Content-Type'], 'audio/mpeg');
+  playUrl = 'https://evil.example/x.mp3'; assert.equal((await run('/api/audiocom/audio?id=42')).code, 502); // only audio.com file hosts
+  assert.equal((await run('/api/audiocom/audio?id=../x')).code, 400);
+  await run('/api/audiocom/disconnect', 'POST'); assert.equal((await run('/api/audiocom/status')).obj.connected, false);
+});
