@@ -261,7 +261,7 @@ def build(B):
         box(bm, V(u0 - 0.004, 0, zb + 0.04), (0.14, 0.006, 0.022), 1)
         obj('hood_scoop', bm, ['trim_black_gloss', 'grille_mesh'], sharp=50)
     # window trim: assemble.py runs it along the exact glass outline from make_body (2026-11-28)
-    cm.side_lines(C, (1.80, 3.12), 0.24, 0.97, lean=0.0)
+    cm.side_lines(C, (1.80, 3.12), 0.24, 0.95, lean=0.0)      # mf21: stop at the belt, not on the pillar foot
     cm.mirror_modern(C, 1.9, 1.0, 'paint_gloss' if not gt else 'carbon_gloss')
     cm.handle_flush(C, 2.78, 0.875)
     cm.panel_seams(C, hood=(0.3, 1.5, 0.66), deck=(4.34, 4.74, 0.6))
