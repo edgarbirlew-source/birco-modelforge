@@ -1,0 +1,3269 @@
+{
+"format": "modelforge-species-surfaces/1",
+"about": "Surface family and settings per animal for recon/creatures_v2/species_skin.py (lane 5 of the Master Animal Asset Library). Colours are typical adult colouring from general zoology knowledge, written by hand as hex (no photo pixels); they are only used with --recolor. Lengths in millimetres. 'note' records what the family alone does not cover yet.",
+"families": {
+"fur": {
+"len_mm": 20,
+"hair_mm": 0.5,
+"clump": 0.5,
+"undercoat": 0.62,
+"tip": 0,
+"sheen": 0.6,
+"rough": 0.78,
+"sss": 0.3,
+"comb": 0.5,
+"density": 1.0,
+"depth": 1
+},
+"scales": {
+"size_mm": 6,
+"scutes": 0.6,
+"scute_x": 2.6,
+"keel": false,
+"osteoderms": false,
+"belly_plates": false,
+"shingle": false,
+"wrinkle": 0.5,
+"rough": 0.6,
+"gloss": 0,
+"sss": 0.1,
+"depth": 1
+},
+"leathery": {
+"crack_mm": 6,
+"cracks": 1,
+"wrinkle": 1,
+"wrinkle_x": 1.4,
+"fold": 0.6,
+"pores": 0.3,
+"rough": 0.85,
+"gloss": 0,
+"sss": 0.2,
+"depth": 1
+},
+"feathers": {
+"size_mm": 25,
+"sheen": 0.4,
+"rough": 0.7,
+"tip": 0,
+"depth": 1
+},
+"aquatic": {
+"kind": "smooth",
+"wet": 0.8,
+"rough": 0.28,
+"sss": 0.3,
+"fin_clear": 0,
+"depth": 1
+},
+"shell": {
+"pits": 0.4,
+"rough": 0.3,
+"gloss": 0.8,
+"metal": 0,
+"sss": 0.1,
+"depth": 1
+},
+"amphibian": {
+"wart_mm": 4,
+"warts": 0.3,
+"rough": 0.35,
+"wet": 0.6,
+"sss": 0.45,
+"depth": 1
+},
+"soft": {
+"bump_mm": 3,
+"bumps": 0.5,
+"rough": 0.3,
+"wet": 0.7,
+"sss": 0.7,
+"opacity": 1,
+"depth": 1
+}
+},
+"species": {
+"african buffalo": {
+"family": "fur",
+"category": "safari",
+"len_mm": 6,
+"undercoat": 0.4,
+"colours": {
+"back": "#1e1a18",
+"belly": "#1e1a18",
+"head": "#1e1a18"
+}
+},
+"african elephant": {
+"family": "leathery",
+"category": "safari",
+"crack_mm": 7,
+"wrinkle": 1.3,
+"fold": 0.9,
+"colours": {
+"back": "#6e6a66",
+"belly": "#625e5a",
+"head": "#6e6a66",
+"legs": "#6a6662"
+}
+},
+"african wild dog": {
+"family": "fur",
+"category": "canines",
+"len_mm": 20,
+"colours": {
+"back": "#4a3a28",
+"belly": "#c4a070",
+"head": "#2a2420",
+"snout": "#1a1614"
+},
+"mark": [
+[
+"patches",
+"pale",
+0.5
+]
+],
+"mark_colour": "#d0a860",
+"note": "mottled black, tan and white"
+},
+"alligator": {
+"family": "scales",
+"category": "reptiles",
+"size_mm": 14,
+"osteoderms": true,
+"keel": true,
+"scutes": 1.0,
+"belly_plates": true,
+"wrinkle": 0.6,
+"rough": 0.65,
+"colours": {
+"back": "#2a2e22",
+"belly": "#d8d0b4",
+"head": "#2a2e22",
+"tail": "#2a2e22"
+}
+},
+"alpaca": {
+"family": "fur",
+"category": "farm",
+"len_mm": 80,
+"hair_mm": 1.1,
+"clump": 1.0,
+"comb": 0.1,
+"colours": {
+"back": "#d8c4a4",
+"belly": "#d8c4a4",
+"head": "#d8c4a4"
+}
+},
+"anaconda": {
+"family": "scales",
+"category": "reptiles",
+"size_mm": 10,
+"shingle": true,
+"scutes": 0,
+"belly_plates": true,
+"wrinkle": 0.1,
+"rough": 0.35,
+"gloss": 0.5,
+"colours": {
+"back": "#4e5a2e",
+"belly": "#c8c088",
+"head": "#4e5a2e"
+},
+"mark": [
+[
+"spots",
+"dark",
+0.6
+]
+],
+"mark_colour": "#14140e"
+},
+"ant": {
+"family": "shell",
+"category": "insects",
+"gloss": 0.6,
+"colours": {
+"back": "#3a1a10",
+"belly": "#3a1a10",
+"head": "#2a1410"
+}
+},
+"anteater": {
+"family": "fur",
+"category": "tropics",
+"len_mm": 60,
+"colours": {
+"back": "#5e544a",
+"belly": "#3a322c",
+"head": "#7a6e62",
+"tail": "#5e544a"
+},
+"mane": [
+{
+"zone": "tail",
+"len_mm": 250
+}
+],
+"note": "black-and-white shoulder stripe"
+},
+"arctic fox": {
+"family": "fur",
+"category": "canines",
+"len_mm": 60,
+"undercoat": 0.85,
+"colours": {
+"back": "#f2f0ea",
+"belly": "#f4f2ee",
+"head": "#f2f0ea",
+"nose": "#1a1a1a"
+},
+"whiskers": true
+},
+"arctic wolf": {
+"family": "fur",
+"category": "canines",
+"len_mm": 65,
+"undercoat": 0.8,
+"colours": {
+"back": "#ece8de",
+"belly": "#f2efe8",
+"head": "#ece8de",
+"nose": "#1a1a1a"
+},
+"whiskers": true
+},
+"armadillo": {
+"family": "shell",
+"category": "woodland",
+"gloss": 0.2,
+"rough": 0.6,
+"pits": 0.6,
+"colours": {
+"back": "#9a8a78",
+"belly": "#d8c8b8",
+"head": "#9a8a78"
+},
+"note": "banded armour: grooves between bands"
+},
+"asian elephant": {
+"family": "leathery",
+"category": "safari",
+"crack_mm": 6,
+"wrinkle": 1.1,
+"fold": 0.8,
+"colours": {
+"back": "#5e5a58",
+"belly": "#56524f",
+"head": "#6a6260"
+},
+"note": "pink depigmented freckles on ears and trunk"
+},
+"axolotl": {
+"family": "amphibian",
+"category": "reptiles",
+"warts": 0,
+"sss": 0.8,
+"sss_colour": "#f0a0a0",
+"wet": 0.8,
+"colours": {
+"back": "#f0c4c0",
+"belly": "#f4d4d0",
+"head": "#f0c4c0"
+},
+"note": "pink gills: soft frilled skin"
+},
+"baboon": {
+"family": "fur",
+"category": "primates",
+"len_mm": 35,
+"colours": {
+"back": "#7d6f52",
+"belly": "#a29274",
+"head": "#7d6f52",
+"snout": "#2c2826",
+"tail": "#6a5c44"
+},
+"tip": 0.3,
+"mane": [
+{
+"zone": "shoulders",
+"len_mm": 90
+}
+]
+},
+"badger": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 45,
+"colours": {
+"back": "#8a8278",
+"belly": "#2a2622",
+"head": "#f0ece4",
+"legs": "#1e1a18"
+},
+"mark": [
+[
+"dorsal",
+"pale",
+0.4
+]
+],
+"pale_colour": "#f0ece4",
+"tip": 0.4,
+"tip_colour": "#d8d2c8"
+},
+"bald eagle": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 30,
+"colours": {
+"back": "#3a2a1e",
+"belly": "#3a2a1e",
+"head": "#f4f2ec",
+"neck": "#f4f2ec",
+"tail": "#f4f2ec",
+"wings": "#2e2218",
+"legs": "#e8c040",
+"feet": "#e8c040"
+}
+},
+"bearded dragon": {
+"family": "scales",
+"category": "reptiles",
+"size_mm": 3,
+"scutes": 0.6,
+"keel": true,
+"wrinkle": 0.4,
+"rough": 0.7,
+"colours": {
+"back": "#b8945e",
+"belly": "#e0caa0",
+"head": "#b8945e"
+},
+"note": "spiny beard: raised cones"
+},
+"beaver": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 35,
+"hair_mm": 0.6,
+"sheen": 0.9,
+"colours": {
+"back": "#5a3a22",
+"belly": "#6a4a30",
+"head": "#5a3a22",
+"feet": "#2a201a"
+},
+"note": "tail is scaly leather: use scales on the tail paddle"
+},
+"beetle": {
+"family": "shell",
+"category": "insects",
+"gloss": 0.95,
+"metal": 0.4,
+"iridescence": 0.7,
+"colours": {
+"back": "#1a3a2a",
+"belly": "#141414",
+"head": "#1a3a2a"
+}
+},
+"bighorn sheep": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 20,
+"colours": {
+"back": "#8a7058",
+"belly": "#f0ebe2",
+"head": "#8a7058",
+"snout": "#e8e0d2",
+"tail": "#f0ebe2"
+},
+"note": "horns: ridged horn"
+},
+"bison": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 60,
+"hair_mm": 0.9,
+"clump": 0.9,
+"colours": {
+"back": "#4a3424",
+"belly": "#3a2a1c",
+"head": "#2a1e16",
+"legs": "#3a2a1c"
+},
+"mane": [
+{
+"zone": "shoulders",
+"len_mm": 160
+},
+{
+"zone": "neck",
+"len_mm": 200
+},
+{
+"zone": "chin",
+"len_mm": 220
+}
+]
+},
+"black bear": {
+"family": "fur",
+"category": "bears",
+"len_mm": 60,
+"hair_mm": 0.7,
+"clump": 0.65,
+"undercoat": 0.55,
+"colours": {
+"back": "#141210",
+"belly": "#141210",
+"head": "#181614",
+"snout": "#a07850",
+"feet": "#100e0c"
+},
+"tip": 0.15,
+"tip_colour": "#3a3026",
+"sheen": 0.8
+},
+"blue jay": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 8,
+"colours": {
+"back": "#3a6ab8",
+"belly": "#ece8e2",
+"head": "#3a6ab8",
+"wings": "#2a5aa8",
+"tail": "#2a5aa8",
+"feet": "#3a3a3a"
+},
+"mark": [
+[
+"stripes",
+"dark",
+0.1,
+0
+]
+],
+"mark_colour": "#141414"
+},
+"blue whale": {
+"family": "aquatic",
+"category": "marine",
+"kind": "smooth",
+"colours": {
+"back": "#5a6a7e",
+"belly": "#6a7a8c",
+"head": "#5a6a7e"
+},
+"mark": [
+[
+"speckle",
+"pale",
+0.4
+]
+],
+"mark_colour": "#8a9aac"
+},
+"bobcat": {
+"family": "fur",
+"category": "big_cats",
+"len_mm": 25,
+"colours": {
+"back": "#a88a68",
+"belly": "#ece2d2",
+"head": "#a88a68"
+},
+"mark": [
+[
+"spots",
+"dark",
+0.12
+]
+],
+"whiskers": true,
+"mark_colour": "#3a2c22"
+},
+"bottlenose dolphin": {
+"family": "aquatic",
+"category": "marine",
+"kind": "smooth",
+"colours": {
+"back": "#6a7078",
+"belly": "#d8dce0",
+"head": "#7a8088",
+"fins": "#5a6068"
+}
+},
+"box turtle": {
+"family": "scales",
+"category": "reptiles",
+"size_mm": 4,
+"scutes": 0.3,
+"wrinkle": 0.8,
+"rough": 0.6,
+"colours": {
+"back": "#4a3a22",
+"belly": "#c8a860",
+"head": "#5a4a2a"
+},
+"mark": [
+[
+"speckle",
+"pale",
+0.4
+]
+],
+"mark_colour": "#e0b040"
+},
+"brachiosaurus": {
+"family": "leathery",
+"category": "dinosaurs",
+"crack_mm": 10,
+"wrinkle": 1.3,
+"fold": 1.0,
+"colours": {
+"back": "#6a6a5a",
+"belly": "#9a9a88",
+"head": "#6a6a5a"
+}
+},
+"bull": {
+"family": "fur",
+"category": "farm",
+"len_mm": 10,
+"colours": {
+"back": "#1a1614",
+"belly": "#1a1614",
+"head": "#1a1614"
+}
+},
+"bulldog": {
+"family": "fur",
+"category": "farm",
+"len_mm": 6,
+"colours": {
+"back": "#f0ebe2",
+"belly": "#f0ebe2",
+"head": "#c8a07a"
+},
+"mark": [
+[
+"patches",
+"dark",
+0.6
+]
+],
+"mark_colour": "#c8946a",
+"whiskers": true,
+"note": "heavy face folds"
+},
+"bumblebee": {
+"family": "fur",
+"category": "insects",
+"len_mm": 3,
+"hair_mm": 0.2,
+"clump": 0.2,
+"colours": {
+"back": "#e0b020",
+"belly": "#141414",
+"head": "#141414",
+"tail": "#f0f0ea"
+},
+"mark": [
+[
+"stripes",
+"dark",
+0.4,
+0
+]
+],
+"mark_colour": "#141414"
+},
+"butterfly": {
+"family": "shell",
+"category": "insects",
+"gloss": 0.2,
+"rough": 0.7,
+"colours": {
+"back": "#1e1a18",
+"wings": "#e8801a",
+"head": "#1e1a18"
+},
+"note": "wings: scale-dust, opacity edges; monarch default"
+},
+"camel": {
+"family": "fur",
+"category": "farm",
+"len_mm": 30,
+"colours": {
+"back": "#c4a47a",
+"belly": "#d0b48a",
+"head": "#c4a47a"
+},
+"mane": [
+{
+"zone": "shoulders",
+"len_mm": 80
+}
+]
+},
+"capuchin monkey": {
+"family": "fur",
+"category": "primates",
+"len_mm": 25,
+"colours": {
+"back": "#2a201a",
+"belly": "#2a201a",
+"head": "#e8dcc2",
+"snout": "#d4b496",
+"legs": "#2a201a"
+}
+},
+"capybara": {
+"family": "fur",
+"category": "tropics",
+"len_mm": 30,
+"hair_mm": 0.9,
+"clump": 0.2,
+"colours": {
+"back": "#8a6646",
+"belly": "#a07a54",
+"head": "#8a6646"
+}
+},
+"cardinal": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 8,
+"colours": {
+"back": "#c81a1a",
+"belly": "#d82020",
+"head": "#d82020",
+"wings": "#a81616",
+"feet": "#8a6a5a"
+},
+"mark": [
+[
+"mask",
+"dark",
+0.4
+]
+],
+"mark_colour": "#141414"
+},
+"caterpillar": {
+"family": "soft",
+"category": "insects",
+"bumps": 0.3,
+"sss": 0.6,
+"colours": {
+"back": "#4aa040",
+"belly": "#8ac86a",
+"head": "#3a3a2a"
+},
+"mark": [
+[
+"stripes",
+"dark",
+0.2,
+0
+]
+],
+"mark_colour": "#141414"
+},
+"centipede": {
+"family": "shell",
+"category": "insects",
+"gloss": 0.7,
+"colours": {
+"back": "#6a2a14",
+"belly": "#a8603a",
+"head": "#3a1a10",
+"legs": "#d8a03a"
+}
+},
+"chameleon": {
+"family": "scales",
+"category": "reptiles",
+"size_mm": 2.5,
+"scutes": 0,
+"wrinkle": 0.3,
+"rough": 0.5,
+"colours": {
+"back": "#4aa04a",
+"belly": "#8ac86a",
+"head": "#4aa04a"
+},
+"mark": [
+[
+"stripes",
+"pale",
+0.3,
+0
+]
+],
+"mark_colour": "#c8d86a"
+},
+"cheetah": {
+"family": "fur",
+"category": "big_cats",
+"len_mm": 12,
+"colours": {
+"back": "#d2a660",
+"belly": "#f2e6cc",
+"head": "#d2a660",
+"snout": "#efe2c6",
+"nose": "#3a2a24"
+},
+"mark": [
+[
+"spots",
+"dark",
+0.18
+]
+],
+"whiskers": true,
+"note": "black tear lines from the eyes",
+"mark_colour": "#1a1410"
+},
+"chicken": {
+"family": "feathers",
+"category": "farm",
+"size_mm": 30,
+"colours": {
+"back": "#a8683a",
+"belly": "#c08050",
+"head": "#c8602a",
+"tail": "#2a2a24",
+"legs": "#e0b85a",
+"feet": "#e0b85a"
+}
+},
+"chimpanzee": {
+"family": "fur",
+"category": "primates",
+"len_mm": 40,
+"colours": {
+"back": "#1f1c1b",
+"belly": "#2a2624",
+"head": "#1f1c1b",
+"snout": "#c49a80",
+"feet": "#3a2e28"
+}
+},
+"chinchilla": {
+"family": "fur",
+"category": "tropics",
+"len_mm": 30,
+"undercoat": 0.85,
+"colours": {
+"back": "#9a9a98",
+"belly": "#f0f0ee",
+"head": "#9a9a98"
+},
+"whiskers": true
+},
+"chipmunk": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 10,
+"colours": {
+"back": "#a8784a",
+"belly": "#ece2d2",
+"head": "#a8784a"
+},
+"mark": [
+[
+"dorsal",
+"dark",
+0.5
+]
+],
+"mark_colour": "#2a1e16"
+},
+"clownfish": {
+"family": "aquatic",
+"category": "marine",
+"kind": "fish",
+"size_mm": 1.5,
+"silver": 0.1,
+"colours": {
+"back": "#f06a10",
+"belly": "#f07a20",
+"head": "#f06a10",
+"fins": "#f06a10"
+},
+"mark": [
+[
+"stripes",
+"pale",
+0.6,
+0
+]
+],
+"mark_colour": "#f8f8f4"
+},
+"cobra": {
+"family": "scales",
+"category": "reptiles",
+"size_mm": 8,
+"shingle": true,
+"scutes": 0,
+"belly_plates": true,
+"wrinkle": 0.1,
+"rough": 0.4,
+"gloss": 0.3,
+"colours": {
+"back": "#6a5638",
+"belly": "#d8c49a",
+"head": "#6a5638"
+}
+},
+"cockatoo": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 12,
+"colours": {
+"back": "#f4f2ec",
+"belly": "#f4f2ec",
+"head": "#f4f2ec",
+"wings": "#f4f2ec",
+"feet": "#3a3a3a"
+},
+"note": "yellow crest"
+},
+"cougar": {
+"family": "fur",
+"category": "big_cats",
+"len_mm": 18,
+"colours": {
+"back": "#a9825a",
+"belly": "#e4d6c2",
+"head": "#a9825a",
+"snout": "#ece2d2",
+"tail": "#a07a52"
+},
+"whiskers": true
+},
+"cow": {
+"family": "fur",
+"category": "farm",
+"len_mm": 10,
+"colours": {
+"back": "#f0ece4",
+"belly": "#f0ece4",
+"head": "#f0ece4",
+"nose": "#d8a8a0"
+},
+"mark": [
+[
+"patches",
+"dark",
+0.6
+]
+],
+"mark_colour": "#141414"
+},
+"coyote": {
+"family": "fur",
+"category": "canines",
+"len_mm": 45,
+"colours": {
+"back": "#9a8466",
+"belly": "#e0d4c0",
+"head": "#a48e6e",
+"snout": "#c4a684",
+"legs": "#b49470"
+},
+"tip": 0.35,
+"tip_colour": "#2e2822",
+"whiskers": true
+},
+"crab": {
+"family": "shell",
+"category": "marine",
+"gloss": 0.6,
+"pits": 0.6,
+"colours": {
+"back": "#c0502a",
+"belly": "#ece0c8",
+"head": "#c0502a"
+}
+},
+"crocodile": {
+"family": "scales",
+"category": "reptiles",
+"size_mm": 13,
+"osteoderms": true,
+"keel": true,
+"scutes": 1.0,
+"belly_plates": true,
+"wrinkle": 0.6,
+"rough": 0.6,
+"colours": {
+"back": "#5a5a3e",
+"belly": "#d8ceaa",
+"head": "#5a5a3e",
+"tail": "#5a5a3e"
+},
+"mark": [
+[
+"stripes",
+"dark",
+0.4,
+1
+]
+],
+"mark_colour": "#2a2a1c"
+},
+"crow": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 18,
+"iridescence": 0.3,
+"colours": {
+"back": "#161618",
+"belly": "#161618",
+"head": "#161618",
+"wings": "#141416",
+"feet": "#141414"
+}
+},
+"dingo": {
+"family": "fur",
+"category": "canines",
+"len_mm": 25,
+"colours": {
+"back": "#c8904e",
+"belly": "#f0e6d6",
+"head": "#c8904e",
+"snout": "#e8dcc8",
+"feet": "#f0e6d6"
+},
+"whiskers": true
+},
+"domestic cat": {
+"family": "fur",
+"category": "farm",
+"len_mm": 20,
+"colours": {
+"back": "#8a7a64",
+"belly": "#e8e0d2",
+"head": "#8a7a64"
+},
+"mark": [
+[
+"stripes",
+"dark",
+0.25,
+1
+]
+],
+"mark_colour": "#2e2620",
+"whiskers": true,
+"note": "tabby default; colour is user-selectable"
+},
+"donkey": {
+"family": "fur",
+"category": "farm",
+"len_mm": 20,
+"colours": {
+"back": "#8a8278",
+"belly": "#e4e0d8",
+"head": "#8a8278",
+"snout": "#f0ece6"
+},
+"mark": [
+[
+"dorsal",
+"dark",
+0.5
+]
+],
+"mark_colour": "#3a342e",
+"mane": [
+{
+"zone": "neck",
+"len_mm": 70
+}
+]
+},
+"dragonfly": {
+"family": "shell",
+"category": "insects",
+"gloss": 0.9,
+"metal": 0.3,
+"iridescence": 0.6,
+"colours": {
+"back": "#1a5a8a",
+"wings": "#e8f0f4",
+"head": "#1a5a8a"
+},
+"note": "wings clear with veins (opacity map)"
+},
+"duck": {
+"family": "feathers",
+"category": "farm",
+"size_mm": 18,
+"colours": {
+"back": "#8a8278",
+"belly": "#c8c2b8",
+"head": "#1e4a2a",
+"legs": "#e0882a",
+"feet": "#e0882a"
+},
+"iridescence": 0.5,
+"note": "mallard drake: green head"
+},
+"earthworm": {
+"family": "soft",
+"category": "insects",
+"bumps": 0,
+"sss": 0.8,
+"sss_colour": "#d06a6a",
+"colours": {
+"back": "#b0605a",
+"belly": "#c87a72",
+"head": "#b0605a"
+},
+"note": "ring segments"
+},
+"echidna": {
+"family": "fur",
+"category": "tropics",
+"len_mm": 50,
+"hair_mm": 1.6,
+"clump": 0.15,
+"colours": {
+"back": "#3a2e24",
+"belly": "#2a221c",
+"head": "#2a221c"
+},
+"tip": 0.6,
+"tip_colour": "#e8d8b8"
+},
+"elk": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 25,
+"colours": {
+"back": "#a88a62",
+"belly": "#5a4230",
+"head": "#4a3424",
+"neck": "#4a3424",
+"legs": "#4a3424",
+"tail": "#e2d4b8"
+},
+"mane": [
+{
+"zone": "neck",
+"len_mm": 90
+}
+]
+},
+"emu": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 80,
+"sheen": 0.1,
+"rough": 0.85,
+"colours": {
+"back": "#5a4a3a",
+"belly": "#5a4a3a",
+"head": "#4a5a7a",
+"legs": "#6a6a66"
+},
+"note": "shaggy double-shafted feathers"
+},
+"falcon": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 16,
+"colours": {
+"back": "#5a6068",
+"belly": "#ece6dc",
+"head": "#2a2c30",
+"wings": "#4a5058",
+"feet": "#e8c040"
+},
+"mark": [
+[
+"stripes",
+"dark",
+0.15,
+0
+]
+],
+"mark_colour": "#3a3a3e",
+"note": "peregrine"
+},
+"firefly": {
+"family": "shell",
+"category": "insects",
+"gloss": 0.6,
+"colours": {
+"back": "#2a2a24",
+"belly": "#e8e070",
+"head": "#d8802a"
+},
+"note": "glowing tail: emissive in game"
+},
+"flamingo": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 16,
+"colours": {
+"back": "#f08a8a",
+"belly": "#f4a0a0",
+"head": "#f08a8a",
+"wings": "#e86a6a",
+"legs": "#e8888a",
+"feet": "#e8888a"
+}
+},
+"frog": {
+"family": "amphibian",
+"category": "reptiles",
+"warts": 0.1,
+"colours": {
+"back": "#4a8a3a",
+"belly": "#e8e4c8",
+"head": "#4a8a3a"
+},
+"mark": [
+[
+"spots",
+"dark",
+0.25
+]
+],
+"mark_colour": "#2a4a1e"
+},
+"gazelle": {
+"family": "fur",
+"category": "safari",
+"len_mm": 8,
+"colours": {
+"back": "#c49460",
+"belly": "#f4eee4",
+"head": "#c49460",
+"snout": "#e8dcc8"
+},
+"note": "dark side stripe (Thomson's)"
+},
+"gecko": {
+"family": "scales",
+"category": "reptiles",
+"size_mm": 1.5,
+"scutes": 0,
+"wrinkle": 0.2,
+"rough": 0.5,
+"sss": 0.3,
+"colours": {
+"back": "#c8b47a",
+"belly": "#ece2c8",
+"head": "#c8b47a"
+},
+"mark": [
+[
+"spots",
+"dark",
+0.15
+]
+],
+"mark_colour": "#3a2e1c"
+},
+"german shepherd": {
+"family": "fur",
+"category": "farm",
+"len_mm": 40,
+"colours": {
+"back": "#2a2018",
+"belly": "#b07a44",
+"head": "#b07a44",
+"snout": "#1e1814",
+"legs": "#b07a44"
+},
+"whiskers": true,
+"note": "black saddle"
+},
+"giant panda": {
+"family": "fur",
+"category": "bears",
+"len_mm": 60,
+"clump": 0.6,
+"colours": {
+"back": "#ecebe6",
+"belly": "#ecebe6",
+"head": "#ecebe6",
+"legs": "#16161a",
+"feet": "#16161a"
+},
+"mark": [
+[
+"mask",
+"dark",
+0.5
+]
+],
+"mark_colour": "#16161a",
+"note": "black ears, eye patches, legs and shoulder band"
+},
+"gibbon": {
+"family": "fur",
+"category": "primates",
+"len_mm": 40,
+"colours": {
+"back": "#d8c7a0",
+"belly": "#d8c7a0",
+"head": "#d8c7a0",
+"snout": "#1e1a18"
+}
+},
+"giraffe": {
+"family": "fur",
+"category": "safari",
+"len_mm": 8,
+"colours": {
+"back": "#c88a3e",
+"belly": "#efe6d6",
+"head": "#c89a5a"
+},
+"mark": [
+[
+"reticulated",
+"dark",
+0.6
+]
+],
+"mark_colour": "#6e3a1a",
+"pale_colour": "#efe2cc",
+"mane": [
+{
+"zone": "neck",
+"len_mm": 60
+}
+]
+},
+"goat": {
+"family": "fur",
+"category": "farm",
+"len_mm": 30,
+"colours": {
+"back": "#f0ebe2",
+"belly": "#f0ebe2",
+"head": "#f0ebe2"
+},
+"mane": [
+{
+"zone": "chin",
+"len_mm": 110
+}
+]
+},
+"golden eagle": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 30,
+"colours": {
+"back": "#5a3e22",
+"belly": "#4a3220",
+"head": "#c08a40",
+"wings": "#4a3220",
+"legs": "#e8c040",
+"feet": "#e8c040"
+}
+},
+"golden retriever": {
+"family": "fur",
+"category": "farm",
+"len_mm": 60,
+"hair_mm": 0.7,
+"clump": 0.6,
+"colours": {
+"back": "#d0a060",
+"belly": "#e0b878",
+"head": "#c8985a"
+},
+"mane": [
+{
+"zone": "belly",
+"len_mm": 90
+}
+],
+"whiskers": true
+},
+"goose": {
+"family": "feathers",
+"category": "farm",
+"size_mm": 22,
+"colours": {
+"back": "#8a8a84",
+"belly": "#e8e6e0",
+"head": "#1a1a1a",
+"legs": "#1a1a1a"
+},
+"note": "Canada goose: white chin strap"
+},
+"gorilla": {
+"family": "fur",
+"category": "primates",
+"len_mm": 45,
+"undercoat": 0.5,
+"colours": {
+"back": "#2a2a2c",
+"belly": "#3a3836",
+"head": "#222224",
+"snout": "#1c1b1c",
+"legs": "#2a2a2c",
+"feet": "#1e1d1e"
+},
+"tip": 0.25,
+"tip_colour": "#6f6c6a",
+"note": "silverback saddle on adult males",
+"mark": [
+[
+"dorsal",
+"pale",
+0.5
+]
+]
+},
+"grasshopper": {
+"family": "shell",
+"category": "insects",
+"gloss": 0.3,
+"rough": 0.5,
+"colours": {
+"back": "#6a8a3a",
+"belly": "#8aa84a",
+"head": "#6a8a3a"
+}
+},
+"gray wolf": {
+"family": "fur",
+"category": "canines",
+"len_mm": 55,
+"colours": {
+"back": "#7a7064",
+"belly": "#d8d0c4",
+"head": "#8a8074",
+"snout": "#d8d0c4",
+"legs": "#b0a490",
+"tail": "#6a6054"
+},
+"tip": 0.45,
+"tip_colour": "#2a2622",
+"mane": [
+{
+"zone": "neck",
+"len_mm": 90
+}
+],
+"whiskers": true
+},
+"great white shark": {
+"family": "aquatic",
+"category": "marine",
+"kind": "shark",
+"wet": 0.5,
+"colours": {
+"back": "#5a6068",
+"belly": "#f0f0ee",
+"head": "#5a6068",
+"fins": "#4a5058"
+}
+},
+"grizzly bear": {
+"family": "fur",
+"category": "bears",
+"len_mm": 80,
+"hair_mm": 0.7,
+"clump": 0.7,
+"colours": {
+"back": "#6a4a2c",
+"belly": "#4e3622",
+"head": "#7a5a3a",
+"snout": "#8a6a4a",
+"legs": "#3e2a1a",
+"feet": "#2e2016"
+},
+"tip": 0.45,
+"tip_colour": "#b89e7e",
+"mane": [
+{
+"zone": "shoulders",
+"len_mm": 110
+}
+]
+},
+"groundhog": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 35,
+"colours": {
+"back": "#7a5e42",
+"belly": "#8a6a48",
+"head": "#4a3a2c",
+"feet": "#2a201a"
+},
+"tip": 0.3,
+"tip_colour": "#c8b090"
+},
+"hammerhead shark": {
+"family": "aquatic",
+"category": "marine",
+"kind": "shark",
+"wet": 0.5,
+"colours": {
+"back": "#7a7e74",
+"belly": "#ece8de",
+"head": "#7a7e74"
+}
+},
+"hare": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 28,
+"colours": {
+"back": "#9a7e5e",
+"belly": "#ece6dc",
+"head": "#9a7e5e"
+},
+"whiskers": true,
+"note": "black ear tips"
+},
+"hawk": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 20,
+"colours": {
+"back": "#6a4a2e",
+"belly": "#ece0cc",
+"head": "#6a4a2e",
+"tail": "#b0502a",
+"wings": "#5a3e26",
+"feet": "#e8c040"
+},
+"mark": [
+[
+"speckle",
+"dark",
+0.3
+]
+],
+"mark_colour": "#5a3e26",
+"note": "red-tailed hawk"
+},
+"hippopotamus": {
+"family": "leathery",
+"category": "safari",
+"crack_mm": 10,
+"cracks": 0.3,
+"wrinkle": 0.6,
+"fold": 0.7,
+"rough": 0.45,
+"gloss": 0.4,
+"sss": 0.5,
+"sss_colour": "#c86a5a",
+"colours": {
+"back": "#6e5a58",
+"belly": "#c8988a",
+"head": "#6e5a58",
+"snout": "#c8988a"
+}
+},
+"honeybee": {
+"family": "fur",
+"category": "insects",
+"len_mm": 1.5,
+"hair_mm": 0.15,
+"colours": {
+"back": "#c89a2a",
+"belly": "#3a2a14",
+"head": "#2a1e10"
+},
+"mark": [
+[
+"stripes",
+"dark",
+0.2,
+0
+]
+],
+"mark_colour": "#2a1e10"
+},
+"horse": {
+"family": "fur",
+"category": "farm",
+"len_mm": 10,
+"sheen": 0.9,
+"rough": 0.6,
+"colours": {
+"back": "#7a4a2a",
+"belly": "#7a4a2a",
+"head": "#7a4a2a",
+"legs": "#1e1816",
+"tail": "#1e1816"
+},
+"mane": [
+{
+"zone": "neck",
+"len_mm": 250
+}
+],
+"mark": [
+[
+"socks",
+"dark",
+0.5
+]
+],
+"mark_colour": "#1e1816"
+},
+"howler monkey": {
+"family": "fur",
+"category": "primates",
+"len_mm": 40,
+"colours": {
+"back": "#1c1612",
+"belly": "#2a2018",
+"head": "#1c1612"
+}
+},
+"hummingbird": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 3,
+"iridescence": 0.9,
+"colours": {
+"back": "#2a8a4a",
+"belly": "#ece8e0",
+"head": "#2a8a4a",
+"neck": "#c81e3a",
+"wings": "#3a3a3a"
+}
+},
+"humpback whale": {
+"family": "aquatic",
+"category": "marine",
+"kind": "smooth",
+"rough": 0.4,
+"colours": {
+"back": "#2a2c30",
+"belly": "#c8ccd0",
+"head": "#2a2c30",
+"fins": "#d8dadc"
+},
+"note": "tubercles on the head, throat grooves"
+},
+"hyena": {
+"family": "fur",
+"category": "canines",
+"len_mm": 30,
+"colours": {
+"back": "#b4a07e",
+"belly": "#c8b896",
+"head": "#a8946e",
+"snout": "#2a2420"
+},
+"mark": [
+[
+"spots",
+"dark",
+0.3
+]
+],
+"mark_colour": "#3a2e24",
+"mane": [
+{
+"zone": "neck",
+"len_mm": 70
+}
+]
+},
+"iguana": {
+"family": "scales",
+"category": "reptiles",
+"size_mm": 4,
+"scutes": 0.3,
+"keel": true,
+"wrinkle": 0.5,
+"rough": 0.55,
+"colours": {
+"back": "#5e8a4a",
+"belly": "#8ab06e",
+"head": "#6e9a5a",
+"tail": "#4a6a3a"
+},
+"mark": [
+[
+"tailbands",
+"dark",
+0.4
+]
+],
+"mark_colour": "#2a3a22"
+},
+"impala": {
+"family": "fur",
+"category": "safari",
+"len_mm": 8,
+"colours": {
+"back": "#b07646",
+"belly": "#f4eee4",
+"head": "#b07646"
+},
+"note": "black lines on the rump and tail"
+},
+"jackal": {
+"family": "fur",
+"category": "canines",
+"len_mm": 30,
+"colours": {
+"back": "#4a3e34",
+"belly": "#d8b890",
+"head": "#c49a6a",
+"legs": "#c49a6a"
+},
+"whiskers": true,
+"note": "dark silvered saddle"
+},
+"jaguar": {
+"family": "fur",
+"category": "big_cats",
+"len_mm": 14,
+"colours": {
+"back": "#c8913f",
+"belly": "#efe2c6",
+"head": "#c8913f",
+"snout": "#efe2c6"
+},
+"mark": [
+[
+"rosettes",
+"dark",
+0.4
+]
+],
+"whiskers": true,
+"mark_colour": "#18120e"
+},
+"jellyfish": {
+"family": "soft",
+"category": "marine",
+"bumps": 0,
+"opacity": 0.35,
+"sss": 1.0,
+"sss_colour": "#c8a0e8",
+"colours": {
+"back": "#d8c8f0",
+"belly": "#d8c8f0",
+"head": "#d8c8f0"
+}
+},
+"kangaroo": {
+"family": "fur",
+"category": "tropics",
+"len_mm": 18,
+"colours": {
+"back": "#a8704a",
+"belly": "#e8dcc8",
+"head": "#a8704a",
+"tail": "#9a6a46"
+}
+},
+"koala": {
+"family": "fur",
+"category": "tropics",
+"len_mm": 25,
+"undercoat": 0.75,
+"colours": {
+"back": "#9a9894",
+"belly": "#ecebe6",
+"head": "#9a9894",
+"nose": "#1e1c1c"
+},
+"mane": [
+{
+"zone": "chin",
+"len_mm": 40
+}
+]
+},
+"komodo dragon": {
+"family": "scales",
+"category": "reptiles",
+"size_mm": 6,
+"scutes": 0.2,
+"wrinkle": 0.9,
+"rough": 0.75,
+"colours": {
+"back": "#5e5a4e",
+"belly": "#6e6a5c",
+"head": "#5e5a4e"
+}
+},
+"labrador": {
+"family": "fur",
+"category": "farm",
+"len_mm": 20,
+"sheen": 0.9,
+"colours": {
+"back": "#d8b07a",
+"belly": "#e0bc8a",
+"head": "#d8b07a"
+},
+"whiskers": true,
+"note": "yellow default; black and chocolate selectable"
+},
+"ladybug": {
+"family": "shell",
+"category": "insects",
+"gloss": 0.95,
+"colours": {
+"back": "#d81a1a",
+"belly": "#141414",
+"head": "#141414"
+},
+"mark": [
+[
+"spots",
+"dark",
+0.35
+]
+],
+"mark_colour": "#141414"
+},
+"lemur": {
+"family": "fur",
+"category": "primates",
+"len_mm": 25,
+"colours": {
+"back": "#9a9590",
+"belly": "#e8e4dc",
+"head": "#e8e4dc",
+"snout": "#1c1a1a",
+"tail": "#e8e4dc"
+},
+"mark": [
+[
+"tailbands",
+"dark",
+0.4
+],
+[
+"mask",
+"dark",
+0.5
+]
+]
+},
+"leopard": {
+"family": "fur",
+"category": "big_cats",
+"len_mm": 15,
+"colours": {
+"back": "#c99a52",
+"belly": "#efe2c6",
+"head": "#c99a52",
+"snout": "#efe2c6",
+"nose": "#b47a6a"
+},
+"mark": [
+[
+"rosettes",
+"dark",
+0.25
+]
+],
+"whiskers": true,
+"mark_colour": "#1c1510"
+},
+"lion": {
+"family": "fur",
+"category": "big_cats",
+"len_mm": 18,
+"hair_mm": 0.4,
+"colours": {
+"back": "#b8894f",
+"belly": "#d8bd92",
+"head": "#b0834c",
+"snout": "#d8c4a4",
+"nose": "#6e3e34",
+"tail": "#a87a44"
+},
+"mane": [
+{
+"zone": "neck",
+"len_mm": 180
+},
+{
+"zone": "chin",
+"len_mm": 120
+}
+],
+"whiskers": true,
+"note": "mane on males only; tail tuft"
+},
+"llama": {
+"family": "fur",
+"category": "farm",
+"len_mm": 90,
+"hair_mm": 1.0,
+"clump": 0.8,
+"colours": {
+"back": "#a87a52",
+"belly": "#f0e8dc",
+"head": "#f0e8dc"
+}
+},
+"lobster": {
+"family": "shell",
+"category": "marine",
+"gloss": 0.6,
+"pits": 0.5,
+"colours": {
+"back": "#3a3a2a",
+"belly": "#a08a5a",
+"head": "#3a3a2a"
+},
+"note": "red only when cooked: live lobster is dark olive-blue"
+},
+"lynx": {
+"family": "fur",
+"category": "big_cats",
+"len_mm": 45,
+"colours": {
+"back": "#b4a28c",
+"belly": "#ece6dc",
+"head": "#b4a28c"
+},
+"mark": [
+[
+"speckle",
+"dark",
+0.3
+]
+],
+"mane": [
+{
+"zone": "chin",
+"len_mm": 80
+}
+],
+"whiskers": true,
+"mark_colour": "#4a3e34"
+},
+"macaque": {
+"family": "fur",
+"category": "primates",
+"len_mm": 30,
+"colours": {
+"back": "#8a7a62",
+"belly": "#b4a68e",
+"head": "#8a7a62",
+"snout": "#d48a7a"
+}
+},
+"macaw": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 14,
+"colours": {
+"back": "#d81e1e",
+"belly": "#d81e1e",
+"head": "#d81e1e",
+"wings": "#1e5ab0",
+"tail": "#d81e1e",
+"feet": "#3a3a3a"
+},
+"note": "scarlet macaw: yellow wing band, bare white face"
+},
+"manatee": {
+"family": "aquatic",
+"category": "marine",
+"kind": "lumpy",
+"crack_mm": 12,
+"wet": 0.5,
+"rough": 0.6,
+"colours": {
+"back": "#7a7470",
+"belly": "#8a8480",
+"head": "#7a7470"
+}
+},
+"mandrill": {
+"family": "fur",
+"category": "primates",
+"len_mm": 30,
+"colours": {
+"back": "#4a4a3a",
+"belly": "#c8c2b0",
+"head": "#4a4a3a",
+"snout": "#2f5fb0",
+"nose": "#c82828",
+"feet": "#3a3a30"
+},
+"note": "red nose stripe and blue ridged cheeks"
+},
+"manta ray": {
+"family": "aquatic",
+"category": "marine",
+"kind": "smooth",
+"colours": {
+"back": "#1e2024",
+"belly": "#ecece8",
+"head": "#1e2024"
+},
+"mark": [
+[
+"spots",
+"dark",
+0.3
+]
+],
+"mark_colour": "#2a2a2c"
+},
+"meerkat": {
+"family": "fur",
+"category": "safari",
+"len_mm": 12,
+"colours": {
+"back": "#b49a76",
+"belly": "#d8c4a4",
+"head": "#c4ac88",
+"tail": "#a88e6a"
+},
+"mark": [
+[
+"mask",
+"dark",
+0.4
+],
+[
+"stripes",
+"dark",
+0.2,
+1
+]
+],
+"mark_colour": "#5a4834"
+},
+"moose": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 30,
+"hair_mm": 0.8,
+"colours": {
+"back": "#2a2018",
+"belly": "#2a2018",
+"head": "#3a2c22",
+"legs": "#a89888",
+"feet": "#2a2420"
+},
+"mane": [
+{
+"zone": "chin",
+"len_mm": 200
+}
+],
+"note": "antlers: shell/horn finish"
+},
+"mountain goat": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 70,
+"undercoat": 0.85,
+"colours": {
+"back": "#f2eee4",
+"belly": "#ece6da",
+"head": "#f2eee4",
+"feet": "#1a1a1a"
+},
+"mane": [
+{
+"zone": "chin",
+"len_mm": 120
+}
+]
+},
+"mule": {
+"family": "fur",
+"category": "farm",
+"len_mm": 14,
+"colours": {
+"back": "#5a3e2a",
+"belly": "#7a5a42",
+"head": "#5a3e2a",
+"snout": "#a88a6a"
+},
+"mane": [
+{
+"zone": "neck",
+"len_mm": 60
+}
+]
+},
+"octopus": {
+"family": "soft",
+"category": "marine",
+"bumps": 0.6,
+"bump_mm": 4,
+"colours": {
+"back": "#a8502a",
+"belly": "#c87a58",
+"head": "#a8502a"
+},
+"note": "suckers: pale rings under the arms"
+},
+"okapi": {
+"family": "fur",
+"category": "safari",
+"len_mm": 6,
+"colours": {
+"back": "#3a2420",
+"belly": "#3a2420",
+"head": "#c8a88a",
+"legs": "#f0ebe2"
+},
+"mark": [
+[
+"stripes",
+"dark",
+0.3,
+0
+]
+],
+"mark_colour": "#2a1816",
+"note": "stripes on the legs and rump only"
+},
+"opossum": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 30,
+"colours": {
+"back": "#a8a49e",
+"belly": "#cac6c0",
+"head": "#f2f0ec",
+"feet": "#1c1a18",
+"tail": "#e0c8c0"
+},
+"whiskers": true,
+"note": "bare pink tail"
+},
+"orangutan": {
+"family": "fur",
+"category": "primates",
+"len_mm": 110,
+"hair_mm": 0.8,
+"clump": 0.8,
+"undercoat": 0.6,
+"colours": {
+"back": "#a4461c",
+"belly": "#8c3c18",
+"head": "#9a4220",
+"snout": "#4e3a30",
+"legs": "#a4461c",
+"feet": "#4e3a30"
+},
+"comb": 0.9
+},
+"orca": {
+"family": "aquatic",
+"category": "marine",
+"kind": "smooth",
+"colours": {
+"back": "#121416",
+"belly": "#f2f2f0",
+"head": "#121416",
+"fins": "#121416"
+},
+"mark": [
+[
+"patches",
+"pale",
+0.5
+]
+],
+"mark_colour": "#f2f2f0",
+"note": "eye patch and grey saddle"
+},
+"ostrich": {
+"family": "feathers",
+"category": "safari",
+"size_mm": 60,
+"colours": {
+"back": "#1c1a1a",
+"belly": "#1c1a1a",
+"wings": "#efeae0",
+"tail": "#efeae0",
+"head": "#a89890",
+"legs": "#c8988a",
+"feet": "#c8988a"
+},
+"note": "female grey-brown"
+},
+"owl": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 18,
+"sheen": 0.2,
+"rough": 0.85,
+"colours": {
+"back": "#7a5e40",
+"belly": "#c8b08a",
+"head": "#7a5e40",
+"wings": "#6a5036",
+"feet": "#c8b08a"
+},
+"mark": [
+[
+"speckle",
+"dark",
+0.3
+]
+],
+"mark_colour": "#3a2a1c",
+"note": "great horned owl; soft velvety edges"
+},
+"pangolin": {
+"family": "scales",
+"category": "tropics",
+"size_mm": 30,
+"shingle": true,
+"scutes": 0,
+"wrinkle": 0.1,
+"rough": 0.55,
+"colours": {
+"back": "#8a6e52",
+"belly": "#d8c4ac",
+"head": "#8a6e52"
+},
+"note": "overlapping keratin scales"
+},
+"parrot": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 12,
+"colours": {
+"back": "#2a9a3a",
+"belly": "#3aa84a",
+"head": "#e8c020",
+"wings": "#1e5ab0",
+"feet": "#5a5a5a"
+},
+"note": "amazon parrot"
+},
+"peacock": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 12,
+"iridescence": 0.8,
+"colours": {
+"back": "#1a6a5a",
+"belly": "#1a3a8a",
+"head": "#1a3a8a",
+"neck": "#1a3a8a",
+"tail": "#2a6a3a",
+"wings": "#a88a5a"
+},
+"mark": [
+[
+"spots",
+"pale",
+0.6
+]
+],
+"mark_colour": "#1a3a8a",
+"note": "train eyespots"
+},
+"pelican": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 24,
+"colours": {
+"back": "#ece8e0",
+"belly": "#ece8e0",
+"head": "#f4f0e4",
+"wings": "#3a3a3a",
+"feet": "#8a8a8a"
+},
+"note": "pouch: soft skin"
+},
+"penguin": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 6,
+"sheen": 0.5,
+"rough": 0.55,
+"colours": {
+"back": "#141618",
+"belly": "#f4f4f2",
+"head": "#141618",
+"wings": "#141618",
+"feet": "#2a2a2a"
+},
+"note": "short dense scale-like feathers"
+},
+"pig": {
+"family": "leathery",
+"category": "farm",
+"crack_mm": 4,
+"cracks": 0.2,
+"wrinkle": 0.4,
+"fold": 0.3,
+"rough": 0.6,
+"sss": 0.55,
+"sss_colour": "#e08070",
+"colours": {
+"back": "#e8b4a4",
+"belly": "#f0c4b4",
+"head": "#e8b4a4",
+"snout": "#e8a090"
+},
+"note": "sparse pale bristles"
+},
+"pigeon": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 12,
+"iridescence": 0.6,
+"colours": {
+"back": "#8a8e98",
+"belly": "#9a9ea8",
+"head": "#6a6e78",
+"neck": "#4a6a5a",
+"wings": "#9a9ea8",
+"feet": "#d8686a"
+}
+},
+"platypus": {
+"family": "fur",
+"category": "tropics",
+"len_mm": 12,
+"sheen": 1.0,
+"rough": 0.55,
+"colours": {
+"back": "#4a3424",
+"belly": "#a08868",
+"head": "#4a3424"
+},
+"note": "bill and feet: soft leathery skin"
+},
+"polar bear": {
+"family": "fur",
+"category": "bears",
+"len_mm": 90,
+"hair_mm": 0.8,
+"clump": 0.6,
+"undercoat": 0.8,
+"colours": {
+"back": "#ece6d4",
+"belly": "#e6dfc8",
+"head": "#eee8d8",
+"nose": "#1a1a1c",
+"feet": "#e0d8c2"
+},
+"sss": 0.5,
+"sss_colour": "#e8d8c0"
+},
+"porcupine": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 70,
+"hair_mm": 1.5,
+"clump": 0.2,
+"colours": {
+"back": "#3a3028",
+"belly": "#2a221c",
+"head": "#2a221c"
+},
+"tip": 0.6,
+"tip_colour": "#e8dcc8",
+"note": "quills: long pale-tipped shell fur"
+},
+"praying mantis": {
+"family": "shell",
+"category": "insects",
+"gloss": 0.3,
+"rough": 0.5,
+"sss": 0.4,
+"colours": {
+"back": "#7ab04a",
+"belly": "#9ac86a",
+"head": "#7ab04a"
+}
+},
+"pteranodon": {
+"family": "leathery",
+"category": "dinosaurs",
+"crack_mm": 3,
+"cracks": 0.4,
+"wrinkle": 0.8,
+"fold": 0.2,
+"sss": 0.5,
+"colours": {
+"back": "#4a4440",
+"belly": "#dcd6c8",
+"head": "#9a948c",
+"wings": "#4a403a"
+}
+},
+"python": {
+"family": "scales",
+"category": "reptiles",
+"size_mm": 9,
+"shingle": true,
+"scutes": 0,
+"belly_plates": true,
+"wrinkle": 0.1,
+"rough": 0.4,
+"gloss": 0.4,
+"iridescence": 0.3,
+"colours": {
+"back": "#8a7448",
+"belly": "#e8dcc0",
+"head": "#8a7448"
+},
+"mark": [
+[
+"reticulated",
+"dark",
+0.6
+]
+],
+"mark_colour": "#2a2216"
+},
+"rabbit": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 25,
+"undercoat": 0.75,
+"colours": {
+"back": "#8a7460",
+"belly": "#ece6dc",
+"head": "#8a7460",
+"tail": "#f2eee6"
+},
+"whiskers": true
+},
+"raccoon": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 40,
+"colours": {
+"back": "#7c7468",
+"belly": "#9a9284",
+"head": "#a8a090",
+"snout": "#e8e2d6",
+"tail": "#7c7468",
+"feet": "#2a2622"
+},
+"mark": [
+[
+"mask",
+"dark",
+0.5
+],
+[
+"tailbands",
+"dark",
+0.4
+]
+],
+"mark_colour": "#1c1a18",
+"tip": 0.4,
+"tip_colour": "#d8d0c2",
+"whiskers": true
+},
+"rattlesnake": {
+"family": "scales",
+"category": "reptiles",
+"size_mm": 7,
+"shingle": true,
+"keel": true,
+"scutes": 0,
+"belly_plates": true,
+"wrinkle": 0.1,
+"rough": 0.6,
+"colours": {
+"back": "#a08a62",
+"belly": "#e0d0aa",
+"head": "#a08a62"
+},
+"mark": [
+[
+"spots",
+"dark",
+0.5
+]
+],
+"mark_colour": "#4a3a26",
+"note": "diamonds along the back"
+},
+"raven": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 22,
+"iridescence": 0.35,
+"sheen": 0.6,
+"colours": {
+"back": "#141418",
+"belly": "#141418",
+"head": "#141418",
+"wings": "#121216",
+"feet": "#141414"
+}
+},
+"red fox": {
+"family": "fur",
+"category": "canines",
+"len_mm": 40,
+"colours": {
+"back": "#c45a1e",
+"belly": "#f2ece2",
+"head": "#c45a1e",
+"snout": "#f2ece2",
+"legs": "#1e1a18",
+"tail": "#b8541c"
+},
+"mark": [
+[
+"socks",
+"dark",
+0.5
+]
+],
+"mark_colour": "#1e1a18",
+"whiskers": true,
+"note": "white tail tip"
+},
+"red panda": {
+"family": "fur",
+"category": "bears",
+"len_mm": 45,
+"colours": {
+"back": "#b0461c",
+"belly": "#2a1a14",
+"head": "#c0582a",
+"snout": "#f0eae2",
+"legs": "#2a1a14",
+"tail": "#a84a22"
+},
+"mark": [
+[
+"tailbands",
+"dark",
+0.4
+]
+],
+"mark_colour": "#6a2a14"
+},
+"rhinoceros": {
+"family": "leathery",
+"category": "safari",
+"crack_mm": 8,
+"wrinkle": 1.0,
+"fold": 1.6,
+"colours": {
+"back": "#7a756e",
+"belly": "#6e6a64",
+"head": "#7a756e"
+},
+"note": "horn keeps a smooth fibrous finish"
+},
+"river otter": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 15,
+"sheen": 1.0,
+"rough": 0.6,
+"colours": {
+"back": "#4a3424",
+"belly": "#8a7258",
+"head": "#4a3424",
+"snout": "#a89078"
+},
+"whiskers": true
+},
+"roadrunner": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 12,
+"colours": {
+"back": "#6a5a42",
+"belly": "#e8e0d0",
+"head": "#4a3e2e",
+"wings": "#5a4a36",
+"feet": "#5a6a8a"
+},
+"mark": [
+[
+"speckle",
+"pale",
+0.3
+]
+],
+"mark_colour": "#e8e0d0"
+},
+"rooster": {
+"family": "feathers",
+"category": "farm",
+"size_mm": 35,
+"iridescence": 0.4,
+"colours": {
+"back": "#a03a1a",
+"belly": "#1e2a22",
+"head": "#c8602a",
+"tail": "#14261e",
+"legs": "#e0b85a",
+"feet": "#e0b85a"
+},
+"note": "red comb and wattles: soft skin"
+},
+"salamander": {
+"family": "amphibian",
+"category": "reptiles",
+"warts": 0,
+"colours": {
+"back": "#1e1c1e",
+"belly": "#2a2628",
+"head": "#1e1c1e"
+},
+"mark": [
+[
+"spots",
+"pale",
+0.3
+]
+],
+"mark_colour": "#f0c020"
+},
+"salmon": {
+"family": "aquatic",
+"category": "marine",
+"kind": "fish",
+"size_mm": 3,
+"silver": 0.6,
+"iridescence": 0.3,
+"colours": {
+"back": "#4a5a5e",
+"belly": "#e8e8e6",
+"head": "#4a5a5e"
+},
+"mark": [
+[
+"speckle",
+"dark",
+0.2
+]
+],
+"mark_colour": "#1e2224"
+},
+"scorpion": {
+"family": "shell",
+"category": "insects",
+"gloss": 0.5,
+"colours": {
+"back": "#6a4a2a",
+"belly": "#a07a4a",
+"head": "#6a4a2a"
+}
+},
+"sea lion": {
+"family": "aquatic",
+"category": "marine",
+"kind": "smooth",
+"rough": 0.35,
+"wet": 0.9,
+"colours": {
+"back": "#6a4a2e",
+"belly": "#7a5a3a",
+"head": "#6a4a2e"
+},
+"whiskers": true
+},
+"sea otter": {
+"family": "fur",
+"category": "marine",
+"len_mm": 25,
+"hair_mm": 0.4,
+"undercoat": 0.75,
+"sheen": 1.0,
+"rough": 0.55,
+"colours": {
+"back": "#4a3424",
+"belly": "#5a4230",
+"head": "#b0a490"
+},
+"whiskers": true,
+"note": "densest fur of any animal"
+},
+"sea turtle": {
+"family": "scales",
+"category": "reptiles",
+"size_mm": 12,
+"scutes": 0.4,
+"wrinkle": 0.5,
+"rough": 0.45,
+"gloss": 0.4,
+"colours": {
+"back": "#5a4a32",
+"belly": "#e0d4a8",
+"head": "#6a5a3a"
+},
+"mark": [
+[
+"reticulated",
+"pale",
+0.5
+]
+],
+"mark_colour": "#c8b080"
+},
+"seagull": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 16,
+"colours": {
+"back": "#aab0b8",
+"belly": "#f6f6f4",
+"head": "#f6f6f4",
+"wings": "#aab0b8",
+"feet": "#e8b4a0"
+}
+},
+"seahorse": {
+"family": "shell",
+"category": "marine",
+"gloss": 0.3,
+"rough": 0.5,
+"pits": 0.3,
+"colours": {
+"back": "#e0a040",
+"belly": "#ecc070",
+"head": "#e0a040"
+}
+},
+"seal": {
+"family": "aquatic",
+"category": "marine",
+"kind": "smooth",
+"rough": 0.35,
+"wet": 0.9,
+"colours": {
+"back": "#6a645c",
+"belly": "#a8a098",
+"head": "#6a645c"
+},
+"mark": [
+[
+"speckle",
+"dark",
+0.4
+]
+],
+"mark_colour": "#3a3630",
+"whiskers": true
+},
+"sheep": {
+"family": "fur",
+"category": "farm",
+"len_mm": 60,
+"hair_mm": 1.2,
+"clump": 1.0,
+"undercoat": 0.75,
+"comb": 0.1,
+"colours": {
+"back": "#ece4d2",
+"belly": "#e4dac6",
+"head": "#1e1a18",
+"legs": "#1e1a18"
+},
+"note": "wool: curly clumps"
+},
+"skunk": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 50,
+"colours": {
+"back": "#141414",
+"belly": "#141414",
+"head": "#141414",
+"tail": "#141414"
+},
+"mark": [
+[
+"dorsal",
+"pale",
+0.5
+],
+[
+"blaze",
+"pale",
+0.5
+]
+],
+"mark_colour": "#f2f0ea",
+"pale_colour": "#f2f0ea"
+},
+"sloth": {
+"family": "fur",
+"category": "tropics",
+"len_mm": 80,
+"hair_mm": 0.9,
+"clump": 0.9,
+"colours": {
+"back": "#8a7e66",
+"belly": "#7a6e58",
+"head": "#c8bca4"
+},
+"mark": [
+[
+"mask",
+"dark",
+0.4
+]
+],
+"mark_colour": "#3a2e22",
+"note": "greenish algae tint"
+},
+"sloth bear": {
+"family": "fur",
+"category": "bears",
+"len_mm": 120,
+"hair_mm": 0.8,
+"clump": 0.85,
+"colours": {
+"back": "#1a1614",
+"belly": "#1a1614",
+"head": "#1a1614",
+"snout": "#c4b8a8"
+},
+"note": "pale V on the chest"
+},
+"snail": {
+"family": "soft",
+"category": "insects",
+"bumps": 0.7,
+"bump_mm": 1.5,
+"wet": 0.95,
+"colours": {
+"back": "#8a7a62",
+"belly": "#a89a82",
+"head": "#8a7a62"
+},
+"note": "shell: shell family with growth bands"
+},
+"snow leopard": {
+"family": "fur",
+"category": "big_cats",
+"len_mm": 50,
+"undercoat": 0.7,
+"colours": {
+"back": "#bdb8ac",
+"belly": "#ece9e2",
+"head": "#bdb8ac",
+"tail": "#bdb8ac"
+},
+"mark": [
+[
+"rosettes",
+"dark",
+0.4
+]
+],
+"whiskers": true,
+"mark_colour": "#3c3a38"
+},
+"spider monkey": {
+"family": "fur",
+"category": "primates",
+"len_mm": 35,
+"colours": {
+"back": "#3a2c22",
+"belly": "#8a6e52",
+"head": "#2e241c",
+"snout": "#5a4636",
+"tail": "#3a2c22"
+}
+},
+"squid": {
+"family": "soft",
+"category": "marine",
+"bumps": 0.2,
+"opacity": 0.9,
+"colours": {
+"back": "#d8a8a0",
+"belly": "#ece0dc",
+"head": "#d8a8a0"
+},
+"mark": [
+[
+"speckle",
+"dark",
+0.2
+]
+],
+"mark_colour": "#8a3a2a"
+},
+"squirrel": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 18,
+"colours": {
+"back": "#8a8278",
+"belly": "#ece6dc",
+"head": "#8a8278",
+"tail": "#8a8278"
+},
+"tip": 0.4,
+"tip_colour": "#d8d0c4",
+"mane": [
+{
+"zone": "tail",
+"len_mm": 60
+}
+]
+},
+"stegosaurus": {
+"family": "scales",
+"category": "dinosaurs",
+"size_mm": 12,
+"scutes": 0.8,
+"wrinkle": 1.0,
+"rough": 0.75,
+"colours": {
+"back": "#5e6a42",
+"belly": "#a8a47a",
+"head": "#5e6a42"
+}
+},
+"stingray": {
+"family": "aquatic",
+"category": "marine",
+"kind": "smooth",
+"rough": 0.4,
+"colours": {
+"back": "#6a5e4e",
+"belly": "#ece8e0",
+"head": "#6a5e4e"
+},
+"mark": [
+[
+"speckle",
+"dark",
+0.3
+]
+],
+"mark_colour": "#3a3228"
+},
+"swan": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 20,
+"colours": {
+"back": "#f6f4f0",
+"belly": "#f6f4f0",
+"head": "#f6f4f0",
+"wings": "#f6f4f0",
+"feet": "#1e1e1e"
+},
+"note": "beak orange with black knob"
+},
+"tapir": {
+"family": "fur",
+"category": "tropics",
+"len_mm": 4,
+"colours": {
+"back": "#1e1c1c",
+"belly": "#1e1c1c",
+"head": "#1e1c1c"
+},
+"mark": [
+[
+"patches",
+"pale",
+0.8
+]
+],
+"mark_colour": "#e8e4de",
+"note": "Malayan: white saddle"
+},
+"tarantula": {
+"family": "fur",
+"category": "insects",
+"len_mm": 6,
+"hair_mm": 0.3,
+"clump": 0.4,
+"colours": {
+"back": "#3a2a20",
+"belly": "#2a1e16",
+"head": "#3a2a20",
+"legs": "#2a1e16"
+},
+"tip": 0.4,
+"tip_colour": "#c08a5a"
+},
+"tasmanian devil": {
+"family": "fur",
+"category": "tropics",
+"len_mm": 15,
+"colours": {
+"back": "#141212",
+"belly": "#141212",
+"head": "#141212",
+"snout": "#c88a7a"
+},
+"note": "white chest band"
+},
+"tiger": {
+"family": "fur",
+"category": "big_cats",
+"len_mm": 20,
+"colours": {
+"back": "#d4741f",
+"belly": "#f2ead8",
+"head": "#d4741f",
+"snout": "#f2ead8",
+"nose": "#c67c6c"
+},
+"mark": [
+[
+"stripes",
+"dark",
+0.45,
+1
+]
+],
+"whiskers": true,
+"mark_colour": "#17120e"
+},
+"tiger shark": {
+"family": "aquatic",
+"category": "marine",
+"kind": "shark",
+"wet": 0.5,
+"colours": {
+"back": "#6a6a5e",
+"belly": "#ece8de",
+"head": "#6a6a5e"
+},
+"mark": [
+[
+"stripes",
+"dark",
+0.3,
+1
+]
+],
+"mark_colour": "#3a3a32"
+},
+"toad": {
+"family": "amphibian",
+"category": "reptiles",
+"warts": 0.65,
+"wart_mm": 5,
+"rough": 0.6,
+"wet": 0.2,
+"colours": {
+"back": "#7a6848",
+"belly": "#d8ccb0",
+"head": "#7a6848"
+},
+"mark": [
+[
+"spots",
+"dark",
+0.3
+]
+],
+"mark_colour": "#4a3a26"
+},
+"tortoise": {
+"family": "scales",
+"category": "reptiles",
+"size_mm": 5,
+"scutes": 0.2,
+"wrinkle": 1.2,
+"rough": 0.8,
+"colours": {
+"back": "#6a5a42",
+"belly": "#a08a62",
+"head": "#7a6e5a",
+"legs": "#7a6e5a"
+},
+"note": "shell: big growth-ringed scutes (shell family on the carapace)"
+},
+"toucan": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 12,
+"colours": {
+"back": "#141414",
+"belly": "#141414",
+"head": "#141414",
+"neck": "#f4e080",
+"wings": "#141414",
+"feet": "#4a5ab0"
+},
+"note": "beak: smooth glossy shell, orange-yellow"
+},
+"triceratops": {
+"family": "leathery",
+"category": "dinosaurs",
+"crack_mm": 9,
+"wrinkle": 1.1,
+"fold": 0.8,
+"colours": {
+"back": "#6a5a42",
+"belly": "#a8987a",
+"head": "#6a5a42"
+}
+},
+"tuna": {
+"family": "aquatic",
+"category": "marine",
+"kind": "fish",
+"size_mm": 4,
+"silver": 0.6,
+"iridescence": 0.3,
+"colours": {
+"back": "#1e2a4a",
+"belly": "#d8dce4",
+"head": "#1e2a4a",
+"fins": "#e0c040"
+}
+},
+"turkey": {
+"family": "feathers",
+"category": "farm",
+"size_mm": 40,
+"iridescence": 0.6,
+"colours": {
+"back": "#3a2e24",
+"belly": "#2a221c",
+"head": "#c8888a",
+"tail": "#4a3a2a",
+"legs": "#c8988a"
+},
+"mark": [
+[
+"stripes",
+"pale",
+0.2,
+0
+]
+],
+"mark_colour": "#c8b08a"
+},
+"tyrannosaurus": {
+"family": "scales",
+"category": "dinosaurs",
+"size_mm": 8,
+"scutes": 0.7,
+"wrinkle": 1.2,
+"rough": 0.75,
+"colours": {
+"back": "#5a4e3a",
+"belly": "#a89878",
+"head": "#5a4e3a"
+},
+"note": "approved look: skin_detail.py (dinosaur thread)"
+},
+"utahraptor": {
+"family": "feathers",
+"category": "dinosaurs",
+"size_mm": 20,
+"colours": {
+"back": "#5a4a36",
+"belly": "#c8b89a",
+"head": "#5a4a36"
+}
+},
+"wallaby": {
+"family": "fur",
+"category": "tropics",
+"len_mm": 18,
+"colours": {
+"back": "#8a7a6a",
+"belly": "#d8ccbc",
+"head": "#8a7a6a"
+}
+},
+"walrus": {
+"family": "aquatic",
+"category": "marine",
+"kind": "lumpy",
+"crack_mm": 10,
+"wet": 0.4,
+"rough": 0.6,
+"colours": {
+"back": "#a87a62",
+"belly": "#b48a72",
+"head": "#a87a62"
+},
+"note": "tusks: ivory; stiff whiskers"
+},
+"warthog": {
+"family": "fur",
+"category": "safari",
+"len_mm": 6,
+"colours": {
+"back": "#5a4e48",
+"belly": "#5a4e48",
+"head": "#4e4440"
+},
+"mane": [
+{
+"zone": "neck",
+"len_mm": 120
+}
+],
+"note": "sparse bristles over grey skin"
+},
+"wasp": {
+"family": "shell",
+"category": "insects",
+"gloss": 0.8,
+"colours": {
+"back": "#e8c020",
+"belly": "#e8c020",
+"head": "#141414"
+},
+"mark": [
+[
+"stripes",
+"dark",
+0.25,
+0
+]
+],
+"mark_colour": "#141414"
+},
+"white-tailed deer": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 14,
+"colours": {
+"back": "#9a6a42",
+"belly": "#f2ece2",
+"head": "#9a6a42",
+"snout": "#f2ece2",
+"tail": "#9a6a42"
+},
+"note": "white throat patch and tail underside"
+},
+"wildebeest": {
+"family": "fur",
+"category": "safari",
+"len_mm": 12,
+"colours": {
+"back": "#5e5a56",
+"belly": "#4a4642",
+"head": "#2e2a28",
+"tail": "#1a1816"
+},
+"mark": [
+[
+"stripes",
+"dark",
+0.25,
+1
+]
+],
+"mark_colour": "#3a3634",
+"mane": [
+{
+"zone": "neck",
+"len_mm": 110
+},
+{
+"zone": "chin",
+"len_mm": 120
+}
+]
+},
+"wolverine": {
+"family": "fur",
+"category": "woodland",
+"len_mm": 60,
+"colours": {
+"back": "#3a2a1e",
+"belly": "#2a1e16",
+"head": "#3a2a1e"
+},
+"mark": [
+[
+"stripes",
+"pale",
+0.6,
+1
+]
+],
+"mark_colour": "#a8784a"
+},
+"wombat": {
+"family": "fur",
+"category": "tropics",
+"len_mm": 20,
+"colours": {
+"back": "#6a5e52",
+"belly": "#6a5e52",
+"head": "#6a5e52"
+}
+},
+"woodpecker": {
+"family": "feathers",
+"category": "birds",
+"size_mm": 10,
+"colours": {
+"back": "#141414",
+"belly": "#f0f0ee",
+"head": "#d81e1e",
+"wings": "#141414",
+"feet": "#4a4a4a"
+},
+"mark": [
+[
+"spots",
+"pale",
+0.15
+]
+],
+"mark_colour": "#f0f0ee"
+},
+"zebra": {
+"family": "fur",
+"category": "safari",
+"len_mm": 10,
+"colours": {
+"back": "#f2f0ea",
+"belly": "#f2f0ea",
+"head": "#f2f0ea",
+"snout": "#1a1818"
+},
+"mark": [
+[
+"stripes",
+"dark",
+0.35,
+0
+]
+],
+"mark_colour": "#141414",
+"mane": [
+{
+"zone": "neck",
+"len_mm": 90
+}
+]
+}
+}
+}
