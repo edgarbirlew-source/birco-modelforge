@@ -34,11 +34,30 @@ def clip(V, F, f):
         for e in range(3):
             i, j = tri[e], tri[(e + 1) % 3]
             if keep[i]: poly.append(i)
-            if keep[i] != keep[j]: poly.append(cut(i, j))
+            if keep[i] != keep[j] and f[i] != 0 and f[j] != 0: poly.append(cut(i, j))
         for k in range(1, len(poly) - 1): out.append([poly[0], poly[k], poly[k + 1]])
     V2 = np.vstack(NV); F2 = np.array(out)
     used = np.unique(F2); remap = -np.ones(len(V2), int); remap[used] = np.arange(len(used))
     return V2[used], remap[F2]
+
+def snap(P, F, f, f_fn, frac=0.4):
+    """Move vertices lying close to the cut line exactly onto it (f = 0), so the cut never makes slivers next to
+    an existing vertex. Returns the per-vertex displacement and the new f."""
+    E = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+    L = np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1)
+    h = np.zeros(len(P)); np.maximum.at(h, E[:, 0], L); np.maximum.at(h, E[:, 1], L)
+    # how far each vertex is from the line, in metres (f is roughly a distance)
+    idx = np.where(np.abs(f) < frac * h)[0]; D = np.zeros_like(P); f = f.copy()
+    if len(idx):
+        Q = P[idx].copy()
+        for _ in range(3):
+            fq = f_fn(Q); g = np.zeros_like(Q); e = 1e-5
+            for a in range(3):
+                d = np.zeros(3); d[a] = e; g[:, a] = (f_fn(Q + d) - f_fn(Q - d)) / (2 * e)
+            gg = np.maximum((g * g).sum(1), 1e-9); Q -= (fq / gg)[:, None] * g
+        ok = np.linalg.norm(Q - P[idx], axis=1) < frac * h[idx]
+        D[idx[ok]] = Q[ok] - P[idx[ok]]; f[idx[ok]] = 0.0
+    return D, f
 
 def biggest(V, F, minfrac=0.2):
     import scipy.sparse as sp

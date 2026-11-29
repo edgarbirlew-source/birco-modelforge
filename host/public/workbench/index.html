@@ -16,6 +16,10 @@ h1{font-size:1.6rem;margin:0;text-wrap:balance}h2{font-size:1.15rem;margin:0 0 1
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
 @media (max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 #view{width:100%;aspect-ratio:16/9;max-width:100%;background:var(--view);border-radius:6px;display:block;touch-action:none}
+/* dressing a layered person (Edgar 2026-11-29): the 3D view stays pinned at the top while the outfit choices scroll under it */
+body.dressing #view{aspect-ratio:auto;height:min(50vh,560px)}
+html:has(body.dressing),body.dressing{overflow-x:clip;overflow-y:visible}/* overflow:hidden would make body the sticky container */
+body.dressing .mf-stage:has(>#view),body.dressing #view:not(.mf-stage>#view){position:sticky;top:var(--mf-pin-top,0px);z-index:6;box-shadow:0 8px 14px -6px rgba(0,0,0,.45)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button,select{font:inherit;font-size:.88rem;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
 button.on{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.45;cursor:default}
@@ -414,7 +418,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { PartLooks, stampKeys } from '/mf-parts.js?v=20261126';
-import { OutfitPanel } from '/mf-layers.js?v=20261128';
+import { OutfitPanel } from '/mf-layers.js?v=20261129';
 import { CreaturePaint } from '/mf-paint-ui.js?v=20261129';
 // Hosted app: AI meshes ship without surface normals; without them most phone GPUs light every pixel black.
 function mfFixNormals(root){root.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();});return root;}
@@ -473,7 +477,7 @@ paintBtn.onclick=()=>paint.toggle();
 window.__mfPaint=paint;
 /* Workbench lists every model in the library (/models/library.json) by the Models page's categories, plus the two
    workbench drafts. Archived models stay out. Library models load from /models/; drafts from this folder's data/. */
-const URLS=Object.create(null),LIB_IDS=Object.create(null),WARDROBE=Object.create(null),LABELS={candidate_c15:'F-350 truck C15 (draft)',gt40_g6:'GT40 G6 (preview)'};
+const URLS=Object.create(null),LIB_IDS=Object.create(null),WARDROBE=Object.create(null),CLOSET=Object.create(null),LABELS={candidate_c15:'F-350 truck C15 (draft)',gt40_g6:'GT40 G6 (preview)'};
 const WB_DRAFTS={vehicles:['candidate_c15','gt40_g6']},VIEWER={candidate_c15:'lib:f350_c15',gt40_g6:'lib:gt40_g6'};   /* VIEWER: vehicles that open in the vehicle viewer (paint, lights, views) */
 const GENERATED=Object.create(null),LIBM=Object.create(null);let PREFER_PARTS=null;
 const WB_CATS=[{id:'characters',label:'Characters'},{id:'people',label:'People'},{id:'vehicles',label:'Vehicles'},{id:'world',label:'Map and world pieces'},{id:'buildings',label:'Buildings'},{id:'objects',label:'Objects'}];
@@ -513,7 +517,7 @@ async function addLibrary(){
     const g=document.createElement('optgroup');g.label=c.label;
     for(const m of (d.models||[]).filter(m=>m.category===c.id&&m.glb)){
       const v=m.wb_id||('lib:'+m.id);if(!m.wb_id)URLS[v]=new URL(m.glb,location.origin+'/models/').pathname;LABELS[v]=m.title||m.id;   // wb_id: a workbench draft (data/) that is also in the library
-      LIB_IDS[v]=m.id;LIBM[v]=m;if(m.wardrobe)WARDROBE[v]=new URL(m.wardrobe,location.origin+'/models/').pathname;
+      LIB_IDS[v]=m.id;LIBM[v]=m;if(m.wardrobe)WARDROBE[v]=new URL(m.wardrobe,location.origin+'/models/').pathname;if(m.closet)CLOSET[v]=new URL(m.closet,location.origin+'/models/').pathname;
       if(m.category==='vehicles')VIEWER[v]='lib:'+m.id;
       const o=document.createElement('option');o.value=v;o.textContent=LABELS[v];g.appendChild(o);}
     for(const [v,j] of Object.entries(GENERATED))if(j.category===c.id){const o=document.createElement('option');o.value=v;o.textContent=j.title;g.appendChild(o);}
@@ -553,7 +557,7 @@ async function load(id,preview=null){
   const seq=++loadSeq, title=contextFor(id), key=preview||id;
   const gen=GENERATED[id], modelId=LIB_IDS[id]||gen?.id;
   window.mfSetAssetNavigation?.(LIB_IDS[id]||(gen?.id?id:''));
-  activeId=null;activeAsset=null;window.mfCorrections?.set(null);looks.detach();outfit.detach();paint.detach();
+  activeId=null;activeAsset=null;window.mfCorrections?.set(null);looks.detach();outfit.detach();paint.detach();document.body.classList.remove('dressing');
   const partControls=document.getElementById('part-controls');partControls.inert=true;
   backOriginal.hidden=true;
   st.textContent='Loading '+title+'…';
@@ -610,7 +614,8 @@ async function load(id,preview=null){
     if(!preview){let saved=null,savedPaint=null;const a=activeAsset;
       if(a){try{const r=await fetch('/api/appearance?source='+encodeURIComponent(a.source)+'&modelId='+encodeURIComponent(a.id),{credentials:'same-origin'});if(r.ok){const L=(await r.json()).look;saved=L?.outfit||null;savedPaint=L?.paint||null;}}catch(e){}}
       if(seq===loadSeq)paint.attach(root,{entry:LIBM[id]||null,asset:a,saved:savedPaint,title});
-      if(seq===loadSeq)await outfit.attach(root,{wardrobeUrl:WARDROBE[id]||null,loader:new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),asset:a,saved});}
+      if(seq===loadSeq){await outfit.attach(root,{wardrobeUrl:WARDROBE[id]||null,closetUrl:CLOSET[id]||null,loader:new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),asset:a,saved});
+        const dressing=!document.getElementById('outfit').hidden;document.body.classList.toggle('dressing',dressing);if(dressing){const hd=document.querySelector('.mf-shell-head');const hs=hd&&getComputedStyle(hd).position;document.body.style.setProperty('--mf-pin-top',(hs==='sticky'||hs==='fixed')?hd.getBoundingClientRect().height+'px':'0px');size();fitPerson(root);}}}
     return true;
   }catch(e){
     if(seq===loadSeq){
@@ -711,6 +716,8 @@ const tg=(id,fn)=>document.getElementById(id).onclick=fn;
 tg('clay',()=>setMode('clay'));
 tg('mats',()=>setMode('mats'));
 tg('wire',()=>{wire=!wire;document.getElementById('wire').classList.toggle('on',wire);applyMode();});
+/* frame a standing person head to toe in the (taller) dressing view, from the front three-quarter */
+function fitPerson(root){const box=new THREE.Box3().setFromObject(root);const c=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3());const fov=cam.fov*Math.PI/180,hh=sz.y*0.56,hw=Math.max(sz.x,sz.z)*0.56/Math.max(cam.aspect,0.1);const d=Math.max(hh,hw)/Math.tan(fov/2)+Math.max(sz.x,sz.z)/2;const dir=new THREE.Vector3(0.45,0.12,1).normalize();ctl.target.copy(c);cam.position.copy(c).addScaledVector(dir,d);ctl.update();}
 function view(v){const P={front34:[5.2,2.6,-6.4],side:[9,1.4,0],front:[0,1.3,-10],rear:[0,1.6,10],top:[0.01,12,0]}[v];const _k=Math.max(1,(16/9)/cam.aspect)*FITK;cam.position.set(P[0]*_k,0.9*FITK+(P[1]-0.9)*_k,P[2]*_k);/* hosted app: step back on tall phone screens so the whole truck fits */ctl.target.set(0,0.9*FITK,0);ctl.update();}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
 // named seam close-ups, truck record frame (x+ passenger, y up, z+ rear, front axle z=0), same cameras as the clay seam sheet

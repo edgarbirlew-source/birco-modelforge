@@ -1,11 +1,27 @@
-# 1963 Mercury Comet four-door sedan: spec sheet (comet_g1)
+# Mercury Comet two-door sedan (owner's car; year provisional, 1963 or 1964): spec sheet (comet_g1)
 
 Owner photos: 9 parking-lot photos sent by Edgar 2026-11-28 (front, front 3/4 both sides, side, rear 3/4 both sides, rear,
 hood top, deck top). The car is customised: dark navy paint, lowered, polished 10-spoke alloys with low-profile tyres and blue
 brake calipers, LED halo headlamp inserts, fuzzy dice, a snake emblem on each front fender, a trunk-mounted sound system.
 The photos decide what this particular car has fitted; published figures decide the size (rule R1).
 
-## Which year the photos match
+## Which year the photos match (v3 update, 2026-11-29: provisional)
+
+Edgar 2026-11-29: the car looks like a 1964 Comet **two-door**; year and trim not confirmed. His reference sheets (a 1963 S-22 and
+a 1964 Caliente, private uploads) are used only to compare the grille and tail panel and to check body geometry; his own
+photos decide paint, wheels, trim and stance. Findings: the car's full-width tail band (three round lenses a side in red
+housings, chrome grille panels in the middle) and its fine-mesh grille match the 1964 sheet; the 1963 S-22 has a finer
+bar grille and separate lamps under its fins. The model is built as a two-door (one long door, one handle a side,
+continuous rear quarter). The table below is the original (v1) reading and is superseded where it conflicts.
+
+### v3 rear deck (Edgar 2026-11-29)
+
+Edgar: "This is not supposed to swoop up like a spoiler. It rolls down like the front hood." The fins and fin tips are gone
+(the 1964 body has none); the deck is flat and its trailing edge rolls down into the tail band the same way the hood rolls
+down at the nose (ZT rear end in comet_g1.py). Before/after at his circled angle: the shared project files hold
+comet/comet_deck_before_after.jpg (contains private owner photos, not in the repo).
+
+### v1 reading
 
 Edgar calls it a 1963. The photos agree:
 

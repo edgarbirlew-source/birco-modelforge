@@ -1,0 +1,132 @@
+{
+ "avatar": "cohen_layers_v1",
+ "note": "Closet: every item is its own GLB on this avatar's rig (same bone names). Add an item: build it on the rig, export it with the armature, and list it here.",
+ "items": [
+  {
+   "layer": "hair",
+   "id": "photo",
+   "label": "Cohen's hair",
+   "file": "cohen_layers_v1/hair__photo.glb",
+   "default": true,
+   "kind": "photo",
+   "tris": 23083
+  },
+  {
+   "layer": "hair",
+   "id": "beanie",
+   "label": "Beanie",
+   "file": "cohen_layers_v1/hair__beanie.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 7680
+  },
+  {
+   "layer": "hair",
+   "id": "buzz",
+   "label": "Buzz cut",
+   "file": "cohen_layers_v1/hair__buzz.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 7680
+  },
+  {
+   "layer": "hair",
+   "id": "cap",
+   "label": "Baseball cap",
+   "file": "cohen_layers_v1/hair__cap.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 8008
+  },
+  {
+   "layer": "top",
+   "id": "photo",
+   "label": "Grey hoodie",
+   "file": "cohen_layers_v1/top__photo.glb",
+   "default": true,
+   "kind": "photo",
+   "tris": 72920
+  },
+  {
+   "layer": "top",
+   "id": "longsleeve",
+   "label": "Long-sleeve top",
+   "file": "cohen_layers_v1/top__longsleeve.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 28888
+  },
+  {
+   "layer": "top",
+   "id": "tank",
+   "label": "Tank top",
+   "file": "cohen_layers_v1/top__tank.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 12368
+  },
+  {
+   "layer": "top",
+   "id": "tshirt",
+   "label": "T-shirt",
+   "file": "cohen_layers_v1/top__tshirt.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 18428
+  },
+  {
+   "layer": "bottoms",
+   "id": "photo",
+   "label": "Black shorts",
+   "file": "cohen_layers_v1/bottoms__photo.glb",
+   "default": true,
+   "kind": "photo",
+   "tris": 47072
+  },
+  {
+   "layer": "bottoms",
+   "id": "shorts",
+   "label": "Shorts",
+   "file": "cohen_layers_v1/bottoms__shorts.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 7452
+  },
+  {
+   "layer": "bottoms",
+   "id": "trousers",
+   "label": "Long trousers",
+   "file": "cohen_layers_v1/bottoms__trousers.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 19884
+  },
+  {
+   "layer": "shoes",
+   "id": "photo",
+   "label": "Black sneakers",
+   "file": "cohen_layers_v1/shoes__photo.glb",
+   "default": true,
+   "kind": "photo",
+   "tris": 48846
+  },
+  {
+   "layer": "shoes",
+   "id": "boots",
+   "label": "Boots",
+   "file": "cohen_layers_v1/shoes__boots.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 8999
+  },
+  {
+   "layer": "shoes",
+   "id": "hightops",
+   "label": "High-top sneakers",
+   "file": "cohen_layers_v1/shoes__hightops.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 48988
+  }
+ ]
+}

@@ -52,6 +52,7 @@ HV[d[idx]==0]-=vn[idx][d[idx]==0]*0.0008
 # edge and thin-fringe verts carry skin colour from the photo paint (read as a pale band along the hairline in test 11):
 # give them the hair's own colour, keep photo colour only where it is clearly hair
 hm=np.median(C0[H&(d>8)&(p_col>0.7)&(y>yb+0.03)],0); _lm=lambda c: c.mean(-1,keepdims=True); q=(np.clip((d-1)/22,0,1)**1.3)[:,None]
+_c7=(V[nS+234]+V[nS+454])/2; _fr7=np.clip((((V-_c7)@fw)+0.01)/0.02,0,1)[:,None]; q=1-(1-q)*_fr7   # recolour only the fringe edge; sides/back keep the photo hair colour
 hc=np.where(q>0.6,C0,hm[None]*np.clip(_lm(C0)/_lm(hm[None]),0.8,1.15)); qq=(q[:,0]>0.6).astype(float)
 for _ in range(0):   # pull the nearby real hair colour into the edge/fringe verts instead of one flat colour
     nb=(A@(hc*qq[:,None]))/np.maximum(A@qq,1e-6)[:,None]; grow=(qq<0.5)&((A@qq)>0)
