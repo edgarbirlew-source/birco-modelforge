@@ -1529,6 +1529,42 @@
    "from": "Models",
    "why": "Replaced by cr2_utahraptor_v1 on 2026-11-29: realistic build from the app (Edgar 2026-11-28 23:45Z: T-rex, raptor and pterodactyl next; animals must be realistic and fully working). Kept for rollback.",
    "glb": "/models/data/cr_raptor_v1.glb"
+  },
+  {
+   "id": "ccc_groovy_van_v4",
+   "title": "Groovy Van v4",
+   "note": "ModelForge library build of 2026-11-29 (groovy_van_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4.1 on 2026-11-29 (fixes from the Claude/Gemini/OpenAI release review). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_groovy_van_v4.glb"
+  },
+  {
+   "id": "ccc_shaggy_dog_v4",
+   "title": "Shaggy Dog Van v4",
+   "note": "ModelForge library build of 2026-11-29 (shaggy_dog_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4.1 on 2026-11-29 (fixes from the Claude/Gemini/OpenAI release review). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_shaggy_dog_v4.glb"
+  },
+  {
+   "id": "ccc_hot_dog_v4",
+   "title": "Hot Dog Car v4",
+   "note": "ModelForge library build of 2026-11-29 (hot_dog_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4.1 on 2026-11-29 (fixes from the Claude/Gemini/OpenAI release review). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_hot_dog_v4.glb"
+  },
+  {
+   "id": "ccc_stone_roller_v4",
+   "title": "Stone Age Roller v4",
+   "note": "ModelForge library build of 2026-11-29 (stone_roller_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4.1 on 2026-11-29 (fixes from the Claude/Gemini/OpenAI release review). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_stone_roller_v4.glb"
   }
  ]
 }
