@@ -113,7 +113,7 @@ def build(B):
         for zz in (0.758, 0.878):
             a, b_ = C.tail_pt(sx * 0.53, zz, 0.004), C.tail_pt(sx * 0.81, zz, 0.004)
             if a and b_: sweep(bm, [a, (a + b_) / 2 + Vector((0, 0.003, 0)), b_], [(-0.004, -0.004), (0.004, -0.004), (0.004, 0.004), (-0.004, 0.004)], 3)
-        q = C.tail_pt(sx * 0.40, 0.505, 0.002)
+        q = None                                    # mf15: reversing lamps dropped (both reviewers: pasted-on blocks; not on either sheet)
         if q:
             cm.rbox(bm, q + Vector((0, -0.003, 0)), (0.05, 0.004, 0.014), 5, 0.006)    # white lens in front (Blender -y = rearward)
             cm.rbox(bm, q + Vector((0, 0.003, 0)), (0.06, 0.006, 0.022), 3, 0.006)      # black housing behind it
@@ -147,10 +147,10 @@ def build(B):
                 cm.rbox(bm, q + Vector((0, 0.05 - 0.0015, 0)), (0.06, 0.062, 0.029), 1, 0.016)
     else:       # mf11: quad round tips, two a side, spaced so they no longer overlap
         for sx in (1, -1):
-            for yy in (0.607, 0.698):
+            for yy in (0.583, 0.667):                # mf15 (reviewers: tips poked out of the bumper corners): inboard, short barrels
                 q = C.tail_pt(sx * yy, 0.382, 0.0)
                 if q:
-                    lathe(bm, [(-0.12, 0.036), (0.0, 0.036), (0.012, 0.039), (0.012, 0.031), (-0.04, 0.029)], 20, 0, axis_pos=tuple(q), axis='y')
+                    lathe(bm, [(-0.10, 0.036), (0.0, 0.036), (0.012, 0.039), (0.012, 0.031), (-0.04, 0.029)], 20, 0, axis_pos=tuple(q), axis='y')
                     lathe(bm, [(-0.04, 0.0), (-0.04, 0.029)], 16, 1, axis_pos=tuple(q), axis='y')
     obj('exhaust', bm, ['exhaust_tip', 'trim_black_gloss'])
     # carbon splitter + side skirts + diffuser fins
