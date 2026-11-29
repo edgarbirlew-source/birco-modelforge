@@ -4249,19 +4249,19 @@
    "category": "vehicles"
   },
   {
-   "id": "gt3rs_v3",
-   "title": "911 GT3 RS (992) v3",
+   "id": "gt3rs_v4",
+   "title": "911 GT3 RS (992) v4",
    "date": "2026-11-29",
-   "glb": "data/gt3rs_v3.glb",
-   "sha256": "41087ef1fa5727384a3173690928eacfd79a50705cd3c0c481ec8bb2580acce6",
-   "thumb": "img/gt3rs_v3_thumb.jpg",
+   "glb": "data/gt3rs_v4.glb",
+   "sha256": "33bc79b6a59d0ea5c17732dc0cc0f87853e0df03e0173b22ba960c48e72e5ccd",
+   "thumb": "img/gt3rs_v4_thumb.jpg",
    "photos": [
-    "img/gt3rs_v3_vs_photos.jpg",
-    "img/gt3rs_v3_before_after.jpg",
-    "img/gt3rs_v3_views.jpg",
-    "img/gt3rs_v3_side_outline.jpg"
+    "img/gt3rs_v4_vs_photos.jpg",
+    "img/gt3rs_v4_before_after.jpg",
+    "img/gt3rs_v4_views.jpg",
+    "img/gt3rs_v4_side_outline.jpg"
    ],
-   "summary": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. Shape from Edgar's two photo sheets (white car and black Manthey car); size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). 911 parts of its own: upright oval headlamps with four-point lights on raised front fenders, front lid set down between them with two radiator exit vents, slatted fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits behind every wheel, swan-neck rear wing with upper flap, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app. v3, after two 3-API reviews (v1 and v2 both Claude 4, Gemini 3, OpenAI 6): cabin narrows toward the tail like a 911 teardrop, side windows taper back along the roof slope, wider rear hips, front lid set down between taller fenders, bigger rear window, swan-neck uprights you can see, louvred engine lid (no black hole), full-span wing, red full-width light bar, 10-spoke centre-lock wheels.",
+   "summary": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. Shape from Edgar's two photo sheets (white car and black Manthey car); size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). 911 parts of its own: upright oval headlamps with four-point lights on raised front fenders, front lid set down between them with two radiator exit vents, slatted fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits behind every wheel, swan-neck rear wing with upper flap, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app. v4, after three 3-API reviews (v1-v3 all Claude 4, Gemini 3, OpenAI 6): big upright oval headlamps on the raised front fenders, taller blunter nose, bigger wing chord, plus v2-v3's teardrop cabin, tapered side windows, wider hips, lowered front lid, swan-neck uprights, louvred lid and red light bar.",
    "source": "Procedural build recon/exotics/exotic_g1.py --car=gt3rs (data gt3rs() in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); profile traced from Edgar's white side photo (recon/gt3rs/photos/w_side.jpg); game copy --q=0.62 --qbody=0.7. No photo pixels, no textures. Geometry: ours. No logos or badges.",
    "checks": [
     [
@@ -4277,15 +4277,15 @@
      true
     ],
     [
-     "Game copy under 100k triangles (99,206)",
+     "Game copy under 100k triangles (99,173)",
      true
     ],
     [
-     "Owner look review on v3",
+     "Owner look review on v4",
      null
     ],
     [
-     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29); v1 and v2 scored 4/3/6, fix first",
+     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29); v1-v3 scored 4/3/6, fix first",
      null
     ],
     [
@@ -4296,7 +4296,7 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/gt3rs_v3_game.glb"
+   "game_glb": "data/gt3rs_v4_game.glb"
   }
  ],
  "categories": [

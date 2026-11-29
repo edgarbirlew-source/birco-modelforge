@@ -399,11 +399,11 @@ def gt3rs():
         name='rear_engine_gt_rs', label='911 GT3 RS (992)',
         rim_d=21 * IN, arch_front=0.395, arch_rear=0.410, arch_sides=96, arch_sy=1.0,
         # centre top: low nose, front lid between raised fenders, cowl, cabin belt, fastback deck, short tail lip (side photo trace)
-        ZT=[(2.30, 0.40), (2.286, 0.453), (2.27, 0.460), (2.17, 0.455), (2.00, 0.475), (1.84, 0.500), (1.65, 0.610), (1.49, 0.645),
+        ZT=[(2.30, 0.44), (2.29, 0.468), (2.27, 0.470), (2.17, 0.455), (2.00, 0.475), (1.84, 0.500), (1.65, 0.610), (1.49, 0.645),
             (1.30, 0.690), (1.00, 0.800), (0.80, 0.850), (0.30, 0.890), (-0.30, 0.910), (-0.90, 0.950), (-1.40, 1.000),
             (-1.62, 0.935), (-1.815, 0.888), (-2.00, 0.876), (-2.12, 0.878), (-2.18, 0.862), (-2.225, 0.825), (-2.258, 0.760), (-2.280, 0.680), (-2.292, 0.573),
             (-2.30, 0.45)],
-        ZB=[(2.30, 0.26), (2.28, 0.19), (2.24, 0.148), (2.144, 0.131), (1.654, 0.140), (0.226, 0.129), (-0.684, 0.134), (-1.678, 0.148),
+        ZB=[(2.30, 0.21), (2.28, 0.165), (2.24, 0.140), (2.144, 0.131), (1.654, 0.140), (0.226, 0.129), (-0.684, 0.134), (-1.678, 0.148),
             (-2.116, 0.179), (-2.253, 0.274), (-2.30, 0.38)],
         HW=[(2.30, 0.68), (2.25, 0.80), (2.15, 0.875), (2.00, 0.920), (1.70, 0.945), (1.30, 0.950), (0.90, 0.925), (0.30, 0.905),
             (-0.30, 0.915), (-0.80, 0.945), (-1.20, 0.950), (-1.60, 0.948), (-2.00, 0.930), (-2.20, 0.912), (-2.30, 0.880)],
@@ -422,7 +422,7 @@ def gt3rs():
         paint=GUARDS_RED, orange=GULF_ORANGE, metal=0.2,
         interior=dict(y_seat=-0.10, y_dash=0.48, z_dash=0.84, hw=0.70, y_front=0.62, y_rear=-0.62, x_seat=0.36),
         front=dict(
-            head_ovals=[dict(x=0.665, z=0.665, rx=0.125, rz=0.095, drl=0.066)],      # upright oval LED lamps, four-point light
+            head_ovals=[dict(x=0.665, z=0.672, rx=0.150, rz=0.128, drl=0.085)],      # upright oval LED lamps, four-point light
             intakes=[dict(q=[(0.46, 0.15), (0.80, 0.17), (0.78, 0.43), (0.48, 0.41)], depth=0.11, slats=1, name='grille_side')],
             centre=[dict(q=[(-0.38, 0.15), (0.38, 0.15), (0.36, 0.41), (-0.36, 0.41)], depth=0.11, hbars=1)],
             # two big radiator exits in the front lid, and the slatted vents on top of each front fender
@@ -439,7 +439,7 @@ def gt3rs():
             exhausts=[dict(x=0.065, z=0.30, r=0.048, dy=0.10)],
             diffuser=dict(w=1.60, fins=6, gap=0.20),
             louvres=dict(y0=-1.62, y1=-1.96, xin=0.56, hx=0.20, n=11, w=0.022, depth=0.018)),
-        wing=dict(kind='swan', y=-2.05, z=1.226, chord=0.38, span=1.62, aoa=0.10, post_x=0.26, post_r=0.034, mat='mech_carbon'),
+        wing=dict(kind='swan', y=-2.05, z=1.226, chord=0.42, span=1.62, aoa=0.10, post_x=0.26, post_r=0.034, mat='mech_carbon'),
         ducktail=dict(y0=-2.02, y1=-2.20, hx=0.80, h=0.025),
         front_lid=dict(yn=2.12, hx=0.52),
         engine_lid=dict(y0=-1.42, y1=-2.10, hx=0.58),
