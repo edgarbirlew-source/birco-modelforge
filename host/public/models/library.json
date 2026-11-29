@@ -3910,7 +3910,7 @@
    "title": "American Mid-Engine GT (C8-style) v4 photo candidate",
    "date": "2026-11-29",
    "glb": "data/exo_c8_v4_game.glb",
-   "sha256": "9097535117de6f5acc04034aa8219c4bda7dff255a42c9f9698d867148c8178a",
+   "sha256": "de802a22e0e5bd98aeabcc6a52e1dfa770665e37b74e00710f65615926a2fb9d",
    "thumb": "img/exo_c8_v4_thumb.jpg",
    "photos": [
     "img/exo_c8_v4_views.jpg"
@@ -4039,7 +4039,7 @@
    "title": "Twin-Turbo Berlinetta (F40-style) v4 photo candidate",
    "date": "2026-11-29",
    "glb": "data/exo_f40_v4_game.glb",
-   "sha256": "13b181406e5deb0531ec56a55ca716ee5f558f7b245954d9c537b8f4cae4685a",
+   "sha256": "24430243895800c7f1326d2b65a6d72ea19f7e6fb159d279cee5addce83c01b8",
    "thumb": "img/exo_f40_v4_thumb.jpg",
    "photos": [
     "img/exo_f40_v4_views.jpg"
@@ -4125,7 +4125,7 @@
    "title": "Italian V8 Berlinetta (458-style) v4 photo candidate",
    "date": "2026-11-29",
    "glb": "data/exo_f458_v4_game.glb",
-   "sha256": "f71c7852ae129931dab4538029a95dc67517f3d93a895a6b2dafa2f8a766da96",
+   "sha256": "7d62372819f6faf653ae1c6e64f589741772304e7d95714f5f76e1f33cddc8fb",
    "thumb": "img/exo_f458_v4_thumb.jpg",
    "photos": [
     "img/exo_f458_v4_views.jpg"
