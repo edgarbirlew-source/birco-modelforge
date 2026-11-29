@@ -21,6 +21,7 @@ for (const clip of clips) {
   const name = basename(clip, extname(clip)), mime = MIME[extname(clip).toLowerCase()];
   if (!mime) { console.log(`${clip}: not an audio file`); failed++; continue; }
   const data = (await readFile(clip)).toString('base64'), sec = seconds(clip);
+  if (!(sec > 0)) { console.log(`${clip}: could not read its length (is ffprobe installed?)`); failed++; rows.push(`### ${name}\n\nCould not read the clip length (ffprobe).`); continue; }
   const r = await fetch(APP + '/api/inbox/sound-listen', { method: 'POST', signal: AbortSignal.timeout(240_000), headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
     body: JSON.stringify({ mime, data, seconds: sec, title: name, cylinders: +(process.env.CYL || 8) }) });
   const j = await r.json().catch(() => ({ error: 'no JSON' }));
