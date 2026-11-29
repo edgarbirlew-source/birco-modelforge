@@ -279,6 +279,29 @@ def build(B):
         obj('hood_scoop', bm, ['trim_black_gloss', 'grille_mesh'], sharp=50)
     # window trim: assemble.py runs it along the exact glass outline from make_body (2026-11-28)
     cm.side_lines(C, (1.80, 3.12), 0.24, 0.95, lean=0.0)      # mf21: stop at the belt, not on the pillar foot
+    # mf23 (Edgar 2026-11-29 14:59 "Missing trunk lines"): decklid seam - across the deck behind the rear window, along
+    # both sides of the deck and over the tail edge, and across the tail face just above the lamp band
+    YL, UF, ZT = 0.60, 4.27, 0.905
+    def deck(u, y):
+        p = C.surf((u, y, 1.6), (0, 0, -1)); return None if p is None else np.asarray(p, float)
+    def side_curve(y):                # the body's outline in the plane at y, from the deck front round to the tail face
+        pts = []
+        for ph in np.radians(np.linspace(125, -12, 90)):
+            d = np.array([math.cos(ph), 0.0, math.sin(ph)]); c = np.array([4.45, y, 0.75])
+            p = C.surf(tuple(c + 1.2 * d), tuple(-d), 1.2)
+            if p is not None and p[0] >= UF and p[2] >= ZT: pts.append(np.asarray(p, float))
+        return pts
+    loop = [q for q in (deck(UF, y) for y in np.linspace(-YL, YL, 30)) if q is not None]
+    loop += side_curve(YL)
+    loop += [q for q in (C.surf((C.L + 0.3, y, ZT), (-1, 0, 0)) for y in np.linspace(YL, -YL, 30)) if q is not None]
+    loop += side_curve(-YL)[::-1]
+    if len(loop) > 20:
+        Q = np.array(loop)
+        for _ in range(4):            # Taubin pairs: round the corners a little without shrinking the loop
+            for f_ in (0.5, -0.53): Q = Q + f_ * (0.5 * (np.roll(Q, 1, 0) + np.roll(Q, -1, 0)) - Q)
+        Q = [q + 0.0026 * C.normal(q) for q in Q]
+        bm = bmesh.new(); path = [V(*q) for q in Q]; path.append(path[0])
+        tube(bm, path, 0.0034, 6, 0, caps=False); obj('trunk_lines', bm, ['trim_black_gloss'])
     cm.mirror_modern(C, 1.9, 1.0, 'paint_gloss' if not gt else 'carbon_gloss')
     cm.handle_flush(C, 2.78, 0.875)
     cm.panel_seams(C, hood=(0.3, 1.5, 0.66), deck=(4.34, 4.74, 0.6))
