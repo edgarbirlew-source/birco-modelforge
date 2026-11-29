@@ -215,8 +215,9 @@ try {
       const L = [{ v: 'a', title: 'Lion', group: 'Animals' }, { v: 'b', title: 'Tiger', group: 'Animals' }, { v: 'c', title: 'Zebra', group: 'Animals' }, { v: 'm', title: 'Boss 429 Mustang', group: 'Vehicles' }, { v: 'l', title: 'Italian V8 Berlinetta', group: 'Vehicles', sub: 'Lamborghini' }];
       ok(sw.neighbour(L, 'a', 1).v === 'b' && sw.neighbour(L, 'c', 1).v === 'a' && sw.neighbour(L, 'a', -1).v === 'c' && sw.neighbour(L, 'm', 1).v === 'l' && sw.neighbour(L, 'c', 1, true).v === 'm', 'switcher: Next and Previous stay in the category and wrap round');
       ok(sw.matches(L[3], 'mustang') && sw.matches(L[4], 'lamborghini') && sw.matches(L[1], 'tig') && !sw.matches(L[0], 'zebra'), 'switcher: search finds by name, category or note');
-      for (const u of ['/models/', '/workbench/', '/animals/']) { const h = await (await fetch(base + u, { headers: { cookie } })).text(); ok(h.includes('/mf-switcher.js'), u + ' loads the model switcher'); }
-      const wbs = await (await fetch(base + '/workbench/', { headers: { cookie } })).text(); ok(wbs.includes('window.__mfSw=window.mfSwitcher(') && wbs.includes("picker.dispatchEvent(new Event('change'))"), 'Workbench switcher drives the model picker'); }
+      for (const u of ['/models/', '/animals/']) { const h = await (await fetch(base + u, { headers: { cookie } })).text(); ok(h.includes('/mf-switcher.js'), u + ' loads the model switcher'); }
+      // the Workbench has its own switcher with the microphone (mf-voice.js, PR #511), so it does not load a second one
+      const wbs = await (await fetch(base + '/workbench/', { headers: { cookie } })).text(); ok(wbs.includes('/mf-voice.js') && !wbs.includes('/mf-switcher.js'), 'Workbench has one model switcher (the voice bar)'); }
     const vh = await (await fetch(base + '/workbench/gt40.html', { headers: { cookie } })).text();
     ok(['<h1>Vehicle viewer</h1>', 'id="M_col"', 'id="M_clay"', 'id="M_wire"', 'id="pcol"', 'id="pgloss"', 'data-fin="matte"', 'id="porig"', 'id="B_lights"', 'id="B_brake"', 'id="B_turn"', 'id="B_night"', 'setMeshoptDecoder(MeshoptDecoder)', 'mf-mobile.js', 'function tpCanvas', 'userData.paintHue'].every(x => vh.includes(x)), 'vehicle viewer: paint colour, shine, colour/clay/wireframe, lamps, phone controls');
     { const src = vh.slice(vh.indexOf('const sel=document.getElementById'), vh.indexOf('const LAMP='));
