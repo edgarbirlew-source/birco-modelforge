@@ -1,0 +1,99 @@
+{
+ "job": {
+  "id": "app_20261129T033637Z-08e229_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "left": "photo_0.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261129T033637Z-08e229: owner's instruction \"Shape reference for a car: 1987 Ferrari F40, red, no badges or logos, stock wheels\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261129T033637Z-08e229",
+   "name": "Ferrari F40",
+   "kind": "vehicle",
+   "purpose": "Shape reference for a car in the racing game",
+   "instruction": "Shape reference for a car: 1987 Ferrari F40, red, no badges or logos, stock wheels",
+   "size": {
+    "length_m": 4.36,
+    "basis": "1987 Ferrari F40 production length about 4.36 m, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 1,
+    "left": 0,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T033637Z-08e229&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T033637Z-08e229&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T033637Z-08e229&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T033637Z-08e229&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":5.9347356079}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":5.9347356079}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":5.9347356079,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "2dv77l8oywgia8",
+ "gpu": "NVIDIA L4",
+ "usd_per_hour": 0.69,
+ "job_uploaded_s": 21.9,
+ "device": "NVIDIA L4",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 146.4,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 197.7,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 871794,
+  "faces": 1743868,
+  "watertight": true,
+  "components": 3
+ },
+ "reduced_faces": 300000,
+ "texture_s": 289.6,
+ "texture_from": "front view",
+ "pod_total_s": 816.5,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 871.2,
+ "cost_usd_estimate": 0.167,
+ "finished_utc": "2026-11-29T08:11:10Z"
+}

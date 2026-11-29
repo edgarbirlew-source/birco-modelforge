@@ -1,0 +1,58 @@
+[    0.0] STATUS running unpacking job
+[    0.0] STATUS running waiting for job upload
+[   14.0] STATUS running unpacking job
+[   14.0] STATUS running installing Hunyuan3D-2
+[   14.0] $ git clone https://github.com/Tencent/Hunyuan3D-2 /hy && git -C /hy checkout f8db63096c8282cb27354314d896feba5ba6ff8a
+[   17.9] Cloning into '/hy'...
+Note: switching to 'f8db63096c8282cb27354314d896feba5ba6ff8a'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at f8db630 Update LICENSE
+
+[   17.9] $ pip install -q -r requirements.txt -c /constraints.txt
+[   61.8] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+
+[   61.8] $ pip install -q -e .
+[   63.0]   DEPRECATION: Legacy editable install of hy3dgen==2.0.2 from file:///hy (setup.py develop) is deprecated. pip 25.0 will enforce this behaviour change. A possible replacement is to add a pyproject.toml or enable --use-pep517, and use setuptools >= 64. If the resulting installation is not behaving as expected, try using --config-settings editable_mode=compat. Please consult the setuptools documentation for more information. Discussion can be found at https://github.com/pypa/pip/issues/11457
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+
+[   63.0] STATUS running building texture renderer (CUDA)
+[   63.0] $ pip install -q --no-build-isolation .
+[  102.0] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+
+[  102.0] $ python setup.py build_ext --inplace
+[  107.9] running build_ext
+building 'mesh_processor' extension
+creating build/temp.linux-x86_64-cpython-311
+x86_64-linux-gnu-g++ -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fstack-protector-strong -Wformat -Werror=format-security -g -fwrapv -O2 -fPIC -I/usr/local/lib/python3.11/dist-packages/pybind11/include -I/usr/local/lib/python3.11/dist-packages/pybind11/include -I/usr/include/python3.11 -c mesh_processor.cpp -o build/temp.linux-x86_64-cpython-311/mesh_processor.o -O3 -std=c++14 -fPIC -Wall -Wextra -pthread
+creating build/lib.linux-x86_64-cpython-311
+x86_64-linux-gnu-g++ -Wsign-compare -DNDEBUG -g -fwrapv -O2 -Wall -g -fstack-protector-strong -Wformat -Werror=format-security -g -fwrapv -O2 -shared -Wl,-O1 -Wl,-Bsymbolic-functions build/temp.linux-x86_64-cpython-311/mesh_processor.o -L/usr/lib/x86_64-linux-gnu -o build/lib.linux-x86_64-cpython-311/mesh_processor.cpython-311-x86_64-linux-gnu.so -fPIC -pthread
+copying build/lib.linux-x86_64-cpython-311/mesh_processor.cpython-311-x86_64-linux-gnu.so -> 
+
+[  142.7] STATUS running loading shape model
+[  301.9] STATUS running generating shape
+[  526.7] STATUS running painting texture
+[  816.5] STATUS done finished

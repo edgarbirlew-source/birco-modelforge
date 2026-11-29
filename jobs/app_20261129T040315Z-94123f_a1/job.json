@@ -1,0 +1,68 @@
+{
+ "id": "app_20261129T040315Z-94123f_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.jpg",
+  "photo_1.jpg",
+  "photo_2.jpg",
+  "photo_3.jpg",
+  "photo_4.jpg"
+ ],
+ "views": {
+  "front": "photo_1.jpg",
+  "left": "photo_4.jpg",
+  "back": "photo_2.jpg"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261129T040315Z-94123f: owner's instruction \"Stock 2011 Ferrari 458 Italia coupe from these photos (exotic car for Cross Country Chaos)\". Owner-uploaded photos; built from the front, left, back views together.",
+ "app_build": {
+  "id": "20261129T040315Z-94123f",
+  "name": "Ferrari 458 Italia",
+  "kind": "vehicle",
+  "purpose": "Exotic car for Cross Country Chaos",
+  "instruction": "Stock 2011 Ferrari 458 Italia coupe from these photos (exotic car for Cross Country Chaos)",
+  "size": {
+   "length_m": 4.53,
+   "basis": "Stock 2011 Ferrari 458 Italia coupe, 4527 mm long, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 4,
+   "back": 2
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261129T040315Z-94123f&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261129T040315Z-94123f&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261129T040315Z-94123f&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261129T040315Z-94123f&n=3"
+   },
+   {
+    "n": 4,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261129T040315Z-94123f&n=4"
+   }
+  ]
+ }
+}
