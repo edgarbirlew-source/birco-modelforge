@@ -1,0 +1,63 @@
+{
+ "in": "/tmp/claude-0/cm/v34_mb.glb",
+ "out": "/tmp/claude-0/cm/v34_master.glb",
+ "spec": {
+  "_doc": "Mercury Comet (comet63_v1, v3.3). Lid: front edge behind the back glass (y=-1.50 in the build frame), sides at the deck shut-line width 0.70, rear edge under the deck lip over the lamp band. Bumper: the body/bumper break on the paint just above the chrome rear blade (top 0.58), wrapping 40 cm along the quarters. Run through recon/comet/rear_seams_comet.py (coarser path step + boolean-sliver cleanup so the game copy stays under 100k). v3.4: bumper break raised to 0.688 m because the rear bumper now sits up under the lamp band (photo 19356).",
+  "paint": "paint_body",
+  "lid": {
+   "v0": 1.406,
+   "w": 0.7,
+   "z_rear": 0.845,
+   "r": 0.06
+  },
+  "bumper": {
+   "z": 0.688,
+   "wrap": 0.4
+  },
+  "gap": 0.0055,
+  "depth": 0.012
+ },
+ "paths": {
+  "lid": 675,
+  "bumper0": 312
+ },
+ "cuts": [
+  {
+   "mesh": "body_shell",
+   "faces_before": 72605,
+   "faces_after": 75617,
+   "blades": 2
+  },
+  {
+   "mesh": "deck_lip",
+   "faces_before": 6158,
+   "faces_after": 6401,
+   "blades": 1
+  }
+ ],
+ "paint_meshes": [
+  "body_shell",
+  "deck_lip"
+ ],
+ "removed_old_lines": [
+  {
+   "mesh": "shut_lines",
+   "faces_before": 8064,
+   "faces_removed": 1280,
+   "rule": "v > 1.376"
+  }
+ ],
+ "step_m": 0.008,
+ "tidy": {
+  "body_shell": {
+   "faces_before": 81864,
+   "faces_after": 78030,
+   "sliver_faces_removed": 0
+  },
+  "deck_lip": {
+   "faces_before": 6802,
+   "faces_after": 6792,
+   "sliver_faces_removed": 10
+  }
+ }
+}

@@ -11,7 +11,11 @@ VIEWS = {
     'front34': (35, 12, 1.0), 'rear34': (145, 14, 1.0), 'side': (90, 2, 1.0), 'front': (0, 4, 1.0), 'rear': (180, 4, 1.0),
     'top': (90, 89, 1.0), 'front_close': (20, 8, 0.45), 'rear_close': (160, 10, 0.45), 'interior': (60, 28, 0.55),
     'side_low': (75, 2, 0.6), 'thumb': (38, 10, 1.3), 'ref_l': (-32, 7, 0.62), 'ref_r': (42, 4, 0.62), 'deck_l': (248, 15, 0.40),
+    # v3.4 (Edgar 2026-11-29): close-ups of the four lower glass corners (windshield left/right, back glass left/right)
+    'ws_l': (-50, 22, 0.13), 'ws_r': (50, 22, 0.13), 'bl_l': (-130, 24, 0.13), 'bl_r': (130, 24, 0.13),
+    'ws_rz': (50, 22, 0.06), 'nose_close': (0, 6, 0.30), 'tail_close': (180, 8, 0.30),
 }
+GLASS_CORNERS = {'ws_rz': (1, 'f'), 'ws_l': (-1, 'f'), 'ws_r': (1, 'f'), 'bl_l': (-1, 'b'), 'bl_r': (1, 'b')}
 pick = ([a[8:] for a in A if a.startswith('--views=')] or ['front34,side,rear34,front,rear,top,front_close,rear_close'])[0].split(',')
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -45,9 +49,19 @@ for m in bpy.data.materials:          # see-through lamp lenses (glTF BLEND alph
     for l in list(nt.links):
         if l.to_socket == b.inputs['Alpha']: nt.links.remove(l)
     b.inputs['Alpha'].default_value = 1.0; b.inputs['Transmission Weight'].default_value = 1.0; b.inputs['Roughness'].default_value = 0.02
+_g0 = [o for o in sc.objects if o.type == 'MESH' and o.name == 'glass']
+GLASS_V = np.array([_g0[0].matrix_world @ v.co for v in _g0[0].data.vertices]) if _g0 else None   # before --hide
 for o in list(sc.objects):
     for h in ([a[7:] for a in A if a.startswith('--hide=')] or [''])[0].split(','):
         if h and o.name.startswith(h): bpy.data.objects.remove(o); break
+if '--clay' in A:                      # clay: one matte grey for everything but glass and lenses, to judge the shape alone
+    clay = bpy.data.materials.new('clay'); clay.use_nodes = True
+    cb = clay.node_tree.nodes['Principled BSDF']; cb.inputs['Base Color'].default_value = (0.16, 0.16, 0.155, 1); cb.inputs['Roughness'].default_value = 0.65
+    for o in sc.objects:
+        if o.type != 'MESH': continue
+        for i, ms in enumerate(o.material_slots):
+            if ms.material and ms.material.name.startswith(('glass', 'lamp_', 'light_', 'mirror_glass')): continue
+            ms.material = clay
 meshes = [o for o in sc.objects if o.type == 'MESH']
 P = np.vstack([np.array([o.matrix_world @ v.co for v in o.data.vertices]) for o in meshes])
 lo, hi = P.min(0), P.max(0); c = (lo + hi) / 2; L = np.linalg.norm(hi - lo)
@@ -86,6 +100,15 @@ for name in pick:
     else: cam.data.type = 'PERSP'
     cam.data.lens = 28 if name.startswith('ref') else 50                  # ref_*: a close, low, wide phone-photo camera
     if name == 'deck_l': tgt = np.array([c[0] - 0.3, lo[1] + 0.9, lo[2] + 0.75])
+    if name in GLASS_CORNERS:            # corner of the glass object's lower edge at that end
+        G = GLASS_V if GLASS_V is not None else P
+        sx, end = GLASS_CORNERS[name]
+        G = G[(G[:, 1] > c[1]) if end == 'f' else (G[:, 1] < c[1])]
+        G = G[G[:, 2] < G[:, 2].min() + 0.06]
+        k = np.argmax(G[:, 0] * sx); tgt = G[k].copy()
+        a, e = math.radians(az), math.radians(el); d = np.array([math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)])
+    if name == 'nose_close': tgt = np.array([c[0], hi[1], lo[2] + 0.55])
+    if name == 'tail_close': tgt = np.array([c[0], lo[1], lo[2] + 0.65])
     if name.startswith('ref'): tgt = np.array([c[0], c[1] + 0.45, lo[2] + 0.55])
     cam.location = Vector(tgt + d * dist)
     cam.rotation_euler = (Vector(tgt) - cam.location).to_track_quat('-Z', 'Y').to_euler()
