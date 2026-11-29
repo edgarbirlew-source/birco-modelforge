@@ -1,0 +1,98 @@
+{
+ "job": {
+  "id": "app_20261129T152713Z-666b20_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "left": "photo_0.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 150000,
+  "seed": 1234,
+  "source": "ModelForge app build 20261129T152713Z-666b20: owner's instruction \"make a Bornean orangutan for the animal library, adult flanged male, realistic, 1.4 m tall, very long arms, wide cheek pads, throat sac, long shaggy red-orange hair, dark grey face, hook-shaped hands and feet, mouth closed, standing on all four limbs, head forward\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261129T152713Z-666b20",
+   "name": "Bornean Orangutan",
+   "kind": "creature",
+   "purpose": "animal library",
+   "instruction": "make a Bornean orangutan for the animal library, adult flanged male, realistic, 1.4 m tall, very long arms, wide cheek pads, throat sac, long shaggy red-orange hair, dark grey face, hook-shaped hands and feet, mouth closed, standing on all four limbs, head forward",
+   "size": {
+    "length_m": 1,
+    "basis": "adult flanged male Bornean orangutan on all fours; owner said 1.4 m tall (upright), roughly 1 m long in quadrupedal stance, not measured"
+   },
+   "faces": null,
+   "views": {
+    "front": 1,
+    "left": 0,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T152713Z-666b20&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T152713Z-666b20&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T152713Z-666b20&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T152713Z-666b20&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":4.6998547995}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":4.6998547995}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":4.6998547995,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "0c82l67ezj32gq",
+ "gpu": "NVIDIA L40S",
+ "usd_per_hour": 1.09,
+ "job_uploaded_s": 39.4,
+ "device": "NVIDIA L40S",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 55.0,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 41.7,
+ "steps": 50,
+ "octree_resolution": 384,
+ "mesh": {
+  "vertices": 571456,
+  "faces": 1143268,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 150000,
+ "texture_s": 78.7,
+ "texture_from": "front view",
+ "pod_total_s": 341.0,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 413.4,
+ "cost_usd_estimate": 0.1252,
+ "finished_utc": "2026-11-29T16:03:14Z"
+}

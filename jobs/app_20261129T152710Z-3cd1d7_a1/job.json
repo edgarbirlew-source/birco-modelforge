@@ -1,0 +1,59 @@
+{
+ "id": "app_20261129T152710Z-3cd1d7_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "back": "photo_2.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 150000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261129T152710Z-3cd1d7: owner's instruction \"make a bald eagle for the animal library, adult, realistic, 0.9 m long with a 2.0 m wingspan, wings spread wide as if gliding with fingered primary feathers, white head and white tail, dark brown body and wings, big yellow hooked beak, yellow legs and feet with black talons, beak closed\". Owner-uploaded photos; built from the front, back views together.",
+ "app_build": {
+  "id": "20261129T152710Z-3cd1d7",
+  "name": "Bald Eagle",
+  "kind": "creature",
+  "purpose": "animal library",
+  "instruction": "make a bald eagle for the animal library, adult, realistic, 0.9 m long with a 2.0 m wingspan, wings spread wide as if gliding with fingered primary feathers, white head and white tail, dark brown body and wings, big yellow hooked beak, yellow legs and feet with black talons, beak closed",
+  "size": {
+   "length_m": 2,
+   "basis": "owner said 0.9 m long with a 2.0 m wingspan; wingspan is the longest horizontal side, not measured"
+  },
+  "faces": null,
+  "views": {
+   "front": 0,
+   "back": 2
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152710Z-3cd1d7&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152710Z-3cd1d7&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152710Z-3cd1d7&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152710Z-3cd1d7&n=3"
+   }
+  ]
+ }
+}

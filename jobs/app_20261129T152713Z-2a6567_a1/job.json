@@ -1,0 +1,63 @@
+{
+ "id": "app_20261129T152713Z-2a6567_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 150000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261129T152713Z-2a6567: owner's instruction \"make a reticulated giraffe for the animal library, adult male, realistic, 5.5 m tall to the top of the two ossicones, 3.3 m tall at the shoulder, long neck held up, sloping back, liver-brown patches separated by thin cream lines, long legs, tufted tail, mouth closed, standing on all four legs\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261129T152713Z-2a6567",
+  "name": "Reticulated Giraffe",
+  "kind": "creature",
+  "purpose": "animal library",
+  "instruction": "make a reticulated giraffe for the animal library, adult male, realistic, 5.5 m tall to the top of the two ossicones, 3.3 m tall at the shoulder, long neck held up, sloping back, liver-brown patches separated by thin cream lines, long legs, tufted tail, mouth closed, standing on all four legs",
+  "size": {
+   "length_m": 4.5,
+   "basis": "adult male reticulated giraffe, owner said 5.5 m to ossicones and 3.3 m at shoulder; typical body length about 4.5 m, not measured"
+  },
+  "faces": null,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152713Z-2a6567&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152713Z-2a6567&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152713Z-2a6567&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152713Z-2a6567&n=3"
+   }
+  ]
+ }
+}

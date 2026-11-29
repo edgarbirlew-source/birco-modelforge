@@ -1,0 +1,94 @@
+{
+ "job": {
+  "id": "app_20261129T152710Z-8a755f_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "back": "photo_2.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 150000,
+  "seed": 1234,
+  "source": "ModelForge app build 20261129T152710Z-8a755f: owner's instruction \"make an eastern diamondback rattlesnake for the animal library, adult, realistic, 1.8 m long, lying flat on the ground in a gentle S curve with the head slightly raised, broad triangular head, dark diamond pattern outlined in cream on brown scales, rattle at the tail tip, mouth closed\". Owner-uploaded photos; built from the front, back views together.",
+  "app_build": {
+   "id": "20261129T152710Z-8a755f",
+   "name": "Eastern Diamondback Rattlesnake",
+   "kind": "creature",
+   "purpose": "animal library",
+   "instruction": "make an eastern diamondback rattlesnake for the animal library, adult, realistic, 1.8 m long, lying flat on the ground in a gentle S curve with the head slightly raised, broad triangular head, dark diamond pattern outlined in cream on brown scales, rattle at the tail tip, mouth closed",
+   "size": {
+    "length_m": 1.8,
+    "basis": "adult eastern diamondback, owner said 1.8 m long, not measured"
+   },
+   "faces": null,
+   "views": {
+    "front": 1,
+    "back": 2
+   },
+   "attempt": 1,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T152710Z-8a755f&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T152710Z-8a755f&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T152710Z-8a755f&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T152710Z-8a755f&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":4.6998547995}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":4.6998547995}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":4.6998547995,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "yk3agiq7wsgprs",
+ "gpu": "NVIDIA L4",
+ "usd_per_hour": 0.69,
+ "job_uploaded_s": 37.2,
+ "device": "NVIDIA L4",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 72.6,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 93.7,
+ "steps": 50,
+ "octree_resolution": 384,
+ "mesh": {
+  "vertices": 513988,
+  "faces": 1027988,
+  "watertight": true,
+  "components": 2
+ },
+ "reduced_faces": 150000,
+ "texture_s": 183.6,
+ "texture_from": "front view",
+ "pod_total_s": 531.3,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 572.0,
+ "cost_usd_estimate": 0.1096,
+ "finished_utc": "2026-11-29T16:05:52Z"
+}
