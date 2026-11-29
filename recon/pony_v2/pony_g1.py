@@ -83,10 +83,6 @@ SPECS['fastback70'] = dict(
     rim_mat='chrome', caliper=(40, 40, 42), wheel_style='spoke5', spoke_w=(0.074, 0.050),   # Magnum-style chrome five-spoke
     qtr_end=-0.72,
     drop=0.032,      # 2026-11-28 stance pass: lower belt and roof, tighter arches, tucked lower body
-    # 2026-11-28 research pass (docs: /mnt/project-files/pony_v2/research/fastback70_spec_sheet.md): published 1970 SportsRoof
-    # 187.4 in long, 50.4 in tall, 108 in wheelbase -> 12 cm off the front overhang, 3 cm off the rear, roof 3 cm taller
-    trim_front=0.12, trim_rear=0.03, hc_add=0.030,
-    bl_inset=0.19, bl_bottom_h=0.085,   # SportsRoof backlight between wide sail panels, ending above the deck lid
 )
 SPECS['restomod69'] = dict(
     name='restomod_69', title="'69 Restomod",
@@ -221,22 +217,6 @@ mat('mirror_glass', (170, 180, 190), 1.0, 0.03)
 mat('mech_scoop_black', (40, 40, 42), 0.0, 0.7)                # scoop mouths and plate pocket: openings, never paint
 mat('interior_black', (34, 32, 32), 0.0, 0.75)                 # cabin tub, dash
 mat('interior_seat', (46, 40, 38), 0.0, 0.55)                  # vinyl buckets and bench
-
-def _squeeze(y, y0, end, d):
-    """pull the overhang beyond y0 in by d at the end (linear in between): shorter overhang, same wheel and cabin positions"""
-    return y - d * (y - y0) / (end - y0) if (y - y0) * (end - y0) > 0 else y
-for k_, (y0_, end_, d_) in (('trim_front', (S.get('trim_front_y0', 1.95), S['nose'], S.get('trim_front', 0.0))),
-                            ('trim_rear', (S.get('trim_rear_y0', -1.95), S['tail'], -S.get('trim_rear', 0.0)))):
-    if not d_: continue                 # 2026-11-28 research pass: overall length to the published 187.4 in
-    for t_ in ('ZT', 'ZB', 'HW', 'HC'):
-        S[t_] = [(_squeeze(y, y0_, end_, d_), z) for y, z in S[t_]]
-    yb_ = list(S['bumper_y']); i_ = 0 if k_ == 'trim_front' else 1; yb_[i_] -= d_; S['bumper_y'] = tuple(yb_)
-    if k_ == 'trim_front':
-        S['nose'] -= d_
-        if S.get('hood_y'): S['hood_y'] = (S['hood_y'][0], S['hood_y'][1] - d_)
-    else:
-        S['tail'] -= d_
-        if S.get('deck_y0') and S['deck_y0'] < y0_: S['deck_y0'] = _squeeze(S['deck_y0'], y0_, end_ + d_, d_)
 
 if S.get('drop'):          # lower the whole upper body (belt, hood, deck, shoulder) by 'drop' m; wheels, sills and arches stay put
     d_ = S['drop']; S['ZT'] = [(y, z - d_) for y, z in S['ZT']]
@@ -1006,7 +986,7 @@ def hood_fastback70():
     Gr, Nn = ray_grid(us, vs, lambda u, v: (u, v, 3.0), (0, 0, -1), 0.003)
     flange = patch(Gr, 0.004, Nn)
     return {'hood_shaker': (sc, 'mech_shaker_black'), 'hood_scoop_mouths': (mo, 'mech_scoop_black'),
-            'hood_shaker_flange': (flange, 'trim_surround_black'), 'hood_pins': (hood_pins(0.50, S['nose'] - 0.15), 'chrome_bright'),
+            'hood_shaker_flange': (flange, 'trim_surround_black'), 'hood_pins': (hood_pins(0.50, 2.22), 'chrome_bright'),
             'rocker_moulding': (rocker_moulding(), 'chrome_bright')}
 
 
@@ -1018,16 +998,15 @@ def decal(us, vs, f, d, off=0.0018, thick=0.0012):
 def stripes_fastback70():
     """matte black hood centre panel (round the shaker) and a black side stripe riding just under the body crease"""
     out = []
-    y1_ = S['nose'] - 0.11
-    us = np.linspace(-0.40, 0.40, max(11, int(33 * Q))); vs = np.linspace(1.04, y1_, max(24, int(60 * Q)))
+    us = np.linspace(-0.40, 0.40, max(11, int(33 * Q))); vs = np.linspace(1.04, 2.26, max(24, int(60 * Q)))
     def f(u, v):
-        r = 0.04; cu = min(max(u, -0.40 + r), 0.40 - r); cv = min(max(v, 1.04 + r), y1_ - r); du, dv = u - cu, v - cv; L = math.hypot(du, dv)
+        r = 0.04; cu = min(max(u, -0.40 + r), 0.40 - r); cv = min(max(v, 1.04 + r), 2.26 - r); du, dv = u - cu, v - cv; L = math.hypot(du, dv)
         if L > r: u, v = cu + du * r / L, cv + dv * r / L
         return (u, v, 3.0)
     out.append(decal(us, vs, f, (0, 0, -1)))
     zr = S['crease_z']
     for s in (1, -1):
-        ys = np.linspace(S['nose'] - 0.32, S['tail'] + 0.40, max(50, int(120 * Q))); zs = np.linspace(zr - 0.016, zr - 0.052, 5 if Q >= 0.8 else 3)
+        ys = np.linspace(2.05, -1.98, max(50, int(120 * Q))); zs = np.linspace(zr - 0.016, zr - 0.052, 5 if Q >= 0.8 else 3)
         def g(u, v, s=s):
             taper = float(np.clip((2.05 - u) / 0.25, 0, 1))
             return (3.0 * s, u, zr - 0.016 - (zr - 0.016 - v) * taper)
@@ -1645,8 +1624,6 @@ def arch_cut(o):
     rec = RECESS.get(CAR, [])
     if S.get('grille_v5'): g5 = S['grille_v5']; rec = [(g5[0], g5[1], 0.03, g5[2], 2.090, 3.0, 'mech_grille_recess')]
     for (w, h, r, zc, y0, y1, mname, *xo) in rec:     # recessed grille / tail openings: walls take the cutter's black
-        if y1 > 0: y0 -= S.get('trim_front', 0.0)       # the recess depth plane follows a shortened overhang
-        else: y1 += S.get('trim_rear', 0.0)
         lp = LK.rrect(w, h, r, 6); n_ = len(lp); lp = lp + [xo[0] if xo else 0.0, 0.0]
         Vc = [(px, y0, zc + pz) for px, pz in lp] + [(px, y1, zc + pz) for px, pz in lp]
         Fc = [tuple(range(n_ - 1, -1, -1)), tuple(range(n_, 2 * n_))] + [(i, (i + 1) % n_, n_ + (i + 1) % n_, n_ + i) for i in range(n_)]
