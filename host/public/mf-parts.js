@@ -128,6 +128,7 @@ export class PartLooks {
     cv.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, 1); down = ptrs.size === 1 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null; });
     const up = e => { ptrs.delete(e.pointerId); if (!down || e.type !== 'pointerup') { if (!ptrs.size) down = null; return; }
       const d = down; down = null; if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8 || performance.now() - d.t > 650 || !this.meshes.length) return;
+      if (this.o.paused?.()) return; // another panel (painting) owns taps right now
       this.pickAt(e.clientX, e.clientY); };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   }

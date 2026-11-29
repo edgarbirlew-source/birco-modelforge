@@ -1,8 +1,3 @@
 # Queued app builds whose name contains one of these words are built first (one per line, any case).
 # Edgar 2026-11-28 23:45Z: T-rex, raptor and pterodactyl next.
-rex
-tyrannosaur
-raptor
-pteranodon
-pterodactyl
-pterosaur
+# 2026-11-29: T-rex, Utahraptor and Pteranodon built and published; nothing queued first now.
