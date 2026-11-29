@@ -1,0 +1,90 @@
+{
+ "id": "ccc_hover",
+ "title": "Hover Racer",
+ "at": "2026-11-29T02:36:05.484Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A chunky, clean racing hovercraft with twin ducted fans, glass canopy and a black skirt that matches the brief well, though in-game it hangs noticeably high above the track.",
+   "problems": [
+    {
+     "part": "Whole vehicle / skirt ride height (in-game)",
+     "problem": "In all three in-game shots the skirt sits well clear of the asphalt, with the shadow far below. A hovercraft should ride on its skirt with only a thin cushion gap, so it reads as floating. Check the model's origin and the skirt-bottom position against the game's hover height.",
+     "severity": "major"
+    },
+    {
+     "part": "Hull paint (in-game)",
+     "problem": "The game file should have near-matte paint, but the paint renders as a very saturated hot magenta with strong glossy highlights and blown-out patches on the deck and nose. It drifts from the game purple of the Workbench model.",
+     "severity": "minor"
+    },
+    {
+     "part": "Louvred side intakes near the bow (in-game)",
+     "problem": "The louvres show as thin white diagonal scratches on the magenta sides. They read like texture glitches rather than vents.",
+     "severity": "minor"
+    },
+    {
+     "part": "Skirt (in-game)",
+     "problem": "The finger segments are barely readable. The skirt shades as a smooth, slightly lumpy black tube with soft blotchy highlights rather than distinct rubber fingers.",
+     "severity": "minor"
+    },
+    {
+     "part": "Nose headlamps / DRL (in-game front34)",
+     "problem": "Pale triangular glow shapes appear under the nose lamps where they meet the rub rail. They look like stray geometry or a lamp-glow artefact rather than DRL strips.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rudder hinge rods (Workbench top view)",
+     "problem": "Small purple spikes poke out behind the fan ducts past the transom. They look like loose pins.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail light bar (in-game rear)",
+     "problem": "Only two separate red lamps are visible. The tail light bar across the transom from the v2 detail pass does not read in-game.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The hovercraft is well built and clearly reads as the intended twin-fan racer. The Workbench render is close to ready. In the game, though, it hovers far above the track, so fix the origin or ride height first. Also tone down the glossy, over-saturated magenta paint and clean up the white vent streaks and the glow artefacts under the nose."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "arcade racing hovercraft",
+   "problems": [
+    {
+     "part": "front hull shoulder / chamfer",
+     "problem": "Severe vertical shading artifacts and ribbed normal distortions along the upper curved edge forward of the cockpit, visible under track lighting.",
+     "severity": "major"
+    },
+    {
+     "part": "front nose under rub rail",
+     "problem": "Broken, jagged geometry and dark crumpled polygon artifacts protruding downwards between the headlights and skirt.",
+     "severity": "major"
+    },
+    {
+     "part": "weapon mounts / fan ducts",
+     "problem": "The side-mounted missile rack and missile body clip directly through the front rim and housing of the thrust fan ducts.",
+     "severity": "major"
+    }
+   ],
+   "summary": "While the overall silhouette and workbench design look solid, the in-game asset suffers from severe normal shading ripples along the front fenders, deformed geometry beneath the front rub rail, and severe collision clipping between the weapon mounts and the fan shrouds."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_hover_v2.jpg",
+  "ccc_hover_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}
