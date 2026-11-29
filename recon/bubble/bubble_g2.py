@@ -32,8 +32,15 @@ PAINT = (107, 199, 204)          # the game's Bubble Hover Car teal (vehicles.js
 if _ca: PAINT = tuple(int(c) for c in _ca[0][8:].split(','))
 n_ = lambda k, lo=4: max(lo, int(round(k * Q)))
 
+# --game: the car-game file. The in-game paint check (car-game Perceptifx PFX-M11..M15) reads small dark parts inside the paint as
+# unpainted spots and thin gaps, and wants a dense paint mesh, so the game file paints the small inserts in body colour, leaves out the
+# panel-gap lines and thin light bars (a pixel or two at race distance) and builds the painted panels at a finer pitch.
+GAME = '--game' in ARGS
+PD = 2.0 if GAME else 1.0
+GAME_PART = {'lamp_head_rim': 'paint_body', 'lamp_head_housing': 'paint_body', 'equator_band': 'paint_body', 'nacelle_stripes': None, 'canopy_rim': 'paint_body', 'nozzle_lips': 'paint_body', 'panel_gaps': None, 'nacelle_rings': None, 'side_spears': None, 'lamp_drl': None, 'lamp_side_amber': None, 'louvre_wells': None, 'louvre_slats': None}
+
 G.reset(); SC = G.SC
-mat('paint_body', PAINT, 0.3, 0.22)
+mat('paint_body', PAINT, *((0.0, 0.95) if GAME else (0.3, 0.22)))   # game: satin (no clear-coat glint line on every crisp edge)
 mat('accent_red', (184, 10, 8), 0.2, 0.3)                    # fin and nacelle stripes (game trim colour 0xb80a08)
 mat('chrome', (235, 237, 240), 1.0, 0.08)
 mat('mech_underside', (58, 60, 64), 0.5, 0.45)               # lower hull skin
@@ -56,16 +63,19 @@ LK.materials(master=False)
 
 PARTS = {}
 def put(name, VF, m, parent='body', sharp=None):
+    if GAME and name in GAME_PART:
+        m = GAME_PART[name]
+        if m is None: return
     if name in PARTS: PARTS[name][0].append(VF)
     else: PARTS[name] = ([VF], m, parent, sharp)
 
 # ------------------------------------------------------------------ saucer hull: plan outline scaled by s, profile (s, z)
 L, W = 4.13, 2.28
-NT = n_(176, 56)
+NT = n_(176 * (1.35 if GAME else 1.0), 56)
 TOP = [(0.0, 0.875), (0.3, 0.865), (0.55, 0.830), (0.75, 0.765), (0.88, 0.700), (0.955, 0.640), (0.99, 0.600), (1.0, 0.580)]
 BOT = [(1.0, 0.580), (0.99, 0.555), (0.955, 0.505), (0.88, 0.440), (0.72, 0.375), (0.5, 0.330), (0.25, 0.305), (0.0, 0.30)]
 # v2: resample both profiles densely along a smooth curve (finer near the equator crease) so the shells read smooth up close
-_ss = np.unique(np.r_[np.linspace(0, 0.85, n_(12, 5)), 1 - (1 - np.linspace(0, 1, n_(12, 5))) ** 2 * 0.15])
+_ss = np.unique(np.r_[np.linspace(0, 0.85, n_(12 * PD, 5)), 1 - (1 - np.linspace(0, 1, n_(12 * PD, 5))) ** 2 * 0.15])
 TOP = [(float(a), float(P(TOP)(a))) for a in _ss]
 BOT = [(float(a), float(P(BOT)(a))) for a in _ss[::-1]]
 
@@ -227,9 +237,9 @@ def lamps():
     out = {}
     for sx in (-1, 1):
         t = sx * 0.42; p, n = surf_n(t, 0.985, True)
-        Pl = LK.round_lamp(0.105, depth=0.07, rim=0.014, q=Q)
+        Pl = LK.round_lamp(0.08 if GAME else 0.105, depth=0.07, rim=0.014, q=Q)
         for k, vfs in Pl.items():
-            for VF in vfs: LK.add_to(out, k, LK.place(VF, p + n * 0.004, n))
+            for VF in vfs: LK.add_to(out, k, LK.place(VF, p + n * 0.018, n))
     return out
 
 
@@ -390,6 +400,8 @@ for nm, loc, about in (('mount_gun_front', (0.0, 1.45, deck_z(0, 1.45) + 0.01), 
     e.empty_display_type = 'ARROWS'; e.empty_display_size = 0.1; e['about'] = about
 
 for o in [o for o in SC.objects if o.type == 'MESH']: G.clean_mesh(o)
+_ob = {o.name: o for o in SC.objects if o.type == 'MESH'}   # seats and headrests stay under the canopy (release review 2026-11-29: they poked through)
+print('tucked under the canopy:', D.tuck_under([_ob[k] for k in ('seats', 'seat_headrests') if k in _ob], _ob['canopy_glass'], 0.02))
 if AO:
     G.bake_ao(fixed={'lamp_': 1.0, 'canopy_glass': 0.98, 'dash_screen': 1.0, 'equator_band': 0.95}, samples=32)
 SC['birco'] = json.dumps({'vehicle': 'bubble_car', 'blueprint': 'bubble_g2', 'base': 'hover saucer',

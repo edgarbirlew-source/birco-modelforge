@@ -129,3 +129,36 @@ def keep(parts):
     """merge only non-empty (V, F) parts"""
     P_ = [p for p in parts if len(p[1])]
     return merge(*P_) if P_ else None
+
+
+def densify(o, max_edge, rounds=6):
+    """split the long edges of a finished Blender mesh object in place (straight cuts, the shape does not change) until no edge is
+    longer than max_edge. Game files use it on flat painted panels: a fine, even paint mesh shades and repaints cleanly in car-game."""
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    for _ in range(rounds):
+        long_ = [e for e in bm.edges if e.calc_length() > max_edge]
+        if not long_: break
+        bmesh.ops.subdivide_edges(bm, edges=long_, cuts=1, use_grid_fill=True)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:])
+    bm.to_mesh(o.data); bm.free(); o.data.update()
+
+
+def tuck_under(objs, glass, margin=0.02):
+    """push the vertices of cabin parts (seats, headrests) that poke up through a canopy back down under it (margin below
+    the glass), so nothing shows through the bubble. Works on finished Blender objects in world space; returns the count."""
+    import bpy
+    from mathutils.bvhtree import BVHTree
+    from mathutils import Vector
+    dg = bpy.context.evaluated_depsgraph_get(); gi = glass.matrix_world.inverted(); bvh = BVHTree.FromObject(glass, dg)
+    up, dn, moved = Vector((0, 0, 1)), Vector((0, 0, -1)), 0
+    for o in objs:
+        M, Mi = o.matrix_world, o.matrix_world.inverted()
+        for v in o.data.vertices:
+            w = M @ v.co; loc = gi @ w
+            h = bvh.ray_cast(loc, dn)
+            if h[0] is None or bvh.ray_cast(loc, up)[0] is not None: continue
+            hz = (glass.matrix_world @ h[0]).z
+            w.z = hz - margin; v.co = Mi @ w; moved += 1
+        o.data.update()
+    return moved
