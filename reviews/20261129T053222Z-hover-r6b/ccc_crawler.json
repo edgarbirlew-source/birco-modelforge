@@ -1,0 +1,85 @@
+{
+ "id": "ccc_crawler",
+ "title": "Mud Crawler",
+ "at": "2026-11-29T05:33:25.833Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A chunky sand-coloured expedition crawler: a squared cab on a slab-sided tub between four giant lugged tyres, with wide flat mudguard shelves, a snorkel and a roof rack with a light bar, which matches the brief well both in the Workbench renders and in game.",
+   "problems": [
+    {
+     "part": "Mudguard shelves (in-game file)",
+     "problem": "The crowned shelf tops shade as a row of flat strips with visible lines between them, on the front and rear shelves and along the side edge. They read like separate planks or decking rather than one smooth pressed panel. The crown needs more segments or smoothed normals.",
+     "severity": "minor"
+    },
+    {
+     "part": "Roof rack cargo (in-game)",
+     "problem": "With the game's gun and missile mounts fitted, the jerry can and rolled tarp are hidden or barely readable. The rack looks sparse from the side.",
+     "severity": "minor"
+    },
+    {
+     "part": "Cab rear glass (in-game rear view)",
+     "problem": "The rear window is a very wide, shallow slot sitting close under the roof line. It looks slightly heavier and less tidy than the framed side glass.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Mud Crawler reads clearly and charmingly in game. The wheels sit centred and grounded under the shelves, the snorkel, mirror, light bar, bumper, winch and lamps are all in place, and nothing is floating or poking through. The only visible flaw is faceted, plank-like shading on the crowned mudguard shelves, which is worth smoothing in a later pass but doesn't block release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A cartoonish, big-wheeled 4x4 amphibious all-terrain crawler (Sherp-style) in desert sand paint with oversized balloon tyres, a roof rack, and a snorkel.",
+   "problems": [
+    {
+     "part": "left side wing mirror",
+     "problem": "The wing mirror on the driver/left side is detached and floating in mid-air in the model render, and sits on an awkward, disconnected stem in-game.",
+     "severity": "major"
+    },
+    {
+     "part": "mudguard shelves",
+     "problem": "The polygon topology on the mudguard shelves is segmented and non-planar, causing the in-game cel/edge-detection shader to draw harsh black transverse seam lines across every polygon edge, making the fenders look like slatted decking. The shelves also appear wafer-thin and completely unsupported.",
+     "severity": "major"
+    },
+    {
+     "part": "front headlights",
+     "problem": "In the game build, the headlights have lost their 3D housing, reflectors, and glass lenses, showing up as flat, lifeless yellowish discs protruding from the front panel.",
+     "severity": "major"
+    },
+    {
+     "part": "body detailing / game build pipeline",
+     "problem": "The game-ready build strips out virtually all intended v2 detail pass assets (winch, tow rings, rear access ladder, mud flaps, wipers, tread plates, door seams, and hinges), leaving the vehicle looking unfinished and severely degraded compared to the source model.",
+     "severity": "major"
+    },
+    {
+     "part": "roof rack / weapon mount",
+     "problem": "The missile launcher assembly on the roof rack clips directly through the light bar and rack frame, while the rear bomb tray awkwardly intersects the rear bumper tube.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Cannot release in this state. The left wing mirror is floating detached in mid-air, the mudguard geometry triggers unsightly black seam lines across the fenders under the game shader, the headlights are reduced to flat blank discs, and the game build pipeline has stripped almost all detail from the v2 pass. Fix the floating mirror, unify the fender mesh to avoid shader seam artifacts, restore proper headlight lenses, and ensure intended v2 mesh detailing carries through to the in-game export."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A chunky, cartoonish amphibious crawler with huge tires, slab-sided body, and expedition gear, matching the intended Mud Crawler design very well.",
+   "problems": [],
+   "summary": "This model is clean, bold, and visually robust, perfectly fitting the game's style and the Mud Crawler's intended look. All major features are present and well-proportioned, with no visible floating parts, holes, or major geometry issues. The in-game version is simplified as described, but nothing essential is missing or broken. Good to go!"
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_crawler_v2.jpg",
+  "ccc_crawler_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}
