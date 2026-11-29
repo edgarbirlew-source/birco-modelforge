@@ -197,7 +197,7 @@ def wheel(name, pos, R, rr, width, style, side, mats=('rubber_tyre', 'rim_metal'
     o = obj(name, bm, list(mats), sharp=40); o.location = pos; return o
 
 
-def export(path):
+def export(path, *, tangents=False):
     import bmesh as _bm
     for o in bpy.data.objects:          # polish 2026-11-28: drop the zero-area fan triangles lathes leave on their axis (PFX-M01)
         if o.type != 'MESH' or o.name.startswith('body'): continue
@@ -209,4 +209,5 @@ def export(path):
         m_.free()
     bpy.context.scene['birco'] = 1     # game (src/glb.js) keeps authored normals only when the scene carries this flag
     bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=False, export_apply=True, export_yup=True,
-                              export_materials='EXPORT', export_extras=True, export_cameras=False, export_lights=False)
+                              export_materials='EXPORT', export_extras=True, export_cameras=False, export_lights=False,
+                              export_tangents=tangents)

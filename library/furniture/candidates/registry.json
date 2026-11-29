@@ -1,0 +1,75 @@
+{
+  "work_order": "08",
+  "models": [
+    {
+      "id": "furniture-shelf-boltless-five-tier-36x18x72",
+      "category": "utility-furniture/shelving",
+      "version": 1,
+      "status": "prototype",
+      "glb": "furniture-shelf-boltless-five-tier-36x18x72/v1/lod0.glb",
+      "sha256": "7d40d9b7c16c2ba40888a357964f0b1ae8e7c270d9b41326b418d53e77a809ac",
+      "specified_dimensions_m": {
+        "width": 0.9144,
+        "depth": 0.4572,
+        "height": 1.8288
+      },
+      "adjustment_pitch_m": 0.0381,
+      "board_thickness_m": 0.015875,
+      "geometry_design_choices": [
+        "post section, slot shape and row origin",
+        "shelf placement and tab geometry",
+        "charcoal coating and matte sealer"
+      ],
+      "unverified_specifications": [
+        "manufacturer hole shape",
+        "manufacturer steel section geometry",
+        "load rating"
+      ],
+      "files": {
+        "lod0": {
+          "path": "furniture-shelf-boltless-five-tier-36x18x72/v1/lod0.glb",
+          "sha256": "7d40d9b7c16c2ba40888a357964f0b1ae8e7c270d9b41326b418d53e77a809ac",
+          "bytes": 309704
+        },
+        "lod1": {
+          "path": "furniture-shelf-boltless-five-tier-36x18x72/v1/lod1.glb",
+          "sha256": "cb36a7d3ca1d2e4016f4b98426186c2b7f81d593c858c358051a121320c4cc54",
+          "bytes": 194224
+        },
+        "master": {
+          "path": "furniture-shelf-boltless-five-tier-36x18x72/v1/master.blend",
+          "sha256": "84873398e281f7d58f00eaec509cdecaca2810e2db5890c0c6b09f0bd0bc3da5",
+          "bytes": 218088
+        }
+      },
+      "references": [
+        {
+          "publisher": "Uline",
+          "title": "Boltless Shelving 36 × 18 × 72, H-7115",
+          "url": "https://www.uline.com/Product/Detail/H-7115/Industrial-Steel-Shelving/Boltless-Shelving-36-x-18-x-72",
+          "used_for": "outside dimensions, 1.5 inch adjustment spacing and 5/8 inch particleboard thickness",
+          "accessed": "2026-11-29",
+          "license_note": "Reference-only. Publisher media is not redistributed."
+        }
+      ],
+      "rights": {
+        "geometry": "Original BIRCO geometry",
+        "textures": "Original BIRCO procedural particleboard chip map",
+        "third_party_files": []
+      },
+      "evidence": "evidence/utility_shelving/blender_checks.json",
+      "perceptifx": {
+        "automated": "pass",
+        "evidence": "evidence/utility_shelving/perceptifx_summary.md",
+        "visual_api_review": "unverified"
+      },
+      "release_review": {
+        "Claude": "missing",
+        "Gemini": "missing",
+        "OpenAI": "missing"
+      },
+      "owner_approval": "pending",
+      "integration_authorization": "pending"
+    }
+  ]
+}
