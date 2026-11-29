@@ -1,0 +1,155 @@
+{
+ "id": "gt3rs_v7",
+ "title": "911 GT3 RS (992) v7",
+ "at": "2026-11-29T14:31:33.816Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A clean red mid-engine-style sports coupe with a big wing and a few 911 GT3 RS details; the body proportions do not read as a 992 911.",
+   "problems": [
+    {
+     "part": "Roof and rear glass silhouette",
+     "problem": "The roof runs long and nearly flat, then drops late into a steep, flat rear window. The real 911 has a continuous fastback curve from the windscreen header down to the tail. The side outline overlay shows the model's roof well off the photo over the rear half, which gives a Ferrari or mid-engine loo",
+     "severity": "major"
+    },
+    {
+     "part": "Nose and front lid",
+     "problem": "The nose is low and blunt. The headlamps sit low and forward on a flat lid instead of on raised fender crowns above the lid, and the lid vents are two plain rectangular boxes. From the front 3/4 view the face reads as a generic retro coupe, not a 911.",
+     "severity": "major"
+    },
+    {
+     "part": "Lower front bumper",
+     "problem": "The three-opening intake is made of flat grey boxes that do not match the body. A red or orange piece shows through the left intake, which looks like a gap or a mis-coloured internal part, and the splitter edge looks crude.",
+     "severity": "major"
+    },
+    {
+     "part": "Diffuser and underbody",
+     "problem": "A dark flat plate sticks out behind and below the tail and the rear wheels in the side and rear 3/4 views. It is not flush under the tail, even though v7 says this was fixed.",
+     "severity": "major"
+    },
+    {
+     "part": "Swan-neck rear wing",
+     "problem": "In the side views the wing reads as a small black box perched high behind the roof. The neck geometry is thin, and a blocky black mount sits on the engine lid. It does not match the large, swept wing in the photo.",
+     "severity": "minor"
+    },
+    {
+     "part": "Windscreen and cabin in plan",
+     "problem": "From the top the glasshouse is a sharp trapezoid with a very large flat rear window and wide A-pillars. It lacks the 911's rounded teardrop cabin.",
+     "severity": "minor"
+    },
+    {
+     "part": "Mirrors",
+     "problem": "The mirrors are small red stubs rather than the GT3 RS's top-mounted wing mirrors, and they look tacked on.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wheels",
+     "problem": "The black wheels sit fine in the arches, but the front arches look shallow over the tyres. The car sits slightly high at the front compared with the photo stance.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model is tidy and free of obvious holes or flickering, and the v7 fixes to the rear light bar, exhausts and lamp rings are in. But the overall shape still does not read as a 911: the roof is too flat and long, the nose is too low and blunt, and there is a protruding underbody plate and a messy front intake with a red piece showing through. Rework the roof curve and nose, and clean up the bumper and diffuser before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A generic mid-engine supercar concept with stylized Porsche-inspired headlights and an aftermarket wing, rather than a Porsche 911 GT3 RS (992).",
+   "problems": [
+    {
+     "part": "roof and greenhouse",
+     "problem": "The roofline is far too low, flat, and stretched backwards, lacking the iconic round, curved fastback greenhouse profile of the 911.",
+     "severity": "major"
+    },
+    {
+     "part": "rear wing",
+     "problem": "The wing mounts are simple angled struts rather than true tall swan-neck mounts, and the endplates are basic rectangular blocks lacking the distinct GT3 RS geometry.",
+     "severity": "major"
+    },
+    {
+     "part": "front bumper and grille",
+     "problem": "The front intake is overly boxy, flat, and simplified into a plain vertical-slat rectangle, missing the sculpted aero forms, ducts, and chin spoiler of the 992 GT3 RS.",
+     "severity": "major"
+    },
+    {
+     "part": "hood vents",
+     "problem": "The twin radiator exit vents on the front lid are basic sunken rectangular wells with horizontal louvers rather than sculpted aerodynamic extraction scoops.",
+     "severity": "minor"
+    },
+    {
+     "part": "headlights",
+     "problem": "The headlamp assemblies are overly circular, flatly recessed, and framed by heavy dark bezels, giving a bug-eyed appearance rather than sleek 992 contours.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear bumper and diffuser",
+     "problem": "The lower rear fascia features a generic wide cutout with floating exhaust pipes, lacking the aggressive vertical aero diffuser strakes and side bumper vents of the real car.",
+     "severity": "minor"
+    },
+    {
+     "part": "side mirrors",
+     "problem": "Mirrors are undersized, blocky stubs rather than aerodynamically sculpted door-mounted units.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While v7 cleans up some mesh issues, the vehicle's fundamental silhouette still fails to capture the signature 911 shape, appearing as a flattened, wedge-shaped mid-engine car with an inaccurate rear wing and blocky front aero. Needs significant proportional reshaping before it is ready."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 7,
+   "looks_like": "This model reads as a cartoonish, simplified Porsche 911 GT3 RS (992), matching the intended car in overall shape and key features but with some proportion and detail issues.",
+   "problems": [
+    {
+     "part": "Side windows and roofline",
+     "problem": "The side windows do not taper up enough towards the rear, and the roofline is too flat and does not flow smoothly into the rear deck as on the real car. The rear quarter window is too short and the C-pillar too thick, making the rear look heavy and less 911-like.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear fender/hip area",
+     "problem": "The rear fenders are not pronounced enough and do not have the correct 'hips' or curvature, making the car look less aggressive and less like a 911 from the side and rear angles.",
+     "severity": "major"
+    },
+    {
+     "part": "Front fender tops and arch shape",
+     "problem": "The front fender tops are too flat and do not rise above the hood as much as on the real car. The wheel arches are also too circular and not as flared, losing the signature 911 stance.",
+     "severity": "major"
+    },
+    {
+     "part": "Wheels and wheel arches",
+     "problem": "Wheels are slightly too small for the arches, and the arches themselves are not as wide or defined as they should be for a GT3 RS. The wheels do not fill the arches enough, especially at the rear.",
+     "severity": "major"
+    },
+    {
+     "part": "Front bumper and splitter",
+     "problem": "The front splitter and lower bumper are simplified and lack the sharp, aggressive details and depth of the real GT3 RS. The side intakes are too shallow and the central opening is too soft.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing",
+     "problem": "The rear wing is oversized and sits too high and far back compared to the real car, making it look unbalanced from the side and rear.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear light bar",
+     "problem": "The rear light bar is present but lacks the crispness and detail of the real car's thin LED strip. It appears as a thick red band rather than a sharp line.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model captures the general look and playful spirit of the GT3 RS, but the side window shape, roofline, and rear fender proportions need more work to truly read as a 911. The wheels and arches also need adjustment for a more planted, aggressive stance. Fix these silhouette and proportion issues before release; the rest is on the right track for a stylized arcade racer."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "gt3rs_v7_thumb.jpg",
+  "gt3rs_v7_vs_photos.jpg",
+  "gt3rs_v7_views.jpg",
+  "gt3rs_v7_side_outline.jpg"
+ ]
+}
