@@ -4293,27 +4293,27 @@
    "category": "vehicles"
   },
   {
-   "id": "gt3rs_v5",
-   "title": "911 GT3 RS (992) v5",
+   "id": "gt3rs_v6",
+   "title": "911 GT3 RS (992) v6",
    "date": "2026-11-29",
-   "glb": "data/gt3rs_v5.glb",
-   "sha256": "2a76692f1ee3ee10f65d4ee724151cce1fa2b78c121ef3e91d2259584572fc37",
-   "thumb": "img/gt3rs_v5_thumb.jpg",
+   "glb": "data/gt3rs_v6.glb",
+   "sha256": "6f5cd056974d8da07452323f8f75930b5e361b9b550f1f385aba37652228f159",
+   "thumb": "img/gt3rs_v6_thumb.jpg",
    "photos": [
-    "img/gt3rs_v5_vs_photos.jpg",
-    "img/gt3rs_v5_before_after.jpg",
-    "img/gt3rs_v5_views.jpg",
-    "img/gt3rs_v5_side_outline.jpg"
+    "img/gt3rs_v6_vs_photos.jpg",
+    "img/gt3rs_v6_before_after.jpg",
+    "img/gt3rs_v6_views.jpg",
+    "img/gt3rs_v6_side_outline.jpg"
    ],
-   "summary": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. v5 is built from Edgar's photos instead of by hand (Edgar 2026-11-29: hand building could not get the details). The body shape comes from photo-to-3D (Hunyuan3D-2) on the white car's front 3/4 photo, scaled to Porsche's data sheet: 4.572 m long, 2.027 m wide with mirrors, 1.292 m roof, wheelbase 2.457 m, tyres 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). Clean parts are fitted on top from the exotics kit: centre-lock wheels and calipers on the published axles, swan-neck rear wing, upright oval headlamps with four-point lights set onto the photo fenders, diffuser and two centre exhausts. Paint, black lower front and rear, glass and the full-width light bar under the ducktail are labelled on the photo shape by zone. No photo pixels, no badges, no GT3 RS lettering. Plain red by default; pick any colour in the app.",
-   "source": "recon/gt3rs/photo_build.py on the Hunyuan3D-2 mesh of Edgar's white front 3/4 photo (job gt3rs_w34_hy2 on mf-gen-jobs, free CPU runner) with parts from recon/exotics/exotic_g1.py --car=gt3rs; game copy recon/gt3rs/dec.py ratio 0.38. No photo pixels, no textures. No logos or badges.",
+   "summary": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. v6 (Edgar 2026-11-29: crisp body fitted to the photo shape) is the clean hand-built body with its sections refitted to the photo-built v5 body: nose rounder in plan and higher, front lid and fenders at the photo's heights, windscreen further forward, wider cabin, roof sloping to the tail like the side photo, softer rear hips. Size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). Parts: upright oval headlamps with four-point lights, front lid radiator exits, fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits, swan-neck rear wing, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=gt3rs (data gt3rs() in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); ZT/HW/FB/HC/gh_inset refitted to the photo body of v5 (recon/gt3rs/photo_build.py, Hunyuan3D-2 of Edgar's white front 3/4 photo); game copy --q=0.62 --qbody=0.7. No photo pixels, no textures. No logos or badges.",
    "checks": [
     [
      "Size from Porsche's published data (R1): length, width, height, wheelbase, track, tyres",
      true
     ],
     [
-     "Body shape from Edgar's own photo through photo-to-3D; compared to his photos at the same angles (vs_photos sheet)",
+     "Sections fitted to the photo body and compared to Edgar's photos at the same angles (vs_photos, before_after sheets)",
      true
     ],
     [
@@ -4321,15 +4321,15 @@
      true
     ],
     [
-     "Game copy under 100k triangles (94,737)",
+     "Game copy under 100k triangles (98,123)",
      true
     ],
     [
-     "Owner look review on v5",
+     "Owner look review on v6",
      null
     ],
     [
-     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29); v1-v3 scored 4/3/6, fix first",
+     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29); v4 4/3/6, v5 3/2/5, fix first",
      null
     ],
     [
@@ -4340,7 +4340,7 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/gt3rs_v5_game.glb"
+   "game_glb": "data/gt3rs_v6_game.glb"
   }
  ],
  "categories": [

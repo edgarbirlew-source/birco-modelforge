@@ -1574,6 +1574,15 @@
    "from": "Models",
    "why": "Replaced by gt3rs_v5 on 2026-11-29: Edgar said hand building could not get the details, so v5's body is built from his photo (photo-to-3D) with clean parts on top. Kept for rollback.",
    "glb": "/models/data/gt3rs_v4.glb"
+  },
+  {
+   "id": "gt3rs_v5",
+   "title": "911 GT3 RS (992) v5",
+   "note": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. v5 is built from Edgar's photos instead of by hand (Edgar 2026-11-29: hand building could not get the details). The body shape comes from photo-to-3D (Hunyuan3D-2) on the white car's front 3/4 photo, scaled to Porsche's data sheet: 4.572 m long, 2.027 m wide with mirrors, 1.292 m roof, wheelbase 2.457 m, tyres 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). Clean parts are fitted on top from the exotics kit: centre-lock wheels and calipers on the published axles, swan-neck rear wing, upright oval headlamps with four-point lights set onto the photo fenders, diffuser and two centre exhausts. Paint, black lower front and rear, glass and the full-width light bar under the ducktail are labelled on the photo shape by zone. No photo pixels, no badges, no GT3 RS lettering. Plain red by default; pick any colour in the app.",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by gt3rs_v6 on 2026-11-29 after the 3-API review (Claude 3, Gemini 2, OpenAI 5: lumpy photo-scan surfaces, ragged zone edges). Edgar chose a crisp body fitted to the photo shape. Kept for rollback.",
+   "glb": "/models/data/gt3rs_v5.glb"
   }
  ]
 }
