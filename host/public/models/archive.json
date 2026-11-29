@@ -1313,6 +1313,15 @@
    "why": "Replaced by cr2_pteranodon_v2 on 2026-11-29: Edgar - \"needs more detail and texture and color\" (one flat beige all over). Kept for rollback.",
    "glb": "/models/data/cr2_pteranodon.glb",
    "from": "Models"
+  },
+  {
+   "id": "cr2_pteranodon_v2",
+   "title": "Pteranodon (realistic) v2",
+   "note": "Realistic Pteranodon for the dinosaur and jungle maps, v2 with a full colour and skin pass after Edgar's review (v1 was one flat beige). Seabird-style colouring: dark slate-brown back, cream belly and throat; dark charcoal-brown wings with paler undersides, a darker trailing edge, fine fibres running out along the span and branching blood vessels; a crest going from grey to deep red and orange with dark bands; an ivory beak with a grey-black tip; dark scaly legs and feet. Skin grain, scales and membrane wrinkles are in a normal map so they catch the light. 6.5 m wingspan, rigged with Idle, Walk, Flap and Glide.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_pteranodon_v3 on 2026-11-29: Edgar - \"The wings should come to a point. The rounded looks cartoonish\". Kept for rollback.",
+   "glb": "/models/data/cr2_pteranodon_v2.glb"
   }
  ]
 }

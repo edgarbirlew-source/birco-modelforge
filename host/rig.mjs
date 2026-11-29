@@ -413,9 +413,9 @@ function flyerClips(sk) {
   const air = .9 * H;
   return {
     Idle: [3, t => { const s = Math.sin(2 * Math.PI * t), G = {}; body(G, .8 * s); neck(G, 4 * s, 14 * Math.sin(2 * Math.PI * t + 1)); tail(G, 4 * s, 0);
-      for (const k of 'LR') wing(G, k, 12 + 2 * s, 50, -10, 75); leg(G, 'RL', 0, 0, 0); leg(G, 'RR', 0, 0, 0); return { G, plant: sk.legs, off: mulS(U, .004 * H * s) }; }],
+      for (const k of 'LR') wing(G, k, 22 + 2 * s, 50, -14, 75); leg(G, 'RL', 0, 0, 0); leg(G, 'RR', 0, 0, 0); return { G, plant: sk.legs, off: mulS(U, .004 * H * s) }; }],
     Walk: [1.2, t => { const G = {}, s = Math.sin(2 * Math.PI * t); body(G, 0, 3 * s, 4 * s); neck(G, 4 * Math.sin(4 * Math.PI * t), -6 * s); tail(G, -6 * s, 0);
-      for (const k of 'LR') wing(G, k, 12 + 3 * (k === 'L' ? s : -s), 50, -10, 75);
+      for (const k of 'LR') wing(G, k, 22 + 3 * (k === 'L' ? s : -s), 50, -14, 75);
       for (const [k, ph] of [['RL', 0], ['RR', .5]]) { const u = 2 * Math.PI * (t + ph), up = Math.max(0, Math.cos(u)) ** 1.3; leg(G, k, -20 * Math.sin(u), 35 * up, 25 * up); }
       return { G, plant: sk.legs, off: mulS(U, -.01 * H * Math.cos(4 * Math.PI * t)) }; }],
     Flap: [.9, t => { const u = 2 * Math.PI * t, s = Math.sin(u), G = {}; body(G, -4 + 3 * Math.cos(u)); neck(G, 6, 0); tail(G, 0, 4); tuck(G);
