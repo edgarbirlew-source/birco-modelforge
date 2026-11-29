@@ -150,7 +150,7 @@ export class CreaturePaint {
     const host = cv.parentElement || cv;
     host.addEventListener('pointerdown', e => { if (!this.open || e.target !== cv) return; down = { x: e.clientX, y: e.clientY, t: performance.now() }; }, true);
     host.addEventListener('pointerup', e => {
-      if (!this.open || e.target !== cv) return; e.stopPropagation();
+      if (!this.open || e.target !== cv) return; /* never stop this event: the camera controls need it to end a drag (stopping it froze the view, Edgar 2026-11-29); the parts panel skips taps while painting instead */
       const d = down; down = null; if (!d || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8 || performance.now() - d.t > 650) return;
       const r = cv.getBoundingClientRect(), ray = new THREE.Raycaster();
       ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), this.o.camera);
