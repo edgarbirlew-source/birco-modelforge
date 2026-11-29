@@ -19,6 +19,7 @@ def tf(v):
 A = tf(allv); z = A[:, 2]
 zs = np.linspace(z.min(), z.max(), 61)[3:-3]; ws = []
 body = np.vstack([tf(m.vertices) for n, m in parts.items() if not n.startswith(('mirror', 'wheel'))])
+body = body[body[:, 1] < body[:, 1].min() + 0.55 * np.ptp(body[:, 1])]   # below the mirrors: part labels miss them, so spec width was set by mirror tips
 for zz in zs:
     k = np.abs(body[:, 2] - zz) < 0.01
     ws.append(np.ptp(body[k, 0]) if k.sum() > 20 else 0)

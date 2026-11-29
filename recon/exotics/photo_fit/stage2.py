@@ -18,11 +18,18 @@ if WB:
 else:
     remap = lambda z: z; nf, nr = zf, zr
 GLASS = ('windshield', 'side_glass', 'rear_window'); HEAD = ('headlamp',); TAIL = ('tail_lamp',); INT = ('interior',)
+_allc = np.vstack([d[k] for k in d.files if k.endswith('__c')])[::5]
+_hsv = np.array([colorsys.rgb_to_hsv(*c) for c in _allc]); _sat = _hsv[(_hsv[:, 1] > 0.35) & (_hsv[:, 2] > 0.2)]
+_hist = np.histogram(_sat[:, 0], bins=36, range=(0, 1))[0]; PH = (np.argmax(_hist) + 0.5) / 36
+print('paint hue', round(PH, 3))
+def is_paint(hsv):
+    dh = np.abs(hsv[:, 0] - PH); dh = np.minimum(dh, 1 - dh)
+    return (hsv[:, 1] > 0.3) & (dh < 0.07) & (hsv[:, 2] > 0.12)
 def cls_for(n, col):
     hsv = np.array([colorsys.rgb_to_hsv(*c) for c in col]) if col is not None else None
     out = np.full(len(col) if col is not None else 0, 'paint_body', dtype=object)
     if hsv is None: return None
-    dark = hsv[:, 2] < 0.2; red = (hsv[:, 1] > 0.35) & ((hsv[:, 0] < 0.07) | (hsv[:, 0] > 0.92))
+    red = is_paint(hsv); dark = (hsv[:, 2] < 0.2) & ~red
     out[dark] = 'satin_black'
     if n.startswith(GLASS): out[~red] = 'glass'
     elif n.startswith(HEAD): out[~red] = 'lamp_head_lens'
