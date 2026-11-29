@@ -1205,6 +1205,69 @@
    "from": "Models",
    "why": "Replaced on 2026-11-29 by v2: Edgar on v1 - Gulf paint belongs to the GT40 only, tyres poking through the fenders, ragged glass and trim edges, lamps down the fender sides, the Stratos read like a C6/C7. Kept as a rollback.",
    "glb": "/models/data/exo_stratos0_v1.glb"
+  },
+  {
+   "id": "exo_c8_v2",
+   "title": "American Mid-Engine GT (C8-style) v2",
+   "note": "second build after Edgar's v1 review, recon/exotics (PR #392)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v3: the Claude and Gemini release review said fix first (pontoon front fenders, diffuser hanging out, muddy intakes, bare wheel wells). Kept as a rollback.",
+   "glb": "/models/data/exo_c8_v2.glb"
+  },
+  {
+   "id": "exo_c2_v2",
+   "title": "Split-Window Sting Coupe ('63 Corvette-style) v2",
+   "note": "second build after Edgar's v1 review, recon/exotics (PR #392)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v3: the Claude and Gemini release review said fix first (pontoon front fenders, diffuser hanging out, muddy intakes, bare wheel wells). Kept as a rollback.",
+   "glb": "/models/data/exo_c2_v2.glb"
+  },
+  {
+   "id": "exo_f40_v2",
+   "title": "Twin-Turbo Berlinetta (F40-style) v2",
+   "note": "second build after Edgar's v1 review, recon/exotics (PR #392)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v3: the Claude and Gemini release review said fix first (pontoon front fenders, diffuser hanging out, muddy intakes, bare wheel wells). Kept as a rollback.",
+   "glb": "/models/data/exo_f40_v2.glb"
+  },
+  {
+   "id": "exo_f458_v2",
+   "title": "Italian V8 Berlinetta (458-style) v2",
+   "note": "second build after Edgar's v1 review, recon/exotics (PR #392)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v3: the Claude and Gemini release review said fix first (pontoon front fenders, diffuser hanging out, muddy intakes, bare wheel wells). Kept as a rollback.",
+   "glb": "/models/data/exo_f458_v2.glb"
+  },
+  {
+   "id": "exo_cx75_v2",
+   "title": "Jaguar C-X75 concept (2010) v2",
+   "note": "second build after Edgar's v1 review, recon/exotics (PR #392)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v3: the Claude and Gemini release review said fix first (pontoon front fenders, diffuser hanging out, muddy intakes, bare wheel wells). Kept as a rollback.",
+   "glb": "/models/data/exo_cx75_v2.glb"
+  },
+  {
+   "id": "exo_gt90_v2",
+   "title": "Ford GT90 concept (1995) v2",
+   "note": "second build after Edgar's v1 review, recon/exotics (PR #392)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v3: the Claude and Gemini release review said fix first (pontoon front fenders, diffuser hanging out, muddy intakes, bare wheel wells). Kept as a rollback.",
+   "glb": "/models/data/exo_gt90_v2.glb"
+  },
+  {
+   "id": "exo_stratos0_v2",
+   "title": "Lancia Stratos Zero concept (1970) v2",
+   "note": "second build after Edgar's v1 review, recon/exotics (PR #392)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v3: the Claude and Gemini release review said fix first (pontoon front fenders, diffuser hanging out, muddy intakes, bare wheel wells). Kept as a rollback.",
+   "glb": "/models/data/exo_stratos0_v2.glb"
   }
  ]
 }
