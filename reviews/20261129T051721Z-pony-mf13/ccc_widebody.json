@@ -1,0 +1,97 @@
+{
+ "id": "ccc_widebody",
+ "title": "Widebody Pony",
+ "at": "2026-11-29T05:18:08.127Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A bright red widebody muscle coupe with a raised swan-neck wing and honeycomb grille that reads well as the intended Widebody Pony from the front and side, but the tail end looks unfinished.",
+   "problems": [
+    {
+     "part": "Rear quad exhaust tips (left side)",
+     "problem": "In the rear and rear three-quarter views, the left-hand tips stick sideways out of the bumper corner as a loose dark cylinder instead of sitting flush in their cut-out. They look bolted on and poking through rather than integrated, and the left and right sides do not match.",
+     "severity": "major"
+    },
+    {
+     "part": "Tail light bar",
+     "problem": "The red light bar that should join the two tail lamp clusters is not visible. The panel between the lamps is plain red paint.",
+     "severity": "major"
+    },
+    {
+     "part": "Tail lamps",
+     "problem": "The tri-bar tail lamps read as flat red slabs in black pockets, with no visible see-through lens, bowl depth or projector behind them.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear tail panel",
+     "problem": "The large flat tail face is bare and slab-like, and its reflections waver slightly across the middle. It looks less finished than the detailed front.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hood scoop",
+     "problem": "The black scoop is a simple flat-topped box with a thin ledge that looks pasted onto the hood rather than blended into it.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing in side view",
+     "problem": "From the side, the wing reads as a small dark box on a thin stalk at the very tail. The swan necks and blade barely register from this angle.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The front, sides, wheels, pillars and window trim look clean, and the car reads as a polished arcade muscle car. The rear still needs work: the left exhaust tips poke out of the bumper corner and the promised red light bar between the tail lamps is missing. Fix the exhaust placement and add the light bar before release; the lamp lenses and hood scoop could use a quick touch-up at the same time."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Widebody modern muscle car (Mustang style)",
+   "problems": [
+    {
+     "part": "exhaust",
+     "problem": "Exhaust setup is completely asymmetrical and broken: the right side has dual exhaust tips in a recess, while the left side has a single disconnected pipe jutting out into the diffuser area.",
+     "severity": "major"
+    },
+    {
+     "part": "taillights",
+     "problem": "Taillights are mismatched: the left cluster displays only two light bars, while the right cluster displays three.",
+     "severity": "major"
+    },
+    {
+     "part": "rear bumper / fascia",
+     "problem": "The rear bumper and trunk face are lumpy, wavy, and lack essential structural modeling such as bumper seams, license plate recess, or clean transitions into the diffuser.",
+     "severity": "major"
+    },
+    {
+     "part": "front bumper",
+     "problem": "Surfaces around the grille opening, lower air intake, and bumper corners are warped and wavy with pinched shading.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear wing",
+     "problem": "The rear wing and mounting uprights are overly blocky, primitive, and lack refined edge bevels.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Fix first. The model has major modeling errors at the rear, including broken asymmetrical exhaust pipes, mismatched taillight elements, and a lumpy, unfinished rear fascia."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, widebody modern muscle car with a raised rear wing, aggressive stance, and clean, crisp detailing, matching the intended Cross Country Chaos Widebody Pony.",
+   "problems": [],
+   "summary": "This model is polished and visually cohesive, with crisp edges, clean window outlines, and all major surfaces smooth and well-defined. The wheels are properly centered in their arches, the glass and trim are neatly aligned, and all body features match the intended design. No floating parts, holes, or major defects are visible. This is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_widebody_mf13.jpg",
+  "ccc_widebody_mf13_views.jpg"
+ ]
+}
