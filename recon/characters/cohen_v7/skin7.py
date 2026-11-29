@@ -67,6 +67,6 @@ def shade(base,P,mats,N,Vdir,L,ax):
         Q=np.stack([az*0.09/0.00035,rr/0.010,np.zeros_like(rr)],-1)   # thin across, long along
         st=vnoise(Q,1.0,41)*0.6+vnoise(Q*np.array([2.1,1.7,1]),1.0,43)*0.4
         out=out*(1-hw*LEVEL['hair_strands']*0.22*(st[...,None]-0.5))
-        th=np.sum(T*H,-1); kaj=np.sqrt(np.clip(1-th*th,0,1))**40
-        out=out+hw*LEVEL['hair_sheen']*0.10*kaj[...,None]*np.array([1.0,0.95,0.85])*(0.6+0.8*st[...,None])
+        th=np.sum(T*H,-1); kaj=np.sqrt(np.clip(1-th*th,0,1))**12
+        out=out+hw*LEVEL["hair_sheen"]*0.045*kaj[...,None]*np.array([1.0,0.95,0.85])*(0.6+0.8*st[...,None])
     return out

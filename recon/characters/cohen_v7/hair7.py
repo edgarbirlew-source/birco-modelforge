@@ -19,6 +19,7 @@ fz=(C0[:,1]-C0[:,2])-(C0[:,0]-C0[:,1]); fz=fz-0.5*np.clip(0.30-C0.sum(1)/3,0,Non
 print('feature hair',np.median(fz[hair_s]),'skin',np.median(fz[skin_s]))
 thr=(np.median(fz[hair_s])+np.median(fz[skin_s]))/2
 p=1/(1+np.exp(-(fz-thr)/0.015))
+p_col=p.copy()
 for _ in range(8): p=0.5*p+0.5*(A@p)/deg
 # geometric prior: hair only above the ears/brows; never on the ears, lower face or neck; skull above brow+5cm is hair regardless
 dE=np.minimum(np.linalg.norm(V-earL,axis=1),np.linalg.norm(V-earR,axis=1))
@@ -28,7 +29,7 @@ back=(~face)&(y>ye-0.01)&(((V-ch)@fw)<((brow-ch)@fw)-0.06)   # back of the head 
 p=np.where(back,np.maximum(p,0.9),p)
 p=np.where((~face)&(y>yb+0.05),1.0,p)*prior
 m=(p>0.5).astype(float)
-for _ in range(6): m=(A@m)/deg   # smooth edge
+for _ in range(14): m=(A@m)/deg   # smooth edge (more passes: the edge read ragged)
 for _ in range(2):  # fill small holes / drop specks
     m=np.where((A@(m>0.5))/deg>0.6,1.0,np.where((A@(m>0.5))/deg<0.3,0.0,m))
 H=m>0.5; print('hair verts',H.sum())
@@ -42,13 +43,20 @@ while cur.any() and ring<40:
     ring+=1; nxt=((A@cur.astype(float))>0)&H&~np.isfinite(d); d[nxt]=ring; cur=nxt
 d=np.where(np.isfinite(d),d,40)
 vn=trimesh.Trimesh(V,Fh,process=False).vertex_normals
-thick=0.0035*np.clip(d/12,0,1)**0.7+0.0004
+thick=0.0030*np.clip(d/26,0,1)**1.2+0.0004   # long gentle taper: the old 12-ring step read as a band along the fringe
 top=np.clip((y-yb)/0.10,0,1)
 remap=-np.ones(nA,int); remap[idx]=np.arange(len(idx))
 HV=V[idx]+vn[idx]*thick[idx,None]; HF=remap[Fk]
 # boundary: tuck the edge 0.4 mm under the skin so no gap/flicker line shows
 HV[d[idx]==0]-=vn[idx][d[idx]==0]*0.0008
-hcol=C0[idx].copy()
+# edge and thin-fringe verts carry skin colour from the photo paint (read as a pale band along the hairline in test 11):
+# give them the hair's own colour, keep photo colour only where it is clearly hair
+hm=np.median(C0[H&(d>8)&(p_col>0.7)&(y>yb+0.03)],0); _lm=lambda c: c.mean(-1,keepdims=True); q=(np.clip((d-1)/22,0,1)**1.3)[:,None]
+hc=np.where(q>0.6,C0,hm[None]*np.clip(_lm(C0)/_lm(hm[None]),0.8,1.15)); qq=(q[:,0]>0.6).astype(float)
+for _ in range(0):   # pull the nearby real hair colour into the edge/fringe verts instead of one flat colour
+    nb=(A@(hc*qq[:,None]))/np.maximum(A@qq,1e-6)[:,None]; grow=(qq<0.5)&((A@qq)>0)
+    hc=np.where(grow[:,None],nb,hc); qq=np.where(grow,1.0,qq)
+hcol=(C0*q+hc*(1-q))[idx]
 # under-hair: scalp = skin tone sampled from the forehead, a touch darker and cooler; blend at the edge
 skin=np.median(C0[skin_s],0); scalp=skin*np.array([0.93,0.90,0.90])
 wsc=np.clip(d/3,0,1)*H
