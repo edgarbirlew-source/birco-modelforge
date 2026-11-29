@@ -1,0 +1,154 @@
+{
+ "id": "exo_sto",
+ "title": "Lamborghini Huracan STO (from Edgar's photos) c1",
+ "at": "2026-11-29T06:20:14.555Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "Reads broadly as a purple wedge supercar with a big rear wing in the STO's proportions, but the lumpy, melted-looking surfaces and blotchy paint/carbon split make it look like an unfinished photo-scan, not a clean Huracan STO.",
+   "problems": [
+    {
+     "part": "Whole body surface",
+     "problem": "Wavy, lumpy panels throughout, most visible on the engine cover/roof (top and rear-3/4 views), doors and front bonnet; no crisp Huracan creases or edges.",
+     "severity": "major"
+    },
+    {
+     "part": "Paint/carbon material boundaries",
+     "problem": "Ragged, pixelated edges where purple meets black on the front splitter, rear bumper and side sills; purple patches bleed into the black rear diffuser area.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear end",
+     "problem": "Rear fascia is a shapeless black blob with no exhaust tips, mesh grille, diffuser fins or number plate recess; the tail lamps are just two small flat red patches.",
+     "severity": "major"
+    },
+    {
+     "part": "Front end",
+     "problem": "Front bumper and intakes are coarse and melted; headlights are flat white decal strips rather than the STO's angled lamp units. The bonnet vents are flat black squares sitting on the surface.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear wing",
+     "problem": "The wing is lumpy and uneven, with soft, wobbly endplates and an irregular shark-fin area. It lacks the clean twin-pylon carbon wing seen in the photos.",
+     "severity": "major"
+    },
+    {
+     "part": "Engine cover",
+     "problem": "The roof scoop and louvred engine cover are missing and replaced by a bumpy purple surface; in the rear view it shows washed-out white highlights.",
+     "severity": "major"
+    },
+    {
+     "part": "Wheels/tyres",
+     "problem": "Tyres show tan/beige sidewalls in front and three-quarter views, and the wheels sit outboard of the body in the front view. The yellow brake callipers seen in the photos are missing.",
+     "severity": "minor"
+    },
+    {
+     "part": "Mirrors and glass",
+     "problem": "Mirrors are soft blobs, and the window edges are irregular with no clean glass/body seam.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Proportions, wheel placement and colour are roughly right, but the model still looks like a raw image-to-3D scan: lumpy panels, blotchy carbon edges, a shapeless rear with no exhausts, and decal-like lamps. It would look broken next to polished cars in an arcade racer. Retopologise or clean the body, rebuild the front, rear, wing and lamps as hard-surface parts, and redo the material splits before it goes into the game."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "Lamborghini Huracan STO (melted photogrammetry reconstruction)",
+   "problems": [
+    {
+     "part": "Entire body shell",
+     "problem": "Extremely lumpy, wavy, melted topology across all panels, hood, roof, and doors instead of crisp automotive surfaces",
+     "severity": "major"
+    },
+    {
+     "part": "Headlights",
+     "problem": "Headlights are crude, flat white texture strokes painted onto the bumper rather than modeled assemblies or recessed lenses",
+     "severity": "major"
+    },
+    {
+     "part": "Front hood vents",
+     "problem": "Hood air scoops are replaced with floating, flat black polygonal patches on uneven lumps",
+     "severity": "major"
+    },
+    {
+     "part": "Rear fascia and bumper",
+     "problem": "Completely melted black mass with zero mechanical definition; missing exhaust tips, diffuser fins, and vent grilles",
+     "severity": "major"
+    },
+    {
+     "part": "Taillights",
+     "problem": "Taillights are rough red painted smears with no internal geometry or lens detail",
+     "severity": "major"
+    },
+    {
+     "part": "Rear wing",
+     "problem": "Wing blade and endplates are warped, asymmetrical, and lumpy",
+     "severity": "major"
+    },
+    {
+     "part": "Paint / Materials",
+     "problem": "Severe jagged, pixelated color bleed where the purple body paint transitions into the black trim around the skirts and diffusers",
+     "severity": "major"
+    },
+    {
+     "part": "Glass / Greenery",
+     "problem": "Windows and windshield are solid opaque blocks with distorted, uneven borders lacking window seals or pillars",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This asset suffers from severe multi-view scan artifacts, resulting in a melted, blobby body shell, deformed wing, painted-on flat lighting textures, and an amorphous rear fascia completely missing its exhaust and diffuser hardware. It is nowhere near production-ready."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This model reads as a Lamborghini Huracan STO in purple, but with very rough, unfinished surfaces and coarse details.",
+   "problems": [
+    {
+     "part": "front bumper and splitter",
+     "problem": "Extremely lumpy, melted-looking geometry with jagged edges and faceting; lacks the crisp, sharp lines of the real car.",
+     "severity": "major"
+    },
+    {
+     "part": "rear bumper and diffuser",
+     "problem": "Rear area is very blobby and melted, missing exhaust tips and crisp vent details; overall shape is not well defined.",
+     "severity": "major"
+    },
+    {
+     "part": "side body panels",
+     "problem": "Surface is wavy and lumpy, especially around the doors and lower skirts, losing the sharp creases and smoothness of the real car.",
+     "severity": "major"
+    },
+    {
+     "part": "headlights and taillights",
+     "problem": "Flat, textureless patches instead of proper lamp geometry or detail; does not match the real car's look.",
+     "severity": "major"
+    },
+    {
+     "part": "paint and carbon texture",
+     "problem": "Colours are muddy and lack the gloss and clarity of the reference photos; carbon areas are not well defined.",
+     "severity": "minor"
+    },
+    {
+     "part": "windows",
+     "problem": "Glass appears dull and lacks transparency or reflection, making the car look less realistic.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model captures the general proportions and silhouette of the Huracan STO, but the surfaces are much too lumpy and melted for a polished arcade racer. Key details like lamps, vents, and the rear are missing or extremely rough. It needs significant refinement on the bodywork and details before it can go into the game."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "exo_sto_c1_thumb.jpg",
+  "exo_sto_c1_views.jpg",
+  "exo_sto_c1_photo_compare.jpg"
+ ]
+}
