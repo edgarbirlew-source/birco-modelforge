@@ -59,6 +59,8 @@ def shade(base,P,mats,N,Vdir,L,ax):
     nh=np.clip(np.sum(N*H,-1),0,1)
     sheen=LEVEL['skin_sheen']*(0.035*sk[...,0]*(1-0.6*pore)+0.06*lip[...,0])*nh**18
     eyespec=ey[...,0]*(LEVEL['eye_catchlight']*0.75*nh**900+LEVEL['eye_wetness']*0.06*nh**40)
+    if 'eyl' in mats:   # tear line: thin wet strip along the lower lid margin catching the light
+        eyespec=eyespec+LEVEL['eye_wetness']*0.10*mats['eya']*np.clip(1-mats['eyl']/0.0025,0,1)*np.clip(np.clip(mats['eyt'],0,1)/0.1,0,1)*np.clip((1-np.clip(mats['eyt'],0,1))/0.1,0,1)*nh**30
     out=out+(sheen+eyespec)[...,None]
     if 'hair' in mats and mats['crown'] is not None:   # hair: fine strands flowing out from the crown, root-to-tip shading, anisotropic sheen band
         hw=mats['hair'][...,None]; up=ax[1]; d=P-mats['crown']
@@ -68,5 +70,10 @@ def shade(base,P,mats,N,Vdir,L,ax):
         st=vnoise(Q,1.0,41)*0.6+vnoise(Q*np.array([2.1,1.7,1]),1.0,43)*0.4
         out=out*(1-hw*LEVEL['hair_strands']*0.22*(st[...,None]-0.5))
         th=np.sum(T*H,-1); kaj=np.sqrt(np.clip(1-th*th,0,1))**12
-        out=out+hw*LEVEL["hair_sheen"]*0.045*kaj[...,None]*np.array([1.0,0.95,0.85])*(0.6+0.8*st[...,None])
+        ht=mats['htip'][...,None] if 'htip' in mats else 0.5
+        g=float(mats.get('hrough',0.5)); kaj2=np.sqrt(np.clip(1-th*th,0,1))**(4+20*g)   # glossier hair = tighter, brighter band
+        tt=np.sum(T*N,-1)*0; sh2=np.sqrt(np.clip(1-(th+0.12)**2,0,1))**(3+8*g)            # secondary (tinted) lobe shifted toward the tip
+        out=out+hw*LEVEL["hair_sheen"]*(0.03+0.04*g)*kaj2[...,None]*np.array([1.0,0.95,0.85])*(0.6+0.8*st[...,None])*(0.7+0.5*ht)
+        out=out+hw*LEVEL["hair_sheen"]*0.02*sh2[...,None]*out*(0.5+ht)
+        if 'htip' in mats: out=out*(1-hw*0.18*np.clip(1-ht*3,0,1))          # clean, darker roots where the hair meets the scalp (occlusion)
     return out
