@@ -95,7 +95,7 @@ async function keys(force) {
   jwks = (await r.json()).keys || []; jwksAt = Date.now(); return jwks;
 }
 const b64 = s => Buffer.from(s, 'base64url');
-export async function verifyActionsToken(tok, { getKeys = keys, now = Date.now() / 1000, workflow = 'app-issues.yml' } = {}) {
+export async function verifyActionsToken(tok, { getKeys = keys, now = Date.now() / 1000, workflow = 'app-issues.yml', audience = AUDIENCE } = {}) {
   const parts = String(tok || '').split('.'); if (parts.length !== 3) return null;
   let head, claims; try { head = JSON.parse(b64(parts[0])); claims = JSON.parse(b64(parts[1])); } catch { return null; }
   if (head.alg !== 'RS256' || !head.kid) return null;
@@ -105,7 +105,7 @@ export async function verifyActionsToken(tok, { getKeys = keys, now = Date.now()
   const v = createVerify('RSA-SHA256'); v.update(parts[0] + '.' + parts[1]);
   if (!v.verify(createPublicKey({ key: jwk, format: 'jwk' }), b64(parts[2]))) return null;
   const aud = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
-  if (claims.iss !== ISSUER || !aud.includes(AUDIENCE) || !(claims.exp > now) || (claims.nbf && claims.nbf > now + 60)) return null;
+  if (claims.iss !== ISSUER || !aud.includes(audience) || !(claims.exp > now) || (claims.nbf && claims.nbf > now + 60)) return null;
   if (claims.repository !== REPO || claims.ref !== 'refs/heads/main') return null;
   if (!String(claims.job_workflow_ref || '').startsWith(REPO + '/.github/workflows/' + workflow + '@')) return null;
   return claims;
