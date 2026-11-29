@@ -57,7 +57,7 @@ jobs:
         working-directory: host
       - run: node test-rig.mjs   # Rig it: person, four-legged animal and car from the library rigged and read back; rocks refused
         working-directory: host
-      - run: node --test test-corrections.mjs test-edit.mjs test-appearance.mjs test-issues.mjs test-sounds.mjs test-release-review.mjs test-face-review.mjs   # car sounds (Sounds page store + sound maker) + Edit with instructions + per-part looks (tap a part) + problem reports with screenshots: edits, checks, versions, rollback, geometry untouched by looks
+      - run: node --test test-corrections.mjs test-edit.mjs test-appearance.mjs test-issues.mjs test-sounds.mjs test-release-review.mjs test-face-review.mjs test-animals.mjs   # animal library page + car sounds (Sounds page store + sound maker) + Edit with instructions + per-part looks (tap a part) + problem reports with screenshots: edits, checks, versions, rollback, geometry untouched by looks
         working-directory: host
 
   # PROJECT HEAD 2026-11-10: change attribution, stable reference points, geometry lock, independence labels.
