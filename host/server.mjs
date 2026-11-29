@@ -15,6 +15,7 @@ import { handleBuilds } from './builds.mjs'; // Uploads screen: type what to mak
 import { handleSounds } from './sounds.mjs'; // car engine sounds made from the owner's videos
 import { handleSoundListen } from './sound-listen.mjs'; // Gemini listens to an engine clip and marks loops, blips and crackle
 import { handleAudiocom } from './audiocom.mjs'; // the owner's audio.com library, for the Sounds page
+import { handleModelCandidates } from './model-candidates.mjs';
 import { handleRemoved } from './removed.mjs'; // Delete button: hide a model from the lists, restore from the Archive (files kept)
 import { handleFaceReview } from './face-review.mjs'; // Claude, Gemini and OpenAI review a person avatar's expressions (owner only)
 import { handleReleaseReview } from './release-review.mjs'; // Claude, Gemini and OpenAI review a model before it goes into the game
@@ -28,6 +29,11 @@ const COOKIE = 'mf_session';
 const OWNER_REVIEW = '/owner-review/';
 const ownerReviewPath = path => path === '/owner-review' || path.startsWith(OWNER_REVIEW);
 const reviewLogin = '/login?next=owner-review';
+const candidateModel = params => {
+  const model = params.get('m') || '';
+  return /^candidate-[a-z0-9_-]{1,100}$/.test(model) ? model : '';
+};
+const modelLogin = model => '/login?next=models&m=' + encodeURIComponent(model);
 const publicIcon = path => /^\/icons\/[A-Za-z0-9_-]+\.png$/.test(path);
 const MAX_AGE = 60 * 60 * 24 * 180; // 180 days, so the homescreen app stays signed in
 const UPLOAD_DIR = process.env.MF_UPLOAD_DIR || '/data/uploads'; // Railway volume mounted at /data
@@ -99,7 +105,7 @@ button{width:100%;height:42px;margin-top:16px;font:600 15px "IBM Plex Sans",syst
 .help{margin:12px 0 0;color:var(--mute);font-size:13px}
 .foot{margin:20px 0 32px;color:var(--mute);font-size:13px;text-align:center}
 </style></head><body><div class="hero"><p class="wm">MODEL<b>FORGE</b></p><p class="tag">3D model studio</p></div>
-<main><form method="post" action="${action}"><h1>Sign in</h1><p class="sub">Your ModelForge models, on any device.</p>
+<main><form method="post" action="${action.replaceAll('&', '&amp;')}"><h1>Sign in</h1><p class="sub">Your ModelForge models, on any device.</p>
 <label for="pw">Password</label><input id="pw" type="password" name="password" autocomplete="current-password" autofocus required>
 <button>Sign in</button><p class="err" role="alert">${msg}</p><p class="help">Forgot the password? Ask the ModelForge owner.</p></form></main>
 <p class="foot">ModelForge · a BIRCO, Inc. product</p></body></html>`;
@@ -148,7 +154,7 @@ async function serveFile(req, res, path, override = null) {
   if (!override && !file.startsWith(ROOT + '/')) return send(res, 404, 'Not found');
   try {
     const st = await stat(file); if (!st.isFile()) return send(res, 404, 'Not found');
-    const ext = extname(file), cache = file.startsWith(join(ROOT, OWNER_REVIEW)) ? 'private, no-store'
+    const ext = extname(file), cache = (file.startsWith(join(ROOT, OWNER_REVIEW)) || path === '/api/model-candidates/file') ? 'private, no-store'
       : path.startsWith('/vendor/') ? 'private, max-age=86400' : 'no-cache';
     const key = `${st.size}:${st.mtimeMs}`; let ent = ETAGS.get(file), body;
     if (!ent || ent.key !== key) { body = await readFile(file); ent = { key, tag: '"' + createHash('sha256').update(body).digest('base64url').slice(0, 22) + '"' }; ETAGS.set(file, ent); } // tag from the file's bytes, so a changed file always gets a new tag
@@ -190,7 +196,8 @@ http.createServer(async (req, res) => {
   }
   if (!PASSWORD) return send(res, 503, 'ModelForge is not configured yet (MF_PASSWORD missing).');
   const returnToReview = path === '/login' && url.searchParams.get('next') === 'owner-review';
-  const loginAction = returnToReview ? reviewLogin : '/login';
+  const returnModel = path === '/login' && url.searchParams.get('next') === 'models' ? candidateModel(url.searchParams) : '';
+  const loginAction = returnModel ? modelLogin(returnModel) : returnToReview ? reviewLogin : '/login';
   if (path === '/login' && req.method === 'POST') {
     const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
     if (limited(ip)) return send(res, 429, loginPage('Too many tries. Wait 15 minutes.', loginAction), { 'Content-Type': 'text/html; charset=utf-8' });
@@ -198,7 +205,7 @@ http.createServer(async (req, res) => {
     const pw = new URLSearchParams(body).get('password') || '';
     if (same(sign('pw:' + pw), sign('pw:' + PASSWORD))) {
       fails.delete(ip);
-      return send(res, 303, '', { Location: returnToReview ? OWNER_REVIEW : '/', 'Set-Cookie': `${COOKIE}=${token()}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax` });
+      return send(res, 303, '', { Location: returnModel ? '/models/?m=' + encodeURIComponent(returnModel) : returnToReview ? OWNER_REVIEW : '/', 'Set-Cookie': `${COOKIE}=${token()}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax` });
     }
     const f = fails.get(ip) || [0, Date.now()]; f[0]++; fails.set(ip, f);
     return send(res, 401, loginPage('Wrong password.', loginAction), { 'Content-Type': 'text/html; charset=utf-8' });
@@ -251,6 +258,14 @@ http.createServer(async (req, res) => {
     if (path === '/api/sounds/listen') { try { return await handleSoundListen(req, res, url, { json }); } catch (e) { console.error('sound listen route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; } }
     return handleSounds(req, res, url, { json, send, root: ROOT });
   }
+  if (path === '/api/model-candidates' || path.startsWith('/api/model-candidates/')) {
+    if (!authed(req)) return json(res, 401, { error: 'Sign in to review candidates.' });
+    try { return await handleModelCandidates(req, res, url, { json, serveFile, root: ROOT }); }
+    catch (error) {
+      console.error('candidate review:', error.message);
+      return json(res, 503, { error: 'Candidate review is temporarily unavailable.' });
+    }
+  }
   if (path === '/api/removed' || path.startsWith('/api/removed/')) { // Delete button (models move to Deleted models; nothing is erased)
     if (!authed(req)) return json(res, 401, { error: 'Sign in to delete or restore models.' });
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
@@ -272,9 +287,13 @@ http.createServer(async (req, res) => {
   if (path === '/api/qc/manifest') return json(res, 200, await qcManifest());
   if (!PUBLIC.has(path) && !qcPublic(path) && !publicIcon(path) && !authed(req)) {
     const page = path === '/owner-review' || path === OWNER_REVIEW || path === OWNER_REVIEW + 'index.html';
-    return send(res, 303, '', { Location: page ? reviewLogin : '/login', ...(ownerReviewPath(path) ? { 'Cache-Control': 'private, no-store' } : {}) });
+    const model = path === '/models/' ? candidateModel(url.searchParams) : '';
+    return send(res, 303, '', { Location: model ? modelLogin(model) : page ? reviewLogin : '/login', ...(ownerReviewPath(path) ? { 'Cache-Control': 'private, no-store' } : {}) });
   }
-  if (path === '/owner-review') return send(res, 308, '', { Location: OWNER_REVIEW });
+  if (path === '/owner-review' || path === OWNER_REVIEW || path === OWNER_REVIEW + 'index.html') {
+    const model = url.searchParams.get('model');
+    return send(res, 303, '', { Location: '/models/' + (model ? '?m=' + encodeURIComponent('candidate-' + model) : ''), 'Cache-Control': 'private, no-store' });
+  }
   if (ownerReviewPath(path)) return serveFile(req, res, path);
   if (path === '/api/version') return json(res, 200, { name: 'ModelForge', commit: (process.env.RAILWAY_GIT_COMMIT_SHA || '').slice(0, 7) || null, // MF-D2 About stamp
     branch: process.env.RAILWAY_GIT_BRANCH || null, deployed_at: STARTED });

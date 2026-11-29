@@ -54,7 +54,8 @@
             "sha256": "86fa4cca26bee61013cd0d61ddf77b4a72bc872ab6c58d22d07a0bae537610f7"
           }
         }
-      ]
+      ],
+      "category": "world"
     },
     {
       "id": "world-cmu-4x8x16-solid",
@@ -109,7 +110,8 @@
             "sha256": "c8e4f5b8ccf9bf7300a10111f2d33532c9d1ed13bd87eae82f1edcf1c850642c"
           }
         }
-      ]
+      ],
+      "category": "world"
     },
     {
       "id": "ls-rock-granite-boulder",
@@ -175,7 +177,8 @@
             "sha256": "43632fb6f46e27901126680540b06d9ac3e0fcd04f65406f21ce8710bc54d8b9"
           }
         }
-      ]
+      ],
+      "category": "world"
     },
     {
       "id": "ls-rock-sandstone-boulder",
@@ -241,7 +244,8 @@
             "sha256": "f20b7eed685761bd45313592814c76ac4464b8a4eb760be9fbf060cbc2ea46a1"
           }
         }
-      ]
+      ],
+      "category": "world"
     },
     {
       "id": "ls-terr-georgia-red-clay-soil",
@@ -294,7 +298,8 @@
             "sha256": "a07e92d2201de9296967891fae492da2e1821ae9e15b82f6e938f924d0d37a94"
           }
         }
-      ]
+      ],
+      "category": "world"
     },
     {
       "id": "food-beverage-can-355ml-standard",
@@ -350,7 +355,8 @@
             "sha256": "918bed76fdc1d300c336976746eed45b284f48c9deb6820fa64595b10ae2e5a6"
           }
         }
-      ]
+      ],
+      "category": "objects"
     },
     {
       "id": "furniture-shelf-boltless-five-tier-36x18x72",
@@ -406,7 +412,8 @@
             "sha256": "5a8028d665c8b83410f271403b5452aafdcf23e4edd8630ad2e07d37c0b4bdbc"
           }
         }
-      ]
+      ],
+      "category": "objects"
     },
     {
       "id": "tool-hex-l-key-6mm-long",
@@ -458,16 +465,17 @@
             "sha256": "909000f65d11dd03bf520d732ec0c35a3b3aa7695a12a4febcf05db38fa96b43"
           }
         }
-      ]
+      ],
+      "category": "objects"
     },
     {
       "id": "sports-ball-tennis-type-2",
       "title": "Type 2 tennis ball",
       "originalVersion": "v1",
-      "revisionVersion": "v2",
+      "revisionVersion": "v3",
       "baselineCommit": "eb44fc1a879b266e2ac37abdb3e456ef67abfc06",
       "status": "Ready",
-      "note": "Fine felt fibers across two panels, with softened raised felt shoulders and a recessed bonded rubber seam.",
+      "note": "The bonded seam now rounds through the former pointed joins in a continuous curve. Both exports retain the 67 mm shell and felt outside the seam transition.",
       "detail": {
         "scale": 0.3,
         "focus": [
@@ -494,8 +502,8 @@
             "sha256": "d0c4f666488c2e64f6ba00d52386b00e5ba9b16a3b692927e3c7148ba59c9816"
           },
           "new": {
-            "path": "/owner-review/batch-01/sports-ball-tennis-type-2/v2/lod0.glb",
-            "sha256": "9100cf95ff7ccce6eca3c8c78e6e9c8f78e268f6a94c47739316524905b40f9e"
+            "path": "/owner-review/batch-01/sports-ball-tennis-type-2/v3/lod0.glb",
+            "sha256": "e6335058ce4ab9c1b257a534f789f3ac582bd5c9a94309e27c953f38deed2aa3"
           }
         },
         {
@@ -505,9 +513,27 @@
             "sha256": "e8dbaef9ea8d3152bbb39e428fdad7675e10b466d1d550ae776586ace50518fe"
           },
           "new": {
-            "path": "/owner-review/batch-01/sports-ball-tennis-type-2/v2/lod1.glb",
-            "sha256": "d38d4cb7d3d91771cfbdc979e8f7d95d085577d78a3683085623ea1579b9e457"
+            "path": "/owner-review/batch-01/sports-ball-tennis-type-2/v3/lod1.glb",
+            "sha256": "2056d4e11c1aaae900e55f31a3d883fb0254aaf468ade5ba09014aad0d529ea1"
           }
+        }
+      ],
+      "category": "objects",
+      "previousRevisions": [
+        {
+          "version": "v2",
+          "status": "Fix First",
+          "note": "Fine felt fibers across two panels, with softened raised felt shoulders and a recessed bonded rubber seam. The white seam joins need to round into a continuous curve.",
+          "files": [
+            {
+              "path": "/owner-review/batch-01/sports-ball-tennis-type-2/v2/lod0.glb",
+              "sha256": "9100cf95ff7ccce6eca3c8c78e6e9c8f78e268f6a94c47739316524905b40f9e"
+            },
+            {
+              "path": "/owner-review/batch-01/sports-ball-tennis-type-2/v2/lod1.glb",
+              "sha256": "d38d4cb7d3d91771cfbdc979e8f7d95d085577d78a3683085623ea1579b9e457"
+            }
+          ]
         }
       ]
     },
@@ -564,7 +590,158 @@
             "sha256": "755803218755ee8e8b58f1fe671e1341bf6fe9e26294b1139bac412cdd41b83c"
           }
         }
-      ]
+      ],
+      "category": "objects"
+    }
+  ],
+  "ownerReview": [
+    {
+      "id": "world-cmu-8x8x16-two-core",
+      "version": "v2",
+      "files": [
+        [
+          "lod0",
+          "0807d3456648f82b16ace5e6fa734816f00350965ca95a6fdf33ee066158cb68"
+        ],
+        [
+          "lod1",
+          "86fa4cca26bee61013cd0d61ddf77b4a72bc872ab6c58d22d07a0bae537610f7"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    },
+    {
+      "id": "world-cmu-4x8x16-solid",
+      "version": "v2",
+      "files": [
+        [
+          "lod0",
+          "bce7e39851ec2e176b89f0f114b7cae20cb21954616bbc97abece66667cb7e2b"
+        ],
+        [
+          "lod1",
+          "c8e4f5b8ccf9bf7300a10111f2d33532c9d1ed13bd87eae82f1edcf1c850642c"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    },
+    {
+      "id": "ls-rock-granite-boulder",
+      "version": "v2",
+      "files": [
+        [
+          "lod0",
+          "1aec9cedf289f68af06559c318587c933d524e6e48f8240d11e746c239400541"
+        ],
+        [
+          "lod1",
+          "a7ce4f01b6b3416d6231b59641db354a0a95d62bd0d88559de80fe79ef80e72f"
+        ],
+        [
+          "lod2",
+          "43632fb6f46e27901126680540b06d9ac3e0fcd04f65406f21ce8710bc54d8b9"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    },
+    {
+      "id": "ls-rock-sandstone-boulder",
+      "version": "v2",
+      "files": [
+        [
+          "lod0",
+          "0a5d79e4b2bead30f60d8e9a367bcf44739b0e03b8e15d1c88e1f9bef451b3db"
+        ],
+        [
+          "lod1",
+          "f5c45cbb3a15273a2006a21b498a7d26135a79f615765a8ab2dcb45c16e6166c"
+        ],
+        [
+          "lod2",
+          "f20b7eed685761bd45313592814c76ac4464b8a4eb760be9fbf060cbc2ea46a1"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    },
+    {
+      "id": "ls-terr-georgia-red-clay-soil",
+      "version": "v2",
+      "files": [
+        [
+          "lod0",
+          "a07e92d2201de9296967891fae492da2e1821ae9e15b82f6e938f924d0d37a94"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    },
+    {
+      "id": "food-beverage-can-355ml-standard",
+      "version": "v2",
+      "files": [
+        [
+          "lod0",
+          "4f3b3a36df5e0406ac1ab514793e411a2138ac598505466640839553c19aa285"
+        ],
+        [
+          "lod1",
+          "918bed76fdc1d300c336976746eed45b284f48c9deb6820fa64595b10ae2e5a6"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    },
+    {
+      "id": "furniture-shelf-boltless-five-tier-36x18x72",
+      "version": "v3",
+      "files": [
+        [
+          "lod0",
+          "723dab9bac834815199164ca18f2c3af28f843d1efad71aa8a3b9432f3603480"
+        ],
+        [
+          "lod1",
+          "5a8028d665c8b83410f271403b5452aafdcf23e4edd8630ad2e07d37c0b4bdbc"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    },
+    {
+      "id": "tool-hex-l-key-6mm-long",
+      "version": "v2",
+      "files": [
+        [
+          "lod0",
+          "dff12be287c1583e6721bfb57858e67ec6a7876b9b27dfc742f6c10f8915fea4"
+        ],
+        [
+          "lod1",
+          "909000f65d11dd03bf520d732ec0c35a3b3aa7695a12a4febcf05db38fa96b43"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
+    },
+    {
+      "id": "sports-ball-table-tennis-40mm",
+      "version": "v2",
+      "files": [
+        [
+          "lod0",
+          "38d2113fcd96120457d34dd85e5e9bc61f6595d09c6161a219bb6f374a506fa4"
+        ],
+        [
+          "lod1",
+          "755803218755ee8e8b58f1fe671e1341bf6fe9e26294b1139bac412cdd41b83c"
+        ]
+      ],
+      "decision": "approve",
+      "source": "Owner confirmed Batch 01 visual approvals on 2026-11-29"
     }
   ]
 }
