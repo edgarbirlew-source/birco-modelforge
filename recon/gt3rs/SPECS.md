@@ -47,3 +47,9 @@ Default plain red (Guards Red-style) or white; every colour is selectable in the
 `python3 recon/gt3rs/side_overlay.py out.glb recon/gt3rs/photos/w_side.jpg ov.png --wheels=282,329,960,326 --ends=41,1219,418`.
 The side photo is a close perspective shot (its wheelbase looks 7% long against its length), so it is lined up on the
 bumper ends and the ground; the profile was traced from it with the wheel centres pinned to the real axles.
+
+## Versions
+- v1 (2026-11-29): first build. 3-API release review: Claude 4, Gemini 3, OpenAI 6, all "fix first" (cabin a wide box, weak hips, flat lid, boxy end plates).
+- v2 (2026-11-29): cabin narrows toward the tail (`gh_inset` as (y, inset) pairs, the 911 teardrop), smoother glass-to-body blend
+  (`gh_blend`), wider rear hips, taller front fenders, bigger rear window, cleaner lower intakes, full-span wing with slimmer
+  end plates, one continuous light bar, 10-spoke wheels. v1 archived.

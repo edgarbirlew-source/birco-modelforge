@@ -1412,6 +1412,15 @@
    "from": "Models",
    "why": "Replaced by cr2_brachiosaurus_v3 on 2026-11-29: Edgar 2026-11-29 03:42Z on the mouths: \"These are not\" (ragged lips, see-through gaps); 03:46Z: \"Needs the skin at the corners of mouth fixed. The insides of all of their mouths should be darker\". Kept for rollback.",
    "glb": "/models/data/cr2_brachiosaurus_v2.glb"
+  },
+  {
+   "id": "gt3rs_v1",
+   "title": "911 GT3 RS (992) v1",
+   "note": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. Shape from Edgar's two photo sheets (white car and black Manthey car); size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). 911 parts of its own: upright oval headlamps with four-point lights on raised front fenders, front lid set down between them with two radiator exit vents, slatted fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits behind every wheel, swan-neck rear wing with upper flap, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app.",
+   "category": "vehicles",
+   "why": "Replaced by gt3rs_v2 on 2026-11-29 after the first 3-API release review (Claude 4, Gemini 3, OpenAI 6: boxy wide cabin, weak hips, flat lid, boxy end plates). Kept for rollback.",
+   "glb": "/models/data/gt3rs_v1.glb",
+   "from": "Models"
   }
  ]
 }

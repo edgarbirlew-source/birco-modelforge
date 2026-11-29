@@ -271,7 +271,7 @@ def x_wing():
             h = zt + 0.04 - zb
             parts.append(rbox((s * span / 2, yw - 0.01, zb + h / 2), (0.016, chord + 0.08, h), 0.005, 2))
         elif kind == 'swan':            # 911 GT3 RS style: swan-neck uprights rise from the deck and hang the wing from its top
-            parts.append(rbox((s * span / 2, yw - 0.02, zt - 0.06), (0.012, chord + 0.14, 0.20), 0.004, 2))       # tall end plates
+            parts.append(rbox((s * span / 2, yw - 0.03, zt - 0.035), (0.010, chord + 0.06, 0.15), 0.004, 2))       # end plates
             px = s * W_.get('post_x', 0.30)
             p, n = hit((px, yw + 0.30, 3.0), (0, 0, -1))
             if p is None: continue
