@@ -1126,6 +1126,15 @@
    "glb": "/models/data/cr_black_bear_v1.glb"
   },
   {
+   "id": "ccc_supercar_v20",
+   "title": "Supercar v20",
+   "note": "hood, rear face, tail lamps and rear panel, recon/supercar_clean/v20 (PR #393)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced on 2026-11-29 by v21: Edgar's ten close-ups of v20 (swirly reflections on the sides, a notch at the tail lamp ends, a gap above the headlamps, slivers at the arch ends, a crude mirror). Kept as a rollback.",
+   "glb": "/models/data/ccc_supercar_v20.glb"
+  },
+  {
    "id": "ccc_supercar_v19",
    "title": "Supercar v19",
    "note": "roof edge, rear fender tops and haunch sides smoothed, recon/supercar_clean/v19 (PR #380)",

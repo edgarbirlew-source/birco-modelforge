@@ -1,5 +1,6 @@
 # Shrinks a GLB for the ModelForge viewer with KHR_mesh_quantization (three.js reads it natively):
-# positions -> normalized int16 (per mesh, the node gets the matching scale), normals -> normalized int8,
+# positions -> normalized int16 (per mesh, the node gets the matching scale), normals -> normalized int16 (int8 normals step
+# 0.45 degrees, which shows as blotchy swirls in glossy paint reflections: Supercar v20, 2026-11-29),
 # UVs in 0..1 -> normalized uint16. Indices and images are kept as they are. About half the vertex bytes.
 # Not for the car game (its loader takes plain float GLBs). usage: python3 quantize_glb.py in.glb out.glb
 import json, struct, sys
@@ -43,8 +44,8 @@ for mi, m in enumerate(J['meshes']):
         na['POSITION'] = acc(put(q4, 8, 34962), 5122, 'VEC3', len(q), True, q.min(0).astype(int).tolist(), q.max(0).astype(int).tolist())  # min/max in raw int16 units (glTF spec)
         if 'NORMAL' in A:
             nr = read(A['NORMAL']).astype(float); nr /= np.linalg.norm(nr, axis=1, keepdims=True).clip(1e-9)
-            qn = np.zeros((len(nr), 4), np.int8); qn[:, :3] = np.round(nr * 127).clip(-127, 127)
-            na['NORMAL'] = acc(put(qn, 4, 34962), 5120, 'VEC3', len(nr), True)
+            qn = np.zeros((len(nr), 4), np.int16); qn[:, :3] = np.round(nr * 32767).clip(-32767, 32767)
+            na['NORMAL'] = acc(put(qn, 8, 34962), 5122, 'VEC3', len(nr), True)
         for k, ai in A.items():
             if k in ('POSITION', 'NORMAL'): continue
             d = read(ai); a0 = J['accessors'][ai]

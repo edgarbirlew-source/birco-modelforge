@@ -792,37 +792,38 @@
   },
   {
    "id": "ccc_supercar",
-   "title": "Supercar v20",
+   "title": "Supercar v21",
    "date": "2026-11-29",
-   "glb": "data/ccc_supercar_v20.glb",
-   "sha256": "7029ee2ff9226669ae99c6cad6e743b93176811dd5001402ea16ef65255aa988",
-   "thumb": "img/ccc_supercar_v20.jpg",
+   "glb": "data/ccc_supercar_v21.glb",
+   "sha256": "3884ab31e0ed558052abe41d114ee04679c9e043bb9d6035a3a3d8ce16ebdca1",
+   "thumb": "img/ccc_supercar_v21.jpg",
    "photos": [
-    "img/ccc_supercar_v20.jpg",
-    "img/ccc_supercar_v20_views.jpg",
-    "img/ccc_supercar_v20_before_after.jpg"
+    "img/ccc_supercar_v21.jpg",
+    "img/ccc_supercar_v21_views.jpg",
+    "img/ccc_supercar_v21_details.jpg",
+    "img/ccc_supercar_v21_before_after.jpg"
    ],
-   "summary": "The same supercar with Edgar's v19 notes fixed: the hood's 2-5 mm lumps (the \"modelling clay\" look in the Materials light) are gone, left and right now match; the tail lamps and the dark rear panel no longer run into each other (the panel's top corners step down under the lamps with a clean painted band between), each lamp has one clean chrome bezel (no second ring or red strip on the paint), the pits along the band between the lamps and the lumps on the rear corners are gone. Full detail 1.51 million triangles; game copy 188k. Before/after in the photos.",
-   "source": "recon/supercar_clean/v20 (hood.py, rearsym.py, tail3.py, cuthook3.py) on the v19 skin, then the v18 build (BODY_DEC=1.0 viewer, 0.045 game). Evidence: evidence/supercar_v20.",
+   "summary": "The same supercar with Edgar's v20 close-ups fixed: smoother reflections on the doors, behind the side windows, at the A-pillar base and on the haunches (the file now keeps 16-bit surface normals, which removes the blotchy swirls in glossy paint), the headlamp openings follow the lamps with no dark gap, the tail lamp outer ends are closed, the lamp bezels have clean tips, the arches end on the sill line with no blue slivers, and the mirrors are rebuilt (shaped housing, dark glass in a black rim, slim stalk). Full detail 1.52 million triangles; game copy 193k. Before/after and close-ups in the photos.",
+   "source": "recon/supercar_clean/v21 (flank.py, zfit.py, fillslit.py, lampedge.py, fixbezel.py, parts16.py, cuthook4.py) on the v20 skin, then the v18 build (BODY_DEC=1.0 viewer, 0.045 game). Evidence: evidence/supercar_v21.",
    "checks": [
     [
-     "Same car: outline vs the original game car 98.4% top, 97.6% side, 97.9% front",
+     "Same car: outline vs the original game car 98.4% top, 97.7% side, 97.8% front",
      true
     ],
     [
-     "Before/after v19 vs v20 at the hood, tail lamps, rear panel and rear corners (in the photos)",
+     "Before/after v20 vs v21 at the paint reflections, headlamp, tail lamp end, mirror and arch ends (in the photos)",
      true
     ],
     [
-     "Full detail: 1.51M triangles in the viewer (viewer-car limit 2M triangles / 40 MB)",
+     "Full detail: 1.52M triangles in the viewer (viewer-car limit 2M triangles / 40 MB)",
      true
     ],
     [
-     "Game copy under 200k triangles (187,928, data/ccc_supercar_v20_game.glb)",
+     "Game copy under 200k triangles (192,955, data/ccc_supercar_v21_game.glb)",
      true
     ],
     [
-     "Owner look review on v20",
+     "Owner look review on v21",
      null
     ],
     [
@@ -833,7 +834,7 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/ccc_supercar_v20_game.glb"
+   "game_glb": "data/ccc_supercar_v21_game.glb"
   },
   {
    "id": "ccc_hotrod",
