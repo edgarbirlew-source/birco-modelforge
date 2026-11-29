@@ -39,7 +39,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
 .figs{display:grid;gap:18px}
 .status{font-size:.84rem;color:var(--muted);min-height:1.2em}
 .outfit{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel)}.outfit-head{font-weight:600}.outfit-row{display:grid;gap:4px}.outfit-label{font-size:.82rem;font-weight:600;color:var(--muted)}.outfit-opts,.outfit-sw,.outfit-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.outfit-opts button.on{outline:2px solid var(--accent,#2f6fed);font-weight:600}.outfit .sw{width:28px;height:28px;min-width:28px;padding:0;border-radius:50%;border:2px solid var(--line)}.outfit .sw.on{border-color:var(--accent,#2f6fed);box-shadow:0 0 0 2px var(--accent,#2f6fed)}.outfit input[type=color]{width:34px;height:30px;padding:0;border:0;background:none}
-.face-rig{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel)}.face-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.face-rig fieldset{border:1px solid var(--line);border-radius:6px;margin:0;padding:6px 8px;display:grid;gap:4px;min-width:0;align-content:start}.face-rig legend{font-weight:600;font-size:.82rem}.face-rig label{display:grid;font-size:.8rem;color:var(--muted)}.face-rig input[type=range]{width:100%}
+.face-rig{border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;gap:8px;background:var(--panel)}.face-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.face-rig fieldset{border:1px solid var(--line);border-radius:6px;margin:0;padding:6px 8px;display:grid;gap:4px;min-width:0;align-content:start}.face-rig legend{font-weight:600;font-size:.82rem}.face-rig label{display:grid;font-size:.8rem;color:var(--muted)}.face-rig input[type=range]{width:100%}.face-ex{display:grid;gap:6px}.face-row{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.face-row strong{font-size:.82rem;margin-right:4px}.face-row button{font-size:.78rem;padding:3px 8px}.face-row button.on{background:var(--accent,#2563eb);color:#fff}
 </style>
 
 <div class="wrap">
@@ -535,6 +535,8 @@ function setAnims(clips){
   const play=(clip,btn)=>{const a=clip?mixer.clipAction(clip):null;if(cur&&cur!==a)cur.fadeOut(.25);
     if(a){a.reset().fadeIn(.25).play();}else if(cur){cur.stop();mixer.stopAllAction();}
     cur=a;for(const b of bar.children)b.classList.toggle('on',b===btn);};
+  clips=clips.filter(c=>!/^(Face|Cartoon) /.test(c.name)); /* face clips play from the Face controls panel */
+  if(!clips.length){bar.hidden=true;window.__mfStopAnims=()=>mixer?.stopAllAction();return;}
   for(const c of clips){const b=document.createElement('button');b.type='button';b.textContent=c.name;b.dataset.clip=c.name;b.onclick=()=>play(c,b);bar.appendChild(b);}
   const still=document.createElement('button');still.type='button';still.textContent='Still';still.onclick=()=>play(null,still);bar.appendChild(still);
   bar.hidden=false;window.__mfStopAnims=()=>play(null,still);
@@ -587,7 +589,7 @@ async function load(id,preview=null){
   root.traverse(o=>{if(o.isMesh&&o.userData.home){o.position.copy(o.userData.home);o.scale.copy(o.userData.homeS);}});
   if(mixer){mixer.stopAllAction();mixer=null;}
   setAnims(parsed.animations||[]);
-  const faceRig=attachFaceRig(document.getElementById('face-rig'),root,{stopAnims:()=>window.__mfStopAnims?.(),onFace:faceCloseup});
+  const faceRig=attachFaceRig(document.getElementById('face-rig'),root,{stopAnims:()=>window.__mfStopAnims?.(),onFace:faceCloseup,clips:parsed.animations||[]});
   /* skinned models: pose the skeleton before measuring, otherwise the bounding box is taken from un-posed bone space and the camera frames only the legs */
   root.updateMatrixWorld(true);root.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingBox?.();}});
   const box=new THREE.Box3().setFromObject(root);const c=box.getCenter(new THREE.Vector3());root.position.set(-c.x,-box.min.y,-c.z);scene.add(root);window.__mfFollowReset?.();   /* the hips' resting spot, before any clip moves them */
@@ -743,7 +745,13 @@ window.__mfFollowReset=()=>{_fol.bone=null;if(!root)return;root.traverse(o=>{if(
   if(_fol.bone&&mixer){root.updateMatrixWorld(true);_fol.bone.getWorldPosition(_fol.now);_fol.d.subVectors(_fol.now,_fol.last).multiplyScalar(Math.min(1,dt*4));if(_fol.d.lengthSq()>1e-10){ctl.target.add(_fol.d);cam.position.add(_fol.d);_fol.last.add(_fol.d);}}
   ctl.update();R.render(scene,cam);})();
 window.__mfView={camera:cam,controls:ctl,baseAspect:16/9,reset:()=>view('front34')}; // hosted app: phone controls (mf-mobile.js)
-function faceCloseup(){if(!root)return;root.updateMatrixWorld(true);const rig=faceRigInfo(root),e=Object.values(findEyes(root,rig)).map(o=>o.getWorldPosition(new THREE.Vector3()));if(!e.length)return;
+function faceCloseup(){if(!root)return;root.updateMatrixWorld(true);const rig=faceRigInfo(root),e=Object.values(findEyes(root,rig)).map(o=>o.getWorldPosition(new THREE.Vector3()));
+  if(!e.length&&rig?.front){ /* animals: frame the head from the eyes mesh, a little from the side */
+    let eo=null;root.traverse(o=>{if(!eo&&o.isMesh&&/^eye(s|lids)/.test(o.name))eo=o;});if(!eo)return;
+    eo.computeBoundingBox?.();const bb=eo.geometry.boundingBox.clone().applyMatrix4(eo.matrixWorld),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3()).length();
+    const f=new THREE.Vector3(...rig.front).normalize(),u=new THREE.Vector3(...(rig.up||[0,1,0])).normalize(),sd=new THREE.Vector3(...(rig.right||[1,0,0])).normalize(),d=Math.max(sz*4,.3);
+    ctl.target.copy(c).addScaledVector(f,sz*.6).addScaledVector(u,-sz*.3);cam.position.copy(ctl.target).addScaledVector(f,d).addScaledVector(sd,d*.75).addScaledVector(u,d*.3);ctl.update();return;}
+  if(!e.length)return;
   const up=new THREE.Vector3(...(rig?.up||[0,1,0])).normalize(),fwd=new THREE.Vector3(...(rig?.right||[1,0,0])).cross(up).normalize(); /* face looks along right x up */
   const m=e[0].clone().add(e[e.length-1]).multiplyScalar(.5).addScaledVector(up,-0.03);ctl.target.copy(m);
   cam.position.copy(m).addScaledVector(fwd,0.55).addScaledVector(new THREE.Vector3().crossVectors(up,fwd),0.12).addScaledVector(up,0.02);ctl.update();}
