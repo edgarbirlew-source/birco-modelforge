@@ -1,0 +1,34 @@
+{
+ "by": "Gemini",
+ "model": "gemini-3.8-flash",
+ "at": "2026-11-29T03:55:13.293Z",
+ "seconds": 2.88,
+ "engineHeard": true,
+ "summary": "A V8 engine idles steadily throughout the clip with a noticeable, rhythmic rumble. The audio is clean with very minimal background noise. It provides a solid, consistent idle profile.",
+ "idleRpm": 720,
+ "pulse": {
+  "firingMs": 20.8,
+  "cycleMs": 166.7,
+  "lope": "moderately lumpy with a distinct low-frequency exhaust pulse pattern"
+ },
+ "segments": [
+  {
+   "start": 0,
+   "end": 2.88,
+   "kind": "idle",
+   "rpm": 720,
+   "clean": true,
+   "note": "Clean and continuous V8 idle rumble"
+  }
+ ],
+ "loops": [
+  {
+   "start": 0.2,
+   "end": 2.7,
+   "rpm": 720,
+   "confidence": 0.85,
+   "why": "Steady, uninterrupted idle cadence with uniform volume and no clipping"
+  }
+ ],
+ "notUsable": []
+}

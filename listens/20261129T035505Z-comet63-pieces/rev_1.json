@@ -1,0 +1,42 @@
+{
+ "by": "Gemini",
+ "model": "gemini-3.8-flash",
+ "at": "2026-11-29T03:55:25.016Z",
+ "seconds": 3.75,
+ "engineHeard": true,
+ "summary": "A V8 engine idles briefly before a sharp rev up and down, returning to a low idle. The recording is clean and focused directly on the exhaust with negligible background interference.",
+ "idleRpm": 720,
+ "pulse": {
+  "firingMs": 20.8,
+  "cycleMs": 166.7,
+  "lope": "subtle crossplane V8 burble with regular cadence"
+ },
+ "segments": [
+  {
+   "start": 0,
+   "end": 0.7,
+   "kind": "idle",
+   "rpm": 720,
+   "clean": true,
+   "note": "stable low idle rumble"
+  },
+  {
+   "start": 0.7,
+   "end": 2.8,
+   "kind": "blip",
+   "rpm": 3500,
+   "clean": true,
+   "note": "aggressive throttle blip peaking around 3500 rpm followed by overrun decay"
+  },
+  {
+   "start": 2.8,
+   "end": 3.75,
+   "kind": "idle",
+   "rpm": 720,
+   "clean": true,
+   "note": "settles back down to steady idle"
+  }
+ ],
+ "loops": [],
+ "notUsable": []
+}
