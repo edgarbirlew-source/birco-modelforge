@@ -1,0 +1,432 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "birco-landscape-asset-1",
+ "title": "BIRCO ModelForge Landscape Library base asset (registry entry)",
+ "description": "One BASE asset. Procedural variations (season, growth stage, pruning, wind, colour) live under variations_planned, not as separate entries. Checked by tools/landscape/registry.py.",
+ "type": "object",
+ "required": [
+  "id",
+  "seq",
+  "name",
+  "category",
+  "kind",
+  "lane",
+  "source",
+  "priority",
+  "status",
+  "status_evidence",
+  "prior_work",
+  "versions",
+  "references",
+  "licence",
+  "dimensions",
+  "region",
+  "native"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^ls-[a-z]{4}-[a-z0-9]+(-[a-z0-9]+)*$",
+   "description": "Permanent. Never renamed or reused; retire instead."
+  },
+  "seq": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "name": {
+   "type": "string"
+  },
+  "scientific_name": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "category": {
+   "type": "string",
+   "enum": [
+    "tdec",
+    "tevg",
+    "torn",
+    "tfru",
+    "trop",
+    "shrb",
+    "flwr",
+    "turf",
+    "grso",
+    "gcov",
+    "dsrt",
+    "aqua",
+    "vine",
+    "dead",
+    "fung",
+    "rock",
+    "terr",
+    "watr",
+    "asmb"
+   ]
+  },
+  "kind": {
+   "enum": [
+    "plant",
+    "natural_object",
+    "terrain",
+    "water",
+    "assembly"
+   ]
+  },
+  "lane": {
+   "enum": [
+    "trees",
+    "shrubs_flowers_grass",
+    "rocks_terrain_water",
+    "assemblies_generator",
+    "variation_growth_wind"
+   ]
+  },
+  "source": {
+   "enum": [
+    "work_order",
+    "lane1_proposed",
+    "owner_added"
+   ]
+  },
+  "work_order_section": {
+   "type": "string"
+  },
+  "priority": {
+   "enum": [
+    1,
+    2,
+    3
+   ],
+   "description": "1 Georgia/Southeast common, 2 common elsewhere, 3 specialist"
+  },
+  "status": {
+   "enum": [
+    "planned",
+    "prototype",
+    "researching",
+    "reference_ready",
+    "in_build",
+    "candidate",
+    "passed_review",
+    "approved",
+    "in_game",
+    "blocked",
+    "retired"
+   ]
+  },
+  "status_evidence": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "type",
+     "ref",
+     "date"
+    ],
+    "properties": {
+     "type": {
+      "type": "string"
+     },
+     "ref": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "prior_work": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "library_id",
+     "variant",
+     "relation"
+    ]
+   }
+  },
+  "versions": {
+   "type": "array",
+   "description": "Append-only version history.",
+   "items": {
+    "type": "object",
+    "required": [
+     "version",
+     "date"
+    ],
+    "properties": {
+     "version": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     },
+     "glb": {
+      "type": "string"
+     },
+     "sha256": {
+      "type": "string"
+     },
+     "library_id": {
+      "type": "string"
+     },
+     "lod_tris": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "checks": {
+      "type": "object"
+     },
+     "review": {
+      "type": "object",
+      "description": "3-API release review (Claude, Gemini, OpenAI); 2 of 3 agreeing = ready",
+      "properties": {
+       "agree": {
+        "type": "integer"
+       },
+       "results": {
+        "type": "object"
+       }
+      }
+     },
+     "approved_by": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "approved_at": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "notes": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "library_ids": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "workbench": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "species_profile": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "host/public/flora/species/<short_id>.json, linked automatically by registry_id"
+  },
+  "references": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "source",
+     "what"
+    ],
+    "properties": {
+     "source": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "accessed": {
+      "type": "string"
+     },
+     "what": {
+      "type": "string"
+     },
+     "licence": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "licence": {
+   "type": "object",
+   "properties": {
+    "geometry": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "textures": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "third_party": {
+     "type": "array"
+    }
+   }
+  },
+  "dimensions": {
+   "type": "object",
+   "required": [
+    "provenance",
+    "sources"
+   ],
+   "properties": {
+    "mature_height_m": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      }
+     }
+    },
+    "mature_spread_m": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      }
+     }
+    },
+    "trunk_dbh_m": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      }
+     }
+    },
+    "growth_rate": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "nursery_sizes": {
+     "type": [
+      "array",
+      "object",
+      "null"
+     ],
+     "description": "ANSI Z60.1 container / caliper classes"
+    },
+    "provenance": {
+     "enum": [
+      "needs_source",
+      "sourced",
+      "measured",
+      "spec_sheet"
+     ]
+    },
+    "sources": {
+     "type": "array"
+    }
+   }
+  },
+  "region": {
+   "type": "object",
+   "properties": {
+    "usda_zones": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "min": {
+       "type": "number"
+      },
+      "max": {
+       "type": "number"
+      }
+     }
+    },
+    "climates": {
+     "type": "array"
+    },
+    "regions": {
+     "type": "array"
+    },
+    "provenance": {
+     "type": "string"
+    }
+   }
+  },
+  "native": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "enum": [
+      "native_southeast_us",
+      "native_us_not_southeast",
+      "not_native_us",
+      "not_applicable_or_mixed",
+      "unknown"
+     ]
+    },
+    "invasive_georgia": {
+     "enum": [
+      "listed",
+      "verify",
+      "not_listed_draft",
+      "not_listed",
+      "not_applicable"
+     ]
+    },
+    "provenance": {
+     "type": "string"
+    },
+    "sources": {
+     "type": "array"
+    }
+   }
+  },
+  "variations_planned": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "aliases": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "notes": {
+   "type": "string"
+  }
+ }
+}
