@@ -30,7 +30,7 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           set +e
-          T=$(date -u +%Y%m%dT%H%M%SZ); [ -n "$TAG" ] && T="$T-$(echo "$TAG" | tr -c 'A-Za-z0-9_-' '-' | cut -c1-40)"
+          T=$(date -u +%Y%m%dT%H%M%SZ); [ -n "$TAG" ] && T="$T-$(printf %s "$TAG" | tr -c 'A-Za-z0-9_-' '-' | cut -c1-40)"
           echo "T=$T" >> "$GITHUB_ENV"
           node main/tools/release_review.mjs "out/$T" $(echo "$IDS" | tr ',' ' '); code=$?
           [ -f "out/$T/summary.md" ] && cat "out/$T/summary.md" >> "$GITHUB_STEP_SUMMARY"

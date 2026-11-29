@@ -145,15 +145,16 @@ add('face_tongue_groove', tube([(0, y - 0.0, z + 0.024) for y, z in path[:5]], 0
 # ------------------------------------------------------------------ ears and tail
 EAR = []
 for s in (1, -1):
-    path = [(s * 0.99, 1.50, 2.02), (s * 1.05, 1.44, 1.86), (s * 1.08, 1.37, 1.60), (s * 1.08, 1.32, 1.36), (s * 1.06, 1.30, 1.18), (s * 1.04, 1.31, 1.08)]
-    widths = [0.10, 0.26, 0.34, 0.36, 0.30, 0.12]
+    path = [(s * 0.94, 1.50, 2.00), (s * 0.99, 1.49, 1.99), (s * 1.05, 1.44, 1.86), (s * 1.08, 1.37, 1.60), (s * 1.08, 1.32, 1.36), (s * 1.06, 1.30, 1.18), (s * 1.04, 1.31, 1.08)]
+    widths = [0.10, 0.12, 0.26, 0.34, 0.36, 0.30, 0.12]   # v3.1: root sunk into the roof edge (self-review VG04)
     rings = []
     for (x, y, z), wv in zip(path, widths):
         sec = LK.rrect(wv, 0.07, 0.03, 4)
         rings.append(np.c_[np.full(len(sec), x) + sec[:, 1] * s * 0.8, y + sec[:, 0], np.full(len(sec), z)])
     EAR.append(loft(rings, cap0=True, cap1=True))
 add('face_ears', merge(*EAR), 'paint_livery_fur_dark', body)
-tail_path = np.array([(0, YR + 0.03, 1.72), (0, YR - 0.12, 1.86), (0, YR - 0.22, 2.08), (0.02, YR - 0.24, 2.30), (0.05, YR - 0.18, 2.48)])
+# release review 2026-11-29: the v3 tail rooted on the rear window glass; now it grows from the rear roof edge above the window
+tail_path = np.array([(0, YR + 0.07, 1.98), (0, YR - 0.07, 2.07), (0, YR - 0.17, 2.21), (0.02, YR - 0.21, 2.36), (0.05, YR - 0.17, 2.46)])
 add('face_tail', tube(tail_path, [0.09, 0.085, 0.07, 0.05, 0.025], 10), 'paint_livery_fur_mid', body)
 
 # ------------------------------------------------------------------ bumpers, plate, mirrors, wipers, under body
@@ -191,7 +192,7 @@ UB = [sbox((s * 0.50, -0.05, 0.30), (0.08, 4.4, 0.10)) for s in (1, -1)] + [sbox
 add('underbody', merge(*UB), 'chassis_mech', body)
 
 # ------------------------------------------------------------------ the coat
-DMIN = 0.068 / math.sqrt(max(Q, 0.5))
+DMIN = 0.059 / math.sqrt(max(Q, 0.5))   # v3.1: denser coat (release review: bare paint between the locks)
 FUR = {0: [], 1: [], 2: []}
 
 
@@ -269,7 +270,7 @@ def ok_rear(x, z):
     if abs(x) < 0.70 and 1.28 < z < 1.84: return False                          # rear window
     if 0.50 < abs(x) < 0.94 and 0.58 < z < 1.06: return False                   # tail lamps
     if abs(x) < 0.36 and 0.44 < z < 0.76: return False                          # plate
-    if abs(x) < 0.16 and z > 1.62: return False                                 # tail root
+    if abs(x) < 0.16 and z > 1.88: return False                                 # tail root
     return z > 0.56
 
 
