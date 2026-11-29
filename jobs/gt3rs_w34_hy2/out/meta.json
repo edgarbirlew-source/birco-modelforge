@@ -1,0 +1,43 @@
+{
+ "model": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0-turbo",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "device": "cpu (float32)",
+ "model_load_s": 134.7,
+ "preprocess_s": 1.9,
+ "inference_s": 8991.1,
+ "steps": 5,
+ "octree_resolution": 256,
+ "mesh": {
+  "vertices": 112075,
+  "faces": 224154,
+  "watertight": false,
+  "bbox_extent": [
+   1.9866,
+   0.6036,
+   0.9292
+  ],
+  "components": 3
+ },
+ "status": "done",
+ "job": {
+  "id": "gt3rs_w34_hy2",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.png"
+  ],
+  "source": "Owner-supplied photo sheet 2026-11-29 of a stock white Porsche 911 GT3 RS (992) (recon/gt3rs/photos). Shape reference only; no photo pixels in paint. Scale to 4572 x 1900 x 1322 mm (Porsche data sheet). Single view: front three-quarter.",
+  "subfolder": "hunyuan3d-dit-v2-0-turbo",
+  "steps": 5,
+  "octree_resolution": 256,
+  "dtype": "float32",
+  "seed": 1234,
+  "retry": 2
+ },
+ "inputs_sha256": {
+  "photo_0.png": "1977c30f8ec72275bc5d15d9953b7a1633925b60a69f89ca633cb426bb2bede1"
+ },
+ "total_s": 9180.5,
+ "runner": "GitHub Actions 1000007611",
+ "finished_utc": "2026-11-29T11:01:06Z"
+}
