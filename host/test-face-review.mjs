@@ -15,3 +15,14 @@ assert.equal(merge([r(1.4), r(null), r(null)]).channels.length, 0);   // one vot
 const fake = { claude: async () => r(1.5), gemini: async () => r(1.3), openai: async () => ({ by: 'OpenAI', error: 'HTTP 500' }) };
 const out = await reviewFace(ok, fake); assert.equal(out.merged.answered, 2); assert.equal(out.merged.channels[0].gain, 1.4);
 console.log('face-review ok');
+// route: refused without sign-in or key, accepted with the key (fake providers are not reachable here, so only auth is checked)
+import { spawn } from 'node:child_process';
+const port = 18000 + Math.floor(Math.random() * 1000);
+const srv = spawn(process.execPath, ['server.mjs'], { cwd: new URL('.', import.meta.url), env: { ...process.env, PORT: String(port), MF_PASSWORD: 'p', MF_FACE_REVIEW_KEY: 'face-key', ANTHROPIC_API_KEY: '', GEMINI_API_KEY: '', OPENAI_API_KEY: '' }, stdio: 'ignore' });
+try {
+  for (let i = 0; i < 50; i++) { try { await fetch(`http://127.0.0.1:${port}/healthz`); break; } catch { await new Promise(r => setTimeout(r, 100)); } }
+  let x = await fetch(`http://127.0.0.1:${port}/api/face-review`, { method: 'POST', body: '{}' }); assert.equal(x.status, 401);
+  x = await fetch(`http://127.0.0.1:${port}/api/face-review`, { method: 'POST', body: '{}', headers: { authorization: 'Bearer wrong' } }); assert.equal(x.status, 401);
+  x = await fetch(`http://127.0.0.1:${port}/api/face-review`, { method: 'POST', body: '{}', headers: { authorization: 'Bearer face-key' } }); assert.equal(x.status, 400);
+  console.log('face-review route ok');
+} finally { srv.kill(); }

@@ -210,8 +210,10 @@ http.createServer(async (req, res) => {
     return json(res, 200, { ok: true });
   }
   if (path === '/api/face-review') { // private person avatars: face crops + renders to the three APIs, structured fixes back; nothing stored
-    if (!authed(req)) return json(res, 401, { error: 'signed out' });
-    if (req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' });
+    const fk = process.env.MF_FACE_REVIEW_KEY || '', bk = String(req.headers.authorization || '').replace(/^Bearer /, '');
+    const keyOk = !!fk && !!bk && same(sign('f:' + bk), sign('f:' + fk));   // private avatar pipeline in a Claude build session (key set fresh on Railway, stored nowhere else)
+    if (!keyOk && !authed(req)) return json(res, 401, { error: 'signed out' });
+    if (!keyOk && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' });
     try { return await handleFaceReview(req, res, { json }); }
     catch (e) { console.error('face review route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; }
   }
