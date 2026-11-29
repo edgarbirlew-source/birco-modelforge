@@ -1,0 +1,48 @@
+{
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv-turbo",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "device": "cpu (float32)",
+ "model_load_s": 200.0,
+ "preprocess_s": 8.0,
+ "inference_s": 6581.5,
+ "steps": 5,
+ "octree_resolution": 256,
+ "mesh": {
+  "vertices": 139448,
+  "faces": 279002,
+  "watertight": false,
+  "bbox_extent": [
+   1.1853,
+   0.6036,
+   1.9845
+  ],
+  "components": 16
+ },
+ "status": "done",
+ "job": {
+  "id": "sto_viola_hy2mv",
+  "model": "hunyuan3d_2mv",
+  "views": {
+   "front": "photo_front.png",
+   "back": "photo_back.png",
+   "left": "photo_left.png",
+   "right": "photo_right.png"
+  },
+  "source": "Owner-supplied photo sheet 2026-11-29 of a stock 2022 Lamborghini Huracan STO in Viola Pasifae (side, front, rear crops; left = mirrored right side). Shape reference only; no photo pixels in paint. Scale to 4549 x 1945 x 1220 mm.",
+  "subfolder": "hunyuan3d-dit-v2-mv-turbo",
+  "steps": 5,
+  "octree_resolution": 256,
+  "dtype": "float32",
+  "seed": 1234
+ },
+ "inputs_sha256": {
+  "photo_front.png": "6caf7ac7d2c60e3f8432b1b576e2401ac0a61e0514282a4091c6b23ea66f6443",
+  "photo_back.png": "79df1fbd73bd110c9d95c4881ba48e92d79f1ab7cf049a9c836a46f2f286edb7",
+  "photo_left.png": "d58b29bb772e2f4618c7b86ff60c50a8c5dea96d78214cab1792cf4b28288e2b",
+  "photo_right.png": "7fb7bd9aae67994a17769a2d1ec6a1a6587dee71f72a31b46c3726a100e11e37"
+ },
+ "total_s": 6828.5,
+ "runner": "GitHub Actions 1000007306",
+ "finished_utc": "2026-11-29T05:55:14Z"
+}
