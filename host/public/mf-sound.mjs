@@ -204,6 +204,7 @@ export function decodeWav(bytes) { const v = new DataView(bytes.buffer, bytes.by
 /* SampleEngine(ctx, manifest, buffers {file: AudioBuffer}, out): every loop layer plays all the time at rate rpm / layer.rpm
    (kept between 0.6x and 2.2x), with equal-power crossfades between neighbouring layers. setRpm returns synthMix (0..1): how much
    of the game's coded voice should play, 0 inside the recorded range, rising to 1 between 1.25x and 1.9x the top layer. */
+const manifest_handoff = m => !(m.engine && m.engine.handoff === false); // false = the owner wants only the recording (no coded voice), pitched up to 4x
 export class SampleEngine {
   constructor(ctx, manifest, buffers, out, { handoff = true } = {}) {
     this.handoff = handoff; // false = no coded voice to hand over to (the Sounds page): the recording keeps playing, pitched up to 2.2x
@@ -218,8 +219,8 @@ export class SampleEngine {
     let lo = L[0], hi = L[0]; for (const l of L) { if (l.rpm <= rpm) lo = l; if (l.rpm >= rpm) { hi = l; break; } hi = l; }
     const u = hi === lo ? 0 : Math.min(1, Math.max(0, (Math.log(rpm) - Math.log(lo.rpm)) / (Math.log(hi.rpm) - Math.log(lo.rpm))));
     for (const l of L) { const w = l === lo && l === hi ? 1 : l === lo ? Math.cos(u * Math.PI / 2) : l === hi ? Math.sin(u * Math.PI / 2) : 0;
-      l.g.gain.setTargetAtTime(w, t, 0.04); l.s.playbackRate.setTargetAtTime(Math.min(2.2, Math.max(0.6, rpm / l.rpm)), t, 0.03); }
-    const synthMix = Math.min(1, Math.max(0, (rpm / top - 1.25) / (1.9 - 1.25))), fade = this.handoff ? synthMix : 0;
+      l.g.gain.setTargetAtTime(w, t, 0.04); l.s.playbackRate.setTargetAtTime(Math.min(this.handoff && manifest_handoff(this.m) ? 2.2 : 4, Math.max(0.6, rpm / l.rpm)), t, 0.03); }
+    const synthMix = Math.min(1, Math.max(0, (rpm / top - 1.25) / (1.9 - 1.25))), fade = this.handoff && manifest_handoff(this.m) ? synthMix : 0;
     this.out.gain.setTargetAtTime(vol * (0.85 + 0.3 * gas) * (1 - fade), t, 0.05); this.tone.frequency.setTargetAtTime(3500 + 6000 * Math.max(gas, Math.min(1, rpm / top - 1)), t, 0.06);
     return synthMix;
   }

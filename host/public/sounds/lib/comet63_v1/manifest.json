@@ -10,7 +10,8 @@
   "idleRpmMeasured": true,
   "topRecordedRpm": 761,
   "synth": "muscle_v8",
-  "synthNote": "Above the top recorded layer the game blends into this coded voice. It is not from the recording."
+  "synthNote": "Edgar 2026-11-29: the coded voice is not correct for this car; the recording carries the whole range (handoff false). Edgar chose to wait for a Comet car in the game.",
+  "handoff": false
  },
  "layers": [
   {
