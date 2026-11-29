@@ -1,0 +1,3204 @@
+{
+  "shaderSha256": "7d5dc5dbe42aeae0f532b17030d623950290646f1980c19552030365e0b9a882",
+  "prototypeHashes": {
+    "tree_red_maple_lod1_v1.glb": "71b97da55aa67711b819b06ba2855eb9a429cfca69501c072d4b1b58db8aa5a5",
+    "tree_red_maple_lod2_v1.glb": "b6e6f0a6fd33d3d8d1399168dbbfc2851fe7003ecb6679405b719d8e21dc509b",
+    "tree_red_maple_lod3_v1.glb": "263c71708e200e8d758fbc1a2f278847930a1e3f0225ad557707604bf80f3860",
+    "tree_red_maple_v1.glb": "9e03f6953a769d9c1a7a140773112d321e43ad252eabbc2b541e32cca4a9f812"
+  },
+  "chromium": "156.0.8078.79",
+  "mode": "WebGL2 transform feedback, exact WIND_GLSL header and Three.js snippets",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+  "limits": {
+    "positionMeters": 5e-05,
+    "normalVector": 2e-05
+  },
+  "parts": [
+    {
+      "file": "tree_red_maple_v1.glb",
+      "mesh": "tree_red_maple__lod0__bark",
+      "vertices": 13235,
+      "poses": 32,
+      "maxPositionErrorM": 5.727010798198849e-06,
+      "maxNormalError": 1.920805340328457e-06,
+      "maxDotOfRestTangentWithBentNormal": 0.9999636757859496,
+      "perPose": [
+        {
+          "level": "calm",
+          "t": 0,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 1.9669532775878906e-06,
+          "normalError": 2.4027400458748785e-07,
+          "worstPositionVertex": 2818,
+          "worstNormalVertex": 4373
+        },
+        {
+          "level": "breeze",
+          "t": 0.3,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.723287527159597e-06,
+          "normalError": 3.65306457046606e-07,
+          "worstPositionVertex": 8231,
+          "worstNormalVertex": 10500
+        },
+        {
+          "level": "moderate",
+          "t": 1,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.722488502074536e-06,
+          "normalError": 3.4755181639464497e-07,
+          "worstPositionVertex": 2317,
+          "worstNormalVertex": 1552
+        },
+        {
+          "level": "strong",
+          "t": 2.5,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.831424398419427e-06,
+          "normalError": 3.209808353861871e-07,
+          "worstPositionVertex": 9958,
+          "worstNormalVertex": 6488
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.831424398419427e-06,
+          "normalError": 3.209808353861871e-07,
+          "worstPositionVertex": 11950,
+          "worstNormalVertex": 6875
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.844384073399806e-06,
+          "normalError": 3.209808353861871e-07,
+          "worstPositionVertex": 3096,
+          "worstNormalVertex": 7000
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.82940273536359e-06,
+          "normalError": 3.0719530773294425e-07,
+          "worstPositionVertex": 3322,
+          "worstNormalVertex": 12911
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.860982594657337e-06,
+          "normalError": 2.999032223608901e-07,
+          "worstPositionVertex": 8271,
+          "worstNormalVertex": 12556
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.822140584440565e-06,
+          "normalError": 3.5886748369909214e-07,
+          "worstPositionVertex": 11152,
+          "worstNormalVertex": 6757
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.848540415133936e-06,
+          "normalError": 3.2098083538618706e-07,
+          "worstPositionVertex": 11977,
+          "worstNormalVertex": 3038
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.7220458984375e-06,
+          "normalError": 3.4240261593687705e-07,
+          "worstPositionVertex": 12600,
+          "worstNormalVertex": 2003
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.8462318908933826e-06,
+          "normalError": 3.6286698764222625e-07,
+          "worstPositionVertex": 9958,
+          "worstNormalVertex": 10076
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.89376779853217e-06,
+          "normalError": 3.1628926756114966e-07,
+          "worstPositionVertex": 3101,
+          "worstNormalVertex": 12550
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.8517700246342445e-06,
+          "normalError": 3.321989895344966e-07,
+          "worstPositionVertex": 2658,
+          "worstNormalVertex": 6722
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.727010798198849e-06,
+          "normalError": 3.332000937312528e-07,
+          "worstPositionVertex": 2329,
+          "worstNormalVertex": 12680
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.723985824957808e-06,
+          "normalError": 3.371747880871523e-07,
+          "worstPositionVertex": 3535,
+          "worstNormalVertex": 2002
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.844499588012695e-06,
+          "normalError": 3.0392524681048306e-07,
+          "worstPositionVertex": 3249,
+          "worstNormalVertex": 9975
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.8522311763898195e-06,
+          "normalError": 3.577054704474748e-07,
+          "worstPositionVertex": 8271,
+          "worstNormalVertex": 6479
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.83744683332917e-06,
+          "normalError": 3.5886748369909214e-07,
+          "worstPositionVertex": 3012,
+          "worstNormalVertex": 12135
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.727010798198849e-06,
+          "normalError": 3.371747880871523e-07,
+          "worstPositionVertex": 2329,
+          "worstNormalVertex": 6866
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.8263283420909e-06,
+          "normalError": 3.5762786865234375e-07,
+          "worstPositionVertex": 12137,
+          "worstNormalVertex": 5460
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.723287527159597e-06,
+          "normalError": 3.4755181639464497e-07,
+          "worstPositionVertex": 3328,
+          "worstNormalVertex": 10076
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.726123832228125e-06,
+          "normalError": 3.11145380404906e-07,
+          "worstPositionVertex": 8352,
+          "worstNormalVertex": 6324
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.932099938981686e-06,
+          "normalError": 3.505931639576172e-07,
+          "worstPositionVertex": 3003,
+          "worstNormalVertex": 13061
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.826350103550613e-06,
+          "normalError": 3.209808353861871e-07,
+          "worstPositionVertex": 2328,
+          "worstNormalVertex": 4247
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.831887998687131e-06,
+          "normalError": 3.0392524681048306e-07,
+          "worstPositionVertex": 8228,
+          "worstNormalVertex": 3415
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.881173275971343e-06,
+          "normalError": 3.209808353861871e-07,
+          "worstPositionVertex": 2635,
+          "worstNormalVertex": 3800
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.844384073399806e-06,
+          "normalError": 3.11145380404906e-07,
+          "worstPositionVertex": 2633,
+          "worstNormalVertex": 12555
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.996623662529042e-06,
+          "normalError": 3.816559456248789e-07,
+          "worstPositionVertex": 2636,
+          "worstNormalVertex": 13075
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.823999150358544e-06,
+          "normalError": 3.762543201446533e-07,
+          "worstPositionVertex": 9958,
+          "worstNormalVertex": 12175
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 4,
+          "positionErrorM": 3.856954802892743e-06,
+          "normalError": 3.816559456248789e-07,
+          "worstPositionVertex": 12537,
+          "worstNormalVertex": 4001
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 4,
+          "positionErrorM": 5.386888278815748e-06,
+          "normalError": 1.920805340328457e-06,
+          "worstPositionVertex": 8027,
+          "worstNormalVertex": 12911
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "tree_red_maple_v1.glb",
+      "mesh": "tree_red_maple__lod0__leaves",
+      "vertices": 27200,
+      "poses": 32,
+      "maxPositionErrorM": 7.3813560392440425e-06,
+      "maxNormalError": 3.460920999976147e-06,
+      "maxDotOfRestTangentWithBentNormal": 0.9999946713340764,
+      "perPose": [
+        {
+          "level": "calm",
+          "t": 0,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.844384073399806e-06,
+          "normalError": 3.6164108215306987e-07,
+          "worstPositionVertex": 21890,
+          "worstNormalVertex": 16268
+        },
+        {
+          "level": "breeze",
+          "t": 0.3,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.753006225592448e-06,
+          "normalError": 5.110169597769184e-07,
+          "worstPositionVertex": 2502,
+          "worstNormalVertex": 11060
+        },
+        {
+          "level": "moderate",
+          "t": 1,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.7431170799474275e-06,
+          "normalError": 6.230485378846387e-07,
+          "worstPositionVertex": 15018,
+          "worstNormalVertex": 8140
+        },
+        {
+          "level": "strong",
+          "t": 2.5,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.728328876367097e-06,
+          "normalError": 9.775888602052166e-07,
+          "worstPositionVertex": 23971,
+          "worstNormalVertex": 18616
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.733520704588153e-06,
+          "normalError": 9.372344728420013e-07,
+          "worstPositionVertex": 16608,
+          "worstNormalVertex": 18440
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.7670574081324885e-06,
+          "normalError": 8.800520336767079e-07,
+          "worstPositionVertex": 26970,
+          "worstNormalVertex": 2480
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.801280606838213e-06,
+          "normalError": 1.4865355388331323e-06,
+          "worstPositionVertex": 21675,
+          "worstNormalVertex": 7588
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.898149908472529e-06,
+          "normalError": 1.4672915488590205e-06,
+          "worstPositionVertex": 23206,
+          "worstNormalVertex": 25908
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 6.10300337608824e-06,
+          "normalError": 3.018138146679917e-06,
+          "worstPositionVertex": 24995,
+          "worstNormalVertex": 8496
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.771502703147031e-06,
+          "normalError": 8.880892053694331e-07,
+          "worstPositionVertex": 15366,
+          "worstNormalVertex": 14276
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.753006225592448e-06,
+          "normalError": 8.616943535090066e-07,
+          "worstPositionVertex": 26803,
+          "worstNormalVertex": 23672
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.806502807751123e-06,
+          "normalError": 1.6041430505027248e-06,
+          "worstPositionVertex": 3827,
+          "worstNormalVertex": 7756
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.767269166542341e-06,
+          "normalError": 1.4342319268603281e-06,
+          "worstPositionVertex": 16331,
+          "worstNormalVertex": 25904
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.852496268885238e-06,
+          "normalError": 2.9915008925422946e-06,
+          "worstPositionVertex": 25814,
+          "worstNormalVertex": 18348
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.757018838733279e-06,
+          "normalError": 8.992699545392163e-07,
+          "worstPositionVertex": 26598,
+          "worstNormalVertex": 2044
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.738166116027231e-06,
+          "normalError": 8.19428389362545e-07,
+          "worstPositionVertex": 5699,
+          "worstNormalVertex": 23672
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.771502703147031e-06,
+          "normalError": 1.4773206902389653e-06,
+          "worstPositionVertex": 1178,
+          "worstNormalVertex": 7752
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.857393242436222e-06,
+          "normalError": 1.4208552171063682e-06,
+          "worstPositionVertex": 2654,
+          "worstNormalVertex": 2240
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.965230943296816e-06,
+          "normalError": 3.0602211124881352e-06,
+          "worstPositionVertex": 24854,
+          "worstNormalVertex": 1764
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.743276561508638e-06,
+          "normalError": 9.485382117533415e-07,
+          "worstPositionVertex": 25630,
+          "worstNormalVertex": 25504
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.746827503773665e-06,
+          "normalError": 7.84542952840816e-07,
+          "worstPositionVertex": 5302,
+          "worstNormalVertex": 11664
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.7678081528677675e-06,
+          "normalError": 1.542558101832105e-06,
+          "worstPositionVertex": 25792,
+          "worstNormalVertex": 7756
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.728251350752813e-06,
+          "normalError": 1.3956271975002402e-06,
+          "worstPositionVertex": 2690,
+          "worstNormalVertex": 25904
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 6.160075876421342e-06,
+          "normalError": 2.963383552660719e-06,
+          "worstPositionVertex": 23675,
+          "worstNormalVertex": 24296
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.752079840428944e-06,
+          "normalError": 9.239921568588911e-07,
+          "worstPositionVertex": 27043,
+          "worstNormalVertex": 2040
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.7431170799474275e-06,
+          "normalError": 8.387116956395084e-07,
+          "worstPositionVertex": 26438,
+          "worstNormalVertex": 23676
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.753314987499317e-06,
+          "normalError": 1.4493246574148926e-06,
+          "worstPositionVertex": 16382,
+          "worstNormalVertex": 23676
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.745610285080183e-06,
+          "normalError": 1.4465643286122797e-06,
+          "worstPositionVertex": 5110,
+          "worstNormalVertex": 18468
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.864321649670049e-06,
+          "normalError": 3.0282737959774695e-06,
+          "worstPositionVertex": 20866,
+          "worstNormalVertex": 1764
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.762266702715234e-06,
+          "normalError": 2.3023137945923765e-06,
+          "worstPositionVertex": 25837,
+          "worstNormalVertex": 26596
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 4,
+          "positionErrorM": 5.762266702715234e-06,
+          "normalError": 2.262818726626422e-06,
+          "worstPositionVertex": 25837,
+          "worstNormalVertex": 26596
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 4,
+          "positionErrorM": 7.3813560392440425e-06,
+          "normalError": 3.460920999976147e-06,
+          "worstPositionVertex": 2450,
+          "worstNormalVertex": 27140
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "tree_red_maple_lod1_v1.glb",
+      "mesh": "tree_red_maple__lod1__bark",
+      "vertices": 7388,
+      "poses": 32,
+      "maxPositionErrorM": 5.7418797391854734e-06,
+      "maxNormalError": 1.750236375334981e-06,
+      "maxDotOfRestTangentWithBentNormal": 0.9996932500486917,
+      "perPose": [
+        {
+          "level": "calm",
+          "t": 0,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 1.966049969490843e-06,
+          "normalError": 2.4027400458748785e-07,
+          "worstPositionVertex": 1638,
+          "worstNormalVertex": 2442
+        },
+        {
+          "level": "breeze",
+          "t": 0.3,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.723287527159597e-06,
+          "normalError": 3.65306457046606e-07,
+          "worstPositionVertex": 5289,
+          "worstNormalVertex": 6638
+        },
+        {
+          "level": "moderate",
+          "t": 1,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.881173275971343e-06,
+          "normalError": 3.4755181639464497e-07,
+          "worstPositionVertex": 5227,
+          "worstNormalVertex": 897
+        },
+        {
+          "level": "strong",
+          "t": 2.5,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.722142910383316e-06,
+          "normalError": 3.209808353861871e-07,
+          "worstPositionVertex": 1221,
+          "worstNormalVertex": 3957
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.904900396861839e-06,
+          "normalError": 3.11145380404906e-07,
+          "worstPositionVertex": 1613,
+          "worstNormalVertex": 4685
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.831424398419427e-06,
+          "normalError": 3.209808353861871e-07,
+          "worstPositionVertex": 1217,
+          "worstNormalVertex": 4341
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.72439312600221e-06,
+          "normalError": 2.9839552036674004e-07,
+          "worstPositionVertex": 1222,
+          "worstNormalVertex": 2337
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.860982594657337e-06,
+          "normalError": 3.01357335092972e-07,
+          "worstPositionVertex": 5329,
+          "worstNormalVertex": 5060
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.8448461110282275e-06,
+          "normalError": 3.5886748369909214e-07,
+          "worstPositionVertex": 1623,
+          "worstNormalVertex": 4134
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.903535444744335e-06,
+          "normalError": 3.129243850708008e-07,
+          "worstPositionVertex": 1621,
+          "worstNormalVertex": 4239
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.826321088243493e-06,
+          "normalError": 3.11145380404906e-07,
+          "worstPositionVertex": 1216,
+          "worstNormalVertex": 4521
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.826321088243493e-06,
+          "normalError": 3.6286698764222625e-07,
+          "worstPositionVertex": 1703,
+          "worstNormalVertex": 6374
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.831540303745136e-06,
+          "normalError": 3.0321666218526114e-07,
+          "worstPositionVertex": 1609,
+          "worstNormalVertex": 3337
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.8517700246342445e-06,
+          "normalError": 3.3140953842337665e-07,
+          "worstPositionVertex": 1393,
+          "worstNormalVertex": 4121
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.844384073399806e-06,
+          "normalError": 3.209808353861871e-07,
+          "worstPositionVertex": 1696,
+          "worstNormalVertex": 1590
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.723365120011156e-06,
+          "normalError": 3.209808353861871e-07,
+          "worstPositionVertex": 1883,
+          "worstNormalVertex": 4360
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.844384073399806e-06,
+          "normalError": 3.11145380404906e-07,
+          "worstPositionVertex": 1703,
+          "worstNormalVertex": 764
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.8522311763898195e-06,
+          "normalError": 3.577054704474748e-07,
+          "worstPositionVertex": 5329,
+          "worstNormalVertex": 3948
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.831424398419427e-06,
+          "normalError": 3.371747880871523e-07,
+          "worstPositionVertex": 1655,
+          "worstNormalVertex": 4692
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.822605310636512e-06,
+          "normalError": 3.209808353861871e-07,
+          "worstPositionVertex": 1210,
+          "worstNormalVertex": 4226
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.831453375079566e-06,
+          "normalError": 3.209808353861871e-07,
+          "worstPositionVertex": 1781,
+          "worstNormalVertex": 2659
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.844499588012695e-06,
+          "normalError": 3.4755181639464497e-07,
+          "worstPositionVertex": 1654,
+          "worstNormalVertex": 6374
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.844384073399806e-06,
+          "normalError": 3.11145380404906e-07,
+          "worstPositionVertex": 5336,
+          "worstNormalVertex": 3793
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.8223602472232266e-06,
+          "normalError": 3.371747880871523e-07,
+          "worstPositionVertex": 5253,
+          "worstNormalVertex": 2179
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.844384073399806e-06,
+          "normalError": 3.209808353861871e-07,
+          "worstPositionVertex": 1524,
+          "worstNormalVertex": 2344
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.881173275971343e-06,
+          "normalError": 3.0392524681048306e-07,
+          "worstPositionVertex": 1749,
+          "worstNormalVertex": 1800
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.826321088243493e-06,
+          "normalError": 3.0392524681048306e-07,
+          "worstPositionVertex": 1741,
+          "worstNormalVertex": 722
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.844384073399806e-06,
+          "normalError": 3.100954558202141e-07,
+          "worstPositionVertex": 1374,
+          "worstNormalVertex": 5308
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.996623662529042e-06,
+          "normalError": 3.6256089987148156e-07,
+          "worstPositionVertex": 1375,
+          "worstNormalVertex": 6193
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.820746066698395e-06,
+          "normalError": 3.6349747965866484e-07,
+          "worstPositionVertex": 1738,
+          "worstNormalVertex": 7078
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 4,
+          "positionErrorM": 3.82762837215766e-06,
+          "normalError": 3.816559456248789e-07,
+          "worstPositionVertex": 1740,
+          "worstNormalVertex": 2224
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 4,
+          "positionErrorM": 5.7418797391854734e-06,
+          "normalError": 1.750236375334981e-06,
+          "worstPositionVertex": 970,
+          "worstNormalVertex": 2264
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "tree_red_maple_lod1_v1.glb",
+      "mesh": "tree_red_maple__lod1__leaves",
+      "vertices": 12800,
+      "poses": 32,
+      "maxPositionErrorM": 1.0045460633174043e-05,
+      "maxNormalError": 3.2897498452079948e-06,
+      "maxDotOfRestTangentWithBentNormal": 0.9997919561549948,
+      "perPose": [
+        {
+          "level": "calm",
+          "t": 0,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.823367629693193e-06,
+          "normalError": 3.371747880871523e-07,
+          "worstPositionVertex": 2282,
+          "worstNormalVertex": 2020
+        },
+        {
+          "level": "breeze",
+          "t": 0.3,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.757018838733279e-06,
+          "normalError": 5.170509687929592e-07,
+          "worstPositionVertex": 1043,
+          "worstNormalVertex": 1676
+        },
+        {
+          "level": "moderate",
+          "t": 1,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.766595362792296e-06,
+          "normalError": 4.924151790695877e-07,
+          "worstPositionVertex": 12579,
+          "worstNormalVertex": 12732
+        },
+        {
+          "level": "strong",
+          "t": 2.5,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.761645304486548e-06,
+          "normalError": 1.0860483144693731e-06,
+          "worstPositionVertex": 7010,
+          "worstNormalVertex": 5612
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.738166116027231e-06,
+          "normalError": 9.289652076591104e-07,
+          "worstPositionVertex": 11122,
+          "worstNormalVertex": 9868
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.746827503773665e-06,
+          "normalError": 7.396741894478116e-07,
+          "worstPositionVertex": 1098,
+          "worstNormalVertex": 3200
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.802199136561373e-06,
+          "normalError": 1.5002146898094678e-06,
+          "worstPositionVertex": 1534,
+          "worstNormalVertex": 11568
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.905674405585236e-06,
+          "normalError": 1.4242891246495868e-06,
+          "worstPositionVertex": 12027,
+          "worstNormalVertex": 2868
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.9964168586865175e-06,
+          "normalError": 2.781412605169002e-06,
+          "worstPositionVertex": 2195,
+          "worstNormalVertex": 7256
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.727054415932095e-06,
+          "normalError": 8.892136065861995e-07,
+          "worstPositionVertex": 12616,
+          "worstNormalVertex": 9864
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.7431170799474275e-06,
+          "normalError": 7.448438246995127e-07,
+          "worstPositionVertex": 10987,
+          "worstNormalVertex": 1492
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 6.032743896903989e-06,
+          "normalError": 1.372201971199672e-06,
+          "worstPositionVertex": 10099,
+          "worstNormalVertex": 10096
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.7874851674739625e-06,
+          "normalError": 1.339779305040182e-06,
+          "worstPositionVertex": 9778,
+          "worstNormalVertex": 2868
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 6.312466762005676e-06,
+          "normalError": 3.0163719484519945e-06,
+          "worstPositionVertex": 1443,
+          "worstNormalVertex": 11768
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.751790314466895e-06,
+          "normalError": 8.820681921809162e-07,
+          "worstPositionVertex": 7691,
+          "worstNormalVertex": 7528
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.800974397943705e-06,
+          "normalError": 8.965497587019994e-07,
+          "worstPositionVertex": 929,
+          "worstNormalVertex": 464
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.742575776169258e-06,
+          "normalError": 1.3960248914066684e-06,
+          "worstPositionVertex": 1805,
+          "worstNormalVertex": 468
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.7418797391854734e-06,
+          "normalError": 1.3693672584781226e-06,
+          "worstPositionVertex": 11249,
+          "worstNormalVertex": 7172
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.899354472951231e-06,
+          "normalError": 3.1622212880138004e-06,
+          "worstPositionVertex": 11219,
+          "worstNormalVertex": 9316
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.770930395130145e-06,
+          "normalError": 8.86086746890456e-07,
+          "worstPositionVertex": 7507,
+          "worstNormalVertex": 2188
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.791550571304306e-06,
+          "normalError": 7.685301875011699e-07,
+          "worstPositionVertex": 7582,
+          "worstNormalVertex": 4780
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.805431970021342e-06,
+          "normalError": 1.5184568408557172e-06,
+          "worstPositionVertex": 1571,
+          "worstNormalVertex": 11572
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.800974397943705e-06,
+          "normalError": 1.2417236957549846e-06,
+          "worstPositionVertex": 9490,
+          "worstNormalVertex": 7172
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 6.1724631624219975e-06,
+          "normalError": 3.05978573139673e-06,
+          "worstPositionVertex": 11514,
+          "worstNormalVertex": 11772
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.816952230791969e-06,
+          "normalError": 9.7143685895244e-07,
+          "worstPositionVertex": 7563,
+          "worstNormalVertex": 2184
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.725847536076272e-06,
+          "normalError": 8.285903200184014e-07,
+          "worstPositionVertex": 1538,
+          "worstNormalVertex": 3204
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.731971397481588e-06,
+          "normalError": 1.4861060365046609e-06,
+          "worstPositionVertex": 10000,
+          "worstNormalVertex": 464
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.733288335212345e-06,
+          "normalError": 1.2735917081142425e-06,
+          "worstPositionVertex": 10382,
+          "worstNormalVertex": 3848
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.786257314449118e-06,
+          "normalError": 3.1558112459552308e-06,
+          "worstPositionVertex": 7547,
+          "worstNormalVertex": 9316
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 0,
+          "positionErrorM": 6.198883056640625e-06,
+          "normalError": 2.0772560765365766e-06,
+          "worstPositionVertex": 6971,
+          "worstNormalVertex": 7560
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 4,
+          "positionErrorM": 6.198883056640625e-06,
+          "normalError": 2.1492826619270793e-06,
+          "worstPositionVertex": 6971,
+          "worstNormalVertex": 7560
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 4,
+          "positionErrorM": 1.0045460633174043e-05,
+          "normalError": 3.2897498452079948e-06,
+          "worstPositionVertex": 1022,
+          "worstNormalVertex": 4264
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "tree_red_maple_lod2_v1.glb",
+      "mesh": "tree_red_maple__lod2__bark",
+      "vertices": 1047,
+      "poses": 32,
+      "maxPositionErrorM": 5.805871802275619e-06,
+      "maxNormalError": 8.882142091289895e-07,
+      "maxDotOfRestTangentWithBentNormal": 0.9590140207847615,
+      "perPose": [
+        {
+          "level": "calm",
+          "t": 0,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 1.9669532775878906e-06,
+          "normalError": 2.149076029934877e-07,
+          "worstPositionVertex": 958,
+          "worstNormalVertex": 853
+        },
+        {
+          "level": "breeze",
+          "t": 0.3,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.81493008916366e-06,
+          "normalError": 2.988602387924728e-07,
+          "worstPositionVertex": 772,
+          "worstNormalVertex": 429
+        },
+        {
+          "level": "moderate",
+          "t": 1,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.815453890180683e-06,
+          "normalError": 3.371747880871523e-07,
+          "worstPositionVertex": 773,
+          "worstNormalVertex": 555
+        },
+        {
+          "level": "strong",
+          "t": 2.5,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.844384073399806e-06,
+          "normalError": 2.9839552036674004e-07,
+          "worstPositionVertex": 887,
+          "worstNormalVertex": 874
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.822140584440565e-06,
+          "normalError": 2.9839552036674004e-07,
+          "worstPositionVertex": 781,
+          "worstNormalVertex": 763
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.826321088243493e-06,
+          "normalError": 2.980232238769531e-07,
+          "worstPositionVertex": 775,
+          "worstNormalVertex": 685
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 2.8697408161826195e-06,
+          "normalError": 2.980232238769531e-07,
+          "worstPositionVertex": 611,
+          "worstNormalVertex": 927
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.816575819130588e-06,
+          "normalError": 2.6656007498500226e-07,
+          "worstPositionVertex": 777,
+          "worstNormalVertex": 927
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.818333511361008e-06,
+          "normalError": 3.209808353861871e-07,
+          "worstPositionVertex": 781,
+          "worstNormalVertex": 946
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.722666746472576e-06,
+          "normalError": 2.669762502188819e-07,
+          "worstPositionVertex": 780,
+          "worstNormalVertex": 780
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.818914989376038e-06,
+          "normalError": 3.1574994475270944e-07,
+          "worstPositionVertex": 354,
+          "worstNormalVertex": 697
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 2.1575317141697722e-06,
+          "normalError": 3.4240261593687705e-07,
+          "worstPositionVertex": 921,
+          "worstNormalVertex": 444
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.8157889578039414e-06,
+          "normalError": 2.981163415870451e-07,
+          "worstPositionVertex": 1033,
+          "worstNormalVertex": 588
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.8517700246342445e-06,
+          "normalError": 2.9200193199910854e-07,
+          "worstPositionVertex": 902,
+          "worstNormalVertex": 630
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.881173275971343e-06,
+          "normalError": 2.497889789080651e-07,
+          "worstPositionVertex": 738,
+          "worstNormalVertex": 723
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.844384073399806e-06,
+          "normalError": 3.0392524681048306e-07,
+          "worstPositionVertex": 995,
+          "worstNormalVertex": 615
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.819002203442119e-06,
+          "normalError": 2.980232238769531e-07,
+          "worstPositionVertex": 771,
+          "worstNormalVertex": 453
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.844384073399806e-06,
+          "normalError": 2.6656007498500226e-07,
+          "worstPositionVertex": 889,
+          "worstNormalVertex": 911
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.818206414823284e-06,
+          "normalError": 3.1336755819340186e-07,
+          "worstPositionVertex": 794,
+          "worstNormalVertex": 957
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.844384073399806e-06,
+          "normalError": 2.5211161845458495e-07,
+          "worstPositionVertex": 1031,
+          "worstNormalVertex": 769
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.8314406978177205e-06,
+          "normalError": 3.371747880871523e-07,
+          "worstPositionVertex": 778,
+          "worstNormalVertex": 691
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.819803389484726e-06,
+          "normalError": 2.980232238769531e-07,
+          "worstPositionVertex": 775,
+          "worstNormalVertex": 910
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.822140584440565e-06,
+          "normalError": 2.6656007498500226e-07,
+          "worstPositionVertex": 887,
+          "worstNormalVertex": 952
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.822140584440565e-06,
+          "normalError": 2.980232238769531e-07,
+          "worstPositionVertex": 888,
+          "worstNormalVertex": 943
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.826350103550613e-06,
+          "normalError": 2.5463115409962923e-07,
+          "worstPositionVertex": 794,
+          "worstNormalVertex": 777
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.831540303745136e-06,
+          "normalError": 2.9849433356953486e-07,
+          "worstPositionVertex": 771,
+          "worstNormalVertex": 690
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.821240016601284e-06,
+          "normalError": 3.11145380404906e-07,
+          "worstPositionVertex": 781,
+          "worstNormalVertex": 917
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.844384073399806e-06,
+          "normalError": 2.4405627480386493e-07,
+          "worstPositionVertex": 886,
+          "worstNormalVertex": 903
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 2.384185791015625e-06,
+          "normalError": 2.6656007498500226e-07,
+          "worstPositionVertex": 887,
+          "worstNormalVertex": 891
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.824492680111519e-06,
+          "normalError": 2.8115454709698567e-07,
+          "worstPositionVertex": 1032,
+          "worstNormalVertex": 927
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 4,
+          "positionErrorM": 5.72447070386783e-06,
+          "normalError": 2.6151431761360534e-07,
+          "worstPositionVertex": 780,
+          "worstNormalVertex": 1041
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 4,
+          "positionErrorM": 5.805871802275619e-06,
+          "normalError": 8.882142091289895e-07,
+          "worstPositionVertex": 781,
+          "worstNormalVertex": 436
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "tree_red_maple_lod2_v1.glb",
+      "mesh": "tree_red_maple__lod2__leaves",
+      "vertices": 3520,
+      "poses": 32,
+      "maxPositionErrorM": 7.80707088948867e-06,
+      "maxNormalError": 3.174332082737709e-06,
+      "maxDotOfRestTangentWithBentNormal": 0.998491800721349,
+      "perPose": [
+        {
+          "level": "calm",
+          "t": 0,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 3.823999150358544e-06,
+          "normalError": 3.5917671898585405e-07,
+          "worstPositionVertex": 1939,
+          "worstNormalVertex": 3376
+        },
+        {
+          "level": "breeze",
+          "t": 0.3,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 4.0249688663802466e-06,
+          "normalError": 4.2173182064547854e-07,
+          "worstPositionVertex": 230,
+          "worstNormalVertex": 2912
+        },
+        {
+          "level": "moderate",
+          "t": 1,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.805871802275619e-06,
+          "normalError": 4.324547010937766e-07,
+          "worstPositionVertex": 230,
+          "worstNormalVertex": 1512
+        },
+        {
+          "level": "strong",
+          "t": 2.5,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.844903312745696e-06,
+          "normalError": 8.663202437012573e-07,
+          "worstPositionVertex": 430,
+          "worstNormalVertex": 2756
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.766576110099708e-06,
+          "normalError": 8.199701602576736e-07,
+          "worstPositionVertex": 1869,
+          "worstNormalVertex": 2772
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.723617289514066e-06,
+          "normalError": 7.996802249550068e-07,
+          "worstPositionVertex": 3482,
+          "worstNormalVertex": 380
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.837909070954532e-06,
+          "normalError": 1.3572332306785225e-06,
+          "worstPositionVertex": 427,
+          "worstNormalVertex": 416
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.820539291254855e-06,
+          "normalError": 1.372201971199672e-06,
+          "worstPositionVertex": 2662,
+          "worstNormalVertex": 2008
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 7.770580524316913e-06,
+          "normalError": 2.8568289235837085e-06,
+          "worstPositionVertex": 3451,
+          "worstNormalVertex": 3280
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.738166116027231e-06,
+          "normalError": 8.301966355552744e-07,
+          "worstPositionVertex": 528,
+          "worstNormalVertex": 3292
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.728251350752813e-06,
+          "normalError": 7.337970883992391e-07,
+          "worstPositionVertex": 2030,
+          "worstNormalVertex": 2916
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.7220458984375e-06,
+          "normalError": 1.4404884008642407e-06,
+          "worstPositionVertex": 2059,
+          "worstNormalVertex": 2740
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.728251350752813e-06,
+          "normalError": 1.3555962342672536e-06,
+          "worstPositionVertex": 1989,
+          "worstNormalVertex": 492
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 7.703540049268489e-06,
+          "normalError": 3.112024660636571e-06,
+          "worstPositionVertex": 3387,
+          "worstNormalVertex": 2044
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.754241173814378e-06,
+          "normalError": 7.300048299977714e-07,
+          "worstPositionVertex": 1899,
+          "worstNormalVertex": 3132
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.728251350752813e-06,
+          "normalError": 6.935446095377348e-07,
+          "worstPositionVertex": 3483,
+          "worstNormalVertex": 1852
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.769347836340074e-06,
+          "normalError": 1.267562527545496e-06,
+          "worstPositionVertex": 1267,
+          "worstNormalVertex": 1852
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.723287527159597e-06,
+          "normalError": 1.3397793050401818e-06,
+          "worstPositionVertex": 467,
+          "worstNormalVertex": 488
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 7.80707088948867e-06,
+          "normalError": 3.158483815072005e-06,
+          "worstPositionVertex": 2043,
+          "worstNormalVertex": 2044
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.729801663739805e-06,
+          "normalError": 8.406371589227543e-07,
+          "worstPositionVertex": 579,
+          "worstNormalVertex": 2772
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.724839184373184e-06,
+          "normalError": 7.725644944200349e-07,
+          "worstPositionVertex": 616,
+          "worstNormalVertex": 2784
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.745668253722447e-06,
+          "normalError": 1.4032432278387013e-06,
+          "worstPositionVertex": 2042,
+          "worstNormalVertex": 2740
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.746827503773665e-06,
+          "normalError": 1.3854073642694305e-06,
+          "worstPositionVertex": 393,
+          "worstNormalVertex": 492
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 6.4196167077237414e-06,
+          "normalError": 3.174332082737709e-06,
+          "worstPositionVertex": 1827,
+          "worstNormalVertex": 2040
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.727320961528612e-06,
+          "normalError": 8.053522775692738e-07,
+          "worstPositionVertex": 470,
+          "worstNormalVertex": 2432
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.722356330874914e-06,
+          "normalError": 6.982907363092889e-07,
+          "worstPositionVertex": 618,
+          "worstNormalVertex": 1128
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 4.392471134410694e-06,
+          "normalError": 1.3848462920979698e-06,
+          "worstPositionVertex": 1854,
+          "worstNormalVertex": 420
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.753006225592448e-06,
+          "normalError": 1.3180580370125762e-06,
+          "worstPositionVertex": 467,
+          "worstNormalVertex": 2008
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 6.0984987863220925e-06,
+          "normalError": 2.9780335064116854e-06,
+          "worstPositionVertex": 1950,
+          "worstNormalVertex": 2040
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.831515697782045e-06,
+          "normalError": 2.2938110118977852e-06,
+          "worstPositionVertex": 3266,
+          "worstNormalVertex": 2768
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 4,
+          "positionErrorM": 5.786257314449118e-06,
+          "normalError": 2.2938110118977852e-06,
+          "worstPositionVertex": 3442,
+          "worstNormalVertex": 2768
+        },
+        {
+          "level": "storm",
+          "t": 2.1,
+          "dirDeg": 35,
+          "origin": [
+            7.5,
+            -4.5
+          ],
+          "contacts": 4,
+          "positionErrorM": 5.546115309931334e-06,
+          "normalError": 2.9096973624737195e-06,
+          "worstPositionVertex": 1214,
+          "worstNormalVertex": 1212
+        }
+      ],
+      "pass": true
+    },
+    {
+      "file": "tree_red_maple_lod3_v1.glb",
+      "mesh": "tree_red_maple__lod3__billboard",
+      "vertices": 8,
+      "poses": 29,
+      "maxPositionErrorM": 2.164775135422334e-06,
+      "maxNormalError": 1.884864366154897e-07,
+      "maxDotOfRestTangentWithBentNormal": null,
+      "perPose": [
+        {
+          "level": "calm",
+          "t": 0,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 0,
+          "normalError": 0,
+          "worstPositionVertex": -1,
+          "worstNormalVertex": -1
+        },
+        {
+          "level": "breeze",
+          "t": 0.3,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 1.9285214779177324e-06,
+          "normalError": 8.863102695314259e-08,
+          "worstPositionVertex": 3,
+          "worstNormalVertex": 6
+        },
+        {
+          "level": "moderate",
+          "t": 1,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 1.966049969490843e-06,
+          "normalError": 5.960873736104565e-08,
+          "worstPositionVertex": 6,
+          "worstNormalVertex": 6
+        },
+        {
+          "level": "strong",
+          "t": 2.5,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 1.966049969490843e-06,
+          "normalError": 8.429369702178807e-08,
+          "worstPositionVertex": 3,
+          "worstNormalVertex": 6
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 4.76837158203125e-07,
+          "normalError": 2.7939677238464355e-09,
+          "worstPositionVertex": 2,
+          "worstNormalVertex": 2
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 9.5367431640625e-07,
+          "normalError": 8.429369702178807e-08,
+          "worstPositionVertex": 2,
+          "worstNormalVertex": 6
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 2.132480599880018e-06,
+          "normalError": 1.6858739404357614e-07,
+          "worstPositionVertex": 2,
+          "worstNormalVertex": 6
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 1.966049969490843e-06,
+          "normalError": 1.6858739404357614e-07,
+          "worstPositionVertex": 3,
+          "worstNormalVertex": 6
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 0,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 9.5367431640625e-07,
+          "normalError": 1.884864366154897e-07,
+          "worstPositionVertex": 2,
+          "worstNormalVertex": 6
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 4.782901360304366e-07,
+          "normalError": 5.962692323206934e-08,
+          "worstPositionVertex": 3,
+          "worstNormalVertex": 6
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 5.623090941939713e-07,
+          "normalError": 1.3608229108332542e-07,
+          "worstPositionVertex": 3,
+          "worstNormalVertex": 6
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 2.164775135422334e-06,
+          "normalError": 1.2503417455214986e-07,
+          "worstPositionVertex": 2,
+          "worstNormalVertex": 2
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 1.9863309353964364e-06,
+          "normalError": 1.3627337102591327e-07,
+          "worstPositionVertex": 2,
+          "worstNormalVertex": 2
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 45,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 6.005463758524249e-07,
+          "normalError": 1.3743241686893043e-07,
+          "worstPositionVertex": 3,
+          "worstNormalVertex": 6
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 4.76837158203125e-07,
+          "normalError": 5.960464477539063e-08,
+          "worstPositionVertex": 6,
+          "worstNormalVertex": 2
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 9.5367431640625e-07,
+          "normalError": 8.429369702178807e-08,
+          "worstPositionVertex": 6,
+          "worstNormalVertex": 2
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 2.132480599880018e-06,
+          "normalError": 1.3328003749250113e-07,
+          "worstPositionVertex": 6,
+          "worstNormalVertex": 2
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 1.966049969490843e-06,
+          "normalError": 1.3328003749250113e-07,
+          "worstPositionVertex": 7,
+          "worstNormalVertex": 2
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 90,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 9.5367431640625e-07,
+          "normalError": 1.3328003749250113e-07,
+          "worstPositionVertex": 6,
+          "worstNormalVertex": 2
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 4.76837158203125e-07,
+          "normalError": 5.960464477539063e-08,
+          "worstPositionVertex": 2,
+          "worstNormalVertex": 6
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 9.5367431640625e-07,
+          "normalError": 8.429369702178807e-08,
+          "worstPositionVertex": 3,
+          "worstNormalVertex": 6
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 2.132480599880018e-06,
+          "normalError": 1.3328003749250113e-07,
+          "worstPositionVertex": 2,
+          "worstNormalVertex": 6
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 1.966049969490843e-06,
+          "normalError": 1.3328003749250113e-07,
+          "worstPositionVertex": 2,
+          "worstNormalVertex": 6
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 180,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 9.5367431640625e-07,
+          "normalError": 1.3328003749250113e-07,
+          "worstPositionVertex": 3,
+          "worstNormalVertex": 6
+        },
+        {
+          "level": "storm",
+          "t": 0,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 4.76837158203125e-07,
+          "normalError": 2.7939677238464355e-09,
+          "worstPositionVertex": 6,
+          "worstNormalVertex": 6
+        },
+        {
+          "level": "storm",
+          "t": 0.3,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 9.5367431640625e-07,
+          "normalError": 8.429369702178807e-08,
+          "worstPositionVertex": 7,
+          "worstNormalVertex": 2
+        },
+        {
+          "level": "storm",
+          "t": 1,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 2.132480599880018e-06,
+          "normalError": 1.6858739404357614e-07,
+          "worstPositionVertex": 6,
+          "worstNormalVertex": 2
+        },
+        {
+          "level": "storm",
+          "t": 2.5,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 1.966049969490843e-06,
+          "normalError": 1.6858739404357614e-07,
+          "worstPositionVertex": 6,
+          "worstNormalVertex": 2
+        },
+        {
+          "level": "storm",
+          "t": 7,
+          "dirDeg": 270,
+          "origin": [
+            0,
+            0
+          ],
+          "contacts": 0,
+          "positionErrorM": 9.5367431640625e-07,
+          "normalError": 1.884864366154897e-07,
+          "worstPositionVertex": 7,
+          "worstNormalVertex": 2
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "prototypeSha256": {
+    "tree_red_maple_lod1_v1.glb": "71b97da55aa67711b819b06ba2855eb9a429cfca69501c072d4b1b58db8aa5a5",
+    "tree_red_maple_lod2_v1.glb": "b6e6f0a6fd33d3d8d1399168dbbfc2851fe7003ecb6679405b719d8e21dc509b",
+    "tree_red_maple_lod3_v1.glb": "263c71708e200e8d758fbc1a2f278847930a1e3f0225ad557707604bf80f3860",
+    "tree_red_maple_v1.glb": "9e03f6953a769d9c1a7a140773112d321e43ad252eabbc2b541e32cca4a9f812"
+  }
+}

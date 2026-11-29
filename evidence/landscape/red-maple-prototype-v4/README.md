@@ -34,4 +34,6 @@ Run the browser regression from the repository root with Playwright and Chromium
 node tests/landscape_red_maple_wind_webgl_test.mjs
 ```
 
-This remains a prototype. Woody branch junctions still use intersecting shells. CPU/WebGL parity, target-device transitions, reviewer votes and owner approval remain open.
+The original SwiftShader path used an imprecise trigonometric approximation. The corrected shader passes the same parity limits on the four unchanged GLBs. The largest sampled differences were 0.01005 mm in position and 0.00000347 in normal-vector distance, including storm and contact poses. Run `node tests/landscape_red_maple_wind_parity_test.mjs` to repeat the comparison. [Corrected measurements](webgl-wind-parity-corrected.json)
+
+This remains a prototype. Woody branch junctions still use intersecting shells. Target-device transitions, reviewer votes and owner approval remain open.

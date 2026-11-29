@@ -83,19 +83,30 @@ export const WIND_GLSL = {
 attribute vec4 windA; attribute vec4 windB; attribute vec4 windC;
 uniform float uT; uniform vec4 uLevel; /* trunk_deg, branch_deg, leaf_deg, freq */ uniform float uGust; uniform vec2 uDir; uniform vec2 uOrigin; uniform float uHeight;
 uniform vec4 uContact[4]; /* x, z, r, push (plant-local) */
-vec3 mfRot(vec3 p, vec3 c, vec3 k, float a){ vec3 q=p-c; float co=cos(a), si=sin(a); return c + q*co + cross(k,q)*si + k*dot(k,q)*(1.0-co); }
-float mfGust(float t, float x, float z){ return 0.5+0.5*(0.55*sin(t*0.73+x*0.05)+0.3*sin(t*1.91+z*0.07+1.3)+0.15*sin(t*3.7+2.1)); }
+// Range reduction and a Taylor polynomial keep the shader's trigonometry accurate on software WebGL.
+float mfSin(float x) {
+  const float pi = 3.141592653589793;
+  const float tau = 6.283185307179586;
+  x -= tau * floor(x / tau + 0.5);
+  if (x > 0.5 * pi) x = pi - x;
+  else if (x < -0.5 * pi) x = -pi - x;
+  float x2 = x * x;
+  return x * (1.0 + x2 * (-1.0/6.0 + x2 * (1.0/120.0 + x2 * (-1.0/5040.0 + x2 * (1.0/362880.0 - x2/39916800.0)))));
+}
+float mfCos(float x) { return mfSin(x + 1.570796326794897); }
+vec3 mfRot(vec3 p, vec3 c, vec3 k, float a){ vec3 q=p-c; float co=mfCos(a), si=mfSin(a); return c + q*co + cross(k,q)*si + k*dot(k,q)*(1.0-co); }
+float mfGust(float t, float x, float z){ return 0.5+0.5*(0.55*mfSin(t*0.73+x*0.05)+0.3*mfSin(t*1.91+z*0.07+1.3)+0.15*mfSin(t*3.7+2.1)); }
 void mfWind(inout vec3 p, inout vec3 n){
   float D=0.0174533; vec3 ax=vec3(uDir.y,0.0,-uDir.x); float g=mfGust(uT,uOrigin.x,uOrigin.y); float gf=1.0-uGust+uGust*g;
   float stiff=windC.y, fr=1.0-stiff;
-  if(windB.w>=0.0 && uLevel.z>0.0){ float ph=windB.w*6.283; float a=uLevel.z*D*fr*sin(uT*(2.2+2.5*uLevel.w)+ph*3.0)*(0.5+0.5*gf);
-    vec3 k=normalize(vec3(ax.x+0.6*sin(ph),0.5*cos(ph),ax.z+0.6*cos(ph*1.7))); p=mfRot(p,windB.xyz,k,a); n=mfRot(n,vec3(0.0),k,a); }
-  if(windC.x>=1.0){ float ph=windA.w*6.283; float a=uLevel.y*D*fr*(0.55*gf+0.45*sin(uT*uLevel.w*2.1+ph))*(1.0+windC.w*0.6);
+  if(windB.w>=0.0 && uLevel.z>0.0){ float ph=windB.w*6.283; float a=uLevel.z*D*fr*mfSin(uT*(2.2+2.5*uLevel.w)+ph*3.0)*(0.5+0.5*gf);
+    vec3 k=normalize(vec3(ax.x+0.6*mfSin(ph),0.5*mfCos(ph),ax.z+0.6*mfCos(ph*1.7))); p=mfRot(p,windB.xyz,k,a); n=mfRot(n,vec3(0.0),k,a); }
+  if(windC.x>=1.0){ float ph=windA.w*6.283; float a=uLevel.y*D*fr*(0.55*gf+0.45*mfSin(uT*uLevel.w*2.1+ph))*(1.0+windC.w*0.6);
     vec2 t2=vec2(ax.x,ax.z)*a;
     for(int i=0;i<4;i++){ vec4 c=uContact[i]; if(c.z<=0.0) continue; vec2 dd=windA.xz-c.xy; float d=length(dd); if(d>c.z) continue;
       float f=(1.0-d/c.z)*c.w; float b=70.0*D*f*fr; vec2 u=d>1e-4?dd/d:vec2(1.0,0.0); t2+=vec2(u.y,-u.x)*b; }
     a=length(t2); if(a>1e-6){ vec3 k=vec3(t2.x/a,0.0,t2.y/a); p=mfRot(p,windA.xyz,k,a); n=mfRot(n,vec3(0.0),k,a); } }
-  float ta=uLevel.x*D*(0.65+0.35*sin(uT*uLevel.w*1.3))*gf;
+  float ta=uLevel.x*D*(0.65+0.35*mfSin(uT*uLevel.w*1.3))*gf;
   if(ta>0.0 && windC.z>0.0 && stiff<1.0001){ float ya=windC.z*uHeight; float phi=ta*windC.z*windC.z; float aa=ta/(uHeight*uHeight); float y3=ya*ya*ya;
     float sx=aa*y3/3.0-aa*aa*aa*y3*y3*ya/42.0; float sy=ya-aa*aa*y3*ya*ya/10.0+aa*aa*aa*aa*y3*y3*y3/216.0;
     vec3 q=mfRot(p,vec3(0.0,ya,0.0),ax,phi); p=vec3(q.x+uDir.x*sx, q.y-ya+sy, q.z+uDir.y*sx); n=mfRot(n,vec3(0.0),ax,phi); }
