@@ -497,34 +497,34 @@
    "title": "Cohen in layers (swap hair, clothes, shoes)",
    "date": "2026-11-28",
    "glb": "data/cohen_layers_v1.glb",
-   "sha256": "eba93758ed042e89d9d33f715114788ef2763361d735b99cf6c9e1e278a12567",
-   "wardrobe": "data/cohen_layers_v1.wardrobe.glb",
+   "sha256": "0ca2e7d68a032f2147f93b5ca21de7838a796ae5f699fccd29cd9cea7d37b8e3",
+   "closet": "closet/cohen_layers_v1.closet.json",
    "thumb": "img/cohen_layers_v1.jpg",
    "photos": [
     "img/cohen_layers_v1.jpg",
     "img/cohen_layers_v1_outfits.jpg"
    ],
-   "summary": "Cohen v6 rebuilt in layers so his hair, top, bottoms and shoes can be swapped or recoloured in the Workbench (Outfit panel). Each layer is its own part on the same 47-bone rig with the same 8 moves: body and head, hands, hair, top, bottoms, shoes. Underneath the clothes there is now a complete body (torso, arms, legs, feet, scalp under the hair), so nothing is hollow when a layer is swapped. Choices: hair (Cohen's hair, buzz cut, beanie), top (grey hoodie, T-shirt, long-sleeve top), bottoms (black shorts, long trousers), shoes (black sneakers, high-tops, boots); every layer takes any colour, and photo layers keep their folds when recoloured. The default outfit looks the same as v6.",
+   "summary": "Cohen with a closet: his body and hands are the base, and every hairstyle, top, bottom and pair of shoes is its own 3D model on the same 47-bone rig with the same 8 moves, picked in the Workbench Outfit panel (the 3D view stays pinned in sight while you choose, on a phone too). Closet: hair (Cohen's hair, buzz cut, beanie, baseball cap), tops (grey hoodie, T-shirt, long-sleeve top, tank top), bottoms (black shorts, shorts, long trousers), shoes (black sneakers, high-tops, boots); every item takes any colour, and photo items keep their folds when recoloured. Every opening (hems, cuffs, waist, collars, hat edges) is one clean line and every piece has thickness.",
    "source": "Shape: v4 (Hunyuan3D-2mv app build 20261128T043857Z-956b19 from owner photos, head remeshed, sleeves and sneakers rebuilt). Hands: cut from the MakeHuman base mesh (CC0, released September 2020 by Data Collection AB, Joel Palmius, Jonas Hauquier; makehumancommunity/makehuman data/3dobjs/base.obj), scaled to Cohen, fingers relaxed, subdivided and coloured in ModelForge. Texture: owner photos projected, colour-matched and blended. Rig and moves made in Blender. Owner photos, private. Layers: split from v6 by colour and position (ModelForge, CPU, $0); body under the clothes, scalp and the extra clothes built in ModelForge (Blender + distance-field shells) and skinned to the same rig. Scripts recon/characters/cohen_layers/.",
    "checks": [
     [
-     "233,779 triangles with the default outfit (character limit 300,000), 1.50 m tall; Perceptifx gate PASS (clean mesh, textures, no doubled parts)",
+     "281,280 triangles with the default outfit, 281,428 with the heaviest mix (character limit 300,000), 1.50 m tall; Perceptifx gate PASS",
      true
     ],
     [
-     "6 layers, each its own named part on the same 47-bone rig: body and head, hands, hair, top, bottoms, shoes",
+     "Closet: 14 items, each its own GLB on the same 47-bone rig (4 hair, 4 tops, 3 bottoms, 3 shoes), listed in closet/cohen_layers_v1.closet.json with one default per layer; items load when first picked",
      true
     ],
     [
-     "Wardrobe: 7 extra pieces (buzz cut, beanie, T-shirt, long-sleeve top, long trousers, boots, high-tops) in a separate file on the same rig; any layer takes any colour",
+     "Any item takes any colour, including the black photo shorts (Edgar 2026-11-29: shorts colour did not change)",
      true
     ],
     [
-     "Complete body under the clothes (torso, arms, legs, feet, scalp under the hair): no holes when a layer is swapped",
+     "Fixes after Edgar's close-ups (2026-11-29): hoodie hem and cuffs cut straight; trouser cuffs and waist one clean line with no pale spikes; black shorts get a clean waistband (no torn edge or skin gap under the hoodie); sneakers get a sock cuff and the high-top collar no longer shows inside-out; boots go over the trousers; cap, beanie and buzz cut rebuilt as clean domes (no torn brim, no tufts poking through); tank top has real armholes; shirts hang straight with no lump at the hips; the torn skin marks at the knees and ankles from the scan are blended out. Checked in close-ups front, back and side",
      true
     ],
     [
-     "Poke-through check (skin painted bright, 16 views): default outfit at rest 0 to 3 pixels per view; swapped outfits during the walk about 20 pixels per view of 250,000, at the collar and shoulder tops",
+     "Complete body under the clothes (torso, arms, legs, feet, scalp under the hair): no holes when an item is swapped",
      true
     ],
     [
@@ -536,11 +536,7 @@
      true
     ],
     [
-     "Fixes after Edgar's close-ups (2026-11-28): clean closed collars and sleeve ends, no back hole or shoulder shards, no ghost shell from hidden pieces, smooth hairline with no zig-zag seams, recoloured hair has no brown band or grey side patch, chin underside closed, neck and wrist joins blended; checked in close-ups front, back and side for each outfit",
-     true
-    ],
-    [
-     "Known limits: extra clothes are plain shapes (no folds or seams); face width, lips and chin colouring come from the v6 face (face threads own them); the jaw outline follows the scan; small specks can show at the collar and shoulders while moving",
+     "Known limits: modelled clothes are plain shapes (no folds or seams); the head, face and hair-to-neck join are still v6 and move to the new face when the face thread exports it; a faint line can show at the front of the knees",
      null
     ],
     [
