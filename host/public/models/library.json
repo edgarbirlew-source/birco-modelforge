@@ -4004,6 +4004,57 @@
    "category": "vehicles"
   },
   {
+   "id": "comet63_v3_4",
+   "title": "Mercury Comet two-door v3.4 review (year provisional)",
+   "date": "2026-11-29",
+   "glb": "data/comet63_v3_4.glb",
+   "sha256": "0ec73ae62f4eb4783c728b286cead2aaf5b2540716edc3b374d14f532fdb23b2",
+   "thumb": "img/comet63_v3_4.jpg",
+   "photos": [
+    "img/comet63_v3_4_views.jpg",
+    "img/comet63_v3_4_colours.jpg"
+   ],
+   "summary": "Review copy of Edgar's Mercury Comet two-door, built on v3.3 (Edgar 2026-11-29 19:40Z brief, his photos of the blue car as the source). Lower windshield and back-glass corners rebuilt: the hooked pillar-foot tubes are gone, each opening is cut along a smooth outline, the black gasket and chrome reveal run as one untwisted loop pulled onto the paint with a lip over the glass edge, and the pillar-to-cowl and pillar-to-quarter fold is eased without a ledge. Tail: fine-mesh segmented insert, crest badge and lock on the deck, rear bumper raised up under the lamp band with the plate below it, body/bumper break at 0.688 m. Nose: narrow ribbed chrome corner trims outside the headlights and ribbed bumper inserts. v3.3 stays the approved library model (comet63_v1); this one is separate. Navy by default; black, red, turquoise and white options. Not in the game.",
+   "source": "recon/comet/comet_g1.py (master --qbody=0.85, game copy --q=0.3 --qbody=0.55) then recon/comet/rear_seams_comet.py (spec tools/vehicles/rear_seams_specs/comet63_v1.json). Owner photos and video are private and not in the repo.",
+   "checks": [
+    [
+     "Outline against Edgar's 9 photos, per photo (pass 0.90): all 9 pass, worst 0.917 rear 3/4 right and front 3/4 right (evidence/comet_g1/photo_gates_v3_4.json)",
+     true
+    ],
+    [
+     "Sedan gates on the game copy: size, profile, outline, smooth, paint, overlap, orphan all PASS (evidence/comet_g1/gates_game_lod_v3_4.json)",
+     true
+    ],
+    [
+     "Triangles: master 194,424 (under 200k); game copy 98,140 (under 100k)",
+     true
+    ],
+    [
+     "Close-up self-check at all four lower glass corners, plus clay views: no hooked tips, toothed edges or tan wedge; one small dark gasket corner remains at the passenger front pillar",
+     true
+    ],
+    [
+     "Release review 2026-11-29 21:46Z (2 of 3 ready = release): Claude ready 7/10 (chrome reads flat white in pictures, rear bumper wraps heavy, deck script near the glass foot), Gemini fix first 5/10 (black blocks under the arches are the tyres in the flat front/rear views, same as v3.3; plate recess in the tail band), OpenAI ready 9/10. Loaded in the Workbench as a separate review model; v3.3 (comet63_v1) unchanged; not in the game",
+     true
+    ],
+    [
+     "Still differs: quarter-panel shoulder into the deck not reshaped, grille section count unchanged, plain centre tail section, track estimated",
+     null
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: not in the game; waits for Edgar's approval",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "use": "preview",
+   "category": "vehicles"
+  },
+  {
    "id": "gt3rs_v7",
    "title": "911 GT3 RS (992) v7",
    "date": "2026-11-29",
