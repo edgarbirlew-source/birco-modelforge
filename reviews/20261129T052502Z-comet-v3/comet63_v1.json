@@ -1,0 +1,88 @@
+{
+ "id": "comet63_v1",
+ "title": "Mercury Comet two-door v3 (year provisional)",
+ "at": "2026-11-29T05:25:53.196Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 7,
+   "looks_like": "A lowered dark-navy early-60s Mercury Comet two-door with quad headlamps, a fine-mesh grille, a flat rolled-off deck and a triple-lamp tail band, which closely matches the v3 brief, but the colour-option sheet shows the old model rather than v3.",
+   "problems": [
+    {
+     "part": "Colour variants (picture 3)",
+     "problem": "The colour sheet is comet63_v1_colours and shows the old body: front and rear door seams that read as four-door, and a pickup-like open rear deck. The black, red, turquoise and white options have not been shown on the v3 two-door body, so they cannot be signed off.",
+     "severity": "major"
+    },
+    {
+     "part": "Colour variants – white",
+     "problem": "On the v1 sheet the white option blows out almost completely. It loses panel definition, trim and the spear lettering. This needs checking on v3.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps",
+     "problem": "The quad lamps show chrome rings but no visible LED halo glow, so the halo-ring detail in the brief does not read.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front bumper / chrome",
+     "problem": "The front bumper and grille chrome are heavily overexposed in the front and three-quarter views. The bumper reads as a flat white band with little shape.",
+     "severity": "minor"
+    },
+    {
+     "part": "Year / metadata",
+     "problem": "The model year is still provisional. The 1963 S-22 vs 1964 grille and tail question is unresolved with Edgar, while the library id still says comet63.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The v3 body itself looks good. It is a clean two-door with one long door and a continuous rear quarter, a flat deck with no fins, the triple round tail lamps with chrome centre panels, the mesh grille, the spear with COMET letters, blue calipers, and wheels sitting properly in their arches. Before release, render the black, red, turquoise and white options on the v3 model, since the attached colour sheet is the old v1 body. Also consider toning down the chrome glare and making the headlamp halos visible."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "1964 Mercury Comet two-door custom sedan",
+   "problems": [
+    {
+     "part": "Doors and B-pillar",
+     "problem": "The two-door conversion is incomplete: rather than having a proper lengthened coupe door as requested ('one long door and one handle a side'), the model retains the short front door and forward B-pillar position of the four-door sedan, leaving an awkward seam and an overly long, disproportionate rea",
+     "severity": "major"
+    },
+    {
+     "part": "Rear fascia and bumper",
+     "problem": "There are duplicate license plates on the rear: one blank plate is set into the centre of the tail panel band, and a second full plate and mount is attached directly beneath it on the chrome bumper.",
+     "severity": "major"
+    },
+    {
+     "part": "Front license plate",
+     "problem": "The front license plate is mounted noticeably off-centre to the vehicle's left rather than centred on the front bumper.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tires",
+     "problem": "Viewed from the front and rear orthographics, the tires have completely flat treads and sharp 90-degree corners with no sidewall curvature or bevel, making them look like primitive rectangular blocks.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The conversion to a two-door was only partially executed—the artist deleted the rear handles but kept the short four-door front door and pillar placement instead of lengthening the door. There is also a duplicate rear license plate and an off-centre front plate that need fixing before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, lowered Mercury Comet two-door from the early 1960s, matching the intended design with custom touches and arcade flair.",
+   "problems": [],
+   "summary": "This model is cleanly built and matches the intended two-door Mercury Comet design, with all key features present: the long doors, correct grille and tail band, and custom wheels. Surfaces are smooth, no floating or intersecting parts are visible, and all wheels are properly placed. Colour options are clear and consistent. Ready for game integration."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "comet63_v3.jpg",
+  "comet63_v3_views.jpg",
+  "comet63_v1_colours.jpg"
+ ]
+}
