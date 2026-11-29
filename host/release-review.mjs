@@ -35,6 +35,18 @@ const clean = (o, by, model) => {
   const verdict = o?.verdict === 'ready' && !problems.some(p => p.severity === 'major') ? 'ready' : 'fix first';
   return { by, model, verdict, score, looks_like: String(o?.looks_like || '').slice(0, 300), problems, summary: String(o?.summary || '').slice(0, 800) };
 };
+const why = async (r, name) => { let m = ''; try { const j = await r.json(); m = j?.error?.message || j?.error?.code || j?.error?.status || ''; } catch {} return { by: name, error: ('HTTP ' + r.status + (m ? ': ' + String(m) : '')).replace(/\s+/g, ' ').slice(0, 200) }; };
+const pause = ms => new Promise(r => setTimeout(r, ms));
+let geminiPick = null;
+/* The configured Gemini model can be retired (HTTP 404): then use the newest Gemini pro/flash model the key can call. */
+async function geminiModels(base, key) {
+  const r = await fetch(`${base}/v1beta/models?pageSize=200`, { headers: { 'x-goog-api-key': key }, signal: AbortSignal.timeout(30_000) });
+  if (!r.ok) return [];
+  const ver = n => (n.match(/gemini-(\d+(?:\.\d+)?)/) || [0, '0'])[1] * 1;
+  return ((await r.json()).models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+    .map(m => String(m.name).replace(/^models\//, '')).filter(n => /^gemini-\d+(\.\d+)?-(pro|flash)(-latest)?$/.test(n))
+    .sort((a, b) => ver(b) - ver(a) || (/pro/.test(b) ? 1 : 0) - (/pro/.test(a) ? 1 : 0));
+}
 const jsonOf = t => { const m = String(t || '').match(/\{[\s\S]*\}/); return JSON.parse(m ? m[0] : t); };
 
 async function askClaude(user, pics) {
@@ -48,22 +60,32 @@ async function askClaude(user, pics) {
 }
 async function askGemini(user, pics) {
   const key = process.env.GEMINI_API_KEY; if (!key) return { by: 'Gemini', error: 'GEMINI_API_KEY is not set' };
-  const base = (process.env.MF_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, ''), model = process.env.MF_REVIEW_GEMINI_MODEL || process.env.MF_GEMINI_MODEL || 'gemini-2.5-flash';
-  const r = await fetch(`${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(170_000), headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+  const base = (process.env.MF_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, '');
+  const call = model => fetch(`${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(170_000), headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [...pics.map(p => ({ inline_data: { mime_type: p.mime, data: p.data } })),
       { text: user + '\n\nAnswer with one JSON object with the keys verdict ("ready" or "fix first"), score (1-10), looks_like, problems (list of {part, problem, severity "major"|"minor"}) and summary.' }] }],
       generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }) });
-  if (!r.ok) return { by: 'Gemini', error: 'HTTP ' + r.status };
+  let model = geminiPick || process.env.MF_REVIEW_GEMINI_MODEL || process.env.MF_GEMINI_MODEL || 'gemini-2.5-flash', r = await call(model);
+  if (r.status === 404 && !geminiPick) {
+    for (const m of (await geminiModels(base, key)).slice(0, 4)) { r = await call(m); if (r.status !== 404) { model = m; if (r.ok) geminiPick = m; break; } }
+  }
+  if (r.status === 429 || r.status === 503) { await pause(20_000); r = await call(model); }
+  if (!r.ok) return why(r, 'Gemini');
   const j = await r.json(), t = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
   return clean(jsonOf(t), 'Gemini', model);
 }
 async function askOpenAI(user, pics) {
   const key = process.env.OPENAI_API_KEY; if (!key) return { by: 'OpenAI', error: 'OPENAI_API_KEY is not set' };
   const base = (process.env.MF_OPENAI_BASE_URL || 'https://api.openai.com').replace(/\/$/, ''), model = process.env.MF_REVIEW_OPENAI_MODEL || process.env.MF_OPENAI_MODEL || 'gpt-4.1';
-  const r = await fetch(`${base}/v1/chat/completions`, { method: 'POST', signal: AbortSignal.timeout(170_000), headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
+  const call = () => fetch(`${base}/v1/chat/completions`, { method: 'POST', signal: AbortSignal.timeout(170_000), headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
     body: JSON.stringify({ model, temperature: 0.2, response_format: { type: 'json_schema', json_schema: { name: 'release_review', strict: true, schema: SCHEMA } },
       messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: [...pics.map(p => ({ type: 'image_url', image_url: { url: `data:${p.mime};base64,${p.data}` } })), { type: 'text', text: user }] }] }) });
-  if (!r.ok) return { by: 'OpenAI', error: 'HTTP ' + r.status };
+  let r = await call();
+  for (let i = 0; i < 2 && (r.status === 429 || r.status >= 500); i++) {
+    if (r.status === 429) { const e = await why(r.clone(), 'OpenAI'); if (/quota|billing/i.test(e.error)) return e; }
+    await pause(20_000 * (i + 1)); r = await call();
+  }
+  if (!r.ok) return why(r, 'OpenAI');
   const j = await r.json(); return clean(jsonOf(j.choices?.[0]?.message?.content), 'OpenAI', model);
 }
 export const ASK = { claude: askClaude, gemini: askGemini, openai: askOpenAI };
