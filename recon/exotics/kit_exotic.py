@@ -172,12 +172,16 @@ def x_rear():
                 strip_on(f, st, d, -0.016, 0.006, out, 'lamp_tail_bulb')
     for (x, z, R) in R_.get('round_lamps', []):
         for s in (1, -1): lamp_pocket(s * x, z, R, True, 'tail', out, lens_name='lamp_tail')
-    G_ = R_.get('grille')
-    if G_:
-        cg = [tuple(p) for p in G_['q']]
-        CUTTERS.append(quad_recess('tail_grille', 'tail_grille_surround', cg, REAR, d, G_.get('depth', 0.10), fd, out, nu=30, nv=10, lipw=0.006))
-        fg = quad_map(cg, REAR)
-        out.setdefault('tail_grille_bars', []).append(merge(*slats(fg, d, G_.get('bars', 7), 0.07, r=0.004, horiz=True, lo=0.1, hi=0.9)))
+    for G_ in ([R_['grille']] if R_.get('grille') else []) + R_.get('corner_vents', []):
+        for s in ((1, -1) if G_.get('mirror') else (1,)):
+            cg = [(s * p[0], p[1]) for p in G_['q']]
+            if s < 0: cg = [cg[1], cg[0], cg[3], cg[2]]
+            CUTTERS.append(quad_recess('tail_grille', 'tail_grille_surround', cg, REAR, d, G_.get('depth', 0.10), fd, out, nu=30, nv=10, lipw=0.006))
+            fg = quad_map(cg, REAR)
+            if G_.get('bars', 7):
+                out.setdefault('tail_grille_bars', []).append(merge(*slats(fg, d, G_.get('bars', 7), 0.07, r=0.004, horiz=True, lo=0.1, hi=0.9)))
+            if G_.get('vbars'):
+                out.setdefault('tail_grille_bars', []).append(merge(*slats(fg, d, G_['vbars'], 0.07, r=0.004, horiz=False, lo=0.08, hi=0.92)))
     ex = []; yT = S['tail']
     for E in R_.get('exhausts', []):
         x, z, r = E['x'], E['z'], E['r']
@@ -194,11 +198,12 @@ def x_rear():
     if ex: out['exhaust'] = [merge(*ex)]
     D_ = R_.get('diffuser')
     if D_:
-        Dw = D_['w'] * 0.82                                # a modest diffuser: inside the tail, short fins (Edgar: too big)
+        Dw = D_['w'] * (1.0 if D_.get('big') else 0.82)   # a modest diffuser unless the car has a race one (STO)
+        fh = D_.get('fin_h', 0.07); fl = D_.get('fin_l', 0.22)
         fins = [rbox((0, yT + 0.24, D_.get('z', 0.13)), (Dw, 0.30, 0.014), 0.005, 2)]          # tucked under the tail, nothing behind it
         for x in np.linspace(-Dw / 2 + 0.12, Dw / 2 - 0.12, D_.get('fins', 6)):
             if abs(x) < D_.get('gap', 0.25): continue
-            fins.append(rbox((x, yT + 0.22, D_.get('z', 0.13) + 0.035), (0.010, 0.22, 0.07), 0.003, 2))
+            fins.append(rbox((x, yT + 0.24 - fl / 2 + 0.11, D_.get('z', 0.13) + fh / 2), (0.010, fl, fh), 0.003, 2))
         out['diffuser'] = [merge(*fins)]
     LV = R_.get('louvres')
     if LV:

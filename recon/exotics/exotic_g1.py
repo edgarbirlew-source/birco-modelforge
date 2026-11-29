@@ -147,6 +147,17 @@ def low(y, t):
     u = np.abs(x) / w
     fb = max(0.0, float(FB(y)))
     zs = zs + np.where(s >= 0, fb * np.exp(-((u - float(UC(y))) / 0.24) ** 2) * np.abs(s) ** 0.55, 0.0)
+    SR = S.get('side_recess')
+    if SR:                                         # Huracan side: lower door and quarter set in behind a crisp diagonal from the
+        fy, fz = np.array(SR['front'])[:, 0], np.array(SR['front'])[:, 1]       # front arch, under a haunch line running back
+        ty, tz = np.array(SR['top'])[:, 0], np.array(SR['top'])[:, 1]           # to the tail lamp (Edgar's red lines, pass 1)
+        o = np.argsort(fz); yl = np.interp(zs, fz[o], fy[o])
+        o = np.argsort(ty); zl = np.interp(y, ty[o], tz[o])
+        sm = lambda v: np.clip(v, 0, 1) ** 2 * (3 - 2 * np.clip(v, 0, 1))
+        wv = SR.get('w', 0.012)
+        D = SR['d'] * sm((yl - y) / wv) * sm((zl - zs) / wv) * float(sm(np.array((y - SR['y_end']) / 0.30)))
+        D = D * sm((np.abs(x) / w - 0.55) / 0.25)                     # only on the side wall
+        x = x - np.sign(x) * D
     return x, zs
 
 
@@ -862,7 +873,7 @@ def arch_cut(o):
         for s_ in (-1, 1):
             bpy.ops.mesh.primitive_cylinder_add(vertices=S.get('arch_sides', 96), radius=r, depth=0.62, location=(s_ * (x + 0.09), y, z + 0.015), rotation=(0, math.pi / 2, 0))
             if S.get('arch_sides', 96) == 6:          # flat-topped hexagon arch: spin the cutter 30 deg about its own axis first
-                c_ = bpy.context.active_object; c_.rotation_mode = 'ZYX'; c_.rotation_euler = (0, math.pi / 2, math.pi / 6)
+                c_ = bpy.context.active_object; c_.rotation_mode = 'ZYX'; c_.rotation_euler = (0, math.pi / 2, S.get('arch_spin', math.pi / 6))
                 bpy.ops.object.transform_apply(location=False, rotation=True, scale=False); c_.scale = (1, S.get('arch_sy', 1.0), 1)
             c = bpy.context.active_object; c.data.materials.append(G.MATS['wheel_well_satin'])
             m = o.modifiers.new('arch', 'BOOLEAN'); m.operation = 'DIFFERENCE'; m.solver = 'EXACT'; m.object = c; m.material_mode = 'TRANSFER'

@@ -393,7 +393,7 @@ def sto():
     S = axle(4.549, 1.030, 2.620, 1.668, 1.620, tf, tr)        # nose +2.2745 / tail -2.2745; axles +1.2445 / -1.3755
     S.update(
         name='lamborghini_huracan_sto', label='Lamborghini Huracan STO',
-        rim_d=20.5 * IN, arch_front=0.395, arch_rear=0.41, arch_sides=6, arch_sy=1.0,   # Lamborghini hexagonal arches
+        rim_d=20.5 * IN, arch_front=0.395, arch_rear=0.41, arch_sides=6, arch_sy=1.10, arch_spin=0.0,   # Lamborghini hexagonal arches
         ZT=[(2.27, 0.36), (2.21, 0.44), (2.16, 0.476), (2.06, 0.538), (1.96, 0.595), (1.86, 0.646), (1.76, 0.693), (1.66, 0.735),
             (1.56, 0.768), (1.46, 0.792), (1.30, 0.822), (1.12, 0.850), (0.95, 0.872), (0.50, 0.882), (0.0, 0.892), (-0.50, 0.903),
             (-1.00, 0.914), (-1.50, 0.925), (-1.80, 0.932), (-2.10, 0.935), (-2.22, 0.92), (-2.26, 0.86), (-2.275, 0.78)],
@@ -417,7 +417,7 @@ def sto():
         interior=dict(y_seat=-0.35, y_dash=0.56, z_dash=0.78, hw=0.78, y_front=0.76, y_rear=-0.80, x_seat=0.36),
         front=dict(
             # Y headlamp: slim lamp swept up and back along the cofango edge, with the Y daytime-running strip
-            lamps=[dict(q=[(0.40, 0.585), (0.88, 0.615), (0.93, 0.690), (0.50, 0.650)], depth=0.05, nu=20, nv=6,
+            lamps=[dict(q=[(0.40, 0.500), (0.86, 0.555), (0.90, 0.625), (0.46, 0.585)], depth=0.05, nu=20, nv=6,
                         strips=[[(0.05, 0.30), (0.50, 0.40), (0.95, 0.70)], [(0.50, 0.40), (0.62, 0.85)]],
                         projectors=[(0.70, 0.50, 0.026), (0.84, 0.55, 0.022)])],
             # big corner intakes (brake cooling) and the wide centre radiator mouth of the cofango
@@ -431,12 +431,19 @@ def sto():
                           dict(q=[(-0.98, 0.90), (-1.36, 0.915), (-1.34, 0.95), (-1.02, 0.935)], depth=0.04, min_dot=0.05)],  # rear-fender NACA duct
                   skirt=True),
         rear=dict(
-            lamps=[dict(q=[(0.48, 0.770), (0.90, 0.760), (0.90, 0.820), (0.46, 0.810)], depth=0.032, nu=16, nv=5,
-                        strips=[[(0.05, 0.5), (0.55, 0.5), (0.95, 0.85)], [(0.55, 0.5), (0.95, 0.15)]])],          # Y tail lamp
-            grille=dict(q=[(0.86, 0.36), (-0.86, 0.36), (-0.82, 0.72), (0.82, 0.72)], depth=0.11, bars=6),
-            exhausts=[dict(x=0.13, z=0.66, r=0.055, dy=0.10)],               # two big pipes high in the centre of the rear grille
-            diffuser=dict(w=1.70, fins=7, gap=0.22),
+            # thin hexagonal Y tail lamps right under the deck lip
+            lamps=[dict(q=[(0.38, 0.800), (0.86, 0.792), (0.88, 0.858), (0.42, 0.874)], depth=0.032, nu=18, nv=5,
+                        strips=[[(0.04, 0.5), (0.55, 0.5), (0.96, 0.85)], [(0.55, 0.5), (0.96, 0.15)]])],
+            # race-car tail: one big black mesh across the back, wheel-house exits at the corners, high centre exhausts
+            grille=dict(q=[(0.80, 0.34), (-0.80, 0.34), (-0.70, 0.76), (0.70, 0.76)], depth=0.11, bars=7, vbars=14),
+            corner_vents=[dict(q=[(0.92, 0.24), (0.82, 0.24), (0.81, 0.52), (0.92, 0.56)], depth=0.09, bars=4, mirror=True)],
+            exhausts=[dict(x=0.12, z=0.66, r=0.058, dy=0.10)],
+            diffuser=dict(w=1.70, fins=8, gap=0.15, big=True, fin_h=0.16, fin_l=0.40),
             deck_vents=[dict(q=[(0.18, -1.30), (0.62, -1.30), (0.60, -1.92), (0.20, -1.92)], depth=0.035, slats=8)]),
+        ducktail=dict(y0=-2.12, y1=-2.27, hx=0.86, h=0.03),
+        side_recess=dict(front=[(0.30, 0.14), (0.98, 0.70)],
+                         top=[(-2.20, 0.80), (-1.40, 0.84), (-0.95, 0.84), (-0.55, 0.80), (0.0, 0.78), (0.6, 0.76), (1.0, 0.74)],
+                         d=0.045, w=0.010, y_end=-1.60),
         roof_scoop=dict(y0=-0.10, y1=-0.72, w=0.30, h=0.070),                 # snorkel ducting air down onto the engine
         fin=dict(y0=-0.72, y1=-2.00, h=0.075, t=0.010),                       # shark fin along the engine cover to the wing
         wing=dict(kind='posts', y=-2.02, z=1.17, chord=0.30, span=1.78, aoa=0.14, post_x=0.30, mat='paint_body', th=0.040),
@@ -451,13 +458,94 @@ def sto():
     return S
 
 
+# ------------------------------------------------------------------ CCC Supercar to the GDF 02_supercar sheet (Edgar 2026-11-29 03:35Z)
+# Shape traced from the game design file's six-view sheet (Drive: Cross Country Chaos > Realistic Vehicle References > 02_supercar,
+# 03_left / 05_top / 01_front / 02_rear PNGs, copies in /mnt/project-files/supercar_sto/gdf/). Side view 9.38 mm/px (length 4.549 m,
+# Huracan-class size), height scaled to 1.22 m; plan view scaled to 1.945 m wide. No badges (the sheet's bonnet emblem is left off).
+GDF_BLUE = (22, 52, 200)
+def _gdf_side():
+    k, kz = 4.549 / 485.0, 1.22 / 132.0
+    px = [(8, 125), (16, 119), (24, 114), (32, 109), (40, 105), (48, 102), (56, 99), (64, 95), (72, 92), (80, 89), (88, 86), (96, 85),
+          (104, 84), (112, 83), (120, 82), (128, 79), (136, 75), (144, 71), (152, 68), (160, 65), (168, 62), (176, 59), (184, 57),
+          (192, 54), (200, 51), (208, 48), (216, 46), (224, 46), (232, 45), (240, 44), (256, 44), (272, 44), (280, 45), (288, 46),
+          (304, 47), (320, 47), (328, 48), (336, 50), (344, 51), (352, 53), (360, 55), (368, 57), (376, 58), (384, 60), (392, 63),
+          (400, 65), (408, 67), (416, 68), (424, 69)]
+    return [(round(2.2745 - (x - 5) * k, 3), round((176 - r) * kz, 3)) for x, r in px]
+
+
+def gdf_supercar():
+    S = sto()
+    tf, tr = tyre(255, 35, 22), tyre(325, 30, 22)              # the sheet's big wheels (sheet tyres ~0.8 m tall): design estimate
+    S.update(axle(4.549, 0.938, 2.777, 1.668, 1.620, tf, tr))  # wheel centres where the sheet has them (x 105 and 401 px)
+    side = _gdf_side()
+    Y_WS, Y_BL = 1.13, -1.655
+    belt = lambda y: 0.875 + (Y_WS - y) * (0.975 - 0.875) / (Y_WS - Y_BL)
+    hood = lambda y, z: z - 0.065 * min(1.0, max(0.0, (y - Y_WS) / 0.25)) * min(1.0, max(0.0, (2.20 - y) / 0.25))   # hood centre sits between the fender crowns
+    ZT = [(2.2745, 0.30)] + [(y, round(hood(y, z), 3)) for y, z in side if y >= Y_WS] + [(Y_WS, belt(Y_WS))]
+    ZT += [(y, round(belt(y), 3)) for y in (0.6, 0.0, -0.6, -1.2)] + [(Y_BL, 0.975), (-1.90, 0.975), (-2.12, 0.962), (-2.22, 0.93),
+                                                                          (-2.255, 0.88), (-2.2745, 0.80)]
+    HC = [(Y_WS + 0.30, 0.0), (Y_WS, 0.0)] + [(y, round(max(0.0, z - belt(y)), 3)) for y, z in side if Y_BL < y < Y_WS]
+    HC += [(Y_BL, 0.0), (-2.4, 0.0)]
+    S.update(
+        name='ccc_supercar_gdf', label='CCC Supercar (GDF sheet design)',
+        rim_d=22.5 * 0.0254, arch_front=0.40, arch_rear=0.42, arch_sides=6, arch_sy=1.10, arch_spin=0.0,
+        ZT=ZT, HC=HC, roof_full=round(max(h for _, h in HC), 3),
+        ZB=[(2.2745, 0.26), (2.22, 0.16), (2.12, 0.125), (1.90, 0.116), (0.0, 0.116), (-1.85, 0.12), (-2.05, 0.17), (-2.20, 0.26),
+            (-2.2745, 0.34)],
+        HW=[(2.2745, 0.20), (2.253, 0.338), (2.168, 0.515), (2.083, 0.671), (1.998, 0.764), (1.913, 0.827), (1.828, 0.879),
+            (1.743, 0.910), (1.658, 0.952), (1.573, 0.962), (1.403, 0.9725), (1.063, 0.952), (0.893, 0.925), (0.467, 0.920),
+            (-0.043, 0.920), (-0.553, 0.910), (-0.723, 0.905), (-0.893, 0.925), (-1.063, 0.952), (-1.233, 0.9725), (-1.573, 0.9725),
+            (-1.743, 0.952), (-1.913, 0.915), (-2.083, 0.905), (-2.2745, 0.86)],
+        FB=[(2.2745, 0.0), (2.15, 0.050), (1.95, 0.080), (1.60, 0.085), (1.30, 0.070), (1.10, 0.030), (0.95, 0.0), (-0.70, 0.0), (-1.00, 0.020),
+            (-1.40, 0.030), (-1.80, 0.020), (-2.10, 0.010), (-2.2745, 0.0)],
+        gh_inset=0.27, tumble=0.62, UC=[(2.4, 0.52), (1.2, 0.60), (0.6, 0.80), (-2.4, 0.84)],
+        door=(0.92, -0.36), side_glass_rear=-0.66, rear_glass=(-0.80, -0.95, 0.30),
+        paint=GDF_BLUE, metal=0.45,
+        interior=dict(y_seat=-0.25, y_dash=0.70, z_dash=0.80, hw=0.78, y_front=0.88, y_rear=-0.70, x_seat=0.36),
+        front=dict(
+            # boomerang headlamp: thin white DRL from the outer top corner sweeping down and in (sheet 01_front)
+            lamps=[dict(q=[(0.56, 0.45), (0.86, 0.58), (0.89, 0.67), (0.60, 0.53)], depth=0.05, nu=20, nv=6,
+                        strips=[[(0.03, 0.25), (0.97, 0.35)], [(0.97, 0.35), (0.92, 0.95)]],
+                        projectors=[(0.55, 0.62, 0.024), (0.75, 0.66, 0.022)])],
+            # big black mesh side intakes under the lamps and the centre mouth with the splitter blades
+            intakes=[dict(q=[(0.30, 0.14), (0.92, 0.14), (0.92, 0.46), (0.40, 0.34)], depth=0.12, slats=4, diag=0.10, name='grille_side')],
+            centre=[dict(q=[(-0.28, 0.11), (0.28, 0.11), (0.26, 0.26), (-0.26, 0.26)], depth=0.11, hbars=0, vbars=5)],
+            # two bonnet outlets near the nose (sheet 01_front / 05_top) and fender-top vents over the front wheels
+            hood_vents=[dict(q=[(0.30, 1.98), (0.52, 1.94), (0.50, 1.78), (0.32, 1.82)], depth=0.05, slats=3),
+                        dict(q=[(0.64, 1.62), (0.84, 1.60), (0.82, 1.30), (0.66, 1.30)], depth=0.035, slats=5)],
+            splitter=dict(w=1.84, z=0.13, zb=0.10)),
+        side=dict(scoops=[dict(q=[(-0.38, 0.44), (-0.56, 0.44), (-0.80, 0.82), (-0.64, 0.84)], depth=0.14, fins=0)], skirt=True),
+        rear=dict(
+            # thin red boomerang tail lamps, black mesh band under them, two big round pipes, finned race diffuser (sheet 02_rear)
+            lamps=[dict(q=[(0.36, 0.765), (0.86, 0.745), (0.89, 0.835), (0.42, 0.825)], depth=0.035, nu=18, nv=6,
+                        strips=[[(0.04, 0.4), (0.60, 0.5), (0.96, 0.85)]])],
+            grille=dict(q=[(0.84, 0.38), (-0.84, 0.38), (-0.84, 0.72), (0.84, 0.72)], depth=0.10, bars=5, vbars=18),
+            exhausts=[dict(x=0.36, z=0.50, r=0.062, dy=0.10)],
+            diffuser=dict(w=1.70, fins=8, gap=0.12, big=True, fin_h=0.18, fin_l=0.42),
+            louvres=dict(y0=-0.80, y1=-1.85, xin=0.30, hx=0.40, n=9, w=0.03)),
+        ducktail=dict(y0=-2.10, y1=-2.2745, hx=0.86, h=0.035),
+        side_recess=dict(front=[(0.38, 0.14), (1.06, 0.72)],
+                         top=[(-2.20, 0.82), (-1.40, 0.86), (-0.95, 0.86), (-0.56, 0.82), (0.0, 0.80), (0.6, 0.78), (1.1, 0.76)],
+                         d=0.045, w=0.010, y_end=-1.60),
+        wing=dict(kind='posts', y=-2.05, z=1.27, chord=0.40, span=1.66, aoa=0.10, post_x=0.30, mat='mech_carbon', th=0.045),
+        engine_lid=dict(y0=-0.78, y1=-1.98, hx=0.60),
+        wheel=dict(spokes=10, style='y', mat='wheel_black_satin', centre_lock=True, twist=0.02),
+        caliper=(30, 80, 230),
+        sources='SPECS.md#gdf_supercar',
+    )
+    for k_ in ('roof_scoop', 'fin', 'livery_gulf'): S.pop(k_, None)
+    S['rear'].pop('corner_vents', None)
+    S['rear'].pop('deck_vents', None)
+    return S
+
+
 # published length, width, height (m) used to size reference meshes (fitprof.py); sources in SPECS.md
 PUBLISHED = dict(c8=(4.630, 1.934, 1.234), f40=(4.358, 1.970, 1.124), f458=(4.527, 1.937, 1.213), cx75=(4.647, 2.020, 1.204),
                  gt90=(4.470, 1.963, 1.140), c2=(4.453, 1.768, 1.260), stratos0=(3.581, 1.727, 0.846),
-                 sto=(4.549, 1.945, 1.220))
+                 sto=(4.549, 1.945, 1.220), gdf_supercar=(4.549, 1.945, 1.220))
 
 
-CARS = dict(c8=c8, f40=f40, f458=f458, cx75=cx75, gt90=gt90, c2=c2, stratos0=stratos0, sto=sto)
+CARS = dict(c8=c8, f40=f40, f458=f458, cx75=cx75, gt90=gt90, c2=c2, stratos0=stratos0, sto=sto, gdf_supercar=gdf_supercar)
 
 
 def get(name):
