@@ -365,6 +365,24 @@ def smile_col(sm):
     c[:nA]*=(1-0.20*k*_FOLD-0.10*k*_LID)[:,None]
     c[:nA]=c[:nA]*(1+0.05*k*_AP)[:,None]+np.array([0.035,-0.005,-0.005])[None]*(k*_AP)[:,None]
     return c
+# Edgar 15:57Z "mouth too narrow corner to corner": mouth width / outer eye corners is 0.58 in his front photos and video
+# (photos 0,9,10,11,13 median 0.56-0.58, video median 0.586) vs 0.516 on the model. Widen the rest mouth: stretch the lips
+# laterally (linear to the corners, easing out past them), sliding every vertex along the face surface so nothing lifts off.
+MOUTH_WIDEN=float(__import__('os').environ.get('MOUTH_WIDEN','0.15'))
+if MOUTH_WIDEN:
+    import trimesh as _tm
+    _mc=(Vm[nS+61]+Vm[nS+291])/2; _xc=float(np.linalg.norm(Vm[nS+61]-Vm[nS+291])/2)
+    _hx=(Vm-_mc)@G['xa']; _hy=(Vm-_mc)@G['ya']; _ax=np.abs(_hx)
+    _prof=np.where(_ax<=_xc,_ax,_xc*np.exp(-((_ax-_xc)/0.012)**2))
+    _env=np.exp(-(_hy/0.016)**2)*((tag==0)|(tag==1))*((Vm-_mc)@G['fwd']>-0.03)
+    _dxw=MOUTH_WIDEN*np.sign(_hx)*_prof*_env
+    _Fh=F[(F<nA).all(1)]; _surf=_tm.Trimesh(Vm[:nA].copy(),_Fh,process=False)
+    _new=Vm+_dxw[:,None]*G['xa'][None]
+    _mv=np.where((np.abs(_dxw)>1e-5)&(np.arange(len(Vm))<nA))[0]
+    _cp,_,_=_tm.proximity.closest_point(_surf,_new[_mv])
+    _new[_mv]=_cp
+    _pv=np.where((np.abs(_dxw)>1e-5)&(tag==1))[0]; _new[_pv]-=(np.abs(_dxw[_pv])*0.5)[:,None]*G['fwd'][None]
+    Vm[:]=_new
 # Edgar 14:08Z "corners of his mouth still look too stiff": his corners travel 3-9x further than the morph rig moves them
 # (video, head pose removed: lateral std 1.8 mm vs 0.5, vertical 4 mm vs 0.5). Free corner handles, in mm, per side:
 # cornerOutA/B slide each corner out (and back round the teeth), cornerUpA/B lift it; the lips stretch between.
