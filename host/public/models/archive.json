@@ -1108,6 +1108,15 @@
    "glb": "/models/data/ccc_hot_dog_v2.glb"
   },
   {
+   "id": "ccc_hot_dog_v3",
+   "title": "Hot Dog Car v3",
+   "note": "ModelForge library build of 2026-11-28 (hot_dog_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4 on 2026-11-29 (rebuilt against the game reference sheet 09_wienermobile). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_hot_dog_v3.glb"
+  },
+  {
    "id": "ccc_stone_roller_v2",
    "title": "Stone Age Roller v2",
    "note": "ModelForge library build of 2026-11-27 (recon/novelty/stone_roller_g1.py)",

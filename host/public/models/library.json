@@ -1586,24 +1586,24 @@
   },
   {
    "id": "ccc_hot_dog",
-   "title": "Hot Dog Car v3",
+   "title": "Hot Dog Car v4",
    "date": "2026-11-28",
-   "glb": "data/ccc_hot_dog_v3.glb",
-   "sha256": "4be4b2987550ff6f859b9e2fbb28e54903c8e4f62eaf838b769a51ff5ce0c1a5",
-   "thumb": "img/ccc_hot_dog_v3.jpg",
+   "glb": "data/ccc_hot_dog_v4.glb",
+   "sha256": "69181dc462b22572de636bdf754695877fa6b69be22b2b3edb07f54ee1341951",
+   "thumb": "img/ccc_hot_dog_v4.jpg",
    "photos": [
-    "img/ccc_hot_dog_v3.jpg",
-    "img/ccc_hot_dog_v3_before_after.jpg"
+    "img/ccc_hot_dog_v4.jpg",
+    "img/ccc_hot_dog_v4_vs_sheet.jpg"
    ],
-   "summary": "Cross Country Chaos Hot Dog Car (game slot 64_hot_dog_car), v3 (2026-11-28), built against references for the 27 ft hot dog promo car (recon/novelty/SPECS.md). New: tall chrome side mirrors on arms at the windshield corners, chrome door handles on escutcheon plates as their own part, deeper turn lamps (4 cm, see-through lens over a reflector and bulb), sausage and ties shaded evenly. Kept from v2: golden bun body with toasted band and rolled lips, crisp waist with rub strip and chrome cap, glazed sausage with tied ends and mustard, see-through windshield and side windows with the cabin inside, round headlamps, tail lamps, wrap tube bumpers, plate, exhaust and hitch. Built 3 % narrower than the first v3 cut to match the game catalog width (2.23 m), so the game copy is this exact file. The paint shop colour slot is the same as v2. 6.49 m long, 2.24 m wide, 2.87 m tall; metres, Y up, nose -Z.",
+   "summary": "v4 (2026-11-29, built against the game's own reference sheet 09_wienermobile on the BIRCO Drive, Edgar's rule): yellow bun and orange sausage (v3 golden and red), no mustard squiggle, the windshield fills the sausage's front (v3 had a sausage tip and tie in front of a smaller windshield). The cab floor no longer pokes out under the sausage nose (release review). Still four wheels: the sheet shows twin rear axles, but the game drives four wheel nodes. Second photo: the sheet (top) against v4 (bottom). Logos stay off. Cross Country Chaos Hot Dog Car (game slot 64_hot_dog_car), v3 (2026-11-28), built against references for the 27 ft hot dog promo car (recon/novelty/SPECS.md). New: tall chrome side mirrors on arms at the windshield corners, chrome door handles on escutcheon plates as their own part, deeper turn lamps (4 cm, see-through lens over a reflector and bulb), sausage and ties shaded evenly. Kept from v2: golden bun body with toasted band and rolled lips, crisp waist with rub strip and chrome cap, glazed sausage with tied ends and mustard, see-through windshield and side windows with the cabin inside, round headlamps, tail lamps, wrap tube bumpers, plate, exhaust and hitch. Built 3 % narrower than the first v3 cut to match the game catalog width (2.23 m), so the game copy is this exact file. The paint shop colour slot is the same as v2. 6.49 m long, 2.24 m wide, 2.87 m tall; metres, Y up, nose -Z.",
    "source": "Procedural Blender build recon/novelty/hot_dog_g3.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the before/after photo is v2 (top) against v3 (bottom). v3 passes the vehicle self-review gates VG01-VG22 (engine/vehicle/self_review.py with recipes/vehicles/ccc_hot_dog.json); gates that cannot apply are listed in the recipe's not_applicable with the reason.",
    "checks": [
     [
-     "Size: 6.49 m long, 2.24 m wide, 2.87 m tall; v2 6.49 m long, 2.24 m wide, 2.87 m tall",
+     "Size: 6.49 m long, 2.24 m wide, 2.81 m tall; v4 is 6 cm lower with the mustard gone",
      true
     ],
     [
-     "Triangles: 87,410 (limit 100,000)",
+     "Triangles: 83,966 (limit 100,000)",
      true
     ],
     [
