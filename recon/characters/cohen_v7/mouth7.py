@@ -72,7 +72,7 @@ def arch(spec,front,k,edge_y,up=True):
     return np.concatenate(Ps),np.concatenate(Fs),np.concatenate(Cs_)
 front_up=stom-fwd*0.0058   # set back 1.6 mm (Edgar 00:21Z: teeth protrude)
 tu,fu,cu=arch(UP,front_up,26.0,-0.0010,True)
-tl,fl,cl=arch(LO,front_up-fwd*0.0022,30.0,0.0002,False)
+tl,fl,cl=arch(LO,front_up-fwd*0.0036,30.0,0.0002,False)
 # fix winding so normals face outward
 def outward(P,Fq):
     m=trimesh.Trimesh(P,Fq,process=False); trimesh.repair.fix_normals(m,multibody=True); return m.faces
