@@ -1,0 +1,66 @@
+{
+ "id": "ccc_trackgt",
+ "title": "Track Pony GT",
+ "at": "2026-11-29T02:11:33.378Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A white widebody pony-car track build with a tall rear wing, honeycomb grille, roll cage and bronze rims; it reads clearly as the intended Track Pony GT, but the front lamps and a few edges let it down.",
+   "problems": [
+    {
+     "part": "Headlamps",
+     "problem": "The brief calls for see-through LED lenses with polished bowls and dark projectors. In every view the headlamp is only a thin row of white dashes along the hood edge, plus a small amber marker. No lens, bowl or projector reads, so the car looks lampless from the front.",
+     "severity": "major"
+    },
+    {
+     "part": "Roof / cabin from above",
+     "problem": "In the top view, almost the whole roof area from the windshield header to the rear deck shows as one large dark rectangle. The roof skin either is missing or rendered see-through from above, or the rear glass spans far too much. In the rear 3/4 view the roof looks solid, so the top-down read does no",
+     "severity": "major"
+    },
+    {
+     "part": "Hood front edge / nose",
+     "problem": "The leading edge of the hood above the grille is serrated. Light and dark notches alternate along it (front view and hero shot), which looks like decimation teeth rather than a crisp edge.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front splitter corners",
+     "problem": "The dark splitter/canard ends stick out past the bumper outline as hooked shapes. This shows in the top view at both front corners and in the hero shot at the right corner, where they look loose rather than blended into the fascia.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front fender / door surface",
+     "problem": "In the close-up, the reflections on the fender above the louvres and across the door show soft blotchy shading. This is not the smooth reflection run the brief describes.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing",
+     "problem": "The uprights are very thin for the size of the wing. In side view the wing reads as a thin post with a flat plate, which looks flimsy for an arcade hero part.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape, wheels in their arches, rear end, grille and louvre bay look good, and the bronze rims now read well. However, the front headlamps still do not read as lamps at all, and the top-down view shows the roof as a dark see-through block. Fix those two issues, and ideally clean up the jagged hood edge and the splitter corners, before it replaces the current game file."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "Modern track-spec American muscle car (Mustang-inspired) with GT wing, roll cage, aggressive aero, and bronze five-spoke wheels",
+   "problems": [],
+   "summary": "The model is clean and well-constructed. Window framing, A/C pillars, and glass transitions are sharp and watertight. The body creases along the fenders, hood, and hips are smooth without surface pinching or faceting, and the aero components (splitter, side louvres, wing, and diffuser) are neatly integrated. Wheel fitment, ride height, and interior details are properly aligned and ready for release."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_trackgt_mf7.jpg",
+  "ccc_trackgt_mf7_views.jpg"
+ ]
+}

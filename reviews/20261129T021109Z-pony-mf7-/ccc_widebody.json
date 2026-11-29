@@ -1,0 +1,97 @@
+{
+ "id": "ccc_widebody",
+ "title": "Widebody Pony",
+ "at": "2026-11-29T02:11:52.582Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Reads clearly as a red modern widebody muscle/pony coupe with a hood scoop, hex grilles and flared arches, matching the intended Widebody Pony well apart from some rough detail at the front corners and tail.",
+   "problems": [
+    {
+     "part": "Front bumper lower corners / splitter ends",
+     "problem": "Dark splitter or canard blades stick out sideways past the bumper corners on both sides. They look like loose shards in the front three-quarter and front views, and show as jagged black notches at the nose corners in the top view.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear deck / ducktail end (side view)",
+     "problem": "A raised block or step sticks up at the very back of the deck, above the tail panel, so the rear silhouette looks chopped and boxy instead of a clean ducktail edge.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side skirts at front wheel",
+     "problem": "The black sill piece ends abruptly and sticks out just behind the front wheel (close-up view) rather than blending into the arch.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps",
+     "problem": "The LED headlamps read only as thin white slits with tiny teeth. The new lens, bowl and projector detail is barely visible at game distance, and the orange marker squares look like flat decals stuck on the bumper.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail lamps / rear panel",
+     "problem": "The rear is a flat black band with small lamp blocks only at the outer ends. It looks sparse and unfinished compared with the detailed front.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wheels / arches",
+     "problem": "The tyre sidewalls are very thin and there is a large gap between tyre and arch, especially at the front, so the car looks slightly high-riding for a widebody.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The body is now smooth and the paint and wheel colours read well. The window trim, pillars, louvre and hood scoop all look clean. The front bumper corners still have black splitter pieces poking out sideways, which looks like broken geometry and should be fixed before release. Tidying the ducktail step, the skirt ends and the plain tail panel would lift it further."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A modern widebody American muscle car / pony coupe with custom aero and flared arches.",
+   "problems": [
+    {
+     "part": "Rear taillights",
+     "problem": "Taillight cluster appears asymmetrical or incomplete; three vertical red bars are visible on the passenger side, while the driver's side is blank black panel.",
+     "severity": "major"
+    },
+    {
+     "part": "Front bumper / lower chin splitter",
+     "problem": "Severe mesh pinching, jagged edges, and crumpled topology along the lower bumper corners and front splitter.",
+     "severity": "major"
+    },
+    {
+     "part": "Side mirror mounts",
+     "problem": "Noticeable shading pinch and normal artifacts on the door sheet metal directly below the side mirror stalks.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlights",
+     "problem": "Headlights consist of crude, untextured white block bars floating in the cavity rather than defined lenses, reflectors, or housings.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hood scoop",
+     "problem": "The center hood scoop is a rudimentary rectangular block that lacks an opening, bevels, or clean integration into the hood surface.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front fender vent",
+     "problem": "Wavy surfaces and pinched reflections around the vertical louvre recess behind the front wheel arches.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has an aggressive widebody stance, but it is not ready for release due to missing taillight geometry on one side, messy crumpled topology on the lower front fascia, and noticeable normal pinching below the mirrors."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_widebody_mf7.jpg",
+  "ccc_widebody_mf7_views.jpg"
+ ]
+}
