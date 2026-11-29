@@ -1,0 +1,53 @@
+{
+ "schema": "birco-vehicle-recipe/1",
+ "id": "ccc_groovy_van",
+ "title": "Groovy Van",
+ "type": "van",
+ "builder": {
+  "cmd": "python3 recon/novelty/groovy_van_g3.py {out}",
+  "_note": "Procedural Blender build v3 (2026-11-28), recon/novelty; references recon/novelty/SPECS.md"
+ },
+ "spec": {
+  "_source": "car-game catalog size for this vehicle (v2 build measured), nose +y, up +z, metres",
+  "length": 5.098,
+  "width": 2.227,
+  "height": 2.274,
+  "wheel_centres": {
+   "wheel_front_l": [
+    -0.83,
+    1.38,
+    0.36
+   ],
+   "wheel_front_r": [
+    0.83,
+    1.38,
+    0.36
+   ],
+   "wheel_rear_l": [
+    -0.83,
+    -1.52,
+    0.36
+   ],
+   "wheel_rear_r": [
+    0.83,
+    -1.52,
+    0.36
+   ]
+  }
+ },
+ "library": {
+  "id": "ccc_groovy_van"
+ },
+ "history": [
+  {
+   "version": "v2",
+   "date": "2026-11-27",
+   "self_review": "NEEDS FIXES (first run on 2026-11-28 with the new type)"
+  },
+  {
+   "version": "v3",
+   "date": "2026-11-28",
+   "self_review": "READY"
+  }
+ ]
+}

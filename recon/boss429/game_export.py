@@ -4,9 +4,12 @@ Builds the two game files from a Boss 429 spec with the pony builder's game swit
 everything that carries the maker's name (the game's no-maker-names rule, car-game test/pony_cars.js):
   root node 'boss_429' -> 'bigblock_69', scene extras vehicle/car -> 'bigblock_69'.
 
-  python3 recon/boss429/game_export.py <spec.json> <out_dir>
+  python3 recon/boss429/game_export.py <spec.json> <out_dir> [--decals]
     -> <out_dir>/bigblock69.glb     LOD0  --q=1.0 --qbody=1.2 --game  (about 214k tris, under car-game's 220k cap with modelLo)
     -> <out_dir>/bigblock69_lo.glb  rivals --q=0.6 --qbody=0.75 --game (about 110k)
+
+The v7 "BOSS 429" fender lettering is a Ford word mark, so it is left off the game files unless --decals is given (the game's
+no-maker-names rule; with --decals the decal node is renamed fender_decal, the lettering itself stays).
 
 v6 (shipped 2026-11-28): spec = recon/boss429/v6/spec_boss429_v6.json. To swap in a later version (v7...), run this with that
 version's spec, copy both files over car-game assets/vehicles/bigblock69*.glb and bump modelDate on 74_bigblock_69 in
@@ -25,7 +28,8 @@ def rename(path):
     n = struct.unpack('<I', raw[12:16])[0]
     j = json.loads(raw[20:20 + n]); rest = raw[20 + n:]
     for nd in j.get('nodes', []):
-        if re.search('boss', nd.get('name', ''), re.I): nd['name'] = NEW
+        if re.search('decal', nd.get('name', ''), re.I): nd['name'] = 'fender_decal'
+        elif re.search('boss', nd.get('name', ''), re.I): nd['name'] = NEW
     sc = j['scenes'][j.get('scene', 0)]
     if sc.get('name') and re.search('boss', sc['name'], re.I): sc['name'] = NEW
     ex = sc.get('extras', {})
@@ -42,6 +46,9 @@ def rename(path):
 def main():
     spec, out = sys.argv[1], sys.argv[2]
     os.makedirs(out, exist_ok=True)
+    sp = json.load(open(spec))
+    if '--decals' not in sys.argv and sp.pop('decal_boss', None) is not None:
+        spec = os.path.join(out, 'game_spec.json'); json.dump(sp, open(spec, 'w'))
     for f, q in LODS.items():
         p = os.path.join(out, f)
         subprocess.run([sys.executable, BUILDER, p, '--car=boss429', *q, '--game', '--spec', spec], check=True,

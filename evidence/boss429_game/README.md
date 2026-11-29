@@ -30,3 +30,12 @@ test/muscle_v8.js pass. Screenshots: `pony_bigblock69_garage.png`, `pony_bigbloc
 ## Swapping in v7 later
 Run `game_export.py` with the v7 spec, copy both files over car-game `assets/vehicles/bigblock69*.glb`, and set a newer (past)
 `modelDate` on `74_bigblock_69` in car-game `src/vehicles.js`. Nothing else changes.
+
+## v7 swap (2026-11-28)
+Edgar: "Replace the 429 with v7 429." `game_export.py recon/boss429/v7/spec_boss429_v7.json OUT/`; car-game files swapped, modelDate
+bumped, v6 kept in car-game assets/vehicles/bigblock69/rollback/. Edgar chose to leave the "BOSS 429" fender lettering off the game
+copy (Ford word mark); `--decals` puts it back. v6 still rebuilds byte for byte with this script.
+- LOD0 216,256 tris, light 111,699. Gates vs the v7 master (v7/gates_*.json): outline 0.998/0.998/1.000, size, profile, paint, overlap,
+  orphan PASS. Smooth: LOD0 38 edges of 178k at 21-22 deg (just over the 20 deg limit) on the rear-quarter shoulder; light model 471
+  edges up to 32 deg there. The master passes; the game LODs draw that shoulder with fewer rows.
+- car-game test/pony_cars.js PASS (no maker names, 4 wheels, true scale, see-through glass, races).

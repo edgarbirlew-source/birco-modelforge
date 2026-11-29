@@ -63,7 +63,13 @@ async function poll() {
   }
   if (process.env.MF_QUEUE_ONLY) return; // the queue job only adds the build; the one-at-a-time build job collects it
   const { builds: list } = await (await app('/api/inbox/builds')).json();
-  const take = list.slice(-2); // oldest first, at most two builds per run
+  // oldest first, at most MF_TAKE (default 6) per run, built side by side; builds whose name has a word from MF_FIRST or the repo file
+  // .github/app-builds-first.txt (comma or line separated) jump the queue, so the owner's priority holds for scheduled runs too
+  let words = process.env.MF_FIRST || ''; try { if (!words) words = await readFile(new URL('../.github/app-builds-first.txt', import.meta.url), 'utf8'); } catch {}
+  const first = words.toLowerCase().split(/[,\n]/).map(w => w.trim()).filter(w => w && !w.startsWith('#'));
+  const hit = b => first.some(w => (b.name || '').toLowerCase().includes(w));
+  const order = list.slice().reverse(), n = Math.max(1, Math.min(8, +(process.env.MF_TAKE || 6)));
+  const take = [...order.filter(hit), ...order.filter(b => !hit(b))].slice(0, n);
   for (const b of take) {
     const d = join(WORK, b.id); await mkdir(d, { recursive: true });
     for (const p of b.photos) await writeFile(join(d, `photo_${p.n}.${p.ext}`), Buffer.from(await (await app(p.url)).arrayBuffer()));
@@ -185,6 +191,9 @@ async function split() {
     }
   }
   for (const b of todo) {
+    // Animals and people stay one skin so Rig it can bend them; the split found 94% one body on a Triceratops and took 23
+    // minutes of runner time per build, which held up the next builds in the queue. Only named via MF_SPLIT are split anyway.
+    if (['creature', 'character'].includes(b.kind) && !String(process.env.MF_SPLIT || '').split(',').includes(b.id)) { console.log(b.id, `not split (${b.kind}: kept as one skin for Rig it)`); continue; }
     const out = join(WORK, `parts_${b.id}.glb`), rep = join(WORK, `parts_${b.id}.json`), prev = join(WORK, `parts_${b.id}.jpg`);
     const spec = await specFor(`${b.name} ${b.instruction}`), kind = b.kind === 'vehicle' || /\b(car|truck|mustang|pickup|van|bus|sedan|coupe|jeep)\b/i.test(`${b.name} ${b.instruction}`) ? 'vehicle' : 'object';
     try {

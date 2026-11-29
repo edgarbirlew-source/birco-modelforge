@@ -3,6 +3,7 @@
  "models": [
   {
    "id": "recon_v7",
+   "game": "Used by the Recon Games 7-9 and 10-12 games.",
    "title": "Recon the Raccoon v7",
    "date": "2026-11-23",
    "glb": "data/recon_v7.glb",
@@ -496,7 +497,7 @@
    "title": "Cohen in layers (swap hair, clothes, shoes)",
    "date": "2026-11-28",
    "glb": "data/cohen_layers_v1.glb",
-   "sha256": "0189af4e5826f3eafc68d526bd3cd485bb05c932d8b725d92d24618af4228330",
+   "sha256": "eba93758ed042e89d9d33f715114788ef2763361d735b99cf6c9e1e278a12567",
    "wardrobe": "data/cohen_layers_v1.wardrobe.glb",
    "thumb": "img/cohen_layers_v1.jpg",
    "photos": [
@@ -507,7 +508,7 @@
    "source": "Shape: v4 (Hunyuan3D-2mv app build 20261128T043857Z-956b19 from owner photos, head remeshed, sleeves and sneakers rebuilt). Hands: cut from the MakeHuman base mesh (CC0, released September 2020 by Data Collection AB, Joel Palmius, Jonas Hauquier; makehumancommunity/makehuman data/3dobjs/base.obj), scaled to Cohen, fingers relaxed, subdivided and coloured in ModelForge. Texture: owner photos projected, colour-matched and blended. Rig and moves made in Blender. Owner photos, private. Layers: split from v6 by colour and position (ModelForge, CPU, $0); body under the clothes, scalp and the extra clothes built in ModelForge (Blender + distance-field shells) and skinned to the same rig. Scripts recon/characters/cohen_layers/.",
    "checks": [
     [
-     "229,164 triangles with the default outfit (character limit 300,000), 1.50 m tall; Perceptifx gate PASS (clean mesh, textures, no doubled parts)",
+     "233,779 triangles with the default outfit (character limit 300,000), 1.50 m tall; Perceptifx gate PASS (clean mesh, textures, no doubled parts)",
      true
     ],
     [
@@ -535,7 +536,11 @@
      true
     ],
     [
-     "Known limits: extra clothes are plain shapes (no folds or seams), T-shirt hem is boxy, small dark specks can show at the collar and shoulders while moving; the hoodie, shorts, sneakers and hair keep the photo look",
+     "Fixes after Edgar's close-ups (2026-11-28): clean closed collars and sleeve ends, no back hole or shoulder shards, no ghost shell from hidden pieces, smooth hairline with no zig-zag seams, recoloured hair has no brown band or grey side patch, chin underside closed, neck and wrist joins blended; checked in close-ups front, back and side for each outfit",
+     true
+    ],
+    [
+     "Known limits: extra clothes are plain shapes (no folds or seams); face width, lips and chin colouring come from the v6 face (face threads own them); the jaw outline follows the scan; small specks can show at the collar and shoulders while moving",
      null
     ],
     [
@@ -787,37 +792,37 @@
   },
   {
    "id": "ccc_supercar",
-   "title": "Supercar v17",
+   "title": "Supercar v19",
    "date": "2026-11-28",
-   "glb": "data/ccc_supercar_v17.glb",
-   "sha256": "373b6fce1dd863b6b40287decdd9dfc00f2de6f2100ab8801871fe11df7533c1",
-   "thumb": "img/ccc_supercar_v17.jpg",
+   "glb": "data/ccc_supercar_v19.glb",
+   "sha256": "64cf66fb0169026b92728838612c5cb37c43ffbff47c7ce01fc80d82102439fc",
+   "thumb": "img/ccc_supercar_v19.jpg",
    "photos": [
-    "img/ccc_supercar_v17.jpg",
-    "img/ccc_supercar_v17_views.jpg",
-    "img/ccc_supercar_v17_before_after.jpg"
+    "img/ccc_supercar_v19.jpg",
+    "img/ccc_supercar_v19_views.jpg",
+    "img/ccc_supercar_v19_before_after.jpg"
    ],
-   "summary": "The same supercar with its body skin rebuilt from 457 traced cross-sections of the original: doors, rear quarters, roof, engine cover, rear deck and hood are smoothed only along the car's own lines, so ripples are gone while creases stay. Full detail 1.57 million triangles; game copy 195k. Nose, tail panel and lamp, grille and vent edges are still the v16 surfaces (next step). Before/after in the photos.",
-   "source": "recon/supercar_clean/v17 (sect.py, field.py, proj19.py) on the v16 shell, then the v16 build (build16.py, BODY_DEC=1.0 viewer, 0.055 game). Evidence: evidence/supercar_v17.",
+   "summary": "The same supercar with the spots Edgar circled on v18 made smooth: the roof now runs as one surface to the rear glass (the groove and kick before the edge are gone) with a clean paint line at the edge, the dents on the rear fender tops and behind the side windows are gone, the scan marks on the haunch sides above the rear wheels are gone, the rear bumper corners end on one straight dark lower edge, and no blue slivers hang at the lower ends of the wheel arches. Full detail 1.51 million triangles; game copy 192k. Before/after close-ups in the photos.",
+   "source": "recon/supercar_clean/v19 (roof2.py, zsmooth.py, cuthook2.py) on the v18 skin, then the v18 build (BODY_DEC=1.0 viewer, 0.045 game). Evidence: evidence/supercar_v19.",
    "checks": [
     [
-     "Same car: outline vs the original game car 99.1% top, 98.2% side, 98.0% front",
+     "Same car: outline vs the original game car 98.4% top, 97.7% side, 97.9% front",
      true
     ],
     [
-     "Shape before finish: zebra-stripe before/after v16 vs v17 (in the photos)",
+     "Close-ups before/after v18 vs v19 at every spot Edgar circled on 2026-11-28 (in the photos)",
      true
     ],
     [
-     "Full detail: 1.57M triangles in the viewer (viewer-car limit 2M triangles / 40 MB)",
+     "Full detail: 1.51M triangles in the viewer (viewer-car limit 2M triangles / 40 MB)",
      true
     ],
     [
-     "Game copy under 200k triangles (195,319, data/ccc_supercar_v17_game.glb)",
+     "Game copy under 200k triangles (192,421, data/ccc_supercar_v19_game.glb)",
      true
     ],
     [
-     "Owner look review on v17",
+     "Owner look review on v19",
      null
     ],
     [
@@ -828,10 +833,11 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/ccc_supercar_v17_game.glb"
+   "game_glb": "data/ccc_supercar_v19_game.glb"
   },
   {
    "id": "ccc_hotrod",
+   "game": "In Cross Country Chaos as the '32 Hot Rod (car-game PR #293).",
    "title": "'32 Hot Rod",
    "date": "2026-11-26",
    "glb": "data/ccc_hotrod_v4.glb",
@@ -942,6 +948,7 @@
   },
   {
    "id": "ccc_atv",
+   "game": "In Cross Country Chaos as 54_baja_sxs (car-game PR #387).",
    "title": "Sport Side-by-Side",
    "date": "2026-11-27",
    "glb": "data/ccc_atv_v4.glb",
@@ -988,6 +995,7 @@
   },
   {
    "id": "ccc_school_bus",
+   "game": "In Cross Country Chaos as the School Bus with snow plow (car-game PR #380).",
    "title": "School Bus",
    "date": "2026-11-27",
    "glb": "data/ccc_school_bus_v3.glb",
@@ -1039,6 +1047,7 @@
   },
   {
    "id": "ccc_police",
+   "game": "In Cross Country Chaos as the Police Interceptor (car-game PRs #294 and #295).",
    "title": "Police Interceptor",
    "date": "2026-11-26",
    "glb": "data/ccc_police_v5.glb",
@@ -1152,6 +1161,7 @@
   },
   {
    "id": "ccc_mopar",
+   "game": "In Cross Country Chaos as the '70 Muscle Coupe (car-game PR #378).",
    "title": "'70 Muscle Coupe",
    "date": "2026-11-27",
    "glb": "data/ccc_mopar_v3.glb",
@@ -1308,25 +1318,201 @@
    "use": "viewer"
   },
   {
-   "id": "ccc_groovy_van",
-   "title": "Groovy Van",
-   "date": "2026-11-27",
-   "glb": "data/ccc_groovy_van_v2.glb",
-   "sha256": "8ac23d231c97a57cc1372477cac6ed4d61a285cb5a6e38d275c0128abc3a58cc",
-   "thumb": "img/ccc_groovy_van_v2.jpg",
+   "id": "ccc_widebody",
+   "title": "Widebody Pony",
+   "date": "2026-11-28",
+   "glb": "data/ccc_widebody_mf5.glb",
+   "sha256": "0268b1837662b3420ba3ba609a8f67b5bdbd188f186530976bb612922ffce1bd",
+   "thumb": "img/ccc_widebody_mf5.jpg",
    "photos": [
-    "img/ccc_groovy_van_v2.jpg",
-    "img/ccc_groovy_van_v2_views.jpg"
+    "img/ccc_widebody_mf5.jpg",
+    "img/ccc_widebody_mf5_views.jpg"
    ],
-   "summary": "Cross Country Chaos Groovy Van (game slot 61_groovy_van), v2 (2026-11-27): a clean ModelForge build of the van the game has now, same identity, size and colours. Crisp boxy sixties panel van: teal lower body, green upper body above a hard belt crease, orange side stripe and orange flowers, see-through windshield and cab windows with seats, dash and steering wheel inside, privacy glass in the rear, real door shut lines and a drip rail, round headlamps, slatted grille, chrome channel bumpers, black rub strip and arch flares, mirrors on arms, rear ladder and hinges, roof rack with a spare tyre, whitewall tyres with dish caps. The paint shop recolours paint_body (teal); the green, stripe and flowers are livery and keep their colours. 5.10 m long, 2.23 m wide, 2.27 m tall; metres, Y up, nose -Z.",
-   "source": "Procedural Blender build recon/novelty/groovy_van_g1.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the views photo is the game file (left) against this build (right).",
+   "summary": "Cross Country Chaos Widebody Pony (game slot 72_widebody_pony): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Second pass (2026-11-28, after Edgar: \"edges aren't crisp, window trim needs to be better aligned\"): the skin is now cut exactly on the window outlines and the black window trim is built from that same edge, so it sits on the glass line all the way round; finer body build with tighter edge blends and gentler decimation, so the shoulder, hood and fender edges are crisper and the fender reflections run smooth. Pillar fix (same evening, Edgar's screenshots): the windshield, side and rear glass are separate windows again with painted A and C pillars between them, so the corners no longer show the cabin through them. Not in the game yet: the game keeps its current file until Edgar approves.",
+   "source": "Sculpted-volume body engine recon/pony (signed field + marching cubes, from branch mf-pony/sculpted-body, MF-PONY1/2; docs/PONY_MF1.md), rebuilt with bash recon/pony/run.sh widebody; look reference Edgar's own photo (2026-11-21). No badges, no photo pixels.",
    "checks": [
     [
-     "Size: 5.10 m long, 2.23 m wide, 2.27 m tall; game file 5.10 x 2.24 x 2.25 m",
+     "Same shape as the game car: outline side/front/top 1.00 against car-game assets/vehicles/widebody.glb, wheel centres and size unchanged",
      true
     ],
     [
-     "Triangles: 87,854 (limit 100,000)",
+     "Triangles: about 99k (game budget 100k)",
+     true
+    ],
+    [
+     "Lamps: clear and red lenses are see-through with a polished bowl behind; head lamps have a dark projector",
+     true
+    ],
+    [
+     "Window trim follows the exact glass edge (skin cut along the window outline, trim tube built from the same loop)",
+     true
+    ],
+    [
+     "Separate windows with painted A and C pillars (4 glass outlines, none joined)",
+     true
+    ],
+    [
+     "Perceptifx: clean mesh (0.00% zero-area) and every body panel takes paint (black cladding and the GT's carbon doors are livery paint that keeps its colour; grille mesh, underbody and carbon aero are hardware)",
+     true
+    ],
+    [
+     "Overlap and orphan tests (recon/sedan/gates.py) still fail by the engine design: parts are set into the sculpted body and the body is split by material into touching regions, same as the game file today",
+     null
+    ],
+    [
+     "Game copy: the game keeps its current widebody.glb until Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_trackgt",
+   "title": "Track Pony GT",
+   "date": "2026-11-28",
+   "glb": "data/ccc_trackgt_mf5.glb",
+   "sha256": "d59b8a0dc373902fc4d0800be16a83abcaba2043ebf4b667bf0aea7a6887de53",
+   "thumb": "img/ccc_trackgt_mf5.jpg",
+   "photos": [
+    "img/ccc_trackgt_mf5.jpg",
+    "img/ccc_trackgt_mf5_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Track Pony GT (game slot 73_track_pony_gt): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Second pass (2026-11-28, after Edgar: \"edges aren't crisp, window trim needs to be better aligned\"): the skin is now cut exactly on the window outlines and the black window trim is built from that same edge, so it sits on the glass line all the way round; finer body build with tighter edge blends and gentler decimation, so the shoulder, hood and fender edges are crisper and the fender reflections run smooth. Pillar fix (same evening, Edgar's screenshots): the windshield, side and rear glass are separate windows again with painted A and C pillars between them, so the corners no longer show the cabin through them. Not in the game yet: the game keeps its current file until Edgar approves.",
+   "source": "Sculpted-volume body engine recon/pony (signed field + marching cubes, from branch mf-pony/sculpted-body, MF-PONY1/2; docs/PONY_MF1.md), rebuilt with bash recon/pony/run.sh trackgt; look reference Edgar's own photo (2026-11-21). No badges, no photo pixels.",
+   "checks": [
+    [
+     "Same shape as the game car: outline side/front/top 1.00 against car-game assets/vehicles/trackgt.glb, wheel centres and size unchanged",
+     true
+    ],
+    [
+     "Triangles: about 99k (game budget 100k)",
+     true
+    ],
+    [
+     "Lamps: clear and red lenses are see-through with a polished bowl behind; head lamps have a dark projector",
+     true
+    ],
+    [
+     "Window trim follows the exact glass edge (skin cut along the window outline, trim tube built from the same loop)",
+     true
+    ],
+    [
+     "Separate windows with painted A and C pillars (4 glass outlines, none joined)",
+     true
+    ],
+    [
+     "Perceptifx: clean mesh (0.00% zero-area) and every body panel takes paint (black cladding and the GT's carbon doors are livery paint that keeps its colour; grille mesh, underbody and carbon aero are hardware)",
+     true
+    ],
+    [
+     "Overlap and orphan tests (recon/sedan/gates.py) still fail by the engine design: parts are set into the sculpted body and the body is split by material into touching regions, same as the game file today",
+     null
+    ],
+    [
+     "Game copy: the game keeps its current trackgt.glb until Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_endurance",
+   "title": "Endurance Racer",
+   "date": "2026-11-28",
+   "glb": "data/ccc_endurance_v1.glb",
+   "sha256": "45bd1248371a0979d8c5425b8ab1bfb76cfcdc8d2886ebe7653abd9070210173",
+   "thumb": "img/ccc_endurance_v1.jpg",
+   "photos": [
+    "img/ccc_endurance_v1.jpg",
+    "img/ccc_endurance_v1_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Endurance Racer, clean Blender build: low GT40-style Le Mans coupe at Edgar's accepted GT40 size (164.5 in long, 95 in wheelbase), roof-cut doors, door glass with body-colour sail panels, covered round head lamps, Kamm tail with round lamps and mesh, grey spoked wheels, vector Gulf-style blue and orange livery with number 6 roundels. Workbench only; the game keeps its current car until Edgar approves.",
+   "source": "Procedural build recon/sports/sports_g1.py (sports base, GT40 endurance spec and kit); recipe recipes/vehicles/ccc_endurance.json. Sizes from Edgar's accepted GT40 numbers (rule R1); look from the game's Endurance Racer and the GT40 test photos (look only). No marks, no photo pixels.",
+   "checks": [
+    [
+     "Size to spec: 4.18 m long (164.5 in), wheel centres within 5 mm of the 95 in wheelbase and 57.5/58.5 in track",
+     true
+    ],
+    [
+     "Outline against the game car it would replace: side 0.93, front 0.92, top 0.96 (all above 0.90)",
+     true
+    ],
+    [
+     "Vehicle self-review READY on the Workbench master and the game LOD (about 89k triangles, under the 100k budget)",
+     true
+    ],
+    [
+     "Game copy: the game keeps its current endurance.glb until Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_dually",
+   "title": "Edgar's Dually",
+   "date": "2026-11-28",
+   "glb": "data/ccc_dually_game.glb",
+   "sha256": "a6d32f953ad463369fd8893f7a5a8ac7c9f6d1beecea68c437050886aafc19a1",
+   "thumb": "img/ccc_dually_game.jpg",
+   "photos": [
+    "img/ccc_dually_game.jpg",
+    "img/ccc_dually_game_views.jpg"
+   ],
+   "summary": "Edgar's Dually from Cross Country Chaos in the Workbench, the same shape and look as the game: black crew-cab dually pickup with camper shell, cab lights and LED head lamps, badges removed (the game's public file). Workbench only; nothing in the game changes.",
+   "source": "From car-game assets/vehicles_public/f350.glb (car-game main, 2026-11-27) through tools/vehicles/workbench_copy.py: materials renamed to ModelForge classes (paint_body, paint_livery_satin_black, mech_*), 13 zero-area triangles dropped and edges over 0.8 m split, shape unchanged. Built from Edgar's photos of his own truck (car-game docs/ASSET_LICENSES.md keeps the source and licence record; Ford shape under review).",
+   "checks": [
+    [
+     "Same shape as the game file: only material names changed, zero-area triangles dropped and long edges split",
+     true
+    ],
+    [
+     "Perceptifx: clean mesh (0.00% zero-area, 0.00% stretched) and every body panel takes paint (worst view 2.4% unpainted)",
+     true
+    ],
+    [
+     "Black paint recolours in the Workbench (paint_body); satin black trim keeps its colour",
+     true
+    ],
+    [
+     "Game copy: no change to the game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
+   "id": "ccc_groovy_van",
+   "title": "Groovy Van v3",
+   "date": "2026-11-28",
+   "glb": "data/ccc_groovy_van_v3.glb",
+   "sha256": "541dfce4f23e044150af7baf9e6bbc6ebe61d68bd744aff48d109248981c3ae4",
+   "thumb": "img/ccc_groovy_van_v3.jpg",
+   "photos": [
+    "img/ccc_groovy_van_v3.jpg",
+    "img/ccc_groovy_van_v3_before_after.jpg"
+   ],
+   "summary": "Cross Country Chaos Groovy Van (game slot 61_groovy_van), v3 (2026-11-28), built against real-van references (recon/novelty/SPECS.md: the 60s Chevy Sportvan / Ford Econoline the cartoon van is usually traced to). New: every door is a closed outline (cab door over the front wheel, a curb-side cargo door, twin rear doors to the floor), chrome door handles and rear hinges as their own parts, marker lamps with a chrome reflector behind the lens, deeper turn lamps, tinted (not black) privacy glass, the spare tyre on a carrier tray clamped to two rack bars. Kept from v2: teal lower body, green upper body over a hard belt crease, orange stripe and flowers, see-through cab with seats and dash, round headlamps, slatted grille, chrome bumpers, rub strip, mirrors, ladder, roof rack, whitewalls. The paint shop colour slot is the same as v2. 5.10 m long, 2.23 m wide, 2.31 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/novelty/groovy_van_g3.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the before/after photo is v2 (top) against v3 (bottom). v3 passes the vehicle self-review gates VG01-VG22 (engine/vehicle/self_review.py with recipes/vehicles/ccc_groovy_van.json); gates that cannot apply are listed in the recipe's not_applicable with the reason.",
+   "checks": [
+    [
+     "Size: 5.10 m long, 2.23 m wide, 2.31 m tall; v2 5.10 m long, 2.23 m wide, 2.27 m tall",
+     true
+    ],
+    [
+     "Triangles: 89,578 (limit 100,000)",
+     true
+    ],
+    [
+     "Vehicle self-review (VG01-VG22): READY, no failing gate",
      true
     ],
     [
@@ -1352,24 +1538,28 @@
   },
   {
    "id": "ccc_shaggy_dog",
-   "title": "Shaggy Dog Van",
-   "date": "2026-11-27",
-   "glb": "data/ccc_shaggy_dog_v2.glb",
-   "sha256": "fca1dc730a7cba0c118192bdf537ab60d8469483f2e64a1ed723d2c03097e5aa",
-   "thumb": "img/ccc_shaggy_dog_v2.jpg",
+   "title": "Shaggy Dog Van v3",
+   "date": "2026-11-28",
+   "glb": "data/ccc_shaggy_dog_v3.glb",
+   "sha256": "51867c26ce04b10c9cede2c314fce61a7dc68de5e380dba3a59d3a890b12c045",
+   "thumb": "img/ccc_shaggy_dog_v3.jpg",
    "photos": [
-    "img/ccc_shaggy_dog_v2.jpg",
-    "img/ccc_shaggy_dog_v2_views.jpg"
+    "img/ccc_shaggy_dog_v3.jpg",
+    "img/ccc_shaggy_dog_v3_before_after.jpg"
    ],
-   "summary": "Cross Country Chaos Shaggy Dog Van (game slot 65_shaggy_dog_van), v2 (2026-11-27): a clean ModelForge build of the van the game has now, same identity, size and colours. A crisp van body wearing a shaggy dog coat: 2,531 separate fur locks in three tan tones over the body and roof, big black nose on the front with nostrils, mouth and a pink tongue hanging out, floppy dark ears at the windshield pillars, tail up at the back. See-through windshield with seats and dash inside, round headlamps, tail lamps, chrome wheels. The paint shop recolours paint_body (the main tan fur); the darker and lighter fur, nose, tongue and ears are livery and keep their colours. 5.57 m long, 2.27 m wide, 2.49 m tall; metres, Y up, nose -Z.",
-   "source": "Procedural Blender build recon/novelty/shaggy_dog_g1.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the views photo is the game file (left) against this build (right).",
+   "summary": "Cross Country Chaos Shaggy Dog Van (game slot 65_shaggy_dog_van), v3 (2026-11-28), built against references for the shag-carpet dog van (recon/novelty/SPECS.md: a Ford Econoline E-150 covered in shag carpeting with ears, nose, tongue and a tail). New: chrome door handles on escutcheon plates with the coat trimmed round them (cab door each side, cargo door on the curb side), tinted privacy glass, nostrils lifted off pure black so they keep their form, ear tufts rooted on the ears, darker fur shaded evenly. Kept from v2: about 2,500 separate fur locks in three tan tones, big black nose, pink tongue, floppy ears, tail, see-through cab, round headlamps, chrome wheels. The paint shop colour slot is the same as v2. 5.58 m long, 2.27 m wide, 2.49 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/novelty/shaggy_dog_g3.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the before/after photo is v2 (top) against v3 (bottom). v3 passes the vehicle self-review gates VG01-VG22 (engine/vehicle/self_review.py with recipes/vehicles/ccc_shaggy_dog.json); gates that cannot apply are listed in the recipe's not_applicable with the reason.",
    "checks": [
     [
-     "Size: 5.57 m long, 2.27 m wide, 2.49 m tall; game file 5.64 x 2.28 x 2.51 m",
+     "Size: 5.58 m long, 2.27 m wide, 2.49 m tall; v2 5.57 m long, 2.27 m wide, 2.49 m tall",
      true
     ],
     [
-     "Triangles: 89,604 (limit 100,000)",
+     "Triangles: 90,636 (limit 100,000)",
+     true
+    ],
+    [
+     "Vehicle self-review (VG01-VG22): READY, no failing gate",
      true
     ],
     [
@@ -1395,24 +1585,28 @@
   },
   {
    "id": "ccc_hot_dog",
-   "title": "Hot Dog Car",
-   "date": "2026-11-27",
-   "glb": "data/ccc_hot_dog_v2.glb",
-   "sha256": "b4a4e06d10ebf6957ccdb0c274ca1c56dd9eef38be5620f1061ed959a4994e30",
-   "thumb": "img/ccc_hot_dog_v2.jpg",
+   "title": "Hot Dog Car v3",
+   "date": "2026-11-28",
+   "glb": "data/ccc_hot_dog_v3.glb",
+   "sha256": "1e2a67d1622e00d01a8a868961c17e703aacdd6cff47a8ee5b19444cdd1e680e",
+   "thumb": "img/ccc_hot_dog_v3.jpg",
    "photos": [
-    "img/ccc_hot_dog_v2.jpg",
-    "img/ccc_hot_dog_v2_views.jpg"
+    "img/ccc_hot_dog_v3.jpg",
+    "img/ccc_hot_dog_v3_before_after.jpg"
    ],
-   "summary": "Cross Country Chaos Hot Dog Car (game slot 64_hot_dog_car), v2 (2026-11-27): a clean ModelForge build of the car the game has now, same identity, size and colours. Golden bun body with a toasted lower band, rolled lips and a crisp waist line carrying a black rub strip with a chrome cap, a glazed sausage on top with tied ends and a mustard squiggle, see-through wrap windshield and side windows with seats, dash and steering wheel inside, door shut lines and a handle, chrome step, round headlamps, turn and tail lamps, wrap tube bumpers, plate, exhaust and hitch. The paint shop recolours paint_body (the bun); the sausage, toast band and mustard are livery and keep their colours. 6.49 m long, 2.30 m wide, 2.87 m tall; metres, Y up, nose -Z.",
-   "source": "Procedural Blender build recon/novelty/hot_dog_g1.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the views photo is the game file (left) against this build (right).",
+   "summary": "Cross Country Chaos Hot Dog Car (game slot 64_hot_dog_car), v3 (2026-11-28), built against references for the 27 ft hot dog promo car (recon/novelty/SPECS.md). New: tall chrome side mirrors on arms at the windshield corners, chrome door handles on escutcheon plates as their own part, deeper turn lamps (4 cm, see-through lens over a reflector and bulb), sausage and ties shaded evenly. Kept from v2: golden bun body with toasted band and rolled lips, crisp waist with rub strip and chrome cap, glazed sausage with tied ends and mustard, see-through windshield and side windows with the cabin inside, round headlamps, tail lamps, wrap tube bumpers, plate, exhaust and hitch. The paint shop colour slot is the same as v2. 6.49 m long, 2.30 m wide, 2.87 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/novelty/hot_dog_g3.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the before/after photo is v2 (top) against v3 (bottom). v3 passes the vehicle self-review gates VG01-VG22 (engine/vehicle/self_review.py with recipes/vehicles/ccc_hot_dog.json); gates that cannot apply are listed in the recipe's not_applicable with the reason.",
    "checks": [
     [
-     "Size: 6.49 m long, 2.30 m wide, 2.87 m tall; game file 6.45 x 2.23 x 2.86 m",
+     "Size: 6.49 m long, 2.30 m wide, 2.87 m tall; v2 6.49 m long, 2.30 m wide, 2.87 m tall",
      true
     ],
     [
-     "Triangles: 86,142 (limit 100,000)",
+     "Triangles: 87,390 (limit 100,000)",
+     true
+    ],
+    [
+     "Vehicle self-review (VG01-VG22): READY, no failing gate",
      true
     ],
     [
@@ -1438,24 +1632,28 @@
   },
   {
    "id": "ccc_stone_roller",
-   "title": "Stone Age Roller",
-   "date": "2026-11-27",
-   "glb": "data/ccc_stone_roller_v2.glb",
-   "sha256": "f5f1748cb99cf2b059768c8ccc3a58b1007659fd5cde2689d4ef3ed26fdcb73f",
-   "thumb": "img/ccc_stone_roller_v2.jpg",
+   "title": "Stone Age Roller v3",
+   "date": "2026-11-28",
+   "glb": "data/ccc_stone_roller_v3.glb",
+   "sha256": "6f846dbfdacbc3365d3ed3f4ab337e269e6f1aef763c737b9ba31559879347d4",
+   "thumb": "img/ccc_stone_roller_v3.jpg",
    "photos": [
-    "img/ccc_stone_roller_v2.jpg",
-    "img/ccc_stone_roller_v2_views.jpg"
+    "img/ccc_stone_roller_v3.jpg",
+    "img/ccc_stone_roller_v3_before_after.jpg"
    ],
-   "summary": "Cross Country Chaos Stone Age Roller (game slot 62_stone_roller), v2 (2026-11-27): a clean ModelForge build of the roller the game has now, same identity, size and colours. Barked logs with furrows, end grain and growth rings, tied with rope lashings; plank floor with a foot opening at the front, chiselled stone bench, branch steering column with a stone steering ring; crooked poles carrying a sagging striped hide canopy with zigzag skirts; two cut-stone rollers (small front, big rear). The paint shop recolours paint_body (the orange hide); stripes, wood, rope and stone keep their colours. 3.85 m long, 2.26 m wide, 2.12 m tall; metres, Y up, nose -Z.",
-   "source": "Procedural Blender build recon/novelty/stone_roller_g1.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the views photo is the game file (left) against this build (right).",
+   "summary": "Cross Country Chaos Stone Age Roller (game slot 62_stone_roller), v3 (2026-11-28), checked against Flintmobile-style references (recon/novelty/SPECS.md: stone rollers front and back on log axles, logs forming the chassis, stone seat, wood frame carrying a hide roof). New: the hide canopy is one continuous sheet per colour band at four times the drape resolution, so it hangs smooth instead of faceted; same 16 scallops a side. Kept from v2: barked logs with end grain and rope lashings, plank floor with a foot opening, stone bench, branch steering column with a stone ring, crooked poles, small front and big rear stone rollers. The paint shop colour slot is the same as v2. 3.85 m long, 2.26 m wide, 2.12 m tall; metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/novelty/stone_roller_g3.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the before/after photo is v2 (top) against v3 (bottom). v3 passes the vehicle self-review gates VG01-VG22 (engine/vehicle/self_review.py with recipes/vehicles/ccc_stone_roller.json); gates that cannot apply are listed in the recipe's not_applicable with the reason.",
    "checks": [
     [
-     "Size: 3.85 m long, 2.26 m wide, 2.12 m tall; game file 3.95 m long, 2.2 m wide",
+     "Size: 3.85 m long, 2.26 m wide, 2.12 m tall; v2 3.85 m long, 2.26 m wide, 2.12 m tall",
      true
     ],
     [
-     "Triangles: 25,716",
+     "Triangles: 43,232",
+     true
+    ],
+    [
+     "Vehicle self-review (VG01-VG22): READY, no failing gate",
      true
     ],
     [
@@ -2737,6 +2935,7 @@
   },
   {
    "id": "boss429_v6",
+   "game": "Was the game's '69 Big-Block Fastback (74_bigblock_69, car-game PR #414); v7 replaced it (car-game PR #418) and v6 is kept there as the rollback.",
    "title": "Boss 429 Mustang v6 (brow, hips, narrower fastback)",
    "date": "2026-11-28",
    "glb": "data/boss429_v6.glb",
@@ -2764,6 +2963,51 @@
     ],
     [
      "Brow depth, hop-up height and fastback narrowing are set from the reference photos; no published figure was found for them (sources in recon/boss429/v6/README.md)",
+     null
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: not in the game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "use": "preview",
+   "category": "vehicles"
+  },
+  {
+   "id": "boss429_v7",
+   "game": "In Cross Country Chaos as the '69 Big-Block Fastback, 74_bigblock_69 (car-game PR #418, fender lettering off in the game).",
+   "title": "Boss 429 Mustang v7 ('69 identity pass)",
+   "date": "2026-11-28",
+   "glb": "data/boss429_v7.glb",
+   "sha256": "acd9e4765dc044387a19d183cfb2354b83dec77b2c68ec2a74ccc2a94ed23470",
+   "thumb": "img/boss429_v7_thumb.jpg",
+   "photos": [
+    "img/boss429_v7_photos_v6_v7.jpg",
+    "img/boss429_v7_overlay.jpg",
+    "img/boss429_v7_views.jpg"
+   ],
+   "summary": "Edgar's Boss 429 after his v6 review ('looks good but isn't a 69 Boss 429'). Each signature feature was checked against published descriptions of the 1969 Boss 429 and Edgar's photos (table in recon/boss429/v7/README.md). New: peaked front fender lines and a vee'd hood crown; the side body line now starts high at the fender tip and runs back slightly downward; BOSS 429 decals on both front fenders; broad Magnum 500 style spokes; dual colour-keyed racing mirrors. Kept, because they already match: size, black grille with high beams at its ends and low beams in the fender pockets, body-colour scoop at its published size, the quarter hop-up and scoop, the fastback with no louvres, the tail, no stripes. Gloss black. 450,000 triangles (preview, not a game model). v6 and earlier kept.",
+   "source": "Procedural build recon/pony_v2/pony_g1.py --car=boss429 --spec recon/boss429/v7/spec_boss429_v7.json --q=1.5 --qbody=2.0; spec from v6's by recon/boss429/v7/make_spec.py (sources and feature table in the README there). No photo pixels, no textures. The BOSS 429 lettering is a Ford mark: private development only, licence review before any public use. Geometry: ours.",
+   "checks": [
+    [
+     "Reflection stripes (recon/sedan/ripple.py, p99 0.35 deg or less): PASS on every panel and the glass, worst 0.34 deg (front fenders and quarters)",
+     true
+    ],
+    [
+     "Smooth (no crease over 20 deg off the declared lines), overlap and orphan: PASS",
+     true
+    ],
+    [
+     "Outline against Edgar's 5 photos (development photos, not an independent test): 0.923-0.947, within 0.3 points of v6 on each",
+     null
+    ],
+    [
+     "Still differs: no running-horse emblem in the grille (photos 1 and 5 show one), plain lettering instead of the outlined decal face, Magnum 500 approximated, height 0.6 in over and track 0.8 in under the published figures (kept at the photo fit)",
      null
     ],
     [
@@ -3029,41 +3273,45 @@
    "category": "creatures"
   },
   {
-   "id": "cr_longneck_v1",
-   "title": "Long-neck (new)",
+   "id": "cr2_brachiosaurus",
+   "title": "Brachiosaurus (realistic)",
    "date": "2026-11-28",
-   "glb": "data/cr_longneck_v1.glb",
-   "sha256": "9f7ca8588802ed384adb9690dcad8117f996c5a0accc3e2de05f4aaba213a5a1",
-   "thumb": "img/cr_longneck_v1.jpg",
+   "glb": "data/cr2_brachiosaurus.glb",
+   "sha256": "be75329fac97e50468819fc5b07413bcef7c31e472cc141be21ce1bac3efbb52",
+   "thumb": "img/cr2_brachiosaurus.jpg",
    "photos": [
-    "img/cr_longneck_v1.jpg",
-    "img/cr_longneck_v1_views.jpg"
+    "img/cr2_brachiosaurus.jpg",
+    "img/cr2_brachiosaurus_moves.jpg"
    ],
-   "summary": "New long-neck for the Dinosaur Jungle maps, replacing the stand-in the game builds in code. Tall neck rising from high shoulders, small head with a raised arch over the nostrils, peg teeth, barrel body, column legs with elephant-like feet and toenails, a long whip tail and a low crest of bumps along the neck and back. Keeps the game's slate-grey back, pale belly and green mottling and the game's exact joint layout.",
-   "source": "Rule-built in ModelForge with the creature kit recon/creatures/ckit.py (smooth signed-distance shapes, narrow-band marching cubes, reduced with the same outline for the game version): no photos, no AI images, no scans, no third-party meshes. Colour and ambient occlusion baked per vertex. Licence record: ours (generated by our own code). Script recon/creatures/longneck_g1.py.",
+   "summary": "Realistic Brachiosaurus, replacing the cartoon Long-neck. 22 m long with the long upright neck, small head with the raised nose crest, deep chest, longer front legs than back legs, pillar feet and olive hide. Fixes from Edgar's 22:31 review: the floating tail piece is gone, the bare paint patches are refilled, and eyes are added. Edgar 23:26: eyes needed to be better, so they are now real glossy eyeballs (amber iris, black pupil, highlight) set in sockets with raised lids. Rigged with Idle, Walk, Run, Sit and Lay.",
+   "source": "App words build 20261128T193937Z-0df1e4 (mf-gen-jobs app_model.glb): reference views drawn by the app from the words \"Brachiosaurus dinosaur, realistic\", shape by Hunyuan3D-2mv on the RunPod GPU, scaled to the real animal. Finished in ModelForge with recon/creatures_v2/finish.py (floating pieces removed, bare and odd paint patches refilled from neighbouring skin, soles darkened, eyes added) and rigged with Rig it (host/rig.mjs). Licence record: generated by our own pipeline from AI-drawn views; no photos, scans or third-party meshes.",
    "checks": [
     [
-     "Size: 40.0 m long, 7.81 m wide, 26.31 m tall (metres, Y up, nose -Z)",
+     "One surface, 194,426 triangles (library limit 200,000), paint not metal, texture 2048 x 2048",
      true
     ],
     [
-     "Detail version 166,164 triangles, smooth shaded, separate parts with pivots at the joints",
+     "Finishing pass: no floating pieces left, bare and odd paint patches refilled; the loose tail piece (2.4% of the surface, 1.4 m off the body) removed",
      true
     ],
     [
-     "Game version data/cr_longneck_v1_game.glb: 16,800 triangles, same outline and part names (game rig units: the game scales the animal by its length, like today's T-rex and long-neck)",
+     "Eyes: separate glossy eyeballs (22 cm, amber iris, black pupil) in sockets with raised lids, moving with the head",
      true
     ],
     [
-     "Animated (detail and game files): Idle, Walk, Run, Sit, Lay clips, skinned to the part joints plus knees and ankles (press the clip buttons in the Workbench)",
+     "Rigged: 18 bones, Idle, Walk, Run, Sit, Lay (press the clip buttons in the Workbench); shape at rest unchanged",
      true
     ],
     [
-     "Look review (Edgar)",
+     "Size 22 m long, 5.3 m wide, 17 m tall. Real Brachiosaurus held its head about 12 to 13 m up, so the neck stands more upright than the fossil estimate",
      null
     ],
     [
-     "Game copy: not in Cross Country Chaos. The game keeps its current animals until Edgar approves",
+     "Look review (Edgar): approved 2026-11-28 (\"Looks good\")",
+     true
+    ],
+    [
+     "Game copy: not in Cross Country Chaos until Edgar approves",
      null
     ]
    ],
@@ -3071,41 +3319,41 @@
    "category": "creatures"
   },
   {
-   "id": "cr_triceratops_v1",
-   "title": "Three-horn",
+   "id": "cr2_triceratops",
+   "title": "Triceratops (realistic)",
    "date": "2026-11-28",
-   "glb": "data/cr_triceratops_v1.glb",
-   "sha256": "e45d433d4c696469d8effea895cbccca77b65fe04c6a2fb2f37b164069597374",
-   "thumb": "img/cr_triceratops_v1.jpg",
+   "glb": "data/cr2_triceratops.glb",
+   "sha256": "8425b0e4a02345d84412e6ec29c5826b8802455d76455cdbaa03415c589bb901",
+   "thumb": "img/cr2_triceratops.jpg",
    "photos": [
-    "img/cr_triceratops_v1.jpg",
-    "img/cr_triceratops_v1_views.jpg"
+    "img/cr2_triceratops.jpg",
+    "img/cr2_triceratops_moves.jpg"
    ],
-   "summary": "New three-horned dinosaur for the jungle maps (about 9 m). Big bony frill with a scalloped edge and a bold rust, black and cream pattern, two long brow horns and a short nose horn, cheek horns, parrot beak, heavy pillar legs with toenails and banded brown hide. Parts named like the game's dinosaurs (body, neck, head, jaw, tail1-3, four legs).",
-   "source": "Rule-built in ModelForge with the creature kit recon/creatures/ckit.py (smooth signed-distance shapes, narrow-band marching cubes, reduced with the same outline for the game version): no photos, no AI images, no scans, no third-party meshes. Colour and ambient occlusion baked per vertex. Licence record: ours (generated by our own code). Script recon/creatures/triceratops_g1.py.",
+   "summary": "Realistic Triceratops for the jungle maps, replacing the cartoon Three-horn. 8.5 m long, 4.7 m to the tips of the brow horns: two long brow horns, short nose horn, scalloped frill, parrot beak, wrinkled grey-brown hide, heavy legs with blunt toes. Eyes added in the finishing pass. Rigged with Idle, Walk, Run, Sit and Lay.",
+   "source": "App words build 20261128T193837Z-2bfb20 (mf-gen-jobs app_model.glb): reference views drawn by the app from the words \"Triceratops dinosaur, realistic\", shape by Hunyuan3D-2mv on the RunPod GPU, scaled to the real animal. Finished in ModelForge with recon/creatures_v2/finish.py (floating pieces removed, bare and odd paint patches refilled from neighbouring skin, soles darkened, eyes added) and rigged with Rig it (host/rig.mjs). Licence record: generated by our own pipeline from AI-drawn views; no photos, scans or third-party meshes.",
    "checks": [
     [
-     "Size: 9.0 m long, 2.26 m wide, 2.89 m tall (metres, Y up, nose -Z)",
+     "One surface, 200,000 triangles (library limit 200,000), paint not metal, texture 2048 x 2048",
      true
     ],
     [
-     "Detail version 140,306 triangles, smooth shaded, separate parts with pivots at the joints",
+     "Finishing pass: no floating pieces left, bare and odd paint patches refilled from the skin around them; eyes added (dark, wet, small highlight)",
      true
     ],
     [
-     "Game version data/cr_triceratops_v1_game.glb: 16,106 triangles, same outline and part names",
+     "Rigged: 18 bones, Idle, Walk, Run, Sit, Lay (press the clip buttons in the Workbench); shape at rest unchanged",
      true
     ],
     [
-     "Animated (detail and game files): Idle, Walk, Run, Sit, Lay clips, skinned to the part joints plus knees and ankles (press the clip buttons in the Workbench)",
+     "Size 8.5 m long, 2.7 m wide, 4.7 m tall incl. horns (adult Triceratops 8 to 9 m)",
      true
     ],
     [
-     "Look review (Edgar)",
-     null
+     "Look review (Edgar): approved 2026-11-28 (\"Looks good\")",
+     true
     ],
     [
-     "Game copy: not in Cross Country Chaos. The game keeps its current animals until Edgar approves",
+     "Game copy: not in Cross Country Chaos until Edgar approves",
      null
     ]
    ],
@@ -3365,39 +3613,39 @@
    "category": "creatures"
   },
   {
-   "id": "elk_v2",
-   "title": "Elk v2 (from Edgar's photos)",
+   "id": "elk_v3",
+   "title": "Elk v3 (from Edgar's photos)",
    "date": "2026-11-28",
-   "glb": "data/elk_v2.glb",
-   "sha256": "5149d30f945a1b2bd5a9eecc2b82ccf72f1c86e7192f5860316214c0c1913370",
-   "thumb": "img/elk_v2.jpg",
+   "glb": "data/elk_v3.glb",
+   "sha256": "b545591b24650500fa47fa1064e5f14c12ffaf1c428d093fa302f9831ccc188c",
+   "thumb": "img/elk_v3.jpg",
    "photos": [
-    "img/elk_v2.jpg",
-    "img/elk_v2_before_after.jpg",
-    "img/elk_v2_hooves.jpg",
-    "img/elk_v2_views.jpg"
+    "img/elk_v3.jpg",
+    "img/elk_v3_face.jpg",
+    "img/elk_v3_before_after.jpg",
+    "img/elk_v3_moves.jpg"
    ],
-   "summary": "Edgar's own Elk from the Uploads builder (build 20261128T123814Z-d7b0d4, 7 photos), improved 2026-11-28. Same animal and pose. Fixed: it no longer renders dark (the build was marked as fully metal, which looks nearly black in the Workbench light); the blue patch and the ribbed, hollow-looking throat and chest are now one solid neck with the dark brown mane colour; the open pocket on the belly is closed; the leg ends are shaped into real split hooves (dark glossy wall, hairline at the top, cleft between the two toes, dewclaw bumps on the back, sole about 11 cm long like a bull elk track); the texture is re-baked at 4096 with shadows lifted and a fur-detail map. The original Elk build is kept as it was. Update 2026-11-28 afternoon: the first hooves (separate grey blocks) are replaced by hooves shaped from the legs themselves, and light and dark flecks are cleaned off the antlers, face and legs.",
-   "source": "Uploads build 20261128T123814Z-d7b0d4 (app_model.glb on mf-gen-jobs, Hunyuan3D-2 from Edgar's photo). Surface rebuilt from the build's own shape (closing only inside the throat and belly slots), colours copied from the build's own texture, hooves made in ModelForge (recon/elk_v2/hooves.py). Size is the builder's typical bull elk length (2.4 m), not measured.",
+   "summary": "Edgar's own Elk (Uploads build 20261128T123814Z-d7b0d4, 7 photos), face clean-up 2026-11-28 evening, rigged. Same animal, body, colours and hooves as v2. The photo bull was bugling, so the build had an open ring-shaped mouth, no eyes and a blunt box nose. v3: mouth closed with the chin tucked under the upper lip; the face is a little longer and the muzzle tapers to the nose like a real elk; dark glossy almond eyes in sockets with lids and a brow; tear-gland slits; comma-shaped nostrils with a small dark nose pad; a lip line; a knobbly burr ring at each antler base; antlers dark brown at the base to ivory polished tips (the photo's white smears are gone); the white blobs at the ear bases toned to the pale buff of inner-ear hair; the black specks along texture seams on the face, ears and legs are gone. Rigged as a four-legged animal (16 bones) with Idle, Walk, Run, Sit and Lay. v2 is kept in the archive for rollback. Reference sheet: recon/elk_v2/SPECS.md.",
+   "source": "Uploads build 20261128T123814Z-d7b0d4 (app_model.glb on mf-gen-jobs, Hunyuan3D-2 from Edgar's photo). Surface rebuilt from the build's own shape (closing only inside the throat and belly slots), colours copied from the build's own texture, hooves and the v3 face made in ModelForge (recon/elk_v2/hoofshape.py, face_edit.py, make_v4.py), rigged with the app's own Rig it (host/rig.mjs). Size is the builder's typical bull elk length (2.4 m), not measured.",
    "checks": [
     [
-     "One closed surface, 380,000 triangles, smooth normals; hooves are part of the legs, no separate pieces",
+     "One closed surface, 195,000 triangles (library limit 200,000), smooth normals; hooves, eyes, nostrils and burrs are part of the one surface",
      true
     ],
     [
-     "Throat, chest and belly slots closed; no blue left on the body",
+     "Mouth closed, eyes, nostrils, nose pad, lip line, tear glands and antler burrs from the elk reference sheet (recon/elk_v2/SPECS.md)",
      true
     ],
     [
-     "Paint not metal (the build's missing metal setting made it render near-black)",
+     "No black seam specks or white smears left (texture checked: 0 black texels)",
      true
     ],
     [
-     "Texture 4096 x 4096 re-baked from the build's own colours, plus a fur-detail normal map",
+     "Paint not metal; texture 4096 x 4096 with fur-detail normal map and gloss map (eyes and nose shiny, fur matte)",
      true
     ],
     [
-     "Hooves: split into two toes with a cleft, dark glossy wall, dewclaw bumps; sole about 11 cm long (bull elk track 4 to 4.5 in)",
+     "Rigged: 16 bones, Idle, Walk, Run, Sit, Lay; shape at rest unchanged",
      true
     ],
     [
@@ -3544,46 +3792,326 @@
    "category": "creatures"
   },
   {
-   "id": "cr_black_bear_v1",
-   "title": "Black bear",
+   "id": "cr2_black_bear",
+   "title": "Black bear (realistic)",
    "date": "2026-11-28",
-   "glb": "data/cr_black_bear_v1.glb",
-   "sha256": "3bac39aa9b2631be7906854609b14fa8b9698c20997fbe32cb1a497e0ea6e8a0",
-   "thumb": "img/cr_black_bear_v1.jpg",
+   "glb": "data/cr2_black_bear.glb",
+   "sha256": "49f2a73738e3f87265228e626cc893cf6d07d902d1ff5f330196d53bf3d0fcfb",
+   "thumb": "img/cr2_black_bear.jpg",
    "photos": [
-    "img/cr_black_bear_v1.jpg",
-    "img/cr_black_bear_v1_views.jpg"
+    "img/cr2_black_bear.jpg",
+    "img/cr2_black_bear_moves.jpg"
    ],
-   "summary": "Black bear for the forest maps (about 1.7 m long, 0.95 m tall). Black coat, tan muzzle, taller round ears and short curved claws.",
-   "source": "Rule-built in ModelForge with the creature kit recon/creatures/ckit.py (smooth signed-distance shapes, narrow-band marching cubes, reduced with the same outline for the game version): no photos, no AI images, no scans, no third-party meshes. Colour and ambient occlusion baked per vertex. Licence record: ours (generated by our own code). Script recon/creatures/batch2.py.",
+   "summary": "Realistic American black bear for the forest maps, replacing the kit-built one. 1.7 m long, 1.09 m tall at the hump: black coat, tan muzzle, round ears, claws, dark soles. Rigged with Idle, Walk, Run, Sit and Lay.",
+   "source": "App words build 20261128T195415Z-64a523 (mf-gen-jobs app_model.glb): reference views drawn by the app from the words \"American black bear, realistic\", shape by Hunyuan3D-2mv on the RunPod GPU, scaled to the real animal. Finished in ModelForge with recon/creatures_v2/finish.py (floating pieces removed, bare and odd paint patches refilled from neighbouring skin, soles darkened, eyes added) and rigged with Rig it (host/rig.mjs). Licence record: generated by our own pipeline from AI-drawn views; no photos, scans or third-party meshes.",
    "checks": [
     [
-     "Size: 1.7 m long, 0.77 m wide, 0.95 m tall (metres, Y up, nose -Z)",
+     "One surface, 200,000 triangles (library limit 200,000), paint not metal, texture 2048 x 2048",
      true
     ],
     [
-     "Detail version 112,436 triangles, smooth shaded, separate parts with pivots at the joints",
+     "Finishing pass: no floating pieces left, bare and odd paint patches refilled from the skin around them; soles darkened",
      true
     ],
     [
-     "Game version data/cr_black_bear_v1_game.glb: 13,438 triangles, same outline and part names",
+     "Rigged: 16 bones, Idle, Walk, Run, Sit, Lay (press the clip buttons in the Workbench); shape at rest unchanged",
      true
     ],
     [
-     "Animated (detail and game files): Idle, Walk, Run, Sit, Lay clips, skinned to the part joints plus knees and ankles (press the clip buttons in the Workbench)",
+     "Size 1.7 m long, 0.69 m wide, 1.09 m tall (adult black bear 1.5 to 1.9 m long)",
      true
     ],
     [
-     "Look review (Edgar)",
-     null
+     "Look review (Edgar): approved 2026-11-28 (\"Looks good\")",
+     true
     ],
     [
-     "Game copy: not in Cross Country Chaos. The game keeps its current animals until Edgar approves",
+     "Game copy: not in Cross Country Chaos until Edgar approves",
      null
     ]
    ],
    "kind": "creature",
    "category": "creatures"
+  },
+  {
+   "id": "exo_c8",
+   "title": "American Mid-Engine GT (C8-style) v1",
+   "date": "2026-11-28",
+   "glb": "data/exo_c8_v1.glb",
+   "sha256": "6fa700c95d48c37a5d0b69a03ea09fa4f2d2adc6af04654dfb895de7444680e6",
+   "thumb": "img/exo_c8_v1_thumb.jpg",
+   "photos": [
+    "img/exo_c8_v1_views.jpg",
+    "img/exo_colours_v1.jpg"
+   ],
+   "summary": "Corvette look-alike: mid-engine C8-style coupe (no badges). Built for Cross Country Chaos at its published size (4.630 x 1.934 x 1.234 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Gulf blue with an orange stripe by default; any paint colour, stripe on or off (colour sheet in the photos). v1 is drawn from specs and descriptions; v2 will fit the side profile to a shape reference.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=c8 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7. No photo pixels, no textures. Geometry: ours. Look-alike with no logos or badges.",
+   "checks": [
+    [
+     "Size from published specs (R1): length, width, height within tolerance",
+     true
+    ],
+    [
+     "Game copy gates (recon/sedan/gates.py): smooth, overlap, stray pieces, no textures, all PASS (evidence/exotics_v1/c8_gates.json)",
+     true
+    ],
+    [
+     "Game copy under 100k triangles (97,037)",
+     true
+    ],
+    [
+     "Owner look review on v1",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer",
+   "game_glb": "data/exo_c8_v1_game.glb"
+  },
+  {
+   "id": "exo_c2",
+   "title": "Split-Window Sting Coupe ('63 Corvette-style) v1",
+   "date": "2026-11-28",
+   "glb": "data/exo_c2_v1.glb",
+   "sha256": "fc3cd8e5ace460e7b2964dfe7a818b85a6d8cb7a52ad650f2c9ee3f1fcd945ec",
+   "thumb": "img/exo_c2_v1_thumb.jpg",
+   "photos": [
+    "img/exo_c2_v1_views.jpg",
+    "img/exo_colours_v1.jpg"
+   ],
+   "summary": "Corvette look-alike: '63 split-window Sting Ray-style coupe (no badges). Built for Cross Country Chaos at its published size (4.453 x 1.768 x 1.260 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Gulf blue with an orange stripe by default; any paint colour, stripe on or off (colour sheet in the photos). v1 is drawn from specs and descriptions; v2 will fit the side profile to a shape reference.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=c2 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7. No photo pixels, no textures. Geometry: ours. Look-alike with no logos or badges.",
+   "checks": [
+    [
+     "Size from published specs (R1): length, width, height within tolerance",
+     true
+    ],
+    [
+     "Game copy gates (recon/sedan/gates.py): smooth, overlap, stray pieces, no textures, all PASS (evidence/exotics_v1/c2_gates.json)",
+     true
+    ],
+    [
+     "Game copy under 100k triangles (99,644)",
+     true
+    ],
+    [
+     "Owner look review on v1",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer",
+   "game_glb": "data/exo_c2_v1_game.glb"
+  },
+  {
+   "id": "exo_f40",
+   "title": "Twin-Turbo Berlinetta (F40-style) v1",
+   "date": "2026-11-28",
+   "glb": "data/exo_f40_v1.glb",
+   "sha256": "2c8d3e148f6cb64219a279fe288220045f905b6b6bd15c55170e16f60bc6962a",
+   "thumb": "img/exo_f40_v1_thumb.jpg",
+   "photos": [
+    "img/exo_f40_v1_views.jpg",
+    "img/exo_colours_v1.jpg"
+   ],
+   "summary": "Ferrari look-alike: F40-style twin-turbo berlinetta with the big wing (no badges). Built for Cross Country Chaos at its published size (4.358 x 1.970 x 1.124 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Gulf blue with an orange stripe by default; any paint colour, stripe on or off (colour sheet in the photos). v1 is drawn from specs and descriptions; v2 will fit the side profile to a shape reference.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=f40 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.55 --qbody=0.64. No photo pixels, no textures. Geometry: ours. Look-alike with no logos or badges.",
+   "checks": [
+    [
+     "Size from published specs (R1): length, width, height within tolerance",
+     true
+    ],
+    [
+     "Game copy gates (recon/sedan/gates.py): smooth, overlap, stray pieces, no textures, all PASS (evidence/exotics_v1/f40_gates.json)",
+     true
+    ],
+    [
+     "Game copy under 100k triangles (94,858)",
+     true
+    ],
+    [
+     "Owner look review on v1",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer",
+   "game_glb": "data/exo_f40_v1_game.glb"
+  },
+  {
+   "id": "exo_f458",
+   "title": "Italian V8 Berlinetta (458-style) v1",
+   "date": "2026-11-28",
+   "glb": "data/exo_f458_v1.glb",
+   "sha256": "27ba112f43848ff448251b1a67e801643350719788872d4913686466659b35a3",
+   "thumb": "img/exo_f458_v1_thumb.jpg",
+   "photos": [
+    "img/exo_f458_v1_views.jpg",
+    "img/exo_colours_v1.jpg"
+   ],
+   "summary": "Ferrari look-alike: 458-style V8 berlinetta (no badges). Built for Cross Country Chaos at its published size (4.527 x 1.937 x 1.213 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Gulf blue with an orange stripe by default; any paint colour, stripe on or off (colour sheet in the photos). v1 is drawn from specs and descriptions; v2 will fit the side profile to a shape reference.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=f458 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7. No photo pixels, no textures. Geometry: ours. Look-alike with no logos or badges.",
+   "checks": [
+    [
+     "Size from published specs (R1): length, width, height within tolerance",
+     true
+    ],
+    [
+     "Game copy gates (recon/sedan/gates.py): smooth, overlap, stray pieces, no textures, all PASS (evidence/exotics_v1/f458_gates.json)",
+     true
+    ],
+    [
+     "Game copy under 100k triangles (96,197)",
+     true
+    ],
+    [
+     "Owner look review on v1",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer",
+   "game_glb": "data/exo_f458_v1_game.glb"
+  },
+  {
+   "id": "exo_cx75",
+   "title": "Jaguar C-X75 concept (2010) v1",
+   "date": "2026-11-28",
+   "glb": "data/exo_cx75_v1.glb",
+   "sha256": "eb9370a5bfde85a84a084ae5ac777c588b251fa2d998ad8d338a2ced9b518a2b",
+   "thumb": "img/exo_cx75_v1_thumb.jpg",
+   "photos": [
+    "img/exo_cx75_v1_views.jpg",
+    "img/exo_colours_v1.jpg"
+   ],
+   "summary": "Real concept supercar: Jaguar C-X75 (2010 Paris show car). Built for Cross Country Chaos at its published size (4.647 x 2.020 x 1.204 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Gulf blue with an orange stripe by default; any paint colour, stripe on or off (colour sheet in the photos). v1 is drawn from specs and descriptions; v2 will fit the side profile to a shape reference.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=cx75 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.73. No photo pixels, no textures. Geometry: ours. Real concept car name: private development, Edgar reviews rights before any public use.",
+   "checks": [
+    [
+     "Size from published specs (R1): length, width, height within tolerance",
+     true
+    ],
+    [
+     "Game copy gates (recon/sedan/gates.py): smooth, overlap, stray pieces, no textures, all PASS (evidence/exotics_v1/cx75_gates.json)",
+     true
+    ],
+    [
+     "Game copy under 100k triangles (97,486)",
+     true
+    ],
+    [
+     "Owner look review on v1",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer",
+   "game_glb": "data/exo_cx75_v1_game.glb"
+  },
+  {
+   "id": "exo_gt90",
+   "title": "Ford GT90 concept (1995) v1",
+   "date": "2026-11-28",
+   "glb": "data/exo_gt90_v1.glb",
+   "sha256": "59cb607c04dad14a043cbd170ad3b7eb64d514d5e1f0d8af539e714330a23840",
+   "thumb": "img/exo_gt90_v1_thumb.jpg",
+   "photos": [
+    "img/exo_gt90_v1_views.jpg",
+    "img/exo_colours_v1.jpg"
+   ],
+   "summary": "Real concept supercar: Ford GT90 (1995 Detroit show car), New Edge styling. Built for Cross Country Chaos at its published size (4.470 x 1.963 x 1.140 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Gulf blue with an orange stripe by default; any paint colour, stripe on or off (colour sheet in the photos). v1 is drawn from specs and descriptions; v2 will fit the side profile to a shape reference.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=gt90 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7. No photo pixels, no textures. Geometry: ours. Real concept car name: private development, Edgar reviews rights before any public use.",
+   "checks": [
+    [
+     "Size from published specs (R1): length, width, height within tolerance",
+     true
+    ],
+    [
+     "Game copy gates (recon/sedan/gates.py): smooth, overlap, stray pieces, no textures, all PASS (evidence/exotics_v1/gt90_gates.json)",
+     true
+    ],
+    [
+     "Game copy under 100k triangles (93,800)",
+     true
+    ],
+    [
+     "Owner look review on v1",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer",
+   "game_glb": "data/exo_gt90_v1_game.glb"
+  },
+  {
+   "id": "exo_stratos0",
+   "title": "Lancia Stratos Zero concept (1970) v1",
+   "date": "2026-11-28",
+   "glb": "data/exo_stratos0_v1.glb",
+   "sha256": "30ac853e5692e3d610949661722cad3ba983f92778d22fad197433a9d81fe92c",
+   "thumb": "img/exo_stratos0_v1_thumb.jpg",
+   "photos": [
+    "img/exo_stratos0_v1_views.jpg",
+    "img/exo_colours_v1.jpg"
+   ],
+   "summary": "Real concept supercar: Bertone Lancia Stratos Zero (1970), 84 cm tall wedge. Built for Cross Country Chaos at its published size (3.581 x 1.727 x 0.846 m, sources in recon/exotics/SPECS.md). Separate named parts: wheels and tyres, brake calipers, glass, lamps, grilles and intakes, mirrors, wing or spoiler, shut lines, interior. Gulf blue with an orange stripe by default; any paint colour, stripe on or off (colour sheet in the photos). v1 is drawn from specs and descriptions; v2 will fit the side profile to a shape reference.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=stratos0 (data in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); game copy --q=0.62 --qbody=0.7. No photo pixels, no textures. Geometry: ours. Real concept car name: private development, Edgar reviews rights before any public use.",
+   "checks": [
+    [
+     "Size from published specs (R1): length, width, height within tolerance",
+     true
+    ],
+    [
+     "Game copy gates (recon/sedan/gates.py): smooth, overlap, stray pieces, no textures, all PASS (evidence/exotics_v1/stratos0_gates.json)",
+     true
+    ],
+    [
+     "Game copy under 100k triangles (88,867)",
+     true
+    ],
+    [
+     "Owner look review on v1",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer",
+   "game_glb": "data/exo_stratos0_v1_game.glb"
   }
  ],
  "categories": [

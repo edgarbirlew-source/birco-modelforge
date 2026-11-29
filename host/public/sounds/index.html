@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ModelForge Sounds</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#0F2437">
+<style>
+:root{--bg:var(--mf-bg,#e9edf2);--panel:var(--mf-surface,#fff);--ink:var(--mf-ink,#0f1d2e);--mute:var(--mf-muted,#566579);--line:var(--mf-line,#d3dae4);--accent:var(--mf-accent,#e8590c);--ok:#1d7a4c;--bad:#b42318}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:var(--mf-bg,#0a131e);--panel:var(--mf-surface,#111d2b);--ink:var(--mf-ink,#e3eaf3);--mute:var(--mf-muted,#93a3b8);--line:var(--mf-line,#253850);--accent:var(--mf-accent,#ff7a2e);--ok:#4cc38a;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:var(--mf-bg,#0a131e);--panel:var(--mf-surface,#111d2b);--ink:var(--mf-ink,#e3eaf3);--mute:var(--mf-muted,#93a3b8);--line:var(--mf-line,#253850);--accent:var(--mf-accent,#ff7a2e);--ok:#4cc38a;--bad:#ff8a80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px}
+h1{font-size:22px;margin:4px 0}h2{font-size:17px;margin:0 0 6px}.sub{color:var(--mute);margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:14px}
+.pick{display:block;border:2px dashed var(--line);border-radius:6px;padding:22px 12px;text-align:center;cursor:pointer;font-weight:600}
+.pick small{display:block;font-weight:400;color:var(--mute)}
+label.lbl{display:block;margin-top:12px;font-weight:600}
+input[type=text],select{font:inherit;padding:9px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+button{font:inherit;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 13px;cursor:pointer;touch-action:manipulation}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button[disabled]{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:520px){.two{grid-template-columns:1fr}}
+#msg{margin-top:8px;font-size:14px}.bad{color:var(--bad)}.okc{color:var(--ok)}
+ul.notes{margin:6px 0 0;padding-left:20px;font-size:14px}ul.notes li{margin:2px 0}
+canvas.track{width:100%;height:120px;display:block;border:1px solid var(--line);border-radius:6px;background:var(--bg);margin-top:10px}
+.drive{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.drive input[type=range]{width:100%}
+.gas{width:100%;padding:16px;font-weight:700;font-size:16px;user-select:none;-webkit-user-select:none}
+.gas.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.small{font-size:13px;color:var(--mute)}
+.set{border-top:1px solid var(--line);padding:12px 0}.set:first-child{border-top:0}
+.set b{display:block}.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid var(--line);margin-left:6px}
+.pill.ok{color:var(--ok);border-color:var(--ok)}
+</style></head><body>
+<div class="wrap">
+<h1>Sounds</h1>
+<p class="sub">Give each car its real engine sound. Choose a video or sound clip of the car. ModelForge finds the idle and the revs, flags wind and talking, and makes a smooth idle loop. You can try it here with the gas pedal. Nothing goes into the game until you approve it.</p>
+
+<div class="card">
+<h2>Make a car sound</h2>
+<label class="pick">Choose a video or sound clip<small>Phone video is fine. The sound is processed on this phone or computer; the video itself is not uploaded.</small><input id="file" type="file" accept="video/*,audio/*,.mp4,.mov,.m4a,.mp3,.wav,.aac,.ogg,.webm" hidden></label>
+<div id="chosen" class="small" style="margin-top:6px"></div>
+<div class="two">
+  <div><label class="lbl" for="title">Car</label><input id="title" type="text" placeholder="e.g. 1963 Mercury Comet"></div>
+  <div><label class="lbl" for="cyl">Engine</label><select id="cyl"><option value="8" selected>V8</option><option value="6">6 cylinder</option><option value="4">4 cylinder</option><option value="2">V-twin (bike)</option><option value="1">Single (bike)</option></select></div>
+</div>
+<label class="lbl" for="model">Attach to a model (optional)</label><select id="model"><option value="">Not attached yet</option></select>
+<div class="row"><button class="primary" id="make" disabled>Make sound</button></div>
+<div id="msg"></div>
+<div id="result" hidden>
+  <canvas class="track" id="track" width="1400" height="240" aria-label="Engine speed through the clip"></canvas>
+  <div class="small">Orange line: engine speed found in the clip. Grey bars: stretches spoiled by wind, handling or talking. Green: the part used for the idle loop. Blue: revs.</div>
+  <ul class="notes" id="found"></ul>
+  <div class="drive" id="drive1"></div>
+  <div class="row"><button class="primary" id="save" disabled>Save to this car</button><span id="saveMsg" class="small"></span></div>
+</div>
+</div>
+
+<div class="card"><h2>What to record</h2>
+<ul class="notes">
+<li>About one minute, phone held still near the back of the car, out of the wind. No music or talking.</li>
+<li>15 seconds of steady idle.</li>
+<li>10 seconds held at a fast idle, about 2,000 to 2,500 rpm.</li>
+<li>3 or 4 slow revs from idle up to about 4,000 rpm and back down.</li>
+<li>2 or 3 quick blips.</li>
+<li>If you can: the car driving past slowly, then hard.</li>
+</ul></div>
+
+<div class="card"><h2>Car sounds</h2><div id="list" class="small">Loading…</div></div>
+</div>
+<script type="module">
+import { buildSoundSet, encodeWav, toMono, SampleEngine } from '/mf-sound.mjs?v=20261128';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'car';
+let ctx = null, made = null, engines = [];
+const audio = () => { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== 'running') ctx.resume(); return ctx; };
+const toBuf = (y, sr) => { const b = audio().createBuffer(1, y.length, sr); b.copyToChannel(y, 0); return b; };
+
+// models to attach to: the library list (the same one the Models page shows)
+fetch('/models/library.json').then(r => r.json()).then(j => { for (const m of j.models || []) $('model').insertAdjacentHTML('beforeend', `<option value="${esc(m.id)}">${esc(m.title)}</option>`); }).catch(() => {});
+$('file').onchange = () => { const f = $('file').files[0]; $('chosen').textContent = f ? `${f.name} (${(f.size / 1048576).toFixed(1)} MB)` : ''; $('make').disabled = !f; if (f && !$('title').value) $('title').value = f.name.replace(/\.[^.]+$/, ''); };
+$('model').onchange = () => { const o = $('model').selectedOptions[0]; if ($('model').value && !$('title').value) $('title').value = o.textContent; };
+
+$('make').onclick = async () => {
+  const f = $('file').files[0]; if (!f) return; $('make').disabled = true; $('msg').className = ''; $('msg').textContent = 'Reading the sound…';
+  try {
+    const bytes = await f.arrayBuffer(), c = audio(); let ab;
+    try { ab = await c.decodeAudioData(bytes.slice(0)); } catch (e) { throw new Error('This browser could not read the sound in that file. Try a different clip, or send it from a computer.'); }
+    if (ab.duration < 3) throw new Error('That clip is under 3 seconds. Record at least 15 seconds of idle.');
+    $('msg').textContent = 'Finding the idle and the revs…'; await new Promise(r => setTimeout(r, 30));
+    const ch = []; for (let i = 0; i < ab.numberOfChannels; i++) ch.push(ab.getChannelData(i));
+    const cyl = +$('cyl').value, title = $('title').value.trim() || f.name;
+    made = buildSoundSet(toMono(ch), ab.sampleRate, { cylinders: cyl, title, source: { file: f.name, bytes: f.size, decodedBy: 'browser' } });
+    made.sr = ab.sampleRate; showResult(made); $('msg').textContent = ''; $('save').disabled = !made.manifest.layers.length;
+  } catch (e) { $('msg').className = 'bad'; $('msg').textContent = e.message; }
+  $('make').disabled = false;
+};
+
+function drawTrack(cv, m) {
+  const g = cv.getContext('2d'), W = cv.width, H = cv.height, tr = m.report.rpmTrack || [], T = m.source.seconds || 1, cs = getComputedStyle(document.body);
+  g.clearRect(0, 0, W, H); const maxR = Math.max(2000, ...tr.map(r => r[1]), ...m.oneshots.map(o => o.peakRpm || 0)) * 1.1, X = t => t / T * W, Y = r => H - r / maxR * (H - 20) - 10;
+  g.fillStyle = 'rgba(128,128,128,.35)'; for (const f of m.report.flagged) g.fillRect(X(f.from - 0.05), 0, Math.max(3, X(f.to - f.from + 0.1)), H);
+  g.fillStyle = 'rgba(29,122,76,.35)'; for (const l of m.layers) g.fillRect(X(l.from), 0, X(l.seconds), H);
+  g.fillStyle = 'rgba(0,123,255,.25)'; for (const o of m.oneshots) g.fillRect(X(o.from), 0, X(o.seconds), H);
+  g.strokeStyle = cs.getPropertyValue('--accent') || '#e8590c'; g.lineWidth = 3; g.beginPath(); tr.forEach((r, i) => i ? g.lineTo(X(r[0]), Y(r[1])) : g.moveTo(X(r[0]), Y(r[1]))); g.stroke();
+  g.fillStyle = cs.getPropertyValue('--mf-muted') || '#566579'; g.font = '22px system-ui'; for (const r of [1000, 2000, 3000, 4000, 6000]) if (r < maxR) { g.fillText(r + ' rpm', 6, Y(r) - 4); g.fillRect(0, Y(r), W, 1); }
+}
+function findings(m) {
+  const L = [], idle = m.layers.find(l => l.name === 'idle');
+  L.push(`Idle about <b>${m.engine.idleRpm} rpm</b> (measured from the firing beat; ${m.engine.cylinders} cylinders assumed).`);
+  if (idle) L.push(`Idle loop: ${idle.seconds.toFixed(1)} s cut from ${idle.from.toFixed(1)} s, joined where the sound matches (match ${Math.round(idle.loopMatch * 100)} %).`);
+  for (const l of m.layers) if (l !== idle) L.push(`Held ${l.rpm} rpm loop: ${l.seconds.toFixed(1)} s from ${l.from.toFixed(1)} s.`);
+  for (const o of m.oneshots) L.push(`${esc(o.name)}: ${o.blips} blip${o.blips > 1 ? 's' : ''} at ${o.from.toFixed(1)} s${o.peakRpm ? `, peak about ${o.peakRpm} rpm (estimate)` : ''}.`);
+  L.push(`${Math.round(m.source.cleanShare * 100)} % of the clip is clean engine sound.`);
+  for (const n of m.report.notes) L.push(esc(n));
+  return L.map(x => `<li>${x}</li>`).join('');
+}
+function showResult(r) { $('result').hidden = false; drawTrack($('track'), r.manifest); $('found').innerHTML = findings(r.manifest);
+  const bufs = Object.fromEntries(Object.entries(r.buffers).map(([k, y]) => [k, toBuf(y, r.sr)])); mountDrive($('drive1'), r.manifest, bufs); }
+
+/* test drive: idle by default, hold Gas to rev (the rpm rises and falls like the game's), or set rpm with the slider.
+   Above the top recorded layer the game blends into its coded engine voice; here that part is shown, not played. */
+function mountDrive(el, m, bufs) {
+  const id = Math.random().toString(36).slice(2), shots = m.oneshots.map(o => `<button data-shot="${esc(o.name)}">Play ${esc(o.name)}</button>`).join('');
+  el.innerHTML = `<div class="row" style="margin-top:0"><button data-run>▶ Start engine</button>${shots}</div>
+    <label class="small" style="display:block;margin-top:8px">Engine speed: <b data-rpm>${m.engine.idleRpm}</b> rpm <span data-mix></span></label>
+    <input type="range" data-slider min="${Math.round(m.engine.idleRpm * 0.9)}" max="${Math.round(Math.max(m.engine.idleRpm * 4, 3500))}" value="${m.engine.idleRpm}" step="10" aria-label="Engine speed">
+    <button class="gas" data-gas>Hold for gas</button>`;
+  let E = null, gas = 0, rpm = m.engine.idleRpm, manual = false, raf = 0;
+  const q = s => el.querySelector(s);
+  const tick = () => { if (!E) return; const idle = m.engine.idleRpm, top = Math.max(idle * 4, 3500);
+    if (!manual) rpm += ((gas ? top * 0.85 : idle) - rpm) * (gas ? 0.05 : 0.07); q('[data-rpm]').textContent = Math.round(rpm); q('[data-slider]').value = rpm;
+    const mix = E.setRpm(rpm, gas); q('[data-mix]').textContent = mix > 0.02 ? `· above the recording: here you hear the recording sped up; in the game the coded ${m.engine.synth} voice takes over (${Math.round(mix * 100)} %)` : '';
+    raf = requestAnimationFrame(tick); };
+  const start = () => { for (const e of engines) e.stop(); E = new SampleEngine(audio(), m, bufs, null, { handoff: false }); engines.push(E); q('[data-run]').textContent = '■ Stop engine'; tick(); };
+  const stop = () => { if (E) { E.stop(); const e = E; setTimeout(() => e.dispose(), 400); } E = null; cancelAnimationFrame(raf); q('[data-run]').textContent = '▶ Start engine'; };
+  q('[data-run]').onclick = () => E ? stop() : start();
+  q('[data-slider]').oninput = e => { manual = true; rpm = +e.target.value; if (!E) start(); };
+  const down = e => { e.preventDefault(); manual = false; gas = 1; q('[data-gas]').classList.add('on'); if (!E) start(); }, up = () => { gas = 0; q('[data-gas]').classList.remove('on'); };
+  q('[data-gas]').addEventListener('pointerdown', down); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) q('[data-gas]').addEventListener(ev, up);
+  el.querySelectorAll('[data-shot]').forEach(b => b.onclick = () => { const c = audio(), o = m.oneshots.find(x => x.name === b.dataset.shot), s = c.createBufferSource(); s.buffer = bufs[o.file]; s.connect(c.destination); s.start(); });
+}
+
+const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+$('save').onclick = async () => {
+  if (!made) return; $('save').disabled = true; $('saveMsg').textContent = 'Saving…';
+  const modelId = $('model').value, title = $('title').value.trim() || made.manifest.title, car = modelId || slug(title);
+  const files = Object.fromEntries(Object.entries(made.buffers).map(([k, y]) => [k, b64(encodeWav(y, made.sr))]));
+  try { const r = await fetch('/api/sounds', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-MF': '1' },
+      body: JSON.stringify({ car, title, model: modelId ? { source: 'library', modelId } : null, manifest: { ...made.manifest, title }, files, note: 'Made on the Sounds page' }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Not saved.'); $('saveMsg').className = 'okc'; $('saveMsg').textContent = `Saved as version ${j.v}. It is not in the game until you approve it.`; loadList(); }
+  catch (e) { $('saveMsg').className = 'bad'; $('saveMsg').textContent = e.message; $('save').disabled = false; }
+};
+
+async function loadBufs(m, url) { const out = {}; for (const x of [...m.layers, ...m.oneshots]) { const r = await fetch(url(x.file), { credentials: 'same-origin' }); out[x.file] = await audio().decodeAudioData(await r.arrayBuffer()); } return out; }
+async function loadList() {
+  let j; try { j = await (await fetch('/api/sounds', { credentials: 'same-origin' })).json(); } catch (e) { $('list').textContent = 'Could not load the car sounds.'; return; }
+  const rows = [...j.builtIn.map(s => ({ ...s, kind: 'built' })), ...j.saved.map(s => ({ ...s, kind: 'saved' }))];
+  if (!rows.length) { $('list').textContent = 'No car sounds yet.'; return; }
+  $('list').innerHTML = rows.map((s, i) => `<div class="set" data-i="${i}"><b>${esc(s.title)}${s.approved ? '<span class="pill ok">Approved</span>' : '<span class="pill">Not approved</span>'}</b>
+    <span class="small">${s.kind === 'built' ? 'Made by Claude from your video' : `Version ${s.current} of ${s.versions.length}`}${s.idleRpm ? ` · idle about ${s.idleRpm} rpm` : ''}</span>
+    <div class="row"><button data-open>Listen</button>${s.kind === 'saved' ? `${s.versions.length > 1 ? `<select data-ver aria-label="Version">${s.versions.map(v => `<option value="${v.v}" ${v.v === s.current ? 'selected' : ''}>Version ${v.v}${v.approved ? ' (approved)' : ''}</option>`).join('')}</select><button data-restore>Use this version</button>` : ''}<button data-approve>Approve for the game</button>` : ''}</div>
+    <div data-drive></div><div class="small" data-m></div></div>`).join('');
+  $('list').querySelectorAll('.set').forEach(div => { const s = rows[+div.dataset.i], ver = () => div.querySelector('[data-ver]') ? +div.querySelector('[data-ver]').value : s.current;
+    div.querySelector('[data-open]').onclick = async () => { const b = div.querySelector('[data-open]'); b.disabled = true; b.textContent = 'Loading…';
+      try { let m, url; if (s.kind === 'built') { m = await (await fetch(`/sounds/lib/${s.dir}/manifest.json`)).json(); url = f => `/sounds/lib/${s.dir}/${f}`; }
+        else { const r = await (await fetch(`/api/sounds/set?car=${s.car}&v=${ver()}`, { credentials: 'same-origin' })).json(); m = r.manifest; url = f => r.files[f]; }
+        const bufs = await loadBufs(m, url); div.querySelector('[data-m]').innerHTML = `<ul class="notes">${findings(m)}</ul>`; mountDrive(div.querySelector('[data-drive]'), m, bufs); b.textContent = 'Loaded'; }
+      catch (e) { b.disabled = false; b.textContent = 'Listen'; div.querySelector('[data-m]').textContent = 'Could not load this sound.'; } };
+    const post = async (path, body) => { const r = await fetch(path, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify(body) }); const j2 = await r.json(); if (!r.ok) throw new Error(j2.error); return j2; };
+    const rs = div.querySelector('[data-restore]'); if (rs) rs.onclick = async () => { try { await post('/api/sounds/restore', { car: s.car, v: ver() }); loadList(); } catch (e) { div.querySelector('[data-m]').textContent = e.message; } };
+    const ap = div.querySelector('[data-approve]'); if (ap) ap.onclick = async () => { if (!ap.dataset.armed) { ap.dataset.armed = 1; ap.textContent = 'Tap again to approve this version'; return; }
+      try { await post('/api/sounds/approve', { car: s.car, v: ver(), note: 'Approved on the Sounds page' }); loadList(); } catch (e) { div.querySelector('[data-m]').textContent = e.message; } };
+  });
+}
+loadList();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+</script><script src="/mf-shell.js?v=20261128" defer></script></body></html>
