@@ -1,0 +1,63 @@
+{
+ "id": "app_20261128T203422Z-c87415_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 150000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261128T203422Z-c87415: owner's instruction \"Shape reference for a car: the 1970 Lancia Stratos Zero concept by Bertone, extremely low wedge, plain paint, no logos or badges. Whole car, accurate proportions.\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261128T203422Z-c87415",
+  "name": "Lancia Stratos Zero",
+  "kind": "vehicle",
+  "purpose": "Shape reference car for the racing game",
+  "instruction": "Shape reference for a car: the 1970 Lancia Stratos Zero concept by Bertone, extremely low wedge, plain paint, no logos or badges. Whole car, accurate proportions.",
+  "size": {
+   "length_m": 3.58,
+   "basis": "1970 Lancia Stratos Zero concept by Bertone, about 3.58 m long and only about 0.84 m tall, not measured"
+  },
+  "faces": null,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T203422Z-c87415&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T203422Z-c87415&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T203422Z-c87415&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261128T203422Z-c87415&n=3"
+   }
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "app_20261129T031309Z-dedde5_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261129T031309Z-dedde5: owner's instruction \"Shape reference for a car: 2020 Chevrolet Corvette C8 Stingray coupe, torch red, roof on, no badges or logos, stock wheels\". Owner-uploaded photos; built from the front, left, right views together.",
+ "app_build": {
+  "id": "20261129T031309Z-dedde5",
+  "name": "Corvette C8 Stingray",
+  "kind": "vehicle",
+  "purpose": "Shape reference for a car in the racing game",
+  "instruction": "Shape reference for a car: 2020 Chevrolet Corvette C8 Stingray coupe, torch red, roof on, no badges or logos, stock wheels",
+  "size": {
+   "length_m": 4.63,
+   "basis": "2020 Chevrolet Corvette C8 Stingray coupe, about 4.63 m long, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "right": 3
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T031309Z-dedde5&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T031309Z-dedde5&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T031309Z-dedde5&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T031309Z-dedde5&n=3"
+   }
+  ]
+ }
+}

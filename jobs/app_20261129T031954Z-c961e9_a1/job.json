@@ -1,0 +1,65 @@
+{
+ "id": "app_20261129T031954Z-c961e9_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.jpg",
+  "photo_1.jpg",
+  "photo_2.jpg",
+  "photo_3.jpg",
+  "photo_4.jpg",
+  "photo_5.jpg"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261129T031954Z-c961e9: owner's instruction \"make a Porsche 911 GT3 RS (992, 2023) sports car body for the racing game. Body shape only: big swan-neck rear wing, front fender louvres, hood vents. Ignore the GT3RS side lettering and number plates.\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261129T031954Z-c961e9",
+  "name": "Porsche 911 GT3 RS",
+  "kind": "vehicle",
+  "purpose": "Sports car body for the racing game, body shape only (rear wing, fender louvres, hood vents), no lettering or plates",
+  "instruction": "make a Porsche 911 GT3 RS (992, 2023) sports car body for the racing game. Body shape only: big swan-neck rear wing, front fender louvres, hood vents. Ignore the GT3RS side lettering and number plates.",
+  "size": {
+   "length_m": 4.57,
+   "basis": "Typical 992-generation Porsche 911 GT3 RS (2023), about 4.57 m long, not measured"
+  },
+  "faces": 300000,
+  "views": null,
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261129T031954Z-c961e9&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261129T031954Z-c961e9&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261129T031954Z-c961e9&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261129T031954Z-c961e9&n=3"
+   },
+   {
+    "n": 4,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261129T031954Z-c961e9&n=4"
+   },
+   {
+    "n": 5,
+    "ext": "jpg",
+    "url": "/api/inbox/builds/photo?id=20261129T031954Z-c961e9&n=5"
+   }
+  ]
+ }
+}
