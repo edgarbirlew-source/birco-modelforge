@@ -46,8 +46,8 @@ def keys(gt=False):
         dict(name='intake', at='nose', poly=([(-0.46, 0.255), (0.46, 0.255), (0.53, 0.455), (-0.53, 0.455)] if gt else
                                               [(-0.44, 0.255), (0.44, 0.255), (0.50, 0.372), (-0.50, 0.372)]), depth=0.09, r=0.012, k=0.012, mat='grille_mesh'),
         # mf12 (red sheet): the widebody's panel between the lamps is body colour; only the lamp housings are black
-        dict(name='tail_band', at='tail', poly=([(-0.80, 0.752), (0.80, 0.752), (0.85, 0.80), (0.83, 0.884), (-0.83, 0.884), (-0.85, 0.80)] if gt else
-                                                [(0.52, 0.752), (0.80, 0.752), (0.85, 0.80), (0.83, 0.884), (0.50, 0.884)]), depth=0.035, r=0.008, k=0.012,
+        dict(name='tail_band', at='tail', poly=([(-0.74, 0.752), (0.74, 0.752), (0.78, 0.80), (0.76, 0.884), (-0.76, 0.884), (-0.78, 0.80)] if gt else
+                                                [(0.47, 0.752), (0.74, 0.752), (0.78, 0.80), (0.76, 0.884), (0.45, 0.884)]), depth=0.035, r=0.008, k=0.012,
              mat='grille_mesh' if gt else 'trim_black_gloss'),          # mf11: GTD's tail panel between the lamps is mesh
         dict(name='diffuser', at='tail', poly=[(-0.50, 0.30), (0.50, 0.30), (0.54, 0.48), (-0.54, 0.48)], depth=0.12, r=0.015, k=0.012, mat='carbon_gloss'),
         dict(name='pipes', at='tail', poly=([(0.565, 0.325), (0.74, 0.325), (0.74, 0.44), (0.565, 0.44)] if gt else [(0.54, 0.33), (0.71, 0.33), (0.71, 0.435), (0.54, 0.435)]), depth=0.09, r=0.02, k=0.012, mat='carbon_gloss'),   # mf15: WB tips pulled inboard of the tucked corner
