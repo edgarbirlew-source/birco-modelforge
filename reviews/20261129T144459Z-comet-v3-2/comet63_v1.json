@@ -1,0 +1,103 @@
+{
+ "id": "comet63_v1",
+ "title": "Mercury Comet two-door v3.2 (year provisional)",
+ "at": "2026-11-29T14:45:43.866Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A lowered dark-navy early-60s Mercury Comet two-door with a flat rolled deck, fine-mesh grille with quad lamps, triple red tail lamps, a COMET quarter spear and polished alloys; it matches the v3.2 brief closely apart from the door handle and a few small details.",
+   "problems": [
+    {
+     "part": "Door handle (both sides)",
+     "problem": "No handle is visible at the rear edge of the long door. The only round chrome knob sits on the front fender just behind the front wheel arch, ahead of the door seam. It reads as a badge or a handle in the wrong place, not the required single handle per side.",
+     "severity": "major"
+    },
+    {
+     "part": "Front licence plate",
+     "problem": "A thin vertical rod hangs below the front plate under the bumper (clear in the front 3/4 view), as if a support or pivot is poking down.",
+     "severity": "minor"
+    },
+    {
+     "part": "Door mirrors",
+     "problem": "In the front and rear orthographic views the mirrors stand far out from the body on long thin stalks, wider than the bodywork. Check that they are attached to the doors and A-pillars, not floating.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps",
+     "problem": "The LED halo rings are not readable; the quad lamps look like plain chrome reflectors.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tyres (front and rear views)",
+     "problem": "Seen head-on, the tyres read as flat dark blocks with square edges, which suggests a low tread or sidewall profile.",
+     "severity": "minor"
+    },
+    {
+     "part": "Colour sheet",
+     "problem": "The colour variant sheet is labelled v3_1, so the black, red, turquoise and white options have not been shown on the v3.2 build.",
+     "severity": "minor"
+    },
+    {
+     "part": "White colour option",
+     "problem": "The white paint blows out under this lighting, so the body creases and the hash marks are almost invisible.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The v3.2 Comet looks good overall. The flat rolled deck, triple tail lamps, grille, bumpers, spear and interior details all match the brief, and the wheels sit well in their arches. The main fix is the door handle: there is no visible handle at the rear of the door, and the round knob sits on the front fender instead. Also tidy the rod under the front plate, check the mirror attachment, and re-render the colour options on v3.2."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "1960s Mercury Comet two-door custom coupe",
+   "problems": [
+    {
+     "part": "wheels and wheel track",
+     "problem": "Wheel track is excessively narrow; both front and rear wheels are deeply inset inside the arches, leaving huge empty gaps between the tires and the outer bodywork.",
+     "severity": "major"
+    },
+    {
+     "part": "tires",
+     "problem": "Tires are modeled as sharp-cornered rectangular block extrusions with no sidewall curve or tread profile, clearly visible as flat black boxes from front and rear views.",
+     "severity": "major"
+    },
+    {
+     "part": "undercarriage and lower valance",
+     "problem": "Missing front and rear lower valances or underbody floor pan, leaving an empty see-through void beneath the bumpers with floating exhaust pipes and exposed tire blocks.",
+     "severity": "major"
+    },
+    {
+     "part": "wheel rims",
+     "problem": "Fitted with simple 5-spoke wheels rather than the specified 10-spoke polished alloys.",
+     "severity": "minor"
+    },
+    {
+     "part": "body side trim and panel seams",
+     "problem": "Side chrome trim is broken into mismatched vertical heights (high on the door, lower on the rear quarter spear), and the door-to-quarter seam forms a harsh vertical break across the bodyside.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape and proportions capture the vintage Comet silhouette well, but the model cannot be approved due to excessively sunken wheels with blocky tire geometry, missing underbody/valance closure, and incorrect 5-spoke rims."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A custom two-door Mercury Comet, lowered and modernized, with correct proportions, details, and all intended features present.",
+   "problems": [],
+   "summary": "This model is clean, well-proportioned, and matches the intended design very closely, including the unique two-door conversion, flat deck, and custom details. The wheels are properly placed and sized, and all body panels, trim, and lights are present and well integrated. Colour options are consistent and visually appealing. No major defects are visible—this is ready for game integration."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "comet63_v3_2.jpg",
+  "comet63_v3_2_views.jpg",
+  "comet63_v3_1_colours.jpg"
+ ]
+}
