@@ -1,4 +1,4 @@
-// Cohen ears private review: approved v7 head and the ears9/10/11 candidates, one shared camera.
+// Cohen ears private review: approved v7 head and the ears9 to ears12 candidates, one shared camera.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -32,13 +32,15 @@ function makeView(canvas, file) {
   return { renderer, scene, controls, canvas, ready };
 }
 
-const views = [makeView($('left'), 'cohen_v7_approved_baseline.glb'), makeView($('third'), 'cohen_v7_ears10_candidate.glb'), makeView($('fourth'), 'cohen_v7_ears11_candidate.glb')];
-// ears9 is loaded only when asked for, so phones carry three heads by default
-$('show9').onclick = () => {
-  const fig = $('right').closest('figure'), on = fig.hidden;
-  fig.hidden = !on; document.querySelector('.pair').classList.toggle('four', on);
-  $('show9').setAttribute('aria-pressed', String(on)); $('show9').textContent = on ? 'Hide ears9' : 'Show ears9 too';
-  if (on && !views.some(v => v.canvas.id === 'right')) { const v = makeView($('right'), 'cohen_v7_ears9_candidate.glb'); views.splice(1, 0, v); v.controls.target.copy(target); }
+const views = [makeView($('left'), 'cohen_v7_approved_baseline.glb'), makeView($('c11'), 'cohen_v7_ears11_candidate.glb'), makeView($('c12'), 'cohen_v7_ears12_candidate.glb')];
+// older candidates load only when asked for, so phones carry three heads by default
+const OLDER = [['c9', 'cohen_v7_ears9_candidate.glb'], ['c10', 'cohen_v7_ears10_candidate.glb']];
+$('older').onclick = () => {
+  const on = $('c9').closest('figure').hidden;
+  OLDER.forEach(([id]) => { $(id).closest('figure').hidden = !on; });
+  document.querySelector('.pair').classList.toggle('five', on);
+  $('older').setAttribute('aria-pressed', String(on)); $('older').textContent = on ? 'Hide older ears' : 'Show older ears (9 and 10)';
+  if (on) OLDER.forEach(([id, file], i) => { if (!views.some(v => v.canvas.id === id)) { const v = makeView($(id), file); views.splice(1 + i, 0, v); v.controls.target.copy(target); } });
 };
 
 // Same head frame as the v8 page. His right ear is on -x (head faces +z).
