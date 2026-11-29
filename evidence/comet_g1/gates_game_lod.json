@@ -387,20 +387,6 @@
     "reason": "wheel-well liners meet the arch edges"
    },
    {
-    "a": "body_shell_747846",
-    "b": "underbody",
-    "cross": 172,
-    "under1mm": 0,
-    "reason": "frame rails and tank under the floor"
-   },
-   {
-    "a": "body_shell_747846",
-    "b": "wheel_wells",
-    "cross": 690,
-    "under1mm": 2,
-    "reason": "wheel-well liners meet the arch edges"
-   },
-   {
     "a": "bumper_brackets",
     "b": "bumper_front",
     "cross": 68,
