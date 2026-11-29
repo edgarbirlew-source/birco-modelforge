@@ -146,7 +146,7 @@ def low(y, t):
     x = ww * np.sign(c) * np.abs(c) ** (2 / n)
     u = np.abs(x) / w
     fb = max(0.0, float(FB(y)))
-    zs = zs + np.where(s >= 0, fb * np.exp(-((u - float(UC(y))) / 0.24) ** 2) * np.abs(s) ** 0.55, 0.0)
+    zs = zs + np.where(s >= 0, fb * np.exp(-((u - float(UC(y))) / S.get('fb_sig', 0.24)) ** 2) * np.abs(s) ** 0.55, 0.0)
     return x, zs
 
 
@@ -933,7 +933,8 @@ KIT_MAT = {'lamp_head_bezel': 'chrome_bright', 'lamp_head_bucket': 'lamp_bucket_
            'lamp_head_rim': 'chrome_bright', 'grille_surround': 'satin_black', 'grille_surround_side': 'satin_black',
            'tail_grille_surround': 'satin_black', 'intakes': 'mech_intake_black', 'intake_lips': 'satin_black',
            'intake_fins': 'mech_carbon', 'side_skirt': 'mech_carbon', 'splitter': 'mech_carbon', 'diffuser': 'mech_carbon',
-           'engine_louvres': 'mech_carbon', 'engine_vent': 'mech_intake_black'}
+           'engine_louvres': 'mech_carbon', 'engine_vent': 'mech_intake_black',
+           'lamp_head_pocket': 'lamp_bucket_black'}
 if KIT == 'gt40':
     add('shut_lines', build_shut_lines(yA, yC), 'satin_black', body)
     for s, mparts, mg in build_mirrors():

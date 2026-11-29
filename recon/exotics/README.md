@@ -10,3 +10,8 @@ Seven cars from one builder: `c8` (mid-engine C8-style), `c2` ('63 split-window 
   The build declares its crisp lines (Kamm tail lip, cowl, greenhouse foot and buttress edge, nose outline) in out.features.json.
 - Profile fit (v2): `python3 fitprof.py REF.glb --car=c8 fit.json [--flip] [--plot=sheet.png]`, then build with `--spec=fit.json`.
   The reference only gives shape; it is scaled to the published size first (R1).
+
+## Real cars from Edgar's photos
+- `gt3rs`: Porsche 911 GT3 RS (992). Shape traced from Edgar's photo sheets (recon/gt3rs/), sizes and sources in
+  recon/gt3rs/SPECS.md. Its own kit pieces: `head_ovals` (911 upright oval headlamps with four-point lights), wing
+  `kind='swan'` (swan-neck uprights + upper flap), `fb_sig` (fender crown width; 911 fenders stand above the front lid).
