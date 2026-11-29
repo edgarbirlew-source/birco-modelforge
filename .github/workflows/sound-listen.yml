@@ -1,0 +1,54 @@
+# Gemini listens to engine clips (Edgar 2026-11-29: "use our Gemini API integration to do the audio/rhythm listening and
+# loop-locking work"). Sends each clip to the app, which holds the Gemini key, and saves what Gemini heard (clean idle,
+# held revs, blips, crackle, noise, loop points, pulse timing) on the sound-listens branch: listens/<run>/<clip>.json +
+# summary.md, and in the run summary. Signs in with its GitHub Actions identity token, so no secret is stored in GitHub.
+# Run: Actions > sound-listen > Run workflow, clips = comma-separated paths in this repo (e.g. tools/sound/clips/comet63.mp3).
+name: sound-listen
+on:
+  workflow_dispatch:
+    inputs:
+      clips: { description: 'comma-separated clip paths in this repo', required: true }
+      cylinders: { description: 'engine cylinders', default: '8' }
+      tag: { description: 'short name for this run (folder on the sound-listens branch)', default: '' }
+permissions:
+  contents: write
+  id-token: write
+concurrency:
+  group: sound-listen
+  cancel-in-progress: false
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Listen
+        env:
+          CLIPS: ${{ inputs.clips }}
+          CYL: ${{ inputs.cylinders }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set +e
+          command -v ffprobe >/dev/null || { sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          ffprobe -version | head -1
+          T=$(date -u +%Y%m%dT%H%M%SZ); [ -n "$TAG" ] && T="$T-$(printf %s "$TAG" | tr -c 'A-Za-z0-9_-' '-' | cut -c1-40)"
+          echo "T=$T" >> "$GITHUB_ENV"
+          cd main && node tools/sound/listen.mjs "../out/$T" $(echo "$CLIPS" | tr ',' ' '); code=$?; cd ..
+          [ -f "out/$T/summary.md" ] && cat "out/$T/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_ENV"
+      - name: Save on the sound-listens branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d "out/$T" ] || exit 0
+          mkdir sl && cd sl && git init -q && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name "modelforge-sound-listen"; git config user.email "modelforge-sound-listen@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin sound-listens >/dev/null; then git fetch -q --depth 5 origin sound-listens && git checkout -q -b sound-listens FETCH_HEAD
+          else git checkout -q --orphan sound-listens && printf '# What Gemini heard\n\nEngine clips listened to by Gemini, one folder per run under listens/, written by .github/workflows/sound-listen.yml.\n' > README.md && git add README.md && git commit -qm "Start sound-listens branch"; fi
+          mkdir -p listens && cp -r "../out/$T" listens/ && git add listens && git commit -qm "Sound listen $T" && git push -q origin HEAD:sound-listens
+      - name: Result
+        run: exit ${code:-1}

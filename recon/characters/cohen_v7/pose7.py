@@ -53,7 +53,7 @@ _tc=M['tcol'] if 'tcol' in M.files else _tc
 COL=np.r_[col0[:nA],np.tile([0.20,0.07,0.07],(int((tag==1).sum()),1)),_tc,col0[nA:]]
 # mouth inside: pink mucosa just behind the lips fading to a deep dark throat (was one flat dark red)
 _pi=np.where(tag==1)[0]; _lc=Vm[lp].mean(0); _dp=np.clip(((_lc-Vm[_pi])@G['fwd'])/0.03,0,1)
-COL[_pi]=np.array([0.52,0.24,0.24])[None]*(1-_dp[:,None])**1.4+np.array([0.07,0.02,0.02])[None]*(1-(1-_dp[:,None])**1.4)
+COL[_pi]=np.array([0.36,0.15,0.15])[None]*(1-_dp[:,None])**2.2+np.array([0.07,0.02,0.02])[None]*(1-(1-_dp[:,None])**1.4)
 GAIN={'mouthSmileLeft':1.8,'mouthSmileRight':1.8,'eyeSquintLeft':1.3,'eyeSquintRight':1.3}
 # ---- eyes: clean procedural eyeballs (sclera, iris in his colour from photo 11, pupil) instead of smeared photo paint ----
 import cv2,json as _js
@@ -193,6 +193,21 @@ _LOUT=[61,146,91,181,84,17,314,405,321,375,291]; _LINN=[308,324,318,402,317,14,8
 _inL=_Path(np.r_[_cn['UV'][_LOUT],_cn['UV'][_LINN]]).contains_points(_UV)
 _lipc=np.median(COL[_fi[_inL]],0); print('lip colour',_lipc) if __name__=='__main__' else None
 UPLIP_EVF=0.0014; UPLIP_EVD=0.0010
+# lower lip (Edgar 03:06Z "looks like he's biting his lower lip"): fuller, the red grown ~1 mm down, pouted forward;
+# while talking its inner edge drops away from the upper teeth so a dark mouth gap shows between them
+_lo=_cn['UV'][_LOUT]; _sdl=np.full(len(_UV),9.0)
+for _a,_b in zip(_lo[:-1],_lo[1:]):
+    _u=np.clip(((_UV-_a)@(_b-_a))/((_b-_a)@(_b-_a)),0,1); _sdl=np.minimum(_sdl,np.linalg.norm(_UV-(_a+_u[:,None]*(_b-_a)),axis=1))
+_li=_cn['UV'][_LINN]; _sdli=np.full(len(_UV),9.0)
+for _a,_b in zip(_li[:-1],_li[1:]):
+    _u=np.clip(((_UV-_a)@(_b-_a))/((_b-_a)@(_b-_a)),0,1); _sdli=np.minimum(_sdli,np.linalg.norm(_UV-(_a+_u[:,None]*(_b-_a)),axis=1))
+_cwl=np.clip(1-np.abs(_UV[:,0]-0.5)/0.10,0,1)**0.7
+LOLIP_X=float(__import__('os').environ.get('LOLIP_X','0.0040'))
+_lw=np.where(_inL,1.0,np.where((~_inU)&(_UV[:,1]>0.70),np.clip((LOLIP_X*_cwl-_sdl)/0.0025+0.5,0,1),0.0))
+LOLIP_W=np.zeros(len(Vm)); LOLIP_W[_fi]=_lw*np.clip(_cwl*1.5,0,1)
+LOLIP_IN=np.zeros(len(Vm)); LOLIP_IN[_fi]=np.where(_inL|(_sdli<0.004),np.clip(1-_sdli/0.018,0,1),0)*_cwl
+COL[:len(Vm)]=COL[:len(Vm)]*(1-0.45*LOLIP_W[:,None])+0.45*LOLIP_W[:,None]*(_lipc*np.array([1.0,0.95,0.96]))[None]
+Vm[:nA]+=LOLIP_W[:nA,None]*(G['fwd']*0.0007-G['ya']*0.0003)[None]
 UPLIP_POUT=float(__import__('os').environ.get('UPLIP_POUT','0.0007'))
 # smooth the photo paint around the upper lip first (removes dark specks of the old thin lip line), THEN paint the crisp red on top
 _lb=(np.maximum(UPLIP_W2,LIP_ROLL)[:nA]>0).astype(float)
@@ -240,6 +255,50 @@ def _smile_maps():
         lid=np.maximum(lid,np.exp(-(d/0.0018)**2))
     return ap,fold,lid
 _AP,_FOLD,_LID=_smile_maps()
+# ---- face folds and shadows (Edgar 03:04Z, marked: under the eyes, long nasolabial folds, chin crease, cheek/jaw sides by the ears) ----
+# Each is a 3D polyline on the rest head; a soft dark groove along it, a faint highlight on its upper/outer lip, and a shallow indent
+# so the 3/4 view shows real relief. Static strength is gentle (he's a kid); smiles deepen the nasolabial and under-eye ones.
+FOLD_K=float(__import__('os').environ.get('FOLD_K','0.5'))
+def _pl(V,pts):
+    d=np.full(len(V),9.0); tt=np.zeros(len(V)); L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pts,axis=0),axis=1))]
+    for i,(a,b) in enumerate(zip(pts[:-1],pts[1:])):
+        u=np.clip(((V-a)@(b-a))/((b-a)@(b-a)),0,1); dd=np.linalg.norm(V-(a+u[:,None]*(b-a)),axis=1); m=dd<d; d[m]=dd[m]; tt[m]=(L[i]+u[m]*(L[i+1]-L[i]))/L[-1]
+    return d,tt
+def _folds():
+    V=Vm[:nA]; P=lambda i: Vm[nS+i]; xa,ya,fw=G['xa'],G['ya'],G['fwd']
+    dark=np.zeros(nA); hi=np.zeros(nA); dent=np.zeros(nA); smile=np.zeros(nA)
+    def add(pts,w,amp,dep,hl_dir,sm=0.0,taper=(0.12,0.12)):
+        d,tt=_pl(V,np.array(pts)); env=np.clip(tt/taper[0],0,1)*np.clip((1-tt)/taper[1],0,1)
+        g=np.exp(-(d/w)**2)*env
+        side=((V-np.array(pts).mean(0))@hl_dir)
+        h=np.exp(-((d-1.6*w)/w)**2)*env*(side>0)
+        nonlocal dark,hi,dent,smile
+        dark=np.maximum(dark,amp*g); hi=np.maximum(hi,0.4*amp*h); dent=np.maximum(dent,dep*g); smile=np.maximum(smile,sm*g)
+    for s_,al,mc,ch in ((-1,129,61,172),(1,358,291,397)):
+        x=xa*s_
+        # nasolabial: from the nose wing, around the mouth corner, fading out beside the chin
+        A=P(al)+x*0.003-ya*0.001; B=P(mc)+x*0.0075+ya*0.0015; C=P(mc)+x*0.0065-ya*0.012; D=P(mc)+x*0.004-ya*0.022
+        add([A,(A+B)/2+x*0.0015,B,C,D],0.0022,0.09,0.0006,x,sm=0.20,taper=(0.06,0.35))
+        # under the eye: lower-lid crease close under the lashes, and the soft tear-trough arc below it
+        e0,e1,e2=(133,145,33) if s_<0 else (362,374,263)
+        lc=[P(e0)-ya*0.0025,P(e1)-ya*0.0035,P(e2)-ya*0.002+x*0.002]
+        add(lc,0.0013,0.10,0.0002,-ya,sm=0.10,taper=(0.10,0.25))
+        tr=[P(e0)-ya*0.006+x*0.001,P(e1)-ya*0.0095,P(e2)-ya*0.009+x*0.004]
+        add(tr,0.0026,0.07,0.0004,-ya,sm=0.08,taper=(0.05,0.45))
+        # cheek/jaw side by the ear: shadow where the cheek turns under toward the jaw
+        J=[P(234 if s_<0 else 454)-fw*0.002-ya*0.010,P(132 if s_<0 else 361)-fw*0.001,P(ch)+ya*0.004]
+        add(J,0.0045,0.12,0.0,fw,taper=(0.25,0.25))
+    # chin crease: an arc under the lower lip
+    c0=P(17)*0.7+P(152)*0.3+fw*0.0005
+    arc=[c0+xa*sx*0.012+ya*0.0035*abs(sx)**1.5 for sx in np.linspace(-1,1,9)]
+    add(arc,0.0022,0.13,0.0006,-ya,taper=(0.15,0.15))
+    return dark*FOLD_K,hi*FOLD_K,dent*FOLD_K,smile*FOLD_K
+_FD,_FH,_FN,_FS=_folds()
+COL[:nA]*=(1-_FD)[:,None]*np.array([1.0,0.985,0.985])[None]+0.0
+COL[:nA]=COL[:nA]*(1+_FH[:,None])
+_nrm=_tm.Trimesh(Vm[:nA],G['F'][(G['F']<nA).all(1)],process=False).vertex_normals
+Vm[:nA]-=_nrm*_FN[:,None]
+_FOLD=np.maximum(_FOLD,_FS/0.20)
 def smile_col(sm):
     if sm<=0.01: return COL
     c=COL.copy(); k=float(np.clip(sm,0,1))
@@ -256,10 +315,13 @@ def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0),hair_lag=(0.0,0.0)):
     for k,v in w.items():
         if v and k in names: V=V+Dm[names.index(k)]*v*GAIN.get(k,1.0)
     # the rest seal only applies to a closed mouth: as the jaw opens, the lips return to where the photos put them (upper lip back up off the teeth)
-    _o=min(1.0,2.5*w.get('jawOpen',0.0)+1.5*max(w.get('mouthUpperUpLeft',0.0),w.get('mouthUpperUpRight',0.0)))
+    _o=min(1.0,2.5*w.get('jawOpen',0.0)+2.0*w.get('lipGap',0.0)+1.5*max(w.get('mouthUpperUpLeft',0.0),w.get('mouthUpperUpRight',0.0)))
     if _o>0: V[lp]-=_sealD*_o
     # talking: the upper lip everts (rolls out and down) instead of tucking in over the teeth (Edgar 01:12Z)
     _ev=min(1.0,1.6*w.get('jawOpen',0.0)+0.6*(w.get('mouthSmileLeft',0.0)+w.get('mouthSmileRight',0.0))/2+0.8*max(w.get('mouthUpperUpLeft',0.0),w.get('mouthUpperUpRight',0.0)))
+    # lower lip parts from the upper teeth as soon as the jaw opens (no biting look); it stays full, rolling slightly out
+    _lv=min(1.0,3.0*w.get('jawOpen',0.0)+1.2*max(w.get('mouthLowerDownLeft',0.0),w.get('mouthLowerDownRight',0.0)))*(1-0.7*min(1.0,w.get('mouthClose',0.0)*3)); _lv=max(_lv,w.get('lipGap',0.0))
+    if _lv>0: V[:len(LOLIP_IN)]+=(LOLIP_IN[:,None]*_lv)*(-G['ya']*0.0022+G['fwd']*0.0006)[None]
     if _ev>0: V[:len(UPLIP_IN)]+=(UPLIP_IN[:,None]*_ev)*(G['fwd']*UPLIP_EVF-G['ya']*UPLIP_EVD)[None]
     # smiling: the upper lip lifts and stretches thinner over the teeth, rolling out at the border (not tucking in)
     _sm=(w.get('mouthSmileLeft',0.0)+w.get('mouthSmileRight',0.0))/2
@@ -289,7 +351,7 @@ def _mat():
     A0=posed({}); n=len(A0); z=np.zeros(n)
     skin=z.copy(); fp=np.arange(nS,nS+int(G['nface'])); skin[fp]=1.0
     ch=Vm[nS+152]; below=(Vm[:nA]-ch)@G['ya']<0.0; skin[:nA][below]=np.maximum(skin[:nA][below],1.0)
-    lip=z.copy(); lip[_fi[_inL]]=1.0; lip[:len(UPLIP_W2)]=np.maximum(lip[:len(UPLIP_W2)],UPLIP_W2)
+    lip=z.copy(); lip[_fi[_inL]]=1.0; lip[:len(LOLIP_W)]=np.maximum(lip[:len(LOLIP_W)],LOLIP_W); lip[:len(UPLIP_W2)]=np.maximum(lip[:len(UPLIP_W2)],UPLIP_W2)
     skin=np.clip(skin-lip,0,1)
     g=lambda c,r: np.exp(-(np.linalg.norm(A0-c,axis=1)/r)**2)
     freck=np.clip(g(Vm[nS+6],0.016)+g(Vm[nS+1],0.012)+0.8*g(Vm[nS+50]+G['ya']*0.008,0.016)+0.8*g(Vm[nS+280]+G['ya']*0.008,0.016),0,1)

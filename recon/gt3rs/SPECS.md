@@ -1,0 +1,55 @@
+# Porsche 911 GT3 RS (992, 2023) spec sheet
+
+Edgar sent two photo sheets on 2026-11-29 (`gt3rs_white_3views.jpg`, `gt3rs_black_manthey_3views.jpg`; cropped views in
+`photos/`). The photos decide the shape; the published figures below decide the size (rule R1). No badges, no "GT3 RS"
+lettering, no crest, no number plates. Gathered 2026-11-29.
+
+| Item | Value | Source |
+|---|---|---|
+| Length | 4,572 mm | all four sources agree |
+| Width without mirrors | 1,900 mm | all four sources agree |
+| Width with mirrors | 2,027 mm | all four sources agree |
+| Height | 1,322 mm (the wing top is the highest point; roof is about 3 cm lower in Edgar's side photo) | all four sources agree |
+| Wheelbase | 2,457 mm | all four sources agree |
+| Front track | 1,630 mm (Porsche data sheet); 1,601 mm (CarExpert) | sources disagree: the Porsche figure is used |
+| Rear track | 1,582 mm (Porsche data sheet); 1,553 mm (CarExpert) | sources disagree: the Porsche figure is used |
+| Ground clearance | 100 mm | CarExpert, Porsche configurator |
+| Front wheel / tyre | 10 J x 20, 275/35 ZR 20 (tyre about 700 mm tall) | Porsche data sheet, CarExpert |
+| Rear wheel / tyre | 13 J x 21, 335/30 ZR 21 (tyre about 734 mm tall) | Porsche data sheet, CarExpert |
+| Kerb weight (DIN) | 1,450 kg | all four sources agree |
+| Drag | cd 0.39, frontal area 2.21 m2 | Porsche data sheet |
+| Front / rear overhang | 1,014 / 1,101 mm | ESTIMATE: no source found; the 2,115 mm of overhang is split in the ratio seen in Edgar's white side photo |
+| Rear wing size | about 1.62 m span, 0.38 m main chord plus upper flap | ESTIMATE from the photos; not published |
+
+## Features taken from the photos (both sheets agree)
+- Upright oval LED headlamps on the noses of the raised front fenders, four-point daytime light inside each.
+- Front lid set down between the fenders, two large radiator exit vents in its front half.
+- Slatted vents on top of each front fender behind the headlamp; open arch exit behind each front wheel.
+- Three-opening black lower front with a splitter.
+- Slanted intake in each rear quarter behind the door; arch exit behind each rear wheel.
+- Swan-neck rear wing: uprights rise from the engine lid and hold the main plane from its top; upper flap; tall end plates.
+- Slim full-width rear light bar, louvred engine lid, black lower rear with diffuser, two centre exhausts.
+- Centre-lock forged wheels; yellow ceramic brake calipers (white car shows gold-yellow calipers).
+- The black car is a Manthey kit car (gold wheels, bigger end plates, rear diffuser fins). The builder follows the standard
+  car (white sheet); the Manthey sheet is used for shape only where both agree.
+
+## Colours
+Default plain red (Guards Red-style) or white; every colour is selectable in the app. No Gulf scheme (GT40 only).
+
+## Sources
+- [CE] https://www.carexpert.com.au/porsche/911/2024/gt3-rs/exterior-and-dimensions
+- [CFG] https://configurator.porsche.com/en-WW/model/992850/technical-data
+- [PDF] Porsche newsroom technical data sheet, MY 08/2022: https://download.newsroom.porsche.com/dam/jcr:1d390f77-93c3-49c0-89c7-634f5f02b26a/S22_3515_en.pdf
+- [UK] https://www.porsche.com/uk/models/911/911-gt3-rs/
+
+## Build
+`python3 recon/exotics/exotic_g1.py out.glb --car=gt3rs` (data `gt3rs()` in recon/exotics/cars.py). Side outline check:
+`python3 recon/gt3rs/side_overlay.py out.glb recon/gt3rs/photos/w_side.jpg ov.png --wheels=282,329,960,326 --ends=41,1219,418`.
+The side photo is a close perspective shot (its wheelbase looks 7% long against its length), so it is lined up on the
+bumper ends and the ground; the profile was traced from it with the wheel centres pinned to the real axles.
+
+## Versions
+- v1 (2026-11-29): first build. 3-API release review: Claude 4, Gemini 3, OpenAI 6, all "fix first" (cabin a wide box, weak hips, flat lid, boxy end plates).
+- v2 (2026-11-29): cabin narrows toward the tail (`gh_inset` as (y, inset) pairs, the 911 teardrop), smoother glass-to-body blend
+  (`gh_blend`), wider rear hips, taller front fenders, bigger rear window, cleaner lower intakes, full-span wing with slimmer
+  end plates, one continuous light bar, 10-spoke wheels. v1 archived.
