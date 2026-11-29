@@ -1,0 +1,92 @@
+{
+ "id": "ccc_widebody",
+ "title": "Widebody Pony",
+ "at": "2026-11-29T05:50:42.367Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A red widebody muscle coupe with a hex-mesh grille, hood scoop, swan-neck wing and tri-bar tail lamps, which matches the intended Widebody Pony well from the front and sides but falls apart in detail at the rear.",
+   "problems": [
+    {
+     "part": "Exhaust tips (rear bumper corners)",
+     "problem": "The tips read as bulky black lumps that poke sideways out past the bumper corners instead of sitting cleanly in cut-outs. The left one especially looks like a loose clump stuck onto the outside of the body.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear tail panel",
+     "problem": "The reflections across the tail panel between the lamps are streaky and rippled, so the surface reads as wavy rather than a smooth bowed panel.",
+     "severity": "major"
+    },
+    {
+     "part": "Tail lamp clusters",
+     "problem": "In the straight rear and rear three-quarter views, the left cluster shows two bars and looks cropped by the corner, while the right shows three. It reads as asymmetric or clipped.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing",
+     "problem": "From the side the wing looks small and perched on thin stalks right at the tail edge, so it reads as an afterthought rather than a planted swan-neck wing. The endplates are barely visible.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hood scoop",
+     "problem": "The scoop is a flat black block with a pale grey front face that looks like a slab set on the hood rather than blended into it.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear diffuser",
+     "problem": "The fins hang low and protrude below the bumper line in the rear three-quarter view, which makes the lower rear look heavy and cluttered.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The front end, side profile, wheels and paint are in good shape: the grille, lamps and splitter read cleanly and the wheels sit well in their arches. The rear still needs work, because the exhaust tips stick out of the bumper corners like loose lumps and the tail panel shows rippled reflections. Fix the exhausts and smooth the tail panel, then check that the tail lamps are symmetric before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Widebody modern pony/muscle car with a track-style rear wing and diffuser",
+   "problems": [
+    {
+     "part": "exhaust tips",
+     "problem": "The exhaust tips are asymmetrical and unfinished; the left cutout has a protruding pipe, while the right cutout has crumpled geometry with missing or misplaced exhaust pipes.",
+     "severity": "major"
+    },
+    {
+     "part": "wheel track width / fitment",
+     "problem": "Both front and rear wheels are noticeably sunken deep inside the flared widebody arches rather than sitting flush with the fenders.",
+     "severity": "minor"
+    },
+    {
+     "part": "front bumper corners",
+     "problem": "Visible shading pinching and faceted transitions where the bumper corners blend into the lower intake scoops and flared fenders.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear license plate",
+     "problem": "The license plate is an untextured blank white rectangle that stands out abruptly against the rear fascia.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The widebody silhouette and aggressive styling work well, but the model needs fixes first: specifically resolving the broken/asymmetrical exhaust pipes in the rear bumper and widening the wheel track so the tires fit the widebody arches properly."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, widebody modern muscle coupe with aggressive fender flares, a large rear wing, and crisp, cartoon-polished details; it matches the intended 'Widebody Pony' design very closely.",
+   "problems": [],
+   "summary": "This model is cleanly built and matches the intended design well, with crisp panel lines, smooth reflections, and all the key features present and well-placed. The glass, trim, and lamp details are all tidy, and there are no visible geometry or shading issues. It is ready for release into the game."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_widebody_mf14.jpg",
+  "ccc_widebody_mf14_views.jpg"
+ ]
+}

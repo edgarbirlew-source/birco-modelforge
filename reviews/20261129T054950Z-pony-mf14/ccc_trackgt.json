@@ -1,0 +1,102 @@
+{
+ "id": "ccc_trackgt",
+ "title": "Track Pony GT",
+ "at": "2026-11-29T05:50:19.435Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A white widebody pony-car track special with bronze rims, mesh grilles and a tall rear wing; it clearly reads as the intended Mustang-GTD-style Track Pony GT, but the rear end and some panel surfaces still look soft and unfinished.",
+   "problems": [
+    {
+     "part": "Tail panel and rear corners",
+     "problem": "In the rear close-up the tail panel and rounded rear corners show wavy, lumpy reflections. The lower right corner looks dented and uneven rather than a crisp, smooth surface, which undercuts the 'crisper edges' goal.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear quarter / C-pillar area",
+     "problem": "The surface around the hip and the quarter slot behind the door shows uneven shading and a slight pinch in the 3/4 views. The flare does not blend smoothly into the sail.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front bumper lower corner (side view)",
+     "problem": "The lower front corner where the splitter meets the intake shows a stepped, notched silhouette instead of the described flush taper into the bumper corner.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hood vents",
+     "problem": "The two hood vents read as flat white blocks sitting on the hood in the 3/4 views. Their openings only show dark from directly above, so they look like stuck-on boxes rather than recessed vents.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear diffuser reflectors",
+     "problem": "The small red/white rectangles on top of the diffuser beside the exhausts look like pasted-on blocks rather than integrated lamps or reflectors.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing endplates",
+     "problem": "In the side view the endplates read as a chunky box perched high at the very tail. The wing does not look 'further forward and lower' as described, and it looks oversized against the short deck.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps",
+     "problem": "The head lamps read as thin dark slits with small dots in the 3/4 views. The tri-bar LED fangs and projector barely register at game distance.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape, wheels, grille and pillars are now solid, and the car reads well as the Track Pony GT with clearly visible bronze rims. The rear end still has wavy, dented-looking surfaces on the tail panel and corners. Smaller rough spots remain at the front bumper corner, the hood vents and the diffuser lights. Smooth the tail and rear corners before release, and tidy the minor items if time allows."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Modern high-performance track-tuned muscle car inspired by the Mustang GTD with widebody aero and a swan-neck rear wing.",
+   "problems": [
+    {
+     "part": "front bumper / fender corner",
+     "problem": "Visible open gap and missing inner geometry behind the front headlight assembly in the side profile, showing empty space through the fender cavity.",
+     "severity": "major"
+    },
+    {
+     "part": "front wheel arch",
+     "problem": "The front wheel is shifted backwards in the arch rather than being centered.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear wing mounts",
+     "problem": "The wing uprights sit awkwardly far forward, anchoring directly into the edge of the rear glass / deck seam with thick, unrefined mounting blocks.",
+     "severity": "minor"
+    },
+    {
+     "part": "tail lights / rear fascia",
+     "problem": "The intended connecting light bar between the tri-bar tail lamp clusters is absent, leaving an uninterrupted blank mesh cavity.",
+     "severity": "minor"
+    },
+    {
+     "part": "front lower bumper intake",
+     "problem": "Visible faceting and harsh polygon edges around the lower chin spoiler and intake chamfers.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall silhouette and GT styling are solid, but the hollow opening visible behind the front headlight/fender corner in the side profile must be closed, and the front wheel alignment and wing mounting need cleanup before it is ready for the game."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A modern, muscular pony car with a race-tuned body kit, large rear wing, and distinctive LED lighting, closely matching the intended Track Pony GT design.",
+   "problems": [],
+   "summary": "This model is cleanly built and well-polished, with crisp edges, smooth surfaces, and all major features matching the intended design. The glass, trim, and body lines are sharp and correctly aligned, and the wheels now read clearly with the improved rim and tire contrast. No floating parts, holes, or major alignment issues are visible. It is ready for release into the game."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_trackgt_mf14.jpg",
+  "ccc_trackgt_mf14_views.jpg"
+ ]
+}
