@@ -700,6 +700,27 @@
     "*engine_cover"
    ],
    "reason": "lid line round the glass cover"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "arch_tub_liner"
+   ],
+   "reason": "v2: dark wheel-well tub set into each arch, its rim meets the arch edge of the skin"
+  },
+  {
+   "pair": [
+    "intake*",
+    "arch_tub_liner"
+   ],
+   "reason": "v3: a fender vent behind the wheel opens into the wheel-well tub (F40 style)"
+  },
+  {
+   "pair": [
+    "arch_tub_liner",
+    "underbody"
+   ],
+   "reason": "v3: the wheel-well tub ends on the floor pan"
   }
  ],
  "approved_small": [
