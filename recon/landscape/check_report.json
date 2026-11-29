@@ -1,0 +1,866 @@
+{
+"planter_square__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 44
+},
+"planter_square__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 44
+},
+"planter_square__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 44
+},
+"planter_pot_round__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 332
+},
+"planter_pot_round__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 192
+},
+"planter_pot_round__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 108
+},
+"planter_trough__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 264
+},
+"planter_trough__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 264
+},
+"planter_trough__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 264
+},
+"raised_bed_4x8__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 464
+},
+"raised_bed_4x8__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 464
+},
+"raised_bed_4x8__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 464
+},
+"edging_steel__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 110
+},
+"edging_steel__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 110
+},
+"edging_steel__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 110
+},
+"edging_brick_soldier__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 380
+},
+"edging_brick_soldier__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 380
+},
+"edging_brick_soldier__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 380
+},
+"edging_stone__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2730
+},
+"edging_stone__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 1762
+},
+"edging_stone__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 1762
+},
+"trellis_panel__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 1308
+},
+"trellis_panel__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 1308
+},
+"trellis_panel__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 1308
+},
+"arbor_arch__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 1654
+},
+"arbor_arch__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 1326
+},
+"arbor_arch__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 1106
+},
+"pergola_10x10__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2476
+},
+"pergola_10x10__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2476
+},
+"pergola_10x10__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2476
+},
+"gazebo_octagon_12__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2818
+},
+"gazebo_octagon_12__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2818
+},
+"gazebo_octagon_12__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2818
+},
+"bench_park__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 648
+},
+"bench_park__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 648
+},
+"bench_park__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 648
+},
+"bench_backless__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 44
+},
+"bench_backless__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 44
+},
+"bench_backless__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 44
+},
+"picnic_table__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 644
+},
+"picnic_table__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 644
+},
+"picnic_table__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 644
+},
+"fountain_tiered__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 1436
+},
+"fountain_tiered__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 814
+},
+"fountain_tiered__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 476
+},
+"bird_bath__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 476
+},
+"bird_bath__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 276
+},
+"bird_bath__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 156
+},
+"rain_garden_basin__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 5006
+},
+"rain_garden_basin__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2564
+},
+"rain_garden_basin__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 1166
+},
+"path_light__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 358
+},
+"path_light__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 220
+},
+"path_light__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 140
+},
+"bollard_light__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 84
+},
+"bollard_light__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 84
+},
+"bollard_light__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 84
+},
+"lamp_post__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 454
+},
+"lamp_post__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 338
+},
+"lamp_post__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 268
+},
+"street_light__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 260
+},
+"street_light__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 220
+},
+"street_light__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 196
+},
+"fence_privacy_6ft__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 1492
+},
+"fence_privacy_6ft__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 1492
+},
+"fence_privacy_6ft__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 1492
+},
+"fence_picket_4ft__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 1080
+},
+"fence_picket_4ft__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 1080
+},
+"fence_picket_4ft__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 1080
+},
+"fence_split_rail__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 264
+},
+"fence_split_rail__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 232
+},
+"fence_split_rail__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 184
+},
+"fence_wrought_iron__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2134
+},
+"fence_wrought_iron__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2134
+},
+"fence_wrought_iron__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2134
+},
+"fence_chain_link__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 256
+},
+"fence_chain_link__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 256
+},
+"fence_chain_link__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 256
+},
+"stone_wall_dry__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 3368
+},
+"stone_wall_dry__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2326
+},
+"stone_wall_dry__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2326
+},
+"retaining_wall_block__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 874
+},
+"retaining_wall_block__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 722
+},
+"retaining_wall_block__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 722
+},
+"paver_brick_herringbone__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2528
+},
+"paver_brick_herringbone__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2528
+},
+"paver_brick_herringbone__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2528
+},
+"paver_running_bond__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2540
+},
+"paver_running_bond__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2540
+},
+"paver_running_bond__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2540
+},
+"paver_square_slab__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 140
+},
+"paver_square_slab__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 140
+},
+"paver_square_slab__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 140
+},
+"stepping_stone__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 52
+},
+"stepping_stone__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 36
+},
+"stepping_stone__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 24
+},
+"bridge_garden_arched__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 3708
+},
+"bridge_garden_arched__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2816
+},
+"bridge_garden_arched__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 2388
+},
+"sprinkler_spray_popup__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 182
+},
+"sprinkler_spray_popup__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 182
+},
+"sprinkler_spray_popup__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 182
+},
+"sprinkler_rotor__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 194
+},
+"sprinkler_rotor__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 194
+},
+"sprinkler_rotor__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 194
+},
+"valve_box__lod0": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 44
+},
+"valve_box__lod1": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 44
+},
+"valve_box__lod2": {
+"watertight": true,
+"volume_positive": true,
+"bodies": 1,
+"open": 0,
+"pinched": 0,
+"tris": 44
+}
+}

@@ -1,0 +1,3472 @@
+{
+ "_doc": "Writes host/public/landscape/data/species.json and regions.json: the plant palette the landscape generator draws from. Sizes are typical mature height and spread in metres from published extension and nursery fact sheets (UGA Extension,\nNC State Extension Plant Toolbox, USDA PLANTS, USFS Silvics). They are ranges for an average landscape-grown plant,\nnot a measurement of one plant: size_basis says so on every entry. Zones are USDA hardiness zones.\nThe `standin` field names an existing ModelForge kit piece used ONLY to stand in for layout until the vegetation lanes\ndeliver the real species model; the library screen labels those 'Stand-in', never 'Finished'.",
+ "species": [
+  {
+   "id": "red_maple",
+   "name": "Red maple",
+   "botanical": "Acer rubrum",
+   "group": "deciduous_tree",
+   "height_m": [
+    12.19,
+    18.29
+   ],
+   "spread_m": [
+    9.14,
+    12.19
+   ],
+   "zones": [
+    3,
+    9
+   ],
+   "form": "upright",
+   "regions": [
+    "ga_piedmont",
+    "ga_mountains",
+    "ga_coastal",
+    "northeast",
+    "midwest"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#maple_a",
+    "scn_trees#maple_b"
+   ],
+   "model": null,
+   "autumn": "red"
+  },
+  {
+   "id": "sugar_maple",
+   "name": "Sugar maple",
+   "botanical": "Acer saccharum",
+   "group": "deciduous_tree",
+   "height_m": [
+    18.29,
+    22.86
+   ],
+   "spread_m": [
+    12.19,
+    15.24
+   ],
+   "zones": [
+    3,
+    8
+   ],
+   "form": "upright",
+   "regions": [
+    "ga_mountains",
+    "northeast",
+    "midwest"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#maple_a",
+    "scn_trees#maple_b"
+   ],
+   "model": null,
+   "autumn": "orange"
+  },
+  {
+   "id": "silver_maple",
+   "name": "Silver maple",
+   "botanical": "Acer saccharinum",
+   "group": "deciduous_tree",
+   "height_m": [
+    15.24,
+    21.34
+   ],
+   "spread_m": [
+    10.67,
+    15.24
+   ],
+   "zones": [
+    3,
+    9
+   ],
+   "form": "spreading",
+   "regions": [
+    "ga_piedmont",
+    "northeast",
+    "midwest"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#cottonwood_a",
+    "scn_trees#cottonwood_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "japanese_maple",
+   "name": "Japanese maple",
+   "botanical": "Acer palmatum",
+   "group": "flowering_tree",
+   "height_m": [
+    4.57,
+    7.62
+   ],
+   "spread_m": [
+    4.57,
+    7.62
+   ],
+   "zones": [
+    5,
+    8
+   ],
+   "form": "small_round",
+   "regions": [
+    "ga_piedmont",
+    "ga_mountains",
+    "northeast",
+    "pacific_nw"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#oak_b"
+   ],
+   "model": null,
+   "autumn": "red"
+  },
+  {
+   "id": "white_oak",
+   "name": "White oak",
+   "botanical": "Quercus alba",
+   "group": "deciduous_tree",
+   "height_m": [
+    15.24,
+    24.38
+   ],
+   "spread_m": [
+    15.24,
+    24.38
+   ],
+   "zones": [
+    3,
+    9
+   ],
+   "form": "broad",
+   "regions": [
+    "ga_piedmont",
+    "ga_mountains",
+    "northeast",
+    "midwest"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#oak_a",
+    "scn_trees#oak_b"
+   ],
+   "model": null,
+   "autumn": "russet"
+  },
+  {
+   "id": "red_oak",
+   "name": "Northern red oak",
+   "botanical": "Quercus rubra",
+   "group": "deciduous_tree",
+   "height_m": [
+    18.29,
+    22.86
+   ],
+   "spread_m": [
+    13.72,
+    15.24
+   ],
+   "zones": [
+    3,
+    8
+   ],
+   "form": "broad",
+   "regions": [
+    "ga_mountains",
+    "ga_piedmont",
+    "northeast",
+    "midwest"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#oak_a",
+    "scn_trees#oak_b"
+   ],
+   "model": null,
+   "autumn": "red"
+  },
+  {
+   "id": "live_oak",
+   "name": "Southern live oak",
+   "botanical": "Quercus virginiana",
+   "group": "deciduous_tree",
+   "height_m": [
+    12.19,
+    24.38
+   ],
+   "spread_m": [
+    18.29,
+    30.48
+   ],
+   "zones": [
+    8,
+    11
+   ],
+   "form": "broad",
+   "regions": [
+    "ga_coastal",
+    "florida"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#oak_a",
+    "scn_trees#oak_b"
+   ],
+   "model": null,
+   "evergreen": true
+  },
+  {
+   "id": "water_oak",
+   "name": "Water oak",
+   "botanical": "Quercus nigra",
+   "group": "deciduous_tree",
+   "height_m": [
+    15.24,
+    24.38
+   ],
+   "spread_m": [
+    12.19,
+    18.29
+   ],
+   "zones": [
+    6,
+    9
+   ],
+   "form": "broad",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#oak_a",
+    "scn_trees#oak_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "willow_oak",
+   "name": "Willow oak",
+   "botanical": "Quercus phellos",
+   "group": "deciduous_tree",
+   "height_m": [
+    12.19,
+    22.86
+   ],
+   "spread_m": [
+    9.14,
+    15.24
+   ],
+   "zones": [
+    5,
+    9
+   ],
+   "form": "upright",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#maple_a",
+    "scn_trees#maple_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "southern_red_oak",
+   "name": "Southern red oak",
+   "botanical": "Quercus falcata",
+   "group": "deciduous_tree",
+   "height_m": [
+    18.29,
+    24.38
+   ],
+   "spread_m": [
+    12.19,
+    15.24
+   ],
+   "zones": [
+    6,
+    9
+   ],
+   "form": "broad",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#oak_a",
+    "scn_trees#oak_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "river_birch",
+   "name": "River birch",
+   "botanical": "Betula nigra",
+   "group": "deciduous_tree",
+   "height_m": [
+    12.19,
+    21.34
+   ],
+   "spread_m": [
+    12.19,
+    18.29
+   ],
+   "zones": [
+    4,
+    9
+   ],
+   "form": "slender",
+   "regions": [
+    "ga_piedmont",
+    "ga_mountains",
+    "northeast"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#birch_a",
+    "scn_trees#birch_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "sycamore",
+   "name": "American sycamore",
+   "botanical": "Platanus occidentalis",
+   "group": "deciduous_tree",
+   "height_m": [
+    22.86,
+    30.48
+   ],
+   "spread_m": [
+    22.86,
+    30.48
+   ],
+   "zones": [
+    4,
+    9
+   ],
+   "form": "spreading",
+   "regions": [
+    "ga_piedmont",
+    "ga_mountains",
+    "northeast",
+    "midwest"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#cottonwood_a",
+    "scn_trees#cottonwood_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "sweetgum",
+   "name": "Sweetgum",
+   "botanical": "Liquidambar styraciflua",
+   "group": "deciduous_tree",
+   "height_m": [
+    18.29,
+    22.86
+   ],
+   "spread_m": [
+    12.19,
+    15.24
+   ],
+   "zones": [
+    5,
+    9
+   ],
+   "form": "upright",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#maple_a",
+    "scn_trees#maple_b"
+   ],
+   "model": null,
+   "autumn": "purple"
+  },
+  {
+   "id": "tulip_poplar",
+   "name": "Tulip poplar",
+   "botanical": "Liriodendron tulipifera",
+   "group": "deciduous_tree",
+   "height_m": [
+    21.34,
+    27.43
+   ],
+   "spread_m": [
+    10.67,
+    15.24
+   ],
+   "zones": [
+    4,
+    9
+   ],
+   "form": "upright",
+   "regions": [
+    "ga_piedmont",
+    "ga_mountains",
+    "northeast"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#maple_a",
+    "scn_trees#maple_b"
+   ],
+   "model": null,
+   "autumn": "yellow"
+  },
+  {
+   "id": "pecan",
+   "name": "Pecan",
+   "botanical": "Carya illinoinensis",
+   "group": "fruit_tree",
+   "height_m": [
+    21.34,
+    30.48
+   ],
+   "spread_m": [
+    12.19,
+    22.86
+   ],
+   "zones": [
+    5,
+    9
+   ],
+   "form": "broad",
+   "regions": [
+    "ga_coastal",
+    "ga_piedmont"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#oak_a",
+    "scn_trees#oak_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "hickory",
+   "name": "Shagbark hickory",
+   "botanical": "Carya ovata",
+   "group": "deciduous_tree",
+   "height_m": [
+    18.29,
+    24.38
+   ],
+   "spread_m": [
+    7.62,
+    12.19
+   ],
+   "zones": [
+    4,
+    8
+   ],
+   "form": "upright",
+   "regions": [
+    "ga_piedmont",
+    "ga_mountains",
+    "midwest"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#maple_a",
+    "scn_trees#maple_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "black_gum",
+   "name": "Black gum",
+   "botanical": "Nyssa sylvatica",
+   "group": "deciduous_tree",
+   "height_m": [
+    9.14,
+    15.24
+   ],
+   "spread_m": [
+    6.1,
+    9.14
+   ],
+   "zones": [
+    4,
+    9
+   ],
+   "form": "upright",
+   "regions": [
+    "ga_piedmont",
+    "ga_mountains",
+    "ga_coastal"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#maple_a",
+    "scn_trees#maple_b"
+   ],
+   "model": null,
+   "autumn": "red"
+  },
+  {
+   "id": "bald_cypress",
+   "name": "Bald cypress",
+   "botanical": "Taxodium distichum",
+   "group": "conifer",
+   "height_m": [
+    15.24,
+    21.34
+   ],
+   "spread_m": [
+    6.1,
+    9.14
+   ],
+   "zones": [
+    4,
+    10
+   ],
+   "form": "pyramid",
+   "regions": [
+    "ga_coastal",
+    "florida"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#spruce_a",
+    "scn_trees#fir_a"
+   ],
+   "model": null
+  },
+  {
+   "id": "weeping_willow",
+   "name": "Weeping willow",
+   "botanical": "Salix babylonica",
+   "group": "deciduous_tree",
+   "height_m": [
+    9.14,
+    12.19
+   ],
+   "spread_m": [
+    9.14,
+    12.19
+   ],
+   "zones": [
+    6,
+    8
+   ],
+   "form": "spreading",
+   "regions": [
+    "ga_piedmont",
+    "northeast"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#cottonwood_a",
+    "scn_trees#cottonwood_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "cottonwood",
+   "name": "Eastern cottonwood",
+   "botanical": "Populus deltoides",
+   "group": "deciduous_tree",
+   "height_m": [
+    22.86,
+    30.48
+   ],
+   "spread_m": [
+    15.24,
+    22.86
+   ],
+   "zones": [
+    2,
+    9
+   ],
+   "form": "spreading",
+   "regions": [
+    "midwest",
+    "prairie"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#cottonwood_a",
+    "scn_trees#cottonwood_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "aspen",
+   "name": "Quaking aspen",
+   "botanical": "Populus tremuloides",
+   "group": "deciduous_tree",
+   "height_m": [
+    12.19,
+    15.24
+   ],
+   "spread_m": [
+    6.1,
+    9.14
+   ],
+   "zones": [
+    1,
+    7
+   ],
+   "form": "slender",
+   "regions": [
+    "mountain_west"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#birch_a",
+    "scn_trees#birch_b"
+   ],
+   "model": null,
+   "autumn": "yellow"
+  },
+  {
+   "id": "american_elm",
+   "name": "American elm",
+   "botanical": "Ulmus americana",
+   "group": "deciduous_tree",
+   "height_m": [
+    18.29,
+    24.38
+   ],
+   "spread_m": [
+    12.19,
+    18.29
+   ],
+   "zones": [
+    3,
+    9
+   ],
+   "form": "spreading",
+   "regions": [
+    "northeast",
+    "midwest"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#cottonwood_a",
+    "scn_trees#cottonwood_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "ginkgo",
+   "name": "Ginkgo",
+   "botanical": "Ginkgo biloba",
+   "group": "deciduous_tree",
+   "height_m": [
+    15.24,
+    24.38
+   ],
+   "spread_m": [
+    9.14,
+    12.19
+   ],
+   "zones": [
+    3,
+    8
+   ],
+   "form": "upright",
+   "regions": [
+    "ga_piedmont",
+    "northeast"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#maple_a",
+    "scn_trees#maple_b"
+   ],
+   "model": null,
+   "autumn": "yellow"
+  },
+  {
+   "id": "loblolly_pine",
+   "name": "Loblolly pine",
+   "botanical": "Pinus taeda",
+   "group": "conifer",
+   "height_m": [
+    18.29,
+    27.43
+   ],
+   "spread_m": [
+    7.62,
+    10.67
+   ],
+   "zones": [
+    6,
+    9
+   ],
+   "form": "pine",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#pine_a",
+    "scn_trees#pine_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "longleaf_pine",
+   "name": "Longleaf pine",
+   "botanical": "Pinus palustris",
+   "group": "conifer",
+   "height_m": [
+    24.38,
+    30.48
+   ],
+   "spread_m": [
+    9.14,
+    12.19
+   ],
+   "zones": [
+    7,
+    10
+   ],
+   "form": "pine",
+   "regions": [
+    "ga_coastal",
+    "florida"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#pine_a",
+    "scn_trees#pine_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "shortleaf_pine",
+   "name": "Shortleaf pine",
+   "botanical": "Pinus echinata",
+   "group": "conifer",
+   "height_m": [
+    24.38,
+    30.48
+   ],
+   "spread_m": [
+    6.1,
+    10.67
+   ],
+   "zones": [
+    6,
+    9
+   ],
+   "form": "pine",
+   "regions": [
+    "ga_piedmont",
+    "ga_mountains"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#pine_a",
+    "scn_trees#pine_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "slash_pine",
+   "name": "Slash pine",
+   "botanical": "Pinus elliottii",
+   "group": "conifer",
+   "height_m": [
+    18.29,
+    30.48
+   ],
+   "spread_m": [
+    9.14,
+    15.24
+   ],
+   "zones": [
+    7,
+    10
+   ],
+   "form": "pine",
+   "regions": [
+    "ga_coastal",
+    "florida"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#pine_a",
+    "scn_trees#pine_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "white_pine",
+   "name": "Eastern white pine",
+   "botanical": "Pinus strobus",
+   "group": "conifer",
+   "height_m": [
+    15.24,
+    24.38
+   ],
+   "spread_m": [
+    6.1,
+    12.19
+   ],
+   "zones": [
+    3,
+    8
+   ],
+   "form": "pine",
+   "regions": [
+    "ga_mountains",
+    "northeast"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#pine_a",
+    "scn_trees#pine_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "virginia_pine",
+   "name": "Virginia pine",
+   "botanical": "Pinus virginiana",
+   "group": "conifer",
+   "height_m": [
+    4.57,
+    12.19
+   ],
+   "spread_m": [
+    3.05,
+    9.14
+   ],
+   "zones": [
+    5,
+    8
+   ],
+   "form": "pine",
+   "regions": [
+    "ga_piedmont",
+    "ga_mountains"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#pine_a",
+    "scn_trees#pine_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "ponderosa_pine",
+   "name": "Ponderosa pine",
+   "botanical": "Pinus ponderosa",
+   "group": "conifer",
+   "height_m": [
+    18.29,
+    30.48
+   ],
+   "spread_m": [
+    7.62,
+    9.14
+   ],
+   "zones": [
+    3,
+    7
+   ],
+   "form": "pine",
+   "regions": [
+    "mountain_west",
+    "desert_sw"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#pine_a",
+    "scn_trees#pine_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "blue_spruce",
+   "name": "Colorado blue spruce",
+   "botanical": "Picea pungens",
+   "group": "conifer",
+   "height_m": [
+    9.14,
+    18.29
+   ],
+   "spread_m": [
+    3.05,
+    6.1
+   ],
+   "zones": [
+    2,
+    7
+   ],
+   "form": "pyramid",
+   "regions": [
+    "mountain_west",
+    "northeast"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#spruce_a",
+    "scn_trees#fir_a"
+   ],
+   "model": null
+  },
+  {
+   "id": "norway_spruce",
+   "name": "Norway spruce",
+   "botanical": "Picea abies",
+   "group": "conifer",
+   "height_m": [
+    12.19,
+    18.29
+   ],
+   "spread_m": [
+    7.62,
+    9.14
+   ],
+   "zones": [
+    2,
+    7
+   ],
+   "form": "pyramid",
+   "regions": [
+    "northeast",
+    "midwest"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#spruce_a",
+    "scn_trees#fir_a"
+   ],
+   "model": null
+  },
+  {
+   "id": "douglas_fir",
+   "name": "Douglas fir",
+   "botanical": "Pseudotsuga menziesii",
+   "group": "conifer",
+   "height_m": [
+    12.19,
+    24.38
+   ],
+   "spread_m": [
+    3.66,
+    6.1
+   ],
+   "zones": [
+    4,
+    6
+   ],
+   "form": "pyramid",
+   "regions": [
+    "pacific_nw",
+    "mountain_west"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#spruce_a",
+    "scn_trees#fir_a"
+   ],
+   "model": null
+  },
+  {
+   "id": "fraser_fir",
+   "name": "Fraser fir",
+   "botanical": "Abies fraseri",
+   "group": "conifer",
+   "height_m": [
+    9.14,
+    15.24
+   ],
+   "spread_m": [
+    4.57,
+    7.62
+   ],
+   "zones": [
+    4,
+    7
+   ],
+   "form": "pyramid",
+   "regions": [
+    "ga_mountains"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#spruce_a",
+    "scn_trees#fir_a"
+   ],
+   "model": null
+  },
+  {
+   "id": "eastern_hemlock",
+   "name": "Eastern hemlock",
+   "botanical": "Tsuga canadensis",
+   "group": "conifer",
+   "height_m": [
+    12.19,
+    21.34
+   ],
+   "spread_m": [
+    7.62,
+    10.67
+   ],
+   "zones": [
+    3,
+    7
+   ],
+   "form": "pyramid",
+   "regions": [
+    "ga_mountains",
+    "northeast"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#spruce_a",
+    "scn_trees#fir_a"
+   ],
+   "model": null
+  },
+  {
+   "id": "eastern_red_cedar",
+   "name": "Eastern red cedar",
+   "botanical": "Juniperus virginiana",
+   "group": "conifer",
+   "height_m": [
+    9.14,
+    19.81
+   ],
+   "spread_m": [
+    2.44,
+    7.62
+   ],
+   "zones": [
+    2,
+    9
+   ],
+   "form": "pyramid",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal",
+    "midwest",
+    "prairie"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#spruce_a",
+    "scn_trees#fir_a"
+   ],
+   "model": null
+  },
+  {
+   "id": "leyland_cypress",
+   "name": "Leyland cypress",
+   "botanical": "x Cuprocyparis leylandii",
+   "group": "conifer",
+   "height_m": [
+    18.29,
+    21.34
+   ],
+   "spread_m": [
+    4.57,
+    7.62
+   ],
+   "zones": [
+    6,
+    10
+   ],
+   "form": "pyramid",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#spruce_a",
+    "scn_trees#fir_a"
+   ],
+   "model": null,
+   "screen": true
+  },
+  {
+   "id": "italian_cypress",
+   "name": "Italian cypress",
+   "botanical": "Cupressus sempervirens",
+   "group": "conifer",
+   "height_m": [
+    12.19,
+    18.29
+   ],
+   "spread_m": [
+    1.52,
+    3.05
+   ],
+   "zones": [
+    7,
+    10
+   ],
+   "form": "column",
+   "regions": [
+    "mediterranean",
+    "desert_sw"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#spruce_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "arborvitae_green_giant",
+   "name": "Arborvitae 'Green Giant'",
+   "botanical": "Thuja standishii x plicata",
+   "group": "conifer",
+   "height_m": [
+    12.19,
+    18.29
+   ],
+   "spread_m": [
+    3.66,
+    6.1
+   ],
+   "zones": [
+    5,
+    8
+   ],
+   "form": "column",
+   "regions": [
+    "ga_piedmont",
+    "northeast"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#spruce_b"
+   ],
+   "model": null,
+   "screen": true
+  },
+  {
+   "id": "southern_magnolia",
+   "name": "Southern magnolia",
+   "botanical": "Magnolia grandiflora",
+   "group": "flowering_tree",
+   "height_m": [
+    18.29,
+    24.38
+   ],
+   "spread_m": [
+    9.14,
+    12.19
+   ],
+   "zones": [
+    6,
+    10
+   ],
+   "form": "pyramid_broad",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal",
+    "florida"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#fir_b"
+   ],
+   "model": null,
+   "evergreen": true,
+   "bloom": "late spring",
+   "flower": "white"
+  },
+  {
+   "id": "american_holly",
+   "name": "American holly",
+   "botanical": "Ilex opaca",
+   "group": "flowering_tree",
+   "height_m": [
+    4.57,
+    9.14
+   ],
+   "spread_m": [
+    3.05,
+    6.1
+   ],
+   "zones": [
+    5,
+    9
+   ],
+   "form": "pyramid_broad",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal",
+    "ga_mountains"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#fir_b"
+   ],
+   "model": null,
+   "evergreen": true
+  },
+  {
+   "id": "redwood",
+   "name": "Coast redwood",
+   "botanical": "Sequoia sempervirens",
+   "group": "conifer",
+   "height_m": [
+    60.96,
+    91.44
+   ],
+   "spread_m": [
+    9.14,
+    15.24
+   ],
+   "zones": [
+    7,
+    9
+   ],
+   "form": "pyramid",
+   "regions": [
+    "pacific_nw"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#spruce_a",
+    "scn_trees#fir_a"
+   ],
+   "model": null
+  },
+  {
+   "id": "flowering_dogwood",
+   "name": "Flowering dogwood",
+   "botanical": "Cornus florida",
+   "group": "flowering_tree",
+   "height_m": [
+    4.57,
+    9.14
+   ],
+   "spread_m": [
+    4.57,
+    9.14
+   ],
+   "zones": [
+    5,
+    9
+   ],
+   "form": "small_round",
+   "regions": [
+    "ga_piedmont",
+    "ga_mountains",
+    "ga_coastal",
+    "northeast"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#oak_b"
+   ],
+   "model": null,
+   "bloom": "spring",
+   "flower": "white",
+   "autumn": "red"
+  },
+  {
+   "id": "eastern_redbud",
+   "name": "Eastern redbud",
+   "botanical": "Cercis canadensis",
+   "group": "flowering_tree",
+   "height_m": [
+    6.1,
+    9.14
+   ],
+   "spread_m": [
+    7.62,
+    10.67
+   ],
+   "zones": [
+    4,
+    9
+   ],
+   "form": "small_round",
+   "regions": [
+    "ga_piedmont",
+    "ga_mountains",
+    "midwest"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#oak_b"
+   ],
+   "model": null,
+   "bloom": "early spring",
+   "flower": "magenta"
+  },
+  {
+   "id": "crape_myrtle",
+   "name": "Crape myrtle",
+   "botanical": "Lagerstroemia indica",
+   "group": "flowering_tree",
+   "height_m": [
+    4.57,
+    7.62
+   ],
+   "spread_m": [
+    4.57,
+    7.62
+   ],
+   "zones": [
+    7,
+    9
+   ],
+   "form": "vase",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal",
+    "florida",
+    "desert_sw"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#maple_b"
+   ],
+   "model": null,
+   "bloom": "summer",
+   "flower": "pink"
+  },
+  {
+   "id": "yoshino_cherry",
+   "name": "Yoshino cherry",
+   "botanical": "Prunus x yedoensis",
+   "group": "flowering_tree",
+   "height_m": [
+    12.19,
+    15.24
+   ],
+   "spread_m": [
+    12.19,
+    15.24
+   ],
+   "zones": [
+    5,
+    8
+   ],
+   "form": "small_round",
+   "regions": [
+    "ga_piedmont",
+    "northeast",
+    "pacific_nw"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#oak_b"
+   ],
+   "model": null,
+   "bloom": "early spring",
+   "flower": "pale pink"
+  },
+  {
+   "id": "saucer_magnolia",
+   "name": "Saucer magnolia",
+   "botanical": "Magnolia x soulangeana",
+   "group": "flowering_tree",
+   "height_m": [
+    6.1,
+    9.14
+   ],
+   "spread_m": [
+    6.1,
+    9.14
+   ],
+   "zones": [
+    4,
+    9
+   ],
+   "form": "small_round",
+   "regions": [
+    "ga_piedmont",
+    "northeast"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#oak_b"
+   ],
+   "model": null,
+   "bloom": "early spring",
+   "flower": "pink"
+  },
+  {
+   "id": "crabapple",
+   "name": "Flowering crabapple",
+   "botanical": "Malus spp.",
+   "group": "flowering_tree",
+   "height_m": [
+    4.57,
+    7.62
+   ],
+   "spread_m": [
+    4.57,
+    7.62
+   ],
+   "zones": [
+    4,
+    8
+   ],
+   "form": "small_round",
+   "regions": [
+    "northeast",
+    "midwest",
+    "ga_mountains"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#oak_b"
+   ],
+   "model": null,
+   "bloom": "spring",
+   "flower": "pink"
+  },
+  {
+   "id": "jacaranda",
+   "name": "Jacaranda",
+   "botanical": "Jacaranda mimosifolia",
+   "group": "flowering_tree",
+   "height_m": [
+    7.62,
+    12.19
+   ],
+   "spread_m": [
+    4.57,
+    9.14
+   ],
+   "zones": [
+    10,
+    11
+   ],
+   "form": "spreading",
+   "regions": [
+    "florida",
+    "mediterranean"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#cottonwood_a",
+    "scn_trees#cottonwood_b"
+   ],
+   "model": null,
+   "bloom": "late spring",
+   "flower": "lavender"
+  },
+  {
+   "id": "desert_willow",
+   "name": "Desert willow",
+   "botanical": "Chilopsis linearis",
+   "group": "flowering_tree",
+   "height_m": [
+    4.57,
+    7.62
+   ],
+   "spread_m": [
+    4.57,
+    7.62
+   ],
+   "zones": [
+    7,
+    11
+   ],
+   "form": "vase",
+   "regions": [
+    "desert_sw"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#maple_b"
+   ],
+   "model": null,
+   "bloom": "summer",
+   "flower": "pink"
+  },
+  {
+   "id": "apple",
+   "name": "Apple (semi-dwarf)",
+   "botanical": "Malus domestica",
+   "group": "fruit_tree",
+   "height_m": [
+    3.66,
+    4.57
+   ],
+   "spread_m": [
+    3.66,
+    4.57
+   ],
+   "zones": [
+    4,
+    8
+   ],
+   "form": "small_round",
+   "regions": [
+    "ga_mountains",
+    "northeast",
+    "midwest",
+    "pacific_nw"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#oak_b"
+   ],
+   "model": null,
+   "bloom": "spring",
+   "flower": "white",
+   "fruit": "red",
+   "orchard_spacing_ft": 15
+  },
+  {
+   "id": "peach",
+   "name": "Peach",
+   "botanical": "Prunus persica",
+   "group": "fruit_tree",
+   "height_m": [
+    4.57,
+    6.1
+   ],
+   "spread_m": [
+    4.57,
+    6.1
+   ],
+   "zones": [
+    5,
+    9
+   ],
+   "form": "vase",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#maple_b"
+   ],
+   "model": null,
+   "bloom": "early spring",
+   "flower": "pink",
+   "fruit": "peach",
+   "orchard_spacing_ft": 20
+  },
+  {
+   "id": "pear",
+   "name": "Pear",
+   "botanical": "Pyrus communis",
+   "group": "fruit_tree",
+   "height_m": [
+    4.57,
+    7.62
+   ],
+   "spread_m": [
+    3.66,
+    4.57
+   ],
+   "zones": [
+    4,
+    9
+   ],
+   "form": "upright",
+   "regions": [
+    "ga_piedmont",
+    "northeast",
+    "pacific_nw"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#maple_a",
+    "scn_trees#maple_b"
+   ],
+   "model": null,
+   "bloom": "spring",
+   "flower": "white",
+   "orchard_spacing_ft": 18
+  },
+  {
+   "id": "orange",
+   "name": "Sweet orange",
+   "botanical": "Citrus sinensis",
+   "group": "fruit_tree",
+   "height_m": [
+    4.57,
+    7.62
+   ],
+   "spread_m": [
+    4.57,
+    6.1
+   ],
+   "zones": [
+    9,
+    11
+   ],
+   "form": "small_round",
+   "regions": [
+    "florida",
+    "mediterranean"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#oak_b"
+   ],
+   "model": null,
+   "evergreen": true,
+   "fruit": "orange",
+   "orchard_spacing_ft": 20
+  },
+  {
+   "id": "olive",
+   "name": "Olive",
+   "botanical": "Olea europaea",
+   "group": "fruit_tree",
+   "height_m": [
+    6.1,
+    9.14
+   ],
+   "spread_m": [
+    6.1,
+    9.14
+   ],
+   "zones": [
+    8,
+    11
+   ],
+   "form": "small_round",
+   "regions": [
+    "mediterranean",
+    "desert_sw"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#oak_b"
+   ],
+   "model": null,
+   "evergreen": true,
+   "orchard_spacing_ft": 20
+  },
+  {
+   "id": "fig",
+   "name": "Common fig",
+   "botanical": "Ficus carica",
+   "group": "fruit_tree",
+   "height_m": [
+    3.05,
+    9.14
+   ],
+   "spread_m": [
+    3.05,
+    9.14
+   ],
+   "zones": [
+    7,
+    11
+   ],
+   "form": "small_round",
+   "regions": [
+    "ga_coastal",
+    "ga_piedmont",
+    "mediterranean"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#oak_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "grape",
+   "name": "Grape vine (trellised)",
+   "botanical": "Vitis vinifera / V. rotundifolia",
+   "group": "vine",
+   "height_m": [
+    1.52,
+    1.83
+   ],
+   "spread_m": [
+    1.83,
+    2.44
+   ],
+   "zones": [
+    6,
+    10
+   ],
+   "form": "vine",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal",
+    "mediterranean",
+    "pacific_nw"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": null,
+   "model": null,
+   "row_spacing_ft": 9,
+   "vine_spacing_ft": 6
+  },
+  {
+   "id": "sabal_palm",
+   "name": "Sabal (cabbage) palm",
+   "botanical": "Sabal palmetto",
+   "group": "palm",
+   "height_m": [
+    12.19,
+    15.24
+   ],
+   "spread_m": [
+    3.05,
+    4.57
+   ],
+   "zones": [
+    8,
+    11
+   ],
+   "form": "palm",
+   "regions": [
+    "ga_coastal",
+    "florida"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": null,
+   "model": null
+  },
+  {
+   "id": "coconut_palm",
+   "name": "Coconut palm",
+   "botanical": "Cocos nucifera",
+   "group": "palm",
+   "height_m": [
+    15.24,
+    24.38
+   ],
+   "spread_m": [
+    6.1,
+    7.62
+   ],
+   "zones": [
+    10,
+    11
+   ],
+   "form": "palm",
+   "regions": [
+    "florida",
+    "tropical"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": null,
+   "model": null
+  },
+  {
+   "id": "queen_palm",
+   "name": "Queen palm",
+   "botanical": "Syagrus romanzoffiana",
+   "group": "palm",
+   "height_m": [
+    7.62,
+    12.19
+   ],
+   "spread_m": [
+    4.57,
+    6.1
+   ],
+   "zones": [
+    9,
+    11
+   ],
+   "form": "palm",
+   "regions": [
+    "florida",
+    "mediterranean"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": null,
+   "model": null
+  },
+  {
+   "id": "date_palm",
+   "name": "Date palm",
+   "botanical": "Phoenix dactylifera",
+   "group": "palm",
+   "height_m": [
+    15.24,
+    24.38
+   ],
+   "spread_m": [
+    6.1,
+    12.19
+   ],
+   "zones": [
+    9,
+    11
+   ],
+   "form": "palm",
+   "regions": [
+    "desert_sw"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": null,
+   "model": null
+  },
+  {
+   "id": "sago_palm",
+   "name": "Sago palm",
+   "botanical": "Cycas revoluta",
+   "group": "palm",
+   "height_m": [
+    0.91,
+    3.05
+   ],
+   "spread_m": [
+    0.91,
+    3.05
+   ],
+   "zones": [
+    8,
+    11
+   ],
+   "form": "palm_low",
+   "regions": [
+    "ga_coastal",
+    "florida"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": null,
+   "model": null
+  },
+  {
+   "id": "bird_of_paradise",
+   "name": "Bird of paradise",
+   "botanical": "Strelitzia reginae",
+   "group": "perennial",
+   "height_m": [
+    0.91,
+    1.52
+   ],
+   "spread_m": [
+    0.91,
+    1.52
+   ],
+   "zones": [
+    10,
+    12
+   ],
+   "form": "clump",
+   "regions": [
+    "florida",
+    "tropical",
+    "mediterranean"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#fern"
+   ],
+   "model": null,
+   "bloom": "all year",
+   "flower": "orange"
+  },
+  {
+   "id": "bamboo",
+   "name": "Clumping bamboo",
+   "botanical": "Bambusa spp.",
+   "group": "grass",
+   "height_m": [
+    4.57,
+    9.14
+   ],
+   "spread_m": [
+    2.44,
+    4.57
+   ],
+   "zones": [
+    8,
+    11
+   ],
+   "form": "column",
+   "regions": [
+    "florida",
+    "tropical"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#spruce_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "mangrove",
+   "name": "Red mangrove",
+   "botanical": "Rhizophora mangle",
+   "group": "aquatic",
+   "height_m": [
+    6.1,
+    12.19
+   ],
+   "spread_m": [
+    4.57,
+    9.14
+   ],
+   "zones": [
+    10,
+    12
+   ],
+   "form": "spreading",
+   "regions": [
+    "florida",
+    "tropical"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#cottonwood_a",
+    "scn_trees#cottonwood_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "boxwood",
+   "name": "Boxwood",
+   "botanical": "Buxus spp.",
+   "group": "shrub",
+   "height_m": [
+    0.61,
+    1.22
+   ],
+   "spread_m": [
+    0.61,
+    1.22
+   ],
+   "zones": [
+    5,
+    8
+   ],
+   "form": "round",
+   "regions": [
+    "ga_piedmont",
+    "ga_mountains",
+    "northeast"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#bush_round"
+   ],
+   "model": null,
+   "evergreen": true,
+   "prunable": true
+  },
+  {
+   "id": "azalea",
+   "name": "Southern indica azalea",
+   "botanical": "Rhododendron indica hybrids",
+   "group": "shrub",
+   "height_m": [
+    1.22,
+    1.83
+   ],
+   "spread_m": [
+    1.22,
+    1.83
+   ],
+   "zones": [
+    7,
+    9
+   ],
+   "form": "flowering",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#bush_flowering"
+   ],
+   "model": null,
+   "bloom": "spring",
+   "flower": "pink"
+  },
+  {
+   "id": "hydrangea",
+   "name": "Bigleaf hydrangea",
+   "botanical": "Hydrangea macrophylla",
+   "group": "shrub",
+   "height_m": [
+    0.91,
+    1.83
+   ],
+   "spread_m": [
+    0.91,
+    1.83
+   ],
+   "zones": [
+    5,
+    9
+   ],
+   "form": "flowering",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal",
+    "northeast",
+    "pacific_nw"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#bush_flowering"
+   ],
+   "model": null,
+   "bloom": "summer",
+   "flower": "blue"
+  },
+  {
+   "id": "gardenia",
+   "name": "Gardenia",
+   "botanical": "Gardenia jasminoides",
+   "group": "shrub",
+   "height_m": [
+    1.22,
+    1.83
+   ],
+   "spread_m": [
+    1.22,
+    1.83
+   ],
+   "zones": [
+    7,
+    11
+   ],
+   "form": "flowering",
+   "regions": [
+    "ga_coastal",
+    "ga_piedmont",
+    "florida"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#bush_flowering"
+   ],
+   "model": null,
+   "evergreen": true,
+   "bloom": "late spring",
+   "flower": "white"
+  },
+  {
+   "id": "camellia",
+   "name": "Camellia",
+   "botanical": "Camellia japonica",
+   "group": "shrub",
+   "height_m": [
+    2.13,
+    3.66
+   ],
+   "spread_m": [
+    1.52,
+    3.05
+   ],
+   "zones": [
+    7,
+    9
+   ],
+   "form": "flowering",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#bush_flowering"
+   ],
+   "model": null,
+   "evergreen": true,
+   "bloom": "winter",
+   "flower": "red"
+  },
+  {
+   "id": "dwarf_yaupon",
+   "name": "Dwarf yaupon holly",
+   "botanical": "Ilex vomitoria 'Nana'",
+   "group": "shrub",
+   "height_m": [
+    0.91,
+    1.52
+   ],
+   "spread_m": [
+    0.91,
+    1.52
+   ],
+   "zones": [
+    7,
+    10
+   ],
+   "form": "round",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#bush_round"
+   ],
+   "model": null,
+   "evergreen": true,
+   "prunable": true
+  },
+  {
+   "id": "loropetalum",
+   "name": "Loropetalum",
+   "botanical": "Loropetalum chinense",
+   "group": "shrub",
+   "height_m": [
+    1.22,
+    1.83
+   ],
+   "spread_m": [
+    1.22,
+    1.83
+   ],
+   "zones": [
+    7,
+    9
+   ],
+   "form": "flowering",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#bush_flowering"
+   ],
+   "model": null,
+   "evergreen": true,
+   "bloom": "spring",
+   "flower": "pink"
+  },
+  {
+   "id": "indian_hawthorn",
+   "name": "Indian hawthorn",
+   "botanical": "Rhaphiolepis indica",
+   "group": "shrub",
+   "height_m": [
+    0.91,
+    1.52
+   ],
+   "spread_m": [
+    0.91,
+    1.52
+   ],
+   "zones": [
+    8,
+    11
+   ],
+   "form": "round",
+   "regions": [
+    "ga_coastal",
+    "florida"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#bush_round"
+   ],
+   "model": null,
+   "evergreen": true
+  },
+  {
+   "id": "nandina",
+   "name": "Nandina",
+   "botanical": "Nandina domestica",
+   "group": "shrub",
+   "height_m": [
+    1.22,
+    1.83
+   ],
+   "spread_m": [
+    0.61,
+    1.22
+   ],
+   "zones": [
+    6,
+    9
+   ],
+   "form": "upright_shrub",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#bush_round"
+   ],
+   "model": null
+  },
+  {
+   "id": "knock_out_rose",
+   "name": "Knock Out rose",
+   "botanical": "Rosa 'Radrazz'",
+   "group": "shrub",
+   "height_m": [
+    0.91,
+    1.22
+   ],
+   "spread_m": [
+    0.91,
+    1.22
+   ],
+   "zones": [
+    5,
+    11
+   ],
+   "form": "flowering",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal",
+    "northeast",
+    "midwest"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#bush_flowering"
+   ],
+   "model": null,
+   "bloom": "spring to frost",
+   "flower": "cherry red"
+  },
+  {
+   "id": "lavender",
+   "name": "English lavender",
+   "botanical": "Lavandula angustifolia",
+   "group": "shrub",
+   "height_m": [
+    0.3,
+    0.91
+   ],
+   "spread_m": [
+    0.61,
+    1.22
+   ],
+   "zones": [
+    5,
+    8
+   ],
+   "form": "flowering",
+   "regions": [
+    "mediterranean",
+    "pacific_nw",
+    "desert_sw"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#bush_flowering"
+   ],
+   "model": null,
+   "bloom": "summer",
+   "flower": "lavender"
+  },
+  {
+   "id": "privet_hedge",
+   "name": "Privet (hedge)",
+   "botanical": "Ligustrum spp.",
+   "group": "shrub",
+   "height_m": [
+    2.44,
+    3.66
+   ],
+   "spread_m": [
+    1.83,
+    3.05
+   ],
+   "zones": [
+    6,
+    10
+   ],
+   "form": "hedge",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#hedge"
+   ],
+   "model": null,
+   "prunable": true
+  },
+  {
+   "id": "cherry_laurel",
+   "name": "Cherry laurel (hedge)",
+   "botanical": "Prunus laurocerasus",
+   "group": "shrub",
+   "height_m": [
+    3.05,
+    5.49
+   ],
+   "spread_m": [
+    1.52,
+    3.05
+   ],
+   "zones": [
+    6,
+    8
+   ],
+   "form": "hedge",
+   "regions": [
+    "ga_piedmont",
+    "northeast"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#hedge"
+   ],
+   "model": null,
+   "evergreen": true,
+   "screen": true
+  },
+  {
+   "id": "oleander",
+   "name": "Oleander",
+   "botanical": "Nerium oleander",
+   "group": "shrub",
+   "height_m": [
+    1.83,
+    3.66
+   ],
+   "spread_m": [
+    1.83,
+    3.66
+   ],
+   "zones": [
+    8,
+    11
+   ],
+   "form": "flowering",
+   "regions": [
+    "ga_coastal",
+    "florida",
+    "desert_sw",
+    "mediterranean"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#bush_flowering"
+   ],
+   "model": null,
+   "bloom": "summer",
+   "flower": "pink"
+  },
+  {
+   "id": "creosote_bush",
+   "name": "Creosote bush",
+   "botanical": "Larrea tridentata",
+   "group": "shrub",
+   "height_m": [
+    0.91,
+    3.05
+   ],
+   "spread_m": [
+    0.91,
+    2.44
+   ],
+   "zones": [
+    8,
+    11
+   ],
+   "form": "desert_shrub",
+   "regions": [
+    "desert_sw"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#sagebrush"
+   ],
+   "model": null
+  },
+  {
+   "id": "blueberry",
+   "name": "Rabbiteye blueberry",
+   "botanical": "Vaccinium virgatum",
+   "group": "shrub",
+   "height_m": [
+    1.83,
+    3.05
+   ],
+   "spread_m": [
+    1.22,
+    1.83
+   ],
+   "zones": [
+    7,
+    9
+   ],
+   "form": "round",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#bush_round"
+   ],
+   "model": null,
+   "fruit": "blue"
+  },
+  {
+   "id": "black_eyed_susan",
+   "name": "Black-eyed Susan",
+   "botanical": "Rudbeckia hirta",
+   "group": "perennial",
+   "height_m": [
+    0.3,
+    0.91
+   ],
+   "spread_m": [
+    0.3,
+    0.61
+   ],
+   "zones": [
+    3,
+    9
+   ],
+   "form": "flowers",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal",
+    "midwest",
+    "prairie",
+    "northeast"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#wildflowers"
+   ],
+   "model": null,
+   "bloom": "summer",
+   "flower": "yellow"
+  },
+  {
+   "id": "coneflower",
+   "name": "Purple coneflower",
+   "botanical": "Echinacea purpurea",
+   "group": "perennial",
+   "height_m": [
+    0.61,
+    1.22
+   ],
+   "spread_m": [
+    0.46,
+    0.61
+   ],
+   "zones": [
+    3,
+    8
+   ],
+   "form": "flowers",
+   "regions": [
+    "ga_piedmont",
+    "midwest",
+    "prairie",
+    "northeast"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#wildflowers"
+   ],
+   "model": null,
+   "bloom": "summer",
+   "flower": "purple"
+  },
+  {
+   "id": "daylily",
+   "name": "Daylily",
+   "botanical": "Hemerocallis spp.",
+   "group": "perennial",
+   "height_m": [
+    0.3,
+    0.91
+   ],
+   "spread_m": [
+    0.3,
+    0.91
+   ],
+   "zones": [
+    3,
+    9
+   ],
+   "form": "flowers",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal",
+    "northeast",
+    "midwest"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#wildflowers"
+   ],
+   "model": null,
+   "bloom": "summer",
+   "flower": "orange"
+  },
+  {
+   "id": "hosta",
+   "name": "Hosta",
+   "botanical": "Hosta spp.",
+   "group": "perennial",
+   "height_m": [
+    0.3,
+    0.76
+   ],
+   "spread_m": [
+    0.46,
+    1.22
+   ],
+   "zones": [
+    3,
+    9
+   ],
+   "form": "clump",
+   "regions": [
+    "ga_piedmont",
+    "ga_mountains",
+    "northeast",
+    "midwest"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#fern"
+   ],
+   "model": null
+  },
+  {
+   "id": "lantana",
+   "name": "Lantana",
+   "botanical": "Lantana camara",
+   "group": "perennial",
+   "height_m": [
+    0.61,
+    1.22
+   ],
+   "spread_m": [
+    0.91,
+    1.52
+   ],
+   "zones": [
+    8,
+    11
+   ],
+   "form": "flowers",
+   "regions": [
+    "ga_coastal",
+    "florida",
+    "desert_sw"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#wildflowers"
+   ],
+   "model": null,
+   "bloom": "summer",
+   "flower": "orange"
+  },
+  {
+   "id": "salvia",
+   "name": "Salvia",
+   "botanical": "Salvia spp.",
+   "group": "perennial",
+   "height_m": [
+    0.46,
+    0.91
+   ],
+   "spread_m": [
+    0.46,
+    0.61
+   ],
+   "zones": [
+    5,
+    10
+   ],
+   "form": "flowers",
+   "regions": [
+    "ga_piedmont",
+    "desert_sw",
+    "mediterranean"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#wildflowers"
+   ],
+   "model": null,
+   "bloom": "summer",
+   "flower": "blue"
+  },
+  {
+   "id": "tulip",
+   "name": "Tulip",
+   "botanical": "Tulipa spp.",
+   "group": "perennial",
+   "height_m": [
+    0.3,
+    0.61
+   ],
+   "spread_m": [
+    0.09,
+    0.15
+   ],
+   "zones": [
+    3,
+    8
+   ],
+   "form": "flowers",
+   "regions": [
+    "northeast",
+    "midwest",
+    "pacific_nw"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#wildflowers"
+   ],
+   "model": null,
+   "bloom": "spring",
+   "flower": "red"
+  },
+  {
+   "id": "sunflower",
+   "name": "Sunflower",
+   "botanical": "Helianthus annuus",
+   "group": "perennial",
+   "height_m": [
+    1.52,
+    3.05
+   ],
+   "spread_m": [
+    0.46,
+    0.91
+   ],
+   "zones": [
+    2,
+    11
+   ],
+   "form": "flowers",
+   "regions": [
+    "prairie",
+    "midwest"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#wildflowers"
+   ],
+   "model": null,
+   "bloom": "summer",
+   "flower": "yellow"
+  },
+  {
+   "id": "wildflower_mix",
+   "name": "Wildflower meadow mix",
+   "botanical": "mixed natives",
+   "group": "perennial",
+   "height_m": [
+    0.3,
+    0.91
+   ],
+   "spread_m": [
+    0.3,
+    0.61
+   ],
+   "zones": [
+    3,
+    10
+   ],
+   "form": "flowers",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal",
+    "midwest",
+    "prairie",
+    "northeast"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#wildflowers"
+   ],
+   "model": null,
+   "bloom": "spring to fall",
+   "flower": "mixed"
+  },
+  {
+   "id": "muhly_grass",
+   "name": "Pink muhly grass",
+   "botanical": "Muhlenbergia capillaris",
+   "group": "grass",
+   "height_m": [
+    0.91,
+    1.22
+   ],
+   "spread_m": [
+    0.91,
+    1.22
+   ],
+   "zones": [
+    6,
+    10
+   ],
+   "form": "ornamental_grass",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#grass_tall"
+   ],
+   "model": null,
+   "bloom": "autumn",
+   "flower": "pink"
+  },
+  {
+   "id": "fountain_grass",
+   "name": "Fountain grass",
+   "botanical": "Pennisetum alopecuroides",
+   "group": "grass",
+   "height_m": [
+    0.61,
+    0.91
+   ],
+   "spread_m": [
+    0.61,
+    0.91
+   ],
+   "zones": [
+    5,
+    9
+   ],
+   "form": "ornamental_grass",
+   "regions": [
+    "ga_piedmont",
+    "northeast",
+    "midwest"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#grass_tall"
+   ],
+   "model": null
+  },
+  {
+   "id": "switchgrass",
+   "name": "Switchgrass",
+   "botanical": "Panicum virgatum",
+   "group": "grass",
+   "height_m": [
+    0.91,
+    1.83
+   ],
+   "spread_m": [
+    0.61,
+    0.91
+   ],
+   "zones": [
+    5,
+    9
+   ],
+   "form": "ornamental_grass",
+   "regions": [
+    "ga_piedmont",
+    "prairie",
+    "midwest"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#grass_tall"
+   ],
+   "model": null
+  },
+  {
+   "id": "pampas_grass",
+   "name": "Pampas grass",
+   "botanical": "Cortaderia selloana",
+   "group": "grass",
+   "height_m": [
+    2.44,
+    3.66
+   ],
+   "spread_m": [
+    1.83,
+    2.44
+   ],
+   "zones": [
+    7,
+    10
+   ],
+   "form": "ornamental_grass",
+   "regions": [
+    "ga_coastal",
+    "mediterranean"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#grass_tall"
+   ],
+   "model": null
+  },
+  {
+   "id": "little_bluestem",
+   "name": "Little bluestem",
+   "botanical": "Schizachyrium scoparium",
+   "group": "grass",
+   "height_m": [
+    0.61,
+    1.22
+   ],
+   "spread_m": [
+    0.46,
+    0.61
+   ],
+   "zones": [
+    3,
+    9
+   ],
+   "form": "ornamental_grass",
+   "regions": [
+    "prairie",
+    "midwest",
+    "ga_piedmont"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#grass_tall"
+   ],
+   "model": null
+  },
+  {
+   "id": "sea_oats",
+   "name": "Sea oats",
+   "botanical": "Uniola paniculata",
+   "group": "grass",
+   "height_m": [
+    0.91,
+    1.83
+   ],
+   "spread_m": [
+    0.3,
+    0.61
+   ],
+   "zones": [
+    7,
+    10
+   ],
+   "form": "ornamental_grass",
+   "regions": [
+    "ga_coastal",
+    "florida"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#grass_tall"
+   ],
+   "model": null
+  },
+  {
+   "id": "cattail",
+   "name": "Cattail",
+   "botanical": "Typha latifolia",
+   "group": "aquatic",
+   "height_m": [
+    1.22,
+    2.44
+   ],
+   "spread_m": [
+    0.61,
+    0.91
+   ],
+   "zones": [
+    3,
+    10
+   ],
+   "form": "reeds",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal",
+    "midwest",
+    "northeast",
+    "florida"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#reeds"
+   ],
+   "model": null
+  },
+  {
+   "id": "soft_rush",
+   "name": "Soft rush",
+   "botanical": "Juncus effusus",
+   "group": "aquatic",
+   "height_m": [
+    0.61,
+    1.22
+   ],
+   "spread_m": [
+    0.61,
+    0.91
+   ],
+   "zones": [
+    4,
+    9
+   ],
+   "form": "reeds",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal",
+    "northeast"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#reeds"
+   ],
+   "model": null
+  },
+  {
+   "id": "sawgrass",
+   "name": "Sawgrass",
+   "botanical": "Cladium jamaicense",
+   "group": "aquatic",
+   "height_m": [
+    0.91,
+    2.74
+   ],
+   "spread_m": [
+    0.61,
+    1.22
+   ],
+   "zones": [
+    8,
+    11
+   ],
+   "form": "reeds",
+   "regions": [
+    "florida",
+    "ga_coastal"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#reeds"
+   ],
+   "model": null
+  },
+  {
+   "id": "liriope",
+   "name": "Liriope",
+   "botanical": "Liriope muscari",
+   "group": "groundcover",
+   "height_m": [
+    0.3,
+    0.46
+   ],
+   "spread_m": [
+    0.3,
+    0.46
+   ],
+   "zones": [
+    5,
+    10
+   ],
+   "form": "tuft",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#grass_tuft"
+   ],
+   "model": null,
+   "bloom": "late summer",
+   "flower": "purple"
+  },
+  {
+   "id": "mondo_grass",
+   "name": "Mondo grass",
+   "botanical": "Ophiopogon japonicus",
+   "group": "groundcover",
+   "height_m": [
+    0.15,
+    0.23
+   ],
+   "spread_m": [
+    0.23,
+    0.3
+   ],
+   "zones": [
+    6,
+    11
+   ],
+   "form": "tuft",
+   "regions": [
+    "ga_piedmont",
+    "ga_coastal"
+   ],
+   "water": "medium",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#grass_tuft"
+   ],
+   "model": null
+  },
+  {
+   "id": "christmas_fern",
+   "name": "Christmas fern",
+   "botanical": "Polystichum acrostichoides",
+   "group": "groundcover",
+   "height_m": [
+    0.3,
+    0.61
+   ],
+   "spread_m": [
+    0.3,
+    0.61
+   ],
+   "zones": [
+    3,
+    9
+   ],
+   "form": "fern",
+   "regions": [
+    "ga_piedmont",
+    "ga_mountains",
+    "northeast"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#fern"
+   ],
+   "model": null
+  },
+  {
+   "id": "sword_fern",
+   "name": "Western sword fern",
+   "botanical": "Polystichum munitum",
+   "group": "groundcover",
+   "height_m": [
+    0.61,
+    1.22
+   ],
+   "spread_m": [
+    0.91,
+    1.22
+   ],
+   "zones": [
+    5,
+    9
+   ],
+   "form": "fern",
+   "regions": [
+    "pacific_nw"
+   ],
+   "water": "wet",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#fern"
+   ],
+   "model": null
+  },
+  {
+   "id": "saguaro",
+   "name": "Saguaro cactus",
+   "botanical": "Carnegiea gigantea",
+   "group": "cactus",
+   "height_m": [
+    4.57,
+    15.24
+   ],
+   "spread_m": [
+    1.52,
+    3.05
+   ],
+   "zones": [
+    9,
+    11
+   ],
+   "form": "saguaro",
+   "regions": [
+    "desert_sw"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_cacti#saguaro_tall",
+    "scn_cacti#saguaro_young"
+   ],
+   "model": null
+  },
+  {
+   "id": "barrel_cactus",
+   "name": "Barrel cactus",
+   "botanical": "Ferocactus spp.",
+   "group": "cactus",
+   "height_m": [
+    0.3,
+    1.52
+   ],
+   "spread_m": [
+    0.3,
+    0.61
+   ],
+   "zones": [
+    9,
+    11
+   ],
+   "form": "barrel",
+   "regions": [
+    "desert_sw"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_cacti#barrel"
+   ],
+   "model": null
+  },
+  {
+   "id": "prickly_pear",
+   "name": "Prickly pear",
+   "botanical": "Opuntia spp.",
+   "group": "cactus",
+   "height_m": [
+    0.61,
+    1.83
+   ],
+   "spread_m": [
+    0.91,
+    3.05
+   ],
+   "zones": [
+    4,
+    11
+   ],
+   "form": "pad",
+   "regions": [
+    "desert_sw",
+    "prairie"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_cacti#prickly_pear"
+   ],
+   "model": null
+  },
+  {
+   "id": "ocotillo",
+   "name": "Ocotillo",
+   "botanical": "Fouquieria splendens",
+   "group": "cactus",
+   "height_m": [
+    2.44,
+    6.1
+   ],
+   "spread_m": [
+    1.52,
+    4.57
+   ],
+   "zones": [
+    8,
+    11
+   ],
+   "form": "ocotillo",
+   "regions": [
+    "desert_sw"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_cacti#ocotillo"
+   ],
+   "model": null
+  },
+  {
+   "id": "agave",
+   "name": "Century plant",
+   "botanical": "Agave americana",
+   "group": "cactus",
+   "height_m": [
+    0.91,
+    1.83
+   ],
+   "spread_m": [
+    1.83,
+    3.05
+   ],
+   "zones": [
+    8,
+    11
+   ],
+   "form": "agave",
+   "regions": [
+    "desert_sw",
+    "mediterranean"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_cacti#agave"
+   ],
+   "model": null
+  },
+  {
+   "id": "yucca",
+   "name": "Spanish dagger yucca",
+   "botanical": "Yucca gloriosa",
+   "group": "cactus",
+   "height_m": [
+    0.91,
+    2.44
+   ],
+   "spread_m": [
+    0.91,
+    1.52
+   ],
+   "zones": [
+    6,
+    11
+   ],
+   "form": "agave",
+   "regions": [
+    "desert_sw",
+    "ga_coastal"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_cacti#agave"
+   ],
+   "model": null
+  },
+  {
+   "id": "palo_verde",
+   "name": "Palo verde",
+   "botanical": "Parkinsonia florida",
+   "group": "deciduous_tree",
+   "height_m": [
+    6.1,
+    9.14
+   ],
+   "spread_m": [
+    6.1,
+    9.14
+   ],
+   "zones": [
+    8,
+    11
+   ],
+   "form": "spreading",
+   "regions": [
+    "desert_sw"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#cottonwood_a",
+    "scn_trees#cottonwood_b"
+   ],
+   "model": null,
+   "bloom": "spring",
+   "flower": "yellow"
+  },
+  {
+   "id": "mesquite",
+   "name": "Honey mesquite",
+   "botanical": "Prosopis glandulosa",
+   "group": "deciduous_tree",
+   "height_m": [
+    6.1,
+    9.14
+   ],
+   "spread_m": [
+    6.1,
+    12.19
+   ],
+   "zones": [
+    7,
+    11
+   ],
+   "form": "spreading",
+   "regions": [
+    "desert_sw",
+    "prairie"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_trees#cottonwood_a",
+    "scn_trees#cottonwood_b"
+   ],
+   "model": null
+  },
+  {
+   "id": "joshua_tree",
+   "name": "Joshua tree",
+   "botanical": "Yucca brevifolia",
+   "group": "cactus",
+   "height_m": [
+    4.57,
+    12.19
+   ],
+   "spread_m": [
+    3.05,
+    9.14
+   ],
+   "zones": [
+    6,
+    10
+   ],
+   "form": "ocotillo",
+   "regions": [
+    "desert_sw"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_cacti#ocotillo"
+   ],
+   "model": null
+  },
+  {
+   "id": "sagebrush",
+   "name": "Big sagebrush",
+   "botanical": "Artemisia tridentata",
+   "group": "shrub",
+   "height_m": [
+    0.61,
+    1.83
+   ],
+   "spread_m": [
+    0.61,
+    1.83
+   ],
+   "zones": [
+    4,
+    9
+   ],
+   "form": "desert_shrub",
+   "regions": [
+    "desert_sw",
+    "mountain_west"
+   ],
+   "water": "dry",
+   "size_basis": "typical mature range from extension / USDA fact sheets (not one measured plant)",
+   "standin": [
+    "scn_shrubs#sagebrush"
+   ],
+   "model": null
+  }
+ ]
+}
