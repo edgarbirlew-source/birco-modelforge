@@ -34,15 +34,19 @@ export function statusOf(a) {
 }
 
 /* Join the list (registry or roster) to the library models. Returns { groups, animals, source }. */
-export function buildCatalog({ registry = null, roster = null, library = { models: [] }, archive = { models: [] } }) {
+/* Rejected kit-built animals (recon/creatures ckit.py, ids cr_*: Edgar 2026-11-28 "Your animals are terrible") and
+   anything deleted (Archive > Deleted models) never show on the animal page, not even as an older version. */
+export const isKit = m => /^cr_/.test(String(m?.id || '')) || /creature kit|ckit\.py/i.test(String(m?.source || ''));
+export function buildCatalog({ registry = null, roster = null, library = { models: [] }, archive = { models: [] }, removed = new Set() }) {
   const list = registry || roster || { groups: [], animals: [] };
   const groups = [...(list.groups || [])];
-  const libCreatures = (library.models || []).filter(m => m.category === 'creatures' || m.kind === 'creature');
+  const ok = m => !removed.has(m.id) && !isKit(m);
+  const libCreatures = (library.models || []).filter(m => (m.category === 'creatures' || m.kind === 'creature') && ok(m));
   const libById = Object.fromEntries((library.models || []).map(m => [m.id, m]));
   const fix = (u, base) => !u ? '' : /^(\/|https?:)/.test(u) ? u : base + u;
   const asModel = (m, where) => m && ({ ...m, glb: fix(m.glb, '/models/'), thumb: fix(m.thumb, '/models/'), photos: (m.photos || []).map(p => fix(p, '/models/')), where });
   // every stored version of an animal, newest first
-  const allVersions = [...libCreatures.map(m => asModel(m, 'library')), ...(archive.models || []).filter(m => m.category === 'creatures' || /^cr2?_/.test(m.id) || /^elk_/.test(m.id)).map(m => asModel(m, 'archive'))];
+  const allVersions = [...libCreatures.map(m => asModel(m, 'library')), ...(archive.models || []).filter(m => (m.category === 'creatures' || /^cr2?_/.test(m.id) || /^elk_/.test(m.id)) && ok(m)).map(m => asModel(m, 'archive'))];
   const animals = (list.animals || []).map(a => ({ ...a, keys: keysOf(a), registryStatus: a.status || null, versions: [] }));
   const byKey = new Map(); for (const a of animals) for (const k of a.keys) if (!byKey.has(k)) byKey.set(k, a);
   const owner = id => {
@@ -65,12 +69,12 @@ export function buildCatalog({ registry = null, roster = null, library = { model
   for (const a of animals) {
     const reg = (a.versions || []).filter(v => !v.where); // registry version rows ({id,date,note}) not yet matched
     a.versions = (a.versions || []).filter(v => v.where);
-    for (const r of reg) if (!a.versions.some(v => v.id === r.id) && libById[r.id]) a.versions.push(asModel(libById[r.id], 'library'));
+    for (const r of reg) if (!a.versions.some(v => v.id === r.id) && libById[r.id] && ok(libById[r.id])) a.versions.push(asModel(libById[r.id], 'library'));
     a.versions.sort((x, y) => (x.where === y.where ? 0 : x.where === 'library' ? -1 : 1) || String(y.date || '').localeCompare(String(x.date || '')) || versionOf(y.id) - versionOf(x.id) || (/^cr2_/.test(y.id) - /^cr2_/.test(x.id)));
     const want = a.models?.realistic && a.versions.find(v => v.id === a.models.realistic);
     // the finished version: the registry's pick, else the newest library one that is not a raw preview
     a.model = want || a.versions.find(v => v.where === 'library' && v.use !== 'preview') || a.versions.find(v => v.where === 'library') || null;
-    a.stylized = a.models?.stylized ? asModel(libById[a.models.stylized], 'library') : null;
+    a.stylized = a.models?.stylized && libById[a.models.stylized] && ok(libById[a.models.stylized]) ? asModel(libById[a.models.stylized], 'library') : null;
     a.qc = a.model ? qcOf(a.model.checks) : null;
     a.status = statusOf(a);
     a.search = norm([a.name, a.species, a.id, ...(a.match || []), ...(a.aliases || []), groups.find(g => g.id === a.group)?.label, RIGS[a.rig], a.model?.title].join(' '));
