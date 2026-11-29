@@ -1,0 +1,85 @@
+{
+ "id": "ccc_triraider",
+ "title": "Tri-Raider",
+ "at": "2026-11-29T04:53:48.087Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "Reads clearly as a chunky amphibious and air buggy: a satin-black boat-hull body with lugged tyres, an open roll-cage cockpit, two orange lift-fan rings and a ducted pusher prop, matching the brief well in both the Workbench and in-game files.",
+   "problems": [
+    {
+     "part": "Prop pylons / rear lift fan (in-game rear 3/4)",
+     "problem": "The angled black pylon strut runs down right across the rear lift-fan duct. At this angle it looks as if it touches or grazes the orange ring rather than clearing it.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hull sides and rear deck (in-game)",
+     "problem": "Without the seams, stripe and small lamps, the hull reads as a large flat dark slab, especially the transom and lower sides. It is clean, but plain next to the detailed cockpit.",
+     "severity": "minor"
+    },
+    {
+     "part": "Steering wheel (Workbench front 3/4)",
+     "problem": "The wheel sits up near the windscreen with no clearly visible column or dash connection, so it reads as slightly floating.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lift-fan wells (in-game)",
+     "problem": "With the guards removed, the fan centres read as flat black discs with no visible blades or depth. This is acceptable, but the fans look less like fans.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Tri-Raider is solid and readable. The wheels sit properly in their arches and touch the ground, and nothing obviously floats or breaks, so it can go in as it is. When convenient, tidy up the prop pylon passing over the rear fan duct, and consider adding some depth to the fan wells and the plain in-game hull sides."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Amphibious hover-fan buggy",
+   "problems": [
+    {
+     "part": "running gear / axles",
+     "problem": "All four wheels completely float detached in mid-air away from the hull. There are no axles, suspension arms, or drive linkages visible connecting the wheels to the chassis, leaving wide open empty space visible from front, rear, and top views.",
+     "severity": "major"
+    },
+    {
+     "part": "mudguards",
+     "problem": "The mudguards float unsupported over the tyres without any visible mounting struts or brackets securing them to the hull or wheel hubs.",
+     "severity": "major"
+    },
+    {
+     "part": "lift fans",
+     "problem": "In the game build, the horizontal lift fan housings contain no visible fan blades, hub, or duct depth, reading as solid flat black caps inside the orange rims.",
+     "severity": "minor"
+    },
+    {
+     "part": "side bodywork",
+     "problem": "Stripping the panel seams and accent stripe for the game file leaves the flanks looking like featureless, flat grey slabs.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The amphibious buggy concept fits the arcade theme, but it cannot be released with completely detached running gear: both the wheels and mudguards float in mid-air with zero axles, suspension, or mounting struts connecting them to the main boat hull."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A rugged, cartoonish amphibious buggy with distinctive orange lift fans and a rear pusher prop, matching the intended Tri-Raider design very well.",
+   "problems": [],
+   "summary": "The Tri-Raider model is clean, well-proportioned, and fits the game's style. All major elements are present and correctly placed, with no visible floating parts, holes, or geometry errors. The wheels are properly aligned in their arches, and the overall silhouette is crisp and appealing. This is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_triraider_v2.jpg",
+  "ccc_triraider_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

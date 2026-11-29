@@ -1,0 +1,105 @@
+{
+ "id": "ccc_hover",
+ "title": "Hover Racer",
+ "at": "2026-11-29T04:52:42.467Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A clean, chunky arcade racing hovercraft with a purple hull, black skirt, glass cockpit and twin dark ducted fans, which matches the brief well, but the in-game weapon fit does not sit right on it.",
+   "problems": [
+    {
+     "part": "Missile mount (mount_missiles_rear)",
+     "problem": "In-game the missile sits on the side deck right beside the canopy instead of on the engine-hump pad behind the cockpit. In the side and front-3/4 views the missile body overlaps the canopy edge and windscreen mirror, and the hump pad is left empty.",
+     "severity": "major"
+    },
+    {
+     "part": "Missile bracket",
+     "problem": "The grey and olive bracket plates under the missile hang down past the deck edge and float against the hull side, clearly visible in the front-3/4 and side shots. They look detached and poking out rather than mounted.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear weapon on transom",
+     "problem": "The green bomb and black bracket stick well out past the transom and fan rudders and look cantilevered in mid-air with no visible attachment to the hull.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hull paint",
+     "problem": "In-game the paint reads as bright, glossy neon magenta with blown-out highlights on the deck, not the near-matte game purple the brief describes. The upper hull loses its shape in the side view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail lamps",
+     "problem": "Only a single small red lamp is visible on the transom in-game. The v2 tail light bar across the transom does not read.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps / DRLs",
+     "problem": "The nose lamps show only as small purple-tinted slots in-game and do not read as headlamps.",
+     "severity": "minor"
+    },
+    {
+     "part": "Gun mount (mount_gun_front)",
+     "problem": "The gun pedestal appears offset toward one side of the bow rather than sitting on the centred bow hatch shown in the workbench top view.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The hovercraft itself is well built: the hull, rub rail, skirt, canopy and twin fans all read cleanly and look finished. The weapon mount empties need fixing before release, because the missiles clip the canopy and their bracket floats off the hull side instead of sitting on the hump pad. Also tone down the paint gloss and saturation in the game file and check that the tail and head lamps show.Ref: in-game paint is far more magenta than the purple workbench renders."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "arcade racing hovercraft with ducted thrust fans and combat weapon attachments",
+   "problems": [
+    {
+     "part": "side missile mount / canopy",
+     "problem": "The side missile bracket is improperly positioned and clips directly into the clear canopy glass and frame next to the cockpit instead of utilizing the intended rear hump mount.",
+     "severity": "major"
+    },
+    {
+     "part": "front bow deck",
+     "problem": "Severe vertex normal smoothing issues cause ugly, uneven specular pinching and a melted, lumpy appearance across the nose and front deck chamfers.",
+     "severity": "major"
+    },
+    {
+     "part": "thrust fan shrouds",
+     "problem": "The outer rims of the large ducted fan cowlings show noticeable low-poly faceting, and the housings clip into the rear deck and engine hump without visible mounting pylons.",
+     "severity": "major"
+    },
+    {
+     "part": "engine hump",
+     "problem": "Lacks the crisp edges, intake louvres, and definition present in the workbench model, appearing as a featureless, mushy pill shape.",
+     "severity": "minor"
+    },
+    {
+     "part": "hull material / color",
+     "problem": "The in-game shader material is blown-out, hypersaturated neon magenta with unnatural specular hotspots that obliterate surface details compared to the workbench purple finish.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The in-game build suffers from severe smoothing artifacts across the bow, heavily faceted fan shrouds, blown-out hull materials, and a missile hardpoint that clips straight into the cockpit canopy glass rather than sitting on the intended engine hump pad."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, arcade racing hovercraft with twin ducted fans, a glass canopy, and a bold purple paint job. It matches the intended design very well.",
+   "problems": [],
+   "summary": "The in-game model looks clean and polished, with all major features present and well-proportioned. The skirt, fans, canopy, and weapon mounts are all correctly placed and there are no visible floating, missing, or broken parts. The paint and materials suit the game's style. This is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_hover_v2.jpg",
+  "ccc_hover_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

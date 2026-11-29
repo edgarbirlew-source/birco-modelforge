@@ -1,0 +1,75 @@
+{
+ "id": "ccc_skyhopper",
+ "title": "Sky Hopper",
+ "at": "2026-11-29T04:54:12.326Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A clean, glossy blue retro-futurist sports coupe with four ducted lift fans on short pylons; it clearly reads as the Sky Hopper flying car and matches most of the v2 detail list.",
+   "problems": [
+    {
+     "part": "Cockpit under see-through canopy (in-game)",
+     "problem": "With the canopy now transparent, the interior reads only as flat grey shapes. The bucket seats, lit dash screens, yoke and roll hoop listed in the brief cannot be made out from any in-game angle, so the cabin looks nearly empty.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wheels / brakes",
+     "problem": "The yellow brake calipers and discs are not visible in any render or in-game shot. The ten-spoke wheels read as solid black discs in game, so the wheel detail is lost.",
+     "severity": "minor"
+    },
+    {
+     "part": "Weapon placement vs model empties (in-game)",
+     "problem": "The gun sits on the roof rather than at the hood mount, and the side missile's rail and grey mount plate cut into the canopy glass. The rear bomb rack hangs off the back past the bumper rather than sitting on the rear deck. Either the game ignores mount_gun_front and mount_missiles_rear, or the empt",
+     "severity": "minor"
+    },
+    {
+     "part": "Canopy frame",
+     "problem": "In game the canopy tint and roof read light blue, and the black canopy frame is barely distinguishable. The smoked look from the studio renders is mostly lost.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lift fans",
+     "problem": "The top guards read well, but the nine rotor blades and stator vanes are hard to see through the dense grille at game distance.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The body, fans, lights, louvres, splitter and diffuser are clean, well proportioned and sit properly on the car. The wheels sit nicely in their arches, and nothing floats or flickers. The car can go in as is, but the see-through canopy exposes a cockpit that reads as empty, the calipers are invisible, and the game's weapons are not landing on the model's mount points, so these are worth a follow-up pass."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A futuristic flying sports coupe equipped with four ducted lift fans mounted on outrigger pylons.",
+   "problems": [
+    {
+     "part": "side mirrors",
+     "problem": "Mirror mount stalks appear somewhat frail compared to the heavy-duty reinforced aesthetic of the lift fans and chassis.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Excellent upgrade over v1. The body topology, panel lines, detailed ducted fans, lighting clusters, and interior cockpit elements translate cleanly into the game engine with no major mesh errors, clipping, or smoothing artifacts."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A futuristic flying sports coupe with four lift fans, detailed bodywork, and a visible cockpit, matching the intended Cross Country Chaos Sky Hopper design very well.",
+   "problems": [],
+   "summary": "This model is a strong fit for the game's style and requirements. The bodywork is clean and smooth, with well-defined panel gaps, louvres, and all intended details present. The cockpit is visible and appropriately detailed. All fans, wheels, and accessories are well-placed and proportioned, with no floating, clipping, or missing parts. Colours are vibrant and consistent. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": true,
+ "pictures": [
+  "ccc_skyhopper_v2.jpg",
+  "ccc_skyhopper_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

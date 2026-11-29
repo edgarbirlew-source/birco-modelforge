@@ -1,0 +1,75 @@
+{
+ "id": "ccc_crawler",
+ "title": "Mud Crawler",
+ "at": "2026-11-29T04:53:16.687Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A chunky sand-coloured amphibious mud crawler with a boxy cab, wide flat shelves over four huge lugged tyres, a roof rack with a light bar and a right-side snorkel, closely matching the brief and the game's crawler silhouette.",
+   "problems": [
+    {
+     "part": "Mudguard shelves (in-game)",
+     "problem": "The shelves render as rows of separate slats with visible dark gaps between them, so they read as wooden decking rather than flat steel mudguard shelves. This contradicts the 'no seams' game-file spec. It is most visible in the rear three-quarter and side shots.",
+     "severity": "minor"
+    },
+    {
+     "part": "Paint (in-game)",
+     "problem": "In the front three-quarter shot the body reads as a pale butter yellow rather than expedition sand, while the rear shot reads properly tan. The paint value may be slightly too light or too glossy under bright game lighting.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wheel hubs (in-game, angled views)",
+     "problem": "Seen at an angle, the hubs look like a deep chrome ring around an empty dark hole, with the star hub barely visible. The wheels look hollow in three-quarter views.",
+     "severity": "minor"
+    },
+    {
+     "part": "Roof rack load (in-game)",
+     "problem": "The jerry can, tarp and rack slats are largely hidden by the game's weapon mounts, so the roof reads as just a thin rail. This is acceptable, but the rack detail does little in game.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The crawler is clean and well proportioned, and I found no major defects in the in-game shots: tyres sit centred under the shelves and touch the ground, the cab, snorkel, light bar, bumpers and lamps are all in place, and the weapon mounts sit sensibly. The shelves look like slatted planks rather than smooth steel, and the paint reads a bit pale yellow in bright light. Both are worth tidying but neither blocks release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Sherp-style amphibious 4x4 all-terrain crawler with oversized balloon tyres",
+   "problems": [
+    {
+     "part": "Left side mirror",
+     "problem": "The mirror assembly and its mounting arm are completely disconnected and floating in mid-air off the cab's left A-pillar with a visible gap.",
+     "severity": "major"
+    },
+    {
+     "part": "Front fascia (left headlight)",
+     "problem": "An orphaned black peg/tab artifact is sticking out asymmetrically beside the left headlight on the in-game model.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The amphibious crawler has great proportions and chunky arcade appeal, but the left wing mirror is floating completely unattached in mid-air and must be welded back to the cab pillar before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A chunky, cartoonish amphibious crawler with huge tires, slab-sided body, and expedition details; it matches the intended Mud Crawler design very well.",
+   "problems": [],
+   "summary": "This model is clean, bold, and reads instantly as a rugged amphibious crawler. All major features are present and well-proportioned, and the in-game version looks crisp and visually coherent. No floating or missing parts, holes, or major geometry issues are visible. It's ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_crawler_v2.jpg",
+  "ccc_crawler_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}
