@@ -22,6 +22,8 @@ def materials(gt):
     # 2026-11-28 polish: no crushed blacks (>= 0.025 linear), see-through lamp lenses with a bowl behind them
     for nm, rgb in (('grille_mesh', (0.026, 0.026, 0.028)), ('trim_black_gloss', (0.026, 0.026, 0.028)), ('carbon_gloss', (0.028, 0.028, 0.031))):
         blib.MATS[nm].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*rgb, 1)
+    # 2026-11-29: darker glass so the cabin parts behind it (red trim, roll cage) do not read as body defects from above
+    blib.MATS['glass_tinted'].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.62
     for nm, a in (('lens_clear', 0.30), ('lens_red', 0.70)):
         m = blib.MATS[nm]; m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = a
         try: m.surface_render_method = 'BLENDED'
@@ -51,16 +53,16 @@ def build(B):
             p = C.surf((-0.4, sx * y, z), (1, 0, 0), 2.0)
             if p is not None: path.append(V(p[0] - 0.022, sx * y, z + 0.012))
         if sx < 0: path = path[::-1]
-        sweep(bm, path, [(-0.008, -0.004), (0.008, -0.004), (0.008, 0.004), (-0.008, 0.004)], 1)
+        sweep(bm, path, [(-0.008, -0.006), (0.008, -0.006), (0.008, 0.006), (-0.008, 0.006)], 1)
         for k in (1, 3, 5):
             y, z = B.K['LAMP'][k]; p = C.surf((-0.4, sx * y, z), (1, 0, 0), 2.0)
-            if p is not None: box(bm, V(p[0] - 0.024, sx * y, z - 0.004), (0.006, 0.005, 0.011), 1)
+            if p is not None: box(bm, V(p[0] - 0.024, sx * y, z - 0.024), (0.006, 0.007, 0.024), 1)   # tri-bar fangs down to the housing floor
         y, z = B.K['LAMP'][7]; p = C.surf((-0.4, sx * y, z), (1, 0, 0), 2.0)
         if p is not None:
-            lathe(bm, [(0.0, 0.0), (0.0, 0.02), (-0.01, 0.019), (-0.016, 0.0)], 20, 0, axis_pos=tuple(V(p[0] - 0.016, sx * y, z - 0.006)), axis='y')
+            lathe(bm, [(0.0, 0.0), (0.0, 0.028), (-0.012, 0.027), (-0.016, 0.0)], 20, 0, axis_pos=tuple(V(p[0] - 0.016, sx * y, z - 0.022)), axis='y')
             # behind the clear lens: a polished bowl and a dark projector ball (polish 2026-11-28)
-            lathe(bm, [(0.0, 0.0175), (-0.012, 0.016), (-0.022, 0.009), (-0.026, 0.0)], 20, 2, axis_pos=tuple(V(p[0] - 0.016, sx * y, z - 0.006)), axis='y')
-            lathe(bm, [(-0.004, 0.0), (-0.004, 0.0085), (-0.010, 0.0098), (-0.016, 0.0085), (-0.018, 0.0)], 16, 3, axis_pos=tuple(V(p[0] - 0.016, sx * y, z - 0.006)), axis='y')
+            lathe(bm, [(0.0, 0.026), (-0.014, 0.024), (-0.026, 0.013), (-0.03, 0.0)], 20, 2, axis_pos=tuple(V(p[0] - 0.016, sx * y, z - 0.022)), axis='y')
+            lathe(bm, [(-0.004, 0.0), (-0.004, 0.012), (-0.010, 0.014), (-0.016, 0.012), (-0.018, 0.0)], 16, 3, axis_pos=tuple(V(p[0] - 0.016, sx * y, z - 0.022)), axis='y')
     obj('light_head', bm, ['lens_clear', 'led_drl', 'lamp_reflector', 'lamp_projector_lens'])
     # grille: honeycomb of small hex cells across the opening, and vertical fins in the lower intakes
     bm = bmesh.new(); pk = {r['name']: r for r in B.K['pockets']}
@@ -93,6 +95,8 @@ def build(B):
             if q: box(bm, q, (0.017, 0.012, 0.052), 0)
             r_ = C.tail_pt(sx * yc, 0.818, 0.001)                     # polished bowl behind the see-through red lens
             if r_: box(bm, r_, (0.006, 0.010, 0.046), 1)
+    path = [q for q in (C.tail_pt(yy, 0.775, 0.006) for yy in np.linspace(-0.58, 0.58, 25)) if q]   # light bar across the band
+    if len(path) > 2: sweep(bm, [V(*q) if not isinstance(q, Vector) else q for q in path], [(-0.006, -0.007), (0.006, -0.007), (0.006, 0.007), (-0.006, 0.007)], 0)
     obj('light_tail', bm, ['lens_red', 'lamp_reflector'])
     bm = bmesh.new()
     for yy in np.linspace(-0.42, 0.42, 7):
@@ -110,10 +114,13 @@ def build(B):
     obj('exhaust', bm, ['exhaust_tip'])
     # carbon splitter + side skirts + diffuser fins
     bm = bmesh.new(); pts = []
-    for y in np.linspace(0.95, -0.95, 33):
-        p = C.surf((-0.3, y, 0.27), (1, 0, 0))
-        if p is not None: pts.append((p[0], y))
-    outer = [V(u - (0.07 if not gt else 0.09), y, 0.19) for u, y in pts]; inner = [V(u + 0.3, y * 0.95, 0.19) for u, y in pts]
+    YS = 0.80                                       # 2026-11-29 review: blade ends stuck out past the bumper corners; now
+    for y in np.linspace(YS, -YS, 33):              # they stop inside the corner and taper to flush with the bumper face
+        hits = [C.surf((-0.3, y, zz), (1, 0, 0)) for zz in (0.215, 0.23, 0.245)]   # below the intake openings, so the
+        hits = [h[0] for h in hits if h is not None]                                # blade line does not step back behind them
+        if hits: pts.append((min(hits), y))
+    off = 0.07 if not gt else 0.09
+    outer = [V(u - off * np.clip((YS - abs(y)) / 0.32, 0, 1) ** 1.5 - 0.006, y, 0.19) for u, y in pts]; inner = [V(u + 0.3, y * 0.95, 0.19) for u, y in pts]
     vo = [bm.verts.new(p) for p in outer]; vi = [bm.verts.new(p) for p in inner]
     vo2 = [bm.verts.new(p + Vector((0, 0, 0.016))) for p in outer]; vi2 = [bm.verts.new(p + Vector((0, 0, 0.016))) for p in inner]
     for k in range(len(pts) - 1):
@@ -129,8 +136,20 @@ def build(B):
     bm = bmesh.new(); pts = []
     for y in np.linspace(0.86, -0.86, 27):
         p = C.surf((L - 0.06, y, 1.6), (0, 0, -1))
-        if p is not None: pts.append(V(p[0], y, p[2] - 0.004))
-    sweep(bm, pts, [(-0.07, 0.0), (0.035, 0.0), (0.05, 0.07 if not gt else 0.03), (0.0, 0.065 if not gt else 0.028)], 0)
+        if p is not None: pts.append((p[0], y, p[2] - 0.004))
+    if True:   # both cars (the GT's old swept lip ended in a black wedge on the quarter panel, Edgar 2026-11-29)
+        # 2026-11-29 (Edgar: rippled, heavy overhanging lid): a thin ducktail kick on a smooth fitted line (even polynomial in y,
+        # so the deck's small ripples are not copied), height fading to nothing at the ends so it reads as part of the deck
+        P = np.array(pts); ys = np.linspace(0.80, -0.80, 41)
+        cu = np.polyfit(P[:, 1] ** 2, P[:, 0], 2); cz = np.polyfit(P[:, 1] ** 2, P[:, 2], 2)
+        rings = []
+        for y in ys:
+            u0, z0 = np.polyval(cu, y * y), np.polyval(cz, y * y); h = (0.045 if not gt else 0.026) * (1 - (abs(y) / 0.80) ** 4)
+            sec = [(-0.16, -0.002), (0.012, -0.002), (0.02, h), (-0.01, h * 0.8)]
+            rings.append([bm.verts.new(V(u0 + a, y, z0 + b)) for a, b in sec])
+        for a, b in zip(rings, rings[1:]):
+            for k in range(4): bm.faces.new((a[k], a[(k + 1) % 4], b[(k + 1) % 4], b[k]))
+        bm.faces.new(rings[0][::-1]); bm.faces.new(rings[-1])
     obj('rear_spoiler', bm, ['paint_gloss' if not gt else 'carbon_gloss'], sharp=50)
     if gt:
         bm = bmesh.new()
@@ -149,7 +168,7 @@ def build(B):
         for sx in (1, -1):
             for k in range(5):
                 uu = 1.32 + k * 0.05; q = C.on_side(uu, 0.725, 0.0)          # stands on the bay floor
-                if q: box(bm, V(uu, sx * (q[1] + 0.008), 0.725), (0.02, 0.012, 0.085), 0)
+                if q: box(bm, V(uu, sx * (q[1] + 0.008), 0.725), (0.02, 0.014, 0.092), 0)
         obj('louvres', bm, ['paint_gloss'])
     else:
         # raised hood scoop near the front of the power dome
