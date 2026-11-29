@@ -1,5 +1,5 @@
 {
- "_doc": "Candidates waiting for the release review (Claude, Gemini, OpenAI). Not shown on /models/ or in the Workbench; tools/release_review.mjs reads them so a candidate can be reviewed from main before anyone sees it (Edgar 2026-11-29: never show broken work). A candidate moves to library.json only after 2 of 3 reviewers say ready.",
+ "_doc": "Saved candidates appear only on the signed-in Models screen. Owner visual decisions bind to the candidate revision. The separate release-review runner reads this list and retains its existing release gates.",
  "models": [
   {
    "id": "boss429_v8",

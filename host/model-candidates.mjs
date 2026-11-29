@@ -1,0 +1,127 @@
+import { createHash, randomUUID } from 'node:crypto';
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+const route = '/api/model-candidates';
+const storeDir = process.env.MF_CANDIDATE_DECISIONS_DIR || '/data/candidate-decisions';
+const storePath = join(storeDir, 'decisions.json');
+const batchPath = 'owner-review/batch-01.json';
+const hashPattern = /^[0-9a-f]{64}$/;
+const idPattern = /^[a-z0-9][a-z0-9_-]*$/;
+const jsonFile = async path => JSON.parse(await readFile(path, 'utf8'));
+const digest = (id, version, files) => createHash('sha256')
+  .update(JSON.stringify([id, version, [...files].sort(([a], [b]) => a.localeCompare(b))])).digest('hex');
+
+let writes = Promise.resolve();
+function serialized(write) {
+  const pending = writes.then(write);
+  writes = pending.catch(() => {});
+  return pending;
+}
+
+async function loadDecisions() {
+  try {
+    return await jsonFile(storePath);
+  } catch (error) {
+    if (error.code === 'ENOENT') return {};
+    throw error;
+  }
+}
+
+async function saveDecisions(decisions) {
+  await mkdir(storeDir, { recursive: true });
+  const temp = join(storeDir, randomUUID() + '.tmp');
+  try {
+    await writeFile(temp, JSON.stringify(decisions) + '\n', { mode: 0o600, flag: 'wx', flush: true });
+    await rename(temp, storePath);
+  } finally {
+    await rm(temp, { force: true });
+  }
+}
+
+function candidate(id, version, rawLevels, fields) {
+  if (!idPattern.test(id) || !version || !rawLevels.length || !rawLevels.every(level => hashPattern.test(level.sha256))) {
+    throw new Error('Invalid staged candidate ' + id);
+  }
+  const revision = digest(id, version, rawLevels.map(({id: lod, sha256}) => [lod, sha256]));
+  const levels = rawLevels.map(({id: lod, sha256, path}) => ({
+    id: lod, sha256, path,
+    glb: route + '/file?' + new URLSearchParams({ id, revision, lod }),
+  }));
+  return { id, version, revision, ...fields, levels };
+}
+
+let catalog;
+async function readCatalog(root) {
+  const [batch, pending, library] = await Promise.all([
+    jsonFile(join(root, batchPath)),
+    jsonFile(join(root, 'models/pending.json')),
+    jsonFile(join(root, 'models/library.json')),
+  ]);
+  const seeded = new Map((batch.ownerReview || []).map(entry => [
+    digest(entry.id, entry.version, entry.files), { decision: entry.decision, source: entry.source },
+  ]));
+  const staged = batch.models.map(model => candidate(model.id, model.revisionVersion,
+    model.levels.map(({ id, new: current }) => {
+      if (!current || !/^\/owner-review\/batch-01\/[a-z0-9-]+\/v\d+\/lod\d+\.glb$/.test(current.path)) {
+        throw new Error('Invalid Batch 01 export ' + model.id);
+      }
+      return { id, path: current.path.slice(1), sha256: current.sha256 };
+    }),
+    { title: model.title, category: model.category, summary: model.note, status: model.status, batch: batch.batch,
+      references: model.references }));
+  const published = new Set(library.models.map(model => model.id));
+  for (const model of pending.models.filter(model => !published.has(model.id))) {
+    if (!/^data\/[a-zA-Z0-9_.-]+\.glb$/.test(model.glb)) throw new Error('Invalid saved candidate export ' + model.id);
+    staged.push(candidate(model.id, model.version || model.id,
+      [{ id: 'lod0', path: 'models/' + model.glb, sha256: model.sha256 }],
+      { title: model.title, category: model.category, summary: model.summary, source: model.source, thumb: model.thumb,
+        photos: model.photos, checks: model.checks }));
+  }
+  return { staged, seeded };
+}
+
+async function readBody(req) {
+  let raw = '';
+  for await (const chunk of req) {
+    raw += chunk;
+    if (raw.length > 2048) return null;
+  }
+  try { return JSON.parse(raw); } catch { return null; }
+}
+
+export async function handleModelCandidates(req, res, url, { json, serveFile, root }) {
+  catalog ??= readCatalog(root).catch(error => { catalog = undefined; throw error; });
+  const { staged, seeded } = await catalog;
+  if (url.pathname === route && req.method === 'GET') {
+    const decisions = await loadDecisions();
+    return json(res, 200, { candidates: staged.map(model => ({
+      ...model,
+      levels: model.levels.map(({ path, ...level }) => level),
+      decision: decisions[model.revision] ?? seeded.get(model.revision) ?? null,
+    })) });
+  }
+  if (url.pathname === route + '/file' && ['GET', 'HEAD'].includes(req.method)) {
+    const model = staged.find(item => item.id === url.searchParams.get('id') && item.revision === url.searchParams.get('revision'));
+    const level = model?.levels.find(item => item.id === url.searchParams.get('lod'));
+    if (!level) return json(res, 404, { error: 'This candidate export is unavailable. Reload Models.' });
+    return serveFile(req, res, route + '/file', join(root, level.path));
+  }
+  if (url.pathname === route + '/decision' && req.method === 'POST') {
+    if (req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Use the Models screen to save a decision.' });
+    const body = await readBody(req);
+    if (!body || !['approve', 'deny'].includes(body.decision)) return json(res, 400, { error: 'Choose Approve or Deny.' });
+    const model = staged.find(item => item.id === body.id && item.revision === body.revision);
+    if (!model) return json(res, 409, { error: 'The candidate changed. Reload Models before deciding.' });
+    const entry = await serialized(async () => {
+      const decisions = await loadDecisions();
+      if (decisions[model.revision]?.decision === body.decision) return decisions[model.revision];
+      const decision = { decision: body.decision, id: model.id, version: model.version, at: new Date().toISOString() };
+      decisions[model.revision] = decision;
+      await saveDecisions(decisions);
+      return decision;
+    });
+    return json(res, 200, { decision: entry });
+  }
+  return json(res, 405, { error: 'Method not allowed.' });
+}

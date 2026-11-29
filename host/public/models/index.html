@@ -13,6 +13,13 @@ h1{font-size:24px;margin:4px 0 2px}h2{font-size:18px;margin:0 0 8px}.sub{color:v
 #badge{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:6px;font-size:13px;pointer-events:none}
 #loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none}
 #loading[hidden]{display:none}
+#model-rotation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 0;padding:0;border:0;min-inline-size:0}
+.rotation-axis{display:grid;grid-template-columns:1fr 3.6em;grid-template-areas:"label angle" "slider slider";align-items:center;min-width:0;font-size:14px}
+.rotation-axis span{grid-area:label}.rotation-axis output{grid-area:angle;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.rotation-axis input{grid-area:slider;width:100%;min-width:0;min-height:44px;margin:0;accent-color:var(--accent);touch-action:pan-y}
+@media(max-width:550px){#view:not(.mf-full):not(.mfp-pinned){height:min(62vh,max(200px,calc(100dvh - 405px - env(safe-area-inset-bottom,0px))))!important}#model-rotation{grid-template-columns:1fr;gap:0}.rotation-axis{grid-template-columns:6.6em minmax(0,1fr) 3.6em;grid-template-areas:"label slider angle";gap:8px}}
+#view.mf-full+#model-rotation{position:fixed;z-index:1001;bottom:max(66px,calc(env(safe-area-inset-bottom,0px) + 59px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));max-width:540px;margin:auto;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+@media(max-height:500px){#view.mf-full+#model-rotation{grid-template-columns:repeat(3,minmax(0,1fr))}.rotation-axis{grid-template-columns:1fr 3.6em;grid-template-areas:"label angle" "slider slider";gap:0}}
 [hidden]{display:none!important} /* .row and other display rules must not show hidden parts (cars showed Recon's Moves) */
 .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
 button{font:inherit;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;cursor:pointer}
@@ -23,6 +30,7 @@ button[disabled]{opacity:.5;cursor:default}
 .item{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--bg)}
 .item.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .item img,.item .ph{width:64px;height:64px;border-radius:6px;object-fit:cover;background:var(--view);display:grid;place-items:center;font-size:11px;color:var(--mute)}
+.candidate-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.candidate-actions button{min-height:44px}.candidate-actions button[aria-pressed=true]{border-color:currentColor;font-weight:700}.candidate-actions .note{margin:0;flex-basis:100%}
 .item b{display:block;line-height:1.25}.item small{display:block;color:var(--mute);font-size:12px}
 .tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;border:1px solid currentColor;margin-top:2px}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
@@ -50,17 +58,22 @@ details.mfdet .mfdet-body{padding:0 12px 10px;max-height:50vh;overflow:auto}
 </style></head><body>
 <div class="wrap">
 <h1>Models</h1>
-<p class="sub">Models made with the ModelForge image-to-3D pipeline. Tap one to look at it.</p>
+<p class="sub">Tap a model to preview it. Candidate decisions apply to the revision on the card.</p>
 
 <div class="card">
   <div id="view"><span id="badge">Pick a model</span><div id="loading" hidden>Loading…</div></div>
+  <fieldset id="model-rotation" aria-label="Rotate model" hidden>
+    <div class="rotation-axis"><span><label for="pitch-x">Pitch (X)</label></span><input id="pitch-x" type="range" min="-180" max="180" value="0"><output for="pitch-x">0°</output></div>
+    <div class="rotation-axis"><span><label for="turn-y">Turn (Y)</label></span><input id="turn-y" type="range" min="-180" max="180" value="0"><output for="turn-y">0°</output></div>
+    <div class="rotation-axis"><span><label for="roll-z">Roll (Z)</label></span><input id="roll-z" type="range" min="-180" max="180" value="0"><output for="roll-z">0°</output></div>
+  </fieldset>
   <div id="mfc-slot" class="mfc-panel" hidden></div>
   <div class="row" id="moves" hidden></div>
   <div id="mfp-slot"></div>
   <div id="details"></div>
 </div>
 
-<div class="card"><h2 id="libh">Library</h2><p class="note"><a href="/owner-review/">Owner Review · Batch 01</a></p><div class="cats" id="cats" role="tablist" aria-label="Categories"></div><div class="list" id="lib"><span class="note">Loading…</span></div><a class="arch" id="archlink" href="?view=archive">Archive: old, rejected, unfinished and deleted models</a></div>
+<div class="card"><h2 id="libh">Library</h2><p class="note bad" id="candidate-error" role="status" hidden></p><div class="cats" id="cats" role="tablist" aria-label="Categories"></div><div class="list" id="lib"><span class="note">Loading…</span></div><a class="arch" id="archlink" href="?view=archive">Archive: old, rejected, unfinished and deleted models</a></div>
 <div class="card" id="delcard" hidden><h2>Deleted models</h2><p class="sub">Models you deleted. Nothing was erased: tap one to look at it, then Restore puts it back on the Models list and in the Workbench.</p><div class="list" id="dellist"></div></div>
 
 <div class="card" id="madecard"><h2>Your builds</h2><div class="list" id="made"><span class="note">Loading…</span></div></div>
@@ -72,7 +85,7 @@ details.mfdet .mfdet-body{padding:0 12px 10px;max-height:50vh;overflow:auto}
 </div>
 </div>
 
-<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261123" defer></script><script src="/mf-shell.js?v=20261128" defer></script>
+<link rel="stylesheet" href="/mf-mobile.css?v=20261123"><script src="/mf-mobile.js?v=20261129" defer></script><script src="/mf-shell.js?v=20261128" defer></script>
 <script>/* report page errors to the server log and on screen, so a phone-only failure is never silent */(function () {
   var n = 0; function rep(m) { m = String(m).slice(0, 500); var lib = document.getElementById('lib');
     if (lib && !window.__mfModelsReady) lib.innerHTML = '<span class="note bad">The page hit a problem: ' + m.replace(/[&<>"']/g, '') + '. It was reported, and a reload may fix it.</span>';
@@ -89,6 +102,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { candidateBadge, candidateItem, saveCandidateDecision } from './candidates.mjs';
+import { modelRotation } from '/mf-model-rotation.mjs';
 import { PartLooks } from '/mf-parts.js?v=20261129b';
 window.__mfStep = 'imports loaded';
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
@@ -114,6 +129,10 @@ const ctl = new OrbitControls(cam, R.domElement); ctl.enableDamping = true; ctl.
 const grid = new THREE.GridHelper(10, 20, 0x888888, 0xbbbbbb); grid.material.opacity = .35; grid.material.transparent = true; scene.add(grid);
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 let shown = null, mixer = null, action = null; const cache = {}, clock = new THREE.Clock();
+const rotation = modelRotation($('model-rotation'), ([pitch, , roll], interactive) => {
+  grid.visible = !pitch && !roll;
+  if (interactive) window.__mfView.pauseSpin?.();
+});
 // skinned meshes (Recon) only report their true size once the skeleton has been posed
 function boxOf(obj) { obj.updateMatrixWorld(true); obj.traverse(o => { if (o.isSkinnedMesh) o.skeleton.update(); }); return new THREE.Box3().setFromObject(obj); }
 function frame(obj) {
@@ -122,7 +141,16 @@ function frame(obj) {
   ctl.target.copy(c); cam.position.set(c.x + d * .75, c.y + d * .35, c.z + d * .9); cam.near = d / 200; cam.far = d * 30; cam.updateProjectionMatrix();
   grid.position.y = b.min.y; grid.scale.setScalar(Math.max(0.2, d / 6));
 }
-window.__mfView = { camera: cam, controls: ctl, baseAspect: 4 / 3, reset: () => shown && frame(shown) }; // phone controls (mf-mobile.js)
+window.__mfView = {
+  camera: cam, controls: ctl, baseAspect: 4 / 3, modelAxes: true,
+  reset() {
+    if (!shown) return;
+    rotation.setModel(shown);
+    // Drain any remaining drag inertia before restoring the original camera.
+    ctl.enableDamping = false; ctl.update(); ctl.enableDamping = true;
+    frame(shown); ctl.update();
+  },
+};
 window.__mfview = { camera: cam, controls: ctl };
 // tap a part (or pick it in All parts) to change its colour, finish, see-through, tint or hide it; saved as a look, never a shape change
 const looks = new PartLooks({ canvas: R.domElement, camera: cam, controls: ctl, mount: $('mfp-slot'), pinEl: $('view') }); window.__mfLooks = looks;
@@ -139,8 +167,11 @@ async function loadModel(url) {
   g.scene.traverse(o => { if (o.isMesh && o.geometry && !o.geometry.attributes.normal) o.geometry.computeVertexNormals(); // phones light normal-less meshes black
     if (o.isMesh) for (const m of [].concat(o.material)) if (m && 'envMapIntensity' in m) m.envMapIntensity = 1.6; }); // viewer only: brighter reflections so metal-flagged AI textures do not go dark
   // put the model on the ground at the centre (AI models arrive at any offset)
-  const b = boxOf(g.scene), c = b.getCenter(new THREE.Vector3()); g.scene.position.set(-c.x, -b.min.y, -c.z);
-  const holder = new THREE.Group(); holder.add(g.scene); g.holder = holder;
+  const b = boxOf(g.scene), c = b.getCenter(new THREE.Vector3());
+  const holder = new THREE.Group();
+  holder.position.y = c.y - b.min.y;
+  g.scene.position.copy(c).negate();
+  holder.add(g.scene); g.holder = holder;
   return cache[url] = g;
 }
 function playMove(g, name) {
@@ -149,9 +180,12 @@ function playMove(g, name) {
   action = mixer.clipAction(clip); action.reset().play();
   document.querySelectorAll('#moves button').forEach(b => b.classList.toggle('on', b.dataset.m === name));
 }
-let sel = null;
+let sel = null, selectionRequest = 0;
 async function show(item) {
-  const src = !ARCHIVE && !item.previewBase && item.glb ? (item.key.startsWith('job-') ? 'generated' : 'library') : null;
+  const request = ++selectionRequest;
+  const glb = item.glb;
+  const revisionHash = item.candidate ? item.levels.find(level => level.glb === glb).sha256 : null;
+  const src = !ARCHIVE && !item.candidate && !item.previewBase && glb ? (item.key.startsWith('job-') ? 'generated' : 'library') : null;
   window.mfCorrections?.set(null);
   const original = item.previewBase || item;
   if (!ARCHIVE) {
@@ -165,10 +199,16 @@ async function show(item) {
     const back=document.createElement('button');back.type='button';back.textContent='Show before';back.onclick=()=>show(item.previewBase);
     $('details').prepend(back);
   }
-  if (!item.glb) { if (shown) scene.remove(shown); shown = null; $('moves').hidden = true; looks.detach(); return; }
+  rotation.setModel(null);
+  if (!glb || item.candidate) {
+    if (shown) scene.remove(shown);
+    shown = null; mixer = null; action = null; $('moves').hidden = true; looks.detach();
+  }
+  if (!glb) { $('loading').hidden = true; return; }
   $('loading').hidden = false; $('loading').textContent = 'Loading ' + item.title + '…';
   try {
-    const g = await loadModel(item.glb); if (sel !== item) return;
+    const g = await loadModel(glb); if (request !== selectionRequest || sel !== item) return;
+    if (item.candidate && g.sourceSHA !== revisionHash) throw new Error('The export does not match this candidate revision. Reload Models.');
     if (shown) scene.remove(shown); shown = g.holder; scene.add(shown);
     mixer = g.animations.length ? new THREE.AnimationMixer(g.scene) : null; action = null;
     const moves = $('moves');
@@ -177,11 +217,11 @@ async function show(item) {
       moves.hidden = false; moves.onclick = e => { const m = e.target.dataset?.m; if (m === undefined) return; if (m === '') { mixer.stopAllAction(); action = null; g.scene.traverse(o => { if (o.isSkinnedMesh) o.skeleton.pose(); }); moves.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === '')); } else playMove(g, m); };
       playMove(g, g.animations.some(a => a.name === 'idle') ? 'idle' : g.animations[0].name);
     } else moves.hidden = true;
-    frame(shown); $('loading').hidden = true;
+    rotation.setModel(shown); frame(shown); $('loading').hidden = true;
     const asset = src && g.sourceSHA ? {source:src,id:src==='generated'?item.key.slice(4):item.key,title:item.title,sha256:g.sourceSHA} : null;
     if (asset) window.mfCorrections?.set(asset);
-    looks.attach(g.scene, g, asset, { readOnly: ARCHIVE ? 'Archived models are view-only: you can try looks here, but they are not saved. Open a library model to save a look.' : item.previewBase ? 'This is an edited copy that is not accepted yet, so looks cannot be saved on it. Accept it as a version first, or Show before.' : '' });
-  } catch (e) { $('loading').textContent = e.message; }
+    looks.attach(g.scene, g, asset, { readOnly: item.candidate ? 'Candidate export is view-only.' : ARCHIVE ? 'Archived models are view-only: you can try looks here, but they are not saved. Open a library model to save a look.' : item.previewBase ? 'This is an edited copy that is not accepted yet, so looks cannot be saved on it. Accept it as a version first, or Show before.' : '' });
+  } catch (e) { if (request === selectionRequest) $('loading').textContent = e.message; }
 }
 window.addEventListener('mf:show-preview',e=>{
   const {url,asset}=e.detail||{};
@@ -196,14 +236,21 @@ function renderDetails(it) {
   // Long notes, source, checks and photos fold away behind "Details" (Edgar 2026-11-29): picking a model and the view stay close together.
   const nChecks = (it.checks || []).length, nFail = (it.checks || []).filter(c => c[1] === false).length;
   const inner = (it.summary ? `<p style="margin:0 0 6px">${esc(it.summary)}</p>` : '') +
+    (it.references?.length ? '<ul>' + it.references.map(reference => `<li><a href="${esc(reference.url)}" target="_blank" rel="noopener noreferrer">${esc(reference.title)}</a></li>`).join('') + '</ul>' : '') +
     (it.source ? `<p class="note" style="margin:0 0 6px">${esc(it.source)}</p>` : '') +
     (checks ? `<b>Checks</b><ul class="checks">${checks}</ul>` : '') +
     (it.photos?.length ? `<div class="pics">${it.photos.map(p => `<img alt="" src="${esc(p)}">`).join('')}</div>` : '');
   const what = [it.summary || it.source ? 'notes' : '', nChecks ? `${nChecks} check${nChecks === 1 ? '' : 's'}${nFail ? `, ${nFail} failed` : ''}` : '', it.photos?.length ? 'photos' : ''].filter(Boolean).join(' · ');
   $('details').innerHTML = `<h2 style="margin-top:12px">${esc(it.title)}</h2>` +
     (inner ? `<details class="mfdet" id="mfdet"${detailsOpen() ? ' open' : ''}><summary>Details <small>${esc(what)}</small></summary><div class="mfdet-body">${inner}</div></details>` : '') +
-    (it.glb || it.rmKey ? `<div class="row">${it.glb ? `${it.wb && it.category === 'vehicles' ? `<a href="/workbench/gt40.html?model=lib:${encodeURIComponent(it.key)}"><button>Paint, lights and views</button></a>` : ''}${it.wb ? `<a href="/workbench/?model=lib:${encodeURIComponent(it.key)}"><button>Open in Workbench</button></a>` : ''}<a href="${esc(it.glb)}" download="${esc(it.key)}.glb"><button>Download GLB</button></a>` : ''}${it.rmKey && !it.previewBase ? (it.deleted ? '<button type="button" class="primary" id="restorebtn">Restore</button>' : '<button type="button" class="mf-rm-btn" id="delbtn">Delete</button>') : ''}</div>` : '') +
+    (it.candidate && it.levels.length > 1 ? `<label>Detail level <select id="candidate-lod">${it.levels.map(level => `<option value="${esc(level.id)}"${level.glb === it.glb ? ' selected' : ''}>LOD ${esc(level.id.slice(3))}</option>`).join('')}</select></label>` : '') +
+    (it.glb || it.rmKey ? `<div class="row">${it.glb ? `${it.wb && it.category === 'vehicles' ? `<a href="/workbench/gt40.html?model=lib:${encodeURIComponent(it.key)}"><button>Paint, lights and views</button></a>` : ''}${it.wb ? `<a href="/workbench/?model=lib:${encodeURIComponent(it.key)}"><button>Open in Workbench</button></a>` : ''}<a href="${esc(it.glb)}" download="${esc(it.candidate ? it.id + '-' + it.version + '-' + it.levels.find(level => level.glb === it.glb).id : it.key)}.glb"><button>Download GLB</button></a>` : ''}${it.rmKey && !it.previewBase ? (it.deleted ? '<button type="button" class="primary" id="restorebtn">Restore</button>' : '<button type="button" class="mf-rm-btn" id="delbtn">Delete</button>') : ''}</div>` : '') +
     (it.deleted ? `<p class="note">Deleted ${esc(new Date(it.deleted.at).toLocaleString())}. Restore puts it back where it was.</p>` : '');
+  const levelPicker = $('candidate-lod');
+  if (levelPicker) levelPicker.onchange = () => {
+    const level = it.levels.find(level => level.id === levelPicker.value);
+    if (level) { it.glb = level.glb; show(it); }
+  };
   const det = $('mfdet'); if (det) det.addEventListener('toggle', () => { try { localStorage.setItem('mf.models.detailsOpen', det.open ? '1' : '0'); } catch {} });
   const del = $('delbtn'); if (del) del.onclick = () => deleteItem(it);
   const res = $('restorebtn'); if (res) res.onclick = () => restoreItem(it, res);
@@ -219,7 +266,7 @@ async function deleteItem(it) {
   if (sel && sel !== it && sel.previewBase !== it) { renderCats(); return; } // deleted from its card while another model is open: keep that one
   sel = null; renderCats();
   if (next && wasLib) show(next);
-  else { if (shown) scene.remove(shown); shown = null; looks.detach(); $('moves').hidden = true; $('badge').textContent = 'Deleted. Restore it from the Archive page.'; $('details').innerHTML = `<p class="note" style="margin-top:12px">“${esc(it.title)}” is in Deleted models on the <a href="?view=archive">Archive page</a>. Nothing was erased.</p>`; if (!ARCHIVE) { const url = new URL(location.href); url.searchParams.delete('m'); history.replaceState(null, '', url); } }
+  else { if (shown) scene.remove(shown); shown = null; rotation.setModel(null); looks.detach(); $('moves').hidden = true; $('badge').textContent = 'Deleted. Restore it from the Archive page.'; $('details').innerHTML = `<p class="note" style="margin-top:12px">“${esc(it.title)}” is in Deleted models on the <a href="?view=archive">Archive page</a>. Nothing was erased.</p>`; if (!ARCHIVE) { const url = new URL(location.href); url.searchParams.delete('m'); history.replaceState(null, '', url); } }
 }
 async function restoreItem(it, btn) {
   btn.disabled = true; btn.textContent = 'Restoring…';
@@ -244,8 +291,36 @@ let LIB = [], JOBS = [], QUOTE = null;
 // Raw app builds that were finished into a library model (its source names the build) stay off the list, so only the
 // finished, rigged model shows (Edgar 2026-11-29 opened the plain beige raw Pteranodon build instead of the coloured v2).
 let FINISHED = new Set();
-const itemHtml = it => `<div class="item" data-key="${esc(it.key)}">${it.thumb ? `<img alt="" src="${esc(it.thumb)}">` : '<div class="ph">3D</div>'}<div>${it.rmKey && !it.deleted ? `<button type="button" class="mf-rm-mini" data-del="1" aria-label="Delete ${esc(it.title)}">Delete</button>` : ''}<b>${esc(it.title)}</b><small>${esc(it.sub)}</small>${it.tag ? `<span class="tag ${it.tagCls}">${esc(it.tag)}</span>` : ''}</div></div>`;
-function bindList(el, items) { el.onclick = e => { const k = e.target.closest('.item')?.dataset.key; const it = items.find(x => x.key === k); if (!it) return; if (e.target.closest('[data-del]')) { deleteItem(it); return; } show(it); }; }
+const itemHtml = it => {
+  const [tag, tagCls] = it.candidate ? candidateBadge(it) : [it.tag, it.tagCls];
+  const thumb = it.thumb ? `<img alt="" src="${esc(it.thumb)}">` : '<div class="ph">3D</div>';
+  const remove = it.rmKey && !it.deleted ? `<button type="button" class="mf-rm-mini" data-del="1" aria-label="Delete ${esc(it.title)}">Delete</button>` : '';
+  const details = `<div>${remove}<b>${esc(it.title)}</b><small>${esc(it.sub)}</small>${tag ? `<span class="tag ${tagCls}">${esc(tag)}</span>` : ''}</div>`;
+  const button = (label, decision, tone) => `<button type="button" data-decision="${decision}" class="${tone}" aria-pressed="${it.decision?.decision === decision}"${it.saving ? ' disabled' : ''}>${label}</button>`;
+  const actions = it.candidate ? `<div class="candidate-actions"><button type="button" data-preview>Preview</button>${button('Approve', 'approve', 'ok')}${button('Deny', 'deny', 'bad')}<p class="note" role="status"${it.saving || it.voteError ? '' : ' hidden'}>${esc(it.saving ? 'Saving…' : it.voteError)}</p></div>` : '';
+  return `<div class="item" data-key="${esc(it.key)}">${thumb}${details}${actions}</div>`;
+};
+async function decide(it, decision) {
+  if (it.saving) return;
+  it.saving = true;
+  it.voteError = '';
+  renderCats();
+  try { it.decision = await saveCandidateDecision(it, decision); }
+  catch (error) { it.voteError = error.message; }
+  finally { it.saving = false; renderCats(); }
+}
+function bindList(el, items) {
+  el.onclick = event => {
+    const key = event.target.closest('.item')?.dataset.key;
+    const it = items.find(item => item.key === key);
+    if (!it) return;
+    const decision = event.target.closest('[data-decision]')?.dataset.decision;
+    if (decision) { decide(it, decision); return; }
+    if (event.target.closest('[data-del]')) { deleteItem(it); return; }
+    show(it);
+    if (event.target.closest('[data-preview]')) $('view').scrollIntoView({ block: 'center' });
+  };
+}
 const STATUS = { queued: ['Waiting for the builder', 'warn'], building: ['Building', 'warn'], starting: ['Starting', 'warn'], processing: ['Making the model', 'warn'], succeeded: ['Ready', 'ok'], failed: ['Failed, not usable', 'bad'], canceled: ['Canceled', 'bad'] };
 function jobItem(j) {
   const [t, c] = STATUS[j.status] || [j.status, 'warn'];
@@ -290,6 +365,15 @@ async function loadLib() {
     document.querySelector('.sub').innerHTML = 'Models you deleted (with Restore), then old, rejected and unfinished models taken out of the library. No file here was erased. <a href="/models/">Back to the library</a>';
     $('archlink').hidden = true; $('madecard').hidden = true; $('make').hidden = true;
   } else { await window.mfRemove.load(); FINISHED = new Set(d.models.flatMap(m => String(m.source || '').match(/\b\d{8}T\d{6}Z-[0-9a-f]{6}\b/g) || [])); LIB = d.models.filter(m => !window.mfRemove.has(m.id)).map(m => ({ ...m, wb: true, key: m.id, rmKey: m.id, rmFrom: 'library', game: window.mfRemove.gameNote(m), sub: `${m.kind} · ${m.date}`, glb: m.glb, tag: !m.checks.every(c => c[1] !== false) ? 'Check failed' : m.use === 'preview' ? 'Draft' : 'Checks pass', tagCls: !m.checks.every(c => c[1] !== false) ? 'bad' : m.use === 'preview' ? 'warn' : 'ok' })); }
+  if (!ARCHIVE) {
+    try {
+      const staged = await getJSON('/api/model-candidates');
+      LIB.unshift(...staged.candidates.map(candidateItem));
+    } catch {
+      $('candidate-error').hidden = false;
+      $('candidate-error').textContent = 'Candidate review is unavailable. Reload Models to try again.';
+    }
+  }
   const want = new URLSearchParams(location.search).get('m'), first = !ARCHIVE && want?.startsWith('job-') ? null : (LIB.find(x => x.key === want) || LIB[0]);
   if (first) curCat = catOf(first);
   renderCats(); if (first) show(first);
