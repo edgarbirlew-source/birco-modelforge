@@ -1,0 +1,92 @@
+{
+ "id": "ccc_supercar",
+ "title": "Supercar v20",
+ "at": "2026-11-29T01:39:35.796Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A blue mid-engined GT-style supercar with a big rear wing, vented hood and dark rear diffuser panel; it reads clearly as the intended supercar, and the hood now looks smooth, but some of the rear fixes are not clearly visible and the body sides still show uneven reflections.",
+   "problems": [
+    {
+     "part": "Body sides – front fender behind front wheel and door below mirror",
+     "problem": "In the hero shot the reflections on the left flank wobble and bulge between the front arch and the side intake, giving the same soft 'modelling clay' look that was fixed on the hood.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear quarter above rear wheel and behind side intake",
+     "problem": "Highlights on the rear haunch look uneven and dented, especially in the hero shot and the top-left view, instead of one smooth curved surface.",
+     "severity": "major"
+    },
+    {
+     "part": "Tail lamps / dark rear panel junction",
+     "problem": "In the rear and rear three-quarter views the lamps' lower inner edges still sit right on, or touch, the top corners of the dark panel. A clean painted band between them is not clearly readable, so the v19 fix cannot be confirmed from these renders.",
+     "severity": "major"
+    },
+    {
+     "part": "Tail lamp bezels",
+     "problem": "The lamps read as plain red shapes. A single clean chrome bezel is not visible at this distance, so this fix cannot be confirmed either.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wheels",
+     "problem": "Black rims on black tyres with only the blue calipers for contrast look muddy and lose detail at game distance.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear diffuser fins",
+     "problem": "The fins hang noticeably below the bumper line in the rear views and look close to the ground; check ride-height clearance.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The hood is now smooth and the car looks good overall, but the flanks and rear haunches still show wavy, lumpy reflections. The tail lamp separation and chrome bezel fixes are not clearly visible in these renders. Please smooth the side panels and provide a close-up rear render showing the painted band and bezels before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A modern GT/hypercar with aggressive aero, but suffering from severe topology warping and unfinished detailing.",
+   "problems": [
+    {
+     "part": "Doors and side flanks",
+     "problem": "Severe surface pinching and wavy, dented reflections between the side mirrors and the rear intake scoops, giving the bodywork an uneven 'melted clay' look.",
+     "severity": "major"
+    },
+    {
+     "part": "Front wheel arches",
+     "problem": "The arch lips have uneven thickness, ragged topology, and strange pinching along the outer flare above the front tires.",
+     "severity": "major"
+    },
+    {
+     "part": "Tail lamps",
+     "problem": "The lights are flat, featureless salmon-pink placeholder geometry lacking lens depth, texture, or the specified chrome bezels.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear fascia and diffuser",
+     "problem": "Exhaust surrounds and diffuser strakes are blocky and plain with harsh, unrefined cutouts in the rear panel.",
+     "severity": "minor"
+    },
+    {
+     "part": "Windows",
+     "problem": "Glass panels are completely opaque flat grey slabs without proper weather stripping, trim depth, or interior visibility.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While the overall silhouette and stance are solid, the model cannot be released due to prominent surface waviness/pinching along the doors and front fenders, as well as flat, unfinished placeholder geometry on the taillights."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_supercar_v20.jpg",
+  "ccc_supercar_v20_views.jpg"
+ ]
+}
