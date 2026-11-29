@@ -45,7 +45,7 @@ const why = async (r, name) => {
 const pause = ms => new Promise(r => setTimeout(r, ms));
 let geminiPick = null;
 /* The configured Gemini model can be retired (HTTP 404): then use the newest Gemini pro/flash model the key can call. */
-async function geminiModels(base, key) {
+export async function geminiModels(base, key) {
   const r = await fetch(`${base}/v1beta/models?pageSize=200`, { headers: { 'x-goog-api-key': key }, signal: AbortSignal.timeout(30_000) });
   if (!r.ok) return [];
   const ver = n => (n.match(/gemini-(\d+(?:\.\d+)?)/) || [0, '0'])[1] * 1;
