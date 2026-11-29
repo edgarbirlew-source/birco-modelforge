@@ -30,3 +30,14 @@ fact pages, Wikipedia species pages (anatomy sections). Skull and dentition note
 
 All builds: "standing on all four legs, head forward" style neutral pose (mouth closed) so the mouth tool cuts the lip
 line and Rig it gets a clean rest pose.
+
+## Status: PAUSED 2026-11-29 15:45Z (Edgar: hold the mass asset library until his credits reset Wed 2026-12-02)
+- Done: specs above; 13 words builds dispatched 15:25Z (app-builds runs 46278373498..46278420525). Run 46278404994 was
+  building the first batch (up to 6) on RunPod when the pause came; the rest stay queued in the app and the hourly
+  app-builds schedule builds them (about $0.15 each, GPU month was $9.81 of $40 before).
+- Nothing finished, rigged, reviewed or listed yet. No library or Workbench entries.
+- First on resume: fetch mf-gen-jobs, find jobs app_20261129T152*/out_gpu/textured.glb for the 13 names, look at each
+  build's input_seen_*.png and a 6-view render (recon/elk_v2/render.py runs under `pip install bpy==5.1.2`), then
+  finish.py -> colour pass -> mouth.py -> Rig it (rigs lane templates) -> skin_detail.py -> release-review -> library.
+  Send each unrigged finished path to the rigs lane first. Fill docs/animals/targets.json (PR #470) pilot flags:
+  snake = eastern diamondback rattlesnake, bear = black bear (cr2_black_bear_v4).
