@@ -4112,6 +4112,53 @@
    "category": "vehicles",
    "use": "viewer",
    "game_glb": "data/exo_stratos0_v1_game.glb"
+  },
+  {
+   "id": "comet63_v1",
+   "title": "1963 Mercury Comet sedan v1",
+   "date": "2026-11-29",
+   "glb": "data/comet63_v1.glb",
+   "sha256": "dc17d2979cbe1545d588d9aca6cd8821b87615749e8373e5abf30375c2cd03fc",
+   "thumb": "img/comet63_v1.jpg",
+   "photos": [
+    "img/comet63_v1_views.jpg",
+    "img/comet63_v1_colours.jpg"
+   ],
+   "summary": "Edgar's parking-lot 1963 Mercury Comet four-door sedan, v1 (2026-11-29): dark navy custom, lowered, on polished 10-spoke alloys with low-profile tyres and blue brake calipers. Quad headlamps with LED halo rings in chrome cups, full-width fine grille, ribbed chrome fender tips, Comet script on the hood lip and deck, three chrome hash marks behind the front arches, rear-quarter spear with dark insert and C O M E T letters, canted stubby fins over three round tail lamps a side, ribbed chrome tail panel, wraparound bumpers, chrome door mirrors, antenna, black bench seats and fuzzy dice. Navy by default; colour options black, red, turquoise and white (colours photo). Wheels are separate nodes at their axle centres. 4.95 m long (published 194.8 in), 114 in wheelbase (published); width, height and track are estimates. Metres, Y up, nose -Z.",
+   "source": "Procedural Blender build recon/comet/comet_g1.py (analytic one-skin body from the sedan/cruiser method, lamp kit recon/kit/lampkit.py). Sizes and year from recon/comet/SPECS.md (sources listed there); the 9 owner photos decide fitted parts. No scan, no textures, no photo pixels, no maker badges other than the Comet script and letters. Ambient occlusion baked to vertex colour. Owner photos and video are private and not in the repo.",
+   "checks": [
+    [
+     "Outline against Edgar's 9 photos, per photo (recon/comet/photo_gates.py, pass 0.90; development photos, not an independent test): worst 0.903 left side, 0.904 front 3/4 right, then 0.925-0.960; all 9 pass",
+     true
+    ],
+    [
+     "Smooth (no crease over 20 deg off the declared lines), overlap and orphan: PASS on the game copy (evidence/comet_g1/gates_game_lod.json)",
+     true
+    ],
+    [
+     "Triangles: Workbench master about 200k; game copy (--q=0.33 --qbody=0.6) 97,447, under 100k",
+     true
+    ],
+    [
+     "Still differs: trunk speaker box and driver not modelled, owner's snake fender badge kept as a plain oval, width/height/track estimated",
+     null
+    ],
+    [
+     "Engine sound: from the engine sounds thread",
+     null
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Game copy: not in the game",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "use": "preview",
+   "category": "vehicles"
   }
  ],
  "categories": [
