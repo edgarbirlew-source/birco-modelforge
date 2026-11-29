@@ -191,7 +191,7 @@ try {
     for (const m of veh) { const r2 = await fetch(base + new URL(m.glb, 'http://x/models/').pathname, { headers: { cookie } }); ok(r2.ok && r2.headers.get('content-type') === 'model/gltf-binary', 'vehicle file served after sign-in: ' + m.glb); }
     // vehicle viewer (old GT40 page): no own tab, lists every library vehicle, paint colour and shine, colour/clay/wireframe
     const tabs2 = (await loadScript('public/mf-shell.js')).__mfShellModel.TABS;
-    ok(!tabs2.some(t => /gt40/i.test(t.href + t.label)) && tabs2.length === 5, 'bottom bar: no GT40 tab (Models, Workbench, Uploads, Sounds, Status)');
+    ok(!tabs2.some(t => /gt40/i.test(t.href + t.label)) && tabs2.length === 6 && tabs2.some(t => t.href === '/animals/'), 'bottom bar: no GT40 tab (Models, Animals, Workbench, Uploads, Sounds, Status)');
     const vh = await (await fetch(base + '/workbench/gt40.html', { headers: { cookie } })).text();
     ok(['<h1>Vehicle viewer</h1>', 'id="M_col"', 'id="M_clay"', 'id="M_wire"', 'id="pcol"', 'id="pgloss"', 'data-fin="matte"', 'id="porig"', 'id="B_lights"', 'id="B_brake"', 'id="B_turn"', 'id="B_night"', 'setMeshoptDecoder(MeshoptDecoder)', 'mf-mobile.js', 'function tpCanvas', 'userData.paintHue'].every(x => vh.includes(x)), 'vehicle viewer: paint colour, shine, colour/clay/wireframe, lamps, phone controls');
     { const src = vh.slice(vh.indexOf('const sel=document.getElementById'), vh.indexOf('const LAMP='));

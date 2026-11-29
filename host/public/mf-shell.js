@@ -9,6 +9,7 @@
   if (window.__mfShell) return; window.__mfShell = true;
   var TABS = [
     { href: '/models/', label: 'Models', icon: '◆' },
+    { href: '/animals/', label: 'Animals', icon: '❋' },
     { href: '/workbench/', label: 'Workbench', icon: '▦' },
     { href: '/uploads/', label: 'Uploads', icon: '⇧' },
     { href: '/sounds/', label: 'Sounds', icon: '♪' },
