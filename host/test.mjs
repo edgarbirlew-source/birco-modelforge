@@ -17,6 +17,22 @@ try {
   r = await fetch(base + '/login', { method: 'POST', body: 'password=nope', headers: { 'content-type': 'application/x-www-form-urlencoded' }, redirect: 'manual' }); ok(r.status === 401, 'wrong password refused');
   r = await fetch(base + '/login', { method: 'POST', body: 'password=test-pass', headers: { 'content-type': 'application/x-www-form-urlencoded' }, redirect: 'manual' }); ok(r.status === 303, 'right password accepted');
   const cookie = r.headers.get('set-cookie').split(';')[0];
+  {
+    const review = '/owner-review/';
+    r = await fetch(base + review, { redirect: 'manual' });
+    ok(r.status === 303 && r.headers.get('location') === '/login?next=owner-review', 'Owner Review requires sign-in');
+    r = await fetch(base + '/login?next=owner-review', { method: 'POST', body: 'password=test-pass', redirect: 'manual' });
+    ok(r.status === 303 && r.headers.get('location') === review, 'Owner Review sign-in returns to the review');
+    const manifestPath = review + 'batch-01.json';
+    r = await fetch(base + manifestPath, { headers: { cookie } });
+    const batch = await r.json();
+    ok(r.ok && batch.models.length === 10, 'Owner Review serves the ten staged models');
+    const exports = batch.models.flatMap(model => model.levels.flatMap(({old, new: revision}) => [old, revision].filter(Boolean)));
+    for (const path of [manifestPath, ...exports.map(file => file.path)]) {
+      r = await fetch(base + path, { method: 'HEAD', redirect: 'manual' });
+      ok(r.status === 303 && r.headers.get('cache-control') === 'private, no-store', 'signed-out access refused: ' + path);
+    }
+  }
   r = await fetch(base + '/', { headers: { cookie }, redirect: 'manual' }); ok(r.status === 302 && r.headers.get('location') === '/models/', 'home opens the model list');
   for (const u of ['/workbench/data/candidate_c9.glb', '/generator/m/f350_g3_2024.glb']) { r = await fetch(base + u, { headers: { cookie } }); ok(r.ok && r.headers.get('content-type') === 'model/gltf-binary', 'model served after sign-in: ' + u); }
   r = await fetch(base + '/../server.mjs', { headers: { cookie } }); ok(r.status === 404 || r.status === 303 || r.ok === false || !(await r.text()).includes('createHmac'), 'no path traversal');

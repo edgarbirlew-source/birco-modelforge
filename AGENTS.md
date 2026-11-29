@@ -9,3 +9,5 @@
 - No purchases, paid GPU runs, public publishing or production releases without Edgar's approval.
 - Resume: read `docs/STATUS.md` first.
 - Models: every library model a change adds or alters must pass the Perceptifx model gate (`tools/perceptifx/`, publish-check job `perceptifx-model-gate`). Its rules come from Edgar's verdicts and live in Perceptifx; change them there and sync, never edit the copy here.
+
+- Every new or revised model follows the [material review standard](docs/MATERIAL_REVIEW.md). Compare the actual exported GLBs in the signed-in app under matched studio lighting and a second close-up light before assigning Ready.

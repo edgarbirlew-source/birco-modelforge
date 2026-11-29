@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0F2437">
+  <title>Owner Review · ModelForge</title>
+  <link rel="stylesheet" href="/owner-review/review.css">
+  <script src="/mf-shell.js" defer></script>
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+  <script type="module" src="/owner-review/review.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <div><p class="eyebrow">Batch 01</p><h1>Owner Review</h1></div>
+      <p id="summary" aria-live="polite">Loading staged models…</p>
+    </header>
+    <div class="layout">
+      <nav aria-label="Batch 01 models"><ul id="models"></ul></nav>
+      <section class="panel" aria-labelledby="model-title">
+        <header class="model-header">
+          <div><h2 id="model-title">Batch 01 models</h2><p id="details"></p></div>
+          <span id="status" class="badge" hidden></span>
+        </header>
+        <div class="controls" id="controls" hidden>
+          <label>Detail level <select id="lod"></select></label>
+          <label>Angle <input id="angle" type="range" min="-180" max="180" value="0" step="5"></label>
+          <button id="reset" type="button">Reset angle</button>
+        </div>
+        <p id="loading" role="status"></p>
+        <section class="comparison" aria-labelledby="studio-title">
+          <h3 id="studio-title">Studio light</h3>
+          <div class="pair">
+            <figure><canvas id="old-full" aria-label="Original model under studio light"></canvas><figcaption data-version="old"></figcaption></figure>
+            <figure><canvas id="new-full" aria-label="Revised model under studio light"></canvas><figcaption data-version="new"></figcaption></figure>
+          </div>
+        </section>
+        <section class="comparison" aria-labelledby="detail-title">
+          <h3 id="detail-title">Close-up under side light</h3>
+          <div class="pair">
+            <figure><canvas id="old-detail" aria-label="Original close-up under side light"></canvas><figcaption data-version="old"></figcaption></figure>
+            <figure><canvas id="new-detail" aria-label="Revised close-up under side light"></canvas><figcaption data-version="new"></figcaption></figure>
+          </div>
+        </section>
+        <footer>
+          <p id="dimensions"></p>
+          <p id="revision-note"></p>
+          <ul id="sources" aria-label="Material references"></ul>
+          <div id="downloads"></div>
+        </footer>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

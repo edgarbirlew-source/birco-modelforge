@@ -25,6 +25,10 @@ const PORT = +process.env.PORT || 8080;
 const PASSWORD = process.env.MF_PASSWORD || '';
 const SECRET = process.env.MF_SECRET || PASSWORD; // rotate MF_SECRET (or the password) to sign everyone out
 const COOKIE = 'mf_session';
+const OWNER_REVIEW = '/owner-review/';
+const ownerReviewPath = path => path === '/owner-review' || path.startsWith(OWNER_REVIEW);
+const reviewLogin = '/login?next=owner-review';
+const publicIcon = path => /^\/icons\/[A-Za-z0-9_-]+\.png$/.test(path);
 const MAX_AGE = 60 * 60 * 24 * 180; // 180 days, so the homescreen app stays signed in
 const UPLOAD_DIR = process.env.MF_UPLOAD_DIR || '/data/uploads'; // Railway volume mounted at /data
 const INBOX_KEY = process.env.MF_INBOX_KEY || ''; // read-only key so a Claude session can collect uploads
@@ -71,7 +75,7 @@ function limited(ip) { const f = fails.get(ip); if (!f) return false; if (Date.n
 const security = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'X-Frame-Options': 'DENY' };
 
 // /login in the BIRCO standard look (BIRCO-DESIGN-SPEC-v1.1: PontiMax IQ sign-in layout and tokens; accent orange).
-const loginPage = msg => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+const loginPage = (msg, action = '/login') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sign in · ModelForge</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/icon-192.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><meta name="theme-color" content="#0F2437">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ModelForge">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,7 +99,7 @@ button{width:100%;height:42px;margin-top:16px;font:600 15px "IBM Plex Sans",syst
 .help{margin:12px 0 0;color:var(--mute);font-size:13px}
 .foot{margin:20px 0 32px;color:var(--mute);font-size:13px;text-align:center}
 </style></head><body><div class="hero"><p class="wm">MODEL<b>FORGE</b></p><p class="tag">3D model studio</p></div>
-<main><form method="post" action="/login"><h1>Sign in</h1><p class="sub">Your ModelForge models, on any device.</p>
+<main><form method="post" action="${action}"><h1>Sign in</h1><p class="sub">Your ModelForge models, on any device.</p>
 <label for="pw">Password</label><input id="pw" type="password" name="password" autocomplete="current-password" autofocus required>
 <button>Sign in</button><p class="err" role="alert">${msg}</p><p class="help">Forgot the password? Ask the ModelForge owner.</p></form></main>
 <p class="foot">ModelForge · a BIRCO, Inc. product</p></body></html>`;
@@ -144,7 +148,8 @@ async function serveFile(req, res, path, override = null) {
   if (!override && !file.startsWith(ROOT + '/')) return send(res, 404, 'Not found');
   try {
     const st = await stat(file); if (!st.isFile()) return send(res, 404, 'Not found');
-    const ext = extname(file), cache = path.startsWith('/vendor/') ? 'private, max-age=86400' : 'no-cache'; // everything but the pinned three.js copy revalidates on every load, so a deploy (or a swapped model) shows at once
+    const ext = extname(file), cache = file.startsWith(join(ROOT, OWNER_REVIEW)) ? 'private, no-store'
+      : path.startsWith('/vendor/') ? 'private, max-age=86400' : 'no-cache';
     const key = `${st.size}:${st.mtimeMs}`; let ent = ETAGS.get(file), body;
     if (!ent || ent.key !== key) { body = await readFile(file); ent = { key, tag: '"' + createHash('sha256').update(body).digest('base64url').slice(0, 22) + '"' }; ETAGS.set(file, ent); } // tag from the file's bytes, so a changed file always gets a new tag
     const head = { 'Cache-Control': cache, ETag: ent.tag };
@@ -184,19 +189,21 @@ http.createServer(async (req, res) => {
     try { if (await handleConnect(req, res, url, { authed: req2 => !!PASSWORD && authed(req2) })) return; } catch { if (!res.headersSent) return send(res, 400, 'Bad request'); return; }
   }
   if (!PASSWORD) return send(res, 503, 'ModelForge is not configured yet (MF_PASSWORD missing).');
+  const returnToReview = path === '/login' && url.searchParams.get('next') === 'owner-review';
+  const loginAction = returnToReview ? reviewLogin : '/login';
   if (path === '/login' && req.method === 'POST') {
     const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
-    if (limited(ip)) return send(res, 429, loginPage('Too many tries. Wait 15 minutes.'), { 'Content-Type': 'text/html; charset=utf-8' });
+    if (limited(ip)) return send(res, 429, loginPage('Too many tries. Wait 15 minutes.', loginAction), { 'Content-Type': 'text/html; charset=utf-8' });
     let body = ''; for await (const c of req) { body += c; if (body.length > 4096) return send(res, 413, 'Too large'); }
     const pw = new URLSearchParams(body).get('password') || '';
     if (same(sign('pw:' + pw), sign('pw:' + PASSWORD))) {
       fails.delete(ip);
-      return send(res, 303, '', { Location: '/', 'Set-Cookie': `${COOKIE}=${token()}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax` });
+      return send(res, 303, '', { Location: returnToReview ? OWNER_REVIEW : '/', 'Set-Cookie': `${COOKIE}=${token()}; Path=/; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax` });
     }
     const f = fails.get(ip) || [0, Date.now()]; f[0]++; fails.set(ip, f);
-    return send(res, 401, loginPage('Wrong password.'), { 'Content-Type': 'text/html; charset=utf-8' });
+    return send(res, 401, loginPage('Wrong password.', loginAction), { 'Content-Type': 'text/html; charset=utf-8' });
   }
-  if (path === '/login') return send(res, 200, loginPage(''), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+  if (path === '/login') return send(res, 200, loginPage('', loginAction), { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
   if (path === '/logout') return send(res, 303, '', { Location: '/login', 'Set-Cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` });
   if (path.startsWith('/api/uploads')) {
     if (!authed(req)) return json(res, 401, { error: 'signed out' });
@@ -263,7 +270,12 @@ http.createServer(async (req, res) => {
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   if (path === '/api/qc/manifest') return json(res, 200, await qcManifest());
-  if (!PUBLIC.has(path) && !qcPublic(path) && !path.startsWith('/icons/') && !authed(req)) return send(res, 303, '', { Location: '/login' });
+  if (!PUBLIC.has(path) && !qcPublic(path) && !publicIcon(path) && !authed(req)) {
+    const page = path === '/owner-review' || path === OWNER_REVIEW || path === OWNER_REVIEW + 'index.html';
+    return send(res, 303, '', { Location: page ? reviewLogin : '/login', ...(ownerReviewPath(path) ? { 'Cache-Control': 'private, no-store' } : {}) });
+  }
+  if (path === '/owner-review') return send(res, 308, '', { Location: OWNER_REVIEW });
+  if (ownerReviewPath(path)) return serveFile(req, res, path);
   if (path === '/api/version') return json(res, 200, { name: 'ModelForge', commit: (process.env.RAILWAY_GIT_COMMIT_SHA || '').slice(0, 7) || null, // MF-D2 About stamp
     branch: process.env.RAILWAY_GIT_BRANCH || null, deployed_at: STARTED });
   if (path === '/favicon.ico') return serveFile(req, res, '/icons/icon-192.png');
