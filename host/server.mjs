@@ -14,6 +14,7 @@ import { handleAppearance } from './appearance.mjs';
 import { handleBuilds } from './builds.mjs'; // Uploads screen: type what to make, ModelForge starts the build itself
 import { handleSounds } from './sounds.mjs'; // car engine sounds made from the owner's videos
 import { handleRemoved } from './removed.mjs'; // Delete button: hide a model from the lists, restore from the Archive (files kept)
+import { handleFaceReview } from './face-review.mjs'; // Claude, Gemini and OpenAI review a person avatar's expressions (owner only)
 import { handleReleaseReview } from './release-review.mjs'; // Claude, Gemini and OpenAI review a model before it goes into the game
 import { handleIssues } from './issues.mjs'; // problem reports with screenshots, tied to the model and view // per-part looks (tap a part: colour, finish, see-through, hide), saved apart from geometry
 
@@ -207,6 +208,12 @@ http.createServer(async (req, res) => {
     let b = ''; for await (const c of req) { b += c; if (b.length > 4096) return send(res, 413, 'Too large'); }
     console.log('client-error ' + JSON.stringify(b.slice(0, 2000)));
     return json(res, 200, { ok: true });
+  }
+  if (path === '/api/face-review') { // private person avatars: face crops + renders to the three APIs, structured fixes back; nothing stored
+    if (!authed(req)) return json(res, 401, { error: 'signed out' });
+    if (req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' });
+    try { return await handleFaceReview(req, res, { json }); }
+    catch (e) { console.error('face review route:', e.message); if (!res.headersSent) return json(res, 500, { error: 'Something went wrong.' }); return; }
   }
   if (path === '/api/corrections' || path.startsWith('/api/corrections/')) {
     if (!authed(req)) return json(res, 401, { error: 'Sign in to access model corrections.' });
