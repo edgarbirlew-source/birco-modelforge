@@ -29,6 +29,15 @@
    "glb": "/models/data/ccc_groovy_van_v3.glb"
   },
   {
+   "id": "ccc_groovy_van_v3_1",
+   "title": "Groovy Van v3.1",
+   "note": "ModelForge library build of 2026-11-29 (groovy_van_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4 on 2026-11-29 (rebuilt against the game reference sheet 11_mystery_machine). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_groovy_van_v3_1.glb"
+  },
+  {
    "id": "ccc_hotrod_v3",
    "title": "'32 Hot Rod v3",
    "note": "Square windshield and mounted mirror, 2026-11-26 (hr_g7.py G7b, PR #226)",
