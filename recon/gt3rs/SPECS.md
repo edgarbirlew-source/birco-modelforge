@@ -57,3 +57,7 @@ bumper ends and the ground; the profile was traced from it with the wheel centre
 - v3 (2026-11-29): side windows run back to -1.16 m so the glass tapers along the roof slope, front lid 2-3 cm lower between
   taller fenders, thicker swan-neck uprights (`post_r`), shallow louvred lid (`louvres.depth`), light bar with a black surround
   (`lamps.bezel`) instead of chrome, bigger rear window. v2 archived.
+- v3 review: Claude 4, Gemini 3, OpenAI 6 (small round bug-eye lamps, long low nose, small wing).
+- v4 (2026-11-29): bigger upright oval lamps (0.30 x 0.26 m), taller blunter nose, wing chord 0.42 m. v3 archived.
+  Edgar 2026-11-29: hand-building won't get the details; next step is a body from his photos (Hunyuan3D jobs
+  gt3rs_w34_hy2 and gt3rs_sides_hy2mv on mf-gen-jobs) with these parts fitted on top.
