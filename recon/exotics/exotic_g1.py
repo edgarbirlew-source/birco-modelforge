@@ -95,8 +95,8 @@ try: G.MATS['glass'].surface_render_method = 'BLENDED'
 except Exception: pass
 mat('trim_surround_black', (44, 44, 46), 0.0, 0.45)
 mat('satin_black', (44, 44, 46), 0.0, 0.6)
-mat('mech_intake_black', (42, 42, 44), 0.0, 0.7)
-mat('mech_grille_back', (42, 42, 44), 0.0, 0.7)
+mat('mech_intake_black', (40, 40, 42), 0.0, 0.85)
+mat('mech_grille_back', (40, 40, 42), 0.0, 0.85)
 mat('mech_mesh', (60, 62, 66), 0.6, 0.45)
 mat('chrome', (235, 237, 240), 1.0, 0.1)
 mat('polished_alu', (220, 222, 226), 1.0, 0.18)
@@ -159,10 +159,10 @@ def _cover_deficit(wh, r):
     t = np.linspace(0.02, math.pi - 0.02, 400); xs, zs = low(y, t)
     m = (np.abs(np.abs(xs) - x) < 0.06) & (xs > 0)
     return need - (float(zs[m].min()) if m.any() else 0.0)
-_FB0 = FB; _BUMPS = []
-def FB(y):
-    return _FB0(y) + sum(d * math.exp(-((y - yc) / sg) ** 2) for yc, d, sg in _BUMPS)
-for _it in range(8):
+_ZT0 = ZT; _BUMPS = []
+def ZT(y):                                         # the whole top lifts over the wheel (hood with the fender): no pontoons
+    return _ZT0(y) + sum(d * math.exp(-((y - yc) / sg) ** 2) for yc, d, sg in _BUMPS)
+for _it in range(14):
     _new = []
     for wh, r in ((S['wheel_front'], S['arch_front']), (S['wheel_rear'], S['arch_rear'])):
         dfc = _cover_deficit(wh, r)
@@ -873,6 +873,24 @@ def arch_cut(o):
 
 arch_cut(shell)
 
+
+def build_wells():
+    """dark wheel-well tubs behind each arch, so you never look into the bare inside of the body skin (review v2)"""
+    out = []
+    for (x, y, z), r, (R, W) in ((S['wheel_front'], S['arch_front'], S['tyre_front']), (S['wheel_rear'], S['arch_rear'], S['tyre_rear'])):
+        rr = (r * 0.88 if S.get('arch_sides', 96) == 6 else r) + 0.004
+        th = np.radians(np.linspace(-12, 192, 40))
+        for s_ in (1, -1):
+            x0, x1 = s_ * (x - W / 2 - 0.05), s_ * (x + W / 2 - 0.01)
+            rings = [np.c_[np.full(len(th), xx), y + rr * np.cos(th), z + 0.015 + rr * np.sin(th)] for xx in (x0, x1)]
+            V, F = loft(rings, closed_c=False)
+            ctr = np.array([x0, y, z + 0.015]); c = len(V); V = np.vstack([V, ctr])
+            F = list(F) + [(c, i, i + 1) for i in range(len(th) - 1)]
+            if s_ < 0: F = [tuple(reversed(f)) for f in F]
+            out.append((V, F))
+    return merge(*out)
+
+add('arch_tub_liner', build_wells(), 'wheel_well_satin', body)
 trim, glass, (yA, yC) = build_glass()
 tr_o = add('window_trim', trim, 'trim_surround_black', body, sharp=60); gl_o = add('glass', glass, 'glass', body)
 
