@@ -24,7 +24,10 @@ def flare_add(K, U, Z):
     S = K['SPEC']; out = 0.0
     for ua, R, w in ((S['FA'], S['ARCH_R'][0], K.get('flare', (0, 0))[0]), (S['RA'], S['ARCH_R'][1], K.get('flare', (0, 0))[1])):
         if not w: continue
-        d = np.sqrt((U - ua) ** 2 + ((Z - S['AZ']) * 1.25) ** 2)
+        Ud = np.where(U > ua, ua + (U - ua) * 0.15, U) if (ua == S['RA'] and K.get('flare_to_tail')) else U
+        # flare_to_tail (2026-11-29, Edgar: the widebody tail looked like a box stuck on behind the rear flare): the rear
+        # flare keeps most of its width all the way back, so the hips run into the tail instead of stepping in after the arch
+        d = np.sqrt((Ud - ua) ** 2 + ((Z - S['AZ']) * 1.25) ** 2)
         out = out + w * (1 - sstep((d - (R + 0.06)) / 0.22))
     return out
 
@@ -98,9 +101,36 @@ def glass_level(u, ay, z, K):
     pw = K.get('pillar_w', 0.06)
     rlim = W['rw_hw'][0] + (W['rw_hw'][1] - W['rw_hw'][0]) * t
     keep = np.maximum(np.where(u < W['ws_u'][1] + 0.12, lim + pw - ay, -1.0), np.where(u > W['rw_u'][0] - 0.12, rlim + K.get('pillar_w_rear', 0.12) - ay, -1.0))
+    if not K.get('pillar_keep', True):
+        # 2026-11-29 (Edgar: "why do you keep doing that to the windows and the A pillar"): the keep term above switches on
+        # and off at fixed u, which cut a vertical step into the side glass and left a thin glass sliver under a fat A
+        # pillar. Cars that set pillar_keep=False get their pillars from the side-glass outline alone, drawn in side view
+        # parallel to the windshield and rear window edges
+        keep = np.full_like(u, -1.0)
     for p in W['side']:
         g = np.minimum(g, np.where(ay > K.get('side_glass_ay', 0.35), np.maximum(poly2d(u, z, p), keep), 1.0))
     return g
+
+
+def opening_levels(u, ay, z, K):
+    """(material, signed level) for every dark opening: front and tail pockets and side vents (negative inside).
+    make_body cuts the skin exactly on each zero line, like the windows, and classify paints by the same level, so the
+    black edge of a grille, intake, lamp pocket or vent is a clean line instead of a ragged face staircase (2026-11-29)"""
+    out = []
+    for r in K.get('pockets', []):
+        if not r.get('mat'): continue
+        if r['at'] == 'side':
+            g = poly2d(u, z, r['poly']) - r.get('r', 0.0) + 0.002; g = np.where(ay < r['hw'] - r['depth'] - 0.05, 1.0, g)
+        else:
+            g = poly2d(ay, z, r['poly']) - r.get('r', 0.0) + 0.002
+            if r['at'] == 'nose': g = np.where(u > K['nose_u'](ay, z) + r['depth'] + 0.04, 1.0, g)
+            else: g = np.where(u < K['tail_u'](ay, z) - r['depth'] - 0.04, 1.0, g)
+        out.append((r['mat'], g))
+    for sc in K.get('side_cuts', []):       # dict(mat, c=(u, z), h=(half u, half z), r): vents and louvre bays in the side wall
+        qx = np.abs(u - sc['c'][0]) - sc['h'][0] + sc['r']; qz = np.abs(z - sc['c'][1]) - sc['h'][1] + sc['r']
+        g = np.hypot(np.maximum(qx, 0), np.maximum(qz, 0)) + np.minimum(np.maximum(qx, qz), 0) - sc['r'] + 0.002
+        out.append((sc['mat'], np.where(ay < K['HW'](u) - 0.3, 1.0, g)))
+    return out
 
 
 def crease_levels(u, ay, z, K):
@@ -137,8 +167,11 @@ def classify(c, n, K):
     m[ws | rw | sg] = 'glass_tinted'
     for rule in K.get('late_rules', []):
         m[rule[1](u, ay, z, nu, ny, nz)] = rule[0]
-    for r in K.get('pockets', []):
-        if r.get('mat'): m[in_pocket(u, ay, z, K, r)] = r['mat']
+    if K.get('exact_openings', False):
+        for mat, g in opening_levels(u, ay, z, K): m[g < 0] = mat
+    else:
+        for r in K.get('pockets', []):
+            if r.get('mat'): m[in_pocket(u, ay, z, K, r)] = r['mat']
     for ua, R in ((S['FA'], S['ARCH_R'][0]), (S['RA'], S['ARCH_R'][1])):
         d = np.hypot(u - ua, z - S['AZ']); m[(d < R + 0.005) & (ay < K['HW'](u) - 0.02)] = 'trim_black_satin'
     m[(nz < -0.5) & (z < 0.42)] = 'underbody'
@@ -154,4 +187,5 @@ class Body:
     def field(self, G): return field(G, self.K)
     def classify(self, c, n): return classify(c, n, self.K)
     def glass_level(self, P): return glass_level(P[:, 0], np.abs(P[:, 1]), P[:, 2], self.K)
+    def opening_levels(self, P): return [g for _, g in opening_levels(P[:, 0], np.abs(P[:, 1]), P[:, 2], self.K)]
     def crease_levels(self, P): return crease_levels(P[:, 0], np.abs(P[:, 1]), P[:, 2], self.K)

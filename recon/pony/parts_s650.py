@@ -134,8 +134,20 @@ def build(B):
     bm = bmesh.new(); pts = []
     for y in np.linspace(0.86, -0.86, 27):
         p = C.surf((L - 0.06, y, 1.6), (0, 0, -1))
-        if p is not None: pts.append(V(p[0], y, p[2] - 0.004))
-    sweep(bm, pts, [(-0.07, 0.0), (0.035, 0.0), (0.05, 0.07 if not gt else 0.03), (0.0, 0.065 if not gt else 0.028)], 0)
+        if p is not None: pts.append((p[0], y, p[2] - 0.004))
+    if True:   # both cars (the GT's old swept lip ended in a black wedge on the quarter panel, Edgar 2026-11-29)
+        # 2026-11-29 (Edgar: rippled, heavy overhanging lid): a thin ducktail kick on a smooth fitted line (even polynomial in y,
+        # so the deck's small ripples are not copied), height fading to nothing at the ends so it reads as part of the deck
+        P = np.array(pts); ys = np.linspace(0.80, -0.80, 41)
+        cu = np.polyfit(P[:, 1] ** 2, P[:, 0], 2); cz = np.polyfit(P[:, 1] ** 2, P[:, 2], 2)
+        rings = []
+        for y in ys:
+            u0, z0 = np.polyval(cu, y * y), np.polyval(cz, y * y); h = (0.045 if not gt else 0.026) * (1 - (abs(y) / 0.80) ** 4)
+            sec = [(-0.16, -0.002), (0.012, -0.002), (0.02, h), (-0.01, h * 0.8)]
+            rings.append([bm.verts.new(V(u0 + a, y, z0 + b)) for a, b in sec])
+        for a, b in zip(rings, rings[1:]):
+            for k in range(4): bm.faces.new((a[k], a[(k + 1) % 4], b[(k + 1) % 4], b[k]))
+        bm.faces.new(rings[0][::-1]); bm.faces.new(rings[-1])
     obj('rear_spoiler', bm, ['paint_gloss' if not gt else 'carbon_gloss'], sharp=50)
     if gt:
         bm = bmesh.new()
@@ -154,7 +166,7 @@ def build(B):
         for sx in (1, -1):
             for k in range(5):
                 uu = 1.32 + k * 0.05; q = C.on_side(uu, 0.725, 0.0)          # stands on the bay floor
-                if q: box(bm, V(uu, sx * (q[1] + 0.008), 0.725), (0.02, 0.012, 0.085), 0)
+                if q: box(bm, V(uu, sx * (q[1] + 0.008), 0.725), (0.02, 0.014, 0.092), 0)
         obj('louvres', bm, ['paint_gloss'])
     else:
         # raised hood scoop near the front of the power dome
