@@ -168,7 +168,7 @@ def wave_side(ya, yb, z0, step=0.02, off=0.003):
 
 
 WZ0 = 0.47
-waves = wave_side(S['FA'] + 0.60, 2.20, WZ0) + wave_side(S['RA'] + 0.60, S['FA'] - 0.60, WZ0) + wave_side(-2.30, S['RA'] - 0.60, WZ0)
+waves = wave_side(S['RA'] + 0.60, S['FA'] - 0.60, WZ0)   # v4.1: only between the arches; the short pieces at the corners read as stuck-on tabs (release review)
 add('livery_waves', merge(*waves), 'paint_livery_green', body)
 
 

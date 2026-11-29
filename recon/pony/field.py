@@ -8,7 +8,8 @@ grow out of the side, and fillets wherever two shapes meet.
 Frame: u = metres back from the front of the car, y = metres to the side (field is symmetric in y), z = metres up.
 """
 import numpy as np
-from scipy.interpolate import PchipInterpolator
+from scipy.interpolate import PchipInterpolator, CubicSpline
+from scipy.ndimage import gaussian_filter1d
 
 
 def tab(points):
@@ -17,6 +18,11 @@ def tab(points):
     if len(p) == 1:
         v = float(p[0, 1]); return lambda u: np.full_like(np.asarray(u, float), v)
     f = PchipInterpolator(p[:, 0], p[:, 1], extrapolate=False); lo, hi = p[0], p[-1]
+    # mf14 (Edgar's close-ups: wavy reflections): PCHIP is only C1, so the curvature jumps at every key and the
+    # reflections kink there. Resample, blur lightly and refit a C2 spline so reflections flow across the keys.
+    n = max(int((hi[0] - lo[0]) / 0.005), 8); xs = np.linspace(lo[0], hi[0], n + 1)
+    ys = gaussian_filter1d(f(xs), sigma=max(0.03 / ((hi[0] - lo[0]) / n), 0.5), mode='nearest')
+    f = CubicSpline(xs, ys, bc_type='clamped')
     def g(u):
         u = np.asarray(u, float); r = f(np.clip(u, lo[0], hi[0])); return r
     return g
@@ -25,7 +31,7 @@ def tab(points):
 def smax(a, b, k):
     if k <= 0: return np.maximum(a, b)
     h = np.maximum(k - np.abs(a - b), 0.0) / k
-    return np.maximum(a, b) + h * h * k * 0.25
+    return np.maximum(a, b) + h * h * h * k / 6.0       # mf14: cubic blend (C2), no curvature step at the fillet edge
 
 
 def smin(a, b, k):
@@ -38,7 +44,7 @@ def ssub(a, b, k):
 
 
 def sstep(t):
-    t = np.clip(t, 0.0, 1.0); return t * t * (3 - 2 * t)
+    t = np.clip(t, 0.0, 1.0); return t * t * t * (t * (6 * t - 15) + 10)     # mf14: quintic (C2) so shaped areas reflect smoothly
 
 
 def rbox(u, y, z, c, h, r):

@@ -1,2 +1,3 @@
 The in-game pictures (ingame_*.jpg) are from the game itself on its Home Circuit track. The roof machine gun, the roof missile and the rear bomb are the game's own weapon accessories, which the game mounts on every vehicle; they are not part of this model, so judge the vehicle itself. This is one of the game's novelty vehicles: the cartoon shape and colours are the intended design.
 v4 is built against the game's own reference sheet (11_mystery_machine): blue upper body over a lime lower body with blue waves, orange flowers and orange wheels. The lettering on the sheet is left off on purpose.
+v4.1 (2026-11-29): fixes from the v4 release review; still built against the same game reference sheet, lettering and logos left off.

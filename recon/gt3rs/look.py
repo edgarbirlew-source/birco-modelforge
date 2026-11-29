@@ -13,7 +13,7 @@ VIEWS = {
     'top': (90, 89, 1.0), 'front_close': (20, 8, 0.45), 'rear_close': (160, 10, 0.45), 'interior': (60, 28, 0.55),
     'side_low': (75, 2, 0.6), 'thumb': (38, 10, 1.3), 'ref_l': (-32, 7, 0.62), 'ref_r': (42, 4, 0.62),
 }
-for a_ in [a for a in A if a.startswith('--cam=')]:      # --cam=name:az,el,zoom (a photo's camera angle)
+for a_ in [a for a in A if a.startswith('--cam=')]:      # --cam=name:az,el,zoom[,x,y,z] (a photo's camera angle, optional aim point)
     n_, v_ = a_[6:].split(':'); VIEWS[n_] = tuple(float(x) for x in v_.split(','))
 pick = ([a[8:] for a in A if a.startswith('--views=')] or ['front34,side,rear34,front,rear,top,front_close,rear_close'])[0].split(',')
 
@@ -67,7 +67,7 @@ cam.data.lens = 50
 from PIL import Image
 tiles = []
 for name in pick:
-    az, el, zoom = VIEWS[name]
+    az, el, zoom = VIEWS[name][:3]
     # Blender frame of the import: glTF Y-up nose -Z becomes Blender +Y nose? check by bounds: use our frame (nose +Y in Blender)
     a, e = math.radians(az), math.radians(el)
     d = np.array([math.sin(a) * math.cos(e), math.cos(a) * math.cos(e), math.sin(e)])
@@ -80,6 +80,7 @@ for name in pick:
     else: cam.data.type = 'PERSP'
     cam.data.lens = 28 if name.startswith('ref') else 50                  # ref_*: a close, low, wide phone-photo camera
     if name.startswith('ref'): tgt = np.array([c[0], c[1] + 0.45, lo[2] + 0.55])
+    if len(VIEWS[name]) == 6: tgt = np.array(VIEWS[name][3:])                 # --cam=name:az,el,zoom,x,y,z aims at a point
     cam.location = Vector(tgt + d * dist)
     cam.rotation_euler = (Vector(tgt) - cam.location).to_track_quat('-Z', 'Y').to_euler()
     f = OUT + f'.look_{name}.png'; sc.render.filepath = f
