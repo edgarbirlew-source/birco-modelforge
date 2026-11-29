@@ -17,6 +17,7 @@
    directions. Skin weights are a smooth function of position (nearest bone segments, limited by body region, then
    smoothed over the mesh), so touching pieces bend together. */
 import { readGLB, writeGLB, sha, EditError } from './edit-engine.mjs';
+import { rigAnimal, buildClips, writeAnimal } from './rig-animal.mjs';
 
 const FPS = 30;
 export const isRigRequest = t => /^\s*(please\s+)?(auto[\s-]?)?rig\b|^\s*(make|turn)\s+(it|this|him|her|them)\s+(animated|move|moving)\b|^\s*animate\s+(it|this|him|her|them)\b/i.test(String(t || ''));
@@ -805,7 +806,7 @@ function classify(doc, kind, P, box, title = '') {
   return 'none';
 }
 
-export async function rigModel(bytes, { kind = '', title = '', flip = false, legs = 0 } = {}) {
+export async function rigModel(bytes, { kind = '', title = '', flip = false, legs = 0, body = '', engine = '' } = {}) {
   const doc = await readGLB(Buffer.from(bytes)), { json } = doc;
   const out = (o) => ({ changed: false, done: [], checks: [], ...o });
   if (json.skins?.length || json.animations?.length) {
@@ -826,6 +827,12 @@ export async function rigModel(bytes, { kind = '', title = '', flip = false, leg
       { name: 'Reopens with its moves', pass: (re.json.animations || []).length === v.clips.length, detail: (re.json.animations || []).map(a => a.name).join(', ') },
       ...(v.wheels.length ? [{ name: 'Note', pass: null, detail: 'Doors are not hinged yet, so they stay shut.' }] : [])];
     return { changed: true, bytes: b2, sha256: sha(b2), type, clips: v.clips, done: [{ step: 'Rig it', target: 'vehicle', result: `Moves added: ${v.clips.join(', ')}. ` + [v.wheels.length ? v.wheels.length + ' wheel' + (v.wheels.length === 1 ? '' : 's') + ' turn on their own axles' + (v.steer.length ? ' and the front wheels steer' : '') : '', v.props.length ? v.props.length + ' propeller or rotor part' + (v.props.length > 1 ? 's spin' : ' spins') : ''].filter(Boolean).join('; ') + '.' }], notDone: [], checks, seconds: (Date.now() - t0) / 1000 };
+  }
+  // animals: species templates v2 (rig-animal.mjs); engine 'v1' keeps the first Rig it skeleton
+  if (engine === 'v2' && (type === 'quadruped' || (type === 'flyer' && body && body !== 'bird'))) {
+    const r = rigAnimal(doc, P, box, { kind, title, body, flip, legs, shape: type });
+    if (r.refuse) return out({ type, notDone: [{ step: 'Rig it', text: 'Rig it', reason: r.refuse + ' Nothing was changed.' }] });
+    if (r.sk) return finishAnimal(doc, r.sk, r.tpl, before, t0);
   }
   const sk = type === 'humanoid' ? humanSkeleton(doc, P, box, flip) : type === 'flyer' ? flyerSkeleton(P, box, flip) : quadSkeleton(doc, P, box, flip, legs);
   if (sk.refuse) return out({ type, notDone: [{ step: 'Rig it', text: 'Rig it', reason: sk.refuse + ' Nothing was changed.' }] });
@@ -848,5 +855,26 @@ export async function rigModel(bytes, { kind = '', title = '', flip = false, leg
     done: [{ step: 'Rig it', target: sk.kind === 'humanoid' ? 'person' : sk.kind === 'biped' ? 'two-legged animal' : sk.kind === 'flyer' ? 'winged animal' : 'four-legged animal', result: `${sk.bones.length}-bone skeleton and moves: ${Object.keys(clips).join(', ')}. Front found ${sk.facing}.` }],
     notDone: [], checks, seconds: (Date.now() - t0) / 1000 };
 }
+async function finishAnimal(doc, sk, tpl, before, t0) {
+  const { json } = doc, mouth = addJaw(json, sk); if (mouth) sk.gape = mouth.gape;
+  const clips = buildClips(sk, tpl), w = writeAnimal(doc, sk, clips, null, tpl);
+  json.asset = { ...(json.asset || {}), version: '2.0' };
+  const sc = json.scenes[json.scene || 0], names = Object.keys(clips);
+  sc.extras = { ...(sc.extras || {}), rig: { made: 'Rig it', version: 2, type: sk.kind, template: tpl.plan, species: tpl.species || null, stance: tpl.stance || null, bones: sk.bones, clips: names, clipInfo: w.clipInfo,
+    feet: w.feet, forward: sk.fr.F, up: sk.fr.U, facing: sk.facing, notes: sk.notes, ...sk.extra } };
+  const b2 = writeGLB(doc), re = await readGLB(b2);
+  const reClips = (re.json.animations || []).map(a => a.name), reJoints = re.json.skins?.[0]?.joints?.length || 0, label = { quadruped: 'four-legged animal', primate: 'primate', reptile: 'reptile', biped: 'two-legged animal' }[tpl.plan] || tpl.plan;
+  const checks = [
+    { name: 'Skeleton built', pass: reJoints === sk.bones.length, detail: `${reJoints} bones (${label} template${tpl.stance ? ', ' + tpl.stance : ''}), facing ${sk.facing}` },
+    { name: 'Every point follows the skeleton', pass: w.worst < 1e-5, detail: `${w.verts.toLocaleString('en-US')} points, weights add up to 1, smoothed over ${w.cells.toLocaleString('en-US')} surface cells` },
+    { name: 'Shape at rest is unchanged', pass: sameBox(before, boxOf(allPoints(re, 120000, true))), detail: 'size and position before and after' },
+    { name: 'Reopens with its moves', pass: reClips.length === names.length && re.json.skins?.length === 1, detail: reClips.join(', ') },
+    ...sk.notes.map(t => ({ name: 'Note', pass: null, detail: t }))];
+  return { changed: true, bytes: b2, sha256: sha(b2), type: sk.kind, template: tpl.plan, clips: names, bones: sk.bones, facing: sk.facing,
+    done: [{ step: 'Rig it', target: label, result: `${sk.bones.length}-bone ${label} skeleton and ${names.length} moves: ${names.join(', ')}. Front found ${sk.facing}.` }],
+    notDone: [], checks, seconds: (Date.now() - t0) / 1000 };
+}
 function sameBox(a, b) { const tol = 1e-3 * Math.max(...a.size); return [0, 1, 2].every(c => Math.abs(a.mn[c] - b.mn[c]) < tol && Math.abs(a.mx[c] - b.mx[c]) < tol); }
 export { EditError };
+/* shared with the animal templates (rig-animal.mjs) */
+export { quadSkeleton, bipedSkeleton, flyerSkeleton, frameOf, local, toW, pct, mean, boxOf, allPoints, gridIndex, adder, prune, accessorF, classify, sameBox };
