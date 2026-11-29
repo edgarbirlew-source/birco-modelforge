@@ -1,0 +1,156 @@
+{
+  "format": "modelforge-materials/1",
+  "version": 1,
+  "status": "unreviewed_candidate",
+  "source": "ModelForge original procedural bake with recon/scenery/scnlib.py",
+  "specimen_dimensions": "unknown",
+  "tile_scale_provenance": "authored_design",
+  "normal_convention": "OpenGL tangent space, +Y",
+  "orm_channels": {
+    "r": "ambient_occlusion",
+    "g": "roughness",
+    "b": "metallic"
+  },
+  "height_decode": "(sample_0_to_1 - 0.5) * height_range_m",
+  "rights": "pending_owner_review; no third-party source assets",
+  "assets": [
+    {
+      "id": "mat-concrete-cast",
+      "tile_m": 1.0,
+      "height_range_m": 0.012,
+      "seed": 381,
+      "metallic": 0,
+      "tiers": {
+        "512": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "3e2897f365b033eac26ee0ca8139c7b119e65d7e215c1dbc98f47dbad83d078b",
+            "bytes": 309177,
+            "color_space": "sRGB",
+            "bit_depth": 8
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "eb77cc39baa9e05692532250d2c7d3dcd0e24e27a7f6244753fc0ad19837760a",
+            "bytes": 406852,
+            "color_space": "linear",
+            "bit_depth": 8
+          },
+          "orm": {
+            "file": "orm.png",
+            "sha256": "72873a498b630ef70709d2037e2a1dabc651be1cef05fd7408e699d44dbe71c8",
+            "bytes": 155797,
+            "color_space": "linear",
+            "bit_depth": 8
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "db1c383da4cfc6653420b460d5397fb64ddb97b2773e7bfac17a726202e891c9",
+            "bytes": 436209,
+            "color_space": "linear",
+            "bit_depth": 16
+          }
+        },
+        "256": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "a3302f20cab1b9f471d881cdaba2cdcdee1fb2f7610d714c25042eda331007dc",
+            "bytes": 97234,
+            "color_space": "sRGB",
+            "bit_depth": 8
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "a7ada9998dea57fe2f2670ddc32fca602878f065c71a121c35af0efc68c6c186",
+            "bytes": 108586,
+            "color_space": "linear",
+            "bit_depth": 8
+          },
+          "orm": {
+            "file": "orm.png",
+            "sha256": "3ef138a6b2ad41542705f2ec1a669803933638eead3b670be9f00ccb9761db5f",
+            "bytes": 54808,
+            "color_space": "linear",
+            "bit_depth": 8
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "ce5fdd6b25886383c86c5225a166953468e63bc065b5e586524369b12c634a6d",
+            "bytes": 115494,
+            "color_space": "linear",
+            "bit_depth": 16
+          }
+        }
+      }
+    },
+    {
+      "id": "mat-steel-brushed",
+      "tile_m": 0.25,
+      "height_range_m": 0.00016,
+      "seed": 762,
+      "metallic": 1,
+      "tiers": {
+        "512": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "63dbf1cca49d9093ede993c167d2833aa48e340238cd289784aeb7d981eed349",
+            "bytes": 57497,
+            "color_space": "sRGB",
+            "bit_depth": 8
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "70b629e9e7250b2bcd7c5aefdd3921b5a70a8949f47bde041f2a03480b37c94a",
+            "bytes": 20661,
+            "color_space": "linear",
+            "bit_depth": 8
+          },
+          "orm": {
+            "file": "orm.png",
+            "sha256": "3ff3a2cb3e2974a495128215f8ade89a8373fd637de5fe4d0f8ed1a597e67db2",
+            "bytes": 39556,
+            "color_space": "linear",
+            "bit_depth": 8
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "fff856abe4b892dba7d0936a365f4580c665f4b6619ae252c1606cb1a73a2303",
+            "bytes": 359448,
+            "color_space": "linear",
+            "bit_depth": 16
+          }
+        },
+        "256": {
+          "base_color": {
+            "file": "base_color.png",
+            "sha256": "07bb37a9353b13d459b8b2b6dc373f8377ba13eceb47e6cfc2649b585b9c9a43",
+            "bytes": 19737,
+            "color_space": "sRGB",
+            "bit_depth": 8
+          },
+          "normal": {
+            "file": "normal.png",
+            "sha256": "336d871199fac0567e3aefdf2732a9c6b90336fd5b374897f932ea436987ab1c",
+            "bytes": 8425,
+            "color_space": "linear",
+            "bit_depth": 8
+          },
+          "orm": {
+            "file": "orm.png",
+            "sha256": "9dd148802ad1d5e4461705fbcf3d489bc72bf1051994d0a9634fb1db69d0e0bd",
+            "bytes": 13883,
+            "color_space": "linear",
+            "bit_depth": 8
+          },
+          "height": {
+            "file": "height.png",
+            "sha256": "1ab830264251206dbb73baf09796da8787505cba810baa3eb16c1c082f1a297d",
+            "bytes": 100168,
+            "color_space": "linear",
+            "bit_depth": 16
+          }
+        }
+      }
+    }
+  ]
+}

@@ -57,7 +57,7 @@ async function qcManifest() {
 }
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.glb': 'model/gltf-binary', '.css': 'text/css', '.webp': 'image/webp', '.hdr': 'application/octet-stream', '.wav': 'audio/wav' };
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.glb': 'model/gltf-binary', '.css': 'text/css', '.webp': 'image/webp', '.hdr': 'application/octet-stream', '.wav': 'audio/wav', '.ogg': 'audio/ogg' };
 
 const sign = v => createHmac('sha256', SECRET).update(v).digest('base64url');
 const token = () => { const exp = Math.floor(Date.now() / 1000) + MAX_AGE; return `${exp}.${sign(String(exp))}`; };

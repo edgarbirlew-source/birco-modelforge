@@ -28,6 +28,7 @@ canvas.track{width:100%;height:120px;display:block;border:1px solid var(--line);
 .set{border-top:1px solid var(--line);padding:12px 0}.set:first-child{border-top:0}
 .set b{display:block}.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid var(--line);margin-left:6px}
 .pill.ok{color:var(--ok);border-color:var(--ok)}
+.sfx audio{display:block;width:min(100%,360px);margin:8px 0}
 </style></head><body>
 <div class="wrap">
 <h1>Sounds</h1>
@@ -66,6 +67,10 @@ canvas.track{width:100%;height:120px;display:block;border:1px solid var(--line);
 </ul></div>
 
 <div class="card"><h2>Car sounds</h2><div id="list" class="small">Loading…</div></div>
+<section class="card sfx" aria-labelledby="sfx-title">
+  <h2 id="sfx-title">Interface sounds</h2>
+  <div id="sfx-list" aria-live="polite">Loading…</div>
+</section>
 </div>
 <script type="module">
 import { buildSoundSet, encodeWav, toMono, SampleEngine } from '/mf-sound.mjs?v=20261129';
@@ -75,6 +80,23 @@ const slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').repl
 let ctx = null, made = null, engines = [], clip = null; // clip = { mono, sr, name, bytes } of the last decoded file
 const audio = () => { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state !== 'running') ctx.resume(); return ctx; };
 const toBuf = (y, sr) => { const b = audio().createBuffer(1, y.length, sr); b.copyToChannel(y, 0); return b; };
+
+const sfxBase = '/sounds/sfx/interface_v1/';
+fetch(sfxBase + 'manifest.json').then(response => {
+  if (!response.ok) throw new Error('Could not load interface sounds.');
+  return response.json();
+}).then(({ assets, status }) => {
+  const state = status === 'unreviewed_candidate' ? 'Unreviewed candidates' : 'Status unavailable';
+  $('sfx-list').innerHTML = '<p class="small">' + state + '</p>' + assets.map(cue => `<article class="set">
+    <b>${esc(cue.title)}</b><span class="small">${esc(cue.use)}</span>
+    <audio controls preload="none" aria-label="${esc(cue.title)} sound">
+      <source src="${sfxBase + encodeURIComponent(cue.delivery.file)}" type="audio/ogg">
+      <source src="${sfxBase + encodeURIComponent(cue.master.file)}" type="audio/wav">
+    </audio>
+    <a href="${sfxBase + encodeURIComponent(cue.master.file)}" download>WAV master</a>
+    · <a href="${sfxBase + encodeURIComponent(cue.delivery.file)}" download>Ogg copy</a>
+  </article>`).join('');
+}).catch(() => { $('sfx-list').textContent = 'Could not load interface sounds.'; });
 
 // models to attach to: the library list (the same one the Models page shows)
 fetch('/models/library.json').then(r => r.json()).then(j => { for (const m of j.models || []) $('model').insertAdjacentHTML('beforeend', `<option value="${esc(m.id)}">${esc(m.title)}</option>`); }).catch(() => {});
