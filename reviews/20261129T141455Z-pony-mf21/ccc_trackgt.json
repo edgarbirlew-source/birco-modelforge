@@ -1,0 +1,92 @@
+{
+ "id": "ccc_trackgt",
+ "title": "Track Pony GT",
+ "at": "2026-11-29T14:15:23.040Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A white widebody muscle-coupe track car with bronze rims, a tall rear wing, honeycomb grille and tri-bar tail lamps; it reads clearly as the intended Mustang-GTD-style Track Pony GT, but several body details still look unfinished up close.",
+   "problems": [
+    {
+     "part": "Rear quarter slot / door rear edge (both sides)",
+     "problem": "The vertical slot just ahead of the rear wheel reads as a dark crack or fold in the skin, not a designed vent. It has a bright sliver beside it in the side and rear three-quarter views, and it looks like a gap in the body.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear quarter panel and tail corners",
+     "problem": "Reflections on the rear quarter are wavy and blotchy in the rear three-quarter view. The tail block is very tall and slab-sided, so the rounded corners look lumpy rather than crisp.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps",
+     "problem": "The lamp slits are small and read as dark recesses. The see-through LED lens, polished bowl and projector described in the brief are not legible from normal viewing distance.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hood scoops",
+     "problem": "The two hood vents look like flat white raised blocks with only shallow dark inserts. They lack depth and edge definition compared with the rest of the nose.",
+     "severity": "minor"
+    },
+    {
+     "part": "Exhausts",
+     "problem": "The rectangular exhaust tips are small and sit low at the bumper corners. They read weakly against the large diffuser and do not match the 'one big exhaust a side' intent.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing in side view",
+     "problem": "In profile the wing endplate reads as a small dark box perched above the deck, so the wing looks thin and slightly detached from its stands.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall car reads well, and the wheels, grille, tail light bar, diffuser and window trim all look tidy and properly seated. The main blocker is the rear quarter slot, which looks like a crack in the body. The rear quarters also still show wavy reflections, and the headlamps and hood vents lack the depth the brief describes. Fix the slot and smooth the rear quarters before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 7,
+   "looks_like": "Modern widebody track-spec pony car / muscle car inspired by the Ford Mustang GTD",
+   "problems": [
+    {
+     "part": "front bumper / fender corner",
+     "problem": "Large see-through gap behind the front bumper corner and headlamp area in side profile, exposing open sky/ground through the wheel well due to missing inner lining",
+     "severity": "major"
+    },
+    {
+     "part": "rear bumper lower right exhaust cutout",
+     "problem": "Crumpled, jagged geometry and pinching artifacts inside the driver-side lower exhaust surround",
+     "severity": "minor"
+    },
+    {
+     "part": "tail lamps",
+     "problem": "Missing the red connecting light bar between the tri-bar lamp clusters specified in the design brief; currently separated by plain black mesh",
+     "severity": "minor"
+    },
+    {
+     "part": "hood leading edge / brow",
+     "problem": "Uneven faceting and lumpy shading across the forward overhang directly above the main grille",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Track Pony GT has great presence, crisp wheel rims, and a strong Mustang GTD stance. However, it cannot be marked ready due to an open see-through hole behind the front bumper corner and messy polygon pinching inside the lower rear exhaust pocket."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, modern muscle car coupe with a clear Mustang GTD influence, matching the intended Track Pony GT design very well.",
+   "problems": [],
+   "summary": "This model is clean, crisp, and well-finished for a polished arcade racer. All body panels and trim are tightly aligned, the glass and pillar transitions are smooth, and the details like the headlamps, tail lamps, and vents are sharply defined. The wheels are well-seated and the proportions are consistent from all angles. No floating, poking, or unfinished parts are visible. It's ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_trackgt_mf21.jpg",
+  "ccc_trackgt_mf21_views.jpg"
+ ]
+}
