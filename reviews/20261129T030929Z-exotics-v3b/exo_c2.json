@@ -1,0 +1,102 @@
+{
+ "id": "exo_c2",
+ "title": "Split-Window Sting Coupe ('63 Corvette-style) v3",
+ "at": "2026-11-29T03:09:51.592Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A clean white 1960s fastback GT that reads more like a Toyota 2000GT or Marcos than a '63 Sting Ray: the quad round tail lamps and split rear window are right, but the signature body shape is missing.",
+   "problems": [
+    {
+     "part": "Body sides / beltline",
+     "problem": "The Sting Ray's defining sharp crease running all round the body at mid-height is missing. The sides are soft and rounded, so the car loses its Corvette identity from every angle.",
+     "severity": "major"
+    },
+    {
+     "part": "Fenders (top view)",
+     "problem": "The plan outline still bulges and pinches in a wavy line around each wheel arch. This reads as the pontoon or lumpy fenders that v3 was meant to remove, not a single top lifting smoothly over the wheels.",
+     "severity": "major"
+    },
+    {
+     "part": "Nose / front end",
+     "problem": "The nose is broad and bulbous with oval pod outlines and a small low slot. It lacks the pointed, knife-edged Sting Ray nose. The egg-crate grille mesh is barely readable and looks like a flat dark strip.",
+     "severity": "major"
+    },
+    {
+     "part": "Roof / rear window",
+     "problem": "The split rear glass sits on a short, flat, boxy deck instead of tapering down a boat-tail fastback. The rear window renders almost opaque white in the straight rear view, and the split bar reads as a thin rod lying across the glass in the top view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hood",
+     "problem": "The hood is outlined by a large flat rectangular shut line with two flat dark rectangle vents. It looks drawn on rather than shaped, and the shut line runs awkwardly over the headlamp pod area in the front view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail underside",
+     "problem": "A small blob (exhaust or diffuser piece) hangs alone below the centre of the rear bumper and looks disconnected.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wheels / tyres",
+     "problem": "Tyres look narrow and slightly inset under the wide body in the front and rear views, giving a weak stance for an arcade racer.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model is tidy and the split window, quad tail lamps and chrome trim are good, but the overall shape does not read as a '63 Sting Ray. It needs the sharp wraparound beltline crease, a pointed nose and a tapering boat-tail roof. The wavy fender outline seen from above should also be smoothed before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "1960s sports coupe hybrid (resembles a softened C2 Corvette split-window mixed with a Toyota 2000GT / Opel GT)",
+   "problems": [
+    {
+     "part": "body surfacing and beltline",
+     "problem": "Lacks the iconic sharp horizontal razor-edge crease and peaked fender crowns of the C2 Corvette; the midsection, haunches, and tail are overly rounded and bulbous.",
+     "severity": "major"
+    },
+    {
+     "part": "headlight covers",
+     "problem": "The shutlines and cutouts for the front light pods are lumpy, distorted, and unevenly spaced against the fenders.",
+     "severity": "major"
+    },
+    {
+     "part": "wheel track width",
+     "problem": "Both front and rear wheel tracks are too narrow, leaving the wheels sunken deep inside the swollen fender flares.",
+     "severity": "major"
+    },
+    {
+     "part": "side and hood vents",
+     "problem": "Fender extractors and hood grilles are crude, flat rectangular recesses lacking louver slats, grilles, or depth.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear split window",
+     "problem": "Glass panels are completely flat with thick, crude bezels rather than following the compound curves of the roof and fastback deck.",
+     "severity": "minor"
+    },
+    {
+     "part": "front bumper",
+     "problem": "The chrome bumper strip is paper-thin and poorly defined against the nose.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While the split rear window and quad round taillights hint at a '63 Sting Ray, the car suffers from bloated, overly soft surfacing that loses the sharp C2 character. The wheel track is far too narrow, the headlight shutlines are messy, and the vents look like unfinished placeholder cutouts."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429 credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "exo_c2_v3_thumb.jpg",
+  "exo_c2_v3_views.jpg"
+ ]
+}

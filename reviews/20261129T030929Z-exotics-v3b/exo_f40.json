@@ -1,0 +1,92 @@
+{
+ "id": "exo_f40",
+ "title": "Twin-Turbo Berlinetta (F40-style) v3",
+ "at": "2026-11-29T03:10:22.935Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A clean red mid-engine wedge supercar with a big rear wing, louvred engine cover and triple exhausts that reads broadly as an F40 homage, though the slim modern headlamps and nose details push it towards a generic 90s supercar.",
+   "problems": [
+    {
+     "part": "Mirrors",
+     "problem": "The mirrors are tiny red blobs on tall thin stalks, planted on the front wing tops well ahead of the A-pillars. In the thumbnail and the front 3/4 view they look like stray knobs sticking up from the bodywork, not door mirrors.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear diffuser",
+     "problem": "In the rear 3/4 view the dark diffuser fins hang visibly below and behind the tail panel. That contradicts the v3 goal of tucking the diffuser under the tail.",
+     "severity": "major"
+    },
+    {
+     "part": "Engine cover / rear deck (top view)",
+     "problem": "Dark rectangular patches beside the louvred cover and near the wing roots read as holes or untextured gaps in the deck.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front wings and nose surfacing",
+     "problem": "Reflections ripple over the front wing behind the wheel arch (side view) and around the headlamp corners (front view). The surface looks lumpy where it should be smooth.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps",
+     "problem": "Thin swept LED-style strips don't match the F40's wide clear-covered lamp bays, which weakens the intended look.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing",
+     "problem": "The wing blade is very thin and reads almost as a wire between the endplates in the rear-on view. It needs more chord and thickness to feel like the signature F40 wing.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail panel",
+     "problem": "The lower rear is a plain bulbous mass under the lamps with little shaping or shut-line detail. It looks unfinished next to the busy upper deck.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Proportions, wheel fitment, arches, glass and the louvred rear deck are solid, and the car reads well as an exotic. Before release, move the mirrors onto proper door or A-pillar mounts and tuck the diffuser fins fully under the tail. Then tidy the deck gaps, the lumpy front-wing surfacing and the thin wing."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Ferrari F40-style twin-turbo supercar",
+   "problems": [
+    {
+     "part": "wing mirrors",
+     "problem": "Severe asymmetry in mirror placement: the right-side mirror is attached near the A-pillar base, whereas the left-side mirror is mounted far forward on top of the front fender.",
+     "severity": "major"
+    },
+    {
+     "part": "engine cover louvers",
+     "problem": "A duplicate or detached set of black slats/louvers is visibly floating in mid-air above the rear window and roofline (clearly seen hovering in both the side profile and direct rear views).",
+     "severity": "major"
+    },
+    {
+     "part": "doors",
+     "problem": "The horizontal rectangular intake slots on the door skins appear crudely cut without recessed duct depth or finished inner geometry.",
+     "severity": "minor"
+    },
+    {
+     "part": "ride height / front stance",
+     "problem": "Suspension ride height and ground clearance are noticeably high for an F40-inspired exotic racer, leaving excessive air in the wheel arches.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Cannot release due to two critical assembly errors: the side mirrors are mounted in completely different positions on each side of the car, and a set of rear louvers is floating detached in mid-air above the roof."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429 credit_balance_exhausted: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "exo_f40_v3_thumb.jpg",
+  "exo_f40_v3_views.jpg"
+ ]
+}
