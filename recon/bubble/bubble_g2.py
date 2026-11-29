@@ -239,7 +239,7 @@ def lamps():
         t = sx * 0.42; p, n = surf_n(t, 0.985, True)
         Pl = LK.round_lamp(0.08 if GAME else 0.105, depth=0.07, rim=0.014, q=Q)
         for k, vfs in Pl.items():
-            for VF in vfs: LK.add_to(out, k, LK.place(VF, p + n * 0.004, n))
+            for VF in vfs: LK.add_to(out, k, LK.place(VF, p + n * 0.018, n))
     return out
 
 
@@ -400,6 +400,8 @@ for nm, loc, about in (('mount_gun_front', (0.0, 1.45, deck_z(0, 1.45) + 0.01), 
     e.empty_display_type = 'ARROWS'; e.empty_display_size = 0.1; e['about'] = about
 
 for o in [o for o in SC.objects if o.type == 'MESH']: G.clean_mesh(o)
+_ob = {o.name: o for o in SC.objects if o.type == 'MESH'}   # seats and headrests stay under the canopy (release review 2026-11-29: they poked through)
+print('tucked under the canopy:', D.tuck_under([_ob[k] for k in ('seats', 'seat_headrests') if k in _ob], _ob['canopy_glass'], 0.02))
 if AO:
     G.bake_ao(fixed={'lamp_': 1.0, 'canopy_glass': 0.98, 'dash_screen': 1.0, 'equator_band': 0.95}, samples=32)
 SC['birco'] = json.dumps({'vehicle': 'bubble_car', 'blueprint': 'bubble_g2', 'base': 'hover saucer',

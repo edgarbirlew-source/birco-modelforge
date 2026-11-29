@@ -50,7 +50,7 @@ mat('mech_gunmetal', (74, 76, 80), 0.8, 0.42)                # roll cage, push b
 mat('mech_duct_liner', (58, 60, 64), 0.6, 0.4)
 mat('mech_fan_blade', (40, 40, 43), 0.2, 0.45)
 mat('mech_guard_wire', (200, 203, 208), 1.0, 0.25)
-mat('mech_carbon', (34, 34, 37), 0.3, 0.3)                   # rudders, pylons, mudguard struts
+mat('mech_carbon', (34, 34, 37), *((0.0, 0.85) if GAME else (0.3, 0.3)))                   # rudders, pylons, mudguard struts
 mat('glass', (40, 52, 60), 0.3, 0.04)
 _gb = G.MATS['glass'].node_tree.nodes['Principled BSDF']; _gb.inputs['Alpha'].default_value = 0.55
 try: G.MATS['glass'].surface_render_method = 'BLENDED'
