@@ -201,3 +201,17 @@ test('Audio.com: registers ModelForge, PKCE sign-in, lists the owner audio, fetc
   assert.equal((await run('/api/audiocom/audio?id=../x')).code, 400);
   await run('/api/audiocom/disconnect', 'POST'); assert.equal((await run('/api/audiocom/status')).obj.connected, false);
 });
+
+test('Audio.com: finds the sign-in server from the API host and registers there; error says what was tried', async () => {
+  process.env.MF_AUDIOCOM_DIR = await mkdtemp(join(tmpdir(), 'mf-ac2-')); delete process.env.AUDIO_COM_CLIENT_ID;
+  const { handleAudiocom } = await import('./audiocom.mjs?v=2');
+  let regOk = true; const posted = [];
+  const fake = async (u, o = {}) => { const J = (code, b) => ({ ok: code < 300, status: code, json: async () => b });
+    if (u === 'https://api.audio.com/.well-known/oauth-protected-resource') return J(200, { authorization_servers: ['https://api.audio.com'] });
+    if (u === 'https://api.audio.com/.well-known/oauth-authorization-server') return J(200, { authorization_endpoint: 'https://audio.com/auth/authorize', token_endpoint: 'https://api.audio.com/auth/token', registration_endpoint: 'https://api.audio.com/auth/client' });
+    if (o.method === 'POST') { posted.push(u); return u === 'https://api.audio.com/auth/client' && regOk ? J(201, { client_id: 'cid2' }) : J(404, { message: 'nope' }); }
+    return J(404, {}); };
+  const run = async path => { let out; await handleAudiocom({ method: 'GET', headers: { host: 'mf.example' } }, {}, new URL('http://x' + path), { json: (r, code, obj) => { out = { code, obj }; }, send: (r, code, body, h = {}) => { out = { code, h }; }, fetchImpl: fake }); return out; };
+  const c = await run('/api/audiocom/connect'); assert.equal(c.code, 302); assert.equal(new URL(c.h.Location).searchParams.get('client_id'), 'cid2');
+  assert.deepEqual(posted, ['https://api.audio.com/auth/client']);
+});
