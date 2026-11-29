@@ -1,0 +1,74 @@
+{
+ "id": "ccc_hot_dog",
+ "title": "Hot Dog Car v3",
+ "at": "2026-11-29T03:35:12.906Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 7,
+   "looks_like": "A chunky retro hot dog promo car with a glossy red sausage, mustard zig-zag and golden bun body; it matches the intended cartoon novelty design well, with clean proportions and wheels sitting properly in their arches.",
+   "problems": [
+    {
+     "part": "Hood under sausage nose / windshield base",
+     "problem": "A flat dark blue-grey slab pokes out of the hood just below the front of the sausage, between the sausage nose and the bun lip. It is visible in the studio front 3/4 view and clearly in ingame_front34. It reads as glass or cabin geometry poking through the body rather than a designed part.",
+     "severity": "major"
+    },
+    {
+     "part": "Mustard at rear end of sausage",
+     "problem": "The last mustard segment at the rear tip sits as a separate raised yellow blob that stands up off the sausage surface (ingame_rear34, top left) instead of following the curve like the other segments.",
+     "severity": "minor"
+    },
+    {
+     "part": "Windshield and side windows (in-game)",
+     "problem": "In the studio render the glass is see-through with the cabin visible, but in all in-game shots the windows read as opaque glossy blue panels. The see-through glass and interior described for v3 do not come across in game.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sausage-to-bun join at the front",
+     "problem": "Where the bun top slopes down toward the hood, a dark shadowed gap opens under the sausage nose. This makes the front of the sausage look like it hovers rather than nesting in the bun.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Hot Dog Car looks fun, colourful and well built overall: the bun body, chrome trim, mirrors, lamps, bumpers and wheels are all clean and correctly placed. Before release, remove or hide the dark slab that pokes out of the hood under the sausage nose, since it is visible in the main front view. Also tidy the loose-looking rear mustard blob and check why the glass renders opaque in game."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "Oscar Mayer Wienermobile style novelty promo vehicle",
+   "problems": [
+    {
+     "part": "side step",
+     "problem": "The small chrome step bar mounted beneath the central door appears very thin and floats close under the rocker panel with minimal visible bracket support in side profile.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear license plate",
+     "problem": "The rear license plate insert is left plain white/grey without text or registration graphic.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Excellent novelty vehicle model. The iconic hot dog and bun proportions are smoothly modeled with crisp seams, clean glazing, well-integrated vintage wheels, and bright, fitting arcade colors. Ready for game implementation."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A whimsical, cartoon-style hot dog car with a golden bun body, shiny sausage top, and playful mustard squiggle, matching the intended novelty promo vehicle perfectly.",
+   "problems": [],
+   "summary": "This hot dog car model is clean, polished, and matches the intended reference very well. All major features are present and well-proportioned, with no visible mesh errors, floating parts, or texture issues. The new chrome mirrors and door handles are well-integrated, and the lighting and shading are smooth and even. It's ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_hot_dog_v3.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

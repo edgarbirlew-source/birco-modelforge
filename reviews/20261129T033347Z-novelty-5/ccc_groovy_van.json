@@ -1,0 +1,84 @@
+{
+ "id": "ccc_groovy_van",
+ "title": "Groovy Van v3.1",
+ "at": "2026-11-29T03:34:40.781Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "A cartoon 60s Sportvan/Econoline-style hippie van with teal lower body, green upper, orange belt stripe and flower decals; it reads clearly as the intended Groovy Van and matches the v3.1 brief well.",
+   "problems": [
+    {
+     "part": "Orange belt stripe, front corner by the mirror (both sides)",
+     "problem": "Where the stripe wraps the front corner it ends in a small kinked flick, and a thin sliver of teal still seems to show at the tip (ingame_front34 near the mirror base, ingame_side at the nose). This is much better than a notch, but the stripe end is not perfectly clean.",
+     "severity": "minor"
+    },
+    {
+     "part": "Curb-side cargo door",
+     "problem": "A horizontal chrome or panel line runs across the middle of the door from the handle and passes straight through the large flower decal. It reads as a stray seam rather than a deliberate door detail.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front wheel arches",
+     "problem": "There is a deep black void above the front tyres, noticeably larger than at the rear, so the front wheels look slightly sunk or undersized in their arches from side on.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front fascia, hood stripe",
+     "problem": "The thin stripe above the grille shows as yellow in the studio render but orange in game. The material colour looks inconsistent under different lighting; worth checking that it uses the same material as the side stripe.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The van is clean, smooth and well proportioned. Doors, handles, lamps, bumpers, ladder, rack, whitewalls and the see-through cab all read correctly, and the belt-line colour split is now tidy around the front. Only small polish issues remain: the stripe tip at the front corner, a stray line across the cargo door flower and slightly deep front arch gaps. None of these blocks release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "1960s forward-control cartoon van (Mystery Machine style)",
+   "problems": [
+    {
+     "part": "Right rear taillight",
+     "problem": "The entire right taillight assembly is missing from the rear panel; the left side has a complete chrome-bezel taillight unit, but the right side has only bare sheet metal.",
+     "severity": "major"
+    },
+    {
+     "part": "Orange side stripe (front cowl / A-pillar base)",
+     "problem": "Where the orange beltline stripe reaches the front corner beneath the mirror, an awkward triangular orange polygon/patch pokes diagonally upward instead of terminating cleanly along the crease.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front wheel arch",
+     "problem": "The front wheel arch cutout is disproportionately tall relative to the wheel diameter, leaving a cavernous empty black void above the front tyre compared to the well-fitted rear wheel.",
+     "severity": "minor"
+    },
+    {
+     "part": "Cargo door flower trim",
+     "problem": "The forward 3D flower decoration on the passenger side is placed directly across the functional cargo door shutline without a cut or split.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The retro cartoon van has great character and appealing overall proportions, but it cannot be approved until the missing right rear taillight is added to match the left. Additionally, the messy triangular orange geometry artifact below the front mirror corner should be cleaned up."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A cartoon-style 60s American van with bright teal and green paint, orange stripes, and flower decals, matching the intended 'Groovy Van' design very well.",
+   "problems": [],
+   "summary": "This model is clean, polished, and matches the intended cartoon van design with all key features present and well-executed. The new beltline paint edge and stripe are crisp and accurate, and all doors, handles, and details are in place. Surfaces are smooth, wheels are well-positioned, and there are no visible geometry or texture issues. It's ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_groovy_van_v3_1.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}
