@@ -268,6 +268,13 @@ LOLIP_W=np.zeros(len(Vm)); LOLIP_W[_fi]=_lw*np.clip(_cwl*1.5,0,1)
 LOLIP_IN=np.zeros(len(Vm)); LOLIP_IN[_fi]=np.where(_inL|(_sdli<0.004),np.clip(1-_sdli/0.018,0,1),0)*_cwl
 COL[:len(Vm)]=COL[:len(Vm)]*(1-0.45*LOLIP_W[:,None])+0.45*LOLIP_W[:,None]*(_lipc*np.array([1.0,0.95,0.96]))[None]
 Vm[:nA]+=LOLIP_W[:nA,None]*(G['fwd']*0.0007-G['ya']*0.0003)[None]
+# Edgar 17:16Z: fatten the bottom lip a little, toward the upper lip and outward: the red body swells forward and its top edge rises
+LOLIP_FAT=float(__import__('os').environ.get('LOLIP_FAT','1.3'))
+_lb=LOLIP_W[:nA]*np.clip(LOLIP_IN[:nA]/max(LOLIP_IN.max(),1e-6),0,1)**0.7*np.clip(_cwl.max()*0+LOLIP_W[:nA],0,1)   # smooth: upper part of the lower lip, fading to the corners
+_lbody=LOLIP_W[:nA]*(1-np.clip(LOLIP_IN[:nA]/max(LOLIP_IN.max(),1e-6)*1.6,0,1))**1.2   # the lip body swells, the edge meeting the upper lip stays put
+Vm[:nA]+=LOLIP_FAT*(_lbody[:,None]*G['fwd'][None]*0.0012)
+# the upward fullness only shows once the lips part (closed, it would push through the upper lip)
+LOLIP_UP=np.zeros(len(Vm)); LOLIP_UP[:nA]=LOLIP_FAT*_lb*0.0006
 UPLIP_POUT=float(__import__('os').environ.get('UPLIP_POUT','0.0007'))
 # smooth the photo paint around the upper lip first (removes dark specks of the old thin lip line), THEN paint the crisp red on top
 _lb=(np.maximum(UPLIP_W2,LIP_ROLL)[:nA]>0).astype(float)
@@ -423,6 +430,7 @@ def posed(w,gaze=(0.0,0.0),head=(0.0,0.0,0.0),hair_lag=(0.0,0.0)):
     # lower lip parts from the upper teeth as soon as the jaw opens (no biting look); it stays full, rolling slightly out
     _lv=min(1.0,3.0*w.get('jawOpen',0.0)+1.2*max(w.get('mouthLowerDownLeft',0.0),w.get('mouthLowerDownRight',0.0)))*(1-0.7*min(1.0,w.get('mouthClose',0.0)*3)); _lv=max(_lv,w.get('lipGap',0.0))
     if _lv>0: V[:len(LOLIP_IN)]+=(LOLIP_IN[:,None]*_lv)*(-G['ya']*0.0022+G['fwd']*0.0006)[None]
+    if _lv>0.3: V+=LOLIP_UP[:,None]*min(1.0,(_lv-0.3)/0.4)*G['ya'][None]
     if _ev>0: V[:len(UPLIP_IN)]+=(UPLIP_IN[:,None]*_ev)*(G['fwd']*UPLIP_EVF-G['ya']*UPLIP_EVD)[None]
     # smiling: the upper lip lifts and stretches thinner over the teeth, rolling out at the border (not tucking in)
     _sm=(w.get('mouthSmileLeft',0.0)+w.get('mouthSmileRight',0.0))/2
