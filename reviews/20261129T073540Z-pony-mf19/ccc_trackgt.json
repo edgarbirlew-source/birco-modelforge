@@ -1,0 +1,92 @@
+{
+ "id": "ccc_trackgt",
+ "title": "Track Pony GT",
+ "at": "2026-11-29T07:36:08.562Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A white Mustang GTD-style track coupe with bronze five-spoke rims, honeycomb front grille, hood vents, fender louvres, rear wing and diffuser, which matches the intended Track Pony GT closely.",
+   "problems": [
+    {
+     "part": "Rear quarter slot (ahead of the rear wheel, both sides)",
+     "problem": "The narrow dark vertical slot reads more like a crack or a gap in the body than a designed intake, especially in the side and front three-quarter views.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear hips / tail corners",
+     "problem": "The reflections on the rear quarter and upper tail corners are slightly blotchy and uneven in the rear three-quarter and rear views, with darker patches where the surface should blend smoothly.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps",
+     "problem": "The lamp slits are very thin, and the tri-bar LED fangs and projector barely read at gameplay distance, so the face relies almost entirely on the grille.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear wing",
+     "problem": "Seen from the side, the wing reduces to a small black box on a post above the tail, and the endplates look undersized for the span.",
+     "severity": "minor"
+    },
+    {
+     "part": "Paint",
+     "problem": "The flat white/silver paint is clean but low on colour for a colourful arcade racer. It reads plain next to the bronze wheels.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The car is coherent and finished. Wheels sit centred in their arches, the window trim follows the glass, and the grille, vents, diffuser and splitter all have clean edges with no floating pieces or holes visible. The remaining issues are small: the rear quarter slot looks like a crack, there are slight reflection blotches on the rear hips, and the headlamps are thin. It can go in as is, with those as optional touch-ups."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Modern muscle track car / Ford Mustang GTD-inspired coupe",
+   "problems": [
+    {
+     "part": "rear wing",
+     "problem": "The wing blade sags noticeably downward in the center between the stanchions, creating an awkward bent look across the span.",
+     "severity": "major"
+    },
+    {
+     "part": "wheels / tires",
+     "problem": "Tires have visible faceting along their circumference due to low radial segmentation, and there are no brake discs or calipers visible behind the open five-spoke rims.",
+     "severity": "major"
+    },
+    {
+     "part": "rear quarter / haunches",
+     "problem": "Visible pinching and lumpy surface reflections where the widebody flare transitions into the C-pillar and rear deck.",
+     "severity": "minor"
+    },
+    {
+     "part": "front fascia and hood",
+     "problem": "Uneven curvature along the front splitter and hood brow, with pinched shading artifacts around the hood vents.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear bumper / lower diffuser",
+     "problem": "The corner vent/exhaust cutouts inside the lower bumper have rough, uneven geometry and look unfinished.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The car has captured the aggressive GTD stance and silhouette well, but the drooping rear wing blade, faceted tires, missing brake hardware, and pinched topology on the haunches and lower rear bumper need cleanup before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, modern muscle car with clear Mustang GTD inspiration, matching the intended Track Pony GT design very closely.",
+   "problems": [],
+   "summary": "This model is clean and well-finished, with crisp edges, smooth reflections, and all major design features present and correct. The window trim, lamp details, and body lines are sharp and consistent, and the wheels now read clearly with the improved bronze finish. No floating parts, holes, or major geometry issues are visible. It's ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_trackgt_mf19.jpg",
+  "ccc_trackgt_mf19_views.jpg"
+ ]
+}
