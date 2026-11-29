@@ -56,8 +56,8 @@ S = dict(
     arch_r=0.40,
     # centre top of the lower body: hood/fender tops, cowl, belt under the greenhouse, deck and fins
     ZT=[(2.36, 0.71), (2.34, 0.79), (2.31, 0.83), (2.26, 0.852), (2.15, 0.862), (1.80, 0.87), (1.30, 0.875), (0.90, 0.885),
-        (0.40, 0.89), (-0.40, 0.893), (-1.20, 0.898), (-1.70, 0.905), (-2.10, 0.925), (-2.35, 0.945), (-2.43, 0.95),
-        (-2.47, 0.93), (-2.50, 0.87)],
+        (0.40, 0.89), (-0.40, 0.893), (-1.20, 0.898), (-1.70, 0.905), (-2.05, 0.905), (-2.25, 0.90), (-2.36, 0.888),
+        (-2.42, 0.866), (-2.44, 0.852), (-2.47, 0.80), (-2.50, 0.72)],   # v3 (Edgar): rolls down at the tail like the hood at the nose
     ZB=[(2.36, 0.40), (2.34, 0.36), (2.30, 0.325), (2.24, 0.297), (2.16, 0.276), (2.06, 0.26), (1.90, 0.243), (1.60, 0.222),
         (1.00, 0.20), (-0.90, 0.20), (-1.70, 0.22), (-1.95, 0.234), (-2.15, 0.252), (-2.30, 0.276), (-2.40, 0.306), (-2.455, 0.345),
         (-2.48, 0.39), (-2.49, 0.44)],
@@ -70,10 +70,12 @@ S = dict(
     NT=12.0, NB=10.0, ZC=0.55,
     crease_z=0.815, crease_h=0.005, crease_w=0.035, crease_tuck=9.0, crease_d=0.016,
     end_r=0.024, end_r_back=0.024, roof_edge=0.045, shoulder_a=0.03,
-    door_y=(0.80, -0.92), door_b=-0.21, hood_x=0.74, hood_y=(0.95, 2.31), hood_front_z=0.775,
+    door_y=(0.80, -0.47), door_b=-0.47,      # v3 (Edgar): two-door: one long door a side, B pillar at its rear edge
+    hood_x=0.74, hood_y=(0.95, 2.31), hood_front_z=0.775,
     deck=(-1.50, -2.44, 0.70), deck_z=0.86,
-    ridge_x=(0.70, 0.875), dip_front=0.0, dip_rear=0.075, fin_end=0.33, deck_roll=0.5,    # hood below the fender tops; deck well below the fins
-    lamp_z=0.62, lamp_x=(0.545, 0.715), tail_lamp_z=0.715, deck_low=0.79,
+    ridge_x=(0.70, 0.875), dip_front=0.0, dip_rear=0.0, fin_end=0.33, deck_roll=0.5,   # v3: no fins (Edgar: not a spoiler)
+       # hood below the fender tops; deck well below the fins
+    lamp_z=0.62, lamp_x=(0.545, 0.715), tail_lamp_z=0.775, deck_low=0.79,
     paint=(22, 30, 70),          # dark navy (photos); the paint picker recolours paint_body
 )
 if '--spec' in ARGS: S.update(json.load(open(ARGS[ARGS.index('--spec') + 1])))
@@ -515,7 +517,7 @@ def build_shut_lines():
     yf, yr = S['door_y']; zsill = 0.255
     for s in (1, -1):
         X = 3.0 * s; d = (-s, 0, 0)
-        for y in (yf, S['door_b'] + 0.012, S['door_b'] - 0.012, yr):
+        for y in ((yf, yr) if abs(S['door_b'] - yr) < 0.03 else (yf, S['door_b'] + 0.012, S['door_b'] - 0.012, yr)):
             lines += section_line(y, s, zsill, off, r, None if Q >= 0.8 else 0.016)
         lines.append(surf_line([(X, y, zsill) for y in np.linspace(yf, yr, 90)], d, off, r, every=ev))
     # hood: across the cowl, along both fender tops, round the nose and across the grille face over the grille
@@ -533,7 +535,7 @@ def build_shut_lines():
 
 def build_handles():
     out = []
-    for yr in (S['door_b'] + 0.012, S['door_y'][1]):
+    for yr in ((S['door_y'][1],) if abs(S['door_b'] - S['door_y'][1]) < 0.03 else (S['door_b'] + 0.012, S['door_y'][1])):     # one handle a side on the two-door
         for s in (1, -1):
             p, n = hit((3.0 * s, yr + 0.13, S['crease_z'] + 0.03), (-s, 0, 0))
             V, F = rbox((0, 0, 0), (0.022, 0.15, 0.026), 0.010, 4); out.append((V + p + n * 0.008, F))
@@ -632,7 +634,11 @@ def build_front():
            'lamp_drive_bulb': 'lamp_head_bulb', 'lamp_drive': 'lamp_head'}
     R, zc = 0.071, S['lamp_z']                   # 5-3/4 in sealed beams (published lamp size for '62-'63 Comet quads)
     # grille first: full width, sunk 3 cm into the face so it reads as a recess
-    kit_on_face(LK.egg_crate_grille(1.56, 0.205, 0.03, 0.026, rows=4, cols=(30 if Q >= 0.8 else 20), depth=0.06, bar=0.007, recess=0.014, q=Q), 0.0, zc, out, sink=0.03)
+    # v3 (Edgar's photos): Lincoln-style grille: six sections split by heavier bars and a centre bar, fine vertical bars between
+    G_ = LK.egg_crate_grille(1.56, 0.205, 0.03, 0.026, rows=2, cols=6, depth=0.06, bar=0.008, recess=0.012, q=Q)
+    kit_on_face(G_, 0.0, zc, out, sink=0.03)
+    fine = LK.egg_crate_grille(1.52, 0.19, 0.02, 0.01, rows=(9 if Q >= 0.8 else 6), cols=(64 if Q >= 0.8 else 36), depth=0.06, bar=0.0035, recess=0.022, q=Q)
+    kit_on_face({'grille_mesh': fine['grille_bars']}, 0.0, zc, out, sink=0.03)                  # fine bright mesh behind the section bars
     for s in (1, -1):
         for x in S['lamp_x']:
             q_, n_ = hit((s * x, 4.0, zc), (0, -1, 0))
@@ -672,8 +678,8 @@ def build_bumpers():
     yF = S['nose'] + 0.075; zF = 0.43
     fb = bumper(0.90, 0.16, 0.26, 0.11, 0.075); fb = (fb[0] + [0, yF, zF], fb[1])
     guards = []
-    yR = S['tail'] - 0.075; zR = 0.47
-    rb = bumper(0.90, 0.17, 0.28, 0.11, 0.08, rear=True); rb = (rb[0] + [0, yR, zR], rb[1])
+    yR = S['tail'] - 0.07; zR = 0.50          # v3.2 (photo 19800): slimmer rear blade set higher, a body-colour strip under the lamp band
+    rb = bumper(0.90, 0.15, 0.28, 0.10, 0.075, rear=True); rb = (rb[0] + [0, yR, zR], rb[1])
     br = []
     for x in (-0.46, 0.46):
         br.append(rbox((x, (S['nose'] - 0.05 + yF - 0.06) / 2, zF - 0.02), (0.07, yF - 0.06 - S['nose'] + 0.05, 0.07), 0.01, 3))
@@ -685,6 +691,36 @@ def build_bumpers():
     return fb, rb, merge(*guards), merge(*br), plate, pocket
 
 
+def build_deck_lip():
+    """v3.2 (Edgar 2026-11-29, photo 19800): the deck lid's trailing edge overhangs the tail panel, so the lamp band sits tucked
+    under it in shadow. A body-colour lip continues the rolled-down deck surface about 5 cm past the tail and turns down over
+    the band in a tight round (no edge sharper than the body's own lines); depth and thickness ease to nothing at the quarter
+    corners so it blends into them."""
+    xm = float(HW(S['tail'])) - 0.03; nx = max(48, int(140 * Q)); ov = 0.050; th = 0.028; r = 0.011
+    # profile in (back, down) metres for full size: top runs back, rounds over the edge, face down, rounds under, runs forward
+    pr = [(-0.035, 0.002), (0.0, 0.0)]
+    for k in range(1, 6): pr.append((ov * k / 6, 0.0025 * (k / 6) ** 2))
+    for a in np.linspace(0, math.pi / 2, 7)[1:]: pr.append((ov - r + r * math.sin(a), 0.0025 + r - r * math.cos(a)))
+    for a in np.linspace(math.pi / 2, math.pi, 7)[1:]: pr.append((ov - r + r * math.sin(a), th - r - r * math.cos(a)))
+    for k in range(1, 5): pr.append((ov - r - (ov - r + 0.035) * k / 4, th))
+    rows = []
+    for x in np.linspace(-xm, xm, nx):
+        u = abs(x) / xm; f = 1 - 0.8 * (lambda t: t * t * (3 - 2 * t))(float(np.clip((u - 0.74) / 0.26, 0, 1)))
+        y0 = S['tail'] + 0.035
+        q, n = hit((x, y0, 3.0), (0, 0, -1))
+        zt_ = (q[2] if q is not None else float(ZT(y0))) - 0.001
+        rows.append([(x, y0 - (b_ * f if b_ > 0 else b_), zt_ - d_ * max(f, 0.08)) for b_, d_ in pr])
+    R = np.array(rows); nr, npf = R.shape[0], R.shape[1]
+    V = R.reshape(-1, 3); F = []
+    for i in range(nr - 1):
+        for j in range(npf - 1):
+            a, b, c, e = i * npf + j, i * npf + j + 1, (i + 1) * npf + j + 1, (i + 1) * npf + j
+            F += [(a, c, b), (a, e, c)]
+    for i in (0, nr - 1):                                        # small end caps where the lip dies into the quarter corners
+        base = i * npf
+        for j in range(1, npf - 1): F.append((base, base + j + 1, base + j) if i else (base, base + j, base + j + 1))
+    return V, F
+
 def build_rear():
     """horizontal lamp band across the tail: three round red lamps a side in a chrome housing at the fin ends, a ribbed chrome
     centre panel between them (back-up lamps behind it), plate on the bumper, "Comet" script and deck emblem"""
@@ -692,23 +728,47 @@ def build_rear():
     zc = S['tail_lamp_z']; Rl = 0.042
     LKT = {'lamp_drive_housing': 'lamp_tail_bucket', 'lamp_drive_rim': 'lamp_tail_bezel', 'lamp_drive_reflector': 'lamp_tail_reflector',
            'lamp_drive_bulb': 'lamp_tail_bulb', 'lamp_drive': 'lamp_tail'}
+    hw_ = 0.30; hh_ = 0.10; xl_ = 0.69          # v3 (Edgar's photos 19516/19356): one full-width band under the deck lip
     for s in (1, -1):
-        # red band housing behind the three lamps
-        kit_on_face({'lamp_tail_band': [LK.lens_grid(0.29, 0.085, 0.02, 0.004, 6, 2, dome=0.002)]}, s * 0.70, zc, out, rear=True, sink=0.006)
-        kit_on_face({'lamp_tail_band_bezel': [LK.frame_ring(0.29, 0.085, 0.02, [(0.012, -0.004), (0.012, 0.016), (0.007, 0.02),
-                                                                             (0.0, 0.018), (0.0, 0.004)], 4)]}, s * 0.70, zc, out, rear=True, sink=0.006)
-        for x in (0.60, 0.70, 0.80):
+        # red housing carrying three round lenses, framed in chrome, out near the body corners
+        kit_on_face({'lamp_tail_band': [LK.lens_grid(hw_, hh_, 0.02, 0.004, 6, 2, dome=0.002)]}, s * xl_, zc, out, rear=True, sink=0.006)
+        kit_on_face({'lamp_tail_band_bezel': [LK.frame_ring(hw_, hh_, 0.02, [(0.010, -0.004), (0.010, 0.016), (0.006, 0.02),
+                                                                             (0.0, 0.018), (0.0, 0.004)], 4)]}, s * xl_, zc, out, rear=True, sink=0.006)
+        for x in (xl_ - 0.093, xl_, xl_ + 0.093):
             q_, n_ = hit((s * x, -4.0, zc), (0, 1, 0))
             Pl = {LKT[k]: v for k, v in LK.round_lamp(Rl, depth=0.05, rim=0.008, q=Q).items()}
             for k, vfs in Pl.items():
-                for V_, F_ in vfs: out.setdefault(k, []).append(LK.place((V_, F_), q_ + n_ * 0.022, n_))
-    # ribbed chrome centre panel (two halves, a centre plaque)
-    kit_on_face({'tail_panel_chrome': [LK.frame_ring(0.98, 0.085, 0.01, [(0.008, -0.004), (0.008, 0.014), (0.004, 0.017), (0.0, 0.015), (0.0, 0.003)], 4)],
-                 'tail_panel_ribs': [LK.lens_grid(0.98, 0.085, 0.01, 0.008, 2, 2, dome=0.0, flutes=int(60 * max(Q, 0.5)), flute_h=0.003)]},
+                for V_, F_ in vfs: out.setdefault(k, []).append(LK.place((V_, F_), q_ + n_ * 0.024, n_))
+            # v3.2 (Edgar 2026-11-29, photo 19800): each lamp is a chrome bullet tube standing out of the red band, lens deep inside
+            sl = lathe([(Rl + 0.004, -0.004), (Rl + 0.009, 0.004), (Rl + 0.010, 0.046), (Rl + 0.007, 0.052), (Rl + 0.002, 0.050),
+                        (Rl + 0.001, 0.010)], 24 if Q >= 0.8 else 14, 'y')
+            out.setdefault('lamp_tail_bezel', []).append(LK.place(sl, q_ + n_ * 0.016, n_))
+        # chrome-framed grille panel between the lamp housing and the centre section (fine grid, like the car)
+        gw = (xl_ - hw_ / 2 - 0.012) - 0.115
+        # v3.2 (photo 19800): ribbed chrome segments, a slight barrel, divided by chrome posts (not a mesh grille)
+        nseg = 2; sw = gw / nseg
+        for j in range(nseg):
+            xs_ = s * (0.115 + sw * (j + 0.5))
+            kit_on_face({'tail_panel_ribs': [LK.lens_grid(sw - 0.008, hh_ - 0.014, 0.006, 0.006, 3, 3, dome=0.008, ribs=7, rib_h=0.0025)]},
+                        xs_, zc, out, rear=True, sink=0.004)
+        for j in range(nseg + 1):
+            kit_on_face({'tail_panel_chrome': [rbox((0, 0.010, 0), (0.008, 0.020, hh_ - 0.006), 0.003, 2)]}, s * (0.115 + sw * j), zc, out, rear=True, sink=0.004)
+    # chrome strip under the band, corner to corner
+    pts = []
+    for x in np.linspace(-0.84, 0.84, 43):
+        q_, n_ = hit((x, -4.0, zc - hh_ / 2 - 0.014), (0, 1, 0))
+        if q_ is not None: pts.append(q_ + n_ * 0.004)
+    out.setdefault('tail_panel_chrome', []).append(tube(np.array(pts), 0.0055, 8))
+    # centre section: chrome with horizontal ribs (back-up lamps behind it)
+    # v3.1: the centre is the same fine chrome grille as the side panels with a slim chrome frame (a plain ribbed
+    # plate read as a second licence plate in the release review); the car's centre is grille, not a plate
+    kit_on_face({'tail_panel_ribs': [LK.lens_grid(0.21, hh_ - 0.014, 0.006, 0.006, 3, 3, dome=0.008, ribs=7, rib_h=0.0025)]},
+                0.0, zc, out, rear=True, sink=0.004)
+    kit_on_face({'tail_panel_chrome': [LK.frame_ring(0.21, hh_ - 0.004, 0.01, [(0.008, -0.004), (0.008, 0.014), (0.004, 0.017), (0.0, 0.015), (0.0, 0.003)], 4)]},
                 0.0, zc, out, rear=True, sink=0.006)
     plate = {}
     kit_on_face({'plate_pocket': [LK.frame_ring(0.31, 0.15, 0.012, [(0.012, -0.004), (0.012, 0.012), (0.007, 0.015), (0.0, 0.013), (0.0, 0.002)], 4)],
-                 'plate': [rbox((0, 0.006, 0), (0.30, 0.006, 0.14), 0.006, 3)]}, 0.0, 0.47, plate, rear=True, y_from=4.0)
+                 'plate': [rbox((0, 0.006, 0), (0.30, 0.006, 0.14), 0.006, 3)]}, 0.0, 0.48, plate, rear=True, y_from=4.0)
     for k in list(plate):                                       # the plate hangs on the bumper face, not the body
         plate[k] = [(np.asarray(V_) + [0, -0.12, 0], F_) for V_, F_ in plate[k]]
     hd = {}
@@ -734,8 +794,8 @@ def build_fin_tips():
             q, n = hit((s * x, y0, 3.0), (0, 0, -1)); zt.append(q[2] if q is not None else 0)
         zt = np.array(zt); i = int(np.argmax(zt)); xc, zc = xs[i], zt[i]
         rings = []
-        for t, (w_, h_) in zip(np.linspace(0, 1, 9), [(0.06, 0.05), (0.06, 0.05), (0.058, 0.048), (0.054, 0.044), (0.047, 0.038), (0.038, 0.03), (0.027, 0.021), (0.015, 0.012), (0.004, 0.004)]):
-            y = y0 - (0.12 + 0.08) * t
+        for t, (w_, h_) in zip(np.linspace(0, 1, 9), [(0.04, 0.034), (0.04, 0.034), (0.038, 0.032), (0.035, 0.029), (0.03, 0.025), (0.024, 0.02), (0.017, 0.014), (0.01, 0.008), (0.003, 0.003)]):
+            y = y0 - (0.12 + 0.04) * t
             a = np.linspace(0, 2 * np.pi, 20, endpoint=False)
             rings.append(np.c_[s * (xc - 0.012 + w_ / 2 * np.cos(a)), np.full(20, y), zc - h_ / 2 - 0.004 + h_ / 2 * np.sin(a) - 0.01 * t])
         out.append(loft(rings, cap0=True, cap1=True))
@@ -756,7 +816,7 @@ def build_spears():
                 q, n = hit((3.0 * s, y, S['crease_z'] - 0.06), (-s, 0, 0))
                 if q is not None: path.append(q + n * off)
             sp.append(tube(np.array(path), np.r_[np.linspace(0.004, 0.0075, 6), np.linspace(0.0075, 0.005, 6)], 8 if Q >= 0.8 else 6))
-        y0 = S['door_b'] - 0.30; y1 = S['tail'] + 0.05
+        y0 = S['door_y'][1] - 0.03; y1 = S['tail'] + 0.05
         yw = np.linspace(y0, y1, max(24, int(80 * Q)))
         zt = lambda y: S['crease_z'] - 0.012
         zb = lambda y: S['crease_z'] - 0.020 - 0.075 * ((y0 - y) / (y0 - y1)) ** 1.2
@@ -1043,13 +1103,14 @@ mat('bumper_chrome', (228, 231, 236), 1.0, 0.2)
 KIT_MAT = {'lamp_head_bezel': 'chrome_bright', 'lamp_head_bucket': 'lamp_bucket_black', 'lamp_head_reflector': 'lamp_reflector',
            'lamp_head_bulb': 'lamp_bulb', 'lamp_head': 'lamp_head_lens', 'lamp_turn_bezel': 'chrome_bright',
            'lamp_turn_reflector': 'lamp_reflector', 'lamp_turn_bulb': 'lamp_bulb', 'lamp_turn': 'lamp_amber',
-           'grille_surround': 'chrome_bright', 'grille': 'mech_grille_back', 'grille_bars': 'mech_grille_argent',
+           'grille_surround': 'chrome_bright', 'grille': 'mech_grille_back', 'grille_bars': 'chrome_bright', 'grille_mesh': 'mech_grille_argent',
            'grille_centre_bar': 'chrome_bright', 'grille_boss': 'chrome_bright', 'body_headlamp_pods': 'paint_body',
            'lamp_tail_bezel': 'chrome_bright', 'lamp_tail_reflector': 'lamp_reflector', 'lamp_tail_bulb': 'lamp_bulb', 'lamp_tail': 'light_tail',
            'lamp_reverse_reflector': 'lamp_reflector', 'lamp_reverse_bulb': 'lamp_bulb', 'lamp_reverse': 'lamp_reverse',
            'lamp_head_halo': 'lamp_halo', 'trim_fender_tips': 'chrome_bright', 'badge_script_front': 'chrome_bright',
            'lamp_tail_bucket': 'lamp_bucket_black', 'lamp_tail_band': 'light_tail', 'lamp_tail_band_bezel': 'chrome_bright',
-           'tail_panel_chrome': 'chrome_bright', 'tail_panel_ribs': 'chrome_bright'}
+           'tail_panel_chrome': 'chrome_bright', 'tail_panel_ribs': 'chrome_bright',
+           'tail_grille_surround': 'chrome_bright', 'tail_grille': 'mech_grille_argent', 'tail_grille_bars': 'chrome_bright', 'tail_grille_centre_bar': 'chrome_bright', 'tail_grille_boss': 'chrome_bright'}
 mat('lamp_halo', (240, 244, 255), 0.0, 0.2, emit=(235, 240, 255))
 for k, vfs in build_front().items():
     add(k, merge(*vfs), KIT_MAT[k], body, sharp=40 if k.startswith('grille_') else None)
@@ -1064,10 +1125,11 @@ for k, vfs in tl.items(): add(k, merge(*vfs), KIT_MAT[k], body)
 add('plate_pocket', merge(*pl['plate_pocket']), 'mech_plate_pocket', body); add('plate', merge(*pl['plate']), 'plate_number', body)
 add('badge_script_rear', merge(*hd['badge_script_rear']), 'chrome', body); add('deck_emblem', merge(*hd['deck_emblem']), 'chrome', body)
 add('exhaust', ex, 'chrome', body)
+add('deck_lip', build_deck_lip(), 'paint_body', body)
 sp, wedge, letters = build_spears()
 add('side_trim', sp, 'chrome', body); add('livery_quarter_insert', wedge, 'paint_livery_dark', body)
 add('badge_letters_side', letters, 'chrome', body)
-add('body_fin_tips', build_fin_tips(), 'paint_body', body)
+# v3: no fin tips (Edgar 2026-11-29: the rear rolls down, it does not swoop up)
 ht, vent, dice = build_hood_trim()
 add('hood_trim', ht, 'chrome', body); add('cowl_vent', vent, 'satin_black', body)
 it, seat, carp, headl, swh = build_interior()

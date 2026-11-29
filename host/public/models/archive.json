@@ -11,6 +11,15 @@
    "glb": "/models/data/ccc_shaggy_dog_v3.glb"
   },
   {
+   "id": "ccc_shaggy_dog_v3_1",
+   "title": "Shaggy Dog Van v3.1",
+   "note": "ModelForge library build of 2026-11-29 (shaggy_dog_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4 on 2026-11-29 (rebuilt against the game reference sheet 10_mutt_cutts). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_shaggy_dog_v3_1.glb"
+  },
+  {
    "id": "ccc_groovy_van_v3",
    "title": "Groovy Van v3",
    "note": "ModelForge library build of 2026-11-28 (groovy_van_g3.py)",
@@ -18,6 +27,15 @@
    "from": "Models",
    "why": "Replaced in the library by v3.1 on 2026-11-29 (fixes from the release review). Kept for rollback and side-by-side.",
    "glb": "/models/data/ccc_groovy_van_v3.glb"
+  },
+  {
+   "id": "ccc_groovy_van_v3_1",
+   "title": "Groovy Van v3.1",
+   "note": "ModelForge library build of 2026-11-29 (groovy_van_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4 on 2026-11-29 (rebuilt against the game reference sheet 11_mystery_machine). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_groovy_van_v3_1.glb"
   },
   {
    "id": "ccc_hotrod_v3",
@@ -1090,6 +1108,15 @@
    "glb": "/models/data/ccc_hot_dog_v2.glb"
   },
   {
+   "id": "ccc_hot_dog_v3",
+   "title": "Hot Dog Car v3",
+   "note": "ModelForge library build of 2026-11-28 (hot_dog_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4 on 2026-11-29 (rebuilt against the game reference sheet 09_wienermobile). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_hot_dog_v3.glb"
+  },
+  {
    "id": "ccc_stone_roller_v2",
    "title": "Stone Age Roller v2",
    "note": "ModelForge library build of 2026-11-27 (recon/novelty/stone_roller_g1.py)",
@@ -1097,6 +1124,15 @@
    "from": "Models",
    "why": "Replaced in the library by v3 on 2026-11-28 (reference research + vehicle self-review gates all passing). Kept for rollback and side-by-side.",
    "glb": "/models/data/ccc_stone_roller_v2.glb"
+  },
+  {
+   "id": "ccc_stone_roller_v3",
+   "title": "Stone Age Roller v3",
+   "note": "ModelForge library build of 2026-11-28 (stone_roller_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4 on 2026-11-29 (checked against the game reference sheet 15_flintstones_car). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_stone_roller_v3.glb"
   },
   {
    "id": "elk_v2",
@@ -1376,6 +1412,231 @@
    "from": "Models",
    "why": "Replaced by cr2_black_bear_v2 on 2026-11-29: Edgar - \"All creatures/animals need mouths and to be fully operational to look real\". Kept for rollback.",
    "glb": "/models/data/cr2_black_bear.glb"
+  },
+  {
+   "id": "cr2_whitetail_deer_v2",
+   "title": "White-tailed deer (realistic) (first mouth)",
+   "note": "Realistic white-tailed buck for the forest and farm maps, replacing the kit-built one. 1.9 m long, reddish-brown coat, white throat patch and muzzle band, big ears, dark hooves and a full rack of antlers. Real dark glossy eyes. Rigged with Idle, Walk, Run, Sit and Lay. Now with a working mouth: no front teeth showing (deer have none on top), tongue, throat and cheeks. New moves Eat, Browse (reach up and bite) and Roar; the jaw also moves a little with each breath in Idle.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_whitetail_deer_v3 on 2026-11-29: Edgar 2026-11-29 03:42Z on the mouths: \"These are not\" (ragged lips, see-through gaps); 03:46Z: \"Needs the skin at the corners of mouth fixed. The insides of all of their mouths should be darker\". Kept for rollback.",
+   "glb": "/models/data/cr2_whitetail_deer_v2.glb"
+  },
+  {
+   "id": "cr2_triceratops_v2",
+   "title": "Triceratops (realistic) (first mouth)",
+   "note": "Realistic Triceratops for the jungle maps, replacing the cartoon Three-horn. 8.5 m long, 4.7 m to the tips of the brow horns: two long brow horns, short nose horn, scalloped frill, parrot beak, wrinkled grey-brown hide, heavy legs with blunt toes. Eyes added in the finishing pass. Rigged with Idle, Walk, Run, Sit and Lay. Now with a working mouth: the beak opens, with a tongue, throat and cheeks inside. New moves Eat, Browse (reach up and bite) and Roar; the jaw also moves a little with each breath in Idle.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_triceratops_v3 on 2026-11-29: Edgar 2026-11-29 03:42Z on the mouths: \"These are not\" (ragged lips, see-through gaps); 03:46Z: \"Needs the skin at the corners of mouth fixed. The insides of all of their mouths should be darker\". Kept for rollback.",
+   "glb": "/models/data/cr2_triceratops_v2.glb"
+  },
+  {
+   "id": "cr2_black_bear_v2",
+   "title": "Black bear (realistic) (first mouth)",
+   "note": "Realistic American black bear for the forest maps, replacing the kit-built one. 1.7 m long, 1.09 m tall at the hump: black coat, tan muzzle, round ears, claws, dark soles. Rigged with Idle, Walk, Run, Sit and Lay. Now with a working mouth: four big canines, tongue, throat and cheeks. New moves Eat, Browse (reach up and bite) and Roar; the jaw also moves a little with each breath in Idle.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_black_bear_v3 on 2026-11-29: Edgar 2026-11-29 03:42Z on the mouths: \"These are not\" (ragged lips, see-through gaps); 03:46Z: \"Needs the skin at the corners of mouth fixed. The insides of all of their mouths should be darker\". Kept for rollback.",
+   "glb": "/models/data/cr2_black_bear_v2.glb"
+  },
+  {
+   "id": "cr2_brachiosaurus_v2",
+   "title": "Brachiosaurus (realistic) (first mouth)",
+   "note": "Realistic Brachiosaurus, replacing the cartoon Long-neck. 22 m long with the long upright neck, small head with the raised nose crest, deep chest, longer front legs than back legs, pillar feet and olive hide. Fixes from Edgar's 22:31 review: the floating tail piece is gone, the bare paint patches are refilled, and eyes are added. Edgar 23:26: eyes needed to be better, so they are now real glossy eyeballs (amber iris, black pupil, highlight) set in sockets with raised lids. Rigged with Idle, Walk, Run, Sit and Lay. v2 has a working mouth: the jaw opens on its own bone, with a dark red palate, tongue, throat, cheeks and small peg teeth at the front. New moves: Browse (neck stretches up into the treetops, bites, pulls and chews), Eat (head down, bites and chews) and Roar; the jaw also moves a little with each breath in Idle.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_brachiosaurus_v3 on 2026-11-29: Edgar 2026-11-29 03:42Z on the mouths: \"These are not\" (ragged lips, see-through gaps); 03:46Z: \"Needs the skin at the corners of mouth fixed. The insides of all of their mouths should be darker\". Kept for rollback.",
+   "glb": "/models/data/cr2_brachiosaurus_v2.glb"
+  },
+  {
+   "id": "gt3rs_v1",
+   "title": "911 GT3 RS (992) v1",
+   "note": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. Shape from Edgar's two photo sheets (white car and black Manthey car); size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). 911 parts of its own: upright oval headlamps with four-point lights on raised front fenders, front lid set down between them with two radiator exit vents, slatted fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits behind every wheel, swan-neck rear wing with upper flap, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app.",
+   "category": "vehicles",
+   "why": "Replaced by gt3rs_v2 on 2026-11-29 after the first 3-API release review (Claude 4, Gemini 3, OpenAI 6: boxy wide cabin, weak hips, flat lid, boxy end plates). Kept for rollback.",
+   "glb": "/models/data/gt3rs_v1.glb",
+   "from": "Models"
+  },
+  {
+   "id": "gt3rs_v2",
+   "title": "911 GT3 RS (992) v2",
+   "note": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. Shape from Edgar's two photo sheets (white car and black Manthey car); size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). 911 parts of its own: upright oval headlamps with four-point lights on raised front fenders, front lid set down between them with two radiator exit vents, slatted fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits behind every wheel, swan-neck rear wing with upper flap, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app. v2 answers the first 3-API release review (Claude 4, Gemini 3, OpenAI 6): the cabin narrows toward the tail like a 911 teardrop instead of a wide box, wider rear hips over the rear wheels, taller front fenders standing above the front lid, bigger rear window, cleaner lower front intakes, full-span wing with slimmer end plates, one continuous rear light bar, 10-spoke centre-lock wheels.",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by gt3rs_v3 on 2026-11-29 after the second 3-API release review (Claude 4, Gemini 3, OpenAI 6: engine lid read as a hole, swan necks not visible, light bar looked chrome, side windows boxy). Kept for rollback.",
+   "glb": "/models/data/gt3rs_v2.glb"
+  },
+  {
+   "id": "gt3rs_v3",
+   "title": "911 GT3 RS (992) v3",
+   "note": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. Shape from Edgar's two photo sheets (white car and black Manthey car); size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). 911 parts of its own: upright oval headlamps with four-point lights on raised front fenders, front lid set down between them with two radiator exit vents, slatted fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits behind every wheel, swan-neck rear wing with upper flap, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app. v3, after two 3-API reviews (v1 and v2 both Claude 4, Gemini 3, OpenAI 6): cabin narrows toward the tail like a 911 teardrop, side windows taper back along the roof slope, wider rear hips, front lid set down between taller fenders, bigger rear window, swan-neck uprights you can see, louvred engine lid (no black hole), full-span wing, red full-width light bar, 10-spoke centre-lock wheels.",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by gt3rs_v4 on 2026-11-29 after the third 3-API review (Claude 4, Gemini 3, OpenAI 6: small round bug-eye lamps, long low nose, small wing). Kept for rollback.",
+   "glb": "/models/data/gt3rs_v3.glb"
+  },
+  {
+   "id": "cr2_black_bear_v3",
+   "title": "Black bear (realistic) (mouth v3)",
+   "note": "Realistic American black bear for the forest maps, replacing the kit-built one. 1.7 m long, 1.09 m tall at the hump: black coat, tan muzzle, round ears, claws, dark soles. Rigged with Idle, Walk, Run, Sit and Lay. Now with a working mouth: four big canines, tongue, throat and cheeks. New moves Eat, Browse (reach up and bite) and Roar. The mouth stays shut at rest. Mouth v3 (Edgar's notes): lips cut along one clean line and rolled inward as skin, skin across the mouth corners, a darker inside sealed to the lips so nothing shows through. Real glossy dark-brown eyeballs (the painted eyes were lost in the black fur).",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_black_bear_v4 on 2026-11-29: Edgar 2026-11-29 05:07Z: \"Also needs more teeth. Fill gaps\" (gaps under the nose and at the lower jaw). Kept for rollback.",
+   "glb": "/models/data/cr2_black_bear_v3.glb"
+  },
+  {
+   "id": "cr2_triceratops_v3",
+   "title": "Triceratops (realistic) (mouth v3)",
+   "note": "Realistic Triceratops for the jungle maps, replacing the cartoon Three-horn. 8.5 m long, 4.7 m to the tips of the brow horns: two long brow horns, short nose horn, scalloped frill, parrot beak, wrinkled grey-brown hide, heavy legs with blunt toes. Eyes added in the finishing pass. Rigged with Idle, Walk, Run, Sit and Lay. Now with a working mouth: the beak opens, with a tongue, throat and cheeks inside. New moves Eat, Browse (reach up and bite) and Roar. The mouth stays shut at rest. Mouth v3 (Edgar's notes): lips cut along one clean line and rolled inward as skin, skin across the mouth corners, a darker inside sealed to the lips so nothing shows through.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_triceratops_v4 on 2026-11-29: Edgar 2026-11-29 05:07Z: \"Holes need to be filled when mouth open and needs teeth or something. Tongue...?\" (hole in the front of the beak). Kept for rollback.",
+   "glb": "/models/data/cr2_triceratops_v3.glb"
+  },
+  {
+   "id": "cr2_whitetail_deer_v3",
+   "title": "White-tailed deer (realistic) (mouth v3)",
+   "note": "Realistic white-tailed buck for the forest and farm maps, replacing the kit-built one. 1.9 m long, reddish-brown coat, white throat patch and muzzle band, big ears, dark hooves and a full rack of antlers. Real dark glossy eyes. Rigged with Idle, Walk, Run, Sit and Lay. Now with a working mouth: no front teeth showing (deer have none on top), tongue, throat and cheeks. New moves Eat, Browse (reach up and bite) and Roar. The mouth stays shut at rest. Mouth v3 (Edgar's notes): lips cut along one clean line and rolled inward as skin, skin across the mouth corners, a darker inside sealed to the lips so nothing shows through.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_whitetail_deer_v4 on 2026-11-29: Edgar 2026-11-29 05:07Z: \"Clean it up\" (white blocky bars at the mouth corners). Kept for rollback.",
+   "glb": "/models/data/cr2_whitetail_deer_v3.glb"
+  },
+  {
+   "id": "cr2_brachiosaurus_v3",
+   "title": "Brachiosaurus (realistic) (mouth v3)",
+   "note": "Realistic Brachiosaurus, replacing the cartoon Long-neck. 22 m long with the long upright neck, small head with the raised nose crest, deep chest, longer front legs than back legs, pillar feet and olive hide. Fixes from Edgar's 22:31 review: the floating tail piece is gone, the bare paint patches are refilled, and eyes are added. Edgar 23:26: eyes needed to be better, so they are now real glossy eyeballs (amber iris, black pupil, highlight) set in sockets with raised lids. Rigged with Idle, Walk, Run, Sit and Lay. v2 has a working mouth: the jaw opens on its own bone, with a dark red palate, tongue, throat, cheeks and small peg teeth at the front. New moves: Browse (neck stretches up into the treetops, bites, pulls and chews), Eat (head down, bites and chews) and Roar. The mouth stays shut at rest. Mouth v3 (Edgar's notes): lips cut along one clean line and rolled inward as skin, skin across the mouth corners, a darker inside sealed to the lips so nothing shows through.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_brachiosaurus_v4 on 2026-11-29: Edgar 2026-11-29 05:07Z: \"No nostrils\". Kept for rollback.",
+   "glb": "/models/data/cr2_brachiosaurus_v3.glb"
+  },
+  {
+   "id": "cr_trex_v1",
+   "title": "T-rex (new) (kit-built)",
+   "note": "New T-rex for the Dinosaur Jungle maps, replacing the stand-in the game builds in code. Deep boxy skull with heavy brow ridges and small horn bosses, deep-set amber eyes, rows of uneven teeth behind the lips, jaw as its own part so it can open in a roar, drumstick thighs, three-toed feet with claws, tiny two-fingered arms, a ridge of knobbly scales down the back and stripes across the back and tail. Keeps the game's colours (olive back, tan belly) and the game's exact joint layout, so it can replace the current T-rex without code changes.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_trex_v1 on 2026-11-29: realistic build from the app (Edgar 2026-11-28 23:45Z: T-rex, raptor and pterodactyl next; animals must be realistic and fully working). Kept for rollback.",
+   "glb": "/models/data/cr_trex_v1.glb"
+  },
+  {
+   "id": "cr_raptor_v1",
+   "title": "Raptor (kit-built)",
+   "note": "New pack hunter for the jungle maps (about 4.5 m nose to tail). Long low head with small serrated teeth, golden eyes, a crest of dark blue-black quills from the head down the back, quill fringes on the forearms, three-clawed hands, a raised sickle claw on each foot, and dark stripes over a sandy back.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_utahraptor_v1 on 2026-11-29: realistic build from the app (Edgar 2026-11-28 23:45Z: T-rex, raptor and pterodactyl next; animals must be realistic and fully working). Kept for rollback.",
+   "glb": "/models/data/cr_raptor_v1.glb"
+  },
+  {
+   "id": "ccc_groovy_van_v4",
+   "title": "Groovy Van v4",
+   "note": "ModelForge library build of 2026-11-29 (groovy_van_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4.1 on 2026-11-29 (fixes from the Claude/Gemini/OpenAI release review). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_groovy_van_v4.glb"
+  },
+  {
+   "id": "ccc_shaggy_dog_v4",
+   "title": "Shaggy Dog Van v4",
+   "note": "ModelForge library build of 2026-11-29 (shaggy_dog_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4.1 on 2026-11-29 (fixes from the Claude/Gemini/OpenAI release review). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_shaggy_dog_v4.glb"
+  },
+  {
+   "id": "ccc_hot_dog_v4",
+   "title": "Hot Dog Car v4",
+   "note": "ModelForge library build of 2026-11-29 (hot_dog_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4.1 on 2026-11-29 (fixes from the Claude/Gemini/OpenAI release review). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_hot_dog_v4.glb"
+  },
+  {
+   "id": "ccc_stone_roller_v4",
+   "title": "Stone Age Roller v4",
+   "note": "ModelForge library build of 2026-11-29 (stone_roller_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v4.1 on 2026-11-29 (fixes from the Claude/Gemini/OpenAI release review). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_stone_roller_v4.glb"
+  },
+  {
+   "id": "gt3rs_v4",
+   "title": "911 GT3 RS (992) v4",
+   "note": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. Shape from Edgar's two photo sheets (white car and black Manthey car); size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). 911 parts of its own: upright oval headlamps with four-point lights on raised front fenders, front lid set down between them with two radiator exit vents, slatted fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits behind every wheel, swan-neck rear wing with upper flap, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app. v4, after three 3-API reviews (v1-v3 all Claude 4, Gemini 3, OpenAI 6): big upright oval headlamps on the raised front fenders, taller blunter nose, bigger wing chord, plus v2-v3's teardrop cabin, tapered side windows, wider hips, lowered front lid, swan-neck uprights, louvred lid and red light bar.",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by gt3rs_v5 on 2026-11-29: Edgar said hand building could not get the details, so v5's body is built from his photo (photo-to-3D) with clean parts on top. Kept for rollback.",
+   "glb": "/models/data/gt3rs_v4.glb"
+  },
+  {
+   "id": "gt3rs_v5",
+   "title": "911 GT3 RS (992) v5",
+   "note": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. v5 is built from Edgar's photos instead of by hand (Edgar 2026-11-29: hand building could not get the details). The body shape comes from photo-to-3D (Hunyuan3D-2) on the white car's front 3/4 photo, scaled to Porsche's data sheet: 4.572 m long, 2.027 m wide with mirrors, 1.292 m roof, wheelbase 2.457 m, tyres 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). Clean parts are fitted on top from the exotics kit: centre-lock wheels and calipers on the published axles, swan-neck rear wing, upright oval headlamps with four-point lights set onto the photo fenders, diffuser and two centre exhausts. Paint, black lower front and rear, glass and the full-width light bar under the ducktail are labelled on the photo shape by zone. No photo pixels, no badges, no GT3 RS lettering. Plain red by default; pick any colour in the app.",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by gt3rs_v6 on 2026-11-29 after the 3-API review (Claude 3, Gemini 2, OpenAI 5: lumpy photo-scan surfaces, ragged zone edges). Edgar chose a crisp body fitted to the photo shape. Kept for rollback.",
+   "glb": "/models/data/gt3rs_v5.glb"
+  },
+  {
+   "id": "exo_gdf_supercar",
+   "title": "Supercar from the GDF sheet (work in progress) p1",
+   "note": "Hand-fitted to the GDF 02_supercar sheet (recon/exotics cars.py gdf_supercar). The front, glass and rear did not match the sheet.",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Taken out 2026-11-29: Edgar chose the real Huracan STO from his photos, and said models this rough must never be shown to him.",
+   "glb": "/models/data/exo_gdf_supercar_p1.glb"
+  },
+  {
+   "id": "exo_sto_c1",
+   "title": "Lamborghini Huracan STO (from Edgar's photos) c1",
+   "note": "Raw photo-to-3D body with face labels and kit wheels (recon/exotics/sto_photo). 3-API review: Claude 3, Gemini 2, OpenAI 4, all fix first (lumpy panels, ragged paint edges, patch lamps, shapeless rear).",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Taken out 2026-11-29 14:20Z: Edgar said it should never have been shown to him. The photo mesh is a shape reference only.",
+   "glb": "/models/data/exo_sto_c1.glb"
+  },
+  {
+   "id": "cr2_brachiosaurus_v4",
+   "title": "Brachiosaurus (realistic) (v4)",
+   "note": "Realistic Brachiosaurus, replacing the cartoon Long-neck. 22 m long with the long upright neck, small head with the raised nose crest, deep chest, longer front legs than back legs, pillar feet and olive hide. Fixes from Edgar's 22:31 review: the floating tail piece is gone, the bare paint patches are refilled, and eyes are added. Edgar 23:26: eyes needed to be better, so they are now real glossy eyeballs (amber iris, black pupil, highlight) set in sockets with raised lids. Rigged with Idle, Walk, Run, Sit and Lay. v2 has a working mouth: the jaw opens on its own bone, with a dark red palate, tongue, throat, cheeks and small peg teeth at the front. New moves: Browse (neck stretches up into the treetops, bites, pulls and chews), Eat (head down, bites and chews) and Roar. The mouth stays shut at rest. Mouth v4 and nostrils (Edgar 2026-11-29 05:07Z \"no nostrils\"): two nostrils high on the head just in front of the eyes, set into hollows with raised rims; peg teeth, tongue, darker inside and skin at the corners.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_brachiosaurus_v5 on 2026-11-29: nostrils moved from the top of the head to the end of the snout. Kept for rollback.",
+   "glb": "/models/data/cr2_brachiosaurus_v4.glb"
+  },
+  {
+   "id": "cr2_trex_v1",
+   "title": "T-rex (realistic) (v1)",
+   "note": "Realistic Tyrannosaurus rex for the Dinosaur Jungle maps, replacing the kit-built T-rex. 12.3 m long: deep skull with brow ridges, glossy amber eyeballs, small two-fingered arms, heavy legs with three-toed clawed feet, long tail. Working mouth: rows of sharp teeth in both jaws, tongue, dark lip skin at the corners, dark inside sealed to the lips; the jaw opens on its own bone. Two-legged rig with Idle, Walk, Run, Sit, Lay, Eat, Browse and Roar.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_trex_v2 on 2026-11-29: corner webbing removed and the back of the throat made dark. Kept for rollback.",
+   "glb": "/models/data/cr2_trex_v1.glb"
+  },
+  {
+   "id": "cr2_utahraptor_v1",
+   "title": "Utahraptor (realistic) (v1)",
+   "note": "Realistic Utahraptor for the jungle maps, replacing the kit-built raptor. 4.9 m long: long low head, glossy eyeballs, grasping clawed arms, long stiff tail, sickle-clawed feet. Working mouth: rows of sharp teeth, tongue, dark lip skin at the corners, dark inside sealed to the lips; the jaw opens on its own bone. Two-legged rig with Idle, Walk, Run, Sit, Lay, Eat, Browse and Roar.",
+   "category": "creatures",
+   "from": "Models",
+   "why": "Replaced by cr2_utahraptor_v2 on 2026-11-29: eye moved under the brow, corner webbing rebuilt with folds, back of the throat made dark. Kept for rollback.",
+   "glb": "/models/data/cr2_utahraptor_v1.glb"
+  },
+  {
+   "id": "gt3rs_v6",
+   "title": "911 GT3 RS (992) v6",
+   "note": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. v6 (Edgar 2026-11-29: crisp body fitted to the photo shape) is the clean hand-built body with its sections refitted to the photo-built v5 body: nose rounder in plan and higher, front lid and fenders at the photo's heights, windscreen further forward, wider cabin, roof sloping to the tail like the side photo, softer rear hips. Size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). Parts: upright oval headlamps with four-point lights, front lid radiator exits, fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits, swan-neck rear wing, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app.",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced by gt3rs_v7 on 2026-11-29 after the 3-API review (Claude 4, Gemini 3, OpenAI 6: flat roof into a long deck, faint light bar, chrome lamp bowls, loose exhausts). Kept for rollback.",
+   "glb": "/models/data/gt3rs_v6.glb"
   }
  ]
 }

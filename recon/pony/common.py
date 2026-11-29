@@ -19,6 +19,15 @@ class Ctx:
         p = self.surf((u, y0, z), (0, -1, 0), 1.3)
         return None if p is None else (u, p[1] + off, z)
 
+    def normal(self, q, h=0.0015):
+        """outward unit normal of the body at car point q = (u, y, z), from the field gradient"""
+        from .field import Pts
+        q = np.asarray(q, float); g = np.zeros(3)
+        for a in range(3):
+            d = np.zeros(3); d[a] = h
+            g[a] = (self.B.field(Pts(*(q + d)[:, None]))[0] - self.B.field(Pts(*(q - d)[:, None]))[0]) / (2 * h)
+        return g / max(np.linalg.norm(g), 1e-9)
+
     def nose_pt(self, y, z, off=0.0):
         p = self.surf((-0.3, y, z), (1, 0, 0)); return None if p is None else self.V(p[0] - off, y, z)
 
@@ -70,8 +79,11 @@ def side_lines(C, us, z0, z1, name='shut_lines', lean=0.03):
     for sx in (1, -1):
         for uu in us:
             # dense samples, lifted a touch: with 14 samples the tube dipped into the curved skin and showed as broken bits
-            ln = [q for q in (C.on_side(uu - lean * (z - 0.3), z, 0.0022) for z in np.linspace(z0, z1, 32)) if q]
-            if len(ln) > 2: tube(bm, [C.V(u, sx * y, z) for u, y, z in ln], 0.0032, 4, 0)
+            ln = [q for q in (C.on_side(uu - lean * (z - 0.3), z, 0.0) for z in np.linspace(z0, z1, 64)) if q]
+            # mf21 (Edgar's close-ups: shut lines broken into dashes near the belt): lift along the surface normal,
+            # not sideways, so the line stays on the skin where the side turns in towards the shoulder
+            ln = [tuple(np.asarray(q) + 0.0026 * C.normal(q)) for q in ln]
+            if len(ln) > 2: tube(bm, [C.V(u, sx * y, z) for u, y, z in ln], 0.0034, 6, 0)
     return obj(name, bm, ['trim_black_gloss'])
 
 
@@ -259,22 +271,49 @@ def handle_flush(C, u, z, mat='trim_black_gloss'):
     """modern flush door handle: a dark pull bar in a shallow scoop"""
     bm = bmesh.new()
     for sx in (1, -1):
-        h = C.on_side(u, z, 0.004)
-        if h: box(bm, C.V(h[0], sx * h[1], h[2]), (0.006, 0.075, 0.013), 0)
+        h = C.on_side(u, z, 0.0015)       # 2026-11-29 (Edgar close-up): sat 4 mm proud as a black box; now a slim bar on the skin
+        if h: box(bm, C.V(h[0], sx * h[1], h[2]), (0.0035, 0.07, 0.011), 0)
     return obj('door_handles', bm, [mat])
 
 
 def mirror_modern(C, u, z, mat='paint_gloss', base='trim_black_gloss'):
-    """modern wedge mirror on a short arm from the door-top corner"""
-    bm = bmesh.new()
+    """modern aero mirror: a teardrop housing (round nose, flat back) swept across the car, the mirror glass set
+    inside the back face with a body-colour rim, on one slim blade arm from the door-top corner.
+    mf21 (Edgar 2026-11-29 13:54 close-ups: "way wrong" on both cars): the old one was a rounded box with a flat
+    glass slab stuck on its back and a round tube arm"""
+    blib.mat('mirror_glass', (0.80, 0.82, 0.85), 1.0, 0.04)
+    bm = bmesh.new(); SPAN, D, H, AB = 0.19, 0.105, 0.05, 0.028
     for sx in (1, -1):
         m = C.on_side(u, z, 0.0)
         if not m: continue
-        c = C.V(m[0] + 0.03, sx * (m[1] + 0.12), m[2] + 0.07)
-        rbox(bm, c, (0.11, 0.05, 0.055), 0, 0.03)
-        box(bm, c + Vector((0, -0.05, 0)), (0.095, 0.004, 0.045), 1)       # glass faces back
-        tube(bm, [C.V(m[0], sx * (m[1] - 0.01), m[2]), c + Vector((-sx * 0.04, -0.01, -0.03))], 0.014, 6, 1)
-    return obj('mirrors', bm, [mat, base])
+        y0 = m[1] + 0.05; uc = m[0] + 0.02; zc = m[2] + 0.085
+        ts = np.linspace(0.0, 1.0, 15)
+        def scl(t):                       # full size over most of the span, rounding off at both ends
+            e = abs(2 * t - 1); return max(0.18, (1 - e ** 5) ** 0.35) * (0.92 + 0.08 * t)
+        order = ts if sx > 0 else ts[::-1]                 # path always runs +x so the section axes agree on both sides
+        path = [C.V(uc, sx * (y0 + SPAN * t), zc) for t in order]
+        sc = [scl(t) for t in order]
+        def sec(i, n=20):
+            k = sc[i]; pts = []
+            for th in np.linspace(0, math.pi, n):          # a: + is rearward, b: up
+                pts.append((AB - D * math.sin(th) ** 0.8 * k, H * math.cos(th) * k))
+            return pts
+        sweep(bm, path, sec, 0, caps=True, up=Vector((0, 0, 1)))
+        # glass: a curved strip just proud of the flat back face, inset from its edges
+        g = [i for i, t in enumerate(order) if 0.08 < t < 0.92]
+        top, bot = [], []
+        for i in g:
+            k = sc[i]; p = path[i] + Vector((0, -(AB + 0.0015), 0))
+            top.append(bm.verts.new(p + Vector((0, 0, (H - 0.009) * k)))); bot.append(bm.verts.new(p + Vector((0, 0, -(H - 0.009) * k))))
+        for a in range(len(g) - 1):
+            f = bm.faces.new((bot[a], bot[a + 1], top[a + 1], top[a]) if sx > 0 else (top[a], top[a + 1], bot[a + 1], bot[a])); f.material_index = 2
+        # slim blade arm from the door-top corner up and out to the housing's inboard underside
+        b0 = C.V(m[0] + 0.01, sx * (m[1] - 0.004), m[2] + 0.004); b1 = C.V(uc + 0.005, sx * (y0 + 0.03), zc - 0.03)
+        arm = [b0, b0.lerp(b1, 0.5) + Vector((0, 0, 0.012)), b1]
+        if sx < 0: arm = arm[::-1]
+        sweep(bm, arm, [(-0.028, -0.006), (0.022, -0.006), (0.026, 0.0), (0.022, 0.006), (-0.028, 0.006), (-0.032, 0.0)], 1, up=Vector((0, 0, 1)))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    return obj('mirrors', bm, [mat, base, 'mirror_glass'], sharp=60)
 
 
 def grille_eggcrate(C, hw, z0, z1, py=0.05, pz=0.04, mat='trim_black_gloss', name='grille_insert'):

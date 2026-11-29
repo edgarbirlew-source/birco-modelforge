@@ -18,9 +18,9 @@ OUT, Q, AO, ARGS = args()
 G.reset(); SC = G.SC
 XS = 0.93                     # v3 game fit: 2.24 m over the waist trim (game catalog 2.23 m; 0.955 gave 2.30 m, 12 % over the 2.25 m collision width at L 7.1)
 S = dict(name='hot_dog', FA=2.25, RA=-2.15, WX=0.90, WR=0.42, TW=0.26, RIM=0.25, waist=0.74)
-mat('paint_body', (229, 143, 31), 0.15, 0.40, coat=0.5)              # golden bun: paint shop / Workbench picker recolour this
+mat('paint_body', (242, 190, 28), 0.15, 0.40, coat=0.5)              # v4 (sheet 09_wienermobile): yellow bun: paint shop / Workbench picker recolour this
 mat('paint_livery_toast', (110, 52, 16), 0.0, 0.55)
-mat('paint_livery_sausage', (196, 58, 18), 0.25, 0.22, coat=1.0)
+mat('paint_livery_sausage', (226, 92, 22), 0.25, 0.22, coat=1.0)   # v4: orange sausage (sheet)
 mat('paint_livery_sausage_tie', (150, 40, 14), 0.1, 0.4)
 mat('paint_livery_mustard', (242, 184, 5), 0.05, 0.25, coat=0.6)
 mat('wheel_well_satin', (42, 42, 43), 0.0, 0.75)
@@ -96,10 +96,13 @@ SY0, SY1, SR = -3.22, 3.06, 0.86
 def s_z(y): return 1.74 + 0.95 * max(0.0, (-y - 0.4) / 3.2) ** 2.2 - 0.20 * max(0.0, (y - 0.9) / 2.3) ** 2
 def s_r(y):
     u = (y - (SY0 + SY1) / 2) / ((SY1 - SY0) / 2); return max(0.03, SR * (1 - min(1.0, abs(u)) ** 3.2) ** 0.42)
-def s_pt(y, a, off=0.0): return np.array([XS * math.cos(a) * (s_r(y) + off), y, s_z(y) + math.sin(a) * (s_r(y) + off)])
+def s_pt(y, a, off=0.0):
+    z = s_z(y) + math.sin(a) * (s_r(y) + off)
+    if y > 1.5: z = max(z, 0.85 + 0.55 * bun_e(y) ** 0.6 - 0.04 + off)   # v4.1: the nose rests flat on the bun deck, no ball below the glass
+    return np.array([XS * math.cos(a) * (s_r(y) + off), y, z])
 
 
-WSY, WSA = (2.12, 2.72), (0.30, math.pi - 0.30)
+WSY, WSA = (2.12, SY1), (-0.45, math.pi + 0.45)   # v4.1: windshield wraps the whole sausage nose (release review: orange ball below the glass; sheet 09_wienermobile)
 SWY, SWA = ((0.55, 1.15), (1.35, 2.05)), ((0.20, 0.78), (math.pi - 0.78, math.pi - 0.20))
 na = int(64 * max(Q, 0.6))
 angs = sorted(set(np.round(list(np.linspace(-math.pi / 2, 3 * math.pi / 2, na, endpoint=False)) + list(WSA) + [a for p in SWA for a in p], 6)))
@@ -124,8 +127,8 @@ saus = obj('body_sausage', Vs, Fs, ['paint_livery_sausage', 'tmp_ws', 'tmp_side'
 open_tagged(saus, ['tmp_ws', 'tmp_side'], inset=0.008, gasket_r=0.016, parent=body)
 
 # cabin liner inside the sausage, seats, dash, wheel
-lr = [np.array([s_pt(y, a, -0.035) for a in angs]) for y in sy if 0.40 <= y <= 2.85]
-ly = [y for y in sy if 0.40 <= y <= 2.85]
+lr = [np.array([s_pt(y, a, -0.035) for a in angs]) for y in sy if 0.40 <= y <= 3.0]
+ly = [y for y in sy if 0.40 <= y <= 3.0]
 Vl, Fl = loft(lr, cap0=True, cap1=True)
 keep = []
 for f in Fl:
@@ -142,7 +145,7 @@ seat = []
 for x, y in ((0.32, 1.45), (-0.32, 1.45), (0.32, 0.70), (-0.32, 0.70)):
     seat.append(rbox((x, y, fz + 0.18), (0.46, 0.46, 0.13), 0.05, 4)); seat.append(rbox((x, y - 0.24, fz + 0.48), (0.46, 0.11, 0.52), 0.05, 4))
 add('interior_seats', merge(*seat), 'interior_seat', cab)
-add('interior_floor', sbox((0, 1.4, fz + 0.06), (1.2, 2.4, 0.06)), 'interior_dash', cab)
+add('interior_floor', sbox((0, 1.28, fz + 0.06), (1.2, 2.16, 0.06)), 'interior_dash', cab)   # v4: ends at y 2.36, it poked out of the narrowing sausage nose (release review: dark slab under the nose)
 add('interior_dash', merge(rbox((0, 2.30, s_z(2.3) - 0.10), (1.10, 0.30, 0.14), 0.05, 4)), 'interior_dash', cab)
 a = np.linspace(0, 2 * np.pi, 25); sc_ = (-0.32, 2.02, s_z(2.0) - 0.06)
 add('interior_steering', merge(tube(np.c_[sc_[0] + 0.17 * np.cos(a), sc_[1] + 0.05 * np.sin(a), sc_[2] + 0.17 * np.sin(a)], 0.013, 8, cap=False),
@@ -150,18 +153,18 @@ add('interior_steering', merge(tube(np.c_[sc_[0] + 0.17 * np.cos(a), sc_[1] + 0.
 
 # tied ends and the mustard squiggle
 TIE = []
-for y0, d in ((SY1, 1), (SY0, -1)):
+for y0, d in ():   # v4.1: no ties (release review: red nub on the tail tip; sheet 09_wienermobile has none)
     c = np.array([0, y0, s_z(y0)])
     V_, F_ = lathe([(0.0, 0.0), (0.035, 0.0), (0.05, 0.02), (0.035, 0.045), (0.045, 0.07), (0.03, 0.09), (0.0, 0.095)], 14, 'y')
     V_ = np.asarray(V_) * [1, d, 1] + c - [0, d * 0.02, 0]
     TIE.append((V_, F_ if d > 0 else [tuple(reversed(f)) for f in F_]))
-add('body_sausage_ties', merge(*TIE), 'paint_livery_sausage_tie', body)
+if TIE: add('body_sausage_ties', merge(*TIE), 'paint_livery_sausage_tie', body)
 pts = []
 for k in range(int(80 * max(Q, 0.6))):
     t = k / (int(80 * max(Q, 0.6)) - 1); y = 2.0 + (-2.9 - 2.0) * t
     a = math.pi / 2 + 0.38 * math.sin(t * 32 * 1.35 * math.pi / math.pi)
     pts.append(s_pt(y, a, 0.02))
-add('body_mustard', tube(chaikin(np.array(pts), 1, closed=False), 0.05, 10), 'paint_livery_mustard', body)
+# v4: no mustard squiggle (the game reference sheet 09_wienermobile has a plain sausage)
 
 # door across the seam: shut lines, handle; chrome step
 SH = []; CH = []; DH = []

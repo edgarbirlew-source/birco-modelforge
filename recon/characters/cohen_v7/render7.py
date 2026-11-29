@@ -23,11 +23,32 @@ BOOST={'browInnerUp':1.4,'browOuterUpLeft':1.4,'browOuterUpRight':1.4,'browDownL
        'jawOpen':1.45,'mouthLowerDownLeft':2.0,'mouthLowerDownRight':2.0,'mouthUpperUpLeft':1.7,'mouthUpperUpRight':1.7,
        'mouthFunnel':1.2,'mouthPucker':1.1,'mouthStretchLeft':1.6,'mouthStretchRight':1.6,'mouthRollLower':1.5,'mouthRollUpper':1.5,
        'mouthPressLeft':1.5,'mouthPressRight':1.5,'mouthShrugLower':1.4,'mouthShrugUpper':1.4}
-REST_LID=0.2
+REST_LID=0.32   # Edgar 05:02Z: eyes slightly more closed
 # inner-lip gap from his video landmarks (13 upper inner, 14 lower inner) relative to face width -> 0..1 lip parting
 _LMv=np.load(O+'clip/lm.npy'); _fw=np.linalg.norm(_LMv[:,234,:2]-_LMv[:,454,:2],axis=1)
 _g=np.linalg.norm(_LMv[:,13,:2]-_LMv[:,14,:2],axis=1)/np.maximum(_fw,1e-6); _g=np.where(np.isfinite(_g),_g,0)
 GAP=np.clip((_g-0.008)/0.035,0,1)
+FWM=float(np.linalg.norm(Vm[nS+234]-Vm[nS+454]))
+# Edgar 14:08Z: mouth corners too stiff. Track each corner in his video (nose-base frame, / face width), remove what head pose and
+# jaw opening explain, and drive the free corner handles (pose7 cornerOut/cornerUp, mm) with the rest.
+from scipy.spatial.transform import Rotation as _Rr
+_PZ=np.load(O+'clip/pose.npz'); _okp=_PZ['ok'].astype(bool)
+_eu=np.array([_Rr.from_matrix(m[:3,:3]).as_euler('YXZ',degrees=True) if k else [np.nan]*3 for m,k in zip(_PZ['M'],_okp)])
+def _cfeat(P):
+    fw=np.linalg.norm(P[234]-P[454]); xd=(P[454]-P[234])/fw; yd=np.array([xd[1],-xd[0]])
+    if (P[10]-P[152])@yd<0: yd=-yd
+    c=P[2]; return [-(P[61]-c)@xd/fw,(P[61]-c)@yd/fw,(P[291]-c)@xd/fw,(P[291]-c)@yd/fw]
+_n=len(_LMv); CF=np.full((_n,4),np.nan)
+for f in range(_n):
+    if np.isfinite(_LMv[f]).all() and _okp[f]: CF[f]=_cfeat(_LMv[f][:,:2])
+_m=np.isfinite(CF[:,0]); _A=np.c_[np.ones(_n),GAP,_eu[:,1],np.abs(_eu[:,0])]
+CK=(float(os.environ.get('CORNER_KX','0.85')),float(os.environ.get('CORNER_KY','0.7')))
+CORN=np.zeros((_n,4)); _ix=np.arange(_n)
+for j in range(4):
+    c_,*_=np.linalg.lstsq(_A[_m],CF[_m,j],rcond=None); r=np.where(_m,CF[:,j]-_A@c_,np.nan)
+    r=np.interp(_ix,_ix[_m],r[_m]); r=savgol_filter(r,9,2)
+    CORN[:,j]=np.clip(r*CK[j%2]*FWM*1000,-4.0 if j%2==0 else -4.5,4.0 if j%2==0 else 4.5)
+print('corner handles mm std',CORN.std(0).round(2))
 views=[]
 for k in (11,7):
     R,t=C[k]; pc=X@R.T+t; uv=pc[:,:2]/pc[:,2:]*FFULL+[1500,2000]; c=uv[[1,10,152,234,454]].mean(0); s=np.ptp(uv[:,1])*1.15
@@ -110,6 +131,7 @@ for si,(nm,a,b) in enumerate(seg):
                     g_=('eyes' if k_.startswith('eye') else 'brows' if k_.startswith('brow') else 'jaw' if k_.startswith('jaw') else 'mouth' if k_.startswith('mouth') else None)
                     if g_ and k_ in WPREV: w[k_]=WPREV[k_]+ALPHA[g_]*(w[k_]-WPREV[k_])
             WPREV=dict(w)
+        if not os.environ.get('NO_CORNER'): w.update(cornerOutA=CORN[fi,0],cornerUpA=CORN[fi,1],cornerOutB=CORN[fi,2],cornerUpB=CORN[fi,3])
         w['lipGap']=float(GAP[fi]); w['jawOpen']=max(w.get('jawOpen',0.0),0.42*float(GAP[fi]))   # Edgar 03:06Z: his lips part (dark gap) whenever his video shows it, even if the solved jaw is small
         V=posed(w,gaze=tuple(GAZE[fi]),head=tuple(HEAD[fi])); tiles=[]
         fr=cv2.imread(WD+'frames/%05d.jpg'%(fi+1))[30:820,0:720]; tiles.append(cv2.resize(fr,(360,400)))

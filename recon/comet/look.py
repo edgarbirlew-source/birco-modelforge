@@ -10,13 +10,23 @@ SZ = int(([a[7:] for a in A if a.startswith('--size=')] or ['560'])[0])
 VIEWS = {
     'front34': (35, 12, 1.0), 'rear34': (145, 14, 1.0), 'side': (90, 2, 1.0), 'front': (0, 4, 1.0), 'rear': (180, 4, 1.0),
     'top': (90, 89, 1.0), 'front_close': (20, 8, 0.45), 'rear_close': (160, 10, 0.45), 'interior': (60, 28, 0.55),
-    'side_low': (75, 2, 0.6), 'thumb': (38, 10, 1.3), 'ref_l': (-32, 7, 0.62), 'ref_r': (42, 4, 0.62),
+    'side_low': (75, 2, 0.6), 'thumb': (38, 10, 1.3), 'ref_l': (-32, 7, 0.62), 'ref_r': (42, 4, 0.62), 'deck_l': (248, 15, 0.40),
 }
 pick = ([a[8:] for a in A if a.startswith('--views=')] or ['front34,side,rear34,front,rear,top,front_close,rear_close'])[0].split(',')
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=GLB)
 sc = bpy.context.scene
+_pa = [a[8:] for a in A if a.startswith('--paint=')]
+if _pa:                                # repaint the body colour for colour-option sheets (linear RGB, as in the glTF)
+    for m in bpy.data.materials:
+        if m.use_nodes and m.name.startswith('paint_body') and m.node_tree.nodes.get('Principled BSDF'):
+            col = [float(v) for v in _pa[0].split(',')] + [1.0]
+            m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = col
+            for n in m.node_tree.nodes:                 # glTF import: base colour factor x vertex colour in a MIX node
+                if n.type == 'MIX':
+                    for i_ in n.inputs:
+                        if i_.type == 'RGBA' and not i_.is_linked: i_.default_value = col
 for m in bpy.data.materials:          # multiply baked AO (vertex colour) into base colour
     if not m.use_nodes: continue
     nt = m.node_tree; b = nt.nodes.get('Principled BSDF')
@@ -75,6 +85,7 @@ for name in pick:
     if name in ('side', 'front', 'rear', 'top'): cam.data.type = 'ORTHO'; cam.data.ortho_scale = (hi[1] - lo[1]) * 1.08 if name in ('side', 'top') else (hi[0] - lo[0]) * 1.5
     else: cam.data.type = 'PERSP'
     cam.data.lens = 28 if name.startswith('ref') else 50                  # ref_*: a close, low, wide phone-photo camera
+    if name == 'deck_l': tgt = np.array([c[0] - 0.3, lo[1] + 0.9, lo[2] + 0.75])
     if name.startswith('ref'): tgt = np.array([c[0], c[1] + 0.45, lo[2] + 0.55])
     cam.location = Vector(tgt + d * dist)
     cam.rotation_euler = (Vector(tgt) - cam.location).to_track_quat('-Z', 'Y').to_euler()

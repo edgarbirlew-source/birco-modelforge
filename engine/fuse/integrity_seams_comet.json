@@ -525,6 +525,62 @@
     "glass"
    ],
    "reason": "dice hang just behind the windshield"
+  },
+  {
+   "pair": [
+    "body_shell*",
+    "tail_grille*"
+   ],
+   "reason": "tail grille panels set into the tail face (v3, from the owner photos)"
+  },
+  {
+   "pair": [
+    "tail_grille*",
+    "tail_grille*"
+   ],
+   "reason": "tail grille surround, backing and mesh bars are one assembly"
+  },
+  {
+   "pair": [
+    "tail_grille*",
+    "tail_panel_*"
+   ],
+   "reason": "tail grille panels meet the chrome centre section and the strip under the band"
+  },
+  {
+   "pair": [
+    "lamp_*",
+    "tail_grille*"
+   ],
+   "reason": "lamp housings meet the tail grille panels"
+  },
+  {
+   "pair": [
+    "deck_lip",
+    "body_shell*"
+   ],
+   "reason": "v3.2: the deck lid's trailing lip is laid on the rolled-down deck skin and overhangs the tail panel (Edgar's photo 19800)"
+  },
+  {
+   "pair": [
+    "deck_lip",
+    "lamp_*"
+   ],
+   "reason": "the lamp bullets and lamp band sit tucked right under the deck lip"
+  },
+  {
+   "pair": [
+    "deck_lip",
+    "tail_panel_*"
+   ],
+   "reason": "the ribbed chrome centre panel sits tucked right under the deck lip"
+  },
+  {
+   "pair": [
+    "deck_lip",
+    "shut_lines"
+   ],
+   "reason": "the deck lid gap runs along the lip"
   }
  ],
  "approved_small": [
@@ -639,6 +695,10 @@
   {
    "part": "door_handles",
    "reason": "handle and push button on each of four doors"
+  },
+  {
+   "part": "tail_grille*",
+   "reason": "tail grille mesh bars"
   }
  ]
 }

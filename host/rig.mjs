@@ -183,7 +183,7 @@ function humanSkeleton(doc, P, box, flip) {
 
 /* ================================================================== four-legged */
 const LEGS = ['FL', 'FR', 'RL', 'RR'];
-function quadSkeleton(doc, P, box, flip) {
+function quadSkeleton(doc, P, box, flip, legs = 0) {
   const H = box.size[1], y0 = box.mn[1], lateralZ = box.size[0] >= box.size[2], notes = [];
   let F = lateralZ ? [1, 0, 0] : [0, 0, 1];
   const fr0 = frameOf(F, [box.center[0], y0, box.center[2]]);
@@ -208,6 +208,7 @@ function quadSkeleton(doc, P, box, flip) {
   let rear = runs[0], frontRun = runs[runs.length - 1];
   if (runs.length > 2) { let gi = 0, gw = -1; for (let i = 0; i + 1 < runs.length; i++) { const g = runs[i + 1][0] - runs[i][1]; if (g > gw) { gw = g; gi = i; } }
     rear = [runs[0][0], runs[gi][1]]; frontRun = [runs[gi + 1][0], runs[runs.length - 1][1]]; }
+  if (legs === 2) { const a = runs[0][0], b = runs[runs.length - 1][1]; notes.push('Two-legged on request (legs=2): the feet are in a stride.'); return bipedSkeleton(fr, P, H, facing, notes, [a, b], { A, Y, Fz, n, f0, f1, L, rc, NB, low }); }
   if (runs.length === 1) { const [a, b] = runs[0]; if (b - a < 6) return bipedSkeleton(fr, P, H, facing, notes, runs[0], { A, Y, Fz, n, f0, f1, L, rc, NB, low }); rear = [a, a + Math.floor((b - a) * .3)]; frontRun = [b - Math.floor((b - a) * .3), b]; notes.push('The front and back legs overlap from the side, so the leg split is estimated.'); }
   const binF = b => f0 + (b + .5) / NB * L;
   const between = []; for (let b = rear[1] + 1; b < frontRun[0]; b++) if (low[b] != null) between.push(low[b]);
@@ -508,7 +509,9 @@ function primWeights(sk, prim, G, cell) {
   }
   const joints = new Uint8Array(nv * 4), weights = new Float32Array(nv * 4);
   for (let i = 0; i < nv; i++) {
-    const w = map[i], row = Array.from({ length: B }, (_, j) => [cur[w * B + j], j]).sort((a, b) => b[0] - a[0]).slice(0, 4);
+    // the jaw bone moves only what the mouth pass marked (_JAW): its bone runs hinge -> snout tip, so by distance alone it
+    // took the front of the upper beak/nose with it and opened a hole there (Edgar 2026-11-29 05:07Z, Triceratops beak)
+    const w = map[i], row = Array.from({ length: B }, (_, j) => [j === bi.jaw ? 0 : cur[w * B + j], j]).sort((a, b) => b[0] - a[0]).slice(0, 4);
     const s = row.reduce((t, r) => t + r[0], 0) || 1;
     for (let k = 0; k < 4; k++) { joints[i * 4 + k] = row[k][1]; weights[i * 4 + k] = row[k][0] / s; }
     const jw = prim.jaw ? Math.min(1, Math.max(0, prim.jaw[i])) : 0;
@@ -578,27 +581,28 @@ function addJaw(json, sk) {
   if (!m || !hasW || !sk.J.head || !Array.isArray(m.hinge)) return null;
   sk.J.jaw = m.hinge.map(Number); sk.J._jawtip = (m.tip || sk.J._nose || sk.J.head).map(Number);
   sk.bones.push('jaw'); sk.parent.jaw = 'head'; sk.seg.jaw = ['jaw', '_jawtip'];
-  sk.notes.push('Mouth: the jaw opens (Eat, Browse, Roar, and a little with each breath in Idle).');
+  sk.notes.push('Mouth: the jaw opens (Eat, Browse, Roar, a pant in Run); shut at rest.');
   return { gape: +m.gape_deg || 28 };
 }
 function mouthClips(sk, clips, mouth) {
   const Lt = sk.fr.L, U = sk.fr.U, g = mouth.gape, out = {};
   const headRot = G => G.head || G.neck || G.chest || G.hips || Q0;
   const jaw = (G, deg) => { G.jaw = qmul(headRot(G), qaa(Lt, deg)); };   // + opens (the front of the jaw drops)
-  const extra = { Idle: t => 1 + 1.5 * (.5 + .5 * Math.sin(2 * Math.PI * t)), Walk: () => 1.5, Run: t => 6 + 2 * Math.sin(4 * Math.PI * t) };
-  for (const [name, [dur, fn]] of Object.entries(clips)) out[name] = [dur, t => { const r = fn(t); jaw(r.G, extra[name] ? extra[name](t) : 1); return r; }];
+  // shut at rest (animals breathe through the nose; an open crack shows the inside of the mouth), a pant when running
+  const extra = { Run: t => 3 + 1.5 * Math.sin(4 * Math.PI * t) };
+  for (const [name, [dur, fn]] of Object.entries(clips)) out[name] = [dur, t => { const r = fn(t); jaw(r.G, extra[name] ? extra[name](t) : 0); return r; }];
   const ease = x => x * x * (3 - 2 * x), hold = (t, a, b, c, d) => t < a ? 0 : t < b ? ease((t - a) / (b - a)) : t < c ? 1 : t < d ? 1 - ease((t - c) / (d - c)) : 0;
   const base = clips.Idle[1];
   // Eat: head down to the ground, a few bites and chews, back up
   out.Eat = [5, t => { const r = base(0), G = r.G, k = hold(t, .05, .3, .75, .95), chew = Math.max(0, Math.sin(2 * Math.PI * 6 * t));
-    G.neck = qmul(G.chest || G.hips || Q0, qaa(Lt, 38 * k)); G.head = qmul(G.neck, qaa(Lt, 22 * k)); jaw(G, 2 + k * (.15 + .55 * chew) * g); return r; }];
+    G.neck = qmul(G.chest || G.hips || Q0, qaa(Lt, 38 * k)); G.head = qmul(G.neck, qaa(Lt, 22 * k)); jaw(G, k * (.15 + .55 * chew) * g); return r; }];
   // Browse: neck up, reach into the treetops, bite and pull back, chew with the head up
   out.Browse = [6, t => { const r = base(0), G = r.G, k = hold(t, .05, .3, .8, .97), pull = hold(t, .42, .48, .5, .6);
     const bite = t > .3 && t < .45 ? Math.sin(Math.PI * (t - .3) / .15) : 0, chew = t > .55 && t < .8 ? Math.max(0, Math.sin(2 * Math.PI * 5 * (t - .55) / .25)) : 0;
-    G.neck = qmul(G.chest || G.hips || Q0, qaa(Lt, -44 * k + 8 * pull)); G.head = qmul(G.neck, qaa(Lt, 30 * k - 6 * pull)); jaw(G, 2 + (bite * .9 + chew * .35) * g); return r; }];
+    G.neck = qmul(G.chest || G.hips || Q0, qaa(Lt, -44 * k + 8 * pull)); G.head = qmul(G.neck, qaa(Lt, 30 * k - 6 * pull)); jaw(G, (bite * .9 + chew * .35) * g); return r; }];
   // Roar: head up and forward, mouth wide, a shake, then close
   out.Roar = [3, t => { const r = base(0), G = r.G, k = hold(t, .05, .25, .7, .9), shake = 6 * k * Math.sin(2 * Math.PI * 7 * t);
-    G.neck = qmul(G.chest || G.hips || Q0, qmul(qaa(U, shake * .5), qaa(Lt, -12 * k))); G.head = qmul(G.neck, qmul(qaa(U, shake * .5), qaa(Lt, -14 * k))); jaw(G, 2 + k * 1.25 * g); return r; }];
+    G.neck = qmul(G.chest || G.hips || Q0, qmul(qaa(U, shake * .5), qaa(Lt, -12 * k))); G.head = qmul(G.neck, qmul(qaa(U, shake * .5), qaa(Lt, -14 * k))); jaw(G, k * 1.25 * g); return r; }];
   return out;
 }
 
@@ -687,11 +691,15 @@ function writeSkinned(doc, sk, clips) {
   for (const [name, [dur, fn]] of Object.entries(clips)) {
     const nf = Math.round(dur * FPS), T = Float32Array.from({ length: nf + 1 }, (_, k) => k / FPS), frames = [];
     for (let k = 0; k <= nf; k++) frames.push(frameOut(sk, fn, (k % nf) / nf));
-    const input = acc(T, 'SCALAR', 5126, { minmax: true }), samplers = [], channels = [];
+    const input = acc(T, 'SCALAR', 5126, { minmax: true }), samplers = [], channels = []; let hold2 = null;
     for (const b of sk.bones) {
       const Q = new Float32Array((nf + 1) * 4); let moved = false;
       frames.forEach((f, k) => { let q = f.L[b]; if (k && dot4(q, Q.subarray((k - 1) * 4, k * 4)) < 0) q = q.map(x => -x); Q.set(q, k * 4); if (Math.abs(q[3]) < .99999) moved = true; });
-      if (!moved) continue;
+      // a bone this clip leaves still gets a two-key hold, so a player switching clips puts it back (Edgar 2026-11-29: a
+      // jaw left open by Roar stayed open in Idle)
+      if (!moved) { hold2 = hold2 || acc(Float32Array.from([0, dur]), 'SCALAR', 5126, { minmax: true });
+        samplers.push({ input: hold2, output: acc(Float32Array.from([...Q.subarray(0, 4), ...Q.subarray(0, 4)]), 'VEC4'), interpolation: 'LINEAR' });
+        channels.push({ sampler: samplers.length - 1, target: { node: nodeOf[b], path: 'rotation' } }); continue; }
       samplers.push({ input, output: acc(Q, 'VEC4'), interpolation: 'LINEAR' }); channels.push({ sampler: samplers.length - 1, target: { node: nodeOf[b], path: 'rotation' } });
     }
     const Tr = new Float32Array((nf + 1) * 3); frames.forEach((f, k) => Tr.set(add(restT(rootB), f.off), k * 3));
@@ -797,7 +805,7 @@ function classify(doc, kind, P, box, title = '') {
   return 'none';
 }
 
-export async function rigModel(bytes, { kind = '', title = '', flip = false } = {}) {
+export async function rigModel(bytes, { kind = '', title = '', flip = false, legs = 0 } = {}) {
   const doc = await readGLB(Buffer.from(bytes)), { json } = doc;
   const out = (o) => ({ changed: false, done: [], checks: [], ...o });
   if (json.skins?.length || json.animations?.length) {
@@ -819,7 +827,7 @@ export async function rigModel(bytes, { kind = '', title = '', flip = false } = 
       ...(v.wheels.length ? [{ name: 'Note', pass: null, detail: 'Doors are not hinged yet, so they stay shut.' }] : [])];
     return { changed: true, bytes: b2, sha256: sha(b2), type, clips: v.clips, done: [{ step: 'Rig it', target: 'vehicle', result: `Moves added: ${v.clips.join(', ')}. ` + [v.wheels.length ? v.wheels.length + ' wheel' + (v.wheels.length === 1 ? '' : 's') + ' turn on their own axles' + (v.steer.length ? ' and the front wheels steer' : '') : '', v.props.length ? v.props.length + ' propeller or rotor part' + (v.props.length > 1 ? 's spin' : ' spins') : ''].filter(Boolean).join('; ') + '.' }], notDone: [], checks, seconds: (Date.now() - t0) / 1000 };
   }
-  const sk = type === 'humanoid' ? humanSkeleton(doc, P, box, flip) : type === 'flyer' ? flyerSkeleton(P, box, flip) : quadSkeleton(doc, P, box, flip);
+  const sk = type === 'humanoid' ? humanSkeleton(doc, P, box, flip) : type === 'flyer' ? flyerSkeleton(P, box, flip) : quadSkeleton(doc, P, box, flip, legs);
   if (sk.refuse) return out({ type, notDone: [{ step: 'Rig it', text: 'Rig it', reason: sk.refuse + ' Nothing was changed.' }] });
   const mouth = sk.kind !== 'humanoid' && addJaw(json, sk);
   let clips = sk.kind === 'humanoid' ? humanClips(sk) : sk.kind === 'biped' ? bipedClips(sk) : sk.kind === 'flyer' ? flyerClips(sk) : quadClips(sk);

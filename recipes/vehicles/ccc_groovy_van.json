@@ -5,13 +5,13 @@
  "type": "van",
  "builder": {
   "cmd": "python3 recon/novelty/groovy_van_g3.py {out}",
-  "_note": "Procedural Blender build v3 (2026-11-28), recon/novelty; references recon/novelty/SPECS.md"
+  "_note": "Procedural Blender build v4 (2026-11-29) against the game reference sheet 11_mystery_machine (BIRCO Drive); recon/novelty"
  },
  "spec": {
-  "_source": "car-game catalog size for this vehicle (v2 build measured), nose +y, up +z, metres",
+  "_source": "car-game catalog size for this vehicle (v2 build measured), nose +y, up +z, metres; v4 (2026-11-29): height 2.038 m to the roof bars, the roof spare is gone to match the game reference sheet 11_mystery_machine (body unchanged)",
   "length": 5.098,
   "width": 2.227,
-  "height": 2.274,
+  "height": 2.038,
   "wheel_centres": {
    "wheel_front_l": [
     -0.83,

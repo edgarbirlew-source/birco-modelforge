@@ -56,7 +56,7 @@ def decimate_regions(v, f, mats, target_total):
         used, inv = np.unique(sel, return_inverse=True); vv = v[used]; ff = inv.reshape(-1, 3)
         if len(ff) > share * 1.2:
             s = pyfqmr.Simplify(); s.setMesh(vv, ff)
-            s.simplify_mesh(target_count=share, aggressiveness=int(os.environ.get('MF_AGGR', 2)), preserve_border=True, verbose=False)
+            s.simplify_mesh(target_count=share, aggressiveness=int(os.environ.get('MF_AGGR', 2)), max_iterations=int(os.environ.get('MF_ITERS', 100)), preserve_border=True, verbose=False)
             vv, ff, _ = s.getMesh()
         out.append((nme, np.asarray(vv, float), np.asarray(ff, int)))
     return out

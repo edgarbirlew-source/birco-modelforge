@@ -47,3 +47,34 @@ Default plain red (Guards Red-style) or white; every colour is selectable in the
 `python3 recon/gt3rs/side_overlay.py out.glb recon/gt3rs/photos/w_side.jpg ov.png --wheels=282,329,960,326 --ends=41,1219,418`.
 The side photo is a close perspective shot (its wheelbase looks 7% long against its length), so it is lined up on the
 bumper ends and the ground; the profile was traced from it with the wheel centres pinned to the real axles.
+
+## Versions
+- v1 (2026-11-29): first build. 3-API release review: Claude 4, Gemini 3, OpenAI 6, all "fix first" (cabin a wide box, weak hips, flat lid, boxy end plates).
+- v2 (2026-11-29): cabin narrows toward the tail (`gh_inset` as (y, inset) pairs, the 911 teardrop), smoother glass-to-body blend
+  (`gh_blend`), wider rear hips, taller front fenders, bigger rear window, cleaner lower intakes, full-span wing with slimmer
+  end plates, one continuous light bar, 10-spoke wheels. v1 archived.
+- v2 review: Claude 4, Gemini 3, OpenAI 6, still "fix first" (engine lid read as a black hole, swan necks not visible, light bar chrome, flat deck).
+- v3 (2026-11-29): side windows run back to -1.16 m so the glass tapers along the roof slope, front lid 2-3 cm lower between
+  taller fenders, thicker swan-neck uprights (`post_r`), shallow louvred lid (`louvres.depth`), light bar with a black surround
+  (`lamps.bezel`) instead of chrome, bigger rear window. v2 archived.
+- v3 review: Claude 4, Gemini 3, OpenAI 6 (small round bug-eye lamps, long low nose, small wing).
+- v4 (2026-11-29): bigger upright oval lamps (0.30 x 0.26 m), taller blunter nose, wing chord 0.42 m. v3 archived.
+  Edgar 2026-11-29: hand-building won't get the details; next step is a body from his photos (Hunyuan3D jobs
+  gt3rs_w34_hy2 and gt3rs_sides_hy2mv on mf-gen-jobs) with these parts fitted on top.
+- v5 (2026-11-29): body from Edgar's photo. Hunyuan3D-2 turbo on the white front 3/4 photo (job gt3rs_w34_hy2, free CPU
+  runner, 2.5 h), then `photo_build.py mesh.glb gt3rs_v4.glb out.glb`: axes into the builder frame, scaled to the data sheet
+  (4.572 x 2.027 with mirrors x 1.292 m), tyre contact patches stretched onto the published axles, light Taubin smoothing,
+  blob wheels cut out. Faces are labelled by zone (paint, black lower front/rear and sills, glass above the belt line, the
+  dark recess under the ducktail with the red light bar in it). Kit parts on top: wheels and calipers, swan-neck wing,
+  diffuser, exhausts, and the oval head lamps with four-point lights moved onto the photo fenders by a per-side plane fit.
+  Game copy `dec.py out.glb game.glb 0.38` (94,737 tris), master at 0.6. All gates PASS. v4 archived.
+  Known gaps: soft surfaces from the photo mesh, no fender-top vents or rear quarter intakes yet, side window frames not black.
+- v5 review: Claude 3, Gemini 2, OpenAI 5 (lumpy photo-scan surface, ragged zone edges); proportions judged right.
+- v6 (2026-11-29, Edgar chose "crisp body fitted to photo shape"): the hand-built body's ZT, HW, FB, HC and gh_inset refitted to
+  sections of the v5 photo body (rounder nose in plan, nose and lid ~10 cm higher, windscreen foot at 0.95, wider cabin, roof
+  sloping from the B-pillar to the tail, lower rear hips). Side outline now follows Edgar's side photo. All gates PASS, 98,123
+  tris. v5 archived.
+- v6 review: Claude 4, Gemini 3, OpenAI 6 (flat roof into a long deck, faint red-on-red light bar, chrome lamp bowls, loose exhausts).
+- v7 (2026-11-29): side glass tapers up to the rear (`dlo_kick`, glass to -1.26), light bar one piece across the car as a dark
+  band with a red line (`mirror=False`, `strips`, `kit_mat`), satin black head lamp rings, exhausts at z 0.40 in the black
+  rear panel, diffuser flush at z 0.162 with fins hanging below (`fins_down`), ducktail hx 0.66. All gates PASS, 98,433 tris.

@@ -18,12 +18,12 @@ G.reset(); SC = G.SC
 RNG = random.Random(65)
 
 S = dict(name='shaggy_dog', YF=2.50, YR=-2.50, FA=1.45, RA=-1.55, WX=0.84, WR=0.37, TW=0.26, RIM=0.22)
-mat('paint_body', (158, 122, 77), 0.0, 0.78)                       # coat: paint shop / Workbench picker recolour this
-mat('paint_livery_fur_dark', (87, 61, 36), 0.0, 0.85)
-mat('paint_livery_fur_mid', (128, 94, 56), 0.0, 0.82)
+mat('paint_body', (156, 128, 94), 0.0, 0.78)   # v4.1: less saturated tan (game lit v4 as orange)                       # coat: paint shop / Workbench picker recolour this
+mat('paint_livery_fur_dark', (116, 92, 66), 0.0, 0.88)   # v4: tones closer to the coat (sheet: one even tan)
+mat('paint_livery_fur_mid', (138, 112, 82), 0.0, 0.86)
 mat('paint_livery_nose', (24, 24, 26), 0.2, 0.12, coat=1.0)
 mat('mech_nostril', (40, 38, 38), 0.0, 0.8)
-mat('paint_livery_tongue', (217, 77, 102), 0.0, 0.28, coat=0.6)
+mat('paint_livery_tongue', (196, 48, 58), 0.0, 0.28, coat=0.6)   # v4: red tongue as on the sheet
 mat('mech_mouth', (40, 18, 20), 0.0, 0.7)
 mat('wheel_well_satin', (42, 42, 43), 0.0, 0.75)
 mat('tmp_ws', (0, 0, 0)); mat('tmp_side', (0, 0, 0)); mat('tmp_priv', (0, 0, 0))
@@ -144,18 +144,23 @@ add('face_tongue_groove', tube([(0, y - 0.0, z + 0.024) for y, z in path[:5]], 0
 
 # ------------------------------------------------------------------ ears and tail
 EAR = []
+# v4 (2026-11-29, game reference sheet 10_mutt_cutts): long floppy ears hang flat down each side just behind the cab door,
+# from the roof edge to below the belt line (v3 hung short ears beside the windshield pillar)
+EY = 0.42
 for s in (1, -1):
-    path = [(s * 0.94, 1.50, 2.00), (s * 0.99, 1.49, 1.99), (s * 1.05, 1.44, 1.86), (s * 1.08, 1.37, 1.60), (s * 1.08, 1.32, 1.36), (s * 1.06, 1.30, 1.18), (s * 1.04, 1.31, 1.08)]
-    widths = [0.10, 0.12, 0.26, 0.34, 0.36, 0.30, 0.12]   # v3.1: root sunk into the roof edge (self-review VG04)
     rings = []
-    for (x, y, z), wv in zip(path, widths):
-        sec = LK.rrect(wv, 0.07, 0.03, 4)
-        rings.append(np.c_[np.full(len(sec), x) + sec[:, 1] * s * 0.8, y + sec[:, 0], np.full(len(sec), z)])
+    # v4.1 (release review: flat plaques): twice as thick and rounded, set closer in so the outer face stays where it was
+    for z, wv, off in ((2.06, 0.20, -0.03), (1.98, 0.38, 0.01), (1.80, 0.54, 0.055), (1.50, 0.62, 0.065), (1.20, 0.64, 0.065),
+                       (0.98, 0.56, 0.06), (0.84, 0.40, 0.055), (0.76, 0.18, 0.05)):
+        p_, n_ = BB.side(EY, min(z, 1.96), 1, off=off)
+        x = p_[0] + (0.04 * (z - 1.96) / 0.10 if z > 1.96 else 0.0)
+        sec = LK.rrect(wv, 0.14 if z < 2.0 else 0.07, 0.06 if z < 2.0 else 0.03, 4)
+        rings.append(np.c_[(np.full(len(sec), x) + sec[:, 1] * 0.8) * s, EY + sec[:, 0] - 0.04 * (1.96 - min(z, 1.96)), np.full(len(sec), z)])
     EAR.append(loft(rings, cap0=True, cap1=True))
-add('face_ears', merge(*EAR), 'paint_livery_fur_dark', body)
+add('face_ears', merge(*EAR), 'paint_livery_fur_mid', body)
 # release review 2026-11-29: the v3 tail rooted on the rear window glass; now it grows from the rear roof edge above the window
 tail_path = np.array([(0, YR + 0.07, 1.98), (0, YR - 0.07, 2.07), (0, YR - 0.17, 2.21), (0.02, YR - 0.21, 2.36), (0.05, YR - 0.17, 2.46)])
-add('face_tail', tube(tail_path, [0.09, 0.085, 0.07, 0.05, 0.025], 10), 'paint_livery_fur_mid', body)
+add('face_tail', tube(tail_path, [0.13, 0.13, 0.12, 0.10, 0.05], 10), 'paint_livery_fur_mid', body)   # v4: fuller tail (sheet)
 
 # ------------------------------------------------------------------ bumpers, plate, mirrors, wipers, under body
 for nm, y, rear in (('bumper_front', YF + 0.02, False), ('bumper_rear', YR - 0.02, True)):
@@ -192,8 +197,15 @@ UB = [sbox((s * 0.50, -0.05, 0.30), (0.08, 4.4, 0.10)) for s in (1, -1)] + [sbox
 add('underbody', merge(*UB), 'chassis_mech', body)
 
 # ------------------------------------------------------------------ the coat
-DMIN = 0.059 / math.sqrt(max(Q, 0.5))   # v3.1: denser coat (release review: bare paint between the locks)
+DMIN = 0.0635 / math.sqrt(max(Q, 0.5))   # v3.1: denser coat (release review: bare paint between the locks)
 FUR = {0: [], 1: [], 2: []}
+_lock = lock
+
+
+def lock(p, n, d, L, w, rng):
+    # v3.2 (release review 3: locks read as sharp shards with bare paint between): broader, flatter locks, shaded smooth
+    n = np.asarray(n, float); n = n / np.linalg.norm(n)
+    return _lock(np.asarray(p, float) - n * 0.18 * w, n, d, L, w * 1.35, rng)   # sunk so the broader lock stands no further off
 
 
 def tone():
@@ -210,11 +222,12 @@ def clear_side(y, z, L, s=1):
         if abs(y - hy) < 0.15 and lo < hz + 0.07 and z > hz - 0.09: return False
     for (a, b) in (WIN_CAB, WIN_REAR):
         if a - 0.06 < y < b + 0.06 and lo < 1.84 and z > 1.36: return False
-    if y > 1.56 and z > 1.32: return False                                       # windshield pillar / ear root
+    if y > 1.93 and z > 1.20: return False                                       # v4.1: only the windshield corner itself (the pillar gets fur)
+    if abs(y - (EY - 0.04)) < 0.36 and z > 0.72: return False                    # under the ear
     for ya in (S['FA'], S['RA']):
-        dy = abs(y - ya); r = 0.47 + 0.10
+        dy = abs(y - ya); r = 0.47 + 0.04   # v4.1: closer to the arch lips (release review: bald arches)
         if dy < r and lo < S['WR'] + 0.02 + math.sqrt(max(r * r - dy * dy, 0)): return False
-    return lo > 0.40
+    return lo > 0.36
 
 
 for s in (1, -1):
@@ -223,6 +236,7 @@ for s in (1, -1):
         L = 0.18 + 0.16 * RNG.random() ** 1.5
         g = BB.par(y)
         if z > g['zt'] - g['rt'] - 0.02: continue
+        while L > 0.07 and not clear_side(y, z, L, s): L *= 0.75     # v3.2: shorter locks by the arches and sills, not none
         if not clear_side(y, z, L, s): continue
         p, nn = BB.side(y, z, s)
         FUR[tone()].append(lock(p, nn, (RNG.uniform(-0.15, 0.15), RNG.uniform(-0.25, 0.1), -1.0), L, 0.07 + 0.035 * RNG.random(), RNG))
@@ -237,7 +251,7 @@ for x in np.linspace(-0.82, 0.82, 13):
     FUR[tone()].append(lock((x, 1.47, g['zt'] - 0.01), (0, 0.6, 0.8), (0, 0.55, -1.0), 0.16 + 0.06 * RNG.random(), 0.11, RNG))
 # roof edge: locks rooted on the turn-over, hanging down the sides so the coat runs unbroken from roof to sides
 for s in (1, -1):
-    for y in np.arange(-2.42, 1.50, DMIN * 0.9):
+    for y in np.arange(-2.42, 1.95, DMIN * 0.9):   # v4.1: on along the windshield pillars (release review: bald A-pillars)
         y += RNG.uniform(-0.02, 0.02); g = BB.par(y)
         p = np.array([s * (g['w'] - g['tum'] - g['rt'] * 0.3), y, g['zt'] - g['rt'] * 0.3]); nn = np.array([s * 0.7, 0, 0.7])
         FUR[tone()].append(lock(p, nn, (s * 0.25, RNG.uniform(-0.2, 0.1), -1.0), 0.13 + 0.06 * RNG.random(), 0.11, RNG))
@@ -282,21 +296,45 @@ for (x, z) in poisson(-0.92, 0.92, 0.56, 2.0, DMIN, RNG, tries=int(8000 * max(Q,
     FUR[tone()].append(lock(p, nn, (0, -0.1, -1.0), L, 0.09 + 0.03 * RNG.random(), RNG))
 # tufts on the ears and the tail
 for s in (1, -1):
-    for k in range(int(22 * max(Q, 0.5))):
-        # v3: root each tuft on the ear itself (v2 used a fixed plane, so a few tufts hung 1 cm off the ear)
-        EP = [(0.99, 1.50, 2.02, 0.10), (1.05, 1.44, 1.86, 0.26), (1.08, 1.37, 1.60, 0.34), (1.08, 1.32, 1.36, 0.36), (1.06, 1.30, 1.18, 0.30)]
-        t = 0.15 + 0.85 * RNG.random(); i = min(int(t * (len(EP) - 1)), len(EP) - 2); f = t * (len(EP) - 1) - i
-        ex, ey, ez, ew = [EP[i][c] * (1 - f) + EP[i + 1][c] * f for c in range(4)]
-        y = ey + RNG.uniform(-0.35, 0.35) * ew
-        FUR[1].append(lock((s * (ex + 0.020), y, ez), (s, 0, 0), (0, 0, -1), 0.12 + 0.06 * RNG.random(), 0.08, RNG))
-for k in range(int(26 * max(Q, 0.5))):
+    for k in range(int(70 * max(Q, 0.5))):
+        # v4: tufts rooted on the outer face of the long side ear (outer face = ear centre line + half its thickness)
+        z = 0.86 + 1.06 * RNG.random()
+        off = 0.03 + 0.065 * min(1.0, (1.96 - z) / 0.16)
+        p_, n_ = BB.side(EY, z, 1, off=off)
+        w = 0.56 if 0.95 < z < 1.85 else 0.32
+        y = EY - 0.04 * (1.96 - z) + RNG.uniform(-0.4, 0.4) * w
+        FUR[1].append(lock((s * (p_[0] + 0.028), y, z), (s, 0, 0), (0, RNG.uniform(-0.15, 0.15), -1), 0.12 + 0.07 * RNG.random(), 0.08, RNG))
+# v4.1: shaggy rim round each ear (release review: smooth bald ear edges), tufts lying in the ear's plane
+ERING = [(1.98, 0.38, 0.01), (1.80, 0.54, 0.055), (1.50, 0.62, 0.065), (1.20, 0.64, 0.065), (0.98, 0.56, 0.06), (0.84, 0.40, 0.055)]
+for s in (1, -1):
+    for z in np.arange(0.80, 1.98, 0.05):
+        wv = float(np.interp(z, [r[0] for r in ERING[::-1]], [r[1] for r in ERING[::-1]])); off = float(np.interp(z, [r[0] for r in ERING[::-1]], [r[2] for r in ERING[::-1]]))
+        p_, n_ = BB.side(EY, z, 1, off=off)
+        for e in (1, -1):
+            y = EY - 0.04 * (1.96 - z) + e * (wv / 2 - 0.03)
+            FUR[2].append(lock((s * p_[0], y, z + RNG.uniform(-0.02, 0.02)), (0, e, 0), (0, e * 0.35, -1.0), 0.10 + 0.05 * RNG.random(), 0.075, RNG))
+    for k in range(9):                                                    # ragged bottom edge
+        y = EY - 0.04 * (1.96 - 0.80) + (k / 8 - 0.5) * 0.36; p_, n_ = BB.side(EY, 0.80, 1, off=0.055)
+        FUR[2].append(lock((s * p_[0], y, 0.82), (0, 0, -1), (0, RNG.uniform(-0.2, 0.2), -1.0), 0.08 + 0.05 * RNG.random(), 0.075, RNG))
+# v4.1: windshield surround: locks on the pillar tops beside the glass (release review: bald windshield frame)
+for s in (1, -1):
+    for y in np.arange(1.50, 1.96, DMIN * 0.8):
+        g = BB.par(y)
+        for k in range(2):
+            x = s * (g['w'] - g['tum'] - g['rt'] - 0.01 - 0.035 * k)
+            p, nn = HT.on((x, y, 4.0), (0, 0, -1))
+            if p[2] > 3.0 or nn[2] < 0.2: continue
+            FUR[tone()].append(lock(p, nn, (s * 0.35, 0.3, -1.0), 0.11 + 0.05 * RNG.random(), 0.075, RNG))
+for k in range(int(48 * max(Q, 0.5))):
     t = RNG.random() * 0.95; i = t * (len(tail_path) - 1); i0 = int(i); f = i - i0
     c = tail_path[i0] * (1 - f) + tail_path[min(i0 + 1, len(tail_path) - 1)] * f
-    a = RNG.random() * 2 * math.pi; n_ = np.array([math.cos(a), 0.3 * math.sin(a), math.sin(a)])
-    FUR[2].append(lock(c + n_ * 0.05, n_, (0, -0.3, -1.0), 0.10 + 0.05 * RNG.random(), 0.07, RNG))
+    tdir = tail_path[min(i0 + 1, len(tail_path) - 1)] - tail_path[i0]; tdir = tdir / np.linalg.norm(tdir)
+    a = RNG.random() * 2 * math.pi; n_ = np.array([math.cos(a), math.sin(a), 0.3 * math.cos(2 * a)])
+    n_ = n_ - tdir * (n_ @ tdir); n_ = n_ / np.linalg.norm(n_)          # v4: square to the tail, so the tuft roots on its surface
+    FUR[2].append(lock(c + n_ * 0.8 * float(np.interp(i, range(5), [0.13, 0.13, 0.12, 0.10, 0.05])), n_, (0, -0.3, -1.0), 0.10 + 0.05 * RNG.random(), 0.07, RNG))
 for k, mname in ((0, 'paint_body'), (1, 'paint_livery_fur_dark'), (2, 'paint_livery_fur_mid')):
     if FUR[k]:
-        o = recalc(add('fur_' + ('coat', 'dark', 'mid')[k], merge(*FUR[k]), mname, body, sharp=50))
+        o = recalc(add('fur_' + ('coat', 'dark', 'mid')[k], merge(*FUR[k]), mname, body, sharp=None))
 NLOCK = sum(len(v) for v in FUR.values())
 
 # ------------------------------------------------------------------ wheels
