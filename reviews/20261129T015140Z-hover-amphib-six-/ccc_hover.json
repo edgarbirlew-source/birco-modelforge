@@ -1,0 +1,85 @@
+{
+ "id": "ccc_hover",
+ "title": "Hover Racer",
+ "at": "2026-11-29T01:52:45.197Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A clean, well-proportioned racing hovercraft with a segmented skirt, canopy and twin ducted fans that matches its brief well on the Workbench, but in-game the weapon fit, ride height and canopy let it down.",
+   "problems": [
+    {
+     "part": "Rear missile mount (mount_missiles_rear)",
+     "problem": "In ingame_front34 and ingame_side the missile and its olive mount block sit out beside the left fan duct instead of on the hump pad. The missile body crosses in front of and into the duct ring, and the bomb at the rear corner hangs off the transom edge. The empty looks misplaced or wrongly scaled fo",
+     "severity": "major"
+    },
+    {
+     "part": "Ride height / skirt",
+     "problem": "In-game the whole craft hovers well clear of the road, with the shadow clearly detached under the skirt in ingame_front34 and ingame_rear34. A hovercraft skirt should sit on or just above the surface, so it reads as floating rather than riding on a cushion.",
+     "severity": "major"
+    },
+    {
+     "part": "Canopy glass",
+     "problem": "In-game the canopy renders as an opaque, mirror-like grey dome. The seats, yoke and dash are invisible and the 'see-through glass' reads as solid chrome.",
+     "severity": "minor"
+    },
+    {
+     "part": "Paint colour and finish",
+     "problem": "In-game the hull renders as hot magenta-pink fading to purple at the transom, not the game purple seen on the Workbench. It also shows strong glossy highlights despite the stated near-matte game paint.",
+     "severity": "minor"
+    },
+    {
+     "part": "Gun / weapon blocks behind canopy",
+     "problem": "The yellow-green box and gun barrel above the hump and fan spine look like they sit loosely on top without a clear pad, and partly overlap the fan pylons.",
+     "severity": "minor"
+    },
+    {
+     "part": "Skirt shading",
+     "problem": "In close side views the skirt fingers read as soft, blobby lumps with patchy brown highlights rather than crisp finger segments.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model itself is clean and on-brief, with a good hull, rub rail, skirt and fans and no holes or floating parts on the Workbench renders. In the game, though, the rear missile mount puts the weapon beside and into the left fan duct, and the craft hovers visibly too high above the track. Fix the mount empties and the ride height, and ideally the opaque canopy and over-magenta glossy paint, before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "a twin-fan racing hovercraft with an enclosed cockpit and perimeter skirt",
+   "problems": [
+    {
+     "part": "canopy glass",
+     "problem": "An interior polygon (roll cage or seat frame) is clipping directly through the glass on the left/upper side of the bubble canopy, visible as an opaque dark geometric patch.",
+     "severity": "major"
+    },
+    {
+     "part": "front hull deck chamfer",
+     "problem": "Severe normal smoothing artifacts and faceted vertical striations appear in the specular highlight along the forward right and left curved perimeter edges.",
+     "severity": "minor"
+    },
+    {
+     "part": "side weapon mount clearance",
+     "problem": "The missile launcher mount sits flush against the deck and its rear fins closely crowd or intersect the ducted fan housing.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While the overall silhouette, ducted fans, and skirt read well in-game, the interior mesh clipping through the transparent canopy bubble must be resolved, and the normal shading along the front deck chamfer needs smoothing before release."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_hover_v2.jpg",
+  "ccc_hover_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

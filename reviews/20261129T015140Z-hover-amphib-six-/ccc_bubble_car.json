@@ -1,0 +1,95 @@
+{
+ "id": "ccc_bubble_car",
+ "title": "Bubble Hover Car",
+ "at": "2026-11-29T01:53:05.429Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A teal retro hover saucer with a bubble dome, red fin and twin thrusters that reads well as the intended space-age hover car in the Workbench renders, but the in-game build loses much of that and shows several visible defects.",
+   "problems": [
+    {
+     "part": "Glass bubble (in-game)",
+     "problem": "In-game the dome draws as solid opaque light blue, so the cream cabin, seats, dash and wheel are invisible. The bubble reads as a plain blob instead of a see-through canopy.",
+     "severity": "major"
+    },
+    {
+     "part": "Seat headrests / cabin vs. dome (in-game)",
+     "problem": "Small red shapes appear on the dome surface at the upper rear in the rear-3/4 and side shots. They look like seat headrests poking through the canopy shell.",
+     "severity": "major"
+    },
+    {
+     "part": "Headlamps (in-game front 3/4)",
+     "problem": "The front headlamp renders as a crumpled white, jagged patch on the hull edge, not a clean round lamp. It looks broken or z-fighting.",
+     "severity": "major"
+    },
+    {
+     "part": "Chrome nose bumper (in-game side and front 3/4)",
+     "problem": "The bumper sticks out past the nose as a bent hook or loop, with messy geometry at the stays. It does not sit as a tidy bumper on three stays.",
+     "severity": "major"
+    },
+    {
+     "part": "Equator crease / hull rim (in-game side)",
+     "problem": "The crease line reads as a broken, dashed and wavy line along the side, and the outline is ragged near the nose. It is not one crisp edge.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hover pads (in-game)",
+     "problem": "The pads render as plain chrome discs with no visible glow. The front-centre pad looks detached below the hull with a visible gap.",
+     "severity": "minor"
+    },
+    {
+     "part": "Weapon mounts (in-game)",
+     "problem": "The rear missile sits over and clips into the red fin. The front gun block appears behind or on top of the dome instead of at the nose, so mount_gun_front and mount_missiles_rear look misplaced.",
+     "severity": "major"
+    },
+    {
+     "part": "Paint (in-game)",
+     "problem": "The finish is a very bright, saturated cyan with strong specular highlights. That clashes with the requested near-matte paint and flattens the shape.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Workbench model is attractive and on-brief, but the in-game file has real defects. These are an opaque dome with headrests poking through it, a broken-looking headlamp and nose bumper, and weapon mounts that clip the fin or sit in the wrong place. Fix the canopy transparency or cabin clearance, the lamp and bumper geometry, and the mount empties before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A retro-futuristic 1950s/60s Jetsons-style flying saucer bubble car with hover pads, rear thrusters, and a swept dorsal fin.",
+   "problems": [
+    {
+     "part": "Canopy / Cockpit",
+     "problem": "In-game, the transparent bubble canopy material renders as an opaque milky blue dome rather than clear glass, and the red seat interior has severe sorting/clipping artifacts visibly poking through the canopy geometry.",
+     "severity": "major"
+    },
+    {
+     "part": "Right front headlight",
+     "problem": "In the in-game front-three-quarter render, the front right headlight appears collapsed or corrupted into a crumpled, faceted polygon cluster rather than a clean round lens.",
+     "severity": "major"
+    },
+    {
+     "part": "Front bumper",
+     "problem": "The front chrome nerf bar/bumper appears disjointed and awkwardly floating off the lower hull in the in-game view.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "While the workbench concept and turnaround look fantastic, the in-game export suffers from a broken canopy shader with interior sorting glitches and a severely mangled front-right headlight mesh that must be fixed before release."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_bubble_car_v2.jpg",
+  "ccc_bubble_car_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "id": "ccc_skyhopper",
+ "title": "Sky Hopper",
+ "at": "2026-11-29T01:52:22.889Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A blue cartoon flying sports coupe with four ducted lift fans on short pylons at the corners, matching the Sky Hopper brief well, with clean body panels, louvres, carbon splitter, sills and finned diffuser.",
+   "problems": [
+    {
+     "part": "canopy / cockpit",
+     "problem": "The smoked canopy is so dark that the seats, dash screens, yoke and roll hoop are almost invisible from every angle, so most of the detail-pass interior work doesn't show.",
+     "severity": "minor"
+    },
+    {
+     "part": "wheels / brakes",
+     "problem": "The yellow calipers and brake discs can't be seen in any view, and the black-on-black spokes read as a dark blob rather than ten distinct spokes.",
+     "severity": "minor"
+    },
+    {
+     "part": "tail lights",
+     "problem": "The tail lamps read as plain rectangular red blocks with a thin bar rather than the C-shaped light tubes described; the reverse bars aren't distinguishable.",
+     "severity": "minor"
+    },
+    {
+     "part": "front canards / side markers",
+     "problem": "The front canards and the amber/red side markers are very small or not visible at game viewing distance.",
+     "severity": "minor"
+    },
+    {
+     "part": "fan pylons",
+     "problem": "The pylons are short and thin under the large fan discs, so the fans look slightly perched rather than solidly mounted from the hero angle, although they do connect.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Sky Hopper v2 is solid: the fans are attached, the wheels sit properly in their arches, and the body is clean, with a clear increase in panel, louvre and intake detail. The main weaknesses are detail that doesn't read: the cockpit is hidden under a too-dark canopy, and the calipers, wheel spokes and C-shaped tail lights are lost. Lightening the canopy tint and brightening the calipers would make the detail pass pay off, but nothing blocks release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 10,
+   "looks_like": "A futuristic flying sports coupe featuring four ducted lift fans mounted on carbon pylons, a sleek canopy with visible interior, aerodynamic carbon aero trim, and clean sports car styling.",
+   "problems": [],
+   "summary": "Excellent work. The v2 update resolves all previous detail feedback with crisp panel lines, properly centered wheels, clean ducted fan mounts, clear cockpit details, and flawless surface shading across all views. The asset is fully ready for the game."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_skyhopper_v2.jpg",
+  "ccc_skyhopper_v2_views.jpg"
+ ]
+}
