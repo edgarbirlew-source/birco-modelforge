@@ -27,7 +27,7 @@ export async function handleSounds(req, res, url, { json, send, root }) {
   try {
     if (req.method === 'GET') {
       if (p === '/api/sounds') {
-        const lib = (await library(root)).map(s => ({ car: s.car, title: s.title, builtIn: true, dir: s.dir, idleRpm: s.idleRpm, approved: s.approved || null }));
+        const lib = (await library(root)).map(s => ({ car: s.car, title: s.title, builtIn: true, dir: s.dir, idleRpm: s.idleRpm, model: s.model || null, note: s.note || null, approved: s.approved || null }));
         let saved = []; try { const { readdir } = await import('node:fs/promises'); for (const d of await readdir(DIR)) { if (!CAR.test(d)) continue; const ix = await loadIndex(d), cur = ix.versions.find(v => v.n === ix.current);
           if (cur) saved.push({ car: d, title: cur.title, model: cur.model || null, current: ix.current, versions: ix.versions.map(summary) }); } } catch (e) { if (e.code !== 'ENOENT') throw e; }
         return json(res, 200, { saved, builtIn: lib });
