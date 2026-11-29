@@ -1585,6 +1585,24 @@
    "glb": "/models/data/gt3rs_v5.glb"
   },
   {
+   "id": "exo_gdf_supercar",
+   "title": "Supercar from the GDF sheet (work in progress) p1",
+   "note": "Hand-fitted to the GDF 02_supercar sheet (recon/exotics cars.py gdf_supercar). The front, glass and rear did not match the sheet.",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Taken out 2026-11-29: Edgar chose the real Huracan STO from his photos, and said models this rough must never be shown to him.",
+   "glb": "/models/data/exo_gdf_supercar_p1.glb"
+  },
+  {
+   "id": "exo_sto_c1",
+   "title": "Lamborghini Huracan STO (from Edgar's photos) c1",
+   "note": "Raw photo-to-3D body with face labels and kit wheels (recon/exotics/sto_photo). 3-API review: Claude 3, Gemini 2, OpenAI 4, all fix first (lumpy panels, ragged paint edges, patch lamps, shapeless rear).",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Taken out 2026-11-29 14:20Z: Edgar said it should never have been shown to him. The photo mesh is a shape reference only.",
+   "glb": "/models/data/exo_sto_c1.glb"
+  },
+  {
    "id": "cr2_brachiosaurus_v4",
    "title": "Brachiosaurus (realistic) (v4)",
    "note": "Realistic Brachiosaurus, replacing the cartoon Long-neck. 22 m long with the long upright neck, small head with the raised nose crest, deep chest, longer front legs than back legs, pillar feet and olive hide. Fixes from Edgar's 22:31 review: the floating tail piece is gone, the bare paint patches are refilled, and eyes are added. Edgar 23:26: eyes needed to be better, so they are now real glossy eyeballs (amber iris, black pupil, highlight) set in sockets with raised lids. Rigged with Idle, Walk, Run, Sit and Lay. v2 has a working mouth: the jaw opens on its own bone, with a dark red palate, tongue, throat, cheeks and small peg teeth at the front. New moves: Browse (neck stretches up into the treetops, bites, pulls and chews), Eat (head down, bites and chews) and Roar. The mouth stays shut at rest. Mouth v4 and nostrils (Edgar 2026-11-29 05:07Z \"no nostrils\"): two nostrils high on the head just in front of the eyes, set into hollows with raised rims; peg teeth, tongue, darker inside and skin at the corners.",
