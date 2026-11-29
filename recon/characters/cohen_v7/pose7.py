@@ -258,7 +258,7 @@ _AP,_FOLD,_LID=_smile_maps()
 # ---- face folds and shadows (Edgar 03:04Z, marked: under the eyes, long nasolabial folds, chin crease, cheek/jaw sides by the ears) ----
 # Each is a 3D polyline on the rest head; a soft dark groove along it, a faint highlight on its upper/outer lip, and a shallow indent
 # so the 3/4 view shows real relief. Static strength is gentle (he's a kid); smiles deepen the nasolabial and under-eye ones.
-FOLD_K=float(__import__('os').environ.get('FOLD_K','1'))
+FOLD_K=float(__import__('os').environ.get('FOLD_K','0.5'))
 def _pl(V,pts):
     d=np.full(len(V),9.0); tt=np.zeros(len(V)); L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(pts,axis=0),axis=1))]
     for i,(a,b) in enumerate(zip(pts[:-1],pts[1:])):
