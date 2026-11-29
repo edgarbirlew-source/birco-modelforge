@@ -14,6 +14,11 @@ def materials(gt):
     else:
         blib.std_mats((0.62, 0.02, 0.015), 0.35, 0.14, rim=(0.25, 0.25, 0.27), caliper=(0.75, 0.05, 0.04))
     blib.mat('carbon_charcoal', (0.035, 0.038, 0.045), 0.5, 0.3)
+    # 2026-11-29 release review: wheels read as black discs. Brighter, glossier rims (spokes catch light) and lifted tyres
+    rim = (0.72, 0.55, 0.26) if gt else (0.50, 0.51, 0.54)
+    for nm, rgb, met, ro in (('rim_metal', rim, 0.7, 0.28), ('rubber_tyre', (0.05, 0.05, 0.053), 0.0, 0.8)):
+        b = blib.MATS[nm].node_tree.nodes['Principled BSDF']
+        b.inputs['Base Color'].default_value = (*rgb, 1); b.inputs['Metallic'].default_value = met; b.inputs['Roughness'].default_value = ro
     # 2026-11-28 polish: no crushed blacks (>= 0.025 linear), see-through lamp lenses with a bowl behind them
     for nm, rgb in (('grille_mesh', (0.026, 0.026, 0.028)), ('trim_black_gloss', (0.026, 0.026, 0.028)), ('carbon_gloss', (0.028, 0.028, 0.031))):
         blib.MATS[nm].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*rgb, 1)
@@ -70,9 +75,15 @@ def build(B):
                 lathe(bm, [(0.0, cell * 0.52), (0.016, cell * 0.52), (0.016, cell * 0.36)], 6, 0, axis_pos=tuple(V(p[0] - 0.03, y, z)), axis='y', a0=math.pi / 6)
     r = pk['side_intake']
     for sx in (1, -1):
-        for t in np.linspace(0.18, 0.82, 4):
-            y = 0.62 + t * 0.19; p = C.surf((-0.4, sx * y, 0.37), (1, 0, 0), 2.0)
-            if p is not None: box(bm, V(p[0] - 0.03, sx * y, 0.365), (0.03, 0.005, 0.085), 0)
+        P = np.array(r['poly'])                     # fins follow the pocket outline, 1.5 cm inside its edge, all one height
+        ys = P[:, 0].min() + np.linspace(0.2, 0.8, 4) * (P[:, 0].max() - P[:, 0].min()); lo, hi = -9.0, 9.0
+        for y in ys:
+            zz = np.linspace(P[:, 1].min(), P[:, 1].max(), 80); zz = zz[poly2d(np.full(80, y), zz, P) < -0.015]
+            lo, hi = max(lo, zz.min()), min(hi, zz.max())
+        zc, hz = (lo + hi) / 2, (hi - lo) / 2
+        for y in (ys if hz > 0.04 else []):          # too short to read as fins: leave the pocket plain
+            p = C.surf((-0.4, sx * y, zc), (1, 0, 0), 2.0)
+            if p is not None: box(bm, V(p[0] - 0.03, sx * y, zc), (0.03, 0.005, hz), 0)
     obj('grille_insert', bm, ['trim_black_gloss'], sharp=40)
     # tail: three vertical bars a side in the black band (sequential-look lamps), diffuser fins, quad tips
     bm = bmesh.new()

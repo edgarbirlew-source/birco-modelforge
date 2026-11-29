@@ -17,8 +17,11 @@ pick = ([a[8:] for a in A if a.startswith('--views=')] or ['front34,side,rear34,
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=GLB)
 sc = bpy.context.scene
+# only materials on meshes that carry a 'Color' layer: a missing layer reads as black and turned every base colour off
+# (2026-11-29: red paint and bronze rims rendered as grey/black chrome in the look sheets the release reviewers saw)
+AO_MATS = {s_.material for o in sc.objects if o.type == 'MESH' and 'Color' in o.data.color_attributes for s_ in o.material_slots}
 for m in bpy.data.materials:          # multiply baked AO (vertex colour) into base colour
-    if not m.use_nodes: continue
+    if not m.use_nodes or m not in AO_MATS: continue
     nt = m.node_tree; b = nt.nodes.get('Principled BSDF')
     if not b: continue
     if b.inputs['Base Color'].is_linked: continue

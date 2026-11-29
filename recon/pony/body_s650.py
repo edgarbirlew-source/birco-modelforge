@@ -41,7 +41,7 @@ def keys(gt=False):
         dict(name='tail_band', at='tail', poly=[(-0.80, 0.752), (0.80, 0.752), (0.85, 0.80), (0.83, 0.884), (-0.83, 0.884), (-0.85, 0.80)], depth=0.035, r=0.008, k=0.005, mat='trim_black_gloss'),
         dict(name='diffuser', at='tail', poly=[(-0.50, 0.30), (0.50, 0.30), (0.54, 0.48), (-0.54, 0.48)], depth=0.12, r=0.015, k=0.008, mat='carbon_gloss'),
         dict(name='pipes', at='tail', poly=[(0.565, 0.325), (0.74, 0.325), (0.74, 0.44), (0.565, 0.44)], depth=0.09, r=0.02, k=0.008, mat='carbon_gloss'),
-        dict(name='side_intake', at='nose', poly=[(0.60, 0.262), (0.79, 0.292), (0.83, 0.47), (0.665, 0.45)], depth=0.08, r=0.012, k=0.006, mat='grille_mesh'),
+        dict(name='side_intake', at='nose', poly=[(0.585, 0.272), (0.745, 0.296), (0.775, 0.452), (0.645, 0.44)], depth=0.08, r=0.012, k=0.006, mat='grille_mesh'),
     ]
     LAMP = [(0.555 + 0.042 * k, 0.677 + 0.0062 * k) for k in range(9)]
     K['LAMP'] = LAMP
@@ -53,8 +53,7 @@ def keys(gt=False):
                       side=[[[1.82, 0.995], [2.28, 1.305], [3.0, 1.335], [3.6, 1.065]]])
     ZC, HW = K['ZC'], K['HW']
     K['paint_rules'] = []
-    if gt:   # dark carbon lower doors and sills
-        K['paint_rules'].append(('carbon_charcoal', lambda u, ay, z, nu, ny, nz: (np.abs(ny) > 0.3) & (u > 1.62) & (u < 3.3) & (z < ZC(u) - 0.10 + 0.03 * np.clip((u - 1.62) / 1.6, 0, 1))))
+    # 2026-11-29: GT lower doors are body colour (the face-classified carbon patch had a jaggy edge and read as a flat grey patch to the reviewers)
     K['late_rules'] = [
         ('trim_black_satin', lambda u, ay, z, nu, ny, nz: (u > 1.4) & (u < 1.52) & (z > 0.53) & (z < 0.79) & (ay > HW(u) - 0.07) & (np.abs(ny) < 0.9)),
     ]
