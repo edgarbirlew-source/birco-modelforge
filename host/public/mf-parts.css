@@ -2,6 +2,10 @@
 .mfp{--a:var(--accent,var(--mf-accent,#e8590c));--l:var(--line,var(--mf-line,#d3dae4));--c:var(--chip,var(--bg,#f4f6f9));--m:var(--mute,var(--muted,#566579));
   margin-top:10px;border:1px solid var(--l);border-radius:6px;padding:10px;display:grid;gap:8px;min-width:0}
 .mfp[hidden]{display:none!important}
+/* Edgar 2026-11-29 (Fold): the Workbench has no global border-box, so width:100% inputs grew by their padding and slid
+   under the Save look button. Every control in the panel sizes inside its box; buttons keep their words on one line. */
+.mfp,.mfp *,.mfp *::before,.mfp *::after{box-sizing:border-box}
+.mfp-savebar>button{white-space:nowrap;min-width:0}
 .mfp button,.mfp select,.mfp input[type=text],.mfp input[type=search]{font:inherit;font-size:14px;min-height:40px;border-radius:6px;border:1px solid var(--l);background:var(--c);color:inherit;padding:6px 11px;cursor:pointer}
 .mfp input[type=text],.mfp input[type=search]{cursor:text;width:100%;margin:0}
 .mfp button.on{background:var(--a);border-color:var(--a);color:#fff}

@@ -210,6 +210,7 @@ try {
     ok(!tabs2.some(t => /gt40/i.test(t.href + t.label)) && tabs2.length === 5 && !tabs2.some(t => t.href === '/animals/'), 'bottom bar: no GT40 tab and no Animals tab (Models, Workbench, Uploads, Sounds, Status)');
     { const sm = (await loadScript('public/mf-shell.js')).__mfShellModel; ok(sm.activeHref('/animals/') === '/models/', 'Animal library page counts as Models in the bar');
       const mp = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(mp.includes('id="animal-lib"') && mp.includes('href="/animals/"'), 'Models page links the Animal library (Animals tab removed)'); }
+    { const pc = (await import('node:fs')).readFileSync('public/mf-parts.css', 'utf8'); ok(/\.mfp \*[^{]*\{box-sizing:border-box\}/.test(pc), 'Parts and looks: inputs size inside their box, so Save look is never covered (Edgar 2026-11-29, Fold)'); }
     // model switcher (Edgar 2026-11-29): Previous / Next in the same category, search, on Models, Animals and Workbench
     { const sw = (await loadScript('public/mf-switcher.js')).mfSwitcher;
       const L = [{ v: 'a', title: 'Lion', group: 'Animals' }, { v: 'b', title: 'Tiger', group: 'Animals' }, { v: 'c', title: 'Zebra', group: 'Animals' }, { v: 'm', title: 'Boss 429 Mustang', group: 'Vehicles' }, { v: 'l', title: 'Italian V8 Berlinetta', group: 'Vehicles', sub: 'Lamborghini' }];
