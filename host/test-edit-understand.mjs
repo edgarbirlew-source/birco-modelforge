@@ -172,4 +172,35 @@ const SRC = glbOf([['cactus__lod0__plant', box(0)], ['cactus__lod1__plant', box(
   assert.equal(await understandEdit({ text: 'x', doc }), null, 'no keys: no call');
   console.log('ok picture reader: Claude, then Gemini, then OpenAI; pictures sent, keys only in headers and never logged');
 }
+
+// 8. the owner picks the reader (voice commands, 2026-11-29): only that one is asked, it is asked even when the word
+// reader could do it, and when it cannot answer nothing changes and the reason is shown
+{
+  const seen = [];
+  const srv = http.createServer(async (req, res) => { let b = ''; for await (const c of req) b += c; seen.push(req.url);
+    if (req.url.includes(':generateContent')) { res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ understood: 'Paint the cactus red', commands: ['paint cactus__lod0__plant red'], rebuild_needed: false, rebuild_brief: '' }) }] } }] })); }
+    res.writeHead(500); res.end('{}'); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r)); const base = `http://127.0.0.1:${srv.address().port}`;
+  Object.assign(process.env, { ANTHROPIC_API_KEY: 'a-key', ANTHROPIC_BASE_URL: base, GEMINI_API_KEY: 'gem-key', MF_GEMINI_BASE_URL: base, MF_OPENAI_BASE_URL: base }); delete process.env.OPENAI_API_KEY;
+  const { readersAvailable } = await import('./edit-understand.mjs');
+  assert.deepEqual(readersAvailable(), { claude: true, gemini: true, openai: false });
+  const doc = await readGLB(SRC), log = console.log; console.log = () => {};
+  let u, none, down;
+  try {
+    u = await understandEdit({ text: 'make it red', doc, ai: 'gemini' });
+    none = await understandEdit({ text: 'make it red', doc, ai: 'openai' });
+    down = await understandEdit({ text: 'make it red', doc, ai: 'claude' });
+  } finally { console.log = log; }
+  assert.equal(u.by, 'Gemini'); assert.ok(seen.every(x => x.includes(':generateContent')), 'Claude was not asked when Gemini was picked');
+  assert.equal(none.by, 'OpenAI'); assert.match(none.error, /not connected/);
+  assert.equal(down.by, 'Claude'); assert.match(down.error, /did not answer/);
+  // runEdit: picked reader asked although the word reader could do "add more detail" alone; its commands win on a tie
+  let asked = 0;
+  let r = await runEdit(SRC, 'add more detail', { ask: true, understand: async () => { asked++; return { by: 'Gemini', understood: 'More detail on the cactus', commands: ['add more detail to cactus__lod0__plant'], rebuild: null }; } });
+  assert.equal(asked, 1); assert.ok(r.changed); assert.equal(r.interpreted.by, 'Gemini'); assert.equal(r.interpreted.used, true);
+  r = await runEdit(SRC, 'add more detail', { ask: true, understand: async () => ({ by: 'OpenAI', error: 'OpenAI did not answer (429).', commands: [], understood: '', rebuild: null }) });
+  assert.equal(r.changed, false); assert.match(r.notDone[0].reason, /OpenAI did not answer/); assert.equal(r.interpreted.error, 'OpenAI did not answer (429).');
+  srv.close(); for (const k of ['ANTHROPIC_API_KEY', 'ANTHROPIC_BASE_URL', 'GEMINI_API_KEY', 'MF_GEMINI_BASE_URL', 'MF_OPENAI_BASE_URL']) delete process.env[k];
+  console.log('ok picked reader: only that one asked, always asked, a failed reader changes nothing and says why');
+}
 console.log('edit-understand tests passed');

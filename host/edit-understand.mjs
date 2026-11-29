@@ -33,7 +33,7 @@ const COMMANDS = [
   'keep <part>   (lock it so nothing else changes it)',
 ];
 
-const SYSTEM = 'You turn the owner\'s everyday words into edits for ModelForge, a 3D model editor for a racing game\'s cars and scenery. ' +
+const SYSTEM = 'You turn the owner\'s everyday words into edits for ModelForge, a 3D model editor for a racing game\'s cars, animals, characters and scenery. ' +
   'The editor only understands the commands listed below. Rewrite the whole request (including any parts the plain word reader already handled) as those commands, ' +
   'naming parts exactly as they appear in the part list. Work out which parts the owner means from their words, the part names and sizes, and what they circled. ' +
   'Plural words mean every matching part ("the cacti" = every cactus plant). ' +
@@ -93,14 +93,28 @@ async function askOpenAI(user, pictures) {
 }
 const ASK = { claude: askClaude, gemini: askGemini, openai: askOpenAI };
 
-/* Returns { understood, commands, rebuild: brief|null, by: 'Claude'|'Gemini'|'OpenAI' } or null when none is available. */
-export async function understandEdit({ text, doc, title, circled = [], notDone = [], pictures = [], pieces = [] }) {
+/* Which of the three readers have a key on this server (names only; never the keys). */
+export const READERS = { claude: 'Claude', gemini: 'Gemini', openai: 'OpenAI' };
+export function readersAvailable() { return Object.fromEntries(Object.keys(READERS).map(k => [k, !!process.env[KEYS[k]]])); }
+
+/* Returns { understood, commands, rebuild: brief|null, by: 'Claude'|'Gemini'|'OpenAI' } or null when none is available.
+   ai = 'claude' | 'gemini' | 'openai' (Edgar 2026-11-29: "utilize the three different apis ... in each one of them"):
+   only that reader is asked, and when it cannot answer the result says why ({ by, error }) instead of quietly using
+   another. ai = 'auto' (or missing): Claude first, then Gemini, then OpenAI, as before. */
+export async function understandEdit({ text, doc, title, circled = [], notDone = [], pictures = [], pieces = [], ai = 'auto' }) {
   const user = `Model: ${title || 'this model'}\nParts (name: width x height x length, triangles, material):\n${partList(doc)}\n` +
     (pieces.length ? `Stray pieces found on the model (X runs front to back, Y is up, Z is side to side):\n${pieces.slice(0, 20).map(p => '- ' + p).join('\n')}\n` : '') +
     (circled.length ? `The owner circled: ${circled.join(', ')}\n` : '') +
     (pictures.length ? `${pictures.length} screenshot${pictures.length > 1 ? 's' : ''} of the model ${pictures.length > 1 ? 'are' : 'is'} attached, with the owner's marks drawn on ${pictures.length > 1 ? 'them' : 'it'}.${pictures[0].note ? ' Their note: "' + pictures[0].note.slice(0, 400) + '"' : ''}\n` : '') +
     (notDone.length ? `The plain word reader could not do: ${notDone.map(d => `"${d.text}" (${d.reason})`).join('; ')}\n` : '') +
     `\nCommands the editor understands:\n${COMMANDS.map(s => '- ' + s).join('\n')}\n\nThe owner typed: "${text}"`;
+  if (READERS[ai]) {
+    if (!process.env[KEYS[ai]]) return { by: READERS[ai], error: `${READERS[ai]} is not connected to ModelForge (no ${KEYS[ai]} on the server).`, commands: [], understood: '', rebuild: null };
+    try { const u = await ASK[ai](user, pictures); if (u) return u; }
+    catch (e) { console.log(`mf-edit understand: ${ai} unavailable (${String(e?.status || e?.name || 'error').slice(0, 40)})`);
+      return { by: READERS[ai], error: `${READERS[ai]} did not answer (${String(e?.status || e?.name || 'error').slice(0, 40)}). Try again, or pick another reader.`, commands: [], understood: '', rebuild: null }; }
+    return { by: READERS[ai], error: `${READERS[ai]} gave no answer.`, commands: [], understood: '', rebuild: null };
+  }
   for (const name of ['claude', 'gemini', 'openai']) {
     if (!process.env[KEYS[name]]) continue;
     try { const u = await ASK[name](user, pictures); if (u) return u; }
