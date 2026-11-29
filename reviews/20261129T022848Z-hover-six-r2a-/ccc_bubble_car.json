@@ -1,0 +1,95 @@
+{
+ "id": "ccc_bubble_car",
+ "title": "Bubble Hover Car",
+ "at": "2026-11-29T02:30:00.101Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A retro teal flying-saucer hover car with a bubble canopy, red fin and twin thrusters; the Workbench model matches the brief well, but the in-game build loses the see-through bubble and several key details.",
+   "problems": [
+    {
+     "part": "Glass bubble canopy (in-game)",
+     "problem": "In all three in-game shots the bubble draws as an opaque, solid pale-blue dome. The cream cabin, red seats, wheel and dash cannot be seen, so the car's signature feature reads as a blank blob. The glass material or transparency is not surviving the --game export.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear missile mount (mount_missiles_rear)",
+     "problem": "The game's missile rack sits too far forward and high. In ingame_rear34 the missile and its rack cut into the bubble, and in ingame_side the rack overlaps the red fin. The empty needs moving back or up so the weapon clears the canopy and fin.",
+     "severity": "major"
+    },
+    {
+     "part": "Hover pads (in-game)",
+     "problem": "The four pads render as plain chrome pucks with no visible glow, unlike the glowing pads in the brief and the Workbench render. Their housings also read as separate discs hanging under the dark hull rather than built into it.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps (in-game)",
+     "problem": "In ingame_front34 the left headlamp shows as a blotchy white smudge on the rim rather than a clean round lamp.",
+     "severity": "minor"
+    },
+    {
+     "part": "Equator crease and outline (in-game)",
+     "problem": "The outline along the equator and canopy sill draws as broken, wobbly dashes in the side and rear views. This makes the rim look lumpy rather than one crisp crease.",
+     "severity": "minor"
+    },
+    {
+     "part": "Nose bumper (in-game)",
+     "problem": "The chrome bumper loop sticks out well ahead of and below the nose and reads as a detached hoop. Its three stays are not visible.",
+     "severity": "minor"
+    },
+    {
+     "part": "Tail light bar (in-game)",
+     "problem": "The wrap-round red tail light bar is not visible in the in-game rear three-quarter view.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Workbench model is clean and charming and matches the brief, but the in-game file is not ready. The bubble renders opaque, which hides the whole cabin, and the rear missile mount drives the weapon into the canopy and fin. Fix the glass transparency in the game export and move mount_missiles_rear, then check the pad glow, headlamps and tail lights."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A retro-futuristic flying saucer bubble car with mounted arcade weaponry.",
+   "problems": [
+    {
+     "part": "bubble canopy",
+     "problem": "In the game build, the bubble canopy material is completely opaque cyan instead of transparent glass, entirely hiding the cockpit interior, seats, steering wheel, and any seated character.",
+     "severity": "major"
+    },
+    {
+     "part": "mount_missiles_rear / missile launcher",
+     "problem": "The missile launcher mount position causes the missile rack geometry to clip directly through the rear surface of the canopy bubble.",
+     "severity": "major"
+    },
+    {
+     "part": "headlamps and nose perimeter",
+     "problem": "The in-game headlamps render with severe blown-out white shading and jagged dark outline artifacts breaking through the surrounding bodywork.",
+     "severity": "minor"
+    },
+    {
+     "part": "front bumper",
+     "problem": "The tubular nose bumper sits at an awkward downward angle and appears detached from the hull on the sides in the in-game view.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has great retro-space styling in the source renders, but the in-game export breaks the transparent canopy shader and places the rear missile mount where it clips straight into the bubble canopy."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_bubble_car_v2.jpg",
+  "ccc_bubble_car_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}

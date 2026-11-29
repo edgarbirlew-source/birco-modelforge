@@ -1,0 +1,80 @@
+{
+ "id": "ccc_triraider",
+ "title": "Tri-Raider",
+ "at": "2026-11-29T02:30:26.422Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A dark open-cockpit amphibious buggy with orange lift-fan ducts, a ducted pusher prop, a tube roll cage and big lugged tyres; it clearly reads as the Tri-Raider, but the in-game file does not match its own game-file spec, and the rear missile mount crowds the prop duct.",
+   "problems": [
+    {
+     "part": "mount_missiles_rear / pusher prop duct",
+     "problem": "In ingame_front34 and ingame_rear34 the game's missile, hung from the rear cage hoop, runs back beside the stern and its finned tail overlaps the lower left of the orange prop duct and pylon area. It appears to clip into the duct ring and sits right against the rudder vanes. The mount needs to move ",
+     "severity": "major"
+    },
+    {
+     "part": "Paint / material (game file)",
+     "problem": "The spec calls for charcoal near-matte paint, but in game the hull and mudguards render as glossy dark navy with strong mirror-like reflections. This does not match the intended satin or near-matte look.",
+     "severity": "major"
+    },
+    {
+     "part": "Mudguards, underside, lower nose, rear engine deck",
+     "problem": "The spec says these should be carbon-black in the game file. In all three in-game shots the mudguards are the same glossy blue as the hull, and the lower nose and underside show no carbon-black split either.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hull sides",
+     "problem": "With the stripe, seams and intakes removed in the game file, the hull side reads as a large flat featureless slab in ingame_side. The raked bow and chines barely show, so the body looks plain next to the detailed cage and wheels.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear lift fan",
+     "problem": "In game the rear deck fan is almost completely hidden under the missile and the green bomb. The front-and-rear lift-fan identity is lost from most angles.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The Workbench model is clean and well detailed, with no floating parts, and the wheels sit properly in the arches. The in-game file has two issues to fix before release: the rear missile mount crowds or clips into the pusher prop duct, and the paint is glossy navy rather than the specified charcoal near-matte, with no carbon-black mudguards or underside. Fix the mount clearance and the game-file materials, then re-check."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "an amphibious hover-assist attack buggy",
+   "problems": [
+    {
+     "part": "mudguards",
+     "problem": "Noticeable pinching and faceted specular shading highlights along the curved contours of the wheel arches in the in-game shader.",
+     "severity": "minor"
+    },
+    {
+     "part": "front bumper lights",
+     "problem": "Bumper spotlight lenses appear flat and dull compared to the clean workbench render.",
+     "severity": "minor"
+    },
+    {
+     "part": "lift fan recesses",
+     "problem": "The front deck fan well renders as a flat black fill without visible internal fan blades or hub depth.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Solid, functional asset that translates cleanly from workbench to game engine. Ground contact, wheel centering, and integration with the game's weapon attachment points are all well executed."
+  },
+  {
+   "by": "OpenAI",
+   "error": "HTTP 429: You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "pictures": [
+  "ccc_triraider_v2.jpg",
+  "ccc_triraider_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}
