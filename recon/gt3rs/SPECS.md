@@ -53,3 +53,7 @@ bumper ends and the ground; the profile was traced from it with the wheel centre
 - v2 (2026-11-29): cabin narrows toward the tail (`gh_inset` as (y, inset) pairs, the 911 teardrop), smoother glass-to-body blend
   (`gh_blend`), wider rear hips, taller front fenders, bigger rear window, cleaner lower intakes, full-span wing with slimmer
   end plates, one continuous light bar, 10-spoke wheels. v1 archived.
+- v2 review: Claude 4, Gemini 3, OpenAI 6, still "fix first" (engine lid read as a black hole, swan necks not visible, light bar chrome, flat deck).
+- v3 (2026-11-29): side windows run back to -1.16 m so the glass tapers along the roof slope, front lid 2-3 cm lower between
+  taller fenders, thicker swan-neck uprights (`post_r`), shallow louvred lid (`louvres.depth`), light bar with a black surround
+  (`lamps.bezel`) instead of chrome, bigger rear window. v2 archived.

@@ -1322,14 +1322,14 @@
    "id": "ccc_widebody",
    "title": "Widebody Pony",
    "date": "2026-11-28",
-   "glb": "data/ccc_widebody_mf10.glb",
-   "sha256": "bc45f0a1111b06581edfd3703583a0d8d26782991c8e7109d95fa455f56cb984",
-   "thumb": "img/ccc_widebody_mf10.jpg",
+   "glb": "data/ccc_widebody_mf11.glb",
+   "sha256": "c4c719b3f9b5552308fb89626e9d8a760341eb1f796b7f54b9418abeb89cef12",
+   "thumb": "img/ccc_widebody_mf11.jpg",
    "photos": [
-    "img/ccc_widebody_mf10.jpg",
-    "img/ccc_widebody_mf10_views.jpg"
+    "img/ccc_widebody_mf11.jpg",
+    "img/ccc_widebody_mf11_views.jpg"
    ],
-   "summary": "Cross Country Chaos Widebody Pony (game slot 72_widebody_pony): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Second pass (2026-11-28, after Edgar: \"edges aren't crisp, window trim needs to be better aligned\"): the skin is now cut exactly on the window outlines and the black window trim is built from that same edge, so it sits on the glass line all the way round; finer body build with tighter edge blends and gentler decimation, so the shoulder, hood and fender edges are crisper and the fender reflections run smooth. Pillar fix (same evening, Edgar's screenshots): the windshield, side and rear glass are separate windows again with painted A and C pillars between them, so the corners no longer show the cabin through them. Close-up pass (2026-11-29, Edgar's six circled spots): clean ducktail edge (roof and deck no longer overlap there), no fuel disc on the curved hip, unbroken door shut lines, softer nose-to-fender corner, louvre bay moved clear of the wheel arch with slats standing proud, wider C pillars so the side glass does not show from above. Release-review pass (2026-11-29, after the Claude and Gemini reviews): the lower front side intakes sit clear of the bumper corners (no more pinched corner where the intake met the fender flare), glossier silver rims and lifted tyres so the spokes read, and the review pictures now show the real red paint and wheel colours (the old look sheets had dropped every base colour). Second review pass and Edgar's circled screenshots (2026-11-29): side windows and A and C pillars come from one clean window outline (an earlier pillar rule had cut a step into the side glass and left a fat, bent A pillar); grille, intakes, lamp pockets, louvre bay and side vents are cut on exact outlines so their black edges are clean lines; the rear deck lip is one smooth piece that fades out before the corners (no black wedge, no rippled edge); the rear flares run all the way to the tail; the front splitter is one continuous blade that tapers flush into the bumper corners; deeper head lamps with tri-bar LED fangs and a bigger projector; a red light bar joins the two tail lamp clusters. Rear corners (late 2026-11-29): the roof sails no longer run past the rounded tail corners (that left a dark folded wedge), softer deck-to-tail edge, side window tops follow the roof line, darker glass. Not in the game yet: the game keeps its current file until Edgar approves.",
+   "summary": "Cross Country Chaos Widebody Pony (game slot 72_widebody_pony): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Second pass (2026-11-28, after Edgar: \"edges aren't crisp, window trim needs to be better aligned\"): the skin is now cut exactly on the window outlines and the black window trim is built from that same edge, so it sits on the glass line all the way round; finer body build with tighter edge blends and gentler decimation, so the shoulder, hood and fender edges are crisper and the fender reflections run smooth. Pillar fix (same evening, Edgar's screenshots): the windshield, side and rear glass are separate windows again with painted A and C pillars between them, so the corners no longer show the cabin through them. Close-up pass (2026-11-29, Edgar's six circled spots): clean ducktail edge (roof and deck no longer overlap there), no fuel disc on the curved hip, unbroken door shut lines, softer nose-to-fender corner, louvre bay moved clear of the wheel arch with slats standing proud, wider C pillars so the side glass does not show from above. Release-review pass (2026-11-29, after the Claude and Gemini reviews): the lower front side intakes sit clear of the bumper corners (no more pinched corner where the intake met the fender flare), glossier silver rims and lifted tyres so the spokes read, and the review pictures now show the real red paint and wheel colours (the old look sheets had dropped every base colour). Second review pass and Edgar's circled screenshots (2026-11-29): side windows and A and C pillars come from one clean window outline (an earlier pillar rule had cut a step into the side glass and left a fat, bent A pillar); grille, intakes, lamp pockets, louvre bay and side vents are cut on exact outlines so their black edges are clean lines; the rear deck lip is one smooth piece that fades out before the corners (no black wedge, no rippled edge); the rear flares run all the way to the tail; the front splitter is one continuous blade that tapers flush into the bumper corners; deeper head lamps with tri-bar LED fangs and a bigger projector; a red light bar joins the two tail lamp clusters. Rear corners (late 2026-11-29): the roof sails no longer run past the rounded tail corners (that left a dark folded wedge), softer deck-to-tail edge, side window tops follow the roof line, darker glass. Not in the game yet: the game keeps its current file until Edgar approves. mf11 (2026-11-29): matched against Edgar's reference sheet (red widebody; no Shelby names or badges): raised wing on swan necks, quad tips spaced apart, tail bowed in plan. Both: diffuser fins inside the bumper, no floating side markers, no full-width light bar, taller tail lamp bars, darker glass.",
    "source": "Sculpted-volume body engine recon/pony (signed field + marching cubes, from branch mf-pony/sculpted-body, MF-PONY1/2; docs/PONY_MF1.md), rebuilt with bash recon/pony/run.sh widebody; look reference Edgar's own photo (2026-11-21). No badges, no photo pixels.",
    "checks": [
     [
@@ -1373,14 +1373,14 @@
    "id": "ccc_trackgt",
    "title": "Track Pony GT",
    "date": "2026-11-28",
-   "glb": "data/ccc_trackgt_mf10.glb",
-   "sha256": "d5d0c5014d23ed455066f339207a390efc65ccfca7eb1ed84bf2d56c0675278d",
-   "thumb": "img/ccc_trackgt_mf10.jpg",
+   "glb": "data/ccc_trackgt_mf11.glb",
+   "sha256": "2dc6a9147a7b9ee69c744156757f5142a870ac740b63253a0de9420fb32f8b15",
+   "thumb": "img/ccc_trackgt_mf11.jpg",
    "photos": [
-    "img/ccc_trackgt_mf10.jpg",
-    "img/ccc_trackgt_mf10_views.jpg"
+    "img/ccc_trackgt_mf11.jpg",
+    "img/ccc_trackgt_mf11_views.jpg"
    ],
-   "summary": "Cross Country Chaos Track Pony GT (game slot 73_track_pony_gt): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Second pass (2026-11-28, after Edgar: \"edges aren't crisp, window trim needs to be better aligned\"): the skin is now cut exactly on the window outlines and the black window trim is built from that same edge, so it sits on the glass line all the way round; finer body build with tighter edge blends and gentler decimation, so the shoulder, hood and fender edges are crisper and the fender reflections run smooth. Pillar fix (same evening, Edgar's screenshots): the windshield, side and rear glass are separate windows again with painted A and C pillars between them, so the corners no longer show the cabin through them. Close-up pass (2026-11-29, Edgar's six circled spots): clean ducktail edge (roof and deck no longer overlap there), no fuel disc on the curved hip, unbroken door shut lines, softer nose-to-fender corner, louvre bay moved clear of the wheel arch with slats standing proud, wider C pillars so the side glass does not show from above. Release-review pass (2026-11-29, after the Claude and Gemini reviews): lower doors are body colour (the dark carbon patch had a stepped edge), brighter glossier bronze rims and lifted tyres so the spokes read, and the review pictures now show the real paint and wheel colours (the old look sheets had dropped every base colour, so the car looked grey with black wheels). Second review pass and Edgar's circled screenshots (2026-11-29): side windows and A and C pillars come from one clean window outline (an earlier pillar rule had cut a step into the side glass and left a fat, bent A pillar); grille, intakes, lamp pockets, louvre bay and side vents are cut on exact outlines so their black edges are clean lines; the rear deck lip is one smooth piece that fades out before the corners (no black wedge, no rippled edge); the rear flares run all the way to the tail; the front splitter is one continuous blade that tapers flush into the bumper corners; deeper head lamps with tri-bar LED fangs and a bigger projector; a red light bar joins the two tail lamp clusters. Rear corners (late 2026-11-29): the roof sails no longer run past the rounded tail corners (that left a dark folded wedge), softer deck-to-tail edge, side window tops follow the roof line, darker glass. Not in the game yet: the game keeps its current file until Edgar approves.",
+   "summary": "Cross Country Chaos Track Pony GT (game slot 73_track_pony_gt): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Second pass (2026-11-28, after Edgar: \"edges aren't crisp, window trim needs to be better aligned\"): the skin is now cut exactly on the window outlines and the black window trim is built from that same edge, so it sits on the glass line all the way round; finer body build with tighter edge blends and gentler decimation, so the shoulder, hood and fender edges are crisper and the fender reflections run smooth. Pillar fix (same evening, Edgar's screenshots): the windshield, side and rear glass are separate windows again with painted A and C pillars between them, so the corners no longer show the cabin through them. Close-up pass (2026-11-29, Edgar's six circled spots): clean ducktail edge (roof and deck no longer overlap there), no fuel disc on the curved hip, unbroken door shut lines, softer nose-to-fender corner, louvre bay moved clear of the wheel arch with slats standing proud, wider C pillars so the side glass does not show from above. Release-review pass (2026-11-29, after the Claude and Gemini reviews): lower doors are body colour (the dark carbon patch had a stepped edge), brighter glossier bronze rims and lifted tyres so the spokes read, and the review pictures now show the real paint and wheel colours (the old look sheets had dropped every base colour, so the car looked grey with black wheels). Second review pass and Edgar's circled screenshots (2026-11-29): side windows and A and C pillars come from one clean window outline (an earlier pillar rule had cut a step into the side glass and left a fat, bent A pillar); grille, intakes, lamp pockets, louvre bay and side vents are cut on exact outlines so their black edges are clean lines; the rear deck lip is one smooth piece that fades out before the corners (no black wedge, no rippled edge); the rear flares run all the way to the tail; the front splitter is one continuous blade that tapers flush into the bumper corners; deeper head lamps with tri-bar LED fangs and a bigger projector; a red light bar joins the two tail lamp clusters. Rear corners (late 2026-11-29): the roof sails no longer run past the rounded tail corners (that left a dark folded wedge), softer deck-to-tail edge, side window tops follow the roof line, darker glass. Not in the game yet: the game keeps its current file until Edgar approves. mf11 (2026-11-29): matched against Edgar's reference sheet (2025 Mustang GTD): horizontal fender vent blades, rear quarter slot, one big rectangular exhaust a side, mesh panel between the tail lamps, wing further forward and lower. Both: diffuser fins inside the bumper, no floating side markers, no full-width light bar, taller tail lamp bars, darker glass.",
    "source": "Sculpted-volume body engine recon/pony (signed field + marching cubes, from branch mf-pony/sculpted-body, MF-PONY1/2; docs/PONY_MF1.md), rebuilt with bash recon/pony/run.sh trackgt; look reference Edgar's own photo (2026-11-21). No badges, no photo pixels.",
    "checks": [
     [
@@ -4249,19 +4249,19 @@
    "category": "vehicles"
   },
   {
-   "id": "gt3rs_v2",
-   "title": "911 GT3 RS (992) v2",
+   "id": "gt3rs_v3",
+   "title": "911 GT3 RS (992) v3",
    "date": "2026-11-29",
-   "glb": "data/gt3rs_v2.glb",
-   "sha256": "e949eae06366017645e549db85ab9df5981d192fffbb68822c8785874b75ba5d",
-   "thumb": "img/gt3rs_v2_thumb.jpg",
+   "glb": "data/gt3rs_v3.glb",
+   "sha256": "41087ef1fa5727384a3173690928eacfd79a50705cd3c0c481ec8bb2580acce6",
+   "thumb": "img/gt3rs_v3_thumb.jpg",
    "photos": [
-    "img/gt3rs_v2_vs_photos.jpg",
-    "img/gt3rs_v2_before_after.jpg",
-    "img/gt3rs_v2_views.jpg",
-    "img/gt3rs_v2_side_outline.jpg"
+    "img/gt3rs_v3_vs_photos.jpg",
+    "img/gt3rs_v3_before_after.jpg",
+    "img/gt3rs_v3_views.jpg",
+    "img/gt3rs_v3_side_outline.jpg"
    ],
-   "summary": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. Shape from Edgar's two photo sheets (white car and black Manthey car); size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). 911 parts of its own: upright oval headlamps with four-point lights on raised front fenders, front lid set down between them with two radiator exit vents, slatted fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits behind every wheel, swan-neck rear wing with upper flap, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app. v2 answers the first 3-API release review (Claude 4, Gemini 3, OpenAI 6): the cabin narrows toward the tail like a 911 teardrop instead of a wide box, wider rear hips over the rear wheels, taller front fenders standing above the front lid, bigger rear window, cleaner lower front intakes, full-span wing with slimmer end plates, one continuous rear light bar, 10-spoke centre-lock wheels.",
+   "summary": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. Shape from Edgar's two photo sheets (white car and black Manthey car); size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). 911 parts of its own: upright oval headlamps with four-point lights on raised front fenders, front lid set down between them with two radiator exit vents, slatted fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits behind every wheel, swan-neck rear wing with upper flap, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app. v3, after two 3-API reviews (v1 and v2 both Claude 4, Gemini 3, OpenAI 6): cabin narrows toward the tail like a 911 teardrop, side windows taper back along the roof slope, wider rear hips, front lid set down between taller fenders, bigger rear window, swan-neck uprights you can see, louvred engine lid (no black hole), full-span wing, red full-width light bar, 10-spoke centre-lock wheels.",
    "source": "Procedural build recon/exotics/exotic_g1.py --car=gt3rs (data gt3rs() in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); profile traced from Edgar's white side photo (recon/gt3rs/photos/w_side.jpg); game copy --q=0.62 --qbody=0.7. No photo pixels, no textures. Geometry: ours. No logos or badges.",
    "checks": [
     [
@@ -4277,15 +4277,15 @@
      true
     ],
     [
-     "Game copy under 100k triangles (99,166)",
+     "Game copy under 100k triangles (99,206)",
      true
     ],
     [
-     "Owner look review on v2",
+     "Owner look review on v3",
      null
     ],
     [
-     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29); v1 scored 4/3/6, fix first",
+     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29); v1 and v2 scored 4/3/6, fix first",
      null
     ],
     [
@@ -4296,7 +4296,7 @@
    "kind": "vehicle",
    "category": "vehicles",
    "use": "viewer",
-   "game_glb": "data/gt3rs_v2_game.glb"
+   "game_glb": "data/gt3rs_v3_game.glb"
   }
  ],
  "categories": [
