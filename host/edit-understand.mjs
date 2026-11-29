@@ -10,6 +10,18 @@
    Claude first; if it is not set or fails, Gemini, then OpenAI (GEMINI_API_KEY, OPENAI_API_KEY). Each key is sent only
    in its own provider's request header. */
 import { client } from './builds.mjs';
+import { geminiModels } from './release-review.mjs';
+/* Gemini retires model names (2026-11-29: gemini-2.5-flash now answers 404). Try the configured one, and on a 404
+   use the newest pro/flash model the key can see; remember the pick until the server restarts. */
+let geminiPick = null;
+async function geminiCall(body, timeout) {
+  const key = process.env.GEMINI_API_KEY, base = (process.env.MF_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, '');
+  const call = m => fetch(`${base}/v1beta/models/${encodeURIComponent(m)}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(timeout), headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body) });
+  let r = await call(geminiPick || process.env.MF_GEMINI_MODEL || 'gemini-2.5-flash');
+  if (r.status === 404) for (const m of (await geminiModels(base, key).catch(() => [])).slice(0, 4)) { r = await call(m); if (r.status !== 404) { if (r.ok) geminiPick = m; break; } }
+  if (!r.ok) throw Object.assign(new Error('gemini'), { status: r.status });
+  const j = await r.json(); return (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+}
 import { bbox } from './edit-engine.mjs';
 
 const SCHEMA = { type: 'object', additionalProperties: false, required: ['understood', 'commands', 'rebuild_needed', 'rebuild_brief'], properties: {
@@ -74,12 +86,8 @@ async function askClaude(user, pictures) {
 }
 async function askGemini(user, pictures) {
   const key = process.env.GEMINI_API_KEY; if (!key) return null;
-  const base = (process.env.MF_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, ''), model = process.env.MF_GEMINI_MODEL || 'gemini-2.5-flash';
-  const r = await fetch(`${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(90_000), headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [...pictures.map(p => ({ inline_data: { mime_type: p.mime, data: p.data } })), { text: user + '\n\nAnswer with one JSON object with the keys understood, commands, rebuild_needed and rebuild_brief.' }] }],
-      generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }) });
-  if (!r.ok) throw Object.assign(new Error('gemini'), { status: r.status });
-  const j = await r.json(), t = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+  const t = await geminiCall({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [...pictures.map(p => ({ inline_data: { mime_type: p.mime, data: p.data } })), { text: user + '\n\nAnswer with one JSON object with the keys understood, commands, rebuild_needed and rebuild_brief.' }] }],
+    generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }, 90_000);
   return clean(jsonOf(t), 'Gemini');
 }
 async function askOpenAI(user, pictures) {
@@ -146,11 +154,7 @@ export async function checkEdit({ text, doc, title, by, done = [], notDone = [],
     if (ai === 'claude') { const c = await client().catch(() => null); if (!c) return null;
       const r = await c.beta.messages.create({ model: 'claude-opus-5-5', max_tokens: 1500, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default', output_config: { effort: 'low', format: { type: 'json_schema', schema: CHECK_SCHEMA } }, system: CHECK_SYSTEM, messages: [{ role: 'user', content: user }] });
       return out(JSON.parse(r.content.find(b => b.type === 'text').text)); }
-    if (ai === 'gemini') { const base = (process.env.MF_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, ''), model = process.env.MF_GEMINI_MODEL || 'gemini-2.5-flash';
-      const r = await fetch(`${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(60_000), headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: CHECK_SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: user + '\n\nAnswer with one JSON object with the keys agrees, note and commands.' }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }) });
-      if (!r.ok) throw Object.assign(new Error('gemini'), { status: r.status });
-      const j = await r.json(); return out(jsonOf((j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(''))); }
+    if (ai === 'gemini') return out(jsonOf(await geminiCall({ systemInstruction: { parts: [{ text: CHECK_SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: user + '\n\nAnswer with one JSON object with the keys agrees, note and commands.' }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }, 60_000)));
     const base = (process.env.MF_OPENAI_BASE_URL || 'https://api.openai.com').replace(/\/$/, ''), model = process.env.MF_OPENAI_MODEL || 'gpt-4.1';
     const r = await fetch(`${base}/v1/chat/completions`, { method: 'POST', signal: AbortSignal.timeout(60_000), headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + process.env.OPENAI_API_KEY },
       body: JSON.stringify({ model, temperature: 0.2, response_format: { type: 'json_schema', json_schema: { name: 'edit_check', strict: true, schema: CHECK_SCHEMA } }, messages: [{ role: 'system', content: CHECK_SYSTEM }, { role: 'user', content: user }] }) });
