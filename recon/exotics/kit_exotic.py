@@ -184,7 +184,7 @@ def x_rear():
         for s in (1, -1):
             c = [(s * p[0], p[1]) for p in L['q']]          # rays look forward from behind: swap the winding on +x
             if s > 0: c = [c[1], c[0], c[3], c[2]]
-            CUTTERS.append(quad_recess('lamp_tail_reflector', 'lamp_tail_bezel', c, REAR, d, L.get('depth', 0.032), fd, out,
+            CUTTERS.append(quad_recess('lamp_tail_reflector', L.get('bezel', 'lamp_tail_bezel'), c, REAR, d, L.get('depth', 0.032), fd, out,
                                        nu=L.get('nu', 16), nv=L.get('nv', 5), lipw=0.004))
             f = quad_map(c, REAR)
             out.setdefault('lamp_tail', []).append(masked_patch(f, np.linspace(0, 1, int(L.get('nu', 16) * Q) + 4),
@@ -233,7 +233,7 @@ def x_rear():
             lv.append(laid(cap_grid(y, y - LV.get('w', 0.035), LV['xin'], 3, int(10 * Q) + 4), 0.006, OUT_UP, 0.008))
         out['engine_louvres'] = [merge(*lv)]
         CUTTERS.append(recess('engine_vent', None, lambda a, b: (a, b, 3.0), np.linspace(-LV['hx'], LV['hx'], int(16 * Q) + 6),
-                              np.linspace(LV['y0'] + 0.04, LV['y1'] - 0.04, int(14 * Q) + 6), (0, 0, -1), 0.05, np.array([0, 0, 1.0]), out, min_dot=0.3))
+                              np.linspace(LV['y0'] + 0.04, LV['y1'] - 0.04, int(14 * Q) + 6), (0, 0, -1), LV.get('depth', 0.05), np.array([0, 0, 1.0]), out, min_dot=0.3))
     for V in R_.get('deck_vents', []):
         for s in ((1, -1) if V.get('mirror', True) else (1,)):
             c = mq(V['q'], s)
@@ -281,7 +281,7 @@ def x_wing():
             for k_ in range(len(path) - 1):
                 a_, b_ = np.asarray(path[k_], float), np.asarray(path[k_ + 1], float)
                 c_ = (a_ + b_) / 2; L_ = float(np.linalg.norm(b_ - a_))
-                parts.append(tube(np.array([a_, b_]), 0.021, 8))
+                parts.append(tube(np.array([a_, b_]), W_.get('post_r', 0.021), 8))
         else:
             parts.append(rbox((s * span / 2, yw, zt - 0.03), (0.012, chord + 0.06, 0.16), 0.004, 2))
             p, n = hit((s * W_.get('post_x', 0.42), yw + 0.10, 3.0), (0, 0, -1))
