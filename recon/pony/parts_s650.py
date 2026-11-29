@@ -55,13 +55,13 @@ def build(B):
         path = []
         for y, z in B.K['LAMP']:
             p = C.surf((-0.4, sx * y, z), (1, 0, 0), 2.0)
-            if p is not None: path.append(V(p[0] - 0.022, sx * y, z + 0.012))
+            if p is not None: path.append(V(p[0] - 0.022, sx * y, z - 0.004))
         if sx < 0: path = path[::-1]
-        sweep(bm, path, [(-0.008, -0.006), (0.008, -0.006), (0.008, 0.006), (-0.008, 0.006)], 1)
-        for k in (1, 3, 5):
-            y, z = B.K['LAMP'][k]; p = C.surf((-0.4, sx * y, z), (1, 0, 0), 2.0)
-            if p is not None: box(bm, V(p[0] - 0.024, sx * y, z - 0.024), (0.006, 0.007, 0.024), 1)   # tri-bar fangs down to the housing floor
-        y, z = B.K['LAMP'][7]; p = C.surf((-0.4, sx * y, z), (1, 0, 0), 2.0)
+        for seg in (path[0:3], path[3:6], path[6:9]):  # mf12 (sheets): the DRL is three bars along the top edge, no fangs
+            if len(seg) > 1:
+                d = (seg[-1] - seg[0]).normalized() * 0.006
+                sweep(bm, [seg[0] + d] + seg[1:-1] + [seg[-1] - d], [(-0.009, -0.007), (0.009, -0.007), (0.009, 0.007), (-0.009, 0.007)], 1)
+        y, z = B.K['LAMP'][6]; p = C.surf((-0.4, sx * y, z - 0.03), (1, 0, 0), 2.0); z = z - 0.012
         if p is not None:
             lathe(bm, [(0.0, 0.0), (0.0, 0.028), (-0.012, 0.027), (-0.016, 0.0)], 20, 0, axis_pos=tuple(V(p[0] - 0.016, sx * y, z - 0.022)), axis='y')
             # behind the clear lens: a polished bowl and a dark projector ball (polish 2026-11-28)
@@ -93,18 +93,20 @@ def build(B):
     obj('grille_insert', bm, ['trim_black_gloss'], sharp=40)
     # tail: three vertical bars a side in the black band (sequential-look lamps), diffuser fins, quad tips
     bm = bmesh.new()
-    for sx in (1, -1):
-        for yc in (0.62, 0.69, 0.76):
+    from mathutils import Matrix
+    for sx in (1, -1):              # mf12 (GTD and red sheets): three wide bars a side, tops leaning outward, filling the band height
+        R = Matrix.Rotation(sx * 0.21, 3, 'Y')
+        for yc in (0.585, 0.672, 0.759):
             q = C.tail_pt(sx * yc, 0.818, 0.008)
-            if q: box(bm, q, (0.02, 0.012, 0.058), 0)          # mf11: taller bars, both sheets fill the band height
+            if q: box(bm, q, (0.026, 0.012, 0.056), 0, rot=R)
             r_ = C.tail_pt(sx * yc, 0.818, 0.001)                     # polished bowl behind the see-through red lens
-            if r_: box(bm, r_, (0.008, 0.010, 0.052), 1)
+            if r_: box(bm, r_, (0.03, 0.010, 0.06), 1, rot=R)
     # mf11: no light bar across the band; neither reference sheet (GTD, red widebody) has one
     obj('light_tail', bm, ['lens_red', 'lamp_reflector'])
     bm = bmesh.new()
     for yy in np.linspace(-0.36, 0.36, 5):         # mf11 review: fins hung below the bumper; now inside the diffuser pocket
-        q = C.tail_pt(yy, 0.40, 0.045)
-        if q: box(bm, q, (0.005, 0.05, 0.06), 0)
+        q = C.tail_pt(yy, 0.41, 0.03)                  # mf12: shallower and higher, the lower rear corners poked out of the tucked bumper
+        if q: box(bm, q, (0.005, 0.035, 0.05), 0)
     obj('diffuser_fins', bm, ['carbon_gloss'])
     bm = bmesh.new()
     if gt:      # mf11 (GTD reference sheet): one big rectangular tip a side in the pipe pocket

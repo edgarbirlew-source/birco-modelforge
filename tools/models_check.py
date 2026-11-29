@@ -104,9 +104,29 @@ def main():
             continue
         b, j = gltf(os.path.join(LIB, m['glb']))
         have = {(x.get('extras') or {}).get('mf_layer') for x in j.get('nodes', [])}
+        bones = {j['nodes'][i].get('name') for s in j.get('skins', []) for i in s['joints']}
+        # Edgar 2026-11-29: a closet lists every hairstyle, top, bottom and shoe as its own GLB on the avatar's rig
+        if m.get('closet'):
+            cp = os.path.join(LIB, m['closet'])
+            if not os.path.isfile(cp): fails.append(f"{m['id']}: closet {m['closet']} missing"); continue
+            items = json.load(open(cp)).get('items', [])
+            for L in {it.get('layer') for it in items}:
+                if L not in m['layers']: fails.append(f"{m['id']}: closet layer {L} is not listed in layers")
+            for L in m['layers']:
+                if L not in have and not any(it.get('layer') == L and it.get('default') for it in items):
+                    fails.append(f"{m['id']}: layer {L} has no default closet item")
+            for it in items:
+                ip = os.path.join(os.path.dirname(cp), it.get('file', ''))
+                if not os.path.isfile(ip): fails.append(f"{m['id']}: closet item {it.get('file')} missing"); continue
+                _, w = gltf(ip)
+                ex = [(x.get('extras') or {}) for x in w.get('nodes', []) if (x.get('extras') or {}).get('mf_option')]
+                if not any(e.get('mf_layer') == it.get('layer') and e.get('mf_option') == it.get('id') for e in ex):
+                    fails.append(f"{m['id']}: closet item {it.get('file')} has no node tagged {it.get('layer')}/{it.get('id')}")
+                wb = {w['nodes'][i].get('name') for s in w.get('skins', []) for i in s['joints']} - {'neutral_bone'}
+                if wb - bones: fails.append(f"{m['id']}: closet item {it.get('id')} uses bones the avatar lacks: {sorted(wb - bones)[:5]}")
+            have |= {it.get('layer') for it in items}
         for L in m['layers']:
             if L not in have: fails.append(f"{m['id']}: layer {L} has no node with mf_layer")
-        bones = {j['nodes'][i].get('name') for s in j.get('skins', []) for i in s['joints']}
         if m.get('wardrobe'):
             wp = os.path.join(LIB, m['wardrobe'])
             if not os.path.isfile(wp): fails.append(f"{m['id']}: wardrobe {m['wardrobe']} missing"); continue

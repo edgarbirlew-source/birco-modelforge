@@ -124,6 +124,10 @@ test('layered people: the outfit (layer choices + colours) saves, survives a par
   r = await call('POST', '/api/appearance', { source: 'library', modelId: id, sourceSha256: sha256, look: { parts: { [`n${body}.p0`]: { color: '#c08a70' } } } });
   assert.equal(r.code, 201);
   r = await call('GET', `/api/appearance?source=library&modelId=${id}`); assert.equal(r.out.look.outfit.layers.hair, 'beanie', 'a part-look save keeps the outfit');
+  // the base GLB holds the body and hands; hair, tops, bottoms and shoes are separate closet items
   const layers = new Set(j.nodes.map(n => n.extras?.mf_layer).filter(Boolean));
+  const closet = JSON.parse(await readFile(join(ROOT, 'models/closet/cohen_layers_v1.closet.json'), 'utf8'));
+  for (const it of closet.items) layers.add(it.layer);
   for (const L of ['body', 'hands', 'hair', 'top', 'bottoms', 'shoes']) assert.ok(layers.has(L), L);
+  for (const L of ['hair', 'top', 'bottoms', 'shoes']) assert.equal(closet.items.filter(it => it.layer === L && it.default).length, 1, `one default ${L}`);
 });
