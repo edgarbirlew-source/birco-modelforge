@@ -97,6 +97,27 @@ def x_front():
         if hb: bars += slats(fc, d, hb, 0.045, r=0.006, horiz=True, lo=0.2, hi=0.8)
         bars += slats(fc, d, vb, 0.045, r=0.004)
         if bars: out.setdefault('grille_bars', []).append(merge(*bars))
+    for HO in F_.get('head_ovals', []):                  # 911-style upright oval headlamps on the fender noses, four-point light inside
+        for s in (1, -1):
+            cx, cz, rx, rz = s * HO['x'], HO['z'], HO['rx'], HO['rz']
+            def fo(u, v, cx=cx, cz=cz, rx=rx, rz=rz):
+                du, dv = (u - cx) / rx, (v - cz) / rz; k_ = math.hypot(du, dv)
+                if k_ > 1: u, v = cx + (u - cx) / k_, cz + (v - cz) / k_
+                return (u, 6.0, v)
+            us = np.linspace(cx - rx, cx + rx, int(12 * Q) + 7); vs = np.linspace(cz - rz, cz + rz, int(10 * Q) + 7)
+            if s < 0: us = us[::-1]
+            CUTTERS.append(recess('lamp_head_pocket', 'lamp_head_bezel', fo, us, vs, d, 0.05, fd, out, min_dot=0.05, shape='oval', lip=0.0045))
+            p, n = hit((cx, 6.0, cz), d)
+            if p is None: continue
+            kit_at(LK.round_lamp(rx * 0.92, depth=0.05, q=Q), p, n, out, sink=0.024,
+                   rename={'lamp_drive_housing': 'lamp_head_bucket', 'lamp_drive_rim': 'lamp_head_bezel', 'lamp_drive_reflector': 'lamp_head_reflector',
+                           'lamp_drive_bulb': 'lamp_head_bulb', 'lamp_drive': 'lamp_head'})
+            e1 = np.array([1.0, 0, 0]) - n * n[0]; e1 /= np.linalg.norm(e1); e2 = np.cross(n, e1)
+            r0 = HO.get('drl', 0.05)
+            for a in (0.25, 0.75, 1.25, 1.75):
+                t = np.cos(a * math.pi) * e1 + np.sin(a * math.pi) * e2
+                c0 = p - n * 0.014 + t * r0 * 0.55; c1 = p - n * 0.014 + t * r0
+                out.setdefault('lamp_head_bulb', []).append(tube(np.array([c0, c1]), 0.0055, 6))
     for (x, z, R) in F_.get('round_lamps', []):          # small round lamps (fog / park) in their own pockets
         for s in (1, -1): lamp_pocket(s * x, z, R, False, 'turn', out, lens_name='lamp_turn')
     for V in F_.get('hood_vents', []):
@@ -172,12 +193,16 @@ def x_rear():
                 strip_on(f, st, d, -0.016, 0.006, out, 'lamp_tail_bulb')
     for (x, z, R) in R_.get('round_lamps', []):
         for s in (1, -1): lamp_pocket(s * x, z, R, True, 'tail', out, lens_name='lamp_tail')
-    G_ = R_.get('grille')
-    if G_:
-        cg = [tuple(p) for p in G_['q']]
-        CUTTERS.append(quad_recess('tail_grille', 'tail_grille_surround', cg, REAR, d, G_.get('depth', 0.10), fd, out, nu=30, nv=10, lipw=0.006))
-        fg = quad_map(cg, REAR)
-        out.setdefault('tail_grille_bars', []).append(merge(*slats(fg, d, G_.get('bars', 7), 0.07, r=0.004, horiz=True, lo=0.1, hi=0.9)))
+    for G_ in ([R_['grille']] if R_.get('grille') else []) + R_.get('corner_vents', []):
+        for s in ((1, -1) if G_.get('mirror') else (1,)):
+            cg = [(s * p[0], p[1]) for p in G_['q']]
+            if s < 0: cg = [cg[1], cg[0], cg[3], cg[2]]
+            CUTTERS.append(quad_recess('tail_grille', 'tail_grille_surround', cg, REAR, d, G_.get('depth', 0.10), fd, out, nu=30, nv=10, lipw=0.006))
+            fg = quad_map(cg, REAR)
+            if G_.get('bars', 7):
+                out.setdefault('tail_grille_bars', []).append(merge(*slats(fg, d, G_.get('bars', 7), 0.07, r=0.004, horiz=True, lo=0.1, hi=0.9)))
+            if G_.get('vbars'):
+                out.setdefault('tail_grille_bars', []).append(merge(*slats(fg, d, G_['vbars'], 0.07, r=0.004, horiz=False, lo=0.08, hi=0.92)))
     ex = []; yT = S['tail']
     for E in R_.get('exhausts', []):
         x, z, r = E['x'], E['z'], E['r']
@@ -194,11 +219,12 @@ def x_rear():
     if ex: out['exhaust'] = [merge(*ex)]
     D_ = R_.get('diffuser')
     if D_:
-        Dw = D_['w'] * 0.82                                # a modest diffuser: inside the tail, short fins (Edgar: too big)
+        Dw = D_['w'] * (1.0 if D_.get('big') else 0.82)   # a modest diffuser unless the car has a race one (STO)
+        fh = D_.get('fin_h', 0.07); fl = D_.get('fin_l', 0.22)
         fins = [rbox((0, yT + 0.24, D_.get('z', 0.13)), (Dw, 0.30, 0.014), 0.005, 2)]          # tucked under the tail, nothing behind it
         for x in np.linspace(-Dw / 2 + 0.12, Dw / 2 - 0.12, D_.get('fins', 6)):
             if abs(x) < D_.get('gap', 0.25): continue
-            fins.append(rbox((x, yT + 0.22, D_.get('z', 0.13) + 0.035), (0.010, 0.22, 0.07), 0.003, 2))
+            fins.append(rbox((x, yT + 0.24 - fl / 2 + 0.11, D_.get('z', 0.13) + fh / 2), (0.010, fl, fh), 0.003, 2))
         out['diffuser'] = [merge(*fins)]
     LV = R_.get('louvres')
     if LV:
@@ -231,12 +257,31 @@ def x_wing():
     rings = [np.c_[np.full(len(prof), x), yw + prof[:, 0], zt + prof[:, 1]] for x in np.linspace(-span / 2, span / 2, 8)]
     parts.append(loft(rings, cap0=True, cap1=True))
     kind = W_.get('kind', 'posts')
+    if kind == 'swan':               # upper flap element (the drag-reduction flap) over the trailing edge
+        fc = chord * 0.45; pr2 = np.c_[fc / 2 * np.cos(a), th * 0.8 / 2 * np.sin(a) * (1 + 0.6 * np.cos(a))]
+        a2 = aoa + 0.35
+        pr2 = pr2 @ np.array([[math.cos(a2), -math.sin(a2)], [math.sin(a2), math.cos(a2)]]).T
+        y2, z2 = yw - chord * 0.55, zt + 0.045
+        rings2 = [np.c_[np.full(len(pr2), x), y2 + pr2[:, 0], z2 + pr2[:, 1]] for x in np.linspace(-span / 2 + 0.01, span / 2 - 0.01, 8)]
+        parts.append(loft(rings2, cap0=True, cap1=True))
     for s in (1, -1):
         if kind == 'plates':            # F40 style: tall end plates that run down into the rear fenders
             p, n = hit((s * (span / 2 - 0.01), yw, 3.0), (0, 0, -1))
             zb = p[2] - 0.02 if p is not None else zt - 0.2
             h = zt + 0.04 - zb
             parts.append(rbox((s * span / 2, yw - 0.01, zb + h / 2), (0.016, chord + 0.08, h), 0.005, 2))
+        elif kind == 'swan':            # 911 GT3 RS style: swan-neck uprights rise from the deck and hang the wing from its top
+            parts.append(rbox((s * span / 2, yw - 0.02, zt - 0.06), (0.012, chord + 0.14, 0.20), 0.004, 2))       # tall end plates
+            px = s * W_.get('post_x', 0.30)
+            p, n = hit((px, yw + 0.30, 3.0), (0, 0, -1))
+            if p is None: continue
+            top = zt + 0.07
+            path = [p - [0, 0, 0.01], p + [0, -0.02, 0.10], (px, yw + 0.20, top - 0.06), (px, yw + 0.08, top), (px, yw - 0.02, top - 0.01),
+                    (px, yw - 0.06, zt + th * 0.3)]
+            for k_ in range(len(path) - 1):
+                a_, b_ = np.asarray(path[k_], float), np.asarray(path[k_ + 1], float)
+                c_ = (a_ + b_) / 2; L_ = float(np.linalg.norm(b_ - a_))
+                parts.append(tube(np.array([a_, b_]), 0.021, 8))
         else:
             parts.append(rbox((s * span / 2, yw, zt - 0.03), (0.012, chord + 0.06, 0.16), 0.004, 2))
             p, n = hit((s * W_.get('post_x', 0.42), yw + 0.10, 3.0), (0, 0, -1))
@@ -446,3 +491,49 @@ def rbox_path(path, w):
     for k in range(len(path)):
         L.append([path[k] + [-w / 2, 0, 0], path[k] + [w / 2, 0, 0], path[k] + [w / 2, 0, -0.012], path[k] + [-w / 2, 0, -0.012]])
     return loft([np.array(r) for r in L], cap0=True, cap1=True)
+
+
+def _rr_ring(xc, zb, w, h, r, n=6):
+    """closed rounded-rectangle section in the x-z plane: bottom edge at zb (sunk into the skin), top at zb + h"""
+    r = max(1e-4, min(r, w / 2 - 1e-4, h / 2 - 1e-4)); pts = []
+    for cx, cz, a0 in ((xc + w / 2 - r, zb + h - r, 0.0), (xc - w / 2 + r, zb + h - r, 90.0),
+                       (xc - w / 2 + r, zb + r, 180.0), (xc + w / 2 - r, zb + r, 270.0)):
+        for a in np.linspace(math.radians(a0), math.radians(a0 + 90), n):
+            pts.append((cx + r * math.cos(a), cz + r * math.sin(a)))
+    return pts
+
+
+def x_roof_scoop():
+    """Huracan STO roof scoop: a raised body-colour snorkel on the roof centre, mouth facing forward, tapering back into the fin"""
+    RS = S.get('roof_scoop')
+    if not RS: return None, None
+    y0, y1, w, h = RS['y0'], RS['y1'], RS['w'], RS['h']
+    rings = []; nn = int(16 * Q) + 8
+    for t in np.linspace(0, 1, nn):
+        y = y0 + (y1 - y0) * t
+        p, _ = hit((0.0, y, 3.0), (0, 0, -1)); zs = p[2] if p is not None else 1.1
+        hh = h * (1.0 - 0.55 * t ** 1.6)                    # tall at the mouth, eases down toward the fin
+        ww = w * (1.0 - 0.75 * t ** 1.3)
+        rings.append([(x, y, z) for x, z in _rr_ring(0.0, zs - 0.03, ww, hh + 0.03, 0.035 * (1 - 0.6 * t))])
+    shell = loft(rings, cap0=False, cap1=True)
+    # the mouth: a dark recessed opening inside the front edge
+    p, _ = hit((0.0, y0, 3.0), (0, 0, -1)); zs = p[2] if p is not None else 1.1
+    m_ring = [(x, y0 - 0.002, z) for x, z in _rr_ring(0.0, zs + 0.006, w - 0.03, h - 0.018, 0.025)]
+    back = [(x, y0 - 0.08, z) for x, y_, z in m_ring]
+    mouth = loft([m_ring, back], cap0=False, cap1=True)
+    return shell, mouth
+
+
+def x_fin():
+    """the STO shark fin: a thin body-colour blade along the engine cover centre, from the roof scoop back to the wing"""
+    FN = S.get('fin')
+    if not FN: return None
+    y0, y1, h, t = FN['y0'], FN['y1'], FN['h'], FN['t']
+    RS = S.get('roof_scoop'); h0 = RS['h'] * 0.45 if RS else h
+    rings = []
+    for k in np.linspace(0, 1, int(20 * Q) + 10):
+        y = y0 + (y1 - y0) * k
+        p, _ = hit((0.0, y, 3.0), (0, 0, -1)); zs = p[2] if p is not None else 1.0
+        hh = h0 + (h - h0) * min(1.0, k * 3)
+        rings.append([(x, y, z) for x, z in _rr_ring(0.0, zs - 0.02, t, hh + 0.02, t * 0.49, 4)])
+    return loft(rings, cap0=True, cap1=True)

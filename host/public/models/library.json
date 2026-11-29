@@ -1322,14 +1322,14 @@
    "id": "ccc_widebody",
    "title": "Widebody Pony",
    "date": "2026-11-28",
-   "glb": "data/ccc_widebody_mf7.glb",
-   "sha256": "e1b31d5b8ebde9d19ebcee1d2814db1bab1c0a6280065bfd9c4a874d4612ea86",
-   "thumb": "img/ccc_widebody_mf7.jpg",
+   "glb": "data/ccc_widebody_mf10.glb",
+   "sha256": "bc45f0a1111b06581edfd3703583a0d8d26782991c8e7109d95fa455f56cb984",
+   "thumb": "img/ccc_widebody_mf10.jpg",
    "photos": [
-    "img/ccc_widebody_mf7.jpg",
-    "img/ccc_widebody_mf7_views.jpg"
+    "img/ccc_widebody_mf10.jpg",
+    "img/ccc_widebody_mf10_views.jpg"
    ],
-   "summary": "Cross Country Chaos Widebody Pony (game slot 72_widebody_pony): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Second pass (2026-11-28, after Edgar: \"edges aren't crisp, window trim needs to be better aligned\"): the skin is now cut exactly on the window outlines and the black window trim is built from that same edge, so it sits on the glass line all the way round; finer body build with tighter edge blends and gentler decimation, so the shoulder, hood and fender edges are crisper and the fender reflections run smooth. Pillar fix (same evening, Edgar's screenshots): the windshield, side and rear glass are separate windows again with painted A and C pillars between them, so the corners no longer show the cabin through them. Close-up pass (2026-11-29, Edgar's six circled spots): clean ducktail edge (roof and deck no longer overlap there), no fuel disc on the curved hip, unbroken door shut lines, softer nose-to-fender corner, louvre bay moved clear of the wheel arch with slats standing proud, wider C pillars so the side glass does not show from above. Release-review pass (2026-11-29, after the Claude and Gemini reviews): the lower front side intakes sit clear of the bumper corners (no more pinched corner where the intake met the fender flare), glossier silver rims and lifted tyres so the spokes read, and the review pictures now show the real red paint and wheel colours (the old look sheets had dropped every base colour). Not in the game yet: the game keeps its current file until Edgar approves.",
+   "summary": "Cross Country Chaos Widebody Pony (game slot 72_widebody_pony): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Second pass (2026-11-28, after Edgar: \"edges aren't crisp, window trim needs to be better aligned\"): the skin is now cut exactly on the window outlines and the black window trim is built from that same edge, so it sits on the glass line all the way round; finer body build with tighter edge blends and gentler decimation, so the shoulder, hood and fender edges are crisper and the fender reflections run smooth. Pillar fix (same evening, Edgar's screenshots): the windshield, side and rear glass are separate windows again with painted A and C pillars between them, so the corners no longer show the cabin through them. Close-up pass (2026-11-29, Edgar's six circled spots): clean ducktail edge (roof and deck no longer overlap there), no fuel disc on the curved hip, unbroken door shut lines, softer nose-to-fender corner, louvre bay moved clear of the wheel arch with slats standing proud, wider C pillars so the side glass does not show from above. Release-review pass (2026-11-29, after the Claude and Gemini reviews): the lower front side intakes sit clear of the bumper corners (no more pinched corner where the intake met the fender flare), glossier silver rims and lifted tyres so the spokes read, and the review pictures now show the real red paint and wheel colours (the old look sheets had dropped every base colour). Second review pass and Edgar's circled screenshots (2026-11-29): side windows and A and C pillars come from one clean window outline (an earlier pillar rule had cut a step into the side glass and left a fat, bent A pillar); grille, intakes, lamp pockets, louvre bay and side vents are cut on exact outlines so their black edges are clean lines; the rear deck lip is one smooth piece that fades out before the corners (no black wedge, no rippled edge); the rear flares run all the way to the tail; the front splitter is one continuous blade that tapers flush into the bumper corners; deeper head lamps with tri-bar LED fangs and a bigger projector; a red light bar joins the two tail lamp clusters. Rear corners (late 2026-11-29): the roof sails no longer run past the rounded tail corners (that left a dark folded wedge), softer deck-to-tail edge, side window tops follow the roof line, darker glass. Not in the game yet: the game keeps its current file until Edgar approves.",
    "source": "Sculpted-volume body engine recon/pony (signed field + marching cubes, from branch mf-pony/sculpted-body, MF-PONY1/2; docs/PONY_MF1.md), rebuilt with bash recon/pony/run.sh widebody; look reference Edgar's own photo (2026-11-21). No badges, no photo pixels.",
    "checks": [
     [
@@ -1373,14 +1373,14 @@
    "id": "ccc_trackgt",
    "title": "Track Pony GT",
    "date": "2026-11-28",
-   "glb": "data/ccc_trackgt_mf7.glb",
-   "sha256": "929699aa3c605c3c7bc5ee798cad128901b73a565ddf45e42db72027f0cb5ab9",
-   "thumb": "img/ccc_trackgt_mf7.jpg",
+   "glb": "data/ccc_trackgt_mf10.glb",
+   "sha256": "d5d0c5014d23ed455066f339207a390efc65ccfca7eb1ed84bf2d56c0675278d",
+   "thumb": "img/ccc_trackgt_mf10.jpg",
    "photos": [
-    "img/ccc_trackgt_mf7.jpg",
-    "img/ccc_trackgt_mf7_views.jpg"
+    "img/ccc_trackgt_mf10.jpg",
+    "img/ccc_trackgt_mf10_views.jpg"
    ],
-   "summary": "Cross Country Chaos Track Pony GT (game slot 73_track_pony_gt): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Second pass (2026-11-28, after Edgar: \"edges aren't crisp, window trim needs to be better aligned\"): the skin is now cut exactly on the window outlines and the black window trim is built from that same edge, so it sits on the glass line all the way round; finer body build with tighter edge blends and gentler decimation, so the shoulder, hood and fender edges are crisper and the fender reflections run smooth. Pillar fix (same evening, Edgar's screenshots): the windshield, side and rear glass are separate windows again with painted A and C pillars between them, so the corners no longer show the cabin through them. Close-up pass (2026-11-29, Edgar's six circled spots): clean ducktail edge (roof and deck no longer overlap there), no fuel disc on the curved hip, unbroken door shut lines, softer nose-to-fender corner, louvre bay moved clear of the wheel arch with slats standing proud, wider C pillars so the side glass does not show from above. Release-review pass (2026-11-29, after the Claude and Gemini reviews): lower doors are body colour (the dark carbon patch had a stepped edge), brighter glossier bronze rims and lifted tyres so the spokes read, and the review pictures now show the real paint and wheel colours (the old look sheets had dropped every base colour, so the car looked grey with black wheels). Not in the game yet: the game keeps its current file until Edgar approves.",
+   "summary": "Cross Country Chaos Track Pony GT (game slot 73_track_pony_gt): the game's own ModelForge model (MF-PONY2 sculpted-volume body, the same shape and parts as the game today) with a short polish pass on 2026-11-28 after Edgar chose to keep it: see-through LED headlamp and tail lenses with polished bowls and a dark projector behind them, blacks lifted off crushed black, zero-area slivers and loose crumbs left by the decimation removed. Second pass (2026-11-28, after Edgar: \"edges aren't crisp, window trim needs to be better aligned\"): the skin is now cut exactly on the window outlines and the black window trim is built from that same edge, so it sits on the glass line all the way round; finer body build with tighter edge blends and gentler decimation, so the shoulder, hood and fender edges are crisper and the fender reflections run smooth. Pillar fix (same evening, Edgar's screenshots): the windshield, side and rear glass are separate windows again with painted A and C pillars between them, so the corners no longer show the cabin through them. Close-up pass (2026-11-29, Edgar's six circled spots): clean ducktail edge (roof and deck no longer overlap there), no fuel disc on the curved hip, unbroken door shut lines, softer nose-to-fender corner, louvre bay moved clear of the wheel arch with slats standing proud, wider C pillars so the side glass does not show from above. Release-review pass (2026-11-29, after the Claude and Gemini reviews): lower doors are body colour (the dark carbon patch had a stepped edge), brighter glossier bronze rims and lifted tyres so the spokes read, and the review pictures now show the real paint and wheel colours (the old look sheets had dropped every base colour, so the car looked grey with black wheels). Second review pass and Edgar's circled screenshots (2026-11-29): side windows and A and C pillars come from one clean window outline (an earlier pillar rule had cut a step into the side glass and left a fat, bent A pillar); grille, intakes, lamp pockets, louvre bay and side vents are cut on exact outlines so their black edges are clean lines; the rear deck lip is one smooth piece that fades out before the corners (no black wedge, no rippled edge); the rear flares run all the way to the tail; the front splitter is one continuous blade that tapers flush into the bumper corners; deeper head lamps with tri-bar LED fangs and a bigger projector; a red light bar joins the two tail lamp clusters. Rear corners (late 2026-11-29): the roof sails no longer run past the rounded tail corners (that left a dark folded wedge), softer deck-to-tail edge, side window tops follow the roof line, darker glass. Not in the game yet: the game keeps its current file until Edgar approves.",
    "source": "Sculpted-volume body engine recon/pony (signed field + marching cubes, from branch mf-pony/sculpted-body, MF-PONY1/2; docs/PONY_MF1.md), rebuilt with bash recon/pony/run.sh trackgt; look reference Edgar's own photo (2026-11-21). No badges, no photo pixels.",
    "checks": [
     [
@@ -3324,21 +3324,21 @@
    "category": "creatures"
   },
   {
-   "id": "cr2_triceratops",
+   "id": "cr2_triceratops_v2",
    "title": "Triceratops (realistic)",
-   "date": "2026-11-28",
-   "glb": "data/cr2_triceratops.glb",
-   "sha256": "8425b0e4a02345d84412e6ec29c5826b8802455d76455cdbaa03415c589bb901",
-   "thumb": "img/cr2_triceratops.jpg",
+   "date": "2026-11-29",
+   "glb": "data/cr2_triceratops_v2.glb",
+   "sha256": "e3d717f5ad00fedd322b07267be38d574802be65acc085362bff8657a6fd857d",
+   "thumb": "img/cr2_triceratops_v2.jpg",
    "photos": [
-    "img/cr2_triceratops.jpg",
-    "img/cr2_triceratops_moves.jpg"
+    "img/cr2_triceratops_v2.jpg",
+    "img/cr2_triceratops_v2_moves.jpg"
    ],
-   "summary": "Realistic Triceratops for the jungle maps, replacing the cartoon Three-horn. 8.5 m long, 4.7 m to the tips of the brow horns: two long brow horns, short nose horn, scalloped frill, parrot beak, wrinkled grey-brown hide, heavy legs with blunt toes. Eyes added in the finishing pass. Rigged with Idle, Walk, Run, Sit and Lay.",
-   "source": "App words build 20261128T193837Z-2bfb20 (mf-gen-jobs app_model.glb): reference views drawn by the app from the words \"Triceratops dinosaur, realistic\", shape by Hunyuan3D-2mv on the RunPod GPU, scaled to the real animal. Finished in ModelForge with recon/creatures_v2/finish.py (floating pieces removed, bare and odd paint patches refilled from neighbouring skin, soles darkened, eyes added) and rigged with Rig it (host/rig.mjs). Licence record: generated by our own pipeline from AI-drawn views; no photos, scans or third-party meshes.",
+   "summary": "Realistic Triceratops for the jungle maps, replacing the cartoon Three-horn. 8.5 m long, 4.7 m to the tips of the brow horns: two long brow horns, short nose horn, scalloped frill, parrot beak, wrinkled grey-brown hide, heavy legs with blunt toes. Eyes added in the finishing pass. Rigged with Idle, Walk, Run, Sit and Lay. Now with a working mouth: the beak opens, with a tongue, throat and cheeks inside. New moves Eat, Browse (reach up and bite) and Roar; the jaw also moves a little with each breath in Idle.",
+   "source": "App words build 20261128T193837Z-2bfb20 (mf-gen-jobs app_model.glb): reference views drawn by the app from the words \"Triceratops dinosaur, realistic\", shape by Hunyuan3D-2mv on the RunPod GPU, scaled to the real animal. Finished in ModelForge with recon/creatures_v2/finish.py (floating pieces removed, bare and odd paint patches refilled from neighbouring skin, soles darkened, eyes added) and rigged with Rig it (host/rig.mjs). Mouth added with recon/creatures_v2/mouth.py and rigged again with Rig it (jaw bone). Licence record: generated by our own pipeline from AI-drawn views; no photos, scans or third-party meshes.",
    "checks": [
     [
-     "One surface, 200,000 triangles (library limit 200,000), paint not metal, texture 2048 x 2048",
+     "Body, mouth and eyes within the 200,000 triangle limit, paint not metal, texture 2048 x 2048",
      true
     ],
     [
@@ -3346,7 +3346,11 @@
      true
     ],
     [
-     "Rigged: 18 bones, Idle, Walk, Run, Sit, Lay (press the clip buttons in the Workbench); shape at rest unchanged",
+     "Mouth: lips cut along a clean line, the jaw opens on its own bone; the beak opens, with a tongue, throat and cheeks inside",
+     true
+    ],
+    [
+     "Rigged: 19 bones including a jaw, Idle, Walk, Run, Sit, Lay, Eat, Browse, Roar (press the clip buttons in the Workbench); shape at rest unchanged",
      true
     ],
     [
@@ -3354,8 +3358,8 @@
      true
     ],
     [
-     "Look review (Edgar): approved 2026-11-28 (\"Looks good\")",
-     true
+     "Look review (Edgar): earlier version approved; mouth and new moves to check",
+     null
     ],
     [
      "Game copy: not in Cross Country Chaos until Edgar approves",
@@ -3450,21 +3454,21 @@
    "category": "creatures"
   },
   {
-   "id": "cr2_pteranodon_v3",
+   "id": "cr2_pteranodon_v4",
    "title": "Pteranodon (realistic)",
    "date": "2026-11-29",
-   "glb": "data/cr2_pteranodon_v3.glb",
-   "sha256": "85f92385a11caeec3f3a2a36a228b4dbdedc64797c00f99637efd0a9ef5d1bc6",
-   "thumb": "img/cr2_pteranodon_v3.jpg",
+   "glb": "data/cr2_pteranodon_v4.glb",
+   "sha256": "78aece3a3c7b9224a37e5081bb8589a10308d179290abe7b6a1e415ddb728563",
+   "thumb": "img/cr2_pteranodon_v4.jpg",
    "photos": [
-    "img/cr2_pteranodon_v3.jpg",
-    "img/cr2_pteranodon_v3_moves.jpg"
+    "img/cr2_pteranodon_v4.jpg",
+    "img/cr2_pteranodon_v4_moves.jpg"
    ],
-   "summary": "Realistic Pteranodon for the dinosaur and jungle maps, v3: long wings that narrow to sharp swept-back tips (v2 ended in round paddles), with the full colour and skin pass from v2. Seabird-style colouring: dark slate-brown back, cream belly and throat; dark charcoal-brown wings with paler undersides, a darker trailing edge, fine fibres running out along the span and branching blood vessels; a crest going from grey to deep red and orange with dark bands; an ivory beak with a grey-black tip; dark scaly legs and feet. Skin grain, scales and membrane wrinkles are in a normal map so they catch the light. 7 m wingspan, rigged with Idle, Walk, Flap and Glide.",
-   "source": "App words build 20261128T195424Z-21cf6c (mf-gen-jobs app_model.glb): reference views drawn by the app from the words \"Pteranodon longiceps, realistic\", shape by Hunyuan3D-2mv on the RunPod GPU, scaled to a 6.5 m wingspan. Finished in ModelForge with recon/creatures_v2/finish.py (bare and odd paint patches refilled from neighbouring skin, painted-on eye marks erased, glossy eyeballs set in sockets with raised lids, feet on the ground) then the wingtips drawn out to points with recon/creatures_v2/wingtips.py, then painted with recon/creatures_v2/paint_pteranodon.py (colours from region and surface direction following museum reconstructions, all computed, no photo pixels) and rigged with Rig it (host/rig.mjs). Licence record: generated by our own pipeline from AI-drawn views; no photos, scans or third-party meshes.",
+   "summary": "Realistic Pteranodon for the dinosaur and jungle maps, v3: long wings that narrow to sharp swept-back tips (v2 ended in round paddles), with the full colour and skin pass from v2. Seabird-style colouring: dark slate-brown back, cream belly and throat; dark charcoal-brown wings with paler undersides, a darker trailing edge, fine fibres running out along the span and branching blood vessels; a crest going from grey to deep red and orange with dark bands; an ivory beak with a grey-black tip; dark scaly legs and feet. Skin grain, scales and membrane wrinkles are in a normal map so they catch the light. 7 m wingspan, rigged with Idle, Walk, Flap and Glide. Now with a working mouth: the long beak opens (toothless, as in the fossils), with a tongue and throat. New moves Eat, Browse (reach up and bite) and Roar; the jaw also moves a little with each breath in Idle.",
+   "source": "App words build 20261128T195424Z-21cf6c (mf-gen-jobs app_model.glb): reference views drawn by the app from the words \"Pteranodon longiceps, realistic\", shape by Hunyuan3D-2mv on the RunPod GPU, scaled to a 6.5 m wingspan. Finished in ModelForge with recon/creatures_v2/finish.py (bare and odd paint patches refilled from neighbouring skin, painted-on eye marks erased, glossy eyeballs set in sockets with raised lids, feet on the ground) then the wingtips drawn out to points with recon/creatures_v2/wingtips.py, then painted with recon/creatures_v2/paint_pteranodon.py (colours from region and surface direction following museum reconstructions, all computed, no photo pixels) and rigged with Rig it (host/rig.mjs). Mouth added with recon/creatures_v2/mouth.py and rigged again with Rig it (jaw bone). Licence record: generated by our own pipeline from AI-drawn views; no photos, scans or third-party meshes.",
    "checks": [
     [
-     "One model 200,000 triangles: body 193,856 (the shortest 6,144 inside edges merged, none on a paint seam) plus eyeballs 6,144; paint not metal, texture 2048 x 2048",
+     "Body, mouth and eyes within the 200,000 triangle limit, paint not metal, texture 2048 x 2048",
      true
     ],
     [
@@ -3472,11 +3476,15 @@
      true
     ],
     [
-     "Wingtips: each wing narrows along the wing finger to a sharp point that sweeps back (Edgar 2026-11-29: rounded tips looked cartoonish)",
+     "Mouth: lips cut along a clean line, the jaw opens on its own bone; the long beak opens (toothless, as in the fossils), with a tongue and throat",
      true
     ],
     [
-     "Rigged as a winged animal: 18 bones (body, neck, head, two 3-joint wings, legs, tail), Idle, Walk, Flap, Glide (press the clip buttons in the Workbench); shape at rest unchanged",
+     "Rigged: 19 bones including a jaw, Idle, Walk, Flap, Glide, Eat, Browse, Roar (press the clip buttons in the Workbench); shape at rest unchanged",
+     true
+    ],
+    [
+     "Wingtips: each wing narrows along the wing finger to a sharp point that sweeps back (Edgar 2026-11-29: rounded tips looked cartoonish)",
      true
     ],
     [
@@ -3484,7 +3492,7 @@
      null
     ],
     [
-     "Look review (Edgar)",
+     "Look review (Edgar): mouth and new moves to check",
      null
     ],
     [
@@ -3675,21 +3683,21 @@
    "category": "creatures"
   },
   {
-   "id": "cr2_whitetail_deer",
+   "id": "cr2_whitetail_deer_v2",
    "title": "White-tailed deer (realistic)",
    "date": "2026-11-29",
-   "glb": "data/cr2_whitetail_deer.glb",
-   "sha256": "26a32915aa3339fb79ee833729e95d28830109b7b0e82292e78f89e7810de395",
-   "thumb": "img/cr2_whitetail_deer.jpg",
+   "glb": "data/cr2_whitetail_deer_v2.glb",
+   "sha256": "5f6f18e22e0700a2ce70c4d3f0d5205f5da8d7c44c047ab0633d655b075c3660",
+   "thumb": "img/cr2_whitetail_deer_v2.jpg",
    "photos": [
-    "img/cr2_whitetail_deer.jpg",
-    "img/cr2_whitetail_deer_moves.jpg"
+    "img/cr2_whitetail_deer_v2.jpg",
+    "img/cr2_whitetail_deer_v2_moves.jpg"
    ],
-   "summary": "Realistic white-tailed buck for the forest and farm maps, replacing the kit-built one. 1.9 m long, reddish-brown coat, white throat patch and muzzle band, big ears, dark hooves and a full rack of antlers. Real dark glossy eyes. Rigged with Idle, Walk, Run, Sit and Lay.",
-   "source": "App words build 20261128T195421Z-3b6959 (mf-gen-jobs app_model.glb): reference views drawn by the app from the words \"white-tailed deer buck, realistic, 1.9 m long\", shape by Hunyuan3D-2mv on the RunPod GPU, scaled to the real animal. Finished in ModelForge with recon/creatures_v2/finish.py (bare and odd paint patches refilled from neighbouring skin, painted-on eye marks erased, glossy eyeballs set in sockets with raised lids, feet on the ground) and rigged with Rig it (host/rig.mjs). Licence record: generated by our own pipeline from AI-drawn views; no photos, scans or third-party meshes.",
+   "summary": "Realistic white-tailed buck for the forest and farm maps, replacing the kit-built one. 1.9 m long, reddish-brown coat, white throat patch and muzzle band, big ears, dark hooves and a full rack of antlers. Real dark glossy eyes. Rigged with Idle, Walk, Run, Sit and Lay. Now with a working mouth: no front teeth showing (deer have none on top), tongue, throat and cheeks. New moves Eat, Browse (reach up and bite) and Roar; the jaw also moves a little with each breath in Idle.",
+   "source": "App words build 20261128T195421Z-3b6959 (mf-gen-jobs app_model.glb): reference views drawn by the app from the words \"white-tailed deer buck, realistic, 1.9 m long\", shape by Hunyuan3D-2mv on the RunPod GPU, scaled to the real animal. Finished in ModelForge with recon/creatures_v2/finish.py (bare and odd paint patches refilled from neighbouring skin, painted-on eye marks erased, glossy eyeballs set in sockets with raised lids, feet on the ground) and rigged with Rig it (host/rig.mjs). Mouth added with recon/creatures_v2/mouth.py and rigged again with Rig it (jaw bone). Licence record: generated by our own pipeline from AI-drawn views; no photos, scans or third-party meshes.",
    "checks": [
     [
-     "One model 200,000 triangles: body 193,856 (the shortest 6,144 inside edges merged, none on a paint seam) plus eyeballs 6,144; paint not metal, texture 2048 x 2048",
+     "Body, mouth and eyes within the 200,000 triangle limit, paint not metal, texture 2048 x 2048",
      true
     ],
     [
@@ -3697,7 +3705,11 @@
      true
     ],
     [
-     "Rigged: 16 bones, Idle, Walk, Run, Sit, Lay (press the clip buttons in the Workbench); shape at rest unchanged",
+     "Mouth: lips cut along a clean line, the jaw opens on its own bone; no front teeth showing (deer have none on top), tongue, throat and cheeks",
+     true
+    ],
+    [
+     "Rigged: 17 bones including a jaw, Idle, Walk, Run, Sit, Lay, Eat, Browse, Roar (press the clip buttons in the Workbench); shape at rest unchanged",
      true
     ],
     [
@@ -3705,8 +3717,8 @@
      null
     ],
     [
-     "Look review (Edgar): approved 2026-11-29 (\"The white-tailed buck is good to go\")",
-     true
+     "Look review (Edgar): earlier version approved; mouth and new moves to check",
+     null
     ],
     [
      "Game copy: not in Cross Country Chaos until Edgar approves",
@@ -3801,21 +3813,21 @@
    "category": "creatures"
   },
   {
-   "id": "cr2_black_bear",
+   "id": "cr2_black_bear_v2",
    "title": "Black bear (realistic)",
-   "date": "2026-11-28",
-   "glb": "data/cr2_black_bear.glb",
-   "sha256": "49f2a73738e3f87265228e626cc893cf6d07d902d1ff5f330196d53bf3d0fcfb",
-   "thumb": "img/cr2_black_bear.jpg",
+   "date": "2026-11-29",
+   "glb": "data/cr2_black_bear_v2.glb",
+   "sha256": "acf1a3b23f16c3c917d77f67bf74a3121cee67f080b88cab728b8aab23f7bfba",
+   "thumb": "img/cr2_black_bear_v2.jpg",
    "photos": [
-    "img/cr2_black_bear.jpg",
-    "img/cr2_black_bear_moves.jpg"
+    "img/cr2_black_bear_v2.jpg",
+    "img/cr2_black_bear_v2_moves.jpg"
    ],
-   "summary": "Realistic American black bear for the forest maps, replacing the kit-built one. 1.7 m long, 1.09 m tall at the hump: black coat, tan muzzle, round ears, claws, dark soles. Rigged with Idle, Walk, Run, Sit and Lay.",
-   "source": "App words build 20261128T195415Z-64a523 (mf-gen-jobs app_model.glb): reference views drawn by the app from the words \"American black bear, realistic\", shape by Hunyuan3D-2mv on the RunPod GPU, scaled to the real animal. Finished in ModelForge with recon/creatures_v2/finish.py (floating pieces removed, bare and odd paint patches refilled from neighbouring skin, soles darkened, eyes added) and rigged with Rig it (host/rig.mjs). Licence record: generated by our own pipeline from AI-drawn views; no photos, scans or third-party meshes.",
+   "summary": "Realistic American black bear for the forest maps, replacing the kit-built one. 1.7 m long, 1.09 m tall at the hump: black coat, tan muzzle, round ears, claws, dark soles. Rigged with Idle, Walk, Run, Sit and Lay. Now with a working mouth: four big canines, tongue, throat and cheeks. New moves Eat, Browse (reach up and bite) and Roar; the jaw also moves a little with each breath in Idle.",
+   "source": "App words build 20261128T195415Z-64a523 (mf-gen-jobs app_model.glb): reference views drawn by the app from the words \"American black bear, realistic\", shape by Hunyuan3D-2mv on the RunPod GPU, scaled to the real animal. Finished in ModelForge with recon/creatures_v2/finish.py (floating pieces removed, bare and odd paint patches refilled from neighbouring skin, soles darkened, eyes added) and rigged with Rig it (host/rig.mjs). Mouth added with recon/creatures_v2/mouth.py and rigged again with Rig it (jaw bone). Licence record: generated by our own pipeline from AI-drawn views; no photos, scans or third-party meshes.",
    "checks": [
     [
-     "One surface, 200,000 triangles (library limit 200,000), paint not metal, texture 2048 x 2048",
+     "Body, mouth and eyes within the 200,000 triangle limit, paint not metal, texture 2048 x 2048",
      true
     ],
     [
@@ -3823,7 +3835,11 @@
      true
     ],
     [
-     "Rigged: 16 bones, Idle, Walk, Run, Sit, Lay (press the clip buttons in the Workbench); shape at rest unchanged",
+     "Mouth: lips cut along a clean line, the jaw opens on its own bone; four big canines, tongue, throat and cheeks",
+     true
+    ],
+    [
+     "Rigged: 17 bones including a jaw, Idle, Walk, Run, Sit, Lay, Eat, Browse, Roar (press the clip buttons in the Workbench); shape at rest unchanged",
      true
     ],
     [
@@ -3831,8 +3847,8 @@
      true
     ],
     [
-     "Look review (Edgar): approved 2026-11-28 (\"Looks good\")",
-     true
+     "Look review (Edgar): earlier version approved; mouth and new moves to check",
+     null
     ],
     [
      "Game copy: not in Cross Country Chaos until Edgar approves",
@@ -4144,6 +4160,40 @@
    "game_glb": "data/exo_stratos0_v3_game.glb"
   },
   {
+   "id": "exo_gdf_supercar",
+   "title": "Supercar from the GDF sheet (work in progress) p1",
+   "date": "2026-11-29",
+   "glb": "data/exo_gdf_supercar_p1.glb",
+   "sha256": "a36fe7298a28880a82a70e2941e1bee817c7df6edde67ff275c9fac4f9837ae9",
+   "thumb": "img/exo_gdf_supercar_p1_thumb.jpg",
+   "photos": [
+    "img/exo_gdf_supercar_p1_views.jpg"
+   ],
+   "summary": "Cross Country Chaos Supercar (slot 02_supercar) rebuilt to the game design file's six-view sheet (Edgar 2026-11-29: use the GDF sheet design). Pass 1 is hand-fitted: the side silhouette matches the sheet within about 3 cm; the front V hood and fangs, the cabin glass and the black lower rear are not right yet. Next pass uses the sheet views themselves through multi-view image-to-3D as the body shape. Not for the game yet.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=gdf_supercar (data in recon/exotics/cars.py). Shape reference: GDF 02_supercar sheet (BIRCO shared Drive). No photo pixels, no textures.",
+   "checks": [
+    [
+     "Size 4.549 x 1.945 x 1.22 m (body; wing adds height)",
+     true
+    ],
+    [
+     "Matches the GDF sheet at front, rear, side and top",
+     null
+    ],
+    [
+     "Owner look review",
+     null
+    ],
+    [
+     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29)",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer"
+  },
+  {
    "id": "comet63_v1",
    "title": "1963 Mercury Comet sedan v2",
    "date": "2026-11-29",
@@ -4193,6 +4243,55 @@
    "kind": "vehicle",
    "use": "preview",
    "category": "vehicles"
+  },
+  {
+   "id": "gt3rs_v1",
+   "title": "911 GT3 RS (992) v1",
+   "date": "2026-11-29",
+   "glb": "data/gt3rs_v1.glb",
+   "sha256": "d7ad7bcca778884eb2c45e9cd066f1c4d7598ee4a0f745c7da45f8022007b7ed",
+   "thumb": "img/gt3rs_v1_thumb.jpg",
+   "photos": [
+    "img/gt3rs_v1_views.jpg",
+    "img/gt3rs_v1_vs_photos.jpg",
+    "img/gt3rs_v1_side_outline.jpg"
+   ],
+   "summary": "Porsche 911 GT3 RS (992, 2023) for Cross Country Chaos, its own new car. Shape from Edgar's two photo sheets (white car and black Manthey car); size from Porsche's data sheet: 4.572 x 1.900 x 1.322 m, wheelbase 2.457 m, 275/35 R20 front and 335/30 R21 rear (sources in recon/gt3rs/SPECS.md). 911 parts of its own: upright oval headlamps with four-point lights on raised front fenders, front lid set down between them with two radiator exit vents, slatted fender-top vents, three-opening black lower front with splitter, rear quarter intakes, arch exits behind every wheel, swan-neck rear wing with upper flap, louvred engine lid, full-width light bar, two centre exhausts, centre-lock wheels, yellow calipers. No badges and no GT3 RS lettering. Plain red by default; pick any colour in the app.",
+   "source": "Procedural build recon/exotics/exotic_g1.py --car=gt3rs (data gt3rs() in recon/exotics/cars.py, kit recon/exotics/kit_exotic.py); profile traced from Edgar's white side photo (recon/gt3rs/photos/w_side.jpg); game copy --q=0.62 --qbody=0.7. No photo pixels, no textures. Geometry: ours. No logos or badges.",
+   "checks": [
+    [
+     "Size from Porsche's published data (R1): length, width, height, wheelbase, track, tyres",
+     true
+    ],
+    [
+     "Side outline traced from and checked against Edgar's white side photo (recon/gt3rs/side_overlay.py)",
+     true
+    ],
+    [
+     "Game copy gates (recon/sedan/gates.py): size, outline, profile, smooth, paint, overlap, stray pieces, no textures, all PASS",
+     true
+    ],
+    [
+     "Game copy under 100k triangles (98,665)",
+     true
+    ],
+    [
+     "Owner look review on v1",
+     null
+    ],
+    [
+     "Release review by all three vision APIs (Claude, Gemini, OpenAI) before release (Edgar 2026-11-29)",
+     null
+    ],
+    [
+     "Game copy: ship to car-game only after Edgar approves",
+     null
+    ]
+   ],
+   "kind": "vehicle",
+   "category": "vehicles",
+   "use": "viewer",
+   "game_glb": "data/gt3rs_v1_game.glb"
   }
  ],
  "categories": [

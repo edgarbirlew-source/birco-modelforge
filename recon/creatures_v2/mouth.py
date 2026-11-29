@@ -71,7 +71,7 @@ both = both[V[both, 2] > zc + .02 * Lh]
 dup = np.full(len(V), -1); dup[both] = len(V) + np.arange(len(both))
 # a straight lip: points on the cut slide up or down onto the mouth line (each moves less than one face), so the
 # lips close cleanly instead of in a saw-tooth
-V = V.copy(); V[both, 1] = ym_at(V[both, 2])
+V = V.copy(); dy = ym_at(V[both, 2]) - V[both, 1]; mv = np.abs(dy) < .04 * Lh; V[both[mv], 1] += dy[mv]   # never drag a point far
 V2 = np.vstack([V, V[both]]); UV2 = np.vstack([UV, UV[both]])
 F2 = F.copy(); fl = F2[lower]; rem = dup[fl]; F2[lower] = np.where(rem >= 0, rem, fl)
 rep['cut_points'] = int(len(both))
@@ -162,11 +162,11 @@ if TEETH != 'none':
             for q in np.linspace(.08, sizes[2] * .92, n_t):
                 z = tip[2] - q * span; r = sizes[0] * Lh * (.7 + .6 * q); h = sizes[1] * Lh * (.6 + .8 * q)
                 x = side * (np.interp(z, zz, lipw) - 1.6 * r); y = ym_at(z)
-                if TEETH == 'canine' and q > .12: continue
+                if TEETH == 'canine': continue   # bears: only the big canines show
                 P_, F_ = cone(np.array([x, y - ydir * .2 * h, z]), np.array([-.15 * side, ydir, .1]), r, h)
                 TP.append(P_); TF.append(F_ + off); TJ.append(np.full(len(P_), jaw_side)); off += len(P_)
             if TEETH == 'canine':
-                z = tip[2] - .2 * span; x = side * .85 * np.interp(z, zz, lipw); y = ym_at(z); h = .16 * Lh
+                z = tip[2] - .3 * span; h = .16 * Lh; x = side * (np.interp(z, zz, lipw) - .1 * Lh); y = ym_at(z)
                 P_, F_ = cone(np.array([x, y - ydir * .25 * h, z]), np.array([-.1 * side, ydir, .05]), .045 * Lh, h)
                 TP.append(P_); TF.append(F_ + off); TJ.append(np.full(len(P_), jaw_side)); off += len(P_)
 if TP:
