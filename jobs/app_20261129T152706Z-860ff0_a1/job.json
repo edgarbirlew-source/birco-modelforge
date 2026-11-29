@@ -1,0 +1,63 @@
+{
+ "id": "app_20261129T152706Z-860ff0_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 150000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261129T152706Z-860ff0: owner's instruction \"make a North American beaver for the animal library, adult, realistic, 0.8 m long body plus 0.3 m flat paddle tail, dense glossy brown fur, flat black scaly tail, webbed hind feet, small round ears, small eyes, mouth closed, standing on all four legs, head forward\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261129T152706Z-860ff0",
+  "name": "North American Beaver",
+  "kind": "creature",
+  "purpose": "animal library",
+  "instruction": "make a North American beaver for the animal library, adult, realistic, 0.8 m long body plus 0.3 m flat paddle tail, dense glossy brown fur, flat black scaly tail, webbed hind feet, small round ears, small eyes, mouth closed, standing on all four legs, head forward",
+  "size": {
+   "length_m": 1.1,
+   "basis": "owner said 0.8 m body plus 0.3 m tail, not measured"
+  },
+  "faces": null,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152706Z-860ff0&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152706Z-860ff0&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152706Z-860ff0&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152706Z-860ff0&n=3"
+   }
+  ]
+ }
+}

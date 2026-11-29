@@ -1,0 +1,78 @@
+{
+ "job": {
+  "id": "app_20261129T152705Z-ab4ae2_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "left": "photo_0.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 150000,
+  "seed": 1234,
+  "source": "ModelForge app build 20261129T152705Z-ab4ae2: owner's instruction \"make an African savanna elephant bull for the animal library, adult, realistic, 3.2 m tall at the shoulder, 6 m long from trunk tip to tail, huge ears, two long curved ivory tusks, trunk hanging down, deeply wrinkled grey hide, pillar legs with toenails, mouth closed, standing on all four legs, head forward\". Owner-uploaded photos; built from the front, left, back, right views together.",
+  "app_build": {
+   "id": "20261129T152705Z-ab4ae2",
+   "name": "African Elephant Bull",
+   "kind": "creature",
+   "purpose": "animal library",
+   "instruction": "make an African savanna elephant bull for the animal library, adult, realistic, 3.2 m tall at the shoulder, 6 m long from trunk tip to tail, huge ears, two long curved ivory tusks, trunk hanging down, deeply wrinkled grey hide, pillar legs with toenails, mouth closed, standing on all four legs, head forward",
+   "size": {
+    "length_m": 6,
+    "basis": "adult African savanna elephant bull, owner said 3.2 m at shoulder and 6 m from trunk tip to tail, not measured"
+   },
+   "faces": null,
+   "views": {
+    "front": 1,
+    "left": 0,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T152705Z-ab4ae2&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T152705Z-ab4ae2&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T152705Z-ab4ae2&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261129T152705Z-ab4ae2&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":5.3433828246}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":5.3433828246}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":5.3433828246,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "g80z3upq0dzdon",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "usd_per_hour": 0.34,
+ "job_uploaded_s": 35.2,
+ "status": "failed",
+ "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 190, in <module>\n    main()\n  File \"/pod_job.py\", line 106, in main\n    sh('pip install -q --no-build-isolation .', cwd='/hy/hy3dgen/texgen/custom_rasterizer')\n  File \"/pod_job.py\", line 57, in sh\n    raise RuntimeError('command failed (%d): %s' % (p.returncode, cmd))\nRuntimeError: command failed (1): pip install -q --no-build-isolation .\n",
+ "pod_deleted": true,
+ "pod_lifetime_s": 189.3,
+ "cost_usd_estimate": 0.0179,
+ "finished_utc": "2026-11-29T15:33:07Z"
+}

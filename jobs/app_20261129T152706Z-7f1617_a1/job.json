@@ -1,0 +1,63 @@
+{
+ "id": "app_20261129T152706Z-7f1617_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 150000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261129T152706Z-7f1617: owner's instruction \"make a gray wolf for the animal library, adult, realistic, 1.3 m long body plus 0.45 m bushy tail, 0.8 m tall at the shoulder, long legs, narrow deep chest, pointed upright ears, grizzled grey tan and cream coat, mouth closed, standing on all four legs, head forward\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261129T152706Z-7f1617",
+  "name": "Gray Wolf",
+  "kind": "creature",
+  "purpose": "animal library",
+  "instruction": "make a gray wolf for the animal library, adult, realistic, 1.3 m long body plus 0.45 m bushy tail, 0.8 m tall at the shoulder, long legs, narrow deep chest, pointed upright ears, grizzled grey tan and cream coat, mouth closed, standing on all four legs, head forward",
+  "size": {
+   "length_m": 1.75,
+   "basis": "adult gray wolf, owner said 1.3 m body plus 0.45 m tail, 0.8 m at shoulder, not measured"
+  },
+  "faces": null,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152706Z-7f1617&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152706Z-7f1617&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152706Z-7f1617&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152706Z-7f1617&n=3"
+   }
+  ]
+ }
+}

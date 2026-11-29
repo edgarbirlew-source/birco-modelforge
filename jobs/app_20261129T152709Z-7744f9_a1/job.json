@@ -1,0 +1,61 @@
+{
+ "id": "app_20261129T152709Z-7744f9_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "back": "photo_2.png",
+  "right": "photo_0.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 150000,
+ "seed": 1234,
+ "source": "ModelForge app build 20261129T152709Z-7744f9: owner's instruction \"make a common raccoon for the animal library, adult, realistic wild animal, 0.6 m long body plus 0.3 m ringed bushy tail, 0.3 m tall at the shoulder, black eye mask, grey grizzled coat, black and grey ringed tail, hand-like front paws, pointed muzzle, mouth closed, standing on all four legs, head forward\". Owner-uploaded photos; built from the front, back, right views together.",
+ "app_build": {
+  "id": "20261129T152709Z-7744f9",
+  "name": "Common Raccoon",
+  "kind": "creature",
+  "purpose": "animal library",
+  "instruction": "make a common raccoon for the animal library, adult, realistic wild animal, 0.6 m long body plus 0.3 m ringed bushy tail, 0.3 m tall at the shoulder, black eye mask, grey grizzled coat, black and grey ringed tail, hand-like front paws, pointed muzzle, mouth closed, standing on all four legs, head forward",
+  "size": {
+   "length_m": 0.9,
+   "basis": "owner said 0.6 m body plus 0.3 m tail, 0.3 m at shoulder, not measured"
+  },
+  "faces": null,
+  "views": {
+   "front": 1,
+   "back": 2,
+   "right": 0
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152709Z-7744f9&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152709Z-7744f9&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152709Z-7744f9&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261129T152709Z-7744f9&n=3"
+   }
+  ]
+ }
+}
