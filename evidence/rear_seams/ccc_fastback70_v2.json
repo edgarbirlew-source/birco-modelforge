@@ -1,0 +1,41 @@
+{
+ "in": "ccc_fastback70_v2.glb",
+ "out": "/home/claude/work/out_ccc_fastback70_v2.glb",
+ "spec": {
+  "lid": {
+   "v0": 1.99,
+   "w": 0.72,
+   "z_rear": 0.905,
+   "r": 0.05
+  },
+  "bumper": {
+   "z": 0.47,
+   "wrap": 0.45
+  }
+ },
+ "paths": {
+  "lid": 956,
+  "bumper0": 640
+ },
+ "cuts": [
+  {
+   "mesh": "body_shell",
+   "faces_before": 171564,
+   "faces_after": 176962,
+   "blades": 2
+  }
+ ],
+ "paint_meshes": [
+  "body_shell",
+  "mirror_l",
+  "mirror_r"
+ ],
+ "removed_old_lines": [
+  {
+   "mesh": "shut_lines",
+   "faces_before": 8960,
+   "faces_removed": 1952,
+   "rule": "v > 1.960"
+  }
+ ]
+}
