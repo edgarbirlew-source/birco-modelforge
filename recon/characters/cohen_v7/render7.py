@@ -21,13 +21,21 @@ BOOST={'browInnerUp':1.4,'browOuterUpLeft':1.4,'browOuterUpRight':1.4,'browDownL
        'mouthSmileLeft':1.25,'mouthSmileRight':1.25,'eyeWideLeft':1.3,'eyeWideRight':1.3,
        # more mouth on speech (Edgar 00:03Z: mouth doesn't move enough)
        'jawOpen':1.45,'mouthLowerDownLeft':2.0,'mouthLowerDownRight':2.0,'mouthUpperUpLeft':1.7,'mouthUpperUpRight':1.7,
-       'mouthFunnel':2.0,'mouthPucker':1.8,'mouthStretchLeft':1.6,'mouthStretchRight':1.6,'mouthRollLower':1.5,'mouthRollUpper':1.5,
+       'mouthFunnel':1.2,'mouthPucker':1.1,'mouthStretchLeft':1.6,'mouthStretchRight':1.6,'mouthRollLower':1.5,'mouthRollUpper':1.5,
        'mouthPressLeft':1.5,'mouthPressRight':1.5,'mouthShrugLower':1.4,'mouthShrugUpper':1.4}
 REST_LID=0.2
 views=[]
 for k in (11,7):
     R,t=C[k]; pc=X@R.T+t; uv=pc[:,:2]/pc[:,2:]*FFULL+[1500,2000]; c=uv[[1,10,152,234,454]].mean(0); s=np.ptp(uv[:,1])*1.15
     box=(int(c[0]-s*0.5),int(c[1]-s*0.62),int(c[0]+s*0.5),int(c[1]+s*0.5)); views.append((R,t,box,360/(box[2]-box[0])))
+_R11,_t11=np.load(O+'paint_cams.npy',allow_pickle=True).item()[11]
+def mwidth(V):
+    pc=V[nS+np.array([61,291,234,454])]@_R11.T+_t11; uv=pc[:,:2]/pc[:,2:]
+    return np.linalg.norm(uv[0]-uv[1])/np.linalg.norm(uv[2]-uv[3])
+MWR=np.load(WD+'mw_ratio.npy'); _g=np.isfinite(MWR); _ix=np.arange(len(MWR)); MWR=savgol_filter(np.interp(_ix,_ix[_g],MWR[_g]),7,2); MW_BASE=np.nanpercentile(MWR,15); MW_REST=mwidth(posed({}))
+STRETCH_PER=mwidth(posed({'mouthStretchLeft':1,'mouthStretchRight':1}))-MW_REST
+WIDTH_GAIN=1.0; REST_WIDE=0.15   # rest mouth a touch wider (his front photos average 0.36 of face width, model 0.346)
+print('width base',MW_BASE,'rest',MW_REST,'stretch per',STRETCH_PER)
 os.makedirs(WD+'out',exist_ok=True); parts=[]
 for si,(nm,a,b) in enumerate(seg):
     f0,f1=int(round(a*30)),int(round(b*30)); d=WD+'out/s%d/'%si; os.makedirs(d,exist_ok=True)
@@ -38,6 +46,11 @@ for si,(nm,a,b) in enumerate(seg):
         for k_ in ('eyeBlinkLeft','eyeBlinkRight'): w[k_]=REST_LID+(1-REST_LID)*w[k_]   # relaxed upper lid rests over the top of the iris
         for k_,b_ in BOOST.items():
             if k_ in w: w[k_]=min(1.0,w[k_]*b_)
+        # mouth width: match how far his corners spread in the video (Edgar 00:21Z: mouth not wide enough corner to corner)
+        if np.isfinite(MWR[fi]):
+            need=(MWR[fi]-MW_BASE)*WIDTH_GAIN - (mwidth(posed(w))-MW_REST)
+            st=float(np.clip(need/STRETCH_PER,0,1)); w['mouthStretchLeft']=min(1,w['mouthStretchLeft']+st); w['mouthStretchRight']=min(1,w['mouthStretchRight']+st)
+        w['mouthStretchLeft']=max(w['mouthStretchLeft'],REST_WIDE); w['mouthStretchRight']=max(w['mouthStretchRight'],REST_WIDE)
         sm=(w['mouthSmileLeft']+w['mouthSmileRight'])/2   # a real smile lifts the cheeks and narrows the eyes
         w['eyeSquintLeft']=max(w['eyeSquintLeft'],0.6*sm); w['eyeSquintRight']=max(w['eyeSquintRight'],0.6*sm)
         V=posed(w,gaze=tuple(GAZE[fi]),head=tuple(HEAD[fi])); tiles=[]

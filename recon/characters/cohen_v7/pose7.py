@@ -59,7 +59,7 @@ for ic,ring in ((468,range(469,473)),(473,range(474,478))):
     c=_uv[ic]; r=np.mean([np.linalg.norm(_uv[j]-c) for j in ring])
     yy,xx=np.mgrid[int(c[1]-r):int(c[1]+r)+1,int(c[0]-r):int(c[0]+r)+1]; d=np.hypot(xx-c[0],yy-c[1]); m=(d>r*0.45)&(d<r*0.85)
     _cols.append(np.median(_im[yy[m],xx[m]],0))
-IRIS_MEAS=np.mean(_cols,0); IRIS=np.array([0.30,0.37,0.43])   # blue-grey, as in his photos (measured ring is shadowed by lashes)
+IRIS_MEAS=np.mean(_cols,0); IRIS=np.array([0.16,0.29,0.47])   # blue-grey, as in his photos (measured ring is shadowed by lashes)
 ECOL=[]
 for e in range(2):
     ctr,Re,ic_,ri=EY[e,:3],EY[e,3],EY[e,4:7],EY[e,7]

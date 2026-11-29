@@ -63,14 +63,14 @@ def arch(spec,front,k,edge_y,up=True):
             Ps.append(P[:,0:1]*ex+P[:,1:2]*ya+P[:,2:3]*ez+ctr); Fs.append(Fq+o); o+=len(P)
             # colour: ivory, darker toward the gum and for back teeth (inside the mouth)
             g=(P[:,1]*(1 if up else -1))/(h/2)   # +1 at the gum
-            c=np.array([0.88,0.84,0.74])*(1-0.12*np.clip(g,0,1))[:,None]*(1-0.17*ti)
+            c=np.array([0.77,0.71,0.61])*(1-0.12*np.clip(g,0,1))[:,None]*(1-0.17*ti)
             c=c*(0.80+0.20*np.clip((P[:,2]/(d/2)),0,1))[:,None]   # back faces darker
             c=c*(1-0.18*np.clip((np.abs(P[:,0])/(w/2)-0.8)/0.2,0,1)**1.5)[:,None]   # shade between teeth
             Cs_.append(c)
     if side==-1:
         pass
     return np.concatenate(Ps),np.concatenate(Fs),np.concatenate(Cs_)
-front_up=stom-fwd*0.0042
+front_up=stom-fwd*0.0058   # set back 1.6 mm (Edgar 00:21Z: teeth protrude)
 tu,fu,cu=arch(UP,front_up,26.0,-0.0010,True)
 tl,fl,cl=arch(LO,front_up-fwd*0.0022,30.0,0.0002,False)
 # fix winding so normals face outward
