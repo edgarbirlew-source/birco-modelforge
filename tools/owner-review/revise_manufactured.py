@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 from copy import deepcopy
+from functools import lru_cache
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
@@ -123,6 +124,34 @@ class Glb:
         primitive, = mesh["primitives"]
         return self.accessor(primitive["indices"]).reshape(-1, 3)
 
+    def add_tangents(self, mesh):
+        primitive, = mesh["primitives"]
+        attrs = primitive["attributes"]
+        positions = self.accessor(attrs["POSITION"])
+        normal = self.accessor(attrs["NORMAL"])
+        uv = self.accessor(attrs["TEXCOORD_0"])
+        indices = self.triangles(mesh)
+        a, b, c = positions[indices].transpose(1, 0, 2)
+        ta, tb, tc = uv[indices].transpose(1, 0, 2)
+        d1, d2 = b - a, c - a
+        u, v = (tb - ta).T
+        x, y = (tc - ta).T
+        determinant = u * y - v * x
+        assert np.all(abs(determinant) > 1e-9)
+        along_u = (d1 * y[:, None] - d2 * v[:, None]) / determinant[:, None]
+        along_v = (d2 * u[:, None] - d1 * x[:, None]) / determinant[:, None]
+        tangent = np.zeros_like(positions)
+        bitangent = np.zeros_like(positions)
+        for corners in indices.T:
+            np.add.at(tangent, corners, along_u)
+            np.add.at(bitangent, corners, along_v)
+        tangent -= np.sum(tangent * normal, axis=1, keepdims=True) * normal
+        length = np.linalg.norm(tangent, axis=1, keepdims=True)
+        assert np.all(length > 1e-9)
+        tangent /= length
+        handedness = np.where(np.sum(np.cross(normal, tangent) * bitangent, axis=1) < 0, -1, 1)
+        attrs["TANGENT"] = self.add_accessor(np.column_stack((tangent, handedness)), 5126, "VEC4", 34962)
+
     def check(self):
         assert self.doc["nodes"] == self.original_nodes
         for mesh, old in zip(self.doc["meshes"], self.primitives, strict=True):
@@ -221,6 +250,7 @@ def beverage_can(glb):
             primitive["material"] = 4 if name.endswith("sealed_score") else 3
 
 
+@lru_cache(maxsize=2)
 def board_surface(seed, edge):
     """Paint original compressed wood flakes in a repeatable 150 mm square."""
     size = 512
@@ -260,7 +290,7 @@ def board_surface(seed, edge):
     return color, normal_from_height(height, pitch), packed_roughness(roughness)
 
 
-def steel_shelf(glb):
+def steel_shelf(glb, with_tangents=False):
     coat_map = glb.texture("Powder-coat roughness", satin_map(135, 256, .52, .038, .42, .48))
     zinc_map = glb.texture("Zinc-colored steel tab roughness", satin_map(31, 128, .41, .047, .75, 4))
     board_materials = []
@@ -279,6 +309,8 @@ def steel_shelf(glb):
     ]
     for mesh in glb.doc["meshes"]:
         if mesh["name"].startswith("deck_"):
+            if with_tangents:
+                glb.add_tangents(mesh)
             triangles = glb.positions(mesh)[glb.triangles(mesh)]
             face = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
             labels = np.where(np.argmax(abs(face), axis=1) == 1, 1, 3)
@@ -342,16 +374,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--asset", choices=tuple(REWORK))
+    parser.add_argument("--version", type=int, choices=(2, 3), default=2)
     args = parser.parse_args()
+    if args.version == 3 and args.asset != SHELF:
+        parser.error("Version 3 is the shelf export with explicit board tangents")
     report = {}
     for asset, rework in REWORK.items():
-        folder = args.output / asset / "v2"
+        if args.asset and args.asset != asset:
+            continue
+        folder = args.output / asset / f"v{args.version}"
         folder.mkdir(parents=True, exist_ok=True)
         versions = {}
         for lod in ("lod0", "lod1"):
             file = args.source / asset / f"{lod}.glb"
             model = Glb(file)
-            rework(model)
+            if asset == SHELF:
+                rework(model, with_tangents=args.version == 3)
+            else:
+                rework(model)
             target = folder / file.name
             model.write(target)
             versions[file.stem] = {
@@ -361,7 +402,7 @@ def main():
                 "scene_nodes_preserved": True,
                 "positions_normals_and_oriented_triangles_preserved": True,
             }
-        report[asset] = {"version": 2, "notes": NOTES[asset], "references": REFERENCES[asset], "exports": versions}
+        report[asset] = {"version": args.version, "notes": NOTES[asset], "references": REFERENCES[asset], "exports": versions}
     (args.output / "manufactured-report.json").write_text(json.dumps(report, indent=2) + "\n")
 
 

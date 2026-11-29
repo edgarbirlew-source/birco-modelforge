@@ -7,7 +7,7 @@
       "originalVersion": "v1",
       "revisionVersion": "v2",
       "baselineCommit": "5ab10d2c2cf341d21eba080a457d34fb88569104",
-      "status": "Fix First",
+      "status": "Ready",
       "note": "Dry-cast concrete with exposed aggregate in a cement matrix. Recessed pores and partly embedded aggregate respond to the light independently of the base color.",
       "detail": {
         "focus": [
@@ -62,7 +62,7 @@
       "originalVersion": "v1",
       "revisionVersion": "v2",
       "baselineCommit": "5ab10d2c2cf341d21eba080a457d34fb88569104",
-      "status": "Fix First",
+      "status": "Ready",
       "note": "Finer exposed aggregate and shallower air voids across the solid masonry unit. The face remains matte and the original edge profile is preserved.",
       "detail": {
         "focus": [
@@ -117,7 +117,7 @@
       "originalVersion": "v1",
       "revisionVersion": "v2",
       "baselineCommit": "28a74c75da2644e59b2532f47aa3bb3e4bc585d4",
-      "status": "Fix First",
+      "status": "Ready",
       "note": "Quartz, feldspar and darker biotite separate in the close-up. Weathering and shallow fracture traces continue across the boulder's faces.",
       "detail": {
         "focus": [
@@ -183,7 +183,7 @@
       "originalVersion": "v1",
       "revisionVersion": "v2",
       "baselineCommit": "28a74c75da2644e59b2532f47aa3bb3e4bc585d4",
-      "status": "Fix First",
+      "status": "Ready",
       "note": "Bedding runs continuously across the rock. Narrow laminae and small partings respond to the side light over a fine, matte sand surface.",
       "detail": {
         "focus": [
@@ -249,7 +249,7 @@
       "originalVersion": "v1",
       "revisionVersion": "v2",
       "baselineCommit": "28a74c75da2644e59b2532f47aa3bb3e4bc585d4",
-      "status": "Fix First",
+      "status": "Ready",
       "note": "Iron-rich Piedmont matrix with compacted clay peds and sparse muted quartz inclusions, at tile scale.",
       "detail": {
         "scale": 0.13,
@@ -302,7 +302,7 @@
       "originalVersion": "v1",
       "revisionVersion": "v2",
       "baselineCommit": "eb44fc1a879b266e2ac37abdb3e456ef67abfc06",
-      "status": "Fix First",
+      "status": "Ready",
       "note": "Smooth lacquered color over the cylindrical wall and lower shoulder. The exposed rolled rim, end, tab, rivet, and formed base retain reflective aluminum with subdued forming marks.",
       "detail": {
         "scale": 0.59,
@@ -356,9 +356,9 @@
       "id": "furniture-shelf-boltless-five-tier-36x18x72",
       "title": "Five-tier utility shelf",
       "originalVersion": "v1",
-      "revisionVersion": "v2",
+      "revisionVersion": "v3",
       "baselineCommit": "eb44fc1a879b266e2ac37abdb3e456ef67abfc06",
-      "status": "Fix First",
+      "status": "Ready",
       "note": "Pressed wood faces use fine flakes under matte sealer. Cut edges expose coarser compressed chips in oriented layers. Steel uprights and rails have a subdued powder coat, while zinc-colored coupling tabs respond as metal.",
       "detail": {
         "scale": 0.24,
@@ -391,8 +391,8 @@
             "sha256": "7d40d9b7c16c2ba40888a357964f0b1ae8e7c270d9b41326b418d53e77a809ac"
           },
           "new": {
-            "path": "/owner-review/batch-01/furniture-shelf-boltless-five-tier-36x18x72/v2/lod0.glb",
-            "sha256": "6802ea9a8807504dfecdbb895a2a3f12171a4dbac2420b9a4d59f12490780a0d"
+            "path": "/owner-review/batch-01/furniture-shelf-boltless-five-tier-36x18x72/v3/lod0.glb",
+            "sha256": "723dab9bac834815199164ca18f2c3af28f843d1efad71aa8a3b9432f3603480"
           }
         },
         {
@@ -402,8 +402,8 @@
             "sha256": "cb36a7d3ca1d2e4016f4b98426186c2b7f81d593c858c358051a121320c4cc54"
           },
           "new": {
-            "path": "/owner-review/batch-01/furniture-shelf-boltless-five-tier-36x18x72/v2/lod1.glb",
-            "sha256": "18caefc2482b93d0de2ff196b4dad62869d057fc1d1908642d1a16aa8389f0fc"
+            "path": "/owner-review/batch-01/furniture-shelf-boltless-five-tier-36x18x72/v3/lod1.glb",
+            "sha256": "5a8028d665c8b83410f271403b5452aafdcf23e4edd8630ad2e07d37c0b4bdbc"
           }
         }
       ]
@@ -414,7 +414,7 @@
       "originalVersion": "v1",
       "revisionVersion": "v2",
       "baselineCommit": "eb44fc1a879b266e2ac37abdb3e456ef67abfc06",
-      "status": "Fix First",
+      "status": "Ready",
       "note": "Nickel-plated tool steel uses lengthwise finishing marks and finer end-grind marks on the original 0.7 mm tip transitions. Both working ends retain their verified fit.",
       "detail": {
         "scale": 0.34,
@@ -466,7 +466,7 @@
       "originalVersion": "v1",
       "revisionVersion": "v2",
       "baselineCommit": "eb44fc1a879b266e2ac37abdb3e456ef67abfc06",
-      "status": "Fix First",
+      "status": "Ready",
       "note": "Fine felt fibers across two panels, with softened raised felt shoulders and a recessed bonded rubber seam.",
       "detail": {
         "scale": 0.3,
@@ -517,7 +517,7 @@
       "originalVersion": "v1",
       "revisionVersion": "v2",
       "baselineCommit": "eb44fc1a879b266e2ac37abdb3e456ef67abfc06",
-      "status": "Fix First",
+      "status": "Ready",
       "note": "Smooth matte orange molded plastic, with a broad highlight, a close-up-only mold join and fine, low-amplitude relief.",
       "detail": {
         "scale": 0.3,
