@@ -192,8 +192,14 @@ UB = [sbox((s * 0.50, -0.05, 0.30), (0.08, 4.4, 0.10)) for s in (1, -1)] + [sbox
 add('underbody', merge(*UB), 'chassis_mech', body)
 
 # ------------------------------------------------------------------ the coat
-DMIN = 0.059 / math.sqrt(max(Q, 0.5))   # v3.1: denser coat (release review: bare paint between the locks)
+DMIN = 0.0635 / math.sqrt(max(Q, 0.5))   # v3.1: denser coat (release review: bare paint between the locks)
 FUR = {0: [], 1: [], 2: []}
+_lock = lock
+
+
+def lock(p, n, d, L, w, rng):
+    # v3.2 (release review 3: locks read as sharp shards with bare paint between): broader, flatter locks, shaded smooth
+    return _lock(p, n, d, L, w * 1.35, rng)
 
 
 def tone():
@@ -223,6 +229,7 @@ for s in (1, -1):
         L = 0.18 + 0.16 * RNG.random() ** 1.5
         g = BB.par(y)
         if z > g['zt'] - g['rt'] - 0.02: continue
+        while L > 0.07 and not clear_side(y, z, L, s): L *= 0.75     # v3.2: shorter locks by the arches and sills, not none
         if not clear_side(y, z, L, s): continue
         p, nn = BB.side(y, z, s)
         FUR[tone()].append(lock(p, nn, (RNG.uniform(-0.15, 0.15), RNG.uniform(-0.25, 0.1), -1.0), L, 0.07 + 0.035 * RNG.random(), RNG))
@@ -282,21 +289,21 @@ for (x, z) in poisson(-0.92, 0.92, 0.56, 2.0, DMIN, RNG, tries=int(8000 * max(Q,
     FUR[tone()].append(lock(p, nn, (0, -0.1, -1.0), L, 0.09 + 0.03 * RNG.random(), RNG))
 # tufts on the ears and the tail
 for s in (1, -1):
-    for k in range(int(22 * max(Q, 0.5))):
+    for k in range(int(44 * max(Q, 0.5))):
         # v3: root each tuft on the ear itself (v2 used a fixed plane, so a few tufts hung 1 cm off the ear)
         EP = [(0.99, 1.50, 2.02, 0.10), (1.05, 1.44, 1.86, 0.26), (1.08, 1.37, 1.60, 0.34), (1.08, 1.32, 1.36, 0.36), (1.06, 1.30, 1.18, 0.30)]
         t = 0.15 + 0.85 * RNG.random(); i = min(int(t * (len(EP) - 1)), len(EP) - 2); f = t * (len(EP) - 1) - i
         ex, ey, ez, ew = [EP[i][c] * (1 - f) + EP[i + 1][c] * f for c in range(4)]
         y = ey + RNG.uniform(-0.35, 0.35) * ew
         FUR[1].append(lock((s * (ex + 0.020), y, ez), (s, 0, 0), (0, 0, -1), 0.12 + 0.06 * RNG.random(), 0.08, RNG))
-for k in range(int(26 * max(Q, 0.5))):
+for k in range(int(48 * max(Q, 0.5))):
     t = RNG.random() * 0.95; i = t * (len(tail_path) - 1); i0 = int(i); f = i - i0
     c = tail_path[i0] * (1 - f) + tail_path[min(i0 + 1, len(tail_path) - 1)] * f
     a = RNG.random() * 2 * math.pi; n_ = np.array([math.cos(a), 0.3 * math.sin(a), math.sin(a)])
     FUR[2].append(lock(c + n_ * 0.05, n_, (0, -0.3, -1.0), 0.10 + 0.05 * RNG.random(), 0.07, RNG))
 for k, mname in ((0, 'paint_body'), (1, 'paint_livery_fur_dark'), (2, 'paint_livery_fur_mid')):
     if FUR[k]:
-        o = recalc(add('fur_' + ('coat', 'dark', 'mid')[k], merge(*FUR[k]), mname, body, sharp=50))
+        o = recalc(add('fur_' + ('coat', 'dark', 'mid')[k], merge(*FUR[k]), mname, body, sharp=None))
 NLOCK = sum(len(v) for v in FUR.values())
 
 # ------------------------------------------------------------------ wheels

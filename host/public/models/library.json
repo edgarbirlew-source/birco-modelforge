@@ -1538,16 +1538,16 @@
   },
   {
    "id": "ccc_shaggy_dog",
-   "title": "Shaggy Dog Van v3.1",
+   "title": "Shaggy Dog Van v3.2",
    "date": "2026-11-29",
-   "glb": "data/ccc_shaggy_dog_v3_1.glb",
-   "sha256": "203bdacefbd66915eb1ba8ee73ce65dc66475bb7045c0fdf8e2597facf777b50",
-   "thumb": "img/ccc_shaggy_dog_v3_1.jpg",
+   "glb": "data/ccc_shaggy_dog_v3_2.glb",
+   "sha256": "a89767768aa0e1d9c04b7b7c9b3bd447464555a7b819abd47a12f2ee015070a3",
+   "thumb": "img/ccc_shaggy_dog_v3_2.jpg",
    "photos": [
-    "img/ccc_shaggy_dog_v3_1.jpg",
+    "img/ccc_shaggy_dog_v3_2.jpg",
     "img/ccc_shaggy_dog_v3_before_after.jpg"
    ],
-   "summary": "v3.1 (2026-11-29, after the Claude/Gemini release review): the tail now grows from the rear roof edge (it was rooted on the rear window), and the coat is denser (3,175 locks, was 2,521) so less bare paint shows; the ear roots are sunk into the roof edge so the ears sit on the body. Cross Country Chaos Shaggy Dog Van (game slot 65_shaggy_dog_van), v3 (2026-11-28), built against references for the shag-carpet dog van (recon/novelty/SPECS.md: a Ford Econoline E-150 covered in shag carpeting with ears, nose, tongue and a tail). New: chrome door handles on escutcheon plates with the coat trimmed round them (cab door each side, cargo door on the curb side), tinted privacy glass, nostrils lifted off pure black so they keep their form, ear tufts rooted on the ears, darker fur shaded evenly. Kept from v2: about 2,500 separate fur locks in three tan tones, big black nose, pink tongue, floppy ears, tail, see-through cab, round headlamps, chrome wheels. The paint shop colour slot is the same as v2. 5.58 m long, 2.27 m wide, 2.49 m tall; metres, Y up, nose -Z.",
+   "summary": "v3.2 (2026-11-29, after release review run 3, where Claude said the coat read as sharp shards with bare paint showing): broader, flatter locks shaded smooth, shorter locks by the wheel arches and sills instead of none, twice the tufts on the ears and tail. v3.1 (2026-11-29, after the Claude/Gemini release review): the tail now grows from the rear roof edge (it was rooted on the rear window), and the coat is denser (3,175 locks, was 2,521) so less bare paint shows; the ear roots are sunk into the roof edge so the ears sit on the body. Cross Country Chaos Shaggy Dog Van (game slot 65_shaggy_dog_van), v3 (2026-11-28), built against references for the shag-carpet dog van (recon/novelty/SPECS.md: a Ford Econoline E-150 covered in shag carpeting with ears, nose, tongue and a tail). New: chrome door handles on escutcheon plates with the coat trimmed round them (cab door each side, cargo door on the curb side), tinted privacy glass, nostrils lifted off pure black so they keep their form, ear tufts rooted on the ears, darker fur shaded evenly. Kept from v2: about 2,500 separate fur locks in three tan tones, big black nose, pink tongue, floppy ears, tail, see-through cab, round headlamps, chrome wheels. The paint shop colour slot is the same as v2. 5.58 m long, 2.27 m wide, 2.49 m tall; metres, Y up, nose -Z.",
    "source": "Procedural Blender build recon/novelty/shaggy_dog_g3.py (shared kit recon/novelty/nvkit.py, helpers recon/sedan/mfgeom.py, lamp kit recon/kit/lampkit.py). Same vehicle as the game's catalog build (car-game tools/vehicles/catalog): length, width, height, wheel positions and colours taken from the game file; nothing redesigned. No scan, no textures, no photo pixels, no badges or logos. Ambient occlusion baked to vertex colour. Photos: Cycles renders (recon/novelty/look.py); the before/after photo is v2 (top) against v3 (bottom). v3 passes the vehicle self-review gates VG01-VG22 (engine/vehicle/self_review.py with recipes/vehicles/ccc_shaggy_dog.json); gates that cannot apply are listed in the recipe's not_applicable with the reason.",
    "checks": [
     [
@@ -1555,7 +1555,7 @@
      true
     ],
     [
-     "Triangles: 98,548 (limit 100,000)",
+     "Triangles: 98,164 (limit 100,000)",
      true
     ],
     [

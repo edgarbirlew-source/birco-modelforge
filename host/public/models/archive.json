@@ -11,6 +11,15 @@
    "glb": "/models/data/ccc_shaggy_dog_v3.glb"
   },
   {
+   "id": "ccc_shaggy_dog_v3_1",
+   "title": "Shaggy Dog Van v3.1",
+   "note": "ModelForge library build of 2026-11-29 (shaggy_dog_g3.py)",
+   "category": "vehicles",
+   "from": "Models",
+   "why": "Replaced in the library by v3.2 on 2026-11-29 (softer, fuller coat after release review run 3). Kept for rollback and side-by-side.",
+   "glb": "/models/data/ccc_shaggy_dog_v3_1.glb"
+  },
+  {
    "id": "ccc_groovy_van_v3",
    "title": "Groovy Van v3",
    "note": "ModelForge library build of 2026-11-28 (groovy_van_g3.py)",
