@@ -1,0 +1,95 @@
+{
+ "id": "ccc_hover",
+ "title": "Hover Racer",
+ "at": "2026-11-29T05:30:21.483Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A clean, chunky arcade racing hovercraft with a segmented black skirt, glass canopy and twin ducted fans; the in-game file reads clearly as the Hover Racer, but it renders hot pink rather than purple and the weapon fit is cramped.",
+   "problems": [
+    {
+     "part": "Rear missile mount vs fan ducts",
+     "problem": "In all three in-game shots the side missile's rear half and its grey mount block run into the side of the fan duct and pylon. The missile tail disappears inside the duct in the rear34 and side views. The mount_missiles_rear empty, or the clearance around it, needs moving so the game's missiles sit c",
+     "severity": "major"
+    },
+    {
+     "part": "Paint colour in game",
+     "problem": "The paint_body default renders as saturated hot magenta/pink with strong glossy highlights on the deck, not the game purple seen in the Workbench renders, and it is not near-matte as specified. The rear deck reads purple while the bow reads pink.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headlamps / DRLs in nose face",
+     "problem": "In game the nose shows only two small pink-tinted slits. The chrome lamp-kit headlamps and DRL strips seen in the Workbench model are not readable, so the front looks blank.",
+     "severity": "minor"
+    },
+    {
+     "part": "Engine hump and side intakes",
+     "problem": "The louvred engine hump behind the canopy and the louvred side intakes on the hull sides are not visible in the in-game side and front34 shots. The deck and flanks look plain and flat compared with the Workbench model, and these parts are not on the list of intentional game-file omissions.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear bomb bracket",
+     "problem": "The game's rear bomb mount hangs well past the transom and skirt on a long bracket behind the rudders, which looks tacked on. A mount position closer to the hull would read better.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The hovercraft itself is well built: the skirt, rub rail, canopy, fans and rudders all sit correctly, and nothing floats or breaks. The main issue is that the game's missiles clip into the fan ducts, so the missile mount needs relocating. The in-game paint should also be brought back to purple and less glossy, and the headlamps and missing hump and intake detail should be made readable in the game file."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "a racing hovercraft with weapon mounts",
+   "problems": [
+    {
+     "part": "rear deck and engine hump",
+     "problem": "The engine hump and cooling louvres from the approved model are completely absent in the in-game build, leaving the rear deck as an unfinished, featureless flat slab.",
+     "severity": "major"
+    },
+    {
+     "part": "fan duct pylons",
+     "problem": "Because the engine hump and central spine are missing, the twin thrust fan ducts intersect directly into the flat deck with no mounting pylons or structural support.",
+     "severity": "major"
+    },
+    {
+     "part": "hull material and colour",
+     "problem": "The hull material in-game renders as an oversaturated, glowing neon magenta rather than the intended arcade purple, blowing out specular highlights and obliterating surface contour definition.",
+     "severity": "major"
+    },
+    {
+     "part": "side deck / missile mount",
+     "problem": "The side missile weapon mount is positioned awkwardly right next to the cockpit canopy, visually clipping and obstructing the driver's side visibility and mirror.",
+     "severity": "minor"
+    },
+    {
+     "part": "side cooling vents",
+     "problem": "The louvred side intakes present on the hull flanks in the Workbench sculpt are missing from the in-game mesh.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The in-game build fails to carry over the core structural geometry of the v2 model: the engine hump, spine, and pylons are missing, causing the fans to intersect straight into a flat deck. Additionally, the hull shader appears as an over-bright neon magenta that washes out the model's form."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A stylized, arcade-ready racing hovercraft with a clean, purposeful design and all major features present.",
+   "problems": [],
+   "summary": "The in-game hover racer model looks polished and fits the intended arcade style well. All key elements—twin fans, skirt, canopy, and weapon mounts—are present and correctly placed. Surfaces are smooth, proportions are consistent, and there are no visible floating parts, holes, or major geometry issues. The color and material choices work well for the game environment. This model is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "pictures": [
+  "ccc_hover_v2.jpg",
+  "ccc_hover_v2_views.jpg",
+  "extra ingame_front34.jpg",
+  "extra ingame_rear34.jpg",
+  "extra ingame_side.jpg"
+ ]
+}
