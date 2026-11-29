@@ -147,11 +147,11 @@ def tyre_profile(R, rr, hw):
 def wheel(name, pos, R, rr, width, style, side, mats=('rubber_tyre', 'rim_metal', 'rim_polished', 'brake_disc', 'caliper', 'trim_black_satin'), spokes=5, letters=False):
     """one wheel node; side = +1 (right, rim face to +x) or -1. style: magnum | five | deep5 | forged10 | track"""
     bm = bmesh.new(); hw = width / 2
-    lathe(bm, tyre_profile(R, rr, hw), 72, 0)
+    lathe(bm, tyre_profile(R, rr, hw), 120, 0)          # mf17 (review: faceted tyre edge in profile)
     face = hw * 0.86
     # barrel and outer lip
     lip = [(face + 0.006, rr + 0.012), (face + 0.012, rr - 0.004), (face - 0.004, rr - 0.018), (face - 0.03, rr - 0.022), (-hw * 0.8, rr - 0.022)]
-    lathe(bm, lip, 64, 0, mis=[2, 2, 1, 1])
+    lathe(bm, lip, 96, 0, mis=[2, 2, 1, 1])
     add = lambda f: f(bm)
     if style == 'magnum':      # chrome five-slot dish with a trim ring and bullet cap ('70 rally wheel)
         dish = [(face - 0.02, rr - 0.025), (face - 0.03, rr * 0.8), (face - 0.022, rr * 0.55), (face - 0.008, 0.09), (face + 0.004, 0.05), (face + 0.02, 0.0)]

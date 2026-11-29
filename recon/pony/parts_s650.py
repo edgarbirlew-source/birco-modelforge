@@ -22,6 +22,8 @@ def materials(gt):
     # 2026-11-28 polish: no crushed blacks (>= 0.025 linear), see-through lamp lenses with a bowl behind them
     for nm, rgb in (('grille_mesh', (0.026, 0.026, 0.028)), ('trim_black_gloss', (0.026, 0.026, 0.028)), ('carbon_gloss', (0.028, 0.028, 0.031))):
         blib.MATS[nm].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*rgb, 1)
+    # mf17 (review lighting washed one tail housing out to body colour): satin-gloss, not mirror-gloss, black trim
+    blib.MATS['trim_black_gloss'].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.42
     # 2026-11-29: darker glass so the cabin parts behind it (red trim, roll cage) do not read as body defects from above
     # mf11 (Edgar's circled side glass): 0.62 still read as an open window at side/top angles, so tint like real privacy-ish glass
     blib.MATS['glass_tinted'].node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = 0.80
