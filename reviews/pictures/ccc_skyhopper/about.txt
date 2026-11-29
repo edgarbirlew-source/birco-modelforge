@@ -1,0 +1,1 @@
+The ingame_*.jpg pictures are the car-game file as the game draws it on the Home Circuit, with the game's own weapon mounts on top (roof gun, side missile, rear bomb rack are game accessories, not part of the model). The canopy is now drawn see-through in the game so the cockpit shows. Judge the in-game pictures for release.
