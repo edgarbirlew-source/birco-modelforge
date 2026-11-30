@@ -11,6 +11,8 @@ import { handleConnect } from './connect.mjs'; // BIRCO-APPLINK-HUB v1 + BIRCO-A
 import { handleGen } from './gen.mjs'; // on-screen image to 3D (AI 3D pipeline step 1)
 import { handleCorrections, versionFileFor, libraryIdForPath } from './corrections.mjs';
 import { handleAppearance } from './appearance.mjs';
+import { handleTouchup } from './touchup.mjs';
+import { handleSay } from './say.mjs';
 import { handleBuilds } from './builds.mjs'; // Uploads screen: type what to make, ModelForge starts the build itself
 import { handleSounds } from './sounds.mjs'; // car engine sounds made from the owner's videos
 import { handleSoundListen } from './sound-listen.mjs'; // Gemini listens to an engine clip and marks loops, blips and crackle
@@ -245,6 +247,16 @@ http.createServer(async (req, res) => {
     if (!authed(req)) return json(res, 401, { error: 'Sign in to access model corrections.' });
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
     return handleCorrections(req, res, url, { json, send, root: ROOT });
+  }
+  if (path === '/api/say' || path === '/api/say/status') { // Workbench Say box: ElevenLabs voice (key stays on the server)
+    if (!authed(req)) return json(res, 401, { error: 'Sign in to use the voice.' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
+    return handleSay(req, res, url, { json, send });
+  }
+  if (path === '/api/touchup' || path.startsWith('/api/touchup/')) { // Workbench Touch up: Fix skin, Smooth, Fill hole, saved as new versions (originals kept)
+    if (!authed(req)) return json(res, 401, { error: 'Sign in to save touch-ups.' });
+    if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Bad request.' });
+    return handleTouchup(req, res, url, { json, root: ROOT });
   }
   if (path === '/api/appearance' || path.startsWith('/api/appearance/')) {
     if (!authed(req)) return json(res, 401, { error: 'Sign in to save looks.' });
