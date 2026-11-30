@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T125407Z-24998c_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make beach sand",
+ "name": "Beach Sand",
+ "material": {
+  "res": "2k",
+  "tile_m": 1,
+  "class": "organic"
+ },
+ "source": "ModelForge material build 20261130T125407Z-24998c: owner's words \"make beach sand\"; 2k, one tile = 1 m, class organic.",
+ "app_build": {
+  "id": "20261130T125407Z-24998c",
+  "name": "Beach Sand",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make beach sand",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 1,
+   "class": "organic"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Ground",
+  "photos": []
+ }
+}
