@@ -6,14 +6,18 @@
    so no secret leaves Railway. Keys are sent only in their own provider's request header and never logged. */
 import { client } from './builds.mjs';
 import { verifyActionsToken } from './issues.mjs';
+import { GEN_DIR, ID, readJob } from './gen.mjs';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 
 export const AUDIENCE = 'modelforge-release-review';
 const MAX_PICTURES = 6, MAX_BYTES = 4 * 1024 * 1024;
 const MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 const SCHEMA = { type: 'object', additionalProperties: false, required: ['verdict', 'score', 'looks_like', 'problems', 'summary'], properties: {
-  verdict: { type: 'string', enum: ['ready', 'fix first'], description: '"ready" if it can go into the game as it is; "fix first" if any major problem is visible.' },
-  score: { type: 'integer', description: 'Overall quality for a polished arcade racing game, 1 (broken) to 10 (excellent).' },
+  verdict: { type: 'string', enum: ['ready', 'fix first'], description: '"ready" if no major defect is visible for the intended use; "fix first" otherwise.' },
+  score: { type: 'integer', description: 'Overall visible quality for the intended use, 1 (broken) to 10 (excellent).' },
   looks_like: { type: 'string', description: 'One sentence: what the model reads as, and how well it matches what it is meant to be.' },
   problems: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['part', 'problem', 'severity'], properties: {
     part: { type: 'string' }, problem: { type: 'string' }, severity: { type: 'string', enum: ['major', 'minor'] } } },
@@ -27,6 +31,10 @@ const SYSTEM = 'You are a strict 3D art reviewer for Cross Country Chaos, a colo
   'lumpy, wavy or faceted surfaces where it should be smooth, flickering overlaps, wrong or muddy colours, missing parts the real or intended vehicle has, and anything that looks unfinished. ' +
   'A deliberately cartoon or novelty design is not a defect: judge it against its own design. Be specific about which part and where. ' +
   'Say "ready" only if there is no major problem.';
+const LIBRARY_SYSTEM = 'You are a strict 3D art reviewer for the ModelForge asset library. Judge the renders against the stated subject and intended use. ' +
+  'Look for visible defects in shape, proportions, surfaces, alignment, materials, textures and missing or floating components. ' +
+  'Give the location of each defect. Do not infer physical dimensions, rig quality, or topology that cannot be judged from the pictures. ' +
+  'Say "ready" only if there is no major visible problem.';
 
 const clean = (o, by, model) => {
   const sev = s => (s === 'major' ? 'major' : 'minor');
@@ -55,20 +63,20 @@ export async function geminiModels(base, key) {
 }
 const jsonOf = t => { const m = String(t || '').match(/\{[\s\S]*\}/); return JSON.parse(m ? m[0] : t); };
 
-async function askClaude(user, pics) {
+async function askClaude(user, pics, system = SYSTEM) {
   const c = await client().catch(() => null); if (!c) return { by: 'Claude', error: 'ANTHROPIC_API_KEY is not set' };
   const model = process.env.MF_REVIEW_CLAUDE_MODEL || 'claude-opus-5-5';
   const r = await c.beta.messages.create({ model, max_tokens: 4000, betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
-    output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } }, system: SYSTEM,
+    output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } }, system,
     messages: [{ role: 'user', content: [...pics.map(p => ({ type: 'image', source: { type: 'base64', media_type: p.mime, data: p.data } })), { type: 'text', text: user }] }] }, { timeout: 170_000 });
   if (r.stop_reason === 'refusal') return { by: 'Claude', error: 'declined' };
   return clean(JSON.parse(r.content.find(b => b.type === 'text').text), 'Claude', r.model || model);
 }
-async function askGemini(user, pics) {
+async function askGemini(user, pics, system = SYSTEM) {
   const key = process.env.GEMINI_API_KEY; if (!key) return { by: 'Gemini', error: 'GEMINI_API_KEY is not set' };
   const base = (process.env.MF_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, '');
   const call = model => fetch(`${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`, { method: 'POST', signal: AbortSignal.timeout(170_000), headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [...pics.map(p => ({ inline_data: { mime_type: p.mime, data: p.data } })),
+    body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: 'user', parts: [...pics.map(p => ({ inline_data: { mime_type: p.mime, data: p.data } })),
       { text: user + '\n\nAnswer with one JSON object with the keys verdict ("ready" or "fix first"), score (1-10), looks_like, problems (list of {part, problem, severity "major"|"minor"}) and summary.' }] }],
       generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }) });
   let model = geminiPick || process.env.MF_REVIEW_GEMINI_MODEL || process.env.MF_GEMINI_MODEL || 'gemini-2.5-flash', r = await call(model);
@@ -80,12 +88,12 @@ async function askGemini(user, pics) {
   const j = await r.json(), t = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
   return clean(jsonOf(t), 'Gemini', model);
 }
-async function askOpenAI(user, pics) {
+async function askOpenAI(user, pics, system = SYSTEM) {
   const key = process.env.OPENAI_API_KEY; if (!key) return { by: 'OpenAI', error: 'OPENAI_API_KEY is not set' };
   const base = (process.env.MF_OPENAI_BASE_URL || 'https://api.openai.com').replace(/\/$/, ''), model = process.env.MF_REVIEW_OPENAI_MODEL || process.env.MF_OPENAI_MODEL || 'gpt-4.1';
   const call = () => fetch(`${base}/v1/chat/completions`, { method: 'POST', signal: AbortSignal.timeout(170_000), headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
     body: JSON.stringify({ model, temperature: 0.2, response_format: { type: 'json_schema', json_schema: { name: 'release_review', strict: true, schema: SCHEMA } },
-      messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: [...pics.map(p => ({ type: 'image_url', image_url: { url: `data:${p.mime};base64,${p.data}` } })), { type: 'text', text: user }] }] }) });
+      messages: [{ role: 'system', content: system }, { role: 'user', content: [...pics.map(p => ({ type: 'image_url', image_url: { url: `data:${p.mime};base64,${p.data}` } })), { type: 'text', text: user }] }] }) });
   let r = await call();
   for (let i = 0; i < 2 && (r.status === 429 || r.status >= 500); i++) {
     if (r.status === 429) { const e = await why(r.clone(), 'OpenAI'); if (/quota|billing/i.test(e.error)) return e; }
@@ -102,19 +110,21 @@ export function checkRequest(b) {
   const pics = (Array.isArray(b?.pictures) ? b.pictures : []).slice(0, MAX_PICTURES).map(p => ({ mime: String(p?.mime || ''), data: String(p?.data || ''), label: String(p?.label || '').slice(0, 80) }));
   if (!pics.length) return { error: 'at least one picture is needed' };
   for (const p of pics) { if (!MIMES.has(p.mime) || !/^[A-Za-z0-9+/=]+$/.test(p.data) || p.data.length * 0.75 > MAX_BYTES) return { error: 'pictures must be JPEG, PNG or WebP, base64, 4 MB or less each' }; }
-  return { id, title: String(b?.title || id).slice(0, 120), about: String(b?.about || '').slice(0, 3000), pics };
+  return { id, title: String(b?.title || id).slice(0, 120), about: String(b?.about || '').slice(0, 3000), pics,
+    target: b?.target === 'library' ? 'library' : 'game' };
 }
 
-export async function reviewModel({ id, title, about, pics }, ask = ASK) {
+export async function reviewModel({ id, title, about, pics, target }, ask = ASK) {
+  const library = target === 'library';
   const user = `Model: ${title} (library id ${id})\nWhat it is meant to be:\n${about || '(no description)'}\n\n` +
     `${pics.length} picture${pics.length > 1 ? 's' : ''} attached: ${pics.map((p, i) => `${i + 1}. ${p.label || 'render'}`).join('; ')}.\n` +
-    'Review it for release into the game.';
+    (library ? 'Review the visible quality of this ModelForge library candidate.' : 'Review it for release into the game.');
   const names = ['claude', 'gemini', 'openai'];
-  const out = await Promise.all(names.map(n => ask[n](user, pics).catch(e => ({ by: { claude: 'Claude', gemini: 'Gemini', openai: 'OpenAI' }[n], error: String(e?.status || e?.name || 'error').slice(0, 60) }))));
+  const out = await Promise.all(names.map(n => ask[n](user, pics, library ? LIBRARY_SYSTEM : SYSTEM).catch(e => ({ by: { claude: 'Claude', gemini: 'Gemini', openai: 'OpenAI' }[n], error: String(e?.status || e?.name || 'error').slice(0, 60) }))));
   const answered = out.filter(r => !r.error);
   return { id, title, at: new Date().toISOString(), reviews: out, all_answered: answered.length === 3, all_ready: answered.length === 3 && answered.every(r => r.verdict === 'ready'),
     // Edgar 2026-11-29: a vote. Two of the three reviewers saying ready releases the car.
-    ready_votes: answered.filter(r => r.verdict === 'ready').length, release: answered.filter(r => r.verdict === 'ready').length >= 2 };
+    ready_votes: answered.filter(r => r.verdict === 'ready').length, release: !library && answered.filter(r => r.verdict === 'ready').length >= 2 };
 }
 
 async function readBody(req, limit) {
@@ -124,11 +134,39 @@ async function readBody(req, limit) {
   return Buffer.concat(parts).toString('utf8');
 }
 
-export async function handleReleaseReview(req, res, url, { json }) {
-  if (url.pathname !== '/api/inbox/release-review' || req.method !== 'POST') return json(res, 404, { error: 'Not found' });
+async function sendBuildForReview(res, url, { json, send, buildEdit }) {
+  const id = url.searchParams.get('build') || '';
+  if (!ID.test(id)) return json(res, 400, { error: 'Invalid build ID' });
+  const job = await readJob(id).catch(error => {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  });
+  if (!job || job.status !== 'succeeded' || !job.model) return json(res, 404, { error: 'Finished build not found' });
+  const rigged = job.rigged?.file === 'model_rigged.glb';
+  const file = rigged ? 'model_rigged.glb' : 'model.glb';
+  const edit = rigged ? null : await buildEdit(id);
+  const bytes = await readFile(edit || join(GEN_DIR, id, file)).catch(error => {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  });
+  if (!bytes) return json(res, 404, { error: 'Model file not found' });
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  const savedHash = rigged ? job.rigged.sha256 : job.sha256;
+  if (!edit && savedHash && savedHash !== sha256) return json(res, 409, { error: 'Build changed. Retry after it finishes saving.' });
+  const metadata = Buffer.from(JSON.stringify({
+    sha256, file: edit ? 'edited-model.glb' : file, title: String(job.name || id).slice(0, 120), kind: job.kind,
+    summary: [job.instruction || job.prompt, job.purpose].filter(Boolean).join('\n').slice(0, 1500),
+  })).toString('base64url');
+  return send(res, 200, bytes, { 'Content-Type': 'model/gltf-binary', 'Cache-Control': 'private, no-store',
+    'X-MF-Review-Model': metadata });
+}
+
+export async function handleReleaseReview(req, res, url, { json, send, buildEdit, verifyToken = verifyActionsToken }) {
+  if (url.pathname !== '/api/inbox/release-review' || !['GET', 'POST'].includes(req.method)) return json(res, 404, { error: 'Not found' });
   const auth = String(req.headers.authorization || '');
-  const ok = auth.startsWith('Bearer ') && await verifyActionsToken(auth.slice(7), { workflow: 'release-review.yml', audience: AUDIENCE }).catch(() => null);
+  const ok = auth.startsWith('Bearer ') && await verifyToken(auth.slice(7), { workflow: 'release-review.yml', audience: AUDIENCE }).catch(() => null);
   if (!ok) return json(res, 403, { error: 'Forbidden' });
+  if (req.method === 'GET') return sendBuildForReview(res, url, { json, send, buildEdit });
   let b; try { b = JSON.parse(await readBody(req, 30 * 1024 * 1024)); } catch { return json(res, 400, { error: 'Bad request' }); }
   const r = checkRequest(b); if (r.error) return json(res, 400, r);
   console.log(`release review: ${r.id}, ${r.pics.length} picture(s)`);
