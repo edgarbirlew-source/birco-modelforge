@@ -1,0 +1,202 @@
+"""PBR material master from one base-colour image (PDF 17 material builds, 2026-11-29).
+
+usage: python engine/materials/derive_pbr.py ALBEDO.png OUT_DIR --res 2k --tile-m 0.6 --class wood --name "White Oak" [--words "..."]
+
+What is real here (deterministic, CPU, numpy + Pillow only, no cost):
+  - makes the base colour tile seamlessly (half-offset cross-fade over the seams), and measures the seam before and after
+  - removes baked light from the base colour (very low-frequency shading is divided out), keeps colour
+  - height from luminance detail (wrap-around band-pass), normal (OpenGL +Y, wrap-around gradient), ambient occlusion
+    (cavity from the height), roughness (class base value modulated by detail), metallic (class: metal = 1, else 0)
+  - resolution tiers 1k / 2k / 4k: every tier up to the requested one; tiers above the source size are upsampled
+    (Lanczos), which is recorded in material.json as "upsampled", never claimed as native detail
+  - material.json: maps, real-world tile size, class, opacity / transmission / emissive / subsurface flags, checks
+  - preview.glb: a 2 m floor plane and a 1 m sphere with the 1k maps, UVs set so one tile = the real tile size
+What it does not do: generate the base colour (the GPU step does), measure anything physical (values are class
+defaults, not lab measurements), or make a displacement mesh (height is a map only).
+"""
+import argparse, io, json, math, os, struct, hashlib
+import numpy as np
+from PIL import Image
+
+TIERS = {'1k': 1024, '2k': 2048, '4k': 4096}
+# class: (base roughness, metallic, opacity, transmission, emissive, subsurface, normal strength)
+CLASSES = {
+    'metal': (0.35, 1.0, False, False, False, False, 1.0), 'glass': (0.05, 0.0, True, True, False, False, 0.3),
+    'wood': (0.62, 0.0, False, False, False, False, 1.4), 'stone': (0.7, 0.0, False, False, False, False, 1.8),
+    'masonry': (0.85, 0.0, False, False, False, False, 2.4), 'concrete': (0.88, 0.0, False, False, False, False, 2.0),
+    'ceramic': (0.3, 0.0, False, False, False, False, 1.2), 'fabric': (0.92, 0.0, False, False, False, True, 1.6),
+    'plastic': (0.45, 0.0, False, False, False, False, 0.8), 'organic': (0.9, 0.0, False, False, False, True, 2.2),
+    'generic': (0.6, 0.0, False, False, False, False, 1.4)}
+SUBSURFACE_WORDS = ('marble', 'jade', 'wax', 'onyx', 'alabaster', 'leaf', 'leaves', 'skin', 'soap')
+OPACITY_WORDS = ('perforated', 'mesh', 'lattice', 'screen', 'grille', 'grate', 'lace')
+EMISSIVE_WORDS = ('led', 'neon', 'glow', 'emissive', 'backlit', 'light panel')
+
+
+def blur(a, r):
+    """Wrap-around box blur, three passes (close to Gaussian), on the last two axes."""
+    r = max(1, int(r))
+    for _ in range(3):
+        for ax in (0, 1):
+            c = np.cumsum(np.concatenate([np.take(a, range(-r - 1, 0), axis=ax), a, np.take(a, range(0, r), axis=ax)], axis=ax), axis=ax)
+            n = a.shape[ax]
+            hi = np.take(c, range(2 * r + 1, 2 * r + 1 + n), axis=ax); lo = np.take(c, range(0, n), axis=ax)
+            a = (hi - lo) / (2 * r + 1)
+    return a
+
+
+def seam_error(img):
+    """Mean step across the wrap seams divided by the mean step between neighbouring pixels (1.0 = invisible seam)."""
+    g = img.astype(np.float64)
+    inner = (np.abs(np.diff(g, axis=1)).mean() + np.abs(np.diff(g, axis=0)).mean()) / 2 + 1e-6
+    wrap = (np.abs(g[:, 0] - g[:, -1]).mean() + np.abs(g[0, :] - g[-1, :]).mean()) / 2
+    return float(wrap / inner)
+
+
+def make_tileable(rgb):
+    """Cross-fade the image with its half-offset copy so the edges meet; the centre keeps the original."""
+    h, w = rgb.shape[:2]
+    sh = np.roll(np.roll(rgb, h // 2, 0), w // 2, 1)
+    y = np.abs(np.linspace(-1, 1, h))[:, None]; x = np.abs(np.linspace(-1, 1, w))[None, :]
+    m = np.clip((np.maximum(x, y) - 0.6) / 0.35, 0, 1) ** 1.5   # 1 near the edges -> use the shifted copy
+    return rgb * (1 - m[..., None]) + sh * m[..., None]
+
+
+def derive(albedo, cls, words, res, tile_m):
+    base_r, metal, opac, trans, emis, sss, nstr = CLASSES.get(cls, CLASSES['generic'])
+    w = (words or '').lower()
+    sss = sss or any(k in w for k in SUBSURFACE_WORDS); opac = opac or any(k in w for k in OPACITY_WORDS); emis = any(k in w for k in EMISSIVE_WORDS)
+    src = np.asarray(albedo.convert('RGB'), dtype=np.float64) / 255.0
+    n = min(src.shape[:2]); src = src[:n, :n]
+    seam_before = seam_error(src)
+    tiled = src if seam_before < 1.6 else make_tileable(src)
+    seam_after = seam_error(tiled)
+    # baked light out: divide by the very low-frequency luminance, keep the mean brightness
+    lum = tiled @ np.array([0.2126, 0.7152, 0.0722])
+    low = blur(lum, n / 6)
+    delit = np.clip(tiled * (lum.mean() / np.clip(low, 0.05, None))[..., None], 0, 1)
+    L = delit @ np.array([0.2126, 0.7152, 0.0722])
+    # height: band-pass of luminance (fine + medium detail), 0..1
+    hgt = blur(L, max(1, n / 512)) - blur(L, n / 24)
+    hgt = (hgt - hgt.min()) / (np.ptp(hgt) + 1e-9)
+    # normal from height, wrap-around central differences; strength scaled to the texel size of the real tile
+    # relief depth: 1% of the tile (6 mm on a 0.6 m tile), times the class strength; slope in metres per metre
+    depth_m = 0.01 * tile_m * nstr / 1.4; texel = tile_m / n
+    dx = (np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)) * depth_m / (2 * texel); dy = (np.roll(hgt, -1, 0) - np.roll(hgt, 1, 0)) * depth_m / (2 * texel)
+    nor = np.dstack([-dx, dy, np.ones_like(hgt)]); nor /= np.linalg.norm(nor, axis=2, keepdims=True)   # OpenGL convention (+Y up)
+    # ambient occlusion: cavities (below the local mean height) darken
+    ao = np.clip(1 - 1.6 * np.clip(blur(hgt, n / 128) - hgt, 0, None) * 4, 0.35, 1)
+    # roughness: class base, rougher in fine detail and cavities, smoother on raised flat parts
+    detail = np.abs(L - blur(L, max(1, n / 256))); detail = detail / (detail.max() + 1e-9)
+    rough = np.clip(base_r + 0.18 * (detail - detail.mean()) + 0.08 * (1 - ao), 0.02, 1)
+    metallic = np.full_like(hgt, metal)
+    return {'basecolor': delit, 'normal': nor * 0.5 + 0.5, 'roughness': rough, 'metallic': metallic, 'ao': ao, 'height': hgt}, \
+        {'opacity': opac, 'transmission': trans, 'emissive': emis, 'subsurface': sss}, {'seam_before': seam_before, 'seam_after': seam_after, 'src_px': n}
+
+
+def resize_f(a, px):
+    """Lanczos resize of a float map (2-D or H x W x C), channel by channel, values kept in 0..1."""
+    if a.ndim == 3:
+        return np.dstack([resize_f(a[..., c], px) for c in range(a.shape[2])])
+    return np.clip(np.asarray(Image.fromarray(a.astype(np.float32)).resize((px, px), Image.LANCZOS)), 0, 1)
+
+
+def to_img(a, mode):
+    a = np.clip(a, 0, 1)
+    if mode == 'I;16':
+        return Image.fromarray((a * 65535 + 0.5).astype(np.uint16))   # 16-bit height
+    return Image.fromarray((a * 255 + 0.5).astype(np.uint8))
+
+
+def png(img):
+    b = io.BytesIO(); img.save(b, 'PNG', optimize=False); return b.getvalue()
+
+
+def sphere_plane(tile_m):
+    """A 2 m x 2 m floor plane (y = 0) and a 1 m sphere resting on it; UVs = metres / tile size."""
+    P, N, UV, I = [], [], [], []
+    for x, z in [(-1, -1), (1, -1), (1, 1), (-1, 1)]:
+        P.append((x, 0, z)); N.append((0, 1, 0)); UV.append(((x + 1) / tile_m, (z + 1) / tile_m))
+    I += [0, 2, 1, 0, 3, 2]
+    s, r = 64, 0.5
+    o = len(P)
+    for i in range(s + 1):
+        th = math.pi * i / s
+        for j in range(2 * s + 1):
+            ph = 2 * math.pi * j / (2 * s)
+            nx, ny, nz = math.sin(th) * math.cos(ph), math.cos(th), math.sin(th) * math.sin(ph)
+            P.append((r * nx, r + r * ny, r * nz)); N.append((nx, ny, nz)); UV.append((ph * r / tile_m, th * r / tile_m))
+    for i in range(s):
+        for j in range(2 * s):
+            a = o + i * (2 * s + 1) + j; b = a + 2 * s + 1
+            I += [a, a + 1, b, a + 1, b + 1, b]
+    return np.array(P, np.float32), np.array(N, np.float32), np.array(UV, np.float32), np.array(I, np.uint32)
+
+
+def preview_glb(maps1k, tile_m, name, flags):
+    P, N, UV, I = sphere_plane(tile_m)
+    orm = np.dstack([maps1k['ao'], maps1k['roughness'], maps1k['metallic']])
+    imgs = [png(to_img(maps1k['basecolor'], 'RGB')), png(to_img(maps1k['normal'], 'RGB')), png(to_img(orm, 'RGB'))]
+    blobs, views = [P.tobytes(), N.tobytes(), UV.tobytes(), I.tobytes()] + imgs, []
+    off = 0; binb = b''
+    for i, bl in enumerate(blobs):
+        pad = (-len(binb)) % 4; binb += b'\0' * pad
+        v = {'buffer': 0, 'byteOffset': len(binb), 'byteLength': len(bl)}
+        if i < 3: v['target'] = 34962
+        elif i == 3: v['target'] = 34963
+        views.append(v); binb += bl
+    binb += b'\0' * ((-len(binb)) % 4)
+    mat = {'name': name, 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicRoughnessTexture': {'index': 2}, 'metallicFactor': 1.0, 'roughnessFactor': 1.0},
+           'normalTexture': {'index': 1}, 'occlusionTexture': {'index': 2}}
+    if flags['transmission']:
+        mat['extensions'] = {'KHR_materials_transmission': {'transmissionFactor': 0.9}}; mat['pbrMetallicRoughness']['baseColorFactor'] = [1, 1, 1, 1]
+    j = {'asset': {'version': '2.0', 'generator': 'ModelForge derive_pbr.py'}, 'scene': 0, 'scenes': [{'nodes': [0], 'extras': {'material_preview': True, 'tile_m': tile_m}}],
+         'nodes': [{'name': name + ' preview', 'mesh': 0}],
+         'meshes': [{'name': 'preview', 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'TEXCOORD_0': 2}, 'indices': 3, 'material': 0}]}],
+         'materials': [mat], 'textures': [{'source': 0, 'sampler': 0}, {'source': 1, 'sampler': 0}, {'source': 2, 'sampler': 0}],
+         'samplers': [{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 10497, 'wrapT': 10497}],
+         'images': [{'bufferView': 4, 'mimeType': 'image/png'}, {'bufferView': 5, 'mimeType': 'image/png'}, {'bufferView': 6, 'mimeType': 'image/png'}],
+         'accessors': [{'bufferView': 0, 'componentType': 5126, 'count': len(P), 'type': 'VEC3', 'min': P.min(0).tolist(), 'max': P.max(0).tolist()},
+                       {'bufferView': 1, 'componentType': 5126, 'count': len(N), 'type': 'VEC3'},
+                       {'bufferView': 2, 'componentType': 5126, 'count': len(UV), 'type': 'VEC2'},
+                       {'bufferView': 3, 'componentType': 5125, 'count': len(I), 'type': 'SCALAR'}],
+         'bufferViews': views, 'buffers': [{'byteLength': len(binb)}]}
+    if flags['transmission']:
+        j['extensionsUsed'] = ['KHR_materials_transmission']
+    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * ((-len(js)) % 4)
+    return b'glTF' + struct.pack('<II', 2, 12 + 8 + len(js) + 8 + len(binb)) + struct.pack('<I', len(js)) + b'JSON' + js + struct.pack('<I', len(binb)) + b'BIN\0' + binb
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('albedo'); ap.add_argument('out')
+    ap.add_argument('--res', default='2k', choices=list(TIERS)); ap.add_argument('--tile-m', type=float, default=1.0)
+    ap.add_argument('--class', dest='cls', default='generic'); ap.add_argument('--name', default='Material'); ap.add_argument('--words', default='')
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    maps, flags, info = derive(Image.open(a.albedo), a.cls, a.words + ' ' + a.name, a.res, a.tile_m)
+    n = info['src_px']; files = {}
+    for tier, px in TIERS.items():
+        if px > TIERS[a.res]:
+            break
+        for k, arr in maps.items():
+            mode = 'RGB' if arr.ndim == 3 else ('I;16' if k == 'height' else 'L')
+            img = to_img(arr if px == n else resize_f(arr, px), mode)
+            f = 'mat_%s_%s.png' % (k, tier); b = png(img); open(os.path.join(a.out, f), 'wb').write(b)
+            files[f] = {'map': k, 'tier': tier, 'px': px, 'upsampled': px > n, 'sha256': hashlib.sha256(b).hexdigest(), 'bytes': len(b)}
+    m1k = {k: (v if n == 1024 else resize_f(v, 1024)) for k, v in maps.items()}
+    glb = preview_glb(m1k, a.tile_m, a.name, flags); open(os.path.join(a.out, 'preview.glb'), 'wb').write(glb)
+    checks = [
+        {'name': 'Base colour tiles without a seam', 'pass': info['seam_after'] < 1.6, 'detail': 'seam step %.2fx a normal pixel step (was %.2fx before)' % (info['seam_after'], info['seam_before'])},
+        {'name': 'Normal map tiles without a seam', 'pass': seam_error(maps['normal']) < 1.6, 'detail': '%.2fx' % seam_error(maps['normal'])},
+        {'name': 'Maps for every tier up to ' + a.res, 'pass': all(any(v['tier'] == t for v in files.values()) for t in TIERS if TIERS[t] <= TIERS[a.res]), 'detail': ', '.join(sorted({v['tier'] for v in files.values()}))},
+        {'name': 'Native resolution', 'pass': None, 'detail': 'base colour generated at %d px; larger tiers are upsampled, not new detail' % n},
+        {'name': 'Physical values', 'pass': None, 'detail': 'roughness and metallic are %s class defaults shaped by the image, not measured' % a.cls}]
+    mj = {'name': a.name, 'class': a.cls, 'tile_m': a.tile_m, 'resolution': a.res, 'source_px': n, 'normal_convention': 'OpenGL (+Y)', 'color_space': {'basecolor': 'sRGB', 'other': 'linear'},
+          'flags': flags, 'maps': files, 'height_range_m': round(0.01 * a.tile_m * CLASSES.get(a.cls, CLASSES['generic'])[6] / 1.4, 5), 'preview': 'preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = %.3f m)' % a.tile_m,
+          'derived_by': 'engine/materials/derive_pbr.py (deterministic)', 'checks': checks}
+    open(os.path.join(a.out, 'material.json'), 'w').write(json.dumps(mj, indent=1))
+    print(json.dumps({'files': len(files), 'seam_before': round(info['seam_before'], 2), 'seam_after': round(info['seam_after'], 2), 'preview_bytes': len(glb)}))
+
+
+if __name__ == '__main__':
+    main()
