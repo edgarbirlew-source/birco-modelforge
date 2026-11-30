@@ -622,6 +622,120 @@
    ]
   },
   {
+   "id": "cohen_talk_v1",
+   "use": "viewer",
+   "title": "Cohen talking, in layers (hair, clothes, moves, flip)",
+   "date": "2026-11-30",
+   "glb": "data/cohen_talk_v1.glb",
+   "sha256": "2da4962c8af1c8e171d71be93220295650934485c0ae50dbca6ca9dc9418e98f",
+   "closet": "closet/cohen_talk_v1.closet.json",
+   "thumb": "img/cohen_talk_v1.jpg",
+   "photos": [
+    "img/cohen_talk_v1.jpg"
+   ],
+   "summary": "The approved talking Cohen (v7 face, ears13; blink, smile and the spoken line) on the 47-bone rig of Cohen in layers, so he also walks, runs, sits, cheers, points and does a back flip (new Flip move under More moves). The head, eyes and mouth follow the head bone only, so his talking and ears are unchanged when he moves; Talk moves his mouth and Idle blinks. Closet: his own hair (default), Bald, Cohen's photo hair, buzz cut, beanie or cap (fitted to the v7 head; his own hair is tucked onto the skull under them), hoodie or T-shirt, long-sleeve or tank, shorts or trousers, sneakers, high-tops or boots, glasses or sunglasses; every piece takes any colour.",
+   "source": "Body and face: owner-review/cohen-ears9/cohen_full13_talking.glb (PR #535). Rig, moves and closet pieces: cohen_layers_v1. Weights copied from cohen_layers_v1 by nearest point; Flip made by tools/build_cohen_talk.py.",
+   "checks": [
+    [
+     "483,562 triangles (the approved full13 talking body, unchanged), 1.50 m tall, 47-bone rig of Cohen in layers. The GLB is about 1 MB: meshes, face shapes and texture are read from owner-review/cohen-ears9/cohen_full13_talking.glb (checked unchanged by sha256)",
+     true
+    ],
+    [
+     "Moves: cheer, idle, interact, point, run, sit, talk, walk and the new flip; face clips blink, smile and talk_spoken_line kept",
+     true
+    ],
+    [
+     "Head, eyes and inside of the mouth follow the head bone only (talking and ears unchanged when he moves)",
+     true
+    ],
+    [
+     "Full-detail character (use: viewer; Edgar 2026-11-30 chose a separate, higher triangle limit for full-detail characters: 500,000, all other characters keep 300,000). About 41 MB to load on a phone; Bald is his own hair pushed onto the skull and painted skin, so the head stays a little rounder than a shaved head; hair pieces were made for the v4 head and are fitted to the v7 head in the browser",
+     null
+    ],
+    [
+     "Look review (Edgar)",
+     null
+    ],
+    [
+     "Game copy: not in any game",
+     null
+    ]
+   ],
+   "kind": "character",
+   "category": "people",
+   "rig": {
+    "armature": "cohen_avatar_rig",
+    "bones": [
+     "hips",
+     "spine",
+     "chest",
+     "neck",
+     "head",
+     "upperarm.L",
+     "forearm.L",
+     "hand.L",
+     "thumb1.L",
+     "thumb2.L",
+     "thumb3.L",
+     "index1.L",
+     "index2.L",
+     "index3.L",
+     "middle1.L",
+     "middle2.L",
+     "middle3.L",
+     "ring1.L",
+     "ring2.L",
+     "ring3.L",
+     "pinky1.L",
+     "pinky2.L",
+     "pinky3.L",
+     "upperarm.R",
+     "forearm.R",
+     "hand.R",
+     "thumb1.R",
+     "thumb2.R",
+     "thumb3.R",
+     "index1.R",
+     "index2.R",
+     "index3.R",
+     "middle1.R",
+     "middle2.R",
+     "middle3.R",
+     "ring1.R",
+     "ring2.R",
+     "ring3.R",
+     "pinky1.R",
+     "pinky2.R",
+     "pinky3.R",
+     "thigh.L",
+     "shin.L",
+     "foot.L",
+     "thigh.R",
+     "shin.R",
+     "foot.R"
+    ],
+    "clips": [
+     "cheer",
+     "idle",
+     "interact",
+     "point",
+     "run",
+     "sit",
+     "talk",
+     "walk",
+     "flip"
+    ]
+   },
+   "layers": [
+    "body",
+    "hands",
+    "hair",
+    "top",
+    "bottoms",
+    "shoes"
+   ]
+  },
+  {
    "id": "dumpy_v2",
    "title": "Dumpy v2",
    "date": "2026-11-23",

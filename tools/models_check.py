@@ -88,7 +88,17 @@ def main():
             # Edgar 2026-11-27: full-detail viewer cars need far more polygons for their curves and cuts (game copies stay light)
             lim = 40 if m.get('use') == 'viewer' else 15
             if len(b) > lim * 1024 * 1024: fails.append(f"{m['id']}: over {lim} MB")
+        # a model may read meshes from a file already in the repo (cohen_talk_v1 reads the approved talking Cohen): it must be there, unchanged
+        for bf in [x for x in j.get('buffers', []) if x.get('uri') and not x['uri'].startswith('data:')]:
+            src = os.path.normpath(os.path.join(os.path.dirname(p), bf['uri']))
+            if not src.startswith(os.path.normpath(os.path.join(LIB, '..')) + os.sep) or not os.path.isfile(src): fails.append(f"{m['id']}: buffer {bf.get('uri')} missing"); continue
+            if hashlib.sha256(open(src, 'rb').read()).hexdigest() != (bf.get('extras') or {}).get('sha256'): fails.append(f"{m['id']}: {bf['uri']} changed since this model was built; rebuild it")
         print(('PASS ' if not [f for f in fails if f.startswith(m['id'] + ':')] else 'FAIL ') + m['id'], f'{len(b):,} bytes')
+    # Edgar 2026-11-30: full-detail characters (use: viewer, e.g. the talking Cohen) get their own, higher triangle limit in
+    # Perceptifx (character_viewer); they must be people/characters that say so in their checks
+    for m in lib['models']:
+        if m.get('kind') == 'character' and m.get('use') == 'viewer' and not any('Full-detail character' in c[0] for c in m.get('checks', [])):
+            fails.append(f"{m['id']}: a full-detail (viewer) character must say so in its checks")
     # categories: every library model sits in a known category
     cats = {c['id'] for c in lib.get('categories', [])}
     for m in lib['models']:
@@ -116,6 +126,7 @@ def main():
                 if L not in have and not any(it.get('layer') == L and it.get('default') for it in items):
                     fails.append(f"{m['id']}: layer {L} has no default closet item")
             for it in items:
+                if it.get('none'): continue   # e.g. bald: nothing worn, no file
                 ip = os.path.join(os.path.dirname(cp), it.get('file', ''))
                 if not os.path.isfile(ip): fails.append(f"{m['id']}: closet item {it.get('file')} missing"); continue
                 _, w = gltf(ip)

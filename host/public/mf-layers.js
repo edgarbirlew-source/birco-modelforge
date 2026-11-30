@@ -96,7 +96,8 @@ export class OutfitPanel {
         const c = await r.json(); if (this.root !== root) return false;
         for (const it of c.items || []) {
           if (this.options[it.layer]?.some(o => o.id === it.id)) continue;
-          (this.options[it.layer] = this.options[it.layer] || []).push({ id: it.id, label: it.label || it.id, def: !!it.default, node: null, meshes: [], file: new URL(it.file, new URL(closetUrl, location.href)).href });
+          (this.options[it.layer] = this.options[it.layer] || []).push(it.none ? { id: it.id, label: it.label || it.id, def: !!it.default, node: null, meshes: [], cap: !!it.cap, skin: it.skin }   /* e.g. bald: nothing worn */
+            : { id: it.id, label: it.label || it.id, def: !!it.default, node: null, meshes: [], fit: !!it.fit, cap: !!it.cap, skin: it.skin, file: new URL(it.file, new URL(closetUrl, location.href)).href });
         }
       } catch (e) { this.status('The closet could not be loaded: ' + e.message); }
     }
@@ -177,6 +178,22 @@ export class OutfitPanel {
     for (const opt of this.options[L] || []) { if (!opt.node) continue; const on = opt.id === id || !!opt.keep; opt.node.visible = on; for (const m of opt.meshes) m.visible = on; }   /* split-off parts of a one-piece model stay on: pieces are worn over them */
     if (this.choice[L] !== id) this.changed(L);   /* a piece picked for restyling may just have been taken off */
     this.choice[L] = id; if (this.colors[L] || (L === 'hair' && this.scalp?.length)) this.paint(L, this.colors[L] || null);
+    if (L === 'hair') this.baldCap(want?.cap ? want.skin : null);
+  }
+  /* hair that is part of the head (cohen_talk_v1): the _BALD attribute pushes it onto the skull (xyz) and paints it skin (w) */
+  baldCap(skin) {
+    this.root?.traverse(m => {
+      const g = m.isMesh && m.geometry, B = g?.attributes?._bald; if (!B) return;
+      const P = g.attributes.position, C = g.attributes.color, u = m.userData;
+      if (!u.mfCap) u.mfCap = { p: P.array.slice(), c: C ? C.array.slice() : null };
+      const on = !!skin; if (u.mfCap.on === on) return; u.mfCap.on = on;
+      for (let i = 0; i < B.count; i++) {
+        const w = B.getW(i); if (!w) continue;
+        for (let k = 0; k < 3; k++) P.array[i * 3 + k] = u.mfCap.p[i * 3 + k] + (on ? B.array[i * 4 + k] : 0);
+        if (C) for (let k = 0; k < 3; k++) { const o = u.mfCap.c[i * C.itemSize + k]; C.array[i * C.itemSize + k] = on ? o + (skin[k] - o) * w : o; }
+      }
+      P.needsUpdate = true; if (C) C.needsUpdate = true; g.computeBoundingSphere();
+    });
   }
   /* bald: the scalp takes the colour of the hands (their texture averaged), not the hair-brown it has under the hair */
   skinTone() {

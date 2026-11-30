@@ -1,5 +1,5 @@
 {
- "version": "model-rules 2026-11-23.3",
+ "version": "model-rules 2026-11-30.1",
  "about": "Rules Perceptifx runs on every ModelForge model before it goes live. Each rule comes from one of Edgar's verdicts. status active = enforced; candidate = waiting for Edgar's yes. severity block = fails the publish gate; warn = reported only.",
  "rules": [
   {
@@ -24,6 +24,7 @@
       "vehicle": 400000,
       "vehicle_viewer": 2000000,
       "character": 300000,
+      "character_viewer": 500000,
       "prop": 200000
      }
     }
