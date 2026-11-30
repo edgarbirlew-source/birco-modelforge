@@ -1,0 +1,103 @@
+{
+ "id": "job-20261130T224316Z-aefa77",
+ "title": "Medieval Trestle Table",
+ "at": "2026-11-30T23:21:57.840Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A sound trestle table with splayed A-style leg frames and two matching plank benches, but the wood reads as a smooth, noisy brown procedural finish with patchy texture artifacts rather than rough-hewn adzed oak.",
+   "problems": [
+    {
+     "part": "Table trestle legs (three-quarter view, inner faces below the tabletop)",
+     "problem": "Dark grey/black smeared patches that look like stretched or badly baked texture rather than wood shading.",
+     "severity": "major"
+    },
+    {
+     "part": "Bench and table legs and stretchers (three-quarter and rear views, especially th",
+     "problem": "Scattered white and pink speckles and blotches that break the wood material and look like texture errors.",
+     "severity": "major"
+    },
+    {
+     "part": "Near bench seat, right end (side-left view)",
+     "problem": "Blurred pale smudge on the seat's front edge where the texture appears washed out or stretched.",
+     "severity": "minor"
+    },
+    {
+     "part": "Underside of table, centre (three-quarter view)",
+     "problem": "A pinkish, discoloured block is visible beneath the tabletop and does not match the surrounding oak.",
+     "severity": "minor"
+    },
+    {
+     "part": "All wooden surfaces",
+     "problem": "The surfaces are smooth, with cleanly rounded edges and fine uniform noise. There are no adze marks, visible grain, checks or uneven planks, so the requested rough-hewn medieval oak look is missing.",
+     "severity": "major"
+    },
+    {
+     "part": "Tabletop",
+     "problem": "The top reads as one smooth slab with an apron underneath, not as thick boards. No plank seams are visible.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The table and bench layout and proportions work, and the splayed trestle legs with low stretchers suit the period. However, the material lets it down: there are dark smears, white and pink blotches across the legs and stretchers, and no rough adzed oak character. Clean up the texture and add plank seams and hewn surface detail before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "wooden bench and table set",
+   "problems": [
+    {
+     "part": "overall surface",
+     "problem": "texture lacks distinct wood grain or adzed detailing, appearing noisy and uniform",
+     "severity": "major"
+    },
+    {
+     "part": "edges",
+     "problem": "soft and overly rounded bevels diminish the appearance of solid timber carpentry",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model matches the basic trestle form but suffers from undefined wood textures and overly soft edges."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 7,
+   "looks_like": "A medieval-style trestle table with two benches, generally matching the intended 14th-century oak furniture.",
+   "problems": [
+    {
+     "part": "benches (seat planks)",
+     "problem": "Visible texture stretching and a patch of mismatched color on the left bench seat (side view, image 3) and right bench seat (rear view, image 4).",
+     "severity": "minor"
+    },
+    {
+     "part": "table and bench legs (bottoms)",
+     "problem": "Leg bottoms have a noticeably different, lighter color, possibly due to missing or incorrect texture alignment.",
+     "severity": "minor"
+    },
+    {
+     "part": "tabletop and bench seats (all surfaces)",
+     "problem": "Wood texture is repetitive and lacks the rough-hewn, adzed look expected for medieval oak; appears too uniform and smooth for the stated use.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has a solid silhouette and the proportions of a medieval trestle table set, but the wood texture is too clean and repetitive for a rough-hewn 14th-century look. There are some texture mismatches and stretching on the benches and leg bottoms. Improve the wood material to look rougher and more varied, and fix the texture seams for a higher-quality historical asset."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "11f4235c9a23987cfdc3ebd916a9f1bf151513eb40dfed4b31ad94d7719a30e4",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

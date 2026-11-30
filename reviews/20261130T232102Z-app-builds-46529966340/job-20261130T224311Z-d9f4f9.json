@@ -1,0 +1,103 @@
+{
+ "id": "job-20261130T224311Z-d9f4f9",
+ "title": "Medieval Stone Well",
+ "at": "2026-11-30T23:21:32.812Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A convincing stylised round fieldstone well with two timber posts, a rope-wound windlass and crank, a hanging bucket and a mossy shingled gable roof that closely matches the brief, but the well opening and the bucket fittings are visibly broken.",
+   "problems": [
+    {
+     "part": "Well opening / inner shaft (three-quarter view)",
+     "problem": "The inside of the well shows fragmented, splotchy geometry or texture with black holes and smeared patches instead of a clean stone shaft or dark water. It reads as broken mesh or bad texture projection.",
+     "severity": "major"
+    },
+    {
+     "part": "Rope between windlass drum and bucket",
+     "problem": "The hanging rope is a stiff, smooth grey rod with no fibre or rope texture. It looks like a metal stick rather than rope.",
+     "severity": "major"
+    },
+    {
+     "part": "Bucket handle and handle lugs",
+     "problem": "The handle and the ball-shaped lugs are bright white/grey and look untextured. They do not match the weathered materials on the rest of the model and look like placeholder geometry.",
+     "severity": "minor"
+    },
+    {
+     "part": "Inner top rim of well wall near the posts (three-quarter view)",
+     "problem": "Scattered pale and dark speckled texture fragments bleed across the inner rim stones, consistent with texture seam or projection errors.",
+     "severity": "minor"
+    },
+    {
+     "part": "Roof edges and gable boards (front and rear views)",
+     "problem": "Small black flecks and speckle noise run along the bargeboard and roof edges.",
+     "severity": "minor"
+    },
+    {
+     "part": "Roof shingles",
+     "problem": "Shingles appear as a flat painted relief with no visible thickness at the gable ends. The roof reads as a thin shell in silhouette.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall design, proportions and moss and stone texturing fit a 14th-century village well well. However, the interior of the well opening is visibly corrupted, and the rope is a rigid untextured rod, so the model is not library-ready. Fix the well shaft geometry and texture, give the rope and bucket handle proper materials, and clean up the speckle artifacts on the rim and roof edges."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "stylized medieval stone well",
+   "problems": [
+    {
+     "part": "bucket handle",
+     "problem": "untextured white geometry artifacts at rope connection",
+     "severity": "major"
+    },
+    {
+     "part": "well shaft interior",
+     "problem": "messy surface geometry and noisy texture stretching",
+     "severity": "minor"
+    },
+    {
+     "part": "stone and wood surfaces",
+     "problem": "hand-painted stylized look rather than requested realistic finish",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset fits the medieval silhouette well, but requires fixes for prominent bucket artifacts, interior geometry noise, and texture realism."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A medieval stone well with a shingled roof, timber posts, windlass, and bucket, matching the 14th-century village style well.",
+   "problems": [
+    {
+     "part": "roof shingles",
+     "problem": "Some shingles appear slightly merged or lack depth, giving a mildly stylized look rather than full realism.",
+     "severity": "minor"
+    },
+    {
+     "part": "bucket handle",
+     "problem": "The bucket handle appears slightly thick and stylized compared to historical references, but is not a major issue for most uses.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This is a strong, visually convincing medieval well model with appropriate mossy stone, weathered wood, and rope textures. The proportions and construction are consistent with the intended 14th-century style. Minor stylization in the shingles and bucket handle does not detract from its suitability for historical or cultural scenes."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "glb_sha256": "3e8959c8ff2b7b982d215d91a08ebeb5157796a5d730e20586e664971246237a",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
