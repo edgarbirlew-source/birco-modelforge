@@ -355,6 +355,156 @@
           ]
         }
       ]
+    },
+    {
+      "id": "pdf-02-deciduous-02",
+      "title": "Scene kit: pin oak, bur oak and American elm",
+      "category": "world",
+      "spacing": 34,
+      "models": [
+        {
+          "id": "ls-tdec-pin-oak",
+          "title": "Pin oak",
+          "version": "v1",
+          "summary": "Procedural species specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/quercus-palustris/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "ba483b6e2f8e8fe95df8f1eb4cbd86003bf6f76926275129e6192ea324583e27"
+            }
+          ]
+        },
+        {
+          "id": "ls-tdec-bur-oak",
+          "title": "Bur oak",
+          "version": "v1",
+          "summary": "Procedural species specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/quercus-macrocarpa/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "30b4cc1964b1d42a8d7405e6fa3417ce0381e8206b1789bfe65427b9ef98587c"
+            }
+          ]
+        },
+        {
+          "id": "ls-tdec-american-elm",
+          "title": "American elm",
+          "version": "v1",
+          "summary": "Procedural species specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/ulmus-americana/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "452252d58b14ebfcdff73bc6de2887cf3bd4a086d13e5f044edbddb6efc047e3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdf-03-city-03",
+      "title": "Scene kit: historic and modern city buildings",
+      "category": "world",
+      "spacing": 40,
+      "models": [
+        {
+          "id": "world-city-historic-brick-infill",
+          "title": "Historic brick infill",
+          "version": "v1",
+          "summary": "Original mansard infill design. PDF 03 page 1, City > historic and modern buildings.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "3f6f79394359869d57fe7d541f7e680f31c1fc96e49f55c0a8c794747aae9f4f"
+            }
+          ]
+        },
+        {
+          "id": "world-city-modern-cantilever-building",
+          "title": "Modern cantilever building",
+          "version": "v1",
+          "summary": "Original exhibition building. PDF 03 page 1, City > historic and modern buildings.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "f1522054305aeb372fe38aa51dc2ba01d134bc880f40ef0a5e513ca82ff53a5c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdf-03-street-01",
+      "title": "Scene kit: streetlight and traffic signal",
+      "category": "world",
+      "spacing": 12,
+      "models": [
+        {
+          "id": "world-street-single-arm-led-light",
+          "title": "Single-arm LED streetlight",
+          "version": "v1",
+          "summary": "Original roadway light design. PDF 03 page 1, Street furniture > lights.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "e1c9b53f0d416fef33ac56bde8010aeaedef5c081537ed5cd5f336bbd63b30e0"
+            }
+          ]
+        },
+        {
+          "id": "world-street-three-aspect-traffic-signal",
+          "title": "Three-aspect traffic signal",
+          "version": "v1",
+          "summary": "Original traffic signal design. PDF 03 page 1, Street furniture > signals. Static preview has a separate animated source export.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "1963a347843b86d72aca807f49491b4f5f85e73146e22c2633d5d579005f5210"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
