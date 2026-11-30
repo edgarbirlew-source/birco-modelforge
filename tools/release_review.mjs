@@ -75,7 +75,12 @@ async function prepareCandidate(entry, work) {
     await mkdir(technical, { recursive: true });
     await writeFile(join(technical, entry.id + '.json'), JSON.stringify(gate, null, 1) + '\n');
   }
-  if (run.status !== 0 || !gate) throw new Error(gate ? 'PerceptiFX technical gate failed. See technical/' + entry.id + '.json' : 'PerceptiFX could not complete');
+  // A failed technical gate still leaves the four review renders. Work-order builds use 300,000
+  // triangles (prop cap is 200,000) and generated vehicles often have one material, so the gate
+  // can FAIL after the pictures exist. Keep the report in technical/ and still send the pictures
+  // to Claude, Gemini and OpenAI. Missing renders or a missing gate remain hard errors.
+  if (!gate) throw new Error('PerceptiFX could not complete');
+  if (run.status !== 0) entry.technical_failed = true;
   const renders = gate.results[0].qc.renders;
   const pictures = [];
   for (const angle of ['three_quarter', 'front', 'side_left', 'rear']) {
@@ -141,12 +146,14 @@ for (const id of ids) {
   if (!r.ok) { console.log(`${id}: app answered ${r.status} ${(await r.text()).slice(0, 200)}`); failed++; rows.push(`| ${entry.title} | app error ${r.status} | | | |`); continue; }
   const rev = await r.json();
   if (candidate) rev.glb_sha256 = entry.sha256;
+  if (entry.technical_failed) rev.technical_failed = true;
   rev.pictures = pictures.map(p => p.label);
   await writeFile(join(out, id + '.json'), JSON.stringify(rev, null, 1) + '\n');
   const cell = x => x.error ? `no answer (${x.error})` : `${x.verdict}, ${x.score}/10`;
   const by = n => rev.reviews.find(x => x.by === n) || { error: 'missing' };
   const votes = rev.reviews.filter(x => !x.error && x.verdict === 'ready').length;   // Edgar 2026-11-29: a vote, 2 of 3 "ready" releases the car
-  rows.push(`| ${entry.title} | ${cell(by('Claude'))} | ${cell(by('Gemini'))} | ${cell(by('OpenAI'))} | ${votes >= 2 ? `${candidate ? 'visual review passed' : 'release'} (${votes} of 3 ready)` : rev.all_answered ? `fix first (${votes} of 3 ready)` : `incomplete (${votes} ready so far)`} |`);
+  const tech = entry.technical_failed ? ' (technical gate failed; visual review still ran)' : '';
+  rows.push(`| ${entry.title} | ${cell(by('Claude'))} | ${cell(by('Gemini'))} | ${cell(by('OpenAI'))} | ${votes >= 2 ? `${candidate ? 'visual review passed' : 'release'} (${votes} of 3 ready)` : rev.all_answered ? `fix first (${votes} of 3 ready)` : `incomplete (${votes} ready so far)`}${tech} |`);
   details.push(`### ${entry.title} (\`${id}\`)\n\nPictures: ${rev.pictures.join(', ')}\n\n` + rev.reviews.map(x => x.error ? `**${x.by}**: no answer (${x.error})` :
     `**${x.by}** (${x.model}): ${x.verdict}, ${x.score}/10. ${x.summary}\n` + x.problems.map(p => `- ${p.severity}: ${p.part ? p.part + ': ' : ''}${p.problem}`).join('\n')).join('\n\n'));
   if (!rev.all_answered) failed++;
