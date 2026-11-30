@@ -1,0 +1,103 @@
+{
+ "id": "job-20261130T183234Z-4911ba",
+ "title": "Rusted Iron",
+ "at": "2026-11-30T19:37:16.808Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A material preview of grey metal with scattered raised orange-brown rust flakes on a sphere and plane; it reads as rusty metal, but the grey base is too smooth and clean for convincing rusted iron, and the texture has visible mapping faults.",
+   "problems": [
+    {
+     "part": "sphere, front view vertical centre line",
+     "problem": "A hard UV seam runs top to bottom. The rust patches are cut off and mismatched across it, so the texture does not tile or wrap seamlessly.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere top pole (three-quarter and front views)",
+     "problem": "The texture pinches and smears into radial streaks at the pole, which is visible spherical-projection distortion.",
+     "severity": "major"
+    },
+    {
+     "part": "base metal areas on sphere and plane",
+     "problem": "The grey iron between the patches is a flat, uniform, almost plastic grey. It has no pitting, staining, roughness variation or oxidation gradient, so it does not read as aged iron.",
+     "severity": "major"
+    },
+    {
+     "part": "rust patch edges",
+     "problem": "The patches look like separate polygonal decals laid on top of the metal. Their hard cut edges and dark faux-thickness rims do not blend into the surrounding metal.",
+     "severity": "minor"
+    },
+    {
+     "part": "plane",
+     "problem": "The same rust shapes repeat in an obvious tiling pattern across the plane.",
+     "severity": "minor"
+    },
+    {
+     "part": "sphere lower area (side and front views)",
+     "problem": "Soft, blurry orange smudges around the patch borders look like low-resolution bleeding rather than rust runoff.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material roughly suggests rusty metal, but it shows a clear texture seam down the sphere and pinching at the pole. The clean grey base looks more like painted plastic with rust stickers than corroded iron. Fix the seams and pole distortion and add wear and variation to the base metal before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "broken rusty tiles embedded in smooth grey plastic",
+   "problems": [
+    {
+     "part": "material mapping",
+     "problem": "prominent vertical UV seam and severe polar pinching on the sphere",
+     "severity": "major"
+    },
+    {
+     "part": "surface layers",
+     "problem": "unnatural sharp plate boundaries with blurry depth transitions over a plain grey base",
+     "severity": "major"
+    }
+   ],
+   "summary": "The material shows severe mapping seams, polar distortion, and an unconvincing distribution of rust flakes over a featureless base."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This looks like a stylized or procedural rusted iron material, but the rust patches are very regular and the seam is highly visible.",
+   "problems": [
+    {
+     "part": "sphere (front view)",
+     "problem": "There is a very visible vertical seam where the texture does not align, breaking the illusion of a continuous surface.",
+     "severity": "major"
+    },
+    {
+     "part": "material overall",
+     "problem": "Rust patches are too uniform in shape and spacing, making the material look artificial and repetitive rather than natural.",
+     "severity": "major"
+    },
+    {
+     "part": "material overall",
+     "problem": "Rust appears to float above the surface rather than blend naturally with the iron base, lacking convincing depth or edge blending.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material has a strong seam and the rust pattern is too repetitive and artificial for a realistic rusted iron look. Improve the texture mapping to eliminate the seam and vary the rust shapes and distribution for a more natural appearance. Consider blending the rust edges better into the iron base for added realism."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "8486946565489f19af71eedc113acb2104470ddb41d8da77c9b11abe4d73f0ab",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

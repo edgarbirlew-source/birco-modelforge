@@ -1,0 +1,133 @@
+{
+ "id": "job-20261130T182304Z-40eb07",
+ "title": "Loading Dock Bay",
+ "at": "2026-11-30T19:36:53.526Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A dark dock-seal frame around a grey roll-up door, sitting on two concrete blocks with a leveler plate between them; it reads as a loading dock bay, but it has texture corruption, stray geometry and a weak concrete dock edge.",
+   "problems": [
+    {
+     "part": "Left side face of the seal/door housing",
+     "problem": "The side carries a garbled, blue-white pattern of pseudo-text glyphs instead of fabric or steel. It is very prominent in the three-quarter and side views.",
+     "severity": "major"
+    },
+    {
+     "part": "Ground below the model, front-left",
+     "problem": "A long, thin stray sliver or plane sticks out diagonally beneath the base. It shows in the three-quarter and side views and is not part of the dock.",
+     "severity": "major"
+    },
+    {
+     "part": "Bottom corners of the concrete blocks",
+     "problem": "Small loose specks of geometry float off the lower corners in the front and rear views.",
+     "severity": "minor"
+    },
+    {
+     "part": "Black dock seal pads and concrete blocks",
+     "problem": "The surfaces are covered in white and yellow speckle noise, which reads as texture artifacts rather than photorealistic rubber or concrete.",
+     "severity": "major"
+    },
+    {
+     "part": "Leveler plate edges and top surface",
+     "problem": "Dark splotches and broken edges along the leveler perimeter make it look torn or noisy.",
+     "severity": "minor"
+    },
+    {
+     "part": "Concrete dock edge",
+     "problem": "The concrete is only two separate pedestal blocks rather than a continuous dock edge with the leveler set into it, so the dock does not read as a solid platform.",
+     "severity": "minor"
+    },
+    {
+     "part": "Dock leveler lip and hydraulic parts",
+     "problem": "No clear hinged lip is visible at the front of the leveler. The underside framing is crude and partly open.",
+     "severity": "minor"
+    },
+    {
+     "part": "Dock bumpers",
+     "problem": "The black bumpers sit as flat slabs on top of the concrete instead of being mounted on the dock face where a trailer would contact them.",
+     "severity": "minor"
+    },
+    {
+     "part": "Yellow safety striping",
+     "problem": "The striping is only thin lines on the concrete tops and is barely visible from the front.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall layout reads as a loading dock with a seal, roll-up door, leveler and concrete bases. The garbled glyph texture on the side, the stray sliver of geometry under the base and the heavy speckle noise across the materials need fixing before this goes in the library. The concrete edge, the leveler lip and the bumper placement would also benefit from being made more convincing."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "warehouse loading dock frame",
+   "problems": [
+    {
+     "part": "outer left side",
+     "problem": "Severe texture corruption with garbled script pattern instead of industrial materials",
+     "severity": "major"
+    },
+    {
+     "part": "base",
+     "problem": "Stray polygon edge artifact floating beneath the structure",
+     "severity": "minor"
+    },
+    {
+     "part": "rear frame",
+     "problem": "Flat, untextured planar backing lacking architectural depth",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Model has significant texture mapping issues on side surfaces and requires texture replacement before library inclusion."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This reads as a loading dock bay with a dock leveler, bumpers, dock seal, and roll-up door, but the photorealism and material quality are lacking.",
+   "problems": [
+    {
+     "part": "dock leveler plate and surrounding floor",
+     "problem": "Surface appears unnaturally flat and has visible speckling/noise, lacking realistic metal or concrete texture.",
+     "severity": "major"
+    },
+    {
+     "part": "dock bumpers",
+     "problem": "Material is too smooth and uniform, not reading as rubber; lacks wear or realistic surface detail.",
+     "severity": "minor"
+    },
+    {
+     "part": "dock seal (fabric surround)",
+     "problem": "Texture on the left side is low resolution and repetitive, not convincingly fabric or weathered.",
+     "severity": "major"
+    },
+    {
+     "part": "yellow safety striping",
+     "problem": "Stripes are faint and lack crispness; appear faded and not like painted safety lines.",
+     "severity": "minor"
+    },
+    {
+     "part": "overall materials",
+     "problem": "All surfaces (concrete, metal, rubber, fabric) lack realistic roughness, reflectivity, and detail; model looks more like a CAD render than a photorealistic asset.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model's shapes and proportions are correct for a loading dock bay, but the materials and textures do not achieve the intended photorealistic warehouse look. The dock seal and floor textures are especially weak, and the overall asset appears flat and artificial. Improve all material maps and add realistic surface detail to reach the required quality for in-game use."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "dda0b0015c3261dc6022477108cd689547edff469a3acf5fbc8eb6b52307210c",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

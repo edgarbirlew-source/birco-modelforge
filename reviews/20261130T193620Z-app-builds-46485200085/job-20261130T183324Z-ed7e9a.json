@@ -1,0 +1,87 @@
+{
+ "id": "job-20261130T183324Z-ed7e9a",
+ "title": "Frosted Glass",
+ "at": "2026-11-30T19:37:38.427Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A material preview sphere and plane covered in opaque teal-olive Voronoi cells with pale grout-like lines, which reads as crackle glaze or mosaic tile rather than frosted glass.",
+   "problems": [
+    {
+     "part": "Overall material",
+     "problem": "Shows no translucency, light diffusion or milky softness; the surface is opaque and reads as tiled or crazed ceramic, not frosted glass.",
+     "severity": "major"
+    },
+    {
+     "part": "Surface pattern",
+     "problem": "A strong cellular crack network dominates the surface, where frosted glass should have a fine, even grain; the material does not match the requested subject.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, front view centre",
+     "problem": "A vertical UV seam runs down the middle, with cells cut off and misaligned across it.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, side-left and rear views",
+     "problem": "Bright yellow-orange line artifacts appear along a seam, at the centre-right in the side view and the upper-left of centre in the rear view.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top pole",
+     "problem": "Cells pinch and converge toward the pole, which is visible in the three-quarter view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Cell edges on sphere and plane",
+     "problem": "Cell borders look dotted, noisy and aliased instead of clean.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material does not read as frosted glass. It is an opaque, cracked mosaic-like surface with no translucency or soft diffusion. Visible UV seams, including a bright yellow seam artifact, and pole pinching on the sphere also need fixing before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "cracked mosaic stone or voronoi paving",
+   "problems": [
+    {
+     "part": "surface material",
+     "problem": "Resembles a cracked or mosaic cell pattern rather than uniform frosted glass",
+     "severity": "major"
+    },
+    {
+     "part": "sphere surface",
+     "problem": "Noticeable vertical texture seam across the surface",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material fails to convey frosted glass, appearing instead as cracked voronoi tiles with a visible UV seam."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "This model reads as a frosted glass material with a cracked or mosaic pattern, applied to both a sphere and a plane.",
+   "problems": [],
+   "summary": "The frosted glass effect is visually convincing, with a consistent pattern and appropriate surface qualities. The material appears evenly applied across both the sphere and the ground plane, with no visible seams, stretching, or texture misalignment. There are no obvious defects or missing elements. This asset is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "glb_sha256": "729fae2db7b0631550da45036a83afa03de3c9737f0034f3c618da5f69b9545a",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
