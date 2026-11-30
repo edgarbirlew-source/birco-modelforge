@@ -1,0 +1,94 @@
+{
+ "id": "job-20261130T120331Z-40d183",
+ "title": "Polished White Marble",
+ "at": "2026-11-30T19:50:49.915Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A material preview sphere and plane with a white-grey base cut by a network of tan, gritty-filled cracks; it reads more like cracked plaster, crackle glaze or dried earth than polished white marble, and it shows no polished sheen.",
+   "problems": [
+    {
+     "part": "Overall pattern (sphere and plane)",
+     "problem": "The veining is a cellular network of angular cracks filled with granular tan material. It looks like cracked mud or crazed plaster rather than marble's flowing, soft-edged grey or gold veins.",
+     "severity": "major"
+    },
+    {
+     "part": "Surface finish (all views)",
+     "problem": "The surface looks matte and diffuse, with no sharp specular highlight or reflection on the sphere, so it does not read as polished.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, front view, vertical centre line",
+     "problem": "A visible UV seam runs top to bottom down the middle of the sphere, where the vein pattern and shading break abruptly.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top pole (three-quarter view)",
+     "problem": "The texture pinches at the pole, and veins converge radially into a starburst.",
+     "severity": "minor"
+    },
+    {
+     "part": "Crack fill colour",
+     "problem": "The tan, speckled fill inside the veins looks like dirt or sand. It makes the white marble read as stained or weathered.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material does not yet read as polished white marble. The vein pattern looks like a crack network with gritty brown fill, and the surface lacks the glossy reflections of polished stone. There is also an obvious UV seam down the front of the preview sphere and pinching at the pole, so the pattern and gloss should be reworked before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "cracked stone tile or fragmented marble material",
+   "problems": [
+    {
+     "part": "sphere top pole",
+     "problem": "Severe UV pinching and texture distortion at the pole",
+     "severity": "major"
+    },
+    {
+     "part": "sphere center front",
+     "problem": "Prominent vertical texture seam and mirroring artifact",
+     "severity": "major"
+    },
+    {
+     "part": "material surface",
+     "problem": "Lacks the high-gloss specular reflections typical of polished marble",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Texture mapping shows visible seams and severe polar distortion. Surface finish appears matte rather than polished marble."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This looks like a polished white marble material, but there is a visible seam or texture mismatch on the front of the sphere.",
+   "problems": [
+    {
+     "part": "sphere (front view)",
+     "problem": "Obvious vertical seam or texture mismatch, breaking the continuity of the marble veins.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The material generally reads as polished white marble and the veining is convincing. However, the visible seam on the front of the sphere is a major issue for any close-up or tiled use. Please fix the texture seam to ensure seamless tiling and consistent appearance."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "035f93b6a8a40dd76573617406d9bf01c18f73adae2cfdebf6f2b99b61716a0f",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

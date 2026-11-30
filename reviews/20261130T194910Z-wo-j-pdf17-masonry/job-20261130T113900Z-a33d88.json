@@ -1,0 +1,94 @@
+{
+ "id": "job-20261130T113900Z-a33d88",
+ "title": "Fieldstone Wall",
+ "at": "2026-11-30T19:50:25.578Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A stone-texture preview sphere sitting on a flat stone-paved plane, which looks like a material swatch rather than the requested fieldstone wall.",
+   "problems": [
+    {
+     "part": "Overall shape",
+     "problem": "There is no wall geometry at all. The asset is a sphere and a flat square plane, not a wall of stacked fieldstones with height, length and thickness.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, front view, vertical centre line",
+     "problem": "A hard texture seam runs top to bottom down the middle, and the stones and mortar lines do not continue across it.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, top pole (three-quarter view)",
+     "problem": "The texture pinches and swirls into a star at the pole, where the stones are stretched and distorted.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere, upper and lower bands",
+     "problem": "The stones are squashed and stretched toward the poles, so the stone scale is inconsistent with the rest of the surface.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane",
+     "problem": "It uses a different flagstone paving texture from the sphere, and from the side it is a paper-thin sheet with no thickness. It reads as a separate preview floor rather than part of a wall.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This is a stone material preview on a sphere, not a fieldstone wall model, so it does not match the request. The sphere also has a visible texture seam down the front and pinching at the top pole. The stone texture itself looks decent and could be reused on real wall geometry with clean UVs."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "fieldstone wall material on a preview sphere",
+   "problems": [
+    {
+     "part": "sphere center",
+     "problem": "prominent vertical texture seam visible along the meridian",
+     "severity": "major"
+    },
+    {
+     "part": "sphere top pole",
+     "problem": "texture pinching and distortion at the polar cap",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The fieldstone texture shows strong surface detail but suffers from an unaligned vertical UV seam and noticeable polar distortion on the sphere."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This reads as a stylized fieldstone wall texture, but the seam is very obvious and disrupts the illusion of a continuous stone surface.",
+   "problems": [
+    {
+     "part": "Texture seam (front view)",
+     "problem": "There is a very visible vertical seam where the texture does not align, breaking the illusion of a seamless stone wall.",
+     "severity": "major"
+    },
+    {
+     "part": "Top of sphere",
+     "problem": "The stones at the top are distorted and unnaturally pinched, which looks unrealistic for a wall material.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The texture and material read well as stylized fieldstone, but the visible seam is a major issue for any tiling or repeating use. Fix the texture seam and try to reduce the distortion at the poles for a more convincing result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "f309898e9a77f4f5a20590df8d50789a6ab349d9a369af2084e32aba5e0c3168",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

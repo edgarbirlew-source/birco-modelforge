@@ -1,0 +1,89 @@
+{
+ "id": "job-20261130T110101Z-ac9d73",
+ "title": "Poured Concrete Wall",
+ "at": "2026-11-30T19:49:35.274Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A textured concrete sphere sitting on a flat concrete-textured ground plane, which does not match the requested poured concrete wall at all.",
+   "problems": [
+    {
+     "part": "Overall geometry",
+     "problem": "The main object is a sphere, not a wall; there is no flat vertical slab, thickness, edges or wall proportions anywhere in the views.",
+     "severity": "major"
+    },
+    {
+     "part": "Ground plane",
+     "problem": "The only flat element is a thin horizontal plane under the sphere, which reads as a floor or preview surface rather than a standing wall.",
+     "severity": "major"
+    },
+    {
+     "part": "Missing wall features",
+     "problem": "There are no typical poured-concrete wall cues such as formwork tie holes in a grid, board or panel seams, or chamfered edges. The texture on its own does not establish the subject.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere surface texture",
+     "problem": "The concrete material looks plausible, with pores and staining. However, it looks like a material-preview ball, which suggests the asset is a shader test rather than a model.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This candidate is a concrete material preview sphere on a plane, not a poured concrete wall. The concrete texture itself looks reasonable, but the geometry needs to be rebuilt as a vertical wall slab with proper thickness and edges before it can go into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "concrete material preview sphere",
+   "problems": [
+    {
+     "part": "entire model",
+     "problem": "Asset is a material test sphere rather than a poured concrete wall structure.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model displays a concrete shader preview sphere instead of the requested poured concrete wall geometry."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This looks like a generic concrete material applied to a sphere and a flat plane, but does not resemble a poured concrete wall.",
+   "problems": [
+    {
+     "part": "overall model",
+     "problem": "The asset is just a sphere and a flat plane, not a wall form or structure. There are no visible wall features such as seams, form lines, or edges typical of poured concrete walls.",
+     "severity": "major"
+    },
+    {
+     "part": "material/texture",
+     "problem": "The texture is uniform and lacks the characteristic horizontal or vertical lines, panel marks, or tie holes seen in poured concrete walls.",
+     "severity": "major"
+    },
+    {
+     "part": "presentation",
+     "problem": "The use of a sphere as the main object is misleading for a wall asset; walls should be represented as flat, vertical surfaces.",
+     "severity": "major"
+    }
+   ],
+   "summary": "This asset does not visually represent a poured concrete wall. The model needs to be reworked to show a wall structure with appropriate form lines and wall details. Please update the geometry and texture to match the intended subject."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "5878431658385349bea3aea79a84b589547c011a5cda14c0cec70a9ac5baa9be",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

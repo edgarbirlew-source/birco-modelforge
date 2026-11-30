@@ -1,0 +1,99 @@
+{
+ "id": "job-20261130T113858Z-2ee0d5",
+ "title": "Red Brick Wall",
+ "at": "2026-11-30T19:50:02.127Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A red brick and grey mortar material shown on a preview sphere and ground plane; it reads clearly as red brick with mortar, but it is a surface material, not wall geometry, and the texture does not tile cleanly.",
+   "problems": [
+    {
+     "part": "Sphere, front view, vertical line through the centre",
+     "problem": "A hard texture seam runs top to bottom. Brick courses and mortar lines break and shift across it, so the texture does not tile seamlessly from its left edge to its right edge.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, top pole (three-quarter and front views)",
+     "problem": "Bricks pinch and smear into a swirl at the pole from spherical mapping. This is mostly a preview artifact but looks messy.",
+     "severity": "minor"
+    },
+    {
+     "part": "Mortar joints across all views",
+     "problem": "Many joints read as near-black cracks rather than grey mortar, and the bricks are uneven and slanted. The wall looks crumbling rather than like clean brickwork with mortar.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane vs sphere",
+     "problem": "Brick scale and contrast differ noticeably between the plane and the sphere, so the material's appearance is inconsistent between previews.",
+     "severity": "minor"
+    },
+    {
+     "part": "Overall deliverable",
+     "problem": "No actual wall object is present, only a material on preview primitives. If a wall mesh was intended, it is missing.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The brick and mortar material looks convincing in colour and detail, but the front view shows an obvious seam where the brick courses don't line up, so it won't tile cleanly on a wall. Fix the horizontal tiling and consider lightening the mortar lines before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Red brick wall material preview",
+   "problems": [
+    {
+     "part": "sphere front center",
+     "problem": "Prominent vertical texture seam with misaligned bricks and lighting discontinuity",
+     "severity": "major"
+    },
+    {
+     "part": "sphere poles",
+     "problem": "Pinching and UV distortion at the top and bottom caps",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Presents a believable brick and mortar texture, but exhibits an unblended vertical tiling seam and pole distortion."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This reads as a stylized red brick wall texture with mortar, mapped onto a sphere and a plane.",
+   "problems": [
+    {
+     "part": "sphere (all views)",
+     "problem": "Texture seam is very visible, especially in the front view, breaking the illusion of a continuous brick pattern.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (top)",
+     "problem": "Brick pattern is heavily distorted and pinched at the poles, making the bricks look unnatural.",
+     "severity": "major"
+    },
+    {
+     "part": "material (all views)",
+     "problem": "Brick and mortar colors are somewhat flat and lack realistic variation or depth, giving a cartoony appearance.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The brick wall material is recognizable, but the texture seam and severe distortion at the poles are major issues for any use on curved surfaces. The color and shading could be improved for realism. Fix the seam and reduce distortion for a higher quality asset."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "350fad29f72fde58e0d90c57227cda6038663175a772bfe37ef1fade51a1ffa9",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "id": "job-20261130T120323Z-260cf5",
+ "title": "Polished Granite",
+ "at": "2026-11-30T19:51:14.463Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A material preview of speckled pink-grey granite on a sphere and ground plane that reads convincingly as granite, but the surface looks matte rather than polished.",
+   "problems": [
+    {
+     "part": "Overall material (sphere and plane)",
+     "problem": "No specular highlights, reflections or gloss in any view. The surface reads as matte or honed stone rather than polished granite, so it misses the key quality in the brief.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top pole (three-quarter and front views)",
+     "problem": "The texture pinches and streaks where it converges at the pole, with the grains smeared into radial lines.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere surface",
+     "problem": "No visible surface relief or variation in roughness, so all the grains look flat and evenly lit. This weakens the sense of a real cut stone face.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The granite colour and grain pattern are convincing and work on both the sphere and the plane. However, the material has no glossy reflections or specular highlights, so it does not read as polished. Add a low roughness and clear reflections, and fix the texture pinching at the sphere's top pole, before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Matte granite texture preview",
+   "problems": [
+    {
+     "part": "surface finish",
+     "problem": "Lacks glossiness and specular reflections typical of polished stone",
+     "severity": "major"
+    },
+    {
+     "part": "sphere mapping",
+     "problem": "Noticeable vertical mirror seam along the center",
+     "severity": "major"
+    }
+   ],
+   "summary": "Texture lacks the specular highlights of polished granite and exhibits mirrored UV seam artifacts."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This looks like a polished granite material applied to a sphere and a plane, but there are visible texture seam issues.",
+   "problems": [
+    {
+     "part": "sphere (front view)",
+     "problem": "A very prominent vertical seam is visible where the texture does not align, breaking the illusion of a continuous granite surface.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (side and rear views)",
+     "problem": "Texture alignment is inconsistent, with visible stretching and mismatched patterns at the poles and seams.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The granite material itself is convincing in color and pattern, but the texture mapping on the sphere is problematic. The visible seam on the front is a major issue for any polished stone material, as it ruins the realism. Please fix the texture seam and improve the UV mapping to ensure a seamless appearance, especially on curved surfaces."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "befcb8701684405969102dc894cf6dd17b098e4104939f2a613bd4c80b32d235",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
