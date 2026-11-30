@@ -1,0 +1,128 @@
+{
+ "id": "job-20261130T203217Z-a8cec5",
+ "title": "Hospital Headwall Unit",
+ "at": "2026-11-30T21:28:08.290Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Reads clearly as a hospital headwall with a tan wood-toned panel, white service rail, outlets, reading light, flowmeter, suction canister and nurse call unit, but the scan-like mesh has rear-side intrusions, noisy surfaces and blobby equipment.",
+   "problems": [
+    {
+     "part": "Rear of panel (behind flowmeter/canister area)",
+     "problem": "A magenta rod on a white cylindrical base and a yellow-green lump protrude out of the back face of the panel. This stray geometry sticks through what should be a flat wall-mounted back.",
+     "severity": "major"
+    },
+    {
+     "part": "Whole model surface (most visible in side views)",
+     "problem": "Dense white speckle and pixel noise covers every surface, including the panel, rail and equipment. It reads as a broken or noisy texture rather than a clean material.",
+     "severity": "major"
+    },
+    {
+     "part": "Flowmeter and suction canister (center rail)",
+     "problem": "Both are lumpy and melted-looking with irregular, wobbly outlines. The canister has blotchy yellow and brown discoloration and the flowmeter lacks crisp form, which falls well short of photorealistic.",
+     "severity": "major"
+    },
+    {
+     "part": "Reading light (upper center)",
+     "problem": "The diffuser face has smeared orange and brown blotches instead of a clean lit lens.",
+     "severity": "minor"
+    },
+    {
+     "part": "Electrical outlets and gas outlets on rail",
+     "problem": "Faceplates are soft and blurry, so the outlet slots and labels can't be read clearly. Red receptacles look like smudged decals.",
+     "severity": "minor"
+    },
+    {
+     "part": "Panel border edges",
+     "problem": "The panel rim is bumpy and uneven, with small nicks along the top and bottom edges.",
+     "severity": "minor"
+    },
+    {
+     "part": "Overall panel proportions",
+     "problem": "The panel reads as much wider than tall (about 2.4:1), noticeably squatter than the requested 2.4 m × 1.6 m headwall.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wood panel material",
+     "problem": "The panel reads as flat tan or khaki with no visible maple grain.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The layout and set of components match a patient-room headwall well, but the mesh has stray geometry poking out of the back and noisy speckled surfaces everywhere. The medical equipment is blobby and discolored, falling short of photorealism. Clean the rear intrusions and the texture noise, and rebuild the flowmeter and canister before this goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "hospital headwall panel",
+   "problems": [
+    {
+     "part": "medical gas fixtures and canister",
+     "problem": "Melted, low-fidelity geometry with scanning noise and deformed components.",
+     "severity": "major"
+    },
+    {
+     "part": "rear surface",
+     "problem": "Extraneous mesh artifacts and discolored geometry protruding from the back.",
+     "severity": "major"
+    },
+    {
+     "part": "overall panel and switches",
+     "problem": "Soft, indistinct edges and noisy, baked surface textures.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset displays low photogrammetric fidelity with noisy textures, melted functional components, and uncleaned geometry on the rear."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This reads as a hospital headwall unit with medical gas outlets, canister, and electrical panels, but the details are very rough and textures are inconsistent.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "Surfaces are lumpy and faceted, lacking the smoothness expected for medical equipment and wall panels.",
+     "severity": "major"
+    },
+    {
+     "part": "medical gas outlets and canister",
+     "problem": "Shapes are blobby and indistinct, making it hard to clearly identify the components (e.g., flowmeter, canister, and valves).",
+     "severity": "major"
+    },
+    {
+     "part": "textures/materials",
+     "problem": "Textures are noisy, blurry, and have visible artifacts, especially on the canister and panel edges. Photorealism is not achieved.",
+     "severity": "major"
+    },
+    {
+     "part": "panel edges",
+     "problem": "Edges are uneven and not crisp, which detracts from the realism and manufactured look of the unit.",
+     "severity": "major"
+    },
+    {
+     "part": "rear view",
+     "problem": "Rear view is not cleanly modeled and shows rough, unfinished geometry.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has the correct general layout and recognizable elements for a hospital headwall, but the execution is too rough for use in photorealistic hospital scenes. Surfaces need to be smoothed, details refined, and textures improved to achieve the intended quality. Please address the major shape and texture issues before resubmitting."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "e76816705a1ae3dd08101bcaf7a990f099ed01b882d57f34b4b1108c33faea46",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

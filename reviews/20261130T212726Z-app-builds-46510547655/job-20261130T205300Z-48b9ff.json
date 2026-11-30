@@ -1,0 +1,93 @@
+{
+ "id": "job-20261130T205300Z-48b9ff",
+ "title": "Matte Plastic",
+ "at": "2026-11-30T21:28:53.431Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A material preview on a sphere and ground plane with a soft, blurry pink and blue-grey blotch print that reads more like printed fabric or camouflage than a plain matte plastic.",
+   "problems": [
+    {
+     "part": "Sphere, front face (front view)",
+     "problem": "A clear vertical texture seam runs from the top pole to the bottom. The pattern breaks and shows a thin dark line where the texture does not tile.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, top pole (all views)",
+     "problem": "The texture pinches and converges into radial streaks at the pole, which shows a spherical UV projection.",
+     "severity": "minor"
+    },
+    {
+     "part": "Overall material",
+     "problem": "The irregular two-tone blotch pattern does not read as matte plastic. Plastic is normally a uniform or subtly varied colour with a fine diffuse surface, so this looks like fabric or a decal print.",
+     "severity": "major"
+    },
+    {
+     "part": "Texture detail (sphere and plane)",
+     "problem": "The pattern is soft and blurry with smeared edges, so it looks low-resolution even at preview distance.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The surface is properly diffuse with no shiny highlights, but the blurry pink and blue blotch print makes it look like printed fabric rather than matte plastic. The texture does not tile seamlessly and leaves a visible seam down the front of the sphere, plus pinching at the top pole. Make it a uniform plastic colour, perhaps with a very fine surface grain, and fix the tiling before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "textured test sphere",
+   "problems": [
+    {
+     "part": "sphere top and bottom",
+     "problem": "severe polar texture pinching",
+     "severity": "major"
+    },
+    {
+     "part": "sphere body",
+     "problem": "visible vertical UV seam",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Texture exhibits significant polar distortion and visible seams, failing to present a clean matte plastic material."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "The model appears to be a sphere and plane with a matte plastic material, but there are visible texture and seam issues.",
+   "problems": [
+    {
+     "part": "sphere (front view)",
+     "problem": "Visible seam running vertically, indicating a texture or UV mapping issue.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (top)",
+     "problem": "Texture stretching and pinching at the poles, which breaks the matte plastic illusion.",
+     "severity": "major"
+    },
+    {
+     "part": "material (general)",
+     "problem": "Surface does not convincingly read as matte plastic due to inconsistent roughness and visible patterning artifacts.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has a clear seam and texture stretching on the sphere, which are major issues for a material showcase. The surface patterning also detracts from a realistic matte plastic look. Please address the seam and pole stretching, and refine the material for a more even, matte appearance."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "db84c7d142aa2edf0792069c46ac8a1934c3341d89e724987be72c257dba523d",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
