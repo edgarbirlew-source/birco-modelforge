@@ -851,8 +851,8 @@ function twinBanner(id,entry){
   const cv=document.getElementById('view'),box=cv.parentElement;if(getComputedStyle(box).position==='static')box.style.position='relative';
   const b=document.createElement('div');b.id='mf-twin';b.setAttribute('role','status');
   b.style.cssText='position:absolute;left:50%;bottom:64px;transform:translateX(-50%);z-index:30;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 130px);background:#fff;border:2px solid #e8590c;border-radius:6px;padding:6px 10px;box-shadow:0 2px 10px #0003;font:600 13px system-ui';
-  const tx=document.createElement('span');tx.textContent='This upload is one piece with a face rig only (no walk, run, sit or closet).';
-  const bt=document.createElement('button');bt.type='button';bt.id='mf-twin-open';bt.textContent='Open layered '+(t.m.short||t.m.title);bt.style.cssText='background:#e8590c;color:#fff;border:0;border-radius:6px;padding:8px 12px;font:700 14px system-ui;min-height:38px';bt.onclick=go;
+  const tx=document.createElement('span');tx.textContent='This is your original upload: white hands, open eye corners and the torn chin, one piece with a face rig only (no walk, run, sit or closet).';
+  const bt=document.createElement('button');bt.type='button';bt.id='mf-twin-open';bt.textContent='Open fixed '+(t.m.short||t.m.title);bt.style.cssText='background:#e8590c;color:#fff;border:0;border-radius:6px;padding:8px 12px;font:700 14px system-ui;min-height:38px';bt.onclick=go;
   b.append(tx,bt);box.appendChild(b);
   /* Rig it and Closet open the layered model instead of staying grey */
   for(const btn of [rigBtn,closetBtn]){btn.disabled=false;btn.title='Open '+t.m.title+': the same Cohen with body moves, layers and the closet';btn.onclick=go;}

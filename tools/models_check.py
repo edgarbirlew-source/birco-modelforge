@@ -47,6 +47,12 @@ def main():
             if not m.get('layers') and 'geometry_0' not in names and not any(x.get('name') == 'geometry_0' for x in j.get('meshes', [])): fails.append(f"{m['id']}: no mesh geometry_0")
             clips = {a.get('name') for a in j.get('animations', [])}
             if not set(rig['clips']) <= clips: fails.append(f"{m['id']}: missing moves {sorted(set(rig['clips']) - clips)}")
+        elif m['kind'] == 'character' and m.get('fixed_copy_of'):
+            # Edgar 2026-11-30: a fixed copy of an owner's upload keeps the upload's own build (one piece, face clips only);
+            # it must name the upload it fixes and say it has no body rig
+            fc = m['fixed_copy_of']
+            if not fc.get('names') or not fc.get('sha256'): fails.append(f"{m['id']}: fixed_copy_of must name the upload (names and sha256)")
+            if not any(c[1] is None and 'no body rig' in c[0] for c in m.get('checks', [])): fails.append(f"{m['id']}: a fixed upload copy must say it has no body rig")
         elif m['kind'] == 'character':
             miss = [x for x in BONES if x not in names]
             if miss: fails.append(f"{m['id']}: missing bones {miss}")
@@ -108,7 +114,7 @@ def main():
     # Edgar 2026-11-28: person avatars are built in layers (hair, clothes, shoes swap). New People characters must list
     # their layers; every listed layer is a node with extras mf_layer, and the wardrobe file shares the avatar's rig.
     for m in lib['models']:
-        if m.get('category') != 'people' or m.get('kind') != 'character': continue
+        if m.get('category') != 'people' or m.get('kind') != 'character' or m.get('fixed_copy_of'): continue
         if not m.get('layers'):
             if m.get('date', '') > '2026-11-28': fails.append(f"{m['id']}: person avatars are built in layers (list them under \"layers\")")
             continue
