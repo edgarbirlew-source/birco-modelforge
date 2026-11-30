@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T230046Z-f8dfd4_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make white ceramic floor tile",
+ "name": "White Ceramic Floor Tile",
+ "material": {
+  "res": "2k",
+  "tile_m": 1.2,
+  "class": "ceramic"
+ },
+ "source": "ModelForge material build 20261130T230046Z-f8dfd4: owner's words \"make white ceramic floor tile\"; 2k, one tile = 1.2 m, class ceramic.",
+ "app_build": {
+  "id": "20261130T230046Z-f8dfd4",
+  "name": "White Ceramic Floor Tile",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make white ceramic floor tile",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 1.2,
+   "class": "ceramic"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Building Finishes",
+  "photos": []
+ }
+}

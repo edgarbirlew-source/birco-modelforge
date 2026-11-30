@@ -1,0 +1,59 @@
+{
+ "job": {
+  "id": "app_20261130T230033Z-c1f349_a1",
+  "model": "material_sdxl",
+  "images": [],
+  "device": "gpu",
+  "gpu_attempt": 1,
+  "max_pod_s": 1800,
+  "seed": 1234,
+  "prompt": "make white painted wood lap siding",
+  "name": "White Painted Wood Lap Siding",
+  "material": {
+   "res": "2k",
+   "tile_m": 2,
+   "class": "wood"
+  },
+  "source": "ModelForge material build 20261130T230033Z-c1f349: owner's words \"make white painted wood lap siding\"; 2k, one tile = 2 m, class wood.",
+  "app_build": {
+   "id": "20261130T230033Z-c1f349",
+   "name": "White Painted Wood Lap Siding",
+   "kind": "material",
+   "purpose": null,
+   "instruction": "make white painted wood lap siding",
+   "faces": null,
+   "views": null,
+   "attempt": 1,
+   "type": "material",
+   "material": {
+    "res": "2k",
+    "tile_m": 2,
+    "class": "wood"
+   },
+   "rig": null,
+   "folder": "PDF 17 Universal Materials and Textures/Building Finishes",
+   "photos": []
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":15.7894932512}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":15.7894932512}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":15.7894932512,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "bakjg7figiaoqr",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 31.3,
+ "device": "NVIDIA GeForce RTX 3090",
+ "model": "stabilityai/stable-diffusion-xl-base-1.0",
+ "licence": "CreativeML Open RAIL++-M",
+ "prompt": "full-frame close-up photograph of a white painted wood lap siding surface filling the entire image edge to edge, seamless tileable texture, flat orthographic top-down, evenly lit diffuse light, no shadows, real-world scale about 2 m across, detailed",
+ "negative": "isolated object, scattered pieces, plain background, voronoi cells, crackle, cobblestone, bricks, tiles, grout lines, wicker, woven, basket weave, perspective, vanishing point, shadow, cast shadow, vignette, lighting gradient, highlight, glare, reflection of a room, object, furniture, person, text, watermark, logo, border, frame, seam, blurry, lowres",
+ "seamless": "circular padding (UNet + VAE)",
+ "px": 1024,
+ "gen_s": 80.6,
+ "pod_total_s": 96.7,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 127.5,
+ "cost_usd_estimate": 0.0078,
+ "finished_utc": "2026-11-30T23:35:03Z"
+}

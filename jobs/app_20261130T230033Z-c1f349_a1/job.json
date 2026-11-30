@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T230033Z-c1f349_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make white painted wood lap siding",
+ "name": "White Painted Wood Lap Siding",
+ "material": {
+  "res": "2k",
+  "tile_m": 2,
+  "class": "wood"
+ },
+ "source": "ModelForge material build 20261130T230033Z-c1f349: owner's words \"make white painted wood lap siding\"; 2k, one tile = 2 m, class wood.",
+ "app_build": {
+  "id": "20261130T230033Z-c1f349",
+  "name": "White Painted Wood Lap Siding",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make white painted wood lap siding",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 2,
+   "class": "wood"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Building Finishes",
+  "photos": []
+ }
+}

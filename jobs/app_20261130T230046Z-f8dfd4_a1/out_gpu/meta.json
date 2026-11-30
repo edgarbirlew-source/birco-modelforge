@@ -1,0 +1,59 @@
+{
+ "job": {
+  "id": "app_20261130T230046Z-f8dfd4_a1",
+  "model": "material_sdxl",
+  "images": [],
+  "device": "gpu",
+  "gpu_attempt": 1,
+  "max_pod_s": 1800,
+  "seed": 1234,
+  "prompt": "make white ceramic floor tile",
+  "name": "White Ceramic Floor Tile",
+  "material": {
+   "res": "2k",
+   "tile_m": 1.2,
+   "class": "ceramic"
+  },
+  "source": "ModelForge material build 20261130T230046Z-f8dfd4: owner's words \"make white ceramic floor tile\"; 2k, one tile = 1.2 m, class ceramic.",
+  "app_build": {
+   "id": "20261130T230046Z-f8dfd4",
+   "name": "White Ceramic Floor Tile",
+   "kind": "material",
+   "purpose": null,
+   "instruction": "make white ceramic floor tile",
+   "faces": null,
+   "views": null,
+   "attempt": 1,
+   "type": "material",
+   "material": {
+    "res": "2k",
+    "tile_m": 1.2,
+    "class": "ceramic"
+   },
+   "rig": null,
+   "folder": "PDF 17 Universal Materials and Textures/Building Finishes",
+   "photos": []
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":15.7894932512}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":15.7894932512}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":15.7894932512,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "oz8npuzm9geozp",
+ "gpu": "NVIDIA RTX A4500",
+ "usd_per_hour": 0.19,
+ "job_uploaded_s": 33.3,
+ "device": "NVIDIA RTX A4500",
+ "model": "stabilityai/stable-diffusion-xl-base-1.0",
+ "licence": "CreativeML Open RAIL++-M",
+ "prompt": "full-frame close-up photograph of a white ceramic floor tile surface filling the entire image edge to edge, seamless tileable texture, flat orthographic top-down, evenly lit diffuse light, no shadows, real-world scale about 1.2 m across, detailed",
+ "negative": "isolated object, scattered pieces, plain background, voronoi cells, crackle, wicker, woven, basket weave, perspective, vanishing point, shadow, cast shadow, vignette, lighting gradient, highlight, glare, reflection of a room, object, furniture, person, text, watermark, logo, border, frame, seam, blurry, lowres",
+ "seamless": "circular padding (UNet + VAE)",
+ "px": 1024,
+ "gen_s": 102.2,
+ "pod_total_s": 132.2,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 168.5,
+ "cost_usd_estimate": 0.0089,
+ "finished_utc": "2026-11-30T23:35:44Z"
+}

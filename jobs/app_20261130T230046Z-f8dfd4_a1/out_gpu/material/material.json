@@ -1,0 +1,146 @@
+{
+ "name": "White Ceramic Floor Tile",
+ "class": "ceramic",
+ "tile_m": 1.2,
+ "resolution": "2k",
+ "source_px": 1024,
+ "normal_convention": "OpenGL (+Y)",
+ "color_space": {
+  "basecolor": "sRGB",
+  "other": "linear"
+ },
+ "flags": {
+  "opacity": false,
+  "transmission": false,
+  "emissive": false,
+  "subsurface": false
+ },
+ "maps": {
+  "mat_basecolor_1k.png": {
+   "map": "basecolor",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "02078397f1121b4d59e1420b4fe1f5a8702975a29c9738a7d3f20673838212b1",
+   "bytes": 1230690
+  },
+  "mat_normal_1k.png": {
+   "map": "normal",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "3f4fd639860f05b2f86cc8b7a2d6310cc8558238d03deb3e6e38864965a0d544",
+   "bytes": 538057
+  },
+  "mat_roughness_1k.png": {
+   "map": "roughness",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "758dde94c8ae70dc9163371cfc17f3944bd96bb7f2bfb6a70d11e32e0ea3cfb6",
+   "bytes": 212877
+  },
+  "mat_metallic_1k.png": {
+   "map": "metallic",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+   "bytes": 1097
+  },
+  "mat_ao_1k.png": {
+   "map": "ao",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "54ba6acabad5bb9ddc2fd0d8a7d31946908653d6c3e82910ff759569348d5db1",
+   "bytes": 183825
+  },
+  "mat_height_1k.png": {
+   "map": "height",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "364b32a2b28ea25125fc64928c7f799d0d0d2e7dfcb7068c877388f76d192802",
+   "bytes": 1318907
+  },
+  "mat_basecolor_2k.png": {
+   "map": "basecolor",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "02c50c1a8e9f0bbaa5a7b4a71fef995601e226a102f03b57e4f03a592e77ee26",
+   "bytes": 3598445
+  },
+  "mat_normal_2k.png": {
+   "map": "normal",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "1353e60c68e3a49d3b5a344341f048d4667f99a357ec12104d98e35806e4eec5",
+   "bytes": 1487078
+  },
+  "mat_roughness_2k.png": {
+   "map": "roughness",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "1b9e40308c570d94246664bd6998f5ccf16830c95c537e1b6d5f90e8fd5e9117",
+   "bytes": 562736
+  },
+  "mat_metallic_2k.png": {
+   "map": "metallic",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e7e746011b4aa5eb384e36b062d5d0689172afe30d3a2e0a40cd35696ea12d0b",
+   "bytes": 4145
+  },
+  "mat_ao_2k.png": {
+   "map": "ao",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e560121b3aed690aa370dd4766a906e630d92677dd69d9a9df5f51c4e6db68d3",
+   "bytes": 595875
+  },
+  "mat_height_2k.png": {
+   "map": "height",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "4ba1efadceb7efae64338d9d2e5e7e39f21344cd5a21379129795edfb6ef8b26",
+   "bytes": 4280116
+  }
+ },
+ "height_range_m": 0.01029,
+ "preview": "preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = 1.200 m)",
+ "derived_by": "engine/materials/derive_pbr.py (deterministic)",
+ "checks": [
+  {
+   "name": "Base colour tiles without a seam",
+   "pass": true,
+   "detail": "seam step 0.98x a normal pixel step (was 0.98x before)"
+  },
+  {
+   "name": "Normal map tiles without a seam",
+   "pass": true,
+   "detail": "0.94x"
+  },
+  {
+   "name": "Maps for every tier up to 2k",
+   "pass": true,
+   "detail": "1k, 2k"
+  },
+  {
+   "name": "Native resolution",
+   "pass": null,
+   "detail": "base colour generated at 1024 px; larger tiers are upsampled, not new detail"
+  },
+  {
+   "name": "Physical values",
+   "pass": null,
+   "detail": "roughness and metallic are ceramic class defaults shaped by the image, not measured"
+  }
+ ]
+}
