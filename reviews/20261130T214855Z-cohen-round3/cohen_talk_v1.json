@@ -1,0 +1,123 @@
+{
+ "id": "cohen_talk_v1",
+ "title": "Cohen (fixed: hands, eyes, chin) · layers, all moves, voice",
+ "at": "2026-11-30T21:49:19.999Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A photo-scanned teenage boy in a grey or red hoodie, shorts and chunky grey shoes, with working hair, hat and glasses swaps; the outfit pieces fit, but the neck join and the hoodie surface still show scan damage.",
+   "problems": [
+    {
+     "part": "Back of neck / nape",
+     "problem": "In every back view (bald, buzz cut, beanie, cap), a jagged, darker brown irregular patch shows where the head meets the neck above the hood. The neck is not smooth, and the head layer's edge is plainly visible.",
+     "severity": "major"
+    },
+    {
+     "part": "Front neck under chin, at the collar",
+     "problem": "In the glasses, sunglasses and front hair views, grey streaky patches run down the throat into the collar, so the neck still looks torn rather than smoothly tucked inside the hood.",
+     "severity": "major"
+    },
+    {
+     "part": "Hoodie surface (grey and red)",
+     "problem": "The fabric is heavily mottled with baked-in photo shading. When painted red it shows dark blotches and smears across the chest, sleeves and back, not a clean recolour.",
+     "severity": "major"
+    },
+    {
+     "part": "Hoodie back, collar area (red)",
+     "problem": "A pale grey patch shows at the top of the hood and collar on the red back view. The lining or underlying neck is not taking the paint colour.",
+     "severity": "minor"
+    },
+    {
+     "part": "Cheer pose, waist and shorts",
+     "problem": "From below, the hoodie hem lifts to show a pale band. The black shorts flare out like a skirt with jagged dark shapes in them, so the deformation looks rough.",
+     "severity": "minor"
+    },
+    {
+     "part": "Beanie and cap",
+     "problem": "The description says short hair shows below the hats, but from the front both hats sit on a visibly bald scalp with no hair at the temples or sideburns, which looks unnatural.",
+     "severity": "minor"
+    },
+    {
+     "part": "Buzz cut",
+     "problem": "It reads as a flat brown paint layer with a hard, blotchy hairline rather than short hair. This is weak next to the realistic face.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shoes",
+     "problem": "The sneakers are smooth, bulbous grey shapes with no detail. They look like placeholder boots against the photo-real body.",
+     "severity": "minor"
+    },
+    {
+     "part": "Own hair",
+     "problem": "The hair is a thick helmet-like shell with a sharp lower edge over the ears and nape, so it looks stuck on from side angles.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The hair picker, hats and glasses work and fit his head well; the glasses arms reach the ears and the cap and beanie sit correctly. However, the neck is still visibly torn at the back and under the chin, and the hoodie's blotchy baked shading ruins the painted colours. Fix the neck join and clean the hoodie texture before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A photogrammetry-scanned teenage boy avatar with swappable hair, headwear, and clothing accessories.",
+   "problems": [
+    {
+     "part": "Neck and collar",
+     "problem": "Severe mesh clipping, jagged edges, and torn polygons where the base of the neck penetrates the hoodie collar. The back of the neck is also anatomically misshapen, lumpy, and covered in blotchy, uncleaned scan artifacts.",
+     "severity": "major"
+    },
+    {
+     "part": "Pelvis and shorts in Cheer pose",
+     "problem": "When posing in Cheer (seen from below), the shorts mesh tears and clips severely around the crotch and lower abdomen, revealing dark voids and broken geometry.",
+     "severity": "major"
+    },
+    {
+     "part": "Knee joints and legs",
+     "problem": "Visible seams, gaps, and mesh slicing appear around the knee joints under the shorts in the neutral T-pose, with lumpy, unnatural deformation.",
+     "severity": "major"
+    },
+    {
+     "part": "Eyewear frames",
+     "problem": "The arms/temples of both regular glasses and sunglasses clip directly through the hair and scalp geometry instead of resting cleanly over the ears.",
+     "severity": "minor"
+    },
+    {
+     "part": "Bald scalp and buzz cut",
+     "problem": "The bald base exhibits an unnatural, elongated cranium shape with flat unshaded skin paint, while the buzz cut texture is muddy and blotchy.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hoodie recolour and surfaces",
+     "problem": "The geometry of the hoodie is heavily wrinkled and lumpy from scan noise; applying a flat red color completely blows out material shading and accentuates surface defects.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Not ready. The model suffers from severe mesh tearing at the neck and crotch during deformation, disjointed knee geometry, poor eyewear fitting, and uncleaned scan artifacts along the neck and head."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A realistic 3D teenage boy avatar with swappable hair, hats, glasses, and clothing, matching the intended Cohen model closely.",
+   "problems": [],
+   "summary": "This layered Cohen model is well executed: the hair, hats, and glasses all fit the head naturally, and the clothing sits correctly on the body with no visible holes, gaps, or blotches. The hoodie, shorts, and shoes look smooth and realistic, and the skin tones are consistent across the face, hands, and legs. The model appears robust in all shown poses and colour variations. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "pictures": [
+  "cohen_talk_v1.jpg",
+  "extra 1_hair_front.jpg",
+  "extra 2_hair_back.jpg",
+  "extra 3_glasses.jpg",
+  "extra 4_hoodie.jpg",
+  "extra 5_cheer_legs_shoes.jpg"
+ ]
+}
