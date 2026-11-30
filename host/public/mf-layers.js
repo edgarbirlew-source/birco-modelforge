@@ -95,7 +95,9 @@ export class OutfitPanel {
         const r = await fetch(closetUrl, { credentials: 'same-origin' }); if (!r.ok) throw new Error('closet list ' + r.status);
         const c = await r.json(); if (this.root !== root) return false;
         for (const it of c.items || []) {
-          if (this.options[it.layer]?.some(o => o.id === it.id)) continue;
+          const had = this.options[it.layer]?.findIndex(o => o.id === it.id) ?? -1;
+          if (had >= 0 && !(it.file && this.options[it.layer][had].make)) continue;
+          if (had >= 0) this.options[it.layer].splice(had, 1);   /* a piece made for this model (Cohen's own glasses) replaces the generic made-to-fit one */
           (this.options[it.layer] = this.options[it.layer] || []).push(it.none ? { id: it.id, label: it.label || it.id, def: !!it.default, node: null, meshes: [], cap: !!it.cap, skin: it.skin }   /* e.g. bald: nothing worn */
             : { id: it.id, label: it.label || it.id, def: !!it.default, node: null, meshes: [], fit: !!it.fit, cap: !!it.cap, skin: it.skin, file: new URL(it.file, new URL(closetUrl, location.href)).href });
         }
@@ -256,7 +258,7 @@ export class OutfitPanel {
       if (base.map) {   /* photo texture: grey copy x colour, scaled so the average comes out as the picked colour */
         const mean = m.userData.mfLum ?? (m.userData.mfLum = meanLum(m, base.map)), k = 1 / toLin(188 / 255);   /* levelled map averages mid-grey */
         M.map = grayMap(base.map, mean); M.color.setRGB(Math.min(4, lin[0] * k), Math.min(4, lin[1] * k), Math.min(4, lin[2] * k), THREE.LinearSRGBColorSpace);
-      } else if (/sole|^lens$|_under$/i.test(base.name)) continue;   /* soles, dark lenses and the dark undersides of caps keep their colour */
+      } else if (/sole|^lens$|_under$|^pad$/i.test(base.name)) continue;   /* soles, dark lenses and the dark undersides of caps keep their colour */
       else M.color.setRGB(lin[0], lin[1], lin[2], THREE.LinearSRGBColorSpace);
       M.needsUpdate = true;
     }

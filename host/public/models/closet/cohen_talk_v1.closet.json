@@ -101,6 +101,26 @@
    "default": false,
    "kind": "modelled",
    "tris": 48988
+  },
+  {
+   "layer": "acc",
+   "id": "glasses",
+   "label": "Glasses",
+   "file": "cohen_talk_v1/acc__glasses.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 7716,
+   "fit": false
+  },
+  {
+   "layer": "acc",
+   "id": "sunglasses",
+   "label": "Sunglasses",
+   "file": "cohen_talk_v1/acc__sunglasses.glb",
+   "default": false,
+   "kind": "modelled",
+   "tris": 7716,
+   "fit": false
   }
  ]
 }

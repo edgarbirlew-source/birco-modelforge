@@ -180,7 +180,7 @@ def beanie():
     nt = sum(len(np.frombuffer(b'', np.uint8)) for _ in []) 
     tris['beanie'] = int(sum(g.J['accessors'][p['indices']]['count'] // 3 for p in out))
     g.write(os.path.join(OUT, 'hair__beanie.glb'), 'hair', 'beanie', 'Beanie', out, 'knit beanie fitted to the bald scalp, rib cuff')
-beanie()
+if __name__ == '__main__': beanie()
 # ===================== baseball cap =====================
 def cap():
     g = GLB(); NU, NV = 240, 56
@@ -266,7 +266,7 @@ def cap():
     out.append(g.prim(RP.reshape(-1, 3), grid_tris(nb, k, wrap=False), np.zeros((k * nb, 2)), mb))
     tris['cap'] = int(sum(g.J['accessors'][p['indices']]['count'] // 3 for p in out))
     g.write(os.path.join(OUT, 'hair__cap.glb'), 'hair', 'cap', 'Baseball cap', out, 'six-panel cap fitted to the bald scalp, curved bill')
-cap()
+if __name__ == '__main__': cap()
 # ===================== buzz cut =====================
 def buzz():
     """a buzz cut grown from his own hair region on the bald scalp (so it follows his real hairline round and behind
@@ -311,5 +311,5 @@ def buzz():
     out = [g.prim(P, F2, UV, m, C)]
     tris['buzz'] = int(len(F2))
     g.write(os.path.join(OUT, 'hair__buzz.glb'), 'hair', 'buzz', 'Buzz cut', out, 'buzz cut grown from his own hair region on the bald scalp, tidy front, soft edge')
-buzz()
-print(tris)
+if __name__ == '__main__': buzz()
+if __name__ == '__main__': print(tris)
