@@ -1,0 +1,98 @@
+{
+ "id": "job-20261130T222256Z-531c42",
+ "title": "Asphalt Shingle Roofing",
+ "at": "2026-11-30T22:50:54.711Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A grey granular roofing material previewed on a sphere and a flat plane, with overlapping horizontal courses that broadly read as asphalt shingles, although the rows look more like torn felt strips than cut shingle tabs.",
+   "problems": [
+    {
+     "part": "Sphere, front view, vertical centre line",
+     "problem": "There is a hard vertical seam where the shingle rows on the left and right halves do not line up. Course edges jump in height and the shading changes across the line. This suggests the texture does not tile horizontally.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top pole (three-quarter view)",
+     "problem": "The texture pinches into concentric rings and wedge-shaped fragments at the pole, causing visible distortion at the top of the preview.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shingle courses (all views)",
+     "problem": "Course edges are ragged and wavy like torn paper, and there are no clear tab cutouts or regular vertical joints. Typical asphalt shingles have crisp edges with keyways, so the material reads more like layered slate or felt.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere, side and rear views",
+     "problem": "Vertical joints between shingle pieces appear at irregular spacing and some patches look smeared or stretched. Texel density and detail are uneven around the sphere.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material has a convincing grey granular surface and overlapping courses, so it is broadly recognisable as roofing. However, a clear seam down the front of the sphere shows the texture does not tile cleanly side to side, which will show up on real roofs. Fix the horizontal tiling, and consider crisper shingle edges with tab cutouts so it reads clearly as asphalt shingles."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "asphalt shingle roofing material",
+   "problems": [
+    {
+     "part": "sphere center",
+     "problem": "prominent vertical UV seam with misaligned shingle rows",
+     "severity": "major"
+    },
+    {
+     "part": "top pole",
+     "problem": "texture pinching and distortion",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material displays noticeable UV tiling seams and polar distortion on the preview sphere, requiring seamless alignment."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as a stylized or procedural asphalt shingle roofing material, but with visible seams and tiling issues.",
+   "problems": [
+    {
+     "part": "sphere (front view)",
+     "problem": "There is a very visible seam running vertically down the center, breaking the illusion of a continuous shingle surface.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (rear view)",
+     "problem": "Another seam is visible, disrupting the shingle pattern and making the texture look artificial.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (all views)",
+     "problem": "The shingle pattern appears unnaturally uniform and repetitive, lacking the randomization typical of real asphalt shingles.",
+     "severity": "minor"
+    },
+    {
+     "part": "flat plane",
+     "problem": "The tiling on the flat plane is obvious and repetitive, which will be distracting in large-scale use.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has major visible seams on the spherical preview, which will be very noticeable in use and break immersion. The shingle pattern is too regular and the tiling is obvious, making it look artificial. Please address the seam and improve the pattern variation for a more realistic result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "fe68f7df1ebd0359c1d4b10c435c88518c91405d81c041f91bcb8e89dc0b2d2e",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

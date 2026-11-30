@@ -1,0 +1,88 @@
+{
+ "id": "job-20261130T222242Z-85832a",
+ "title": "Smooth Plaster Wall",
+ "at": "2026-11-30T22:50:27.515Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A material preview on a sphere and ground plane with a mottled grey-beige, finely grained finish that reads as smooth plaster, but the texture does not wrap cleanly.",
+   "problems": [
+    {
+     "part": "Sphere, front view (center, top to bottom)",
+     "problem": "A hard vertical seam runs down the middle of the sphere. Warm beige on the left meets cool grey on the right with no blending, which suggests the texture is not tileable. On a wall this would show as repeating hard edges.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, top pole (three-quarter view)",
+     "problem": "The texture pinches into a starburst where the streaks converge at the top pole.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere and plane surface overall",
+     "problem": "Large, high-contrast swirls and blotches of grey and beige read more like marbled or stained plaster than a smooth, even plaster finish. Across a wide wall the tiling would likely be noticeable.",
+     "severity": "minor"
+    },
+    {
+     "part": "Surface grain (all views)",
+     "problem": "The fine speckle noise is fairly strong and slightly sandy, which works against the 'smooth' look.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The color palette and fine grain read as plaster, but a sharp, clearly visible texture seam runs down the front of the preview sphere, so the material does not appear to tile seamlessly. Make the texture tileable without seams and tone down the large blotchy color swirls so it reads as an even, smooth plaster wall."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "textured material sphere",
+   "problems": [
+    {
+     "part": "sphere top pole",
+     "problem": "severe UV pinching and radial texture distortion",
+     "severity": "major"
+    },
+    {
+     "part": "sphere body",
+     "problem": "pronounced vertical texture seam down the center",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model displays noticeable UV mapping artifacts, including polar pinching and a visible seam, and represents a test sphere rather than a plaster wall."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "This looks like a simple sphere with a smooth, slightly marbled texture, but it does not resemble a plaster wall.",
+   "problems": [
+    {
+     "part": "overall model",
+     "problem": "The model is a sphere, not a wall; it does not match the intended subject of a smooth plaster wall.",
+     "severity": "major"
+    },
+    {
+     "part": "texture/material",
+     "problem": "The texture appears marbled and uneven, not like smooth plaster; also, the shading is inconsistent with a flat wall surface.",
+     "severity": "major"
+    }
+   ],
+   "summary": "This asset does not match the intended use: it is a sphere, not a wall, and the texture does not resemble smooth plaster. Please remake the model as a flat wall and use a more accurate plaster material."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "8b215155d9e727acada4ed08d9f6a886a826e6266877da7beadecc82e4088824",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
