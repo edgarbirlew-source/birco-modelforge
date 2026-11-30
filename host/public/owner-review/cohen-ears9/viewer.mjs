@@ -26,7 +26,7 @@ function makeView(canvas, file) {
   controls.minDistance = 0.1; controls.maxDistance = 3;
   controls.addEventListener('change', () => { target.copy(controls.target); views.forEach(v => v.controls.target.copy(target)); });
   const ready = loader.loadAsync(BASE + file).then(g => {
-    g.scene.traverse(o => { if (o.isMesh) { o.material.vertexColors = !!o.geometry.attributes.color; o.material.needsUpdate = true; } });
+    g.scene.traverse(o => { if (o.isMesh) { o.material.vertexColors = !!o.geometry.attributes.color; if (o.material.userData?.mf_as_painted) o.material.toneMapped = false; o.material.needsUpdate = true; } });
     scene.add(g.scene);
   });
   return { renderer, scene, controls, canvas, ready };

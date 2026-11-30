@@ -38,7 +38,12 @@ function start() {
   controls.minDistance = 0.25; controls.maxDistance = 8;
   setView(document.querySelector('#bodyViews button[aria-pressed="true"]')?.dataset.bview || 'full');
   new GLTFLoader().loadAsync(FILE).then(g => {
-    g.scene.traverse(o => { if (o.isMesh && !o.geometry.attributes.normal) o.geometry.computeVertexNormals(); });
+    g.scene.traverse(o => {
+      if (!o.isMesh) return;
+      if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals();
+      // photo paint already holds the light: show it as painted (no second tone map), like the sheets
+      if (o.material.userData?.mf_as_painted) { o.material.toneMapped = false; o.material.needsUpdate = true; }
+    });
     scene.add(g.scene); status.textContent = '';
   }, e => { status.textContent = 'Could not load the full body.'; console.error(e); });
   renderer.setAnimationLoop(() => {

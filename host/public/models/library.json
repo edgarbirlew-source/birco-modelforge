@@ -622,6 +622,43 @@
    ]
   },
   {
+   "id": "cohen_full_ears12_r2",
+   "title": "Cohen full body, v7 face with ears12 (for review, not approved)",
+   "date": "2026-11-30",
+   "glb": "data/cohen_full_ears12_r2.glb",
+   "sha256": "f104b74442ce72c7f8d534b9f812c7ac7462ec7b6cb07f5a0bad107345efc443",
+   "thumb": "img/cohen_full_ears12_r2.jpg",
+   "photos": [
+    "img/cohen_full_ears12_r2.jpg"
+   ],
+   "summary": "The approved v7 face with the ears12 ears on his layered body and own photo outfit (hoodie, shorts, socks, shoes), r2 with the even skin under the chin. Static A-pose: no rig, talking or separate hair yet; the talking version with finished ears comes next. Side-by-side ear versions and photo sheets are on the private review page /owner-review/cohen-ears9/.",
+   "source": "Head: Cohen v7 face (multi-view fit to owner photos) with ears12 (recon/characters/cohen_ears9 and successors). Body and outfit: cohen_layers_v1. Assembled in ModelForge (CPU, $0). Owner photos, private.",
+   "checks": [
+    [
+     "20.6 MB, about 467k triangles, 1.5 m tall, static A-pose",
+     true
+    ],
+    [
+     "Face outside the ears identical to the approved v7 head",
+     true
+    ],
+    [
+     "Known limits: small spike on the back of the crown; pale bits of the old scan neck on the inner hood rim; no rig or talking yet; heavy for phones",
+     null
+    ],
+    [
+     "Look review (Edgar)",
+     null
+    ],
+    [
+     "Game copy: not in any game",
+     null
+    ]
+   ],
+   "kind": "avatar",
+   "category": "people"
+  },
+  {
    "id": "dumpy_v2",
    "title": "Dumpy v2",
    "date": "2026-11-23",
