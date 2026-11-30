@@ -18,10 +18,11 @@ NEG = ('perspective, vanishing point, shadow, cast shadow, vignette, lighting gr
 
 # Class hints and pattern guards (2026-11-30 AI review, 0/3 votes: brushed stainless came out like wicker, snow and gravel
 # like cobblestone). The words lead the prompt, the leading "make" is dropped, and patterns the words do not ask for go
-# in the negative prompt.
+# in the negative prompt. v2 (same day): rusted iron came out as scattered pieces on grey and frosted glass as cells, so
+# the prompt now asks for a full-frame surface and the negative bans isolated objects, backgrounds and cell patterns.
 HINTS = {
     'metal': 'one continuous solid metal surface, no pattern',
-    'glass': 'one continuous pane, smooth surface, no pattern',
+    'glass': 'uniform fine matte frosted surface, almost even pale colour, subtle fine grain, no pattern',
     'plastic': 'one continuous smooth molded surface, no pattern',
     'organic': 'natural irregular surface, random organic distribution, no grid, no repeating shapes',
     'stone': 'natural stone surface, irregular natural variation',
@@ -29,9 +30,11 @@ HINTS = {
 }
 GROUND_WORDS = ('snow', 'gravel', 'sand', 'soil', 'mud', 'dirt', 'ice', 'water', 'grass', 'leaves', 'moss', 'asphalt')
 GUARDS = [  # (negative words, words in the request that allow them)
-    ('cobblestone, paving stones, bricks, tiles, grout lines, cells, polygon grid',
+    ('isolated object, scattered pieces, plain background', ()),
+    ('voronoi cells, crackle', ('crack', 'craquel', 'dry earth', 'mud', 'cell')),
+    ('cobblestone, bricks, tiles, grout lines',
      ('brick', 'tile', 'cobble', 'paver', 'paving', 'mosaic', 'flagstone', 'fieldstone')),
-    ('wicker, woven, weave, basket, rattan, braid, fabric, knit',
+    ('wicker, woven, basket weave',
      ('weave', 'woven', 'wicker', 'rattan', 'fabric', 'linen', 'carpet', 'basket', 'denim', 'canvas', 'cloth')),
 ]
 
@@ -51,15 +54,16 @@ def prompt_for(job):
         if any(g in lw for g in GROUND_WORDS) else HINTS.get(cls, '')
     if cls == 'metal' and 'brushed' in lw:
         hint += ', fine straight parallel brushed grain lines'
-    return ('%s, seamless tileable texture, %s%sflat orthographic top-down photograph, evenly lit diffuse light, '
-            'no shadows, albedo, real-world scale about %s m across, highly detailed'
+    return ('full-frame close-up photograph of a %s surface filling the entire image edge to edge, seamless tileable texture, '
+            '%s%sflat orthographic top-down, evenly lit diffuse light, no shadows, real-world scale about %s m across, detailed'
             % (words, cls + ' material, ' if cls not in lw else '', hint + ', ' if hint else '', m.get('tile_m', 1)))
 
 
 def negative_for(job):
     lw = words_of(job).lower()
     extra = [neg for neg, allow in GUARDS if not any(a in lw for a in allow)]
-    return ', '.join([NEG] + extra)
+    # Guards first: CLIP reads only 77 tokens, so the base list (least important at its end) is what gets cut.
+    return ', '.join(extra + [NEG])
 
 
 def cuda_check(log):
