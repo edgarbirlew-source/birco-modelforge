@@ -49,7 +49,7 @@ textarea{min-height:60px}
 .cats button small{opacity:.8;margin-left:4px}
 .arch{display:block;margin-top:10px;font-size:13px;color:var(--mute)}
 .mfsw-bar{scroll-margin-top:calc(var(--mf-shell-h,56px) + 8px)}
-#animal-lib{display:block;margin:0 0 10px;padding:10px 12px;border:1px solid var(--accent);border-radius:6px;font-weight:600;color:var(--accent);text-decoration:none;min-height:44px}
+#animal-lib,#people-review{display:block;margin:0 0 10px;padding:10px 12px;border:1px solid var(--accent);border-radius:6px;font-weight:600;color:var(--accent);text-decoration:none;min-height:44px}
 details.mfdet{border:1px solid var(--line);border-radius:6px;margin:4px 0 6px;background:var(--bg)}
 details.mfdet>summary{cursor:pointer;padding:10px 12px;min-height:44px;font-weight:600;list-style-position:inside}
 details.mfdet>summary small{font-weight:400;color:var(--mute);margin-left:6px}
@@ -67,7 +67,7 @@ details.mfdet .mfdet-body{padding:0 12px 10px;max-height:50vh;overflow:auto}
   <div id="details"></div>
 </div>
 
-<div class="card"><h2 id="libh">Library</h2><p class="note bad" id="candidate-error" role="status" hidden></p><div class="cats" id="cats" role="tablist" aria-label="Categories"></div><a id="animal-lib" href="/animals/" hidden>Open the full Animal library: every animal, built and planned, with moves, faces and fix requests ›</a><div class="list" id="lib"><span class="note">Loading…</span></div><a class="arch" id="archlink" href="?view=archive">Archive: old, rejected, unfinished and deleted models</a></div>
+<div class="card"><h2 id="libh">Library</h2><p class="note bad" id="candidate-error" role="status" hidden></p><div class="cats" id="cats" role="tablist" aria-label="Categories"></div><a id="animal-lib" href="/animals/" hidden>Open the full Animal library: every animal, built and planned, with moves, faces and fix requests ›</a><a id="people-review" href="/owner-review/cohen-ears9/" hidden>Cohen review: the newest full body and ear versions (private, not approved yet) ›</a><div class="list" id="lib"><span class="note">Loading…</span></div><a class="arch" id="archlink" href="?view=archive">Archive: old, rejected, unfinished and deleted models</a></div>
 <div class="card" id="delcard" hidden><h2>Deleted models</h2><p class="sub">Models you deleted. Nothing was erased: tap one to look at it, then Restore puts it back on the Models list and in the Workbench.</p><div class="list" id="dellist"></div></div>
 
 <div class="card" id="madecard"><h2>Your builds</h2><div class="list" id="made"><span class="note">Loading…</span></div></div>
@@ -395,6 +395,7 @@ function renderCats() {
   if (!ARCHIVE) { const jobs = JOBS.filter(x => catOf(x) === curCat); $('made').innerHTML = jobs.length ? jobs.map(itemHtml).join('') : `<span class="note">${JOBS.length ? 'Nothing made in this category yet.' : 'Nothing yet. Build one on the Uploads screen.'}</span>`; bindList($('made'), jobs); }
   if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === (sel.kit?.key || sel.key)));
   $('animal-lib').hidden = ARCHIVE || curCat !== 'creatures';
+  $('people-review').hidden = ARCHIVE || curCat !== 'people';
   $('topcat').innerHTML = CATS.map(c => `<option value="${esc(c.id)}"${c.id === curCat ? ' selected' : ''}>${esc(c.label)} (${n(c.id)})</option>`).join('');
   sw?.refresh();
 }
