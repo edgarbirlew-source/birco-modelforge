@@ -1,5 +1,5 @@
 {
- "version": "model-rules 2026-11-30.2",
+ "version": "model-rules 2026-11-30.3",
  "about": "Rules Perceptifx runs on every ModelForge model before it goes live. Each rule comes from one of Edgar's verdicts. status active = enforced; candidate = waiting for Edgar's yes. severity block = fails the publish gate; warn = reported only.",
  "rules": [
   {
@@ -13,7 +13,7 @@
     "model": "ModelForge batch",
     "verdict": "reject",
     "words": "pretty bad",
-    "note": "Edgar 2026-11-30: upgrade the polygon allotment. Prop cap raised from 200000 to 300000 to match work-order faces:300000. character_viewer 500000 (full-detail, Cohen) is unchanged."
+    "note": "Edgar 2026-11-30: upgrade the polygon allotment. Character and vehicle master caps raised from 300000 and 400000 to 500000 so people and hero cars stay detailed. character_viewer 500000 and vehicle_viewer 2000000 are unchanged. Prop/scenery cap stays 300000."
    },
    "check": {
     "id": "mesh_integrity",
@@ -22,9 +22,9 @@
      "max_edge_share": 0.25,
      "max_long_edge_share": 0.002,
      "max_tris": {
-      "vehicle": 400000,
+      "vehicle": 500000,
       "vehicle_viewer": 2000000,
-      "character": 300000,
+      "character": 500000,
       "character_viewer": 500000,
       "prop": 300000
      }
