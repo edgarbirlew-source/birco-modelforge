@@ -1,0 +1,89 @@
+{
+ "id": "job-20261130T123843Z-2f10cf",
+ "title": "Asphalt Road Surface",
+ "at": "2026-11-30T17:29:58.706Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A material-preview setup, with a sphere and a flat square plane both covered in a fine grey stucco- or concrete-like texture, which reads more like weathered concrete or plaster than an asphalt road surface.",
+   "problems": [
+    {
+     "part": "Overall asset form (sphere, all views)",
+     "problem": "The main object is a sphere, not a road surface. If this is meant as a road model, only the underlying plane matches the subject, and the sphere dominates every render.",
+     "severity": "major"
+    },
+    {
+     "part": "Surface texture (sphere and plane)",
+     "problem": "The texture does not read as asphalt. It is a medium warm-grey with a smeared, plaster-like grain. It has no visible dark binder, no embedded aggregate stones and no road-like coarse speckle. It looks closer to concrete or stucco.",
+     "severity": "major"
+    },
+    {
+     "part": "Texture scale (sphere, front/side/rear views)",
+     "problem": "The grain is very fine and uniform relative to the object. It gives no sense of real-world asphalt scale, and the surface looks like soft smudged noise rather than crisp particulate detail.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane (three-quarter view)",
+     "problem": "The plane is a bare, zero-thickness square with no road features such as edges, curbs, wear or cracks. As a road-surface asset it is very minimal.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The renders show a textured sphere on a square plane, which looks like a shader-ball preview rather than a road surface asset. The material reads as grey concrete or plaster rather than asphalt, lacking the dark tone and visible aggregate stones that make asphalt recognisable. Rework the texture to look like real asphalt and present it on a road-like surface before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A material preview test ball (sphere on a flat plane) textured with an asphalt material",
+   "problems": [
+    {
+     "part": "entire asset",
+     "problem": "The model consists of a primitive sphere hovering over a square plane rather than an actual 3D asphalt road mesh, street section, or modular environment asset.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere geometry",
+     "problem": "Visible UV pinching/tangent distortion at the top pole of the sphere.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This submission appears to be a material shader preview ball rather than a modeled asphalt road surface asset. It lacks appropriate road geometry, structure, and functional form for 3D library use."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This reads as a generic sphere and plane with a uniform, slightly rough texture, but it does not convincingly resemble an asphalt road surface.",
+   "problems": [
+    {
+     "part": "texture/material",
+     "problem": "The texture is too uniform, lacking the typical color variation, aggregate, cracks, or markings found on real asphalt roads. It appears flat and featureless, which makes it look unrealistic for its intended use.",
+     "severity": "major"
+    },
+    {
+     "part": "geometry",
+     "problem": "No visible road features such as lane markings, edges, or any road-specific details are present. The model is just a sphere and a flat plane, which is not sufficient for an asphalt road surface asset.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The current asset does not convincingly represent an asphalt road surface. The texture is too plain and lacks the characteristic details of asphalt, and the geometry does not include any road-specific features. Consider adding more realistic surface detail, color variation, and road markings to improve authenticity."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "1885221e1c7cfca9f3a8b0f930595ec5a96a3d415505f6ecbe95e1439b0b691c",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

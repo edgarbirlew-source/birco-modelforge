@@ -1,0 +1,109 @@
+{
+ "id": "job-20261130T131924Z-a3d213",
+ "title": "Fresh Snow",
+ "at": "2026-11-30T17:31:05.330Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A material preview sphere and plane showing grey-white cobblestone or cracked flagstone tiles with dark grout lines, which does not read as fresh snow.",
+   "problems": [
+    {
+     "part": "Overall material pattern (sphere and plane)",
+     "problem": "The surface is made of distinct raised stone-like cells separated by deep dark cracks, so it reads as cobblestone or dried cracked mud rather than soft, smooth, powdery fresh snow.",
+     "severity": "major"
+    },
+    {
+     "part": "Colour and tone (whole material)",
+     "problem": "The colour is a mid-grey with heavy black crevices. Fresh snow should be bright white with soft bluish shading, not dark-lined grey stone.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, front view, vertical line just left of centre",
+     "problem": "A visible texture seam runs top to bottom, where the cell pattern breaks and does not match across the line.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top pole (all views)",
+     "problem": "The texture pinches into radial streaks at the pole, which shows the mapping is not seamless.",
+     "severity": "minor"
+    },
+    {
+     "part": "Crack edges on sphere and plane",
+     "problem": "Edges of the dark gaps are jagged and noisy rather than clean or soft.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane (three-quarter view)",
+     "problem": "The pattern on the plane looks stretched and flattened toward the far edges.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material looks like grey cobblestone or cracked earth, not fresh snow, so it misses the brief. It also shows a clear texture seam on the front of the sphere and pinching at the top pole. Rework it as a bright, soft, mostly smooth white surface with subtle undulation and sparkle, then fix the seam."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "stylized cobblestone pavement",
+   "problems": [
+    {
+     "part": "overall material",
+     "problem": "texture depicts stylized cobblestone rather than fresh snow",
+     "severity": "major"
+    },
+    {
+     "part": "sphere poles",
+     "problem": "severe UV distortion and texture pinching at top and bottom",
+     "severity": "major"
+    },
+    {
+     "part": "sphere body",
+     "problem": "prominent vertical UV seam and uneven reflection artifacts",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material fails to represent fresh snow, instead resembling cracked stone or cobblestone, with noticeable UV pinching at the poles and visible mapping seams."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "The material reads as a stylized, cracked or cobblestone surface, not fresh snow.",
+   "problems": [
+    {
+     "part": "material/texture",
+     "problem": "The pattern is highly regular and resembles cobblestones or cracked earth, not the smooth, soft, and irregular surface of fresh snow.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere pole",
+     "problem": "Visible texture stretching and pinching at the top of the sphere, breaking the illusion of a natural surface.",
+     "severity": "major"
+    },
+    {
+     "part": "material/texture",
+     "problem": "The color and shading are too uniform and lack the subtle variation and softness expected in fresh snow.",
+     "severity": "major"
+    }
+   ],
+   "summary": "This material does not convincingly represent fresh snow. The pattern is too regular and hard-edged, resembling cobblestones or cracked ground, and there is visible stretching at the sphere's pole. Please rework the texture for a softer, more natural snow appearance with less obvious tiling and no pinching artifacts."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "ab2933ec98273a2ddcdbc74cec4f2c8361a3f6cc71057d8d826db1d75ce4d0bc",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

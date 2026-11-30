@@ -1,0 +1,79 @@
+{
+ "id": "job-20261130T125407Z-24998c",
+ "title": "Beach Sand",
+ "at": "2026-11-30T17:30:19.617Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A rippled sand material shown on a preview sphere and ground plane; it reads clearly as wind-rippled beach or dune sand, but the texture does not wrap cleanly.",
+   "problems": [
+    {
+     "part": "Sphere, front view (centre, top to bottom)",
+     "problem": "A hard vertical seam runs through the middle of the sphere. The ripple lines break and do not line up across it, so the texture does not tile horizontally.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top pole (three-quarter view)",
+     "problem": "The ripples pinch and swirl into a point at the pole, a visible stretching artifact.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ripple grooves (sphere and plane)",
+     "problem": "The dark lines in the ripple troughs are strongly contrasted and outline-like. They read slightly like painted stripes rather than soft shadowed sand.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material is recognisable as rippled sand, with good colour and believable relief on the ground plane. However, the texture is not seamless: a clear break runs down the front of the sphere, and the pole pinches. Make the texture tile seamlessly and soften the dark trough lines before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Rippled beach sand material",
+   "problems": [
+    {
+     "part": "Sphere UV mapping",
+     "problem": "Noticeable vertical seam down the center of the sphere projection",
+     "severity": "major"
+    },
+    {
+     "part": "Texture maps",
+     "problem": "Displacement shows baked shading and repetition along the surface",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The sand material has a prominent vertical texture seam visible on the sphere asset and needs proper seamless tiling alignment."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This reads as a stylized sand texture, but the visible seam on the sphere breaks the illusion of continuous beach sand.",
+   "problems": [
+    {
+     "part": "sphere (front view)",
+     "problem": "A very noticeable vertical seam where the texture does not align, disrupting the surface continuity.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The overall color and bump pattern are appropriate for beach sand, but the obvious seam on the sphere is a major issue for a tiling texture. Please fix the texture seam to ensure seamless wrapping, especially for spherical or repeating surfaces."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "3c56528332b8bf352770ecbfb33963d86528110fce03865ac71a69db911a618b",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

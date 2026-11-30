@@ -1,0 +1,99 @@
+{
+ "id": "job-20261130T130706Z-0a4c88",
+ "title": "Loose Gravel",
+ "at": "2026-11-30T17:30:42.139Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A texture-preview sphere on a flat plane, both wrapped in a fitted cobblestone/paving texture, so it reads as a cobblestone material swatch rather than loose gravel.",
+   "problems": [
+    {
+     "part": "Overall asset",
+     "problem": "There is no gravel object, pile or scattered pebbles. The asset is just a smooth sphere and a flat plane with a texture applied, so it does not read as loose gravel.",
+     "severity": "major"
+    },
+    {
+     "part": "Texture pattern (sphere and plane)",
+     "problem": "The texture shows large, tightly packed cobbles with mortar-like joints, like laid paving. Gravel should be small, loose, irregular stones with no fitted pattern.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere surface / silhouette",
+     "problem": "The surface is purely painted on with no displacement or geometry. The sphere outline stays perfectly smooth, and the stones look flat in every view.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, front view centre",
+     "problem": "A visible vertical UV seam runs down the middle of the sphere, cutting through stones that do not line up.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere top pole",
+     "problem": "The texture is pinched and stretched into a starburst at the top pole, visible in the three-quarter view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane",
+     "problem": "The texture tiling is small relative to the sphere, so the stone scale is inconsistent between the two meshes.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This is a cobblestone texture shown on a preview sphere and plane, not a loose gravel model. It needs actual gravel geometry, such as a pile or scatter of small irregular pebbles, or at least a gravel-scale loose-stone material with displacement. The visible UV seam and pole pinching on the sphere also need fixing."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Cobblestone or stone pavement",
+   "problems": [
+    {
+     "part": "material pattern",
+     "problem": "Appears as fitted cobblestone masonry rather than loose gravel",
+     "severity": "major"
+    },
+    {
+     "part": "sphere UV mapping",
+     "problem": "Visible vertical seam and severe polar pinching",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The texture depicts fitted cobblestones rather than loose gravel, with visible UV seams and polar distortion on the preview sphere."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "The model reads as a stylized cobblestone or pebble surface, but does not convincingly represent loose gravel.",
+   "problems": [
+    {
+     "part": "material/texture",
+     "problem": "The stones are too large, uniform, and regularly packed to resemble loose gravel, which should be much smaller, more irregular, and less tightly arranged.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (top pole)",
+     "problem": "Visible texture stretching and distortion at the top of the sphere, breaking the illusion of a natural surface.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This asset looks more like a stylized cobblestone or pebble tiling than loose gravel. The stones are too large and uniform, and the texture mapping on the sphere shows stretching at the poles. Consider using a finer, more irregular gravel texture and check the UV mapping for better realism."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "b6144262596d206e3e701f8b7f85e2e4c4f1c9972b97b2b6d9e8731a6bf19634",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

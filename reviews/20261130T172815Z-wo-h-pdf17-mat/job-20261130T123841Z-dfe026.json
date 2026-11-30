@@ -1,0 +1,94 @@
+{
+ "id": "job-20261130T123841Z-dfe026",
+ "title": "Dark Garden Soil",
+ "at": "2026-11-30T17:29:38.609Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A material preview (sphere and ground plane) showing a pattern of rounded, tightly packed pebbles or cobblestones in muted brown, which reads as a rock or stone-wall surface rather than dark garden soil.",
+   "problems": [
+    {
+     "part": "Overall texture pattern (sphere and plane)",
+     "problem": "The surface is made of distinct, rounded stones of similar size separated by dark seams, so it reads as cobblestone or river rock rather than loose, crumbly garden soil. Soil should show fine clumps, granules and organic bits, not large uniform pebbles.",
+     "severity": "major"
+    },
+    {
+     "part": "Base colour (sphere and plane)",
+     "problem": "The stones are a mid greyish-brown with a dusty highlight, lighter than the rich, dark, moist brown-black expected for dark garden soil.",
+     "severity": "major"
+    },
+    {
+     "part": "Top pole of sphere (three-quarter and front views)",
+     "problem": "The texture pinches and compresses into tiny cells at the sphere's top pole, a visible UV/projection artifact.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane (three-quarter view)",
+     "problem": "The pebble pattern repeats noticeably uniformly across the plane, giving a tiled, artificial look at a distance.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material renders cleanly, but it looks like a cobblestone or pebble surface, not dark garden soil. The colour is too light and dusty, and the stone shapes are too large and regular. Rework it toward fine, dark, crumbly earth with clumps and some organic detail, and check the sphere pole pinching."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "cobblestone pavement or packed river rocks",
+   "problems": [
+    {
+     "part": "overall texture",
+     "problem": "Displacement and forms resemble rounded stones instead of granular garden soil",
+     "severity": "major"
+    },
+    {
+     "part": "front center",
+     "problem": "Noticeable vertical UV seam line down the middle",
+     "severity": "minor"
+    },
+    {
+     "part": "top pole",
+     "problem": "Texture pinching and stretching at the apex of the sphere",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset reads as cobblestone or river rocks rather than garden soil, accompanied by visible UV seams and polar distortion."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This looks like a stylized cobblestone or pebble texture, not dark garden soil.",
+   "problems": [
+    {
+     "part": "entire texture",
+     "problem": "The surface is made up of large, rounded stones or pebbles, which is not representative of soil. Soil should appear much finer, with a more granular or earthy texture, not distinct stones.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (all views)",
+     "problem": "Texture stretching and warping is visible at the top of the sphere, which breaks the illusion of a natural surface.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The current material looks like a cobblestone or pebble surface, not garden soil. Soil should be much finer and less structured, with a more organic, earthy appearance. Please rework the texture to better match the intended subject."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "2ff6cb2251e9d3f34c9e53a89bf477e632ab3f34fc9ce5f5f9b927d971ee00a8",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "id": "job-20261130T152939Z-4296e2",
+ "title": "Brushed Stainless Steel",
+ "at": "2026-11-30T17:28:44.248Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A material preview sphere and ground plane covered in a matte grey woven, cobblestone-like bump pattern, which does not read as brushed stainless steel.",
+   "problems": [
+    {
+     "part": "Overall material pattern on sphere and plane",
+     "problem": "The texture shows chunky interlocking blocks or woven strands, like wicker, thatch or cobblestones, instead of fine, uniform, directional brushing lines.",
+     "severity": "major"
+    },
+    {
+     "part": "Surface shading on sphere",
+     "problem": "There is no metallic reflectivity, anisotropic highlight or environment reflection. The surface reads as matte rough stone or fabric, not polished steel.",
+     "severity": "major"
+    },
+    {
+     "part": "Surface relief on sphere",
+     "problem": "The displacement or normal depth is far too strong for brushed metal. Each block is visibly raised and shadowed instead of being a near-flat microscopic grain.",
+     "severity": "major"
+    },
+    {
+     "part": "Top pole of sphere (front, side and rear views)",
+     "problem": "The texture pinches and converges at the pole into a swirl of distorted blocks, which shows a UV mapping seam.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane (three-quarter view)",
+     "problem": "The pattern on the plane is visibly repetitive and noisy at the preview scale, with obvious tiling.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material does not look like brushed stainless steel. It reads as matte grey wicker or cobblestone, with heavy bumpy relief and no metallic sheen. It needs a smooth, reflective metal base with fine, directional, low-depth brushing streaks, and the sphere's pole distortion should be fixed."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "woven fabric or wicker material",
+   "problems": [
+    {
+     "part": "entire surface",
+     "problem": "Incorrect material applied; displays a woven wicker pattern instead of brushed stainless steel",
+     "severity": "major"
+    },
+    {
+     "part": "sphere texture mapping",
+     "problem": "Visible UV seam running vertically down the surface",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset fails to represent brushed stainless steel, exhibiting a grayscale woven texture with noticeable UV seam alignment issues."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "The model reads as a sphere and plane with a highly repetitive, basket-weave-like surface pattern, but does not resemble brushed stainless steel.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "Surface pattern is highly repetitive and resembles woven fabric or basket weave, not the linear, directional grain typical of brushed stainless steel.",
+     "severity": "major"
+    },
+    {
+     "part": "all surfaces",
+     "problem": "Material lacks the subtle sheen and anisotropic reflection characteristic of metal, especially brushed stainless steel.",
+     "severity": "major"
+    },
+    {
+     "part": "all surfaces",
+     "problem": "Texture scale and orientation are inconsistent with real brushed metal; the pattern is too coarse and not aligned in a single direction.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The current material and texture do not represent brushed stainless steel. The surface appears more like woven fabric or a basket, lacking the correct metallic properties and directional grain. Please revise the texture and material to achieve a realistic brushed metal look."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "aab786627948974eaab94af97782a84d7a834630a232909459648b27208a1f17",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

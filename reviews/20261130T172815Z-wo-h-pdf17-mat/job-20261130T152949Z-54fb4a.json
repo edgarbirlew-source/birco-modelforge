@@ -1,0 +1,99 @@
+{
+ "id": "job-20261130T152949Z-54fb4a",
+ "title": "Brushed Aluminum",
+ "at": "2026-11-30T17:29:07.638Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A material preview sphere and ground plane covered in a grey pebble or scale pattern, which reads as cobblestone or reptile skin rather than brushed aluminum.",
+   "problems": [
+    {
+     "part": "Overall material (sphere and plane)",
+     "problem": "The surface shows a cellular pebble or scale pattern with dark crevices. Brushed aluminum needs fine, directional linear streaks and a smooth metallic sheen, so the material does not match the subject.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere surface shading",
+     "problem": "Strong bumpy relief with dark gaps between the cells makes the surface look lumpy and rough instead of a flat, satin-smooth metal.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top pole",
+     "problem": "The texture pinches and stretches into a radial swirl at the top pole in all views, showing visible UV distortion.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere silhouette edges",
+     "problem": "The pattern compresses into jagged, noisy streaks near the sphere's outline, which reads as aliasing or sharp shading artifacts.",
+     "severity": "minor"
+    },
+    {
+     "part": "Material colour and reflectance",
+     "problem": "The material is flat grey and white with no metallic reflection or anisotropic highlight, so it does not read as metal.",
+     "severity": "major"
+    }
+   ],
+   "summary": "This material does not look like brushed aluminum. It reads as a pebbled or scaly stone texture. It needs a smooth metallic base with fine directional brushing streaks and anisotropic highlights, and the pole stretching on the sphere should be fixed too."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "pebbled or reptilian textured sphere",
+   "problems": [
+    {
+     "part": "surface material",
+     "problem": "Displays a cellular pebble pattern rather than directional brushed metal",
+     "severity": "major"
+    },
+    {
+     "part": "sphere poles",
+     "problem": "Visible UV pinching and texture distortion at the top and bottom poles",
+     "severity": "major"
+    }
+   ],
+   "summary": "Asset fails to represent brushed aluminum due to incorrect procedural cellular texturing and heavy polar UV distortion."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "This model reads as a sphere and plane with a highly repetitive, pebble-like black and white texture, not brushed aluminum.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "Texture is highly repetitive and does not resemble brushed aluminum; it looks organic or like pebbles rather than a metallic brushed finish.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (top pole)",
+     "problem": "Visible texture stretching and distortion at the poles, breaking the illusion of a continuous surface.",
+     "severity": "major"
+    },
+    {
+     "part": "all surfaces",
+     "problem": "No visible metallic or reflective qualities; lacks the anisotropic highlights typical of brushed aluminum.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The current texture does not represent brushed aluminum and instead looks like a repeating organic pattern. There is significant stretching at the poles of the sphere, and the material lacks any metallic or brushed appearance. Please revise the texture and material properties to better match brushed aluminum."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "df6e9a40c9d2ec4c4c6838e2b44877be17722fcd4cdfb982ab01a2e7c9c10853",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
