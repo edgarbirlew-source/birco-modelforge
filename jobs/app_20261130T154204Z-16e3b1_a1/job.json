@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T154204Z-16e3b1_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make copper sheet",
+ "name": "Copper Sheet",
+ "material": {
+  "res": "2k",
+  "tile_m": 0.5,
+  "class": "metal"
+ },
+ "source": "ModelForge material build 20261130T154204Z-16e3b1: owner's words \"make copper sheet\"; 2k, one tile = 0.5 m, class metal.",
+ "app_build": {
+  "id": "20261130T154204Z-16e3b1",
+  "name": "Copper Sheet",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make copper sheet",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 0.5,
+   "class": "metal"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Metal",
+  "photos": []
+ }
+}

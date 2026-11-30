@@ -1,0 +1,59 @@
+{
+ "job": {
+  "id": "app_20261130T154204Z-16e3b1_a1",
+  "model": "material_sdxl",
+  "images": [],
+  "device": "gpu",
+  "gpu_attempt": 1,
+  "max_pod_s": 1800,
+  "seed": 1234,
+  "prompt": "make copper sheet",
+  "name": "Copper Sheet",
+  "material": {
+   "res": "2k",
+   "tile_m": 0.5,
+   "class": "metal"
+  },
+  "source": "ModelForge material build 20261130T154204Z-16e3b1: owner's words \"make copper sheet\"; 2k, one tile = 0.5 m, class metal.",
+  "app_build": {
+   "id": "20261130T154204Z-16e3b1",
+   "name": "Copper Sheet",
+   "kind": "material",
+   "purpose": null,
+   "instruction": "make copper sheet",
+   "faces": null,
+   "views": null,
+   "attempt": 1,
+   "type": "material",
+   "material": {
+    "res": "2k",
+    "tile_m": 0.5,
+    "class": "metal"
+   },
+   "rig": null,
+   "folder": "PDF 17 Universal Materials and Textures/Metal",
+   "photos": []
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":18.4956456288}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":18.4956456288}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":18.4956456288,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "SECURE",
+ "pod_id": "uwifcydyxogf6o",
+ "gpu": "NVIDIA RTX A5000",
+ "usd_per_hour": 0.27,
+ "job_uploaded_s": 34.7,
+ "device": "NVIDIA RTX A5000",
+ "model": "stabilityai/stable-diffusion-xl-base-1.0",
+ "licence": "CreativeML Open RAIL++-M",
+ "prompt": "seamless tileable texture of make copper sheet, metal, flat orthographic top-down photograph, evenly lit diffuse light, no shadows, physically based albedo, real-world scale about 0.5 m across, highly detailed, sharp",
+ "negative": "perspective, vanishing point, shadow, cast shadow, vignette, lighting gradient, highlight, glare, reflection of a room, object, furniture, person, text, watermark, logo, border, frame, seam, blurry, lowres",
+ "seamless": "circular padding (UNet + VAE)",
+ "px": 1024,
+ "gen_s": 37.0,
+ "pod_total_s": 69.0,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 103.1,
+ "cost_usd_estimate": 0.0077,
+ "finished_utc": "2026-11-30T17:19:16Z"
+}
