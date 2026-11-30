@@ -1,0 +1,128 @@
+{
+ "id": "job-20261130T182210Z-d62070",
+ "title": "Pallet Racking Bay",
+ "at": "2026-11-30T19:16:27.601Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "Reads clearly as a selective pallet racking bay loaded with palletised cartons, but the colours are swapped (blue uprights, orange beams), it has two beam levels instead of three, holds four pallets instead of two, and the surfaces are blobby and covered in speckle noise.",
+   "problems": [
+    {
+     "part": "Upright frames and load beams",
+     "problem": "The colour scheme is inverted. The uprights and bracing are blue and the load beams are orange, but the brief asks for orange uprights and blue box beams.",
+     "severity": "major"
+    },
+    {
+     "part": "Beam levels",
+     "problem": "Only two beam levels are visible, at the top and middle, with the lower pallets resting at ground level. The brief asks for three beam levels.",
+     "severity": "major"
+    },
+    {
+     "part": "Pallet load",
+     "problem": "Four pallets of cartons are present, two on the middle level and two on the floor, instead of the two pallets specified.",
+     "severity": "major"
+    },
+    {
+     "part": "Wire mesh decking",
+     "problem": "Mesh decking appears only on the top level as a noisy, blotchy orange and blue pattern. The middle level holding pallets has no clear decking.",
+     "severity": "major"
+    },
+    {
+     "part": "All surfaces, most visible on the uprights and bracing in the side and rear view",
+     "problem": "Heavy speckled noise of orange, brown and white dots over the blue frames, with white pinholes throughout. This reads as baked noise or holes rather than painted steel.",
+     "severity": "major"
+    },
+    {
+     "part": "Upright frame bracing (side and rear views)",
+     "problem": "The diagonal bracing pattern is irregular and differs between the two frames. Members are lumpy and melted-looking, with blobby joints and one orange-tinted brace in the rear frame's upper bay.",
+     "severity": "major"
+    },
+    {
+     "part": "Pallets and cartons",
+     "problem": "The shapes are soft and lumpy, with no crisp carton edges or pallet boards. The shrink-wrap tops have pink and red smears, one lower-left carton stack has blue colour bleed on its side, and blue frame colour bleeds onto the carton faces in the side views.",
+     "severity": "major"
+    },
+    {
+     "part": "Base plates and pallet bottoms in the side views",
+     "problem": "Pallet bottoms merge into the frame bottom rails and the shapes are fused together, so the pallets do not read as separate objects.",
+     "severity": "minor"
+    },
+    {
+     "part": "Load beams and uprights",
+     "problem": "Beam-to-upright connector plates are vague colour patches, and the beam and upright edges are rounded and wavy instead of crisp steel profiles.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall silhouette is recognisable as a pallet racking bay, but it does not match the brief. The colours are swapped, there are two beam levels instead of three, and it holds four pallets instead of two. Surface quality is also far from photorealistic, with noisy speckled textures, lumpy melted geometry and colour bleeding between parts, so it needs to be regenerated or substantially reworked before entering the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "warehouse pallet rack with stacked cargo",
+   "problems": [
+    {
+     "part": "entire rack frame",
+     "problem": "wavy geometry and noisy point-cloud-like surface textures",
+     "severity": "major"
+    },
+    {
+     "part": "pallet loads",
+     "problem": "melted, distorted forms with low-fidelity textures",
+     "severity": "major"
+    },
+    {
+     "part": "wire mesh decking",
+     "problem": "deformed and indistinct mesh structure",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Model resembles a noisy scan with distorted hard-surface edges and blobby cargo. Requires clean modeling and retexturing."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This reads as a warehouse pallet racking bay with pallets, but the photorealism and material quality are lacking.",
+   "problems": [
+    {
+     "part": "All structural steel (uprights, beams, bracing)",
+     "problem": "Surfaces are extremely rough and noisy, with visible speckling and inconsistent coloration, giving a low-quality, almost point-cloud look instead of smooth painted steel.",
+     "severity": "major"
+    },
+    {
+     "part": "Wire mesh decking",
+     "problem": "Mesh is overly thick and lacks realistic detail; color is inconsistent and appears noisy rather than metallic or galvanized.",
+     "severity": "major"
+    },
+    {
+     "part": "Pallets and shrink-wrapped cartons",
+     "problem": "Cartons are lumpy and lack sharp edges, with visible texture stretching and color blotching; shrink-wrap is not visually distinct or glossy, and the pallets lack wood grain or realistic detail.",
+     "severity": "major"
+    },
+    {
+     "part": "General photorealism",
+     "problem": "Overall, the materials and textures do not achieve photorealism; everything appears low-res and noisy, with no clear distinction between materials (metal, wood, plastic wrap).",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model's overall form and proportions are correct, but the surface quality and materials are far from photorealistic. The steel looks rough and pixelated, the mesh is not convincing, and the pallets and cartons are blobby and lack detail. Substantial improvements to textures, material definition, and mesh smoothness are needed before this is ready for use as a photorealistic warehouse prop."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "c7264967c4ce00fb496a8645b9bbff5e9479bb7f95373bebc3d9dedb749c25c8",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

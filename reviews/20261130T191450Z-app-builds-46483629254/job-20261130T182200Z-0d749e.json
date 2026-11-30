@@ -1,0 +1,118 @@
+{
+ "id": "job-20261130T182200Z-0d749e",
+ "title": "Victorian Pillar Box",
+ "at": "2026-11-30T19:15:40.964Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A clearly recognisable Victorian-style cylindrical pillar box with a moulded cap, hooded letter slot and crowned wreath panel, but the domed top renders solid black and the surface texturing is noisy and blurry.",
+   "problems": [
+    {
+     "part": "Domed cap (top surface)",
+     "problem": "The entire top of the dome renders as flat pure black in all four views, with no red paint or shading, so the domed cap reads as a void or missing texture instead of painted cast iron.",
+     "severity": "major"
+    },
+    {
+     "part": "Crown above the embossed panel (front)",
+     "problem": "The crown is textured in washed-out greyish-white with blotchy baked lighting and noise instead of red paint, so it looks like a smeared photo-scan patch.",
+     "severity": "major"
+    },
+    {
+     "part": "Royal cipher on the embossed panel (front, centre)",
+     "problem": "The cipher letters are mushy and illegible (they read roughly as 'VR' or '1/2'), and the wreath relief is soft and blobby with whitish smears on its left side.",
+     "severity": "minor"
+    },
+    {
+     "part": "Letter slot hood (front, upper)",
+     "problem": "In the three-quarter view the inside of the slot shows torn red and pink texture fragments over the black opening. The slot edges are speckled and frayed.",
+     "severity": "minor"
+    },
+    {
+     "part": "Body and base surface (all views, especially the rear and lower plinth)",
+     "problem": "White, grey and black speckle noise is scattered across the paint, with a dense cluster of dark dots below the cap on the rear. The base bottom edge has a pale, frayed fringe.",
+     "severity": "minor"
+    },
+    {
+     "part": "Overall paint colour",
+     "problem": "The paint is a dark magenta-crimson rather than the expected pillar-box red. The front shows faint vertical streaks below the panel.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The silhouette and proportions read well as a Victorian pillar box, with a good moulded cap, letter slot and crowned panel. However, the black untextured dome top and the washed-out, noisy crown texture are obvious defects. The speckle noise and blurry cipher also need cleanup before this is ready for the Victorian Street library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Victorian pillar post box",
+   "problems": [
+    {
+     "part": "top dome",
+     "problem": "Pure black untextured artifact across the entire upper cap surface",
+     "severity": "major"
+    },
+    {
+     "part": "front insignia",
+     "problem": "Blurred photogrammetry texture and melted surface relief on the royal crest",
+     "severity": "minor"
+    },
+    {
+     "part": "letter slot",
+     "problem": "Flat black cavity with harsh, pixelated edges",
+     "severity": "minor"
+    },
+    {
+     "part": "base",
+     "problem": "Visible perimeter noise and clipping artifacts along the bottom edge",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset resembles a raw scan with severe texture loss on the cap, muddy relief details, and edge artifacts."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This reads as a Victorian pillar post box, but the details and textures are blurry and the top is unnaturally black and featureless.",
+   "problems": [
+    {
+     "part": "top cap",
+     "problem": "The top is completely black and lacks any visible texture or material detail, breaking realism and looking unfinished.",
+     "severity": "major"
+    },
+    {
+     "part": "embossed panel and crown",
+     "problem": "The embossed royal panel and crown are extremely blurry and lack definition, making the detail unreadable at close or medium range.",
+     "severity": "major"
+    },
+    {
+     "part": "letter slot",
+     "problem": "The letter slot is dark and lacks interior detail, appearing as a flat black void rather than a realistic opening.",
+     "severity": "minor"
+    },
+    {
+     "part": "painted surface",
+     "problem": "There are scattered red and white speckles/noise across the surface, especially on the lower half and rear, which look like texture artifacts rather than realistic weathering.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape and proportions are correct for a Victorian pillar box, but the textures and details are not up to standard for close or medium viewing. The top cap needs proper material and texture, and the embossed details must be much sharper. Clean up the texture noise and improve the realism of the letter slot. Fix these before resubmitting."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "cb4d4499884b46488e526ea5f21bf13d5396108c896672d4cf35de0c13d1f4db",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

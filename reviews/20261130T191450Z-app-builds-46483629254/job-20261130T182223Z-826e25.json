@@ -1,0 +1,138 @@
+{
+ "id": "job-20261130T182223Z-826e25",
+ "title": "Victorian Brick Storefront",
+ "at": "2026-11-30T19:17:08.637Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A two-story Victorian brick storefront with a green-painted shopfront, three sash windows and a bracketed cornice; the front reads well at a distance, but it has one fewer story than the brief asks for and the sides and roof are poorly textured.",
+   "problems": [
+    {
+     "part": "Overall massing",
+     "problem": "The building has only two stories: a ground-floor shop and one row of sash windows. The brief asks for a three-story facade.",
+     "severity": "major"
+    },
+    {
+     "part": "Left and right side walls",
+     "problem": "The side walls are flat slabs with smeared, blotchy baked colour. They show diagonal and banded light-and-dark patches, white blown-out areas and no readable brick coursing or detail.",
+     "severity": "major"
+    },
+    {
+     "part": "All surfaces (front facade, cornice, windows, shopfront)",
+     "problem": "Heavy black, white and orange pixel speckle covers the whole texture. It is most visible over the brick, the cornice, the pediment and the display glass, and it reads as noise rather than aged brick.",
+     "severity": "major"
+    },
+    {
+     "part": "Roof",
+     "problem": "The roof is a flat, uniform olive-brown plane with no roofing material or detail. It ends in a thin dark edge strip.",
+     "severity": "minor"
+    },
+    {
+     "part": "Chimneys on roof (rear right)",
+     "problem": "The chimneys are blobby, low-detail shapes with no brick texture. One has a hollow, open-looking face in the three-quarter view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shop sign band above entrance",
+     "problem": "The sign band is a blank white strip, washed out and noisy, with no lettering or painted-wood texture.",
+     "severity": "minor"
+    },
+    {
+     "part": "Recessed entrance",
+     "problem": "In the three-quarter view the door recess reads as a near-black void. The door is only legible straight-on.",
+     "severity": "minor"
+    },
+    {
+     "part": "Display window mannequins",
+     "problem": "The figures behind the glass are lumpy, melted-looking shapes baked into the texture.",
+     "severity": "minor"
+    },
+    {
+     "part": "Window lintels",
+     "problem": "The lintels over the upper windows are flat, overexposed white bands with little stone detail.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The front reads convincingly as an 1880s brick storefront, but the building is two stories instead of the required three. The side walls are covered in smeared, blotchy texture with no brick detail, and heavy pixel speckle runs across every surface. Add the third story, re-texture the sides and roof with proper aged brick, and clean the noise before this goes into the Victorian Street set."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Two-story Victorian storefront building with baked photogrammetry textures.",
+   "problems": [
+    {
+     "part": "overall structure",
+     "problem": "Constructed as two stories instead of the requested three stories.",
+     "severity": "major"
+    },
+    {
+     "part": "side and rear walls",
+     "problem": "Untextured or severely degraded projection textures with visible seams and artifacts.",
+     "severity": "major"
+    },
+    {
+     "part": "display windows",
+     "problem": "Interior display contents are flatly baked into the window texture.",
+     "severity": "minor"
+    },
+    {
+     "part": "signboard",
+     "problem": "Signage area above the entrance is overexposed and blank.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset misses the three-story requirement and exhibits low-quality, baked projection textures across the side and rear walls."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as a Victorian-era brick storefront, but it is only two stories and the textures are low quality and noisy.",
+   "problems": [
+    {
+     "part": "Overall texture",
+     "problem": "Texture is extremely noisy and pixelated, especially on the brick and wood areas, giving a grainy and unrealistic appearance.",
+     "severity": "major"
+    },
+    {
+     "part": "Facade (story count)",
+     "problem": "The building is only two stories, not the required three stories for a Victorian row-house storefront.",
+     "severity": "major"
+    },
+    {
+     "part": "Shop windows",
+     "problem": "Display windows are very blurry and indistinct, making the shop contents and glass effect unclear.",
+     "severity": "major"
+    },
+    {
+     "part": "Side and rear walls",
+     "problem": "Texture mapping on the side and rear walls shows visible seams and mismatched colors, breaking immersion.",
+     "severity": "major"
+    },
+    {
+     "part": "Cornice and roof details",
+     "problem": "Cornice and roof elements are lumpy and lack sharpness, reducing the ornate effect expected for Victorian architecture.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This model captures the general form of a Victorian storefront but falls short in several key areas: it is only two stories instead of three, and the textures are very noisy and low resolution throughout. The shop windows and facade details are blurry, and the side/rear wall textures are poorly mapped. Significant improvements are needed for historical and visual accuracy."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "9a47b6be9cdfd98309af2e9718061fe044cbc3df8a6639e482ee011ab300d6f8",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
