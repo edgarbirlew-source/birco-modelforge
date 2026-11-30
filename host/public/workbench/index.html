@@ -421,7 +421,7 @@ import { PartLooks, stampKeys } from '/mf-parts.js?v=20261129s';
 import { OutfitPanel } from '/mf-layers.js?v=20261129';
 import { CreaturePaint } from '/mf-paint-ui.js?v=20261129b';
 // Hosted app: AI meshes ship without surface normals; without them most phone GPUs light every pixel black.
-function mfFixNormals(root){root.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();});return root;}
+function mfFixNormals(root){root.traverse(o=>{if(o.isMesh&&o.geometry&&!o.geometry.attributes.normal)o.geometry.computeVertexNormals();if(o.isMesh)for(const m of [].concat(o.material||[]))if(m.userData&&m.userData.mf_as_painted){m.toneMapped=false;m.needsUpdate=true;}});return root;}   /* mf_as_painted: photo paint already holds its light, show it as painted (Cohen, 2026-11-30) */
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 
 
