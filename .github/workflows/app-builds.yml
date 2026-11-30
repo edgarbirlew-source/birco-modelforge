@@ -51,6 +51,9 @@ on:
       kit:
         description: 'Make a scene kit from finished builds (no GPU, no cost): Title | Folder | build id, build id, ... (also files each build in the folder; optional)'
         required: false
+      repreview:
+        description: 'CPU-only: re-export material preview spheres from existing albedos (set to 1 for every material, or a comma-separated list of job ids). No GPU. Uses the trusted app-builds identity so the app will accept the upload.'
+        required: false
   schedule:
     - cron: '17 * * * *'
 
@@ -130,9 +133,44 @@ jobs:
       - run: node main/tools/app_builds.mjs kit work
         env:
           MF_KIT: ${{ github.event.inputs.kit }}
+  # CPU-only re-export of material preview spheres (PR #575 pole-triangle fix) from albedos already
+  # on mf-gen-jobs. Must run as a job in this workflow: the app only accepts GitHub identity tokens
+  # whose job_workflow_ref is app-builds.yml (a standalone material-repreview.yml run gets 403).
+  repreview:
+    if: github.event.inputs.repreview != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install -q numpy pillow
+      - name: Check out mf-gen-jobs
+        run: |
+          git clone -q --depth 1 --branch mf-gen-jobs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gj
+          git -C gj config user.name "modelforge-app-builds"
+          git -C gj config user.email "modelforge-app-builds@users.noreply.github.com"
+      - id: repreview
+        env:
+          MF_IDS: ${{ github.event.inputs.repreview != '1' && github.event.inputs.repreview != 'all' && github.event.inputs.repreview || '' }}
+        run: node main/tools/app_builds.mjs repreview work gj
+      - name: Keep cleaned previews on mf-gen-jobs
+        if: always()
+        run: |
+          cd gj
+          git add jobs 2>/dev/null || true
+          git commit -qm "app-builds: material preview re-export (run ${{ github.run_id }})" || { echo "nothing to commit"; exit 0; }
+          for i in 1 2 3 4; do git pull -q --rebase -X theirs origin mf-gen-jobs && git push -q origin HEAD:mf-gen-jobs && break; git rebase --abort 2>/dev/null || true; sleep $((i*10)); done
   build:
     needs: queue
-    if: always()
+    # Skip the GPU job when this dispatch is only the CPU repreview (otherwise if:always would enqueue a GPU run).
+    if: always() && !(github.event_name == 'workflow_dispatch' && github.event.inputs.repreview != '')
     runs-on: ubuntu-latest
     timeout-minutes: 220
     concurrency:
