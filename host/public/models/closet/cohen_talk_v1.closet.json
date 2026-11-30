@@ -16,7 +16,7 @@
    "file": "cohen_talk_v1/hair__beanie.glb",
    "default": false,
    "kind": "modelled",
-   "tris": 23424,
+   "tris": 35611,
    "fit": false
   },
   {
@@ -26,7 +26,7 @@
    "file": "cohen_talk_v1/hair__buzz.glb",
    "default": false,
    "kind": "modelled",
-   "tris": 22511,
+   "tris": 52582,
    "fit": false
   },
   {
@@ -36,7 +36,7 @@
    "file": "cohen_talk_v1/hair__cap.glb",
    "default": false,
    "kind": "modelled",
-   "tris": 31008,
+   "tris": 43381,
    "fit": false
   },
   {

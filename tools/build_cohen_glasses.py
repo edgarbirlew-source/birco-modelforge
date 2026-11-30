@@ -41,6 +41,14 @@ def side_r(ph, yy, r=0.004):
     out = []
     for ix in ST.query_ball_point(np.c_[np.atleast_1d(ph) * 0.08, np.atleast_1d(yy)], r): out.append(rh[ix].max() if ix else np.nan)
     return np.array(out)
+# his own hair (worn by default) stands out of the bald head at the sides: the arms run over it, so they are seen reaching
+# his ears (review 2026-11-30, Gemini: "the temple arms ... float mid-air and terminate abruptly in front of the ears")
+HG = R['G'][R['hair']]; hs = (HG[:, 1] > 1.30) & (HG[:, 1] < 1.48)
+hphi = np.arctan2(HG[hs, 0] - x0, HG[hs, 2] - zc); hrh = np.hypot(HG[hs, 0] - x0, HG[hs, 2] - zc); HT = cKDTree(np.c_[hphi * 0.08, HG[hs, 1]])
+def hair_r(ph, yy, r=0.004):
+    out = []
+    for ix in HT.query_ball_point(np.c_[np.atleast_1d(ph) * 0.08, np.atleast_1d(yy)], r): out.append(hrh[ix].max() if ix else np.nan)
+    return np.array(out)
 # ear tops (where the arms rest): the highest height at which his ear stands out of the side of his head
 ears = []
 for sx in (-1, 1):
@@ -160,6 +168,7 @@ def make(kind):
         L = hb[None] + (np.array([er[0], er[1] - 0.0015, er[2]]) - hb)[None] * t[:, None]
         ph = np.arctan2(L[:, 0] - x0, L[:, 2] - zc); rl = np.hypot(L[:, 0] - x0, L[:, 2] - zc)
         rs = side_r(ph, L[:, 1]); rs = np.where(np.isnan(rs), 0, rs)
+        rh_ = hair_r(ph, L[:, 1]); rs = np.maximum(rs, np.where(np.isnan(rh_), 0, rh_ - 0.0005))   # over his hair, not into it
         rr = np.maximum(rl, rs + 0.0022); rr = np.convolve(np.r_[rr[:2], rr, rr[-2:]], np.ones(5) / 5, 'valid'); rr = np.maximum(rr, rs + 0.0018)
         yy = L[:, 1]; ph_e = ph[-1]
         path = np.c_[x0 + np.sin(ph) * rr, yy, zc + np.cos(ph) * rr]
