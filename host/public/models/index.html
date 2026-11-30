@@ -240,6 +240,7 @@ async function show(item) {
   sel = item; document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === listEntry(item).key));
   sw?.refresh();
   $('badge').textContent = item.title; renderDetails(item);
+  fixBanner(item);
   if(item.previewBase){
     const back=document.createElement('button');back.type='button';back.textContent='Show before';back.onclick=()=>show(item.previewBase);
     $('details').prepend(back);
@@ -267,6 +268,35 @@ async function show(item) {
     if (asset) window.mfCorrections?.set(asset);
     looks.attach(g.scene, g, asset, { readOnly: item.candidate ? 'Candidate export is view-only.' : ARCHIVE ? 'Archived models are view-only: you can try looks here, but they are not saved. Open a library model to save a look.' : item.previewBase ? 'This is an edited copy that is not accepted yet, so looks cannot be saved on it. Accept it as a version first, or Show before.' : '' });
   } catch (e) { if (request === selectionRequest) $('loading').textContent = e.message; }
+}
+/* Edgar 2026-11-30 ("Where is it fixed at because this is the same old file"): his upload cohen_full13_talk.glb is the
+   original, unfixed file. The fixes are in the library: the layered Cohen (same_as names the upload) and a fixed copy of
+   the upload itself (fixed_copy_of). Opening the upload says so on the view and opens either one with a tap. */
+function fixedFor(it) {
+  if (!it || !it.upload) return null;
+  const nm = String(it.upload).replace(/^[0-9TZ-]+_/, '').replace(/\.glb$/i, '').toLowerCase();
+  const hit = f => !!f && (f.names || []).some(n => nm.startsWith(String(n).toLowerCase()));
+  const main = LIB.find(m => hit(m.same_as)), copy = LIB.find(m => hit(m.fixed_copy_of));
+  return main || copy ? { main, copy } : null;
+}
+function fixBanner(it) {
+  document.getElementById('mf-fixed')?.remove(); document.getElementById('mf-fixed-row')?.remove();
+  const f = fixedFor(it); if (!f) return;
+  const open = m => { curCat = catOf(m); try { sessionStorage.setItem(CAT_KEY, curCat); } catch {} renderCats(); show(m); };
+  const mk = (m, label, main) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.dataset.fixed = main ? 'main' : 'copy';
+    b.style.cssText = main ? 'background:#e8590c;color:#fff;border:0;border-radius:6px;padding:9px 12px;font:700 14px system-ui;min-height:40px' : 'background:#fff;color:#e8590c;border:2px solid #e8590c;border-radius:6px;padding:7px 10px;font:700 13px system-ui;min-height:38px';
+    b.onclick = () => open(m); return b; };
+  const box = document.createElement('div'); box.id = 'mf-fixed'; box.setAttribute('role', 'status');
+  box.style.cssText = 'position:absolute;left:8px;right:8px;bottom:10px;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:#fff;border:2px solid #e8590c;border-radius:6px;padding:8px 10px;box-shadow:0 2px 10px #0003;font:600 13px system-ui;color:#222';
+  const tx = document.createElement('span'); tx.style.cssText = 'flex:1 1 100%;text-align:center';
+  tx.textContent = 'This is your original upload, not fixed: white hands, open eye corners, torn chin.';
+  box.append(tx);
+  if (f.main) box.append(mk(f.main, 'Open fixed ' + (f.main.short || f.main.title), true));
+  if (f.copy) box.append(mk(f.copy, 'This file, fixed', !f.main));
+  $('view').appendChild(box);
+  const row = box.cloneNode(true); row.id = 'mf-fixed-row'; row.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0;padding:8px 10px;border:2px solid #e8590c;border-radius:6px;font:600 13px system-ui';
+  row.querySelectorAll('button').forEach(b => { b.onclick = () => open(b.dataset.fixed === 'main' ? f.main : f.copy); });
+  $('details').prepend(row);
 }
 window.addEventListener('mf:show-preview',e=>{
   const {url,asset,who}=e.detail||{};
