@@ -637,17 +637,17 @@
    "title": "Cohen talking, in layers (hair, clothes, moves, flip)",
    "date": "2026-11-30",
    "glb": "data/cohen_talk_v1.glb",
-   "sha256": "b3334cd61cd46433092dce604c95da6bf4062c64ea1ab46ecbf83400777fdf67",
+   "sha256": "a16e122be6c21feb358f4de06c151c9723dc5856042315b997fad94fad5cad1a",
    "closet": "closet/cohen_talk_v1.closet.json",
    "thumb": "img/cohen_talk_v1.jpg",
    "photos": [
     "img/cohen_talk_v1.jpg"
    ],
-   "summary": "The approved talking Cohen (v7 face, ears13; blink, smile and the spoken line) on the 47-bone rig of Cohen in layers, so he also walks, runs, sits, cheers, points and does a back flip and a jump (new Flip and Jump moves under More moves). The head, eyes and mouth follow the head bone only, so his talking and ears are unchanged when he moves; Talk moves his mouth and Idle blinks. Closet: his own hair (default), Bald, Cohen's photo hair, buzz cut, beanie or cap (fitted to the v7 head; his own hair is tucked onto the skull under them), hoodie or T-shirt, long-sleeve or tank, shorts or trousers, sneakers, high-tops or boots, glasses or sunglasses; every piece takes any colour.",
+   "summary": "The approved talking Cohen (v7 face, ears13; blink, smile and the spoken line) on the 47-bone rig of Cohen in layers, so he also walks, runs, sits, cheers, points and does a back flip and a jump (new Flip and Jump moves under More moves). The head, eyes and mouth follow the head bone only, so his talking and ears are unchanged when he moves; Talk moves his mouth and Idle blinks. Touch-ups (Edgar 2026-11-30): his hands now match his face skin, the eye openings are closed behind the eyes (no see-through corners), and the torn neck patches under his chin are replaced by a smooth neck. Closet: his own hair (default), Bald, Cohen's photo hair, buzz cut, beanie or cap (fitted to the v7 head; his own hair is tucked onto the skull under them), hoodie or T-shirt, long-sleeve or tank, shorts or trousers, sneakers, high-tops or boots, glasses or sunglasses; every piece takes any colour.",
    "source": "Body and face: owner-review/cohen-ears9/cohen_full13_talking.glb (PR #535). Rig, moves and closet pieces: cohen_layers_v1. Weights copied from cohen_layers_v1 by nearest point; Flip made by tools/build_cohen_talk.py.",
    "checks": [
     [
-     "483,562 triangles (the approved full13 talking body, unchanged), 1.50 m tall, 47-bone rig of Cohen in layers. The GLB is about 1 MB: meshes, face shapes and texture are read from owner-review/cohen-ears9/cohen_full13_talking.glb (checked unchanged by sha256)",
+     "485,612 triangles (the approved full13 talking body with Edgar's 2026-11-30 touch-ups: hands matched to his face skin, eye sockets closed, torn neck patches under the chin replaced by a smooth neck), 1.50 m tall, 47-bone rig of Cohen in layers. The GLB is about 2 MB: meshes, face shapes and texture are read from owner-review/cohen-ears9/cohen_full13_talking.glb (checked unchanged by sha256)",
      true
     ],
     [
