@@ -1,0 +1,104 @@
+{
+ "source": "/home/runner/work/birco-modelforge/birco-modelforge/gj/jobs/app_20261130T194530Z-8e30de_a1/out_gpu/app_model.glb",
+ "out": "/home/runner/work/birco-modelforge/birco-modelforge/work/parts_20261130T194530Z-8e30de.glb",
+ "parts": {
+  "bumper_front": {
+   "triangles": 2068,
+   "surface_pct": 0.49
+  },
+  "bumper_rear": {
+   "triangles": 6049,
+   "surface_pct": 1.44
+  },
+  "deck_lid": {
+   "triangles": 16577,
+   "surface_pct": 5.52
+  },
+  "door_left": {
+   "triangles": 9306,
+   "surface_pct": 2.89
+  },
+  "door_right": {
+   "triangles": 11337,
+   "surface_pct": 3.17
+  },
+  "front_fender_left": {
+   "triangles": 18709,
+   "surface_pct": 4.35
+  },
+  "front_fender_right": {
+   "triangles": 17803,
+   "surface_pct": 4.31
+  },
+  "hood": {
+   "triangles": 9162,
+   "surface_pct": 3.01
+  },
+  "interior": {
+   "triangles": 36716,
+   "surface_pct": 20.17
+  },
+  "mirror_left": {
+   "triangles": 1228,
+   "surface_pct": 0.27
+  },
+  "mirror_right": {
+   "triangles": 967,
+   "surface_pct": 0.22
+  },
+  "nose_panel": {
+   "triangles": 1112,
+   "surface_pct": 0.22
+  },
+  "rear_quarter_left": {
+   "triangles": 29566,
+   "surface_pct": 8.94
+  },
+  "rear_quarter_right": {
+   "triangles": 29201,
+   "surface_pct": 8.94
+  },
+  "roof": {
+   "triangles": 11240,
+   "surface_pct": 7.29
+  },
+  "side_glass_left": {
+   "triangles": 8195,
+   "surface_pct": 2.71
+  },
+  "side_glass_right": {
+   "triangles": 8956,
+   "surface_pct": 3.0
+  },
+  "tail_panel": {
+   "triangles": 6708,
+   "surface_pct": 1.96
+  },
+  "trim_front_right": {
+   "triangles": 397,
+   "surface_pct": 0.1
+  },
+  "trim_rear_left": {
+   "triangles": 880,
+   "surface_pct": 0.2
+  },
+  "trim_rear_right": {
+   "triangles": 727,
+   "surface_pct": 0.17
+  },
+  "underbody": {
+   "triangles": 73096,
+   "surface_pct": 20.62
+  }
+ },
+ "count": 22,
+ "triangles": 300000,
+ "seen_pct": 74.1,
+ "info": {
+  "front_low": false,
+  "axles": [],
+  "belt": 0.596,
+  "mirrors": 10
+ },
+ "seconds": 798
+}
