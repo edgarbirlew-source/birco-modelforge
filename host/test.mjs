@@ -4,8 +4,9 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 const tmp = mkdtempSync(join(tmpdir(), 'mf-up-'));
+const catDir = mkdtempSync(join(tmpdir(), 'mf-cat-'));
 const port = 18080 + Math.floor(Math.random() * 1000), base = `http://127.0.0.1:${port}`;
-const srv = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(port), MF_PASSWORD: 'test-pass', MF_INBOX_KEY: 'inbox-key', MF_UPLOAD_DIR: tmp, MF_GEN_DIR: mkdtempSync(join(tmpdir(), 'mf-gen-')), MF_REMOVED_DIR: mkdtempSync(join(tmpdir(), 'mf-rm-')), REPLICATE_API_TOKEN: '', MF_SPEND_CAP_USD: '' }, stdio: 'inherit' });
+const srv = spawn(process.execPath, ['server.mjs'], { env: { ...process.env, PORT: String(port), MF_PASSWORD: 'test-pass', MF_INBOX_KEY: 'inbox-key', MF_UPLOAD_DIR: tmp, MF_GEN_DIR: mkdtempSync(join(tmpdir(), 'mf-gen-')), MF_REMOVED_DIR: mkdtempSync(join(tmpdir(), 'mf-rm-')), MF_CATEGORIES_DIR: catDir, REPLICATE_API_TOKEN: '', MF_SPEND_CAP_USD: '' }, stdio: 'inherit' });
 await new Promise(r => setTimeout(r, 600));
 const ok = (c, m) => { if (!c) { console.error('FAIL', m); srv.kill(); process.exit(1); } console.log('ok', m); };
 try {
@@ -53,6 +54,25 @@ try {
     const mh = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(mh.includes('/mf-remove.js') && mh.includes('id="delcard"') && mh.includes('deleteItem('), 'models page has Delete and Deleted models');
     const wh = await (await fetch(base + '/workbench/', { headers: { cookie } })).text(); ok(wh.includes('/mf-remove.js') && wh.includes('id="wbdel"'), 'workbench has Delete');
     const js = await (await fetch(base + '/mf-remove.js', { headers: { cookie } })).text(); ok(js.includes('does <b>not</b> take it out of the game') && js.includes('Nothing is erased'), 'confirm sheet warns about game models and says nothing is erased'); }
+  // Move to… (2026-11-29): a per-model category / folder choice, kept on the volume; library models, builds and uploads
+  { const MV = { cookie, 'X-MF': '1', 'Content-Type': 'application/json' }, mv = b => fetch(base + '/api/categories/move', { method: 'POST', headers: MV, body: JSON.stringify(b) });
+    r = await fetch(base + '/api/categories'); ok(r.status === 401, 'moves list needs sign-in');
+    r = await fetch(base + '/api/categories/move', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: '{"keys":["boss429_v4"],"to":"people"}' }); ok(r.status === 401, 'moving needs sign-in');
+    r = await fetch(base + '/api/categories/move', { method: 'POST', headers: { cookie, 'Content-Type': 'application/json' }, body: '{"keys":["boss429_v4"],"to":"people"}' }); ok(r.status === 403, 'moving needs the app header');
+    r = await mv({ keys: ['../server.mjs'], to: 'people' }); ok(r.status === 400, 'move refuses a key that is not a model id');
+    r = await mv({ keys: [], to: 'people' }); ok(r.status === 400, 'move needs at least one model');
+    r = await mv({ keys: ['boss429_v4'], to: 'Not A Category!' }); ok(r.status === 400, 'move refuses a made-up category id');
+    r = await mv({ keys: ['boss429_v4'], to: 'folder:   ' }); ok(r.status === 400, 'move refuses an empty folder');
+    r = await mv({ keys: ['boss429_v4'], to: 'people', titles: { boss429_v4: 'Boss 429' } }); let d = await r.json(); ok(r.ok && d.moves.boss429_v4.to === 'people' && d.moves.boss429_v4.title === 'Boss 429', 'library model moved to a category');
+    const up = 'up-2026-11-29T22-00-00-000Z_my_truck.glb', job = 'job-20261129T120000Z-abc123';
+    r = await mv({ keys: [job, up], to: 'folder:PDF 19 Architectural Specialty Interiors / Dental Operatory/../"x"' }); d = await r.json();
+    ok(r.ok && d.moves[job].to === 'folder:PDF 19 Architectural Specialty Interiors/Dental Operatory/x' && d.moves[up].to === d.moves[job].to, 'a build and an upload moved together into a cleaned folder path');
+    d = await (await fetch(base + '/api/categories', { headers: { cookie } })).json(); ok(Object.keys(d.moves).length === 3 && d.moves[up] && d.moves.boss429_v4.to === 'people', 'all three moves listed');
+    ok(JSON.parse((await import('node:fs')).readFileSync(join(catDir, 'moves.json'), 'utf8')).moves[job], 'moves are written to the volume (survive a redeploy)');
+    r = await mv({ keys: ['boss429_v4'], to: null }); d = await r.json(); ok(r.ok && d.moves.boss429_v4 === null, 'back to the automatic category');
+    d = await (await fetch(base + '/api/categories', { headers: { cookie } })).json(); ok(!d.moves.boss429_v4 && d.moves[job], 'reset model gone from the list, the others stay');
+    r = await mv({ keys: Array.from({ length: 201 }, (_, i) => 'm' + i), to: 'people' }); ok(r.status === 400, 'at most 200 models at once');
+    const mh = await (await fetch(base + '/models/', { headers: { cookie } })).text(); ok(mh.includes('id="selmode"') && mh.includes('/api/categories/move') && mh.includes('data-move') && mh.includes("fetch('/api/uploads'"), 'models page has Move to…, Select several and lists uploads'); }
   // uploads
   const H = { cookie, 'X-MF': '1' };
   r = await fetch(base + '/api/uploads', { method: 'POST', body: 'x', headers: { 'X-MF': '1', 'X-Filename': 'a.jpg' } }); ok(r.status === 401, 'upload needs sign-in');
