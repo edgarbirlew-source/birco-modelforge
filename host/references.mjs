@@ -11,7 +11,7 @@
 //   - Claude then checks the drawn views exactly as it checks uploaded photos (which way each faces, whole subject in
 //     view); a view that came out wrong is dropped, and two or more good straight views make a multi-view build.
 // Cost: about $0.04 per drawn view (4 views, about $0.16) on the owner's Gemini or OpenAI account, plus the usual
-// GPU build (inside the $40/month cap). Keys stay on the server, in request headers only, never logged.
+// GPU build (inside the $100/month cap). Keys stay on the server, in request headers only, never logged.
 
 const GEM = () => (process.env.MF_GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com').replace(/\/$/, '');
 const OAI = () => (process.env.MF_OPENAI_BASE_URL || 'https://api.openai.com').replace(/\/$/, '');

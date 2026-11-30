@@ -6,7 +6,7 @@
 //      shows on the Models page and opens in the Workbench). Status: queued.
 //   2. The GitHub workflow .github/workflows/app-builds.yml signs in to the app with its GitHub identity token,
 //      collects queued builds, and runs each on the owner-approved RunPod GPU (Hunyuan3D-2, textured, ~$0.05-0.40,
-//      inside the $40/month GPU cap). It reports progress (building) and posts the finished GLB back.
+//      inside the $100/month GPU cap). It reports progress (building) and posts the finished GLB back.
 //      If MF_GITHUB_TOKEN is set on the server the workflow is started at once; otherwise its hourly run picks it up.
 //   3. The result is saved as model.glb in the job: Models page "Made" list and /workbench/?model=job-<id>.
 import { randomBytes, createHash } from 'node:crypto';
@@ -25,7 +25,7 @@ const WORKFLOW = 'app-builds.yml';
 const MAX_PHOTOS = 16, PHOTO_SIDE = 1280, MAX_GLB = 80 * 1024 * 1024;
 const PHOTO = { '.jpg': 'jpg', '.jpeg': 'jpg', '.png': 'png', '.webp': 'webp' };
 export const EXTRA_FILE = /^(model_rigged\.glb|material\.json|mat_(basecolor|normal|roughness|metallic|ao|height|orm)_(1k|2k|4k)\.png)$/;
-export const GPU = { est: '0.05 to 0.40', cap: 40 }; // owner-approved RunPod GPU, $40/month cap (Edgar raised it from $10 on 2026-11-28)
+export const GPU = { est: '0.05 to 0.40', cap: 100 }; // owner-approved RunPod GPU, $100/month cap (Edgar raised it from $40 on 2026-11-30)
 
 /* ---------- reading the instruction ---------- */
 const KIND_WORDS = {
@@ -276,7 +276,7 @@ export async function createFromWords({ instruction, faces, category, rig }) {
   return [200, { ok: true, job: publicJob(job) }];
 }
 /* A material master (PDF 17): no photos and no reference views; the GPU builder makes a seamless base colour from the
-   words and the workflow derives the other maps (engine/materials/derive_pbr.py). Same queue, same $40 cap. */
+   words and the workflow derives the other maps (engine/materials/derive_pbr.py). Same queue, same $100 cap. */
 export async function createMaterial({ instruction, material, category }) {
   const base = readInstruction(instruction); if (!base.instruction) return [400, { error: 'Say which material to make, for example "white oak plank flooring".' }];
   const mat = materialOf(material, base.instruction);

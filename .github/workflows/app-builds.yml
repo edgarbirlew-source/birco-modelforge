@@ -2,13 +2,13 @@ name: app-builds (run builds started in the ModelForge app)
 
 # The owner types what to make on the app's Uploads screen ("make a buffalo for the forest maps") and the app queues
 # a build. This workflow collects queued builds (signing in to the app with its GitHub identity token, so no secret
-# is stored in the app), makes each one on the owner-approved RunPod GPU (Hunyuan3D-2, textured; $40/month cap,
-# approved 2026-11-03), keeps a copy on the mf-gen-jobs branch, and sends the model back to the app, where it opens in
+# is stored in the app), makes each one on the owner-approved RunPod GPU (Hunyuan3D-2, textured; $100/month cap,
+# raised by Edgar 2026-11-30 from $40), keeps a copy on the mf-gen-jobs branch, and sends the model back to the app, where it opens in
 # the Workbench. It runs every hour, or at once when the app holds MF_GITHUB_TOKEN. A builder can also queue a build
 # from photos already uploaded with workflow_dispatch (instruction + match on the upload note or file name).
 # 2026-11-29: `category` files the build in a folder on the Models page; `rig` rigs the finished model with Rig it's
 # extended clips (CPU, free); `material` makes a PDF 17 tiling PBR material master instead of a model. Material GPU runs
-# go through the same $40/month cap check as model builds (tools/app_builds.mjs prepare).
+# go through the same $100/month cap check as model builds (tools/app_builds.mjs prepare, GPU_CAP_USD).
 on:
   workflow_dispatch:
     inputs:
@@ -161,6 +161,8 @@ jobs:
           git -C gj config user.email "modelforge-app-builds@users.noreply.github.com"
       - id: prep
         if: steps.poll.outputs.count != '0'
+        env:
+          GPU_CAP_USD: '100'
         run: node main/tools/app_builds.mjs prepare work gj run
       - uses: actions/setup-python@v5
         if: steps.poll.outputs.count != '0' && steps.prep.outputs.count != '0'
