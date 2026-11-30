@@ -362,8 +362,12 @@ for _i in range(n, len(NP)):
 print('neck kept inside the hoodie collar:', _moved, 'points moved in')
 # at the back, below 3.5 cm under the head's edge, the neck is inside the hood: the hoodie's own collar band (below) is
 # what shows there through the slit in the collar, so those deep rings are left out at the back
-_bkn = ((NP[NI][:, :, 2].mean(1) - c[2]) < 0.01) & (NI.min(1) >= 2 * n)
-NI = NI[~_bkn]; print('neck: deep rings at the back left out,', int(_bkn.sum()), 'triangles')
+# round 5 (all three reviewers: "brown skin patches poke through the hoodie at the upper back under the hood"): the back of
+# the collar has a gap between the hood and shoulder sheets, and the neck below the head's edge showed through it. At the
+# back and sides (where the head's edge is already inside the hood) that part of the neck becomes the hoodie's own inside
+# collar: the same surface, moving with his neck, but cloth (the hoodie's texture and paint)
+_bkn = (NP[NI][:, :, 2].mean(1) - c[2]) < 0.02
+_BKI = NI[_bkn]; NI = NI[~_bkn]; print('neck: back and sides become the inside of the collar,', int(_bkn.sum()), 'triangles')
 # one-sided, facing out: from inside the hood (through the slit at the back of the collar) one saw the inside of the neck
 # at the front; now that side is not drawn, and the inside of the hoodie shows there instead
 _fnn = np.cross(NP[NI[:, 1]] - NP[NI[:, 0]], NP[NI[:, 2]] - NP[NI[:, 0]]); _cen = NP[NI].mean(1) - c
@@ -374,17 +378,29 @@ NECK = new_node('body__neck_smooth', NP, NI, NC, _j, _w, len(J['materials']) - 1
 # collar has a slit down into the hood, and through it one saw the neck below the collar (his skin, not painted). Give the
 # hoodie the inside of its collar at the back: a band of cloth 4 mm outside the neck, from 2 cm below the head's edge down
 # into the hood, part of the hoodie (its cloth, texture and paint, moving with it)
-_bk = (q[:, 2] - c[2]) < 0.01; _ba = np.where(_bk)[0]
+_bk = (q[:, 2] - c[2]) < 0.035; _ba = np.where(_bk)[0]
 if len(_ba) > 8:
     _bb = np.r_[0, np.where(np.diff(_ba) > 1)[0] + 1]; _runs = np.split(_ba, _bb[1:]) if len(_bb) > 1 else [_ba]
     if len(_runs) > 1 and _bk[0] and _bk[-1]: _runs = [np.r_[_runs[-1], _runs[0]]] + _runs[1:-1]
     _run = max(_runs, key=len); _CP, _CI = [], []
-    for k, (dy, sc) in enumerate([(-0.02, 0.97), (-0.045, 0.90), (-0.07, 0.84), (-0.09, 0.80)]):
+    for k, (dy, sc) in enumerate([(-0.004, 1.0), (-0.03, 0.93), (-0.06, 0.86), (-0.09, 0.80)]):
         r = q[_run].copy(); r[:, [0, 2]] = c[[0, 2]] + (q[_run][:, [0, 2]] - c[[0, 2]]) * sc
         for _it in range(30): r[1:-1] = 0.5 * r[1:-1] + 0.25 * (r[:-2] + r[2:])
         rr = np.hypot(r[:, 0] - c[0], r[:, 2] - c[2]); r[:, [0, 2]] = c[[0, 2]] + (r[:, [0, 2]] - c[[0, 2]]) * ((rr + 0.004) / rr)[:, None]
-        r[:, 1] = q[_run][:, 1].mean() + dy; _CP.append(r)
-    m_ = len(_run); _CP = np.concatenate(_CP).astype(np.float32)
+        _yy = q[_run][:, 1].copy()
+        for _it in range(20): _yy[1:-1] = 0.5 * _yy[1:-1] + 0.25 * (_yy[:-2] + _yy[2:])
+        r[:, 1] = _yy + dy; _CP.append(r)   # round 5: follows the head's edge round the neck (it sat at one height)
+    m_ = len(_run); _CP = np.concatenate(_CP)
+    # round 5: always outside the neck it covers (smoothing had pulled it inside where the neck bulges at the side-back)
+    _na2 = np.arctan2(NP[:, 0] - c[0], NP[:, 2] - c[2]); _nr2 = np.hypot(NP[:, 0] - c[0], NP[:, 2] - c[2])
+    _NK = _KD(np.c_[np.cos(_na2) * 0.05, np.sin(_na2) * 0.05, NP[:, 1]]); _pushed = 0
+    for _i in range(len(_CP)):
+        _a = math.atan2(_CP[_i, 0] - c[0], _CP[_i, 2] - c[2]); _r0 = math.hypot(_CP[_i, 0] - c[0], _CP[_i, 2] - c[2])
+        _ix = _NK.query_ball_point([math.cos(_a) * 0.05, math.sin(_a) * 0.05, _CP[_i, 1]], 0.02)
+        if _ix:
+            _need = _nr2[_ix].max() + 0.004
+            if _need > _r0: _CP[_i, [0, 2]] = c[[0, 2]] + (_CP[_i, [0, 2]] - c[[0, 2]]) * (_need / _r0); _pushed += 1
+    print('collar band: pushed out past the neck at', _pushed, 'points'); _CP = _CP.astype(np.float32)
     for k in range(3):
         for a in range(m_ - 1): _CI += [[k * m_ + a, k * m_ + a + 1, (k + 1) * m_ + a], [k * m_ + a + 1, (k + 1) * m_ + a + 1, (k + 1) * m_ + a]]
     _CI = np.array(_CI, np.int64); _CI = np.concatenate([_CI, _CI[:, ::-1]])
@@ -396,6 +412,13 @@ if len(_ba) > 8:
         _cq[_a] = add(_v, _src['type'], _src['componentType'], normalized=bool(_src.get('normalized')), target=34962)
     J['meshes'][_tnd['mesh']]['primitives'].append({'attributes': _cq, 'indices': add(_CI.reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963), 'material': _tpr['material']})
     print('hoodie: inside of the collar at the back,', len(_CP), 'points', len(_CI), 'triangles')
+_tnd, _tpr = prim_of('top__photo'); _TPp = acc(J, B, _tpr['attributes']['POSITION'])
+_bu = np.unique(_BKI); _rb = -np.ones(len(NP), np.int64); _rb[_bu] = np.arange(len(_bu)); _bp2 = NP[_bu].astype(np.float32)
+_buv = acc(J, B, _tpr['attributes']['TEXCOORD_0'])[_KD(_TPp).query(_bp2)[1]].astype(np.float32); _bjq, _bwq = pack(_j[_bu], _w[_bu])
+J['meshes'][_tnd['mesh']]['primitives'].append({'attributes': {'POSITION': add(_bp2, 'VEC3', 5126, minmax=True, target=34962), 'TEXCOORD_0': add(_buv, 'VEC2', 5126, target=34962),
+    'JOINTS_0': add(_bjq, 'VEC4', 5121, target=34962), 'WEIGHTS_0': add(_bwq, 'VEC4', 5121, normalized=True, target=34962)},
+    'indices': add(np.concatenate([_rb[_BKI], _rb[_BKI][:, ::-1]]).reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963), 'material': _tpr['material']})
+print('hoodie: inside collar on the neck at the back,', len(_bu), 'points', 2 * len(_BKI), 'triangles')
 # 4) legs (Edgar 2026-11-30: "the smoothness of the skin on his legs"): the leg skin came from photo patches with grey and
 #    pale bits of shorts and socks baked in, and a rough surface. Give the legs smooth point colours (skin only, the stray
 #    patches filled from the skin around them, then blended), smooth the surface a little, and show the skin from both sides (parts of
@@ -643,6 +666,49 @@ def _shorts(top=0.56, span=0.09, keep=0.010, frac=0.5):
     bp['indices'] = add(BIi[~waist].reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963)
     print('shorts: hem brought in on', moved, 'points, largest move %.1f mm;' % (mx * 1000), 'waist under the hoodie dark:', int(waist.sum()), 'triangles')
 _shorts()
+# review round 4 (Claude: "the shorts hem is ragged and frayed with jagged torn edges"; Gemini: "the knee joints ... pinched,
+# faceted creasing"; OpenAI: "the hem of the shorts is visibly jagged"): the shorts share the scan's atlas, and at the hem
+# their texture reaches pale leg and floor texels, which read as a torn, frayed edge. The shorts get their own copy with
+# every texel kept within the black cloth's own range, and the hem edge is smoothed. The legs' knees (a pinched crease in
+# the scan) are smoothed over 14 cm round the knee, the edges kept
+def _shorts_clean(S=1024):
+    from PIL import Image as _Im; import io as _io
+    from scipy.ndimage import gaussian_filter as _gf
+    bn = next(x for x in J['nodes'][:len(F['nodes'])] if x.get('name') == 'bottoms__photo'); q = J['meshes'][bn['mesh']]['primitives'][0]
+    m0 = J['materials'][q['material']]; ti = m0['pbrMetallicRoughness']['baseColorTexture']['index']
+    bv = F['bufferViews'][F['images'][F['textures'][ti]['source']]['bufferView']]
+    img = np.asarray(_Im.open(_io.BytesIO(bytes(Fb[bv.get('byteOffset', 0): bv.get('byteOffset', 0) + bv['byteLength']]))).convert('RGB').resize((S, S), _Im.LANCZOS), np.float32) / 255
+    uv = (acc(J, B, q['attributes']['TEXCOORD_0']) * (S - 1)).astype(int).clip(0, S - 1); c = img[uv[:, 1], uv[:, 0]]; lum = c @ [0.2126, 0.7152, 0.0722]
+    lo, hi = np.percentile(lum, [10, 70]); base = np.median(c[(lum >= lo) & (lum <= hi)], 0)
+    L = img @ np.array([0.2126, 0.7152, 0.0722], np.float32); bl = float(base @ [0.2126, 0.7152, 0.0722])
+    Lc = np.minimum(L, bl * 1.8 + 0.015); Lc = _gf(Lc, 1.0)   # no pale texels; the weave kept
+    out = np.clip((Lc / max(bl, 1e-3))[..., None] * base[None, None, :], 0, 1)
+    buf = _io.BytesIO(); _Im.fromarray((out * 255).astype(np.uint8)).save(buf, 'JPEG', quality=88)
+    J['images'].append({'bufferView': view(buf.getvalue()), 'mimeType': 'image/jpeg', 'name': 'shorts_clean'})
+    J['textures'].append({'source': len(J['images']) - 1, **({'sampler': J['textures'][ti]['sampler']} if 'sampler' in J['textures'][ti] else {})})
+    m = copy.deepcopy(m0); m['name'] = 'shorts_cloth'; m['pbrMetallicRoughness']['baseColorTexture'] = {'index': len(J['textures']) - 1}; J['materials'].append(m); q['material'] = len(J['materials']) - 1
+    # hem: Taubin over the lower 5 cm (no shrinking), capped at 4 mm
+    P = acc(J, B, q['attributes']['POSITION']).astype(np.float64); I = acc(J, B, q['indices']).reshape(-1, 3).astype(np.int64)
+    g, ng, e = welded(P, I); G = np.zeros((ng, 3)); np.add.at(G, g, P); G /= np.bincount(g, minlength=ng)[:, None]; G0 = G.copy()
+    mv = G[:, 1] < G[:, 1].min() + 0.05
+    for _ in range(12):
+        for lam in (0.6, -0.62):
+            M = nb_mean(G, e, ng); G[mv] += lam * (M[mv] - G[mv])
+    G = G0 + np.clip(G - G0, -0.004, 0.004); q['attributes']['POSITION'] = add(G[g].astype(np.float32), 'VEC3', 5126, minmax=True, target=34962)
+    # knees
+    _, bp = prim_of('body__base_1'); BP_ = acc(J, B, bp['attributes']['POSITION']).astype(np.float64); BI_ = acc(J, B, bp['indices']).reshape(-1, 3).astype(np.int64)
+    allI = np.concatenate([acc(J, B, x['indices']).reshape(-1, 3).astype(np.int64) for x in J['meshes'][prim_of('body__base_1')[0]['mesh']]['primitives']])
+    g2, ng2, e2 = welded(BP_, allI); H = np.zeros((ng2, 3)); np.add.at(H, g2, BP_); H /= np.maximum(np.bincount(g2, minlength=ng2), 1)[:, None]; H0 = H.copy()
+    W2 = g2[allI]; ed = np.concatenate([W2[:, [0, 1]], W2[:, [1, 2]], W2[:, [2, 0]]]); ed = ed[ed[:, 0] != ed[:, 1]]
+    k2, c2 = np.unique(np.sort(ed, 1), axis=0, return_counts=True); edge = np.zeros(ng2, bool); edge[k2[c2 == 1].ravel()] = True
+    kn = (H[:, 1] > 0.33) & (H[:, 1] < 0.47) & ~edge
+    for _ in range(10):
+        for lam in (0.55, -0.58):
+            M = nb_mean(H, e2, ng2); H[kn] += lam * (M[kn] - H[kn])
+    H = H0 + np.clip(H - H0, -0.004, 0.004); acc_new = add(H[g2].astype(np.float32), 'VEC3', 5126, minmax=True, target=34962)
+    for x in J['meshes'][prim_of('body__base_1')[0]['mesh']]['primitives']: x['attributes']['POSITION'] = acc_new
+    print('shorts: own clean texture (base', np.round(base, 3).tolist(), '), hem smoothed on', int(mv.sum()), 'points; knees smoothed on', int(kn.sum()), 'points, largest move %.1f mm' % (np.abs(H - H0).max() * 1000))
+_shorts_clean()
 # review 2026-11-30 ("the shoes are ... visibly faceted, with banding on the sides", "the sock cuff tops are ragged and
 # jagged"): Taubin-smooth the shoe uppers, soles and socks (no shrinking; the edges where the pieces meet stay put), and give
 # each sock top a clean, level edge
