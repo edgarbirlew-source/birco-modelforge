@@ -925,5 +925,84 @@ export async function rigModel(bytes, { kind = '', title = '', flip = false, leg
     done: [{ step: 'Rig it', target: sk.kind === 'humanoid' ? 'person' : sk.kind === 'biped' ? 'two-legged animal' : sk.kind === 'flyer' ? 'winged animal' : 'four-legged animal', result: `${sk.bones.length}-bone skeleton and moves: ${Object.keys(clips).join(', ')}. Front found ${sk.facing}.` }],
     notDone: [], checks, seconds: (Date.now() - t0) / 1000 };
 }
+/* ---------- Animal to character (Edgar 2026-11-30, item 3: "an animal-to-character mode") ----------
+   A four-legged animal is stood up on its back legs and rigged as a person, so it walks on two legs, waves and talks with
+   the person moves, and the dress room (mf-dress.js) can put clothes, hats and glasses on it. Free, in the server, no GPU.
+   How: read its four-legged skeleton from the shape (the same reading as Rig it), pitch the body up about the hips, let
+   the front legs hang down and a little out as arms, keep the head looking forward and the tail out behind, put the back
+   feet back on the ground, bake that pose into the shape, then Rig it as a person. A rigged animal's own skeleton and moves
+   are dropped first (the original stays as version 0). */
+export const isStandRequest = t => /\b(stand (it|him|her|them|this) up|(make|turn) (it|him|her|them|this)( animal)? (into )?(a |an )?(character|person|two[- ]legged)|animal[- ]to[- ]character|walk on (its|his|her|their|two) (back |hind )?legs)\b/i.test(String(t || ''));
+function stripRig(doc) {
+  const { json } = doc; const joints = new Set((json.skins || []).flatMap(s => s.joints || []));
+  for (const n of json.nodes || []) { delete n.skin; }
+  delete json.skins; delete json.animations;
+  for (const m of json.meshes || []) for (const p of m.primitives || []) { delete p.attributes.JOINTS_0; delete p.attributes.WEIGHTS_0; delete p.attributes._JAW; }
+  // the old joints carry no meshes: leave them as empty nodes out of the scene
+  for (const sc of json.scenes || []) sc.nodes = (sc.nodes || []).filter(i => !joints.has(i) && json.nodes[i]?.name !== 'rig_root');
+  for (const n of json.nodes || []) if (n.children) n.children = n.children.filter(c => !joints.has(c) || json.nodes[c].mesh != null);
+  return joints.size;
+}
+export async function standUp(bytes, { title = '', flip = false, pitch = 80 } = {}) {
+  const t0 = Date.now(), out = o => ({ changed: false, done: [], checks: [], ...o });
+  let doc = await readGLB(Buffer.from(bytes));
+  const hadRig = !!(doc.json.skins?.length || doc.json.animations?.length);
+  if (hadRig) { stripRig(doc); doc = await readGLB(writeGLB(doc)); }
+  if (!doc.parts.length) return out({ notDone: [{ step: 'Make it a character', text: 'Make it a character', reason: 'This file has no shapes to stand up.' }] });
+  const P = allPoints(doc, 120000), box = boxOf(P);
+  if (box.size[1] > 1.3 * Math.max(box.size[0], box.size[2])) return out({ notDone: [{ step: 'Make it a character', text: 'Make it a character', reason: 'This model already stands upright. Use Rig it to give it person moves. Nothing was changed.' }] });
+  const sk = quadSkeleton(doc, P, box, flip);
+  if (sk.refuse || sk.kind !== 'quadruped') return out({ notDone: [{ step: 'Make it a character', text: 'Make it a character', reason: (sk.refuse || 'This does not look like a four-legged animal.') + ' Nothing was changed.' }] });
+  const { F, U } = sk.fr, side = norm(cross(U, F)), up = qaa(cross(F, U), pitch);
+  // the pose, as each bone's turn in the world (bones not named follow their parent)
+  const G = { hips: up, chest: up, neck: qaa(cross(F, U), pitch * .3), head: Q0 };
+  if (sk.J.tail1) { G.tail1 = qaa(cross(F, U), 20); G.tail2 = qaa(cross(F, U), 35); }
+  for (const k of LEGS) {
+    if (k[0] === 'R') { G['leg' + k] = Q0; continue; }
+    const s = (dot(sub(sk.J['leg' + k], sk.fr.c), side) >= dot(sub(sk.J.chest, sk.fr.c), side)) ? side : mulS(side, -1);
+    G['leg' + k] = qaa(cross(mulS(U, -1), s), 14);   // arms hang down and a little out from the body
+    G['leg' + k + '_knee'] = qmul(qaa(cross(F, U), -12), G['leg' + k]);   // elbows bend forward a touch
+  }
+  for (const b of sk.bones) if (!G[b]) { const p = sk.parent[b]; G[b] = p ? G[p] || Q0 : Q0; }
+  let W = fk(sk, G);
+  // back feet back on the ground, and the hips over them
+  const feet = ['legRL_ankle', 'legRR_ankle'], h = f => dot(sub(f, sk.fr.c), U);
+  const drop = Math.min(...feet.map(f => h(sk.J[f]))) - Math.min(...feet.map(f => h(W[f])));
+  const slide = dot(sub(mulS(add(sk.J.legRL_ankle, sk.J.legRR_ankle), .5), mulS(add(W.legRL_ankle, W.legRR_ankle), .5)), F);
+  W = Object.fromEntries(Object.entries(W).map(([b, v]) => [b, add(add(v, mulS(U, drop)), mulS(F, slide))]));
+  // bake: every point moves with its bones (the weights Rig it would give them)
+  const Gi = gridIndex(sk.P, .04 * sk.H), B = sk.bones;
+  let pts = 0;
+  for (const pt of doc.parts) for (const pr of pt.prims) {
+    const { joints, weights } = primWeights(sk, pr, Gi, .04 * sk.H), nv = pr.pos.length / 3;
+    const pos = new Float64Array(pr.pos.length), nor = pr.nor ? new Float64Array(pr.nor.length) : null;
+    for (let i = 0; i < nv; i++) {
+      const v = [pr.pos[i * 3], pr.pos[i * 3 + 1], pr.pos[i * 3 + 2]]; let o = [0, 0, 0], on = [0, 0, 0];
+      for (let k = 0; k < 4; k++) { const w = weights[i * 4 + k]; if (!w) continue; const b = B[joints[i * 4 + k]];
+        o = add(o, mulS(add(W[b], qrot(G[b], sub(v, sk.J[b]))), w));
+        if (nor) on = add(on, mulS(qrot(G[b], [pr.nor[i * 3], pr.nor[i * 3 + 1], pr.nor[i * 3 + 2]]), w)); }
+      pos.set(o, i * 3); if (nor) nor.set(norm(on), i * 3);
+    }
+    pr.pos = pos; if (nor) pr.nor = nor; pts += nv;
+  }
+  // write the stood-up shape (points in model space, like Rig it's skinned pieces) and rig it as a person
+  const { json } = doc, acc = adder(doc), sc = json.scenes[json.scene || 0], newNodes = [];
+  for (const pt of doc.parts) {
+    const old = json.meshes[pt.mesh], prims = pt.prims.map(pr => { const q = JSON.parse(JSON.stringify(old.primitives[pr.k])); delete q.targets; delete q.attributes.TANGENT;
+      q.attributes.POSITION = acc(Float32Array.from(pr.pos), 'VEC3', 5126, { target: 34962, minmax: true });
+      if (pr.nor) q.attributes.NORMAL = acc(Float32Array.from(pr.nor), 'VEC3', 5126, { target: 34962 }); else delete q.attributes.NORMAL; return q; });
+    json.meshes.push({ name: (old.name || pt.name) + '_standing', primitives: prims, ...(old.extras ? { extras: old.extras } : {}) });
+    newNodes.push(json.nodes.length); json.nodes.push({ name: pt.name, mesh: json.meshes.length - 1 });
+    if (pt.node >= 0) delete json.nodes[pt.node].mesh;
+  }
+  sc.nodes = [...sc.nodes, ...newNodes]; prune(json);
+  const stood = writeGLB(doc), r = await rigModel(stood, { title, as: 'humanoid', kind: 'character' });
+  if (!r.changed) return out({ notDone: [{ step: 'Make it a character', text: 'Make it a character', reason: 'It stood up, but it could not be rigged as a person: ' + (r.notDone?.[0]?.reason || 'unknown reason') }] });
+  const re = await readGLB(r.bytes), nb = boxOf(allPoints(re, 120000, true));
+  r.done = [{ step: 'Make it a character', target: 'animal', result: `Stood up on its back legs (body turned up ${pitch}°, front legs as arms, head kept looking forward${sk.J.tail1 ? ', tail out behind' : ''}) and rigged as a person: ${r.bones.length} bones, moves ${r.clips.join(', ')}. ${hadRig ? 'Its four-legged moves were replaced; the original is kept as version 0.' : 'The original is kept as version 0.'} The dress room (Closet) now fits clothes, hats and glasses to it.` }];
+  r.checks = r.checks.filter(c => c.name !== 'Shape at rest is unchanged');
+  r.checks.unshift({ name: 'Stands on two legs', pass: nb.size[1] > Math.max(nb.size[0], nb.size[2]) * 1.05 && nb.size[1] > box.size[1] * 1.15, detail: `height ${box.size[1].toFixed(2)} → ${nb.size[1].toFixed(2)} (long side ${Math.max(box.size[0], box.size[2]).toFixed(2)} → ${Math.max(nb.size[0], nb.size[2]).toFixed(2)}), ${pts.toLocaleString('en-US')} points moved` });
+  r.stood = true; r.seconds = (Date.now() - t0) / 1000; return r;
+}
 function sameBox(a, b) { const tol = 1e-3 * Math.max(...a.size); return [0, 1, 2].every(c => Math.abs(a.mn[c] - b.mn[c]) < tol && Math.abs(a.mx[c] - b.mx[c]) < tol); }
 export { EditError };

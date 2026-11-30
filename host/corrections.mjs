@@ -7,7 +7,7 @@ import { repairSingleSeam } from './mesh-repair.mjs';
 import { runEdit } from './edit-plan.mjs';
 import { EditError, readGLB } from './edit-engine.mjs';
 import { understandEdit, checkEdit, teamOf, READERS, readersAvailable } from './edit-understand.mjs';
-import { rigModel, isRigRequest, wantsFlip } from './rig.mjs'; // "Rig it": skeleton + moves, saved as a new version like any edit
+import { rigModel, isRigRequest, wantsFlip, standUp, isStandRequest } from './rig.mjs'; // "Rig it": skeleton + moves, saved as a new version like any edit
 import { rebuildFrom } from './builds.mjs';
 import { focusOf, fileForBuilder, picturesOf } from './issues.mjs'; // a screenshot attached to the instruction: what its marks circled
 
@@ -235,8 +235,9 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
       const aim = focus && focus.model?.source === source && focus.model?.id === id && focus.hits.length ? focus : null;
       // the pictures themselves, for the vision model to see what was circled (only pictures taken of this model)
       const pictures = focus && focus.model?.source === source && focus.model?.id === id ? await picturesOf(b.issueId).catch(() => []) : [];
-      const rig = isRigRequest(instructions) && !b.baseId;
-      try { if (rig) { // "rig it, front and back swapped" on an already rigged version: start again from the original as built
+      const rig = isRigRequest(instructions) && !b.baseId, stand = isStandRequest(instructions) && !b.baseId;
+      try { if (stand) r = await standUp(original, { title: model.title, flip: wantsFlip(instructions) });   // animal to character: stood up and rigged as a person
+        else if (rig) { // "rig it, front and back swapped" on an already rigged version: start again from the original as built
           const opts = { kind: target.kind, title: model.title, flip: wantsFlip(instructions) };
           r = await rigModel(original, opts);
           if (r.already && opts.flip && model.version) { r = await rigModel(await readFile(target.shippedFile), opts); if (r.changed) r.done.push({ step: 'Rig it', target: 'model', result: 'Started again from the original as built, front and back swapped.' }); } }
