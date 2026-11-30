@@ -1,0 +1,133 @@
+{
+ "id": "job-20261130T062143Z-ed2717",
+ "title": "Athletic Man",
+ "at": "2026-11-30T15:59:47.236Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Reads clearly as an adult man in a fitted grey t-shirt and leggings with short brown hair and bare feet, but the arms are held almost horizontal (T-pose rather than A-pose), and the hands, feet and surfaces fall well short of photorealistic.",
+   "problems": [
+    {
+     "part": "Hands (both)",
+     "problem": "Fingers are fused into blobby, mitten-like lumps with no clear separation or knuckles. This is very noticeable in the side views and at the fingertips in the front view.",
+     "severity": "major"
+    },
+    {
+     "part": "Whole surface (skin, hair, clothing)",
+     "problem": "Dense black and white speckle noise is scattered over the hair, face, arms, shirt, trousers and feet in the side views. It reads as a broken texture or shading artifact.",
+     "severity": "major"
+    },
+    {
+     "part": "Arms / pose",
+     "problem": "The arms are raised to roughly horizontal, a T-pose, instead of angled down in the requested A-pose.",
+     "severity": "major"
+    },
+    {
+     "part": "Trousers, thighs and knees",
+     "problem": "There are irregular dents and pock-mark lumps on the right thigh and both knees, visible in the three-quarter and front views. These read as scan or sculpt artifacts, not fabric folds.",
+     "severity": "major"
+    },
+    {
+     "part": "Feet",
+     "problem": "Toes are soft, undefined lumps with little anatomical detail, and there are dark smudges on the soles and toes.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shirt sleeve at shoulder (side view)",
+     "problem": "The sleeve hem under the arm shows a ragged, torn-looking edge where skin and fabric meet.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shirt and trousers material",
+     "problem": "The fabric is flat, uniform grey with no weave or fabric response, so it does not read as photorealistic cloth.",
+     "severity": "minor"
+    },
+    {
+     "part": "Face",
+     "problem": "Facial features are soft and slightly blurred, and the head is tilted downward, which weakens the realism.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall figure, outfit and hair match the brief well, but the arms are in a T-pose rather than an A-pose. The hands are fused blobs, the surfaces are covered in speckle noise, and there are dents on the legs. Fix the pose, hands, texture noise and leg artifacts before this goes into the library as a photorealistic asset."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "man in athletic wear",
+   "problems": [
+    {
+     "part": "hands",
+     "problem": "deformed geometry and fused fingers",
+     "severity": "major"
+    },
+    {
+     "part": "surface/textures",
+     "problem": "pervasive speckle noise and scanning artifacts",
+     "severity": "major"
+    },
+    {
+     "part": "legs",
+     "problem": "surface depressions and irregular mesh dents on thighs",
+     "severity": "minor"
+    },
+    {
+     "part": "feet",
+     "problem": "poorly resolved toe anatomy and noisy texture",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset displays scan-like noise artifacts across all surfaces, poorly defined hands, and irregular geometry on the legs."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as an adult male in an athletic pose, wearing a fitted grey shirt and trousers, with short brown hair and bare feet, but realism is lacking.",
+   "problems": [
+    {
+     "part": "skin and fabric surfaces",
+     "problem": "Heavy speckling/noise visible across all skin and fabric areas, especially on side views, breaking photorealism.",
+     "severity": "major"
+    },
+    {
+     "part": "legs and trousers",
+     "problem": "Visible dents and lumpy artifacts on the trousers, particularly on the thighs and knees, detracting from a smooth, fitted athletic look.",
+     "severity": "major"
+    },
+    {
+     "part": "feet",
+     "problem": "Feet appear slightly deformed and lack realistic detail, with visible speckling and unnatural surface transitions.",
+     "severity": "major"
+    },
+    {
+     "part": "face",
+     "problem": "Facial features are somewhat indistinct and lack the detail expected for photorealism.",
+     "severity": "minor"
+    },
+    {
+     "part": "fabric material",
+     "problem": "Fabric lacks realistic texture and appears overly smooth and plastic-like in some areas.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has the correct pose, proportions, and general attire, but the heavy speckling/noise and lumpy artifacts on the surfaces are major issues for a photorealistic asset. The skin and fabric materials need refinement, and the feet and face require more realistic detail. Address these problems to meet the intended quality."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "0c67c8a2332560b668cc5d77319402ca0fe8c425a6a481a9284a1758dc15a7d4",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
