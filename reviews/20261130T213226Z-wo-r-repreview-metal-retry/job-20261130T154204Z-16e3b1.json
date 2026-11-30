@@ -1,0 +1,103 @@
+{
+ "id": "job-20261130T154204Z-16e3b1",
+ "title": "Copper Sheet",
+ "at": "2026-11-30T21:32:45.800Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A material preview sphere sitting on a flat square, both covered in a copper-tinted cobblestone or pebble texture; it reads as a stone paving material, not a copper sheet.",
+   "problems": [
+    {
+     "part": "Overall material on sphere and plane",
+     "problem": "The surface pattern is rounded cobblestones with dark mortar-like grooves. Copper sheet should be smooth or lightly brushed or hammered metal, so the asset reads as reddish paving stone.",
+     "severity": "major"
+    },
+    {
+     "part": "Overall shading",
+     "problem": "The material looks matte and diffuse, with no metallic reflections, specular sheen or anisotropic highlights expected from copper.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top (pole)",
+     "problem": "The texture pinches and compresses into tiny stones at the top pole, a visible UV mapping distortion in the three-quarter and front views.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere front, vertical centre line",
+     "problem": "A visible vertical texture seam runs down the middle of the sphere in the front view, where the cobble pattern breaks.",
+     "severity": "minor"
+    },
+    {
+     "part": "Plane",
+     "problem": "The plane has zero visible thickness from the side views, so it does not read as a sheet with any edge. The pattern also tiles visibly at this scale.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere/plane contact",
+     "problem": "The bottom of the sphere sinks slightly into the plane, with an intersection visible at the ground line in the side views.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This is a copper-coloured cobblestone material on a preview sphere and plane, not a copper sheet. It lacks the smooth, reflective metal look and also shows UV pinching at the pole and a texture seam. Replace the texture with a proper metallic copper material (smooth, brushed or hammered) before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "Cobblestone or pebble mosaic material applied to a preview sphere",
+   "problems": [
+    {
+     "part": "material texture",
+     "problem": "The texture pattern represents cobblestones or pebble masonry with dark mortar grooves rather than rolled or hammered copper sheet metal.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere UV mapping",
+     "problem": "Prominent vertical texture seam visible down the center of the sphere.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere UV mapping",
+     "problem": "Heavy texture distortion and pinching around the top and bottom poles.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The asset does not visually match a copper sheet, appearing instead as brown stone paving. It also suffers from severe UV projection issues including polar pinching and a conspicuous vertical seam."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The model reads as a sphere and flat plane with a bumpy, pebble-like texture, but does not resemble a copper sheet.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "The texture appears as irregular pebbles or stones, not as a smooth or typical copper sheet surface. The material does not convincingly read as copper due to both the color and the lack of metallic reflectivity.",
+     "severity": "major"
+    },
+    {
+     "part": "all surfaces",
+     "problem": "There is no visible metallic sheen or specular highlight expected from copper; the surface is matte and organic-looking.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model does not visually represent a copper sheet. The texture and material properties are incorrect for copper, appearing instead as a bumpy, stone-like surface. Please revise the texture to be smooth and metallic, and adjust the material to better reflect copper's appearance."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "26f33e1c3fc1dcbce37304ff94a792a746808657a104e154fd7f2c4b17658974",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

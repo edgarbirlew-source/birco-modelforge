@@ -1,0 +1,104 @@
+{
+ "id": "job-20261130T091142Z-29137b",
+ "title": "Brown Bear Fur",
+ "at": "2026-11-30T21:33:50.973Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A brown, finely speckled noise material on a preview sphere and plane that reads as sandpaper, cork or granite rather than brown bear fur.",
+   "problems": [
+    {
+     "part": "Overall material pattern (sphere and plane, all views)",
+     "problem": "The texture is uniform high-frequency static with no hair strands, flow direction, clumping or layering, so it does not read as fur at all.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere silhouette (front, side, rear views)",
+     "problem": "The edge is perfectly smooth and hard with no fuzz, fiber breakup or volume, so the surface looks like a hard painted shell instead of soft fur.",
+     "severity": "major"
+    },
+    {
+     "part": "Colour (sphere and plane)",
+     "problem": "The high-contrast mix of dark brown and pale beige specks looks salt-and-pepper and grainy, not like the deep brown base with lighter guard-hair tips of a brown bear coat.",
+     "severity": "major"
+    },
+    {
+     "part": "Texture scale and sampling (whole surface, most visible on the plane in the thre",
+     "problem": "The pattern is so fine that it shimmers and looks noisy, with no readable larger-scale variation in tone.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lighting response (sphere)",
+     "problem": "There is no anisotropic sheen or soft light scattering typical of hair, and the shading looks flat and matte.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere base contact with plane (front, side, rear views)",
+     "problem": "The bottom of the sphere sinks slightly through the ground plane.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material is brown, but it looks like grainy noise, such as sand, cork or speckled stone, rather than bear fur. It needs directional hair strands, clumping, a soft fuzzy silhouette and a richer, less speckled brown palette before it can go into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "cork or procedural noise pattern",
+   "problems": [
+    {
+     "part": "surface material",
+     "problem": "Lacks directional hair flow, strand definition, and depth, appearing as flat high-frequency noise.",
+     "severity": "major"
+    },
+    {
+     "part": "silhouette",
+     "problem": "Edge profile is perfectly sharp and lacks strand displacement or fuzz.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Texture appears as uniform noise rather than convincing animal fur."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The model reads as a sphere and plane with a uniform brown fur-like texture, but does not convincingly represent brown bear fur.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "Fur texture appears flat, uniform, and lacks the depth, variation, and clumping typical of real bear fur. No visible directionality or layering.",
+     "severity": "major"
+    },
+    {
+     "part": "all surfaces",
+     "problem": "Material looks noisy and pixelated rather than resembling natural fur strands or fibers.",
+     "severity": "major"
+    },
+    {
+     "part": "all surfaces",
+     "problem": "No color variation or shading to suggest the natural gradation and highlights found in animal fur.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The current material does not convincingly represent brown bear fur. It appears as a flat, noisy brown texture with no depth, strand detail, or natural variation. Consider using a hair/fur system or a more realistic fur texture with proper shading, directionality, and color variation."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "7755dd3a2d83a690a3025605505e8c86091e26ba2a24f1963f81e1cabf989944",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

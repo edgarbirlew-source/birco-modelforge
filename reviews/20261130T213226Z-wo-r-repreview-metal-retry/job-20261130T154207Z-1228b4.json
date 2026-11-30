@@ -1,0 +1,99 @@
+{
+ "id": "job-20261130T154207Z-1228b4",
+ "title": "Polished Brass",
+ "at": "2026-11-30T21:33:06.316Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A sphere and ground plane covered in a dense pebble or cracked-mosaic pattern of pale yellow, bluish-grey and dark brown cells, which reads as gravel or crackle-glaze stone rather than polished brass.",
+   "problems": [
+    {
+     "part": "Material surface (sphere and plane, all views)",
+     "problem": "Instead of a smooth, continuous metallic finish, the material is broken into a cellular/Voronoi pattern of separate pebble-like chips with dark crack lines between them. Polished brass should show smooth, uninterrupted reflections.",
+     "severity": "major"
+    },
+    {
+     "part": "Material colour (sphere and plane)",
+     "problem": "The colour is a mottled mix of pale cream, bluish-grey and dark brown/black, not the uniform warm golden-yellow expected of brass. The blue-grey patches are especially off for the subject.",
+     "severity": "major"
+    },
+    {
+     "part": "Material reflectance/sheen (sphere)",
+     "problem": "There are no coherent specular highlights or environment reflections across the sphere. Each chip catches light independently, so the surface reads as rough and bumpy, not polished.",
+     "severity": "major"
+    },
+    {
+     "part": "Surface relief/normal detail (sphere, all side views)",
+     "problem": "Heavy bump or normal detail makes the chips look raised and faceted, adding visible lumpiness that contradicts a polished finish.",
+     "severity": "major"
+    },
+    {
+     "part": "Top pole of sphere (three-quarter view)",
+     "problem": "The pattern pinches and streaks radially toward the top pole, showing visible UV/projection distortion.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane (three-quarter view)",
+     "problem": "The same pebble pattern tiles densely across the plane, giving a gravel look and making it hard to judge the material as a flat metal sheet.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material does not read as polished brass. It looks like a pebble or cracked-mosaic stone texture with bluish and dark patches, heavy bumpiness and no smooth metallic reflections. The cellular pattern and surface relief need to be removed and replaced with a smooth, uniform golden metallic shader with clean, sharp reflections before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "cracked mosaic stone or stylized dragon scales",
+   "problems": [
+    {
+     "part": "material surface",
+     "problem": "Heavily fractured cellular pattern instead of a smooth, reflective metallic finish",
+     "severity": "major"
+    },
+    {
+     "part": "sphere top/bottom poles",
+     "problem": "Severe UV pinching and texture compression",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material fails to represent polished brass, exhibiting a fragmented rock texture rather than a smooth metallic surface."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The material reads as a highly patterned, irregular surface with yellow, black, and blue tones, but it does not convincingly resemble polished brass.",
+   "problems": [
+    {
+     "part": "material/texture",
+     "problem": "The texture is overly busy, with a mosaic or cracked pattern that does not match the smooth, reflective, and uniform appearance of polished brass. The color palette includes blue and black, which are not typical for brass.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere UVs",
+     "problem": "There is visible texture stretching and pinching at the poles of the sphere, which breaks the illusion of a seamless material.",
+     "severity": "major"
+    }
+   ],
+   "summary": "This material does not convincingly represent polished brass due to its irregular, mosaic-like pattern and non-brass coloration. The texture mapping also shows stretching at the poles. Please revise the texture to be smoother, more metallic, and with a consistent brass color."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "7baf0fe42998a596d1783b6e7333468ca5c7aa32c2c120db698d9c252c11f9a0",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

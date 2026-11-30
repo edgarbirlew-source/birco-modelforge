@@ -1,0 +1,98 @@
+{
+ "id": "job-20261130T062900Z-1cf6cd",
+ "title": "Fallen Autumn Leaves On The Ground",
+ "at": "2026-11-30T21:33:29.038Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A tileable autumn-leaf ground material shown on a preview sphere and plane; the leaf photo itself reads convincingly as fallen maple leaves, but its tiling is flawed.",
+   "problems": [
+    {
+     "part": "Sphere, front view (centre vertical line)",
+     "problem": "A clear mirrored seam runs down the middle. The yellow maple leaves and surrounding leaves are reflected symmetrically on both sides, so the texture tiles by mirroring rather than wrapping seamlessly. The same mirroring will repeat across any surface it covers.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, top pole (three-quarter and front views)",
+     "problem": "The leaves pinch and converge radially at the pole, smearing the texture. This is partly a preview-mesh UV artifact, but it makes the top look distorted.",
+     "severity": "minor"
+    },
+    {
+     "part": "Overall surface (sphere and ground plane)",
+     "problem": "The material reads as a flat photo with almost no visible relief or depth between overlapping leaves. The leaves look painted on rather than lying in a layered pile.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane",
+     "problem": "A few distinctive bright yellow leaves stand out and could create noticeable repetition when tiled over large areas.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The leaf texture itself is attractive and suits autumn ground cover, with good colour variety. However, it repeats by mirroring, which leaves an obvious symmetric seam on the front of the sphere and will show as visible reflections when tiled. Make the texture truly seamless, and ideally add stronger normal or height detail, before releasing it."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Autumn leaves texture applied to a test sphere and plane",
+   "problems": [
+    {
+     "part": "Sphere mapping",
+     "problem": "Sharp vertical seam and mirrored texture artifact down the center",
+     "severity": "major"
+    },
+    {
+     "part": "Texture mapping",
+     "problem": "Visible pinching and distortion at the top pole",
+     "severity": "minor"
+    },
+    {
+     "part": "Geometry",
+     "problem": "Flat surface texture rather than dimensional 3D fallen leaves",
+     "severity": "major"
+    }
+   ],
+   "summary": "Texture preview exhibits severe mirroring seams and UV pinching, lacking actual 3D leaf models."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "The material reads as a texture of fallen autumn leaves, but there is a visible seam and repetition on the sphere.",
+   "problems": [
+    {
+     "part": "sphere (front view)",
+     "problem": "A very visible vertical seam runs down the center, breaking the illusion of a continuous leaf layer.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (all views)",
+     "problem": "Texture repetition is obvious, especially with the placement of bright yellow leaves, making the pattern look artificial.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (all views)",
+     "problem": "Texture stretching is visible near the poles of the sphere, distorting the leaf shapes.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The leaf texture is colorful and seasonally appropriate, but the visible seam and repetitive patterning on the sphere are major issues for realism. Fix the seam and improve texture tiling to avoid obvious repetition. Address stretching if possible for a more natural look."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "10e94e963aabfda81453e203dd8cc3466223131628f8e24e7a5db11fc8dcdab6",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
