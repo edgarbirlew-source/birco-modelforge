@@ -1,0 +1,81 @@
+{
+ "source": "/home/runner/work/birco-modelforge/birco-modelforge/gj/jobs/app_20261130T051016Z-484fb7_a1/out_gpu/app_model.glb",
+ "out": "/home/runner/work/birco-modelforge/birco-modelforge/work/parts_20261130T051016Z-484fb7.glb",
+ "parts": {
+  "main_body": {
+   "triangles": 205176,
+   "surface_pct": 59.51
+  },
+  "part_01_bottom": {
+   "triangles": 17863,
+   "surface_pct": 8.71
+  },
+  "part_02_bottom": {
+   "triangles": 11781,
+   "surface_pct": 7.56
+  },
+  "part_03_bottom": {
+   "triangles": 17693,
+   "surface_pct": 6.17
+  },
+  "part_04_bottom": {
+   "triangles": 4933,
+   "surface_pct": 3.69
+  },
+  "part_05_bottom": {
+   "triangles": 7623,
+   "surface_pct": 3.05
+  },
+  "part_06_middle": {
+   "triangles": 12050,
+   "surface_pct": 3.15
+  },
+  "part_07_middle": {
+   "triangles": 6923,
+   "surface_pct": 1.56
+  },
+  "part_08_bottom": {
+   "triangles": 1976,
+   "surface_pct": 1.1
+  },
+  "part_09_bottom": {
+   "triangles": 1591,
+   "surface_pct": 1.09
+  },
+  "part_10_bottom": {
+   "triangles": 2315,
+   "surface_pct": 1.14
+  },
+  "part_11_bottom": {
+   "triangles": 1809,
+   "surface_pct": 1.1
+  },
+  "part_12_bottom": {
+   "triangles": 1414,
+   "surface_pct": 0.58
+  },
+  "part_13_bottom": {
+   "triangles": 2097,
+   "surface_pct": 0.67
+  },
+  "part_14_middle": {
+   "triangles": 786,
+   "surface_pct": 0.35
+  },
+  "part_15_bottom": {
+   "triangles": 3473,
+   "surface_pct": 0.37
+  },
+  "part_16_middle": {
+   "triangles": 497,
+   "surface_pct": 0.19
+  }
+ },
+ "count": 17,
+ "triangles": 300000,
+ "seen_pct": 70.0,
+ "info": {
+  "parts_found": 16
+ },
+ "seconds": 932
+}
