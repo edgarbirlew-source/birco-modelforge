@@ -148,10 +148,11 @@ def inserts(W):
 
 SYM = dict(hood=('hood_0', 'hood_0'), fender_tops=('fender_top_L', 'fender_top_R'), scoop=('hood_scoop', 'hood_scoop'),
            louvres=('hood_vent_L', 'hood_vent_R'), headlamps=('light_head_L_', 'light_head_R_'), hinges=('hood_hinge_L', 'hood_hinge_R'),
-           grille_frame_bars_insert=(('grille_0', 'grille_1', 'grille_2', 'grille_3'),) * 2, grille_oval=(('grille_5', 'grille_6'),) * 2,
+           grille_frame_bars_insert=(('grille_0', 'grille_1', 'grille_2', 'grille_3'),) * 2,
            bumper=(('bumper_F_0', 'bumper_F_hoop', 'bumper_F_mount'),) * 2, front_wheels=('wheel_FL_', 'wheel_FR_'), rear_wheels=('wheel_RL_', 'wheel_RR_'),
            front_flares=('flare_FL', 'flare_FR'), rear_flares=('flare_RL', 'flare_RR'), arch_liners=('arch_liner_FL', 'arch_liner_FR'),
-           steps=('step_L', 'step_R'), door_badges=('badges_c15_door_L', 'badges_c15_door_R'))
+           steps=('step_L', 'step_R'), door_badges=('badge__emblem__badges_c15_door_L', 'badge__emblem__badges_c15_door_R'),
+           grille_oval=(('badge__emblem__grille_5', 'badge__emblem__grille_6'),) * 2)
 SYM_REPORTED = dict(lettering='grille_4 (SUPER DUTY), grille_7 (Ford script) and the F-350 fender badges read the right way on '
                               'both sides, so they are not mirror images', lamp_mount_pins='built against each side\'s own C13 body, '
                               'which is not exactly symmetric (C14 report)')
@@ -192,7 +193,12 @@ def main(glb, out, sil=None, tyre=None):
         res['silhouette'] = dict(rule=S['rule'], groups=rows, status='PASS' if all(v['status'] == 'PASS' for v in rows.values()) else 'FAIL')
     src = sources(glb); by = {}
     for n, s in src.items(): by[s] = by.get(s, 0) + 1
-    new = [n for n in src if n.startswith(('hood_', 'fender_top_', 'light_head_', 'wheel_', 'grille_', 'bumper_F', 'step_', 'flare_F', 'arch_liner',
+    def _bare(n):
+        if n.startswith('badge__'):
+            rest = n[7:]; kind, sep, original = rest.partition('__')
+            return original if sep else rest
+        return n
+    new = [n for n in src if _bare(n).startswith(('hood_', 'fender_top_', 'light_head_', 'wheel_', 'grille_', 'bumper_F', 'step_', 'flare_F', 'arch_liner',
                                          'badges_c15', 'lamp_mount_'))]
     res['no_ai'] = dict(parts_by_source=by, item_parts={n: src[n] for n in new},
                         status='PASS' if by.get('ai', 0) == 0 and all(src[n] == 'curve' for n in new) else 'FAIL')

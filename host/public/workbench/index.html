@@ -91,6 +91,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
           <button id="wbpaint-open" type="button" class="wb-paint" title="Paint and colour: change the colour and finish of the whole model or of one part. The original colours are kept and come back with Reset.">🎨 Paint &amp; colour</button>
           <button id="wbcloset" type="button" disabled title="People built in layers: change hair, top, bottoms, shoes and accessories">👕 Hair &amp; clothes</button>
           <button id="clay" class="on">Clay</button><button id="mats">Materials</button><button id="wire">Wireframe</button>
+          <button id="badges" type="button" class="on" disabled title="Badges, emblems, logos, brand script and plate text. Shown here. A game export takes this layer off.">Badges</button>
         </div>
         <div class="wb-mrow"><span class="wb-ml">View</span>
           <button data-v="front34">3/4</button><button data-v="side">Side</button><button data-v="front">Front</button><button data-v="rear">Rear</button><button data-v="top">Top</button>
@@ -798,6 +799,7 @@ async function load(id,preview=null){
   root.updateMatrixWorld(true);root.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingBox?.();}});
   const box=new THREE.Box3().setFromObject(root);const c=box.getCenter(new THREE.Vector3());root.position.set(-c.x,-box.min.y,-c.z);scene.add(root);window.__mfFollowReset?.();   /* the hips' resting spot, before any clip moves them */
   parts=[];root.traverse(o=>{if(o.isMesh){o.userData.mat=o.userData.mat||o.material;o.userData.home=o.position.clone();o.userData.homeS=o.scale.clone();parts.push(o);}});
+  showBadges=true;applyBadges();
   const groups={};for(const p of parts){const k=groupName(p);(groups[k]=groups[k]||[]).push(p);}
   GROUPS=groups;buildList();applyMode();history=[];future=[];sel=null;showSel();
   if(faceRig&&mode==='clay')setMode('mats');
@@ -892,6 +894,13 @@ function groupName(o){let n=o.name||'';let p=o;while(p&&p!==root){if(/^wheel_[FR
 function buildList(){const el=document.getElementById('parts');el.innerHTML='';for(const k of Object.keys(GROUPS).sort()){const d=document.createElement('div');d.dataset.k=k;d.innerHTML=`<span>${k}</span><span class="mono">${GROUPS[k].length}</span>`;d.onclick=()=>pick(k);el.appendChild(d);}}
 function setMode(m){mode=m;document.getElementById('clay').classList.toggle('on',m==='clay');document.getElementById('mats').classList.toggle('on',m==='mats');applyMode();}
 function applyMode(){for(const p of parts){p.material=mode==='clay'?CLAY:p.userData.mat;}   /* the picked part glows (looks overlay), so its own look stays visible */scene.traverse(o=>{if(o.material&&'wireframe' in o.material)o.material.wireframe=wire;});}
+/* badge layer: badge__ nodes (emblems, logos, brand script, grille badges, plate text). On by default; a game export removes them. */
+let showBadges=true;
+function isBadgeObj(o){let p=o;while(p&&p!==root){if(/^badge__/i.test(p.name||''))return true;p=p.parent;}return false;}
+function applyBadges(){const btn=document.getElementById('badges');if(!btn)return;let n=0;if(root)root.traverse(o=>{if(o.isMesh&&isBadgeObj(o)){n++;o.visible=showBadges;}});
+  btn.disabled=!n;btn.classList.toggle('on',!!n&&showBadges);btn.setAttribute('aria-pressed',String(!!n&&showBadges));
+  btn.title=n?(showBadges?'Badges on. Click to hide emblems, logos, brand script and plate text.':'Badges hidden. Click to show them. A game export leaves this layer off.'):'This model has no badge layer';}
+document.getElementById('badges').onclick=()=>{if(document.getElementById('badges').disabled)return;showBadges=!showBadges;applyBadges();};
 function pick(k){sel=sel===k?null:k;showSel();looks.selectMeshes(sel?GROUPS[sel]:[]);}
 const ex=document.getElementById('ex'),ey=document.getElementById('ey'),ez=document.getElementById('ez'),es=document.getElementById('es');
 function showSel(){document.querySelectorAll('#parts div').forEach(d=>d.classList.toggle('sel',d.dataset.k===sel));document.getElementById('selname').textContent=sel||'Pick a part';
