@@ -1,0 +1,68 @@
+{
+ "id": "app_20261130T201526Z-cdc9e4_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "left": "photo_1.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T201526Z-cdc9e4: owner's instruction \"make a 1770s American colonial market stall, open wooden timber-frame booth with plank counter, canvas awning on posts, woven baskets and wooden crates of produce on the counter, realistic weathered oak, canvas and wicker textures for PDF 15 Historical and Cultural > Colonial Market Square 1770s\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261130T201526Z-cdc9e4",
+  "name": "Colonial Market Stall",
+  "kind": "scenery",
+  "purpose": "Historical and Cultural > Colonial Market Square 1770s scene",
+  "instruction": "make a 1770s American colonial market stall, open wooden timber-frame booth with plank counter, canvas awning on posts, woven baskets and wooden crates of produce on the counter, realistic weathered oak, canvas and wicker textures for PDF 15 Historical and Cultural > Colonial Market Square 1770s",
+  "size": {
+   "length_m": 2.5,
+   "basis": "typical small timber market booth about 2.5 m wide with awning, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "left": 1,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 15 Historical and Cultural/Colonial Market Square 1770s",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T201526Z-cdc9e4&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T201526Z-cdc9e4&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T201526Z-cdc9e4&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T201526Z-cdc9e4&n=3"
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "app_20261130T202053Z-8a2d21_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "right": "photo_2.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T202053Z-8a2d21: owner's instruction \"make a hospital patient room bed, electric adjustable hospital bed with split side rails, head and foot boards in light grey with wood-look panels, mattress with white sheets, bed control pendant and locking casters, real-world size about 2.2 m long, 1.0 m wide and 0.9 m tall, photorealistic hospital materials\". Owner-uploaded photos; built from the front, left, right views together.",
+ "app_build": {
+  "id": "20261130T202053Z-8a2d21",
+  "name": "Electric Hospital Bed",
+  "kind": "object",
+  "purpose": "hospital patient room",
+  "instruction": "make a hospital patient room bed, electric adjustable hospital bed with split side rails, head and foot boards in light grey with wood-look panels, mattress with white sheets, bed control pendant and locking casters, real-world size about 2.2 m long, 1.0 m wide and 0.9 m tall, photorealistic hospital materials",
+  "size": {
+   "length_m": 2.2,
+   "basis": "owner said about 2.2 m long, 1.0 m wide, 0.9 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "right": 2
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Hospital",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T202053Z-8a2d21&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T202053Z-8a2d21&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T202053Z-8a2d21&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T202053Z-8a2d21&n=3"
+   }
+  ]
+ }
+}

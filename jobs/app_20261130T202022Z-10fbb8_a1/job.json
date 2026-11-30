@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T202022Z-10fbb8_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make brown leather: a full-frame finished leather surface with clear pores and creases, soft satin sheen and bump depth; not cork, not sandpaper, not flat matte noise",
+ "name": "Brown Leather  A Full-Frame Finished Leather",
+ "material": {
+  "res": "2k",
+  "tile_m": 0.3,
+  "class": "fabric"
+ },
+ "source": "ModelForge material build 20261130T202022Z-10fbb8: owner's words \"make brown leather: a full-frame finished leather surface with clear pores and creases, soft satin sheen and bump depth; not cork, not sandpaper, not flat matte noise\"; 2k, one tile = 0.3 m, class fabric.",
+ "app_build": {
+  "id": "20261130T202022Z-10fbb8",
+  "name": "Brown Leather  A Full-Frame Finished Leather",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make brown leather: a full-frame finished leather surface with clear pores and creases, soft satin sheen and bump depth; not cork, not sandpaper, not flat matte noise",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 0.3,
+   "class": "fabric"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Fabric and Leather",
+  "photos": []
+ }
+}

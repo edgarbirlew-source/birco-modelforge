@@ -1,0 +1,64 @@
+{
+ "id": "app_20261130T202051Z-6a33b0_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "back": "photo_2.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T202051Z-6a33b0: owner's instruction \"make an 1880s Victorian cast-iron park bench: wood slats stay visible in side views, sit aligned and not floating, with natural non-repeating wood grain; crisp scrolled cast-iron ends, not lumpy or melted; 300000 triangles\". Owner-uploaded photos; built from the front, back views together.",
+ "app_build": {
+  "id": "20261130T202051Z-6a33b0",
+  "name": "Victorian Park Bench",
+  "kind": "object",
+  "purpose": null,
+  "instruction": "make an 1880s Victorian cast-iron park bench: wood slats stay visible in side views, sit aligned and not floating, with natural non-repeating wood grain; crisp scrolled cast-iron ends, not lumpy or melted; 300000 triangles",
+  "size": {
+   "length_m": 1.8,
+   "basis": "typical 1880s Victorian cast-iron and wood-slat park bench, about 1.8 m long, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "back": 2
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 15 Historical and Cultural/Victorian Street 1880s",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T202051Z-6a33b0&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T202051Z-6a33b0&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T202051Z-6a33b0&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T202051Z-6a33b0&n=3"
+   }
+  ]
+ }
+}

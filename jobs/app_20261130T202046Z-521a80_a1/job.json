@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T202046Z-521a80_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make frosted glass: a full-frame even frosted-glass surface with a fine milky grain, soft light diffusion and translucency; not cracked mosaic, not voronoi cells, not tiles, no yellow seam artifacts",
+ "name": "Frosted Glass  A Full-Frame Even Frosted-Glass",
+ "material": {
+  "res": "2k",
+  "tile_m": 1,
+  "class": "glass"
+ },
+ "source": "ModelForge material build 20261130T202046Z-521a80: owner's words \"make frosted glass: a full-frame even frosted-glass surface with a fine milky grain, soft light diffusion and translucency; not cracked mosaic, not voronoi cells, not tiles, no yellow seam artifacts\"; 2k, one tile = 1 m, class glass.",
+ "app_build": {
+  "id": "20261130T202046Z-521a80",
+  "name": "Frosted Glass  A Full-Frame Even Frosted-Glass",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make frosted glass: a full-frame even frosted-glass surface with a fine milky grain, soft light diffusion and translucency; not cracked mosaic, not voronoi cells, not tiles, no yellow seam artifacts",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 1,
+   "class": "glass"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Glass and Plastic",
+  "photos": []
+ }
+}

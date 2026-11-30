@@ -1,0 +1,146 @@
+{
+ "name": "Brown Leather  A Full-Frame Finished Leather",
+ "class": "fabric",
+ "tile_m": 0.3,
+ "resolution": "2k",
+ "source_px": 1024,
+ "normal_convention": "OpenGL (+Y)",
+ "color_space": {
+  "basecolor": "sRGB",
+  "other": "linear"
+ },
+ "flags": {
+  "opacity": false,
+  "transmission": false,
+  "emissive": false,
+  "subsurface": true
+ },
+ "maps": {
+  "mat_basecolor_1k.png": {
+   "map": "basecolor",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "27117b261f1415e4804e818c6c4c5944d6359a14bca8f4f9d93d3a6c25cfc21e",
+   "bytes": 2019291
+  },
+  "mat_normal_1k.png": {
+   "map": "normal",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "81649824959531c048ac42a6ce28f5aa041155171db0250faf013a80359725b5",
+   "bytes": 1134033
+  },
+  "mat_roughness_1k.png": {
+   "map": "roughness",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "1bb144b67a58f6d4fff8137e04f836bdd40c2542621f031da66bf072747e2ff1",
+   "bytes": 637286
+  },
+  "mat_metallic_1k.png": {
+   "map": "metallic",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+   "bytes": 1097
+  },
+  "mat_ao_1k.png": {
+   "map": "ao",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "7a98cbdaa7ce9c94a7025dc17c7c058262df2ead3baf38a79d147aaf5833552a",
+   "bytes": 422665
+  },
+  "mat_height_1k.png": {
+   "map": "height",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "6a00bcfa7805c0cec65e910a798f8d3b56378a2a2f0ac849d19aaf0d0ddf3ff5",
+   "bytes": 1640756
+  },
+  "mat_basecolor_2k.png": {
+   "map": "basecolor",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "a5aeab1121c65fa71900e8fc641d6e26c8902d4bc28ea4f303464a5c2398487d",
+   "bytes": 5643139
+  },
+  "mat_normal_2k.png": {
+   "map": "normal",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "1c80680e02be8ebf4eeb4744796d11df3ecb894fab05bd927feb4cc51b982673",
+   "bytes": 3264754
+  },
+  "mat_roughness_2k.png": {
+   "map": "roughness",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "a1b6277eeb56edd0e215ed3a389e96023ffaeac36470166905ee8d2f71f4b26d",
+   "bytes": 1931870
+  },
+  "mat_metallic_2k.png": {
+   "map": "metallic",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e7e746011b4aa5eb384e36b062d5d0689172afe30d3a2e0a40cd35696ea12d0b",
+   "bytes": 4145
+  },
+  "mat_ao_2k.png": {
+   "map": "ao",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "6e941e667d6e9d70f0386aea7c0ffee587edca1601cd27d523cb8158f98525d0",
+   "bytes": 1241392
+  },
+  "mat_height_2k.png": {
+   "map": "height",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "cca589903e7469d4a8882aadfbe4b2faa8d868775585b5b548c9e378a2f28daf",
+   "bytes": 5977850
+  }
+ },
+ "height_range_m": 0.00343,
+ "preview": "preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = 0.300 m)",
+ "derived_by": "engine/materials/derive_pbr.py (deterministic)",
+ "checks": [
+  {
+   "name": "Base colour tiles without a seam",
+   "pass": true,
+   "detail": "seam step 0.95x a normal pixel step (was 0.95x before)"
+  },
+  {
+   "name": "Normal map tiles without a seam",
+   "pass": true,
+   "detail": "1.00x"
+  },
+  {
+   "name": "Maps for every tier up to 2k",
+   "pass": true,
+   "detail": "1k, 2k"
+  },
+  {
+   "name": "Native resolution",
+   "pass": null,
+   "detail": "base colour generated at 1024 px; larger tiers are upsampled, not new detail"
+  },
+  {
+   "name": "Physical values",
+   "pass": null,
+   "detail": "roughness and metallic are fabric class defaults shaped by the image, not measured"
+  }
+ ]
+}

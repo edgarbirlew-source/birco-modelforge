@@ -1,0 +1,68 @@
+{
+ "id": "app_20261130T201535Z-17350b_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T201535Z-17350b: owner's instruction \"make a 1770s American colonial Windsor chair, hand-turned wooden legs and stretchers, saddle-carved seat, curved bow back with thin spindles, realistic worn painted green milk-paint and bare wood textures for PDF 15 Historical and Cultural > Colonial Market Square 1770s\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261130T201535Z-17350b",
+  "name": "Windsor Chair",
+  "kind": "object",
+  "purpose": "Historical and Cultural > Colonial Market Square 1770s scene",
+  "instruction": "make a 1770s American colonial Windsor chair, hand-turned wooden legs and stretchers, saddle-carved seat, curved bow back with thin spindles, realistic worn painted green milk-paint and bare wood textures for PDF 15 Historical and Cultural > Colonial Market Square 1770s",
+  "size": {
+   "length_m": 0.6,
+   "basis": "typical colonial bow-back Windsor armchair, about 0.6 m wide and 0.95 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 15 Historical and Cultural/Colonial Market Square 1770s",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T201535Z-17350b&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T201535Z-17350b&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T201535Z-17350b&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T201535Z-17350b&n=3"
+   }
+  ]
+ }
+}
