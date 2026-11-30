@@ -1,0 +1,36 @@
+{
+ "id": "20261130T031904Z-0f91ee",
+ "created": "2026-11-30T03:19:04.646Z",
+ "state": "open",
+ "model": {
+  "source": "generated",
+  "id": "20261129T154108Z-79db69",
+  "title": "Fantasy Unicorn",
+  "sha256": "873685df46a919d5856601c40f1a70d2267af71314ccfe04ed6af39a2c27cf4d",
+  "version": 1
+ },
+ "page": "/workbench/?model=job-20261129T154108Z-79db69",
+ "view": "rear right corner",
+ "part": "",
+ "note": "There's a piece left over on the base around the tail that is floating out it looks like an arc of some sort and all of the hair including the horses tail and mane need to be flowing and realistic.",
+ "from": "edit",
+ "correctionId": null,
+ "images": [
+  {
+   "n": 1,
+   "file": "1.jpg",
+   "bytes": 139088,
+   "kind": "picture",
+   "name": "20093.jpg",
+   "marks": [],
+   "hits": [],
+   "camera": null,
+   "view": "",
+   "width": 1600,
+   "height": 1596,
+   "url": "/api/issues/image?id=20261130T031904Z-0f91ee&n=1"
+  }
+ ],
+ "github": null,
+ "history": []
+}
