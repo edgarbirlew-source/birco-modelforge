@@ -1,0 +1,105 @@
+{
+ "source": "/home/runner/work/birco-modelforge/birco-modelforge/gj/jobs/app_20261130T153014Z-0ac6a0_a1/out_gpu/app_model.glb",
+ "out": "/home/runner/work/birco-modelforge/birco-modelforge/work/parts_20261130T153014Z-0ac6a0.glb",
+ "parts": {
+  "main_body": {
+   "triangles": 247247,
+   "surface_pct": 71.04
+  },
+  "part_01_middle": {
+   "triangles": 7937,
+   "surface_pct": 4.99
+  },
+  "part_02_middle": {
+   "triangles": 3924,
+   "surface_pct": 2.79
+  },
+  "part_03_top": {
+   "triangles": 3460,
+   "surface_pct": 2.46
+  },
+  "part_04_top": {
+   "triangles": 2685,
+   "surface_pct": 1.87
+  },
+  "part_05_middle": {
+   "triangles": 1859,
+   "surface_pct": 1.69
+  },
+  "part_06_middle": {
+   "triangles": 1813,
+   "surface_pct": 1.68
+  },
+  "part_07_middle": {
+   "triangles": 2818,
+   "surface_pct": 1.6
+  },
+  "part_08_middle": {
+   "triangles": 1090,
+   "surface_pct": 1.0
+  },
+  "part_09_middle": {
+   "triangles": 3397,
+   "surface_pct": 1.55
+  },
+  "part_10_middle": {
+   "triangles": 1085,
+   "surface_pct": 0.99
+  },
+  "part_11_top": {
+   "triangles": 1496,
+   "surface_pct": 0.97
+  },
+  "part_12_top": {
+   "triangles": 1075,
+   "surface_pct": 0.94
+  },
+  "part_13_top": {
+   "triangles": 1544,
+   "surface_pct": 0.95
+  },
+  "part_14_middle": {
+   "triangles": 8074,
+   "surface_pct": 1.23
+  },
+  "part_15_middle": {
+   "triangles": 1459,
+   "surface_pct": 0.8
+  },
+  "part_16_middle": {
+   "triangles": 1561,
+   "surface_pct": 0.84
+  },
+  "part_17_middle": {
+   "triangles": 1277,
+   "surface_pct": 0.74
+  },
+  "part_18_middle": {
+   "triangles": 1265,
+   "surface_pct": 0.72
+  },
+  "part_19_top": {
+   "triangles": 2661,
+   "surface_pct": 0.34
+  },
+  "part_20_top": {
+   "triangles": 1087,
+   "surface_pct": 0.37
+  },
+  "part_21_top": {
+   "triangles": 905,
+   "surface_pct": 0.32
+  },
+  "part_22_middle": {
+   "triangles": 281,
+   "surface_pct": 0.11
+  }
+ },
+ "count": 23,
+ "triangles": 300000,
+ "seen_pct": 88.0,
+ "info": {
+  "parts_found": 22
+ },
+ "seconds": 856
+}
