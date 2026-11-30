@@ -152,12 +152,46 @@ export function createTouchup({ THREE, el, camera, canvas, controls, reload }) {
     dirty = true; draw();
   }
   let dirty = false;
-  const pd = ev => { if (!tool) return; ev.preventDefault(); ev.stopImmediatePropagation(); down = true; canvas.setPointerCapture?.(ev.pointerId); act(ev, true); };
-  const pm = ev => { if (!tool || !down || tool === 'fill' || tool === 'pick') return; ev.preventDefault(); const t = performance.now(); if (t - last < 40) return; last = t; act(ev, false); };
-  const pu = () => { down = false; };
-  canvas.addEventListener('click', ev => { if (tool) { ev.stopImmediatePropagation(); ev.preventDefault(); } }, { capture: true });
+  /* Edgar 2026-11-30 ("I can't turn them, zoom in and out and twist them anymore"): a tool left on kept the camera
+     switched off (the Turn slider too) and Done cleared the viewer's touch setting. Now the camera is never switched off:
+     while a tool is on, one finger uses the tool, two fingers still zoom and move the view (the stroke the first
+     finger just began is taken back), the Turn slider works, a Done chip sits on the view, and the tool lets go by
+     itself when the Touch up panel is scrolled away or closed. */
+  const shown = () => { if (el.hidden || el.offsetParent === null) return false; if (!el.getBoundingClientRect) return true;
+    const r = el.getBoundingClientRect(), h = (typeof innerHeight === 'number' ? innerHeight : 1e9); return r.height > 0 && r.bottom > 0 && r.top < h; };
+  const live = () => { if (tool && !shown()) { tool = null; down = false; held = null; grip(); chip(); draw(); } return !!tool; };
+  let held = null, heldAt = 0;   // the first finger on the model while a tool is on
+  // one finger uses the tool (the camera's one-finger turn is paused); two fingers still reach the camera: zoom and move
+  let rot0 = null;   // the camera's own one-finger turn setting, put back when the tool lets go (phones use the trackball instead)
+  const grip = () => { if (!controls) return; if (tool) { if (rot0 === null) rot0 = controls.enableRotate !== false; controls.enableRotate = false; controls.mfToolBusy = true; }
+    else { if (rot0 !== null) controls.enableRotate = rot0; rot0 = null; controls.mfToolBusy = false; } };
+  const pd = ev => {
+    if (!live()) return;
+    if (held && ev.pointerId !== held.pointerId) {   // a second finger: zoom and move; take back the stroke just begun
+      held = null; down = false; if (performance.now() - heldAt < 600 && undo.length) doUndo(); return; }
+    ev.preventDefault(); down = true; heldAt = performance.now(); held = { pointerId: ev.pointerId };
+    act(ev, true);
+  };
+  const pm = ev => { if (!live() || !down || !held || ev.pointerId !== held.pointerId || tool === 'fill' || tool === 'pick') return; ev.preventDefault(); const t = performance.now(); if (t - last < 40) return; last = t; act(ev, false); };
+  const pu = ev => { if (!held || !ev || ev.pointerId === held.pointerId) { down = false; held = null; } };
+  window.addEventListener('pointercancel', pu);
+  let chipEl = null;   // "Smooth is on · Done" on the view itself, so the way back to turning is always in sight
+  function chip() {
+    if (typeof document === 'undefined' || !canvas.parentElement) return;
+    if (!tool) { chipEl?.remove(); chipEl = null; return; }
+    if (!chipEl) { chipEl = document.createElement('div'); chipEl.id = 'tu-chip'; chipEl.setAttribute('role', 'status');
+      chipEl.style.cssText = 'position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:9;display:flex;gap:6px;align-items:center;background:#fff;border:2px solid #e8590c;border-radius:6px;padding:4px 6px 4px 10px;font:600 13px system-ui;color:#222;box-shadow:0 2px 8px #0003;white-space:nowrap';
+      const t = document.createElement('span'), b = document.createElement('button'); b.type = 'button'; b.textContent = 'Done'; b.style.cssText = 'background:#e8590c;color:#fff;border:0;border-radius:6px;padding:6px 12px;font:700 13px system-ui';
+      b.onclick = () => { tool = null; down = false; held = null; grip(); chip(); draw(); }; chipEl.append(t, b);
+      const box = canvas.parentElement; if (getComputedStyle(box).position === 'static') box.style.position = 'relative'; box.appendChild(chipEl); }
+    const names = { pick: 'Pick skin', paint: 'Fix skin', smooth: 'Smooth', fill: 'Fill hole' };
+    chipEl.firstChild.textContent = '🩹 ' + (names[tool] || tool) + ' is on · 2 fingers zoom';
+  }
+  canvas.addEventListener('click', ev => { if (live()) { ev.stopImmediatePropagation(); ev.preventDefault(); } }, { capture: true });
   canvas.addEventListener('pointerdown', pd, { capture: true }); canvas.addEventListener('pointermove', pm, { capture: true }); window.addEventListener('pointerup', pu);
-  function setTool(t) { tool = tool === t ? null : t; if (controls) controls.enabled = !tool; canvas.style.touchAction = tool ? 'none' : ''; draw(); }
+  let watch = null;   // while a tool is on: the panel closed (another dock button) -> the tool lets go
+  const watchPanel = () => { clearInterval(watch); watch = null; if (tool) { watch = setInterval(() => { if (!live()) { clearInterval(watch); watch = null; } }, 400); watch.unref?.(); } };
+  function setTool(t) { tool = tool === t ? null : t; down = false; held = null; watchPanel(); grip(); chip(); draw(); }
   function say(t) { msg = t; draw(); }
   async function save() {
     if (!asset) return say('This model is not a saved library model, so touch-ups can be tried here but not saved.');
@@ -195,11 +229,11 @@ export function createTouchup({ THREE, el, camera, canvas, controls, reload }) {
       <div class="tu-msg" role="status">${msg.replace(/[<>&]/g, '')}</div>`;
     el.querySelector('#tu-size').oninput = e => { size = +e.target.value; e.target.nextElementSibling.textContent = size; };
     for (const x of el.querySelectorAll('[data-tu]')) x.onclick = () => { const k = x.dataset.tu;
-      if (k === 'undo') doUndo(); else if (k === 'done') { tool = null; if (controls) controls.enabled = true; canvas.style.touchAction = ''; draw(); }
+      if (k === 'undo') doUndo(); else if (k === 'done') { tool = null; down = false; held = null; grip(); chip(); draw(); }
       else if (k === 'save') save(); else if (k[0] === 'v' && /^v\d+$/.test(k)) restore(+k.slice(1)); else setTool(k); };
   }
   async function attach(r, a) {
-    root = r; asset = a; P.clear(); undo.length = 0; tool = null; versions = []; current = 0; msg = ''; texCache.clear(); if (controls) controls.enabled = true;
+    root = r; asset = a; P.clear(); undo.length = 0; tool = null; versions = []; current = 0; msg = ''; texCache.clear(); down = false; held = null; grip(); chip();
     if (!root) { el.hidden = true; return; }
     if (a) { try { const q = new URLSearchParams({ source: a.source, modelId: a.id }); const res = await fetch('/api/touchup?' + q, { credentials: 'same-origin' }); if (res.ok) { const j = await res.json(); versions = j.versions || []; current = j.current || 0; if (j.edits && root === r) { const n = apply(j.edits); msg = n ? `Touch-up version ${current} is on (Original shows the model without it).` : ''; } else if (j.stale) msg = 'A saved touch-up was made on an older copy of this model, so it is not shown.'; } } catch (e) { } }
     draw();
