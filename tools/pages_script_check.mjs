@@ -10,7 +10,7 @@ const req = createRequire(import.meta.url);
 let Linter;
 for (const p of ['eslint', '/opt/node-tools/node_modules/eslint']) { try { ({ Linter } = req(p)); break; } catch {} }
 if (!Linter) { console.error('BLOCKING: eslint is not installed (npm i --no-save eslint@9)'); process.exit(2); }
-const BROWSER = ('window document navigator location console fetch URL URLSearchParams Blob File FileReader FormData Image ImageData HTMLElement ' +
+const BROWSER = ('window document navigator location console fetch URL URLSearchParams Blob File FileReader FormData Image ImageData Option HTMLElement ' +
   'HTMLCanvasElement Event CustomEvent KeyboardEvent MouseEvent PointerEvent TouchEvent ResizeObserver IntersectionObserver MutationObserver ' +
   'requestAnimationFrame cancelAnimationFrame setTimeout clearTimeout setInterval clearInterval queueMicrotask matchMedia getComputedStyle ' +
   'devicePixelRatio innerWidth innerHeight screen history localStorage sessionStorage indexedDB caches self alert confirm prompt open close ' +
