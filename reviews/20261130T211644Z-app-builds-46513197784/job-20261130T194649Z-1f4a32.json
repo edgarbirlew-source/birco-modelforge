@@ -1,0 +1,133 @@
+{
+ "id": "job-20261130T194649Z-1f4a32",
+ "title": "Clinic Casework Run",
+ "at": "2026-11-30T21:17:28.116Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A clinic casework run whose layout is clearly readable, with base drawers and doors, a sink, a gooseneck faucet, four upper cabinets, a glove box and a sharps container, but its materials are noisy and flat and do not reach the requested photorealistic clinic look.",
+   "problems": [
+    {
+     "part": "Cabinet side panels (both side views)",
+     "problem": "Dense white and dark speckle noise covers the end panels of the uppers and the base. Red, yellow and orange colour smears bleed onto the lower side panels near the floor and the countertop.",
+     "severity": "major"
+    },
+    {
+     "part": "Sink basin",
+     "problem": "The basin is a matte flat grey with no metallic reflection, so it does not read as stainless steel.",
+     "severity": "major"
+    },
+    {
+     "part": "Gooseneck faucet",
+     "problem": "The faucet is dull grey and grainy instead of polished chrome. Its surface is lumpy and speckled in the side views.",
+     "severity": "minor"
+    },
+    {
+     "part": "Countertop",
+     "problem": "Random red, blue and dark flecks are scattered unevenly, clustering on the left and right of the top. This reads as texture artefacts rather than a uniform solid-surface pattern.",
+     "severity": "major"
+    },
+    {
+     "part": "Base cabinet sides",
+     "problem": "Dotted dark vertical lines run down the end panels, as if door and drawer seams are bleeding through the side surface.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sharps container",
+     "problem": "The top lid is blurry and lumpy with smeared pink and white texture. The label is soft and indistinct.",
+     "severity": "minor"
+    },
+    {
+     "part": "Glove box dispenser",
+     "problem": "The box shape is soft and blobby, and a stray red line droops beneath it on the backsplash.",
+     "severity": "minor"
+    },
+    {
+     "part": "Door and drawer fronts",
+     "problem": "Faint mottling and stray red specks appear on the white laminate fronts, especially on the upper right cabinet. The pulls are blobby bars rather than crisp wire pulls.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall layout and proportions of the casework are convincing, and every requested component is present and attached. However, the surfaces are covered in speckle noise and colour bleed, and the sink and faucet lack any metallic finish, so it falls well short of photorealistic clinic materials. Clean up the textures and give the sink and faucet proper stainless and chrome materials before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A low-quality photogrammetry scan of medical clinic casework",
+   "problems": [
+    {
+     "part": "entire model",
+     "problem": "Appears to be a raw or poorly processed 3D scan with rounded, melted, doughy geometry instead of crisp architectural millwork.",
+     "severity": "major"
+    },
+    {
+     "part": "upper and base cabinets",
+     "problem": "Cabinets, back panel, and countertop are fused into an unnatural, continuous monolithic block rather than separate constructed assemblies.",
+     "severity": "major"
+    },
+    {
+     "part": "materials and textures",
+     "problem": "Severe point-cloud/scan noise and colored artifact speckles across the surfaces; lacks true photorealistic PBR materials for laminate, stainless steel, and solid surface.",
+     "severity": "major"
+    },
+    {
+     "part": "faucet and hardware",
+     "problem": "Faucet, wire pulls, and accessories are blobby, warped, and lack sharp mechanical definitions.",
+     "severity": "major"
+    },
+    {
+     "part": "sharps container and glove dispenser",
+     "problem": "Geometry and textures on wall-mounted accessories are distorted, low-resolution, and visibly melted into the backsplash.",
+     "severity": "major"
+    }
+   ],
+   "summary": "This asset has the hallmarks of an uncleaned raw scan rather than a production-ready 3D asset. The geometry is soft and melted, components are fused together, and textures are degraded with severe noise and color artifacts."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as a medical clinic casework run with base and upper cabinets, a sink, faucet, glove box, and sharps container, but lacks photorealistic clinic materials.",
+   "problems": [
+    {
+     "part": "all visible surfaces",
+     "problem": "Materials are flat and lack the photorealistic qualities expected (no gloss, reflection, or realistic surface detail for laminate, metal, or solid surface).",
+     "severity": "major"
+    },
+    {
+     "part": "countertop",
+     "problem": "Surface appears to have random colored speckles or noise, which does not resemble a real solid surface countertop and looks like texture artifacting.",
+     "severity": "major"
+    },
+    {
+     "part": "cabinet doors and handles",
+     "problem": "Edges and handles are overly rounded and soft, lacking the crispness and definition of real clinic cabinetry and wire pulls.",
+     "severity": "minor"
+    },
+    {
+     "part": "sharps container and glove box",
+     "problem": "Color and detail are very basic, lacking the labeling, transparency, and material separation expected for these items.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has the correct overall layout and recognizable clinic elements, but the materials and textures are not photorealistic as required. The countertop has distracting speckling, and the cabinetry lacks sharpness. Improve materials, add realistic surface details, and refine props for a more convincing clinic asset."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "c0ffdd5afbd2381373b310ea808d587e7603acd35c93794c38dc41d8b95776b6",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
