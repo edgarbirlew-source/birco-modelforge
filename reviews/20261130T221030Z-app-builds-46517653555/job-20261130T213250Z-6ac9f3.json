@@ -1,0 +1,93 @@
+{
+ "id": "job-20261130T213250Z-6ac9f3",
+ "title": "Painted Drywall",
+ "at": "2026-11-30T22:10:54.824Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A material preview on a sphere and ground plane showing streaky blue-grey and beige swirls that read as marble, sandstone or wood grain rather than flat painted drywall.",
+   "problems": [
+    {
+     "part": "Overall material appearance (sphere and plane)",
+     "problem": "Strong directional streaks and contrasting blue/beige bands look like marble, sand ripples or wood grain. Painted drywall should read as a near-uniform single paint colour with only subtle roller or orange-peel texture.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, front view, vertical centre line",
+     "problem": "A hard texture seam runs top to bottom. The pattern and colour break abruptly between the warm left half and the bluish right half.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, top pole (three-quarter and side views)",
+     "problem": "Streaks pinch and converge into a point at the pole, showing visible texture stretching.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane",
+     "problem": "Large-scale diagonal banding with blotchy blue patches gives no sense of a flat painted wall surface. Colour variation is far too strong for paint.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material does not read as painted drywall. It looks like streaked marble or wood, with large swirling colour bands instead of a flat paint finish. There is also an obvious texture seam down the front of the preview sphere and pinching at the pole. Rework it toward a uniform paint colour with fine, low-contrast surface texture that tiles seamlessly."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "swirled marble or agate texture",
+   "problems": [
+    {
+     "part": "surface texture",
+     "problem": "Appears as banded, swirled marble instead of painted drywall surface",
+     "severity": "major"
+    },
+    {
+     "part": "sphere UV mapping",
+     "problem": "Noticeable vertical texture seam and pinching at the pole",
+     "severity": "major"
+    }
+   ],
+   "summary": "The material fails to represent painted drywall and exhibits clear UV mapping seams and distortion on the preview sphere."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "The model reads as a sphere and plane with a painted, streaky texture, but does not convincingly resemble painted drywall.",
+   "problems": [
+    {
+     "part": "sphere and plane surfaces",
+     "problem": "Texture appears stretched and unnatural, with visible directional streaks that do not match typical painted drywall. The pattern looks more like marbled or brushed metal than drywall.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere and plane surfaces",
+     "problem": "No visible surface detail or bumpiness typical of drywall (such as subtle roughness or stippling). The surfaces are overly smooth.",
+     "severity": "major"
+    },
+    {
+     "part": "texture seam",
+     "problem": "A visible seam is present on the sphere, breaking the illusion of a continuous surface and further reducing realism.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The current material and texture do not convincingly represent painted drywall. The streaky, stretched appearance and visible seam on the sphere are major issues. Add more realistic drywall surface detail and fix the texture mapping to better match the intended subject."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "34d46fc70f4323edd598bf74f8bfc9f79496fcbf947c06440acbbfaeb119df1d",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

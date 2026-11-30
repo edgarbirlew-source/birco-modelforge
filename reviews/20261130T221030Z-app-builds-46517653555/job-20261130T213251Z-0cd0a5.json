@@ -1,0 +1,103 @@
+{
+ "id": "job-20261130T213251Z-0cd0a5",
+ "title": "Semi-Gloss Red Paint",
+ "at": "2026-11-30T22:11:17.168Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A grey sphere and ground plane with diagonal red marbled streaks, reading as swirled marble or candy-stripe material rather than a uniform semi-gloss red paint.",
+   "problems": [
+    {
+     "part": "Overall material colour (sphere and plane)",
+     "problem": "The base colour is mostly mid-grey with only partial red streaks. Semi-gloss red paint should be a solid, even red coat. The material does not match the requested subject.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, front view, vertical centre line",
+     "problem": "A hard vertical texture seam runs from top to bottom. The red streaks break and shift sideways across it.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top pole (three-quarter view)",
+     "problem": "The streaks converge and pinch at the pole, which shows UV pole distortion.",
+     "severity": "minor"
+    },
+    {
+     "part": "Red streak edges on sphere and plane",
+     "problem": "Streak edges are noisy and speckled, with pink and white fringing that looks like threshold or aliasing artefacts rather than clean paint.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane",
+     "problem": "The pattern on the plane is stretched vertically and does not match the sphere's scale or direction, so the tiling looks inconsistent.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sheen",
+     "problem": "The highlights appear only inside the red streaks, in a wet, patchy way. There is no consistent semi-gloss response across the surface.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material does not read as semi-gloss red paint. It looks like a grey surface with red marble swirls. There is also a visible texture seam down the front of the sphere and noisy streak edges. The base colour should be replaced with a uniform red and given an even, moderate gloss, and the seam should be fixed before this goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "red and gray marble material",
+   "problems": [
+    {
+     "part": "material",
+     "problem": "texture shows red streaks over gray rather than solid semi-gloss red paint",
+     "severity": "major"
+    },
+    {
+     "part": "mapping",
+     "problem": "harsh vertical UV seam and pinching visible at the pole",
+     "severity": "major"
+    }
+   ],
+   "summary": "Asset does not match the requested solid semi-gloss red paint, displaying an irregular red swirl on gray with noticeable UV mapping artifacts."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The material reads as a gray base with red streaks, but does not convincingly resemble semi-gloss red paint.",
+   "problems": [
+    {
+     "part": "sphere (all views)",
+     "problem": "The red paint appears as streaks or stripes rather than a uniform or realistic paint coverage. This gives a marbled or veined effect, not a painted surface.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (front view)",
+     "problem": "A visible seam runs vertically down the center, breaking the continuity of the pattern and making the texture mapping obvious.",
+     "severity": "major"
+    },
+    {
+     "part": "overall material",
+     "problem": "The surface lacks the characteristic semi-gloss reflectivity and smoothness expected of painted surfaces. The finish appears matte and flat.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The material does not convincingly represent semi-gloss red paint. The red appears as irregular streaks instead of a uniform coating, and a visible seam disrupts the texture. The surface also lacks the expected glossiness. Consider reworking the texture for seamlessness, uniformity, and appropriate reflectivity."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "8209b3507b64d55fa18ac4f1ff5d4709ea5b786826eb08ed1a265a7dd86e520b",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
