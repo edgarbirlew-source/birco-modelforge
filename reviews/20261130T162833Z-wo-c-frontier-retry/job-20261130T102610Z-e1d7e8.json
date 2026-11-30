@@ -1,0 +1,114 @@
+{
+ "id": "job-20261130T102610Z-e1d7e8",
+ "title": "Pressed Tin Ceiling Panel",
+ "at": "2026-11-30T16:31:05.468Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A solid cube with the same ornate four-panel floral relief texture on every face, closer to a carved stone or plaster block than a thin Victorian pressed-tin ceiling panel section.",
+   "problems": [
+    {
+     "part": "Overall form",
+     "problem": "The model is a full cube rather than a thin, flat square ceiling panel section. A ceiling tile should be a shallow sheet, but this reads as a building block.",
+     "severity": "major"
+    },
+    {
+     "part": "All six faces",
+     "problem": "The identical panel texture is repeated on every face, including the sides and back, where a ceiling panel would show only thin edges or a plain metal back.",
+     "severity": "major"
+    },
+    {
+     "part": "Material on all faces",
+     "problem": "The surface reads as off-white carved stone or plaster. There is no metallic sheen and no sign of aged paint over tin, such as chipping, rust or oxidation.",
+     "severity": "major"
+    },
+    {
+     "part": "Crown molding edge and medallions",
+     "problem": "The molding border and floral embossing are only painted into a flat texture. There is no real relief or raised molding profile, so the silhouette and edges are perfectly flat.",
+     "severity": "major"
+    },
+    {
+     "part": "Left side face, right border near mid-height (also visible on the vertical corne",
+     "problem": "A dark smudge or streak artifact sits in the border band and stands out as a texture flaw.",
+     "severity": "minor"
+    },
+    {
+     "part": "Face borders, top center and bottom center",
+     "problem": "A visible vertical seam or discoloured line runs through the outer border at the midpoint of each face.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The floral medallion pattern looks period-appropriate, but the asset is a textured cube rather than a thin pressed-tin ceiling panel, and the surface reads as stone instead of painted tin. Rebuild it as a flat panel with real embossed relief and a raised molding edge, and use an aged painted-metal material. Also clean up the smudge and the seam lines in the texture."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Textured cube with printed tin tile motif",
+   "problems": [
+    {
+     "part": "overall geometry",
+     "problem": "Constructed as a solid cube rather than a thin architectural ceiling panel section.",
+     "severity": "major"
+    },
+    {
+     "part": "surface",
+     "problem": "Embossing and moldings lack actual geometric relief or depth, appearing completely flat.",
+     "severity": "major"
+    },
+    {
+     "part": "texture mapping",
+     "problem": "Visible artifact markings and repetitive projection across identical cube faces.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset is a primitive cube with a ceiling tile texture applied to all sides instead of a flat pressed-tin architectural panel with volumetric molding and relief."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This reads as a section of embossed tin ceiling tiles with a floral medallion pattern and aged paint, but the realism and material definition are lacking.",
+   "problems": [
+    {
+     "part": "all faces",
+     "problem": "Texture appears blurry and lacks crispness, especially in the floral details, reducing realism.",
+     "severity": "major"
+    },
+    {
+     "part": "all faces",
+     "problem": "Material does not convincingly read as metallic tin; it looks flat and more like painted plaster or paper.",
+     "severity": "major"
+    },
+    {
+     "part": "edges and seams",
+     "problem": "Visible seam lines between tiles and at the cube edges break the illusion of a continuous pressed tin panel.",
+     "severity": "major"
+    },
+    {
+     "part": "all faces",
+     "problem": "Uniform dirt/grime patterning reduces believability; aging should be more varied and natural.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model captures the basic layout and motif of Victorian pressed tin ceiling tiles, but the textures are too blurry and the material does not look like aged tin. The visible seams and lack of metallic qualities are major issues for historical realism. Improve texture resolution, add metallic reflectivity, and address the seams for a more convincing asset."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "e29d5bec992d756dd91cb95c9f8b27ca6dc808da78a6b6466ee8f88ae50dbc82",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

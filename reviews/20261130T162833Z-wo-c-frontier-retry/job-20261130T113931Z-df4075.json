@@ -1,0 +1,114 @@
+{
+ "id": "job-20261130T113931Z-df4075",
+ "title": "Frontier Coat Stand",
+ "at": "2026-11-30T16:29:16.786Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A cowboy hat and a long tan duster hung on a turned coat stand with hooks and splayed legs; the composition fits the 1880s frontier brief, but the surfaces are covered in texture-baking noise and do not read as felt, waxed canvas or turned wood.",
+   "problems": [
+    {
+     "part": "Entire coat surface (all views, worst on the lower skirt and sleeves in the side",
+     "problem": "Dense black and light speckle noise is scattered across the canvas. This looks like texture-bake or projection artifacts, not fabric wear.",
+     "severity": "major"
+    },
+    {
+     "part": "Coat front opening edges and inner lining (front and three-quarter views)",
+     "problem": "The lining edges are jagged and torn-looking, with blotchy light and dark patches. The coat edge reads as a ragged, broken surface, not a finished hem or facing.",
+     "severity": "major"
+    },
+    {
+     "part": "Cuffs and collar underside",
+     "problem": "There are heavy dark pixel clusters and smearing in the cuff and collar creases, like the inside of the cuff openings in the front view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Coat stand legs and hooks",
+     "problem": "The texture is mottled reddish-brown with pale chip spots. It reads as rusted or chipped painted metal, not turned wood, and no wood grain is visible.",
+     "severity": "major"
+    },
+    {
+     "part": "Hat brim edges",
+     "problem": "Light beige chip-like spots line the brim edges and band. The felt also shows speckle noise, not a soft felt nap.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hat brim (side views)",
+     "problem": "The brim drops steeply on one side and turns up on the other, so the hat looks warped rather than naturally rolled.",
+     "severity": "minor"
+    },
+    {
+     "part": "Coat material overall",
+     "problem": "The coat looks like a smooth, thick, rigid shell with soft molded sleeves fused to the body. It lacks waxed-canvas sheen and drape, and the hem reads like a solid block over the stand legs.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall arrangement of hat, duster and coat stand reads correctly for a frontier clothing display. However, the textures are covered in speckle and blotch artifacts, the front coat edges are ragged, and the stand looks like rusty metal rather than turned wood. Clean up the texture bake and redo the materials before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A duster coat and cowboy hat on a coat rack",
+   "problems": [
+    {
+     "part": "coat sleeves and body",
+     "problem": "Drape appears rigid as if worn by an invisible mannequin rather than hanging naturally from a rack",
+     "severity": "major"
+    },
+    {
+     "part": "entire model surfaces",
+     "problem": "Heavy speckled render noise and baking artifacts along edges and seams",
+     "severity": "major"
+    },
+    {
+     "part": "materials",
+     "problem": "Textures lack defined fabric weave, leather, and wood grain definition",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset captures the frontier theme well, but the coat hangs unnaturally stiffly and severe speckling artifacts mar the textures."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A coat stand with a cowboy hat and long duster coat, but with heavy, unrealistic black speckling on all surfaces.",
+   "problems": [
+    {
+     "part": "hat, coat, stand (all surfaces)",
+     "problem": "Heavy black speckling/noise across all materials, making the textures look dirty or corrupted rather than realistic.",
+     "severity": "major"
+    },
+    {
+     "part": "coat interior and cuffs",
+     "problem": "Black speckling is especially dense, making these areas look damaged or moldy rather than worn fabric.",
+     "severity": "major"
+    },
+    {
+     "part": "coat stand base",
+     "problem": "Wood texture is obscured by speckling, reducing the realism of the turned wood effect.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall form and proportions are correct, and the model reads as a frontier-era clothing display. However, the black speckling on every surface is a major visual defect that ruins the realism and makes the materials look corrupted or dirty. Please fix the texture maps or material settings to remove this speckling and re-upload for review."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "c5ef64c97d6291a41b95a0abf64a07fd34536fb719494fb0aeb1dfe0d62c1574",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "id": "job-20261130T102622Z-d53025",
+ "title": "Victorian Gas Lamp Post",
+ "at": "2026-11-30T16:31:52.932Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A Victorian cast-iron gas street lamp with a fluted column, flared base, side ladder bar, gas-cock lever and four-sided glass lantern with finial; the shape matches the brief well, but several texture and colour faults spoil the realistic painted-iron look.",
+   "problems": [
+    {
+     "part": "Lantern interior (burner, all views)",
+     "problem": "The gas burner/mantle shows as a bright green leafy blob on a dark stem. It reads as a potted plant inside the glass rather than a brass burner.",
+     "severity": "major"
+    },
+    {
+     "part": "Ladder bar (left side and rear views)",
+     "problem": "The bar is near-white with heavy black speckling, so it looks like a birch branch or unpainted pipe rather than painted cast iron matching the column. There is also a stray green fleck near its lower bracket.",
+     "severity": "minor"
+    },
+    {
+     "part": "Column, lantern frame and glass (all views)",
+     "problem": "Noisy white speckle artifacts are scattered over the dark iron surfaces and the glass panes, giving a grainy, dirty look rather than realistic paint wear.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lantern glass panes (three-quarter view)",
+     "problem": "The glass shows horizontal streaky banding instead of clean or evenly weathered glass.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lantern corner finials, lower knobs and support arms",
+     "problem": "Blotchy white patches look like texture bleed rather than deliberate highlights or chipped paint.",
+     "severity": "minor"
+    },
+    {
+     "part": "Base",
+     "problem": "The base is a plain flared pedestal with only simple rings. It lacks the ornate cast detailing the brief asks for.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The lamp post's overall form and proportions are good and clearly read as an 1880s gas street lamp. However, the green plant-like burner inside the lantern needs replacing. The ladder bar should be recoloured to match the painted iron, and the speckle noise on the iron and glass should be cleaned up before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Victorian street lamp post",
+   "problems": [
+    {
+     "part": "ladder bar",
+     "problem": "Asymmetrical design with a truncated peg on one side and an unnatural vertical pipe attached along the shaft",
+     "severity": "major"
+    },
+    {
+     "part": "lantern top",
+     "problem": "Wavy, uneven frame geometry and an unrefined, blotchy internal burner mesh",
+     "severity": "major"
+    },
+    {
+     "part": "glass panels",
+     "problem": "Opaque, painted appearance lacking realistic glass transmission",
+     "severity": "minor"
+    },
+    {
+     "part": "column textures",
+     "problem": "Low-fidelity procedural edge wear and noisy texturing throughout",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset captures the basic silhouette of a Victorian lamp post, but flawed ladder bar modeling, messy lantern geometry, and artificial textures prevent it from meeting library standards."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a Victorian cast-iron gas street lamp post with a fluted column, ornate base, ladder bar, and four-sided lantern, but the execution is rough.",
+   "problems": [
+    {
+     "part": "lantern top",
+     "problem": "Glass panels are very cloudy and lack realistic transparency or reflectivity, making them look painted rather than glass.",
+     "severity": "major"
+    },
+    {
+     "part": "lantern top",
+     "problem": "Green marks inside the glass look like texture artifacts or paint splatters, not realistic lamp details.",
+     "severity": "major"
+    },
+    {
+     "part": "column and base",
+     "problem": "Surface texture is overly noisy and pixelated, giving an unrealistic, low-resolution appearance to the cast iron.",
+     "severity": "major"
+    },
+    {
+     "part": "ladder bar",
+     "problem": "Ladder bar appears flat and lacks depth, with inconsistent attachment points and visible texture stretching.",
+     "severity": "major"
+    },
+    {
+     "part": "overall",
+     "problem": "Painted wear and weathering is inconsistent and patchy, especially on the lantern frame and ladder bar, reducing realism.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has the correct overall shape and features for a Victorian gas lamp post, but the textures are low quality and the glass lacks realism. The green marks inside the lantern are distracting and not historically accurate. Improving the glass, iron textures, and ladder bar detail is needed before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "a19d17ac2a16e9120496fb93b93544fba4cbf11b2dd37e11501b4ea3f234c1dd",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

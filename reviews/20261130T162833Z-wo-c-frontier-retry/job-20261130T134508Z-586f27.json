@@ -1,0 +1,129 @@
+{
+ "id": "job-20261130T134508Z-586f27",
+ "title": "Frontier General Store",
+ "at": "2026-11-30T16:29:48.779Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A recognisable Western false-front store with porch, awning and sign, but it is an open-topped shell with garbled sign text, speckled textures and no tin roof, so it falls well short of the brief.",
+   "problems": [
+    {
+     "part": "Roof / top of building",
+     "problem": "There is no roof at all. The three-quarter view looks straight down into an empty hollow box, and the interior faces of the walls are visible. The requested tin roof is missing.",
+     "severity": "major"
+    },
+    {
+     "part": "Sign board above the porch",
+     "problem": "The lettering is illegible, garbled text ('6EPIPEAL MEKSENRDES s SOPPLBSS') rather than a clean painted 'General Merchandise & Supplies' sign.",
+     "severity": "major"
+    },
+    {
+     "part": "All exterior surfaces (front, side, rear)",
+     "problem": "The textures are covered in black and white pixel speckle noise, most visible in the front and rear views. This reads as a texture or bake artifact rather than aged wood.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear of building (left edge of side view)",
+     "problem": "A thin inverted-L frame sticks out behind the back wall. It does not read as any real structure and looks disconnected.",
+     "severity": "major"
+    },
+    {
+     "part": "Interior wall behind the false front (three-quarter view)",
+     "problem": "Large dark smeared blotches on the inner wall look like baked shadow or texture stretching.",
+     "severity": "minor"
+    },
+    {
+     "part": "Porch awning",
+     "problem": "The awning has orange and wood stripes instead of a tin roof, and the ends of the slats look soft and blurry.",
+     "severity": "minor"
+    },
+    {
+     "part": "Side and rear walls",
+     "problem": "The walls show vertical board-and-batten or corrugated grooves rather than the horizontal pine clapboard that was requested. The ends of the false-front parapet stick up as thin posts in the side view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Porch props (barrels and crates)",
+     "problem": "The barrels and crates are lumpy, blurry and low detail, and they blend into the shadow under the porch.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall silhouette reads as an 1880s false-front general store, and the porch, windows and doors are in sensible places. However, the building has no roof and is hollow, the sign text is garbled, the textures are speckled with noise, and there is an odd frame sticking out at the back. Add a tin roof, close the top, fix the sign and textures, and replace the vertical boards with horizontal clapboard before this goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Western frontier general store building",
+   "problems": [
+    {
+     "part": "roof",
+     "problem": "Roof geometry is completely missing, leaving the structure open to the interior",
+     "severity": "major"
+    },
+    {
+     "part": "signboard",
+     "problem": "Text is distorted and illegible",
+     "severity": "minor"
+    },
+    {
+     "part": "interior walls",
+     "problem": "Texture stretching and pinching visible from the open top",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model represents the frontier style well but is incomplete due to an entirely missing roof and garbled signage text."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This reads as a frontier-era general store with a false front, porch, and sign, matching the intended 1880s American style, but with notable texture and detail issues.",
+   "problems": [
+    {
+     "part": "Signboard",
+     "problem": "Text is blurry and difficult to read, reducing realism and period accuracy.",
+     "severity": "major"
+    },
+    {
+     "part": "Wood textures (all sides)",
+     "problem": "Textures are flat and repetitive, lacking convincing weathering or variation expected for aged pine clapboard.",
+     "severity": "major"
+    },
+    {
+     "part": "Porch roof",
+     "problem": "Striped pattern looks artificial and lacks realistic tin or wood texture; appears too clean and uniform.",
+     "severity": "major"
+    },
+    {
+     "part": "Windows",
+     "problem": "Glass appears opaque and lacks any reflection or depth, making them look flat and unrealistic.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear door and windows",
+     "problem": "Rear side is very plain, missing period-appropriate details like trim, steps, or weathering.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape and layout are correct for a frontier general store, but the textures and sign need significant improvement for realism. The signboard must be legible and the wood and roof textures should show more age and variation. Consider adding more detail to the windows and rear façade for a convincing historical asset."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "1a3c4170e130fc1289fae4fec3b1e6c31d3071a493f882e3722ebc11009c1dba",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

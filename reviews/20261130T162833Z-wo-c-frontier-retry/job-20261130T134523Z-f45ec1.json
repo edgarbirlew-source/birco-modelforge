@@ -1,0 +1,129 @@
+{
+ "id": "job-20261130T134523Z-f45ec1",
+ "title": "Frontier Clock Tower",
+ "at": "2026-11-30T16:30:32.645Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as a square timber-framed brick clock tower with louvered belfry, shingled pyramid roof and clocks on each face, matching the 1880s frontier brief in overall form, but texture quality on the clock faces and brick is poor.",
+   "problems": [
+    {
+     "part": "Clock faces (all four sides)",
+     "problem": "Painted clock face textures are blurry, smeared and distorted: Roman numerals are warped and illegible, hands are malformed or doubled, and the rear face reads as a lumpy, irregular oval rather than a clean circle.",
+     "severity": "major"
+    },
+    {
+     "part": "Clock faces, hand positions",
+     "problem": "Each face shows a different, inconsistent time with mismatched hand shapes, which looks like baked noise rather than designed clock dials.",
+     "severity": "minor"
+    },
+    {
+     "part": "Brick infill panels",
+     "problem": "The brick texture reads as fine fabric or burlap weave rather than weathered brick. There are no visible brick courses or mortar at normal viewing distance.",
+     "severity": "major"
+    },
+    {
+     "part": "Lower panels, front and rear",
+     "problem": "The diagonal brace appears only on the left and right sides. The front and rear lower panels are plain, flat expanses that look unfinished.",
+     "severity": "minor"
+    },
+    {
+     "part": "Roof eaves",
+     "problem": "Shingle edges at the eaves are wavy and lumpy, with speckled noise, white flecks and dark specks across the roof texture.",
+     "severity": "minor"
+    },
+    {
+     "part": "Timber frame and roof surfaces",
+     "problem": "Scattered white and dark speckle artifacts are visible on the beams and posts, for example near the belfry base in the three-quarter view and on the side posts.",
+     "severity": "minor"
+    },
+    {
+     "part": "Base",
+     "problem": "The tower ends abruptly at the bottom, with no plinth, foundation or door visible.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The silhouette and structure are right for a frontier clock tower, and the roof and belfry louvers read well. However, the clock faces are smeared and distorted with illegible numerals, and the brick looks like woven fabric. Regenerate or clean up the clock dial and brick textures, and remove the speckle noise, before adding this to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "wooden frontier clock tower",
+   "problems": [
+    {
+     "part": "clock faces",
+     "problem": "Distorted Roman numerals and messy hand dial graphics with visible texture artifacts",
+     "severity": "major"
+    },
+    {
+     "part": "lower wall panels",
+     "problem": "Brick texture lacks depth and realistic brick pattern, appearing as a generic low-resolution grid",
+     "severity": "minor"
+    },
+    {
+     "part": "timber bracing",
+     "problem": "Diagonal brace is applied inconsistently to only one face of the tower",
+     "severity": "minor"
+    },
+    {
+     "part": "roof eaves",
+     "problem": "Lower edge of shingle roof has wavy, uneven silhouette",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Overall structure matches the frontier concept well, but blurry AI-style clock dial textures and inconsistent structural framing require revision before approval."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This reads as a frontier-style clock tower with timber framing, brick infill, a louvered belfry, and a shingled pyramid roof, but the textures and details are not up to realistic standards.",
+   "problems": [
+    {
+     "part": "brick surfaces",
+     "problem": "The brick texture is very flat, repetitive, and lacks the depth, color variation, and weathering expected for realism. It appears more like a grid pattern than real brickwork.",
+     "severity": "major"
+    },
+    {
+     "part": "wooden beams and roof",
+     "problem": "The wood and shingle textures are also flat and lack convincing weathering, grain, or material variation. The roof ridge is especially uniform and the seams are too pronounced.",
+     "severity": "major"
+    },
+    {
+     "part": "clock faces",
+     "problem": "The clock faces are blurry and painterly, with inconsistent line work and no visible glass, depth, or frame detail. The hands are indistinct and the faces look pasted on.",
+     "severity": "major"
+    },
+    {
+     "part": "general surfaces",
+     "problem": "There are visible speckles/noise and some artifacts on all surfaces, which detracts from realism and clarity.",
+     "severity": "minor"
+    },
+    {
+     "part": "timber/brick joinery",
+     "problem": "The intersection between the timber frame and brick infill is too clean and lacks any sense of construction or wear.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has the correct overall shape and layout for a frontier clock tower, but the textures and material work fall short of the intended realistic, weathered look. The brick, wood, and clock faces all need more detail, variation, and realism. Address these issues for a higher quality, more convincing asset."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "6c752a9912c9d3e87853f5d231b32d97697c9c781b331ab8352f560ce4fc534e",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
