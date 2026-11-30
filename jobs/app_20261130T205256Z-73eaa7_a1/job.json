@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T205256Z-73eaa7_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make rubber floor mat",
+ "name": "Rubber Floor Mat",
+ "material": {
+  "res": "2k",
+  "tile_m": 0.5,
+  "class": "plastic"
+ },
+ "source": "ModelForge material build 20261130T205256Z-73eaa7: owner's words \"make rubber floor mat\"; 2k, one tile = 0.5 m, class plastic.",
+ "app_build": {
+  "id": "20261130T205256Z-73eaa7",
+  "name": "Rubber Floor Mat",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make rubber floor mat",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 0.5,
+   "class": "plastic"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Glass and Plastic",
+  "photos": []
+ }
+}
