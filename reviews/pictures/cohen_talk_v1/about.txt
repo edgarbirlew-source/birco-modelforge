@@ -1,5 +1,5 @@
 A realistic 3D avatar of a teenage boy (Cohen), made from a photo scan, used in a phone 3D viewer (not a game). The extra pictures were taken live in the app's Workbench at phone size (412x915) on 2026-11-30 (round 4: neck join and nape, inside of the collar, hoodie evened for paint, shorts hem). They show:
-1) and 2) the hair picker on a bald base head, front and back: his own hair, None (bald), a buzz cut, a knit beanie with a fold-up cuff, and a six-panel cap with a curved bill (short hair shows below the hats);
+1) and 2) the hair picker on a bald base head, front and back: his own hair, None (bald), a buzz cut, a knit beanie with a fold-up cuff, and a six-panel cap with a curved bill;
 3) glasses and sunglasses made for his face; the arms run back over his hair to his ears;
 4) the grey hoodie (default) and the hoodie recoloured red. It should have no holes, slits or blotches;
 5) the Cheer move with the hoodie painted red (front, side and from below), the legs with shorts, and the shoes and socks.
