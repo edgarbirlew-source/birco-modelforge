@@ -1,0 +1,99 @@
+{
+ "id": "job-20261130T154204Z-16e3b1",
+ "title": "Copper Sheet",
+ "at": "2026-11-30T18:35:36.520Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A material preview of a pebble/cobblestone texture tinted copper-brown, shown on a sphere and a ground plane, which does not read as a copper sheet at all.",
+   "problems": [
+    {
+     "part": "Overall surface material (sphere and plane)",
+     "problem": "The texture is a cobblestone/pebble pattern with dark grout lines instead of smooth or brushed metallic copper; there is no metallic sheen, reflection or rolled-sheet character.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere and plane scale",
+     "problem": "The pebble pattern repeats much finer on the plane than on the sphere, so tiling scale is inconsistent between the two preview objects.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere poles (top, visible in three-quarter and rear views)",
+     "problem": "The texture pinches and compresses into tiny cells at the top pole, a visible UV pole distortion.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere front, vertical centre line",
+     "problem": "A faint vertical seam runs down the middle of the sphere in the front view, where the cell pattern does not line up.",
+     "severity": "minor"
+    },
+    {
+     "part": "Plane (front/side/rear views)",
+     "problem": "The sheet shows as a zero-thickness line edge-on, with no visible gauge or edge to read as a metal sheet.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This does not look like copper sheet. It reads as a brown cobblestone or pebble material with no metallic quality. The texture also pinches at the sphere's top pole and shows a seam down the front, so the material needs to be redone as a smooth or brushed copper metal before it can go into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "stylized cobblestone or pebble pavement with a copper-tinted color",
+   "problems": [
+    {
+     "part": "material",
+     "problem": "Does not resemble a copper sheet; the texture depicts segmented cobblestone/pebble geometry with dark recessed grout lines rather than sheet metal.",
+     "severity": "major"
+    },
+    {
+     "part": "texture mapping",
+     "problem": "Severe UV pinching and distortion at the top pole of the preview sphere.",
+     "severity": "major"
+    },
+    {
+     "part": "texture mapping",
+     "problem": "A noticeable vertical seam line is visible running down the front face of the sphere.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material fails to represent a copper sheet, appearing instead like stylized cobblestones or scales, and suffers from heavy polar pinching and visible UV seams on the preview sphere."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The model appears to be a sphere and plane with a bumpy, pebble-like texture, but it does not convincingly resemble a copper sheet.",
+   "problems": [
+    {
+     "part": "sphere and plane surfaces",
+     "problem": "The surface is highly irregular and bumpy, resembling cobblestones or pebbles rather than a smooth or slightly textured copper sheet. This is inconsistent with the intended use.",
+     "severity": "major"
+    },
+    {
+     "part": "material/texture",
+     "problem": "The color and reflectivity do not convincingly match copper; it looks matte and lacks the metallic sheen typical of copper surfaces.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model does not look like a copper sheet. The surface is much too rough and uneven, and the material lacks the metallic quality expected of copper. Please revise the texture to be smoother and adjust the material to better represent copper."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "67814caa4483cfa78e1dd98d24b8d0bce1bfb6bdfdf29045b3eebd230d373c3a",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

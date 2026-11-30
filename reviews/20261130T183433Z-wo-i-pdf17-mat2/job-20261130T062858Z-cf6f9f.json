@@ -1,0 +1,104 @@
+{
+ "id": "job-20261130T062858Z-cf6f9f",
+ "title": "White Oak Plank Flooring",
+ "at": "2026-11-30T18:36:26.837Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A wood-textured sphere sitting on a thin wood-textured plane, essentially a material preview, which does not read as white oak plank flooring because no individual planks or board joints are visible.",
+   "problems": [
+    {
+     "part": "Overall asset / main object",
+     "problem": "The main object is a sphere rather than a floor surface. The flooring subject appears only as a flat backdrop plane, so the asset does not present as plank flooring.",
+     "severity": "major"
+    },
+    {
+     "part": "Ground plane texture",
+     "problem": "No plank seams, board edges or end joints are visible. The surface reads as one continuous blurry wood sheet rather than laid planks.",
+     "severity": "major"
+    },
+    {
+     "part": "Ground plane texture",
+     "problem": "Obvious tiling: the same small dark knot and grain marks repeat in a regular grid across the plane.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere surface (front, side, rear views)",
+     "problem": "Texture is stretched and pinched toward the top and bottom poles, and vertical seams and mirrored patches are visible down the middle of each view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Overall material colour",
+     "problem": "Mid tan-brown tone with low grain contrast reads more like generic oak or a muddy veneer than the pale, slightly grey cast of white oak.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane",
+     "problem": "The plane is paper-thin with no board thickness or edge detail, visible as a single line in the front, side and rear views.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This looks like a wood material preview on a sphere, not white oak plank flooring. The floor texture has no visible plank joints and shows obvious tiling repeats. Rebuild the asset as a floor surface with distinct boards and seams, a non-repeating, paler white oak texture, and plank thickness if it is meant to be geometry."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "material test sphere with wood texture",
+   "problems": [
+    {
+     "part": "sphere top",
+     "problem": "pronounced UV pinching and distortion at the pole",
+     "severity": "major"
+    },
+    {
+     "part": "texture mapping",
+     "problem": "plank definitions and relief details appear flat and low resolution",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Presents as a material preview rather than modeled flooring, with noticeable UV pinching on the sphere and minimal surface depth."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The model reads as a generic wood material applied to a sphere and a flat plane, but does not convincingly represent white oak plank flooring.",
+   "problems": [
+    {
+     "part": "floor plane",
+     "problem": "No visible plank seams or plank structure; texture is continuous and flat, not resembling individual planks.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere",
+     "problem": "Wood grain appears unnaturally stretched and radial, which is not how wood or flooring would appear on any real object.",
+     "severity": "major"
+    },
+    {
+     "part": "material/texture",
+     "problem": "Color and pattern are generic and lack the distinctive character of white oak; lacks plank definition and realism.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The asset does not currently look like white oak plank flooring. The texture is generic wood, with no visible planks or seams, and the mapping on the sphere is unrealistic. Please update the material to show clear plank divisions and use a more accurate white oak texture."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "ca962c5893d5f1dae66ed5a69f8db71b1e2cb378ae56bd189bfbf344bed99d2d",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

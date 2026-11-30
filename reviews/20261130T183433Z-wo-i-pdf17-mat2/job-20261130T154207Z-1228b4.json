@@ -1,0 +1,99 @@
+{
+ "id": "job-20261130T154207Z-1228b4",
+ "title": "Polished Brass",
+ "at": "2026-11-30T18:36:00.553Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A sphere and ground plane covered in a dense cracked-tile or pebble-mosaic pattern of pale yellow, blue-grey and black cells, which does not read as polished brass, a smooth, uniform, highly reflective warm-gold metal.",
+   "problems": [
+    {
+     "part": "Overall material (sphere and plane)",
+     "problem": "The surface is broken into Voronoi-like cells separated by dark crack lines. That makes it read as cracked gold leaf, gravel or mosaic tile, not the smooth continuous surface polished brass needs.",
+     "severity": "major"
+    },
+    {
+     "part": "Colour (sphere and plane)",
+     "problem": "The cells alternate between pale yellow, cool blue-grey and near-black, so there is no consistent warm brass/gold base colour. The blue-grey patches look more like a coloured texture than environment reflection.",
+     "severity": "major"
+    },
+    {
+     "part": "Reflectivity and shading (sphere)",
+     "problem": "There are no broad specular highlights or clean environment reflections. Shading is chopped up per cell, so the material reads as matte and faceted instead of mirror-polished.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top pole (three-quarter view)",
+     "problem": "The pattern pinches and converges radially at the pole, a visible UV-mapping artifact.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane",
+     "problem": "The plane carries the same busy cellular pattern, which makes the swatch hard to read as a metal finish.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material does not look like polished brass. It shows a busy cracked-cell pattern in yellow, blue and black, with no smooth reflective surface. Replace it with a uniform warm-gold base colour, full metalness, low roughness and clean reflections, and remove the cellular texture and the stretching at the sphere's top pole."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "Cracked mosaic or stylized reptile skin",
+   "problems": [
+    {
+     "part": "surface material",
+     "problem": "Appears as a fragmented Voronoi pattern rather than smooth, reflective polished brass.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere top",
+     "problem": "Texture pinching and density distortion at the pole.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material completely misrepresents polished brass, displaying an inappropriate cracked cellular texture and polar UV pinching."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The material reads as a highly patterned, irregular surface with gold and dark tones, but does not convincingly resemble polished brass.",
+   "problems": [
+    {
+     "part": "material/texture",
+     "problem": "The surface is covered in a noisy, organic, almost stone-like pattern that does not match the smooth, reflective, and uniform appearance of polished brass.",
+     "severity": "major"
+    },
+    {
+     "part": "material/texture",
+     "problem": "There is no visible metallic reflection or specular highlight typical of polished brass; the surface appears matte and rough.",
+     "severity": "major"
+    },
+    {
+     "part": "material/texture",
+     "problem": "Color palette is inconsistent with polished brass, with too much dark and blueish tinting.",
+     "severity": "major"
+    }
+   ],
+   "summary": "This material does not resemble polished brass. The pattern is too irregular and organic, lacking the smoothness and reflectivity expected of metal. Please revise the texture to achieve a more uniform, metallic, and reflective brass appearance."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "1a6aa9ae02b2e9e4c58ff70ece281135bd8f6b999cefd625254b2cdbed8e2263",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

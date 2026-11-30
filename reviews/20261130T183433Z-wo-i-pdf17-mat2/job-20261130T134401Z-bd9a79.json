@@ -1,0 +1,104 @@
+{
+ "id": "job-20261130T134401Z-bd9a79",
+ "title": "Frozen Lake Ice",
+ "at": "2026-11-30T18:34:59.719Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A blue-grey material shown on a preview sphere and plane, with white vein-like ridges and pasted pale-blue patches; it reads more like frosted cabbage or leaf skin than frozen lake ice.",
+   "problems": [
+    {
+     "part": "Sphere, front view, centre",
+     "problem": "A hard vertical texture seam runs from the top pole to the bottom. The vein pattern and colour break visibly on either side of it, so the texture is not tiling cleanly.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, top pole (three-quarter and front views)",
+     "problem": "The texture pinches and converges radially at the pole, producing a smeared starburst.",
+     "severity": "minor"
+    },
+    {
+     "part": "Pale-blue patches (sphere upper area in the three-quarter and side views, sphere",
+     "problem": "Leaf-shaped, brighter blue patches with jagged edges look like pasted-on decals. They do not blend with the surrounding surface and read like leaves rather than ice.",
+     "severity": "major"
+    },
+    {
+     "part": "Overall surface (sphere and plane)",
+     "problem": "The organic vein network and wrinkled, matte, fibrous relief read as leaf or cabbage tissue. It lacks the glossy, translucent, flat cracked character expected of lake ice.",
+     "severity": "major"
+    },
+    {
+     "part": "Ground plane, right edge behind sphere",
+     "problem": "There are small dark smudge artefacts near the sphere's contact area on the plane.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material does not convincingly read as frozen lake ice: it looks like veined, wrinkled leaf tissue with pasted-on blue patches. It also has a clearly visible vertical seam on the sphere and pinching at the pole. Rework it toward a glossier, smoother, cracked-ice look with seamless tiling before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "organic veiny tissue or stylized alien skin",
+   "problems": [
+    {
+     "part": "texture mapping",
+     "problem": "Harsh vertical seam visible across the center of the sphere",
+     "severity": "major"
+    },
+    {
+     "part": "surface displacement",
+     "problem": "Floating or sharply cut-off overlay patch layered unnaturally on sphere",
+     "severity": "major"
+    },
+    {
+     "part": "material appearance",
+     "problem": "Pattern reads more like cellular or organic membranes than frozen lake ice",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material suffers from visible mapping seams, awkward layered surface geometry, and an overly organic appearance that fails to represent frozen lake ice."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The model reads as a stylized, cracked frozen surface, but has major visible issues with texture seams and floating geometry.",
+   "problems": [
+    {
+     "part": "sphere (all views)",
+     "problem": "Very visible texture seam running vertically, breaking the illusion of a continuous ice surface.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (all views)",
+     "problem": "Large, raised, jagged patches appear to be floating or poorly integrated with the main surface, looking unnatural and inconsistent with the rest of the ice.",
+     "severity": "major"
+    },
+    {
+     "part": "material (all views)",
+     "problem": "Texture alignment is inconsistent, with abrupt changes in pattern and color at seams and patch boundaries.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model has significant issues with visible seams and poorly integrated raised patches, which disrupt the illusion of a frozen lake surface. The texture mapping needs to be fixed to remove the seam, and the raised patches should be better blended or removed for a more natural appearance. Address these issues before resubmitting."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "ba6baec01cf024e64fec250aca6ed227a5447e67b5e1c4f0cde7a72992101aa3",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
