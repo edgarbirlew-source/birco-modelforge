@@ -1,0 +1,34 @@
+{
+ "id": "20261129T223128Z-aa7f5a",
+ "created": "2026-11-29T22:31:28.775Z",
+ "state": "open",
+ "model": {
+  "source": "library",
+  "id": "exo_gt90",
+  "title": "Ford GT90 concept (1995) v3",
+  "sha256": "fe1a3fdaf93958eaf2aa4ed7da441d501327f19419a5b463057df973fde843d6",
+  "version": 0
+ },
+ "page": "Edit with instructions",
+ "view": "",
+ "part": "",
+ "note": "Headlights are crossing over the hood line",
+ "from": "edit",
+ "correctionId": "57c4d2db-ad14-404c-9ad6-0de915710fbe",
+ "images": [],
+ "github": null,
+ "history": [],
+ "builder": {
+  "correctionId": "57c4d2db-ad14-404c-9ad6-0de915710fbe",
+  "at": "2026-11-29T22:31:28.774Z",
+  "clauses": [
+   {
+    "text": "Headlights are crossing over the hood line",
+    "parts": [
+     "shut_lines"
+    ],
+    "reason": "The shut_lines and/or lamp_head must be reshaped so that the headlights do not cross over the hood shut line. Adjust the geometry so the shut line runs cleanly around or up to the headlights, matching the real Ford GT90 concept. This requires editing the shut_lines and possibly the lamp_head mesh."
+   }
+  ]
+ }
+}
