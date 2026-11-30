@@ -128,7 +128,10 @@ def sphere_plane(tile_m):
     for i in range(s):
         for j in range(2 * s):
             a = o + i * (2 * s + 1) + j; b = a + 2 * s + 1
-            I += [a, a + 1, b, a + 1, b + 1, b]
+            if i > 0:  # skip the zero-area triangles at the poles (AI review: 1.6% degenerate)
+                I += [a, a + 1, b]
+            if i < s - 1:
+                I += [a + 1, b + 1, b]
     return np.array(P, np.float32), np.array(N, np.float32), np.array(UV, np.float32), np.array(I, np.uint32)
 
 

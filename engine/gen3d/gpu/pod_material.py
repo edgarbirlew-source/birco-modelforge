@@ -16,12 +16,50 @@ NEG = ('perspective, vanishing point, shadow, cast shadow, vignette, lighting gr
        'object, furniture, person, text, watermark, logo, border, frame, seam, blurry, lowres')
 
 
+# Class hints and pattern guards (2026-11-30 AI review, 0/3 votes: brushed stainless came out like wicker, snow and gravel
+# like cobblestone). The words lead the prompt, the leading "make" is dropped, and patterns the words do not ask for go
+# in the negative prompt.
+HINTS = {
+    'metal': 'one continuous solid metal surface, no pattern',
+    'glass': 'one continuous pane, smooth surface, no pattern',
+    'plastic': 'one continuous smooth molded surface, no pattern',
+    'organic': 'natural irregular surface, random organic distribution, no grid, no repeating shapes',
+    'stone': 'natural stone surface, irregular natural variation',
+    'concrete': 'one continuous cast surface, irregular natural variation',
+}
+GROUND_WORDS = ('snow', 'gravel', 'sand', 'soil', 'mud', 'dirt', 'ice', 'water', 'grass', 'leaves', 'moss', 'asphalt')
+GUARDS = [  # (negative words, words in the request that allow them)
+    ('cobblestone, paving stones, bricks, tiles, grout lines, cells, polygon grid',
+     ('brick', 'tile', 'cobble', 'paver', 'paving', 'mosaic', 'flagstone', 'fieldstone')),
+    ('wicker, woven, weave, basket, rattan, braid, fabric, knit',
+     ('weave', 'woven', 'wicker', 'rattan', 'fabric', 'linen', 'carpet', 'basket', 'denim', 'canvas', 'cloth')),
+]
+
+
+def words_of(job):
+    w = (job.get('prompt') or job.get('name') or 'material').strip()
+    w = w[5:] if w.lower().startswith('make ') else w
+    return w.strip() or 'material'
+
+
 def prompt_for(job):
     m = job.get('material') or {}
-    words = job.get('prompt') or job.get('name') or 'material'
-    return ('seamless tileable texture of %s, %s, flat orthographic top-down photograph, evenly lit diffuse light, '
-            'no shadows, physically based albedo, real-world scale about %s m across, highly detailed, sharp'
-            % (words, m.get('class', 'material'), m.get('tile_m', 1)))
+    words = words_of(job)
+    cls = m.get('class', 'material')
+    lw = words.lower()
+    hint = 'loose natural ground surface, random irregular distribution, no grid, no repeating shapes' \
+        if any(g in lw for g in GROUND_WORDS) else HINTS.get(cls, '')
+    if cls == 'metal' and 'brushed' in lw:
+        hint += ', fine straight parallel brushed grain lines'
+    return ('%s, seamless tileable texture, %s%sflat orthographic top-down photograph, evenly lit diffuse light, '
+            'no shadows, albedo, real-world scale about %s m across, highly detailed'
+            % (words, cls + ' material, ' if cls not in lw else '', hint + ', ' if hint else '', m.get('tile_m', 1)))
+
+
+def negative_for(job):
+    lw = words_of(job).lower()
+    extra = [neg for neg, allow in GUARDS if not any(a in lw for a in allow)]
+    return ', '.join([NEG] + extra)
 
 
 def cuda_check(log):
@@ -56,8 +94,9 @@ def run(job, jd, OUT, status, log, sh, meta):
     p = prompt_for(job)
     status('drawing the base colour')
     g = torch.Generator('cuda').manual_seed(int(job.get('seed', 1234)))
-    img = pipe(prompt=p, negative_prompt=NEG, width=1024, height=1024, num_inference_steps=int(job.get('steps', 36)),
+    n_p = negative_for(job)
+    img = pipe(prompt=p, negative_prompt=n_p, width=1024, height=1024, num_inference_steps=int(job.get('steps', 36)),
                guidance_scale=float(job.get('guidance', 6.5)), generator=g).images[0]
     img.save(os.path.join(OUT, 'albedo.png'))
-    meta.update(device=torch.cuda.get_device_name(0), model=MODEL, licence='CreativeML Open RAIL++-M', prompt=p, negative=NEG,
+    meta.update(device=torch.cuda.get_device_name(0), model=MODEL, licence='CreativeML Open RAIL++-M', prompt=p, negative=n_p,
                 seamless='circular padding (UNet + VAE)', px=1024, gen_s=round(time.time() - t0, 1))
