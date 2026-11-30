@@ -3053,7 +3053,7 @@
     ]
    ],
    "kind": "scenery",
-   "category": "world",
+   "category": "trees",
    "date": "2026-11-27",
    "sha256": "c38951e41542f0cd4825589bb501eff28fa9f252d4310a9d1420ee493cc601d2"
   },
@@ -4128,6 +4128,18 @@
   {
    "id": "buildings",
    "label": "Buildings"
+  },
+  {
+   "id": "building-materials",
+   "label": "Building materials"
+  },
+  {
+   "id": "trees",
+   "label": "Trees"
+  },
+  {
+   "id": "street-furniture",
+   "label": "Street furniture"
   },
   {
    "id": "objects",

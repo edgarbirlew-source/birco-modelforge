@@ -55,7 +55,7 @@
           }
         }
       ],
-      "category": "world"
+      "category": "building-materials"
     },
     {
       "id": "world-cmu-4x8x16-solid",
@@ -111,7 +111,7 @@
           }
         }
       ],
-      "category": "world"
+      "category": "building-materials"
     },
     {
       "id": "ls-rock-granite-boulder",

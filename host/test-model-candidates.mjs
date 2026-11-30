@@ -126,10 +126,22 @@ test('signed-in candidate reviews persist on storage and bind to exact revisions
     }
     const registered = await request(route, { headers }).then(response => response.json());
     const batchKits = registered.kits.filter(kit => kit.id.startsWith('batch-01-'));
-    assert.equal(batchKits.length, 2);
+    assert.deepEqual(batchKits.map(({ category, memberIds }) => [category, memberIds.length]), [
+      ['world', 3], ['building-materials', 2], ['objects', 5],
+    ]);
+    assert.deepEqual(batchKits.find(kit => kit.category === 'building-materials').memberIds, [
+      'world-cmu-8x8x16-two-core', 'world-cmu-4x8x16-solid',
+    ]);
+    for (const kit of registered.kits.filter(kit => kit.id.startsWith('pdf-02-'))) {
+      assert.equal(kit.category, 'trees');
+      assert.equal(kit.collection, 'scn_trees');
+    }
+    for (const kit of registered.kits.filter(kit => kit.id.startsWith('pdf-03-city'))) {
+      assert.equal(kit.category, 'buildings');
+    }
+    assert.equal(registered.kits.find(kit => kit.id === 'pdf-03-street-01')?.category, 'street-furniture');
     const memberIds = new Set();
     for (const kit of batchKits) {
-      assert.equal(kit.memberIds.length, 5);
       assert.equal((await request(kit.glb)).status, 401);
       const response = await request(kit.glb, { headers });
       assert.equal(response.status, 200, kit.id + ': ' + stderr);
@@ -144,6 +156,7 @@ test('signed-in candidate reviews persist on storage and bind to exact revisions
         assert.equal(memberIds.has(member.assetId), false);
         memberIds.add(member.assetId);
         const original = items.find(item => item.id === member.assetId);
+        assert.equal(original.category, kit.category);
         assert.equal(member.revision, original.revision);
         assert.deepEqual(member.levels.map(({id,sourceSha256}) => [id,sourceSha256]), original.levels.map(({id,sha256}) => [id,sha256]));
         assert.equal(gltf.nodes[member.node].extras.modelForgeMember.assetId, original.id);
