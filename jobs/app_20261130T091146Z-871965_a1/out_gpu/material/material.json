@@ -1,0 +1,146 @@
+{
+ "name": "Overlapping Brown Hawk Feathers",
+ "class": "generic",
+ "tile_m": 0.2,
+ "resolution": "2k",
+ "source_px": 1024,
+ "normal_convention": "OpenGL (+Y)",
+ "color_space": {
+  "basecolor": "sRGB",
+  "other": "linear"
+ },
+ "flags": {
+  "opacity": false,
+  "transmission": false,
+  "emissive": false,
+  "subsurface": false
+ },
+ "maps": {
+  "mat_basecolor_1k.png": {
+   "map": "basecolor",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "2b1b83fde2157938d8b78a19cf27d25c6469401633364b2c59a06ad47a5d971f",
+   "bytes": 2027817
+  },
+  "mat_normal_1k.png": {
+   "map": "normal",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "ac61419dd5a3999a90e9681b1b5862624d62b724cdeffe616556aa6bde490fed",
+   "bytes": 1212716
+  },
+  "mat_roughness_1k.png": {
+   "map": "roughness",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "d08ea2bef7b9895008d560ccf7931f3878b92cf0f41258d80c478f1e56188371",
+   "bytes": 461641
+  },
+  "mat_metallic_1k.png": {
+   "map": "metallic",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+   "bytes": 1097
+  },
+  "mat_ao_1k.png": {
+   "map": "ao",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "ee16191efd7551ee369f33675645828c9738fe76fd5e97cbb1e7fce0407023ce",
+   "bytes": 406407
+  },
+  "mat_height_1k.png": {
+   "map": "height",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "cbb3faac91ebfdb3491a08c6e836bea25162504e9ee5ea4c311df12be093f15b",
+   "bytes": 1697691
+  },
+  "mat_basecolor_2k.png": {
+   "map": "basecolor",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e90a83c432287a66e08d00b4e4de0dcccae9ab485a7d470a6a8c47e9540f4c0f",
+   "bytes": 5965472
+  },
+  "mat_normal_2k.png": {
+   "map": "normal",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "16d430be7f3e522ade65fc0a69cc1a25788247cfa3fc44a18b2ed86376d7c583",
+   "bytes": 3511716
+  },
+  "mat_roughness_2k.png": {
+   "map": "roughness",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "f3a0921e9e6b48752972cbbc3724fa145b7e52f25a893e24fe551d3c4a123821",
+   "bytes": 1306806
+  },
+  "mat_metallic_2k.png": {
+   "map": "metallic",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e7e746011b4aa5eb384e36b062d5d0689172afe30d3a2e0a40cd35696ea12d0b",
+   "bytes": 4145
+  },
+  "mat_ao_2k.png": {
+   "map": "ao",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "494224bbd1fd98c5c5dff21df34762015ddf4edfead7cbca63d4fc9914e39b06",
+   "bytes": 1279773
+  },
+  "mat_height_2k.png": {
+   "map": "height",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "ba28451f6abaeb5ce2e23c7f61e85867519b1dd5c13c8474debe0001610ed8ff",
+   "bytes": 6319736
+  }
+ },
+ "height_range_m": 0.002,
+ "preview": "preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = 0.200 m)",
+ "derived_by": "engine/materials/derive_pbr.py (deterministic)",
+ "checks": [
+  {
+   "name": "Base colour tiles without a seam",
+   "pass": true,
+   "detail": "seam step 0.96x a normal pixel step (was 0.96x before)"
+  },
+  {
+   "name": "Normal map tiles without a seam",
+   "pass": true,
+   "detail": "1.09x"
+  },
+  {
+   "name": "Maps for every tier up to 2k",
+   "pass": true,
+   "detail": "1k, 2k"
+  },
+  {
+   "name": "Native resolution",
+   "pass": null,
+   "detail": "base colour generated at 1024 px; larger tiers are upsampled, not new detail"
+  },
+  {
+   "name": "Physical values",
+   "pass": null,
+   "detail": "roughness and metallic are generic class defaults shaped by the image, not measured"
+  }
+ ]
+}

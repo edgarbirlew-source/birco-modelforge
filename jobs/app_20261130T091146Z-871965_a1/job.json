@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T091146Z-871965_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make overlapping brown hawk feathers",
+ "name": "Overlapping Brown Hawk Feathers",
+ "material": {
+  "res": "2k",
+  "tile_m": 0.2,
+  "class": "generic"
+ },
+ "source": "ModelForge material build 20261130T091146Z-871965: owner's words \"make overlapping brown hawk feathers\"; 2k, one tile = 0.2 m, class generic.",
+ "app_build": {
+  "id": "20261130T091146Z-871965",
+  "name": "Overlapping Brown Hawk Feathers",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make overlapping brown hawk feathers",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 0.2,
+   "class": "generic"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Animal",
+  "photos": []
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "job": {
+  "id": "app_20261130T091312Z-0a9c1d_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_0.png",
+   "right": "photo_1.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261130T091312Z-0a9c1d: owner's instruction \"make a dental consultation room desk, rounded-end consultation table with a wall-facing treatment planning monitor on an arm, white solid surface top and oak veneer modesty panel with cable tray, real-world size about 1.6 m wide and 0.75 m tall, photorealistic clinic materials\". Owner-uploaded photos; built from the front, right views together.",
+  "app_build": {
+   "id": "20261130T091312Z-0a9c1d",
+   "name": "Dental Consultation Desk",
+   "kind": "object",
+   "purpose": "dental consultation room furniture, photorealistic clinic materials",
+   "instruction": "make a dental consultation room desk, rounded-end consultation table with a wall-facing treatment planning monitor on an arm, white solid surface top and oak veneer modesty panel with cable tray, real-world size about 1.6 m wide and 0.75 m tall, photorealistic clinic materials",
+   "size": {
+    "length_m": 1.6,
+    "basis": "owner said about 1.6 m wide and 0.75 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "right": 1
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Dental Consultation",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T091312Z-0a9c1d&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T091312Z-0a9c1d&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T091312Z-0a9c1d&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T091312Z-0a9c1d&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":21.2463893012}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":21.2463893012}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":21.2463893012,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "g8kabsuukyvaur",
+ "gpu": "NVIDIA L4",
+ "usd_per_hour": 0.69,
+ "job_uploaded_s": 22.2,
+ "device": "NVIDIA L4",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 154.2,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 216.8,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 551663,
+  "faces": 1103338,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 282.1,
+ "texture_from": "front view",
+ "pod_total_s": 906.6,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 973.6,
+ "cost_usd_estimate": 0.1866,
+ "finished_utc": "2026-11-30T09:51:34Z"
+}
