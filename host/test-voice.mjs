@@ -1,0 +1,83 @@
+// Voices (Edgar 2026-11-30): our own engine and ElevenLabs behind one adapter, per-character voice + speed, cloning from a
+// sample with a consent box, voice design, caps and the usage log. Fake providers only (no paid calls, no real keys).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+process.env.MF_SAY_DIR = await mkdtemp(join(tmpdir(), 'mf-voice-'));
+process.env.MF_VOICE_CLONES_PER_DAY = '3';
+const { handleSay, LIMITS } = await import('./say.mjs');
+
+function call(method, path, body, fetchImpl) {
+  const url = new URL('http://x' + path); let code = 0, out = null, headers = {};
+  const req = (async function* () { if (body) yield Buffer.from(JSON.stringify(body)); })(); req.method = method; req.headers = { 'content-type': 'application/json' };
+  const json = (r, c, o) => { code = c; out = o; }, send = (r, c, b, h) => { code = c; out = b; headers = h; };
+  return handleSay(req, {}, url, { json, send, ...(fetchImpl ? { fetchImpl } : {}) }).then(() => ({ code, out, headers }));
+}
+const G = p => call('GET', p), P = (p, b, f) => call('POST', p, b, f);
+const mp3 = () => new Response(Buffer.from('ID3fake'), { status: 200, headers: { 'Content-Type': 'audio/mpeg', 'X-MF-Gen-Seconds': '3.2', 'X-MF-Audio-Seconds': '3.0' } });
+const SAMPLE = Buffer.alloc(40 * 1024, 7).toString('base64');
+
+test('engines off: nothing is ready and the reason is plain', async () => {
+  delete process.env.ELEVENLABS_API_KEY; delete process.env.MF_VOICE_ENGINE_URL; delete process.env.MF_VOICE_ENGINE_KEY;
+  let r = await G('/api/say/status?model=cohen_talk_v1'); assert.equal(r.out.ready, false); assert.equal(r.out.voices.length, 0);
+  r = await P('/api/say', { text: 'Hi', voice: 'ours' }); assert.equal(r.code, 503); assert.match(r.out.error, /MF_VOICE_ENGINE_URL/);
+});
+
+test('ElevenLabs path: speed goes to voice_settings.speed (0.7-1.2), cached per speed, old cache names kept at 1×', async () => {
+  process.env.ELEVENLABS_API_KEY = 'el-test-key';
+  const seen = []; const f = async (u, o) => { seen.push({ u, o }); return mp3(); };
+  let r = await P('/api/say', { text: 'Speed test', model: 'cohen_talk_v1' }, f); assert.equal(r.code, 200); assert.equal(JSON.parse(seen[0].o.body).voice_settings.speed, undefined, '1× sends no speed (same request as before)');
+  r = await P('/api/say', { text: 'Speed test', model: 'cohen_talk_v1', speed: 1.5 }, f); assert.equal(r.code, 200); assert.equal(JSON.parse(seen[1].o.body).voice_settings.speed, 1.2, 'clamped to the documented range');
+  r = await P('/api/say', { text: 'Speed test', model: 'cohen_talk_v1', speed: 0.8 }, f); assert.equal(JSON.parse(seen[2].o.body).voice_settings.speed, 0.8);
+  r = await P('/api/say', { text: 'Speed test', model: 'cohen_talk_v1', speed: 0.8 }, f); assert.equal(seen.length, 3); assert.equal(r.headers['X-MF-Cached'], '1');
+  assert.ok(!JSON.stringify(r.headers).includes('el-test-key'));
+});
+
+test('our engine: clone needs the consent box, a real-length sample, and then speaks with speed and pitch', async () => {
+  process.env.MF_VOICE_ENGINE_URL = 'http://engine.internal:8080/'; process.env.MF_VOICE_ENGINE_KEY = 'eng-test-key';
+  const seen = []; const f = async (u, o) => { const b = JSON.parse(o.body); seen.push({ u, b, auth: o.headers.Authorization });
+    if (u.endsWith('/check')) return new Response(JSON.stringify(Buffer.from(b.ref_b64, 'base64').length > 50000 ? { ok: true, seconds: 12.5 } : { error: 'The voice sample is 2.0 seconds; it needs at least 6 seconds of speech.' }), { status: Buffer.from(b.ref_b64, 'base64').length > 50000 ? 200 : 400 });
+    return mp3(); };
+  let r = await G('/api/say/status'); assert.equal(r.out.engines.mf.ready, true); assert.ok(r.out.voices.some(v => v.key === 'ours')); assert.match(r.out.consent, /permission/);
+  r = await P('/api/voice/clone', { name: 'Test', audio_b64: SAMPLE, mime: 'audio/webm' }, f); assert.equal(r.code, 400); assert.match(r.out.error, /Tick the box/);
+  r = await P('/api/voice/clone', { name: 'Test', consent: true, audio_b64: 'AAAA', mime: 'audio/webm' }, f); assert.equal(r.code, 400); assert.match(r.out.error, /too short/);
+  r = await P('/api/voice/clone', { name: 'Test', consent: true, audio_b64: SAMPLE, mime: 'text/html' }, f); assert.equal(r.code, 400);
+  r = await P('/api/voice/clone', { name: 'Short', consent: true, audio_b64: SAMPLE, mime: 'audio/webm' }, f); assert.equal(r.code, 400); assert.match(r.out.error, /6 seconds/, 'the engine measures the length');
+  const big = Buffer.alloc(60 * 1024, 3).toString('base64');
+  r = await P('/api/voice/clone', { name: 'Kid voice', consent: true, audio_b64: big, mime: 'audio/webm;codecs=opus' }, f); assert.equal(r.code, 201); assert.equal(r.out.voice.engine, 'mf'); assert.equal(r.out.seconds, 12.5);
+  const key = r.out.voice.key; assert.match(key, /^v_[0-9a-f]{10}$/);
+  r = await P('/api/voice/assign', { model: 'cohen_talk_v1', voice: key, speed: 1.6, pitch: 2 }); assert.equal(r.code, 200); assert.equal(r.out.current.speed, 1.6); assert.equal(r.out.current.pitch, 2);
+  r = await G('/api/say/status?model=cohen_talk_v1'); assert.equal(r.out.current.voice, key); assert.equal(r.out.voice, 'Kid voice'); assert.equal(r.out.current.saved, true);
+  seen.length = 0; r = await P('/api/say', { text: 'Hello from our engine', model: 'cohen_talk_v1' }, f); assert.equal(r.code, 200);
+  assert.equal(seen[0].u, 'http://engine.internal:8080/tts'); assert.equal(seen[0].auth, 'Bearer eng-test-key'); assert.equal(seen[0].b.speed, 1.6); assert.equal(seen[0].b.pitch, 2); assert.equal(seen[0].b.ref_b64, big);
+  r = await G('/api/say/status?model=other_model'); assert.notEqual(r.out.current.voice, key, 'saved per model');
+  r = await P('/api/voice/assign', { model: 'cohen_talk_v1', voice: 'liam', speed: 1.9, pitch: 4 }); assert.equal(r.out.current.speed, 1.2); assert.equal(r.out.current.pitch, 0, 'ElevenLabs: no pitch, speed within its range');
+  r = await G('/api/voice/usage'); assert.ok(r.out.today.mfLines >= 1); assert.ok(r.out.today.mfUsd > 0); assert.equal(r.out.today.clones, 1);
+  r = await P('/api/voice/remove', { voice: key }); assert.equal(r.code, 200);
+  r = await G('/api/say/status'); assert.ok(!r.out.voices.some(v => v.key === key));
+  r = await P('/api/voice/remove', { voice: 'liam' }); assert.equal(r.code, 400, 'built-in voices stay');
+});
+
+test('ElevenLabs clone and design go through our server; the daily clone cap holds', async () => {
+  const seen = []; const f = async (u, o) => { seen.push({ u, o });
+    if (u.endsWith('/check')) return new Response(JSON.stringify({ ok: true, seconds: 9 }), { status: 200 });
+    if (u.includes('/v1/voices/add')) return new Response(JSON.stringify({ voice_id: 'elv123', requires_verification: false }), { status: 200 });
+    if (u.includes('/v1/text-to-voice/design')) return new Response(JSON.stringify({ text: 't', previews: [{ generated_voice_id: 'gen_1', audio_base_64: 'SUQz', media_type: 'audio/mpeg', duration_secs: 4 }] }), { status: 200 });
+    if (u.endsWith('/v1/text-to-voice')) return new Response(JSON.stringify({ voice_id: 'elv456' }), { status: 200 });
+    return mp3(); };
+  let r = await P('/api/voice/clone', { name: 'EL clone', consent: true, audio_b64: SAMPLE, mime: 'audio/mpeg', engine: 'el' }, f); assert.equal(r.code, 201);
+  const add = seen.find(x => x.u.includes('/v1/voices/add')); assert.ok(add.o.body instanceof FormData); assert.equal(add.o.body.get('name'), 'EL clone'); assert.equal(add.o.headers['xi-api-key'], 'el-test-key');
+  r = await P('/api/voice/design', { description: 'short' }, f); assert.equal(r.code, 400);
+  r = await P('/api/voice/design', { description: 'A cheerful ten year old American boy, bright and quick' }, f); assert.equal(r.code, 200); assert.equal(r.out.previews[0].generatedId, 'gen_1');
+  r = await P('/api/voice/design/save', { generatedId: 'gen_1', name: 'Designed', description: 'A cheerful ten year old' }, f); assert.equal(r.code, 201); assert.equal(r.out.voice.kind, 'design');
+  r = await P('/api/voice/clone', { name: 'Third', consent: true, audio_b64: SAMPLE, mime: 'audio/mpeg' }, f); assert.equal(r.code, 201);
+  r = await P('/api/voice/clone', { name: 'Fourth', consent: true, audio_b64: SAMPLE, mime: 'audio/mpeg' }, f); assert.equal(r.code, 429, `cap of ${LIMITS.clonesPerDay} a day`);
+  r = await P('/api/voice/clone', { name: 'x', consent: true, audio_b64: Buffer.alloc(7 * 1024 * 1024).toString('base64'), mime: 'audio/mpeg' }, f); assert.ok(r.code === 413);
+  const plan = async () => new Response(JSON.stringify({ tier: 'free', can_use_instant_voice_cloning: false, character_count: 10, character_limit: 10000, voice_slots_used: 0, voice_limit: 3 }), { status: 200 });
+  r = await call('GET', '/api/say/status?plan=1', null, plan); assert.equal(r.out.elPlan.tier, 'free'); assert.equal(r.out.elPlan.canClone, false);
+  r = await P('/api/voice/clone', { name: 'nope', consent: true, audio_b64: SAMPLE, mime: 'audio/mpeg', engine: 'el' }, async u => u.endsWith('/check') ? new Response('{"ok":true,"seconds":9}') : new Response(JSON.stringify({ detail: { status: 'can_not_use_instant_voice_cloning' } }), { status: 401 }));
+  assert.ok([402, 429].includes(r.code));
+});

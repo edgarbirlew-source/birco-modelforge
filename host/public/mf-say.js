@@ -1,20 +1,112 @@
-/* Say box (Edgar 2026-11-30): type a line, ElevenLabs speaks it (through the ModelForge server, /api/say) and his mouth
+/* Say box (Edgar 2026-11-30): type a line, our voice engine or ElevenLabs speaks it (always through the ModelForge server,
+   /api/say, with our keys: nobody needs an outside account). Voice picker, speed and pitch, saved per character; New voice
+   makes one from a recorded or uploaded sample (consent box) or, with ElevenLabs, from a description. His mouth
    moves with the sound: the loudness opens the jaw, bright sounds (s, ee) part and widen the lips, dark ones (oo, o)
    round them. His body plays the Talk move without its own mouth track while he speaks. */
-export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims } = {}) {
+export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, model = null } = {}) {
   if (!el || !root) return null;
   const faces = []; root.traverse(o => { if (o.morphTargetDictionary && 'jawOpen' in o.morphTargetDictionary) faces.push(o); });
   if (!faces.length) return null;
   const box = document.createElement('div'); box.className = 'say-box'; box.id = 'say-box';
-  box.innerHTML = `<b>Say</b> <span class="say-sub">type a line and he says it (ElevenLabs voice)</span>
+  box.innerHTML = `<b>Say</b> <span class="say-sub">type a line and he says it</span>
     <div class="say-row"><input id="say-text" maxlength="240" placeholder="Hi, I'm Cohen!" aria-label="What he says"><button type="button" id="say-go">🔊 Say</button></div>
+    <div class="say-voice" id="say-voice" hidden>
+      <label class="say-l">Voice <select id="say-pick" aria-label="Voice"></select></label>
+      <label class="say-l">Speed <span id="say-speed-v">1.00×</span><input type="range" id="say-speed" min="0.7" max="1.2" step="0.05" value="1" aria-label="Speed"></label>
+      <label class="say-l" id="say-pitch-l" hidden>Pitch <span id="say-pitch-v">0</span><input type="range" id="say-pitch" min="-6" max="6" step="0.5" value="0" aria-label="Pitch"></label>
+      <div class="say-row2"><button type="button" class="say-b" id="say-save">Use for this character</button><button type="button" class="say-b" id="say-rm" hidden>Remove voice</button></div>
+    </div>
+    <details class="say-new" id="say-new" hidden><summary>New voice</summary>
+      <div class="say-tabs"><button type="button" class="say-b on" data-tab="rec">Record or upload</button><button type="button" class="say-b" data-tab="desc" id="say-tab-desc" hidden>Describe it</button></div>
+      <div data-pane="rec" class="say-pane">
+        <div class="say-sub">Read anything out loud for 10 to 30 seconds, in a quiet room. Only you or someone who said yes.</div>
+        <div class="say-row2"><button type="button" class="say-b" id="say-rec">● Record</button><label class="say-b say-file">Upload a file<input type="file" id="say-file" accept="audio/*" hidden></label><span id="say-len" class="say-sub"></span></div>
+        <audio id="say-sample" controls hidden></audio>
+        <input id="say-name" maxlength="40" placeholder="Voice name (e.g. Cohen 2)" aria-label="Voice name">
+        <div class="say-row2" id="say-eng-row"><label><input type="radio" name="say-eng" value="mf" checked> Our engine</label><label id="say-eng-el" hidden><input type="radio" name="say-eng" value="el"> ElevenLabs</label></div>
+        <label class="say-consent"><input type="checkbox" id="say-ok"> <span id="say-consent-t"></span></label>
+        <button type="button" class="say-go2" id="say-make">Make this voice</button>
+      </div>
+      <div data-pane="desc" class="say-pane" hidden>
+        <textarea id="say-desc" maxlength="1000" rows="3" placeholder="A cheerful 10-year-old American boy, quick and bright, a little cheeky" aria-label="Describe the voice"></textarea>
+        <button type="button" class="say-go2" id="say-design">Make 3 samples</button>
+        <div id="say-previews" class="say-previews"></div>
+      </div>
+    </details>
     <div class="say-msg" id="say-msg" role="status"></div>`;
   el.prepend(box);
   const $ = s => box.querySelector(s), msg = t => { $('#say-msg').textContent = t; };
-  fetch('/api/say/status', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(j => {
-    if (!j) return; $('#say-text').maxLength = j.maxChars || 240;
-    msg(j.ready ? `Voice: ${j.voice}. Up to ${j.maxChars} characters; lines he said before play straight away.` : 'The voice is not switched on yet (the ElevenLabs key is not set on the server).');
-  }).catch(() => { });
+  let st = null, cur = { voice: null, speed: 1, pitch: 0 };
+  const vOf = k => st?.voices.find(v => v.key === k), engOf = k => st?.engines[vOf(k)?.engine] || { speed: [0.7, 1.2], pitch: false };
+  function fill() {
+    const pick = $('#say-pick'), groups = { mf: 'ModelForge (ours, no outside account)', el: 'ElevenLabs' }; pick.innerHTML = '';
+    for (const g of ['mf', 'el']) { const vs = st.voices.filter(v => v.engine === g); if (!vs.length) continue; const og = document.createElement('optgroup'); og.label = groups[g];
+      for (const v of vs) { const o = document.createElement('option'); o.value = v.key; o.textContent = v.label + (v.custom ? (v.kind === 'design' ? ' (described)' : ' (made here)') : ''); og.append(o); } pick.append(og); }
+    pick.value = cur.voice; sliders();
+  }
+  function sliders() {
+    const e = engOf(cur.voice), sp = $('#say-speed'); sp.min = e.speed[0]; sp.max = e.speed[1]; cur.speed = Math.min(e.speed[1], Math.max(e.speed[0], cur.speed)); sp.value = cur.speed; $('#say-speed-v').textContent = (+cur.speed).toFixed(2) + '×';
+    $('#say-pitch-l').hidden = !e.pitch; if (!e.pitch) cur.pitch = 0; $('#say-pitch').value = cur.pitch; $('#say-pitch-v').textContent = (cur.pitch > 0 ? '+' : '') + cur.pitch;
+    $('#say-rm').hidden = !vOf(cur.voice)?.custom;
+  }
+  const post = async (u, b) => { const r = await fetch(u, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify(b) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'That did not work.'); return j; };
+  async function refresh(plan) {
+    const r = await fetch('/api/say/status?' + new URLSearchParams({ ...(model ? { model } : {}), ...(plan ? { plan: '1' } : {}) }), { credentials: 'same-origin' }); if (!r.ok) return null;
+    st = await r.json(); $('#say-text').maxLength = st.maxChars || 240; if (!cur.voice || !vOf(cur.voice)) cur = { ...st.current };
+    $('#say-voice').hidden = !st.ready; $('#say-new').hidden = !(st.engines.mf.ready || st.engines.el.ready);
+    $('#say-tab-desc').hidden = !st.engines.el.ready; $('#say-eng-el').hidden = !st.engines.el.ready || (st.elPlan?.known && !st.elPlan.canClone);
+    if (!st.engines.mf.ready) { const r2 = box.querySelector('input[name=say-eng][value=el]'); if (r2) r2.checked = true; box.querySelector('input[name=say-eng][value=mf]').closest('label').hidden = true; }
+    $('#say-consent-t').textContent = st.consent; fill(); return st;
+  }
+  refresh().then(j => { if (!j) return; msg(j.ready ? `Voice: ${j.voice}. Up to ${j.maxChars} characters; lines he said before play straight away.` : 'The voice is not switched on yet (no voice engine or ElevenLabs key on the server).'); }).catch(() => { });
+  $('#say-pick').onchange = e => { cur.voice = e.target.value; sliders(); msg(vOf(cur.voice).label + ' picked. Tap Say to hear it, then “Use for this character” to keep it.'); };
+  $('#say-speed').oninput = e => { cur.speed = +e.target.value; $('#say-speed-v').textContent = cur.speed.toFixed(2) + '×'; };
+  $('#say-pitch').oninput = e => { cur.pitch = +e.target.value; $('#say-pitch-v').textContent = (cur.pitch > 0 ? '+' : '') + cur.pitch; };
+  $('#say-save').onclick = async () => { if (!model) return msg('Open a saved character first.'); try { const j = await post('/api/voice/assign', { model, ...cur }); cur = { ...j.current }; msg(`Saved: ${j.voice} at ${(+cur.speed).toFixed(2)}× is this character’s voice.`); } catch (e) { msg(e.message); } };
+  $('#say-rm').onclick = async () => { const v = vOf(cur.voice); if (!v?.custom || !confirm(`Remove the voice “${v.label}”? Characters using it go back to the standard voice.`)) return; try { await post('/api/voice/remove', { voice: v.key }); cur = { voice: null }; await refresh(); msg('Voice removed.'); } catch (e) { msg(e.message); } };
+  $('#say-new').ontoggle = () => { if ($('#say-new').open && st?.engines.el.ready && !st.elPlan) refresh(true).catch(() => { }); };
+  box.querySelectorAll('.say-tabs .say-b').forEach(b => b.onclick = () => { box.querySelectorAll('.say-tabs .say-b').forEach(x => x.classList.toggle('on', x === b)); box.querySelectorAll('.say-pane').forEach(p => p.hidden = p.dataset.pane !== b.dataset.tab); });
+  /* the sample: recorded here (up to 30 s) or a file; its length is measured before it is sent */
+  let sample = null, rec = null;
+  async function useSample(blob) {
+    sample = null; $('#say-len').textContent = 'Checking…';
+    if (blob.size > (st?.limits.sampleMaxBytes || 6291456)) { $('#say-len').textContent = ''; return msg('That file is too big (6 MB at most).'); }
+    let secs = null; try { const c = new (window.AudioContext || window.webkitAudioContext)(); secs = (await c.decodeAudioData(await blob.arrayBuffer())).duration; c.close?.(); } catch (e) { }
+    const [lo, hi] = st?.limits.sampleSeconds || [6, 30];
+    if (secs !== null && secs < lo) { $('#say-len').textContent = secs.toFixed(1) + ' s'; return msg(`That is ${secs.toFixed(1)} seconds. Record at least ${lo} seconds (10 to 30 is best).`); }
+    sample = blob; $('#say-len').textContent = secs ? secs.toFixed(1) + ' s' + (secs > hi ? ` (first ${hi} s used)` : '') : 'ready';
+    const a = $('#say-sample'); a.src = URL.createObjectURL(blob); a.hidden = false; msg('Sample ready. Name it, tick the box and tap Make this voice.');
+  }
+  $('#say-file').onchange = e => { const f = e.target.files?.[0]; if (f) useSample(f); };
+  $('#say-rec').onclick = async () => {
+    if (rec) { rec.stop(); return; }
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return msg('This browser cannot record here. Upload a file instead.');
+    let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true } }); } catch (e) { return msg('The microphone is blocked. Allow it for this site, or upload a file.'); }
+    const chunks = [], t0 = Date.now(); rec = new MediaRecorder(stream); rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const tick = setInterval(() => { const s = (Date.now() - t0) / 1000; $('#say-len').textContent = s.toFixed(0) + ' s'; if (s >= 30) rec?.stop(); }, 250);
+    rec.onstop = () => { clearInterval(tick); stream.getTracks().forEach(t => t.stop()); $('#say-rec').textContent = '● Record'; const b = new Blob(chunks, { type: rec.mimeType || 'audio/webm' }); rec = null; useSample(b); };
+    rec.start(250); $('#say-rec').textContent = '■ Stop'; msg('Recording… read out loud, then tap Stop (it stops by itself at 30 s).');
+  };
+  $('#say-make').onclick = async () => {
+    if (!sample) return msg('Record or upload a sample first.'); if (!$('#say-ok').checked) return msg('Tick the box to confirm you have the right to use this voice.');
+    const name = $('#say-name').value.trim(); if (!name) return msg('Give the voice a name.');
+    const engine = box.querySelector('input[name=say-eng]:checked')?.value || 'mf';
+    const b64 = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = no; r.readAsDataURL(sample); });
+    $('#say-make').disabled = true; msg('Making the voice… (our engine may take up to a minute the first time)');
+    try { const j = await post('/api/voice/clone', { name, consent: true, audio_b64: b64, mime: sample.type || 'audio/webm', engine }); await refresh(); cur = { voice: j.voice.key, speed: 1, pitch: 0 }; fill(); $('#say-new').open = false; msg(`“${j.voice.label}” is ready. Tap Say to hear it, then “Use for this character” to keep it.`); }
+    catch (e) { msg(e.message); } finally { $('#say-make').disabled = false; }
+  };
+  $('#say-design').onclick = async () => {
+    const description = $('#say-desc').value.trim(); if (description.length < 20) return msg('Describe the voice in at least 20 characters (age, accent, tone…).');
+    $('#say-design').disabled = true; msg('Making 3 samples… (about 20 seconds)'); const box2 = $('#say-previews'); box2.innerHTML = '';
+    try {
+      const j = await post('/api/voice/design', { description });
+      j.previews.forEach((p, i) => { const d = document.createElement('div'); d.className = 'say-prev'; d.innerHTML = `<b>Sample ${i + 1}</b><audio controls src="data:${p.mime};base64,${p.audio_b64}"></audio><button type="button" class="say-b">Keep this one</button>`;
+        d.querySelector('button').onclick = async () => { const name = prompt('Name this voice', 'Voice ' + (i + 1)); if (!name) return; try { const k = await post('/api/voice/design/save', { generatedId: p.generatedId, name, description }); await refresh(); cur = { voice: k.voice.key, speed: 1, pitch: 0 }; fill(); $('#say-new').open = false; msg(`“${k.voice.label}” is ready. Tap Say to hear it, then “Use for this character” to keep it.`); } catch (e) { msg(e.message); } };
+        box2.append(d); });
+      msg('Play the samples and keep the one you like.');
+    } catch (e) { msg(e.message); } finally { $('#say-design').disabled = false; }
+  };
   const set = (name, v) => { for (const o of faces) { const i = o.morphTargetDictionary[name]; if (i !== undefined) o.morphTargetInfluences[i] = v; } };
   let ctx = null, src = null, raf = 0, act = null;
   function stop() {
@@ -27,13 +119,13 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims } =
     if (src) return stop();
     const text = $('#say-text').value.trim(); if (!text) return msg('Type what he should say first.');
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); await ctx.resume().catch(() => { });
-    $('#say-go').disabled = true; msg('Making his voice…');
+    $('#say-go').disabled = true; msg(vOf(cur.voice)?.engine === 'mf' ? 'Making his voice on our engine… (the first line after a quiet spell takes longer)' : 'Making his voice…');
     let buf;
     try {
-      const r = await fetch('/api/say', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ text }) });
+      const r = await fetch('/api/say', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'X-MF': '1' }, body: JSON.stringify({ text, model, voice: cur.voice || undefined, speed: cur.speed, pitch: cur.pitch }) });
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'Could not make the voice.');
       const cached = r.headers.get('X-MF-Cached') === '1';
-      buf = await ctx.decodeAudioData(await r.arrayBuffer()); msg(cached ? 'Saying it (he has said this before, so it cost nothing).' : 'Saying it.');
+      buf = await ctx.decodeAudioData(await r.arrayBuffer()); box.dataset.dur = buf.duration.toFixed(3); box.dataset.cached = cached ? '1' : '0'; msg(cached ? 'Saying it (he has said this before, so it cost nothing).' : 'Saying it.');
     } catch (e) { msg(e.message); return; } finally { $('#say-go').disabled = false; }
     stopAnims?.();
     const talk = clips.find(c => /^talk$/i.test(c.name)), mixer = getMixer?.();
@@ -51,7 +143,7 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims } =
       const k = (a, b) => a + (b - a) * (b > a ? 0.55 : 0.3);
       jaw = k(jaw, tj); wide = k(wide, Math.max(0, tw)); round = k(round, Math.max(0, tr));
       set('jawOpen', jaw); set('lipsApart', Math.min(1, jaw * 0.8 + wide * 0.4)); set('smile', wide * 0.35); set('funnel', round * 0.6); set('pucker', round * 0.3);
-      box.dataset.level = rms.toFixed(3); box.dataset.jaw = jaw.toFixed(3);
+      box.dataset.level = rms.toFixed(3); box.dataset.dur = buf.duration.toFixed(3); box.dataset.jaw = jaw.toFixed(3);
       raf = requestAnimationFrame(tick);
     };
     src.onended = () => { if (src) stop(); };
