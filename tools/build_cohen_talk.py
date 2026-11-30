@@ -639,7 +639,7 @@ def _shorts(top=0.56, span=0.09, keep=0.010, frac=0.5):
     # the waist under the hoodie: its own piece, dark like the waistband
     cy = BPp[BIi].mean(1); waist = (cy[:, 1] > 0.80) & (cy[:, 1] < 1.12) & (np.abs(cy[:, 0] + 0.0047) < 0.15)
     bm = next(k for k, m in enumerate(J['materials']) if m.get('name') == 'shorts_band')
-    J['meshes'][prim_of('body__base_1')[0]['mesh']]['primitives'].append({'attributes': {k: v for k, v in bp['attributes'].items()}, 'indices': add(BIi[waist].reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963), 'material': bm})
+    J['meshes'][prim_of('body__base_1')[0]['mesh']]['primitives'].insert(1, {'attributes': {k: v for k, v in bp['attributes'].items()}, 'indices': add(BIi[waist].reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963), 'material': bm})
     bp['indices'] = add(BIi[~waist].reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963)
     print('shorts: hem brought in on', moved, 'points, largest move %.1f mm;' % (mx * 1000), 'waist under the hoodie dark:', int(waist.sum()), 'triangles')
 _shorts()
