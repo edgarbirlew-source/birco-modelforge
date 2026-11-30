@@ -151,9 +151,9 @@ def beanie():
     ph0 = edge_ph(th, ye) - 0.02
     v = np.linspace(0, 1, NV) ** 1.0
     TH = np.repeat(th[None], NV, 0); PH = ph0[None] + (np.pi / 2 - 0.0005 - ph0[None]) * v[:, None]
-    cuff = 0.24
-    off = 0.0055 + 0.0028 * (1 - 1 / (1 + np.exp(-(v - cuff) / 0.006)))[:, None] + 0.009 * np.clip((v[:, None] - 0.5) / 0.5, 0, 1) ** 2 * (0.7 - 0.3 * np.cos(TH) * np.cos(PH))   # double cuff, a soft slouch to the back
-    off = off + 0.0012 * np.exp(-((v[:, None] - cuff) / 0.012) ** 2)   # the fold line
+    cuff = 0.28
+    off = 0.0055 + 0.0050 * (1 - 1 / (1 + np.exp(-(v - cuff) / 0.006)))[:, None] + 0.009 * np.clip((v[:, None] - 0.5) / 0.5, 0, 1) ** 2 * (0.7 - 0.3 * np.cos(TH) * np.cos(PH))   # double cuff, a soft slouch to the back
+    off = off + 0.0016 * np.exp(-((v[:, None] - cuff) / 0.010) ** 2) - 0.0014 * np.exp(-((v[:, None] - cuff - 0.035) / 0.012) ** 2)   # the fold line, a rounded lip with a shadow above it (review: the cuff hardly read)
     off = off + 0.0065 * np.sin(np.pi * np.clip((v[:, None] - 0.22) / 0.78, 0, 1)) ** 1.3   # round the crown out (the skull is egg-shaped; knit hangs rounder)
     P = surf(TH, PH, off)
     # arc length along v for the texture rows
@@ -172,15 +172,15 @@ def beanie():
         m = g.mat(mn, (0.55, 0.08, 0.08), 0.95, t, n, 1.0)
         out.append(g.prim(PP.reshape(-1, 3), I, np.stack([U.reshape(-1), V.reshape(-1)], 1), m))
     # rolled under-edge: the cuff turns in 8 mm so no gap shows between beanie and head
-    PB = P[0]; inn = surf(th, ph0 + 0.02, 0.0015)
+    PB = P[0]; inn = surf(th, ph0 + 0.012, 0.0015)
     PR = np.stack([PB, PB * 0.5 + inn * 0.5 + (PB - c0) * 0.0, inn], 0)
     UR = np.stack([np.tile(np.linspace(0, nst / 8, NU), (3, 1)).reshape(-1), np.repeat([0, 0.1, 0.2], NU)], 1)
-    alb, nrm = knit_tex(rib=True); m = g.mat('beanie_rib_in', (0.42, 0.06, 0.06), 0.95, g.tex(png(alb)), g.tex(png(nrm)))
+    alb, nrm = knit_tex(rib=True); m = g.mat('beanie_rib_in', (0.55, 0.08, 0.08), 0.95, g.tex(png(alb)), g.tex(png(nrm)), 1.0, double=True)   # same red as the cuff (review: "a dark inner rim")
     out.append(g.prim(PR.reshape(-1, 3), grid_tris(NU, 3), UR, m))
     nt = sum(len(np.frombuffer(b'', np.uint8)) for _ in []) 
+    pr, _ = buzz_prim(g, (1.428, 1.408, 1.352)); out.append(pr)   # his short hair below the cuff
     tris['beanie'] = int(sum(g.J['accessors'][p['indices']]['count'] // 3 for p in out))
     g.write(os.path.join(OUT, 'hair__beanie.glb'), 'hair', 'beanie', 'Beanie', out, 'knit beanie fitted to the bald scalp, rib cuff')
-if __name__ == '__main__': beanie()
 # ===================== baseball cap =====================
 def cap():
     g = GLB(); NU, NV = 240, 56
@@ -264,14 +264,16 @@ def cap():
     tip = BPt[-1]; out_d = np.zeros_like(tip); out_d[:, [0, 2]] = (BPt[-1] - BPt[-2])[:, [0, 2]]; out_d /= np.maximum(np.linalg.norm(out_d, axis=1, keepdims=True), 1e-9)
     RP = np.stack([tip + upv * thick * np.sin(a) + out_d * thick * 0.9 * np.cos(a) for a in ang], 0)
     out.append(g.prim(RP.reshape(-1, 3), grid_tris(nb, k, wrap=False), np.zeros((k * nb, 2)), mb))
+    pr, _ = buzz_prim(g, (1.432, 1.412, 1.356)); out.append(pr)   # his short hair below the cap
     tris['cap'] = int(sum(g.J['accessors'][p['indices']]['count'] // 3 for p in out))
     g.write(os.path.join(OUT, 'hair__cap.glb'), 'hair', 'cap', 'Baseball cap', out, 'six-panel cap fitted to the bald scalp, curved bill')
-if __name__ == '__main__': cap()
 # ===================== buzz cut =====================
-def buzz():
+def buzz_prim(g, under=None):
     """a buzz cut grown from his own hair region on the bald scalp (so it follows his real hairline round and behind
-    the ears), tidied at the front, a 1.8 mm shell along the scalp normals with a soft, uneven edge"""
-    g = GLB(); gw, ng = R['g'], R['ng']
+    the ears), tidied at the front, a 1.8 mm shell along the scalp normals with a soft, uneven edge.
+    under=(front, side, back) edge heights of a hat: only the short hair that shows below it (review 2026-11-30: "a pale
+    patch shows at the rear side of the cap behind the ear, as if the scalp is poking through")"""
+    gw, ng = R['g'], R['ng']
     FF = gw[HI]; FF = FF[(FF[:, 0] != FF[:, 1]) & (FF[:, 1] != FF[:, 2]) & (FF[:, 0] != FF[:, 2])]
     x, y, z = G.T
     # a barber's hairline: soft temple recession, sideburns in front of the ears, round above the ears, tapered nape
@@ -310,12 +312,26 @@ def buzz():
     rgb = 0.40 + 0.60 * h; a = 0.30 + 0.70 * h   # darker strands and lighter gaps, the scalp showing between
     img = Image.fromarray((np.dstack([rgb, rgb, rgb, a]) * 255).astype(np.uint8), 'RGBA')
     t = g.tex(png(img)); tn = None
-    m = g.mat('buzz', (1, 1, 1), 0.8, t, None, 0.6, double=True, blend=True, unlit=True)
+    m = g.mat('buzz' if under is None else 'stubble_under', (1, 1, 1), 0.8, t, None, 0.6, double=True, blend=True, unlit=True)   # _under: painting the hat leaves his hair alone
     # winding: make faces point outward (along the scalp normal)
     fn = np.cross(P[F2[:, 1]] - P[F2[:, 0]], P[F2[:, 2]] - P[F2[:, 0]]); flip = (fn * (P[F2].mean(1) - c0)).sum(1) < 0
     F2[flip] = F2[flip][:, ::-1]
-    out = [g.prim(P, F2, UV, m, C)]
-    tris['buzz'] = int(len(F2))
+    if under is not None:
+        thv = np.arctan2(P[:, 0] - c0[0], P[:, 2] - c0[2]); okv = P[:, 1] < smooth_edge(thv, under) + 0.004
+        F2 = F2[okv[F2].all(1)]
+        # only a strip shows under a hat: a third of the triangles is plenty (keeps Cohen with a hat under 500,000)
+        import subprocess, tempfile, struct as _st
+        with tempfile.TemporaryDirectory() as td:
+            fi, fo = os.path.join(td, 'i'), os.path.join(td, 'o'); Pf = P.astype(np.float32); Cf = C.astype(np.float32)
+            pad = b'\0' * ((4 - len(Pf) % 4) % 4)
+            open(fi, 'wb').write(_st.pack('<IIff', len(Pf), F2.size, 0.33, 0.01) + Pf.tobytes() + np.zeros(len(Pf), np.uint8).tobytes() + pad + F2.astype(np.uint32).tobytes() + _st.pack('<I', 4) + Cf.tobytes())
+            subprocess.run(['node', os.path.join(os.path.dirname(__file__), 'simplify_locked.mjs'), fi, fo], check=True, capture_output=True)
+            F2 = np.frombuffer(open(fo, 'rb').read(), np.uint32).reshape(-1, 3).astype(np.int64)
+        used = np.unique(F2); rm = -np.ones(len(P), np.int64); rm[used] = np.arange(len(used)); F2 = rm[F2]; P, UV, C = P[used], UV[used], C[used]
+    return g.prim(P, F2, UV, m, C), int(len(F2))
+def buzz():
+    g = GLB(); pr, n = buzz_prim(g); out = [pr]
+    tris['buzz'] = n
     g.write(os.path.join(OUT, 'hair__buzz.glb'), 'hair', 'buzz', 'Buzz cut', out, 'buzz cut grown from his own hair region on the bald scalp, tidy front, soft edge')
-if __name__ == '__main__': buzz()
-if __name__ == '__main__': print(tris)
+if __name__ == '__main__':
+    beanie(); cap(); buzz(); print(tris)

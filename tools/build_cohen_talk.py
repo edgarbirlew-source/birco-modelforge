@@ -237,6 +237,12 @@ SKIN = HCOL[_cheek].mean(0)   # his face skin tone (the approved talking head, u
 _, _hdp = prim_of('hands__base')
 _hc = acc(J, B, _hdp['attributes']['COLOR_0']).astype(np.float32)
 _rgb = _hc[:, :3]; _m = _rgb.mean(0); _rgb = np.clip(_rgb * (SKIN * HAND_TONE / _m), 0, 1)
+# review 2026-11-30 (Claude: "one raised hand renders as a washed-out white blob"): the palms and finger sides were scanned
+# almost white; pull every colour much lighter than his hand's median back towards it (soft limit, the shading kept)
+_lu = _rgb @ np.array([0.2126, 0.7152, 0.0722]); _md = np.median(_lu); _cap = _md * 1.18
+_sc = np.where(_lu > _cap, (_cap + 0.35 * (_lu - _cap)) / np.maximum(_lu, 1e-6), 1.0); _rgb = _rgb * _sc[:, None]
+_rgb = 0.6 * _rgb + 0.4 * np.median(_rgb, 0)   # and less patchy
+print('hands: pale points toned down', int((_lu > _cap).sum()), 'of', len(_lu))
 _hc[:, :3] = _rgb; _hdp['attributes']['COLOR_0'] = add(_hc, 'VEC4' if _hc.shape[1] == 4 else 'VEC3', 5126, target=34962)
 _hm = J['materials'][_hdp['material']]; _hm['extensions'] = {'KHR_materials_unlit': {}}; J.setdefault('extensionsUsed', []); 'KHR_materials_unlit' in J['extensionsUsed'] or J['extensionsUsed'].append('KHR_materials_unlit')
 _hm['name'] = 'hand_skin_matched'; print('hands matched to face skin', np.round(SKIN, 3))
@@ -381,6 +387,24 @@ HAIR_KEEP = float(os.environ.get('HAIR_KEEP', '0.66'))
 _R = CHS.split(HPOS, HCOL, HIDX); _ref, _GCB, _Z = CHS.bald_colours(_R, HIDX)
 _g = _R['g']; _hairv = _R['hair'][_g]; _H = (_R['hair'] | _R['ringc'] | _Z)[_g]
 _PB = _R['GB'][_g].astype(np.float32); _CB = np.clip(_GCB[_g], 0, 1).astype(np.float32)
+# review 2026-11-30 ("the forehead and temples show blotchy, darker scan patches where the hair used to be", "a hard seam
+# where the scalp meets the face"): over the scalp and the skin round the old hairline (not the brows and eyes), lift colours
+# darker than his forehead skin towards it and blend them over ~1 cm, so the bald head is one even skin from face to crown
+from scipy.spatial import cKDTree as _KDs
+_lumf = lambda c: c @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+_ref3 = np.asarray(_ref[:3], np.float32); _dh = _KDs(_PB[_hairv]).query(_PB)[0] if _hairv.any() else np.full(len(_PB), 1.0)
+_reg = ((_dh < 0.035) | _hairv) & (_PB[:, 1] > 1.402) & ~((_PB[:, 2] > 0.03) & (_PB[:, 1] < 1.418) & (np.abs(_PB[:, 0] + 0.005) < 0.06))
+_w = np.where(_hairv, 1.0, np.clip(1.4 - _dh / 0.025, 0, 1)) * _reg
+_lc, _lr = _lumf(_CB), float(_lumf(_ref3[None])[0])
+_dark = np.clip((_lr * 0.97 - _lc) / (0.25 * _lr), 0, 1) * _w
+_CB = _CB + (_ref3[None] * (_lc / max(_lr, 1e-3)).clip(0.9, 1.1)[:, None] - _CB) * (0.85 * _dark)[:, None]
+_kt = _KDs(_PB); _iw = np.where(_w > 0.05)[0]
+for _ in range(3):
+    _nb = _kt.query_ball_point(_PB[_iw], 0.006); _CB2 = _CB.copy()
+    for _j, _ix in zip(_iw, _nb): _CB2[_j] = _CB[_ix].mean(0)
+    _CB = _CB + (_CB2 - _CB) * (0.7 * _w)[:, None]
+_CB = np.clip(_CB, 0, 1).astype(np.float32)
+print('bald scalp tone evened on', int((_w > 0.05).sum()), 'points,', int((_dark > 0.1).sum()), 'dark ones lifted')
 # thin the scalp under the hair (smooth skin needs far fewer triangles than hair); its edge with the face stays locked
 _dist = _R['dist'][_g]; _cand = (_hairv[HIDX].all(1)) & (_dist[HIDX].min(1) > 0.004)
 _lock = np.ones(len(HPOS), np.uint8); _lock[np.unique(HIDX[_cand])] = 0; _lock[np.unique(HIDX[~_cand])] = 1
@@ -436,6 +460,74 @@ J['nodes'].append({'name': 'hair__own', 'mesh': len(J['meshes']) - 1, 'skin': 0,
 HAIR_NODE = len(J['nodes']) - 1; HEAD_NODE = J['nodes'].index(_hnd)
 print('hair__own:', len(_hv), 'points', len(_ht), 'triangles, with the', len(_htg), 'face shapes')
 _lining('top__photo', ratio=float(os.environ.get('LINING_KEEP', '0.08')))
+# review 2026-11-30 (Claude: "in the unpainted close-ups the collar and shoulders carry beige and skin-coloured photo
+# blotches"): the hoodie shares the scan's texture atlas with his skin, and its UVs reach skin and hair patches and the black
+# padding between them. The hoodie gets its own copy (2048 px JPEG): black padding filled from the cloth around it, colour
+# taken out (it is a grey hoodie) and lightness that strays far from the cloth around it pulled back
+def _hoodie_texture(name='top__photo', S=2048):
+    from PIL import Image as _Im, ImageFilter as _IF; import io as _io
+    nd = next(x for x in J['nodes'][:len(F['nodes'])] if x.get('name') == name); prims = J['meshes'][nd['mesh']]['primitives']
+    m0 = J['materials'][prims[0]['material']]; ti = m0['pbrMetallicRoughness']['baseColorTexture']['index']
+    bv = F['bufferViews'][F['images'][F['textures'][ti]['source']]['bufferView']]
+    img = np.asarray(_Im.open(_io.BytesIO(bytes(Fb[bv.get('byteOffset', 0): bv.get('byteOffset', 0) + bv['byteLength']]))).convert('RGB').resize((S, S), _Im.LANCZOS), np.float32) / 255
+    lum = img @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    ok = (lum > 0.10).astype(np.float32)
+    from scipy.ndimage import gaussian_filter as _gf
+    def blur(a, r): return _gf(a.astype(np.float32), r)
+    fill = blur(lum * ok, 18) / np.maximum(blur(ok, 18), 1e-3)
+    L = np.where(ok > 0, lum, fill)
+    loc = blur(L, 10); dev = L - loc; L = loc + np.clip(dev, -0.10, 0.10) * 0.8 + 0.2 * np.clip(dev, -0.04, 0.04)   # keep the knit, lose the blotches
+    sel = (acc(J, B, prims[0]['attributes']['TEXCOORD_0']) * (S - 1)).astype(int).clip(0, S - 1)
+    tint = img[sel[:, 1], sel[:, 0]]; tint = tint[(tint.max(1) - tint.min(1)) < 0.06].mean(0); tint = tint / max(tint @ [0.2126, 0.7152, 0.0722], 1e-3)   # the cloth's own grey-blue
+    out = np.clip(L[..., None] * tint[None, None, :], 0, 1)
+    buf = _io.BytesIO(); _Im.fromarray((out * 255).astype(np.uint8)).save(buf, 'JPEG', quality=88)
+    J['images'].append({'bufferView': view(buf.getvalue()), 'mimeType': 'image/jpeg', 'name': 'hoodie_clean'})
+    J['textures'].append({'source': len(J['images']) - 1, **({'sampler': J['textures'][ti]['sampler']} if 'sampler' in J['textures'][ti] else {})})
+    m = copy.deepcopy(m0); m['name'] = 'hoodie_cloth'; m['pbrMetallicRoughness']['baseColorTexture'] = {'index': len(J['textures']) - 1}
+    J['materials'].append(m)
+    for q in prims: q['material'] = len(J['materials']) - 1
+    print('hoodie texture: own copy', S, 'px,', len(buf.getvalue()) // 1024, 'KB, tint', np.round(tint, 3).tolist())
+_hoodie_texture()
+# review 2026-11-30 ("a dark grey band stays between the hoodie hem and the shorts"): the shorts' waistband is its own
+# near-black material, shown lit, so it read grey against the photo shorts. Give it the shorts' own colour, unlit like them
+def _band():
+    from PIL import Image as _Im; import io as _io
+    bn = next(x for x in J['nodes'][:len(F['nodes'])] if x.get('name') == 'bottoms__photo'); q = J['meshes'][bn['mesh']]['primitives'][0]
+    ti = J['materials'][q['material']]['pbrMetallicRoughness']['baseColorTexture']['index']; bv = F['bufferViews'][F['images'][F['textures'][ti]['source']]['bufferView']]
+    img = np.asarray(_Im.open(_io.BytesIO(bytes(Fb[bv.get('byteOffset', 0): bv.get('byteOffset', 0) + bv['byteLength']]))).convert('RGB').resize((512, 512)), np.float32) / 255
+    uv = (acc(J, B, q['attributes']['TEXCOORD_0']) * 511).astype(int).clip(0, 511); c = img[uv[:, 1], uv[:, 0]]
+    c = np.median(c[(c @ [0.2126, 0.7152, 0.0722]) > 0.02], 0); lin = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    for m in J['materials']:
+        if m.get('name') == 'shorts_band':
+            m['pbrMetallicRoughness']['baseColorFactor'] = [float(v) for v in lin] + [1.0]; m['extensions'] = {'KHR_materials_unlit': {}}
+    print('shorts waistband in the shorts colour', np.round(c, 3).tolist())
+_band()
+# review 2026-11-30 ("the shoes are ... visibly faceted, with banding on the sides", "the sock cuff tops are ragged and
+# jagged"): Taubin-smooth the shoe uppers, soles and socks (no shrinking; the edges where the pieces meet stay put), and give
+# each sock top a clean, level edge
+def _smooth_shoes(iters=10, cap=0.003):
+    for q in [q for x in J['nodes'][:len(F['nodes'])] if x.get('name', '').startswith('shoes__photo') and x.get('mesh') is not None for q in J['meshes'][x['mesh']]['primitives']]:
+        mn = J['materials'][q['material']].get('name', '')
+        P = acc(J, B, q['attributes']['POSITION']).astype(np.float64); I = acc(J, B, q['indices']).reshape(-1, 3).astype(np.int64)
+        g, ng, e = welded(P, I); G = np.zeros((ng, 3)); cnt = np.bincount(g, minlength=ng).astype(float); np.add.at(G, g, P); G /= cnt[:, None]; G0 = G.copy()
+        W = g[I]; ed = np.concatenate([W[:, [0, 1]], W[:, [1, 2]], W[:, [2, 0]]]); ed = ed[ed[:, 0] != ed[:, 1]]
+        k2, c2 = np.unique(np.sort(ed, 1), axis=0, return_counts=True); edge = np.zeros(ng, bool); edge[k2[c2 == 1].ravel()] = True
+        tops = 0
+        if 'sock' in mn:
+            Wv = W[(W[:, 0] != W[:, 1]) & (W[:, 1] != W[:, 2]) & (W[:, 0] != W[:, 2])]
+            loops = sorted([L for L in ordered_loops(Wv) if len(L) > 20], key=lambda L: -G[L, 1].mean())[:2]
+            for L in loops:
+                Q = G[L].copy(); ym = np.percentile(Q[:, 1], 30)
+                for _ in range(20): Q = 0.5 * Q + 0.25 * (np.roll(Q, 1, 0) + np.roll(Q, -1, 0))
+                Q[:, 1] = np.minimum(Q[:, 1], ym) * 0.8 + Q[:, 1] * 0.2   # trim the ragged tops down to one level
+                G[L] = Q; edge[L] = True; tops += 1
+        for _ in range(iters):
+            for lam in (0.5, -0.53):
+                M = nb_mean(G, e, ng); G[~edge] += lam * (M[~edge] - G[~edge])
+        G = G0 + np.clip(G - G0, -cap, cap)
+        q['attributes']['POSITION'] = add(G[g].astype(np.float32), 'VEC3', 5126, minmax=True, target=34962)
+        print('shoes:', mn, 'smoothed, largest move %.1f mm' % (np.abs(G - G0).max() * 1000), ('sock tops levelled: %d' % tops) if tops else '')
+_smooth_shoes()
 # --- moves: A's eight clips, and a Flip ---
 for an in A['animations']:
     sm = []; ch = []
@@ -488,6 +580,59 @@ make_clip('flip', [0, .25, .42, .58, .78, .98, 1.15, 1.35],
 make_clip('jump', [0, .28, .45, .62, .8, .98, 1.2],
           {'y': [0, -.13, .02, .3, .12, -.1, 0], 'thigh': [0, -65, -5, -25, -15, -55, 0], 'shin': [0, 95, 5, 40, 20, 80, 0],
            'arm': [0, 35, -150, -120, -60, 25, 0], 'spine': [0, 20, -6, 0, 0, 18, 0], 'foot': [0, -15, 35, 10, 5, -10, 0]})
+# Cheer (review 2026-11-30, Claude: "the raised hand passes into or right against the side of the head"): the clip came from
+# another body with a narrower head. Each frame, if a hand comes within 21 cm of the middle of his head, the whole arm is
+# turned away from the head about the shoulder (in the world, then put back into the arm's own frame); the elbow keeps its bend
+def _fix_cheer(clip='cheer', min_d=0.21):
+    an = next(a for a in J['animations'] if a['name'] == clip)
+    par_ = {}
+    for i, nd in enumerate(J['nodes']):
+        for c in nd.get('children', []): par_[c] = i
+    nid = {J['nodes'][i]['name']: i for i in range(len(J['nodes']))}
+    ch = {(c['target']['node'], c['target']['path']): an['samplers'][c['sampler']] for c in an['channels']}
+    def samp(sp, t):
+        T = acc(J, B, sp['input']).reshape(-1); V = acc(J, B, sp['output']); V = V.reshape(len(T), -1)
+        k = np.searchsorted(T, t); k = min(max(k, 1), len(T) - 1); u = np.clip((t - T[k - 1]) / max(T[k] - T[k - 1], 1e-6), 0, 1)
+        a_, b_ = V[k - 1].astype(float), V[k].astype(float)
+        if len(a_) == 4 and np.dot(a_, b_) < 0: b_ = -b_
+        v = a_ + (b_ - a_) * u; return v / np.linalg.norm(v) if len(v) == 4 else v
+    def qm(q):
+        x, y, z, w = q; return np.array([[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], [2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]])
+    def mq(M):
+        w = math.sqrt(max(1e-12, 1 + M[0, 0] + M[1, 1] + M[2, 2])) / 2
+        return np.array([(M[2, 1] - M[1, 2]) / (4 * w), (M[0, 2] - M[2, 0]) / (4 * w), (M[1, 0] - M[0, 1]) / (4 * w), w])
+    def trs(i, t, over=None):
+        nd = J['nodes'][i]
+        T_ = samp(ch[(i, 'translation')], t) if (i, 'translation') in ch else np.array(nd.get('translation', [0, 0, 0]), float)
+        q = over if over is not None else (samp(ch[(i, 'rotation')], t) if (i, 'rotation') in ch else np.array(nd.get('rotation', [0, 0, 0, 1]), float))
+        S_ = samp(ch[(i, 'scale')], t) if (i, 'scale') in ch else np.array(nd.get('scale', [1, 1, 1]), float)
+        M = np.eye(4); M[:3, :3] = qm(q) * S_; M[:3, 3] = T_; return M
+    def W(i, t, over={}):
+        M = trs(i, t, over.get(i)); return W(par_[i], t, over) @ M if i in par_ else M
+    moved = 0
+    for side in ('L', 'R'):
+        ua = nid['upperarm.' + side]; sp = ch.get((ua, 'rotation'))
+        if sp is None: continue
+        Ts = acc(J, B, sp['input']).reshape(-1); Q = acc(J, B, sp['output']).reshape(len(Ts), 4).astype(float).copy()
+        hd = nid['head']; hand = nid['hand.' + side]
+        for k, t in enumerate(Ts):
+            for _ in range(6):
+                over = {ua: Q[k]}
+                C = (W(hd, t) @ np.array([0, 0.10, 0.015, 1]))[:3]
+                H = (W(hand, t, over) @ np.array([0, 0.07, 0, 1]))[:3]
+                Sh = W(ua, t, over)[:3, 3]; d = np.linalg.norm(H - C)
+                if d >= min_d: break
+                a_ = H - Sh; b_ = C - Sh; ax = np.cross(b_, a_); n_ = np.linalg.norm(ax)
+                if n_ < 1e-6: break
+                ax /= n_; ang = min(0.25, (min_d - d) / max(np.linalg.norm(a_), 0.1) * 1.2)
+                D = qm(np.r_[ax * math.sin(ang / 2), math.cos(ang / 2)])   # turns the arm away from the head
+                Pw = W(par_[ua], t)[:3, :3]; Pw = Pw / np.linalg.norm(Pw, axis=0)
+                Lm = qm(Q[k]); Q[k] = mq(Pw.T @ D @ Pw @ Lm); Q[k] /= np.linalg.norm(Q[k]); moved += 1
+        for k in range(1, len(Q)):
+            if np.dot(Q[k - 1], Q[k]) < 0: Q[k] = -Q[k]
+        sp['output'] = add(Q.astype(np.float32), 'VEC4', 5126)
+    print('cheer: arm turned away from the head on', moved, 'steps')
+_fix_cheer()
 # Talk: the body's talk move also moves his mouth (the spoken-line face clip joined in); Idle blinks
 def join(dst, src):
     D = next(a for a in J['animations'] if a['name'] == dst); S = next(a for a in J['animations'] if a['name'] == src); k = len(D['samplers'])
