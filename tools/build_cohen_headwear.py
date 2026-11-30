@@ -287,21 +287,27 @@ def buzz():
     N = N * np.sign(((Pp - c0) * N).sum(1) + 1e-9)[:, None]   # outward
     from scipy.spatial import cKDTree
     d_edge = cKDTree(G[~reg]).query(Pp)[0]
-    jit = rng.normal(size=len(Pp)) * np.exp(-d_edge / 0.004)
-    fade = np.clip(d_edge / 0.011 + 0.3 * jit, 0, 1) ** 1.2
-    dens = 0.88 + 0.12 * np.sin(Pp[:, 0] * 90 + 1.3) * np.sin(Pp[:, 1] * 70) * np.sin(Pp[:, 2] * 80)
+    # review 2026-11-30 (Claude: "a hard, ruler-straight hairline ... flat painted skull cap"): a wider, uneven fade with
+    # single hairs thinning out at the edge, and the scalp showing through the stubble
+    wob = 0.0035 * (np.sin(Pp[:, 0] * 210 + 0.7) * np.sin(Pp[:, 2] * 170 + 1.9) + 0.6 * np.sin(Pp[:, 1] * 330 + Pp[:, 0] * 120))
+    jit = rng.normal(size=len(Pp)) * np.exp(-d_edge / 0.006)
+    fade = np.clip((d_edge + wob) / 0.020 + 0.45 * jit, 0, 1) ** 1.6
+    dens = 0.80 + 0.12 * np.sin(Pp[:, 0] * 90 + 1.3) * np.sin(Pp[:, 1] * 70) * np.sin(Pp[:, 2] * 80)
     P = Pp + N * (0.0012 + 0.0007 * np.clip(d_edge / 0.01, 0, 1))[:, None]
     Lg = np.array([0.2, 0.55, 0.8]); Lg /= np.linalg.norm(Lg)
     shade = np.clip(0.80 + 0.30 * (N @ Lg), 0.55, 1.15)   # the head is unlit (its light is in the photo colours): bake the same soft light
     HCs = R['GC'][R['hair']][:, :3]; lum = HCs @ [0.2126, 0.7152, 0.0722]
-    hc = HCs[(lum > np.percentile(lum, 60)) & (lum < np.percentile(lum, 85))].mean(0)   # his own hair colour, lit side
-    tone = hc * 0.70 * (0.94 + 0.12 * (dens - 0.88) / 0.12)[:, None]   # cut short it reads darker; a little uneven
+    hc = HCs[(lum > np.percentile(lum, 80)) & (lum < np.percentile(lum, 96))].mean(0)   # his own blond, the lit strands
+    tone = hc * np.array([0.86, 0.76, 0.56]) * (0.94 + 0.12 * (dens - 0.80) / 0.12)[:, None]   # his blond, a touch darker cut short; a little uneven
     C = np.concatenate([np.clip(tone * shade[:, None], 0, 1), (fade * dens)[:, None]], 1)
-    UV = np.stack([(P[:, 0] + 0.5 * P[:, 2]) / 0.03, (P[:, 1] - 0.3 * P[:, 2]) / 0.03], 1)
+    UV = np.stack([(P[:, 0] + 0.5 * P[:, 2]) / 0.035, (P[:, 1] - 0.3 * P[:, 2]) / 0.035], 1)   # one tile of strands per 3.5 cm
     S = 512; h = np.zeros((S, S)); n = 90000; px = rng.integers(0, S, n); py = rng.integers(0, S, n)
     h[py, px] = rng.uniform(0.5, 1, n); h = np.clip(blur(h, 2) * 4, 0, 1)
-    h = 0.75 * h + 0.25 * np.clip(0.5 + blur(rng.normal(size=(S, S)), 12) * 4, 0, 1)
-    rgb = 0.62 + 0.38 * h; a = 0.80 + 0.20 * h
+    # short strands lying back from the hairline: noise stretched along the growth direction (v), so the stubble has a grain
+    st = rng.normal(size=(S, S)); from scipy.ndimage import gaussian_filter as _gf
+    st = _gf(st, (22, 2.5), mode="wrap"); st = np.clip(0.5 + st / (3 * st.std()), 0, 1)
+    h = np.clip(0.25 * h + 0.75 * st, 0, 1)
+    rgb = 0.40 + 0.60 * h; a = 0.30 + 0.70 * h   # darker strands and lighter gaps, the scalp showing between
     img = Image.fromarray((np.dstack([rgb, rgb, rgb, a]) * 255).astype(np.uint8), 'RGBA')
     t = g.tex(png(img)); tn = None
     m = g.mat('buzz', (1, 1, 1), 0.8, t, None, 0.6, double=True, blend=True, unlit=True)

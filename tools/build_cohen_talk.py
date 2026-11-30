@@ -287,7 +287,7 @@ for _ in range(6): col[:, :3] = 0.5 * col[:, :3] + 0.25 * (np.roll(col[:, :3], 1
 print('neck ring colours replaced:', int(_far.sum()), 'of', len(col))
 for k, (dy, sc) in enumerate([(0, 1.0), (-0.015, 0.97), (-0.035, 0.93), (-0.06, 0.88), (-0.085, 0.85)]):
     r = q.copy(); r[:, [0, 2]] = c[[0, 2]] + (q[:, [0, 2]] - c[[0, 2]]) * sc; r[:, 1] += dy
-    RS.append(r); RC.append(col * (1 - 0.04 * k))
+    RS.append(r); RC.append(col * (1.0, 0.92, 0.62, 0.42, 0.32)[k])   # review 2026-11-30: deeper inside the collar and hood it is in shadow, not a pale patch
 NP = np.concatenate(RS).astype(np.float32); NC = np.concatenate(RC).astype(np.float32); NI = []
 for k in range(4):
     for a in range(n):
@@ -400,6 +400,17 @@ print('bald head:', int(_R['hair'].sum()), 'hair points onto the skull,', len(HI
 _ht = HIDX[_H[HIDX].any(1)]; _hv = np.unique(_ht); _rm = -np.ones(len(HPOS), np.int64); _rm[_hv] = np.arange(len(_hv))
 _c0 = _R['skull'][0]; _q = HPOS[_hv] - _c0; _q /= np.linalg.norm(_q, axis=1, keepdims=True)
 _HP = (HPOS[_hv] + _q * 0.0012).astype(np.float32)
+# review 2026-11-30 (Claude: "a pointed horn-like tuft sticks up and out at the back of the crown"): a scan spike. Points
+# that stand out of the hair around them (median over ~4 cm of directions) are pulled back to that surface
+from scipy.spatial import cKDTree as _KDh
+_r = np.linalg.norm(HPOS[_hv] - _c0, axis=1); _kh = _KDh(_q); _sub = np.random.default_rng(3).choice(len(_q), min(2500, len(_q)), replace=False)
+_ms = np.array([np.median(_r[ix]) for ix in _kh.query_ball_point(_q[_sub], 0.30)]); _w8, _n8 = _KDh(_q[_sub]).query(_q, 8)
+_w8 = 1 / np.maximum(_w8, 1e-4); _med = (_ms[_n8] * _w8).sum(1) / _w8.sum(1)
+_over = _r - _med; _lim = 0.007
+_tuft = _over > _lim
+_newr = np.where(_tuft, _med + _lim * np.tanh(_over / _lim) * 0.6 + 0.0, _r)
+_HP = (_c0 + _q * (_newr + 0.0012)[:, None]).astype(np.float32)
+print('hair tuft points pulled in:', int(_tuft.sum()), 'max stood out', round(float(_over.max()), 4))
 _jj = np.zeros((len(_hv), 4), np.int64); _jj[:, 0] = ji['head']; _ww = np.zeros((len(_hv), 4), np.float32); _ww[:, 0] = 1; _jq2, _wq2 = pack(_jj, _ww)
 _htg = []
 for t in _hpr['targets']:
