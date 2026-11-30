@@ -1,0 +1,114 @@
+{
+ "id": "job-20261130T024327Z-d139cc",
+ "title": "Dental Operatory Chair",
+ "at": "2026-11-30T16:35:09.643Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A recognisable modern dental operatory chair with a reclined seat, headrest with handle bar, two armrests, a pedestal base and a foot pedal, but it is rendered in one flat grey with scan-like surface noise instead of the requested clinic materials.",
+   "problems": [
+    {
+     "part": "Whole model materials",
+     "problem": "Everything is one uniform mid-grey. The requested seamless upholstery, white powder-coated base and brushed aluminium are missing, so the upholstery, frame and metal parts look the same.",
+     "severity": "major"
+    },
+    {
+     "part": "Seat underside / column between seat and base (three-quarter view)",
+     "problem": "A blotchy, speckled grey patch that looks like a noisy or unfinished texture, not a clean surface.",
+     "severity": "major"
+    },
+    {
+     "part": "Backrest spine, rear seat shell and base (front and rear views)",
+     "problem": "Scattered dark speckles and pitting across the surfaces, like scan noise or dirty texture baking.",
+     "severity": "minor"
+    },
+    {
+     "part": "Foot control pedal and cable (left of base plate, three-quarter and side views)",
+     "problem": "The pedal cable is thin, wobbly and lumpy and lies irregularly on the floor plate. The pedal itself is a crude flat disc and does not read as a proper foot control.",
+     "severity": "minor"
+    },
+    {
+     "part": "Base plate edges (side view)",
+     "problem": "Uneven, bumpy edges with small chips along the floor plate outline.",
+     "severity": "minor"
+    },
+    {
+     "part": "Headrest handle bar and armrest posts",
+     "problem": "Slightly lumpy, rough surfaces with small blemishes. The headrest handles are darker than the other parts for no clear reason.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The chair's shape and proportions read clearly as a modern dental chair, with headrest, armrests, base and foot pedal all present and attached. However, the requested photorealistic materials are entirely missing, and several surfaces show speckled, noisy texture and lumpy details. Assign proper upholstery, white powder-coat and brushed aluminium materials, and clean up the noisy surfaces and the pedal cable before library release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "dental operatory chair",
+   "problems": [
+    {
+     "part": "overall asset",
+     "problem": "Missing required textures and materials; rendered in flat grey clay.",
+     "severity": "major"
+    },
+    {
+     "part": "base and foot pedals",
+     "problem": "Melted, low-fidelity scan-like geometry with poorly defined edges.",
+     "severity": "major"
+    },
+    {
+     "part": "mechanical joints and headrest",
+     "problem": "Lacks crisp mechanical seams and articulation definition.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Model lacks finished materials and exhibits soft, scan-like topology artifacts around mechanical parts and the base."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a dental operatory chair with recognizable adjustable headrest, armrests, and foot pedal, but lacks photorealistic materials and has some surface issues.",
+   "problems": [
+    {
+     "part": "upholstery surfaces (seat, backrest, headrest)",
+     "problem": "Surfaces appear lumpy and faceted rather than smooth and seamless as described; lacks realistic material definition.",
+     "severity": "major"
+    },
+    {
+     "part": "base and foot pedal",
+     "problem": "Base and pedal lack the appearance of white powder-coated metal and brushed aluminium; materials are flat and undifferentiated.",
+     "severity": "major"
+    },
+    {
+     "part": "armrests",
+     "problem": "Armrests are blocky and lack detail, with visible seams and no clear material separation.",
+     "severity": "minor"
+    },
+    {
+     "part": "general material/texture",
+     "problem": "No visible texturing or material separation between upholstery, metal, and plastic components; overall look is monotone and not photorealistic.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model has the correct overall shape and features for a dental operatory chair, but the surfaces are too rough and the materials are not realistic or differentiated. For PDF 19 Architectural Specialty Interiors, the chair needs smoother, more refined forms and clear, photorealistic materials for upholstery, metal, and plastic. Address these issues before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "bf28c8996466c978ebcaca37db6c4cc7d6432e4aa68e318d6d5a23554769a600",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

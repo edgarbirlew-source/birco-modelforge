@@ -1,0 +1,134 @@
+{
+ "id": "job-20261130T032131Z-75d7a7",
+ "title": "Dental Cabinetry Console",
+ "at": "2026-11-30T16:37:01.376Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Reads clearly as a dental rear-wall console with glass-front uppers, drawer and door base cabinets, a countertop with an inset sink and gooseneck faucet, but the surfaces and small parts are too noisy and lumpy for a photorealistic library asset.",
+   "problems": [
+    {
+     "part": "Under the front edge of the upper cabinet (both side views)",
+     "problem": "A small rectangular block floats in mid-air below the upper cabinet's front lip with no visible connection to the cabinet or the backsplash.",
+     "severity": "major"
+    },
+    {
+     "part": "Cabinet side panels, upper and lower (both side views)",
+     "problem": "The grey laminate is covered in dense white speckle noise that looks like texture or bake artifacts rather than a clean clinic laminate.",
+     "severity": "major"
+    },
+    {
+     "part": "Countertop top surface and sink basin",
+     "problem": "Large irregular dark blotches are scattered across the white top and into the sink. They read as smeared texture rather than a clean solid surface, and the sink bowl is shallow and indistinct.",
+     "severity": "major"
+    },
+    {
+     "part": "Backsplash accessories under the upper cabinets (front and side views)",
+     "problem": "The light fixture, bone-shaped bracket, boxes and dispensers are melted and lumpy blobs with unclear form. The side views show bulging, mushy shapes against the rear panel.",
+     "severity": "major"
+    },
+    {
+     "part": "Faucet",
+     "problem": "The gooseneck has an uneven, lumpy profile with a blobby valve body and a pitted surface. It does not read as stainless.",
+     "severity": "minor"
+    },
+    {
+     "part": "Drawer and door pulls",
+     "problem": "The pulls are rendered in the same dull grey as the casework, with no stainless metallic finish, and their surfaces are slightly bumpy.",
+     "severity": "minor"
+    },
+    {
+     "part": "Upper cabinet door frames and glass",
+     "problem": "Frame edges are wobbly and grainy, and the glass panes are flat opaque grey with no transparency or reflection.",
+     "severity": "minor"
+    },
+    {
+     "part": "Toe kick and base underside (side views)",
+     "problem": "Irregular lumps protrude below the plinth, forming an uneven bottom edge.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall layout and proportions of the dental console are right and immediately recognisable. However, there is a floating block under the upper cabinet, heavy speckle noise on the cabinet sides, blotchy countertop and sink texturing, and the backsplash accessories are melted shapes. Clean the textures, remove or attach the stray piece, and rebuild the small hardware and faucet with proper stainless materials before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "AI-generated or scanned dental operatory cabinet unit",
+   "problems": [
+    {
+     "part": "under upper cabinet",
+     "problem": "A disconnected floating component is hovering in mid-air below the upper cabinet overhang (visible in both side profiles).",
+     "severity": "major"
+    },
+    {
+     "part": "backsplash",
+     "problem": "Melted, distorted geometry resembling crushed pipes and incomplete dispenser boxes merged improperly into the wall surface.",
+     "severity": "major"
+    },
+    {
+     "part": "faucet and sink",
+     "problem": "Blobby, distorted, and poorly defined geometry lacking clean mechanical edges expected for clinic fixtures.",
+     "severity": "major"
+    },
+    {
+     "part": "side panels and overall mesh",
+     "problem": "Heavy surface speckling/noise artifacts and melted, overly soft bevels typical of rough photogrammetry or generative mesh outputs.",
+     "severity": "minor"
+    },
+    {
+     "part": "upper cabinet doors",
+     "problem": "Window panes are rendered as solid flat grey surfaces without realistic glass shading or internal cabinet depth.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model suffers from characteristic AI generation/reconstruction defects including floating geometry, melted hardware on the backsplash, poorly defined plumbing fixtures, and noisy textures. It requires substantial cleanup and remodeling before it can be considered production-ready."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a modular dental cabinetry console with upper and lower cabinets, a solid-surface countertop, and an integrated sink, but the realism is hampered by surface and material issues.",
+   "problems": [
+    {
+     "part": "countertop and side panels",
+     "problem": "Heavy speckling and noise in the material/texture, making the surfaces look dirty or corroded rather than clean laminate or solid-surface material.",
+     "severity": "major"
+    },
+    {
+     "part": "cabinet doors and drawers",
+     "problem": "Handles and panel lines are indistinct and lack depth, making them appear flat and unrealistic.",
+     "severity": "minor"
+    },
+    {
+     "part": "hardware (sink, faucet, dispensers)",
+     "problem": "Details are blobby and lack crispness, especially around the faucet and wall-mounted accessories.",
+     "severity": "minor"
+    },
+    {
+     "part": "upper cabinet glass/panels",
+     "problem": "Glass or panel surfaces are opaque and do not read as glass or translucent material.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape and layout are correct for dental cabinetry, but the textures and materials need significant improvement. The speckling on all surfaces is especially distracting and makes the model look unclean, which is not suitable for a clinical environment. Sharpen the hardware and improve material definition for a more photorealistic result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "22c95628318936c302277037db41ed82760870dc67a7b2b80f88775554673851",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

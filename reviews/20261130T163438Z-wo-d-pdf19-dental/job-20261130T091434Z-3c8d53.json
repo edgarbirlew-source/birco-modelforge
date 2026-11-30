@@ -1,0 +1,104 @@
+{
+ "id": "job-20261130T091434Z-3c8d53",
+ "title": "Teal Clinic Armchair",
+ "at": "2026-11-30T16:38:48.963Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A compact teal vinyl lounge armchair with boxy arms on a tubular steel sled base; it matches the brief's shape and proportions well, but the steel finish reads as dirty and uneven rather than clean brushed steel.",
+   "problems": [
+    {
+     "part": "Steel sled base, front legs and bottom crossbar (front view)",
+     "problem": "Dark smudges and blotches near the top of both front legs and at the lower corners of the base read as rust or grime. That is wrong for clinic-clean brushed steel.",
+     "severity": "major"
+    },
+    {
+     "part": "Steel runners (side views)",
+     "problem": "The runners look flat matte white or painted rather than brushed metal. They also carry stray teal specks and small dark marks along the floor rail.",
+     "severity": "minor"
+    },
+    {
+     "part": "Seat cushion front edge",
+     "problem": "The seat cushion pokes slightly past the front faces of the armrests. In the side views it shows as a small lump sticking out beyond the arm panel.",
+     "severity": "minor"
+    },
+    {
+     "part": "Seat and arm seams (three-quarter view)",
+     "problem": "Thin light jagged lines and speckles run along the seat cushion edges and the inner arm joins, like texture seam artifacts.",
+     "severity": "minor"
+    },
+    {
+     "part": "Base-to-seat mount (side views)",
+     "problem": "The base touches the seat only through a short dark plate under the front half. The rear of the seat body appears to hover with nothing visibly holding it up.",
+     "severity": "minor"
+    },
+    {
+     "part": "Image set",
+     "problem": "The image labelled 'rear' is actually a second side view, so the back of the chair is never shown and cannot be checked.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The armchair's form, upholstery and sled-base layout fit the dental consultation brief, and the teal vinyl looks clean. The steel base has dark stain-like blotches and flat, speckled texturing, which spoils the photorealistic clinic look. Clean up the steel material and the seam artifacts, check the seat cushion overhang, and supply a true rear view before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "cantilever vinyl armchair",
+   "problems": [
+    {
+     "part": "metal sled base",
+     "problem": "blotchy texture artifacts and noisy shading on the tubular frame",
+     "severity": "major"
+    },
+    {
+     "part": "armrest interior",
+     "problem": "uneven, dark ambient occlusion shading smudges",
+     "severity": "minor"
+    },
+    {
+     "part": "vinyl upholstery",
+     "problem": "flat shader lacking realistic vinyl surface detail and gloss",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Proportions and primary geometry match the intended design, but noticeable texture noise on the metal base and blotchy baked shadows require refinement."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "This model clearly reads as a modern, upholstered clinic armchair with teal vinyl and a brushed steel sled base, matching the intended use for dental consultation room seating.",
+   "problems": [
+    {
+     "part": "steel sled base (all views)",
+     "problem": "Some subtle texture tiling or banding is visible on the steel, slightly reducing photorealism.",
+     "severity": "minor"
+    },
+    {
+     "part": "vinyl upholstery (front and side views)",
+     "problem": "Very faint seam lines or shading artifacts are visible at some edges, but these are minimal and do not break the overall realism.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This is a strong, photorealistic clinic armchair model with accurate materials and proportions. Minor texture and seam artifacts are present but do not detract from its suitability for visualization or asset library use. Ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "glb_sha256": "243d41fc2b3c4c97e9fb73e5670561699a465c52679b2f569759675767188102",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

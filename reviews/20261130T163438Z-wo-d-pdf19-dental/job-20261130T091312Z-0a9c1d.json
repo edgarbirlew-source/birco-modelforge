@@ -1,0 +1,129 @@
+{
+ "id": "job-20261130T091312Z-0a9c1d",
+ "title": "Dental Consultation Desk",
+ "at": "2026-11-30T16:38:12.025Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Reads clearly as a rounded-end consultation desk with an oak modesty panel, a white top and a monitor on an arm, but several surfaces have texturing defects that undercut the photorealistic clinic finish.",
+   "problems": [
+    {
+     "part": "Inner face of left pedestal (three-quarter view, under the desktop)",
+     "problem": "Smeared, projected texture garbage: dark, green and grey photographic patches instead of oak veneer.",
+     "severity": "major"
+    },
+    {
+     "part": "Rounded pedestal end panels (both narrow end views)",
+     "problem": "Heavy white and teal speckle noise and ghosted rectangular outlines, like baked-in drawer shapes, across the oak surface.",
+     "severity": "major"
+    },
+    {
+     "part": "Monitor arm and monitor edges (narrow end views)",
+     "problem": "Arm is covered in dark and brown speckles, and the monitor bezel edge shows red tinting and a lumpy, uneven profile.",
+     "severity": "major"
+    },
+    {
+     "part": "White solid-surface top edge",
+     "problem": "Edge band has a gritty, multicoloured speckle pattern instead of a clean white solid-surface finish.",
+     "severity": "minor"
+    },
+    {
+     "part": "Bottom of right pedestal and plinth bands (long-side view and end views)",
+     "problem": "Wavy distortion near the base of the right pedestal, and noisy grey plinth strips.",
+     "severity": "minor"
+    },
+    {
+     "part": "Cable tray on modesty panel",
+     "problem": "Shown only as a thin grey bar on the panel face; it does not read clearly as a cable tray.",
+     "severity": "minor"
+    },
+    {
+     "part": "View labels",
+     "problem": "The attached views do not match their labels: the 'front' and 'rear' images show the narrow ends, and 'side left' shows the long side.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape and layout fit the brief: rounded pedestals, a white top, an oak modesty panel and a monitor on an arm. The textures are not ready. There is a badly smeared projected texture inside the left pedestal, and speckle noise and ghost patterns cover the oak, the arm and the top edge. Retexture these surfaces cleanly, and make the cable tray read as a distinct part, before adding the model to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A dental consultation desk with an articulated monitor arm.",
+   "problems": [
+    {
+     "part": "monitor arm and mount",
+     "problem": "Lumpy, organic, pipe-like geometry with soft and melted-looking joints rather than clean, manufactured mechanical hardware.",
+     "severity": "major"
+    },
+    {
+     "part": "inner leg / knee well",
+     "problem": "Severe texture smearing, stretching, and distortion visible on the interior side of the left pedestal leg.",
+     "severity": "major"
+    },
+    {
+     "part": "side pedestals",
+     "problem": "Flat, muddy textures covered in noisy speckling with strange phantom rectangular embossed artifacts baked onto the side profiles.",
+     "severity": "major"
+    },
+    {
+     "part": "desktop",
+     "problem": "The perimeter edge displays rough, noisy scanning/generation artifacts rather than crisp, manufactured solid surface chamfers or fillets.",
+     "severity": "minor"
+    },
+    {
+     "part": "materials",
+     "problem": "Fails to meet photorealistic clinic standards; lacks realistic oak wood grain, clear surface finishes, and crisp PBR detailing.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model resembles an unrefined 3D scan or AI generation with melted hardware geometry, noisy and smeared textures, and a lack of clean, photorealistic materials."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as a modern desk with a monitor arm and screen, but the materials and finish do not convincingly match photorealistic clinic standards.",
+   "problems": [
+    {
+     "part": "desk top and modesty panel",
+     "problem": "Surface materials appear heavily speckled and noisy, lacking the clean, smooth look of real solid surface and oak veneer; this breaks photorealism.",
+     "severity": "major"
+    },
+    {
+     "part": "monitor arm and monitor",
+     "problem": "Both show significant speckling and uneven coloration, making them look dirty or corroded rather than clean and professional as expected in a clinic.",
+     "severity": "major"
+    },
+    {
+     "part": "desk edges and corners",
+     "problem": "Edge wear and texture artifacts are visible, which are unrealistic for a well-maintained clinic desk.",
+     "severity": "major"
+    },
+    {
+     "part": "modesty panel (front)",
+     "problem": "Texture stretching or mapping issues are visible, especially on the left side, disrupting the wood grain appearance.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape and proportions are correct for a dental consultation desk, and the monitor arm is well-placed. However, the materials and textures are not photorealistic: surfaces are noisy, speckled, and appear worn or dirty, which is unsuitable for a clinic setting. Please refine the materials to achieve a clean, realistic finish and fix the texture mapping issues."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "e8a82c6506d12ead0e86bcbd34b69d0af20e9d6890727747254fc2a28de117b5",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

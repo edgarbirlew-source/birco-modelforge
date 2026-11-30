@@ -1,0 +1,124 @@
+{
+ "id": "job-20261130T032117Z-0009db",
+ "title": "Dental Operatory Light",
+ "at": "2026-11-30T16:35:45.362Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as a ceiling-mounted dental operatory light with a mounting plate, drop post, yoke arm and handled lamp head, but it is a single untextured grey mesh with scan-like noise and lacks the requested white-and-clear-lens clinic materials.",
+   "problems": [
+    {
+     "part": "Whole model materials",
+     "problem": "Everything is one uniform matte grey shader. There is no glossy white housing, no clear or transparent lens, and no LED emitter material, so it does not meet the photorealistic clinic materials brief.",
+     "severity": "major"
+    },
+    {
+     "part": "Lamp head lens/reflector face",
+     "problem": "The lens area is opaque grey with flat shaded wedges, and no glass or lens surface is visible. The reflector interior shows blotchy, noisy shading and banding lines.",
+     "severity": "major"
+    },
+    {
+     "part": "Central knob/handle on lamp face",
+     "problem": "The surface is lumpy and speckled with scattered dark and light pixel noise (visible in the three-quarter and side views), like a rough scan or bad bake.",
+     "severity": "major"
+    },
+    {
+     "part": "Ceiling plate top face",
+     "problem": "A large black square region sits in the middle of the top face, with many black dots and holes scattered around it. It reads as missing or inverted geometry or unfilled holes rather than designed features.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ceiling plate rim and yoke arms",
+     "problem": "Random black specks, nicks and scratches are scattered across the rim, the post and the right yoke arm, giving a dirty, artifact-ridden surface.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lamp housing rim",
+     "problem": "Faint horizontal banding and streaks run across the outer housing surface (front view, side views), suggesting faceting or scan striping.",
+     "severity": "minor"
+    },
+    {
+     "part": "Arm articulation",
+     "problem": "The arm is a single rigid yoke attached directly to a short post. The articulated multi-segment arm in the brief is barely represented.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The silhouette and proportions read convincingly as a dental operatory light, and the parts connect properly with nothing floating. However, the asset has no white housing or clear lens materials, and it carries scan-like noise, specks and lumpy detail on the lamp face and mounting plate. It needs proper materials and surface cleanup before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "raw 3D scan of a dental operatory light fixture",
+   "problems": [
+    {
+     "part": "arm",
+     "problem": "missing articulated extension arm specified for ceiling mounting",
+     "severity": "major"
+    },
+    {
+     "part": "materials",
+     "problem": "uniform diffuse clay look lacking realistic clinic materials and transparent lens",
+     "severity": "major"
+    },
+    {
+     "part": "mounting plate",
+     "problem": "surface noise, irregular pitting, and black texture bake artifacts",
+     "severity": "minor"
+    },
+    {
+     "part": "light head",
+     "problem": "scan-like surface roughness and melted geometry on central components",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset resembles an unrefined 3D scan lacking proper materials, clear glass/lens separation, and the required articulated arm assembly."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as a ceiling-mounted dental operatory light with articulated arms and handles, but the surface and material quality are not photorealistic and there are visible scan or mesh artifacts.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "Numerous black specks and pitting visible, likely texture or scan artifacts, especially on the mounting plate, arms, and lamp housing.",
+     "severity": "major"
+    },
+    {
+     "part": "lamp housing and handles",
+     "problem": "Surface appears lumpy and uneven, with visible faceting and roughness, detracting from a clean, manufactured look.",
+     "severity": "major"
+    },
+    {
+     "part": "materials",
+     "problem": "Material is flat and lacks the gloss and reflectivity expected of a photorealistic white plastic/metal medical device; overall finish is dull and unrealistic.",
+     "severity": "major"
+    },
+    {
+     "part": "lens",
+     "problem": "Lens is opaque and lacks transparency or reflective qualities, which is not accurate for an examination light.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The overall shape and proportions are correct for a dental operatory light, but the model suffers from significant surface and material issues. The black specks, pitting, and lumpy surfaces must be fixed, and the materials need to be updated for a clean, photorealistic clinic appearance. The lens should be transparent or semi-transparent with appropriate reflectivity."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "4c76710663b8c4136b1132f97c4d0f096a671f609583021ab1132ce07be3f690",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

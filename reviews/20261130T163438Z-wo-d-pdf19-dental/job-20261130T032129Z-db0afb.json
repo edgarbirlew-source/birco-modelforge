@@ -1,0 +1,109 @@
+{
+ "id": "job-20261130T032129Z-db0afb",
+ "title": "Dental Operator Stools",
+ "at": "2026-11-30T16:36:21.863Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Two blue-upholstered dental stools on five-caster bases, one with a side arm and one with a foot ring, but the required features are split across the wrong stools and the chrome finish looks blotchy rather than photorealistic.",
+   "problems": [
+    {
+     "part": "Assistant stool (right stool, with foot ring)",
+     "problem": "There is no torso support arm. The brief says the assistant stool should have both the foot ring and the torso arm, but here the arm is on the other stool.",
+     "severity": "major"
+    },
+    {
+     "part": "Operator stool (left stool) torso arm",
+     "problem": "The arm pad is placed on the operator stool, which should not have one. In the front view it appears as a separate block beside the backrest post with no clear mount.",
+     "severity": "major"
+    },
+    {
+     "part": "Torso arm attachment",
+     "problem": "In both side views the arm pad ends short of the backrest post and has no visible bracket, so it reads as floating.",
+     "severity": "major"
+    },
+    {
+     "part": "Foot ring and base chrome",
+     "problem": "The metal surfaces have dark blue-black speckles and smears, most visible on the foot ring and the base legs in the three-quarter view. The metal reads as dirty matte white paint rather than clean chrome.",
+     "severity": "major"
+    },
+    {
+     "part": "Backrest posts",
+     "problem": "The posts are patchy, with a white band and blue lower section and blurred edges where the two colours meet.",
+     "severity": "minor"
+    },
+    {
+     "part": "Casters",
+     "problem": "The caster wheels and housings are lumpy, with smeared edges and dark streaks along the leg undersides.",
+     "severity": "minor"
+    },
+    {
+     "part": "Right stool height lever",
+     "problem": "No height-adjustment lever is visible on the assistant stool, while the operator stool has one.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shapes of the two stools are reasonable, but the torso support arm is on the operator stool instead of the assistant stool and appears to float without a mount. The chrome surfaces are speckled and blotchy, which is not acceptable for a photorealistic clinic asset. Move a properly attached arm to the foot-ring stool and clean up the metal texturing before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "dental operator and assistant stools",
+   "problems": [
+    {
+     "part": "torso support / armrest",
+     "problem": "disconnected and floating above the seat",
+     "severity": "major"
+    },
+    {
+     "part": "foot ring",
+     "problem": "floating with no visible spokes or connection to the central cylinder",
+     "severity": "major"
+    },
+    {
+     "part": "base and casters",
+     "problem": "warped geometry and blotchy texture artifacts",
+     "severity": "major"
+    },
+    {
+     "part": "backrest support",
+     "problem": "mismatched texture projection and jagged transition seams",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset exhibits severe reconstruction issues including floating parts, irregular caster geometry, and distorted metal textures."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "These look like dental operator and assistant stools with correct features: height-adjustable, five-caster bases, foot ring and torso support on the assistant stool, and realistic upholstery and chrome.",
+   "problems": [
+    {
+     "part": "assistant stool foot ring",
+     "problem": "Texture appears slightly dirty or scratched, which may be intentional for realism but is more noticeable than on other chrome parts.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Both stools are modeled accurately for their intended use, with all key features present and realistic materials. The only minor issue is the foot ring's texture, which looks a bit more worn than the rest, but this does not detract significantly from the overall quality. Ready for library inclusion."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "glb_sha256": "42570aad4cd237a7680ed3e5e8005e136de85f26b4a4d428d001cb7a524b1683",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
