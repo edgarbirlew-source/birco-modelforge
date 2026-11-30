@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, mkdtemp } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -86,6 +87,29 @@ test('say: ElevenLabs behind the server, short lines, cached, key never in the r
   r = await S({ text: 'Another line' }, async () => new Response(JSON.stringify({ detail: { status: 'invalid_api_key' } }), { status: 401 }));
   assert.equal(r.code, 502); assert.match(r.out.error, /did not accept the API key/); assert.ok(!JSON.stringify(r.out).includes('test-key'));
   delete process.env.ELEVENLABS_API_KEY;
+});
+
+test('touch-up never locks the camera: taps on the model only while a tool is on and the panel is open (Edgar 2026-11-30)', async () => {
+  const THREE = await import('./public/vendor/three/build/three.module.js');
+  globalThis.window ??= { addEventListener() { } };
+  const L = {}; const canvas = { addEventListener(k, f, o) { (L[k] ??= []).push([f, o]); }, getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }), style: { touchAction: 'none' }, setPointerCapture() { } };
+  let open = true; const el = { innerHTML: '', querySelector: () => ({ value: '' }), querySelectorAll: () => [], get hidden() { return !open; }, set hidden(v) { }, get offsetParent() { return open ? {} : null; }, getClientRects: () => (open ? [1] : []) };
+  const controls = { enabled: true };
+  const { createTouchup } = await import('./public/mf-touchup.js');
+  const tu = createTouchup({ THREE, el, camera: new THREE.PerspectiveCamera(), canvas, controls });
+  await tu.attach(new THREE.Group(), null);
+  const down = (id = 1) => { let used = false; const ev = { pointerId: id, clientX: 50, clientY: 50, preventDefault() { used = true; }, stopImmediatePropagation() { used = true; } }; for (const [f, o] of L.pointerdown) if (o?.capture) f(ev); return used; };
+  assert.equal(down(), false, 'no tool: the finger turns the camera');
+  tu.setTool('smooth'); assert.equal(controls.enabled, true, 'the camera is never switched off'); assert.equal(controls.enableRotate, false, 'only its one-finger turn pauses while a tool is on'); assert.equal(controls.mfToolBusy, true);
+  assert.equal(down(), true, 'tool on and panel open: the tap goes to the tool');
+  assert.equal(down(2), false, 'a second finger goes to the camera (turn, zoom, move)'); assert.equal(tu.tool, 'smooth', 'and the tool stays on for the next one-finger stroke');
+  open = false; assert.equal(down(), false, 'panel closed: the finger turns the camera again'); assert.equal(tu.tool, null, 'and the tool let go'); assert.equal(controls.enableRotate, true, 'one finger turns again');
+  open = true; tu.setTool('paint'); assert.equal(down(), true); tu.setTool('paint'); assert.equal(down(), false, 'tapping the tool again lets go');
+  assert.equal(canvas.style.touchAction, 'none', 'the viewer keeps its touch setting (no page scroll or zoom instead of the model)');
+  assert.equal(controls.enabled, true); assert.equal(controls.enableRotate, true); assert.equal(controls.mfToolBusy, false);
+  const c2 = { enabled: true, enableRotate: false }, tu2 = createTouchup({ THREE, el, camera: new THREE.PerspectiveCamera(), canvas, controls: c2 }); await tu2.attach(new THREE.Group(), null);
+  tu2.setTool('fill'); tu2.setTool('fill'); assert.equal(c2.enableRotate, false, 'a phone view (trackball, orbit turn off) keeps its setting');
+  const mob = readFileSync('public/mf-mobile.js', 'utf8'); assert.ok(mob.includes('ctl.mfToolBusy'), 'the phone one-finger turn also pauses only for a tool');
 });
 
 test('Cohen touch-ups in the asset: hands match his face, eye sockets closed, smooth neck, under the full-detail limit', async () => {
