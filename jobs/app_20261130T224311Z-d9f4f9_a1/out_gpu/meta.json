@@ -1,0 +1,99 @@
+{
+ "job": {
+  "id": "app_20261130T224311Z-d9f4f9_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_0.png",
+   "left": "photo_3.png",
+   "back": "photo_2.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261130T224311Z-d9f4f9: owner's instruction \"make a 14th-century medieval village stone well, round fieldstone well wall about 1 m high, two timber posts with a wooden windlass crank and rope, wooden bucket hanging over the opening, small shingled roof, realistic mossy stone, weathered wood and rope textures for PDF 15 Historical and Cultural > Medieval Market Town 1300s\". Owner-uploaded photos; built from the front, left, back views together.",
+  "app_build": {
+   "id": "20261130T224311Z-d9f4f9",
+   "name": "Medieval Stone Well",
+   "kind": "object",
+   "purpose": "Historical and Cultural > Medieval Market Town 1300s",
+   "instruction": "make a 14th-century medieval village stone well, round fieldstone well wall about 1 m high, two timber posts with a wooden windlass crank and rope, wooden bucket hanging over the opening, small shingled roof, realistic mossy stone, weathered wood and rope textures for PDF 15 Historical and Cultural > Medieval Market Town 1300s",
+   "size": {
+    "length_m": 2,
+    "basis": "typical village well, round wall about 1.5 m across with roof overhang about 2 m, wall about 1 m high per owner, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "left": 3,
+    "back": 2
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 15 Historical and Cultural/Medieval Market Town 1300s",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T224311Z-d9f4f9&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T224311Z-d9f4f9&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T224311Z-d9f4f9&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T224311Z-d9f4f9&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":15.9612988763}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":15.9612988763}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":15.9612988763,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "r5zflx5a2x3h14",
+ "gpu": "NVIDIA RTX A4500",
+ "usd_per_hour": 0.19,
+ "job_uploaded_s": 32.9,
+ "device": "NVIDIA RTX A4500",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 176.0,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 138.7,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 941776,
+  "faces": 1883592,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 320.0,
+ "texture_from": "front view",
+ "pod_total_s": 852.2,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 918.6,
+ "cost_usd_estimate": 0.0485,
+ "finished_utc": "2026-11-30T23:13:48Z"
+}
