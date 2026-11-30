@@ -143,33 +143,38 @@ def world(i): return qmul(world(par[i]), rest(i)) if i in par and par[i] in keep
 byname = {A['nodes'][i]['name']: i for i in jn}
 def local(name, D):   # a turn D about the model's own axes, applied at this bone in its rest frame
     i = byname[name]; W = world(i); return qmul(rest(i), qmul(qinv(W), qmul(D, W)))
-T = [0, .25, .42, .58, .78, .98, 1.15, 1.35]
-K = {'flip': [0, 0, -25, -130, -270, -345, -360, -360], 'y': [0, -.12, .28, .5, .45, .15, -.08, 0], 'thigh': [0, -70, -10, -110, -120, -60, -55, 0],
-     'shin': [0, 100, 10, 125, 130, 60, 70, 0], 'arm': [0, 40, -160, -70, -50, -100, -30, 0], 'spine': [0, 15, -10, 30, 35, 15, 10, 0], 'foot': [0, -20, 30, 20, 20, 0, -10, 0]}
-def at(k, t):
-    v = K[k]
-    for s in range(len(T) - 1):
-        if t <= T[s + 1]: u = (t - T[s]) / (T[s + 1] - T[s]); u = u * u * (3 - 2 * u); return v[s] + (v[s + 1] - v[s]) * u
-    return v[-1]
-fps = 30; ts = np.arange(0, int(T[-1] * fps) + 1) / fps; sm = []; ch = []
-inp = add(ts.astype(np.float32).reshape(-1, 1), 'SCALAR', 5126, minmax=True)
-for name in names:
-    Q = []
-    for t in ts:
-        if name == 'hips': q = local('hips', qx(at('flip', t)))
-        elif name.startswith('thigh'): q = local(name, qx(at('thigh', t)))
-        elif name.startswith('shin'): q = local(name, qx(at('shin', t)))
-        elif name.startswith('upperarm'): q = local(name, qx(at('arm', t)))
-        elif name in ('spine', 'chest'): q = local(name, qx(at('spine', t) / 2))
-        elif name.startswith('foot'): q = local(name, qx(at('foot', t)))
-        else: q = rest(byname[name])
-        if Q and np.dot(Q[-1], q) < 0: q = -q
-        Q.append(q / np.linalg.norm(q))
-    sm.append({'input': inp, 'output': add(np.array(Q, np.float32), 'VEC4', 5126), 'interpolation': 'LINEAR'}); ch.append({'sampler': len(sm) - 1, 'target': {'node': nm[byname[name]], 'path': 'rotation'}})
-h0 = np.array(A['nodes'][byname['hips']]['translation'], float)
-tr = np.array([h0 + [0, at('y', t), 0] for t in ts], np.float32)
-sm.append({'input': inp, 'output': add(tr, 'VEC3', 5126), 'interpolation': 'LINEAR'}); ch.append({'sampler': len(sm) - 1, 'target': {'node': hips, 'path': 'translation'}})
-J['animations'].append({'name': 'flip', 'samplers': sm, 'channels': ch})
+def make_clip(clip, T, K):   # keyframed move on the rig: K holds degrees per key time T (hips turn about X, y lift in metres)
+    def at(k, t):
+        v = K.get(k, [0] * len(T))
+        for s in range(len(T) - 1):
+            if t <= T[s + 1]: u = (t - T[s]) / (T[s + 1] - T[s]); u = u * u * (3 - 2 * u); return v[s] + (v[s + 1] - v[s]) * u
+        return v[-1]
+    fps = 30; ts = np.arange(0, int(T[-1] * fps) + 1) / fps; sm = []; ch = []
+    inp = add(ts.astype(np.float32).reshape(-1, 1), 'SCALAR', 5126, minmax=True)
+    for name in names:
+        Q = []
+        for t in ts:
+            if name == 'hips': q = local('hips', qx(at('flip', t)))
+            elif name.startswith('thigh'): q = local(name, qx(at('thigh', t)))
+            elif name.startswith('shin'): q = local(name, qx(at('shin', t)))
+            elif name.startswith('upperarm'): q = local(name, qx(at('arm', t)))
+            elif name in ('spine', 'chest'): q = local(name, qx(at('spine', t) / 2))
+            elif name.startswith('foot'): q = local(name, qx(at('foot', t)))
+            else: q = rest(byname[name])
+            if Q and np.dot(Q[-1], q) < 0: q = -q
+            Q.append(q / np.linalg.norm(q))
+        sm.append({'input': inp, 'output': add(np.array(Q, np.float32), 'VEC4', 5126), 'interpolation': 'LINEAR'}); ch.append({'sampler': len(sm) - 1, 'target': {'node': nm[byname[name]], 'path': 'rotation'}})
+    h0 = np.array(A['nodes'][byname['hips']]['translation'], float)
+    tr = np.array([h0 + [0, at('y', t), 0] for t in ts], np.float32)
+    sm.append({'input': inp, 'output': add(tr, 'VEC3', 5126), 'interpolation': 'LINEAR'}); ch.append({'sampler': len(sm) - 1, 'target': {'node': hips, 'path': 'translation'}})
+    J['animations'].append({'name': clip, 'samplers': sm, 'channels': ch})
+make_clip('flip', [0, .25, .42, .58, .78, .98, 1.15, 1.35],
+          {'flip': [0, 0, -25, -130, -270, -345, -360, -360], 'y': [0, -.12, .28, .5, .45, .15, -.08, 0], 'thigh': [0, -70, -10, -110, -120, -60, -55, 0],
+           'shin': [0, 100, 10, 125, 130, 60, 70, 0], 'arm': [0, 40, -160, -70, -50, -100, -30, 0], 'spine': [0, 15, -10, 30, 35, 15, 10, 0], 'foot': [0, -20, 30, 20, 20, 0, -10, 0]})
+# Jump (Edgar 2026-11-30: walking, jumping, running, sitting): crouch, spring up with the arms, land soft
+make_clip('jump', [0, .28, .45, .62, .8, .98, 1.2],
+          {'y': [0, -.13, .02, .3, .12, -.1, 0], 'thigh': [0, -65, -5, -25, -15, -55, 0], 'shin': [0, 95, 5, 40, 20, 80, 0],
+           'arm': [0, 35, -150, -120, -60, 25, 0], 'spine': [0, 20, -6, 0, 0, 18, 0], 'foot': [0, -15, 35, 10, 5, -10, 0]})
 # Talk: the body's talk move also moves his mouth (the spoken-line face clip joined in); Idle blinks
 def join(dst, src):
     D = next(a for a in J['animations'] if a['name'] == dst); S = next(a for a in J['animations'] if a['name'] == src); k = len(D['samplers'])
