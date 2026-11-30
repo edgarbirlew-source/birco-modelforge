@@ -202,12 +202,26 @@ def _tangent_frame(nrm):
     return t, b
 
 
+def _is_material_preview(model):
+    """Material masters are a 1 m sphere + 2 m plane (~8k verts). Library vehicles/props are much heavier."""
+    if len(model.pos) <= 20000:
+        return True
+    return any((m.get('transmission') or 0) > 0 or (m.get('extras') or {}).get('material_preview') for m in model.materials)
+
+
 def shade_maps(model, tri, nrm, uv, light, view):
     """Apply normal, roughness and transmission maps (if present) for the look renders.
 
     The previous look path was Lambert on mesh normals only, so leather showed no satin sheen or pore relief
     and frosted glass showed no translucency even when those maps were in the GLB.
+
+    Full map shading samples millions of points, so it is used on material previews only. Library vehicles
+    keep the cheap Lambert look so the publish gate stays around a minute when tools/perceptifx/ changes.
     """
+    L = light / (np.linalg.norm(light) + 1e-12)
+    if not _is_material_preview(model):
+        ndl = np.abs(nrm @ L)
+        return nrm, 0.38 + 0.62 * ndl, np.zeros(len(tri))
     n = nrm.copy()
     rough = np.full(len(tri), 0.7)
     metal = np.zeros(len(tri))
@@ -231,7 +245,6 @@ def shade_maps(model, tri, nrm, uv, light, view):
             nn = tt * nt[:, 0:1] + bb * nt[:, 1:2] + n[sel] * nt[:, 2:3]
             n[sel] = nn / (np.linalg.norm(nn, axis=1, keepdims=True) + 1e-12)
     n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
-    L = light / (np.linalg.norm(light) + 1e-12)
     V = view / (np.linalg.norm(view) + 1e-12)
     H = L + V; H /= np.linalg.norm(H) + 1e-12
     ndl = np.abs(n @ L)
