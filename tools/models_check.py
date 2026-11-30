@@ -88,6 +88,11 @@ def main():
             # Edgar 2026-11-27: full-detail viewer cars need far more polygons for their curves and cuts (game copies stay light)
             lim = 40 if m.get('use') == 'viewer' else 15
             if len(b) > lim * 1024 * 1024: fails.append(f"{m['id']}: over {lim} MB")
+        # a model may read meshes from a file already in the repo (cohen_talk_v1 reads the approved talking Cohen): it must be there, unchanged
+        for bf in [x for x in j.get('buffers', []) if x.get('uri') and not x['uri'].startswith('data:')]:
+            src = os.path.join(LIB, '..', bf.get('uri', '').lstrip('/'))
+            if not bf.get('uri', '').startswith('/') or not os.path.isfile(src): fails.append(f"{m['id']}: buffer {bf.get('uri')} missing"); continue
+            if hashlib.sha256(open(src, 'rb').read()).hexdigest() != (bf.get('extras') or {}).get('sha256'): fails.append(f"{m['id']}: {bf['uri']} changed since this model was built; rebuild it")
         print(('PASS ' if not [f for f in fails if f.startswith(m['id'] + ':')] else 'FAIL ') + m['id'], f'{len(b):,} bytes')
     # categories: every library model sits in a known category
     cats = {c['id'] for c in lib.get('categories', [])}
@@ -116,6 +121,7 @@ def main():
                 if L not in have and not any(it.get('layer') == L and it.get('default') for it in items):
                     fails.append(f"{m['id']}: layer {L} has no default closet item")
             for it in items:
+                if it.get('none'): continue   # e.g. bald: nothing worn, no file
                 ip = os.path.join(os.path.dirname(cp), it.get('file', ''))
                 if not os.path.isfile(ip): fails.append(f"{m['id']}: closet item {it.get('file')} missing"); continue
                 _, w = gltf(ip)
