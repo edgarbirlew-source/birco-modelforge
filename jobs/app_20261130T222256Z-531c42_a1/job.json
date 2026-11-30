@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T222256Z-531c42_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make asphalt shingle roofing",
+ "name": "Asphalt Shingle Roofing",
+ "material": {
+  "res": "2k",
+  "tile_m": 2,
+  "class": "concrete"
+ },
+ "source": "ModelForge material build 20261130T222256Z-531c42: owner's words \"make asphalt shingle roofing\"; 2k, one tile = 2 m, class concrete.",
+ "app_build": {
+  "id": "20261130T222256Z-531c42",
+  "name": "Asphalt Shingle Roofing",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make asphalt shingle roofing",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 2,
+   "class": "concrete"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Building Finishes",
+  "photos": []
+ }
+}

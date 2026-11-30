@@ -1,0 +1,146 @@
+{
+ "name": "Asphalt Shingle Roofing",
+ "class": "concrete",
+ "tile_m": 2.0,
+ "resolution": "2k",
+ "source_px": 1024,
+ "normal_convention": "OpenGL (+Y)",
+ "color_space": {
+  "basecolor": "sRGB",
+  "other": "linear"
+ },
+ "flags": {
+  "opacity": false,
+  "transmission": false,
+  "emissive": false,
+  "subsurface": false
+ },
+ "maps": {
+  "mat_basecolor_1k.png": {
+   "map": "basecolor",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "28ec4c11165ff02efeb4271e70a30962e1d24bc18aba358c28b86335aeeacb38",
+   "bytes": 2450200
+  },
+  "mat_normal_1k.png": {
+   "map": "normal",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "7ff6387831db40223b02a655b03f3fca5cbb36235a9b8388255137a11a1e2050",
+   "bytes": 1115647
+  },
+  "mat_roughness_1k.png": {
+   "map": "roughness",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "5439ceaf51492d6d3109b472317938c0d66f545b81453144feade87f83cbb4a2",
+   "bytes": 575236
+  },
+  "mat_metallic_1k.png": {
+   "map": "metallic",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+   "bytes": 1097
+  },
+  "mat_ao_1k.png": {
+   "map": "ao",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "ad4cdba959547c115a3acb979a1f137401b702af542924dc1365b0e5dd6e56da",
+   "bytes": 278506
+  },
+  "mat_height_1k.png": {
+   "map": "height",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "94bfb91e291bc639c274796a8f9627c58403e99bdce84ee5947c7a093f8a7bfd",
+   "bytes": 1599672
+  },
+  "mat_basecolor_2k.png": {
+   "map": "basecolor",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "3fb9e55c4314216482fbad6140989ab60ec43223e9be55752b4a92b949bb7561",
+   "bytes": 7090093
+  },
+  "mat_normal_2k.png": {
+   "map": "normal",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "9b909c3169479fc9c00a26ba8c08ddd6edabdd7f71a01d8909eee899fe39d334",
+   "bytes": 3223154
+  },
+  "mat_roughness_2k.png": {
+   "map": "roughness",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "8ae95017016c3dac8ffe4e43fea51c9da38be14747e564730f3dd143420e2cde",
+   "bytes": 1685196
+  },
+  "mat_metallic_2k.png": {
+   "map": "metallic",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e7e746011b4aa5eb384e36b062d5d0689172afe30d3a2e0a40cd35696ea12d0b",
+   "bytes": 4145
+  },
+  "mat_ao_2k.png": {
+   "map": "ao",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "50f846a40b2fc88932615f000013d378ad4add64a223252e76917ab3b87023f0",
+   "bytes": 824272
+  },
+  "mat_height_2k.png": {
+   "map": "height",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "5aaddba855defa1b391af37d98ce283c0ccaa48fe0268c6457bb6b432edd90ac",
+   "bytes": 5928194
+  }
+ },
+ "height_range_m": 0.02857,
+ "preview": "preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = 2.000 m)",
+ "derived_by": "engine/materials/derive_pbr.py (deterministic)",
+ "checks": [
+  {
+   "name": "Base colour tiles without a seam",
+   "pass": true,
+   "detail": "seam step 1.00x a normal pixel step (was 1.00x before)"
+  },
+  {
+   "name": "Normal map tiles without a seam",
+   "pass": true,
+   "detail": "1.46x"
+  },
+  {
+   "name": "Maps for every tier up to 2k",
+   "pass": true,
+   "detail": "1k, 2k"
+  },
+  {
+   "name": "Native resolution",
+   "pass": null,
+   "detail": "base colour generated at 1024 px; larger tiers are upsampled, not new detail"
+  },
+  {
+   "name": "Physical values",
+   "pass": null,
+   "detail": "roughness and metallic are concrete class defaults shaped by the image, not measured"
+  }
+ ]
+}
