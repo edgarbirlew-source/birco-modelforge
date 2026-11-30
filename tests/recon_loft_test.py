@@ -14,7 +14,7 @@ def ok(name, cond, detail=''):
 
 R, parts, _ = run(json.load(open(cfg_path)), out)
 names = set(parts)
-need = {'hood', 'hood_louvres', 'hood_scoop', 'grille_surround', 'grille_mesh', 'grille_bars', 'badge', 'headlamp_L', 'headlamp_R',
+need = {'hood', 'hood_louvres', 'hood_scoop', 'grille_surround', 'grille_mesh', 'grille_bars', 'badge__emblem__badge', 'headlamp_L', 'headlamp_R',
         'headlamp_lens_L', 'headlamp_lens_R', 'drl_L', 'drl_R', 'fender_FL', 'fender_FR', 'flare_FL', 'flare_FR', 'flare_RL', 'flare_RR',
         'windshield', 'cab_upper', 'bumper_front', 'bumper_rear', 'mirror_L', 'mirror_R'}
 ok('modelled front-end and body parts exist as separate components', need <= names, sorted(need - names))

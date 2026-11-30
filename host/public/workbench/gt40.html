@@ -46,7 +46,8 @@ table{border-collapse:collapse;width:100%;font-size:.84rem}td,th{padding:4px 6px
         <span class="note" id="lampnote"></span>
       </div>
       <div class="row" style="margin-top:6px" id="paintbar">
-        <button id="M_col" class="on">Colour</button><button id="M_clay">Clay</button><button id="M_wire">Wireframe</button><span class="sep"></span>
+        <button id="M_col" class="on">Colour</button><button id="M_clay">Clay</button><button id="M_wire">Wireframe</button>
+        <button id="badges" type="button" class="on" disabled title="Badges, emblems, logos, brand script and plate text. Shown here. A game export takes this layer off.">Badges</button><span class="sep"></span>
         <label class="row" style="gap:4px;font-size:.85rem">Paint <input type="color" id="pcol" value="#1e4fa8" aria-label="Paint colour"></label>
         <label class="row" style="gap:4px;font-size:.85rem">Shine <input type="range" id="pgloss" min="0" max="100" value="64" aria-label="Paint shine"></label>
         <button data-fin="gloss">Gloss</button><button data-fin="satin">Satin</button><button data-fin="matte">Matte</button>
@@ -233,6 +234,12 @@ document.querySelectorAll('[data-fin]').forEach(b=>b.onclick=()=>{pg.value=({glo
 document.getElementById('porig').onclick=()=>{paintUI();applyPaint();};
 // Colour / Clay / Wireframe
 let vmode='col';const CLAY=new THREE.MeshStandardMaterial({color:0xbdb6ab,roughness:0.62,metalness:0}),WIRE=new THREE.MeshBasicMaterial({color:0x22324a,wireframe:true});
+let showBadges=true;
+function isBadgeName(name){const n=(name||'').toLowerCase();if(n.startsWith('badge__'))return true;if(/decal_boss|livery_star|plate_(text|char|letter|digit|glyph)|licen[cs]e_text/.test(n))return true;const t=n.split(/[^a-z0-9]+/);return t.includes('script')||t.includes('emblem')||t.includes('logo')||t.includes('crest')||t.includes('marque')||t.includes('badge')||t.includes('badges');}
+function isBadgeObj(o){let p=o;while(p){if(isBadgeName(p.name))return true;p=p.parent;}return false;}
+function applyBadges(){const btn=document.getElementById('badges');if(!btn)return;let n=0,f350=false;for(const m of meshes)if(/badges_c15/i.test(m.name||''))f350=true;for(const m of meshes){const grille=f350&&/^grille_[4-7]$/i.test(m.name||'');if(isBadgeObj(m)||grille){n++;m.visible=showBadges;}}
+  btn.disabled=!n;btn.classList.toggle('on',!!n&&showBadges);btn.title=n?(showBadges?'Badges on. Click to hide emblems, logos, brand script and plate text.':'Badges hidden. Click to show them. A game export leaves this layer off.'):'This model has no badge layer';}
+document.getElementById('badges').onclick=()=>{if(document.getElementById('badges').disabled)return;showBadges=!showBadges;applyBadges();};
 function applyMode(){for(const m of meshes){if(!('mat0' in m.userData))m.userData.mat0=m.material;m.material=vmode==='clay'?CLAY:vmode==='wire'?WIRE:m.userData.mat0;}
   for(const [id,k] of [['M_col','col'],['M_clay','clay'],['M_wire','wire']])document.getElementById(id).classList.toggle('on',vmode===k);}
 for(const [id,k] of [['M_col','col'],['M_clay','clay'],['M_wire','wire']])document.getElementById(id).onclick=()=>{vmode=k;applyMode();};
@@ -249,7 +256,7 @@ async function load(id){
   if(!gt){const inner=root;root=new THREE.Group();inner.rotation.y=-Math.PI/2;root.add(inner);root.updateMatrixWorld(true);   // nose -Z -> +X
     const b0=new THREE.Box3().setFromObject(inner);inner.position.set(-(b0.max.x+b0.min.x)/2,-b0.min.y,-(b0.max.z+b0.min.z)/2);root.updateMatrixWorld(true);}
   const up=new Map(),lit=new Map();
-  root.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;meshes.push(o);
+  root.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;meshes.push(o);showBadges=true;
     if(gt){o.geometry=o.geometry.clone();o.userData.P0=o.geometry.attributes.position.array.slice();o.userData.N0=o.geometry.attributes.normal?o.geometry.attributes.normal.array.slice():null;
       if(o.material&&o.material.name==='paint'){o.material=o.material.clone();paintMat=o.material;hookPaint(paintMat);}return;}
     const arr=Array.isArray(o.material),ms=(arr?o.material:[o.material]).map(mt=>{if(!mt)return mt;
@@ -258,6 +265,7 @@ async function load(id){
       const k=lampKind(o.name,mt.name);if(!k||!mt.emissive)return mt;
       if(!lit.has(mt)){const c=mt.clone();c.userData={...mt.userData,...LAMP[k]};if(c.map&&!c.emissiveMap)c.emissiveMap=c.map;lit.set(mt,c);}return lit.get(mt);});
     o.material=arr?ms:ms[0];});
+  applyBadges();
   if(paintMat)PAINT=[{mat:paintMat,gt:true,orig:{color:paintMat.color.clone(),roughness:paintMat.roughness,metalness:paintMat.metalness,clearcoat:paintMat.clearcoat,clearcoatRoughness:paintMat.clearcoatRoughness}}];
   scene.add(root);
   const bb=new THREE.Box3().setFromObject(root);VK=gt?1:Math.max(0.3,(bb.max.x-bb.min.x)/4.18);

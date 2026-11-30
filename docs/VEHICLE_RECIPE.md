@@ -44,6 +44,9 @@ pulling these out." Every mistake caught on a vehicle so far is now an automatic
 | VG20 front_depth | grille assembly less than 5 cm deep from surround to backing (a flat black slab) | monster truck v3 "front of truck is a 4" (L-MT3) |
 | VG21 finish | body paint without a clear coat, or any visible non-metal part darker than base colour 0.02 (crushed toy-plastic black) | monster truck v3 "plastic mold toys" (L-MT4) |
 | VG22 line_ends | a shut line, seam or reveal that stops in open paint more than 2.5 cm from another line, a part or a panel edge | monster truck v3 door ticks Edgar circled (L-MT5) |
+| VG23 badge_layer | a badge, emblem, logo, brand script, grille badge or license-plate text that is not on a `badge__` node | badges have to come off before a car goes into the game |
+
+A game export (`python -m engine.vehicle.badges --game IN.glb OUT.glb`, also `engine/qc/game_export.py` and `recon/boss429/game_export.py`) deletes every `badge__` node and fails if any badge layer is still in the file. The workbench Badges button shows or hides that layer. POLICE lettering, SCHOOL BUS lettering and racing numbers stay; they are the vehicle, not a maker's mark. Blank plates stay; only plate text is a badge.
 
 ## Realism build rules (every builder, `types.json` defaults `realism.build`)
 
