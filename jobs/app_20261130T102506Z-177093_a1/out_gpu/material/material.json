@@ -13,7 +13,8 @@
   "opacity": false,
   "transmission": false,
   "emissive": false,
-  "subsurface": true
+  "subsurface": false,
+  "kind": "leather"
  },
  "maps": {
   "mat_basecolor_1k.png": {
@@ -21,24 +22,24 @@
    "tier": "1k",
    "px": 1024,
    "upsampled": false,
-   "sha256": "9e36c1a56efa8ce32207e2a472ee58c4d4d385a20772edb43cbbd6841e50f178",
-   "bytes": 1942493
+   "sha256": "f998ed8f01925adddfe9a975292d54cd143275b3d497e4d0e9a972fb8666952d",
+   "bytes": 1372943
   },
   "mat_normal_1k.png": {
    "map": "normal",
    "tier": "1k",
    "px": 1024,
    "upsampled": false,
-   "sha256": "23d1bfae8620dd3010be656f2c89d171d1b964169a6573d52aa9e0ba3546cebb",
-   "bytes": 1515217
+   "sha256": "7442fcb3a196cfc43dc745b31047e5ae881a917551f11b45c23f008b953c6a8f",
+   "bytes": 1345980
   },
   "mat_roughness_1k.png": {
    "map": "roughness",
    "tier": "1k",
    "px": 1024,
    "upsampled": false,
-   "sha256": "61ee083d8c742814903ff696be0e3687192cc441334818fdb3e1e37f3a3afb6e",
-   "bytes": 586481
+   "sha256": "9226f42a2da3257f3e47e8dd54864c5ad16df930d4ecdca377605102f3058f1c",
+   "bytes": 465149
   },
   "mat_metallic_1k.png": {
    "map": "metallic",
@@ -53,40 +54,40 @@
    "tier": "1k",
    "px": 1024,
    "upsampled": false,
-   "sha256": "819ed0cbbab178d1e04ff374dc99a27f7ba0465bb33da6de94cee8fe8ecdd2de",
-   "bytes": 415319
+   "sha256": "51e141ced9935c1cf2d789bfcd09873f185ac05596f20eca168277a4575f4bb6",
+   "bytes": 387795
   },
   "mat_height_1k.png": {
    "map": "height",
    "tier": "1k",
    "px": 1024,
    "upsampled": false,
-   "sha256": "5fa73423e70719dce0994ee30d5ffac2ec9fc79eac3762d0faed998a0243c25d",
-   "bytes": 1749947
+   "sha256": "b977b88bc07b092f3042d0be12604d5ec353af362b35ac6b0c662620b3391032",
+   "bytes": 1710210
   },
   "mat_basecolor_2k.png": {
    "map": "basecolor",
    "tier": "2k",
    "px": 2048,
    "upsampled": true,
-   "sha256": "1d5701b063b002b10a6f40bc53a4176967454238ec3ab11cddbca6794d84c37a",
-   "bytes": 5309451
+   "sha256": "2c6ac4c238613b81872f67744daa03e314162ee94837f4dcf112b7de13e00054",
+   "bytes": 3986042
   },
   "mat_normal_2k.png": {
    "map": "normal",
    "tier": "2k",
    "px": 2048,
    "upsampled": true,
-   "sha256": "1212dc30570c6eb434bf3f47da16a0ba0b67dad948460cbf7d542db057804e68",
-   "bytes": 4405586
+   "sha256": "029ff4be1867bff2a346e6a376a25655b245940def3705f66f6d082c01b5b621",
+   "bytes": 3890212
   },
   "mat_roughness_2k.png": {
    "map": "roughness",
    "tier": "2k",
    "px": 2048,
    "upsampled": true,
-   "sha256": "03a2195a58f3a90cb86349692df68bf93d44b07f685868ad349da7d6243816ce",
-   "bytes": 1715189
+   "sha256": "c77d81bf40dc7b331269b3dbad19ff65ffe24be008d48beb64baeab8bf8c96cd",
+   "bytes": 1323270
   },
   "mat_metallic_2k.png": {
    "map": "metallic",
@@ -101,31 +102,31 @@
    "tier": "2k",
    "px": 2048,
    "upsampled": true,
-   "sha256": "7e3b31dbf52d0a843e1b7b5de0e31ff38c834b3de943fa5e990ac6b6420a7362",
-   "bytes": 1440925
+   "sha256": "ff2a3baf2a648bc4c130394e24a94d7f9866a2c9c5e9c2e3776847fefbb28471",
+   "bytes": 1257926
   },
   "mat_height_2k.png": {
    "map": "height",
    "tier": "2k",
    "px": 2048,
    "upsampled": true,
-   "sha256": "afa5c1f27eae006c1497ef3d7df3ff2ea49f272fbb28517ce4e71f208e9e5886",
-   "bytes": 6514630
+   "sha256": "fc2b66211efa758879487fac7de6a5e67e3ca3ede1309596647b499b9cc85e4c",
+   "bytes": 6338113
   }
  },
- "height_range_m": 0.00343,
+ "height_range_m": 0.00471,
  "preview": "preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = 0.300 m)",
  "derived_by": "engine/materials/derive_pbr.py (deterministic)",
  "checks": [
   {
    "name": "Base colour tiles without a seam",
    "pass": true,
-   "detail": "seam step 0.95x a normal pixel step (was 0.95x before)"
+   "detail": "seam step 1.16x a normal pixel step (was 0.95x before)"
   },
   {
    "name": "Normal map tiles without a seam",
-   "pass": true,
-   "detail": "1.06x"
+   "pass": false,
+   "detail": "2.84x"
   },
   {
    "name": "Maps for every tier up to 2k",
