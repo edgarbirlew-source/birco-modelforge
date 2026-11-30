@@ -1,0 +1,83 @@
+{
+ "id": "job-20261130T051000Z-baeb00",
+ "title": "Acoustic Ceiling Grid",
+ "at": "2026-11-30T17:08:35.143Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "error": "400"
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "a molded plastic panel or access hatch tray",
+   "problems": [
+    {
+     "part": "entire asset",
+     "problem": "Completely lacks materials and textures; presented in a flat untextured clay/default gray material instead of photorealistic mineral fibre and metal materials.",
+     "severity": "major"
+    },
+    {
+     "part": "grid structure",
+     "problem": "Modeled as a single continuous molded panel with an extruded outer rounded lip, rather than an authentic suspended ceiling assembly with interlocking metal T-bar runners and independent drop-in ceiling tiles.",
+     "severity": "major"
+    },
+    {
+     "part": "grid layout",
+     "problem": "Layout is a 3x3 rectangular grid instead of a 2.4 m x 2.4 m square (which would require a 4x4 array of standard 600 x 600 mm tiles).",
+     "severity": "major"
+    },
+    {
+     "part": "center recess / troffer light",
+     "problem": "The recessed opening lacks all details of an LED troffer light fixture, such as a housing frame, diffuser lens, or lighting material.",
+     "severity": "major"
+    },
+    {
+     "part": "outer perimeter",
+     "problem": "Curled/hooked rim along the edges resembles a molded plastic tray or wall bracket rather than an architectural suspended ceiling system.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset fails to represent a suspended acoustic ceiling grid. It is an untextured, single-piece molded panel with incorrect layout, missing T-bar profiles, missing mineral fibre tile textures, and a blank recess instead of an LED troffer light."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A basic suspended ceiling grid with tiles and a central recessed panel, but lacking photorealistic detail and material realism.",
+   "problems": [
+    {
+     "part": "All tiles and grid",
+     "problem": "Surfaces appear flat and lack any visible texture or realistic material properties; no evidence of mineral fibre tile texture or T-bar metal finish.",
+     "severity": "major"
+    },
+    {
+     "part": "LED troffer light panel",
+     "problem": "Panel is visually indistinct from the surrounding tiles, with no clear difference in material, transparency, or illumination; does not read as a light fixture.",
+     "severity": "major"
+    },
+    {
+     "part": "Grid intersections and edges",
+     "problem": "Edges are overly rounded and grid lines are not sharp or metallic, reducing realism.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has the correct basic layout and proportions for a suspended ceiling grid, but it lacks the photorealistic materials and textures required for tenant build-out visualization. The tiles and grid are too flat and uniform, and the light panel is not visually distinct. Add realistic textures, proper material properties, and make the light panel clearly different from the tiles."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "348dbb6536203219b9a1b61ed6ff048a1c43ff29015df2c3f311ee7053f449a2",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

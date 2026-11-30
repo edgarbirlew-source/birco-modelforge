@@ -1,0 +1,109 @@
+{
+ "id": "job-20261130T051052Z-31981c",
+ "title": "Office Workstation Desk",
+ "at": "2026-11-30T17:10:01.699Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as a height-adjustable office desk with a rear privacy screen, T-foot steel legs and two rolling pedestals, but it is rendered in a flat, speckled grey with none of the requested white laminate, steel or fabric materials.",
+   "problems": [
+    {
+     "part": "All surfaces (desktop, legs, feet, screen, pedestals)",
+     "problem": "Pervasive dark and light speckle noise covers the surfaces, most visibly on the desktop edge and legs in the side views and on the T-feet in the three-quarter view. It reads as baked-in texture or shading artifacts.",
+     "severity": "major"
+    },
+    {
+     "part": "Top of front pedestal",
+     "problem": "The top surface has heavy mottled dark blotches and a smeared, broken-looking patch near the pen-tray area. It looks damaged or corrupted rather than like a clean laminate top.",
+     "severity": "major"
+    },
+    {
+     "part": "Materials overall",
+     "problem": "Everything is a near-uniform grey. There is no white laminate top, no distinct steel finish on the frame, and no fabric look on the privacy screen, so the requested photorealistic build-out materials are missing.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear pedestal under desk (left in front view)",
+     "problem": "It shows a completely blank face toward the viewer because its drawers face the back of the desk, opposite to the front pedestal. It reads as a plain box, and the orientation is odd for a single workstation.",
+     "severity": "minor"
+    },
+    {
+     "part": "Privacy screen edges and brackets",
+     "problem": "The screen edges and bracket blocks look slightly lumpy and soft, with uneven outlines along the rounded top corners.",
+     "severity": "minor"
+    },
+    {
+     "part": "Leg columns",
+     "problem": "The telescoping leg columns have wobbly, slightly uneven silhouettes and a soft transition at the stage step, rather than crisp steel profiles.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall layout and proportions of the workstation are believable: the desk, screen, adjustable legs and pedestals are all present and connected. However, heavy speckle noise covers every surface, the front pedestal top looks corrupted, and the model lacks the white laminate, steel and fabric materials it was meant to have. Clean the surfaces and assign proper materials before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "office workstation desk with privacy screen and under-desk pedestals",
+   "problems": [
+    {
+     "part": "mobile pedestal top",
+     "problem": "crumpled, noisy surface geometry with visible artifacting",
+     "severity": "major"
+    },
+    {
+     "part": "materials",
+     "problem": "monochromatic shaded appearance lacking photorealistic PBR texturing",
+     "severity": "major"
+    },
+    {
+     "part": "frame and edges",
+     "problem": "undulating and soft edges consistent with raw scanning artifacts",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset requires major mesh cleanup on the pedestal surface and proper photorealistic material application before integration."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a modern open office workstation desk with a privacy screen and two under-desk storage units, but the materials and surface quality are not photorealistic.",
+   "problems": [
+    {
+     "part": "desk surface and privacy screen",
+     "problem": "Surfaces appear grainy and lack realistic material definition; the finish is uniformly matte and lacks the subtle reflections or texture expected from laminate and fabric.",
+     "severity": "major"
+    },
+    {
+     "part": "pedestal drawer unit (top)",
+     "problem": "Top surface of the right pedestal drawer unit has visible noise or artifacting, making it look damaged or dirty rather than clean and photorealistic.",
+     "severity": "major"
+    },
+    {
+     "part": "overall model",
+     "problem": "All visible surfaces have a speckled, noisy appearance, which detracts from realism and makes the model look low quality.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The overall shape and proportions are correct for a modern office desk setup, but the materials and surface finishes do not meet photorealistic standards. The grainy, noisy appearance on all surfaces, especially the pedestal top, needs to be addressed before this is suitable for a high-quality asset library. Improve the material definition and surface clarity for a better result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "32b04117f50bd2778489cd4a80cf8b1a0a80954aead0bc93a5297122b1ec003a",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

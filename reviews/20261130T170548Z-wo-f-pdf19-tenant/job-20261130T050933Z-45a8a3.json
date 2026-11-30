@@ -1,0 +1,83 @@
+{
+ "id": "job-20261130T050933Z-45a8a3",
+ "title": "Glass Partition Wall",
+ "at": "2026-11-30T17:06:52.085Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "error": "400"
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "an opaque office cubicle wall or solid partition screen",
+   "problems": [
+    {
+     "part": "panels",
+     "problem": "Materials are completely opaque solid grey with no transparency, refraction, or reflection properties of tempered glass.",
+     "severity": "major"
+    },
+    {
+     "part": "door hardware",
+     "problem": "Lever handle and hinges are melted, blobby, and poorly defined rather than crisp manufactured hardware.",
+     "severity": "major"
+    },
+    {
+     "part": "frame",
+     "problem": "Frame profiles have irregular, rough, and wavy geometry typical of low-quality photogrammetry/generative meshes rather than clean extruded aluminum.",
+     "severity": "major"
+    },
+    {
+     "part": "door bottom",
+     "problem": "Bottom frame terminates abruptly at the door opening with no clean sill, gap, or proper clearance threshold.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model fails to represent a glass partition wall due to fully opaque panel materials and noisy, melted geometry across the frame and hardware components."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This reads as a modular glass partition wall with a framed glass door, but the photorealism and material quality are lacking.",
+   "problems": [
+    {
+     "part": "glass panels and frames",
+     "problem": "The glass and aluminum frame materials look flat and lack realistic reflections or transparency, making the model appear cartoonish rather than photorealistic.",
+     "severity": "major"
+    },
+    {
+     "part": "door handle and hinges",
+     "problem": "The door hardware is blocky and lacks detail, which detracts from realism.",
+     "severity": "major"
+    },
+    {
+     "part": "edges of frames",
+     "problem": "The edges of the aluminum frames show visible roughness and noise, which looks like texture or geometry artifacts.",
+     "severity": "minor"
+    },
+    {
+     "part": "glass panels",
+     "problem": "No visible transparency or refraction in the glass, making it look like opaque plastic rather than glass.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The overall shape and proportions are correct for a commercial glass partition wall with a framed door, but the materials and details fall short of photorealism. The glass needs proper transparency and reflectivity, and the aluminum frames and hardware require more realistic textures and finer modeling. Address these issues for a higher-quality asset."
+  }
+ ],
+ "all_answered": false,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "5c5470cf5995110bc50165bc43cfac6dd30610bdcdf4e0fc3734ba65964db04e",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

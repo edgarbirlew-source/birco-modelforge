@@ -1,0 +1,134 @@
+{
+ "id": "job-20261130T051016Z-484fb7",
+ "title": "Break Room Casework",
+ "at": "2026-11-30T17:09:20.602Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A blobby, all-white break room casework run with base cabinets, a shallow sink, a grey gooseneck faucet and an upper cabinet row. The overall layout matches the brief, but the upper cabinets are thin slabs and the faucet is misplaced and malformed.",
+   "problems": [
+    {
+     "part": "upper wall cabinets (side views)",
+     "problem": "The upper unit is only a thin slab, roughly a tenth of the base cabinet depth, with handles stuck on. It reads as a door panel, not a cabinet box with real depth.",
+     "severity": "major"
+    },
+    {
+     "part": "gooseneck faucet",
+     "problem": "The faucet rises from behind the backsplash and its stem runs down the outside rear face of the cabinet. The spout arcs forward and the spout end and handle blob hang above the counter, not over the sink bowl, without clearly connecting to the deck.",
+     "severity": "major"
+    },
+    {
+     "part": "faucet / sink (three-quarter view)",
+     "problem": "A second vertical pipe stands behind the faucet near the upper cabinets with no clear purpose. It looks like a stray or duplicate piece.",
+     "severity": "major"
+    },
+    {
+     "part": "faucet",
+     "problem": "The surface is lumpy and blobby, and the handle is a shapeless knob rather than a crisp lever.",
+     "severity": "minor"
+    },
+    {
+     "part": "sink",
+     "problem": "The bowl is very shallow and has a visible raised rim, so it reads as top-mount rather than undermount. It is white and matte instead of stainless steel.",
+     "severity": "major"
+    },
+    {
+     "part": "all surfaces, especially the side views",
+     "problem": "Heavy black and white speckle noise covers the cabinet sides, upper unit and faucet, and blotchy dark patches appear on the side panels. Black dots are also visible in the front view.",
+     "severity": "major"
+    },
+    {
+     "part": "materials overall",
+     "problem": "The countertop, doors, carcass and sink all share one flat white-grey material, and the faucet is dull grey. There is no visible distinction between solid surface, laminate and stainless steel, which falls short of the photorealistic target.",
+     "severity": "major"
+    },
+    {
+     "part": "cabinet edges and countertop nosing",
+     "problem": "Edges are soft and wavy, giving a melted, imprecise look in place of crisp casework lines.",
+     "severity": "minor"
+    },
+    {
+     "part": "rear / end panels",
+     "problem": "The end panels show irregular recessed outlines and smeared shading. These look like artefacts, not intentional construction.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The layout is right: three base cabinets with drawers, bar pulls, a sink with faucet, and a matching upper run. However, the upper cabinets are paper-thin slabs, and the faucet is mispositioned behind the backsplash with an extra stray pipe. The sink and countertop do not read as stainless or solid surface, and speckle noise covers the surfaces, so the model needs rework before it can serve as photorealistic tenant scenery."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "break room sink counter and upper cabinets",
+   "problems": [
+    {
+     "part": "upper cabinets",
+     "problem": "modeled as flat slabs with negligible depth instead of functional enclosed casework",
+     "severity": "major"
+    },
+    {
+     "part": "faucet and sink",
+     "problem": "faucet geometry is deformed, merged into the backsplash, and details appear melted",
+     "severity": "major"
+    },
+    {
+     "part": "materials and textures",
+     "problem": "missing specified photorealistic laminate, solid surface, and metal shaders",
+     "severity": "major"
+    }
+   ],
+   "summary": "The asset has severe geometric flaws, particularly flat upper cabinets and blobby fixtures, alongside missing proper materials."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as a break room casework run with upper and lower cabinets, a sink, and a gooseneck faucet, but lacks photorealistic material detail.",
+   "problems": [
+    {
+     "part": "all visible surfaces",
+     "problem": "The material finish is flat and noisy, lacking the photorealistic qualities of laminate, stainless steel, or solid surface. The speckled texture appears artificial and does not convincingly represent any intended real-world material.",
+     "severity": "major"
+    },
+    {
+     "part": "faucet",
+     "problem": "The faucet is lumpy and lacks the smooth, clean curves expected of a gooseneck faucet. It appears rough and low-detail.",
+     "severity": "major"
+    },
+    {
+     "part": "cabinet doors and pulls",
+     "problem": "The cabinet doors and pulls are blocky and lack definition; the pulls do not have the metallic look or shape accuracy of real bar pulls.",
+     "severity": "minor"
+    },
+    {
+     "part": "sink",
+     "problem": "The sink lacks visible detail and the undermount transition is not clear; it blends into the counter unrealistically.",
+     "severity": "minor"
+    },
+    {
+     "part": "edges and corners",
+     "problem": "All edges and corners are overly rounded, making the model look stylized or toy-like rather than realistic.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall form and proportions are correct for a break room casework run, but the model falls short of photorealism due to poor material representation and low detail, especially on the faucet. Improve the materials to convincingly depict laminate, stainless steel, and solid surface, and refine the faucet and hardware for realism. Address these issues before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "cc9d899ba786c8573c41c776a715aa6ae626a2b43c64bfa8f11a14af47140ba4",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
