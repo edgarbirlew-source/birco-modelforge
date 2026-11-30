@@ -1,0 +1,104 @@
+{
+ "id": "job-20261130T134401Z-bd9a79",
+ "title": "Frozen Lake Ice",
+ "at": "2026-11-30T21:24:41.970Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A tiling surface material on a preview sphere and plane with grey-white vein ridges over blue-grey and a few bright blue jagged patches; it reads more as frosted or cracked ice, or even a leaf or cabbage skin, than as clear frozen lake ice.",
+   "problems": [
+    {
+     "part": "Sphere, front view centre",
+     "problem": "A hard vertical texture seam runs from the top pole to the bottom. Veins and colour break sharply across it, so the material does not tile cleanly.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top pole (three-quarter and front views)",
+     "problem": "The texture pinches and converges into radial streaks at the pole.",
+     "severity": "minor"
+    },
+    {
+     "part": "Bright blue jagged patches (sphere upper left in the three-quarter view, top rig",
+     "problem": "These patches look like separate pasted decals with torn, leaf-like edges. Their colour and scale do not match the surrounding surface, and they repeat noticeably.",
+     "severity": "major"
+    },
+    {
+     "part": "Overall material",
+     "problem": "The surface is matte and opaque, with no gloss, depth or translucency. The raised vein network reads as organic leaf veins or a membrane rather than ice cracks.",
+     "severity": "major"
+    },
+    {
+     "part": "Plane, three-quarter view",
+     "problem": "The vein pattern is large, soft and blobby for a flat lake surface. The repeated blue patch makes the tiling visible.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This ice material has a visible texture seam on the sphere and pole pinching. It also has pasted-looking blue patches that repeat and do not blend in. The matte, vein-heavy look reads as organic tissue or frost rather than frozen lake ice. Fix the seam and tiling, and add gloss and depth before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "stylized icy organic texture",
+   "problems": [
+    {
+     "part": "sphere surface, center",
+     "problem": "prominent vertical UV seam visible in front view",
+     "severity": "major"
+    },
+    {
+     "part": "sphere surface, top/patch",
+     "problem": "abrupt layered displacement edges and polar texture pinching",
+     "severity": "major"
+    },
+    {
+     "part": "overall texture",
+     "problem": "resembles biological webbing or leaves more than natural lake ice",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset displays noticeable UV seams, harsh displacement boundary artifacts, and stylization that deviates from realistic frozen lake ice."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The material reads as cracked or fractured ice, but with major visible seams and mismatched patches.",
+   "problems": [
+    {
+     "part": "sphere (all views)",
+     "problem": "Visible texture seam running vertically, breaking the illusion of a continuous surface.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (all views)",
+     "problem": "Large, raised, patch-like artifacts that do not blend with the rest of the surface, appearing as floating or misplaced geometry.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere and plane",
+     "problem": "Texture alignment between the sphere and the ground plane is inconsistent, making the material look less believable as a frozen lake surface.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The ice material has a strong base pattern, but the visible seam and the raised, patchy artifacts are very distracting and break immersion. These issues must be addressed for the asset to be usable as a frozen lake surface. Please fix the seam and blend the raised patches into the main texture."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "ec2a0087ce23b636b3338ed4ab1dc814c5192a0410aa24dbc95a94796de81043",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

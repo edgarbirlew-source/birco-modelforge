@@ -1,0 +1,93 @@
+{
+ "id": "job-20261130T152939Z-4296e2",
+ "title": "Brushed Stainless Steel",
+ "at": "2026-11-30T21:25:29.618Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A matte grey material preview on a sphere and ground plane whose surface reads as woven straw, basketry or cobblestone tiles, not brushed stainless steel.",
+   "problems": [
+    {
+     "part": "Overall material pattern (sphere and plane)",
+     "problem": "The texture is a grid of raised, rounded, block-like cells that looks like woven fibre or cobbles. Brushed steel should show fine, continuous, parallel linear grain.",
+     "severity": "major"
+    },
+    {
+     "part": "Material reflectance (sphere, all views)",
+     "problem": "The surface is fully matte and diffuse. It has no metallic reflections, no environment highlights and no anisotropic streaked specular, so it does not read as metal at all.",
+     "severity": "major"
+    },
+    {
+     "part": "Surface relief (sphere silhouette and plane)",
+     "problem": "The height or normal detail is very strong and lumpy, making the surface look tiled and bumpy. Brushed steel should be smooth with only micro-scale grain.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top pole (front, side and rear views)",
+     "problem": "The texture pinches and converges at the top of the sphere, showing visible UV pole distortion.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane (three-quarter view)",
+     "problem": "The pattern on the plane is compressed into small repeating diagonal scales, and tiling repetition is visible across the surface.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material does not match the request: it looks like grey woven straw or cobblestones rather than brushed stainless steel. It needs a metallic, reflective shader with fine directional brushing streaks and much subtler relief. Until then it is not usable as a steel material."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "woven wicker or fabric texture",
+   "problems": [
+    {
+     "part": "material surface",
+     "problem": "texture represents a woven fabric or basketweave pattern rather than brushed stainless steel",
+     "severity": "major"
+    },
+    {
+     "part": "sphere uv mapping",
+     "problem": "visible vertical texture seam and polar pinching",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset displays a woven wicker pattern instead of the requested brushed stainless steel finish, alongside visible UV seam artifacts."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "The model appears to be a sphere and plane with a heavily patterned, almost basket-weave texture, but it does not resemble brushed stainless steel.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "The surface texture is highly irregular and patterned, resembling woven fabric or basket weave rather than the smooth, linear striations typical of brushed stainless steel.",
+     "severity": "major"
+    },
+    {
+     "part": "all surfaces",
+     "problem": "Material lacks the metallic sheen and directional highlights expected from brushed stainless steel; it appears matte and non-metallic.",
+     "severity": "major"
+    }
+   ],
+   "summary": "This material does not visually read as brushed stainless steel. The texture is too rough and patterned, lacking the characteristic fine, parallel lines and reflective qualities. Please revise the texture and material properties to better match brushed metal."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "1025ac51f2e580498de922377c5375e6298e69d0c44b2a0affad9f69ee3b96a7",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

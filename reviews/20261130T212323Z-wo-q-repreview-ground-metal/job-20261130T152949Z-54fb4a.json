@@ -1,0 +1,94 @@
+{
+ "id": "job-20261130T152949Z-54fb4a",
+ "title": "Brushed Aluminum",
+ "at": "2026-11-30T21:25:53.990Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A material preview sphere on a plane covered in a grey cobblestone/scale-like pebble pattern, which does not read as brushed aluminum at all.",
+   "problems": [
+    {
+     "part": "Overall material (sphere and ground plane)",
+     "problem": "Surface shows a bumpy pebble/scale pattern instead of fine directional linear brushing streaks; the material does not read as brushed aluminum.",
+     "severity": "major"
+    },
+    {
+     "part": "Surface finish",
+     "problem": "No metallic sheen or anisotropic highlight is visible; the surface appears matte and lumpy rather than smooth reflective metal.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere poles (top of sphere in all views)",
+     "problem": "Texture pinches and compresses into a visible swirl/converging pattern at the pole, showing spherical UV mapping distortion.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere surface (front/side/rear views)",
+     "problem": "Jagged, aliased dark seams between the scale cells give a noisy, broken appearance.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This is meant to be brushed aluminum, but the renders show a grey pebble or scale texture with no directional brush lines and no metallic reflection. The texture also pinches at the sphere's top pole. The material needs to be redone with fine linear streaks and anisotropic metal shading before it can go into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "pebble or cellular stone texture on a sphere",
+   "problems": [
+    {
+     "part": "material",
+     "problem": "Texture resembles voronoi or cellular noise rather than anisotropic brushed metal.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere top",
+     "problem": "Severe UV pole pinching and distortion at the top of the sphere.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material fails to depict brushed aluminum, presenting instead as a cellular organic texture with polar mapping artifacts."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "The model reads as a sphere and plane with a highly repetitive, pebble-like texture, but it does not resemble brushed aluminum.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "Texture is not representative of brushed aluminum; it appears as a bumpy, organic, pebble-like pattern rather than the fine, linear, metallic striations typical of brushed aluminum.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (top pole area)",
+     "problem": "Texture distortion is visible, with pattern stretching and converging unnaturally at the poles.",
+     "severity": "major"
+    },
+    {
+     "part": "material/finish",
+     "problem": "No visible metallic or reflective qualities; lacks the sheen and anisotropic highlights expected from brushed aluminum.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The current material and texture do not resemble brushed aluminum, instead looking organic and non-metallic. There is also visible stretching at the poles of the sphere. Please replace the texture with a fine, linear, metallic pattern and adjust the material properties to achieve a realistic brushed metal look."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "0fc8066591412b6371d3fa67446a8f3f27b30298f17bb6ce52246f9ab6976b75",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

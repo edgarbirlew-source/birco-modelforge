@@ -1,0 +1,108 @@
+{
+ "id": "job-20261130T135611Z-c06cdc",
+ "title": "Ocean Water Surface",
+ "at": "2026-11-30T21:25:05.127Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A material-preview sphere on a flat plane, both covered in a mottled tan and teal texture that reads more like sandbars or an alien planet than an ocean water surface, so it matches the request poorly.",
+   "problems": [
+    {
+     "part": "Overall material/texture",
+     "problem": "The dominant colour is sandy tan with teal patches, reading as sand, dunes or landmass over shallow water. It does not read as open ocean: there are no wave crests, foam, reflections or deep-blue water tones.",
+     "severity": "major"
+    },
+    {
+     "part": "Ground plane geometry",
+     "problem": "The plane is completely flat with no wave displacement or surface relief, and it is paper-thin in the side views. Nothing about the shape suggests a water surface.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, centre of front view",
+     "problem": "A hard vertical texture seam runs from top to bottom, where the pattern breaks abruptly and the colours mismatch.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, top pole (three-quarter view)",
+     "problem": "The texture pinches and streaks where it converges at the pole, a sign of spherical UV distortion.",
+     "severity": "minor"
+    },
+    {
+     "part": "Material surface response",
+     "problem": "The surface looks matte, with no specular highlights or translucency, so it lacks any wet or water-like quality.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere/plane contact",
+     "problem": "The sphere sits on the plane with no evident purpose. If this is meant to be a water surface asset, the extra sphere is an unexplained component.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This asset does not read as an ocean water surface: the texture looks like sand and shallow lagoons on a flat plane and a preview ball. The sphere also shows a clear texture seam and pinching at the pole. Rework the material toward blue water with waves, foam and reflectivity, add wave displacement to the plane, and fix the UV seam before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A terrestrial planet or aerial shoreline material preview rather than an ocean water surface",
+   "problems": [
+    {
+     "part": "sphere UV mapping",
+     "problem": "Harsh, unblended vertical seam clearly visible running down the center of the sphere",
+     "severity": "major"
+    },
+    {
+     "part": "sphere top pole",
+     "problem": "Severe UV pinch and texture distortion at the apex of the preview sphere",
+     "severity": "major"
+    },
+    {
+     "part": "material",
+     "problem": "Does not represent an ocean water surface; resembles sandbars, landmasses, or muddy terrain mixed with water without proper ocean surface specular, transparency, or wave displacement",
+     "severity": "major"
+    }
+   ],
+   "summary": "The material fails to convey an ocean water surface, instead looking like an aerial terrain or earth-like planet texture. Additionally, the asset displays critical UV issues including severe polar pinching and an obvious vertical seam."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "The model reads as a stylized or procedural ocean water surface with sandy or cloudy patches, mapped onto both a sphere and a plane.",
+   "problems": [
+    {
+     "part": "sphere (front view)",
+     "problem": "Visible and harsh texture seam running vertically down the center, breaking the illusion of a continuous surface.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (general)",
+     "problem": "Texture appears stretched and unnatural in some areas, especially near the poles of the sphere.",
+     "severity": "minor"
+    },
+    {
+     "part": "material/texture",
+     "problem": "Surface lacks convincing water-like reflectivity or glossiness, making it look flat and more like painted sand than water.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The main issue is the very visible texture seam on the sphere, which is a major flaw for any asset meant to represent a continuous surface like water. The material also lacks the reflectivity and depth expected of ocean water, and there is some texture stretching. Address the seam and improve the water material for a more realistic result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "384987e3499b280559b43c1d7a45a016b0ea6bc194292e2e4816a1075df0b69b",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "id": "job-20261130T131924Z-a3d213",
+ "title": "Fresh Snow",
+ "at": "2026-11-30T21:24:16.939Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A grey cobblestone or cracked-mud material on a preview sphere and ground plane, with chunky stones separated by dark crack lines; it does not read as fresh snow, which should be soft, bright white and mostly smooth.",
+   "problems": [
+    {
+     "part": "Overall material pattern (sphere and plane)",
+     "problem": "The surface is broken into raised, rounded slabs with deep dark grooves between them, like paving stones, flagstones or dried cracked mud. Fresh snow should be a continuous, soft, gently undulating surface without a tiled stone pattern.",
+     "severity": "major"
+    },
+    {
+     "part": "Colour / albedo",
+     "problem": "The base colour is a mid-to-light grey with near-black crevices, giving strong dark contrast. Fresh snow should be bright white, with faint cool blue in the shadows and no black lines.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, front view, centre vertical line",
+     "problem": "A clear texture seam runs from top to bottom down the middle of the sphere. The stone shapes and shading break and do not line up across it, so the texture is not seamless.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top pole",
+     "problem": "The texture pinches into radial streaks at the top pole, a visible stretching artifact in every view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Crack edges throughout",
+     "problem": "The borders between the light slabs and dark grooves are ragged and hair-like, with jagged pixel fringes. This reads as a noisy mask rather than clean material detail.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane, right and lower edges",
+     "problem": "The pattern looks stretched and smeared toward the plane's edges and corners, and the tile repetition is noticeable across the plane.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material looks like grey cobblestone or cracked mud, not fresh snow. It also has a visible texture seam down the front of the sphere and pinching at the top pole. It needs to be remade as a bright white, soft, continuous snow surface and fixed to tile seamlessly before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "stylized cobblestone pavement",
+   "problems": [
+    {
+     "part": "material",
+     "problem": "Pattern depicts cobblestones rather than fresh snow",
+     "severity": "major"
+    },
+    {
+     "part": "sphere mapping",
+     "problem": "Visible texture seam down center and heavy pole pinching",
+     "severity": "major"
+    }
+   ],
+   "summary": "Asset does not match the prompt for fresh snow and exhibits UV projection artifacts."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "The material reads as a stylized, cracked or cobblestone surface, not fresh snow.",
+   "problems": [
+    {
+     "part": "material/texture",
+     "problem": "The pattern is highly regular and resembles cracked earth or cobblestone, not the soft, irregular, and smooth look of fresh snow. The dark lines are too pronounced and unnatural for snow.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere pole",
+     "problem": "Visible texture stretching and pinching at the top of the sphere, breaking the illusion of a natural surface.",
+     "severity": "major"
+    },
+    {
+     "part": "material/texture",
+     "problem": "The shading and color are too uniform and gray, lacking the subtle blue/white variations and soft highlights typical of fresh snow.",
+     "severity": "major"
+    }
+   ],
+   "summary": "This material does not convincingly represent fresh snow. The pattern and color are more reminiscent of cracked stone or cobblestone, and there are visible texture mapping issues at the sphere's pole. Consider reworking the texture to be softer, more irregular, and with appropriate snow coloration."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "3f753574ca1e02f21bb43f5d26d9f0b5a28eac3c8db99aabf7b695256f07d1b2",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
