@@ -1,0 +1,103 @@
+{
+ "id": "job-20261130T061928Z-1d3195",
+ "title": "Cast Iron Cook Stove",
+ "at": "2026-11-30T16:16:21.435Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A recognisable late-19th-century cast-iron cook stove with a six-lid cooktop, four ornate front doors, cabriole legs and a rear-right stovepipe; the shape fits the brief well, but the trim and iron surfaces do not convincingly read as worn cast iron and polished nickel.",
+   "problems": [
+    {
+     "part": "Trim on corner posts, door frames, knobs, hearth apron and side port rings (all ",
+     "problem": "The intended nickel trim renders as flat matte cream/off-white with no metallic sheen or reflections. It reads as painted enamel rather than nickel plating.",
+     "severity": "major"
+    },
+    {
+     "part": "Body panels, cooktop and stovepipe",
+     "problem": "The cast iron is a near-uniform flat dark grey with almost no visible wear, rust, casting texture or edge polish. It falls short of the requested realistic worn cast-iron look.",
+     "severity": "minor"
+    },
+    {
+     "part": "Decorative band below the upper-left firebox door (front view)",
+     "problem": "The embossed lettering is garbled, nonsense glyphs (roughly 'UERRHICKTEIT'), and is noticeable at close range.",
+     "severity": "minor"
+    },
+    {
+     "part": "Two cooktop lids on the left (three-quarter view)",
+     "problem": "The two rounded dark cut-outs look like open holes rather than lid-lifter slots or closed lids, which reads oddly on a cooktop.",
+     "severity": "minor"
+    },
+    {
+     "part": "Rear-right leg and lower trim edges (three-quarter view)",
+     "problem": "Scattered white blotchy specks on the black leg and edges look like texture-bake noise rather than deliberate wear.",
+     "severity": "minor"
+    },
+    {
+     "part": "Round ports on both side panels",
+     "problem": "The centre is a flat, featureless grey disc with no depth or detail, so it looks unfinished.",
+     "severity": "minor"
+    },
+    {
+     "part": "Door panel relief",
+     "problem": "The scrollwork on the oven doors is soft and blurry, with low texture resolution visible in the front view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Render set",
+     "problem": "The view labels do not match the images: the 'front' image is a side view and the 'side left' image is the front. No true rear view is provided, so the back of the stove cannot be checked.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The stove's silhouette, layout and period details are solid and well suited to a Frontier Town 1880s scene. However, the 'nickel' trim reads as matte cream paint and the iron lacks the requested worn texture. Fix the trim material to a reflective nickel and add wear to the iron, then clean up the garbled lettering and the speckle noise on the legs before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Vintage cast-iron cook stove",
+   "problems": [
+    {
+     "part": "front doors",
+     "problem": "Duplicate and nonsensical knob placements on the right cabinet doors",
+     "severity": "major"
+    },
+    {
+     "part": "cooktop",
+     "problem": "Burner lid indentations appear warped and irregularly shaped",
+     "severity": "minor"
+    },
+    {
+     "part": "materials",
+     "problem": "Textures appear flat with low material definition rather than worn iron and nickel",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Recognizable vintage cook stove, but flawed by illogical door hardware layout, distorted stovetop details, and flat texturing."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "This model clearly reads as an 1880s cast-iron wood-burning kitchen cook stove with black iron, nickel trim, and a stovepipe, matching the intended historical context very well.",
+   "problems": [],
+   "summary": "The model is visually accurate and well-proportioned, with realistic worn cast iron and nickel textures. All major components are present and correctly placed, and there are no visible defects, floating parts, or texture issues. This asset is ready for use in historical and cultural scenery."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "glb_sha256": "c5cb1b8a9122eeb3c3e62321f4ea11c19973551cb89340ac9c8fb1679db20ae5",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

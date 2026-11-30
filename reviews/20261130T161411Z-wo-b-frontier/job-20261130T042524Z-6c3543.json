@@ -1,0 +1,98 @@
+{
+ "id": "job-20261130T042524Z-6c3543",
+ "title": "Blacksmith Anvil Stump",
+ "at": "2026-11-30T16:15:46.445Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "An anvil with a hammer and tongs on a tall wooden stump; the overall silhouette is right, but the tongs are an unreadable flat blob and the stump looks like smooth sculpted clay rather than weathered 1880s oak.",
+   "problems": [
+    {
+     "part": "Tongs on anvil face",
+     "problem": "The tongs are a flattened, melted-looking shape. In the front and rear views they read as a thin disc wider than the anvil face, not as jaws and reins.",
+     "severity": "major"
+    },
+    {
+     "part": "Hammer handle",
+     "problem": "In the three-quarter view the handle angles down past the anvil's waist and looks like it floats beside the body. In the side and front views it sits level over the face. Its contact with the head and the anvil is unclear.",
+     "severity": "major"
+    },
+    {
+     "part": "Oak stump surface",
+     "problem": "The stump has soft, rounded, clay-like vertical lobes and a flat, smeary brown texture. This does not read as realistic weathered oak bark or split wood, which the brief asks for.",
+     "severity": "major"
+    },
+    {
+     "part": "Stump top",
+     "problem": "There are no end-grain growth rings or cut-wood detail. The top is a dirt-speckled flat brown, and the rear view looks almost untextured.",
+     "severity": "minor"
+    },
+    {
+     "part": "Stump-to-anvil proportion",
+     "problem": "The stump is very tall and wide compared with the anvil, so the anvil looks undersized for a working blacksmith setup.",
+     "severity": "minor"
+    },
+    {
+     "part": "Anvil iron texture",
+     "problem": "The body texture is fine-grained noise with painted-looking highlight streaks on the waist. It lacks convincing forged or scaled iron detail, and the horn's grey gradient reads as plastic.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hammer head",
+     "problem": "The head is lumpy and blob-shaped. In the rear view its texture is washed out to light grey, which does not match the rest of the iron.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The anvil's silhouette and placement on the stump work, but the tongs are an unreadable flat blob and the hammer handle looks like it floats. The stump reads as smooth clay rather than weathered oak, which falls short of the realistic historical brief. Rebuild the tongs, seat the hammer properly, and retexture the stump and iron before adding this to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Stylized cartoon anvil on a wooden log with tools.",
+   "problems": [
+    {
+     "part": "tongs and hammer",
+     "problem": "Geometry is flattened and clipping directly into the anvil face.",
+     "severity": "major"
+    },
+    {
+     "part": "wood stump",
+     "problem": "Shading and texturing appear stylized and clay-like rather than realistic weathered oak.",
+     "severity": "minor"
+    },
+    {
+     "part": "anvil base",
+     "problem": "Noticeable texture stretching and smearing along the foot edges.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset has stylized materials rather than realistic textures, and the tools on top are poorly integrated and clipping."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A blacksmith's anvil mounted on a wooden stump, with a hammer and tongs on top; it convincingly matches an 1880s frontier blacksmith setup.",
+   "problems": [],
+   "summary": "This model is visually strong and fits the intended historical context well. The iron and wood textures are realistic, and the proportions and arrangement of the anvil, stump, hammer, and tongs are appropriate. No major defects or visible issues are present; this asset is ready for use in the library."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "glb_sha256": "59d0cf39f5254dfccba7f0b10768a9852f0849e5c25e05d1d65eaa8e0327a3a4",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

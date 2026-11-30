@@ -1,0 +1,129 @@
+{
+ "id": "job-20261130T061932Z-d5e74b",
+ "title": "Frontier Produce Cart",
+ "at": "2026-11-30T16:16:55.022Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A wooden handcart loaded with crates of fruit and lumpy yellow potatoes, but it has four wheels with broken, twig-like spokes rather than the specified two-wheeled pushcart with iron-rimmed wheels.",
+   "problems": [
+    {
+     "part": "Wheel layout (side left and three-quarter views)",
+     "problem": "The cart has two wheels per side, four in total, so it is not the requested two-wheeled pushcart. The two left wheels nearly touch at the rims with no clearance between them.",
+     "severity": "major"
+    },
+    {
+     "part": "Wheel spokes (all wheels, clearest in side left and three-quarter views)",
+     "problem": "The spokes are fragmented, bent and twig-like, with gaps. Many do not connect to the hub or rim, and they are streaked with stray yellow and orange texture fragments. They read as broken scan debris, not turned wooden spokes.",
+     "severity": "major"
+    },
+    {
+     "part": "Wheel rims",
+     "problem": "The rims are a uniform dark purple-brown with no visible iron tyre band or metallic material, so the iron-rimmed wheels are missing.",
+     "severity": "major"
+    },
+    {
+     "part": "Potatoes (front-right crate and top crate)",
+     "problem": "The potatoes are melted, blobby lumps in an oversaturated orange-yellow. They read as cheese or dough, not potatoes.",
+     "severity": "major"
+    },
+    {
+     "part": "Apples and fruit (top crate and front-left crate)",
+     "problem": "The fruit is lumpy and faceted with smeared red and green colour. Several pieces intersect each other and the crate posts. Pears are mixed in, which the brief does not call for.",
+     "severity": "minor"
+    },
+    {
+     "part": "Bed interior, right side wall (three-quarter view)",
+     "problem": "A large dark purple stain or baked-shadow patch covers the inner side board, so the colour there is wrong.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wood surfaces (bed, crates, handles)",
+     "problem": "The wood is a flat grey-brown sprinkled with black speckle noise and shows little weathered grain. The bed sides are solid planks rather than slatted.",
+     "severity": "minor"
+    },
+    {
+     "part": "Front-left lower crate (front view)",
+     "problem": "Apples sit at bed level in front of and under the crate, where they appear to spill through or clip the crate's front face.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall silhouette reads as a produce cart, but it has four wheels instead of two. The wheel spokes are broken, disconnected fragments, and the iron rims are missing. The potatoes look like melted orange blobs, and the wood texture is speckled and flat, so the wheels and produce need rebuilding before this goes into the Frontier Town library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "wooden market produce cart with crates of fruit",
+   "problems": [
+    {
+     "part": "wheel spokes",
+     "problem": "Spokes are severely distorted, melted, and broken.",
+     "severity": "major"
+    },
+    {
+     "part": "produce",
+     "problem": "Produce geometry is blobby and fused together without distinct separation.",
+     "severity": "major"
+    },
+    {
+     "part": "running gear",
+     "problem": "Configured with four wheels instead of the requested two-wheeled pushcart.",
+     "severity": "minor"
+    },
+    {
+     "part": "materials",
+     "problem": "Textures appear muddy and lack defined weathered PBR details.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset displays heavy photogrammetry or generative mesh artifacts, particularly melted wheel spokes and blobby produce, requiring major geometry and texture cleanup."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This reads as a wooden frontier produce cart with crates of apples and potatoes, but the wheels and some textures are problematic.",
+   "problems": [
+    {
+     "part": "Wheels (all)",
+     "problem": "Spokes are extremely irregular, bent, and appear melted or broken, which is unrealistic and visually distracting for a historical asset.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear right panel",
+     "problem": "Texture stretching and visible UV seams, especially on the inner rear right panel, breaking immersion.",
+     "severity": "major"
+    },
+    {
+     "part": "Produce (apples/potatoes)",
+     "problem": "Some produce shapes are lumpy and indistinct, making it hard to clearly identify apples and potatoes.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wooden slats (cart bed)",
+     "problem": "Some slats appear slightly warped or uneven, which could be intentional for weathering, but the effect is inconsistent.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall form and intent are clear, but the wheel spokes are highly unrealistic and need to be fixed for historical accuracy. The rear panel texture seam is also a major distraction. Improving the produce shapes and refining the wood weathering will help, but the wheels and UVs must be addressed first."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "54cb1a472ebe7f1a1690cddb4e001711ae8d035ea82ba6016f7be10a2ac82cc2",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

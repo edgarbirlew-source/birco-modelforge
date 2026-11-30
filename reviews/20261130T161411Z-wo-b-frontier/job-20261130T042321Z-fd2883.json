@@ -1,0 +1,119 @@
+{
+ "id": "job-20261130T042321Z-fd2883",
+ "title": "Saloon Bar Counter",
+ "at": "2026-11-30T16:15:12.967Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A long dark-wood saloon bar with raised carved front panels, pilasters, a wraparound foot rail and an overhanging top; the overall form fits an 1880s frontier bar, but the surface textures and the top fall well short of the brief.",
+   "problems": [
+    {
+     "part": "End panels, countertop edge and plinth (front and rear views)",
+     "problem": "A dense black and white speckle noise covers the surfaces. It reads as a texture or bake artifact, not as believable worn varnish.",
+     "severity": "major"
+    },
+    {
+     "part": "Foot rail",
+     "problem": "The rail is a flat dull tan with dark speckles and no metallic sheen or highlights. It does not read as polished brass.",
+     "severity": "major"
+    },
+    {
+     "part": "Countertop surface (three-quarter view)",
+     "problem": "The ends of the top carry flat light-grey rectangular patches that look like missing or placeholder texture. The top is a pale mauve-brown that does not match the dark-stained oak body.",
+     "severity": "major"
+    },
+    {
+     "part": "Back of counter / bartender side (three-quarter view)",
+     "problem": "The area behind the top is open and dark red-speckled, with grey blocks protruding. It looks unfinished rather than like back-bar shelving or a solid back.",
+     "severity": "major"
+    },
+    {
+     "part": "Plinth below the foot rail on the end faces (front and rear views)",
+     "problem": "A blotchy beige smear sits on the dark wood base, a visible texture artifact.",
+     "severity": "minor"
+    },
+    {
+     "part": "Foot rail feet",
+     "problem": "The feet are plain white-grey blobs that do not match the brass rail material.",
+     "severity": "minor"
+    },
+    {
+     "part": "Recessed wood inset in countertop",
+     "problem": "The bar surface is sunk inside a raised frame rather than being a continuous polished bar top, which is an odd shape for a serving counter.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The bar's silhouette and the carved front panels with pilasters suit an 1880s saloon. However, the textures are heavily speckled with noise, the brass rail does not look like brass, and the top has grey placeholder-like patches. The back side also looks unfinished. Retexture the wood and brass, and close off or detail the bartender side, before adding this to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "wooden saloon bar counter",
+   "problems": [
+    {
+     "part": "countertop rear",
+     "problem": "Gaps, missing geometry, and unfinished cavities along the back edge",
+     "severity": "major"
+    },
+    {
+     "part": "foot rail",
+     "problem": "Unrealistic symmetrical placement wrapping to the bartender side",
+     "severity": "minor"
+    },
+    {
+     "part": "textures",
+     "problem": "Noticeable noise and speckling artifacts across surfaces",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The front styling matches the period concept well, but incomplete rear geometry and noisy textures require correction before library inclusion."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This reads as an old-fashioned wooden bar counter with a brass foot rail, matching the 1880s saloon bar intent, but the textures and materials fall short of realism.",
+   "problems": [
+    {
+     "part": "wood surfaces (all views)",
+     "problem": "Wood texture appears flat and lacks realistic depth or gloss; varnish wear is not convincingly rendered and looks like uniform noise rather than natural wear patterns.",
+     "severity": "major"
+    },
+    {
+     "part": "brass foot rail (all views)",
+     "problem": "Brass material is dull and lacks the reflective, polished look; wear is represented as speckled noise rather than plausible scuffs or tarnish.",
+     "severity": "major"
+    },
+    {
+     "part": "top surface (three quarter view)",
+     "problem": "Rectangular patches on the bar top look like texture errors or placeholder marks, breaking immersion.",
+     "severity": "major"
+    },
+    {
+     "part": "side panels (side/rear views)",
+     "problem": "Heavy speckling/noise on the wood, especially on the sides, looks artificial and distracts from the intended worn look.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model's shape and proportions are appropriate for a frontier saloon bar, but the textures and materials need significant improvement. The wood and brass both suffer from unrealistic, noisy wear patterns, and the bar top has visible texture artifacts. Rework the materials for more natural, believable wear and polish, and fix the bar top texture errors before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "e19d8a6946f7736946c9247f8ab5e2d169bdddfb66d16a4123d844d1c1f11d45",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

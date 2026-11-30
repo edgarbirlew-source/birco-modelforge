@@ -1,0 +1,119 @@
+{
+ "id": "job-20261130T031216Z-063be7",
+ "title": "Prairie Schooner Wagon",
+ "at": "2026-11-30T16:14:43.353Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as a canvas-topped prairie schooner with bows, a wooden bed and four spoked wheels, but it has no tongue, the iron tires are not distinct, and there are baked-in texture artifacts across the canvas and running gear.",
+   "problems": [
+    {
+     "part": "Front end / running gear",
+     "problem": "No wagon tongue, hounds or hitch is visible in any view. The front and rear look almost identical, so the wagon has no way to be drawn and its front is hard to tell from its back.",
+     "severity": "major"
+    },
+    {
+     "part": "Canvas bonnet, front and rear openings",
+     "problem": "Dense black speckle noise covers the canvas edges and puckered hems, most heavily along the top arch and sides in the front and rear views.",
+     "severity": "major"
+    },
+    {
+     "part": "Wheels, hubs and axles",
+     "problem": "White and silver highlight streaks are baked into the texture on the rims, spokes, hub caps and the exposed axle bar (front and rear views), so the metal reads as smeared paint instead of iron.",
+     "severity": "major"
+    },
+    {
+     "part": "Underside of wagon bed (side view)",
+     "problem": "Loose white blobs sit at the base of the bed near the side box and below the canvas tie-downs, looking like stray geometry or texture-projection errors.",
+     "severity": "major"
+    },
+    {
+     "part": "Wheel rims",
+     "problem": "The iron tires are the same dark brown as the wooden felloes, so they do not read as iron-rimmed.",
+     "severity": "minor"
+    },
+    {
+     "part": "Canvas side panels",
+     "problem": "Isolated dark smudge marks on each side panel, two per side in the side view, look like texture errors rather than deliberate stains or tears.",
+     "severity": "minor"
+    },
+    {
+     "part": "Undercarriage between axles",
+     "problem": "The bolster, kingpin and brake area look melted and blobby, with no clear hardware shapes.",
+     "severity": "minor"
+    },
+    {
+     "part": "Wagon bed wood",
+     "problem": "The bed wood is a flat, uniform grey-brown with very little visible grain or weathering, short of the brief's call for realistic weathered hardwood.",
+     "severity": "minor"
+    },
+    {
+     "part": "Spokes (side view)",
+     "problem": "Some spokes look doubled or fused near the hubs, giving the wheels an irregular look.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape is a convincing covered wagon and would read well at a distance in the frontier town scene. It is missing the tongue and hitch, and the canvas and running gear carry speckle and white-smear texture artifacts. Add the tongue, clean the textures, and give the iron tires and weathered wood distinct materials before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "covered wagon",
+   "problems": [
+    {
+     "part": "canvas cover",
+     "problem": "Unnatural dark blotches and noisy silhouette edges",
+     "severity": "minor"
+    },
+    {
+     "part": "running gear and wheels",
+     "problem": "Melted geometry, noisy artifacts on spokes, and missing tongue assembly",
+     "severity": "major"
+    },
+    {
+     "part": "wagon front/rear",
+     "problem": "Front and rear profiles are identical with no visible driver seat or distinct tailgate",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Recognizable prairie schooner silhouette, but suffers from noisy edges, fused undercarriage components, and identical front/rear detailing."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "This model clearly reads as an 1870s prairie schooner covered wagon, with accurate proportions, spoked wheels, and a realistic canvas bonnet.",
+   "problems": [
+    {
+     "part": "canvas bonnet (front and rear views)",
+     "problem": "Some visible speckling/noise on the texture, especially along the top edge, which slightly detracts from realism.",
+     "severity": "minor"
+    },
+    {
+     "part": "canvas bonnet (side view)",
+     "problem": "Small black marks or tears on the canvas texture may be overly stylized or repetitive.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This is a strong, recognizable prairie schooner wagon with good overall proportions and detail. The wood and canvas textures are generally convincing, though the bonnet texture could be improved by reducing speckling and refining the marks. Suitable for historical scenes as is, but a minor texture polish would make it excellent."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "glb_sha256": "39872ce20df4f0aab6aa8304b13f74e5756861abbeb2b95735eda5e031541c55",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

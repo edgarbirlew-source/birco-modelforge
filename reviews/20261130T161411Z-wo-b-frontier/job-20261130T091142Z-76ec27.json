@@ -1,0 +1,119 @@
+{
+ "id": "job-20261130T091142Z-76ec27",
+ "title": "Frontier Boardwalk Section",
+ "at": "2026-11-30T16:17:24.225Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A weathered plank boardwalk with a timber hitching rail and a tall carved post with a chain, but the required horse water trough is only a tiny hollow box at the post's base, so the model only partly matches the brief.",
+   "problems": [
+    {
+     "part": "Water trough (left end, beside the post)",
+     "problem": "The trough is a small, shallow box barely wider than the post. It does not read as a wooden horse trough. It has no visible water, staves or iron bands.",
+     "severity": "major"
+    },
+    {
+     "part": "Water trough placement (side and rear views)",
+     "problem": "The trough box hangs off the left end of the deck. Its bottom sits below the deck lip, so it looks wedged into the edge rather than standing on the ground or the boardwalk.",
+     "severity": "major"
+    },
+    {
+     "part": "Chain between post and first rail upright",
+     "problem": "The chain is untextured bright white/grey and lumpy. It reads as a smeared blob rather than iron links, with no rust or metal material.",
+     "severity": "major"
+    },
+    {
+     "part": "Curved loops at the base of the post (front and rear views)",
+     "problem": "Two thin arched pieces (rope or hose) splay from the post to the deck. They are lumpy, have no clear purpose and look like stray geometry.",
+     "severity": "minor"
+    },
+    {
+     "part": "Overall materials",
+     "problem": "Wood, iron and trim all share one flat greyish-brown tone. There is no visible iron texture anywhere and little colour variation for weathered wood.",
+     "severity": "minor"
+    },
+    {
+     "part": "Right end of deck (three-quarter and side views)",
+     "problem": "A notched step juts out at the deck's far corner. It looks like an unfinished cut rather than intentional trim.",
+     "severity": "minor"
+    },
+    {
+     "part": "Post and rail ornament knobs",
+     "problem": "The round knobs and bolt details are soft and blobby, with uneven surfaces typical of a melted scan.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The boardwalk deck and hitching rail are readable and acceptably weathered. However, the water trough is far too small and pokes awkwardly off the deck edge, and the chain has no iron material at all. Rebuild the trough at proper size on the ground beside the walk, give the chain a real metal texture and clean up the stray loops before this goes into the Frontier Town set."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "wooden boardwalk with hitching rail and melted photogrammetry-style fixtures",
+   "problems": [
+    {
+     "part": "entire asset",
+     "problem": "blobby, melted geometry lacking crisp architectural edges",
+     "severity": "major"
+    },
+    {
+     "part": "textures",
+     "problem": "muddy, uniform brown coloring with poor material definition between wood and iron",
+     "severity": "major"
+    },
+    {
+     "part": "chain/rope",
+     "problem": "poorly resolved white mass bridging post and rail",
+     "severity": "minor"
+    },
+    {
+     "part": "water trough and post",
+     "problem": "indistinct shapes merged into boardwalk edge",
+     "severity": "major"
+    }
+   ],
+   "summary": "Asset exhibits soft, melted geometry and low-detail textures typical of raw scans. Structural elements require sharper modeling and distinct material separation."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 8,
+   "looks_like": "This model clearly reads as a frontier town boardwalk section with a hitching post, raised planks, a timber rail, and a water trough, matching the intended 1880s setting.",
+   "problems": [
+    {
+     "part": "Wooden planks (deck)",
+     "problem": "Some plank edges and seams are overly uniform and lack depth, making the surface appear slightly flat and less realistic.",
+     "severity": "minor"
+    },
+    {
+     "part": "Iron chain",
+     "problem": "The chain appears a bit stiff and lacks the natural sag and irregularity of a real hanging chain.",
+     "severity": "minor"
+    },
+    {
+     "part": "Textures (general)",
+     "problem": "Wood and iron textures are somewhat low in contrast and detail, resulting in a slightly muddy look from some angles.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model captures the intended subject and era well, with all major features present and correctly placed. Minor improvements to plank depth, chain realism, and texture sharpness would enhance realism, but nothing major is visibly wrong. Suitable for PDF 15 historical scenery use."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "glb_sha256": "a0e8151b141bf57ab1fdd088dc4c797d046b80c806e9dfcbb7b49ed4bd498fb3",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
