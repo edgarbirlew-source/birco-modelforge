@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T113858Z-2ee0d5_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make red brick wall with mortar",
+ "name": "Red Brick Wall",
+ "material": {
+  "res": "2k",
+  "tile_m": 1.2,
+  "class": "masonry"
+ },
+ "source": "ModelForge material build 20261130T113858Z-2ee0d5: owner's words \"make red brick wall with mortar\"; 2k, one tile = 1.2 m, class masonry.",
+ "app_build": {
+  "id": "20261130T113858Z-2ee0d5",
+  "name": "Red Brick Wall",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make red brick wall with mortar",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 1.2,
+   "class": "masonry"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Masonry and Stone",
+  "photos": []
+ }
+}

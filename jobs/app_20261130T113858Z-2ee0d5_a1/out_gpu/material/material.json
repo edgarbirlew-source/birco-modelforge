@@ -1,0 +1,146 @@
+{
+ "name": "Red Brick Wall",
+ "class": "masonry",
+ "tile_m": 1.2,
+ "resolution": "2k",
+ "source_px": 1024,
+ "normal_convention": "OpenGL (+Y)",
+ "color_space": {
+  "basecolor": "sRGB",
+  "other": "linear"
+ },
+ "flags": {
+  "opacity": false,
+  "transmission": false,
+  "emissive": false,
+  "subsurface": false
+ },
+ "maps": {
+  "mat_basecolor_1k.png": {
+   "map": "basecolor",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "04ab2caee7e9ef7f161617b89de26491e9e09d9359b36b8c678188c88deb9d50",
+   "bytes": 2099144
+  },
+  "mat_normal_1k.png": {
+   "map": "normal",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "9c5f27899c0ea0b91cc4ff1be56ebe7fcebda29f9feeedd9a21f2723f83535d6",
+   "bytes": 1225893
+  },
+  "mat_roughness_1k.png": {
+   "map": "roughness",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "aa059e53e8d7156341feccd44dda6b31024babb4694999313d3f590c833f86c7",
+   "bytes": 500863
+  },
+  "mat_metallic_1k.png": {
+   "map": "metallic",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+   "bytes": 1097
+  },
+  "mat_ao_1k.png": {
+   "map": "ao",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "1623859f24daa9590b0b53f1210d108416362cbfb13971144aa5cefea533ab55",
+   "bytes": 284357
+  },
+  "mat_height_1k.png": {
+   "map": "height",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "f509db8457bda073530cfd611336bf2c069f3ad0b9e984770f59252cd385565f",
+   "bytes": 1645920
+  },
+  "mat_basecolor_2k.png": {
+   "map": "basecolor",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "a687f126a726956995fdec78cc486b6a47cb04880072e808c02946c3d305a624",
+   "bytes": 6036777
+  },
+  "mat_normal_2k.png": {
+   "map": "normal",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "2164e0fa9b708e3de39ade10b287983296c7048c09c383487674b987915f2fc8",
+   "bytes": 3578771
+  },
+  "mat_roughness_2k.png": {
+   "map": "roughness",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "c6e203c249eb85c836f449747ba78be162caec37f9cb386024681491ca9d0ff4",
+   "bytes": 1451038
+  },
+  "mat_metallic_2k.png": {
+   "map": "metallic",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e7e746011b4aa5eb384e36b062d5d0689172afe30d3a2e0a40cd35696ea12d0b",
+   "bytes": 4145
+  },
+  "mat_ao_2k.png": {
+   "map": "ao",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "bb2da6b6fd18a28f5deea04f51fb4bc167dbffb30ccd4f2c2166808345c41368",
+   "bytes": 908535
+  },
+  "mat_height_2k.png": {
+   "map": "height",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "6b4263bfa8e9d7a865b5c0785a4e8158adb8d40776a448899c05dee921206193",
+   "bytes": 6091057
+  }
+ },
+ "height_range_m": 0.02057,
+ "preview": "preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = 1.200 m)",
+ "derived_by": "engine/materials/derive_pbr.py (deterministic)",
+ "checks": [
+  {
+   "name": "Base colour tiles without a seam",
+   "pass": true,
+   "detail": "seam step 1.01x a normal pixel step (was 1.01x before)"
+  },
+  {
+   "name": "Normal map tiles without a seam",
+   "pass": false,
+   "detail": "1.61x"
+  },
+  {
+   "name": "Maps for every tier up to 2k",
+   "pass": true,
+   "detail": "1k, 2k"
+  },
+  {
+   "name": "Native resolution",
+   "pass": null,
+   "detail": "base colour generated at 1024 px; larger tiers are upsampled, not new detail"
+  },
+  {
+   "name": "Physical values",
+   "pass": null,
+   "detail": "roughness and metallic are masonry class defaults shaped by the image, not measured"
+  }
+ ]
+}
