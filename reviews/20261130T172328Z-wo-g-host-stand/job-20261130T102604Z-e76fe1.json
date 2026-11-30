@@ -1,0 +1,139 @@
+{
+ "id": "job-20261130T102604Z-e76fe1",
+ "title": "Restaurant Host Stand",
+ "at": "2026-11-30T17:24:11.553Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A tall walnut podium with a sloped top and a horizontal slot, recognisable as a host stand, but the lamp, brass kick plate and lower shelf do not match the brief, and the top and side surfaces have visible defects.",
+   "problems": [
+    {
+     "part": "Top writing surface / interior of upper box",
+     "problem": "The angled top is missing or open, so the upper box shows a hollow interior. A pure black rectangular void sits in the middle of it, which looks like missing geometry or a hole.",
+     "severity": "major"
+    },
+    {
+     "part": "Task lamp (rear-left corner of top)",
+     "problem": "It reads as a bare T-shaped rod with a wooden crossbar, with no shade, head or bulb, so it does not look like a lamp. The rod also has a grey smeared texture.",
+     "severity": "major"
+    },
+    {
+     "part": "Side panels (both sides, full height)",
+     "problem": "The sides are a flat, untextured brown with no walnut grain, which clashes with the grained front panel. This suggests missing or collapsed texture mapping.",
+     "severity": "major"
+    },
+    {
+     "part": "Upper panel faces (front upper panel and upper sides)",
+     "problem": "Scattered dark and light speckle noise across the surface looks like texture artifacts or dirt rather than veneer.",
+     "severity": "major"
+    },
+    {
+     "part": "Kick plate (base band)",
+     "problem": "It is a flat, matte tan-ochre band with no metallic sheen or brushed pattern, so it does not read as brushed brass.",
+     "severity": "major"
+    },
+    {
+     "part": "Lower shelf",
+     "problem": "No lower shelf is visible in any view. The lower body is a closed box.",
+     "severity": "major"
+    },
+    {
+     "part": "Menu slot strip below upper panel",
+     "problem": "The slot interior shows blotchy light patches in the three-quarter view, and the slot reads as a black cut with speckles in the straight-on view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lower body below the overhang",
+     "problem": "A dark shadow band directly below the upper overhang looks heavy and blotchy.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall silhouette works as a podium-style host stand with an angled top and a menu slot. However, the top is open with a black void, the lamp is just a rod, the sides have no wood texture, the kick plate is not brass and the lower shelf is missing. Fix the geometry, add a proper lamp and shelf, and redo the materials before adding this to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "a simplified wooden podium with a crude mounted lamp",
+   "problems": [
+    {
+     "part": "task lamp",
+     "problem": "Primitive geometry with distorted, burnt texturing artifacts",
+     "severity": "major"
+    },
+    {
+     "part": "top cavity",
+     "problem": "Hollow interior displays black clipping voids and texture stretching",
+     "severity": "major"
+    },
+    {
+     "part": "side panels",
+     "problem": "Flat color lacking wood grain texture visible on the front",
+     "severity": "minor"
+    },
+    {
+     "part": "kick plate",
+     "problem": "Lacks metallic shader properties for brushed brass",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset needs refinement on the task lamp geometry, interior cavity construction, and consistent PBR material definitions across all surfaces."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This reads as a podium or host stand with a wood finish, brass base, and a lamp, but the materials and details are not convincingly photorealistic.",
+   "problems": [
+    {
+     "part": "wood surfaces",
+     "problem": "Wood texture is blurry, low-res, and lacks depth or gloss variation; looks flat and artificial rather than photorealistic veneer.",
+     "severity": "major"
+    },
+    {
+     "part": "brass kick plate",
+     "problem": "Kick plate material is dull and muddy, lacking the reflective, brushed metallic look of real brass.",
+     "severity": "major"
+    },
+    {
+     "part": "task lamp",
+     "problem": "Lamp stem and handle have inconsistent shading and the handle appears to float slightly above the stem; the lamp head is missing or not clearly defined.",
+     "severity": "major"
+    },
+    {
+     "part": "menu slot",
+     "problem": "Interior of the menu slot is very dark and lacks any visible detail or separation for menus; looks like a black void.",
+     "severity": "minor"
+    },
+    {
+     "part": "edges and corners",
+     "problem": "Edges are overly rounded and lack the crispness expected in a veneered furniture piece; this softens the realism.",
+     "severity": "minor"
+    },
+    {
+     "part": "surface wear/dirt",
+     "problem": "Random speckling and dirt on the surfaces is inconsistent with a well-maintained restaurant prop and looks like texture artifacting.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape and proportions are correct for a host stand, but the materials fall short of photorealism. The wood and brass both need improved, higher-res, and more realistic textures. The lamp detail is unclear and needs refinement. Address these issues for a convincing restaurant asset."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "8fdd980aa07be907c55df3a36efee3e66865a9fa414a7ab4733bf599328118d5",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
