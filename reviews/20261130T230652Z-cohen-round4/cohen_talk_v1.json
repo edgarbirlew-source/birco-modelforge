@@ -1,0 +1,144 @@
+{
+ "id": "cohen_talk_v1",
+ "title": "Cohen (fixed: hands, eyes, chin) · layers, all moves, voice",
+ "at": "2026-11-30T23:07:12.715Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A photo-scanned teenage boy in a hoodie, shorts and sneakers with swappable hair, hats and glasses; the face, beanie, cap and glasses work, but the neck and nape poke through the hoodie, the bald and buzz scalps are blotchy, and the clothing has patches and ragged edges.",
+   "problems": [
+    {
+     "part": "Nape / back of hoodie collar",
+     "problem": "In every back view (own hair, bald, buzz, beanie, cap and grey back), brown skin-coloured triangular patches poke through the hoodie at the upper back under the hood. The neck is still breaking through the collar.",
+     "severity": "major"
+    },
+    {
+     "part": "Red hoodie, back and front",
+     "problem": "When painted red, skin and hair-coloured patches show at the hood and collar (red back and red front tops). Darker red blotches also run across the chest, shoulders and side, so the hoodie does not recolour evenly.",
+     "severity": "major"
+    },
+    {
+     "part": "Bald base scalp",
+     "problem": "A darker smeared band runs across the forehead and temples where the old hairline was. The scalp does not blend cleanly into the face skin, so it reads as a texture seam rather than a clean bald head.",
+     "severity": "major"
+    },
+    {
+     "part": "Buzz cut",
+     "problem": "From the front it reads as a muddy, patchy dark smear over the forehead with an uneven, blurry hairline. From the back it looks fine, but the front does not read as a buzz cut.",
+     "severity": "major"
+    },
+    {
+     "part": "Own hair layer",
+     "problem": "It has a helmet-like photo-texture shell with a hard, jagged edge. In the side views the back of the head bulges out lumpily, with a notched silhouette near the neck.",
+     "severity": "minor"
+    },
+    {
+     "part": "Grey hoodie back",
+     "problem": "There is a darker grey blotch on the right shoulder blade, and the hood top looks smeared with hair or skin colour.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shorts hem and waist",
+     "problem": "The shorts hem is ragged and frayed with jagged torn edges, both in Cheer from below and in the legs view. A flat black band also shows between the hoodie hem and the shorts.",
+     "severity": "minor"
+    },
+    {
+     "part": "Socks and shoes",
+     "problem": "The socks are chunky, low-detail black cuffs. The sneakers are a plain untextured grey with a slightly lumpy sole, which looks unfinished next to the photo-real body.",
+     "severity": "minor"
+    },
+    {
+     "part": "Cap",
+     "problem": "The cap sits slightly high on the head, with a visible gap and edge above the ears on the right side.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The face, beanie, cap and both pairs of glasses fit well and look convincing. However, the neck still pokes through the back of the hoodie in every back view, and the red hoodie shows skin patches and blotches. The bald and buzz-cut scalps also have a muddy smear across the forehead. Fix the collar and nape, the even recolouring, and the scalp blend before release, then tidy the shorts hem and the footwear."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A raw photogrammetry scan of a teenage boy with hastily fitted accessories and crude geometry repairs.",
+   "problems": [
+    {
+     "part": "Nape and hoodie collar",
+     "problem": "Severe torn polygonal edges, jagged geometry, and visible gaps/holes at the back of the neck where it meets the hoodie collar across all rear views.",
+     "severity": "major"
+    },
+    {
+     "part": "Shorts hem and crotch",
+     "problem": "The underside and hem of the shorts have broken, jagged geometry and open holes into empty space visible from lower angles.",
+     "severity": "major"
+    },
+    {
+     "part": "Knees and leg topology",
+     "problem": "The knee joints suffer from pinched, faceted, and broken deformation/creasing, making the legs look disconnected or fractured.",
+     "severity": "major"
+    },
+    {
+     "part": "Glasses and sunglasses",
+     "problem": "The frame temples do not hook properly over the ears; they clip straight into the hair mesh and float away from the side of the head.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ears and head textures",
+     "problem": "Ears exhibit heavy photogrammetry melting and lumpy scanning artifacts; the buzz-cut hair option is a blurry, muddy smudge texture painted directly onto the bald scalp.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hoodie recolour",
+     "problem": "The red hoodie texture is a harsh, oversaturated flat fill that flattens out wrinkles and details.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This asset is far from ready. While the facial likeness is intact, the model suffers from major structural issues: the back of the neck has ripped, open geometry at the hoodie seam, the shorts have jagged open holes underneath, and the knee joints deform horribly. Retopology, cleanup around clothing hems/collars, and proper accessory rigging are required before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 7,
+   "looks_like": "A realistic 3D teenage boy avatar with swappable hair, hats, glasses, and recolourable clothing, matching the intended layered Cohen model closely.",
+   "problems": [
+    {
+     "part": "hoodie (neck/collar, back)",
+     "problem": "Visible torn or jagged patches at the neck join and nape, especially from the back, where the hoodie meets the skin. These look like unfinished geometry or texture holes.",
+     "severity": "major"
+    },
+    {
+     "part": "shorts (hem)",
+     "problem": "The hem of the shorts is visibly jagged and uneven, with torn-looking edges that break the realism and look unfinished.",
+     "severity": "major"
+    },
+    {
+     "part": "hoodie (lining, inside collar)",
+     "problem": "The inside of the hoodie collar and hood shows some rough, faceted geometry and inconsistent colour, especially visible in the Cheer pose and back views.",
+     "severity": "minor"
+    },
+    {
+     "part": "hair and hats (fit)",
+     "problem": "The hats and hair fit well overall, but the beanie and cap show a slight floating effect at the edges, not fully hugging the scalp in some angles.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The avatar is impressively realistic and the modular hair, hats, and glasses fit the design intent well. However, the neck join and shorts hem have visible jagged or torn patches that break the illusion and must be fixed before release. The hoodie lining and hat fit could use minor polish, but the major issues are the neck and shorts. Address these for a clean, finished look."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "pictures": [
+  "cohen_talk_v1.jpg",
+  "extra 1_hair_front.jpg",
+  "extra 2_hair_back.jpg",
+  "extra 3_glasses.jpg",
+  "extra 4_hoodie.jpg",
+  "extra 5_cheer_legs_shoes.jpg"
+ ]
+}
