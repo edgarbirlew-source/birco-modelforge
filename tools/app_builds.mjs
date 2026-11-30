@@ -8,6 +8,7 @@
 //   node tools/app_builds.mjs finish  WORK GJ RUN       copy results to GJ, scale, send the model (or the reason) to the app
 //   node tools/app_builds.mjs split   WORK GJ RUN       split each finished one-piece model into named parts (engine/parts),
 //                                                       send the split copy back; MF_SPLIT=id,id also splits builds made before
+//   node tools/app_builds.mjs rig     WORK GJ RUN       MF_RIG_IDS=id:quadruped,id:flyer rigs builds made before (CPU, no cost)
 //
 // Workflow inputs added 2026-11-29 (all optional): MF_CATEGORY (folder path shown on the Models page), MF_RIG (humanoid,
 // quadruped, flyer or auto: rig the finished model on the runner's CPU with host/rig.mjs, no cost) and MF_MATERIAL
@@ -271,8 +272,30 @@ async function split() {
   }
 }
 
+// Rig builds already made (workflow input `rig_ids`, 2026-11-29): "id:quadruped,id:flyer" or plain ids (then `rig`, else
+// auto). Rig it with the extended clips on this runner's CPU, no cost; the rigged copy goes beside model.glb, which stays the
+// build as made. Skipped: builds the owner already approved (a new rigged copy would clear the decision) and builds that
+// already have a rigged copy.
+async function rigMade() {
+  const want = String(process.env.MF_RIG_IDS || '').split(',').map(x => x.trim()).filter(Boolean)
+    .map(x => { const [id, as] = x.split(':'); return { id: id.trim().replace(/^job-/, ''), as: String(as || process.env.MF_RIG || 'auto').trim().toLowerCase() }; });
+  for (let i = 0; i < want.length; i += 4) {
+    const batch = want.slice(i, i + 4);
+    const { builds: found } = await (await app('/api/inbox/builds/unsplit?ids=' + encodeURIComponent(batch.map(x => x.id).join(',')))).json();
+    for (const w of batch) {
+      const b = found.find(x => x.id === w.id);
+      if (!b) { console.log(w.id, 'not rigged: not a finished build'); continue; }
+      if (b.decision === 'approve') { console.log(w.id, 'skipped: already approved by the owner'); continue; }
+      if (b.rigged) { console.log(w.id, 'skipped: already has a rigged copy (' + b.rigged.join(', ') + ')'); continue; }
+      if (!Object.hasOwn(RIG_KIND, w.as)) { console.log(w.id, 'skipped: rig must be humanoid, quadruped, flyer or auto'); continue; }
+      const glb = Buffer.from(await (await app(b.model)).arrayBuffer());
+      await rigBuild({ ...b, rig: w.as }, `app_${b.id}_rig`, glb).catch(e => console.log(b.id, 'rig failed:', e.message));
+    }
+  }
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const run = { poll, prepare, finish, split }[cmd];
-  if (!run || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish|split WORK [GJ RUN]'); process.exit(2); }
+  const run = { poll, prepare, finish, split, rig: rigMade }[cmd];
+  if (!run || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish|split|rig WORK [GJ RUN]'); process.exit(2); }
   await run();
 }

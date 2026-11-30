@@ -382,7 +382,8 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
     if (p === '/api/inbox/builds/unsplit' && req.method === 'GET') {
       const want = (url.searchParams.get('ids') || '').split(',').map(x => x.trim().replace(/^job-/, '')).filter(x => ID.test(x));
       const all = (await gpuJobs()).filter(j => j.status === 'succeeded' && j.model && (want.length ? want.includes(j.id) : !j.parts && j.finished > new Date(Date.now() - 864e5).toISOString()));
-      return json(res, 200, { builds: all.slice(0, 4).map(j => ({ id: j.id, name: j.name, kind: j.kind, instruction: j.instruction, model: `/api/inbox/builds/model?id=${j.id}` })) });
+      return json(res, 200, { builds: all.slice(0, 4).map(j => ({ id: j.id, name: j.name, kind: j.kind, instruction: j.instruction, model: `/api/inbox/builds/model?id=${j.id}`,
+        decision: j.decision?.decision || null, rigged: j.rigged?.file ? (j.rigged.clips || []) : null, folder: j.folder || null })) });
     }
     if (p === '/api/inbox/builds/model' && req.method === 'GET') {
       const id = url.searchParams.get('id') || ''; if (!ID.test(id)) return send(res, 404, 'Not found');
