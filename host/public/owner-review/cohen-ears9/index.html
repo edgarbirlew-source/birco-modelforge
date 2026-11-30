@@ -10,6 +10,7 @@
   <script src="/mf-shell.js" defer></script>
   <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
   <script type="module" src="/owner-review/cohen-ears9/viewer.mjs"></script>
+  <script type="module" src="/owner-review/cohen-ears9/body.mjs"></script>
   <style>
     .pair { grid-template-columns: repeat(3, minmax(0,1fr)) !important; gap: 6px; }
     .pair.five { grid-template-columns: repeat(5, minmax(0,1fr)) !important; }
@@ -26,14 +27,47 @@
     .banner { border: 1px solid #e8590c; background: #fff7ef; color: #2b1a0e; border-radius: 6px; padding: 10px 12px; margin-bottom: 14px; }
     .banner b { color: #8a3206; }
     ul.notes { padding-left: 20px; }
+    .bodywrap { position: relative; max-width: 560px; margin: 0 auto; }
+    #body3d { display: block; width: 100%; aspect-ratio: 3 / 4; max-height: 78vh; background: #e2e3e2; border-radius: 5px; touch-action: none; }
+    #bodyLoad { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; }
   </style>
 </head>
 <body>
   <main>
     <header class="intro">
       <div><p class="eyebrow">Private · person avatar · not released</p><h1>Cohen ears review</h1></div>
-      <p>The ears-only change on the approved v7 face, 2026-11-29.</p>
+      <p>The full assembled avatar with the newest ears, then the ears-only changes on the approved v7 face.</p>
     </header>
+    <section class="panel" style="margin-bottom:16px">
+      <h2>Full body (newest)</h2>
+      <p class="banner"><b>For your review, not approved.</b> The approved v7 face with the ears12 ears, on his layered body with his own photo outfit (hoodie, shorts, socks and shoes). It replaces the old scan head and photo hair. Static rest pose: no rig, moves or separate hair yet. The live avatar, the library and the game are unchanged.</p>
+      <div class="bodywrap">
+        <canvas id="body3d" aria-label="Cohen full body, drag to turn, pinch or scroll to zoom"></canvas>
+        <button id="bodyLoad">Load the full body (20.6 MB)</button>
+      </div>
+      <p id="bodyStatus" role="status"></p>
+      <div class="group"><h3>View</h3><div class="btns" id="bodyViews">
+        <button data-bview="full" aria-pressed="true">Full body</button><button data-bview="head" aria-pressed="false">Head and shoulders</button><button data-bview="back" aria-pressed="false">Back</button></div></div>
+      <h3 style="margin-top:16px">How the head joins the body</h3>
+      <ul class="notes">
+        <li><b>Fit:</b> the v7 head was built in the scan's own coordinates, so it sits on the body with no move or scale. The typical gap is 1.5 to 2 mm.</li>
+        <li><b>Hoodie strip removed from the head:</b> the v7 head carried a grey strip of the old scan's hoodie below the neck. That strip is gone and his real hoodie shows. No face point was touched.</li>
+        <li><b>Old head and neck removed:</b> the old scan head and the skull under it are gone, with no gap left at the back of the neck.</li>
+        <li><b>Neck colour matched</b> to his jaw skin above the collar, so it no longer reads pale pink with dark specks.</li>
+        <li><b>Ears:</b> ears12, with the shading behind the ears made lighter so the backs of the ears don't go near-black. Their shape is unchanged.</li>
+      </ul>
+      <h3 style="margin-top:12px">Found in the check, not fixed yet</h3>
+      <ul class="notes">
+        <li><b>Spike on the back of the crown.</b> A small point at the upper back of the head reads like a little horn from the side and three-quarter views. It's in the approved v7 head too, so it isn't from the ears. Fixing it changes the scalp, so it's planned for the scalp and hair pass unless you want it now.</li>
+        <li><b>Neck colour from behind</b> still varies a little where the old hood rim was.</li>
+        <li><b>Heavy file:</b> 20.6 MB and about 467k triangles, so it loads only when you reach it. A lighter game version comes after approval.</li>
+        <li><b>Clothes</b> are the existing photo clothes with no new folds.</li>
+      </ul>
+      <h3 style="margin-top:12px">Self-check</h3>
+      <p>Full body from the front, three-quarter, side and back, then the head and neck from six angles, in this page's 3D light.</p>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_full_body_selfcheck.jpg" alt="Full-body self-check: body from four sides and head and neck from six angles" loading="lazy" width="2000" height="1188"></figure>
+    </section>
+
     <p class="banner"><b>New: ears12.</b> Builds on ears11, which you said was better: a real tragus (the small flap in front of the ear opening, now its own feature standing out about 4 mm), a cupped ear whose outer part stands up to 2.5 mm further out than the root so the front is a shallow cup instead of a flat plate, and a thicker rim that folds under 3 mm instead of 1.5 mm. Position, tilt and the face are unchanged.</p>
     <p class="banner"><b>ears11:</b> The same approved ear position, now deeper: the bowl and ear opening get their full depth, the rim is thicker and curls over the groove, the inner ridge, the bump in front of the opening and the lobe are stronger, the fine streaks are gone, and the deep parts carry their own shading so the depth shows in any light. The face is untouched.</p>
     <p class="banner"><b>ears10:</b> Same ear position you approved in ears9, with much more detail: a rolled rim with the groove inside it, the inner ridge and its upper branch, a deep bowl and ear opening, the small bumps in front of and below the opening, a fuller lobe, and colour taken sharply from his own ear photos (photo 6 for the right ear, photo 2 for the left). The face is untouched.</p>
