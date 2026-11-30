@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T103742Z-d1a575_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make woven linen fabric",
+ "name": "Woven Linen Fabric",
+ "material": {
+  "res": "2k",
+  "tile_m": 0.2,
+  "class": "fabric"
+ },
+ "source": "ModelForge material build 20261130T103742Z-d1a575: owner's words \"make woven linen fabric\"; 2k, one tile = 0.2 m, class fabric.",
+ "app_build": {
+  "id": "20261130T103742Z-d1a575",
+  "name": "Woven Linen Fabric",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make woven linen fabric",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 0.2,
+   "class": "fabric"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Fabric and Leather",
+  "photos": []
+ }
+}
