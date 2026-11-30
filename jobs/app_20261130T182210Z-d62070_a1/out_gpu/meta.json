@@ -1,0 +1,99 @@
+{
+ "job": {
+  "id": "app_20261130T182210Z-d62070_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_0.png",
+   "left": "photo_1.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261130T182210Z-d62070: owner's instruction \"make a warehouse selective pallet racking bay, two orange steel upright frames with diagonal bracing, three levels of blue box-beam load beams with wire mesh decking, holding two wooden pallets of shrink-wrapped cartons, real-world size about 2.7 m wide, 1.1 m deep and 4.9 m tall, photorealistic warehouse materials\". Owner-uploaded photos; built from the front, left, right views together.",
+  "app_build": {
+   "id": "20261130T182210Z-d62070",
+   "name": "Pallet Racking Bay",
+   "kind": "object",
+   "purpose": "warehouse prop, photorealistic warehouse materials",
+   "instruction": "make a warehouse selective pallet racking bay, two orange steel upright frames with diagonal bracing, three levels of blue box-beam load beams with wire mesh decking, holding two wooden pallets of shrink-wrapped cartons, real-world size about 2.7 m wide, 1.1 m deep and 4.9 m tall, photorealistic warehouse materials",
+   "size": {
+    "length_m": 2.7,
+    "basis": "owner said about 2.7 m wide, 1.1 m deep and 4.9 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "left": 1,
+    "right": 3
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Warehouse",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T182210Z-d62070&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T182210Z-d62070&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T182210Z-d62070&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T182210Z-d62070&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":18.4695928121}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":18.4695928121}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":18.4695928121,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "2cndnye3g93fmb",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 32.2,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 174.2,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 135.4,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 724999,
+  "faces": 1452294,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 515.5,
+ "texture_from": "front view",
+ "pod_total_s": 1114.4,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1156.6,
+ "cost_usd_estimate": 0.0707,
+ "finished_utc": "2026-11-30T18:46:36Z"
+}

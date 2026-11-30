@@ -1,0 +1,66 @@
+{
+ "id": "app_20261130T182200Z-0d749e_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T182200Z-0d749e: owner's instruction \"make an 1880s Victorian cast-iron pillar post box, tall cylindrical red painted cast-iron mailbox with domed cap, letter slot and royal-style embossed panel, realistic glossy painted iron textures for PDF 15 Historical and Cultural > Victorian Street 1880s\". Owner-uploaded photos; built from the front, left, back views together.",
+ "app_build": {
+  "id": "20261130T182200Z-0d749e",
+  "name": "Victorian Pillar Box",
+  "kind": "object",
+  "purpose": "PDF 15 Historical and Cultural > Victorian Street 1880s",
+  "instruction": "make an 1880s Victorian cast-iron pillar post box, tall cylindrical red painted cast-iron mailbox with domed cap, letter slot and royal-style embossed panel, realistic glossy painted iron textures for PDF 15 Historical and Cultural > Victorian Street 1880s",
+  "size": {
+   "length_m": 0.6,
+   "basis": "Typical Victorian cast-iron pillar box, about 0.6 m across and about 1.6 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 15 Historical and Cultural/Victorian Street 1880s",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T182200Z-0d749e&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T182200Z-0d749e&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T182200Z-0d749e&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T182200Z-0d749e&n=3"
+   }
+  ]
+ }
+}

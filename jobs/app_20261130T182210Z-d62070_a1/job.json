@@ -1,0 +1,66 @@
+{
+ "id": "app_20261130T182210Z-d62070_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "left": "photo_1.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T182210Z-d62070: owner's instruction \"make a warehouse selective pallet racking bay, two orange steel upright frames with diagonal bracing, three levels of blue box-beam load beams with wire mesh decking, holding two wooden pallets of shrink-wrapped cartons, real-world size about 2.7 m wide, 1.1 m deep and 4.9 m tall, photorealistic warehouse materials\". Owner-uploaded photos; built from the front, left, right views together.",
+ "app_build": {
+  "id": "20261130T182210Z-d62070",
+  "name": "Pallet Racking Bay",
+  "kind": "object",
+  "purpose": "warehouse prop, photorealistic warehouse materials",
+  "instruction": "make a warehouse selective pallet racking bay, two orange steel upright frames with diagonal bracing, three levels of blue box-beam load beams with wire mesh decking, holding two wooden pallets of shrink-wrapped cartons, real-world size about 2.7 m wide, 1.1 m deep and 4.9 m tall, photorealistic warehouse materials",
+  "size": {
+   "length_m": 2.7,
+   "basis": "owner said about 2.7 m wide, 1.1 m deep and 4.9 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "left": 1,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Warehouse",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T182210Z-d62070&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T182210Z-d62070&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T182210Z-d62070&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T182210Z-d62070&n=3"
+   }
+  ]
+ }
+}
