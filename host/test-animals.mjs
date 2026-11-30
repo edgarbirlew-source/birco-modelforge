@@ -65,3 +65,16 @@ test('options float on the 3D view (Edgar 2026-11-30): Workbench menu and Animal
   for (const k of ['moves', 'faces', 'look', 'tex', 'stats', 'export', 'vers', 'fix']) assert.ok(an.includes(`it('${k}'`), 'Animal library dock item ' + k);
   assert.ok(an.includes('/mf-dock.js') && an.includes('tabs.hidden=true'), 'Animal library tabs move onto the view');
 });
+test('private uploads open as real models: Rig it, edits and looks find the uploaded file (Edgar 2026-11-30)', async () => {
+  const { mkdtempSync, writeFileSync, copyFileSync } = await import('node:fs'); const { tmpdir } = await import('node:os'); const { join } = await import('node:path');
+  const t = mkdtempSync(join(tmpdir(), 'mfup-')); process.env.MF_UPLOAD_DIR = t; process.env.MF_CORRECTIONS_DIR ||= join(t, 'corr');
+  const name = '2026-11-30T04-00-00-000Z_cohen_full13_talk.glb'; copyFileSync('public/models/data/cohen_avatar_v3.glb', join(t, name));
+  writeFileSync(join(t, name + '.meta.json'), JSON.stringify({ original: 'cohen_full13_talk.glb' }));
+  const { findModel } = await import('./corrections.mjs');
+  const m = await findModel('public', 'upload', name);
+  assert.equal(m.info.source, 'upload'); assert.equal(m.info.title, 'cohen_full13_talk'); assert.equal(m.info.version, 0);
+  assert.equal(await findModel('public', 'upload', '../server.mjs'), null, 'only stored upload names');
+  const wb = readFileSync('public/workbench/index.html', 'utf8'), up = readFileSync('public/uploads/index.html', 'utf8');
+  assert.ok(wb.includes("source:'upload'") && wb.includes('id="wbmove"') && wb.includes('id="wbsave"') && wb.includes("'/api/categories/move'"), 'Workbench: uploads are assets; Move to… and Add to library');
+  assert.ok(up.includes('&add=1') && up.includes('Add to library'), 'Uploads: Add to library');
+});
