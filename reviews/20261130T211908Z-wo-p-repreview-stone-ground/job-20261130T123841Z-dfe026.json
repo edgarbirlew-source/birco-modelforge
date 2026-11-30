@@ -1,0 +1,93 @@
+{
+ "id": "job-20261130T123841Z-dfe026",
+ "title": "Dark Garden Soil",
+ "at": "2026-11-30T21:20:40.943Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A material preview of brown-grey rounded pebbles or cobblestones packed together, which reads as a stone or river-rock surface rather than dark garden soil.",
+   "problems": [
+    {
+     "part": "Overall material pattern (sphere and ground plane)",
+     "problem": "The texture is made of distinct, smooth, rounded stones separated by darker crevices. This reads as cobblestone or pebble paving, not crumbly, fine-grained garden soil with small clods and loose earth.",
+     "severity": "major"
+    },
+    {
+     "part": "Colour and value (whole material)",
+     "problem": "The stone tops are a fairly light, desaturated grey-brown with strong highlights. This does not look like the deep, moist, dark brown-black expected of rich garden soil.",
+     "severity": "major"
+    },
+    {
+     "part": "Surface detail (stone faces)",
+     "problem": "Each stone has a fuzzy, sponge-like micro-texture, making the surface look like porous rock or cork rather than loose organic earth. There are no visible crumbs, roots, or organic matter.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere top pole (three-quarter and side views)",
+     "problem": "The pattern pinches and compresses into tiny cells at the top of the sphere, showing visible UV pole distortion on the preview mesh.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane (three-quarter view)",
+     "problem": "At this scale the pebbles look small and uniform, and a faint repeating rhythm is visible across the plane.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material is cleanly rendered, but it does not match the brief: it looks like packed cobblestones or pebbles, not dark garden soil. It needs a darker, finer, crumbly earth pattern with loose clods and organic variation instead of discrete rounded stones before it can go into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "cobblestones or dry river pebbles",
+   "problems": [
+    {
+     "part": "surface texture",
+     "problem": "Appears as rounded hard cobblestones rather than granular, loamy dark garden soil.",
+     "severity": "major"
+    },
+    {
+     "part": "displacement",
+     "problem": "Large individual rock-like shapes create incorrect scale and clumping for standard soil.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material reads as smooth stone pavers or pebbles rather than dark organic garden soil."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This model reads as a stylized cobblestone or pebble surface, not dark garden soil.",
+   "problems": [
+    {
+     "part": "material/texture",
+     "problem": "The surface is made up of large, rounded stones or pebbles, which is not representative of garden soil. Soil should appear much finer and more granular, without distinct large stones dominating the surface.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere mapping",
+     "problem": "The texture mapping on the sphere shows visible stretching and warping at the poles, further emphasizing the unnatural, non-soil appearance.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The current material looks like a pebble or cobblestone surface, not garden soil. For a garden soil material, the texture should be much finer and more granular, with less pronounced individual stones. Please revise the texture and surface detail to better match real soil."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "4e5f2a100157667f8c82d1224b4b65c967d64c11056b04cfe1cbf0c8535f54e5",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

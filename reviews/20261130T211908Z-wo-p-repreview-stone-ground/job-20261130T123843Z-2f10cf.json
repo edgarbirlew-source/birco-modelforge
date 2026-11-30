@@ -1,0 +1,93 @@
+{
+ "id": "job-20261130T123843Z-2f10cf",
+ "title": "Asphalt Road Surface",
+ "at": "2026-11-30T21:21:01.294Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A grey, rough stone-textured sphere on a matching textured square plane, which reads as a material preview ball rather than an asphalt road surface asset.",
+   "problems": [
+    {
+     "part": "Overall form",
+     "problem": "The main object is a large sphere, not a flat road slab or tile. Only the thin square plane under it resembles a road surface, so the asset does not read as a road in any view.",
+     "severity": "major"
+    },
+    {
+     "part": "Surface texture (sphere and plane)",
+     "problem": "The texture looks like weathered grey concrete or stone. It lacks the dark tone, visible aggregate chips and binder look of asphalt, and has no road features such as markings, cracks or edges.",
+     "severity": "major"
+    },
+    {
+     "part": "Top of sphere (three-quarter view)",
+     "problem": "Faint swirling and pinching of the texture near the top pole suggests UV pole convergence.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane",
+     "problem": "The plane is extremely thin, with no curb, edge or thickness. In the front, side and rear views it shows only as a line, so it gives little sense of a usable road piece.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This candidate looks like a stone material shown on a preview sphere, not an asphalt road surface. Replace the sphere with a flat road slab or tileable road piece, and darken and re-texture it with visible asphalt aggregate; optional lane markings would help. Check the UVs at the top of the sphere if it is kept for preview."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A material preview scene consisting of a sphere and a flat square plane with asphalt texture",
+   "problems": [
+    {
+     "part": "Entire model",
+     "problem": "The asset is presented as a primitive material preview sphere and thin plane rather than an actual 3D road surface model, modular road segment, or ground terrain.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere component",
+     "problem": "A prominent sphere geometry is included that does not belong to a road surface asset.",
+     "severity": "major"
+    }
+   ],
+   "summary": "This asset resembles a standard shader/material test sphere rather than an actual 3D asphalt road mesh. The asset needs proper road geometry (such as modular road segments, curbs, or terrain) rather than primitive preview objects."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This model reads as a simple sphere and plane with a uniform gray texture, but does not convincingly represent an asphalt road surface.",
+   "problems": [
+    {
+     "part": "texture/material",
+     "problem": "The texture is too uniform and lacks the characteristic details of asphalt, such as aggregate, cracks, or color variation.",
+     "severity": "major"
+    },
+    {
+     "part": "geometry",
+     "problem": "The use of a sphere as a test object is not representative of a road surface; a flat plane with tiling would be more appropriate for previewing a surface material.",
+     "severity": "major"
+    },
+    {
+     "part": "surface",
+     "problem": "There is no visible bump, normal, or displacement mapping to give the surface the roughness typical of asphalt.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The current model does not convincingly depict an asphalt road surface due to its overly uniform texture and lack of detail. Consider using a flat plane and adding more realistic surface features, such as aggregate, cracks, and roughness, to better represent asphalt. Improve the material with normal or bump mapping for realism."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "53ead0342635e848a1f65776f1e9d671b7bca04820eb2bfc5fe02a6f429a32c5",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

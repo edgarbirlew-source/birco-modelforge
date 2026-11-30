@@ -1,0 +1,94 @@
+{
+ "id": "job-20261130T113900Z-a33d88",
+ "title": "Fieldstone Wall",
+ "at": "2026-11-30T21:19:32.723Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A textured sphere sitting on a flat cobblestone plane, essentially a material preview ball, which does not read as the requested fieldstone wall at all.",
+   "problems": [
+    {
+     "part": "Overall shape",
+     "problem": "The model is a sphere, not a wall. There is no upright wall body, no length/height/thickness proportions, no wall top or ends.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, front view center (vertical line down the middle)",
+     "problem": "A hard UV/texture seam runs vertically through the sphere. The stones are cut in half and do not line up across the seam.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top pole (visible in three-quarter view)",
+     "problem": "The texture pinches into a radial starburst of distorted, wedge-shaped stones at the pole.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere upper and lower bands",
+     "problem": "The stones are stretched and squashed toward the poles because the planar wall texture is wrapped around a sphere, so stone scale is uneven.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane",
+     "problem": "An extra flat plane with a different cobblestone paving texture is included. It looks like a preview floor rather than part of a wall asset.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This candidate is a stone-textured sphere on a paving plane, not a fieldstone wall, so it does not match the subject. The stone texture itself looks reasonable, but on the sphere it shows a clear mismatched seam down the front and pinching at the top. The wall needs to be rebuilt as actual wall geometry with the stone material mapped properly."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Fieldstone texture preview on a sphere and plane",
+   "problems": [
+    {
+     "part": "sphere material mapping",
+     "problem": "Prominent vertical texture seam down the center",
+     "severity": "major"
+    },
+    {
+     "part": "sphere top pole",
+     "problem": "UV pinching and distortion at the apex",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Texture mapping exhibits a hard vertical seam and polar pinching on the preview sphere."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This is a stylized fieldstone wall material, but the texture seam is highly visible and disrupts the illusion of continuity.",
+   "problems": [
+    {
+     "part": "Texture seam (center of front view)",
+     "problem": "There is a very obvious vertical seam where the texture does not align, breaking the illusion of a continuous stone wall.",
+     "severity": "major"
+    },
+    {
+     "part": "Top of sphere",
+     "problem": "Stone pattern at the top is distorted and pinched, which is visually distracting and unrealistic.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material captures the look of a fieldstone wall, but the visible texture seam is a major issue for tiling and realism. The pinching at the top of the sphere is less critical but still noticeable. Please fix the seam and consider improving the top distortion before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "53ec5e1897ec9621f03a4e7b71d3b3706893611201014414d20b7ac88b6542b6",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

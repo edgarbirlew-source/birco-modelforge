@@ -1,0 +1,83 @@
+{
+ "id": "job-20261130T125407Z-24998c",
+ "title": "Beach Sand",
+ "at": "2026-11-30T21:21:24.361Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A tan rippled-sand material shown on a preview sphere and ground plane; the colour and wind-ripple pattern read convincingly as beach sand, but the texture has a visible tiling break.",
+   "problems": [
+    {
+     "part": "Sphere, front view, vertical line down the centre",
+     "problem": "A hard texture seam runs top to bottom. The ripple lines and shading do not continue across it, which suggests the texture does not tile at its edges.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, top pole (three-quarter view)",
+     "problem": "The texture pinches and swirls into a knot at the pole, distorting the ripple pattern.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ripple troughs on sphere and plane",
+     "problem": "The ripple troughs are very dark, sharp-edged lines that read somewhat like rock strata or wood grain rather than soft sand ripples.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane",
+     "problem": "The ripple pattern repeats evenly in diagonal bands, giving the plane a slightly uniform, procedural look.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The colour and ripple pattern read well as beach sand. However, the texture has a clear seam on the front of the sphere, so it does not tile cleanly and needs to be made seamless before it goes into the library. Softening the dark ripple troughs and reducing the pinching at the sphere's top would also improve realism."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Rippled beach sand material previewed on a sphere and plane",
+   "problems": [
+    {
+     "part": "texture mapping",
+     "problem": "Noticeable vertical UV seam visible down the sphere",
+     "severity": "major"
+    },
+    {
+     "part": "surface details",
+     "problem": "Ripples appear soft and lack high-frequency granular detail",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Beach sand texture exhibits an obvious vertical seam on the sphere projection and needs sharper details."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "The material reads as a stylized or procedural sand texture, but the seam is very visible and breaks the illusion of continuous beach sand.",
+   "problems": [
+    {
+     "part": "sphere (front view)",
+     "problem": "A prominent vertical seam is visible where the texture does not align, disrupting the surface continuity.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The sand texture has a clear and distracting seam on the sphere, which will be very noticeable in most uses. The pattern and color are otherwise reasonable for stylized sand, but the seam must be fixed for this to be usable in a library context."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "4e782d8a02e56757035831151ee2cf9ae08a02651099d593c306e6fa2b73ce94",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
