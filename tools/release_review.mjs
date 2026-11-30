@@ -11,6 +11,7 @@ import { existsSync } from 'node:fs';
 import { join, extname, basename, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
+import { createTokenSource, shouldRetryAuth } from './oidc_app_token.mjs';
 
 const APP = process.env.MF_APP_URL || 'https://modelforge-web-production.up.railway.app';
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -30,6 +31,8 @@ async function appToken() {
   const r = await fetch(process.env.ACTIONS_ID_TOKEN_REQUEST_URL + '&audience=modelforge-release-review', { headers: { Authorization: 'bearer ' + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN } });
   if (!r.ok) throw new Error('id token ' + r.status); return (await r.json()).value;
 }
+
+const freshToken = createTokenSource({ mint: appToken });
 
 export async function picturesFor(entry) {
   // before/after sheets are left out: they show the old version too
@@ -76,9 +79,9 @@ async function prepareCandidate(entry, work) {
     await writeFile(join(technical, entry.id + '.json'), JSON.stringify(gate, null, 1) + '\n');
   }
   // A failed technical gate still leaves the four review renders. Work-order builds use 300,000
-  // triangles (prop cap is 200,000) and generated vehicles often have one material, so the gate
-  // can FAIL after the pictures exist. Keep the report in technical/ and still send the pictures
-  // to Claude, Gemini and OpenAI. Missing renders or a missing gate remain hard errors.
+  // triangles, and generated vehicles often have one material, so the gate can FAIL after the
+  // pictures exist. Keep the report in technical/ and still send the pictures to Claude, Gemini
+  // and OpenAI. Missing renders or a missing gate remain hard errors.
   if (!gate) throw new Error('PerceptiFX could not complete');
   if (run.status !== 0) entry.technical_failed = true;
   const renders = gate.results[0].qc.renders;
@@ -93,9 +96,11 @@ async function prepareCandidate(entry, work) {
 }
 
 const buildId = /^job-([0-9]{8}T[0-9]{6}Z-[a-f0-9]{6})$/;
-async function fetchBuild(id, work, token) {
+async function fetchBuild(id, work) {
   const url = APP + '/api/inbox/release-review?' + new URLSearchParams({ build: id.match(buildId)[1] });
-  const r = await fetch(url, { headers: { Authorization: 'Bearer ' + token }, signal: AbortSignal.timeout(60_000) });
+  const get = token => fetch(url, { headers: { Authorization: 'Bearer ' + token }, signal: AbortSignal.timeout(60_000) });
+  let r = await get(await freshToken());
+  if (shouldRetryAuth(r.status)) r = await get(await freshToken({ force: true }));
   if (!r.ok) throw new Error('ModelForge build download returned HTTP ' + r.status);
   const meta = JSON.parse(Buffer.from(r.headers.get('X-MF-Review-Model') || '', 'base64url').toString());
   if (!/^[a-f0-9]{64}$/.test(meta.sha256)) throw new Error('ModelForge did not supply a build hash');
@@ -104,7 +109,6 @@ async function fetchBuild(id, work, token) {
   return { ...meta, id, glb };
 }
 
-let tok;
 await mkdir(out, { recursive: true });
 const rows = [], details = [];
 let failed = 0;
@@ -119,8 +123,7 @@ for (const id of ids) {
     if (candidate) {
       work = await mkdtemp(join(tmpdir(), 'mf-review-'));
       if (liveBuild) {
-        tok ??= await appToken();
-        entry = await fetchBuild(id, work, tok);
+        entry = await fetchBuild(id, work);
       }
       pictures = await prepareCandidate(entry, work);
     } else pictures = await picturesFor(entry);
@@ -140,9 +143,10 @@ for (const id of ids) {
   }
   const note = join(ROOT, 'reviews/pictures', id, 'about.txt');
   const about = (entry.summary || '') + (existsSync(note) ? '\n\n' + (await readFile(note, 'utf8')).trim() : '');
-  tok ??= await appToken();
-  const r = await fetch(APP + '/api/inbox/release-review', { method: 'POST', signal: AbortSignal.timeout(300_000), headers: { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ id, title: entry.title, about, pictures, target: candidate ? 'library' : 'game' }) });
+  const body = JSON.stringify({ id, title: entry.title, about, pictures, target: candidate ? 'library' : 'game' });
+  const post = token => fetch(APP + '/api/inbox/release-review', { method: 'POST', signal: AbortSignal.timeout(300_000), headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body });
+  let r = await post(await freshToken());
+  if (shouldRetryAuth(r.status)) r = await post(await freshToken({ force: true }));
   if (!r.ok) { console.log(`${id}: app answered ${r.status} ${(await r.text()).slice(0, 200)}`); failed++; rows.push(`| ${entry.title} | app error ${r.status} | | | |`); continue; }
   const rev = await r.json();
   if (candidate) rev.glb_sha256 = entry.sha256;
