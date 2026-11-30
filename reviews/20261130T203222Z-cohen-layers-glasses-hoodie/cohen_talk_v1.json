@@ -1,0 +1,153 @@
+{
+ "id": "cohen_talk_v1",
+ "title": "Cohen (fixed: hands, eyes, chin) · layers, all moves, voice",
+ "at": "2026-11-30T20:32:48.913Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A photo-scanned teenage boy in a hoodie, shorts and sneakers with a working hair and headwear picker and glasses; the face and own hair read well, but the buzz cut, hoodie paint and footwear do not yet look finished or realistic.",
+   "problems": [
+    {
+     "part": "Buzz cut (hair picker)",
+     "problem": "Reads as a flat dark-brown painted skull cap. It has a hard, ruler-straight hairline across the forehead and temples, no stubble texture, and a colour that does not match his blond hair.",
+     "severity": "major"
+    },
+    {
+     "part": "Own hair layer, crown",
+     "problem": "A pointed horn-like tuft sticks up and out at the back of the crown in every side view (glasses side, sunglasses side, hoodie side and back).",
+     "severity": "major"
+    },
+    {
+     "part": "Hoodie, back of neck",
+     "problem": "In the red back view there is a pale, unpainted patch where the hood meets the neck. Skin or the inner surface shows through above the collar instead of red.",
+     "severity": "major"
+    },
+    {
+     "part": "Hoodie hem / waistband",
+     "problem": "A dark grey band stays unpainted between the red hoodie and the shorts in the Cheer views and in the default grey view. Either the hem rib ignores the paint or an under-layer is showing.",
+     "severity": "major"
+    },
+    {
+     "part": "Hoodie folds in Cheer",
+     "problem": "Darker blotchy red patches appear at the side folds and hip. The fold areas look muddy rather than evenly coloured.",
+     "severity": "minor"
+    },
+    {
+     "part": "Raised hand in Cheer (front)",
+     "problem": "The hand raised beside his head renders as a pale white smear rather than skin-toned fingers.",
+     "severity": "minor"
+    },
+    {
+     "part": "Knit beanie",
+     "problem": "It sits high and tight like a swim cap, and the fold-up cuff hardly reads. A dark inner rim shows at the back edge, and the salmon colour looks flat.",
+     "severity": "minor"
+    },
+    {
+     "part": "Six-panel cap",
+     "problem": "The top button is not visible from this angle. Otherwise the cap fits well.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sneakers",
+     "problem": "They are smooth, blobby clog shapes with no laces or detail and visible stepped faceting along the sides. Small dark blemishes show on the front toe of one shoe.",
+     "severity": "major"
+    },
+    {
+     "part": "Socks",
+     "problem": "The cuff tops are ragged and jagged, like torn scan edges, rather than a clean ribbed edge.",
+     "severity": "minor"
+    },
+    {
+     "part": "Legs at the knee",
+     "problem": "A slight tone break or band shows around the knees in the front view. The skin is mostly even, but it is not fully seamless.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shorts (default black)",
+     "problem": "Noisy white speckles show over the black fabric in the main render.",
+     "severity": "minor"
+    },
+    {
+     "part": "Glasses and sunglasses",
+     "problem": "The fit is good, but the arms disappear into the hair above the ear rather than visibly reaching it.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The face, own hair, cap and glasses look convincing, and the leg skin is much improved. However, the buzz cut looks like a painted helmet, there is a spike of hair at the back of the crown, and the red hoodie still shows unpainted areas at the back of the neck and the hem. The sneakers are crude and faceted; fix these before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A rough photogrammetry scan avatar of a teenage boy with hastily fitted accessories and problematic deformation rigging.",
+   "problems": [
+    {
+     "part": "torso / underarms",
+     "problem": "Severe mesh pinching and sunken, collapsed geometry in the armpits and ribcage during the Cheer animation.",
+     "severity": "major"
+    },
+    {
+     "part": "glasses and sunglasses",
+     "problem": "The frame temple arms do not connect to or rest over the ears; they float disconnected in mid-air in side profile.",
+     "severity": "major"
+    },
+    {
+     "part": "legs and knees",
+     "problem": "Knee joints exhibit sharp faceting and unnatural creases; skin shading is flat and muddy, with poor anatomical definition.",
+     "severity": "major"
+    },
+    {
+     "part": "shorts",
+     "problem": "Crotch seam is severely pinched and creates awkward angular puckering between the thighs.",
+     "severity": "minor"
+    },
+    {
+     "part": "hoodie collar",
+     "problem": "Unpainted grey mesh/lining visibly clips through around the inner neck opening when recoloured red.",
+     "severity": "minor"
+    },
+    {
+     "part": "knit beanie and headwear",
+     "problem": "Beanie sits too high and floats awkwardly off the skull rather than conforming naturally to the head shape.",
+     "severity": "minor"
+    },
+    {
+     "part": "shoes",
+     "problem": "Noticeable polygon faceting on the toe caps and soles with visible stepped edges.",
+     "severity": "minor"
+    },
+    {
+     "part": "ears and head scan",
+     "problem": "Ears and scalp retain melted, low-resolution photogrammetry artifacts and blurry texture seams.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model suffers from critical rigging and fit issues: raising the arms completely collapses the torso mesh, the eyewear temples float off the ears without touching them, and the legs/knees suffer from heavy faceting. Significant weight painting, mesh cleanup, and accessory refitting are required before release."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "ready",
+   "score": 9,
+   "looks_like": "A realistic 3D teenage boy avatar with multiple hair, hat, and glasses options, matching the intended Cohen model closely.",
+   "problems": [],
+   "summary": "This layered Cohen model looks well-finished and realistic for its intended use. The hair, hats, and glasses all fit the head and face naturally, with no visible floating or clipping. The hoodie and shorts show no holes or see-through gaps, and the skin tone on the legs is even. All recent fixes (hands, eyes, neck, leg skin, and shoulder weights) appear to be correctly applied. This is ready for release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "pictures": [
+  "cohen_talk_v1.jpg",
+  "extra 1_hair_picker.jpg",
+  "extra 2_glasses.jpg",
+  "extra 3_hoodie_painted.jpg",
+  "extra 4_cheer_painted.jpg",
+  "extra 5_legs_shorts.jpg"
+ ]
+}
