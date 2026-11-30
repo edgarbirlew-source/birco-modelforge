@@ -1,0 +1,146 @@
+{
+ "name": "Ocean Water Surface",
+ "class": "generic",
+ "tile_m": 2.0,
+ "resolution": "2k",
+ "source_px": 1024,
+ "normal_convention": "OpenGL (+Y)",
+ "color_space": {
+  "basecolor": "sRGB",
+  "other": "linear"
+ },
+ "flags": {
+  "opacity": false,
+  "transmission": false,
+  "emissive": false,
+  "subsurface": false
+ },
+ "maps": {
+  "mat_basecolor_1k.png": {
+   "map": "basecolor",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "76ed755b3da4e4a7139284dccc542c5bc08b9f45b0144f89ce5c720ec5ee6a17",
+   "bytes": 2316820
+  },
+  "mat_normal_1k.png": {
+   "map": "normal",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c18ce9a126bf95ac7899f5ad339fa0f0790948de6c7a491443980910b97a390c",
+   "bytes": 1118968
+  },
+  "mat_roughness_1k.png": {
+   "map": "roughness",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "5c11cf5d788753c740af8386b9a641e41b6b0384a262522a07675e8651c56a1e",
+   "bytes": 569739
+  },
+  "mat_metallic_1k.png": {
+   "map": "metallic",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+   "bytes": 1097
+  },
+  "mat_ao_1k.png": {
+   "map": "ao",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "3b86e993cb6432489bb16a8df93b44b210e6150501cabf98be0f4d1d8b0d09ed",
+   "bytes": 392970
+  },
+  "mat_height_1k.png": {
+   "map": "height",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "cafb82a600a5ab3f6f23282aeef0f6ab400f20114e0caa23895b813d0b74ec09",
+   "bytes": 1675509
+  },
+  "mat_basecolor_2k.png": {
+   "map": "basecolor",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "0106a43ff19b07d892d5b5bc5877f7005a9818f561cd4f8338d3518c22bb71cb",
+   "bytes": 6996804
+  },
+  "mat_normal_2k.png": {
+   "map": "normal",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "07eb84f417560ee2b1d74868a81955e54265417bc7e8f70e08393687a995696e",
+   "bytes": 3288466
+  },
+  "mat_roughness_2k.png": {
+   "map": "roughness",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "4eb7970a8e9a3ec96f892d6013b00b103c1ef9a3c8834138a6da0524dac8017f",
+   "bytes": 1643356
+  },
+  "mat_metallic_2k.png": {
+   "map": "metallic",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e7e746011b4aa5eb384e36b062d5d0689172afe30d3a2e0a40cd35696ea12d0b",
+   "bytes": 4145
+  },
+  "mat_ao_2k.png": {
+   "map": "ao",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "9431512c31dbec93dd3b5c3f461b4c2f816d3b2b920259400d7af06daa41ba6d",
+   "bytes": 1198943
+  },
+  "mat_height_2k.png": {
+   "map": "height",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "8a70045f6517c8e88e4932cbce287ef0ca325b505a5edad93a63708c33c47e92",
+   "bytes": 6210880
+  }
+ },
+ "height_range_m": 0.02,
+ "preview": "preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = 2.000 m)",
+ "derived_by": "engine/materials/derive_pbr.py (deterministic)",
+ "checks": [
+  {
+   "name": "Base colour tiles without a seam",
+   "pass": true,
+   "detail": "seam step 1.13x a normal pixel step (was 1.13x before)"
+  },
+  {
+   "name": "Normal map tiles without a seam",
+   "pass": true,
+   "detail": "1.12x"
+  },
+  {
+   "name": "Maps for every tier up to 2k",
+   "pass": true,
+   "detail": "1k, 2k"
+  },
+  {
+   "name": "Native resolution",
+   "pass": null,
+   "detail": "base colour generated at 1024 px; larger tiers are upsampled, not new detail"
+  },
+  {
+   "name": "Physical values",
+   "pass": null,
+   "detail": "roughness and metallic are generic class defaults shaped by the image, not measured"
+  }
+ ]
+}
