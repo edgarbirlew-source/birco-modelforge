@@ -1,0 +1,124 @@
+{
+ "id": "job-20261130T032741Z-06078b",
+ "title": "Dental Delivery Unit",
+ "at": "2026-11-30T16:46:25.771Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A recognisable mobile dental delivery cart: a white instrument head with hanging handpieces, syringe and suction hoses, on a boxy cabinet with a cranked tubular arm. The form fits the brief, but the materials and surface finish fall short of the photorealistic clinic look requested.",
+   "problems": [
+    {
+     "part": "Cabinet top and front edge (three-quarter view)",
+     "problem": "Grey and dark blotchy patches and speckle texture artifacts across the top surface and down the front-right vertical edge. These read as scan noise or baked dirt rather than clean white enamel.",
+     "severity": "major"
+    },
+    {
+     "part": "Overall materials",
+     "problem": "Everything is a near-uniform grey and white. There is no readable brushed aluminium, no distinct silicone tubing colour, and no glossy enamel, so the photorealistic multi-material brief is not met.",
+     "severity": "major"
+    },
+    {
+     "part": "Hoses and handpieces",
+     "problem": "The tubing surfaces are grainy and speckled, with noisy, uneven shading. The handpiece tips are lumpy and poorly defined.",
+     "severity": "minor"
+    },
+    {
+     "part": "Cabinet front control panel",
+     "problem": "Display and knob labels are blurry and smeared, with illegible text texture.",
+     "severity": "minor"
+    },
+    {
+     "part": "Hose loops at base (front-left)",
+     "problem": "Hoses drape onto or through the floor area and the base outline. Some loops appear to pass into each other and possibly into the cabinet base.",
+     "severity": "minor"
+    },
+    {
+     "part": "Swing arm",
+     "problem": "The arm reads as a thick plumbing-pipe U-loop with soft, blobby elbows rather than an articulated swing-arm with joints. The form is unconvincing.",
+     "severity": "minor"
+    },
+    {
+     "part": "Casters",
+     "problem": "The dark caster blocks are crude, rounded lumps with little wheel definition.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall layout is right for a dental delivery unit: instrument head, hanging handpieces and hoses, and a cabinet base. However, the surfaces carry scan-like blotches and speckle noise, most visibly on the cabinet top and front edge. The material set lacks the enamel, brushed aluminium and silicone distinction requested, so clean up the textures and assign proper materials before library release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "3D scan of a dental delivery cart",
+   "problems": [
+    {
+     "part": "handpieces and hoses",
+     "problem": "Melted, distorted geometry with fused intersections",
+     "severity": "major"
+    },
+    {
+     "part": "overall materials",
+     "problem": "Lacks photorealistic PBR materials; appears as untextured scan mesh with baked artifacts",
+     "severity": "major"
+    },
+    {
+     "part": "support arms and base",
+     "problem": "Uneven surfaces and messy scan noise on planar faces",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset resembles an uncleaned photogrammetry scan with softened, fused details and absent PBR materials. Requires retopology and proper surfacing before operatory use."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as a dental delivery unit with handpieces and tubing, but the materials and surface quality fall short of photorealistic clinic standards.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "Materials are flat and lack the required photorealistic qualities for enamel, brushed aluminum, and silicone; surfaces appear dull and plastic-like.",
+     "severity": "major"
+    },
+    {
+     "part": "top tray and control panel",
+     "problem": "Visible texture and shading artifacts, especially around the control panel and tray edges, which break the clean, high-quality look expected in a dental operatory asset.",
+     "severity": "major"
+    },
+    {
+     "part": "tubing and hoses",
+     "problem": "Tubing appears unnaturally stiff and lacks the subtle translucency or silicone sheen; some hoses intersect or clip through each other unnaturally.",
+     "severity": "major"
+    },
+    {
+     "part": "handpieces",
+     "problem": "Handpieces lack metallic or realistic finish; they appear as a single dull material and do not visually differentiate between metal and plastic parts.",
+     "severity": "major"
+    },
+    {
+     "part": "general geometry",
+     "problem": "Some edges and curves are faceted rather than smooth, especially on the swing arms and tubing bends.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model's overall form and component placement are correct, but the lack of realistic materials and visible shading artifacts make it unsuitable for photorealistic architectural visualization. Improve the materials to convincingly represent enamel, brushed aluminum, and silicone, and address the geometry and shading issues for a professional finish."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "59ee65768f782d6287689fe9b6c5550b31c1be8c14c150c343645a76781296d8",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

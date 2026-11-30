@@ -1,0 +1,114 @@
+{
+ "id": "job-20261130T050532Z-58c99e",
+ "title": "Salon Styling Chair",
+ "at": "2026-11-30T16:47:04.287Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Reads clearly as a salon styling chair with a hydraulic pump base, round footplate, black padded seat and backrest, chrome armrest loops and a post-mounted headrest, matching the brief in form but not in material quality.",
+   "problems": [
+    {
+     "part": "Chrome armrest frames and footrest",
+     "problem": "Chrome texture is speckled with black dots and blotches along the tubes, most visible on both armrest loops and the footrest bar in the three-quarter and side views. It looks like baked noise or dirt rather than polished chrome.",
+     "severity": "major"
+    },
+    {
+     "part": "Backrest upper edge and left side",
+     "problem": "Bright white/grey speckled patches and smears on the black vinyl along the top edge and left shoulder of the backrest. They look like texture bleed from the chrome.",
+     "severity": "major"
+    },
+    {
+     "part": "Armrest pads (top surfaces)",
+     "problem": "White streaks and spots are baked into the black armrest pads, especially the right armrest in the three-quarter view.",
+     "severity": "major"
+    },
+    {
+     "part": "Pump base column and footplate",
+     "problem": "The base reads as matte white/grey plastic, not chrome, and the footplate rim has dark smudges. This does not meet the 'round chrome footplate' and photorealistic material request.",
+     "severity": "minor"
+    },
+    {
+     "part": "Seat underside / footrest attachment",
+     "problem": "Black speckle noise along the seat underside edge where the footrest tubes join. The join itself reads loosely defined.",
+     "severity": "minor"
+    },
+    {
+     "part": "Pump lever",
+     "problem": "Dark speckles on the pedal lever surface.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The shape and proportions of this styling chair are good, and all requested parts are present and attached, including the headrest post, pump base, footplate, armrests and footrest. However, the textures carry heavy baked speckle noise and white bleed across the chrome tubes, the armrest pads and the backrest top. The base also looks like matte white plastic rather than chrome. Clean up and re-bake the materials before adding this to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Salon styling chair",
+   "problems": [
+    {
+     "part": "armrests and footrest",
+     "problem": "Heavy speckled noise and baked artifacts across metallic surfaces",
+     "severity": "major"
+    },
+    {
+     "part": "hydraulic base",
+     "problem": "Flat, matte white and gray shading lacking proper chrome reflectance",
+     "severity": "minor"
+    },
+    {
+     "part": "seat and backrest cushions",
+     "problem": "Soft edge definition and missing vinyl surface detail",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset captures the basic form of a salon chair well, but the metallic textures suffer from noticeable noise artifacts and unconvincing material properties."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a salon styling chair with a hydraulic base, padded seat and back, and chrome armrests, but the photorealism and material quality are lacking.",
+   "problems": [
+    {
+     "part": "chrome armrests and base",
+     "problem": "Chrome material appears flat and heavily speckled, lacking realistic reflections and depth; the speckling looks like a texture error or excessive wear that is not believable for a salon chair.",
+     "severity": "major"
+    },
+    {
+     "part": "backrest (top corners) and armrest tops",
+     "problem": "Visible black smudges or artifacting on the vinyl and metal, which look like texture or baking errors rather than natural wear.",
+     "severity": "major"
+    },
+    {
+     "part": "seat and back padding",
+     "problem": "Vinyl material is too matte and lacks the subtle gloss and surface variation typical of real black vinyl upholstery.",
+     "severity": "minor"
+    },
+    {
+     "part": "overall model",
+     "problem": "No visible seams or stitching details on the vinyl, which reduces realism for a photorealistic asset.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape and proportions are correct and the model is recognizable as a salon styling chair. However, the chrome materials are not convincing and the speckled artifacts and smudges on both metal and vinyl surfaces are distracting and unrealistic. Improve the chrome and vinyl materials, fix the texture artifacts, and add subtle details like seams or stitching for a more photorealistic result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "9b9c2c617f6fd982331e27010a7bb1c37470412dc04f573f0557f3f32394213c",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

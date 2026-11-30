@@ -1,0 +1,64 @@
+{
+ "rules_version": "model-rules 2026-11-30.1",
+ "results": [
+  {
+   "id": "job-20261130T032741Z-06078b",
+   "blocking": true,
+   "glb": "model.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-30.1",
+    "model_id": "job-20261130T032741Z-06078b",
+    "kind": "prop",
+    "source": "build.glb",
+    "verdict": "FAIL",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "FAIL",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "300,000 triangles, 0.00% zero-area, 0.000% stretched, size 0.90, 0.89, 0.71 m",
+      "detail": [
+       "300,000 triangles > 200,000"
+      ]
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "material_0: 0.017"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "job-20261130T032741Z-06078b_look_side_left.png",
+     "job-20261130T032741Z-06078b_look_side_left_fold.png",
+     "job-20261130T032741Z-06078b_look_side_right.png",
+     "job-20261130T032741Z-06078b_look_front.png",
+     "job-20261130T032741Z-06078b_look_rear.png",
+     "job-20261130T032741Z-06078b_look_top.png",
+     "job-20261130T032741Z-06078b_look_three_quarter.png",
+     "job-20261130T032741Z-06078b_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 21.2,
+    "glb_sha256": "59ee65768f782d6287689fe9b6c5550b31c1be8c14c150c343645a76781296d8"
+   }
+  }
+ ]
+}

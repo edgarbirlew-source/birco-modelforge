@@ -1,0 +1,129 @@
+{
+ "id": "job-20261130T050625Z-0e6e08",
+ "title": "Salon Backwash Unit",
+ "at": "2026-11-30T16:47:45.447Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A recognisable salon backwash unit with a black padded chair against a cabinet base topped by a white shampoo bowl, but its scan-like surfaces are noisy and the chrome fittings look like grey plastic.",
+   "problems": [
+    {
+     "part": "Shampoo bowl interior and rim",
+     "problem": "Dense dark speckle and splotch artifacts across the inner basin and rim, especially visible in the three-quarter and front views. It reads as dirty or broken texture rather than glossy ceramic.",
+     "severity": "major"
+    },
+    {
+     "part": "Shampoo bowl surface",
+     "problem": "The bowl is lumpy and wavy, with uneven walls and a dented rim. There is no clean ceramic finish or gloss.",
+     "severity": "major"
+    },
+    {
+     "part": "Bowl pedestal/neck",
+     "problem": "The neck between the bowl and the cabinet shows horizontal ridged striations that look like scan or reconstruction banding.",
+     "severity": "minor"
+    },
+    {
+     "part": "Spray hose and tap",
+     "problem": "The hoses and tap are matte grey or black with no chrome reflectivity. The tap in the bowl is a dark blob with no clear mixer or spray head shape.",
+     "severity": "major"
+    },
+    {
+     "part": "Rear hoses",
+     "problem": "The two grey hoses on the rear end abruptly in mid-air partway down the cabinet back and do not connect to anything.",
+     "severity": "minor"
+    },
+    {
+     "part": "Chair upholstery and cabinet",
+     "problem": "Scattered white and grey speckle noise appears across the black vinyl backrest, seat and cabinet panels in the front and rear views. There are also white smudges along the cabinet edges in the side view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Backrest/bowl junction",
+     "problem": "Dark smeared patches appear where the bowl rim meets the backrest top in the three-quarter view, which looks like texture bleed between the parts.",
+     "severity": "minor"
+    },
+    {
+     "part": "Bowl neck cutout",
+     "problem": "The front neck cutout has a rough, noisy edge, and the black neck rest is covered in white speckle.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall layout and proportions read correctly as a salon backwash chair with a cabinet and a bowl. The surfaces are noisy and lumpy, though: the bowl looks speckled and dented instead of clean glossy ceramic, and the spray hose and tap lack chrome and clear shape. Clean up the textures, smooth the bowl and give the fittings proper metal materials before this goes in the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "salon shampoo backwash unit",
+   "problems": [
+    {
+     "part": "shampoo bowl / fixtures",
+     "problem": "The faucet and spray head are amorphous, melted black blobs lacking defined geometry and chrome materials.",
+     "severity": "major"
+    },
+    {
+     "part": "plumbing hoses",
+     "problem": "The two supply hoses extending from the back of the basin hang unsupported and terminate abruptly in mid-air instead of connecting cleanly into the cabinet.",
+     "severity": "major"
+    },
+    {
+     "part": "ceramic basin",
+     "problem": "The sink bowl geometry is lumpy and deformed, accompanied by heavy black speckling and texture noise artifacts typical of an uncleaned 3D scan.",
+     "severity": "major"
+    },
+    {
+     "part": "materials",
+     "problem": "Materials lack realistic physical properties; the ceramic lacks gloss/specular highlights, chrome is entirely missing, and the upholstery has baked noise.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset resembles a salon backwash unit in overall silhouette, but suffers from raw 3D scan artifacts including melted/blobby fixtures, severe surface speckling, lumpy bowl geometry, and disconnected floating rear hoses."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This reads as a salon shampoo backwash unit, but the materials and surface quality are far from photorealistic and there are significant texture and shading issues.",
+   "problems": [
+    {
+     "part": "shampoo bowl (white)",
+     "problem": "Surface is extremely lumpy and faceted, with visible polygonal artifacts and unrealistic shading. Black speckling and dirt-like artifacts are present throughout.",
+     "severity": "major"
+    },
+    {
+     "part": "chair upholstery (black)",
+     "problem": "Black speckling and noise cover the entire chair, breaking the illusion of clean vinyl and making the surface look dirty or corrupted.",
+     "severity": "major"
+    },
+    {
+     "part": "overall materials",
+     "problem": "Materials lack photorealism: the bowl does not look like ceramic, and the chair does not convincingly read as vinyl. Both are flat and lack proper reflectivity/specularity.",
+     "severity": "major"
+    },
+    {
+     "part": "shampoo bowl rim and rear",
+     "problem": "Visible seams and rough geometry around the rim and rear of the bowl, with inconsistent thickness and some jagged edges.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model's overall shape and proportions are correct for a salon backwash unit, but the severe surface and texture issues make it unsuitable for photorealistic use. The black speckling and lumpy bowl geometry are especially distracting. Please address the texture artifacts, improve material realism, and smooth out the bowl geometry before resubmitting."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "86ba6e10f1195d09c3182e42c3a5868f1f6375f23e529d2af71b04813bc05f46",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

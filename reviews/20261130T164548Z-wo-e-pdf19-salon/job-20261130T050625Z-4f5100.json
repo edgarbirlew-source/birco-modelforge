@@ -1,0 +1,134 @@
+{
+ "id": "job-20261130T050625Z-4f5100",
+ "title": "Salon Styling Station",
+ "at": "2026-11-30T16:48:34.885Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A recognisable but crude salon station: a tall pale mirror panel standing on a deep grey cabinet with a two-cube walnut-lined open shelf and a side tool holder, though the details are blobby and noisy and it does not read clearly as wall-mounted.",
+   "problems": [
+    {
+     "part": "Cabinet sides and back, mirror edges",
+     "problem": "Heavy speckle noise covers the side and rear surfaces and the mirror frame edges. White, black and brown dots and blotchy baked patterns appear instead of clean matte white laminate.",
+     "severity": "major"
+    },
+    {
+     "part": "Vanity counter",
+     "problem": "It reads as a floor-standing box on stubby cylindrical legs rather than a wall-mounted counter. The legs reach the ground and the cabinet is very deep compared with the mirror.",
+     "severity": "major"
+    },
+    {
+     "part": "Drawers",
+     "problem": "The front only has two large plain panels split by a seam. There are no handles or clear drawer fronts, so the drawers barely read as drawers.",
+     "severity": "major"
+    },
+    {
+     "part": "Open shelf interior (front left cubbies)",
+     "problem": "The upper cubby shows a distorted reflective or mirror-like texture with stretched streaks. The lower cubby has blotchy speckled walnut and flecks of white noise.",
+     "severity": "major"
+    },
+    {
+     "part": "Tool holder (lower left cubby and right side)",
+     "problem": "The dryer or iron in the lower cubby is a melted chrome blob that pokes through the cubby floor and hangs below the cabinet. The right-side holder and cable are lumpy and poorly defined. Neither clearly reads as a dryer or iron holder.",
+     "severity": "major"
+    },
+    {
+     "part": "Mirror panel",
+     "problem": "The mirror panel has wavy, uneven side edges and dark speckles on its face. It looks like a matte grey slab rather than reflective glass in a frame.",
+     "severity": "minor"
+    },
+    {
+     "part": "Mirror/cabinet junction",
+     "problem": "The mirror sits behind the top of the cabinet with a rough, speckled seam. It is not cleanly integrated with the counter.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall layout of mirror, counter, open shelf and side tool holder is there, but surfaces are covered in speckle noise and the walnut and laminate materials are not photorealistic. The drawers lack handles, the hair tools are melted blobs, and the unit stands on legs instead of being wall-mounted. It needs cleanup of the textures, clearly defined drawers and tool holders, and a corrected mounting before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "distorted salon station blockout",
+   "problems": [
+    {
+     "part": "mirror",
+     "problem": "Warped borders and non-reflective material",
+     "severity": "major"
+    },
+    {
+     "part": "vanity base",
+     "problem": "Melted topology and corrupted geometry inside shelving",
+     "severity": "major"
+    },
+    {
+     "part": "tool holder",
+     "problem": "Malformed, blobby geometry fused to the side panel",
+     "severity": "major"
+    },
+    {
+     "part": "materials",
+     "problem": "Missing walnut veneer definition and photorealistic shaders",
+     "severity": "major"
+    }
+   ],
+   "summary": "Model exhibits scan-like distortions, melted edges, and unconvincing materials requiring comprehensive geometry cleanup and proper shading."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "It reads as a wall-mounted salon station with a large mirror, but the materials, details, and proportions are not convincing or photorealistic.",
+   "problems": [
+    {
+     "part": "mirror",
+     "problem": "Surface is wavy and irregular, with visible artifacts and speckling; lacks the flatness and reflectivity of a real salon mirror.",
+     "severity": "major"
+    },
+    {
+     "part": "vanity counter",
+     "problem": "Material appears flat and plastic-like, not resembling matte laminate or walnut veneer; lacks any wood grain or realistic surface detail.",
+     "severity": "major"
+    },
+    {
+     "part": "open shelf and drawers",
+     "problem": "Interior surfaces are rough and unfinished, with visible texture artifacts and inconsistent coloring.",
+     "severity": "major"
+    },
+    {
+     "part": "tool holders",
+     "problem": "Forms are blobby and lack crisp definition; appear melted or imprecise, not like real metal or plastic holders.",
+     "severity": "major"
+    },
+    {
+     "part": "overall proportions",
+     "problem": "Proportions are boxy and awkward, with the mirror looking too thick and the counter too blocky for a modern salon station.",
+     "severity": "major"
+    },
+    {
+     "part": "rear and side surfaces",
+     "problem": "Significant speckling and noise across all surfaces; looks like scan artifacts or poor texture baking.",
+     "severity": "major"
+    }
+   ],
+   "summary": "This model has major issues with material realism, surface quality, and overall proportions. The mirror is not flat or reflective, and the counter lacks convincing laminate or wood textures. Tool holders and shelf details are imprecise. Please address the surface artifacts, improve the materials, and refine the shapes for a more photorealistic and accurate salon station."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "bed353174da27daa4eb970f2d6730df195d68820090486800456e7dc6cbb3311",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

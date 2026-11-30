@@ -1,0 +1,109 @@
+{
+ "id": "job-20261130T102535Z-63a547",
+ "title": "Restaurant Double Booth",
+ "at": "2026-11-30T16:50:34.812Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A recognisable restaurant double booth: two facing walnut-framed benches with oxblood tufted backs around a rectangular table on a pedestal, but texture artifacts and an off-colour base keep it from looking photorealistic.",
+   "problems": [
+    {
+     "part": "Tufted backrest of the left/far booth (three-quarter view)",
+     "problem": "Large dark black-green blotches and speckles across the oxblood vinyl, concentrated in the tufted channels and upper right section, read as broken or corrupted texture rather than wear.",
+     "severity": "major"
+    },
+    {
+     "part": "Left booth seat cushion, front edge (three-quarter view)",
+     "problem": "Dark speckled patches on the cushion surface near the front and right side.",
+     "severity": "minor"
+    },
+    {
+     "part": "Table pedestal column and base disc",
+     "problem": "Pedestal renders a flat near-black green instead of cast iron, and the base disc has blotchy speckled artifacts.",
+     "severity": "major"
+    },
+    {
+     "part": "Table top edge and underside (three-quarter view)",
+     "problem": "Dark green specks and smears along the laminate edge and underside near the far end.",
+     "severity": "minor"
+    },
+    {
+     "part": "Outer walnut back panels of both booths (front and rear views)",
+     "problem": "Scattered dark dots over the broad back panels look like texture noise rather than wood grain, and the panels read as flat brown paint, not walnut.",
+     "severity": "minor"
+    },
+    {
+     "part": "Bottom of the booth plinths (front and rear views)",
+     "problem": "Dark green and pink speckled strips show beneath the plinth line, suggesting artifact-textured faces or geometry poking below the base.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The layout and proportions read correctly as a double restaurant booth with tufted backs and a pedestal table. The tufted vinyl on one booth has heavy dark blotch artifacts, and the pedestal is a flat green-black with speckled texturing instead of cast iron. Clean up the textures and re-material the base before adding this to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "diner booth set",
+   "problems": [
+    {
+     "part": "backrest upholstery",
+     "problem": "Severe texture noise and dark green speckling artifacts across the tufted folds",
+     "severity": "major"
+    },
+    {
+     "part": "table and pedestal",
+     "problem": "Noticeable artifacting along table rim and pedestal base edges",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset geometry matches the restaurant booth design well, but prominent texture noise and discoloration artifacts across the upholstery require correction."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This model reads as a restaurant double booth with two benches and a central table, but the materials and surface details are not photorealistic.",
+   "problems": [
+    {
+     "part": "upholstered backs and seats",
+     "problem": "Visible black speckling and artifacts on the tufted vinyl and seat surfaces, breaking the illusion of clean upholstery.",
+     "severity": "major"
+    },
+    {
+     "part": "tabletop",
+     "problem": "Material appears flat and lacks realistic surface reflection or texture for laminate; edges are unnaturally sharp.",
+     "severity": "minor"
+    },
+    {
+     "part": "cast-iron pedestal base",
+     "problem": "Base is very dark and lacks visible detail or texture, making it look unfinished.",
+     "severity": "minor"
+    },
+    {
+     "part": "wooden frames",
+     "problem": "Wood material is flat and lacks grain or realistic finish, reducing photorealism.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape and proportions are correct for a restaurant booth, but the materials and surface details fall short of photorealism. The black speckling on the upholstery is a major issue and must be fixed. Improving the realism of the wood, table, and metal base materials will also help bring this model up to standard for a photorealistic prop."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "30ff5eddaf23c12dddd934ec1c14bed65faf84f3945a40e8285367b575a7e4dd",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

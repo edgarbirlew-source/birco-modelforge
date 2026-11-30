@@ -1,0 +1,139 @@
+{
+ "id": "job-20261130T050728Z-be4c0c",
+ "title": "Salon Reception Desk",
+ "at": "2026-11-30T16:49:57.869Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "The model reads as a lidded storage chest or cooler with a carry handle on top and a knob on one end, not as a salon reception desk, so it largely misses the brief.",
+   "problems": [
+    {
+     "part": "Overall form",
+     "problem": "The object is a closed box with a domed lid, a carry handle, side knob and hinge-like fittings. It looks like a portable chest or cooler, not a reception desk with a working side for staff.",
+     "severity": "major"
+    },
+    {
+     "part": "Top section / transaction ledge",
+     "problem": "There is no raised transaction ledge. The upper part is a bulky rounded lid that sits on a wider rim, and a metal carry handle runs along its top.",
+     "severity": "major"
+    },
+    {
+     "part": "Front panel (wide view)",
+     "problem": "The front is flat with only rounded corners. There is no curved front counter.",
+     "severity": "major"
+    },
+    {
+     "part": "Top material",
+     "problem": "The top is a grey-white painted-metal look, scattered with rust-brown and white speckles and chipping. It does not read as a white quartz surface.",
+     "severity": "major"
+    },
+    {
+     "part": "Base plinth",
+     "problem": "The base is a slightly inset orange-brown band. There is no visible recess lighting or glow, so the recessed lit base is missing.",
+     "severity": "major"
+    },
+    {
+     "part": "Proportions (side views)",
+     "problem": "The depth is nearly as large as the height and about half the width. That is far too deep and boxy for a reception counter.",
+     "severity": "major"
+    },
+    {
+     "part": "Walnut and plinth surfaces (side views, lower base)",
+     "problem": "Random white and grey speckle artifacts are scattered over the wood and plinth. The grain on the side panels is smeared and blurry.",
+     "severity": "minor"
+    },
+    {
+     "part": "End fittings (side views)",
+     "problem": "A wooden knob and metal hinge or latch pieces stick out from the ends. They do not belong on a desk and add to the container look.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This candidate looks like a lidded chest or cooler with a handle, not a salon reception desk. It has no curved counter, no transaction ledge, no quartz top and no lit base. It needs to be remodelled from the brief rather than touched up."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "an oversized toaster or industrial appliance enclosure rather than a salon reception desk",
+   "problems": [
+    {
+     "part": "overall model",
+     "problem": "Fails the design requirements for a salon reception desk; it is a fully closed solid capsule shape lacking an interior workspace, knee space, drawers, or functional desk surfaces.",
+     "severity": "major"
+    },
+    {
+     "part": "top structure",
+     "problem": "Features an unexplained mechanical metal rod linkage/handle assembly on top instead of a transaction counter/desk surface.",
+     "severity": "major"
+    },
+    {
+     "part": "materials / textures",
+     "problem": "Severe speckling, edge artifacts, and noisy fringing on the white counter surfaces and metal components.",
+     "severity": "major"
+    },
+    {
+     "part": "base",
+     "problem": "Base is a simple solid brown plinth with no recessed illuminated kickplate as requested.",
+     "severity": "minor"
+    },
+    {
+     "part": "countertop material",
+     "problem": "White surface appears as low-fidelity flat white painted plastic/metal with dirty noise rather than photorealistic quartz.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset completely misses the functional and aesthetic concept of a salon reception desk. It resembles an industrial container or appliance with strange top-mounted hardware and exhibits severe texture artifacts."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The model reads as a generic counter or desk with a raised ledge, but does not convincingly match a photorealistic salon reception desk with high-end materials.",
+   "problems": [
+    {
+     "part": "top surface and ledge",
+     "problem": "White quartz material is not photorealistic; it appears flat, noisy, and lacks realistic reflectivity or texture. Edges are rough and chipped in an unrealistic way.",
+     "severity": "major"
+    },
+    {
+     "part": "walnut veneer front panel",
+     "problem": "Wood material is very flat, lacks realistic grain, depth, or gloss, and has visible texture tiling and seams.",
+     "severity": "major"
+    },
+    {
+     "part": "base lighting",
+     "problem": "No visible recessed lighting effect at the base; the base is just a solid brown band with no illumination.",
+     "severity": "major"
+    },
+    {
+     "part": "overall surfaces",
+     "problem": "All surfaces have excessive speckling/noise and roughness, making the model look dirty or low-resolution rather than high-end or clean.",
+     "severity": "major"
+    },
+    {
+     "part": "geometry",
+     "problem": "Some edges, especially on the top ledge, are overly rounded and lumpy, not matching the crisp lines expected in a modern salon desk.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model's overall shape is close to a reception desk, but the materials and surface quality fall far short of photorealism. The quartz and wood both look artificial, and the intended lighting effect is missing. Improve materials, add realistic lighting, and clean up the geometry for a convincing salon asset."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "84e1414440df7c3158f6500cc425483db671446b05d5a4e08cda8c2e0f4cdfa9",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "id": "job-20261130T050648Z-aad1b6",
+ "title": "Salon Hood Dryer Chair",
+ "at": "2026-11-30T16:49:17.215Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as a black rolled-arm salon armchair with a tilted hood dryer on a pole stand behind it, so the shape matches the brief, but the surfaces fall well short of photorealistic.",
+   "problems": [
+    {
+     "part": "Hood dryer shell and visor",
+     "problem": "Heavy black and white speckle noise covers the whole hood in every view, which looks like a corrupted or badly baked texture rather than a real material.",
+     "severity": "major"
+    },
+    {
+     "part": "Seat cushion, rear edge near the backrest",
+     "problem": "Patches of white and grey splotches are smeared across the back of the seat, which is clearly visible in the three-quarter view.",
+     "severity": "major"
+    },
+    {
+     "part": "Base / floor area under the chair",
+     "problem": "Messy white-grey blotchy geometry or texture fills the space between the legs. The thin base frame bar looks noisy and broken up.",
+     "severity": "major"
+    },
+    {
+     "part": "Dryer stand pole and arm",
+     "problem": "The stand is a flat dark grey with speckles instead of the requested chrome, so it has no metallic reflection.",
+     "severity": "major"
+    },
+    {
+     "part": "Hood visor",
+     "problem": "The visor's semi-transparent tinted plastic shows the internal geometry, and it reads murky and grainy rather than as clean clear plastic.",
+     "severity": "minor"
+    },
+    {
+     "part": "Right armrest front scroll",
+     "problem": "Small white specks and a rough smudged area are visible on the right arm roll in the front view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Vinyl upholstery",
+     "problem": "The black upholstery is nearly flat and matte, with scattered dark specks on the arms. It lacks the sheen and seam detail of vinyl.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall form and proportions of the hood dryer chair are right, and the parts connect properly. However, speckle noise on the hood, splotchy artifacts on the seat and base, and a grey stand instead of chrome keep it from being a photorealistic salon prop. Clean up the textures and redo the stand and vinyl materials before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "salon hooded dryer chair",
+   "problems": [
+    {
+     "part": "base",
+     "problem": "distorted geometry and floating mesh fragments beneath chair",
+     "severity": "major"
+    },
+    {
+     "part": "seat cushion",
+     "problem": "surface noise and texture clipping artifacts",
+     "severity": "minor"
+    },
+    {
+     "part": "hood dryer",
+     "problem": "noisy transparency and lacks photorealistic material definition",
+     "severity": "major"
+    },
+    {
+     "part": "stand arm",
+     "problem": "lacks chrome material specification",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape represents a salon dryer chair, but the model suffers from surface noise, broken geometry at the base, and missing chrome materials."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This reads as a salon hooded hair dryer chair, but the materials and surface quality are not photorealistic and there are visible mesh and texture issues.",
+   "problems": [
+    {
+     "part": "seat cushion and armrests",
+     "problem": "Visible surface noise, artifacts, and roughness that break the smooth, padded vinyl look. The seat has irregularities and what looks like debris or texture errors.",
+     "severity": "major"
+    },
+    {
+     "part": "dryer hood",
+     "problem": "The hood is overly rough and noisy, with visible speckling and inconsistent transparency, making it look unrealistic and dirty rather than clean plastic or glass.",
+     "severity": "major"
+    },
+    {
+     "part": "base and feet",
+     "problem": "The base and feet have visible texture stretching and artifacts, with inconsistent material appearance and some floating or disconnected geometry at the bottom.",
+     "severity": "major"
+    },
+    {
+     "part": "overall materials",
+     "problem": "The black vinyl and chrome do not read as photorealistic; the surfaces are too matte and lack the subtle reflections and gloss expected for salon furniture.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model is recognizable as a salon hood dryer chair, but the surface quality and materials fall short of photorealism. There are major texture and mesh issues on the seat, hood, and base that need to be addressed. Improve the materials, fix the artifacts, and ensure all surfaces are smooth and realistic for a salon prop."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "bceacadff8d08d7da8b356b289f179e7ce244926b860a41ace077dccdbab3f56",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

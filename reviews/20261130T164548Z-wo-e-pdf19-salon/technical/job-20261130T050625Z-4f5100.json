@@ -1,0 +1,64 @@
+{
+ "rules_version": "model-rules 2026-11-30.1",
+ "results": [
+  {
+   "id": "job-20261130T050625Z-4f5100",
+   "blocking": true,
+   "glb": "model.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-30.1",
+    "model_id": "job-20261130T050625Z-4f5100",
+    "kind": "prop",
+    "source": "build.glb",
+    "verdict": "FAIL",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "FAIL",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "300,000 triangles, 0.00% zero-area, 0.000% stretched, size 1.20, 1.98, 0.43 m",
+      "detail": [
+       "300,000 triangles > 200,000"
+      ]
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.08",
+      "actual": "material_0: 0.028"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "job-20261130T050625Z-4f5100_look_side_left.png",
+     "job-20261130T050625Z-4f5100_look_side_left_fold.png",
+     "job-20261130T050625Z-4f5100_look_side_right.png",
+     "job-20261130T050625Z-4f5100_look_front.png",
+     "job-20261130T050625Z-4f5100_look_rear.png",
+     "job-20261130T050625Z-4f5100_look_top.png",
+     "job-20261130T050625Z-4f5100_look_three_quarter.png",
+     "job-20261130T050625Z-4f5100_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 34,
+    "glb_sha256": "bed353174da27daa4eb970f2d6730df195d68820090486800456e7dc6cbb3311"
+   }
+  }
+ ]
+}
