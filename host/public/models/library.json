@@ -623,6 +623,7 @@
   },
   {
    "id": "cohen_talk_v1",
+   "use": "viewer",
    "title": "Cohen talking, in layers (hair, clothes, moves, flip)",
    "date": "2026-11-30",
    "glb": "data/cohen_talk_v1.glb",
@@ -648,7 +649,7 @@
      true
     ],
     [
-     "Known limits: over the 300,000 character triangle budget (the talking head alone is 119k points with 28 face shapes) and about 43 MB to load on a phone; Bald is his own hair pushed onto the skull and painted skin, so the head stays a little rounder than a shaved head; hair pieces were made for the v4 head and are fitted to the v7 head in the browser",
+     "Full-detail character (use: viewer; Edgar 2026-11-30 chose a separate, higher triangle limit for full-detail characters: 500,000, all other characters keep 300,000). About 41 MB to load on a phone; Bald is his own hair pushed onto the skull and painted skin, so the head stays a little rounder than a shaved head; hair pieces were made for the v4 head and are fitted to the v7 head in the browser",
      null
     ],
     [
