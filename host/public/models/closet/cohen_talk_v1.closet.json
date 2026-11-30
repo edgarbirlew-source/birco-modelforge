@@ -1,89 +1,43 @@
 {
  "avatar": "cohen_talk_v1",
- "note": "Cohen talking, in layers: the hoodie, shorts and sneakers are in the model; every other piece is cohen_layers_v1's, on the same rig. Hair pieces were made for the v4 head, so they are fitted to the v7 head in the browser (mf-dress.js). His own hair is part of the talking head; Bald and the other hairstyles push it onto the skull and paint it skin (attribute _BALD, made by tools/build_cohen_talk.py).",
+ "note": "Cohen talking, in layers: the hoodie, shorts and sneakers are in the model; most other pieces are cohen_layers_v1's, on the same rig. His head is bald (a clean scalp rebuilt under his hair by tools/cohen_hair_split.py) and his own hair is its own layer in the model (hair__own, default on). None (bald) takes it off; the beanie, cap and buzz cut in cohen_talk_v1/ are made on that bald scalp by tools/build_cohen_headwear.py, skinned to his head bone, so they are not refitted.",
  "items": [
   {
    "layer": "hair",
-   "id": "own",
-   "label": "His own hair",
-   "none": true,
-   "default": true
-  },
-  {
-   "layer": "hair",
    "id": "bald",
-   "label": "Bald",
+   "label": "None (bald)",
    "none": true,
-   "cap": true,
-   "skin": [
-    0.2,
-    0.11,
-    0.088
-   ]
-  },
-  {
-   "layer": "hair",
-   "id": "photo",
-   "label": "Cohen's hair",
-   "file": "cohen_layers_v1/hair__photo.glb",
-   "default": false,
-   "kind": "photo",
-   "tris": 23083,
-   "fit": true,
-   "cap": true,
-   "skin": [
-    0.2,
-    0.11,
-    0.088
-   ]
+   "default": false
   },
   {
    "layer": "hair",
    "id": "beanie",
    "label": "Beanie",
-   "file": "cohen_layers_v1/hair__beanie.glb",
+   "file": "cohen_talk_v1/hair__beanie.glb",
    "default": false,
    "kind": "modelled",
-   "tris": 7680,
-   "fit": true,
-   "cap": true,
-   "skin": [
-    0.2,
-    0.11,
-    0.088
-   ]
+   "tris": 23424,
+   "fit": false
   },
   {
    "layer": "hair",
    "id": "buzz",
    "label": "Buzz cut",
-   "file": "cohen_layers_v1/hair__buzz.glb",
+   "file": "cohen_talk_v1/hair__buzz.glb",
    "default": false,
    "kind": "modelled",
-   "tris": 7680,
-   "fit": true,
-   "cap": true,
-   "skin": [
-    0.2,
-    0.11,
-    0.088
-   ]
+   "tris": 22511,
+   "fit": false
   },
   {
    "layer": "hair",
    "id": "cap",
    "label": "Baseball cap",
-   "file": "cohen_layers_v1/hair__cap.glb",
+   "file": "cohen_talk_v1/hair__cap.glb",
    "default": false,
    "kind": "modelled",
-   "tris": 8008,
-   "fit": true,
-   "cap": true,
-   "skin": [
-    0.2,
-    0.11,
-    0.088
-   ]
+   "tris": 31008,
+   "fit": false
   },
   {
    "layer": "top",
