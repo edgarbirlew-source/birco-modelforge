@@ -141,6 +141,220 @@
         }
       ],
       "spacing": 48
+    },
+    {
+      "id": "pdf-02-oaks",
+      "title": "Scene kit: oaks",
+      "category": "world",
+      "spacing": 35,
+      "models": [
+        {
+          "id": "ls-tdec-white-oak",
+          "title": "White oak",
+          "version": "v1",
+          "summary": "Procedural species specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/quercus-alba/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "a1401513a3178637d2877111b3942e3d19b2f0d273d25033fa9261b9b73a2e2a"
+            }
+          ]
+        },
+        {
+          "id": "ls-tdec-northern-red-oak",
+          "title": "Northern red oak",
+          "version": "v1",
+          "summary": "Procedural species specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/quercus-rubra/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "4e4645d0a7c6e72d092b9980d3752be123d93c1f2cc2d0614cdacc7cff416dd2"
+            }
+          ]
+        },
+        {
+          "id": "ls-tdec-live-oak",
+          "title": "Southern live oak",
+          "version": "v1",
+          "summary": "Procedural species specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/quercus-virginiana/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "627d4a25b0d54f228934ef022f0cffe88676a4433febfc58d8c436f48402b09c"
+            }
+          ]
+        },
+        {
+          "id": "ls-tdec-water-oak",
+          "title": "Water oak",
+          "version": "v1",
+          "summary": "Procedural species specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/quercus-nigra/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "a3cd9a67e1a9588a00e51b956125e10deb9ddf31d64a43562e1ee32971c4e3e2"
+            }
+          ]
+        },
+        {
+          "id": "ls-tdec-willow-oak",
+          "title": "Willow oak",
+          "version": "v1",
+          "summary": "Procedural species specimen. PDF 02 page 1, deciduous trees.",
+          "references": [
+            {
+              "title": "NC State Extension",
+              "url": "https://plants.ces.ncsu.edu/plants/quercus-phellos/"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "4443e0d902290a0ddec8798d6249116d9dde4088930816f075fc4e14a3c5d88f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdf-03-city-02",
+      "title": "Scene kit: city storefronts and public buildings",
+      "category": "world",
+      "spacing": 72,
+      "models": [
+        {
+          "id": "world-city-urban-shop",
+          "title": "Urban shop",
+          "version": "v1",
+          "summary": "Original design. PDF 03 page 1, City > shops.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "0efd4860455fd6ca31cc8a6385ccdce2c5ce6eef40efbec5a79a145ce044cfce"
+            }
+          ]
+        },
+        {
+          "id": "world-city-corner-restaurant",
+          "title": "Corner restaurant",
+          "version": "v1",
+          "summary": "Original design. PDF 03 page 1, City > restaurants.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "d768b323f650f3a39a760381bfe7073094909719444c228326f7a399178afa6d"
+            }
+          ]
+        },
+        {
+          "id": "world-city-brick-school",
+          "title": "Brick school",
+          "version": "v1",
+          "summary": "Original design. PDF 03 page 1, City > schools.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "5b48e754a28e0892763250c9f0511d3eb523e433409cade1cf0e1bd578ce9e0f"
+            }
+          ]
+        },
+        {
+          "id": "world-city-urban-hospital",
+          "title": "Urban hospital",
+          "version": "v1",
+          "summary": "Original design. PDF 03 page 1, City > hospitals.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "bcc4e9d75efa1c56395fd5a7db143ab8fe78ed4b257779be6d3d43a94c91e884"
+            }
+          ]
+        },
+        {
+          "id": "world-city-classical-town-hall",
+          "title": "Classical town hall",
+          "version": "v1",
+          "summary": "Original design. PDF 03 page 1, City > civic buildings.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "3fb32fdd3cc0e531a5a8c6670d63ab65156fd67a4fb024c6bc65c65b0df98f01"
+            }
+          ]
+        },
+        {
+          "id": "world-city-open-deck-parking-garage",
+          "title": "Open-deck parking garage",
+          "version": "v1",
+          "summary": "Original three-deck design. PDF 03 page 1, City > garages. Drive surfaces were checked by ray sampling.",
+          "references": [
+            {
+              "title": "PDF 03 work order",
+              "url": "https://drive.google.com/file/d/198BGeOB_aX9mpNHCGBAXZKHD-BKOIQVV/view"
+            }
+          ],
+          "levels": [
+            {
+              "id": "lod0",
+              "sha256": "5d7af644cb2f5319f47098354b1f72954378513b2c7a2ff4a130caec33a447d3"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
