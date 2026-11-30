@@ -81,6 +81,36 @@ jobs:
           MF_RIG: ${{ github.event.inputs.rig }}
           MF_MATERIAL: ${{ github.event.inputs.material }}
           GITHUB_TOKEN: ${{ github.token }}
+  # Rig builds already made (input rig_ids): CPU only, so it runs at once outside the one-at-a-time GPU queue. Inside the
+  # build job it waited as the pending run, and the next dispatch cancelled it (2026-11-30: run 46350985677 lost this way).
+  rig_made:
+    if: github.event.inputs.rig_ids != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Rig builds already made (Rig it extended clips, no GPU, no cost)
+        env:
+          MF_RIG_IDS: ${{ github.event.inputs.rig_ids }}
+          MF_RIG: ${{ github.event.inputs.rig }}
+        run: |
+          git clone -q --depth 1 --branch mf-gen-jobs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gj
+          git -C gj config user.name "modelforge-app-builds"
+          git -C gj config user.email "modelforge-app-builds@users.noreply.github.com"
+          mkdir -p work run
+          node main/tools/app_builds.mjs rig work gj run
+      - name: Keep a copy on mf-gen-jobs
+        if: always()
+        run: |
+          cd gj
+          git add jobs 2>/dev/null || true
+          git commit -qm "app-builds: rigged copies of builds made before (run ${{ github.run_id }})" || { echo "nothing to commit"; exit 0; }
+          for i in 1 2 3 4; do git pull -q --rebase -X theirs origin mf-gen-jobs && git push -q origin HEAD:mf-gen-jobs && break; git rebase --abort 2>/dev/null || true; sleep $((i*10)); done
   build:
     needs: queue
     if: always()
@@ -125,16 +155,6 @@ jobs:
       - name: Send results to the app
         if: always() && steps.poll.outputs.count != '0' && steps.prep.outputs.count != '0'
         run: node main/tools/app_builds.mjs finish work gj run
-      # Rig builds already made (input rig_ids): Rig it's extended clips on this runner's CPU, no GPU and no cost.
-      - name: Rig builds already made
-        if: always() && github.event.inputs.rig_ids != ''
-        env:
-          MF_RIG_IDS: ${{ github.event.inputs.rig_ids }}
-          MF_RIG: ${{ github.event.inputs.rig }}
-        run: |
-          [ -d gj ] || { git clone -q --depth 1 --branch mf-gen-jobs "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gj; git -C gj config user.name "modelforge-app-builds"; git -C gj config user.email "modelforge-app-builds@users.noreply.github.com"; }
-          mkdir -p work
-          node main/tools/app_builds.mjs rig work gj run
       # Split each finished one-piece model into named parts (lamps, grille, glass, wheels, mirrors, body panels) so a
       # tap in the Workbench picks a whole part. Free: SAM 2.1 on the runner's CPU, weights from the Ultralytics GitHub
       # release. The build as made stays the model; the split copy is sent as a second file.
@@ -155,7 +175,7 @@ jobs:
           sudo apt-get install -y -q libegl1 libgl1 libgomp1 >/dev/null 2>&1 || true
           node main/tools/app_builds.mjs split work gj run
       - name: Keep a copy on mf-gen-jobs
-        if: always() && ((steps.poll.outputs.count && steps.poll.outputs.count != '0') || github.event.inputs.split || github.event.inputs.rig_ids)
+        if: always() && ((steps.poll.outputs.count && steps.poll.outputs.count != '0') || github.event.inputs.split)
         run: |
           cd gj
           git add jobs 2>/dev/null || true
