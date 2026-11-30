@@ -59,7 +59,11 @@ try {
   const workbenchTab = page.locator('.mf-rail [data-mf-tab="/workbench/"]');
   await Promise.all([page.waitForURL(url => url.pathname === '/workbench/' && url.searchParams.get('model') === 'lib:chip_v3'), workbenchTab.click()]);
   await page.locator('#workbench-title').filter({ hasText: 'Chip v3' }).waitFor({ timeout: 45000 });
-  await page.locator('#mfc-slot button').filter({ hasText: 'Edit with instructions' }).waitFor({ timeout: 45000 });
+  // 2026-11-30: Edit with instructions sits in the Fix it tray on the 3D view (mf-dock.js); the Fix it button there is live
+  await page.locator('#mfc-slot button').filter({ hasText: 'Edit with instructions' }).waitFor({ state: 'attached', timeout: 45000 });
+  await page.waitForFunction(() => { const b = document.querySelector('.mfd-b[data-k="fix"]'); return b && !b.disabled && b.offsetParent; }, undefined, { timeout: 45000 });
+  await page.click('.mfd-b[data-k="fix"]'); await page.locator('#mfc-slot button').filter({ hasText: 'Edit with instructions' }).waitFor({ timeout: 10000 });
+  await page.click('.mfd-x');
   if (await page.locator('#truck-reports').isVisible()) throw new Error('Truck reports shown for Chip');
   const modelsTab = page.locator('.mf-rail [data-mf-tab="/models/"]');
   await Promise.all([page.waitForURL(url => url.pathname === '/models/' && url.searchParams.get('m') === 'chip_v3'), modelsTab.click()]);
