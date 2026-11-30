@@ -1,0 +1,123 @@
+{
+ "id": "job-20261130T194600Z-fa5940",
+ "title": "Medical Exam Table",
+ "at": "2026-11-30T20:12:30.863Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as a padded clinic exam table with a reclined backrest, split seat cushions, a drawer-front cabinet base and a pull-out step, but the paper roll holder is missing or broken, the base is not white, and the surfaces are speckled.",
+   "problems": [
+    {
+     "part": "Head end, paper roll holder",
+     "problem": "No paper roll holder or roll is visible. The only head-end hardware is a lumpy, noisy white hook-like bracket on one side of the backrest (left in three-quarter and front views, right in rear view), and it does not read as a paper dispenser.",
+     "severity": "major"
+    },
+    {
+     "part": "Whole model surface (cushions, backrest, cabinet fronts)",
+     "problem": "Scattered dark, white and brown specks cover the upholstery and cabinet faces, most visible in the front and rear views. This looks like texture noise, not clean vinyl or painted surfaces.",
+     "severity": "major"
+    },
+    {
+     "part": "Cabinet base",
+     "problem": "The base is the same mid grey as the upholstery instead of white, so the requested contrast between grey vinyl and a white cabinet is missing.",
+     "severity": "major"
+    },
+    {
+     "part": "Back of backrest (rear view)",
+     "problem": "A flat brown rectangular panel inside a thin white frame fills most of the backrest rear. It looks like an unfinished or mis-assigned material, not a clinic finish.",
+     "severity": "minor"
+    },
+    {
+     "part": "Head-end bracket and hinge struts",
+     "problem": "The white bracket and the thin support struts under the backrest have blobby, uneven geometry with dark smudges, as seen in the side and three-quarter views.",
+     "severity": "minor"
+    },
+    {
+     "part": "Pull-out step (foot end)",
+     "problem": "The step is a small box at floor level with a rough top edge and dark speckled seam. It looks crude next to the rest of the cabinet.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall form is right: an adjustable backrest, two padded seat sections, drawer fronts and a foot step all read correctly. However, the paper roll holder is missing or broken, the cabinet base is grey instead of white, and speckle noise covers every surface. These should be fixed before the model goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "medical examination table",
+   "problems": [
+    {
+     "part": "side attachment",
+     "problem": "Distorted and melted geometry on the accessory bracket.",
+     "severity": "major"
+    },
+    {
+     "part": "cabinet base and drawers",
+     "problem": "Soft, fused edges with indistinct drawer seams and handles.",
+     "severity": "major"
+    },
+    {
+     "part": "backrest rear",
+     "problem": "Unfinished rectangular brown inset and uneven frame.",
+     "severity": "minor"
+    },
+    {
+     "part": "materials",
+     "problem": "Lacks photorealistic textures, appearing largely untextured and clay-like.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model resembles a 3D scan with indistinct, melted detailing on hard-surface elements and lacks finished materials."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a medical exam table with a padded top, adjustable backrest, pull-out step, and storage drawers, but lacks photorealistic detail and has visible surface and material issues.",
+   "problems": [
+    {
+     "part": "all surfaces",
+     "problem": "Surface is uniformly rough and speckled, lacking the smooth, clean look of vinyl upholstery and painted metal typical in a clinic setting. The speckling appears as noise or dirt, which is inappropriate for a medical asset.",
+     "severity": "major"
+    },
+    {
+     "part": "drawers and handles",
+     "problem": "Drawer handles and outlines are overly soft and lack definition, making them look melted or imprecise rather than crisp and functional.",
+     "severity": "major"
+    },
+    {
+     "part": "paper roll holder",
+     "problem": "Paper roll holder is present but appears lumpy and not well integrated, with unclear attachment and rough geometry.",
+     "severity": "minor"
+    },
+    {
+     "part": "step",
+     "problem": "Pull-out step is blocky and lacks detail, with no visible separation or mechanism for movement.",
+     "severity": "minor"
+    },
+    {
+     "part": "materials",
+     "problem": "Materials do not read as photorealistic; both the upholstery and cabinet base are flat and lack appropriate gloss, reflectivity, or texture mapping.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model has the correct overall shape and features for a medical exam table, but the surfaces are rough and speckled, which is not suitable for a clinical environment. Drawer and handle details are too soft, and the materials do not achieve the required photorealistic look. Please refine the geometry for sharper details and improve the material definition and cleanliness for a more realistic, clinic-appropriate appearance."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "723f4fc4fd85f5019d6a87898a6bf632384beef9d19d9f50c8758ef2188a521d",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

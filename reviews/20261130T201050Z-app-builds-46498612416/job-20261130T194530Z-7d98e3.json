@@ -1,0 +1,98 @@
+{
+ "id": "job-20261130T194530Z-7d98e3",
+ "title": "Pressed Tin Tile",
+ "at": "2026-11-30T20:11:19.414Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A solid cube with the pressed-tin floral pattern wrapped on every face, which directly contradicts the brief for a thin, flat 60 x 60 x 1 cm sheet that is explicitly 'not a cube, not a box'.",
+   "problems": [
+    {
+     "part": "Overall shape",
+     "problem": "The model is a full cube of equal width, height and depth instead of a thin flat sheet. The three-quarter view shows three identical embossed faces at full depth.",
+     "severity": "major"
+    },
+    {
+     "part": "Side and rear faces",
+     "problem": "The front, side-left and rear views each show the same full floral panel with a raised border. On a 1 cm tile these faces should be thin plain edges, but here every side is decorated as a face.",
+     "severity": "major"
+    },
+    {
+     "part": "Corner edges",
+     "problem": "Each face has its own raised border, so the borders double up at the cube's corners and form thick rounded bars. A real tile would have one border around its single face.",
+     "severity": "minor"
+    },
+    {
+     "part": "Surface texture",
+     "problem": "The finish is a flat, uniform grey with little aged silver-paint character. There is no visible wear, rust or paint loss in the recesses, so it reads more like cast stone than painted tin.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lower-left of front and side faces",
+     "problem": "There is a small dark smudge or artefact mark near the lower-left border.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The embossed floral pattern and raised border are well drawn, but they have been applied to a solid cube rather than a thin 1 cm flat tile, which the brief specifically forbids. Rebuild the model as a single flat square sheet with one decorated face and thin edges. Also add stronger aged silver-paint wear."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "a decorative cubic block / textured cube",
+   "problems": [
+    {
+     "part": "overall mesh",
+     "problem": "The model is a solid 3D cube rather than a thin flat sheet/tile (1 cm thick) as explicitly specified. All visible sides are identical square faces.",
+     "severity": "major"
+    },
+    {
+     "part": "edges / corners",
+     "problem": "Cube edges show seams where the identical floral relief maps abruptly meet at 90-degree angles around the block.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset completely fails the primary geometric requirement: instead of a thin, flat ceiling tile sheet, it has been generated as a full cube with the pattern duplicated on every face."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "This model reads as a solid cube with an embossed floral pattern on all sides, not as a thin, flat pressed tin ceiling tile.",
+   "problems": [
+    {
+     "part": "overall shape",
+     "problem": "The model is a thick cube, not a thin flat tile as required. It appears to be equally deep on all sides, resembling a box rather than a tile.",
+     "severity": "major"
+    },
+    {
+     "part": "side profile",
+     "problem": "The side views show the same embossed pattern and thickness as the front, confirming the model is not a thin sheet but a solid block.",
+     "severity": "major"
+    },
+    {
+     "part": "material/texture",
+     "problem": "The material does resemble aged tin, but the uniformity and lack of visible wear or variation on the edges reduces realism.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This asset does not match the intended use: it should be a thin, flat tile, not a cube. Please remodel it as a single, flat, thin square with the embossed pattern only on one face and a realistic tin texture. The current shape is not suitable for a ceiling tile asset."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "c95a950babbd687c19c4432d0995eb85001b061618bf46c46d16db81d796cb1b",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
