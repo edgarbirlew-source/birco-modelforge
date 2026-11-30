@@ -1,0 +1,57 @@
+{
+ "id": "app_20261130T153112Z-e7f6a7_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T153112Z-e7f6a7: owner's instruction \"make a retail store gondola shelving unit, double-sided steel gondola with pegboard back panel, five adjustable white metal shelves each side, base deck and end cap, real-world size about 1.2 m long, 0.9 m deep and 1.8 m tall, photorealistic retail store materials\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261130T153112Z-e7f6a7",
+  "name": "Gondola Shelving Unit",
+  "kind": "object",
+  "purpose": "retail store prop",
+  "instruction": "make a retail store gondola shelving unit, double-sided steel gondola with pegboard back panel, five adjustable white metal shelves each side, base deck and end cap, real-world size about 1.2 m long, 0.9 m deep and 1.8 m tall, photorealistic retail store materials",
+  "size": {
+   "length_m": 1.2,
+   "basis": "owner said about 1.2 m long, 0.9 m deep, 1.8 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": null,
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Retail",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T153112Z-e7f6a7&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T153112Z-e7f6a7&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T153112Z-e7f6a7&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T153112Z-e7f6a7&n=3"
+   }
+  ]
+ }
+}

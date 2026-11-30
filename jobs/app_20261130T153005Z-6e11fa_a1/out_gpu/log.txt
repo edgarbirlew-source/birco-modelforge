@@ -1,0 +1,26 @@
+[    0.0] STATUS running unpacking job
+[    0.0] STATUS running waiting for job upload
+[   30.0] STATUS running unpacking job
+[   30.0] STATUS running installing Hunyuan3D-2
+[   30.0] $ git clone https://github.com/Tencent/Hunyuan3D-2 /hy && git -C /hy checkout f8db63096c8282cb27354314d896feba5ba6ff8a
+[  142.7] Cloning into '/hy'...
+Note: switching to 'f8db63096c8282cb27354314d896feba5ba6ff8a'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at f8db630 Update LICENSE
+
+[  142.7] $ pip install -q -r requirements.txt -c /constraints.txt

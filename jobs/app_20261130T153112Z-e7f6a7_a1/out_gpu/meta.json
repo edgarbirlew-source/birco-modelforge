@@ -1,0 +1,92 @@
+{
+ "job": {
+  "id": "app_20261130T153112Z-e7f6a7_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261130T153112Z-e7f6a7: owner's instruction \"make a retail store gondola shelving unit, double-sided steel gondola with pegboard back panel, five adjustable white metal shelves each side, base deck and end cap, real-world size about 1.2 m long, 0.9 m deep and 1.8 m tall, photorealistic retail store materials\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261130T153112Z-e7f6a7",
+   "name": "Gondola Shelving Unit",
+   "kind": "object",
+   "purpose": "retail store prop",
+   "instruction": "make a retail store gondola shelving unit, double-sided steel gondola with pegboard back panel, five adjustable white metal shelves each side, base deck and end cap, real-world size about 1.2 m long, 0.9 m deep and 1.8 m tall, photorealistic retail store materials",
+   "size": {
+    "length_m": 1.2,
+    "basis": "owner said about 1.2 m long, 0.9 m deep, 1.8 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": null,
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Retail",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T153112Z-e7f6a7&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T153112Z-e7f6a7&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T153112Z-e7f6a7&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T153112Z-e7f6a7&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":19.3482785678}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":19.3482785678}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":19.3482785678,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "qh2femo2i3rv83",
+ "gpu": "NVIDIA RTX A6000",
+ "usd_per_hour": 0.69,
+ "job_uploaded_s": 39.1,
+ "device": "NVIDIA RTX A6000",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0",
+ "model_load_s": 59.7,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 81.9,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 1235192,
+  "faces": 2470568,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 145.7,
+ "texture_from": "the photo",
+ "pod_total_s": 555.4,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 609.5,
+ "cost_usd_estimate": 0.1168,
+ "finished_utc": "2026-11-30T15:49:30Z"
+}

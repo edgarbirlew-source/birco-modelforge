@@ -1,0 +1,66 @@
+{
+ "id": "app_20261130T153014Z-0ac6a0_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T153014Z-0ac6a0: owner's instruction \"make an 1880s Victorian cast-iron park bench, ornate scrolled cast-iron ends and armrests, painted wooden slat seat and back, realistic painted iron and weathered wood textures for PDF 15 Historical and Cultural > Victorian Street 1880s\". Owner-uploaded photos; built from the front, back, right views together.",
+ "app_build": {
+  "id": "20261130T153014Z-0ac6a0",
+  "name": "Victorian Park Bench",
+  "kind": "object",
+  "purpose": "PDF 15 Historical and Cultural > Victorian Street 1880s",
+  "instruction": "make an 1880s Victorian cast-iron park bench, ornate scrolled cast-iron ends and armrests, painted wooden slat seat and back, realistic painted iron and weathered wood textures for PDF 15 Historical and Cultural > Victorian Street 1880s",
+  "size": {
+   "length_m": 1.5,
+   "basis": "typical two-to-three seat Victorian cast-iron park bench, about 1.5 m long, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 15 Historical and Cultural/Victorian Street 1880s",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T153014Z-0ac6a0&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T153014Z-0ac6a0&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T153014Z-0ac6a0&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T153014Z-0ac6a0&n=3"
+   }
+  ]
+ }
+}

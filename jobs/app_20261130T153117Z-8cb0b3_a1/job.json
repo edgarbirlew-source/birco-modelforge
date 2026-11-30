@@ -1,0 +1,64 @@
+{
+ "id": "app_20261130T153117Z-8cb0b3_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "back": "photo_2.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T153117Z-8cb0b3: owner's instruction \"make a retail store checkout counter, cash wrap counter with a raised customer transaction ledge, POS terminal and card reader, bagging shelf and impulse display rack, white laminate with light oak top, real-world size about 1.8 m wide and 1.05 m tall, photorealistic retail store materials\". Owner-uploaded photos; built from the front, back views together.",
+ "app_build": {
+  "id": "20261130T153117Z-8cb0b3",
+  "name": "Checkout Counter",
+  "kind": "object",
+  "purpose": "retail store checkout counter",
+  "instruction": "make a retail store checkout counter, cash wrap counter with a raised customer transaction ledge, POS terminal and card reader, bagging shelf and impulse display rack, white laminate with light oak top, real-world size about 1.8 m wide and 1.05 m tall, photorealistic retail store materials",
+  "size": {
+   "length_m": 1.8,
+   "basis": "owner said about 1.8 m wide and 1.05 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "back": 2
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Retail",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T153117Z-8cb0b3&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T153117Z-8cb0b3&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T153117Z-8cb0b3&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T153117Z-8cb0b3&n=3"
+   }
+  ]
+ }
+}
