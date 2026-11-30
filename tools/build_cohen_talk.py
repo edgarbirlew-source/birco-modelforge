@@ -205,3 +205,7 @@ out = os.path.join(ROOT, 'models/data/cohen_talk_v1.glb')
 with open(out, 'wb') as f:
     f.write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(B))); f.write(struct.pack('<I4s', len(js), b'JSON')); f.write(js); f.write(struct.pack('<I4s', len(B), b'BIN\x00')); f.write(B)
 print('wrote', out, os.path.getsize(out) // 1024, 'KB')
+# pack the rig, weights and moves with meshopt (needs `npm i meshoptimizer`; MESHOPT_FROM=<folder with node_modules>)
+import subprocess
+subprocess.run(['node', os.path.join(os.path.dirname(__file__), 'meshopt_views.mjs'), out, out], check=True)
+print('packed', os.path.getsize(out) // 1024, 'KB')
