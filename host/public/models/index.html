@@ -181,6 +181,7 @@ function playMove(g, name) {
 }
 let sel = null, selectionRequest = 0;
 const kitAssets = new Map(), kitLoads = new Map();
+const listEntry = item => item.collectionEntry || item.kit || item;
 function loadKit(url) {
   if (!kitLoads.has(url)) kitLoads.set(url, loadModel(url).catch(error => { kitLoads.delete(url); throw error; }));
   return kitLoads.get(url);
@@ -236,7 +237,7 @@ async function show(item) {
     history.replaceState(null,'',url);
     window.mfSetAssetNavigation?.(original.glb ? original.key : '');
   }
-  sel = item; document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === (item.kit?.key || item.key)));
+  sel = item; document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === listEntry(item).key));
   sw?.refresh();
   $('badge').textContent = item.title; renderDetails(item);
   if(item.previewBase){
@@ -290,8 +291,10 @@ function renderDetails(it) {
     (it.files?.length ? `<b>Maps</b><ul class="checks">${it.files.map(f => `<li><a href="${esc(f.url)}" download="${esc(f.name)}">${esc(f.name)}</a></li>`).join('')}${it.materialJson ? `<li><a href="${esc(it.materialJson)}" download="material.json">material.json</a></li>` : ''}</ul>` : '') +
     (it.photos?.length ? `<div class="pics">${it.photos.map(p => `<img alt="" src="${esc(p)}">`).join('')}</div>` : '');
   const what = [it.summary || it.source ? 'notes' : '', nChecks ? `${nChecks} check${nChecks === 1 ? '' : 's'}${nFail ? `, ${nFail} failed` : ''}` : '', it.photos?.length ? 'photos' : ''].filter(Boolean).join(' · ');
-  const kitControls = it.kit ? '<div class="kit-controls"><label>Asset in kit <select id="kit-member">' +
-    it.kit.members.map(member => '<option value="' + esc(member.id) + '"' + (member === it ? ' selected' : '') + '>' + esc(member.title) + '</option>').join('') + '</select></label></div>' : '';
+  const entry = listEntry(it);
+  const members = entry.collectionMembers || entry.members;
+  const kitControls = members ? '<div class="kit-controls"><label>Asset in kit <select id="kit-member">' +
+    members.map(member => '<option value="' + esc(member.id) + '"' + (member === it ? ' selected' : '') + '>' + esc(member.title) + '</option>').join('') + '</select></label></div>' : '';
   const voteControls = it.candidate || it.buildVote ? '<div class="candidate-actions"><button type="button" data-member-decision="approve" class="ok">Approve</button><button type="button" data-member-decision="deny" class="bad">Deny</button><p id="member-decision-status" class="kit-decision-status" role="status" aria-live="polite"></p></div>' : '';
   $('details').innerHTML = kitControls + `<h2 style="margin-top:12px">${esc(it.title)}</h2>` +
     voteControls + (inner ? `<details class="mfdet" id="mfdet"${detailsOpen() ? ' open' : ''}><summary>Details <small>${esc(what)}</small></summary><div class="mfdet-body">${inner}</div></details>` : '') +
@@ -305,7 +308,7 @@ function renderDetails(it) {
   };
   const memberPicker = $('kit-member');
   if (memberPicker) memberPicker.onchange = () => {
-    const member = it.kit.members.find(candidate => candidate.id === memberPicker.value);
+    const member = members.find(candidate => candidate.id === memberPicker.value);
     if (member) show(member);
   };
   $('details').querySelectorAll('[data-member-decision]').forEach(button => {
@@ -323,7 +326,14 @@ async function deleteItem(it) {
   if (!ok) return;
   const wasLib = LIB.includes(it), pool = wasLib ? LIB : JOBS, i = pool.indexOf(it), same = pool.filter(x => catOf(x) === catOf(it)), j = same.indexOf(it);
   if (i >= 0) pool.splice(i, 1);
-  const rest = same.filter(x => x !== it), next = rest[Math.min(Math.max(j, 0), rest.length - 1)] || null; // the model that was next to it
+  const remainingKits = new Set();
+  for (const member of it.collectionMembers || []) {
+    delete member.collectionEntry;
+    if (member.kit) remainingKits.add(member.kit);
+  }
+  delete it.collectionMembers;
+  if (remainingKits.size) LIB.splice(i, 0, ...remainingKits);
+  const rest = same.filter(x => x !== it), next = remainingKits.values().next().value || rest[Math.min(Math.max(j, 0), rest.length - 1)] || null; // the model that was next to it
   if (ARCHIVE) { DELETED.unshift({ ...it, wb: false, tag: 'Deleted', tagCls: 'bad', deleted: window.mfRemove.list()[it.rmKey] || { at: new Date().toISOString() } }); renderDeleted(); }
   if (sel && sel !== it && sel.previewBase !== it) { renderCats(); return; } // deleted from its card while another model is open: keep that one
   sel = null; renderCats();
@@ -345,7 +355,7 @@ function renderDeleted() {
   card.hidden = false;
   $('dellist').innerHTML = DELETED.length ? DELETED.map(itemHtml).join('') : '<span class="note">Nothing deleted. The Delete button is under each model on the Models page.</span>';
   bindList($('dellist'), DELETED);
-  if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === (sel.kit?.key || sel.key)));
+  if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === listEntry(sel).key));
 }
 
 // ---------- Move to… (Edgar 2026-11-29: "a way to move models from one category to another", uploads too) ----------
@@ -547,7 +557,7 @@ function renderCats() {
   $('lib').innerHTML = list.length ? madeHtml(list, 'subfold-lib') : `<span class="note">${ARCHIVE ? 'Nothing archived here.' : 'Nothing in this category yet. Build one on the Uploads screen.'}</span>`;
   bindList($('lib'), list); { const sl = $('subfold-lib'); if (sl) sl.onchange = () => { curSub = sl.value; renderCats(); }; }
   if (!ARCHIVE) { const jobs = JOBS.filter(x => catOf(x) === curCat); $('made').innerHTML = jobs.length ? madeHtml(jobs) : `<span class="note">${JOBS.length ? 'Nothing made in this category yet.' : 'Nothing yet. Build one on the Uploads screen.'}</span>`; bindList($('made'), jobs); const sf = $('subfold'); if (sf) sf.onchange = () => { curSub = sf.value; renderCats(); }; }
-  if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === (sel.kit?.key || sel.key)));
+  if (sel) document.querySelectorAll('.item').forEach(e => e.classList.toggle('sel', e.dataset.key === listEntry(sel).key));
   $('animal-lib').hidden = ARCHIVE || curCat !== 'creatures';
   $('people-review').hidden = ARCHIVE || curCat !== 'people';
   selBar();
@@ -557,7 +567,7 @@ function renderCats() {
 $('cats').onclick = e => { const c = e.target.closest('button')?.dataset.c; if (!c) return; curCat = c; try { sessionStorage.setItem(CAT_KEY, c); } catch {} renderCats(); };
 // top category picker: same as the category buttons, and it opens the first model of that category right away
 $('topcat').onchange = e => { const c = e.target.value; if (!c) return; curCat = c; try { sessionStorage.setItem(CAT_KEY, c); } catch {} renderCats();
-  if (!sel || catOf(sel.kit || sel.previewBase || sel) !== c) { const f = (ARCHIVE ? LIB : [...LIB, ...JOBS.filter(x => x.glb)]).find(x => catOf(x) === c); if (f) show(f); } };
+  if (!sel || catOf(listEntry(sel.previewBase || sel)) !== c) { const f = (ARCHIVE ? LIB : [...LIB, ...JOBS.filter(x => x.glb)]).find(x => catOf(x) === c); if (f) show(f); } };
 async function loadLib() {
   const d = await getJSON('library.json'); CATS = Array.isArray(d.categories) && d.categories.length ? d.categories : DEFAULT_CATS;
   if (!CATS.some(c => c.id === 'people')) CATS.splice(Math.max(1, CATS.findIndex(c => c.id === 'characters') + 1), 0, { id: 'people', label: 'People' });
@@ -581,14 +591,22 @@ async function loadLib() {
       const staged = await getJSON('/api/model-candidates');
       const assets = staged.candidates.map(candidateItem);
       const sceneKits = (staged.kits || []).map(kit => kitItem(kit, assets)).filter(Boolean);
-      LIB.unshift(...sceneKits, ...assets.filter(asset => !asset.kit));
+      const standaloneKits = sceneKits.filter(kit => {
+        const original = kit.collection && LIB.find(item => item.id === kit.collection);
+        if (!original) return true;
+        original.collectionMembers ??= [original];
+        original.collectionMembers.push(...kit.members);
+        for (const member of kit.members) member.collectionEntry = original;
+        return false;
+      });
+      LIB.unshift(...standaloneKits, ...assets.filter(asset => !asset.kit));
     } catch {
       $('candidate-error').hidden = false;
       $('candidate-error').textContent = 'Candidate review is unavailable. Reload Models to try again.';
     }
   }
   const want = new URLSearchParams(location.search).get('m'), first = !ARCHIVE && /^(job|up)-/.test(want || '') ? null : (kitAssets.get(want) || LIB.find(x => x.key === want) || LIB.find(x => !x.members) || LIB[0]);
-  if (first) curCat = catOf(first);
+  if (first) curCat = catOf(listEntry(first));
   if (!want) { try { const c = sessionStorage.getItem(CAT_KEY); if (c && CATS.some(x => x.id === c)) curCat = c; } catch {} }
   renderCats(); if (first && (want || catOf(first) === curCat)) show(first);
   else if (!want) { const f = LIB.find(x => catOf(x) === curCat); if (f) show(f); }
@@ -605,7 +623,7 @@ const sw = window.mfSwitcher ? window.mfSwitcher({ mount: $('view'), key: ARCHIV
   items: () => { const order = id => { const i = CATS.findIndex(c => c.id === id); return i < 0 ? 99 : i; };
     return swAll().map((it, i) => ({ it, i })).sort((a, b) => order(catOf(a.it)) - order(catOf(b.it)) || a.i - b.i)
       .map(({ it }) => ({ v: swV(it), title: it.title, group: it.deleted ? 'Deleted' : catLabel(catOf(it)), thumb: it.thumb || null, sub: (it.deleted ? 'Deleted · ' : catLabel(catOf(it)) + ' · ') + (it.tag || '') })); },
-  current: () => sel ? swV(sel.previewBase || sel.kit || sel) : '',
+  current: () => sel ? swV(listEntry(sel.previewBase || sel)) : '',
   pick: v => { const it = swAll().find(x => swV(x) === v); if (!it) return; if (!it.deleted && catOf(it) !== curCat) { curCat = catOf(it); renderCats(); } show(it); },
   extra: g => !ARCHIVE && (!g || g === catLabel('creatures')) ? '<a class="mfsw-extra" href="/animals/">Open the full Animal library (built and planned animals) ›</a>' : '' }) : null;
 function toViewer() { const b = sw?.bar || $('view'), r = b.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * 0.5) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }

@@ -949,7 +949,7 @@
    "id": "scn_trees_v1",
    "title": "Scenery kit: trees v1 (straight limbs)",
    "note": "pilot batch 1",
-   "category": "world",
+   "category": "trees",
    "why": "Replaced by v2 on 2026-11-27: curved limbs and detailed trunks. Kept for rollback.",
    "glb": "/models/data/scn_trees_v1.glb",
    "from": "Models"

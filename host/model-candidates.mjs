@@ -7,6 +7,7 @@ import { packStaticKit } from './candidate-kit-pack.mjs';
 const route = '/api/model-candidates';
 const batchKits = [
   { id: 'batch-01-world', title: 'Scene kit: map and world pieces', category: 'world' },
+  { id: 'batch-01-building-materials', title: 'Scene kit: concrete masonry', category: 'building-materials' },
   { id: 'batch-01-objects', title: 'Scene kit: everyday objects', category: 'objects' },
 ];
 const kitMembers = (staged, kit) => kit.memberIds.map(id => staged.find(item => item.id === id));
@@ -87,10 +88,11 @@ async function readWorkOrderKits(root, staged) {
   if (!Array.isArray(manifest.kits)) throw new Error('Invalid work order kit manifest');
   const kitIds = new Set(batchKits.map(kit => kit.id));
   const candidateIds = new Set(staged.map(item => item.id));
-  return manifest.kits.map(({ id, title, category, models, spacing }) => {
+  return manifest.kits.map(({ id, title, category, models, spacing, collection }) => {
     if (typeof id !== 'string' || !idPattern.test(id) || kitIds.has(id) || typeof title !== 'string' || !title
         || typeof category !== 'string' || !category || !Array.isArray(models) || models.length < 2
-        || (spacing !== undefined && (!Number.isFinite(spacing) || spacing <= 0))) {
+        || (spacing !== undefined && (!Number.isFinite(spacing) || spacing <= 0))
+        || (collection !== undefined && (typeof collection !== 'string' || !idPattern.test(collection)))) {
       throw new Error('Invalid work order kit ' + id);
     }
     kitIds.add(id);
@@ -111,7 +113,7 @@ async function readWorkOrderKits(root, staged) {
       candidateIds.add(model.id);
       return model.id;
     });
-    return { id, title, category, memberIds, spacing };
+    return { id, title, category, memberIds, spacing, collection };
   });
 }
 
