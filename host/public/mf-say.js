@@ -82,7 +82,7 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
     if (rec) { rec.stop(); return; }
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return msg('This browser cannot record here. Upload a file instead.');
     let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true } }); } catch (e) { return msg('The microphone is blocked. Allow it for this site, or upload a file.'); }
-    const chunks = [], t0 = Date.now(); rec = new MediaRecorder(stream); rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const chunks = [], t0 = Date.now(); rec = new window.MediaRecorder(stream); rec.ondataavailable = e => e.data.size && chunks.push(e.data);
     const tick = setInterval(() => { const s = (Date.now() - t0) / 1000; $('#say-len').textContent = s.toFixed(0) + ' s'; if (s >= 30) rec?.stop(); }, 250);
     rec.onstop = () => { clearInterval(tick); stream.getTracks().forEach(t => t.stop()); $('#say-rec').textContent = '● Record'; const b = new Blob(chunks, { type: rec.mimeType || 'audio/webm' }); rec = null; useSample(b); };
     rec.start(250); $('#say-rec').textContent = '■ Stop'; msg('Recording… read out loud, then tap Stop (it stops by itself at 30 s).');
