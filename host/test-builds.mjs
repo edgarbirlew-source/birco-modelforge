@@ -8,8 +8,11 @@ import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import { writeFileSync } from 'node:fs';
-import { readInstruction, understand, facesOf, pickViews, heightOf } from './builds.mjs';
+import { readInstruction, understand, facesOf, pickViews, heightOf, folderOf, rigOf, materialOf } from './builds.mjs';
 import { scaleGlb, gpuJob } from '../tools/app_builds.mjs';
+import { execFileSync } from 'node:child_process';
+import { readFileSync, mkdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { jpegOrientation, uprightPhoto } from './photo-prep.mjs';
 import jpeg from 'jpeg-js';
 
@@ -231,5 +234,77 @@ try {
   res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a moose', match: 'no-such-upload' }) });
   assert.equal(res.status, 400);
   console.log('ok builder-queued words build');
+  // 4. category folders, materials (PDF 17), auto-rig and Approve / Deny (2026-11-29)
+  assert.equal(folderOf('PDF 19 Architectural Specialty Interiors/Dental Operatory'), 'PDF 19 Architectural Specialty Interiors/Dental Operatory');
+  assert.equal(folderOf('../../etc//passwd'), 'etc/passwd'); assert.equal(folderOf(''), null); assert.equal(rigOf('Quadruped'), 'quadruped'); assert.equal(rigOf('snake'), null);
+  assert.deepEqual(materialOf('2k, 0.6 m', 'white oak plank flooring'), { res: '2k', tile_m: 0.6, class: 'wood' });
+  assert.deepEqual(materialOf('4k 24 in', 'brushed stainless steel'), { res: '4k', tile_m: 0.6096, class: 'metal' }); assert.equal(materialOf('', 'x'), null);
+  res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ instruction: 'make white oak plank flooring', material: '2k, 0.6 m', category: 'PDF 17 Universal Materials and Textures/Wood' }) });
+  d = await res.json(); assert.equal(res.status, 200, JSON.stringify(d));
+  const mid = d.job.id; assert.equal(d.job.type, 'material'); assert.equal(d.job.status, 'queued', 'a material needs no reference views'); assert.equal(d.job.folder, 'PDF 17 Universal Materials and Textures/Wood');
+  d = await (await fetch(base + '/api/inbox/builds' + K)).json(); const mb = d.builds.find(x => x.id === mid);
+  assert.equal(mb.type, 'material'); assert.deepEqual(mb.material, { res: '2k', tile_m: 0.6, class: 'wood' }); assert.equal(mb.photos.length, 0);
+  const mj = gpuJob(mb, 'app_m'); assert.equal(mj.model, 'material_sdxl'); assert.equal(mj.max_pod_s, 1800); assert.equal(mj.device, 'gpu');
+  // the same monthly cap gates a material run: $39.80 spent of $40 -> not started; nothing spent -> one GPU job written
+  for (const [spent, want] of [[39.8, '0'], [0, '1']]) {
+    const W = join(tmp, 'w' + spent), GJ = join(tmp, 'gj' + spent), RUN = join(tmp, 'run' + spent), outF = join(tmp, 'out' + spent);
+    mkdirSync(join(W, mid), { recursive: true }); mkdirSync(join(GJ, 'jobs', 'old'), { recursive: true });
+    writeFileSync(join(W, 'builds.json'), JSON.stringify([mb])); writeFileSync(outF, '');
+    writeFileSync(join(GJ, 'jobs', 'old', 'gpu_attempts.jsonl'), JSON.stringify({ cost_usd_estimate: spent, finished_utc: new Date().toISOString() }) + '\n');
+    execFileSync(process.execPath, ['../tools/app_builds.mjs', 'prepare', W, GJ, RUN], { env: { ...process.env, GITHUB_OUTPUT: outF, MF_APP_URL: base }, stdio: 'pipe' });
+    assert.match(readFileSync(outF, 'utf8'), new RegExp('count=' + want), 'cap check for materials at $' + spent);
+    if (want === '1') assert.equal(JSON.parse(readFileSync(join(RUN, 'app_' + mid + '_a1', 'job.json'), 'utf8')).model, 'material_sdxl');
+    else assert.ok(!existsSync(join(RUN, 'app_' + mid + '_a1', 'job.json')), 'no GPU job written over the cap');
+  }
+  console.log('ok material build queued in its folder; GPU job; the $40 cap gates it');
+  // the maps from a base colour (CPU), then the preview, maps and material.json reach the app
+  const alb = join(tmp, 'albedo.png'), mo = join(tmp, 'mat');
+  { const w = 256, px = Buffer.alloc(w * w * 4); for (let y = 0; y < w; y++) for (let x = 0; x < w; x++) { const q = (y * w + x) * 4, g = 128 + 60 * Math.sin(x / 5 + Math.sin(y / 13)); px[q] = g + 40; px[q + 1] = g; px[q + 2] = g - 50; px[q + 3] = 255; }
+    writeFileSync(alb + '.jpg', jpeg.encode({ data: px, width: w, height: w }, 95).data); }
+  execFileSync('python3', ['-c', `from PIL import Image; Image.open(${JSON.stringify(alb + '.jpg')}).save(${JSON.stringify(alb)})`]);
+  execFileSync('python3', ['../engine/materials/derive_pbr.py', alb, mo, '--res', '1k', '--tile-m', '0.6', '--class', 'wood', '--name', 'White Oak'], { stdio: 'pipe' });
+  const mjson = JSON.parse(readFileSync(join(mo, 'material.json'), 'utf8'));
+  assert.deepEqual(Object.keys(mjson.maps).sort(), ['ao', 'basecolor', 'height', 'metallic', 'normal', 'roughness'].map(k => `mat_${k}_1k.png`).sort());
+  assert.ok(mjson.checks[0].pass && mjson.checks[1].pass, 'maps tile without a seam'); assert.equal(mjson.tile_m, 0.6); assert.equal(mjson.flags.transmission, false);
+  const prev = readFileSync(join(mo, 'preview.glb')); assert.equal(prev.toString('latin1', 0, 4), 'glTF');
+  const pj = JSON.parse(prev.toString('utf8', 20, 20 + prev.readUInt32LE(12))); assert.equal(pj.images.length, 3); assert.equal(pj.materials[0].normalTexture.index, 1);
+  res = await fetch(base + `/api/inbox/builds/file${K}&id=${mid}&f=mat_normal_1k.png`, { method: 'POST', body: readFileSync(join(mo, 'mat_normal_1k.png')) }); assert.equal(res.status, 409, 'maps only after the preview arrives');
+  res = await fetch(base + `/api/inbox/builds/result${K}&id=${mid}&scaled=0&cost=0.05`, { method: 'POST', body: prev }); assert.equal(res.status, 200);
+  for (const f of [...Object.keys(mjson.maps), 'material.json']) { res = await fetch(base + `/api/inbox/builds/file${K}&id=${mid}&f=${f}`, { method: 'POST', body: readFileSync(join(mo, f)) }); assert.equal(res.status, 200, f); }
+  res = await fetch(base + `/api/inbox/builds/file${K}&id=${mid}&f=mat_ao_1k.png`, { method: 'POST', body: Buffer.from('not a png') }); assert.equal(res.status, 400, 'checked by its first bytes');
+  res = await fetch(base + `/api/inbox/builds/file${K}&id=${mid}&f=../server.mjs`, { method: 'POST', body: Buffer.from('x') }); assert.equal(res.status, 404, 'only known file names');
+  res = await fetch(base + `/api/inbox/builds/meta${K}&id=${mid}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ material: { checks: mjson.checks } }) }); assert.equal(res.status, 200);
+  d = await (await fetch(base + '/api/gen/jobs', { headers: { cookie } })).json(); const mjob = d.jobs.find(j => j.id === mid);
+  assert.equal(mjob.status, 'succeeded'); assert.equal(mjob.type, 'material'); assert.equal(mjob.material.files.length, 6); assert.ok(mjob.material.json);
+  assert.ok(Buffer.from(await (await fetch(base + mjob.material.files.find(f => f.name === 'mat_normal_1k.png').url, { headers: { cookie } })).arrayBuffer()).equals(readFileSync(join(mo, 'mat_normal_1k.png'))), 'map served');
+  assert.equal((await fetch(base + mjob.material.json, { headers: { cookie } })).headers.get('content-type'), 'application/json');
+  assert.equal(mjob.sha256, createHash('sha256').update(prev).digest('hex'), 'the decision hash is the preview file');
+  console.log('ok material maps derived, preview + maps + material.json in the app');
+  // Approve / Deny binds to the exact file; a stale hash is refused; only the signed-in owner
+  res = await fetch(base + '/api/builds/decision', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ id: mid, decision: 'approve', sha256: 'stale' }) }); assert.equal(res.status, 409);
+  res = await fetch(base + '/api/builds/decision', { method: 'POST', headers: { 'X-MF': '1', 'Content-Type': 'application/json' }, body: JSON.stringify({ id: mid, decision: 'approve', sha256: mjob.sha256 }) }); assert.equal(res.status, 401);
+  res = await fetch(base + '/api/builds/decision', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ id: mid, decision: 'deny', sha256: mjob.sha256 }) });
+  d = await res.json(); assert.equal(res.status, 200, JSON.stringify(d)); assert.equal(d.decision.decision, 'deny'); assert.equal(d.decision.sha256, mjob.sha256);
+  res = await fetch(base + '/api/builds/decision', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id2, decision: 'approve', sha256: 'x' }) }); assert.equal(res.status, 409, 'an unfinished build cannot be decided');
+  // auto-rig: the rigged copy goes beside the build; the decision then binds to it, and the earlier decision is cleared
+  const rglb = Buffer.concat([Buffer.from('glTF'), Buffer.alloc(60, 3)]);
+  res = await fetch(base + `/api/inbox/builds/file${K}&id=${id}&f=model_rigged.glb`, { method: 'POST', body: rglb }); assert.equal(res.status, 200);
+  res = await fetch(base + `/api/inbox/builds/meta${K}&id=${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ rigged: { type: 'quadruped', clips: ['Idle', 'Walk', 'Jog', 'Swim'], bones: 16, sockets: [], root_motion: { Walk: { speed_mps: 1.1, axis: 'forward' } }, checks: [{ name: 'Skeleton built', pass: true, detail: '16 bones' }] } }) });
+  assert.equal(res.status, 200);
+  d = await (await fetch(base + '/api/gen/jobs', { headers: { cookie } })).json(); const rj = d.jobs.find(j => j.id === id);
+  assert.deepEqual(rj.rigged.clips, ['Idle', 'Walk', 'Jog', 'Swim']); assert.equal(rj.rigged.root_motion.Walk.speed_mps, 1.1);
+  assert.ok(Buffer.from(await (await fetch(base + rj.rigged.model, { headers: { cookie } })).arrayBuffer()).equals(rglb), 'rigged copy served');
+  assert.ok(Buffer.from(await (await fetch(base + rj.model, { headers: { cookie } })).arrayBuffer()).equals(glb), 'build as made unchanged');
+  res = await fetch(base + '/api/builds/decision', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ id, decision: 'approve', sha256: rj.sha256 }) }); assert.equal(res.status, 409, 'must decide on the rigged file shown');
+  res = await fetch(base + '/api/builds/decision', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: JSON.stringify({ id, decision: 'approve', sha256: rj.rigged.sha256 }) });
+  assert.equal((await res.json()).decision.file, 'model_rigged.glb');
+  // category and rig flow from the workflow inputs into the build the builder collects
+  res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a dental operatory chair', faces: 300000, category: 'PDF 19 Architectural Specialty Interiors/Dental Operatory', rig: 'none' }) });
+  d = await res.json(); assert.equal(d.job.folder, 'PDF 19 Architectural Specialty Interiors/Dental Operatory'); assert.equal(d.job.rig, null);
+  res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ instruction: 'make a wolf', match: 'buffalo', rig: 'quadruped', category: 'PDF 18/Animals' }) });
+  d = await res.json(); const wolf = d.job.id;
+  d = await (await fetch(base + '/api/inbox/builds' + K)).json(); const wb = d.builds.find(x => x.id === wolf); assert.equal(wb.rig, 'quadruped'); assert.equal(wb.folder, 'PDF 18/Animals'); assert.equal(wb.type, 'model');
+  console.log('ok Approve / Deny on the exact file; auto-rigged copy beside the build; category and rig reach the builder');
   console.log('PASS test-builds');
 } finally { srv.kill(); fakeGem.close(); }
