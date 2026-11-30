@@ -88,14 +88,31 @@ export function createTouchup({ THREE, el, camera, canvas, controls, reload }) {
     const o = hit.object, s = piece(o), g = groups(s), { off, L } = neighbours(s, o), c = centreOf(hit), R = radius(o), N = near(s, c, R, hit.face), a = s.pos.array;
     const gp = new Map(); for (let k = 0; k < N.length; k += 2) { const q = g[N[k]]; if (!gp.has(q)) gp.set(q, N[k + 1]); }
     const at = q => s.rep[q] * 3;
-    for (let it = 0; it < 2; it++) {
+    for (let it = 0; it < 3; it++) {
       const mv = [];
-      for (const [q, d] of gp) { let x = 0, y = 0, z = 0, n = 0; for (let e = off[q]; e < off[q + 1]; e++) { const r = at(L[e]); x += a[r]; y += a[r + 1]; z += a[r + 2]; n++; } if (!n) continue; const r = at(q), f = 0.5 * Math.pow(1 - d, 2); mv.push(q, (x / n - a[r]) * f, (y / n - a[r + 1]) * f, (z / n - a[r + 2]) * f); }
+      for (const [q, d] of gp) { let x = 0, y = 0, z = 0, n = 0; for (let e = off[q]; e < off[q + 1]; e++) { const r = at(L[e]); x += a[r]; y += a[r + 1]; z += a[r + 2]; n++; } if (!n) continue; const r = at(q), f = 0.6 * Math.pow(1 - d, 1.5); mv.push(q, (x / n - a[r]) * f, (y / n - a[r + 1]) * f, (z / n - a[r + 2]) * f); }
       for (let k = 0; k < mv.length; k += 4) { const q = mv[k]; const r = at(q); a[r] += mv[k + 1]; a[r + 1] += mv[k + 2]; a[r + 2] += mv[k + 3]; }
     }
     for (let i = 0; i < s.count; i++) { const r = s.rep[g[i]]; if (r !== i && gp.has(g[i])) { a[i * 3] = a[r * 3]; a[i * 3 + 1] = a[r * 3 + 1]; a[i * 3 + 2] = a[r * 3 + 2]; } }
     for (let i = 0; i < s.count * 3; i++) { const d = a[i] - s.pos0[i]; if (d > 0.05) a[i] = s.pos0[i] + 0.05; else if (d < -0.05) a[i] = s.pos0[i] - 0.05; }
     s.pos.needsUpdate = true; if (s.g.attributes.normal) s.g.computeVertexNormals(); s.g.computeBoundingSphere();
+    smoothColour(s, o, gp);
+  }
+  /* Edgar 2026-11-30 ("trying to fix the smoothness of the skin on his legs"): Smooth also evens out blotchy skin colour,
+     not only lumps: each point's shown colour (texture x point colour) moves toward the average of its neighbours. */
+  function smoothColour(s, o, gp) {
+    const g = groups(s), { off, L } = neighbours(s, o), ca = ensureColour(s), A = ca.array, base = new Map();
+    const b = i => { let v = base.get(i); if (!v) { v = baseAt(s, o, i); base.set(i, v); } return v; };
+    const shown = q => { const i = s.rep[q], c = b(i); return [c.r * A[i * 3], c.g * A[i * 3 + 1], c.b * A[i * 3 + 2]]; };
+    const members = new Map(); for (let i = 0; i < s.count; i++) if (gp.has(g[i])) { const m = members.get(g[i]); if (m) m.push(i); else members.set(g[i], [i]); }
+    for (let it = 0; it < 3; it++) {
+      const next = [];
+      for (const [q, d] of gp) { const t = [0, 0, 0]; let n = 0; for (let e = off[q]; e < off[q + 1]; e++) { const c = shown(L[e]); t[0] += c[0]; t[1] += c[1]; t[2] += c[2]; n++; } if (!n) continue;
+        const own = shown(q), f = 0.6 * Math.pow(1 - d, 1.5); next.push(q, own.map((v, j) => v + (t[j] / n - v) * f)); }
+      for (let k = 0; k < next.length; k += 2) for (const i of members.get(next[k]) || []) { const c = b(i), w = next[k + 1];
+        A[i * 3] = Math.min(4, w[0] / Math.max(c.r, 0.02)); A[i * 3 + 1] = Math.min(4, w[1] / Math.max(c.g, 0.02)); A[i * 3 + 2] = Math.min(4, w[2] / Math.max(c.b, 0.02)); }
+    }
+    ca.needsUpdate = true;
   }
   function holes(s, o) {   // boundary loops (by position, so texture seams are not holes)
     const g = groups(s), I = tris(s, o), cnt = new Map(), dir = new Map();
