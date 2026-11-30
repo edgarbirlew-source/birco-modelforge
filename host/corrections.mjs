@@ -251,7 +251,11 @@ export async function handleCorrections(req, res, url, { json, send, root }) {
           }
         }
         if (b.issueId) r.screenshot = { issueId: b.issueId, circled: aim ? [...new Set(aim.hits.map(h => h.name).filter(Boolean))] : [], used: !!aim, pictures: pictures.length, readBy: r.interpreted?.pictures ? r.interpreted.by : null }; }
-      catch (e) { if (!(e instanceof EditError) && !(e instanceof SyntaxError)) throw e; r = { changed: false, done: [], notDone: [{ step: 'Read the model', text: instructions, reason: String(e.message || 'The model could not be read.').slice(0, 220) }], checks: [] }; }
+      catch (e) { if (!(e instanceof EditError) && !(e instanceof SyntaxError)) throw e; r = e.layered
+        // Edgar 2026-11-30 ("these glasses are terrible ... holes in his hoodie"): a layered model (Cohen) keeps its
+        // parts in a separate source file. Say so plainly and send the words to the builder, with Paint and Closet as what works now
+        ? { changed: false, done: [], notDone: [{ step: 'Sent to the builder', text: instructions, builder: true, parts: [], reason: 'This is a layered model: its parts are built from a separate source file, so Fix it cannot reshape them here. Your request went to the builder as a problem report. Colours: use Paint. Hair, hats and glasses: use Closet or Parts.' }], checks: [] }
+        : { changed: false, done: [], notDone: [{ step: 'Read the model', text: instructions, reason: String(e.message || 'The model could not be read.').slice(0, 220) }], checks: [] }; }
       // what the app could not do goes to a builder as a problem report, instead of only a refusal
       // a photo-built model that needs a rebuild: its photos go straight back to the GPU builder with the owner's words
       const rebuild = r.notDone.find(d => d.rebuild);

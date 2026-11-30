@@ -248,4 +248,13 @@ const SRC = glbOf([['cactus__lod0__plant', box(0)], ['cactus__lod1__plant', box(
   srv.close(); for (const k of ['GEMINI_API_KEY', 'OPENAI_API_KEY', 'MF_GEMINI_BASE_URL', 'MF_OPENAI_BASE_URL']) delete process.env[k];
   console.log('ok team: one reader makes it, the others check what was done and can disagree with their own commands');
 }
+// a layered model with a part kept in a separate file (Cohen): a plain, marked refusal that the server sends to the builder
+{
+  const raw = SRC, n = raw.readUInt32LE(12), j = JSON.parse(raw.toString('utf8', 20, 20 + n));
+  j.buffers.push({ uri: '../other.glb', byteLength: 8 }); j.bufferViews.push({ buffer: 1, byteOffset: 0, byteLength: 8 });
+  let js = Buffer.from(JSON.stringify(j)); js = Buffer.concat([js, Buffer.alloc((4 - js.length % 4) % 4, 0x20)]);
+  const rest = raw.subarray(20 + n), h = Buffer.alloc(20); h.write('glTF'); h.writeUInt32LE(2, 4); h.writeUInt32LE(20 + js.length + rest.length, 8); h.writeUInt32LE(js.length, 12); h.write('JSON', 16);
+  await assert.rejects(readGLB(Buffer.concat([h, js, rest])), e => e.layered === true && /layered model/.test(e.message));
+  console.log('ok layered model: Fix it says why and marks it for the builder');
+}
 console.log('edit-understand tests passed');

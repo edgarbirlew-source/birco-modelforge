@@ -95,7 +95,9 @@ export class OutfitPanel {
         const r = await fetch(closetUrl, { credentials: 'same-origin' }); if (!r.ok) throw new Error('closet list ' + r.status);
         const c = await r.json(); if (this.root !== root) return false;
         for (const it of c.items || []) {
-          if (this.options[it.layer]?.some(o => o.id === it.id)) continue;
+          const had = this.options[it.layer]?.findIndex(o => o.id === it.id) ?? -1;
+          if (had >= 0 && !(it.file && this.options[it.layer][had].make)) continue;
+          if (had >= 0) this.options[it.layer].splice(had, 1);   /* a piece made for this model (Cohen's own glasses) replaces the generic made-to-fit one */
           (this.options[it.layer] = this.options[it.layer] || []).push(it.none ? { id: it.id, label: it.label || it.id, def: !!it.default, node: null, meshes: [], cap: !!it.cap, skin: it.skin }   /* e.g. bald: nothing worn */
             : { id: it.id, label: it.label || it.id, def: !!it.default, node: null, meshes: [], fit: !!it.fit, cap: !!it.cap, skin: it.skin, file: new URL(it.file, new URL(closetUrl, location.href)).href });
         }
@@ -196,6 +198,17 @@ export class OutfitPanel {
       C.needsUpdate = true;
     });
   }
+  /* a layer painted in point colours (Cohen's own hair, its own node since 2026-11-30): new colour, same light and shade */
+  vcTint(m, hex) {
+    const C = m.geometry.attributes.color, n = C.itemSize, u = m.userData;
+    if (!u.mfVC) { const o = C.array.slice(); let t = 0; for (let i = 0; i < C.count; i++) t += 0.2126 * o[i * n] + 0.7152 * o[i * n + 1] + 0.0722 * o[i * n + 2]; u.mfVC = { o, L0: Math.max(1e-4, t / Math.max(1, C.count)) }; }
+    const { o, L0 } = u.mfVC, lin = hex ? hexLin(hex) : null;
+    for (let i = 0; i < C.count; i++) {
+      const l = lin ? Math.min(2.2, (0.2126 * o[i * n] + 0.7152 * o[i * n + 1] + 0.0722 * o[i * n + 2]) / L0) : 0;
+      for (let k = 0; k < 3; k++) C.array[i * n + k] = lin ? Math.min(1, lin[k] * l) : o[i * n + k];
+    }
+    C.needsUpdate = true;
+  }
   /* hair that is part of the head (cohen_talk_v1): the _BALD attribute pushes it onto the skull (xyz) and paints it skin (w) */
   baldCap(skin) {
     this.root?.traverse(m => {
@@ -237,6 +250,7 @@ export class OutfitPanel {
       M.needsUpdate = true;
     }
     for (const m of opt.meshes) {
+      if (m.userData.mf_vc_tint && m.geometry.attributes.color) { this.vcTint(m, hex); continue; }   /* hair in point colours (Cohen's own hair): tint it, keep its light and shade */
       const base = m.userData.mfLayerBase;
       if (!m.userData.mfLayerOwn) { const c = (this.orig(m) || m.material).clone(); m.userData.mfLayerOwn = c; this.assign(m, c); }
       const M = m.userData.mfLayerOwn, lin = hex ? hexLin(hex) : null;
@@ -244,7 +258,7 @@ export class OutfitPanel {
       if (base.map) {   /* photo texture: grey copy x colour, scaled so the average comes out as the picked colour */
         const mean = m.userData.mfLum ?? (m.userData.mfLum = meanLum(m, base.map)), k = 1 / toLin(188 / 255);   /* levelled map averages mid-grey */
         M.map = grayMap(base.map, mean); M.color.setRGB(Math.min(4, lin[0] * k), Math.min(4, lin[1] * k), Math.min(4, lin[2] * k), THREE.LinearSRGBColorSpace);
-      } else if (/sole|^lens$/i.test(base.name)) continue;   /* soles and dark lenses keep their colour */
+      } else if (/sole|^lens$|_under$|^pad$/i.test(base.name)) continue;   /* soles, dark lenses and the dark undersides of caps keep their colour */
       else M.color.setRGB(lin[0], lin[1], lin[2], THREE.LinearSRGBColorSpace);
       M.needsUpdate = true;
     }

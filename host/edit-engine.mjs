@@ -43,7 +43,7 @@ export async function readGLB(src) {
   const n = src.readUInt32LE(12); if (src.toString('ascii', 16, 20) !== 'JSON' || 20 + n > src.length) fail('The model file is damaged.');
   const json = JSON.parse(src.toString('utf8', 20, 20 + n));
   const binStart = 20 + n + 8, bin = src.length > binStart ? src.subarray(binStart, binStart + src.readUInt32LE(20 + n)) : Buffer.alloc(0);
-  if ((json.buffers || []).some((b, i) => b.uri && !(json.bufferViews || []).every(v => v.buffer !== i || v.extensions?.EXT_meshopt_compression))) fail('This model keeps data outside the GLB file.');
+  if ((json.buffers || []).some((b, i) => b.uri && !(json.bufferViews || []).every(v => v.buffer !== i || v.extensions?.EXT_meshopt_compression))) { const e = new EditError('This is a layered model built from a separate source file, so Fix it cannot change its shapes in the app.'); e.layered = true; throw e; }
   const views = [];
   for (const v of json.bufferViews || []) {
     const x = v.extensions?.EXT_meshopt_compression;
