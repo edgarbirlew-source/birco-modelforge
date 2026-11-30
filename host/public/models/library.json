@@ -395,7 +395,7 @@
    "title": "Cohen (fixed: hands, eyes, chin) · layers, all moves, voice",
    "date": "2026-11-30",
    "glb": "data/cohen_talk_v1.glb",
-   "sha256": "ce05f67f8c2c25dcbab17ae87fb854ea42e37e80b5f378eba72bb695e3cd981b",
+   "sha256": "02b2e7b09e67c42479eb13caeb16f472c1555363901879fe3b05a4db3788b5fa",
    "closet": "closet/cohen_talk_v1.closet.json",
    "thumb": "img/cohen_talk_v1.jpg",
    "photos": [
@@ -405,7 +405,7 @@
    "source": "Body and face: owner-review/cohen-ears9/cohen_full13_talking.glb (PR #535). Rig, moves and closet pieces: cohen_layers_v1. Weights copied from cohen_layers_v1 by nearest point; Flip made by tools/build_cohen_talk.py.",
    "checks": [
     [
-     "497,550 triangles (under the 500,000 full-detail cap): the approved full13 talking body with Edgar's 2026-11-30 touch-ups (hands matched to his face skin, eye sockets closed, smooth neck, smooth leg skin with even thigh tone, shoulders' skin weights matched), a bald base head with his own hair as its own layer, and the hoodie's holes closed with a lining; 1.50 m tall, 47-bone rig of Cohen in layers. The GLB is about 10.7 MB: the original meshes, face shapes and texture are read from owner-review/cohen-ears9/cohen_full13_talking.glb (checked unchanged by sha256). Closet hair, hats and glasses are separate files under closet/cohen_talk_v1/",
+     "495,340 triangles (under the 500,000 full-detail cap): the approved full13 talking body with Edgar's 2026-11-30 touch-ups (hands matched to his face skin, eye sockets closed, smooth neck, smooth leg skin with even thigh tone, shoulders' skin weights matched), a bald base head with his own hair as its own layer, and the hoodie's holes closed with a lining (round 4: even neck and nape, the collar's inside, an even hoodie for paint, the shorts' hem nearer his legs); 1.50 m tall, 47-bone rig of Cohen in layers. The GLB is about 11.5 MB: the original meshes, face shapes and texture are read from owner-review/cohen-ears9/cohen_full13_talking.glb (checked unchanged by sha256). Closet hair, hats and glasses are separate files under closet/cohen_talk_v1/",
      true
     ],
     [
