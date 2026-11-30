@@ -1,0 +1,113 @@
+{
+ "id": "job-20261130T205901Z-5eeec7",
+ "title": "Colonial Butter Churn",
+ "at": "2026-11-30T21:55:16.756Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "A tall tapered wooden stave churn with a lid, a turned dasher handle and two hoops, clearly a colonial butter churn, but the hoops read as flat navy-blue bands rather than dark iron.",
+   "problems": [
+    {
+     "part": "Both hoops (upper and lower bands, all views)",
+     "problem": "Hoops are a flat, saturated navy blue with no metallic sheen, rust or wear. They read as painted plastic strips rather than the dark iron the brief asks for.",
+     "severity": "major"
+    },
+    {
+     "part": "Top end of dasher handle",
+     "problem": "The cap of the handle shows a dark red/maroon patch, likely a stray texture region or unassigned material, visible in every view.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lid top surface",
+     "problem": "Several small shallow bumps or dents scattered on the lid read as sculpting artefacts rather than wood wear.",
+     "severity": "minor"
+    },
+    {
+     "part": "Lid rim and base edge",
+     "problem": "Scattered black specks along the lid edge and the bottom rim look like texture seam or bake artefacts.",
+     "severity": "minor"
+    },
+    {
+     "part": "Staves and overall wood texture",
+     "problem": "The wood is fairly clean and uniform, with faint painted-on stave lines and little of the requested worn oak character. Stave seams have no real depth.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The shape, taper, lid and dasher handle are well proportioned and match a 1770s churn. The hoops are a flat navy blue instead of dark worn iron, which clashes with the historical brief, so they need retexturing. Also clean up the red spot on the handle tip, the lid bumps and the black edge specks, and add more wear to the oak."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "a butter churn",
+   "problems": [
+    {
+     "part": "iron hoops",
+     "problem": "The hoops appear as flat, featureless dark navy bands without realistic iron texture, metal roughness, fasteners, or visible thickness.",
+     "severity": "major"
+    },
+    {
+     "part": "wooden body and lid",
+     "problem": "Wood textures lack the realism of worn oak, showing minimal grain detail, surface depth, or believable roughness variation.",
+     "severity": "major"
+    },
+    {
+     "part": "dasher handle top",
+     "problem": "There is a visible reddish texture artifact/bleeding on the top flat cap of the handle.",
+     "severity": "minor"
+    },
+    {
+     "part": "lid",
+     "problem": "The dasher handle penetrates directly through the solid lid without a modeled hole or collar guide.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model matches the silhouette and basic components of a traditional stave butter churn, but the materials fall well short of the requested realistic worn oak and iron finish. The iron bands and wood surfaces need significant texturing and shading work before inclusion in the library."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a wooden butter churn with a lid and plunger, matching the intended colonial style, but with some visible issues.",
+   "problems": [
+    {
+     "part": "iron hoops",
+     "problem": "The iron hoops appear almost black and lack metallic reflectivity or texture, making them look flat and unrealistic.",
+     "severity": "major"
+    },
+    {
+     "part": "wooden lid and body",
+     "problem": "The wood texture is very uniform and lacks the variation, grain, and wear expected for a realistic, historical object; it appears too smooth and slightly plastic-like.",
+     "severity": "major"
+    },
+    {
+     "part": "top of plunger handle",
+     "problem": "The top of the plunger handle has an abrupt, dark, almost painted look that does not blend naturally with the rest of the wood.",
+     "severity": "minor"
+    },
+    {
+     "part": "lid edge",
+     "problem": "The edge of the lid looks unnaturally sharp and clean, lacking the subtle wear or rounding expected from use.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape and proportions are correct for a colonial butter churn, but the materials and textures need significant improvement for realism. The iron hoops should have a more metallic, slightly worn appearance, and the wood needs more grain, color variation, and signs of age. Address these issues for a convincing historical asset."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "5bc8e22408e75361f055c7e9d13ee70895d2e352bb33190bb357a24a54e72c2f",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

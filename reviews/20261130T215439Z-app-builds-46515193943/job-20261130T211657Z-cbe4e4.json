@@ -1,0 +1,143 @@
+{
+ "id": "job-20261130T211657Z-cbe4e4",
+ "title": "Commercial Cooking Line",
+ "at": "2026-11-30T21:56:17.626Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "Reads clearly as a commercial cooking line with range-over-oven, griddle and fryer on an open stand, but the burner count, surface quality and materials fall well short of a photorealistic six-burner stainless asset.",
+   "problems": [
+    {
+     "part": "Range top (left section)",
+     "problem": "Burner grates are a lumpy, melted tangle that reads as about four burners, not the six requested; grate shapes are not legible.",
+     "severity": "major"
+    },
+    {
+     "part": "Range control panel",
+     "problem": "Only three knobs for the burner bank, and the far-left end of the panel is a misshapen blob instead of a clean knob or bezel.",
+     "severity": "major"
+    },
+    {
+     "part": "Whole model surface",
+     "problem": "Heavy salt-and-pepper speckle noise across all panels, most visible on the side-view panels, the oven door and the backsplash.",
+     "severity": "major"
+    },
+    {
+     "part": "Materials",
+     "problem": "Flat matte grey with no stainless-steel reflectivity or brushed finish, so it does not meet the photorealistic commercial-kitchen material requirement.",
+     "severity": "major"
+    },
+    {
+     "part": "Side panels (both side views)",
+     "problem": "Large inset panels are dark, noisy and blotchy, with smeared shadow-like patches baked into the surface.",
+     "severity": "major"
+    },
+    {
+     "part": "Lower shelf and floor rails",
+     "problem": "Stand shelf and the bottom rails under the oven and fryer show blotchy white and dark patches and streaky shading instead of a clean steel surface.",
+     "severity": "major"
+    },
+    {
+     "part": "Fryer baskets and handles",
+     "problem": "Baskets are lumpy, noisy blocks with no wire-mesh definition, and the basket handles are wobbly, uneven tubes.",
+     "severity": "minor"
+    },
+    {
+     "part": "Backsplash vents and griddle front labels",
+     "problem": "Vent slots on the backsplash and the label text above the griddle knobs are smeared and illegible.",
+     "severity": "minor"
+    },
+    {
+     "part": "Legs",
+     "problem": "Legs are soft, rounded blobs with uneven feet and no crisp adjustable-foot detail.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall layout and proportions are right: range with oven, griddle, and fryer on an open stand. However, the range shows only about four poorly formed burners instead of six, and the whole mesh is covered in speckle noise and blotchy shading. Materials are flat grey rather than photoreal stainless steel, so it needs cleanup, a corrected burner count and proper materials before going into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "commercial kitchen cooking line",
+   "problems": [
+    {
+     "part": "entire model",
+     "problem": "missing photorealistic materials and textures",
+     "severity": "major"
+    },
+    {
+     "part": "gas range grates and burners",
+     "problem": "distorted and melted geometry",
+     "severity": "major"
+    },
+    {
+     "part": "fryer baskets and handles",
+     "problem": "blobby, warped mesh structure",
+     "severity": "major"
+    },
+    {
+     "part": "control knobs",
+     "problem": "asymmetrical and deformed shapes",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model lacks proper materials and exhibits melted, distorted geometry characteristic of an unrefined 3D scan across functional components."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This reads as a commercial kitchen cooking line with burners, griddle, and fryer, but the details and materials are not photorealistic and some proportions and surface details are off.",
+   "problems": [
+    {
+     "part": "burner section",
+     "problem": "Burner grates appear overly thick and lack crisp detail, making them look unrealistic and toy-like.",
+     "severity": "major"
+    },
+    {
+     "part": "oven door",
+     "problem": "Oven door and handle are blocky and lack definition, with no visible seams or panel lines.",
+     "severity": "major"
+    },
+    {
+     "part": "griddle and fryer section",
+     "problem": "Fryer baskets and handles are very rough and lack detail, with the baskets appearing as solid blocks rather than mesh.",
+     "severity": "major"
+    },
+    {
+     "part": "materials/surfaces",
+     "problem": "Surfaces are uniformly matte gray and lack the reflective, brushed, or polished look of real stainless steel; no photorealistic material present.",
+     "severity": "major"
+    },
+    {
+     "part": "undercounter area",
+     "problem": "Open shelving under the griddle/fryer is featureless and looks unfinished, with no shelf or support detail.",
+     "severity": "minor"
+    },
+    {
+     "part": "overall model",
+     "problem": "Surface noise and pitting visible across the model, especially on the sides and legs, detracts from realism.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model is recognizable as a commercial kitchen cooking line, but it lacks the photorealistic materials and fine detailing required for the intended use. The burners, fryer baskets, and oven door need more definition and realism. Surfaces should be updated to look like real stainless steel, and the overall finish should be cleaner and more precise. Significant improvement is needed before release."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "b73bced9f9863a87f0c2de20da501e1c7ee1de843fc8c0c97aad5815131f7d54",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

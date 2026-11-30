@@ -1,0 +1,113 @@
+{
+ "id": "job-20261130T205908Z-4a39f4",
+ "title": "Colonial Cobblestone Street",
+ "at": "2026-11-30T21:55:44.571Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A flat rectangular slab with a regular cobble-pattern texture between two low chamfered curbs; it reads as a paved street section but also partly as a patterned floor mat, and it misses the specified center gutter.",
+   "problems": [
+    {
+     "part": "Street surface centre",
+     "problem": "No shallow center gutter is visible. The front and rear profiles show an essentially flat surface between the curbs, with no dip or drainage channel down the middle.",
+     "severity": "major"
+    },
+    {
+     "part": "Cobble field",
+     "problem": "The cobbles are only a painted texture on a flat plane. The side profiles show no rounded stone relief, so the surface reads as a printed mat rather than raised river stones, especially at grazing angles.",
+     "severity": "major"
+    },
+    {
+     "part": "Cobble texture",
+     "problem": "The stone pattern is very uniform and grid-like, with near-identical oval stones in even rows. It does not look like irregular hand-laid river cobbles, and the tiling repetition is noticeable.",
+     "severity": "minor"
+    },
+    {
+     "part": "Overall material",
+     "problem": "The stones look dry and evenly lit grey. There is little sign of the requested wet sheen, puddling or dirt build-up between the stones.",
+     "severity": "minor"
+    },
+    {
+     "part": "Curb stones (both long edges)",
+     "problem": "The curbs are very low, thin strips with a uniform grey texture. Faint segment seams are visible, but the curbs read more as a raised trim than as distinct, chunky granite blocks.",
+     "severity": "minor"
+    },
+    {
+     "part": "Short ends of slab",
+     "problem": "The ends are cut off flat with the thin slab edge exposed. This is acceptable for a tiling section but shows a paper-thin base.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model has the right basic layout: a rectangular cobbled strip with flat curbs on both long edges. However, the required center gutter is missing and the cobbles are just a flat, very regular texture with no rounded stone relief. Add the gutter dip, give the stones real or normal-mapped relief with a more irregular layout, and push the wet and dirt look before this goes into the colonial market set."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "a flat road section with painted cobblestones and simple curb borders",
+   "problems": [
+    {
+     "part": "cobblestone surface",
+     "problem": "Entirely flat plane with repetitive, low-detail texture lacking geometric displacement and depth",
+     "severity": "major"
+    },
+    {
+     "part": "center gutter",
+     "problem": "Shallow gutter lacks distinct geometric contouring or depression",
+     "severity": "minor"
+    },
+    {
+     "part": "road base",
+     "problem": "Mesh is paper-thin with minimal underlying volumetric mass",
+     "severity": "major"
+    }
+   ],
+   "summary": "The asset is overly flat with artificial, low-fidelity textures. Needs actual surface depth and improved stone texturing before inclusion."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "This reads as a rectangular stone or metal grate, not a cobblestone street section with curbs and a gutter.",
+   "problems": [
+    {
+     "part": "main surface",
+     "problem": "The surface is flat and patterned with uniform circles, resembling a metal grate or tile rather than irregular, rounded cobblestones. There is no visible variation or randomness expected from river-stone cobbles.",
+     "severity": "major"
+    },
+    {
+     "part": "curb stones",
+     "problem": "The side edges are slightly raised but lack the clear, blocky definition and texture of granite curb stones. They appear too thin and not distinct from the main surface.",
+     "severity": "major"
+    },
+    {
+     "part": "center gutter",
+     "problem": "There is no visible shallow center gutter; the surface appears uniformly flat from all angles.",
+     "severity": "major"
+    },
+    {
+     "part": "textures",
+     "problem": "The texture is uniform and lacks the realistic wet grey stone and dirt appearance described. The material looks metallic or plastic rather than stone.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model does not convincingly represent a colonial cobblestone street section. The surface pattern, lack of a center gutter, and indistinct curbs are major issues. Please revise the geometry to feature irregular cobblestones, a visible gutter, and well-defined granite curbs, and improve the textures for realism."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "32f4d08195aeb319d7b6f1fc4819fe0a41f1850d71fe665438e60e31b67cb5d6",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
