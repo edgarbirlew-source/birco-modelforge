@@ -29,6 +29,11 @@
     ul.notes { padding-left: 20px; }
     .bodywrap { position: relative; max-width: 560px; margin: 0 auto; }
     #body3d { display: block; width: 100%; aspect-ratio: 3 / 4; max-height: 78vh; background: #e2e3e2; border-radius: 5px; touch-action: none; }
+    .shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 14px; }
+    .shape { display: grid; grid-template-columns: 96px minmax(0,1fr); align-items: center; gap: 8px; font-size: .86rem; }
+    .shape input { width: 100%; min-height: 32px; }
+    details.prev { margin-top: 16px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
+    details.prev > summary { cursor: pointer; font-weight: 650; min-height: 32px; }
     #bodyLoad { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; }
   </style>
 </head>
@@ -36,19 +41,45 @@
   <main>
     <header class="intro">
       <div><p class="eyebrow">Private · person avatar · not released</p><h1>Cohen ears review</h1></div>
-      <p>The full assembled avatar with the newest ears, then the ears-only changes on the approved v7 face.</p>
+      <p>The full talking avatar with the newest ears, then the ear-by-ear versions on the approved v7 face.</p>
     </header>
     <section class="panel" style="margin-bottom:16px">
-      <h2>Full body (newest, r2)</h2>
-      <p class="banner"><b>For your review, not approved.</b> The approved v7 face with the ears12 ears, on his layered body with his own photo outfit (hoodie, shorts, socks and shoes). It replaces the old scan head and photo hair. Static rest pose: no rig, moves or separate hair yet. The live avatar, the library and the game are unchanged.</p>
+      <h2>Full body, talking (newest: full13)</h2>
+      <p class="banner"><b>For your review, not approved.</b> The approved v7 face with its photo paint (the sheet face you picked) and the new ears13, on his body with his own hoodie, shorts and shoes. He can now say his line, smile and blink, and you can try each mouth shape. The live avatar, the library and the game are unchanged.</p>
       <div class="bodywrap">
         <canvas id="body3d" aria-label="Cohen full body, drag to turn, pinch or scroll to zoom"></canvas>
-        <button id="bodyLoad">Load the full body (20.6 MB)</button>
+        <button id="bodyLoad">Load the full body (39.9 MB)</button>
       </div>
       <p id="bodyStatus" role="status"></p>
+      <div class="group"><h3>Version</h3><div class="btns" id="bodyVer">
+        <button data-ver="full13" aria-pressed="true">Talking, ears13 (newest)</button><button data-ver="r2" aria-pressed="false">Previous: r2, ears12 (still)</button></div></div>
       <div class="group"><h3>View</h3><div class="btns" id="bodyViews">
-        <button data-bview="full" aria-pressed="true">Full body</button><button data-bview="head" aria-pressed="false">Head and shoulders</button><button data-bview="back" aria-pressed="false">Back</button></div></div>
-      <h3 style="margin-top:16px">How the head joins the body</h3>
+        <button data-bview="full" aria-pressed="true">Full body</button><button data-bview="head" aria-pressed="false">Head and shoulders</button><button data-bview="face" aria-pressed="false">Face close-up</button><button data-bview="back" aria-pressed="false">Back</button></div></div>
+      <div id="bodyRig" hidden>
+        <div class="group"><h3>Play</h3><div class="btns" id="bodyAnim">
+          <button id="playLine">His spoken line</button><button id="playLineSlow">Spoken line at half speed</button><button id="playSmile">Smile</button><button id="playBlink">Blink</button><button id="playStop">Stop</button></div></div>
+        <div class="group"><h3>Mouth and face shapes</h3>
+          <div class="shapes" id="bodyShapes"></div>
+          <div class="btns" style="margin-top:6px"><button id="shapeReset">Back to rest</button></div></div>
+      </div>
+      <h3 style="margin-top:16px">What's new in full13</h3>
+      <ul class="notes">
+        <li><b>Face:</b> the approved v7 face and photo paint, shown as painted so it matches the comparison sheets (before, the page lit the paint a second time, which made the face darker and browner).</li>
+        <li><b>Ears13:</b> thicker ears with clean outer edges from the front and from below.</li>
+        <li><b>Talking:</b> his spoken line (3.5 s), taken frame by frame from his video as the v8 rig posed it, plus a smile and a blink. The ears never move in any shape.</li>
+        <li><b>Inside the mouth:</b> lining, teeth and tongue. Pale scraps of the old scan and see-through holes inside the open mouth were removed.</li>
+      </ul>
+      <h3 style="margin-top:12px">Not yet</h3>
+      <ul class="notes">
+        <li>No head turn or eye movement yet.</li>
+        <li>A pale ragged edge where the hood meets the neck at the sides, and the small spike at the back of the crown (from the approved head).</li>
+        <li>Heavy file (39.9 MB, about 470k triangles). A lighter copy is needed before it can go into the Models list and Workbench (limit 200k).</li>
+      </ul>
+      <h3 style="margin-top:12px">Self-check and face shapes</h3>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_full13_selfcheck.jpg" alt="Full13 self-check views" loading="lazy" width="2400" height="560"></figure>
+      <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_full13_face_shapes.jpg" alt="The eight face shapes on full13" loading="lazy" width="1800" height="800"></figure>
+      <details class="prev"><summary>Previous version: full body r2 (ears12, still)</summary>
+      <h3 style="margin-top:8px">How the head joins the body</h3>
       <ul class="notes">
         <li><b>Fit:</b> the v7 head was built in the scan's own coordinates, so it sits on the body with no move or scale. The typical gap is 1.5 to 2 mm.</li>
         <li><b>Hoodie strip removed from the head:</b> the v7 head carried a grey strip of the old scan's hoodie below the neck. That strip is gone and his real hoodie shows. No face point was touched.</li>
@@ -71,6 +102,7 @@
       <h3 style="margin-top:12px">Self-check</h3>
       <p>Full body from the front, three-quarter, side and back, then the head and neck from six angles, in this page's 3D light.</p>
       <figure class="sheet"><img src="/owner-review/cohen-ears9/cohen_full_body_selfcheck_r2.jpg" alt="Full-body self-check: body from four sides and head and neck from six angles" loading="lazy" width="2000" height="1188"></figure>
+      </details>
     </section>
 
     <p class="banner"><b>New: ears12.</b> Builds on ears11, which you said was better: a real tragus (the small flap in front of the ear opening, now its own feature standing out about 4 mm), a cupped ear whose outer part stands up to 2.5 mm further out than the root so the front is a shallow cup instead of a flat plate, and a thicker rim that folds under 3 mm instead of 1.5 mm. Position, tilt and the face are unchanged.</p>
