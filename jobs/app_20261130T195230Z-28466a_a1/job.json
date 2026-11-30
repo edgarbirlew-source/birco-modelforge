@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T195230Z-28466a_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make matte plastic",
+ "name": "Matte Plastic",
+ "material": {
+  "res": "2k",
+  "tile_m": 0.3,
+  "class": "plastic"
+ },
+ "source": "ModelForge material build 20261130T195230Z-28466a: owner's words \"make matte plastic\"; 2k, one tile = 0.3 m, class plastic.",
+ "app_build": {
+  "id": "20261130T195230Z-28466a",
+  "name": "Matte Plastic",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make matte plastic",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 0.3,
+   "class": "plastic"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Glass and Plastic",
+  "photos": []
+ }
+}
