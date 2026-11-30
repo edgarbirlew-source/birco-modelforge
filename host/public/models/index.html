@@ -637,7 +637,7 @@ let pollT = null;
 async function loadJobs() {
   try {
     const r = await fetch('/api/gen/jobs'); if (r.status === 401) { location.href = '/login'; return; }
-    const d = await r.json(); QUOTE = d.quote; JOBS = [...d.jobs.filter(j => !window.mfRemove.has('job-' + j.id) && !FINISHED.has(j.id)).map(jobItem).map(applyMove), ...UPLOADS]; spendLine();
+    const d = await r.json(); QUOTE = d.quote; JOBS = [...d.jobs.filter(j => !window.mfRemove.has('job-' + j.id) && !FINISHED.has(j.id)).flatMap(j => { try { return [applyMove(jobItem(j))]; } catch (e) { console.warn('build not listed', j?.id, e); return []; } }), ...UPLOADS]; spendLine(); // one odd build never hides the rest or Your uploads
     // a folder tab picked last time comes back once the builds that make it are loaded
     if (!new URLSearchParams(location.search).get('m') && !pollT) { syncCats(); try { const c = sessionStorage.getItem(CAT_KEY); if (c?.startsWith('folder:') && CATS.some(x => x.id === c)) curCat = c; } catch {} }
     renderCats();
@@ -649,7 +649,7 @@ async function loadJobs() {
     }
     if (sel?.key?.startsWith('job-')) { const now = JOBS.find(x => x.key === sel.key); if (now && (now.glb !== sel.glb || now.tag !== sel.tag)) show(now); }
     clearTimeout(pollT); if (d.jobs.some(j => j.status === 'starting' || j.status === 'processing')) pollT = setTimeout(loadJobs, 8000); else if (d.jobs.some(j => j.status === 'queued' || j.status === 'building')) pollT = setTimeout(loadJobs, 30000);
-  } catch { $('made').innerHTML = '<span class="note">Could not load the list.</span>'; }
+  } catch { if (UPLOADS.length && !JOBS.length) { JOBS = [...UPLOADS]; syncCats(); renderCats(); } else $('made').innerHTML = '<span class="note">Could not load the list.</span>'; } // Your uploads still show when the builds list fails
 }
 
 function spendLine() {} // building moved to the Uploads screen

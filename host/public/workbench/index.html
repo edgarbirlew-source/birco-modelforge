@@ -96,7 +96,7 @@ figcaption{font-size:.84rem;color:var(--muted)}
         <div class="wb-mrow"><span class="wb-ml">Model</span>
           <button id="rigit" type="button" title="Add a skeleton and moves (people, four-legged animals, vehicle wheels and propellers). Runs on ModelForge for free and saves a new version; the original is kept.">Rig it</button><button id="rigflip" type="button" title="The moves face the wrong way: rig again from the original with front and back swapped">Wrong way round?</button>
           <button id="toviewer" type="button" title="Vehicles: open the vehicle viewer (paint, lights and views)">Vehicle viewer</button>
-          <button id="wbdel" type="button" class="mf-rm-btn" title="Delete this model: it leaves the Models list and the Workbench and goes to Deleted models on the Archive page, where Restore brings it back. Nothing is erased.">Delete</button><button id="openfile" type="button" title="Open a .glb file from this device. It is not uploaded anywhere.">Open file</button><input id="openfile-in" type="file" accept=".glb,model/gltf-binary" hidden>
+          <button id="wbdel" type="button" class="mf-rm-btn" title="Delete this model: it leaves the Models list and the Workbench and goes to Deleted models on the Archive page, where Restore brings it back. Nothing is erased.">Delete</button><button id="wbmove" type="button" title="Move this model to another category or folder on the Models page">Move to…</button><button id="wbsave" type="button" title="Add this model to the ModelForge library (Models page) so it can be moved, rigged and given saved looks">Add to library</button><button id="openfile" type="button" title="Open a .glb file from this device. It is not uploaded anywhere.">Open file</button><input id="openfile-in" type="file" accept=".glb,model/gltf-binary" hidden>
         </div>
       </div>
       <div class="row" id="truck-tools" hidden>
@@ -638,7 +638,7 @@ async function addLibrary(){
     } catch(e) {}
   }
   const up=new URLSearchParams(location.search).get('upload');   /* a .glb in the private Uploads store (sign-in required) */
-  if(/^[0-9TZ-]+_[A-Za-z0-9._-]+\.glb$/i.test(up||'')){const v='upload:'+up;URLS[v]='/api/uploads/file?name='+encodeURIComponent(up);LABELS[v]=up.replace(/^[0-9TZ-]+_/,'')+' (private upload)';GENERATED[v]={id:null,title:LABELS[v],category:'characters'};}
+  if(/^[0-9TZ-]+_[A-Za-z0-9._-]+\.glb$/i.test(up||'')){const v='upload:'+up;URLS[v]='/api/uploads/file?name='+encodeURIComponent(up);LABELS[v]=up.replace(/^[0-9TZ-]+_/,'')+' (private upload)';GENERATED[v]={id:up,source:'upload',title:LABELS[v],category:'characters'};}   /* uploads: Rig it, moves and saved looks work on them (Edgar 2026-11-30) */
   const cats=Array.isArray(d.categories)&&d.categories.length?d.categories:WB_CATS;
   sel.innerHTML='';
   for(const c of cats){
@@ -741,10 +741,10 @@ async function load(id,preview=null){
     activeId=id;partControls.inert=!!preview;
     if(preview){backOriginal.hidden=false;st.textContent+=' · Original unchanged';}
     else if(modelId&&entry.sha256){
-      activeAsset={source:gen?'generated':'library',id:modelId,title,sha256:entry.sha256};
+      activeAsset={source:gen?.source||(gen?'generated':'library'),id:modelId,title,sha256:entry.sha256};
       window.mfCorrections?.set(activeAsset);
     } else if(modelId)st.textContent+=' · Correction unavailable: could not verify this model’s version.';
-    rigButtons(preview?null:activeAsset,parsed);
+    rigButtons(preview?null:activeAsset,parsed);moveButtons();
     looks.attach(root,null,preview?null:activeAsset,{readOnly:preview?'This is an edited copy that is not accepted yet, so looks cannot be saved on it. Accept it as a version first, or Show before.':activeAsset?'':'This draft is not a saved library model, so looks can be tried here but not saved.'});
     if(!preview){let saved=null,savedPaint=null;const a=activeAsset;
       if(a){try{const r=await fetch('/api/appearance?source='+encodeURIComponent(a.source)+'&modelId='+encodeURIComponent(a.id),{credentials:'same-origin'});if(r.ok){const L=(await r.json()).look;saved=L?.outfit||null;savedPaint=L?.paint||null;}}catch(e){}}
@@ -885,6 +885,40 @@ function faceCloseup(){if(!root)return;root.updateMatrixWorld(true);const rig=fa
   cam.position.copy(m).addScaledVector(fwd,0.55).addScaledVector(new THREE.Vector3().crossVectors(up,fwd),0.12).addScaledVector(up,0.02);ctl.update();}
 document.getElementById('openfile').onclick=()=>document.getElementById('openfile-in').click();
 document.getElementById('openfile-in').onchange=async e=>{const f=e.target.files[0];if(!f)return;const v='local:'+f.name;URLS[v]=URL.createObjectURL(f);LABELS[v]=f.name+' (this device only)';GENERATED[v]={id:null,title:LABELS[v],category:'characters'};await addLibrary();picker.value=v;load(v);};
+/* Move to… and Add to library (Edgar 2026-11-30: "He's in uploads, so I can't even get him in the model library yet, but I
+   need to move him"). Uses the Models page's /api/categories store (PR #540): the file, versions and decisions do not change. */
+const moveBtn=document.getElementById('wbmove'),saveBtn=document.getElementById('wbsave');
+function moveKeyOf(v){if(!v)return null;if(LIB_IDS[v])return LIB_IDS[v];const g=GENERATED[v];if(!g?.id)return null;return g.source==='upload'?'up-'+g.id:/^job-/.test(v)?v.replace(/~parts$/,''):null;}
+function moveButtons(){const v=picker.value,k=moveKeyOf(v),local=/^local:/.test(v||''),up=GENERATED[v]?.source==='upload';
+  moveBtn.disabled=!k;saveBtn.disabled=!(local||up);
+  saveBtn.title=local?'This file is only on this device: save it to ModelForge (Uploads) and put it in the library':up?'Put this upload in a library category on the Models page (it leaves Your uploads)':'Already a library model or build';}
+async function moveDialog(v,{title,def}={}){
+  const k=moveKeyOf(v);if(!k)return null;let moves={};try{const r=await fetch('/api/categories',{cache:'no-cache'});if(r.ok)moves=(await r.json()).moves||{};}catch(e){}
+  const folders=[...new Set(Object.values(moves).map(m=>m.to).filter(t=>t?.startsWith('folder:')).map(t=>t.slice(7)))].sort();
+  const d=document.createElement('dialog');d.className='wb-move';d.style.cssText='border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:min(94vw,440px);padding:14px';
+  const cur=moves[k]?.to||'';
+  d.innerHTML='<h3 style="margin:0 0 6px"></h3><p class="note" style="margin:0 0 8px">Pick a category or a folder. The file itself does not change.</p><select style="width:100%;min-height:42px"></select><input type="text" placeholder="…or type a new folder (a / makes a sub-folder)" style="width:100%;box-sizing:border-box;margin-top:8px;min-height:40px;font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--chip);color:var(--ink)"><p class="note wbm-msg" style="min-height:1.2em;margin:6px 0"></p><div class="row" style="justify-content:flex-end"><button type="button" class="wbm-x">Cancel</button><button type="button" class="wbm-go" style="border-color:var(--accent);color:var(--accent);font-weight:600">Move</button></div>';
+  d.querySelector('h3').textContent=(title||'Move to…')+' '+(LABELS[v]||'');
+  const sel=d.querySelector('select'),add=(val,txt,grp)=>{const o=document.createElement('option');o.value=val;o.textContent=txt;(grp||sel).appendChild(o);return o;};
+  const g1=document.createElement('optgroup');g1.label='Categories';sel.appendChild(g1);for(const c of WB_CATS)add(c.id,c.label,g1);add('creatures','Creatures',g1);
+  if(folders.length){const g2=document.createElement('optgroup');g2.label='Folders';sel.appendChild(g2);for(const f of folders)add('folder:'+f,f,g2);}
+  if(!/^up-/.test(k)||cur)add('auto','Back to its automatic category');
+  sel.value=cur||def||'characters';document.body.appendChild(d);d.showModal();
+  return await new Promise(done=>{const msg=d.querySelector('.wbm-msg');d.querySelector('.wbm-x').onclick=()=>{d.close();d.remove();done(null);};
+    d.querySelector('.wbm-go').onclick=async()=>{const typed=d.querySelector('input').value.trim(),to=typed?'folder:'+typed:sel.value;msg.textContent='Moving…';
+      try{const r=await fetch('/api/categories/move',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-MF':'1'},body:JSON.stringify({key:k,to,titles:{[k]:String(LABELS[v]||k).replace(/ \((private upload|this device only)\)$/,'').replace(/\.glb$/i,'')}})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+        d.close();d.remove();st.textContent='Moved to '+(to==='auto'?'its automatic category':typed||sel.selectedOptions[0]?.textContent||to)+'. It shows there on the Models page.';done(to);}catch(e){msg.textContent='Not moved: '+e.message;}};});
+}
+moveBtn.onclick=()=>moveDialog(picker.value);
+saveBtn.onclick=async()=>{const v=picker.value;
+  if(/^local:/.test(v)){saveBtn.disabled=true;st.textContent='Saving '+LABELS[v]+' to ModelForge…';
+    try{const blob=await (await fetch(URLS[v])).blob(),name=v.slice(6);const r=await fetch('/api/uploads',{method:'POST',credentials:'same-origin',headers:{'X-MF':'1','X-Filename':encodeURIComponent(name),'Content-Type':'model/gltf-binary'},body:blob});const j=await r.json().catch(()=>({}));if(!r.ok||!j.name)throw new Error(j.error||('HTTP '+r.status));
+      const nv='upload:'+j.name;URLS[nv]='/api/uploads/file?name='+encodeURIComponent(j.name);LABELS[nv]=name+' (private upload)';GENERATED[nv]={id:j.name,source:'upload',title:LABELS[nv],category:'characters'};
+      const o=document.createElement('option');o.value=nv;o.textContent=LABELS[nv];picker.appendChild(o);picker.value=nv;const url=new URL(location.href);url.searchParams.delete('model');url.searchParams.set('upload',j.name);history.replaceState(null,'',url);
+      await load(nv);moveButtons();await moveDialog(nv,{title:'Add to library:',def:'characters'});}
+    catch(e){st.textContent='Not saved: '+e.message;saveBtn.disabled=false;}return;}
+  await moveDialog(v,{title:'Add to library:',def:'characters'});};
+picker.addEventListener('change',()=>setTimeout(moveButtons,0));
 size();await addLibrary();
 const _up=new URLSearchParams(location.search).get('upload');
 const REPLACED={'lib:cohen_avatar_v3':'lib:cohen_avatar_v6','lib:cohen_avatar_v4':'lib:cohen_avatar_v6','lib:cohen_avatar_v5':'lib:cohen_avatar_v6'};   /* old links to an archived version open the newest one */
@@ -900,4 +934,6 @@ else {
     picker.value=chosen||([...picker.options].some(o=>o.value==='candidate_c15')?'candidate_c15':[...picker.options].find(o=>!o.disabled)?.value||'');delShow();const reqView=new URLSearchParams(location.search).get('view');Promise.resolve(load(picker.value)).then(()=>{if(reqView&&['front34','side','front','rear','top'].includes(reqView))view(reqView);}); /* ?view=side etc. opens that view */
   }
 }
+if(new URLSearchParams(location.search).get('add')==='1'&&!saveBtn.disabled)saveBtn.click();   /* Uploads › Add to library */
+else moveButtons();
 </script>
