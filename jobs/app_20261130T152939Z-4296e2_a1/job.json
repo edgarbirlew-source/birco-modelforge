@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T152939Z-4296e2_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make brushed stainless steel",
+ "name": "Brushed Stainless Steel",
+ "material": {
+  "res": "2k",
+  "tile_m": 0.5,
+  "class": "metal"
+ },
+ "source": "ModelForge material build 20261130T152939Z-4296e2: owner's words \"make brushed stainless steel\"; 2k, one tile = 0.5 m, class metal.",
+ "app_build": {
+  "id": "20261130T152939Z-4296e2",
+  "name": "Brushed Stainless Steel",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make brushed stainless steel",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 0.5,
+   "class": "metal"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Metal",
+  "photos": []
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T152949Z-54fb4a_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make brushed aluminum",
+ "name": "Brushed Aluminum",
+ "material": {
+  "res": "2k",
+  "tile_m": 0.5,
+  "class": "metal"
+ },
+ "source": "ModelForge material build 20261130T152949Z-54fb4a: owner's words \"make brushed aluminum\"; 2k, one tile = 0.5 m, class metal.",
+ "app_build": {
+  "id": "20261130T152949Z-54fb4a",
+  "name": "Brushed Aluminum",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make brushed aluminum",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 0.5,
+   "class": "metal"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Metal",
+  "photos": []
+ }
+}
