@@ -116,4 +116,33 @@ test('the workflow input and the builder inbox route make the same kit', async (
   assert.ok(refused, 'needs the workflow identity or the inbox key');
 });
 
+
+test('a kit member shows the build’s 3-API vote when it matches the file on screen', async () => {
+  const E = '20261130T160000Z-ee11ff', F = '20261130T160001Z-ff22ee';
+  const shaE = (await job(E, { name: 'Chair A' }, 8)).sha256;
+  await job(F, { name: 'Chair B' }, 9);
+  const review = {
+    at: '2026-11-30T16:17:00.000Z', sha256: shaE, ready_votes: 0, all_answered: true, passed: false,
+    reviews: [
+      { by: 'Claude', verdict: 'fix first', score: 4, problems: [{ part: 'seat', problem: 'melted', severity: 'major' }] },
+      { by: 'Gemini', verdict: 'fix first', score: 5 },
+      { by: 'OpenAI', verdict: 'fix first', score: 6 },
+    ],
+  };
+  const j = await readJob(E); j.review = review; await writeFile(join(process.env.MF_GEN_DIR, E, 'job.json'), JSON.stringify(j));
+  const [code] = await createBuildKit({ title: 'Two Review Chairs', folder: 'PDF 19 Architectural Specialty Interiors/Salon', members: [E, F] });
+  assert.equal(code, 200);
+  const list = await buildKitCatalog();
+  const a = list.candidates.find(c => c.build === E);
+  const b = list.candidates.find(c => c.build === F);
+  assert.equal(a.review.passed, false);
+  assert.equal(a.review.ready_votes, 0);
+  assert.equal(a.review.reviews[0].by, 'Claude');
+  assert.equal(b.review, null, 'a build with no vote is flagged as unreviewed, not invented');
+  j.review = { ...review, sha256: 'b'.repeat(64) };
+  await writeFile(join(process.env.MF_GEN_DIR, E, 'job.json'), JSON.stringify(j));
+  const stale = (await buildKitCatalog()).candidates.find(c => c.build === E);
+  assert.equal(stale.review, null, 'a vote bound to a different file is not shown on this revision');
+});
+
 test.after(() => rm(base, { recursive: true, force: true }));

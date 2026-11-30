@@ -119,3 +119,81 @@ test('Gemini: a retired model (404) moves to the newest pro/flash model the key 
     assert.deepEqual(calls.slice(0, 3), ['POST /v1beta/models/gemini-1.0-old:generateContent', 'GET /v1beta/models', 'POST /v1beta/models/gemini-3.0-pro:generateContent']);
   } finally { process.env = env; srv.close(); }
 });
+
+test('a 3-API vote on a finished job- build is saved on the job for the Models page', async () => {
+  const id = '20261130T150000Z-aa11bb';
+  const dir = join(jobs, id);
+  await mkdir(dir, { recursive: true });
+  const bytes = Buffer.from('model bytes for review save');
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  await writeFile(join(dir, 'model.glb'), bytes);
+  await writeFile(join(dir, 'job.json'), JSON.stringify({
+    id, name: 'Frontier Bench', model: 'model.glb', status: 'succeeded', route: 'gpu', sha256,
+  }));
+  const deps = {
+    json: (_res, status, data) => ({ status, data }),
+    send: (_res, status, data, headers) => ({ status, data, headers }),
+    buildEdit: async () => null,
+    verifyToken: async (token, options) => token === 'test-token' && options.audience === AUDIENCE && options.workflow === 'release-review.yml',
+    ask: {
+      claude: async () => ({ by: 'Claude', model: 'claude-opus-5-5', verdict: 'ready', score: 8, looks_like: 'a bench', problems: [], summary: 'Looks ready.' }),
+      gemini: async () => ({ by: 'Gemini', model: 'gemini-2.5-flash', verdict: 'ready', score: 7, looks_like: 'a bench', problems: [], summary: 'Looks ready.' }),
+      openai: async () => ({ by: 'OpenAI', model: 'gpt-4.1', verdict: 'fix first', score: 5, looks_like: 'a bench', problems: [{ part: 'seat', problem: 'soft edges', severity: 'minor' }], summary: 'Fix the seat.' }),
+    },
+  };
+  const url = new URL('http://test/api/inbox/release-review');
+  const body = JSON.stringify({ id: 'job-' + id, title: 'Frontier Bench', pictures: [{ mime: 'image/png', data: PNG, label: 'front' }], target: 'library' });
+  const post = (authorization, payload = body) => handleReleaseReview({ method: 'POST', headers: { authorization }, [Symbol.asyncIterator]: async function* () { yield Buffer.from(payload); } }, null, url, deps);
+  assert.equal((await post('Bearer wrong')).status, 403);
+  const r = await post('Bearer test-token');
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.equal(r.data.ready_votes, 2);
+  assert.equal(r.data.release, false, 'library-target jobs do not set release');
+  const { readJob, publicJob } = await import('./gen.mjs');
+  const job = await readJob(id);
+  assert.equal(job.review.passed, true);
+  assert.equal(job.review.ready_votes, 2);
+  assert.equal(job.review.sha256, sha256);
+  assert.equal(job.review.reviews[0].by, 'Claude');
+  assert.equal(publicJob(job).review.passed, true);
+  assert.equal(publicJob(job).review.reviews.length, 3);
+});
+
+test('record mode saves an existing vote without calling the three APIs', async () => {
+  const id = '20261130T150100Z-cc22dd';
+  const dir = join(jobs, id);
+  await mkdir(dir, { recursive: true });
+  const bytes = Buffer.from('record-mode bytes');
+  const sha256 = createHash('sha256').update(bytes).digest('hex');
+  await writeFile(join(dir, 'model.glb'), bytes);
+  await writeFile(join(dir, 'job.json'), JSON.stringify({
+    id, name: 'Wagon', model: 'model.glb', status: 'succeeded', route: 'gpu', sha256,
+  }));
+  const deps = {
+    json: (_res, status, data) => ({ status, data }),
+    send: (_res, status, data, headers) => ({ status, data, headers }),
+    buildEdit: async () => null,
+    verifyToken: async (token, options) => token === 'test-token' && options.audience === AUDIENCE,
+  };
+  const url = new URL('http://test/api/inbox/release-review');
+  const vote = {
+    record: true, id: 'job-' + id, title: 'Wagon', at: '2026-11-30T16:17:00.000Z', glb_sha256: sha256,
+    all_answered: true, ready_votes: 1, release: false,
+    reviews: [
+      { by: 'Claude', model: 'claude-opus-5-5', verdict: 'fix first', score: 5, problems: [{ part: 'tongue', problem: 'missing hitch', severity: 'major' }], summary: 'Missing tongue.' },
+      { by: 'Gemini', model: 'gemini-3.8-flash', verdict: 'fix first', score: 5, problems: [], summary: 'Needs work.' },
+      { by: 'OpenAI', model: 'gpt-4.1', verdict: 'ready', score: 9, problems: [], summary: 'Looks good.' },
+    ],
+  };
+  const r = await handleReleaseReview({ method: 'POST', headers: { authorization: 'Bearer test-token' }, [Symbol.asyncIterator]: async function* () { yield Buffer.from(JSON.stringify(vote)); } }, null, url, deps);
+  assert.equal(r.status, 200, JSON.stringify(r.data));
+  assert.equal(r.data.ok, true);
+  assert.equal(r.data.review.passed, false);
+  assert.equal(r.data.review.ready_votes, 1);
+  assert.equal(r.data.review.sha256, sha256);
+  const { readJob } = await import('./gen.mjs');
+  const job = await readJob(id);
+  assert.equal(job.review.reviews[0].problems[0].part, 'tongue');
+  const missing = await handleReleaseReview({ method: 'POST', headers: { authorization: 'Bearer test-token' }, [Symbol.asyncIterator]: async function* () { yield Buffer.from(JSON.stringify({ record: true, id: 'job-20261130T159999Z-ffffff', reviews: [] })); } }, null, url, deps);
+  assert.equal(missing.status, 404);
+});
