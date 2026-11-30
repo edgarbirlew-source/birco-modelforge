@@ -1,0 +1,68 @@
+{
+ "id": "app_20261130T050648Z-aad1b6_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T050648Z-aad1b6: owner's instruction \"make a salon hooded hair dryer chair, padded armchair in black vinyl with an adjustable hood dryer on a chrome stand arm behind it, real-world size about 0.7 m wide and 1.5 m tall, photorealistic salon materials\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261130T050648Z-aad1b6",
+  "name": "Salon Hood Dryer Chair",
+  "kind": "object",
+  "purpose": "photorealistic salon prop",
+  "instruction": "make a salon hooded hair dryer chair, padded armchair in black vinyl with an adjustable hood dryer on a chrome stand arm behind it, real-world size about 0.7 m wide and 1.5 m tall, photorealistic salon materials",
+  "size": {
+   "length_m": 0.7,
+   "basis": "owner said about 0.7 m wide and 1.5 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Salon",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T050648Z-aad1b6&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T050648Z-aad1b6&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T050648Z-aad1b6&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T050648Z-aad1b6&n=3"
+   }
+  ]
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "name": "Rough Tree Bark",
+ "class": "organic",
+ "tile_m": 0.5,
+ "resolution": "2k",
+ "source_px": 1024,
+ "normal_convention": "OpenGL (+Y)",
+ "color_space": {
+  "basecolor": "sRGB",
+  "other": "linear"
+ },
+ "flags": {
+  "opacity": false,
+  "transmission": false,
+  "emissive": false,
+  "subsurface": true
+ },
+ "maps": {
+  "mat_basecolor_1k.png": {
+   "map": "basecolor",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "b17787dd7af4e10c8d3bb26b0685b0b7a5cef7343bc4e6700e575447df5d5d17",
+   "bytes": 2220384
+  },
+  "mat_normal_1k.png": {
+   "map": "normal",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "a741cd74019bd2c13465f1d3b465a0cf5f398304d9ba3feb673a22fad94321ea",
+   "bytes": 1379902
+  },
+  "mat_roughness_1k.png": {
+   "map": "roughness",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c4e69eb2a577979a43aab25da8f028a41fd16dcad50e46120dd6b01eddc70ea6",
+   "bytes": 523677
+  },
+  "mat_metallic_1k.png": {
+   "map": "metallic",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+   "bytes": 1097
+  },
+  "mat_ao_1k.png": {
+   "map": "ao",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "90f68115981fca36f712d9a0028c4a482a308fbf68fd49502e153141cc443e52",
+   "bytes": 336063
+  },
+  "mat_height_1k.png": {
+   "map": "height",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "88925346b40a00717e652d29484e209cc8e00bde2b22652e53f16948450a7aa3",
+   "bytes": 1706749
+  },
+  "mat_basecolor_2k.png": {
+   "map": "basecolor",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "d947816b9d690449f5728a316efeb963f67a49a61325750c286387acd0498cd4",
+   "bytes": 6423157
+  },
+  "mat_normal_2k.png": {
+   "map": "normal",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "16ce576fc5714072c9c7c84da08d23daf20469e4daf421dde5408a65f9c7df10",
+   "bytes": 3960219
+  },
+  "mat_roughness_2k.png": {
+   "map": "roughness",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "6767ca9f55355c4114dd4b48e9540769790dcc91ec75a72e384f38800f5f60d1",
+   "bytes": 1512361
+  },
+  "mat_metallic_2k.png": {
+   "map": "metallic",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e7e746011b4aa5eb384e36b062d5d0689172afe30d3a2e0a40cd35696ea12d0b",
+   "bytes": 4145
+  },
+  "mat_ao_2k.png": {
+   "map": "ao",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "f5064a8b9a014cdba2c63124c412a68c6b0e002135085d1385fe79847f745239",
+   "bytes": 1105347
+  },
+  "mat_height_2k.png": {
+   "map": "height",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "43699921117e9396c3ae72b7f019d0861b3c6a82a10cf953cca76d201a403611",
+   "bytes": 6343852
+  }
+ },
+ "height_range_m": 0.00786,
+ "preview": "preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = 0.500 m)",
+ "derived_by": "engine/materials/derive_pbr.py (deterministic)",
+ "checks": [
+  {
+   "name": "Base colour tiles without a seam",
+   "pass": true,
+   "detail": "seam step 1.02x a normal pixel step (was 1.02x before)"
+  },
+  {
+   "name": "Normal map tiles without a seam",
+   "pass": true,
+   "detail": "1.03x"
+  },
+  {
+   "name": "Maps for every tier up to 2k",
+   "pass": true,
+   "detail": "1k, 2k"
+  },
+  {
+   "name": "Native resolution",
+   "pass": null,
+   "detail": "base colour generated at 1024 px; larger tiers are upsampled, not new detail"
+  },
+  {
+   "name": "Physical values",
+   "pass": null,
+   "detail": "roughness and metallic are organic class defaults shaped by the image, not measured"
+  }
+ ]
+}

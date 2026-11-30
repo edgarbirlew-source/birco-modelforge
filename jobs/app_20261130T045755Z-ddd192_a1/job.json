@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T045755Z-ddd192_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make rough tree bark",
+ "name": "Rough Tree Bark",
+ "material": {
+  "res": "2k",
+  "tile_m": 0.5,
+  "class": "organic"
+ },
+ "source": "ModelForge material build 20261130T045755Z-ddd192: owner's words \"make rough tree bark\"; 2k, one tile = 0.5 m, class organic.",
+ "app_build": {
+  "id": "20261130T045755Z-ddd192",
+  "name": "Rough Tree Bark",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make rough tree bark",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 0.5,
+   "class": "organic"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Wood",
+  "photos": []
+ }
+}

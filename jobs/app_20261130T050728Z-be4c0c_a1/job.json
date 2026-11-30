@@ -1,0 +1,57 @@
+{
+ "id": "app_20261130T050728Z-be4c0c_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T050728Z-be4c0c: owner's instruction \"make a salon reception desk, curved front counter with a raised transaction ledge, white quartz top, walnut veneer front panel with a recessed lit base, real-world size about 2.0 m wide and 1.1 m tall, photorealistic salon materials\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261130T050728Z-be4c0c",
+  "name": "Salon Reception Desk",
+  "kind": "object",
+  "purpose": "salon reception area scenery",
+  "instruction": "make a salon reception desk, curved front counter with a raised transaction ledge, white quartz top, walnut veneer front panel with a recessed lit base, real-world size about 2.0 m wide and 1.1 m tall, photorealistic salon materials",
+  "size": {
+   "length_m": 2,
+   "basis": "owner said about 2.0 m wide and 1.1 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": null,
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Salon",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T050728Z-be4c0c&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T050728Z-be4c0c&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T050728Z-be4c0c&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T050728Z-be4c0c&n=3"
+   }
+  ]
+ }
+}

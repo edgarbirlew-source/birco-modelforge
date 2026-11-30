@@ -1,0 +1,68 @@
+{
+ "id": "app_20261130T050532Z-58c99e_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_2.png",
+  "back": "photo_3.png",
+  "right": "photo_0.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T050532Z-58c99e: owner's instruction \"make a hair salon styling chair, hydraulic pump base with round chrome footplate, reclining padded seat and backrest in black vinyl, chrome armrest frame, removable headrest, real-world size about 0.65 m wide and 1.1 m tall, photorealistic salon materials\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261130T050532Z-58c99e",
+  "name": "Salon Styling Chair",
+  "kind": "object",
+  "purpose": null,
+  "instruction": "make a hair salon styling chair, hydraulic pump base with round chrome footplate, reclining padded seat and backrest in black vinyl, chrome armrest frame, removable headrest, real-world size about 0.65 m wide and 1.1 m tall, photorealistic salon materials",
+  "size": {
+   "length_m": 0.8,
+   "basis": "owner said about 0.65 m wide and 1.1 m tall; typical depth with footrest about 0.8 m, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 2,
+   "back": 3,
+   "right": 0
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Salon",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T050532Z-58c99e&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T050532Z-58c99e&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T050532Z-58c99e&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T050532Z-58c99e&n=3"
+   }
+  ]
+ }
+}
