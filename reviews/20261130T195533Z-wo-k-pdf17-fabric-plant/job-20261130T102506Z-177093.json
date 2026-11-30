@@ -1,0 +1,89 @@
+{
+ "id": "job-20261130T102506Z-177093",
+ "title": "Brown Leather",
+ "at": "2026-11-30T19:55:55.141Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "ready",
+   "score": 7,
+   "looks_like": "A material preview sphere on a ground plane in a mottled brown surface that reads plausibly as brown leather, though the grain is closer to cracked or pebbled hide, or even cork, than to fine leather.",
+   "problems": [
+    {
+     "part": "Sphere surface grain (all views)",
+     "problem": "The crackle-noise pattern is fairly coarse and uniform. At a glance it can read as cork, bark or dry clay rather than leather pores and creases.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere lower half and silhouette edges (front, side, rear views)",
+     "problem": "Faint vertical streaking appears in the texture toward the bottom and sides, suggesting mild projection stretching.",
+     "severity": "minor"
+    },
+    {
+     "part": "Overall shading",
+     "problem": "The surface is quite matte, with little visible bump depth. It lacks the soft satin sheen typical of finished leather.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere/ground contact (front, side, rear views)",
+     "problem": "The sphere sinks slightly into the plane, leaving a flattened intersection at the base. This is cosmetic for a preview.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The brown leather material is usable: the colour is right and it renders consistently with no seams or major artifacts. To read more convincingly as leather, the grain could be finer, with a bit more bump depth and a soft sheen. There is also slight texture streaking near the sphere's lower edges."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "cork or speckled clay texture sphere",
+   "problems": [
+    {
+     "part": "material surface",
+     "problem": "Grain appears noisy and speckled rather than distinct leather pore/crease pattern",
+     "severity": "major"
+    },
+    {
+     "part": "surface shading",
+     "problem": "Lacks appropriate specular sheen and roughness breakup typical of finished leather",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Material texture resembles cork or particle board rather than realistic leather due to lack of distinct creasing and proper specular response."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This model reads as a simple sphere on a plane with a brown, slightly mottled texture, but it does not convincingly resemble brown leather.",
+   "problems": [
+    {
+     "part": "sphere and plane surfaces",
+     "problem": "The texture lacks the characteristic grain, sheen, and subtle color variation of real leather. It appears flat and uniform, more like a basic procedural noise or sandpaper than leather.",
+     "severity": "major"
+    },
+    {
+     "part": "material/lighting",
+     "problem": "There is no visible glossiness or specular highlight, which are essential for a leather material. The surface is completely matte.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The current material does not convincingly represent brown leather. The texture is too uniform and lacks the organic grain and subtle shine typical of leather. Consider using a higher quality leather texture map with appropriate normal and specular maps to achieve a more realistic result."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 1,
+ "release": false,
+ "glb_sha256": "a964bd88925def6626235687ae7b2058240089edc453d512e4421b8c03dde8ea",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

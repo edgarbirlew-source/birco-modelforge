@@ -1,0 +1,94 @@
+{
+ "id": "job-20261130T045755Z-ddd192",
+ "title": "Rough Tree Bark",
+ "at": "2026-11-30T19:56:55.837Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A material preview (sphere and ground plane) showing a tan cracked-plate surface that reads as dried, cracked mud or clay rather than rough tree bark.",
+   "problems": [
+    {
+     "part": "Overall texture pattern (sphere and plane)",
+     "problem": "The pattern is irregular polygonal plates separated by thin dark cracks, like a dry lakebed. It lacks the elongated, directional furrows and ridges typical of tree bark, so the material does not match the subject.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere silhouette and surface relief",
+     "problem": "The edge of the sphere is perfectly smooth in every view, and the cracks look painted on with no displacement or parallax depth. The requested 'rough' quality is not visible.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top pole (three-quarter view)",
+     "problem": "The texture pinches and converges into a dense cluster of small cells at the top of the sphere, a visible UV pole-mapping artifact.",
+     "severity": "minor"
+    },
+    {
+     "part": "Plate surfaces (front, side and rear views)",
+     "problem": "The interiors of the plates show fine streaky, smeared grain that looks like stretched or noisy texture detail rather than a believable surface.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane (three-quarter view)",
+     "problem": "The plane uses the same small-scale cracked pattern, which looks uniform and repetitive across the plane.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material looks like cracked dry mud, not tree bark: it has rounded polygonal plates instead of vertical ridges and furrows. It also looks flat, with no real roughness or depth at the silhouette, and it pinches at the sphere's pole. Rework the pattern into a directional bark structure with real height or displacement before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "cracked mud or dry desert soil",
+   "problems": [
+    {
+     "part": "material texture",
+     "problem": "Pattern depicts dried cracked mud rather than rough tree bark",
+     "severity": "major"
+    },
+    {
+     "part": "sphere pole",
+     "problem": "Severe UV pinching and distortion at the top pole",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The asset resembles cracked earth instead of tree bark, and exhibits polar texture pinching on the test sphere."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This looks like a cracked dry earth or mud texture, not rough tree bark.",
+   "problems": [
+    {
+     "part": "material/texture",
+     "problem": "Pattern is highly regular and resembles cracked soil, not the fibrous, vertical, or irregular texture of tree bark.",
+     "severity": "major"
+    },
+    {
+     "part": "material/texture",
+     "problem": "Color is too uniform and lacks the tonal and textural variation typical of tree bark.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The material does not convincingly represent rough tree bark; it looks more like cracked earth. The pattern and coloration need to be reworked to better match the intended organic, bark-like appearance. Please revise the texture and surface details to achieve a more realistic tree bark effect."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "6eab50974128b1d883bdd1a704a07613f456c06edb9ed5fe3ec9d72fe72c62cc",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

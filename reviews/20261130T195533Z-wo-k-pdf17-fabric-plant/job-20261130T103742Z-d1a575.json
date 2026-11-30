@@ -1,0 +1,89 @@
+{
+ "id": "job-20261130T103742Z-d1a575",
+ "title": "Woven Linen Fabric",
+ "at": "2026-11-30T19:56:16.243Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 2,
+   "looks_like": "A material preview sphere and ground plane covered in high-contrast black-and-white random speckle noise, which does not read as woven linen fabric at all.",
+   "problems": [
+    {
+     "part": "Material texture on sphere and plane (all views)",
+     "problem": "The pattern is random black-and-white noise. It has no warp/weft weave structure, no thread direction, and no slub irregularity typical of linen, so it reads as granite or static instead of fabric.",
+     "severity": "major"
+    },
+    {
+     "part": "Colour/albedo (all views)",
+     "problem": "The colour is near-pure black and light grey with extreme contrast. Linen should be a soft natural beige, oatmeal or off-white with subtle tonal variation.",
+     "severity": "major"
+    },
+    {
+     "part": "Texture scale and tiling (sphere surface, front/side/rear views)",
+     "problem": "The speckle size is inconsistent across the sphere: it is finer near the poles and edges, and coarser blotches cluster in the centre. This suggests a poor projection or stretching, and there is no coherent weave repeat.",
+     "severity": "minor"
+    },
+    {
+     "part": "Surface detail (sphere silhouette and plane)",
+     "problem": "No visible bump or normal relief suggesting interlaced threads. The surface reads perfectly smooth apart from the flat noise pattern.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material does not look like woven linen. It shows harsh black-and-white random noise with no weave pattern, thread direction or natural linen colour. It needs a proper plain-weave texture with linen-toned albedo and subtle thread relief before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "high-contrast static noise pattern",
+   "problems": [
+    {
+     "part": "surface material",
+     "problem": "texture appears as harsh black-and-white static noise rather than a woven fabric structure",
+     "severity": "major"
+    },
+    {
+     "part": "material definition",
+     "problem": "lacks textile weave, thread detail, roughness variation, and realistic cloth shading",
+     "severity": "major"
+    }
+   ],
+   "summary": "The material fails to represent woven linen, displaying an unrefined high-frequency noise texture instead of fabric threads."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "This reads as a sphere and plane with a high-contrast, random black-and-white speckle pattern, but it does not resemble woven linen fabric.",
+   "problems": [
+    {
+     "part": "material/texture",
+     "problem": "The texture does not resemble woven linen; it lacks the characteristic weave pattern and instead looks like random noise or a leopard print.",
+     "severity": "major"
+    },
+    {
+     "part": "material/texture",
+     "problem": "The scale and repetition of the pattern is inconsistent with fabric and does not convey any textile structure.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The current material does not look like woven linen fabric. It appears as a random speckle or noise pattern, with no visible weave or textile structure. Please replace the texture with one that clearly shows a woven linen pattern and adjust the scale to match real fabric."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "34d3e78e74ccf905fe16120836bbf696ab3d7d23cb1ccc8412c72a48889f951f",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "id": "job-20261130T062900Z-1cf6cd",
+ "title": "Fallen Autumn Leaves On The Ground",
+ "at": "2026-11-30T19:56:37.318Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "A photographic autumn leaf-litter material shown on a preview sphere and flat ground plane; the colours and leaf shapes clearly read as fallen leaves, but the texture shows a mirrored seam and the surface stays flat.",
+   "problems": [
+    {
+     "part": "Sphere, front view, vertical centre line",
+     "problem": "A hard mirrored seam runs top to bottom. The yellow maple leaves are reflected symmetrically on either side of it, so the texture does not wrap or tile cleanly in that direction.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere, top pole (three-quarter view)",
+     "problem": "The leaves pinch and smear into radial streaks at the pole, a visible UV pinch point.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane and sphere surface",
+     "problem": "The leaf layer is a flat photo with no visible height or depth. Leaf edges do not lift or cast self-shadow, and the plane reads as a paper-thin sheet in the side views.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane, overall texture",
+     "problem": "The pattern is fairly uniform and repeats similar yellow leaves at regular density, which may show tiling repetition over larger areas.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The leaf-litter texture has good autumn colours and convincing individual leaves, so it reads correctly as fallen leaves on the ground. However, there is an obvious mirrored seam on the front of the preview sphere, and the top of the sphere pinches into streaks. The surface also has no visible depth. Make the texture seamless before adding it to the library, and consider adding height detail."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "autumn leaf litter texture on test sphere and plane",
+   "problems": [
+    {
+     "part": "sphere center",
+     "problem": "visible vertical seam and unnatural texture mirroring",
+     "severity": "major"
+    },
+    {
+     "part": "sphere poles",
+     "problem": "pinching distortion at the top and bottom",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Texture mapping exhibits a prominent mirror seam down the center and polar distortion on the sphere preview."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "The material reads as a ground covered with fallen autumn leaves, but there are visible texture seams and repetition.",
+   "problems": [
+    {
+     "part": "sphere (front view)",
+     "problem": "Very visible vertical seam where the texture does not align, breaking the illusion of a continuous leaf layer.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (side left view)",
+     "problem": "Texture repetition is apparent, making the pattern look artificial and tiled.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (general)",
+     "problem": "Texture stretching and warping at the poles of the sphere, distorting the leaf shapes.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material captures the look of fallen autumn leaves, but the texture mapping has major issues: a clear seam and visible repetition make it look artificial. Fix the seam and improve tiling to achieve a more natural, seamless appearance."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "044a8f3ab1dae2273875f235e7d0959f54ccd5b2b9dfb82b25765f4faf8e81a0",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
