@@ -103,6 +103,30 @@ HEAD = {'head__v7_ears13_talk', 'eyes__v7', 'mouth__inside'}
 def pack(j4, w4):
     w = np.clip(w4, 0, None); w = w / np.maximum(w.sum(1, keepdims=True), 1e-9); wq = np.round(w * 255).astype(np.int32)
     wq[:, 0] += 255 - wq.sum(1); return j4.astype(np.uint8), np.clip(wq, 0, 255).astype(np.uint8)
+# Edgar 2026-11-30 ("he has a weird right shoulder"): weights copied from the nearest reference point were all-or-nothing
+# and different left and right (his right shoulder top went with the neck, the left with the arm), so the shoulder bulged
+# when the arms came down. Make them the same on both sides and blend them smoothly over the surface.
+SWAP = [ji.get(n[:-2] + ('.R' if n.endswith('.L') else '.L'), k) if n[-2:] in ('.L', '.R') else k for k, n in enumerate(names)]
+def welded(P, I):
+    key = np.round(P * 1e4).astype(np.int64); _, g = np.unique(key, axis=0, return_inverse=True); g = g.ravel()
+    e = np.concatenate([I[:, [0, 1]], I[:, [1, 2]], I[:, [2, 0]]]); e = g[e]; e = e[e[:, 0] != e[:, 1]]; e = np.unique(np.sort(e, 1), axis=0)
+    return g, int(g.max()) + 1, e
+def nb_mean(X, e, ng):   # average of each welded point's neighbours
+    S = np.zeros((ng,) + X.shape[1:], np.float64); c = np.zeros(ng); np.add.at(S, e[:, 0], X[e[:, 1]]); np.add.at(S, e[:, 1], X[e[:, 0]]); np.add.at(c, e[:, 0], 1); np.add.at(c, e[:, 1], 1)
+    has = c > 0; S[has] /= c[has].reshape((-1,) + (1,) * (X.ndim - 1)); S[~has] = X[~has]; return S
+def tidy_weights(name, P, I, j4, w4):
+    n = len(P); nb = len(names); D = np.zeros((n, nb), np.float64); np.add.at(D, (np.repeat(np.arange(n), 4), j4.ravel()), w4.ravel())
+    Pm = P.copy(); Pm[:, 0] = 2 * -0.0047 - P[:, 0]          # mirror about his middle (chest bone, x = -0.0047)
+    mi, md = nn_grid(P, Pm, 0.01); ok = md < 0.012
+    D[ok] = 0.5 * (D[ok] + D[mi[ok]][:, SWAP])
+    g, ng, e = welded(P, I); G = np.zeros((ng, nb)); np.add.at(G, g, D); G /= np.maximum(np.bincount(g, minlength=ng), 1)[:, None]
+    gy = np.zeros(ng); np.add.at(gy, g, P[:, 1]); gy /= np.maximum(np.bincount(g, minlength=ng), 1)
+    upper = (gy > 0.95)[:, None]   # shoulders, chest, arms: more blending; elsewhere a light touch
+    for it in range(8):
+        M = nb_mean(G, e, ng); G = np.where(upper | (it < 3), 0.5 * G + 0.5 * M, G)
+    D = G[g]; top = np.argsort(-D, 1)[:, :4]; w = np.take_along_axis(D, top, 1); w /= np.maximum(w.sum(1, keepdims=True), 1e-9)
+    print('weights tidied', name, int(ok.sum()), 'of', n, 'points mirrored')
+    return top.astype(np.int64), w.astype(np.float32)
 for i, nd in enumerate(J['nodes'][:len(F['nodes'])]):
     if 'mesh' not in nd: continue
     for p in J['meshes'][nd['mesh']]['primitives']:
@@ -114,6 +138,7 @@ for i, nd in enumerate(J['nodes'][:len(F['nodes'])]):
                 if len(low): nn = nearest(P[low]); j4[low] = RJ[nn]; w4[low] = RW[nn]
         else:
             nn = nearest(P); j4 = RJ[nn]; w4 = RW[nn]
+            if nd['name'] != 'hands__base': j4, w4 = tidy_weights(nd['name'], P, acc(F, Fb, p['indices']).reshape(-1, 3).astype(np.int64), j4, w4)
         jq, wq = pack(j4, w4)
         if nd['name'] == 'hands__base' and 'COLOR_0' not in p['attributes']:   # the talking file's hands have no colour: take cohen_layers_v1's
             p['attributes']['COLOR_0'] = add(handcol(P), 'VEC4' if HC.shape[1] == 4 else 'VEC3', 5126, target=34962)
@@ -213,6 +238,52 @@ _low = np.where(HPOS[:, 1] < 1.30)[0]
 if len(_low):
     _r, _ = nn_grid(HPOS[_low], q, 0.01); _nn2 = nearest(HPOS[_low][_r]); _j[:n] = RJ[_nn2]; _w[:n] = RW[_nn2]   # same weights as those edge points
 NECK = new_node('body__neck_smooth', NP, np.concatenate([NI, NI[:, ::-1]]), NC, _j, _w, _hpr['material'])
+# 4) legs (Edgar 2026-11-30: "the smoothness of the skin on his legs"): the leg skin came from photo patches with grey and
+#    pale bits of shorts and socks baked in, and a rough surface. Give the legs smooth point colours (skin only, the stray
+#    patches filled from the skin around them, then blended), smooth the surface a little, and show the skin from both sides (parts of
+#    the leg skin face inward and were hidden, so the flat under-body showed through as pale patches).
+from PIL import Image
+import io
+_iv = F['bufferViews'][F['images'][0]['bufferView']]; _io = _iv.get('byteOffset', 0)
+ATLAS = np.asarray(Image.open(io.BytesIO(bytes(Fb[_io:_io + _iv['byteLength']]))).convert('RGB')).astype(np.float32) / 255
+def tex(uv, r=2):
+    H, W = ATLAS.shape[:2]; x = np.clip((uv[:, 0] * W).astype(int), r, W - 1 - r); y = np.clip((uv[:, 1] * H).astype(int), r, H - 1 - r)
+    S = np.stack([ATLAS[y + dy, x + dx] for dy in range(-r, r + 1) for dx in range(-r, r + 1)]); return np.median(S, 0)
+_lnd, _lpr = prim_of('body__base')
+LP = acc(F, Fb, _lpr['attributes']['POSITION']).astype(np.float64); LI = acc(F, Fb, _lpr['indices']).reshape(-1, 3).astype(np.int64); LUV = acc(F, Fb, _lpr['attributes']['TEXCOORD_0'])
+lg, lng, le = welded(LP, LI); cnt = np.maximum(np.bincount(lg, minlength=lng), 1)
+C = np.zeros((lng, 3)); np.add.at(C, lg, tex(LUV)); C /= cnt[:, None]
+sat = C.max(1) - C.min(1); skin = (C[:, 0] > C[:, 1] + 0.03) & (C[:, 1] >= C[:, 2] - 0.02) & (sat > 0.09) & (C.mean(1) > 0.16) & (C.mean(1) < 0.62)
+ref = np.median(C[skin], 0); lum = C.mean(1); lo, hi = np.percentile(lum[skin], [8, 92]); skin &= (lum > lo) & (lum < hi)
+print('legs: skin colour', np.round(ref, 3), int((~skin).sum()), 'of', lng, 'points were not skin')
+known = skin.copy(); C[~known] = ref
+for it in range(60):   # fill the stray patches from the skin around them
+    M = nb_mean(C, le, lng); C[~known] = M[~known]
+for it in range(10): C = 0.5 * C + 0.5 * nb_mean(C, le, lng)   # then blend out the blotches, keeping the broad shading
+C = ref + (C - ref) * 0.7
+lin = np.where(C <= 0.04045, C / 12.92, ((C + 0.055) / 1.055) ** 2.4).astype(np.float32)   # point colours are linear
+# surface: Taubin smoothing (no shrinking), the open edges under the shorts and in the socks stay put
+eb = np.concatenate([LI[:, [0, 1]], LI[:, [1, 2]], LI[:, [2, 0]]]); eb = lg[eb]; eb = eb[eb[:, 0] != eb[:, 1]]
+k2, c2 = np.unique(np.sort(eb, 1), axis=0, return_counts=True); edge = np.zeros(lng, bool); edge[k2[c2 == 1].ravel()] = True
+G = np.zeros((lng, 3)); np.add.at(G, lg, LP); G /= cnt[:, None]; G0 = G.copy()
+for it in range(8):
+    for lam in (0.5, -0.53):
+        M = nb_mean(G, le, lng); G[~edge] += lam * (M[~edge] - G[~edge])
+G = G0 + np.clip(G - G0, -0.004, 0.004)
+print('legs: surface smoothed, largest move %.1f mm' % (np.abs(G - G0).max() * 1000))
+_lpr['attributes']['POSITION'] = add(G[lg].astype(np.float32), 'VEC3', 5126, minmax=True, target=34962)
+_lpr['attributes']['COLOR_0'] = add(lin[lg], 'VEC3', 5126, target=34962); _lpr['attributes'].pop('TEXCOORD_0', None)
+J['materials'].append({'name': 'leg_skin_smooth', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0.0, 'roughnessFactor': 1.0}, 'extensions': {'KHR_materials_unlit': {}}, 'extras': {'mf_touchup': 'legs: smooth skin colour (Edgar 2026-11-30)'}})
+_lpr['material'] = len(J['materials']) - 1
+# the under-body's thighs show through the ragged hem of the shorts: give them the same smooth leg skin
+_bnd, _bpr = prim_of('body__base_1')
+BP = acc(F, Fb, _bpr['attributes']['POSITION']); BI = acc(F, Fb, _bpr['indices']).reshape(-1, 3)
+_th = BP[BI][:, :, 1].max(1) < 0.70
+_bc = np.tile(np.where(ref <= 0.04045, ref / 12.92, ((ref + 0.055) / 1.055) ** 2.4).astype(np.float32) * 0.92, (len(BP), 1))
+_thigh = {'attributes': {**_bpr['attributes'], 'COLOR_0': add(_bc, 'VEC3', 5126, target=34962)}, 'indices': add(BI[_th].reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963), 'material': _lpr['material']}
+_thigh['attributes'].pop('TEXCOORD_0', None)
+_bpr['indices'] = add(BI[~_th].reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963)
+J['meshes'][_bnd['mesh']]['primitives'].append(_thigh); print('under-body thighs in leg skin:', int(_th.sum()), 'triangles')
 # --- moves: A's eight clips, and a Flip ---
 for an in A['animations']:
     sm = []; ch = []
