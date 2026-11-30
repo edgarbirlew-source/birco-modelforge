@@ -1,0 +1,128 @@
+{
+ "id": "job-20261130T215952Z-fadefb",
+ "title": "Medieval Town House",
+ "at": "2026-11-30T22:36:26.672Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "Reads clearly as a half-timbered medieval cottage with a thatched cross-gabled roof, but the thatch looks like smooth moulded clay, the jetty is barely expressed, and the windows and textures fall short of the brief.",
+   "problems": [
+    {
+     "part": "Thatched roof (all views)",
+     "problem": "The thatch is a soft, rounded, blobby mass with a felt-like surface and no visible straw bundles or layered reed texture. This misses the brief's 'realistic straw textures' and reads as clay or plasticine.",
+     "severity": "major"
+    },
+    {
+     "part": "Upper storey jetty (side left and three-quarter views)",
+     "problem": "The upper floor hardly projects past the ground floor. The lower walls also flare outward towards the base, so the 'jettied out over the street' silhouette is weak or close to inverted.",
+     "severity": "major"
+    },
+    {
+     "part": "Windows (front, side and rear views)",
+     "problem": "There are only a few tiny dark shutter-like openings, all on the front. They show no visible leaded panes. The rear gable and left side are solid timber-and-plaster grids with no openings at all.",
+     "severity": "major"
+    },
+    {
+     "part": "Front roof dormer window",
+     "problem": "The glazing under the eyebrow dormer is blurry and smeared, and its edges are poorly defined.",
+     "severity": "minor"
+    },
+    {
+     "part": "Left roof slope lump (side left and three-quarter views)",
+     "problem": "An eyebrow-dormer-shaped thatch bulge has no window beneath it, so it reads as a stray lump in the roof.",
+     "severity": "minor"
+    },
+    {
+     "part": "Roof eaves and plaster panels",
+     "problem": "Dark speckled noise and ragged dark fringes run along the eave edges and appear as scattered black dots on the white plaster. These look like texture or baking artifacts rather than weathering.",
+     "severity": "minor"
+    },
+    {
+     "part": "Timber frame",
+     "problem": "The beams are very clean, uniform and evenly rounded, with little visible grain or weathering. They read as a regular grid rather than hand-hewn oak.",
+     "severity": "minor"
+    },
+    {
+     "part": "Base plinth",
+     "problem": "The brown base band blends in with the roof colour and has a soft, rounded, untextured look.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall concept of a half-timbered thatched town house comes across and the model is complete, with no holes or floating geometry. However, the thatch lacks any straw character, the jetty is barely visible, and the windows are too few, with none on the side or rear and no leaded detail. Retexture the roof, push the upper floor out over the street, add proper leaded windows, and clean up the speckle artifacts before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "stylized medieval half-timbered house",
+   "problems": [
+    {
+     "part": "roof",
+     "problem": "Unnatural geometry intersections and lack of thatch texture definition.",
+     "severity": "major"
+    },
+    {
+     "part": "dormer",
+     "problem": "Poorly blended geometry with the main roof slope.",
+     "severity": "minor"
+    },
+    {
+     "part": "materials",
+     "problem": "Textures appear flat and lack normal mapping for wood and plaster.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The model captures the basic half-timbered structure, but the roof geometry is malformed and textures lack historical realism."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This model reads as a stylized medieval half-timbered house with a thatched roof, but lacks realistic weathering and detail for PDF 15 standards.",
+   "problems": [
+    {
+     "part": "Roof",
+     "problem": "Thatched roof texture is overly smooth and uniform, lacking realistic straw detail and weathering; the small dormer is lumpy and not well integrated.",
+     "severity": "major"
+    },
+    {
+     "part": "Timber frame",
+     "problem": "Timber beams are too smooth and lack the grain, wear, and color variation expected of weathered oak; intersections are overly clean and uniform.",
+     "severity": "major"
+    },
+    {
+     "part": "Wattle-and-daub infill",
+     "problem": "Plaster infill is flat and lacks the subtle surface irregularities and stains typical of real wattle-and-daub; no visible weathering or dirt.",
+     "severity": "major"
+    },
+    {
+     "part": "Windows and door",
+     "problem": "Windows are very dark and lack visible leaded glass detail; door is flat and lacks plank definition or hardware.",
+     "severity": "major"
+    },
+    {
+     "part": "General",
+     "problem": "Overall, the model appears stylized and toy-like rather than realistic, with missing fine details and surface imperfections required for historical accuracy.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The model has the correct basic form and layout for a medieval jettied townhouse, but the textures and materials are too simple and clean for a realistic historical asset. Add wood grain, weathering, and more detailed thatch, as well as visible window and door features. Improve surface variation and realism throughout to meet PDF 15 standards."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "ba333b4e66f83cb76534563568e281080ee883397ec87699dbdd5e92bdca21ab",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

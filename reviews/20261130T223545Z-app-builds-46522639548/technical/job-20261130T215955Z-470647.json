@@ -1,0 +1,112 @@
+{
+ "rules_version": "model-rules 2026-11-30.3",
+ "results": [
+  {
+   "id": "job-20261130T215955Z-470647",
+   "blocking": true,
+   "glb": "model.glb",
+   "qc": {
+    "qc_version": "model-qc 1.0",
+    "rules_version": "model-rules 2026-11-30.3",
+    "model_id": "job-20261130T215955Z-470647",
+    "kind": "vehicle",
+    "source": "build.glb",
+    "verdict": "FAIL",
+    "rows": [
+     {
+      "rule": "PFX-M01",
+      "check": "mesh_integrity",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "Clean mesh",
+      "expected": "clean mesh: finite, textured parts have UVs, no zero-area or stretched triangles, triangle budget kept",
+      "actual": "300,000 triangles, 0.00% zero-area, 0.000% stretched, size 2.29, 1.97, 2.50 m"
+     },
+     {
+      "rule": "PFX-M02",
+      "check": "parts_present",
+      "verdict": "FAIL",
+      "severity": "block",
+      "title": "Paint, glass and tyres are separate parts; 4 wheels",
+      "expected": "paint, glass and tyre are separate materials; 4 wheels",
+      "actual": "materials ['material_0']; wheels 0",
+      "detail": [
+       "no paint material",
+       "no glass material (it would take paint or look wrong)",
+       "no tyre material (it would take paint or look wrong)",
+       "0 wheels"
+      ]
+     },
+     {
+      "rule": "PFX-M03",
+      "check": "paint_texture_smooth",
+      "verdict": "UNVERIFIED",
+      "severity": "block",
+      "title": "Smooth realistic paint, no colored-pencil look",
+      "expected": "paint texture measured",
+      "actual": "no textured paint material"
+     },
+     {
+      "rule": "PFX-M04",
+      "check": "paint_coverage",
+      "verdict": "UNVERIFIED",
+      "severity": "block",
+      "title": "Every body panel takes paint",
+      "expected": "paintable vehicle",
+      "actual": "no paint material"
+     },
+     {
+      "rule": "PFX-M05",
+      "check": "never_paint_untouched",
+      "verdict": "UNVERIFIED",
+      "severity": "block",
+      "title": "Glass, tyres and lights never take paint",
+      "expected": "paintable vehicle",
+      "actual": "no paint material"
+     },
+     {
+      "rule": "PFX-M06",
+      "check": "texture_blotch",
+      "verdict": "PASS",
+      "severity": "block",
+      "title": "No smeared or blotchy textures",
+      "expected": "texture blotchiness <= 0.04",
+      "actual": "material_0: 0.018"
+     },
+     {
+      "rule": "PFX-M09",
+      "check": "leftover_paint_color",
+      "verdict": "UNVERIFIED",
+      "severity": "block",
+      "title": "No old paint colour left on the body",
+      "expected": "paintable vehicle",
+      "actual": "no paint material"
+     },
+     {
+      "rule": "PFX-M07",
+      "check": "ai_look_review",
+      "verdict": "UNVERIFIED",
+      "severity": "warn",
+      "title": "Overall look is game quality (AI look review)",
+      "expected": "AI look review",
+      "actual": "done by the Claude and OpenAI reviewers on these renders"
+     }
+    ],
+    "metrics": {},
+    "renders": [
+     "job-20261130T215955Z-470647_look_side_left.png",
+     "job-20261130T215955Z-470647_look_side_left_fold.png",
+     "job-20261130T215955Z-470647_look_side_right.png",
+     "job-20261130T215955Z-470647_look_front.png",
+     "job-20261130T215955Z-470647_look_rear.png",
+     "job-20261130T215955Z-470647_look_top.png",
+     "job-20261130T215955Z-470647_look_three_quarter.png",
+     "job-20261130T215955Z-470647_look_three_quarter_fold.png"
+    ],
+    "evidence": [],
+    "seconds": 14.8,
+    "glb_sha256": "3f6534681a2c6eea671922a483e3a3073501e9da3c02812b1d246aa8bd4f7f0e"
+   }
+  }
+ ]
+}

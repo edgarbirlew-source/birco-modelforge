@@ -1,0 +1,119 @@
+{
+ "id": "job-20261130T215955Z-470647",
+ "title": "Medieval Handcart",
+ "at": "2026-11-30T22:37:00.060Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 5,
+   "looks_like": "Reads clearly as a two-wheeled wooden handcart with a slatted box, spoked wheels and two pull shafts, but the surfaces look soft and melted, the wheel spokes are messy, and the textures fall well short of rough oak and rusty iron.",
+   "problems": [
+    {
+     "part": "Both wheels, spokes",
+     "problem": "Spokes are irregular in thickness, spacing and angle. Some appear doubled or crossing, and several do not meet the hub cleanly (side-left view and three-quarter view), so the wheels look tangled rather than evenly built.",
+     "severity": "major"
+    },
+    {
+     "part": "All wooden parts (box posts, rails, shafts, wheel felloes)",
+     "problem": "The wood is a flat, uniform tan with no visible grain, splits or roughness, so it does not read as rough oak. Surfaces are lumpy and blobby, with melted-looking corners on the posts and joints.",
+     "severity": "major"
+    },
+    {
+     "part": "Wheel rims (iron tyres)",
+     "problem": "The iron is only a thin, flat dark-maroon band on the tread, with no rust colour variation or rivets. Wood-coloured streaks bleed onto it along the edges (front and rear views), and from the side the rim reads as wood.",
+     "severity": "major"
+    },
+    {
+     "part": "Box rails and posts, top edges",
+     "problem": "Dark brown speckles and patches along the edges of the rails and posts look like texture seam bleeding, not intentional wear.",
+     "severity": "minor"
+    },
+    {
+     "part": "Box sides",
+     "problem": "The sides are fairly tall, with two full rails, rather than the requested low slatted sides.",
+     "severity": "minor"
+    },
+    {
+     "part": "Bed underside / axle junction",
+     "problem": "In the front and rear views the box sits above the axle on small block supports, leaving a visible gap. The connection looks weak.",
+     "severity": "minor"
+    },
+    {
+     "part": "Shaft frame under bed",
+     "problem": "The shafts join through a soft, fused Y-shaped crossbar with no readable joinery. The underside looks moulded rather than built.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall shape of the handcart is right and works for a medieval market scene at a distance. However, the wheel spokes are messy, the surfaces are lumpy and melted, and the oak and rusty-iron materials are flat and smeared. Clean up the spokes and rebuild the textures before adding it to the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "wooden two-wheeled handcart",
+   "problems": [
+    {
+     "part": "cargo bed / frame",
+     "problem": "The upper cart bed is detached and floating above the lower axle assembly.",
+     "severity": "major"
+    },
+    {
+     "part": "wheels",
+     "problem": "Spokes and rims are distorted, irregular, and lack structural alignment.",
+     "severity": "major"
+    },
+    {
+     "part": "textures",
+     "problem": "Surface details are blurry, muddy, and lack distinct wood and iron material definition.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The cart displays noticeable structural separation between the bed and undercarriage, along with warped wheel geometry and low-clarity textures."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 6,
+   "looks_like": "This reads as a medieval wooden handcart with spoked wheels, iron rims, slatted sides, and pull handles, matching the intended subject.",
+   "problems": [
+    {
+     "part": "Wheels (spokes and rim)",
+     "problem": "Spokes are unevenly spaced and some are bent or intersecting unnaturally, especially visible in the side and rear views. The rim appears lumpy and not consistently circular.",
+     "severity": "major"
+    },
+    {
+     "part": "Wheel hubs",
+     "problem": "The hubs are not centered properly on the wheels, causing an off-balance look.",
+     "severity": "major"
+    },
+    {
+     "part": "Wood texture",
+     "problem": "Texture is repetitive and lacks the rough, varied quality of real oak; some areas look blurry or stretched, especially on the handles and slats.",
+     "severity": "minor"
+    },
+    {
+     "part": "Iron rim texture",
+     "problem": "The iron rim is too uniform in color and lacks the rusty, weathered look described in the brief.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The overall form and construction of the cart are correct, but the wheels have major issues with spoke alignment and rim shape that break realism. Textures need more variation and weathering to match the intended rough oak and rusty iron. Address the wheel geometry and improve the materials for a stronger historical prop."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "3f6534681a2c6eea671922a483e3a3073501e9da3c02812b1d246aa8bd4f7f0e",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
