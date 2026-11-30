@@ -1,0 +1,68 @@
+{
+ "id": "app_20261130T113931Z-df4075_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "left": "photo_1.png",
+  "back": "photo_2.png",
+  "right": "photo_3.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T113931Z-df4075: owner's instruction \"make an 1880s frontier clothing display, a brown felt cowboy hat and a long canvas duster coat hanging on a wooden coat stand, realistic felt, waxed canvas and turned wood textures for PDF 15 Historical and Cultural > Frontier Town 1880s\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261130T113931Z-df4075",
+  "name": "Frontier Coat Stand",
+  "kind": "object",
+  "purpose": "Historical and Cultural > Frontier Town 1880s clothing display",
+  "instruction": "make an 1880s frontier clothing display, a brown felt cowboy hat and a long canvas duster coat hanging on a wooden coat stand, realistic felt, waxed canvas and turned wood textures for PDF 15 Historical and Cultural > Frontier Town 1880s",
+  "size": {
+   "length_m": 0.6,
+   "basis": "typical wooden hall coat stand about 1.9 m tall with a base spread and hanging duster about 0.6 m wide, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "left": 1,
+   "back": 2,
+   "right": 3
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 15 Historical and Cultural/Frontier Town 1880s",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T113931Z-df4075&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T113931Z-df4075&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T113931Z-df4075&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T113931Z-df4075&n=3"
+   }
+  ]
+ }
+}
