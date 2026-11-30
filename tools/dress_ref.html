@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>dress ref</title>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/addons/"}}</script>
+<script type="module">
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { measureBody } from '/mf-dress.js';
+const g = await new GLTFLoader().loadAsync('/models/data/cohen_layers_v1.glb');
+g.scene.updateMatrixWorld(true);
+window.REF = measureBody(g.scene);
+</script>
