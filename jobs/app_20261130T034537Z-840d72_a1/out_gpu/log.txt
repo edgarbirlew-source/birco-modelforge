@@ -1,0 +1,42 @@
+[    0.0] STATUS running unpacking job
+[    0.0] STATUS running waiting for job upload
+[   30.0] STATUS running unpacking job
+[   30.0] STATUS running installing diffusers
+[   30.0] $ pip install -q "diffusers==0.31.0" "transformers==4.48.3" "accelerate==1.2.1" "huggingface-hub==0.27.1" safetensors
+[   38.4] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+
+[   40.9] STATUS running loading SDXL base 1.0
+[  209.0] Traceback (most recent call last):
+  File "/pod_job.py", line 202, in <module>
+    main()
+  File "/pod_job.py", line 88, in main
+    pod_material.run(job, jd, OUT, status, log, sh, meta)
+  File "/job/pod_material.py", line 34, in run
+    pipe = StableDiffusionXLPipeline.from_pretrained(MODEL, torch_dtype=torch.float16, variant='fp16', use_safetensors=True).to('cuda')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/diffusers/pipelines/pipeline_utils.py", line 454, in to
+    module.to(device, dtype)
+  File "/usr/local/lib/python3.11/dist-packages/diffusers/models/modeling_utils.py", line 1031, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/module.py", line 1174, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/module.py", line 780, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/module.py", line 780, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/module.py", line 805, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/torch/nn/modules/module.py", line 1160, in convert
+    return t.to(
+           ^^^^^
+  File "/usr/local/lib/python3.11/dist-packages/torch/cuda/__init__.py", line 314, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero.
+
+[  209.0] STATUS failed error

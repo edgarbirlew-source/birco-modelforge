@@ -1,0 +1,52 @@
+{
+ "job": {
+  "id": "app_20261130T034537Z-840d72_a1",
+  "model": "material_sdxl",
+  "images": [],
+  "device": "gpu",
+  "gpu_attempt": 1,
+  "max_pod_s": 1800,
+  "seed": 1234,
+  "prompt": "make white oak plank flooring",
+  "name": "White Oak Plank Flooring",
+  "material": {
+   "res": "2k",
+   "tile_m": 0.6,
+   "class": "wood"
+  },
+  "source": "ModelForge material build 20261130T034537Z-840d72: owner's words \"make white oak plank flooring\"; 2k, one tile = 0.6 m, class wood.",
+  "app_build": {
+   "id": "20261130T034537Z-840d72",
+   "name": "White Oak Plank Flooring",
+   "kind": "material",
+   "purpose": null,
+   "instruction": "make white oak plank flooring",
+   "faces": null,
+   "views": null,
+   "attempt": 1,
+   "type": "material",
+   "material": {
+    "res": "2k",
+    "tile_m": 0.6,
+    "class": "wood"
+   },
+   "rig": null,
+   "folder": "PDF 17 Universal Materials and Textures/Wood",
+   "photos": []
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":23.3428287984}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":23.3428287984}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":23.3428287984,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "ktpcnrmnces3z5",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 31.9,
+ "pod_total_s": 209.0,
+ "status": "failed",
+ "error": "Traceback (most recent call last):\n  File \"/pod_job.py\", line 202, in <module>\n    main()\n  File \"/pod_job.py\", line 88, in main\n    pod_material.run(job, jd, OUT, status, log, sh, meta)\n  File \"/job/pod_material.py\", line 34, in run\n    pipe = StableDiffusionXLPipeline.from_pretrained(MODEL, torch_dtype=torch.float16, variant='fp16', use_safetensors=True).to('cuda')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/dist-packages/diffusers/pipelines/pipeline_utils.py\", line 454, in to\n    module.to(device, dtype)\n  File \"/usr/local/lib/python3.11/dist-packages/diffusers/models/modeling_utils.py\", line 1031, in to\n    return super().to(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/dist-packages/torch/nn/modules/module.py\", line 1174, in to\n    return self._apply(convert)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.11/dist-packages/torch/nn/modules/module.py\", line 780, in _apply\n    module._apply(fn)\n  File \"/usr/local/lib/python3.11/dist-packages/torch/nn/modules/module.py\", line 780, in _apply\n    module._apply(fn)\n  File \"/usr/local/lib/python3.11/dist-packages/torch/nn/modules/module.py\", line 805, in _apply\n    param_applied = fn(param)\n                    ^^^^^^^^^\n  File \"/usr/local/lib/python3.11/dist-packages/torch/nn/modules/module.py\", line 1160, in convert\n    return t.to(\n           ^^^^^\n  File \"/usr/local/lib/python3.11/dist-packages/torch/cuda/__init__.py\", line 314, in _lazy_init\n    torch._C._cuda_init()\nRuntimeError: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero.\n",
+ "pod_deleted": true,
+ "pod_lifetime_s": 227.5,
+ "cost_usd_estimate": 0.0139,
+ "finished_utc": "2026-11-30T05:04:19Z"
+}

@@ -1,0 +1,64 @@
+{
+ "id": "app_20261130T042524Z-6c3543_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_3.png",
+  "right": "photo_0.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T042524Z-6c3543: owner's instruction \"make an 1880s frontier blacksmith anvil mounted on an oak stump, forged iron horn and face, hammer and tongs resting on it, realistic scaled iron and weathered wood textures for PDF 15 Historical and Cultural > Frontier Town 1880s\". Owner-uploaded photos; built from the front, right views together.",
+ "app_build": {
+  "id": "20261130T042524Z-6c3543",
+  "name": "Blacksmith Anvil Stump",
+  "kind": "object",
+  "purpose": "Frontier Town 1880s historical and cultural scenery",
+  "instruction": "make an 1880s frontier blacksmith anvil mounted on an oak stump, forged iron horn and face, hammer and tongs resting on it, realistic scaled iron and weathered wood textures for PDF 15 Historical and Cultural > Frontier Town 1880s",
+  "size": {
+   "length_m": 0.75,
+   "basis": "typical 1880s London-pattern anvil about 0.7 to 0.8 m long including horn, on a stump about 0.6 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 3,
+   "right": 0
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 15 Historical and Cultural/Frontier Town 1880s",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T042524Z-6c3543&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T042524Z-6c3543&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T042524Z-6c3543&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T042524Z-6c3543&n=3"
+   }
+  ]
+ }
+}

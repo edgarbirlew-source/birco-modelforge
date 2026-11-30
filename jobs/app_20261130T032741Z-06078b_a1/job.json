@@ -1,0 +1,66 @@
+{
+ "id": "app_20261130T032741Z-06078b_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png",
+  "back": "photo_2.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T032741Z-06078b: owner's instruction \"make a dental delivery and handpiece unit, swing-arm mounted instrument tray holding high-speed and low-speed handpieces, air/water syringe, saliva ejector and suction tubing, photorealistic clinic materials (white enamel, brushed aluminium, silicone tubing) for PDF 19 Architectural Specialty Interiors > Dental Operatory\". Owner-uploaded photos; built from the front, left, back views together.",
+ "app_build": {
+  "id": "20261130T032741Z-06078b",
+  "name": "Dental Delivery Unit",
+  "kind": "object",
+  "purpose": "Architectural specialty interiors, dental operatory",
+  "instruction": "make a dental delivery and handpiece unit, swing-arm mounted instrument tray holding high-speed and low-speed handpieces, air/water syringe, saliva ejector and suction tubing, photorealistic clinic materials (white enamel, brushed aluminium, silicone tubing) for PDF 19 Architectural Specialty Interiors > Dental Operatory",
+  "size": {
+   "length_m": 0.9,
+   "basis": "typical mobile dental delivery cart with swing-arm instrument tray, about 0.9 m across and 1.1 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 0,
+   "back": 2
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": null,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T032741Z-06078b&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T032741Z-06078b&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T032741Z-06078b&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T032741Z-06078b&n=3"
+   }
+  ]
+ }
+}

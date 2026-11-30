@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T034537Z-840d72_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make white oak plank flooring",
+ "name": "White Oak Plank Flooring",
+ "material": {
+  "res": "2k",
+  "tile_m": 0.6,
+  "class": "wood"
+ },
+ "source": "ModelForge material build 20261130T034537Z-840d72: owner's words \"make white oak plank flooring\"; 2k, one tile = 0.6 m, class wood.",
+ "app_build": {
+  "id": "20261130T034537Z-840d72",
+  "name": "White Oak Plank Flooring",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make white oak plank flooring",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 0.6,
+   "class": "wood"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Wood",
+  "photos": []
+ }
+}
