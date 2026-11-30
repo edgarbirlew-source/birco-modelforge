@@ -14,7 +14,7 @@ const AUDIENCE = 'modelforge-issues';
 const ISSUER = 'https://token.actions.githubusercontent.com';
 const ISSUE_ID = /^\d{8}T\d{6}Z-[a-f0-9]{6}$/;
 const MODEL_ID = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,99}$/;
-const SOURCES = new Set(['library', 'workbench', 'generated', 'archive', 'draft', 'page']);
+const SOURCES = new Set(['library', 'workbench', 'generated', 'archive', 'draft', 'page', 'upload']);
 const MAX_BODY = 16 * 1024 * 1024; // up to 6 pictures, each shrunk on the phone before sending
 const MAX_IMAGE = 3 * 1024 * 1024, MAX_IMAGES = 6;
 const IMG = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };

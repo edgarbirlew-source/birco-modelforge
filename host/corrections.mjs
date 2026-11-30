@@ -15,6 +15,8 @@ const DIR = process.env.MF_CORRECTIONS_DIR || '/data/corrections';
 const GEN = process.env.MF_GEN_DIR || '/data/gen';
 const ID = /^[a-z0-9][a-z0-9_-]{0,79}$/i;
 const RUN = /^\d{8}T\d{6}Z-[a-f0-9]{6}$/;
+const UP = /^[0-9TZ-]+_[A-Za-z0-9._-]{1,180}\.glb$/i; // a .glb uploaded on the Uploads screen (stored name)
+const UPLOADS = () => process.env.MF_UPLOAD_DIR || '/data/uploads';
 const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 const DATE_LIMIT = 150;
 const MAX_BYTES = 30000;
@@ -52,6 +54,9 @@ export async function findModel(root, source, id) {
     const run = id.replace(/~parts$/, ''), split = run !== id, job = await jsonFile(join(GEN, run, 'job.json'));
     if (job.id !== run || job.status !== 'succeeded' || (split && job.parts?.file !== 'model_parts.glb')) return null;
     file = join(GEN, run, split ? 'model_parts.glb' : 'model.glb'); title = (job.name || 'Generated model') + (split ? ' (in parts)' : ''); kind = job.kind || '';
+  } else if (source === 'upload' && UP.test(id) && !id.includes('..')) { // private uploads: Rig it, edits and looks work on them too (Edgar 2026-11-30); the uploaded file is never replaced
+    file = join(UPLOADS(), id); title = id.replace(/^[0-9TZ-]+_/, '').replace(/\.glb$/i, '');
+    try { const m = await jsonFile(file + '.meta.json'); if (m.original) title = String(m.original).replace(/\.glb$/i, ''); } catch {}
   } else return null;
   const shipped = await modelSHA(file);
   if (!shipped) return null;

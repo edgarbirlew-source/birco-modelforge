@@ -218,6 +218,9 @@ http.createServer(async (req, res) => {
     if (req.method === 'POST' && req.headers['x-mf'] !== '1') return json(res, 403, { error: 'bad request' }); // custom header blocks cross-site form posts
     if (path === '/api/uploads' && req.method === 'POST') return receiveUpload(req, res);
     if (path === '/api/uploads' && req.method === 'GET') return json(res, 200, await listUploads());
+    if (path === '/api/uploads/file' && req.method === 'GET' && !url.searchParams.has('original') && !url.searchParams.has('download')) { // an accepted edit (Rig it) replaces what the viewer gets, never the uploaded file
+      const v = await versionFileFor(ROOT, 'upload', url.searchParams.get('name') || ''); if (v) return serveFile(req, res, path, v);
+    }
     if (path === '/api/uploads/file' && (req.method === 'GET' || req.method === 'HEAD')) return sendUpload(req, res, url.searchParams.get('name'), url.searchParams.has('download'));
     if (path === '/api/uploads/delete' && req.method === 'POST') { const f = stored(url.searchParams.get('name')); if (!f) return json(res, 404, { error: 'not found' });
       await unlink(f).catch(() => {}); await unlink(f + '.meta.json').catch(() => {}); return json(res, 200, { ok: true }); }
