@@ -1,0 +1,92 @@
+{
+ "job": {
+  "id": "app_20261130T205908Z-4a39f4_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261130T205908Z-4a39f4: owner's instruction \"make a 1770s American colonial cobblestone street section, a rectangular 4 m by 3 m stretch of rounded river-stone cobbles with a shallow center gutter and flat granite curb stones along both edges, realistic wet grey stone and dirt textures for PDF 15 Historical and Cultural > Colonial Market Square 1770s\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261130T205908Z-4a39f4",
+   "name": "Colonial Cobblestone Street",
+   "kind": "scenery",
+   "purpose": "PDF 15 Historical and Cultural > Colonial Market Square 1770s",
+   "instruction": "make a 1770s American colonial cobblestone street section, a rectangular 4 m by 3 m stretch of rounded river-stone cobbles with a shallow center gutter and flat granite curb stones along both edges, realistic wet grey stone and dirt textures for PDF 15 Historical and Cultural > Colonial Market Square 1770s",
+   "size": {
+    "length_m": 4,
+    "basis": "owner specified a 4 m by 3 m rectangular street section, not measured"
+   },
+   "faces": 300000,
+   "views": null,
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 15 Historical and Cultural/Colonial Market Square 1770s",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T205908Z-4a39f4&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T205908Z-4a39f4&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T205908Z-4a39f4&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T205908Z-4a39f4&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":16.4704003596}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":16.4704003596}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":16.4704003596,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "59vj11w1p65px2",
+ "gpu": "NVIDIA RTX 4000 Ada Generation",
+ "usd_per_hour": 0.28,
+ "job_uploaded_s": 37.9,
+ "device": "NVIDIA RTX 4000 Ada Generation",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0",
+ "model_load_s": 46.8,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 116.5,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 385619,
+  "faces": 771234,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 690.3,
+ "texture_from": "the photo",
+ "pod_total_s": 1084.5,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1149.8,
+ "cost_usd_estimate": 0.0894,
+ "finished_utc": "2026-11-30T21:53:19Z"
+}

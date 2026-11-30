@@ -1,0 +1,57 @@
+{
+ "id": "app_20261130T205901Z-5eeec7_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T205901Z-5eeec7: owner's instruction \"make a 1770s American colonial wooden butter churn, tall tapered stave churn bound with iron hoops, wooden lid with a long dasher plunger handle sticking up, realistic worn oak and dark iron textures for PDF 15 Historical and Cultural > Colonial Market Square 1770s\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261130T205901Z-5eeec7",
+  "name": "Colonial Butter Churn",
+  "kind": "object",
+  "purpose": "Colonial Market Square 1770s scene (Historical and Cultural set)",
+  "instruction": "make a 1770s American colonial wooden butter churn, tall tapered stave churn bound with iron hoops, wooden lid with a long dasher plunger handle sticking up, realistic worn oak and dark iron textures for PDF 15 Historical and Cultural > Colonial Market Square 1770s",
+  "size": {
+   "length_m": 0.4,
+   "basis": "typical 18th-century stave dasher churn, about 0.4 m across the base and roughly 0.7 m tall without the handle, about 1.1 m with it, not measured"
+  },
+  "faces": 300000,
+  "views": null,
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 15 Historical and Cultural/Colonial Market Square 1770s",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T205901Z-5eeec7&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T205901Z-5eeec7&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T205901Z-5eeec7&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T205901Z-5eeec7&n=3"
+   }
+  ]
+ }
+}

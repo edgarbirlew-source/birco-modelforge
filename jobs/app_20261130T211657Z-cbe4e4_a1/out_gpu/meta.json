@@ -1,0 +1,101 @@
+{
+ "job": {
+  "id": "app_20261130T211657Z-cbe4e4_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_0.png",
+   "back": "photo_2.png",
+   "right": "photo_3.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261130T211657Z-cbe4e4: owner's instruction \"make a commercial kitchen cooking line, stainless steel six-burner gas range with oven below, flat-top griddle and twin-basket deep fryer side by side on a stainless equipment stand, real-world size about 2.4 m wide, 0.85 m deep and 0.95 m tall, photorealistic commercial kitchen materials\". Owner-uploaded photos; built from the front, back, right views together.",
+  "app_build": {
+   "id": "20261130T211657Z-cbe4e4",
+   "name": "Commercial Cooking Line",
+   "kind": "object",
+   "purpose": null,
+   "instruction": "make a commercial kitchen cooking line, stainless steel six-burner gas range with oven below, flat-top griddle and twin-basket deep fryer side by side on a stainless equipment stand, real-world size about 2.4 m wide, 0.85 m deep and 0.95 m tall, photorealistic commercial kitchen materials",
+   "size": {
+    "length_m": 2.4,
+    "basis": "owner said about 2.4 m wide, 0.85 m deep and 0.95 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "back": 2,
+    "right": 3
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Commercial Kitchen",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T211657Z-cbe4e4&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T211657Z-cbe4e4&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T211657Z-cbe4e4&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T211657Z-cbe4e4&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":16.4704003596}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":16.4704003596}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":16.4704003596,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "aw9xzufg0d14ne",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.5,
+ "job_uploaded_s": 44.0,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 60.2,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 122.9,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 965308,
+  "faces": 1931172,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 212.8,
+ "texture_from": "front view",
+ "pod_total_s": 783.3,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 845.4,
+ "cost_usd_estimate": 0.1174,
+ "finished_utc": "2026-11-30T21:48:15Z"
+}
