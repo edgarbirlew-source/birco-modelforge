@@ -1,0 +1,62 @@
+{
+ "id": "app_20261130T031916Z-3c3491_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "back": "photo_3.png",
+  "right": "photo_0.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T031916Z-3c3491: owner's instruction \"There's a piece left over on the base around the tail that is floating out it looks like an arc of some sort and all of the hair including the horses tail and mane need to be flowing and realistic.\". Owner-uploaded photos; built from the front, back, right views together.",
+ "app_build": {
+  "id": "20261130T031916Z-3c3491",
+  "name": "Fantasy Unicorn (rebuilt)",
+  "kind": "creature",
+  "purpose": "fantasy and prehistoric library",
+  "instruction": "There's a piece left over on the base around the tail that is floating out it looks like an arc of some sort and all of the hair including the horses tail and mane need to be flowing and realistic.",
+  "size": {
+   "length_m": 2.5,
+   "basis": "realistic horse body, owner said about 1.6 m at the shoulder, giving roughly 2.5 m nose to tail, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "back": 3,
+   "right": 0
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T031916Z-3c3491&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T031916Z-3c3491&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T031916Z-3c3491&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T031916Z-3c3491&n=3"
+   }
+  ]
+ }
+}

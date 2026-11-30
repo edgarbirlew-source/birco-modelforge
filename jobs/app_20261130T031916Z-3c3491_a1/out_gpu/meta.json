@@ -1,0 +1,95 @@
+{
+ "job": {
+  "id": "app_20261130T031916Z-3c3491_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_1.png",
+   "back": "photo_3.png",
+   "right": "photo_0.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261130T031916Z-3c3491: owner's instruction \"There's a piece left over on the base around the tail that is floating out it looks like an arc of some sort and all of the hair including the horses tail and mane need to be flowing and realistic.\". Owner-uploaded photos; built from the front, back, right views together.",
+  "app_build": {
+   "id": "20261130T031916Z-3c3491",
+   "name": "Fantasy Unicorn (rebuilt)",
+   "kind": "creature",
+   "purpose": "fantasy and prehistoric library",
+   "instruction": "There's a piece left over on the base around the tail that is floating out it looks like an arc of some sort and all of the hair including the horses tail and mane need to be flowing and realistic.",
+   "size": {
+    "length_m": 2.5,
+    "basis": "realistic horse body, owner said about 1.6 m at the shoulder, giving roughly 2.5 m nose to tail, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 1,
+    "back": 3,
+    "right": 0
+   },
+   "attempt": 1,
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T031916Z-3c3491&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T031916Z-3c3491&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T031916Z-3c3491&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T031916Z-3c3491&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":23.7906994457}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":23.7906994457}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":23.7906994457,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "4phqj9hb01wp02",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 16.8,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 189.7,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 127.1,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 495854,
+  "faces": 991820,
+  "watertight": true,
+  "components": 2
+ },
+ "reduced_faces": 300000,
+ "texture_s": 931.7,
+ "texture_from": "front view",
+ "pod_total_s": 1782.6,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1819.1,
+ "cost_usd_estimate": 0.1112,
+ "finished_utc": "2026-11-30T03:57:46Z"
+}

@@ -1,0 +1,60 @@
+{
+ "id": "app_20261130T031216Z-063be7_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_0.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T031216Z-063be7: owner's instruction \"make an 1870s prairie schooner covered wagon, hardwood wagon bed, white canvas bonnet over bows, iron-rimmed spoked wheels, realistic weathered wood and canvas textures for PDF 15 Historical and Cultural > Frontier Town 1880s\". Owner-uploaded photos; built from the front, left views together.",
+ "app_build": {
+  "id": "20261130T031216Z-063be7",
+  "name": "Prairie Schooner Wagon",
+  "kind": "vehicle",
+  "purpose": "Frontier Town 1880s scene (Historical and Cultural)",
+  "instruction": "make an 1870s prairie schooner covered wagon, hardwood wagon bed, white canvas bonnet over bows, iron-rimmed spoked wheels, realistic weathered wood and canvas textures for PDF 15 Historical and Cultural > Frontier Town 1880s",
+  "size": {
+   "length_m": 3.7,
+   "basis": "typical 1870s prairie schooner wagon bed about 3 to 3.7 m long, excluding tongue, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 0
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T031216Z-063be7&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T031216Z-063be7&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T031216Z-063be7&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T031216Z-063be7&n=3"
+   }
+  ]
+ }
+}

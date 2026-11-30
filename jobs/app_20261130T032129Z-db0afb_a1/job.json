@@ -1,0 +1,62 @@
+{
+ "id": "app_20261130T032129Z-db0afb_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "back": "photo_3.png",
+  "right": "photo_0.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T032129Z-db0afb: owner's instruction \"make a dental operator stool and dental assistant stool, height-adjustable, five-caster bases, the assistant stool has a foot ring and torso support arm, photorealistic clinic upholstery and chrome for PDF 19 Architectural Specialty Interiors > Dental Operatory\". Owner-uploaded photos; built from the front, back, right views together.",
+ "app_build": {
+  "id": "20261130T032129Z-db0afb",
+  "name": "Dental Operator Stools",
+  "kind": "object",
+  "purpose": "Architectural specialty interiors, dental operatory scene (PDF 19)",
+  "instruction": "make a dental operator stool and dental assistant stool, height-adjustable, five-caster bases, the assistant stool has a foot ring and torso support arm, photorealistic clinic upholstery and chrome for PDF 19 Architectural Specialty Interiors > Dental Operatory",
+  "size": {
+   "length_m": 0.65,
+   "basis": "typical dental stool five-caster base about 0.65 m across; pair shown side by side, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "back": 3,
+   "right": 0
+  },
+  "attempt": 1,
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T032129Z-db0afb&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T032129Z-db0afb&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T032129Z-db0afb&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T032129Z-db0afb&n=3"
+   }
+  ]
+ }
+}
