@@ -7,6 +7,10 @@
    POST /api/say            {text, voice?, speed?, pitch?, model?}  -> audio/mpeg (cached: a line said before is free)
    POST /api/voice/assign   {model, voice, speed, pitch}             the character's voice, saved per model
    POST /api/voice/clone    {name, consent:true, audio_b64, mime, engine:'mf'|'el'}   new voice from a 6-30 s sample
+                            or {name, consent:true, extractId, start, end, denoise, engine}   from a video/audio file's talking
+   POST /api/voice/extract  raw video or audio file (mp4, mov, webm, m4a…, up to 200 MB)   -> {extractId, seconds, span}
+                            (Edgar 2026-11-30: "Will it extract voice from a video to clone it?")
+   GET  /api/voice/extract/audio?id=   the extracted sound track, to listen and pick the stretch
    POST /api/voice/design   {description}                            3 ElevenLabs previews from words
    POST /api/voice/design/save {generatedId, name, description}      keep one preview as a voice
    POST /api/voice/remove   {voice}                                  remove a voice made here
@@ -29,10 +33,12 @@ export const LIMITS = {
   elLinesPerHour: N('MF_VOICE_EL_PER_HOUR', 40),      // new (uncached) ElevenLabs lines per hour, so a stuck button cannot spend the month's credits
   elCharsPerDay: N('MF_VOICE_EL_DAY_CHARS', 20000),   // 10,000 credits a day on Flash v2.5
   mfLinesPerHour: N('MF_VOICE_MF_PER_HOUR', 120),     // our engine: CPU time only
-  clonesPerDay: N('MF_VOICE_CLONES_PER_DAY', 10), designsPerDay: N('MF_VOICE_DESIGNS_PER_DAY', 15), maxVoices: N('MF_VOICE_MAX', 40),
+  clonesPerDay: N('MF_VOICE_CLONES_PER_DAY', 10), extractsPerDay: N('MF_VOICE_EXTRACTS_PER_DAY', 30), designsPerDay: N('MF_VOICE_DESIGNS_PER_DAY', 15), maxVoices: N('MF_VOICE_MAX', 40),
   sampleMinBytes: 20 * 1024, sampleMaxBytes: 6 * 1024 * 1024, sampleMinSeconds: 6, sampleMaxSeconds: 30,
 };
 export const cleanText = t => String(t ?? '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim();
+export const MAX_MEDIA = 200 * 1024 * 1024;
+const EXTRACT_RE = /^x_[0-9a-f]{12}$/, xdir = () => join(VDIR, 'extract');
 const MODEL_RE = /^[\w:.\-\/]{1,160}$/, VOICE_RE = /^(liam|will|chris|ours|v_[0-9a-f]{10})$/;
 
 async function body(req, max = 16384) { let n = 0; const c = []; for await (const x of req) { n += x.length; if (n > max) throw new RangeError('too large'); c.push(x); } return JSON.parse(Buffer.concat(c).toString('utf8')); }
@@ -53,10 +59,15 @@ async function usageRows() {
 async function logUse(row) { const r = { at: Date.now(), ...row }; (await usageRows()).push(r); try { await mkdir(VDIR, { recursive: true, mode: 0o700 }); await appendFile(ufile(), JSON.stringify(r) + '\n'); } catch (e) { console.error('voice usage write:', e.code); } }
 const since = async (ms, pred) => (await usageRows()).filter(r => r.at > Date.now() - ms && pred(r));
 export async function usageSummary() {
-  const sum = rows => { const o = { lines: 0, cached: 0, elChars: 0, elCredits: 0, mfLines: 0, mfSeconds: 0, mfUsd: 0, clones: 0, designs: 0 }; for (const r of rows) { if (r.kind === 'line') { o.lines++; if (r.engine === 'el') { o.elChars += r.chars || 0; o.elCredits += r.credits || 0; } else { o.mfLines++; o.mfSeconds += r.genSeconds || 0; o.mfUsd += r.estUsd || 0; } } else if (r.kind === 'clone') o.clones++; else if (r.kind === 'design') o.designs++; } o.mfSeconds = +o.mfSeconds.toFixed(1); o.mfUsd = +o.mfUsd.toFixed(4); return o; };
+  const sum = rows => { const o = { lines: 0, cached: 0, elChars: 0, elCredits: 0, mfLines: 0, mfSeconds: 0, mfUsd: 0, clones: 0, designs: 0, extracts: 0 }; for (const r of rows) { if (r.kind === 'line') { o.lines++; if (r.engine === 'el') { o.elChars += r.chars || 0; o.elCredits += r.credits || 0; } else { o.mfLines++; o.mfSeconds += r.genSeconds || 0; o.mfUsd += r.estUsd || 0; } } else if (r.kind === 'clone') o.clones++; else if (r.kind === 'design') o.designs++; else if (r.kind === 'extract') o.extracts++; } o.mfSeconds = +o.mfSeconds.toFixed(1); o.mfUsd = +o.mfUsd.toFixed(4); return o; };
   return { today: sum(await since(86400e3, () => true)), last30Days: sum(await since(30 * 86400e3, () => true)) };
 }
 
+async function cleanExtracts() {   // uploaded sound tracks are kept for a day, only so the stretch can be picked
+  const { readdir } = await import('node:fs/promises'); const cut = Date.now() - 86400e3;
+  for (const f of await readdir(xdir()).catch(() => [])) { if (!f.endsWith('.json')) continue;
+    const m = await readJSON(join(xdir(), f), {}); if ((m.at || 0) < cut) { const id = f.slice(0, -5); await unlink(join(xdir(), id + '.json')).catch(() => { }); await unlink(join(xdir(), id + '.mp3')).catch(() => { }); } }
+}
 async function allVoices() { return [...Object.values(BUILTIN), ...(await loadVoices()).map(v => ({ ...v, custom: true }))]; }
 const pub = v => ({ key: v.key, label: v.label, engine: v.engine, kind: v.kind, custom: !!v.custom, hasSample: !!v.sample, created: v.created || null });
 const defaultVoice = () => PROVIDERS.el.ready() || !PROVIDERS.mf.ready() ? DEFAULT_VOICE : 'ours';
@@ -76,12 +87,34 @@ export async function handleSay(req, res, url, { json, send, fetchImpl = fetch }
       const out = { ready: PROVIDERS.el.ready() || PROVIDERS.mf.ready(), voice: cv.label, current: { voice: cur.voice, speed: cur.speed ?? 1, pitch: cur.pitch ?? 0, saved: !!a },
         voices: voices.filter(v => PROVIDERS[v.engine].ready() || v.custom).map(pub), maxChars: MAX_CHARS, model: EL_MODEL, consent: CONSENT,
         engines: Object.fromEntries(Object.values(PROVIDERS).map(x => [x.id, { label: x.label, ready: x.ready(), speed: x.speed, pitch: x.pitch }])),
-        limits: { elLinesPerHour: LIMITS.elLinesPerHour, elCharsPerDay: LIMITS.elCharsPerDay, mfLinesPerHour: LIMITS.mfLinesPerHour, clonesPerDay: LIMITS.clonesPerDay, designsPerDay: LIMITS.designsPerDay, sampleSeconds: [LIMITS.sampleMinSeconds, LIMITS.sampleMaxSeconds], sampleMaxBytes: LIMITS.sampleMaxBytes } };
+        limits: { elLinesPerHour: LIMITS.elLinesPerHour, elCharsPerDay: LIMITS.elCharsPerDay, mfLinesPerHour: LIMITS.mfLinesPerHour, clonesPerDay: LIMITS.clonesPerDay, designsPerDay: LIMITS.designsPerDay, sampleSeconds: [LIMITS.sampleMinSeconds, LIMITS.sampleMaxSeconds], sampleMaxBytes: LIMITS.sampleMaxBytes, mediaMaxBytes: MAX_MEDIA, extractsPerDay: LIMITS.extractsPerDay } };
       if (url.searchParams.get('plan') === '1' && PROVIDERS.el.ready()) out.elPlan = await PROVIDERS.el.info(opts).catch(() => ({ known: false }));
       if (url.searchParams.get('usage') === '1') out.usage = await usageSummary();
       return json(res, 200, out);
     }
     if (p === '/api/voice/usage') return json(res, 200, await usageSummary());
+    if (p === '/api/voice/extract/audio') {
+      const id = url.searchParams.get('id') || ''; if (!EXTRACT_RE.test(id)) return json(res, 400, { error: 'Bad id.' });
+      try { const a = await readFile(join(xdir(), id + '.mp3')); return send(res, 200, a, { 'Content-Type': 'audio/mpeg', 'Content-Length': a.length, 'Cache-Control': 'private, max-age=3600' }); }
+      catch (e) { return json(res, 404, { error: 'That file has expired. Upload it again.' }); }
+    }
+    if (p === '/api/voice/extract') {
+      if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed.' });
+      if (!PROVIDERS.mf.ready()) return json(res, 503, { error: 'Taking a voice out of a video needs our voice engine, which is not switched on yet.' });
+      const type = String(req.headers['content-type'] || '').toLowerCase().split(';')[0], length = +req.headers['content-length'] || 0;
+      if (!/^(video|audio)\/[\w.+-]+$/.test(type) && type !== 'application/octet-stream') return json(res, 415, { error: 'That is not a video or audio file.' });
+      if (!length) return json(res, 411, { error: 'The upload needs its size. Try again.' });
+      if (length > MAX_MEDIA) return json(res, 413, { error: 'That file is too big (200 MB at most). Trim the video first.' });
+      if ((await since(86400e3, r => r.kind === 'extract')).length >= LIMITS.extractsPerDay) return json(res, 429, { error: `That is ${LIMITS.extractsPerDay} uploads today. Try again tomorrow.` });
+      let seen = 0; const body = (async function* () { for await (const c of req) { seen += c.length; if (seen > MAX_MEDIA) throw new RangeError('too large'); yield c; } })();
+      const x = await PROVIDERS.mf.extract({ body, length, type }, opts);
+      const id = 'x_' + randomUUID().replace(/-/g, '').slice(0, 12);
+      await mkdir(xdir(), { recursive: true, mode: 0o700 }); await writeFile(join(xdir(), id + '.mp3'), Buffer.from(x.audio_b64 || '', 'base64'));
+      await writeFile(join(xdir(), id + '.json'), JSON.stringify({ seconds: x.seconds, span: x.span, at: Date.now(), bytes: length, type }));
+      await logUse({ kind: 'extract', engine: 'mf', bytes: length, seconds: x.seconds });
+      cleanExtracts().catch(() => { });
+      return json(res, 200, { extractId: id, seconds: x.seconds, span: x.span, audio: '/api/voice/extract/audio?id=' + id, limits: [LIMITS.sampleMinSeconds, LIMITS.sampleMaxSeconds] });
+    }
     if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed.' });
     if (!/^application\/json/i.test(String(req.headers['content-type'] || ''))) return json(res, 415, { error: 'Use JSON.' });
     let b; try { b = await body(req, p === '/api/voice/clone' ? 9 * 1024 * 1024 : 16384); } catch (e) { return json(res, e instanceof RangeError ? 413 : 400, { error: p === '/api/voice/clone' ? 'That recording is too big (6 MB at most).' : 'That line is too long or damaged.' }); }
@@ -125,8 +158,18 @@ export async function handleSay(req, res, url, { json, send, fetchImpl = fetch }
       const name = cleanText(b.name).slice(0, 40); if (!name) return json(res, 400, { error: 'Give the voice a name.' });
       const eng = b.engine === 'el' ? 'el' : 'mf', P = PROVIDERS[eng];
       if (!P.ready()) return json(res, 503, { error: eng === 'el' ? 'ElevenLabs is not switched on for this server.' : 'Our voice engine is not switched on yet (MF_VOICE_ENGINE_URL is not set on the server).' });
-      const mime = String(b.mime || '').toLowerCase().split(';')[0]; if (!/^audio\/[\w.+-]+$/.test(mime) && mime !== 'video/webm') return json(res, 400, { error: 'That file is not audio.' });
-      let audio; try { audio = Buffer.from(String(b.audio_b64 || ''), 'base64'); } catch (e) { audio = Buffer.alloc(0); }
+      let mime = String(b.mime || '').toLowerCase().split(';')[0], audio;
+      if (b.extractId) {   // a stretch of a video's (or long recording's) sound, cut and optionally cleaned by our engine
+        if (!EXTRACT_RE.test(b.extractId)) return json(res, 400, { error: 'Bad upload id.' });
+        if (!PROVIDERS.mf.ready()) return json(res, 503, { error: 'Our voice engine is not switched on yet.' });
+        let full; try { full = await readFile(join(xdir(), b.extractId + '.mp3')); } catch (e) { return json(res, 404, { error: 'That upload has expired. Upload the file again.' }); }
+        const start = clamp(b.start, 0, 36000, 0), end = clamp(b.end, 0, 36000, 0), len = end - start;
+        if (len < LIMITS.sampleMinSeconds - 0.05 || len > LIMITS.sampleMaxSeconds + 0.05) return json(res, 400, { error: `Pick ${LIMITS.sampleMinSeconds} to ${LIMITS.sampleMaxSeconds} seconds of talking.` });
+        audio = await PROVIDERS.mf.cut({ audio: full, start, end, denoise: !!b.denoise }, opts); mime = 'audio/mpeg';
+      } else {
+        if (!/^audio\/[\w.+-]+$/.test(mime) && mime !== 'video/webm') return json(res, 400, { error: 'That file is not audio.' });
+        try { audio = Buffer.from(String(b.audio_b64 || ''), 'base64'); } catch (e) { audio = Buffer.alloc(0); }
+      }
       if (audio.length < LIMITS.sampleMinBytes) return json(res, 400, { error: `That recording is too short. Record ${LIMITS.sampleMinSeconds} to ${LIMITS.sampleMaxSeconds} seconds of clear talking.` });
       if (audio.length > LIMITS.sampleMaxBytes) return json(res, 413, { error: 'That recording is too big (6 MB at most).' });
       if ((await since(86400e3, r => r.kind === 'clone')).length >= LIMITS.clonesPerDay) return json(res, 429, { error: `That is ${LIMITS.clonesPerDay} new voices today. Try again tomorrow.` });
@@ -136,7 +179,7 @@ export async function handleSay(req, res, url, { json, send, fetchImpl = fetch }
       const key = 'v_' + randomUUID().replace(/-/g, '').slice(0, 10), sample = 'samples/' + key + extFor(mime);
       let providerId = null; if (eng === 'el') providerId = (await P.clone({ name, audio, mime }, opts)).providerId;
       await mkdir(join(VDIR, 'samples'), { recursive: true, mode: 0o700 }); await writeFile(join(VDIR, sample), audio);
-      const v = { key, label: name, engine: eng, kind: 'clone', providerId, sample, sampleSha: createHash('sha256').update(audio).digest('hex'), sampleSeconds: seconds, created: new Date().toISOString(), consent: { statement: CONSENT, at: new Date().toISOString() } };
+      const v = { key, label: name, engine: eng, kind: 'clone', providerId, sample, ...(b.extractId ? { from: 'file', span: [b.start, b.end], denoise: !!b.denoise } : {}), sampleSha: createHash('sha256').update(audio).digest('hex'), sampleSeconds: seconds, created: new Date().toISOString(), consent: { statement: CONSENT, at: new Date().toISOString() } };
       await locked(async () => { const V = await loadVoices(); V.push(v); await writeJSON(vfile(), { voices: V }); });
       await logUse({ kind: 'clone', engine: eng, voice: key, bytes: audio.length, seconds });
       return json(res, 201, { ok: true, voice: pub({ ...v, custom: true }), seconds });

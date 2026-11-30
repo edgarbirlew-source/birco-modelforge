@@ -81,3 +81,28 @@ test('ElevenLabs clone and design go through our server; the daily clone cap hol
   r = await P('/api/voice/clone', { name: 'nope', consent: true, audio_b64: SAMPLE, mime: 'audio/mpeg', engine: 'el' }, async u => u.endsWith('/check') ? new Response('{"ok":true,"seconds":9}') : new Response(JSON.stringify({ detail: { status: 'can_not_use_instant_voice_cloning' } }), { status: 401 }));
   assert.ok([402, 429].includes(r.code));
 });
+
+test('voice from a video: upload goes to our engine, the clearest part is picked, a stretch is cut and cloned (Edgar 2026-11-30)', async () => {
+  process.env.MF_VOICE_ENGINE_URL = 'http://engine.internal:8080'; process.env.MF_VOICE_ENGINE_KEY = 'eng-test-key'; LIMITS.clonesPerDay = 99;
+  const raw = (path, bytes, type, len) => { const url = new URL('http://x' + path); let code = 0, out = null, headers = {};
+    const req = (async function* () { yield bytes; })(); req.method = 'POST'; req.headers = { 'content-type': type, 'content-length': String(len ?? bytes.length) };
+    return handleSay(req, {}, url, { json: (r, c, o) => { code = c; out = o; }, send: (r, c, b, h) => { code = c; out = b; headers = h; }, fetchImpl: fake }).then(() => ({ code, out, headers })); };
+  const seen = []; let streamed = 0;
+  const fake = async (u, o = {}) => { seen.push(u);
+    if (u.endsWith('/healthz')) return new Response('{"ok":true}');
+    if (u.endsWith('/extract')) { for await (const c of o.body) streamed += c.length; return new Response(JSON.stringify({ seconds: 28.8, span: [7.5, 24.3], audio_b64: Buffer.alloc(300000, 1).toString('base64') })); }
+    if (u.endsWith('/cut')) { const b = JSON.parse(o.body); assert.equal(b.start, 7.5); assert.equal(b.end, 24.3); assert.equal(b.denoise, true); return new Response(Buffer.alloc(80000, 2)); }
+    if (u.endsWith('/check')) return new Response(JSON.stringify({ ok: true, seconds: 16.8 }));
+    return mp3(); };
+  let r = await raw('/api/voice/extract', Buffer.from('<html>'), 'text/html'); assert.equal(r.code, 415);
+  r = await raw('/api/voice/extract', Buffer.from('x'), 'video/mp4', 300 * 1024 * 1024); assert.equal(r.code, 413);
+  r = await raw('/api/voice/extract', Buffer.alloc(5000, 9), 'video/quicktime'); assert.equal(r.code, 200); assert.equal(streamed, 5000); assert.deepEqual(r.out.span, [7.5, 24.3]); assert.match(r.out.extractId, /^x_[0-9a-f]{12}$/);
+  const id = r.out.extractId;
+  let a = await call('GET', '/api/voice/extract/audio?id=' + id); assert.equal(a.code, 200); assert.equal(a.headers['Content-Type'], 'audio/mpeg');
+  a = await call('GET', '/api/voice/extract/audio?id=../../etc'); assert.equal(a.code, 400);
+  r = await P('/api/voice/clone', { name: 'From video', extractId: id, start: 7.5, end: 24.3, denoise: true }, fake); assert.equal(r.code, 400, 'consent box still required');
+  r = await P('/api/voice/clone', { name: 'From video', consent: true, extractId: id, start: 1, end: 3 }, fake); assert.equal(r.code, 400, '6-30 s only');
+  r = await P('/api/voice/clone', { name: 'From video', consent: true, extractId: id, start: 7.5, end: 24.3, denoise: true }, fake); assert.equal(r.code, 201); assert.equal(r.out.seconds, 16.8);
+  r = await P('/api/voice/clone', { name: 'Gone', consent: true, extractId: 'x_000000000000', start: 0, end: 10 }, fake); assert.equal(r.code, 404);
+  r = await G('/api/voice/usage'); assert.ok(r.out.today.extracts >= 1);
+});
