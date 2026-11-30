@@ -219,7 +219,7 @@ if AO_W > 0:
     for _ in range(3): ao = Lp2 @ ao
     w = np.clip(EARM, 0, 1) * AO_W; base = np.percentile(ao[ids], 90)
     f_ = 1 - w * np.clip((base - ao) / max(base, 1e-6), 0, 1) * 1.6
-    Cn = Cn * np.clip(f_, 0.35, 1)[:, None]
+    Cn = Cn * np.clip(f_, ANN.get('ao_floor', 0.35), 1)[:, None]
     print('AO baked on', len(ids), 'ear verts; min factor', round(float(f_.min()), 2))
 np.savez(sys.argv[1], V=Vn, F=F, col=Cn, eyeV=G['eyeV'], eyeF=G['eyeF'], n_base=NB, ear=EARM, V_refined_base=V, info=json.dumps(info))
 # face lock: every baseline vertex outside the ear zones must be bit-identical

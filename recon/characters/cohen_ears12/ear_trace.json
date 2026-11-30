@@ -430,5 +430,6 @@
   "tragus_h_m": 0.0036
  },
  "ao_w": 0.55,
- "ao_dist_m": 0.02
+ "ao_dist_m": 0.02,
+ "ao_floor": 0.62
 }
