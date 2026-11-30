@@ -1,0 +1,59 @@
+{
+ "job": {
+  "id": "app_20261130T091142Z-29137b_a1",
+  "model": "material_sdxl",
+  "images": [],
+  "device": "gpu",
+  "gpu_attempt": 1,
+  "max_pod_s": 1800,
+  "seed": 1234,
+  "prompt": "make brown bear fur",
+  "name": "Brown Bear Fur",
+  "material": {
+   "res": "2k",
+   "tile_m": 0.3,
+   "class": "generic"
+  },
+  "source": "ModelForge material build 20261130T091142Z-29137b: owner's words \"make brown bear fur\"; 2k, one tile = 0.3 m, class generic.",
+  "app_build": {
+   "id": "20261130T091142Z-29137b",
+   "name": "Brown Bear Fur",
+   "kind": "material",
+   "purpose": null,
+   "instruction": "make brown bear fur",
+   "faces": null,
+   "views": null,
+   "attempt": 1,
+   "type": "material",
+   "material": {
+    "res": "2k",
+    "tile_m": 0.3,
+    "class": "generic"
+   },
+   "rig": null,
+   "folder": "PDF 17 Universal Materials and Textures/Animal",
+   "photos": []
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":21.2714305345}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":21.2714305345}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":21.2714305345,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "teyzv0xioqbu6z",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.22,
+ "job_uploaded_s": 31.2,
+ "device": "NVIDIA GeForce RTX 3090",
+ "model": "stabilityai/stable-diffusion-xl-base-1.0",
+ "licence": "CreativeML Open RAIL++-M",
+ "prompt": "seamless tileable texture of make brown bear fur, generic, flat orthographic top-down photograph, evenly lit diffuse light, no shadows, physically based albedo, real-world scale about 0.3 m across, highly detailed, sharp",
+ "negative": "perspective, vanishing point, shadow, cast shadow, vignette, lighting gradient, highlight, glare, reflection of a room, object, furniture, person, text, watermark, logo, border, frame, seam, blurry, lowres",
+ "seamless": "circular padding (UNet + VAE)",
+ "px": 1024,
+ "gen_s": 333.7,
+ "pod_total_s": 361.7,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 399.1,
+ "cost_usd_estimate": 0.0244,
+ "finished_utc": "2026-11-30T09:26:14Z"
+}

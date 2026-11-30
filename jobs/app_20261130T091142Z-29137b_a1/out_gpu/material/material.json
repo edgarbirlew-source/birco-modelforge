@@ -1,0 +1,146 @@
+{
+ "name": "Brown Bear Fur",
+ "class": "generic",
+ "tile_m": 0.3,
+ "resolution": "2k",
+ "source_px": 1024,
+ "normal_convention": "OpenGL (+Y)",
+ "color_space": {
+  "basecolor": "sRGB",
+  "other": "linear"
+ },
+ "flags": {
+  "opacity": false,
+  "transmission": false,
+  "emissive": false,
+  "subsurface": false
+ },
+ "maps": {
+  "mat_basecolor_1k.png": {
+   "map": "basecolor",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "8be14358484ac968b42ca5d964ef06796368a77185809c80e8381f148488ed1e",
+   "bytes": 1924521
+  },
+  "mat_normal_1k.png": {
+   "map": "normal",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "0fd68787be81c11fed7d28d58330540ff3768906d4073eab1417127b795292ff",
+   "bytes": 1789947
+  },
+  "mat_roughness_1k.png": {
+   "map": "roughness",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "70e8df821637888a46c858a0a64352f240f685fd8727aafd20c63acf39edb300",
+   "bytes": 512573
+  },
+  "mat_metallic_1k.png": {
+   "map": "metallic",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+   "bytes": 1097
+  },
+  "mat_ao_1k.png": {
+   "map": "ao",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "30592cf24be272a7a10bd3135079dd14d7ebcf82da955fffa2dde91a061ea4de",
+   "bytes": 411561
+  },
+  "mat_height_1k.png": {
+   "map": "height",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "5f94d78b12737dbfcc283badf92baa9b2bbff37dabe21f468d27a0887fcb489c",
+   "bytes": 1831217
+  },
+  "mat_basecolor_2k.png": {
+   "map": "basecolor",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "7fde0b068f9552888d97ee83cc463dd32894ee666b918862a695724af9c04f77",
+   "bytes": 5475078
+  },
+  "mat_normal_2k.png": {
+   "map": "normal",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "afb79193fe43517616b48ccaa7740609d3638d3bb03a80a757e2bb845b4e1d58",
+   "bytes": 5280319
+  },
+  "mat_roughness_2k.png": {
+   "map": "roughness",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "5835ad449d7d37949397f05ae22e136ce0105b21b26f2beea7588b6c8d624979",
+   "bytes": 1497339
+  },
+  "mat_metallic_2k.png": {
+   "map": "metallic",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e7e746011b4aa5eb384e36b062d5d0689172afe30d3a2e0a40cd35696ea12d0b",
+   "bytes": 4145
+  },
+  "mat_ao_2k.png": {
+   "map": "ao",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "05fecf283e308f9c7a598d7c9402dcc119c4c6dff6d4cfcfbedb7f20ee5677f5",
+   "bytes": 1773187
+  },
+  "mat_height_2k.png": {
+   "map": "height",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "c06d3a7ba7d8b3a9e31d1db4cbd00be17f92718d933b058ccf0e3746998ab692",
+   "bytes": 6861868
+  }
+ },
+ "height_range_m": 0.003,
+ "preview": "preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = 0.300 m)",
+ "derived_by": "engine/materials/derive_pbr.py (deterministic)",
+ "checks": [
+  {
+   "name": "Base colour tiles without a seam",
+   "pass": true,
+   "detail": "seam step 1.07x a normal pixel step (was 1.07x before)"
+  },
+  {
+   "name": "Normal map tiles without a seam",
+   "pass": true,
+   "detail": "1.03x"
+  },
+  {
+   "name": "Maps for every tier up to 2k",
+   "pass": true,
+   "detail": "1k, 2k"
+  },
+  {
+   "name": "Native resolution",
+   "pass": null,
+   "detail": "base colour generated at 1024 px; larger tiers are upsampled, not new detail"
+  },
+  {
+   "name": "Physical values",
+   "pass": null,
+   "detail": "roughness and metallic are generic class defaults shaped by the image, not measured"
+  }
+ ]
+}

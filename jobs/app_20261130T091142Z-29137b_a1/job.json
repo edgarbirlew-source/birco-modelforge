@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T091142Z-29137b_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make brown bear fur",
+ "name": "Brown Bear Fur",
+ "material": {
+  "res": "2k",
+  "tile_m": 0.3,
+  "class": "generic"
+ },
+ "source": "ModelForge material build 20261130T091142Z-29137b: owner's words \"make brown bear fur\"; 2k, one tile = 0.3 m, class generic.",
+ "app_build": {
+  "id": "20261130T091142Z-29137b",
+  "name": "Brown Bear Fur",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make brown bear fur",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 0.3,
+   "class": "generic"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Animal",
+  "photos": []
+ }
+}
