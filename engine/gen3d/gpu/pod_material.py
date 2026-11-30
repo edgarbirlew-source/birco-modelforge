@@ -24,8 +24,23 @@ def prompt_for(job):
             % (words, m.get('class', 'material'), m.get('tile_m', 1)))
 
 
+def cuda_check(log):
+    """Fail in seconds on a machine whose GPU will not start, before the 7 GB model download (2026-11-30: a community
+    RTX 3090 downloaded SDXL for 170 s, then torch failed with 'CUDA unknown error'). runpod_run.py retries such a job
+    once on another machine."""
+    import torch
+    try:
+        torch.cuda.init()
+        torch.zeros(1, device='cuda').add_(1)
+        log('CUDA ok: %s, torch %s' % (torch.cuda.get_device_name(0), torch.__version__))
+    except Exception as e:
+        raise RuntimeError('BAD_GPU_MACHINE: CUDA did not start on this pod: %s' % str(e)[:300])
+
+
 def run(job, jd, OUT, status, log, sh, meta):
     t0 = time.time()
+    status('checking the GPU')
+    cuda_check(log)
     status('installing diffusers')
     sh('pip install -q "diffusers==0.31.0" "transformers==4.48.3" "accelerate==1.2.1" "huggingface-hub==0.27.1" safetensors')
     import torch
