@@ -1,0 +1,99 @@
+{
+ "job": {
+  "id": "app_20261130T102535Z-63a547_a1",
+  "model": "hunyuan3d_2mv",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "views": {
+   "front": "photo_0.png",
+   "back": "photo_2.png"
+  },
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261130T102535Z-63a547: owner's instruction \"make a restaurant double booth seating unit, two facing upholstered bench seats with tall tufted backs in oxblood vinyl and walnut frames around a rectangular laminate dining table on a cast-iron pedestal base, real-world size about 1.8 m long and 1.1 m tall, photorealistic restaurant materials\". Owner-uploaded photos; built from the front, back views together.",
+  "app_build": {
+   "id": "20261130T102535Z-63a547",
+   "name": "Restaurant Double Booth",
+   "kind": "object",
+   "purpose": "restaurant seating prop, photorealistic restaurant materials",
+   "instruction": "make a restaurant double booth seating unit, two facing upholstered bench seats with tall tufted backs in oxblood vinyl and walnut frames around a rectangular laminate dining table on a cast-iron pedestal base, real-world size about 1.8 m long and 1.1 m tall, photorealistic restaurant materials",
+   "size": {
+    "length_m": 1.8,
+    "basis": "owner said about 1.8 m long and 1.1 m tall, not measured"
+   },
+   "faces": 300000,
+   "views": {
+    "front": 0,
+    "back": 2
+   },
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Restaurant",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T102535Z-63a547&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T102535Z-63a547&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T102535Z-63a547&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T102535Z-63a547&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":20.7587298901}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":20.7587298901}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":20.7587298901,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "p5xw4k7kx0psye",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "usd_per_hour": 0.5,
+ "job_uploaded_s": 35.4,
+ "device": "NVIDIA GeForce RTX 3090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv",
+ "model_load_s": 59.8,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 121.7,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 1033250,
+  "faces": 2066488,
+  "watertight": true,
+  "components": 3
+ },
+ "reduced_faces": 300000,
+ "texture_s": 253.4,
+ "texture_from": "front view",
+ "pod_total_s": 746.8,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 813.9,
+ "cost_usd_estimate": 0.113,
+ "finished_utc": "2026-11-30T10:57:11Z"
+}

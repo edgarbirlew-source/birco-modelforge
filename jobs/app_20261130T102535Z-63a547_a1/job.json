@@ -1,0 +1,64 @@
+{
+ "id": "app_20261130T102535Z-63a547_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "back": "photo_2.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T102535Z-63a547: owner's instruction \"make a restaurant double booth seating unit, two facing upholstered bench seats with tall tufted backs in oxblood vinyl and walnut frames around a rectangular laminate dining table on a cast-iron pedestal base, real-world size about 1.8 m long and 1.1 m tall, photorealistic restaurant materials\". Owner-uploaded photos; built from the front, back views together.",
+ "app_build": {
+  "id": "20261130T102535Z-63a547",
+  "name": "Restaurant Double Booth",
+  "kind": "object",
+  "purpose": "restaurant seating prop, photorealistic restaurant materials",
+  "instruction": "make a restaurant double booth seating unit, two facing upholstered bench seats with tall tufted backs in oxblood vinyl and walnut frames around a rectangular laminate dining table on a cast-iron pedestal base, real-world size about 1.8 m long and 1.1 m tall, photorealistic restaurant materials",
+  "size": {
+   "length_m": 1.8,
+   "basis": "owner said about 1.8 m long and 1.1 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "back": 2
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Restaurant",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T102535Z-63a547&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T102535Z-63a547&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T102535Z-63a547&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T102535Z-63a547&n=3"
+   }
+  ]
+ }
+}

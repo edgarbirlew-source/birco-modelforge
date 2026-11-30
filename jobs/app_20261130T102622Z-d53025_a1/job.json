@@ -1,0 +1,57 @@
+{
+ "id": "app_20261130T102622Z-d53025_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T102622Z-d53025: owner's instruction \"make an 1880s Victorian cast-iron gas street lamp post, fluted iron column, ornate base, ladder bar, four-sided glass lantern top, realistic painted cast iron and glass textures for PDF 15 Historical and Cultural > Frontier Town 1880s\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261130T102622Z-d53025",
+  "name": "Victorian Gas Lamp Post",
+  "kind": "scenery",
+  "purpose": "PDF 15 Historical and Cultural > Frontier Town 1880s",
+  "instruction": "make an 1880s Victorian cast-iron gas street lamp post, fluted iron column, ornate base, ladder bar, four-sided glass lantern top, realistic painted cast iron and glass textures for PDF 15 Historical and Cultural > Frontier Town 1880s",
+  "size": {
+   "length_m": 0.6,
+   "basis": "typical 1880s cast-iron gas street lamp post, about 3.5 m tall with a lantern roughly 0.6 m across, not measured"
+  },
+  "faces": 300000,
+  "views": null,
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 15 Historical and Cultural/Frontier Town 1880s",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T102622Z-d53025&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T102622Z-d53025&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T102622Z-d53025&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T102622Z-d53025&n=3"
+   }
+  ]
+ }
+}

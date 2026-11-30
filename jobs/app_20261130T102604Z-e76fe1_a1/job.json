@@ -1,0 +1,68 @@
+{
+ "id": "app_20261130T102604Z-e76fe1_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_1.png",
+  "left": "photo_2.png",
+  "back": "photo_3.png",
+  "right": "photo_0.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T102604Z-e76fe1: owner's instruction \"make a restaurant host stand, podium-style lectern with an angled top, menu storage slot and lower shelf, walnut veneer with a brushed brass kick plate and small task lamp, real-world size about 0.6 m wide and 1.2 m tall, photorealistic restaurant materials\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261130T102604Z-e76fe1",
+  "name": "Restaurant Host Stand",
+  "kind": "object",
+  "purpose": "Restaurant host stand prop with photorealistic restaurant materials",
+  "instruction": "make a restaurant host stand, podium-style lectern with an angled top, menu storage slot and lower shelf, walnut veneer with a brushed brass kick plate and small task lamp, real-world size about 0.6 m wide and 1.2 m tall, photorealistic restaurant materials",
+  "size": {
+   "length_m": 0.6,
+   "basis": "Owner said about 0.6 m wide and 1.2 m tall, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 1,
+   "left": 2,
+   "back": 3,
+   "right": 0
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Restaurant",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T102604Z-e76fe1&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T102604Z-e76fe1&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T102604Z-e76fe1&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T102604Z-e76fe1&n=3"
+   }
+  ]
+ }
+}
