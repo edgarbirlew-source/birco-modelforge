@@ -6,7 +6,10 @@ key MF_VOICE_ENGINE_KEY.
   POST /tts  {text, ref_b64?, speed?, pitch?}  -> audio/mpeg
        ref_b64: the voice sample (any audio ffmpeg reads, 5-30 s); none = the built-in voice.
        speed 0.5-2.0 (time-stretch, pitch kept), pitch -6..+6 semitones.
-  POST /check {ref_b64}             {ok, seconds} or 400 with the reason (is this sample usable?)"""
+  POST /check {ref_b64}             {ok, seconds} or 400 with the reason (is this sample usable?)
+  POST /extract  raw video or audio body (up to 210 MB)  -> {seconds, span:[start,end], audio_b64 (mp3, first 10 min)}
+       the sound track, plus the clearest stretch of talking (auto-picked, about 20 s)
+  POST /cut {audio_b64, start, end, denoise}  -> audio/mpeg of that stretch (6-30 s), optionally cleaned"""
 import base64, hashlib, hmac, json, os, subprocess, tempfile, threading, time
 from collections import OrderedDict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -14,6 +17,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 KEY = os.environ.get("MF_VOICE_ENGINE_KEY", "")
 PORT = int(os.environ.get("PORT", "8080"))
 MAX_BODY = 8 * 1024 * 1024
+MAX_MEDIA = 210 * 1024 * 1024
+MAX_EXTRACT_S = 600
 MAX_CHARS = 400
 os.environ.setdefault("OMP_NUM_THREADS", str(os.cpu_count() or 4))
 
@@ -41,7 +46,8 @@ def sample_to_wav(raw, path):
     """Any audio -> 24 kHz mono WAV, at most 30 s. Returns its length in seconds."""
     with tempfile.NamedTemporaryFile(suffix=".bin") as f:
         f.write(raw); f.flush()
-        ffmpeg(["-i", f.name, "-t", "30", "-ac", "1", "-ar", "24000", path])
+        try: ffmpeg(["-i", f.name, "-vn", "-t", "30", "-ac", "1", "-ar", "24000", path])
+        except ValueError: raise ValueError("Could not read that audio. Try another recording.")
     info = torchaudio.info(path)
     return info.num_frames / info.sample_rate
 
@@ -95,6 +101,81 @@ def synth(text, ref_b64, speed, pitch):
     return mp3, gen, wav.shape[-1] / sr
 
 
+def best_span(wav_path, total, want=20.0):
+    """Clearest talking: 30 ms frames, a noise floor from the quietest frames, then the window with the most
+    frames well above it, weighted by how far above (signal to noise). Returns [start, end] in seconds."""
+    import numpy as np
+    raw = ffmpeg(["-i", wav_path, "-ac", "1", "-ar", "16000", "-f", "s16le", "pipe:1"])
+    x = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+    fl = 480
+    n = len(x) // fl
+    L = min(want, total)
+    if n < 10 or total <= L + 0.5:
+        return [0.0, round(min(total, 30.0), 2)]
+    fr = x[: n * fl].reshape(n, fl)
+    db = 20 * np.log10(np.sqrt((fr ** 2).mean(axis=1)) + 1e-9)
+    clip = (np.abs(fr) > 0.99).mean(axis=1)
+    floor = np.percentile(db, 15)
+    thr = max(floor + 6, -55)
+    # talking rises and falls several times a second; a held note, hum or steady music does not
+    k = 8
+    pad = np.pad(db, (k, k), mode="edge")
+    win = np.lib.stride_tricks.sliding_window_view(pad, 2 * k + 1)
+    wobble = win.std(axis=1)
+    speech = (db > thr) & (db < -1) & (clip < 0.01) & (wobble > 3.0)
+    snr = np.clip(db - floor, 0, 40) / 40
+    good = speech * (0.5 + 0.5 * snr)
+    w = int(L / 0.03)
+    cs = np.concatenate([[0], np.cumsum(good)])
+    step = max(1, int(0.5 / 0.03))
+    best, bi = -1, 0
+    for i in range(0, n - w + 1, step):
+        v = cs[i + w] - cs[i]
+        if v > best:
+            best, bi = v, i
+    # trim the quiet or music-only ends inside that window, keeping at least 10 s
+    idx = np.nonzero(speech[bi:bi + w])[0]
+    s, e = bi * 0.03, (bi + w) * 0.03
+    if len(idx):
+        s2, e2 = max(s, (bi + idx[0]) * 0.03 - 0.3), min(e, (bi + idx[-1] + 1) * 0.03 + 0.3)
+        if e2 - s2 < 10:
+            extra = (10 - (e2 - s2)) / 2
+            s2, e2 = max(0.0, s2 - extra), min(total, e2 + extra)
+        s, e = s2, e2
+    return [round(s, 2), round(e, 2)]
+
+
+def extract(path):
+    with tempfile.TemporaryDirectory() as d:
+        wav = os.path.join(d, "a.wav")
+        try:
+            ffmpeg(["-i", path, "-vn", "-map", "0:a:0", "-t", str(MAX_EXTRACT_S), "-ac", "1", "-ar", "24000", wav])
+        except ValueError as e:
+            if "matches no streams" in str(e) or "does not contain any stream" in str(e) or "Output file does not contain" in str(e):
+                raise ValueError("That video has no sound track.")
+            raise ValueError("Could not read that file. Try an MP4, MOV, WebM or an audio file.")
+        info = torchaudio.info(wav)
+        secs = info.num_frames / info.sample_rate
+        if secs < 1:
+            raise ValueError("That file has almost no sound.")
+        span = best_span(wav, secs)
+        mp3 = ffmpeg(["-i", wav, "-c:a", "libmp3lame", "-b:a", "64k", "-f", "mp3", "pipe:1"])
+    return {"seconds": round(secs, 2), "span": span, "audio_b64": base64.b64encode(mp3).decode()}
+
+
+DENOISE = "highpass=f=80,lowpass=f=8000,afftdn=nr=18:nf=-30:tn=1,dynaudnorm=f=200:g=5"
+
+
+def cut(raw, start, end, denoise):
+    start = max(0.0, float(start)); end = float(end)
+    if end - start < 5.9: raise ValueError("Pick at least 6 seconds.")
+    end = min(end, start + 30.0)
+    with tempfile.NamedTemporaryFile(suffix=".mp3") as f:
+        f.write(raw); f.flush()
+        af = (["-af", DENOISE] if denoise else [])
+        return ffmpeg(["-ss", f"{start:.2f}", "-t", f"{end - start:.2f}", "-i", f.name] + af + ["-ac", "1", "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "128k", "-f", "mp3", "pipe:1"])
+
+
 class H(BaseHTTPRequestHandler):
     server_version = "mf-voice"
 
@@ -118,6 +199,21 @@ class H(BaseHTTPRequestHandler):
         if not KEY or not hmac.compare_digest(auth.encode(), KEY.encode()):
             return self.reply(401, {"error": "bad key"})
         n = int(self.headers.get("Content-Length") or 0)
+        if self.path == "/extract":
+            if n <= 0 or n > MAX_MEDIA: return self.reply(413, {"error": "That file is too big (200 MB at most)."})
+            with tempfile.NamedTemporaryFile(suffix=".media") as f:
+                left = n
+                while left > 0:
+                    chunk = self.rfile.read(min(1 << 20, left))
+                    if not chunk: break
+                    f.write(chunk); left -= len(chunk)
+                f.flush()
+                if left: return self.reply(400, {"error": "The upload stopped part way. Try again."})
+                try: return self.reply(200, extract(f.name))
+                except ValueError as e: return self.reply(400, {"error": str(e)[:300]})
+                except Exception as e:  # noqa: BLE001
+                    print("voice engine extract error:", type(e).__name__, str(e)[:300], flush=True)
+                    return self.reply(500, {"error": "Could not take the sound out of that file."})
         if n <= 0 or n > MAX_BODY: return self.reply(413, {"error": "too large"})
         try: b = json.loads(self.rfile.read(n))
         except Exception: return self.reply(400, {"error": "bad json"})
@@ -127,6 +223,9 @@ class H(BaseHTTPRequestHandler):
                     secs = sample_to_wav(base64.b64decode(b.get("ref_b64") or ""), os.path.join(d, "r.wav"))
                 if secs < 5.2: return self.reply(400, {"error": f"The voice sample is {secs:.1f} seconds; it needs at least 6 seconds of speech.", "seconds": secs})
                 return self.reply(200, {"ok": True, "seconds": round(secs, 2)})
+            if self.path == "/cut":
+                mp3 = cut(base64.b64decode(b.get("audio_b64") or ""), b.get("start", 0), b.get("end", 0), bool(b.get("denoise")))
+                return self.reply(200, mp3, "audio/mpeg")
             if self.path != "/tts": return self.reply(404, {"error": "not found"})
             text = " ".join(str(b.get("text") or "").split())
             if not text or len(text) > MAX_CHARS: return self.reply(400, {"error": "text empty or too long"})

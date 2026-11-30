@@ -167,7 +167,7 @@ async function serveFile(req, res, path, override = null) {
   } catch { send(res, 404, 'Not found'); }
 }
 
-http.createServer(async (req, res) => {
+const HTTP_SERVER = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x'), path = url.pathname;
   if (path === '/healthz') return send(res, 200, 'ok');
   if (path.startsWith('/api/inbox/issues') || path === '/api/issues' || path.startsWith('/api/issues/')) { // problem reports: owner pages, plus the GitHub sync workflow
@@ -326,4 +326,5 @@ http.createServer(async (req, res) => {
   }
   return serveFile(req, res, path);
 }).listen(PORT, () => console.log(`ModelForge listening on ${PORT}`));
+HTTP_SERVER.requestTimeout = 20 * 60e3;   // a phone uploading a long video for a voice (up to 200 MB) needs more than Node's 5-minute default
 if (process.env.MF_KEYCHECK === '1') setTimeout(() => import('./references.mjs').then(m => m.keyCheck()).catch(() => {}), 3000); // one-off image key check, see references.mjs

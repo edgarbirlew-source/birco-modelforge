@@ -101,6 +101,26 @@ export const engine = {
     const gen = +r.headers.get('X-MF-Gen-Seconds') || 0;
     return { audio: Buffer.from(await r.arrayBuffer()), mime: 'audio/mpeg', meta: { genSeconds: gen, audioSeconds: +r.headers.get('X-MF-Audio-Seconds') || 0, estUsd: engineCost(gen) } };
   },
+  async wake({ fetchImpl = fetch } = {}) {   // a streamed upload cannot be replayed, so wake the engine first
+    const until = Date.now() + WAKE_MS;
+    for (let i = 0; ; i++) {
+      try { const r = await fetchImpl(engineUrl() + '/healthz', { signal: AbortSignal.timeout(10000) }); if (r.ok) return; } catch (e) { }
+      if (Date.now() > until) throw new ProviderError('Our voice engine did not answer (it may be waking up). Try again in a moment.', 503);
+      await new Promise(ok => setTimeout(ok, Math.min(5000, 1000 * (i + 1))));
+    }
+  },
+  async extract({ body, length, type }, { fetchImpl = fetch } = {}) {   // video or audio file -> its sound track + the clearest talking
+    await this.wake({ fetchImpl });
+    let r;
+    try { r = await fetchImpl(engineUrl() + '/extract', { method: 'POST', headers: { Authorization: 'Bearer ' + engineKey(), 'Content-Type': type || 'application/octet-stream', 'Content-Length': String(length) }, body, duplex: 'half', signal: AbortSignal.timeout(20 * 60e3) }); }
+    catch (e) { if (e instanceof RangeError || e?.cause instanceof RangeError) throw new ProviderError('That file is too big (200 MB at most).', 413); console.error('voice: engine extract failed', e.name, e.message?.slice(0, 80)); throw new ProviderError('The upload stopped part way. Try again.', 503); }
+    if (!r.ok) { let msg = ''; try { msg = (await r.json()).error || ''; } catch (e) { } throw new ProviderError(msg || `Our voice engine could not read that file (${r.status}).`, r.status === 413 ? 413 : 400); }
+    return await r.json();
+  },
+  async cut({ audio, start, end, denoise }, { fetchImpl = fetch } = {}) {
+    const r = await engFetch(fetchImpl, '/cut', { audio_b64: audio.toString('base64'), start, end, denoise: !!denoise }, 120000);
+    return Buffer.from(await r.arrayBuffer());
+  },
   async check({ audio }, { fetchImpl = fetch } = {}) {
     const r = await engFetch(fetchImpl, '/check', { ref_b64: audio.toString('base64') }, 120000);
     return await r.json();

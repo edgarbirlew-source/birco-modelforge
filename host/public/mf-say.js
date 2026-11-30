@@ -19,9 +19,17 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
     <details class="say-new" id="say-new" hidden><summary>New voice</summary>
       <div class="say-tabs"><button type="button" class="say-b on" data-tab="rec">Record or upload</button><button type="button" class="say-b" data-tab="desc" id="say-tab-desc" hidden>Describe it</button></div>
       <div data-pane="rec" class="say-pane">
-        <div class="say-sub">Read anything out loud for 10 to 30 seconds, in a quiet room. Only you or someone who said yes.</div>
-        <div class="say-row2"><button type="button" class="say-b" id="say-rec">● Record</button><label class="say-b say-file">Upload a file<input type="file" id="say-file" accept="audio/*" hidden></label><span id="say-len" class="say-sub"></span></div>
+        <div class="say-sub">Read anything out loud for 10 to 30 seconds in a quiet room, or pick a video or sound file with the person talking (up to 200 MB). Only you or someone who said yes.</div>
+        <div class="say-row2"><button type="button" class="say-b" id="say-rec">● Record</button><label class="say-b say-file">Video or sound file<input type="file" id="say-file" accept="video/*,audio/*,.mp4,.mov,.m4v,.webm,.m4a,.mp3,.wav" hidden></label><span id="say-len" class="say-sub"></span></div>
         <audio id="say-sample" controls hidden></audio>
+        <div id="say-trim" class="say-pane" hidden>
+          <div class="say-sub" id="say-trim-t"></div>
+          <audio id="say-full" controls preload="auto"></audio>
+          <label class="say-l">Start at <span id="say-st-v"></span><input type="range" id="say-st" min="0" max="0" step="0.1" value="0" aria-label="Start at"></label>
+          <label class="say-l">Length <span id="say-ln-v"></span><input type="range" id="say-ln" min="6" max="30" step="0.5" value="20" aria-label="Length"></label>
+          <div class="say-row2"><button type="button" class="say-b" id="say-play-sel">▶ Play this part</button><button type="button" class="say-b" id="say-auto">Best part</button></div>
+          <label class="say-consent"><input type="checkbox" id="say-dn"> <span>Reduce background noise and music</span></label>
+        </div>
         <input id="say-name" maxlength="40" placeholder="Voice name (e.g. Cohen 2)" aria-label="Voice name">
         <div class="say-row2" id="say-eng-row"><label><input type="radio" name="say-eng" value="mf" checked> Our engine</label><label id="say-eng-el" hidden><input type="radio" name="say-eng" value="el"> ElevenLabs</label></div>
         <label class="say-consent"><input type="checkbox" id="say-ok"> <span id="say-consent-t"></span></label>
@@ -77,23 +85,64 @@ export function attachSay(el, root, { THREE, clips = [], getMixer, stopAnims, mo
     sample = blob; $('#say-len').textContent = secs ? secs.toFixed(1) + ' s' + (secs > hi ? ` (first ${hi} s used)` : '') : 'ready';
     const a = $('#say-sample'); a.src = URL.createObjectURL(blob); a.hidden = false; msg('Sample ready. Name it, tick the box and tap Make this voice.');
   }
-  $('#say-file').onchange = e => { const f = e.target.files?.[0]; if (f) useSample(f); };
+  /* a video or sound file: the server takes out the sound, picks the clearest talking, and the stretch can be moved here */
+  let xt = null;
+  const fmt = t => { t = Math.max(0, t); return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') + '.' + Math.floor((t * 10) % 10); };
+  function trimShow() {
+    if (!xt) return; const ln = $('#say-ln'), st = $('#say-st');
+    ln.max = Math.min(30, xt.seconds).toFixed(1); ln.min = Math.min(6, xt.seconds).toFixed(1);
+    st.max = Math.max(0, xt.seconds - +ln.value).toFixed(1); if (+st.value > +st.max) st.value = st.max;
+    $('#say-st-v').textContent = fmt(+st.value) + ' to ' + fmt(+st.value + +ln.value); $('#say-ln-v').textContent = (+ln.value).toFixed(1) + ' s';
+  }
+  function trimSet(a, b) { $('#say-ln').value = Math.max(6, Math.min(30, b - a)); trimShow(); $('#say-st').value = a; trimShow(); }
+  $('#say-st').oninput = trimShow; $('#say-ln').oninput = trimShow;
+  $('#say-auto').onclick = () => { if (xt) { trimSet(xt.span[0], xt.span[1]); msg('Back to the part with the clearest talking.'); } };
+  let selStop = null;
+  $('#say-play-sel').onclick = () => {
+    const a = $('#say-full'), s0 = +$('#say-st').value, e0 = s0 + +$('#say-ln').value;
+    if (selStop) a.removeEventListener('timeupdate', selStop);
+    selStop = () => { if (a.currentTime >= e0) { a.pause(); a.removeEventListener('timeupdate', selStop); selStop = null; } };
+    a.addEventListener('timeupdate', selStop); a.currentTime = s0; a.play().catch(() => { });
+  };
+  function upload(f) {
+    sample = null; xt = null; $('#say-sample').hidden = true; $('#say-trim').hidden = true;
+    const max = st?.limits.mediaMaxBytes || 209715200;
+    if (f.size > max) return msg('That file is too big (200 MB at most). Trim the video first.');
+    $('#say-len').textContent = 'Uploading 0%'; msg('Uploading and taking out the sound… (a long video takes a while)');
+    const x = new XMLHttpRequest(); x.open('POST', '/api/voice/extract'); x.withCredentials = true;
+    x.setRequestHeader('Content-Type', f.type || 'application/octet-stream'); x.setRequestHeader('X-MF', '1');
+    x.upload.onprogress = e => { if (e.lengthComputable) $('#say-len').textContent = e.loaded < e.total ? 'Uploading ' + Math.round(e.loaded / e.total * 100) + '%' : 'Taking out the sound…'; };
+    x.onerror = () => { $('#say-len').textContent = ''; msg('The upload stopped. Check the connection and try again.'); };
+    x.onload = () => {
+      let j = {}; try { j = JSON.parse(x.responseText); } catch (e) { }
+      if (x.status !== 200) { $('#say-len').textContent = ''; return msg(j.error || 'Could not take the sound out of that file.'); }
+      xt = j; box.dataset.extract = j.extractId; $('#say-full').src = j.audio; $('#say-trim').hidden = false; $('#say-len').textContent = fmt(j.seconds) + ' of sound';
+      if (j.seconds < 6) { $('#say-trim').hidden = true; xt = null; return msg(`That file has only ${j.seconds.toFixed(1)} seconds of sound. It needs at least 6 seconds of talking.`); }
+      trimSet(j.span[0], j.span[1]);
+      $('#say-trim-t').textContent = 'The part with the clearest talking is picked. Play it, move it if you like, then name the voice, tick the box and tap Make this voice.';
+      msg('Sound taken out. Check the picked part, then make the voice.');
+    };
+    x.send(f);
+  }
+  $('#say-file').onchange = e => { const f = e.target.files?.[0]; if (f) upload(f); e.target.value = ''; };
   $('#say-rec').onclick = async () => {
     if (rec) { rec.stop(); return; }
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return msg('This browser cannot record here. Upload a file instead.');
     let stream; try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true } }); } catch (e) { return msg('The microphone is blocked. Allow it for this site, or upload a file.'); }
     const chunks = [], t0 = Date.now(); rec = new window.MediaRecorder(stream); rec.ondataavailable = e => e.data.size && chunks.push(e.data);
     const tick = setInterval(() => { const s = (Date.now() - t0) / 1000; $('#say-len').textContent = s.toFixed(0) + ' s'; if (s >= 30) rec?.stop(); }, 250);
-    rec.onstop = () => { clearInterval(tick); stream.getTracks().forEach(t => t.stop()); $('#say-rec').textContent = '● Record'; const b = new Blob(chunks, { type: rec.mimeType || 'audio/webm' }); rec = null; useSample(b); };
+    rec.onstop = () => { clearInterval(tick); xt = null; $('#say-trim').hidden = true; stream.getTracks().forEach(t => t.stop()); $('#say-rec').textContent = '● Record'; const b = new Blob(chunks, { type: rec.mimeType || 'audio/webm' }); rec = null; useSample(b); };
     rec.start(250); $('#say-rec').textContent = '■ Stop'; msg('Recording… read out loud, then tap Stop (it stops by itself at 30 s).');
   };
   $('#say-make').onclick = async () => {
-    if (!sample) return msg('Record or upload a sample first.'); if (!$('#say-ok').checked) return msg('Tick the box to confirm you have the right to use this voice.');
+    if (!sample && !xt) return msg('Record, or pick a video or sound file first.'); if (!$('#say-ok').checked) return msg('Tick the box to confirm you have the right to use this voice.');
     const name = $('#say-name').value.trim(); if (!name) return msg('Give the voice a name.');
     const engine = box.querySelector('input[name=say-eng]:checked')?.value || 'mf';
-    const b64 = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = no; r.readAsDataURL(sample); });
+    let src;
+    if (xt) { const s0 = +$('#say-st').value; src = { extractId: xt.extractId, start: s0, end: s0 + +$('#say-ln').value, denoise: $('#say-dn').checked }; }
+    else { const b64 = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = no; r.readAsDataURL(sample); }); src = { audio_b64: b64, mime: sample.type || 'audio/webm' }; }
     $('#say-make').disabled = true; msg('Making the voice… (our engine may take up to a minute the first time)');
-    try { const j = await post('/api/voice/clone', { name, consent: true, audio_b64: b64, mime: sample.type || 'audio/webm', engine }); await refresh(); cur = { voice: j.voice.key, speed: 1, pitch: 0 }; fill(); $('#say-new').open = false; msg(`“${j.voice.label}” is ready. Tap Say to hear it, then “Use for this character” to keep it.`); }
+    try { const j = await post('/api/voice/clone', { name, consent: true, engine, ...src }); await refresh(); cur = { voice: j.voice.key, speed: 1, pitch: 0 }; fill(); $('#say-new').open = false; msg(`“${j.voice.label}” is ready. Tap Say to hear it, then “Use for this character” to keep it.`); }
     catch (e) { msg(e.message); } finally { $('#say-make').disabled = false; }
   };
   $('#say-design').onclick = async () => {
