@@ -152,6 +152,35 @@ def accs(j, b, i):   # an accessor that may be sparse (the face shapes are)
         ix = rd(sp['indices'], CT[sp['indices']['componentType']], sp['count']).astype(np.int64); out = out.copy(); out[ix] = rd(sp['values'], CT[a['componentType']], sp['count'] * DIM[a['type']]).reshape(sp['count'], -1)
     return out
 # --- touch-ups (Edgar 2026-11-30: "his white hands? His holes in his eyes? His chin?") ---
+# hoodie (Edgar 2026-11-30 12:29: "a lot of holes in his hoodie when I color it ... and when he lifts his arms to cheer"):
+# the photo hoodie had ~70 small holes and slits round the shoulders and hood; recoloured, they showed whatever was behind.
+# Close every hole except the neck openings, and show the clothes from both sides so a fold that opens when he lifts his
+# arms shows the inside of the hoodie (same colour) instead of a gap.
+def _fill_holes(name, keep_open):
+    nd = next(x for x in J['nodes'][:len(F['nodes'])] if x.get('name') == name); p = J['meshes'][nd['mesh']]['primitives'][0]
+    P = acc(J, B, p['attributes']['POSITION']); UV = acc(J, B, p['attributes']['TEXCOORD_0']); I = acc(J, B, p['indices']).reshape(-1, 3).astype(np.int64)
+    Jt = acc(J, B, p['attributes']['JOINTS_0']).astype(np.int64); Wt = acc(J, B, p['attributes']['WEIGHTS_0']).astype(np.float32)
+    g, ng, _e = welded(P, I); rep = np.full(ng, -1); rep[g[::-1]] = np.arange(len(P))[::-1]
+    W = g[I]; ok = (W[:, 0] != W[:, 1]) & (W[:, 1] != W[:, 2]) & (W[:, 0] != W[:, 2])
+    NPs, NU, NJ, NW, NI = [P], [UV], [Jt], [Wt], [I]; nv = len(P); filled = 0
+    for L in ordered_loops(W[ok]):
+        q = P[rep[L]]
+        if len(L) >= 3 and keep_open(q):   # an opening that stays (the neck): smooth its ragged edge along the loop
+            Q = P[rep[L]].astype(np.float64)
+            for _it in range(12): Q = 0.5 * Q + 0.25 * (np.roll(Q, 1, 0) + np.roll(Q, -1, 0))
+            for k, gi in enumerate(L): P[g == gi] = Q[k]
+            continue
+        if len(L) < 3: continue
+        cc = q.mean(0); r = rep[L]
+        NPs.append(cc[None]); NU.append(UV[r].mean(0)[None]); NJ.append(Jt[r[:1]]); NW.append(Wt[r[:1]])
+        NI.append(np.array([[nv, r[(k + 1) % len(r)], r[k]] for k in range(len(r))], np.int64)); nv += 1; filled += 1
+    P2 = np.concatenate(NPs).astype(np.float32); U2 = np.concatenate(NU).astype(np.float32); I2 = np.concatenate(NI)
+    jq, wq = pack(np.concatenate(NJ), np.concatenate(NW))
+    p['attributes'] = {'POSITION': add(P2, 'VEC3', 5126, minmax=True, target=34962), 'TEXCOORD_0': add(U2, 'VEC2', 5126, target=34962),
+                       'JOINTS_0': add(jq, 'VEC4', 5121, target=34962), 'WEIGHTS_0': add(wq, 'VEC4', 5121, normalized=True, target=34962)}
+    p['indices'] = add(I2.reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963)
+    print('holes closed', name, filled)
+
 def ordered_loops(I):   # boundary loops of a triangle list, each as an ordered vertex ring
     e = np.concatenate([I[:, [0, 1]], I[:, [1, 2]], I[:, [2, 0]]]); key = np.sort(e, 1)
     u, inv, c = np.unique(key, axis=0, return_inverse=True, return_counts=True); b = e[c[inv] == 1]
@@ -169,6 +198,36 @@ def new_node(name, P, I, C, j4, w4, material):
     at = {'POSITION': add(P, 'VEC3', 5126, minmax=True, target=34962), 'COLOR_0': add(C, 'VEC3', 5126, target=34962), 'JOINTS_0': add(jq, 'VEC4', 5121, target=34962), 'WEIGHTS_0': add(wq, 'VEC4', 5121, normalized=True, target=34962)}
     J['meshes'].append({'name': name, 'primitives': [{'attributes': at, 'indices': add(I.reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963), 'material': material}]})
     J['nodes'].append({'name': name, 'mesh': len(J['meshes']) - 1, 'skin': 0}); print('touch-up', name, len(P), 'points', len(I), 'triangles'); return len(J['nodes']) - 1
+_fill_holes('top__photo', lambda q: len(q) > 60 and abs(q[:, 0].mean()) < 0.03)   # the neck openings stay open
+for _m in J['materials']:
+    if _m.get('name') == 'cohen_skin': _m['doubleSided'] = True
+# a lining 3.5 mm inside the hoodie (shoulders, hood, chest and sleeves): where the hood and the shoulders were scanned as
+# separate sheets there is a slit between them, and lifting the arms opens the folds; the lining (painted with the hoodie)
+# fills what shows through. Coarse (few triangles), same material and texture as the hoodie.
+def _lining(name, depth=0.0035, ratio=0.10):
+    nd = next(x for x in J['nodes'][:len(F['nodes'])] if x.get('name') == name); p = J['meshes'][nd['mesh']]['primitives'][0]
+    P = acc(J, B, p['attributes']['POSITION']); I = acc(J, B, p['indices']).reshape(-1, 3).astype(np.int64)
+    Jt = acc(J, B, p['attributes']['JOINTS_0']).astype(np.int64); Wt = acc(J, B, p['attributes']['WEIGHTS_0']).astype(np.float32)
+    g, ng, _e = welded(P, I); rep = np.full(ng, -1); rep[g[::-1]] = np.arange(len(P))[::-1]
+    W = g[I]; W = W[(W[:, 0] != W[:, 1]) & (W[:, 1] != W[:, 2]) & (W[:, 0] != W[:, 2])]
+    G = P[rep].astype(np.float32); fn = np.cross(G[W[:, 1]] - G[W[:, 0]], G[W[:, 2]] - G[W[:, 0]]); N = np.zeros_like(G)
+    for k in range(3): np.add.at(N, W[:, k], fn)
+    N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-12)
+    ctr = np.array([-0.0047, 0, -0.01]); out_ = ((G - ctr) * [1, 0, 1] * N).sum(1) < 0; N[out_] *= -1   # point outward (away from his middle)
+    with _tf.TemporaryDirectory() as td:
+        fi = os.path.join(td, 'i.bin'); fo = os.path.join(td, 'o.bin'); wi = W.reshape(-1).astype(np.uint32)
+        lock = np.zeros(ng, np.uint8); pad = b'\0' * ((4 - ng % 4) % 4)
+        open(fi, 'wb').write(struct.pack('<IIff', ng, len(wi), ratio, 0.02) + G.tobytes() + lock.tobytes() + pad + wi.tobytes())
+        _sp.run(['node', os.path.join(os.path.dirname(__file__), 'simplify_locked.mjs'), fi, fo], check=True)
+        LI = np.frombuffer(open(fo, 'rb').read(), np.uint32).reshape(-1, 3).astype(np.int64)
+    used = np.unique(LI); rm = -np.ones(ng, np.int64); rm[used] = np.arange(len(used)); LI = rm[LI]
+    LP = (G[used] - N[used] * depth).astype(np.float32)
+    jq, wq = pack(Jt[rep[used]], Wt[rep[used]])
+    # same material and texture coordinates as the hoodie, so Paint colours it exactly like the hoodie
+    LUV = acc(J, B, p['attributes']['TEXCOORD_0'])[rep[used]].astype(np.float32)
+    J['meshes'][nd['mesh']]['primitives'].append({'attributes': {'POSITION': add(LP, 'VEC3', 5126, minmax=True, target=34962), 'TEXCOORD_0': add(LUV, 'VEC2', 5126, target=34962), 'JOINTS_0': add(jq, 'VEC4', 5121, target=34962), 'WEIGHTS_0': add(wq, 'VEC4', 5121, normalized=True, target=34962)},
+        'indices': add(LI.reshape(-1, 1).astype(np.uint32), 'SCALAR', 5125, target=34963), 'material': p['material']})
+    print('lining', name, len(LP), 'points', len(LI), 'triangles')
 _hnd, _hpr = prim_of('head__v7_ears13_talk')
 HPOS = acc(F, Fb, _hpr['attributes']['POSITION']); HCOL = acc(F, Fb, _hpr['attributes']['COLOR_0']).astype(np.float32)
 HIDX = acc(F, Fb, _hpr['indices']).reshape(-1, 3).astype(np.int64)
@@ -220,7 +279,12 @@ EYE_SOCKETS = None
 #    neck down from the head's own lower edge into the hoodie, in his neck colour
 NECK_PATCHES = {'top__neckskin', 'body__base__neck', 'body__base_1__neck'}
 L = max(ordered_loops(HIDX), key=len); q = HPOS[L]; c = q.mean(0); n = len(L)
-col = HCOL[L]; RS = []; RC = []
+col = HCOL[L].copy(); RS = []; RC = []
+# the head's bottom edge picked up grey hoodie colours at the back; those showed inside the hood. Replace colours far from
+# his median skin with the median, then smooth round the ring
+_med = np.median(col[:, :3], 0); _far = np.linalg.norm(col[:, :3] - _med, axis=1) > 0.10; col[_far, :3] = _med
+for _ in range(6): col[:, :3] = 0.5 * col[:, :3] + 0.25 * (np.roll(col[:, :3], 1, 0) + np.roll(col[:, :3], -1, 0))
+print('neck ring colours replaced:', int(_far.sum()), 'of', len(col))
 for k, (dy, sc) in enumerate([(0, 1.0), (-0.015, 0.97), (-0.035, 0.93), (-0.06, 0.88), (-0.085, 0.85)]):
     r = q.copy(); r[:, [0, 2]] = c[[0, 2]] + (q[:, [0, 2]] - c[[0, 2]]) * sc; r[:, 1] += dy
     RS.append(r); RC.append(col * (1 - 0.04 * k))
@@ -233,6 +297,21 @@ _j[:n] = 0; _w[:n] = 0; _j[:n, 0] = ji['head']; _w[:n, 0] = 1   # the top ring i
 _low = np.where(HPOS[:, 1] < 1.30)[0]
 if len(_low):
     _r, _ = nn_grid(HPOS[_low], q, 0.01); _nn2 = nearest(HPOS[_low][_r]); _j[:n] = RJ[_nn2]; _w[:n] = RW[_nn2]   # same weights as those edge points
+# Edgar 2026-11-30 12:29 ("holes ... where his neck connects to the hoodie"): the neck ran out through the collar in spikes;
+# keep every neck point below the collar top at least 4 mm inside the hoodie (measured round the neck at its own height)
+_tn, _tp = prim_of('top__photo'); _TP = acc(J, B, _tp['attributes']['POSITION'])
+_ax = c[[0, 2]]; _tsel = (_TP[:, 1] > 1.12) & (_TP[:, 1] < 1.32) & (np.hypot(_TP[:, 0] - _ax[0], _TP[:, 2] - _ax[1]) < 0.11)
+_Tq = _TP[_tsel]; _ta = np.arctan2(_Tq[:, 0] - _ax[0], _Tq[:, 2] - _ax[1]); _tr = np.hypot(_Tq[:, 0] - _ax[0], _Tq[:, 2] - _ax[1])
+from scipy.spatial import cKDTree as _KD
+_TK = _KD(np.c_[np.cos(_ta) * 0.05, np.sin(_ta) * 0.05, _Tq[:, 1]])
+_na = np.arctan2(NP[:, 0] - _ax[0], NP[:, 2] - _ax[1]); _nr = np.hypot(NP[:, 0] - _ax[0], NP[:, 2] - _ax[1]); _moved = 0
+for _i in range(n, len(NP)):
+    _ix = _TK.query_ball_point([math.cos(_na[_i]) * 0.05, math.sin(_na[_i]) * 0.05, NP[_i, 1]], 0.008)
+    if not _ix: continue
+    _lim = _tr[_ix].min() - 0.004
+    if _nr[_i] > _lim:
+        _f = max(_lim, 0.01) / _nr[_i]; NP[_i, [0, 2]] = _ax + (NP[_i, [0, 2]] - _ax) * _f; _moved += 1
+print('neck kept inside the hoodie collar:', _moved, 'points moved in')
 NECK = new_node('body__neck_smooth', NP, np.concatenate([NI, NI[:, ::-1]]), NC, _j, _w, _hpr['material'])
 # 4) legs (Edgar 2026-11-30: "the smoothness of the skin on his legs"): the leg skin came from photo patches with grey and
 #    pale bits of shorts and socks baked in, and a rough surface. Give the legs smooth point colours (skin only, the stray
@@ -345,6 +424,7 @@ J['meshes'].append({'name': 'hair__own', 'primitives': [{'attributes': {'POSITIO
 J['nodes'].append({'name': 'hair__own', 'mesh': len(J['meshes']) - 1, 'skin': 0, 'extras': {'mf_vc_tint': True}})
 HAIR_NODE = len(J['nodes']) - 1; HEAD_NODE = J['nodes'].index(_hnd)
 print('hair__own:', len(_hv), 'points', len(_ht), 'triangles, with the', len(_htg), 'face shapes')
+_lining('top__photo', ratio=float(os.environ.get('LINING_KEEP', '0.08')))
 # --- moves: A's eight clips, and a Flip ---
 for an in A['animations']:
     sm = []; ch = []
