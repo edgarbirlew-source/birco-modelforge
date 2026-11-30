@@ -1,0 +1,146 @@
+{
+ "name": "Painted Drywall",
+ "class": "generic",
+ "tile_m": 2.0,
+ "resolution": "2k",
+ "source_px": 1024,
+ "normal_convention": "OpenGL (+Y)",
+ "color_space": {
+  "basecolor": "sRGB",
+  "other": "linear"
+ },
+ "flags": {
+  "opacity": false,
+  "transmission": false,
+  "emissive": false,
+  "subsurface": false
+ },
+ "maps": {
+  "mat_basecolor_1k.png": {
+   "map": "basecolor",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "4d3c315788e4b3b850bab19d656fc3f55c7bcd7adea7bb6bd66484a4c9f4d1bf",
+   "bytes": 1462884
+  },
+  "mat_normal_1k.png": {
+   "map": "normal",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "df84ccb224f50d5e5f390139f29a16349713653aef58e2ceac14a50b40cffceb",
+   "bytes": 1128602
+  },
+  "mat_roughness_1k.png": {
+   "map": "roughness",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "802ac51c2a1dacd521b284b4219db133b2a8b3983fd34d8b901115e98984f827",
+   "bytes": 515161
+  },
+  "mat_metallic_1k.png": {
+   "map": "metallic",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+   "bytes": 1097
+  },
+  "mat_ao_1k.png": {
+   "map": "ao",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "19a5fd01569ced69037e24948e251847c463d3b330eb8eb5a53dc701e1852179",
+   "bytes": 408054
+  },
+  "mat_height_1k.png": {
+   "map": "height",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "32c46cf757cc540e2fe5b51ad6ebbdf1656e815c01ed993d4f98bc1b8bed85e1",
+   "bytes": 1665005
+  },
+  "mat_basecolor_2k.png": {
+   "map": "basecolor",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "0dc46043b78fae35341bea6eadbf6cfefd25655c18b69c5fe2a2500479b28f42",
+   "bytes": 4493414
+  },
+  "mat_normal_2k.png": {
+   "map": "normal",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "86541cafecae2c4b8bcb64b41c9f39a52e5ce4f43a837b12ddf3b73c3c8fd96b",
+   "bytes": 3372168
+  },
+  "mat_roughness_2k.png": {
+   "map": "roughness",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "090f2a13a862eda41bb02015046b4ba7584a99c256adef75647b065d36df8f6d",
+   "bytes": 1541462
+  },
+  "mat_metallic_2k.png": {
+   "map": "metallic",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e7e746011b4aa5eb384e36b062d5d0689172afe30d3a2e0a40cd35696ea12d0b",
+   "bytes": 4145
+  },
+  "mat_ao_2k.png": {
+   "map": "ao",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "3f3393b38cf2747d8989984c307136961eb95ee8cb2698b0137c3e8deb469673",
+   "bytes": 1245267
+  },
+  "mat_height_2k.png": {
+   "map": "height",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e7fb8dd87fbcc721edcc1a8c450835ef39ff01c030f531458c628ad7119ae9fb",
+   "bytes": 6182284
+  }
+ },
+ "height_range_m": 0.02,
+ "preview": "preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = 2.000 m)",
+ "derived_by": "engine/materials/derive_pbr.py (deterministic)",
+ "checks": [
+  {
+   "name": "Base colour tiles without a seam",
+   "pass": true,
+   "detail": "seam step 1.03x a normal pixel step (was 1.03x before)"
+  },
+  {
+   "name": "Normal map tiles without a seam",
+   "pass": true,
+   "detail": "1.08x"
+  },
+  {
+   "name": "Maps for every tier up to 2k",
+   "pass": true,
+   "detail": "1k, 2k"
+  },
+  {
+   "name": "Native resolution",
+   "pass": null,
+   "detail": "base colour generated at 1024 px; larger tiers are upsampled, not new detail"
+  },
+  {
+   "name": "Physical values",
+   "pass": null,
+   "detail": "roughness and metallic are generic class defaults shaped by the image, not measured"
+  }
+ ]
+}

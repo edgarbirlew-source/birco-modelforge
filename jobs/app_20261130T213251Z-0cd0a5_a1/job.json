@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T213251Z-0cd0a5_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make semi-gloss red paint",
+ "name": "Semi-Gloss Red Paint",
+ "material": {
+  "res": "2k",
+  "tile_m": 1,
+  "class": "generic"
+ },
+ "source": "ModelForge material build 20261130T213251Z-0cd0a5: owner's words \"make semi-gloss red paint\"; 2k, one tile = 1 m, class generic.",
+ "app_build": {
+  "id": "20261130T213251Z-0cd0a5",
+  "name": "Semi-Gloss Red Paint",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make semi-gloss red paint",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 1,
+   "class": "generic"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Building Finishes",
+  "photos": []
+ }
+}
