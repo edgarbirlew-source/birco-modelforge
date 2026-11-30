@@ -71,9 +71,12 @@ test('build intake requires the reviewer identity and serves the exact version s
   await save();
   await writeFile(join(dir, 'model.glb'), 'base build bytes');
   await writeFile(join(dir, 'model_rigged.glb'), rigged);
+  const edit = join(dir, 'edit.glb');
+  await writeFile(edit, 'current accepted edit bytes');
   const deps = {
     json: (_res, status, data) => ({ status, data }),
     send: (_res, status, data, headers) => ({ status, data, headers }),
+    buildEdit: async () => edit,
     verifyToken: async (token, options) => token === 'test-token' && options.audience === AUDIENCE && options.workflow === 'release-review.yml',
   };
   const url = new URL('http://test/api/inbox/release-review?build=' + id);
@@ -86,6 +89,9 @@ test('build intake requires the reviewer identity and serves the exact version s
   assert.equal(JSON.parse(Buffer.from(r.headers['X-MF-Review-Model'], 'base64url')).sha256, sha256);
   await writeFile(join(dir, 'model_rigged.glb'), 'new bytes');
   assert.equal((await get()).status, 409);
+  delete job.rigged;
+  await save();
+  assert.deepEqual((await get()).data, Buffer.from('current accepted edit bytes'));
   job.status = 'building';
   await save();
   assert.equal((await get()).status, 404);

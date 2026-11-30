@@ -134,7 +134,7 @@ async function readBody(req, limit) {
   return Buffer.concat(parts).toString('utf8');
 }
 
-async function sendBuildForReview(res, url, { json, send }) {
+async function sendBuildForReview(res, url, { json, send, buildEdit }) {
   const id = url.searchParams.get('build') || '';
   if (!ID.test(id)) return json(res, 400, { error: 'Invalid build ID' });
   const job = await readJob(id).catch(error => {
@@ -142,29 +142,31 @@ async function sendBuildForReview(res, url, { json, send }) {
     throw error;
   });
   if (!job || job.status !== 'succeeded' || !job.model) return json(res, 404, { error: 'Finished build not found' });
-  const file = job.rigged?.file === 'model_rigged.glb' ? 'model_rigged.glb' : 'model.glb';
-  const bytes = await readFile(join(GEN_DIR, id, file)).catch(error => {
+  const rigged = job.rigged?.file === 'model_rigged.glb';
+  const file = rigged ? 'model_rigged.glb' : 'model.glb';
+  const edit = rigged ? null : await buildEdit(id);
+  const bytes = await readFile(edit || join(GEN_DIR, id, file)).catch(error => {
     if (error.code === 'ENOENT') return null;
     throw error;
   });
   if (!bytes) return json(res, 404, { error: 'Model file not found' });
   const sha256 = createHash('sha256').update(bytes).digest('hex');
-  const savedHash = file === 'model_rigged.glb' ? job.rigged.sha256 : job.sha256;
-  if (savedHash && savedHash !== sha256) return json(res, 409, { error: 'Build changed. Retry after it finishes saving.' });
+  const savedHash = rigged ? job.rigged.sha256 : job.sha256;
+  if (!edit && savedHash && savedHash !== sha256) return json(res, 409, { error: 'Build changed. Retry after it finishes saving.' });
   const metadata = Buffer.from(JSON.stringify({
-    sha256, file, title: String(job.name || id).slice(0, 120), kind: job.kind,
+    sha256, file: edit ? 'edited-model.glb' : file, title: String(job.name || id).slice(0, 120), kind: job.kind,
     summary: [job.instruction || job.prompt, job.purpose].filter(Boolean).join('\n').slice(0, 1500),
   })).toString('base64url');
   return send(res, 200, bytes, { 'Content-Type': 'model/gltf-binary', 'Cache-Control': 'private, no-store',
     'X-MF-Review-Model': metadata });
 }
 
-export async function handleReleaseReview(req, res, url, { json, send, verifyToken = verifyActionsToken }) {
+export async function handleReleaseReview(req, res, url, { json, send, buildEdit, verifyToken = verifyActionsToken }) {
   if (url.pathname !== '/api/inbox/release-review' || !['GET', 'POST'].includes(req.method)) return json(res, 404, { error: 'Not found' });
   const auth = String(req.headers.authorization || '');
   const ok = auth.startsWith('Bearer ') && await verifyToken(auth.slice(7), { workflow: 'release-review.yml', audience: AUDIENCE }).catch(() => null);
   if (!ok) return json(res, 403, { error: 'Forbidden' });
-  if (req.method === 'GET') return sendBuildForReview(res, url, { json, send });
+  if (req.method === 'GET') return sendBuildForReview(res, url, { json, send, buildEdit });
   let b; try { b = JSON.parse(await readBody(req, 30 * 1024 * 1024)); } catch { return json(res, 400, { error: 'Bad request' }); }
   const r = checkRequest(b); if (r.error) return json(res, 400, r);
   console.log(`release review: ${r.id}, ${r.pics.length} picture(s)`);
