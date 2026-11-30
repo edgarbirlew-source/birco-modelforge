@@ -72,10 +72,18 @@ export const elevenlabs = {
   },
 };
 
+/* The engine sleeps when nobody talks for a while (Railway serverless); the first call wakes it, and while it boots the
+   connection is refused or Railway answers 502/503. Keep trying for up to WAKE_MS. */
+const WAKE_MS = +process.env.MF_VOICE_ENGINE_WAKE_MS || 100000;
 async function engFetch(fetchImpl, path, body, ms) {
-  let r;
-  try { r = await fetchImpl(engineUrl() + path, { method: 'POST', headers: { Authorization: 'Bearer ' + engineKey(), 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(ms) }); }
-  catch (e) { console.error('voice: engine unreachable', e.name); throw new ProviderError('Our voice engine did not answer (it may be waking up). Try again in a moment.', 503); }
+  let r; const until = Date.now() + WAKE_MS;
+  for (let i = 0; ; i++) {
+    try { r = await fetchImpl(engineUrl() + path, { method: 'POST', headers: { Authorization: 'Bearer ' + engineKey(), 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(ms) }); }
+    catch (e) { r = null; if (e.name === 'TimeoutError' || Date.now() > until) { console.error('voice: engine unreachable', e.name); throw new ProviderError('Our voice engine did not answer (it may be waking up). Try again in a moment.', 503); } }
+    if (r && r.status !== 502 && r.status !== 503) break;
+    if (Date.now() > until) break;
+    await new Promise(ok => setTimeout(ok, Math.min(5000, 1000 * (i + 1))));
+  }
   if (!r.ok) {
     let msg = ''; try { msg = (await r.json()).error || ''; } catch (e) { }
     console.error('voice: engine refused', r.status, msg.slice(0, 120));
