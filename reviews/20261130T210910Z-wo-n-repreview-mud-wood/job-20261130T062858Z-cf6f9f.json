@@ -1,0 +1,93 @@
+{
+ "id": "job-20261130T062858Z-cf6f9f",
+ "title": "White Oak Plank Flooring",
+ "at": "2026-11-30T21:10:27.790Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A wood-grain material preview on a sphere and a flat ground plane; the light tan oak colour fits, but neither surface clearly reads as plank flooring because board edges and joints are not visible.",
+   "problems": [
+    {
+     "part": "ground plane (three-quarter view)",
+     "problem": "The wood texture reads as continuous grain with no visible plank seams, end joints or board widths. It does not look like plank flooring.",
+     "severity": "major"
+    },
+    {
+     "part": "ground plane texture",
+     "problem": "The tiling is obvious. The same dark streak marks repeat in a regular grid across the plane, and the grain is scaled very small for floorboards.",
+     "severity": "minor"
+    },
+    {
+     "part": "sphere surface (front, side and rear views)",
+     "problem": "Faint rectangular patches hint at planks, but the boards have no defined edges or gaps. The texture also pinches and stretches toward the top pole.",
+     "severity": "minor"
+    },
+    {
+     "part": "overall colour",
+     "problem": "The tone is a slightly greyish mid-tan. It is plausible for white oak but a little flat, with little grain contrast or figure such as ray fleck.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The wood material has a believable white oak colour and grain, but it does not read as plank flooring. No board edges or joints are visible on the floor plane, and the texture tiles in an obvious repeating pattern. Add clear plank layout with seams and staggered end joints at a realistic board scale, and reduce the visible repetition before release."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "texture preview sphere on a plane",
+   "problems": [
+    {
+     "part": "material texture",
+     "problem": "Lack of defined plank seams and distinct board layout",
+     "severity": "major"
+    },
+    {
+     "part": "sphere mapping",
+     "problem": "Pinching and texture stretching at the top pole",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset displays insufficient plank definition for flooring and exhibits visible UV pinching on the preview sphere."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The model reads as a generic wood material applied to a sphere and a flat plane, but does not convincingly represent white oak plank flooring.",
+   "problems": [
+    {
+     "part": "floor plane",
+     "problem": "No visible plank seams or plank pattern; texture is continuous and uniform, not resembling planks.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere",
+     "problem": "Texture stretching and visible polar distortion; wood grain is unnaturally mapped and does not match real wood behavior.",
+     "severity": "major"
+    },
+    {
+     "part": "material color",
+     "problem": "Color is dull and lacks the characteristic brightness and subtle grain contrast of white oak.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This submission does not visually communicate 'white oak plank flooring' due to the lack of plank seams and the unrealistic mapping of the wood texture. The material is applied generically and does not capture the look of real flooring. Please revise the texture to include clear plank divisions and improve the UV mapping, especially on the sphere, to avoid stretching and distortion."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "75034b5fd96057f232b1f3454421086b48e76bc7cbb4636ced3acecb837c1a8a",
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

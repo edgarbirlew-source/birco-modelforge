@@ -1,0 +1,99 @@
+{
+ "id": "job-20261130T045755Z-ddd192",
+ "title": "Rough Tree Bark",
+ "at": "2026-11-30T21:09:59.990Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 3,
+   "looks_like": "A material preview on a sphere and ground plane showing a cracked dry-mud or parched-earth pattern; it does not read as rough tree bark.",
+   "problems": [
+    {
+     "part": "Overall texture pattern (sphere and plane)",
+     "problem": "The pattern is irregular polygonal plates separated by thin dark cracks, which reads as dried mud or cracked clay. Tree bark needs elongated, mostly vertical ridges and furrows or flaking strips with a directional grain.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere silhouette and surface relief",
+     "problem": "The surface looks flat and smooth. The silhouette edge of the sphere stays perfectly round in every view, and the cracks are only painted on. 'Rough' bark should show visible depth from displacement or a strong normal map.",
+     "severity": "major"
+    },
+    {
+     "part": "Top pole of sphere (three-quarter and front views)",
+     "problem": "The texture pinches and swirls into small, dense, distorted cells at the pole, a typical spherical UV seam artifact.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere edges (front, side, rear views)",
+     "problem": "Near the silhouette the texture smears into streaky, stretched grain.",
+     "severity": "minor"
+    },
+    {
+     "part": "Ground plane (three-quarter view)",
+     "problem": "The repeating tile pattern is noticeable across the plane, and the crack scale is much smaller than on the sphere.",
+     "severity": "minor"
+    },
+    {
+     "part": "Plate surface detail",
+     "problem": "The fine fibrous noise inside each plate is low-contrast and looks uniform, with little colour variation such as moss, lichen or darker crevice tones.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "This material looks like cracked dry earth, not rough tree bark: it has polygonal plates instead of vertical furrowed ridges, and no real surface depth shows on the silhouette. It also has UV pinching at the sphere pole and visible tiling on the plane. Rework the pattern toward a directional bark structure with real relief before it goes into the library."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "cracked dry mud",
+   "problems": [
+    {
+     "part": "material / texture",
+     "problem": "texture pattern represents cracked earth rather than rough tree bark",
+     "severity": "major"
+    },
+    {
+     "part": "top pole of sphere",
+     "problem": "uv mapping pinch artifact at the pole",
+     "severity": "minor"
+    }
+   ],
+   "summary": "Asset texture resembles dried cracked soil instead of tree bark, accompanied by standard polar UV pinching."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "This looks like a cracked dry earth or mud texture, not rough tree bark.",
+   "problems": [
+    {
+     "part": "material/texture",
+     "problem": "The pattern is highly geometric and resembles cracked soil or dried mud, not the irregular, fibrous, and vertical texture typical of tree bark.",
+     "severity": "major"
+    },
+    {
+     "part": "material/texture",
+     "problem": "Color is uniform and lacks the tonal and organic variation expected in tree bark.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The current material does not convincingly represent rough tree bark. The pattern and coloration are more suited to dried earth. Please revise the texture to better match the organic, vertical, and fibrous qualities of real tree bark."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "d6364905e641f3e3e16585fb04bc7633b8073bb867166ab019ca429bd5018672",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}

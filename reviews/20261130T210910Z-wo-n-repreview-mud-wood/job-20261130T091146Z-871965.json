@@ -1,0 +1,104 @@
+{
+ "id": "job-20261130T091146Z-871965",
+ "title": "Overlapping Brown Hawk Feathers",
+ "at": "2026-11-30T21:11:26.400Z",
+ "reviews": [
+  {
+   "by": "Claude",
+   "model": "claude-opus-5-5",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "A brown tiling material on a preview sphere and ground plane that reads more like twisted rope, bark or woven fibre than overlapping hawk feathers, so it only loosely matches the brief.",
+   "problems": [
+    {
+     "part": "Overall texture pattern (sphere, all views)",
+     "problem": "The repeating elements are thin diagonal streaky lobes with no visible feather shape. There is no central shaft, no rounded or pointed vane tips and no clear shingled overlap, so the surface reads as rope or bark rather than feathers.",
+     "severity": "major"
+    },
+    {
+     "part": "Colouration",
+     "problem": "The colour is a uniform speckled grey-brown. It lacks the barring, rufous tones and pale edges typical of hawk plumage, so the subject is not identifiable.",
+     "severity": "major"
+    },
+    {
+     "part": "Ground plane",
+     "problem": "The texture is tiled at a very small scale and becomes high-frequency noise that looks like gravel or carpet. Its scale also clearly differs from the sphere.",
+     "severity": "major"
+    },
+    {
+     "part": "Sphere top pole (front, side and rear views)",
+     "problem": "The texture pinches and compresses toward the top pole, and the strands bunch into a smeared swirl.",
+     "severity": "minor"
+    },
+    {
+     "part": "Sphere silhouette edges",
+     "problem": "The texture smears into a dark noisy rim at grazing angles, which makes it look aliased and busy.",
+     "severity": "minor"
+    },
+    {
+     "part": "Texture detail",
+     "problem": "The image is noisy and over-sharpened, with visible repetition of the same diagonal strands across the sphere.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material is a coherent brown tiling texture, but it does not read as overlapping hawk feathers. It looks like bark or rope, with no feather shapes or hawk markings. Rework it with distinct, layered feather shapes with shafts and barred brown colouring, and fix the tiling scale and noise on the plane."
+  },
+  {
+   "by": "Gemini",
+   "model": "gemini-3.8-flash",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "braided rope or coarse knitted yarn",
+   "problems": [
+    {
+     "part": "surface material",
+     "problem": "Appears as woven or braided fibers rather than distinct overlapping hawk feathers.",
+     "severity": "major"
+    },
+    {
+     "part": "pattern alignment",
+     "problem": "Diagonal spiraling layout fails to represent natural plumage growth and layering.",
+     "severity": "minor"
+    }
+   ],
+   "summary": "The material reads as coarse textiles or rope rather than feathered plumage."
+  },
+  {
+   "by": "OpenAI",
+   "model": "gpt-4.1",
+   "verdict": "fix first",
+   "score": 4,
+   "looks_like": "The model reads as a generic, seamless, brown textured surface but does not convincingly resemble overlapping hawk feathers.",
+   "problems": [
+    {
+     "part": "sphere and plane (entire texture)",
+     "problem": "The texture appears as a repetitive, wavy brown pattern with no clear feather shapes, edges, or layering. There is no visible overlap or distinction between individual feathers, which is essential for the intended subject.",
+     "severity": "major"
+    },
+    {
+     "part": "sphere (texture mapping)",
+     "problem": "The texture is stretched and distorted at the poles of the sphere, further reducing the believability of feather detail.",
+     "severity": "major"
+    },
+    {
+     "part": "plane (texture tiling)",
+     "problem": "The tiling is very obvious and repetitive, breaking immersion and realism.",
+     "severity": "major"
+    }
+   ],
+   "summary": "The current texture does not convincingly represent overlapping hawk feathers. There are no visible feather shapes or layering, and the pattern is too repetitive and generic. Consider redesigning the texture to include distinct feather forms, edges, and natural variation, and ensure proper mapping to avoid stretching and obvious tiling."
+  }
+ ],
+ "all_answered": true,
+ "all_ready": false,
+ "ready_votes": 0,
+ "release": false,
+ "glb_sha256": "4f8d16996678c45512bad3edd40872b110b5e41598c442c6fafde72e938182b4",
+ "technical_failed": true,
+ "pictures": [
+  "three quarter",
+  "front",
+  "side left",
+  "rear"
+ ]
+}
