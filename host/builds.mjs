@@ -187,11 +187,11 @@ export const rigOf = v => { const r = String(v ?? '').trim().toLowerCase(); retu
 /* Material masters (PDF 17, 2026-11-29): `material` = "2k, 0.6 m" style text (resolution tier 1k/2k/4k and the real-world
    size of one tile). Present means the build makes a tiling PBR material (engine/materials) instead of a 3D model. */
 export const MATERIAL_RES = ['1k', '2k', '4k'];
-const MAT_CLASSES = { metal: /\b(metal|steel|stainless|alumin(i)?um|copper|brass|bronze|iron|chrome|zinc|galvani[sz]ed|tin|nickel|titanium)\b/i,
+const MAT_CLASSES = { leather: /\b(leather|suede|nubuck)\b/i, metal: /\b(metal|steel|stainless|alumin(i)?um|copper|brass|bronze|iron|chrome|zinc|galvani[sz]ed|tin|nickel|titanium)\b/i,
   glass: /\b(glass|glazing|mirror|acrylic|polycarbonate)\b/i, wood: /\b(wood|oak|maple|walnut|pine|cedar|cherry|birch|ash|teak|plywood|veneer|bamboo|timber|mdf|osb)\b/i,
   stone: /\b(stone|granite|marble|slate|limestone|travertine|quartz(ite)?|terrazzo|sandstone|basalt)\b/i, masonry: /\b(brick|block|cmu|masonry|stucco|plaster|mortar|grout)\b/i,
   concrete: /\b(concrete|cement|asphalt|gravel|aggregate)\b/i, ceramic: /\b(tile|ceramic|porcelain|enamel)\b/i,
-  fabric: /\b(fabric|carpet|rug|upholstery|textile|leather|vinyl|felt|canvas|linen|wool|cotton)\b/i, plastic: /\b(plastic|laminate|rubber|epoxy|resin|pvc|linoleum|lvt|lvp)\b/i,
+  fabric: /\b(fabric|carpet|rug|upholstery|textile|vinyl|felt|canvas|linen|wool|cotton)\b/i, plastic: /\b(plastic|laminate|rubber|epoxy|resin|pvc|linoleum|lvt|lvp)\b/i,
   organic: /\b(grass|soil|dirt|sand|moss|leaves|bark|mulch)\b/i };
 export function materialOf(v, text = '') {
   if (v == null || String(v).trim() === '' || /^(0|no|none|false)$/i.test(String(v).trim())) return null;

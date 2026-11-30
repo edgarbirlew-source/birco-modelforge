@@ -42,6 +42,20 @@ export const VIEW_WORDS = {
   right: 'Straight SIDE view of the same subject: it faces the RIGHT edge of the picture (its front points right).',
 };
 
+// Park benches and other long slatted seats: a "side" view must be the long profile so slats stay visible.
+// End-on elevations hide the slats behind the iron frame (AI review of the Victorian park bench, 2026-11-30).
+export function viewWordsFor(subject) {
+  const s = String(subject || '').toLowerCase();
+  const slatted = /\b(bench|pew|bleacher)\b/.test(s) || (/\bslats?\b/.test(s) && /\b(seat|chair|bench)\b/.test(s));
+  if (!slatted) return VIEW_WORDS;
+  return {
+    front: 'Straight-on FRONT view of the long face: the run of seat and back slats faces the camera, not the narrow end.',
+    left: 'Straight LONG-SIDE profile of the same subject: the camera looks at the long side so the thickness and gaps of the wood slats stay visible. Do not use the narrow end elevation as this view.',
+    back: 'Straight-on BACK view of the long face: seen from directly behind the backrest, slats still visible.',
+    right: 'Straight LONG-SIDE profile from the other long side: slat thickness and gaps stay visible. Do not use the narrow end elevation as this view.',
+  };
+}
+
 // Why a provider refused, in plain words, from its error body (never includes the key). 429 means either a short-term
 // rate limit (worth one retry) or a used-up quota/billing limit (not worth retrying; move to the next provider).
 async function refusal(r, who) {
@@ -97,13 +111,14 @@ export async function drawReferences(subject, { onStep = () => {} } = {}) {
   await onStep('Looking up what it looks like');
   const description = await lookUp(subject);
   const about = `Subject: ${subject}.` + (description ? ` What it looks like: ${description}` : '');
+  const views = viewWordsFor(subject);
   await onStep('Drawing the front view');
-  const front = await draw(`${about}\n${VIEW_WORDS.front}\n${LOOK}`, null);
+  const front = await draw(`${about}\n${views.front}\n${LOOK}`, null);
   if (!front) throw Object.assign(new Error('no image key'), { status: 'nokey' });
   const out = [{ view: 'front', buf: front.buf, ext: front.mime.includes('png') ? 'png' : front.mime.includes('webp') ? 'webp' : 'jpg', by: front.by }];
   for (const v of ['left', 'back', 'right']) {
     await onStep(`Drawing the ${v === 'back' ? 'back' : v + ' side'} view`);
-    try { const im = await draw(`This picture shows ${subject}. Draw the very same ${subject} (same model, colours, wheels, details and proportions) from another angle.\n${VIEW_WORDS[v]}\n${LOOK}`, { buf: front.buf, mime: front.mime }, front.by);
+    try { const im = await draw(`This picture shows ${subject}. Draw the very same ${subject} (same model, colours, wheels, details and proportions) from another angle.\n${views[v]}\n${LOOK}`, { buf: front.buf, mime: front.mime }, front.by);
       out.push({ view: v, buf: im.buf, ext: im.mime.includes('png') ? 'png' : im.mime.includes('webp') ? 'webp' : 'jpg', by: im.by }); }
     catch { /* a missing view is fine: the build uses the views that came out */ }
   }

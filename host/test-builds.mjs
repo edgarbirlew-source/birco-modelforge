@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import { writeFileSync } from 'node:fs';
 import { readInstruction, understand, facesOf, pickViews, heightOf, folderOf, rigOf, materialOf } from './builds.mjs';
+import { VIEW_WORDS, viewWordsFor } from './references.mjs';
 import { scaleGlb, gpuJob } from '../tools/app_builds.mjs';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -239,6 +240,13 @@ try {
   assert.equal(folderOf('../../etc//passwd'), 'etc/passwd'); assert.equal(folderOf(''), null); assert.equal(rigOf('Quadruped'), 'quadruped'); assert.equal(rigOf('snake'), null);
   assert.deepEqual(materialOf('2k, 0.6 m', 'white oak plank flooring'), { res: '2k', tile_m: 0.6, class: 'wood' });
   assert.deepEqual(materialOf('4k 24 in', 'brushed stainless steel'), { res: '4k', tile_m: 0.6096, class: 'metal' }); assert.equal(materialOf('', 'x'), null);
+  assert.equal(materialOf('2k, 1 m', 'Brown Leather').class, 'leather');
+  assert.equal(materialOf('2k, 1 m', 'linen fabric').class, 'fabric');
+  assert.ok(!/LONG-SIDE/.test(viewWordsFor('red sports car').left));
+  assert.equal(viewWordsFor('red sports car').left, VIEW_WORDS.left);
+  assert.match(viewWordsFor('Victorian park bench').left, /LONG-SIDE/);
+  assert.match(viewWordsFor('Victorian park bench').right, /narrow end elevation/);
+
   res = await fetch(base + '/api/inbox/builds/create' + K, { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ instruction: 'make white oak plank flooring', material: '2k, 0.6 m', category: 'PDF 17 Universal Materials and Textures/Wood' }) });
   d = await res.json(); assert.equal(res.status, 200, JSON.stringify(d));

@@ -23,6 +23,7 @@ NEG = ('perspective, vanishing point, shadow, cast shadow, vignette, lighting gr
 HINTS = {
     'metal': 'one continuous solid metal surface, no pattern',
     'glass': 'uniform fine matte frosted surface, almost even pale colour, subtle fine grain, no pattern',
+    'leather': 'finished leather hide, visible pores and natural crease lines, soft satin sheen only as grain, no grid',
     'plastic': 'one continuous smooth molded surface, no pattern',
     'organic': 'natural irregular surface, random organic distribution, no grid, no repeating shapes',
     'stone': 'natural stone surface, irregular natural variation',
@@ -31,7 +32,8 @@ HINTS = {
 GROUND_WORDS = ('snow', 'gravel', 'sand', 'soil', 'mud', 'dirt', 'ice', 'water', 'grass', 'leaves', 'moss', 'asphalt')
 GUARDS = [  # (negative words, words in the request that allow them)
     ('isolated object, scattered pieces, plain background', ()),
-    ('voronoi cells, crackle', ('crack', 'craquel', 'dry earth', 'mud', 'cell')),
+    ('voronoi cells, crackle, mosaic, stained glass, lead came, turtle shell, honeycomb',
+     ('crack', 'craquel', 'dry earth', 'mud', 'cell', 'mosaic', 'stained')),
     ('cobblestone, bricks, tiles, grout lines',
      ('brick', 'tile', 'cobble', 'paver', 'paving', 'mosaic', 'flagstone', 'fieldstone')),
     ('wicker, woven, basket weave',
@@ -52,6 +54,13 @@ def prompt_for(job):
     lw = words.lower()
     hint = 'loose natural ground surface, random irregular distribution, no grid, no repeating shapes' \
         if any(g in lw for g in GROUND_WORDS) else HINTS.get(cls, '')
+    if 'leather' in lw or 'suede' in lw:
+        hint = HINTS['leather']
+    if cls == 'glass' or 'glass' in lw:
+        if any(k in lw for k in ('frost', 'etched', 'sandblast', 'matte', 'translucent')):
+            hint = 'full-frame even milky frosted glass, fine uniform grain, soft light diffusion, no cells'
+        else:
+            hint = hint or HINTS.get('glass', '')
     if cls == 'metal' and 'brushed' in lw:
         hint += ', fine straight parallel brushed grain lines'
     return ('full-frame close-up photograph of a %s surface filling the entire image edge to edge, seamless tileable texture, '

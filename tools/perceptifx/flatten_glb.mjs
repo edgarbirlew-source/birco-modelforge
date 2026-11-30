@@ -21,21 +21,26 @@ function mul(m, v) { // column-major 4x4 * vec3 (point)
 function mulDir(m, v) { return [m[0]*v[0]+m[4]*v[1]+m[8]*v[2], m[1]*v[0]+m[5]*v[1]+m[9]*v[2], m[2]*v[0]+m[6]*v[1]+m[10]*v[2]]; }
 
 const images = new Map();
+function texFile(tex) {
+  if (!tex) return null;
+  if (!images.has(tex)) {
+    const ext = (tex.getMimeType() || 'image/png').split('/')[1].replace('jpeg', 'jpg');
+    const file = `tex${images.size}.${ext}`;
+    fs.writeFileSync(path.join(outdir, file), Buffer.from(tex.getImage()));
+    images.set(tex, file);
+  }
+  return images.get(tex);
+}
 const mats = root.listMaterials();
 const matOut = mats.map((m, i) => {
-  const tex = m.getBaseColorTexture();
-  let image = null;
-  if (tex) {
-    if (!images.has(tex)) {
-      const ext = (tex.getMimeType() || 'image/png').split('/')[1].replace('jpeg', 'jpg');
-      const file = `tex${images.size}.${ext}`;
-      fs.writeFileSync(path.join(outdir, file), Buffer.from(tex.getImage()));
-      images.set(tex, file);
-    }
-    image = images.get(tex);
-  }
-  return { index: i, name: m.getName() || `material_${i}`, baseColorFactor: m.getBaseColorFactor(), image,
-           metallic: m.getMetallicFactor(), roughness: m.getRoughnessFactor(), alphaMode: m.getAlphaMode(), extras: m.getExtras() || {} };
+  const trans = m.getExtension && m.getExtension('KHR_materials_transmission');
+  return { index: i, name: m.getName() || `material_${i}`, baseColorFactor: m.getBaseColorFactor(),
+           image: texFile(m.getBaseColorTexture()),
+           normalImage: texFile(m.getNormalTexture ? m.getNormalTexture() : null),
+           mrImage: texFile(m.getMetallicRoughnessTexture ? m.getMetallicRoughnessTexture() : null),
+           metallic: m.getMetallicFactor(), roughness: m.getRoughnessFactor(), alphaMode: m.getAlphaMode(),
+           transmission: trans && trans.getTransmissionFactor ? trans.getTransmissionFactor() : 0,
+           extras: m.getExtras() || {} };
 });
 
 const prims = [];
