@@ -1,6 +1,7 @@
-A realistic 3D avatar of a teenage boy (Cohen), made from a photo scan, used in a phone 3D viewer (not a game). The extra pictures were taken in the app's Workbench at phone size. They show:
-1) the hair picker on a bald base head: his own hair, None (bald), a buzz cut, a knit beanie with a fold-up cuff, and a six-panel cap with a curved bill;
-2) glasses and sunglasses made for his face;
-3) and 4) the hoodie recoloured red, at the neck join and during the Cheer move (arms up). It should have no holes or see-through slits;
-5) the legs with shorts. The skin tone should be even, with no seam above the knees.
-Judge the realism and fit of the hair, hats and glasses, and look for holes, gaps or seams.
+A realistic 3D avatar of a teenage boy (Cohen), made from a photo scan, used in a phone 3D viewer (not a game). The extra pictures were taken live in the app's Workbench at phone size (412x915) on 2026-11-30. They show:
+1) and 2) the hair picker on a bald base head, front and back: his own hair, None (bald), a buzz cut, a knit beanie with a fold-up cuff, and a six-panel cap with a curved bill (short hair shows below the hats);
+3) glasses and sunglasses made for his face; the arms run back over his hair to his ears;
+4) the grey hoodie (default) and the hoodie recoloured red. It should have no holes, slits or blotches;
+5) the Cheer move (arms up) with the hoodie painted red, the legs with shorts, and the shoes and socks.
+In the Cheer side views a raised hand can overlap the head on screen; the hand is about half a metre out to the side, not touching the head.
+Judge the realism and fit of the hair, hats and glasses, and look for holes, gaps, seams or blotches.
