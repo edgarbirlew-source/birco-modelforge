@@ -65,7 +65,17 @@ front = ((head.vertices - head.vertices.mean(0)) @ G['fwd']) > -0.01
 wn = (~fzv) & (hy < 1.36)
 w8 = np.clip((1.365 - hy) / 0.02, 0, 1) * wn * np.maximum(np.clip((Lh - Lj * 1.1) / (Lj * 0.3), 0, 1),   # pale neck
                                                           np.clip((Lj * 0.75 - Lh) / (Lj * 0.3), 0, 1) * front * (hy < 1.335))  # dark hood shadow under the jaw
-hcol = hcol * (1 - w8[:, None]) + jaw_rgb[None] * (Lh / Lj)[:, None] ** 0.3 * w8[:, None]
+# under the jaw (not the face part, front half): one even skin tone, smoothed over the mesh so no blotches stay
+w8 = np.maximum(w8, ((~fzv) & front & (hy < 1.36)).astype(float) * np.clip((1.36 - hy) / 0.012, 0, 1))
+hcol = hcol * (1 - w8[:, None]) + jaw_rgb[None] * np.clip(Lh / Lj, 0.85, 1.1)[:, None] ** 0.3 * w8[:, None]
+from scipy.sparse import coo_matrix, diags
+E_ = np.r_[head.faces[:, [0, 1]], head.faces[:, [1, 2]], head.faces[:, [2, 0]]]
+Aj = coo_matrix((np.ones(len(E_)), (E_[:, 0], E_[:, 1])), shape=(len(head.vertices),) * 2).tocsr(); Aj = ((Aj + Aj.T) > 0).astype(float)
+Lp = diags(1 / np.maximum(np.asarray(Aj.sum(1)).ravel(), 1)) @ Aj
+sm = hcol.copy()
+for _ in range(30): sm = Lp @ sm
+ws = np.clip(w8 * 1.5, 0, 1) * (~fzv)
+hcol = hcol * (1 - ws[:, None]) + sm * ws[:, None]
 print('neck skin matched on', int((w8 > 0).sum()), 'verts; jaw skin', jaw_rgb.round(3))
 # his skin tone low on the head (jaw and nape skin, not hair), used to tint the visible neck of the old under-body
 hsv2 = cv2.cvtColor((np.clip(hcol, 0, 1)[None] * 255).astype(np.uint8), cv2.COLOR_RGB2HSV)[0].astype(float)
@@ -84,8 +94,8 @@ for n, g in base.geometry.items():
             nk = g.submesh([np.where(cn)[0]], append=True); rest = g.submesh([np.where(~cn)[0]], append=True)
             vc = np.asarray(nk.visual.to_color().vertex_colors)                       # texture sampled per vertex (sRGB)
             vc = np.broadcast_to(vc.reshape(-1, vc.shape[-1])[:, :3], (len(nk.vertices), 3)).astype(float) / 255
-            vl = vc ** 2.2; gain = skin_lin / np.maximum(np.median(vl, 0), 1e-4)
-            nk.visual = trimesh.visual.ColorVisuals(nk, vertex_colors=(np.clip(vl * gain, 0, 1) * 255).astype(np.uint8))
+            vl = vc ** 2.2; lr = np.clip((vl @ [0.3, 0.59, 0.11]) / max(np.median(vl @ [0.3, 0.59, 0.11]), 1e-4), 0.88, 1.08)
+            nk.visual = trimesh.visual.ColorVisuals(nk, vertex_colors=(np.clip(skin_lin[None] * lr[:, None], 0, 1) * 255).astype(np.uint8))  # his skin, no old hair specks
             sc.add_geometry(nk, geom_name=n + '__neck'); g = rest
     sc.add_geometry(g, geom_name=n)
 for n, g in clothes.items():                                      # clothes stay whole (copy re-packs their attributes for export)
@@ -94,7 +104,7 @@ for n, g in clothes.items():                                      # clothes stay
     if n == 'top__photo':
         # the hoodie piece also carries a ring of the old scan's neck skin above the collar: match it to his skin
         tcn = g.triangles_center; fr = ((tcn - head.vertices.mean(0)) @ G['fwd']) > 0.0
-        cn = (np.abs(tcn[:, 0]) < 0.09) & (((tcn[:, 1] > 1.22) & fr) | ((tcn[:, 1] > 1.275) & ~fr))   # above the collar / hood
+        cn = (np.abs(tcn[:, 0]) < 0.125) & (((tcn[:, 1] > 1.20) & fr) | ((tcn[:, 1] > 1.275) & ~fr))   # above the collar / hood
         vc = np.asarray(g.submesh([np.where(cn)[0]], append=True).visual.to_color().vertex_colors)[:, :3].astype(float) / 255
         nk = g.submesh([np.where(cn)[0]], append=True); hsn = cv2.cvtColor((vc[None] * 255).astype(np.uint8), cv2.COLOR_RGB2HSV)[0].astype(float)
         sk = (hsn[:, 1] > 45) | (hsn[:, 2] < 90)                 # skin, or dark hair specks (the grey hoodie is neither)
