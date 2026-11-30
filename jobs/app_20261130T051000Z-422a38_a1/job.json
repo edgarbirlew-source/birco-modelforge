@@ -1,0 +1,57 @@
+{
+ "id": "app_20261130T051000Z-422a38_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T051000Z-422a38: owner's instruction \"make an exposed ceiling HVAC supply duct section, galvanized steel rectangular duct with a round flexible branch duct to a square four-way ceiling diffuser and hanger rods, real-world size about 3.0 m long, photorealistic tenant build-out materials\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261130T051000Z-422a38",
+  "name": "Ceiling HVAC Duct",
+  "kind": "object",
+  "purpose": "exposed ceiling detail for tenant build-out interior",
+  "instruction": "make an exposed ceiling HVAC supply duct section, galvanized steel rectangular duct with a round flexible branch duct to a square four-way ceiling diffuser and hanger rods, real-world size about 3.0 m long, photorealistic tenant build-out materials",
+  "size": {
+   "length_m": 3,
+   "basis": "owner said about 3.0 m long, not measured"
+  },
+  "faces": 300000,
+  "views": null,
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Commercial Tenant Build-Out",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T051000Z-422a38&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T051000Z-422a38&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T051000Z-422a38&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T051000Z-422a38&n=3"
+   }
+  ]
+ }
+}

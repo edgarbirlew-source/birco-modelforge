@@ -1,0 +1,68 @@
+{
+ "id": "app_20261130T061928Z-1d3195_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "left": "photo_1.png",
+  "back": "photo_3.png",
+  "right": "photo_2.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T061928Z-1d3195: owner's instruction \"make an 1880s cast-iron wood-burning kitchen cook stove, black iron firebox, oven doors, nickel trim, stovepipe, realistic worn cast iron and nickel textures for PDF 15 Historical and Cultural > Frontier Town 1880s\". Owner-uploaded photos; built from the front, left, back, right views together.",
+ "app_build": {
+  "id": "20261130T061928Z-1d3195",
+  "name": "Cast Iron Cook Stove",
+  "kind": "object",
+  "purpose": "Frontier Town 1880s historical and cultural scenery",
+  "instruction": "make an 1880s cast-iron wood-burning kitchen cook stove, black iron firebox, oven doors, nickel trim, stovepipe, realistic worn cast iron and nickel textures for PDF 15 Historical and Cultural > Frontier Town 1880s",
+  "size": {
+   "length_m": 1.1,
+   "basis": "typical 1880s cast-iron wood-burning kitchen range, about 1.1 m wide, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "left": 1,
+   "back": 3,
+   "right": 2
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 15 Historical and Cultural/Frontier Town 1880s",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T061928Z-1d3195&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T061928Z-1d3195&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T061928Z-1d3195&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T061928Z-1d3195&n=3"
+   }
+  ]
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "job": {
+  "id": "app_20261130T051000Z-baeb00_a1",
+  "model": "hunyuan3d_2",
+  "images": [
+   "photo_0.png",
+   "photo_1.png",
+   "photo_2.png",
+   "photo_3.png"
+  ],
+  "device": "gpu",
+  "texture": true,
+  "gpu_attempt": 1,
+  "gpu_max_faces": 300000,
+  "gpu_octree_resolution": 512,
+  "seed": 1234,
+  "source": "ModelForge app build 20261130T051000Z-baeb00: owner's instruction \"make a suspended acoustic ceiling grid section, white T-bar grid with 600 x 600 mm mineral fibre tiles and one 600 x 1200 mm recessed LED troffer light panel, real-world size about 2.4 m by 2.4 m, photorealistic tenant build-out materials\". Owner-uploaded photos; the first is the input.",
+  "app_build": {
+   "id": "20261130T051000Z-baeb00",
+   "name": "Acoustic Ceiling Grid",
+   "kind": "object",
+   "purpose": "photorealistic tenant build-out ceiling section",
+   "instruction": "make a suspended acoustic ceiling grid section, white T-bar grid with 600 x 600 mm mineral fibre tiles and one 600 x 1200 mm recessed LED troffer light panel, real-world size about 2.4 m by 2.4 m, photorealistic tenant build-out materials",
+   "size": {
+    "length_m": 2.4,
+    "basis": "owner said about 2.4 m by 2.4 m section, not measured"
+   },
+   "faces": 300000,
+   "views": null,
+   "attempt": 1,
+   "type": "model",
+   "material": null,
+   "rig": null,
+   "folder": "PDF 19 Architectural Specialty Interiors/Commercial Tenant Build-Out",
+   "photos": [
+    {
+     "n": 0,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T051000Z-baeb00&n=0"
+    },
+    {
+     "n": 1,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T051000Z-baeb00&n=1"
+    },
+    {
+     "n": 2,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T051000Z-baeb00&n=2"
+    },
+    {
+     "n": 3,
+     "ext": "png",
+     "url": "/api/inbox/builds/photo?id=20261130T051000Z-baeb00&n=3"
+    }
+   ]
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":22.1336896706}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":22.1336896706}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":22.1336896706,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [],
+ "cloud": "COMMUNITY",
+ "pod_id": "7prwu3j0bevab7",
+ "gpu": "NVIDIA GeForce RTX 4090",
+ "usd_per_hour": 0.34,
+ "job_uploaded_s": 34.5,
+ "device": "NVIDIA GeForce RTX 4090",
+ "code": "github.com/Tencent/Hunyuan3D-2@f8db63096c8282cb27354314d896feba5ba6ff8a",
+ "licence": "Tencent Hunyuan 3D 2.0 Community License (not EU/UK/KR; >1M MAU needs a Tencent licence)",
+ "model": "tencent/Hunyuan3D-2/hunyuan3d-dit-v2-0",
+ "model_load_s": 145.3,
+ "cleanup": "pymeshlab floater + degenerate-face removal",
+ "shape_s": 47.9,
+ "steps": 50,
+ "octree_resolution": 512,
+ "mesh": {
+  "vertices": 360773,
+  "faces": 721542,
+  "watertight": true,
+  "components": 1
+ },
+ "reduced_faces": 300000,
+ "texture_s": 667.1,
+ "texture_from": "the photo",
+ "pod_total_s": 1064.1,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 1112.3,
+ "cost_usd_estimate": 0.1051,
+ "finished_utc": "2026-11-30T06:48:45Z"
+}

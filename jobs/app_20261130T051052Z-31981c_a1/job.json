@@ -1,0 +1,66 @@
+{
+ "id": "app_20261130T051052Z-31981c_a1",
+ "model": "hunyuan3d_2mv",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "views": {
+  "front": "photo_0.png",
+  "back": "photo_2.png",
+  "right": "photo_1.png"
+ },
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T051052Z-31981c: owner's instruction \"make an open office workstation desk, height-adjustable desk with a white laminate top on a steel frame, fabric privacy screen and a pedestal drawer unit, real-world size about 1.5 m wide and 0.75 m deep, photorealistic tenant build-out materials\". Owner-uploaded photos; built from the front, back, right views together.",
+ "app_build": {
+  "id": "20261130T051052Z-31981c",
+  "name": "Office Workstation Desk",
+  "kind": "object",
+  "purpose": "open office tenant build-out scenery",
+  "instruction": "make an open office workstation desk, height-adjustable desk with a white laminate top on a steel frame, fabric privacy screen and a pedestal drawer unit, real-world size about 1.5 m wide and 0.75 m deep, photorealistic tenant build-out materials",
+  "size": {
+   "length_m": 1.5,
+   "basis": "owner said about 1.5 m wide and 0.75 m deep, not measured"
+  },
+  "faces": 300000,
+  "views": {
+   "front": 0,
+   "back": 2,
+   "right": 1
+  },
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Commercial Tenant Build-Out",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T051052Z-31981c&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T051052Z-31981c&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T051052Z-31981c&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T051052Z-31981c&n=3"
+   }
+  ]
+ }
+}

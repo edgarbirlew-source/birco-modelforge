@@ -1,0 +1,57 @@
+{
+ "id": "app_20261130T051000Z-baeb00_a1",
+ "model": "hunyuan3d_2",
+ "images": [
+  "photo_0.png",
+  "photo_1.png",
+  "photo_2.png",
+  "photo_3.png"
+ ],
+ "device": "gpu",
+ "texture": true,
+ "gpu_attempt": 1,
+ "gpu_max_faces": 300000,
+ "gpu_octree_resolution": 512,
+ "seed": 1234,
+ "source": "ModelForge app build 20261130T051000Z-baeb00: owner's instruction \"make a suspended acoustic ceiling grid section, white T-bar grid with 600 x 600 mm mineral fibre tiles and one 600 x 1200 mm recessed LED troffer light panel, real-world size about 2.4 m by 2.4 m, photorealistic tenant build-out materials\". Owner-uploaded photos; the first is the input.",
+ "app_build": {
+  "id": "20261130T051000Z-baeb00",
+  "name": "Acoustic Ceiling Grid",
+  "kind": "object",
+  "purpose": "photorealistic tenant build-out ceiling section",
+  "instruction": "make a suspended acoustic ceiling grid section, white T-bar grid with 600 x 600 mm mineral fibre tiles and one 600 x 1200 mm recessed LED troffer light panel, real-world size about 2.4 m by 2.4 m, photorealistic tenant build-out materials",
+  "size": {
+   "length_m": 2.4,
+   "basis": "owner said about 2.4 m by 2.4 m section, not measured"
+  },
+  "faces": 300000,
+  "views": null,
+  "attempt": 1,
+  "type": "model",
+  "material": null,
+  "rig": null,
+  "folder": "PDF 19 Architectural Specialty Interiors/Commercial Tenant Build-Out",
+  "photos": [
+   {
+    "n": 0,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T051000Z-baeb00&n=0"
+   },
+   {
+    "n": 1,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T051000Z-baeb00&n=1"
+   },
+   {
+    "n": 2,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T051000Z-baeb00&n=2"
+   },
+   {
+    "n": 3,
+    "ext": "png",
+    "url": "/api/inbox/builds/photo?id=20261130T051000Z-baeb00&n=3"
+   }
+  ]
+ }
+}
