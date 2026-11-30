@@ -294,8 +294,24 @@ async function rigMade() {
   }
 }
 
+// Scene kit from finished builds (workflow input kit = "Title | Folder | id, id, ..."): the app packs them into one kit
+// with an Approve / Deny per asset and files each build in the folder (host/build-kits.mjs). No GPU, no cost.
+export function parseKit(v) {
+  const [title, folder, ids] = String(v || '').split('|').map(x => x.trim());
+  const members = String(ids || '').split(/[,\s]+/).map(x => x.replace(/^job-/, '')).filter(Boolean);
+  return title && folder && members.length >= 2 ? { title, folder, members } : null;
+}
+async function kitMade() {
+  const k = parseKit(process.env.MF_KIT);
+  if (!k) throw new Error('kit input must be: Title | Folder | build id, build id, ... (two or more builds)');
+  const r = await fetch(APP + '/api/inbox/builds/kit', { method: 'POST', headers: { ...(await auth()), 'Content-Type': 'application/json' }, body: JSON.stringify(k) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error('kit not made: ' + r.status + ' ' + (j.error || ''));
+  console.log('kit made', j.kit.id, j.kit.title, '->', j.kit.folder, '(' + j.kit.members.length + ' builds)', APP + '/models/?m=kit-' + j.kit.id);
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const run = { poll, prepare, finish, split, rig: rigMade }[cmd];
-  if (!run || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish|split|rig WORK [GJ RUN]'); process.exit(2); }
+  const run = { poll, prepare, finish, split, rig: rigMade, kit: kitMade }[cmd];
+  if (!run || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish|split|rig|kit WORK [GJ RUN]'); process.exit(2); }
   await run();
 }

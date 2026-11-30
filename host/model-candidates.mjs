@@ -3,6 +3,7 @@ import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { packStaticKit } from './candidate-kit-pack.mjs';
+import { buildKitCatalog, createBuildKit, decideBuildMember } from './build-kits.mjs';
 
 const route = '/api/model-candidates';
 const batchKits = [
@@ -13,20 +14,25 @@ const batchKits = [
 const kitMembers = (staged, kit) => kit.memberIds.map(id => staged.find(item => item.id === id));
 const kitCache = new Map();
 
+// level.file: an absolute path on the volume (kits made from app builds, build-kits.mjs); level.path: under public/
+const levelFile = (root, level) => level.file || join(root, level.path);
 function kitExport(root, staged, kit) {
-  if (!kitCache.has(kit.id)) {
+  // keyed by the members' exact revisions too: a build kit changes when a member is rebuilt or the kit is edited
+  const key = kit.id + ':' + kitMembers(staged, kit).map(item => item.revision).join(',');
+  if (!kitCache.has(key)) {
+    for (const k of kitCache.keys()) if (k.startsWith(kit.id + ':')) kitCache.delete(k);
     const work = (async () => {
       const members = await Promise.all(kitMembers(staged, kit).map(async item => ({
         id: item.id, title: item.title, version: item.version, revision: item.revision,
         levels: await Promise.all(item.levels.map(async level => ({
-          id: level.id, sha256: level.sha256, bytes: await readFile(join(root, level.path)),
+          id: level.id, sha256: level.sha256, bytes: await readFile(levelFile(root, level)),
         }))),
       })));
       return packStaticKit({ id: kit.id, title: kit.title, members }, { gallery: true, spacing: kit.spacing });
-    })().catch(error => { kitCache.delete(kit.id); throw error; });
-    kitCache.set(kit.id, work);
+    })().catch(error => { kitCache.delete(key); throw error; });
+    kitCache.set(key, work);
   }
-  return kitCache.get(kit.id);
+  return kitCache.get(key);
 }
 const storeDir = process.env.MF_CANDIDATE_DECISIONS_DIR || '/data/candidate-decisions';
 const storePath = join(storeDir, 'decisions.json');
@@ -150,18 +156,22 @@ async function readCatalog(root) {
   return { staged, seeded, kits };
 }
 
-async function readBody(req) {
+async function readBody(req, limit = 2048) {
   let raw = '';
   for await (const chunk of req) {
     raw += chunk;
-    if (raw.length > 2048) return null;
+    if (raw.length > limit) return null;
   }
   try { return JSON.parse(raw); } catch { return null; }
 }
 
 export async function handleModelCandidates(req, res, url, { json, serveFile, root }) {
   catalog ??= readCatalog(root).catch(error => { catalog = undefined; throw error; });
-  const { staged, seeded, kits } = await catalog;
+  const fixed = await catalog, built = await buildKitCatalog();
+  const fixedIds = new Set([...fixed.staged.map(item => item.id), ...fixed.kits.map(kit => kit.id)]);
+  const builtKits = built.kits.filter(kit => !fixedIds.has(kit.id));
+  const staged = [...fixed.staged, ...built.candidates.filter(item => !fixedIds.has(item.id))];
+  const { seeded } = fixed, kits = [...fixed.kits, ...builtKits];
   if (url.pathname === route && req.method === 'GET') {
     const decisions = await loadDecisions();
     return json(res, 200, { kits: kits.map(kit => ({
@@ -169,9 +179,15 @@ export async function handleModelCandidates(req, res, url, { json, serveFile, ro
       glb: route + '/kit?' + new URLSearchParams({ id: kit.id }),
     })), candidates: staged.map(model => ({
       ...model,
-      levels: model.levels.map(({ path, ...level }) => level),
-      decision: decisions[model.revision] ?? seeded.get(model.revision) ?? null,
+      levels: model.levels.map(({ path, file, ...level }) => level),
+      decision: model.build ? model.decision : decisions[model.revision] ?? seeded.get(model.revision) ?? null,
     })) });
+  }
+  if (url.pathname === route + '/build-kit' && req.method === 'POST') { // the signed-in owner makes a kit from finished builds
+    if (req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Use the Models screen to make a kit.' });
+    const body = await readBody(req, 8192);
+    if (!body) return json(res, 400, { error: 'bad request' });
+    const [code, out] = await createBuildKit(body); return json(res, code, out);
   }
   if (url.pathname === route + '/kit' && ['GET', 'HEAD'].includes(req.method)) {
     const kit = kits.find(item => item.id === url.searchParams.get('id'));
@@ -184,7 +200,7 @@ export async function handleModelCandidates(req, res, url, { json, serveFile, ro
     const model = staged.find(item => item.id === url.searchParams.get('id') && item.revision === url.searchParams.get('revision'));
     const level = model?.levels.find(item => item.id === url.searchParams.get('lod'));
     if (!level) return json(res, 404, { error: 'This candidate export is unavailable. Reload Models.' });
-    return serveFile(req, res, route + '/file', join(root, level.path));
+    return serveFile(req, res, route + '/file', levelFile(root, level));
   }
   if (url.pathname === route + '/decision' && req.method === 'POST') {
     if (req.headers['x-mf'] !== '1') return json(res, 403, { error: 'Use the Models screen to save a decision.' });
@@ -192,6 +208,7 @@ export async function handleModelCandidates(req, res, url, { json, serveFile, ro
     if (!body || !['approve', 'deny'].includes(body.decision)) return json(res, 400, { error: 'Choose Approve or Deny.' });
     const model = staged.find(item => item.id === body.id && item.revision === body.revision);
     if (!model) return json(res, 409, { error: 'The candidate changed. Reload Models before deciding.' });
+    if (model.build) { const [code, out] = await decideBuildMember(model, body.decision); return json(res, code, out); }
     const entry = await serialized(async () => {
       const decisions = await loadDecisions();
       if (decisions[model.revision]?.decision === body.decision) return decisions[model.revision];

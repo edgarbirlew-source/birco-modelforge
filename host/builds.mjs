@@ -377,6 +377,13 @@ export async function handleBuilds(req, res, url, { json, send, security, authed
       try { const st = await stat(f); res.writeHead(200, { ...security, 'Content-Type': 'application/octet-stream', 'Content-Length': st.size }); return await pipeline(createReadStream(f), res); }
       catch { if (!res.headersSent) return send(res, 404, 'Not found'); return; }
     }
+    // Scene kits from finished builds (build-kits.mjs): the workflow input `kit` lists builds to pack into one kit and
+    // files each member in the kit's folder. No GPU, no cost.
+    if (p === '/api/inbox/builds/kit' && req.method === 'POST') {
+      let b; try { b = await body(req); } catch { return json(res, 400, { error: 'bad request' }); }
+      const { createBuildKit } = await import('./build-kits.mjs');
+      const [code, out] = await createBuildKit(b || {}); return json(res, code, out);
+    }
     // Part splitting (engine/parts): the workflow fetches a finished one-piece model, splits it into named parts and
     // sends the split copy back as model_parts.glb. model.glb, the build as made, is never replaced.
     if (p === '/api/inbox/builds/unsplit' && req.method === 'GET') {
