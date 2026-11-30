@@ -9,6 +9,8 @@
 //   node tools/app_builds.mjs split   WORK GJ RUN       split each finished one-piece model into named parts (engine/parts),
 //                                                       send the split copy back; MF_SPLIT=id,id also splits builds made before
 //   node tools/app_builds.mjs rig     WORK GJ RUN       MF_RIG_IDS=id:quadruped,id:flyer rigs builds made before (CPU, no cost)
+//   node tools/app_builds.mjs repreview WORK GJ         re-run derive_pbr.py on existing albedos (CPU, no GPU) and send the
+//                                                       cleaned preview sphere to the app. MF_IDS=id,id limits the set.
 //
 // Workflow inputs added 2026-11-29 (all optional): MF_CATEGORY (folder path shown on the Models page), MF_RIG (humanoid,
 // quadruped, flyer or auto: rig the finished model on the runner's CPU with host/rig.mjs, no cost) and MF_MATERIAL
@@ -325,6 +327,56 @@ export function reviewDispatchPlan(ids, { runId, ref = 'main' } = {}) {
 
 // After a successful finish, start release-review.yml once with every succeeded id from this run
 // (one dispatch, so the one-pending-run concurrency group does not drop a sibling).
+
+// CPU-only backfill (Edgar 2026-11-30): pre-#575 material previews had 1.56% zero-area pole triangles. #575 already
+// skips those in derive_pbr.py for new builds. This re-runs that function on albedos already on mf-gen-jobs and
+// posts the new preview.glb (and maps) to the app. No RunPod job is started.
+async function repreview() {
+  if (!GJ) throw new Error('repreview needs the mf-gen-jobs checkout as the third argument');
+  const want = (process.env.MF_IDS || '').split(',').map(s => s.trim().replace(/^job-/, '')).filter(Boolean);
+  const root = join(GJ, 'jobs');
+  const dirs = (await readdir(root, { withFileTypes: true })).filter(d => d.isDirectory() && d.name.startsWith('app_'));
+  let ok = 0, fail = 0, skip = 0, uploaded = 0;
+  const script = resolve(new URL('../engine/materials/derive_pbr.py', import.meta.url).pathname);
+  for (const d of dirs) {
+    const src = join(root, d.name);
+    const jobPath = join(src, 'job.json'), albedo = join(src, 'out_gpu', 'albedo.png');
+    if (!existsSync(jobPath) || !existsSync(albedo)) { skip++; continue; }
+    const raw = JSON.parse(await readFile(jobPath, 'utf8'));
+    if ((raw.model || raw.app_build?.type) !== 'material_sdxl' && raw.app_build?.type !== 'material' && raw.model !== 'material_sdxl') { skip++; continue; }
+    const b = raw.app_build || {};
+    const id = b.id || d.name.replace(/^app_/, '').replace(/_a\d+$/, '');
+    if (!id || (want.length && !want.includes(id))) { skip++; continue; }
+    const m = b.material || raw.material || {};
+    const outDir = join(src, 'out_gpu', 'material');
+    try {
+      execFileSync('python', [script, albedo, outDir, '--res', m.res || '2k', '--tile-m', String(m.tile_m || 1),
+        '--class', m.class || 'generic', '--name', b.name || raw.name || 'Material', '--words', b.instruction || raw.prompt || ''], { stdio: 'inherit', timeout: 20 * 60e3 });
+    } catch (e) {
+      console.log(id, 'derive failed:', String(e.message || e).slice(0, 200));
+      fail++; continue;
+    }
+    ok++;
+    try {
+      const glb = await readFile(join(outDir, 'preview.glb'));
+      await app(`/api/inbox/builds/result?id=${encodeURIComponent(id)}&scaled=0`, { method: 'POST', headers: { 'Content-Type': 'model/gltf-binary' }, body: glb });
+      const mj = JSON.parse(await readFile(join(outDir, 'material.json'), 'utf8'));
+      for (const f of [...Object.keys(mj.maps || {}), 'material.json']) {
+        const buf = await readFile(join(outDir, f));
+        await app(`/api/inbox/builds/file?id=${encodeURIComponent(id)}&f=${encodeURIComponent(f)}`, { method: 'POST', headers: { 'Content-Type': f.endsWith('.json') ? 'application/json' : 'image/png' }, body: buf });
+      }
+      await app(`/api/inbox/builds/meta?id=${encodeURIComponent(id)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ material: { checks: mj.checks } }) });
+      console.log(id, (b.name || raw.name || ''), 'repreview sent to the app,', glb.length, 'bytes, sha256', createHash('sha256').update(glb).digest('hex').slice(0, 12));
+      uploaded++;
+    } catch (e) {
+      console.log(id, (b.name || raw.name || ''), 'derived, but the app did not take the preview:', String(e.message || e).slice(0, 240));
+    }
+  }
+  console.log(`repreview derived=${ok} uploaded=${uploaded} failed=${fail} skipped=${skip}`);
+  out('derived', ok); out('uploaded', uploaded); out('failed', fail);
+  if (!ok) process.exitCode = 1;
+}
+
 async function reviewDispatch() {
   let ids = [];
   try { ids = JSON.parse(await readFile(join(WORK, 'succeeded-ids.json'), 'utf8')); } catch { ids = []; }
@@ -346,7 +398,7 @@ async function reviewDispatch() {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const run = { poll, prepare, finish, split, rig: rigMade, kit: kitMade, 'review-dispatch': reviewDispatch }[cmd];
-  if (!run || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish|split|rig|kit|review-dispatch WORK [GJ RUN [RUN_ID]]'); process.exit(2); }
+  const run = { poll, prepare, finish, split, rig: rigMade, kit: kitMade, 'review-dispatch': reviewDispatch, repreview }[cmd];
+  if (!run || !WORK) { console.error('usage: app_builds.mjs poll|prepare|finish|split|rig|kit|review-dispatch|repreview WORK [GJ RUN [RUN_ID]]'); process.exit(2); }
   await run();
 }
