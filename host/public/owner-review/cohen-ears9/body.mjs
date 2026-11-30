@@ -7,7 +7,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('body3d'), status = $('bodyStatus');
-const FILE = '/owner-review/cohen-ears9/cohen_v7_ears12_full_body_preview.glb';
+const FILE = '/owner-review/cohen-ears9/cohen_v7_ears12_full_body_preview_r2.glb';
 // Body stands on y=0, about 1.5 m tall, facing +z.
 const VIEWS = {
   full: [[0, 0.82, 4.4], [0, 0.75, 0]],
