@@ -1,0 +1,36 @@
+{
+ "id": "app_20261130T183324Z-ed7e9a_a1",
+ "model": "material_sdxl",
+ "images": [],
+ "device": "gpu",
+ "gpu_attempt": 1,
+ "max_pod_s": 1800,
+ "seed": 1234,
+ "prompt": "make frosted glass",
+ "name": "Frosted Glass",
+ "material": {
+  "res": "2k",
+  "tile_m": 1,
+  "class": "glass"
+ },
+ "source": "ModelForge material build 20261130T183324Z-ed7e9a: owner's words \"make frosted glass\"; 2k, one tile = 1 m, class glass.",
+ "app_build": {
+  "id": "20261130T183324Z-ed7e9a",
+  "name": "Frosted Glass",
+  "kind": "material",
+  "purpose": null,
+  "instruction": "make frosted glass",
+  "faces": null,
+  "views": null,
+  "attempt": 1,
+  "type": "material",
+  "material": {
+   "res": "2k",
+   "tile_m": 1,
+   "class": "glass"
+  },
+  "rig": null,
+  "folder": "PDF 17 Universal Materials and Textures/Glass and Plastic",
+  "photos": []
+ }
+}

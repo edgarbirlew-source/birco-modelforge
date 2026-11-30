@@ -1,0 +1,146 @@
+{
+ "name": "Frosted Glass",
+ "class": "glass",
+ "tile_m": 1.0,
+ "resolution": "2k",
+ "source_px": 1024,
+ "normal_convention": "OpenGL (+Y)",
+ "color_space": {
+  "basecolor": "sRGB",
+  "other": "linear"
+ },
+ "flags": {
+  "opacity": true,
+  "transmission": true,
+  "emissive": false,
+  "subsurface": false
+ },
+ "maps": {
+  "mat_basecolor_1k.png": {
+   "map": "basecolor",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "d24ad38947dd84628ee51fb5741831109c0feebd5b4343c5e855849ad16d6356",
+   "bytes": 1683967
+  },
+  "mat_normal_1k.png": {
+   "map": "normal",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "4c2999d53ffdb85c326483fed6bee2d31237f9256ab8f62a79ed8c29a17d2c8c",
+   "bytes": 536300
+  },
+  "mat_roughness_1k.png": {
+   "map": "roughness",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "30397412e5b5d65c2e08b5fbe998df67733b31e52240600576f70fbed7d19884",
+   "bytes": 373495
+  },
+  "mat_metallic_1k.png": {
+   "map": "metallic",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+   "bytes": 1097
+  },
+  "mat_ao_1k.png": {
+   "map": "ao",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "b3429c8e0a2355e3f96f30fae91633d1b60588c751bbb21ea27201662806cfcc",
+   "bytes": 376945
+  },
+  "mat_height_1k.png": {
+   "map": "height",
+   "tier": "1k",
+   "px": 1024,
+   "upsampled": false,
+   "sha256": "d5eb4ab86a0a061fffb0fe067806195dbbe5b66a74485719cac379b5518467a5",
+   "bytes": 1662242
+  },
+  "mat_basecolor_2k.png": {
+   "map": "basecolor",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "15f81878d7f267d56f5c6833eca1ed4b3cbf83d5e22c8f5b7e74edbd8ea9977c",
+   "bytes": 5218983
+  },
+  "mat_normal_2k.png": {
+   "map": "normal",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "8988759d38f6c8b20d85af7af13ce785bd60a01bb5e64751e3d7b0c27138ae55",
+   "bytes": 1504287
+  },
+  "mat_roughness_2k.png": {
+   "map": "roughness",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "338aa0c043c7c914e48def7404295b2f21211d98a6638a4e2f586087e2cccc40",
+   "bytes": 1082233
+  },
+  "mat_metallic_2k.png": {
+   "map": "metallic",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "e7e746011b4aa5eb384e36b062d5d0689172afe30d3a2e0a40cd35696ea12d0b",
+   "bytes": 4145
+  },
+  "mat_ao_2k.png": {
+   "map": "ao",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "3ae37ade11b328e3c0655b945fe121087e06df0d41a64e03bc3374873edba7d7",
+   "bytes": 1176521
+  },
+  "mat_height_2k.png": {
+   "map": "height",
+   "tier": "2k",
+   "px": 2048,
+   "upsampled": true,
+   "sha256": "1286ea9c285ac07bab36320cd2a3c919aaeb49a5572aae24d932b288bfaf0252",
+   "bytes": 5970787
+  }
+ },
+ "height_range_m": 0.00214,
+ "preview": "preview.glb (2 m plane + 1 m sphere, 1k maps, UV 1 = 1.000 m)",
+ "derived_by": "engine/materials/derive_pbr.py (deterministic)",
+ "checks": [
+  {
+   "name": "Base colour tiles without a seam",
+   "pass": true,
+   "detail": "seam step 0.57x a normal pixel step (was 0.57x before)"
+  },
+  {
+   "name": "Normal map tiles without a seam",
+   "pass": true,
+   "detail": "0.57x"
+  },
+  {
+   "name": "Maps for every tier up to 2k",
+   "pass": true,
+   "detail": "1k, 2k"
+  },
+  {
+   "name": "Native resolution",
+   "pass": null,
+   "detail": "base colour generated at 1024 px; larger tiers are upsampled, not new detail"
+  },
+  {
+   "name": "Physical values",
+   "pass": null,
+   "detail": "roughness and metallic are glass class defaults shaped by the image, not measured"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "job": {
+  "id": "app_20261130T183324Z-ed7e9a_a1",
+  "model": "material_sdxl",
+  "images": [],
+  "device": "gpu",
+  "gpu_attempt": 1,
+  "max_pod_s": 1800,
+  "seed": 1234,
+  "prompt": "make frosted glass",
+  "name": "Frosted Glass",
+  "material": {
+   "res": "2k",
+   "tile_m": 1,
+   "class": "glass"
+  },
+  "source": "ModelForge material build 20261130T183324Z-ed7e9a: owner's words \"make frosted glass\"; 2k, one tile = 1 m, class glass.",
+  "app_build": {
+   "id": "20261130T183324Z-ed7e9a",
+   "name": "Frosted Glass",
+   "kind": "material",
+   "purpose": null,
+   "instruction": "make frosted glass",
+   "faces": null,
+   "views": null,
+   "attempt": 1,
+   "type": "material",
+   "material": {
+    "res": "2k",
+    "tile_m": 1,
+    "class": "glass"
+   },
+   "rig": null,
+   "folder": "PDF 17 Universal Materials and Textures/Glass and Plastic",
+   "photos": []
+  }
+ },
+ "key_check": "key: 50 chars, starts with rpa_: True; GET /pods failed: <urlopen error [Errno -2] Name or service not known>; using the GraphQL API for pods; graphql bearer: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":18.0591482399}}}\n; graphql api_key: {\"data\":{\"myself\":{\"id\":\"user_3LcKkkZlEBMrKwp9T5B7eOZfo7h\",\"clientBalance\":18.0591482399}}}\n; account: {\"data\":{\"myself\":{\"clientBalance\":18.0591482399,\"spendLimit\":80,\"currentSpendPerHr\":0}}}\n",
+ "create_tries": [
+  "COMMUNITY: graphql create: no instances available (NVIDIA GeForce RTX 3090: graphql: There are no longer any instances available with the requested specifications. Please "
+ ],
+ "cloud": "SECURE",
+ "pod_id": "o841a58b8qp0tw",
+ "gpu": "NVIDIA RTX A5000",
+ "usd_per_hour": 0.27,
+ "job_uploaded_s": 38.5,
+ "device": "NVIDIA RTX A5000",
+ "model": "stabilityai/stable-diffusion-xl-base-1.0",
+ "licence": "CreativeML Open RAIL++-M",
+ "prompt": "frosted glass, seamless tileable texture, one continuous pane, smooth surface, no pattern, flat orthographic top-down photograph, evenly lit diffuse light, no shadows, albedo, real-world scale about 1 m across, highly detailed",
+ "negative": "perspective, vanishing point, shadow, cast shadow, vignette, lighting gradient, highlight, glare, reflection of a room, object, furniture, person, text, watermark, logo, border, frame, seam, blurry, lowres, cobblestone, paving stones, bricks, tiles, grout lines, cells, polygon grid, wicker, woven, weave, basket, rattan, braid, fabric, knit",
+ "seamless": "circular padding (UNet + VAE)",
+ "px": 1024,
+ "gen_s": 40.3,
+ "pod_total_s": 72.3,
+ "status": "done",
+ "pod_deleted": true,
+ "pod_lifetime_s": 132.8,
+ "cost_usd_estimate": 0.01,
+ "finished_utc": "2026-11-30T19:24:32Z"
+}

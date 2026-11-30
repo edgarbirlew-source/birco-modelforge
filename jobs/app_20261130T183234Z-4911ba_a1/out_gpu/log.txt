@@ -1,0 +1,16 @@
+[    0.0] STATUS running unpacking job
+[    0.0] STATUS running waiting for job upload
+[   30.0] STATUS running unpacking job
+[   30.0] STATUS running checking the GPU
+[   31.8] CUDA ok: NVIDIA RTX 4000 Ada Generation, torch 2.4.1+cu124
+[   31.8] STATUS running installing diffusers
+[   31.8] $ pip install -q "diffusers==0.31.0" "transformers==4.48.3" "accelerate==1.2.1" "huggingface-hub==0.27.1" safetensors
+[   43.1] WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+
+[   44.8] STATUS running loading SDXL base 1.0
+[   61.2] circular padding on 115 conv layers
+[   61.2] STATUS running drawing the base colour
+[   73.2] STATUS done finished
