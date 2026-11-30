@@ -103,6 +103,13 @@
    "tris": 48988
   },
   {
+   "id": "none",
+   "layer": "acc",
+   "label": "None",
+   "none": true,
+   "default": true
+  },
+  {
    "layer": "acc",
    "id": "glasses",
    "label": "Glasses",
