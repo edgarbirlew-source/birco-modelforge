@@ -1,0 +1,53 @@
+{
+ "source": "/home/runner/work/birco-modelforge/birco-modelforge/gj/jobs/app_20261130T182200Z-0d749e_a1/out_gpu/app_model.glb",
+ "out": "/home/runner/work/birco-modelforge/birco-modelforge/work/parts_20261130T182200Z-0d749e.glb",
+ "parts": {
+  "main_body": {
+   "triangles": 206090,
+   "surface_pct": 63.79
+  },
+  "part_01_bottom": {
+   "triangles": 40202,
+   "surface_pct": 11.4
+  },
+  "part_02_top": {
+   "triangles": 26913,
+   "surface_pct": 9.89
+  },
+  "part_03_bottom": {
+   "triangles": 6388,
+   "surface_pct": 7.89
+  },
+  "part_04_top": {
+   "triangles": 5829,
+   "surface_pct": 3.58
+  },
+  "part_05_middle": {
+   "triangles": 8845,
+   "surface_pct": 1.92
+  },
+  "part_06_top": {
+   "triangles": 2866,
+   "surface_pct": 0.91
+  },
+  "part_07_top": {
+   "triangles": 1009,
+   "surface_pct": 0.31
+  },
+  "part_08_top": {
+   "triangles": 1346,
+   "surface_pct": 0.21
+  },
+  "part_09_top": {
+   "triangles": 512,
+   "surface_pct": 0.09
+  }
+ },
+ "count": 10,
+ "triangles": 300000,
+ "seen_pct": 83.2,
+ "info": {
+  "parts_found": 9
+ },
+ "seconds": 770
+}
